@@ -606,6 +606,178 @@ pub async fn forget(client: &mut Client, said: &str, yes: bool, out: Out) -> Res
     Ok(())
 }
 
+/// What is proposed for the memory: each proposal with its memories under it.
+pub async fn tidy(client: &mut Client, out: Out) -> Result<()> {
+    let all = client.get("/api/v1/memory/tidy").await?;
+    let mut table = Vec::new();
+    for p in rows(&all["proposals"]) {
+        let what = match (text(p, "kind"), text(p, "status")) {
+            ("merge", "done") => "put together",
+            ("merge", _) => "say the same",
+            (_, _) if text(p, "why") == "past" => "is over",
+            _ => "never served",
+        };
+        for (n, m) in rows(&p["memories"]).iter().enumerate() {
+            let first = n == 0;
+            table.push(vec![
+                if first { tail(text(p, "id")) } else { String::new() },
+                if first { what.to_owned() } else { String::new() },
+                short(text(m, "content"), 100),
+            ]);
+        }
+        if let Some(one) = p["content"].as_str() {
+            table.push(vec![String::new(), "as one".to_owned(), short(one, 100)]);
+        }
+    }
+    let none = "Nothing to tidy. `bragnan memory tidy now` looks again.";
+    out.list(&all, &["ID", "WHY", "MEMORIES"], table, none);
+    Ok(())
+}
+
+pub async fn tidy_now(client: &mut Client, out: Out) -> Result<()> {
+    let asked = client.post("/api/v1/memory/tidy", &json!({})).await?;
+    out.done(
+        &asked,
+        "It looks over your memory now. What it finds will be here, and in your inbox.",
+    );
+    Ok(())
+}
+
+async fn tidied(client: &mut Client, said: &str) -> Result<String> {
+    let all = client.get("/api/v1/memory/tidy").await?;
+    Ok(text(pick(rows(&all["proposals"]), said, "id", "content")?, "id").to_owned())
+}
+
+pub async fn tidy_answer(
+    client: &mut Client,
+    said: &str,
+    accept: bool,
+    words: Option<&str>,
+    out: Out,
+) -> Result<()> {
+    let id = tidied(client, said).await?;
+    let done = client
+        .post(
+            &format!("/api/v1/memory/tidy/{}", part(&id)),
+            &json!({ "accept": accept, "content": words }),
+        )
+        .await?;
+    out.done(&done, if accept { "Done." } else { "Left as they are." });
+    Ok(())
+}
+
+pub async fn tidy_undo(client: &mut Client, said: &str, out: Out) -> Result<()> {
+    let id = tidied(client, said).await?;
+    let done = client
+        .post(&format!("/api/v1/memory/tidy/{}/undo", part(&id)), &json!({}))
+        .await?;
+    out.done(&done, "Taken apart again.");
+    Ok(())
+}
+
+/// How a folder kept in the memory is, in a few words.
+fn folder_state(f: &Value) -> &'static str {
+    match (f["stopped"] == true, f["error"].as_str()) {
+        (true, _) => "given up",
+        (_, Some("needs_sign_in")) => "sign in to its drive again",
+        (_, Some("not_found")) => "not found",
+        (_, Some("forgetting")) => "waits: nothing is remembered for now",
+        (_, Some(_)) => "tried again later",
+        (_, None) if f["seen_at"].is_null() || f["waiting"].as_i64().unwrap_or(0) > 0 => "being read",
+        _ => "up to date",
+    }
+}
+
+pub async fn kept_folders(client: &mut Client, out: Out) -> Result<()> {
+    let all = client.get("/api/v1/memory/folders").await?;
+    let table = rows(&all["folders"])
+        .iter()
+        .map(|f| {
+            vec![
+                tail(text(f, "id")),
+                short(text(f, "name"), 60),
+                short(text(f, "drive"), 40),
+                f["documents"].as_i64().unwrap_or(0).to_string(),
+                folder_state(f).to_owned(),
+            ]
+        })
+        .collect();
+    let none = "No folder is kept. `bragnan memory folders add <drive> <folder>` keeps one.";
+    out.list(
+        &all,
+        &["ID", "FOLDER", "DRIVE", "DOCUMENTS", "STATE"],
+        table,
+        none,
+    );
+    Ok(())
+}
+
+pub async fn keep_folder(client: &mut Client, drive: &str, path: Option<&str>, out: Out) -> Result<()> {
+    let all = client.get("/api/v1/drives").await?;
+    let drive = text(pick(rows(&all["drives"]), drive, "id", "label")?, "id").to_owned();
+    let mut at = String::new();
+    for name in path
+        .unwrap_or_default()
+        .split('/')
+        .map(str::trim)
+        .filter(|n| !n.is_empty())
+    {
+        let here = client
+            .get(&format!(
+                "/api/v1/drives/{}/items?folder={}",
+                part(&drive),
+                part(&at)
+            ))
+            .await?;
+        at = rows(&here["entries"])
+            .iter()
+            .find(|e| e["folder"] == true && text(e, "name").eq_ignore_ascii_case(name))
+            .map(|e| text(e, "id").to_owned())
+            .with_context(|| format!("no folder is called “{name}” there"))?;
+    }
+    let kept = client
+        .post(
+            "/api/v1/memory/folders",
+            &json!({ "drive_id": drive, "folder": at }),
+        )
+        .await?;
+    out.done(&kept, "Its documents will be in the memory in a few minutes.");
+    Ok(())
+}
+
+pub async fn check_folder(client: &mut Client, said: &str, out: Out) -> Result<()> {
+    let all = client.get("/api/v1/memory/folders").await?;
+    let id = text(pick(rows(&all["folders"]), said, "id", "name")?, "id").to_owned();
+    let folder = client
+        .post(&format!("/api/v1/memory/folders/{}/check", part(&id)), &json!({}))
+        .await?;
+    out.done(&folder, "Bragnan is looking at it now.");
+    Ok(())
+}
+
+pub async fn remove_folder(client: &mut Client, said: &str, forget: bool, yes: bool, out: Out) -> Result<()> {
+    let all = client.get("/api/v1/memory/folders").await?;
+    let one = pick(rows(&all["folders"]), said, "id", "name")?;
+    let name = short(text(one, "name"), 100);
+    let what = if forget {
+        format!("No longer keep “{name}”, and forget its documents for good?")
+    } else {
+        format!("No longer keep “{name}” up to date? Its documents stay.")
+    };
+    if !yes && !ask::sure(&what)? {
+        return Ok(());
+    }
+    let gone = client
+        .call(
+            Method::DELETE,
+            &format!("/api/v1/memory/folders/{}?forget={forget}", part(text(one, "id"))),
+            None,
+        )
+        .await?;
+    out.done(&gone, "No longer kept.");
+    Ok(())
+}
+
 // ── Files ───────────────────────────────────────────────────────────────────
 
 /// The folder a path such as `Work/2027` names; none for the top.

@@ -5,7 +5,9 @@ mod ask;
 mod automations;
 mod brief;
 mod computer;
+mod contacts;
 mod features;
+mod goals;
 mod layouts;
 mod places;
 mod proposals;
@@ -134,6 +136,14 @@ enum Cmd {
         #[command(subcommand)]
         action: Option<BriefCmd>,
     },
+    /// Somebody's address or number, in the address books you connected
+    #[command(args_conflicts_with_subcommands = true)]
+    Contacts {
+        #[command(subcommand)]
+        action: Option<ContactsCmd>,
+        /// A name, an organization, an address or a number
+        words: Vec<String>,
+    },
     /// What waits for your answer, and what you did not read
     Inbox {
         /// Answer what waits, one by one
@@ -182,6 +192,11 @@ enum Cmd {
         action: Option<TableCmd>,
         /// Only those with these words
         search: Option<String>,
+    },
+    /// What your assistant keeps at by itself, turn after turn
+    Goals {
+        #[command(subcommand)]
+        action: Option<GoalCmd>,
     },
     /// Your automations: see them, pause them, ask Bragnan to repair or change one
     Automations {
@@ -330,6 +345,28 @@ enum RequestCmd {
 }
 
 #[derive(Subcommand)]
+enum ContactsCmd {
+    /// The address books that are read, and how they are
+    Books,
+    /// Read the contacts of a vCard file (.vcf), as a phone exports them
+    Import {
+        file: PathBuf,
+        /// The address book of an earlier file, whose place it takes
+        #[arg(long)]
+        into: Option<String>,
+    },
+    /// Read an address book again now
+    Sync { book: String },
+    /// Take an address book out of Bragnan
+    Remove {
+        book: String,
+        /// Without asking
+        #[arg(long)]
+        yes: bool,
+    },
+}
+
+#[derive(Subcommand)]
 enum BriefCmd {
     /// Set it up or change it; what you leave out stays as it is
     Set {
@@ -370,6 +407,55 @@ enum MemoryCmd {
     /// Make it forget something, for good
     Forget {
         memory: String,
+        /// Without asking
+        #[arg(long)]
+        yes: bool,
+    },
+    /// What it proposes to put together or to forget
+    Tidy {
+        #[command(subcommand)]
+        action: Option<TidyCmd>,
+    },
+    /// The folders of your drives whose documents it keeps, and keeps up to date
+    Folders {
+        #[command(subcommand)]
+        action: Option<FolderCmd>,
+    },
+}
+
+#[derive(Subcommand)]
+enum TidyCmd {
+    /// What waits for your answer, and what was put together lately
+    List,
+    /// Look over the memory now
+    Now,
+    /// Agree to one: the memories become one, or it is forgotten for good
+    Yes {
+        proposal: String,
+        /// Your own words for the memory that stays
+        #[arg(long)]
+        text: Option<String>,
+    },
+    /// Leave the memories of one as they are
+    No { proposal: String },
+    /// Take apart what was put together
+    Undo { proposal: String },
+}
+
+#[derive(Subcommand)]
+enum FolderCmd {
+    /// The folders, and how each one is
+    List,
+    /// Keep one: the drive, then the way to the folder ("Work/Contracts"), or nothing for the whole drive
+    Add { drive: String, path: Option<String> },
+    /// Look at one again now, also one that was given up
+    Check { folder: String },
+    /// No longer keep one up to date
+    Remove {
+        folder: String,
+        /// Forget its documents too; otherwise they stay as they are
+        #[arg(long)]
+        forget: bool,
         /// Without asking
         #[arg(long)]
         yes: bool,
@@ -444,7 +530,7 @@ enum AutomationCmd {
     Resume { automation: String },
     /// Runs one now
     Run { automation: String },
-    /// Shows the program that waits for you, and approves it
+    /// Shows what waits for you, the change Bragnan proposes or a program, and approves it
     Approve {
         automation: String,
         /// The next versions too, as long as their test passes and they go no further than this one
@@ -454,7 +540,7 @@ enum AutomationCmd {
         #[arg(long)]
         yes: bool,
     },
-    /// The program that waits for you never runs
+    /// Declines the change Bragnan proposes, or the program that waits for you: it never runs
     Decline { automation: String },
     /// Whether new versions of its program run without asking: `on` or `off`
     Always {
@@ -529,6 +615,38 @@ enum TableCmd {
         #[arg(long)]
         force: bool,
     },
+}
+
+#[derive(Subcommand)]
+enum GoalCmd {
+    /// Give one: its first turn begins at once
+    Add {
+        #[arg(required = true)]
+        goal: Vec<String>,
+        /// How it is known to be reached
+        #[arg(long)]
+        when: Option<String>,
+        /// Turns at most (10 by default)
+        #[arg(long)]
+        turns: Option<i16>,
+    },
+    /// What was done for one, turn by turn
+    Show { goal: String },
+    /// It goes no further for now
+    Pause { goal: String },
+    /// It goes on, with more turns when they are used up
+    Resume { goal: String },
+    /// How many turns it may take at most
+    Turns { goal: String, turns: i16 },
+    /// Give it up
+    Stop {
+        goal: String,
+        /// Without asking
+        #[arg(long)]
+        yes: bool,
+    },
+    /// Take one that is over out of the list
+    Remove { goal: String },
 }
 
 #[derive(Subcommand)]
@@ -786,12 +904,40 @@ async fn run(cli: Cli) -> Result<u8> {
             Some(BriefCmd::Now) => brief::now(c, out).await?,
             Some(BriefCmd::Remove) => brief::remove(c, out).await?,
         },
+        Cmd::Contacts { action, words } => match action {
+            None => contacts::find(c, &words.join(" "), out).await?,
+            Some(ContactsCmd::Books) => contacts::books(c, out).await?,
+            Some(ContactsCmd::Import { file, into }) => {
+                contacts::import(c, &file, into.as_deref(), out).await?
+            }
+            Some(ContactsCmd::Sync { book }) => contacts::sync(c, &book, out).await?,
+            Some(ContactsCmd::Remove { book, yes }) => contacts::remove(c, &book, yes, out).await?,
+        },
         Cmd::Inbox { answer } => things::inbox(c, answer, out).await?,
         Cmd::Memory { action } => match action.unwrap_or(MemoryCmd::List { limit: 50 }) {
             MemoryCmd::Search { words } => things::memory_search(c, &some(&words)?, out).await?,
             MemoryCmd::List { limit } => things::memory_list(c, limit, out).await?,
             MemoryCmd::Add { words } => things::remember(c, &some(&words)?, out).await?,
             MemoryCmd::Forget { memory, yes } => things::forget(c, &memory, yes, out).await?,
+            MemoryCmd::Tidy { action } => match action.unwrap_or(TidyCmd::List) {
+                TidyCmd::List => things::tidy(c, out).await?,
+                TidyCmd::Now => things::tidy_now(c, out).await?,
+                TidyCmd::Yes { proposal, text } => {
+                    things::tidy_answer(c, &proposal, true, text.as_deref(), out).await?
+                }
+                TidyCmd::No { proposal } => things::tidy_answer(c, &proposal, false, None, out).await?,
+                TidyCmd::Undo { proposal } => things::tidy_undo(c, &proposal, out).await?,
+            },
+            MemoryCmd::Folders { action } => match action.unwrap_or(FolderCmd::List) {
+                FolderCmd::List => things::kept_folders(c, out).await?,
+                FolderCmd::Add { drive, path } => {
+                    things::keep_folder(c, &drive, path.as_deref(), out).await?
+                }
+                FolderCmd::Check { folder } => things::check_folder(c, &folder, out).await?,
+                FolderCmd::Remove { folder, forget, yes } => {
+                    things::remove_folder(c, &folder, forget, yes, out).await?
+                }
+            },
         },
         Cmd::Files {
             action,
@@ -899,6 +1045,18 @@ async fn run(cli: Cli) -> Result<u8> {
             Some(TableCmd::Export { table, to, force }) => {
                 tables::export(c, &table, to.as_deref(), force, out).await?;
             }
+        },
+        Cmd::Goals { action } => match action {
+            None => goals::list(c, out).await?,
+            Some(GoalCmd::Add { goal, when, turns }) => {
+                goals::add(c, &goal.join(" "), when.as_deref(), turns, out).await?
+            }
+            Some(GoalCmd::Show { goal }) => goals::show(c, &goal, out).await?,
+            Some(GoalCmd::Pause { goal }) => goals::act(c, &goal, "pause", out).await?,
+            Some(GoalCmd::Resume { goal }) => goals::act(c, &goal, "resume", out).await?,
+            Some(GoalCmd::Turns { goal, turns }) => goals::turns_of(c, &goal, turns, out).await?,
+            Some(GoalCmd::Stop { goal, yes }) => goals::stop(c, &goal, yes, out).await?,
+            Some(GoalCmd::Remove { goal }) => goals::remove(c, &goal, out).await?,
         },
         Cmd::Chats { action } => match action {
             None => things::chats(c, out).await?,

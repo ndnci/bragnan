@@ -7,6 +7,8 @@ ABCDEFGHJKLMNPQRSTUVWXYZ
 accesstoken
 activitygrid
 adabot
+addressbook
+ADDRESSBOOKSERVER
 addrs
 adkim
 adpcm
@@ -102,6 +104,8 @@ calname
 cals
 Camoufox
 cand
+Carddav
+carddav
 cardnumber
 Carlito
 Catmull

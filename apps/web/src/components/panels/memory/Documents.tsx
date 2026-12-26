@@ -27,6 +27,7 @@ import { DisabledReason, InfoBadge, SubmitButton } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, useNotify, ListSkeleton } from "../ui";
 import { Select } from "../../Select";
+import { KeptFolders } from "./KeptFolders";
 import { NotRead, PagesSeen } from "./reading";
 
 type Source = Schemas["Source"];
@@ -65,6 +66,7 @@ export function Documents() {
   const scans = useOffered("read_scans");
   return (
     <div className="flex flex-col gap-4">
+      <KeptFolders />
       <Card
         id="documents-title"
         title={t("documents.title")}

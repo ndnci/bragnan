@@ -93,12 +93,16 @@ see [your computer](computers.md#without-a-window).
 | `bragnan brief` | your morning brief; `brief set --time 07:30 --days mo,fr --reads calendar,tasks --words "the weather in Lyon"`, `off`, `on`, `now`, `remove` |
 | `bragnan inbox` | what waits for your answer, settings people asked for, and what you did not read; `--answer` answers them |
 | `bragnan memory` | what is remembered; `memory search`, `add`, `forget` |
+| `bragnan memory folders` | folders of your drives kept in the memory; `folders add <drive> <folder>`, `check`, `remove` (`--forget`: its documents too) |
+| `bragnan memory tidy` | what it proposes to put together or to forget; `tidy now`, `yes <id>` (`--text`: your own words), `no <id>`, `undo <id>` |
+| `bragnan contacts <name>` | somebody's address or number in your [address books](contacts.md); `contacts books`, `import <file.vcf>`, `sync <book>`, `remove <book>` |
 | `bragnan topics` | your topics |
 | `bragnan files` | your files; `files get`, `put`, `edit`, `trash` |
 | `bragnan chats` | your chat apps, and the groups and topics where your assistant answers; `chats answer <group> all` or `mention`, `chats subject <topic> <subject>`, `chats leave <group>` |
-| `bragnan automations` | your automations; `automations show "Weekly review"`, `pause`, `resume`, `run`; `approve` shows the program that waits and approves it (`--always` for the next versions too, `automations always "Weekly review" off` to be asked again), `decline`; `automations ask "Weekly review" on Tuesdays rather` asks Bragnan to change it, and without words to repair it |
+| `bragnan automations` | your [automations](../operations/automations.md); `automations show "Weekly review"`, `pause`, `resume`, `run`; `approve` shows what waits for you, a change Bragnan proposes or a program, and approves it (`--always` for the next versions too, `automations always "Weekly review" off` to be asked again), `decline`; `automations ask "Weekly review" on Tuesdays rather` asks Bragnan to change it, and without words to repair it |
 | `bragnan tables` | your tables; `tables show applications --view "To follow up"`, `tables add applications company=Acme state=Waiting`, `tables set`, `tables import prospects.csv`, `tables export` |
 | `bragnan tasks` | your tasks; `tasks add`, `start`, `done`, `reopen`; `tasks leave <task>` leaves one to Bragnan (`--on-its-day`: on the day it is due), `tasks stop <task>` stops it |
+| `bragnan goals` | the [goals](goals.md) Bragnan keeps at; `goals add <goal> --when <how it is known> --turns 8`, `show`, `pause`, `resume`, `turns <goal> <number>`, `stop`, `remove` |
 | `bragnan settings` | your settings; `settings set language fr`; `settings layouts` draws the arrangements of the home screen, `--phone` those of a phone, `--ask "like a messenger"` lets your assistant say which ones suit you |
 | `bragnan admin settings` | the settings of the instance, for its administrators; `admin set`, `admin reset` |
 | `bragnan features` | what the instance can do and whether it is on, for its administrators; `features on browser`, `features off browser` |

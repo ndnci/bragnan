@@ -106,6 +106,9 @@
   "skill_change_title": "Eine Verbesserung zur Wiederholung: {skill}",
   "skill_merge_title": "Zwei Skills zum Zusammenführen: {skill}",
   "skill_retire_title": "Ein nicht mehr verwendeter Skill: {skill}",
+  "memory_tidy_title": "Ihr Gedächtnis wurde überprüft",
+  "memory_tidy_asked": "Warte auf Ihre Antwort: {count}",
+  "memory_tidy_done": "Zusammengefasst, weil sie dasselbe sagten: {count}",
   "training_ready_title": "Training abgeschlossen: {name}",
   "training_better": "Das Modell ist auf Zeilen, die es nie gesehen hat, besser als eine Schätzung. Öffne es, um den Bericht zu lesen und es zu verwenden.",
   "training_unsure": "Bei dieser Tabelle kann nicht gesagt werden, dass das Modell besser ist als eine Schätzung. Der Bericht erklärt, warum.",
@@ -131,6 +134,9 @@
   "mcp_body": "Dein Assistent schlägt vor, ihn zu verbinden. Lies, wo er ist und warum, und verbinde ihn dann oder lehne ihn ab.",
   "script_title": "{name}: ein Programm wartet auf deine Zustimmung",
   "script_body": "Lies es unter Automatisierungen, mit den Websites, die es erreichen darf, und gib es frei oder nicht.",
+  "automation_proposal_title": "{name}: eine Änderung wird vorgeschlagen",
+  "automation_list_gone": "Die Liste, in die es seine Aufgaben ablegt, wurde gelöscht, daher schlägt es jedes Mal fehl. Seine Aufgaben können stattdessen in Ihren Posteingang gehen.",
+  "nothing_new": "Nichts Neues.",
   "views": {
     "yes": "Ja",
     "no": "Nein",
@@ -300,5 +306,15 @@
     "worked": "Zu lesen: {title}",
     "unfinished": "Nicht abgeschlossen: {title}",
     "unfinished_body": "Etwas hat mich vor dem Ende gestoppt. Öffne die Aufgabe, um zu sehen, was passiert ist, oder um mich erneut versuchen zu lassen."
+  },
+  "goal": {
+    "begin": "Arbeite auf dieses Ziel hin: {goal}",
+    "go_on": "Setze die Arbeit an diesem Ziel fort (Runde {turn} von {turns}): {goal}",
+    "when": "Es ist erreicht, wenn: {when}",
+    "reached": "Ziel erreicht: {goal}",
+    "paused": "Ziel pausiert: {goal}",
+    "turns": "Alle Runden sind aufgebraucht. Öffne das Ziel, um ihm mehr zu geben.",
+    "failed": "Etwas ist schiefgelaufen, also habe ich dort angehalten. Öffne das Ziel, um zu sehen, was passiert ist, oder um mich fortfahren zu lassen.",
+    "see": "Öffne die Unterhaltung, um das Ergebnis zu sehen."
   }
 }

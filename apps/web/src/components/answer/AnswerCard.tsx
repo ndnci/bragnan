@@ -21,6 +21,7 @@ import type { Stage } from "@/lib/runSteps";
 import { wayOfKey } from "@/lib/topicWays";
 import { topicWays, type Way } from "@bragnan/client/topic";
 import { useFormOpen } from "../FormModal";
+import { GoalLine } from "../goals/GoalLine";
 import { TopicNav, TopicStep } from "../requests/TopicNav";
 import { RunSteps } from "../run/RunSteps";
 import { Asked } from "../thread/Asked";
@@ -278,6 +279,7 @@ export function AnswerCard({
           {steps}
           {!done && !answered && !reading && <RunSteps stages={stages} onOpen={onDetails} />}
           {body}
+          <GoalLine runId={runId} done={done} />
         </div>
         {topic &&
           sides &&
@@ -303,6 +305,7 @@ export function AnswerCard({
       </div>
       {steps}
       {body}
+      <GoalLine runId={runId} done={done} />
     </section>
   );
 }

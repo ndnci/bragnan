@@ -145,6 +145,10 @@ const LINES: &[(On, &str, Needs)] = &[
     (Delete, "/runs/{id}", Nothing),
     (Write, "/runs", One(C::Ask)),
     (Write, "/approvals", One(C::Ask)),
+    // Pausing one, or giving it up, is always possible.
+    (Delete, "/goals", Nothing),
+    (Post, "/goals", One(C::Automations)),
+    (Write, "/goals", One(C::Ask)),
     (Write, "/voice/speak", One(C::Ask)),
     (Write, "/voice/transcribe", One(C::Ask)),
     (Write, "/mcp/servers/{id}/accept", One(C::Connect)),
@@ -152,6 +156,7 @@ const LINES: &[(On, &str, Needs)] = &[
     (Delete, "/mcp/servers", Nothing),
     (Delete, "/mail/accounts", Nothing),
     (Delete, "/calendar/accounts", Nothing),
+    (Delete, "/contacts/accounts", Nothing),
     (Delete, "/drives/{id}", Nothing),
     (Delete, "/ways-out", Nothing),
     (Delete, "/oauth/connections", Nothing),
@@ -167,6 +172,7 @@ const LINES: &[(On, &str, Needs)] = &[
     (Write, "/mcp/servers", One(C::Connect)),
     (Write, "/mail/accounts", One(C::Connect)),
     (Write, "/calendar/accounts", One(C::Connect)),
+    (Write, "/contacts", One(C::Connect)),
     (Write, "/drives", One(C::Connect)),
     // Those of the instance ask for more: the handlers check it.
     (Write, "/ways-out", Any(&[C::Connect, C::Server])),

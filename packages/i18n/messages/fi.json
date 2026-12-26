@@ -329,6 +329,7 @@
       "outgoing": "Lähtevä sähköposti",
       "server": "Palvelin",
       "calendars": "Kalenterit",
+      "contacts": "Yhteystiedot",
       "drives": "Pilvitallennustilat",
       "members": "Jäsenet",
       "subscription": "Tilaus",
@@ -1576,6 +1577,8 @@
       "mismatch": "Tämä ei täsmää.",
       "count": "Väärä määrä kohteita.",
       "taken": "Tämä nimi on jo käytössä.",
+      "folder_kept": "Tämä kansio on jo pidetty ajan tasalla.",
+      "folders_full": "Pidät jo {$keptFolders} kansiota ajan tasalla. Poista ensin yksi.",
       "not_member": "Tämä henkilö ei ole työtilan jäsen.",
       "cycle": "Se saisi tehtävät odottamaan toisiaan.",
       "loop": "Tehtävä ei voi olla itsensä sisällä.",
@@ -1682,6 +1685,7 @@
       "rejected": "Sähköpostipalvelin hylkäsi tämän viestin.",
       "not_image": "Valitse PNG-, JPEG- tai WebP-kuva.",
       "not_calendar": "Tästä osoitteesta ei löytynyt kalenteria.",
+      "not_contacts": "Sieltä ei löytynyt yhtään yhteystietoa.",
       "not_found": "Tästä osoitteesta ei löytynyt mitään.",
       "admin_only": "Vain ylläpitäjä voi tehdä tämän.",
       "unsupported_folder": "Tämä asema ei voi tehdä sitä kansiolle.",
@@ -1951,6 +1955,12 @@
         "name_new": "Uusi nimi",
         "title_new": "Uusi otsikko",
         "text_new": "Uusi teksti",
+        "words_now": "Sanat, jotka aloittavat sen nyt",
+        "words_new": "Uudet sanat, jotka aloittavat sen",
+        "only_new_on": "Kerrotaan vain, kun jotain uutta on",
+        "only_new_off": "Kerrotaan joka kerta",
+        "once_a_day_on": "Enintään kerran päivässä",
+        "once_a_day_off": "Joka kerta, kun sanat sanotaan",
         "browser": "Selain",
         "site": "Sivusto",
         "page_to_open": "Avattava sivu",
@@ -2764,6 +2774,97 @@
         "internal": "Jotain meni pieleen tässä dokumenttia luettaessa. Yritä uudelleen."
       }
     },
+    "folders": {
+      "title": "Ajan tasalla pidetyt kansiot",
+      "intro": "Valitse kansio yhdeltä pilvitallennustilaltasi: sen asiakirjat ja sisällä olevien kansioiden asiakirjat ovat Bragnanin muistissa hakua ja lainaamista varten. Bragnan tarkistaa sen uudelleen joka {$keptHours} tunti: se lukee muuttuneet tiedot ja unohtaa päivää myöhemmin kansiosta poistuneet. Tiedostojasi ei koskaan muuteta.",
+      "add": "Valitse kansio",
+      "off": "Ylläpitäjä on poistanut tämän käytöstä: kansioita ei enää tarkisteta. Luettu jää muistiin.",
+      "none": "Ei vielä kansiota.",
+      "states": {
+        "ready": "Ajan tasalla",
+        "reading": "Luetaan…",
+        "trying": "Yritetään myöhemmin uudelleen",
+        "paused": "Odotetaan",
+        "stopped": "Luovutettu"
+      },
+      "statesInfo": {
+        "ready": "Kaikki luettavissa oleva on muistissa.",
+        "reading": "Asiakirjoja luetaan muutama kerrallaan, muutaman minuutin välein.",
+        "trying": "Viimeisin tarkistus epäonnistui. Bragnan yrittää uudelleen itsestään, yhä myöhemmin.",
+        "paused": "Muistiisi ei tule uutta juuri nyt, joten kansio odottaa.",
+        "stopped": "Se epäonnistui liian monta kertaa. Bragnan tarkistaa sen uudelleen vasta kun painat ”Tarkista nyt”."
+      },
+      "documents": "{count, plural, =0 {ei asiakirjaa} one {# asiakirja} other {# asiakirjaa}}",
+      "skipped": "{count, plural, one {# lukematon} other {# lukematonta}}",
+      "waiting": "{count, plural, one {# vielä luettava} other {# vielä luettavaa}}",
+      "seen": "tarkistettu {date}",
+      "why": {
+        "needs_sign_in": "Pilvitallennustila pyytää sinua kirjautumaan uudelleen.",
+        "not_found": "Tätä kansiota tai sen pilvitallennustilaa ei enää ole.",
+        "unreachable": "Pilvitallennustila ei vastaa.",
+        "forgetting": "”Älä muista mitään nyt” on päällä muistissasi.",
+        "failed": "Pilvitallennustila kieltäytyi tai vastasi jotain, mitä Bragnan ei ymmärrä."
+      },
+      "openDrives": "Avaa pilvitallennustilasi",
+      "truncated": "Tämä kansio sisältää enemmän kuin Bragnan säilyttää: enintään {$keptDocuments} asiakirjaa ja {$keptMb} Mt. Valitse sen sijaan sisällä olevat sinulle tärkeät kansiot.",
+      "check": "Tarkista nyt",
+      "checking": "Bragnan katsoo sitä nyt.",
+      "remove": "Poista",
+      "removeTitle": "Poista kansio",
+      "removeIntro": "Bragnan ei enää tarkista kansiota ”{name}”. Mikään ei muutu pilvitallennustilallasi.",
+      "forget": "Unohda myös sen asiakirjat",
+      "forgetHint": "Muuten ne pysyvät muistissa sellaisina kuin ne ovat tänään, ja voit edelleen unohtaa ne yksi kerrallaan.",
+      "removed": "Kansio poistettu.",
+      "addTitle": "Valitse kansio",
+      "addIntro": "Avaa haluamasi kansio ja pidä se sitten. PDF, Word, Excel, PowerPoint, teksti, verkkosivut ja sähköpostit luetaan; kuvia, ääniä ja videoita ei.",
+      "noDrive": "Yhdistä ensin pilvitallennustila: Google Drive, OneDrive, Dropbox, WebDAV, Nextcloud tai S3-tallennustila.",
+      "drive": "Pilvitallennustila",
+      "noFolderInside": "Tämän kansion sisällä ei ole kansiota.",
+      "filesHere": "{count, plural, =0 {Ei tiedostoa suoraan tässä kansiossa.} one {# tiedosto suoraan tässä kansiossa.} other {# tiedostoa suoraan tässä kansiossa.}}",
+      "topic": "Aihe",
+      "topicHint": "Sen asiakirjat arkistoidaan tämän aiheen alle.",
+      "noTopic": "Ei mitään",
+      "wholeDrive": "Olet pilvitallennustilan ylätasolla: kaikki siinä luettaisiin. Kansio on usein parempi valinta.",
+      "already": "Tämä kansio on jo pidetty ajan tasalla.",
+      "keep": "Pidä ”{name}”",
+      "added": "Sen asiakirjat ovat muistissa muutaman minuutin kuluttua."
+    },
+    "tidy": {
+      "title": "Siivoa",
+      "intro": "Bragnan tarkisti, mitä se muistaa sinusta. Mikään ei muutu ennen kuin vastaat.",
+      "introDone": "Mitä Bragnan on viime aikoina yhdistänyt. Voit purkaa sen {$tidyUndoDays} päivän ajan.",
+      "look": "Katso nyt",
+      "looking": "Bragnan tarkistaa muistisi. Tämä kestää hetken.",
+      "nothing": "Ei mitään siivottavaa.",
+      "same": "Nämä sanovat samaa",
+      "past": "Tämä on ohi",
+      "unsure": "Bragnan ei ollut varma, eikä tämä koskaan palvellut",
+      "asOne": "Pidetty yhtenä",
+      "merge": "Yhdistä",
+      "apart": "Jätä ne erilleen",
+      "forget": "Unohda se",
+      "keep": "Pidä se",
+      "merged": "Yhdistetty.",
+      "forgotten": "Unohdettu.",
+      "kept": "Jätetty ennalleen.",
+      "done": "Yhdistetty",
+      "doneByItself": "Bragnan yhdisti",
+      "doneInfo": "Nämä muistot yhdistyivät. Aiemmat säilyvät sen takana.",
+      "undo": "Pura",
+      "undone": "Jokainen muisto on palautettu ennalleen."
+    },
+    "tidySetting": {
+      "title": "Muistisi siivoaminen",
+      "about": "Kerran viikossa Bragnan tarkistaa, mitä se muistaa sinusta: mikä sanoo samaa kahdesti, mikä on ristiriidassa itsensä kanssa, mikä on ohi. Löydät sen muistisi yläosasta. Mitään ei koskaan unohdeta ilman sinua.",
+      "label": "Kun muistot sanovat samaa",
+      "value_propose": "Kysy minulta",
+      "value_apply": "Yhdistä ne",
+      "value_off": "Älä koskaan tarkista",
+      "hint_propose": "Vastaat jokaiseen ehdotukseen ja voit muuttaa tekstiä ensin.",
+      "hint_apply": "Bragnan tekee sen ja kertoo sinulle. Voit purkaa ne {$tidyUndoDays} päivän ajan. Se, mikä tulee asiakirjasta, kysyy sinulta edelleen.",
+      "hint_off": "Muistiasi ei tarkisteta.",
+      "open": "Näe muistini"
+    },
     "notes": {
       "title": "Kirjoita muistiinpano",
       "intro": "Muistiinpano on pieni asiakirja: Bragnan voi hakea ja lainata sitä.",
@@ -3006,6 +3107,13 @@
     "help": "Yksi kerrallaan, enintään {$tasksAloneADay} 24 tunnissa. Jokainen on pyyntö mallillesi ja lasketaan budjettiisi; se, mikä vaatii hyväksyntääsi, kysyy sitä edelleen. Kun toiminto on pois päältä, ne on vain merkitty ”Bragnanille”.",
     "open": "Katso tehtäväni"
   },
+  "automationCare": {
+    "title": "Automaatiot, jotka paranevat",
+    "about": "Bragnan tarkkailee, mitä automaatiosi ovat antaneet sinulle. Muutaman suorituksen jälkeen se voi ehdottaa, että se kertoo vain uudet asiat, suorittaa harvemmin tai kysyy selkeämmin. Kun ohjelma epäonnistuu toistuvasti, se kirjoittaa korjatun version.",
+    "label": "Ehdota parempia automaatioita ja korjaa epäonnistuvat",
+    "help": "{$automationAnswers} vastauksen tai {$automationFailures} peräkkäisen epäonnistumisen jälkeen. Mikään ei muutu ennen kuin hyväksyt sen. Jokainen tarkistus on yksi lyhyt pyyntö mallillesi ja lasketaan budjettiisi.",
+    "open": "Katso automaatioitani"
+  },
   "tasks": {
     "place": "Näytä",
     "search": "Hae",
@@ -3013,7 +3121,8 @@
     "views": {
       "list": "Lista",
       "board": "Taulu",
-      "calendar": "Kalenteri"
+      "calendar": "Kalenteri",
+      "goals": "Tavoitteet"
     },
     "places": {
       "all": "Kaikki tehtävät",
@@ -3802,6 +3911,71 @@
     "lastColumn": "Yksi sarake pysyy aina.",
     "linkedGone": "Taulukkoa, jossa nämä rivit olivat, ei enää ole."
   },
+  "goals": {
+    "title": "Tavoitteet",
+    "one": "Tämän vastauksen tavoite",
+    "intro": "Kerro, mitä haluat saavuttaa. Bragnan työskentelee sitä kohti itsenäisesti, kierros kierrokselta, ja tarkistaa jokaisen jälkeen, onko se saavutettu. Sinulle ilmoitetaan, kun tavoite on saavutettu tai kun sinua tarvitaan.",
+    "new": "Uusi tavoite",
+    "empty": "Ei vielä tavoitetta. Anna tavoite tähän tai pyydä Bragnania jatkamaan, kunnes jokin on tehty.",
+    "off": "Tavoitteet on poistettu käytöstä tässä instanssissa: olemassa olevat jäävät tänne, eikä mikään jatku.",
+    "offShort": "Tavoitteet on poistettu käytöstä tässä instanssissa.",
+    "all": "Kaikki tavoitteet",
+    "last": "Sen viimeisin kierros",
+    "turn": "Kierros {turn}/{turns}",
+    "doneWhen": "Saavutettu kun: {when}",
+    "check": "Viimeisin tarkistus:",
+    "begin": "Aloita",
+    "begun": "Bragnan on aloittanut. Sinulle ilmoitetaan, kun tavoite on saavutettu.",
+    "open": "Avaa keskustelu",
+    "answer": "Vastaa",
+    "pause": "Keskeytä",
+    "resume": "Jatka",
+    "more": "Anna sille {$goalTurns} lisäkierrosta",
+    "stop": "Luovu",
+    "stopConfirm": "Haluatko luopua tästä tavoitteesta? Bragnanin työskentely sen eteen loppuu. Se, mikä on jo tehty, jää keskusteluun.",
+    "delete": "Poista",
+    "deleteConfirm": "Poistetaanko tämä tavoite listasta? Sen keskustelu jää.",
+    "tooMany": "{$goalsOpen} tavoitetta on jo käynnissä. Odota, että yksi päättyy, tai luovu yhdestä.",
+    "states": {
+      "waiting": "Jatkuu",
+      "working": "Työn alla",
+      "checking": "Tarkistetaan",
+      "asking": "Tarvitsee vastaustasi",
+      "paused": "Keskeytetty",
+      "reached": "Saavutettu",
+      "stopped": "Lopetettu"
+    },
+    "about": {
+      "waiting": "Seuraava kierros alkaa hetken kuluttua, kun tässä keskustelussa ei ole muuta meneillään.",
+      "working": "Bragnan työskentelee parhaillaan tämän parissa.",
+      "checking": "Kierros on päättynyt. Bragnan tarkistaa, onko tavoite saavutettu.",
+      "asking": "Bragnanilla on kysymys tai se tarvitsee hyväksyntääsi ennen kuin se jatkaa.",
+      "paused": "Mitään ei tehdä ennen kuin sanot jatkettavaksi.",
+      "reached": "Viimeisin tarkistus osoitti, että tavoite on saavutettu. Katso tulos itse: tarkistus voi olla väärässä.",
+      "stopped": "Olet luopunut tästä tavoitteesta."
+    },
+    "why": {
+      "day_limit": "Se odottaa: {$goalTurnsADay} kierrosta on jo tehty tavoitteillesi viimeisen 24 tunnin aikana.",
+      "budget": "Se odottaa: budjettisi on käytetty. Se jatkuu, kun budjettia on taas.",
+      "you": "Olet keskeyttänyt sen.",
+      "turns": "Kaikki sen kierrokset on käytetty, ja jotain on vielä tekemättä.",
+      "needs_person": "Vain sinä voit auttaa nyt. Vastaa sen keskustelussa ja anna sen sitten jatkaa.",
+      "failed": "Kierros epäonnistui. Avaa keskustelu nähdäksesi miksi, ja anna sen sitten jatkaa.",
+      "unchecked": "Viimeistä kierrosta ei voitu tarkistaa, joten Bragnan pysähtyi siihen sen sijaan, että olisi jatkanut sokeasti.",
+      "role": "Roolisi ei salli Bragnanin työskennellä itsenäisesti."
+    },
+    "form": {
+      "goal": "Mitä haluat saavuttaa?",
+      "goalHint": "Bragnan lukee sen uudelleen jokaisella kierroksella: kerro kaikki, mikä on tärkeää.",
+      "goalExample": "Vertaa kymmentä sähköpyörää, jotka sopivat 15 km työmatkaan, ja kirjoita niistä taulukko",
+      "when": "Miten tiedetään, että se on saavutettu?",
+      "whenHint": "Jokin, joka voidaan tarkistaa, toimii parhaiten: tiedosto, numero, täydellinen lista.",
+      "whenExample": "Taulukko on tiedostoissani, jokaiselle pyörälle on hinta ja paino.",
+      "turns": "Kierroksia enintään",
+      "turnsHint": "1 - {$goalTurnsMost}. Jokainen maksaa saman kuin pyyntö.",
+      "needsGoal": "Kerro ensin, mitä haluat saavuttaa."
+    }
+  },
   "inbox": {
     "label": "Ilmoitukset",
     "labelCount": "{count, plural, one {Ilmoitukset: # uusi} other {Ilmoitukset: # uutta}}",
@@ -3835,7 +4009,8 @@
         "approval": "Ohjelma hyväksyttäväksi",
         "wake_limit": "Automaatio: herätysraja saavutettu",
         "result": "Automaation tulos",
-        "paused": "Automaatio keskeytetty"
+        "paused": "Automaatio keskeytetty",
+        "proposal": "Muutosehdotus automaatiolle"
       },
       "file": {
         "quarantined": "Tiedosto karanteenissa"
@@ -3891,6 +4066,10 @@
       },
       "subject": {
         "digest": "Päivittäinen yhteenveto"
+      },
+      "goal": {
+        "reached": "Tavoite saavutettu",
+        "paused": "Tavoite tauolla"
       }
     },
     "allRead": "Olet lukenut kaiken.",
@@ -4106,7 +4285,8 @@
       "github_comment": "Kun joku kommentoi GitHubissa",
       "table_row_added": "Kun rivi lisätään taulukkoon",
       "table_value_set": "Kun taulukon sarake saa arvon",
-      "mcp_event": "Kun jotain tapahtuu yhdistetyssä palvelussa"
+      "mcp_event": "Kun jotain tapahtuu yhdistetyssä palvelussa",
+      "words_said": "Kun kirjoitan tiettyjä sanoja Bragnanille"
     },
     "when": {
       "hourly": "{interval, plural, one {Joka tunti} other {Joka # tuntia}} minuutilla {minute}",
@@ -4119,7 +4299,8 @@
       "manual": "Käsin",
       "minutes": "{count, plural, one {Joka minuutti} other {Joka # minuuttia}}",
       "service": "Kun ”{event}” tapahtuu palvelussa {service}",
-      "serviceGone": "Kun ”{event}” tapahtuu palvelussa, joka ei ole enää yhdistetty"
+      "serviceGone": "Kun ”{event}” tapahtuu palvelussa, joka ei ole enää yhdistetty",
+      "words": "Kun kirjoitat: {words}"
     },
     "concurrency": {
       "skip": "Ohita, jos vielä käynnissä",
@@ -4157,9 +4338,15 @@
       "days": "Viikonpäivät",
       "timezone": "Aikavyöhyke",
       "event": "Tapahtuma",
+      "words": "Sanat",
+      "wordsHelp": "Enintään {$automationWords} sanaa tai lyhyttä lausetta, joista jokainen vahvistetaan Enterillä. Riittää, että yksi niistä on viestissäsi Bragnanille. Jokainen lasketaan sellaisena kuin se kirjoitetaan: lisää monikko, jos käytät sitä. Yksikään malli ei lue niitä, joten odottaminen ei maksa mitään.",
+      "wordsPlaceholder": "viisumi, passi",
+      "onceADay": "Enintään kerran päivässä, vaikka kirjoittaisin ne kuinka monta kertaa",
       "eventPriority": "Vain prioriteetille",
       "prompt": "Pyyntö Bragnanille",
       "promptHelp": "Suoritetaan kuin viestinä sinulta, sinun oikeuksillasi; arkaluontoiset toiminnot kysyvät silti ensin.",
+      "onlyNew": "Kerro vain, kun jotain on uutta",
+      "onlyNewHelp": "Bragnan vertaa sitä, mitä se kertoi sinulle viime kerralla. Kun mikään ei ole muuttunut, suoritus jää historiaan etkä saa häiriötä.",
       "title": "Otsikko",
       "titleHelp": "'{date}' tulee suorituksen päivämääräksi.",
       "rowHelp": "Suluissa olevan sarakkeen nimi, kuten '{Yritys}', muuttuu rivin sisällöksi otsikossa ja tekstissä.",
@@ -4326,6 +4513,7 @@
       "newVersionTitle": "”{name}”: hyväksy versio {version}?",
       "waiting": "Odottaa sinua",
       "waitingInfo": "Mikään uusi ei toimi ennen kuin hyväksyt. Siihen asti jo hyväksytty versio, jos sellainen on, jatkaa toimintaa.",
+      "whyNew": "Miksi on uusi versio",
       "approveHint": "Hyväksyminen antaa tämän ohjelman toimia aikataulunsa mukaan, saavuttaa vain nämä sivustot ja herättää Bragnan kuten yllä on kirjoitettu. Jokainen muutos kysyy sinulta uudelleen, ellet valitse Aina.",
       "approve": "Hyväksy",
       "approvedAlways": "Hyväksytty. Seuraavat versiot toimivat kysymättä sinulta, näiden rajojen puitteissa.",
@@ -4345,6 +4533,31 @@
       "runs": "Toimii",
       "runsInfo": "Tämä on versio, joka toimii. Uusi versio korvaa sen, kun hyväksyt sen, tai itsestään, jos sallit sen alla.",
       "nothingApproved": "Mikään ohjelma ei ole hyväksytty: tämä automaatio ei toimi."
+    },
+    "proposal": {
+      "title": "Parempi ”{name}”?",
+      "badge": "Muutos ehdotettu",
+      "waiting": "Odottaa sinua",
+      "info": "Bragnan tarkasteli tämän automaation viimeisimpiä suorituksia ja ehdottaa muutosta. Mikään ei muutu ennen kuin hyväksyt.",
+      "tells": "Kuulet siitä",
+      "everyTime": "Joka kerta",
+      "onlyNew": "Vain kun jotain on uutta",
+      "now": "Nyt:",
+      "proposed": "Ehdotettu:",
+      "whyListGone": "Lista, johon se laittaa tehtävänsä, poistettiin, joten se epäonnistuu joka kerta.",
+      "listGone": "Lista, joka poistettiin",
+      "inbox": "Saapuneet",
+      "accept": "Hyväksy",
+      "decline": "Hylkää",
+      "accepted": "Hyväksytty. Automaatio on muutettu.",
+      "declined": "Hylätty. Automaatio pysyy ennallaan."
+    },
+    "trouble": {
+      "badge": "Keskeytetty epäonnistumisten jälkeen",
+      "paused": "Bragnan keskeytti tämän automaation",
+      "pausedAbout": "Se epäonnistui jatkuvasti, joten se ei enää suorita. Ota se uudelleen käyttöön, kun sen estänyt asia on korjattu.",
+      "failing": "Tämä automaatio epäonnistuu jatkuvasti",
+      "failingAbout": "Sen viimeiset {$automationFailures} suoritusta epäonnistuivat. Alla oleva historia kertoo miksi."
     },
     "templates": {
       "title": "Uusi automaatio",
@@ -4922,7 +5135,8 @@
       "import": "Tuonti",
       "learning": "Oppiminen pyynnöstä",
       "teaching": "Esimerkkien kirjoittaminen",
-      "task": "Tehtävä jätetty Bragnanille"
+      "task": "Tehtävä jätetty Bragnanille",
+      "goal": "Tavoitteen kierros"
     },
     "steps": "{count, plural, one {# vaihe} other {# vaihetta}}",
     "helpers": "{count, plural, one {# apuri} other {# apuria}}",
@@ -10031,6 +10245,103 @@
       "too_many": "Olet yhdistänyt niin monta kalenteritiliä kuin on sallittu."
     }
   },
+  "contacts": {
+    "title": "Yhteystiedot",
+    "intro": "Osoitekirjat, jotka yhdistät. Avustajasi löytää sieltä osoitteen, numeron tai syntymäpäivän, kun mainitset jonkun. Se vain lukee: mitään ei koskaan muuteta siellä.",
+    "off": "Järjestelmänvalvoja on poistanut osoitekirjat käytöstä tässä instanssissa. Mitään ei lueta, eikä avustajasi näe niistä yhtään. Voit silti poistaa omasi.",
+    "offShort": "Poistettu käytöstä tässä instanssissa.",
+    "notSetUp": "Tämän palvelun kirjautumista ei ole vielä määritetty tässä instanssissa.",
+    "adminSetUp": "Google tai Outlook voidaan tarjota täällä, kun tämä Bragnan on rekisteröity niihin, minkä teet kerran hallinnossa, Yhdistetyt palvelut -osiossa. CardDAV ja tiedostot toimivat nyt.",
+    "askAdmin": "Google ja Outlook vaativat järjestelmänvalvojan määrittämään kirjautumisen tässä instanssissa. CardDAV ja tiedostot toimivat nyt.",
+    "add": {
+      "carddav": "iCloud tai CardDAV",
+      "file": "vCard-tiedosto"
+    },
+    "kinds": {
+      "google": "Google",
+      "microsoft": "Outlook",
+      "carddav": "CardDAV",
+      "file": "Tiedosto"
+    },
+    "empty": "Ei vielä osoitekirjaa. Yhdistä yksi yllä tai anna puhelimesi viemä tiedosto.",
+    "count": "{count, plural, =0 {ei yhteystietoa} one {# yhteystieto} other {# yhteystietoa}}",
+    "synced": "luettu {date}",
+    "given": "annettu {date}",
+    "imported": "{count, plural, =0 {Ei yhteystietoa vielä.} one {# yhteystieto luettu.} other {# yhteystietoa luettu.}}",
+    "status": {
+      "ok": "Toimii",
+      "error": "Ongelma",
+      "file": "Luettu kerran"
+    },
+    "statusInfo": {
+      "ok": "Viimeisin tarkistus onnistui. Bragnan lukee tämän osoitekirjan uudelleen muutaman tunnin välein.",
+      "error": "Viimeisin tarkistus epäonnistui. Bragnan odottaa pidempään jokaisen epäonnistumisen jälkeen ja lopettaa muutaman päivän kuluttua, kunnes pyydät.",
+      "file": "Tiedosto ei muutu itsestään: anna uusi, jotta se saadaan ajan tasalle."
+    },
+    "problems": {
+      "auth_failed": "Palvelu hylkäsi tämän käyttäjätunnuksen ja salasanan. Käytä sovellussalasanaa.",
+      "unreachable": "Palvelu ei vastannut.",
+      "needs_sign_in": "Kirjautuminen päättyi: kirjaudu uudelleen pitääksesi nämä yhteystiedot ajan tasalla.",
+      "not_allowed": "Tätä osoitetta ei ole sallittu tältä palvelimelta.",
+      "not_contacts": "Tästä osoitteesta ei löytynyt osoitekirjaa.",
+      "too_large": "Tämä osoitekirja on liian suuri luettavaksi.",
+      "protocol": "Palvelu vastasi odottamattomalla tavalla.",
+      "refused": "Palvelu kieltäytyi antamasta yhteystietoja. Järjestelmänvalvojan on ehkä otettava käyttöön sen yhteystieto-API.",
+      "other": "Viimeisin tarkistus epäonnistui."
+    },
+    "givenUp": "Bragnan ei enää yritä itsekseen: käytä ”Lue uudelleen”, kun se on korjattu.",
+    "signInAgain": "Kirjaudu uudelleen",
+    "syncNow": "Lue uudelleen",
+    "syncedNow": "{count, plural, =0 {Luettu uudelleen: ei yhteystietoa.} one {Luettu uudelleen: # yhteystieto.} other {Luettu uudelleen: # yhteystietoa.}}",
+    "replaceFile": "Anna uusi tiedosto",
+    "edit": "Muokkaa",
+    "delete": "Poista",
+    "deleteConfirm": "Poistetaanko {name} Bragnanista? Palvelun yhteystietoja ei muuteta.",
+    "deleteFileConfirm": "Poistetaanko {name} ja sen yhteystiedot Bragnanista? Tiedostoasi ei muuteta.",
+    "label": "Nimi Bragnanissa",
+    "labelHint": "Näytetään jokaisen yhteystiedon vieressä, jotta tiedät mistä se on peräisin.",
+    "checkAndAdd": "Tarkista ja lisää",
+    "editTitle": "Muokkaa {name}",
+    "newPassword": "Uusi sovellussalasana",
+    "newPasswordHint": "Jätä tyhjäksi säilyttääksesi nykyisen. Palvelin tarkistaa uuden ensin.",
+    "carddav": {
+      "title": "Yhdistä osoitekirja",
+      "service": "Palvelu",
+      "presets": {
+        "icloud": "iCloud",
+        "fastmail": "Fastmail",
+        "nextcloud": "Nextcloud",
+        "other": "Toinen CardDAV-palvelin"
+      },
+      "help": {
+        "icloud": "Käytä Apple-tilisi sähköpostiosoitetta ja sovelluskohtaista salasanaa, jonka olet luonut osoitteessa account.apple.com, kohdassa Kirjautuminen ja suojaus.",
+        "fastmail": "Käytä Fastmail-kirjautumistasi ja sovelluskohtaista salasanaa, jonka olet luonut kohdassa Asetukset, Tietosuoja ja turvallisuus, ja jolla on pääsy yhteystietoihin.",
+        "nextcloud": "Käytä Nextcloud-käyttäjänimeäsi ja sovelluskohtaista salasanaa, jonka olet luonut kohdassa Henkilökohtaiset asetukset, Turvallisuus.",
+        "other": "Anna palvelimen osoite (tai yhden osoitekirjan osoite), käyttäjänimesi ja salasana. Bragnan löytää osoitekirjat."
+      },
+      "url": "Palvelimen osoite",
+      "urlHint": "Palvelin, pääkäyttäjäsi tai yksi osoitekirja.",
+      "nextcloudUrl": "Nextcloud-osoitteesi, johon on liitetty /remote.php/dav",
+      "username": "Käyttäjänimi",
+      "password": "Sovellussalasana",
+      "passwordHint": "Säilytetään salattuna, eikä sitä näytetä enää koskaan."
+    },
+    "look": {
+      "title": "Mitä niissä on",
+      "intro": "Mitä avustajasi löytää. Aksentit ja isot kirjaimet eivät vaikuta, ja numero löytyy riippumatta siitä, miten se on kirjoitettu.",
+      "field": "Nimi, organisaatio, osoite tai numero",
+      "nobody": "Kukaan ei täsmää.",
+      "none": "Nämä osoitekirjat ovat tyhjiä.",
+      "more": "Lisää on olemassa: etsi löytääksesi ne."
+    },
+    "outcome": {
+      "refused": "Kirjauduttu sisään, mutta palvelu kieltäytyi antamasta yhteystietoja. Järjestelmänvalvojan on ehkä otettava käyttöön sen yhteystieto-ohjelmointirajapinta.",
+      "unreachable": "Kirjauduttu sisään, mutta yhteystietopalvelu ei vastannut. Yritä myöhemmin uudelleen.",
+      "needs_sign_in": "Yhteystietopalvelu ei hyväksynyt kirjautumista. Yritä uudelleen.",
+      "protocol": "Kirjauduttu sisään, mutta yhteystietopalvelu vastasi odottamattomalla tavalla.",
+      "too_many": "Olet yhdistänyt niin monta osoitekirjaa kuin on sallittu."
+    }
+  },
   "drives": {
     "title": "Pilvitallennustilat",
     "intro": "Omia pilvitallennustilojasi Bragnanin tiedostojen rinnalla. Jokainen on vain sinun: kukaan muu, ei heidän avustajansa, näe sitä, ellei ylläpitäjä jaa omaansa. Selaa niitä Tiedostot-sovelluksella; avustajasi lukee niitä ja kysyy sinulta ennen kuin muuttaa mitään.",
@@ -10991,6 +11302,8 @@
       "change_setting": "Muuta asetusta",
       "confirm_credential": "Vahvista uusi kirjautuminen",
       "create_automation": "Luo automaatio",
+      "read_automation": "Lue automaatio",
+      "change_automation": "Muuta automaatiota",
       "set_morning_brief": "Aseta aamukatsaus",
       "create_automation_script": "Kirjoita automaatio-ohjelma",
       "create_credential": "Tallenna uusi kirjautuminen",
@@ -11103,11 +11416,13 @@
       "save_rows": "Kirjoita rivejä taulukkoon",
       "delete_rows": "Poista rivejä taulukosta",
       "change_table": "Tee tai muuta taulukkoa",
-      "read_automation": "Lue automaatio",
-      "change_automation": "Muuta automaatiota",
       "my_browser_read": "Lue sivuja omassa selaimessani",
       "my_browser_act": "Toimi omassa selaimessani",
-      "my_phone": "Kysy puhelimeltani"
+      "my_phone": "Kysy puhelimeltani",
+      "find_contact": "Etsi yhteystieto",
+      "set_goal": "Pysy tavoitteessa",
+      "list_goals": "Listaa tavoitteet",
+      "change_goal": "Muuta tavoitetta"
     },
     "about": {
       "addresses_create": "Luo aliaksen tai väliaikaisen osoitteen, joka toimittaa sinulle.",
@@ -11145,6 +11460,8 @@
       "change_setting": "Muuttaa asetusta, kuten teemaa, kieltä tai hiljaisia tunteja; ei koskaan turvallisuutta tai käyttöoikeuksia.",
       "confirm_credential": "Säilyttää uuden kirjautumisen, jos rekisteröityminen onnistui, muuten poistaa sen.",
       "create_automation": "Määrittää aikataulun tai tapahtuman perusteella tehtävän työn, kun olet hyväksynyt sen.",
+      "read_automation": "Lukee yhden automaatiosi viimeisimpine suorituksineen selvittääkseen, miksi se epäonnistuu tai miten sitä voidaan parantaa.",
+      "change_automation": "Muuttaa yhtä automaatiotasi hyväksyntäsi jälkeen.",
       "set_morning_brief": "Määrittää, muuttaa tai keskeyttää aamukatsauksesi, kun olet hyväksynyt sen.",
       "create_automation_script": "Kirjoittaa pienen ohjelman automaatiota varten; hyväksyt sen ennen kuin se suoritetaan.",
       "create_credential": "Luo vahvan salasanan uudelle tilille ja säilyttää sen holvissasi.",
@@ -11257,11 +11574,13 @@
       "save_rows": "Lisää rivejä taulukkoon tai muuttaa niitä, lisäämättä samaa kahdesti.",
       "delete_rows": "Poistaa taulukon rivejä pysyvästi.",
       "change_table": "Luo taulukon puolestasi tai muuttaa sen nimeä ja sarakkeita.",
-      "read_automation": "Lukee yhden automaatiosi viimeisimpine suorituksineen selvittääkseen, miksi se epäonnistuu tai miten sitä voidaan parantaa.",
-      "change_automation": "Muuttaa yhtä automaatiotasi hyväksyntäsi jälkeen.",
       "my_browser_read": "Avaa ja lukee sivuja omassa selaimessasi, sivustoilla, jotka olet sallinut siellä.",
       "my_browser_act": "Painaa, kirjoittaa ja valitsee omassa selaimessasi olevilla sivuilla, sivustoilla, joilla olet sen sallinut.",
-      "my_phone": "Kysyy puhelimeltasi paikkaa, yhteystietoa tai tapahtumia, ja voit lähettää sen tai olla lähettämättä."
+      "my_phone": "Kysyy puhelimeltasi paikkaa, yhteystietoa tai tapahtumia, ja voit lähettää sen tai olla lähettämättä.",
+      "find_contact": "Etsii osoitteen, numeron tai syntymäpäivän yhdistämistäsi osoitekirjoista.",
+      "set_goal": "Pysyy tavoitteessasi, jota haluat saavuttaa, kierros toisensa jälkeen, ilman että sinua pyydetään uudelleen.",
+      "list_goals": "Näyttää tavoitteet, joita Bragnan pitää yllä puolestasi, ja missä vaiheessa kukin on.",
+      "change_goal": "Keskeyttää tavoitteen, jatkaa sitä, luopuu siitä tai muuttaa, kuinka monta kierrosta se voi kestää."
     },
     "details": {
       "addresses_create": "Luo osoitteen tämän palvelimen verkkotunnuksella, joka toimittaa viestit pääosoitteeseesi: aliaksen haluamallasi nimellä tai tilapäisen osoitteen satunnaisella nimellä, esimerkiksi rekisteröitymistä varten. Tilapäinen osoite lakkaa vastaanottamasta viestejä annetun ajan jälkeen, yhdestä tunnista {$addressDays} päivään. Hyväksyt jokaisen osoitteen ennen sen luomista.",
@@ -11298,7 +11617,9 @@
       "card_issue": "Luo virtuaalikortin yhdistämässäsi kortinlaskuttajassa yhtä ostosta varten yhdellä sivustolla, rajoitettuna sen summaan. Malli ei koskaan näe numeroa, ja kortti sulkeutuu itsestään oston jälkeen. Hyväksyt sen, ellei joku ostosäännöistäsi kata sivustoa ja summaa.",
       "change_setting": "Muuttaa yhtä asetuksistasi, kun pyydät: teema, kieli, aikavyöhyke, nimi, ääni, ilmoitukset, hiljaiset tunnit, selaimen kuvat. Sitä, mikä suojaa tiliäsi, salasanaasi ja näitä oikeuksia, ei voi koskaan muuttaa tällä tavalla.",
       "confirm_credential": "Kertoo, miten rekisteröityminen sujui: uusi kirjautuminen jää holviisi, jos se onnistui, ja poistetaan, jos sivusto hylkäsi sen.",
-      "create_automation": "Asettaa jotain, joka tapahtuu ilman sinua: aikataulun mukaan, kerran tiettynä päivämääränä, kun tehtävä luodaan, valmistuu tai määrätään, tai kun jotain tapahtuu yhdistämässäsi palvelussa. Se voi sitten kysyä Bragnanilta jotain, lisätä tehtävän tai ilmoittaa sinulle. Hyväksyt jokaisen automaation ennen kuin se alkaa.",
+      "create_automation": "Asettaa jotain, mikä tapahtuu ilman sinua: aikataulun mukaan, kerran tiettynä päivänä, kun tehtävä luodaan, valmistuu tai määrätään, kun kirjoitat tiettyjä sanoja Bragnanille, tai kun jotain tapahtuu yhdistämässäsi palvelussa. Se voi sitten kysyä Bragnanilta jotain, lisätä tehtävän tai ilmoittaa sinulle. Hyväksyt jokaisen automaation ennen kuin se käynnistyy.",
+      "read_automation": "Lukee yhden automaatiosi: sen asetukset, ohjelman, miten sen viimeisimmät suoritukset päättyivät, mitä ne vastasivat tai tulostivat, ja muutoksen, joka odottaa vastaustasi. Se ei muuta mitään.",
+      "change_automation": "Muuttaa automaation nimeä, pyyntöä, aikaa tai sanoja, riippumatta siitä, kuuletko vain uudesta, vai keskeytätkö sen ja käynnistät sen uudelleen. Näet, mikä se oli ja mikä siitä tulee, ja hyväksyt jokaisen muutoksen ennen kuin se tehdään. Se ei koskaan hyväksy ohjelmaa eikä koskaan hyväksy puolestasi muutosta, jota Bragnan ehdottaa.",
       "set_morning_brief": "Asettaa aamukatsauksesi ajan ja päivät, mitä se tarkastelee (kalenteri, tehtävät, muistutukset, sähköposti, Bragnanin saapuneet) ja mitä haluat lisää, tai keskeyttää sen. Jokaisella on oma. Hyväksyt jokaisen muutoksen ennen sen voimaantuloa, ja jokainen brief on pyyntö mallillesi. Se ei koskaan poista briefiäsi tai sen historiaa: sinä teet sen sen näytöllä.",
       "create_automation_script": "Kirjoittaa pienen ohjelman, joka tarkkailee jotain puolestasi, kuten hintaa, osaketta tai uusia työtarjouksia, ja suorittaa itsestään aikataulun mukaan. Se toimii eristettynä ja tavoittaa vain listatut sivustot. Luet ohjelman ja hyväksyt sen ennen kuin se koskaan suoritetaan.",
       "create_credential": "Valmistelee uuden tilin sivustolla: luo vahvan salasanan palvelimella ja säilyttää kirjautumistiedot holvissasi. Malli ei koskaan näe salasanaa; se voi vain täyttää sen kyseisellä sivustolla.",
@@ -11411,11 +11732,13 @@
       "save_rows": "Lisää rivejä yhteen taulukkoosi tai muuttaa olemassa olevia: kaikki tai ei yhtään, jos yksi on virheellinen. Jo olemassa oleva rivi muutetaan sen sijaan, että se lisättäisiin uudelleen. Jokainen muutos jää rivin historiaan yhdessä sen tehneen pyynnön kanssa. Jaetussa tilassa muut näkevät sen. Salasana tai avain hylätään.",
       "delete_rows": "Poistaa taulukon rivejä pysyvästi niiden historian kanssa: niitä ei voi palauttaa. Näet rivien nimet ensin. Sarakkeet ja itse taulukon poistat vain sinä, niiden näytöllä.",
       "change_table": "Luo uuden taulukon sarakkeilla, jotka sopivat seuraamaasi, tai muuttaa olemassa olevaa: sen nimeä, sarakkeita, niiden valintoja. Se ei koskaan tyhjennä solua eikä koskaan poista saraketta tai taulukkoa: teet sen itse niiden näytöllä.",
-      "read_automation": "Lukee yhden automaatiosi: sen asetukset, ohjelman, miten viimeisimmät suoritukset päättyivät ja mitä ne vastasivat tai tulostivat. Se ei muuta mitään.",
-      "change_automation": "Muuttaa automaation nimeä, pyyntöä tai aikaa, tai keskeyttää sen ja kytkee sen uudelleen päälle. Näet, mikä se oli ja mikä siitä tulee, ja hyväksyt jokaisen muutoksen ennen sen tekemistä. Se ei koskaan hyväksy ohjelmaa.",
       "my_browser_read": "Listaa välilehdet, jotka näyttävät sallimasi sivuston, avaa tällaisen sivuston sivun uudessa välilehdessä ja lukee sen tekstin. Se on oma selaimesi: sivusto tuntee sinut kuten vieraillessasi siellä. Vain sivustot, jotka valitsit Bragnan-laajennuksessa; se ei näe muita välilehtiäsi, historiaasi tai evästeitäsi. Se kysyy sinua valintasi mukaan jokaisella sivustolla, siellä tai Bragnanissa, ja kyllä-vastauksesi on voimassa kyseiselle pyynnölle, enintään {$computerLookMinutes} minuuttia. Se ei koskaan lue salasana-, koodi- tai pankkikorttikenttään kirjoitettua.",
       "my_browser_act": "Painaa painiketta, täyttää kentän, valitsee listasta, vierittää tai palaa takaisin omassa selaimessasi olevalla sivulla, yksi asia kerrallaan, ja lukee sivun jokaisen jälkeen. Vain sivustoilla, joilla olet sen sallinut Bragnan-laajennuksessa. Se kysyy aina: kyllä-vastauksesi selaimessa tai Bragnanissa on voimassa kyseiselle pyynnölle ja sivustolle, enintään {$computerLookMinutes} minuuttia, ja kattaa kaiken, mitä se tekee siellä sen puolesta. Mitä voit tehdä sillä sivustolla, se voi tehdä myös: lähettää, ostaa tai poistaa. Sivun ympärillä oleva kehys kertoo, kun se toimii, ja siinä on painike sen pysäyttämiseksi. Se ei koskaan täytä salasana-, koodi- tai pankkikorttikenttää, eikä koskaan lähetä lomaketta, joka sisältää sellaisen: sinä teet sen osan.",
-      "my_phone": "Kysyy Bragnan-sovellukselta puhelimessasi yhtä asiaa: missä se on, valitsemaasi yhteystietoa, mitä sen kalenterit sisältävät enintään {$phoneDays} päivältä, tai tapahtumaa lisättäväksi. Sovellus kertoo miksi, näyttää mitä lähetettäisiin, ja lähettää sen vasta kun painat painiketta: mitään ei anneta itsestään, ja se toimii vain kun käytät sovellusta. Jos tarkkaa sijaintia ei kysytä, se pyöristetään noin kilometrin tarkkuuteen. Kysymys odottaa päivän, minkä jälkeen pyyntö jatkuu ilman sitä."
+      "my_phone": "Kysyy Bragnan-sovellukselta puhelimessasi yhtä asiaa: missä se on, valitsemaasi yhteystietoa, mitä sen kalenterit sisältävät enintään {$phoneDays} päivältä, tai tapahtumaa lisättäväksi. Sovellus kertoo miksi, näyttää mitä lähetettäisiin, ja lähettää sen vasta kun painat painiketta: mitään ei anneta itsestään, ja se toimii vain kun käytät sovellusta. Jos tarkkaa sijaintia ei kysytä, se pyöristetään noin kilometrin tarkkuuteen. Kysymys odottaa päivän, minkä jälkeen pyyntö jatkuu ilman sitä.",
+      "find_contact": "Etsii yhdistämistäsi osoitekirjoista (Omat Bragnan, Yhteystiedot) nimen, organisaation, osoitteen tai numeron perusteella: sähköpostiosoitteet, puhelinnumerot, organisaatio, syntymäpäivä, postiosoite. Se vain lukee: mitään ei muuteta eikä lähetetä kenellekään. Löytämänsä tiedot annetaan sinua vastaavalle mallille.",
+      "set_goal": "Bragnan pitää tavoitteesi ja jatkaa itsestään keskustelussa, kierros toisensa jälkeen. Jokaisen kierroksen jälkeen lyhyt tarkistus kertoo, onko tavoite saavutettu. Se pysähtyy, kun se on saavutettu, kun vain sinä voit auttaa, kun kierros epäonnistuu tai kun sen kierrokset on käytetty (oletuksena {$goalTurns}, enintään {$goalTurnsMost}). Jokainen kierros maksaa saman kuin pyyntö ja lasketaan budjettiisi. Sinulta kysytään ennen sen alkamista, ellet toisin päättänyt, ja kaikki, mikä vaatii suostumustasi, kysyy sitä edelleen jokaisella kierroksella. {$goalsOpen} tavoitetta voi olla käynnissä kerrallaan.",
+      "list_goals": "Lukee tavoitteesi, kuinka monta kierrosta kukin on käyttänyt ja mitä viimeisin tarkistus sanoi. Se ei muuta mitään.",
+      "change_goal": "Vain kun pyydät sitä. Keskeyttäminen antaa meneillään olevan kierroksen päättyä. Jatkaminen antaa {$goalTurns} lisäkierrosta, kun ne on käytetty. Tavoitteesta luopuminen pysäyttää sen tekemisen, ja tehty jää sen keskusteluun. Kenenkään muun tavoitetta ei voida nähdä tai muuttaa."
     }
   },
   "notFound": {
@@ -12322,6 +12645,24 @@
         "value_on": "Päällä: skannaukset ja valokuvat luetaan",
         "value_off": "Pois: vain tekstiä sisältävät dokumentit luetaan"
       },
+      "feature_kept_folders": {
+        "name": "Ajan tasalla pidetyt kansiot",
+        "about": "Muistissa jokainen henkilö voi valita kansioita omilta pilvitallennustiloiltaan. Hänen asiakirjansa luetaan kyseisen henkilön muistiin, luetaan uudelleen, kun ne muuttuvat, ja unohdetaan, kun hän poistuu kansiosta. Mitään ei lueta ennen kuin joku valitsee kansion.",
+        "value_on": "Päällä: ihmiset voivat valita kansioita omilta pilvitallennustiloiltaan.",
+        "value_off": "Pois päältä: yhtään kansiota ei tarkastella, ja luettu pysyy tallessa"
+      },
+      "feature_memory_tidy": {
+        "name": "Muistin siivoaminen",
+        "about": "Kerran viikossa Bragnan tarkistaa jokaisen henkilön muistin: mikä sanoo samaa kahdesti, mikä on ristiriidassa itsensä kanssa, mikä on ohi. Se ehdottaa, ja jokainen henkilö vastaa tai antaa sen yhdistää itsekseen sen, mikä sanoo samaa. Lyhyt pyyntö henkilön mallille, joka lasketaan hänen käyttörajoihinsa.",
+        "value_on": "Päällä: jokaisen henkilön muisti tarkistetaan kerran viikossa",
+        "value_off": "Pois: kenenkään muistia ei tarkisteta"
+      },
+      "feature_contacts": {
+        "name": "Yhteystiedot",
+        "about": "Ihmiset yhdistävät osoitekirjansa (Google, Outlook, iCloud ja muut CardDAV-palvelimet tai tiedosto), ja Bragnan löytää sieltä osoitteen tai numeron, kun he pyytävät. Se vain lukee. Jokainen yhdistää omansa, eikä kukaan muu näe niitä.",
+        "value_on": "Päällä: ihmiset voivat yhdistää osoitekirjansa",
+        "value_off": "Pois päältä: osoitekirjoja ei lueta eikä anneta avustajalle"
+      },
       "feature_office_files": {
         "name": "Word-, Excel- ja PowerPoint-tiedostot",
         "about": "Bragnan kirjoittaa Word-dokumentteja, Excel-työkirjoja ja PowerPoint-esityksiä kysyjän tiedostoihin tällä palvelimella ja ilman hiekkalaatikkoa. Pois päältä kytkettynä jo kirjoitetut tiedostot säilyvät ja näkyvät edelleen tiedostoissa.",
@@ -12368,6 +12709,18 @@
         "about": "Avustaja aloittaa itsestään tehtävät, jotka ihmiset jättävät sille, yksi kerrallaan jokaiselle henkilölle, ja kertoo heille, milloin he voivat lukea tuloksen.",
         "value_on": "Päällä: Bragnanille jätetty tehtävä tehdään kysymättä uudelleen",
         "value_off": "Pois: tehtävä voidaan vain merkitä Bragnanille, eikä mikään ala itsestään"
+      },
+      "feature_automation_care": {
+        "name": "Automaatiot, jotka paranevat",
+        "about": "Avustaja tarkkailee, mitä ihmisten automaatiot ovat antaneet heille: se ehdottaa parempaa pyyntöä tai rauhallisempaa aikataulua muutaman suorituksen jälkeen ja kirjoittaa korjatun version ohjelmasta, joka epäonnistuu jatkuvasti. Mikään ei muutu ennen kuin he hyväksyvät.",
+        "value_on": "Päällä: parempia automaatioita ehdotetaan ja epäonnistuvat ohjelmat korjataan",
+        "value_off": "Pois: automaatio muuttuu vain, kun sen omistaja muuttaa sitä tai pyytää muutosta"
+      },
+      "feature_goals": {
+        "name": "Tavoitteet",
+        "about": "Henkilö kertoo, mitä haluaa saavuttaa, ja avustaja pysyy siinä kierros toisensa jälkeen, tietyn kierrosmäärän ja budjetin puitteissa. Jokaisen kierroksen jälkeen lyhyt tarkistus kertoo, onko se saavutettu.",
+        "value_on": "Päällä: avustaja jatkaa itsestään, kunnes tavoite on saavutettu",
+        "value_off": "Pois päältä: mikään tavoite ei jatku, ja jokainen pyyntö päättyy vastaukseensa"
       },
       "feature_mcp_screens": {
         "name": "Yhdistettyjen palveluiden näytöt",
@@ -13209,6 +13562,8 @@
       "apps_new_versions": "Etsitään sovellusten ja taitojen uusia versioita",
       "agent_import_run": "Tuodaan toisesta avustajasta",
       "agent_import_undo": "Poistetaan tuonnin tuomat tiedot",
+      "automations_care": "Etsitään parannettavia automaatioita",
+      "automations_care_one": "Automaation tarkkailu",
       "backups_make": "Varmuuskopioidaan jäsenen tiedot",
       "backups_restore": "Palautetaan jäsenen varmuuskopio",
       "apps_publications_check": "Kysytään luettelolta, mitä se päätti",
@@ -13218,11 +13573,14 @@
       "browser": "Avustajan selain",
       "calendar_sync": "Kalenterin synkronointi",
       "chat_receive": "Tiedostot lähetetty chat-sovelluksesta",
+      "contacts_sync": "Osoitekirjojen lukeminen",
       "domains_recheck": "Tarkistetaan verkkotunnukset",
       "files_migrate": "Siirretään tiedostoja toiseen tallennustilaan",
       "files_purge": "Tyhjennetään roskakori",
       "files_scan": "Tiedoston virustarkistus",
       "github_push_drafts": "Valmistellaan vastauksia GitHubissa",
+      "goals_check": "Tavoitteen tarkistus",
+      "goals_tick": "Jatkettavat tavoitteet",
       "habits_draft": "Sähköpostiluonnoksen vertaaminen lähetettyyn",
       "installs_count": "Asennusten määrä",
       "learning_reflect": "Oppiminen pyynnöstä",
@@ -13241,9 +13599,12 @@
       "manager_update": "Bragnanin päivitys",
       "mcp_events": "Kysytään yhdistetyiltä palveluilta, mitä uutta",
       "memory_embed": "Valmistellaan muistihakua",
+      "memory_folders": "Muistissa pidetyt kansiot",
       "memory_ingest": "Luetaan tiedostoa muistia varten",
       "memory_install_model": "Asennetaan muistihakumalli",
       "memory_sweep": "Siivotaan muistia",
+      "memory_tidy": "Kenen muistia tarkistetaan",
+      "memory_tidy_one": "Muistin tarkistaminen",
       "models_refresh": "Luet uudelleen, mitä malleja palvelusi tarjoavat",
       "notify_deliver": "Lähetetään ilmoituksia",
       "people_birthdays": "Etsitään syntymäpäiviä",

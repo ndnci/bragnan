@@ -33,7 +33,7 @@ export type MemoryTab = "memories" | "topics" | "documents" | "knowledge" | "gra
  * the assistant. */
 export type RequestsPage = "table" | "cards" | "canvas" | "search" | "find";
 export type FilesView = "all" | "favorites" | "trash" | "sorting";
-export type TasksView = "list" | "board" | "calendar";
+export type TasksView = "list" | "board" | "calendar" | "goals";
 export type CalendarView = "day" | "week" | "month";
 export type AppsFilter = "all" | "installed" | "updates";
 export type VaultView = "transfer" | "sources" | "payments";
@@ -206,6 +206,7 @@ const ENTRIES: Entry[] = [
     path: `/tasks/${view}`,
     read: (_, q) => ({ panel: "tasks", view, ...tasksList(q) }),
   })),
+  { path: "/tasks/goals", read: () => ({ panel: "tasks", view: "goals" }) },
   { path: "/tasks/{id}", read: ({ id }) => ({ panel: "tasks", task: id }) },
   { path: "/tables", read: () => ({ panel: "tables" }) },
   { path: "/tables/{id}", read: ({ id }) => ({ panel: "tables", table: id }) },

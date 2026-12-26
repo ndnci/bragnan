@@ -329,6 +329,7 @@
       "outgoing": "Posta in uscita",
       "server": "Server",
       "calendars": "Calendari",
+      "contacts": "Contatti",
       "drives": "Archivi online",
       "members": "Membri",
       "subscription": "Abbonamento",
@@ -1576,6 +1577,8 @@
       "mismatch": "Non corrisponde.",
       "count": "Numero di elementi errato.",
       "taken": "Questo nome è già usato.",
+      "folder_kept": "Questa cartella è già mantenuta aggiornata.",
+      "folders_full": "Mantieni già {$keptFolders} cartelle aggiornate. Rimuovine prima una.",
       "not_member": "Questa persona non è membro dello spazio.",
       "cycle": "Le attività si attenderebbero a vicenda.",
       "loop": "Un’attività non può stare dentro sé stessa.",
@@ -1682,6 +1685,7 @@
       "rejected": "Il server di posta ha rifiutato questo messaggio.",
       "not_image": "Scegli un’immagine PNG, JPEG o WebP.",
       "not_calendar": "Nessun calendario trovato a questo indirizzo.",
+      "not_contacts": "Nessun contatto trovato lì.",
       "not_found": "Non è stato trovato nulla a questo indirizzo.",
       "admin_only": "Solo un amministratore può farlo.",
       "unsupported_folder": "Questo archivio non può farlo con una cartella.",
@@ -1951,6 +1955,12 @@
         "name_new": "Nuovo nome",
         "title_new": "Nuovo titolo",
         "text_new": "Nuovo testo",
+        "words_now": "Parole che la avviano ora",
+        "words_new": "Nuove parole che la avviano",
+        "only_new_on": "Avviso solo quando c’è qualcosa di nuovo",
+        "only_new_off": "Avviso ogni volta",
+        "once_a_day_on": "Al massimo una volta al giorno",
+        "once_a_day_off": "Ogni volta che le parole vengono pronunciate",
         "browser": "Browser",
         "site": "Sito",
         "page_to_open": "Pagina da aprire",
@@ -2764,6 +2774,97 @@
         "internal": "Si è verificato un errore durante la lettura di questo documento. Riprova."
       }
     },
+    "folders": {
+      "title": "Cartelle mantenute aggiornate",
+      "intro": "Scegli una cartella di uno dei tuoi archivi online: i suoi documenti, e quelli delle cartelle al suo interno, sono nella memoria di Bragnan per essere cercati e citati. Bragnan la ricontrolla ogni {$keptHours} ore: legge cosa è cambiato, e dimentica ciò che ha lasciato la cartella un giorno dopo. I tuoi file non vengono mai modificati.",
+      "add": "Scegli una cartella",
+      "off": "Un amministratore ha disattivato questa funzione: le cartelle non vengono più controllate. Quanto già letto rimane in memoria.",
+      "none": "Nessuna cartella ancora.",
+      "states": {
+        "ready": "Aggiornata",
+        "reading": "Lettura in corso…",
+        "trying": "Riproverà più tardi",
+        "paused": "In attesa",
+        "stopped": "Abbandonato"
+      },
+      "statesInfo": {
+        "ready": "Tutto ciò che poteva essere letto è in memoria.",
+        "reading": "I documenti vengono letti pochi alla volta, ogni pochi minuti.",
+        "trying": "L'ultimo controllo è fallito. Bragnan riprova da solo, sempre più tardi.",
+        "paused": "Per ora nulla di nuovo entra nella tua memoria, quindi la cartella aspetta.",
+        "stopped": "Ha fallito troppe volte. Bragnan la controlla di nuovo solo quando premi «Controlla ora»."
+      },
+      "documents": "{count, plural, =0 {nessun documento} one {# documento} other {# documenti}}",
+      "skipped": "{count, plural, one {# non letto} other {# non letti}}",
+      "waiting": "{count, plural, one {# ancora da leggere} other {# ancora da leggere}}",
+      "seen": "controllato il {date}",
+      "why": {
+        "needs_sign_in": "L'archivio online ti chiede di accedere di nuovo.",
+        "not_found": "Questa cartella, o il suo archivio online, non esiste più.",
+        "unreachable": "L'archivio online non risponde.",
+        "forgetting": "«Non ricordare nulla per ora» è attivo nella tua memoria.",
+        "failed": "L'archivio online ha rifiutato o ha risposto con qualcosa che Bragnan non capisce."
+      },
+      "openDrives": "Apri i tuoi archivi online",
+      "truncated": "Questa cartella contiene più di quanto Bragnan mantenga: al massimo {$keptDocuments} documenti e {$keptMb} MB. Scegli invece le cartelle al suo interno che ti interessano.",
+      "check": "Controlla ora",
+      "checking": "Bragnan lo sta guardando ora.",
+      "remove": "Rimuovi",
+      "removeTitle": "Rimuovi una cartella",
+      "removeIntro": "Bragnan non controlla più «{name}». Niente cambia nel tuo archivio online.",
+      "forget": "Dimentica anche i suoi documenti",
+      "forgetHint": "Altrimenti restano in memoria come sono oggi e puoi ancora dimenticarli uno per uno.",
+      "removed": "Cartella rimossa.",
+      "addTitle": "Scegli una cartella",
+      "addIntro": "Apri la cartella che desideri, poi mantienila. Vengono letti PDF, Word, Excel, PowerPoint, testi, pagine web ed email; immagini, suoni e video no.",
+      "noDrive": "Collega prima un archivio online: Google Drive, OneDrive, Dropbox, WebDAV, Nextcloud o archiviazione S3.",
+      "drive": "Archivio online",
+      "noFolderInside": "Nessuna cartella all'interno di questa.",
+      "filesHere": "{count, plural, =0 {Nessun file direttamente in questa cartella.} one {# file direttamente in questa cartella.} other {# file direttamente in questa cartella.}}",
+      "topic": "Argomento",
+      "topicHint": "I suoi documenti vengono archiviati con questo argomento.",
+      "noTopic": "Nessuno",
+      "wholeDrive": "Sei nella radice del drive: tutto ciò che contiene verrebbe letto. Spesso una cartella è una scelta migliore.",
+      "already": "Questa cartella è già mantenuta aggiornata.",
+      "keep": "Mantieni «{name}»",
+      "added": "I suoi documenti saranno in memoria tra pochi minuti."
+    },
+    "tidy": {
+      "title": "Riordina",
+      "intro": "Bragnan ha esaminato ciò che ricorda di te. Nulla cambia finché non rispondi.",
+      "introDone": "Ciò che Bragnan ha messo insieme di recente. Puoi separarlo per {$tidyUndoDays} giorni.",
+      "look": "Guarda ora",
+      "looking": "Bragnan esamina la tua memoria. Ci vuole un minuto.",
+      "nothing": "Niente da riordinare.",
+      "same": "Questi dicono la stessa cosa",
+      "past": "Questo è finito",
+      "unsure": "Bragnan non era sicuro, e questo non è mai servito",
+      "asOne": "Tenuto come uno",
+      "merge": "Unisci",
+      "apart": "Lasciali separati",
+      "forget": "Dimentica",
+      "keep": "Tienilo",
+      "merged": "Uniti.",
+      "forgotten": "Dimenticato.",
+      "kept": "Lasciato com'è.",
+      "done": "Uniti",
+      "doneByItself": "Uniti da Bragnan",
+      "doneInfo": "Questi ricordi sono diventati uno. Quelli precedenti sono conservati dietro di esso.",
+      "undo": "Separa",
+      "undone": "Ogni ricordo è tornato com'era."
+    },
+    "tidySetting": {
+      "title": "Riordinare la tua memoria",
+      "about": "Una volta a settimana, Bragnan esamina ciò che ricorda di te: cosa dice la stessa cosa due volte, cosa si contraddice, cosa è finito. Lo trovi in cima alla tua memoria. Niente viene mai dimenticato senza di te.",
+      "label": "Quando i ricordi dicono la stessa cosa",
+      "value_propose": "Chiedimi",
+      "value_apply": "Uniscili",
+      "value_off": "Non guardare mai",
+      "hint_propose": "Rispondi a ogni proposta e puoi modificare il testo prima.",
+      "hint_apply": "Bragnan lo fa e te lo dice. Puoi separarli per {$tidyUndoDays} giorni. Ciò che proviene da un documento ti chiede ancora.",
+      "hint_off": "La tua memoria non viene esaminata.",
+      "open": "Vedi la mia memoria"
+    },
     "notes": {
       "title": "Scrivi una nota",
       "intro": "Una nota è un piccolo documento: Bragnan può cercarla e citarla.",
@@ -3006,6 +3107,13 @@
     "help": "Una alla volta e al massimo {$tasksAloneADay} in 24 ore. Ognuna è una richiesta al tuo modello e conta nel tuo budget; ciò che richiede il tuo consenso ti viene comunque chiesto. Se disattivata, vengono solo contrassegnate come «Per Bragnan».",
     "open": "Vedi le mie attività"
   },
+  "automationCare": {
+    "title": "Automazioni che migliorano",
+    "about": "Bragnan osserva cosa ti hanno dato le tue automazioni. Dopo alcune esecuzioni può proporre di dirti solo ciò che è nuovo, di eseguirsi meno spesso o di chiedere in modo più chiaro. Quando un programma continua a fallire, ne scrive una versione corretta.",
+    "label": "Proponi automazioni migliori e ripara quelle che falliscono",
+    "help": "Dopo {$automationAnswers} risposte, o {$automationFailures} fallimenti consecutivi. Nulla cambia finché non lo accetti. Ogni controllo è una breve richiesta al tuo modello e conta nel tuo budget.",
+    "open": "Vedi le mie automazioni"
+  },
   "tasks": {
     "place": "Mostra",
     "search": "Cerca",
@@ -3013,7 +3121,8 @@
     "views": {
       "list": "Elenco",
       "board": "Bacheca",
-      "calendar": "Calendario"
+      "calendar": "Calendario",
+      "goals": "Obiettivi"
     },
     "places": {
       "all": "Tutte le attività",
@@ -3802,6 +3911,71 @@
     "lastColumn": "Una colonna rimane sempre.",
     "linkedGone": "La tabella in cui si trovavano queste righe non esiste più."
   },
+  "goals": {
+    "title": "Obiettivi",
+    "one": "Obiettivo di questa risposta",
+    "intro": "Dì cosa vuoi raggiungere. Bragnan ci lavora da solo, turno dopo turno, e controlla dopo ciascuno se è stato raggiunto. Vieni avvisato quando è raggiunto o quando il tuo intervento è necessario.",
+    "new": "Nuovo obiettivo",
+    "empty": "Nessun obiettivo ancora. Inseriscine uno qui, o chiedi a Bragnan di continuare finché qualcosa non è fatto.",
+    "off": "Gli obiettivi sono disattivati su questa istanza: quelli esistenti rimangono qui, ma nessuno prosegue.",
+    "offShort": "Gli obiettivi sono disattivati su questa istanza.",
+    "all": "Tutti gli obiettivi",
+    "last": "Il suo ultimo turno",
+    "turn": "Turno {turn} di {turns}",
+    "doneWhen": "Raggiunto quando: {when}",
+    "check": "Ultimo controllo:",
+    "begin": "Inizia",
+    "begun": "Bragnan ha iniziato. Verrai avvisato quando sarà raggiunto.",
+    "open": "Apri la conversazione",
+    "answer": "Rispondi",
+    "pause": "Metti in pausa",
+    "resume": "Continua",
+    "more": "Dagli altri {$goalTurns} turni",
+    "stop": "Rinuncia",
+    "stopConfirm": "Rinunciare a questo obiettivo? Ciò che Bragnan sta facendo per esso si ferma. Quello che è già fatto rimane nella sua conversazione.",
+    "delete": "Elimina",
+    "deleteConfirm": "Rimuovere questo obiettivo dalla lista? La sua conversazione rimane.",
+    "tooMany": "{$goalsOpen} obiettivi sono già in corso. Aspetta che uno finisca o rinuncia a uno.",
+    "states": {
+      "waiting": "In attesa",
+      "working": "Al lavoro",
+      "checking": "In controllo",
+      "asking": "Richiede risposta",
+      "paused": "In pausa",
+      "reached": "Raggiunto",
+      "stopped": "Rinunciato"
+    },
+    "about": {
+      "waiting": "Il prossimo turno inizierà tra un momento, una volta che non ci sarà altro in corso in questa conversazione.",
+      "working": "Bragnan ci sta lavorando ora.",
+      "checking": "Un turno è terminato. Bragnan sta controllando se l'obiettivo è stato raggiunto.",
+      "asking": "Bragnan ha una domanda o ha bisogno del tuo consenso prima di continuare.",
+      "paused": "Non viene fatto nient'altro finché non dici di continuare.",
+      "reached": "L'ultimo controllo ha rilevato che l'obiettivo è stato raggiunto. Guarda tu stesso il risultato: un controllo può essere sbagliato.",
+      "stopped": "Hai rinunciato a questo obiettivo."
+    },
+    "why": {
+      "day_limit": "Aspetta: {$goalTurnsADay} turni sono già stati fatti per i tuoi obiettivi nelle ultime 24 ore.",
+      "budget": "Aspetta: il tuo budget è esaurito. Continua quando ce ne sarà di nuovo.",
+      "you": "Lo hai messo in pausa.",
+      "turns": "Tutti i suoi turni sono esauriti e c'è ancora qualcosa da fare.",
+      "needs_person": "Solo tu puoi aiutare ora. Rispondi nella sua conversazione, poi lascialo continuare.",
+      "failed": "Un turno è fallito. Apri la conversazione per vedere il motivo, poi lascialo continuare.",
+      "unchecked": "L'ultimo turno non ha potuto essere controllato, quindi Bragnan si è fermato piuttosto che continuare alla cieca.",
+      "role": "Il tuo ruolo non permette a Bragnan di lavorare da solo."
+    },
+    "form": {
+      "goal": "Cosa vuoi raggiungere?",
+      "goalHint": "Bragnan lo rilegge a ogni turno: dì tutto ciò che conta.",
+      "goalExample": "Confronta le dieci bici elettriche adatte a un tragitto di 15 km e scrivi una tabella di esse",
+      "when": "Come si saprà che è stato raggiunto?",
+      "whenHint": "Funziona meglio qualcosa di verificabile: un file, un numero, una lista completa.",
+      "whenExample": "La tabella è nei miei file, con un prezzo e un peso per ogni bicicletta",
+      "turns": "Turni al massimo",
+      "turnsHint": "Da 1 a {$goalTurnsMost}. Ognuno costa come una richiesta.",
+      "needsGoal": "Prima di tutto, indica cosa vuoi raggiungere."
+    }
+  },
   "inbox": {
     "label": "Notifiche",
     "labelCount": "{count, plural, one {Notifiche: # nuova} other {Notifiche: # nuove}}",
@@ -3835,7 +4009,8 @@
         "approval": "Programma da approvare",
         "wake_limit": "Automazione: limite di risvegli raggiunto",
         "result": "Risultato dell'automazione",
-        "paused": "Automazione in pausa"
+        "paused": "Automazione in pausa",
+        "proposal": "Modifica proposta per un'automazione"
       },
       "file": {
         "quarantined": "File in quarantena"
@@ -3891,6 +4066,10 @@
       },
       "subject": {
         "digest": "Riepilogo giornaliero"
+      },
+      "goal": {
+        "reached": "Obiettivo raggiunto",
+        "paused": "Obiettivo in pausa"
       }
     },
     "allRead": "Hai letto tutto.",
@@ -4106,7 +4285,8 @@
       "github_comment": "Quando qualcuno commenta su GitHub",
       "table_row_added": "Quando viene aggiunta una riga a una tabella",
       "table_value_set": "Quando una colonna di una tabella assume un valore",
-      "mcp_event": "Quando accade qualcosa in un servizio collegato"
+      "mcp_event": "Quando accade qualcosa in un servizio collegato",
+      "words_said": "Quando scrivo certe parole a Bragnan"
     },
     "when": {
       "hourly": "{interval, plural, one {Ogni ora} other {Ogni # ore}} al minuto {minute}",
@@ -4119,7 +4299,8 @@
       "manual": "A mano",
       "minutes": "{count, plural, one {Ogni minuto} other {Ogni # minuti}}",
       "service": "Quando «{event}» accade in {service}",
-      "serviceGone": "Quando «{event}» accade in un servizio che non è più collegato"
+      "serviceGone": "Quando «{event}» accade in un servizio che non è più collegato",
+      "words": "Quando scrivi: {words}"
     },
     "concurrency": {
       "skip": "Salta se ancora in corso",
@@ -4157,9 +4338,15 @@
       "days": "Giorni della settimana",
       "timezone": "Fuso orario",
       "event": "Evento",
+      "words": "Parole",
+      "wordsHelp": "Fino a {$automationWords} parole o brevi frasi, ciascuna seguita da Invio. Una di esse in un messaggio che scrivi a Bragnan è sufficiente. Ciascuna conta come viene scritta: aggiungi il plurale se lo usi. Nessun modello le legge, quindi aspettare non costa nulla.",
+      "wordsPlaceholder": "visto, passaporto",
+      "onceADay": "Al massimo una volta al giorno, indipendentemente da quante volte le scrivo",
       "eventPriority": "Solo per la priorità",
       "prompt": "Richiesta a Bragnan",
       "promptHelp": "Viene eseguita come un tuo messaggio, con i tuoi permessi; le azioni delicate chiedono comunque prima.",
+      "onlyNew": "Avvisami solo quando c'è qualcosa di nuovo",
+      "onlyNewHelp": "Bragnan confronta con ciò che ti ha detto l'ultima volta. Quando non è cambiato nulla, l'esecuzione rimane nella cronologia e non vieni disturbato.",
       "title": "Titolo",
       "titleHelp": "'{date}' diventa la data dell'esecuzione.",
       "rowHelp": "Il nome di una colonna tra parentesi graffe, come '{Azienda}', diventa ciò che la riga dice lì, nel titolo e nel testo.",
@@ -4326,6 +4513,7 @@
       "newVersionTitle": "«{name}»: approvi la versione {version}?",
       "waiting": "Ti aspetta",
       "waitingInfo": "Niente di nuovo parte prima della tua approvazione. Fino ad allora la versione già approvata, se c'è, continua a girare.",
+      "whyNew": "Perché c'è una nuova versione",
       "approveHint": "Approvando, questo programma viene eseguito secondo la sua pianificazione, raggiunge solo questi siti e riattiva Bragnan come scritto sopra. Ogni modifica ti chiede di nuovo, a meno che tu non scelga 'Sempre'.",
       "approve": "Approva",
       "approvedAlways": "Approvato. Le versioni successive vengono eseguite senza chiederti, entro questi limiti.",
@@ -4345,6 +4533,31 @@
       "runs": "Attivo",
       "runsInfo": "Questa è la versione in esecuzione. Una nuova versione la sostituisce dopo la tua approvazione, o automaticamente se lo hai permesso qui sotto.",
       "nothingApproved": "Nessun programma è approvato: questa automazione non parte."
+    },
+    "proposal": {
+      "title": "Un «{name}» migliore?",
+      "badge": "Modifica proposta",
+      "waiting": "Ti aspetta",
+      "info": "Bragnan ha esaminato le ultime esecuzioni di questa automazione e propone di modificarla. Nulla cambia finché non accetti.",
+      "tells": "Ne vieni a conoscenza",
+      "everyTime": "Ogni volta",
+      "onlyNew": "Solo quando c'è qualcosa di nuovo",
+      "now": "Ora:",
+      "proposed": "Proposto:",
+      "whyListGone": "L'elenco in cui inserisce le sue attività è stato eliminato, quindi fallisce ogni volta.",
+      "listGone": "Un elenco che è stato eliminato",
+      "inbox": "Posta in arrivo",
+      "accept": "Accetta",
+      "decline": "Rifiuta",
+      "accepted": "Accettato. L'automazione è stata modificata.",
+      "declined": "Rifiutato. L'automazione rimane com'era."
+    },
+    "trouble": {
+      "badge": "In pausa dopo fallimenti",
+      "paused": "Bragnan ha messo in pausa questa automazione",
+      "pausedAbout": "Continuava a fallire, quindi non viene più eseguita. Riaccendila una volta riparato ciò che l'ha bloccata.",
+      "failing": "Questa automazione continua a fallire",
+      "failingAbout": "Le sue ultime {$automationFailures} esecuzioni sono fallite. La cronologia qui sotto spiega perché."
     },
     "templates": {
       "title": "Nuova automazione",
@@ -4922,7 +5135,8 @@
       "import": "Importa",
       "learning": "Apprendimento da una richiesta",
       "teaching": "Scrittura di esempi",
-      "task": "Attività lasciata a Bragnan"
+      "task": "Attività lasciata a Bragnan",
+      "goal": "Turno di un obiettivo"
     },
     "steps": "{count, plural, one {# passo} other {# passi}}",
     "helpers": "{count, plural, one {# assistente} other {# assistenti}}",
@@ -10031,6 +10245,103 @@
       "too_many": "Hai collegato il numero massimo di account di calendario."
     }
   },
+  "contacts": {
+    "title": "Contatti",
+    "intro": "Le rubriche che colleghi. Il tuo assistente trova un indirizzo, un numero o un compleanno quando nomini qualcuno. Legge soltanto: non viene mai modificato nulla.",
+    "off": "Un amministratore ha disattivato le rubriche su questa istanza. Non viene letto nulla e il tuo assistente non le vede. Puoi comunque rimuovere le tue.",
+    "offShort": "Disattivate su questa istanza.",
+    "notSetUp": "L'accesso con questo servizio non è ancora configurato su questa istanza.",
+    "adminSetUp": "Google o Outlook possono essere offerti qui una volta che questo Bragnan è registrato con loro, cosa che fai una volta, in Amministrazione, Servizi collegati. CardDAV e file funzionano ora.",
+    "askAdmin": "Google e Outlook necessitano che un amministratore configuri l'accesso su questa istanza. CardDAV e file funzionano ora.",
+    "add": {
+      "carddav": "iCloud o CardDAV",
+      "file": "File vCard"
+    },
+    "kinds": {
+      "google": "Google",
+      "microsoft": "Outlook",
+      "carddav": "CardDAV",
+      "file": "File"
+    },
+    "empty": "Nessuna rubrica ancora. Collegane una sopra o fornisci il file che il tuo telefono esporta.",
+    "count": "{count, plural, =0 {nessun contatto} one {# contatto} other {# contatti}}",
+    "synced": "letto {date}",
+    "given": "fornito {date}",
+    "imported": "{count, plural, =0 {Nessun contatto ancora.} one {# contatto letto.} other {# contatti letti.}}",
+    "status": {
+      "ok": "Funzionante",
+      "error": "Problema",
+      "file": "Letto una volta"
+    },
+    "statusInfo": {
+      "ok": "L'ultimo controllo è riuscito. Bragnan legge questa rubrica di nuovo ogni poche ore.",
+      "error": "L'ultimo controllo è fallito. Bragnan attende più a lungo dopo ogni fallimento e si ferma dopo alcuni giorni finché non lo richiedi.",
+      "file": "Un file non cambia da solo: fornisci quello nuovo per aggiornarlo."
+    },
+    "problems": {
+      "auth_failed": "Il servizio ha rifiutato questo nome utente e password. Usa una password per app.",
+      "unreachable": "Il servizio non ha risposto.",
+      "needs_sign_in": "L'accesso è terminato: accedi di nuovo per mantenere aggiornati questi contatti.",
+      "not_allowed": "Questo indirizzo non è consentito da questo server.",
+      "not_contacts": "Nessuna rubrica trovata a questo indirizzo.",
+      "too_large": "Questa rubrica è troppo grande per essere letta.",
+      "protocol": "Il servizio ha risposto in modo inaspettato.",
+      "refused": "Il servizio ha rifiutato di fornire i contatti. Un amministratore potrebbe dover attivare la sua API dei contatti.",
+      "other": "L'ultimo controllo è fallito."
+    },
+    "givenUp": "Bragnan non prova più da solo: usa «Leggi di nuovo» una volta riparato.",
+    "signInAgain": "Accedi di nuovo",
+    "syncNow": "Leggi di nuovo",
+    "syncedNow": "{count, plural, =0 {Letto di nuovo: nessun contatto.} one {Letto di nuovo: # contatto.} other {Letto di nuovo: # contatti.}}",
+    "replaceFile": "Fornisci un nuovo file",
+    "edit": "Modifica",
+    "delete": "Rimuovi",
+    "deleteConfirm": "Rimuovere {name} da Bragnan? I contatti sul servizio non vengono modificati.",
+    "deleteFileConfirm": "Rimuovere {name} e i suoi contatti da Bragnan? Il tuo file non viene modificato.",
+    "label": "Nome in Bragnan",
+    "labelHint": "Mostrato accanto a ogni contatto, per sapere da dove proviene.",
+    "checkAndAdd": "Controlla e aggiungi",
+    "editTitle": "Modifica {name}",
+    "newPassword": "Nuova password per app",
+    "newPasswordHint": "Lascia vuoto per mantenere quella corrente. Il server controlla prima quella nuova.",
+    "carddav": {
+      "title": "Collega una rubrica",
+      "service": "Servizio",
+      "presets": {
+        "icloud": "iCloud",
+        "fastmail": "Fastmail",
+        "nextcloud": "Nextcloud",
+        "other": "Un altro server CardDAV"
+      },
+      "help": {
+        "icloud": "Usa la tua email dell'account Apple e una password specifica per l'app creata su account.apple.com, in Accesso e Sicurezza.",
+        "fastmail": "Usa il tuo login Fastmail e una password per l'app creata in Impostazioni, Privacy e Sicurezza, con accesso ai contatti.",
+        "nextcloud": "Usa il tuo nome utente Nextcloud e una password per l'app creata in Impostazioni personali, Sicurezza.",
+        "other": "Fornisci l'indirizzo del server (o quello di una rubrica), il tuo nome utente e una password. Bragnan trova le rubriche."
+      },
+      "url": "Indirizzo del server",
+      "urlHint": "Il server, il tuo principal o una rubrica.",
+      "nextcloudUrl": "Il tuo indirizzo Nextcloud seguito da /remote.php/dav",
+      "username": "Nome utente",
+      "password": "Password per l'app",
+      "passwordHint": "Conservata crittografata, mai più mostrata."
+    },
+    "look": {
+      "title": "Cosa contengono",
+      "intro": "Cosa trova il tuo assistente. Accenti e maiuscole non contano, e un numero viene trovato comunque sia scritto.",
+      "field": "Un nome, un'organizzazione, un indirizzo o un numero",
+      "nobody": "Nessuno corrisponde.",
+      "none": "Queste rubriche sono vuote.",
+      "more": "Ce ne sono altre: cerca per trovarle."
+    },
+    "outcome": {
+      "refused": "Accesso effettuato, ma il servizio ha rifiutato di fornire i contatti. Un amministratore potrebbe dover attivare la sua API dei contatti.",
+      "unreachable": "Accesso effettuato, ma il servizio contatti non ha risposto. Riprova più tardi.",
+      "needs_sign_in": "Il servizio contatti non ha accettato l'accesso. Riprova.",
+      "protocol": "Accesso effettuato, ma il servizio contatti ha risposto in modo inaspettato.",
+      "too_many": "Hai collegato il numero massimo consentito di rubriche."
+    }
+  },
   "drives": {
     "title": "Archivi online",
     "intro": "I tuoi archivi online, accanto ai file di Bragnan. Ognuno è solo tuo: nessun altro, né il suo assistente, lo vede, a meno che un amministratore condivida il proprio. Sfogliali in File; il tuo assistente li legge e ti chiede prima di cambiare qualcosa.",
@@ -10991,6 +11302,8 @@
       "change_setting": "Cambiare un’impostazione",
       "confirm_credential": "Confermare un nuovo accesso",
       "create_automation": "Creare un’automazione",
+      "read_automation": "Leggi un'automazione",
+      "change_automation": "Modifica un'automazione",
       "set_morning_brief": "Imposta il riepilogo mattutino",
       "create_automation_script": "Scrivere un programma di automazione",
       "create_credential": "Salvare un nuovo accesso",
@@ -11103,11 +11416,13 @@
       "save_rows": "Scrivi righe in una tabella",
       "delete_rows": "Elimina righe di una tabella",
       "change_table": "Crea o modifica una tabella",
-      "read_automation": "Leggi un'automazione",
-      "change_automation": "Modifica un'automazione",
       "my_browser_read": "Leggi pagine nel mio browser",
       "my_browser_act": "Agisci nel mio browser",
-      "my_phone": "Chiedi al mio telefono"
+      "my_phone": "Chiedi al mio telefono",
+      "find_contact": "Trova un contatto",
+      "set_goal": "Perseguire un obiettivo",
+      "list_goals": "Elencare obiettivi",
+      "change_goal": "Modificare un obiettivo"
     },
     "about": {
       "addresses_create": "Crea un alias o un indirizzo temporaneo che arriva a te.",
@@ -11145,6 +11460,8 @@
       "change_setting": "Cambia una preferenza come tema, lingua o ore di silenzio; mai la sicurezza o i permessi.",
       "confirm_credential": "Conserva il nuovo accesso se l’iscrizione è riuscita, altrimenti lo elimina.",
       "create_automation": "Prepara un lavoro a orari fissi o su un evento, dopo la tua approvazione.",
+      "read_automation": "Legge una delle tue automazioni con le sue ultime esecuzioni, per scoprire perché fallisce o come migliorarla.",
+      "change_automation": "Modifica una delle tue automazioni, dopo che l'hai approvata.",
       "set_morning_brief": "Configura, modifica o mette in pausa il tuo riepilogo mattutino, dopo che lo approvi.",
       "create_automation_script": "Scrive un piccolo programma per un’automazione; lo approvi prima tu.",
       "create_credential": "Crea una password robusta per un nuovo account e la mette nella cassaforte.",
@@ -11257,11 +11574,13 @@
       "save_rows": "Aggiunge righe a una tabella o le modifica, senza aggiungerne una due volte.",
       "delete_rows": "Elimina definitivamente le righe di una tabella.",
       "change_table": "Crea una tabella per te, o ne modifica il nome e le colonne.",
-      "read_automation": "Legge una delle tue automazioni con le sue ultime esecuzioni, per scoprire perché fallisce o come migliorarla.",
-      "change_automation": "Modifica una delle tue automazioni, dopo che l'hai approvata.",
       "my_browser_read": "Apre e legge pagine nel tuo browser, sui siti che hai consentito lì.",
       "my_browser_act": "Preme, scrive e sceglie nelle pagine del tuo browser, sui siti dove lo hai autorizzato.",
-      "my_phone": "Chiede al tuo telefono un luogo, un contatto o eventi, e tu lo invii o meno."
+      "my_phone": "Chiede al tuo telefono un luogo, un contatto o eventi, e tu lo invii o meno.",
+      "find_contact": "Trova un indirizzo, un numero o un compleanno nelle rubriche che hai collegato.",
+      "set_goal": "Persegue qualcosa che vuoi raggiungere, turno dopo turno, senza che tu debba richiederlo di nuovo.",
+      "list_goals": "Mostra gli obiettivi che Bragnan persegue per te e lo stato di ciascuno.",
+      "change_goal": "Mette in pausa un obiettivo, lo riprende, lo abbandona o modifica il numero di turni che può richiedere."
     },
     "details": {
       "addresses_create": "Crea un indirizzo sul dominio di questo server che arriva al tuo indirizzo principale: un alias con il nome che vuoi o un indirizzo temporaneo con un nome casuale, per esempio per un’iscrizione. Un indirizzo temporaneo smette di ricevere dopo il tempo indicato, da un’ora a {$addressDays} giorni. Approvi ogni indirizzo prima che esista.",
@@ -11298,7 +11617,9 @@
       "card_issue": "Crea una carta virtuale presso l’emittente che hai collegato, per un solo acquisto su un solo sito, limitata all’importo. Il modello non vede mai il numero e la carta si chiude da sola dopo l’acquisto. La approvi tu, a meno che una tua regola d’acquisto copra il sito e l’importo.",
       "change_setting": "Cambia una delle tue preferenze quando lo chiedi: tema, lingua, fuso orario, nome, voce, notifiche, ore di silenzio, immagini del browser. Ciò che protegge il tuo account, la password e questi permessi non può mai essere cambiato così.",
       "confirm_credential": "Dice com’è andata un’iscrizione: il nuovo accesso resta nella tua cassaforte se è riuscita e viene tolto se il sito l’ha rifiutata.",
-      "create_automation": "Imposta qualcosa che accade senza di te: secondo una pianificazione, una volta a una data, quando un'attività viene creata, completata o assegnata, o quando accade qualcosa in un servizio che hai connesso. Può quindi chiedere qualcosa a Bragnan, aggiungere un'attività o notificarti. Approvi ogni automazione prima che inizi.",
+      "create_automation": "Imposta qualcosa che accade senza di te: secondo una pianificazione, una volta a una data, quando un'attività viene creata, completata o assegnata, quando scrivi certe parole a Bragnan, o quando accade qualcosa in un servizio che hai collegato. Può quindi chiedere qualcosa a Bragnan, aggiungere un'attività o avvisarti. Approvi ogni automazione prima che inizi.",
+      "read_automation": "Legge una delle tue automazioni: le sue impostazioni, il suo programma, come sono terminate le sue ultime esecuzioni, cosa hanno risposto o stampato, e la modifica che attende la tua risposta. Non modifica nulla.",
+      "change_automation": "Modifica il nome, la richiesta, l'orario o le parole di un'automazione, sia che tu senta solo ciò che è nuovo, o che venga messa in pausa e riattivata. Vedi com'era e cosa diventa, e approvi ogni modifica prima che venga effettuata. Non approva mai un programma e non accetta mai per te una modifica che Bragnan propone.",
       "set_morning_brief": "Imposta l'ora e i giorni del tuo riepilogo mattutino, cosa controlla (calendario, attività, promemoria, email, la posta in arrivo di Bragnan) e cosa vuoi in più, o lo mette in pausa. Ce n'è uno per ogni persona. Approvi ogni modifica prima che venga applicata, e ogni riepilogo è una richiesta al tuo modello. Non rimuove mai il tuo riepilogo o la sua cronologia: lo fai tu nella sua schermata.",
       "create_automation_script": "Scrive un piccolo programma che tiene d’occhio qualcosa per te, come un prezzo, una disponibilità o nuove offerte di lavoro, e gira da solo a orari fissi. È isolato e raggiunge solo i siti indicati. Leggi il programma e lo approvi prima che giri per la prima volta.",
       "create_credential": "Prepara un nuovo account su un sito: crea una password sicura sul server e conserva l’accesso nella tua cassaforte. Il modello non vede mai la password; può solo farla inserire in quel sito.",
@@ -11411,11 +11732,13 @@
       "save_rows": "Aggiunge righe a una delle tue tabelle o modifica quelle esistenti: tutte, o nessuna se una è sbagliata. Una riga già presente viene modificata invece di essere aggiunta di nuovo. Ogni modifica rimane nella cronologia della riga, con la richiesta che l'ha generata. In uno spazio condiviso, gli altri la vedono. Una password o una chiave viene rifiutata.",
       "delete_rows": "Elimina definitivamente le righe di una tabella, con la loro cronologia: non possono essere recuperate. Prima vedi i nomi delle righe. Le colonne e la tabella stessa vengono eliminate solo da te, nella loro schermata.",
       "change_table": "Crea una nuova tabella con le colonne adatte a ciò che segui, o ne modifica una: il nome, le colonne, le loro scelte. Non svuota mai una cella e non elimina mai una colonna o una tabella: lo fai tu nella loro schermata.",
-      "read_automation": "Legge una delle tue automazioni: le sue impostazioni, il suo programma, come sono terminate le sue ultime esecuzioni e cosa hanno risposto o stampato. Non cambia nulla.",
-      "change_automation": "Modifica il nome, la richiesta o l'orario di un'automazione, o la mette in pausa e la riattiva. Vedi com'era e cosa diventa, e approvi ogni modifica prima che venga applicata. Non approva mai un programma.",
       "my_browser_read": "Elenca le schede che mostrano un sito che hai autorizzato, apre una pagina di tale sito in una nuova scheda e ne legge il testo. È il tuo browser: il sito ti riconosce come quando lo visiti. Solo i siti che hai scelto nell'estensione Bragnan; non vede le altre schede, la cronologia o i cookie. Ti chiede come hai scelto per ogni sito, lì o in Bragnan, e il tuo sì vale per quella richiesta, al massimo {$computerLookMinutes} minuti. Non legge mai ciò che è in un campo per una password, un codice o una carta bancaria.",
       "my_browser_act": "Preme un pulsante, compila un campo, sceglie in un elenco, scorre o torna indietro in una pagina del tuo browser, una cosa alla volta, e legge la pagina dopo ciascuna. Solo sui siti dove lo hai autorizzato, nell'estensione Bragnan. Chiede sempre: il tuo sì, nel browser o in Bragnan, vale per quella richiesta e quel sito, al massimo {$computerLookMinutes} minuti, e copre tutto ciò che fa lì per essa. Ciò che puoi fare su quel sito, può farlo anche lui: inviare, acquistare o eliminare. Una cornice intorno alla pagina indica quando funziona, con un pulsante per fermarlo. Non compila mai una password, un codice o una carta bancaria, e non invia mai un modulo che ne contenga uno: quella parte la fai tu.",
-      "my_phone": "Chiede all'app Bragnan sul tuo telefono una cosa: dove si trova, un contatto che scegli, cosa contengono i suoi calendari per al massimo {$phoneDays} giorni, o un evento da aggiungere. L'app spiega il motivo, mostra cosa verrebbe inviato e lo invia solo quando premi il pulsante: nulla viene dato da solo e funziona solo mentre usi l'app. Se non viene richiesta la tua posizione esatta, viene arrotondata a circa un chilometro. La domanda attende un giorno, poi la richiesta prosegue senza di essa."
+      "my_phone": "Chiede all'app Bragnan sul tuo telefono una cosa: dove si trova, un contatto che scegli, cosa contengono i suoi calendari per al massimo {$phoneDays} giorni, o un evento da aggiungere. L'app spiega il motivo, mostra cosa verrebbe inviato e lo invia solo quando premi il pulsante: nulla viene dato da solo e funziona solo mentre usi l'app. Se non viene richiesta la tua posizione esatta, viene arrotondata a circa un chilometro. La domanda attende un giorno, poi la richiesta prosegue senza di essa.",
+      "find_contact": "Cerca nelle rubriche che hai collegato in Il mio Bragnan, Contatti, per nome, organizzazione, indirizzo o numero: indirizzi email, numeri di telefono, organizzazione, compleanno, indirizzo postale. Legge solo: non viene modificato nulla e non viene inviato nulla a nessuno. Ciò che trova viene fornito al modello che ti risponde.",
+      "set_goal": "Bragnan mantiene il tuo obiettivo e prosegue autonomamente nella conversazione, un turno dopo l'altro. Dopo ogni turno, un breve controllo indica se l'obiettivo è stato raggiunto. Si ferma quando lo è, quando solo tu puoi aiutare, quando un turno fallisce o quando i suoi turni sono esauriti ({$goalTurns} di default, {$goalTurnsMost} al massimo). Ogni turno costa come una richiesta e conta nel tuo budget. Ti viene chiesto prima che inizi, a meno che tu non abbia deciso diversamente, e tutto ciò che richiede il tuo consenso ti viene comunque chiesto in ogni turno. Possono essere in corso fino a {$goalsOpen} obiettivi alla volta.",
+      "list_goals": "Legge i tuoi obiettivi, con quanti turni ciascuno ha utilizzato e cosa ha detto l'ultimo controllo. Non modifica nulla.",
+      "change_goal": "Solo quando lo richiedi. La pausa lascia terminare il turno in corso. La ripresa concede altri {$goalTurns} turni quando erano esauriti. Abbandonare un obiettivo interrompe ciò che sta facendo, e quanto fatto rimane nella sua conversazione. Nessun obiettivo di altri può essere visto o modificato."
     }
   },
   "notFound": {
@@ -12322,6 +12645,24 @@
         "value_on": "Attivo: scansioni e foto vengono lette",
         "value_off": "Disattivo: vengono letti solo i documenti che contengono testo"
       },
+      "feature_kept_folders": {
+        "name": "Cartelle mantenute aggiornate",
+        "about": "In Memoria, ogni persona può scegliere cartelle dei propri archivi online. I loro documenti vengono letti nella memoria di quella persona, poi riletti quando cambiano e dimenticati quando escono dalla cartella. Niente viene letto finché qualcuno non sceglie una cartella.",
+        "value_on": "Attivo: le persone possono scegliere cartelle dei propri archivi online",
+        "value_off": "Disattivo: nessuna cartella viene esaminata e ciò che è stato letto rimane"
+      },
+      "feature_memory_tidy": {
+        "name": "Riordinare la memoria",
+        "about": "Una volta a settimana, Bragnan esamina la memoria di ogni persona: cosa dice la stessa cosa due volte, cosa si contraddice, cosa è finito. Propone e ogni persona risponde, o lascia che unisca da solo ciò che dice la stessa cosa. Una breve richiesta al modello della persona, che conta nei loro limiti di spesa.",
+        "value_on": "Attivo: la memoria di ogni persona viene esaminata una volta a settimana",
+        "value_off": "Disattivo: la memoria di nessuno viene esaminata"
+      },
+      "feature_contacts": {
+        "name": "Contatti",
+        "about": "Le persone collegano le loro rubriche (Google, Outlook, iCloud e altri server CardDAV, o un file), e Bragnan trova un indirizzo o un numero quando chiedono. Legge solo. Ogni persona collega la propria, e nessun altro le vede.",
+        "value_on": "Attivo: le persone possono collegare le loro rubriche",
+        "value_off": "Disattivo: nessuna rubrica viene letta né fornita all'assistente"
+      },
       "feature_office_files": {
         "name": "File Word, Excel e PowerPoint",
         "about": "Bragnan scrive documenti Word, cartelle di lavoro Excel e presentazioni PowerPoint nei File della persona che lo richiede, su questo server e senza sandbox. Se disattivato, quelli già scritti rimangono e vengono ancora mostrati in File.",
@@ -12368,6 +12709,18 @@
         "about": "L'assistente avvia automaticamente le attività che le persone gli lasciano, una alla volta per ogni persona, e le avvisa quando possono leggere il risultato.",
         "value_on": "Attivo: un'attività lasciata a Bragnan viene eseguita senza ulteriori richieste",
         "value_off": "Disattivo: un'attività può solo essere contrassegnata per Bragnan, e nulla viene avviato automaticamente"
+      },
+      "feature_automation_care": {
+        "name": "Automazioni che migliorano",
+        "about": "L'assistente osserva cosa le automazioni delle persone hanno dato loro: propone una richiesta migliore o una pianificazione più tranquilla dopo alcune esecuzioni, e scrive una versione corretta di un programma che continua a fallire. Nulla cambia finché non accettano.",
+        "value_on": "Attivo: vengono proposte automazioni migliori e i programmi che falliscono vengono riparati",
+        "value_off": "Disattivo: un'automazione cambia solo quando il suo proprietario la modifica o lo richiede"
+      },
+      "feature_goals": {
+        "name": "Obiettivi",
+        "about": "Una persona dice cosa vuole raggiungere e l'assistente lo persegue turno dopo turno, entro un numero di turni e nel suo budget. Dopo ogni turno, un breve controllo indica se è stato raggiunto.",
+        "value_on": "Attivo: l'assistente prosegue autonomamente fino al raggiungimento dell'obiettivo",
+        "value_off": "Disattivo: nessun obiettivo prosegue e ogni richiesta termina con la sua risposta"
       },
       "feature_mcp_screens": {
         "name": "Schermate dei servizi connessi",
@@ -13209,6 +13562,8 @@
       "apps_new_versions": "Ricerca di nuove versioni di app e skill",
       "agent_import_run": "Importazione da un altro assistente",
       "agent_import_undo": "Rimozione di ciò che un'importazione ha portato",
+      "automations_care": "Alla ricerca di automazioni da migliorare",
+      "automations_care_one": "Controllo di un'automazione",
       "backups_make": "Backup dei dati di un membro",
       "backups_restore": "Ripristino del backup di un membro",
       "apps_publications_check": "Chiedere al catalogo cosa ha deciso",
@@ -13218,11 +13573,14 @@
       "browser": "Browser dell'assistente",
       "calendar_sync": "Sincronizzazione calendario",
       "chat_receive": "File inviati da un'app di chat",
+      "contacts_sync": "Lettura delle rubriche",
       "domains_recheck": "Controllo dei domini",
       "files_migrate": "Spostamento file in un altro archivio",
       "files_purge": "Svuotamento del cestino",
       "files_scan": "Controllo antivirus di un file",
       "github_push_drafts": "Preparazione risposte su GitHub",
+      "goals_check": "Verifica di un obiettivo",
+      "goals_tick": "Obiettivi da proseguire",
       "habits_draft": "Confronto di una bozza di email con ciò che è stato inviato",
       "installs_count": "Conteggio delle installazioni",
       "learning_reflect": "Apprendimento da una richiesta",
@@ -13241,9 +13599,12 @@
       "manager_update": "Aggiornamento di Bragnan",
       "mcp_events": "Chiedere ai servizi connessi cosa c'è di nuovo",
       "memory_embed": "Preparazione della ricerca in memoria",
+      "memory_folders": "Cartelle mantenute in memoria",
       "memory_ingest": "Lettura di un file per la memoria",
       "memory_install_model": "Installazione del modello di ricerca in memoria",
       "memory_sweep": "Pulizia della memoria",
+      "memory_tidy": "Trovare di chi esaminare la memoria",
+      "memory_tidy_one": "Esaminare una memoria",
       "models_refresh": "Rileggere quali modelli offrono i tuoi servizi",
       "notify_deliver": "Invio notifiche",
       "people_birthdays": "Ricerca compleanni",

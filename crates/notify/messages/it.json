@@ -106,6 +106,9 @@
   "skill_change_title": "Un miglioramento da rivedere: {skill}",
   "skill_merge_title": "Due skill da unire: {skill}",
   "skill_retire_title": "Una skill non più utilizzata: {skill}",
+  "memory_tidy_title": "La tua memoria è stata esaminata",
+  "memory_tidy_asked": "In attesa della tua risposta: {count}",
+  "memory_tidy_done": "Raggruppati, perché dicevano la stessa cosa: {count}",
   "training_ready_title": "Addestramento completato: {name}",
   "training_better": "Il modello funziona meglio di un'ipotesi su righe mai viste. Aprilo per leggere il suo rapporto e utilizzarlo.",
   "training_unsure": "Con questa tabella, non si può affermare che il modello funzioni meglio di un'ipotesi. Il suo rapporto spiega perché.",
@@ -131,6 +134,9 @@
   "mcp_body": "Il tuo assistente propone di connetterlo. Leggi dove si trova e perché, poi connettilo o rifiuta.",
   "script_title": "{name}: un programma attende la tua approvazione",
   "script_body": "Leggilo in Automazioni, con i siti che può raggiungere, poi approvalo o no.",
+  "automation_proposal_title": "{name}: è stata proposta una modifica",
+  "automation_list_gone": "La lista in cui l'automazione inserisce le sue attività è stata eliminata, quindi fallisce ogni volta. Le sue attività possono invece finire nella tua casella di posta.",
+  "nothing_new": "Niente di nuovo.",
   "views": {
     "yes": "Sì",
     "no": "No",
@@ -300,5 +306,15 @@
     "worked": "Da leggere: {title}",
     "unfinished": "Non finita: {title}",
     "unfinished_body": "Qualcosa mi ha fermato prima della fine. Apri l'attività per vedere cosa è successo, o per farmi riprovare."
+  },
+  "goal": {
+    "begin": "Lavora verso questo obiettivo: {goal}",
+    "go_on": "Continua verso questo obiettivo (turno {turn} di {turns}): {goal}",
+    "when": "Viene raggiunto quando: {when}",
+    "reached": "Obiettivo raggiunto: {goal}",
+    "paused": "Obiettivo in pausa: {goal}",
+    "turns": "Tutti i suoi turni sono esauriti. Apri l'obiettivo per dargliene altri.",
+    "failed": "Qualcosa è andato storto, quindi mi sono fermato lì. Apri l'obiettivo per vedere cosa è successo, o per farmi continuare.",
+    "see": "Apri la sua conversazione per vedere il risultato."
   }
 }

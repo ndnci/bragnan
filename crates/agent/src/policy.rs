@@ -130,6 +130,15 @@ pub async fn read_outside_content(tx: &mut Tx, root: Uuid, tools: &[String]) -> 
                      WHERE r.id = $1 AND ar.outside_content)
              -- Told, handed or given as a result by a request that had read some (ADR-0173).
              OR EXISTS (SELECT 1 FROM run_words w WHERE w.run_id = $1 AND w.outside)
+             -- What an earlier turn of the same goal took in (ADR-0193): nobody looked at it in between.
+             OR EXISTS (
+                    SELECT 1 FROM goal_turns now JOIN goal_turns before ON before.goal_id = now.goal_id
+                                                                       AND before.turn < now.turn
+                      JOIN runs r ON r.id = before.run_id OR r.parent_run_id = before.run_id
+                     WHERE now.run_id = $1
+                       AND (EXISTS (SELECT 1 FROM run_steps s WHERE s.run_id = r.id AND s.kind = 'tool'
+                                       AND s.status IN ('succeeded', 'failed') AND s.tool = ANY ($2))
+                            OR EXISTS (SELECT 1 FROM message_attachments a WHERE a.message_id = r.input_message_id)))
              -- Written in a chat while Bragnan used the person's mouse and keyboard: it may have written it there itself.
              OR EXISTS (
                     SELECT 1 FROM runs r JOIN chat_runs c ON c.run_id = r.id

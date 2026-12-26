@@ -98,6 +98,8 @@ pub const CATALOG: &[Setting] = &[
     setting("tasks_alone", "agent", "tasksAlone.label", "Bragnan begins by itself the tasks the person leaves to it, one at a time. Off: they are only marked “For Bragnan”, and it does one when they ask.", TOGGLE),
     setting("urgent", "agent", "urgent.setting.label", "Which of the person's other requests stop while one they marked as urgent works; they go on by themselves after it. all: every one of them. needed: as few as it takes for the urgent one to start at once. off: no request can be marked as urgent.", Kind::Choice { values: &URGENT }),
     setting("requests_together", "agent", "together.setting.label", "The person's requests work together: you see the others, tell one what it needs, wait for the result of another and hand work over to a new one. Off, each request works alone.", TOGGLE),
+    setting("automation_care", "agent", "automationCare.label", "Bragnan looks after the person's automations: after a few runs it proposes a better request or a calmer schedule, and it writes a corrected version of a program that keeps failing. Nothing changes before they accept.", TOGGLE),
+    setting("memory_tidy", "agent", "memory.tidySetting.label", "What Bragnan does when it looks over the memory once a week: `propose`: the person answers each proposal; `apply`: memories that say the same are put together at once, and this can be undone; `off`: nothing. Nothing is ever forgotten without the person.", Kind::Choice { values: &bragnan_identity::preferences::MEMORY_TIDY }),
     setting("shortcuts", "general", "header.shortcuts", "Buttons in the bar at the top, between the search and the notifications, for rows of the avatar's menu. The person adds or removes one with the eye of its row in that menu, not on the Profile screen.", Kind::Shortcuts),
     setting("timezone", "general", "settings.timezone", "Time zone for dates, reminders and quiet hours.", Kind::TimeZone),
     // Voice.
@@ -131,6 +133,7 @@ pub const CATALOG: &[Setting] = &[
     setting("budgets", "budgets", "settings.budgets.title", "Spending limits and usage.", SCREEN),
     setting("email_accounts", "email", "settings.tabs.email", "Email accounts Bragnan reads and writes.", SCREEN),
     setting("calendar_accounts", "calendars", "settings.tabs.calendars", "Calendars connected to Bragnan, and which ones are shown.", SCREEN),
+    setting("contact_accounts", "contacts", "settings.tabs.contacts", "Address books connected to Bragnan (Google, Outlook, iCloud and other CardDAV servers, a vCard file), read only, and what is in them.", SCREEN),
     setting("own_addresses", "addresses", "settings.tabs.addresses", "The person's own addresses on this server's domain: main address, aliases, temporary addresses.", SCREEN),
     setting("chat_apps", "chats", "settings.tabs.chats", "Chats linked to Bragnan (Telegram, WhatsApp, Discord…), and the groups and topics where it answers: every message or only when mentioned, and which topic of the memory each one is about.", SCREEN),
     setting("workshop", "workshop", "settings.tabs.workshop", "The software Bragnan installed for the person, the space it takes, its snapshots, starting over.", SCREEN),
@@ -268,6 +271,8 @@ impl Snapshot {
             "tasks_alone" => json!(u.preferences.tasks_alone),
             "urgent" => json!(u.preferences.urgent),
             "requests_together" => json!(u.preferences.together),
+            "automation_care" => json!(u.preferences.automation_care),
+            "memory_tidy" => json!(u.preferences.memory_tidy),
             "shortcuts" if u.preferences.header.is_empty() => json!("none"),
             "shortcuts" => json!(u.preferences.header.join(", ")),
             "timezone" => json!(u.timezone),
@@ -449,6 +454,8 @@ pub async fn change(db: &Db, scope: Scope, id: &str, value: &Value) -> Result<Ch
         | "tasks_alone"
         | "urgent"
         | "requests_together"
+        | "automation_care"
+        | "memory_tidy"
         | "shortcuts"
         | "timezone" => {
             let mut u = ProfileUpdate::default();
@@ -532,6 +539,18 @@ pub async fn change(db: &Db, scope: Scope, id: &str, value: &Value) -> Result<Ch
                 "tasks_alone" => {
                     u.preferences = Some(PreferencesUpdate {
                         tasks_alone: Some(on),
+                        ..PreferencesUpdate::default()
+                    });
+                }
+                "automation_care" => {
+                    u.preferences = Some(PreferencesUpdate {
+                        automation_care: Some(on),
+                        ..PreferencesUpdate::default()
+                    });
+                }
+                "memory_tidy" => {
+                    u.preferences = Some(PreferencesUpdate {
+                        memory_tidy: Some(text),
                         ..PreferencesUpdate::default()
                     });
                 }

@@ -287,6 +287,7 @@ async fn no_table_is_forgotten() {
         "calendar_events",
         "card_limits",
         "chunks",
+        "contacts",
         "conversations",
         "data_pins",
         "data_rows",

@@ -329,6 +329,7 @@
       "outgoing": "外发邮件",
       "server": "服务器",
       "calendars": "日历",
+      "contacts": "联系人",
       "drives": "云盘",
       "members": "成员",
       "subscription": "订阅",
@@ -1576,6 +1577,8 @@
       "mismatch": "不匹配。",
       "count": "项目数量错误。",
       "taken": "此名称已被使用。",
+      "folder_kept": "此文件夹已保持最新。",
+      "folders_full": "您已保持 {$keptFolders} 个文件夹最新。请先移除一个。",
       "not_member": "此人不是工作区的成员。",
       "cycle": "这将导致任务相互等待。",
       "loop": "任务不能包含自身。",
@@ -1682,6 +1685,7 @@
       "rejected": "邮件服务器拒绝了此消息。",
       "not_image": "请选择 PNG、JPEG 或 WebP 图片。",
       "not_calendar": "在此地址未找到日历。",
+      "not_contacts": "未找到联系人。",
       "not_found": "在此地址未找到任何内容。",
       "admin_only": "只有管理员才能执行此操作。",
       "unsupported_folder": "此驱动器无法对文件夹执行该操作。",
@@ -1951,6 +1955,12 @@
         "name_new": "新名称",
         "title_new": "新标题",
         "text_new": "新文本",
+        "words_now": "当前的触发词",
+        "words_new": "新的触发词",
+        "only_new_on": "仅在有新内容时通知",
+        "only_new_off": "每次均通知",
+        "once_a_day_on": "每天最多一次",
+        "once_a_day_off": "每次说到这些词时",
         "browser": "浏览器",
         "site": "站点",
         "page_to_open": "要打开的页面",
@@ -2764,6 +2774,97 @@
         "internal": "读取此文档时发生内部错误。请重试。"
       }
     },
+    "folders": {
+      "title": "保持最新的文件夹",
+      "intro": "选择您某个云盘中的一个文件夹：其中的文档及其子文件夹中的文档将存入 Bragnan 的记忆，以便搜索和引用。Bragnan 每 {$keptHours} 小时重新检查一次：它会读取更改的内容，并在一天后忘记已移出文件夹的内容。您的文件不会被更改。",
+      "add": "选择一个文件夹",
+      "off": "管理员已关闭此功能：不再检查文件夹。已读取的内容仍保留在记忆中。",
+      "none": "暂无文件夹。",
+      "states": {
+        "ready": "最新",
+        "reading": "读取中…",
+        "trying": "稍后重试",
+        "paused": "等待中",
+        "stopped": "已放弃"
+      },
+      "statesInfo": {
+        "ready": "所有可读取的内容已在记忆中。",
+        "reading": "文档每隔几分钟分批读取。",
+        "trying": "上次检查失败。Bragnan 会自行重试，间隔时间逐渐延长。",
+        "paused": "目前没有新内容进入记忆，因此文件夹处于等待状态。",
+        "stopped": "失败次数过多。仅当您点击“立即检查”时，Bragnan 才会重新检查。"
+      },
+      "documents": "{count, plural, =0 {无文档} one {# 个文档} other {# 个文档}}",
+      "skipped": "{count, plural, one {# 个未读取} other {# 个未读取}}",
+      "waiting": "{count, plural, one {# 个待读取} other {# 个待读取}}",
+      "seen": "检查于 {date}",
+      "why": {
+        "needs_sign_in": "云盘要求您重新登录。",
+        "not_found": "此文件夹或其云盘已不存在。",
+        "unreachable": "云盘无响应。",
+        "forgetting": "您的记忆中已开启“暂时不记住任何内容”。",
+        "failed": "云盘拒绝访问，或返回了 Bragnan 无法理解的内容。"
+      },
+      "openDrives": "打开您的云盘",
+      "truncated": "此文件夹中的内容超过 Bragnan 的保留上限：最多 {$keptDocuments} 个文档和 {$keptMb} MB。请改为选择其中对您重要的子文件夹。",
+      "check": "立即检查",
+      "checking": "Bragnan 现在正在查看。",
+      "remove": "移除",
+      "removeTitle": "移除文件夹",
+      "removeIntro": "Bragnan 将不再检查“{name}”。您的云盘不会发生任何变化。",
+      "forget": "同时忘记其文档",
+      "forgetHint": "否则，这些文档将按当前状态保留在记忆中，您仍可逐个忘记它们。",
+      "removed": "文件夹已移除。",
+      "addTitle": "选择一个文件夹",
+      "addIntro": "打开您想要的文件夹，然后保持它。可读取 PDF、Word、Excel、PowerPoint、文本、网页和电子邮件；图片、声音和视频不可读取。",
+      "noDrive": "请先连接云盘：Google Drive、OneDrive、Dropbox、WebDAV、Nextcloud 或 S3 存储。",
+      "drive": "云盘",
+      "noFolderInside": "此文件夹内没有子文件夹。",
+      "filesHere": "{count, plural, =0 {此文件夹中无直接文件。} one {此文件夹中有 # 个直接文件。} other {此文件夹中有 # 个直接文件。}}",
+      "topic": "主题",
+      "topicHint": "其文档将归档在此主题下。",
+      "noTopic": "无",
+      "wholeDrive": "您位于云盘根目录：其中的所有内容都将被读取。通常选择文件夹更合适。",
+      "already": "此文件夹已保持最新。",
+      "keep": "保持“{name}”",
+      "added": "其文档将在几分钟后存入记忆。"
+    },
+    "tidy": {
+      "title": "整理",
+      "intro": "Bragnan 查看了它对你的记忆。在您回答之前，什么都不会改变。",
+      "introDone": "Bragnan 最近整理的内容。您可以在 {$tidyUndoDays} 天内将其拆开。",
+      "look": "现在查看",
+      "looking": "Bragnan 正在查看您的记忆。这需要一分钟。",
+      "nothing": "没有需要整理的内容。",
+      "same": "这些内容相同",
+      "past": "这已经过去了",
+      "unsure": "Bragnan 不确定，而且这从未起作用",
+      "asOne": "合并保留",
+      "merge": "合并",
+      "apart": "分开保留",
+      "forget": "忘记它",
+      "keep": "保留它",
+      "merged": "已合并。",
+      "forgotten": "已忘记。",
+      "kept": "保持原样。",
+      "done": "已合并",
+      "doneByItself": "由 Bragnan 自动合并",
+      "doneInfo": "这些记忆合并为一个。之前的记忆保留在后面。",
+      "undo": "拆开",
+      "undone": "每个记忆都恢复原样。"
+    },
+    "tidySetting": {
+      "title": "整理您的记忆",
+      "about": "每周一次，Bragnan 会查看它对你的记忆：哪些内容重复了，哪些自相矛盾，哪些已经过去。您可以在记忆的顶部找到它。没有您的同意，任何内容都不会被遗忘。",
+      "label": "当记忆内容相同时",
+      "value_propose": "询问我",
+      "value_apply": "合并它们",
+      "value_off": "从不查看",
+      "hint_propose": "您回答每个提议，并且可以先修改文本。",
+      "hint_apply": "Bragnan 会执行并告知您。您可以在 {$tidyUndoDays} 天内将它们拆开。来自文档的内容仍会询问您。",
+      "hint_off": "您的记忆不会被查看。",
+      "open": "查看我的记忆"
+    },
     "notes": {
       "title": "写笔记",
       "intro": "笔记是一种小型文档：Bragnan 可搜索和引用它。",
@@ -3006,6 +3107,13 @@
     "help": "一次一个，且最多每24小时{$tasksAloneADay}个。每个都是对您的模型的请求，并计入您的预算；需要您同意的事项仍会询问您。关闭后，它们仅被标记为“给Bragnan”。",
     "open": "查看我的任务"
   },
+  "automationCare": {
+    "title": "不断改进的自动化",
+    "about": "Bragnan 会查看您的自动化运行结果。经过几次运行后，它可以建议只告诉您新内容、降低运行频率或更清晰地提问。当某个程序持续失败时，它会编写一个修正版本。",
+    "label": "建议更好的自动化并修复失败的自动化",
+    "help": "在 {$automationAnswers} 次回答或连续 {$automationFailures} 次失败后。在您接受之前，不会发生任何变化。每次查看都会向您的模型发送一个简短请求，并计入您的预算。",
+    "open": "查看我的自动化"
+  },
   "tasks": {
     "place": "显示",
     "search": "搜索",
@@ -3013,7 +3121,8 @@
     "views": {
       "list": "列表",
       "board": "看板",
-      "calendar": "日历"
+      "calendar": "日历",
+      "goals": "目标"
     },
     "places": {
       "all": "所有任务",
@@ -3802,6 +3911,71 @@
     "lastColumn": "总有一列会保留。",
     "linkedGone": "这些行所在的表格已不存在。"
   },
+  "goals": {
+    "title": "目标",
+    "one": "此回答的目标",
+    "intro": "说出您想要达成的目标。Bragnan 会自动一轮接一轮地朝它努力，每轮之后检查是否达成。当目标达成或需要您时，您会收到通知。",
+    "new": "新目标",
+    "empty": "尚无目标。在此添加一个，或让 Bragnan 继续直到完成某件事。",
+    "off": "此实例上目标功能已关闭：已有的目标保留在此，但不会有新进展。",
+    "offShort": "此实例上目标功能已关闭。",
+    "all": "所有目标",
+    "last": "其最新一轮",
+    "turn": "第 {turn} 轮 / 共 {turns} 轮",
+    "doneWhen": "达成条件：{when}",
+    "check": "上次检查：",
+    "begin": "开始",
+    "begun": "Bragnan 已开始。达成时您会收到通知。",
+    "open": "打开对话",
+    "answer": "回答",
+    "pause": "暂停",
+    "resume": "继续",
+    "more": "再给它 {$goalTurns} 轮",
+    "stop": "放弃",
+    "stopConfirm": "放弃此目标？Bragnan 为此所做的工作将停止。已完成的内容会保留在对话中。",
+    "delete": "删除",
+    "deleteConfirm": "从列表中移除该目标？其对话将保留。",
+    "tooMany": "已有 {$goalsOpen} 个目标正在进行中。请等待其中一个结束，或放弃一个。",
+    "states": {
+      "waiting": "继续中",
+      "working": "工作中",
+      "checking": "检查中",
+      "asking": "需要您的回答",
+      "paused": "暂停中",
+      "reached": "已达成",
+      "stopped": "已放弃"
+    },
+    "about": {
+      "waiting": "一旦此对话中没有其他任务进行，下一轮将很快开始。",
+      "working": "Bragnan 正在处理中。",
+      "checking": "一轮已结束。Bragnan 正在检查目标是否达成。",
+      "asking": "Bragnan 有一个问题，或需要您的同意，才能继续。",
+      "paused": "在您指示继续之前，不会再有进一步操作。",
+      "reached": "上次检查发现目标已达成。请自行查看结果：检查可能出错。",
+      "stopped": "您已放弃此目标。"
+    },
+    "why": {
+      "day_limit": "等待中：过去24小时内您的目标已完成 {$goalTurnsADay} 轮。",
+      "budget": "等待中：您的预算已用完。当预算恢复时将继续。",
+      "you": "您将其暂停。",
+      "turns": "所有轮次已用完，但仍有一些事未完成。",
+      "needs_person": "现在只有您能帮忙。在其对话中回答，然后让它继续。",
+      "failed": "一轮失败。打开对话查看原因，然后让它继续。",
+      "unchecked": "上一轮无法检查，因此 Bragnan 在此停止，而非盲目继续。",
+      "role": "您的角色不允许 Bragnan 自动工作。"
+    },
+    "form": {
+      "goal": "您想达成什么目标？",
+      "goalHint": "Bragnan 在每一轮都会重新阅读：请说明所有重要事项。",
+      "goalExample": "比较适合15公里通勤的十款电动自行车，并制作一个表格",
+      "when": "如何知道目标已达成？",
+      "whenHint": "最好使用可检查的内容：文件、数字、完整列表。",
+      "whenExample": "表格在我的文件中，每辆自行车都有价格和重量",
+      "turns": "最多轮次",
+      "turnsHint": "从1到{$goalTurnsMost}。每轮消耗一次请求。",
+      "needsGoal": "请先说明您想要达成的目标。"
+    }
+  },
   "inbox": {
     "label": "通知",
     "labelCount": "{count, plural, one {通知: # 条新消息} other {通知: # 条新消息}}",
@@ -3835,7 +4009,8 @@
         "approval": "待审批的程序",
         "wake_limit": "自动化：唤醒次数已达上限",
         "result": "自动化结果",
-        "paused": "自动化已暂停"
+        "paused": "自动化已暂停",
+        "proposal": "为自动化提出的更改建议"
       },
       "file": {
         "quarantined": "文件被隔离"
@@ -3891,6 +4066,10 @@
       },
       "subject": {
         "digest": "每日摘要"
+      },
+      "goal": {
+        "reached": "目标已达成",
+        "paused": "目标暂停"
       }
     },
     "allRead": "您已阅读所有内容。",
@@ -4106,7 +4285,8 @@
       "github_comment": "当有人在 GitHub 上评论时",
       "table_row_added": "当向表格添加一行时",
       "table_value_set": "当表格的某一列被赋予一个值时",
-      "mcp_event": "当已连接的服务中发生某事时"
+      "mcp_event": "当已连接的服务中发生某事时",
+      "words_said": "当我向 Bragnan 写入特定词语时"
     },
     "when": {
       "hourly": "{interval, plural, one {每小时} other {每 # 小时}} 在第 {minute} 分钟",
@@ -4119,7 +4299,8 @@
       "manual": "手动",
       "minutes": "{count, plural, one {每分钟} other {每 # 分钟}}",
       "service": "当 {service} 中发生“{event}”时",
-      "serviceGone": "当不再连接的服务中发生“{event}”时"
+      "serviceGone": "当不再连接的服务中发生“{event}”时",
+      "words": "当您写入：{words}"
     },
     "concurrency": {
       "skip": "如果仍在运行则跳过",
@@ -4157,9 +4338,15 @@
       "days": "星期几",
       "timezone": "时区",
       "event": "事件",
+      "words": "词语",
+      "wordsHelp": "最多 {$automationWords} 个词语或短句，每个后按回车。您写给 Bragnan 的消息中包含其中一个即可。每个词语按原样计数：如果您使用复数形式，请添加。没有模型会读取它们，因此等待不消耗资源。",
+      "wordsPlaceholder": "签证, 护照",
+      "onceADay": "每天最多一次，无论我写入多少次",
       "eventPriority": "仅用于优先级",
       "prompt": "向 Bragnan 发送的请求",
       "promptHelp": "像您发送的消息一样运行，使用您的权限；敏感操作仍会先询问。",
+      "onlyNew": "仅在有新内容时通知我",
+      "onlyNewHelp": "Bragnan 会与上次告知您的内容进行比较。如果没有变化，运行会保留在历史记录中，您不会被打扰。",
       "title": "标题",
       "titleHelp": "'{date}' 会替换为运行的日期。",
       "rowHelp": "大括号中的列名，例如 '{公司}'，会成为该行在标题和文本中所显示的内容。",
@@ -4326,6 +4513,7 @@
       "newVersionTitle": "“{name}”：批准版本 {version}？",
       "waiting": "等待您",
       "waitingInfo": "在您批准之前，不会运行新内容。在此之前，已批准的版本（如果有）将继续运行。",
+      "whyNew": "为什么有新版本",
       "approveHint": "批准后，此程序将按计划运行，仅访问这些网站，并按上述方式唤醒Bragnan。每次更改都会再次询问您，除非您选择“始终”。",
       "approve": "批准",
       "approvedAlways": "已批准。后续版本在此限制内运行，无需再询问您。",
@@ -4345,6 +4533,31 @@
       "runs": "运行",
       "runsInfo": "这是当前运行的版本。新版本在您批准后替换它，或者如果您在下方允许，则自动替换。",
       "nothingApproved": "没有程序被批准：此自动化不会运行。"
+    },
+    "proposal": {
+      "title": "更好的“{name}”？",
+      "badge": "已提出更改",
+      "waiting": "等待您处理",
+      "info": "Bragnan 查看了此自动化的最近运行情况，并建议进行更改。在您接受之前，不会发生任何变化。",
+      "tells": "您收到通知",
+      "everyTime": "每次",
+      "onlyNew": "仅在有新内容时",
+      "now": "当前：",
+      "proposed": "建议：",
+      "whyListGone": "放置任务的列表已被删除，因此每次运行都会失败。",
+      "listGone": "已删除的列表",
+      "inbox": "收件箱",
+      "accept": "接受",
+      "decline": "拒绝",
+      "accepted": "已接受。自动化已更改。",
+      "declined": "已拒绝。自动化保持原样。"
+    },
+    "trouble": {
+      "badge": "因失败已暂停",
+      "paused": "Bragnan 已暂停此自动化",
+      "pausedAbout": "它持续失败，因此不再运行。一旦导致失败的问题修复，请重新开启。",
+      "failing": "此自动化持续失败",
+      "failingAbout": "最近 {$automationFailures} 次运行均失败。下方历史记录说明了原因。"
     },
     "templates": {
       "title": "新建自动化",
@@ -4922,7 +5135,8 @@
       "import": "导入",
       "learning": "从请求中学习",
       "teaching": "编写示例",
-      "task": "留给Bragnan的任务"
+      "task": "留给Bragnan的任务",
+      "goal": "目标轮次"
     },
     "steps": "{count, plural, one {# 步骤} other {# 步骤}}",
     "helpers": "{count, plural, one {# 个助手} other {# 个助手}}",
@@ -10031,6 +10245,103 @@
       "too_many": "您已连接了允许的最大数量的日历账户。"
     }
   },
+  "contacts": {
+    "title": "联系人",
+    "intro": "您连接的通讯录。当您提到某人时，您的助手会从中查找地址、号码或生日。它仅读取信息：不会更改任何内容。",
+    "off": "管理员已在此实例上关闭通讯录功能。不会读取任何内容，您的助手也看不到它们。您仍然可以移除您的通讯录。",
+    "offShort": "已在此实例上关闭。",
+    "notSetUp": "此实例上尚未设置通过此服务登录。",
+    "adminSetUp": "一旦此Bragnan在Google或Outlook中注册（只需在“管理”->“已连接服务”中操作一次），即可在此处提供Google或Outlook。CardDAV和文件现在即可使用。",
+    "askAdmin": "Google和Outlook需要管理员在此实例上设置登录。CardDAV和文件现在即可使用。",
+    "add": {
+      "carddav": "iCloud或CardDAV",
+      "file": "vCard文件"
+    },
+    "kinds": {
+      "google": "Google",
+      "microsoft": "Outlook",
+      "carddav": "CardDAV",
+      "file": "文件"
+    },
+    "empty": "暂无通讯录。请在上面连接一个，或提供手机导出的文件。",
+    "count": "{count, plural, =0 {无联系人} one {# 个联系人} other {# 个联系人}}",
+    "synced": "读取于 {date}",
+    "given": "提供于 {date}",
+    "imported": "{count, plural, =0 {暂无联系人。} one {已读取 # 个联系人。} other {已读取 # 个联系人。}}",
+    "status": {
+      "ok": "正常",
+      "error": "问题",
+      "file": "已读取一次"
+    },
+    "statusInfo": {
+      "ok": "上次读取成功。Bragnan每隔几小时会重新读取此通讯录。",
+      "error": "上次读取失败。Bragnan每次失败后等待时间更长，几天后停止，直到您再次请求。",
+      "file": "文件不会自动更新：请提供新文件以更新内容。"
+    },
+    "problems": {
+      "auth_failed": "服务拒绝了此用户名和密码。请使用应用密码。",
+      "unreachable": "服务无响应。",
+      "needs_sign_in": "登录已过期：请重新登录以保持这些联系人更新。",
+      "not_allowed": "此服务器不允许此地址。",
+      "not_contacts": "在此地址未找到通讯录。",
+      "too_large": "此通讯录过大，无法读取。",
+      "protocol": "服务以意外方式响应。",
+      "refused": "服务拒绝提供联系人。管理员可能需要开启其联系人API。",
+      "other": "上次读取失败。"
+    },
+    "givenUp": "Bragnan不再自动尝试：修复后请使用“重新读取”。",
+    "signInAgain": "重新登录",
+    "syncNow": "重新读取",
+    "syncedNow": "{count, plural, =0 {重新读取：无联系人。} one {重新读取：# 个联系人。} other {重新读取：# 个联系人。}}",
+    "replaceFile": "提供新文件",
+    "edit": "编辑",
+    "delete": "移除",
+    "deleteConfirm": "从Bragnan中移除 {name}？服务中的联系人不会更改。",
+    "deleteFileConfirm": "从Bragnan中移除 {name} 及其联系人？您的文件不会更改。",
+    "label": "Bragnan中的名称",
+    "labelHint": "显示在每个联系人旁边，以标识其来源。",
+    "checkAndAdd": "检查并添加",
+    "editTitle": "编辑 {name}",
+    "newPassword": "新应用密码",
+    "newPasswordHint": "留空以保留当前密码。服务器会先验证新密码。",
+    "carddav": {
+      "title": "连接通讯录",
+      "service": "服务",
+      "presets": {
+        "icloud": "iCloud",
+        "fastmail": "Fastmail",
+        "nextcloud": "Nextcloud",
+        "other": "其他 CardDAV 服务器"
+      },
+      "help": {
+        "icloud": "使用您的 Apple 账户电子邮件和在 account.apple.com 的“登录与安全”下生成的专用密码。",
+        "fastmail": "使用您的 Fastmail 登录名和在“设置”、“隐私与安全”中生成的、具有通讯录访问权限的应用密码。",
+        "nextcloud": "使用您的 Nextcloud 用户名和在“个人设置”、“安全”中生成的应用密码。",
+        "other": "提供服务器地址（或某个通讯录的地址）、您的用户名和密码。Bragnan 会找到通讯录。"
+      },
+      "url": "服务器地址",
+      "urlHint": "服务器、您的主体或一个通讯录。",
+      "nextcloudUrl": "您的 Nextcloud 地址后接 /remote.php/dav",
+      "username": "用户名",
+      "password": "应用密码",
+      "passwordHint": "加密保存，不再显示。"
+    },
+    "look": {
+      "title": "它们包含什么",
+      "intro": "您的助手会找到什么。不区分重音和大小写，数字无论怎么写都能找到。",
+      "field": "姓名、组织、地址或号码",
+      "nobody": "没有匹配项。",
+      "none": "这些通讯录为空。",
+      "more": "还有更多：搜索以找到它们。"
+    },
+    "outcome": {
+      "refused": "已登录，但服务拒绝提供联系人。管理员可能需要开启其联系人 API。",
+      "unreachable": "已登录，但联系人服务无响应。请稍后重试。",
+      "needs_sign_in": "联系人服务不接受登录。请重试。",
+      "protocol": "已登录，但联系人服务以意外方式响应。",
+      "too_many": "您已连接了允许的最大数量的通讯录。"
+    }
+  },
   "drives": {
     "title": "云盘",
     "intro": "您自己的云盘，与 Bragnan 的文件并列。每个云盘仅属于您：除非管理员共享其自己的云盘，否则其他人及其助手都无法看到。在“文件”中浏览；您的助手会读取它们，并在更改任何内容前征询您的意见。",
@@ -10991,6 +11302,8 @@
       "change_setting": "更改设置",
       "confirm_credential": "确认新登录",
       "create_automation": "创建自动化",
+      "read_automation": "读取自动化",
+      "change_automation": "更改自动化",
       "set_morning_brief": "设置晨间简报",
       "create_automation_script": "编写自动化程序",
       "create_credential": "保存新登录",
@@ -11103,11 +11416,13 @@
       "save_rows": "在表格中写入行",
       "delete_rows": "删除表格中的行",
       "change_table": "创建或修改表格",
-      "read_automation": "读取自动化",
-      "change_automation": "更改自动化",
       "my_browser_read": "在我的浏览器中阅读页面",
       "my_browser_act": "在我的浏览器中操作",
-      "my_phone": "询问我的手机"
+      "my_phone": "询问我的手机",
+      "find_contact": "查找联系人",
+      "set_goal": "坚持目标",
+      "list_goals": "列出目标",
+      "change_goal": "更改目标"
     },
     "about": {
       "addresses_create": "创建一个别名或临时地址，邮件将投递给您。",
@@ -11145,6 +11460,8 @@
       "change_setting": "更改偏好设置，如主题、语言或免打扰时段；不涉及安全或权限。",
       "confirm_credential": "注册成功则保留新登录信息，否则删除。",
       "create_automation": "设置按计划或事件触发的自动化工作，需经您批准。",
+      "read_automation": "读取您的其中一个自动化及其最近运行情况，以找出失败原因或改进方法。",
+      "change_automation": "在您批准后更改您的其中一个自动化。",
       "set_morning_brief": "在您批准后，设置、更改或暂停您的晨间简报。",
       "create_automation_script": "为自动化编写小程序，运行前需经您批准。",
       "create_credential": "为新账户生成强密码并保存在保险库中。",
@@ -11257,11 +11574,13 @@
       "save_rows": "向表格添加行或修改行，不会重复添加。",
       "delete_rows": "永久删除表格中的行。",
       "change_table": "为您创建表格，或修改其名称和列。",
-      "read_automation": "读取您的其中一个自动化及其最近运行情况，以找出失败原因或改进方法。",
-      "change_automation": "在您批准后更改您的其中一个自动化。",
       "my_browser_read": "在您自己的浏览器中打开并阅读页面，仅限于您允许的站点。",
       "my_browser_act": "在您自己的浏览器页面中按下、填写和选择，仅限于您允许的站点。",
-      "my_phone": "向您的手机询问位置、联系人或事件，由您决定是否发送。"
+      "my_phone": "向您的手机询问位置、联系人或事件，由您决定是否发送。",
+      "find_contact": "在您连接的通讯录中查找地址、号码或生日。",
+      "set_goal": "持续关注您想要达成的目标，一轮接一轮，无需再次询问。",
+      "list_goals": "显示Bragnan为您坚持的目标及其当前状态。",
+      "change_goal": "暂停目标、继续执行、放弃目标，或更改可能需要的轮次数。"
     },
     "details": {
       "addresses_create": "在此服务器的域名上创建一个地址，邮件将投递到您的主地址：可以是自定义名称的别名，也可以是随机名称的临时地址（例如用于注册）。临时地址在指定时间后停止接收邮件，时间范围从一小时到{$addressDays}天。每个地址在创建前需经您批准。",
@@ -11298,7 +11617,9 @@
       "card_issue": "在您连接的卡片发行商处生成一张虚拟卡，用于在单个站点上进行单次购买，金额受限。模型永远不会看到卡号，购买后卡片会自动关闭。除非您的某个购买规则涵盖该站点和金额，否则您需要批准。",
       "change_setting": "根据您的要求更改您的偏好设置：主题、语言、时区、名称、语音、通知、免打扰时间、浏览器图片。保护您账户、密码和这些权限的设置无法通过此方式更改。",
       "confirm_credential": "说明注册结果：如果成功，新登录信息将保留在您的保险库中；如果站点拒绝，则将其删除。",
-      "create_automation": "设置一些无需您干预即可自动发生的事情：按计划、在某个日期一次性执行、当任务被创建、完成或分配时，或者当您已连接的服务中发生某些事件时。然后它可以向Bragnan提问、添加任务或通知您。每个自动化流程在启动前都需要您批准。",
+      "create_automation": "设置无需您干预即可执行的操作：按计划、在指定日期、当任务创建、完成或分配时、当您向 Bragnan 写入特定词语时，或在您连接的服务中发生某些事件时。然后它可以向 Bragnan 提问、添加任务或通知您。每个自动化在启动前都需要您批准。",
+      "read_automation": "读取您的其中一个自动化：其设置、程序、最近运行结果、回答或输出内容，以及等待您回复的更改。它不会更改任何内容。",
+      "change_automation": "更改自动化的名称、请求、时间或措辞，无论您只听到新内容，还是暂停并重新开启。您可以看到它之前和之后的样子，并在每次更改之前批准它。它从不批准程序，也从不为您接受Bragnan提出的更改。",
       "set_morning_brief": "设置晨间简报的时间和日期，它查看的内容（日历、任务、提醒、电子邮件、Bragnan 的收件箱）以及您想要的其他内容，或暂停它。每人一个。在应用之前，您需要批准每项更改，每份简报都是对您模型的一次请求。它永远不会删除您的简报或其历史记录：您可以在其屏幕上自行操作。",
       "create_automation_script": "编写一个小程序，为您监控某些内容，例如价格、股票或新工作机会，并按计划自动运行。它在隔离环境中运行，仅访问列出的站点。在运行之前，您需要阅读并批准该程序。",
       "create_credential": "在站点上准备一个新账户：在服务器上生成强密码，并将登录信息保存在您的保险库中。模型永远不会看到密码；它只能在该站点上自动填写。",
@@ -11411,11 +11732,13 @@
       "save_rows": "向您的某个表格添加行，或修改已有行：要么全部成功，要么一条出错则全部失败。已存在的行会被修改而非重复添加。每次修改都会保留在行历史中，并附上发起修改的请求。在共享空间中，其他人可以看到修改。密码或密钥会被拒绝。",
       "delete_rows": "永久删除表格中的行及其历史记录：无法恢复。您会先看到行的名称。列和表格本身仅由您在相应界面上删除。",
       "change_table": "根据您的需求创建新表格并设置合适的列，或修改现有表格：名称、列、列选项。此操作不会清空任何单元格，也不会删除任何列或表格：您需在相应界面上执行删除操作。",
-      "read_automation": "读取您的某个自动化：其设置、程序、最近运行结果及输出内容。此操作不会更改任何内容。",
-      "change_automation": "更改自动化的名称、请求或时间，或暂停/重新开启。您将看到更改前后的内容，并在每次更改前批准。此操作不会批准程序更改。",
       "my_browser_read": "列出显示您允许的站点的标签页，在新标签页中打开此类站点的页面，并阅读其文本。这是您自己的浏览器：站点识别您的方式与您访问时相同。仅限于您在 Bragnan 扩展中选择的站点；它不会看到您的其他标签页、历史记录或 Cookie。它会按照您为每个站点选择的方式询问您（在浏览器中或在 Bragnan 中），您的同意仅针对该请求有效，最多持续 {$computerLookMinutes} 分钟。它从不读取密码、验证码或银行卡字段中的内容。",
       "my_browser_act": "在您自己的浏览器页面中，一次执行一个操作：按下按钮、填写字段、选择列表项、滚动或返回，并在每次操作后读取页面。仅限于您在 Bragnan 扩展中允许的站点。它始终会询问：您的同意（在浏览器或 Bragnan 中）仅针对该请求和该站点有效，最多持续 {$computerLookMinutes} 分钟，并涵盖在该站点上为此所做的所有操作。您在该站点上能做的，它也能做：发送、购买或删除。页面周围会有一个框架显示其正在工作，并带有一个停止按钮。它从不填写密码、验证码或银行卡，也从不提交包含这些信息的表单：这部分由您完成。",
-      "my_phone": "向您手机上的 Bragnan 应用询问一项信息：位置、您选择的联系人、日历中最多 {$phoneDays} 天的事件，或要添加的事件。应用会说明原因，显示将要发送的内容，并且仅在您按下按钮时发送：不会自动提供任何信息，且仅在您使用应用时有效。除非请求精确位置，否则位置会四舍五入到约一公里范围。问题会等待一天，之后请求将自动继续。"
+      "my_phone": "向您手机上的 Bragnan 应用询问一项信息：位置、您选择的联系人、日历中最多 {$phoneDays} 天的事件，或要添加的事件。应用会说明原因，显示将要发送的内容，并且仅在您按下按钮时发送：不会自动提供任何信息，且仅在您使用应用时有效。除非请求精确位置，否则位置会四舍五入到约一公里范围。问题会等待一天，之后请求将自动继续。",
+      "find_contact": "在“我的 Bragnan”的“联系人”中搜索您连接的通讯录，按姓名、组织、地址或号码搜索：电子邮件地址、电话号码、组织、生日、邮政地址。它只读取：不会更改任何内容，也不会发送给任何人。找到的内容会提供给回答您的模型。",
+      "set_goal": "Bragnan会坚持您的目标，并在对话中自动推进，一轮接一轮。每轮结束后会进行简短检查，判断目标是否达成。当目标达成、仅需您协助、某轮失败或轮次用尽（默认{$goalTurns}轮，最多{$goalTurnsMost}轮）时停止。每轮消耗一次请求并计入您的预算。除非您另有决定，否则开始前会询问您，任何需要您同意的事项仍会在每轮中询问。同一时间最多可进行{$goalsOpen}个目标。",
+      "list_goals": "读取您的目标，显示每个目标已使用的轮数及上次检查结果。此操作不会改变任何内容。",
+      "change_goal": "仅在您要求时执行。暂停会让当前轮次结束。继续执行会在轮次用尽后增加{$goalTurns}轮。放弃目标会停止当前操作，已完成的内容保留在对话中。无法查看或更改他人的目标。"
     }
   },
   "notFound": {
@@ -12322,6 +12645,24 @@
         "value_on": "开启：扫描件和照片将被读取",
         "value_off": "关闭：仅读取包含文本的文档"
       },
+      "feature_kept_folders": {
+        "name": "保持最新的文件夹",
+        "about": "在记忆中，每个人可以选择其云盘的文件夹。他们的文档会被读入该人的记忆，当文档发生变化时会重新读取，当离开文件夹时会被遗忘。在有人选择文件夹之前，不会读取任何内容。",
+        "value_on": "开启：人们可以选择其云盘的文件夹",
+        "value_off": "关闭：不查看任何文件夹，已读取的内容保持不变"
+      },
+      "feature_memory_tidy": {
+        "name": "整理记忆",
+        "about": "每周一次，Bragnan 会查看每个人的记忆：哪些内容重复了，哪些自相矛盾，哪些已经过去。它会提出建议，每个人回答，或者让它自动合并相同的内容。这会向个人的模型发送一个短请求，计入其消费限额。",
+        "value_on": "开启：每个人的记忆每周被查看一次",
+        "value_off": "关闭：不查看任何人的记忆"
+      },
+      "feature_contacts": {
+        "name": "联系人",
+        "about": "人们连接他们的通讯录（Google、Outlook、iCloud 和其他 CardDAV 服务器，或一个文件），当询问时 Bragnan 会在其中找到地址或号码。它只读取。每个人连接自己的通讯录，其他人看不到。",
+        "value_on": "开启：人们可以连接他们的通讯录",
+        "value_off": "关闭：不读取任何通讯录，也不提供给助手"
+      },
       "feature_office_files": {
         "name": "Word、Excel 和 PowerPoint 文件",
         "about": "Bragnan 在此服务器上（无沙箱）在请求者的文件中编写 Word 文档、Excel 工作簿和 PowerPoint 演示文稿。关闭后，已编写的文件仍会保留，并仍在文件中显示。",
@@ -12368,6 +12709,18 @@
         "about": "助手会自动开始执行人们留给它的任务，每人每次一项，并在结果可查看时通知他们。",
         "value_on": "开启：留给Bragnan的任务无需再次询问即可执行",
         "value_off": "关闭：任务只能标记给Bragnan，不会自动开始任何操作"
+      },
+      "feature_automation_care": {
+        "name": "不断改进的自动化",
+        "about": "助手会查看人们的自动化运行结果：在几次运行后，它会建议更好的请求或更平缓的计划，并为持续失败的程序编写修正版本。在他们接受之前，不会发生任何变化。",
+        "value_on": "开启：建议更好的自动化，并修复失败的程序",
+        "value_off": "关闭：自动化仅在其所有者更改或请求时才会改变"
+      },
+      "feature_goals": {
+        "name": "目标",
+        "about": "用户说明想要达成的目标，助手会一轮接一轮地坚持，在限定轮次和预算内。每轮结束后进行简短检查，判断目标是否达成。",
+        "value_on": "开启：助手自动推进直至目标达成",
+        "value_off": "关闭：不推进任何目标，每次请求以回答结束"
       },
       "feature_mcp_screens": {
         "name": "连接服务的屏幕",
@@ -13209,6 +13562,8 @@
       "apps_new_versions": "正在查找应用和技能的新版本",
       "agent_import_run": "从其他助手导入",
       "agent_import_undo": "移除导入带来的内容",
+      "automations_care": "寻找需要改进的自动化",
+      "automations_care_one": "查看自动化",
       "backups_make": "备份成员数据",
       "backups_restore": "恢复成员备份",
       "apps_publications_check": "询问目录它决定了什么",
@@ -13218,11 +13573,14 @@
       "browser": "助手浏览器",
       "calendar_sync": "日历同步",
       "chat_receive": "从聊天应用接收的文件",
+      "contacts_sync": "读取通讯录",
       "domains_recheck": "检查域名",
       "files_migrate": "移动文件到其他存储",
       "files_purge": "清空回收站",
       "files_scan": "文件病毒检查",
       "github_push_drafts": "在 GitHub 上准备回答",
+      "goals_check": "检查目标",
+      "goals_tick": "待推进的目标",
       "habits_draft": "比较邮件草稿与已发送内容",
       "installs_count": "安装统计",
       "learning_reflect": "从请求中学习",
@@ -13241,9 +13599,12 @@
       "manager_update": "更新 Bragnan",
       "mcp_events": "询问已连接的服务有什么新内容",
       "memory_embed": "准备记忆搜索",
+      "memory_folders": "保存在记忆中的文件夹",
       "memory_ingest": "为记忆读取文件",
       "memory_install_model": "安装记忆搜索模型",
       "memory_sweep": "整理记忆",
+      "memory_tidy": "查找需要查看记忆的人",
+      "memory_tidy_one": "查看一段记忆",
       "models_refresh": "正在重新读取您的服务提供的模型",
       "notify_deliver": "发送通知",
       "people_birthdays": "查找生日",

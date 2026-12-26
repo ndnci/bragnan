@@ -167,6 +167,12 @@ export function ScriptReview({ automationId, inChat = false }: { automationId: s
           {t("waiting")}
         </InfoBadge>
       </div>
+      {pending.reason && (
+        <div className="rounded-xl bg-surface p-3">
+          <h4 className="m-0 text-xs font-semibold">{t("whyNew")}</h4>
+          <p className="words m-0 mt-1 text-sm">{pending.reason}</p>
+        </div>
+      )}
       <p className="m-0 text-sm">{pending.summary}</p>
       <p className="m-0 text-xs text-muted">{describeTrigger(a, ta)}</p>
       <Facts v={pending} />

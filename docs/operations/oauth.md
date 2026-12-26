@@ -60,7 +60,8 @@ BRAGNAN_OAUTH_MICROSOFT_TENANT=common
 
 The same registration serves the calendar sign-in (**My Bragnan → Calendars**): add the
 calendar scopes listed in docs/operations/calendars.md. Each sign-in asks only for its own
-permissions, so an email connection never holds calendar access and the other way round.
+permissions, so an email connection never holds calendar access and the other way round. It serves the
+address books too (**My Bragnan → Contacts**): see docs/operations/contacts.md.
 
 Microsoft offers no revocation endpoint: after **Disconnect**, people should also remove the app
 in their account's security settings. The page tells them.

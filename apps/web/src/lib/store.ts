@@ -289,6 +289,7 @@ export function openSubject(
   if (!subject?.kind) return false;
   if (subject.kind === "task" && subject.id) ui.openTask(subject.id);
   else if (subject.kind === "table" && subject.id) ui.go({ panel: "tables", table: subject.id });
+  else if (subject.kind === "goal") ui.go({ panel: "tasks", view: "goals" });
   else if (subject.kind === "person" && subject.id) ui.openPerson(subject.id);
   else if (subject.kind === "settings" && subject.id) ui.openSettings(subject.id);
   else if (subject.kind === "automation" && subject.id) ui.openAutomation(subject.id);
@@ -300,6 +301,7 @@ export function openSubject(
   // A request, as its address opens it: one that waits at a limit, for instance (ADR-0098).
   else if (subject.kind === "run" && subject.id) ui.go({ panel: null, request: subject.id });
   else if (subject.kind === "health") ui.openPanel("health");
+  else if (subject.kind === "memory") ui.openPanel("memory");
   else if (subject.kind === "api") ui.openSettings("apis");
   else if (subject.kind === "mcp") ui.openSettings("mcp");
   else if (subject.kind === "workshop") ui.openSettings("workshop");

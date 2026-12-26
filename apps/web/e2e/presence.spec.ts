@@ -129,6 +129,21 @@ async function csrfToken(): Promise<string> {
   return (await page.context().cookies()).find((c) => c.name === "bragnan_csrf")?.value ?? "";
 }
 
+/**
+ * Shows what this address of the API answers without the words written for the offline model: they say what it is to
+ * answer, and nobody writes them in the app.
+ */
+async function withoutCues(path: string) {
+  await page.route(`**${path}`, async (route) => {
+    if (route.request().method() !== "GET") return route.fallback();
+    const response = await route.fetch();
+    await route.fulfill({
+      response,
+      body: (await response.text()).replace(/ \[\[say\]\] \{.*?\}(?=")/g, ""),
+    });
+  });
+}
+
 /** Creates a task through the API and returns its id: deleting one is the reference sensitive action. */
 async function newTask(title: string): Promise<string> {
   const res = await page.request.post("/api/v1/tasks", {
@@ -1908,6 +1923,62 @@ test("memory: remember, recall, documents, topics, graph, people and private mod
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+test("memory tidied: two that say the same are proposed as one, put together, then taken apart", async () => {
+  const said =
+    "The spare key of the house in Brest is with Nora Hale, the neighbour of the second floor, who waters the plants when nobody is there in the summer";
+  const text = `${said}, and in the winter`;
+  const verdict = JSON.stringify({ groups: [{ group: 1, verdict: "same", of: [1, 2], text }] });
+  for (const content of [said, `${text} [[say]] ${verdict}`]) {
+    const kept = await page.request.post("/api/v1/memory/items", {
+      headers: { "x-csrf-token": await csrfToken() },
+      data: { content },
+    });
+    expect(kept.ok(), await kept.text()).toBe(true);
+  }
+  await withoutCues("/api/v1/memory/tidy");
+  await withoutCues("/api/v1/memory/items*");
+  await openMenuItem("Memory");
+  const dialog = page.getByRole("dialog");
+  const card = dialog.getByRole("region", { name: "Tidy up" });
+  await card.getByRole("button", { name: "Look now" }).click();
+  await expect(card).toContainText("These say the same", { timeout: 60_000 });
+  await expect(card.getByRole("textbox", { name: "Kept as one" })).toHaveValue(text);
+  const found = await (await still()).include('[role="dialog"]').analyze();
+  expect(
+    found.violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => v.id),
+  ).toEqual([]);
+  await page.screenshot({ path: "e2e/.results/memory-tidy.png" });
+
+  // Nothing changes before the person says so, and what was put together can be taken apart.
+  await card.getByRole("button", { name: "Put together" }).click();
+  await expect(card.getByRole("button", { name: "Take apart" })).toBeVisible();
+  await page.screenshot({ path: "e2e/.results/memory-tidy-done.png" });
+  await card.getByRole("button", { name: "Take apart" }).click();
+  await expect(card.getByRole("button", { name: "Take apart" })).toHaveCount(0);
+  await page.unrouteAll({ behavior: "wait" });
+
+  const items = (await (await page.request.get("/api/v1/memory/items?limit=200")).json()) as {
+    id: string;
+    content: string;
+  }[];
+  const mine = items.filter((m) => m.content.startsWith("The spare key of the house"));
+  expect(mine).toHaveLength(2);
+  for (const { id } of mine) {
+    const headers = { "x-csrf-token": await csrfToken() };
+    expect((await page.request.delete(`/api/v1/memory/items/${id}`, { headers })).ok()).toBe(true);
+  }
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  // Each person chooses what Bragnan does with it.
+  await page.goto("/account/agent");
+  const choice = page.getByRole("region", { name: "Tidying your memory" });
+  await choice.scrollIntoViewIfNeeded();
+  await page.screenshot({ path: "e2e/.results/memory-tidy-choice.png" });
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toBeHidden();
+});
+
 test("private requests: with or without what is known, among the cards, and deleted now", async () => {
   const chip = page.getByTestId("private-chip");
   const free = () =>
@@ -2483,6 +2554,55 @@ test("tasks left to Bragnan: done by itself, read, then marked done by the perso
   await page.screenshot({ path: "e2e/.results/tasks-alone.png" });
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toBeHidden();
+});
+
+test("goals: one given, kept at turn after turn, and reached when the check says so", async () => {
+  // Each turn begins at the worker's next minute tick.
+  test.setTimeout(300_000);
+  await withoutCues("/api/v1/goals");
+  await page.goto("/tasks/goals");
+  const dialog = page.getByRole("dialog", { name: "Tasks" });
+  await expect(dialog).toContainText("No goal yet.");
+  await dialog.getByRole("button", { name: "New goal" }).click();
+  const form = page.getByRole("dialog", { name: "New goal" });
+  const verdict = JSON.stringify({
+    verdict: "reached",
+    note: "The table has the three bikes and their prices.",
+  });
+  await form
+    .getByRole("textbox", { name: "What do you want to reach?" })
+    .fill(`Compare three bikes for the way to work [[say]] ${verdict}`);
+  await form
+    .getByRole("textbox", { name: "How will it be known that it is reached?" })
+    .fill("A table has the three bikes, each with its price");
+  await form.getByRole("textbox", { name: "Turns at most" }).fill("3");
+  await form.getByRole("button", { name: "Begin" }).click();
+  await expect(form).toHaveCount(0);
+  const goal = dialog.getByTestId("goal");
+  await expect(goal).toContainText("Compare three bikes for the way to work");
+  await expect(goal).toContainText("Turn 1 of 3", { timeout: 100_000 });
+  await expect(goal).toContainText("Reached", { timeout: 150_000 });
+  await expect(goal).toContainText("The table has the three bikes and their prices.", { timeout: 150_000 });
+  const found = await (await still()).include('[role="dialog"]').analyze();
+  expect(
+    found.violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => v.id),
+  ).toEqual([]);
+  await page.screenshot({ path: "e2e/.results/goal-reached.png" });
+
+  // Under its answer, the goal is said too.
+  await goal.getByRole("button", { name: "Open the conversation" }).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  const line = page.getByTestId("goal-line");
+  await expect(line).toContainText("Turn 1 of 3");
+  await expect(line).toContainText("Reached");
+  await page.screenshot({ path: "e2e/.results/goal-line.png" });
+  await line.getByRole("button", { name: "All goals" }).click();
+  await goal.getByRole("button", { name: "Delete" }).click();
+  await confirmWith("Delete");
+  await expect(dialog).toContainText("No goal yet.");
+  await page.unrouteAll({ behavior: "wait" });
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
 test("notifications: channels, outgoing email, a test that tells the truth and where it leads", async () => {
@@ -3531,6 +3651,39 @@ test("drives: a WebDAV drive is connected, browsed in Files, searched and copied
   await page.getByRole("option", { name: "Bragnan’s files" }).click();
   await files.getByRole("textbox", { name: "Search by name" }).fill("Garden");
   await expect(files.getByRole("list", { name: "Files" })).toContainText("Garden plan.txt");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("kept folders: one of a drive is read into the memory, looked at again, then let go", async () => {
+  // Its documents are read by the worker, a few at a time.
+  test.setTimeout(300_000);
+  await page.goto("/memory/documents");
+  const dialog = page.getByRole("dialog");
+  const card = dialog.getByRole("region", { name: "Folders kept up to date" });
+  await card.getByRole("button", { name: "Choose a folder" }).click();
+  const choose = page.getByRole("dialog", { name: "Choose a folder" });
+  await expect(choose).toContainText("You are at the top of the drive");
+  await choose.getByRole("button", { name: "Projects" }).click();
+  await expect(choose).toContainText("2 files directly in this folder.");
+  await page.screenshot({ path: "e2e/.results/kept-folder-choose.png" });
+  await choose.getByRole("button", { name: "Keep “Projects”" }).click();
+  await expect(choose).toHaveCount(0);
+  const folder = card.getByRole("listitem").filter({ hasText: "Projects" });
+  await expect(folder).toContainText("Up to date", { timeout: 200_000 });
+  await expect(folder).toContainText("2 documents");
+  const found = await (await still()).include('[role="dialog"]').analyze();
+  expect(
+    found.violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => v.id),
+  ).toEqual([]);
+  await page.screenshot({ path: "e2e/.results/kept-folder.png" });
+
+  // Let go with what was read there.
+  await folder.getByRole("button", { name: "Remove" }).click();
+  const remove = page.getByRole("dialog", { name: "Remove a folder" });
+  await remove.getByRole("checkbox", { name: "Forget its documents too" }).click();
+  await remove.getByRole("button", { name: "Remove" }).click();
+  await expect(card).toContainText("No folder yet.");
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
@@ -6219,6 +6372,63 @@ test("calendars: an ICS link and a CalDAV account, their events in the calendar,
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+test("contacts: the file of a phone, searched by the person and by the assistant, then removed", async () => {
+  await page.goto("/account/contacts");
+  const dialog = page.getByRole("dialog");
+  const books = dialog.getByRole("region", { name: "Contacts", exact: true });
+  await expect(books).toContainText("No address book yet.");
+  const cards = [
+    ["Zoé Moreau", "Harbour of Brest", "Captain", "zoe@harbour.example", "+33 6 12 34 56 78"],
+    ["Nora Hale", "Old Mill", "Cook", "nora@oldmill.example", "+44 20 7946 0018"],
+    ["Sam Ortega", "Ortega Bikes", "Mechanic", "sam@bikes.example", "+34 91 123 45 67"],
+  ].map(([name, org, job, email, phone]) =>
+    [
+      "BEGIN:VCARD",
+      "VERSION:3.0",
+      `FN:${name}`,
+      `ORG:${org}`,
+      `TITLE:${job}`,
+      `EMAIL;TYPE=WORK:${email}`,
+      `TEL;TYPE=CELL:${phone}`,
+      "END:VCARD",
+    ].join("\r\n"),
+  );
+  const [chooser] = await Promise.all([
+    page.waitForEvent("filechooser"),
+    books.getByRole("button", { name: "vCard file" }).click(),
+  ]);
+  await chooser.setFiles({
+    name: "phone.vcf",
+    mimeType: "text/vcard",
+    buffer: Buffer.from(cards.join("\r\n")),
+  });
+  await expect(books.getByRole("list", { name: "Contacts" })).toContainText("3 contacts");
+  const inside = dialog.getByRole("region", { name: "What is in them" });
+  await expect(inside.getByRole("listitem")).toHaveCount(3);
+  const found = await (await still()).include('[role="dialog"]').analyze();
+  expect(
+    found.violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => v.id),
+  ).toEqual([]);
+  await page.screenshot({ path: "e2e/.results/contacts.png" });
+  // Neither accents nor capitals count.
+  await inside.getByRole("searchbox").fill("ZOE");
+  await expect(inside.getByRole("listitem")).toHaveCount(1);
+  await expect(inside).toContainText("zoe@harbour.example");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toBeHidden();
+
+  await send('What is the number of the captain? [[tool:find_contact {"query":"captain"}]]');
+  await did("Found 1 contact");
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
+
+  await page.goto("/account/contacts");
+  await books.getByRole("button", { name: "Remove", exact: true }).click();
+  await confirmWith("Remove");
+  await expect(books).toContainText("No address book yet.");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toBeHidden();
+});
+
 test("chats: link Telegram with a code, talk to the assistant and approve from the chat", async () => {
   const telegram = `http://127.0.0.1:${process.env.TELEGRAM_PORT ?? "18091"}`;
   const chatId = "4242001";
@@ -7518,6 +7728,7 @@ test("settings: sections, theme and language", async () => {
     "Notifications",
     "Email",
     "Calendars",
+    "Contacts",
     "My addresses",
     "Chats",
     "My computers",

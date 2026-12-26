@@ -435,6 +435,7 @@ pub fn link(public_url: &str, subject: &Value) -> String {
     let uuid = Uuid::parse_str(id).ok();
     let path = match subject["kind"].as_str() {
         Some("task") => uuid.map(app_links::task),
+        Some("goal") => Some(app_links::GOALS.to_owned()),
         Some("automation") => uuid.map(app_links::automation),
         Some("file") => uuid.map(app_links::file),
         Some("person") => uuid.map(app_links::person),
@@ -447,6 +448,7 @@ pub fn link(public_url: &str, subject: &Value) -> String {
         Some("app_submission") => Some("/apps".to_owned()),
         Some("settings") => app_links::section(id).map(str::to_owned),
         Some("health") => Some("/health".to_owned()),
+        Some("memory") => Some("/memory".to_owned()),
         _ => None,
     };
     format!("{public_url}{}", path.as_deref().unwrap_or("/"))

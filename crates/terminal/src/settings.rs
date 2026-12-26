@@ -67,6 +67,16 @@ const MINE: &[(&str, &str, &str)] = &[
         "it begins by itself the tasks you leave to it: true or false",
     ),
     (
+        "automation-care",
+        "preferences.automation_care",
+        "it proposes better automations and repairs programs that fail: true or false",
+    ),
+    (
+        "memory-tidy",
+        "preferences.memory_tidy",
+        "what it does when it looks over your memory: propose, apply (puts together what says the same) or off",
+    ),
+    (
         "cards-hours",
         "preferences.cards_hours",
         "hours the card of a finished request stays; 0: for good",

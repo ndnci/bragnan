@@ -3,7 +3,7 @@
 Automations are routines that run without anyone asking each time. People ask for them in the
 chat: the assistant writes a small program that checks by itself, and the person approves it.
 A request sent to the assistant on a schedule can still be written by hand in the Automations
-panel. Design: ADR-0014, ADR-0066 and ADR-0166.
+panel. Design: ADR-0014, ADR-0066, ADR-0166 and ADR-0194.
 
 ## What the operator runs
 
@@ -100,6 +100,45 @@ sandbox, without a model ([ADR-0066](../architecture/adr/0066-automation-program
 - **Logs.** A program's runs count in the tick's line like every run; its output, state and data
   stay in the database, never in the logs.
 
+## Only when something is new
+
+An automation that asks the assistant something can speak **only when something is new**: a switch under its request, or "only tell
+me when it changes" in the chat. The assistant compares what it finds with what it told the person last time. When nothing
+changed, the run stays in the history as "nothing new", and nobody is told.
+
+## Rules on words
+
+An automation can start when its owner writes certain words to the assistant: "when I speak of the visa, remind me of the photos".
+
+- Up to 20 words or short phrases, of 60 characters each. One of them is enough. Capitals and accents do not count; a
+  plural is another word, to add beside the first.
+- No model reads the messages for it, so a rule that waits costs nothing.
+- Only what the person writes counts, in the app or in a chat app: not what an automation, a goal or the assistant writes, and
+  nothing in private mode. The run keeps the word that was found, not the message.
+- Once a day at most, unless **Once a day at most** is turned off.
+
+## Automations that improve
+
+Bragnan looks after the automations of each person ([ADR-0194](../architecture/adr/0194-automations-looked-after.md)):
+
+- **After 5 answers** since its last change, one short request to the person's model looks at what an automation gave them. It may propose
+  to tell only what is new, to run less often, or a clearer request.
+- **After 3 failures in a row**, or once Bragnan paused it, a program gets a corrected version. It keeps the sites, the permissions
+  and the wakes of the one before. When an automation puts its tasks in a list that was deleted, Bragnan proposes the
+  inbox instead.
+
+**Nothing changes before the person accepts**: on the automation's screen, or with `bragnan automations approve` in a
+[terminal](../guide/terminal.md). A program repaired this way waits too when
+the next versions run without asking: nobody asked for it. Changing the automation by hand withdraws what was proposed. Accepting a repair starts again an
+automation that Bragnan had paused.
+
+The same automation is looked over once for one series of failures, at most every 14 days for its answers, and not for 90 days
+after a refusal. Each look counts in the person's budget. The job is `automations.care`, every hour; it waits while the server
+suffers.
+
+Each person turns it off in **My Bragnan → Assistant**; an administrator, for everyone, in **Administration → Features**
+(`BRAGNAN_FEATURE_AUTOMATION_CARE`). The two choices above, only what is new and words, work without it.
+
 ## Sign-ins
 
 An automation that runs while nobody watches would wait at each sign-in for an approval. On its
@@ -114,6 +153,7 @@ owner's permissions ([ADR-0043](../architecture/adr/0043-automation-sign-ins.md)
   output (cut) and how it ended.
 - **Programs.** Every version, the state kept between runs, and the record of each permission
   used are deleted with their automation.
+- **Proposed changes.** What Bragnan proposed for an automation, and the answer, are deleted with it.
 - **Sign-ins.** Each is deleted with its automation or its saved login.
 - **Event outbox.** `app_events` rows are deleted 7 days after they are processed.
 - **Webhook replay digests.** These are kept for 10 minutes.

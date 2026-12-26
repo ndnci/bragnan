@@ -8426,6 +8426,74 @@
         }
       }
     },
+    "/api/v1/automations/{id}/proposals/{proposal_id}": {
+      "post": {
+        "tags": [
+          "automations"
+        ],
+        "summary": "The person accepts the change Bragnan proposes for an automation, or refuses it. Only from a person's session; no\ntool can do it.",
+        "operationId": "answerAutomationProposal",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "proposal_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AutomationProposalAnswer"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Automation"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/automations/{id}/run": {
       "post": {
         "tags": [
@@ -11296,6 +11364,435 @@
             }
           },
           "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/contacts": {
+      "get": {
+        "tags": [
+          "contacts"
+        ],
+        "operationId": "findContacts",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "description": "A name, an organization, an address or a number; everyone by name when absent.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContactsFound"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/contacts/accounts": {
+      "get": {
+        "tags": [
+          "contacts"
+        ],
+        "operationId": "listContactAccounts",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContactAccounts"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "contacts"
+        ],
+        "operationId": "createContactAccount",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewContactAccount"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContactAccount"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/contacts/accounts/oauth": {
+      "post": {
+        "tags": [
+          "contacts"
+        ],
+        "operationId": "startContactsOAuth",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ContactsOAuthStart"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Where to send the browser",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OAuthStart"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/contacts/accounts/{id}": {
+      "delete": {
+        "tags": [
+          "contacts"
+        ],
+        "summary": "Takes an account and its contacts out of Bragnan; nothing changes at the service.",
+        "operationId": "deleteContactAccount",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "contacts"
+        ],
+        "operationId": "updateContactAccount",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ContactAccountUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContactAccount"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/contacts/accounts/{id}/sync": {
+      "post": {
+        "tags": [
+          "contacts"
+        ],
+        "summary": "Reads the address book now, also one that failed too many times.",
+        "operationId": "syncContactAccount",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The account, with the outcome in `status`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContactAccount"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/contacts/file": {
+      "post": {
+        "tags": [
+          "contacts"
+        ],
+        "summary": "The contacts of a vCard file (`.vcf`), as phones and address books export them.",
+        "operationId": "importContacts",
+        "parameters": [
+          {
+            "name": "label",
+            "in": "query",
+            "description": "What the person calls these contacts: the name of the file by default.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "account_id",
+            "in": "query",
+            "description": "The account of an earlier file: this one takes its place.",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "text/vcard": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "format": "int32",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContactAccount"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
             "content": {
               "application/json": {
                 "schema": {
@@ -14446,6 +14943,195 @@
             }
           },
           "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/goals": {
+      "get": {
+        "tags": [
+          "goals"
+        ],
+        "operationId": "listGoals",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Goals"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "goals"
+        ],
+        "summary": "Gives the assistant a goal: its first turn begins at once, in a conversation of its own.",
+        "operationId": "createGoal",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewGoal"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Goal"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/goals/{id}": {
+      "delete": {
+        "tags": [
+          "goals"
+        ],
+        "summary": "Forgets a goal that is over; what was done stays in its conversation.",
+        "operationId": "deleteGoal",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "goals"
+        ],
+        "operationId": "changeGoal",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GoalChange"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Goal"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
             "content": {
               "application/json": {
                 "schema": {
@@ -19155,6 +19841,159 @@
         }
       }
     },
+    "/api/v1/memory/folders": {
+      "get": {
+        "tags": [
+          "memory"
+        ],
+        "operationId": "listMemoryFolders",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemoryFolders"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "memory"
+        ],
+        "operationId": "addMemoryFolder",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddMemoryFolder"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemoryFolder"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/memory/folders/{id}": {
+      "delete": {
+        "tags": [
+          "memory"
+        ],
+        "operationId": "removeMemoryFolder",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "forget",
+            "in": "query",
+            "description": "What came from the folder leaves the memory too. Otherwise it stays, and is no longer kept up to date.",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/memory/folders/{id}/check": {
+      "post": {
+        "tags": [
+          "memory"
+        ],
+        "summary": "Looks at a folder now, also one that failed too many times.",
+        "operationId": "checkMemoryFolder",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemoryFolder"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/memory/forget-all": {
       "post": {
         "tags": [
@@ -20342,6 +21181,144 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/MemoryStatus"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/memory/tidy": {
+      "get": {
+        "tags": [
+          "memory"
+        ],
+        "operationId": "listMemoryTidying",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemoryTidying"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "memory"
+        ],
+        "summary": "Looks over the memory now: once a minute at most.",
+        "operationId": "lookOverMemory",
+        "responses": {
+          "202": {},
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/memory/tidy/{id}": {
+      "post": {
+        "tags": [
+          "memory"
+        ],
+        "operationId": "answerMemoryTidying",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnswerMemoryTidying"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/memory/tidy/{id}/undo": {
+      "post": {
+        "tags": [
+          "memory"
+        ],
+        "summary": "Takes apart what was put together.",
+        "operationId": "undoMemoryTidying",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
@@ -34350,6 +35327,30 @@
           }
         }
       },
+      "AddMemoryFolder": {
+        "type": "object",
+        "required": [
+          "drive_id"
+        ],
+        "properties": {
+          "context_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The topic its documents are filed under."
+          },
+          "drive_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "folder": {
+            "type": "string",
+            "description": "As the drive names it; empty for the whole drive."
+          }
+        }
+      },
       "AddPasskeyRequest": {
         "type": "object",
         "required": [
@@ -35885,6 +36886,24 @@
           },
           "title": {
             "type": "string"
+          }
+        }
+      },
+      "AnswerMemoryTidying": {
+        "type": "object",
+        "required": [
+          "accept"
+        ],
+        "properties": {
+          "accept": {
+            "type": "boolean"
+          },
+          "content": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The text of the memory that stays, as the person changed it."
           }
         }
       },
@@ -38692,6 +39711,7 @@
           "script_pending",
           "script_always",
           "purpose",
+          "gave_up",
           "created_at",
           "updated_at"
         ],
@@ -38748,6 +39768,10 @@
               }
             ]
           },
+          "gave_up": {
+            "type": "boolean",
+            "description": "Bragnan paused it, because it kept failing."
+          },
           "goal": {
             "type": [
               "string",
@@ -38789,6 +39813,17 @@
               "null"
             ],
             "format": "date-time"
+          },
+          "proposal": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AutomationProposal",
+                "description": "A change Bragnan proposes (ADR-0194)."
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "purpose": {
             "type": "string",
@@ -38894,6 +39929,45 @@
           "all"
         ]
       },
+      "AutomationChange": {
+        "type": "object",
+        "description": "The parts of an automation that a proposal changes; the others stay as they are.",
+        "properties": {
+          "inbox": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Its tasks go to the inbox, not to a list."
+          },
+          "only_new": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "It speaks only when something is new."
+          },
+          "prompt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What the assistant is asked."
+          },
+          "schedule": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "schedule_kind": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
       "AutomationConcurrency": {
         "type": "string",
         "enum": [
@@ -38918,7 +39992,7 @@
           },
           "action_config": {
             "type": "object",
-            "description": "`agent_run`: `{prompt}`; `create_task`: `{title, notes?, list_id?, priority?,\ndue_in_days?, label_ids?}` (`{date}` in the title becomes the run's local date);\n`notify`: `{title, body?, priority?}`."
+            "description": "`agent_run`: `{prompt, only_new?}` (`only_new`: nobody is told when nothing is new); `create_task`: `{title, notes?, list_id?, priority?,\ndue_in_days?, label_ids?}` (`{date}` in the title becomes the run's local date);\n`notify`: `{title, body?, priority?}`."
           },
           "catch_up": {
             "$ref": "#/components/schemas/AutomationCatchUp"
@@ -39135,6 +40209,51 @@
           }
         }
       },
+      "AutomationProposal": {
+        "type": "object",
+        "description": "A change Bragnan proposes, which waits for the person.",
+        "required": [
+          "id",
+          "why",
+          "before",
+          "after"
+        ],
+        "properties": {
+          "after": {
+            "$ref": "#/components/schemas/AutomationChange"
+          },
+          "before": {
+            "$ref": "#/components/schemas/AutomationChange"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "In the assistant's own words."
+          },
+          "why": {
+            "type": "string",
+            "description": "`better`: a better request or schedule; `list_gone`: its list of tasks was deleted."
+          }
+        }
+      },
+      "AutomationProposalAnswer": {
+        "type": "object",
+        "description": "The person's answer to a change Bragnan proposes (ADR-0194).",
+        "required": [
+          "accept"
+        ],
+        "properties": {
+          "accept": {
+            "type": "boolean"
+          }
+        }
+      },
       "AutomationRun": {
         "type": "object",
         "required": [
@@ -39327,6 +40446,13 @@
             "items": {
               "$ref": "#/components/schemas/AutomationPermission"
             }
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why Bragnan wrote it, when nobody asked: the program failed (ADR-0194)."
           },
           "sites": {
             "type": "array",
@@ -42573,6 +43699,263 @@
           "token": {
             "type": "string",
             "description": "Access token (15 minutes). It opens the routes under `/computer` and no other."
+          }
+        }
+      },
+      "ContactAccount": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "label",
+          "status",
+          "contacts",
+          "given_up",
+          "created_at"
+        ],
+        "properties": {
+          "contacts": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "given_up": {
+            "type": "boolean",
+            "description": "It failed too many times in a row: nothing more is tried until the person asks."
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "type": "string",
+            "description": "`google`, `microsoft`, `carddav` or `file`."
+          },
+          "label": {
+            "type": "string"
+          },
+          "oauth_account": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Who the person is at Google or Microsoft, while the sign-in exists."
+          },
+          "status": {
+            "type": "string",
+            "description": "`ok`, or the last problem (`auth_failed`, `unreachable`, `needs_sign_in`, `not_allowed`, `not_contacts`, `refused`,\n`too_large`, `protocol`)."
+          },
+          "synced_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "username": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "ContactAccountUpdate": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "password": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "CardDAV: a new password, checked before it is kept."
+          }
+        }
+      },
+      "ContactAccounts": {
+        "type": "object",
+        "required": [
+          "accounts",
+          "google",
+          "microsoft",
+          "on"
+        ],
+        "properties": {
+          "accounts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ContactAccount"
+            }
+          },
+          "google": {
+            "type": "boolean",
+            "description": "Sign-in with Google is set up by the administrator."
+          },
+          "microsoft": {
+            "type": "boolean",
+            "description": "Sign-in with Microsoft is set up by the administrator."
+          },
+          "on": {
+            "type": "boolean",
+            "description": "Off: what is there stays, and is neither read again nor given to the assistant."
+          }
+        }
+      },
+      "ContactCard": {
+        "type": "object",
+        "description": "A contact as the person and their assistant read it.",
+        "required": [
+          "id",
+          "account",
+          "name",
+          "emails",
+          "phones"
+        ],
+        "properties": {
+          "account": {
+            "type": "string",
+            "description": "The account it comes from, as the person named it."
+          },
+          "address": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "birth_day": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32"
+          },
+          "birth_month": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32"
+          },
+          "birth_year": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32"
+          },
+          "emails": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ContactWay"
+            }
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "job": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "nickname": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "organization": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "phones": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ContactWay"
+            }
+          }
+        }
+      },
+      "ContactWay": {
+        "type": "object",
+        "description": "An email address or a phone number, and what it is for.",
+        "required": [
+          "value"
+        ],
+        "properties": {
+          "label": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "`home`, `work`, `mobile`, or the person's own word."
+          },
+          "value": {
+            "type": "string"
+          }
+        }
+      },
+      "ContactsFound": {
+        "type": "object",
+        "required": [
+          "contacts",
+          "more"
+        ],
+        "properties": {
+          "contacts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ContactCard"
+            }
+          },
+          "more": {
+            "type": "boolean",
+            "description": "There are more than those given."
+          }
+        }
+      },
+      "ContactsOAuthStart": {
+        "type": "object",
+        "required": [
+          "provider"
+        ],
+        "properties": {
+          "account_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "Sign an existing account in again."
+          },
+          "label": {
+            "type": "string",
+            "description": "A name for a new account (the address signed in by default)."
+          },
+          "provider": {
+            "type": "string",
+            "description": "`google` or `microsoft`."
           }
         }
       },
@@ -45953,6 +47336,198 @@
           },
           "ok": {
             "type": "boolean"
+          }
+        }
+      },
+      "Goal": {
+        "type": "object",
+        "required": [
+          "id",
+          "goal",
+          "state",
+          "turns",
+          "max_turns",
+          "done",
+          "created_at"
+        ],
+        "properties": {
+          "conversation_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "done": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GoalTurn"
+            }
+          },
+          "done_when": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "How it is known to be reached, in the words of the person."
+          },
+          "finished_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "goal": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "max_turns": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What the last check said."
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why it still waits (`day_limit`, `budget`), or why it is paused: `you`, `turns` (they are used up),\n`needs_person`, `failed`, `unchecked`, `role`."
+          },
+          "run_status": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "How the request of its last turn stands: it may wait for an answer."
+          },
+          "state": {
+            "$ref": "#/components/schemas/GoalState"
+          },
+          "turns": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "GoalAction": {
+        "type": "string",
+        "enum": [
+          "pause",
+          "resume",
+          "stop"
+        ]
+      },
+      "GoalChange": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/GoalAction"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "turns": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "How many turns it may take at most, those already used included."
+          }
+        }
+      },
+      "GoalState": {
+        "type": "string",
+        "enum": [
+          "waiting",
+          "working",
+          "checking",
+          "paused",
+          "reached",
+          "stopped"
+        ]
+      },
+      "GoalTurn": {
+        "type": "object",
+        "description": "A request made for a goal, and what the check said of it.",
+        "required": [
+          "turn"
+        ],
+        "properties": {
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "run_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "None once the request was deleted."
+          },
+          "turn": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "verdict": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/GoalVerdict",
+                "description": "None while it works, or when it was not checked."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "GoalVerdict": {
+        "type": "string",
+        "enum": [
+          "reached",
+          "go_on",
+          "needs_person"
+        ]
+      },
+      "Goals": {
+        "type": "object",
+        "required": [
+          "goals",
+          "on"
+        ],
+        "properties": {
+          "goals": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Goal"
+            },
+            "description": "Those that are not over first, then the latest ones."
+          },
+          "on": {
+            "type": "boolean",
+            "description": "Off: those there were stay, and none goes on."
           }
         }
       },
@@ -50932,6 +52507,109 @@
           }
         }
       },
+      "MemoryFolder": {
+        "type": "object",
+        "required": [
+          "id",
+          "drive_id",
+          "drive",
+          "folder",
+          "name",
+          "documents",
+          "skipped",
+          "waiting",
+          "truncated",
+          "stopped",
+          "created_at"
+        ],
+        "properties": {
+          "context_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "documents": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Documents of it that are in the memory."
+          },
+          "drive": {
+            "type": "string",
+            "description": "The name its owner gave to the drive; empty when it is no longer shared with the person."
+          },
+          "drive_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why the last look failed: `needs_sign_in`, `not_found`, `unreachable`, `forgetting` (“Remember nothing for now” is\non), or `failed`."
+          },
+          "folder": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "seen_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "skipped": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Those that are too large, or that the drive does not give."
+          },
+          "stopped": {
+            "type": "boolean",
+            "description": "It failed too many times: it is looked at again when somebody asks for it."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "It holds more than is kept."
+          },
+          "waiting": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Those that wait to be read."
+          }
+        }
+      },
+      "MemoryFolders": {
+        "type": "object",
+        "required": [
+          "folders",
+          "on"
+        ],
+        "properties": {
+          "folders": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MemoryFolder"
+            }
+          },
+          "on": {
+            "type": "boolean",
+            "description": "Off: what is there stays, and nothing is looked at."
+          }
+        }
+      },
       "MemoryItem": {
         "type": "object",
         "required": [
@@ -51147,6 +52825,114 @@
             "type": "integer",
             "format": "int64",
             "description": "Contradictions and hypotheses waiting for the user."
+          }
+        }
+      },
+      "MemoryTidy": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "why",
+          "status",
+          "by_itself",
+          "memories",
+          "created_at"
+        ],
+        "properties": {
+          "by_itself": {
+            "type": "boolean"
+          },
+          "content": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "decided_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "type": "string",
+            "description": "`merge`: one text for all of them. `forget`: it goes."
+          },
+          "memories": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MemoryTidyItem"
+            }
+          },
+          "status": {
+            "type": "string",
+            "description": "`proposed` or `done`."
+          },
+          "why": {
+            "type": "string",
+            "description": "`same`, `past` (its date is over) or `unsure` (a guess that never served)."
+          }
+        }
+      },
+      "MemoryTidyItem": {
+        "type": "object",
+        "description": "A memory in a proposal.",
+        "required": [
+          "id",
+          "content",
+          "author",
+          "observed_at"
+        ],
+        "properties": {
+          "author": {
+            "type": "string",
+            "description": "`user`, `agent`, `document` or `import`."
+          },
+          "content": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "observed_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "MemoryTidying": {
+        "type": "object",
+        "required": [
+          "proposals",
+          "on",
+          "looking"
+        ],
+        "properties": {
+          "looking": {
+            "type": "boolean",
+            "description": "A look asked from here is under way."
+          },
+          "on": {
+            "type": "boolean",
+            "description": "The memory can be looked over: the instance allows it, and the person did not turn it off."
+          },
+          "proposals": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MemoryTidy"
+            },
+            "description": "What waits for an answer first, then what was put together in the last 30 days."
           }
         }
       },
@@ -51851,6 +53637,30 @@
           }
         }
       },
+      "NewContactAccount": {
+        "type": "object",
+        "required": [
+          "url",
+          "username",
+          "password"
+        ],
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string",
+            "description": "An app password at iCloud and Fastmail. Never returned."
+          },
+          "url": {
+            "type": "string",
+            "description": "The CardDAV server, the principal or an address book."
+          },
+          "username": {
+            "type": "string"
+          }
+        }
+      },
       "NewDevicePairing": {
         "type": "object",
         "required": [
@@ -51941,6 +53751,33 @@
               "null"
             ],
             "format": "uuid"
+          }
+        }
+      },
+      "NewGoal": {
+        "type": "object",
+        "required": [
+          "goal"
+        ],
+        "properties": {
+          "done_when": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "How it is known to be reached."
+          },
+          "goal": {
+            "type": "string",
+            "description": "What is to be reached."
+          },
+          "turns": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "Turns at most (10 by default)."
           }
         }
       },
@@ -52876,7 +54713,7 @@
           },
           "purpose": {
             "type": "string",
-            "description": "`mail`, `mcp`, `model`, `calendar` or `drive`."
+            "description": "`mail`, `mcp`, `model`, `calendar`, `contacts` or `drive`."
           },
           "refreshed_at": {
             "type": [
@@ -52906,7 +54743,7 @@
               "string",
               "null"
             ],
-            "description": "The email account, MCP server, model provider, calendar account or drive that uses it."
+            "description": "The email account, MCP server, model provider, calendar account, address book or drive that uses it."
           }
         }
       },
@@ -54397,9 +56234,15 @@
           "corrections_notifications",
           "corrections_drafts",
           "tasks_alone",
+          "automation_care",
+          "memory_tidy",
           "header"
         ],
         "properties": {
+          "automation_care": {
+            "type": "boolean",
+            "description": "The assistant proposes better automations and repairs programs that fail (ADR-0194)."
+          },
           "cards_hours": {
             "type": "integer",
             "format": "int32",
@@ -54463,6 +56306,10 @@
           "learning": {
             "type": "string",
             "description": "What the assistant does with what it learns from their requests: `instance` (as the instance\ndoes), `propose` or `off`."
+          },
+          "memory_tidy": {
+            "type": "string",
+            "description": "What the assistant does when it tidies their memory (ADR-0191): `propose`, `apply` or `off`."
           },
           "sphere": {
             "type": "string",
@@ -64854,6 +66701,12 @@
         "type": "object",
         "description": "The choices to change; those left out stay as they are.",
         "properties": {
+          "automation_care": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
           "cards_hours": {
             "type": [
               "integer",
@@ -64952,6 +66805,12 @@
               "null"
             ],
             "description": "`instance`, `propose` or `off`."
+          },
+          "memory_tidy": {
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "sphere": {
             "type": [
@@ -67068,6 +68927,10 @@
       "description": "Tables people make: their columns, rows, totals and views"
     },
     {
+      "name": "goals",
+      "description": "Goals the assistant keeps at by itself, turn after turn, and where each one stands"
+    },
+    {
       "name": "tasks",
       "description": "Tasks, lists and projects, labels, dependencies, links and reminders"
     },
@@ -67133,11 +68996,15 @@
     },
     {
       "name": "oauth",
-      "description": "Connected accounts: sign-ins at other services (email, calendars, MCP servers), their state and removal"
+      "description": "Connected accounts: sign-ins at other services (email, calendars, contacts, MCP servers), their state and removal"
     },
     {
       "name": "mail",
       "description": "Email accounts (IMAP and SMTP) the agent reads and writes from, and commands received by email"
+    },
+    {
+      "name": "contacts",
+      "description": "Address books: Google, Outlook, CardDAV and vCard files, read only, and finding somebody in them"
     },
     {
       "name": "calendar",

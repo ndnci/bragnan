@@ -88,6 +88,7 @@ const SECTIONS: &[(&str, &str)] = &[
     ("notifications", "/account/notifications"),
     ("email", "/account/email"),
     ("calendars", "/account/calendars"),
+    ("contacts", "/account/contacts"),
     ("addresses", "/account/addresses"),
     ("chats", "/account/chats"),
     ("computers", "/account/computers"),
@@ -141,6 +142,9 @@ pub fn section(id: &str) -> Option<&'static str> {
 pub fn sections() -> impl Iterator<Item = (&'static str, &'static str)> {
     SECTIONS.iter().copied()
 }
+
+/// The goals the assistant keeps at (ADR-0193).
+pub const GOALS: &str = "/tasks/goals";
 
 /// The payments of the vault (ADR-0079).
 pub const PAYMENTS: &str = "/vault/payments";

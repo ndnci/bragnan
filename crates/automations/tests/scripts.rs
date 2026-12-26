@@ -349,9 +349,9 @@ async fn a_program_runs_only_once_its_owner_approved_it() {
     let mut tx = db.scoped(ada).await.unwrap();
     let mut v2 = program(0);
     v2.code = "print('version two')".into();
-    let v2 = scripts::propose(&mut tx, a.id, &v2).await.unwrap();
+    let v2 = scripts::propose(&mut tx, a.id, &v2, None).await.unwrap();
     scripts::reject(&mut tx, ada, a.id, v2.id).await.unwrap();
-    let v3 = scripts::propose(&mut tx, a.id, &program(0)).await.unwrap();
+    let v3 = scripts::propose(&mut tx, a.id, &program(0), None).await.unwrap();
     assert_eq!(v3.version, 3);
     tx.commit().await.unwrap();
     fake.will(ran(None));
@@ -534,7 +534,7 @@ async fn without_a_sandbox_a_program_fails_with_a_reason() {
 /// The version runs, or it still waits for the person.
 async fn tested(db: &Db, scope: Scope, id: Uuid, d: &Draft, ok: bool, now: OffsetDateTime) -> bool {
     let mut tx = db.scoped(scope).await.unwrap();
-    let v = scripts::propose(&mut tx, id, d).await.unwrap();
+    let v = scripts::propose(&mut tx, id, d, None).await.unwrap();
     let early = scripts::run_once_tested(&mut tx, scope, id, v.id, now)
         .await
         .unwrap();

@@ -106,6 +106,9 @@
   "skill_change_title": "En forbedring å gjennomgå: {skill}",
   "skill_merge_title": "To ferdigheter å slå sammen: {skill}",
   "skill_retire_title": "En ferdighet som ikke lenger brukes: {skill}",
+  "memory_tidy_title": "Minne ditt ble gjennomgått",
+  "memory_tidy_asked": "Venter på svaret ditt: {count}",
+  "memory_tidy_done": "Satt sammen, fordi de sa det samme: {count}",
   "training_ready_title": "Trening fullført: {name}",
   "training_better": "Modellen gjør det bedre enn en gjetning på rader den aldri har sett. Åpne den for å lese rapporten og bruke den.",
   "training_unsure": "Med denne tabellen kan det ikke sies at modellen gjør det bedre enn en gjetning. Rapporten sier hvorfor.",
@@ -131,6 +134,9 @@
   "mcp_body": "Assistenten din foreslår å koble den til. Les hvor den er og hvorfor, og koble den til eller avslå.",
   "script_title": "{name}: et program venter på din godkjenning",
   "script_body": "Les det i Automatiseringer, med nettstedene det kan nå, og godkjenn det eller ikke.",
+  "automation_proposal_title": "{name}: en endring er foreslått",
+  "automation_list_gone": "Listen der den legger oppgavene sine ble slettet, så den mislykkes hver gang. Oppgavene dens kan i stedet gå til innboksen din.",
+  "nothing_new": "Ingenting nytt.",
   "views": {
     "yes": "Ja",
     "no": "Nei",
@@ -300,5 +306,15 @@
     "worked": "Å lese: {title}",
     "unfinished": "Ikke fullført: {title}",
     "unfinished_body": "Noe stoppet meg før slutten. Åpne oppgaven for å se hva som skjedde, eller for at jeg skal prøve igjen."
+  },
+  "goal": {
+    "begin": "Arbeid mot dette målet: {goal}",
+    "go_on": "Fortsett mot dette målet (omgang {turn} av {turns}): {goal}",
+    "when": "Det er nådd når: {when}",
+    "reached": "Mål nådd: {goal}",
+    "paused": "Mål på vent: {goal}",
+    "turns": "Alle omgangene er brukt opp. Åpne målet for å gi det flere.",
+    "failed": "Noe gikk galt, så jeg stoppet der. Åpne målet for å se hva som skjedde, eller for at jeg skal fortsette.",
+    "see": "Åpne samtalen for å se resultatet."
   }
 }

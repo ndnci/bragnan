@@ -27,6 +27,7 @@ import { NameFields, type PersonName } from "../NameFields";
 import { DeviceIcon } from "../DeviceIcon";
 import { InfoBadge } from "../Explain";
 import { RoleNotice } from "../RoleNotice";
+import { AutomationCareSettings } from "./AutomationCareSettings";
 import { BackupsSettings } from "./BackupsSettings";
 import { BrowserSettings } from "./BrowserSettings";
 import { BrowserSites } from "./BrowserSites";
@@ -53,6 +54,7 @@ import { InstallCountAsk } from "./InstallCount";
 import { InstanceSettings } from "./InstanceSettings";
 import { MailSettings } from "./MailSettings";
 import { CalendarSettings } from "./CalendarSettings";
+import { ContactSettings } from "./ContactSettings";
 import { AddressesAdmin } from "./AddressesAdmin";
 import { DomainsSettings } from "./DomainsSettings";
 import { MyAddresses } from "./MyAddresses";
@@ -67,6 +69,7 @@ import { CorrectionsSettings } from "./CorrectionsSettings";
 import { TasksAloneSettings } from "./TasksAloneSettings";
 import { TogetherSettings } from "./TogetherSettings";
 import { UrgentSettings } from "./UrgentSettings";
+import { MemoryTidySettings } from "./MemoryTidySettings";
 import { TopicsFiling } from "./TopicsFiling";
 import { LocalModelsSettings } from "./LocalModelsSettings";
 import { ApisSettings } from "./ApisSettings";
@@ -133,6 +136,7 @@ export const sections: Record<string, React.ComponentType> = {
   github: GithubSettings,
   email: MailSettings,
   calendars: CalendarSettings,
+  contacts: ContactSettings,
   addresses: MyAddresses,
   instance: InstanceSettings,
   providers: SharedModelsSettings,
@@ -438,6 +442,8 @@ function Agent() {
       <TasksAloneSettings />
       <UrgentSettings />
       <TogetherSettings />
+      <AutomationCareSettings />
+      <MemoryTidySettings />
       <CorrectionsSettings />
       <LearningSettings />
       <BrowserSites />

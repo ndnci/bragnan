@@ -329,6 +329,7 @@
       "outgoing": "Gedən e-poçt",
       "server": "Server",
       "calendars": "Təqvimlər",
+      "contacts": "Kontaktlar",
       "drives": "Bulud yaddaşları",
       "members": "Üzvlər",
       "subscription": "Abunəlik",
@@ -1576,6 +1577,8 @@
       "mismatch": "Bu uyğun gəlmir.",
       "count": "Yanlış sayda maddə.",
       "taken": "Bu ad artıq istifadə olunur.",
+      "folder_kept": "Bu qovluq artıq güncəlləşdirilir.",
+      "folders_full": "Siz artıq {$keptFolders} qovluq güncəlləşdirirsiniz. Əvvəlcə birini silin.",
       "not_member": "Bu şəxs iş məkanının üzvü deyil.",
       "cycle": "Bu, tapşırıqların bir-birini gözləməsinə səbəb olar.",
       "loop": "Tapşırıq öz içərisində ola bilməz.",
@@ -1682,6 +1685,7 @@
       "rejected": "Poçt serveri bu mesajı rədd etdi.",
       "not_image": "PNG, JPEG və ya WebP şəkli seçin.",
       "not_calendar": "Bu ünvanda heç bir təqvim tapılmadı.",
+      "not_contacts": "Orada heç bir kontakt tapılmadı.",
       "not_found": "Bu ünvanda heç nə tapılmadı.",
       "admin_only": "Bunu yalnız administrator edə bilər.",
       "unsupported_folder": "Bu sürücü qovluqla bunu edə bilməz.",
@@ -1951,6 +1955,12 @@
         "name_new": "Yeni ad",
         "title_new": "Yeni başlıq",
         "text_new": "Yeni mətn",
+        "words_now": "Onu indi başladan sözlər",
+        "words_new": "Onu başladan yeni sözlər",
+        "only_new_on": "Yalnız yeni bir şey olduqda xəbər verilir",
+        "only_new_off": "Hər dəfə xəbər verilir",
+        "once_a_day_on": "Gündə ən çox bir dəfə",
+        "once_a_day_off": "Hər dəfə sözlər deyildikdə",
         "browser": "Brauzer",
         "site": "Sayt",
         "page_to_open": "Açılacaq səhifə",
@@ -2764,6 +2774,97 @@
         "internal": "Bu sənədi oxuyarkən nə isə səhv oldu. Yenidən cəhd edin."
       }
     },
+    "folders": {
+      "title": "Güncəlləşdirilən qovluqlar",
+      "intro": "Disklərinizdən birinin qovluğunu seçin: onun sənədləri, içindəki qovluqların sənədləri ilə birlikdə, axtarış və sitat gətirmək üçün Bragnanın yaddaşındadır. Bragnan hər {$keptHours} saatdan bir ona yenidən baxır: dəyişənləri oxuyur, bir gün sonra qovluqdan çıxanları unudur. Fayllarınız heç vaxt dəyişdirilmir.",
+      "add": "Qovluq seçin",
+      "off": "Administrator bunu söndürdü: qovluqlara artıq baxılmır. Oxunanlar yaddaşda qalır.",
+      "none": "Hələ qovluq yoxdur.",
+      "states": {
+        "ready": "Güncəl",
+        "reading": "Oxunur…",
+        "trying": "Yenidən cəhd edildi",
+        "paused": "Gözləyir",
+        "stopped": "Dayandırıldı"
+      },
+      "statesInfo": {
+        "ready": "Oxuna bilən hər şey yaddaşdadır.",
+        "reading": "Sənədlər bir neçə dəqiqədən bir bir neçə dənə oxunur.",
+        "trying": "Son baxış uğursuz oldu. Bragnan öz-özünə, getdikcə gecikərək yenidən cəhd edir.",
+        "paused": "Hazırda yaddaşınıza yeni heç nə daxil olmur, buna görə qovluq gözləyir.",
+        "stopped": "Çox dəfə uğursuz oldu. Bragnan yalnız “İndi yoxla” düyməsini basdığınızda ona yenidən baxır."
+      },
+      "documents": "{count, plural, =0 {sənəd yoxdur} one {# sənəd} other {# sənəd}}",
+      "skipped": "{count, plural, one {# oxunmayan} other {# oxunmayan}}",
+      "waiting": "{count, plural, one {# oxunacaq} other {# oxunacaq}}",
+      "seen": "yoxlanıldı {date}",
+      "why": {
+        "needs_sign_in": "Disk sizdən yenidən daxil olmağı tələb edir.",
+        "not_found": "Bu qovluq və ya onun diski artıq mövcud deyil.",
+        "unreachable": "Disk cavab vermir.",
+        "forgetting": "Yaddaşınızda “Hazırda heç nəyi xatırlama” aktivdir.",
+        "failed": "Disk rədd etdi və ya Bragnanın anlamadığı bir cavab verdi."
+      },
+      "openDrives": "Disklərinizi açın",
+      "truncated": "Bu qovluq Bragnanın saxladığından daha çox ehtiva edir: ən çoxu {$keptDocuments} sənəd və {$keptMb} MB. Bunun əvəzinə sizin üçün önəmli olan içindəki qovluqları seçin.",
+      "check": "İndi yoxla",
+      "checking": "Bragnan hazırda ona baxır.",
+      "remove": "Sil",
+      "removeTitle": "Qovluğu sil",
+      "removeIntro": "Bragnan artıq “{name}” qovluğuna baxmır. Diskinizdə heç nə dəyişmir.",
+      "forget": "Sənədlərini də unut",
+      "forgetHint": "Əks halda onlar bu gün olduğu kimi yaddaşda qalır və siz onları bir-bir unuda bilərsiniz.",
+      "removed": "Qovluq silindi.",
+      "addTitle": "Qovluq seçin",
+      "addIntro": "İstədiyiniz qovluğu açın, sonra onu güncəlləşdirin. PDF, Word, Excel, PowerPoint, mətn, veb səhifələr və e-poçtlar oxunur; şəkillər, səslər və videolar oxunmur.",
+      "noDrive": "Əvvəlcə disk qoşun: Google Drive, OneDrive, Dropbox, WebDAV, Nextcloud və ya S3 yaddaşı.",
+      "drive": "Disk",
+      "noFolderInside": "Bunun içində qovluq yoxdur.",
+      "filesHere": "{count, plural, =0 {Bu qovluqda birbaşa fayl yoxdur.} one {Bu qovluqda birbaşa # fayl var.} other {Bu qovluqda birbaşa # fayl var.}}",
+      "topic": "Mövzu",
+      "topicHint": "Onun sənədləri bu mövzu altında qeyd olunur.",
+      "noTopic": "Heç biri",
+      "wholeDrive": "Siz diskin ən yuxarısındasınız: içindəki hər şey oxunacaq. Çox vaxt bir qovluq daha yaxşı seçimdir.",
+      "already": "Bu qovluq artıq güncəlləşdirilir.",
+      "keep": "“{name}” qovluğunu güncəlləşdirin",
+      "added": "Onun sənədləri bir neçə dəqiqə ərzində yaddaşda olacaq."
+    },
+    "tidy": {
+      "title": "Təmizlə",
+      "intro": "Bragnan sizin haqqınızda xatırladıqlarına nəzər saldı. Cavab verməyincə heç nə dəyişmir.",
+      "introDone": "Bragnanın son vaxtlar birləşdirdikləri. Onları {$tidyUndoDays} gün ərzində ayıra bilərsiniz.",
+      "look": "İndi bax",
+      "looking": "Bragnan yaddaşınıza nəzər salır. Bu bir dəqiqə çəkir.",
+      "nothing": "Səliqəyə salınacaq heç nə yoxdur.",
+      "same": "Bunlar eyni şeyi deyir",
+      "past": "Bu keçmişdə qalıb",
+      "unsure": "Bragnan əmin deyildi və bu heç vaxt xidmət etmədi",
+      "asOne": "Bir kimi saxlanıldı",
+      "merge": "Birləşdir",
+      "apart": "Onları ayrı saxla",
+      "forget": "Unut",
+      "keep": "Saxla",
+      "merged": "Birləşdirildi.",
+      "forgotten": "Unuduldu.",
+      "kept": "Olduğu kimi qaldı.",
+      "done": "Birləşdirildi",
+      "doneByItself": "Bragnan tərəfindən birləşdirildi",
+      "doneInfo": "Bu xatirələr bir oldu. Əvvəlkilər onun arxasında saxlanılır.",
+      "undo": "Ayır",
+      "undone": "Hər xatirə əvvəlki vəziyyətinə qayıtdı."
+    },
+    "tidySetting": {
+      "title": "Yaddaşınızı səliqəyə salmaq",
+      "about": "Həftədə bir dəfə Bragnan sizin haqqınızda xatırladıqlarına nəzər salır: nə iki dəfə eyni şeyi deyir, nə özü ilə ziddiyyət təşkil edir, nə keçmişdə qalıb. Bunu yaddaşınızın yuxarısında tapa bilərsiniz. Siz olmadan heç nə unudulmur.",
+      "label": "Xatirələr eyni şeyi deyəndə",
+      "value_propose": "Məndən soruş",
+      "value_apply": "Onları birləşdir",
+      "value_off": "Heç vaxt baxma",
+      "hint_propose": "Hər təklifə cavab verirsiniz və əvvəlcə mətni dəyişə bilərsiniz.",
+      "hint_apply": "Bragnan bunu edir və sizə deyir. Onları {$tidyUndoDays} gün ərzində ayıra bilərsiniz. Sənəddən gələnlər hələ də sizdən soruşur.",
+      "hint_off": "Yaddaşınıza baxılmır.",
+      "open": "Yaddaşıma bax"
+    },
     "notes": {
       "title": "Qeyd yaz",
       "intro": "Qeyd kiçik bir sənəddir: Bragnan onu axtarıb sitat gətirə bilər.",
@@ -3006,6 +3107,13 @@
     "help": "Bir-bir, ən çoxu 24 saatda {$tasksAloneADay} dəfə. Hər biri modelinizə bir sorğudur və büdcənizdən hesablanır; razılığınızı tələb edənlər hələ də sizdən soruşur. Söndürüldükdə, yalnız “Bragnan üçün” olaraq qeyd olunur.",
     "open": "Tapşırıqlarımı gör"
   },
+  "automationCare": {
+    "title": "Yaxşılaşdıran avtomatlaşdırmalar",
+    "about": "Bragnan avtomatlaşdırmalarınızın sizə nə verdiyinə baxır. Bir neçə işləmədən sonra o, yalnız yeni olanı söyləməyi, daha az işləməyi və ya daha aydın soruşmağı təklif edə bilər. Bir proqram uğursuz olmağa davam etdikdə, o, düzəldilmiş versiyasını yazır.",
+    "label": "Daha yaxşı avtomatlaşdırmalar təklif et və uğursuz olanları təmir et",
+    "help": "{$automationAnswers} cavabdan və ya ardıcıl {$automationFailures} uğursuzluqdan sonra. Siz qəbul etməyincə heç nə dəyişmir. Hər baxış modelinizə bir qısa sorğudur və büdcənizdə sayılır.",
+    "open": "Avtomatlaşdırmalarımı gör"
+  },
   "tasks": {
     "place": "Göstər",
     "search": "Axtar",
@@ -3013,7 +3121,8 @@
     "views": {
       "list": "Siyahı",
       "board": "Lövhə",
-      "calendar": "Təqvim"
+      "calendar": "Təqvim",
+      "goals": "Məqsədlər"
     },
     "places": {
       "all": "Bütün tapşırıqlar",
@@ -3802,6 +3911,71 @@
     "lastColumn": "Bir sütun həmişə qalır.",
     "linkedGone": "Bu sətirlərin olduğu cədvəl artıq mövcud deyil."
   },
+  "goals": {
+    "title": "Məqsədlər",
+    "one": "Bu cavabın məqsədi",
+    "intro": "Nəyə çatmaq istədiyinizi deyin. Bragnan öz-özünə, növbə-növbə ona doğru işləyir və hər birindən sonra onun orada olub-olmadığını yoxlayır. Çatdıqda və ya sizə ehtiyac olduqda sizə xəbər verilir.",
+    "new": "Yeni məqsəd",
+    "empty": "Hələ məqsəd yoxdur. Burada birini verin və ya Bragnandan bir şey edilənə qədər davam etməsini xahiş edin.",
+    "off": "Bu nümunədə məqsədlər söndürülüb: olanlar burada qalır, heç biri davam etmir.",
+    "offShort": "Bu nümunədə məqsədlər söndürülüb.",
+    "all": "Bütün məqsədlər",
+    "last": "Onun son növbəsi",
+    "turn": "Növbə {turn} / {turns}",
+    "doneWhen": "Çatıldıqda: {when}",
+    "check": "Son yoxlama:",
+    "begin": "Başla",
+    "begun": "Bragnan başladı. Çatdıqda sizə xəbər veriləcək.",
+    "open": "Söhbəti aç",
+    "answer": "Cavab ver",
+    "pause": "Fasilə ver",
+    "resume": "Davam et",
+    "more": "Ona daha {$goalTurns} növbə ver",
+    "stop": "İmtina et",
+    "stopConfirm": "Bu məqsəddən imtina edirsiniz? Bragnanın bunun üçün etdiyi dayanır. Artıq edilənlər onun söhbətində qalır.",
+    "delete": "Sil",
+    "deleteConfirm": "Bu məqsədi siyahıdan silirsiniz? Onun söhbəti qalır.",
+    "tooMany": "{$goalsOpen} məqsəd artıq davam edir. Birinin bitməsini gözləyin və ya birindən imtina edin.",
+    "states": {
+      "waiting": "Davam edir",
+      "working": "İş üzrə",
+      "checking": "Yoxlanılır",
+      "asking": "Cavabınıza ehtiyac var",
+      "paused": "Gözləmədə",
+      "reached": "Çatıldı",
+      "stopped": "İmtina edildi"
+    },
+    "about": {
+      "waiting": "Növbəti növbə bir an içində başlayır, bu söhbətdə başqa bir şey olmadıqda.",
+      "working": "Bragnan hazırda bunun üzərində işləyir.",
+      "checking": "Bir növbə bitdi. Bragnan məqsədə çatılıb-çatılmadığını yoxlayır.",
+      "asking": "Bragnanın bir sualı var və ya davam etməzdən əvvəl razılığınıza ehtiyacı var.",
+      "paused": "Siz davam etməyi deyənə qədər başqa heç nə edilmir.",
+      "reached": "Son yoxlama məqsədə çatıldığını aşkar etdi. Nəticəyə özünüz baxın: yoxlama səhv ola bilər.",
+      "stopped": "Siz bu məqsəddən imtina etdiniz."
+    },
+    "why": {
+      "day_limit": "Gözləyir: son 24 saat ərzində məqsədləriniz üçün {$goalTurnsADay} növbə artıq edilib.",
+      "budget": "Gözləyir: büdcəniz xərclənib. Yenidən olduqda davam edir.",
+      "you": "Siz onu gözləməyə qoydunuz.",
+      "turns": "Bütün növbələri istifadə olunub və ediləcək bir şey qalıb.",
+      "needs_person": "İndi yalnız siz kömək edə bilərsiniz. Onun söhbətində cavab verin, sonra davam etməsinə icazə verin.",
+      "failed": "Bir növbə uğursuz oldu. Səbəbini görmək üçün söhbəti açın, sonra davam etməsinə icazə verin.",
+      "unchecked": "Son növbə yoxlanıla bilmədi, ona görə də Bragnan kor-koranə davam etmək əvəzinə orada dayandı.",
+      "role": "Rolunuz Bragnanın öz-özünə işləməsinə imkan vermir."
+    },
+    "form": {
+      "goal": "Nəyə çatmaq istəyirsiniz?",
+      "goalHint": "Bragnan hər növbədə onu yenidən oxuyur: əhəmiyyətli olan hər şeyi deyin.",
+      "goalExample": "15 km-lik gediş-gəlişə uyğun olan on elektrik velosipedini müqayisə edin və onların cədvəlini yazın",
+      "when": "Məqsədə çatıldığı necə bilinəcək?",
+      "whenHint": "Yoxlanıla bilən bir şey ən yaxşı işləyir: fayl, nömrə, tam siyahı.",
+      "whenExample": "Cədvəl mənim fayllarımda, hər velosiped üçün qiymət və çəki ilə.",
+      "turns": "Maksimum dövr",
+      "turnsHint": "1-dən {$goalTurnsMost}-ə qədər. Hər biri bir sorğu kimi xərclənir.",
+      "needsGoal": "İlk olaraq nəyə çatmaq istədiyinizi söyləyin."
+    }
+  },
   "inbox": {
     "label": "Bildirişlər",
     "labelCount": "{count, plural, one {Bildirişlər: # yeni} other {Bildirişlər: # yeni}}",
@@ -3835,7 +4009,8 @@
         "approval": "Təsdiqlənəcək proqram",
         "wake_limit": "Avtomatlaşdırma: oyanma limitinə çatıldı",
         "result": "Avtomatlaşdırma nəticəsi",
-        "paused": "Avtomatlaşdırma pauzalandı"
+        "paused": "Avtomatlaşdırma pauzalandı",
+        "proposal": "Avtomatlaşdırma üçün təklif edilən dəyişiklik"
       },
       "file": {
         "quarantined": "Fayl karantinə alındı"
@@ -3891,6 +4066,10 @@
       },
       "subject": {
         "digest": "Gündəlik xülasə"
+      },
+      "goal": {
+        "reached": "Məqsədə çatıldı",
+        "paused": "Məqsəd dayandırıldı"
       }
     },
     "allRead": "Hər şeyi oxumusunuz.",
@@ -4106,7 +4285,8 @@
       "github_comment": "GitHub-da şərh edildikdə",
       "table_row_added": "Cədvələ sətir əlavə edildikdə",
       "table_value_set": "Cədvəlin sütunu dəyər qəbul etdikdə",
-      "mcp_event": "Qoşulmuş bir xidmətdə bir şey baş verdikdə"
+      "mcp_event": "Qoşulmuş bir xidmətdə bir şey baş verdikdə",
+      "words_said": "Bragnana müəyyən sözlər yazdıqda"
     },
     "when": {
       "hourly": "{interval, plural, one {Hər saat} other {Hər # saat}} {minute} dəqiqəsində",
@@ -4119,7 +4299,8 @@
       "manual": "Əllə",
       "minutes": "{count, plural, one {Hər dəqiqə} other {Hər # dəqiqə}}",
       "service": "{service} xidmətində “{event}” baş verdikdə",
-      "serviceGone": "Artıq qoşulmayan bir xidmətdə “{event}” baş verdikdə"
+      "serviceGone": "Artıq qoşulmayan bir xidmətdə “{event}” baş verdikdə",
+      "words": "Yazdığınız zaman: {words}"
     },
     "concurrency": {
       "skip": "Hələ işləyirsə keç",
@@ -4157,9 +4338,15 @@
       "days": "Həftənin günləri",
       "timezone": "Saat qurşağı",
       "event": "Hadisə",
+      "words": "Sözlər",
+      "wordsHelp": "{$automationWords} sözə və ya qısa ifadəyə qədər, hər biri Enter ilə təsdiqlənir. Bragnana yazdığınız mesajda onlardan birinin olması kifayətdir. Hər biri yazıldığı kimi sayılır: istifadə edirsinizsə, cəm formasını əlavə edin. Heç bir model onları oxumur, ona görə gözləmək heç bir xərc tələb etmir.",
+      "wordsPlaceholder": "viza, pasport",
+      "onceADay": "Gündə ən çox bir dəfə, nə qədər yazsam da",
       "eventPriority": "Yalnız prioritet üçün",
       "prompt": "Bragnan-a sorğu",
       "promptHelp": "Sizin mesajınız kimi, sizin icazələrinizlə işləyir; həssas əməliyyatlar hələ də əvvəlcə soruşur.",
+      "onlyNew": "Yalnız yeni bir şey olduqda mənə bildir",
+      "onlyNewHelp": "Bragnan son dəfə sizə dediyi ilə müqayisə edir. Heç nə dəyişməyibsə, işləmə tarixçədə qalır və siz narahat olunmursunuz.",
       "title": "Başlıq",
       "titleHelp": "'{date}' icranın tarixinə çevrilir.",
       "rowHelp": "Mötərizədə olan sütun adı, məsələn '{Şirkət}', sətirdə, başlıqda və mətndə deyilənə çevrilir.",
@@ -4326,6 +4513,7 @@
       "newVersionTitle": "“{name}”: {version} versiyasını təsdiq edirsiniz?",
       "waiting": "Sizi gözləyir",
       "waitingInfo": "Siz təsdiq etməyincə heç bir yenilik işləməyəcək. O vaxta qədər, əgər varsa, artıq təsdiqlənmiş versiya işləməyə davam edir.",
+      "whyNew": "Niyə yeni versiya var",
       "approveHint": "Təsdiqləmək bu proqramın öz cədvəli üzrə işləməsinə, yalnız bu saytlara çatmasına və yuxarıda yazıldığı kimi Bragnanı oyatmasına imkan verir. Hər dəyişiklik sizi yenidən soruşur, “Həmişə” seçməsəniz.",
       "approve": "Təsdiq et",
       "approvedAlways": "Təsdiqləndi. Növbəti versiyalar sizi soruşmadan, bu məhdudiyyətlər daxilində işləyir.",
@@ -4345,6 +4533,31 @@
       "runs": "İşləyir",
       "runsInfo": "Bu, işləyən versiyadır. Yeni versiya onu təsdiqlədikdən sonra və ya aşağıda icazə vermisinizsə, özü əvəz edir.",
       "nothingApproved": "Heç bir proqram təsdiqlənməyib: bu avtomatlaşdırma işləmir."
+    },
+    "proposal": {
+      "title": "Daha yaxşı “{name}”?",
+      "badge": "Dəyişiklik təklif edildi",
+      "waiting": "Sizi gözləyir",
+      "info": "Bragnan bu avtomatlaşdırmanın son işləmələrinə baxdı və onu dəyişdirməyi təklif edir. Siz qəbul etməyincə heç nə dəyişmir.",
+      "tells": "Bundan xəbəriniz olur",
+      "everyTime": "Hər dəfə",
+      "onlyNew": "Yalnız yeni bir şey olduqda",
+      "now": "İndi:",
+      "proposed": "Təklif edilən:",
+      "whyListGone": "Tapşırıqlarını yerləşdirdiyi siyahı silindi, buna görə də hər dəfə uğursuz olur.",
+      "listGone": "Silinmiş bir siyahı",
+      "inbox": "Gələn qutusu",
+      "accept": "Qəbul et",
+      "decline": "Rədd et",
+      "accepted": "Qəbul edildi. Avtomatlaşdırma dəyişdirildi.",
+      "declined": "Rədd edildi. Avtomatlaşdırma əvvəlki kimi qalır."
+    },
+    "trouble": {
+      "badge": "Uğursuzluqlardan sonra dayandırıldı",
+      "paused": "Bragnan bu avtomatlaşdırmanı dayandırdı",
+      "pausedAbout": "Uğursuz olmağa davam etdi, buna görə də artıq işləmir. Onu dayandıran şey təmir edildikdən sonra yenidən yandırın.",
+      "failing": "Bu avtomatlaşdırma uğursuz olmağa davam edir",
+      "failingAbout": "Onun son {$automationFailures} işləməsi uğursuz oldu. Aşağıdakı tarixçə səbəbini göstərir."
     },
     "templates": {
       "title": "Yeni avtomatlaşdırma",
@@ -4922,7 +5135,8 @@
       "import": "İdxal",
       "learning": "Sorğudan öyrənmə",
       "teaching": "Nümunələr yazılır",
-      "task": "Bragnana buraxılmış tapşırıq"
+      "task": "Bragnana buraxılmış tapşırıq",
+      "goal": "Məqsədin dönüşü"
     },
     "steps": "{count, plural, one {# addım} other {# addım}}",
     "helpers": "{count, plural, one {# köməkçi} other {# köməkçi}}",
@@ -10031,6 +10245,103 @@
       "too_many": "İcazə verilən maksimum təqvim hesablarına qoşulmusunuz."
     }
   },
+  "contacts": {
+    "title": "Kontaktlar",
+    "intro": "Qoşduğunuz ünvan kitabları. Köməkçiniz kimsəni adlandırdıqda orada ünvan, nömrə və ya ad günü tapır. O, yalnız oxuyur: orada heç vaxt heç nə dəyişdirilmir.",
+    "off": "Administrator bu nümunədə ünvan kitablarını söndürüb. Heç nə oxunmur və köməkçiniz onların heç birini görmür. Siz yenə də özünüzünkünü silə bilərsiniz.",
+    "offShort": "Bu nümunədə söndürülüb.",
+    "notSetUp": "Bu xidmətlə daxil olmaq hələ bu nümunədə qurulmayıb.",
+    "adminSetUp": "Google və ya Outlook burada təklif oluna bilər, bir dəfə bu Bragnan onlarda qeydiyyatdan keçdikdən sonra, bunu Administrasiya, Qoşulmuş xidmətlər bölməsində edirsiniz. CardDAV və fayllar indi işləyir.",
+    "askAdmin": "Google və Outlook bu nümunədə daxil olmağı qurmaq üçün administrator tələb edir. CardDAV və fayllar indi işləyir.",
+    "add": {
+      "carddav": "iCloud və ya CardDAV",
+      "file": "vCard faylı"
+    },
+    "kinds": {
+      "google": "Google",
+      "microsoft": "Outlook",
+      "carddav": "CardDAV",
+      "file": "Fayl"
+    },
+    "empty": "Hələ ünvan kitabı yoxdur. Yuxarıda birini qoşun və ya telefonunuzun ixrac etdiyi faylı verin.",
+    "count": "{count, plural, =0 {heç bir kontakt} one {# kontakt} other {# kontakt}}",
+    "synced": "oxunub {date}",
+    "given": "verilib {date}",
+    "imported": "{count, plural, =0 {Hələ kontakt yoxdur.} one {# kontakt oxundu.} other {# kontakt oxundu.}}",
+    "status": {
+      "ok": "İşləyir",
+      "error": "Problem",
+      "file": "Bir dəfə oxunub"
+    },
+    "statusInfo": {
+      "ok": "Son baxış işlədi. Bragnan bu ünvan kitabını hər bir neçə saatdan bir yenidən oxuyur.",
+      "error": "Son baxış uğursuz oldu. Bragnan hər uğursuzluqdan sonra daha çox gözləyir və bir neçə gündən sonra siz soruşana qədər dayanır.",
+      "file": "Fayl öz-özünə dəyişmir: yeniləmək üçün yenisini verin."
+    },
+    "problems": {
+      "auth_failed": "Xidmət bu istifadəçi adı və şifrəni rədd etdi. Tətbiq şifrəsindən istifadə edin.",
+      "unreachable": "Xidmət cavab vermədi.",
+      "needs_sign_in": "Daxil olma bitdi: bu kontaktları yeniləmək üçün yenidən daxil olun.",
+      "not_allowed": "Bu ünvana bu serverdən icazə verilmir.",
+      "not_contacts": "Bu ünvanda heç bir ünvan kitabı tapılmadı.",
+      "too_large": "Bu ünvan kitabı oxunmaq üçün çox böyükdür.",
+      "protocol": "Xidmət gözlənilməz şəkildə cavab verdi.",
+      "refused": "Xidmət kontaktları verməkdən imtina etdi. Administrator onun kontaktlar API-ni işə salmalı ola bilər.",
+      "other": "Son baxış uğursuz oldu."
+    },
+    "givenUp": "Bragnan artıq öz-özünə cəhd etmir: təmir edildikdən sonra “Yenidən oxu” istifadə edin.",
+    "signInAgain": "Yenidən daxil ol",
+    "syncNow": "Yenidən oxu",
+    "syncedNow": "{count, plural, =0 {Yenidən oxundu: kontakt yoxdur.} one {Yenidən oxundu: # kontakt.} other {Yenidən oxundu: # kontakt.}}",
+    "replaceFile": "Yeni fayl ver",
+    "edit": "Redaktə et",
+    "delete": "Sil",
+    "deleteConfirm": "{name} Bragnandan silinsin? Xidmətdəki kontaktlar dəyişdirilmir.",
+    "deleteFileConfirm": "{name} və onun kontaktları Bragnandan silinsin? Faylınız dəyişdirilmir.",
+    "label": "Bragnandakı ad",
+    "labelHint": "Hər kontaktın yanında göstərilir, haradan gəldiyini bilmək üçün.",
+    "checkAndAdd": "Yoxla və əlavə et",
+    "editTitle": "{name} redaktə et",
+    "newPassword": "Yeni tətbiq şifrəsi",
+    "newPasswordHint": "Cari şifrəni saxlamaq üçün boş buraxın. Server əvvəlcə yenisini yoxlayır.",
+    "carddav": {
+      "title": "Ünvan kitabını birləşdir",
+      "service": "Xidmət",
+      "presets": {
+        "icloud": "iCloud",
+        "fastmail": "Fastmail",
+        "nextcloud": "Nextcloud",
+        "other": "Başqa CardDAV serveri"
+      },
+      "help": {
+        "icloud": "Apple Hesab e-poçtunuzu və account.apple.com saytında Daxil Olma və Təhlükəsizlik bölməsində yaradılmış tətbiq xüsusi şifrəsini istifadə edin.",
+        "fastmail": "Fastmail giriş məlumatlarınızı və Parametrlər, Məxfilik və Təhlükəsizlik bölməsində kontaktlara giriş icazəsi ilə yaradılmış tətbiq şifrəsini istifadə edin.",
+        "nextcloud": "Nextcloud istifadəçi adınızı və Şəxsi parametrlər, Təhlükəsizlik bölməsində yaradılmış tətbiq şifrəsini istifadə edin.",
+        "other": "Serverin ünvanını (və ya bir ünvan kitabının ünvanını), istifadəçi adınızı və şifrənizi daxil edin. Bragnan ünvan kitablarını tapır."
+      },
+      "url": "Server ünvanı",
+      "urlHint": "Server, əsas istifadəçi və ya bir ünvan kitabı.",
+      "nextcloudUrl": "Nextcloud ünvanınızın ardınca /remote.php/dav əlavə edin",
+      "username": "İstifadəçi adı",
+      "password": "Tətbiq şifrəsi",
+      "passwordHint": "Şifrələnmiş saxlanılır, bir daha göstərilmir."
+    },
+    "look": {
+      "title": "Onlarda nə var",
+      "intro": "Köməkçinizin tapdıqları. Vurğu və böyük hərflər nəzərə alınmır, nömrə necə yazılsa da tapılır.",
+      "field": "Ad, təşkilat, ünvan və ya nömrə",
+      "nobody": "Heç kim uyğun gəlmir.",
+      "none": "Bu ünvan kitabları boşdur.",
+      "more": "Daha çox var: tapmaq üçün axtarın."
+    },
+    "outcome": {
+      "refused": "Daxil olundu, lakin xidmət kontaktları verməkdən imtina etdi. Administrator kontaktlar API-ni aktivləşdirməli ola bilər.",
+      "unreachable": "Daxil olundu, lakin kontakt xidməti cavab vermədi. Daha sonra yenidən cəhd edin.",
+      "needs_sign_in": "Kontakt xidməti girişi qəbul etmədi. Yenidən cəhd edin.",
+      "protocol": "Daxil olundu, lakin kontakt xidməti gözlənilməz şəkildə cavab verdi.",
+      "too_many": "İcazə verilən qədər ünvan kitabı birləşdirdiniz."
+    }
+  },
   "drives": {
     "title": "Bulud yaddaşları",
     "intro": "Bragnan fayllarının yanında öz bulud yaddaşlarınız. Hər biri yalnız sizə məxsusdur: başqa heç kəs, nə də onların köməkçisi görmür, əgər administrator öz yaddaşını paylaşmırsa. Fayllar bölməsində onlara baxın; köməkçiniz onları oxuyur və bir şey dəyişməzdən əvvəl sizdən soruşur.",
@@ -10991,6 +11302,8 @@
       "change_setting": "Tənzimləməni dəyiş",
       "confirm_credential": "Yeni girişi təsdiqlə",
       "create_automation": "Avtomatlaşdırma yarat",
+      "read_automation": "Avtomatlaşdırmanı oxu",
+      "change_automation": "Avtomatlaşdırmanı dəyiş",
       "set_morning_brief": "Səhər brifinqini qurun",
       "create_automation_script": "Avtomatlaşdırma proqramı yaz",
       "create_credential": "Yeni girişi yadda saxla",
@@ -11103,11 +11416,13 @@
       "save_rows": "Cədvələ sətirlər yazın",
       "delete_rows": "Cədvəlin sətirlərini silin",
       "change_table": "Cədvəl yaradın və ya dəyişdirin",
-      "read_automation": "Avtomatlaşdırmanı oxu",
-      "change_automation": "Avtomatlaşdırmanı dəyiş",
       "my_browser_read": "Brauzerimdə səhifələri oxu",
       "my_browser_act": "Brauzerimdə hərəkət et",
-      "my_phone": "Telefonumdan soruş"
+      "my_phone": "Telefonumdan soruş",
+      "find_contact": "Kontakt tap",
+      "set_goal": "Məqsədi davam etdir",
+      "list_goals": "Məqsədləri siyahıya al",
+      "change_goal": "Məqsədi dəyiş"
     },
     "about": {
       "addresses_create": "Sizə çatdıran ləqəb və ya müvəqqəti ünvan yaradır.",
@@ -11145,6 +11460,8 @@
       "change_setting": "Mövzu, dil və ya sakit saatlar kimi seçimi dəyişir; heç vaxt təhlükəsizlik və ya icazələri deyil.",
       "confirm_credential": "Qeydiyyat uğurlu olarsa yeni girişi saxlayır, əks halda silir.",
       "create_automation": "Siz təsdiq etdikdən sonra cədvəl və ya hadisə əsasında iş qurur.",
+      "read_automation": "Avtomatlaşdırmalarınızdan birini son işləmələri ilə oxuyur, niyə uğursuz olduğunu və ya onu necə yaxşılaşdıracağını tapmaq üçün.",
+      "change_automation": "Siz təsdiq etdikdən sonra avtomatlaşdırmalarınızdan birini dəyişir.",
       "set_morning_brief": "Səhər brifinqinizi təsdiq etdikdən sonra qurur, dəyişir və ya dayandırır.",
       "create_automation_script": "Avtomatlaşdırma üçün kiçik proqram yazır; işə düşməzdən əvvəl siz təsdiq edirsiniz.",
       "create_credential": "Yeni hesab üçün güclü şifrə yaradır və onu seyfinizdə saxlayır.",
@@ -11257,11 +11574,13 @@
       "save_rows": "Cədvələ sətirlər əlavə edir və ya onları dəyişdirir, eyni sətri iki dəfə əlavə etmədən.",
       "delete_rows": "Cədvəlin sətirlərini birdəfəlik silir.",
       "change_table": "Sizin üçün cədvəl yaradır və ya onun adını və sütunlarını dəyişdirir.",
-      "read_automation": "Avtomatlaşdırmalarınızdan birini son işləmələri ilə oxuyur, niyə uğursuz olduğunu və ya onu necə yaxşılaşdıracağını tapmaq üçün.",
-      "change_automation": "Siz təsdiq etdikdən sonra avtomatlaşdırmalarınızdan birini dəyişir.",
       "my_browser_read": "Öz brauzerinizdə, icazə verdiyiniz saytlarda səhifələri açır və oxuyur.",
       "my_browser_act": "Öz brauzerinizin səhifələrində, icazə verdiyiniz saytlarda basır, yazır və seçir.",
-      "my_phone": "Telefonunuzdan bir yer, əlaqə və ya hadisələr soruşur və siz onu göndərirsiniz və ya yox."
+      "my_phone": "Telefonunuzdan bir yer, əlaqə və ya hadisələr soruşur və siz onu göndərirsiniz və ya yox.",
+      "find_contact": "Birləşdirdiyiniz ünvan kitablarında ünvan, nömrə və ya doğum günü tapır.",
+      "set_goal": "Hər dövrədə sizdən soruşmadan, çatmaq istədiyiniz bir məqsəd üzərində işləməyə davam edir.",
+      "list_goals": "Bragnanın sizin üçün izlədiyi məqsədləri və hər birinin vəziyyətini göstərir.",
+      "change_goal": "Məqsədi dayandırır, davam edir, ondan imtina edir və ya neçə dönüş çəkə biləcəyini dəyişir."
     },
     "details": {
       "addresses_create": "Bu serverin domenində əsas ünvanınıza çatdıran bir ünvan yaradır: istədiyiniz adla bir ləqəb və ya qeydiyyat üçün təsadüfi adla müvəqqəti ünvan. Müvəqqəti ünvan verilən vaxtdan sonra, bir saatdan {$addressDays} günə qədər, qəbul etməyi dayandırır. Hər bir ünvanı mövcud olmamışdan əvvəl təsdiq edirsiniz.",
@@ -11298,7 +11617,9 @@
       "card_issue": "Qoşduğunuz kart verənində virtual kart yaradır, tək bir saytda tək bir satınalma üçün, məbləği ilə məhdudlaşdırılmışdır. Model nömrəni heç vaxt görmür və kart satınalmadan sonra öz-özünə bağlanır. Satınalma qaydalarınızdan biri saytı və məbləği əhatə etmədikdə, siz təsdiq edirsiniz.",
       "change_setting": "İstədiyiniz zaman parametrlərinizdən birini dəyişir: mövzu, dil, saat qurşağı, ad, səs, bildirişlər, sakit saatlar, brauzerin şəkilləri. Hesabınızı, şifrənizi və bu icazələri qoruyan şeylər heç vaxt bu yolla dəyişdirilə bilməz.",
       "confirm_credential": "Qeydiyyatın necə keçdiyini bildirir: işlədisə yeni giriş anbarınızda qalır, sayt rədd etdisə silinir.",
-      "create_automation": "Siz olmadan baş verən bir şeyi qurur: cədvəl üzrə, bir tarixdə bir dəfə, tapşırıq yaradıldıqda, tamamlandıqda və ya təyin edildikdə, və ya qoşduğunuz bir xidmətdə nə isə baş verdikdə. Daha sonra Bragnandan bir şey soruşa, tapşırıq əlavə edə və ya sizə bildiriş göndərə bilər. Hər bir avtomatlaşdırmanı başlamazdan əvvəl təsdiqləyirsiniz.",
+      "create_automation": "Siz olmadan baş verən bir şeyi qurur: cədvəl üzrə, bir dəfə müəyyən tarixdə, tapşırıq yaradıldıqda, tamamlandıqda və ya təyin edildikdə, Bragnana müəyyən sözlər yazdıqda və ya qoşduğunuz xidmətdə bir şey baş verdikdə. Daha sonra Bragnana bir şey soruşa, tapşırıq əlavə edə və ya sizə xəbər verə bilər. Hər bir avtomatlaşdırmanı başlamazdan əvvəl təsdiq edirsiniz.",
+      "read_automation": "Avtomatlaşdırmalarınızdan birini oxuyur: onun parametrləri, proqramı, son işləmələrinin necə bitdiyi, nə cavab verdikləri və ya çap etdikləri və cavabınızı gözləyən dəyişiklik. Heç nəyi dəyişmir.",
+      "change_automation": "Avtomatlaşdırmanın adını, sorğusunu, vaxtını və ya sözlərini dəyişir, istər yalnız yenilikləri eşidəsiniz, istərsə də onu dayandırıb yenidən işə salasınız. Onun nə olduğunu və nəyə çevrildiyini görürsünüz, hər dəyişikliyi edilməzdən əvvəl təsdiq edirsiniz. O, heç vaxt proqramı təsdiq etmir və Bragnanın təklif etdiyi dəyişikliyi sizin üçün qəbul etmir.",
       "set_morning_brief": "Səhər brifinqinin vaxtını və günlərini, nəyə baxdığını (təqvim, tapşırıqlar, xatırlatmalar, e-poçt, Bragnanın gələn qutusu) və daha nə istəsəniz, ya da onu dayandırır. Hər şəxs üçün bir var. Hər dəyişikliyi tətbiq etməzdən əvvəl təsdiq edirsiniz və hər brifinq modelinizə edilən sorğudur. O, heç vaxt brifinqinizi və ya onun tarixçəsini silmir: bunu onun ekranında edirsiniz.",
       "create_automation_script": "Sizin üçün bir şeyi izləyən kiçik proqram yazır, məsələn qiymət, stok və ya yeni iş təklifləri və cədvəl üzrə öz-özünə işləyir. Təcrid olunmuş şəkildə işləyir və yalnız siyahıdakı saytlara çatır. Proqramı oxuyursunuz və işə düşməzdən əvvəl təsdiq edirsiniz.",
       "create_credential": "Saytda yeni hesab hazırlayır: serverdə güclü şifrə yaradır və girişi anbarınızda saxlayır. Model şifrəni heç vaxt görmür; onu yalnız həmin saytda doldurula bilər.",
@@ -11411,11 +11732,13 @@
       "save_rows": "Cədvəllərinizdən birinə sətirlər əlavə edir və ya orada olanları dəyişdirir: hamısını, ya da biri səhvdirsə heç birini. Artıq orada olan sətir yenidən əlavə edilmək əvəzinə dəyişdirilir. Hər dəyişiklik sətrin tarixçəsində, onu edən sorğu ilə birlikdə qalır. Paylaşılan məkanda başqaları onu görür. Şifrə və ya açar rədd edilir.",
       "delete_rows": "Cədvəlin sətirlərini tarixçələri ilə birlikdə birdəfəlik silir: onlar geri qaytarıla bilməz. Əvvəlcə sətirlərin adlarını görürsünüz. Sütunlar və cədvəlin özü yalnız sizin tərəfinizdən, onların ekranında silinir.",
       "change_table": "İzlədiyiniz şeyə uyğun sütunlarla yeni cədvəl yaradır və ya birini dəyişdirir: onun adını, sütunlarını, onların seçimlərini. Heç vaxt xananı boşaltmır və heç vaxt sütun və ya cədvəl silmir: bunu siz onların ekranında edirsiniz.",
-      "read_automation": "Avtomatlaşdırmalarınızdan birini oxuyur: onun parametrləri, proqramı, son işləmələrinin necə bitdiyi və nə cavab verdiyi və ya çap etdiyi. Heç nəyi dəyişmir.",
-      "change_automation": "Avtomatlaşdırmanın adını, sorğusunu və ya vaxtını dəyişir, ya da onu dayandırır və yenidən aktivləşdirir. Nə olduğunu və nəyə çevrildiyini görürsünüz və hər dəyişikliyi etməzdən əvvəl təsdiqləyirsiniz. Proqramı heç vaxt təsdiqləmir.",
       "my_browser_read": "İcazə verdiyiniz saytı göstərən nişanları siyahıya alır, belə bir saytın səhifəsini yeni nişanda açır və mətnini oxuyur. Bu sizin öz brauzerinizdir: sayt sizi ziyarət etdiyiniz kimi tanıyır. Yalnız Bragnan genişləndirməsində seçdiyiniz saytlar; digər nişanlarınızı, tarixçənizi və ya kukilərinizi görmür. Hər sayt üçün seçdiyiniz kimi sizdən orada və ya Bragnanda soruşur və bəli cavabınız ən çox {$computerLookMinutes} dəqiqə ərzində həmin sorğu üçün keçərlidir. Şifrə, kod və ya bank kartı üçün sahədə olanı heç vaxt oxumur.",
       "my_browser_act": "Öz brauzerinizin səhifəsində bir düyməni basır, bir sahəni doldurur, siyahıdan seçir, sürüşdürür və ya geri qayıdır, hər dəfə bir şey edir və hər birindən sonra səhifəni oxuyur. Yalnız Bragnan genişləndirməsində icazə verdiyiniz saytlarda. Həmişə soruşur: brauzerdə və ya Bragnanda bəli cavabınız ən çox {$computerLookMinutes} dəqiqə ərzində həmin sorğu və həmin sayt üçün keçərlidir və orada etdiyi hər şeyi əhatə edir. Həmin saytda nə edə bilirsinizsə, o da edə bilər: göndərmək, almaq və ya silmək. Səhifənin ətrafında bir çərçivə işlədiyi zamanı göstərir, onu dayandırmaq üçün bir düymə ilə. Şifrə, kod və ya bank kartını heç vaxt doldurmur və belə bir şeyi saxlayan formanı heç vaxt göndərmir: o hissəni siz edirsiniz.",
-      "my_phone": "Telefonunuzdakı Bragnan tətbiqindən bir şey soruşur: harada olduğu, seçdiyiniz bir əlaqə, təqvimlərində {$phoneDays} günə qədər olan hadisələr və ya əlavə ediləcək bir hadisə. Tətbiq səbəbi izah edir, nəyin göndəriləcəyini göstərir və yalnız düyməni basdığınız zaman göndərir: heç nə öz-özünə verilmir və yalnız tətbiqdən istifadə etdiyiniz müddətdə işləyir. Dəqiq yeriniz soruşulmazsa, təxminən bir kilometrə yuvarlaqlaşdırılır. Sual bir gün gözləyir, sonra sorğu onsuz davam edir."
+      "my_phone": "Telefonunuzdakı Bragnan tətbiqindən bir şey soruşur: harada olduğu, seçdiyiniz bir əlaqə, təqvimlərində {$phoneDays} günə qədər olan hadisələr və ya əlavə ediləcək bir hadisə. Tətbiq səbəbi izah edir, nəyin göndəriləcəyini göstərir və yalnız düyməni basdığınız zaman göndərir: heç nə öz-özünə verilmir və yalnız tətbiqdən istifadə etdiyiniz müddətdə işləyir. Dəqiq yeriniz soruşulmazsa, təxminən bir kilometrə yuvarlaqlaşdırılır. Sual bir gün gözləyir, sonra sorğu onsuz davam edir.",
+      "find_contact": "Mənim Bragnan, Kontaktlar bölməsində birləşdirdiyiniz ünvan kitablarını ad, təşkilat, ünvan və ya nömrə ilə axtarır: e-poçt ünvanları, telefon nömrələri, təşkilat, doğum günü, poçt ünvanı. Yalnız oxuyur: heç nə dəyişdirilmir və heç kimə göndərilmir. Tapdıqları sizə cavab verən modelə verilir.",
+      "set_goal": "Bragnan məqsədinizi saxlayır və söhbətdə öz-özünə, dönüş-dönüş davam edir. Hər dönüşdən sonra qısa bir yoxlama məqsədə çatılıb-çatılmadığını bildirir. Məqsədə çatıldıqda, yalnız siz kömək edə bildiyinizdə, dönüş uğursuz olduqda və ya dönüşlər bitdikdə ({$goalTurns} standart olaraq, maksimum {$goalTurnsMost}) dayanır. Hər dönüş bir sorğu kimi xərclənir və büdcənizdə hesablanır. Başlamazdan əvvəl sizdən soruşulur, əksinə qərar vermədiyiniz halda və razılığınızı tələb edən hər şey hər dönüşdə sizə soruşur. Bir anda {$goalsOpen} məqsəd davam edə bilər.",
+      "list_goals": "Məqsədlərinizi oxuyur, hər birinin neçə dönüş istifadə etdiyini və son yoxlamanın nə dediyini göstərir. Heç nəyi dəyişmir.",
+      "change_goal": "Yalnız siz istədikdə. Dayandırmaq davam edən dönüşün bitməsinə imkan verir. Davam etmək, dönüşlər bitdikdə daha {$goalTurns} dönüş verir. Məqsəddən imtina etmək onun etdiyini dayandırır və edilənlər onun söhbətində qalır. Başqasının heç bir məqsədi görünə və dəyişdirilə bilməz."
     }
   },
   "notFound": {
@@ -12322,6 +12645,24 @@
         "value_on": "Aktiv: skanlar və fotoşəkillər oxunur",
         "value_off": "Deaktiv: yalnız mətn ehtiva edən sənədlər oxunur"
       },
+      "feature_kept_folders": {
+        "name": "Güncəlləşdirilən qovluqlar",
+        "about": "Yaddaşda hər bir şəxs öz disklərinin qovluqlarını seçə bilər. Onların sənədləri həmin şəxsin yaddaşına oxunur, sonra dəyişdikdə yenidən oxunur və qovluqdan çıxdıqda unudulur. Kimsə qovluq seçənə qədər heç nə oxunmur.",
+        "value_on": "Aktiv: insanlar öz disklərinin qovluqlarını seçə bilərlər",
+        "value_off": "Deaktiv: heç bir qovluğa baxılmır və oxunanlar qalır"
+      },
+      "feature_memory_tidy": {
+        "name": "Yaddaşın səliqəyə salınması",
+        "about": "Həftədə bir dəfə Bragnan hər kəsin yaddaşına nəzər salır: nə iki dəfə eyni şeyi deyir, nə özü ilə ziddiyyət təşkil edir, nə keçmişdə qalıb. O təklif edir və hər kəs cavab verir və ya eyni şeyi deyənləri öz-özünə birləşdirməyə icazə verir. Şəxsin modelinə qısa sorğu, onların xərcləmə limitlərinə daxil edilir.",
+        "value_on": "Aktiv: hər kəsin yaddaşı həftədə bir dəfə yoxlanılır",
+        "value_off": "Deaktiv: heç kimin yaddaşı yoxlanılmır"
+      },
+      "feature_contacts": {
+        "name": "Kontaktlar",
+        "about": "İnsanlar ünvan kitablarını (Google, Outlook, iCloud və digər CardDAV serverləri və ya fayl) birləşdirir və Bragnan soruşduqda orada ünvan və ya nömrə tapır. Yalnız oxuyur. Hər kəs özününkünü birləşdirir və başqaları görmür.",
+        "value_on": "Aktiv: insanlar ünvan kitablarını birləşdirə bilər",
+        "value_off": "Deaktiv: heç bir ünvan kitabı oxunmur və köməkçiyə verilmir"
+      },
       "feature_office_files": {
         "name": "Word, Excel və PowerPoint faylları",
         "about": "Bragnan soruşan şəxsin Fayllarında, bu serverdə və qum qutusu olmadan Word sənədləri, Excel iş kitabları və PowerPoint təqdimatları yazır. Söndürüldükdə, artıq yazılmış olanlar qalır və hələ də Fayllarda göstərilir.",
@@ -12368,6 +12709,18 @@
         "about": "Köməkçi insanların ona buraxdığı tapşırıqları özü başlayır, hər bir şəxs üçün bir-bir, və onlara nəticəni nə vaxt oxuya biləcəklərini deyir.",
         "value_on": "Aktiv: Bragnana buraxılmış tapşırıq təkrar soruşmadan yerinə yetirilir",
         "value_off": "Deaktiv: tapşırıq yalnız Bragnan üçün qeyd edilə bilər və heç bir şey özü başlamır"
+      },
+      "feature_automation_care": {
+        "name": "Yaxşılaşdıran avtomatlaşdırmalar",
+        "about": "Köməkçi insanların avtomatlaşdırmalarının onlara nə verdiyinə baxır: bir neçə işləmədən sonra daha yaxşı sorğu və ya daha sakit cədvəl təklif edir və uğursuz olmağa davam edən proqramın düzəldilmiş versiyasını yazır. Onlar qəbul etməyincə heç nə dəyişmir.",
+        "value_on": "Aktiv: daha yaxşı avtomatlaşdırmalar təklif edilir və uğursuz olan proqramlar təmir edilir",
+        "value_off": "Deaktiv: avtomatlaşdırma yalnız sahibi onu dəyişdikdə və ya istədikdə dəyişir"
+      },
+      "feature_goals": {
+        "name": "Məqsədlər",
+        "about": "Bir şəxs nəyə çatmaq istədiyini söyləyir və köməkçi müəyyən sayda dönüş və büdcə çərçivəsində dönüş-dönüş bunun üzərində işləyir. Hər dönüşdən sonra qısa bir yoxlama məqsədə çatılıb-çatılmadığını bildirir.",
+        "value_on": "Aktiv: köməkçi məqsədə çatılana qədər öz-özünə davam edir",
+        "value_off": "Deaktiv: heç bir məqsəd davam etmir və hər sorğu cavabı ilə bitir"
       },
       "feature_mcp_screens": {
         "name": "Qoşulmuş xidmətlərin ekranları",
@@ -13209,6 +13562,8 @@
       "apps_new_versions": "Tətbiqlərin və bacarıqların yeni versiyalarının axtarışı",
       "agent_import_run": "Başqa köməkçidən idxal",
       "agent_import_undo": "Bir idxalın gətirdikləri götürülür",
+      "automations_care": "Yaxşılaşdırmaq üçün avtomatlaşdırmalar axtarılır",
+      "automations_care_one": "Bir avtomatlaşdırmaya nəzarət",
       "backups_make": "Üzvün məlumatlarının ehtiyat nüsxəsi yaradılır",
       "backups_restore": "Üzvün ehtiyat nüsxəsi geri qaytarılır",
       "apps_publications_check": "Kataloqdan onun nə qərara gəldiyini soruşmaq",
@@ -13218,11 +13573,14 @@
       "browser": "Köməkçinin brauzeri",
       "calendar_sync": "Təqvim sinxronizasiyası",
       "chat_receive": "Söhbət tətbiqindən göndərilən fayllar",
+      "contacts_sync": "Ünvan kitablarının oxunması",
       "domains_recheck": "Domenlərin yoxlanılması",
       "files_migrate": "Faylların başqa yaddaşa köçürülməsi",
       "files_purge": "Zibil qutusunun boşaldılması",
       "files_scan": "Faylın virus yoxlaması",
       "github_push_drafts": "GitHub-da cavabların hazırlanması",
+      "goals_check": "Məqsədin yoxlanması",
+      "goals_tick": "Davam etdiriləcək məqsədlər",
       "habits_draft": "E-poçt qaralamasını göndərilənlə müqayisə etmək",
       "installs_count": "Quraşdırmaların sayı",
       "learning_reflect": "Sorğudan öyrənmə",
@@ -13241,9 +13599,12 @@
       "manager_update": "Bragnan-ın yenilənməsi",
       "mcp_events": "Qoşulmuş xidmətlərdən nə yenilik olduğunu soruşmaq",
       "memory_embed": "Yaddaş axtarışının hazırlanması",
+      "memory_folders": "Yaddaşda saxlanılan qovluqlar",
       "memory_ingest": "Yaddaş üçün faylın oxunması",
       "memory_install_model": "Yaddaş axtarış modelinin quraşdırılması",
       "memory_sweep": "Yaddaşın təmizlənməsi",
+      "memory_tidy": "Kimin yaddaşına baxılacağını tapmaq",
+      "memory_tidy_one": "Yaddaşa nəzər salmaq",
       "models_refresh": "Xidmətlərinizin hansı modelləri təklif etdiyinin yenidən oxunması",
       "notify_deliver": "Bildirişlərin göndərilməsi",
       "people_birthdays": "Ad günlərinin axtarılması",

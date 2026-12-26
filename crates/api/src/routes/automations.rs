@@ -1,7 +1,7 @@
 //! Automations (T-002): the caller's automations, a dry-run preview, pause and resume, manual
 //! runs, run history with retry and cancel, webhook secrets, and the public signed webhook.
 //! Script automations (ADR-0066): their program's versions, the person's approval or refusal of a
-//! version, and a change of schedule that keeps the approved program.
+//! version, and a change of schedule that keeps the approved program. The answer to a change Bragnan proposes (ADR-0194).
 
 use axum::{
     Json,
@@ -13,7 +13,7 @@ use bragnan_agent::runs::{self, StartRun};
 use bragnan_agent::sign_ins::{self, SignIn};
 use bragnan_automations::script::{self as scripts, Version};
 use bragnan_automations::{
-    self as automations, Action, Automation, AutomationRun, Definition, Preview, Trigger, webhook,
+    self as automations, Action, Automation, AutomationRun, Definition, Preview, Trigger, care, webhook,
 };
 use bragnan_core::{Error, error::ErrorKind};
 use bragnan_db::db_err;
@@ -493,6 +493,31 @@ pub async fn reject_script(
     let v = scripts::reject(&mut tx, ctx.scope(), id, version_id).await?;
     tx.commit().await.map_err(db_err)?;
     Ok(Json(v))
+}
+
+/// The person's answer to a change Bragnan proposes (ADR-0194).
+#[derive(Deserialize, ToSchema)]
+#[schema(as = AutomationProposalAnswer)]
+pub struct ProposalAnswer {
+    pub accept: bool,
+}
+
+/// The person accepts the change Bragnan proposes for an automation, or refuses it. Only from a person's session; no
+/// tool can do it.
+#[utoipa::path(post, operation_id = "answerAutomationProposal",
+    path = "/api/v1/automations/{id}/proposals/{proposal_id}", tag = "automations",
+    params(("id" = Uuid, Path), ("proposal_id" = Uuid, Path)), request_body = ProposalAnswer,
+    responses((status = 200, body = Automation), (status = 404, body = Problem), (status = 409, body = Problem)))]
+pub async fn answer_proposal(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path((id, proposal_id)): Path<(Uuid, Uuid)>,
+    Json(req): Json<ProposalAnswer>,
+) -> ApiResult<Json<Automation>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let a = care::decide(&mut tx, id, proposal_id, req.accept, OffsetDateTime::now_utc()).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(a))
 }
 
 /// A new schedule for an automation; a script automation keeps its approved program.

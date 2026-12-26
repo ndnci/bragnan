@@ -213,6 +213,10 @@ impl Handler for RunExecutor {
                     {
                         tracing::warn!(error = %e.message, "could not plan to learn from a request");
                     }
+                    // A turn of a goal is read now; the pass of every minute finds it otherwise.
+                    if let Err(e) = crate::goals::after(ctx.db(), payload.run_id).await {
+                        tracing::warn!(error = %e.message, "could not plan the check of a goal");
+                    }
                     Ok(())
                 }
                 Err(e) => {
@@ -315,6 +319,10 @@ async fn load_context(
             Some(crate::moving::told(server.as_ref()))
         }
         _ => None,
+    };
+    let towards = match run.trigger == crate::goals::TRIGGER {
+        true => Some(crate::goals::guide(&mut tx, run.id).await?),
+        false => None,
     };
     let automation = crate::about_automation::of_conversation(&mut tx, run.conversation_id).await?;
     let private = run.private.as_deref().and_then(Private::parse);
@@ -440,6 +448,7 @@ async fn load_context(
         Some(crate::requests::FIND) => Some(crate::requests::FINDING.to_owned()),
         Some(crate::moving::MOVING) => moving,
         _ if run.trigger == crate::alone::TRIGGER => Some(crate::alone::GUIDE.to_owned()),
+        _ if towards.is_some() => towards,
         _ if run.handed_by.is_some() => Some(together::HANDED.to_owned()),
         other => Screen::of(other)
             .map(Screen::guide)

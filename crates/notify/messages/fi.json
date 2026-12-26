@@ -106,6 +106,9 @@
   "skill_change_title": "Parannus tarkistettavaksi: {skill}",
   "skill_merge_title": "Kaksi taitoa yhdistettäväksi: {skill}",
   "skill_retire_title": "Taitoa ei enää käytetä: {skill}",
+  "memory_tidy_title": "Muistiasi tarkasteltiin",
+  "memory_tidy_asked": "Odotetaan vastaustasi: {count}",
+  "memory_tidy_done": "Yhdistetty, koska ne sanoivat samaa: {count}",
   "training_ready_title": "Harjoittelu valmistui: {name}",
   "training_better": "Malli toimii paremmin kuin arvaus riveillä, joita se ei koskaan nähnyt. Avaa se lukeaksesi sen raportin ja käyttääksesi sitä.",
   "training_unsure": "Tämän taulukon kanssa ei voida sanoa, että malli toimisi paremmin kuin arvaus. Sen raportti kertoo miksi.",
@@ -131,6 +134,9 @@
   "mcp_body": "Avustajasi ehdottaa sen yhdistämistä. Lue, missä se on ja miksi, ja yhdistä se tai hylkää.",
   "script_title": "{name}: ohjelma odottaa hyväksyntääsi",
   "script_body": "Lue se kohdasta Automaatiot, yhdessä sivustojen kanssa, joihin se voi päästä, ja hyväksy tai hylkää se.",
+  "automation_proposal_title": "{name}: muutosta ehdotetaan",
+  "automation_list_gone": "Lista, johon se laittaa tehtävänsä, poistettiin, joten se epäonnistuu joka kerta. Sen tehtävät voivat mennä sen sijaan saapuneisiisi.",
+  "nothing_new": "Ei mitään uutta.",
   "views": {
     "yes": "Kyllä",
     "no": "Ei",
@@ -300,5 +306,15 @@
     "worked": "Luettavaksi: {title}",
     "unfinished": "Keskeneräinen: {title}",
     "unfinished_body": "Jokin pysäytti minut ennen loppua. Avaa tehtävä nähdäksesi mitä tapahtui, tai anna minun yrittää uudelleen."
+  },
+  "goal": {
+    "begin": "Työskentele tätä tavoitetta kohti: {goal}",
+    "go_on": "Jatka kohti tätä tavoitetta (vuoro {turn}/{turns}): {goal}",
+    "when": "Se saavutetaan, kun: {when}",
+    "reached": "Tavoite saavutettu: {goal}",
+    "paused": "Tavoite tauolla: {goal}",
+    "turns": "Kaikki sen vuorot on käytetty. Avaa tavoite antaaksesi sille lisää.",
+    "failed": "Jokin meni pieleen, joten pysähdyin siihen. Avaa tavoite nähdäksesi mitä tapahtui tai jatkaakseni.",
+    "see": "Avaa sen keskustelu nähdäksesi tuloksen."
   }
 }

@@ -89,6 +89,7 @@ pub const TABLES: &[Table] = &[
     t("automation_sign_ins", Row("automation_id", "automations")),
     t("automation_webhook_keys", Row("id", "automations")),
     told("automation_runs", Row("automation_id", "automations")),
+    told("automation_proposals", Row("automation_id", "automations")),
     told("runs", Row("conversation_id", "conversations")),
     told("run_steps", Row("run_id", "runs")),
     told("run_events", Row("run_id", "runs")),
@@ -128,6 +129,12 @@ pub const TABLES: &[Table] = &[
         only: Some("state IN ('review', 'failed', 'stopped')"),
         ..told("task_works", Row("task_id", "tasks"))
     },
+    // Going back starts nothing: a goal that was under way is left out, its conversation is not.
+    Table {
+        only: Some("state IN ('paused', 'reached', 'stopped')"),
+        ..told("goals", Member)
+    },
+    told("goal_turns", Row("goal_id", "goals")),
     // What was learned from what they corrected by hand, in their files, their tasks and their emails.
     t("habits", Member),
     t("skills", Member),
@@ -148,6 +155,12 @@ pub const TABLES: &[Table] = &[
     },
     t("calendar_calendars", Row("account_id", "calendar_accounts")),
     t("calendar_events", Row("calendar_id", "calendar_calendars")),
+    // The contacts of a file: those of a service are read again from it.
+    Table {
+        only: Some("kind = 'file'"),
+        ..t("contact_accounts", Member)
+    },
+    t("contacts", Row("account_id", "contact_accounts")),
     t("notification_settings", Member),
     t("notification_habits", Member),
     t("habit_answers", Member),
@@ -210,6 +223,8 @@ pub const LEFT_OUT: &[(&str, &str)] = &[
     ("mail_accounts", LIVE),
     ("mail_commands", LIVE),
     ("drives", LIVE),
+    ("memory_folders", LIVE),
+    ("memory_folder_files", LIVE),
     ("mcp_servers", LIVE),
     // The screens of those servers in answers, gone with them.
     ("mcp_pages", LIVE),
@@ -249,6 +264,9 @@ pub const LEFT_OUT: &[(&str, &str)] = &[
     ("run_writing", PASSING),
     ("answer_live", READ_AGAIN),
     ("proposals", PASSING),
+    // Found again at the next look over the memory.
+    ("memory_tidy", PASSING),
+    ("memory_tidy_seen", PASSING),
     ("browser_sessions", PASSING),
     // The last picture of a screen, gone when its request ends.
     ("computer_sights", PASSING),

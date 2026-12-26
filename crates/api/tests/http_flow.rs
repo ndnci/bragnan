@@ -157,7 +157,7 @@ async fn full_web_and_mobile_flow() {
     assert_eq!(b["user"]["theme"], "dark");
     assert_eq!(
         b["user"]["preferences"],
-        json!({ "steps_open": false, "cards_open": true, "cards_hours": 0, "cards_private": true, "hologram": true, "layout": "instance", "layout_phone": "same", "sphere": "layout", "learning": "instance", "topics": "instance", "corrections": true, "corrections_topics": true, "corrections_files": true, "corrections_tasks": true, "corrections_approvals": true, "corrections_notifications": true, "corrections_drafts": true, "tasks_alone": true, "urgent": "all", "together": true, "header": [] })
+        json!({ "steps_open": false, "cards_open": true, "cards_hours": 0, "cards_private": true, "hologram": true, "layout": "instance", "layout_phone": "same", "sphere": "layout", "learning": "instance", "topics": "instance", "corrections": true, "corrections_topics": true, "corrections_files": true, "corrections_tasks": true, "corrections_approvals": true, "corrections_notifications": true, "corrections_drafts": true, "tasks_alone": true, "urgent": "all", "together": true, "memory_tidy": "propose", "automation_care": true, "header": [] })
     );
 
     // The two names, and the whole one from a client that does not know them (ADR-0120).
@@ -275,7 +275,7 @@ async fn full_web_and_mobile_flow() {
         if status == StatusCode::OK {
             assert_eq!(
                 b["user"]["preferences"],
-                json!({ "steps_open": false, "cards_open": false, "cards_hours": 72, "cards_private": true, "hologram": true, "layout": "instance", "layout_phone": "same", "sphere": "layout", "learning": "instance", "topics": "instance", "corrections": true, "corrections_topics": true, "corrections_files": true, "corrections_tasks": true, "corrections_approvals": true, "corrections_notifications": true, "corrections_drafts": true, "tasks_alone": true, "urgent": "all", "together": true, "header": [] })
+                json!({ "steps_open": false, "cards_open": false, "cards_hours": 72, "cards_private": true, "hologram": true, "layout": "instance", "layout_phone": "same", "sphere": "layout", "learning": "instance", "topics": "instance", "corrections": true, "corrections_topics": true, "corrections_files": true, "corrections_tasks": true, "corrections_approvals": true, "corrections_notifications": true, "corrections_drafts": true, "tasks_alone": true, "urgent": "all", "together": true, "memory_tidy": "propose", "automation_care": true, "header": [] })
             );
         } else {
             assert_eq!(b["fields"][0]["field"], "cards_hours", "{b}");
@@ -1804,6 +1804,62 @@ async fn automation_programs_wait_for_approval_and_change_schedule() {
     let unknown = uuid::Uuid::now_v7();
     let (s, _, _) = call(&app, get(&format!("/api/v1/automations/{unknown}/script"))).await;
     assert_eq!(s, StatusCode::NOT_FOUND);
+}
+
+#[tokio::test]
+async fn a_proposed_change_of_an_automation_waits_for_an_answer() {
+    let (app, db) = app().await;
+    let (cookie, csrf) = signed_in(&app, &db).await;
+    let send = |uri: &str, body: Value| {
+        json_req("POST", uri, body.clone())
+            .header(header::COOKIE, &cookie)
+            .header("x-csrf-token", &csrf)
+            .body(Body::from(body.to_string()))
+            .unwrap()
+    };
+    let new = json!({
+        "name": "Price of the bike", "trigger": "schedule", "schedule_kind": "cron", "schedule": "0 * * * *",
+        "action": "agent_run", "action_config": { "prompt": "What does the bike cost?" }
+    });
+    let (s, _, a) = call(&app, send("/api/v1/automations", new)).await;
+    assert_eq!(s, StatusCode::CREATED, "{a}");
+    assert_eq!((&a["proposal"], &a["gave_up"]), (&Value::Null, &json!(false)));
+    let (tenant_id, user_id): (uuid::Uuid, uuid::Uuid) =
+        bragnan_db::sqlx::query_as("SELECT tenant_id, id FROM users WHERE email = 'ada@example.test'")
+            .fetch_one(db.system())
+            .await
+            .unwrap();
+    let mut tx = db.scoped(bragnan_db::Scope { tenant_id, user_id }).await.unwrap();
+    let id = uuid::Uuid::parse_str(a["id"].as_str().unwrap()).unwrap();
+    let now = time::OffsetDateTime::now_utc();
+    let kept = bragnan_automations::get(&mut tx, id).await.unwrap();
+    let change = bragnan_automations::care::Change {
+        only_new: Some(true),
+        ..Default::default()
+    };
+    let why = Some("It says the same each day.");
+    let made = bragnan_automations::care::propose(&mut tx, &kept, "better", why, &change, now).await;
+    assert!(made.unwrap());
+    tx.commit().await.unwrap();
+
+    let list = Request::get("/api/v1/automations")
+        .header(header::COOKIE, &cookie)
+        .body(Body::empty())
+        .unwrap();
+    let (_, _, all) = call(&app, list).await;
+    let p = &all[0]["proposal"];
+    assert_eq!((&p["why"], &p["reason"]), (&json!("better"), &json!(why)));
+    assert_eq!(
+        (&p["before"], &p["after"]),
+        (&json!({ "only_new": false }), &json!({ "only_new": true }))
+    );
+    let answer = format!("/api/v1/automations/{id}/proposals/{}", p["id"].as_str().unwrap());
+    let (s, _, a) = call(&app, send(&answer, json!({ "accept": true }))).await;
+    assert_eq!(s, StatusCode::OK, "{a}");
+    assert_eq!(a["action_config"]["only_new"], json!(true));
+    assert_eq!(a["proposal"], Value::Null);
+    let (s, _, _) = call(&app, send(&answer, json!({ "accept": true }))).await;
+    assert_eq!(s, StatusCode::CONFLICT, "answered once");
 }
 
 #[tokio::test]

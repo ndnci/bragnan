@@ -163,6 +163,10 @@ pub struct Texts {
     pub skill_change_title: &'static str,
     pub skill_merge_title: &'static str,
     pub skill_retire_title: &'static str,
+    /// The weekly look over the memory (ADR-0191). `{count}`: proposals that wait, memories put together.
+    pub memory_tidy_title: &'static str,
+    pub memory_tidy_asked: &'static str,
+    pub memory_tidy_done: &'static str,
     /// `{name}`: a model the person trains is ready (ADR-0114), and what it is worth.
     pub training_ready_title: &'static str,
     pub training_better: &'static str,
@@ -195,6 +199,12 @@ pub struct Texts {
     /// `{name}`: a program the assistant wrote for an automation waits for approval (ADR-0066).
     pub script_title: &'static str,
     pub script_body: &'static str,
+    /// `{name}`: a change the assistant proposes for an automation (ADR-0194).
+    pub automation_proposal_title: &'static str,
+    /// Its list of tasks was deleted.
+    pub automation_list_gone: &'static str,
+    /// The whole answer of an automation that has nothing new to say.
+    pub nothing_new: &'static str,
     /// A request reached one of its limits and waits for the person to give it more (ADR-0098).
     pub limit_title: &'static str,
     /// `{request}`: the start of what was asked.
@@ -230,6 +240,7 @@ pub struct Texts {
     pub github_removed_body: &'static str,
     pub brief: BriefTexts,
     pub task: TaskTexts,
+    pub goal: GoalTexts,
 }
 
 /// What the assistant is asked when it does a task by itself (ADR-0163): the request of the person, in their
@@ -250,6 +261,27 @@ pub struct TaskTexts {
     /// The same when it did not end: `{title}`
     pub unfinished: &'static str,
     pub unfinished_body: &'static str,
+}
+
+/// The turns of a goal (ADR-0193), as they are written in the conversation, and what is told of it.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct GoalTexts {
+    /// The request of the first turn: `{goal}`
+    pub begin: &'static str,
+    /// The request of the turns after it: `{turn}`, `{turns}`, `{goal}`
+    pub go_on: &'static str,
+    /// How it is known to be reached: `{when}`
+    pub when: &'static str,
+    /// The titles of what is told: `{goal}`
+    pub reached: &'static str,
+    pub paused: &'static str,
+    /// Its turns are used up.
+    pub turns: &'static str,
+    /// A turn failed, or could not be checked.
+    pub failed: &'static str,
+    /// When there is nothing else to say of a goal that is reached.
+    pub see: &'static str,
 }
 
 /// What the morning brief asks (ADR-0159): the request of the person, in their language.

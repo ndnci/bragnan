@@ -15,6 +15,20 @@
     "file": "crates/memory/src/extract.rs",
     "find": "MAX_INPUT_BYTES: usize = "
   },
+  "keptFolders": { "value": 20, "file": "crates/agent/src/kept_folders.rs", "find": "MAX_FOLDERS: i64 = " },
+  "keptDocuments": {
+    "value": 500,
+    "file": "crates/agent/src/kept_folders.rs",
+    "find": "MAX_FILES: usize = "
+  },
+  "keptMb": {
+    "value": 500,
+    "per": 1048576,
+    "file": "crates/agent/src/kept_folders.rs",
+    "find": "MAX_BYTES: i64 = "
+  },
+  "keptHours": { "value": 6, "file": "crates/agent/src/kept_folders.rs", "find": "EVERY_HOURS: i64 = " },
+  "tidyUndoDays": { "value": 30, "file": "crates/memory/src/tidy.rs", "find": "UNDO_DAYS: i32 = " },
   "recordingHours": { "value": 4, "file": "crates/agent/src/recordings.rs", "find": "MAX_HOURS: u16 = " },
   "scanPages": { "value": 60, "file": "crates/memory/src/pages.rs", "find": "MAX_PAGES: usize = " },
   "pictureMb": {
@@ -90,6 +104,17 @@
   },
   "taskMorning": { "value": 8, "file": "crates/agent/src/alone.rs", "find": "MORNING: i32 = " },
   "tasksAloneADay": { "value": 20, "file": "crates/agent/src/alone.rs", "find": "PER_DAY: i64 = " },
+  "goalTurns": { "value": 10, "file": "crates/agent/src/goals.rs", "find": "const TURNS: i16 = " },
+  "goalTurnsMost": { "value": 50, "file": "crates/agent/src/goals.rs", "find": "MOST_TURNS: i16 = " },
+  "goalsOpen": { "value": 5, "file": "crates/agent/src/goals.rs", "find": "MAX_OPEN: i64 = " },
+  "goalTurnsADay": { "value": 100, "file": "crates/agent/src/goals.rs", "find": "PER_DAY: i64 = " },
+  "automationWords": {
+    "value": 20,
+    "file": "crates/automations/src/words.rs",
+    "find": "MAX_WORDS: usize = "
+  },
+  "automationAnswers": { "value": 5, "file": "crates/automations/src/care.rs", "find": "ANSWERS: i64 = " },
+  "automationFailures": { "value": 3, "file": "crates/automations/src/care.rs", "find": "FAILURES: i64 = " },
   "runsInParallel": {
     "value": 3,
     "file": "crates/automations/src/engine.rs",

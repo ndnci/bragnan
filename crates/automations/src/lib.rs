@@ -5,7 +5,8 @@
 //!   notification (`notify`).
 //! - **When** (`trigger`): a cron or RRULE schedule in an IANA time zone, once at a given time, on
 //!   an internal event (`task.created`, `task.completed`, `task.assigned`, a row added to a table,
-//!   a column that takes a value), on a signed webhook, or only by hand.
+//!   a column that takes a value), on words the person writes to their assistant (see [`words`]), on a
+//!   signed webhook, or only by hand.
 //! - **How**: concurrency (`skip`, `queue`, `parallel`), catch-up after downtime (`skip`,
 //!   `latest`, `all`), retries with backoff, and a monthly budget for agent runs.
 //!
@@ -14,11 +15,13 @@
 //! security); execution runs in the worker (see [`engine`]).
 
 pub mod brief;
+pub mod care;
 pub mod engine;
 pub mod reminders;
 pub mod schedule;
 pub mod script;
 pub mod webhook;
+pub mod words;
 
 use bragnan_core::error::{Error, ErrorKind, FieldError};
 use bragnan_db::{Tx, db_err, sqlx};
@@ -43,6 +46,7 @@ pub const EVENT_KINDS: &[&str] = &[
     ROW_ADDED,
     VALUE_SET,
     SERVICE_EVENT,
+    words::EVENT,
 ];
 pub const ROW_ADDED: &str = "table.row_added";
 pub const VALUE_SET: &str = "table.value_set";
@@ -162,7 +166,7 @@ pub struct Definition {
     #[schema(value_type = Object)]
     pub event_filter: Option<Value>,
     pub action: Action,
-    /// `agent_run`: `{prompt}`; `create_task`: `{title, notes?, list_id?, priority?,
+    /// `agent_run`: `{prompt, only_new?}` (`only_new`: nobody is told when nothing is new); `create_task`: `{title, notes?, list_id?, priority?,
     /// due_in_days?, label_ids?}` (`{date}` in the title becomes the run's local date);
     /// `notify`: `{title, body?, priority?}`.
     #[schema(value_type = Object)]
@@ -226,6 +230,11 @@ pub struct Automation {
     /// The service whose events start it (`mcp.event`); absent once the service is removed.
     #[schema(value_type = Option<Followed>)]
     pub follows: Option<sqlx::types::Json<Followed>>,
+    /// Bragnan paused it, because it kept failing.
+    pub gave_up: bool,
+    /// A change Bragnan proposes (ADR-0194).
+    #[schema(value_type = Option<care::Proposal>)]
+    pub proposal: Option<sqlx::types::Json<care::Proposal>>,
     #[serde(with = "time::serde::rfc3339")]
     pub created_at: OffsetDateTime,
     #[serde(with = "time::serde::rfc3339")]
@@ -263,6 +272,9 @@ const COLUMNS: &str = "a.id, a.workspace_id, a.name, a.description, a.goal, a.tr
             'said', w.said)
         FROM mcp_servers s LEFT JOIN mcp_watches w ON w.automation_id = a.id
         WHERE s.id = (a.event_filter->>'server_id')::uuid AND s.user_id = a.user_id) END AS follows,
+    a.gave_up,
+    (SELECT jsonb_build_object('id', p.id, 'why', p.why, 'reason', p.reason, 'before', p.before, 'after', p.after)
+     FROM automation_proposals p WHERE p.automation_id = a.id AND p.status = 'proposed') AS proposal,
     a.created_at, a.updated_at";
 
 /// A validated definition, ready to store.
@@ -343,7 +355,11 @@ fn check_action(errors: &mut Vec<FieldError>, action: Action, cfg: &Value) -> Va
                 Some(p) if p.chars().count() > MAX_PROMPT => errors.push(fe(&field("prompt"), "too_long")),
                 _ => {}
             }
-            json!({ "prompt": prompt })
+            let mut kept = json!({ "prompt": prompt });
+            if care::only_new(cfg) {
+                kept["only_new"] = json!(true);
+            }
+            kept
         }
         Action::CreateTask => {
             let title = str_field(cfg, "title");
@@ -497,8 +513,15 @@ pub fn validate(d: &Definition, default_tz: &str, now: OffsetDateTime) -> Result
                 errors.push(fe("event_kind", "invalid"));
             }
             let filter = d.event_filter.clone().unwrap_or_else(|| json!({}));
-            let service = kind.as_deref() == Some(SERVICE_EVENT);
-            let (filter, ok) = if service {
+            let (filter, ok) = if kind.as_deref() == Some(words::EVENT) {
+                match words::rule(&filter) {
+                    Ok(f) => (f, true),
+                    Err((field, code)) => {
+                        errors.push(fe(&format!("event_filter.{field}"), code));
+                        (filter, true)
+                    }
+                }
+            } else if kind.as_deref() == Some(SERVICE_EVENT) {
                 match service_event(&filter) {
                     Ok(f) => (f, true),
                     Err(field) => {
@@ -983,7 +1006,7 @@ pub async fn update(tx: &mut Tx, id: Uuid, d: &Definition, now: OffsetDateTime) 
     replace(tx, current, d, now).await
 }
 
-async fn replace(
+pub(crate) async fn replace(
     tx: &mut Tx,
     current: Automation,
     d: &Definition,
@@ -1000,6 +1023,7 @@ async fn replace(
     follow_table(tx, &mut v).await?;
     let ws = resolve_workspace(tx, v.workspace_id.or(Some(current.workspace_id))).await?;
     check_references(tx, ws, &v).await?;
+    care::outdated(tx, id).await?;
     sqlx::query(
         "UPDATE automations SET workspace_id = $2, name = $3, description = $4, goal = $5, trigger = $6,
             schedule_kind = $7, schedule = $8, timezone = $9, starts_at = $10, ends_at = $11, run_at = $12,
@@ -1050,6 +1074,7 @@ pub async fn delete(tx: &mut Tx, id: Uuid) -> Result<(), Error> {
     Ok(())
 }
 
+/// What an automation is now, as it would be defined.
 pub fn definition_of(a: &Automation) -> Definition {
     let fmt = |t: OffsetDateTime| t.format(&time::format_description::well_known::Rfc3339).ok();
     Definition {
@@ -1105,7 +1130,8 @@ pub async fn set_paused(
         next_run(&v, now)
     };
     sqlx::query(
-        "UPDATE automations SET status = $2::automation_status, next_run_at = $3, updated_at = now() WHERE id = $1",
+        "UPDATE automations SET status = $2::automation_status, next_run_at = $3, gave_up = false, updated_at = now()
+         WHERE id = $1",
     )
     .bind(id)
     .bind(if paused { "paused" } else { "active" })

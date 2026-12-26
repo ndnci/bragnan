@@ -52,6 +52,8 @@ const KINDS = [
   "task.reminder",
   "task.worked",
   "task.unfinished",
+  "goal.reached",
+  "goal.paused",
   "person.birthday",
   "person.birthday_soon",
 ] as const;

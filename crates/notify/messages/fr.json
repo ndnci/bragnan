@@ -106,6 +106,9 @@
   "skill_change_title": "Une amélioration à revoir : {skill}",
   "skill_merge_title": "Deux skills à fusionner : {skill}",
   "skill_retire_title": "Un skill qui n’est plus utilisé : {skill}",
+  "memory_tidy_title": "Votre souvenir a été examiné",
+  "memory_tidy_asked": "En attente de votre réponse : {count}",
+  "memory_tidy_done": "Regroupés, car ils disaient la même chose : {count}",
   "training_ready_title": "Entraînement terminé : {name}",
   "training_better": "Le modèle fait mieux qu’une supposition sur des lignes qu’il n’a jamais vues. Ouvrez-le pour lire son rapport et l’utiliser.",
   "training_unsure": "Avec ce tableau, on ne peut pas dire que le modèle fasse mieux qu’une supposition. Son rapport explique pourquoi.",
@@ -131,6 +134,9 @@
   "mcp_body": "Votre assistant propose de le connecter. Lisez où il est et pourquoi, puis connectez-le ou refusez.",
   "script_title": "{name} : un programme attend votre accord",
   "script_body": "Lisez-le dans Automatisations, avec les sites qu’il peut joindre, puis approuvez-le ou non.",
+  "automation_proposal_title": "{name} : une modification est proposée",
+  "automation_list_gone": "La liste dans laquelle elle met ses tâches a été supprimée, donc elle échoue à chaque fois. Ses tâches peuvent aller dans votre boîte de réception à la place.",
+  "nothing_new": "Rien de nouveau.",
   "views": {
     "yes": "Oui",
     "no": "Non",
@@ -300,5 +306,15 @@
     "worked": "À lire : {title}",
     "unfinished": "Non terminé : {title}",
     "unfinished_body": "Quelque chose m’a arrêté avant la fin. Ouvrez la tâche pour voir ce qui s’est passé, ou pour que j’essaie à nouveau."
+  },
+  "goal": {
+    "begin": "Travaillez vers cet objectif : {goal}",
+    "go_on": "Continuez vers cet objectif (tour {turn} sur {turns}) : {goal}",
+    "when": "Il est atteint quand : {when}",
+    "reached": "Objectif atteint : {goal}",
+    "paused": "Objectif en pause : {goal}",
+    "turns": "Tous ses tours sont épuisés. Ouvrez l’objectif pour lui en donner plus.",
+    "failed": "Quelque chose s’est mal passé, donc je me suis arrêté là. Ouvrez l’objectif pour voir ce qui s’est passé, ou pour que je continue.",
+    "see": "Ouvrez sa conversation pour voir le résultat."
   }
 }

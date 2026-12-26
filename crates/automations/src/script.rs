@@ -109,6 +109,8 @@ pub struct Version {
     /// The assistant's last test run: `{ok, ending, log, at}`.
     #[schema(value_type = Option<Object>)]
     pub test: Option<Value>,
+    /// Why Bragnan wrote it, when nobody asked: the program failed (ADR-0194).
+    pub reason: Option<String>,
     #[serde(with = "time::serde::rfc3339")]
     pub created_at: OffsetDateTime,
     #[serde(with = "time::serde::rfc3339::option")]
@@ -116,7 +118,7 @@ pub struct Version {
 }
 
 const COLUMNS: &str = "id, automation_id, version, language, code, sites, summary, wake_prompt,
-    max_wakes_per_day, permissions, status, test, created_at, decided_at";
+    max_wakes_per_day, permissions, status, test, reason, created_at, decided_at";
 
 fn fe(field: &str, code: &str) -> FieldError {
     FieldError {
@@ -266,12 +268,18 @@ fn check_interval(d: &Definition, tz: &str, now: OffsetDateTime) -> Result<(), E
     Ok(())
 }
 
-async fn insert_version(tx: &mut Tx, automation_id: Uuid, version: i32, d: &Draft) -> Result<Version, Error> {
+async fn insert_version(
+    tx: &mut Tx,
+    automation_id: Uuid,
+    version: i32,
+    d: &Draft,
+    reason: Option<&str>,
+) -> Result<Version, Error> {
     let permissions = serde_json::to_value(&d.permissions).map_err(Error::internal)?;
     sqlx::query_as(sqlx::AssertSqlSafe(format!(
         "INSERT INTO automation_scripts (id, tenant_id, user_id, automation_id, version, language, code, sites, summary,
-            wake_prompt, max_wakes_per_day, permissions)
-         VALUES ($1, app_tenant(), app_user(), $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING {COLUMNS}"
+            wake_prompt, max_wakes_per_day, permissions, reason)
+         VALUES ($1, app_tenant(), app_user(), $2, $3, $4, $5, $6, $7, $8, $9, $10, $11) RETURNING {COLUMNS}"
     )))
     .bind(Uuid::now_v7())
     .bind(automation_id)
@@ -283,6 +291,7 @@ async fn insert_version(tx: &mut Tx, automation_id: Uuid, version: i32, d: &Draf
     .bind(&d.wake_prompt)
     .bind(d.max_wakes_per_day.unwrap_or(0))
     .bind(permissions)
+    .bind(reason)
     .fetch_one(&mut **tx)
     .await
     .map_err(db_err)
@@ -313,13 +322,19 @@ pub async fn create(
         crate::Purpose::Automation
     };
     let a = crate::create_for(tx, &d, true, now, purpose).await?;
-    let v = insert_version(tx, a.id, 1, &draft).await?;
+    let v = insert_version(tx, a.id, 1, &draft, None).await?;
     Ok((a, v))
 }
 
 /// A new version of the program, waiting for the person's approval. A version that was still
-/// waiting is replaced; the approved one keeps running until the new one is approved.
-pub async fn propose(tx: &mut Tx, automation_id: Uuid, draft: &Draft) -> Result<Version, Error> {
+/// waiting is replaced; the approved one keeps running until the new one is approved. `reason`: why there is
+/// one, when nobody asked.
+pub async fn propose(
+    tx: &mut Tx,
+    automation_id: Uuid,
+    draft: &Draft,
+    reason: Option<&str>,
+) -> Result<Version, Error> {
     let a = crate::get(tx, automation_id).await?;
     if a.action != Action::Script {
         return Err(Error::field("automation_id", "not_a_script"));
@@ -340,7 +355,7 @@ pub async fn propose(tx: &mut Tx, automation_id: Uuid, draft: &Draft) -> Result<
             .fetch_one(&mut **tx)
             .await
             .map_err(db_err)?;
-    insert_version(tx, automation_id, last.unwrap_or(0) + 1, &draft).await
+    insert_version(tx, automation_id, last.unwrap_or(0) + 1, &draft, reason).await
 }
 
 /// Every version of one of the caller's automations, newest first.
@@ -486,8 +501,12 @@ pub async fn set_always(
 }
 
 /// The person need not answer this version, once its test passes: they said so for this automation, and
-/// it goes no further than the one that runs.
+/// it goes no further than the one that runs. A version that nobody asked for (a repair Bragnan wrote by itself,
+/// ADR-0194) always waits for them, and so does its test: it was written from what websites answered.
 pub async fn needs_only_its_test(tx: &mut Tx, v: &Version) -> Result<bool, Error> {
+    if v.reason.is_some() {
+        return Ok(false);
+    }
     let always: Option<bool> = sqlx::query_scalar(
         "SELECT script_always FROM automations WHERE id = $1 AND user_id = app_user() FOR UPDATE",
     )
@@ -577,6 +596,10 @@ async fn make_it_run(
         entry(scope, "automation.script.approve", automation_id, metadata),
     )
     .await?;
+    // Paused because the program before kept failing: this one is there to run.
+    if a.gave_up && a.status == Status::Paused && a.trigger != Trigger::Once {
+        return crate::set_paused(tx, automation_id, false, now).await;
+    }
     crate::get(tx, automation_id).await
 }
 

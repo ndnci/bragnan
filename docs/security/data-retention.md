@@ -17,6 +17,11 @@ deletes rows older than a fixed age. The retention periods are constants in
 | API tokens, once revoked or expired | 30 days after revocation or expiry | Only a hash of the token is stored. |
 | Bootstrap tokens | Until used, or 1 day after expiry | Single use. |
 | What fills the disk of the server (`server_disk_readings`) | 90 days, one reading a day; deleted by the reading itself | Sizes only: no name of a file nor of a person. |
+| Documents from a folder kept in the memory (`memory_folders`, `memory_folder_files`) | Until a day after their file left the folder, or until the person forgets them | When the person removes the folder, they say whether its documents stay. The list of its files goes with it, and with the drive. |
+| What the weekly look over the memory proposes (`memory_tidy`, `memory_tidy_seen`) | Until 180 days after the answer | Deleted with any of the memories it is about. The memories put together stay behind the one that took their place, and are forgotten with it. |
+| Address books (`contact_accounts`, `contacts`) | Until the person removes the address book, or until a contact leaves it at the service | A copy for the person alone, without photos nor notes. App passwords are encrypted. |
+| Changes proposed for automations (`automation_proposals`) | Until their automation is deleted | What would change, before and after, why, and the person's answer. |
+| Goals (`goals`, `goal_turns`) | Until the person deletes them, or deletes their conversation | What is to be reached, how many turns were used, and what each check said. The turns themselves are requests of the conversation. |
 | Finished background jobs (`succeeded`, `cancelled`) | 14 days | Failed and dead jobs stay until an administrator retries or removes them, so errors stay visible. |
 | Budget holds left by interrupted runs | Until they expire | A hold never blocks spending for longer than its expiry. |
 | Requests, with their messages, steps, events, approvals and notifications | Until the person deletes them (ADR-0119): at once, for good | From the menu of a message, the terminal or the assistant, which shows the list and asks. Files and tasks made, memories and what it cost stay. A backup made before holds them until it is removed. |

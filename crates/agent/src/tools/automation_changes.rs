@@ -1,15 +1,16 @@
-//! Reading one automation and changing it (ADR-0187): why it failed, what it answered, and what the person asks to
-//! change in it: its request, its time, its pause. Changing asks the person first, with what it was and what it becomes.
-//! Nothing here approves a program: the person does, on screen.
+//! Reading one automation and changing it (ADR-0187, ADR-0194): why it failed, what it answered, and what the person asks to
+//! change in it: its request, its time, its words, whether it speaks only when something is new, its pause. Changing asks the
+//! person first, with what it was and what it becomes. Nothing here approves a program or accepts a proposal: the
+//! person does, on screen.
 
 use std::borrow::Cow;
 use std::sync::{Arc, LazyLock};
 use std::time::Duration;
 
 use bragnan_automations::{
-    self as automations, Action, Automation, Definition, Purpose, Status, Trigger, script,
+    self as automations, Action, Automation, Definition, Purpose, Status, Trigger, care, script, words,
 };
-use bragnan_db::{Tx, db_err, sqlx};
+use bragnan_db::{Tx, db_err};
 use bragnan_providers::BoxFuture;
 use serde_json::{Value, json};
 use time::OffsetDateTime;
@@ -44,7 +45,8 @@ static READ: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     name: READ_AUTOMATION,
     title: "Read an automation",
     description: "Reads one automation of the user (its id is in list_automations): what it does, its settings, its \
-                  last runs with their errors and what they printed or answered. Use it to find why one fails or to make it better, then change_automation, or \
+                  last runs with their errors and what they printed or answered, and the change you proposed if one waits. Use it to find why one fails or \
+                  to make it better, then change_automation, or \
                   update_automation_script for its program.",
     parameters: json!({
         "type": "object",
@@ -64,25 +66,6 @@ fn cut(s: &str) -> String {
         true => s.chars().take(TEXT_CHARS).collect::<String>() + "…",
         false => s.to_owned(),
     }
-}
-
-/// What it answered the last times, the latest first.
-async fn answers(
-    tx: &mut Tx,
-    automation: Uuid,
-    limit: i64,
-) -> Result<Vec<(OffsetDateTime, String)>, ToolError> {
-    Ok(sqlx::query_as(
-        "SELECT ar.scheduled_for, m.content FROM automation_runs ar
-         JOIN LATERAL (SELECT content FROM messages WHERE run_id = ar.run_id AND role = 'agent'
-                       ORDER BY created_at DESC LIMIT 1) m ON true
-         WHERE ar.automation_id = $1 AND ar.status = 'succeeded' ORDER BY ar.scheduled_for DESC LIMIT $2",
-    )
-    .bind(automation)
-    .bind(limit)
-    .fetch_all(&mut **tx)
-    .await
-    .map_err(db_err)?)
 }
 
 fn settings(a: &Automation) -> Value {
@@ -122,13 +105,22 @@ impl Tool for ReadAutomation {
             let mut tx = ctx.db.scoped(ctx.scope).await?;
             let a = automations::get(&mut tx, id).await.map_err(tool_error)?;
             let runs = automations::runs(&mut tx, id, RUNS).await?;
-            let answers = answers(&mut tx, id, 3).await?;
+            let answers = care::answers(&mut tx, id, 3).await?;
             let program = match a.action {
                 Action::Script => script::version(&mut tx, id, None).await.ok(),
                 _ => None,
             };
             tx.commit().await.map_err(db_err)?;
             let mut out = format!("{}\nSettings: {}\n", describe(&a), settings(&a));
+            if a.gave_up {
+                out.push_str("You paused it yourself, because it kept failing.\n");
+            }
+            if let Some(p) = &a.proposal {
+                out.push_str(&format!(
+                    "You proposed a change, which waits for the user in Automations: {}\n",
+                    json!({ "why": p.reason, "before": p.before, "after": p.after })
+                ));
+            }
             if let Some(v) = &program {
                 out.push_str(&format!(
                     "Program, version {} ({}), sites: {}\n```{}\n{}\n```\n",
@@ -155,7 +147,7 @@ impl Tool for ReadAutomation {
             if runs.is_empty() {
                 out.push_str("- none yet\n");
             }
-            for (at, answer) in &answers {
+            for (at, answer, _) in &answers {
                 out.push_str(&format!("Answered on {at}: {}\n", cut(answer)));
             }
             Ok(ToolOutput {
@@ -175,7 +167,8 @@ static CHANGE: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     name: CHANGE_AUTOMATION,
     title: "Change an automation",
     description: "Changes an automation of the user, after their approval; what is left out stays as it is. They see what it was and what \
-                  it becomes, so do not ask in words first. `on`: false pauses it, true resumes it. For a program, only \
+                  it becomes, so do not ask in words first. `only_new`: they are told only when something is new since last time. `words`: the \
+                  words that start it, for one that starts on the user's words. `on`: false pauses it, true resumes it. For a program, only \
                   its name, its time and its pause: its code is changed with update_automation_script. The morning brief is changed with \
                   set_morning_brief, a reminder with the reminder tools.",
     parameters: json!({
@@ -185,12 +178,15 @@ static CHANGE: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
             "name": { "type": "string", "minLength": 1, "maxLength": 120 },
             "goal": { "type": "string", "maxLength": 1000 },
             "prompt": { "type": "string", "minLength": 1, "maxLength": automations::MAX_PROMPT, "description": "The whole request (action agent_run)" },
+            "only_new": { "type": "boolean", "description": "Action agent_run" },
             "title": { "type": "string", "minLength": 1, "maxLength": 300, "description": "Of the task or the notification" },
             "text": { "type": "string", "maxLength": 2000, "description": "The notes of the task, or the text of the notification" },
             "schedule_kind": { "type": "string", "enum": ["cron", "rrule"] },
             "schedule": { "type": "string", "maxLength": 500 },
             "timezone": { "type": "string", "maxLength": 64, "description": "IANA zone, e.g. Europe/Paris" },
             "run_at": { "type": "string", "maxLength": 40, "description": "RFC 3339 with offset (trigger once)" },
+            "words": { "type": "array", "minItems": 1, "maxItems": words::MAX_WORDS, "items": { "type": "string", "minLength": 1, "maxLength": words::MAX_CHARS } },
+            "once_a_day": { "type": "boolean", "description": "With words: at most once a day" },
             "on": { "type": "boolean" }
         },
         "required": ["automation_id"],
@@ -223,10 +219,10 @@ fn changed(a: &Automation, args: &Value) -> Result<Option<Definition>, ToolError
             if args.get("title").is_some() || args.get("text").is_some() {
                 return wrong("this one asks you something: change its prompt, it has no title nor text");
             }
-            config(&[("prompt", "prompt")], &mut d);
+            config(&[("prompt", "prompt"), ("only_new", "only_new")], &mut d);
         }
-        _ if args.get("prompt").is_some() => {
-            return wrong("only an automation that asks you something has a prompt");
+        _ if args.get("prompt").is_some() || args.get("only_new").is_some() => {
+            return wrong("only an automation that asks you something has a prompt and only_new");
         }
         Action::CreateTask => config(&[("title", "title"), ("text", "notes")], &mut d),
         Action::Notify => config(&[("title", "title"), ("text", "body")], &mut d),
@@ -265,6 +261,19 @@ fn changed(a: &Automation, args: &Value) -> Result<Option<Definition>, ToolError
         d.timezone = Some(zone);
         any = true;
     }
+    if args.get("words").is_some() || args.get("once_a_day").is_some() {
+        if a.event_kind.as_deref() != Some(words::EVENT) {
+            return wrong("this automation does not start on words");
+        }
+        let mut filter = a.event_filter.clone();
+        for key in ["words", "once_a_day"] {
+            if let Some(v) = args.get(key) {
+                filter[key] = v.clone();
+            }
+        }
+        d.event_filter = Some(filter);
+        any = true;
+    }
     Ok(any.then_some(d))
 }
 
@@ -292,6 +301,20 @@ async fn asked_change(
     Ok((a, d))
 }
 
+/// What is turned on or off among its settings, by its name in the request for approval.
+fn turned(before: &Definition, after: &Definition) -> Vec<&'static str> {
+    let only_new = |d: &Definition| care::only_new(&d.action_config);
+    let once = |d: &Definition| d.event_filter.as_ref().is_some_and(|f| f["once_a_day"] == true);
+    [
+        (only_new(before), only_new(after), "only_new_on", "only_new_off"),
+        (once(before), once(after), "once_a_day_on", "once_a_day_off"),
+    ]
+    .into_iter()
+    .filter(|(was, is, ..)| was != is)
+    .map(|(_, is, on, off)| if is { on } else { off })
+    .collect()
+}
+
 /// Each part that is not the same, by its name in the request for approval.
 fn parts(before: &Definition, after: &Definition) -> Vec<Shown> {
     fn of<'a>(d: &'a Definition, key: &str) -> Cow<'a, str> {
@@ -303,6 +326,12 @@ fn parts(before: &Definition, after: &Definition) -> Vec<Shown> {
     }
     fn or_none(v: &Option<String>) -> Cow<'_, str> {
         v.as_deref().unwrap_or_default().into()
+    }
+    /// The words that start it, as the person would list them.
+    fn said(d: &Definition) -> Cow<'_, str> {
+        let words = d.event_filter.as_ref().and_then(|f| f["words"].as_array());
+        let words: Vec<&str> = words.into_iter().flatten().filter_map(Value::as_str).collect();
+        words.join(", ").into()
     }
     let config = |name, key| (name, of(before, key), of(after, key));
     [
@@ -316,6 +345,7 @@ fn parts(before: &Definition, after: &Definition) -> Vec<Shown> {
         config("title", "title"),
         config("notes", "notes"),
         config("text", "body"),
+        ("words", said(before), said(after)),
         ("schedule", or_none(&before.schedule), or_none(&after.schedule)),
         ("run_at", or_none(&before.run_at), or_none(&after.run_at)),
         ("timezone", or_none(&before.timezone), or_none(&after.timezone)),
@@ -368,7 +398,13 @@ impl Tool for ChangeAutomation {
             let (a, d) = asked_change(&mut tx, ctx, args).await.ok()?;
             let mut out = vec![Shown::text("automation", a.name.clone())];
             if let Some(d) = &d {
-                out.extend(parts(&automations::definition_of(&a), d));
+                let before = automations::definition_of(&a);
+                out.extend(parts(&before, d));
+                out.extend(
+                    turned(&before, d)
+                        .into_iter()
+                        .map(|name| Shown::text(name, a.name.clone())),
+                );
                 if d.schedule != a.schedule || Some(&a.timezone) != d.timezone.as_ref() {
                     let next = automations::preview(&mut tx, d, OffsetDateTime::now_utc())
                         .await

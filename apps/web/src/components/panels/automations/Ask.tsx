@@ -37,6 +37,21 @@ const ICONS: Record<Idea, Icon> = {
   better: IconAdjustments,
 };
 
+/** Runs that failed in a row before it is said (`FAILURES` of `crates/automations/src/care.rs`). */
+const FAILURES = 3;
+
+/** How bad it is: paused by Bragnan, failing each time, or only the last time. */
+export function troubleOf(
+  a: Pick<Automation, "gave_up" | "status">,
+  runs: AutomationRun[] | undefined,
+): "paused" | "failing" | "failed" | null {
+  if (a.gave_up && a.status !== "active") return "paused";
+  if (!lastFailure(runs)) return null;
+  const over = (runs ?? []).filter((r) => r.status === "succeeded" || r.status === "failed");
+  const last = over.slice(0, FAILURES);
+  return last.length === FAILURES && last.every((r) => r.status === "failed") ? "failing" : "failed";
+}
+
 /** The last run that ended, when it failed. */
 export function lastFailure(runs: AutomationRun[] | undefined): AutomationRun | null {
   const last = runs?.find((r) => r.status === "succeeded" || r.status === "failed");
@@ -93,8 +108,12 @@ function useAsk(a: Automation) {
 /** On an automation's page, above its settings: ask for a change, or for what just failed to be repaired. */
 export function AskBar({ automation: a }: { automation: Automation }) {
   const t = useTranslations("automations.ask");
+  const tt = useTranslations("automations.trouble");
   const go = useUi((s) => s.go);
-  const failure = lastFailure(useAutomationRuns(a.id).data);
+  const runs = useAutomationRuns(a.id).data;
+  // A correction that waits for the person, below, says it already.
+  const failure = a.proposal || a.script_pending ? null : lastFailure(runs);
+  const trouble = troubleOf(a, runs);
   const { repair, pending, reason } = useAsk(a);
   const other = (
     <Button
@@ -122,11 +141,14 @@ export function AskBar({ automation: a }: { automation: Automation }) {
       variant="light"
       className="shrink-0"
       icon={<IconAlertTriangle aria-hidden="true" />}
-      title={t("failed")}
+      title={trouble === "paused" || trouble === "failing" ? tt(trouble) : t("failed")}
       data-testid="automation-ask"
     >
       <div className="flex flex-col items-start gap-3">
-        <p className="m-0 text-sm">{t("failedAbout")}</p>
+        <p className="m-0 text-sm">
+          {(trouble === "paused" || trouble === "failing") && <>{tt(`${trouble}About`)} </>}
+          {t("failedAbout")}
+        </p>
         <div className="flex flex-wrap gap-2">
           <DisabledReason reason={reason}>
             <Button

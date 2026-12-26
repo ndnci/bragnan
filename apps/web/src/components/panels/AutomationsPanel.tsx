@@ -16,6 +16,7 @@ import { usePanelPage } from "@/lib/scrollMemory";
 import { useUi, usePanelRoute } from "@/lib/store";
 import { DisabledReason, InfoBadge } from "../Explain";
 import { AskBar, AskWindow } from "./automations/Ask";
+import { AutomationCare } from "./automations/Care";
 import { AutomationEditor } from "./automations/Editor";
 import { RunHistory } from "./automations/History";
 import { ScriptAutomation } from "./automations/Script";
@@ -64,7 +65,7 @@ export default function AutomationsPanel() {
     return (
       <div className="flex flex-col gap-4">
         {asking}
-        <AskBar automation={current} />
+        <AutomationCare automation={current} />
         <ScriptAutomation key={current.id} automation={current} onClose={() => setSelected()} />
         <RunHistory automation={current} />
       </div>
@@ -75,7 +76,7 @@ export default function AutomationsPanel() {
     return (
       <div className="flex flex-col gap-4">
         {asking}
-        {current && <AskBar automation={current} />}
+        {current && <AutomationCare automation={current} />}
         <AutomationEditor
           key={current ? current.id + current.updated_at : "new"}
           automation={current}
@@ -219,6 +220,11 @@ function Row({
               {t("approval")}
             </InfoBadge>
           )}
+          {a.proposal && (
+            <InfoBadge info={t("proposal.info")} size="xs" variant="light" color="yellow">
+              {t("proposal.badge")}
+            </InfoBadge>
+          )}
           {a.created_by_agent && (
             <InfoBadge info={t("byAgentInfo")} size="xs" variant="light" color="accent">
               {t("byAgent")}
@@ -226,8 +232,13 @@ function Row({
           )}
           {a.event_kind === "mcp.event" && <ServiceState automation={a} />}
           {!active && (
-            <InfoBadge info={t("pausedInfo")} size="xs" variant="light" color="gray">
-              {t("paused")}
+            <InfoBadge
+              info={a.gave_up ? t("trouble.pausedAbout") : t("pausedInfo")}
+              size="xs"
+              variant="light"
+              color={a.gave_up ? "orange" : "gray"}
+            >
+              {a.gave_up ? t("trouble.badge") : t("paused")}
             </InfoBadge>
           )}
           {active && a.next_run_at && (

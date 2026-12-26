@@ -170,6 +170,17 @@ pub fn router(state: AppState) -> Router {
             axum::routing::patch(routes::calendar::update).delete(routes::calendar::delete),
         )
         .route("/calendar/accounts/{id}/sync", post(routes::calendar::sync_now))
+        .route("/contacts", get(routes::contacts::search))
+        .route(
+            "/contacts/accounts",
+            get(routes::contacts::accounts).post(routes::contacts::create),
+        )
+        .route("/contacts/accounts/oauth", post(routes::contacts::start_oauth))
+        .route(
+            "/contacts/accounts/{id}",
+            axum::routing::patch(routes::contacts::update).delete(routes::contacts::delete),
+        )
+        .route("/contacts/accounts/{id}/sync", post(routes::contacts::sync_now))
         .route(
             "/calendar/calendars/{id}",
             axum::routing::patch(routes::calendar::update_calendar),
@@ -821,6 +832,11 @@ pub fn router(state: AppState) -> Router {
             "/tables/{id}/views/{view_id}",
             axum::routing::patch(routes::tables::update_view).delete(routes::tables::delete_view),
         )
+        .route("/goals", get(routes::goals::list).post(routes::goals::create))
+        .route(
+            "/goals/{id}",
+            axum::routing::patch(routes::goals::change).delete(routes::goals::delete),
+        )
         .route(
             "/tasks",
             get(routes::tasks::list_tasks).post(routes::tasks::create_task),
@@ -965,6 +981,10 @@ pub fn router(state: AppState) -> Router {
         .route(
             "/automations/{id}/script/{version_id}/reject",
             post(routes::automations::reject_script),
+        )
+        .route(
+            "/automations/{id}/proposals/{proposal_id}",
+            post(routes::automations::answer_proposal),
         )
         .route(
             "/automations/{id}/script/always",
@@ -1159,6 +1179,18 @@ pub fn router(state: AppState) -> Router {
             "/memory/contexts/{id}/messages",
             get(routes::memory::context_messages),
         )
+        .route(
+            "/memory/folders",
+            get(routes::kept_folders::list).post(routes::kept_folders::add),
+        )
+        .route("/memory/folders/{id}", delete(routes::kept_folders::remove))
+        .route("/memory/folders/{id}/check", post(routes::kept_folders::check))
+        .route(
+            "/memory/tidy",
+            get(routes::memory_tidy::list).post(routes::memory_tidy::look),
+        )
+        .route("/memory/tidy/{id}", post(routes::memory_tidy::answer))
+        .route("/memory/tidy/{id}/undo", post(routes::memory_tidy::undo))
         .route("/memory/sources", get(routes::memory::list_sources))
         .route("/memory/sources/note", post(routes::memory::add_note))
         .route(
@@ -1239,6 +1271,7 @@ pub fn router(state: AppState) -> Router {
         .route("/memory/sources/upload", post(routes::memory::upload_source))
         .route("/workspaces/{id}/knowledge/upload", post(routes::team::upload))
         .route("/memory/import", post(routes::memory::import_memory))
+        .route("/contacts/file", post(routes::contacts::import))
         // A file to make a table of.
         .route(
             "/tables/imports",

@@ -19,7 +19,7 @@ use std::time::Duration;
 use bragnan_automations::script::{self as scripts, Draft, Permission, Version};
 use bragnan_automations::{self as automations, Action, CatchUp, Concurrency, Definition, Trigger};
 use bragnan_core::error::{Error, ErrorKind};
-use bragnan_db::{Tx, db_err, sqlx};
+use bragnan_db::{Scope, Tx, db_err, sqlx};
 use bragnan_providers::BoxFuture;
 use bragnan_sandbox::client::SandboxClient;
 use serde_json::{Value, json};
@@ -45,7 +45,7 @@ pub fn all(client: SandboxClient) -> Vec<Arc<dyn Tool>> {
 }
 
 /// How a program talks to Bragnan: shown to the model with the tools that write one.
-const CONTRACT: &str = "The program (Python 3 or Node.js, standard library only) runs without you, in a fresh \
+pub(crate) const CONTRACT: &str = "The program (Python 3 or Node.js, standard library only) runs without you, in a fresh \
      sandbox, at most 60 seconds, reaching only the listed sites (HTTPS through a proxy already set in \
      the environment: Python urllib and Node.js fetch use it). It reads in/state.json (what the last run \
      kept, {} the first time) and in/input.json ({trigger, scheduled_for, data}), and writes \
@@ -205,9 +205,9 @@ fn tool_error(e: Error) -> ToolError {
 }
 
 /// Tells the person a version waits for them (ADR-0066), in their language.
-async fn notify_pending(tx: &mut Tx, ctx: &ToolCtx, name: &str, v: &Version) -> Result<(), Error> {
+pub(crate) async fn notify_pending(tx: &mut Tx, scope: Scope, name: &str, v: &Version) -> Result<(), Error> {
     let locale: String = sqlx::query_scalar("SELECT locale FROM users WHERE id = $1")
-        .bind(ctx.scope.user_id)
+        .bind(scope.user_id)
         .fetch_one(&mut **tx)
         .await
         .map_err(db_err)?;
@@ -215,7 +215,7 @@ async fn notify_pending(tx: &mut Tx, ctx: &ToolCtx, name: &str, v: &Version) -> 
     bragnan_notify::notify(
         tx,
         bragnan_notify::New {
-            user_id: ctx.scope.user_id,
+            user_id: scope.user_id,
             kind: "automation.approval",
             title: bragnan_notify::text::fill(t.script_title, &[("name", name)]),
             body: Some(t.script_body.into()),
@@ -345,7 +345,7 @@ impl Tool for CreateScript {
             let (a, v) = scripts::create(&mut tx, &d, &draft, now, alert)
                 .await
                 .map_err(tool_error)?;
-            notify_pending(&mut tx, &ctx, &a.name, &v).await?;
+            notify_pending(&mut tx, ctx.scope, &a.name, &v).await?;
             tx.commit().await.map_err(db_err)?;
             Ok(ToolOutput {
                 content: format!("Created automation [{}]. {}", a.id, waiting(&a.name, &v)),
@@ -380,10 +380,12 @@ impl Tool for UpdateScript {
             let a = automations::get(&mut tx, id).await.map_err(tool_error)?;
             let base = scripts::version(&mut tx, id, None).await.ok();
             let draft = draft_of(&args, base.as_ref())?;
-            let v = scripts::propose(&mut tx, id, &draft).await.map_err(tool_error)?;
+            let v = scripts::propose(&mut tx, id, &draft, None)
+                .await
+                .map_err(tool_error)?;
             let alone = scripts::needs_only_its_test(&mut tx, &v).await?;
             if !alone {
-                notify_pending(&mut tx, &ctx, &a.name, &v).await?;
+                notify_pending(&mut tx, ctx.scope, &a.name, &v).await?;
             }
             tx.commit().await.map_err(db_err)?;
             let (content, then) = if alone {
@@ -608,6 +610,7 @@ mod tests {
             permissions: json!([]),
             status: "approved".into(),
             test: None,
+            reason: None,
             created_at: OffsetDateTime::UNIX_EPOCH,
             decided_at: None,
         };

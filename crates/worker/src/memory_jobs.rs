@@ -103,6 +103,34 @@ fn confined<T: Serialize>(
     }
 }
 
+pub use bragnan_agent::kept_folders::FOLDERS_KIND;
+
+/// Folders of drives kept in the memory (ADR-0190). `on`: the switch of the instance.
+pub struct Folders {
+    pub on: bool,
+    pub drives: std::sync::Arc<bragnan_drives::Service>,
+}
+
+impl Handler for Folders {
+    fn kind(&self) -> &'static str {
+        FOLDERS_KIND
+    }
+
+    fn handle(&self, _job: ClaimedJob, ctx: JobContext) -> HandlerFuture {
+        let drives = self.on.then(|| self.drives.clone());
+        Box::pin(async move {
+            let Some(drives) = drives else { return Ok(()) };
+            let read = bragnan_agent::kept_folders::sweep(ctx.db(), &drives)
+                .await
+                .map_err(|e| JobError::Retryable(e.to_string()))?;
+            if read > 0 {
+                tracing::info!(documents = read, "folders kept in the memory");
+            }
+            Ok(())
+        })
+    }
+}
+
 /// How many documents are read at the same time: each may take [`EXTRACT_MEMORY_BYTES`] of what the
 /// worker has.
 static EXTRACTING: tokio::sync::Semaphore = tokio::sync::Semaphore::const_new(1);

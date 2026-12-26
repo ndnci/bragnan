@@ -51,6 +51,10 @@ pub struct Preferences {
     pub corrections_drafts: bool,
     /// The tasks left to the assistant are begun by it, without waiting for this person (ADR-0163).
     pub tasks_alone: bool,
+    /// The assistant looks after their automations: it proposes better ones and repairs programs (ADR-0194).
+    pub automation_care: bool,
+    /// What the assistant does when it tidies their memory: one of [`MEMORY_TIDY`] (ADR-0191).
+    pub memory_tidy: String,
     /// The rows of the avatar's menu that also have a button in the bar at the top, between the search
     /// and the notifications: what [`header_item`] knows. The app shows them in the menu's order.
     pub header: Vec<String>,
@@ -101,6 +105,9 @@ pub const URGENT: [&str; 3] = ["all", "needed", "off"];
 /// As the instance does, or more carefully than it: proposed first, or not at all (ADR-0095).
 pub const LEARNING: [&str; 3] = ["instance", "propose", "off"];
 
+/// The person answers what is proposed, what says the same is put together at once, or nothing is looked at (ADR-0191).
+pub const MEMORY_TIDY: [&str; 3] = ["propose", "apply", "off"];
+
 /// An hour, six, a day, three days, a week, a month, three months, for good.
 pub const CARD_HOURS: [i32; 8] = [1, 6, 24, 72, 168, 720, 2160, 0];
 
@@ -127,6 +134,8 @@ impl Default for Preferences {
             corrections_notifications: true,
             corrections_drafts: true,
             tasks_alone: true,
+            automation_care: true,
+            memory_tidy: MEMORY_TIDY[0].into(),
             header: Vec::new(),
         }
     }
@@ -176,6 +185,10 @@ pub struct PreferencesUpdate {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub tasks_alone: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
+    pub automation_care: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub memory_tidy: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub header: Option<Vec<String>>,
 }
 
@@ -212,6 +225,13 @@ impl PreferencesUpdate {
         {
             return Err(Error::field("learning", "invalid"));
         }
+        if self
+            .memory_tidy
+            .as_deref()
+            .is_some_and(|how| !MEMORY_TIDY.contains(&how))
+        {
+            return Err(Error::field("memory_tidy", "invalid"));
+        }
         if self.topics.as_deref().is_some_and(|how| !TOPICS.contains(&how)) {
             return Err(Error::field("topics", "invalid"));
         }
@@ -239,6 +259,11 @@ mod tests {
         assert_eq!(
             serde_json::from_str::<Preferences>("{}").unwrap(),
             Preferences::default()
+        );
+        // What is not changed is not written: it would take the place of what was chosen.
+        assert_eq!(
+            serde_json::to_string(&PreferencesUpdate::default()).unwrap(),
+            "{}"
         );
         let later: Preferences = serde_json::from_str(r#"{"steps_open":true,"later":1}"#).unwrap();
         assert!(later.steps_open && later.cards_open && later.cards_private && later.hologram);

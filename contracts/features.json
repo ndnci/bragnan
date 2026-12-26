@@ -114,6 +114,34 @@
       "section": "features"
     },
     {
+      "id": "kept_folders",
+      "name": "Folders kept up to date",
+      "about": "The documents of a folder people choose in their drives are kept in their memory, and up to date",
+      "group": "work",
+      "switch": "own",
+      "default": true,
+      "section": "features"
+    },
+    {
+      "id": "memory_tidy",
+      "name": "Tidying the memory",
+      "about": "Once a week, Bragnan proposes to put together memories that say the same, and to forget what no longer holds",
+      "group": "work",
+      "switch": "own",
+      "default": true,
+      "section": "features"
+    },
+    {
+      "id": "contacts",
+      "name": "Contacts",
+      "about": "Bragnan finds an address or a number in the address books people connect: Google, Outlook, iCloud, a file",
+      "group": "work",
+      "switch": "own",
+      "default": true,
+      "section": "features",
+      "tools": ["find_contact"]
+    },
+    {
       "id": "office_files",
       "name": "Word, Excel and PowerPoint files",
       "about": "Bragnan writes them in Files, without the sandbox",
@@ -161,6 +189,25 @@
       "default": true,
       "section": "features",
       "tools": ["take_task"]
+    },
+    {
+      "id": "automation_care",
+      "name": "Automations that improve",
+      "about": "The assistant proposes better automations after a few runs, and repairs their programs when they fail",
+      "group": "work",
+      "switch": "own",
+      "default": true,
+      "section": "features"
+    },
+    {
+      "id": "goals",
+      "name": "Goals",
+      "about": "The assistant keeps at what a person wants to reach, turn after turn, until it is done or they are needed",
+      "group": "work",
+      "switch": "own",
+      "default": true,
+      "section": "features",
+      "tools": ["set_goal"]
     },
     {
       "id": "mcp_screens",

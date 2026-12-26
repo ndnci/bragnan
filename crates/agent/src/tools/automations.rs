@@ -67,6 +67,9 @@ pub(super) fn describe(a: &automations::Automation) -> String {
                 None => format!("on “{event}” in a service that is no longer connected"),
             }
         }
+        Trigger::Event if a.event_kind.as_deref() == Some(automations::words::EVENT) => {
+            format!("when the user writes one of {}", a.event_filter["words"])
+        }
         Trigger::Event => format!("on {}", a.event_kind.as_deref().unwrap_or_default()),
         Trigger::Webhook => "on a signed webhook".into(),
         Trigger::Manual => "by hand".into(),
@@ -87,7 +90,15 @@ pub(super) fn describe(a: &automations::Automation) -> String {
             parts.push("a new version waits for approval".into());
         }
     }
-    if a.status == Status::Paused {
+    if automations::care::only_new(&a.action_config) {
+        parts.push("only when something is new".into());
+    }
+    if a.proposal.is_some() {
+        parts.push("a change you proposed waits for the user".into());
+    }
+    if a.gave_up {
+        parts.push("paused because it kept failing (read_automation says why)".into());
+    } else if a.status == Status::Paused {
         parts.push("paused".into());
     } else if let Some(n) = a.next_run_at {
         parts.push(format!("next {n}"));
@@ -149,10 +160,13 @@ static CREATE: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
                   RRULE such as FREQ=WEEKLY;BYDAY=MO;BYHOUR=9;BYMINUTE=0), once at a date and time, or when \
                   a task is created, completed or assigned, or when a table gets a row (table.row_added, with \
                   event_filter.table_id) or a choice, a tag or a checkbox of a row takes a value \
-                  (table.value_set, with table_id, field and value), or when something happens in a service the \
-                  user connected (event_kind mcp.event, event_filter {server_id, event, arguments}: read them \
-                  with list_service_events first). It then asks you something (action agent_run, \
-                  config {prompt}), creates a task (create_task, config {title, notes?, priority?, \
+                  (table.value_set, with table_id, field and value), or when something happens in a service the user \
+                  connected (event_kind mcp.event, event_filter {server_id, event, arguments}: read them with \
+                  list_service_events first), or when the user writes certain words to you (event_kind \
+                  words.said, event_filter {words, once_a_day}: whole words, so give their other forms too; no \
+                  model is needed to notice them; for “when I speak of X, remind me of Y”, with notify). It \
+                  then asks you something (action agent_run, config {prompt, only_new?}; only_new: they are \
+                  told only when something is new since last time, right for anything that is watched), creates a task (create_task, config {title, notes?, priority?, \
                   due_in_days?}; {date} in the title becomes the run's date) or sends a notification \
                   (notify, config {title, body?}). For a row of a table, {the name of a column} in the title, \
                   the notes or the body becomes what the row has there. Never change the user's own data to try \
@@ -177,7 +191,9 @@ static CREATE: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
                     "value": { "type": "string", "maxLength": 80, "description": "A choice by its name; true or false for a checkbox" },
                     "server_id": { "type": "string", "format": "uuid", "description": "mcp.event only" },
                     "event": { "type": "string", "maxLength": 200, "description": "mcp.event only" },
-                    "arguments": { "type": "object", "description": "mcp.event only" }
+                    "arguments": { "type": "object", "description": "mcp.event only" },
+                    "words": { "type": "array", "maxItems": automations::words::MAX_WORDS, "items": { "type": "string", "maxLength": automations::words::MAX_CHARS }, "description": "words.said only" },
+                    "once_a_day": { "type": "boolean", "description": "words.said only; true unless said otherwise" }
                 },
                 "additionalProperties": false
             },
@@ -200,10 +216,10 @@ pub(super) async fn asked_by_the_person(tx: &mut Tx, run: Uuid) -> Result<(), To
     let by_itself: bool = sqlx::query_scalar(
         "SELECT EXISTS (SELECT 1 FROM runs r LEFT JOIN runs p ON p.id = r.parent_run_id
                         WHERE r.id = $1 AND (coalesce(p.automation_id, r.automation_id) IS NOT NULL
-                                             OR coalesce(p.trigger, r.trigger) = $2))",
+                                             OR coalesce(p.trigger, r.trigger) = ANY ($2)))",
     )
     .bind(run)
-    .bind(crate::alone::TRIGGER)
+    .bind([crate::alone::TRIGGER, crate::goals::TRIGGER])
     .fetch_one(&mut **tx)
     .await
     .map_err(db_err)?;

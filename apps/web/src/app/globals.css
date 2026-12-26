@@ -1126,6 +1126,16 @@ body:has(.speech-line) .bar-shortcuts {
 .run-answer .view-cards-foot {
   bottom: calc(18px - var(--under));
 }
+/* Under an answer that was a turn of a goal (ADR-0193). */
+.goal-line {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  gap: 8px;
+  margin: 0 12px;
+  padding: 10px 6px 12px;
+  border-top: 1px solid var(--line);
+}
 .answer-ends {
   position: relative;
   z-index: 1;
