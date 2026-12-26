@@ -108,37 +108,39 @@ I template per **Coolify**, **Dokploy** e **OpenShip** si trovano in [`deploy/pl
 
 A riposo i quattro servizi usano insieme circa 150 MiB di memoria; vedi [Utilizzo delle risorse](docs/operations/resources.md) per le misurazioni a riposo e sotto carico.
 
-<!-- from 404e9eb7a8f8 -->
-## Passare da un altro assistente
+<!-- from a79f434873e9 -->
+## Trasferimento da un altro assistente
 
-Quello che hai costruito altrove viene con te: conversazioni, memoria, istruzioni, skill, automazioni, attività, file e chiavi.
+Quello che hai costruito altrove viene con te: conversazioni, ricordi, istruzioni, skill, automazioni, attività, file e chiavi.
 
-1. Consegna a Bragnan il file che l'altro assistente esporta, oppure lascia che recuperi la cartella dal tuo server via SSH.
-2. Riconosce da solo da quale assistente arrivano i dati e mostra cosa ha trovato e dove finirà ogni cosa.
+1. Dai a Bragnan il file che l'altro assistente esporta, o lascia che recuperi la cartella dal tuo server tramite SSH.
+   Può anche fare tutto da solo: trovare il vecchio assistente, portare ciò che ha, controllare e offrire di metterlo in pausa.
+2. Vede da solo da quale assistente proviene e mostra cosa ha trovato e dove finirà ogni cosa.
 3. Deseleziona ciò che non vuoi, poi premi **Importa**.
 
-Legge i dati di 24 assistenti: **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, Gemini**, Grok, DeepSeek, Mistral, Perplexity,
+Legge 24 di questi: **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, Gemini**, Grok, DeepSeek, Mistral, Perplexity,
 OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan e
-Chatbox. Quello che hai viene salvato in un backup subito prima, un'importazione può essere annullata e le automazioni arrivano in pausa. L'archivio originale viene conservato crittografato, finché non lo elimini. La [guida](docs/guide/import-from-another-assistant.md) spiega come ottenere il file da ciascuno e che cosa alcuni non vi includono.
+Chatbox. Di quello che hai viene eseguito un backup subito prima, un'importazione può essere annullata e le automazioni arrivano sospese. L'archivio originale viene conservato, crittografato, finché non lo elimini. La [guida](docs/guide/import-from-another-assistant.md) spiega come ottenere il file da ciascuno e cosa alcuni di essi ne escludono.
 
-<!-- from 1f497189a5c1 -->
+<!-- from 06c2e9ef8575 -->
 ## Cosa fa
 
-- **Memoria che vedi.** Quello che impara viene archiviato per argomenti e progetti, con la fonte da cui proviene. Lo correggi, lo esporti o glielo fai dimenticare; la modalità privata gli impedisce di imparare.
-- **Lavoro, con approvazione.** Attività con una bacheca e un calendario, automazioni programmate, su eventi o su webhook firmati, account di posta, file con versioni, link di condivisione e un editor per testo e codice. Qualsiasi cosa con un effetto all'esterno (inviare, cancellare, spendere) aspetta la tua decisione.
-- **Qualsiasi modello, budget reali.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, gateway come OpenRouter e Vercel AI Gateway, una dozzina di host di modelli aperti, qualsiasi server compatibile con OpenAI, o Ollama. Fallback tra modelli, prezzi che imposti tu, e limiti di spesa controllati nel database prima di ogni chiamata.
-- **Modelli che alleni tu stesso.** Un modello piccolo su una delle tue tabelle, che dice prima se fa meglio di un'ipotesi; un modello linguistico addestrato su un compito da esempi che hai corretto; un robot che impara a camminare in una simulazione. Tutti e tre da uno schermo, o chiedendo.
-- **Oppure modelli sul tuo hardware.** Con un pulsante, un amministratore scarica modelli che girano sul server: testo, immagini, video, musica, parlato. Ognuno dice se la tua macchina può eseguirlo. Opzionale, e assente finché non lo chiedi.
-- **Ogni passo visibile.** Ogni richiesta è un'esecuzione i cui passi scorrono in diretta e restano in Attività, come mappa o timeline, con il modello, i token e il costo di ciascuno.
-- **Un caveau.** Login, chiavi API, note e codici monouso, crittografati con la chiave dell'istanza, usati dall'assistente tramite un intermediario che non gli mostra mai il segreto.
-- **Una sandbox e un browser.** Il codice gira in contenitori blindati; il browser gira lì dentro, e puoi prenderne il controllo da una vista in diretta per fare login.
-- **App e MCP.** App WebAssembly firmate con permessi e registri revisionati, un SDK Rust, app che l'assistente scrive e testa per te, e server MCP su HTTP o stdio.
-- **Risposte che vedi e usi.** Disposte in una scheda, con grafici, tabelle, mappe e diagrammi, e slider, moduli e scelte che rispondono con una pressione. Una parte, un robot o un movimento simulato si mostra in 3D, da ruotare e riprodurre. Chiedi più cose insieme: ogni argomento ha la sua scheda accanto alla sfera.
-- **Conosce sé stesso.** Chiedi cosa può fare Bragnan: dice cosa è pronto, cosa è spento e come ottenerlo, e le sue risposte linkano agli schermi dell'app. Gli amministratori cambiano le impostazioni chiedendo.
-- **Impara dal suo lavoro.** Dopo una richiesta difficile conserva ciò che ha funzionato come skill e corregge la skill che lo ha portato fuori strada. Le modifiche si applicano da sole o aspettano te, come scegli, e qualsiasi testo precedente può essere ripristinato.
-- **Ricerca approfondita, con un budget.** Cerca sul web e su articoli scientifici, legge PDF e documenti Office, manda aiutanti in parallelo e riporta lungo il percorso; ogni richiesta può avere il suo budget e tempo, modificabili mentre è in esecuzione. Kit scientifici (dati, R, CAD, chimica, biologia…) danno alla sua officina gli strumenti di un campo.
-- **Ruoli e autonomia.** I ruoli dicono cosa ogni persona può fare e spendere; tre modalità, da attenta a libera, impostano quanto l'assistente può fare senza chiedere, e tutto resta regolabile.
-- **Ovunque tu sia.** L'app web, un'app per telefono, un'estensione per browser e un comando per il tuo terminale, collegati direttamente alla tua istanza; 22 app di chat, da Telegram, WhatsApp, Signal, Slack, Teams e Matrix a IRC, XMPP, LINE, Zalo, Feishu e DingTalk; notifiche su ntfy, Gotify, Pushover o un tuo webhook firmato; voce nel browser o sul server. In 22 lingue, dall'inglese all'arabo, cinese e ucraino.
+- **Un ricordo che puoi vedere.** Ciò che impara viene archiviato per argomenti e progetti, con l’origine. Lo correggi, lo esporti o glielo fai dimenticare; la modalità privata gli impedisce di imparare.
+- **Lavoro, con approvazione.** Attività con una bacheca e un calendario, automazioni su pianificazione, su eventi o su webhook firmati, account di posta, file con versioni, link di condivisione e un editor per testo e codice. Qualunque cosa con un effetto all’esterno (invio, eliminazione, spesa) aspetta la tua decisione.
+- **Tabelle tue.** Candidature, prospect, scorte, spese: le colonne che scegli, mostrate come tabella, carte, calendario o grafico. L’assistente e le tue automazioni le riempiono, ci contano e non aggiungono mai la stessa cosa due volte. File CSV ed Excel, ed esportazioni di Notion e Airtable, entrano.
+- **Qualsiasi modello, budget reali.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, gateway come OpenRouter e Vercel AI Gateway, una dozzina di host di modelli aperti, qualsiasi server compatibile con OpenAI, o Ollama. Fallback tra modelli, prezzi che imposti e limiti di spesa controllati nel database prima di ogni chiamata.
+- **Modelli che alleni tu stesso.** Un piccolo modello su una delle tue tabelle, che dice prima se fa meglio di un’ipotesi; un modello linguistico addestrato su un’attività da esempi che hai corretto; un robot che impara a camminare in una simulazione. Tutti e tre da uno schermo, o chiedendo.
+- **O modelli sul tuo hardware.** Con un pulsante, un amministratore scarica modelli che girano sul server: testo, immagini, video, musica, parlato. Ognuno dice se la tua macchina può eseguirlo. Opzionale, e assente finché non lo chiedi.
+- **Ogni passo visibile.** Ogni richiesta è un’esecuzione i cui passi vengono trasmessi in diretta e rimangono in Attività, come mappa o cronologia, con il modello, i token e il costo di ciascuno.
+- **Una cassaforte.** Login, chiavi API, note e codici monouso, crittografati con la chiave dell’istanza, usati dall’assistente tramite un intermediario che non mostra mai il segreto.
+- **Una sandbox e un browser.** Il codice gira in contenitori blindati; anche il browser gira lì, e puoi subentrare da una vista in diretta per accedere.
+- **App e MCP.** App WebAssembly firmate con permessi e registri revisionati, un SDK Rust, app che l’assistente scrive e testa per te, e server MCP su HTTP o stdio.
+- **Risposte che puoi vedere e usare.** Disposte in una carta, con grafici, tabelle, mappe e diagrammi, e cursori, moduli e scelte che rispondono con una pressione. Una parte, un robot o un movimento simulato si mostra in 3D, da girare e riprodurre. Chiedi più cose contemporaneamente: ogni argomento ha la sua carta accanto alla sfera.
+- **Conosce sé stesso.** Chiedi cosa può fare Bragnan: dice cosa è pronto, cosa è spento e come ottenerlo, e le sue risposte collegano alle schermate dell’app. Gli amministratori modificano le impostazioni chiedendo.
+- **Impara dal suo lavoro.** Dopo una richiesta difficile conserva ciò che ha funzionato come skill e corregge la skill che l’ha portato fuori strada. Le modifiche si applicano da sole o aspettano te, come scegli, e qualsiasi testo precedente può essere ripristinato.
+- **Ricerca approfondita, entro un budget.** Cerca sul web e su articoli scientifici, legge PDF e documenti office, invia aiutanti affiancati e riferisce durante il percorso; ogni richiesta può avere il proprio budget e tempo, modificati mentre è in esecuzione. I kit scientifici (dati, R, CAD, chimica, biologia…) danno alla sua officina gli strumenti di un campo.
+- **Ruoli e autonomia.** I ruoli dicono cosa ogni persona può fare e spendere; tre modalità, da attento a libero, impostano quanto l’assistente può fare senza chiedere, e tutto rimane regolabile.
+- **Ovunque tu sia.** L’app web, un’app per telefono, un’estensione del browser e un comando per il tuo terminale, collegati direttamente alla tua istanza; 22 app di chat, da Telegram, WhatsApp, Signal, Slack, Teams e Matrix a IRC, XMPP, LINE, Zalo, Feishu e DingTalk; notifiche in ntfy, Gotify, Pushover o un tuo webhook firmato; voce nel browser o sul server. In 22 lingue, dall’inglese all’arabo, cinese e ucraino.
 - **Costruito per essere eseguito.** Un centro salute, statistiche, metriche Prometheus, avvisi di aggiornamento firmati, backup crittografati e ripristini sicuri.
 
 <!-- from 7837a3e6d809 -->
@@ -210,18 +212,22 @@ Tutto il resto è opzionale e può essere aggiunto in seguito: OpenID Connect pe
 descritta in [`.env.example`](.env.example); i segreti possono anche essere forniti come file (`*_FILE`). I provider
 di modelli, la posta in uscita, i budget, lo storage, le persone e i permessi vengono impostati nell'app, da un amministratore.
 
-<!-- from 5fc3ab3cda36 -->
+<!-- from ef17385cf844 -->
 ## API e riga di comando
 
-Tutto ciò che fa l'app passa attraverso un'API HTTP documentata sotto `/api/v1`; ogni istanza fornisce il proprio documento OpenAPI all'indirizzo `/api/openapi.json`. I token API personali permettono agli script di agire come te:
+Tutto ciò che l'app fa passa attraverso un'API HTTP documentata sotto `/api/v1`; ogni istanza serve
+il proprio documento OpenAPI a `/api/openapi.json`. I token API personali consentono agli script di agire come te:
 
 ```sh
 curl -fsS -H "Authorization: Bearer $BRAGNAN_TOKEN" https://bragnan.example.org/api/v1/me
 ```
 
-Sul tuo computer, [un'app](docs/guide/desktop.md) per Linux, Windows e macOS apre il tuo Bragnan in una finestra dedicata, con le sue notifiche e una scorciatoia da qualsiasi programma.
+Sul tuo computer, [un'app](docs/guide/desktop.md) per Linux, Windows e macOS apre il tuo Bragnan in una finestra propria, con
+le sue notifiche e un collegamento da qualsiasi programma. Il tuo assistente può anche [lavorare sul tuo
+computer](docs/guide/computers.md), nelle cartelle e con i programmi che scegli lì, e da nessun'altra parte.
 
-Da un terminale del tuo computer, `bragnan` parla con il tuo assistente, gli invia ciò che arriva da un pipe, risponde alle sue domande e accede ai tuoi file, attività e impostazioni:
+Da un terminale del tuo computer, `bragnan` parla con il tuo assistente, gli invia ciò che un pipe fornisce, risponde alle sue
+domande e accede ai tuoi file, attività e impostazioni:
 
 ```sh
 journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
@@ -229,7 +235,10 @@ journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
 
 Vedi [Bragnan in un terminale](docs/guide/terminal.md).
 
-Il client TypeScript tipizzato si trova in [`packages/sdk`](packages/sdk). Il comando `bragnan` all'interno del container API è un altro comando, e copre ciò di cui un operatore ha bisogno: `doctor`, migrazioni, link di configurazione, account, lavori in background, rotazione delle chiavi. Vedi [L'API](docs/reference/api.md) e [Il comando bragnan](docs/operations/cli.md).
+Il client TypeScript tipizzato si trova in [`packages/sdk`](packages/sdk). Il comando `bragnan` all'interno
+del container API è un altro, e copre ciò di cui un operatore ha bisogno: `doctor`, migrazioni, link di configurazione, account,
+job in background, rotazione delle chiavi. Vedi [L'API](docs/reference/api.md) e
+[Il comando bragnan](docs/operations/cli.md).
 
 <!-- from a399e0c7781b -->
 ## Risoluzione dei problemi
