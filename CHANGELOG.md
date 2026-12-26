@@ -6,9 +6,9 @@ its Conventional Commits.
 
 ## Unreleased
 
-### Screens
-- **Every message box has a mark**: a triangle for what needs care or went wrong, a tick for what went well, an "i" for the rest. Until now, about 150 of
-  them had only their colour, which says nothing to people who do not tell colours apart.
+Nothing yet.
+
+## 0.16.0 — 2026-12-26
 
 ### Your documents, always up to date
 - **Choose a folder of your drive, and Bragnan keeps its documents in its memory.** Google Drive, OneDrive, Dropbox, Nextcloud, WebDAV or S3: ask
@@ -68,6 +68,10 @@ its Conventional Commits.
 - **Your forgotten devices and tokens** are counted there, and one button closes them all.
 - Once a week, administrators are told when something new needs care. `bragnan doctor` says the same on the server.
   ([Health](https://github.com/ndnci/bragnan/blob/main/docs/operations/health.md#security))
+
+### Screens
+- **Every message box has a mark**: a triangle for what needs care or went wrong, a tick for what went well, an "i" for the rest. Until now, about 150 of
+  them had only their colour, which says nothing to people who do not tell colours apart.
 
 ## 0.15.0 — 2026-12-26
 

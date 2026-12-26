@@ -122,11 +122,13 @@ Den läser 24 av dem: **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, Ge
 OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan och
 Chatbox. Det du har säkerhetskopieras precis innan, en import kan ångras och automatiseringar anländer pausade. Det ursprungliga arkivet behålls, krypterat, tills du tar bort det. [Guide](docs/guide/import-from-another-assistant.md) berättar hur du får filen från var och en, och vad några av dem utelämnar.
 
-<!-- from 85b9b405cda5 -->
+<!-- from 7792b6f347be -->
 ## Vad den gör
 
 - **Ett minne du kan se.** Det den lär sig arkiveras under ämnen och projekt, med källan angiven. Du rättar det, exporterar det eller får det att glömma; privatläge hindrar den från att lära sig.
+- **Ett minne som håller sig uppdaterat.** Den läser igen vad som ändras i de mappar du väljer i din onlinelagring, hittar i dina kontakter de personer du namnger, och föreslår en gång i veckan vilka minnen som ska slås ihop eller glömmas.
 - **Arbete, med godkännande.** Uppgifter med en tavla och en kalender, automatiseringar enligt schema, vid händelser eller via signerade webhooks, e-postkonton, filer med versioner, delningslänkar och en redigerare för text och kod. Allt som har en effekt utanför (skicka, ta bort, spendera) väntar på ditt beslut.
+- **Mål den håller fast vid.** Säg vad som ska uppnås: den arbetar steg för steg, kontrollerar efter varje, och berättar när det är klart eller när den behöver dig, inom din budget.
 - **Dina egna tabeller.** Jobbansökningar, leads, lager, utgifter: de kolumner du väljer, visade som en tabell, kort, en kalender eller ett diagram. Assistenten och dina automatiseringar fyller dem, räknar i dem och lägger aldrig till samma sak två gånger. CSV- och Excel-filer, samt exporter från Notion och Airtable, kan importeras.
 - **Från en inspelning till anteckningar.** Bifoga ett möte eller ett röstmeddelande: det som sägs skrivs ner med tidsangivelser, sammanfattas sedan, med vad som beslutades och vilka uppgifter som ska göras.
 - **Valfri modell, riktiga budgetar.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, gateways som OpenRouter och Vercel AI Gateway, ett dussin värdar för öppna modeller, vilken OpenAI-kompatibel server som helst, eller Ollama. Reservmodeller, priser du anger och utgiftsgränser som kontrolleras i databasen före varje anrop.
@@ -141,6 +143,7 @@ Chatbox. Det du har säkerhetskopieras precis innan, en import kan ångras och a
 - **Den lär sig av sitt arbete.** Efter en svår förfrågan sparar den det som fungerade som en färdighet och rättar den färdighet som ledde den fel. Ändringar tillämpas automatiskt eller väntar på dig, som du väljer, och vilken tidigare text som helst kan återställas.
 - **Djup research, inom en budget.** Den söker på webben och i vetenskapliga artiklar, läser PDF- och kontorsdokument, skickar hjälpare sida vid sida och rapporterar under vägen; varje förfrågan kan ha sin egen budget och tid, som ändras medan den körs. Vetenskapspaket (data, R, CAD, kemi, biologi…) ger dess verkstad en fälts verktyg.
 - **Roller och autonomi.** Roller anger vad varje person får göra och spendera; tre lägen, från försiktig till fri, bestämmer hur mycket assistenten får göra utan att fråga, och allt förblir justerbart.
+- **Övervakad av en andra blick.** Där den agerar utan att fråga, jämförs varje viktig handling först med din förfrågan. Order gömda i sidor och e-post tas bort, nycklar och kortnummer skickas aldrig utan dig, och dina personuppgifter kan döljas för din modells tjänst.
 - **Överallt du är.** Webbappen, en mobilapp, ett webbläsartillägg och ett kommando för din terminal, ihopparade direkt med din instans; vad du delar med den från vilken app som helst på din telefon; 22 chattappar, från Telegram, WhatsApp, Signal, Slack, Teams och Matrix till IRC, XMPP, LINE, Zalo, Feishu och DingTalk; notiser i ntfy, Gotify, Pushover eller en signerad webhook du själv anger; röst i webbläsaren eller på servern. På 22 språk, från engelska till arabiska, kinesiska och ukrainska.
 - **Byggd för att köras.** En hälsocentral, statistik, Prometheus-metrik, signerade uppdateringsmeddelanden, krypterade säkerhetskopior och säkra återställningar.
 

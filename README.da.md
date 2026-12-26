@@ -118,11 +118,15 @@ Chatbox. Det, du har, bliver sikkerhedskopieret lige før, en import kan fortryd
 bevares, krypteret, indtil du sletter det. [Guiden](docs/guide/import-from-another-assistant.md) forklarer, hvordan du får filen
 fra hver enkelt, og hvad nogle af dem udelader fra den.
 
-<!-- from 85b9b405cda5 -->
+<!-- from 7792b6f347be -->
 ## Hvad den gør
 
 - **Hukommelse du kan se.** Det, den lærer, arkiveres under emner og projekter, med hvor det kom fra. Du retter det, eksporterer det eller får den til at glemme; privat tilstand forhindrer den i at lære.
+- **En hukommelse, der holder sig opdateret.** Den læser igen, hvad der ændrer sig i de mapper, du vælger i din onlinelagring, finder i dine
+  kontakter de personer, du nævner, og foreslår én gang om ugen, hvilke erindringer der skal flettes eller glemmes.
 - **Arbejde, med godkendelse.** Opgaver med en tavle og en kalender, automatiseringer efter en tidsplan, ved hændelser eller på signerede webhooks, mailkonti, filer med versioner, delingslinks og en editor til tekst og kode. Alt med en effekt udenfor (sende, slette, bruge penge) venter på din beslutning.
+- **Mål den holder fast i.** Sig, hvad der skal opnås: den arbejder tur for tur, tjekker efter hver enkelt og fortæller dig, når det
+  er gjort, eller når den har brug for dig, inden for dit budget.
 - **Dine egne tabeller.** Ansøgninger, kundeemner, lager, udgifter: de kolonner du vælger, vist som en tabel, kort, en kalender eller et diagram. Assistenten og dine automatiseringer udfylder dem, tæller i dem og tilføjer aldrig det samme to gange. CSV- og Excel-filer, og eksporter fra Notion og Airtable, kan importeres.
 - **Fra en optagelse til dens noter.** Vedhæft et møde eller en talebesked: hvad der bliver sagt, skrives ned med tidsangivelser, opsummeres
   derefter med beslutninger og opgaver.
@@ -138,6 +142,8 @@ fra hver enkelt, og hvad nogle af dem udelader fra den.
 - **Den lærer af sit arbejde.** Efter en svær anmodning gemmer den, hvad der virkede som en færdighed, og retter den færdighed, der førte den forkert. Ændringer anvender sig selv eller venter på dig, som du vælger, og enhver tidligere tekst kan sættes tilbage.
 - **Dybdegående research, inden for et budget.** Den søger på nettet og i videnskabelige artikler, læser PDF- og kontordokumenter, sender hjælpere sideløbende og rapporterer undervejs; hver anmodning kan have sit eget budget og tid, ændret mens den kører. Videnskabssæt (data, R, CAD, kemi, biologi…) giver dens værksted værktøjerne fra et felt.
 - **Roller og autonomi.** Roller siger, hvad hver person må gøre og bruge; tre tilstande, fra forsigtig til fri, bestemmer, hvor meget assistenten må gøre uden at spørge, og alt forbliver justerbart.
+- **Overvåget af et ekstra blik.** Hvor den handler uden at spørge, bliver hver væsentlig handling først sammenlignet med din anmodning. Ordrer gemt i sider og e-mails fjernes, nøgler og kortnumre sendes aldrig uden dig, og dine personlige data kan
+  skjules for din models tjeneste.
 - **Overalt, hvor du er.** Webappen, en telefonapp, en browserudvidelse og en kommando til din
   terminal, parret direkte til din instans; det, du deler med den fra enhver app på din telefon; 22 chat-apps, fra Telegram, WhatsApp, Signal, Slack, Teams og Matrix til IRC,
   XMPP, LINE, Zalo, Feishu og DingTalk; notifikationer i ntfy, Gotify, Pushover eller en signeret
