@@ -287,5 +287,14 @@
     "mail": "os e-mails recebidos desde ontem que aguardam algo de mim",
     "inbox": "o que ainda não li no Bragnan, listado abaixo",
     "rules": "Comece pelo que não pode esperar e diga quando. Deixe de fora o que não tem nada de novo. Se não puder verificar um destes, diga isso em uma linha no final. Apenas leia e informe: não mude nada, não envie nada e não responda a ninguém."
+  },
+  "task": {
+    "ask": "Faça esta minha tarefa: {title}",
+    "notes": "O que diz:",
+    "steps": "As suas subtarefas ainda a fazer:",
+    "links": "Para o que ele aponta:",
+    "worked": "Ler: {title}",
+    "unfinished": "Não concluído: {title}",
+    "unfinished_body": "Algo me impediu antes do final. Abra a tarefa para ver o que aconteceu, ou para eu tentar novamente."
   }
 }

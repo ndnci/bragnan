@@ -418,6 +418,7 @@ async fn load_context(
     let guide = match run.purpose.as_deref() {
         Some(crate::requests::FIND) => Some(crate::requests::FINDING.to_owned()),
         Some(crate::moving::MOVING) => moving,
+        _ if run.trigger == crate::alone::TRIGGER => Some(crate::alone::GUIDE.to_owned()),
         _ if run.handed_by.is_some() => Some(together::HANDED.to_owned()),
         other => Screen::of(other)
             .map(Screen::guide)

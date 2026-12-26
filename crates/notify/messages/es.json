@@ -287,5 +287,14 @@
     "mail": "los correos recibidos desde ayer que esperan algo de mí",
     "inbox": "lo que aún no he leído en Bragnan, que se indica a continuación",
     "rules": "Empieza con lo que no puede esperar, y di cuándo. Omite lo que no tiene nada nuevo. Si no puedes revisar alguno de estos, dilo en una línea al final. Solo lee y cuenta: no cambies nada, no envíes nada y no respondas a nadie."
+  },
+  "task": {
+    "ask": "Haz esta tarea mía: {title}",
+    "notes": "Lo que dice:",
+    "steps": "Sus subtareas aún por hacer:",
+    "links": "A lo que enlaza:",
+    "worked": "Para leer: {title}",
+    "unfinished": "Sin terminar: {title}",
+    "unfinished_body": "Algo me detuvo antes del final. Abre la tarea para ver qué pasó, o para que lo intente de nuevo."
   }
 }

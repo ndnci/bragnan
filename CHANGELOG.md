@@ -75,6 +75,12 @@ its Conventional Commits.
   **Play here**. The site is asked for nothing before that. PeerTube works too, on the servers an administrator names. It can be turned
   off for everyone in **Administration → Features**.
 
+### Tasks
+- **Leave a task to Bragnan and it does it by itself**, as soon as possible or on the day it is due, one at a time, once the tasks it
+  waits for are done. You are told when you can read the result, and you mark it done yourself. What needs your agreement still asks you,
+  and your budget applies. Tasks you had marked before do not start by surprise. Turn it off in **My Bragnan → Assistant**. In the
+  terminal: `bragnan tasks leave`. ([Tasks left to Bragnan](https://github.com/ndnci/bragnan/blob/main/docs/guide/tasks.md))
+
 ### Sharing an answer
 - **A link that shows an answer, or the whole conversation, to someone without an account**, with its charts and tables. **Share by link…** is
   beside the copy button. It shows a copy made at that moment, for 1 to 90 days or until you stop it, without your files nor what your

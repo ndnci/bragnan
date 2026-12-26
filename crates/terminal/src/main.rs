@@ -417,6 +417,15 @@ enum TaskCmd {
     Start { task: String },
     /// It is to do again
     Reopen { task: String },
+    /// Leave it to the assistant, which does it by itself
+    Leave {
+        task: String,
+        /// On the day it is due, not as soon as it can
+        #[arg(long)]
+        on_its_day: bool,
+    },
+    /// The assistant no longer does it by itself
+    Stop { task: String },
 }
 
 #[derive(Subcommand)]
@@ -767,6 +776,10 @@ async fn run(cli: Cli) -> Result<u8> {
                 let more = [("due", due), ("repeat", repeat), ("notes", notes)];
                 things::task_add(c, &title.join(" "), &more, out).await?;
             }
+            Some(TaskCmd::Leave { task, on_its_day }) => {
+                things::task_leave(c, &task, on_its_day, out).await?
+            }
+            Some(TaskCmd::Stop { task }) => things::task_stop(c, &task, out).await?,
             Some(TaskCmd::Done { task }) => things::task_state(c, &task, "done", out).await?,
             Some(TaskCmd::Start { task }) => things::task_state(c, &task, "in_progress", out).await?,
             Some(TaskCmd::Reopen { task }) => things::task_state(c, &task, "todo", out).await?,

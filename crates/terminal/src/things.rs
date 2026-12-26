@@ -887,7 +887,13 @@ pub async fn tasks(client: &mut Client, search: Option<&str>, all: bool, out: Ou
             };
             vec![
                 tail(text(t, "id")),
-                clean(text(t, "status")).replace('_', " "),
+                match text(t, "work") {
+                    "" | "stopped" => clean(text(t, "status")).replace('_', " "),
+                    "waiting" => "left to it".into(),
+                    "working" => "it works on it".into(),
+                    "review" => "to read".into(),
+                    other => clean(other),
+                },
                 due,
                 short(text(t, "title"), 90),
             ]
@@ -925,6 +931,37 @@ pub async fn task_state(client: &mut Client, said: &str, state: &str, out: Out) 
         &task,
         &format!("{}: {}", short(text(&task, "title"), 80), state.replace('_', " ")),
     );
+    Ok(())
+}
+
+/// The task `said` names, among the latest.
+async fn a_task(client: &mut Client, said: &str) -> Result<(String, String)> {
+    let all = client.get("/api/v1/tasks?limit=200&sort=updated").await?;
+    let one = pick(rows(&all), said, "id", "title")?;
+    let path = format!("/api/v1/tasks/{}/work", part(text(one, "id")));
+    Ok((path, short(text(one, "title"), 80)))
+}
+
+pub async fn task_leave(client: &mut Client, said: &str, on_its_day: bool, out: Out) -> Result<()> {
+    let (path, title) = a_task(client, said).await?;
+    let start = if on_its_day { "due" } else { "soon" };
+    let task = client.post(&path, &json!({ "start": start })).await?;
+    let when = if on_its_day {
+        "it begins on the day it is due"
+    } else {
+        "it begins within a few minutes, once the tasks it waits for are done"
+    };
+    out.done(
+        &task,
+        &format!("Left to your assistant: {title}\n{when}. You are told when it is finished: read it, then `bragnan tasks done`."),
+    );
+    Ok(())
+}
+
+pub async fn task_stop(client: &mut Client, said: &str, out: Out) -> Result<()> {
+    let (path, title) = a_task(client, said).await?;
+    let task = client.call(Method::DELETE, &path, None).await?;
+    out.done(&task, &format!("Your assistant no longer does it: {title}"));
     Ok(())
 }
 

@@ -1811,7 +1811,9 @@
       "too_many_pins": "Kotisivulla on jo niin monta taulukkoa kuin se voi näyttää. Poista ensin yksi.",
       "not_a_table": "Tämä tiedosto ei sisällä luettavaa taulukkoa. CSV, TSV, .xlsx ja Notion-viennin .zip voivat.",
       "old_excel": "Tämä on vanha Excel-tiedosto (.xls). Tallenna se .xlsx-muodossa ja yritä uudelleen.",
-      "too_many_rows": "Tällä arkilla on enemmän rivejä kuin taulukkoon mahtuu ({$tableRows})."
+      "too_many_rows": "Tällä arkilla on enemmän rivejä kuin taulukkoon mahtuu ({$tableRows}).",
+      "feature_off": "Tämä on poistettu käytöstä täällä. Ylläpitäjä voi ottaa sen käyttöön hallinnassa, ominaisuuksissa.",
+      "someone_else": "Tämä tehtävä kuuluu jollekin toiselle."
     },
     "payload_too_large": "Tämä on suurempi kuin sallittu.",
     "demo": "Ei kuulu demoon: omassa Bragnanissasi tämä toimii."
@@ -2918,6 +2920,13 @@
       "offHere": "Ylläpitäjä on kytkenyt tämän pois päältä kaikilta."
     }
   },
+  "tasksAlone": {
+    "title": "Bragnanille jätetyt tehtävät",
+    "about": "Kun jätät tehtävän Bragnanille, se tekee sen itse, mahdollisimman pian tai eräpäivänä, ja kertoo, kun voit lukea tuloksen. Merkitset tehtävän itse tehdyksi.",
+    "label": "Tee Bragnanille jättämäni tehtävät",
+    "help": "Yksi kerrallaan, enintään {$tasksAloneADay} 24 tunnissa. Jokainen on pyyntö mallillesi ja lasketaan budjettiisi; se, mikä vaatii hyväksyntääsi, kysyy sitä edelleen. Kun toiminto on pois päältä, ne on vain merkitty ”Bragnanille”.",
+    "open": "Katso tehtäväni"
+  },
   "tasks": {
     "place": "Näytä",
     "search": "Hae",
@@ -2961,6 +2970,47 @@
     "hasReminder": "Sinulla on muistutus",
     "byAgent": "Lisännyt Bragnan",
     "assignedToAgent": "Bragnanille",
+    "alone": {
+      "label": "Mitä Bragnan tekee tälle tehtävälle",
+      "states": {
+        "marked": "Bragnanille",
+        "waiting": "Bragnan tekee sen",
+        "working": "Bragnan työstää sitä",
+        "asking": "Tarvitsee vastauksesi",
+        "review": "Luettavana",
+        "failed": "Ei valmis",
+        "stopped": "Pysäytetty"
+      },
+      "about": {
+        "marked": "Tämä tehtävä on vain merkitty: Bragnan ei aloita sitä itse.",
+        "soon": "Bragnan aloittaa heti kun mahdollista.",
+        "due": "Bragnan aloittaa eräpäivänä.",
+        "blocked": "Bragnan aloittaa, kun sen odottamat tehtävät on tehty.",
+        "proposed": "Bragnan aloittaa, kun hyväksyt tämän tehtävän.",
+        "working": "Bragnan tekee tätä tehtävää. Sinulle kerrotaan, kun voit lukea tuloksen.",
+        "asking": "Bragnanilla on kysymys tai se tarvitsee hyväksyntäsi ennen jatkamista.",
+        "review": "Bragnan on valmis. Lue tulos ja merkitse tehtävä tehdyksi.",
+        "failed": "Jokin pysäytti Bragnanin ennen loppua.",
+        "stopped": "Bragnan ei enää tee tätä tehtävää.",
+        "other": "Bragnan tekee tämän tehtävän käyttäjälle {name}."
+      },
+      "why": {
+        "day_limit": "Se odottaa: {$tasksAloneADay} tehtävää on jo aloitettu puolestasi viimeisen 24 tunnin aikana.",
+        "budget": "Se odottaa: budjettisi on käytetty. Se aloittaa, kun budjettia on taas.",
+        "busy": "Se odottaa: sallittu määrä pyyntöjäsi on käynnissä.",
+        "changed": "Joku muu muutti tätä tehtävää sen jälkeen, kun jätit sen Bragnanille. Lue se uudelleen ennen kuin Bragnan aloittaa.",
+        "role": "Roolisi ei enää salli Bragnanin työskennellä itsenäisesti."
+      },
+      "read": "Lue tulos",
+      "open": "Avaa pyyntö",
+      "answer": "Vastaa",
+      "stop": "Pysäytä",
+      "notNow": "Älä tee",
+      "begin": "Anna Bragnanin tehdä se",
+      "again": "Tee uudelleen",
+      "retry": "Yritä uudelleen",
+      "done": "Merkitse tehdyksi"
+    },
     "proposals": {
       "title": "Bragnanin ehdottama",
       "intro": "Bragnan huomasi nämä ilman pyyntöä. Ne pysyvät täällä, kunnes hyväksyt ne.",
@@ -3050,6 +3100,20 @@
       "addNamed": "Lisää ”{name}”",
       "percent": "Edistyminen prosentteina",
       "agentHelp": "Merkitsee tehtävän ”Bragnanille”, jotta se löytää sen, kun kysyt mitä sille on jäljellä. Mikään ei käynnisty itsestään: kysy siltä, kun haluat sen tehtäväksi.",
+      "agentAloneHelp": "Bragnan tekee tämän tehtävän itse ja kertoo, kun voit lukea tuloksen. Merkitset sen itse tehdyksi.",
+      "agentStart": "Milloin se alkaa",
+      "agentStartInfo": "Yksi tehtävä kerrallaan, kun sen odottamat tehtävät on tehty.",
+      "agentStarts": {
+        "soon": {
+          "name": "Mahdollisimman pian",
+          "about": "Muutaman minuutin kuluessa, kun mikään muu ei ole käynnissä puolestasi"
+        },
+        "due": {
+          "name": "Eräpäivänä",
+          "about": "Sen aikana tai kello {$taskMorning}:00, jos sillä ei ole aikaa"
+        }
+      },
+      "agentNeedsDate": "Anna tehtävälle eräpäivä valitaksesi sen päivän.",
       "agentAsk": "Pyydä sitä nyt",
       "agentAskHelp": "Valmistelee pyynnön chatissa. Luet sen ja lähetät sen.",
       "agentRequest": "Työskentele tehtäväni ”{title}” parissa.",
@@ -3079,7 +3143,9 @@
         "link_added": "lisäsi linkin",
         "link_removed": "poisti linkin",
         "reminder_added": "asetti muistutuksen",
-        "repeated": "lisäsi seuraavan"
+        "repeated": "lisäsi seuraavan",
+        "left": "jätti sen Bragnanille",
+        "stopped": "pysäytti Bragnanin"
       },
       "fields": {
         "title": "otsikko",
@@ -3669,7 +3735,9 @@
     "kinds": {
       "task": {
         "reminder": "Muistutus",
-        "assigned": "Sinulle määritetty"
+        "assigned": "Sinulle määritetty",
+        "worked": "Tehtävän tulos",
+        "unfinished": "Tehtävä ei valmis"
       },
       "models": {
         "ending": "Malli, joka päättyy"
@@ -4685,7 +4753,8 @@
       "mcp": "Toinen sovellus (MCP)",
       "import": "Tuonti",
       "learning": "Oppiminen pyynnöstä",
-      "teaching": "Esimerkkien kirjoittaminen"
+      "teaching": "Esimerkkien kirjoittaminen",
+      "task": "Tehtävä jätetty Bragnanille"
     },
     "steps": "{count, plural, one {# vaihe} other {# vaihetta}}",
     "helpers": "{count, plural, one {# apuri} other {# apuria}}",
@@ -10740,6 +10809,7 @@
       "wait_for_request": "Odota toista pyyntöä",
       "hand_over": "Luovuta työ uudelle pyynnölle",
       "delete_task": "Poista tehtävä",
+      "take_task": "Ota tehtävä tehtäväksi yksin",
       "drive_delete": "Poista pilvitallennustilasta",
       "drive_list": "Listaa pilvitallennustila",
       "drive_read": "Lue tiedosto pilvitallennustilasta",
@@ -10887,6 +10957,7 @@
       "wait_for_request": "Odottaa toisen pyyntösi päättymistä ja käyttää sitten sen tulosta.",
       "hand_over": "Aloittaa uuden pyynnön työlle, jolla on oma kortti.",
       "delete_task": "Poistaa tehtävän ja sen alitehtävät pysyvästi.",
+      "take_task": "Aloittaa yhden tehtävistäsi itsestään, kun hyväksyt sen.",
       "drive_delete": "Poistaa tiedoston tai kansion pilvitallennustilasta; kysyy joka kerta.",
       "drive_list": "Näyttää yhdistetyt pilvitallennustilat ja niiden kansioiden sisällön.",
       "drive_read": "Lukee pilvitallennustilassa olevan tiedoston tekstin.",
@@ -11034,6 +11105,7 @@
       "wait_for_request": "Keskeyttää tämän pyynnön, kunnes toinen pyyntösi päättyy, oletuksena tunniksi ja enintään vuorokaudeksi, ja lukee sitten sen vastauksen. Se ei maksa mitään odotuksen aikana, ja ”Jatka nyt” päättää odotuksen. Kaksi pyyntöä eivät koskaan odota toisiaan.",
       "hand_over": "Aloittaa toisen pyyntösi työlle, joka on itsenäinen, käyttäen tälle valitsemaasi mallia, syvyyttä ja kiireellisyyttä. Sillä on oma kortti: seuraat sitä, pysäytät sen tai vastaat sille kuten muillekin, ja se kysyy sinulta samoja asioita. Pyyntö luovuttaa enintään 5 työtä, luovutettu pyyntö ei luovuta mitään, ja omalla budjetilla varustettu pyyntö pitää työnsä.",
       "delete_task": "Poistaa tehtävän ja sen alitehtävät pysyvästi: niitä ei voi palauttaa. Tehtävän merkitseminen peruutetuksi sen sijaan säilyttää sen.",
+      "take_task": "Ottaa yhden tehtävistäsi tehtäväkseen itsestään, mahdollisimman pian tai eräpäivänä. Hyväksyt jokaisen ennen kuin se otetaan. Jokainen on pyyntö mallillesi ja lasketaan budjettiisi; mikä vaatii sopimustasi matkan varrella, kysyy sinulta edelleen. Se ei koskaan merkitse tehtävää valmiiksi: luet tuloksen ensin. Automaatio tai tehtävä, jota tehdään yksin, ei voi ottaa toista.",
       "drive_delete": "Poistaa tiedoston tai kansion yhdistetystä tallennustilasta. Google Drive, OneDrive ja Dropbox säilyttävät sen roskakorissaan; WebDAV, Nextcloud ja S3 poistavat sen pysyvästi. Se kysyy sinua joka kerta.",
       "drive_list": "Listaa yhdistämäsi tallennustilat (Google Drive, OneDrive, Dropbox, WebDAV tai Nextcloud, S3) ja mitä niiden kansiot sisältävät: nimet ja koot, ei tiedostojen sisältöä.",
       "drive_read": "Lukee yhdistetyssä tallennustilassa olevan tiedoston tekstin, useassa osassa, jos se on pitkä. Vain tekstitiedostot (pelkkä teksti, Markdown, CSV, JSON, koodi), ei kuvia, PDF- tai toimisto-asiakirjoja.",
@@ -12063,6 +12135,12 @@
         "about": "Ihmiset tekevät omia taulukoitaan (sovellukset, varasto, yhteystiedot…), valitsemillaan sarakkeilla. Heidän avustajansa ja automaationsa täyttävät ne ja laskevat niiden sisällön. Sen pois päältä kytkeminen ei poista mitään.",
         "value_on": "Päällä: kaikilla on Taulukot valikossa",
         "value_off": "Pois: taulukot säilytetään, eikä kukaan avaa niitä"
+      },
+      "feature_tasks_alone": {
+        "name": "Yksin tehtävät tehtävät",
+        "about": "Avustaja aloittaa itsestään tehtävät, jotka ihmiset jättävät sille, yksi kerrallaan jokaiselle henkilölle, ja kertoo heille, milloin he voivat lukea tuloksen.",
+        "value_on": "Päällä: Bragnanille jätetty tehtävä tehdään kysymättä uudelleen",
+        "value_off": "Pois: tehtävä voidaan vain merkitä Bragnanille, eikä mikään ala itsestään"
       }
     },
     "amounts": {
@@ -12928,6 +13006,7 @@
       "server_backup_nightly": "Käynnistetään yön varmuuskopiointi",
       "server_disk": "Mittaus, mikä täyttää levyn",
       "tables_import": "Tuodaan tiedosto taulukkoon",
+      "tasks_alone": "Aloitetaan Bragnanille jääneet tehtävät",
       "tasks_reminders": "Tehtävämuistutukset",
       "teaching_follow": "Seurataan pientä oppivaa mallia",
       "teaching_write": "Kirjoitetaan esimerkkejä pienelle mallille",

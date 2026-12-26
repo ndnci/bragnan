@@ -61,7 +61,7 @@ pub struct Run {
     /// Why it moved to the performance models: `writes_code` or `code_helper`.
     pub performance_reason: Option<String>,
     /// `user`, `automation`, `channel`, `request` (handed over by another one), `system` (helpers), `mcp`,
-    /// `import` or `learning`.
+    /// `import`, `learning` or `task`.
     pub trigger: String,
     /// The most the request may cost, its helpers included, as the person set it (ADR-0098).
     pub budget_micros: Option<i64>,
@@ -222,6 +222,8 @@ pub struct StartRun {
     /// Started by an automation: (automation, automation run). At most one agent run per
     /// automation run: a second start returns `Conflict`.
     pub automation: Option<(Uuid, Uuid)>,
+    /// A task left to the assistant, which it does by itself (ADR-0163).
+    pub task: Option<Uuid>,
     /// Files (from Files) attached to the message, in order. At most [`MAX_ATTACHMENTS`].
     pub attachments: Vec<Uuid>,
     /// The screen it was written on can show a guide (`show_in_app`).
@@ -355,7 +357,7 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
 
     let role = bragnan_db::capabilities(&mut tx).await?;
     role.require(Capability::Ask)?;
-    if input.automation.is_some() {
+    if input.automation.is_some() || input.task.is_some() {
         role.require(Capability::Automations)?;
     }
     if input.research {
@@ -424,7 +426,12 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
         Some(wanted.purpose())
     } else if moving {
         Some(crate::moving::MOVING)
-    } else if private.is_some() || input.automation.is_some() || input.research || input.handed.is_some() {
+    } else if private.is_some()
+        || input.automation.is_some()
+        || input.task.is_some()
+        || input.research
+        || input.handed.is_some()
+    {
         // Nothing is kept of a private request, and the others have a work of their own
         None
     } else {
@@ -519,10 +526,11 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
     .bind(conversation_id)
     .bind(message_id)
     .bind(topic)
-    .bind(match (&input.handed, input.automation) {
-        (Some(_), _) => crate::together::TRIGGER,
-        (None, Some(_)) => "automation",
-        (None, None) => "user",
+    .bind(match (&input.handed, input.automation, &input.task) {
+        (Some(_), ..) => crate::together::TRIGGER,
+        (None, Some(_), _) => "automation",
+        (None, None, Some(_)) => crate::alone::TRIGGER,
+        (None, None, None) => "user",
     })
     .bind(input.automation.map(|a| a.0))
     .bind(input.automation.map(|a| a.1))
@@ -573,6 +581,9 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
         .execute(&mut *tx)
         .await
         .map_err(db_err)?;
+    }
+    if let Some(task) = input.task {
+        crate::alone::begun(&mut tx, scope, task, run_id).await?;
     }
     let message = sqlx::query_as::<_, Message>(sqlx::AssertSqlSafe(format!(
         "UPDATE messages SET run_id = $2 WHERE id = $1 RETURNING {MESSAGE_COLUMNS}"
@@ -635,7 +646,7 @@ enum Chosen {
 /// refused; a kept choice refused by the space only does not apply there; a kept choice that can
 /// no longer be used at all is cleared, and the message is refused saying so.
 async fn choose(tx: &mut Tx, input: &StartRun, own_workspace: Uuid) -> Result<Chosen, Error> {
-    let kept = if input.model.is_none() && input.automation.is_none() {
+    let kept = if input.model.is_none() && input.automation.is_none() && input.task.is_none() {
         model_choice::kept(tx).await?
     } else {
         None
@@ -1852,7 +1863,13 @@ pub async fn cancel(db: &Db, scope: Scope, id: Uuid) -> Result<Run, Error> {
 }
 
 /// The requests that `agent.run` jobs work on; the others end with the job or the call that made them.
-pub(crate) const RUN_BY_JOB: [&str; 4] = ["user", "channel", "automation", crate::together::TRIGGER];
+pub(crate) const RUN_BY_JOB: [&str; 5] = [
+    "user",
+    "channel",
+    "automation",
+    crate::alone::TRIGGER,
+    crate::together::TRIGGER,
+];
 
 /// Whether a worker is working on the run at this moment.
 async fn worked_on(db: &Db, id: Uuid) -> Result<bool, Error> {
