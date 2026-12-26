@@ -11225,8 +11225,8 @@
       },
       "feature_outside_media": {
         "name": "Vidéos et sons d’autres sites",
-        "about": "Un lien vers YouTube, Vimeo, Dailymotion, SoundCloud ou Spotify se lit dans la réponse. Le site n’est sollicité pour rien avant que la personne n’appuie sur « Jouer ici » ; il reçoit alors son adresse. PeerTube fonctionne aussi, sur les serveurs nommés dans Réseau et confiance.",
-        "value_on": "Activé : un tel lien a un bouton « Jouer ici »",
+        "about": "Un lien vers YouTube, Vimeo, Dailymotion, SoundCloud ou Spotify se lit dans la réponse. Rien n’est demandé au site avant que la personne n’appuie sur « Lire ici » ; il reçoit alors son adresse. PeerTube fonctionne aussi, sur les serveurs nommés dans Réseau et confiance.",
+        "value_on": "Activé : un tel lien a un bouton « Lire ici »",
         "value_off": "Désactivé : un tel lien reste un lien"
       },
       "feature_read_scans": {
