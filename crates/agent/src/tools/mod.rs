@@ -33,6 +33,7 @@ pub mod github;
 pub mod instance_settings;
 pub mod mail;
 pub mod mcp;
+pub mod mcp_servers;
 pub mod media;
 pub mod memory;
 pub mod needs;
@@ -613,6 +614,17 @@ impl Registry {
         for t in apis::all(private, self.tunnels.clone()) {
             if let Err(e) = self.register(t) {
                 tracing::error!(error = %e, "API tool rejected");
+            }
+        }
+        self
+    }
+
+    /// Adds the tools about the MCP servers people connect (ADR-0185). The tools of those servers are
+    /// added to each request by [`mcp::registry_for`].
+    pub fn with_mcp_servers(mut self, access: mcp::McpAccess) -> Self {
+        for t in mcp_servers::all(access) {
+            if let Err(e) = self.register(t) {
+                tracing::error!(error = %e, "MCP server tool rejected");
             }
         }
         self

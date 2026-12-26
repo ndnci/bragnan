@@ -86,11 +86,15 @@ export function Label({ children, muted }: { children: ReactNode; muted?: boolea
   return <Text style={[styles.label, { color: muted ? t.muted : t.text }]}>{children}</Text>;
 }
 
-export function Note({ children, tone }: { children: ReactNode; tone?: "danger" | "warn" | "ok" }) {
+/** A few words beside something, or that it went well (`ok`); what went wrong or needs care is a `Notice`. */
+export function Note({ children, tone, strong }: { children: ReactNode; tone?: "ok"; strong?: boolean }) {
   const t = useTheme();
-  const color = tone ? t[tone] : t.muted;
+  const color = tone ? t[tone] : strong ? t.text : t.muted;
   return (
-    <Text accessibilityLiveRegion={tone ? "polite" : "none"} style={[styles.note, { color }]}>
+    <Text
+      accessibilityLiveRegion={tone ? "polite" : "none"}
+      style={[styles.note, { color }, strong && { fontWeight: "600" }]}
+    >
       {children}
     </Text>
   );

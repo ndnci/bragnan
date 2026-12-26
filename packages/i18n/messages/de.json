@@ -1791,6 +1791,7 @@
       "private": "Eine private Unterhaltung wird nicht geteilt: nichts davon soll erhalten bleiben.",
       "no_answer": "Es gibt noch keine Antwort zum Teilen.",
       "too_many_links": "Du hast bereits viele Links. Beende zuerst einen, den du nicht mehr benötigst.",
+      "already_connected": "Dieser Server ist bereits verbunden.",
       "feature_off": "Dies ist hier ausgeschaltet. Ein Administrator kann es in Administration, Funktionen einschalten.",
       "someone_else": "Diese Aufgabe gehört jemand anderem."
     },
@@ -7590,7 +7591,9 @@
       "required": "Dieser Server verlangt eine Anmeldung. Du gelangst zu seiner Anmeldeseite und kehrst dann hierher zurück.",
       "button": "Anmelden",
       "again": "Erneut anmelden",
-      "needed": "Dieser Server verlangt, dass du dich anmeldest."
+      "needed": "Dieser Server verlangt, dass du dich anmeldest.",
+      "offered": "Dieser Server funktioniert auch ohne Konto. Melde dich an, um die Werkzeuge zu nutzen, die eines benötigen, wie z. B. solche, die dein eigenes Konto betreffen.",
+      "later": "Später"
     },
     "kind": "Art des Servers",
     "kindHttp": "Adresse",
@@ -7633,7 +7636,18 @@
     "programInfo": "Dieser Server ist ein Programm, das hier in der Sandbox läuft, statt einer Adresse im Web.",
     "internetInfo": "Dieses Programm darf die Websites erreichen, die die Administration erlaubt.",
     "envMax": "Ein Programm kann höchstens {$programVariables} Variablen haben.",
-    "networkOff": "Der Internetzugang für Programme wurde von der Administration ausgeschaltet."
+    "networkOff": "Der Internetzugang für Programme wurde von der Administration ausgeschaltet.",
+    "proposed": {
+      "title": "Warten auf deine Entscheidung",
+      "intro": "Dein Assistent schlägt diese Server vor. Es wird nichts an sie gesendet, bevor du sie verbindest.",
+      "connect": "Verbinden",
+      "decline": "Ablehnen",
+      "connected": "{name} ist verbunden",
+      "declined": "Dieser Server wurde abgelehnt oder seitdem entfernt.",
+      "open": "Öffnen",
+      "outside": "Dein Assistent hat gerade etwas von außen gelesen, z. B. eine Webseite. Stelle sicher, dass dies die eigene Adresse des Dienstes ist, bevor du ihn verbindest.",
+      "token": "Zugriffstoken von {name}"
+    }
   },
   "oauth": {
     "title": "Verbundene Konten",
@@ -8371,6 +8385,7 @@
       "thinking": "Gedankengang",
       "steps": "{count, plural, one {# Schritt} other {# Schritte}}",
       "stepFailed": "fehlgeschlagen",
+      "stepFailedInfo": "Dieser Schritt hat mit einem Fehler geantwortet.",
       "stepCut": "Zu lang, um alles anzuzeigen: Das Originalarchiv enthält den Rest.",
       "attachmentAt": "Diese Datei befand sich unter {path}. Sie wurde nicht importiert.",
       "attachmentMissing": "Nur der Name dieser Datei ist im Archiv."
@@ -10141,6 +10156,11 @@
       "api_connect": "API zum Verbinden vorschlagen",
       "api_update": "Verbundene API ändern",
       "api_remove": "Verbundene API entfernen",
+      "list_mcp_servers": "MCP-Server auflisten",
+      "connect_mcp_server": "Einen MCP-Server zum Verbinden vorschlagen",
+      "update_mcp_server": "Einen MCP-Server ändern",
+      "check_mcp_server": "Einen MCP-Server überprüfen",
+      "remove_mcp_server": "Einen MCP-Server entfernen",
       "workshop_files": "Dateien der Werkstatt",
       "workshop_install": "Software in der Werkstatt installieren",
       "workshop_manage": "Werkstatt verwalten",
@@ -10271,6 +10291,11 @@
       "api_connect": "Bereitet die Verbindung mit einem neuen Dienst vor, damit du sie freigeben kannst.",
       "api_update": "Benennt eine Verbindung um, schaltet sie ein oder aus oder schlägt eine andere Adresse vor.",
       "api_remove": "Vergisst einen von dir verbundenen Dienst.",
+      "list_mcp_servers": "Gibt an, welche MCP-Server verbunden sind und ob jeder funktioniert.",
+      "connect_mcp_server": "Bereitet die Verbindung mit einem Dienst vor, der MCP spricht, damit du sie freigeben kannst.",
+      "update_mcp_server": "Benennt einen MCP-Server um oder schaltet ihn ein oder aus.",
+      "check_mcp_server": "Erreicht einen MCP-Server erneut und gibt an, ob er funktioniert.",
+      "remove_mcp_server": "Vergisst einen MCP-Server, den du verbunden hast.",
       "workshop_files": "Kopiert Dateien zwischen deinen Dateien und deiner Werkstatt.",
       "workshop_install": "Installiert Software in deiner Werkstatt, wo sie dauerhaft bleibt.",
       "workshop_manage": "Zeigt an, was in deiner Werkstatt installiert ist, deinstalliert, speichert oder stellt es wieder her.",
@@ -10401,6 +10426,11 @@
       "api_connect": "Schreibt die Adresse eines Dienstes und die Anmeldemethode auf und überlässt die Entscheidung dir in „Mein Bragnan, APIs“. Es wird nichts kontaktiert und kein Schlüssel verwendet, bevor du zustimmst. Du wählst den Schlüssel selbst; der Assistent fragt nie danach im Gespräch.",
       "api_update": "Benennt eine Verbindung um, schaltet sie aus oder wieder ein oder notiert, was der Dienst tun kann. Eine andere Adresse, eine andere Anmeldemethode oder das Recht, Dinge zu ändern, ist nur ein Vorschlag: Es wartet auf dich in „Mein Bragnan, APIs“.",
       "api_remove": "Entfernt die Verbindung zu einem Dienst, nachdem du gefragt wurdest. Der Schlüssel bleibt in deinem Tresor, und beim Dienst selbst wird nichts gelöscht.",
+      "list_mcp_servers": "Listet die MCP-Server auf, die du verbunden hast, ob jeder funktioniert und wie viele seiner Werkzeuge der Assistent hat. Er kontaktiert keinen von ihnen.",
+      "connect_mcp_server": "Notiert die Adresse eines Servers und warum er helfen würde, und überlässt dir die Entscheidung, unter der Antwort oder in Mein Bragnan, MCP-Server. Es wird nichts dorthin gesendet, bevor du ihn verbindest. Du meldest dich selbst beim Dienst an oder gibst sein Token selbst ein; der Assistent sieht es nie.",
+      "update_mcp_server": "Benennt einen von dir verbundenen Server um oder schaltet ihn aus oder wieder ein. Er kann weder seine Adresse, sein Token noch die verwendeten Werkzeuge ändern.",
+      "check_mcp_server": "Erreicht einen von dir verbundenen Server mit der von dir angegebenen Anmeldung und stellt fest, ob er funktioniert. Wenn der Server seine Werkzeuge geändert hat, warten die neuen darauf, dass du sie akzeptierst.",
+      "remove_mcp_server": "Entfernt einen von dir verbundenen Server, nachdem du gefragt wurdest, mit seinem Token oder seiner Anmeldung. Es wird nichts beim Dienst selbst gelöscht.",
       "workshop_files": "Kopiert eine deiner Dateien in deine Werkstatt, damit die dortige Software daran arbeiten kann, speichert ein Ergebnis aus der Werkstatt in deinen Dateien oder listet auf, was sich in der Werkstatt befindet. Deine Dateien werden der Werkstatt nie als Ganzes geöffnet: Jede Datei wird namentlich kopiert, bis zu {$workshopCopyMb} MB. Es fragt nicht vorher.",
       "workshop_install": "Installiert Werkzeuge und Bibliotheken von PyPI (Python), npm (Node.js) oder conda-forge (Programme wie ffmpeg oder pandoc) in deiner Werkstatt, wo sie für das nächste Mal bleiben. Es fragt dich vorher mit den genauen Namen: Jeder kann an diesen Orten ein Paket veröffentlichen. Nichts wird auf dem Server selbst installiert, nichts läuft als dessen Administrator, und die Installation erreicht nur diese Orte. Die Werkstatt wird vorher gespeichert, sodass du zurückgehen kannst.",
       "workshop_manage": "Zeigt an, was in deiner Werkstatt installiert ist und wie viel Platz es belegt, deinstalliert Software und speichert die Werkstatt (die letzten drei werden behalten) ohne Nachfrage. Das Wiederherstellen des ursprünglichen Zustands fragt vorher: Was seitdem dort gemacht wurde, geht verloren. Das Leeren fragt jedes Mal: Alles darin wird endgültig gelöscht, einschließlich der gespeicherten Kopien.",

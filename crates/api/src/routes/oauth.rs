@@ -111,6 +111,16 @@ pub struct CallbackQuery {
     pub error: Option<String>,
 }
 
+/// The document that describes this instance to the services that read it instead of registering it (MCP
+/// authorization, client ID metadata documents). Public, and it holds no secret.
+#[utoipa::path(get, operation_id = "oauthClientDocument", path = "/api/v1/oauth/client.json", tag = "oauth",
+    responses((status = 200, body = Object), (status = 404, body = Problem, description = "The instance has no https address")))]
+pub async fn client_document(State(state): State<AppState>) -> ApiResult<Json<serde_json::Value>> {
+    Ok(Json(
+        bragnan_oauth::discovery::client_document(&state.oauth).ok_or_else(Error::not_found)?,
+    ))
+}
+
 /// Where services send the browser back. Always answers with a redirect into the web app; the
 /// outcome travels in the URL fragment (`/account/<section>#oauth=<outcome>`).
 #[utoipa::path(get, operation_id = "oauthCallback", path = "/api/v1/oauth/callback", tag = "oauth",

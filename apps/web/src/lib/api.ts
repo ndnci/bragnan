@@ -5371,6 +5371,13 @@ export function useAcceptMcpTools() {
   );
 }
 
+/** Connects a server the assistant proposed; one with a sign-in answers `sign_in_required`. */
+export function useApproveMcpServer() {
+  return useMcpMutation((b: { id: string; body: { token: string | null } }) =>
+    unwrap(api.POST("/api/v1/mcp/servers/{id}/approve", { params: { path: { id: b.id } }, body: b.body })),
+  );
+}
+
 export function useDeleteMcpServer() {
   return useMcpMutation((id: string) =>
     unwrap(api.DELETE("/api/v1/mcp/servers/{id}", { params: { path: { id } } })),

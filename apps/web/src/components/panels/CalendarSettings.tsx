@@ -13,6 +13,7 @@ import {
 import { useTranslations } from "next-intl";
 import { useState, type ReactNode } from "react";
 import { confirmAction } from "@/components/Confirm";
+import { Notice } from "@/components/Notice";
 import { useCan } from "@/lib/access";
 import {
   goToSignIn,
@@ -216,7 +217,7 @@ function AccountRow({
             {detail}
             {!local && a.synced_at && ` · ${t("synced", { date: ago(a.synced_at) })}`}
           </small>
-          {!local && !ok && <small className="block text-[11px] text-red-600">{problem(a.status)}</small>}
+          {!local && !ok && <Notice className="mt-1.5">{problem(a.status)}</Notice>}
         </div>
         {!local && (
           <InfoBadge
