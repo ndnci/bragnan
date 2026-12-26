@@ -303,6 +303,10 @@ and nothing goes from one person to another. **My Bragnan → Assistant → Requ
 **Administration → Features** for everyone.
 ([ADR-0173](../architecture/adr/0173-requests-that-work-together.md))
 
+The helpers of a big request do the same between them: each knows what the others are doing, and tells them at once what changes their part or
+spares them work, such as a page already read. You see it in the steps of each. The same switches turn it off.
+([ADR-0188](../architecture/adr/0188-helpers-that-tell-each-other.md))
+
 ## Deep research and budgets
 
 Some requests need far more than a few steps: reading thirty sources, comparing them, checking a

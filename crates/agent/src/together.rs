@@ -251,11 +251,13 @@ async fn sent(tx: &mut Tx, from: Uuid, kind: &str) -> Result<i64, Error> {
         .map_err(db_err)
 }
 
-/// A line in the steps of a request that was written to, so that the person sees it there too.
-async fn show(
+/// A line in the steps of a request, or of a helper, that was written to with `tool`, so that the person
+/// sees it there too.
+pub(crate) async fn show(
     tx: &mut Tx,
     scope: Scope,
     run: Uuid,
+    tool: &ToolDef,
     from: &str,
     from_id: Uuid,
     text: &str,
@@ -280,8 +282,8 @@ async fn show(
     .bind(id)
     .bind(scope.tenant_id)
     .bind(run)
-    .bind(TELL.title)
-    .bind(TELL_REQUEST)
+    .bind(tool.title)
+    .bind(tool.name)
     .bind(&summary)
     .bind(serde_json::to_value(&record).map_err(Error::internal)?)
     .execute(&mut **tx)
@@ -294,7 +296,7 @@ async fn show(
         Some(id),
         EventType::StepCreated,
         json!({ "step_id": id, "parent_step_id": null, "kind": "tool", "status": "running",
-                "title": TELL.title, "model": null, "tool": TELL_REQUEST }),
+                "title": tool.title, "model": null, "tool": tool.name }),
     )
     .await?;
     events::append(
@@ -696,7 +698,7 @@ impl Tool for TellRequest {
             let told = format!("{WORDS_PREFIX}\nFrom “{from}” [{}]:\n{text}", run.id);
             crate::turns::append(&mut tx, ctx.scope, id, &ChatMessage::text(Role::User, told)).await?;
             read(&mut tx, ctx.scope, id, run.id, "message", ctx.outside).await?;
-            show(&mut tx, ctx.scope, id, &from, run.id, &text).await?;
+            show(&mut tx, ctx.scope, id, &TELL, &from, run.id, &text).await?;
             if target.waits_for.is_some() && target.status() == RunStatus::Paused {
                 wake(&mut tx, ctx.scope, id).await?;
             }

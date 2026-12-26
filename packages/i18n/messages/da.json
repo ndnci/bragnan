@@ -3094,9 +3094,9 @@
     "handedByUnnamed": "Overdraget af en anden af dine anmodninger",
     "setting": {
       "title": "Anmodninger, der arbejder sammen",
-      "about": "Dine anmodninger kan se hinanden, fortælle hinanden, hvad de fandt, vente på hinanden og overgive et stykke arbejde til en ny anmodning. Du ser det hele i deres trin. Private anmodninger forbliver adskilt.",
+      "about": "Dine anmodninger kan se hinanden, fortælle hinanden, hvad de fandt, vente på hinanden og overdrage et stykke arbejde til en ny anmodning. Hjælperne i en anmodning fortæller også hinanden, hvad de finder. Du ser det hele i deres trin. Private anmodninger holder sig adskilt fra de andre.",
       "label": "Mine anmodninger arbejder sammen",
-      "help": "Slået fra, hver anmodning arbejder alene.",
+      "help": "Fra, hver anmodning og hver hjælper arbejder alene.",
       "offHere": "En administrator har slået dette fra for alle."
     }
   },
@@ -11311,6 +11311,7 @@
       "create_reminder": "Indstil en påmindelse",
       "create_task": "Opret en opgave",
       "delegate": "Deleger en delopgave",
+      "tell_helpers": "Fortæl de andre hjælpere",
       "other_requests": "Se dine andre anmodninger",
       "tell_request": "Besked mellem anmodninger",
       "wait_for_request": "Vent på en anden anmodning",
@@ -11469,6 +11470,7 @@
       "create_reminder": "Minder dig om noget på et bestemt tidspunkt, en gang eller regelmæssigt.",
       "create_task": "Tilføjer en opgave med en dato, prioritet, liste eller påmindelse.",
       "delegate": "Giver en del af arbejdet til en hjælper med de samme tilladelser.",
+      "tell_helpers": "Lader en hjælper fortælle de andre i samme anmodning, hvad den fandt.",
       "other_requests": "Ser på, hvad dine andre anmodninger laver, eller hvad de fandt.",
       "tell_request": "Fortæller en anden af dine anmodninger noget, den har brug for.",
       "wait_for_request": "Venter på, at en anden af dine anmodninger slutter, og bruger derefter dens resultat.",
@@ -11627,6 +11629,7 @@
       "create_reminder": "Minder dig om noget på det tidspunkt, du angiver, én gang eller hver dag, hverdag, uge eller måned. Det ankommer under Påmindelser og på din telefon og chats, når de er tilsluttet.",
       "create_task": "Tilføjer en opgave for dig med noter, en dato, en prioritet, en liste, etiketter, en påmindelse eller en overordnet opgave. En opgave, du ikke bad om, bliver kun foreslået: den venter i din indbakke, indtil du accepterer den.",
       "delegate": "Giver en uafhængig del af en større opgave til en hjælper for at arbejde på den separat. Hjælperen har de samme tilladelser, aldrig flere, og kan ikke bede dig om at godkende noget.",
+      "tell_helpers": "Hjælperne i en anmodning arbejder side om side. Med dette fortæller en af dem de andre noget, der ændrer deres del eller sparer dem for arbejde: en kendsgerning, en allerede læst side, en blindgyde. De læser det før deres næste trin. Du ser det i hver enkelts trin. Det er kun information: det beordrer intet, tillader intet, du ikke har tilladt, forlader aldrig anmodningen, og en adgangskode eller en nøgle afvises. En hjælper sender kun få, og de er korte.",
       "other_requests": "Giver listen over dine anmodninger i gang eller afsluttet inden for det sidste døgn: deres titel, hvad du spurgte om, og hvor de er. Den læser kun dine egne anmodninger, aldrig private, og ændrer intet.",
       "tell_request": "Tilføjer et par ord til en anden af dine anmodninger i gang, som læser dem før sit næste trin: noget fundet, en fil lavet, en beslutning du tog. Du ser beskeden i begge trin. Det er kun information: det beordrer intet, tillader intet du ikke har tilladt, og en adgangskode eller nøgle afvises. En anmodning sender højst 10 beskeder.",
       "wait_for_request": "Pauser denne anmodning, indtil en anden af dine slutter, en time som standard og højst et døgn, og læser derefter dens svar. Det koster intet i mellemtiden, og “Fortsæt nu” afslutter ventetiden. To anmodninger venter aldrig på hinanden.",
@@ -12618,9 +12621,9 @@
       },
       "feature_requests_together": {
         "name": "Anmodninger, der arbejder sammen",
-        "about": "Anmodningerne fra én person ser hinanden, fortæller hinanden, hvad de fandt, venter på hinanden og overgiver arbejde til en ny anmodning. Aldrig fra én person til en anden, og aldrig med private anmodninger.",
+        "about": "Anmodningerne fra én person ser hinanden, fortæller hinanden, hvad de fandt, venter på hinanden og overdrager arbejde til en ny anmodning, og hjælperne i en anmodning fortæller hinanden, hvad de finder. Aldrig fra én person til en anden, og aldrig mellem en privat anmodning og en anden.",
         "value_on": "Til: hver person kan slå det fra for deres egne anmodninger",
-        "value_off": "Fra: hver anmodning arbejder alene"
+        "value_off": "Fra: hver anmodning og hver hjælper arbejder alene"
       },
       "feature_openai_api": {
         "name": "Andre programmer taler til Bragnan som til en model",

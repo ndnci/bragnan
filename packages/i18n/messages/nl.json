@@ -3094,9 +3094,9 @@
     "handedByUnnamed": "Overgedragen door een ander van je verzoeken",
     "setting": {
       "title": "Verzoeken die samenwerken",
-      "about": "Je verzoeken kunnen elkaar zien, elkaar vertellen wat ze hebben gevonden, op elkaar wachten en een stuk werk overdragen aan een nieuw verzoek. Je ziet dit allemaal in hun stappen. Privéverzoeken blijven apart.",
+      "about": "Je aanvragen kunnen elkaar zien, elkaar vertellen wat ze hebben gevonden, op elkaar wachten en een stuk werk overdragen aan een nieuwe aanvraag. De helpers van een aanvraag vertellen elkaar ook wat ze vinden. Je ziet dit allemaal in hun stappen. Privé-aanvragen blijven apart van de anderen.",
       "label": "Mijn verzoeken werken samen",
-      "help": "Uit: elk verzoek werkt alleen.",
+      "help": "Uit, elke aanvraag en elke helper werkt alleen.",
       "offHere": "Een beheerder heeft dit voor iedereen uitgeschakeld."
     }
   },
@@ -11311,6 +11311,7 @@
       "create_reminder": "Stel een herinnering in",
       "create_task": "Maak een taak",
       "delegate": "Delegeer een subtaak",
+      "tell_helpers": "Vertel de andere helpers",
       "other_requests": "Je andere verzoeken bekijken",
       "tell_request": "Bericht tussen verzoeken",
       "wait_for_request": "Wachten op een ander verzoek",
@@ -11469,6 +11470,7 @@
       "create_reminder": "Herinnert je aan iets op een bepaald tijdstip, eenmalig of regelmatig.",
       "create_task": "Voegt een taak toe, met een datum, prioriteit, lijst of herinnering.",
       "delegate": "Geeft een deel van het werk aan een helper, met dezelfde machtigingen.",
+      "tell_helpers": "Laat een helper aan de anderen van dezelfde aanvraag vertellen wat het heeft gevonden.",
       "other_requests": "Kijkt naar wat je andere verzoeken doen of wat ze hebben gevonden.",
       "tell_request": "Vertelt een ander van je verzoeken iets wat het nodig heeft.",
       "wait_for_request": "Wacht tot een ander van je verzoeken eindigt en gebruikt dan het resultaat.",
@@ -11627,6 +11629,7 @@
       "create_reminder": "Herinnert je aan iets op het door jou opgegeven tijdstip, eenmalig of elke dag, weekdag, week of maand. Het verschijnt onder Herinneringen en op jouw telefoon en chats wanneer deze zijn verbonden.",
       "create_task": "Voegt een taak voor je toe, met notities, een datum, een prioriteit, een lijst, labels, een herinnering of een bovenliggende taak. Een taak waar je niet om hebt gevraagd, wordt alleen voorgesteld: deze wacht in jouw inbox totdat je deze accepteert.",
       "delegate": "Geeft een onafhankelijk deel van een grotere taak aan een helper om er apart aan te werken. De helper heeft dezelfde machtigingen, nooit meer, en kan je niet vragen om iets goed te keuren.",
+      "tell_helpers": "De helpers van één aanvraag werken zij aan zij. Hiermee vertelt de ene aan de anderen iets dat hun deel verandert of hen werk bespaart: een feit, een reeds gelezen pagina, een doodlopende weg. Zij lezen het vóór hun volgende stap. Je ziet het in de stappen van elk. Het is alleen informatie: het beveelt niets, staat niets toe dat je niet hebt toegestaan, verlaat nooit de aanvraag, en een wachtwoord of sleutel wordt geweigerd. Een helper stuurt er maar een paar, en ze zijn kort.",
       "other_requests": "Geeft de lijst van je verzoeken die bezig zijn of in de afgelopen dag zijn geëindigd: hun titel, wat je hebt gevraagd en waar ze zijn. Het leest alleen je eigen verzoeken, nooit privéverzoeken, en verandert niets.",
       "tell_request": "Voegt een paar woorden toe aan een ander van je verzoeken dat bezig is, die deze leest vóór de volgende stap: iets gevonden, een bestand gemaakt, een beslissing die je hebt genomen. Je ziet het bericht in de stappen van beide. Het is alleen informatie: het geeft geen opdrachten, staat niets toe wat je niet hebt toegestaan, en een wachtwoord of sleutel wordt geweigerd. Een verzoek stuurt maximaal 10 berichten.",
       "wait_for_request": "Pauzeert dit verzoek tot een ander van je eindigt, standaard één uur en maximaal één dag, en leest dan het antwoord. Het kost ondertussen niets, en “Nu doorgaan” beëindigt het wachten. Twee verzoeken wachten nooit op elkaar.",
@@ -12618,9 +12621,9 @@
       },
       "feature_requests_together": {
         "name": "Verzoeken die samenwerken",
-        "about": "De verzoeken van één persoon zien elkaar, vertellen elkaar wat ze hebben gevonden, wachten op elkaar en dragen werk over aan een nieuw verzoek. Nooit van de ene persoon naar de andere, en nooit met privéverzoeken.",
+        "about": "De aanvragen van één persoon zien elkaar, vertellen elkaar wat ze hebben gevonden, wachten op elkaar en geven werk door aan een nieuwe aanvraag, en de helpers van een aanvraag vertellen elkaar wat ze vinden. Nooit van de ene persoon naar de andere, en nooit tussen een privé-aanvraag en een andere.",
         "value_on": "Aan: elke persoon kan het uitschakelen voor zijn eigen verzoeken",
-        "value_off": "Uit: elk verzoek werkt alleen"
+        "value_off": "Uit: elke aanvraag en elke helper werkt alleen"
       },
       "feature_openai_api": {
         "name": "Andere programma's praten met Bragnan als met een model",

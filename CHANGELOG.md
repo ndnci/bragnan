@@ -6,6 +6,11 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Helpers that work together
+- **The helpers of a big request tell each other what they find.** Each one knows what the others are doing and leaves it to them. When one finds
+  something that changes the work of another, or a page already read, it says so at once, and the others know it before their next step. You see
+  it in the steps of each. The switch is the one of requests that work together, in **My Bragnan → Assistant**.
+
 ### Screens
 - **The search finds your files in every space you can open**, by their words in any order, and one you just sent at once. Until now it looked in
   your own space only.

@@ -3094,9 +3094,9 @@
     "handedByUnnamed": "Repassado por outro dos seus pedidos",
     "setting": {
       "title": "Pedidos que trabalham juntos",
-      "about": "Os seus pedidos podem ver-se, contar uns aos outros o que encontraram, esperar uns pelos outros e repassar um trabalho para um novo pedido. Vê tudo isso nas etapas deles. Pedidos privados permanecem separados.",
+      "about": "Os seus pedidos podem ver-se uns aos outros, contar uns aos outros o que encontraram, esperar uns pelos outros e passar uma parte do trabalho para um novo pedido. Os ajudantes de um pedido também contam uns aos outros o que encontram. Vê tudo isso nas etapas deles. Os pedidos privados ficam separados dos demais.",
       "label": "Os meus pedidos trabalham juntos",
-      "help": "Desligado: cada pedido trabalha sozinho.",
+      "help": "Desligado: cada pedido e cada ajudante trabalha sozinho.",
       "offHere": "Um administrador desativou isso para todos."
     }
   },
@@ -11311,6 +11311,7 @@
       "create_reminder": "Definir um lembrete",
       "create_task": "Criar uma tarefa",
       "delegate": "Delegar uma subtarefa",
+      "tell_helpers": "Contar aos outros ajudantes",
       "other_requests": "Ver os seus outros pedidos",
       "tell_request": "Mensagem entre pedidos",
       "wait_for_request": "Aguardar outro pedido",
@@ -11469,6 +11470,7 @@
       "create_reminder": "Lembra-o de algo num determinado horário, uma vez ou regularmente.",
       "create_task": "Adiciona uma tarefa, com data, prioridade, lista ou lembrete.",
       "delegate": "Atribui uma parte do trabalho a um ajudante, com as mesmas permissões.",
+      "tell_helpers": "Permite que um ajudante conte aos outros do mesmo pedido o que encontrou.",
       "other_requests": "Observa o que os seus outros pedidos estão a fazer ou o que encontraram.",
       "tell_request": "Diz a outro dos seus pedidos algo que ele precisa.",
       "wait_for_request": "Aguarda outro dos seus pedidos terminar e então usa o resultado.",
@@ -11627,6 +11629,7 @@
       "create_reminder": "Lembra-o de algo na hora que fornecer, uma vez ou todos os dias, dias úteis, semanas ou meses. Chega em Lembretes, e no seu telemóvel e chats quando estiverem ligados.",
       "create_task": "Adiciona uma tarefa para si, com notas, uma data, uma prioridade, uma lista, etiquetas, um lembrete ou uma tarefa pai. Uma tarefa que não solicitou é apenas proposta: aguarda na sua caixa de entrada até a aceitar.",
       "delegate": "Atribui uma parte independente de uma tarefa maior a um auxiliar, para trabalhar nela separadamente. O auxiliar tem as mesmas permissões, nunca mais, e não pode pedir que aprove nada.",
+      "tell_helpers": "Os ajudantes de um pedido trabalham lado a lado. Com isto, um conta aos outros algo que muda a parte deles ou lhes poupa trabalho: um facto, uma página já lida, um beco sem saída. Eles leem-no antes do próximo passo. Vê-lo nas etapas de cada um. É apenas informação: não ordena nada, não permite nada que não tenha permitido, nunca sai do pedido, e uma palavra-passe ou chave é recusada. Um ajudante envia apenas algumas, e são curtas.",
       "other_requests": "Fornece a lista dos seus pedidos em andamento ou concluídos no último dia: título, o que pediu e onde estão. Lê apenas os seus próprios pedidos, nunca os privados, e não altera nada.",
       "tell_request": "Adiciona algumas palavras a outro dos seus pedidos em andamento, que as lê antes do próximo passo: algo encontrado, um ficheiro criado, uma decisão que tomou. Vê a mensagem nas etapas de ambos. É apenas informação: não ordena nada, não permite nada que não tenha permitido, e uma palavra-passe ou chave é recusada. Um pedido envia no máximo 10 mensagens.",
       "wait_for_request": "Pausa este pedido até que outro seu termine, uma hora por padrão e no máximo um dia, e então lê a resposta. Não custa nada enquanto isso, e “Continuar agora” encerra a espera. Dois pedidos nunca esperam um pelo outro.",
@@ -12618,9 +12621,9 @@
       },
       "feature_requests_together": {
         "name": "Pedidos que trabalham juntos",
-        "about": "Os pedidos de uma pessoa veem-se, contam uns aos outros o que encontraram, esperam uns pelos outros e repassam trabalho para um novo pedido. Nunca de uma pessoa para outra, e nunca com pedidos privados.",
+        "about": "Os pedidos de uma pessoa veem-se uns aos outros, contam uns aos outros o que encontraram, esperam uns pelos outros e passam trabalho para um novo pedido, e os ajudantes de um pedido contam uns aos outros o que encontram. Nunca de uma pessoa para outra, e nunca entre um pedido privado e outro.",
         "value_on": "Ativado: cada pessoa pode desativar para os seus próprios pedidos",
-        "value_off": "Desativado: cada pedido trabalha sozinho"
+        "value_off": "Desligado: cada pedido e cada ajudante trabalha sozinho"
       },
       "feature_openai_api": {
         "name": "Outros programas falam com o Bragnan como se fosse um modelo",

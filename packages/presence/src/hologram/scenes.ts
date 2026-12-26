@@ -43,6 +43,7 @@ export const SCENE_OF_TOOL = {
   get_current_time: null,
   update_plan: null,
   delegate: "helpers",
+  tell_helpers: "talks",
   other_requests: "talks",
   tell_request: "talks",
   wait_for_request: null,

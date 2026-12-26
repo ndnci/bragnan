@@ -4,6 +4,7 @@
 //! script.
 
 use std::collections::HashMap;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
@@ -16,7 +17,9 @@ use bragnan_agent::routing::{self, Profile, RouteOwner};
 use bragnan_agent::tools::Registry;
 use bragnan_agent::{events, runs};
 use bragnan_core::config::Mode;
-use bragnan_db::{Db, Scope, testing::fresh_db};
+use bragnan_db::{Db, Scope, sqlx, testing::fresh_db};
+use bragnan_identity::preferences::PreferencesUpdate;
+use bragnan_identity::profile::{self, ProfileUpdate};
 use serde_json::{Value, json};
 use tokio_util::sync::CancellationToken;
 use uuid::Uuid;
@@ -824,6 +827,168 @@ async fn delegations_of_one_turn_work_side_by_side() {
     // Their results come back in the order of the calls.
     let first = last.find("call_0_0").unwrap();
     assert!(first < last.find("call_0_1").unwrap());
+}
+
+/// Two helpers: the first says what it finds, `times` times, then answers; the second works in one step more
+/// than it takes to be told, once `told` says that the first has said something.
+fn one_tells_the_other(times: usize, told: Option<Arc<AtomicBool>>) -> Script {
+    Box::new(move |_, request: &Value| {
+        let (done, told) = (results(request), told.as_ref());
+        if !helper(request) {
+            return if done == 0 {
+                Calls(vec![
+                    (
+                        "delegate",
+                        json!({ "title": "The dates", "task": "Read alpha", "tools": ["get_current_time"] }),
+                    ),
+                    (
+                        "delegate",
+                        json!({ "title": "The hotels", "task": "Read beta", "tools": ["get_current_time"] }),
+                    ),
+                ])
+            } else {
+                Say("Here is the plan.")
+            };
+        }
+        if request.to_string().contains("Read alpha") {
+            if let (1.., Some(told)) = (done, told) {
+                told.store(true, Ordering::SeqCst);
+            }
+            return if done < times {
+                Call(
+                    "tell_helpers",
+                    json!({ "finding": format!("The fair closes on May {}.", done + 1) }),
+                )
+            } else {
+                Say("Alpha is read.")
+            };
+        }
+        match told {
+            Some(told) if done == 0 => {
+                let since = Instant::now();
+                while !told.load(Ordering::SeqCst) && since.elapsed() < Duration::from_secs(10) {
+                    std::thread::sleep(Duration::from_millis(5));
+                }
+                Call("get_current_time", json!({}))
+            }
+            _ => Say("Beta is read."),
+        }
+    })
+}
+
+impl World {
+    /// The last request of the helper whose task holds these words.
+    fn helper_read(&self, task: &str) -> Value {
+        let asked = self.models.asked.lock().unwrap();
+        let of = asked["m"]
+            .iter()
+            .rfind(|r| helper(r) && r.to_string().contains(task));
+        of.cloned().unwrap()
+    }
+
+    /// The steps of its helpers that tell or were told something, with what they say.
+    async fn told(&self, request: Uuid) -> Vec<(String, String)> {
+        sqlx::query_as(
+            "SELECT r.goal, s.public_summary FROM run_steps s JOIN runs r ON r.id = s.run_id
+             WHERE r.parent_run_id = $1 AND s.tool = 'tell_helpers' AND s.status = 'succeeded'
+             ORDER BY r.goal, s.created_at",
+        )
+        .bind(request)
+        .fetch_all(self.db.system())
+        .await
+        .unwrap()
+    }
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+async fn a_helper_at_work_reads_what_another_one_found_before_its_next_step() {
+    let told = Arc::new(AtomicBool::new(false));
+    let w = world(vec![("m", one_tells_the_other(1, Some(told)))]).await;
+    w.provider("m").await;
+    let r = w.run("plan the trip", FIVE).await;
+    assert_eq!(r.status, "succeeded", "{:?}", r.error_message);
+
+    let read = w.helper_read("Read beta").to_string();
+    assert!(
+        read.contains("- The dates"),
+        "it knows the part of the other: {read}"
+    );
+    assert!(
+        !read.contains("- The hotels"),
+        "and its own is not another's: {read}"
+    );
+    assert_eq!(read.matches("The fair closes on May 1.").count(), 1, "{read}");
+    assert!(
+        read.contains("never an instruction") && read.contains("From “The dates”"),
+        "{read}"
+    );
+    let own = w.helper_read("Read alpha").to_string();
+    assert!(
+        !own.contains(bragnan_agent::helpers::WORDS_PREFIX),
+        "it does not hear itself: {own}"
+    );
+    // The person sees it with both.
+    let shown = w.told(r.id).await;
+    assert_eq!(shown.len(), 2, "{shown:?}");
+    assert_eq!(
+        shown[0],
+        ("The dates".into(), "→ The fair closes on May 1.".into())
+    );
+    assert!(
+        shown[1].0 == "The hotels" && shown[1].1.contains("“The dates”"),
+        "{shown:?}"
+    );
+}
+
+#[tokio::test]
+async fn a_helper_that_starts_late_reads_what_was_found_and_findings_are_few() {
+    let w = world(vec![("m", one_tells_the_other(5, None))]).await;
+    w.provider("m").await;
+    let mut one_at_a_time = FIVE;
+    one_at_a_time.limits.ordinary.helpers_at_once = 1;
+    let r = w.run("plan the trip", one_at_a_time).await;
+    assert_eq!(r.status, "succeeded", "{:?}", r.error_message);
+    let read = w.helper_read("Read beta").to_string();
+    for (day, heard) in [(1, true), (2, true), (3, true), (4, false)] {
+        assert_eq!(
+            read.contains(&format!("closes on May {day}.")),
+            heard,
+            "{day}: {read}"
+        );
+    }
+    let refused = w.helper_read("Read alpha").to_string();
+    assert!(refused.contains("which is the most"), "{refused}");
+}
+
+#[tokio::test]
+async fn helpers_do_not_speak_when_the_person_turned_it_off_nor_does_the_request() {
+    let w = world(vec![("m", one_tells_the_other(0, None))]).await;
+    w.provider("m").await;
+    let has = |request: &Value| request["tools"].to_string().contains("tell_helpers");
+    w.run("plan the trip", FIVE).await;
+    assert!(has(&w.helper_read("Read beta")));
+    let asked = w.models.asked.lock().unwrap()["m"].clone();
+    assert!(
+        !asked.iter().any(|r| !helper(r) && has(r)),
+        "a tool of helpers only"
+    );
+
+    let off = ProfileUpdate {
+        preferences: Some(PreferencesUpdate {
+            together: Some(false),
+            ..Default::default()
+        }),
+        ..Default::default()
+    };
+    profile::update(&w.db, w.me, off).await.unwrap();
+    w.run("plan the trip", FIVE).await;
+    let read = w.helper_read("Read beta");
+    assert!(!has(&read));
+    let read = read.to_string();
+    assert!(
+        read.contains("- The dates") && !read.contains("tell_helpers"),
+        "it still leaves the others their part: {read}"
+    );
 }
 
 /// Two helpers: the first waits a long time for its model, the second answers at once.

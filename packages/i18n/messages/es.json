@@ -3094,9 +3094,9 @@
     "handedByUnnamed": "Encargada por otra de tus solicitudes",
     "setting": {
       "title": "Solicitudes que trabajan juntas",
-      "about": "Tus solicitudes pueden verse entre sí, contarse lo que encontraron, esperarse mutuamente y pasar un trabajo a una nueva solicitud. Ves todo en sus pasos. Las solicitudes privadas permanecen separadas.",
+      "about": "Tus solicitudes pueden verse entre sí, contarse lo que encontraron, esperarse unas a otras y pasar un trabajo a una nueva solicitud. Los ayudantes de una solicitud también se cuentan lo que encuentran. Tú ves todo esto en sus pasos. Las solicitudes privadas se mantienen separadas de las demás.",
       "label": "Mis solicitudes trabajan juntas",
-      "help": "Desactivado, cada solicitud trabaja sola.",
+      "help": "Desactivado: cada solicitud y cada ayudante trabajan por separado.",
       "offHere": "Un administrador desactivó esto para todos."
     }
   },
@@ -11311,6 +11311,7 @@
       "create_reminder": "Crear un recordatorio",
       "create_task": "Crear una tarea",
       "delegate": "Delegar una subtarea",
+      "tell_helpers": "Decir a los otros ayudantes",
       "other_requests": "Ver tus otras solicitudes",
       "tell_request": "Mensaje entre solicitudes",
       "wait_for_request": "Esperar otra solicitud",
@@ -11469,6 +11470,7 @@
       "create_reminder": "Te recuerda algo a la hora indicada, una vez o con regularidad.",
       "create_task": "Añade una tarea, con fecha, prioridad, lista o recordatorio.",
       "delegate": "Confía una parte del trabajo a un ayudante, con los mismos permisos.",
+      "tell_helpers": "Permite que un ayudante cuente a los demás de la misma solicitud lo que encontró.",
       "other_requests": "Observa lo que hacen tus otras solicitudes o lo que encontraron.",
       "tell_request": "Le dice a otra de tus solicitudes algo que necesita.",
       "wait_for_request": "Espera a que termine otra de tus solicitudes y luego usa su resultado.",
@@ -11627,6 +11629,7 @@
       "create_reminder": "Te recuerda algo a la hora que indiques, una vez o cada día, día laborable, semana o mes. Llega a Recordatorios, y a tu teléfono y tus chats si están conectados.",
       "create_task": "Añade una tarea para ti, con notas, fecha, prioridad, lista, etiquetas, recordatorio o tarea principal. Una tarea que no has pedido solo se propone: espera tu aceptación en la bandeja de entrada.",
       "delegate": "Da una parte independiente de un trabajo mayor a un ayudante, que la trata por separado. Tiene los mismos permisos, nunca más, y no puede pedirte que apruebes nada.",
+      "tell_helpers": "Los ayudantes de una solicitud trabajan codo a codo. Con esto, uno les dice a los demás algo que cambia su parte o les ahorra trabajo: un hecho, una página ya leída, un callejón sin salida. Lo leen antes de su siguiente paso. Tú lo ves en los pasos de cada uno. Es solo información: no ordena nada, no permite nada que no hayas permitido, nunca sale de la solicitud, y se rechaza una contraseña o clave. Un ayudante envía solo unos pocos, y son cortos.",
       "other_requests": "Proporciona la lista de tus solicitudes en curso o finalizadas en el último día: su título, lo que pediste y dónde están. Solo lee tus propias solicitudes, nunca las privadas, y no cambia nada.",
       "tell_request": "Añade unas palabras a otra de tus solicitudes en curso, que las lee antes de su siguiente paso: algo encontrado, un archivo creado, una decisión que tomaste. Ves el mensaje en los pasos de ambas. Es solo información: no ordena nada, no permite nada que no hayas permitido, y se rechaza una contraseña o clave. Una solicitud envía 10 mensajes como máximo.",
       "wait_for_request": "Pausa esta solicitud hasta que termine otra de las tuyas, una hora por defecto y un día como máximo, luego lee su respuesta. No cuesta nada mientras tanto, y «Continuar ahora» termina la espera. Dos solicitudes nunca se esperan mutuamente.",
@@ -12618,9 +12621,9 @@
       },
       "feature_requests_together": {
         "name": "Solicitudes que trabajan juntas",
-        "about": "Las solicitudes de una persona se ven entre sí, se cuentan lo que encontraron, se esperan mutuamente y pasan trabajo a una nueva solicitud. Nunca de una persona a otra, y nunca con solicitudes privadas.",
+        "about": "Las solicitudes de una persona se ven entre sí, se cuentan lo que encontraron, se esperan unas a otras y pasan trabajo a una nueva solicitud, y los ayudantes de una solicitud se cuentan lo que encuentran. Nunca de una persona a otra, y nunca entre una solicitud privada y otra.",
         "value_on": "Activado: cada persona puede desactivarlo para sus propias solicitudes",
-        "value_off": "Desactivado: cada solicitud trabaja sola"
+        "value_off": "Desactivado: cada solicitud y cada ayudante trabajan por separado"
       },
       "feature_openai_api": {
         "name": "Otros programas hablan con Bragnan como si fuera un modelo",
