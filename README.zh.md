@@ -114,12 +114,13 @@ get.bragnan.com 仅重定向到该文件，并且安装程序无论如何都会�
 
 它支持读取24种：**OpenClaw、Hermes Agent、Claude Code、ChatGPT、Claude、Gemini**、Grok、DeepSeek、Mistral、Perplexity、OpenBot、nanobot、ZeroClaw、NullClaw、PicoClaw、NanoClaw、Open WebUI、LibreChat、LobeHub、AnythingLLM、Khoj、Goose、Jan和Chatbox。您现有的内容会在导入前备份，导入可以撤销，自动化功能会以暂停状态导入。原始存档会以加密方式保留，直到您删除它。[指南](docs/guide/import-from-another-assistant.md)说明了如何从每种助手中获取文件，以及其中一些助手会遗漏哪些内容。
 
-<!-- from 06c2e9ef8575 -->
+<!-- from 85b9b405cda5 -->
 ## 功能概览
 
 - **看得见的记忆。** 所学内容按主题和项目分类，并标注来源。您可以纠正、导出或让它遗忘；私密模式可阻止其学习。
 - **需审批的工作。** 任务看板与日历、定时/事件/签名Webhook触发的自动化流程、邮件账户、带版本管理的文件、分享链接及文本/代码编辑器。任何对外部产生影响的动作（发送、删除、支出）均需您确认。
 - **自定义数据表。** 求职申请、客户、库存、开支：您自定义列，以表格、卡片、日历或图表形式呈现。助手和自动化流程可填充数据、统计计数，且不会重复录入。支持导入CSV、Excel文件及Notion、Airtable导出数据。
+- **从录音到笔记。** 上传会议或语音备忘录：语音内容会按时间轴转录成文字，然后自动总结，包含决策事项和待办任务。
 - **多模型支持，真实预算控制。** 支持OpenAI、Anthropic、Gemini、Mistral、DeepSeek、Grok，以及OpenRouter、Vercel AI Gateway等网关，十余种开源模型托管平台，任何兼容OpenAI的服务器或Ollama。模型间可设置备用方案，您可自定义价格，每次调用前均在数据库中检查预算限额。
 - **自主训练模型。** 基于数据表训练的小模型，能判断是否优于随机猜测；通过您纠正的示例训练语言模型完成特定任务；在模拟环境中学习行走的机器人。三种模型均可通过界面或语音指令训练。
 - **本地硬件运行模型。** 管理员一键下载可在服务器本地运行的模型：文本、图像、视频、音乐、语音。系统会提示您的设备能否运行。此功能为可选，默认不启用。
@@ -132,7 +133,7 @@ get.bragnan.com 仅重定向到该文件，并且安装程序无论如何都会�
 - **从工作中学习。** 处理复杂请求后，它会将有效方法保存为技能，并修正导致错误的技能。变更可自动应用或等待您确认，所有历史文本均可回溯恢复。
 - **预算内深度研究。** 可搜索网页和学术论文，阅读PDF及办公文档，并行派遣辅助工具并实时报告进度；每个请求可独立设置预算和时间限制，运行中可动态调整。科学工具包（数据、R语言、CAD、化学、生物学等）为工坊提供专业领域工具。
 - **角色与自主权限。** 角色定义每位用户的操作权限和预算额度；三种模式（从谨慎到自由）控制助手无需确认即可执行的操作范围，所有设置均可随时调整。
-- **全平台覆盖。** Web应用、手机App、浏览器扩展及终端命令行工具，直接与您的实例配对；支持22种聊天应用，包括Telegram、WhatsApp、Signal、Slack、Teams、Matrix、IRC、XMPP、LINE、Zalo、飞书和钉钉；通知支持ntfy、Gotify、Pushover或您的签名Webhook；支持浏览器端或服务器端语音功能。提供22种语言界面，涵盖英语、阿拉伯语、中文和乌克兰语。
+- **无处不在。** 网页应用、手机应用、浏览器扩展和终端命令，均可直接配对您的实例；从手机任何应用分享内容；支持22种聊天应用，包括Telegram、WhatsApp、Signal、Slack、Teams、Matrix、IRC、XMPP、LINE、Zalo、飞书和钉钉；通过ntfy、Gotify、Pushover或您自己的签名Webhook发送通知；支持浏览器端或服务器端语音。支持22种语言，从英语到阿拉伯语、中文和乌克兰语。
 - **为运维而生。** 健康中心、统计面板、Prometheus指标、签名更新通知、加密备份与安全恢复。
 
 <!-- from c2e7f31b28db -->
@@ -204,18 +205,18 @@ flowchart LR
 
 安装程序会在 `compose.yml` 旁写入 `.env` 文件，其中包含随机生成的密钥和您提供的地址。其余配置均为可选，可后续添加：用于单点登录的 OpenID Connect、代码沙箱、语音功能、ClamAV、Telegram。每项设置均在 [`.env.example`](.env.example) 中有详细说明；密钥也可通过文件形式提供（`*_FILE`）。模型提供商、外发邮件、预算、存储、人员及权限，需由管理员在应用内进行设置。
 
-<!-- from ef17385cf844 -->
-## API 和命令行
+<!-- from d6f550361e9b -->
+## API 与命令行
 
-应用的所有功能都通过 `/api/v1` 下文档化的 HTTP API 实现；每个实例都在 `/api/openapi.json` 提供其 OpenAPI 文档。个人 API 令牌允许脚本以您的身份操作：
+应用的所有操作均通过 `/api/v1` 下有文档的 HTTP API 进行；每个实例都在 `/api/openapi.json` 提供其 OpenAPI 文档。个人 API 令牌可让脚本以您的身份操作：
 
 ```sh
 curl -fsS -H "Authorization: Bearer $BRAGNAN_TOKEN" https://bragnan.example.org/api/v1/me
 ```
 
-在您的计算机上，[一个适用于 Linux、Windows 和 macOS 的应用](docs/guide/desktop.md) 会在独立窗口中打开您的 Bragnan，并带有其通知和来自任何程序的快捷方式。您的助手还可以[在您自己的计算机上工作](docs/guide/computers.md)，在您选择的文件夹和程序中，且仅限于此。
+在您的计算机上，一个适用于 Linux、Windows 和 macOS 的[应用](docs/guide/desktop.md)会在自己的窗口中打开您的 Bragnan，并带有 Bragnan 的通知和来自任何程序的快捷方式。您的助手还可以[在您自己的计算机上工作](docs/guide/computers.md)，在您选择的文件夹和程序中，且仅限那里，以及[在您自己的浏览器中](docs/guide/browser.md)，在您逐个允许的网站上。
 
-从您计算机的终端，`bragnan` 与您的助手对话，发送管道提供的内容，回答其问题，并访问您的文件、任务和设置：
+从您计算机的终端，`bragnan` 与您的助手对话，将管道提供的内容发送给它，回答它的问题，并访问您的文件、任务和设置：
 
 ```sh
 journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
@@ -223,7 +224,7 @@ journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
 
 参见[终端中的 Bragnan](docs/guide/terminal.md)。
 
-类型化的 TypeScript 客户端位于 [`packages/sdk`](packages/sdk)。API 容器内的 `bragnan` 命令是另一个，涵盖操作员所需的功能：`doctor`、迁移、设置链接、账户、后台作业、密钥轮换。参见 [API](docs/reference/api.md) 和 [bragnan 命令](docs/operations/cli.md)。
+类型化的 TypeScript 客户端位于 [`packages/sdk`](packages/sdk) 中。API 容器内的 `bragnan` 命令是另一个，涵盖了操作员所需的内容：`doctor`、迁移、设置链接、账户、后台作业、密钥轮换。参见 [API](docs/reference/api.md) 和 [bragnan 命令](docs/operations/cli.md)。
 
 <!-- from a399e0c7781b -->
 ## 故障排除

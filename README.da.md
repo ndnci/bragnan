@@ -118,12 +118,14 @@ Chatbox. Det, du har, bliver sikkerhedskopieret lige før, en import kan fortryd
 bevares, krypteret, indtil du sletter det. [Guiden](docs/guide/import-from-another-assistant.md) forklarer, hvordan du får filen
 fra hver enkelt, og hvad nogle af dem udelader fra den.
 
-<!-- from 06c2e9ef8575 -->
+<!-- from 85b9b405cda5 -->
 ## Hvad den gør
 
 - **Hukommelse du kan se.** Det, den lærer, arkiveres under emner og projekter, med hvor det kom fra. Du retter det, eksporterer det eller får den til at glemme; privat tilstand forhindrer den i at lære.
 - **Arbejde, med godkendelse.** Opgaver med en tavle og en kalender, automatiseringer efter en tidsplan, ved hændelser eller på signerede webhooks, mailkonti, filer med versioner, delingslinks og en editor til tekst og kode. Alt med en effekt udenfor (sende, slette, bruge penge) venter på din beslutning.
 - **Dine egne tabeller.** Ansøgninger, kundeemner, lager, udgifter: de kolonner du vælger, vist som en tabel, kort, en kalender eller et diagram. Assistenten og dine automatiseringer udfylder dem, tæller i dem og tilføjer aldrig det samme to gange. CSV- og Excel-filer, og eksporter fra Notion og Airtable, kan importeres.
+- **Fra en optagelse til dens noter.** Vedhæft et møde eller en talebesked: hvad der bliver sagt, skrives ned med tidsangivelser, opsummeres
+  derefter med beslutninger og opgaver.
 - **Enhver model, rigtige budgetter.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, gateways som OpenRouter og Vercel AI Gateway, et dusin værter med åbne modeller, enhver OpenAI-kompatibel server, eller Ollama. Failover mellem modeller, priser du sætter, og forbrugsgrænser kontrolleret i databasen før hvert kald.
 - **Modeller du selv træner.** En lille model på en af dine tabeller, der først siger, om den gør det bedre end et gæt; en sprogmodel trænet i én opgave ud fra eksempler du har rettet; en robot der lærer at gå i en simulation. Alle tre fra en skærm, eller ved at spørge.
 - **Eller modeller på din egen hardware.** Med en knap downloader en administrator modeller, der kører på serveren: tekst, billeder, video, musik, tale. Hver siger, om din maskine kan køre den. Valgfri, og fraværende indtil du spørger.
@@ -136,7 +138,11 @@ fra hver enkelt, og hvad nogle af dem udelader fra den.
 - **Den lærer af sit arbejde.** Efter en svær anmodning gemmer den, hvad der virkede som en færdighed, og retter den færdighed, der førte den forkert. Ændringer anvender sig selv eller venter på dig, som du vælger, og enhver tidligere tekst kan sættes tilbage.
 - **Dybdegående research, inden for et budget.** Den søger på nettet og i videnskabelige artikler, læser PDF- og kontordokumenter, sender hjælpere sideløbende og rapporterer undervejs; hver anmodning kan have sit eget budget og tid, ændret mens den kører. Videnskabssæt (data, R, CAD, kemi, biologi…) giver dens værksted værktøjerne fra et felt.
 - **Roller og autonomi.** Roller siger, hvad hver person må gøre og bruge; tre tilstande, fra forsigtig til fri, bestemmer, hvor meget assistenten må gøre uden at spørge, og alt forbliver justerbart.
-- **Overalt hvor du er.** Webappen, en telefonapp, en browserudvidelse og en kommando til din terminal, parret direkte til din instans; 22 chat-apps, fra Telegram, WhatsApp, Signal, Slack, Teams og Matrix til IRC, XMPP, LINE, Zalo, Feishu og DingTalk; notifikationer i ntfy, Gotify, Pushover eller en signeret webhook fra dig; stemme i browseren eller på serveren. På 22 sprog, fra engelsk til arabisk, kinesisk og ukrainsk.
+- **Overalt, hvor du er.** Webappen, en telefonapp, en browserudvidelse og en kommando til din
+  terminal, parret direkte til din instans; det, du deler med den fra enhver app på din telefon; 22 chat-apps, fra Telegram, WhatsApp, Signal, Slack, Teams og Matrix til IRC,
+  XMPP, LINE, Zalo, Feishu og DingTalk; notifikationer i ntfy, Gotify, Pushover eller en signeret
+  webhook fra dig; tale i browseren eller på serveren. På 22 sprog, fra engelsk til arabisk,
+  kinesisk og ukrainsk.
 - **Bygget til at køre.** Et sundhedscenter, statistik, Prometheus-metrikker, signerede opdateringsmeddelelser, krypterede sikkerhedskopier og sikre gendannelser.
 
 <!-- from c2e7f31b28db -->
@@ -211,18 +217,18 @@ Installationsprogrammet skriver `.env` ved siden af `compose.yml` med tilfældig
 Alt andet er valgfrit og kan tilføjes senere: OpenID Connect til single sign-on, kodesandkassen, stemme, ClamAV, Telegram. Hver indstilling er
 beskrevet i [`.env.example`](.env.example); hemmeligheder kan også angives som filer (`*_FILE`). Modeludbydere, udgående e-mail, budgetter, lagerplads, personer og tilladelser indstilles i appen af en administrator.
 
-<!-- from ef17385cf844 -->
+<!-- from d6f550361e9b -->
 ## API og kommandolinje
 
-Alt, hvad appen gør, går gennem en dokumenteret HTTP API under `/api/v1`; hver instans serverer sit OpenAPI-dokument på `/api/openapi.json`. Personlige API-tokens lader scripts handle som dig:
+Alt, hvad appen gør, går gennem en dokumenteret HTTP-API under `/api/v1`; hver instans serverer sit OpenAPI-dokument på `/api/openapi.json`. Personlige API-tokens lader scripts handle som dig:
 
 ```sh
 curl -fsS -H "Authorization: Bearer $BRAGNAN_TOKEN" https://bragnan.example.org/api/v1/me
 ```
 
-På din computer åbner [en app](docs/guide/desktop.md) til Linux, Windows og macOS din Bragnan i et selvstændigt vindue med dens notifikationer og en genvej fra ethvert program. Din assistent kan også [arbejde på din egen computer](docs/guide/computers.md), i de mapper og med de programmer, du vælger der, og ingen andre steder.
+På din computer åbner [en app](docs/guide/desktop.md) til Linux, Windows og macOS din Bragnan i et selvstændigt vindue med dens notifikationer og en genvej fra ethvert program. Din assistent kan også [arbejde på din egen computer](docs/guide/computers.md), i de mapper og med de programmer, du vælger der, og ingen andre steder, og [i din egen browser](docs/guide/browser.md), på de websteder, du tillader én efter én.
 
-Fra en terminal på din computer taler `bragnan` med din assistent, sender den, hvad en pipe giver, besvarer dens spørgsmål og når dine filer, opgaver og indstillinger:
+Fra en terminal på din computer taler `bragnan` med din assistent, sender den, hvad en pipe giver, svarer på dens spørgsmål og får adgang til dine filer, opgaver og indstillinger:
 
 ```sh
 journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"

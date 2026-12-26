@@ -126,12 +126,13 @@ Es liest 24 davon: **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, Gemin
 OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan und  
 Chatbox. Was du hast, wird kurz zuvor gesichert, ein Import kann rückgängig gemacht werden, und Automatisierungen kommen pausiert an. Das ursprüngliche Archiv wird verschlüsselt aufbewahrt, bis du es löschst. Der [Leitfaden](docs/guide/import-from-another-assistant.md) erklärt, wie du die Datei von jedem einzelnen bekommst und was einige davon nicht enthalten.
 
-<!-- from 06c2e9ef8575 -->
+<!-- from 85b9b405cda5 -->
 ## Was es macht
 
 - **Gedächtnis, das du sehen kannst.** Was es lernt, wird unter Themen und Projekten abgelegt, mit Herkunftsangabe. Du korrigierst es, exportierst es oder lässt es vergessen; der Privatmodus verhindert, dass es lernt.
 - **Arbeit, mit Freigabe.** Aufgaben mit einem Board und einem Kalender, Automatisierungen nach Zeitplan, bei Ereignissen oder bei signierten Webhooks, E-Mail-Konten, Dateien mit Versionen, Freigabelinks und ein Editor für Text und Code. Alles mit einer Wirkung nach außen (Senden, Löschen, Ausgeben) wartet auf deine Entscheidung.
 - **Eigene Tabellen.** Bewerbungen, Interessenten, Lagerbestand, Ausgaben: die Spalten, die du wählst, angezeigt als Tabelle, Karten, Kalender oder Diagramm. Der Assistent und deine Automatisierungen füllen sie, zählen darin und fügen nie dasselbe zweimal hinzu. CSV- und Excel-Dateien sowie Exporte von Notion und Airtable kommen herein.
+- **Von der Aufnahme zu den Notizen.** Hänge ein Meeting oder eine Sprachnotiz an: Gesagtes wird mit Zeitstempeln verschriftlicht, dann zusammengefasst, mit Beschlüssen und Aufgaben.
 - **Jedes Modell, echte Budgets.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, Gateways wie OpenRouter und Vercel AI Gateway, ein Dutzend Hosts offener Modelle, jeder OpenAI-kompatible Server oder Ollama. Fallbacks zwischen Modellen, Preise, die du festlegst, und Ausgabenlimits, die vor jedem Aufruf in der Datenbank geprüft werden.
 - **Modelle, die du selbst trainierst.** Ein kleines Modell auf einer deiner Tabellen, das zuerst sagt, ob es besser ist als eine Schätzung; ein Sprachmodell, das eine Aufgabe aus von dir korrigierten Beispielen lernt; ein Roboter, der in einer Simulation laufen lernt. Alle drei von einem Bildschirm aus oder durch Fragen.
 - **Oder Modelle auf deiner eigenen Hardware.** Mit einem Knopf lädt ein Administrator Modelle herunter, die auf dem Server laufen: Text, Bilder, Video, Musik, Sprache. Jedes sagt, ob dein Rechner es ausführen kann. Optional und nicht vorhanden, bis du danach fragst.
@@ -144,7 +145,7 @@ Chatbox. Was du hast, wird kurz zuvor gesichert, ein Import kann rückgängig ge
 - **Es lernt aus seiner Arbeit.** Nach einer schwierigen Anfrage behält es, was funktioniert hat, als Skill und korrigiert den Skill, der es in die Irre geführt hat. Änderungen werden automatisch übernommen oder warten auf dich, wie du wählst, und jeder frühere Text kann wiederhergestellt werden.
 - **Tiefenrecherche, innerhalb eines Budgets.** Es durchsucht das Web und wissenschaftliche Arbeiten, liest PDFs und Office-Dokumente, sendet Helfer nebeneinander und berichtet unterwegs; jede Anfrage kann ihr eigenes Budget und ihre eigene Zeit haben, die während des Laufs geändert werden können. Wissenschaftskits (Daten, R, CAD, Chemie, Biologie…) geben seiner Werkstatt die Werkzeuge eines Fachgebiets.
 - **Rollen und Autonomie.** Rollen legen fest, was jede Person tun und ausgeben darf; drei Modi, von vorsichtig bis frei, legen fest, wie viel der Assistent ohne Nachfrage tun darf, und alles bleibt anpassbar.
-- **Überall, wo du bist.** Die Web-App, eine Telefon-App, eine Browsererweiterung und ein Befehl für dein Terminal, direkt mit deiner Instanz verbunden; 22 Chat-Apps, von Telegram, WhatsApp, Signal, Slack, Teams und Matrix bis IRC, XMPP, LINE, Zalo, Feishu und DingTalk; Benachrichtigungen in ntfy, Gotify, Pushover oder einem signierten Webhook von dir; Sprache im Browser oder auf dem Server. In 22 Sprachen, von Englisch bis Arabisch, Chinesisch und Ukrainisch.
+- **Überall, wo du bist.** Die Web-App, eine Telefon-App, eine Browsererweiterung und ein Befehl für dein Terminal, direkt mit deiner Instanz verbunden; was du aus jeder App deines Telefons mit ihm teilst; 22 Chat-Apps, von Telegram, WhatsApp, Signal, Slack, Teams und Matrix bis IRC, XMPP, LINE, Zalo, Feishu und DingTalk; Benachrichtigungen in ntfy, Gotify, Pushover oder einem signierten Webhook von dir; Sprache im Browser oder auf dem Server. In 22 Sprachen, von Englisch über Arabisch, Chinesisch und Ukrainisch.
 - **Gebaut, um betrieben zu werden.** Ein Gesundheitscenter, Statistiken, Prometheus-Metriken, signierte Update-Hinweise, verschlüsselte Sicherungen und sichere Wiederherstellungen.
 
 <!-- from c2e7f31b28db -->
@@ -218,22 +219,18 @@ Das Installationsprogramm schreibt `.env` neben `compose.yml` mit zufälligen Ge
 Alles andere ist optional und kann später dort hinzugefügt werden: OpenID Connect für Single Sign-On, die Code-Sandbox, Sprachfunktionen, ClamAV, Telegram. Jede Einstellung ist
 in [`.env.example`](.env.example) beschrieben; Geheimnisse können auch als Dateien angegeben werden (`*_FILE`). Modellanbieter, ausgehende E-Mails, Budgets, Speicher, Personen und Berechtigungen werden in der App von einem Administrator festgelegt.
 
-<!-- from ef17385cf844 -->
+<!-- from d6f550361e9b -->
 ## API und Kommandozeile
 
-Alles, was die App macht, läuft über eine dokumentierte HTTP-API unter `/api/v1`; jede Instanz stellt
-ihr OpenAPI-Dokument unter `/api/openapi.json` bereit. Persönliche API-Tokens erlauben Skripten, als du zu handeln:
+Alles, was die App tut, läuft über eine dokumentierte HTTP-API unter `/api/v1`; jede Instanz stellt ihr OpenAPI-Dokument unter `/api/openapi.json` bereit. Persönliche API-Tokens erlauben Skripten, in deinem Namen zu handeln:
 
 ```sh
 curl -fsS -H "Authorization: Bearer $BRAGNAN_TOKEN" https://bragnan.example.org/api/v1/me
 ```
 
-Auf deinem Computer öffnet [eine App](docs/guide/desktop.md) für Linux, Windows und macOS dein Bragnan in einem eigenen Fenster, mit
-seinen Benachrichtigungen und einer Verknüpfung aus jedem Programm. Dein Assistent kann auch [auf deinem eigenen
-Computer arbeiten](docs/guide/computers.md), in den Ordnern und mit den Programmen, die du dort auswählst, und nirgendwo sonst.
+Auf deinem Computer öffnet [eine App](docs/guide/desktop.md) für Linux, Windows und macOS dein Bragnan in einem eigenen Fenster, mit seinen Benachrichtigungen und einer Verknüpfung aus jedem Programm. Dein Assistent kann auch [auf deinem eigenen Computer arbeiten](docs/guide/computers.md), in den Ordnern und mit den Programmen, die du dort auswählst, und nirgendwo sonst, und [in deinem eigenen Browser](docs/guide/browser.md), auf den Seiten, die du einzeln erlaubst.
 
-Von einem Terminal deines Computers aus spricht `bragnan` mit deinem Assistenten, sendet ihm, was eine Pipe liefert, beantwortet seine
-Fragen und erreicht deine Dateien, Aufgaben und Einstellungen:
+Von einem Terminal deines Computers aus spricht `bragnan` mit deinem Assistenten, sendet ihm, was eine Pipe liefert, beantwortet seine Fragen und greift auf deine Dateien, Aufgaben und Einstellungen zu:
 
 ```sh
 journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
@@ -241,10 +238,7 @@ journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
 
 Siehe [Bragnan in einem Terminal](docs/guide/terminal.md).
 
-Der typisierte TypeScript-Client ist in [`packages/sdk`](packages/sdk). Der `bragnan`-Befehl im
-API-Container ist ein anderer und deckt ab, was ein Betreiber braucht: `doctor`, Migrationen, Setup-Links, Konten,
-Hintergrundjobs, Schlüsselrotation. Siehe [Die API](docs/reference/api.md) und
-[Der bragnan-Befehl](docs/operations/cli.md).
+Der typisierte TypeScript-Client befindet sich in [`packages/sdk`](packages/sdk). Der `bragnan`-Befehl im API-Container ist ein anderer und deckt ab, was ein Operator benötigt: `doctor`, Migrationen, Setup-Links, Konten, Hintergrundjobs, Schlüsselrotation. Siehe [Die API](docs/reference/api.md) und [Der bragnan-Befehl](docs/operations/cli.md).
 
 <!-- from a399e0c7781b -->
 ## Fehlerbehebung

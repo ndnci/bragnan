@@ -143,6 +143,8 @@ from each one, and what some of them leave out of it.
 - **Tables of your own.** Applications, prospects, stock, expenses: the columns you choose, shown as a table, cards, a
   calendar or a chart. The assistant and your automations fill them, count in them and never add the same thing twice.
   CSV and Excel files, and exports of Notion and Airtable, come in.
+- **From a recording to its notes.** Attach a meeting or a voice memo: what is said is written down with its times, then
+  summed up, with what was decided and the tasks to do.
 - **Any model, real budgets.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, gateways such as
   OpenRouter and Vercel AI Gateway, a dozen hosts of open models, any OpenAI-compatible server, or
   Ollama. Fallbacks between models, prices you set, and spending
@@ -177,7 +179,7 @@ from each one, and what some of them leave out of it.
 - **Roles and autonomy.** Roles say what each person may do and spend; three modes, from careful
   to free, set how much the assistant may do without asking, and everything stays adjustable.
 - **Everywhere you are.** The web app, a phone app, a browser extension and a command for your
-  terminal, paired straight to your instance; 22 chat apps, from Telegram, WhatsApp, Signal, Slack, Teams and Matrix to IRC,
+  terminal, paired straight to your instance; what you share with it from any app of your phone; 22 chat apps, from Telegram, WhatsApp, Signal, Slack, Teams and Matrix to IRC,
   XMPP, LINE, Zalo, Feishu and DingTalk; notifications in ntfy, Gotify, Pushover or a signed
   webhook of yours; voice in the browser or on the server. In 22 languages, from English to Arabic,
   Chinese and Ukrainian.
