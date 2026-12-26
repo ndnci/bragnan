@@ -1,7 +1,19 @@
 "use client";
 
-import { Alert, Badge, Button, Checkbox, CopyButton, NumberInput, TextInput } from "@mantine/core";
-import { IconAlertTriangle, IconCheck, IconCopy, IconFolder, IconKey, IconServer } from "@tabler/icons-react";
+import { Alert, Badge, Button, Checkbox, CopyButton, NumberInput, Radio, TextInput } from "@mantine/core";
+import {
+  IconAlertTriangle,
+  IconCheck,
+  IconCopy,
+  IconFolder,
+  IconKey,
+  IconMessage,
+  IconPlayerPlay,
+  IconSearch,
+  IconServer,
+  IconSparkles,
+  IconTrash,
+} from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
 import { assistantBrands } from "@/lib/brands";
@@ -11,12 +23,16 @@ import {
   useCancelAgentImportRemote,
   useCreateAgentImportRemote,
   useFetchAgentImportRemote,
+  useStartAgentImportRemote,
   type AgentImportHostKey,
   type AgentImportRemote,
   type NewAgentImportRemote,
 } from "@/lib/api";
 import { ApiError } from "@bragnan/sdk";
+import { useOffered } from "@/lib/access";
+import { confirmAction } from "@/lib/confirm";
 import { errorMessage, fieldErrors } from "@/lib/errors";
+import { useUi } from "@/lib/store";
 import { ServiceMark } from "../BrandLogo";
 import { DisabledReason } from "../Explain";
 import { OpenOption } from "./OptionsSettings";
@@ -33,7 +49,18 @@ const FOLDERS = [
   "picoclaw",
   "path",
 ] as const;
-type FolderChoice = (typeof FOLDERS)[number];
+type FolderChoice = (typeof FOLDERS)[number] | "unknown";
+type Way = NonNullable<NewAgentImportRemote["mode"]>;
+type Freedom = NonNullable<NewAgentImportRemote["freedom"]>;
+
+/** What was written for a server, to try the other way without writing it again. */
+type Draft = Pick<AgentImportRemote, "host" | "port" | "user" | "folder" | "path">;
+
+/** The switch of the instance (contracts/features.json). */
+const ASSISTANT = "import_assistant";
+
+/** Failures the assistant can sort out by looking at the server. */
+const IT_CAN_HELP = new Set(["remote_failed", "not_from_an_agent"]);
 
 /** Codes of the `ssh` field the server answers with, each with its own explanation. */
 const SSH_ERRORS = new Set([
@@ -46,14 +73,29 @@ const SSH_ERRORS = new Set([
   "too_large",
   "timeout",
   "not_waiting",
+  "one_at_a_time",
 ]);
 
-/** My Bragnan → Import → From a server (ADR-0057): this instance fetches the folder over SSH. */
+/**
+ * My Bragnan → Import → From a server (ADR-0057): this instance fetches the folder over SSH, or the assistant takes
+ * care of the server (ADR-0181).
+ */
 export function SshImport({ onFetched }: { onFetched: (id: string) => void }) {
   const remotes = useAgentImportRemotes();
+  const [again, setAgain] = useState<Draft | null>(null);
   if (remotes.isPending) return <ListSkeleton rows={2} />;
-  const waiting = remotes.data?.[0];
-  return waiting ? <Steps key={waiting.id} remote={waiting} onFetched={onFetched} /> : <NewRemoteForm />;
+  const working = remotes.data?.find((r) => r.status === "working");
+  const waiting = remotes.data?.find((r) => r.status === "waiting");
+  return (
+    <div className="flex flex-col gap-4">
+      {working && <Working remote={working} />}
+      {waiting ? (
+        <Steps key={waiting.id} remote={waiting} onFetched={onFetched} onAsk={() => setAgain(waiting)} />
+      ) : (
+        <NewRemoteForm key={again ? "again" : "new"} again={again} busy={Boolean(working)} />
+      )}
+    </div>
+  );
 }
 
 function useSshError() {
@@ -67,15 +109,27 @@ function useSshError() {
   };
 }
 
-function NewRemoteForm() {
+function NewRemoteForm({ again, busy }: { again: Draft | null; busy: boolean }) {
   const t = useTranslations("agentImports.ssh");
   const tc = useTranslations();
   const create = useCreateAgentImportRemote();
-  const [host, setHost] = useState("");
-  const [port, setPort] = useState<number>(22);
-  const [user, setUser] = useState("");
-  const [folder, setFolder] = useState<FolderChoice>("openclaw");
-  const [path, setPath] = useState("");
+  const offered = useOffered(ASSISTANT);
+  const [way, setWay] = useState<Way>(again ? "assistant" : "simple");
+  const [freedom, setFreedom] = useState<Freedom>("ask");
+  const [host, setHost] = useState(again?.host ?? "");
+  const [port, setPort] = useState<number>(again?.port ?? 22);
+  const [user, setUser] = useState(again?.user ?? "");
+  const [folder, setFolder] = useState<FolderChoice>(again?.folder ?? "openclaw");
+  const [path, setPath] = useState(again?.folder === "path" ? again.path : "");
+  const asked = offered && way === "assistant";
+  const folders: FolderChoice[] = asked ? ["unknown", ...FOLDERS] : [...FOLDERS];
+  const choose = (to: Way) => {
+    setWay(to);
+    // The assistant finds it; the simple way has to be told.
+    if (to === "assistant" && !path) setFolder("unknown");
+    if (to === "simple" && folder === "unknown") setFolder("openclaw");
+  };
+  const sshError = useSshError();
   const fields = create.error ? fieldErrors(create.error, tc) : {};
 
   const submit = (e: FormEvent) => {
@@ -86,6 +140,8 @@ function NewRemoteForm() {
       user: user.trim(),
       folder,
       path: folder === "path" ? path.trim() : null,
+      mode: asked ? "assistant" : "simple",
+      freedom,
     };
     create.mutate(body);
   };
@@ -93,6 +149,17 @@ function NewRemoteForm() {
   return (
     <form className="flex flex-col gap-3" onSubmit={submit}>
       <p className="m-0 text-xs text-muted">{t("intro")}</p>
+      {offered && (
+        <Radio.Group value={way} onChange={(v) => choose(v as Way)} label={t("way.title")}>
+          <div className="mt-2 grid gap-2 sm:grid-cols-2">
+            {(["simple", "assistant"] as const).map((w) => (
+              <div key={w} className="rounded-xl border border-line px-3 py-2 has-[:checked]:border-accent">
+                <Radio value={w} label={t(`way.${w}.name`)} description={t(`way.${w}.about`)} />
+              </div>
+            ))}
+          </div>
+        </Radio.Group>
+      )}
       <div className="grid gap-3 sm:grid-cols-[1fr_7rem]">
         <TextInput
           label={t("server")}
@@ -127,11 +194,13 @@ function NewRemoteForm() {
         label={t("folder")}
         value={folder}
         onChange={(v) => setFolder((v as FolderChoice | null) ?? "openclaw")}
-        data={FOLDERS.map((f) => ({
+        data={folders.map((f) => ({
           value: f,
           label: t(`folders.${f}`),
           icon:
-            f === "path" ? (
+            f === "unknown" ? (
+              <IconSearch size={18} stroke={1.6} aria-hidden="true" />
+            ) : f === "path" ? (
               <IconFolder size={18} stroke={1.6} aria-hidden="true" />
             ) : (
               <ServiceMark brand={assistantBrands[f]} name={t(`folders.${f}`)} />
@@ -151,26 +220,101 @@ function NewRemoteForm() {
           spellCheck={false}
         />
       )}
-      {create.error && Object.keys(fields).length === 0 && (
+      {asked && (
+        <>
+          <Radio.Group value={freedom} onChange={(v) => setFreedom(v as Freedom)} label={t("freedom.title")}>
+            <div className="mt-2 flex flex-col gap-2">
+              {(["ask", "alone"] as const).map((f) => (
+                <Radio
+                  key={f}
+                  value={f}
+                  label={t(`freedom.${f}.name`)}
+                  description={t(`freedom.${f}.about`)}
+                />
+              ))}
+            </div>
+          </Radio.Group>
+          <Alert color="yellow" icon={<IconAlertTriangle size={16} />}>
+            {t(freedom === "alone" ? "freedom.alone.care" : "freedom.ask.care")}
+          </Alert>
+        </>
+      )}
+      {create.error && Object.keys(fields).every((f) => f === "ssh") && (
         <Alert color="red" icon={<IconAlertTriangle size={16} />}>
-          {errorMessage(create.error, tc)}
+          {sshError(create.error)}
         </Alert>
       )}
-      <Button
-        type="submit"
-        className="self-start"
-        leftSection={<IconKey size={16} />}
-        loading={create.isPending}
-      >
-        {t("makeKey")}
-      </Button>
-      <small className="text-[11px] text-muted">{t("noPassword")}</small>
+      <DisabledReason reason={asked && busy ? t("errors.one_at_a_time") : null}>
+        <Button
+          type="submit"
+          className="self-start"
+          leftSection={<IconKey size={16} />}
+          disabled={asked && busy}
+          loading={create.isPending}
+        >
+          {t("makeKey")}
+        </Button>
+      </DisabledReason>
+      <small className="text-[11px] text-muted">{t(asked ? "noPasswordAssistant" : "noPassword")}</small>
     </form>
   );
 }
 
-function Steps({ remote, onFetched }: { remote: AgentImportRemote; onFetched: (id: string) => void }) {
+const whereOf = (remote: AgentImportRemote) =>
+  `${remote.user}@${remote.host}${remote.port === 22 ? "" : `:${remote.port}`}`;
+
+/** The server the assistant is taking care of: its conversation, and the way to stop it. */
+function Working({ remote }: { remote: AgentImportRemote }) {
+  const t = useTranslations("agentImports.ssh.working");
+  const go = useUi((s) => s.go);
+  const cancel = useCancelAgentImportRemote();
+  const last = remote.run_id;
+  return (
+    <Alert color="blue" icon={<IconSparkles size={16} />} title={t("title", { where: whereOf(remote) })}>
+      <div className="flex flex-col gap-3">
+        <span>{t("about")}</span>
+        <div className="flex flex-wrap gap-2">
+          {last && (
+            <Button
+              size="xs"
+              leftSection={<IconMessage size={14} />}
+              onClick={() => go({ panel: null, request: last })}
+            >
+              {t("open")}
+            </Button>
+          )}
+          <Button
+            size="xs"
+            variant="default"
+            leftSection={<IconTrash size={14} />}
+            loading={cancel.isPending}
+            onClick={async () => {
+              if (await confirmAction({ message: t("stopConfirm"), confirmLabel: t("stop") }))
+                cancel.mutate(remote.id);
+            }}
+          >
+            {t("stop")}
+          </Button>
+        </div>
+      </div>
+    </Alert>
+  );
+}
+
+function Steps({
+  remote,
+  onFetched,
+  onAsk,
+}: {
+  remote: AgentImportRemote;
+  onFetched: (id: string) => void;
+  onAsk: () => void;
+}) {
   const t = useTranslations("agentImports.ssh");
+  const offered = useOffered(ASSISTANT);
+  const openRequest = useUi((s) => s.openRequest);
+  const start = useStartAgentImportRemote();
+  const assistant = remote.mode === "assistant";
   const format = useFormatter();
   const sshError = useSshError();
   const hostKey = useAgentImportHostKey();
@@ -181,7 +325,8 @@ function Steps({ remote, onFetched }: { remote: AgentImportRemote; onFetched: (i
   const [error, setError] = useState<string | null>(
     remote.error && SSH_ERRORS.has(remote.error) ? t(`errors.${remote.error}`) : null,
   );
-  const where = `${remote.user}@${remote.host}${remote.port === 22 ? "" : `:${remote.port}`}`;
+  const [failed, setFailed] = useState(remote.error ?? "");
+  const where = whereOf(remote);
 
   const check = () => {
     setError(null);
@@ -191,17 +336,39 @@ function Steps({ remote, onFetched }: { remote: AgentImportRemote; onFetched: (i
   const go = () => {
     if (!key) return;
     setError(null);
-    fetch.mutate(
-      { id: remote.id, hostKey: key.fingerprint },
-      { onSuccess: (i) => onFetched(i.id), onError: (e) => setError(sshError(e)) },
-    );
+    setFailed("");
+    const onError = (e: unknown) => {
+      setError(sshError(e));
+      setFailed((e instanceof ApiError && e.fields[0]?.code) || "");
+    };
+    if (assistant) {
+      const text = t(remote.folder === "unknown" ? "start.askUnknown" : "start.ask", {
+        host: remote.host,
+        path: remote.path,
+      });
+      start.mutate(
+        { id: remote.id, hostKey: key.fingerprint, text },
+        {
+          onSuccess: ({ run }) =>
+            openRequest({ id: run.id, question: text, conversationId: run.conversation_id }),
+          onError,
+        },
+      );
+      return;
+    }
+    fetch.mutate({ id: remote.id, hostKey: key.fingerprint }, { onSuccess: (i) => onFetched(i.id), onError });
+  };
+  /** The same server, by the other way: this key can only archive a folder, another one is made. */
+  const ask = () => {
+    onAsk();
+    cancel.mutate(remote.id);
   };
 
   return (
     <div className="flex flex-col gap-4">
       <p className="m-0 flex items-center gap-2 text-[13px]">
         <IconServer size={16} aria-hidden />
-        <span>{t("reading", { path: remote.path, where })}</span>
+        <span>{assistant ? t("start.reading", { where }) : t("reading", { path: remote.path, where })}</span>
       </p>
       <Step n={1} title={t("allow.title")}>
         <p className="m-0 text-xs text-muted">{t("allow.intro", { user: remote.user })}</p>
@@ -227,7 +394,13 @@ function Steps({ remote, onFetched }: { remote: AgentImportRemote; onFetched: (i
             })}
           </small>
         </div>
-        <p className="m-0 text-xs text-muted">{t("allow.restricted")}</p>
+        {assistant ? (
+          <Alert color="yellow" icon={<IconAlertTriangle size={16} />}>
+            {t("allow.open", { user: remote.user })}
+          </Alert>
+        ) : (
+          <p className="m-0 text-xs text-muted">{t("allow.restricted")}</p>
+        )}
       </Step>
       <Step n={2} title={t("verify.title")}>
         <p className="m-0 text-xs text-muted">{t("verify.intro")}</p>
@@ -258,12 +431,19 @@ function Steps({ remote, onFetched }: { remote: AgentImportRemote; onFetched: (i
           </>
         )}
       </Step>
-      <Step n={3} title={t("fetch.title")}>
-        <p className="m-0 text-xs text-muted">{t("fetch.intro")}</p>
+      <Step n={3} title={t(assistant ? "start.title" : "fetch.title")}>
+        <p className="m-0 text-xs text-muted">
+          {assistant ? t(`start.intro.${remote.freedom}`) : t("fetch.intro")}
+        </p>
         <div className="flex flex-wrap gap-2">
           <DisabledReason reason={!key || !same ? t("fetch.needs") : null}>
-            <Button disabled={!key || !same} loading={fetch.isPending} onClick={go}>
-              {fetch.isPending ? t("fetch.running") : t("fetch.go")}
+            <Button
+              disabled={!key || !same}
+              loading={fetch.isPending || start.isPending}
+              leftSection={assistant && <IconPlayerPlay size={16} />}
+              onClick={go}
+            >
+              {assistant ? t("start.go") : fetch.isPending ? t("fetch.running") : t("fetch.go")}
             </Button>
           </DisabledReason>
           <Button
@@ -279,6 +459,18 @@ function Steps({ remote, onFetched }: { remote: AgentImportRemote; onFetched: (i
       {error && (
         <Alert color="red" icon={<IconAlertTriangle size={16} />}>
           {error}
+          {offered && !assistant && IT_CAN_HELP.has(failed) && (
+            <Button
+              size="xs"
+              variant="light"
+              className="mt-2 flex"
+              leftSection={<IconSparkles size={14} />}
+              loading={cancel.isPending}
+              onClick={ask}
+            >
+              {t("start.offer")}
+            </Button>
+          )}
         </Alert>
       )}
       {error === t("errors.not_allowed") && <OpenOption section="network" allow />}

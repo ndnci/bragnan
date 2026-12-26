@@ -351,7 +351,7 @@ fn waiting(totals: &HashMap<&'static str, usize>) -> Vec<Step> {
         .collect()
 }
 
-/// Starts a previewed import, one that failed, one that was undone, or one that left something aside, with the
+/// Starts a previewed import, one that failed, one that was undone, or one that left something or a key aside, with the
 /// secrets the person ticked, what stays in the archive and what Bragnan reads of it afterwards (ADR-0056). The
 /// worker does it, and passes over what this import had already made.
 pub async fn start(
@@ -371,9 +371,10 @@ pub async fn start(
         ));
     }
     let (status, kept, more): (String, bool, bool) = sqlx::query_as(
-        "SELECT status, EXISTS (SELECT 1 FROM kept_files a WHERE a.id = i.id),
+        r#"SELECT status, EXISTS (SELECT 1 FROM kept_files a WHERE a.id = i.id),
                 coalesce(jsonb_array_length(report->'left_out') > 0, false)
-         FROM agent_imports i WHERE i.id = $1 FOR UPDATE",
+                    OR coalesce(report @> '{"secrets": [{"outcome": "not_chosen"}]}', false)
+         FROM agent_imports i WHERE i.id = $1 FOR UPDATE"#,
     )
     .bind(id)
     .fetch_optional(&mut *tx)
@@ -429,10 +430,11 @@ pub async fn start(
 /// Does the whole of an import that [`start`] recorded. What it cannot import is in its report; an error
 /// here is one of the server, and a later try goes on from where this one stopped.
 pub async fn carry_out(x: &Imports, scope: Scope, id: Uuid) -> Result<(), Error> {
-    let (status, asked, saved): (String, serde_json::Value, Option<Uuid>) = {
+    let (status, asked, saved, unknown): (String, serde_json::Value, Option<Uuid>, bool) = {
         let mut tx = x.db.scoped(scope).await?;
         sqlx::query_as(
-            "SELECT status, coalesce(asked, '{}'::jsonb), backup_id FROM agent_imports WHERE id = $1",
+            "SELECT status, coalesce(asked, '{}'::jsonb), backup_id, platform = 'other' FROM agent_imports
+             WHERE id = $1",
         )
         .bind(id)
         .fetch_optional(&mut *tx)
@@ -446,7 +448,7 @@ pub async fn carry_out(x: &Imports, scope: Scope, id: Uuid) -> Result<(), Error>
     }
     let asked: Asked = serde_json::from_value(asked).map_err(Error::internal)?;
     let dir = unpacked(x, scope, id).await?;
-    let mut found = super::scan_dir(dir.clone())
+    let mut found = super::scan_dir(dir.clone(), unknown)
         .await?
         .ok_or_else(|| Error::new(ErrorKind::Internal, "the archive is no longer recognized"))?;
     let left_out = super::leave_out(&mut found, &asked.skip);

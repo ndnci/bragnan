@@ -217,6 +217,11 @@ impl Configured {
                         scanning: cfg.files.clamav_addr.is_some(),
                     },
                 })
+                .with_old_server(&bragnan_agent::imports::remote::Access::from_config(
+                    cfg,
+                    envelope.clone(),
+                    files.clone(),
+                ))
                 .with_mail(bragnan_mail::Settings {
                     private_hosts: cfg.mail_private_hosts.clone(),
                     oauth: oauth.clone(),

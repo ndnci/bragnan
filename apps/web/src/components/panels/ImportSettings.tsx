@@ -16,6 +16,7 @@ import {
   IconArchive,
   IconBrain,
   IconDownload,
+  IconKey,
   IconFileImport,
   IconListDetails,
   IconTrash,
@@ -100,14 +101,22 @@ export function ImportSettings() {
     );
   const again = (item: AgentImport) =>
     start(item, item.asked?.secrets ?? [], item.asked?.digest ?? NOT_READ, item.asked?.skip ?? []);
-  /** One of the things left aside, from the same archive. A reading that was stopped stays so. */
-  const alsoImport = (item: AgentImport, part: AgentImportPart) =>
+  /** More of the same archive: what stays aside is `skip`. A reading that was stopped stays so. */
+  const more = (item: AgentImport, secrets: AgentImportChoice[], skip: AgentImportPart[]) =>
     start(
       item,
-      item.asked?.secrets ?? [],
+      [...(item.asked?.secrets ?? []), ...secrets],
       item.digest.status === "cancelled" ? NOT_READ : (item.asked?.digest ?? NOT_READ),
-      (item.report?.left_out ?? []).map((l) => l.part).filter((p) => p !== part),
+      skip,
     );
+  const leftOut = (item: AgentImport) => (item.report?.left_out ?? []).map((l) => l.part);
+  const alsoImport = (item: AgentImport, part: AgentImportPart) =>
+    more(
+      item,
+      [],
+      leftOut(item).filter((p) => p !== part),
+    );
+  const alsoKeep = (item: AgentImport, secrets: AgentImportChoice[]) => more(item, secrets, leftOut(item));
 
   return (
     <div className="flex flex-col gap-4">
@@ -135,6 +144,7 @@ export function ImportSettings() {
           item={current}
           onSteps={() => setSteps(true)}
           onAlso={(part) => alsoImport(current, part)}
+          onKeys={(secrets) => alsoKeep(current, secrets)}
           onRetry={() => again(current)}
           retrying={run.isPending}
         />
@@ -454,6 +464,74 @@ function Held({ item, place }: { item: AgentImport; place: ImportPlace }) {
   }
 }
 
+type Chosen = Record<string, AgentImportChoice>;
+
+const allOf = (secrets: AgentImport["preview"]["secrets"], chosen: Chosen): Chosen =>
+  Object.fromEntries(secrets.map((s) => [s.id, chosen[s.id] ?? { id: s.id, as_provider: false }]));
+
+/** The keys and passwords found, to tick one by one or all at once. */
+function KeysToTick({
+  secrets,
+  chosen,
+  onChange,
+}: {
+  secrets: AgentImport["preview"]["secrets"];
+  chosen: Chosen;
+  onChange: (chosen: Chosen) => void;
+}) {
+  const t = useTranslations("agentImports");
+  const kept = Object.keys(chosen).length;
+  const set = (id: string, choice: AgentImportChoice | null) => {
+    const { [id]: _, ...others } = chosen;
+    onChange(choice ? { ...others, [id]: choice } : others);
+  };
+  return (
+    <>
+      <Checkbox
+        checked={kept === secrets.length}
+        indeterminate={kept > 0 && kept < secrets.length}
+        onChange={(e) => onChange(e.currentTarget.checked ? allOf(secrets, chosen) : {})}
+        label={<b className="text-[13px] font-medium">{t("preview.allSecrets")}</b>}
+      />
+      <ul className="m-0 flex list-none flex-col gap-2 p-0">
+        {secrets.map((s) => (
+          <li key={s.id} className="flex flex-col gap-1 rounded-xl border border-line bg-surface px-3 py-2">
+            <Checkbox
+              checked={Boolean(chosen[s.id])}
+              onChange={(e) => set(s.id, e.currentTarget.checked ? { id: s.id, as_provider: false } : null)}
+              label={
+                <span className="text-[13px]">
+                  <b className="font-medium">{s.name}</b> <code className="text-[11px]">{s.masked}</code>
+                </span>
+              }
+              description={`${t(`kinds.${s.kind}`)} · ${s.source}`}
+            />
+            {s.provider && chosen[s.id] && (
+              <Switch
+                className="ms-8"
+                size="xs"
+                checked={chosen[s.id]?.as_provider ?? false}
+                onChange={(e) => set(s.id, { id: s.id, as_provider: e.currentTarget.checked })}
+                label={
+                  <span className="inline-flex items-center gap-1.5">
+                    <ProviderMark kind={s.provider} size={14} />
+                    {t("preview.asProvider", { provider: t(`providers.${s.provider}`) })}
+                  </span>
+                }
+              />
+            )}
+            {s.channel && (
+              <small className="ms-8 text-[11px] text-muted">
+                {t("preview.channel", { channel: t(`channels.${s.channel}`) })}
+              </small>
+            )}
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
 function PreviewCard({
   item,
   starting,
@@ -473,20 +551,8 @@ function PreviewCard({
   const [chosen, setChosen] = useState<Record<string, AgentImportChoice>>(() =>
     Object.fromEntries(p.secrets.map((s) => [s.id, { id: s.id, as_provider: false }])),
   );
-  const toggle = (id: string, on: boolean) =>
-    setChosen((c) => {
-      const next = { ...c };
-      if (on) next[id] = { id, as_provider: false };
-      else delete next[id];
-      return next;
-    });
   const kept = Object.keys(chosen).length;
-  const keepAll = (on: boolean) =>
-    setChosen(
-      on
-        ? Object.fromEntries(p.secrets.map((s) => [s.id, chosen[s.id] ?? { id: s.id, as_provider: false }]))
-        : {},
-    );
+  const keepAll = (on: boolean) => setChosen(on ? allOf(p.secrets, chosen) : {});
   const [skip, setSkip] = useState<AgentImportPart[]>([]);
   const comes = (part: AgentImportPart) => !skip.includes(part);
   const conversationsTotal = p.digest.conversations.length;
@@ -561,53 +627,7 @@ function PreviewCard({
       {p.secrets.length > 0 && (
         <Section title={t("preview.secrets")} count={p.secrets.length}>
           <p className="m-0 text-xs text-muted">{t("preview.secretsIntro")}</p>
-          <Checkbox
-            checked={kept === p.secrets.length}
-            indeterminate={kept > 0 && kept < p.secrets.length}
-            onChange={(e) => keepAll(e.currentTarget.checked)}
-            label={<b className="text-[13px] font-medium">{t("preview.allSecrets")}</b>}
-          />
-          <ul className="m-0 flex list-none flex-col gap-2 p-0">
-            {p.secrets.map((s) => (
-              <li
-                key={s.id}
-                className="flex flex-col gap-1 rounded-xl border border-line bg-surface px-3 py-2"
-              >
-                <Checkbox
-                  checked={Boolean(chosen[s.id])}
-                  onChange={(e) => toggle(s.id, e.currentTarget.checked)}
-                  label={
-                    <span className="text-[13px]">
-                      <b className="font-medium">{s.name}</b> <code className="text-[11px]">{s.masked}</code>
-                    </span>
-                  }
-                  description={`${t(`kinds.${s.kind}`)} · ${s.source}`}
-                />
-                {s.provider && chosen[s.id] && (
-                  <Switch
-                    className="ms-8"
-                    size="xs"
-                    checked={chosen[s.id]?.as_provider ?? false}
-                    onChange={(e) => {
-                      const on = e.currentTarget.checked;
-                      setChosen((c) => ({ ...c, [s.id]: { id: s.id, as_provider: on } }));
-                    }}
-                    label={
-                      <span className="inline-flex items-center gap-1.5">
-                        <ProviderMark kind={s.provider} size={14} />
-                        {t("preview.asProvider", { provider: t(`providers.${s.provider}`) })}
-                      </span>
-                    }
-                  />
-                )}
-                {s.channel && (
-                  <small className="ms-8 text-[11px] text-muted">
-                    {t("preview.channel", { channel: t(`channels.${s.channel}`) })}
-                  </small>
-                )}
-              </li>
-            ))}
-          </ul>
+          <KeysToTick secrets={p.secrets} chosen={chosen} onChange={setChosen} />
         </Section>
       )}
       <Section title={t("digest.choose")} count={estimate.pieces}>
@@ -700,12 +720,14 @@ function ReportCard({
   item,
   onSteps,
   onAlso,
+  onKeys,
   onRetry,
   retrying,
 }: {
   item: AgentImport;
   onSteps: () => void;
   onAlso: (part: AgentImportPart) => void;
+  onKeys: (secrets: AgentImportChoice[]) => void;
   onRetry: () => void;
   retrying: boolean;
 }) {
@@ -740,6 +762,8 @@ function ReportCard({
   const cards = cardsOfReport(item);
   const aside = Object.entries(r.aside).filter(([, count]) => count > 0) as [keyof typeof r.aside, number][];
   const skillErrors = r.skills.filter((s) => s.error);
+  const notChosen = new Set(r.secrets.filter((s) => s.outcome === "not_chosen").map((s) => s.id));
+  const leftKeys = item.preview.secrets.filter((s) => notChosen.has(s.id));
   return (
     <Card
       id="agent-import-report"
@@ -813,10 +837,58 @@ function ReportCard({
       {r.secrets.length > 0 && (
         <Section title={t("preview.secrets")} count={r.secrets.length}>
           <Paths rows={r.secrets.map((s) => ({ path: s.name, detail: t(`outcomes.${s.outcome}`) }))} />
+          {leftKeys.length > 0 && item.archive_bytes != null && (
+            <LeftKeys secrets={leftKeys} saving={retrying} onKeep={onKeys} />
+          )}
         </Section>
       )}
       <KeptArchive item={item} />
     </Card>
+  );
+}
+
+/** The keys and passwords nobody ticked, such as after an import the assistant did (ADR-0181). */
+function LeftKeys({
+  secrets,
+  saving,
+  onKeep,
+}: {
+  secrets: AgentImport["preview"]["secrets"];
+  saving: boolean;
+  onKeep: (secrets: AgentImportChoice[]) => void;
+}) {
+  const t = useTranslations("agentImports");
+  const [open, setOpen] = useState(false);
+  const [chosen, setChosen] = useState<Chosen>({});
+  const kept = Object.values(chosen);
+  if (!open)
+    return (
+      <Button
+        size="xs"
+        variant="light"
+        className="self-start"
+        leftSection={<IconKey size={14} />}
+        onClick={() => setOpen(true)}
+      >
+        {t("report.keys.choose")}
+      </Button>
+    );
+  return (
+    <>
+      <p className="m-0 text-xs text-muted">{t("preview.secretsIntro")}</p>
+      <KeysToTick secrets={secrets} chosen={chosen} onChange={setChosen} />
+      <DisabledReason reason={kept.length === 0 ? t("report.keys.none") : null}>
+        <Button
+          size="xs"
+          className="self-start"
+          disabled={kept.length === 0}
+          loading={saving}
+          onClick={() => onKeep(kept)}
+        >
+          {t("report.keys.keep")}
+        </Button>
+      </DisabledReason>
+    </>
   );
 }
 

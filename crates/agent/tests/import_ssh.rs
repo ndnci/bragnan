@@ -2,15 +2,19 @@
 //! Imports over SSH (ADR-0057) against a real SSH server: an in-process russh server on a local
 //! port that speaks the whole protocol (key exchange, host key, public key authentication, exec)
 //! and, like an `authorized_keys` line with a forced command, archives the OpenClaw fixture
-//! folder only for the import's key and only for the expected command.
+//! folder only for the import's key and only for the expected command. For the assistant (ADR-0181) the key is held
+//! to no command: the server then answers as one would.
 
 mod common;
 
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
 
-use bragnan_agent::imports::remote::{self, Folder, NewRemote, Settings};
-use bragnan_agent::imports::{Imports, Platform};
+use bragnan_agent::approvals::{self, Remember};
+use bragnan_agent::imports::remote::{self, Access, Folder, Freedom, NewRemote, Remote, Settings};
+use bragnan_agent::imports::{self, AgentImport, Choice, Imports, Platform, digest};
+use bragnan_agent::runs::{self, StartRun};
+use bragnan_agent::tools::{Registry, old_server};
 use bragnan_core::config::Mode;
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::testing::fresh_db;
@@ -20,6 +24,8 @@ use russh::keys::ssh_key::private::Ed25519Keypair;
 use russh::keys::{HashAlg, PrivateKey};
 use russh::server::{self as ssh, Auth, Msg, Server as _, Session, VerifiedPublicKey};
 use russh::{Channel, ChannelId};
+use serde_json::{Value, json};
+use tokio_util::sync::CancellationToken;
 use uuid::Uuid;
 
 fn fixture() -> PathBuf {
@@ -65,6 +71,8 @@ struct Seen {
     allowed: Option<String>,
     auth_attempts: usize,
     commands: Vec<String>,
+    /// The line of the key names no command.
+    open: bool,
 }
 
 #[derive(Clone)]
@@ -111,13 +119,25 @@ impl ssh::Handler for OldServer {
         session: &mut Session,
     ) -> Result<(), Self::Error> {
         let command = String::from_utf8_lossy(data).into_owned();
-        self.seen.lock().unwrap().commands.push(command.clone());
+        let open = {
+            let mut seen = self.seen.lock().unwrap();
+            seen.commands.push(command.clone());
+            seen.open
+        };
         session.channel_success(channel)?;
+        if open && command.contains("/journal") {
+            // It goes on until it is stopped.
+            return Ok(());
+        }
         // The forced command of the line: only this folder, whatever is asked.
         if archives(&command, "'.openclaw'") {
             for chunk in self.folder.chunks(16 * 1024) {
                 session.data(channel, bytes::Bytes::copy_from_slice(chunk))?;
             }
+            session.exit_status_request(channel, 0)?;
+        } else if open {
+            let said = "NAME=ada\nTELEGRAM_BOT_TOKEN=123456:sesame\n";
+            session.data(channel, bytes::Bytes::from_static(said.as_bytes()))?;
             session.exit_status_request(channel, 0)?;
         } else {
             session.exit_status_request(channel, 2)?;
@@ -187,6 +207,8 @@ fn openclaw(port: u16) -> NewRemote {
         user: "ada".into(),
         folder: Folder::Openclaw,
         path: None,
+        mode: Default::default(),
+        freedom: Default::default(),
     }
 }
 
@@ -370,6 +392,8 @@ async fn what_the_person_types_is_checked_before_a_key_is_made() {
         user: user.into(),
         folder,
         path: path.map(Into::into),
+        mode: Default::default(),
+        freedom: Default::default(),
     };
     for (req, field) in [
         (bad("-oProxyCommand=id", "ada", Folder::Hermes, None), "host"),
@@ -408,4 +432,336 @@ async fn what_the_person_types_is_checked_before_a_key_is_made() {
         .await
         .unwrap();
     assert_eq!(count, 1);
+}
+
+/// An old server the assistant takes care of, and what the person answers.
+struct Moving {
+    w: World,
+    seen: Arc<Mutex<Seen>>,
+    access: Access,
+    registry: Registry,
+    server: Remote,
+}
+
+impl Moving {
+    async fn new(freedom: Freedom) -> Self {
+        let w = world().await;
+        let (port, host_key, seen) = old_server().await;
+        let access = Access {
+            stores: w.x.stores.clone(),
+            env: common::env(),
+            mode: Mode::Test,
+            limits: w.x.limits,
+            private_hosts: vec![format!("127.0.0.1:{port}")],
+            max_upload: 50 * 1024 * 1024,
+        };
+        let req = NewRemote {
+            folder: Folder::Unknown,
+            mode: remote::Mode::Assistant,
+            freedom,
+            ..openclaw(port)
+        };
+        let r = remote::create(&w.db, &w.x.env, w.me, &req).await.unwrap();
+        // No forced command, everything else as strict.
+        assert!(r.authorized_key.starts_with("restrict,expiry-time=\""));
+        assert!(!r.authorized_key.contains("command=") && r.command.is_empty());
+        let settings = Settings {
+            private_hosts: access.private_hosts.clone(),
+            max_bytes: access.max_upload,
+        };
+        // Its key is not for the other way.
+        let e = remote::fetch(&w.x, &settings, w.me, r.id, &host_key)
+            .await
+            .unwrap_err();
+        assert_eq!(e.fields[0].field, "mode");
+        // It is only given to a conversation once the server let the key in.
+        let e = remote::begin(&w.db, &w.x.env, &settings, w.me, r.id, &host_key)
+            .await
+            .unwrap_err();
+        assert_eq!(code(&e), "key_refused");
+        let e = begins(&w, r.id, "x").await.unwrap_err();
+        assert_eq!(code(&e), "not_waiting");
+        let public = russh::keys::PublicKey::from_openssh(&r.public_key).unwrap();
+        {
+            let mut seen = seen.lock().unwrap();
+            seen.allowed = Some(public.fingerprint(HashAlg::Sha256).to_string());
+            seen.open = true;
+        }
+        let server = remote::begin(&w.db, &w.x.env, &settings, w.me, r.id, &host_key)
+            .await
+            .unwrap();
+        assert_eq!(server.status, "waiting");
+        Self {
+            registry: Registry::builtin().with_old_server(&access),
+            w,
+            seen,
+            access,
+            server,
+        }
+    }
+
+    fn commands(&self) -> Vec<String> {
+        self.seen.lock().unwrap().commands.clone()
+    }
+
+    async fn now(&self) -> Remote {
+        let mut tx = self.w.db.scoped(self.w.me).await.unwrap();
+        remote::get(&mut tx, self.server.id).await.unwrap()
+    }
+
+    async fn says(&self, conversation: Uuid, text: &str) -> Uuid {
+        let (run, _) = runs::start(
+            &self.w.db,
+            self.w.me,
+            StartRun {
+                text: text.into(),
+                conversation_id: Some(conversation),
+                ..StartRun::default()
+            },
+        )
+        .await
+        .unwrap();
+        run.id
+    }
+
+    /// Carries the request out; returns its status and what waits for the person.
+    async fn goes(&self, run: Uuid) -> (String, Vec<approvals::Approval>) {
+        let (db, me) = (&self.w.db, self.w.me);
+        let job = runs::RunJob {
+            run_id: run,
+            tenant_id: me.tenant_id,
+            user_id: me.user_id,
+        };
+        let embedders = bragnan_agent::memory::Embedders::new(
+            common::env(),
+            Mode::Test,
+            std::env::temp_dir().join("bragnan-no-models"),
+        );
+        let cancel = CancellationToken::new();
+        bragnan_agent::executor::execute(
+            db,
+            &common::env(),
+            Mode::Test,
+            &self.registry,
+            &embedders,
+            &job,
+            &cancel,
+        )
+        .await
+        .unwrap();
+        let mut tx = db.scoped(me).await.unwrap();
+        let status = runs::get(&mut tx, run).await.unwrap().status;
+        let waiting = approvals::list_pending(&mut tx).await.unwrap();
+        (status, waiting)
+    }
+
+    /// What the steps of every request kept.
+    async fn kept(&self) -> String {
+        let rows: Vec<String> = sqlx::query_scalar("SELECT to_jsonb(s)::text FROM run_steps s")
+            .fetch_all(self.w.db.system())
+            .await
+            .unwrap();
+        rows.join("\n")
+    }
+}
+
+async fn begins(w: &World, server: Uuid, text: &str) -> Result<runs::Run, Error> {
+    let input = StartRun {
+        text: text.into(),
+        new_topic: true,
+        moving: Some(server),
+        ..StartRun::default()
+    };
+    runs::start(&w.db, w.me, input).await.map(|(run, _)| run)
+}
+
+fn asks(tool: &str, args: Value) -> String {
+    format!("Go on [[tool:{tool} {args}]]")
+}
+
+#[tokio::test]
+async fn the_assistant_looks_by_itself_and_asks_before_it_changes_anything() {
+    let m = Moving::new(Freedom::Ask).await;
+    let look = |words: &[&str]| asks(old_server::LOOK, json!({ "command": words }));
+    let run = begins(&m.w, m.server.id, &look(&["cat", "~/.openclaw/openclaw.json"]))
+        .await
+        .unwrap();
+    assert_eq!(run.purpose.as_deref(), Some("moving"));
+    let (status, waiting) = m.goes(run.id).await;
+    assert_eq!((status.as_str(), waiting.len()), ("succeeded", 0));
+    let now = m.now().await;
+    assert_eq!((now.status.as_str(), now.run_id), ("working", Some(run.id)));
+    assert!(m.commands().last().unwrap().contains(".openclaw/openclaw.json"));
+    // What looks like a key never reaches the model, nor what is kept.
+    let kept = m.kept().await;
+    assert!(kept.contains("NAME=ada") && !kept.contains("sesame"), "{kept}");
+
+    // What is not looking, or reads a file of keys, is not run, whatever the model calls it.
+    let before = m.commands().len();
+    for words in [
+        &["rm", "-rf", "~/.openclaw"][..],
+        &["cat", "~/.openclaw/.env"],
+        &["find", "/srv", "-delete"],
+        &["sh", "-c", "cat x"],
+    ] {
+        let run = m.says(run.conversation_id, &look(words)).await;
+        let (status, waiting) = m.goes(run).await;
+        assert_eq!((status.as_str(), waiting.len()), ("succeeded", 0), "{words:?}");
+    }
+    assert_eq!(m.commands().len(), before);
+
+    // A change waits for the person, who reads the whole command.
+    let pause = json!({ "command": ["systemctl", "--user", "stop", "openclaw"], "why": "To pause it." });
+    let changes = m
+        .says(run.conversation_id, &asks(old_server::CHANGE, pause))
+        .await;
+    let (status, waiting) = m.goes(changes).await;
+    assert_eq!((status.as_str(), waiting.len()), ("waiting_user", 1));
+    assert_eq!(m.commands().len(), before);
+    let shown = serde_json::to_string(&waiting[0]).unwrap();
+    assert!(shown.contains("systemctl --user stop openclaw"), "{shown}");
+    assert!(shown.contains("ada@127.0.0.1"), "{shown}");
+    let def = m.registry.get(old_server::CHANGE).map(|t| t.def());
+    approvals::decide(&m.w.db, m.w.me, waiting[0].id, true, Remember::Once, def)
+        .await
+        .unwrap();
+    assert_eq!(m.goes(changes).await.0, "succeeded");
+    assert!(
+        m.commands()
+            .last()
+            .unwrap()
+            .contains("systemctl --user stop openclaw")
+    );
+
+    // Another conversation has none of this, and a second server waits.
+    let elsewhere = common::run_job(&m.w.db, m.w.me, &look(&["ls", "~"])).await;
+    let count = m.commands().len();
+    m.goes(elsewhere.run_id).await;
+    assert_eq!(m.commands().len(), count);
+    let another = NewRemote {
+        mode: remote::Mode::Assistant,
+        ..openclaw(22)
+    };
+    let e = remote::create(&m.w.db, &m.w.x.env, m.w.me, &another)
+        .await
+        .unwrap_err();
+    assert_eq!(code(&e), "one_at_a_time");
+
+    // Once it leaves, the key is gone and the conversation is an ordinary one.
+    let leaves = m
+        .says(run.conversation_id, &asks(old_server::LEAVE, json!({})))
+        .await;
+    assert_eq!(m.goes(leaves).await.0, "succeeded");
+    let (version, sealed, status) = key_columns(&m.w.db, m.server.id).await;
+    assert_eq!((version, sealed, status.as_str()), (None, None, "finished"));
+    let after = m.says(run.conversation_id, "Thank you").await;
+    let mut tx = m.w.db.scoped(m.w.me).await.unwrap();
+    assert_eq!(runs::get(&mut tx, after).await.unwrap().purpose, None);
+}
+
+#[tokio::test]
+async fn it_does_alone_what_is_undone_as_easily_and_brings_the_folder_without_its_keys() {
+    let m = Moving::new(Freedom::Alone).await;
+    let pause = json!({ "command": ["systemctl", "--user", "stop", "openclaw"], "why": "To pause it." });
+    let run = begins(&m.w, m.server.id, &asks(old_server::CHANGE, pause))
+        .await
+        .unwrap();
+    let (status, waiting) = m.goes(run.id).await;
+    assert_eq!((status.as_str(), waiting.len()), ("succeeded", 0));
+    assert!(m.commands().last().unwrap().contains("stop openclaw"));
+    // Anything else still asks.
+    let deletes = json!({ "command": ["rm", "-r", "~/.openclaw"], "why": "No longer needed." });
+    let asked = m
+        .says(run.conversation_id, &asks(old_server::CHANGE, deletes))
+        .await;
+    let (status, waiting) = m.goes(asked).await;
+    assert_eq!((status.as_str(), waiting.len()), ("waiting_user", 1));
+    approvals::decide(&m.w.db, m.w.me, waiting[0].id, false, Remember::Once, None)
+        .await
+        .unwrap();
+    m.goes(asked).await;
+    assert!(m.commands().iter().all(|c| !c.contains("rm -r")));
+
+    let bring = asks(old_server::FETCH, json!({ "folder": "~/.openclaw" }));
+    let fetches = m.says(run.conversation_id, &bring).await;
+    let imported = async {
+        loop {
+            tokio::time::sleep(std::time::Duration::from_millis(100)).await;
+            let mut tx = m.w.db.scoped(m.w.me).await.unwrap();
+            let all = imports::list(&mut tx).await.unwrap();
+            tx.commit().await.unwrap();
+            if let Some(i) = all.iter().find(|i| i.status == "running") {
+                imports::job::carry_out(&m.w.x, m.w.me, i.id).await.unwrap();
+                break i.id;
+            }
+        }
+    };
+    let ((status, waiting), id) = tokio::join!(m.goes(fetches), imported);
+    assert_eq!((status.as_str(), waiting.len()), ("succeeded", 0));
+    assert_eq!(m.now().await.import_id, Some(id));
+    let get = async || -> AgentImport {
+        let mut tx = m.w.db.scoped(m.w.me).await.unwrap();
+        imports::get(&mut tx, id).await.unwrap()
+    };
+    let done = get().await;
+    assert_eq!(
+        (done.status.as_str(), done.platform),
+        ("done", Platform::Openclaw)
+    );
+    let report = done.report.unwrap();
+    assert!(!report.secrets.is_empty() && report.secrets.iter().all(|s| s.outcome == "not_chosen"));
+
+    // The person ticks one of the keys afterwards, from the same archive.
+    let choice = Choice {
+        id: report.secrets[0].id.clone(),
+        as_provider: false,
+    };
+    imports::start(&m.w.x, m.w.me, id, &[choice], &digest::Choice::default(), &[])
+        .await
+        .unwrap();
+    imports::job::carry_out(&m.w.x, m.w.me, id).await.unwrap();
+    let kept = get().await.report.unwrap();
+    assert_eq!(kept.secrets.iter().filter(|s| s.outcome == "vault").count(), 1);
+    assert_eq!(kept.check.map(|c| c.whole), Some(true));
+}
+
+#[tokio::test]
+async fn a_command_is_stopped_and_there_is_an_end_to_them() {
+    let m = Moving::new(Freedom::Ask).await;
+    begins(&m.w, m.server.id, "Look").await.unwrap();
+    let stop = CancellationToken::new();
+    let run = async |line: &str, limit: u64, stop: &CancellationToken| {
+        let limit = std::time::Duration::from_millis(limit);
+        remote::run(&m.w.db, &m.access, m.w.me, m.server.id, line, None, limit, stop).await
+    };
+    // Too long, then stopped by the person.
+    let heard = run("tail -f /journal", 200, &stop).await.unwrap();
+    assert_eq!(heard.code, None);
+    stop.cancel();
+    let heard = run("tail -f /journal", 60_000, &stop).await.unwrap();
+    assert_eq!(heard.code, None);
+    let stop = CancellationToken::new();
+    assert_eq!(run("ls", 5_000, &stop).await.unwrap().code, Some(0));
+
+    // Something that never works does not go on for ever.
+    sqlx::query("UPDATE agent_import_remotes SET commands = $2 WHERE id = $1")
+        .bind(m.server.id)
+        .bind(remote::MAX_COMMANDS)
+        .execute(m.w.db.system())
+        .await
+        .unwrap();
+    let before = m.commands().len();
+    let e = run("ls", 5_000, &stop).await.unwrap_err();
+    assert_eq!(code(&e), "too_many_commands");
+    let e = remote::bring(&m.w.db, &m.access, m.w.me, m.server.id, "~/.openclaw")
+        .await
+        .unwrap_err();
+    assert_eq!(code(&e), "too_many_commands");
+    assert_eq!(m.commands().len(), before);
+
+    // The person stops it: the key is gone at once.
+    let stopped = remote::cancel(&m.w.db, m.w.me, m.server.id).await.unwrap();
+    assert_eq!(stopped.status, "cancelled");
+    assert_eq!(key_columns(&m.w.db, m.server.id).await.1, None);
+    assert_eq!(code(&run("ls", 5_000, &stop).await.unwrap_err()), "not_waiting");
 }

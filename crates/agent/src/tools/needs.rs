@@ -48,6 +48,9 @@ pub fn needs(tool: &str) -> &'static [Capability] {
         "teach_model" => &[OwnModels],
         "card_issue" => &[Cards, Payments],
         "call_api" => &[Connect],
+        // The person's old server, and what comes from it (ADR-0181).
+        "old_server_look" | "old_server_change" | "old_server_leave" => &[Connect],
+        "old_server_fetch" => &[Connect, Write],
         // Reading a page without the browser is still reaching websites.
         "web_read" => &[Browser],
         "create_image" | "create_video" | "create_audio" => &[Media],
