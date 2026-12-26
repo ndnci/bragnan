@@ -9,6 +9,7 @@ import * as Notifications from "expo-notifications";
 import { QueryClient, QueryClientProvider, useQuery } from "@tanstack/react-query";
 import { useTranslations } from "use-intl";
 import { unwrap } from "@bragnan/sdk";
+import { useLive } from "@/board";
 import { AppProvider, useApp } from "@/state";
 import { I18n } from "@/i18n";
 import { LeaveDemo } from "@/ui/Demo";
@@ -115,7 +116,14 @@ function Navigation() {
           <Stack.Screen name="subject/[id]" options={{ title: t("inbox.notifications") }} />
         </Stack.Protected>
       </Stack>
+      {instance && <Live />}
       {instance && !demo && <WakeWatcher />}
     </>
   );
+}
+
+/** One stream for every screen of the instance in use. */
+function Live() {
+  useLive();
+  return null;
 }

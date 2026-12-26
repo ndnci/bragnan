@@ -6,7 +6,10 @@ its Conventional Commits.
 
 ## Unreleased
 
-Nothing yet.
+### Live
+- **Your inbox, your tables, your automations, your computers and the members of a space follow what changes at once**, on the web and on the
+  phone. They were read again every 5 to 30 seconds before, and the count of the inbox on the phone only when you came back to it. Nothing is
+  asked for while nothing changes, and no connection is added.
 
 ## 0.16.0 — 2026-12-26
 

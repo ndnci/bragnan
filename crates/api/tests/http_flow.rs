@@ -3366,6 +3366,11 @@ async fn subjects_and_reminders_belong_to_their_person() {
 
 /// The cards told by the next event of their stream.
 async fn next_board(body: &mut Body) -> Vec<Value> {
+    next_event(body, "board").await
+}
+
+/// The next event of this kind of the stream of the cards.
+async fn next_event<T: serde::de::DeserializeOwned>(body: &mut Body, kind: &str) -> T {
     let read = async {
         let mut text = String::new();
         while let Some(frame) = body.frame().await {
@@ -3377,7 +3382,11 @@ async fn next_board(body: &mut Body) -> Vec<Value> {
                 .find_map(|l| l.strip_prefix("data:"))
                 .filter(|_| text.ends_with("\n\n"))
             {
-                assert!(text.contains("event: board"), "{text}");
+                // Another kind, or a line that only keeps the connection open.
+                if !text.contains(&format!("event: {kind}\n")) {
+                    text.clear();
+                    continue;
+                }
                 return serde_json::from_str(data.trim()).unwrap();
             }
         }
@@ -3386,6 +3395,68 @@ async fn next_board(body: &mut Body) -> Vec<Value> {
     tokio::time::timeout(std::time::Duration::from_secs(10), read)
         .await
         .expect("the cards in time")
+}
+
+#[tokio::test]
+async fn what_changed_is_told_to_whom_it_concerns_and_to_nobody_else() {
+    let (app, db) = app().await;
+    let (cookie, _) = signed_in(&app, &db).await;
+    let mut stream = app
+        .clone()
+        .oneshot(
+            Request::get("/api/v1/runs/board/stream")
+                .header(header::COOKIE, &cookie)
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await
+        .unwrap()
+        .into_body();
+    assert_eq!(next_board(&mut stream).await, Vec::<Value>::new());
+
+    let (tenant, me, space): (uuid::Uuid, uuid::Uuid, uuid::Uuid) = sqlx::query_as(
+        "SELECT u.tenant_id, u.id, m.workspace_id FROM users u JOIN memberships m ON m.user_id = u.id LIMIT 1",
+    )
+    .fetch_one(db.system())
+    .await
+    .unwrap();
+    let told = |kind: &'static str| {
+        let pool = db.system().clone();
+        async move {
+            let table = uuid::Uuid::new_v4();
+            let sql = match kind {
+                "tables" => {
+                    "INSERT INTO data_tables (id, tenant_id, workspace_id, name, created_by) VALUES ($1, $2, $4, 'Plants', $3)"
+                }
+                _ => {
+                    "INSERT INTO notifications (id, tenant_id, user_id, kind, title) SELECT $1, $2, $3, 'task.reminder', 'Water them' WHERE $4::uuid IS NOT NULL"
+                }
+            };
+            sqlx::query(sql)
+                .bind(table)
+                .bind(tenant)
+                .bind(me)
+                .bind(space)
+                .execute(&pool)
+                .await
+                .unwrap();
+            table
+        }
+    };
+    // Somebody else's, and a space the person is not in: not a word.
+    sqlx::query("SELECT pg_notify('bragnan_changes', 'computers:p:' || gen_random_uuid()), pg_notify('bragnan_changes', 'people:s:' || gen_random_uuid())")
+        .execute(db.system())
+        .await
+        .unwrap();
+    told("inbox").await;
+    let table = told("tables").await;
+    let mut seen = serde_json::Map::new();
+    while !(seen.contains_key("inbox") && seen.contains_key("tables")) {
+        seen.extend(next_event::<serde_json::Map<String, Value>>(&mut stream, "changed").await);
+    }
+    // The stream says `all` once when the server has just begun to listen.
+    seen.remove("all");
+    assert_eq!(json!(seen), json!({ "inbox": [], "tables": [table] }));
 }
 
 #[tokio::test]

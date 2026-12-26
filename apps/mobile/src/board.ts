@@ -2,20 +2,33 @@
 import { useEffect, useState } from "react";
 import { AppState } from "react-native";
 import { useIsFocused } from "expo-router";
-import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  keepPreviousData,
+  useMutation,
+  useQuery,
+  useQueryClient,
+  type QueryKey,
+} from "@tanstack/react-query";
 import { unwrap } from "@bragnan/sdk";
 import { follow } from "@bragnan/client";
+import { changesOf, EVERYTHING, type ChangeKind, type Changes } from "@bragnan/client/changes";
 import { CARDS_AT_MOST, CARDS_AT_ONCE, isOver, joined, type RequestCard } from "@bragnan/client/cards";
 import { useApi, useApp } from "./state";
 
-/** Whether the person has this screen in front of them. */
-export function useInFront(): boolean {
-  const focused = useIsFocused();
+/** Whether the app is in front of the person. */
+function useActive(): boolean {
   const [active, setActive] = useState(AppState.currentState !== "background");
   useEffect(() => {
     const said = AppState.addEventListener("change", (s) => setActive(s === "active"));
     return () => said.remove();
   }, []);
+  return active;
+}
+
+/** Whether the person has this screen in front of them. */
+export function useInFront(): boolean {
+  const focused = useIsFocused();
+  const active = useActive();
   return focused && active;
 }
 
@@ -48,26 +61,48 @@ export function useSeen(kind: string, id: string | null | undefined) {
   }, [inFront, kind, id, unread, api, qc]);
 }
 
-/** The cards, the topic asked about last first, kept up to date while the screen is in front. */
-export function useCards(inFront: boolean): RequestCard[] {
+/** The cards, the topic asked about last first; `useLive` keeps them up to date. */
+export function useCards(): RequestCard[] {
   const api = useApi();
-  const { instance, session, streaming } = useApp();
-  const qc = useQueryClient();
-  const id = instance?.id;
+  const { instance } = useApp();
   const cards = useQuery({
-    queryKey: ["board", id],
+    queryKey: ["board", instance?.id],
     queryFn: () => unwrap(api.GET("/api/v1/runs/board")),
     retry: false,
   });
-  // An instance not updated yet has no cards: nothing to follow.
-  const known = cards.isSuccess;
+  return cards.data ?? [];
+}
+
+/** What is read again when something of a kind changed (ADR-0189). */
+const READ: Record<ChangeKind, QueryKey[]> = {
+  inbox: [["inbox"]],
+  automations: [["automations"]],
+  computers: [["settings"]],
+  people: [["me"]],
+  tables: [["tables"]],
+};
+
+/**
+ * Keeps what is on screen up to date while the app is in front, by one stream: the cards themselves, and the name
+ * of what else changed, which is read again then.
+ */
+export function useLive() {
+  const { instance, session, streaming } = useApp();
+  const qc = useQueryClient();
+  const active = useActive();
+  const id = instance?.id;
   useEffect(() => {
-    if (!inFront || !known || !session) return;
+    if (!active || !session) return;
     const ctl = new AbortController();
+    const again = (changes: Changes) => {
+      for (const kind of Object.keys(changes) as ChangeKind[])
+        for (const queryKey of READ[kind]) void qc.invalidateQueries({ queryKey });
+    };
     void follow(
       `${session.instance.url}/api/v1/runs/board/stream`,
       async () => ({ authorization: `Bearer ${await session.accessToken()}` }),
       (e) => {
+        if (e.event === "changed") return again(changesOf(e.data));
         if (e.event !== "board") return;
         try {
           qc.setQueryData(["board", id], JSON.parse(e.data) as RequestCard[]);
@@ -75,11 +110,11 @@ export function useCards(inFront: boolean): RequestCard[] {
           // Not what was expected: the cards stay as they are until the next event.
         }
       },
-      { f: streaming, signal: ctl.signal, stop: () => false },
+      // What changed before it was connected was not heard.
+      { f: streaming, signal: ctl.signal, stop: () => false, opened: () => again(EVERYTHING) },
     );
     return () => ctl.abort();
-  }, [inFront, known, session, streaming, qc, id]);
-  return cards.data ?? [];
+  }, [active, session, streaming, qc, id]);
 }
 
 /** The cards and those further down the list, asked for as the person goes there (ADR-0119). */
