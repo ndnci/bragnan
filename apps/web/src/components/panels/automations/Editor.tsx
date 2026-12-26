@@ -235,7 +235,7 @@ export function AutomationEditor({
       }
     >
       <form className="flex flex-col gap-4" onSubmit={submit}>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <TextInput
             size="xs"
             label={t("fields.name")}
@@ -256,7 +256,7 @@ export function AutomationEditor({
           />
         </div>
 
-        <fieldset className="m-0 flex flex-col gap-3 border-0 p-0">
+        <fieldset className="m-0 flex min-w-0 flex-col gap-3 border-0 p-0">
           <legend className="mb-2 p-0 text-xs font-semibold">{t("fields.when")}</legend>
           <SegmentedControl
             size="xs"
@@ -282,7 +282,7 @@ export function AutomationEditor({
               {mode === "simple" ? (
                 <SimpleBuilder simple={simple} onChange={setSimple} onFreq={setSimpleFreq} />
               ) : (
-                <div className="grid gap-3 sm:grid-cols-[160px_1fr]">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-[160px_1fr]">
                   <Select
                     size="xs"
                     label={t("fields.syntax")}
@@ -327,7 +327,7 @@ export function AutomationEditor({
           )}
 
           {trigger === "event" && (
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <Select
                 size="xs"
                 label={t("fields.event")}
@@ -412,7 +412,7 @@ export function AutomationEditor({
           )}
         </fieldset>
 
-        <fieldset className="m-0 flex flex-col gap-3 border-0 p-0">
+        <fieldset className="m-0 flex min-w-0 flex-col gap-3 border-0 p-0">
           <legend className="mb-2 p-0 text-xs font-semibold">{t("fields.what")}</legend>
           <SegmentedControl
             size="xs"
@@ -521,7 +521,7 @@ export function AutomationEditor({
           onChange={(e) => setOptions(e.currentTarget.checked)}
         />
         {options && (
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <Select
               size="xs"
               label={t("fields.concurrency")}
