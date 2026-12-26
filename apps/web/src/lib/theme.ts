@@ -33,6 +33,12 @@ const dark: MantineColorsTuple = [
 /** Mantine's own heights of a field or a button, by size (pixels). */
 const FIELD_HEIGHT: Record<string, number> = { xs: 30, sm: 36, md: 42, lg: 50, xl: 60 };
 
+/**
+ * An open window holds the page behind it still. By itself it also refuses two fingers, so that a page already
+ * zoomed in on a phone stays zoomed in until the window closes, with parts of it out of reach.
+ */
+const removeScrollProps = { allowPinchZoom: true };
+
 export const theme = createTheme({
   primaryColor: "accent",
   colors: { accent, dark },
@@ -55,6 +61,9 @@ export const theme = createTheme({
         innerLabel: { display: "flex", alignItems: "center", justifyContent: "center" },
       }),
     }),
+    // Under these names, every window and drawer takes it, those made of their parts too (LargeWindow).
+    ModalRoot: { defaultProps: { removeScrollProps } },
+    DrawerRoot: { defaultProps: { removeScrollProps } },
     Modal: {
       defaultProps: {
         radius: "xl",

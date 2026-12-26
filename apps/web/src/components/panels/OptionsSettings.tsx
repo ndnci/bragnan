@@ -65,6 +65,7 @@ import { opens } from "@/lib/access";
 import { useInstanceSettings, useMe, type InstanceSetting } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
 import { useHour } from "@/lib/hour";
+import { layoutOf } from "@/lib/layouts";
 import {
   AMOUNTS,
   asLines,
@@ -76,6 +77,7 @@ import {
 } from "@/lib/instanceOptions";
 import { useUi } from "@/lib/store";
 import { useRelativeTime } from "@/lib/time";
+import { LayoutPicture } from "../layouts/LayoutPicture";
 import { InfoBadge } from "../Explain";
 import { OptionForm, OptionRemoval } from "./options/OptionForm";
 import { SignalLink } from "./options/SignalLink";
@@ -389,6 +391,7 @@ function Now({ setting: s }: { setting: InstanceSetting }) {
   const field = s.fields[0];
   if (!field) return null;
   const value = field.value ?? "";
+  if (s.id === "home_layout") return <NowLayout id={value} />;
   if (field.kind === "list") {
     const lines = asLines(value).split("\n").filter(Boolean);
     return lines.length === 0 ? (
@@ -413,6 +416,20 @@ function Now({ setting: s }: { setting: InstanceSetting }) {
           : t(`amounts.${amount}`, { n: Number(value) })
         : value;
   return said ? <small className="mt-1 block text-xs text-ink [overflow-wrap:anywhere]">{said}</small> : null;
+}
+
+/** What it looks like, as in My Bragnan. */
+function NowLayout({ id }: { id: string }) {
+  const t = useTranslations("settings.layout");
+  const layout = layoutOf(id, undefined);
+  return (
+    <div className="mt-2 flex items-center gap-3">
+      <div className="w-24 shrink-0">
+        <LayoutPicture layout={layout} phone={false} />
+      </div>
+      <span className="text-[13px] font-medium">{t(`names.${layout.id}`)}</span>
+    </div>
+  );
 }
 
 /** For an administrator, beside a text saying that something is not set up: the screen where it is. */

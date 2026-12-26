@@ -945,6 +945,11 @@
       "account": "Bragnan bölümlerim",
       "admin": "Yönetim bölümleri"
     },
+    "sections": {
+      "all": "Tüm bölümler",
+      "search": "Bir ayar ara",
+      "none": "Eşleşen ayar yok."
+    },
     "sandbox": {
       "title": "Kod kum havuzu",
       "intro": "Asistanın yazdığı programları bu örnekteki herkes için çalıştırdığı yerdir. Aşağıdaki her özellik istediğiniz zaman kapatılabilir.",

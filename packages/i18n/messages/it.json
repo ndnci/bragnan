@@ -945,6 +945,11 @@
       "account": "Sezioni di Il mio Bragnan",
       "admin": "Sezioni dell’amministrazione"
     },
+    "sections": {
+      "all": "Tutte le sezioni",
+      "search": "Cerca un'impostazione",
+      "none": "Nessuna impostazione corrisponde."
+    },
     "sandbox": {
       "title": "Sandbox del codice",
       "intro": "Dove l'assistente esegue i programmi che scrive, per tutti su questa istanza. Ogni funzione qui sotto si può disattivare in qualsiasi momento.",

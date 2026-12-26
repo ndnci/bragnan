@@ -945,6 +945,11 @@
       "account": "Mine Bragnan-seksjoner",
       "admin": "Administrasjonsseksjoner"
     },
+    "sections": {
+      "all": "Alle seksjoner",
+      "search": "Søk etter en innstilling",
+      "none": "Ingen innstilling samsvarer."
+    },
     "sandbox": {
       "title": "Kodesandkasse",
       "intro": "Der assistenten kjører programmene den skriver, for alle på denne instansen. Hver funksjon nedenfor kan slås av når som helst.",

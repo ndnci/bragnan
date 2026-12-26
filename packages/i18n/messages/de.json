@@ -945,6 +945,11 @@
       "account": "Bereiche von Mein Bragnan",
       "admin": "Bereiche der Verwaltung"
     },
+    "sections": {
+      "all": "Alle Abschnitte",
+      "search": "Einstellung suchen",
+      "none": "Keine passende Einstellung."
+    },
     "sandbox": {
       "title": "Code-Sandbox",
       "intro": "Hier führt der Assistent die Programme aus, die er schreibt, für alle auf dieser Instanz. Jede Funktion unten lässt sich jederzeit abschalten.",

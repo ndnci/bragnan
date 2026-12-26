@@ -945,6 +945,11 @@
       "account": "My Bragnan sections",
       "admin": "Administration sections"
     },
+    "sections": {
+      "all": "All sections",
+      "search": "Search a setting",
+      "none": "No setting matches."
+    },
     "sandbox": {
       "title": "Code sandbox",
       "intro": "Where the assistant runs the programs it writes, for everyone on this instance. Each feature below can be turned off at any time.",

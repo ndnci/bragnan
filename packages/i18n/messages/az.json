@@ -945,6 +945,11 @@
       "account": "Mənim Bragnan bölmələrim",
       "admin": "İdarəetmə bölmələri"
     },
+    "sections": {
+      "all": "Bütün bölmələr",
+      "search": "Tənzimləmə axtarın",
+      "none": "Uyğun tənzimləmə tapılmadı"
+    },
     "sandbox": {
       "title": "Kod qum qutusu",
       "intro": "Köməkçinin yazdığı proqramları bu nüsxədəki hər kəs üçün işlətdiyi yer. Aşağıdakı hər bir xüsusiyyət istənilən vaxt söndürülə bilər.",
