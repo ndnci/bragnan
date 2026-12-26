@@ -6682,6 +6682,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/players": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The addresses the pages of this instance may show in a frame: the players of videos and sounds of other platforms. Public: the policy of every page says the same. */
+        get: operations["listPlayers"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/private-requests": {
         parameters: {
             query?: never;
@@ -15256,6 +15273,8 @@ export interface components {
             /** @description What their role lets them do on this instance, and spend (ADR-0096). */
             role: components["schemas"]["MyRole"];
             user: components["schemas"]["UserDto"];
+            /** @description The PeerTube servers whose videos play in an answer, while `outside_media` is on (ADR-0180). */
+            video_sites: string[];
             workspaces: components["schemas"]["WorkspaceDto"][];
         };
         MemberBackup: {
@@ -16513,6 +16532,10 @@ export interface components {
         PlatformUpdateRequest: {
             /** @description One of the releases of `getUpdates`. */
             version: string;
+        };
+        Players: {
+            /** @description The addresses of the players an answer can open; none while `outside_media` is off. */
+            origins: string[];
         };
         /** @enum {string} */
         PredictionStatus: "queued" | "ready" | "failed";
@@ -37013,6 +37036,25 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listPlayers: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Players"];
                 };
             };
         };

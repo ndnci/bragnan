@@ -14,7 +14,7 @@ use serde_json::{Value, json};
 use tokio::sync::OnceCell;
 
 use crate::channel::{About, Channel, ChatChannel, Fut, Hook, HookReply};
-use crate::{Api, Inbound, Kind, Outgoing, hex, short_label, unavailable, with_long_labels};
+use crate::{Api, Attached, Inbound, Kind, Outgoing, hex, short_label, unavailable, with_long_labels};
 
 pub static ABOUT: About = About {
     id: "viber",
@@ -26,6 +26,7 @@ pub static ABOUT: About = About {
     link: "link {code}",
     stop: "unlink",
     slash: "",
+    files: true,
     window_hours: None,
     // Messages a person did not answer recently are paid for.
     batches: true,
@@ -116,6 +117,12 @@ impl Viber {
                     text: text.to_owned(),
                 },
             },
+            (Some("picture" | "video" | "file"), caption) => {
+                let file = Attached::new(m["media"].as_str())
+                    .map(|f| f.named(m["file_name"].as_str()).sized(m["size"].as_u64()));
+                let name = sender["name"].as_str().unwrap_or_default();
+                Kind::said(name, caption.unwrap_or_default(), file.into_iter().collect())
+            }
             _ => Kind::Other,
         };
         Some(Inbound {
@@ -221,6 +228,15 @@ impl ChatChannel for Viber {
         }
         let event: Value = serde_json::from_slice(hook.body).map_err(|_| Error::field("body", "invalid"))?;
         Ok(HookReply::Updates(Self::parse(&event).into_iter().collect()))
+    }
+
+    fn fetch<'a>(
+        &'a self,
+        _from: &'a str,
+        file: &'a Attached,
+        max: usize,
+    ) -> Fut<'a, Result<Vec<u8>, Error>> {
+        Box::pin(async move { crate::media::at_address(&file.id, self.api.policy(), "Viber", max).await })
     }
 
     fn check(&self) -> Fut<'_, Result<(), Error>> {

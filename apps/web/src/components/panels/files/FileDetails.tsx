@@ -36,6 +36,7 @@ import {
 import { useOffered } from "@/lib/access";
 import { fieldErrors } from "@/lib/errors";
 import { useUi } from "@/lib/store";
+import { useSure } from "@/lib/useSure";
 import { DisabledReason, InfoBadge, SubmitButton } from "../../Explain";
 import { CopyLine } from "../../CopyLine";
 import { FormActions, FormModal } from "../../FormModal";
@@ -351,6 +352,7 @@ function Versions({ file: f }: { file: FileEntry }) {
   const notify = useNotify();
   const qc = useQueryClient();
   const versions = useFileVersions(f.id);
+  const sure = useSure();
   const restore = useRestoreFileVersion();
   const remove = useDeleteFileVersion();
   const [progress, setProgress] = useState<number | null>(null);
@@ -440,7 +442,9 @@ function Versions({ file: f }: { file: FileEntry }) {
                           aria-label={t("versions.restoreNamed", { n: v.version })}
                           loading={restore.isPending}
                           onClick={() =>
-                            restore.mutate({ id: f.id, version: v.version }, { onError: notify.error })
+                            void sure("fileVersion", { n: String(v.version) }, () =>
+                              restore.mutate({ id: f.id, version: v.version }, { onError: notify.error }),
+                            )
                           }
                         >
                           <IconRestore size={16} aria-hidden="true" />
@@ -484,6 +488,7 @@ function Links({ file: f }: { file: FileEntry }) {
   const format = useFormatter();
   const notify = useNotify();
   const links = useFileLinks(f.id);
+  const sure = useSure();
   const revoke = useRevokeFileLink();
   const [adding, setAdding] = useState(false);
   const [created, setCreated] = useState<string | null>(null);
@@ -546,7 +551,9 @@ function Links({ file: f }: { file: FileEntry }) {
                       color="gray"
                       aria-label={t("links.revoke")}
                       loading={revoke.isPending}
-                      onClick={() => revoke.mutate(l.id, { onError: notify.error })}
+                      onClick={() =>
+                        void sure("fileLink", {}, () => revoke.mutate(l.id, { onError: notify.error }))
+                      }
                     >
                       <IconLinkOff size={16} aria-hidden="true" />
                     </ActionIcon>

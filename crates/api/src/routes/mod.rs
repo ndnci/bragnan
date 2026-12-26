@@ -53,6 +53,7 @@ pub mod outgoing;
 pub mod pairing;
 pub mod passkeys;
 pub mod platform;
+pub mod players;
 pub mod proposals;
 pub mod providers;
 pub mod purchases;

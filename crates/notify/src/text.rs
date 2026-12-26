@@ -309,6 +309,19 @@ pub struct ChatTexts {
     pub reply_number: &'static str,
     /// The chat is encrypted and the assistant cannot read it (Matrix).
     pub encrypted: &'static str,
+    /// A sticker, a place…: what is read where files are.
+    pub not_read: &'static str,
+    /// `{max}` files at a time, `{count}` left out.
+    pub too_many_files: &'static str,
+    /// `{max}`: megabytes; `{url}`: the instance.
+    pub file_too_big: &'static str,
+    /// `{name}`: the file, or the chat app when it has none; `{url}`: the instance.
+    pub file_failed: &'static str,
+    /// `{url}`: where the voice is chosen.
+    pub no_voice: &'static str,
+    /// `{error}`
+    pub voice_failed: &'static str,
+    pub heard_nothing: &'static str,
     pub commands: CommandTexts,
 }
 

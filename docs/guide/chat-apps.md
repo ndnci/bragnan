@@ -39,6 +39,23 @@ WhatsApp, Messenger and WeCom let a business write to you only within 24 hours o
 there. After that, your notifications stay in your inbox until you write again (WhatsApp may still
 send a short notice when your administrator set one up).
 
+## Voice messages, pictures and files
+
+Send them as you would to anyone, with a few words beside them or right after: several pictures sent together
+are one request.
+
+- **A voice message** is written down, and what was understood is shown before the answer (not where each message
+  counts against an allowance). It is listened to with what you chose in **My Bragnan → Voice**, or by the voice
+  models of your instance when it has some. Bragnan never picks a paid service by itself: when nothing can
+  listen, it says so and gives the link to choose. The recording is not kept.
+- **Pictures and files** are put in **Files → From chats**, where you delete them like any other. A model that
+  sees pictures looks at them; documents are read like those you attach in the app.
+- 20 MB for each file and 10 files at a time at most. For more, use the app.
+
+This works in Telegram, WhatsApp, Discord, Slack, Mattermost, Rocket.Chat, Zulip, Matrix, Google Chat, Messenger,
+LINE, Viber, text messages (pictures only, where the operator carries them), Signal, Zalo, Feishu or Lark, WeCom and DingTalk. In Microsoft
+Teams, Nextcloud Talk, IRC and XMPP, only text is read.
+
 ## Commands
 
 Some things need no sentence: Bragnan answers these by itself, at once, without using a model.

@@ -38,6 +38,7 @@ import {
 } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
 import { useUi } from "@/lib/store";
+import { useSure } from "@/lib/useSure";
 import { InfoBadge, SubmitButton } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, useNotify, ListSkeleton } from "../ui";
@@ -203,6 +204,7 @@ function MemoryRow({ item, onWhy }: { item: Item; onWhy: () => void }) {
   const t = useTranslations("memory");
   const format = useFormatter();
   const confirm = useConfirmMemory();
+  const sure = useSure();
   const forget = useForgetMemory();
   const resolve = useResolveMemory();
   const update = useUpdateMemory();
@@ -305,7 +307,9 @@ function MemoryRow({ item, onWhy }: { item: Item; onWhy: () => void }) {
                   color="red"
                   aria-label={t("actions.forget")}
                   loading={forget.isPending}
-                  onClick={() => forget.mutate(item.id, { onError: notify.error })}
+                  onClick={() =>
+                    void sure("memory", {}, () => forget.mutate(item.id, { onError: notify.error }))
+                  }
                 >
                   <IconTrash size={16} />
                 </ActionIcon>

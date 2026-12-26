@@ -6,11 +6,13 @@ abcdefghijkmnopqrstuvwxyz
 ABCDEFGHJKLMNPQRSTUVWXYZ
 accesstoken
 activitygrid
+adabot
 addrs
 adkim
 adpcm
 adrs
 aformat
+aeskey
 agentskills
 ahosts
 AILABS
@@ -147,6 +149,7 @@ creds
 CRET
 crosspost
 ctap
+Dailymotion
 datadome
 dataid
 DATEDIF
@@ -174,6 +177,7 @@ demuxer
 descr
 DGGML
 Dgreenmail
+discordapp
 displayfd
 dmarc
 Dockerfiles
@@ -218,6 +222,7 @@ Fapi
 fastembed
 fastmail
 favs
+fbsbx
 Fcallback
 feff
 FEMI
@@ -239,7 +244,9 @@ Freebox
 fromdate
 frsize
 Fruntime
+Fsets
 FSIZE
+Fsoundcloud
 ftyp
 ftypisom
 Fung
@@ -508,6 +515,7 @@ pacman
 pannable
 parsererror
 Patchright
+peertube
 Perc
 PERCENTRANK
 perpage
@@ -638,6 +646,7 @@ slidenum
 slock
 smtppro
 SMTPS
+soundcloud
 SPDY
 splitn
 spreadsheetml
@@ -781,6 +790,7 @@ xscope
 xyflow
 YEARFRAC
 ymail
+youtu
 YTBOI
 YYYYMMDDTHHMMSSZ
 zeroclaw
