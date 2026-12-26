@@ -5,13 +5,12 @@ import {
   IconAlertTriangle,
   IconCircleCheck,
   IconClockCheck,
-  IconExternalLink,
   IconInfoCircle,
   IconListDetails,
   IconRefresh,
   IconRocket,
 } from "@tabler/icons-react";
-import { useFormatter, useLocale, useTranslations } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Command } from "@/components/Copy";
 import { DisabledReason, GuideLink, InfoBadge, SubmitButton } from "@/components/Explain";
@@ -33,10 +32,11 @@ import {
   type Updates,
 } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
-import { ReleaseNotes } from "@/lib/releaseNotes";
 import { RunningJob, useServerBusy } from "./server/RunningJob";
 import { ServerJobModal } from "./server/ServerJob";
 import { InstallCountCard } from "./InstallCount";
+import { AllVersions } from "./updates/AllVersions";
+import { ReleaseReader } from "./updates/ReleaseReader";
 import { OptionCard } from "./OptionsSettings";
 import { Card, PanelSkeleton, useNotify } from "./ui";
 
@@ -155,6 +155,7 @@ export function UpdatesSettings() {
                 )}
               </div>
             )}
+            <AllVersions />
           </div>
         )}
       </Card>
@@ -285,9 +286,7 @@ function rollbackText(t: ReturnType<typeof useTranslations<"updates">>, release:
 /** What a version changes, in a window of its own: the list stays short however many there are. */
 function Changelog({ release }: { release: Release }) {
   const t = useTranslations("updates");
-  const locale = useLocale();
   const [open, setOpen] = useState(false);
-  const notes = release.notes[locale] ?? release.notes.en ?? Object.values(release.notes)[0];
   return (
     <>
       <Button
@@ -299,30 +298,7 @@ function Changelog({ release }: { release: Release }) {
       >
         {t("changelog")}
       </Button>
-      <FormModal
-        opened={open}
-        onClose={() => setOpen(false)}
-        title={t("whatsNew", { version: release.version })}
-        size="lg"
-      >
-        <div className="flex flex-col gap-4">
-          {notes ? <ReleaseNotes notes={notes} /> : <p className="m-0 text-sm text-muted">{t("noNotes")}</p>}
-          {release.url && (
-            <Button
-              component="a"
-              href={release.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              size="xs"
-              variant="default"
-              className="self-start"
-              rightSection={<IconExternalLink size={14} />}
-            >
-              {t("fullNotes")}
-            </Button>
-          )}
-        </div>
-      </FormModal>
+      <ReleaseReader release={open ? release : null} onClose={() => setOpen(false)} />
     </>
   );
 }

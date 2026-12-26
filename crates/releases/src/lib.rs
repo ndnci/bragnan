@@ -149,15 +149,24 @@ pub fn by_itself<'a>(
         .map(|(_, r)| r)
 }
 
+/// What a verified list says to an instance, newest first.
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct Published {
+    /// The versions after the one that runs, on its channel.
+    pub newer: Vec<Release>,
+    /// Every version of the channels this one knows, for reading what each changed.
+    pub all: Vec<Release>,
+}
+
 /// Verifies `signature` (base64 text) over `manifest` with `public_key`, then returns the releases
-/// newer than `current` on `channel`, newest first. Unverified bytes are never parsed.
+/// newer than `current` on `channel`, and all of them. Unverified bytes are never parsed.
 pub fn verify_and_select(
     manifest: &[u8],
     signature: &[u8],
     public_key: &[u8; 32],
     current: &str,
     channel: &str,
-) -> Result<Vec<Release>, CheckError> {
+) -> Result<Published, CheckError> {
     let sig = base64::engine::general_purpose::STANDARD
         .decode(String::from_utf8_lossy(signature).trim())
         .map_err(|_| CheckError::BadSignature)?;
@@ -171,12 +180,17 @@ pub fn verify_and_select(
         "beta" => channel == "beta",
         _ => false,
     };
-    let mut newer: Vec<(semver::Version, Release)> = parse(manifest)?
-        .into_iter()
-        .filter(|(v, r)| *v > current && offered(v, r))
-        .collect();
-    newer.sort_by(|a, b| b.0.cmp(&a.0));
-    Ok(newer.into_iter().map(|(_, r)| r).collect())
+    let mut all = parse(manifest)?;
+    all.retain(|(_, r)| matches!(r.channel.as_str(), "stable" | "beta"));
+    all.sort_by(|a, b| b.0.cmp(&a.0));
+    Ok(Published {
+        newer: all
+            .iter()
+            .filter(|(v, r)| *v > current && offered(v, r))
+            .map(|(_, r)| r.clone())
+            .collect(),
+        all: all.into_iter().map(|(_, r)| r).collect(),
+    })
 }
 
 /// Whether `version` comes after `current`. What was found by an earlier check may be what runs now.
@@ -192,8 +206,13 @@ const AGAIN: [Duration; 2] = [Duration::from_secs(2), Duration::from_secs(8)];
 /// The same on a test instance, whose list is on the same computer.
 const AGAIN_LOCAL: [Duration; 2] = [Duration::from_millis(20), Duration::from_millis(80)];
 
-/// Downloads the list and its signature, and returns the releases newer than `current`.
+/// The releases newer than `current`, of the list as it is now.
 pub async fn newer(cfg: &UpdateConfig, production: bool, current: &str) -> Result<Vec<Release>, CheckError> {
+    Ok(read(cfg, production, current).await?.newer)
+}
+
+/// Downloads the list and its signature, and returns what it says to an instance on `current`.
+pub async fn read(cfg: &UpdateConfig, production: bool, current: &str) -> Result<Published, CheckError> {
     // Production only reaches public HTTPS hosts; a test instance may read a local list.
     let policy = if production {
         bragnan_net::Policy::PublicOnly
@@ -276,17 +295,22 @@ mod tests {
         let pk = public(&key);
         let list = list();
         let sig = sign(&key, list.as_bytes());
-        let stable = verify_and_select(list.as_bytes(), &sig, &pk, "0.1.0", "stable").unwrap();
+        let read = |current: &str, channel: &str| {
+            verify_and_select(list.as_bytes(), &sig, &pk, current, channel).unwrap()
+        };
+        let stable = read("0.1.0", "stable").newer;
         let versions: Vec<&str> = stable.iter().map(|r| r.version.as_str()).collect();
         assert_eq!(versions, ["0.2.0", "0.1.5"]);
         assert_eq!(stable[0].rollback, "safe");
         assert!(stable[0].bundle.is_some());
         assert_eq!(stable[1].rollback, "restore", "one-way by default");
         assert!(stable[1].bundle.is_none());
-        let beta = verify_and_select(list.as_bytes(), &sig, &pk, "0.1.0", "beta").unwrap();
-        assert_eq!(beta[0].version, "0.3.0-beta.1");
-        let none = verify_and_select(list.as_bytes(), &sig, &pk, "0.2.0", "stable").unwrap();
-        assert!(none.is_empty());
+        assert_eq!(read("0.1.0", "beta").newer[0].version, "0.3.0-beta.1");
+        // Up to date: nothing to install, and every version can still be read.
+        let up_to_date = read("0.2.0", "stable");
+        assert!(up_to_date.newer.is_empty());
+        let versions: Vec<&str> = up_to_date.all.iter().map(|r| r.version.as_str()).collect();
+        assert_eq!(versions, ["0.3.0-beta.1", "0.2.0", "0.1.5", "0.1.0"]);
     }
 
     #[test]

@@ -5413,6 +5413,37 @@
       "needsManager": "Intet installerer sig selv på denne server: det kræver manageren, som denne installation ikke har.",
       "connectFirst": "Intet installerer sig selv endnu: tilknyt først Bragnan til sin platform.",
       "failed": "Bragnan {version} installerede ikke sig selv og forsøges ikke igen. Du kan stadig trykke på Opdater."
+    },
+    "notes": {
+      "original": "Original",
+      "translation": "Oversæt",
+      "translationAbout": "Din assistent oversætter disse noter til dit sprog med din model.",
+      "translationWorking": "Oversætter…",
+      "summary": "Opsummer",
+      "summaryAbout": "Din assistent fortæller, hvad der er vigtigt, på et par linjer med din model.",
+      "summaryWorking": "Opsummerer…",
+      "noModel": "Dette kræver en model: tilføj en i My Bragnan, Modeller.",
+      "failed": "Noterne kunne ikke læses af assistenten",
+      "byBragnan": "Skrevet af din assistent ud fra projektets noter, som er reference."
+    },
+    "versions": {
+      "all": "Alle versioner ({count})",
+      "title": "Alle versioner",
+      "intro": "Hvad hver version af Bragnan ændrede. Tryk på en for at læse den.",
+      "none": "Listen kommer med næste kontrol for nye versioner.",
+      "current": "Installeret",
+      "newer": "Tilgængelig",
+      "beta": "Beta",
+      "ran": "installeret her den {day}",
+      "pages": {
+        "first": "Første side",
+        "previous": "Forrige side",
+        "next": "Næste side",
+        "last": "Sidste side"
+      },
+      "currentInfo": "Den version, som denne server kører nu.",
+      "newerInfo": "Nyere end den version, som denne server kører: du kan installere den.",
+      "betaInfo": "En tidligt udgivet version, der skal afprøves, før alle får den."
     }
   },
   "installCount": {

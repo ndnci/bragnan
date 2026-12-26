@@ -82,8 +82,8 @@ async fn verified_releases_are_recorded_and_announced_once() {
     let sign =
         |body: &str| base64::engine::general_purpose::STANDARD.encode(key.sign(body.as_bytes()).as_ref());
     let files = Files::default();
-    let manifest =
-        r#"{"schema":1,"releases":[{"version":"99.0.0","date":"2030-01-01","notes":{"en":"Big one."}}]}"#;
+    let manifest = r#"{"schema":1,"releases":[{"version":"99.0.0","date":"2030-01-01","notes":{"en":"Big one."}},
+        {"version":"0.0.1","date":"2020-01-01","notes":{"en":"The first."}}]}"#;
     *files.manifest.lock().unwrap() = (manifest.into(), sign(manifest));
     let cfg = UpdateConfig {
         manifest_url: serve(files.clone()).await,
@@ -100,6 +100,12 @@ async fn verified_releases_are_recorded_and_announced_once() {
             .unwrap();
     assert!(error.is_none());
     assert_eq!(releases[0]["notes"]["en"], "Big one.");
+    // The older ones are kept too, to read what they changed.
+    let published: Value = sqlx::query_scalar("SELECT published FROM update_status")
+        .fetch_one(db.system())
+        .await
+        .unwrap();
+    assert_eq!(published[1]["version"], "0.0.1");
     // Checking again does not notify twice.
     updates::check(&db, &cfg, false).await.unwrap();
     let titles: Vec<String> = sqlx::query_scalar("SELECT title FROM notifications WHERE user_id = $1")
@@ -164,4 +170,9 @@ async fn a_version_that_starts_looks_at_the_list_for_itself() {
     stop.cancel();
     schedule.await.unwrap();
     assert!(asked, "no check was asked for at the start");
+    let ran: Vec<String> = sqlx::query_scalar("SELECT version FROM instance_versions")
+        .fetch_all(db.system())
+        .await
+        .unwrap();
+    assert_eq!(ran, [env!("CARGO_PKG_VERSION")]);
 }

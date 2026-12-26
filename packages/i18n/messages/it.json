@@ -5413,6 +5413,37 @@
       "needsManager": "Niente si installa automaticamente su questo server: serve il manager, che questa installazione non ha.",
       "connectFirst": "Niente si installa ancora: collega prima Bragnan alla sua piattaforma.",
       "failed": "Bragnan {version} non si è installato automaticamente e non verrà riprovato. Puoi ancora premere Aggiorna."
+    },
+    "notes": {
+      "original": "Originale",
+      "translation": "Traduci",
+      "translationAbout": "Il tuo assistente traduce queste note nella tua lingua, con il tuo modello.",
+      "translationWorking": "Traduzione in corso…",
+      "summary": "Riassumi",
+      "summaryAbout": "Il tuo assistente riassume in poche righe ciò che conta, con il tuo modello.",
+      "summaryWorking": "Riassunto in corso…",
+      "noModel": "È necessario un modello: aggiungine uno in My Bragnan, Modelli.",
+      "failed": "Le note non possono essere lette dall'assistente",
+      "byBragnan": "Scritto dal tuo assistente a partire dalle note del progetto, che sono il riferimento."
+    },
+    "versions": {
+      "all": "Tutte le versioni ({count})",
+      "title": "Tutte le versioni",
+      "intro": "Cosa ha cambiato ogni versione di Bragnan. Premi una per leggerla.",
+      "none": "L'elenco arriverà con il prossimo controllo di nuove versioni.",
+      "current": "Installata",
+      "newer": "Disponibile",
+      "beta": "Beta",
+      "ran": "installata qui il {day}",
+      "pages": {
+        "first": "Prima pagina",
+        "previous": "Pagina precedente",
+        "next": "Pagina successiva",
+        "last": "Ultima pagina"
+      },
+      "currentInfo": "La versione attualmente in esecuzione su questo server.",
+      "newerInfo": "Più recente della versione in esecuzione su questo server: puoi installarla.",
+      "betaInfo": "Una versione pubblicata in anticipo, da provare prima che tutti la ricevano."
     }
   },
   "installCount": {

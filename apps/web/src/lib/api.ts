@@ -2,6 +2,7 @@
 
 import { ApiError, createBragnanClient, createPasskey, unwrap, type Schemas } from "@bragnan/sdk";
 import {
+  keepPreviousData,
   type QueryClient,
   useInfiniteQuery,
   useMutation,
@@ -3531,6 +3532,17 @@ export function useUpdates() {
     queryFn: () => unwrap(api.GET("/api/v1/admin/updates")),
     // Followed until the check under way is over.
     refetchInterval: (q) => (q.state.data?.checking ? 1_000 : false),
+  });
+}
+
+export type PublishedVersion = Schemas["PublishedVersion"];
+
+/** Every version published, ten at a time; the page before stays until the next one is there. */
+export function useVersions(page: number) {
+  return useQuery({
+    queryKey: ["updates", "versions", page],
+    queryFn: () => unwrap(api.GET("/api/v1/admin/updates/history", { params: { query: { page } } })),
+    placeholderData: keepPreviousData,
   });
 }
 

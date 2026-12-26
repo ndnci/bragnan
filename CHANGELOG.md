@@ -76,6 +76,12 @@ its Conventional Commits.
 - **`/stop` now stops the answer being prepared. `/unlink` unlinks the chat**, which `/stop` did until now.
 - `/new` starts a new conversation without leaving the chat.
 
+### Updates
+- **Administration → Updates → All versions** lists every version of Bragnan, with the day it was installed here, and opens what each one
+  changed. In the terminal: `bragnan versions`.
+- **The notes of a version can be translated, or summed up**, in the window where you read them. It uses your model once; the result is
+  kept in your browser.
+
 ### Your requests
 - **A past request opens at once, with its answer.** It no longer goes through its steps again as if it were being done, and going back to
   one you have just read is immediate.

@@ -200,7 +200,7 @@ async fn say(
 }
 
 /// The person's language, for what the server's words say in an answer.
-async fn language(client: &mut Client) -> Result<String> {
+pub async fn language(client: &mut Client) -> Result<String> {
     let me = client.get("/api/v1/me").await?;
     Ok(text(&me["user"], "locale").to_owned())
 }
