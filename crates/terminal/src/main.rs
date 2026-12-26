@@ -64,6 +64,9 @@ struct WithArgs {
     /// How much it thinks before it answers: at once, or longer (it costs more). As usual without it
     #[arg(long, value_name = "HOW")]
     think: Option<talk::Think>,
+    /// It cannot wait: your other requests stop where they are, and go on by themselves after it
+    #[arg(long)]
+    urgent: bool,
     /// The model that answers
     #[arg(long, short = 'm')]
     model: Option<String>,
@@ -288,6 +291,13 @@ enum RequestCmd {
     Pause { request: String },
     /// Let it go on
     Resume { request: String },
+    /// It cannot wait: your other requests stop where they are, and go on by themselves after it
+    Urgent {
+        request: String,
+        /// Not urgent any more: the others go on at once
+        #[arg(long)]
+        off: bool,
+    },
     /// Take up one that failed where it stopped, and see it work; the last one without an id
     Retry { request: Option<String> },
     /// Delete one for good, with its answer and its steps
@@ -481,6 +491,7 @@ fn with(args: WithArgs) -> talk::With {
         new: args.new,
         deep: args.deep,
         think: args.think,
+        urgent: args.urgent,
         model: args.model,
         private: args.private,
         introduction: false,
@@ -603,6 +614,9 @@ async fn run(cli: Cli) -> Result<u8> {
             Some(RequestCmd::Cancel { request }) => act(c, &request, "cancel", out).await?,
             Some(RequestCmd::Pause { request }) => act(c, &request, "pause", out).await?,
             Some(RequestCmd::Resume { request }) => act(c, &request, "resume", out).await?,
+            Some(RequestCmd::Urgent { request, off }) => {
+                things::urgent(c, &request, !off, out).await?;
+            }
             Some(RequestCmd::Delete { request, yes }) => {
                 things::delete_request(c, &request, yes, out).await?
             }

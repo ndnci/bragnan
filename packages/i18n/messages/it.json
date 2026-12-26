@@ -1719,6 +1719,7 @@
       "not_automatic": "Bragnan non può farlo da sé qui: segui i passaggi indicati.",
       "model_choice_off": "La scelta del modello è disattivata qui.",
       "thinking_off": "La scelta di quanto Bragnan pensa è disattivata qui.",
+      "urgent_off": "Le richieste urgenti sono disattivate (Il mio Bragnan, Assistente).",
       "model_not_allowed": "Questo modello non può essere scelto qui.",
       "model_unavailable": "Il fornitore di questo modello non può più essere usato.",
       "model_unknown": "Questo fornitore non offre questo modello.",
@@ -1808,6 +1809,11 @@
     "pausing": "In pausa…",
     "resume": "Riprendi",
     "paused": "In pausa. Riprendi quando vuoi.",
+    "resumeNow": "Procedi ora",
+    "givesWay": "Una richiesta urgente va prima: «{request}». Questa procede da sola dopo di essa.",
+    "givesWayUnnamed": "Una richiesta urgente va prima. Questa procede da sola dopo.",
+    "waitsFor": "Attende il risultato di «{request}», poi prosegue da sola.",
+    "waitsForUnnamed": "Attende il risultato di un'altra richiesta, poi prosegue da sola.",
     "plan": "Piano",
     "planStatus": {
       "pending": "da fare",
@@ -1986,7 +1992,11 @@
       "file": "Apri il file",
       "app": "Apri l'app",
       "api": "Apri le API",
-      "workshop": "Apri l'officina"
+      "workshop": "Apri l'officina",
+      "training": "Apri l'addestramento",
+      "teaching": "Apri ciò che ha imparato",
+      "robot": "Apri il robot",
+      "run": "Apri la richiesta"
     },
     "created": {
       "title": "Cosa è stato creato",
@@ -2848,6 +2858,45 @@
       "forgetAll": "Dimentica tutto",
       "forgetAllConfirm": "{count, plural, one {Bragnan dimentica questa correzione. Quello che hai corretto rimane com'è.} other {Bragnan dimentica queste {count} correzioni. Quello che hai corretto rimane com'è.}}",
       "more": "Mostra tutto ({count})"
+    }
+  },
+  "urgent": {
+    "title": "Urgente",
+    "hint": {
+      "all": "Le tue altre richieste si fermano dove sono e procedono da sole dopo questa.",
+      "needed": "Alcune delle tue altre richieste si fermano se questa non ha spazio, e procedono da sole dopo di essa.",
+      "off": "Hai disattivato le richieste urgenti (Il mio Bragnan, Assistente)."
+    },
+    "remove": "Non urgente",
+    "mark": "Rendila urgente",
+    "unmark": "Non più urgente",
+    "setting": {
+      "title": "Richieste urgenti",
+      "about": "Quando contrassegni una richiesta come urgente, le tue altre richieste la lasciano passare prima: si fermano tra due passaggi, mantengono ciò che hanno fatto e procedono da sole una volta completata, o mentre ti aspetta.",
+      "label": "Quali si fermano",
+      "all": {
+        "name": "Tutte le mie altre richieste",
+        "about": "Bragnan lavora solo sulla richiesta urgente."
+      },
+      "needed": {
+        "name": "Solo quelle necessarie",
+        "about": "Si fermano solo quando non c'è più spazio per la richiesta urgente. Le automazioni si fermano per prime."
+      },
+      "off": {
+        "name": "Nessuna: nessuna richiesta urgente",
+        "about": "Nessuna richiesta può essere contrassegnata come urgente."
+      }
+    }
+  },
+  "together": {
+    "handedBy": "Affidata da <link>«{request}»</link>",
+    "handedByUnnamed": "Affidata da un'altra delle tue richieste",
+    "setting": {
+      "title": "Richieste che lavorano insieme",
+      "about": "Le tue richieste possono vedersi a vicenda, dirsi ciò che hanno trovato, aspettarsi l'un l'altra e consegnare un lavoro a una nuova richiesta. Vedi tutto nei loro passaggi. Le richieste private rimangono separate.",
+      "label": "Le mie richieste lavorano insieme",
+      "help": "Disattivato, ogni richiesta lavora da sola.",
+      "offHere": "Un amministratore ha disattivato questa opzione per tutti."
     }
   },
   "tasksAlone": {
@@ -4129,6 +4178,7 @@
     },
     "trigger": {
       "user": "Chiesta da te",
+      "request": "Affidata da un'altra richiesta",
       "automation": "Automazione",
       "system": "Sistema",
       "channel": "App di chat",
@@ -10153,6 +10203,10 @@
       "create_reminder": "Impostare un promemoria",
       "create_task": "Creare un’attività",
       "delegate": "Delegare una sottoattività",
+      "other_requests": "Vedi le tue altre richieste",
+      "tell_request": "Messaggio tra richieste",
+      "wait_for_request": "Aspetta un'altra richiesta",
+      "hand_over": "Affida un lavoro a una nuova richiesta",
       "delete_task": "Eliminare un’attività",
       "take_task": "Prendi un'attività per farla da solo",
       "drive_delete": "Eliminare da un archivio cloud",
@@ -10292,6 +10346,10 @@
       "create_reminder": "Ti ricorda qualcosa all’ora indicata, una volta o regolarmente.",
       "create_task": "Aggiunge un’attività, con data, priorità, elenco o promemoria.",
       "delegate": "Affida una parte del lavoro a un aiutante, con gli stessi permessi.",
+      "other_requests": "Guarda cosa stanno facendo le tue altre richieste, o cosa hanno trovato.",
+      "tell_request": "Dice a un'altra delle tue richieste qualcosa di cui ha bisogno.",
+      "wait_for_request": "Aspetta che un'altra delle tue richieste finisca, poi usa il suo risultato.",
+      "hand_over": "Avvia una nuova richiesta per un lavoro, con la propria scheda.",
       "delete_task": "Elimina definitivamente un’attività e le sue sottoattività.",
       "take_task": "Avvia automaticamente una delle tue attività, dopo la tua approvazione.",
       "drive_delete": "Elimina un file o una cartella di un archivio cloud; chiede ogni volta.",
@@ -10431,6 +10489,10 @@
       "create_reminder": "Ti ricorda qualcosa all’ora che indichi, una volta oppure ogni giorno, giorno feriale, settimana o mese. Arriva in Promemoria, e sul telefono e nelle chat se sono collegati.",
       "create_task": "Aggiunge un’attività per te, con note, data, priorità, elenco, etichette, promemoria o attività principale. Un’attività che non hai chiesto viene solo proposta: aspetta il tuo consenso nella posta in arrivo.",
       "delegate": "Affida una parte indipendente di un lavoro più grande a un aiutante, che se ne occupa a parte. Ha gli stessi permessi, mai di più, e non può chiederti di approvare nulla.",
+      "other_requests": "Fornisce l'elenco delle tue richieste in corso o terminate nell'ultimo giorno: il loro titolo, cosa hai chiesto e dove si trovano. Legge solo le tue richieste, mai quelle private, e non modifica nulla.",
+      "tell_request": "Aggiunge alcune parole a un'altra delle tue richieste in corso, che le legge prima del suo passo successivo: qualcosa trovato, un file creato, una decisione presa. Vedi il messaggio nei passaggi di entrambe. È solo informazione: non ordina nulla, non permette nulla che tu non abbia permesso, e una password o una chiave viene rifiutata. Una richiesta invia al massimo 10 messaggi.",
+      "wait_for_request": "Mette in pausa questa richiesta fino a quando un'altra delle tue termina, un'ora per impostazione predefinita e al massimo un giorno, poi legge la sua risposta. Nel frattempo non costa nulla, e «Procedi ora» termina l'attesa. Due richieste non si aspettano mai a vicenda.",
+      "hand_over": "Avvia un'altra delle tue richieste per un lavoro autonomo, con il modello, la profondità e l'urgenza che hai scelto per questa. Ha la sua scheda: la segui, la interrompi o le rispondi come qualsiasi altra, e ti chiede le stesse cose. Una richiesta consegna al massimo 5 lavori, una richiesta consegnata non consegna nulla, e una con il proprio budget mantiene il suo lavoro.",
       "delete_task": "Elimina per sempre un’attività e le sue sottoattività: non si possono recuperare. Segnare un’attività come annullata, invece, la conserva.",
       "take_task": "Prende una delle tue attività per eseguirla da solo, il prima possibile o nel giorno di scadenza. Approvi ciascuna prima che venga presa. Ogni attività è una richiesta al tuo modello e conta nel tuo budget; ciò che necessita del tuo consenso lungo il percorso ti viene comunque chiesto. Non segna mai l'attività come completata: leggi prima il risultato. Un'automazione o un'attività in esecuzione da sola non può prenderne un'altra.",
       "drive_delete": "Elimina un file o una cartella di un archivio cloud collegato. Google Drive, OneDrive e Dropbox lo tengono nel cestino; WebDAV, Nextcloud e S3 lo eliminano per sempre. Ti chiede ogni volta.",
@@ -11389,6 +11451,12 @@
         "build_cpusHint": "Quanto velocemente viene creata un'app.",
         "build_work_mb": "Spazio su disco di una build",
         "build_work_mbHint": "Viene svuotato quando la build termina."
+      },
+      "feature_requests_together": {
+        "name": "Richieste che lavorano insieme",
+        "about": "Le richieste di una persona si vedono a vicenda, si dicono ciò che hanno trovato, si aspettano l'un l'altra e consegnano il lavoro a una nuova richiesta. Mai da una persona all'altra, e mai con richieste private.",
+        "value_on": "Attivo: ogni persona può disattivarlo per le proprie richieste",
+        "value_off": "Spento: ogni richiesta lavora da sola"
       },
       "feature_openai_api": {
         "name": "Altri programmi parlano con Bragnan come con un modello",

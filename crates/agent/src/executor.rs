@@ -74,6 +74,7 @@ use crate::sight;
 use crate::sign_ins;
 use crate::steps::{self, NewStep, StepUsage, ToolResultRecord};
 use crate::tiering::{self, Tier};
+use crate::together::{self, Wait};
 use crate::tools::builtin::{DELEGATE, FIND_TOOLS, UPDATE_PLAN};
 use crate::tools::files::READ_FILE;
 use crate::tools::research::{RESEARCH_MODE, SHARE_PROGRESS};
@@ -335,7 +336,7 @@ async fn load_context(
     let messages: Vec<_> = messages
         .into_iter()
         .filter(|m| {
-            theirs(m) != Some(Unanswered::Working)
+            !matches!(theirs(m), Some(Unanswered::Working | Unanswered::GivesWay))
                 || (m.context_id.is_some() && m.context_id == recall.context_id)
         })
         .collect();
@@ -386,6 +387,11 @@ async fn load_context(
                  its result will come by itself.]\n{}\n[End of what the paused request was asked.]",
                 m.content
             ),
+            Some(Unanswered::GivesWay) => format!(
+                "[Asked in another request, which waits until an urgent one is done and then goes on by \
+                 itself: do not do it here.]\n{}\n[End of what the other request was asked.]",
+                m.content
+            ),
             None => m.content.clone(),
         };
         let mut msg = ChatMessage::text(role, said);
@@ -413,6 +419,7 @@ async fn load_context(
         Some(crate::requests::FIND) => Some(crate::requests::FINDING.to_owned()),
         Some(crate::moving::MOVING) => moving,
         _ if run.trigger == crate::alone::TRIGGER => Some(crate::alone::GUIDE.to_owned()),
+        _ if run.handed_by.is_some() => Some(together::HANDED.to_owned()),
         other => Screen::of(other)
             .map(Screen::guide)
             .or_else(|| Some(Wanted::of(other)?.guide(&locale))),
@@ -678,7 +685,9 @@ fn spoke_already(messages: &[ChatMessage]) -> bool {
             m.role == Role::Assistant
                 || m.parts.iter().any(|p| match p {
                     Part::ToolResult { .. } => true,
-                    Part::Text { text } => text.starts_with(runs::STEER_PREFIX),
+                    Part::Text { text } => {
+                        text.starts_with(runs::STEER_PREFIX) || text.starts_with(together::WORDS_PREFIX)
+                    }
                     _ => false,
                 })
         })
@@ -1227,7 +1236,15 @@ async fn work(
         // A person's old server is reached from the conversation that has its key, and from no other.
         here = here.without(&crate::tools::old_server::ALL);
     }
-    let tools = &here;
+    // Requests that work together (ADR-0173): not private ones, nor when the person turned it off.
+    let (apart, beside) = {
+        let mut tx = db.scoped(scope).await.map_err(retry)?;
+        let apart = together::kept_from(&mut tx, &run).await.map_err(retry)?;
+        let beside = together::beside_others(&mut tx, &run).await.map_err(retry)?;
+        tx.commit().await.map_err(retry_db)?;
+        (apart, beside)
+    };
+    let tools = &here.without(apart);
 
     let chosen = match chosen_model(db, scope, &run).await? {
         Ok(c) => c,
@@ -1320,6 +1337,9 @@ async fn work(
             .into_iter()
             .filter(|name| tools.get(name).is_some());
         offered.extend(known.map(str::to_owned));
+    }
+    if main_tools {
+        together::bring(&mut offered, beside, |name| tools.get(name).is_some());
     }
     if moving && main_tools {
         offered.extend(tools.names().into_iter().map(str::to_owned));
@@ -2954,12 +2974,12 @@ impl AgentLoop<'_> {
         Ok(LoopEnd::Parked)
     }
 
-    /// The person paused the request: it stops here; a helper stops where it is.
+    /// The person paused the request, or an urgent one goes first: it stops here; a helper stops where it is.
     async fn pause_here(&self, run: &Run) -> Result<LoopEnd, JobError> {
         if run.id != self.control_run {
             return Ok(LoopEnd::Held(None));
         }
-        runs::park(self.db, self.scope, run.id, RunStatus::Paused, json!({}))
+        runs::park_paused(self.db, self.scope, run.id)
             .await
             .map_err(retry)?;
         Ok(LoopEnd::Parked)
@@ -3796,7 +3816,12 @@ impl AgentLoop<'_> {
         // an approval) was offered then: this turn may offer others.
         let tool = registered
             .clone()
-            .filter(|_| offered.contains(name) || step.status == StepStatus::WaitingUser);
+            // One that waited for another request too.
+            .filter(|_| {
+                offered.contains(name)
+                    || step.status == StepStatus::WaitingUser
+                    || (name == together::WAIT_FOR_REQUEST && !step.created)
+            });
         // Already finished in an earlier attempt: replay the stored result.
         if step.status.is_terminal() {
             return Ok(CallResult::Done(step.result.unwrap_or_else(|| {
@@ -4026,6 +4051,20 @@ impl AgentLoop<'_> {
                     self.finish_call(run, step.id, status, &summary, record).await
                 }
                 Err(rule) => Ok(CallResult::Held(rule)),
+            };
+        }
+        if def.name == together::WAIT_FOR_REQUEST && run.id == self.control_run {
+            let outside = self.registry.outside_content_tools();
+            return match together::wait(self.db, self.scope, run, &args, &outside)
+                .await
+                .map_err(retry)?
+            {
+                Wait::Parked => Ok(CallResult::Parked),
+                Wait::Asked => Ok(CallResult::Held(None)),
+                Wait::Over(status, summary, mut record) => {
+                    record.content = bounded(&record.content);
+                    self.finish_call(run, step.id, status, &summary, record).await
+                }
             };
         }
         if def.name == FIND_TOOLS {
@@ -4420,6 +4459,7 @@ impl AgentLoop<'_> {
             .intersection(parent_offered)
             .filter(|n| {
                 ![DELEGATE, UPDATE_PLAN, FIND_TOOLS, RESEARCH_MODE, SHARE_PROGRESS].contains(&n.as_str())
+                    && !together::TOOLS.contains(&n.as_str())
             })
             .cloned()
             .collect();

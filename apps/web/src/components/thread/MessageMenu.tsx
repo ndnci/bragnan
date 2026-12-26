@@ -1,13 +1,24 @@
 "use client";
 
 import { ActionIcon, Menu, Tooltip } from "@mantine/core";
-import { IconCheck, IconCopy, IconDots, IconFileText, IconTrash, type Icon } from "@tabler/icons-react";
+import {
+  IconBolt,
+  IconBoltOff,
+  IconCheck,
+  IconCopy,
+  IconDots,
+  IconFileText,
+  IconTrash,
+  type Icon,
+} from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef, useState, type MouseEvent, type PointerEvent } from "react";
-import { isCut, wholeQuestion } from "@/lib/api";
+import { isCut, useRunLimits, useSetUrgent, wholeQuestion } from "@/lib/api";
 import { asWritten, copyText } from "@/lib/copyAnswer";
 import { useDeleteRequest } from "@/lib/deleteRequest";
+import { useUrgentRule } from "@/lib/preferences";
 import { useCopying } from "../answer/useCopying";
+import { useNotify } from "../panels/ui";
 import { WholeMessage } from "./WholeMessage";
 
 /** A finger that stays this long on a message asks what can be done with it. */
@@ -92,8 +103,15 @@ export function MessageTools({
 }) {
   const t = useTranslations("message");
   const tc = useTranslations("answer.copy");
+  const tu = useTranslations("urgent");
+  const notify = useNotify();
   const copying = useCopying();
   const remove = useDeleteRequest(runId);
+  // Whether it is urgent is asked once its menu is open.
+  const now = useRunLimits(runId, false, busy && menu.opened).data;
+  const [rule] = useUrgentRule();
+  const setUrgent = useSetUrgent();
+  const urgent = now?.urgent ?? false;
   const actions: Action[] = [
     ...(cut ? [{ id: "whole", label: t("whole"), icon: IconFileText, run: () => menu.showWhole(true) }] : []),
     {
@@ -106,6 +124,17 @@ export function MessageTools({
           return "copied";
         }),
     },
+    ...(busy
+      ? [
+          {
+            id: "urgent",
+            label: tu(urgent ? "unmark" : "mark"),
+            icon: urgent ? IconBoltOff : IconBolt,
+            off: !urgent && rule === "off" ? tu("hint.off") : undefined,
+            run: () => setUrgent.mutate({ id: runId, urgent: !urgent }, { onError: notify.error }),
+          },
+        ]
+      : []),
     {
       id: "delete",
       label: t("delete"),

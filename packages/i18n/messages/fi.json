@@ -1719,6 +1719,7 @@
       "not_automatic": "Bragnan ei voi tehdä tätä itsekseen täällä: seuraa näytettyjä ohjeita.",
       "model_choice_off": "Mallin valinta on poistettu käytöstä täällä.",
       "thinking_off": "Valinta siitä, kuinka paljon Bragnan ajattelee, on poistettu käytöstä täällä.",
+      "urgent_off": "Kiireelliset pyynnöt on poistettu käytöstä (Oma Bragnan, Avustaja).",
       "model_not_allowed": "Tätä mallia ei voi valita täällä.",
       "model_unavailable": "Tämän mallin tarjoajaa ei voi enää käyttää.",
       "model_unknown": "Tämä tarjoaja ei tarjoa tätä mallia.",
@@ -1808,6 +1809,11 @@
     "pausing": "Keskeytetään…",
     "resume": "Jatka",
     "paused": "Keskeytetty. Jatka kun olet valmis.",
+    "resumeNow": "Jatka nyt",
+    "givesWay": "Kiireellinen pyyntö menee ensin: ”{request}”. Tämä jatkuu itsestään sen jälkeen.",
+    "givesWayUnnamed": "Kiireellinen pyyntö menee ensin. Tämä jatkuu itsestään sen jälkeen.",
+    "waitsFor": "Odottaa tulosta pyynnöstä ”{request}” ja jatkaa sitten itsestään.",
+    "waitsForUnnamed": "Odottaa toisen pyynnön tulosta ja jatkaa sitten itsestään.",
     "plan": "Suunnitelma",
     "planStatus": {
       "pending": "tehtävä",
@@ -1986,7 +1992,11 @@
       "file": "Avaa tiedosto",
       "app": "Avaa sovellus",
       "api": "Avaa API:t",
-      "workshop": "Avaa verstas"
+      "workshop": "Avaa verstas",
+      "training": "Avaa koulutus",
+      "teaching": "Avaa mitä se oppi",
+      "robot": "Avaa robotti",
+      "run": "Avaa pyyntö"
     },
     "created": {
       "title": "Mitä luotiin",
@@ -2848,6 +2858,45 @@
       "forgetAll": "Unohda kaikki",
       "forgetAllConfirm": "{count, plural, one {Bragnan unohtaa tämän korjauksen. Korjaamasi pysyy ennallaan.} other {Bragnan unohtaa nämä {count} korjausta. Korjaamasi pysyy ennallaan.}}",
       "more": "Näytä kaikki {count}"
+    }
+  },
+  "urgent": {
+    "title": "Kiireellinen",
+    "hint": {
+      "all": "Muut pyyntösi pysähtyvät siihen, missä ovat, ja jatkuvat itsestään tämän jälkeen.",
+      "needed": "Jotkut muista pyynnöistäsi pysähtyvät, jos tälle ei ole tilaa, ja jatkuvat itsestään sen jälkeen.",
+      "off": "Olet poistanut kiireelliset pyynnöt käytöstä (Oma Bragnan, Avustaja)."
+    },
+    "remove": "Ei kiireellinen",
+    "mark": "Merkitse kiireelliseksi",
+    "unmark": "Ei enää kiireellinen",
+    "setting": {
+      "title": "Kiireelliset pyynnöt",
+      "about": "Kun merkitset pyynnön kiireelliseksi, muut pyyntösi antavat sen mennä ensin: ne pysähtyvät kahden vaiheen välissä, säilyttävät tekemänsä ja jatkuvat itsestään, kun se on valmis tai odottaa sinua.",
+      "label": "Mitkä pysähtyvät",
+      "all": {
+        "name": "Kaikki muut pyyntöni",
+        "about": "Bragnan työskentelee vain kiireellisen pyynnön parissa."
+      },
+      "needed": {
+        "name": "Vain niin monta kuin tarvitaan",
+        "about": "Ne pysähtyvät vain, kun kiireelliselle pyynnölle ei ole enää tilaa. Automaatiot pysähtyvät ensin."
+      },
+      "off": {
+        "name": "Ei mitään: ei kiireellisiä pyyntöjä",
+        "about": "Yhtäkään pyyntöä ei voida merkitä kiireelliseksi."
+      }
+    }
+  },
+  "together": {
+    "handedBy": "Luovuttanut <link>”{request}”</link>",
+    "handedByUnnamed": "Luovuttanut toinen pyyntösi",
+    "setting": {
+      "title": "Yhdessä toimivat pyynnöt",
+      "about": "Pyyntösi näkevät toisensa, kertovat toisilleen löytämänsä, odottavat toisiaan ja voivat luovuttaa työn uudelle pyynnölle. Näet kaiken niiden vaiheissa. Yksityiset pyynnöt pysyvät erillään.",
+      "label": "Pyyntöni toimivat yhdessä",
+      "help": "Pois päältä: jokainen pyyntö toimii yksin.",
+      "offHere": "Ylläpitäjä on kytkenyt tämän pois päältä kaikilta."
     }
   },
   "tasksAlone": {
@@ -4129,6 +4178,7 @@
     },
     "trigger": {
       "user": "Sinun pyytämä",
+      "request": "Toisen pyynnön luovuttama",
       "automation": "Automaatio",
       "system": "Järjestelmä",
       "channel": "Chat-sovellus",
@@ -10153,6 +10203,10 @@
       "create_reminder": "Aseta muistutus",
       "create_task": "Luo tehtävä",
       "delegate": "Delegoi alitehtävä",
+      "other_requests": "Näe muut pyyntösi",
+      "tell_request": "Viesti pyyntöjen välillä",
+      "wait_for_request": "Odota toista pyyntöä",
+      "hand_over": "Luovuta työ uudelle pyynnölle",
       "delete_task": "Poista tehtävä",
       "take_task": "Ota tehtävä tehtäväksi yksin",
       "drive_delete": "Poista pilvitallennustilasta",
@@ -10292,6 +10346,10 @@
       "create_reminder": "Muistuttaa sinua jostakin tiettynä aikana, kerran tai säännöllisesti.",
       "create_task": "Lisää tehtävän, jolla on päivämäärä, prioriteetti, lista tai muistutus.",
       "delegate": "Antaa yhden osan työstä avustajalle, samoilla käyttöoikeuksilla.",
+      "other_requests": "Katselee, mitä muut pyyntösi tekevät tai mitä ne löysivät.",
+      "tell_request": "Kertoo toiselle pyynnöllesi jotain, mitä se tarvitsee.",
+      "wait_for_request": "Odottaa toisen pyyntösi päättymistä ja käyttää sitten sen tulosta.",
+      "hand_over": "Aloittaa uuden pyynnön työlle, jolla on oma kortti.",
       "delete_task": "Poistaa tehtävän ja sen alitehtävät pysyvästi.",
       "take_task": "Aloittaa yhden tehtävistäsi itsestään, kun hyväksyt sen.",
       "drive_delete": "Poistaa tiedoston tai kansion pilvitallennustilasta; kysyy joka kerta.",
@@ -10431,6 +10489,10 @@
       "create_reminder": "Muistuttaa sinua jostakin antamallasi ajalla, kerran tai joka päivä, arkipäivä, viikko tai kuukausi. Se saapuu Muistutuksiin sekä puhelimeesi ja keskusteluihisi, kun ne on yhdistetty.",
       "create_task": "Lisää tehtävän puolestasi, muistiinpanoilla, päivämäärällä, prioriteetilla, listalla, tunnisteilla, muistutuksella tai ylätehtävällä. Tehtävä, jota et pyytänyt, on vain ehdotus: se odottaa saapuneissa-kansiossasi, kunnes hyväksyt sen.",
       "delegate": "Antaa itsenäisen osan suuremmasta tehtävästä avustajalle, työstääkseen sitä erikseen. Avustajalla on samat oikeudet, ei koskaan enempää, eikä se voi pyytää sinua hyväksymään mitään.",
+      "other_requests": "Antaa listan pyynnöistäsi, jotka ovat käynnissä tai päättyneet viimeisen vuorokauden aikana: niiden otsikko, mitä kysyit ja missä vaiheessa ne ovat. Se lukee vain omia pyyntöjäsi, ei koskaan yksityisiä, eikä muuta mitään.",
+      "tell_request": "Lisää muutaman sanan toiselle käynnissä olevalle pyynnöllesi, joka lukee ne ennen seuraavaa vaihettaan: jotain löydettyä, tehty tiedosto, tekemäsi päätös. Näet viestin molempien vaiheissa. Se on vain tietoa: se ei käske mitään, ei salli mitään, mitä et ole sallinut, ja salasana tai avain hylätään. Pyyntö lähettää enintään 10 viestiä.",
+      "wait_for_request": "Keskeyttää tämän pyynnön, kunnes toinen pyyntösi päättyy, oletuksena tunniksi ja enintään vuorokaudeksi, ja lukee sitten sen vastauksen. Se ei maksa mitään odotuksen aikana, ja ”Jatka nyt” päättää odotuksen. Kaksi pyyntöä eivät koskaan odota toisiaan.",
+      "hand_over": "Aloittaa toisen pyyntösi työlle, joka on itsenäinen, käyttäen tälle valitsemaasi mallia, syvyyttä ja kiireellisyyttä. Sillä on oma kortti: seuraat sitä, pysäytät sen tai vastaat sille kuten muillekin, ja se kysyy sinulta samoja asioita. Pyyntö luovuttaa enintään 5 työtä, luovutettu pyyntö ei luovuta mitään, ja omalla budjetilla varustettu pyyntö pitää työnsä.",
       "delete_task": "Poistaa tehtävän ja sen alitehtävät pysyvästi: niitä ei voi palauttaa. Tehtävän merkitseminen peruutetuksi sen sijaan säilyttää sen.",
       "take_task": "Ottaa yhden tehtävistäsi tehtäväkseen itsestään, mahdollisimman pian tai eräpäivänä. Hyväksyt jokaisen ennen kuin se otetaan. Jokainen on pyyntö mallillesi ja lasketaan budjettiisi; mikä vaatii sopimustasi matkan varrella, kysyy sinulta edelleen. Se ei koskaan merkitse tehtävää valmiiksi: luet tuloksen ensin. Automaatio tai tehtävä, jota tehdään yksin, ei voi ottaa toista.",
       "drive_delete": "Poistaa tiedoston tai kansion yhdistetystä tallennustilasta. Google Drive, OneDrive ja Dropbox säilyttävät sen roskakorissaan; WebDAV, Nextcloud ja S3 poistavat sen pysyvästi. Se kysyy sinua joka kerta.",
@@ -11389,6 +11451,12 @@
         "build_cpusHint": "Kuinka nopeasti sovellus rakennetaan.",
         "build_work_mb": "Koonnin levytila",
         "build_work_mbHint": "Tyhjennetään, kun koonti päättyy."
+      },
+      "feature_requests_together": {
+        "name": "Yhdessä toimivat pyynnöt",
+        "about": "Yhden henkilön pyynnöt näkevät toisensa, kertovat toisilleen löytämänsä, odottavat toisiaan ja luovuttavat työn uudelle pyynnölle. Ei koskaan henkilöltä toiselle eikä koskaan yksityisten pyyntöjen kanssa.",
+        "value_on": "Päällä: jokainen voi kytkeä sen pois omilta pyynnöiltään",
+        "value_off": "Pois päältä: jokainen pyyntö toimii yksin"
       },
       "feature_openai_api": {
         "name": "Muut ohjelmat puhuvat Bragnanille kuten mallille",

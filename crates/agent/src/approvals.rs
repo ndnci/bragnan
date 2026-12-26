@@ -585,20 +585,7 @@ async fn requeue(tx: &mut Tx, scope: Scope, a: &Approval, status: &str) -> Resul
         .map_err(db_err)?;
     let others = pending(tx, a.run_id).await?;
     if !others && run_status == RunStatus::WaitingUser.as_str() {
-        sqlx::query("UPDATE runs SET status = 'queued' WHERE id = $1")
-            .bind(a.run_id)
-            .execute(&mut **tx)
-            .await
-            .map_err(db_err)?;
-        events::append(
-            tx,
-            scope.tenant_id,
-            a.run_id,
-            None,
-            EventType::RunStatus,
-            json!({ "status": "queued" }),
-        )
-        .await?;
+        runs::set_status(tx, scope, a.run_id, RunStatus::Queued, json!({})).await?;
         runs::enqueue(
             tx,
             scope,

@@ -7858,6 +7858,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/runs/{id}/urgent": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Marks a request in progress as urgent, or not any more: the person's other requests let it go first, or go
+         *     on at once.
+         */
+        put: operations["setRunUrgent"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/setup/bootstrap": {
         parameters: {
             query?: never;
@@ -9754,6 +9774,13 @@ export interface components {
             error_message?: string | null;
             /** Format: date-time */
             finished_at?: string | null;
+            /** @description It stops to let an urgent request go first, and goes on by itself after it. */
+            gives_way: boolean;
+            /**
+             * Format: uuid
+             * @description The request that handed it over (ADR-0173).
+             */
+            handed_by?: string | null;
             /** Format: int64 */
             helpers: number;
             /** Format: uuid */
@@ -9793,6 +9820,8 @@ export interface components {
              *     (helpers).
              */
             trigger: string;
+            /** @description The person's other requests give way to it (ADR-0172). */
+            urgent: boolean;
         };
         /** @description One step of a run, as public as the run log. */
         ActivityStep: {
@@ -12743,6 +12772,12 @@ export interface components {
              * @description How long it may work, in minutes (1 to 10080), time paused or waiting not counted.
              */
             time_limit_min?: number | null;
+            /**
+             * @description It cannot wait (ADR-0172): the person's other requests stop where they are, between two steps, and go
+             *     on by themselves once it is done. Which ones is the preference `urgent` of the person; refused with
+             *     `urgent_off` (field `urgent`) when they turned it off.
+             */
+            urgent?: boolean;
             /**
              * Format: uuid
              * @description The space the person is working in (the one open in the app), whose setting says whether
@@ -16074,6 +16109,16 @@ export interface components {
             /** @description Where to send the person. */
             url: string;
         };
+        /**
+         * @description Another request of the person: the urgent one it lets go first, the one it waits for, or the one that
+         *     handed it over.
+         */
+        OtherRequestDto: {
+            /** Format: uuid */
+            id: string;
+            /** @description Its title or what it was asked, shortened; nothing when it is private or deleted. */
+            request?: string | null;
+        };
         OutgoingEmail: {
             account?: components["schemas"]["OutgoingEmailAccount"] | null;
             /** @description Where the test goes: the administrator's own address. */
@@ -16471,6 +16516,8 @@ export interface components {
             sphere: string;
             /** @description The steps of a finished request are shown at the top of its answer. */
             steps_open: boolean;
+            /** @description Their requests see each other, tell each other what they found, wait for one another and hand work over. */
+            together: boolean;
             /** @description The tasks left to the assistant are begun by it (ADR-0163). */
             tasks_alone: boolean;
             /**
@@ -16478,6 +16525,11 @@ export interface components {
              *     `propose` or `off`.
              */
             topics: string;
+            /**
+             * @description Which of their requests give way to one they mark as urgent: `all`, `needed` (as few as it takes for it
+             *     to start at once) or `off` (no request is urgent).
+             */
+            urgent: string;
         };
         PressAnswerButton: components["schemas"]["AnswerView"] & {
             action: number;
@@ -17597,6 +17649,8 @@ export interface components {
             files?: components["schemas"]["SentFileDto"][] | null;
             /** Format: date-time */
             finished_at?: string | null;
+            gives_way_to?: components["schemas"]["OtherRequestDto"] | null;
+            handed_by?: components["schemas"]["OtherRequestDto"] | null;
             /** Format: uuid */
             id: string;
             /**
@@ -17668,7 +17722,10 @@ export interface components {
             tokens_in: number;
             /** Format: int64 */
             tokens_out: number;
+            /** @description The person's other requests give way to it. */
+            urgent: boolean;
             waits?: components["schemas"]["Blocked"] | null;
+            waits_for?: components["schemas"]["OtherRequestDto"] | null;
             /**
              * Format: int64
              * @description Minutes it worked so far, pauses and waits not counted.
@@ -19547,8 +19604,11 @@ export interface components {
             /** @description `layout`, `on` or `off`. */
             sphere?: string | null;
             steps_open?: boolean | null;
+            together?: boolean | null;
             tasks_alone?: boolean | null;
             topics?: string | null;
+            /** @description `all`, `needed` or `off`. */
+            urgent?: string | null;
         };
         UpdateProviderRequest: {
             /** @description Write-only; replaces the stored key. */
@@ -19608,6 +19668,9 @@ export interface components {
             manager: boolean;
             /** @description Releases newer than this one, newest first, from the last verified manifest. */
             releases: components["schemas"]["Release"][];
+        };
+        UrgentRequest: {
+            urgent: boolean;
         };
         UsageDayDto: {
             /** Format: int64 */
@@ -39619,6 +39682,55 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["RunTopic"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setRunUrgent: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UrgentRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunDto"];
                 };
             };
             404: {

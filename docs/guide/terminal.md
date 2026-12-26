@@ -48,6 +48,7 @@ The computer then has a session of its own. You see it in **Devices**, where you
 | `/start` | you do not know where to begin: your assistant gets to know you in a few questions |
 | `/deep` | make the next message a deep research |
 | `/think quick`, `/think deep` | answer the next message at once, or think about it longer |
+| `/urgent` | the next message goes first; your other requests go on by themselves after it |
 | `/stop` | stop the last request |
 | `/open files` | open a screen of the app |
 | a number | choose one of the answers proposed |
@@ -82,6 +83,7 @@ see [your computer](computers.md#without-a-window).
 | Command | What it does |
 |---|---|
 | `bragnan requests` | your requests; `requests follow`, `pause`, `resume`, `retry` (one that failed), `cancel` |
+| `bragnan requests urgent <id>` | this one goes first; the others go on by themselves after it, or at once with `--off` |
 | `bragnan requests topics` | every topic you asked about; `--sort title`, `requests`…; words to look for |
 | `bragnan requests search` | those with all these words; `requests find` lets your assistant look, from what you remember |
 | `bragnan requests delete <id>` | deletes one for good, with its answer; asks first, unless `--yes` |

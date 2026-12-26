@@ -303,6 +303,8 @@ export function useStartRun() {
       research?: boolean;
       /** How much it thinks before it answers (ADR-0170). */
       thinking?: Thinking;
+      /** The person's other requests let it go first (ADR-0172). */
+      urgent?: boolean;
       /** What this request may spend, in micro-units of the instance's currency. */
       budget_micros?: number;
       /** The minutes it may work. */
@@ -420,6 +422,16 @@ export function usePauseRun() {
 export function useResumeRun() {
   return useMutation({
     mutationFn: (id: string) => unwrap(api.POST("/api/v1/runs/{id}/resume", { params: { path: { id } } })),
+  });
+}
+
+/** Marks a request in progress as urgent, or not any more (ADR-0172). */
+export function useSetUrgent() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, urgent }: { id: string; urgent: boolean }) =>
+      unwrap(api.PUT("/api/v1/runs/{id}/urgent", { params: { path: { id } }, body: { urgent } })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["runs"] }),
   });
 }
 

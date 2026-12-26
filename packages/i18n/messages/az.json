@@ -1719,6 +1719,7 @@
       "not_automatic": "Bragnan bunu burada təkbaşına edə bilməz: göstərilən addımları izləyin.",
       "model_choice_off": "Burada model seçimi söndürülüb.",
       "thinking_off": "Bragnanın nə qədər düşünəcəyini seçmək burada söndürülüb.",
+      "urgent_off": "Təcili sorğular söndürülüb (Mənim Bragnan, Köməkçi).",
       "model_not_allowed": "Bu model burada seçilə bilməz.",
       "model_unavailable": "Bu modelin təminatçısı artıq istifadə edilə bilməz.",
       "model_unknown": "Bu təminatçı bu modeli təklif etmir.",
@@ -1808,6 +1809,11 @@
     "pausing": "Fasilə verilir…",
     "resume": "Davam et",
     "paused": "Fasilə verildi. Hazır olduqda davam edin.",
+    "resumeNow": "İndi davam et",
+    "givesWay": "Təcili sorğu öncə gedir: “{request}”. Bu, ondan sonra öz-özünə davam edir.",
+    "givesWayUnnamed": "Təcili sorğu öncə gedir. Bu, ondan sonra öz-özünə davam edir.",
+    "waitsFor": "“{request}” nəticəsini gözləyir və sonra özü davam edir.",
+    "waitsForUnnamed": "Başqa bir sorğunun nəticəsini gözləyir və sonra özü davam edir.",
     "plan": "Plan",
     "planStatus": {
       "pending": "ediləcək",
@@ -1986,7 +1992,11 @@
       "file": "Faylı aç",
       "app": "Tətbiqi aç",
       "api": "API-ləri aç",
-      "workshop": "Emalatxananı aç"
+      "workshop": "Emalatxananı aç",
+      "training": "Təlimi açın",
+      "teaching": "Öyrəndiklərini açın",
+      "robot": "Robotu açın",
+      "run": "Sorğunu açın"
     },
     "created": {
       "title": "Yaradılanlar",
@@ -2848,6 +2858,45 @@
       "forgetAll": "Hər şeyi unut",
       "forgetAllConfirm": "{count, plural, one {Bragnan bu düzəlişi unudur. Düzəltdiyiniz şey olduğu kimi qalır.} other {Bragnan bu {count} düzəlişi unudur. Düzəltdiyiniz şey olduğu kimi qalır.}}",
       "more": "Hamısını göstər ({count})"
+    }
+  },
+  "urgent": {
+    "title": "Təcili",
+    "hint": {
+      "all": "Digər sorğularınız olduqları yerdə dayanır və bu sorğudan sonra öz-özünə davam edir.",
+      "needed": "Bəzi digər sorğularınız, bu sorğuya yer olmadıqda dayanır və ondan sonra öz-özünə davam edir.",
+      "off": "Təcili sorğuları söndürmüsünüz (Mənim Bragnan, Köməkçi)."
+    },
+    "remove": "Təcili deyil",
+    "mark": "Təcili et",
+    "unmark": "Artıq təcili deyil",
+    "setting": {
+      "title": "Təcili sorğular",
+      "about": "Bir sorğunu təcili olaraq qeyd etdikdə, digər sorğularınız onun öncə getməsinə icazə verir: onlar iki addım arasında dayanır, etdiklərini saxlayır və bu sorğu tamamlandıqda və ya sizi gözləyərkən öz-özünə davam edir.",
+      "label": "Hansıları dayansın",
+      "all": {
+        "name": "Bütün digər sorğularım",
+        "about": "Bragnan yalnız təcili sorğu üzərində işləyir."
+      },
+      "needed": {
+        "name": "Yalnız lazım olduğu qədər",
+        "about": "Onlar yalnız təcili sorğu üçün yer qalmadıqda dayanır. Avtomatlaşdırmalar ilk olaraq dayanır."
+      },
+      "off": {
+        "name": "Heç biri: təcili sorğu yoxdur",
+        "about": "Heç bir sorğu təcili olaraq qeyd edilə bilməz."
+      }
+    }
+  },
+  "together": {
+    "handedBy": "<link>“{request}”</link> tərəfindən təhvil verildi",
+    "handedByUnnamed": "Digər sorğunuz tərəfindən təhvil verildi",
+    "setting": {
+      "title": "Birlikdə işləyən sorğular",
+      "about": "Sorğularınız bir-birini görə bilər, tapdıqlarını bir-birinə deyə bilər, bir-birini gözləyə bilər və bir iş parçasını yeni bir sorğuya təhvil verə bilər. Bütün bunları onların addımlarında görürsünüz. Şəxsi sorğular ayrı qalır.",
+      "label": "Sorğularım birlikdə işləyir",
+      "help": "Söndürülüb, hər sorğu tək işləyir.",
+      "offHere": "Administrator bunu hamı üçün söndürdü."
     }
   },
   "tasksAlone": {
@@ -4129,6 +4178,7 @@
     },
     "trigger": {
       "user": "Siz soruşdunuz",
+      "request": "Başqa bir sorğu tərəfindən təhvil verildi",
       "automation": "Avtomatlaşdırma",
       "system": "Sistem",
       "channel": "Söhbət tətbiqi",
@@ -10153,6 +10203,10 @@
       "create_reminder": "Xatırlatma təyin et",
       "create_task": "Tapşırıq yarat",
       "delegate": "Alt tapşırığı həvalə et",
+      "other_requests": "Digər sorğularınıza baxın",
+      "tell_request": "Sorğular arasında mesaj",
+      "wait_for_request": "Başqa bir sorğunu gözləyin",
+      "hand_over": "İşi yeni bir sorğuya təhvil verin",
       "delete_task": "Tapşırığı sil",
       "take_task": "Tək yerinə yetirmək üçün tapşırıq götür",
       "drive_delete": "Diskdən sil",
@@ -10292,6 +10346,10 @@
       "create_reminder": "Müəyyən vaxtda, bir dəfə və ya müntəzəm olaraq bir şeyi xatırladır.",
       "create_task": "Tarix, prioritet, siyahı və ya xatırlatma ilə tapşırıq əlavə edir.",
       "delegate": "İşin bir hissəsini eyni icazələrlə köməkçiyə verir.",
+      "other_requests": "Digər sorğularınızın nə etdiyinə və ya nə tapdığına baxır.",
+      "tell_request": "Digər sorğunuzdan birinə ehtiyacı olan bir şeyi deyir.",
+      "wait_for_request": "Digər sorğunuzun bitməsini gözləyir, sonra onun nəticəsini istifadə edir.",
+      "hand_over": "Bir iş parçası üçün öz kartı ilə yeni bir sorğu başladır.",
       "delete_task": "Tapşırığı və onun alt tapşırıqlarını tamamilə silir.",
       "take_task": "Siz təsdiq etdikdən sonra tapşırıqlarınızdan birini özü başlayır.",
       "drive_delete": "Bulud yaddaşındakı faylı və ya qovluğu silir; hər dəfə sizdən təsdiq istəyir.",
@@ -10431,6 +10489,10 @@
       "create_reminder": "Verdiyiniz vaxtda sizə bir şeyi xatırladır, bir dəfə və ya hər gün, iş günü, həftə və ya ay. Xatırlatmalar altında gəlir və telefonunuza və söhbətlərinizə bağlı olduqda gəlir.",
       "create_task": "Sizin üçün tapşırıq əlavə edir, qeydlər, tarix, prioritet, siyahı, etiketlər, xatırlatma və ya ana tapşırıq ilə. İstəmədiyiniz tapşırıq yalnız təklif olunur: onu qəbul edənədək gələnlər qutunuzda gözləyir.",
       "delegate": "Daha böyük bir tapşırığın müstəqil hissəsini köməkçiyə verir, ayrıca işləmək üçün. Köməkçi eyni icazələrə malikdir, heç vaxt daha çox deyil və sizdən heç nə təsdiqləməyi istəyə bilməz.",
+      "other_requests": "Son bir gündə davam edən və ya bitmiş sorğularınızın siyahısını verir: onların başlığı, nə soruşduğunuz və harada olduqları. Yalnız öz sorğularınızı oxuyur, heç vaxt şəxsi olanları oxumur və heç nəyi dəyişmir.",
+      "tell_request": "Davam edən digər sorğunuzdan birinə bir neçə söz əlavə edir, o da növbəti addımından əvvəl onları oxuyur: tapılan bir şey, yaradılmış bir fayl, verdiyiniz bir qərar. Mesajı hər ikisinin addımlarında görürsünüz. Bu yalnız məlumatdır: heç nə əmr etmir, icazə vermədiyiniz heç nəyə icazə vermir və şifrə və ya açar rədd edilir. Bir sorğu ən çox 10 mesaj göndərir.",
+      "wait_for_request": "Bu sorğunu digər sorğunuz bitənə qədər dayandırır, standart olaraq bir saat və ən çox bir gün, sonra onun cavabını oxuyur. Bu vaxt heç bir xərc tələb etmir və “İndi davam et” gözləməni bitirir. İki sorğu heç vaxt bir-birini gözləmir.",
+      "hand_over": "Bu sorğu üçün seçdiyiniz model, dərinlik və təciliyyə ilə özü işləyən bir iş üçün digər sorğunuzu başladır. Onun öz kartı var: onu izləyir, dayandırır və ya hər hansı digəri kimi cavablandırırsınız və o da sizdən eyni şeyləri soruşur. Bir sorğu ən çox 5 iş parçasını təhvil verir, təhvil verilmiş sorğu heç nə təhvil vermir və öz büdcəsi olan sorğu işini saxlayır.",
       "delete_task": "Tapşırığı və alt tapşırıqlarını birdəfəlik silir: geri qaytarıla bilməz. Tapşırığı ləğv edilmiş kimi qeyd etmək onu saxlamaqla nəticələnir.",
       "take_task": "Tapşırıqlarınızdan birini mümkün qədər tez və ya vaxtı çatdıqda özü yerinə yetirmək üçün götürür. Hər birini götürməzdən əvvəl siz təsdiq edirsiniz. Hər biri modelinizə bir sorğudur və büdcənizdə hesablanır; yol boyu razılığınızı tələb edən şeylər hələ də sizdən soruşur. Tapşırığı heç vaxt tamamlanmış kimi qeyd etmir: əvvəlcə nəticəni oxuyursunuz. Bir avtomatlaşdırma və ya tək yerinə yetirilən tapşırıq başqa birini götürə bilməz.",
       "drive_delete": "Qoşulmuş diskdə fayl və ya qovluq silir. Google Drive, OneDrive və Dropbox onu zibil qutusunda saxlayır; WebDAV, Nextcloud və S3 birdəfəlik silir. Hər dəfə sizdən soruşur.",
@@ -11389,6 +11451,12 @@
         "build_cpusHint": "Tətbiqin nə qədər sürətli qurulduğu.",
         "build_work_mb": "Bir qurmanın disk sahəsi",
         "build_work_mbHint": "Qurma bitdikdə təmizlənir."
+      },
+      "feature_requests_together": {
+        "name": "Birlikdə işləyən sorğular",
+        "about": "Bir şəxsin sorğuları bir-birini görür, tapdıqlarını bir-birinə deyir, bir-birini gözləyir və işi yeni bir sorğuya təhvil verir. Heç vaxt bir şəxsdən digərinə və heç vaxt şəxsi sorğularla deyil.",
+        "value_on": "Açıq: hər bir şəxs öz sorğuları üçün onu söndürə bilər",
+        "value_off": "Söndürülüb: hər sorğu tək işləyir"
       },
       "feature_openai_api": {
         "name": "Digər tətbiqlər Bragnan ilə modelə olduğu kimi danışır",

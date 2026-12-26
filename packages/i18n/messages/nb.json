@@ -1719,6 +1719,7 @@
       "not_automatic": "Bragnan kan ikke gjøre dette av seg selv her: følg trinnene som vises.",
       "model_choice_off": "Valg av modell er slått av her.",
       "thinking_off": "Valget av hvor mye Bragnan tenker er slått av her.",
+      "urgent_off": "Hasteforespørsler er slått av (Min Bragnan, Assistent).",
       "model_not_allowed": "Denne modellen kan ikke velges her.",
       "model_unavailable": "Denne modellens leverandør kan ikke lenger brukes.",
       "model_unknown": "Denne leverandøren tilbyr ikke denne modellen.",
@@ -1808,6 +1809,11 @@
     "pausing": "Pauser…",
     "resume": "Gjenoppta",
     "paused": "Pauset. Gjenoppta når du er klar.",
+    "resumeNow": "Fortsett nå",
+    "givesWay": "En haster-forespørsel går først: «{request}». Denne fortsetter av seg selv etterpå.",
+    "givesWayUnnamed": "En haster-forespørsel går først. Denne fortsetter av seg selv etterpå.",
+    "waitsFor": "Venter på resultatet av «{request}», og fortsetter så av seg selv.",
+    "waitsForUnnamed": "Venter på resultatet av en annen forespørsel, og fortsetter så av seg selv.",
     "plan": "Plan",
     "planStatus": {
       "pending": "å gjøre",
@@ -1986,7 +1992,11 @@
       "file": "Åpne filen",
       "app": "Åpne appen",
       "api": "Åpne API-ene",
-      "workshop": "Åpne verkstedet"
+      "workshop": "Åpne verkstedet",
+      "training": "Åpne treningen",
+      "teaching": "Åpne det den lærte",
+      "robot": "Åpne roboten",
+      "run": "Åpne forespørselen"
     },
     "created": {
       "title": "Det som ble laget",
@@ -2848,6 +2858,45 @@
       "forgetAll": "Glem alt",
       "forgetAllConfirm": "{count, plural, one {Bragnan glemmer denne rettelsen. Det du rettet forblir som det er.} other {Bragnan glemmer disse {count} rettelsene. Det du rettet forblir som det er.}}",
       "more": "Vis alle {count}"
+    }
+  },
+  "urgent": {
+    "title": "Haster",
+    "hint": {
+      "all": "Dine andre forespørsler stopper der de er, og fortsetter av seg selv etter denne.",
+      "needed": "Noen av dine andre forespørsler stopper hvis denne ikke har plass, og fortsetter av seg selv etterpå.",
+      "off": "Du har slått av hasteforespørsler (Min Bragnan, Assistent)."
+    },
+    "remove": "Ikke haster",
+    "mark": "Marker som haster",
+    "unmark": "Ikke haster lenger",
+    "setting": {
+      "title": "Hasteforespørsler",
+      "about": "Når du markerer en forespørsel som haster, lar dine andre forespørsler den gå først: de stopper mellom to trinn, beholder det de gjorde, og fortsetter av seg selv når den er ferdig, eller mens den venter på deg.",
+      "label": "Hvilke som stopper",
+      "all": {
+        "name": "Alle mine andre forespørsler",
+        "about": "Bragnan jobber kun med hasteforespørselen."
+      },
+      "needed": {
+        "name": "Kun så mange som nødvendig",
+        "about": "De stopper kun når det ikke er plass igjen til hasteforespørselen. Automatiseringer stopper først."
+      },
+      "off": {
+        "name": "Ingen: ingen hasteforespørsler",
+        "about": "Ingen forespørsel kan merkes som haster."
+      }
+    }
+  },
+  "together": {
+    "handedBy": "Overlatt av <link>«{request}»</link>",
+    "handedByUnnamed": "Overlatt av en annen av dine forespørsler",
+    "setting": {
+      "title": "Forespørsler som jobber sammen",
+      "about": "Dine forespørsler kan se hverandre, fortelle hverandre hva de fant, vente på hverandre, og overlevere et stykke arbeid til en ny forespørsel. Du ser alt i stegene deres. Private forespørsler holdes adskilt.",
+      "label": "Mine forespørsler jobber sammen",
+      "help": "Av: hver forespørsel jobber alene.",
+      "offHere": "En administrator har slått dette av for alle."
     }
   },
   "tasksAlone": {
@@ -4129,6 +4178,7 @@
     },
     "trigger": {
       "user": "Spurt av deg",
+      "request": "Overlatt av en annen forespørsel",
       "automation": "Automatisering",
       "system": "System",
       "channel": "Chatte-app",
@@ -10153,6 +10203,10 @@
       "create_reminder": "Sett en påminnelse",
       "create_task": "Opprett en oppgave",
       "delegate": "Deleger en deloppgave",
+      "other_requests": "Se dine andre forespørsler",
+      "tell_request": "Melding mellom forespørsler",
+      "wait_for_request": "Vent på en annen forespørsel",
+      "hand_over": "Overlat arbeid til en ny forespørsel",
       "delete_task": "Slett en oppgave",
       "take_task": "Ta en oppgave for å gjøre den alene",
       "drive_delete": "Slett fra lagring på nett",
@@ -10292,6 +10346,10 @@
       "create_reminder": "Minner deg på noe på et gitt tidspunkt, én gang eller regelmessig.",
       "create_task": "Legger til en oppgave med en dato, prioritet, liste eller påminnelse.",
       "delegate": "Gir én del av arbeidet til en hjelper, med de samme tillatelsene.",
+      "other_requests": "Ser på hva dine andre forespørsler gjør, eller hva de fant.",
+      "tell_request": "Forteller en annen av dine forespørsler noe den trenger.",
+      "wait_for_request": "Venter på at en annen av dine forespørsler skal avsluttes, og bruker deretter resultatet.",
+      "hand_over": "Starter en ny forespørsel for et stykke arbeid, med sitt eget kort.",
       "delete_task": "Sletter en oppgave og dens underoppgaver for godt.",
       "take_task": "Starter en av oppgavene dine av seg selv, etter at du godkjenner den.",
       "drive_delete": "Sletter en fil eller mappe i en stasjon; spør deg hver gang.",
@@ -10431,6 +10489,10 @@
       "create_reminder": "Minner deg på noe på det tidspunktet du gir, én gang eller hver dag, ukedag, uke eller måned. Det kommer under Påminnelser, og på telefonen og chatter når de er tilkoblet.",
       "create_task": "Legger til en oppgave for deg, med notater, en dato, en prioritet, en liste, etiketter, en påminnelse eller en overordnet oppgave. En oppgave du ikke ba om blir bare foreslått: den venter i innboksen din til du godtar den.",
       "delegate": "Gir en uavhengig del av en større oppgave til en hjelper, for å jobbe med den separat. Hjelperen har de samme tillatelsene, aldri flere, og kan ikke be deg om å godkjenne noe.",
+      "other_requests": "Gir listen over dine forespørsler som pågår eller er avsluttet det siste døgnet: titlene, hva du spurte om, og hvor de er. Den leser kun dine egne forespørsler, aldri private, og endrer ingenting.",
+      "tell_request": "Legger til noen få ord til en annen av dine pågående forespørsler, som leser dem før neste steg: noe funnet, en fil laget, en beslutning du tok. Du ser meldingen i stegene til begge. Det er kun informasjon: den beordrer ingenting, tillater ingenting du ikke har tillatt, og et passord eller en nøkkel blir avvist. En forespørsel sender maksimalt 10 meldinger.",
+      "wait_for_request": "Pauser denne forespørselen til en annen av dine avsluttes, én time som standard og maksimalt ett døgn, og leser deretter svaret. Det koster ingenting i mellomtiden, og «Fortsett nå» avslutter ventingen. To forespørsler venter aldri på hverandre.",
+      "hand_over": "Starter en annen av dine forespørsler for arbeid som står for seg selv, med modellen, dybden og hasten du valgte for denne. Den har sitt eget kort: du følger den, stopper den eller svarer på den som alle andre, og den spør deg om de samme tingene. En forespørsel overleverer maksimalt 5 arbeidsstykker, en overlevert forespørsel overleverer ingenting, og en med eget budsjett beholder sitt arbeid.",
       "delete_task": "Sletter en oppgave og dens underoppgaver for godt: de kan ikke hentes tilbake. Å merke en oppgave som kansellert beholder den i stedet.",
       "take_task": "Tar en av oppgavene dine for å gjøre den av seg selv, så snart som mulig eller på forfallsdagen. Du godkjenner hver enkelt før den blir tatt. Hver er en forespørsel til modellen din og teller i budsjettet ditt; det som trenger din godkjenning underveis, spør deg fortsatt. Den markerer aldri oppgaven som fullført: du leser resultatet først. En automatisering, eller en oppgave som blir gjort alene, kan ikke ta en annen.",
       "drive_delete": "Sletter en fil eller en mappe på en tilkoblet stasjon. Google Drive, OneDrive og Dropbox beholder den i søpla; WebDAV, Nextcloud og S3 sletter den for godt. Den spør deg hver gang.",
@@ -11389,6 +11451,12 @@
         "build_cpusHint": "Hvor raskt en app bygges.",
         "build_work_mb": "Diskplass for en bygging",
         "build_work_mbHint": "Tømmes når byggingen er ferdig."
+      },
+      "feature_requests_together": {
+        "name": "Forespørsler som jobber sammen",
+        "about": "Forespørslene til én person ser hverandre, forteller hverandre hva de fant, venter på hverandre og overleverer arbeid til en ny forespørsel. Aldri fra én person til en annen, og aldri med private forespørsler.",
+        "value_on": "På: hver person kan slå det av for sine egne forespørsler",
+        "value_off": "Av: hver forespørsel jobber alene"
       },
       "feature_openai_api": {
         "name": "Andre programmer snakker med Bragnan som til en modell",
