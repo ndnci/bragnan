@@ -5266,7 +5266,14 @@ mod tests {
 
     #[test]
     fn servers_of_videos_are_names_and_nothing_else() {
-        let sites = |text: &str| with(&[("BRAGNAN_VIDEO_SITES", text)]).map(|c| c.video_sites);
+        let sites = |text: &str| {
+            cfg(&[
+                ("BRAGNAN_PUBLIC_URL", "https://bragnan.example"),
+                ("DATABASE_URL", "postgres://x"),
+                ("BRAGNAN_VIDEO_SITES", text),
+            ])
+            .map(|c| c.video_sites)
+        };
         assert!(sites("").expect("none").is_empty());
         assert_eq!(
             sites("Video.example, https://tube.example/,video.example").expect("valid"),
