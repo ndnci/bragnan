@@ -30,6 +30,8 @@ export interface SphereTarget {
   spin: number;
   /** A slow swell of the state's colour (0: steady), for a state that waits on you without hurry. */
   breathe?: number;
+  /** Its colour and the light around it beat, the sphere itself does not move: it waits for you now. */
+  beats?: boolean;
 }
 
 export type StateColor = "violet" | "cyan" | "blue" | "green" | "pink" | "amber" | "orange" | "red" | "grey";
@@ -48,7 +50,15 @@ export const sphereTargets: Record<PresenceState, SphereTarget> = {
   thinking: { energy: 0.8, pulse: 0, dim: 0, stateMix: 0.75, state: "blue", spin: 0.45 },
   working: { energy: 0.65, pulse: 0.2, dim: 0, stateMix: 0.75, state: "green", spin: 0.32 },
   speaking: { energy: 0.55, pulse: 0.8, dim: 0, stateMix: 0.65, state: "pink", spin: 0.2 },
-  waitingConfirmation: { energy: 0.35, pulse: 0.3, dim: 0, stateMix: 0.85, state: "amber", spin: 0.1 },
+  waitingConfirmation: {
+    energy: 0.35,
+    pulse: 0,
+    dim: 0,
+    stateMix: 0.85,
+    state: "amber",
+    spin: 0.1,
+    beats: true,
+  },
   humanControl: { energy: 0.2, pulse: 0, dim: 0, stateMix: 0.8, state: "orange", spin: 0.05 },
   offline: { energy: 0.05, pulse: 0, dim: 0.85, stateMix: 0, state: "grey", spin: 0.03 },
   error: { energy: 0.3, pulse: 0.2, dim: 0, stateMix: 0.85, state: "red", spin: 0.08 },

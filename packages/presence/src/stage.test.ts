@@ -1,7 +1,9 @@
+import type { BufferGeometry, Mesh, ShaderMaterial } from "three";
 import { describe, expect, it } from "vitest";
 import { OrbSpin } from "./orbSpin";
 import { Projection } from "./hologram/projection";
-import { Stage } from "./stage";
+import { BEAT_SECONDS, Stage } from "./stage";
+import type { PresenceState } from "./states";
 import { universe } from "./universe";
 
 const view = { left: 0, top: 0, width: 400, height: 800 };
@@ -30,6 +32,33 @@ describe("the scene", () => {
     for (let i = 0; i < 60; i++) stage.frame(0.1, place);
     expect(stage.busy).toBe(false);
     stage.dispose();
+  });
+
+  it("beats with its colour while it waits for the person, and only then", () => {
+    const seen = (state: PresenceState, still = false) => {
+      const stage = new Stage(new OrbSpin(), new Projection(null), null, 2);
+      stage.show({ state, still });
+      stage.know(known.planets, known.threads, true);
+      const ball = stage.root.children.find((o) => o.type === "Group")!.children[0] as Mesh<
+        BufferGeometry,
+        ShaderMaterial
+      >;
+      const { uStateMix, uPulse } = ball.material.uniforms;
+      // Once it is settled, over two beats.
+      for (let i = 0; i < 100; i++) stage.frame(0.05, place);
+      const mixes = Array.from({ length: (2 * BEAT_SECONDS) / 0.05 }, () => {
+        stage.frame(0.05, place);
+        return uStateMix!.value as number;
+      });
+      stage.dispose();
+      return { swing: Math.max(...mixes) - Math.min(...mixes), shape: uPulse!.value as number };
+    };
+    const waiting = seen("waitingConfirmation");
+    expect(waiting.swing).toBeGreaterThan(0.35);
+    // Its colour, not its shape.
+    expect(waiting.shape).toBeLessThan(0.001);
+    expect(seen("thinking").swing).toBeLessThan(0.01);
+    expect(seen("waitingConfirmation", true).swing).toBeLessThan(0.01);
   });
 
   it("finds the planet under a finger", () => {

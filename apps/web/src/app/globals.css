@@ -1783,3 +1783,17 @@ li[data-state="todo"] .run-step-title {
 .mantine-Menu-item:has([data-explained]) .mantine-Menu-itemSection {
   height: 1lh;
 }
+
+/* The sphere without WebGL, while it waits for the person: the light around it beats as the real one does
+   (BEAT_SECONDS of @bragnan/presence/stage). */
+@media (prefers-reduced-motion: no-preference) {
+  [data-beats] {
+    animation: orb-beat 1.8s ease-in-out infinite;
+  }
+}
+@keyframes orb-beat {
+  50% {
+    box-shadow: none;
+    filter: saturate(0.35);
+  }
+}

@@ -327,7 +327,7 @@ export function RunResult({
         {flat && projected}
         {reading && !full && <Waiting />}
         {!reading && !(done && answered) && (stepsAt ? createPortal(ongoing, stepsAt) : ongoing)}
-        <AtLimit runId={runId} view={view} />
+        {!thread && <AtLimit runId={runId} view={view} />}
         <Reports view={view} />
         {(answered || full) && (
           <AnswerCard
@@ -351,6 +351,8 @@ export function RunResult({
             <AnswerBody runId={runId} view={view} done={done} onAsk={onAsk} onRetry={again} asking={asking} />
           </AnswerCard>
         )}
+        {/* A thread is read from its end: the ways on come after what was written. */}
+        {thread && <AtLimit runId={runId} view={view} />}
       </section>
       {making && <MakeApp runId={runId} onClose={() => setMaking(false)} />}
       {live && <LiveBrowser runId={runId} opened onClose={() => setLive(null)} reason={live.reason} />}
