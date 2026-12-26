@@ -3080,7 +3080,7 @@
     "hiddenColumns": "{count, plural, one {# عمود مخفي} other {# أعمدة مخفية}}",
     "empty": "لا توجد صفوف بعد.",
     "page": "الصفحة {page}",
-    "ask": "اسأل براغنان",
+    "ask": "اسأل Bragnan",
     "askRequest": "حول جدولي “{name}”: ",
     "more": "كل ما يمكن لهذا الجدول فعله",
     "edit": "الاسم والأيقونة",

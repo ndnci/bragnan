@@ -41,6 +41,7 @@ pub const PLACES: &[(&str, &str)] = &[
     ("menu.memory", "what you remember, topics, documents, people"),
     ("menu.vault", "passwords, cards, purchase rules"),
     ("menu.tasks", "tasks, lists, calendar, reminders"),
+    ("menu.tables", "tables people make, their rows and views"),
     ("menu.calendar", "events of the connected calendars and tasks due, by day, week or month"),
     ("menu.automations", "work done on a schedule or on an event"),
     ("menu.stats", "tokens and costs"),
