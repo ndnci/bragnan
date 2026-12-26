@@ -28,7 +28,11 @@ pub struct Sheet {
     pub name: String,
     pub columns: Vec<String>,
     pub rows: Vec<Vec<String>>,
+    /// Where each of them is in the file, as a spreadsheet or an editor counts: empty lines are left out of `rows`.
+    pub lines: Vec<usize>,
 }
+
+type Line = (usize, Vec<String>);
 
 fn refused(code: &str) -> Error {
     Error::field("file", code)
@@ -131,7 +135,7 @@ fn workbook(base: &str, bytes: &[u8]) -> Result<Vec<Sheet>, Error> {
     let alone = names.len() == 1;
     let mut out = Vec::new();
     for name in names.into_iter().take(MAX_SHEETS) {
-        let mut lines: Vec<Vec<String>> = Vec::new();
+        let mut lines: Vec<Line> = Vec::new();
         // A sheet that is a drawing has no cells.
         let Ok(mut cells) = book.worksheet_cells_reader(&name) else {
             continue;
@@ -148,10 +152,10 @@ fn workbook(base: &str, bytes: &[u8]) -> Result<Vec<Sheet>, Error> {
                 if lines.len() > MAX_LINES {
                     break;
                 }
-                lines.push(Vec::new());
+                lines.push((row as usize + 1, Vec::new()));
                 last = Some(row);
             }
-            if let Some(line) = lines.last_mut() {
+            if let Some((_, line)) = lines.last_mut() {
                 let at = column as usize;
                 if line.len() <= at {
                     line.resize(at + 1, String::new());
@@ -212,7 +216,8 @@ fn text(name: &str, bytes: &[u8]) -> Result<Option<Sheet>, Error> {
             .map(|v| v.trim().to_owned())
             .collect();
         if line.iter().any(|v| !v.is_empty()) {
-            lines.push(line);
+            let at = record.position().map_or(0, |p| p.line());
+            lines.push((usize::try_from(at).unwrap_or(0), line));
         }
         if lines.len() > MAX_LINES {
             break;
@@ -257,20 +262,20 @@ const SEPARATORS: [u8; 4] = [b',', b';', b'\t', b'|'];
 
 /// The first line names the columns. One without a name gets the letter spreadsheets give it, and a name that comes twice
 /// gets a number.
-fn sheet(name: &str, mut lines: Vec<Vec<String>>) -> Option<Sheet> {
+fn sheet(name: &str, mut lines: Vec<Line>) -> Option<Sheet> {
     if lines.is_empty() {
         return None;
     }
-    let mut columns = lines.remove(0);
+    let (_, mut columns) = lines.remove(0);
     let width = lines
         .iter()
-        .map(Vec::len)
+        .map(|(_, l)| l.len())
         .max()
         .unwrap_or(0)
         .max(columns.len())
         .min(MAX_COLUMNS);
     columns.resize(width, String::new());
-    for line in &mut lines {
+    for (_, line) in &mut lines {
         line.resize(width, String::new());
     }
     let mut named: Vec<String> = Vec::with_capacity(width);
@@ -292,10 +297,12 @@ fn sheet(name: &str, mut lines: Vec<Vec<String>>) -> Option<Sheet> {
         }
         named.push(one);
     }
+    let (lines, rows) = lines.into_iter().unzip();
     Some(Sheet {
         name: name.trim().chars().take(120).collect(),
         columns: named,
-        rows: lines,
+        rows,
+        lines,
     })
 }
 
@@ -339,6 +346,7 @@ mod tests {
             ("Stock", &["Name".to_owned(), "Price".to_owned()][..])
         );
         assert_eq!(s.rows, [["Lamp, small", "12"], ["Chair", "40"]]);
+        assert_eq!(s.lines, [2, 5]);
         // A semicolon, with commas in the numbers.
         let s = one("a.csv", "Nom;Prix\nLampe;12,50\nChaise;40,00\n".as_bytes());
         assert_eq!(s.rows[0], ["Lampe", "12,50"]);
@@ -432,5 +440,6 @@ mod tests {
         assert_eq!(s.name, "Follow up");
         assert_eq!(s.columns, ["Company", "Sent on"]);
         assert_eq!(s.rows, [["Acme", "2026-12-26"], ["", "1.5"]]);
+        assert_eq!(s.lines, [3, 1_048_576]);
     }
 }

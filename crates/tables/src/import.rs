@@ -114,7 +114,7 @@ pub struct Plan {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, utoipa::ToSchema)]
 #[schema(as = TableImportNote)]
 pub struct Note {
-    /// As a spreadsheet counts them: the names of the columns are row 1.
+    /// Its line in the file.
     pub row: usize,
     /// Its column, for a cell; without it, the whole row was left out.
     pub column: Option<String>,
@@ -493,7 +493,7 @@ pub async fn run(db: &Db, id: Uuid) -> Result<(), Error> {
             .await
             .map_err(db_err)?;
         let batch = &sheet.rows[from..(from + BATCH).min(sheet.rows.len())];
-        let done = match write(&mut tx, scope, table, &plan, &sheet.columns, from, batch).await {
+        let done = match write(&mut tx, scope, table, &plan, &sheet, from, batch).await {
             Ok(done) => done,
             Err(e) => {
                 let code = match e.kind {
@@ -563,7 +563,7 @@ async fn write(
     scope: Scope,
     table: Uuid,
     plan: &Plan,
-    names: &[String],
+    sheet: &Sheet,
     from: usize,
     batch: &[Vec<String>],
 ) -> Result<Written, Error> {
@@ -572,7 +572,7 @@ async fn write(
         scope,
         table,
         plan,
-        names,
+        sheet,
         usual,
         zone,
     };
@@ -592,7 +592,7 @@ async fn write(
                 all.add(Written {
                     skipped: 1,
                     notes: vec![Note {
-                        row: from + i + 2,
+                        row: sheet.lines.get(from + i).copied().unwrap_or(0),
                         column: None,
                         value: row.iter().find(|v| !v.is_empty()).map(|v| short(v)),
                         code: e.fields.first().map_or("invalid", |f| &f.code).to_owned(),
@@ -619,7 +619,7 @@ struct How<'a> {
     scope: Scope,
     table: Uuid,
     plan: &'a Plan,
-    names: &'a [String],
+    sheet: &'a Sheet,
     usual: DayOrder,
     zone: TimeZone,
 }
@@ -667,8 +667,8 @@ impl How<'_> {
                         written.emptied += 1;
                         if written.notes.len() < MAX_NOTES {
                             written.notes.push(Note {
-                                row: from + i + 2,
-                                column: self.names.get(c.from).cloned(),
+                                row: self.sheet.lines.get(from + i).copied().unwrap_or(0),
+                                column: self.sheet.columns.get(c.from).cloned(),
                                 // What looks like a secret is not repeated.
                                 value: (code != "contains_secret").then(|| short(said)),
                                 code: code.into(),
@@ -681,7 +681,7 @@ impl How<'_> {
                 written.skipped += 1;
                 if written.notes.len() < MAX_NOTES {
                     written.notes.push(Note {
-                        row: from + i + 2,
+                        row: self.sheet.lines.get(from + i).copied().unwrap_or(0),
                         column: None,
                         value: None,
                         code: "empty".into(),
