@@ -251,6 +251,7 @@ pub fn router(state: AppState) -> Router {
         .route("/mcp/screens/{id}", get(routes::mcp_screens::get))
         .route("/mcp/screens/{id}/page", get(routes::mcp_screens::page))
         .route("/mcp/screens/{id}/call", post(routes::mcp_screens::call))
+        .route("/mcp/servers/{id}/approve", post(routes::mcp::approve))
         .route(
             "/mcp",
             post(routes::mcp::endpoint)

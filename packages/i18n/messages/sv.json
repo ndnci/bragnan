@@ -1795,6 +1795,7 @@
       "private": "En privat konversation delas inte: inget av den är avsett att finnas kvar.",
       "no_answer": "Det finns inget svar att dela än.",
       "too_many_links": "Du har redan många länkar. Stoppa en du inte längre behöver först.",
+      "already_connected": "Denna server är redan ansluten.",
       "feature_off": "Detta är avstängt här. En administratör kan slå på det under Administration, Funktioner.",
       "someone_else": "Denna uppgift tillhör någon annan.",
       "asks_too_much": "Denna tjänst ber om något som Bragnan inte ger."
@@ -7657,7 +7658,9 @@
       "required": "Denna server ber dig logga in. Du kommer att gå till dess inloggningssida och komma tillbaka hit.",
       "button": "Logga in",
       "again": "Logga in igen",
-      "needed": "Denna server behöver att du loggar in."
+      "needed": "Denna server behöver att du loggar in.",
+      "offered": "Denna server fungerar utan konto. Logga in för att använda verktygen som behöver ett, som de om ditt eget konto.",
+      "later": "Senare"
     },
     "kind": "Typ av server",
     "kindHttp": "Adress",
@@ -7704,7 +7707,18 @@
     "programInfo": "Denna server är ett program som körs här, i sandlådan, istället för en adress på webben.",
     "internetInfo": "Detta program kan nå webbplatser som administratören tillåter.",
     "envMax": "Ett program kan ha högst {$programVariables} variabler.",
-    "networkOff": "En administratör har stängt av internetåtkomst för program."
+    "networkOff": "En administratör har stängt av internetåtkomst för program.",
+    "proposed": {
+      "title": "Väntar på ditt beslut",
+      "intro": "Din assistent föreslår dessa servrar. Ingenting skickas till dem innan du ansluter dem.",
+      "connect": "Anslut",
+      "decline": "Avböj",
+      "connected": "{name} är ansluten",
+      "declined": "Denna server avböjdes eller har tagits bort sedan dess.",
+      "open": "Öppna",
+      "outside": "Din assistent har precis läst något utifrån, till exempel en webbsida. Se till att detta är tjänstens egen adress innan du ansluter den.",
+      "token": "Åtkomsttoken för {name}"
+    }
   },
   "oauth": {
     "title": "Anslutna konton",
@@ -8443,6 +8457,7 @@
       "thinking": "Så här resonerade den",
       "steps": "{count, plural, one {# steg} other {# steg}}",
       "stepFailed": "misslyckades",
+      "stepFailedInfo": "Detta steg svarade med ett fel.",
       "stepCut": "För långt för att visa hela: originalarkivet har resten.",
       "attachmentAt": "Denna fil fanns på {path}. Den importerades inte.",
       "attachmentMissing": "Endast namnet på denna fil finns i arkivet."
@@ -10214,6 +10229,11 @@
       "api_connect": "Föreslå ett API att ansluta",
       "api_update": "Ändra ett anslutet API",
       "api_remove": "Ta bort ett anslutet API",
+      "list_mcp_servers": "Lista MCP-servrar",
+      "connect_mcp_server": "Föreslå en MCP-server att ansluta",
+      "update_mcp_server": "Ändra en MCP-server",
+      "check_mcp_server": "Kontrollera en MCP-server",
+      "remove_mcp_server": "Ta bort en MCP-server",
       "workshop_files": "Verkstadens filer",
       "workshop_install": "Installera programvara i verkstaden",
       "workshop_manage": "Hantera verkstaden",
@@ -10345,6 +10365,11 @@
       "api_connect": "Förbereder anslutningen till en ny tjänst, för dig att godkänna.",
       "api_update": "Döper om en anslutning, aktiverar eller avaktiverar den, eller föreslår en annan adress för den.",
       "api_remove": "Glömmer en tjänst du anslutit.",
+      "list_mcp_servers": "Anger vilka MCP-servrar som är anslutna och om var och en fungerar.",
+      "connect_mcp_server": "Förbereder anslutningen med en tjänst som talar MCP, för dig att godkänna.",
+      "update_mcp_server": "Byter namn på en MCP-server eller slår på eller av den.",
+      "check_mcp_server": "Når en MCP-server igen och anger om den fungerar.",
+      "remove_mcp_server": "Glömmer en MCP-server du anslutit.",
       "workshop_files": "Kopierar filer mellan dina filer och din verkstad.",
       "workshop_install": "Installerar programvara i din verkstad, där den stannar kvar.",
       "workshop_manage": "Visar vad som är installerat i din verkstad, avinstallerar, sparar den eller återställer den.",
@@ -10476,6 +10501,11 @@
       "api_connect": "Skriver ner adressen till en tjänst och hur man loggar in på den, och lämnar sedan beslutet till dig i Min Bragnan, API:er. Ingenting kontaktas och ingen nyckel används innan du godkänner. Du väljer nyckeln själv; assistenten frågar aldrig efter den i konversationen.",
       "api_update": "Döper om en anslutning, stänger av eller sätter på den igen, eller antecknar vad tjänsten kan göra. En annan adress, ett annat sätt att logga in eller rätten att ändra saker är bara ett förslag: det väntar på dig i Min Bragnan, API:er.",
       "api_remove": "Tar bort anslutningen till en tjänst, efter att ha frågat dig. Nyckeln finns kvar i ditt valv, och ingenting tas bort på själva tjänsten.",
+      "list_mcp_servers": "Listar de MCP-servrar du anslutit, om var och en fungerar och hur många av dess verktyg assistenten har. Den kontaktar ingen av dem.",
+      "connect_mcp_server": "Skriver ner adressen till en server och varför den skulle hjälpa, och lämnar sedan beslutet till dig, under svaret eller i Min Bragnan, MCP-servrar. Ingenting skickas dit innan du ansluter den. Du loggar in på tjänsten själv eller skriver in dess token själv; assistenten ser den aldrig.",
+      "update_mcp_server": "Byter namn på en server du anslutit, eller stänger av eller slår på den igen. Den kan inte ändra dess adress, dess token eller vilka av dess verktyg som används.",
+      "check_mcp_server": "Når en server du anslutit med inloggningen du gav den och noterar om den fungerar. Om servern har ändrat sina verktyg väntar de nya på att du accepterar dem.",
+      "remove_mcp_server": "Tar bort en server du anslutit, efter att ha frågat dig, med dess token eller dess inloggning. Ingenting raderas på själva tjänsten.",
       "workshop_files": "Kopierar en av dina filer till din verkstad så att programvaran där kan arbeta med den, sparar ett resultat från verkstaden i dina filer, eller listar vad som finns i verkstaden. Dina filer öppnas aldrig för verkstaden som helhet: varje fil kopieras med namn, upp till {$workshopCopyMb} MB. Den frågar dig inte först.",
       "workshop_install": "Installerar verktyg och bibliotek från PyPI (Python), npm (Node.js) eller conda-forge (program som ffmpeg eller pandoc) i din verkstad, där de stannar kvar till nästa gång. Den frågar dig först, med exakta namn: vem som helst kan publicera ett paket på dessa platser. Ingenting installeras på själva servern, ingenting körs som dess administratör, och installationen når endast dessa platser. Verkstaden sparas innan, så att du kan gå tillbaka.",
       "workshop_manage": "Visar vad som är installerat i din verkstad och hur mycket utrymme det tar, avinstallerar programvara och sparar verkstaden (de tre senaste behålls) utan att fråga. Att återställa den som den var frågar dig först: det som gjorts där sedan dess går förlorat. Att tömma den frågar dig varje gång: allt i den raderas för gott, inklusive dess sparade kopior.",

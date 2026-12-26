@@ -113,16 +113,17 @@ pub struct CallbackQuery {
     pub iss: Option<String>,
 }
 
-/// Who Bragnan is, for the authorization server of an MCP server that takes no registration: it reads it at
-/// this address, which is the identifier Bragnan gives (ADR-0164). Nothing in it is secret or personal.
+/// The document that describes this instance to the services that read it instead of registering it (MCP
+/// authorization, client ID metadata documents). Public, and it holds no secret.
 #[utoipa::path(get, operation_id = "oauthClientDocument", path = "/api/v1/oauth/client.json", tag = "oauth",
-    responses((status = 200, body = Object)))]
-pub async fn client_document(State(state): State<AppState>) -> Response {
-    (
+    responses((status = 200, body = Object), (status = 404, body = Problem, description = "The instance has no https address")))]
+pub async fn client_document(State(state): State<AppState>) -> ApiResult<Response> {
+    let document = bragnan_oauth::discovery::client_document(&state.oauth).ok_or_else(Error::not_found)?;
+    Ok((
         [(axum::http::header::CACHE_CONTROL, "public, max-age=3600")],
-        Json(bragnan_oauth::discovery::document(&state.oauth)),
+        Json(document),
     )
-        .into_response()
+        .into_response())
 }
 
 /// Where services send the browser back. Always answers with a redirect into the web app; the

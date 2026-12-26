@@ -127,6 +127,7 @@
   "limit_body": "«{request}» è in pausa con tutto ciò che ha trovato. Dalle di più, o chiedi ciò che ha finora.",
   "api_title": "{name}: una connessione attende la tua approvazione",
   "api_body": "Il tuo assistente propone di connetterla. Leggi dove andrebbe la tua chiave, sceglila, quindi approva o rifiuta.",
+  "mcp_body": "Il tuo assistente propone di connetterlo. Leggi dove si trova e perché, poi connettilo o rifiuta.",
   "script_title": "{name}: un programma attende la tua approvazione",
   "script_body": "Leggilo in Automazioni, con i siti che può raggiungere, poi approvalo o no.",
   "views": {

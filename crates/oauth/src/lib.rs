@@ -44,8 +44,8 @@ pub const TOKENS_PURPOSE: &str = "oauth.tokens";
 pub const ATTEMPT_PURPOSE: &str = "oauth.attempt";
 /// Where services send the browser back, under the public URL.
 pub const CALLBACK_PATH: &str = "/api/v1/oauth/callback";
-/// Where an authorization server reads who Bragnan is ([`discovery::document`]).
-pub const DOCUMENT_PATH: &str = "/api/v1/oauth/client.json";
+/// Where the document that describes Bragnan is served (see [`discovery::client_document`]).
+pub const CLIENT_PATH: &str = "/api/v1/oauth/client.json";
 
 /// Who issues the tokens.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, utoipa::ToSchema)]
@@ -318,6 +318,14 @@ impl std::fmt::Debug for Clients {
 }
 
 impl Clients {
+    /// The address of the document that describes Bragnan: its client ID at the servers that read it.
+    /// They only accept `https`.
+    pub fn client_document(&self) -> Option<String> {
+        let base = self.redirect_uri.strip_suffix(CALLBACK_PATH)?;
+        base.starts_with("https://")
+            .then(|| format!("{base}{CLIENT_PATH}"))
+    }
+
     pub fn from_config(cfg: &Config) -> Self {
         let mut private = cfg.mcp_private.clone();
         let subs = &cfg.subscriptions;
@@ -389,12 +397,6 @@ impl Clients {
             Err(http::TokenError::Failed(e)) => Err(e),
             Ok(_) | Err(http::TokenError::Rejected(_)) => Ok(()),
         }
-    }
-
-    /// The address of the document that says who Bragnan is, which is also its identifier for a server that
-    /// takes no registration.
-    pub fn document_uri(&self) -> String {
-        self.redirect_uri.replace(CALLBACK_PATH, DOCUMENT_PATH)
     }
 
     /// Checks an address before any request: a valid `http(s)` URL without credentials or

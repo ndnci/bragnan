@@ -127,6 +127,7 @@
   "limit_body": "„{request}“ ist pausiert mit allem, was es gefunden hat. Gib ihm mehr oder frage nach dem, was es bisher hat.",
   "api_title": "{name}: eine Verbindung wartet auf deine Freigabe",
   "api_body": "Dein Assistent schlägt vor, eine Verbindung herzustellen. Lies, wohin dein Schlüssel gehen würde, wähle ihn aus und gib ihn frei oder lehne ab.",
+  "mcp_body": "Dein Assistent schlägt vor, ihn zu verbinden. Lies, wo er ist und warum, und verbinde ihn dann oder lehne ihn ab.",
   "script_title": "{name}: ein Programm wartet auf deine Zustimmung",
   "script_body": "Lies es unter Automatisierungen, mit den Websites, die es erreichen darf, und gib es frei oder nicht.",
   "views": {

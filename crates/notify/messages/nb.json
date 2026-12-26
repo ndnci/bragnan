@@ -127,6 +127,7 @@
   "limit_body": "«{request}» er satt på pause med alt den fant. Gi den mer, eller spør om hva den har så langt.",
   "api_title": "{name}: en tilkobling venter på godkjenning",
   "api_body": "Assistenten din foreslår å koble den til. Les hvor nøkkelen din vil gå, velg den, og godkjenn eller avvis.",
+  "mcp_body": "Assistenten din foreslår å koble den til. Les hvor den er og hvorfor, og koble den til eller avslå.",
   "script_title": "{name}: et program venter på din godkjenning",
   "script_body": "Les det i Automatiseringer, med nettstedene det kan nå, og godkjenn det eller ikke.",
   "views": {
