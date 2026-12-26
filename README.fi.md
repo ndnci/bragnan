@@ -123,11 +123,13 @@ OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat,
 Chatbox. Nykyinen sisältösi varmuuskopioidaan juuri ennen tuontia, tuonnin voi peruuttaa, ja automaatiot saapuvat pysäytettyinä. Alkuperäinen arkisto säilytetään salattuna, kunnes poistat sen. [Oppaassa](docs/guide/import-from-another-assistant.md) kerrotaan, miten tiedoston saa
 kustakin avustajasta ja mitä jotkut niistä jättävät siitä pois.
 
-<!-- from 85b9b405cda5 -->
+<!-- from 7792b6f347be -->
 ## Mitä se tekee
 
 - **Muisti, jonka voit nähdä.** Se, mitä se oppii, arkistoidaan aiheiden ja projektien alle, ja siinä näkyy, mistä se tuli. Sinä korjaat sitä, viet sen tai saat sen unohtamaan; yksityinen tila estää sitä oppimasta.
+- **Muisti, joka pysyy ajan tasalla.** Se lukee uudelleen, mitä muuttuu valitsemissasi kansioissa pilvitallennustilassasi, löytää yhteystiedoistasi nimeämäsi ihmiset ja ehdottaa kerran viikossa, mitkä muistot yhdistää tai unohtaa.
 - **Työ, hyväksynnällä.** Tehtävät taulun ja kalenterin kanssa, automaatiot aikataulun mukaan, tapahtumien perusteella tai allekirjoitettujen webhookien kautta, sähköpostitilit, versioidut tiedostot, jakolinkit ja tekstin ja koodin editori. Kaikki, millä on ulkoinen vaikutus (lähettäminen, poistaminen, kuluttaminen), odottaa sinun päätöstäsi.
+- **Tavoitteet, joista se pitää kiinni.** Sano, mikä on saavutettava: se työskentelee vuoro vuorolta, tarkistaa jokaisen jälkeen ja kertoo, kun se on valmis tai kun se tarvitsee sinua, budjettisi puitteissa.
 - **Omat taulukot.** Työhakemukset, potentiaaliset asiakkaat, varasto, kulut: valitsemasi sarakkeet, näytettynä taulukkona, kortteina, kalenterina tai kaaviona. Avustaja ja automaatiosi täyttävät niitä, laskevat niissä eivätkä koskaan lisää samaa asiaa kahdesti. CSV- ja Excel-tiedostot sekä Notionin ja Airtablen viennit tuodaan sisään.
 - **Tallenteesta muistiinpanoiksi.** Liitä kokous tai äänimuistio: sanottu kirjoitetaan ylös aikaleimoineen, sitten tiivistetään päätöksineen ja tehtävineen.
 - **Mikä tahansa malli, todelliset budjetit.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, yhdyskäytävät kuten OpenRouter ja Vercel AI Gateway, tusina avoimien mallien isäntiä, mikä tahansa OpenAI-yhteensopiva palvelin tai Ollama. Varajärjestelmät mallien välillä, sinun asettamasi hinnat ja kulutusrajat tarkistettuna tietokannasta ennen jokaista kutsua.
@@ -142,6 +144,7 @@ kustakin avustajasta ja mitä jotkut niistä jättävät siitä pois.
 - **Se oppii työstään.** Vaikean pyynnön jälkeen se säilyttää toimineen taitona ja korjaa taidon, joka johti sen harhaan. Muutokset tulevat voimaan itsestään tai odottavat sinua, kuten valitset, ja mikä tahansa aiempi teksti voidaan palauttaa.
 - **Syvätutkimus, budjetin puitteissa.** Se etsii verkosta ja tieteellisistä artikkeleista, lukee PDF- ja toimistoasiakirjoja, lähettää avustajia rinnakkain ja raportoi matkan varrella; jokaisella pyynnöllä voi olla oma budjetti ja aika, joita voidaan muuttaa sen suorituksen aikana. Tiedepaketit (data, R, CAD, kemia, biologia…) antavat sen verstaalle alan työkalut.
 - **Roolit ja autonomia.** Roolit kertovat, mitä kukin henkilö saa tehdä ja kuluttaa; kolme tilaa, varovaisesta vapaaseen, asettavat, kuinka paljon avustaja saa tehdä kysymättä, ja kaikki pysyy säädettävänä.
+- **Valvottuna toisella silmäyksellä.** Missä se toimii kysymättä, jokaista merkittävää toimenpidettä verrataan ensin pyyntöösi. Sivuihin ja sähköposteihin piilotetut käskyt poistetaan, avaimet ja korttinumerot eivät koskaan lähde ilman sinua, ja henkilötietosi voidaan piilottaa mallisi palvelulta.
 - **Kaikkialla missä olet.** Verkkosovellus, puhelinsovellus, selainlaajennus ja komento päätteellesi, yhdistettynä suoraan instanssiisi; mitä jaat sen kanssa mistä tahansa puhelimesi sovelluksesta; 22 chattisovellusta Telegramista, WhatsAppista, Signalista, Slackista, Teamsista ja Matrixista IRC:hen, XMPP:hen, LINEen, Zaloon, Feishuun ja DingTalkiin; ilmoitukset ntfy:ssä, Gotifyssa, Pushoverissa tai allekirjoitetussa verkkokutsussasi; ääni selaimessa tai palvelimella. 22 kielellä englannista arabiaan, kiinaan ja ukrainaan.
 - **Rakennettu ajettavaksi.** Terveyskeskus, tilastot, Prometheus-mittarit, allekirjoitetut päivitysilmoitukset, salatut varmuuskopiot ja turvalliset palautukset.
 

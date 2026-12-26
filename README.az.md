@@ -124,11 +124,13 @@ O, 24 növünü oxuyur: **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, 
 OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan və
 Chatbox. Sahib olduqlarınız az öncə ehtiyat nüsxələnir, idxal geri alına bilər və avtomatlaşdırmalar dayandırılmış halda gəlir. Orijinal arxiv şifrələnmiş şəkildə siz onu silənə qədər saxlanılır. [Təlimat](docs/guide/import-from-another-assistant.md) hər birindən faylı necə əldə edəcəyinizi və bəzilərinin nələri buraxdıqlarını izah edir.
 
-<!-- from 85b9b405cda5 -->
+<!-- from 7792b6f347be -->
 ## Nə edir
 
 - **Gördüyünüz yaddaş.** Öyrəndikləri mövzular və layihələr altında, mənbəyi ilə birlikdə saxlanılır. Siz düzəldir, ixrac edir və ya unutdurursunuz; şəxsi rejim onun öyrənməsini dayandırır.
+- **Güncəl qalan yaddaş.** Onlayn yaddaşınızda seçdiyiniz qovluqlardakı dəyişiklikləri yenidən oxuyur, əlaqələrinizdə adını çəkdiyiniz insanları tapır və həftədə bir dəfə hansı xatirələri birləşdirmək və ya unutmaq lazım olduğunu təklif edir.
 - **Təsdiqlə iş.** Lövhə və təqvimlə tapşırıqlar, cədvəl üzrə, hadisələrə görə və ya imzalanmış webhook-lar vasitəsilə avtomatlaşdırmalar, poçt hesabları, versiyalı fayllar, paylaşma linkləri və mətn/kod redaktoru. Xarici təsir göstərən hər şey (göndərmə, silmə, xərcləmə) qərarınızı gözləyir.
+- **Hədəflərə sadiq qalır.** Nəyə nail olunmalı olduğunu deyin: növbə ilə işləyir, hər addımdan sonra yoxlayır və büdcəniz daxilində nə vaxt bitdiyini və ya sizə nə vaxt ehtiyacı olduğunu bildirir.
 - **Öz cədvəlləriniz.** İş müraciətləri, potensial müştərilər, stok, xərclər: seçdiyiniz sütunlar, cədvəl, kartlar, təqvim və ya diaqram kimi göstərilir. Köməkçi və avtomatlaşdırmalarınız onları doldurur, içində sayar və eyni şeyi iki dəfə əlavə etmir. CSV və Excel faylları, Notion və Airtable ixracatları daxil olur.
 - **Səsyazmadan qeydlərə.** Görüş və ya səs qeydi əlavə edin: deyilənlər vaxtları ilə yazılır, sonra yekunlaşdırılır, qərarlar və ediləcək tapşırıqlarla birlikdə.
 - **İstənilən model, real büdcələr.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, OpenRouter və Vercel AI Gateway kimi şlüzlər, açıq modellərin onlarla hostu, OpenAI-uyğumlu hər hansı server və ya Ollama. Modellər arasında yedəkləmə, təyin etdiyiniz qiymətlər və hər sorğudan əvvəl verilənlər bazasında yoxlanılan xərc limitləri.
@@ -143,6 +145,7 @@ Chatbox. Sahib olduqlarınız az öncə ehtiyat nüsxələnir, idxal geri alına
 - **İşindən öyrənir.** Çətin bir sorğudan sonra işləyən şeyi bacarıq kimi saxlayır və onu səhv istiqamətə yönəldən bacarığı düzəldir. Dəyişikliklər seçiminizə görə öz-özünə tətbiq olunur və ya sizi gözləyir; istənilən əvvəlki mətn geri qaytarıla bilər.
 - **Dərin araşdırma, büdcə daxilində.** İnternetdə və elmi məqalələrdə axtarır, PDF və ofis sənədlərini oxuyur, yan-yana köməkçilər göndərir və yol boyu hesabat verir; hər sorğunun öz büdcəsi və vaxtı ola bilər, işləyərkən dəyişdirilə bilər. Elm dəstləri (məlumat, R, CAD, kimya, biologiya…) onun emalatxanasına bir sahənin alətlərini verir.
 - **Rollar və muxtariyyət.** Rollar hər kəsin nə edə biləcəyini və nə qədər xərcləyəcəyini söyləyir; ehtiyatlıdan sərbəstə üç rejim köməkçinin soruşmadan nə qədər edə biləcəyini təyin edir və hər şey tənzimlənə bilər.
+- **İkinci baxışla izlənilir.** Soruşmadan hərəkət etdiyi yerdə, hər bir əhəmiyyətli hərəkət əvvəlcə sorğunuzla müqayisə edilir. Səhifələrdə və e-poçtlarda gizlənmiş əmrlər çıxarılır, açarlar və kart nömrələri sizsiz heç vaxt çıxmaz və şəxsi məlumatlarınız model xidmətinizdən gizlənə bilər.
 - **Harada olsanız da.** Veb tətbiq, telefon tətbiqi, brauzer genişləndirməsi və terminalınız üçün bir əmr, birbaşa nümunənizə qoşulur; telefonunuzun istənilən tətbiqindən onunla paylaşdığınız şeylər; Telegram, WhatsApp, Signal, Slack, Teams və Matrix-dən IRC, XMPP, LINE, Zalo, Feishu və DingTalk-a qədər 22 söhbət tətbiqi; ntfy, Gotify, Pushover və ya öz imzalanmış webhook-unuzda bildirişlər; brauzerdə və ya serverdə səs. İngilis dilindən Ərəb, Çin və Ukrayna dillərinə qədər 22 dildə.
 - **İşlədilmək üçün qurulub.** Sağlamlıq mərkəzi, statistikalar, Prometheus metrikası, imzalanmış yeniləmə bildirişləri, şifrələnmiş ehtiyat nüsxələr və təhlükəsiz bərpalar.
 

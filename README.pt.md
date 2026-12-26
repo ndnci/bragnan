@@ -124,12 +124,14 @@ Chatbox. O que tem é copiado para segurança antes, uma importação pode ser d
 é mantido, encriptado, até o eliminar. O [guia](docs/guide/import-from-another-assistant.md) diz como obter o ficheiro
 de cada um, e o que alguns deles deixam de fora.
 
-<!-- from 85b9b405cda5 -->
+<!-- from 7792b6f347be -->
 ## O que faz
 
 - **Memória que se vê.** O que aprende é arquivado em tópicos e projetos, com a origem.  
   Corrige‑se, exporta‑se ou faz‑se esquecer; o modo privado impede que aprenda.
+- **Uma memória atualizada.** Relê o que muda nas pastas que escolhe no seu armazenamento online, encontra nos seus contactos as pessoas que nomeia e propõe uma vez por semana quais memórias fundir ou esquecer.
 - **Trabalho, com aprovação.** Tarefas com um quadro e um calendário, automações agendadas, em eventos ou em webhooks assinados, contas de correio, ficheiros com versões, links de partilha e um editor de texto e código. Qualquer coisa com efeito externo (enviar, eliminar, gastar) aguarda a sua decisão.
+- **Objetivos que cumpre.** Diga o que tem de ser alcançado: trabalha turno após turno, verifica depois de cada um e avisa quando está feito ou quando precisa de si, dentro do seu orçamento.
 - **Tabelas próprias.** Candidaturas, potenciais clientes, stock, despesas: as colunas que escolhe, apresentadas como tabela, cartões, calendário ou gráfico. O assistente e as suas automações preenchem‑nas, contam nelas e nunca adicionam a mesma coisa duas vezes. Ficheiros CSV e Excel, e exportações do Notion e Airtable, entram.
 - **De uma gravação às suas notas.** Anexe uma reunião ou uma nota de voz: o que é dito é escrito com os seus momentos, depois resumido, com o que foi decidido e as tarefas a fazer.
 - **Qualquer modelo, orçamentos reais.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, gateways como OpenRouter e Vercel AI Gateway, uma dúzia de servidores de modelos abertos, qualquer servidor compatível com OpenAI, ou Ollama. Fallbacks entre modelos, preços que define e limites de gastos verificados na base de dados antes de cada chamada.
@@ -144,6 +146,7 @@ de cada um, e o que alguns deles deixam de fora.
 - **Aprende com o seu trabalho.** Após um pedido difícil, guarda o que funcionou como competência e corrige a competência que o levou ao erro. As alterações aplicam‑se por si ou aguardam por si, como escolhe, e qualquer texto anterior pode ser reposto.
 - **Investigação aprofundada, dentro de um orçamento.** Procura na web e em artigos científicos, lê PDF e documentos de office, envia ajudantes em paralelo e reporta durante o processo; cada pedido pode ter o seu próprio orçamento e tempo, alterados enquanto decorre. Kits de ciência (dados, R, CAD, química, biologia…) fornecem à sua oficina as ferramentas de uma área.
 - **Funções e autonomia.** As funções dizem o que cada pessoa pode fazer e gastar; três modos, de cuidadoso a livre, definem o quanto o assistente pode fazer sem perguntar, e tudo permanece ajustável.
+- **Vigiado por uma segunda vista.** Onde age sem perguntar, cada ação importante é primeiro comparada com o seu pedido. Ordens escondidas em páginas e emails são retiradas, chaves e números de cartão nunca saem sem si, e os seus dados pessoais podem ser ocultados do serviço do seu modelo.
 - **Em todo o lado onde está.** A aplicação web, uma aplicação para telemóvel, uma extensão de navegador e um comando para o seu terminal, emparelhados diretamente com a sua instância; o que partilha com ela a partir de qualquer aplicação do seu telemóvel; 22 aplicações de chat, desde Telegram, WhatsApp, Signal, Slack, Teams e Matrix até IRC, XMPP, LINE, Zalo, Feishu e DingTalk; notificações no ntfy, Gotify, Pushover ou um webhook assinado seu; voz no navegador ou no servidor. Em 22 idiomas, desde inglês até árabe, chinês e ucraniano.
 - **Construído para ser executado.** Um centro de saúde, estatísticas, métricas Prometheus, notificações de atualização assinadas, cópias de segurança encriptadas e restauros seguros.
 
