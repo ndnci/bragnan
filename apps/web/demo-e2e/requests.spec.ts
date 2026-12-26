@@ -623,3 +623,47 @@ test("an answer takes the whole window, at its own address", async ({ page }) =>
   await expect(page).toHaveURL(/\/requests\/[0-9a-f-]{36}\/?$/);
   await expect(page.getByTestId("answer-card")).toBeVisible();
 });
+
+test("a long message is read in full from its bubble, and from its menu", async ({ page }) => {
+  const request = Array.from({ length: 12 }, () => "Rename the channels, keep what is pinned.").join(" ");
+  await ask(page, [...started, answer("Done."), succeeded], undefined, request);
+  const asked = page.getByRole("region", { name: "Your request" });
+  await expect(asked.getByTestId("agent-reply")).toBeVisible();
+  await asked.getByRole("button", { name: request }).click();
+  const whole = page.getByRole("dialog", { name: "Your request" });
+  await expect(whole.getByText(request)).toBeVisible();
+  await expect(whole.getByRole("button", { name: "Copy your request" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(whole).toHaveCount(0);
+  await asked.getByRole("button", { name: "Options for this message" }).click();
+  await page.getByRole("menuitem", { name: "See the whole message" }).click();
+  await expect(whole.getByText(request)).toBeVisible();
+});
+
+test("a short message has no window of its own", async ({ page }) => {
+  await ask(page, [...started, answer("Done."), succeeded]);
+  const asked = page.getByRole("region", { name: "Your request" });
+  await expect(asked.getByTestId("agent-reply")).toBeVisible();
+  await asked.getByRole("button", { name: "Options for this message" }).click();
+  await expect(page.getByRole("menuitem", { name: "Delete" })).toBeVisible();
+  await expect(page.getByRole("menuitem", { name: "See the whole message" })).toHaveCount(0);
+});
+
+for (const [way, size] of [
+  ["from left to right", { width: 1280, height: 800 }],
+  ["from top to bottom on a phone", { width: 390, height: 844 }],
+] as const)
+  test(`the map of a request goes ${way}, on steps one can read`, async ({ page }) => {
+    await page.setViewportSize(size);
+    await open(page);
+    await page.goto("./activity/");
+    const map = page.getByRole("group", { name: "Map of the run's steps" });
+    if (size.width < 500) await page.getByRole("list", { name: "Runs" }).getByRole("button").first().click();
+    const steps = map.locator(".react-flow__node");
+    await expect(steps.nth(1)).toBeVisible();
+    const [first, second] = [(await steps.nth(0).boundingBox())!, (await steps.nth(1).boundingBox())!];
+    // Its real size, or nearly: a map that shrinks to show everything cannot be read.
+    expect(first.width).toBeGreaterThan(160);
+    if (size.width < 500) expect(second.y).toBeGreaterThan(first.y + first.height - 1);
+    else expect(second.x).toBeGreaterThan(first.x + first.width - 1);
+  });

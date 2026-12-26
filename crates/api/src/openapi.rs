@@ -28,6 +28,8 @@ use crate::{error, routes};
         routes::updates::status,
         routes::updates::instance_state,
         routes::updates::check_now,
+        routes::updates::history,
+        routes::updates::notes,
         routes::updates::set_checks,
         routes::hosting::get,
         routes::domains::list,

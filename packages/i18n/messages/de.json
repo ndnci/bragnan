@@ -5491,6 +5491,37 @@
       "needsManager": "Auf diesem Server installiert sich nichts von selbst: Dafür wird der Manager benötigt, den diese Installation nicht hat.",
       "connectFirst": "Es installiert sich noch nichts von selbst: Verbinde Bragnan zuerst mit seiner Plattform.",
       "failed": "Bragnan {version} hat sich nicht selbst installiert und wird nicht erneut versucht. Du kannst trotzdem auf „Aktualisieren“ klicken."
+    },
+    "notes": {
+      "original": "Original",
+      "translation": "Übersetzen",
+      "translationAbout": "Dein Assistent übersetzt diese Notizen in deine Sprache, mit deinem Modell.",
+      "translationWorking": "Übersetzen…",
+      "summary": "Zusammenfassen",
+      "summaryAbout": "Dein Assistent fasst das Wichtigste in wenigen Zeilen zusammen, mit deinem Modell.",
+      "summaryWorking": "Zusammenfassen…",
+      "noModel": "Dies benötigt ein Modell: Füge eines in Mein Bragnan, Modelle hinzu.",
+      "failed": "Die Notizen konnten vom Assistenten nicht gelesen werden.",
+      "byBragnan": "Geschrieben von deinem Assistenten aus den Notizen des Projekts, die als Referenz dienen."
+    },
+    "versions": {
+      "all": "Alle Versionen ({count})",
+      "title": "Alle Versionen",
+      "intro": "Was jede Version von Bragnan geändert hat. Drücke eine, um sie zu lesen.",
+      "none": "Die Liste wird bei der nächsten Überprüfung auf neue Versionen angezeigt.",
+      "current": "Installiert",
+      "newer": "Verfügbar",
+      "beta": "Beta",
+      "ran": "hier installiert am {day}",
+      "pages": {
+        "first": "Erste Seite",
+        "previous": "Vorherige Seite",
+        "next": "Nächste Seite",
+        "last": "Letzte Seite"
+      },
+      "currentInfo": "Die Version, die dieser Server derzeit ausführt.",
+      "newerInfo": "Neuer als die Version, die dieser Server ausführt: du kannst sie installieren.",
+      "betaInfo": "Eine früh veröffentlichte Version, die getestet werden kann, bevor sie jeder erhält."
     }
   },
   "installCount": {
@@ -12446,6 +12477,8 @@
   },
   "message": {
     "options": "Optionen für diese Nachricht",
+    "whole": "Die gesamte Nachricht anzeigen",
+    "yours": "Deine Anfrage",
     "delete": "Löschen",
     "sure": "Diese Anfrage löschen?",
     "about": "Deine Nachricht, ihre Antwort und ihre Schritte werden endgültig gelöscht. Was sie erstellt hat, wie Dateien oder Aufgaben, und das, woran ich mich von ihr erinnere, bleibt erhalten.",

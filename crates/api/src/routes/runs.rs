@@ -385,6 +385,7 @@ pub async fn create(
             private: req.private,
             finding: false,
             arranging: None,
+            notes: None,
             introduction: req.introduction,
         },
     )

@@ -1,4 +1,4 @@
-/** What can be done with a message of one's own: copy it, or delete the request with its answer. */
+/** What can be done with a message of one's own: read all of it, copy it, or delete the request with its answer. */
 import { useRef } from "react";
 import { Alert, Pressable, StyleSheet, View } from "react-native";
 import { useQueryClient } from "@tanstack/react-query";
@@ -55,6 +55,7 @@ export function MessageMenu({
   runId,
   open,
   busy,
+  onWhole,
   onCopy,
   onDeleted,
   onClose,
@@ -63,6 +64,8 @@ export function MessageMenu({
   open: boolean;
   /** It is not over. */
   busy: boolean;
+  /** Shows all of it, when the message has only its start. */
+  onWhole?: () => void;
   onCopy: () => void;
   onDeleted?: () => void;
   onClose: () => void;
@@ -75,6 +78,7 @@ export function MessageMenu({
   /** An iPhone asks nothing before the sheet has left the screen. */
   const chosen = useRef<(() => void) | null>(null);
   const actions: Action[] = [
+    ...(onWhole ? [{ id: "whole", label: t("whole"), icon: "file" as const, run: onWhole }] : []),
     { id: "copy", label: tr("asked"), icon: "copy", run: onCopy },
     {
       id: "delete",
