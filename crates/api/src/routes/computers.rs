@@ -163,6 +163,8 @@ impl From<RightsDto> for rights::Rights {
 pub struct ComputerDto {
     /// Also the id of its session: ending it disconnects the computer.
     pub id: Uuid,
+    /// The session of the app or of the terminal program it was turned on in. None when it was connected with a code.
+    pub device_id: Option<Uuid>,
     pub name: Option<String>,
     /// `linux`, `macos` or `windows`.
     pub system: String,
@@ -183,6 +185,7 @@ impl From<Computer> for ComputerDto {
     fn from(c: Computer) -> Self {
         Self {
             id: c.id,
+            device_id: c.device_id,
             name: c.name,
             system: c.system,
             version: c.version,

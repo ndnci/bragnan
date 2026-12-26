@@ -215,7 +215,7 @@ async fn telegram_codes_links_and_the_webhook_secret() {
         channels[0],
         json!({ "id": "telegram", "title": "Telegram", "configured": true, "two_way": true,
                 "confirmed": true, "address": "@nova_test_bot", "link": "/start {code}",
-                "stop": "/stop", "window_hours": null, "setting": "telegram" })
+                "stop": "/unlink", "window_hours": null, "setting": "telegram" })
     );
     assert_eq!(
         (
@@ -443,7 +443,7 @@ async fn text_messages_are_signed_by_twilio_and_answered_with_twiml() {
     let (_, _, body) = call(&app, req("GET", "/api/v1/chats", &who, Value::Null)).await;
     assert_eq!(json_of(&body)["links"].as_array().map(Vec::len), Some(1));
 
-    // The word that unlinks by text message is `unlink`.
+    // The word that unlinks is `unlink`, with or without its slash.
     let unlink = [
         ("MessageSid", "SM3"),
         ("From", "+33612345678"),

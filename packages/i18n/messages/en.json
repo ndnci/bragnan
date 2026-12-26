@@ -945,6 +945,11 @@
       "account": "My Bragnan sections",
       "admin": "Administration sections"
     },
+    "sections": {
+      "all": "All sections",
+      "search": "Search a setting",
+      "none": "No setting matches."
+    },
     "sandbox": {
       "title": "Code sandbox",
       "intro": "Where the assistant runs the programs it writes, for everyone on this instance. Each feature below can be turned off at any time.",
@@ -1719,6 +1724,7 @@
       "in_cloud": "Your hosting account manages the domains.",
       "not_automatic": "Bragnan cannot do this by itself here: follow the steps shown.",
       "model_choice_off": "Choosing a model is turned off here.",
+      "thinking_off": "Choosing how much Bragnan thinks is turned off here.",
       "model_not_allowed": "This model cannot be chosen here.",
       "model_unavailable": "This model's provider can no longer be used.",
       "model_unknown": "This provider does not offer this model.",
@@ -2098,6 +2104,11 @@
         "never": "Deep research turned off by you: Bragnan does not turn it on again",
         "none": "An ordinary request"
       },
+      "thinking": {
+        "quick": "A quick answer, which you asked for.",
+        "deep": "Deep thinking, which you asked for."
+      },
+      "thinkingUnheard": "{model} does not allow it: it thought as it usually does.",
       "rounds": "{count, plural, one {Given more once} other {Given more # times}}",
       "change": "Change the budget or the time",
       "researchOn": "Turn deep research on",
@@ -4800,7 +4811,7 @@
       "gives": "It will open your Bragnan in its own window, signed in as you, and show your notifications. You can disconnect it at any time in My Bragnan, Devices.",
       "careful": "Only continue if you have just asked for it in the app on this computer. If a page or a message sent you here, close this page.",
       "connect": "Connect this computer",
-      "done": "This computer is connected. You can close this page and go back to the app.",
+      "connected": "The app is connected to your account. You can close this page and go back to it. For your assistant to work on this computer too, with its files, programs and screen, turn it on in the app, under “This computer”.",
       "invalid": "This address is not complete. Open the Bragnan app on your computer, type the address of your Bragnan, and it opens this page again by itself."
     },
     "desktopHelp": "The Bragnan app for Linux, Windows and macOS opens your Bragnan in its own window, with notifications and a shortcut. Install it, then type the address of your Bragnan in it: that is enough. Already installed? A code connects it from here."
@@ -4809,6 +4820,12 @@
     "title": "My computers",
     "intro": "Let your assistant work on your own computer: open files, sort them, start programs, see your screen to help you, and use the mouse and the keyboard for you. You choose what it may do on the computer itself, and nobody can change that from here.",
     "none": "No computer is connected.",
+    "off": {
+      "list": "Computers where your assistant does not work yet",
+      "state": "Not turned on",
+      "stateInfo": "The Bragnan app is connected on this computer, but nobody let the assistant work there yet.",
+      "how": "The app is connected there, and your assistant may do nothing on it yet. On that computer, open “Connections and options” from the Bragnan icon by the clock, then “This computer”, and turn it on."
+    },
     "unnamed": "Computer without a name",
     "connect": "Connect a computer",
     "nothingAllowed": "Nothing is allowed yet",
@@ -5426,7 +5443,6 @@
     "availableMany": "Bragnan {version} is available, {count} versions after yours. The Changelog of each one says what it changes.",
     "noBundle": "This version does not list its deployment files: update it by hand.",
     "managerSilent": "The manager does not answer. Check that its container runs.",
-    "managerBusy": "Another job is running. Wait until it is finished.",
     "updateTitle": "Update to {version}",
     "managerIntro": "The manager backs up, updates, checks that the new version answers, and goes back if it does not.",
     "updateNow": "Update",
@@ -8686,7 +8702,6 @@
       "limit": "{most} at most.",
       "unlimited": "Without a limit.",
       "chosen": "Chosen here.",
-      "busy": "Another job is running. Wait until it is finished.",
       "change": "Change",
       "changeOf": "Change the memory of: {name}",
       "most": "Memory at most",
@@ -8715,7 +8730,6 @@
       "title": "Backups",
       "intro": "The database, the files and, when backups are encrypted, the vault key.",
       "now": "Back up now",
-      "busy": "Another job is running. Wait until it is finished.",
       "last": "Last backup: {time}, {size}.",
       "encrypted": "Encrypted, with the vault key.",
       "plain": "Not encrypted: keep a copy of the vault key (secrets/master.key) yourself.",
@@ -8795,7 +8809,12 @@
       "restoring": {
         "verifying": "Checking that the backup is whole",
         "going_back": "Bragnan did not start with it: what was there before is coming back"
-      }
+      },
+      "busy": "“{job}” is running. Wait until it is finished.",
+      "see": "See the progress",
+      "happened": "See what happened",
+      "last": "Last job: “{job}”, finished {when}.",
+      "lastFailed": "Last job: “{job}” did not work, {when}."
     },
     "restart": {
       "title": "Restart",
@@ -8813,7 +8832,6 @@
         "what": "The whole machine restarts, with everything else that runs on it. Bragnan starts again with it, usually within a few minutes. If it does not, only the console of the server or of its host can help."
       },
       "nothingLost": "Nothing is lost: what is under way has two minutes to finish, and what is left goes on once Bragnan is back.",
-      "busy": "Another job is running. Wait until it is finished.",
       "needsManager": "Needs the manager, which this install does not have.",
       "silent": "The manager does not answer. Check that its container runs.",
       "rootless": "Docker runs without root here: the manager may not restart the machine. Do it from the server's console.",
@@ -11058,6 +11076,12 @@
         "at_once": "Helpers at once",
         "at_onceHint": "How many helpers work side by side. More is faster, and uses more of the server and of the provider’s limits."
       },
+      "thinking": {
+        "name": "Choosing how much Bragnan thinks",
+        "about": "Whether people may ask for a quick answer or for deeper thinking, message by message, in the + menu of the composer. Deeper thinking is slower and costs more. Without a choice, each model thinks as it usually does.",
+        "value_on": "People choose, message by message",
+        "value_off": "Off: every model thinks as it usually does"
+      },
       "web_search": {
         "name": "Search on the web",
         "about": "How Bragnan searches the web. Without a search service, it can still read a page at an address it is given.",
@@ -11669,6 +11693,33 @@
       "both": "Up to {amount}, for {time}",
       "budgetAbout": "What this request may spend and how long it may work. Press to change it.",
       "budgetRemove": "Without a budget of its own"
+    }
+  },
+  "thinking": {
+    "title": "Thinking",
+    "intro": "How long Bragnan thinks before it answers this message.",
+    "auto": {
+      "name": "Automatic",
+      "about": "The model decides, as it usually does."
+    },
+    "quick": {
+      "name": "Quick",
+      "chip": "Quick answer",
+      "about": "It answers with little thinking, or none. Faster and cheaper; less sure on a hard question."
+    },
+    "deep": {
+      "name": "Deep",
+      "chip": "Deep thinking",
+      "about": "It thinks longer before it answers. Better on a hard question; slower, and it costs more."
+    },
+    "remove": "Think as usual",
+    "off": {
+      "loading": "Loading what the model in use allows…",
+      "instance": "An administrator turned off choosing how much Bragnan thinks.",
+      "unknown": "For the model in use, this cannot be chosen: it thinks as it usually does.",
+      "fixed": "The model in use always thinks the same way, or never does.",
+      "least": "The model in use already thinks as little as it can.",
+      "most": "The model in use already thinks as much as it can."
     }
   },
   "features": {

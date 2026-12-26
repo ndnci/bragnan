@@ -21,6 +21,9 @@
     "active": true,
     "targets": ["appimage", "deb", "rpm", "nsis", "app", "dmg"],
     "category": "Productivity",
+    "publisher": "Bragnan",
+    "homepage": "https://github.com/ndnci/bragnan",
+    "license": "Apache-2.0",
     "copyright": "Apache-2.0",
     "shortDescription": "Not another chatbot. Your own intelligence.",
     "longDescription": "An open-source personal AI that remembers, works, learns and lives on your own infrastructure.",
@@ -28,12 +31,20 @@
       "icons/32x32.png",
       "icons/128x128.png",
       "icons/128x128@2x.png",
+      "icons/icon.png",
       "icons/icon.icns",
       "icons/icon.ico"
     ],
     "linux": {
-      "deb": { "desktopTemplate": "linux.desktop" },
-      "rpm": { "desktopTemplate": "linux.desktop" }
+      "deb": {
+        "desktopTemplate": "linux.desktop",
+        "section": "utils",
+        "files": { "/usr/share/metainfo/com.bragnan.desktop.metainfo.xml": "linux.metainfo.xml" }
+      },
+      "rpm": {
+        "desktopTemplate": "linux.desktop",
+        "files": { "/usr/share/metainfo/com.bragnan.desktop.metainfo.xml": "linux.metainfo.xml" }
+      }
     },
     "macOS": {
       "signingIdentity": "-",

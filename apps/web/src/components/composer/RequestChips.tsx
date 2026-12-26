@@ -1,11 +1,12 @@
 "use client";
 
 import { ActionIcon, Tooltip } from "@mantine/core";
-import { IconCoins, IconTelescope, IconX } from "@tabler/icons-react";
+import { IconBulb, IconCoins, IconTelescope, IconX } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import { formatMoney } from "@bragnan/client/money";
 import { formatMinutes, type RequestOptions } from "@bragnan/client/requestLimits";
+import type { ThinkingOff } from "@bragnan/client/thinking";
 import { useCurrency } from "../run/RequestLimits";
 
 /** A chip of the composer: what the next request is given, what it means, and × to take it away. */
@@ -16,6 +17,7 @@ function Chip({
   remove,
   onOpen,
   onRemove,
+  crossed = false,
   testId,
 }: {
   icon: ReactNode;
@@ -24,12 +26,16 @@ function Chip({
   remove: string;
   onOpen?: () => void;
   onRemove: () => void;
+  /** It does not apply any more; `about` says why. */
+  crossed?: boolean;
   testId: string;
 }) {
   return (
     <span
       data-testid={testId}
-      className="inline-flex max-w-full items-center gap-1 rounded-full border border-accent py-0.5 ps-2.5 pe-1 text-xs text-accent"
+      className={`inline-flex max-w-full items-center gap-1 rounded-full border py-0.5 ps-2.5 pe-1 text-xs ${
+        crossed ? "border-line text-muted" : "border-accent text-accent"
+      }`}
     >
       <Tooltip label={about} multiline maw={260} events={{ hover: true, focus: true, touch: true }}>
         {onOpen ? (
@@ -40,13 +46,13 @@ function Chip({
             onClick={onOpen}
           >
             {icon}
-            <span className="truncate">{label}</span>
+            <span className={`truncate ${crossed ? "line-through" : ""}`}>{label}</span>
           </button>
         ) : (
           // Nothing to open: it only says what it means.
           <span tabIndex={0} className="inline-flex min-w-0 items-center gap-1">
             {icon}
-            <span className="truncate">{label}</span>
+            <span className={`truncate ${crossed ? "line-through" : ""}`}>{label}</span>
             <span className="sr-only">: {about}</span>
           </span>
         )}
@@ -67,18 +73,25 @@ function Chip({
   );
 }
 
-/** Deep research and the budget the next request goes with, near the composer (ADR-0098). */
+/** Deep research, how much it thinks and the budget the next request goes with, near the composer (ADR-0098). */
 export function RequestChips({
   options,
   onChange,
   onEdit,
+  thinkingLost,
+  onThinking,
 }: {
   options: RequestOptions;
   onChange: (options: RequestOptions) => void;
   /** Opens the form of the budget and the time. */
   onEdit: () => void;
+  /** Why the model that would answer cannot think as chosen, when it cannot. */
+  thinkingLost: ThinkingOff | null;
+  /** Opens the choice of how much it thinks. */
+  onThinking: () => void;
 }) {
   const t = useTranslations("requestLimits.chip");
+  const tk = useTranslations("thinking");
   const format = useFormatter();
   const currency = useCurrency();
   const amount =
@@ -102,6 +115,18 @@ export function RequestChips({
           about={t("researchAbout")}
           remove={t("researchRemove")}
           onRemove={() => onChange({ ...options, research: false })}
+        />
+      )}
+      {options.thinking && (
+        <Chip
+          testId="thinking-chip"
+          icon={<IconBulb size={14} aria-hidden="true" />}
+          label={tk(`${options.thinking}.chip`)}
+          about={tk(thinkingLost ? `off.${thinkingLost}` : `${options.thinking}.about`)}
+          crossed={thinkingLost !== null}
+          remove={tk("remove")}
+          onOpen={onThinking}
+          onRemove={() => onChange({ ...options, thinking: null })}
         />
       )}
       {budget && (

@@ -945,6 +945,11 @@
       "account": "Sezioni di Il mio Bragnan",
       "admin": "Sezioni dell’amministrazione"
     },
+    "sections": {
+      "all": "Tutte le sezioni",
+      "search": "Cerca un'impostazione",
+      "none": "Nessuna impostazione corrisponde."
+    },
     "sandbox": {
       "title": "Sandbox del codice",
       "intro": "Dove l'assistente esegue i programmi che scrive, per tutti su questa istanza. Ogni funzione qui sotto si può disattivare in qualsiasi momento.",
@@ -1719,6 +1724,7 @@
       "in_cloud": "Il tuo account di hosting gestisce i domini.",
       "not_automatic": "Bragnan non può farlo da sé qui: segui i passaggi indicati.",
       "model_choice_off": "La scelta del modello è disattivata qui.",
+      "thinking_off": "La scelta di quanto Bragnan pensa è disattivata qui.",
       "model_not_allowed": "Questo modello non può essere scelto qui.",
       "model_unavailable": "Il fornitore di questo modello non può più essere usato.",
       "model_unknown": "Questo fornitore non offre questo modello.",
@@ -2098,6 +2104,11 @@
         "never": "Ricerca approfondita disattivata da te: Bragnan non la riattiva",
         "none": "Una richiesta ordinaria"
       },
+      "thinking": {
+        "quick": "Una risposta rapida, come hai richiesto.",
+        "deep": "Un pensiero profondo, come hai richiesto."
+      },
+      "thinkingUnheard": "{model} non lo consente: ha pensato come fa di solito.",
       "rounds": "{count, plural, one {Dato più una volta} other {Dato più # volte}}",
       "change": "Modifica il budget o il tempo",
       "researchOn": "Attiva la ricerca approfondita",
@@ -4800,7 +4811,7 @@
       "gives": "Aprirà il tuo Bragnan in una finestra tutta sua, con la tua sessione attiva, e mostrerà le tue notifiche. Puoi scollegarla in qualsiasi momento in Il mio Bragnan, Dispositivi.",
       "careful": "Continua solo se lo hai appena richiesto nell'app su questo computer. Se una pagina o un messaggio ti ha portato qui, chiudi questa pagina.",
       "connect": "Collega questo computer",
-      "done": "Questo computer è collegato. Puoi chiudere questa pagina e tornare all'app.",
+      "connected": "L'app è connessa al tuo account. Puoi chiudere questa pagina e tornarci. Per far sì che il tuo assistente funzioni anche su questo computer, con i suoi file, programmi e schermo, attivalo nell'app, sotto «Questo computer».",
       "invalid": "Questo indirizzo non è completo. Apri l'app Bragnan sul tuo computer, digita l'indirizzo del tuo Bragnan, e riaprirà questa pagina da sola."
     },
     "desktopHelp": "L'app Bragnan per Linux, Windows e macOS apre il tuo Bragnan in una finestra tutta sua, con notifiche e una scorciatoia da tastiera. Installala, poi digita lì l'indirizzo del tuo Bragnan: è sufficiente. Già installata? Un codice la collega da qui."
@@ -4809,6 +4820,12 @@
     "title": "I miei computer",
     "intro": "Lascia che il tuo assistente lavori sul tuo computer: apra file, li ordini, avvii programmi, veda il tuo schermo per aiutarti, e usi il mouse e la tastiera per te. Scegli tu cosa può fare sul computer stesso, e nessuno può cambiarlo da qui.",
     "none": "Nessun computer è collegato.",
+    "off": {
+      "list": "Computer in cui il tuo assistente non funziona ancora",
+      "state": "Non acceso",
+      "stateInfo": "L'app Bragnan è connessa su questo computer, ma nessuno ha ancora permesso all'assistente di lavorarci.",
+      "how": "L'app è connessa lì e il tuo assistente non può ancora fare nulla su di esso. Su quel computer, apri «Connessioni e opzioni» dall'icona di Bragnan vicino all'orologio, poi «Questo computer», e attivalo."
+    },
     "unnamed": "Computer senza nome",
     "connect": "Collega un computer",
     "nothingAllowed": "Niente è ancora consentito",
@@ -5426,7 +5443,6 @@
     "availableMany": "Bragnan {version} è disponibile, {count} versioni dopo la tua. Il changelog di ciascuna dice cosa cambia.",
     "noBundle": "Questa versione non elenca i suoi file di distribuzione: aggiornala a mano.",
     "managerSilent": "Il manager non risponde. Controlla che il suo container sia in esecuzione.",
-    "managerBusy": "Un’altra operazione è in corso. Attendi che finisca.",
     "updateTitle": "Aggiorna a {version}",
     "managerIntro": "Il manager fa il backup, aggiorna, verifica che la nuova versione risponda e torna indietro se non lo fa.",
     "updateNow": "Aggiorna",
@@ -8686,7 +8702,6 @@
       "limit": "Al massimo {most}.",
       "unlimited": "Senza limite.",
       "chosen": "Scelto qui.",
-      "busy": "Un altro lavoro è in esecuzione. Attendi che sia terminato.",
       "change": "Modifica",
       "changeOf": "Modifica la memoria di: {name}",
       "most": "Memoria massima",
@@ -8715,7 +8730,6 @@
       "title": "Backup",
       "intro": "Il database, i file e, quando i backup sono cifrati, la chiave della cassaforte.",
       "now": "Esegui backup ora",
-      "busy": "Un’altra operazione è in corso. Attendi che finisca.",
       "last": "Ultimo backup: {time}, {size}.",
       "encrypted": "Cifrato, con la chiave della cassaforte.",
       "plain": "Non cifrato: conserva tu una copia della chiave della cassaforte (secrets/master.key).",
@@ -8795,7 +8809,12 @@
       "restoring": {
         "verifying": "Verifica che il backup sia integro",
         "going_back": "Bragnan non si è avviato con questo backup: ciò che c'era prima sta tornando"
-      }
+      },
+      "busy": "«{job}» è in esecuzione. Attendi il completamento.",
+      "see": "Vedi l'avanzamento",
+      "happened": "Vedi cosa è successo",
+      "last": "Ultimo lavoro: «{job}», completato {when}.",
+      "lastFailed": "Ultimo lavoro: «{job}» non ha funzionato, {when}."
     },
     "restart": {
       "title": "Riavvio",
@@ -8813,7 +8832,6 @@
         "what": "L'intera macchina si riavvia, con tutto il resto che vi è in esecuzione. Bragnan riparte con essa, di solito entro pochi minuti. Se non lo fa, solo la console del server o del suo host può aiutare."
       },
       "nothingLost": "Niente viene perso: ciò che è in corso ha due minuti per terminare, e ciò che rimane prosegue una volta che Bragnan è tornato.",
-      "busy": "Un altro lavoro è in esecuzione. Aspetta che sia terminato.",
       "needsManager": "Serve il manager, che questa installazione non ha.",
       "silent": "Il manager non risponde. Controlla che il suo contenitore sia in esecuzione.",
       "rootless": "Docker funziona senza root qui: il manager potrebbe non riavviare la macchina. Fallo dalla console del server.",
@@ -11058,6 +11076,12 @@
         "at_once": "Aiutanti contemporaneamente",
         "at_onceHint": "Quanti aiutanti lavorano fianco a fianco. Più sono, più è veloce, ma si utilizzano più risorse del server e dei limiti del fornitore."
       },
+      "thinking": {
+        "name": "Scegliere quanto Bragnan pensa",
+        "about": "Se le persone possono chiedere una risposta rapida o un pensiero più profondo, messaggio per messaggio, nel menu + del compositore. Il pensiero profondo è più lento e costa di più. Senza scelta, ogni modello pensa come fa di solito.",
+        "value_on": "Le persone scelgono, messaggio per messaggio",
+        "value_off": "Spento: ogni modello pensa come fa di solito"
+      },
       "web_search": {
         "name": "Cerca sul web",
         "about": "Come Bragnan cerca sul web. Senza un servizio di ricerca, può comunque leggere una pagina a un indirizzo che gli viene fornito.",
@@ -11669,6 +11693,33 @@
       "both": "Fino a {amount}, per {time}",
       "budgetAbout": "Quanto questa richiesta può spendere e per quanto tempo può lavorare. Premi per modificarlo.",
       "budgetRemove": "Senza un budget proprio"
+    }
+  },
+  "thinking": {
+    "title": "Pensiero",
+    "intro": "Quanto tempo Bragnan pensa prima di rispondere a questo messaggio.",
+    "auto": {
+      "name": "Automatico",
+      "about": "Il modello decide, come fa di solito."
+    },
+    "quick": {
+      "name": "Rapido",
+      "chip": "Risposta rapida",
+      "about": "Risponde con poco o nessun pensiero. Più veloce ed economico; meno sicuro su una domanda difficile."
+    },
+    "deep": {
+      "name": "Profondo",
+      "chip": "Pensiero profondo",
+      "about": "Pensa più a lungo prima di rispondere. Meglio su una domanda difficile; più lento e costa di più."
+    },
+    "remove": "Pensa come al solito",
+    "off": {
+      "loading": "Caricamento di ciò che il modello in uso consente…",
+      "instance": "Un amministratore ha disattivato la scelta di quanto Bragnan pensa.",
+      "unknown": "Per il modello in uso, questa scelta non è possibile: pensa come fa di solito.",
+      "fixed": "Il modello in uso pensa sempre allo stesso modo, o mai.",
+      "least": "Il modello in uso pensa già il meno possibile.",
+      "most": "Il modello in uso pensa già il più possibile."
     }
   },
   "features": {

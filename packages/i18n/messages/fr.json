@@ -945,6 +945,11 @@
       "account": "Rubriques de Mon Bragnan",
       "admin": "Sections de l’administration"
     },
+    "sections": {
+      "all": "Toutes les sections",
+      "search": "Rechercher un réglage",
+      "none": "Aucun réglage ne correspond."
+    },
     "sandbox": {
       "title": "Bac à sable de code",
       "intro": "Là où l’assistant exécute les programmes qu’il écrit, pour tout le monde sur cette instance. Chaque fonction ci-dessous peut être coupée à tout moment.",
@@ -1719,6 +1724,7 @@
       "in_cloud": "Votre compte d’hébergement gère les domaines.",
       "not_automatic": "Bragnan ne peut pas le faire lui-même ici : suivez les étapes indiquées.",
       "model_choice_off": "Le choix du modèle est désactivé ici.",
+      "thinking_off": "Le choix de la réflexion de Bragnan est désactivé ici.",
       "model_not_allowed": "Ce modèle ne peut pas être choisi ici.",
       "model_unavailable": "Le fournisseur de ce modèle ne peut plus être utilisé.",
       "model_unknown": "Ce fournisseur ne propose pas ce modèle.",
@@ -2098,6 +2104,11 @@
         "never": "Recherche approfondie désactivée par vous : Bragnan ne la réactive pas",
         "none": "Une demande ordinaire"
       },
+      "thinking": {
+        "quick": "Une réponse rapide, que vous avez demandée.",
+        "deep": "Une réflexion approfondie, que vous avez demandée."
+      },
+      "thinkingUnheard": "{model} ne le permet pas : il a réfléchi comme d’habitude.",
       "rounds": "{count, plural, one {Prolongée une fois} other {Prolongée # fois}}",
       "change": "Modifier le budget ou le temps",
       "researchOn": "Activer la recherche approfondie",
@@ -4800,7 +4811,7 @@
       "gives": "Elle ouvrira votre Bragnan dans sa propre fenêtre, avec votre session, et affichera vos notifications. Vous pouvez la déconnecter à tout moment dans Mon Bragnan, Appareils.",
       "careful": "Continuez uniquement si vous venez de le demander dans l’app sur cet ordinateur. Si une page ou un message vous a envoyé ici, fermez cette page.",
       "connect": "Connecter cet ordinateur",
-      "done": "Cet ordinateur est connecté. Vous pouvez fermer cette page et retourner à l’app.",
+      "connected": "L’app est connectée à votre compte. Vous pouvez fermer cette page et y revenir. Pour que votre assistant travaille aussi sur cet ordinateur, avec ses fichiers, programmes et écran, activez-le dans l’app, sous « Cet ordinateur ».",
       "invalid": "Cette adresse n’est pas complète. Ouvrez l’app Bragnan sur votre ordinateur, tapez l’adresse de votre Bragnan, et elle rouvre cette page toute seule."
     },
     "desktopHelp": "L’app Bragnan pour Linux, Windows et macOS ouvre votre Bragnan dans sa propre fenêtre, avec des notifications et un raccourci clavier. Installez-la, puis tapez-y l’adresse de votre Bragnan : cela suffit. Déjà installée ? Un code la connecte depuis ici."
@@ -4809,6 +4820,12 @@
     "title": "Mes ordinateurs",
     "intro": "Laissez votre assistant travailler sur votre propre ordinateur : ouvrir des fichiers, les trier, lancer des programmes, voir votre écran pour vous aider, et utiliser la souris et le clavier pour vous. Vous choisissez ce qu’il peut faire sur l’ordinateur lui-même, et personne ne peut le modifier depuis ici.",
     "none": "Aucun ordinateur n’est connecté.",
+    "off": {
+      "list": "Ordinateurs où votre assistant ne travaille pas encore",
+      "state": "Pas activé",
+      "stateInfo": "L’app Bragnan est connectée sur cet ordinateur, mais personne n’a encore laissé l’assistant y travailler.",
+      "how": "L’app y est connectée, et votre assistant ne peut encore rien y faire. Sur cet ordinateur, ouvrez « Connexions et options » à partir de l’icône Bragnan près de l’horloge, puis « Cet ordinateur », et activez-le."
+    },
     "unnamed": "Ordinateur sans nom",
     "connect": "Connecter un ordinateur",
     "nothingAllowed": "Rien n’est encore autorisé",
@@ -5426,7 +5443,6 @@
     "availableMany": "Bragnan {version} est disponible, {count} versions après la vôtre. Le journal des modifications de chacune indique ce qu’elle change.",
     "noBundle": "Cette version ne liste pas ses fichiers de déploiement : mettez-la à jour à la main.",
     "managerSilent": "Le manager ne répond pas. Vérifiez que son conteneur tourne.",
-    "managerBusy": "Une autre tâche est en cours. Attendez qu’elle soit terminée.",
     "updateTitle": "Mettre à jour vers {version}",
     "managerIntro": "Le manager sauvegarde, met à jour, vérifie que la nouvelle version répond, et revient en arrière sinon.",
     "updateNow": "Mettre à jour",
@@ -8686,7 +8702,6 @@
       "limit": "{most} au maximum.",
       "unlimited": "Sans limite.",
       "chosen": "Choisi ici.",
-      "busy": "Une autre tâche est en cours. Attendez qu’elle soit terminée.",
       "change": "Modifier",
       "changeOf": "Modifier la mémoire de : {name}",
       "most": "Mémoire maximale",
@@ -8715,7 +8730,6 @@
       "title": "Sauvegardes",
       "intro": "La base de données, les fichiers et, quand les sauvegardes sont chiffrées, la clé du coffre.",
       "now": "Sauvegarder maintenant",
-      "busy": "Une autre tâche est en cours. Attendez qu’elle soit terminée.",
       "last": "Dernière sauvegarde : {time}, {size}.",
       "encrypted": "Chiffrée, avec la clé du coffre.",
       "plain": "Non chiffrée : gardez vous-même une copie de la clé du coffre (secrets/master.key).",
@@ -8795,7 +8809,12 @@
       "restoring": {
         "verifying": "Vérification de l’intégrité de la sauvegarde",
         "going_back": "Bragnan n’a pas démarré avec cette sauvegarde : ce qui était avant revient"
-      }
+      },
+      "busy": "« {job} » est en cours. Attendez que ce soit terminé.",
+      "see": "Voir la progression",
+      "happened": "Voir ce qui s’est passé",
+      "last": "Dernière tâche : « {job} », terminée {when}.",
+      "lastFailed": "Dernière tâche : « {job} » n’a pas fonctionné, {when}."
     },
     "restart": {
       "title": "Redémarrage",
@@ -8813,7 +8832,6 @@
         "what": "Toute la machine redémarre, avec tout ce qui tourne dessus. Bragnan redémarre avec elle, généralement en quelques minutes. Si ce n’est pas le cas, seule la console du serveur ou de son hôte peut aider."
       },
       "nothingLost": "Rien n’est perdu : ce qui est en cours a deux minutes pour se terminer, et ce qui reste continue une fois Bragnan de retour.",
-      "busy": "Un autre travail est en cours. Attendez qu’il soit terminé.",
       "needsManager": "Nécessite le gestionnaire, que cette installation n’a pas.",
       "silent": "Le gestionnaire ne répond pas. Vérifiez que son conteneur tourne.",
       "rootless": "Docker fonctionne sans root ici : le gestionnaire ne peut pas redémarrer la machine. Faites-le depuis la console du serveur.",
@@ -11058,6 +11076,12 @@
         "at_once": "Assistants en même temps",
         "at_onceHint": "Combien d’assistants travaillent côte à côte. Plus il y en a, plus c’est rapide, et plus cela utilise le serveur et les limites du fournisseur."
       },
+      "thinking": {
+        "name": "Choix de la réflexion de Bragnan",
+        "about": "Si chacun peut demander une réponse rapide ou une réflexion approfondie, message par message, dans le menu + de la zone de message. Une réflexion approfondie est plus lente et coûte plus cher. Sans choix, chaque modèle réfléchit comme d’habitude.",
+        "value_on": "Chacun choisit, message par message",
+        "value_off": "Désactivé : chaque modèle réfléchit comme d’habitude"
+      },
       "web_search": {
         "name": "Recherche sur le web",
         "about": "Comment Bragnan effectue des recherches sur le web. Sans service de recherche, il peut toujours lire une page à une adresse qui lui est donnée.",
@@ -11669,6 +11693,33 @@
       "both": "Jusqu’à {amount}, pendant {time}",
       "budgetAbout": "Ce que cette demande peut dépenser, et combien de temps elle peut travailler. Appuyez pour le changer.",
       "budgetRemove": "Sans budget propre"
+    }
+  },
+  "thinking": {
+    "title": "Réflexion",
+    "intro": "Combien de temps Bragnan réfléchit avant de répondre à ce message.",
+    "auto": {
+      "name": "Automatique",
+      "about": "Le modèle décide, comme il le fait d’habitude."
+    },
+    "quick": {
+      "name": "Rapide",
+      "chip": "Réponse rapide",
+      "about": "Il répond en réfléchissant peu, ou pas du tout. Plus rapide et moins cher ; moins sûr sur une question difficile."
+    },
+    "deep": {
+      "name": "Approfondie",
+      "chip": "Réflexion approfondie",
+      "about": "Il réfléchit plus longtemps avant de répondre. Mieux pour une question difficile ; plus lent, et plus cher."
+    },
+    "remove": "Réfléchir comme d’habitude",
+    "off": {
+      "loading": "Chargement de ce que permet le modèle utilisé…",
+      "instance": "Un administrateur a désactivé le choix de la réflexion de Bragnan.",
+      "unknown": "Avec le modèle utilisé, ce choix n’est pas possible : il réfléchit comme d’habitude.",
+      "fixed": "Le modèle utilisé réfléchit toujours de la même façon, ou jamais.",
+      "least": "Le modèle utilisé réfléchit déjà aussi peu qu’il le peut.",
+      "most": "Le modèle utilisé réfléchit déjà autant qu’il le peut."
     }
   },
   "features": {

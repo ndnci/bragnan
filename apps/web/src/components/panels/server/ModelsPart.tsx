@@ -8,6 +8,7 @@ import { DisabledReason } from "@/components/Explain";
 import { usePlatform, useServer, useSetPlatformServices, type ServerAction } from "@/lib/api";
 import { Command } from "../../Copy";
 import { useNotify } from "../ui";
+import { SeeJob } from "./RunningJob";
 import { ServerActionModal } from "./ServerActionModal";
 
 /**
@@ -41,6 +42,7 @@ export function ModelsPart({ installed }: { installed: boolean }) {
 
   const changing = p.change?.state === "running";
   const busy = managed ? server.data.status?.job?.state === "running" : changing;
+  const running = managed && busy;
   const blocked = onPlatform
     ? (p.services_blocked ?? (!p.offers_models ? "old_template" : p.connection ? null : "not_connected"))
     : null;
@@ -52,30 +54,33 @@ export function ModelsPart({ installed }: { installed: boolean }) {
   };
   return (
     <>
-      <DisabledReason reason={reason}>
-        {installed ? (
-          <Button
-            size="xs"
-            variant="default"
-            color="red"
-            leftSection={<IconTrash size={14} aria-hidden="true" />}
-            disabled={Boolean(reason)}
-            loading={setServices.isPending}
-            onClick={ask}
-          >
-            {tl("uninstall")}
-          </Button>
-        ) : (
-          <Button
-            leftSection={<IconDownload size={16} aria-hidden="true" />}
-            disabled={Boolean(reason)}
-            loading={setServices.isPending}
-            onClick={ask}
-          >
-            {tl("install")}
-          </Button>
-        )}
-      </DisabledReason>
+      {managed && <SeeJob size={installed ? "xs" : undefined} />}
+      {!running && (
+        <DisabledReason reason={reason}>
+          {installed ? (
+            <Button
+              size="xs"
+              variant="default"
+              color="red"
+              leftSection={<IconTrash size={14} aria-hidden="true" />}
+              disabled={Boolean(reason)}
+              loading={setServices.isPending}
+              onClick={ask}
+            >
+              {tl("uninstall")}
+            </Button>
+          ) : (
+            <Button
+              leftSection={<IconDownload size={16} aria-hidden="true" />}
+              disabled={Boolean(reason)}
+              loading={setServices.isPending}
+              onClick={ask}
+            >
+              {tl("install")}
+            </Button>
+          )}
+        </DisabledReason>
+      )}
       <ServerActionModal action={action} onChange={setAction} onClose={() => setAction(null)} />
     </>
   );

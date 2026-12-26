@@ -1065,6 +1065,7 @@ async fn a_service_that_creates_answers_no_message() {
             context: None,
             reuse_history: false,
             brief: false,
+            thinking: None,
             session: None,
             messages: vec![bragnan_providers::ChatMessage::text(
                 bragnan_providers::Role::User,

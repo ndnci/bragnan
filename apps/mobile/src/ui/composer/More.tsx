@@ -1,6 +1,6 @@
 /**
  * What the paperclip opens, the files to add, and what the "+" opens, what the request is given (deep
- * research, a budget, a model), in the order of the web.
+ * research, how much it thinks, a budget, a model), in the order of the web.
  * One sheet whose content changes: a phone does not open a second one over the first.
  */
 import { useRef, useState } from "react";
@@ -8,6 +8,7 @@ import { Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { useFormatter, useTranslations } from "use-intl";
 import { currentKey, groupModels, modelKey } from "@bragnan/client/modelChoice";
 import { fold } from "@bragnan/client/table";
+import { offersThinking, THINKING, thinkingOff } from "@bragnan/client/thinking";
 import { Icon, type IconName } from "../icons";
 import { Button, Field, Note } from "../kit";
 import { SEARCH_FROM } from "../Pick";
@@ -17,7 +18,7 @@ import { LimitsForm } from "./LimitsForm";
 import { useMayResearch, useModels, type Change, type Message } from "./message";
 import { Text } from "@/ui/Text";
 
-export type Pane = "attach" | "more" | "model" | "budget";
+export type Pane = "attach" | "more" | "thinking" | "model" | "budget";
 
 export function More({
   pane,
@@ -44,6 +45,7 @@ export function More({
   const tf = useTranslations("files");
   const tp = useTranslations("pick");
   const ts = useTranslations("shared.composer");
+  const tk = useTranslations("shared.thinking");
   const mayResearch = useMayResearch();
   const { choice } = useModels(message.model);
   // Its content stays while it goes down.
@@ -62,7 +64,14 @@ export function More({
     : choice.allowed
       ? null
       : ts(choice.off_by === "workspace" ? "modelOffHere" : "modelOffInstance");
-  const title = { attach: ts("attach"), more: ts("more"), model: ts("model"), budget: ts("budget") }[shown];
+  const thinkingClosed = thinkingOff(choice, message.model);
+  const title = {
+    attach: ts("attach"),
+    more: ts("more"),
+    thinking: tk("title"),
+    model: ts("model"),
+    budget: ts("budget"),
+  }[shown];
   return (
     <Sheet
       open={pane !== null}
@@ -95,6 +104,16 @@ export function More({
               close();
             }}
           />
+          {offersThinking(choice) && (
+            <Line
+              icon="thinking"
+              label={tk("title")}
+              hint={thinkingClosed ? tk(`off.${thinkingClosed}`) : tk(`${options.thinking ?? "auto"}.name`)}
+              on={options.thinking !== null}
+              off={thinkingClosed !== null}
+              onPress={() => onPane("thinking")}
+            />
+          )}
           <Line
             icon="budget"
             label={ts("budget")}
@@ -109,6 +128,27 @@ export function More({
             on={message.model !== null || !!choice?.kept}
             onPress={() => onPane("model")}
           />
+        </>
+      )}
+      {shown === "thinking" && (
+        <>
+          <Note>{tk("intro")}</Note>
+          {[null, ...THINKING].map((how) => {
+            const off = how && thinkingOff(choice, message.model, how);
+            return (
+              <Line
+                key={how ?? "auto"}
+                label={tk(`${how ?? "auto"}.name`)}
+                hint={off ? tk(`off.${off}`) : tk(`${how ?? "auto"}.about`)}
+                on={options.thinking === how}
+                off={Boolean(off)}
+                onPress={() => {
+                  onChange((m) => ({ ...m, options: { ...m.options, thinking: how } }));
+                  close();
+                }}
+              />
+            );
+          })}
         </>
       )}
       {shown === "model" && <Models message={message} onChange={onChange} onDone={close} />}
@@ -153,7 +193,7 @@ function Line({
   off = false,
   onPress,
 }: {
-  icon: IconName;
+  icon?: IconName;
   label: string;
   hint?: string | null;
   on: boolean;
@@ -170,7 +210,7 @@ function Line({
       onPress={onPress}
       style={({ pressed }) => [styles.line, { opacity: pressed ? 0.7 : 1 }]}
     >
-      <Icon name={icon} size={24} color={off ? theme.muted : theme.accent} />
+      {icon && <Icon name={icon} size={24} color={off ? theme.muted : theme.accent} />}
       <View style={styles.fill}>
         <Text style={[styles.name, { color: off ? theme.muted : theme.text }]}>{label}</Text>
         {hint && <Note>{hint}</Note>}

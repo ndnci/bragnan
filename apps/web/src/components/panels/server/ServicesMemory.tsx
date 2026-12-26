@@ -39,7 +39,7 @@ export function ServicesMemory({
   onPlatform,
 }: {
   server: ServerInfo;
-  busy: boolean;
+  busy: string | null;
   onPlatform: boolean;
 }) {
   const t = useTranslations("server.memory");
@@ -95,12 +95,12 @@ export function ServicesMemory({
                   />
                 )}
               </div>
-              <DisabledReason reason={busy ? t("busy") : null}>
+              <DisabledReason reason={busy}>
                 <Button
                   size="xs"
                   variant="default"
                   leftSection={<IconAdjustments size={14} aria-hidden="true" />}
-                  disabled={busy}
+                  disabled={Boolean(busy)}
                   aria-label={t("changeOf", { name: name(m.service) })}
                   onClick={() =>
                     setAction({ kind: "memory", service: m.service, mb: m.chosen ? m.mb : null })
