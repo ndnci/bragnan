@@ -175,7 +175,7 @@ async fn here(tx: &mut Tx) -> Result<Here, Error> {
     let zone = jiff::tz::TimeZone::get(&timezone).ok();
     let timezone = if zone.is_some() { timezone } else { "UTC".into() };
     let today = jiff::Timestamp::now()
-        .to_zoned(zone.unwrap_or(jiff::tz::TimeZone::UTC))
+        .to_zoned_datetime(zone.unwrap_or(jiff::tz::TimeZone::UTC))
         .date();
     Ok(Here { timezone, today, me })
 }
