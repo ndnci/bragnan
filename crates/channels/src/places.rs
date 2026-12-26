@@ -473,7 +473,7 @@ pub async fn set_subject(tx: &mut Tx, id: Uuid, context_id: Option<Uuid>) -> Res
 
 #[cfg(test)]
 mod tests {
-    use super::unnamed;
+    use super::{beginning, unnamed};
 
     #[test]
     fn a_topic_without_a_name_is_known_by_how_it_began() {
