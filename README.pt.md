@@ -162,7 +162,7 @@ de cada um, e o que alguns deles deixam de fora.
 
 - **Construído para ser executado.** Um centro de saúde, estatísticas, métricas Prometheus, notificações de atualização assinadas, cópias de segurança encriptadas e restauros seguros.
 
-<!-- from 7837a3e6d809 -->
+<!-- from c2e7f31b28db -->
 ## Capturas de Ecrã
 
 Ecrãs reais de uma instância de demonstração recente com dados fictícios, capturados novamente a cada lançamento
@@ -196,6 +196,10 @@ Ecrãs reais de uma instância de demonstração recente com dados fictícios, c
   <tr>
     <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png" alt="Um ficheiro a ser editado"></picture></a><p align="center"><sub><b>Ficheiros para editar</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png">claro</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-dark.png">escuro</a></sub></p></td>
     <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png" alt="Três modos de autonomia"></picture></a><p align="center"><sub><b>Tão livre como decide</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png">claro</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-dark.png">escuro</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-light.png" alt="Uma tabela de candidaturas a empregos"></picture></a><p align="center"><sub><b>Tabelas</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-light.png">claro</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-dark.png">escuro</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-light.png" alt="As aplicações de chat a partir das quais se escreve para ele"></picture></a><p align="center"><sub><b>A partir das suas aplicações de chat</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-light.png">claro</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-dark.png">escuro</a></sub></p></td>
   </tr>
 </table>
 

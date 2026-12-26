@@ -144,7 +144,7 @@ kustakin avustajasta ja mitä jotkut niistä jättävät siitä pois.
 - **Kaikkialla missä olet.** Verkkosovellus, puhelinsovellus, selainlaajennus ja komento päätteellesi, yhdistetty suoraan instanssiisi; 22 chattisovellusta, Telegramista, WhatsAppista, Signalista, Slackista, Teamsista ja Matrixista IRC:hen, XMPP:hen, LINEen, Zaloon, Feishuun ja DingTalkiin; ilmoitukset ntfy:ssä, Gotifyssa, Pushoverissa tai sinun allekirjoittamassasi webhookissa; ääni selaimessa tai palvelimella. 22 kielellä, englannista arabiaan, kiinaan ja ukrainaan.
 - **Rakennettu ajettavaksi.** Terveyskeskus, tilastot, Prometheus-mittarit, allekirjoitetut päivitysilmoitukset, salatut varmuuskopiot ja turvalliset palautukset.
 
-<!-- from 7837a3e6d809 -->
+<!-- from c2e7f31b28db -->
 ## Kuvakaappaukset
 
 Todellisia kuvakaappauksia tuoreesta demo-instanssista, jossa on fiktiivistä dataa, otettu uudelleen jokaisen julkaisun yhteydessä
@@ -178,6 +178,10 @@ Todellisia kuvakaappauksia tuoreesta demo-instanssista, jossa on fiktiivistä da
   <tr>
     <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png" alt="Tiedostoa muokataan"></picture></a><p align="center"><sub><b>Muokattavat tiedostot</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png">vaalea</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-dark.png">tumma</a></sub></p></td>
     <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png" alt="Kolme autonomian tilaa"></picture></a><p align="center"><sub><b>Niin vapaasti kuin päätät</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png">vaalea</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-dark.png">tumma</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-light.png" alt="Taulukko työhakemuksista"></picture></a><p align="center"><sub><b>Taulukot</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-light.png">vaalea</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-dark.png">tumma</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-light.png" alt="Chat-sovellukset, joista sille kirjoitetaan"></picture></a><p align="center"><sub><b>Chat-sovelluksistasi</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-light.png">vaalea</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-dark.png">tumma</a></sub></p></td>
   </tr>
 </table>
 

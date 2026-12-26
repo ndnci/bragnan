@@ -135,7 +135,7 @@ get.bragnan.com केवल उस फ़ाइल पर रीडायरे
 - **हर जगह जहाँ आप हैं।** वेब ऐप, एक फ़ोन ऐप, एक ब्राउज़र एक्सटेंशन और आपके टर्मिनल के लिए एक कमांड, सीधे आपके इंस्टेंस से जुड़ा; 22 चैट ऐप्स, Telegram, WhatsApp, Signal, Slack, Teams और Matrix से लेकर IRC, XMPP, LINE, Zalo, Feishu और DingTalk तक; ntfy, Gotify, Pushover या आपके साइन किए गए वेबहुक में सूचनाएँ; ब्राउज़र या सर्वर पर आवाज़। 22 भाषाओं में, अंग्रेज़ी से अरबी, चीनी और यूक्रेनी तक।
 - **चलाने के लिए बनाया गया।** एक हेल्थ सेंटर, सांख्यिकी, Prometheus मीट्रिक्स, साइन किए गए अपडेट नोटिस, एन्क्रिप्टेड बैकअप और सुरक्षित रिस्टोर।
 
-<!-- from 7837a3e6d809 -->
+<!-- from c2e7f31b28db -->
 ## स्क्रीनशॉट
 
 एक नए डेमो इंस्टेंस के वास्तविक स्क्रीनशॉट, जिसमें काल्पनिक डेटा है, प्रत्येक रिलीज़ के साथ फिर से लिए गए (स्थानीय रूप से `make screenshots`). वे आपके GitHub थीम का अनुसरण करते हैं; पूर्ण आकार में खोलने के लिए किसी एक पर क्लिक करें।
@@ -168,6 +168,10 @@ get.bragnan.com केवल उस फ़ाइल पर रीडायरे
   <tr>
     <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png" alt="एक फ़ाइल जिसे संपादित किया जा रहा है"></picture></a><p align="center"><sub><b>संपादित करने के लिए फ़ाइलें</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png">हल्का</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-dark.png">गहरा</a></sub></p></td>
     <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png" alt="स्वायत्तता के तीन मोड"></picture></a><p align="center"><sub><b>जितनी स्वतंत्रता आप तय करें</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png">हल्का</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-dark.png">गहरा</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-light.png" alt="नौकरी के आवेदनों की एक तालिका"></picture></a><p align="center"><sub><b>तालिकाएँ</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-light.png">लाइट</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-dark.png">डार्क</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-light.png" alt="वे चैट ऐप्स जिनसे कोई इसे लिखता है"></picture></a><p align="center"><sub><b>आपके चैट ऐप्स से</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-light.png">लाइट</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-dark.png">डार्क</a></sub></p></td>
   </tr>
 </table>
 

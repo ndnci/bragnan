@@ -135,7 +135,7 @@ get.bragnan.com 仅重定向到该文件，并且安装程序无论如何都会�
 - **全平台覆盖。** Web应用、手机App、浏览器扩展及终端命令行工具，直接与您的实例配对；支持22种聊天应用，包括Telegram、WhatsApp、Signal、Slack、Teams、Matrix、IRC、XMPP、LINE、Zalo、飞书和钉钉；通知支持ntfy、Gotify、Pushover或您的签名Webhook；支持浏览器端或服务器端语音功能。提供22种语言界面，涵盖英语、阿拉伯语、中文和乌克兰语。
 - **为运维而生。** 健康中心、统计面板、Prometheus指标、签名更新通知、加密备份与安全恢复。
 
-<!-- from 7837a3e6d809 -->
+<!-- from c2e7f31b28db -->
 ## 截图
 
 来自新演示实例的真实截图，使用虚构数据，每次发布都会重新截图（本地运行 `make screenshots`）。它们会适配您的 GitHub 主题；点击任意一张可查看全尺寸。
@@ -168,6 +168,10 @@ get.bragnan.com 仅重定向到该文件，并且安装程序无论如何都会�
   <tr>
     <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png" alt="正在编辑的文件"></picture></a><p align="center"><sub><b>要编辑的文件</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png">浅色</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-dark.png">深色</a></sub></p></td>
     <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png" alt="三种自主模式"></picture></a><p align="center"><sub><b>自由由您决定</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png">浅色</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-dark.png">深色</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-light.png" alt="求职申请表格"></picture></a><p align="center"><sub><b>表格</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-light.png">浅色</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-dark.png">深色</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-light.png" alt="用户通过聊天应用向其发送消息"></picture></a><p align="center"><sub><b>来自聊天应用</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-light.png">浅色</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-dark.png">深色</a></sub></p></td>
   </tr>
 </table>
 
