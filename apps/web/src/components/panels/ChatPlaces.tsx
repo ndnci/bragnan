@@ -120,7 +120,7 @@ function Steps({ app }: { app: ChatApp }) {
       <ol className="m-0 flex list-none flex-col gap-1 p-0">
         {steps.map((step, i) => (
           <li key={step} className="flex gap-2">
-            <span className="font-semibold text-accent" aria-hidden="true">
+            <span className="shrink-0 font-semibold tabular-nums text-accent" aria-hidden="true">
               {i + 1}
             </span>
             <span>{step}</span>
