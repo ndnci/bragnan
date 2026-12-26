@@ -78,8 +78,7 @@ added; Dropbox has an app of its own (`BRAGNAN_OAUTH_DROPBOX_*`). See docs/opera
 
 ## MCP servers
 
-Nothing to configure. When a server asks for a sign-in, the person clicks **Sign in** in the
-form; Bragnan finds the server's authorization server, registers itself there and asks for a
+Nothing to configure. When a server asks for a sign-in, or announces one, the person clicks **Sign in**; Bragnan finds the server's authorization server, registers itself there and asks for a
 token for that server only. See docs/operations/mcp.md.
 
 ## When something goes wrong

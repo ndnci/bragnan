@@ -60,6 +60,7 @@ import { useApi, useApp } from "@/state";
 import { AnswerCard, AnswerHead } from "@/ui/AnswerCard";
 import { ApprovalCard } from "@/ui/ApprovalCard";
 import { ApiProposal } from "@/ui/ApiProposal";
+import { McpProposal } from "@/ui/McpProposal";
 import { Proposal } from "@/ui/Proposal";
 
 import { PicturesNote, RunFailed } from "@/ui/ModelTrouble";
@@ -852,6 +853,11 @@ export default function Chat() {
                     .filter((s) => s.tool === "api_connect" && s.status === "succeeded" && s.subject)
                     .map((s) => (
                       <ApiProposal key={s.id} id={s.subject?.id ?? ""} />
+                    ))}
+                  {turn.view.steps
+                    .filter((s) => s.tool === "connect_mcp_server" && s.status === "succeeded" && s.subject)
+                    .map((s) => (
+                      <McpProposal key={s.id} id={s.subject?.id ?? ""} />
                     ))}
                   {turn.view.steps
                     .filter((s) => s.subject?.kind === "proposal" && s.status === "succeeded")

@@ -39,7 +39,8 @@ import { CopyLine } from "../../CopyLine";
 import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, PanelSkeleton, useNotify, ListSkeleton } from "../ui";
 import { canEditText, FileEditor, useWhyNotEditable } from "./FileEditor";
-import { folderPaths, formatBytes, previewKind } from "./format";
+import { folderPaths, formatBytes, officeKind, previewKind } from "./format";
+import { OfficePreview } from "./OfficePreview";
 import { SceneView } from "../../scene/SceneView";
 import { FileBadges, FileIcon } from "./Rows";
 import { Select } from "../../Select";
@@ -135,6 +136,8 @@ function Preview({ file: f }: { file: FileEntry }) {
         </div>
       ) : kind === "pdf" ? (
         <iframe src={src} title={f.name} className="h-[480px] w-full border-0" />
+      ) : kind === "office" ? (
+        <OfficePreview src={src} name={f.name} kind={officeKind(f.mime)!} />
       ) : kind === "text" ? (
         <pre
           className="m-0 max-h-[420px] w-full self-start overflow-auto p-4 text-xs whitespace-pre-wrap"

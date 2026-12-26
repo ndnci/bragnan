@@ -7,12 +7,13 @@ import { useState } from "react";
 import { fileContentUrl } from "@/lib/api";
 import type { CreatedMedia } from "@/lib/runStream";
 import { useUi } from "@/lib/store";
-import { previewKind } from "../panels/files/format";
+import { officeKind, previewKind } from "../panels/files/format";
+import { OfficePreview } from "../panels/files/OfficePreview";
 import { SceneView } from "../scene/SceneView";
 
 type Made = CreatedMedia["files"][number];
 
-/** The images, videos and sounds the request created, under its answer, to see or play there. */
+/** The images, videos, sounds and Office files the request created, under its answer, to see or play there. */
 export function Created({ media }: { media: CreatedMedia[] }) {
   const t = useTranslations("run.created");
   if (media.length === 0) return null;
@@ -73,6 +74,10 @@ function Shown({ file: f, by }: { file: Made; by: string }) {
         />
       ) : kind === "scene" ? (
         <SceneView file={f.id} label={f.name} />
+      ) : kind === "office" ? (
+        <div className="overflow-hidden rounded-2xl border border-line bg-surface">
+          <OfficePreview src={src} name={f.name} kind={officeKind(f.mime)!} />
+        </div>
       ) : null}
       <figcaption className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
         <span className="min-w-0 flex-1 basis-48 [overflow-wrap:anywhere]">
