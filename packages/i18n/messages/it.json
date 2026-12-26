@@ -1807,7 +1807,11 @@
       "already_twice": "Più righe hanno lo stesso valore in questa colonna.",
       "already_there": "Un'altra riga ha già questo valore e la colonna lo accetta una sola volta.",
       "last_field": "Una tabella mantiene almeno una colonna.",
-      "used_by_formula": "Una colonna calcolata usa questa: modifica prima la sua formula."
+      "used_by_formula": "Una colonna calcolata usa questa: modifica prima la sua formula.",
+      "too_many_pins": "La schermata principale ha già il numero massimo di tabelle visualizzabili. Rimuovine prima una.",
+      "not_a_table": "Questo file non contiene una tabella leggibile. Possono farlo CSV, TSV, .xlsx e il .zip di un export da Notion.",
+      "old_excel": "Questo è un vecchio file Excel (.xls). Salvalo come .xlsx e riprova.",
+      "too_many_rows": "Questo foglio ha più righe di quante una tabella possa contenerne ({$tableRows})."
     },
     "payload_too_large": "Supera la dimensione consentita.",
     "demo": "Non fa parte della demo: sul tuo Bragnan funziona."
@@ -3469,6 +3473,126 @@
         }
       }
     },
+    "looks": {
+      "title": "Come vengono visualizzate le righe",
+      "grid": "Righe",
+      "columns": "Carte",
+      "calendar": "Calendario",
+      "chart": "Grafico",
+      "lacks": {
+        "choice": "Aggiungi una colonna con scelte, o una casella da spuntare: le carte vengono ordinate in base a essa.",
+        "date": "Aggiungi una colonna con una data: indica il giorno di ogni riga.",
+        "part": "Aggiungi una colonna con scelte, una data o un testo: le righe vengono conteggiate in base a essa."
+      },
+      "laneBy": "Una colonna per ogni",
+      "dayBy": "Giorno di ogni riga",
+      "by": "Per ogni",
+      "measure": "Cosa viene misurato",
+      "count": "Numero di righe",
+      "measureOf": {
+        "sum": "{field}: totale",
+        "average": "{field}: media",
+        "least": "{field}: minimo",
+        "most": "{field}: massimo"
+      },
+      "chartOf": "{what}, per {by}",
+      "shape": "Disegnato come",
+      "shapes": {
+        "bars": "Barre",
+        "line": "Linea",
+        "pie": "Fette"
+      },
+      "period": "Periodo",
+      "periods": {
+        "day": "Giorno",
+        "week": "Settimana",
+        "month": "Mese",
+        "year": "Anno"
+      },
+      "nothingToDraw": "Ancora nulla da disegnare: nessuna riga ha ciò che viene misurato.",
+      "noRowThatDay": "Nessuna riga in questo giorno.",
+      "noCard": "Nessuna carta qui.",
+      "addIn": "Aggiungi una riga in {name}",
+      "someOnly": "Le prime {count, number} righe di {total, number} sono mostrate qui: un filtro o una ricerca mostra le altre."
+    },
+    "pins": {
+      "title": "Le tue tabelle nella schermata principale",
+      "add": "Mantieni nella schermata principale",
+      "addView": "Mantieni «{name}» nella schermata principale",
+      "remove": "Rimuovi dalla schermata principale",
+      "added": "Ora è sotto il saluto della tua schermata principale.",
+      "removed": "Non è più nella tua schermata principale.",
+      "open": "{name}, {table}: {count}"
+    },
+    "import": {
+      "button": "Importa un file",
+      "into": "Importa righe da un file",
+      "title": "Importa una tabella",
+      "intoTitle": "Importa righe in «{name}»",
+      "drop": "Trascina un file qui, o sceglilo.",
+      "choose": "Scegli un file",
+      "formats": "CSV, TSV o Excel (.xlsx), oppure il .zip di un export da Notion. {$tableFileMb} MB e {$tableRows} righe al massimo.",
+      "whereTitle": "Dove trovare il file",
+      "where": {
+        "notion": "<b>Notion</b>: sulla pagina del database, ••• poi Esporta, nel formato «Markdown & CSV». Fornisci il .zip così com'è.",
+        "airtable": "<b>Airtable</b>: la freccia accanto al nome della vista, poi Scarica CSV.",
+        "sheets": "<b>Google Sheets</b>: File, Scarica, poi Microsoft Excel o CSV.",
+        "excel": "<b>Excel</b>: il file .xlsx stesso. Un vecchio .xls deve essere prima salvato come .xlsx."
+      },
+      "other": "Un altro file",
+      "sheet": "Foglio",
+      "sheetNumber": "Foglio {number}",
+      "twice": "Righe già presenti",
+      "addAll": "Aggiungi ogni riga",
+      "compare": "Confronta per «{column}»",
+      "twiceAll": "Importare di nuovo lo stesso file aggiunge le sue righe una seconda volta.",
+      "twiceBy": "Una riga che ha lo stesso valore viene aggiornata invece di essere aggiunta di nuovo.",
+      "columns": "Colonne",
+      "columnsAbout": "Il contenuto di ciascuna è stato dedotto dai suoi valori. Correggi ciò che è sbagliato e deseleziona ciò che non ti serve.",
+      "samples": "Ad esempio: {values}",
+      "noValue": "Nessun valore in questo file",
+      "newColumn": "Una nuova colonna",
+      "dayOrder": "Come sono scritte le date",
+      "dayOrderAbout": "03/04 può essere letto in due modi.",
+      "orders": {
+        "day_first": "Prima il giorno (31/12)",
+        "month_first": "Prima il mese (12/31)"
+      },
+      "tooManyColumns": "Ci sono troppe colonne: questa tabella può accettare {count, plural, =0 {nessun'altra} one {# altra} other {# altre}}. Deseleziona alcune di esse.",
+      "start": "Importa {count, plural, one {# riga} other {# righe}}",
+      "running": "Importazione di «{name}»",
+      "progress": "{done, number} di {total, number} righe",
+      "stop": "Ferma",
+      "stopConfirm": "Fermare l'importazione di «{name}»? Le {count, plural, =0 {righe} one {# riga} other {# righe}} già scritte rimangono nella tabella.",
+      "done": "«{name}» è stato importato",
+      "failed": "«{name}» non è stato importato fino alla fine",
+      "forget": "Non mostrare più questo",
+      "reasons": {
+        "table_full": "La tabella ha il numero massimo di righe che può contenere ({$tableRows}).",
+        "table_gone": "La tabella è stata eliminata o non puoi più scriverci.",
+        "stopped": "Il server si è fermato prima della fine. Quanto scritto è nella tabella. Importa di nuovo il file e confronta per una colonna in modo che nulla venga aggiunto due volte."
+      },
+      "created": "{count, plural, one {# riga aggiunta} other {# righe aggiunte}}",
+      "updated": "{count, plural, one {# riga aggiornata} other {# righe aggiornate}}",
+      "skipped": "{count, plural, one {# riga saltata} other {# righe saltate}}",
+      "emptied": "{count, plural, one {# cella lasciata vuota} other {# celle lasciate vuote}}",
+      "showNotes": "Vedi cosa non è stato possibile mantenere",
+      "hideNotes": "Nascondi i dettagli",
+      "noteCell": "Riga {row}, {column}: «{value}».",
+      "noteRow": "Riga {row}, saltata.",
+      "moreNotes": "{count, plural, one {E # altra} other {E # altre}}"
+    },
+    "phone": {
+      "all": "Tutti",
+      "more": "Mostra di più",
+      "clear": "Svuota",
+      "elsewhere": "Persone, file, attività e righe di altre tabelle si scelgono nell'app su un computer.",
+      "wider": "Per creare una tabella, modificarne le colonne o importare un file, usa l'app su un computer.",
+      "hour": "Ora",
+      "notNumber": "Questo non è un numero.",
+      "notHour": "Questo non è un orario, ad esempio 09:30.",
+      "twice": "Un'altra riga ha già questo valore, in una colonna che accetta ogni valore una sola volta."
+    },
     "readOnly": "Puoi guardare questa tabella, ma non modificarla.",
     "lastColumn": "Una colonna rimane sempre.",
     "linkedGone": "La tabella in cui si trovavano queste righe non esiste più."
@@ -3771,7 +3895,9 @@
       "github_push": "Quando viene fatto push di codice su GitHub",
       "github_pull_request": "Quando cambia una pull request GitHub",
       "github_issue": "Quando cambia una issue GitHub",
-      "github_comment": "Quando qualcuno commenta su GitHub"
+      "github_comment": "Quando qualcuno commenta su GitHub",
+      "table_row_added": "Quando viene aggiunta una riga a una tabella",
+      "table_value_set": "Quando una colonna di una tabella assume un valore"
     },
     "when": {
       "hourly": "{interval, plural, one {Ogni ora} other {Ogni # ore}} al minuto {minute}",
@@ -3836,7 +3962,10 @@
       "budget": "Budget mensile ({currency})",
       "budgetHelp": "Le esecuzioni si fermano per il mese una volta raggiunto. Vuoto: nessun limite.",
       "repository": "Repository",
-      "githubAction": "Solo quando"
+      "githubAction": "Solo quando",
+      "table": "Tabella",
+      "column": "Colonna",
+      "takes": "Assume il valore"
     },
     "preview": {
       "button": "Anteprima",
@@ -4037,6 +4166,16 @@
       "labeled": "Etichettata",
       "created": "Pubblicato",
       "edited": "Modificato"
+    },
+    "table": {
+      "choose": "Scegli una tabella",
+      "none": "Non hai ancora nessuna tabella che puoi modificare.",
+      "make": "Apri le tabelle",
+      "columnHelp": "Una scelta, etichette o una casella di controllo.",
+      "noColumn": "Questa tabella non ha scelte, etichette né caselle di controllo.",
+      "ticked": "Selezionato",
+      "unticked": "Deselezionato",
+      "quiet": "Le righe scritte da un'automazione o importate da un file non avviano nulla."
     }
   },
   "files": {
@@ -12858,5 +12997,10 @@
     "history": "Vedi i precedenti",
     "remove": "Rimuovi",
     "removeConfirm": "Rimuovere il tuo riepilogo mattutino e la sua cronologia? Puoi configurarne un altro in qualsiasi momento."
+  },
+  "lanes": {
+    "move": "Sposta",
+    "moveOne": "Sposta «{name}»",
+    "to": "Sposta in"
   }
 }

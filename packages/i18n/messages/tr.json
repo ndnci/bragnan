@@ -1807,7 +1807,11 @@
       "already_twice": "Bu sütunda birkaç satır aynı değere sahip.",
       "already_there": "Başka bir satır zaten bu değere sahip ve sütun bunu yalnızca bir kez alır.",
       "last_field": "Bir tablo en az bir sütun tutar.",
-      "used_by_formula": "Hesaplanmış bir sütun bunu kullanıyor: önce formülünü değiştirin."
+      "used_by_formula": "Hesaplanmış bir sütun bunu kullanıyor: önce formülünü değiştirin.",
+      "too_many_pins": "Ana ekran gösterebileceği kadar tabloya sahip. Önce birini kaldırın.",
+      "not_a_table": "Bu dosya okunabilir bir tablo içermiyor. CSV, TSV, .xlsx ve Notion dışa aktarımının .zip dosyası olabilir.",
+      "old_excel": "Bu eski bir Excel dosyası (.xls). .xlsx olarak kaydedin, ardından tekrar deneyin.",
+      "too_many_rows": "Bu sayfa, bir tablonun tutabileceğinden daha fazla satıra sahip ({$tableRows})."
     },
     "payload_too_large": "Bu, izin verilenden daha büyük.",
     "demo": "Demo'nun parçası değil: kendi Bragnan'ınızda bu çalışır."
@@ -3469,6 +3473,126 @@
         }
       }
     },
+    "looks": {
+      "title": "Satırların nasıl gösterildiği",
+      "grid": "Satırlar",
+      "columns": "Kartlar",
+      "calendar": "Takvim",
+      "chart": "Grafik",
+      "lacks": {
+        "choice": "Seçenekler içeren bir sütun veya işaretlenecek bir kutu ekleyin: kartlar buna göre sıralanır.",
+        "date": "Tarih içeren bir sütun ekleyin: her satırın gününü belirtir.",
+        "part": "Seçenekler, tarih veya metin içeren bir sütun ekleyin: satırlar buna göre sayılır."
+      },
+      "laneBy": "Her biri için bir sütun",
+      "dayBy": "Her satırın günü",
+      "by": "Her biri için",
+      "measure": "Ne ölçülüyor",
+      "count": "Satır sayısı",
+      "measureOf": {
+        "sum": "{field}: toplam",
+        "average": "{field}: ortalama",
+        "least": "{field}: en düşük",
+        "most": "{field}: en yüksek"
+      },
+      "chartOf": "{what}, {by} ile",
+      "shape": "Çizim şekli",
+      "shapes": {
+        "bars": "Çubuklar",
+        "line": "Çizgi",
+        "pie": "Paylar"
+      },
+      "period": "Dönem",
+      "periods": {
+        "day": "Gün",
+        "week": "Hafta",
+        "month": "Ay",
+        "year": "Yıl"
+      },
+      "nothingToDraw": "Henüz çizilecek bir şey yok: ölçülen değere sahip satır yok.",
+      "noRowThatDay": "Bu günde satır yok.",
+      "noCard": "Burada kart yok.",
+      "addIn": "{name} içine satır ekle",
+      "someOnly": "Burada {total, number} satırdan ilk {count, number} satır gösteriliyor: diğerlerini bir filtre veya arama gösterir."
+    },
+    "pins": {
+      "title": "Ana ekrandaki tablolarınız",
+      "add": "Ana ekranda tut",
+      "addView": "“{name}” ana ekranda tut",
+      "remove": "Ana ekrandan kaldır",
+      "added": "Artık ana ekranınızın karşılama mesajının altında.",
+      "removed": "Artık ana ekranınızda değil.",
+      "open": "{name}, {table}: {count}"
+    },
+    "import": {
+      "button": "Dosya içe aktar",
+      "into": "Bir dosyadan satırları içe aktar",
+      "title": "Tablo içe aktar",
+      "intoTitle": "“{name}” içine satırları içe aktar",
+      "drop": "Bir dosyayı buraya bırakın veya seçin.",
+      "choose": "Dosya seç",
+      "formats": "CSV, TSV veya Excel (.xlsx) ya da Notion dışa aktarımının .zip dosyası. En fazla {$tableFileMb} MB ve {$tableRows} satır.",
+      "whereTitle": "Dosyayı nerede bulabilirsiniz?",
+      "where": {
+        "notion": "<b>Notion</b>: Veritabanı sayfasında, ••• ardından Dışa Aktar, “Markdown & CSV” formatında. .zip dosyasını olduğu gibi verin.",
+        "airtable": "<b>Airtable</b>: Görünüm adının yanındaki ok, ardından CSV İndir.",
+        "sheets": "<b>Google Sheets</b>: Dosya, İndir, ardından Microsoft Excel veya CSV.",
+        "excel": "<b>Excel</b>: .xlsx dosyasının kendisi. Eski bir .xls dosyasının önce .xlsx olarak kaydedilmesi gerekir."
+      },
+      "other": "Başka bir dosya",
+      "sheet": "Sayfa",
+      "sheetNumber": "Sayfa {number}",
+      "twice": "Zaten var olan satırlar",
+      "addAll": "Her satırı ekle",
+      "compare": "“{column}” sütununa göre karşılaştır",
+      "twiceAll": "Aynı dosyayı tekrar içe aktarmak, satırlarını ikinci kez ekler.",
+      "twiceBy": "Aynı değere sahip bir satır, tekrar eklenmek yerine güncellenir.",
+      "columns": "Sütunlar",
+      "columnsAbout": "Her birinin ne içerdiği değerlerinden tahmin edildi. Yanlış olanı değiştirin ve ihtiyacınız olmayanların işaretini kaldırın.",
+      "samples": "Örneğin: {values}",
+      "noValue": "Bu dosyada değer yok",
+      "newColumn": "Yeni bir sütun",
+      "dayOrder": "Tarihlerin nasıl yazıldığı",
+      "dayOrderAbout": "03/04 iki şekilde okunabilir.",
+      "orders": {
+        "day_first": "Önce gün (31/12)",
+        "month_first": "Önce ay (12/31)"
+      },
+      "tooManyColumns": "Bu çok fazla sütun: bu tablo {count, plural, =0 {başka hiçbiri} one {# tane daha} other {# tane daha}} alabilir. Bazılarının işaretini kaldırın.",
+      "start": "İçe aktar {count, plural, one {# satır} other {# satır}}",
+      "running": "“{name}” içe aktarılıyor",
+      "progress": "{done, number} / {total, number} satır",
+      "stop": "Durdur",
+      "stopConfirm": "“{name}” içe aktarımı durdurulsun mu? Zaten yazılmış olan {count, plural, =0 {satırlar} one {# satır} other {# satır}} tabloda kalır.",
+      "done": "“{name}” içe aktarıldı",
+      "failed": "“{name}” sonuna kadar içe aktarılamadı",
+      "forget": "Bunu bir daha gösterme",
+      "reasons": {
+        "table_full": "Tablo, alabileceği kadar satıra sahip ({$tableRows}).",
+        "table_gone": "Tablo silindi veya artık içine yazamıyorsunuz.",
+        "stopped": "Sunucu bitmeden durdu. Yazılanlar tabloda. Dosyayı tekrar içe aktarın ve hiçbir şeyin iki kez eklenmemesi için bir sütuna göre karşılaştırın."
+      },
+      "created": "{count, plural, one {# satır eklendi} other {# satır eklendi}}",
+      "updated": "{count, plural, one {# satır güncellendi} other {# satır güncellendi}}",
+      "skipped": "{count, plural, one {# satır atlandı} other {# satır atlandı}}",
+      "emptied": "{count, plural, one {# hücre boş bırakıldı} other {# hücre boş bırakıldı}}",
+      "showNotes": "Tutulamayanları gör",
+      "hideNotes": "Ayrıntıları gizle",
+      "noteCell": "Satır {row}, {column}: “{value}”.",
+      "noteRow": "Satır {row}, atlandı.",
+      "moreNotes": "{count, plural, one {Ve # diğer} other {Ve # diğerleri}}"
+    },
+    "phone": {
+      "all": "Tümü",
+      "more": "Daha fazla göster",
+      "clear": "Temizle",
+      "elsewhere": "Kişiler, dosyalar, görevler ve diğer tabloların satırları bilgisayardaki uygulamada seçilir.",
+      "wider": "Tablo oluşturmak, sütunlarını değiştirmek veya dosya içe aktarmak için bilgisayardaki uygulamayı kullanın.",
+      "hour": "Saat",
+      "notNumber": "Bu bir sayı değil.",
+      "notHour": "Bu bir saat değil, örneğin 09:30 gibi.",
+      "twice": "Başka bir satırda bu değer zaten var, her değeri yalnızca bir kez alan bir sütunda."
+    },
     "readOnly": "Bu tabloya bakabilirsiniz, değiştiremezsiniz.",
     "lastColumn": "Bir sütun her zaman kalır.",
     "linkedGone": "Bu satırların bulunduğu tablo artık mevcut değil."
@@ -3771,7 +3895,9 @@
       "github_push": "GitHub'a kod gönderildiğinde",
       "github_pull_request": "Bir GitHub çekme isteği değiştiğinde",
       "github_issue": "Bir GitHub sorunu değiştiğinde",
-      "github_comment": "Birisi GitHub'da yorum yaptığında"
+      "github_comment": "Birisi GitHub'da yorum yaptığında",
+      "table_row_added": "Tabloya bir satır eklendiğinde",
+      "table_value_set": "Bir tablonun sütunu bir değer aldığında"
     },
     "when": {
       "hourly": "{interval, plural, one {Her saat} other {Her # saat}} {minute}. dakikada",
@@ -3836,7 +3962,10 @@
       "budget": "Aylık bütçe ({currency})",
       "budgetHelp": "Ulaşıldığında ay için çalıştırmalar durur. Boş: sınır yok.",
       "repository": "Depo",
-      "githubAction": "Yalnızca şu durumda"
+      "githubAction": "Yalnızca şu durumda",
+      "table": "Tablo",
+      "column": "Sütun",
+      "takes": "Değeri alır"
     },
     "preview": {
       "button": "Önizleme",
@@ -4037,6 +4166,16 @@
       "labeled": "Etiketlendi",
       "created": "Yayınlandı",
       "edited": "Düzenlendi"
+    },
+    "table": {
+      "choose": "Bir tablo seçin",
+      "none": "Henüz değiştirebileceğiniz bir tablonuz yok.",
+      "make": "Tabloları aç",
+      "columnHelp": "Bir seçenek, etiketler veya bir onay kutusu.",
+      "noColumn": "Bu tabloda seçenek, etiket veya onay kutusu yok.",
+      "ticked": "İşaretli",
+      "unticked": "İşaretsiz",
+      "quiet": "Bir otomasyon tarafından yazılan veya bir dosyadan içe aktarılan satırlar hiçbir şey başlatmaz."
     }
   },
   "files": {
@@ -12858,5 +12997,10 @@
     "history": "Geçmiş olanları görün",
     "remove": "Kaldır",
     "removeConfirm": "Sabah özetinizi ve geçmişini kaldırmak istiyor musunuz? İstediğiniz zaman yeni bir tane ayarlayabilirsiniz."
+  },
+  "lanes": {
+    "move": "Taşı",
+    "moveOne": "“{name}” taşı",
+    "to": "Taşı"
   }
 }

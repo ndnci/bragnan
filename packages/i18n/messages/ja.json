@@ -1807,7 +1807,11 @@
       "already_twice": "複数の行がこの列で同じ値を持っています。",
       "already_there": "別の行がすでにこの値を持っており、列は一度だけ受け付けます。",
       "last_field": "テーブルには少なくとも1つの列が必要です。",
-      "used_by_formula": "計算列がこの列を使用しています。先にその数式を変更してください。"
+      "used_by_formula": "計算列がこの列を使用しています。先にその数式を変更してください。",
+      "too_many_pins": "ホーム画面に表示できるテーブル数が上限に達しています。まず1つ削除してください。",
+      "not_a_table": "このファイルには読み取り可能なテーブルが含まれていません。CSV、TSV、.xlsx、またはNotionエクスポートの.zipファイルが利用できます。",
+      "old_excel": "これは古いExcelファイル（.xls）です。.xlsxとして保存してから再試行してください。",
+      "too_many_rows": "このシートにはテーブルが保持できる行数（{$tableRows}）を超える行があります。"
     },
     "payload_too_large": "許可されたサイズを超えています。",
     "demo": "デモの一部ではありません。自分のBragnanでは機能します。"
@@ -3469,6 +3473,126 @@
         }
       }
     },
+    "looks": {
+      "title": "行の表示方法",
+      "grid": "行",
+      "columns": "カード",
+      "calendar": "カレンダー",
+      "chart": "グラフ",
+      "lacks": {
+        "choice": "選択肢のある列、またはチェックボックスを追加してください。カードはそれによって並べ替えられます。",
+        "date": "日付の列を追加してください。各行の日付が表示されます。",
+        "part": "選択肢、日付、またはテキストの列を追加してください。行はそれによって集計されます。"
+      },
+      "laneBy": "各値に1列",
+      "dayBy": "各行の日付",
+      "by": "各",
+      "measure": "測定対象",
+      "count": "行数",
+      "measureOf": {
+        "sum": "{field}: 合計",
+        "average": "{field}: 平均",
+        "least": "{field}: 最小",
+        "most": "{field}: 最大"
+      },
+      "chartOf": "{what}（{by}別）",
+      "shape": "描画形式",
+      "shapes": {
+        "bars": "棒グラフ",
+        "line": "折れ線グラフ",
+        "pie": "円グラフ"
+      },
+      "period": "期間",
+      "periods": {
+        "day": "日",
+        "week": "週",
+        "month": "月",
+        "year": "年"
+      },
+      "nothingToDraw": "まだ描画するものはありません。測定対象のデータがある行がありません。",
+      "noRowThatDay": "この日には行がありません。",
+      "noCard": "ここにはカードがありません。",
+      "addIn": "{name}に行を追加",
+      "someOnly": "ここには{total, number}行中、最初の{count, number}行が表示されています。フィルターや検索で残りを表示できます。"
+    },
+    "pins": {
+      "title": "ホーム画面のテーブル",
+      "add": "ホーム画面に表示",
+      "addView": "「{name}」をホーム画面に表示",
+      "remove": "ホーム画面から削除",
+      "added": "ホーム画面の挨拶の下に表示されています。",
+      "removed": "ホーム画面から削除されています。",
+      "open": "{name}、{table}：{count}"
+    },
+    "import": {
+      "button": "ファイルをインポートしてください",
+      "into": "ファイルから行をインポートしてください",
+      "title": "テーブルをインポートしてください",
+      "intoTitle": "「{name}」に行をインポートしてください",
+      "drop": "ここにファイルをドロップするか、選択してください。",
+      "choose": "ファイルを選択してください",
+      "formats": "CSV、TSV、Excel（.xlsx）、またはNotionエクスポートの.zipファイル。最大{$tableFileMb}MB、{$tableRows}行まで。",
+      "whereTitle": "ファイルの場所",
+      "where": {
+        "notion": "<b>Notion</b>: データベースのページで、••• からエクスポート、「Markdown & CSV」形式を選択。.zipファイルをそのまま指定してください。",
+        "airtable": "<b>Airtable</b>: ビュー名の横の矢印から、CSVをダウンロードしてください。",
+        "sheets": "<b>Google スプレッドシート</b>: ファイル、ダウンロード、Microsoft Excel または CSV を選択してください。",
+        "excel": "<b>Excel</b>: .xlsxファイルをそのまま。古い.xlsは先に.xlsxとして保存してください。"
+      },
+      "other": "別のファイル",
+      "sheet": "シート",
+      "sheetNumber": "シート {number}",
+      "twice": "既存の行",
+      "addAll": "すべての行を追加してください",
+      "compare": "「{column}」で比較してください",
+      "twiceAll": "同じファイルを再度インポートすると、行が重複して追加されます。",
+      "twiceBy": "同じ値を持つ行は、新たに追加される代わりに更新されます。",
+      "columns": "列",
+      "columnsAbout": "各列の内容は値から推測されました。誤りがある場合は修正し、不要な列はチェックを外してください。",
+      "samples": "例: {values}",
+      "noValue": "このファイルに値はありません",
+      "newColumn": "新しい列",
+      "dayOrder": "日付の表記順",
+      "dayOrderAbout": "03/04 は2通りの読み方ができます。",
+      "orders": {
+        "day_first": "日付優先 (31/12)",
+        "month_first": "月優先 (12/31)"
+      },
+      "tooManyColumns": "列が多すぎます。このテーブルには{count, plural, =0 {他に列を追加できません} one {あと # つしか追加できません} other {あと # つしか追加できません}}。いくつかのチェックを外してください。",
+      "start": "{count, plural, one {# 行} other {# 行}} をインポートしてください",
+      "running": "「{name}」をインポート中",
+      "progress": "{done, number} / {total, number} 行",
+      "stop": "停止してください",
+      "stopConfirm": "「{name}」のインポートを停止しますか？ すでに書き込まれた {count, plural, =0 {行} one {# 行} other {# 行}} はテーブルに残ります。",
+      "done": "「{name}」がインポートされました",
+      "failed": "「{name}」は最後までインポートされませんでした",
+      "forget": "今後表示しない",
+      "reasons": {
+        "table_full": "テーブルが保持できる最大行数 ({$tableRows}) に達しています。",
+        "table_gone": "テーブルが削除されたか、書き込み権限がなくなりました。",
+        "stopped": "サーバーが途中で停止しました。書き込まれた内容はテーブルに残っています。ファイルを再度インポートし、列で比較して重複を防いでください。"
+      },
+      "created": "{count, plural, one {# 行追加} other {# 行追加}}",
+      "updated": "{count, plural, one {# 行更新} other {# 行更新}}",
+      "skipped": "{count, plural, one {# 行スキップ} other {# 行スキップ}}",
+      "emptied": "{count, plural, one {# セル空欄} other {# セル空欄}}",
+      "showNotes": "保持できなかった内容を表示",
+      "hideNotes": "詳細を非表示",
+      "noteCell": "行 {row}、{column}: 「{value}」。",
+      "noteRow": "行 {row}、スキップ。",
+      "moreNotes": "{count, plural, one {他 # 件} other {他 # 件}}"
+    },
+    "phone": {
+      "all": "すべて",
+      "more": "さらに表示",
+      "clear": "空にする",
+      "elsewhere": "人物、ファイル、タスク、他のテーブルの行は、コンピューターのアプリで選択します。",
+      "wider": "テーブルの作成、列の変更、ファイルのインポートは、コンピューターのアプリを使用してください。",
+      "hour": "時刻",
+      "notNumber": "これは数字ではありません。",
+      "notHour": "これは時刻（例：09:30）ではありません。",
+      "twice": "別の行がすでにこの値を持っています。この列は各値を一度だけ受け入れます。"
+    },
     "readOnly": "このテーブルは参照のみ可能で、変更はできません。",
     "lastColumn": "1つの列は常に残ります。",
     "linkedGone": "これらの行が属していたテーブルはもう存在しません。"
@@ -3771,7 +3895,9 @@
       "github_push": "コードがGitHubにプッシュされたとき",
       "github_pull_request": "GitHubのプルリクエストが変更されたとき",
       "github_issue": "GitHubのIssueが変更されたとき",
-      "github_comment": "誰かがGitHubにコメントしたとき"
+      "github_comment": "誰かがGitHubにコメントしたとき",
+      "table_row_added": "テーブルに行が追加されたとき",
+      "table_value_set": "テーブルの列に値が設定されたとき"
     },
     "when": {
       "hourly": "{interval, plural, one {毎時} other {#時間ごと}} {minute}分",
@@ -3836,7 +3962,10 @@
       "budget": "月間予算（{currency}）",
       "budgetHelp": "予算に達するとその月の実行は停止します。空欄: 制限なし。",
       "repository": "リポジトリ",
-      "githubAction": "条件"
+      "githubAction": "条件",
+      "table": "テーブル",
+      "column": "列",
+      "takes": "値を受け取る"
     },
     "preview": {
       "button": "プレビュー",
@@ -4037,6 +4166,16 @@
       "labeled": "ラベル付き",
       "created": "投稿済み",
       "edited": "編集済み"
+    },
+    "table": {
+      "choose": "テーブルを選択",
+      "none": "変更できるテーブルがまだありません。",
+      "make": "テーブルを開く",
+      "columnHelp": "選択肢、タグ、またはチェックボックス。",
+      "noColumn": "このテーブルには選択肢、タグ、チェックボックスがありません。",
+      "ticked": "チェック済み",
+      "unticked": "未チェック",
+      "quiet": "自動化によって書き込まれた行、またはファイルからインポートされた行は、何も開始しません。"
     }
   },
   "files": {
@@ -12858,5 +12997,10 @@
     "history": "過去のブリーフを見る",
     "remove": "削除",
     "removeConfirm": "朝のブリーフとその履歴を削除しますか？後でいつでも再設定できます。"
+  },
+  "lanes": {
+    "move": "移動",
+    "moveOne": "「{name}」を移動",
+    "to": "移動先"
   }
 }
