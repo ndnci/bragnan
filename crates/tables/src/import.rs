@@ -315,7 +315,6 @@ pub async fn start(tx: &mut Tx, scope: Scope, id: Uuid, mut plan: Plan) -> Resul
                 TableRequest {
                     workspace_id: plan.workspace_id,
                     name: Some(named),
-                    icon: Some("table".into()),
                     fields: vec![first],
                     ..TableRequest::default()
                 },
