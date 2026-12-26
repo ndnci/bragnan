@@ -78,7 +78,7 @@ fn slack_files_but_not_those_kept_elsewhere() {
               "url_private_download": "https://files.slack.com/files-pri/T-F1/download/a.png" },
             { "id": "F2", "name": "Doc", "is_external": true, "mode": "external",
               "url_private": "https://docs.google.com/x" }] } } });
-    let (text, file) = one(slack::parse_envelope(&v));
+    let (text, file) = one(slack::parse_envelope(&v, "BOT"));
     assert_eq!(text, "read <this>");
     assert_eq!(file.name.as_deref(), Some("a.png"));
 }
@@ -89,28 +89,33 @@ fn mattermost_rocket_chat_and_zulip() {
         "file_ids": ["f1"], "metadata": { "files": [{ "id": "f1", "name": "a.pdf", "mime_type": "application/pdf",
         "size": 7 }] } });
     let event = json!({ "event": "posted", "data": { "channel_type": "D", "sender_name": "@ada", "post": post.to_string() } });
-    let (_, file) = one(mattermost::parse_event(&event, "bot"));
+    let (_, file) = one(mattermost::parse_event(&event, &("bot".into(), "nova".into())));
     assert_eq!((file.id.as_str(), file.name.as_deref()), ("f1", Some("a.pdf")));
 
     let change = json!({ "msg": "changed", "collection": "stream-room-messages", "fields": { "args": [{
         "_id": "m1", "rid": "adabot", "u": { "_id": "ada", "username": "ada" }, "msg": "",
         "file": { "_id": "f1", "name": "a.png", "type": "image/png" },
         "files": [{ "_id": "f1" }, { "_id": "thumb" }] }] } });
-    let (_, file) = one(rocket_chat::parse_change(&change, "bot"));
+    let (_, file) = one(rocket_chat::parse_change(&change, "bot", "nova"));
     assert_eq!(file.id, "f1");
 
     let message = |content: &str| {
         json!({ "type": "message", "message": { "id": 5, "type": "private", "sender_id": 9,
             "sender_full_name": "Ada", "display_recipient": [{}, {}], "content": content } })
     };
+    let me = zulip::Me {
+        id: 1,
+        email: "nova@example.org".into(),
+        name: "Nova".into(),
+    };
     let two = "Look at [plan.pdf](/user_uploads/2/ab/plan.pdf) and ![](/user_uploads/2/cd/b.png) please";
-    let (text, files) = read(zulip::parse_event(&message(two), 1));
+    let (text, files) = read(zulip::parse_event(&message(two), &me));
     assert_eq!(text, "Look at  and  please");
     let ids: Vec<&str> = files.iter().map(|f| f.id.as_str()).collect();
     assert_eq!(ids, ["/user_uploads/2/ab/plan.pdf", "/user_uploads/2/cd/b.png"]);
     // A path that climbs is no file, and other links stay words.
     for words in ["[a](/user_uploads/../api/v1/users)", "see [a](https://a.example)"] {
-        let got = zulip::parse_event(&message(words), 1).unwrap().kind;
+        let got = zulip::parse_event(&message(words), &me).unwrap().kind;
         assert!(matches!(got, Kind::Text { text, .. } if text == words));
     }
 }
