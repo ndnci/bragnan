@@ -528,9 +528,6 @@ export const EFFECTS: Record<string, Effect> = {
   }),
   // It would be the work of a model.
   "POST /api/v1/admin/updates/notes": () => REFUSED,
-  "POST /api/v1/runs/{id}/compare": () => REFUSED,
-  // A recorded message has one version.
-  "POST /api/v1/runs/{id}/version": () => REFUSED,
   "PUT /api/v1/admin/updates/checks": settings("/admin/updates", (b, { input }) => {
     b.checks_on = input.on === true;
   }),

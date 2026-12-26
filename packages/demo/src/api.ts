@@ -261,6 +261,7 @@ export class DemoApi {
     const compared = m === "POST" && COMPARE.exec(path)?.[1];
     if (compared) return this.compare(compared, input);
     const version = m === "POST" && VERSION.exec(path)?.[1];
+    if (version && !this.board.has(version)) return this.refuse("POST /api/v1/runs/{id}/version");
     if (version)
       return this.board.choose(version)
         ? json(204, undefined)
@@ -620,7 +621,7 @@ export class DemoApi {
   private compare(id: string, input: unknown): Response {
     const question = this.board.questionOf(id);
     const models = isItem(input) && Array.isArray(input.models) ? input.models.filter(isItem) : [];
-    if (question === undefined) return problem(404, "No such request.", "not_found");
+    if (question === undefined) return this.refuse("POST /api/v1/runs/{id}/compare");
     const started = models.map((m) => {
       const { run } = this.answered(question, this.options.unknownReply());
       const asked: Item = { ...run, model: m.model };
