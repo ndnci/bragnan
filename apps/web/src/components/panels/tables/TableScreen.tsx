@@ -9,6 +9,7 @@ import {
   IconColumns3,
   IconDots,
   IconDownload,
+  IconFileImport,
   IconFilter,
   IconPencil,
   IconPin,
@@ -65,6 +66,8 @@ import { ColumnsView } from "./ColumnsView";
 import { FieldWindow } from "./FieldWindow";
 import { Filters, startOf } from "./Filters";
 import { Grid, type Lot } from "./Grid";
+import { ImportState } from "./ImportState";
+import { ImportWindow } from "./ImportWindow";
 import { canGroup, isNumber, KIND_ICONS } from "./kinds";
 import { LookPicker } from "./LookPicker";
 import { TableForm } from "./NewTable";
@@ -190,6 +193,7 @@ function Opened({ table, view: viewId, row }: { table: TableDetail; view?: strin
     <div className="flex flex-col gap-4">
       <Head table={table} view={view} viewing={viewing} />
       {table.archived_at && <Alert color="gray">{t("archivedInfo")}</Alert>}
+      <ImportState table={table.id} />
       <ViewTabs table={table} view={view} viewing={viewing} />
       <LookPicker fields={table.fields} viewing={viewing} />
       <div className="flex flex-wrap items-end gap-2">
@@ -358,6 +362,7 @@ function Head({ table, view, viewing }: { table: TableDetail; view: View | undef
   );
   const notify = useNotify();
   const [editing, setEditing] = useState(false);
+  const [importing, setImporting] = useState(false);
   const askDelete = async () => {
     const yes = await confirmAction({
       message: t("deleteTable.confirm", { name: table.name, count: table.rows }),
@@ -448,6 +453,14 @@ function Head({ table, view, viewing }: { table: TableDetail; view: View | undef
               {pinned ? t("pins.remove") : view ? t("pins.addView", { name: view.name }) : t("pins.add")}
             </Menu.Item>
           )}
+          {table.can_edit && !table.archived_at && (
+            <Menu.Item
+              leftSection={<IconFileImport size={14} aria-hidden="true" />}
+              onClick={() => setImporting(true)}
+            >
+              {t("import.into")}
+            </Menu.Item>
+          )}
           <Menu.Item
             leftSection={<IconDownload size={14} aria-hidden="true" />}
             onClick={() =>
@@ -486,6 +499,7 @@ function Head({ table, view, viewing }: { table: TableDetail; view: View | undef
         </Menu.Dropdown>
       </Menu>
       {editing && <TableForm table={table} onClose={() => setEditing(false)} />}
+      {importing && <ImportWindow table={table} onClose={() => setImporting(false)} />}
     </div>
   );
 }

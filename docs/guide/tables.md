@@ -14,6 +14,21 @@ Open **Tables** in the menu, then **New table**:
 
 If you share a space with others, choose it when you make the table: they will see it, and those who can write in the space can fill it.
 
+## Bring one you already have
+
+**Import a file**, beside **New table**, makes a table from a CSV or TSV file, an Excel file (`.xlsx`), or the `.zip` of a Notion export.
+Airtable and Google Sheets give a CSV. A file can have 20 MB and 50,000 rows.
+
+1. **Choose the file.** Bragnan reads it and guesses what each column holds. Nothing is made yet.
+2. **Look at the columns**: change a name or what it holds, and untick what you do not need. When dates can be read in two ways (03/04),
+   say which one is right.
+3. **Import.** The rows are written in the background: you can close the window and do something else.
+
+At the end, the table says how many rows were added, and shows what could not be kept, line by line: one wrong line never loses a file.
+
+To add rows to a table you already have, use **Import rows from a file** in its menu. Each column of the file goes into the one with the same
+name, or into the one you choose. **Compare by** a column, and the rows that are already there are updated instead of being added again.
+
 ## Columns
 
 | It holds | Good to know |

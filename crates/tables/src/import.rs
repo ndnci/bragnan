@@ -415,18 +415,27 @@ pub async fn one(tx: &mut Tx, id: Uuid) -> Result<Import, Error> {
     .ok_or_else(Error::not_found)
 }
 
-/// Stops it: what is written stays. A file that waits for a decision is forgotten.
+/// Stops it: what is written stays. A file that waits for a decision, and an import that is over, are forgotten.
 pub async fn cancel(tx: &mut Tx, id: Uuid) -> Result<(), Error> {
-    let n = sqlx::query(
+    let stopped = sqlx::query(
         "UPDATE data_imports SET status = 'cancelled', content = NULL, updated_at = now()
-         WHERE id = $1 AND user_id = app_user() AND status IN ('read', 'running')",
+         WHERE id = $1 AND user_id = app_user() AND status = 'running'",
     )
     .bind(id)
     .execute(&mut **tx)
     .await
     .map_err(db_err)?
     .rows_affected();
-    if n == 0 {
+    if stopped > 0 {
+        return Ok(());
+    }
+    let forgotten = sqlx::query("DELETE FROM data_imports WHERE id = $1 AND user_id = app_user()")
+        .bind(id)
+        .execute(&mut **tx)
+        .await
+        .map_err(db_err)?
+        .rows_affected();
+    if forgotten == 0 {
         return Err(Error::not_found());
     }
     Ok(())

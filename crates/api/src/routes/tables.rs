@@ -493,7 +493,8 @@ pub async fn get_import(
     Ok(Json(one))
 }
 
-/// Stops an import: the rows already written stay. A file that waits for a decision is forgotten.
+/// Stops an import: the rows already written stay. A file that waits for a decision, and an import that is over, are
+/// forgotten.
 #[utoipa::path(delete, operation_id = "stopTableImport", path = "/api/v1/tables/imports/{id}", tag = "tables",
     params(("id" = Uuid, Path)),
     responses((status = 204), (status = 403, body = Problem), (status = 404, body = Problem)))]
