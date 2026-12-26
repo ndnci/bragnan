@@ -16,7 +16,7 @@ import { Asked } from "./Asked";
 
 type Request = Schemas["TopicRequest"];
 
-const PAST = { kept: true, quiet: true };
+const PAST = { quiet: true };
 
 /**
  * An exchange of a thread that is not the one the sphere speaks of: what was asked and its answer, read once
@@ -50,13 +50,11 @@ export function PastExchange({
   );
   const done = isTerminal(phase);
   const answered = isAnswered(view);
-  // One that was over is shown whole at once, not as it is read again.
-  const wasOver = ["succeeded", "failed", "cancelled"].includes(request.status);
-  const ready = done || !wasOver;
+  const ready = !view.reading;
   const details = () => onOpen(request, "details");
   return (
     <div className="thread-exchange" style={ready ? undefined : { minHeight: height ?? 160 }}>
-      <Asked runId={runId} question={question} busy={!done && !wasOver} />
+      <Asked runId={runId} question={question} busy={ready && !done} />
       <Attached runId={runId} />
       {!ready && <Waiting />}
       {ready && !done && (

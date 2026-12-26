@@ -455,6 +455,7 @@ export default function Chat() {
             private: secret ?? undefined,
             model: m.model ? { provider_id: m.model.provider_id, model: m.model.model } : undefined,
             research: m.options.research || undefined,
+            thinking: m.options.thinking ?? undefined,
             budget_micros: m.options.budgetMicros ?? undefined,
             time_limit_min: m.options.minutes ?? undefined,
             introduction: introduction || undefined,

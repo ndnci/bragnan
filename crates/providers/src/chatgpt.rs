@@ -183,6 +183,9 @@ pub(crate) fn body(req: &ChatRequest) -> Value {
         "store": false,
         "stream": true,
     });
+    if let Some(level) = req.thinking.filter(|_| !req.brief) {
+        b["reasoning"] = json!({ "effort": level.word() });
+    }
     if let Some(s) = &layout.system {
         b["instructions"] = json!(s);
     }
@@ -368,6 +371,7 @@ impl ChatProvider for ChatgptPlan {
                                     .map(str::to_owned),
                                 context_window: m.get("context_window").and_then(Value::as_u64),
                                 sees: None,
+                                thinking: crate::thinking::listed(ProviderKind::Chatgpt, m),
                                 ..ModelInfo::default()
                             })
                         })
@@ -391,6 +395,7 @@ mod tests {
             context: Some("Today is Friday.".into()),
             reuse_history: true,
             brief: false,
+            thinking: None,
             session: None,
             messages: vec![
                 ChatMessage {

@@ -508,6 +508,33 @@
         "budgetRemove": "Without a budget of its own"
       }
     },
+    "thinking": {
+      "title": "Thinking",
+      "intro": "How long Bragnan thinks before it answers this message.",
+      "auto": {
+        "name": "Automatic",
+        "about": "The model decides, as it usually does."
+      },
+      "quick": {
+        "name": "Quick",
+        "chip": "Quick answer",
+        "about": "It answers with little thinking, or none. Faster and cheaper; less sure on a hard question."
+      },
+      "deep": {
+        "name": "Deep",
+        "chip": "Deep thinking",
+        "about": "It thinks longer before it answers. Better on a hard question; slower, and it costs more."
+      },
+      "remove": "Think as usual",
+      "off": {
+        "loading": "Loading what the model in use allows…",
+        "instance": "An administrator turned off choosing how much Bragnan thinks.",
+        "unknown": "For the model in use, this cannot be chosen: it thinks as it usually does.",
+        "fixed": "The model in use always thinks the same way, or never does.",
+        "least": "The model in use already thinks as little as it can.",
+        "most": "The model in use already thinks as much as it can."
+      }
+    },
     "blocks": {
       "kinds": {
         "sandbox_programs": "{limit, plural, =0 {No place is free to run a program.} =2 {Both places to run a program are taken.} one {The only place to run a program is taken.} other {All # places to run a program are taken.}}",
@@ -1658,6 +1685,33 @@
         "both": "Jusqu’à {amount}, pendant {time}",
         "budgetAbout": "Ce que cette demande peut dépenser, et combien de temps elle peut travailler. Appuyez pour le changer.",
         "budgetRemove": "Sans budget propre"
+      }
+    },
+    "thinking": {
+      "title": "Réflexion",
+      "intro": "Combien de temps Bragnan réfléchit avant de répondre à ce message.",
+      "auto": {
+        "name": "Automatique",
+        "about": "Le modèle décide, comme il le fait d’habitude."
+      },
+      "quick": {
+        "name": "Rapide",
+        "chip": "Réponse rapide",
+        "about": "Il répond en réfléchissant peu, ou pas du tout. Plus rapide et moins cher ; moins sûr sur une question difficile."
+      },
+      "deep": {
+        "name": "Approfondie",
+        "chip": "Réflexion approfondie",
+        "about": "Il réfléchit plus longtemps avant de répondre. Mieux pour une question difficile ; plus lent, et plus cher."
+      },
+      "remove": "Réfléchir comme d’habitude",
+      "off": {
+        "loading": "Chargement de ce que permet le modèle utilisé…",
+        "instance": "Un administrateur a désactivé le choix de la réflexion de Bragnan.",
+        "unknown": "Avec le modèle utilisé, ce choix n’est pas possible : il réfléchit comme d’habitude.",
+        "fixed": "Le modèle utilisé réfléchit toujours de la même façon, ou jamais.",
+        "least": "Le modèle utilisé réfléchit déjà aussi peu qu’il le peut.",
+        "most": "Le modèle utilisé réfléchit déjà autant qu’il le peut."
       }
     },
     "blocks": {
@@ -2812,6 +2866,33 @@
         "budgetRemove": "Sin presupuesto propio"
       }
     },
+    "thinking": {
+      "title": "Pensamiento",
+      "intro": "Cuánto tiempo piensa Bragnan antes de responder este mensaje.",
+      "auto": {
+        "name": "Automático",
+        "about": "El modelo decide, como lo hace habitualmente."
+      },
+      "quick": {
+        "name": "Rápido",
+        "chip": "Respuesta rápida",
+        "about": "Responde con poco o ningún pensamiento. Más rápido y más barato; menos seguro en una pregunta difícil."
+      },
+      "deep": {
+        "name": "Profundo",
+        "chip": "Pensamiento profundo",
+        "about": "Piensa más tiempo antes de responder. Mejor en una pregunta difícil; más lento y cuesta más."
+      },
+      "remove": "Pensar como siempre",
+      "off": {
+        "loading": "Cargando lo que permite el modelo en uso…",
+        "instance": "Un administrador desactivó la opción de elegir cuánto piensa Bragnan.",
+        "unknown": "Para el modelo en uso, esto no se puede elegir: piensa como lo hace habitualmente.",
+        "fixed": "El modelo en uso siempre piensa de la misma manera, o nunca lo hace.",
+        "least": "El modelo en uso ya piensa lo menos posible.",
+        "most": "El modelo en uso ya piensa lo más posible."
+      }
+    },
     "blocks": {
       "kinds": {
         "sandbox_programs": "{limit, plural, =0 {No hay ningún lugar libre para ejecutar un programa.} one {El único lugar para ejecutar un programa está ocupado.} other {Los # lugares para ejecutar un programa están ocupados.}}",
@@ -3962,6 +4043,33 @@
         "both": "Fino a {amount}, per {time}",
         "budgetAbout": "Quanto questa richiesta può spendere e per quanto tempo può lavorare. Premi per modificarlo.",
         "budgetRemove": "Senza un budget proprio"
+      }
+    },
+    "thinking": {
+      "title": "Pensiero",
+      "intro": "Quanto tempo Bragnan pensa prima di rispondere a questo messaggio.",
+      "auto": {
+        "name": "Automatico",
+        "about": "Il modello decide, come fa di solito."
+      },
+      "quick": {
+        "name": "Rapido",
+        "chip": "Risposta rapida",
+        "about": "Risponde con poco o nessun pensiero. Più veloce ed economico; meno sicuro su una domanda difficile."
+      },
+      "deep": {
+        "name": "Profondo",
+        "chip": "Pensiero profondo",
+        "about": "Pensa più a lungo prima di rispondere. Meglio su una domanda difficile; più lento e costa di più."
+      },
+      "remove": "Pensa come al solito",
+      "off": {
+        "loading": "Caricamento di ciò che il modello in uso consente…",
+        "instance": "Un amministratore ha disattivato la scelta di quanto Bragnan pensa.",
+        "unknown": "Per il modello in uso, questa scelta non è possibile: pensa come fa di solito.",
+        "fixed": "Il modello in uso pensa sempre allo stesso modo, o mai.",
+        "least": "Il modello in uso pensa già il meno possibile.",
+        "most": "Il modello in uso pensa già il più possibile."
       }
     },
     "blocks": {
@@ -5116,6 +5224,33 @@
         "budgetRemove": "Ohne ein eigenes Budget"
       }
     },
+    "thinking": {
+      "title": "Denken",
+      "intro": "Wie lange Bragnan nachdenkt, bevor es diese Nachricht beantwortet.",
+      "auto": {
+        "name": "Automatisch",
+        "about": "Das Modell entscheidet, wie gewohnt."
+      },
+      "quick": {
+        "name": "Schnell",
+        "chip": "Schnelle Antwort",
+        "about": "Es antwortet mit wenig oder gar keinem Nachdenken. Schneller und günstiger; bei schwierigen Fragen weniger sicher."
+      },
+      "deep": {
+        "name": "Tief",
+        "chip": "Tiefes Nachdenken",
+        "about": "Es denkt länger nach, bevor es antwortet. Besser bei schwierigen Fragen; langsamer und teurer."
+      },
+      "remove": "Wie gewohnt denken",
+      "off": {
+        "loading": "Lade, was das verwendete Modell erlaubt…",
+        "instance": "Ein Administrator hat die Auswahl, wie viel Bragnan denkt, deaktiviert.",
+        "unknown": "Für das verwendete Modell kann dies nicht gewählt werden: es denkt wie gewohnt.",
+        "fixed": "Das verwendete Modell denkt immer auf die gleiche Weise oder gar nicht.",
+        "least": "Das verwendete Modell denkt bereits so wenig wie möglich.",
+        "most": "Das verwendete Modell denkt bereits so viel wie möglich."
+      }
+    },
     "blocks": {
       "kinds": {
         "sandbox_programs": "{limit, plural, =0 {Kein Platz ist frei, um ein Programm auszuführen.} =2 {Beide Plätze zum Ausführen eines Programms sind belegt.} one {Der einzige Platz zum Ausführen eines Programms ist belegt.} other {Alle # Plätze zum Ausführen eines Programms sind belegt.}}",
@@ -6266,6 +6401,33 @@
         "both": "Tot {amount}, voor {time}",
         "budgetAbout": "Wat dit verzoek mag uitgeven en hoe lang het mag werken. Druk om te wijzigen.",
         "budgetRemove": "Zonder eigen budget"
+      }
+    },
+    "thinking": {
+      "title": "Nadenken",
+      "intro": "Hoe lang Bragnan nadenkt voordat het dit bericht beantwoordt.",
+      "auto": {
+        "name": "Automatisch",
+        "about": "Het model beslist, zoals het gewoonlijk doet."
+      },
+      "quick": {
+        "name": "Snel",
+        "chip": "Snel antwoord",
+        "about": "Het antwoordt met weinig of geen nadenken. Sneller en goedkoper; minder zeker bij een moeilijke vraag."
+      },
+      "deep": {
+        "name": "Diep",
+        "chip": "Diep nadenken",
+        "about": "Het denkt langer na voordat het antwoordt. Beter bij een moeilijke vraag; langzamer en het kost meer."
+      },
+      "remove": "Denk zoals gewoonlijk",
+      "off": {
+        "loading": "Laden wat het gebruikte model toestaat…",
+        "instance": "Een beheerder heeft het kiezen van hoeveel Bragnan nadenkt uitgeschakeld.",
+        "unknown": "Voor het gebruikte model kan dit niet worden gekozen: het denkt zoals het gewoonlijk doet.",
+        "fixed": "Het gebruikte model denkt altijd op dezelfde manier, of nooit.",
+        "least": "Het gebruikte model denkt al zo min mogelijk.",
+        "most": "Het gebruikte model denkt al zo veel mogelijk."
       }
     },
     "blocks": {
@@ -7420,6 +7582,33 @@
         "budgetRemove": "Sem orçamento próprio"
       }
     },
+    "thinking": {
+      "title": "Pensamento",
+      "intro": "Quanto tempo o Bragnan pensa antes de responder a esta mensagem.",
+      "auto": {
+        "name": "Automático",
+        "about": "O modelo decide, como de costume."
+      },
+      "quick": {
+        "name": "Rápido",
+        "chip": "Resposta rápida",
+        "about": "Responde com pouco ou nenhum pensamento. Mais rápido e mais barato; menos certeza numa pergunta difícil."
+      },
+      "deep": {
+        "name": "Profundo",
+        "chip": "Pensamento profundo",
+        "about": "Pensa por mais tempo antes de responder. Melhor numa pergunta difícil; mais lento e custa mais."
+      },
+      "remove": "Pensar como de costume",
+      "off": {
+        "loading": "A carregar o que o modelo em uso permite…",
+        "instance": "Um administrador desativou a escolha de quanto o Bragnan pensa.",
+        "unknown": "Para o modelo em uso, isto não pode ser escolhido: ele pensa como de costume.",
+        "fixed": "O modelo em uso pensa sempre da mesma forma, ou nunca pensa.",
+        "least": "O modelo em uso já pensa o mínimo possível.",
+        "most": "O modelo em uso já pensa o máximo possível."
+      }
+    },
     "blocks": {
       "kinds": {
         "sandbox_programs": "{limit, plural, =0 {Nenhum lugar está livre para executar um programa.} =2 {Os dois lugares para executar um programa estão ocupados.} one {O único lugar para executar um programa está ocupado.} other {Todos os # lugares para executar um programa estão ocupados.}}",
@@ -8570,6 +8759,33 @@
         "both": "Upp till {amount}, i {time}",
         "budgetAbout": "Vad denna förfrågan får spendera och hur länge den får arbeta. Tryck för att ändra det.",
         "budgetRemove": "Utan en egen budget"
+      }
+    },
+    "thinking": {
+      "title": "Tänkande",
+      "intro": "Hur länge Bragnan tänker innan den svarar på detta meddelande.",
+      "auto": {
+        "name": "Automatisk",
+        "about": "Modellen bestämmer, som den brukar."
+      },
+      "quick": {
+        "name": "Snabbt",
+        "chip": "Snabbt svar",
+        "about": "Den svarar med lite eller ingen eftertanke. Snabbare och billigare; mindre säker på en svår fråga."
+      },
+      "deep": {
+        "name": "Djup",
+        "chip": "Djup eftertanke",
+        "about": "Den tänker längre innan den svarar. Bättre på en svår fråga; långsammare, och det kostar mer."
+      },
+      "remove": "Tänk som vanligt",
+      "off": {
+        "loading": "Laddar vad modellen i användning tillåter…",
+        "instance": "En administratör stängde av valet av hur mycket Bragnan tänker.",
+        "unknown": "För modellen i användning kan detta inte väljas: den tänker som den brukar.",
+        "fixed": "Modellen i användning tänker alltid på samma sätt, eller aldrig.",
+        "least": "Modellen i användning tänker redan så lite den kan.",
+        "most": "Modellen i användning tänker redan så mycket den kan."
       }
     },
     "blocks": {
@@ -9724,6 +9940,33 @@
         "budgetRemove": "Uden eget budget"
       }
     },
+    "thinking": {
+      "title": "Tænkning",
+      "intro": "Hvor længe Bragnan tænker, før den svarer på denne besked.",
+      "auto": {
+        "name": "Automatisk",
+        "about": "Modellen bestemmer, som den plejer."
+      },
+      "quick": {
+        "name": "Hurtig",
+        "chip": "Hurtigt svar",
+        "about": "Den svarer med lidt eller ingen tænkning. Hurtigere og billigere; mindre sikker på et svært spørgsmål."
+      },
+      "deep": {
+        "name": "Dybt",
+        "chip": "Dybtænkning",
+        "about": "Den tænker længere, før den svarer. Bedre på et svært spørgsmål; langsommere, og det koster mere."
+      },
+      "remove": "Tænk som normalt",
+      "off": {
+        "loading": "Indlæser, hvad den aktuelle model tillader…",
+        "instance": "En administrator har slået valget af, hvor meget Bragnan tænker, fra.",
+        "unknown": "For den aktuelle model kan dette ikke vælges: den tænker, som den plejer.",
+        "fixed": "Den aktuelle model tænker altid på samme måde eller gør det aldrig.",
+        "least": "Den aktuelle model tænker allerede så lidt, som den kan.",
+        "most": "Den aktuelle model tænker allerede så meget, som den kan."
+      }
+    },
     "blocks": {
       "kinds": {
         "sandbox_programs": "{limit, plural, =0 {Ingen plads er ledig til at køre et program.} =2 {Begge pladser til at køre et program er optaget.} one {Den eneste plads til at køre et program er optaget.} other {Alle # pladser til at køre et program er optaget.}}",
@@ -10874,6 +11117,33 @@
         "both": "Opptil {amount}, i {time}",
         "budgetAbout": "Hva denne forespørselen kan bruke og hvor lenge den kan jobbe. Trykk for å endre.",
         "budgetRemove": "Uten eget budsjett"
+      }
+    },
+    "thinking": {
+      "title": "Tenkning",
+      "intro": "Hvor lenge Bragnan tenker før den svarer på denne meldingen.",
+      "auto": {
+        "name": "Automatisk",
+        "about": "Modellen bestemmer, som den vanligvis gjør."
+      },
+      "quick": {
+        "name": "Rask",
+        "chip": "Raskt svar",
+        "about": "Den svarer med lite tenkning, eller ingen. Raskere og billigere; mindre sikker på et vanskelig spørsmål."
+      },
+      "deep": {
+        "name": "Dyp",
+        "chip": "Dyp tenkning",
+        "about": "Den tenker lenger før den svarer. Bedre på et vanskelig spørsmål; tregere, og det koster mer."
+      },
+      "remove": "Tenk som vanlig",
+      "off": {
+        "loading": "Laster inn hva modellen i bruk tillater…",
+        "instance": "En administrator slo av valget av hvor mye Bragnan tenker.",
+        "unknown": "For modellen i bruk kan dette ikke velges: den tenker som den vanligvis gjør.",
+        "fixed": "Modellen i bruk tenker alltid på samme måte, eller aldri.",
+        "least": "Modellen i bruk tenker allerede så lite som mulig.",
+        "most": "Modellen i bruk tenker allerede så mye som mulig."
       }
     },
     "blocks": {
@@ -12028,6 +12298,33 @@
         "budgetRemove": "Ilman omaa budjettia"
       }
     },
+    "thinking": {
+      "title": "Ajattelu",
+      "intro": "Kuinka kauan Bragnan ajattelee ennen kuin se vastaa tähän viestiin.",
+      "auto": {
+        "name": "Automaattinen",
+        "about": "Malli päättää, kuten tavallisesti."
+      },
+      "quick": {
+        "name": "Nopea",
+        "chip": "Nopea vastaus",
+        "about": "Se vastaa vähällä tai ilman ajattelua. Nopeampi ja halvempi; vähemmän varma vaikeassa kysymyksessä."
+      },
+      "deep": {
+        "name": "Syvä",
+        "chip": "Syvällinen ajattelu",
+        "about": "Se ajattelee pidempään ennen vastaamista. Parempi vaikeassa kysymyksessä; hitaampi ja maksaa enemmän."
+      },
+      "remove": "Ajattele kuten tavallisesti",
+      "off": {
+        "loading": "Ladataan, mitä käytössä oleva malli sallii…",
+        "instance": "Ylläpitäjä on poistanut käytöstä valinnan, kuinka paljon Bragnan ajattelee.",
+        "unknown": "Käytössä olevalle mallille tätä ei voi valita: se ajattelee kuten tavallisesti.",
+        "fixed": "Käytössä oleva malli ajattelee aina samalla tavalla tai ei koskaan.",
+        "least": "Käytössä oleva malli ajattelee jo niin vähän kuin mahdollista.",
+        "most": "Käytössä oleva malli ajattelee jo niin paljon kuin mahdollista."
+      }
+    },
     "blocks": {
       "kinds": {
         "sandbox_programs": "{limit, plural, =0 {Yhtään paikkaa ohjelman suorittamiseen ei ole vapaana.} =2 {Molemmat paikat ohjelman suorittamiseen ovat varattuja.} one {Ainoa paikka ohjelman suorittamiseen on varattu.} other {Kaikki # paikkaa ohjelman suorittamiseen ovat varattuja.}}",
@@ -13178,6 +13475,33 @@
         "both": "最多{amount}，时长{time}",
         "budgetAbout": "此请求可以花费的金额和工作时长。点击更改。",
         "budgetRemove": "无自有预算"
+      }
+    },
+    "thinking": {
+      "title": "思考",
+      "intro": "Bragnan 在回答此消息之前思考多长时间。",
+      "auto": {
+        "name": "自动",
+        "about": "模型像往常一样自行决定。"
+      },
+      "quick": {
+        "name": "快速",
+        "chip": "快速回答",
+        "about": "它几乎不思考或完全不思考就回答。更快更便宜；在难题上不太确定。"
+      },
+      "deep": {
+        "name": "深度",
+        "chip": "深度思考",
+        "about": "它在回答前思考更长时间。在难题上表现更好；速度较慢，成本更高。"
+      },
+      "remove": "像往常一样思考",
+      "off": {
+        "loading": "正在加载当前模型允许的内容……",
+        "instance": "管理员已关闭选择 Bragnan 思考程度的选项。",
+        "unknown": "对于当前使用的模型，无法选择此项：它像往常一样思考。",
+        "fixed": "当前使用的模型总是以相同的方式思考，或者从不思考。",
+        "least": "当前使用的模型已经尽可能少地思考。",
+        "most": "当前使用的模型已经尽可能多地思考。"
       }
     },
     "blocks": {
@@ -14332,6 +14656,33 @@
         "budgetRemove": "独自の予算なし"
       }
     },
+    "thinking": {
+      "title": "思考",
+      "intro": "Bragnanがこのメッセージに回答する前に、どれだけ思考するかの設定。",
+      "auto": {
+        "name": "自動",
+        "about": "モデルが通常通りに判断します。"
+      },
+      "quick": {
+        "name": "簡潔",
+        "chip": "簡潔回答",
+        "about": "ほとんど思考せず、または全く思考せずに回答します。高速かつ低コストですが、難しい質問には確実性が低くなります。"
+      },
+      "deep": {
+        "name": "深い",
+        "chip": "深い思考",
+        "about": "回答前により長く思考します。難しい質問に適していますが、遅く、コストが高くなります。"
+      },
+      "remove": "通常の思考に戻す",
+      "off": {
+        "loading": "使用中のモデルが許可する内容を読み込み中…",
+        "instance": "管理者がBragnanの思考量の選択をオフにしました。",
+        "unknown": "使用中のモデルでは選択できません：通常通りに思考します。",
+        "fixed": "使用中のモデルは常に同じ方法で思考するか、全く思考しません。",
+        "least": "使用中のモデルはすでに可能な限り思考を最小限にしています。",
+        "most": "使用中のモデルはすでに可能な限り思考を最大限にしています。"
+      }
+    },
     "blocks": {
       "kinds": {
         "sandbox_programs": "{limit, plural, =0 {プログラムを実行する枠に空きがありません。} other {プログラムを実行する枠が#つともすべて使用中です。}}",
@@ -15482,6 +15833,33 @@
         "both": "최대 {amount}, {time} 동안",
         "budgetAbout": "이 요청이 사용할 수 있는 금액과 작업 시간입니다. 누르면 변경할 수 있습니다.",
         "budgetRemove": "자체 예산 없이"
+      }
+    },
+    "thinking": {
+      "title": "사고",
+      "intro": "Bragnan이 이 메시지에 답변하기 전에 생각하는 시간입니다.",
+      "auto": {
+        "name": "자동",
+        "about": "모델이 평소처럼 결정합니다."
+      },
+      "quick": {
+        "name": "빠르게",
+        "chip": "빠른 답변",
+        "about": "거의 또는 전혀 생각하지 않고 답변합니다. 더 빠르고 저렴하지만 어려운 질문에 대한 확신이 떨어집니다."
+      },
+      "deep": {
+        "name": "심층",
+        "chip": "심층 사고",
+        "about": "답변하기 전에 더 오래 생각합니다. 어려운 질문에 더 좋지만 느리고 비용이 더 많이 듭니다."
+      },
+      "remove": "평소처럼 생각",
+      "off": {
+        "loading": "사용 중인 모델이 허용하는 내용을 불러오는 중…",
+        "instance": "관리자가 Bragnan의 사고 수준 선택을 비활성화했습니다.",
+        "unknown": "사용 중인 모델의 경우 선택할 수 없습니다: 평소처럼 생각합니다.",
+        "fixed": "사용 중인 모델은 항상 같은 방식으로 생각하거나 전혀 생각하지 않습니다.",
+        "least": "사용 중인 모델은 이미 가능한 한 적게 생각합니다.",
+        "most": "사용 중인 모델은 이미 가능한 한 많이 생각합니다."
       }
     },
     "blocks": {
@@ -16636,6 +17014,33 @@
         "budgetRemove": "بدون ميزانية خاصة به"
       }
     },
+    "thinking": {
+      "title": "التفكير",
+      "intro": "المدة التي يفكر فيها Bragnan قبل الرد على هذه الرسالة.",
+      "auto": {
+        "name": "تلقائي",
+        "about": "يقرر النموذج، كما يفعل عادةً."
+      },
+      "quick": {
+        "name": "سريع",
+        "chip": "إجابة سريعة",
+        "about": "يجيب بقليل من التفكير أو بدونه. أسرع وأرخص؛ أقل يقينًا في الأسئلة الصعبة."
+      },
+      "deep": {
+        "name": "عميق",
+        "chip": "تفكير عميق",
+        "about": "يفكر لفترة أطول قبل الإجابة. أفضل في الأسئلة الصعبة؛ أبطأ وأكثر تكلفة."
+      },
+      "remove": "فكر كالمعتاد",
+      "off": {
+        "loading": "جارٍ تحميل ما يسمح به النموذج المستخدم…",
+        "instance": "قام مسؤول بإيقاف خيار اختيار مقدار تفكير Bragnan.",
+        "unknown": "بالنسبة للنموذج المستخدم، لا يمكن اختيار هذا: فهو يفكر كما يفعل عادةً.",
+        "fixed": "النموذج المستخدم يفكر دائمًا بنفس الطريقة، أو لا يفكر أبدًا.",
+        "least": "النموذج المستخدم يفكر بالفعل بأقل قدر ممكن.",
+        "most": "النموذج المستخدم يفكر بالفعل بأقصى قدر ممكن."
+      }
+    },
     "blocks": {
       "kinds": {
         "sandbox_programs": "{limit, plural, zero {لا يوجد مكان شاغر لتشغيل برنامج.} one {المكان الوحيد لتشغيل برنامج مشغول.} two {المكانان المتاحان لتشغيل البرامج مشغولان.} few {جميع الأماكن الـ # لتشغيل البرامج مشغولة.} many {جميع الأماكن الـ # لتشغيل البرامج مشغولة.} other {جميع الأماكن الـ # لتشغيل البرامج مشغولة.}}",
@@ -17786,6 +18191,33 @@
         "both": "{amount} तक, {time} के लिए",
         "budgetAbout": "यह अनुरोध कितना खर्च कर सकता है और कितनी देर काम कर सकता है। इसे बदलने के लिए दबाएँ।",
         "budgetRemove": "अपने बजट के बिना"
+      }
+    },
+    "thinking": {
+      "title": "सोच",
+      "intro": "Bragnan इस संदेश का उत्तर देने से पहले कितनी देर सोचता है।",
+      "auto": {
+        "name": "स्वचालित",
+        "about": "मॉडल निर्णय लेता है, जैसा कि यह आमतौर पर करता है।"
+      },
+      "quick": {
+        "name": "त्वरित",
+        "chip": "त्वरित उत्तर",
+        "about": "यह कम सोच के साथ या बिना सोचे उत्तर देता है। तेज़ और सस्ता; कठिन प्रश्न पर कम निश्चित।"
+      },
+      "deep": {
+        "name": "गहन",
+        "chip": "गहन सोच",
+        "about": "यह उत्तर देने से पहले अधिक देर सोचता है। कठिन प्रश्न पर बेहतर; धीमा, और इसकी लागत अधिक है।"
+      },
+      "remove": "सामान्य रूप से सोचें",
+      "off": {
+        "loading": "उपयोग में मॉडल जो अनुमति देता है उसे लोड किया जा रहा है…",
+        "instance": "एक प्रशासक ने यह चुनना बंद कर दिया कि Bragnan कितना सोचता है।",
+        "unknown": "उपयोग में मॉडल के लिए, यह नहीं चुना जा सकता: यह वैसे ही सोचता है जैसे यह आमतौर पर करता है।",
+        "fixed": "उपयोग में मॉडल हमेशा एक ही तरह से सोचता है, या कभी नहीं सोचता।",
+        "least": "उपयोग में मॉडल पहले से ही जितना हो सके उतना कम सोचता है।",
+        "most": "उपयोग में मॉडल पहले से ही जितना हो सके उतना अधिक सोचता है।"
       }
     },
     "blocks": {
@@ -18940,6 +19372,33 @@
         "budgetRemove": "Öz büdcəsi olmadan"
       }
     },
+    "thinking": {
+      "title": "Düşüncə",
+      "intro": "Bragnan'ın bu mesaja cavab verməzdən əvvəl nə qədər düşünəcəyi.",
+      "auto": {
+        "name": "Avtomatik",
+        "about": "Model adətən etdiyi kimi qərar verir."
+      },
+      "quick": {
+        "name": "Sürətli",
+        "chip": "Sürətli cavab",
+        "about": "Az düşünərək və ya heç düşünmədən cavab verir. Daha sürətli və daha ucuz; çətin sualda daha az əmin."
+      },
+      "deep": {
+        "name": "Dərin",
+        "chip": "Dərin düşüncə",
+        "about": "Cavab verməzdən əvvəl daha uzun düşünür. Çətin sualda daha yaxşı; daha yavaş və daha bahalıdır."
+      },
+      "remove": "Adi kimi düşün",
+      "off": {
+        "loading": "İstifadə olunan modelin icazə verdiyi yüklənir...",
+        "instance": "Administrator Bragnan'ın nə qədər düşünəcəyini seçməyi söndürdü.",
+        "unknown": "İstifadə olunan model üçün bu seçilə bilməz: adətən etdiyi kimi düşünür.",
+        "fixed": "İstifadə olunan model həmişə eyni şəkildə düşünür və ya heç vaxt düşünmür.",
+        "least": "İstifadə olunan model artıq mümkün olduğu qədər az düşünür.",
+        "most": "İstifadə olunan model artıq mümkün olduğu qədər çox düşünür."
+      }
+    },
     "blocks": {
       "kinds": {
         "sandbox_programs": "{limit, plural, =0 {Proqramı işə salmaq üçün heç bir yer boş deyil.} one {Proqramı işə salmaq üçün yeganə yer tutulub.} other {Proqramı işə salmaq üçün bütün # yerlər tutulub.}}",
@@ -20090,6 +20549,33 @@
         "both": "Մինչև {amount}, {time} տևողությամբ",
         "budgetAbout": "Ինչ կարող է ծախսել այս հարցումը և որքան ժամանակ կարող է աշխատել։ Սեղմեք՝ այն փոխելու համար։",
         "budgetRemove": "Առանց սեփական բյուջեի"
+      }
+    },
+    "thinking": {
+      "title": "Մտածողություն",
+      "intro": "Որքան երկար է մտածում Bragnan-ը՝ նախքան այս հաղորդագրությանը պատասխանելը։",
+      "auto": {
+        "name": "Ավտոմատ",
+        "about": "Մոդելը որոշում է, ինչպես սովորաբար անում է։"
+      },
+      "quick": {
+        "name": "Արագ",
+        "chip": "Արագ պատասխան",
+        "about": "Այն պատասխանում է քիչ մտածելով կամ ընդհանրապես առանց մտածելու։ Ավելի արագ և էժան; ավելի քիչ վստահ դժվար հարցի վրա։"
+      },
+      "deep": {
+        "name": "Խորը",
+        "chip": "Խորը մտածողություն",
+        "about": "Այն ավելի երկար է մտածում պատասխանելուց առաջ։ Ավելի լավ է դժվար հարցի դեպքում; ավելի դանդաղ, և ավելի թանկ արժե։"
+      },
+      "remove": "Մտածել սովորականի պես",
+      "off": {
+        "loading": "Բեռնվում է, թե ինչ է թույլատրում օգտագործվող մոդելը…",
+        "instance": "Ադմինիստրատորն անջատել է Bragnan-ի մտածողության խորության ընտրությունը։",
+        "unknown": "Օգտագործվող մոդելի համար սա հնարավոր չէ ընտրել. այն մտածում է այնպես, ինչպես սովորաբար անում է։",
+        "fixed": "Օգտագործվող մոդելը միշտ մտածում է նույն ձևով, կամ ընդհանրապես չի մտածում։",
+        "least": "Օգտագործվող մոդելն արդեն մտածում է այնքան քիչ, որքան կարող է։",
+        "most": "Օգտագործվող մոդելն արդեն մտածում է այնքան շատ, որքան կարող է։"
       }
     },
     "blocks": {
@@ -21244,6 +21730,33 @@
         "budgetRemove": "საკუთარი ბიუჯეტის გარეშე"
       }
     },
+    "thinking": {
+      "title": "აზროვნება",
+      "intro": "რამდენ ხანს ფიქრობს Bragnan ამ შეტყობინებაზე პასუხის გაცემამდე.",
+      "auto": {
+        "name": "ავტომატური",
+        "about": "მოდელი თავად იღებს გადაწყვეტილებას, როგორც ჩვეულებრივ."
+      },
+      "quick": {
+        "name": "სწრაფი",
+        "chip": "სწრაფი პასუხი",
+        "about": "პასუხობს მცირე აზროვნებით, ან საერთოდ არ აზროვნებს. უფრო სწრაფი და იაფი; ნაკლებად დარწმუნებული რთულ კითხვაზე."
+      },
+      "deep": {
+        "name": "ღრმა",
+        "chip": "ღრმა აზროვნება",
+        "about": "უფრო დიდხანს ფიქრობს პასუხის გაცემამდე. უკეთესი რთულ კითხვაზე; ნელია და მეტი ღირს."
+      },
+      "remove": "იფიქრე ჩვეულებრივ",
+      "off": {
+        "loading": "იტვირთება, რას იძლევა გამოყენებული მოდელი…",
+        "instance": "ადმინისტრატორმა გამორთო იმის არჩევა, რამდენს ფიქრობს Bragnan.",
+        "unknown": "გამოყენებული მოდელისთვის ეს არ შეიძლება აირჩეს: იგი ფიქრობს, როგორც ჩვეულებრივ.",
+        "fixed": "გამოყენებული მოდელი ყოველთვის ერთნაირად ფიქრობს, ან საერთოდ არ ფიქრობს.",
+        "least": "გამოყენებული მოდელი უკვე იმდენად ცოტას ფიქრობს, რამდენიც შეუძლია.",
+        "most": "გამოყენებული მოდელი უკვე იმდენად ბევრს ფიქრობს, რამდენიც შეუძლია."
+      }
+    },
     "blocks": {
       "kinds": {
         "sandbox_programs": "{limit, plural, =0 {არც ერთი ადგილი არ არის თავისუფალი პროგრამის გასაშვებად.} one {ერთადერთი ადგილი პროგრამის გასაშვებად დაკავებულია.} other {ყველა # ადგილი პროგრამის გასაშვებად დაკავებულია.}}",
@@ -22394,6 +22907,33 @@
         "both": "{amount}'a kadar, {time} boyunca",
         "budgetAbout": "Bu isteğin ne harcayabileceği ve ne kadar süre çalışabileceği. Değiştirmek için basın.",
         "budgetRemove": "Kendi bütçesi olmadan"
+      }
+    },
+    "thinking": {
+      "title": "Düşünme",
+      "intro": "Bragnan'ın bu mesajı yanıtlamadan önce ne kadar düşüneceği.",
+      "auto": {
+        "name": "Otomatik",
+        "about": "Model her zamanki gibi karar verir."
+      },
+      "quick": {
+        "name": "Hızlı",
+        "chip": "Hızlı yanıt",
+        "about": "Az düşünerek veya hiç düşünmeden yanıt verir. Daha hızlı ve daha ucuz; zor bir soruda daha az emin."
+      },
+      "deep": {
+        "name": "Derin",
+        "chip": "Derin düşünme",
+        "about": "Yanıtlamadan önce daha uzun düşünür. Zor bir soruda daha iyi; daha yavaş ve daha pahalıdır."
+      },
+      "remove": "Her zamanki gibi düşünün",
+      "off": {
+        "loading": "Kullanılan modelin izin verdiği yükleniyor…",
+        "instance": "Bir yönetici, Bragnan'ın ne kadar düşüneceğini seçme özelliğini kapattı.",
+        "unknown": "Kullanılan model için bu seçilemez: her zamanki gibi düşünür.",
+        "fixed": "Kullanılan model her zaman aynı şekilde düşünür veya hiç düşünmez.",
+        "least": "Kullanılan model zaten olabildiğince az düşünüyor.",
+        "most": "Kullanılan model zaten olabildiğince çok düşünüyor."
       }
     },
     "blocks": {
@@ -23548,6 +24088,33 @@
         "budgetRemove": "Без собственного бюджета"
       }
     },
+    "thinking": {
+      "title": "Размышление",
+      "intro": "Как долго Bragnan думает перед ответом на это сообщение.",
+      "auto": {
+        "name": "Автоматически",
+        "about": "Модель решает сама, как обычно."
+      },
+      "quick": {
+        "name": "Быстрый",
+        "chip": "Быстрый ответ",
+        "about": "Отвечает с минимальным размышлением или без него. Быстрее и дешевле; менее уверен в сложных вопросах."
+      },
+      "deep": {
+        "name": "Глубокий",
+        "chip": "Глубокое размышление",
+        "about": "Думает дольше перед ответом. Лучше справляется со сложными вопросами; медленнее и дороже."
+      },
+      "remove": "Думать как обычно",
+      "off": {
+        "loading": "Загрузка того, что позволяет используемая модель…",
+        "instance": "Администратор отключил возможность выбора степени размышления Bragnan.",
+        "unknown": "Для используемой модели это нельзя выбрать: она думает как обычно.",
+        "fixed": "Используемая модель всегда думает одинаково или никогда не думает.",
+        "least": "Используемая модель уже думает настолько мало, насколько возможно.",
+        "most": "Используемая модель уже думает настолько много, насколько возможно."
+      }
+    },
     "blocks": {
       "kinds": {
         "sandbox_programs": "{limit, plural, =0 {Нет свободного места для запуска программы.} one {Единственное место для запуска программы занято.} few {Все # места для запуска программ заняты.} many {Все # мест для запуска программ заняты.} other {Все # мест для запуска программ заняты.}}",
@@ -24698,6 +25265,33 @@
         "both": "До {amount}, протягом {time}",
         "budgetAbout": "Скільки цей запит може витратити та як довго може працювати. Натисніть, щоб змінити.",
         "budgetRemove": "Без власного бюджету"
+      }
+    },
+    "thinking": {
+      "title": "Мислення",
+      "intro": "Як довго Bragnan думає, перш ніж відповісти на це повідомлення.",
+      "auto": {
+        "name": "Автоматично",
+        "about": "Модель вирішує, як зазвичай."
+      },
+      "quick": {
+        "name": "Швидко",
+        "chip": "Швидка відповідь",
+        "about": "Відповідає з мінімальним мисленням або без нього. Швидше та дешевше; менш впевнено на складному запитанні."
+      },
+      "deep": {
+        "name": "Глибоко",
+        "chip": "Глибоке мислення",
+        "about": "Думає довше, перш ніж відповісти. Краще на складному запитанні; повільніше, та коштує дорожче."
+      },
+      "remove": "Думати як зазвичай",
+      "off": {
+        "loading": "Завантаження того, що дозволяє використовувана модель…",
+        "instance": "Адміністратор вимкнув можливість вибору ступеня мислення Bragnan.",
+        "unknown": "Для використовуваної моделі це не можна обрати: вона думає, як зазвичай.",
+        "fixed": "Використовувана модель завжди думає однаково або ніколи не думає.",
+        "least": "Використовувана модель вже думає якомога менше.",
+        "most": "Використовувана модель вже думає якомога більше."
       }
     },
     "blocks": {

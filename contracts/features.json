@@ -42,6 +42,14 @@
       "section": "instance"
     },
     {
+      "id": "thinking",
+      "name": "Choosing how much Bragnan thinks",
+      "about": "People may ask for a quick answer or for deeper thinking, message by message",
+      "group": "work",
+      "switch": "setting",
+      "section": "providers"
+    },
+    {
       "id": "voice",
       "name": "Speech on this server",
       "about": "What is said and read aloud stays on this server",

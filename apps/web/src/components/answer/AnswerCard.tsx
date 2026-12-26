@@ -24,6 +24,7 @@ import { TopicNav, TopicStep } from "../requests/TopicNav";
 import { RunSteps } from "../run/RunSteps";
 import { Asked } from "../thread/Asked";
 import { CopyAnswer } from "./CopyAnswer";
+import { Waiting } from "../thread/PastExchange";
 
 type Topic = Schemas["TopicRequests"];
 
@@ -40,6 +41,7 @@ export function AnswerCard({
   runId,
   stages,
   done,
+  reading = false,
   writing,
   full,
   onFull,
@@ -56,6 +58,8 @@ export function AnswerCard({
   runId: string;
   stages: readonly Stage[];
   done: boolean;
+  /** What happened before is being read. */
+  reading?: boolean;
   /** The answer is being written on this screen. */
   writing: boolean;
   full: boolean;
@@ -195,10 +199,11 @@ export function AnswerCard({
         <div ref={sheet} className="answer-sheet">
           {full && (
             <>
-              <Asked runId={runId} question={question} busy={!done} />
+              <Asked runId={runId} question={question} busy={!done && !reading} />
               {sent}
             </>
           )}
+          {reading && <Waiting />}
           {children}
           {done && !answered && <p className="m-0 text-sm text-muted">{t("none")}</p>}
         </div>
@@ -267,7 +272,7 @@ export function AnswerCard({
             {actions}
           </div>
           {steps}
-          {!done && !answered && <RunSteps stages={stages} onOpen={onDetails} />}
+          {!done && !answered && !reading && <RunSteps stages={stages} onOpen={onDetails} />}
           {body}
         </div>
         {topic &&

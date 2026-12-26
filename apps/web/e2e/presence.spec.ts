@@ -1470,6 +1470,35 @@ test("model choice: a model for the next message, for every message, and the adm
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+test("thinking: chosen in the composer for one message, then said in its details", async () => {
+  const more = page.getByRole("button", { name: "Model, deep research, budget…" });
+  const chip = page.getByTestId("thinking-chip");
+  await more.click();
+  await page.getByRole("menuitem", { name: /^Thinking/ }).click();
+  const picker = page.getByRole("dialog", { name: "Thinking" });
+  await expect(picker.getByRole("button", { name: /^Automatic/ })).toHaveAttribute("aria-pressed", "true");
+  await still();
+  await page.screenshot({ path: "e2e/.results/thinking.png" });
+  await picker.getByRole("button", { name: /^Quick/ }).click();
+  await expect(picker).toHaveCount(0);
+  await expect(chip).toContainText("Quick answer");
+  await chip.getByRole("button", { name: "Think as usual" }).click();
+  await expect(chip).toHaveCount(0);
+  await more.click();
+  await page.getByRole("menuitem", { name: /^Thinking/ }).click();
+  await picker.getByRole("button", { name: /^Deep/ }).click();
+  await expect(chip).toContainText("Deep thinking");
+  await send("How many primes are there below a hundred?");
+  // It went with the request, and the next one starts without it.
+  await expect(chip).toHaveCount(0);
+  await inDetails(async (details) => {
+    await expect(details.getByTestId("run-limits")).toContainText("Deep thinking, which you asked for.", {
+      timeout: 30_000,
+    });
+  });
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
+});
+
 test("deep research: asked in the composer with a budget, then turned on by the assistant with its reason", async () => {
   const more = page.getByRole("button", { name: "Model, deep research, budget…" });
   const research = page.getByTestId("research-chip");
@@ -1987,6 +2016,37 @@ test("history: reopen a past request from the composer and move it to another to
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog", { name: "Recent requests" })).toHaveCount(0);
+});
+
+test("history: a request that is over is shown whole, and not read again when one comes back to it", async () => {
+  // Nothing is known of them on this page yet.
+  await page.reload();
+  const read: string[] = [];
+  const count = (r: { url: () => string }) => {
+    const path = new URL(r.url()).pathname;
+    if (path.endsWith("/events/stream")) read.push(path);
+  };
+  page.on("request", count);
+  const open = async (words: string) => {
+    await page.getByRole("button", { name: "Recent requests" }).click();
+    const recent = page.getByRole("dialog", { name: "Recent requests" });
+    await recent.getByRole("textbox", { name: "Search your requests" }).fill(words);
+    await recent
+      .getByRole("button", { name: new RegExp(words) })
+      .first()
+      .click();
+    await expect(recent).toHaveCount(0);
+    await expect(page.getByRole("region", { name: "Your request" })).toContainText(words);
+    await expect(page.getByTestId("agent-reply")).toBeVisible();
+  };
+  await open("picnic");
+  await open("Tokyo");
+  expect(new Set(read).size).toBeGreaterThan(1);
+  const known = read.length;
+  await open("picnic");
+  await open("Tokyo");
+  expect(read.slice(known)).toEqual([]);
+  page.off("request", count);
 });
 
 test("topics: a request about something else leaves what is on screen, and goes back in one click", async () => {
@@ -4727,8 +4787,18 @@ test("server: add the antivirus through the manager, back up, and keep a ClamAV 
   const backup = page.getByRole("dialog", { name: "Back up now" });
   await expect(backup.getByLabel("Your password")).toHaveCount(0);
   await backup.getByRole("button", { name: "Start" }).click();
+  // Its window is hidden: the screen says what runs, why nothing else can start, and leads back to it.
+  await backup.getByRole("button", { name: "Hide (it goes on)" }).click();
+  await expect(backup).toHaveCount(0);
+  const running = dialog.getByTestId("running-job");
+  await expect(running).toContainText("Back up now");
+  await expect(antivirus.getByRole("button", { name: "Uninstall" })).toBeDisabled();
+  await page.screenshot({ path: "e2e/.results/server-running-job.png" });
+  await running.getByRole("button", { name: "See the progress" }).click();
   await expect(backup.getByText("Done.")).toBeVisible({ timeout: 20_000 });
   await backup.getByRole("button", { name: "Close" }).filter({ hasText: "Close" }).click();
+  await expect(running).toHaveCount(0);
+  await expect(dialog.getByTestId("last-job")).toContainText("Last job: “Back up now”");
 
   // An address where no ClamAV answers is refused, with the reason.
   await dialog.getByRole("button", { name: "Use a ClamAV server" }).click();

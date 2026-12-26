@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, View } from "react-native";
 import { useFormatter, useTranslations } from "use-intl";
 import { formatMoney } from "@bragnan/client/money";
 import { formatMinutes } from "@bragnan/client/requestLimits";
+import { thinkingOff } from "@bragnan/client/thinking";
 import { Icon, type IconName } from "../icons";
 import { useTheme } from "../theme";
 import { useCurrency, useModels, type Change, type Message } from "./message";
@@ -20,10 +21,13 @@ export function MessageChips({
 }) {
   const t = useTranslations("shared.limits.chip");
   const tm = useTranslations("shared.models");
+  const tk = useTranslations("shared.thinking");
   const format = useFormatter();
   const currency = useCurrency();
-  const { active, clear } = useModels(message.model);
-  const { budgetMicros, minutes, research } = message.options;
+  const { choice, active, clear } = useModels(message.model);
+  const { budgetMicros, minutes, research, thinking } = message.options;
+  // The model was changed since, and cannot think as chosen.
+  const lost = thinking && thinkingOff(choice, message.model, thinking);
   const amount = budgetMicros !== null && currency ? formatMoney(format, budgetMicros, currency) : null;
   const time = minutes !== null ? formatMinutes(format, minutes) : null;
   const budget =
@@ -34,7 +38,7 @@ export function MessageChips({
         : time
           ? t("time", { time })
           : null;
-  if (!active && !research && !budget) return null;
+  if (!active && !research && !thinking && !budget) return null;
   const refused = active?.kind === "kept" ? active.refused : null;
   const about =
     active?.kind === "next"
@@ -65,6 +69,17 @@ export function MessageChips({
           remove={t("researchRemove")}
           onOpen={() => onOpen("more")}
           onRemove={() => onChange((m) => ({ ...m, options: { ...m.options, research: false } }))}
+        />
+      )}
+      {thinking && (
+        <Chip
+          icon="thinking"
+          label={tk(`${thinking}.chip`)}
+          name={`${tk(`${thinking}.chip`)}: ${tk(lost ? `off.${lost}` : `${thinking}.about`)}`}
+          crossed={!!lost}
+          remove={tk("remove")}
+          onOpen={() => onOpen("thinking")}
+          onRemove={() => onChange((m) => ({ ...m, options: { ...m.options, thinking: null } }))}
         />
       )}
       {budget && (

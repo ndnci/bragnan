@@ -60,6 +60,9 @@ struct WithArgs {
     /// A deep research: more time, many sources
     #[arg(long)]
     deep: bool,
+    /// How much it thinks before it answers: at once, or longer (it costs more). As usual without it
+    #[arg(long, value_name = "HOW")]
+    think: Option<talk::Think>,
     /// The model that answers
     #[arg(long, short = 'm')]
     model: Option<String>,
@@ -455,6 +458,7 @@ fn with(args: WithArgs) -> talk::With {
         topic: args.topic,
         new: args.new,
         deep: args.deep,
+        think: args.think,
         model: args.model,
         private: args.private,
         introduction: false,

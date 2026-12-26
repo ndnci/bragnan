@@ -1,5 +1,6 @@
 /** What a request can be given beyond the limits of the instance (ADR-0098). */
 import type { Numbers } from "./money";
+import type { Thinking } from "./thinking";
 
 /** The times a request can be given, in minutes: from a quarter of an hour to a week (ADR-0098). */
 export const DURATIONS = [15, 30, 60, 120, 240, 480, 1440, 4320, 10080] as const;
@@ -20,6 +21,8 @@ export function formatMinutes(format: Numbers, minutes: number): string {
 /** What a request may be given before it is sent, in the composer's "+" (ADR-0098) and send button. */
 export interface RequestOptions {
   research: boolean;
+  /** How much it thinks before it answers; null: as its model usually does (ADR-0170). */
+  thinking: Thinking | null;
   budgetMicros: number | null;
   minutes: number | null;
   /** What it may use of the person: what Bragnan knows of them, or nothing (ADR-0118). */
@@ -28,6 +31,7 @@ export interface RequestOptions {
 
 export const NO_OPTIONS: RequestOptions = {
   research: false,
+  thinking: null,
   budgetMicros: null,
   minutes: null,
   private: null,
