@@ -9,7 +9,7 @@ version = "0.13.0"
 edition = "2024"
 license = "Apache-2.0"
 publish = false
-rust-version = "1.100"
+rust-version = "1.101"
 
 [build-dependencies]
 tauri-build = "2.8.1"

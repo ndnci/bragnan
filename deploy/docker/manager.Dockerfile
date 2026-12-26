@@ -5,7 +5,7 @@
 # programs install.sh uses (bash, curl, tar, age, sha256sum, awk).
 #   docker build -f deploy/docker/manager.Dockerfile -t bragnan-manager .
 
-ARG RUST_IMAGE=rust:1.100.1-trixie
+ARG RUST_IMAGE=rust:1.101.0-trixie
 ARG RUNTIME_IMAGE=debian:trixie-slim
 ARG DOCKER_CLI_IMAGE=docker:29.10.2-cli
 ARG GO_IMAGE=golang:1.27.5-trixie

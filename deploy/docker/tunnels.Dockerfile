@@ -5,7 +5,7 @@
 # Multi-arch (amd64, arm64).
 #   docker build -f deploy/docker/tunnels.Dockerfile -t bragnan-tunnels .
 
-ARG RUST_IMAGE=rust:1.100.1-trixie
+ARG RUST_IMAGE=rust:1.101.0-trixie
 ARG RUNTIME_IMAGE=debian:trixie-slim
 ARG TAILSCALE_IMAGE=tailscale/tailscale:v1.106.6@sha256:b6f00ab1c0a8423591e587847c58ac21f64c043fc644a161a7f85791dbd94f45
 
