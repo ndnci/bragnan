@@ -22,5 +22,10 @@ pub use copy::{Copy, copy};
 pub use still::still;
 pub use text::{Choices, Plain, Problem, Shows, Words, mend, plain, problems};
 
+/// An amount in a currency, as its language writes it.
+pub fn money(amount: f64, currency: &str, locale: &str) -> String {
+    number::write(amount, Some(currency), Some(2), locale)
+}
+
 #[cfg(test)]
 mod tests;

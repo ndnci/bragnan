@@ -37,19 +37,28 @@ const SCREENS = {
 } as const;
 export type Screen = keyof typeof SCREENS;
 
-/** Every arrangement of the home screen: what it looks like, what it is for, and choosing it. */
+/** What is chosen now, and choosing another: of a person (`useWideLayout`), or of everyone here. */
+export type Kept = Pick<ReturnType<typeof useWideLayout>, "layout" | "chosen" | "instance" | "choose">;
+
+/**
+ * Every arrangement of the home screen: what it looks like, what it is for, and choosing it. With
+ * `everyone`, what those who choose nothing have (Administration): a wide screen, which phones follow.
+ */
 export default function LayoutsWindow({
   opened,
   screen,
   onScreen,
   onClose,
+  everyone,
 }: {
   opened: boolean;
   screen: Screen;
-  onScreen: (screen: Screen) => void;
+  onScreen?: (screen: Screen) => void;
   onClose: () => void;
+  everyone?: Kept;
 }) {
   const t = useTranslations("settings.layout");
+  const to = useTranslations("options.units.home_layout");
   const { look, choice } = useLook();
   useHoldsEscape(opened, onClose);
   return (
@@ -60,22 +69,24 @@ export default function LayoutsWindow({
       title={
         <span className="flex flex-col gap-1.5">
           <span className="text-[19px] font-semibold leading-tight tracking-[-0.4px]">{t("label")}</span>
-          <span className="block text-xs leading-snug text-muted">{t("about")}</span>
+          <span className="block text-xs leading-snug text-muted">{everyone ? to("about") : t("about")}</span>
         </span>
       }
     >
       <div className="flex flex-col gap-4" data-testid="layouts-window">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <SegmentedControl
-            data-views
-            aria-label={t("screens.label")}
-            value={screen}
-            onChange={(v) => onScreen(v === "phone" ? "phone" : "wide")}
-            data={[
-              { value: "wide", label: t("screens.wide") },
-              { value: "phone", label: t("screens.phone") },
-            ]}
-          />
+          {onScreen && (
+            <SegmentedControl
+              data-views
+              aria-label={t("screens.label")}
+              value={screen}
+              onChange={(v) => onScreen(v === "phone" ? "phone" : "wide")}
+              data={[
+                { value: "wide", label: t("screens.wide") },
+                { value: "phone", label: t("screens.phone") },
+              ]}
+            />
+          )}
           {choice && (
             <SegmentedControl
               data-views
@@ -89,20 +100,29 @@ export default function LayoutsWindow({
             />
           )}
         </div>
-        <Choice key={screen} screen={screen} />
+        {everyone ? (
+          <Choice screen={screen} kept={everyone} everyone />
+        ) : (
+          <Mine key={screen} screen={screen} />
+        )}
       </div>
     </LargeWindow>
   );
 }
 
-function Choice({ screen }: { screen: Screen }) {
+/** The choice of the person who is signed in. */
+function Mine({ screen }: { screen: Screen }) {
+  const of = { wide: useWideLayout(), phone: usePhoneLayout() };
+  return <Choice screen={screen} kept={of[screen]} />;
+}
+
+function Choice({ screen, kept, everyone = false }: { screen: Screen; kept: Kept; everyone?: boolean }) {
   const t = useTranslations("settings.layout");
   const ta = useTranslations("allRequests");
   const { layouts, filters, follows } = SCREENS[screen];
   const phone = screen === "phone";
   const at = phone ? "phone." : "";
-  const of = { wide: useWideLayout(), phone: usePhoneLayout() };
-  const { chosen, instance, choose } = of[screen];
+  const { chosen, instance, choose } = kept;
   const [words, setWords] = useState("");
   const [traits, setTraits] = useState<string[]>([]);
   const ask = useAsk(screen);
@@ -141,7 +161,14 @@ function Choice({ screen }: { screen: Screen }) {
         </SubmitButton>
       </form>
       {ask.id ? (
-        <Suggested key={ask.id} id={ask.id} screen={screen} onAll={ask.clear} />
+        <Suggested
+          key={ask.id}
+          id={ask.id}
+          screen={screen}
+          kept={kept}
+          everyone={everyone}
+          onAll={ask.clear}
+        />
       ) : (
         <>
           <p className="m-0 text-xs text-muted">{t("ask.about")}</p>
@@ -158,6 +185,8 @@ function Choice({ screen }: { screen: Screen }) {
           )}
           <Cards
             screen={screen}
+            kept={kept}
+            everyone={everyone}
             found={findLayouts(
               layouts,
               words,
@@ -167,8 +196,8 @@ function Choice({ screen }: { screen: Screen }) {
           />
         </>
       )}
-      <Options />
-      {chosen !== follows && (
+      {!everyone && <Options />}
+      {!everyone && chosen !== follows && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-surface px-3 py-2">
           <p className="m-0 min-w-0 flex-[1_1_260px] text-xs text-muted">
             {t(phone ? "phone.sameAs" : "instanceHas", { name: t(`${at}names.${instance.id}`) })}
@@ -185,18 +214,21 @@ function Choice({ screen }: { screen: Screen }) {
 /** Those found, and one of their pictures large. `why`: what the assistant says of each. */
 function Cards({
   screen,
+  kept,
+  everyone,
   found,
   why,
 }: {
   screen: Screen;
+  kept: Kept;
+  everyone: boolean;
   found: readonly Layout[];
   why?: ReadonlyMap<string, string>;
 }) {
   const t = useTranslations("settings.layout");
   const phone = screen === "phone";
   const at = phone ? "phone." : "";
-  const of = { wide: useWideLayout(), phone: usePhoneLayout() };
-  const { layout: shown, instance, choose } = of[screen];
+  const { layout: shown, instance, choose } = kept;
   const theme = useComputedColorScheme("dark");
   const [large, setLarge] = useState<number | null>(null);
   // Over this window: Escape closes the picture alone.
@@ -218,7 +250,8 @@ function Cards({
             hint={t(`${at}hints.${layout.id}`)}
             why={why?.get(layout.id)}
             current={layout.id === shown.id}
-            ofInstance={!phone && layout.id === instance.id}
+            everyone={everyone}
+            ofInstance={!phone && !everyone && layout.id === instance.id}
             onChoose={() => choose(layout.id)}
             onLarge={() => setLarge(i)}
           />
@@ -248,7 +281,19 @@ function useAsk(screen: Screen) {
 }
 
 /** What it answers, as it comes: those it suggests, each with its reason. */
-function Suggested({ id, screen, onAll }: { id: string; screen: Screen; onAll: () => void }) {
+function Suggested({
+  id,
+  screen,
+  kept,
+  everyone,
+  onAll,
+}: {
+  id: string;
+  screen: Screen;
+  kept: Kept;
+  everyone: boolean;
+  onAll: () => void;
+}) {
   const t = useTranslations("settings.layout");
   const run = useRunStream(id, { quiet: true });
   const { suggested, rest } = suggestedLayouts(run.text, SCREENS[screen].layouts);
@@ -276,6 +321,8 @@ function Suggested({ id, screen, onAll }: { id: string; screen: Screen; onAll: (
       {suggested.length > 0 && (
         <Cards
           screen={screen}
+          kept={kept}
+          everyone={everyone}
           found={suggested.map((s) => s.layout)}
           why={new Map(suggested.map((s) => [s.layout.id, s.why]))}
         />
@@ -323,6 +370,7 @@ function LayoutCard({
   hint,
   why,
   current,
+  everyone,
   ofInstance,
   onChoose,
   onLarge,
@@ -334,6 +382,7 @@ function LayoutCard({
   /** Why the assistant suggests it. */
   why?: string;
   current: boolean;
+  everyone: boolean;
   ofInstance: boolean;
   onChoose: () => void;
   onLarge: () => void;
@@ -350,7 +399,7 @@ function LayoutCard({
         <h3 className="m-0 text-sm font-semibold">{name}</h3>
         {current ? (
           <InfoBadge
-            info={t("currentInfo")}
+            info={everyone ? t("instanceHas", { name }) : t("currentInfo")}
             size="sm"
             variant="light"
             leftSection={<IconCheck size={11} aria-hidden="true" />}

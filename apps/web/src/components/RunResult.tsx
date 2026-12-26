@@ -25,6 +25,7 @@ import { TopicNote } from "./run/TopicNote";
 import { AnswerBody, isAnswered } from "./answer/AnswerBody";
 import { Asked } from "./thread/Asked";
 import { MessageTools, useMessageMenu } from "./thread/MessageMenu";
+import { Waiting } from "./thread/PastExchange";
 import { AnswerCard } from "./answer/AnswerCard";
 import { TopicNav } from "./requests/TopicNav";
 import { MakeApp } from "./answer/MakeApp";
@@ -108,17 +109,17 @@ export function RunResult({
 }) {
   const t = useTranslations("run");
   const notify = useNotify();
-  const view = useRunStream(runId, { kept: thread });
+  const view = useRunStream(runId, { fresh: speak });
   const qc = useQueryClient();
   const done = isTerminal(view.phase);
   const { press, ...menu } = useMessageMenu();
-  const { phase, steps, plan, approvals, text } = view;
+  const { phase, reading, steps, plan, approvals, text } = view;
   const stages = useMemo(
     () => stagesOf({ phase, steps, plan, approvals, text }),
     [phase, steps, plan, approvals, text],
   );
 
-  useEffect(() => onPhase(done), [done, onPhase]);
+  useEffect(() => onPhase(done || reading), [done, reading, onPhase]);
   useSeen(runId, done);
 
   // The answer read aloud when it completes on screen (not one already done when shown, and not
@@ -139,8 +140,8 @@ export function RunResult({
     failed.current = notify.error;
   });
   useEffect(() => {
-    if (!done) sawRunning.current = true;
-  }, [done]);
+    if (!done && !reading) sawRunning.current = true;
+  }, [done, reading]);
   useEffect(() => {
     const s = voice.data;
     if (!speak || decided.current || !done || !s) return;
@@ -178,9 +179,10 @@ export function RunResult({
       speaker.stop();
     };
   }, []);
-  // Tools may have changed what the profile shows (the agent's name, permissions...).
+  // Tools may have changed what the profile shows (the agent's name, permissions...): once it ended on this
+  // screen, not when an old one is opened.
   useEffect(() => {
-    if (done) void qc.invalidateQueries();
+    if (done && sawRunning.current) void qc.invalidateQueries();
   }, [done, qc]);
 
   // The live view of the run's browser, when it used one (BR-002).
@@ -200,7 +202,7 @@ export function RunResult({
   );
   const helped = steps.some((s) => s.tool === "delegate");
   const again = () => onRetry(phase === "failed");
-  const speech = !quiet && (
+  const speech = !quiet && !reading && (
     <RunSpeech
       view={view}
       stages={stages}
@@ -221,7 +223,7 @@ export function RunResult({
     onReading(answered);
     return () => onReading(false);
   }, [answered, onReading]);
-  const projected = !quiet && (
+  const projected = !quiet && !reading && (
     <Hologram
       view={view}
       runId={runId}
@@ -263,7 +265,7 @@ export function RunResult({
         )}
         {(aside || low) && helped && <HelperCount runId={runId} busy={!done} />}
         {thread ? (
-          <Asked runId={runId} question={whole} busy={!done} />
+          <Asked runId={runId} question={whole} busy={!done && !reading} />
         ) : (
           <p
             className="run-question m-0 max-w-[560px] shrink-0 text-center text-xs text-muted [overflow-wrap:anywhere]"
@@ -275,7 +277,7 @@ export function RunResult({
             <span className="line-clamp-2" dir="auto">
               {question}
             </span>
-            <MessageTools runId={runId} question={question} busy={!done} menu={menu} />
+            <MessageTools runId={runId} question={question} busy={!done && !reading} menu={menu} />
           </p>
         )}
         <Attached runId={runId} names={files} />
@@ -285,7 +287,8 @@ export function RunResult({
           </div>
         )}
         {flat && projected}
-        {!(done && answered) && (stepsAt ? createPortal(ongoing, stepsAt) : ongoing)}
+        {reading && !full && <Waiting />}
+        {!reading && !(done && answered) && (stepsAt ? createPortal(ongoing, stepsAt) : ongoing)}
         <AtLimit runId={runId} view={view} />
         <Reports view={view} />
         {(answered || full) && (
@@ -293,6 +296,7 @@ export function RunResult({
             runId={runId}
             stages={stages}
             done={done}
+            reading={reading}
             writing={view.writing}
             full={full}
             onFull={showAnswer}

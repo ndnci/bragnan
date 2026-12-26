@@ -14,6 +14,7 @@ import { unwrap } from "@bragnan/sdk";
 import { useEffect, useState } from "react";
 import { api } from "./api";
 import { LiveSource } from "./liveSource";
+import { forgetOne } from "./runsOver";
 import { stagesOf, type Stage } from "./runSteps";
 
 const CARDS = ["runs", "board"];
@@ -51,6 +52,8 @@ export function useCardsDown() {
   };
 }
 
+const OVER = new Set<string>(["succeeded", "failed", "cancelled"]);
+
 /**
  * Keeps the cards up to date while the page is in front: a browser opens few connections to one
  * server, and the pages behind need none. Gives the cards with something new for the person, each
@@ -79,6 +82,8 @@ export function useLiveCards(enabled: boolean): RequestCard[] {
         }
         const before = qc.getQueryData<RequestCard[]>(CARDS) ?? [];
         qc.setQueryData(CARDS, now);
+        // Taken up again, here or on another device: what was read of it is not its end any more.
+        for (const c of now) if (!OVER.has(c.status)) forgetOne(c.run_id);
         const fresh = news(before, now);
         if (fresh.length > 0) setTold(fresh);
         // A request was filed, or asked: what its topic holds changed.

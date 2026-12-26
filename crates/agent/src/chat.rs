@@ -1,7 +1,7 @@
 //! Talking to the assistant from a chat app (C-002, ADR-0022, ADR-0101).
 //!
-//! [`handle`] takes one thing a person did in a chat: a link code, `/stop`, a message (which
-//! starts a run like one typed in the app, with the same permissions) or an approval button.
+//! [`handle`] takes one thing a person did in a chat: a link code, a command ([`chat_commands`]), a
+//! message (which starts a run like one typed in the app, with the same permissions) or a button.
 //! [`relay`] runs every few seconds in the worker: it sends the answer of finished runs back to
 //! their chat, what long ones found on the way, and the approval requests of waiting runs, with
 //! Allow / Deny buttons when the person allowed approvals from that chat.
@@ -20,6 +20,7 @@ use bragnan_views::Shows;
 use uuid::Uuid;
 
 use crate::approvals::{self, Answer, Remember};
+use crate::chat_commands::{self as commands, Asked, Command, Done};
 use crate::runs::{self, StartRun};
 
 fn words(locale: &str) -> &'static ChatTexts {
@@ -58,6 +59,13 @@ async fn reply(clients: &Clients, channel: Channel, to: &str, out: Outgoing) {
     }
 }
 
+/// Answers a linked chat; what can be pressed is numbered where the app has no buttons.
+async fn say(db: &Db, clients: &Clients, link: &Link, out: &Outgoing, w: &ChatTexts) {
+    if let Err(e) = bragnan_channels::ask(db, clients, link, out, w.reply_number).await {
+        tracing::info!(channel = link.channel.as_str(), error = %e.message, "chat reply not sent");
+    }
+}
+
 /// Handles one update from a chat.
 pub async fn handle(db: &Db, clients: &Clients, channel: Channel, inbound: Inbound) -> Result<(), Error> {
     if !first_time(db, channel, &inbound.update_id).await? {
@@ -73,7 +81,8 @@ pub async fn handle(db: &Db, clients: &Clients, channel: Channel, inbound: Inbou
                 let answer = match links::redeem(db, channel, &code, &from, &name).await {
                     Ok(Some(link)) => {
                         let w = words(&own(&link).await?);
-                        fill(w.linked, &[("stop", channel.about().stop)])
+                        let help = commands::written(channel, Command::Help);
+                        fill(w.linked, &[("stop", channel.about().stop), ("help", &help)])
                     }
                     // A linked person writing one word that looks like a code ("STRENGTH") is
                     // talking to the assistant, unless they said it was a code.
@@ -88,23 +97,34 @@ pub async fn handle(db: &Db, clients: &Clients, channel: Channel, inbound: Inbou
                 reply(clients, channel, &from, Outgoing::text(answer)).await;
                 return Ok(());
             }
-            if links::is_stop(&text) {
-                let link = links::find(db, channel, &from).await?;
-                let w = match &link {
-                    Some(l) => words(&own(l).await?),
-                    None => words(guess),
-                };
-                let answer = if links::unlink_chat(db, channel, &from).await? {
-                    w.unlinked
-                } else {
-                    w.not_linked
-                };
-                reply(clients, channel, &from, Outgoing::text(answer)).await;
-                return Ok(());
-            }
             let Some(link) = links::find(db, channel, &from).await? else {
                 reply(clients, channel, &from, Outgoing::text(words(guess).not_linked)).await;
                 return Ok(());
+            };
+            let text = match commands::read(&text) {
+                Asked::Words => text,
+                Asked::Unknown => {
+                    let w = words(&own(&link).await?);
+                    reply(clients, channel, &from, commands::unknown(channel, &w.commands)).await;
+                    return Ok(());
+                }
+                Asked::Command(command, after) => {
+                    match commands::answer(db, clients, &link, command, after).await? {
+                        Done::Say(out) => {
+                            let w = words(&own(&link).await?);
+                            say(db, clients, &link, &out, w).await;
+                            return Ok(());
+                        }
+                        Done::Quiet => return Ok(()),
+                        Done::Unlink => {
+                            let w = words(&own(&link).await?);
+                            links::unlink_chat(db, channel, &from).await?;
+                            reply(clients, channel, &from, Outgoing::text(w.unlinked)).await;
+                            return Ok(());
+                        }
+                        Done::Start(words) => words,
+                    }
+                }
             };
             // Where there are no buttons, a number answers the last question.
             if !channel.about().buttons
@@ -180,6 +200,23 @@ async fn press(
         }
         return choose(db, clients, link, rest, message_ref.as_deref()).await;
     }
+    if let Some(link) = &link {
+        let said = if let Some(rest) = data.strip_prefix(commands::MODEL) {
+            Some(commands::choose_model(db, link, rest).await?)
+        } else if let Some(rest) = data.strip_prefix(commands::TASK) {
+            Some(commands::tick(db, link, rest).await?)
+        } else {
+            None
+        };
+        if let Some(out) = said {
+            // The list stays as it is: another of its lines may be pressed.
+            if let (Some(app), Some(id)) = (app, callback_id.as_deref()) {
+                app.acknowledge(id, None).await;
+            }
+            reply(clients, channel, from, out).await;
+            return Ok(());
+        }
+    }
     let notice = match (&link, data.strip_prefix(APPROVAL)) {
         (None, _) => Some(w.not_linked.to_owned()),
         (Some(link), Some(rest)) => {
@@ -221,7 +258,9 @@ async fn start(
             let last: Option<Uuid> = sqlx::query_scalar(
                 "SELECT r.conversation_id FROM chat_runs c JOIN runs r ON r.id = c.run_id
                    JOIN conversations v ON v.id = r.conversation_id AND v.archived_at IS NULL
-                 WHERE c.link_id = $1 ORDER BY r.created_at DESC LIMIT 1",
+                   JOIN chat_links l ON l.id = c.link_id
+                 WHERE c.link_id = $1 AND (l.fresh_from IS NULL OR r.created_at >= l.fresh_from)
+                 ORDER BY r.created_at DESC LIMIT 1",
             )
             .bind(link.id)
             .fetch_optional(&mut *tx)

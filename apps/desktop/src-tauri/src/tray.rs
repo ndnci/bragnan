@@ -24,6 +24,7 @@ pub fn build(app: &AppHandle) -> Result<()> {
             "listen" => phrase::set(app, true),
             "stop" => work::stop(app),
             "start" => work::start_again(app),
+            "work" => work::choose(app),
             "settings" | "update" => drop(window::home(app)),
             "quit" => app.exit(0),
             id => {
@@ -96,7 +97,10 @@ fn menu(app: &AppHandle) -> Result<Menu<Wry>> {
             true => ("start", "tray.start"),
             false => ("stop", "tray.stop"),
         };
-        menu = menu.item(&says).text(id, text(name)).separator();
+        menu = menu.item(&says).text(id, text(name));
+    }
+    if !sessions.is_empty() {
+        menu = menu.text("work", text("tray.work")).separator();
     }
     if let Some(version) = held(&desk.newer).as_deref() {
         menu = menu.text("update", filled("tray.update", "version", version));

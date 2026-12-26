@@ -9,6 +9,7 @@ use zeroize::Zeroizing;
 
 use crate::http::{self, Decoder};
 use crate::prompt::{in_tool_loop, lay_out};
+use crate::thinking::Level;
 use crate::{
     BoxFuture, ChatEvent, ChatProvider, ChatRequest, ChatStream, Endpoint, ErrorKind,
     MAX_TOOL_ARGUMENT_BYTES, ModelInfo, Part, ProviderConfig, ProviderError, ProviderKind, Role, Usage,
@@ -121,6 +122,13 @@ pub(crate) fn body(req: &ChatRequest) -> Value {
     }
     if let Some(t) = req.temperature {
         b["temperature"] = json!(t);
+    }
+    // platform.claude.com/docs/en/build-with-claude/effort. Some of these models think only when asked to.
+    if let Some(level) = req.thinking.filter(|_| !req.brief) {
+        b["output_config"] = json!({ "effort": level.word() });
+        if level >= Level::High {
+            b["thinking"] = json!({ "type": "adaptive" });
+        }
     }
     if !req.tools.is_empty() {
         b["tools"] = Value::Array(
@@ -314,6 +322,7 @@ impl ChatProvider for Anthropic {
                                 sees: crate::uses::sees_listed(m),
                                 ends: crate::uses::ends_listed(m),
                                 instead: None,
+                                thinking: crate::thinking::listed(ProviderKind::Anthropic, m),
                             })
                         })
                         .collect()
@@ -394,6 +403,7 @@ mod tests {
             context: None,
             reuse_history: false,
             brief: false,
+            thinking: None,
             session: None,
             messages: vec![
                 ChatMessage {
@@ -454,6 +464,7 @@ mod tests {
             context: Some("Today is Monday.".into()),
             reuse_history: false,
             brief: false,
+            thinking: None,
             session: None,
             messages: vec![ChatMessage::text(Role::User, "hi")],
             max_tokens: 50,

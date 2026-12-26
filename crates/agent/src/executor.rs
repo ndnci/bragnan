@@ -41,8 +41,8 @@ use bragnan_core::config::{Mode, RunLimits};
 use bragnan_core::error::Error;
 use bragnan_db::{Db, Scope, db_err, sqlx};
 use bragnan_providers::{
-    ChatEvent, ChatMessage, ChatProvider, ChatRequest, ErrorKind, Part, ProviderConfig, ProviderError,
-    ProviderKind, Role, ToolSpec, build,
+    ChatEvent, ChatMessage, ChatProvider, ChatRequest, ErrorKind, Level, Part, ProviderConfig, ProviderError,
+    ProviderKind, Role, Thinking, Thinks, ToolSpec, build,
 };
 use bragnan_queue::{ClaimedJob, Handler, HandlerFuture, JobContext, JobError};
 use bragnan_vault::Envelope;
@@ -91,6 +91,8 @@ const MAX_OUTPUT_TOKENS: u32 = 4096;
 const MORE_OUTPUT_TOKENS: u32 = 16_384;
 /// How many times an answer cut by that limit is gone on with.
 const MAX_CONTINUATIONS: usize = 6;
+/// The same for a request asked to think more, whose thoughts are part of it (ADR-0170).
+const DEEP_OUTPUT_TOKENS: u32 = 32_768;
 const CONTINUE: &str = "[System notice] Your answer was cut by the length limit of one reply. Go on exactly \
 where it stopped, in the middle of a word if need be: repeat nothing, announce nothing.";
 /// Said once to a model whose reply had not one word for the person: all of it went into thinking, or it
@@ -1323,7 +1325,8 @@ async fn work(
         .map_err(retry)?;
         tx.commit().await.map_err(retry_db)?;
     }
-    let tier = if main_from > 0 {
+    // More thought is not asked of a light model.
+    let tier = if main_from > 0 && run.thinking() != Some(Thinking::Deep) {
         let a = tiering::assess(&request, has_images, ambiguous);
         if first_turn {
             let model = &models.candidates[if a.tier == Tier::Light { 0 } else { main_from }];
@@ -1410,6 +1413,7 @@ async fn work(
         max_turns: None,
         reliability,
         sight: Sight::new(mode),
+        thought: Thought::new(run.thinking(), mode),
     };
     let answering = async {
         let end = agent.run(&run).await;
@@ -1575,6 +1579,7 @@ pub async fn read(
         max_turns: Some(reading.max_turns),
         reliability,
         sight: Sight::new(mode),
+        thought: Thought::new(None, mode),
     };
     let end = tokio::select! {
         end = agent.run(run) => end?,
@@ -1850,6 +1855,46 @@ struct AgentLoop<'a> {
     max_turns: Option<usize>,
     reliability: Reliability,
     sight: Sight,
+    thought: Thought,
+}
+
+/// How much the person asked the request to think, and what its models can be asked (ADR-0170).
+struct Thought {
+    asked: Option<Thinking>,
+    mode: Mode,
+    /// By provider, what is known of its models: read once, when the person asked for something.
+    known: tokio::sync::OnceCell<HashMap<uuid::Uuid, HashMap<String, Thinks>>>,
+    /// The models that refused it, whatever their list says.
+    refused: Mutex<BTreeSet<String>>,
+    /// The person will read in the details which model could not follow.
+    told: AtomicBool,
+}
+
+impl Thought {
+    fn new(asked: Option<Thinking>, mode: Mode) -> Self {
+        Self {
+            asked,
+            mode,
+            known: tokio::sync::OnceCell::new(),
+            refused: Mutex::default(),
+            told: AtomicBool::new(false),
+        }
+    }
+
+    /// The longest reply asked for at first, and once one was cut before it said anything.
+    fn room(&self) -> (u32, u32) {
+        match self.asked {
+            Some(Thinking::Deep) => (MORE_OUTPUT_TOKENS, DEEP_OUTPUT_TOKENS),
+            _ => (MAX_OUTPUT_TOKENS, MORE_OUTPUT_TOKENS),
+        }
+    }
+
+    fn refuse(&self, model: &str) {
+        self.refused
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner)
+            .insert(model.to_owned());
+    }
 }
 
 /// What is known of the pictures of a request, and of who sees them (ADR-0145).
@@ -2993,6 +3038,47 @@ impl AgentLoop<'_> {
         }))
     }
 
+    /// How much this model is asked to think: what the person chose, in its own terms. One that cannot
+    /// follow does as it usually does, and the details of the request say so.
+    async fn level(&self, cand: &Candidate) -> Result<Option<Level>, JobError> {
+        let Some(asked) = self.thought.asked else {
+            return Ok(None);
+        };
+        let known = self
+            .thought
+            .known
+            .get_or_init(|| async {
+                let mut known = HashMap::new();
+                for id in self.candidates.iter().filter_map(|c| c.provider_id) {
+                    if let std::collections::hash_map::Entry::Vacant(place) = known.entry(id) {
+                        place.insert(
+                            sight::thinking(self.db, self.envelope, self.thought.mode, self.scope, id).await,
+                        );
+                    }
+                }
+                known
+            })
+            .await;
+        let refused = self
+            .thought
+            .refused
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner)
+            .contains(&cand.model);
+        let level = cand
+            .provider_id
+            .and_then(|id| known.get(&id)?.get(&cand.model).cloned())
+            .or_else(|| bragnan_providers::thinking::by_name(cand.provider.kind(), &cand.model))
+            .and_then(|t| t.level(asked))
+            .filter(|_| !refused);
+        if level.is_none() && !self.thought.told.swap(true, Ordering::Relaxed) {
+            runs::thinking_unheard(self.db, self.scope, self.control_run, &cand.model)
+                .await
+                .map_err(retry)?;
+        }
+        Ok(level)
+    }
+
     /// One streamed model call. `Ok(Err(end))` ends the loop (provider failure, spending limit).
     /// A reply cut by its longest length is gone on with, or asked again with more room when it had
     /// said nothing yet: nobody gets half an answer without knowing. Still nothing: once more without
@@ -3005,7 +3091,8 @@ impl AgentLoop<'_> {
         title: &str,
     ) -> Result<Result<ModelTurn, LoopEnd>, JobError> {
         let mut again = Again::default();
-        let mut room = MAX_OUTPUT_TOKENS;
+        let (first_room, more_room) = self.thought.room();
+        let mut room = first_room;
         // What was written before the reply was cut, and what there is if going on fails.
         let mut before = String::new();
         let mut apart = spoke_already(&messages);
@@ -3051,12 +3138,18 @@ impl AgentLoop<'_> {
                 sight::without_pictures(&seen, crate::sights::WORDS_ONLY)
             };
             let sent = if answer_now { told_to_answer(sent) } else { sent };
+            let level = if answer_now { None } else { self.level(cand).await? };
             let (micros, tokens) = self.worst_case(cand, &sent, room).await?;
             let reservation = match usage::reserve(self.db, self.scope, run.id, micros, tokens)
                 .await
                 .map_err(retry)?
             {
                 Hold::Granted(id) => id,
+                // Room to think is held in advance: a small budget still pays for an ordinary answer.
+                Hold::Refused(_) if room > MAX_OUTPUT_TOKENS && kept.is_none() => {
+                    room = MAX_OUTPUT_TOKENS;
+                    continue;
+                }
                 Hold::Refused(hit) => return Ok(Err(self.refused(run, &hit).await?)),
             };
             // The same call made again is the same step.
@@ -3084,6 +3177,7 @@ impl AgentLoop<'_> {
                 context: Some(self.context.clone()).filter(|c| !c.is_empty()),
                 reuse_history: self.reuse_history,
                 brief: answer_now,
+                thinking: level,
                 session: Some(run.context_id.unwrap_or(run.conversation_id).to_string()),
                 messages: sent,
                 max_tokens: room,
@@ -3107,6 +3201,13 @@ impl AgentLoop<'_> {
                     usage::release(self.db, self.scope, run.id, reservation)
                         .await
                         .map_err(retry)?;
+                    // It takes no such setting after all: asked again, once, as usual.
+                    if level.is_some() && e.kind == ErrorKind::BadRequest {
+                        self.thought.refuse(&cand.model);
+                        again.step = Some(step);
+                        room = room.min(MORE_OUTPUT_TOKENS);
+                        continue;
+                    }
                     match self
                         .after_failure(
                             run,
@@ -3348,8 +3449,8 @@ impl AgentLoop<'_> {
                     });
                     continue;
                 }
-                if !said && room < MORE_OUTPUT_TOKENS {
-                    room = MORE_OUTPUT_TOKENS;
+                if !said && room < more_room {
+                    room = more_room;
                     kept = Some(ModelTurn {
                         text: format!("{before}{text}"),
                         calls,
@@ -3368,7 +3469,7 @@ impl AgentLoop<'_> {
                     .await?
                 {
                     answer_now = false;
-                    room = MAX_OUTPUT_TOKENS;
+                    room = first_room;
                     continue;
                 }
             }
@@ -4444,6 +4545,7 @@ impl AgentLoop<'_> {
             max_turns: None,
             reliability: self.reliability,
             sight: Sight::new(self.sight.mode),
+            thought: Thought::new(self.thought.asked, self.thought.mode),
         };
         if let Some(p) = perf {
             if new {

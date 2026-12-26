@@ -17,6 +17,7 @@
     "allow-set-option",
     "allow-update",
     "allow-update-now",
+    "allow-uninstall",
     "allow-work",
     "allow-work-on",
     "allow-work-off",

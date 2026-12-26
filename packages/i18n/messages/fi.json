@@ -945,6 +945,11 @@
       "account": "Omat Bragnan-osion",
       "admin": "Ylläpito-osion"
     },
+    "sections": {
+      "all": "Kaikki osiot",
+      "search": "Etsi asetusta",
+      "none": "Yksikään asetus ei täsmää."
+    },
     "sandbox": {
       "title": "Koodihiekkalaatikko",
       "intro": "Missä avustaja suorittaa kirjoittamiaan ohjelmia kaikille tässä instanssissa. Jokainen alla oleva ominaisuus voidaan kytkeä pois päältä milloin tahansa.",
@@ -1719,6 +1724,7 @@
       "in_cloud": "Isännöintitilisi hallinnoi verkkotunnuksia.",
       "not_automatic": "Bragnan ei voi tehdä tätä itsekseen täällä: seuraa näytettyjä ohjeita.",
       "model_choice_off": "Mallin valinta on poistettu käytöstä täällä.",
+      "thinking_off": "Valinta siitä, kuinka paljon Bragnan ajattelee, on poistettu käytöstä täällä.",
       "model_not_allowed": "Tätä mallia ei voi valita täällä.",
       "model_unavailable": "Tämän mallin tarjoajaa ei voi enää käyttää.",
       "model_unknown": "Tämä tarjoaja ei tarjoa tätä mallia.",
@@ -2131,6 +2137,11 @@
         "never": "Syvätutkimus pois päältä sinun toimestasi: Bragnan ei käynnistä sitä uudelleen",
         "none": "Tavallinen pyyntö"
       },
+      "thinking": {
+        "quick": "Nopea vastaus, jota pyysit.",
+        "deep": "Syvällinen ajattelu, jota pyysit."
+      },
+      "thinkingUnheard": "{model} ei salli sitä: se ajatteli kuten yleensä.",
       "rounds": "{count, plural, one {Annettu lisää kerran} other {Annettu lisää # kertaa}}",
       "change": "Muuta budjettia tai aikaa",
       "researchOn": "Ota syvätutkimus käyttöön",
@@ -4863,7 +4874,7 @@
       "gives": "Se avaa Bragnanisi omassa ikkunassaan, kirjautuneena sinuna, ja näyttää ilmoituksesi. Voit katkaista yhteyden milloin tahansa kohdassa Oma Bragnan, Laitteet.",
       "careful": "Jatka vain, jos olet juuri pyytänyt tätä tämän tietokoneen sovelluksessa. Jos sivu tai viesti ohjasi sinut tänne, sulje tämä sivu.",
       "connect": "Yhdistä tämä tietokone",
-      "done": "Tämä tietokone on yhdistetty. Voit sulkea tämän sivun ja palata sovellukseen.",
+      "connected": "Sovellus on yhdistetty tiliisi. Voit sulkea tämän sivun ja palata siihen. Jotta avustajasi toimisi myös tällä tietokoneella, sen tiedostoineen, ohjelmineen ja näyttöineen, ota se käyttöön sovelluksessa kohdassa ”Tämä tietokone”.",
       "invalid": "Tämä osoite ei ole täydellinen. Avaa Bragnan-sovellus tietokoneellasi, kirjoita Bragnanisi osoite, niin se avaa tämän sivun uudelleen itsestään."
     },
     "desktopHelp": "Linuxin, Windowsin ja macOS:n Bragnan-sovellus avaa Bragnanisi omassa ikkunassaan, ja siinä on ilmoitukset ja pikanäppäin. Asenna se ja kirjoita siihen Bragnanisi osoite: se riittää. Onko se jo asennettu? Koodi yhdistää sen täältä."
@@ -4872,6 +4883,12 @@
     "title": "Omat tietokoneet",
     "intro": "Anna avustajasi työskennellä omalla tietokoneellasi: avata tiedostoja, lajitella niitä, käynnistää ohjelmia, nähdä näyttösi auttaakseen sinua ja käyttää hiirtä ja näppäimistöä puolestasi. Sinä päätät, mitä se saa tehdä tietokoneella, eikä kukaan voi muuttaa sitä täältä.",
     "none": "Yhtään tietokonetta ei ole yhdistetty.",
+    "off": {
+      "list": "Tietokoneet, joissa avustajasi ei vielä toimi",
+      "state": "Ei käytössä",
+      "stateInfo": "Bragnan-sovellus on yhdistetty tällä tietokoneella, mutta kukaan ei ole vielä antanut avustajan toimia siellä.",
+      "how": "Sovellus on yhdistetty sinne, eikä avustajasi voi vielä tehdä siellä mitään. Avaa sillä tietokoneella ”Yhteydet ja asetukset” kellon vieressä olevasta Bragnan-kuvakkeesta, sitten ”Tämä tietokone” ja ota se käyttöön."
+    },
     "unnamed": "Nimetön tietokone",
     "connect": "Yhdistä tietokone",
     "nothingAllowed": "Mitään ei ole vielä sallittu",
@@ -5489,7 +5506,6 @@
     "availableMany": "Bragnan {version} on saatavilla, {count} versiota sinun versionsi jälkeen. Jokaisen muutosloki kertoo, mitä se muuttaa.",
     "noBundle": "Tämä versio ei listaa käyttöönotto tiedostojaan: päivitä se käsin.",
     "managerSilent": "Hallinta ei vastaa. Tarkista, että sen kontti on käynnissä.",
-    "managerBusy": "Toinen tehtävä on käynnissä. Odota, kunnes se on valmis.",
     "updateTitle": "Päivitä versioon {version}",
     "managerIntro": "Hallinta varmuuskopioi, päivittää, tarkistaa, että uusi versio vastaa, ja palaa takaisin, jos se ei vastaa.",
     "updateNow": "Päivitä",
@@ -8753,7 +8769,6 @@
       "limit": "Enintään {most}.",
       "unlimited": "Ilman rajoitusta.",
       "chosen": "Valittu täällä.",
-      "busy": "Toinen työ on käynnissä. Odota, kunnes se on valmis.",
       "change": "Muuta",
       "changeOf": "Muuta muistia: {name}",
       "most": "Muisti enintään",
@@ -8782,7 +8797,6 @@
       "title": "Varmuuskopiot",
       "intro": "Tietokanta, tiedostot ja, kun varmuuskopiot on salattu, holvin avain.",
       "now": "Varmuuskopioi nyt",
-      "busy": "Toinen työ on käynnissä. Odota, kunnes se on valmis.",
       "last": "Viimeisin varmuuskopio: {time}, {size}.",
       "encrypted": "Salattu, holvin avaimella.",
       "plain": "Ei salattu: pidä itse kopio holvin avaimesta (secrets/master.key).",
@@ -8862,7 +8876,12 @@
       "restoring": {
         "verifying": "Tarkistetaan, että varmuuskopio on ehjä",
         "going_back": "Bragnan ei käynnistynyt sillä: aiempi sisältö palautuu"
-      }
+      },
+      "busy": "”{job}” on käynnissä. Odota, kunnes se on valmis.",
+      "see": "Katso edistymistä",
+      "happened": "Katso, mitä tapahtui",
+      "last": "Viimeinen työ: ”{job}”, valmistui {when}.",
+      "lastFailed": "Viimeinen työ: ”{job}” ei toiminut, {when}."
     },
     "restart": {
       "title": "Uudelleenkäynnistys",
@@ -8880,7 +8899,6 @@
         "what": "Koko kone käynnistyy uudelleen kaikkine siinä toimivine ohjelmineen. Bragnan käynnistyy sen mukana, yleensä muutamassa minuutissa. Jos ei, vain palvelimen tai sen isännän konsoli voi auttaa."
       },
       "nothingLost": "Mikään ei katoa: meneillään olevalla on kaksi minuuttia aikaa loppua, ja se mikä jää kesken jatkuu, kun Bragnan on palannut.",
-      "busy": "Toinen työ on käynnissä. Odota, kunnes se on valmis.",
       "needsManager": "Tarvitsee hallinnan, jota tällä asennuksella ei ole.",
       "silent": "Hallinta ei vastaa. Tarkista, että sen kontti toimii.",
       "rootless": "Docker toimii täällä ilman pääkäyttäjää: hallinta ei ehkä käynnistä konetta uudelleen. Tee se palvelimen konsolista.",
@@ -11128,6 +11146,12 @@
         "at_once": "Apuoliot kerralla",
         "at_onceHint": "Kuinka monta apuoliota työskentelee rinnakkain. Enemmän on nopeampaa, mutta käyttää enemmän palvelimen ja palveluntarjoajan rajoja."
       },
+      "thinking": {
+        "name": "Valinta, kuinka paljon Bragnan ajattelee",
+        "about": "Voivatko ihmiset pyytää nopeaa vastausta tai syvällisempää ajattelua viesti kerrallaan kirjoittajan +-valikossa. Syvällisempi ajattelu on hitaampaa ja maksaa enemmän. Ilman valintaa jokainen malli ajattelee kuten tavallisesti.",
+        "value_on": "Ihmiset valitsevat, viesti kerrallaan",
+        "value_off": "Pois: jokainen malli ajattelee kuten tavallisesti"
+      },
       "web_search": {
         "name": "Verkkohaku",
         "about": "Kuinka Bragnan hakee tietoa verkosta. Ilman hakupalvelua se voi silti lukea sivun, kun sille annetaan osoite.",
@@ -11745,6 +11769,33 @@
       "both": "Enintään {amount}, {time} ajaksi",
       "budgetAbout": "Mitä tämä pyyntö saa kuluttaa ja kuinka kauan se saa työskennellä. Paina vaihtaaksesi sitä.",
       "budgetRemove": "Ilman omaa budjettia"
+    }
+  },
+  "thinking": {
+    "title": "Ajattelu",
+    "intro": "Kuinka kauan Bragnan ajattelee ennen kuin se vastaa tähän viestiin.",
+    "auto": {
+      "name": "Automaattinen",
+      "about": "Malli päättää, kuten tavallisesti."
+    },
+    "quick": {
+      "name": "Nopea",
+      "chip": "Nopea vastaus",
+      "about": "Se vastaa vähällä tai ilman ajattelua. Nopeampi ja halvempi; vähemmän varma vaikeassa kysymyksessä."
+    },
+    "deep": {
+      "name": "Syvä",
+      "chip": "Syvällinen ajattelu",
+      "about": "Se ajattelee pidempään ennen vastaamista. Parempi vaikeassa kysymyksessä; hitaampi ja maksaa enemmän."
+    },
+    "remove": "Ajattele kuten tavallisesti",
+    "off": {
+      "loading": "Ladataan, mitä käytössä oleva malli sallii…",
+      "instance": "Ylläpitäjä on poistanut käytöstä valinnan, kuinka paljon Bragnan ajattelee.",
+      "unknown": "Käytössä olevalle mallille tätä ei voi valita: se ajattelee kuten tavallisesti.",
+      "fixed": "Käytössä oleva malli ajattelee aina samalla tavalla tai ei koskaan.",
+      "least": "Käytössä oleva malli ajattelee jo niin vähän kuin mahdollista.",
+      "most": "Käytössä oleva malli ajattelee jo niin paljon kuin mahdollista."
     }
   },
   "features": {
