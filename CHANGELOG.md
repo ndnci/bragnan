@@ -24,6 +24,7 @@ its Conventional Commits.
   assistant, in **Administration → Instance → Code sandbox**; the installer and the first visit ask too. A page it cannot use goes back
   to the assistant's own browser. It takes 0.35 GB of disk, downloaded only where the browser is on.
 - A request that finds every browser taken waits for one, instead of failing at once.
+- The browser you choose, and the limits of the sandbox, are shown and tried as soon as they are saved, not after a restart.
 - The browsers of the list have their logos and say which program they are.
 - **Deep research** says how many helpers at once suit your server, and accepts up to 50.
 

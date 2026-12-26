@@ -6,7 +6,7 @@
 use std::sync::Arc;
 
 use axum::{Router, body::Body};
-use bragnan_api::{AppState, router};
+use bragnan_api::{AppState, live::Live};
 use bragnan_db::{Db, Scope, sqlx, testing::fresh_db};
 use bragnan_identity::bootstrap::{self, BootstrapState};
 use bragnan_sandbox::images::ImageState;
@@ -67,10 +67,12 @@ async fn instance(sandbox: &str) -> Instance {
     });
     let envelope = bragnan_vault::Envelope::new(Arc::new(bragnan_vault::Keyring::from_key(1, [8u8; 32])));
     let cfg = environment.load(db.system(), &envelope).await.expect("config");
-    let app = router(AppState {
+    // As the server runs: what a changed setting takes the place of.
+    let app = Live::new(AppState {
         environment,
         ..AppState::new(cfg, db.clone(), envelope)
-    });
+    })
+    .service();
     let BootstrapState::Issued { token, .. } = bootstrap::ensure_token(&db, time::Duration::minutes(5))
         .await
         .unwrap()
@@ -228,6 +230,8 @@ async fn an_administrator_chooses_the_browser() {
     };
     assert_eq!(choose(json!("netscape")).await, StatusCode::UNPROCESSABLE_ENTITY);
     assert_eq!(choose(json!("light")).await, StatusCode::OK);
+    // Without a restart.
+    assert_eq!(which("used").await, ["light"]);
     let jobs: i64 = sqlx::query_scalar("SELECT count(*) FROM jobs WHERE kind = 'sandbox.build_image'")
         .fetch_one(i.db.system())
         .await

@@ -157,6 +157,8 @@ impl AppState {
             calendar: set.calendar,
             drives: set.drives,
             oidc: set.oidc,
+            // The browser that was chosen, the limits: it holds them.
+            sandbox: bragnan_sandbox::client::SandboxClient::from_config(&cfg),
             api_limiter: if same_rate {
                 self.api_limiter.clone()
             } else {
