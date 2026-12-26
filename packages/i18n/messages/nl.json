@@ -5328,7 +5328,6 @@
     "availableMany": "Bragnan {version} is beschikbaar, {count} versies na de jouwe. Het wijzigingslogboek van elke versie vertelt wat er verandert.",
     "noBundle": "Deze versie vermeldt de implementatiebestanden niet: werk deze handmatig bij.",
     "managerSilent": "De manager reageert niet. Controleer of de container draait.",
-    "managerBusy": "Er draait een andere taak. Wacht tot deze is voltooid.",
     "updateTitle": "Bijwerken naar {version}",
     "managerIntro": "De manager maakt een back-up, werkt bij, controleert of de nieuwe versie reageert, en gaat terug als dat niet het geval is.",
     "updateNow": "Bijwerken",
@@ -8587,7 +8586,6 @@
       "limit": "{most} maximaal.",
       "unlimited": "Zonder limiet.",
       "chosen": "Hier gekozen.",
-      "busy": "Er draait een andere taak. Wacht tot deze is voltooid.",
       "change": "Wijzigen",
       "changeOf": "Wijzig het geheugen van: {name}",
       "most": "Geheugen maximaal",
@@ -8616,7 +8614,6 @@
       "title": "Back-ups",
       "intro": "De database, de bestanden en, wanneer back-ups versleuteld zijn, de kluissleutel.",
       "now": "Nu back-uppen",
-      "busy": "Er wordt al een andere taak uitgevoerd. Wacht tot deze is voltooid.",
       "last": "Laatste back-up: {time}, {size}.",
       "encrypted": "Versleuteld, met de kluissleutel.",
       "plain": "Niet versleuteld: bewaar zelf een kopie van de kluissleutel (secrets/master.key).",
@@ -8696,7 +8693,12 @@
       "restoring": {
         "verifying": "Controleren of de back-up compleet is",
         "going_back": "Bragnan is er niet mee gestart: wat er eerder was, komt terug"
-      }
+      },
+      "busy": "“{job}” wordt uitgevoerd. Wacht tot het klaar is.",
+      "see": "Bekijk de voortgang",
+      "happened": "Bekijk wat er gebeurde",
+      "last": "Laatste taak: “{job}”, voltooid {when}.",
+      "lastFailed": "Laatste taak: “{job}” werkte niet, {when}."
     },
     "restart": {
       "title": "Herstarten",
@@ -8714,7 +8716,6 @@
         "what": "De hele machine herstart, met al het andere dat erop draait. Bragnan start ermee opnieuw, meestal binnen een paar minuten. Als dat niet gebeurt, kan alleen de console van de server of van de host helpen."
       },
       "nothingLost": "Er gaat niets verloren: wat bezig is heeft twee minuten om af te maken, en wat overblijft gaat verder zodra Bragnan terug is.",
-      "busy": "Er draait een andere taak. Wacht tot deze is voltooid.",
       "needsManager": "Vereist de manager, die deze installatie niet heeft.",
       "silent": "De manager reageert niet. Controleer of de container draait.",
       "rootless": "Docker draait hier zonder root: de manager kan de machine mogelijk niet herstarten. Doe het vanaf de console van de server.",

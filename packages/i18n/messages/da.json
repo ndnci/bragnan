@@ -5328,7 +5328,6 @@
     "availableMany": "Bragnan {version} er tilgængelig, {count} versioner efter din. Ændringsloggen for hver version fortæller, hvad den ændrer.",
     "noBundle": "Denne version viser ikke sine implementeringsfiler: opdater den manuelt.",
     "managerSilent": "Manageren svarer ikke. Tjek, at dens container kører.",
-    "managerBusy": "Et andet job kører. Vent, indtil det er færdigt.",
     "updateTitle": "Opdater til {version}",
     "managerIntro": "Manageren sikkerhedskopierer, opdaterer, tjekker at den nye version svarer, og går tilbage, hvis den ikke gør.",
     "updateNow": "Opdater",
@@ -8587,7 +8586,6 @@
       "limit": "{most} højst.",
       "unlimited": "Uden en grænse.",
       "chosen": "Valgt her.",
-      "busy": "Et andet job kører. Vent til det er færdigt.",
       "change": "Ændr",
       "changeOf": "Ændr hukommelsen for: {name}",
       "most": "Hukommelse højst",
@@ -8616,7 +8614,6 @@
       "title": "Sikkerhedskopier",
       "intro": "Databasen, filerne og, når sikkerhedskopier er krypterede, boks-nøglen.",
       "now": "Sikkerhedskopiér nu",
-      "busy": "Et andet job kører. Vent, indtil det er færdigt.",
       "last": "Sidste sikkerhedskopi: {time}, {size}.",
       "encrypted": "Krypteret, med boks-nøglen.",
       "plain": "Ikke krypteret: behold selv en kopi af boks-nøglen (secrets/master.key).",
@@ -8696,7 +8693,12 @@
       "restoring": {
         "verifying": "Kontrollerer, at sikkerhedskopien er komplet",
         "going_back": "Bragnan startede ikke med den: det, der var før, kommer tilbage"
-      }
+      },
+      "busy": "“{job}” kører. Vent, indtil det er færdigt.",
+      "see": "Se fremskridtet",
+      "happened": "Se, hvad der skete",
+      "last": "Sidste job: “{job}”, færdigt {when}.",
+      "lastFailed": "Sidste job: “{job}” virkede ikke, {when}."
     },
     "restart": {
       "title": "Genstart",
@@ -8714,7 +8716,6 @@
         "what": "Hele maskinen genstarter med alt andet, der kører på den. Bragnan starter igen med den, normalt inden for et par minutter. Hvis det ikke sker, kan kun serverens eller dens værts konsol hjælpe."
       },
       "nothingLost": "Intet går tabt: det igangværende har to minutter til at afslutte, og det, der er tilbage, fortsætter, når Bragnan er tilbage.",
-      "busy": "Et andet job kører. Vent, indtil det er færdigt.",
       "needsManager": "Kræver manageren, som denne installation ikke har.",
       "silent": "Manageren svarer ikke. Kontrollér, at dens container kører.",
       "rootless": "Docker kører uden root her: manageren kan muligvis ikke genstarte maskinen. Gør det fra serverens konsol.",

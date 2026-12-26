@@ -5328,7 +5328,6 @@
     "availableMany": "Bragnan {version} 可用，比您的版本晚 {count} 个版本。每个版本的更新日志说明了更改内容。",
     "noBundle": "此版本未列出其部署文件：请手动更新。",
     "managerSilent": "管理器无响应。请检查其容器是否正在运行。",
-    "managerBusy": "另一个任务正在运行。请等待其完成。",
     "updateTitle": "更新到 {version}",
     "managerIntro": "管理器会进行备份、更新、检查新版本是否响应，如果没有响应则回退。",
     "updateNow": "更新",
@@ -8587,7 +8586,6 @@
       "limit": "最多 {most}。",
       "unlimited": "无限制。",
       "chosen": "在此处选择的。",
-      "busy": "另一个任务正在运行。请等待其完成。",
       "change": "更改",
       "changeOf": "更改内存：{name}",
       "most": "最大内存",
@@ -8616,7 +8614,6 @@
       "title": "备份",
       "intro": "数据库、文件，以及当备份加密时的保险库密钥。",
       "now": "立即备份",
-      "busy": "另一个任务正在运行。请等待其完成。",
       "last": "上次备份：{time}，{size}。",
       "encrypted": "已加密，包含保险库密钥。",
       "plain": "未加密：请自行保留保险库密钥（secrets/master.key）的副本。",
@@ -8696,7 +8693,12 @@
       "restoring": {
         "verifying": "正在验证备份完整性",
         "going_back": "Bragnan 未能使用该备份启动：正在恢复之前的内容"
-      }
+      },
+      "busy": "“{job}”正在运行。请您等待其完成。",
+      "see": "查看进度",
+      "happened": "查看发生了什么",
+      "last": "上次任务：“{job}”，于{when}完成。",
+      "lastFailed": "上次任务：“{job}”未成功，{when}。"
     },
     "restart": {
       "title": "重启",
@@ -8714,7 +8716,6 @@
         "what": "整个机器及其上运行的所有内容都会重启。Bragnan 会随之重新启动，通常只需几分钟。如果未能启动，只有服务器或其主机的控制台才能提供帮助。"
       },
       "nothingLost": "不会丢失任何内容：正在进行的任务有两分钟时间完成，剩余任务会在 Bragnan 恢复后继续。",
-      "busy": "另一个任务正在运行。请等待其完成。",
       "needsManager": "需要管理器，但此安装没有管理器。",
       "silent": "管理器无响应。请检查其容器是否正在运行。",
       "rootless": "此处 Docker 以非 root 身份运行：管理器可能无法重启机器。请从服务器控制台执行重启。",

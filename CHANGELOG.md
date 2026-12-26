@@ -46,6 +46,11 @@ its Conventional Commits.
   assistant proposes it.
 - The eye that hides a row of the menu no longer stays there after a click.
 
+### The server
+- **An update or an installation that was hidden can be seen again.** Administration → Updates, Server and Local models say what is
+  running and at which step, with **See the progress**, also after the page was reloaded. The other buttons name what they wait for
+  instead of “Another job is running”, and Administration → Server keeps how the last one ended.
+
 ### Your requests
 - **A past request opens at once, with its answer.** It no longer goes through its steps again as if it were being done, and going back to
   one you have just read is immediate.

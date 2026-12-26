@@ -5328,7 +5328,6 @@
     "availableMany": "Bragnan {version} è disponibile, {count} versioni dopo la tua. Il changelog di ciascuna dice cosa cambia.",
     "noBundle": "Questa versione non elenca i suoi file di distribuzione: aggiornala a mano.",
     "managerSilent": "Il manager non risponde. Controlla che il suo container sia in esecuzione.",
-    "managerBusy": "Un’altra operazione è in corso. Attendi che finisca.",
     "updateTitle": "Aggiorna a {version}",
     "managerIntro": "Il manager fa il backup, aggiorna, verifica che la nuova versione risponda e torna indietro se non lo fa.",
     "updateNow": "Aggiorna",
@@ -8587,7 +8586,6 @@
       "limit": "Al massimo {most}.",
       "unlimited": "Senza limite.",
       "chosen": "Scelto qui.",
-      "busy": "Un altro lavoro è in esecuzione. Attendi che sia terminato.",
       "change": "Modifica",
       "changeOf": "Modifica la memoria di: {name}",
       "most": "Memoria massima",
@@ -8616,7 +8614,6 @@
       "title": "Backup",
       "intro": "Il database, i file e, quando i backup sono cifrati, la chiave della cassaforte.",
       "now": "Esegui backup ora",
-      "busy": "Un’altra operazione è in corso. Attendi che finisca.",
       "last": "Ultimo backup: {time}, {size}.",
       "encrypted": "Cifrato, con la chiave della cassaforte.",
       "plain": "Non cifrato: conserva tu una copia della chiave della cassaforte (secrets/master.key).",
@@ -8696,7 +8693,12 @@
       "restoring": {
         "verifying": "Verifica che il backup sia integro",
         "going_back": "Bragnan non si è avviato con questo backup: ciò che c'era prima sta tornando"
-      }
+      },
+      "busy": "«{job}» è in esecuzione. Attendi il completamento.",
+      "see": "Vedi l'avanzamento",
+      "happened": "Vedi cosa è successo",
+      "last": "Ultimo lavoro: «{job}», completato {when}.",
+      "lastFailed": "Ultimo lavoro: «{job}» non ha funzionato, {when}."
     },
     "restart": {
       "title": "Riavvio",
@@ -8714,7 +8716,6 @@
         "what": "L'intera macchina si riavvia, con tutto il resto che vi è in esecuzione. Bragnan riparte con essa, di solito entro pochi minuti. Se non lo fa, solo la console del server o del suo host può aiutare."
       },
       "nothingLost": "Niente viene perso: ciò che è in corso ha due minuti per terminare, e ciò che rimane prosegue una volta che Bragnan è tornato.",
-      "busy": "Un altro lavoro è in esecuzione. Aspetta che sia terminato.",
       "needsManager": "Serve il manager, che questa installazione non ha.",
       "silent": "Il manager non risponde. Controlla che il suo contenitore sia in esecuzione.",
       "rootless": "Docker funziona senza root qui: il manager potrebbe non riavviare la macchina. Fallo dalla console del server.",

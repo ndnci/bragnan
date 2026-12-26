@@ -5328,7 +5328,6 @@
     "availableMany": "Bragnan {version} är tillgänglig, {count} versioner efter din. Ändringsloggen för varje version anger vad den ändrar.",
     "noBundle": "Denna version listar inte sina distributionsfiler: uppdatera manuellt.",
     "managerSilent": "Hanteraren svarar inte. Kontrollera att dess container kör.",
-    "managerBusy": "Ett annat jobb körs. Vänta tills det är klart.",
     "updateTitle": "Uppdatera till {version}",
     "managerIntro": "Hanteraren säkerhetskopierar, uppdaterar, kontrollerar att den nya versionen svarar och går tillbaka om den inte gör det.",
     "updateNow": "Uppdatera",
@@ -8587,7 +8586,6 @@
       "limit": "{most} som mest.",
       "unlimited": "Utan gräns.",
       "chosen": "Valt här.",
-      "busy": "Ett annat jobb körs. Vänta tills det är klart.",
       "change": "Ändra",
       "changeOf": "Ändra minnet för: {name}",
       "most": "Högst så mycket minne",
@@ -8616,7 +8614,6 @@
       "title": "Säkerhetskopior",
       "intro": "Databasen, filerna och, när säkerhetskopior är krypterade, valvnyckeln.",
       "now": "Säkerhetskopiera nu",
-      "busy": "Ett annat jobb körs. Vänta tills det är klart.",
       "last": "Senaste säkerhetskopia: {time}, {size}.",
       "encrypted": "Krypterad, med valvnyckeln.",
       "plain": "Inte krypterad: behåll en kopia av valvnyckeln (secrets/master.key) själv.",
@@ -8696,7 +8693,12 @@
       "restoring": {
         "verifying": "Kontrollerar att säkerhetskopian är komplett",
         "going_back": "Bragnan startade inte med den: det som fanns innan kommer tillbaka"
-      }
+      },
+      "busy": "”{job}” körs. Vänta tills det är klart.",
+      "see": "Se framsteget",
+      "happened": "Se vad som hände",
+      "last": "Senaste jobbet: ”{job}”, avslutades {when}.",
+      "lastFailed": "Senaste jobbet: ”{job}” misslyckades, {when}."
     },
     "restart": {
       "title": "Omstart",
@@ -8714,7 +8716,6 @@
         "what": "Hela maskinen startar om, med allt annat som körs på den. Bragnan startar igen med den, vanligtvis inom några minuter. Om det inte gör det, kan endast serverns eller dess värdkonsol hjälpa."
       },
       "nothingLost": "Inget går förlorat: det som pågår har två minuter på sig att avslutas, och det som är kvar fortsätter när Bragnan är tillbaka.",
-      "busy": "Ett annat jobb körs. Vänta tills det är klart.",
       "needsManager": "Kräver hanteraren, som denna installation inte har.",
       "silent": "Hanteraren svarar inte. Kontrollera att dess container körs.",
       "rootless": "Docker körs utan root här: hanteraren kanske inte kan starta om maskinen. Gör det från serverns konsol.",
