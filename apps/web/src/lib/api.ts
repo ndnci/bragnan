@@ -375,15 +375,17 @@ export function useRequest(id: string | undefined) {
 /** A list of requests cuts the longest questions there. */
 const QUESTION_CUT = 300;
 
+/** Whether a list may have kept only the start of what was asked. */
+export const isCut = (question: string) => [...question].length >= QUESTION_CUT;
+
 /** What was asked, whole: a request opened from a list only came with the start of it. */
 export function useWholeQuestion(id: string, question: string, needed: boolean): string {
-  const cut = [...question].length >= QUESTION_CUT;
-  return useRequest(needed && cut ? id : undefined).data?.question ?? question;
+  return useRequest(needed && isCut(question) ? id : undefined).data?.question ?? question;
 }
 
 /** The same, to copy it: read at once, and only when it is cut. */
 export async function wholeQuestion(id: string, question: string): Promise<string> {
-  if ([...question].length < QUESTION_CUT) return question;
+  if (!isCut(question)) return question;
   const whole = await unwrap(api.GET("/api/v1/runs/{id}", { params: { path: { id } } }));
   return whole.question ?? question;
 }

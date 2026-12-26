@@ -12349,6 +12349,8 @@
   },
   "message": {
     "options": "Opties voor dit bericht",
+    "whole": "Bekijk het volledige bericht",
+    "yours": "Uw verzoek",
     "delete": "Verwijderen",
     "sure": "Dit verzoek verwijderen?",
     "about": "Jouw bericht, het antwoord en de stappen worden definitief verwijderd. Wat het heeft gemaakt, zoals bestanden of taken, en wat ik ervan onthoud, blijft behouden.",

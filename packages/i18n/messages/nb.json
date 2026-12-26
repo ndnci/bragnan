@@ -12349,6 +12349,8 @@
   },
   "message": {
     "options": "Alternativer for denne meldingen",
+    "whole": "Se hele meldingen",
+    "yours": "Din forespørsel",
     "delete": "Slett",
     "sure": "Slette denne forespørselen?",
     "about": "Meldingen din, svaret og trinnene slettes permanent. Hva den har laget, som filer eller oppgaver, og hva jeg husker fra den, blir værende.",

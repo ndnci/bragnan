@@ -12349,6 +12349,8 @@
   },
   "message": {
     "options": "Tämän viestin asetukset",
+    "whole": "Näe koko viesti",
+    "yours": "Pyyntösi",
     "delete": "Poista",
     "sure": "Poistetaanko tämä pyyntö?",
     "about": "Viestisi, sen vastaus ja sen vaiheet poistetaan lopullisesti. Mitä se loi, kuten tiedostot tai tehtävät, ja mitä muistan siitä, säilyvät.",

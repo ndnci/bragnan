@@ -12349,6 +12349,8 @@
   },
   "message": {
     "options": "Indstillinger for denne besked",
+    "whole": "Se hele beskeden",
+    "yours": "Din anmodning",
     "delete": "Slet",
     "sure": "Slet denne anmodning?",
     "about": "Din besked, dens svar og dens trin slettes permanent. Det, den oprettede, såsom filer eller opgaver, og hvad jeg husker fra den, forbliver.",
