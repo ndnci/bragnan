@@ -290,6 +290,7 @@ export const settingsTabs: SettingsTab[] = [
       "options.units.feature_read_scans",
       "options.units.feature_office_files",
       "options.units.feature_outside_media",
+      "options.units.feature_import_assistant",
     ],
   },
   {

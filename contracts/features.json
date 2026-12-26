@@ -131,6 +131,16 @@
       "switch": "own",
       "default": true,
       "section": "features"
+    },
+    {
+      "id": "import_assistant",
+      "name": "Moving in with the help of the assistant",
+      "about": "Over SSH, Bragnan looks at a person's old server, brings what it finds and compares",
+      "group": "work",
+      "switch": "own",
+      "default": true,
+      "section": "features",
+      "tools": ["old_server_look", "old_server_change", "old_server_fetch", "old_server_leave"]
     }
   ]
 }

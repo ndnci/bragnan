@@ -301,6 +301,13 @@ async fn load_context(
         Some(crate::introduction::INTRODUCTION) => Some(runs::answers_before(&mut tx, run).await?),
         _ => None,
     };
+    let moving = match run.purpose.as_deref() {
+        Some(crate::moving::MOVING) => {
+            let server = crate::imports::remote::of_conversation(&mut tx, run.conversation_id).await?;
+            Some(crate::moving::told(server.as_ref()))
+        }
+        _ => None,
+    };
     let private = run.private.as_deref().and_then(Private::parse);
     // A skill may be about the person, or learned from what they do.
     let skills = match private {
@@ -410,6 +417,7 @@ async fn load_context(
     }
     let guide = match run.purpose.as_deref() {
         Some(crate::requests::FIND) => Some(crate::requests::FINDING.to_owned()),
+        Some(crate::moving::MOVING) => moving,
         _ if run.handed_by.is_some() => Some(together::HANDED.to_owned()),
         other => Screen::of(other)
             .map(Screen::guide)
@@ -1190,9 +1198,11 @@ async fn work(
     // The only tools of a request made for one thing.
     let alone: Option<&[&str]> = match run.purpose.as_deref() {
         Some(crate::requests::FIND) => Some(&crate::requests::FINDING_TOOLS),
+        Some(crate::moving::MOVING) => Some(&crate::moving::TOOLS),
         other => (Screen::of(other).is_some() || Wanted::of(other).is_some()).then_some([].as_slice()),
     };
     let introducing = run.purpose.as_deref() == Some(crate::introduction::INTRODUCTION);
+    let moving = run.purpose.as_deref() == Some(crate::moving::MOVING);
     // Nothing about the person is saved before the assistant said a word to them.
     let answered = introducing && {
         let mut tx = db.scoped(scope).await.map_err(retry)?;
@@ -1210,6 +1220,7 @@ async fn work(
             let kept = tools.for_private(p, attached);
             Some(alone.map_or(kept.clone(), |names| kept.only(names)))
         }
+        None if moving => Some(tools.only(&crate::moving::TOOLS)),
         None if introducing && !answered => Some(tools.without_saving()),
         None => None,
     };
@@ -1219,7 +1230,11 @@ async fn work(
     let all_names = tools.names();
     let initial = tools.sandbox_initial();
     let on = features::read(db, scope, initial).await.map_err(retry)?;
-    let mine = every_tool.for_features(on);
+    let mut here = every_tool.for_features(on);
+    if !moving {
+        // A person's old server is reached from the conversation that has its key, and from no other.
+        here = here.without(&crate::tools::old_server::ALL);
+    }
     // Requests that work together (ADR-0173): not private ones, nor when the person turned it off.
     let (apart, beside) = {
         let mut tx = db.scoped(scope).await.map_err(retry)?;
@@ -1228,7 +1243,7 @@ async fn work(
         tx.commit().await.map_err(retry_db)?;
         (apart, beside)
     };
-    let tools = &mine.without(apart);
+    let tools = &here.without(apart);
 
     let chosen = match chosen_model(db, scope, &run).await? {
         Ok(c) => c,
@@ -1324,6 +1339,9 @@ async fn work(
     }
     if main_tools {
         together::bring(&mut offered, beside, |name| tools.get(name).is_some());
+    }
+    if moving && main_tools {
+        offered.extend(tools.names().into_iter().map(str::to_owned));
     }
     // Attachments of this message or an earlier one say to read them with this tool.
     if can_read && ctx.history.iter().any(|m| m.text_content().contains(READ_FILE)) {

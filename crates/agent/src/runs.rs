@@ -88,6 +88,7 @@ pub struct Run {
     /// How its conversation is private (`with_memory`, `blank`), if it is.
     pub private: Option<String>,
     /// `find`: it looks for past requests of the person (ADR-0119). `introduction`: the first conversation.
+    /// `moving`: it takes care of their old server (ADR-0181).
     pub purpose: Option<String>,
     /// The person's other requests give way to it (ADR-0172).
     pub urgent: bool,
@@ -253,6 +254,9 @@ pub struct StartRun {
     pub introduction: bool,
     /// Another request of the person hands it this work (ADR-0173): the words are the assistant's.
     pub handed: Option<crate::together::Handed>,
+    /// It takes care of this server, whose key was checked (`crate::moving`), in a conversation of its own. What
+    /// follows there does too, until the key is deleted.
+    pub moving: Option<Uuid>,
 }
 
 /// Checks the budget and the time a person gives a request.
@@ -407,12 +411,19 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
         (None, false) => None,
     };
     let private = existing.map_or(input.private, |(_, private)| private);
+    let moving = match existing {
+        _ if input.moving.is_some() => true,
+        Some((id, None)) => crate::moving::goes_on(&mut tx, id).await?,
+        _ => false,
+    };
     let purpose = if input.finding {
         Some(crate::requests::FIND)
     } else if let Some(screen) = input.arranging {
         Some(screen.purpose())
     } else if let Some(wanted) = input.notes {
         Some(wanted.purpose())
+    } else if moving {
+        Some(crate::moving::MOVING)
     } else if private.is_some() || input.automation.is_some() || input.research || input.handed.is_some() {
         // Nothing is kept of a private request, and the others have a work of their own
         None
@@ -452,6 +463,10 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
                 id
             }
         };
+
+    if let Some(server) = input.moving {
+        crate::imports::remote::give(&mut tx, server, conversation_id).await?;
+    }
 
     let message_id = new_id();
     // A private request belongs to no topic.
@@ -1535,6 +1550,8 @@ pub struct Controls {
     /// The person asked for what it has: it writes its conclusion.
     pub conclude: bool,
     pub research: bool,
+    /// It moves the person in from another assistant: as long as a deep research.
+    pub moving: bool,
     /// How many times the person gave it the limits of the instance again.
     pub rounds: u32,
     /// The time the person gave it, in minutes.
@@ -1548,7 +1565,7 @@ impl Controls {
     /// one), once more for each time the person gave them again; the time the person gave it
     /// replaces the instance's.
     pub fn limits(&self, of: &RequestLimits) -> RunLimits {
-        let base = of.of(self.research);
+        let base = of.of(self.research || self.moving);
         let times = self.rounds.saturating_add(1);
         RunLimits {
             turns: base.turns.saturating_mul(times),
@@ -1561,24 +1578,36 @@ impl Controls {
     }
 }
 
-type ControlRow = (bool, bool, bool, Option<String>, i16, Option<i32>, i64);
+type ControlRow = (
+    bool,
+    bool,
+    bool,
+    Option<String>,
+    i16,
+    Option<i32>,
+    i64,
+    Option<String>,
+);
 
 pub async fn controls(db: &Db, scope: Scope, id: Uuid) -> Result<Controls, Error> {
     let mut tx = db.scoped(scope).await?;
-    let (cancel, pause, conclude, research, rounds, minutes, worked_ms): ControlRow = sqlx::query_as(
-        "SELECT cancel_requested, pause_requested, conclude, research, rounds, time_limit_min, worked_ms
+    let (cancel, pause, conclude, research, rounds, minutes, worked_ms, purpose): ControlRow =
+        sqlx::query_as(
+            "SELECT cancel_requested, pause_requested, conclude, research, rounds, time_limit_min, worked_ms,
+                purpose
          FROM runs WHERE id = $1",
-    )
-    .bind(id)
-    .fetch_one(&mut *tx)
-    .await
-    .map_err(db_err)?;
+        )
+        .bind(id)
+        .fetch_one(&mut *tx)
+        .await
+        .map_err(db_err)?;
     tx.commit().await.map_err(db_err)?;
     Ok(Controls {
         cancel,
         pause,
         conclude,
         research: matches!(research.as_deref(), Some("person" | "agent")),
+        moving: purpose.as_deref() == Some(crate::moving::MOVING),
         rounds: u32::try_from(rounds).unwrap_or(0),
         minutes: minutes.and_then(|m| u32::try_from(m).ok()),
         worked_ms,

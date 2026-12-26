@@ -1896,7 +1896,11 @@
         "first_click": "Zuerst klicken",
         "first_type": "Zuerst schreiben",
         "first_keys": "Zuerst diese Tasten drücken",
-        "first_scroll": "Zuerst scrollen"
+        "first_scroll": "Zuerst scrollen",
+        "server": "Server",
+        "folder_to_bring": "Zu bringender Ordner",
+        "command": "Befehl",
+        "command_input": "Was der Befehl empfängt"
       },
       "oneByOne": "Eins nach dem anderen beantworten",
       "together": "Alle auf einmal beantworten ({count})",
@@ -8227,7 +8231,8 @@
       "khoj": "Khoj",
       "goose": "Goose",
       "jan": "Jan",
-      "chatbox": "Chatbox"
+      "chatbox": "Chatbox",
+      "other": "Ein anderer Assistent"
     },
     "status": {
       "previewed": "Wartet auf dich",
@@ -8318,6 +8323,11 @@
         "hint": "Es befindet sich noch im ursprünglichen Archiv.",
         "gone": "Das ursprüngliche Archiv wurde gelöscht: Lade es erneut hoch, um dies zu importieren.",
         "run": "Jetzt importieren"
+      },
+      "keys": {
+        "choose": "Wähle die zu behaltenden Schlüssel",
+        "keep": "Behalte diese Schlüssel",
+        "none": "Wähle mindestens einen Schlüssel aus."
       }
     },
     "outcomes": {
@@ -8465,7 +8475,8 @@
         "zeroclaw": "ZeroClaw (~/.zeroclaw)",
         "nullclaw": "NullClaw (~/.nullclaw)",
         "picoclaw": "PicoClaw (~/.picoclaw)",
-        "path": "Ein anderer Ordner"
+        "path": "Ein anderer Ordner",
+        "unknown": "Ich weiß es nicht, oder ein anderer Assistent"
       },
       "path": "Ordner",
       "pathHint": "Absolut oder ab dem Home-Verzeichnis (~/…).",
@@ -8476,7 +8487,8 @@
         "title": "Diesen Schlüssel auf dem Server erlauben",
         "intro": "Füge diese Zeile als eine Zeile zu ~/.ssh/authorized_keys von {user} auf dem Server hinzu.",
         "until": "Gültig bis {time}",
-        "restricted": "Die Zeile erlaubt dem Schlüssel nur eins: diesen Ordner zu archivieren. Kein Terminal, keine Weiterleitung, und nach dem Datum oben lehnt der Server ihn ab. Entferne die Zeile, wenn der Import fertig ist."
+        "restricted": "Die Zeile erlaubt dem Schlüssel nur eins: diesen Ordner zu archivieren. Kein Terminal, keine Weiterleitung, und nach dem Datum oben lehnt der Server ihn ab. Entferne die Zeile, wenn der Import fertig ist.",
+        "open": "Diese Zeile erlaubt Bragnan, Befehle als {user} bis zum obigen Datum auszuführen. Kein Terminal, keine Weiterleitung. Entferne die Zeile, sobald sie erledigt ist."
       },
       "copy": "Kopieren",
       "copied": "Kopiert",
@@ -8504,8 +8516,53 @@
         "remote_failed": "Der Ordner konnte auf dem Server nicht archiviert werden. Prüfe, ob er existiert und dieses Konto ihn lesen kann.",
         "too_large": "Der Ordner ist größer, als diese Instanz annimmt.",
         "timeout": "Das Holen des Ordners hat zu lange gedauert.",
-        "not_waiting": "Dieser Import wartet nicht mehr auf seinen Ordner. Fang neu an."
-      }
+        "not_waiting": "Dieser Import wartet nicht mehr auf seinen Ordner. Fang neu an.",
+        "one_at_a_time": "Bragnan kümmert sich bereits um einen Server. Warte, bis es fertig ist, oder stoppe es."
+      },
+      "way": {
+        "title": "Wer die Arbeit erledigt",
+        "simple": {
+          "name": "Ich weiß, wo es ist",
+          "about": "Der Server archiviert den von dir benannten Ordner und sonst nichts. Du siehst, was darin ist, bevor etwas importiert wird."
+        },
+        "assistant": {
+          "name": "Bragnan bitten, sich darum zu kümmern",
+          "about": "Bragnan schaut auf den Server, findet den Assistenten, bringt, was er hat, prüft, ob nichts fehlt, und bietet dann an, ihn zu pausieren."
+        }
+      },
+      "freedom": {
+        "title": "Was Bragnan auf diesem Server ändern darf",
+        "ask": {
+          "name": "Frage mich, bevor du etwas änderst.",
+          "about": "Anschauen und Herüberholen geschehen ohne dich. Jeder Befehl, der mehr tut, wird dir vollständig angezeigt und wartet auf deine Antwort.",
+          "care": "Tu dies nur auf einem eigenen Server. Für höchstens einen Tag erlaubt dieser Schlüssel Bragnan, dort Befehle als das von dir genannte Konto auszuführen."
+        },
+        "alone": {
+          "name": "Einfache Dinge allein erledigen",
+          "about": "Den alten Assistenten pausieren, neu starten, seinen eigenen Export, einen neuen Ordner oder eine Kopie, die nichts ersetzt, geschehen ohne Nachfrage. Alles andere wartet noch auf deine Antwort.",
+          "care": "Tu dies nur auf einem eigenen Server. Für höchstens einen Tag erlaubt dieser Schlüssel Bragnan, dort Befehle als das von dir genannte Konto auszuführen, und es darf den alten Assistenten ohne deine Zustimmung pausieren."
+        }
+      },
+      "start": {
+        "title": "Bragnan starten lassen",
+        "reading": "Bragnan kümmert sich um {where}",
+        "go": "Starten",
+        "offer": "Bragnan bitten, sich darum zu kümmern",
+        "intro": {
+          "ask": "Es öffnet sich eine Unterhaltung, in der du jeden Schritt siehst. Bragnan fragt dich, bevor es etwas auf dem Server ändert und bevor es den alten Assistenten pausiert. Es hat keinen Grund, dort etwas zu löschen: Sag Nein, wenn es fragt.",
+          "alone": "Es öffnet sich eine Unterhaltung, in der du jeden Schritt siehst. Bragnan pausiert, startet neu und exportiert den alten Assistenten ohne Nachfrage; alles andere wartet auf deine Antwort. Es hat keinen Grund, dort etwas zu löschen: Sag Nein, wenn es fragt."
+        },
+        "ask": "Hol mich vom Assistenten auf meinem Server {host} in {path} herüber: Schau, was er hat, bring es hierher, prüf, ob nichts fehlt, und sag mir dann, was noch zu tun ist.",
+        "askUnknown": "Hol mich vom Assistenten auf meinem Server {host} herüber: Find ihn, schau, was er hat, bring es hierher, prüf, ob nichts fehlt, und sag mir dann, was noch zu tun ist."
+      },
+      "working": {
+        "title": "Bragnan kümmert sich um {where}",
+        "about": "Sein Schlüssel wird gelöscht, wenn es fertig ist, wenn du es stoppst oder nach einem Tag.",
+        "open": "Unterhaltung öffnen",
+        "stop": "Stoppen und Schlüssel löschen",
+        "stopConfirm": "Bragnan kann diesen Server nicht mehr erreichen. Was es bereits herübergeholt hat, bleibt hier, und was es dort geändert hat, bleibt wie es ist."
+      },
+      "noPasswordAssistant": "Der Schlüssel gilt einen Tag und wird gelöscht, sobald Bragnan fertig ist. Es wird kein Passwort verlangt."
     },
     "statusInfo": {
       "previewed": "Das Archiv wurde gelesen. Importiert wird erst, wenn du auswählst, was bleibt.",
@@ -10171,7 +10228,11 @@
       "app_from_answer": "App aus einer Antwort erstellen",
       "app_page_apis": "APIs anzeigen, die eine App benötigt",
       "app_page_connect": "App mit einer API verbinden",
-      "delete_requests": "Anfragen löschen"
+      "delete_requests": "Anfragen löschen",
+      "old_server_look": "Alten Server ansehen",
+      "old_server_change": "Etwas auf dem alten Server ändern",
+      "old_server_fetch": "Einen Ordner vom alten Server holen",
+      "old_server_leave": "Alten Server verlassen"
     },
     "about": {
       "addresses_create": "Legt einen Alias oder eine temporäre Adresse an, die bei dir ankommt.",
@@ -10309,7 +10370,11 @@
       "app_from_answer": "Verwandelt eine Antwort mit Einstellungen oder Schaltflächen in eine eigene App.",
       "app_page_apis": "Prüft, welche APIs deine Apps benötigen und welche deiner Verbindungen passen.",
       "app_page_connect": "Wählt, über welche deiner API-Verbindungen eine App läuft.",
-      "delete_requests": "Löscht von dir ausgewählte vergangene Anfragen zusammen mit ihren Antworten."
+      "delete_requests": "Löscht von dir ausgewählte vergangene Anfragen zusammen mit ihren Antworten.",
+      "old_server_look": "Führt einen Befehl aus, der auf dem Server, von dem du umziehst, nur liest.",
+      "old_server_change": "Führt nach deiner Antwort einen anderen Befehl auf dem Server aus, von dem du umziehst.",
+      "old_server_fetch": "Holt den Ordner deines alten Assistenten und importiert ihn, außer seinen Schlüsseln.",
+      "old_server_leave": "Löscht den Schlüssel des Servers, von dem du umziehst."
     },
     "details": {
       "addresses_create": "Legt eine Adresse auf der Domain dieses Servers an, die bei deiner Hauptadresse ankommt: einen Alias mit einem Namen deiner Wahl oder eine temporäre Adresse mit zufälligem Namen, etwa für eine Anmeldung. Eine temporäre Adresse empfängt nur für die angegebene Zeit, von einer Stunde bis zu {$addressDays} Tagen. Du genehmigst jede Adresse, bevor es sie gibt.",
@@ -10447,7 +10512,11 @@
       "app_from_answer": "Behält eine frühere Antwort des Gesprächs Wort für Wort als Seite einer App, wenn du darum bittest. Es ist ein Entwurf, den nur du siehst: Vor der Installation wirst du gefragt, und deine Schlüssel sind nie darin.",
       "app_page_apis": "Listet die APIs auf, die die Seiten deiner installierten Apps lesen oder an die sie senden, was sie dort abfragen, und deine Verbindungen zu denselben APIs. Es sieht deine Schlüssel nie und ändert nichts.",
       "app_page_connect": "Richtet eine installierte App mit einer deiner eigenen Verbindungen ein, nur zu der API, für die diese App erstellt wurde. Du gibst es zuerst frei, es sei denn, du hast anders entschieden; dein Schlüssel bleibt in deinem Tresor, und du kannst auf dem Bildschirm der App eine andere Verbindung wählen.",
-      "delete_requests": "Löscht die Anfragen, die du zum Löschen aufforderst, zum Beispiel die Kopien einer Anfrage, die du mehrfach gesendet hast, jeweils mit Antwort und Schritten. Dies ist endgültig, und es zeigt dir zuerst die Liste. Was sie erstellt haben, wie Dateien oder Aufgaben, und deine Erinnerungen bleiben erhalten. Es kann nicht die Anfrage löschen, die es gerade beantwortet, noch eine, die noch in Arbeit ist."
+      "delete_requests": "Löscht die Anfragen, die du zum Löschen aufforderst, zum Beispiel die Kopien einer Anfrage, die du mehrfach gesendet hast, jeweils mit Antwort und Schritten. Dies ist endgültig, und es zeigt dir zuerst die Liste. Was sie erstellt haben, wie Dateien oder Aufgaben, und deine Erinnerungen bleiben erhalten. Es kann nicht die Anfrage löschen, die es gerade beantwortet, noch eine, die noch in Arbeit ist.",
+      "old_server_look": "Listet Ordner auf, liest Dateien und Protokolle und fragt die Dienste und den alten Assistenten, wie es ihnen geht, auf dem Server, dessen Schlüssel du beim Import angegeben hast. Nur Befehle einer geschlossenen Liste, die lesen und nichts ändern. Dateien mit Schlüsseln und Passwörtern werden nie gelesen, und was in einer Antwort danach aussieht, wird ausgeblendet. Es ist nur in der Unterhaltung vorhanden, die du beim Import gestartet hast, bis sein Schlüssel gelöscht wird, nach höchstens einem Tag.",
+      "old_server_change": "Führt einen Befehl aus, der nicht auf der Liste derer steht, die nur lesen: den alten Assistenten pausieren, neu starten, seinen Export oder etwas anderes. Du liest zuerst den gesamten Befehl, und jeder wartet auf deine Antwort, es sei denn, du hast Bragnan erlaubt, beim Erstellen des Schlüssels selbstständig zu pausieren, neu zu starten, zu exportieren und zu kopieren. Was es dort tut, kann von Bragnan nicht rückgängig gemacht werden. Es werden höchstens {$oldServerCommands} Befehle auf einem Server ausgeführt.",
+      "old_server_fetch": "Archiviert einen Ordner des alten Servers, holt ihn per SSH hierher und importiert ihn: Erinnerungen, Unterhaltungen, Skills, Dateien, Aufgaben und Automatisierungen, die pausiert bleiben. Die gefundenen Schlüssel und Passwörter warten auf dem Importbildschirm auf dich. Alles, was es herübergeholt hat, kann von diesem Bildschirm aus wieder vollständig entfernt werden.",
+      "old_server_leave": "Beendet die Arbeit auf dem alten Server und löscht seinen Schlüssel von Bragnan. Nichts dort kann mehr erreicht werden, es sei denn, du erstellst einen weiteren Schlüssel im Import."
     }
   },
   "notFound": {
@@ -11363,6 +11432,12 @@
         "about": "Jede Person kann eine Zusammenfassung ihres Tages zu einer selbst gewählten Zeit anfordern. Es wird nichts an jemanden gesendet, der es nicht aktiviert hat.",
         "value_on": "Ein: Jede Person kann ihr eigenes in Mein Bragnan, Morgenbriefing aktivieren",
         "value_off": "Aus: Niemand erhält eines, und eingerichtete warten"
+      },
+      "feature_import_assistant": {
+        "name": "Umzug mit Hilfe des Assistenten",
+        "about": "Beim Import kann eine Person Bragnan erlauben, sich per SSH um den Server ihres alten Assistenten zu kümmern, mit einem Schlüssel, der einen Tag lang gültig ist. Es fragt sie, bevor es dort etwas ändert, es sei denn, sie lassen es die einfachen Dinge allein erledigen. Das Abrufen eines Ordners per SSH bleibt in beiden Fällen möglich.",
+        "value_on": "Ein: im Import angeboten",
+        "value_off": "Aus: ein Ordner kann weiterhin abgerufen werden"
       }
     },
     "amounts": {
