@@ -2429,6 +2429,15 @@
         "way_out": "Den internetudgang, der er valgt til API'er, lod intet slippe igennem. Kontrollér den, eller slå den fra, under Internetudgange.",
         "address_refused": "Denne API afviser serverens adresse. En internetudgang kan hjælpe: vælg en til API'er under Internetudgange."
       }
+    },
+    "media": {
+      "video": "Video på {name}",
+      "sound": "At lytte til på {name}",
+      "link": "På {name}",
+      "play": "Afspil her",
+      "stop": "Luk afspilleren",
+      "open": "Åbn på {name}",
+      "before": "Der kræves ikke noget af {name}, før du trykker på “{play}”. Derefter modtager den din adresse og adressen på denne Bragnan."
     }
   },
   "memory": {
@@ -10977,6 +10986,11 @@
         "about": "Offentlige nøgler fra udgivere. Apps signeret med en af dem markeres som betroede.",
         "example": "base64 public key"
       },
+      "video_sites": {
+        "name": "PeerTube-servere",
+        "about": "Videoer fra disse servere afspilles inde i et svar efter et klik. Enhver anden PeerTube-video forbliver et link. Navngiv kun servere, du stoler på: deres side vises der.",
+        "example": "video.example.org"
+      },
       "update_channel": {
         "name": "Tilbudte versioner",
         "about": "Betaversioner kommer tidligere og kan stadig have problemer.",
@@ -11246,6 +11260,12 @@
         "about": "En knap ved siden af hvert svar laver et link, der viser en kopi af det, eller af hele samtalen, til alle, der har linket, uden en konto. Det kræver en rolle, der må dele via link.",
         "value_on": "Til: personer, hvis rolle tillader det, kan oprette links",
         "value_off": "Fra: der oprettes intet link, og allerede oprettede links åbner intet"
+      },
+      "feature_outside_media": {
+        "name": "Videoer og lyde fra andre websteder",
+        "about": "Et link til YouTube, Vimeo, Dailymotion, SoundCloud eller Spotify afspilles inde i svaret. Webstedet bliver ikke bedt om noget, før personen trykker på “Afspil her”; det modtager derefter deres adresse. PeerTube fungerer også på de servere, der er angivet under Netværk og tillid.",
+        "value_on": "Til: et sådant link har en “Afspil her”-knap",
+        "value_off": "Fra: et sådant link forbliver et link"
       },
       "feature_read_scans": {
         "name": "Læsning af scanninger og fotos",

@@ -2429,6 +2429,15 @@
         "way_out": "API'ler için seçilen internet çıkışı hiçbir şeyi geçirmedi. İnternet çıkışları bölümünde kontrol edin veya kapatın.",
         "address_refused": "Bu API, sunucunun adresini reddediyor. Bir internet çıkışı yardımcı olabilir: İnternet çıkışları bölümünde API'ler için bir tane seçin."
       }
+    },
+    "media": {
+      "video": "{name} üzerinde video",
+      "sound": "{name} üzerinde dinlemek için",
+      "link": "{name} üzerinde",
+      "play": "Burada oynat",
+      "stop": "Oynatıcıyı kapat",
+      "open": "{name} üzerinde aç",
+      "before": "{name}'den, “{play}” düğmesine basmanıza kadar hiçbir şey istenmez. Ardından, sizin adresinizi ve bu Bragnan'ınkini alır."
     }
   },
   "memory": {
@@ -10977,6 +10986,11 @@
         "about": "Yayıncıların genel anahtarları. Bunlardan biriyle imzalanmış uygulamalar güvenilir olarak işaretlenir.",
         "example": "base64 genel anahtar"
       },
+      "video_sites": {
+        "name": "PeerTube sunucuları",
+        "about": "Bu sunucuların videoları, bir tıklamadan sonra bir yanıtın içinde oynar. Diğer tüm PeerTube videoları bağlantı olarak kalır. Yalnızca güvendiğiniz sunucuları adlandırın: sayfaları orada gösterilir.",
+        "example": "video.example.org"
+      },
       "update_channel": {
         "name": "Sunulan sürümler",
         "about": "Beta sürümleri daha erken gelir ve hala sorunları olabilir.",
@@ -11246,6 +11260,12 @@
         "about": "Her cevabın yanındaki bir düğme, bağlantıya sahip olan herkese, hesap açmadan, cevabın veya tüm konuşmasının bir kopyasını gösteren bir bağlantı oluşturur. Bağlantı ile paylaşma izni olan bir role ihtiyaç duyar.",
         "value_on": "Açık: rolü izin veren kişiler bağlantı oluşturabilir",
         "value_off": "Kapalı: hiçbir bağlantı oluşturulmaz ve daha önce oluşturulanlar hiçbir şey açmaz"
+      },
+      "feature_outside_media": {
+        "name": "Diğer sitelerin videoları ve sesleri",
+        "about": "YouTube, Vimeo, Dailymotion, SoundCloud veya Spotify'a bir bağlantı, yanıtın içinde oynar. Kişi “Burada oynat” düğmesine basmadan önce siteden hiçbir şey istenmez; ardından adresini alır. PeerTube da, Ağ ve güven bölümünde adlandırılan sunucularda çalışır.",
+        "value_on": "Açık: böyle bir bağlantının “Burada oynat” düğmesi vardır.",
+        "value_off": "Kapalı: böyle bir bağlantı bağlantı olarak kalır."
       },
       "feature_read_scans": {
         "name": "Tarama ve fotoğrafları okuma",

@@ -51,6 +51,11 @@ its Conventional Commits.
   and what you have not read in Bragnan, and one thing more in your own words, such as the weather. Turn it on in **My Bragnan → Morning
   brief**, at the first visit, or by asking for it. It only reads, and nothing is sent before you turn it on. In the terminal: `bragnan brief`.
 
+### Videos and sounds in an answer
+- **A link to YouTube, Vimeo, Dailymotion, SoundCloud or Spotify plays inside the answer**, on the web and on the phone, once you press
+  **Play here**. The site is asked for nothing before that. PeerTube works too, on the servers an administrator names. It can be turned
+  off for everyone in **Administration → Features**.
+
 ### Sharing an answer
 - **A link that shows an answer, or the whole conversation, to someone without an account**, with its charts and tables. **Share by link…** is
   beside the copy button. It shows a copy made at that moment, for 1 to 90 days or until you stop it, without your files nor what your

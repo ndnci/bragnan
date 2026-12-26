@@ -286,6 +286,7 @@ export const settingsTabs: SettingsTab[] = [
       "options.units.feature_morning_brief",
       "options.units.feature_read_scans",
       "options.units.feature_office_files",
+      "options.units.feature_outside_media",
     ],
   },
   {
@@ -483,6 +484,7 @@ export const settingsTabs: SettingsTab[] = [
       "options.units.private_vaults",
       "options.units.private_ssh",
       "options.units.app_registries",
+      "options.units.video_sites",
       "options.units.app_publishers",
       "options.units.trusted_proxies",
     ],

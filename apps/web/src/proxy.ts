@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { hostName, mainFor, redirectTarget } from "@/lib/hostRedirect";
+import { playerFrames } from "@/lib/playerFrames";
 
 const apiUrl = process.env.BRAGNAN_API_URL ?? "http://127.0.0.1:8080";
 
@@ -53,8 +54,9 @@ export async function proxy(request: NextRequest) {
     "font-src 'self'",
     // The pictures inside a 3D model are read from the page's own memory (ADR-0112).
     "connect-src 'self' blob:",
-    // File previews come from the API on the same origin.
-    "frame-src 'self'",
+    // File previews come from the API on the same origin; the players of other platforms are those of the
+    // contract (ADR-0180), opened by a click.
+    ["frame-src 'self'", ...(await playerFrames(apiUrl))].join(" "),
     "worker-src 'self'",
     "manifest-src 'self'",
     "object-src 'none'",

@@ -2429,6 +2429,15 @@
         "way_out": "Internetutgången som valts för API:er släppte inte igenom något. Kontrollera den, eller stäng av den, under Internetutgångar.",
         "address_refused": "Detta API nekar serverns adress. En internetutgång kan hjälpa: välj en för API:er under Internetutgångar."
       }
+    },
+    "media": {
+      "video": "Video på {name}",
+      "sound": "Att lyssna på på {name}",
+      "link": "På {name}",
+      "play": "Spela här",
+      "stop": "Stäng spelaren",
+      "open": "Öppna på {name}",
+      "before": "Inget förfrågas av {name} förrän du trycker på ”{play}”. Den tar då emot din adress och denna Bragnans adress."
     }
   },
   "memory": {
@@ -10977,6 +10986,11 @@
         "about": "Publika nycklar för utgivare. Appar signerade med en av dem markeras som betrodda.",
         "example": "base64 public key"
       },
+      "video_sites": {
+        "name": "PeerTube-servrar",
+        "about": "Videor från dessa servrar spelas upp i ett svar, efter ett klick. Alla andra PeerTube-videor förblir en länk. Namnge endast servrar du litar på: deras sida visas där.",
+        "example": "video.example.org"
+      },
       "update_channel": {
         "name": "Erbjudna versioner",
         "about": "Betaversioner kommer tidigare och kan fortfarande ha problem.",
@@ -11246,6 +11260,12 @@
         "about": "En knapp bredvid varje svar skapar en länk som visar en kopia av svaret, eller av hela konversationen, för alla som har länken, utan att de behöver ett konto. Det kräver en roll som får dela via länk.",
         "value_on": "På: personer vars roll tillåter det kan skapa länkar",
         "value_off": "Av: ingen länk skapas, och redan skapade länkar öppnar inget"
+      },
+      "feature_outside_media": {
+        "name": "Videor och ljud från andra webbplatser",
+        "about": "En länk till YouTube, Vimeo, Dailymotion, SoundCloud eller Spotify spelas upp i svaret. Webbplatsen tillfrågas inte om något innan personen trycker på ”Spela här”; den får då deras adress. PeerTube fungerar också, på servrarna som anges under Nätverk och förtroende.",
+        "value_on": "På: en sådan länk har en ”Spela här”-knapp",
+        "value_off": "Av: en sådan länk förblir en länk"
       },
       "feature_read_scans": {
         "name": "Läsa skanningar och foton",

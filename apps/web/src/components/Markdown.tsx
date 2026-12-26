@@ -1,4 +1,5 @@
 import { parseMarkdown, type Block, type Inline } from "@bragnan/client";
+import { linkAlone, mayPlay } from "@bragnan/client/media";
 import { useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
 import { createContext, Fragment, memo, useContext, useMemo, useState, type ReactNode } from "react";
@@ -12,6 +13,7 @@ import { routeOf } from "@/lib/routes";
 import { useUi } from "@/lib/store";
 
 const ViewBlock = dynamic(() => import("./answer/ViewBlock").then((m) => m.ViewBlock));
+const MediaLink = dynamic(() => import("./answer/views/Media").then((m) => m.MediaLink));
 
 /** How many views this text is inside of; null where views are plain code. */
 const Views = createContext<number | null>(null);
@@ -83,7 +85,7 @@ function ShownBlock({ block }: { block: Block }) {
       return <Tag>{words(block.content)}</Tag>;
     }
     case "paragraph":
-      return <p>{words(block.content)}</p>;
+      return <Paragraph block={block} />;
     case "quote":
       return (
         <blockquote>
@@ -115,6 +117,17 @@ function ShownBlock({ block }: { block: Block }) {
       return block.ordered ? <ol start={block.start}>{items}</ol> : <ul>{items}</ul>;
     }
   }
+}
+
+/** In an answer, a link to a video or a sound alone on its line plays there (ADR-0180). */
+function Paragraph({ block }: { block: Extract<Block, { kind: "paragraph" }> }) {
+  const depth = useContext(Views);
+  // Without an account, nobody says what this instance offers.
+  const plays = !useContext(Outside) && depth !== null && depth < MAX_VIEWS;
+  const alone = useMemo(() => (plays ? linkAlone(block) : null), [plays, block]);
+  const written = <p>{words(block.content)}</p>;
+  if (!alone || !mayPlay(alone.url)) return written;
+  return <MediaLink {...alone} instead={written} />;
 }
 
 function Code({ block }: { block: Extract<Block, { kind: "code" }> }) {

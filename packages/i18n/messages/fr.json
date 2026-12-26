@@ -2429,6 +2429,15 @@
         "way_out": "La voie de sortie choisie pour les API n’a rien laissé passer. Vérifiez-la, ou désactivez-la, dans Voies de sortie.",
         "address_refused": "Cette API refuse l’adresse du serveur. Une voie de sortie peut aider : choisissez-en une pour les API dans Voies de sortie."
       }
+    },
+    "media": {
+      "video": "Vidéo sur {name}",
+      "sound": "À écouter sur {name}",
+      "link": "Sur {name}",
+      "play": "Lire ici",
+      "stop": "Fermer le lecteur",
+      "open": "Ouvrir sur {name}",
+      "before": "Rien n’est demandé à {name} tant que vous n’appuyez pas sur « {play} ». Il reçoit alors votre adresse et celle de ce Bragnan."
     }
   },
   "memory": {
@@ -10977,6 +10986,11 @@
         "about": "Les clés publiques d’éditeurs. Les apps signées par l’un d’eux sont marquées comme étant de confiance.",
         "example": "clé publique en base64"
       },
+      "video_sites": {
+        "name": "Serveurs PeerTube",
+        "about": "Les vidéos de ces serveurs se lisent dans une réponse, après un clic. Toute autre vidéo PeerTube reste un lien. Nommez uniquement les serveurs auxquels vous faites confiance : leur page s’affiche ici.",
+        "example": "video.example.org"
+      },
       "update_channel": {
         "name": "Versions proposées",
         "about": "Les versions bêta arrivent plus tôt et peuvent encore avoir des problèmes.",
@@ -11246,6 +11260,12 @@
         "about": "Un bouton à côté de chaque réponse crée un lien qui affiche une copie de celle-ci, ou de toute sa conversation, à toute personne possédant le lien, sans compte. Cela nécessite un rôle autorisant le partage par lien.",
         "value_on": "Activé : les personnes dont le rôle le permet peuvent créer des liens",
         "value_off": "Désactivé : aucun lien n’est créé, et ceux déjà créés n’ouvrent rien"
+      },
+      "feature_outside_media": {
+        "name": "Vidéos et sons d’autres sites",
+        "about": "Un lien vers YouTube, Vimeo, Dailymotion, SoundCloud ou Spotify se lit dans la réponse. Rien n’est demandé au site avant que la personne n’appuie sur « Lire ici » ; il reçoit alors son adresse. PeerTube fonctionne aussi, sur les serveurs nommés dans Réseau et confiance.",
+        "value_on": "Activé : un tel lien a un bouton « Lire ici »",
+        "value_off": "Désactivé : un tel lien reste un lien"
       },
       "feature_read_scans": {
         "name": "Lecture des scans et photos",

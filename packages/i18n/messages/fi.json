@@ -2429,6 +2429,15 @@
         "way_out": "API:ille valittu internet-reitti ei päästänyt mitään läpi. Tarkista se tai poista se käytöstä kohdassa Internet-reitit.",
         "address_refused": "Tämä API torjuu palvelimen osoitteen. Internet-reitti voi auttaa: valitse API:ille sellainen kohdassa Internet-reitit."
       }
+    },
+    "media": {
+      "video": "Video {name}:ssä",
+      "sound": "Kuunneltavissa {name}:ssä",
+      "link": "Sivustolla {name}",
+      "play": "Toista tästä",
+      "stop": "Sulje soitin",
+      "open": "Avaa {name}:ssä",
+      "before": "Mitään ei pyydetä {name}:lta ennen kuin painat ”{play}”. Se saa sitten osoitteesi ja tämän Bragnanin osoitteen."
     }
   },
   "memory": {
@@ -10977,6 +10986,11 @@
         "about": "Julkaisijoiden julkiset avaimet. Sovellukset, jotka on allekirjoitettu jollakin niistä, merkitään luotetuiksi.",
         "example": "base64 public key"
       },
+      "video_sites": {
+        "name": "PeerTube-palvelimet",
+        "about": "Näiden palvelimien videot toistetaan vastauksen sisällä napsautuksen jälkeen. Kaikki muut PeerTube-videot pysyvät linkkeinä. Nimeä vain palvelimet, joihin luotat: niiden sivu näkyy siellä.",
+        "example": "video.example.org"
+      },
       "update_channel": {
         "name": "Tarjotut versiot",
         "about": "Beta-versiot tulevat aikaisemmin ja niissä voi vielä olla ongelmia.",
@@ -11246,6 +11260,12 @@
         "about": "Painike jokaisen vastauksen vieressä tekee linkin, joka näyttää kopion siitä tai koko keskustelusta kenelle tahansa, jolla on linkki, ilman tiliä. Se vaatii roolin, joka saa jakaa linkillä.",
         "value_on": "Päällä: henkilöt, joiden rooli sen sallii, voivat tehdä linkkejä",
         "value_off": "Pois: linkkejä ei tehdä, ja jo tehdyt eivät avaa mitään"
+      },
+      "feature_outside_media": {
+        "name": "Muiden sivustojen videot ja äänet",
+        "about": "Linkki YouTubeen, Vimeoon, Dailymotioniin, SoundCloudiin tai Spotifyhin toistetaan vastauksen sisällä. Sivustolta ei kysytä mitään ennen kuin henkilö painaa ”Toista tästä”; se saa silloin tietää osoitteesi. PeerTube toimii myös palvelimilla, jotka on nimetty kohdassa Verkko ja luottamus.",
+        "value_on": "Päällä: tällaisessa linkissä on ”Toista tästä” -painike",
+        "value_off": "Pois: tällainen linkki pysyy linkkinä"
       },
       "feature_read_scans": {
         "name": "Skannausten ja valokuvien lukeminen",

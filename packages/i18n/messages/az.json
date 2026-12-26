@@ -2429,6 +2429,15 @@
         "way_out": "API-lər üçün seçilmiş internet çıxışı heç nəyi buraxmadı. Onu “İnternet çıxışları” bölməsində yoxlayın və ya söndürün.",
         "address_refused": "Bu API serverin ünvanını rədd edir. İnternet çıxışı kömək edə bilər: “İnternet çıxışları” bölməsində API-lər üçün birini seçin."
       }
+    },
+    "media": {
+      "video": "{name} üzərində video",
+      "sound": "{name} üzərində dinləmək",
+      "link": "{name} üzərində",
+      "play": "Burada çal",
+      "stop": "Pleyeri bağla",
+      "open": "{name} üzərində aç",
+      "before": "{name} siz “{play}” düyməsini basana qədər heç nə tələb olunmur. O, daha sonra sizin ünvanınızı və bu Bragnanın ünvanını alır."
     }
   },
   "memory": {
@@ -10977,6 +10986,11 @@
         "about": "Naşirlərin açıq açarları. Onlardan biri ilə imzalanmış tətbiqlər etibarlı olaraq işarələnir.",
         "example": "base64 public key"
       },
+      "video_sites": {
+        "name": "PeerTube serverləri",
+        "about": "Bu serverlərin videoları cavab daxilində, klikdən sonra oynayır. Hər hansı digər PeerTube videosu link olaraq qalır. Yalnız etibar etdiyiniz serverləri adlandırın: onların səhifəsi orada göstərilir.",
+        "example": "video.example.org"
+      },
       "update_channel": {
         "name": "Təklif olunan versiyalar",
         "about": "Beta versiyaları daha tez gəlir və hələ də problemləri ola bilər.",
@@ -11246,6 +11260,12 @@
         "about": "Hər cavabın yanındakı düymə, hesabı olmayan hər kəsə onun və ya bütün söhbətinin nüsxəsini göstərən bir bağlantı yaradır. Bu, bağlantı ilə paylaşma rolunu tələb edir.",
         "value_on": "Açıq: rolu buna icazə verən insanlar bağlantı yarada bilər",
         "value_off": "Bağlı: heç bir bağlantı yaradılmır və artıq yaradılanlar heç nə açmır"
+      },
+      "feature_outside_media": {
+        "name": "Digər saytların videoları və səsləri",
+        "about": "YouTube, Vimeo, Dailymotion, SoundCloud və ya Spotify-a keçid cavab daxilində oynayır. Şəxs “Burada çal” düyməsini basmazdan əvvəl saytdan heç nə tələb olunmur; o, daha sonra onun ünvanını alır. PeerTube da işləyir, Şəbəkə və etibarda adlandırılmış serverlərdə.",
+        "value_on": "Aktiv: belə bir keçiddə “Burada çal” düyməsi var",
+        "value_off": "Deaktiv: belə bir keçid link olaraq qalır"
       },
       "feature_read_scans": {
         "name": "Skan və fotoşəkillərin oxunması",

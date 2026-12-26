@@ -2429,6 +2429,15 @@
         "way_out": "La vía de salida elegida para las API no dejó pasar nada. Revísala, o desactívala, en Vías de salida.",
         "address_refused": "Esta API rechaza la dirección del servidor. Una vía de salida puede ayudar: elige una para las APIs en Vías de salida."
       }
+    },
+    "media": {
+      "video": "Vídeo en {name}",
+      "sound": "Para escuchar en {name}",
+      "link": "En {name}",
+      "play": "Reproducir aquí",
+      "stop": "Cerrar el reproductor",
+      "open": "Abrir en {name}",
+      "before": "No se le pide nada a {name} hasta que presiones «{play}». Entonces recibe tu dirección y la de este Bragnan."
     }
   },
   "memory": {
@@ -10977,6 +10986,11 @@
         "about": "Claves públicas de editores. Las apps firmadas con una de ellas se marcan como de confianza.",
         "example": "clave pública en base64"
       },
+      "video_sites": {
+        "name": "Servidores PeerTube",
+        "about": "Los vídeos de estos servidores se reproducen dentro de una respuesta, después de un clic. Cualquier otro vídeo de PeerTube sigue siendo un enlace. Nombra solo servidores en los que confíes: su página se muestra allí.",
+        "example": "video.example.org"
+      },
       "update_channel": {
         "name": "Versiones ofrecidas",
         "about": "Las versiones beta llegan antes y pueden tener problemas.",
@@ -11246,6 +11260,12 @@
         "about": "Un botón junto a cada respuesta crea un enlace que muestra una copia de la misma, o de toda su conversación, a cualquiera que tenga el enlace, sin necesidad de cuenta. Requiere un rol que permita compartir por enlace.",
         "value_on": "Activado: las personas cuyo rol lo permita pueden crear enlaces",
         "value_off": "Desactivado: no se crea ningún enlace, y los ya creados no abren nada"
+      },
+      "feature_outside_media": {
+        "name": "Vídeos y sonidos de otros sitios",
+        "about": "Un enlace a YouTube, Vimeo, Dailymotion, SoundCloud o Spotify se reproduce dentro de la respuesta. No se le pide nada al sitio antes de que la persona presione «Reproducir aquí»; entonces recibe su dirección. PeerTube también funciona, en los servidores nombrados en Red y confianza.",
+        "value_on": "Activado: dicho enlace tiene un botón «Reproducir aquí»",
+        "value_off": "Desactivado: dicho enlace sigue siendo un enlace"
       },
       "feature_read_scans": {
         "name": "Lectura de escaneos y fotos",
