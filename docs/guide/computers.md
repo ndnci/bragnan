@@ -21,9 +21,13 @@ There are two ways. Both can be used on the same computer.
 ### With the app
 
 1. [Install the app and connect it](desktop.md#install-it) to your Bragnan.
-2. Open **This computer** in the menu of the icon by the clock, and turn it on.
+2. The app asks whether your assistant may work on this computer: say yes. Later, it is **This computer** in the menu of the icon by
+   the clock.
 3. Add the folders and programs that your assistant may use, and choose whether it may see your screen, and use the mouse and
    the keyboard.
+
+Connecting the app opens your Bragnan on that computer, and allows nothing else. Until you say yes, **My Bragnan → My computers** shows the
+computer as **Not turned on**.
 
 ### Without a window
 

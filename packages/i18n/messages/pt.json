@@ -4708,7 +4708,7 @@
       "gives": "Vai abrir o seu Bragnan na sua própria janela, com a sua sessão iniciada, e mostrar as suas notificações. Pode desligá-la a qualquer momento em O meu Bragnan, Dispositivos.",
       "careful": "Continue apenas se acabou de o pedir na aplicação deste computador. Se foi uma página ou uma mensagem que o trouxe aqui, feche esta página.",
       "connect": "Ligar este computador",
-      "done": "Este computador está ligado. Pode fechar esta página e voltar à aplicação.",
+      "connected": "A aplicação está ligada à sua conta. Pode fechar esta página e voltar a ela. Para que o seu assistente funcione também neste computador, com os seus ficheiros, programas e ecrã, ative-o na aplicação, em “Este computador”.",
       "invalid": "Este endereço não está completo. Abra a aplicação Bragnan no seu computador, escreva o endereço do seu Bragnan e ela volta a abrir esta página sozinha."
     },
     "desktopHelp": "A aplicação Bragnan para Linux, Windows e macOS abre o seu Bragnan na sua própria janela, com notificações e um atalho de teclado. Instale-a e escreva nela o endereço do seu Bragnan: é quanto basta. Já está instalada? Um código liga-a a partir daqui."
@@ -4717,6 +4717,12 @@
     "title": "Os meus computadores",
     "intro": "Deixe o seu assistente trabalhar no seu próprio computador: abrir ficheiros, organizá-los, iniciar programas, ver o seu ecrã para o ajudar, e usar o rato e o teclado por si. Escolhe o que ele pode fazer no próprio computador, e ninguém pode mudar isso daqui.",
     "none": "Nenhum computador está ligado ao Bragnan.",
+    "off": {
+      "list": "Computadores onde o seu assistente ainda não funciona",
+      "state": "Não ativado",
+      "stateInfo": "A aplicação Bragnan está ligada neste computador, mas ninguém permitiu que o assistente trabalhe lá ainda.",
+      "how": "A aplicação está ligada lá, e o seu assistente ainda não pode fazer nada nele. Naquele computador, abra “Ligações e opções” a partir do ícone do Bragnan perto do relógio, depois “Este computador” e ative-o."
+    },
     "unnamed": "Computador sem nome",
     "connect": "Ligar um computador ao Bragnan",
     "nothingAllowed": "Nada é permitido ainda",

@@ -6,7 +6,13 @@ its Conventional Commits.
 
 ## Unreleased
 
-### The app for computers
+### Your computers
+- **My computers** also shows a computer where the app is connected and your assistant may not work yet, and says how to turn it on
+  there. It used to say that no computer was connected.
+- **The app for computers asks it by itself once connected**: may your assistant also work on this computer? **This computer** is also
+  in the menu of the icon by the clock, and the page of your browser says what is left to do.
+- **Uninstall Bragnan…**, at the bottom of **Connections and options**, takes the app off your computer with all it kept there. In a
+  terminal, `bragnan-desktop uninstall` opens the same question, and `bragnan-desktop --help` says what else it understands.
 - On Linux, the packages say who makes the app, its page and what it does, and software centers show its name, its icon and pictures of it once
   it is installed. Ubuntu still says “Potentially unsafe” of any `.deb` that is not from its store: the guide explains it.
 

@@ -4708,7 +4708,7 @@
       "gives": "Se avaa Bragnanisi omassa ikkunassaan, kirjautuneena sinuna, ja näyttää ilmoituksesi. Voit katkaista yhteyden milloin tahansa kohdassa Oma Bragnan, Laitteet.",
       "careful": "Jatka vain, jos olet juuri pyytänyt tätä tämän tietokoneen sovelluksessa. Jos sivu tai viesti ohjasi sinut tänne, sulje tämä sivu.",
       "connect": "Yhdistä tämä tietokone",
-      "done": "Tämä tietokone on yhdistetty. Voit sulkea tämän sivun ja palata sovellukseen.",
+      "connected": "Sovellus on yhdistetty tiliisi. Voit sulkea tämän sivun ja palata siihen. Jotta avustajasi toimisi myös tällä tietokoneella, sen tiedostoineen, ohjelmineen ja näyttöineen, ota se käyttöön sovelluksessa kohdassa ”Tämä tietokone”.",
       "invalid": "Tämä osoite ei ole täydellinen. Avaa Bragnan-sovellus tietokoneellasi, kirjoita Bragnanisi osoite, niin se avaa tämän sivun uudelleen itsestään."
     },
     "desktopHelp": "Linuxin, Windowsin ja macOS:n Bragnan-sovellus avaa Bragnanisi omassa ikkunassaan, ja siinä on ilmoitukset ja pikanäppäin. Asenna se ja kirjoita siihen Bragnanisi osoite: se riittää. Onko se jo asennettu? Koodi yhdistää sen täältä."
@@ -4717,6 +4717,12 @@
     "title": "Omat tietokoneet",
     "intro": "Anna avustajasi työskennellä omalla tietokoneellasi: avata tiedostoja, lajitella niitä, käynnistää ohjelmia, nähdä näyttösi auttaakseen sinua ja käyttää hiirtä ja näppäimistöä puolestasi. Sinä päätät, mitä se saa tehdä tietokoneella, eikä kukaan voi muuttaa sitä täältä.",
     "none": "Yhtään tietokonetta ei ole yhdistetty.",
+    "off": {
+      "list": "Tietokoneet, joissa avustajasi ei vielä toimi",
+      "state": "Ei käytössä",
+      "stateInfo": "Bragnan-sovellus on yhdistetty tällä tietokoneella, mutta kukaan ei ole vielä antanut avustajan toimia siellä.",
+      "how": "Sovellus on yhdistetty sinne, eikä avustajasi voi vielä tehdä siellä mitään. Avaa sillä tietokoneella ”Yhteydet ja asetukset” kellon vieressä olevasta Bragnan-kuvakkeesta, sitten ”Tämä tietokone” ja ota se käyttöön."
+    },
     "unnamed": "Nimetön tietokone",
     "connect": "Yhdistä tietokone",
     "nothingAllowed": "Mitään ei ole vielä sallittu",

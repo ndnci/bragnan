@@ -192,8 +192,12 @@ code {
   border-width: 0 0 2px 2px;
   rotate: -45deg;
 }
-.start {
-  justify-self: start;
+.ways {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
 .path {
   display: block;

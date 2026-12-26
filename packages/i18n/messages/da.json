@@ -4708,7 +4708,7 @@
       "gives": "Den åbner din Bragnan i sit eget vindue, logget ind som dig, og viser dine notifikationer. Du kan afbryde forbindelsen når som helst i Min Bragnan, Enheder.",
       "careful": "Fortsæt kun, hvis du lige har bedt om det i appen på denne computer. Hvis en side eller en besked sendte dig hertil, så luk denne side.",
       "connect": "Forbind denne computer",
-      "done": "Denne computer er forbundet. Du kan lukke denne side og gå tilbage til appen.",
+      "connected": "Appen er tilknyttet din konto. Du kan lukke denne side og gå tilbage til den. For at din assistent også kan arbejde på denne computer, med dens filer, programmer og skærm, skal du tænde den i appen under “Denne computer”.",
       "invalid": "Denne adresse er ikke fuldstændig. Åbn Bragnan-appen på din computer, skriv adressen på din Bragnan, og så åbner den denne side igen af sig selv."
     },
     "desktopHelp": "Bragnan-appen til Linux, Windows og macOS åbner din Bragnan i sit eget vindue med notifikationer og en tastaturgenvej. Installer den, og skriv derefter adressen på din Bragnan i den: Det er nok. Allerede installeret? En kode forbinder den herfra."
@@ -4717,6 +4717,12 @@
     "title": "Mine computere",
     "intro": "Lad din assistent arbejde på din egen computer: åbne filer, sortere dem, starte programmer, se din skærm for at hjælpe dig, og bruge musen og tastaturet for dig. Du vælger, hvad den må gøre på computeren selv, og ingen kan ændre det herfra.",
     "none": "Ingen computer er tilsluttet.",
+    "off": {
+      "list": "Computere, hvor din assistent endnu ikke fungerer",
+      "state": "Ikke tændt",
+      "stateInfo": "Bragnan-appen er tilknyttet på denne computer, men ingen har ladet assistenten arbejde der endnu.",
+      "how": "Appen er tilknyttet der, og din assistent må endnu ikke gøre noget på den. På den computer skal du åbne “Forbindelser og indstillinger” fra Bragnan-ikonet ved uret, derefter “Denne computer”, og tænd den."
+    },
     "unnamed": "Computer uden navn",
     "connect": "Tilslut en computer",
     "nothingAllowed": "Intet er tilladt endnu",
