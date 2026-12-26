@@ -22,11 +22,32 @@ pub struct With {
     pub topic: Option<String>,
     pub new: bool,
     pub deep: bool,
+    /// How much the next message is thought about; without it, as usual.
+    pub think: Option<Think>,
     pub model: Option<String>,
     /// The conversation started with it is private.
     pub private: Option<Private>,
     /// The assistant gets to know the person.
     pub introduction: bool,
+}
+
+/// How much a message is thought about before it is answered.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, clap::ValueEnum)]
+pub enum Think {
+    /// Answered at once, with no thinking or as little as the model allows
+    Quick,
+    /// Thought about longer than usual: slower, and it costs more
+    Deep,
+}
+
+impl Think {
+    /// As the API says it.
+    fn said(self) -> &'static str {
+        match self {
+            Self::Quick => "quick",
+            Self::Deep => "deep",
+        }
+    }
 }
 
 /// What a private conversation may use of the person.
@@ -159,6 +180,7 @@ async fn say(
     }
     let mut body = json!({
         "text": message, "attachments": attachments, "new_topic": with.new, "research": with.deep,
+        "thinking": with.think.map(Think::said),
         "conversation_id": conversation, "private": with.private.map(Private::said),
         "introduction": with.introduction,
     });
@@ -284,6 +306,7 @@ const HELP: &str = "\
 /private [blank]  a private conversation from the next message; blank: without anything about you
 /model <name>   the model of the next messages; without a name, your usual one
 /deep           the next message is a deep research
+/think <how>    quick: the next message is answered at once; deep: it is thought about longer, and costs more
 /stop           stop the last request
 /open [screen]  open the app, or one of its screens
 /quit           leave (Ctrl+D). Requests go on without this terminal
@@ -412,6 +435,15 @@ impl Chat {
                 self.with.deep = true;
                 said("The next message is a deep research.");
             }
+            "think" => {
+                let how = <Think as clap::ValueEnum>::from_str(rest, true)
+                    .map_err(|_| anyhow::anyhow!("say /think quick or /think deep"))?;
+                self.with.think = Some(how);
+                said(match how {
+                    Think::Quick => "The next message is answered at once, when the model allows it.",
+                    Think::Deep => "The next message is thought about longer, when the model allows it.",
+                });
+            }
             "stop" => {
                 let id = self.last.as_deref().context("nothing was asked here yet")?;
                 client
@@ -437,6 +469,7 @@ impl Chat {
         // These were for one message.
         self.with.files.clear();
         (self.with.new, self.with.deep, self.with.introduction) = (false, false, false);
+        self.with.think = None;
         let look = Look {
             ink,
             locale: &self.locale,

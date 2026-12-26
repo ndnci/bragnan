@@ -69,7 +69,8 @@ function start(action) {
       job = { ...job, state: "done", finished_at: new Date().toISOString() };
       log.push(`${new Date().toISOString()} done`);
     },
-    flow.length * 800 + 1500,
+    // A backup leaves the time to hide its window and to come back to it.
+    flow.length * 800 + (action.kind === "backup" ? 6000 : 1500),
   );
   return job;
 }

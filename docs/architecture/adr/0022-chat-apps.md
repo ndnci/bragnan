@@ -31,7 +31,7 @@ be proven before anything is done on their behalf.
   WhatsApp through a `wa.me` link). The chat is then linked to that person (`chat_links`,
   row-level security: their own only). A chat belongs to one person; one person has at most one
   chat per app. Linking and unlinking are audited.
-- `/stop` (or `STOP` on WhatsApp) unlinks from the chat; the person can also unlink in the app.
+- `/unlink` unlinks from the chat (it was `/stop` before ADR-0183); the person can also unlink in the app.
 - A chat that is not linked only ever receives instructions. Only private Telegram chats are
   handled; groups are ignored.
 

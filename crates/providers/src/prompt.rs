@@ -165,6 +165,7 @@ mod tests {
             context: Some(context.into()),
             reuse_history: true,
             brief: false,
+            thinking: None,
             session: None,
             messages,
             max_tokens: 50,

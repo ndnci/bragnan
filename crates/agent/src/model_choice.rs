@@ -12,6 +12,7 @@
 
 use bragnan_core::error::{Error, ErrorKind, FieldError};
 use bragnan_db::{AuditEntry, Scope, Tx, audit, db_err, sqlx};
+use bragnan_providers::CanThink;
 use serde::Serialize;
 use serde_json::json;
 use uuid::Uuid;
@@ -320,6 +321,8 @@ pub struct Choosable {
     pub sees: Option<bool>,
     /// The day its service stops it, when it says it.
     pub ends: Option<String>,
+    /// What can be asked of it about thinking, when it is known (ADR-0170).
+    pub thinking: Option<CanThink>,
 }
 
 /// The models the person may choose under `gate`, by provider: none when choosing is off.
@@ -345,6 +348,7 @@ pub async fn choosable(tx: &mut Tx, gate: &Gate) -> Result<Vec<Choosable>, Error
                     shared: row.owner_user_id.is_none(),
                     sees: about.sees,
                     ends: about.ends,
+                    thinking: row.can_think(&model),
                     model,
                 });
             }

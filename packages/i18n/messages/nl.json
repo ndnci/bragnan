@@ -945,6 +945,11 @@
       "account": "Mijn Bragnan-secties",
       "admin": "Beheersecties"
     },
+    "sections": {
+      "all": "Alle secties",
+      "search": "Een instelling zoeken",
+      "none": "Geen overeenkomende instelling."
+    },
     "sandbox": {
       "title": "Code sandbox",
       "intro": "Waar de assistent de programma's uitvoert die hij schrijft, voor iedereen op deze instantie. Elke functie hieronder kan op elk moment worden uitgeschakeld.",
@@ -1719,6 +1724,7 @@
       "in_cloud": "Je hostingaccount beheert de domeinen.",
       "not_automatic": "Bragnan kan dit hier niet zelf doen: volg de getoonde stappen.",
       "model_choice_off": "Het kiezen van een model is hier uitgeschakeld.",
+      "thinking_off": "Het kiezen van hoeveel Bragnan denkt is hier uitgeschakeld.",
       "model_not_allowed": "Dit model kan hier niet worden gekozen.",
       "model_unavailable": "De provider van dit model kan niet meer worden gebruikt.",
       "model_unknown": "Deze provider biedt dit model niet aan.",
@@ -2151,6 +2157,11 @@
         "never": "Diepgaand onderzoek uitgeschakeld door jou: Bragnan zet het niet opnieuw aan",
         "none": "Een gewoon verzoek"
       },
+      "thinking": {
+        "quick": "Een snel antwoord, waar je om vroeg.",
+        "deep": "Diep nadenken, waar je om vroeg."
+      },
+      "thinkingUnheard": "{model} staat het niet toe: het dacht zoals het gewoonlijk doet.",
       "rounds": "{count, plural, one {Een keer meer gegeven} other {# keer meer gegeven}}",
       "change": "Wijzig het budget of de tijd",
       "researchOn": "Zet diepgaand onderzoek aan",
@@ -4887,7 +4898,7 @@
       "gives": "De app opent je Bragnan in een eigen venster, ingelogd als jij, en toont je meldingen. Je kunt de verbinding op elk moment verbreken in Mijn Bragnan, Apparaten.",
       "careful": "Ga alleen verder als je er net om hebt gevraagd in de app op deze computer. Heeft een pagina of een bericht je hierheen gestuurd, sluit dan deze pagina.",
       "connect": "Deze computer verbinden",
-      "done": "Deze computer is verbonden. Je kunt deze pagina sluiten en teruggaan naar de app.",
+      "connected": "De app is verbonden met je account. Je kunt deze pagina sluiten en teruggaan. Om je assistent ook op deze computer te laten werken, met zijn bestanden, programma's en scherm, zet je het aan in de app, onder “Deze computer”.",
       "invalid": "Dit adres is niet volledig. Open de Bragnan-app op je computer, typ het adres van je Bragnan, en de app opent deze pagina vanzelf opnieuw."
     },
     "desktopHelp": "De Bragnan-app voor Linux, Windows en macOS opent je Bragnan in een eigen venster, met meldingen en een sneltoets. Installeer de app en typ er het adres van je Bragnan in: dat is genoeg. Al geïnstalleerd? Een code verbindt de app vanaf hier."
@@ -4896,6 +4907,12 @@
     "title": "Mijn computers",
     "intro": "Laat je assistent op je eigen computer werken: bestanden openen, sorteren, programma's starten, jouw scherm bekijken om je te helpen, en de muis en het toetsenbord voor jou gebruiken. Je kiest wat het op de computer zelf mag doen, en niemand kan dat vanaf hier wijzigen.",
     "none": "Er is geen computer verbonden.",
+    "off": {
+      "list": "Computers waar je assistent nog niet werkt",
+      "state": "Niet ingeschakeld",
+      "stateInfo": "De Bragnan-app is verbonden op deze computer, maar niemand heeft de assistent daar nog laten werken.",
+      "how": "De app is daar verbonden, en je assistent mag er nog niets doen. Open op die computer “Verbindingen en opties” via het Bragnan-pictogram bij de klok, dan “Deze computer”, en zet het aan."
+    },
     "unnamed": "Computer zonder naam",
     "connect": "Een computer verbinden",
     "nothingAllowed": "Er is nog niets toegestaan",
@@ -5533,7 +5550,6 @@
     "availableMany": "Bragnan {version} is beschikbaar, {count} versies na de jouwe. Het wijzigingslogboek van elke versie vertelt wat er verandert.",
     "noBundle": "Deze versie vermeldt de implementatiebestanden niet: werk deze handmatig bij.",
     "managerSilent": "De manager reageert niet. Controleer of de container draait.",
-    "managerBusy": "Er draait een andere taak. Wacht tot deze is voltooid.",
     "updateTitle": "Bijwerken naar {version}",
     "managerIntro": "De manager maakt een back-up, werkt bij, controleert of de nieuwe versie reageert, en gaat terug als dat niet het geval is.",
     "updateNow": "Bijwerken",
@@ -8797,7 +8813,6 @@
       "limit": "{most} maximaal.",
       "unlimited": "Zonder limiet.",
       "chosen": "Hier gekozen.",
-      "busy": "Er draait een andere taak. Wacht tot deze is voltooid.",
       "change": "Wijzigen",
       "changeOf": "Wijzig het geheugen van: {name}",
       "most": "Geheugen maximaal",
@@ -8826,7 +8841,6 @@
       "title": "Back-ups",
       "intro": "De database, de bestanden en, wanneer back-ups versleuteld zijn, de kluissleutel.",
       "now": "Nu back-uppen",
-      "busy": "Er wordt al een andere taak uitgevoerd. Wacht tot deze is voltooid.",
       "last": "Laatste back-up: {time}, {size}.",
       "encrypted": "Versleuteld, met de kluissleutel.",
       "plain": "Niet versleuteld: bewaar zelf een kopie van de kluissleutel (secrets/master.key).",
@@ -8906,7 +8920,12 @@
       "restoring": {
         "verifying": "Controleren of de back-up compleet is",
         "going_back": "Bragnan is er niet mee gestart: wat er eerder was, komt terug"
-      }
+      },
+      "busy": "“{job}” wordt uitgevoerd. Wacht tot het klaar is.",
+      "see": "Bekijk de voortgang",
+      "happened": "Bekijk wat er gebeurde",
+      "last": "Laatste taak: “{job}”, voltooid {when}.",
+      "lastFailed": "Laatste taak: “{job}” werkte niet, {when}."
     },
     "restart": {
       "title": "Herstarten",
@@ -8924,7 +8943,6 @@
         "what": "De hele machine herstart, met al het andere dat erop draait. Bragnan start ermee opnieuw, meestal binnen een paar minuten. Als dat niet gebeurt, kan alleen de console van de server of van de host helpen."
       },
       "nothingLost": "Er gaat niets verloren: wat bezig is heeft twee minuten om af te maken, en wat overblijft gaat verder zodra Bragnan terug is.",
-      "busy": "Er draait een andere taak. Wacht tot deze is voltooid.",
       "needsManager": "Vereist de manager, die deze installatie niet heeft.",
       "silent": "De manager reageert niet. Controleer of de container draait.",
       "rootless": "Docker draait hier zonder root: de manager kan de machine mogelijk niet herstarten. Doe het vanaf de console van de server.",
@@ -11181,6 +11199,12 @@
         "at_once": "Helpers tegelijk",
         "at_onceHint": "Hoeveel helpers er naast elkaar werken. Meer is sneller en verbruikt meer van de server en van de limieten van de provider."
       },
+      "thinking": {
+        "name": "Kiezen hoeveel Bragnan nadenkt",
+        "about": "Of mensen per bericht in het +-menu van de opsteller om een snel antwoord of dieper nadenken kunnen vragen. Dieper nadenken is langzamer en kost meer. Zonder keuze denkt elk model zoals het gewoonlijk doet.",
+        "value_on": "Mensen kiezen, per bericht",
+        "value_off": "Uit: elk model denkt zoals het gewoonlijk doet"
+      },
       "web_search": {
         "name": "Zoeken op het web",
         "about": "Hoe Bragnan het web doorzoekt. Zonder een zoekdienst kan het nog steeds een pagina lezen op een adres dat het krijgt.",
@@ -11816,6 +11840,33 @@
       "both": "Tot {amount}, voor {time}",
       "budgetAbout": "Wat dit verzoek mag uitgeven en hoe lang het mag werken. Druk om te wijzigen.",
       "budgetRemove": "Zonder eigen budget"
+    }
+  },
+  "thinking": {
+    "title": "Nadenken",
+    "intro": "Hoe lang Bragnan nadenkt voordat het dit bericht beantwoordt.",
+    "auto": {
+      "name": "Automatisch",
+      "about": "Het model beslist, zoals het gewoonlijk doet."
+    },
+    "quick": {
+      "name": "Snel",
+      "chip": "Snel antwoord",
+      "about": "Het antwoordt met weinig of geen nadenken. Sneller en goedkoper; minder zeker bij een moeilijke vraag."
+    },
+    "deep": {
+      "name": "Diep",
+      "chip": "Diep nadenken",
+      "about": "Het denkt langer na voordat het antwoordt. Beter bij een moeilijke vraag; langzamer en het kost meer."
+    },
+    "remove": "Denk zoals gewoonlijk",
+    "off": {
+      "loading": "Laden wat het gebruikte model toestaat…",
+      "instance": "Een beheerder heeft het kiezen van hoeveel Bragnan nadenkt uitgeschakeld.",
+      "unknown": "Voor het gebruikte model kan dit niet worden gekozen: het denkt zoals het gewoonlijk doet.",
+      "fixed": "Het gebruikte model denkt altijd op dezelfde manier, of nooit.",
+      "least": "Het gebruikte model denkt al zo min mogelijk.",
+      "most": "Het gebruikte model denkt al zo veel mogelijk."
     }
   },
   "features": {

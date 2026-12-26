@@ -175,7 +175,7 @@ mod tests {
             .map(|f| {
                 let on = match f.switch {
                     // As the catalog of settings starts them.
-                    Switch::Setting => f.id == "wake_phrase",
+                    Switch::Setting => matches!(f.id.as_str(), "wake_phrase" | "thinking"),
                     _ => f.default,
                 };
                 let marks: Vec<&str> = [(f.sensitive, "sensitive"), (f.experimental, "experimental")]

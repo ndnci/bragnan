@@ -234,6 +234,27 @@ When choosing is off, **Choose a model** in the **+** menu is shown off with the
 you chose for every message that a space does not allow is kept, and simply not used while that
 space is open; the chip says so.
 
+## How much it thinks
+
+Many models think before they answer. In the composer, **+** → **Thinking** says how much, for the next message:
+
+- **Automatic**: the model decides, as it usually does. This is where everybody starts.
+- **Quick**: little thinking, or none. The answer comes sooner and costs less; it is less sure on a hard question.
+- **Deep**: more thinking than usual. Better on a hard question; slower, and it costs more, as thoughts are paid like what
+  is written.
+
+What it brings depends on the model. One that already thinks a lot by itself, such as DeepSeek V4 Flash, gains little from
+**Deep**: on the few hard questions we tried, its answers were no better. **Quick** makes a clear difference there.
+
+What the model in use does not allow is greyed out, with the reason: some models always think, some never do, and some already
+think as much as they can. If another model takes over and cannot follow, it answers as it usually does, and the request's
+details name it. In the terminal: `bragnan ask --think deep "…"`, or `/think deep` in a conversation.
+
+It works with OpenRouter, Anthropic, Gemini and a ChatGPT plan. The other services do not say what each of their models takes, and
+an OpenAI key does not allow thinking and tools together yet.
+
+An administrator can turn the choice off for everyone in **Administration → Shared models**.
+
 ## The performance models for code
 
 When a request runs code, writes an app or writes an automation's program, Bragnan moves to the

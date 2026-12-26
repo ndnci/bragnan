@@ -18,6 +18,7 @@ import {
   type Route,
   type RouteOf,
 } from "./routes";
+import { forgetOne } from "./runsOver";
 import { panelOfSection, settingsTabs } from "./settingsTabs";
 
 /** Perceptible states of the presence sphere (spec §5). */
@@ -227,7 +228,10 @@ export const useUi = create<UiState>((set, get) => ({
     get().openRequest({ id: card.run_id, question: card.question, conversationId: card.conversation_id });
   },
   deleted: new Set(),
-  forgetRequest: (id) => set((s) => ({ deleted: new Set(s.deleted).add(id) })),
+  forgetRequest: (id) => {
+    forgetOne(id);
+    set((s) => ({ deleted: new Set(s.deleted).add(id) }));
+  },
   holdTopic: (heldTopic) => set({ heldTopic }),
   showDetails: (open) => {
     const { home, go } = get();

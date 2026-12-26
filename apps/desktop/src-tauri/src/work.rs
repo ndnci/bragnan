@@ -640,6 +640,7 @@ pub async fn work_on(app: AppHandle, id: String) -> Result<(), Trouble> {
     .await;
     connected.map_err(|e| crate::home::code_of(&e))?;
     held(&works(&app).trouble).remove(&id);
+    *held(&app.state::<Desk>().fresh) = None;
     start(&app, &id);
     window::changed(&app);
     Ok(())
@@ -656,6 +657,25 @@ pub async fn work_off(app: AppHandle, id: String) -> Result<(), Trouble> {
     tray::refresh(&app);
     window::changed(&app);
     told.map_err(|_| "left_there")
+}
+
+/// This computer was connected again: the session for its orders ended with the one it had. What was allowed is kept
+/// for when it is turned on again.
+pub fn renewed(app: &AppHandle, id: &str) {
+    end(app, id);
+    if let Ok((store, _)) = own(&app.state::<Desk>(), id) {
+        store.forget().ok();
+    }
+}
+
+/// Opens the page of what is allowed here, from the menu of the icon. With several instances, their list: each has
+/// its button.
+pub fn choose(app: &AppHandle) {
+    let desk = app.state::<Desk>();
+    if let [only] = desk.sessions().as_slice() {
+        *held(&desk.rights_of) = Some(only.instance_id.clone());
+    }
+    window::home(app).ok();
 }
 
 fn change(app: &AppHandle, id: &str, change: impl FnOnce(&mut Rights) -> Result<()>) -> Result<(), Trouble> {
