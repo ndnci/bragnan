@@ -79,7 +79,7 @@ export function PhoneQuestion({ id, asks, status }: { id: string; asks: PhoneAsk
       const r = await unwrap(
         api.POST("/api/v1/approvals/{id}/decide", {
           params: { path: { id } },
-          body: { approve: !!what, all: false, reply: what ? { phone: what.phone } : undefined },
+          body: { approve: !!what, all: false, reply: what ? ({ phone: what.phone } as never) : undefined },
         }),
       );
       setAnswered(r.status);
