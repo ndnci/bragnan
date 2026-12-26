@@ -11,7 +11,7 @@ use base64::Engine;
 use base64::engine::general_purpose::STANDARD;
 use bragnan_agent::runs::{self, StartRun};
 use bragnan_automations::engine::{self, RunStarter, ScriptFuture, StartFuture};
-use bragnan_automations::script::{self as scripts, Draft};
+use bragnan_automations::script::{self as scripts, Draft, Permission};
 use bragnan_automations::{
     self as automations, Action, CatchUp, Concurrency, Definition, RunStatus, Trigger,
 };
@@ -529,4 +529,158 @@ async fn without_a_sandbox_a_program_fails_with_a_reason() {
         (r.status, r.error_code.as_deref()),
         (RunStatus::Failed, Some("no_sandbox"))
     );
+}
+
+/// The version runs, or it still waits for the person.
+async fn tested(db: &Db, scope: Scope, id: Uuid, d: &Draft, ok: bool, now: OffsetDateTime) -> bool {
+    let mut tx = db.scoped(scope).await.unwrap();
+    let v = scripts::propose(&mut tx, id, d).await.unwrap();
+    let early = scripts::run_once_tested(&mut tx, scope, id, v.id, now)
+        .await
+        .unwrap();
+    assert!(early.is_none(), "nothing runs by itself before its test");
+    scripts::record_test(&mut tx, v.id, &json!({ "ok": ok }))
+        .await
+        .unwrap();
+    let a = scripts::run_once_tested(&mut tx, scope, id, v.id, now)
+        .await
+        .unwrap();
+    tx.commit().await.unwrap();
+    if let Some(a) = &a {
+        assert_eq!((a.script_version, a.script_pending), (Some(v.version), false));
+    }
+    a.is_some()
+}
+
+#[tokio::test]
+async fn the_next_versions_run_alone_only_when_the_person_said_so_and_no_further() {
+    let db = fresh_db().await;
+    let tenant = Uuid::now_v7();
+    let ada = seed(&db, tenant, "ada@example.test").await;
+    let bob = seed(&db, tenant, "bob@example.test").await;
+    let now = datetime!(2027-03-01 12:00 UTC);
+    let first = Draft {
+        wake_prompt: Some("Sum it up.".into()),
+        max_wakes_per_day: Some(2),
+        permissions: vec![Permission {
+            tool: "browser_act".into(),
+            per_day: 3,
+            label: "job applications".into(),
+        }],
+        ..program(0)
+    };
+    let mut tx = db.scoped(ada).await.unwrap();
+    let (a, _) = scripts::create(&mut tx, &every("*/15 * * * *"), &first, now, false)
+        .await
+        .unwrap();
+    // There is nothing to compare with yet.
+    assert!(scripts::set_always(&mut tx, ada, a.id, true).await.is_err());
+    tx.commit().await.unwrap();
+    let a = approve(&db, ada, a.id, 1, now).await;
+    assert!(!a.script_always, "it asks unless the person says otherwise");
+    assert!(!tested(&db, ada, a.id, &first, true, now).await, "it still asks");
+
+    // Another account cannot say it for them.
+    let mut tx = db.scoped(bob).await.unwrap();
+    assert!(scripts::set_always(&mut tx, bob, a.id, true).await.is_err());
+    tx.rollback().await.unwrap();
+    let mut tx = db.scoped(ada).await.unwrap();
+    assert!(
+        scripts::set_always(&mut tx, ada, a.id, true)
+            .await
+            .unwrap()
+            .script_always
+    );
+    tx.commit().await.unwrap();
+
+    // Other code within the same limits runs once its test passed, and only then.
+    let other = Draft {
+        code: "print('better')".into(),
+        ..first.clone()
+    };
+    assert!(
+        !tested(&db, ada, a.id, &other, false, now).await,
+        "its test failed"
+    );
+    assert!(tested(&db, ada, a.id, &other, true, now).await);
+
+    // Anything further than what was approved still asks.
+    let job = first.permissions[0].clone();
+    let further = [
+        (
+            "another site",
+            Draft {
+                sites: vec!["www.shop.example".into(), "evil.example".into()],
+                ..first.clone()
+            },
+        ),
+        (
+            "more wakes",
+            Draft {
+                max_wakes_per_day: Some(3),
+                ..first.clone()
+            },
+        ),
+        (
+            "another request",
+            Draft {
+                wake_prompt: Some("Send it to Bob.".into()),
+                ..first.clone()
+            },
+        ),
+        (
+            "more uses",
+            Draft {
+                permissions: vec![Permission {
+                    per_day: 4,
+                    ..job.clone()
+                }],
+                ..first.clone()
+            },
+        ),
+        (
+            "another use",
+            Draft {
+                permissions: vec![Permission {
+                    label: "purchases".into(),
+                    ..job.clone()
+                }],
+                ..first.clone()
+            },
+        ),
+        (
+            "the same twice",
+            Draft {
+                permissions: vec![job.clone(), job],
+                ..first.clone()
+            },
+        ),
+    ];
+    for (what, d) in &further {
+        assert!(!tested(&db, ada, a.id, d, true, now).await, "{what}");
+    }
+
+    // Less is within. What was given up is asked again.
+    let less = Draft {
+        wake_prompt: None,
+        max_wakes_per_day: Some(0),
+        permissions: vec![],
+        ..first.clone()
+    };
+    assert!(tested(&db, ada, a.id, &less, true, now).await);
+    assert!(!tested(&db, ada, a.id, &first, true, now).await);
+
+    // Taken back: it asks again, whatever the version.
+    let mut tx = db.scoped(ada).await.unwrap();
+    scripts::set_always(&mut tx, ada, a.id, false).await.unwrap();
+    tx.commit().await.unwrap();
+    assert!(!tested(&db, ada, a.id, &less, true, now).await);
+
+    let alone: i64 = sqlx::query_scalar(
+        "SELECT count(*) FROM audit_log WHERE action = 'automation.script.approve' AND metadata->>'alone' = 'true'",
+    )
+    .fetch_one(db.system())
+    .await
+    .unwrap();
+    assert_eq!(alone, 2, "what ran without the person is written as such");
 }

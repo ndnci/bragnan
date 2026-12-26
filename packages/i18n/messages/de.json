@@ -1928,7 +1928,29 @@
         "server": "Server",
         "folder_to_bring": "Zu bringender Ordner",
         "command": "Befehl",
-        "command_input": "Was der Befehl empfängt"
+        "command_input": "Was der Befehl empfängt",
+        "automation": "Automatisierung",
+        "name_now": "Aktueller Name",
+        "goal_now": "Aktuelles Ziel",
+        "goal_new": "Neues Ziel",
+        "prompt_now": "Aktuelle Anfrage",
+        "prompt_new": "Neue Anfrage",
+        "title_now": "Aktueller Titel",
+        "notes_now": "Aktuelle Notizen",
+        "notes_new": "Neue Notizen",
+        "text_now": "Aktueller Text",
+        "schedule_now": "Aktueller Zeitplan",
+        "schedule_new": "Neuer Zeitplan",
+        "run_at_now": "Aktuelles Datum",
+        "run_at_new": "Neues Datum",
+        "timezone_now": "Aktuelle Zeitzone",
+        "timezone_new": "Neue Zeitzone",
+        "next_runs": "Nächste Ausführungen",
+        "turned_on": "Wieder eingeschaltet",
+        "paused": "Pausiert",
+        "name_new": "Neuer Name",
+        "title_new": "Neuer Titel",
+        "text_new": "Neuer Text"
       },
       "oneByOne": "Eins nach dem anderen beantworten",
       "together": "Alle auf einmal beantworten ({count})",
@@ -3883,7 +3905,8 @@
         "digestInfo": "Eine Nachricht pro Tag um {hour} mit allem Neuen statt einer pro Ereignis.",
         "silentInfo": "Nur hier aufbewahrt: keine Benachrichtigung auf dem Telefon, in Chats oder per E-Mail.",
         "hour": "Uhrzeit der Übersicht"
-      }
+      },
+      "askAutomation": "Änderung anfragen"
     },
     "reminders": {
       "new": "Neue Erinnerung",
@@ -4119,7 +4142,7 @@
       "promptHelp": "Läuft wie eine Nachricht von dir, mit deinen Berechtigungen; heikle Aktionen fragen weiterhin vorher.",
       "title": "Titel",
       "titleHelp": "'{date}' wird zum Datum der Ausführung.",
-      "rowHelp": "Der Name einer Spalte in geschweiften Klammern, wie '{Company}', wird zu dem, was die Zeile dort sagt, im Titel und im Text.",
+      "rowHelp": "Der Name einer Spalte in geschweiften Klammern, wie '{Firma}', wird zu dem, was die Zeile dort sagt, im Titel und im Text.",
       "notes": "Notizen",
       "body": "Nachricht",
       "priority": "Priorität",
@@ -4283,13 +4306,24 @@
       "newVersionTitle": "„{name}“: Version {version} freigeben?",
       "waiting": "Wartet auf dich",
       "waitingInfo": "Nichts Neues läuft vor deiner Zustimmung. Bis dahin läuft die bereits freigegebene Version weiter, falls es eine gibt.",
-      "approveHint": "Mit der Freigabe läuft dieses Programm nach seinem Zeitplan, erreicht nur diese Websites und weckt Bragnan wie oben beschrieben. Jede Änderung fragt dich erneut.",
+      "approveHint": "Durch die Genehmigung kann dieses Programm nach seinem Zeitplan ausgeführt werden, nur diese Websites erreichen und Bragnan wie oben beschrieben aufwecken. Bei jeder Änderung wirst du erneut gefragt, es sei denn, du wählst 'Immer'.",
       "approve": "Freigeben",
+      "approvedAlways": "Genehmigt. Die nächsten Versionen laufen ohne Nachfrage, innerhalb dieser Grenzen.",
+      "alwaysStillAsks": "Du hast zugelassen, dass neue Versionen ohne Nachfrage ausgeführt werden. Diese Version fragt dennoch: Sie geht weiter als die von dir genehmigte Version oder ihr Test wurde nicht bestanden.",
+      "longer": {
+        "label": "Auch für die nächsten Versionen",
+        "once": "Diese Version",
+        "onceAbout": "Die nächste Version fragt dich erneut.",
+        "always": "Immer, für diese Automatisierung",
+        "alwaysAbout": "Die nächsten Versionen laufen, sobald ihr Test bestanden ist, solange sie keine andere Website erreichen, Bragnan nicht häufiger aufwecken und nichts Weiteres erlaubt ist. Andernfalls wirst du gefragt. Du kannst dies auf der Seite der Automatisierung rückgängig machen."
+      },
+      "always": "Neue Versionen laufen ohne Nachfrage",
+      "alwaysAbout": "Nur sobald ihr Test bestanden ist, ohne andere Website, ohne zusätzliche Aufweckungen und ohne andere Berechtigungen als die Version, die läuft. Andernfalls wirst du gefragt.",
       "decline": "Ablehnen",
       "runNotApproved": "Gib zuerst sein Programm frei.",
       "version": "Programm, Version {version}",
       "runs": "Läuft",
-      "runsInfo": "Das ist die laufende Version. Eine neue ersetzt sie erst, wenn du sie freigibst.",
+      "runsInfo": "Dies ist die Version, die läuft. Eine neue Version ersetzt sie, sobald du sie genehmigst, oder von selbst, wenn du es unten erlaubt hast.",
       "nothingApproved": "Kein Programm ist freigegeben: Diese Automatisierung läuft nicht."
     },
     "templates": {
@@ -4345,6 +4379,48 @@
       "ticked": "Markiert",
       "unticked": "Nicht markiert",
       "quiet": "Zeilen, die von einer Automatisierung geschrieben oder aus einer Datei importiert werden, starten nichts."
+    },
+    "ask": {
+      "button": "Änderung anfragen",
+      "named": "Änderung an {name} anfragen",
+      "title": "Was soll sich bei „{name}“ ändern?",
+      "bar": "Etwas falsch oder eine Idee zur Verbesserung? Bragnan kennt diese Automatisierung und ihre letzten Ausführungen bereits.",
+      "about": "Wähle aus oder sag es in eigenen Worten. Bragnan kennt diese Automatisierung, ihre Einstellungen und ihre letzten Ausführungen bereits und zeigt dir jede Änderung, bevor sie vorgenommen wird.",
+      "failed": "Die letzte Ausführung ist fehlgeschlagen",
+      "failedAbout": "Bragnan kann herausfinden, warum, und eine Reparatur vorschlagen. Es zeigt dir jede Änderung, bevor sie vorgenommen wird.",
+      "repair": "Reparatur anfragen",
+      "repairAbout": "Bragnan findet heraus, warum diese Ausführung fehlgeschlagen ist, und schlägt eine Reparatur vor. Du genehmigst jede Änderung.",
+      "other": "Etwas anderes anfragen",
+      "ideasLabel": "Was am häufigsten angefragt wird",
+      "ideas": {
+        "repair": {
+          "name": "Reparieren",
+          "about": "Finde heraus, warum die letzte Ausführung fehlgeschlagen ist, und korrigiere sie."
+        },
+        "clearer": {
+          "name": "Kürzere Nachrichten",
+          "about": "Nur das Wesentliche, in wenigen Zeilen."
+        },
+        "calmer": {
+          "name": "Weniger häufig",
+          "about": "Schlage einen ruhigeren Zeitplan vor, basierend auf dem, was die letzten Ausführungen gebracht haben."
+        },
+        "better": {
+          "name": "Verbessern",
+          "about": "Sieh dir die letzten Ausführungen an und schlage vor, was sie nützlicher machen würde."
+        }
+      },
+      "requests": {
+        "repair": "Repariere meine Automatisierung „{name}“: finde heraus, warum ihre letzte Ausführung fehlgeschlagen ist, und korrigiere sie.",
+        "repairRun": "Repariere meine Automatisierung „{name}“: ihre Ausführung vom {when} ist fehlgeschlagen. Finde heraus, warum, und korrigiere sie.",
+        "clearer": "Die Nachrichten meiner Automatisierung „{name}“ sind zu lang: mache sie kürzer, nur mit dem Wesentlichen.",
+        "calmer": "Meine Automatisierung „{name}“ läuft zu oft: schlage einen ruhigeren Zeitplan vor, basierend auf dem, was ihre letzten Ausführungen gebracht haben.",
+        "better": "Sieh dir die letzten Ausführungen meiner Automatisierung „{name}“ an und schlage vor, was sie nützlicher machen würde."
+      },
+      "words": "In eigenen Worten",
+      "example": "Zum Beispiel: schreibe mir nur an Wochentagen und füge den Preis der letzten Woche hinzu.",
+      "send": "Frage Bragnan",
+      "noModel": "Verbinde zuerst ein Modell: Bragnan benötigt eines, um zu antworten."
     },
     "service": {
       "service": "Dienst",
@@ -10986,7 +11062,9 @@
       "find_rows": "Zeilen in einer Tabelle suchen",
       "save_rows": "Zeilen in eine Tabelle schreiben",
       "delete_rows": "Zeilen einer Tabelle löschen",
-      "change_table": "Tabelle erstellen oder ändern"
+      "change_table": "Tabelle erstellen oder ändern",
+      "read_automation": "Eine Automatisierung lesen",
+      "change_automation": "Eine Automatisierung ändern"
     },
     "about": {
       "addresses_create": "Legt einen Alias oder eine temporäre Adresse an, die bei dir ankommt.",
@@ -11135,7 +11213,9 @@
       "find_rows": "Findet Zeilen einer Tabelle, zählt sie und summiert sie auf.",
       "save_rows": "Fügt Zeilen zu einer Tabelle hinzu oder ändert sie, ohne eine doppelt hinzuzufügen.",
       "delete_rows": "Löscht Zeilen einer Tabelle endgültig.",
-      "change_table": "Erstellt eine Tabelle für dich oder ändert ihren Namen und ihre Spalten."
+      "change_table": "Erstellt eine Tabelle für dich oder ändert ihren Namen und ihre Spalten.",
+      "read_automation": "Liest eine deiner Automatisierungen mit ihren letzten Durchläufen, um herauszufinden, warum sie fehlschlägt oder wie sie verbessert werden kann.",
+      "change_automation": "Ändert eine deiner Automatisierungen, nachdem du sie genehmigt hast."
     },
     "details": {
       "addresses_create": "Legt eine Adresse auf der Domain dieses Servers an, die bei deiner Hauptadresse ankommt: einen Alias mit einem Namen deiner Wahl oder eine temporäre Adresse mit zufälligem Namen, etwa für eine Anmeldung. Eine temporäre Adresse empfängt nur für die angegebene Zeit, von einer Stunde bis zu {$addressDays} Tagen. Du genehmigst jede Adresse, bevor es sie gibt.",
@@ -11284,7 +11364,9 @@
       "find_rows": "Findet Zeilen einer deiner Tabellen mit Bedingungen, Wörtern und einer Reihenfolge, oder zählt sie und summiert ihre Zahlen. Es liest deine Tabellen und die in deinen Räumen geteilten und ändert nichts.",
       "save_rows": "Fügt Zeilen zu einer deiner Tabellen hinzu oder ändert die vorhandenen: alle oder keine, wenn eine falsch ist. Eine bereits vorhandene Zeile wird geändert, anstatt erneut hinzugefügt zu werden. Jede Änderung bleibt im Verlauf der Zeile, mit der Anfrage, die sie ausgelöst hat. In einem geteilten Raum sehen die anderen sie. Ein Passwort oder ein Schlüssel wird abgelehnt.",
       "delete_rows": "Löscht Zeilen einer Tabelle endgültig, mit ihrem Verlauf: Sie können nicht wiederhergestellt werden. Du siehst zuerst die Namen der Zeilen. Die Spalten und die Tabelle selbst werden nur von dir auf deren Bildschirm gelöscht.",
-      "change_table": "Erstellt eine neue Tabelle mit den Spalten, die zu dem passen, was du verfolgst, oder ändert eine: ihren Namen, ihre Spalten, deren Auswahlmöglichkeiten. Es leert nie eine Zelle und löscht nie eine Spalte oder eine Tabelle: Du tust dies auf deren Bildschirm."
+      "change_table": "Erstellt eine neue Tabelle mit den Spalten, die zu dem passen, was du verfolgst, oder ändert eine: ihren Namen, ihre Spalten, deren Auswahlmöglichkeiten. Es leert nie eine Zelle und löscht nie eine Spalte oder eine Tabelle: Du tust dies auf deren Bildschirm.",
+      "read_automation": "Liest eine deiner Automatisierungen: ihre Einstellungen, ihr Programm, wie ihre letzten Ausführungen endeten und was sie geantwortet oder ausgegeben haben. Es ändert nichts.",
+      "change_automation": "Ändert den Namen, die Anfrage oder die Zeit einer Automatisierung oder pausiert sie und schaltet sie wieder ein. Du siehst, was sie war und was sie wird, und gibst jede Änderung frei, bevor sie vorgenommen wird. Es gibt niemals ein Programm frei."
     }
   },
   "notFound": {

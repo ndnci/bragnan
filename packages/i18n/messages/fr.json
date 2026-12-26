@@ -1928,7 +1928,29 @@
         "server": "Serveur",
         "folder_to_bring": "Dossier à rapporter",
         "command": "Commande",
-        "command_input": "Ce que la commande reçoit"
+        "command_input": "Ce que la commande reçoit",
+        "automation": "Automatisation",
+        "name_now": "Nom actuel",
+        "goal_now": "Objectif actuel",
+        "goal_new": "Nouvel objectif",
+        "prompt_now": "Demande actuelle",
+        "prompt_new": "Nouvelle demande",
+        "title_now": "Titre actuel",
+        "notes_now": "Notes actuelles",
+        "notes_new": "Nouvelles notes",
+        "text_now": "Texte actuel",
+        "schedule_now": "Programme actuel",
+        "schedule_new": "Nouveau programme",
+        "run_at_now": "Date actuelle",
+        "run_at_new": "Nouvelle date",
+        "timezone_now": "Fuseau horaire actuel",
+        "timezone_new": "Nouveau fuseau horaire",
+        "next_runs": "Prochaines exécutions",
+        "turned_on": "Réactivé",
+        "paused": "En pause",
+        "name_new": "Nouveau nom",
+        "title_new": "Nouveau titre",
+        "text_new": "Nouveau texte"
       },
       "oneByOne": "Répondre un par un",
       "together": "Répondre à tous en une fois ({count})",
@@ -3883,7 +3905,8 @@
         "digestInfo": "Un seul message par jour à {hour} avec toutes les nouveautés, au lieu d’un par événement.",
         "silentInfo": "Gardés ici seulement : aucune notification sur votre téléphone, vos messageries ou par e-mail.",
         "hour": "Heure du résumé"
-      }
+      },
+      "askAutomation": "Demander une modification"
     },
     "reminders": {
       "new": "Nouveau rappel",
@@ -4119,7 +4142,7 @@
       "promptHelp": "S’exécute comme un message de votre part, avec vos permissions ; les actions sensibles demandent toujours d’abord.",
       "title": "Titre",
       "titleHelp": "'{date}' devient la date de l’exécution.",
-      "rowHelp": "Le nom d’une colonne entre accolades, comme '{Company}', devient ce que la ligne indique à cet endroit, dans le titre et dans le texte.",
+      "rowHelp": "Le nom d’une colonne entre accolades, comme '{Entreprise}', devient ce que la ligne indique à cet endroit, dans le titre et dans le texte.",
       "notes": "Notes",
       "body": "Message",
       "priority": "Priorité",
@@ -4283,13 +4306,24 @@
       "newVersionTitle": "« {name} » : approuver la version {version} ?",
       "waiting": "Vous attend",
       "waitingInfo": "Rien de nouveau ne tourne avant votre accord. D’ici là, la version déjà approuvée, s’il y en a une, continue de tourner.",
-      "approveHint": "Approuver laisse ce programme tourner selon son horaire, joindre seulement ces sites et réveiller Bragnan comme indiqué ci-dessus. Chaque changement vous est redemandé.",
+      "approveHint": "Approuver laisse ce programme tourner selon son horaire, joindre seulement ces sites et réveiller Bragnan comme indiqué ci-dessus. Chaque changement vous est redemandé, sauf si vous choisissez « Toujours ».",
       "approve": "Approuver",
+      "approvedAlways": "Approuvé. Les prochaines versions tournent sans vous demander, dans ces limites.",
+      "alwaysStillAsks": "Vous laissez les nouvelles versions tourner sans demander. Celle-ci vous demande quand même : elle va plus loin que la version que vous avez approuvée, ou son test n’a pas réussi.",
+      "longer": {
+        "label": "Pour les prochaines versions aussi",
+        "once": "Cette version",
+        "onceAbout": "La prochaine vous sera redemandée.",
+        "always": "Toujours, pour cette automatisation",
+        "alwaysAbout": "Les prochaines versions tournent dès que leur test réussit, tant qu’elles ne joignent aucun autre site, ne réveillent pas Bragnan plus souvent et n’ont aucune permission de plus. Sinon, on vous demande. Vous pouvez revenir en arrière sur la page de l’automatisation."
+      },
+      "always": "Les nouvelles versions tournent sans demander",
+      "alwaysAbout": "Seulement si leur test réussit, sans autre site, sans réveil de plus et sans autre permission que la version qui tourne. Sinon, on vous demande.",
       "decline": "Refuser",
       "runNotApproved": "Approuvez d’abord son programme.",
       "version": "Programme, version {version}",
       "runs": "Tourne",
-      "runsInfo": "C’est la version qui tourne. Une nouvelle version ne la remplace qu’une fois approuvée par vous.",
+      "runsInfo": "C’est la version qui tourne. Une nouvelle version la remplace une fois approuvée par vous, ou toute seule si vous l’avez permis ci-dessous.",
       "nothingApproved": "Aucun programme n’est approuvé : cette automatisation ne tourne pas."
     },
     "templates": {
@@ -4345,6 +4379,48 @@
       "ticked": "Cochée",
       "unticked": "Décochée",
       "quiet": "Les lignes écrites par une automatisation, ou importées d’un fichier, ne déclenchent rien."
+    },
+    "ask": {
+      "button": "Demander un changement",
+      "named": "Demander un changement pour {name}",
+      "title": "Que changer dans « {name} » ?",
+      "bar": "Quelque chose ne va pas, ou une idée pour l’améliorer ? Bragnan connaît déjà cette automatisation et ses dernières exécutions.",
+      "about": "Choisissez, ou dites-le avec vos propres mots. Bragnan connaît déjà cette automatisation, ses réglages et ses dernières exécutions, et vous montre chaque modification avant de l’appliquer.",
+      "failed": "La dernière exécution a échoué",
+      "failedAbout": "Bragnan peut découvrir pourquoi et proposer une réparation. Il vous montre chaque modification avant de l’appliquer.",
+      "repair": "Demander une réparation",
+      "repairAbout": "Bragnan découvre pourquoi cette exécution a échoué et propose une réparation. Vous approuvez chaque modification.",
+      "other": "Demander autre chose",
+      "ideasLabel": "Ce qui est le plus souvent demandé",
+      "ideas": {
+        "repair": {
+          "name": "La réparer",
+          "about": "Découvrir pourquoi la dernière exécution a échoué et la corriger."
+        },
+        "clearer": {
+          "name": "Messages plus courts",
+          "about": "Seulement l’essentiel, en quelques lignes."
+        },
+        "calmer": {
+          "name": "Moins souvent",
+          "about": "Proposer un horaire plus calme, d’après ce que les dernières exécutions ont apporté."
+        },
+        "better": {
+          "name": "L’améliorer",
+          "about": "Examiner les dernières exécutions et proposer ce qui la rendrait plus utile."
+        }
+      },
+      "requests": {
+        "repair": "Répare mon automatisation « {name} » : trouve pourquoi sa dernière exécution a échoué, et corrige-la.",
+        "repairRun": "Répare mon automatisation « {name} » : son exécution du {when} a échoué. Trouve pourquoi, et corrige-la.",
+        "clearer": "Les messages de mon automatisation « {name} » sont trop longs : raccourcis-les, avec seulement l’essentiel.",
+        "calmer": "Mon automatisation « {name} » tourne trop souvent : propose un horaire plus calme, d’après ce que ses dernières exécutions ont apporté.",
+        "better": "Regarde les dernières exécutions de mon automatisation « {name} », et propose ce qui la rendrait plus utile."
+      },
+      "words": "Avec vos propres mots",
+      "example": "Par exemple : écrivez-moi uniquement en semaine et ajoutez le prix de la semaine dernière.",
+      "send": "Demander à Bragnan",
+      "noModel": "Connectez d’abord un modèle : Bragnan en a besoin pour répondre."
     },
     "service": {
       "service": "Service",
@@ -10986,7 +11062,9 @@
       "find_rows": "Trouver des lignes dans un tableau",
       "save_rows": "Écrire des lignes dans un tableau",
       "delete_rows": "Supprimer des lignes d’un tableau",
-      "change_table": "Créer ou modifier un tableau"
+      "change_table": "Créer ou modifier un tableau",
+      "read_automation": "Lire une automatisation",
+      "change_automation": "Modifier une automatisation"
     },
     "about": {
       "addresses_create": "Crée un alias ou une adresse temporaire qui arrive chez vous.",
@@ -11135,7 +11213,9 @@
       "find_rows": "Trouve des lignes d’un tableau, les compte et fait les totaux.",
       "save_rows": "Ajoute ou modifie des lignes d’un tableau, sans ajouter deux fois la même.",
       "delete_rows": "Supprime pour de bon des lignes d’un tableau.",
-      "change_table": "Crée un tableau pour vous, ou change son nom et ses colonnes."
+      "change_table": "Crée un tableau pour vous, ou change son nom et ses colonnes.",
+      "read_automation": "Lit une de vos automatisations avec ses dernières exécutions, pour trouver pourquoi elle échoue ou comment l’améliorer.",
+      "change_automation": "Modifie une de vos automatisations, après votre approbation."
     },
     "details": {
       "addresses_create": "Crée une adresse sur le domaine de ce serveur, qui arrive dans votre adresse principale : un alias au nom de votre choix, ou une adresse temporaire au nom aléatoire, pour une inscription par exemple. Une adresse temporaire cesse de recevoir après la durée donnée, d’une heure à {$addressDays} jours. Vous approuvez chaque adresse avant sa création.",
@@ -11284,7 +11364,9 @@
       "find_rows": "Trouve des lignes d’un de vos tableaux par conditions, par mots et dans un ordre, ou les compte et additionne leurs nombres. Lit vos tableaux et ceux partagés dans vos espaces, et ne change rien.",
       "save_rows": "Ajoute des lignes à un de vos tableaux ou modifie celles qui y sont : toutes, ou aucune si l’une est fausse. Une ligne déjà présente est modifiée au lieu d’être ajoutée une seconde fois. Chaque changement reste dans l’historique de la ligne, avec la demande qui l’a fait. Dans un espace partagé, les autres le voient. Un mot de passe ou une clé est refusé.",
       "delete_rows": "Supprime pour de bon des lignes d’un tableau, avec leur historique : impossible de les retrouver. Vous voyez d’abord le nom des lignes. Les colonnes et le tableau lui-même ne sont supprimés que par vous, sur leur écran.",
-      "change_table": "Crée un tableau avec les colonnes qui conviennent à ce que vous suivez, ou en modifie un : son nom, ses colonnes, leurs choix. Ne vide jamais une case, et ne supprime jamais une colonne ni un tableau : c’est vous qui le faites, sur leur écran."
+      "change_table": "Crée un tableau avec les colonnes qui conviennent à ce que vous suivez, ou en modifie un : son nom, ses colonnes, leurs choix. Ne vide jamais une case, et ne supprime jamais une colonne ni un tableau : c’est vous qui le faites, sur leur écran.",
+      "read_automation": "Lit une de vos automatisations : ses réglages, son programme, comment ses dernières exécutions se sont terminées et ce qu’elles ont répondu ou imprimé. Cela ne change rien.",
+      "change_automation": "Modifie le nom, la demande ou l’heure d’une automatisation, ou la met en pause et la réactive. Vous voyez ce qu’elle était et ce qu’elle devient, et vous approuvez chaque modification avant qu’elle ne soit effectuée. Elle n’approuve jamais un programme."
     }
   },
   "notFound": {

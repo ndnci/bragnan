@@ -147,7 +147,9 @@
       "find_rows": "Find rows in a table",
       "save_rows": "Write rows in a table",
       "delete_rows": "Delete rows of a table",
-      "change_table": "Make or change a table"
+      "change_table": "Make or change a table",
+      "read_automation": "Read an automation",
+      "change_automation": "Change an automation"
     },
     "subjects": {
       "memory": "Memory",
@@ -216,7 +218,29 @@
         "server": "Server",
         "folder_to_bring": "Folder to bring",
         "command": "Command",
-        "command_input": "What the command receives"
+        "command_input": "What the command receives",
+        "automation": "Automation",
+        "name_now": "Name now",
+        "goal_now": "Goal now",
+        "goal_new": "New goal",
+        "prompt_now": "Request now",
+        "prompt_new": "New request",
+        "title_now": "Title now",
+        "notes_now": "Notes now",
+        "notes_new": "New notes",
+        "text_now": "Text now",
+        "schedule_now": "Schedule now",
+        "schedule_new": "New schedule",
+        "run_at_now": "Date now",
+        "run_at_new": "New date",
+        "timezone_now": "Time zone now",
+        "timezone_new": "New time zone",
+        "next_runs": "Next runs",
+        "turned_on": "Turned on again",
+        "paused": "Paused",
+        "name_new": "New name",
+        "title_new": "New title",
+        "text_new": "New text"
       }
     },
     "question": {
@@ -1433,7 +1457,9 @@
       "find_rows": "Trouver des lignes dans un tableau",
       "save_rows": "Écrire des lignes dans un tableau",
       "delete_rows": "Supprimer des lignes d’un tableau",
-      "change_table": "Créer ou modifier un tableau"
+      "change_table": "Créer ou modifier un tableau",
+      "read_automation": "Lire une automatisation",
+      "change_automation": "Modifier une automatisation"
     },
     "subjects": {
       "memory": "Mémoire",
@@ -1502,7 +1528,29 @@
         "server": "Serveur",
         "folder_to_bring": "Dossier à rapporter",
         "command": "Commande",
-        "command_input": "Ce que la commande reçoit"
+        "command_input": "Ce que la commande reçoit",
+        "automation": "Automatisation",
+        "name_now": "Nom actuel",
+        "goal_now": "Objectif actuel",
+        "goal_new": "Nouvel objectif",
+        "prompt_now": "Demande actuelle",
+        "prompt_new": "Nouvelle demande",
+        "title_now": "Titre actuel",
+        "notes_now": "Notes actuelles",
+        "notes_new": "Nouvelles notes",
+        "text_now": "Texte actuel",
+        "schedule_now": "Programme actuel",
+        "schedule_new": "Nouveau programme",
+        "run_at_now": "Date actuelle",
+        "run_at_new": "Nouvelle date",
+        "timezone_now": "Fuseau horaire actuel",
+        "timezone_new": "Nouveau fuseau horaire",
+        "next_runs": "Prochaines exécutions",
+        "turned_on": "Réactivé",
+        "paused": "En pause",
+        "name_new": "Nouveau nom",
+        "title_new": "Nouveau titre",
+        "text_new": "Nouveau texte"
       }
     },
     "question": {
@@ -2719,7 +2767,9 @@
       "find_rows": "Buscar filas en una tabla",
       "save_rows": "Escribir filas en una tabla",
       "delete_rows": "Eliminar filas de una tabla",
-      "change_table": "Crear o modificar una tabla"
+      "change_table": "Crear o modificar una tabla",
+      "read_automation": "Leer una automatización",
+      "change_automation": "Cambiar una automatización"
     },
     "subjects": {
       "memory": "Memoria",
@@ -2788,7 +2838,29 @@
         "server": "Servidor",
         "folder_to_bring": "Carpeta a traer",
         "command": "Comando",
-        "command_input": "Lo que recibe el comando"
+        "command_input": "Lo que recibe el comando",
+        "automation": "Automatización",
+        "name_now": "Nombre actual",
+        "goal_now": "Objetivo actual",
+        "goal_new": "Nuevo objetivo",
+        "prompt_now": "Solicitud actual",
+        "prompt_new": "Nueva solicitud",
+        "title_now": "Título actual",
+        "notes_now": "Notas actuales",
+        "notes_new": "Nuevas notas",
+        "text_now": "Texto actual",
+        "schedule_now": "Horario actual",
+        "schedule_new": "Nuevo horario",
+        "run_at_now": "Fecha actual",
+        "run_at_new": "Nueva fecha",
+        "timezone_now": "Zona horaria actual",
+        "timezone_new": "Nueva zona horaria",
+        "next_runs": "Próximas ejecuciones",
+        "turned_on": "Reactivar",
+        "paused": "Pausada",
+        "name_new": "Nuevo nombre",
+        "title_new": "Nuevo título",
+        "text_new": "Nuevo texto"
       }
     },
     "question": {
@@ -4005,7 +4077,9 @@
       "find_rows": "Trova righe in una tabella",
       "save_rows": "Scrivi righe in una tabella",
       "delete_rows": "Elimina righe di una tabella",
-      "change_table": "Crea o modifica una tabella"
+      "change_table": "Crea o modifica una tabella",
+      "read_automation": "Leggi un'automazione",
+      "change_automation": "Modifica un'automazione"
     },
     "subjects": {
       "memory": "Memoria",
@@ -4074,7 +4148,29 @@
         "server": "Server",
         "folder_to_bring": "Cartella da portare",
         "command": "Comando",
-        "command_input": "Cosa riceve il comando"
+        "command_input": "Cosa riceve il comando",
+        "automation": "Automazione",
+        "name_now": "Nome attuale",
+        "goal_now": "Obiettivo attuale",
+        "goal_new": "Nuovo obiettivo",
+        "prompt_now": "Richiesta attuale",
+        "prompt_new": "Nuova richiesta",
+        "title_now": "Titolo attuale",
+        "notes_now": "Note attuali",
+        "notes_new": "Nuove note",
+        "text_now": "Testo attuale",
+        "schedule_now": "Programmazione attuale",
+        "schedule_new": "Nuova programmazione",
+        "run_at_now": "Data attuale",
+        "run_at_new": "Nuova data",
+        "timezone_now": "Fuso orario attuale",
+        "timezone_new": "Nuovo fuso orario",
+        "next_runs": "Prossime esecuzioni",
+        "turned_on": "Riattivata",
+        "paused": "In pausa",
+        "name_new": "Nuovo nome",
+        "title_new": "Nuovo titolo",
+        "text_new": "Nuovo testo"
       }
     },
     "question": {
@@ -5291,7 +5387,9 @@
       "find_rows": "Zeilen in einer Tabelle suchen",
       "save_rows": "Zeilen in eine Tabelle schreiben",
       "delete_rows": "Zeilen einer Tabelle löschen",
-      "change_table": "Tabelle erstellen oder ändern"
+      "change_table": "Tabelle erstellen oder ändern",
+      "read_automation": "Eine Automatisierung lesen",
+      "change_automation": "Eine Automatisierung ändern"
     },
     "subjects": {
       "memory": "Gedächtnis",
@@ -5360,7 +5458,29 @@
         "server": "Server",
         "folder_to_bring": "Zu bringender Ordner",
         "command": "Befehl",
-        "command_input": "Was der Befehl empfängt"
+        "command_input": "Was der Befehl empfängt",
+        "automation": "Automatisierung",
+        "name_now": "Aktueller Name",
+        "goal_now": "Aktuelles Ziel",
+        "goal_new": "Neues Ziel",
+        "prompt_now": "Aktuelle Anfrage",
+        "prompt_new": "Neue Anfrage",
+        "title_now": "Aktueller Titel",
+        "notes_now": "Aktuelle Notizen",
+        "notes_new": "Neue Notizen",
+        "text_now": "Aktueller Text",
+        "schedule_now": "Aktueller Zeitplan",
+        "schedule_new": "Neuer Zeitplan",
+        "run_at_now": "Aktuelles Datum",
+        "run_at_new": "Neues Datum",
+        "timezone_now": "Aktuelle Zeitzone",
+        "timezone_new": "Neue Zeitzone",
+        "next_runs": "Nächste Ausführungen",
+        "turned_on": "Wieder eingeschaltet",
+        "paused": "Pausiert",
+        "name_new": "Neuer Name",
+        "title_new": "Neuer Titel",
+        "text_new": "Neuer Text"
       }
     },
     "question": {
@@ -6577,7 +6697,9 @@
       "find_rows": "Zoek rijen in een tabel",
       "save_rows": "Schrijf rijen in een tabel",
       "delete_rows": "Verwijder rijen van een tabel",
-      "change_table": "Maak of wijzig een tabel"
+      "change_table": "Maak of wijzig een tabel",
+      "read_automation": "Een automatisering lezen",
+      "change_automation": "Een automatisering wijzigen"
     },
     "subjects": {
       "memory": "Geheugen",
@@ -6646,7 +6768,29 @@
         "server": "Server",
         "folder_to_bring": "Map om te brengen",
         "command": "Commando",
-        "command_input": "Wat het commando ontvangt"
+        "command_input": "Wat het commando ontvangt",
+        "automation": "Automatisering",
+        "name_now": "Huidige naam",
+        "goal_now": "Huidig doel",
+        "goal_new": "Nieuw doel",
+        "prompt_now": "Huidig verzoek",
+        "prompt_new": "Nieuw verzoek",
+        "title_now": "Huidige titel",
+        "notes_now": "Huidige notities",
+        "notes_new": "Nieuwe notities",
+        "text_now": "Huidige tekst",
+        "schedule_now": "Huidig schema",
+        "schedule_new": "Nieuw schema",
+        "run_at_now": "Huidige datum",
+        "run_at_new": "Nieuwe datum",
+        "timezone_now": "Huidige tijdzone",
+        "timezone_new": "Nieuwe tijdzone",
+        "next_runs": "Volgende uitvoeringen",
+        "turned_on": "Opnieuw ingeschakeld",
+        "paused": "Gepauzeerd",
+        "name_new": "Nieuwe naam",
+        "title_new": "Nieuwe titel",
+        "text_new": "Nieuwe tekst"
       }
     },
     "question": {
@@ -7863,7 +8007,9 @@
       "find_rows": "Encontrar linhas numa tabela",
       "save_rows": "Escrever linhas numa tabela",
       "delete_rows": "Eliminar linhas de uma tabela",
-      "change_table": "Criar ou alterar uma tabela"
+      "change_table": "Criar ou alterar uma tabela",
+      "read_automation": "Ler uma automação",
+      "change_automation": "Alterar uma automação"
     },
     "subjects": {
       "memory": "Memória",
@@ -7932,7 +8078,29 @@
         "server": "Servidor",
         "folder_to_bring": "Pasta a trazer",
         "command": "Comando",
-        "command_input": "O que o comando recebe"
+        "command_input": "O que o comando recebe",
+        "automation": "Automação",
+        "name_now": "Nome atual",
+        "goal_now": "Objetivo atual",
+        "goal_new": "Novo objetivo",
+        "prompt_now": "Pedido atual",
+        "prompt_new": "Novo pedido",
+        "title_now": "Título atual",
+        "notes_now": "Notas atuais",
+        "notes_new": "Novas notas",
+        "text_now": "Texto atual",
+        "schedule_now": "Agenda atual",
+        "schedule_new": "Nova agenda",
+        "run_at_now": "Data atual",
+        "run_at_new": "Nova data",
+        "timezone_now": "Fuso horário atual",
+        "timezone_new": "Novo fuso horário",
+        "next_runs": "Próximas execuções",
+        "turned_on": "Reativado",
+        "paused": "Pausado",
+        "name_new": "Novo nome",
+        "title_new": "Novo título",
+        "text_new": "Novo texto"
       }
     },
     "question": {
@@ -9149,7 +9317,9 @@
       "find_rows": "Hitta rader i en tabell",
       "save_rows": "Skriv rader i en tabell",
       "delete_rows": "Ta bort rader från en tabell",
-      "change_table": "Skapa eller ändra en tabell"
+      "change_table": "Skapa eller ändra en tabell",
+      "read_automation": "Läs en automatisering",
+      "change_automation": "Ändra en automatisering"
     },
     "subjects": {
       "memory": "Minne",
@@ -9218,7 +9388,29 @@
         "server": "Server",
         "folder_to_bring": "Mapp att hämta",
         "command": "Kommando",
-        "command_input": "Vad kommandot tar emot"
+        "command_input": "Vad kommandot tar emot",
+        "automation": "Automatisering",
+        "name_now": "Namn nu",
+        "goal_now": "Mål nu",
+        "goal_new": "Nytt mål",
+        "prompt_now": "Förfrågan nu",
+        "prompt_new": "Ny förfrågan",
+        "title_now": "Titel nu",
+        "notes_now": "Anteckningar nu",
+        "notes_new": "Nya anteckningar",
+        "text_now": "Text nu",
+        "schedule_now": "Schema nu",
+        "schedule_new": "Nytt schema",
+        "run_at_now": "Datum nu",
+        "run_at_new": "Nytt datum",
+        "timezone_now": "Tidszon nu",
+        "timezone_new": "Ny tidszon",
+        "next_runs": "Nästa körningar",
+        "turned_on": "Påslagen igen",
+        "paused": "Pausad",
+        "name_new": "Nytt namn",
+        "title_new": "Ny titel",
+        "text_new": "Ny text"
       }
     },
     "question": {
@@ -10435,7 +10627,9 @@
       "find_rows": "Find rækker i en tabel",
       "save_rows": "Skriv rækker i en tabel",
       "delete_rows": "Slet rækker i en tabel",
-      "change_table": "Opret eller rediger en tabel"
+      "change_table": "Opret eller rediger en tabel",
+      "read_automation": "Læs en automation",
+      "change_automation": "Ændr en automation"
     },
     "subjects": {
       "memory": "Hukommelse",
@@ -10504,7 +10698,29 @@
         "server": "Server",
         "folder_to_bring": "Mappe, der skal hentes",
         "command": "Kommando",
-        "command_input": "Hvad kommandoen modtager"
+        "command_input": "Hvad kommandoen modtager",
+        "automation": "Automatisering",
+        "name_now": "Navn nu",
+        "goal_now": "Mål nu",
+        "goal_new": "Nyt mål",
+        "prompt_now": "Anmodning nu",
+        "prompt_new": "Ny anmodning",
+        "title_now": "Titel nu",
+        "notes_now": "Noter nu",
+        "notes_new": "Nye noter",
+        "text_now": "Tekst nu",
+        "schedule_now": "Plan nu",
+        "schedule_new": "Ny plan",
+        "run_at_now": "Dato nu",
+        "run_at_new": "Ny dato",
+        "timezone_now": "Tidszone nu",
+        "timezone_new": "Ny tidszone",
+        "next_runs": "Næste kørsler",
+        "turned_on": "Tændt igen",
+        "paused": "Pauseret",
+        "name_new": "Nyt navn",
+        "title_new": "Ny titel",
+        "text_new": "Ny tekst"
       }
     },
     "question": {
@@ -11721,7 +11937,9 @@
       "find_rows": "Finn rader i en tabell",
       "save_rows": "Skriv rader i en tabell",
       "delete_rows": "Slett rader i en tabell",
-      "change_table": "Lag eller endre en tabell"
+      "change_table": "Lag eller endre en tabell",
+      "read_automation": "Les en automatisering",
+      "change_automation": "Endre en automatisering"
     },
     "subjects": {
       "memory": "Minne",
@@ -11790,7 +12008,29 @@
         "server": "Server",
         "folder_to_bring": "Mappe som skal hentes",
         "command": "Kommando",
-        "command_input": "Hva kommandoen mottar"
+        "command_input": "Hva kommandoen mottar",
+        "automation": "Automatisering",
+        "name_now": "Nåværende navn",
+        "goal_now": "Nåværende mål",
+        "goal_new": "Nytt mål",
+        "prompt_now": "Nåværende forespørsel",
+        "prompt_new": "Ny forespørsel",
+        "title_now": "Nåværende tittel",
+        "notes_now": "Nåværende notater",
+        "notes_new": "Nye notater",
+        "text_now": "Nåværende tekst",
+        "schedule_now": "Nåværende tidsplan",
+        "schedule_new": "Ny tidsplan",
+        "run_at_now": "Nåværende dato",
+        "run_at_new": "Ny dato",
+        "timezone_now": "Nåværende tidssone",
+        "timezone_new": "Ny tidssone",
+        "next_runs": "Neste kjøringer",
+        "turned_on": "Slått på igjen",
+        "paused": "Satt på pause",
+        "name_new": "Nytt navn",
+        "title_new": "Ny tittel",
+        "text_new": "Ny tekst"
       }
     },
     "question": {
@@ -13007,7 +13247,9 @@
       "find_rows": "Etsi rivejä taulukosta",
       "save_rows": "Kirjoita rivejä taulukkoon",
       "delete_rows": "Poista rivejä taulukosta",
-      "change_table": "Tee tai muuta taulukkoa"
+      "change_table": "Tee tai muuta taulukkoa",
+      "read_automation": "Lue automaatio",
+      "change_automation": "Muuta automaatiota"
     },
     "subjects": {
       "memory": "Muisti",
@@ -13076,7 +13318,29 @@
         "server": "Palvelin",
         "folder_to_bring": "Tuotava kansio",
         "command": "Komento",
-        "command_input": "Mitä komento vastaanottaa"
+        "command_input": "Mitä komento vastaanottaa",
+        "automation": "Automaatio",
+        "name_now": "Nykyinen nimi",
+        "goal_now": "Nykyinen tavoite",
+        "goal_new": "Uusi tavoite",
+        "prompt_now": "Nykyinen pyyntö",
+        "prompt_new": "Uusi pyyntö",
+        "title_now": "Nykyinen otsikko",
+        "notes_now": "Nykyiset muistiinpanot",
+        "notes_new": "Uudet muistiinpanot",
+        "text_now": "Nykyinen teksti",
+        "schedule_now": "Nykyinen aikataulu",
+        "schedule_new": "Uusi aikataulu",
+        "run_at_now": "Nykyinen päivämäärä",
+        "run_at_new": "Uusi päivämäärä",
+        "timezone_now": "Nykyinen aikavyöhyke",
+        "timezone_new": "Uusi aikavyöhyke",
+        "next_runs": "Seuraavat suoritukset",
+        "turned_on": "Kytketty uudelleen päälle",
+        "paused": "Keskeytetty",
+        "name_new": "Uusi nimi",
+        "title_new": "Uusi otsikko",
+        "text_new": "Uusi teksti"
       }
     },
     "question": {
@@ -14293,7 +14557,9 @@
       "find_rows": "在表格中查找行",
       "save_rows": "在表格中写入行",
       "delete_rows": "删除表格中的行",
-      "change_table": "创建或修改表格"
+      "change_table": "创建或修改表格",
+      "read_automation": "读取自动化",
+      "change_automation": "更改自动化"
     },
     "subjects": {
       "memory": "记忆",
@@ -14362,7 +14628,29 @@
         "server": "服务器",
         "folder_to_bring": "要导入的文件夹",
         "command": "命令",
-        "command_input": "命令接收的内容"
+        "command_input": "命令接收的内容",
+        "automation": "自动化",
+        "name_now": "当前名称",
+        "goal_now": "当前目标",
+        "goal_new": "新目标",
+        "prompt_now": "当前请求",
+        "prompt_new": "新请求",
+        "title_now": "当前标题",
+        "notes_now": "当前备注",
+        "notes_new": "新备注",
+        "text_now": "当前文本",
+        "schedule_now": "当前计划",
+        "schedule_new": "新计划",
+        "run_at_now": "当前日期",
+        "run_at_new": "新日期",
+        "timezone_now": "当前时区",
+        "timezone_new": "新时区",
+        "next_runs": "后续运行",
+        "turned_on": "已重新开启",
+        "paused": "已暂停",
+        "name_new": "新名称",
+        "title_new": "新标题",
+        "text_new": "新文本"
       }
     },
     "question": {
@@ -15579,7 +15867,9 @@
       "find_rows": "テーブル内の行を検索",
       "save_rows": "テーブルに行を書き込む",
       "delete_rows": "テーブルの行を削除",
-      "change_table": "テーブルを作成または変更"
+      "change_table": "テーブルを作成または変更",
+      "read_automation": "自動化を読む",
+      "change_automation": "自動化を変更する"
     },
     "subjects": {
       "memory": "記憶",
@@ -15648,7 +15938,29 @@
         "server": "サーバー",
         "folder_to_bring": "持ち込むフォルダー",
         "command": "コマンド",
-        "command_input": "コマンドが受け取るもの"
+        "command_input": "コマンドが受け取るもの",
+        "automation": "自動化",
+        "name_now": "現在の名前",
+        "goal_now": "現在の目標",
+        "goal_new": "新しい目標",
+        "prompt_now": "現在のリクエスト",
+        "prompt_new": "新しいリクエスト",
+        "title_now": "現在のタイトル",
+        "notes_now": "現在のメモ",
+        "notes_new": "新しいメモ",
+        "text_now": "現在のテキスト",
+        "schedule_now": "現在のスケジュール",
+        "schedule_new": "新しいスケジュール",
+        "run_at_now": "現在の日付",
+        "run_at_new": "新しい日付",
+        "timezone_now": "現在のタイムゾーン",
+        "timezone_new": "新しいタイムゾーン",
+        "next_runs": "次の実行",
+        "turned_on": "再びオン",
+        "paused": "一時停止中",
+        "name_new": "新しい名前",
+        "title_new": "新しいタイトル",
+        "text_new": "新しいテキスト"
       }
     },
     "question": {
@@ -16865,7 +17177,9 @@
       "find_rows": "테이블에서 행 찾기",
       "save_rows": "테이블에 행 쓰기",
       "delete_rows": "테이블의 행 삭제",
-      "change_table": "테이블 만들기 또는 변경"
+      "change_table": "테이블 만들기 또는 변경",
+      "read_automation": "자동화 읽기",
+      "change_automation": "자동화 변경"
     },
     "subjects": {
       "memory": "메모리",
@@ -16934,7 +17248,29 @@
         "server": "서버",
         "folder_to_bring": "가져올 폴더",
         "command": "명령어",
-        "command_input": "명령어가 수신하는 내용"
+        "command_input": "명령어가 수신하는 내용",
+        "automation": "자동화",
+        "name_now": "현재 이름",
+        "goal_now": "현재 목표",
+        "goal_new": "새 목표",
+        "prompt_now": "현재 요청",
+        "prompt_new": "새 요청",
+        "title_now": "현재 제목",
+        "notes_now": "현재 메모",
+        "notes_new": "새 메모",
+        "text_now": "현재 텍스트",
+        "schedule_now": "현재 일정",
+        "schedule_new": "새 일정",
+        "run_at_now": "현재 날짜",
+        "run_at_new": "새 날짜",
+        "timezone_now": "현재 시간대",
+        "timezone_new": "새 시간대",
+        "next_runs": "다음 실행",
+        "turned_on": "다시 켜짐",
+        "paused": "일시 중지됨",
+        "name_new": "새 이름",
+        "title_new": "새 제목",
+        "text_new": "새 텍스트"
       }
     },
     "question": {
@@ -18151,7 +18487,9 @@
       "find_rows": "ابحث عن صفوف في جدول",
       "save_rows": "اكتب صفوفًا في جدول",
       "delete_rows": "احذف صفوف جدول",
-      "change_table": "أنشئ جدولًا أو غيّره"
+      "change_table": "أنشئ جدولًا أو غيّره",
+      "read_automation": "قراءة أتمتة",
+      "change_automation": "تغيير أتمتة"
     },
     "subjects": {
       "memory": "الذاكرة",
@@ -18220,7 +18558,29 @@
         "server": "الخادم",
         "folder_to_bring": "المجلد المراد جلبه",
         "command": "الأمر",
-        "command_input": "ما يستقبله الأمر"
+        "command_input": "ما يستقبله الأمر",
+        "automation": "الأتمتة",
+        "name_now": "الاسم الحالي",
+        "goal_now": "الهدف الحالي",
+        "goal_new": "الهدف الجديد",
+        "prompt_now": "الطلب الحالي",
+        "prompt_new": "الطلب الجديد",
+        "title_now": "العنوان الحالي",
+        "notes_now": "الملاحظات الحالية",
+        "notes_new": "الملاحظات الجديدة",
+        "text_now": "النص الحالي",
+        "schedule_now": "الجدول الحالي",
+        "schedule_new": "الجدول الجديد",
+        "run_at_now": "التاريخ الحالي",
+        "run_at_new": "التاريخ الجديد",
+        "timezone_now": "المنطقة الزمنية الحالية",
+        "timezone_new": "المنطقة الزمنية الجديدة",
+        "next_runs": "التشغيلات التالية",
+        "turned_on": "تم إعادة التشغيل",
+        "paused": "متوقف مؤقتًا",
+        "name_new": "اسم جديد",
+        "title_new": "عنوان جديد",
+        "text_new": "نص جديد"
       }
     },
     "question": {
@@ -19437,7 +19797,9 @@
       "find_rows": "तालिका में पंक्तियाँ खोजें",
       "save_rows": "तालिका में पंक्तियाँ लिखें",
       "delete_rows": "तालिका की पंक्तियाँ हटाएँ",
-      "change_table": "तालिका बनाएँ या बदलें"
+      "change_table": "तालिका बनाएँ या बदलें",
+      "read_automation": "एक ऑटोमेशन पढ़ें",
+      "change_automation": "एक ऑटोमेशन बदलें"
     },
     "subjects": {
       "memory": "मेमोरी",
@@ -19506,7 +19868,29 @@
         "server": "सर्वर",
         "folder_to_bring": "लाने के लिए फ़ोल्डर",
         "command": "कमांड",
-        "command_input": "कमांड को क्या प्राप्त होता है"
+        "command_input": "कमांड को क्या प्राप्त होता है",
+        "automation": "ऑटोमेशन",
+        "name_now": "अब नाम",
+        "goal_now": "अब लक्ष्य",
+        "goal_new": "नया लक्ष्य",
+        "prompt_now": "अब अनुरोध",
+        "prompt_new": "नया अनुरोध",
+        "title_now": "अब शीर्षक",
+        "notes_now": "अब नोट्स",
+        "notes_new": "नए नोट्स",
+        "text_now": "अब टेक्स्ट",
+        "schedule_now": "अब अनुसूची",
+        "schedule_new": "नई अनुसूची",
+        "run_at_now": "अब तारीख",
+        "run_at_new": "नई तारीख",
+        "timezone_now": "अब समय क्षेत्र",
+        "timezone_new": "नया समय क्षेत्र",
+        "next_runs": "अगले रन",
+        "turned_on": "फिर से चालू",
+        "paused": "रोका गया",
+        "name_new": "नया नाम",
+        "title_new": "नया शीर्षक",
+        "text_new": "नया पाठ"
       }
     },
     "question": {
@@ -20723,7 +21107,9 @@
       "find_rows": "Cədvəldə sətirləri tapın",
       "save_rows": "Cədvələ sətirlər yazın",
       "delete_rows": "Cədvəlin sətirlərini silin",
-      "change_table": "Cədvəl yaradın və ya dəyişdirin"
+      "change_table": "Cədvəl yaradın və ya dəyişdirin",
+      "read_automation": "Avtomatlaşdırmanı oxu",
+      "change_automation": "Avtomatlaşdırmanı dəyiş"
     },
     "subjects": {
       "memory": "Yaddaş",
@@ -20792,7 +21178,29 @@
         "server": "Server",
         "folder_to_bring": "Gətiriləcək qovluq",
         "command": "Əmr",
-        "command_input": "Əmrin qəbul etdiyi şey"
+        "command_input": "Əmrin qəbul etdiyi şey",
+        "automation": "Avtomatlaşdırma",
+        "name_now": "Hazırkı ad",
+        "goal_now": "Hazırkı məqsəd",
+        "goal_new": "Yeni məqsəd",
+        "prompt_now": "Hazırkı sorğu",
+        "prompt_new": "Yeni sorğu",
+        "title_now": "Hazırkı başlıq",
+        "notes_now": "Hazırkı qeydlər",
+        "notes_new": "Yeni qeydlər",
+        "text_now": "Hazırkı mətn",
+        "schedule_now": "Hazırkı cədvəl",
+        "schedule_new": "Yeni cədvəl",
+        "run_at_now": "Hazırkı tarix",
+        "run_at_new": "Yeni tarix",
+        "timezone_now": "Hazırkı saat qurşağı",
+        "timezone_new": "Yeni saat qurşağı",
+        "next_runs": "Növbəti işləmələr",
+        "turned_on": "Yenidən aktivləşdirildi",
+        "paused": "Dayandırıldı",
+        "name_new": "Yeni ad",
+        "title_new": "Yeni başlıq",
+        "text_new": "Yeni mətn"
       }
     },
     "question": {
@@ -22009,7 +22417,9 @@
       "find_rows": "Գտնել տողեր աղյուսակում",
       "save_rows": "Գրել տողեր աղյուսակում",
       "delete_rows": "Ջնջել աղյուսակի տողերը",
-      "change_table": "Ստեղծել կամ փոխել աղյուսակը"
+      "change_table": "Ստեղծել կամ փոխել աղյուսակը",
+      "read_automation": "Կարդալ ավտոմատացում",
+      "change_automation": "Փոխել ավտոմատացում"
     },
     "subjects": {
       "memory": "Հիշողություն",
@@ -22078,7 +22488,29 @@
         "server": "Սերվեր",
         "folder_to_bring": "Բերելու թղթապանակ",
         "command": "Հրաման",
-        "command_input": "Հրամանի ստացածը"
+        "command_input": "Հրամանի ստացածը",
+        "automation": "Ավտոմատացում",
+        "name_now": "Անունն այժմ",
+        "goal_now": "Նպատակն այժմ",
+        "goal_new": "Նոր նպատակ",
+        "prompt_now": "Հարցումն այժմ",
+        "prompt_new": "Նոր հարցում",
+        "title_now": "Վերնագիրն այժմ",
+        "notes_now": "Նշումներն այժմ",
+        "notes_new": "Նոր նշումներ",
+        "text_now": "Տեքստն այժմ",
+        "schedule_now": "Ժամանակացույցն այժմ",
+        "schedule_new": "Նոր ժամանակացույց",
+        "run_at_now": "Ամսաթիվն այժմ",
+        "run_at_new": "Նոր ամսաթիվ",
+        "timezone_now": "Ժամային գոտին այժմ",
+        "timezone_new": "Նոր ժամային գոտի",
+        "next_runs": "Հաջորդ գործարկումները",
+        "turned_on": "Կրկին միացված",
+        "paused": "Դադարեցված",
+        "name_new": "Նոր անուն",
+        "title_new": "Նոր վերնագիր",
+        "text_new": "Նոր տեքստ"
       }
     },
     "question": {
@@ -23295,7 +23727,9 @@
       "find_rows": "ცხრილში სტრიქონების მოძებნა",
       "save_rows": "ცხრილში სტრიქონების ჩაწერა",
       "delete_rows": "ცხრილის სტრიქონების წაშლა",
-      "change_table": "ცხრილის შექმნა ან შეცვლა"
+      "change_table": "ცხრილის შექმნა ან შეცვლა",
+      "read_automation": "ავტომატიზაციის წაკითხვა",
+      "change_automation": "ავტომატიზაციის შეცვლა"
     },
     "subjects": {
       "memory": "მეხსიერება",
@@ -23364,7 +23798,29 @@
         "server": "სერვერი",
         "folder_to_bring": "საქაღალდე, რომლის მოტანაც გსურთ",
         "command": "ბრძანება",
-        "command_input": "რას იღებს ბრძანება"
+        "command_input": "რას იღებს ბრძანება",
+        "automation": "ავტომატიზაცია",
+        "name_now": "ამჟამინდელი სახელი",
+        "goal_now": "ამჟამინდელი მიზანი",
+        "goal_new": "ახალი მიზანი",
+        "prompt_now": "ამჟამინდელი მოთხოვნა",
+        "prompt_new": "ახალი მოთხოვნა",
+        "title_now": "ამჟამინდელი სათაური",
+        "notes_now": "ამჟამინდელი შენიშვნები",
+        "notes_new": "ახალი შენიშვნები",
+        "text_now": "ამჟამინდელი ტექსტი",
+        "schedule_now": "ამჟამინდელი განრიგი",
+        "schedule_new": "ახალი განრიგი",
+        "run_at_now": "ამჟამინდელი თარიღი",
+        "run_at_new": "ახალი თარიღი",
+        "timezone_now": "ამჟამინდელი დროის სარტყელი",
+        "timezone_new": "ახალი დროის სარტყელი",
+        "next_runs": "შემდეგი გაშვებები",
+        "turned_on": "ხელახლა ჩართული",
+        "paused": "შეჩერებული",
+        "name_new": "ახალი სახელი",
+        "title_new": "ახალი სათაური",
+        "text_new": "ახალი ტექსტი"
       }
     },
     "question": {
@@ -24581,7 +25037,9 @@
       "find_rows": "Bir tablodaki satırları bulun",
       "save_rows": "Bir tabloya satır yazın",
       "delete_rows": "Bir tablonun satırlarını silin",
-      "change_table": "Tablo oluşturun veya değiştirin"
+      "change_table": "Tablo oluşturun veya değiştirin",
+      "read_automation": "Bir otomasyonu okuyun",
+      "change_automation": "Bir otomasyonu değiştirin"
     },
     "subjects": {
       "memory": "Bellek",
@@ -24650,7 +25108,29 @@
         "server": "Sunucu",
         "folder_to_bring": "Getirilecek klasör",
         "command": "Komut",
-        "command_input": "Komutun aldığı girdi"
+        "command_input": "Komutun aldığı girdi",
+        "automation": "Otomasyon",
+        "name_now": "Mevcut ad",
+        "goal_now": "Mevcut hedef",
+        "goal_new": "Yeni hedef",
+        "prompt_now": "Mevcut istek",
+        "prompt_new": "Yeni istek",
+        "title_now": "Mevcut başlık",
+        "notes_now": "Mevcut notlar",
+        "notes_new": "Yeni notlar",
+        "text_now": "Mevcut metin",
+        "schedule_now": "Mevcut zamanlama",
+        "schedule_new": "Yeni zamanlama",
+        "run_at_now": "Mevcut tarih",
+        "run_at_new": "Yeni tarih",
+        "timezone_now": "Mevcut saat dilimi",
+        "timezone_new": "Yeni saat dilimi",
+        "next_runs": "Sonraki çalıştırmalar",
+        "turned_on": "Tekrar açıldı",
+        "paused": "Duraklatıldı",
+        "name_new": "Yeni ad",
+        "title_new": "Yeni başlık",
+        "text_new": "Yeni metin"
       }
     },
     "question": {
@@ -25867,7 +26347,9 @@
       "find_rows": "Найти строки в таблице",
       "save_rows": "Записать строки в таблицу",
       "delete_rows": "Удалить строки из таблицы",
-      "change_table": "Создать или изменить таблицу"
+      "change_table": "Создать или изменить таблицу",
+      "read_automation": "Прочитать автоматизацию",
+      "change_automation": "Изменить автоматизацию"
     },
     "subjects": {
       "memory": "Память",
@@ -25936,7 +26418,29 @@
         "server": "Сервер",
         "folder_to_bring": "Папка для переноса",
         "command": "Команда",
-        "command_input": "Что получает команда"
+        "command_input": "Что получает команда",
+        "automation": "Автоматизация",
+        "name_now": "Текущее название",
+        "goal_now": "Текущая цель",
+        "goal_new": "Новая цель",
+        "prompt_now": "Текущий запрос",
+        "prompt_new": "Новый запрос",
+        "title_now": "Текущий заголовок",
+        "notes_now": "Текущие заметки",
+        "notes_new": "Новые заметки",
+        "text_now": "Текущий текст",
+        "schedule_now": "Текущее расписание",
+        "schedule_new": "Новое расписание",
+        "run_at_now": "Текущая дата",
+        "run_at_new": "Новая дата",
+        "timezone_now": "Текущий часовой пояс",
+        "timezone_new": "Новый часовой пояс",
+        "next_runs": "Следующие запуски",
+        "turned_on": "Снова включено",
+        "paused": "Приостановлено",
+        "name_new": "Новое имя",
+        "title_new": "Новое название",
+        "text_new": "Новый текст"
       }
     },
     "question": {
@@ -27153,7 +27657,9 @@
       "find_rows": "Знайти рядки в таблиці",
       "save_rows": "Записати рядки в таблицю",
       "delete_rows": "Видалити рядки з таблиці",
-      "change_table": "Створити або змінити таблицю"
+      "change_table": "Створити або змінити таблицю",
+      "read_automation": "Читати автоматизацію",
+      "change_automation": "Змінити автоматизацію"
     },
     "subjects": {
       "memory": "Пам’ять",
@@ -27222,7 +27728,29 @@
         "server": "Сервер",
         "folder_to_bring": "Папка для перенесення",
         "command": "Команда",
-        "command_input": "Що отримує команда"
+        "command_input": "Що отримує команда",
+        "automation": "Автоматизація",
+        "name_now": "Назва зараз",
+        "goal_now": "Мета зараз",
+        "goal_new": "Нова мета",
+        "prompt_now": "Запит зараз",
+        "prompt_new": "Новий запит",
+        "title_now": "Заголовок зараз",
+        "notes_now": "Нотатки зараз",
+        "notes_new": "Нові нотатки",
+        "text_now": "Текст зараз",
+        "schedule_now": "Розклад зараз",
+        "schedule_new": "Новий розклад",
+        "run_at_now": "Дата зараз",
+        "run_at_new": "Нова дата",
+        "timezone_now": "Часовий пояс зараз",
+        "timezone_new": "Новий часовий пояс",
+        "next_runs": "Наступні запуски",
+        "turned_on": "Знову увімкнено",
+        "paused": "Призупинено",
+        "name_new": "Нове ім’я",
+        "title_new": "Новий заголовок",
+        "text_new": "Новий текст"
       }
     },
     "question": {

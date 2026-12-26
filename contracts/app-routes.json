@@ -56,6 +56,7 @@
     "/calendar/month/{date}",
     "/automations",
     "/automations/{id}",
+    "/automations/{id}/ask",
     "/stats",
     "/apps",
     "/apps/installed",

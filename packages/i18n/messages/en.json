@@ -1928,7 +1928,29 @@
         "server": "Server",
         "folder_to_bring": "Folder to bring",
         "command": "Command",
-        "command_input": "What the command receives"
+        "command_input": "What the command receives",
+        "automation": "Automation",
+        "name_now": "Name now",
+        "goal_now": "Goal now",
+        "goal_new": "New goal",
+        "prompt_now": "Request now",
+        "prompt_new": "New request",
+        "title_now": "Title now",
+        "notes_now": "Notes now",
+        "notes_new": "New notes",
+        "text_now": "Text now",
+        "schedule_now": "Schedule now",
+        "schedule_new": "New schedule",
+        "run_at_now": "Date now",
+        "run_at_new": "New date",
+        "timezone_now": "Time zone now",
+        "timezone_new": "New time zone",
+        "next_runs": "Next runs",
+        "turned_on": "Turned on again",
+        "paused": "Paused",
+        "name_new": "New name",
+        "title_new": "New title",
+        "text_new": "New text"
       },
       "oneByOne": "Answer one by one",
       "together": "Answer all at once ({count})",
@@ -3883,7 +3905,8 @@
         "digestInfo": "One message a day at {hour} with everything new, instead of one per event.",
         "silentInfo": "Kept here only: no notification on your phone, chats or email.",
         "hour": "Time of the digest"
-      }
+      },
+      "askAutomation": "Ask for a change"
     },
     "reminders": {
       "new": "New reminder",
@@ -4283,13 +4306,24 @@
       "newVersionTitle": "“{name}”: approve version {version}?",
       "waiting": "Waits for you",
       "waitingInfo": "Nothing new runs before you approve. Until then the version already approved, if any, keeps running.",
-      "approveHint": "Approving lets this program run on its schedule, reach only these sites, and wake Bragnan as written above. Every change asks you again.",
+      "approveHint": "Approving lets this program run on its schedule, reach only these sites, and wake Bragnan as written above. Every change asks you again, unless you choose Always.",
       "approve": "Approve",
+      "approvedAlways": "Approved. The next versions run without asking you, within these limits.",
+      "alwaysStillAsks": "You let new versions run without asking. This one still asks: it goes further than the version you approved, or its test has not passed.",
+      "longer": {
+        "label": "For the next versions too",
+        "once": "This version",
+        "onceAbout": "The next one asks you again.",
+        "always": "Always, for this automation",
+        "alwaysAbout": "The next versions run once their test passes, as long as they reach no other site, wake Bragnan no more often and are allowed nothing more. Otherwise you are asked. You can take it back on the page of the automation."
+      },
+      "always": "New versions run without asking",
+      "alwaysAbout": "Only once their test passes, with no other site, no more wakes and no other permission than the version that runs. Otherwise you are asked.",
       "decline": "Decline",
       "runNotApproved": "Approve its program first.",
       "version": "Program, version {version}",
       "runs": "Runs",
-      "runsInfo": "This is the version that runs. A new version replaces it only once you approve it.",
+      "runsInfo": "This is the version that runs. A new version replaces it once you approve it, or by itself if you allowed it below.",
       "nothingApproved": "No program is approved: this automation does not run."
     },
     "templates": {
@@ -4345,6 +4379,48 @@
       "ticked": "Ticked",
       "unticked": "Unticked",
       "quiet": "Rows written by an automation, or imported from a file, start nothing."
+    },
+    "ask": {
+      "button": "Ask for a change",
+      "named": "Ask for a change to {name}",
+      "title": "What should change in “{name}”?",
+      "bar": "Something wrong, or an idea to make it better? Bragnan already knows this automation and its last runs.",
+      "about": "Choose, or say it in your own words. Bragnan already knows this automation, its settings and its last runs, and shows you each change before making it.",
+      "failed": "The last run failed",
+      "failedAbout": "Bragnan can find out why and propose a repair. It shows you each change before making it.",
+      "repair": "Ask for a repair",
+      "repairAbout": "Bragnan finds out why this run failed, and proposes a repair. You approve each change.",
+      "other": "Ask for something else",
+      "ideasLabel": "What is asked most often",
+      "ideas": {
+        "repair": {
+          "name": "Repair it",
+          "about": "Find out why the last run failed, and correct it."
+        },
+        "clearer": {
+          "name": "Shorter messages",
+          "about": "Only what matters, in a few lines."
+        },
+        "calmer": {
+          "name": "Less often",
+          "about": "Propose a calmer schedule, from what the last runs brought."
+        },
+        "better": {
+          "name": "Make it better",
+          "about": "Look at the last runs, and propose what would make it more useful."
+        }
+      },
+      "requests": {
+        "repair": "Repair my automation “{name}”: find out why its last run failed, and correct it.",
+        "repairRun": "Repair my automation “{name}”: its run of {when} failed. Find out why, and correct it.",
+        "clearer": "The messages of my automation “{name}” are too long: make them shorter, with only what matters.",
+        "calmer": "My automation “{name}” runs too often: propose a calmer schedule, from what its last runs brought.",
+        "better": "Look at the last runs of my automation “{name}”, and propose what would make it more useful."
+      },
+      "words": "In your own words",
+      "example": "For example: write to me only on weekdays, and add the price of last week.",
+      "send": "Ask Bragnan",
+      "noModel": "Connect a model first: Bragnan needs one to answer."
     },
     "service": {
       "service": "Service",
@@ -10986,7 +11062,9 @@
       "find_rows": "Find rows in a table",
       "save_rows": "Write rows in a table",
       "delete_rows": "Delete rows of a table",
-      "change_table": "Make or change a table"
+      "change_table": "Make or change a table",
+      "read_automation": "Read an automation",
+      "change_automation": "Change an automation"
     },
     "about": {
       "addresses_create": "Makes an alias or a temporary address that delivers to you.",
@@ -11135,7 +11213,9 @@
       "find_rows": "Finds rows of a table, counts them and adds them up.",
       "save_rows": "Adds rows to a table or changes them, without adding one twice.",
       "delete_rows": "Deletes rows of a table for good.",
-      "change_table": "Makes a table for you, or changes its name and its columns."
+      "change_table": "Makes a table for you, or changes its name and its columns.",
+      "read_automation": "Reads one of your automations with its last runs, to find why it fails or how to make it better.",
+      "change_automation": "Changes one of your automations, after you approve it."
     },
     "details": {
       "addresses_create": "Makes an address on this server’s domain that delivers to your main one: an alias with the name you want, or a temporary address with a random name, for a sign-up for example. A temporary one stops receiving after the time given, from one hour to {$addressDays} days. You approve each address before it exists.",
@@ -11284,7 +11364,9 @@
       "find_rows": "Finds rows of one of your tables with conditions, words and an order, or counts them and adds up their numbers. It reads your tables and those shared in your spaces, and changes nothing.",
       "save_rows": "Adds rows to one of your tables, or changes those that are there: all of them, or none if one is wrong. A row that is already there is changed instead of being added again. Each change stays in the history of the row, with the request that made it. In a shared space, the others see it. A password or a key is refused.",
       "delete_rows": "Deletes rows of a table for good, with their history: they cannot be brought back. You see the names of the rows first. The columns and the table itself are only deleted by you, on their screen.",
-      "change_table": "Makes a new table with the columns that suit what you follow, or changes one: its name, its columns, their choices. It never empties a cell, and never deletes a column or a table: you do it on their screen."
+      "change_table": "Makes a new table with the columns that suit what you follow, or changes one: its name, its columns, their choices. It never empties a cell, and never deletes a column or a table: you do it on their screen.",
+      "read_automation": "Reads one of your automations: its settings, its program, how its last runs ended, and what they answered or printed. It changes nothing.",
+      "change_automation": "Changes the name, the request or the time of an automation, or pauses it and turns it on again. You see what it was and what it becomes, and approve each change before it is made. It never approves a program."
     }
   },
   "notFound": {

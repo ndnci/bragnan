@@ -85,7 +85,10 @@ sandbox, without a model ([ADR-0066](../architecture/adr/0066-automation-program
   that lists sites also needs the sandbox's internet access (an administrator's switch,
   ADR-0045); it then reaches only the sites its approved version lists and the instance allows.
 - **Nothing runs before the owner approves it.** Each new version waits for the owner's approval
-  in the chat or on the automation's screen; the approved version keeps running until then.
+  in the chat or on the automation's screen; the approved version keeps running until then. The owner may
+  answer "Always, for this automation": the next versions are then tested, and run once their test passed, as long as they reach
+  no other site, wake the assistant no more often, for the same request, and hold no wider permission. It is taken
+  back on the automation's screen or with `bragnan automations always <automation> off` (ADR-0187).
   Approvals and refusals are in the audit log (`automation.script.approve`,
   `automation.script.reject`).
 - **Limits.** At most one run every 5 minutes, 60 seconds each; 100 000 characters of code; 20
