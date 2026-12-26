@@ -29,7 +29,11 @@ impl Rights {
     fn sound(self) -> Result<Self> {
         let folder = |p: &Path| p.is_absolute() && p.parent().is_some() && !secret(p) && sayable(p);
         let program = |p: &Path| p.is_absolute() && !own(p) && sayable(p);
-        if !self.folders.iter().all(|f| folder(&f.path)) || !self.programs.iter().all(|p| program(&p.path)) {
+        if !self.folders.iter().all(|f| folder(&f.path))
+            || !self.programs.iter().all(|p| program(&p.path))
+            // Of a browser, which keeps its own.
+            || !self.sites.is_empty()
+        {
             bail!("the rights of this computer hold something that cannot be allowed");
         }
         Ok(self)

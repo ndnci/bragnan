@@ -420,6 +420,14 @@ the page you are on, a selection or a screenshot with Bragnan. Both pair directl
 instance with a one-time code and check its signed key; no third-party account is involved.
 ([Phone app](../operations/mobile.md), [Browser extension](../operations/extension.md))
 
+Once an administrator turns it on, the assistant can also read and use pages in **your own browser**, on the sites
+you allow one by one in the extension, where you are signed in. Acting always asks you first.
+([Your own browser](browser.md))
+
+When something is only on your phone, the assistant asks the app for it: where you are, a contact, what your
+calendars hold, or an event to add. You see why, and what would be sent, before you send it.
+([What your assistant can ask your phone](../operations/mobile.md#what-your-assistant-can-ask-your-phone))
+
 ## For administrators
 
 - [Health center](../operations/health.md) and diagnostics

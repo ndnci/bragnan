@@ -3,7 +3,8 @@
     "error": "Something went wrong.",
     "role": "Your role on this instance does not allow this. Ask someone who manages people there.",
     "cancel": "Cancel",
-    "close": "Close"
+    "close": "Close",
+    "back": "Back"
   },
   "pair": {
     "title": "Pair with your Bragnan",
@@ -62,5 +63,66 @@
     "moved": "{host} now answers at {url}. Its key proves it is the same instance. Use the new address?",
     "useAddress": "Use the new address",
     "untrusted": "The server at {host} cannot prove it is your instance. Nothing is sent to it until it can."
+  },
+  "hands": {
+    "title": "Act in this browser",
+    "intro": "Your assistant can open, read and use pages here, on the sites you choose, where you are signed in.",
+    "pointSites": "Nothing is allowed at first. You choose each site, here and nowhere else.",
+    "pointAsks": "To press, write or choose something, it always asks you first, once for each request.",
+    "pointPrivate": "It never reads nor fills passwords, codes and bank cards, and never sends a form that holds one.",
+    "pointSeen": "A frame around the page says when it works there, with a button to stop it.",
+    "start": "Turn on in this browser",
+    "off": "The person who manages your Bragnan has not turned this on.",
+    "other": "This browser already works with {name}. Disconnect it there first.",
+    "using": "Bragnan is using this page",
+    "stop": "Stop",
+    "ready": "Bragnan can use the sites below.",
+    "noSite": "Connected. Allow a first site below.",
+    "paused": "Paused. Bragnan can do nothing in this browser.",
+    "pause": "Pause",
+    "resume": "Start again",
+    "disconnect": "Disconnect",
+    "sites": "Allowed sites",
+    "add": "Allow a site",
+    "addHelp": "Your browser will ask you to confirm. Only this very site is opened: mail.example.com is another site than example.com.",
+    "allow": "Allow this site",
+    "notASite": "Write the address of a site, such as example.com.",
+    "denied": "Your browser did not give access to this site.",
+    "remove": "Remove",
+    "removeSite": "Remove {site}",
+    "may": "Your assistant may",
+    "level": {
+      "read": "Read the pages",
+      "use": "Read the pages and act in them"
+    },
+    "asks": "It asks you",
+    "ask": {
+      "here": "In this browser, for each request",
+      "app": "In Bragnan, on your phone too, for each request",
+      "never": "Never to read"
+    },
+    "alwaysAsks": "To act in a page, it still asks you in Bragnan, once for each request.",
+    "journal": "What was done here",
+    "did": {
+      "tabs": "Look at the open tabs",
+      "open": "Open a page",
+      "page": "Read a page",
+      "press": "Press",
+      "fill": "Write in",
+      "choose": "Choose in",
+      "scroll": "Scroll",
+      "back": "Go back"
+    },
+    "howDone": "done",
+    "howNot": "not done",
+    "question": "Bragnan asks you",
+    "wantsRead": "Your assistant wants to read pages of this site.",
+    "wantsUse": "Your assistant wants to act in the pages of this site.",
+    "first": "First:",
+    "holdsRead": "Your yes holds for this request and this site, for {minutes} minutes at most.",
+    "holdsUse": "Your yes holds for all that it does on this site for this request, for {minutes} minutes at most. What you can do there, it can do too: send, buy or delete. You can stop it at any time.",
+    "yes": "Allow",
+    "no": "Refuse",
+    "nothingAsked": "Bragnan asks nothing any more. You can close this window."
   }
 }

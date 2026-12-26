@@ -149,7 +149,10 @@
       "delete_rows": "Delete rows of a table",
       "change_table": "Make or change a table",
       "read_automation": "Read an automation",
-      "change_automation": "Change an automation"
+      "change_automation": "Change an automation",
+      "my_browser_read": "Read pages in my browser",
+      "my_browser_act": "Act in my browser",
+      "my_phone": "Ask my phone"
     },
     "subjects": {
       "memory": "Memory",
@@ -240,7 +243,14 @@
         "paused": "Paused",
         "name_new": "New name",
         "title_new": "New title",
-        "text_new": "New text"
+        "text_new": "New text",
+        "browser": "Browser",
+        "site": "Site",
+        "page_to_open": "Page to open",
+        "page_press": "First, press",
+        "page_fill": "First, write in",
+        "page_choose": "First, choose in",
+        "page_scroll": "First, scroll"
       }
     },
     "question": {
@@ -815,12 +825,21 @@
       "providerHint": "Your recordings and the answers to read go to the provider you choose, which bills them.",
       "providerMissing": "Not available: none of your model providers offers speech. Add one in Models."
     },
+    "phoneWant": {
+      "where": "Where your phone is, within about a kilometer",
+      "wherePrecise": "Exactly where your phone is",
+      "contact": "A contact that you choose",
+      "contactNamed": "A contact that you choose: {name}",
+      "events": "What your phone's calendars hold, from {from} to {to}",
+      "add_event": "An event to add to your phone's calendar"
+    },
     "computers": {
       "title": "My computers",
       "unnamed": "Computer without a name",
       "nothingAllowed": "Nothing is allowed yet",
       "allows": "{folders, plural, =0 {No folder} one {# folder} other {# folders}}, {programs, plural, =0 {no program} one {# program} other {# programs}}",
       "allowsScreen": "It may see the screen",
+      "allowsSites": "{count, plural, one {# site} other {# sites}}",
       "chosenThere": "This is chosen on the computer itself. Bragnan shows it here and cannot change it.",
       "disconnect": "Disconnect",
       "disconnectAsk": "Disconnect {name}? What is going on there stops, and your assistant can no longer reach it. You can connect it again later.",
@@ -1459,7 +1478,10 @@
       "delete_rows": "Supprimer des lignes d’un tableau",
       "change_table": "Créer ou modifier un tableau",
       "read_automation": "Lire une automatisation",
-      "change_automation": "Modifier une automatisation"
+      "change_automation": "Modifier une automatisation",
+      "my_browser_read": "Lire des pages dans mon navigateur",
+      "my_browser_act": "Agir dans mon navigateur",
+      "my_phone": "Interroger mon téléphone"
     },
     "subjects": {
       "memory": "Mémoire",
@@ -1550,7 +1572,14 @@
         "paused": "En pause",
         "name_new": "Nouveau nom",
         "title_new": "Nouveau titre",
-        "text_new": "Nouveau texte"
+        "text_new": "Nouveau texte",
+        "browser": "Navigateur",
+        "site": "Site",
+        "page_to_open": "Page à ouvrir",
+        "page_press": "D’abord, appuyez sur",
+        "page_fill": "D’abord, écrivez dans",
+        "page_choose": "D’abord, choisissez dans",
+        "page_scroll": "D’abord, faites défiler"
       }
     },
     "question": {
@@ -2125,12 +2154,21 @@
       "providerHint": "Vos enregistrements et les réponses à lire partent chez le fournisseur choisi, qui les facture.",
       "providerMissing": "Indisponible : aucun de vos fournisseurs de modèles ne gère la voix. Ajoutez-en un dans Modèles."
     },
+    "phoneWant": {
+      "where": "Où se trouve votre téléphone, à environ un kilomètre près",
+      "wherePrecise": "L’emplacement exact de votre téléphone",
+      "contact": "Un contact de votre choix",
+      "contactNamed": "Un contact de votre choix : {name}",
+      "events": "Ce que contiennent les calendriers de votre téléphone, du {from} au {to}",
+      "add_event": "Un événement à ajouter au calendrier de votre téléphone"
+    },
     "computers": {
       "title": "Mes ordinateurs",
       "unnamed": "Ordinateur sans nom",
       "nothingAllowed": "Rien n’est encore autorisé",
       "allows": "{folders, plural, =0 {Aucun dossier} one {# dossier} other {# dossiers}}, {programs, plural, =0 {aucun programme} one {# programme} other {# programmes}}",
       "allowsScreen": "Il peut voir l’écran",
+      "allowsSites": "{count, plural, one {# site} other {# sites}}",
       "chosenThere": "Ceci est choisi sur l’ordinateur lui-même. Bragnan l’affiche ici et ne peut pas le modifier.",
       "disconnect": "Déconnecter",
       "disconnectAsk": "Déconnecter {name} ? Ce qui s’y passe s’arrête, et votre assistant ne peut plus l’atteindre. Vous pouvez le reconnecter plus tard.",
@@ -2769,7 +2807,10 @@
       "delete_rows": "Eliminar filas de una tabla",
       "change_table": "Crear o modificar una tabla",
       "read_automation": "Leer una automatización",
-      "change_automation": "Cambiar una automatización"
+      "change_automation": "Cambiar una automatización",
+      "my_browser_read": "Leer páginas en mi navegador",
+      "my_browser_act": "Actuar en mi navegador",
+      "my_phone": "Preguntar a mi teléfono"
     },
     "subjects": {
       "memory": "Memoria",
@@ -2860,7 +2901,14 @@
         "paused": "Pausada",
         "name_new": "Nuevo nombre",
         "title_new": "Nuevo título",
-        "text_new": "Nuevo texto"
+        "text_new": "Nuevo texto",
+        "browser": "Navegador",
+        "site": "Sitio",
+        "page_to_open": "Página a abrir",
+        "page_press": "Primero, presiona",
+        "page_fill": "Primero, escribe en",
+        "page_choose": "Primero, elige en",
+        "page_scroll": "Primero, desplázate"
       }
     },
     "question": {
@@ -3435,12 +3483,21 @@
       "providerHint": "Tus grabaciones y las respuestas que se leen van al proveedor que elijas, que las cobra.",
       "providerMissing": "No disponible: ninguno de tus proveedores de modelos ofrece voz. Añade uno en Modelos."
     },
+    "phoneWant": {
+      "where": "Dónde está tu teléfono, aproximadamente a un kilómetro",
+      "wherePrecise": "Exactamente dónde está tu teléfono",
+      "contact": "Un contacto que elijas",
+      "contactNamed": "Un contacto que elijas: {name}",
+      "events": "Lo que contienen los calendarios de tu teléfono, desde {from} hasta {to}",
+      "add_event": "Un evento para añadir al calendario de tu teléfono"
+    },
     "computers": {
       "title": "Mis ordenadores",
       "unnamed": "Ordenador sin nombre",
       "nothingAllowed": "Aún no se permite nada",
       "allows": "{folders, plural, =0 {Ninguna carpeta} one {# carpeta} other {# carpetas}}, {programs, plural, =0 {ningún programa} one {# programa} other {# programas}}",
       "allowsScreen": "Puede ver la pantalla",
+      "allowsSites": "{count, plural, one {# sitio} other {# sitios}}",
       "chosenThere": "Esto se elige en el ordenador mismo. Bragnan lo muestra aquí y no puede cambiarlo.",
       "disconnect": "Desconectar",
       "disconnectAsk": "¿Desconectar {name}? Lo que esté ocurriendo allí se detiene, y tu asistente ya no podrá alcanzarla. Puedes conectarla de nuevo más tarde.",
@@ -4079,7 +4136,10 @@
       "delete_rows": "Elimina righe di una tabella",
       "change_table": "Crea o modifica una tabella",
       "read_automation": "Leggi un'automazione",
-      "change_automation": "Modifica un'automazione"
+      "change_automation": "Modifica un'automazione",
+      "my_browser_read": "Leggi pagine nel mio browser",
+      "my_browser_act": "Agisci nel mio browser",
+      "my_phone": "Chiedi al mio telefono"
     },
     "subjects": {
       "memory": "Memoria",
@@ -4170,7 +4230,14 @@
         "paused": "In pausa",
         "name_new": "Nuovo nome",
         "title_new": "Nuovo titolo",
-        "text_new": "Nuovo testo"
+        "text_new": "Nuovo testo",
+        "browser": "Browser",
+        "site": "Sito",
+        "page_to_open": "Pagina da aprire",
+        "page_press": "Prima, premi",
+        "page_fill": "Prima, scrivi in",
+        "page_choose": "Prima, scegli in",
+        "page_scroll": "Prima, scorri"
       }
     },
     "question": {
@@ -4745,12 +4812,21 @@
       "providerHint": "Le tue registrazioni e le risposte da leggere vanno al fornitore che scegli, che le fattura.",
       "providerMissing": "Non disponibile: nessuno dei tuoi fornitori di modelli gestisce la voce. Aggiungine uno in Modelli."
     },
+    "phoneWant": {
+      "where": "Dov'è il tuo telefono, entro circa un chilometro",
+      "wherePrecise": "Esattamente dove si trova il tuo telefono",
+      "contact": "Un contatto che scegli",
+      "contactNamed": "Un contatto che scegli: {name}",
+      "events": "Cosa contengono i calendari del tuo telefono, da {from} a {to}",
+      "add_event": "Un evento da aggiungere al calendario del tuo telefono"
+    },
     "computers": {
       "title": "I miei computer",
       "unnamed": "Computer senza nome",
       "nothingAllowed": "Niente è ancora consentito",
       "allows": "{folders, plural, =0 {Nessuna cartella} one {# cartella} other {# cartelle}}, {programs, plural, =0 {nessun programma} one {# programma} other {# programmi}}",
       "allowsScreen": "Può vedere lo schermo",
+      "allowsSites": "{count, plural, one {# sito} other {# siti}}",
       "chosenThere": "Questo è scelto sul computer stesso. Bragnan lo mostra qui e non può cambiarlo.",
       "disconnect": "Disconnetti",
       "disconnectAsk": "Disconnettere {name}? Quello che sta succedendo lì si ferma e il tuo assistente non può più raggiungerlo. Puoi ricollegarlo più tardi.",
@@ -5389,7 +5465,10 @@
       "delete_rows": "Zeilen einer Tabelle löschen",
       "change_table": "Tabelle erstellen oder ändern",
       "read_automation": "Eine Automatisierung lesen",
-      "change_automation": "Eine Automatisierung ändern"
+      "change_automation": "Eine Automatisierung ändern",
+      "my_browser_read": "Seiten in meinem Browser lesen",
+      "my_browser_act": "In meinem Browser handeln",
+      "my_phone": "Mein Telefon fragen"
     },
     "subjects": {
       "memory": "Gedächtnis",
@@ -5480,7 +5559,14 @@
         "paused": "Pausiert",
         "name_new": "Neuer Name",
         "title_new": "Neuer Titel",
-        "text_new": "Neuer Text"
+        "text_new": "Neuer Text",
+        "browser": "Browser",
+        "site": "Seite",
+        "page_to_open": "Zu öffnende Seite",
+        "page_press": "Drücke zuerst",
+        "page_fill": "Schreibe zuerst",
+        "page_choose": "Wähle zuerst",
+        "page_scroll": "Scrolle zuerst"
       }
     },
     "question": {
@@ -6055,12 +6141,21 @@
       "providerHint": "Deine Aufnahmen und die vorzulesenden Antworten gehen an den gewählten Anbieter, der sie abrechnet.",
       "providerMissing": "Nicht verfügbar: Keiner deiner Modellanbieter bietet Sprache an. Füge unter Modelle einen hinzu."
     },
+    "phoneWant": {
+      "where": "Wo sich dein Telefon befindet, auf etwa einen Kilometer genau",
+      "wherePrecise": "Genau, wo sich dein Telefon befindet",
+      "contact": "Einen Kontakt, den du auswählst",
+      "contactNamed": "Einen Kontakt, den du auswählst: {name}",
+      "events": "Was die Kalender deines Telefons enthalten, von {from} bis {to}",
+      "add_event": "Ein Ereignis, das du dem Kalender deines Telefons hinzufügen möchtest"
+    },
     "computers": {
       "title": "Meine Computer",
       "unnamed": "Computer ohne Namen",
       "nothingAllowed": "Noch nichts erlaubt",
       "allows": "{folders, plural, =0 {Kein Ordner} one {# Ordner} other {# Ordner}}, {programs, plural, =0 {kein Programm} one {# Programm} other {# Programme}}",
       "allowsScreen": "Es darf den Bildschirm sehen",
+      "allowsSites": "{count, plural, one {# Seite} other {# Seiten}}",
       "chosenThere": "Dies wird auf dem Computer selbst ausgewählt. Bragnan zeigt es hier an und kann es nicht ändern.",
       "disconnect": "Trennen",
       "disconnectAsk": "{name} trennen? Was dort läuft, wird gestoppt, und dein Assistent kann nicht mehr darauf zugreifen. Du kannst es später wieder verbinden.",
@@ -6699,7 +6794,10 @@
       "delete_rows": "Verwijder rijen van een tabel",
       "change_table": "Maak of wijzig een tabel",
       "read_automation": "Een automatisering lezen",
-      "change_automation": "Een automatisering wijzigen"
+      "change_automation": "Een automatisering wijzigen",
+      "my_browser_read": "Lees pagina's in mijn browser",
+      "my_browser_act": "Handel in mijn browser",
+      "my_phone": "Vraag mijn telefoon"
     },
     "subjects": {
       "memory": "Geheugen",
@@ -6790,7 +6888,14 @@
         "paused": "Gepauzeerd",
         "name_new": "Nieuwe naam",
         "title_new": "Nieuwe titel",
-        "text_new": "Nieuwe tekst"
+        "text_new": "Nieuwe tekst",
+        "browser": "Browser",
+        "site": "Site",
+        "page_to_open": "Te openen pagina",
+        "page_press": "Druk eerst op",
+        "page_fill": "Vul eerst in",
+        "page_choose": "Kies eerst in",
+        "page_scroll": "Scroll eerst"
       }
     },
     "question": {
@@ -7365,12 +7470,21 @@
       "providerHint": "Je opnames en de voor te lezen antwoorden gaan naar de door jou gekozen provider, die deze factureert.",
       "providerMissing": "Niet beschikbaar: geen van je modelproviders biedt spraak aan. Voeg er een toe in Modellen."
     },
+    "phoneWant": {
+      "where": "Waar je telefoon is, binnen ongeveer een kilometer",
+      "wherePrecise": "Precies waar je telefoon is",
+      "contact": "Een contact dat je kiest",
+      "contactNamed": "Een contact dat je kiest: {name}",
+      "events": "Wat je telefoonagenda's bevatten, van {from} tot {to}",
+      "add_event": "Een evenement om toe te voegen aan de agenda van je telefoon"
+    },
     "computers": {
       "title": "Mijn computers",
       "unnamed": "Computer zonder naam",
       "nothingAllowed": "Er is nog niets toegestaan",
       "allows": "{folders, plural, =0 {Geen map} one {# map} other {# mappen}}, {programs, plural, =0 {geen programma} one {# programma} other {# programma's}}",
       "allowsScreen": "Het mag het scherm zien",
+      "allowsSites": "{count, plural, one {# site} other {# sites}}",
       "chosenThere": "Dit is gekozen op de computer zelf. Bragnan toont het hier en kan het niet wijzigen.",
       "disconnect": "Verbinding verbreken",
       "disconnectAsk": "{name} verbreken? Wat daar gebeurt stopt en je assistent kan er niet meer bij. Je kunt later opnieuw verbinding maken.",
@@ -8009,7 +8123,10 @@
       "delete_rows": "Eliminar linhas de uma tabela",
       "change_table": "Criar ou alterar uma tabela",
       "read_automation": "Ler uma automação",
-      "change_automation": "Alterar uma automação"
+      "change_automation": "Alterar uma automação",
+      "my_browser_read": "Ler páginas no meu navegador",
+      "my_browser_act": "Agir no meu navegador",
+      "my_phone": "Perguntar ao meu telefone"
     },
     "subjects": {
       "memory": "Memória",
@@ -8100,7 +8217,14 @@
         "paused": "Pausado",
         "name_new": "Novo nome",
         "title_new": "Novo título",
-        "text_new": "Novo texto"
+        "text_new": "Novo texto",
+        "browser": "Navegador",
+        "site": "Site",
+        "page_to_open": "Página a abrir",
+        "page_press": "Primeiro, pressione",
+        "page_fill": "Primeiro, escreva em",
+        "page_choose": "Primeiro, escolha em",
+        "page_scroll": "Primeiro, role"
       }
     },
     "question": {
@@ -8675,12 +8799,21 @@
       "providerHint": "As suas gravações e as respostas para leitura vão para o fornecedor que escolher, que as cobra.",
       "providerMissing": "Indisponível: nenhum dos seus fornecedores de modelo oferece fala. Adicione um em Modelos."
     },
+    "phoneWant": {
+      "where": "Onde o seu telefone está, dentro de cerca de um quilómetro",
+      "wherePrecise": "Exatamente onde o seu telefone está",
+      "contact": "Um contacto que escolher",
+      "contactNamed": "Um contacto que escolher: {name}",
+      "events": "O que os calendários do seu telefone contêm, de {from} a {to}",
+      "add_event": "Um evento para adicionar ao calendário do seu telefone"
+    },
     "computers": {
       "title": "Os meus computadores",
       "unnamed": "Computador sem nome",
       "nothingAllowed": "Nada é permitido ainda",
       "allows": "{folders, plural, =0 {Nenhuma pasta} one {# pasta} other {# pastas}}, {programs, plural, =0 {nenhum programa} one {# programa} other {# programas}}",
       "allowsScreen": "Ele pode ver o ecrã",
+      "allowsSites": "{count, plural, one {# site} other {# sites}}",
       "chosenThere": "Isto é escolhido no próprio computador. O Bragnan mostra aqui e não pode alterar.",
       "disconnect": "Desligar do Bragnan",
       "disconnectAsk": "Desligar {name} do Bragnan? O que lá está a acontecer para, e o seu assistente deixa de o poder alcançar. Pode voltar a ligá-lo mais tarde.",
@@ -9319,7 +9452,10 @@
       "delete_rows": "Ta bort rader från en tabell",
       "change_table": "Skapa eller ändra en tabell",
       "read_automation": "Läs en automatisering",
-      "change_automation": "Ändra en automatisering"
+      "change_automation": "Ändra en automatisering",
+      "my_browser_read": "Läs sidor i min webbläsare",
+      "my_browser_act": "Agera i min webbläsare",
+      "my_phone": "Fråga min telefon"
     },
     "subjects": {
       "memory": "Minne",
@@ -9410,7 +9546,14 @@
         "paused": "Pausad",
         "name_new": "Nytt namn",
         "title_new": "Ny titel",
-        "text_new": "Ny text"
+        "text_new": "Ny text",
+        "browser": "Webbläsare",
+        "site": "Webbplats",
+        "page_to_open": "Sida att öppna",
+        "page_press": "Tryck först på",
+        "page_fill": "Skriv först i",
+        "page_choose": "Välj först i",
+        "page_scroll": "Scrolla först"
       }
     },
     "question": {
@@ -9985,12 +10128,21 @@
       "providerHint": "Dina inspelningar och svaren som ska läsas upp går till den leverantör du väljer, som fakturerar dem.",
       "providerMissing": "Inte tillgänglig: ingen av dina modellleverantörer erbjuder tal. Lägg till en i Modeller."
     },
+    "phoneWant": {
+      "where": "Var din telefon är, inom ungefär en kilometer",
+      "wherePrecise": "Exakt var din telefon är",
+      "contact": "En kontakt som du väljer",
+      "contactNamed": "En kontakt som du väljer: {name}",
+      "events": "Vad din telefons kalendrar innehåller, från {from} till {to}",
+      "add_event": "En händelse att lägga till i din telefons kalender"
+    },
     "computers": {
       "title": "Mina datorer",
       "unnamed": "Dator utan namn",
       "nothingAllowed": "Inget är tillåtet än",
       "allows": "{folders, plural, =0 {Ingen mapp} one {# mapp} other {# mappar}}, {programs, plural, =0 {inget program} one {# program} other {# program}}",
       "allowsScreen": "Den får se skärmen",
+      "allowsSites": "{count, plural, one {# webbplats} other {# webbplatser}}",
       "chosenThere": "Detta är valt på själva datorn. Bragnan visar det här och kan inte ändra det.",
       "disconnect": "Koppla från",
       "disconnectAsk": "Koppla från {name}? Det som pågår där stoppas, och din assistent kan inte längre nå den. Du kan ansluta den igen senare.",
@@ -10629,7 +10781,10 @@
       "delete_rows": "Slet rækker i en tabel",
       "change_table": "Opret eller rediger en tabel",
       "read_automation": "Læs en automation",
-      "change_automation": "Ændr en automation"
+      "change_automation": "Ændr en automation",
+      "my_browser_read": "Læs sider i min browser",
+      "my_browser_act": "Udfør handling i min browser",
+      "my_phone": "Spørg min telefon"
     },
     "subjects": {
       "memory": "Hukommelse",
@@ -10720,7 +10875,14 @@
         "paused": "Pauseret",
         "name_new": "Nyt navn",
         "title_new": "Ny titel",
-        "text_new": "Ny tekst"
+        "text_new": "Ny tekst",
+        "browser": "Browser",
+        "site": "Websted",
+        "page_to_open": "Side, der skal åbnes",
+        "page_press": "Tryk først på",
+        "page_fill": "Skriv først i",
+        "page_choose": "Vælg først i",
+        "page_scroll": "Rul først"
       }
     },
     "question": {
@@ -11295,12 +11457,21 @@
       "providerHint": "Dine optagelser og de svar, der skal læses op, sendes til den udbyder, du vælger, som fakturerer dem.",
       "providerMissing": "Ikke tilgængelig: ingen af dine modeludbydere tilbyder tale. Tilføj en i Modeller."
     },
+    "phoneWant": {
+      "where": "Hvor din telefon er, inden for cirka en kilometer",
+      "wherePrecise": "Præcis hvor din telefon er",
+      "contact": "En kontakt, som du vælger",
+      "contactNamed": "En kontakt, som du vælger: {name}",
+      "events": "Hvad din telefons kalendere indeholder, fra {from} til {to}",
+      "add_event": "En begivenhed, der skal tilføjes til din telefons kalender"
+    },
     "computers": {
       "title": "Mine computere",
       "unnamed": "Computer uden navn",
       "nothingAllowed": "Intet er tilladt endnu",
       "allows": "{folders, plural, =0 {Ingen mappe} one {# mappe} other {# mapper}}, {programs, plural, =0 {intet program} one {# program} other {# programmer}}",
       "allowsScreen": "Den må se skærmen",
+      "allowsSites": "{count, plural, one {# websted} other {# websteder}}",
       "chosenThere": "Dette er valgt på selve computeren. Bragnan viser det her og kan ikke ændre det.",
       "disconnect": "Afbryd",
       "disconnectAsk": "Afbryd {name}? Det, der foregår der, stopper, og din assistent kan ikke længere nå den. Du kan tilslutte den igen senere.",
@@ -11939,7 +12110,10 @@
       "delete_rows": "Slett rader i en tabell",
       "change_table": "Lag eller endre en tabell",
       "read_automation": "Les en automatisering",
-      "change_automation": "Endre en automatisering"
+      "change_automation": "Endre en automatisering",
+      "my_browser_read": "Les sider i nettleseren min",
+      "my_browser_act": "Handle i nettleseren min",
+      "my_phone": "Spør telefonen min"
     },
     "subjects": {
       "memory": "Minne",
@@ -12030,7 +12204,14 @@
         "paused": "Satt på pause",
         "name_new": "Nytt navn",
         "title_new": "Ny tittel",
-        "text_new": "Ny tekst"
+        "text_new": "Ny tekst",
+        "browser": "Nettleser",
+        "site": "Nettsted",
+        "page_to_open": "Side som skal åpnes",
+        "page_press": "Trykk først på",
+        "page_fill": "Skriv først i",
+        "page_choose": "Velg først i",
+        "page_scroll": "Rull først"
       }
     },
     "question": {
@@ -12605,12 +12786,21 @@
       "providerHint": "Opptakene dine og svarene som skal leses sendes til leverandøren du velger, som fakturerer dem.",
       "providerMissing": "Ikke tilgjengelig: ingen av modellleverandørene dine tilbyr tale. Legg til en i Modeller."
     },
+    "phoneWant": {
+      "where": "Hvor telefonen din er, innenfor omtrent en kilometer",
+      "wherePrecise": "Nøyaktig hvor telefonen din er",
+      "contact": "En kontakt du velger",
+      "contactNamed": "En kontakt du velger: {name}",
+      "events": "Hva telefonens kalendere inneholder, fra {from} til {to}",
+      "add_event": "En hendelse å legge til i telefonens kalender"
+    },
     "computers": {
       "title": "Mine datamaskiner",
       "unnamed": "Datamaskin uten navn",
       "nothingAllowed": "Ingenting er tillatt ennå",
       "allows": "{folders, plural, =0 {Ingen mappe} one {# mappe} other {# mapper}}, {programs, plural, =0 {intet program} one {# program} other {# programmer}}",
       "allowsScreen": "Den kan se skjermen",
+      "allowsSites": "{count, plural, one {# nettsted} other {# nettsteder}}",
       "chosenThere": "Dette er valgt på selve datamaskinen. Bragnan viser det her og kan ikke endre det.",
       "disconnect": "Koble fra",
       "disconnectAsk": "Koble fra {name}? Det som foregår der stopper, og assistenten din kan ikke lenger nå den. Du kan koble den til igjen senere.",
@@ -13249,7 +13439,10 @@
       "delete_rows": "Poista rivejä taulukosta",
       "change_table": "Tee tai muuta taulukkoa",
       "read_automation": "Lue automaatio",
-      "change_automation": "Muuta automaatiota"
+      "change_automation": "Muuta automaatiota",
+      "my_browser_read": "Lue sivuja omassa selaimessani",
+      "my_browser_act": "Toimi omassa selaimessani",
+      "my_phone": "Kysy puhelimeltani"
     },
     "subjects": {
       "memory": "Muisti",
@@ -13340,7 +13533,14 @@
         "paused": "Keskeytetty",
         "name_new": "Uusi nimi",
         "title_new": "Uusi otsikko",
-        "text_new": "Uusi teksti"
+        "text_new": "Uusi teksti",
+        "browser": "Selain",
+        "site": "Sivusto",
+        "page_to_open": "Avattava sivu",
+        "page_press": "Paina ensin",
+        "page_fill": "Kirjoita ensin",
+        "page_choose": "Valitse ensin",
+        "page_scroll": "Vieritä ensin"
       }
     },
     "question": {
@@ -13915,12 +14115,21 @@
       "providerHint": "Tallenteesi ja luettavat vastaukset menevät valitsemallesi palveluntarjoajalle, joka laskuttaa niistä.",
       "providerMissing": "Ei saatavilla: mikään mallipalveluntarjoajistasi ei tarjoa puhetta. Lisää yksi kohdassa Mallit."
     },
+    "phoneWant": {
+      "where": "Missä puhelimesi on, noin kilometrin tarkkuudella",
+      "wherePrecise": "Tarkka sijainti puhelimestasi",
+      "contact": "Valitsemasi yhteystieto",
+      "contactNamed": "Valitsemasi yhteystieto: {name}",
+      "events": "Mitä puhelimesi kalenterit sisältävät ajalta {from} – {to}",
+      "add_event": "Tapahtuma lisättäväksi puhelimesi kalenteriin"
+    },
     "computers": {
       "title": "Omat tietokoneet",
       "unnamed": "Nimetön tietokone",
       "nothingAllowed": "Mitään ei ole vielä sallittu",
       "allows": "{folders, plural, =0 {Ei kansiota} one {# kansio} other {# kansiota}}, {programs, plural, =0 {ei ohjelmaa} one {# ohjelma} other {# ohjelmaa}}",
       "allowsScreen": "Se saa nähdä ruudun",
+      "allowsSites": "{count, plural, one {# sivusto} other {# sivustoa}}",
       "chosenThere": "Tämä on valittu tietokoneella itsellään. Bragnan näyttää sen täällä eikä voi muuttaa sitä.",
       "disconnect": "Katkaise yhteys",
       "disconnectAsk": "Katkaistaanko yhteys {name}? Siellä käynnissä oleva toiminta pysähtyy, eikä avustajasi voi enää tavoittaa sitä. Voit yhdistää sen uudelleen myöhemmin.",
@@ -14559,7 +14768,10 @@
       "delete_rows": "删除表格中的行",
       "change_table": "创建或修改表格",
       "read_automation": "读取自动化",
-      "change_automation": "更改自动化"
+      "change_automation": "更改自动化",
+      "my_browser_read": "在我的浏览器中阅读页面",
+      "my_browser_act": "在我的浏览器中操作",
+      "my_phone": "询问我的手机"
     },
     "subjects": {
       "memory": "记忆",
@@ -14650,7 +14862,14 @@
         "paused": "已暂停",
         "name_new": "新名称",
         "title_new": "新标题",
-        "text_new": "新文本"
+        "text_new": "新文本",
+        "browser": "浏览器",
+        "site": "站点",
+        "page_to_open": "要打开的页面",
+        "page_press": "首先，按下",
+        "page_fill": "首先，填写",
+        "page_choose": "首先，选择",
+        "page_scroll": "首先，滚动"
       }
     },
     "question": {
@@ -15225,12 +15444,21 @@
       "providerHint": "您的录音和要朗读的答案会发送到您选择的提供商，该提供商会对此收费。",
       "providerMissing": "不可用：您的模型提供商均未提供语音服务。请在“模型”中添加一个。"
     },
+    "phoneWant": {
+      "where": "您手机的大致位置（约一公里范围内）",
+      "wherePrecise": "您手机的精确位置",
+      "contact": "您选择的某个联系人",
+      "contactNamed": "您选择的某个联系人：{name}",
+      "events": "手机日历中从 {from} 到 {to} 的事件",
+      "add_event": "要添加到手机日历中的事件"
+    },
     "computers": {
       "title": "我的电脑",
       "unnamed": "未命名的电脑",
       "nothingAllowed": "尚未允许任何操作",
       "allows": "{folders, plural, =0 {无文件夹} one {# 个文件夹} other {# 个文件夹}}, {programs, plural, =0 {无程序} one {# 个程序} other {# 个程序}}",
       "allowsScreen": "它可以查看屏幕",
+      "allowsSites": "{count, plural, one {# 个站点} other {# 个站点}}",
       "chosenThere": "这是在电脑本身上选择的。Bragnan 在此显示，且无法更改。",
       "disconnect": "断开连接",
       "disconnectAsk": "断开 {name} 的连接？正在进行的操作将停止，您的助手将无法再访问它。您可以稍后重新连接。",
@@ -15869,7 +16097,10 @@
       "delete_rows": "テーブルの行を削除",
       "change_table": "テーブルを作成または変更",
       "read_automation": "自動化を読む",
-      "change_automation": "自動化を変更する"
+      "change_automation": "自動化を変更する",
+      "my_browser_read": "自分のブラウザでページを読む",
+      "my_browser_act": "自分のブラウザで操作する",
+      "my_phone": "電話に尋ねる"
     },
     "subjects": {
       "memory": "記憶",
@@ -15960,7 +16191,14 @@
         "paused": "一時停止中",
         "name_new": "新しい名前",
         "title_new": "新しいタイトル",
-        "text_new": "新しいテキスト"
+        "text_new": "新しいテキスト",
+        "browser": "ブラウザ",
+        "site": "サイト",
+        "page_to_open": "開くページ",
+        "page_press": "最初に押す",
+        "page_fill": "最初に記入する",
+        "page_choose": "最初に選択する",
+        "page_scroll": "最初にスクロールする"
       }
     },
     "question": {
@@ -16535,12 +16773,21 @@
       "providerHint": "あなたの録音と読み上げられる回答は、選択したプロバイダーに送信され、そのプロバイダーが課金します。",
       "providerMissing": "利用不可：モデルプロバイダーのいずれも音声を提供していません。モデルで追加してください。"
     },
+    "phoneWant": {
+      "where": "あなたの電話の位置（約1キロメートル以内）",
+      "wherePrecise": "あなたの電話の正確な位置",
+      "contact": "あなたが選んだ連絡先",
+      "contactNamed": "あなたが選んだ連絡先：{name}",
+      "events": "電話のカレンダーに含まれる予定（{from}から{to}まで）",
+      "add_event": "電話のカレンダーに追加する予定"
+    },
     "computers": {
       "title": "マイコンピュータ",
       "unnamed": "名前のないコンピュータ",
       "nothingAllowed": "まだ何も許可されていません",
       "allows": "{folders, plural, =0 {フォルダなし} one {#フォルダ} other {#フォルダ}}, {programs, plural, =0 {プログラムなし} one {#プログラム} other {#プログラム}}",
       "allowsScreen": "画面を見ることができます",
+      "allowsSites": "{count, plural, one {# サイト} other {# サイト}}",
       "chosenThere": "これはコンピュータ自体で選択されます。Bragnanはここに表示しますが、変更することはできません。",
       "disconnect": "切断",
       "disconnectAsk": "{name}を切断しますか？そこで行われている処理は停止し、アシスタントはそのコンピュータにアクセスできなくなります。後で再接続できます。",
@@ -17179,7 +17426,10 @@
       "delete_rows": "테이블의 행 삭제",
       "change_table": "테이블 만들기 또는 변경",
       "read_automation": "자동화 읽기",
-      "change_automation": "자동화 변경"
+      "change_automation": "자동화 변경",
+      "my_browser_read": "내 브라우저에서 페이지 읽기",
+      "my_browser_act": "내 브라우저에서 작업",
+      "my_phone": "내 휴대폰에 요청"
     },
     "subjects": {
       "memory": "메모리",
@@ -17270,7 +17520,14 @@
         "paused": "일시 중지됨",
         "name_new": "새 이름",
         "title_new": "새 제목",
-        "text_new": "새 텍스트"
+        "text_new": "새 텍스트",
+        "browser": "브라우저",
+        "site": "사이트",
+        "page_to_open": "열 페이지",
+        "page_press": "먼저 누르기",
+        "page_fill": "먼저 입력",
+        "page_choose": "먼저 선택",
+        "page_scroll": "먼저 스크롤"
       }
     },
     "question": {
@@ -17845,12 +18102,21 @@
       "providerHint": "녹음 내용과 읽어 줄 답변은 선택한 제공업체로 전송되며, 해당 제공업체에서 요금을 청구합니다.",
       "providerMissing": "사용 불가: 설정된 모델 제공업체 중 음성 기능을 제공하는 업체가 없습니다. 모델에서 추가하세요."
     },
+    "phoneWant": {
+      "where": "휴대폰 위치(약 1km 이내)",
+      "wherePrecise": "휴대폰의 정확한 위치",
+      "contact": "선택한 연락처",
+      "contactNamed": "선택한 연락처: {name}",
+      "events": "{from}부터 {to}까지 휴대폰 캘린더의 일정",
+      "add_event": "휴대폰 캘린더에 추가할 일정"
+    },
     "computers": {
       "title": "내 컴퓨터",
       "unnamed": "이름 없는 컴퓨터",
       "nothingAllowed": "아직 허용된 항목이 없습니다",
       "allows": "{folders, plural, =0 {폴더 없음} one {폴더 #개} other {폴더 #개}}, {programs, plural, =0 {프로그램 없음} one {프로그램 #개} other {프로그램 #개}}",
       "allowsScreen": "화면을 볼 수 있습니다",
+      "allowsSites": "{count, plural, one {#개 사이트} other {#개 사이트}}",
       "chosenThere": "컴퓨터 자체에서 선택한 항목입니다. Bragnan이 여기에 표시하며 변경할 수 없습니다.",
       "disconnect": "연결 해제",
       "disconnectAsk": "{name} 연결을 해제할까요? 진행 중인 작업이 중단되고 어시스턴트가 더 이상 접근할 수 없습니다. 나중에 다시 연결할 수 있습니다.",
@@ -18489,7 +18755,10 @@
       "delete_rows": "احذف صفوف جدول",
       "change_table": "أنشئ جدولًا أو غيّره",
       "read_automation": "قراءة أتمتة",
-      "change_automation": "تغيير أتمتة"
+      "change_automation": "تغيير أتمتة",
+      "my_browser_read": "قراءة الصفحات في متصفحي",
+      "my_browser_act": "التفاعل في متصفحي",
+      "my_phone": "اسأل هاتفي"
     },
     "subjects": {
       "memory": "الذاكرة",
@@ -18580,7 +18849,14 @@
         "paused": "متوقف مؤقتًا",
         "name_new": "اسم جديد",
         "title_new": "عنوان جديد",
-        "text_new": "نص جديد"
+        "text_new": "نص جديد",
+        "browser": "المتصفح",
+        "site": "الموقع",
+        "page_to_open": "الصفحة المراد فتحها",
+        "page_press": "أولاً، اضغط",
+        "page_fill": "أولاً، اكتب في",
+        "page_choose": "أولاً، اختر في",
+        "page_scroll": "أولاً، قم بالتمرير"
       }
     },
     "question": {
@@ -19155,12 +19431,21 @@
       "providerHint": "تذهب تسجيلاتك والإجابات المقروءة إلى المزود الذي تختاره، والذي يقوم بفوترتها.",
       "providerMissing": "غير متاح: لا يقدم أي من مزودي النماذج لديك الكلام. أضف واحدًا في النماذج."
     },
+    "phoneWant": {
+      "where": "مكان هاتفك، ضمن حوالي كيلومتر",
+      "wherePrecise": "الموقع الدقيق لهاتفك",
+      "contact": "جهة اتصال تختارها",
+      "contactNamed": "جهة اتصال تختارها: {name}",
+      "events": "ما تحتويه تقاويم هاتفك، من {from} إلى {to}",
+      "add_event": "حدث لإضافته إلى تقويم هاتفك"
+    },
     "computers": {
       "title": "أجهزة الكمبيوتر الخاصة بي",
       "unnamed": "كمبيوتر بدون اسم",
       "nothingAllowed": "لم يُسمح بأي شيء بعد",
       "allows": "{folders, plural, =0 {لا يوجد مجلد} one {مجلد واحد} two {مجلدان} few {# مجلدات} many {# مجلدًا} other {# مجلد}}، {programs, plural, =0 {لا يوجد برنامج} one {برنامج واحد} two {برنامجان} few {# برامج} many {# برنامجًا} other {# برنامج}}",
       "allowsScreen": "يمكنه رؤية الشاشة",
+      "allowsSites": "{count, plural, zero {# موقع} one {موقع واحد} two {موقعان} few {# مواقع} many {# موقعًا} other {# موقع}}",
       "chosenThere": "تم اختيار هذا على الكمبيوتر نفسه. يعرضه Bragnan هنا ولا يمكنه تغييره.",
       "disconnect": "قطع الاتصال",
       "disconnectAsk": "قطع اتصال {name}؟ ما يحدث هناك سيتوقف، ولن يتمكن مساعدك من الوصول إليه بعد الآن. يمكنك توصيله مرة أخرى لاحقًا.",
@@ -19799,7 +20084,10 @@
       "delete_rows": "तालिका की पंक्तियाँ हटाएँ",
       "change_table": "तालिका बनाएँ या बदलें",
       "read_automation": "एक ऑटोमेशन पढ़ें",
-      "change_automation": "एक ऑटोमेशन बदलें"
+      "change_automation": "एक ऑटोमेशन बदलें",
+      "my_browser_read": "मेरे ब्राउज़र में पृष्ठ पढ़ें",
+      "my_browser_act": "मेरे ब्राउज़र में कार्य करें",
+      "my_phone": "मेरे फ़ोन से पूछें"
     },
     "subjects": {
       "memory": "मेमोरी",
@@ -19890,7 +20178,14 @@
         "paused": "रोका गया",
         "name_new": "नया नाम",
         "title_new": "नया शीर्षक",
-        "text_new": "नया पाठ"
+        "text_new": "नया पाठ",
+        "browser": "ब्राउज़र",
+        "site": "साइट",
+        "page_to_open": "खोलने के लिए पृष्ठ",
+        "page_press": "पहले, दबाएं",
+        "page_fill": "पहले, लिखें",
+        "page_choose": "पहले, चुनें",
+        "page_scroll": "पहले, स्क्रॉल करें"
       }
     },
     "question": {
@@ -20465,12 +20760,21 @@
       "providerHint": "आपकी रिकॉर्डिंग और पढ़ने के उत्तर आपके द्वारा चुने गए प्रदाता के पास जाते हैं, जो उन्हें बिल करता है।",
       "providerMissing": "उपलब्ध नहीं: आपका कोई भी मॉडल प्रदाता भाषण प्रदान नहीं करता है। मॉडल में एक जोड़ें।"
     },
+    "phoneWant": {
+      "where": "आपका फ़ोन कहाँ है, लगभग एक किलोमीटर के भीतर",
+      "wherePrecise": "आपका फ़ोन ठीक कहाँ है",
+      "contact": "आपके द्वारा चुना गया एक संपर्क",
+      "contactNamed": "आपके द्वारा चुना गया एक संपर्क: {name}",
+      "events": "आपके फ़ोन के कैलेंडर में क्या है, {from} से {to} तक",
+      "add_event": "आपके फ़ोन के कैलेंडर में जोड़ने के लिए एक ईवेंट"
+    },
     "computers": {
       "title": "मेरे कंप्यूटर",
       "unnamed": "बिना नाम का कंप्यूटर",
       "nothingAllowed": "अभी तक कुछ भी अनुमति नहीं है",
       "allows": "{folders, plural, =0 {कोई फ़ोल्डर नहीं} one {# फ़ोल्डर} other {# फ़ोल्डर}}, {programs, plural, =0 {कोई प्रोग्राम नहीं} one {# प्रोग्राम} other {# प्रोग्राम}}",
       "allowsScreen": "यह स्क्रीन देख सकता है",
+      "allowsSites": "{count, plural, one {# साइट} other {# साइटें}}",
       "chosenThere": "यह कंप्यूटर पर ही चुना गया है। Bragnan इसे यहाँ दिखाता है और इसे बदल नहीं सकता।",
       "disconnect": "डिस्कनेक्ट करें",
       "disconnectAsk": "{name} को डिस्कनेक्ट करें? वहाँ जो चल रहा है वह रुक जाता है, और आपका सहायक उस तक नहीं पहुँच सकता। आप इसे बाद में फिर से कनेक्ट कर सकते हैं।",
@@ -21109,7 +21413,10 @@
       "delete_rows": "Cədvəlin sətirlərini silin",
       "change_table": "Cədvəl yaradın və ya dəyişdirin",
       "read_automation": "Avtomatlaşdırmanı oxu",
-      "change_automation": "Avtomatlaşdırmanı dəyiş"
+      "change_automation": "Avtomatlaşdırmanı dəyiş",
+      "my_browser_read": "Brauzerimdə səhifələri oxu",
+      "my_browser_act": "Brauzerimdə hərəkət et",
+      "my_phone": "Telefonumdan soruş"
     },
     "subjects": {
       "memory": "Yaddaş",
@@ -21200,7 +21507,14 @@
         "paused": "Dayandırıldı",
         "name_new": "Yeni ad",
         "title_new": "Yeni başlıq",
-        "text_new": "Yeni mətn"
+        "text_new": "Yeni mətn",
+        "browser": "Brauzer",
+        "site": "Sayt",
+        "page_to_open": "Açılacaq səhifə",
+        "page_press": "Əvvəlcə, basın",
+        "page_fill": "Əvvəlcə, yazın",
+        "page_choose": "Əvvəlcə, seçin",
+        "page_scroll": "Əvvəlcə, sürüşdürün"
       }
     },
     "question": {
@@ -21775,12 +22089,21 @@
       "providerHint": "Yazılarınız və oxunacaq cavablar seçdiyiniz təminatçıya gedir, o da onları hesablayır.",
       "providerMissing": "Mövcud deyil: model təminatçılarınızın heç biri nitq təklif etmir. Modellərə birini əlavə edin."
     },
+    "phoneWant": {
+      "where": "Telefonunuzun təxminən bir kilometr daxilində olduğu yer",
+      "wherePrecise": "Telefonunuzun dəqiq olduğu yer",
+      "contact": "Seçdiyiniz bir əlaqə",
+      "contactNamed": "Seçdiyiniz bir əlaqə: {name}",
+      "events": "Telefonunuzun təqvimlərində {from} - {to} arasındakı hadisələr",
+      "add_event": "Telefonunuzun təqviminə əlavə ediləcək bir hadisə"
+    },
     "computers": {
       "title": "Kompüterlərim",
       "unnamed": "Adsız kompüter",
       "nothingAllowed": "Hələ heç nəyə icazə verilməyib",
       "allows": "{folders, plural, =0 {Heç bir qovluq} one {# qovluq} other {# qovluq}}, {programs, plural, =0 {heç bir proqram} one {# proqram} other {# proqram}}",
       "allowsScreen": "Ekranı görə bilər",
+      "allowsSites": "{count, plural, one {# sayt} other {# sayt}}",
       "chosenThere": "Bu, kompüterin özündə seçilib. Bragnan bunu burada göstərir və dəyişə bilməz.",
       "disconnect": "Əlaqəni kəs",
       "disconnectAsk": "{name} ilə əlaqəni kəssin? Orada davam edən işlər dayanacaq və köməkçiniz artıq ona çata bilməyəcək. Daha sonra yenidən qoşa bilərsiniz.",
@@ -22419,7 +22742,10 @@
       "delete_rows": "Ջնջել աղյուսակի տողերը",
       "change_table": "Ստեղծել կամ փոխել աղյուսակը",
       "read_automation": "Կարդալ ավտոմատացում",
-      "change_automation": "Փոխել ավտոմատացում"
+      "change_automation": "Փոխել ավտոմատացում",
+      "my_browser_read": "Կարդալ էջեր իմ դիտարկչում",
+      "my_browser_act": "Գործել իմ դիտարկչում",
+      "my_phone": "Հարցնել իմ հեռախոսին"
     },
     "subjects": {
       "memory": "Հիշողություն",
@@ -22510,7 +22836,14 @@
         "paused": "Դադարեցված",
         "name_new": "Նոր անուն",
         "title_new": "Նոր վերնագիր",
-        "text_new": "Նոր տեքստ"
+        "text_new": "Նոր տեքստ",
+        "browser": "Դիտարկիչ",
+        "site": "Կայք",
+        "page_to_open": "Բացելու էջ",
+        "page_press": "Նախ, սեղմեք",
+        "page_fill": "Նախ, գրեք",
+        "page_choose": "Նախ, ընտրեք",
+        "page_scroll": "Նախ, ոլորեք"
       }
     },
     "question": {
@@ -23085,12 +23418,21 @@
       "providerHint": "Ձեր ձայնագրությունները և կարդալու պատասխանները գնում են ձեր ընտրած մատակարարին, որը դրանք հաշվարկում է։",
       "providerMissing": "Հասանելի չէ. ձեր մոդելի մատակարարներից ոչ մեկը խոսք չի առաջարկում։ Ավելացրեք մեկը Մոդելներ բաժնում։"
     },
+    "phoneWant": {
+      "where": "Որտեղ է ձեր հեռախոսը, մոտավորապես մեկ կիլոմետրի սահմաններում",
+      "wherePrecise": "Հենց այնտեղ, որտեղ ձեր հեռախոսն է",
+      "contact": "Կոնտակտ, որը դուք ընտրում եք",
+      "contactNamed": "Կոնտակտ, որը դուք ընտրում եք: {name}",
+      "events": "Ինչ են պարունակում ձեր հեռախոսի օրացույցները, {from}-ից մինչև {to}",
+      "add_event": "Միջոցառում, որը պետք է ավելացնել ձեր հեռախոսի օրացույցին"
+    },
     "computers": {
       "title": "Իմ համակարգիչները",
       "unnamed": "Անանուն համակարգիչ",
       "nothingAllowed": "Դեռ ոչինչ թույլատրված չէ",
       "allows": "{folders, plural, =0 {Ոչ մի թղթապանակ} one {# թղթապանակ} other {# թղթապանակներ}}, {programs, plural, =0 {ոչ մի ծրագիր} one {# ծրագիր} other {# ծրագրեր}}",
       "allowsScreen": "Այն կարող է տեսնել էկրանը",
+      "allowsSites": "{count, plural, one {# կայք} other {# կայք}}",
       "chosenThere": "Սա ընտրված է հենց համակարգչի վրա։ Bragnan-ը ցույց է տալիս այն այստեղ և չի կարող փոխել։",
       "disconnect": "Անջատել",
       "disconnectAsk": "Անջատե՞լ {name}-ը։ Այն, ինչ կատարվում է այնտեղ, կդադարի, և ձեր օգնականն այլևս չի կարողանա հասնել դրան։ Դուք կարող եք այն նորից միացնել ավելի ուշ։",
@@ -23729,7 +24071,10 @@
       "delete_rows": "ცხრილის სტრიქონების წაშლა",
       "change_table": "ცხრილის შექმნა ან შეცვლა",
       "read_automation": "ავტომატიზაციის წაკითხვა",
-      "change_automation": "ავტომატიზაციის შეცვლა"
+      "change_automation": "ავტომატიზაციის შეცვლა",
+      "my_browser_read": "წაიკითხეთ გვერდები ჩემს ბრაუზერში",
+      "my_browser_act": "იმოქმედეთ ჩემს ბრაუზერში",
+      "my_phone": "ჰკითხეთ ჩემს ტელეფონს"
     },
     "subjects": {
       "memory": "მეხსიერება",
@@ -23820,7 +24165,14 @@
         "paused": "შეჩერებული",
         "name_new": "ახალი სახელი",
         "title_new": "ახალი სათაური",
-        "text_new": "ახალი ტექსტი"
+        "text_new": "ახალი ტექსტი",
+        "browser": "ბრაუზერი",
+        "site": "საიტი",
+        "page_to_open": "გასახსნელი გვერდი",
+        "page_press": "ჯერ დააჭირეთ",
+        "page_fill": "ჯერ ჩაწერეთ",
+        "page_choose": "ჯერ აირჩიეთ",
+        "page_scroll": "ჯერ გადაახვიეთ"
       }
     },
     "question": {
@@ -24395,12 +24747,21 @@
       "providerHint": "თქვენი ჩანაწერები და წასაკითხი პასუხები მიდიან თქვენს მიერ არჩეულ პროვაიდერთან, რომელიც მათ ბილინგს უწევს.",
       "providerMissing": "მიუწვდომელია: თქვენი მოდელის არცერთი პროვაიდერი არ გვთავაზობს მეტყველებას. დაამატეთ ერთი მოდელებში."
     },
+    "phoneWant": {
+      "where": "სად არის თქვენი ტელეფონი, დაახლოებით ერთი კილომეტრის ფარგლებში",
+      "wherePrecise": "ზუსტად სად არის თქვენი ტელეფონი",
+      "contact": "კონტაქტი, რომელსაც თქვენ აირჩევთ",
+      "contactNamed": "კონტაქტი, რომელსაც თქვენ აირჩევთ: {name}",
+      "events": "რას ინახავს თქვენი ტელეფონის კალენდრები, {from}-დან {to}-მდე",
+      "add_event": "ღონისძიება, რომელიც უნდა დაემატოს თქვენი ტელეფონის კალენდარს"
+    },
     "computers": {
       "title": "ჩემი კომპიუტერები",
       "unnamed": "კომპიუტერი სახელის გარეშე",
       "nothingAllowed": "ჯერ არაფერია ნებადართული",
       "allows": "{folders, plural, =0 {საქაღალდე არ არის} one {# საქაღალდე} other {# საქაღალდე}}, {programs, plural, =0 {პროგრამა არ არის} one {# პროგრამა} other {# პროგრამა}}",
       "allowsScreen": "მას შეუძლია ეკრანის ნახვა",
+      "allowsSites": "{count, plural, one {# საიტი} other {# საიტი}}",
       "chosenThere": "ეს არჩეულია თავად კომპიუტერზე. Bragnan აჩვენებს მას აქ და ვერ შეცვლის.",
       "disconnect": "გათიშვა",
       "disconnectAsk": "გათიშოთ {name}? რაც იქ ხდება, შეჩერდება, და თქვენი ასისტენტი ვეღარ მიაღწევს მას. მოგვიანებით შეგიძლიათ ისევ დააკავშიროთ.",
@@ -25039,7 +25400,10 @@
       "delete_rows": "Bir tablonun satırlarını silin",
       "change_table": "Tablo oluşturun veya değiştirin",
       "read_automation": "Bir otomasyonu okuyun",
-      "change_automation": "Bir otomasyonu değiştirin"
+      "change_automation": "Bir otomasyonu değiştirin",
+      "my_browser_read": "Tarayıcımda sayfaları oku",
+      "my_browser_act": "Tarayıcımda işlem yap",
+      "my_phone": "Telefonuma sor"
     },
     "subjects": {
       "memory": "Bellek",
@@ -25130,7 +25494,14 @@
         "paused": "Duraklatıldı",
         "name_new": "Yeni ad",
         "title_new": "Yeni başlık",
-        "text_new": "Yeni metin"
+        "text_new": "Yeni metin",
+        "browser": "Tarayıcı",
+        "site": "Site",
+        "page_to_open": "Açılacak sayfa",
+        "page_press": "Önce, bas",
+        "page_fill": "Önce, yaz",
+        "page_choose": "Önce, seç",
+        "page_scroll": "Önce, kaydır"
       }
     },
     "question": {
@@ -25705,12 +26076,21 @@
       "providerHint": "Kayıtlarınız ve okunacak yanıtlar, seçtiğiniz sağlayıcıya gider ve sağlayıcı bunları faturalandırır.",
       "providerMissing": "Kullanılamıyor: model sağlayıcılarınızdan hiçbiri konuşma sunmuyor. Modeller'den bir tane ekleyin."
     },
+    "phoneWant": {
+      "where": "Telefonunuzun yaklaşık bir kilometre içinde olduğu yer",
+      "wherePrecise": "Telefonunuzun tam olarak bulunduğu yer",
+      "contact": "Seçtiğiniz bir kişi",
+      "contactNamed": "Seçtiğiniz bir kişi: {name}",
+      "events": "Telefonunuzun takvimlerinde {from} ile {to} arasındaki etkinlikler",
+      "add_event": "Telefonunuzun takvimine eklenecek bir etkinlik"
+    },
     "computers": {
       "title": "Bilgisayarlarım",
       "unnamed": "Adsız bilgisayar",
       "nothingAllowed": "Henüz hiçbir şeye izin verilmedi",
       "allows": "{folders, plural, =0 {Klasör yok} one {# klasör} other {# klasör}}, {programs, plural, =0 {program yok} one {# program} other {# program}}",
       "allowsScreen": "Ekranı görebilir",
+      "allowsSites": "{count, plural, one {# site} other {# site}}",
       "chosenThere": "Bu, bilgisayarın kendisinde seçilir. Bragnan burada gösterir ve değiştiremez.",
       "disconnect": "Bağlantıyı kesin",
       "disconnectAsk": "{name} bağlantısı kesilsin mi? Orada olanlar durur ve asistanınız ona artık ulaşamaz. Daha sonra tekrar bağlayabilirsiniz.",
@@ -26349,7 +26729,10 @@
       "delete_rows": "Удалить строки из таблицы",
       "change_table": "Создать или изменить таблицу",
       "read_automation": "Прочитать автоматизацию",
-      "change_automation": "Изменить автоматизацию"
+      "change_automation": "Изменить автоматизацию",
+      "my_browser_read": "Читать страницы в моем браузере",
+      "my_browser_act": "Действовать в моем браузере",
+      "my_phone": "Спросить мой телефон"
     },
     "subjects": {
       "memory": "Память",
@@ -26440,7 +26823,14 @@
         "paused": "Приостановлено",
         "name_new": "Новое имя",
         "title_new": "Новое название",
-        "text_new": "Новый текст"
+        "text_new": "Новый текст",
+        "browser": "Браузер",
+        "site": "Сайт",
+        "page_to_open": "Страница для открытия",
+        "page_press": "Сначала нажмите",
+        "page_fill": "Сначала введите",
+        "page_choose": "Сначала выберите",
+        "page_scroll": "Сначала прокрутите"
       }
     },
     "question": {
@@ -27015,12 +27405,21 @@
       "providerHint": "Ваши записи и ответы для озвучивания отправляются выбранному поставщику, который выставляет счёт за них.",
       "providerMissing": "Недоступно: ни один из ваших поставщиков моделей не предлагает речь. Добавьте поставщика в разделе Модели."
     },
+    "phoneWant": {
+      "where": "Где находится ваш телефон, с точностью до километра",
+      "wherePrecise": "Точное местоположение вашего телефона",
+      "contact": "Контакт, который вы выберете",
+      "contactNamed": "Контакт, который вы выберете: {name}",
+      "events": "События из календарей вашего телефона с {from} по {to}",
+      "add_event": "Событие для добавления в календарь вашего телефона"
+    },
     "computers": {
       "title": "Мои компьютеры",
       "unnamed": "Компьютер без имени",
       "nothingAllowed": "Пока ничего не разрешено",
       "allows": "{folders, plural, =0 {Нет папок} one {# папка} few {# папки} many {# папок} other {# папки}}, {programs, plural, =0 {нет программ} one {# программа} few {# программы} many {# программ} other {# программы}}",
       "allowsScreen": "Он может видеть экран",
+      "allowsSites": "{count, plural, one {# сайт} few {# сайта} many {# сайтов} other {# сайтов}}",
       "chosenThere": "Это выбрано на самом компьютере. Bragnan показывает это здесь и не может изменить.",
       "disconnect": "Отключить",
       "disconnectAsk": "Отключить {name}? Все, что там происходит, остановится, и ваш помощник больше не сможет до него добраться. Вы сможете подключить его снова позже.",
@@ -27659,7 +28058,10 @@
       "delete_rows": "Видалити рядки з таблиці",
       "change_table": "Створити або змінити таблицю",
       "read_automation": "Читати автоматизацію",
-      "change_automation": "Змінити автоматизацію"
+      "change_automation": "Змінити автоматизацію",
+      "my_browser_read": "Читати сторінки в моєму браузері",
+      "my_browser_act": "Діяти в моєму браузері",
+      "my_phone": "Запитати мій телефон"
     },
     "subjects": {
       "memory": "Пам’ять",
@@ -27750,7 +28152,14 @@
         "paused": "Призупинено",
         "name_new": "Нове ім’я",
         "title_new": "Новий заголовок",
-        "text_new": "Новий текст"
+        "text_new": "Новий текст",
+        "browser": "Браузер",
+        "site": "Сайт",
+        "page_to_open": "Сторінка для відкриття",
+        "page_press": "Спочатку натисніть",
+        "page_fill": "Спочатку введіть",
+        "page_choose": "Спочатку виберіть",
+        "page_scroll": "Спочатку прокрутіть"
       }
     },
     "question": {
@@ -28325,12 +28734,21 @@
       "providerHint": "Ваші записи та відповіді для читання надсилаються обраному постачальнику, який їх тарифікує.",
       "providerMissing": "Недоступно: жоден із ваших постачальників моделей не пропонує мовлення. Додайте його в Моделях."
     },
+    "phoneWant": {
+      "where": "Де знаходиться ваш телефон, приблизно в межах кілометра",
+      "wherePrecise": "Точне місцезнаходження вашого телефону",
+      "contact": "Контакт, який ви оберете",
+      "contactNamed": "Контакт, який ви оберете: {name}",
+      "events": "Події з календарів вашого телефону з {from} по {to}",
+      "add_event": "Подія для додавання до календаря вашого телефону"
+    },
     "computers": {
       "title": "Мої комп’ютери",
       "unnamed": "Комп’ютер без назви",
       "nothingAllowed": "Поки нічого не дозволено",
       "allows": "{folders, plural, =0 {Жодної папки} one {# папка} few {# папки} many {# папок} other {# папки}}, {programs, plural, =0 {жодної програми} one {# програма} few {# програми} many {# програм} other {# програми}}",
       "allowsScreen": "Він може бачити екран",
+      "allowsSites": "{count, plural, one {# сайт} few {# сайти} many {# сайтів} other {# сайтів}}",
       "chosenThere": "Це вибрано на самому комп’ютері. Bragnan показує це тут і не може змінити.",
       "disconnect": "Відключити",
       "disconnectAsk": "Відключити {name}? Те, що там відбувається, зупиниться, і ваш помічник більше не зможе до нього дістатися. Ви можете підключити його пізніше.",

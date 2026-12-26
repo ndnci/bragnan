@@ -1,6 +1,6 @@
 "use client";
 
-import { actOf } from "@bragnan/client/acts";
+import { actOf, inSite } from "@bragnan/client/acts";
 import { Alert, Button, SegmentedControl, TextInput } from "@mantine/core";
 import {
   IconArrowLeft,
@@ -12,10 +12,12 @@ import {
   IconPlugConnectedX,
   IconPlus,
   IconTerminal2,
+  IconWorld,
+  IconWorldWww,
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useCallback, useState, type FormEvent } from "react";
-import { useCan } from "@/lib/access";
+import { useCan, useOffered } from "@/lib/access";
 import {
   useCancelPairing,
   useComputerOrders,
@@ -38,6 +40,7 @@ import { Card, Empty, ListSkeleton, PanelSkeleton, useNotify } from "./ui";
 
 /** What a computer allows, on one line. */
 function onALine(rights: Computer["rights"], t: ReturnType<typeof useTranslations<"computers">>) {
+  if (rights.sites?.length) return t("allowsSites", { count: rights.sites.length });
   const [folders, programs] = [rights.folders.length, rights.programs.length];
   const said = [
     folders + programs > 0 && t("allows", { folders, programs }),
@@ -88,29 +91,28 @@ function List({ onOpen }: { onOpen: (id: string) => void }) {
       {all.data.length + off.length === 0 && <Empty>{t("none")}</Empty>}
       {all.data.length > 0 && (
         <ul className="m-0 flex list-none flex-col gap-2 p-0" aria-label={t("title")}>
-          {all.data.map((c) => (
-            <li key={c.id}>
-              <button
-                type="button"
-                onClick={() => onOpen(c.id)}
-                className="flex w-full cursor-pointer items-center gap-3 rounded-xl border border-line bg-transparent px-3 py-2 text-start text-inherit"
-              >
-                <IconDeviceDesktop
-                  size={20}
-                  className="mt-0.5 self-start shrink-0 text-accent"
-                  aria-hidden="true"
-                />
-                <span className="min-w-0 flex-1">
-                  <span className="block text-sm font-medium [overflow-wrap:anywhere]">
-                    {c.name ?? t("unnamed")}
+          {all.data.map((c) => {
+            const Mark = isBrowser(c) ? IconWorldWww : IconDeviceDesktop;
+            return (
+              <li key={c.id}>
+                <button
+                  type="button"
+                  onClick={() => onOpen(c.id)}
+                  className="flex w-full cursor-pointer items-center gap-3 rounded-xl border border-line bg-transparent px-3 py-2 text-start text-inherit"
+                >
+                  <Mark size={20} className="mt-0.5 self-start shrink-0 text-accent" aria-hidden="true" />
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-sm font-medium [overflow-wrap:anywhere]">
+                      {c.name ?? t("unnamed")}
+                    </span>
+                    <span className="block text-xs text-muted">{onALine(c.rights, t)}</span>
                   </span>
-                  <span className="block text-xs text-muted">{onALine(c.rights, t)}</span>
-                </span>
-                <State computer={c} />
-                <IconChevronRight size={16} className="shrink-0 text-muted" aria-hidden="true" />
-              </button>
-            </li>
-          ))}
+                  <State computer={c} />
+                  <IconChevronRight size={16} className="shrink-0 text-muted" aria-hidden="true" />
+                </button>
+              </li>
+            );
+          })}
         </ul>
       )}
       {off.length > 0 && (
@@ -139,6 +141,9 @@ function List({ onOpen }: { onOpen: (id: string) => void }) {
     </Card>
   );
 }
+
+/** A browser with the extension (ADR-0169): it has sites, and nothing else. */
+const isBrowser = (c: Computer) => c.system === "browser";
 
 function State({ computer: c }: { computer: Computer }) {
   const t = useTranslations("computers.state");
@@ -192,7 +197,8 @@ function One({ computer: c, onGone }: { computer: Computer; onGone: () => void }
   const notify = useNotify();
   const disconnect = useDisconnectComputer();
   const name = c.name ?? t("unnamed");
-  const system = SYSTEMS[c.system];
+  // Of a browser, what it says of itself: "Chrome 148".
+  const system = isBrowser(c) ? c.version || t("browser") : SYSTEMS[c.system];
   const ask = async () => {
     if (!(await confirmAction({ message: t("disconnectAsk", { name }), confirmLabel: t("disconnect") })))
       return;
@@ -233,12 +239,13 @@ function One({ computer: c, onGone }: { computer: Computer; onGone: () => void }
 
 function Rights({ computer: c }: { computer: Computer }) {
   const t = useTranslations("computers");
-  const { folders, programs, screen, hands } = c.rights;
+  const { folders, programs, screen, hands, sites = [] } = c.rights;
+  const browser = isBrowser(c);
   return (
     <div className="flex flex-col gap-3">
       <h4 className="m-0 text-[13px] font-semibold">{t("allowed")}</h4>
-      {folders.length + programs.length === 0 && !screen ? (
-        <Empty>{t("nothingAllowedHelp")}</Empty>
+      {folders.length + programs.length + sites.length === 0 && !screen ? (
+        <Empty>{t(browser ? "noSiteHelp" : "nothingAllowedHelp")}</Empty>
       ) : (
         <ul className="m-0 flex list-none flex-col gap-2 p-0" aria-label={t("allowed")}>
           {folders.map((f) => (
@@ -259,6 +266,15 @@ function Rights({ computer: c }: { computer: Computer }) {
               ask={t(`ask.${p.ask}`)}
             />
           ))}
+          {sites.map((s) => (
+            <Right
+              key={`s:${s.name}`}
+              icon={IconWorld}
+              path={s.name}
+              what={t(s.write ? "siteWrite" : "siteRead")}
+              ask={t(`askSite.${s.ask}`)}
+            />
+          ))}
           {screen && (
             <Right
               icon={IconEye}
@@ -275,7 +291,7 @@ function Rights({ computer: c }: { computer: Computer }) {
           )}
         </ul>
       )}
-      <p className="m-0 text-xs text-muted">{t("chosenThere")}</p>
+      <p className="m-0 text-xs text-muted">{t(browser ? "chosenInBrowser" : "chosenThere")}</p>
     </div>
   );
 }
@@ -341,15 +357,17 @@ function Order({ order: o }: { order: ComputerOrder }) {
   const when = useRelativeTime();
   const go = useUi((s) => s.go);
   const outcome = o.outcome ?? "working";
-  const act = o.kind === "act" ? actOf(o.about) : null;
+  const page = ["open", "page", "use"].includes(o.kind) ? inSite(o.about) : null;
+  const act = o.kind === "act" ? actOf(o.about) : o.kind === "use" && page ? actOf(page.rest) : null;
   return (
     <li className="flex flex-wrap items-start justify-between gap-2 py-2">
       <span className="min-w-0 flex-[1_1_260px]">
         <span className="block text-[13px]">{t.has(`did.${o.kind}`) ? t(`did.${o.kind}`) : o.kind}</span>
+        {page && <Path>{o.kind === "open" ? page.rest : page.site}</Path>}
         {act ? (
           <span className="block text-xs [overflow-wrap:anywhere]">{t(`acts.${act.kind}`, { ...act })}</span>
         ) : (
-          <Path>{o.about}</Path>
+          !page && o.about && <Path>{o.about}</Path>
         )}
         <span className="block text-xs text-muted">
           {when(o.created_at)}
@@ -370,9 +388,9 @@ function Order({ order: o }: { order: ComputerOrder }) {
   );
 }
 
-type Way = "desktop" | "terminal";
+type Way = "desktop" | "terminal" | "browser";
 
-/** The two ways to connect a computer: the desktop app, or the program alone (also for a server). */
+/** The ways to connect one: the desktop app, the program alone (also for a server), or a browser with the extension. */
 function Connect({ opened, onClose }: { opened: boolean; onClose: () => void }) {
   const t = useTranslations("computers");
   const [created, setCreated] = useState<NewDevicePairing | null>(null);
@@ -403,12 +421,19 @@ function Connect({ opened, onClose }: { opened: boolean; onClose: () => void }) 
   );
 }
 
+const GUIDES = {
+  desktop: "docs/guide/desktop#install-it",
+  terminal: "docs/guide/terminal#install-it",
+  browser: "docs/guide/browser#connect-it",
+} as const;
+
 function Ways({ onCancel, onCreated }: { onCancel: () => void; onCreated: (c: NewDevicePairing) => void }) {
   const t = useTranslations("computers");
   const tc = useTranslations();
   const create = useCreatePairing();
   const [way, setWay] = useState<Way>("desktop");
   const [label, setLabel] = useState("");
+  const browsers = useOffered("your_browser");
   const submit = (e: FormEvent) => {
     e.preventDefault();
     create.mutate({ kind: "computer", label: label.trim() || null }, { onSuccess: onCreated });
@@ -420,12 +445,11 @@ function Ways({ onCancel, onCreated }: { onCancel: () => void; onCreated: (c: Ne
         value={way}
         onChange={(v) => setWay(v as Way)}
         aria-label={t("way")}
-        data={(["desktop", "terminal"] as const).map((w) => ({ value: w, label: t(`ways.${w}`) }))}
+        data={(["desktop", "terminal", "browser"] as const).map((w) => ({ value: w, label: t(`ways.${w}`) }))}
       />
       <p className="m-0 text-sm text-ink">{t(`waysHelp.${way}`)}</p>
-      <GuideLink
-        page={way === "desktop" ? "docs/guide/desktop#install-it" : "docs/guide/terminal#install-it"}
-      />
+      {way === "browser" && !browsers && <Alert color="yellow">{t("browserOff")}</Alert>}
+      <GuideLink page={GUIDES[way]} />
       {way === "terminal" && (
         <TextInput
           label={tc("pairing.label")}

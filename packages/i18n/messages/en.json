@@ -1950,7 +1950,14 @@
         "paused": "Paused",
         "name_new": "New name",
         "title_new": "New title",
-        "text_new": "New text"
+        "text_new": "New text",
+        "browser": "Browser",
+        "site": "Site",
+        "page_to_open": "Page to open",
+        "page_press": "First, press",
+        "page_fill": "First, write in",
+        "page_choose": "First, choose in",
+        "page_scroll": "First, scroll"
       },
       "oneByOne": "Answer one by one",
       "together": "Answer all at once ({count})",
@@ -1989,6 +1996,19 @@
         "required": "This field is required.",
         "out_of_range": "This is too short, too long, or out of range.",
         "invalid": "This value is not valid."
+      }
+    },
+    "phone": {
+      "title": "Your assistant asks your phone",
+      "hint": "Open the Bragnan app on your phone: it asks you there, shows what would be sent, and sends nothing before you say so.",
+      "decline": "Do not answer",
+      "want": {
+        "where": "Where your phone is, within about a kilometer",
+        "wherePrecise": "Exactly where your phone is",
+        "contact": "A contact that you choose",
+        "contactNamed": "A contact that you choose: {name}",
+        "events": "What your phone's calendars hold, from {from} to {to}",
+        "add_event": "An event to add to your phone's calendar"
       }
     },
     "screen": {
@@ -4573,6 +4593,10 @@
       "connect": "Connect a drive",
       "manage": "Drives"
     },
+    "notes": {
+      "make": "Make notes",
+      "request": "Make the notes of the recording “{name}” in my Files: what was said in short, what was decided, and who does what."
+    },
     "versions": {
       "title": "Versions",
       "intro": "Uploading a file again keeps the previous versions. Restore one at any time.",
@@ -5647,7 +5671,11 @@
       "delete": "Put in the bin",
       "run": "Start a program",
       "look": "Look at the screen",
-      "act": "Mouse and keyboard"
+      "act": "Mouse and keyboard",
+      "tabs": "Look at the open tabs",
+      "open": "Open a page",
+      "page": "Read a page",
+      "use": "Act in a page"
     },
     "acts": {
       "press": "Press “{name}”",
@@ -5656,7 +5684,9 @@
       "type": "Write a text",
       "keys": "Press {keys}",
       "down": "Scroll down",
-      "up": "Scroll up"
+      "up": "Scroll up",
+      "choose": "Choose “{choice}” in “{name}”",
+      "back": "Go back to the page before"
     },
     "outcomes": {
       "working": "In progress",
@@ -5689,15 +5719,29 @@
     "way": "How to connect it",
     "ways": {
       "desktop": "With the app",
-      "terminal": "Without a window"
+      "terminal": "Without a window",
+      "browser": "Your browser"
     },
     "waysHelp": {
       "desktop": "Install the Bragnan app on that computer and connect it to your Bragnan. Then open “This computer” in the app and choose what your assistant may do there. Nothing is allowed before that.",
-      "terminal": "For a server, or a computer you use from a terminal: the “bragnan” program does it alone. It opens files and starts programs, and does not see the screen or use the mouse. Create a code, then run the command shown."
+      "terminal": "For a server, or a computer you use from a terminal: the “bragnan” program does it alone. It opens files and starts programs, and does not see the screen or use the mouse. Create a code, then run the command shown.",
+      "browser": "Your assistant reads and uses the sites you choose, where you are signed in. In that browser, install the Bragnan extension and pair it in Devices. Then open “Act in this browser” in the extension: nothing is allowed before that."
     },
     "connected": "The computer is connected. Choose what is allowed on it, there.",
     "allowsHands": "It may use the mouse and the keyboard",
-    "hands": "Mouse and keyboard"
+    "hands": "Mouse and keyboard",
+    "allowsSites": "{count, plural, one {# site} other {# sites}}",
+    "siteRead": "Read the pages",
+    "siteWrite": "Read the pages and act in them",
+    "noSiteHelp": "Nothing yet. Choose the sites in the Bragnan extension of that browser, under “Act in this browser”.",
+    "chosenInBrowser": "This is chosen in the extension, in the browser itself. Bragnan shows it here and cannot change it.",
+    "askSite": {
+      "here": "asks you in the browser, once for each request",
+      "app": "asks you in Bragnan, once for each request",
+      "never": "does not ask to read; acting always asks"
+    },
+    "browser": "Browser",
+    "browserOff": "An administrator can turn this on in Administration, Features."
   },
   "people": {
     "forMe": "Invitations for you",
@@ -11060,7 +11104,10 @@
       "delete_rows": "Delete rows of a table",
       "change_table": "Make or change a table",
       "read_automation": "Read an automation",
-      "change_automation": "Change an automation"
+      "change_automation": "Change an automation",
+      "my_browser_read": "Read pages in my browser",
+      "my_browser_act": "Act in my browser",
+      "my_phone": "Ask my phone"
     },
     "about": {
       "addresses_create": "Makes an alias or a temporary address that delivers to you.",
@@ -11211,7 +11258,10 @@
       "delete_rows": "Deletes rows of a table for good.",
       "change_table": "Makes a table for you, or changes its name and its columns.",
       "read_automation": "Reads one of your automations with its last runs, to find why it fails or how to make it better.",
-      "change_automation": "Changes one of your automations, after you approve it."
+      "change_automation": "Changes one of your automations, after you approve it.",
+      "my_browser_read": "Opens and reads pages in your own browser, on the sites you allowed there.",
+      "my_browser_act": "Presses, writes and chooses in the pages of your own browser, on the sites where you allowed it.",
+      "my_phone": "Asks your phone for a place, a contact or events, and you send it or not."
     },
     "details": {
       "addresses_create": "Makes an address on this server’s domain that delivers to your main one: an alias with the name you want, or a temporary address with a random name, for a sign-up for example. A temporary one stops receiving after the time given, from one hour to {$addressDays} days. You approve each address before it exists.",
@@ -11291,7 +11341,7 @@
       "mail_read": "Reads one email of your mailbox: sender, recipients, date, subject, text and the names of its attachments. It stays unread for you.",
       "mail_search": "Searches your inbox or another folder of your mailbox, by sender, words or dates, newest first. Gives the date, sender and subject of each email; nothing is marked as read.",
       "mail_send": "Sends a new email or a reply from one of your email accounts. You see every message and approve it before it leaves.",
-      "read_file": "Reads the text of a file attached to your message or kept in your Files, in several parts when it is long: text files, and the text of PDF, Word, Excel and PowerPoint files and emails, extracted on this server in a process of its own. Scanned pages and photos of text (PNG, JPEG, WebP) have no text to extract: a model that sees pictures, one of yours, writes down what they say, {$scanPages} pages at most, unless the administrator turned it off.",
+      "read_file": "Reads the text of a file attached to your message or kept in your Files, in several parts when it is long: text files, and the text of PDF, Word, Excel and PowerPoint files and emails, extracted on this server in a process of its own. Scanned pages and photos of text (PNG, JPEG, WebP) have no text to extract: a model that sees pictures, one of yours, writes down what they say, {$scanPages} pages at most, unless the administrator turned it off. What is said in a recording or a video, {$recordingHours} hours at most, is written down by what you use for your voice; the text is kept as long as the file, so that nothing is done twice.",
       "write_file": "Writes a text file in your Files (notes, Markdown, code, CSV, settings), or changes one that is there, whole or a few passages. Each change is a new version: the one before is kept, and you can go back to it in Files. It never changes a file you shared by a link, one in the trash, or one that changed since it was read. Not for PDF, office documents or pictures.",
       "write_office_file": "Writes a Word document, an Excel workbook or a PowerPoint presentation in your Files, on this server: nothing is sent anywhere. Its charts and formulas can be changed afterwards. It uses pictures of your Files only, and refuses formulas that would reach a website, another file or a program. It writes again only a file it wrote itself, as a new version: one of yours is never written over.",
       "recall": "Searches what it remembers about you and the documents you gave it, to answer with what you already told it. Each result comes with its source.",
@@ -11362,7 +11412,10 @@
       "delete_rows": "Deletes rows of a table for good, with their history: they cannot be brought back. You see the names of the rows first. The columns and the table itself are only deleted by you, on their screen.",
       "change_table": "Makes a new table with the columns that suit what you follow, or changes one: its name, its columns, their choices. It never empties a cell, and never deletes a column or a table: you do it on their screen.",
       "read_automation": "Reads one of your automations: its settings, its program, how its last runs ended, and what they answered or printed. It changes nothing.",
-      "change_automation": "Changes the name, the request or the time of an automation, or pauses it and turns it on again. You see what it was and what it becomes, and approve each change before it is made. It never approves a program."
+      "change_automation": "Changes the name, the request or the time of an automation, or pauses it and turns it on again. You see what it was and what it becomes, and approve each change before it is made. It never approves a program.",
+      "my_browser_read": "Lists the tabs that show a site you allowed, opens a page of such a site in a new tab, and reads its text. It is your own browser: the site knows you as when you visit it. Only the sites you chose in the Bragnan extension; it does not see your other tabs, your history or your cookies. It asks you as you chose for each site, there or in Bragnan, and your yes holds for that request, {$computerLookMinutes} minutes at most. It never reads what is in a field for a password, a code or a bank card.",
+      "my_browser_act": "Presses a button, fills in a field, chooses in a list, scrolls or goes back in a page of your own browser, one thing at a time, and reads the page after each one. Only on the sites where you allowed it, in the Bragnan extension. It always asks: your yes, in the browser or in Bragnan, holds for that request and that site, {$computerLookMinutes} minutes at most, and covers all that it does there for it. What you can do on that site, it can do too: send, buy or delete. A frame around the page says when it works, with a button to stop it. It never fills in a password, a code or a bank card, and never sends a form that holds one: you do that part.",
+      "my_phone": "Asks the Bragnan app on your phone for one thing: where it is, a contact that you choose, what its calendars hold for {$phoneDays} days at most, or an event to add. The app says why, shows what would be sent, and sends it only when you press the button: nothing is given by itself, and it works only while you use the app. Without your exact position being asked for, it is rounded to about a kilometer. The question waits a day, then the request goes on without it."
     }
   },
   "notFound": {
@@ -12275,6 +12328,12 @@
         "value_on": "On: people can ask for them",
         "value_off": "Off: Bragnan writes text files only"
       },
+      "feature_recordings": {
+        "name": "Notes of recordings",
+        "about": "What is said in a meeting, a lecture, a voice memo or a video is written down, with the time of each passage, then Bragnan can sum it up, list what was decided and make tasks of it. The sound goes to what each person uses for their voice: this server or a provider, where it counts in their spending limits.",
+        "value_on": "On: recordings are written down",
+        "value_off": "Off: recordings are only kept"
+      },
       "home_layout": {
         "name": "Arrangement of the home screen",
         "about": "How the home screen is arranged, for who chose nothing.",
@@ -12315,6 +12374,18 @@
         "about": "A connected service (MCP) may show its result in a page of its own under the answer: a map, a plan, a board. That page only gets this result, and what it wants to change asks the person first.",
         "value_on": "On: the page is shown under the answer",
         "value_off": "Off: results are shown as text, and earlier screens are hidden"
+      },
+      "feature_your_browser": {
+        "name": "Acting in people's own browsers",
+        "about": "With the Bragnan extension, the assistant reads and uses the sites that each person allows in their own browser, where they are signed in. Each person chooses the sites there, one by one, and acting always asks them first. What they can do on these sites, it can do too: only turn this on for people you trust to choose well.",
+        "value_on": "On: each person may connect their browser",
+        "value_off": "Off: nobody's browser can be reached"
+      },
+      "feature_your_phone": {
+        "name": "Asking people's phones",
+        "about": "The assistant can ask the phone app for what only the phone has: where it is, a contact, what its calendars hold, or an event to add. The app shows what is asked and why, and each person sends it or not. Nothing is given by itself, and nobody's phone is followed.",
+        "value_on": "On: the assistant may ask, each person decides",
+        "value_off": "Off: phones are never asked"
       }
     },
     "amounts": {

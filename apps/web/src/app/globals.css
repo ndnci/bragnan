@@ -110,9 +110,10 @@
     linear-gradient(180deg, #dfdffc 0%, #ece4fa 45%, var(--sky-foot) 100%);
   /* Black over the morning turns brown. */
   --veil: #2a2350cc;
-  /* Mantine's light yellow and teal text are too pale on white; use our status inks instead. */
+  /* Mantine's light yellow, teal and green text are too pale on white; use our status inks instead. */
   --mantine-color-yellow-light-color: var(--warn);
   --mantine-color-teal-light-color: var(--ok);
+  --mantine-color-green-light-color: var(--ok);
   /* Outlined badges: Mantine's own shades are too pale for small words on white. */
   --mantine-color-gray-outline: var(--muted);
   --mantine-color-teal-outline: var(--ok);

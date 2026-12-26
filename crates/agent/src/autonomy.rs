@@ -44,6 +44,8 @@ pub fn stake(def: &ToolDef, args: Option<&Value>) -> Option<Stake> {
         | crate::tools::computer::COMPUTER_RUN
         | crate::tools::computer::COMPUTER_LOOK
         | crate::tools::computer::COMPUTER_ACT
+        | crate::tools::my_browser::READ
+        | crate::tools::my_browser::ACT
         // Their old server too: what they chose when they gave its key (ADR-0181).
         | crate::tools::old_server::CHANGE => Some(Stake::Person),
         "card_issue" => Some(Stake::Pay),

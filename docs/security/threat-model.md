@@ -43,7 +43,8 @@ zero-knowledge.
 4. **Core → outside world.** Every outbound request passes the egress guard (`crates/net`).
 5. **Worker → document parsers.** Untrusted documents are parsed in a separate process with
    limits (`crates/memory/src/extract.rs`). The pages of a scan are drawn in the same kind of process, then
-   read by a model without any tool: what it writes is as untrusted as the page (ADR-0160).
+   read by a model without any tool: what it writes is as untrusted as the page (ADR-0160). The sound of a
+   recording is decoded by ffmpeg in the same kind of process, built without network, playlists or pictures (ADR-0167).
 6. **Core → code sandbox.** The worker and the API ask the sandbox controller to run code, with a
    token; the controller is the only process that reaches the container engine, and programs run
    in locked-down containers without network (ADR-0025). Web pages are rendered by a Chromium
@@ -459,6 +460,18 @@ style attributes. A style injection could change how a page looks, but it cannot
 - The browser extension holds `activeTab` and, after pairing, the instance's origin only. It reads
   a page when the person opens it on that page, and sends nothing until they choose what to send.
   Its tokens sit in the browser profile; Devices revokes them.
+- **Bragnan in the person's own browser** ([ADR-0169](../architecture/adr/0169-your-own-browser.md)) acts with their open
+  sessions. It is off until an administrator turns it on, and each site is allowed in the extension, never from the
+  instance. The browser checks every order itself: signed by the key pinned at pairing, for this browser, once, for two
+  minutes at most. Acting asks the person each request, whatever the mode of autonomy. Whoever takes control of an
+  instance could read, without a question, the sites set to **Never to read**, and nothing more. What stays: a page can
+  still mislead the assistant within the request and the site that the person accepted, and a private field that a page
+  names in an unusual way is not recognized.
+- **What the assistant asks of a phone** ([ADR-0171](../architecture/adr/0171-asking-the-phone.md)) is read when the person
+  presses a button, and sent when they press a second one, once they saw all of it. No mode of autonomy answers instead.
+  The app has no access in the background, and cannot write contacts nor calendars. A page that misleads the assistant can
+  make it ask for a place or a contact with a false reason: the person reads that reason and what would be sent, and what
+  was sent is then in the request, where the rules on addresses that carry data to a site apply.
 
 - The health center shows instance details (disk, memory, workers, settings) to administrators
   only. The diagnostics export is administrator-only and redacted: settings say only whether they

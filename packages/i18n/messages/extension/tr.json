@@ -3,7 +3,8 @@
     "error": "Bir şeyler yanlış gitti.",
     "role": "Bu örnekteki rolünüz buna izin vermiyor. Oradaki insanları yöneten birine sorun.",
     "cancel": "İptal",
-    "close": "Kapat"
+    "close": "Kapat",
+    "back": "Geri"
   },
   "pair": {
     "title": "Bragnan'ınızla eşleştirin",
@@ -62,5 +63,66 @@
     "moved": "{host} artık {url} adresinde yanıt veriyor. Anahtarı aynı örnek olduğunu kanıtlıyor. Yeni adresi kullanmak ister misiniz?",
     "useAddress": "Yeni adresi kullan",
     "untrusted": "{host} adresindeki sunucu, sizin örneğiniz olduğunu kanıtlayamıyor. Kanıtlayana kadar ona hiçbir şey gönderilmez."
+  },
+  "hands": {
+    "title": "Bu tarayıcıda işlem yap",
+    "intro": "Asistanınız burada, seçtiğiniz sitelerde, oturum açtığınız yerlerde sayfaları açabilir, okuyabilir ve kullanabilir.",
+    "pointSites": "Başlangıçta hiçbir şeye izin verilmez. Her siteyi siz seçersiniz, burada ve başka hiçbir yerde.",
+    "pointAsks": "Bir şeye basmak, yazmak veya seçmek için, her istek için bir kez önce sizden izin ister.",
+    "pointPrivate": "Parolaları, kodları ve banka kartlarını asla okumaz veya doldurmaz ve bunları içeren bir formu asla göndermez.",
+    "pointSeen": "Sayfanın etrafındaki bir çerçeve, orada çalıştığını ve onu durdurmak için bir düğme olduğunu belirtir.",
+    "start": "Bu tarayıcıda aç",
+    "off": "Bragnan'ınızı yöneten kişi bunu açmadı.",
+    "other": "Bu tarayıcı zaten {name} ile çalışıyor. Önce oradaki bağlantıyı kesin.",
+    "using": "Bragnan bu sayfayı kullanıyor",
+    "stop": "Durdur",
+    "ready": "Bragnan aşağıdaki siteleri kullanabilir.",
+    "noSite": "Bağlandı. Aşağıdan ilk siteye izin verin.",
+    "paused": "Duraklatıldı. Bragnan bu tarayıcıda hiçbir şey yapamaz.",
+    "pause": "Duraklat",
+    "resume": "Yeniden başlat",
+    "disconnect": "Bağlantıyı kes",
+    "sites": "İzin verilen siteler",
+    "add": "Bir siteye izin ver",
+    "addHelp": "Tarayıcınız onaylamanızı isteyecek. Yalnızca bu site açılır: mail.example.com, example.com'dan farklı bir sitedir.",
+    "allow": "Bu siteye izin ver",
+    "notASite": "Bir sitenin adresini yazın, örneğin example.com.",
+    "denied": "Tarayıcınız bu siteye erişim izni vermedi.",
+    "remove": "Kaldır",
+    "removeSite": "{site} sitesini kaldır",
+    "may": "Asistanınız şunları yapabilir",
+    "level": {
+      "read": "Sayfaları oku",
+      "use": "Sayfaları oku ve içlerinde işlem yap"
+    },
+    "asks": "Sizden izin ister",
+    "ask": {
+      "here": "Bu tarayıcıda, her istek için",
+      "app": "Bragnan'da, telefonunuzda da, her istek için",
+      "never": "Okumak için asla"
+    },
+    "alwaysAsks": "Bir sayfada işlem yapmak için, yine de Bragnan'da sizden izin ister, her istek için bir kez.",
+    "journal": "Burada yapılanlar",
+    "did": {
+      "tabs": "Açık sekmelere bak",
+      "open": "Bir sayfa aç",
+      "page": "Bir sayfayı oku",
+      "press": "Bas",
+      "fill": "İçine yaz",
+      "choose": "İçinden seç",
+      "scroll": "Kaydır",
+      "back": "Geri git"
+    },
+    "howDone": "yapıldı",
+    "howNot": "yapılmadı",
+    "question": "Bragnan size soruyor",
+    "wantsRead": "Asistanınız bu sitenin sayfalarını okumak istiyor.",
+    "wantsUse": "Asistanınız bu sitenin sayfalarında işlem yapmak istiyor.",
+    "first": "İlk:",
+    "holdsRead": "Evetiniz bu istek ve bu site için en fazla {minutes} dakika geçerlidir.",
+    "holdsUse": "Onayınız, bu sitede bu istek için yaptığı her şey için en fazla {minutes} dakika geçerlidir. Sizin orada yapabileceğiniz şeyleri (gönderme, satın alma veya silme) o da yapabilir. İstediğiniz zaman durdurabilirsiniz.",
+    "yes": "İzin Ver",
+    "no": "Reddet",
+    "nothingAsked": "Bragnan artık bir şey sormuyor. Bu pencereyi kapatabilirsiniz."
   }
 }

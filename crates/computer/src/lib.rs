@@ -3,9 +3,12 @@
 //!
 //! The instance only needs to write orders and read answers. What acts on a computer is behind the feature
 //! `here`, for the desktop app and `bragnan computer`: the server never has it.
+//!
+//! The person's own browser is a computer too (ADR-0169): its extension follows the orders of [`pages`], and no other.
 
 pub mod answer;
 pub mod order;
+pub mod pages;
 pub mod rights;
 pub mod said;
 

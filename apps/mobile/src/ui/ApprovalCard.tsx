@@ -13,6 +13,7 @@ import { useApi } from "@/state";
 import { useTheme } from "./theme";
 import { MONO } from "./fonts";
 import { Button, Card, Label, Note, Notice } from "./kit";
+import { PhoneQuestion } from "./PhoneQuestion";
 import { ServerQuestion } from "./ServerQuestion";
 import { useToolName } from "./toolName";
 import { Text } from "@/ui/Text";
@@ -78,10 +79,12 @@ const LONGER = ["request", "hour", "always"] as const;
 
 type Asked = { asked: readonly [ApprovalLike, ...ApprovalLike[]] };
 
-/** What waits for the person: an action to allow, or a question of a connected service. */
+/** What waits for the person: an action to allow, a question of a connected service, or one for this phone. */
 export function ApprovalCard({ asked }: Asked) {
   const [a] = asked;
-  return a.question ? (
+  return a.question?.phone ? (
+    <PhoneQuestion id={a.id} asks={a.question.phone} status={a.status} />
+  ) : a.question ? (
     <ServerQuestion id={a.id} asks={a.question} status={a.status} />
   ) : (
     <ActionCard asked={asked} />

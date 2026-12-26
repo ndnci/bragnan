@@ -66,6 +66,7 @@
     "scanAnother": "Weitere Seite",
     "scanDone": "Fertig",
     "scanName": "Scan {date}",
+    "sharedFailed": "Das von dir Geteilte konnte nicht geöffnet werden.",
     "voiceMode": "Mit Bragnan sprechen",
     "mic": "Diktieren",
     "voicePrivacy": "Die Spracherkennung dieses Telefons kann das Gesagte an Apple oder Google senden. Damit deine Stimme bei dir bleibt, wähle in den Einstellungen die Stimme deiner Instanz.",
@@ -539,5 +540,27 @@
     "openSettings": "Öffne die Einstellungen dieses Telefons",
     "old": "Die Komponente, die auf diesem Telefon Webseiten anzeigt, ist zu alt, um auf einen Satz zu hören. Aktualisiere auf Android „Android System WebView“ im Play Store; auf einem iPhone aktualisiere iOS. Versuche es dann erneut.",
     "failed": "Die Erkennung des Ausdrucks wurde nicht gestartet. Überprüfe, ob dieses Telefon deine Instanz erreicht, und versuche es erneut."
+  },
+  "phoneAsks": {
+    "title": "Dein Assistent fragt dieses Telefon",
+    "get": {
+      "where": "Finde heraus, wo ich bin",
+      "contact": "Wähle einen Kontakt",
+      "events": "Sieh dir meine Termine an",
+      "add_event": "Öffne den Kalender"
+    },
+    "willSend": "Dies ist alles, was gesendet wird, einmal:",
+    "place": "Die Position dieses Telefons, innerhalb von {meters} m",
+    "noEvents": "Nichts in diesen Tagen.",
+    "events": "{count, plural, one {# Termin} other {# Termine}}",
+    "allDay": "Ganztägig",
+    "send": "Senden",
+    "decline": "Nicht antworten",
+    "sent": "An deinen Assistenten gesendet.",
+    "declined": "Nicht gesendet.",
+    "notAllowed": "Dieses Telefon erlaubt Bragnan nicht, dies zu sehen. Du kannst es in den Einstellungen ändern.",
+    "openSettings": "Einstellungen öffnen",
+    "failed": "Dieses Telefon konnte es nicht geben. Versuche es erneut oder antworte nicht.",
+    "unavailable": "Diese Version der App kann dies nicht tun."
   }
 }

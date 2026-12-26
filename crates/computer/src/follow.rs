@@ -462,7 +462,14 @@ fn files_of(reach: &Reach, what: What, stopped: &AtomicBool) -> Result<Done, Fai
             let each = |p: &PathBuf| files::delete(reach, p);
             Ok(several(stopped, paths.iter().map(|p| (p, p)), each))
         }
-        What::Run { .. } | What::Look {} | What::Act { .. } => Err(Failed::NotAllowed),
+        What::Run { .. }
+        | What::Look {}
+        | What::Act { .. }
+        // Of a browser: no right of this computer covers them.
+        | What::Tabs {}
+        | What::Open { .. }
+        | What::Page { .. }
+        | What::Use { .. } => Err(Failed::NotAllowed),
     }
 }
 

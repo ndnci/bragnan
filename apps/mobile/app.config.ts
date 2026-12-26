@@ -10,6 +10,11 @@ const bundle = process.env.BRAGNAN_APP_ID ?? "com.bragnan.app";
 const CAMERA = "Scan the pairing code of your Bragnan instance, and take pictures to send to your assistant.";
 const MICROPHONE =
   "Talk to your assistant when you touch the microphone, or say the phrase that wakes it if you turned that on.";
+/** Each time the assistant asks for one of these and the person says yes (ADR-0171). */
+const POSITION = "Send where you are to your assistant when it asks and you say yes.";
+const CONTACTS = "Send a contact that you choose to your assistant when it asks.";
+const CALENDARS =
+  "Send what your calendars hold to your assistant, and add an event, when it asks and you say yes.";
 
 /**
  * What R8 must leave in a release build: without it, the app stops when the sphere is drawn. These are the rules
@@ -43,16 +48,31 @@ const config: ExpoConfig = {
       ITSAppUsesNonExemptEncryption: false,
       NSCameraUsageDescription: CAMERA,
       NSMicrophoneUsageDescription: MICROPHONE,
+      NSLocationWhenInUseUsageDescription: POSITION,
+      NSContactsUsageDescription: CONTACTS,
+      NSCalendarsFullAccessUsageDescription: CALENDARS,
+      // Before iOS 17.
+      NSCalendarsUsageDescription: CALENDARS,
     },
   },
   android: {
     package: bundle,
     adaptiveIcon: { foregroundImage: "./assets/adaptive-icon.png", backgroundColor: "#05021a" },
-    permissions: ["CAMERA", "RECORD_AUDIO", "POST_NOTIFICATIONS"],
-    blockedPermissions: [
-      "ACCESS_FINE_LOCATION",
+    // Written here rather than by the plugins of the packages, which ask for more: to write contacts and calendars,
+    // reminders, a position in the background.
+    permissions: [
+      "CAMERA",
+      "RECORD_AUDIO",
+      "POST_NOTIFICATIONS",
       "ACCESS_COARSE_LOCATION",
+      "ACCESS_FINE_LOCATION",
       "READ_CONTACTS",
+      "READ_CALENDAR",
+    ],
+    blockedPermissions: [
+      "ACCESS_BACKGROUND_LOCATION",
+      "WRITE_CONTACTS",
+      "WRITE_CALENDAR",
       // The project Expo makes has it, for the errors of a development build.
       "SYSTEM_ALERT_WINDOW",
     ],
@@ -86,6 +106,23 @@ const config: ExpoConfig = {
       {
         microphonePermission: MICROPHONE,
         speechRecognitionPermission: "Turn what you say into text when you talk to your assistant.",
+      },
+    ],
+    [
+      "expo-sharing",
+      {
+        // Other apps can share with this one (src/incoming.ts).
+        android: { enabled: true, singleShareMimeTypes: ["*/*"], multipleShareMimeTypes: ["*/*"] },
+        ios: {
+          enabled: true,
+          activationRule: {
+            supportsText: true,
+            supportsWebUrlWithMaxCount: 1,
+            supportsImageWithMaxCount: 10,
+            supportsMovieWithMaxCount: 10,
+            supportsFileWithMaxCount: 10,
+          },
+        },
       },
     ],
     ["expo-notifications", { icon: "./assets/notification-icon.png", color: "#5b3dff" }],

@@ -6,6 +6,7 @@ import {
   IconDownload,
   IconLink,
   IconLinkOff,
+  IconNotes,
   IconPencil,
   IconRestore,
   IconTrash,
@@ -32,7 +33,9 @@ import {
   useUpdateFile,
   type FileEntry,
 } from "@/lib/api";
+import { useOffered } from "@/lib/access";
 import { fieldErrors } from "@/lib/errors";
+import { useUi } from "@/lib/store";
 import { useSure } from "@/lib/useSure";
 import { DisabledReason, InfoBadge, SubmitButton } from "../../Explain";
 import { CopyLine } from "../../CopyLine";
@@ -209,6 +212,7 @@ function Details({
               </Button>
             </DisabledReason>
           )}
+          <MakeNotes file={f} />
           {f.scan_status !== "infected" && (
             <Button
               component="a"
@@ -319,6 +323,26 @@ function Details({
         )}
       </form>
     </Card>
+  );
+}
+
+/** Begins a request about a recording, for the person to complete and send (ADR-0167). */
+function MakeNotes({ file: f }: { file: FileEntry }) {
+  const t = useTranslations("files.notes");
+  const offered = useOffered("recordings");
+  const draftRequest = useUi((s) => s.draftRequest);
+  const kind = previewKind(f.mime, f.name);
+  const heard = kind === "audio" || kind === "video";
+  if (!offered || !heard || f.deleted_at || f.scan_status === "infected") return null;
+  return (
+    <Button
+      size="compact-sm"
+      variant="default"
+      leftSection={<IconNotes size={14} aria-hidden="true" />}
+      onClick={() => draftRequest(t("request", { name: f.name }))}
+    >
+      {t("make")}
+    </Button>
   );
 }
 

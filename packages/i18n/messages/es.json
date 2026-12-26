@@ -1950,7 +1950,14 @@
         "paused": "Pausada",
         "name_new": "Nuevo nombre",
         "title_new": "Nuevo título",
-        "text_new": "Nuevo texto"
+        "text_new": "Nuevo texto",
+        "browser": "Navegador",
+        "site": "Sitio",
+        "page_to_open": "Página a abrir",
+        "page_press": "Primero, presiona",
+        "page_fill": "Primero, escribe en",
+        "page_choose": "Primero, elige en",
+        "page_scroll": "Primero, desplázate"
       },
       "oneByOne": "Responde una por una",
       "together": "Responde todas a la vez ({count})",
@@ -1989,6 +1996,19 @@
         "required": "Este campo es obligatorio.",
         "out_of_range": "Esto es demasiado corto, demasiado largo o está fuera del rango.",
         "invalid": "Este valor no es válido."
+      }
+    },
+    "phone": {
+      "title": "Tu asistente pregunta a tu teléfono",
+      "hint": "Abre la app Bragnan en tu teléfono: te pregunta allí, muestra lo que se enviaría y no envía nada hasta que tú lo autorices.",
+      "decline": "No responder",
+      "want": {
+        "where": "Dónde está tu teléfono, aproximadamente a un kilómetro",
+        "wherePrecise": "Exactamente dónde está tu teléfono",
+        "contact": "Un contacto que elijas",
+        "contactNamed": "Un contacto que elijas: {name}",
+        "events": "Lo que contienen los calendarios de tu teléfono, desde {from} hasta {to}",
+        "add_event": "Un evento para añadir al calendario de tu teléfono"
       }
     },
     "screen": {
@@ -4573,6 +4593,10 @@
       "connect": "Conectar una unidad",
       "manage": "Unidades"
     },
+    "notes": {
+      "make": "Hacer notas",
+      "request": "Hacer las notas de la grabación «{name}» en mis Archivos: lo que se dijo en resumen, lo que se decidió, y quién hace qué."
+    },
     "versions": {
       "title": "Versiones",
       "intro": "Volver a subir un archivo conserva las versiones anteriores. Restaura una cuando quieras.",
@@ -5647,7 +5671,11 @@
       "delete": "Poner en la papelera",
       "run": "Iniciar un programa",
       "look": "Mirar la pantalla",
-      "act": "Ratón y teclado"
+      "act": "Ratón y teclado",
+      "tabs": "Mira las pestañas abiertas",
+      "open": "Abrir una página",
+      "page": "Leer una página",
+      "use": "Actuar en una página"
     },
     "acts": {
       "press": "Pulsar «{name}»",
@@ -5656,7 +5684,9 @@
       "type": "Escribir un texto",
       "keys": "Pulsar {keys}",
       "down": "Desplazarse hacia abajo",
-      "up": "Desplazarse hacia arriba"
+      "up": "Desplazarse hacia arriba",
+      "choose": "Elige «{choice}» en «{name}»",
+      "back": "Volver a la página anterior"
     },
     "outcomes": {
       "working": "En progreso",
@@ -5689,15 +5719,29 @@
     "way": "Cómo conectarlo",
     "ways": {
       "desktop": "Con la app",
-      "terminal": "Sin ventana"
+      "terminal": "Sin ventana",
+      "browser": "Tu navegador"
     },
     "waysHelp": {
       "desktop": "Instala la app de Bragnan en ese ordenador y conéctala a tu Bragnan. Luego abre «Este ordenador» en la app y elige lo que tu asistente puede hacer allí. Nada está permitido antes de eso.",
-      "terminal": "Para un servidor, o un ordenador que usas desde un terminal: el programa «bragnan» lo hace solo. Abre archivos e inicia programas, y no ve la pantalla ni usa el ratón. Crea un código, luego ejecuta el comando mostrado."
+      "terminal": "Para un servidor, o un ordenador que usas desde un terminal: el programa «bragnan» lo hace solo. Abre archivos e inicia programas, y no ve la pantalla ni usa el ratón. Crea un código, luego ejecuta el comando mostrado.",
+      "browser": "Tu asistente lee y usa los sitios que elijas, donde has iniciado sesión. En ese navegador, instala la extensión Bragnan y vincúlala en Dispositivos. Luego abre «Actuar en este navegador» en la extensión: nada está permitido antes de eso."
     },
     "connected": "El ordenador está conectado. Elige lo que está permitido en él, allí.",
     "allowsHands": "Puede usar el ratón y el teclado",
-    "hands": "Ratón y teclado"
+    "hands": "Ratón y teclado",
+    "allowsSites": "{count, plural, one {# sitio} other {# sitios}}",
+    "siteRead": "Leer las páginas",
+    "siteWrite": "Leer las páginas y actuar en ellas",
+    "noSiteHelp": "Nada aún. Elige los sitios en la extensión Bragnan de ese navegador, en «Actuar en este navegador».",
+    "chosenInBrowser": "Esto se elige en la extensión, en el propio navegador. Bragnan lo muestra aquí y no puede cambiarlo.",
+    "askSite": {
+      "here": "te pregunta en el navegador, una vez por cada solicitud",
+      "app": "te pregunta en Bragnan, una vez por cada solicitud",
+      "never": "no pregunta para leer; actuar siempre pregunta"
+    },
+    "browser": "Navegador",
+    "browserOff": "Un administrador puede activar esto en Administración, Funciones."
   },
   "people": {
     "forMe": "Invitaciones para ti",
@@ -11060,7 +11104,10 @@
       "delete_rows": "Eliminar filas de una tabla",
       "change_table": "Crear o modificar una tabla",
       "read_automation": "Leer una automatización",
-      "change_automation": "Cambiar una automatización"
+      "change_automation": "Cambiar una automatización",
+      "my_browser_read": "Leer páginas en mi navegador",
+      "my_browser_act": "Actuar en mi navegador",
+      "my_phone": "Preguntar a mi teléfono"
     },
     "about": {
       "addresses_create": "Crea un alias o una dirección temporal que te llega a ti.",
@@ -11211,7 +11258,10 @@
       "delete_rows": "Elimina filas de una tabla de forma permanente.",
       "change_table": "Crea una tabla para ti, o cambia su nombre y sus columnas.",
       "read_automation": "Lee una de tus automatizaciones con sus últimas ejecuciones, para descubrir por qué falla o cómo mejorarla.",
-      "change_automation": "Cambia una de tus automatizaciones, después de que la apruebes."
+      "change_automation": "Cambia una de tus automatizaciones, después de que la apruebes.",
+      "my_browser_read": "Abre y lee páginas en tu propio navegador, en los sitios que permitiste allí.",
+      "my_browser_act": "Presiona, escribe y elige en las páginas de tu propio navegador, en los sitios donde lo permitiste.",
+      "my_phone": "Pide a tu teléfono un lugar, un contacto o eventos, y tú decides si enviarlo o no."
     },
     "details": {
       "addresses_create": "Crea una dirección en el dominio de este servidor que llega a tu dirección principal: un alias con el nombre que quieras o una dirección temporal con un nombre aleatorio, para un registro por ejemplo. Una dirección temporal deja de recibir tras el tiempo indicado, de una hora a {$addressDays} días. Apruebas cada dirección antes de que exista.",
@@ -11291,7 +11341,7 @@
       "mail_read": "Lee un correo de tu buzón: remitente, destinatarios, fecha, asunto, texto y nombres de los adjuntos. Para ti sigue sin leer.",
       "mail_search": "Busca en tu bandeja de entrada o en otra carpeta de tu buzón, por remitente, palabras o fechas, primero lo más reciente. Da la fecha, el remitente y el asunto de cada correo; nada se marca como leído.",
       "mail_send": "Envía un correo nuevo o una respuesta desde una de tus cuentas de correo. Ves cada mensaje y lo apruebas antes de que salga.",
-      "read_file": "Lee el texto de un archivo adjunto a tu mensaje o guardado en tus Archivos, en varias partes cuando es largo: archivos de texto, y el texto de archivos PDF, Word, Excel y PowerPoint y correos electrónicos, extraído en este servidor en un proceso propio. Las páginas escaneadas y las fotos de texto (PNG, JPEG, WebP) no tienen texto que extraer: un modelo que ve imágenes, uno de los tuyos, escribe lo que dicen, {$scanPages} páginas como máximo, a menos que el administrador lo haya desactivado.",
+      "read_file": "Lee el texto de un archivo adjunto a tu mensaje o guardado en tus Archivos, en varias partes si es largo: archivos de texto y el texto de archivos PDF, Word, Excel y PowerPoint y correos electrónicos, extraídos en este servidor en un proceso propio. Las páginas escaneadas y fotos de texto (PNG, JPEG, WebP) no tienen texto que extraer: un modelo que ve imágenes, uno de los tuyos, escribe lo que dicen, {$scanPages} páginas como máximo, a menos que el administrador lo haya desactivado. Lo que se dice en una grabación o un video, {$recordingHours} horas como máximo, lo escribe lo que usas para tu voz; el texto se conserva mientras dure el archivo, para que no se haga nada dos veces.",
       "write_file": "Escribe un archivo de texto en tus Archivos (notas, Markdown, código, CSV, configuraciones), o modifica uno que ya esté allí, completo o algunos pasajes. Cada cambio es una nueva versión: la anterior se conserva y puedes volver a ella en Archivos. Nunca modifica un archivo que hayas compartido mediante un enlace, uno en la papelera o uno que haya cambiado desde que se leyó. No para PDF, documentos de oficina o imágenes.",
       "write_office_file": "Escribe un documento de Word, un libro de Excel o una presentación de PowerPoint en tus Archivos, en este servidor: no se envía nada a ningún lado. Sus gráficos y fórmulas se pueden modificar después. Solo utiliza imágenes de tus Archivos y rechaza fórmulas que accedan a un sitio web, otro archivo o un programa. Solo reescribe un archivo que él mismo escribió, como una nueva versión: nunca se sobrescribe uno tuyo.",
       "recall": "Busca en lo que recuerda de ti y en los documentos que le has dado, para responder con lo que ya le contaste. Cada resultado viene con su fuente.",
@@ -11362,7 +11412,10 @@
       "delete_rows": "Elimina filas de una tabla de forma permanente, con su historial: no se pueden recuperar. Primero ves los nombres de las filas. Las columnas y la tabla en sí solo las eliminas tú, en su pantalla.",
       "change_table": "Crea una nueva tabla con las columnas que se adapten a lo que sigues, o modifica una: su nombre, sus columnas, sus opciones. Nunca vacía una celda, y nunca elimina una columna o una tabla: lo haces tú en su pantalla.",
       "read_automation": "Lee una de tus automatizaciones: su configuración, su programa, cómo terminaron sus últimas ejecuciones y qué respondieron o imprimieron. No cambia nada.",
-      "change_automation": "Cambia el nombre, la solicitud o la hora de una automatización, o la pausa y la reactiva. Ves lo que era y lo que será, y apruebas cada cambio antes de que se realice. Nunca aprueba un programa."
+      "change_automation": "Cambia el nombre, la solicitud o la hora de una automatización, o la pausa y la reactiva. Ves lo que era y lo que será, y apruebas cada cambio antes de que se realice. Nunca aprueba un programa.",
+      "my_browser_read": "Enumera las pestañas que muestran un sitio que permitiste, abre una página de dicho sitio en una nueva pestaña y lee su texto. Es tu propio navegador: el sitio te conoce como cuando lo visitas. Solo los sitios que elegiste en la extensión Bragnan; no ve tus otras pestañas, tu historial ni tus cookies. Te pregunta según elegiste para cada sitio, allí o en Bragnan, y tu sí vale para esa solicitud, {$computerLookMinutes} minutos como máximo. Nunca lee lo que hay en un campo de contraseña, código o tarjeta bancaria.",
+      "my_browser_act": "Presiona un botón, rellena un campo, elige en una lista, se desplaza o retrocede en una página de tu propio navegador, una cosa a la vez, y lee la página después de cada una. Solo en los sitios donde lo permitiste, en la extensión Bragnan. Siempre pregunta: tu sí, en el navegador o en Bragnan, vale para esa solicitud y ese sitio, {$computerLookMinutes} minutos como máximo, y cubre todo lo que haga allí para ello. Lo que puedas hacer en ese sitio, también puede hacerlo: enviar, comprar o eliminar. Un marco alrededor de la página indica cuando está funcionando, con un botón para detenerlo. Nunca rellena una contraseña, un código o una tarjeta bancaria, y nunca envía un formulario que contenga uno: tú haces esa parte.",
+      "my_phone": "Pide a la app Bragnan en tu teléfono una cosa: dónde está, un contacto que elijas, lo que contienen sus calendarios durante un máximo de {$phoneDays} días, o un evento para añadir. La app explica el motivo, muestra lo que se enviaría y lo envía solo cuando presionas el botón: nada se entrega por sí solo, y funciona solo mientras usas la app. Si no se solicita tu ubicación exacta, se redondea aproximadamente a un kilómetro. La pregunta espera un día, luego la solicitud continúa sin ella."
     }
   },
   "notFound": {
@@ -12275,6 +12328,12 @@
         "value_on": "Activado: las personas pueden solicitarlos",
         "value_off": "Desactivado: Bragnan solo escribe archivos de texto"
       },
+      "feature_recordings": {
+        "name": "Notas de grabaciones",
+        "about": "Lo que se dice en una reunión, una conferencia, una nota de voz o un video se escribe, con la hora de cada pasaje, luego Bragnan puede resumirlo, enumerar lo que se decidió y convertirlo en tareas. El sonido va a lo que cada persona usa para su voz: este servidor o un proveedor, donde cuenta en sus límites de gasto.",
+        "value_on": "Activado: las grabaciones se escriben",
+        "value_off": "Desactivado: las grabaciones solo se guardan"
+      },
       "home_layout": {
         "name": "Disposición de la pantalla de inicio",
         "about": "Cómo está organizada la pantalla de inicio, para quienes no eligieron nada.",
@@ -12315,6 +12374,18 @@
         "about": "Un servicio conectado (MCP) puede mostrar su resultado en una página propia debajo de la respuesta: un mapa, un plano, un tablero. Esa página solo obtiene este resultado, y lo que quiere cambiar le pregunta primero a la persona.",
         "value_on": "Activado: la página se muestra debajo de la respuesta",
         "value_off": "Desactivado: los resultados se muestran como texto y las pantallas anteriores están ocultas"
+      },
+      "feature_your_browser": {
+        "name": "Actuar en los navegadores propios de las personas",
+        "about": "Con la extensión Bragnan, el asistente lee y usa los sitios que cada persona permite en su propio navegador, donde ha iniciado sesión. Cada persona elige los sitios allí, uno por uno, y actuar siempre les pregunta primero. Lo que puedan hacer en esos sitios, también puede hacerlo: solo activa esto para personas en las que confíes para elegir bien.",
+        "value_on": "Activado: cada persona puede conectar su navegador",
+        "value_off": "Desactivado: no se puede acceder al navegador de nadie"
+      },
+      "feature_your_phone": {
+        "name": "Preguntar a los teléfonos de las personas",
+        "about": "El asistente puede pedir a la app del teléfono lo que solo el teléfono tiene: dónde está, un contacto, lo que contienen sus calendarios, o un evento para añadir. La app muestra lo que se pide y por qué, y cada persona decide si enviarlo o no. Nada se entrega por sí solo, y no se rastrea el teléfono de nadie.",
+        "value_on": "Activado: el asistente puede preguntar, cada persona decide",
+        "value_off": "Desactivado: nunca se pregunta a los teléfonos"
       }
     },
     "amounts": {

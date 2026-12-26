@@ -66,6 +66,7 @@
     "scanAnother": "Un'altra pagina",
     "scanDone": "Fatto",
     "scanName": "Scansione {date}",
+    "sharedFailed": "Impossibile aprire ciò che hai condiviso.",
     "voiceMode": "Parla con Bragnan",
     "mic": "Detta",
     "voicePrivacy": "Il riconoscimento vocale di questo telefono può inviare ciò che dici ad Apple o a Google. Per tenere la tua voce a casa, scegli la voce della tua istanza nelle impostazioni.",
@@ -539,5 +540,27 @@
     "openSettings": "Apri le impostazioni di questo telefono",
     "old": "Ciò che mostra le pagine web su questo telefono è troppo vecchio per ascoltare una frase. Su Android, aggiorna «Android System WebView» nel Play Store; su un iPhone, aggiorna iOS. Poi riprova.",
     "failed": "Il rilevatore della frase non si è avviato. Verifica che questo telefono raggiunga la tua istanza, poi riprova."
+  },
+  "phoneAsks": {
+    "title": "Il tuo assistente chiede a questo telefono",
+    "get": {
+      "where": "Trova dove mi trovo",
+      "contact": "Scegli un contatto",
+      "events": "Guarda i miei eventi",
+      "add_event": "Apri il calendario"
+    },
+    "willSend": "Questo è tutto ciò che viene inviato, una volta:",
+    "place": "La posizione di questo telefono, entro {meters} m",
+    "noEvents": "Niente in questi giorni.",
+    "events": "{count, plural, one {# evento} other {# eventi}}",
+    "allDay": "Tutto il giorno",
+    "send": "Invia",
+    "decline": "Non rispondere",
+    "sent": "Inviato al tuo assistente.",
+    "declined": "Non inviato.",
+    "notAllowed": "Questo telefono non consente a Bragnan di vederlo. Puoi modificarlo nelle sue impostazioni.",
+    "openSettings": "Apri le impostazioni",
+    "failed": "Questo telefono non è riuscito a fornirlo. Riprova o non rispondere.",
+    "unavailable": "Questa versione dell'app non può eseguire questa operazione."
   }
 }

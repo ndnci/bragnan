@@ -41,6 +41,25 @@ its Conventional Commits.
   Bragnan. There is nothing to change.
 - When you come back from signing in to a service that names itself, Bragnan checks that it is the one you were sent to.
 
+### Recordings
+- **Notes of a meeting, from its recording.** Attach a sound or a video to a message, or name one that is in Files, and ask for its notes:
+  Bragnan writes down what is said, with the time of each passage, up to 4 hours, then sums it up, lists what was decided or makes your tasks. The sound goes to
+  what you use for your voice, this server or a provider. A long recording goes on where it stopped. An administrator turns it off in
+  **Administration → Features**.
+
+### In your own browser
+- **Bragnan can read and use pages in your browser, where you are signed in**, on the sites you allow one by one in its extension: follow
+  an order, answer a message, fill in a form. Acting asks you first, once for each request; passwords, codes and bank cards are never read
+  nor filled. A frame says when it works in a page, with a button to stop it. Off until an administrator turns it on in **Administration →
+  Features**. ([Your own browser](https://github.com/ndnci/bragnan/blob/main/docs/guide/browser.md))
+
+### On your phone
+- **Share with Bragnan from any app**: a link, a text, pictures or files wait in the message, where you say what you want done with them.
+- **Your assistant can ask your phone for what only it has**: where you are, a contact that you pick, what its calendars hold, or an event to
+  add. The app says why, shows what would be sent, and sends it only when you press the button. Your place is rounded to about a
+  kilometer unless the exact one is needed, and nothing is read in the background. An administrator turns it off in **Administration →
+  Features**. ([The phone app](https://github.com/ndnci/bragnan/blob/main/docs/operations/mobile.md#what-your-assistant-can-ask-your-phone))
+
 ## 0.14.0 — 2026-12-26
 
 ### Tables

@@ -66,6 +66,7 @@
     "scanAnother": "다른 페이지",
     "scanDone": "완료",
     "scanName": "{date} 스캔",
+    "sharedFailed": "공유한 내용을 열 수 없습니다.",
     "voiceMode": "Bragnan과 대화하기",
     "mic": "받아쓰기",
     "voicePrivacy": "이 휴대전화의 음성 인식은 말한 내용을 Apple이나 Google로 보낼 수 있습니다. 목소리를 내 서버에만 두려면 설정에서 인스턴스의 음성을 선택하세요.",
@@ -539,5 +540,27 @@
     "openSettings": "이 전화기의 설정을 여세요",
     "old": "이 전화기에서 웹 페이지를 표시하는 기능이 너무 오래되어 구문을 수신할 수 없습니다. Android에서는 Play 스토어에서 'Android System WebView'를 업데이트하고, iPhone에서는 iOS를 업데이트하세요. 그런 다음 다시 시도하세요.",
     "failed": "구문을 듣는 기능이 시작되지 않았습니다. 이 전화기가 인스턴스에 연결되는지 확인한 후 다시 시도하세요."
+  },
+  "phoneAsks": {
+    "title": "어시스턴트가 이 휴대폰에 요청합니다",
+    "get": {
+      "where": "내 위치를 찾아 주세요",
+      "contact": "연락처를 선택해 주세요",
+      "events": "내 일정을 봐 주세요",
+      "add_event": "달력을 열어 주세요"
+    },
+    "willSend": "한 번 전송되는 내용은 다음과 같습니다:",
+    "place": "이 휴대폰의 위치, 반경 {meters} m 이내",
+    "noEvents": "이 기간에 일정이 없습니다.",
+    "events": "{count, plural, one {#개 일정} other {#개 일정}}",
+    "allDay": "하루 종일",
+    "send": "보내 주세요",
+    "decline": "응답하지 마세요",
+    "sent": "어시스턴트에게 전송되었습니다.",
+    "declined": "전송되지 않았습니다.",
+    "notAllowed": "이 휴대폰이 Bragnan에 이 정보를 제공하는 것을 허용하지 않습니다. 설정에서 변경할 수 있습니다.",
+    "openSettings": "설정을 열어 주세요",
+    "failed": "이 휴대폰이 정보를 제공할 수 없습니다. 다시 시도하거나 응답하지 마십시오.",
+    "unavailable": "이 버전의 앱에서는 이 기능을 사용할 수 없습니다."
   }
 }

@@ -279,7 +279,11 @@ async fn list(c: &mut Client, out: Out) -> Result<()> {
                 clean(text(c, "name")),
                 clean(text(c, "system")),
                 state.to_owned(),
-                format!("{} folders, {} programs", count("folders"), count("programs")),
+                // A browser has sites, and nothing else (ADR-0169).
+                match text(c, "system") {
+                    "browser" => format!("{} sites", count("sites")),
+                    _ => format!("{} folders, {} programs", count("folders"), count("programs")),
+                },
             ]
         })
         .collect();

@@ -64,7 +64,7 @@ pub fn needs(tool: &str) -> &'static [Capability] {
         _ => match tool.split_once('_').map(|(family, _)| family) {
             Some("browser") => &[Browser],
             Some("workshop") => &[Workshop],
-            Some("mail" | "drive" | "api" | "github" | "addresses" | "computer") => &[Connect],
+            Some("mail" | "drive" | "api" | "github" | "addresses" | "computer" | "my") => &[Connect],
             _ => &[],
         },
     }

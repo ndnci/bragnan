@@ -669,7 +669,7 @@ type Finished = (
     String,
 );
 type Report = (Uuid, Uuid, Option<Uuid>, String);
-type Waiting = (Uuid, Uuid, Option<Uuid>, String, String, bool);
+type Waiting = (Uuid, Uuid, Option<Uuid>, String, String, bool, bool);
 
 /// Sends answers of finished runs and approval requests of waiting ones (system path).
 pub async fn relay(db: &Db, clients: &Clients) -> Result<u64, Error> {
@@ -766,7 +766,8 @@ pub async fn relay(db: &Db, clients: &Clients) -> Result<u64, Error> {
         "SELECT a.id, c.link_id, c.place_id,
                 (SELECT string_agg(b.summary, E'\n' ORDER BY b.created_at, b.id) FROM approvals b
                   WHERE coalesce(b.batch_id, b.id) = coalesce(a.batch_id, a.id) AND b.status = 'pending'),
-                u.locale, a.question IS NOT NULL
+                u.locale, a.question IS NOT NULL,
+                a.question->>'phone' IS NOT NULL
          FROM approvals a JOIN chat_runs c ON c.run_id = a.run_id JOIN users u ON u.id = c.user_id
          WHERE a.status = 'pending' AND a.expires_at > now()
            AND NOT EXISTS (SELECT 1 FROM chat_prompts p JOIN approvals b ON b.id = p.approval_id
@@ -779,7 +780,7 @@ pub async fn relay(db: &Db, clients: &Clients) -> Result<u64, Error> {
     .fetch_all(db.system())
     .await
     .map_err(db_err)?;
-    for (approval_id, link_id, place_id, summary, locale, question) in waiting {
+    for (approval_id, link_id, place_id, summary, locale, question, phone) in waiting {
         let Some(link) = places::by_id(db, link_id, place_id).await? else {
             continue;
         };
@@ -800,8 +801,9 @@ pub async fn relay(db: &Db, clients: &Clients) -> Result<u64, Error> {
         }
         let w = words(&locale);
         let out = if question {
-            // Answered in a form, which a chat does not have.
-            Outgoing::text(format!("{}\n\n{summary}", w.question))
+            // Answered in a form, which a chat does not have, or by the phone itself.
+            let how = if phone { w.phone } else { w.question };
+            Outgoing::text(format!("{how}\n\n{summary}"))
         } else if link.approvals {
             Outgoing {
                 text: fill(w.asks, &[("summary", &summary)]),

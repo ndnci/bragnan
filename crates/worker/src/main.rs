@@ -4,7 +4,9 @@ use anyhow::Context;
 use bragnan_core::config::Config;
 use bragnan_db::Db;
 use bragnan_queue::{Lane, Queue, Worker, WorkerConfig};
-use bragnan_worker::{DEFAULT_QUEUE, MAINTENANCE_QUEUE, maintenance, memory_jobs, run_maintenance_schedule};
+use bragnan_worker::{
+    DEFAULT_QUEUE, MAINTENANCE_QUEUE, maintenance, memory_jobs, run_maintenance_schedule, sound,
+};
 use tokio_util::sync::CancellationToken;
 
 fn main() -> anyhow::Result<std::process::ExitCode> {
@@ -20,6 +22,9 @@ fn main() -> anyhow::Result<std::process::ExitCode> {
             args.get(2).map(String::as_str).unwrap_or(""),
             args.get(3).map(String::as_str).unwrap_or(""),
         ));
+    }
+    if args.get(1).map(String::as_str) == Some("sound") {
+        return Ok(sound::sound_main(&args[2..]));
     }
     tokio::runtime::Builder::new_multi_thread()
         .enable_all()
@@ -296,6 +301,7 @@ impl Process {
                 Box::pin(async move { memory_jobs::extract_isolated(kind, &bytes).await })
             }),
             memory_jobs::eyes(cfg),
+            sound::ears(cfg),
         );
         let oauth = bragnan_oauth::Clients::from_config(cfg);
         // Models that answer through a sign-in (a ChatGPT plan) renew their tokens with these rules.

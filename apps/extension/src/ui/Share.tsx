@@ -22,15 +22,19 @@ export function Share({
   api,
   blocked,
   onInstances,
+  onHands,
 }: {
   instance: Instance;
   api: BragnanClient;
   blocked: boolean;
   onInstances: () => void;
+  /** Opens what Bragnan may do in this browser; absent when nobody can use it. */
+  onHands?: () => void;
 }) {
   const t = useTranslations("share");
   const tc = useTranslations("common");
   const ts = useTranslations("settings");
+  const th = useTranslations("hands");
   const [where, setWhere] = useState<Target | null>();
   const [page, setPage] = useState<PageCapture>();
   const [choices, setChoices] = useState<Choices>({ selection: false, text: false, screenshot: false });
@@ -206,6 +210,11 @@ export function Share({
           )}
           <p className="muted small">{t("privacy")}</p>
         </>
+      )}
+      {onHands && (
+        <button type="button" className="link start" onClick={onHands}>
+          {th("title")}
+        </button>
       )}
     </main>
   );

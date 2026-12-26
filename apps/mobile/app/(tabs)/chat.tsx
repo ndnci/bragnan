@@ -33,7 +33,7 @@ import {
   spokenText,
   type RunView,
 } from "@bragnan/client";
-import { withReferences } from "@bragnan/client/draft";
+import { addFiles, addText, pastedBetween, withReferences } from "@bragnan/client/draft";
 import type { NextModel } from "@bragnan/client/modelChoice";
 import { stagesOf } from "@bragnan/client/stages";
 import { subjectOf } from "@bragnan/client/tools";
@@ -43,7 +43,8 @@ import { OrbSpin } from "@bragnan/presence/orbSpin";
 import { Projection } from "@bragnan/presence/projection";
 import type { PresenceState } from "@bragnan/presence/states";
 import { signalUniverse } from "@bragnan/presence/universe";
-import { forget } from "@/attach";
+import { forget, textFile } from "@/attach";
+import { useIncoming } from "@/incoming";
 import { useDeleted } from "@/deleted";
 import { useCards, useInboxCount, useInFront, type Opened, useSeen } from "@/board";
 import { useLayout } from "@/layout";
@@ -188,6 +189,21 @@ export default function Chat() {
     if (question.current.held) scroll.current?.scrollTo({ y: question.current.y, animated: false });
   };
   const input = useRef<ComponentRef<typeof TextInput>>(null);
+  // What another app shares joins what is being written: the person sends it, or not.
+  useIncoming(
+    ({ text, files }) =>
+      setMessage((m) => {
+        const long = pastedBetween("", text);
+        const label = (n: number) => ts("composer.attachments.pastedText", { n });
+        const draft = addFiles(m.draft, files, null);
+        return {
+          ...m,
+          text: long ? m.text : [m.text.trimEnd(), text].filter(Boolean).join("\n"),
+          draft: long ? addText(draft, long.text, label, textFile) : draft,
+        };
+      }),
+    () => setError(t("sharedFailed")),
+  );
   const spin = useRef(new OrbSpin());
   // What the sphere projects while it works (ADR-0126), and what that is drawn with.
   const [ink] = useState(() => new GlInk());

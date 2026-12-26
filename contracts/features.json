@@ -170,6 +170,37 @@
       "switch": "own",
       "default": true,
       "section": "features"
+    },
+    {
+      "id": "recordings",
+      "name": "Notes of recordings",
+      "about": "What is said in a meeting, a memo or a video is written down, then summed up",
+      "group": "work",
+      "switch": "own",
+      "default": true,
+      "section": "features"
+    },
+    {
+      "id": "your_browser",
+      "name": "Acting in people's own browsers",
+      "about": "With the browser extension, Bragnan reads and uses the sites each person allows, where they are signed in",
+      "group": "web",
+      "switch": "own",
+      "default": false,
+      "sensitive": true,
+      "section": "features",
+      "tools": ["my_browser_read", "my_browser_act"]
+    },
+    {
+      "id": "your_phone",
+      "name": "Asking people's phones",
+      "about": "Bragnan asks the phone app for a place, a contact or calendar events, and the person sends it or not",
+      "group": "web",
+      "switch": "own",
+      "default": true,
+      "sensitive": false,
+      "section": "features",
+      "tools": ["my_phone"]
     }
   ]
 }

@@ -1,6 +1,7 @@
 # ADR-0034: The browser extension
 
-Status: Accepted · Date: 2026-12-10
+Status: Accepted · Date: 2026-12-10 · Amended by [ADR-0169](0169-your-own-browser.md): it can also act in the sites the
+person allows one by one
 
 ## Context
 The specification asks for a WXT extension for Chrome and Firefox. It has a "Share with my agent"

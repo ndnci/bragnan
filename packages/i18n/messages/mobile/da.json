@@ -66,6 +66,7 @@
     "scanAnother": "En anden side",
     "scanDone": "Færdig",
     "scanName": "Scan {date}",
+    "sharedFailed": "Det, du delte, kunne ikke åbnes.",
     "voiceMode": "Tal med Bragnan",
     "mic": "Dikter",
     "voicePrivacy": "Telefonens talegenkendelse kan sende det, du siger, til Apple eller Google. Vil du beholde din stemme derhjemme, så vælg din instans’ stemme i indstillingerne.",
@@ -539,5 +540,27 @@
     "openSettings": "Åbn denne telefons indstillinger",
     "old": "Det, der viser websider på denne telefon, er for gammelt til at lytte efter en sætning. På Android skal du opdatere “Android System WebView” i Play Butik; på en iPhone skal du opdatere iOS. Prøv derefter igen.",
     "failed": "Det, der lytter efter sætningen, startede ikke. Kontrollér, at denne telefon når din instans, og prøv igen."
+  },
+  "phoneAsks": {
+    "title": "Din assistent spørger denne telefon",
+    "get": {
+      "where": "Find, hvor jeg er",
+      "contact": "Vælg en kontakt",
+      "events": "Se mine begivenheder",
+      "add_event": "Åbn kalenderen"
+    },
+    "willSend": "Dette er alt, der sendes, én gang:",
+    "place": "Positionen af denne telefon, inden for {meters} m",
+    "noEvents": "Intet i disse dage.",
+    "events": "{count, plural, one {# begivenhed} other {# begivenheder}}",
+    "allDay": "Hele dagen",
+    "send": "Send",
+    "decline": "Svar ikke",
+    "sent": "Sendt til din assistent.",
+    "declined": "Ikke sendt.",
+    "notAllowed": "Denne telefon tillader ikke Bragnan at se dette. Du kan ændre det i dens indstillinger.",
+    "openSettings": "Åbn indstillingerne",
+    "failed": "Denne telefon kunne ikke give det. Prøv igen, eller svar ikke.",
+    "unavailable": "Denne version af appen kan ikke gøre dette."
   }
 }
