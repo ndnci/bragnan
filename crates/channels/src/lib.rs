@@ -29,6 +29,7 @@ mod meta;
 pub mod nextcloud_talk;
 pub mod ntfy;
 pub mod outbox;
+pub mod places;
 pub mod pushover;
 pub mod rocket_chat;
 pub mod signal;
@@ -59,6 +60,7 @@ use tokio::sync::Mutex;
 pub use channel::{ALL, About, Channel, ChatChannel, Destination, Hook, HookReply, MenuCommand, Menus};
 pub use choices::ask;
 pub use media::Attached;
+pub use places::{At, GroupFacts};
 
 /// Longest text sent in one chat message (both APIs allow 4,096 characters).
 pub const MAX_TEXT: usize = 4000;
@@ -68,8 +70,10 @@ pub const MAX_TEXT: usize = 4000;
 pub struct Inbound {
     /// Identifies the update for deduplication.
     pub update_id: String,
-    /// Where to answer: a chat id, a number…
+    /// Where to answer: a chat id, a number… In a group, the id of the group.
     pub from: String,
+    /// Who wrote it, in which group and which topic.
+    pub at: At,
     /// The language the chat app says the person uses (`pt-br`), when it says one.
     pub lang: Option<String>,
     pub kind: Kind,
@@ -97,6 +101,12 @@ pub enum Kind {
     Other,
     /// An encrypted message the assistant cannot read (Matrix).
     Encrypted,
+    /// The topic it was written in was made, or has a new name.
+    Topic { name: String },
+    /// The topic it was written in had this id until now (Zulip names topics by their title).
+    Renamed { from: String },
+    /// The group has another id from now on (a Telegram group that became a supergroup).
+    Moved { to: String },
 }
 
 impl Inbound {
@@ -452,7 +462,16 @@ impl Clients {
         if !link.in_window() {
             return Err(closed_window(link.channel));
         }
-        self.deliver(c.as_ref(), &link.external_id, out).await
+        let sent = self
+            .deliver(c.as_ref(), &link.external_id, &link.placed(out))
+            .await;
+        match sent {
+            // The topic was deleted in the app: said in the chat itself rather than nowhere.
+            Err(e) if e.kind == ErrorKind::BadRequest && link.topic().is_some() && out.thread.is_none() => {
+                self.deliver(c.as_ref(), &link.external_id, out).await
+            }
+            sent => sent,
+        }
     }
 
     /// Answers a chat that just wrote (linked or not): its window is open.
@@ -478,7 +497,15 @@ impl Clients {
             return Err(closed_window(link.channel));
         }
         let caption: String = caption.chars().take(CAPTION_MAX).collect();
-        c.send_picture(&link.external_id, png, caption).await
+        c.send_picture_in(&link.external_id, link.topic(), png, caption)
+            .await
+    }
+
+    /// Shows that the assistant is writing, where the person wrote.
+    pub async fn typing(&self, link: &links::Link) {
+        if let Some(c) = self.get(link.channel) {
+            c.typing_in(&link.external_id, link.topic()).await;
+        }
     }
 
     /// Takes the buttons away from a message once answered, saying what was decided.
@@ -543,6 +570,7 @@ mod tests {
     fn answers_go_in_the_language_the_chat_app_gives() {
         let with = |lang: Option<&str>| {
             Inbound {
+                at: crate::At::default(),
                 update_id: "1".into(),
                 from: "2".into(),
                 lang: lang.map(str::to_owned),

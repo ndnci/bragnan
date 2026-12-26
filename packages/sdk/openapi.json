@@ -10661,6 +10661,137 @@
         }
       }
     },
+    "/api/v1/chats/groups/{id}": {
+      "delete": {
+        "tags": [
+          "chats"
+        ],
+        "summary": "Disconnects a group: nothing is answered there any more. Its conversations stay in the app.",
+        "operationId": "deleteChatGroup",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "chats"
+        ],
+        "summary": "Changes what the assistant answers in a group. A group is connected from itself, with the command of\n`GET /chats/channels`.",
+        "operationId": "updateChatGroup",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChatGroupUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChatGroup"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/chats/places/{id}": {
+      "patch": {
+        "tags": [
+          "chats"
+        ],
+        "summary": "Chooses the subject of the memory a group or a topic is about.",
+        "operationId": "updateChatPlace",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChatPlaceUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/chats/{id}": {
       "delete": {
         "tags": [
@@ -25568,6 +25699,74 @@
         }
       }
     },
+    "/api/v1/runs/{id}/urgent": {
+      "put": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "Marks a request in progress as urgent, or not any more: the person's other requests let it go first, or go\non at once.",
+        "operationId": "setRunUrgent",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UrgentRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/setup/bootstrap": {
       "post": {
         "tags": [
@@ -32256,6 +32455,8 @@
           "helpers",
           "pending_approvals",
           "pause_requested",
+          "urgent",
+          "gives_way",
           "cancel_requested",
           "created_at"
         ],
@@ -32301,6 +32502,18 @@
               "null"
             ],
             "format": "date-time"
+          },
+          "gives_way": {
+            "type": "boolean",
+            "description": "It stops to let an urgent request go first, and goes on by itself after it."
+          },
+          "handed_by": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The request that handed it over (ADR-0173)."
           },
           "helpers": {
             "type": "integer",
@@ -32377,6 +32590,10 @@
           "trigger": {
             "type": "string",
             "description": "`user`, `automation`, `channel` (a chat app or email), `mcp` (another app) or `system`\n(helpers)."
+          },
+          "urgent": {
+            "type": "boolean",
+            "description": "The person's other requests give way to it (ADR-0172)."
           }
         }
       },
@@ -39505,6 +39722,9 @@
           "confirmed",
           "link",
           "stop",
+          "groups",
+          "topics",
+          "connect",
           "setting"
         ],
         "properties": {
@@ -39522,6 +39742,14 @@
           "confirmed": {
             "type": "boolean",
             "description": "Tried against the real service. When not, it may still need changes."
+          },
+          "connect": {
+            "type": "string",
+            "description": "What to send in a group to connect it; empty where groups are not read."
+          },
+          "groups": {
+            "type": "boolean",
+            "description": "The assistant can be added to a group there, and answers in it."
           },
           "id": {
             "type": "string",
@@ -39542,6 +39770,10 @@
           "title": {
             "type": "string",
             "description": "Its own name, never translated."
+          },
+          "topics": {
+            "type": "string",
+            "description": "How the app calls what has a conversation of its own inside a chat (`topic`, `thread`, `channel`);\nempty when it has none."
           },
           "two_way": {
             "type": "boolean",
@@ -39599,6 +39831,55 @@
           }
         }
       },
+      "ChatGroup": {
+        "type": "object",
+        "required": [
+          "id",
+          "link_id",
+          "channel",
+          "title",
+          "every_message",
+          "created_at"
+        ],
+        "properties": {
+          "channel": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "every_message": {
+            "type": "boolean",
+            "description": "Everything the person writes there is answered; otherwise only what mentions the assistant."
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "link_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The chat it was connected from: unlinking that one disconnects it too."
+          },
+          "title": {
+            "type": "string",
+            "description": "Its name in the app; empty when the app does not give it."
+          }
+        }
+      },
+      "ChatGroupUpdate": {
+        "type": "object",
+        "required": [
+          "every_message"
+        ],
+        "properties": {
+          "every_message": {
+            "type": "boolean",
+            "description": "Everything the person writes there is answered; otherwise only what mentions the assistant."
+          }
+        }
+      },
       "ChatLink": {
         "type": "object",
         "required": [
@@ -39639,6 +39920,70 @@
         "properties": {
           "approvals": {
             "type": "boolean"
+          }
+        }
+      },
+      "ChatPlace": {
+        "type": "object",
+        "required": [
+          "id",
+          "link_id",
+          "topic",
+          "title",
+          "last_used_at"
+        ],
+        "properties": {
+          "context_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The subject of the memory everything written there is about, when the person chose one."
+          },
+          "group_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The group it is in; absent for a topic of the private chat."
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "last_used_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "link_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string",
+            "description": "The name of the topic; empty when the app does not give it."
+          },
+          "topic": {
+            "type": "boolean",
+            "description": "A topic or thread, not the group outside of any."
+          }
+        }
+      },
+      "ChatPlaceUpdate": {
+        "type": "object",
+        "required": [
+          "context_id"
+        ],
+        "properties": {
+          "context_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "A subject of `GET /memory/contexts`; `null` lets the assistant find it for each request."
           }
         }
       },
@@ -39715,15 +40060,31 @@
       "Chats": {
         "type": "object",
         "required": [
-          "links"
+          "links",
+          "groups",
+          "places"
         ],
         "properties": {
+          "groups": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ChatGroup"
+            },
+            "description": "The groups where their assistant answers them."
+          },
           "links": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/ChatLink"
             },
             "description": "The person's linked chats."
+          },
+          "places": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ChatPlace"
+            },
+            "description": "The groups and topics they wrote in, each a conversation of its own, the last used first."
           }
         }
       },
@@ -41024,6 +41385,10 @@
             ],
             "format": "int32",
             "description": "How long it may work, in minutes (1 to 10080), time paused or waiting not counted."
+          },
+          "urgent": {
+            "type": "boolean",
+            "description": "It cannot wait (ADR-0172): the person's other requests stop where they are, between two steps, and go\non by themselves once it is done. Which ones is the preference `urgent` of the person; refused with\n`urgent_off` (field `urgent`) when they turned it off."
           },
           "workspace_id": {
             "type": [
@@ -50784,6 +51149,26 @@
           }
         }
       },
+      "OtherRequestDto": {
+        "type": "object",
+        "description": "Another request of the person: the urgent one it lets go first, the one it waits for, or the one that\nhanded it over.",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "request": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Its title or what it was asked, shortened; nothing when it is private or deleted."
+          }
+        }
+      },
       "OutgoingEmail": {
         "type": "object",
         "required": [
@@ -51934,6 +52319,8 @@
           "sphere",
           "learning",
           "topics",
+          "urgent",
+          "together",
           "corrections",
           "corrections_topics",
           "corrections_files",
@@ -52021,9 +52408,17 @@
             "type": "boolean",
             "description": "The tasks left to the assistant are begun by it (ADR-0163)."
           },
+          "together": {
+            "type": "boolean",
+            "description": "Their requests see each other, tell each other what they found, wait for one another and hand work over."
+          },
           "topics": {
             "type": "string",
             "description": "Whether requests are filed under topics by themselves: `instance` (as the instance does), `auto`,\n`propose` or `off`."
+          },
+          "urgent": {
+            "type": "string",
+            "description": "Which of their requests give way to one they mark as urgent: `all`, `needed` (as few as it takes for it\nto start at once) or `off` (no request is urgent)."
           }
         }
       },
@@ -55106,6 +55501,7 @@
           "cost_micros",
           "spent_micros",
           "worked_min",
+          "urgent",
           "rounds",
           "conclude",
           "last_seq",
@@ -55187,6 +55583,28 @@
               "null"
             ],
             "format": "date-time"
+          },
+          "gives_way_to": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/OtherRequestDto",
+                "description": "It is paused, or about to be, to let an urgent request go first, and goes on by itself after it."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "handed_by": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/OtherRequestDto",
+                "description": "The request that handed this one over: its words are the assistant's."
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "id": {
             "type": "string",
@@ -55318,11 +55736,26 @@
             "type": "integer",
             "format": "int64"
           },
+          "urgent": {
+            "type": "boolean",
+            "description": "The person's other requests give way to it."
+          },
           "waits": {
             "oneOf": [
               {
                 "$ref": "#/components/schemas/Blocked",
                 "description": "Why it has not started yet, in the answer to `GET /runs/{id}` only (ADR-0142)."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "waits_for": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/OtherRequestDto",
+                "description": "It is paused until this request ends, whose result it needs, and goes on by itself then."
               },
               {
                 "type": "null"
@@ -61134,11 +61567,24 @@
               "null"
             ]
           },
+          "together": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
           "topics": {
             "type": [
               "string",
               "null"
             ]
+          },
+          "urgent": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "`all`, `needed` or `off`."
           }
         }
       },
@@ -61319,6 +61765,17 @@
               "$ref": "#/components/schemas/Release"
             },
             "description": "Releases newer than this one, newest first, from the last verified manifest."
+          }
+        }
+      },
+      "UrgentRequest": {
+        "type": "object",
+        "required": [
+          "urgent"
+        ],
+        "properties": {
+          "urgent": {
+            "type": "boolean"
           }
         }
       },
@@ -63247,7 +63704,7 @@
     },
     {
       "name": "chats",
-      "description": "Chat apps (Telegram, WhatsApp, Signal, Slack…): the ones this instance has, linking chats, the destinations of the apps that only receive notifications (ntfy, Pushover…), and the webhooks those services call"
+      "description": "Chat apps (Telegram, WhatsApp, Signal, Slack…): the ones this instance has, linking chats, the groups where the assistant answers and their topics, the destinations of the apps that only receive notifications (ntfy, Pushover…), and the webhooks those services call"
     },
     {
       "name": "apis",

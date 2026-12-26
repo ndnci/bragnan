@@ -5,6 +5,7 @@ import { ActivityIndicator, Pressable, StyleSheet, View } from "react-native";
 import { useTranslations } from "use-intl";
 import type { RunView } from "@bragnan/client";
 import { currentStage, doing } from "@bragnan/client/stages";
+import { waitsWords } from "@bragnan/client/urgent";
 import { unwrap } from "@bragnan/sdk";
 import { useApi } from "@/state";
 import { BlockedNote } from "../Blocked";
@@ -43,6 +44,10 @@ function useNow(view: RunView, stages: readonly PhoneStage[], stopping: boolean)
   const toolName = useToolName();
   if (view.phase === "waiting_user" || view.approvals.some((a) => a.status === "pending"))
     return tc("waiting");
+  if (view.givesWay && !stopping && !view.stopping) {
+    const { key, request } = waitsWords(view.givesWay);
+    return t(key, { request });
+  }
   if (view.phase === "paused") return t("paused");
   if (stopping || view.stopping) return t("stopping");
   if (view.concluding) return t("concluding");
@@ -87,6 +92,8 @@ export function RunNow({
     onError,
   });
   const { phase } = view;
+  /** Why it waits, and that it goes on by itself: nothing of it is cut. */
+  const explains = Boolean(view.givesWay) && !stopping && !view.stopping;
   const canPause =
     (phase === "running" || phase === "queued") && !view.pausing && !view.stopping && !stopping;
   const tone = phase === "running" || phase === "queued" ? theme.accent : theme.warn;
@@ -110,13 +117,18 @@ export function RunNow({
         </Pressable>
       )}
       {phase === "paused" && (
-        <Button small label={t("resume")} busy={resume.isPending} onPress={() => resume.mutate()} />
+        <Button
+          small
+          label={t(view.givesWay ? "resumeNow" : "resume")}
+          busy={resume.isPending}
+          onPress={() => resume.mutate()}
+        />
       )}
     </>
   );
   if (line)
     return (
-      <Said text={text} tone={tone}>
+      <Said text={text} tone={tone} open={explains}>
         {ways}
       </Said>
     );
@@ -127,7 +139,11 @@ export function RunNow({
         { backgroundColor: mix(tone, theme.surface, 0.08), borderColor: mix(tone, theme.line, 0.3) },
       ]}
     >
-      <Text accessibilityLiveRegion="polite" numberOfLines={3} style={[styles.text, { color: theme.text }]}>
+      <Text
+        accessibilityLiveRegion="polite"
+        numberOfLines={explains ? undefined : 3}
+        style={[styles.text, { color: theme.text }]}
+      >
         {text}
       </Text>
       {ways}

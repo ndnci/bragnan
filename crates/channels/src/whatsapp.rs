@@ -28,6 +28,8 @@ pub static ABOUT: About = About {
     stop: "/unlink",
     slash: "/",
     files: true,
+    groups: false,
+    topics: "",
     // Meta's customer service window.
     window_hours: Some(24),
     batches: true,
@@ -162,6 +164,7 @@ impl WhatsApp {
                 };
                 // WhatsApp does not say which language the person uses.
                 out.push(Inbound {
+                    at: crate::At::default(),
                     update_id,
                     from: from_s,
                     lang: None,
@@ -552,6 +555,7 @@ mod tests {
         assert_eq!(
             got[0],
             Inbound {
+                at: crate::At::default(),
                 update_id: "wamid.1".into(),
                 from: "33612345678".into(),
                 lang: None,

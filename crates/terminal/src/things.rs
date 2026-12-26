@@ -85,10 +85,12 @@ pub fn pick<'a>(among: &'a [Value], said: &str, id: &str, name: &str) -> Result<
     let said = said.trim();
     ensure!(!said.is_empty(), "say which one");
     let low = said.to_lowercase();
-    let tests: [&dyn Fn(&Value) -> bool; 4] = [
+    let tests: [&dyn Fn(&Value) -> bool; 5] = [
         &|v| text(v, id) == low,
         &|v| low.len() == 8 && text(v, id).ends_with(&low),
         &|v| text(v, name) == said,
+        // The whole name before a part of another one, however its capitals are typed.
+        &|v| text(v, name).to_lowercase() == low,
         &|v| text(v, name).to_lowercase().contains(&low),
     ];
     for test in tests {
@@ -383,6 +385,25 @@ pub async fn act(client: &mut Client, id: &str, what: &str, out: Out) -> Result<
         _ => state,
     };
     out.done(&run, &format!("Request {}: {state}", tail(id)));
+    Ok(())
+}
+
+/// Marks a request in progress as urgent, or not any more.
+pub async fn urgent(client: &mut Client, said: &str, urgent: bool, out: Out) -> Result<()> {
+    let id = request(client, Some(said)).await?;
+    let run = client
+        .call(
+            Method::PUT,
+            &format!("/api/v1/runs/{}/urgent", part(&id)),
+            Some(&json!({ "urgent": urgent })),
+        )
+        .await?;
+    let words = if urgent {
+        "goes first. Your other requests go on by themselves after it"
+    } else {
+        "is not urgent any more. The others go on"
+    };
+    out.done(&run, &format!("Request {} {words}.", tail(&id)));
     Ok(())
 }
 
@@ -944,6 +965,166 @@ pub async fn task_stop(client: &mut Client, said: &str, out: Out) -> Result<()> 
     Ok(())
 }
 
+// ── Chat apps ───────────────────────────────────────────────────────────────
+
+/// What the assistant answers in a group.
+#[derive(Clone, Copy, clap::ValueEnum)]
+pub enum Heard {
+    /// Everything you write there
+    All,
+    /// Only what mentions it
+    Mention,
+}
+
+/// The names people know a chat's groups and topics by: a list of its own, since a topic says in which
+/// group it is.
+fn named_places(chats: &Value) -> Vec<Value> {
+    let named = |id: &str, among: &str, name: &str| -> String {
+        rows(&chats[among])
+            .iter()
+            .find(|v| text(v, "id") == id)
+            .map(|v| clean(text(v, name)))
+            .unwrap_or_default()
+    };
+    rows(&chats["places"])
+        .iter()
+        .map(|p| {
+            let group = named(text(p, "group_id"), "groups", "title");
+            let title = clean(text(p, "title"));
+            let topic = match (p["topic"] == true, title.is_empty()) {
+                (true, true) => "(a topic without a name)".to_owned(),
+                (true, false) => title,
+                (false, _) => String::new(),
+            };
+            let name = [group, topic]
+                .into_iter()
+                .filter(|part| !part.is_empty())
+                .collect::<Vec<_>>()
+                .join(" / ");
+            json!({
+                "id": p["id"],
+                "name": name,
+                "channel": named(text(p, "link_id"), "links", "channel"),
+                "context_id": p["context_id"],
+            })
+        })
+        .collect()
+}
+
+pub async fn chats(client: &mut Client, out: Out) -> Result<()> {
+    let all = client.get("/api/v1/chats").await?;
+    let subjects = client.get("/api/v1/memory/contexts?limit=200").await?;
+    let subject = |id: &str| -> String {
+        rows(&subjects)
+            .iter()
+            .find(|c| text(c, "id") == id)
+            .map(|c| short(text(c, "title"), 40))
+            .unwrap_or_default()
+    };
+    let mut table: Vec<Vec<String>> = rows(&all["links"])
+        .iter()
+        .map(|l| {
+            let name = short(text(l, "display_name"), 60);
+            let what = "you, in private".to_owned();
+            vec![
+                tail(text(l, "id")),
+                clean(text(l, "channel")),
+                name,
+                what,
+                String::new(),
+            ]
+        })
+        .collect();
+    table.extend(rows(&all["groups"]).iter().map(|g| {
+        let what = if g["every_message"] == true {
+            "group, every message"
+        } else {
+            "group, when mentioned"
+        };
+        vec![
+            tail(text(g, "id")),
+            clean(text(g, "channel")),
+            short(text(g, "title"), 60),
+            what.to_owned(),
+            String::new(),
+        ]
+    }));
+    table.extend(named_places(&all).iter().map(|p| {
+        vec![
+            tail(text(p, "id")),
+            clean(text(p, "channel")),
+            short(text(p, "name"), 60),
+            "conversation".to_owned(),
+            subject(text(p, "context_id")),
+        ]
+    }));
+    out.list(
+        &all,
+        &["ID", "APP", "NAME", "WHAT", "TOPIC"],
+        table,
+        "No chat app yet: link one in the app, My Bragnan, Chats.",
+    );
+    Ok(())
+}
+
+pub async fn chat_answer(client: &mut Client, said: &str, what: Heard, out: Out) -> Result<()> {
+    let all = client.get("/api/v1/chats").await?;
+    let one = pick(rows(&all["groups"]), said, "id", "title")?;
+    let path = format!("/api/v1/chats/groups/{}", part(text(one, "id")));
+    let every = matches!(what, Heard::All);
+    let group = client
+        .call(Method::PATCH, &path, Some(&json!({ "every_message": every })))
+        .await?;
+    let now = if every {
+        "everything you write there is answered"
+    } else {
+        "only what mentions your assistant is answered"
+    };
+    out.done(&group, &format!("{}: {now}", short(text(&group, "title"), 60)));
+    Ok(())
+}
+
+pub async fn chat_leave(client: &mut Client, said: &str, yes: bool, out: Out) -> Result<()> {
+    let all = client.get("/api/v1/chats").await?;
+    let one = pick(rows(&all["groups"]), said, "id", "title")?;
+    let name = short(text(one, "title"), 60);
+    if !yes
+        && !ask::sure(&format!(
+            "Disconnect “{name}”? Nothing is answered there any more."
+        ))?
+    {
+        return Ok(());
+    }
+    let path = format!("/api/v1/chats/groups/{}", part(text(one, "id")));
+    client.call(Method::DELETE, &path, None).await?;
+    out.done(one, &format!("Disconnected: {name}"));
+    Ok(())
+}
+
+pub async fn chat_subject(client: &mut Client, said: &str, topic: Option<&str>, out: Out) -> Result<()> {
+    let all = client.get("/api/v1/chats").await?;
+    let places = named_places(&all);
+    let one = pick(&places, said, "id", "name")?;
+    let subjects = client.get("/api/v1/memory/contexts?limit=200").await?;
+    let chosen = topic
+        .map(|t| pick(rows(&subjects), t, "id", "title"))
+        .transpose()?;
+    let id = chosen.map_or(Value::Null, |c| c["id"].clone());
+    let path = format!("/api/v1/chats/places/{}", part(text(one, "id")));
+    client
+        .call(Method::PATCH, &path, Some(&json!({ "context_id": id })))
+        .await?;
+    let now = chosen.map_or_else(
+        || "your assistant finds the topic for each request".to_owned(),
+        |c| short(text(c, "title"), 60),
+    );
+    out.done(
+        &json!({ "id": one["id"], "context_id": id }),
+        &format!("{}: {now}", short(text(one, "name"), 60)),
+    );
+    Ok(())
+}
+
 #[cfg(test)]
 #[allow(clippy::unwrap_used)]
 mod tests {
@@ -993,5 +1174,22 @@ mod tests {
             "{out}"
         );
         assert_eq!(serde_json::from_str::<Value>(&out).unwrap(), value);
+    }
+
+    #[test]
+    fn a_topic_says_in_which_group_it_is() {
+        let chats = json!({
+            "links": [{ "id": "l", "channel": "telegram" }],
+            "groups": [{ "id": "g", "title": "Family" }],
+            "places": [
+                { "id": "a", "link_id": "l", "group_id": "g", "topic": false, "title": "" },
+                { "id": "b", "link_id": "l", "group_id": "g", "topic": true, "title": "Trips" },
+                { "id": "c", "link_id": "l", "topic": true, "title": "" },
+            ],
+        });
+        let places = named_places(&chats);
+        let names: Vec<&str> = places.iter().map(|p| text(p, "name")).collect();
+        assert_eq!(names, ["Family", "Family / Trips", "(a topic without a name)"]);
+        assert_eq!(text(pick(&places, "family", "id", "name").unwrap(), "id"), "a");
     }
 }

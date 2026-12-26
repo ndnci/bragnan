@@ -1,7 +1,8 @@
-/** What can be done with a message of one's own: read all of it, copy it, or delete the request with its answer. */
+/** What can be done with a message of one's own: read all of it, copy it, make its request urgent while it works, or
+ *  delete it with its answer. */
 import { useRef } from "react";
 import { Alert, Pressable, StyleSheet, View } from "react-native";
-import { useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "use-intl";
 import { ApiError, unwrap } from "@bragnan/sdk";
 import { sayDeleted } from "@/deleted";
@@ -11,6 +12,7 @@ import { useFailure } from "../failure";
 import { Icon, type IconName } from "../icons";
 import { Sheet } from "../Sheet";
 import { useTheme } from "../theme";
+import { useUrgentRule } from "../composer/message";
 
 /** Something to do with a message. */
 interface Action {
@@ -51,6 +53,37 @@ function useDeleteRequest(run: string, onDeleted?: () => void) {
     ]);
 }
 
+/** Marks the request as urgent while it works, or not any more (ADR-0172). An older instance does not know it. */
+function useUrgent(run: string, asked: boolean): Action[] {
+  const t = useTranslations("shared.urgent");
+  const api = useApi();
+  const { instance } = useApp();
+  const failure = useFailure();
+  const rule = useUrgentRule();
+  const params = { params: { path: { id: run } } };
+  const now = useQuery({
+    queryKey: ["request", instance?.id, run, "urgent"],
+    queryFn: () => unwrap(api.GET("/api/v1/runs/{id}", params)),
+    enabled: asked && rule !== null,
+    staleTime: 0,
+  });
+  if (!asked || rule === null) return [];
+  const urgent = now.data?.urgent ?? false;
+  return [
+    {
+      id: "urgent",
+      label: t(urgent ? "unmark" : "mark"),
+      icon: "urgent",
+      off: !urgent && rule === "off" ? t("hint.off") : undefined,
+      run: () => {
+        unwrap(api.PUT("/api/v1/runs/{id}/urgent", { ...params, body: { urgent: !urgent } })).catch(
+          (e: unknown) => Alert.alert(t("title"), failure(e)),
+        );
+      },
+    },
+  ];
+}
+
 export function MessageMenu({
   runId,
   open,
@@ -75,11 +108,13 @@ export function MessageMenu({
   const tc = useTranslations("common");
   const theme = useTheme();
   const remove = useDeleteRequest(runId, onDeleted);
+  const urgent = useUrgent(runId, open && busy);
   /** An iPhone asks nothing before the sheet has left the screen. */
   const chosen = useRef<(() => void) | null>(null);
   const actions: Action[] = [
     ...(onWhole ? [{ id: "whole", label: t("whole"), icon: "file" as const, run: onWhole }] : []),
     { id: "copy", label: tr("asked"), icon: "copy", run: onCopy },
+    ...urgent,
     {
       id: "delete",
       label: t("delete"),

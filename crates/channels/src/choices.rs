@@ -38,14 +38,16 @@ pub async fn ask(
     let answers: Vec<&str> = buttons.iter().map(|b| b.data.as_str()).collect();
     let mut tx = db.scoped(link.scope()).await?;
     sqlx::query(
-        "INSERT INTO chat_choices (link_id, tenant_id, user_id, answers, message_ref) VALUES ($1, $2, $3, $4, $5)
-         ON CONFLICT (link_id) DO UPDATE SET answers = $4, message_ref = $5, sent_at = now()",
+        "INSERT INTO chat_choices (link_id, tenant_id, user_id, answers, message_ref, place_id)
+         VALUES ($1, $2, $3, $4, $5, $6)
+         ON CONFLICT (link_id, place_id) DO UPDATE SET answers = $4, message_ref = $5, sent_at = now()",
     )
     .bind(link.id)
     .bind(link.tenant_id)
     .bind(link.user_id)
     .bind(&answers)
     .bind((!sent.is_empty()).then_some(&sent))
+    .bind(link.place_id())
     .execute(&mut *tx)
     .await
     .map_err(db_err)?;
@@ -70,12 +72,13 @@ pub async fn take(db: &Db, link: &Link, text: &str) -> Result<Option<(String, Op
     };
     let mut tx = db.scoped(link.scope()).await?;
     let found: Option<(String, Option<String>)> = sqlx::query_as(
-        "DELETE FROM chat_choices WHERE link_id = $1 AND cardinality(answers) >= $2
+        "DELETE FROM chat_choices WHERE link_id = $1 AND place_id IS NOT DISTINCT FROM $3 AND cardinality(answers) >= $2
            AND sent_at > now() - interval '1 day'
          RETURNING answers[$2], message_ref",
     )
     .bind(link.id)
     .bind(n)
+    .bind(link.place_id())
     .fetch_optional(&mut *tx)
     .await
     .map_err(db_err)?;

@@ -1723,6 +1723,7 @@
       "not_automatic": "Bragnan 无法在此自动完成：请按照显示的步骤操作。",
       "model_choice_off": "此处已关闭模型选择功能。",
       "thinking_off": "此处已关闭对Bragnan思考程度的选择",
+      "urgent_off": "紧急请求已关闭（我的 Bragnan，助手）。",
       "model_not_allowed": "此处无法选择此模型。",
       "model_unavailable": "此模型的提供商已无法使用。",
       "model_unknown": "此提供商不提供此模型。",
@@ -1813,6 +1814,11 @@
     "pausing": "暂停中…",
     "resume": "继续",
     "paused": "已暂停。准备好后请继续。",
+    "resumeNow": "现在继续",
+    "givesWay": "紧急请求优先：“{request}”。此请求将在其后自动继续。",
+    "givesWayUnnamed": "紧急请求优先。此请求将在其后自动继续。",
+    "waitsFor": "等待“{request}”的结果，然后自行继续。",
+    "waitsForUnnamed": "等待另一个请求的结果，然后自行继续。",
     "plan": "计划",
     "planStatus": {
       "pending": "待办",
@@ -2023,7 +2029,11 @@
       "file": "打开文件",
       "app": "打开应用",
       "api": "打开API",
-      "workshop": "打开工坊"
+      "workshop": "打开工坊",
+      "training": "打开训练",
+      "teaching": "打开所学内容",
+      "robot": "打开机器人",
+      "run": "打开请求"
     },
     "created": {
       "title": "已创建的内容",
@@ -2885,6 +2895,45 @@
       "forgetAll": "忘记所有内容",
       "forgetAllConfirm": "{count, plural, other {Bragnan 将忘记这 {count} 项纠正。您纠正过的内容保持不变。}}",
       "more": "显示全部（{count}）"
+    }
+  },
+  "urgent": {
+    "title": "紧急",
+    "hint": {
+      "all": "您的其他请求将暂停在当前步骤，并在本请求完成后自动继续。",
+      "needed": "如果本请求没有位置，部分其他请求将暂停，并在本请求完成后自动继续。",
+      "off": "您已关闭紧急请求（我的 Bragnan，助手）。"
+    },
+    "remove": "不紧急",
+    "mark": "标记为紧急",
+    "unmark": "不再紧急",
+    "setting": {
+      "title": "紧急请求",
+      "about": "当您将请求标记为紧急时，其他请求会优先让行：它们会在两个步骤之间暂停，保留已完成的操作，并在本请求完成或等待您操作时自动继续。",
+      "label": "哪些请求暂停",
+      "all": {
+        "name": "我的所有其他请求",
+        "about": "Bragnan仅处理紧急请求。"
+      },
+      "needed": {
+        "name": "仅按需暂停",
+        "about": "仅当没有位置留给紧急请求时，其他请求才会暂停。自动化任务优先暂停。"
+      },
+      "off": {
+        "name": "无：无紧急请求",
+        "about": "无法将任何请求标记为紧急。"
+      }
+    }
+  },
+  "together": {
+    "handedBy": "由<link>“{request}”</link>移交",
+    "handedByUnnamed": "由您的另一个请求移交",
+    "setting": {
+      "title": "协同工作的请求",
+      "about": "您的请求可以相互查看、告知发现、相互等待，并将工作移交给新请求。您可以在其步骤中看到所有内容。私有请求保持独立。",
+      "label": "我的请求协同工作",
+      "help": "关闭时，每个请求独立工作。",
+      "offHere": "管理员已为所有人关闭此功能。"
     }
   },
   "tasksAlone": {
@@ -4200,6 +4249,7 @@
     },
     "trigger": {
       "user": "由您发起",
+      "request": "由另一个请求移交",
       "automation": "自动化",
       "system": "系统",
       "channel": "聊天应用",
@@ -6757,6 +6807,38 @@
         "placeholder": "按 {channel} 提供的方式",
         "invalid": "{channel} 不接受此目标。"
       }
+    },
+    "places": {
+      "title": "群组与话题",
+      "intro": "每个群组及其中的每个话题都是独立的对话，拥有相同的助手和相同的记忆。",
+      "connect": "连接群组",
+      "add": "将 {address} 添加到您在 {channel} 上的群组中。",
+      "addAccount": "将此服务器的账户添加到您在 {channel} 上的群组中。",
+      "write": "在群组中输入 {command}。",
+      "shows": "群组会在几秒钟内显示在这里。",
+      "hears": {
+        "telegram": "若要在不提及您的助手的情况下在那里得到回应，请将其机器人设为群组管理员。",
+        "discord": "若要在不提及您的助手的情况下在那里得到回应，请让此服务器的管理员在 Discord 开发者门户中开启“消息内容意图”。"
+      },
+      "everybody": "在群组中，您的助手只回答您，但群组中的每个人都可以阅读其回答：您的任务、您的日历，甚至您的文件（如果您在那里询问它们）。",
+      "unnamed": "未命名的群组",
+      "unnamedTopic": "未命名的话题",
+      "outside": "在任何话题之外",
+      "private": "在您的私聊中",
+      "since": "已连接 {date}",
+      "used": "最后消息 {date}",
+      "answers": "您的助手回答什么",
+      "all": "每条消息",
+      "allHint": "您在那里输入的所有内容。",
+      "mention": "仅在被提及时",
+      "mentionHint": "提及它、回答它或是指令的内容。",
+      "disconnect": "断开连接",
+      "disconnectConfirm": "断开 {group}？您的助手将停止在那里回答。已说的内容将保留在应用中。",
+      "disconnected": "群组已断开连接。",
+      "subjects": "每个联系人涉及您记忆中的哪个话题：",
+      "subjectOf": "您记忆中关于 {topic} 的话题",
+      "found": "为每个请求找到",
+      "foundHint": "您的助手会自动找到话题。"
     }
   },
   "apis": {
@@ -10229,6 +10311,10 @@
       "create_reminder": "设置提醒",
       "create_task": "创建任务",
       "delegate": "委派子任务",
+      "other_requests": "查看您的其他请求",
+      "tell_request": "请求间消息",
+      "wait_for_request": "等待另一个请求",
+      "hand_over": "将工作移交给新请求",
       "delete_task": "删除任务",
       "take_task": "独自领取任务",
       "drive_delete": "从云端删除",
@@ -10369,6 +10455,10 @@
       "create_reminder": "在指定时间提醒您，可单次或重复。",
       "create_task": "添加任务，包含日期、优先级、列表或提醒。",
       "delegate": "将部分工作委托给助手，权限相同。",
+      "other_requests": "查看您的其他请求正在做什么，或它们发现了什么。",
+      "tell_request": "告知您的另一个请求所需信息。",
+      "wait_for_request": "等待您的另一个请求结束，然后使用其结果。",
+      "hand_over": "为一项工作启动一个新请求，并附带其自己的卡片。",
       "delete_task": "永久删除任务及其子任务。",
       "take_task": "在您批准后，自动开始执行您的某项任务。",
       "drive_delete": "删除云盘中的文件或文件夹；每次都会询问您。",
@@ -10509,6 +10599,10 @@
       "create_reminder": "在您指定的时间提醒您某事，可以是一次性、每天、每个工作日、每周或每月。提醒会出现在“提醒”中，并在连接时发送到您的手机和聊天应用。",
       "create_task": "为您添加一个任务，包含备注、日期、优先级、列表、标签、提醒或父任务。您未要求的任务仅作为建议：它会停留在您的收件箱中，直到您接受。",
       "delegate": "将较大任务的独立部分分配给助手，让其单独处理。助手拥有相同的权限，不会更多，并且不能要求您批准任何事项。",
+      "other_requests": "提供您最近一天内进行中或已结束的请求列表：标题、询问内容及当前状态。它仅读取您自己的请求，从不读取私有请求，且不进行任何更改。",
+      "tell_request": "向您另一个进行中的请求添加几句话，该请求会在下一步之前读取这些内容：发现的内容、生成的文件、您做出的决定。您可以在双方的步骤中看到该消息。这仅是信息：不命令任何事，不授权任何您未允许的事，且拒绝密码或密钥。一个请求最多发送10条消息。",
+      "wait_for_request": "暂停此请求，直到您的另一个请求结束，默认等待一小时，最多一天，然后读取其回答。期间不产生费用，“现在继续”可结束等待。两个请求不会相互等待。",
+      "hand_over": "为独立工作启动您的另一个请求，使用为此请求选择的模型、深度和紧急程度。它有自己的卡片：您可以像对待其他请求一样跟踪、停止或回复它，它也会向您询问相同的事项。一个请求最多移交5项工作，被移交的请求不再移交，拥有自己预算的请求保留其工作。",
       "delete_task": "永久删除任务及其子任务：无法恢复。将任务标记为已取消则会保留它。",
       "take_task": "自动领取您的某项任务并独立执行，尽可能早或在截止日期当天执行。每次领取前需经您批准。每次执行都会向您的模型发送请求并计入预算；过程中需要您同意的事项仍会询问您。它不会标记任务完成：您需要先查看结果。自动化流程或正在独立执行的任务不能领取其他任务。",
       "drive_delete": "删除已连接驱动器中的文件或文件夹。Google Drive、OneDrive 和 Dropbox 会将其保留在回收站中；WebDAV、Nextcloud 和 S3 会永久删除。每次操作都会询问您。",
@@ -10759,7 +10853,7 @@
       },
       "telegram": {
         "name": "Telegram",
-        "about": "一个用户可私下发送消息的机器人。",
+        "about": "一个机器人，人们可以私聊、在群组和话题中向其发送消息。",
         "open": "BotFather",
         "steps": [
           "在 Telegram 中，向 @BotFather 发送 /newbot。",
@@ -10767,7 +10861,9 @@
         ],
         "bot_token": "机器人令牌",
         "webhook_secret": "Webhook 密钥",
-        "webhook_secretHint": "仅适用于可从互联网访问的服务器：Telegram 会将消息发送到该服务器，并使用此密钥进行签名（16 到 256 个字符，包括字母、数字、- 或 _）。如果留空，Bragnan 会自行向 Telegram 请求新消息，这适用于任何环境。"
+        "webhook_secretHint": "仅适用于可从互联网访问的服务器：Telegram 会将消息发送到该服务器，并使用此密钥进行签名（16 到 256 个字符，包括字母、数字、- 或 _）。如果留空，Bragnan 会自行向 Telegram 请求新消息，这适用于任何环境。",
+        "topics": "私聊中的话题",
+        "topicsHint": "在与机器人的私聊中，人们可以打开话题，每个话题都是独立的对话，通知会发送到相关话题中。如果不做更改，则保持与 BotFather 中的设置一致。"
       },
       "whatsapp": {
         "name": "WhatsApp",
@@ -10796,9 +10892,10 @@
         "about": "您通过私信与机器人交流。您需要与机器人共享一个服务器。",
         "open": "开发者门户",
         "steps": [
-          "在 Discord 开发者门户中，创建一个应用，打开 Bot 页面，然后将它的令牌复制到这里。",
-          "在“安装”部分，将机器人添加到用户所在的服务器：Discord 只允许用户与共享服务器的机器人私信。",
-          "Bragnan 自身保持与 Discord 的连接：无需从互联网访问此服务器。"
+          "在 Discord 开发者门户中，创建一个应用，打开 Bot 并将它的令牌复制到这里。",
+          "在“安装”下，将机器人添加到要使用它的人所在的服务器：Discord 只允许他们向共享服务器的机器人发送消息。",
+          "Bragnan 自身保持与 Discord 的连接：无需从互联网访问此服务器。",
+          "若要让它无需被提及即可在服务器频道中回复，请开启 Bot 下的“消息内容意图”。若不开启，它只会读取在那里提及它的内容。"
         ],
         "bot_token": "机器人令牌"
       },
@@ -10807,9 +10904,9 @@
         "about": "工作区的一个应用，用户在其“消息”选项卡中与它交流。",
         "open": "Slack 应用",
         "steps": [
-          "在 Slack 创建一个应用，并启用 Socket 模式：将生成的应用级令牌（具有 connections:write 权限）复制到这里。",
-          "在“OAuth 与权限”中，添加机器人作用域：chat:write、im:history、files:write 和 users:read，安装应用并将其机器人令牌复制到这里。",
-          "在“应用主页”中，启用“消息”选项卡。在“事件订阅”中，让机器人订阅 message.im 事件。启用“交互性”。"
+          "在 Slack 创建一个应用并开启 Socket 模式：复制它生成的应用级令牌（带有 connections:write）到此。",
+          "在 OAuth 与权限中，添加机器人的范围：chat:write、im:history、files:read、files:write 和 users:read，对于频道还需添加 app_mentions:read、channels:history、groups:history、channels:read 和 groups:read。安装应用并将它的机器人令牌复制到此。",
+          "在应用主页中，开启消息选项卡。在事件订阅中，让机器人订阅 message.im，对于频道订阅 app_mention、message.channels 和 message.groups。开启互动性。"
         ],
         "bot_token": "机器人令牌",
         "bot_tokenHint": "以 xoxb- 开头。",
@@ -11478,6 +11575,12 @@
         "build_cpusHint": "应用构建的速度。",
         "build_work_mb": "构建的磁盘空间",
         "build_work_mbHint": "构建结束时清空。"
+      },
+      "feature_requests_together": {
+        "name": "协同工作的请求",
+        "about": "一个人的请求可以相互查看、告知发现、相互等待，并将工作移交给新请求。不会在人与人之间进行，也不会涉及私有请求。",
+        "value_on": "开启：每个人可以为自己关闭此功能",
+        "value_off": "关闭：每个请求独立工作"
       },
       "feature_openai_api": {
         "name": "其他程序像与模型一样与Bragnan对话",
