@@ -340,6 +340,7 @@ async fn a_chatgpt_plan_is_signed_in_used_renewed_and_disconnected() {
         context: None,
         reuse_history: false,
         brief: false,
+        thinking: None,
         session: None,
         messages: vec![ChatMessage::text(Role::User, text)],
         max_tokens: 256,

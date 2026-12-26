@@ -12,6 +12,7 @@ use crate::catalog::KeyTest;
 use crate::http::{self, Decoder, SHORT_TIMEOUT};
 use crate::media::{self, Wire};
 use crate::prompt::{in_tool_loop, lay_out};
+use crate::thinking::Level;
 use crate::{
     BoxFuture, ChatEvent, ChatProvider, ChatRequest, ChatStream, CreateRequest, EmbedRequest, Embeddings,
     Endpoint, ErrorKind, MAX_TOOL_ARGUMENT_BYTES, ModelInfo, ModelUse, Part, Progress, ProviderConfig,
@@ -262,8 +263,13 @@ pub(crate) fn body(kind: ProviderKind, req: &ChatRequest) -> Value {
         b["temperature"] = json!(t);
     }
     // openrouter.ai/docs/use-cases/reasoning-tokens; ignored by the models that never think.
-    if req.brief && kind == ProviderKind::Openrouter {
-        b["reasoning"] = json!({ "effort": "none" });
+    if kind == ProviderKind::Openrouter {
+        match req.thinking {
+            _ if req.brief => b["reasoning"] = json!({ "effort": "none" }),
+            Some(Level::On) => b["reasoning"] = json!({ "enabled": true }),
+            Some(level) => b["reasoning"] = json!({ "effort": level.word() }),
+            None => {}
+        }
     }
     if !req.tools.is_empty() {
         b["tools"] = Value::Array(
@@ -429,7 +435,7 @@ impl ChatProvider for OpenAiCompatible {
             let mut body = body(self.kind, &req);
             match send(body.clone()).await {
                 // Some models always think, and refuse at once to be asked not to: asked again, once, without it.
-                Err(e) if e.kind == ErrorKind::BadRequest && body.get("reasoning").is_some() => {
+                Err(e) if e.kind == ErrorKind::BadRequest && req.brief && body.get("reasoning").is_some() => {
                     if let Some(fields) = body.as_object_mut() {
                         fields.remove("reasoning");
                     }
@@ -708,6 +714,7 @@ fn parse_models(kind: ProviderKind, v: &Value) -> Vec<ModelInfo> {
                     .get("deprecation_replacement_model")
                     .and_then(Value::as_str)
                     .map(str::to_string),
+                thinking: crate::thinking::listed(kind, m),
             })
         })
         .collect();
@@ -862,6 +869,7 @@ mod tests {
             context: None,
             reuse_history: false,
             brief: false,
+            thinking: None,
             session: None,
             messages: vec![
                 ChatMessage {

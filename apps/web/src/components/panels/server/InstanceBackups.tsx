@@ -25,7 +25,7 @@ export function InstanceBackups({
   /** The installer as a command, for a backup that is restored from the server. */
   installer: string;
   folder: string;
-  busy: boolean;
+  busy: string | null;
   onAction: (a: ServerAction) => void;
 }) {
   const t = useTranslations("server.backups");
@@ -68,7 +68,7 @@ function Row({
 }: {
   backup: InstanceBackup;
   command: string;
-  busy: boolean;
+  busy: string | null;
   onRestore: () => void;
 }) {
   const t = useTranslations("server.backups");
@@ -86,12 +86,12 @@ function Row({
         </small>
       </div>
       {!b.blocked && (
-        <DisabledReason reason={busy ? t("busy") : null}>
+        <DisabledReason reason={busy}>
           <Button
             size="xs"
             variant="default"
             leftSection={<IconRestore size={14} />}
-            disabled={busy}
+            disabled={Boolean(busy)}
             onClick={onRestore}
           >
             {t("restore")}

@@ -12,6 +12,7 @@ use bragnan_agent::model_choice::{self, Choosable, Gate, Policy, Refusal};
 use bragnan_agent::routing;
 use bragnan_core::Error;
 use bragnan_db::{Scope, Tx, db_err, sqlx};
+use bragnan_providers::{CanThink, ProviderKind};
 use serde::{Deserialize, Serialize};
 use utoipa::{IntoParams, ToSchema};
 use uuid::Uuid;
@@ -42,6 +43,31 @@ pub struct ChoosableModelDto {
     /// The day its service stops it, when it says it.
     #[schema(format = Date)]
     pub ends: Option<String>,
+    /// Null when nothing is known of it.
+    pub thinking: Option<CanThinkDto>,
+}
+
+/// What asking a model to think less or more would change (ADR-0170).
+#[derive(Serialize, ToSchema)]
+pub struct CanThinkDto {
+    /// It can think less than it usually does.
+    pub quick: bool,
+    /// It can think more than it usually does.
+    pub deep: bool,
+}
+
+impl From<CanThink> for CanThinkDto {
+    fn from(CanThink { quick, deep }: CanThink) -> Self {
+        CanThinkDto { quick, deep }
+    }
+}
+
+#[derive(Serialize, ToSchema)]
+pub struct ThinkingChoiceDto {
+    /// The instance lets people choose.
+    pub allowed: bool,
+    /// The model that answers with the person's settings, when they chose none.
+    pub usual: Option<CanThinkDto>,
 }
 
 impl From<Choosable> for ChoosableModelDto {
@@ -54,6 +80,7 @@ impl From<Choosable> for ChoosableModelDto {
             model: c.model,
             sees: c.sees,
             ends: c.ends,
+            thinking: c.thinking.map(Into::into),
         }
     }
 }
@@ -85,6 +112,8 @@ pub struct ModelChoiceDto {
     pub kept: Option<KeptChoiceDto>,
     /// When the chosen model does not answer, another one does (a setting of the instance).
     pub failover: bool,
+    /// How much a request thinks before it answers.
+    pub thinking: ThinkingChoiceDto,
 }
 
 /// The place's settings; a space the person is not in is refused.
@@ -103,11 +132,51 @@ async fn place_gate(tx: &mut Tx, scope: Scope, place: Option<Uuid>) -> Result<Ga
     }
 }
 
+/// What the settings of the instance say of the choice.
+#[derive(Clone, Copy)]
+struct Instance {
+    failover: bool,
+    thinking_choice: bool,
+    /// Without any provider, the offline model answers (tests and demo).
+    fake: bool,
+}
+
+impl Instance {
+    fn of(state: &AppState) -> Self {
+        Instance {
+            failover: state.cfg.model_failover,
+            thinking_choice: state.cfg.thinking_choice,
+            fake: state.cfg.mode.allows_fake_providers(),
+        }
+    }
+}
+
+/// How much the first model of the person's settings can be asked to think.
+async fn usual(tx: &mut Tx, scope: Scope, fake: bool) -> Result<Option<CanThink>, Error> {
+    let own: Uuid = sqlx::query_scalar("SELECT workspace_id FROM agents WHERE owner_user_id = $1")
+        .bind(scope.user_id)
+        .fetch_one(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    Ok(match routing::choices(tx, scope, own).await?.main {
+        Ok(Some(models)) => models.first().and_then(|c| c.provider.can_think(&c.model)),
+        Ok(None) if fake => {
+            bragnan_providers::thinking::by_name(ProviderKind::Fake, bragnan_providers::fake::MODEL)
+                .map(|t| t.can())
+        }
+        _ => None,
+    })
+}
+
 async fn view(
     tx: &mut Tx,
     scope: Scope,
     place: Option<Uuid>,
-    failover: bool,
+    Instance {
+        failover,
+        thinking_choice,
+        fake,
+    }: Instance,
 ) -> Result<ModelChoiceDto, Error> {
     let gate = place_gate(tx, scope, place).await?;
     let off = gate.off();
@@ -135,6 +204,10 @@ async fn view(
         models: models.into_iter().map(Into::into).collect(),
         kept,
         failover,
+        thinking: ThinkingChoiceDto {
+            allowed: thinking_choice,
+            usual: usual(tx, scope, fake).await?.map(Into::into),
+        },
     })
 }
 
@@ -147,7 +220,7 @@ pub async fn get_choice(
     Query(q): Query<PlaceQuery>,
 ) -> ApiResult<Json<ModelChoiceDto>> {
     let mut tx = state.db.scoped(ctx.scope()).await?;
-    let v = view(&mut tx, ctx.scope(), q.workspace_id, state.cfg.model_failover).await?;
+    let v = view(&mut tx, ctx.scope(), q.workspace_id, Instance::of(&state)).await?;
     tx.commit().await.map_err(db_err)?;
     Ok(Json(v))
 }
@@ -172,7 +245,7 @@ pub async fn keep_choice(
     let mut tx = state.db.scoped(scope).await?;
     let gate = place_gate(&mut tx, scope, req.workspace_id).await?;
     model_choice::set_kept(&mut tx, scope, &gate, req.provider_id, &req.model).await?;
-    let v = view(&mut tx, scope, req.workspace_id, state.cfg.model_failover).await?;
+    let v = view(&mut tx, scope, req.workspace_id, Instance::of(&state)).await?;
     tx.commit().await.map_err(db_err)?;
     Ok(Json(v))
 }

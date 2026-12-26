@@ -4,6 +4,7 @@ import { ActionIcon, Anchor, Menu, Progress, Textarea, Tooltip } from "@mantine/
 import { useMediaQuery } from "@mantine/hooks";
 import {
   IconArrowUp,
+  IconBulb,
   IconCheck,
   IconChevronDown,
   IconCoins,
@@ -48,6 +49,7 @@ import {
 import { useCssSize } from "@/lib/cssSize";
 import { keepMessage, keptMessage } from "@/lib/fileDrafts";
 import { NO_OPTIONS, type RequestOptions } from "@bragnan/client/requestLimits";
+import { offersThinking, thinkingOff } from "@bragnan/client/thinking";
 import type { Private } from "@/lib/requestLimits";
 import { LOW } from "@/lib/screen";
 import { speaker, useSpeaking } from "@/lib/speaker";
@@ -59,6 +61,7 @@ import { LiveWords } from "./composer/LiveWords";
 import { useVoice } from "./composer/useVoice";
 import { VoicePill } from "./composer/VoicePill";
 import { ModelChip } from "./composer/ModelChip";
+import { ThinkingPicker } from "./composer/ThinkingPicker";
 import { PrivateChip } from "./composer/PrivateChip";
 import { RequestChips } from "./composer/RequestChips";
 import { NewTopicChip, TopicChip } from "./composer/TopicChip";
@@ -139,6 +142,7 @@ export function Composer({
   above,
 }: ComposerProps) {
   const t = useTranslations("composer");
+  const tk = useTranslations("thinking");
   const [text, setText] = useState("");
   const [draft, setDraft] = useState<Draft>(emptyDraft);
   const [dragging, setDragging] = useState(false);
@@ -146,6 +150,7 @@ export function Composer({
   // What the next request is given beyond the instance's limits (ADR-0098).
   const [options, setOptions] = useState<RequestOptions>(NO_OPTIONS);
   const [limitsOpen, setLimitsOpen] = useState(false);
+  const [thinkingOpen, setThinkingOpen] = useState(false);
   const mayResearch = useCan("deep_research");
   const fileInput = useRef<HTMLInputElement>(null);
   const input = useRef<HTMLTextAreaElement>(null);
@@ -167,6 +172,9 @@ export function Composer({
       ? null
       : t(choice.data.off_by === "workspace" ? "modelOffHere" : "modelOffInstance")
     : t("modelLoading");
+  // How much it thinks (ADR-0170): why nothing can be chosen, and why what was chosen no longer can.
+  const thinkingClosed = thinkingOff(choice.data, nextModel);
+  const thinkingLost = options.thinking && thinkingOff(choice.data, nextModel, options.thinking);
   // A model chosen for the next message that can no longer be chosen here is let go.
   useEffect(() => {
     const kept = stillChoosable(nextModel, choice.data?.models);
@@ -398,7 +406,11 @@ export function Composer({
   };
 
   const empty = !text.trim() && draft.items.length === 0;
-  const given = options.research || options.budgetMicros !== null || options.minutes !== null;
+  const given =
+    options.research ||
+    options.thinking !== null ||
+    options.budgetMicros !== null ||
+    options.minutes !== null;
   const blocked = !canSend && !onUnavailable;
   const over = busy ? { ...excess(text.trim(), []), files: 0 } : overOf(text, draft.items);
   // Sent apart from what is on screen: only when something is, or the two would do the same.
@@ -494,7 +506,13 @@ export function Composer({
             {topic && !newTopic && !busy && <TopicChip title={topic.title} onLeave={topic.onLeave} />}
             {newTopic && onTopic && <NewTopicChip onLeave={() => setNewTopic(false)} />}
             {chosen && <ModelChip active={chosen} />}
-            <RequestChips options={options} onChange={setOptions} onEdit={() => setLimitsOpen(true)} />
+            <RequestChips
+              options={options}
+              onChange={setOptions}
+              onEdit={() => setLimitsOpen(true)}
+              thinkingLost={thinkingLost}
+              onThinking={() => setThinkingOpen(true)}
+            />
           </div>
         )}
         {draft.items.length > 0 && <span hidden data-holds-files="" />}
@@ -632,6 +650,24 @@ export function Composer({
                   </span>
                 </span>
               </Menu.Item>
+              {offersThinking(choice.data) && (
+                <Menu.Item
+                  leftSection={<IconBulb size={16} aria-hidden="true" />}
+                  rightSection={options.thinking ? <IconCheck size={14} aria-hidden="true" /> : null}
+                  disabled={thinkingClosed !== null}
+                  data-reason-shown
+                  onClick={() => setThinkingOpen(true)}
+                >
+                  <span className="flex flex-col" data-explained>
+                    <span>{tk("title")}</span>
+                    <span className="max-w-[240px] text-[11px] text-muted">
+                      {thinkingClosed
+                        ? tk(`off.${thinkingClosed}`)
+                        : tk(`${options.thinking ?? "auto"}.name`)}
+                    </span>
+                  </span>
+                </Menu.Item>
+              )}
               <Menu.Item
                 leftSection={<IconCoins size={16} aria-hidden="true" />}
                 rightSection={
@@ -727,6 +763,17 @@ export function Composer({
           }}
         />
       </FormModal>
+      <ThinkingPicker
+        opened={thinkingOpen}
+        onClose={() => {
+          setThinkingOpen(false);
+          input.current?.focus();
+        }}
+        value={options.thinking}
+        onChange={(thinking) => setOptions((o) => ({ ...o, thinking }))}
+        choice={choice.data}
+        next={nextModel}
+      />
       <ModelPicker place={place} />
     </div>
   );

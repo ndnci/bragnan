@@ -254,6 +254,12 @@ without anything about you. Nothing is remembered, and the conversation is delet
 its last message, or at once. Until then it keeps a card of its own look beside the sphere, with the time it has left. ([Private requests](private-requests.md),
 [ADR-0118](../architecture/adr/0118-private-requests.md))
 
+## Quick or deep thinking
+
+In the **+** of the composer, **Thinking** asks for a quick answer, or for more thought on a hard question. Without a choice, the
+model thinks as it usually does. ([How much it thinks](models.md#how-much-it-thinks),
+[ADR-0170](../architecture/adr/0170-how-much-a-request-thinks.md))
+
 ## Deep research and budgets
 
 Some requests need far more than a few steps: reading thirty sources, comparing them, checking a

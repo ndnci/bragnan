@@ -34,6 +34,25 @@ use crate::{
     state::AppState,
 };
 
+/// How much a request thinks before it answers.
+#[derive(Debug, Clone, Copy, Deserialize, ToSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum ThinkingRequest {
+    /// At once: no thinking, or as little as the model allows.
+    Quick,
+    /// More than usual: slower, and it costs more.
+    Deep,
+}
+
+impl From<ThinkingRequest> for bragnan_providers::Thinking {
+    fn from(t: ThinkingRequest) -> Self {
+        match t {
+            ThinkingRequest::Quick => Self::Quick,
+            ThinkingRequest::Deep => Self::Deep,
+        }
+    }
+}
+
 #[derive(Deserialize, ToSchema)]
 pub struct CreateRunRequest {
     /// What the user asked, as typed in the composer.
@@ -69,6 +88,10 @@ pub struct CreateRunRequest {
     /// working. Needs the `deep_research` capability.
     #[serde(default)]
     pub research: bool,
+    /// How much it thinks before it answers (ADR-0170). Without it, as its model usually does. Refused when the
+    /// instance keeps people from choosing; a model that cannot follow answers all the same, and
+    /// `thinking_unheard` names it.
+    pub thinking: Option<ThinkingRequest>,
     /// The most it may cost, its helpers included, in millionths of the instance currency unit
     /// (1 to 10^12). Reached, the request waits for the person (`stop_reason` `request_budget`).
     pub budget_micros: Option<i64>,
@@ -137,6 +160,10 @@ pub struct RunDto {
     pub research: Option<String>,
     /// Why the assistant turned it on, in the person's language.
     pub research_reason: Option<String>,
+    /// How much the person asked it to think: `quick`, `deep`, or null as usual.
+    pub thinking: Option<String>,
+    /// The model that could not be asked to.
+    pub thinking_unheard: Option<String>,
     /// How many times the person gave it the limits of the instance again.
     pub rounds: i16,
     /// The person asked for what it found so far: it writes its conclusion.
@@ -217,6 +244,8 @@ impl From<Run> for RunDto {
             worked_min: r.worked_ms / 60_000,
             research: r.research,
             research_reason: r.research_reason,
+            thinking: r.thinking,
+            thinking_unheard: r.thinking_unheard,
             rounds: r.rounds,
             conclude: r.conclude,
             error_code: r.error_code,
@@ -331,6 +360,9 @@ pub async fn create(
     Authed(ctx): Authed,
     Json(req): Json<CreateRunRequest>,
 ) -> ApiResult<(StatusCode, Json<CreatedRun>)> {
+    if req.thinking.is_some() && !state.cfg.thinking_choice {
+        return Err(Error::field("thinking", "thinking_off").into());
+    }
     let (run, message) = runs::start(
         &state.db,
         ctx.scope(),
@@ -346,6 +378,7 @@ pub async fn create(
             model: req.model.map(|m| (m.provider_id, m.model)),
             workspace_id: req.workspace_id,
             research: req.research,
+            thinking: req.thinking.map(Into::into),
             budget_micros: req.budget_micros,
             time_limit_min: req.time_limit_min,
             private: req.private,

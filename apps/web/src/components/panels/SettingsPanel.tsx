@@ -2,7 +2,7 @@
 
 import { Button, Switch, Tabs, useMantineColorScheme } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
-import { useMediaQuery, useMergedRef } from "@mantine/hooks";
+import { useMergedRef } from "@mantine/hooks";
 import { IconDeviceDesktop, IconLogout, IconMoon, IconSun } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
@@ -18,6 +18,7 @@ import { sectionsFor } from "@/lib/access";
 import { firstSection } from "@/lib/routes";
 import type { SectionsPanelId } from "@/lib/settingsTabs";
 import { useFades } from "@/lib/fades";
+import { usePhone } from "@/lib/screen";
 import { usePanelPage, usePanelPlace, useScrollMemoryAround } from "@/lib/scrollMemory";
 import { useUi, usePanelRoute } from "@/lib/store";
 import { useRelativeTime } from "@/lib/time";
@@ -87,6 +88,7 @@ import { SupportSettings } from "./SupportSettings";
 import { UpdatesSettings } from "./UpdatesSettings";
 import { FeaturesSettings } from "./FeaturesSettings";
 import { GithubAppSettings, GithubSettings } from "./GithubSettings";
+import { SectionsList } from "./SectionsList";
 import { PanelSkeleton } from "./ui";
 import { Select } from "../Select";
 import { LanguageSelect } from "../LanguageSelect";
@@ -158,72 +160,88 @@ export const sections: Record<string, React.ComponentType> = {
   audit: AuditLog,
 };
 
-/** Sections on the left (across the top on small screens), one panel at a time. */
+/**
+ * Sections on the left, one at a time. On a phone, the list of them, then the section that was opened, whose
+ * way back is in the head of the window (PanelHost).
+ */
 export function SectionsPanel({ panel }: { panel: SectionsPanelId }) {
   const t = useTranslations("settings");
   const tr = useTranslations("roles");
-  const narrow = useMediaQuery("(max-width: 640px)") ?? false;
+  const phone = usePhone();
   const { data: me } = useMe();
   const tabs = sectionsFor(me).filter((tab) => tab.panel === panel);
-  const { section } = usePanelRoute(panel);
+  const { section, list: atList } = usePanelRoute(panel);
   const go = useUi((s) => s.go);
-  usePanelPage(1, section);
+  const inList = phone && !!atList;
+  usePanelPage(1, inList ? "sections" : section);
   const shown = tabs.some((tab) => tab.id === section);
   const first = tabs[0]?.id;
   // Administration opens on its first section, which this role may not have: on the first it has.
   const elsewhere = !shown && section === firstSection(panel) && first;
+  // A wide screen has a section open beside the list: the address is the one of that section.
+  const opens = elsewhere || (atList && !phone && section);
   useEffect(() => {
-    if (elsewhere) go({ panel, section: elsewhere }, { replace: true });
-  }, [elsewhere, go, panel]);
+    if (opens && !inList) go({ panel, section: opens }, { replace: true });
+  }, [opens, inList, go, panel]);
   const guided = useGuide((g) => g.steps.length > 0);
   const place = useScrollMemoryAround<HTMLSpanElement>(usePanelPlace(panel), !guided);
   const list = useRef<HTMLDivElement>(null);
   const fades = useFades<HTMLDivElement>();
-  const listRef = useMergedRef(list, narrow ? null : fades);
+  const listRef = useMergedRef(list, fades);
   // The section on screen is in sight in the list, also after a reload or from a link.
   useEffect(() => {
     list.current
       ?.querySelector('[role="tab"][aria-selected="true"]')
       ?.scrollIntoView({ block: "nearest", inline: "nearest" });
-  }, [section, narrow]);
+  }, [section, phone]);
+  const about = !shown && <p className="m-0 min-w-0 flex-1 text-sm text-muted">{tr("notice.admin")}</p>;
+  const open = ({ id, uses }: (typeof tabs)[number]) => {
+    const Section = sections[id]!;
+    return (
+      <>
+        <span hidden ref={place} />
+        {panel === "admin" && <InstallCountAsk />}
+        <RoleNotice capability={uses} />
+        <Section />
+      </>
+    );
+  };
+  if (inList)
+    return (
+      <>
+        <span hidden ref={place} />
+        {panel === "admin" && <InstallCountAsk />}
+        <SectionsList panel={panel} tabs={tabs} last={section} />
+      </>
+    );
+  if (phone)
+    return about || <Fragment key={section}>{open(tabs.find((tab) => tab.id === section)!)}</Fragment>;
   return (
     <Tabs
-      className={narrow ? undefined : "panel-columns"}
+      className="panel-columns"
       value={section}
       onChange={(id) => id && go({ panel, section: id })}
       variant="pills"
       radius="md"
       // A section loads (and refreshes) when it is shown, not every section when the panel opens.
       keepMounted={false}
-      orientation={narrow ? "horizontal" : "vertical"}
-      classNames={{ panel: narrow ? "pt-4" : "panel-column min-w-0 ps-5" }}
-      styles={
-        narrow
-          ? undefined
-          : {
-              // Names may take two lines: in some languages they are twice as long as in English.
-              tabLabel: { textAlign: "start", overflowWrap: "break-word", minWidth: 0 },
-              tab: { padding: "7px 12px", fontSize: 13, whiteSpace: "normal", lineHeight: 1.3 },
-              list: { width: 220, gap: 2 },
-            }
-      }
+      orientation="vertical"
+      classNames={{ panel: "panel-column min-w-0 ps-5" }}
+      styles={{
+        // Names may take two lines: in some languages they are twice as long as in English.
+        tabLabel: { textAlign: "start", overflowWrap: "break-word", minWidth: 0 },
+        tab: { padding: "7px 12px", fontSize: 13, whiteSpace: "normal", lineHeight: 1.3 },
+        list: { width: 220, gap: 2 },
+      }}
     >
       <Tabs.List
         ref={listRef}
         aria-label={t(`sectionsOf.${panel}`)}
-        className={
-          narrow
-            ? "flex-nowrap overflow-x-auto pb-1"
-            : "panel-sections fades shrink-0 border-e border-line pe-4"
-        }
+        className="panel-sections fades shrink-0 border-e border-line pe-4"
       >
         {tabs.map(({ id, icon: Icon, group }, i) => (
           <Fragment key={id}>
-            {/* In the strip of narrow screens, a line stands for the name of the group. */}
-            {narrow && i > 0 && group !== tabs[i - 1]?.group && (
-              <span aria-hidden="true" className="mx-1 my-2 w-px shrink-0 bg-line" />
-            )}
-            {!narrow && group !== tabs[i - 1]?.group && (
+            {group !== tabs[i - 1]?.group && (
               <span
                 aria-hidden="true"
                 className="px-3 pb-1 pt-3 text-[11px] font-medium text-muted first:pt-0"
@@ -235,25 +253,18 @@ export function SectionsPanel({ panel }: { panel: SectionsPanelId }) {
               value={id}
               data-guide={`section.${id}`}
               leftSection={<Icon size={16} aria-hidden="true" />}
-              className={narrow ? "shrink-0" : undefined}
             >
               {t(`tabs.${id}`)}
             </Tabs.Tab>
           </Fragment>
         ))}
       </Tabs.List>
-      {!shown && <p className="m-0 min-w-0 flex-1 ps-5 text-sm text-muted">{tr("notice.admin")}</p>}
-      {tabs.map(({ id, uses }) => {
-        const Section = sections[id]!;
-        return (
-          <Tabs.Panel key={id} value={id}>
-            <span hidden ref={place} />
-            {panel === "admin" && <InstallCountAsk />}
-            <RoleNotice capability={uses} />
-            <Section />
-          </Tabs.Panel>
-        );
-      })}
+      {about && <div className="min-w-0 flex-1 ps-5">{about}</div>}
+      {tabs.map((tab) => (
+        <Tabs.Panel key={tab.id} value={tab.id}>
+          {open(tab)}
+        </Tabs.Panel>
+      ))}
     </Tabs>
   );
 }
