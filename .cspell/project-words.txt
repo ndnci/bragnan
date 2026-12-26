@@ -1070,4 +1070,6 @@ setjoingroups
 setprivacy
 tmid
 untopped
+conname
+constraintdef
 chromewebdata

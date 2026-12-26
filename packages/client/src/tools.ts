@@ -142,6 +142,10 @@ export const TOOL_GROUPS = {
     "computer_run",
     "computer_look",
     "computer_act",
+    "old_server_look",
+    "old_server_change",
+    "old_server_fetch",
+    "old_server_leave",
   ],
   apps: [
     "app_authoring_guide",

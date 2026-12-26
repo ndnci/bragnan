@@ -1890,7 +1890,11 @@
         "first_click": "Klik eerst op",
         "first_type": "Typ eerst",
         "first_keys": "Druk eerst op deze toetsen",
-        "first_scroll": "Scroll eerst"
+        "first_scroll": "Scroll eerst",
+        "server": "Server",
+        "folder_to_bring": "Map om te brengen",
+        "command": "Commando",
+        "command_input": "Wat het commando ontvangt"
       },
       "oneByOne": "Beantwoord één voor één",
       "together": "Beantwoord allemaal tegelijk ({count})",
@@ -8209,7 +8213,8 @@
       "khoj": "Khoj",
       "goose": "Goose",
       "jan": "Jan",
-      "chatbox": "Chatbox"
+      "chatbox": "Chatbox",
+      "other": "Een andere assistent"
     },
     "status": {
       "previewed": "Wachtend op jou",
@@ -8300,6 +8305,11 @@
         "hint": "Het staat nog in het oorspronkelijke archief.",
         "gone": "Het oorspronkelijke archief is verwijderd: upload het opnieuw om dit te importeren.",
         "run": "Nu importeren"
+      },
+      "keys": {
+        "choose": "Kies de sleutels om te behouden",
+        "keep": "Behoud deze sleutels",
+        "none": "Vink ten minste één sleutel aan."
       }
     },
     "outcomes": {
@@ -8447,7 +8457,8 @@
         "zeroclaw": "ZeroClaw (~/.zeroclaw)",
         "nullclaw": "NullClaw (~/.nullclaw)",
         "picoclaw": "PicoClaw (~/.picoclaw)",
-        "path": "Een andere map"
+        "path": "Een andere map",
+        "unknown": "Ik weet het niet, of een andere assistent"
       },
       "path": "Map",
       "pathHint": "Absoluut, of vanuit de thuismap (~/…).",
@@ -8458,7 +8469,8 @@
         "title": "Deze sleutel toestaan op de server",
         "intro": "Voeg deze regel, als één regel, toe aan ~/.ssh/authorized_keys van {user} op de server.",
         "until": "Geldig tot {time}",
-        "restricted": "De regel laat deze sleutel één ding doen: deze map archiveren. Geen terminal, geen doorsturing, en de server weigert hem na de bovenstaande datum. Verwijder de regel zodra de import is voltooid."
+        "restricted": "De regel laat deze sleutel één ding doen: deze map archiveren. Geen terminal, geen doorsturing, en de server weigert hem na de bovenstaande datum. Verwijder de regel zodra de import is voltooid.",
+        "open": "Deze regel laat Bragnan opdrachten uitvoeren als {user} tot de datum hierboven. Geen terminal, geen doorsturing. Verwijder de regel zodra het klaar is."
       },
       "copy": "Kopiëren",
       "copied": "Gekopieerd",
@@ -8486,8 +8498,53 @@
         "remote_failed": "De map kon niet worden gearchiveerd op de server. Controleer of deze bestaat en of dit account deze kan lezen.",
         "too_large": "De map is groter dan deze instantie accepteert.",
         "timeout": "Het ophalen van de map duurde te lang.",
-        "not_waiting": "Deze import wacht niet langer op zijn map. Begin opnieuw."
-      }
+        "not_waiting": "Deze import wacht niet langer op zijn map. Begin opnieuw.",
+        "one_at_a_time": "Bragnan zorgt al voor een server. Wacht tot het klaar is, of stop het."
+      },
+      "way": {
+        "title": "Wie doet het werk",
+        "simple": {
+          "name": "Ik weet waar het is",
+          "about": "De server archiveert de map die je noemt, en niets anders. Je ziet wat erin zit voordat er iets wordt geïmporteerd."
+        },
+        "assistant": {
+          "name": "Vraag Bragnan om ervoor te zorgen",
+          "about": "Bragnan kijkt naar de server, vindt de assistent, brengt wat hij heeft, controleert of er niets ontbreekt, en biedt vervolgens aan om hem te pauzeren."
+        }
+      },
+      "freedom": {
+        "title": "Wat Bragnan op die server mag wijzigen",
+        "ask": {
+          "name": "Vraag mij voordat je iets wijzigt",
+          "about": "Kijken en brengen gaan door zonder jou. Elk commando dat meer doet, wordt je volledig getoond en wacht op jouw antwoord.",
+          "care": "Doe dit alleen op een server van jou. Maximaal één dag laat deze sleutel Bragnan daar opdrachten uitvoeren, als het account dat je noemt."
+        },
+        "alone": {
+          "name": "Doe de eenvoudige dingen alleen",
+          "about": "Het pauzeren van de oude assistent, het opnieuw starten, de eigen export, een nieuwe map of een kopie die niets vervangt, gaan zonder vragen. Al het andere wacht nog op jouw antwoord.",
+          "care": "Doe dit alleen op een server van jou. Maximaal één dag laat deze sleutel Bragnan daar opdrachten uitvoeren, als het account dat je noemt, en het mag de oude assistent pauzeren zonder jou te vragen."
+        }
+      },
+      "start": {
+        "title": "Laat Bragnan starten",
+        "reading": "Bragnan zorgt voor {where}",
+        "go": "Start",
+        "offer": "Vraag Bragnan om ervoor te zorgen",
+        "intro": {
+          "ask": "Er wordt een gesprek geopend, waarin je elke stap ziet. Bragnan vraagt je voordat het iets op de server wijzigt, en voordat het de oude assistent pauzeert. Het heeft geen reden om daar iets te verwijderen: zeg nee als het vraagt.",
+          "alone": "Er wordt een gesprek geopend, waarin je elke stap ziet. Bragnan pauzeert, start opnieuw en exporteert de oude assistent zonder te vragen; al het andere wacht op jouw antwoord. Het heeft geen reden om daar iets te verwijderen: zeg nee als het vraagt."
+        },
+        "ask": "Verplaats mij van de assistent op mijn server {host}, in {path}: kijk wat hij heeft, breng het hier, controleer of er niets ontbreekt, vertel me dan wat er nog te doen is.",
+        "askUnknown": "Verplaats mij van de assistent op mijn server {host}: vind hem, kijk wat hij heeft, breng het hier, controleer of er niets ontbreekt, vertel me dan wat er nog te doen is."
+      },
+      "working": {
+        "title": "Bragnan zorgt voor {where}",
+        "about": "De sleutel wordt verwijderd wanneer het klaar is, wanneer je het stopt, of na een dag.",
+        "open": "Open het gesprek",
+        "stop": "Stop en verwijder de sleutel",
+        "stopConfirm": "Bragnan kan deze server niet meer bereiken. Wat het al heeft gebracht blijft hier, en wat het daar heeft gewijzigd blijft zoals het is."
+      },
+      "noPasswordAssistant": "De sleutel werkt één dag en wordt verwijderd zodra Bragnan klaar is. Er wordt niet om een wachtwoord gevraagd."
     },
     "statusInfo": {
       "previewed": "Het archief is gelezen. Er wordt niets geïmporteerd totdat je kiest wat je wilt bewaren.",
@@ -10149,7 +10206,11 @@
       "app_from_answer": "Een app maken van een antwoord",
       "app_page_apis": "De API's bekijken die een app nodig heeft",
       "app_page_connect": "Een app met een API verbinden",
-      "delete_requests": "Verwijder verzoeken"
+      "delete_requests": "Verwijder verzoeken",
+      "old_server_look": "Bekijk de oude server",
+      "old_server_change": "Iets wijzigen op de oude server",
+      "old_server_fetch": "Een map ophalen van de oude server",
+      "old_server_leave": "Oude server verlaten"
     },
     "about": {
       "addresses_create": "Maakt een alias of een tijdelijk adres dat bij jou bezorgt.",
@@ -10283,7 +10344,11 @@
       "app_from_answer": "Zet een antwoord met instellingen of knoppen om in een app van jou.",
       "app_page_apis": "Kijkt welke API's jouw apps nodig hebben en welke van jouw verbindingen passen.",
       "app_page_connect": "Kiest welke van jouw API-verbindingen een app gebruikt.",
-      "delete_requests": "Verwijdert eerdere verzoeken die je kiest, samen met hun antwoorden."
+      "delete_requests": "Verwijdert eerdere verzoeken die je kiest, samen met hun antwoorden.",
+      "old_server_look": "Voert een commando uit dat alleen leest op de server waarvan je verhuist.",
+      "old_server_change": "Voert elk ander commando uit op de server waarvan je verhuist, na jouw antwoord.",
+      "old_server_fetch": "Haalt de map van jouw oude assistent op en importeert deze, behalve de sleutels.",
+      "old_server_leave": "Verwijdert de sleutel van de server waarvan je verhuist."
     },
     "details": {
       "addresses_create": "Maakt een adres op het domein van deze server dat doorstuurt naar je hoofdadres: een alias met de gewenste naam, of een tijdelijk adres met een willekeurige naam, bijvoorbeeld voor een aanmelding. Een tijdelijk adres stopt met ontvangen na de opgegeven tijd, van een uur tot {$addressDays} dagen. Je keurt elk adres goed voordat het bestaat.",
@@ -10417,7 +10482,11 @@
       "app_from_answer": "Bewaart een eerder antwoord van het gesprek woord voor woord als pagina van een app, wanneer je erom vraagt. Het is een concept dat alleen jij ziet: voor het installeren wordt eerst je toestemming gevraagd, en je sleutels staan er nooit in.",
       "app_page_apis": "Geeft een lijst van de API's die de pagina's van je geïnstalleerde apps lezen of waarnaar ze versturen, wat ze daar vragen, en je verbindingen met dezelfde API's. Het ziet je sleutels nooit en verandert niets.",
       "app_page_connect": "Stelt een geïnstalleerde app in met een van je eigen verbindingen, alleen met de API waarvoor die app is gemaakt. Je keurt het eerst goed, tenzij je anders hebt besloten; je sleutel blijft in je kluis, en je kunt op het scherm van de app een andere verbinding kiezen.",
-      "delete_requests": "Verwijdert de verzoeken die je vraagt te verwijderen, bijvoorbeeld de kopieën van een verzoek dat je meerdere keren hebt verzonden, elk met het antwoord en de stappen. Dit is definitief en het toont je eerst de lijst. Wat ze hebben gemaakt, zoals bestanden of taken, en jouw herinneringen blijven behouden. Het kan het verzoek waarmee het bezig is niet verwijderen, noch een verzoek dat nog in behandeling is."
+      "delete_requests": "Verwijdert de verzoeken die je vraagt te verwijderen, bijvoorbeeld de kopieën van een verzoek dat je meerdere keren hebt verzonden, elk met het antwoord en de stappen. Dit is definitief en het toont je eerst de lijst. Wat ze hebben gemaakt, zoals bestanden of taken, en jouw herinneringen blijven behouden. Het kan het verzoek waarmee het bezig is niet verwijderen, noch een verzoek dat nog in behandeling is.",
+      "old_server_look": "Lijst mappen, leest bestanden en logboeken, en vraagt de services en de oude assistent hoe het met ze gaat, op de server waarvan je de sleutel hebt gegeven in Import. Alleen commando's van een gesloten lijst, die lezen en niets wijzigen. Bestanden met sleutels en wachtwoorden worden nooit gelezen, en wat er in een antwoord op lijkt wordt verborgen. Het is alleen aanwezig in het gesprek dat je vanuit Import bent gestart, totdat de sleutel wordt verwijderd, na maximaal een dag.",
+      "old_server_change": "Voert een commando uit dat niet op de lijst staat van commando's die alleen lezen: het pauzeren van de oude assistent, het opnieuw starten, de export, of iets anders. Je leest eerst het hele commando en elk commando wacht op jouw antwoord, tenzij je Bragnan toestaat om zelf te pauzeren, opnieuw te starten, te exporteren en te kopiëren toen je de sleutel maakte. Wat het daar doet, kan niet ongedaan worden gemaakt vanuit Bragnan. Er worden maximaal {$oldServerCommands} commando's op één server uitgevoerd.",
+      "old_server_fetch": "Archiveert een map van de oude server, brengt hem hier via SSH en importeert hem: herinneringen, gesprekken, vaardigheden, bestanden, taken en automatiseringen, die gepauzeerd blijven. De gevonden sleutels en wachtwoorden wachten op je op het scherm van de import. Alles wat het heeft gebracht kan weer volledig worden verwijderd via dat scherm.",
+      "old_server_leave": "Beëindigt het werk op de oude server en verwijdert de sleutel uit Bragnan. Er kan niets meer worden bereikt, tenzij je een andere sleutel maakt in Import."
     }
   },
   "notFound": {
@@ -11330,6 +11399,12 @@
         "about": "Elke persoon kan een samenvatting van hun dag vragen, op het tijdstip dat zij kiezen. Er wordt niets verzonden naar iemand die het niet heeft ingeschakeld.",
         "value_on": "Aan: elke persoon kan zijn eigen inschakelen in Mijn Bragnan, Ochtendbriefing",
         "value_off": "Uit: niemand ontvangt er een, en degenen die zijn ingesteld wachten"
+      },
+      "feature_import_assistant": {
+        "name": "Verhuizen met behulp van de assistent",
+        "about": "In Import kan een persoon Bragnan de server van hun oude assistent laten beheren via SSH, met een sleutel die een dag geldig is. Het vraagt hen voordat het iets verandert, tenzij ze het de eenvoudige dingen alleen laten doen. Het ophalen van een map via SSH blijft in beide gevallen mogelijk.",
+        "value_on": "Aan: aangeboden in Import",
+        "value_off": "Uit: een map kan nog steeds worden opgehaald"
       }
     },
     "amounts": {

@@ -167,6 +167,7 @@ use crate::{error, routes};
         routes::imports::list_remotes,
         routes::imports::remote_host_key,
         routes::imports::fetch_remote,
+        routes::imports::start_remote,
         routes::imports::cancel_remote,
         routes::mail::list,
         routes::mail::create,

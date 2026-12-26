@@ -1890,7 +1890,11 @@
         "first_click": "Først, klikk på",
         "first_type": "Først, skriv",
         "first_keys": "Først, trykk disse tastene",
-        "first_scroll": "Først, rull"
+        "first_scroll": "Først, rull",
+        "server": "Server",
+        "folder_to_bring": "Mappe som skal hentes",
+        "command": "Kommando",
+        "command_input": "Hva kommandoen mottar"
       },
       "oneByOne": "Svar én etter én",
       "together": "Svar alle på én gang ({count})",
@@ -8209,7 +8213,8 @@
       "khoj": "Khoj",
       "goose": "Goose",
       "jan": "Jan",
-      "chatbox": "Chatbox"
+      "chatbox": "Chatbox",
+      "other": "En annen assistent"
     },
     "status": {
       "previewed": "Venter på deg",
@@ -8300,6 +8305,11 @@
         "hint": "Det er fortsatt i det opprinnelige arkivet.",
         "gone": "Det opprinnelige arkivet ble slettet: last det opp igjen for å importere dette.",
         "run": "Importer det nå"
+      },
+      "keys": {
+        "choose": "Velg nøklene du vil beholde",
+        "keep": "Behold disse nøklene",
+        "none": "Merk minst én nøkkel."
       }
     },
     "outcomes": {
@@ -8447,7 +8457,8 @@
         "zeroclaw": "ZeroClaw (~/.zeroclaw)",
         "nullclaw": "NullClaw (~/.nullclaw)",
         "picoclaw": "PicoClaw (~/.picoclaw)",
-        "path": "En annen mappe"
+        "path": "En annen mappe",
+        "unknown": "Jeg vet ikke, eller en annen assistent"
       },
       "path": "Mappe",
       "pathHint": "Absolutt, eller fra hjemmekatalogen (~/…).",
@@ -8458,7 +8469,8 @@
         "title": "Tillat denne nøkkelen på serveren",
         "intro": "Legg til denne linjen, som én linje, i ~/.ssh/authorized_keys for {user} på serveren.",
         "until": "Gyldig til {time}",
-        "restricted": "Linjen lar denne nøkkelen gjøre én ting: arkivere denne mappen. Ingen terminal, ingen videresending, og serveren avviser den etter datoen over. Fjern linjen når importen er ferdig."
+        "restricted": "Linjen lar denne nøkkelen gjøre én ting: arkivere denne mappen. Ingen terminal, ingen videresending, og serveren avviser den etter datoen over. Fjern linjen når importen er ferdig.",
+        "open": "Denne linjen lar Bragnan kjøre kommandoer som {user} frem til datoen over. Ingen terminal, ingen videresending. Fjern linjen når den er ferdig."
       },
       "copy": "Kopier",
       "copied": "Kopiert",
@@ -8486,8 +8498,53 @@
         "remote_failed": "Mappen kunne ikke arkiveres på serveren. Sjekk at den finnes og at denne kontoen kan lese den.",
         "too_large": "Mappen er større enn denne instansen godtar.",
         "timeout": "Henting av mappen tok for lang tid.",
-        "not_waiting": "Denne importen venter ikke lenger på mappen sin. Start på nytt."
-      }
+        "not_waiting": "Denne importen venter ikke lenger på mappen sin. Start på nytt.",
+        "one_at_a_time": "Bragnan tar allerede hånd om en server. Vent til den er ferdig, eller stopp den."
+      },
+      "way": {
+        "title": "Hvem gjør jobben",
+        "simple": {
+          "name": "Jeg vet hvor den er",
+          "about": "Serveren arkiverer mappen du navngir, og ingenting annet. Du ser hva som er i den før noe importeres."
+        },
+        "assistant": {
+          "name": "Be Bragnan ta seg av det",
+          "about": "Bragnan ser på serveren, finner assistenten, henter det den har, sjekker at ingenting mangler, og tilbyr deretter å sette den på pause."
+        }
+      },
+      "freedom": {
+        "title": "Hva Bragnan kan endre på den serveren",
+        "ask": {
+          "name": "Spør meg før du endrer noe",
+          "about": "Søking og henting foregår uten deg. Hver kommando som gjør mer vises i sin helhet for deg, og venter på svaret ditt.",
+          "care": "Gjør dette kun på en server som tilhører deg. I maks én dag lar denne nøkkelen Bragnan kjøre kommandoer der, som kontoen du navngir."
+        },
+        "alone": {
+          "name": "Gjør de enkle tingene alene",
+          "about": "Å sette den gamle assistenten på pause, starte den igjen, dens egen eksport, en ny mappe eller en kopi som ikke erstatter noe, skjer uten å spørre. Alt annet venter fortsatt på svaret ditt.",
+          "care": "Gjør dette kun på en server som tilhører deg. I maks én dag lar denne nøkkelen Bragnan kjøre kommandoer der, som kontoen du navngir, og den kan sette den gamle assistenten på pause uten å spørre deg."
+        }
+      },
+      "start": {
+        "title": "La Bragnan starte",
+        "reading": "Bragnan tar seg av {where}",
+        "go": "Start",
+        "offer": "Be Bragnan ta seg av det",
+        "intro": {
+          "ask": "En samtale åpnes, der du ser hvert steg. Bragnan spør deg før den endrer noe på serveren, og før den setter den gamle assistenten på pause. Den har ingen grunn til å slette noe der: si nei hvis den spør.",
+          "alone": "En samtale åpnes, der du ser hvert steg. Bragnan setter på pause, starter igjen og eksporterer den gamle assistenten uten å spørre; alt annet venter på svaret ditt. Den har ingen grunn til å slette noe der: si nei hvis den spør."
+        },
+        "ask": "Flytt meg inn fra assistenten på serveren min {host}, i {path}: se på hva den har, hent det hit, sjekk at ingenting mangler, og fortell meg så hva som gjenstår å gjøre.",
+        "askUnknown": "Flytt meg inn fra assistenten på serveren min {host}: finn den, se på hva den har, hent det hit, sjekk at ingenting mangler, og fortell meg så hva som gjenstår å gjøre."
+      },
+      "working": {
+        "title": "Bragnan tar seg av {where}",
+        "about": "Nøkkelen slettes når den er ferdig, når du stopper den, eller etter en dag.",
+        "open": "Åpne samtalen",
+        "stop": "Stopp og slett nøkkelen",
+        "stopConfirm": "Bragnan kan ikke lenger nå denne serveren. Det den allerede har hentet, blir værende her, og det den endret der, forblir som det er."
+      },
+      "noPasswordAssistant": "Nøkkelen fungerer i én dag, og slettes så snart Bragnan er ferdig. Ingen passord blir spurt om."
     },
     "statusInfo": {
       "previewed": "Arkivet ble lest. Ingenting importeres før du velger hva du vil beholde.",
@@ -10149,7 +10206,11 @@
       "app_from_answer": "Lag en app fra et svar",
       "app_page_apis": "Se API-ene en app trenger",
       "app_page_connect": "Koble en app til en API",
-      "delete_requests": "Slett forespørsler"
+      "delete_requests": "Slett forespørsler",
+      "old_server_look": "Se på den gamle serveren",
+      "old_server_change": "Endre noe på den gamle serveren",
+      "old_server_fetch": "Hent en mappe fra den gamle serveren",
+      "old_server_leave": "Forlat den gamle serveren"
     },
     "about": {
       "addresses_create": "Lager et alias eller en midlertidig adresse som leverer til deg.",
@@ -10283,7 +10344,11 @@
       "app_from_answer": "Gjør et svar med innstillinger eller knapper om til en av appene dine.",
       "app_page_apis": "Ser på hvilke API-er appene dine trenger, og hvilke av tilkoblingene dine som passer.",
       "app_page_connect": "Velger hvilken av API-tilkoblingene dine en app går gjennom.",
-      "delete_requests": "Sletter tidligere forespørsler du velger, med svarene deres."
+      "delete_requests": "Sletter tidligere forespørsler du velger, med svarene deres.",
+      "old_server_look": "Kjører en kommando som kun leser på serveren du flytter inn fra.",
+      "old_server_change": "Kjører en hvilken som helst annen kommando på serveren du flytter inn fra, etter svaret ditt.",
+      "old_server_fetch": "Henter mappen til den gamle assistenten din og importerer den, bortsett fra nøklene.",
+      "old_server_leave": "Sletter nøkkelen til serveren du flytter inn fra."
     },
     "details": {
       "addresses_create": "Oppretter en adresse på denne serverens domene som leverer til din hovedadresse: et alias med navnet du ønsker, eller en midlertidig adresse med et tilfeldig navn, for eksempel for en registrering. En midlertidig adresse slutter å motta etter den angitte tiden, fra én time til {$addressDays} dager. Du godkjenner hver adresse før den opprettes.",
@@ -10417,7 +10482,11 @@
       "app_from_answer": "Bevarer et tidligere svar i samtalen som siden til en app, ord for ord, når du ber om det. Det er et utkast bare du kan se: du blir spurt før det installeres, og nøklene dine er aldri i det.",
       "app_page_apis": "Lister opp API-ene som sidene til de installerte appene dine leser eller sender til, med hva de ber om, og tilkoblingene dine til de samme API-ene. Det ser aldri nøklene dine, og endrer ingenting.",
       "app_page_connect": "Setter opp en installert app med en av dine egne tilkoblinger, bare til API-en den appen ble laget for. Du godkjenner det først, med mindre du har bestemt noe annet; nøkkelen din forblir i hvelvet ditt, og du kan velge en annen tilkobling på skjermen til appen.",
-      "delete_requests": "Sletter forespørslene du ber den om å slette, for eksempel kopier av en du har sendt flere ganger, hver med sitt svar og sine trinn. Dette er permanent, og den viser deg listen først. Hva de har laget, som filer eller oppgaver, og minnene dine forblir. Den kan ikke slette forespørselen den svarer på, eller en som fortsatt er i arbeid."
+      "delete_requests": "Sletter forespørslene du ber den om å slette, for eksempel kopier av en du har sendt flere ganger, hver med sitt svar og sine trinn. Dette er permanent, og den viser deg listen først. Hva de har laget, som filer eller oppgaver, og minnene dine forblir. Den kan ikke slette forespørselen den svarer på, eller en som fortsatt er i arbeid.",
+      "old_server_look": "Lister mapper, leser filer og logger, og spør tjenestene og den gamle assistenten hvordan de har det, på serveren hvis nøkkel du ga i Import. Kun kommandoer fra en lukket liste, som leser og endrer ingenting. Filer som inneholder nøkler og passord leses aldri, og det som ser ut som en i et svar skjules. Den er der i samtalen du startet fra Import kun, inntil nøkkelen slettes, etter maks én dag.",
+      "old_server_change": "Kjører en kommando som ikke er på listen over de som kun leser: sette den gamle assistenten på pause, starte den igjen, eksportere den, eller noe annet. Du leser hele kommandoen først, og hver enkelt venter på svaret ditt, med mindre du lot Bragnan sette på pause, starte igjen, eksportere og kopiere av seg selv da du laget nøkkelen. Det den gjør der borte kan ikke angres fra Bragnan. Maks {$oldServerCommands} kommandoer kjøres på én server.",
+      "old_server_fetch": "Arkiverer en mappe fra den gamle serveren, henter den hit over SSH og importerer den: minner, samtaler, ferdigheter, filer, oppgaver og automatiseringer, som forblir satt på pause. Nøklene og passordene som blir funnet, venter på deg på importskjermen. Alt den hentet kan fjernes igjen, i sin helhet, fra den skjermen.",
+      "old_server_leave": "Avslutter arbeidet på den gamle serveren og sletter nøkkelen fra Bragnan. Ingenting kan nås der lenger, med mindre du lager en ny nøkkel i Import."
     }
   },
   "notFound": {
@@ -11330,6 +11399,12 @@
         "about": "Hver person kan be om et sammendrag av dagen sin, på det tidspunktet de velger. Ingenting sendes til noen som ikke har slått den på.",
         "value_on": "På: hver person kan slå på sin egen i Min Bragnan, Morgenbriefing",
         "value_off": "Av: ingen mottar en, og de som er satt opp venter"
+      },
+      "feature_import_assistant": {
+        "name": "Flytte inn med hjelp fra assistenten",
+        "about": "I Import kan en person la Bragnan ta seg av serveren til den gamle assistenten sin, over SSH, med en nøkkel som varer en dag. Den spør dem før den endrer noe der, med mindre de lar den gjøre de enkle tingene alene. Det er fortsatt mulig å hente en mappe over SSH uansett.",
+        "value_on": "På: tilbys i Import",
+        "value_off": "Av: en mappe kan fortsatt hentes"
       }
     },
     "amounts": {

@@ -543,6 +543,11 @@ impl Process {
                         scanning: cfg.files.clamav_addr.is_some(),
                     },
                 })
+                .with_old_server(&bragnan_agent::imports::remote::Access::from_config(
+                    cfg,
+                    envelope.clone(),
+                    stores.clone(),
+                ))
                 .with_mail(mail_settings.clone())
                 .with_calendar(calendar_settings.clone())
                 .with_apis(std::sync::Arc::new(cfg.api_private.clone()))
