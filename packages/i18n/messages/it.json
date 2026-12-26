@@ -12109,6 +12109,7 @@
       "automations_tick": "Avvio delle automazioni in scadenza",
       "browser": "Browser dell'assistente",
       "calendar_sync": "Sincronizzazione calendario",
+      "chat_receive": "File inviati da un'app di chat",
       "domains_recheck": "Controllo dei domini",
       "files_migrate": "Spostamento file in un altro archivio",
       "files_purge": "Svuotamento del cestino",

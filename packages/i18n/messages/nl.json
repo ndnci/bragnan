@@ -12109,6 +12109,7 @@
       "automations_tick": "De automatiseringen starten die moeten worden uitgevoerd",
       "browser": "Browser van de assistent",
       "calendar_sync": "Agenda synchronisatie",
+      "chat_receive": "Bestanden verzonden vanuit een chat-app",
       "domains_recheck": "De domeinen controleren",
       "files_migrate": "Bestanden naar een andere opslag verplaatsen",
       "files_purge": "De prullenbak legen",

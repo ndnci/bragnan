@@ -208,6 +208,7 @@ pub const LEFT_OUT: &[(&str, &str)] = &[
     ("chat_link_codes", LIVE),
     ("chat_choices", LIVE),
     ("chat_prompts", LIVE),
+    ("chat_received", LIVE),
     ("chat_runs", LIVE),
     ("chat_sends", LIVE),
     ("chat_subject_threads", LIVE),

@@ -12109,6 +12109,7 @@
       "automations_tick": "Startar automatiseringar som är förfallna",
       "browser": "Assistentens webbläsare",
       "calendar_sync": "Kalendersynkronisering",
+      "chat_receive": "Filer skickade från en chattapp",
       "domains_recheck": "Kontrollerar domäner",
       "files_migrate": "Flyttar filer till en annan lagring",
       "files_purge": "Tömmer papperskorgen",

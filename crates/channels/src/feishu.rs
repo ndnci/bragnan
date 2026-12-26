@@ -26,7 +26,7 @@ use tokio::sync::Mutex;
 use tokio::time::Instant;
 
 use crate::channel::{About, Channel, ChatChannel, Fut, Hook, HookReply};
-use crate::{Api, Inbound, Kind, Outgoing, hex, unavailable};
+use crate::{Api, Attached, Inbound, Kind, Outgoing, hex, unavailable};
 
 pub static ABOUT: About = About {
     id: "feishu",
@@ -38,6 +38,7 @@ pub static ABOUT: About = About {
     link: "link {code}",
     stop: "unlink",
     slash: "",
+    files: true,
     window_hours: None,
     batches: false,
     buttons: false,
@@ -174,6 +175,18 @@ impl Feishu {
                     name: String::new(),
                     text: content["text"].as_str()?.to_owned(),
                 }
+            }
+            (Some(t @ ("image" | "audio" | "media" | "file")), Some(content)) => {
+                let content: Value = serde_json::from_str(content).ok()?;
+                // A file is asked with the message it is in, and as a picture or as a file.
+                let (key, what) = match t {
+                    "image" => (content["image_key"].as_str(), "image"),
+                    _ => (content["file_key"].as_str(), "file"),
+                };
+                let file = key
+                    .and_then(|k| Attached::new(Some(&format!("{what} {id} {k}"))))
+                    .map(|f| f.named(content["file_name"].as_str()).spoken(t == "audio"));
+                Kind::said("", "", file.into_iter().collect())
             }
             _ => Kind::Other,
         };
@@ -348,6 +361,34 @@ impl ChatChannel for Feishu {
         Ok(HookReply::Updates(self.parse(&event).into_iter().collect()))
     }
 
+    fn fetch<'a>(
+        &'a self,
+        _from: &'a str,
+        file: &'a Attached,
+        max: usize,
+    ) -> Fut<'a, Result<Vec<u8>, Error>> {
+        Box::pin(async move {
+            let mut parts = file.id.splitn(3, ' ');
+            let (Some(what), Some(message), Some(key)) = (parts.next(), parts.next(), parts.next()) else {
+                return Err(Error::field("file", "invalid"));
+            };
+            let path = format!(
+                "/open-apis/im/v1/messages/{}/resources/{}?type={what}",
+                crate::segment(message),
+                crate::segment(key)
+            );
+            let client = self.api.client().await?;
+            let token = self.token(false).await?;
+            let res = client
+                .get(self.api.url(&path))
+                .bearer_auth(&token)
+                .send()
+                .await
+                .map_err(|_| unavailable(self.title()))?;
+            crate::media::read(res, self.title(), max).await
+        })
+    }
+
     fn check(&self) -> Fut<'_, Result<(), Error>> {
         Box::pin(async { self.token(true).await.map(|_| ()) })
     }
@@ -408,6 +449,26 @@ mod tests {
                 "event": { "sender": { "sender_id": { "open_id": "ou_7d8a6e" }, "sender_type": "user" },
                            "message": { "message_id": "om_1", "chat_id": "oc_1", "chat_type": chat_type,
                                         "message_type": "text", "content": "{\"text\":\"link 123456\"}" } } })
+    }
+
+    #[test]
+    fn files_are_asked_with_the_message_they_are_in() {
+        let read = |kind: &str, content: Value| {
+            let mut v = message("p2p");
+            v["event"]["message"]["message_type"] = json!(kind);
+            v["event"]["message"]["content"] = json!(content.to_string());
+            let f = feishu("https://open.feishu.cn", FeishuSite::Feishu);
+            match f.parse(&v).unwrap().kind {
+                Kind::Files { mut files, .. } => files.remove(0),
+                other => panic!("{other:?}"),
+            }
+        };
+        let picture = read("image", json!({ "image_key": "img_1" }));
+        assert_eq!((picture.id.as_str(), picture.voice), ("image om_1 img_1", false));
+        let voice = read("audio", json!({ "file_key": "file_1", "duration": 2000 }));
+        assert_eq!((voice.id.as_str(), voice.voice), ("file om_1 file_1", true));
+        let plan = read("file", json!({ "file_key": "file_2", "file_name": "plan.pdf" }));
+        assert_eq!(plan.name.as_deref(), Some("plan.pdf"));
     }
 
     #[test]
