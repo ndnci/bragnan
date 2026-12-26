@@ -66,6 +66,7 @@
     "scanAnother": "另一页",
     "scanDone": "完成",
     "scanName": "扫描 {date}",
+    "sharedFailed": "您分享的内容无法打开。",
     "voiceMode": "与 Bragnan 对话",
     "mic": "听写",
     "voicePrivacy": "这部手机的语音识别可能会把您说的话发送给 Apple 或 Google。若想让声音留在自己这里，请在设置中选择您实例的语音。",
@@ -539,5 +540,27 @@
     "openSettings": "打开此手机的设置",
     "old": "此手机上用于显示网页的组件版本过旧，无法监听短语。在Android设备上，请通过Play商店更新“Android系统WebView”；在iPhone上，请更新iOS。然后重试。",
     "failed": "监听短语的功能未能启动。请检查此手机是否已连接到您的实例，然后重试。"
+  },
+  "phoneAsks": {
+    "title": "您的助手询问这部手机",
+    "get": {
+      "where": "查找我的位置",
+      "contact": "选择一个联系人",
+      "events": "查看我的日程",
+      "add_event": "打开日历"
+    },
+    "willSend": "这是将要发送的全部内容，一次性发送：",
+    "place": "这部手机的位置，在{meters}米范围内",
+    "noEvents": "这些天没有日程。",
+    "events": "{count, plural, one {# 个事件} other {# 个事件}}",
+    "allDay": "全天",
+    "send": "发送",
+    "decline": "不回答",
+    "sent": "已发送给您的助手。",
+    "declined": "未发送。",
+    "notAllowed": "这部手机不允许Bragnan查看此内容。您可以在其设置中更改。",
+    "openSettings": "打开设置",
+    "failed": "这部手机无法提供。请重试，或选择不回答。",
+    "unavailable": "此版本的应用无法执行此操作。"
   }
 }

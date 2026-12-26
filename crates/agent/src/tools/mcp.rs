@@ -14,7 +14,7 @@ use std::time::Duration;
 
 use bragnan_db::{Db, Scope};
 use bragnan_mcp::client::{CALL_TIMEOUT, Failure, STDIO_CHECK_TIMEOUT, Session, StdioTarget, Target};
-use bragnan_mcp::modern::{Answers, Asks, Reply};
+use bragnan_mcp::modern::{Answers, Reply};
 use bragnan_mcp::screens::{self, Page};
 use bragnan_mcp::servers::{self, Server};
 use bragnan_mcp::{Audience, ToolInfo, agent_tool_name, protocol};
@@ -25,6 +25,7 @@ use uuid::Uuid;
 
 use super::apps::intern;
 use super::{Effect, Registry, Risk, ServerAsks, Subject, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
+use crate::asks::Asks;
 
 /// Longest result given back (the executor bounds it again).
 const MAX_RESULT: usize = 16_000;
@@ -265,6 +266,7 @@ impl McpTool {
                     asks: Asks {
                         server: self.server_name.clone(),
                         questions: asked.questions,
+                        phone: None,
                     },
                     state: asked.state,
                 })));

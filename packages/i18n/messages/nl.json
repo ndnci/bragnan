@@ -1950,7 +1950,14 @@
         "paused": "Gepauzeerd",
         "name_new": "Nieuwe naam",
         "title_new": "Nieuwe titel",
-        "text_new": "Nieuwe tekst"
+        "text_new": "Nieuwe tekst",
+        "browser": "Browser",
+        "site": "Site",
+        "page_to_open": "Te openen pagina",
+        "page_press": "Druk eerst op",
+        "page_fill": "Vul eerst in",
+        "page_choose": "Kies eerst in",
+        "page_scroll": "Scroll eerst"
       },
       "oneByOne": "Beantwoord één voor één",
       "together": "Beantwoord allemaal tegelijk ({count})",
@@ -1989,6 +1996,19 @@
         "required": "Dit veld is verplicht.",
         "out_of_range": "Dit is te kort, te lang, of buiten bereik.",
         "invalid": "Deze waarde is niet geldig."
+      }
+    },
+    "phone": {
+      "title": "Je assistent vraagt je telefoon",
+      "hint": "Open de Bragnan-app op je telefoon: deze stelt je daar de vraag, laat zien wat er zou worden verzonden, en verzendt niets voordat je dat aangeeft.",
+      "decline": "Niet beantwoorden",
+      "want": {
+        "where": "Waar je telefoon is, binnen ongeveer een kilometer",
+        "wherePrecise": "Precies waar je telefoon is",
+        "contact": "Een contact dat je kiest",
+        "contactNamed": "Een contact dat je kiest: {name}",
+        "events": "Wat je telefoonagenda's bevatten, van {from} tot {to}",
+        "add_event": "Een evenement om toe te voegen aan de agenda van je telefoon"
       }
     },
     "screen": {
@@ -4573,6 +4593,10 @@
       "connect": "Een schijf koppelen",
       "manage": "Schijven"
     },
+    "notes": {
+      "make": "Notities maken",
+      "request": "Maak de notities van de opname “{name}” in mijn Bestanden: wat er kort gezegd is, wat er besloten is, en wie wat doet."
+    },
     "versions": {
       "title": "Versies",
       "intro": "Door een bestand opnieuw te uploaden blijven de vorige versies behouden. Herstel op elk moment een versie.",
@@ -5647,7 +5671,11 @@
       "delete": "In de prullenbak zetten",
       "run": "Programma starten",
       "look": "Naar het scherm kijken",
-      "act": "Muis en toetsenbord"
+      "act": "Muis en toetsenbord",
+      "tabs": "Bekijk de open tabbladen",
+      "open": "Open een pagina",
+      "page": "Lees een pagina",
+      "use": "Handel in een pagina"
     },
     "acts": {
       "press": "Op “{name}” drukken",
@@ -5656,7 +5684,9 @@
       "type": "Een tekst schrijven",
       "keys": "{keys} indrukken",
       "down": "Naar beneden scrollen",
-      "up": "Naar boven scrollen"
+      "up": "Naar boven scrollen",
+      "choose": "Kies “{choice}” in “{name}”",
+      "back": "Ga terug naar de vorige pagina"
     },
     "outcomes": {
       "working": "Bezig",
@@ -5689,15 +5719,29 @@
     "way": "Hoe verbinden",
     "ways": {
       "desktop": "Met de app",
-      "terminal": "Zonder venster"
+      "terminal": "Zonder venster",
+      "browser": "Je browser"
     },
     "waysHelp": {
       "desktop": "Installeer de Bragnan-app op die computer en verbind deze met jouw Bragnan. Open vervolgens 'Deze computer' in de app en kies wat jouw assistent daar mag doen. Daarvoor is niets toegestaan.",
-      "terminal": "Voor een server, of een computer die je vanaf een terminal gebruikt: het programma “bragnan” doet het alleen. Het opent bestanden en start programma's, en ziet het scherm niet of gebruikt de muis niet. Maak een code aan en voer vervolgens de getoonde opdracht uit."
+      "terminal": "Voor een server, of een computer die je vanaf een terminal gebruikt: het programma “bragnan” doet het alleen. Het opent bestanden en start programma's, en ziet het scherm niet of gebruikt de muis niet. Maak een code aan en voer vervolgens de getoonde opdracht uit.",
+      "browser": "Je assistent leest en gebruikt de sites die je kiest, waar je bent ingelogd. Installeer in die browser de Bragnan-extensie en koppel deze in Apparaten. Open vervolgens “Handel in deze browser” in de extensie: daarvoor is niets toegestaan."
     },
     "connected": "De computer is verbonden. Kies daar wat erop is toegestaan.",
     "allowsHands": "Het mag de muis en het toetsenbord gebruiken",
-    "hands": "Muis en toetsenbord"
+    "hands": "Muis en toetsenbord",
+    "allowsSites": "{count, plural, one {# site} other {# sites}}",
+    "siteRead": "Lees de pagina's",
+    "siteWrite": "Lees de pagina's en handel erin",
+    "noSiteHelp": "Nog niets. Kies de sites in de Bragnan-extensie van die browser, onder “Handel in deze browser”.",
+    "chosenInBrowser": "Dit is gekozen in de extensie, in de browser zelf. Bragnan toont het hier en kan het niet wijzigen.",
+    "askSite": {
+      "here": "vraagt je in de browser, eenmaal per verzoek",
+      "app": "vraagt je in Bragnan, eenmaal per verzoek",
+      "never": "vraagt niet om te lezen; handelen vraagt altijd"
+    },
+    "browser": "Browser",
+    "browserOff": "Een beheerder kan dit inschakelen in Beheer, Functies."
   },
   "people": {
     "forMe": "Uitnodigingen voor jou",
@@ -11060,7 +11104,10 @@
       "delete_rows": "Verwijder rijen van een tabel",
       "change_table": "Maak of wijzig een tabel",
       "read_automation": "Een automatisering lezen",
-      "change_automation": "Een automatisering wijzigen"
+      "change_automation": "Een automatisering wijzigen",
+      "my_browser_read": "Lees pagina's in mijn browser",
+      "my_browser_act": "Handel in mijn browser",
+      "my_phone": "Vraag mijn telefoon"
     },
     "about": {
       "addresses_create": "Maakt een alias of een tijdelijk adres dat bij jou bezorgt.",
@@ -11211,7 +11258,10 @@
       "delete_rows": "Verwijdert rijen van een tabel voorgoed.",
       "change_table": "Maakt een tabel voor je, of wijzigt de naam en de kolommen.",
       "read_automation": "Leest een van je automatiseringen met zijn laatste uitvoeringen, om te ontdekken waarom hij faalt of hoe hij beter kan.",
-      "change_automation": "Wijzigt een van je automatiseringen, nadat je hem goedkeurt."
+      "change_automation": "Wijzigt een van je automatiseringen, nadat je hem goedkeurt.",
+      "my_browser_read": "Opent en leest pagina's in je eigen browser, op de sites die je daar hebt toegestaan.",
+      "my_browser_act": "Drukt, schrijft en kiest in de pagina's van je eigen browser, op de sites waar je het hebt toegestaan.",
+      "my_phone": "Vraagt je telefoon om een locatie, een contact of evenementen, en je stuurt het wel of niet."
     },
     "details": {
       "addresses_create": "Maakt een adres op het domein van deze server dat doorstuurt naar je hoofdadres: een alias met de gewenste naam, of een tijdelijk adres met een willekeurige naam, bijvoorbeeld voor een aanmelding. Een tijdelijk adres stopt met ontvangen na de opgegeven tijd, van een uur tot {$addressDays} dagen. Je keurt elk adres goed voordat het bestaat.",
@@ -11291,7 +11341,7 @@
       "mail_read": "Leest één e-mail uit jouw mailbox: afzender, ontvangers, datum, onderwerp, tekst en de namen van de bijlagen. Het blijft ongelezen voor jou.",
       "mail_search": "Doorzoekt jouw inbox of een andere map van jouw mailbox, op afzender, woorden of data, nieuwste eerst. Geeft de datum, afzender en onderwerp van elke e-mail; niets wordt als gelezen gemarkeerd.",
       "mail_send": "Verzendt een nieuwe e-mail of een antwoord vanaf een van jouw e-mailaccounts. Je ziet elk bericht en keurt het goed voordat het wordt verzonden.",
-      "read_file": "Leest de tekst van een bestand dat aan je bericht is toegevoegd of in je Bestanden staat, in meerdere delen als het lang is: tekstbestanden, en de tekst van PDF-, Word-, Excel- en PowerPoint-bestanden en e-mails, geëxtraheerd op deze server in een eigen proces. Gescande pagina's en foto's van tekst (PNG, JPEG, WebP) hebben geen tekst om te extraheren: een model dat afbeeldingen ziet, een van de jouwe, schrijft op wat ze zeggen, maximaal {$scanPages} pagina's, tenzij de beheerder het heeft uitgeschakeld.",
+      "read_file": "Leest de tekst van een bestand dat aan je bericht is toegevoegd of in je Bestanden wordt bewaard, in meerdere delen als het lang is: tekstbestanden, en de tekst van PDF-, Word-, Excel- en PowerPoint-bestanden en e-mails, geëxtraheerd op deze server in een eigen proces. Gescande pagina's en foto's van tekst (PNG, JPEG, WebP) hebben geen tekst om te extraheren: een model dat afbeeldingen ziet, een van de jouwe, schrijft op wat er staat, {$scanPages} pagina's maximaal, tenzij de beheerder het heeft uitgeschakeld. Wat er in een opname of video wordt gezegd, {$recordingHours} uur maximaal, wordt opgeschreven door wat je voor je stem gebruikt; de tekst wordt bewaard zolang het bestand bestaat, zodat niets twee keer wordt gedaan.",
       "write_file": "Schrijft een tekstbestand in je Bestanden (notities, Markdown, code, CSV, instellingen), of wijzigt een bestaand bestand, geheel of enkele passages. Elke wijziging is een nieuwe versie: de vorige wordt bewaard en je kunt er in Bestanden naar terugkeren. Het wijzigt nooit een bestand dat je via een link hebt gedeeld, een bestand in de prullenbak, of een bestand dat is gewijzigd sinds het werd gelezen. Niet voor PDF, office-documenten of afbeeldingen.",
       "write_office_file": "Schrijft een Word-document, een Excel-werkmap of een PowerPoint-presentatie in je Bestanden, op deze server: er wordt niets naar elders gestuurd. De grafieken en formules kunnen later worden gewijzigd. Het gebruikt alleen afbeeldingen uit je Bestanden en weigert formules die een website, een ander bestand of een programma zouden bereiken. Het overschrijft alleen een bestand dat het zelf heeft geschreven, als een nieuwe versie: een van jouw bestanden wordt nooit overschreven.",
       "recall": "Doorzoekt wat het over jou onthoudt en de documenten die je het hebt gegeven, om te antwoorden met wat je het al hebt verteld. Elk resultaat komt met zijn bron.",
@@ -11362,7 +11412,10 @@
       "delete_rows": "Verwijdert rijen van een tabel voorgoed, met hun geschiedenis: ze kunnen niet worden teruggehaald. Je ziet eerst de namen van de rijen. De kolommen en de tabel zelf worden alleen door jou verwijderd, op hun scherm.",
       "change_table": "Maakt een nieuwe tabel met de kolommen die passen bij wat je bijhoudt, of wijzigt een tabel: de naam, de kolommen, hun keuzes. Het leegt nooit een cel, en verwijdert nooit een kolom of een tabel: jij doet dat op hun scherm.",
       "read_automation": "Leest een van je automatiseringen: de instellingen, het programma, hoe de laatste uitvoeringen zijn geëindigd en wat ze hebben geantwoord of afgedrukt. Het verandert niets.",
-      "change_automation": "Wijzigt de naam, het verzoek of de tijd van een automatisering, of pauzeert het en schakelt het opnieuw in. Je ziet wat het was en wat het wordt, en keurt elke wijziging goed voordat deze wordt doorgevoerd. Het keurt nooit een programma goed."
+      "change_automation": "Wijzigt de naam, het verzoek of de tijd van een automatisering, of pauzeert het en schakelt het opnieuw in. Je ziet wat het was en wat het wordt, en keurt elke wijziging goed voordat deze wordt doorgevoerd. Het keurt nooit een programma goed.",
+      "my_browser_read": "Toont de tabbladen die een door jou toegestane site weergeven, opent een pagina van zo'n site in een nieuw tabblad en leest de tekst ervan. Het is je eigen browser: de site kent jou zoals wanneer je deze bezoekt. Alleen de sites die je in de Bragnan-extensie hebt gekozen; het ziet je andere tabbladen, je geschiedenis of je cookies niet. Het vraagt je zoals je voor elke site hebt gekozen, daar of in Bragnan, en je ja geldt voor dat verzoek, maximaal {$computerLookMinutes} minuten. Het leest nooit wat er in een veld voor een wachtwoord, een code of een bankkaart staat.",
+      "my_browser_act": "Drukt op een knop, vult een veld in, kiest in een lijst, scrollt of gaat terug in een pagina van je eigen browser, één ding tegelijk, en leest de pagina na elke handeling. Alleen op de sites waar je het hebt toegestaan, in de Bragnan-extensie. Het vraagt altijd: je ja, in de browser of in Bragnan, geldt voor dat verzoek en die site, maximaal {$computerLookMinutes} minuten, en dekt alles wat het daar voor doet. Wat jij op die site kunt doen, kan het ook: verzenden, kopen of verwijderen. Een kader rond de pagina geeft aan wanneer het werkt, met een knop om het te stoppen. Het vult nooit een wachtwoord, een code of een bankkaart in, en verzendt nooit een formulier dat er een bevat: dat doe jij zelf.",
+      "my_phone": "Vraagt de Bragnan-app op je telefoon om één ding: waar het is, een contact dat je kiest, wat de agenda's bevatten voor maximaal {$phoneDays} dagen, of een evenement om toe te voegen. De app geeft de reden aan, laat zien wat er verzonden zou worden, en verzendt het pas wanneer je op de knop drukt: niets wordt vanzelf gegeven, en het werkt alleen terwijl je de app gebruikt. Zonder dat je exacte locatie wordt gevraagd, wordt deze afgerond op ongeveer een kilometer. De vraag wacht een dag, waarna het verzoek zonder antwoord verdergaat."
     }
   },
   "notFound": {
@@ -12275,6 +12328,12 @@
         "value_on": "Aan: mensen kunnen erom vragen",
         "value_off": "Uit: Bragnan schrijft alleen tekstbestanden"
       },
+      "feature_recordings": {
+        "name": "Notities van opnames",
+        "about": "Wat er in een vergadering, een lezing, een spraakmemo of een video wordt gezegd, wordt opgeschreven, met de tijd van elke passage, waarna Bragnan het kan samenvatten, kan opsommen wat er is besloten en er taken van kan maken. Het geluid gaat naar wat elke persoon voor hun stem gebruikt: deze server of een provider, waar het meetelt in hun bestedingslimieten.",
+        "value_on": "Aan: opnames worden uitgeschreven",
+        "value_off": "Uit: opnames worden alleen bewaard"
+      },
       "home_layout": {
         "name": "Indeling van het startscherm",
         "about": "Hoe het startscherm is ingedeeld, voor wie niets heeft gekozen.",
@@ -12315,6 +12374,18 @@
         "about": "Een gekoppelde dienst (MCP) kan het resultaat tonen op een eigen pagina onder het antwoord: een kaart, een plan, een bord. Die pagina krijgt alleen dit resultaat, en wat het wil wijzigen vraagt het eerst aan de persoon.",
         "value_on": "Aan: de pagina wordt onder het antwoord getoond",
         "value_off": "Uit: resultaten worden als tekst getoond en eerdere schermen worden verborgen"
+      },
+      "feature_your_browser": {
+        "name": "Handelen in de eigen browsers van mensen",
+        "about": "Met de Bragnan-extensie leest en gebruikt de assistent de sites die elke persoon in hun eigen browser toestaat, waar ze zijn ingelogd. Elke persoon kiest de sites daar, één voor één, en handelen vraagt altijd eerst toestemming. Wat zij op deze sites kunnen doen, kan het ook: schakel dit alleen in voor mensen die je vertrouwt om goed te kiezen.",
+        "value_on": "Aan: elke persoon mag hun browser verbinden",
+        "value_off": "Uit: niemands browser kan worden bereikt"
+      },
+      "feature_your_phone": {
+        "name": "Vragen aan telefoons van mensen",
+        "about": "De assistent kan de telefoon-app vragen naar wat alleen de telefoon heeft: waar deze is, een contact, wat de agenda's bevatten, of een evenement om toe te voegen. De app laat zien wat er wordt gevraagd en waarom, en elke persoon stuurt het wel of niet. Niets wordt vanzelf gegeven, en niemands telefoon wordt gevolgd.",
+        "value_on": "Aan: de assistent mag vragen, elke persoon beslist",
+        "value_off": "Uit: telefoons worden nooit gevraagd"
       }
     },
     "amounts": {

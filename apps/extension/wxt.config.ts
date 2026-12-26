@@ -28,7 +28,7 @@ export default defineConfig({
     name: "__MSG_name__",
     description: "__MSG_description__",
     default_locale: "en",
-    permissions: ["activeTab", "scripting", "storage", "contextMenus"],
+    permissions: ["activeTab", "scripting", "storage", "contextMenus", "alarms"],
     optional_host_permissions: ["https://*/*", "http://*/*"],
     ...(extraHosts.length ? { host_permissions: extraHosts } : {}),
     commands: {

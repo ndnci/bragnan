@@ -299,6 +299,7 @@ async fn no_table_is_forgotten() {
         "task_links",
         "task_lists",
         "topic_corrections",
+        "transcripts",
     ];
     let named: Vec<String> = sqlx::query_scalar(
         "SELECT DISTINCT c.relname::text FROM pg_index i JOIN pg_class c ON c.oid = i.indrelid
@@ -307,16 +308,16 @@ async fn no_table_is_forgotten() {
     .fetch_all(db.system())
     .await
     .unwrap();
-    for t in TABLES.iter().filter(|t| t.again == Again::AsItWas) {
-        if named.iter().any(|n| n == t.name) {
-            let aside = ASIDE.iter().any(|(n, _)| *n == t.name);
-            assert!(
-                aside != steady.contains(&t.name),
-                "{}: can two rows exchange what only one may have? Say it in `ASIDE`, or here",
-                t.name
-            );
-        }
-    }
+    let undecided: Vec<&str> = TABLES
+        .iter()
+        .filter(|t| t.again == Again::AsItWas && named.iter().any(|n| n == t.name))
+        .filter(|t| ASIDE.iter().any(|(n, _)| *n == t.name) == steady.contains(&t.name))
+        .map(|t| t.name)
+        .collect();
+    assert!(
+        undecided.is_empty(),
+        "{undecided:?}: can two rows exchange what only one may have? Say it in `ASIDE`, or here"
+    );
 }
 
 #[tokio::test]

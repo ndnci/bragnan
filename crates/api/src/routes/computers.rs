@@ -70,6 +70,18 @@ pub struct ProgramDto {
     pub ask: AskDto,
 }
 
+/// A site that a browser allows (ADR-0169).
+#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
+#[serde(deny_unknown_fields)]
+#[schema(as = BrowserSite)]
+pub struct SiteDto {
+    /// `example.com`: neither `www.` nor the sites inside it.
+    pub name: String,
+    /// Also press, write and choose in its pages.
+    pub write: bool,
+    pub ask: AskDto,
+}
+
 /// What was chosen on the computer. Everything else is refused there.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(deny_unknown_fields)]
@@ -83,6 +95,9 @@ pub struct RightsDto {
     /// Using the mouse and the keyboard; absent when it is not allowed.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub hands: Option<AskDto>,
+    /// The sites of a browser, which has nothing else.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub sites: Vec<SiteDto>,
 }
 
 impl From<rights::Ask> for AskDto {
@@ -128,6 +143,15 @@ impl From<rights::Rights> for RightsDto {
                 .collect(),
             screen: r.screen.map(Into::into),
             hands,
+            sites: r
+                .sites
+                .into_iter()
+                .map(|s| SiteDto {
+                    name: s.name,
+                    write: s.write,
+                    ask: s.ask.into(),
+                })
+                .collect(),
         }
     }
 }
@@ -154,6 +178,15 @@ impl From<RightsDto> for rights::Rights {
                 .collect(),
             screen: r.screen.map(Into::into),
             hands: r.hands.map(Into::into),
+            sites: r
+                .sites
+                .into_iter()
+                .map(|s| rights::Site {
+                    name: s.name,
+                    write: s.write,
+                    ask: s.ask.into(),
+                })
+                .collect(),
         }
     }
 }
@@ -166,7 +199,7 @@ pub struct ComputerDto {
     /// The session of the app or of the terminal program it was turned on in. None when it was connected with a code.
     pub device_id: Option<Uuid>,
     pub name: Option<String>,
-    /// `linux`, `macos` or `windows`.
+    /// `linux`, `macos`, `windows`, or `browser` for a browser with the extension.
     pub system: String,
     /// The version of Bragnan's program there.
     pub version: String,
@@ -229,7 +262,7 @@ pub struct ConnectedDto {
 }
 
 /// Connects the computer that this program runs on, for a program that is signed in already (the desktop app,
-/// the terminal): it is disconnected with that program. Nothing is allowed there until its person chooses it on
+/// the terminal), or the browser of the extension: it is disconnected with that program. Nothing is allowed there until its person chooses it on
 /// that computer. Another program uses a pairing code of the kind `computer`.
 #[utoipa::path(post, operation_id = "connectComputer", path = "/api/v1/computers", tag = "computers", request_body = ConnectRequest,
     responses((status = 201, body = ConnectedDto), (status = 403, body = Problem), (status = 422, body = Problem)))]
@@ -293,7 +326,8 @@ pub struct LineDto {
     pub id: Uuid,
     /// The request it comes from, while it exists.
     pub run_id: Option<Uuid>,
-    /// What was asked: `list`, `find`, `read`, `write`, `replace`, `make_folder`, `move`, `delete`, `run` or `look`.
+    /// What was asked: `list`, `find`, `read`, `write`, `replace`, `make_folder`, `move`, `delete`, `run`, `look` or
+    /// `act`; of a browser, `tabs`, `open`, `page` or `use`.
     pub kind: String,
     /// On what: paths, words, a program and its arguments; never the content of a file.
     pub about: String,
@@ -394,7 +428,7 @@ pub async fn sight(
 #[derive(Deserialize, ToSchema)]
 #[schema(as = ComputerTold)]
 pub struct TellRequest {
-    /// `linux`, `macos` or `windows`.
+    /// `linux`, `macos`, `windows`, or `browser` for a browser with the extension.
     pub system: String,
     pub version: String,
     pub rights: RightsDto,
@@ -402,6 +436,17 @@ pub struct TellRequest {
     /// Its program has just started: it will never answer the orders that were taken before.
     #[serde(default)]
     pub starts: bool,
+}
+
+/// A browser is refused while an administrator keeps that feature off.
+fn browsers_on(state: &AppState, system: &str) -> Result<(), Error> {
+    if system != computers::BROWSER || state.cfg.features.has(computers::BROWSER_FEATURE) {
+        return Ok(());
+    }
+    Err(Error::new(
+        ErrorKind::Forbidden,
+        "Acting in people's own browsers is off on this Bragnan.",
+    ))
 }
 
 /// The computer says what its person allows there: first, then at each change.
@@ -412,6 +457,7 @@ pub async fn tell(
     AsComputer(ctx): AsComputer,
     Json(req): Json<TellRequest>,
 ) -> ApiResult<StatusCode> {
+    browsers_on(&state, &req.system)?;
     let told = Told {
         system: req.system,
         version: req.version,

@@ -26,6 +26,7 @@
     "./tools": "./src/tools.ts",
     "./topic": "./src/topic.ts",
     "./asked": "./src/asked.ts",
+    "./phone": "./src/phone.ts",
     "./question": "./src/question.ts",
     "./backups": "./src/backups.ts",
     "./cards": "./src/cards.ts",

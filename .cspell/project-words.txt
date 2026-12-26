@@ -9,7 +9,9 @@ activitygrid
 adabot
 addrs
 adkim
+adpcm
 adrs
+aformat
 aeskey
 agentskills
 ahosts
@@ -20,19 +22,25 @@ AKIA
 AKIAIOSFODNN
 AKIDEXAMPLE
 AKTEST
+alac
 Alfama
 alikes
 allowedips
 altzone
 amazonses
+amrnb
+amrwb
 anchore
+anull
 anythingllm
 apikey
 appdb
 appendonly
+aresample
 asimd
 aspf
 assignables
+atrim
 attgenerated
 attisdropped
 attname
@@ -46,6 +54,7 @@ Authserv
 autofilter
 autopush
 autorename
+avdevice
 avdmanager
 AVERAGEA
 AVERAGEIF
@@ -164,6 +173,7 @@ defaultdict
 dejavu
 deltatoken
 demux
+demuxer
 descr
 DGGML
 Dgreenmail
@@ -218,6 +228,8 @@ feff
 FEMI
 fffd
 fflush
+ffplay
+ffprobe
 filechooser
 firstname
 flate
@@ -354,6 +366,7 @@ Lanczos
 laposte
 lastname
 lastpass
+latm
 lavfi
 Lbls
 ldflags
@@ -414,6 +427,7 @@ modelmeta
 Monzo
 moonshotai
 mountinfo
+mpegaudio
 mpim
 MPLBACKEND
 MPLCONFIGDIR
@@ -424,10 +438,12 @@ msword
 MTOK
 mudler
 mujoco
+mulaw
 Mullvad
 multiarch
 multiget
 multistatus
+muxer
 mynotes
 mynotion
 MZXW
@@ -461,6 +477,7 @@ nomic
 nonnulls
 noreset
 nosniff
+nostats
 nostdin
 nosuid
 notesplain
@@ -621,6 +638,7 @@ SHASUMS
 shmem
 sidechain
 Sigstore
+silencedetect
 siwc
 siwis
 skiptoken
@@ -658,6 +676,7 @@ swapon
 Swatinem
 swiftshader
 swould
+swscale
 Syft
 syncer
 tabler
@@ -749,6 +768,7 @@ wizardnext
 wizardsteps
 Wizer
 WKST
+wmav
 wordmark
 wordmarks
 wordprocessingml

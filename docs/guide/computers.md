@@ -18,6 +18,8 @@ There are two ways. Both can be used on the same computer.
 | [The app for computers](desktop.md) | A computer you sit at |
 | `bragnan computer`, in [the terminal program](terminal.md#install-it) | A server, or a computer you use from a terminal |
 
+For the sites you use in your browser, and nothing else of the computer, see [Your own browser](browser.md).
+
 ### With the app
 
 1. [Install the app and connect it](desktop.md#install-it) to your Bragnan.
