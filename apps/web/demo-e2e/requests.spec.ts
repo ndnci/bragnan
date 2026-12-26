@@ -323,6 +323,24 @@ test("stopped before its end: the answers it offers, or going on from there", as
   await expect(ways.getByRole("button")).toHaveText(["Continue"]);
 });
 
+test("at a limit it says so beside the small sphere, and leads to the ways on", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 740 });
+  const long = Array.from({ length: 40 }, (_, i) => `Paragraph ${i + 1} of what I found.`).join("\n\n");
+  await ask(page, [
+    ...started,
+    answer(long),
+    ["run.choices", { reason: "max_steps", choices: [], limit: true }],
+    ["run.status", { status: "paused", limit: "max_steps" }],
+  ]);
+  await expect(says(page)).toContainText("A limit was reached");
+  await expect(says(page)).toHaveAttribute("data-tone", "warn");
+  await says(page).getByRole("button", { name: "See" }).click();
+  const ways = page.getByRole("group", { name: "A limit was reached" });
+  await expect(ways).toBeFocused();
+  await expect(ways.getByRole("button", { name: "Give it more" })).toBeInViewport({ ratio: 1 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+});
+
 test("on a phone the sphere speaks in the page while it works, and three steps fit", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 740 });
   await ask(page, [...started, plan(many(5), 2), action("1", "web_search", "Search the web")]);

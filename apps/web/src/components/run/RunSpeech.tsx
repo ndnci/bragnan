@@ -37,6 +37,7 @@ import { SlowNote } from "./SlowNote";
 import { useNotify } from "../panels/ui";
 import { useCurrentWorkspace } from "../WorkspaceIcon";
 import { ApprovalCard } from "./ApprovalCard";
+import { seeAtLimit } from "./RequestLimits";
 import { TopicNote } from "./TopicNote";
 
 /** The bubble is narrow, and some languages are long: a button shows its whole text, on two lines if it must. */
@@ -210,6 +211,7 @@ function Now({
   line?: string;
 }) {
   const t = useTranslations("run");
+  const see = useTranslations("presence.speech");
   const title = useToolTitle();
   const notify = useNotify();
   const pause = usePauseRun();
@@ -226,10 +228,13 @@ function Now({
   const spent = view.budgets.at(-1);
   const actions = view.steps.filter((s) => s.tool !== "update_plan").length;
 
+  const atLimit = phase === "paused" && !!view.stopped?.limit;
+
   let text: string;
   if (phase === "failed") text = t("failed");
   else if (phase === "cancelled") text = t("stopped");
-  else if (phase === "paused" && view.stopped?.limit) text = t("atLimit.paused");
+  // Beside the small sphere there is room for a few words.
+  else if (atLimit) text = t(line ? "atLimit.label" : "atLimit.paused");
   else if (view.givesWay) {
     const { key, request } = waitsWords(view.givesWay);
     text = t(key, { request });
@@ -262,7 +267,7 @@ function Now({
   const buttons = (
     <>
       {/* At a limit, the panel under the steps says how to go on. */}
-      {phase === "paused" && !view.stopped?.limit && (
+      {phase === "paused" && !atLimit && (
         <Button
           size="compact-sm"
           radius="xl"
@@ -313,8 +318,7 @@ function Now({
       )}
     </>
   );
-  const hasButtons =
-    (phase === "paused" && !view.stopped?.limit) || browsing || looked || (done && guide !== null);
+  const hasButtons = (phase === "paused" && !atLimit) || browsing || looked || (done && guide !== null);
   return (
     <>
       <div className={`flex items-center gap-2 ${line}`}>
@@ -328,6 +332,19 @@ function Now({
           >
             {text}
           </p>
+        )}
+        {/* The ways on are in the page, which may be anywhere. */}
+        {atLimit && line && (
+          <Button
+            size="compact-sm"
+            radius="xl"
+            variant="light"
+            color="yellow"
+            className="shrink-0"
+            onClick={() => seeAtLimit(runId)}
+          >
+            {see("see")}
+          </Button>
         )}
         {canPause && (
           <Tooltip label={t("pause")}>
