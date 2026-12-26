@@ -271,6 +271,15 @@
         "way_out": "Den internetudgang, der er valgt til API'er, lod intet slippe igennem. Kontrollér den, eller slå den fra, under Internetudgange.",
         "address_refused": "Denne API afviser serverens adresse. En internetudgang kan hjælpe: vælg en til API'er under Internetudgange."
       }
+    },
+    "media": {
+      "video": "Video på {name}",
+      "sound": "At lytte til på {name}",
+      "link": "På {name}",
+      "play": "Afspil her",
+      "stop": "Luk afspilleren",
+      "open": "Åbn på {name}",
+      "before": "Der kræves ikke noget af {name}, før du trykker på “{play}”. Derefter modtager den din adresse og adressen på denne Bragnan."
     }
   },
   "pick": {

@@ -398,7 +398,6 @@
       "keyHint": "Sleutel eindigend op {hint}",
       "noKey": "Geen sleutel",
       "delete": "Verwijderen",
-      "confirmDelete": "Klik nogmaals om te verwijderen",
       "readOnly": "Beheerd door een beheerder.",
       "managedBadge": "Inbegrepen",
       "managed": "Inbegrepen bij je hosting: er is niets in te stellen.",
@@ -509,7 +508,6 @@
           "signInAgain": "Opnieuw inloggen",
           "signInAgainWhy": "OpenAI accepteert deze aanmelding niet langer, of het abonnement was niet toegestaan. Log opnieuw in om je abonnement te blijven gebruiken.",
           "disconnect": "Verbinding verbreken",
-          "confirmDisconnect": "Klik nogmaals om de verbinding te verbreken",
           "using": "ChatGPT-abonnement gebruiken: antwoorden tellen mee voor de limieten van je abonnement."
         },
         "welcome": {
@@ -2490,6 +2488,15 @@
         "way_out": "De gekozen internetuitgang voor API's liet niets door. Controleer hem, of zet hem uit, in Internetuitgangen.",
         "address_refused": "Deze API weigert het adres van de server. Een internetuitgang kan helpen: kies er een voor API's in Internetuitgangen."
       }
+    },
+    "media": {
+      "video": "Video op {name}",
+      "sound": "Om te beluisteren op {name}",
+      "link": "Op {name}",
+      "play": "Hier afspelen",
+      "stop": "Speler sluiten",
+      "open": "Openen op {name}",
+      "before": "Er wordt niets aan {name} gevraagd totdat je op “{play}” drukt. Het ontvangt dan jouw adres en dat van deze Bragnan."
     }
   },
   "memory": {
@@ -3011,7 +3018,6 @@
       "unarchive": "Herstellen",
       "archived": "gearchiveerd",
       "delete": "{name} verwijderen",
-      "confirmDelete": "Lijst verwijderen",
       "new": "Nieuwe lijst",
       "kindsInfo": {
         "list": "Een gewone lijst met taken die bij elkaar horen.",
@@ -11182,6 +11188,11 @@
         "about": "Openbare sleutels van uitgevers. Apps die met een van deze zijn ondertekend, worden als vertrouwd gemarkeerd.",
         "example": "base64 openbare sleutel"
       },
+      "video_sites": {
+        "name": "PeerTube-servers",
+        "about": "Video's van deze servers worden na een klik in een antwoord afgespeeld. Elke andere PeerTube-video blijft een link. Noem alleen servers die je vertrouwt: hun pagina wordt daar getoond.",
+        "example": "video.example.org"
+      },
       "update_channel": {
         "name": "Aangeboden versies",
         "about": "Bètaversies komen eerder en kunnen nog problemen hebben.",
@@ -11459,6 +11470,12 @@
         "about": "Een knop naast elk antwoord maakt een link die een kopie toont van het antwoord of van het hele gesprek, voor iedereen die de link heeft, zonder account. Hiervoor is een rol nodig die delen via link toestaat.",
         "value_on": "Aan: mensen wier rol het toestaat, kunnen links maken",
         "value_off": "Uit: er wordt geen link gemaakt en bestaande links openen niets"
+      },
+      "feature_outside_media": {
+        "name": "Video's en geluiden van andere sites",
+        "about": "Een link naar YouTube, Vimeo, Dailymotion, SoundCloud of Spotify wordt in het antwoord afgespeeld. De site wordt niets gevraagd voordat de persoon op “Hier afspelen” drukt; het ontvangt dan hun adres. PeerTube werkt ook, op de servers die zijn genoemd in Netwerk en vertrouwen.",
+        "value_on": "Aan: zo'n link heeft een knop “Hier afspelen”",
+        "value_off": "Uit: zo'n link blijft een link"
       },
       "feature_read_scans": {
         "name": "Scans en foto's lezen",
@@ -12349,6 +12366,7 @@
       "automations_tick": "De automatiseringen starten die moeten worden uitgevoerd",
       "browser": "Browser van de assistent",
       "calendar_sync": "Agenda synchronisatie",
+      "chat_receive": "Bestanden verzonden vanuit een chat-app",
       "domains_recheck": "De domeinen controleren",
       "files_migrate": "Bestanden naar een andere opslag verplaatsen",
       "files_purge": "De prullenbak legen",
@@ -12677,6 +12695,248 @@
     "about": "Jouw bericht, het antwoord en de stappen worden definitief verwijderd. Wat het heeft gemaakt, zoals bestanden of taken, en wat ik ervan onthoud, blijft behouden.",
     "working": "Stop het voordat je het verwijdert.",
     "deleted": "Het verzoek is verwijderd."
+  },
+  "confirms": {
+    "answerLink": {
+      "title": "Deze link stoppen?",
+      "what": "Niemand kan meer openen wat het laat zien, zelfs niet degenen die het al hebben.",
+      "do": "Link stoppen"
+    },
+    "apiToken": {
+      "title": "Token “{name}” intrekken?",
+      "what": "De programma's die het gebruiken, stoppen meteen met werken. Het kan niet worden teruggehaald: je zou een nieuwe moeten aanmaken.",
+      "do": "Intrekken"
+    },
+    "appVersion": {
+      "title": "Versie {version} verwijderen?",
+      "what": "Het wordt verwijderd uit deze Bragnan. Om het opnieuw aan te bieden, zou je het pakket opnieuw toevoegen.",
+      "do": "Verwijderen"
+    },
+    "appRequests": {
+      "title": "Deze verzoeken afwijzen?",
+      "what": "De mensen die om deze app hebben gevraagd, worden op de hoogte gesteld.",
+      "do": "Afwijzen"
+    },
+    "appSecret": {
+      "title": "“{name}” wissen?",
+      "what": "De waarde die je hebt opgegeven, wordt verwijderd en de app kan deze niet meer gebruiken.",
+      "do": "Wissen"
+    },
+    "skill": {
+      "title": "“{name}” verwijderen?",
+      "what": "De stappen en bestanden worden verwijderd en Bragnan volgt het niet meer.",
+      "do": "Verwijderen"
+    },
+    "signIn": {
+      "title": "{name} op {site} verwijderen?",
+      "what": "Deze automatisering kan zich daar niet meer zelf aanmelden.",
+      "do": "Verwijderen"
+    },
+    "browserSite": {
+      "title": "{site} vergeten?",
+      "what": "Je assistent is uitgelogd in de browser. Je logt de volgende keer opnieuw in.",
+      "do": "Vergeten"
+    },
+    "download": {
+      "title": "Stoppen met installeren van {name}?",
+      "what": "Wat al is gedownload, wordt verwijderd.",
+      "do": "Stoppen"
+    },
+    "fileVersion": {
+      "title": "Versie {n} huidig maken?",
+      "what": "Het bestand gaat terug naar hoe het toen was. De versie van vandaag blijft in de lijst staan.",
+      "do": "Huidig maken"
+    },
+    "fileLink": {
+      "title": "Deze link intrekken?",
+      "what": "Niemand kan het bestand er nog mee downloaden, zelfs niet degenen die het al hebben.",
+      "do": "Intrekken"
+    },
+    "vaultKeys": {
+      "title": "De kluis nu opnieuw versleutelen?",
+      "what": "Elk geheim wordt opnieuw versleuteld met de nieuwste hoofdsleutel, op de achtergrond. Ondertussen stopt niets met werken.",
+      "do": "Opnieuw versleutelen"
+    },
+    "importing": {
+      "title": "Deze import annuleren?",
+      "what": "Wat ervoor is verzonden, wordt verwijderd en er wordt niets geïmporteerd.",
+      "do": "Import annuleren"
+    },
+    "memory": {
+      "title": "Deze herinnering vergeten?",
+      "what": "Bragnan weet het niet meer en het kan niet worden teruggehaald.",
+      "do": "Vergeten"
+    },
+    "document": {
+      "title": "“{title}” vergeten?",
+      "what": "De tekst en alles wat Bragnan ervan heeft geleerd, worden verwijderd. Ze kunnen niet worden teruggehaald.",
+      "do": "Vergeten"
+    },
+    "topic": {
+      "title": "Onderwerp “{name}” vergeten?",
+      "what": "De herinneringen en documenten worden ermee verwijderd en kunnen niet worden teruggehaald. Je berichten blijven behouden.",
+      "do": "Vergeten"
+    },
+    "correction": {
+      "title": "Deze correctie vergeten?",
+      "what": "Bragnan houdt er geen rekening meer mee. Wat je hebt gecorrigeerd, blijft zoals het is.",
+      "do": "Vergeten"
+    },
+    "planSignIn": {
+      "title": "Verbinding verbreken met “{name}”?",
+      "what": "De modellen kunnen hier niet meer antwoorden totdat je opnieuw inlogt.",
+      "do": "Verbinding verbreken"
+    },
+    "modelService": {
+      "title": "Verwijderen “{name}”?",
+      "what": "De sleutel wordt verwijderd en de modellen kunnen niet meer antwoorden. Wat ze gebruikte, gaat verder met het volgende model.",
+      "do": "Verwijderen"
+    },
+    "pushDevice": {
+      "title": "Verwijderen {name}?",
+      "what": "Het ontvangt geen meldingen meer. Om ze weer te ontvangen, schakel je ze in op dat apparaat.",
+      "do": "Verwijderen"
+    },
+    "passkey": {
+      "title": "Verwijderen passkey “{name}”?",
+      "what": "Je kunt er niet meer mee inloggen bij Bragnan.",
+      "do": "Verwijderen"
+    },
+    "invitationToMe": {
+      "title": "Uitnodiging voor {place} afwijzen?",
+      "what": "Om later deel te nemen, moet je opnieuw worden uitgenodigd.",
+      "do": "Afwijzen"
+    },
+    "leaving": {
+      "title": "Verlaten {place}?",
+      "what": "Je ziet niet langer wat daar wordt gedeeld. Om terug te komen, moet je opnieuw worden uitgenodigd.",
+      "do": "Verlaten"
+    },
+    "member": {
+      "title": "Verwijderen {name}?",
+      "what": "Ze hebben geen toegang meer tot {place}.",
+      "do": "Verwijderen"
+    },
+    "invitation": {
+      "title": "Deze uitnodiging intrekken?",
+      "what": "De link werkt niet meer.",
+      "do": "Intrekken"
+    },
+    "permission": {
+      "title": "Terugnemen “{action}”?",
+      "what": "Bragnan vraagt je opnieuw voordat het dit doet.",
+      "do": "Terugnemen"
+    },
+    "session": {
+      "title": "Dit apparaat afmelden?",
+      "what": "Wie het gebruikt, moet opnieuw inloggen.",
+      "do": "Afmelden"
+    },
+    "signOn": {
+      "title": "Dit account ontkoppelen?",
+      "what": "Je kunt niet meer inloggen bij Bragnan met dit account.",
+      "do": "Ontkoppelen"
+    },
+    "taskList": {
+      "title": "Verwijder de lijst “{name}”?",
+      "what": "De taken gaan terug naar de inbox. De lijst kan niet worden teruggehaald.",
+      "do": "Lijst verwijderen"
+    },
+    "taskLabel": {
+      "title": "Verwijder het label “{name}”?",
+      "what": "Het wordt verwijderd van elke taak die het heeft. De taken blijven.",
+      "do": "Label verwijderen"
+    },
+    "taskDependency": {
+      "title": "Stoppen met wachten op “{title}”?",
+      "what": "Deze taak kan zonder het beginnen. De andere taak blijft.",
+      "do": "Stoppen met wachten"
+    },
+    "taskLink": {
+      "title": "Verwijder de link “{title}”?",
+      "what": "Alleen de link verdwijnt. Waar hij naartoe leidt, blijft.",
+      "do": "Verwijderen"
+    },
+    "taskReminder": {
+      "title": "Deze herinnering verwijderen?",
+      "what": "Je wordt niet langer aan deze taak herinnerd op dat tijdstip.",
+      "do": "Verwijderen"
+    },
+    "training": {
+      "title": "Stoppen met “{name}” nu?",
+      "what": "Hij eindigt waar hij is, en de tijd die er al aan is besteed, is verloren.",
+      "do": "Stoppen"
+    },
+    "platform": {
+      "title": "Verbinding verbreken met {name}?",
+      "what": "Bragnan kan zich niet meer vanaf hier bijwerken totdat je het weer verbindt.",
+      "do": "Verbinding verbreken"
+    },
+    "virtualCard": {
+      "title": "De kaart sluiten voor {merchant}?",
+      "what": "Hij is definitief gesloten: er gaat geen betaling meer mee door.",
+      "do": "Kaart sluiten"
+    },
+    "secretShare": {
+      "title": "Stoppen met delen met {name}?",
+      "what": "Zij zien dit item niet meer. Als ze het hebben gekopieerd, wijzig het dan bij de dienst waarvoor het is.",
+      "do": "Stoppen met delen"
+    },
+    "purchaseRule": {
+      "title": "De regel voor {merchant} verwijderen?",
+      "what": "Bragnan vraagt je opnieuw voordat het daar koopt.",
+      "do": "Verwijderen"
+    },
+    "budget": {
+      "title": "Dit budget verwijderen?",
+      "what": "Uitgaven worden er niet langer door beperkt of gevolgd.",
+      "do": "Verwijderen"
+    },
+    "price": {
+      "title": "De prijs van {model} verwijderen?",
+      "what": "De kosten van de volgende antwoorden worden gerekend met de bekende prijs, als die er is.",
+      "do": "Verwijderen"
+    },
+    "kit": {
+      "title": "{name} installeren?",
+      "what": "{download} worden gedownload, en het neemt {disk} in beslag op deze server.",
+      "do": "Installeren"
+    },
+    "localModel": {
+      "title": "{name} downloaden?",
+      "what": "{size} worden gedownload, en het neemt evenveel ruimte in beslag op deze server.",
+      "do": "Downloaden"
+    },
+    "sandboxOn": {
+      "title": "“{name}” inschakelen?",
+      "what": "Het is meteen voor iedereen hier ingeschakeld.",
+      "do": "Inschakelen"
+    },
+    "sandboxOff": {
+      "title": "“{name}” uitschakelen?",
+      "what": "Het is meteen voor iedereen hier uitgeschakeld. Wat er nu gebruik van maakt, kan mislukken.",
+      "do": "Uitschakelen"
+    },
+    "modelsPartOn": {
+      "title": "De lokale modellen installeren?",
+      "what": "{platform} implementeert Bragnan opnieuw met dit onderdeel en start het opnieuw op.",
+      "do": "Installeren"
+    },
+    "modelsPartOff": {
+      "title": "De lokale modellen de-installeren?",
+      "what": "{platform} implementeert Bragnan opnieuw zonder dit onderdeel en start het opnieuw op. De modellen van deze server kunnen niet meer antwoorden.",
+      "do": "De-installeren"
+    },
+    "ownAddress": {
+      "title": "Dit adres uitschakelen?",
+      "what": "Bragnan antwoordt niet meer op {address}.",
+      "do": "Uitschakelen"
+    },
+    "lateWork": {
+      "title": "Dit nu stoppen?",
+      "what": "Het eindigt waar het is. Wat niet af was, is verloren.",
+      "do": "Stoppen"
+    }
   },
   "brief": {
     "title": "Ochtendbriefing",

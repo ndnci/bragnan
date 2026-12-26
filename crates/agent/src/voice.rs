@@ -346,6 +346,50 @@ pub async fn transcribe_with(
     Ok(t.text)
 }
 
+/// Writes down a voice message received outside the app, where no browser can listen: with what the person
+/// chose, or with the voice models of the instance when they left it to their browser. `None` when nothing
+/// can listen: a provider that costs money is never picked for them.
+pub async fn listen(
+    db: &bragnan_db::Db,
+    env: &Envelope,
+    mode: InstanceMode,
+    scope: Scope,
+    local: Option<&crate::voice_local::LocalVoice>,
+    audio: Vec<u8>,
+    mime: &str,
+) -> Result<Option<String>, Error> {
+    let mut tx = db.scoped(scope).await?;
+    let (settings, engine) = engine(&mut tx, env, mode, scope, local).await?;
+    tx.commit().await.map_err(db_err)?;
+    match (engine, local) {
+        (
+            Engine::Provider {
+                provider,
+                kind,
+                settings,
+            },
+            _,
+        ) => transcribe_with(provider.as_ref(), kind, &settings, audio, mime, None)
+            .await
+            .map(Some),
+        (Engine::Local { service, settings }, _) => {
+            transcribe_local(&service, &settings, audio, None).await.map(Some)
+        }
+        (Engine::Browser, Some(service)) => {
+            let status = service.status().await?;
+            if crate::voice_local::pick_stt(&status, None).is_none() {
+                return Ok(None);
+            }
+            let settings = Settings {
+                stt_model: None,
+                ..settings
+            };
+            transcribe_local(service, &settings, audio, None).await.map(Some)
+        }
+        (Engine::Browser | Engine::NoLocal, _) => Ok(None),
+    }
+}
+
 /// Turns a recording into text with the instance's voice service.
 pub async fn transcribe_local(
     service: &crate::voice_local::LocalVoice,

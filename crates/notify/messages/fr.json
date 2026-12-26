@@ -183,6 +183,13 @@
     "failed_because": "Je n’ai pas pu terminer : {error}",
     "reply_number": "Répondez avec le numéro de votre réponse.",
     "encrypted": "Je ne peux pas lire les messages chiffrés. Ouvrez avec moi une nouvelle conversation sans chiffrement.",
+    "not_read": "Je lis les messages texte, les messages vocaux, les images et les fichiers ici, pas celui-ci.",
+    "too_many_files": "Je prends {max} fichiers à la fois. Laissés de côté : {count}. Renvoyez-les après ma réponse.",
+    "file_too_big": "Un fichier envoyé ici peut avoir au maximum {max} Mo. Ajoutez-en un plus gros dans Bragnan : {url}",
+    "file_failed": "Je n’ai pas pu recevoir ce fichier : {name}. Renvoyez-le, ou ajoutez-le dans Bragnan : {url}",
+    "no_voice": "Je ne peux pas encore écouter les messages vocaux. Choisissez ce qui les écoute ici : {url}",
+    "voice_failed": "Je n’ai pas pu écouter votre message vocal. {error}",
+    "heard_nothing": "Je n’ai rien entendu dans votre message vocal.",
     "commands": {
       "new": "Démarrer une nouvelle conversation",
       "stop": "Arrêter ce qui se fait ici",

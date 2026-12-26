@@ -31,6 +31,7 @@
     "./backups": "./src/backups.ts",
     "./cards": "./src/cards.ts",
     "./map": "./src/map.ts",
+    "./media": "./src/media.ts",
     "./money": "./src/money.ts",
     "./waveform": "./src/waveform.ts",
     "./draft": "./src/draft.ts",

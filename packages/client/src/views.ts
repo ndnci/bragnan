@@ -195,6 +195,13 @@ export interface GalleryView extends Titled {
     link?: string;
   }[];
 }
+/** A video or a sound of another platform: `playerOf` says whether it plays here (ADR-0180). */
+export interface MediaView extends Titled {
+  url: string;
+  text?: string;
+  /** Its picture on a page the assistant read: the server fetches it, never this device. */
+  image?: string;
+}
 export type Shape = "box" | "sphere" | "cylinder" | "capsule" | "cone" | "plane";
 export interface SceneBody {
   shape: Shape;
@@ -286,6 +293,7 @@ export interface Views {
   map: MapView;
   diff: DiffView;
   gallery: GalleryView;
+  media: MediaView;
   scene: SceneView;
   sources: SourcesView;
   colors: ColorsView;

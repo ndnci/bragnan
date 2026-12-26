@@ -28,6 +28,11 @@ its Conventional Commits.
 - **Matrix: a room that somebody else joined is no longer read.** After a third person joined a room linked to your Bragnan, what they wrote
   there could be taken for yours. Bragnan now asks who is in the room each time a message arrives.
 
+### Asked first
+- **Bragnan asks before doing what one click does not undo**, and says what will happen: forget a memory, a document or a topic with all it holds,
+  revoke a key or a link, remove someone from a space, close a virtual card, disconnect a service, stop a long job, and some forty others.
+  What is undone in one click still happens at once.
+
 ### Other apps (MCP)
 - **Your assistant can add an MCP server.** Ask it for a service: a card under its answer shows the address and why, and **Connect** takes you
   to the sign-in, or asks for the token. It can also check a server, rename it, turn it off, and remove it after asking you.
@@ -45,6 +50,11 @@ its Conventional Commits.
 - **A morning brief**, at the time and on the days you choose: what matters today, from your calendar, your tasks, your reminders, your email
   and what you have not read in Bragnan, and one thing more in your own words, such as the weather. Turn it on in **My Bragnan → Morning
   brief**, at the first visit, or by asking for it. It only reads, and nothing is sent before you turn it on. In the terminal: `bragnan brief`.
+
+### Videos and sounds in an answer
+- **A link to YouTube, Vimeo, Dailymotion, SoundCloud or Spotify plays inside the answer**, on the web and on the phone, once you press
+  **Play here**. The site is asked for nothing before that. PeerTube works too, on the servers an administrator names. It can be turned
+  off for everyone in **Administration → Features**.
 
 ### In your own browser
 - **Bragnan can read and use pages in your browser, where you are signed in**, on the sites you allow one by one in its extension: follow
@@ -145,6 +155,11 @@ its Conventional Commits.
   spent… They answer at once and cost nothing. In the other apps, `help` writes the list.
 - **`/stop` now stops the answer being prepared. `/unlink` unlinks the chat**, which `/stop` did until now.
 - `/new` starts a new conversation without leaving the chat.
+- **Send voice messages, pictures and files from your chat app**: a voice message is written down and answered, pictures and documents
+  are read and kept in Files → From chats, and several pictures sent together are one request. In every app but Teams, Nextcloud Talk,
+  IRC and XMPP. On Slack and Feishu, your administrator adds one permission first
+  ([how](https://github.com/ndnci/bragnan/blob/main/docs/operations/chat-apps.md)).
+- A long voice recording from an iPhone is no longer heard as silence by the voice service of the instance.
 
 ### Updates
 - **Administration → Updates → All versions** lists every version of Bragnan, with the day it was installed here, and opens what each one

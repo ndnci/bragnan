@@ -271,6 +271,15 @@
         "way_out": "Internetutgången som valts för API:er släppte inte igenom något. Kontrollera den, eller stäng av den, under Internetutgångar.",
         "address_refused": "Detta API nekar serverns adress. En internetutgång kan hjälpa: välj en för API:er under Internetutgångar."
       }
+    },
+    "media": {
+      "video": "Video på {name}",
+      "sound": "Att lyssna på på {name}",
+      "link": "På {name}",
+      "play": "Spela här",
+      "stop": "Stäng spelaren",
+      "open": "Öppna på {name}",
+      "before": "Inget förfrågas av {name} förrän du trycker på ”{play}”. Den tar då emot din adress och denna Bragnans adress."
     }
   },
   "pick": {

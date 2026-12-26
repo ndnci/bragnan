@@ -271,6 +271,15 @@
         "way_out": "API:ille valittu internet-reitti ei päästänyt mitään läpi. Tarkista se tai poista se käytöstä kohdassa Internet-reitit.",
         "address_refused": "Tämä API torjuu palvelimen osoitteen. Internet-reitti voi auttaa: valitse API:ille sellainen kohdassa Internet-reitit."
       }
+    },
+    "media": {
+      "video": "Video {name}:ssä",
+      "sound": "Kuunneltavissa {name}:ssä",
+      "link": "Sivustolla {name}",
+      "play": "Toista tästä",
+      "stop": "Sulje soitin",
+      "open": "Avaa {name}:ssä",
+      "before": "Mitään ei pyydetä {name}:lta ennen kuin painat ”{play}”. Se saa sitten osoitteesi ja tämän Bragnanin osoitteen."
     }
   },
   "pick": {

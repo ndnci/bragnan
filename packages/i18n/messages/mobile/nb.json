@@ -271,6 +271,15 @@
         "way_out": "Internettutgangen som er valgt for API-er, slapp ingenting gjennom. Sjekk den, eller slå den av, i Internettutganger.",
         "address_refused": "Denne API-en avviser adressen til serveren. En internettutgang kan hjelpe: velg en for API-er i Internettutganger."
       }
+    },
+    "media": {
+      "video": "Video på {name}",
+      "sound": "For å lytte på {name}",
+      "link": "På {name}",
+      "play": "Spill her",
+      "stop": "Lukk spilleren",
+      "open": "Åpne på {name}",
+      "before": "Ingenting blir spurt av {name} før du trykker på «{play}». Den mottar deretter adressen din og adressen til denne Bragnan."
     }
   },
   "pick": {

@@ -271,6 +271,15 @@
         "way_out": "De gekozen internetuitgang voor API's liet niets door. Controleer hem, of zet hem uit, in Internetuitgangen.",
         "address_refused": "Deze API weigert het adres van de server. Een internetuitgang kan helpen: kies er een voor API's in Internetuitgangen."
       }
+    },
+    "media": {
+      "video": "Video op {name}",
+      "sound": "Om te beluisteren op {name}",
+      "link": "Op {name}",
+      "play": "Hier afspelen",
+      "stop": "Speler sluiten",
+      "open": "Openen op {name}",
+      "before": "Er wordt niets aan {name} gevraagd totdat je op “{play}” drukt. Het ontvangt dan jouw adres en dat van deze Bragnan."
     }
   },
   "pick": {

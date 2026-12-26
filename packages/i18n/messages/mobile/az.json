@@ -271,6 +271,15 @@
         "way_out": "API-lər üçün seçilmiş internet çıxışı heç nəyi buraxmadı. Onu “İnternet çıxışları” bölməsində yoxlayın və ya söndürün.",
         "address_refused": "Bu API serverin ünvanını rədd edir. İnternet çıxışı kömək edə bilər: “İnternet çıxışları” bölməsində API-lər üçün birini seçin."
       }
+    },
+    "media": {
+      "video": "{name} üzərində video",
+      "sound": "{name} üzərində dinləmək",
+      "link": "{name} üzərində",
+      "play": "Burada çal",
+      "stop": "Pleyeri bağla",
+      "open": "{name} üzərində aç",
+      "before": "{name} siz “{play}” düyməsini basana qədər heç nə tələb olunmur. O, daha sonra sizin ünvanınızı və bu Bragnanın ünvanını alır."
     }
   },
   "pick": {

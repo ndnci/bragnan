@@ -183,6 +183,13 @@
     "failed_because": "No pude completar esto: {error}",
     "reply_number": "Responde con el número de tu respuesta.",
     "encrypted": "No puedo leer mensajes cifrados. Inicia una nueva conversación conmigo con el cifrado desactivado.",
+    "not_read": "Aquí leo mensajes de texto, mensajes de voz, imágenes y archivos, pero no este.",
+    "too_many_files": "Tomo {max} archivos a la vez. Quedan fuera: {count}. Envíalos de nuevo después de mi respuesta.",
+    "file_too_big": "Un archivo enviado aquí puede tener como máximo {max} MB. Añade uno más grande en Bragnan: {url}",
+    "file_failed": "No pude recibir este archivo: {name}. Envíalo de nuevo, o añádelo en Bragnan: {url}",
+    "no_voice": "Todavía no puedo escuchar mensajes de voz. Elige qué los escucha aquí: {url}",
+    "voice_failed": "No pude escuchar tu mensaje de voz. {error}",
+    "heard_nothing": "No escuché nada en tu mensaje de voz.",
     "commands": {
       "new": "Iniciar una nueva conversación",
       "stop": "Detener lo que se está haciendo aquí",

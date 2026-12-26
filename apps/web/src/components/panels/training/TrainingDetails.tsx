@@ -20,6 +20,7 @@ import { errorMessage } from "@/lib/errors";
 import { useUi } from "@/lib/store";
 import { useRelativeTime } from "@/lib/time";
 import { isWorking } from "@/lib/training";
+import { useSure } from "@/lib/useSure";
 import { State } from "../TrainingSettings";
 import { Card, Empty, PanelSkeleton, useNotify } from "../ui";
 import { DeleteCard, RenameCard } from "./OneCards";
@@ -57,6 +58,7 @@ function Details({ training: x, onDeleted }: { training: TrainingDetail; onDelet
   const t = useTranslations("training");
   const notify = useNotify();
   const openFile = useUi((s) => s.openFile);
+  const sure = useSure();
   const stop = useStopTraining();
   const rename = useRenameTraining();
   const remove = useDeleteTraining();
@@ -77,7 +79,9 @@ function Details({ training: x, onDeleted }: { training: TrainingDetail; onDelet
                 variant="default"
                 loading={stop.isPending}
                 leftSection={<IconPlayerStop size={14} aria-hidden="true" />}
-                onClick={() => stop.mutate(x.id, { onError: notify.error })}
+                onClick={() =>
+                  void sure("training", { name: x.name }, () => stop.mutate(x.id, { onError: notify.error }))
+                }
               >
                 {t("stop")}
               </Button>

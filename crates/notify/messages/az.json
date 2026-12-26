@@ -183,6 +183,13 @@
     "failed_because": "Bunu tamamlaya bilmədim: {error}",
     "reply_number": "Cavabınızın nömrəsi ilə cavab verin.",
     "encrypted": "Şifrələnmiş mesajları oxuya bilmirəm. Şifrələməni söndürərək mənimlə yeni söhbətə başlayın.",
+    "not_read": "Mən burada mətn mesajlarını, səsli mesajları, şəkilləri və faylları oxuyuram, bunu yox.",
+    "too_many_files": "Mən bir dəfəyə {max} fayl qəbul edirəm. Qalan: {count}. Cavabımdan sonra onları yenidən göndərin.",
+    "file_too_big": "Buraya göndərilən fayl ən çox {max} MB ola bilər. Daha böyük birini Bragnan-a əlavə edin: {url}",
+    "file_failed": "Bu faylı qəbul edə bilmədim: {name}. Yenidən göndərin və ya Bragnan-a əlavə edin: {url}",
+    "no_voice": "Hələ səsli mesajları dinləyə bilmirəm. Onları dinləyəcək birini burada seçin: {url}",
+    "voice_failed": "Səsli mesajınızı dinləyə bilmədim. {error}",
+    "heard_nothing": "Səsli mesajınızda heç nə eşitmədim.",
     "commands": {
       "new": "Yeni söhbətə başla",
       "stop": "Burada ediləni dayandır",

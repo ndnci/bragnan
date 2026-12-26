@@ -271,6 +271,15 @@
         "way_out": "A via de saída escolhida para as APIs não deixou passar nada. Verifique-a, ou desligue-a, em Vias de saída.",
         "address_refused": "Esta API recusa o endereço do servidor. Uma via de saída pode ajudar: escolha uma para as APIs em Vias de saída."
       }
+    },
+    "media": {
+      "video": "Vídeo em {name}",
+      "sound": "Para ouvir em {name}",
+      "link": "Em {name}",
+      "play": "Reproduzir aqui",
+      "stop": "Fechar o reprodutor",
+      "open": "Abrir em {name}",
+      "before": "Nada é pedido a {name} até que pressione “{play}”. Ele então recebe o seu endereço e o deste Bragnan."
     }
   },
   "pick": {

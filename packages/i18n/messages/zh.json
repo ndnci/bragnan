@@ -398,7 +398,6 @@
       "keyHint": "密钥以{hint}结尾",
       "noKey": "无密钥",
       "delete": "删除",
-      "confirmDelete": "再次点击以删除",
       "readOnly": "由管理员管理。",
       "managedBadge": "已包含",
       "managed": "与您的托管服务一起提供：无需进行任何设置。",
@@ -509,7 +508,6 @@
           "signInAgain": "重新登录",
           "signInAgainWhy": "OpenAI 不再接受此登录方式，或者该计划未被授权。请重新登录以继续使用您的计划。",
           "disconnect": "断开连接",
-          "confirmDisconnect": "再次点击以断开连接",
           "using": "正在使用 ChatGPT 计划：回答将计入您的计划限制。"
         },
         "welcome": {
@@ -2490,6 +2488,15 @@
         "way_out": "为 API 选择的出口没有让任何流量通过。请在“上网出口”中检查或关闭它。",
         "address_refused": "此 API 拒绝服务器的地址。换一个出口可能有用：请在“上网出口”中为 API 选择一个。"
       }
+    },
+    "media": {
+      "video": "{name}上的视频",
+      "sound": "在{name}上收听",
+      "link": "在{name}上",
+      "play": "在此播放",
+      "stop": "关闭播放器",
+      "open": "在{name}上打开",
+      "before": "在您按下“{play}”之前，不会向{name}索取任何信息。之后，它会接收您的地址以及此Bragnan的地址。"
     }
   },
   "memory": {
@@ -3011,7 +3018,6 @@
       "unarchive": "恢复",
       "archived": "已归档",
       "delete": "删除 {name}",
-      "confirmDelete": "删除列表",
       "new": "新建列表",
       "kindsInfo": {
         "list": "一个普通任务列表，用于将相关任务放在一起。",
@@ -11182,6 +11188,11 @@
         "about": "发布者的公钥。使用这些公钥之一签名的应用将被标记为受信任。",
         "example": "base64 公钥"
       },
+      "video_sites": {
+        "name": "PeerTube服务器",
+        "about": "这些服务器的视频会在点击后于答案内播放。其他任何PeerTube视频仍保持为链接。仅列出您信任的服务器：其页面会在此显示。",
+        "example": "video.example.org"
+      },
       "update_channel": {
         "name": "提供的版本",
         "about": "Beta 版本会更早发布，但可能仍存在问题。",
@@ -11459,6 +11470,12 @@
         "about": "每个回答旁边的按钮会生成一个链接，该链接向任何拥有它的人显示该回答或其整个对话的副本，无需账户。它需要一个允许通过链接分享的角色。",
         "value_on": "开启：其角色允许的人可以创建链接",
         "value_off": "关闭：不会创建链接，已创建的链接也不会打开任何内容"
+      },
+      "feature_outside_media": {
+        "name": "其他网站的视频和音频",
+        "about": "指向YouTube、Vimeo、Dailymotion、SoundCloud或Spotify的链接会在答案内播放。在用户按下“在此播放”之前，不会向该网站请求任何信息；之后，该网站会收到用户的地址。PeerTube同样适用，但仅限于“网络与信任”中指定的服务器。",
+        "value_on": "开启：此类链接会显示“在此播放”按钮",
+        "value_off": "关闭：此类链接保持为普通链接"
       },
       "feature_read_scans": {
         "name": "读取扫描件和照片",
@@ -12349,6 +12366,7 @@
       "automations_tick": "启动到期的自动化任务",
       "browser": "助手浏览器",
       "calendar_sync": "日历同步",
+      "chat_receive": "从聊天应用接收的文件",
       "domains_recheck": "检查域名",
       "files_migrate": "移动文件到其他存储",
       "files_purge": "清空回收站",
@@ -12677,6 +12695,248 @@
     "about": "您的消息、其回答和步骤将被永久删除。它创建的内容（如文件或任务）以及我从中记住的内容将保留。",
     "working": "请先停止它，然后再删除。",
     "deleted": "请求已删除。"
+  },
+  "confirms": {
+    "answerLink": {
+      "title": "停止此链接？",
+      "what": "任何人都无法再打开它所显示的内容，即使已经拥有该链接的人也无法打开。",
+      "do": "停止链接"
+    },
+    "apiToken": {
+      "title": "撤销令牌“{name}”？",
+      "what": "使用该令牌的程序会立即停止工作。该令牌无法恢复：您需要创建一个新的令牌。",
+      "do": "撤销"
+    },
+    "appVersion": {
+      "title": "移除版本 {version}？",
+      "what": "该版本将从本 Bragnan 中删除。如需再次提供，您需要重新添加其软件包。",
+      "do": "移除"
+    },
+    "appRequests": {
+      "title": "拒绝这些请求？",
+      "what": "会通知请求此应用的用户。",
+      "do": "拒绝"
+    },
+    "appSecret": {
+      "title": "清除“{name}”？",
+      "what": "您提供的值将被删除，应用将无法再使用它。",
+      "do": "清除"
+    },
+    "skill": {
+      "title": "删除“{name}”？",
+      "what": "其步骤和文件将被删除，Bragnan 将不再遵循该技能。",
+      "do": "删除"
+    },
+    "signIn": {
+      "title": "移除 {site} 上的 {name}？",
+      "what": "此自动化程序将无法再自行登录该网站。",
+      "do": "移除"
+    },
+    "browserSite": {
+      "title": "忘记 {site}？",
+      "what": "您的助手将在其浏览器中退出该网站的登录。下次您需要重新登录。",
+      "do": "忘记"
+    },
+    "download": {
+      "title": "停止安装 {name}？",
+      "what": "已下载的部分将被删除。",
+      "do": "停止"
+    },
+    "fileVersion": {
+      "title": "将版本 {n} 设为当前版本？",
+      "what": "文件将恢复到该版本时的状态。今天的版本仍会保留在列表中。",
+      "do": "设为当前版本"
+    },
+    "fileLink": {
+      "title": "撤销此链接？",
+      "what": "任何人都无法再通过此链接下载文件，即使已经拥有该链接的人也无法下载。",
+      "do": "撤销"
+    },
+    "vaultKeys": {
+      "title": "立即重新加密保险库？",
+      "what": "每个秘密都将使用最新的主密钥在后台重新加密。在此期间，所有功能正常运行。",
+      "do": "重新加密"
+    },
+    "importing": {
+      "title": "取消此导入？",
+      "what": "已发送的导入内容将被删除，不会导入任何内容。",
+      "do": "取消导入"
+    },
+    "memory": {
+      "title": "忘记此记忆？",
+      "what": "Bragnan 将不再知道此记忆，且无法恢复。",
+      "do": "忘记"
+    },
+    "document": {
+      "title": "忘记“{title}”？",
+      "what": "其文本以及 Bragnan 从中学习到的所有内容都将被删除，且无法恢复。",
+      "do": "忘记"
+    },
+    "topic": {
+      "title": "忘记主题“{name}”？",
+      "what": "其记忆和文档将随之一同删除，且无法恢复。您的消息将保留。",
+      "do": "忘记"
+    },
+    "correction": {
+      "title": "忘记此修正？",
+      "what": "Bragnan 将不再考虑此修正。您修正的内容将保持不变。",
+      "do": "忘记"
+    },
+    "planSignIn": {
+      "title": "断开“{name}”的连接？",
+      "what": "在您重新登录之前，其模型将无法在此处回答。",
+      "do": "断开"
+    },
+    "modelService": {
+      "title": "移除“{name}”？",
+      "what": "其密钥将被删除，模型将无法再回答。使用它们的服务将继续使用下一个模型。",
+      "do": "移除"
+    },
+    "pushDevice": {
+      "title": "移除 {name}？",
+      "what": "它将不再接收您的通知。如需再次接收，请在该设备上重新开启。",
+      "do": "移除"
+    },
+    "passkey": {
+      "title": "移除通行密钥“{name}”？",
+      "what": "您将无法再使用它登录 Bragnan。",
+      "do": "移除"
+    },
+    "invitationToMe": {
+      "title": "拒绝加入 {place} 的邀请？",
+      "what": "如需稍后加入，您需要再次被邀请。",
+      "do": "拒绝"
+    },
+    "leaving": {
+      "title": "离开 {place}？",
+      "what": "您将无法再看到其中共享的内容。如需回来，您需要再次被邀请。",
+      "do": "离开"
+    },
+    "member": {
+      "title": "移除 {name}？",
+      "what": "他们将无法再访问 {place}。",
+      "do": "移除"
+    },
+    "invitation": {
+      "title": "撤销此邀请？",
+      "what": "其链接将失效。",
+      "do": "撤销"
+    },
+    "permission": {
+      "title": "收回“{action}”权限？",
+      "what": "Bragnan 在执行此操作前会再次询问您。",
+      "do": "收回"
+    },
+    "session": {
+      "title": "退出此设备？",
+      "what": "使用该设备的用户需要重新登录。",
+      "do": "退出"
+    },
+    "signOn": {
+      "title": "取消关联此账户？",
+      "what": "您将无法再使用它登录 Bragnan。",
+      "do": "取消关联"
+    },
+    "taskList": {
+      "title": "删除列表“{name}”？",
+      "what": "其任务将移回收件箱。列表无法恢复。",
+      "do": "删除列表"
+    },
+    "taskLabel": {
+      "title": "删除标签“{name}”？",
+      "what": "它将从所有带有该标签的任务中移除。任务本身保留。",
+      "do": "删除标签"
+    },
+    "taskDependency": {
+      "title": "停止等待“{title}”？",
+      "what": "此任务可以在没有它的情况下开始。另一个任务保持不变。",
+      "do": "停止等待"
+    },
+    "taskLink": {
+      "title": "移除链接“{title}”？",
+      "what": "仅链接被移除，其指向的内容保持不变。",
+      "do": "移除"
+    },
+    "taskReminder": {
+      "title": "移除此提醒？",
+      "what": "您将不再在此时收到此任务的提醒。",
+      "do": "移除"
+    },
+    "training": {
+      "title": "立即停止“{name}”？",
+      "what": "它就此结束，已投入的时间将丢失。",
+      "do": "停止"
+    },
+    "platform": {
+      "title": "断开 {name} 的连接？",
+      "what": "Bragnan 将无法再从此处更新自身，直到您重新连接它。",
+      "do": "断开连接"
+    },
+    "virtualCard": {
+      "title": "关闭 {merchant} 的卡片？",
+      "what": "它将永久关闭：不再有任何付款通过它。",
+      "do": "关闭卡片"
+    },
+    "secretShare": {
+      "title": "停止与 {name} 共享？",
+      "what": "他们将不再看到此项目。如果他们已复制，请在对应的服务中更改它。",
+      "do": "停止共享"
+    },
+    "purchaseRule": {
+      "title": "移除 {merchant} 的规则？",
+      "what": "Bragnan 在再次购买前会询问您。",
+      "do": "移除"
+    },
+    "budget": {
+      "title": "删除此预算？",
+      "what": "支出将不再受其限制或监控。",
+      "do": "删除"
+    },
+    "price": {
+      "title": "删除 {model} 的价格？",
+      "what": "其后续回答的成本将按已知价格计算（如果有的话）。",
+      "do": "删除"
+    },
+    "kit": {
+      "title": "安装 {name}？",
+      "what": "将下载 {download}，并在该服务器上占用 {disk} 空间。",
+      "do": "安装"
+    },
+    "localModel": {
+      "title": "下载 {name}？",
+      "what": "将下载 {size}，并在该服务器上占用相同空间。",
+      "do": "下载"
+    },
+    "sandboxOn": {
+      "title": "开启“{name}”？",
+      "what": "它将立即为这里的所有人开启。",
+      "do": "开启"
+    },
+    "sandboxOff": {
+      "title": "关闭“{name}”？",
+      "what": "它将立即为这里的所有人关闭。当前正在使用它的功能可能会失败。",
+      "do": "关闭"
+    },
+    "modelsPartOn": {
+      "title": "安装本地模型？",
+      "what": "{platform} 将重新部署包含此部分的 Bragnan，并重新启动它。",
+      "do": "安装"
+    },
+    "modelsPartOff": {
+      "title": "卸载本地模型？",
+      "what": "{platform} 将重新部署不包含此部分的 Bragnan，并重新启动它。该服务器上的模型将无法再回答。",
+      "do": "卸载"
+    },
+    "ownAddress": {
+      "title": "关闭此地址？",
+      "what": "Bragnan 将不再在 {address} 响应。",
+      "do": "关闭"
+    },
+    "lateWork": {
+      "title": "立即停止？",
+      "what": "它将在当前位置结束。未完成的部分将丢失。",
+      "do": "停止"
+    }
   },
   "brief": {
     "title": "晨间简报",

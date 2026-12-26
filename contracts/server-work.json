@@ -17,6 +17,7 @@
     "backups.restore": 1800,
     "browser": 1800,
     "calendar.sync": 300,
+    "chat.receive": 300,
     "domains.recheck": 120,
     "files.migrate": 14400,
     "files.purge": 600,
