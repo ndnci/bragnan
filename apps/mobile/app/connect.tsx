@@ -20,7 +20,7 @@ import {
 } from "@bragnan/client";
 import { hasDemo } from "@/demo";
 import { allowHttp, useApp } from "@/state";
-import { Button, Card, Field, Note, Screen, Title } from "@/ui/kit";
+import { Button, Card, Field, Note, Notice, Screen, Title } from "@/ui/kit";
 import { useTheme } from "@/ui/theme";
 import { Text } from "@/ui/Text";
 
@@ -118,7 +118,7 @@ export default function Connect() {
       <Title>{t("title")}</Title>
       <Note>{t("intro")}</Note>
       <Field label={t("deviceName")} value={name} onChangeText={setName} maxLength={120} />
-      {error && <Note tone="danger">{error}</Note>}
+      {error && <Notice tone="danger">{error}</Notice>}
       {busy && <Note>{t("pairing")}</Note>}
 
       {mode === "menu" && (

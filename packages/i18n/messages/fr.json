@@ -8293,6 +8293,7 @@
       "thinking": "Son raisonnement",
       "steps": "{count, plural, one {# étape} other {# étapes}}",
       "stepFailed": "échec",
+      "stepFailedInfo": "Cette étape a répondu par une erreur.",
       "stepCut": "Trop long pour être affiché en entier : la suite est dans l’archive d’origine.",
       "attachmentAt": "Ce fichier se trouvait à {path}. Il n’a pas été importé.",
       "attachmentMissing": "L’archive ne contient que le nom de ce fichier."

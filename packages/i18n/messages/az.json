@@ -8293,6 +8293,7 @@
       "thinking": "Düşünmə gedişi",
       "steps": "{count, plural, one {# addım} other {# addım}}",
       "stepFailed": "alınmadı",
+      "stepFailedInfo": "Bu addım xəta ilə cavab verdi.",
       "stepCut": "Bütünü göstərmək üçün çox uzun: orijinal arxivdə qalanı var.",
       "attachmentAt": "Bu fayl {path} ünvanında idi. İdxal edilmədi.",
       "attachmentMissing": "Bu faylın yalnız adı arxivdədir."

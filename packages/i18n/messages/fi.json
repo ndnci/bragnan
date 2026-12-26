@@ -8293,6 +8293,7 @@
       "thinking": "Näin se päätteli",
       "steps": "{count, plural, one {# vaihe} other {# vaihetta}}",
       "stepFailed": "epäonnistui",
+      "stepFailedInfo": "Tämä vaihe vastasi virheellä.",
       "stepCut": "Liian pitkä näytettäväksi kokonaan: alkuperäisessä arkistossa on loput.",
       "attachmentAt": "Tämä tiedosto oli sijainnissa {path}. Sitä ei tuotu.",
       "attachmentMissing": "Vain tämän tiedoston nimi on arkistossa."

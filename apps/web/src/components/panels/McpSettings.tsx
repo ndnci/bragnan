@@ -23,6 +23,7 @@ import { ApiError } from "@bragnan/sdk";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { confirmAction } from "@/components/Confirm";
+import { Notice } from "@/components/Notice";
 import {
   goToSignIn,
   useAcceptMcpTools,
@@ -300,9 +301,9 @@ function ServerRow({ server: s }: { server: McpServer }) {
             </small>
           )}
           {s.status !== "ok" && s.status !== "review" && (
-            <small className="block text-[11px] text-red-600">
+            <Notice className="mt-1.5">
               {signedOut ? t("signIn.needed") : (failure(s.status, program) ?? t("errors.refused"))}
-            </small>
+            </Notice>
           )}
         </div>
         <Switch
@@ -478,11 +479,7 @@ function EditProgram({
       >
         <p className="m-0 text-xs text-muted">{t("variablesHint")}</p>
         <Variables vars={vars} onChange={setVars} />
-        {errs.env && (
-          <p className="m-0 text-xs text-red-600" role="alert">
-            {errs.env}
-          </p>
-        )}
+        {errs.env && <Notice role="alert">{errs.env}</Notice>}
         {(online || s.network) && (
           <DisabledReason reason={!online && !network ? t("networkOff") : null}>
             <Switch
@@ -637,11 +634,7 @@ function AddServer({
               onChange={(e) => setCommand(e.currentTarget.value)}
             />
             <Variables vars={vars} onChange={setVars} />
-            {errs.env && (
-              <p className="m-0 text-xs text-red-600" role="alert">
-                {errs.env}
-              </p>
-            )}
+            {errs.env && <Notice role="alert">{errs.env}</Notice>}
             {online && (
               <Switch
                 color="accent"

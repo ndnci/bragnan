@@ -8293,6 +8293,7 @@
       "thinking": "思考過程",
       "steps": "{count, plural, one {#つのステップ} other {#のステップ}}",
       "stepFailed": "失敗",
+      "stepFailedInfo": "このステップはエラーを返しました。",
       "stepCut": "全体を表示するには長すぎます。元のアーカイブに残りがあります。",
       "attachmentAt": "このファイルは {path} にありました。インポートされていません。",
       "attachmentMissing": "このファイルの名前のみがアーカイブにあります。"

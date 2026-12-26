@@ -8293,6 +8293,7 @@
       "thinking": "它的思考过程",
       "steps": "{count, plural, one {# 个步骤} other {# 个步骤}}",
       "stepFailed": "失败",
+      "stepFailedInfo": "此步骤回答时出现错误。",
       "stepCut": "内容过长无法完整显示：原始存档中包含其余部分。",
       "attachmentAt": "此文件位于 {path}。它未被导入。",
       "attachmentMissing": "存档中仅包含此文件的名称。"

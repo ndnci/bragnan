@@ -16,6 +16,10 @@ its Conventional Commits.
 - On Linux, the packages say who makes the app, its page and what it does, and software centers show its name, its icon and pictures of it once
   it is installed. Ubuntu still says “Potentially unsafe” of any `.deb` that is not from its store: the guide explains it.
 
+### Warnings and errors
+- Every warning and error is now shown the same way, on a background of its own with its mark, in the web app and on the phone, instead of
+  a small line of coloured text. On the phone, an error while forgetting a memory was shown in green, as if it had worked.
+
 ### Chat apps
 - **Matrix: a room that somebody else joined is no longer read.** After a third person joined a room linked to your Bragnan, what they wrote
   there could be taken for yours. Bragnan now asks who is in the room each time a message arrives.

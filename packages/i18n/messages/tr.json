@@ -8293,6 +8293,7 @@
       "thinking": "Nasıl düşündüğü",
       "steps": "{count, plural, one {# adım} other {# adım}}",
       "stepFailed": "başarısız",
+      "stepFailedInfo": "Bu adım bir hata ile yanıt verdi.",
       "stepCut": "Tamamını göstermek için çok uzun: kalanı orijinal arşivde.",
       "attachmentAt": "Bu dosya {path} konumundaydı. İçe aktarılmadı.",
       "attachmentMissing": "Arşivde bu dosyanın yalnızca adı var."

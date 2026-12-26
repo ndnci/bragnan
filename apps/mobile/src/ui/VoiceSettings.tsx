@@ -6,7 +6,7 @@ import { useTranslations } from "use-intl";
 import { hasVoice, providerName } from "@bragnan/client/providers";
 import { unwrap, type Schemas } from "@bragnan/sdk";
 import { useApi, useApp } from "@/state";
-import { Note, Row, Title, Toggle } from "./kit";
+import { Note, Notice, Row, Title, Toggle } from "./kit";
 import { Pick } from "./Pick";
 import { useTheme } from "./theme";
 import { Text } from "@/ui/Text";
@@ -104,7 +104,7 @@ export function VoiceSettings() {
           onChange={([id]) => id && change("provider", id)}
         />
       )}
-      {save.isError && <Note tone="danger">{tc("error")}</Note>}
+      {save.isError && <Notice tone="danger">{tc("error")}</Notice>}
       <Row>
         <Text style={{ flex: 1, color: theme.text, fontSize: 16 }}>{t("speakReplies")}</Text>
         <Toggle

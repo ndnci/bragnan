@@ -8293,6 +8293,7 @@
       "thinking": "How it thought",
       "steps": "{count, plural, one {# step} other {# steps}}",
       "stepFailed": "failed",
+      "stepFailedInfo": "This step answered with an error.",
       "stepCut": "Too long to show whole: the original archive has the rest.",
       "attachmentAt": "This file was at {path}. It was not imported.",
       "attachmentMissing": "Only the name of this file is in the archive."

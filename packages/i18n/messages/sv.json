@@ -8293,6 +8293,7 @@
       "thinking": "Så här resonerade den",
       "steps": "{count, plural, one {# steg} other {# steg}}",
       "stepFailed": "misslyckades",
+      "stepFailedInfo": "Detta steg svarade med ett fel.",
       "stepCut": "För långt för att visa hela: originalarkivet har resten.",
       "attachmentAt": "Denna fil fanns på {path}. Den importerades inte.",
       "attachmentMissing": "Endast namnet på denna fil finns i arkivet."

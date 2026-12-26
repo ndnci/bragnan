@@ -8293,6 +8293,7 @@
       "thinking": "Sådan ræsonnerede den",
       "steps": "{count, plural, one {# trin} other {# trin}}",
       "stepFailed": "mislykkedes",
+      "stepFailedInfo": "Dette trin svarede med en fejl.",
       "stepCut": "For langt til at vise det hele: det originale arkiv har resten.",
       "attachmentAt": "Denne fil var på {path}. Den blev ikke importeret.",
       "attachmentMissing": "Kun filens navn er i arkivet."

@@ -19,6 +19,7 @@ import { ApiError } from "@bragnan/sdk";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { confirmAction } from "@/components/Confirm";
+import { Notice } from "@/components/Notice";
 import { useCan } from "@/lib/access";
 import {
   goToSignIn,
@@ -203,9 +204,7 @@ function DriveRow({ drive: d, admin, googleFull }: { drive: Drive; admin: boolea
             {where && ` · ${where}`}
             {!own && d.owner_name && ` · ${t("sharedBy", { name: d.owner_name })}`}
           </small>
-          {status !== "active" && (
-            <small className="block text-[11px] text-red-600">{t(`help.${status}`)}</small>
-          )}
+          {status !== "active" && <Notice className="mt-1.5">{t(`help.${status}`)}</Notice>}
         </div>
       </div>
       <div className="flex items-center gap-1">
@@ -660,7 +659,7 @@ function ShareForm({ drive, onDone }: { drive: Drive; onDone: () => void }) {
           })}
         </ul>
       )}
-      {errs.workspaces && <p className="m-0 text-xs text-red-600">{errs.workspaces}</p>}
+      {errs.workspaces && <Notice role="alert">{errs.workspaces}</Notice>}
       <FormActions onCancel={onDone}>
         <SubmitButton
           disabled={workspaces.length === 0}
