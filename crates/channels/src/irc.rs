@@ -41,6 +41,8 @@ pub static ABOUT: About = About {
     stop: "unlink",
     slash: "",
     files: false,
+    groups: false,
+    topics: "",
     window_hours: None,
     batches: false,
     buttons: false,
@@ -281,7 +283,7 @@ impl Session {
 
 /// What a line read during a conversation means.
 enum Seen {
-    Message(Inbound),
+    Message(Box<Inbound>),
     /// A person wrote without being signed in to an account.
     Anonymous(String),
     Nothing,
@@ -477,7 +479,8 @@ impl Irc {
             ),
         };
         let text = text.trim();
-        Seen::Message(Inbound {
+        Seen::Message(Box::new(Inbound {
+            at: crate::At::default(),
             update_id,
             from: account.to_owned(),
             lang: None,
@@ -489,7 +492,7 @@ impl Irc {
                     text: text.to_owned(),
                 }
             },
-        })
+        }))
     }
 
     /// Asks a person who wrote without an account to sign in, once an hour at most.
@@ -550,7 +553,7 @@ impl Irc {
                 break;
             };
             match self.take(s, line).await? {
-                Seen::Message(m) => out.push(m),
+                Seen::Message(m) => out.push(*m),
                 Seen::Anonymous(nick) => self.ask_to_sign_in(s, &nick).await?,
                 Seen::Nothing => {}
             }
@@ -585,7 +588,7 @@ impl Irc {
                 // RPL_ENDOFWHOIS, or no such nickname.
                 "318" | "401" if same_name(line.param(1), &nick) => break,
                 _ => match self.take(s, line).await? {
-                    Seen::Message(m) => s.pending.push(m),
+                    Seen::Message(m) => s.pending.push(*m),
                     Seen::Anonymous(n) => self.ask_to_sign_in(s, &n).await?,
                     Seen::Nothing => {}
                 },
@@ -791,6 +794,7 @@ mod tests {
         assert_eq!(
             got,
             vec![Inbound {
+                at: crate::At::default(),
                 update_id: "ada:m1".into(),
                 from: "ada".into(),
                 lang: None,

@@ -39,6 +39,7 @@
     "./modelTrouble": "./src/modelTrouble.ts",
     "./requestLimits": "./src/requestLimits.ts",
     "./thinking": "./src/thinking.ts",
+    "./urgent": "./src/urgent.ts",
     "./speech": "./src/speech.ts",
     "./support": "./src/support.ts",
     "./providers": "./src/providers.ts",

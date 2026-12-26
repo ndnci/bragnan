@@ -193,7 +193,7 @@ async fn what_happens_in_a_service_starts_an_automation_once() {
     tx.commit().await.unwrap();
     assert!(get(&db, ada, a.id).await.follows.unwrap().0.seen_at.is_none());
     let mut tx = db.scoped(ada).await.unwrap();
-    servers::delete(&mut tx, ada, server).await.unwrap();
+    servers::delete(&mut tx, ada, "user", server).await.unwrap();
     tx.commit().await.unwrap();
     assert!(get(&db, ada, a.id).await.follows.is_none());
     assert_eq!(

@@ -237,6 +237,7 @@ impl Lab {
             programs: vec![Allowed { path: shell(), ask }],
             screen: Some(ask),
             hands: Some(ask),
+            sites: vec![],
         }
     }
 
@@ -508,6 +509,7 @@ async fn an_instance_that_widens_the_rights_gets_nothing_more() {
         programs: vec![],
         screen: None,
         hands: None,
+        sites: vec![],
     };
     sqlx::query("UPDATE computers SET rights = $1")
         .bind(sqlx::types::Json(&all))

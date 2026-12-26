@@ -1723,6 +1723,7 @@
       "not_automatic": "Bragnan kan inte göra detta själv här: följ stegen som visas.",
       "model_choice_off": "Val av modell är avstängt här.",
       "thinking_off": "Att välja hur mycket Bragnan tänker är avstängt här.",
+      "urgent_off": "Brådskande förfrågningar är avstängda (Min Bragnan, Assistent).",
       "model_not_allowed": "Denna modell kan inte väljas här.",
       "model_unavailable": "Denna modells leverantör kan inte längre användas.",
       "model_unknown": "Denna leverantör erbjuder inte denna modell.",
@@ -1813,6 +1814,11 @@
     "pausing": "Pausar…",
     "resume": "Återuppta",
     "paused": "Pausad. Återuppta när du är redo.",
+    "resumeNow": "Fortsätt nu",
+    "givesWay": "En brådskande förfrågan går först: ”{request}”. Denna går vidare av sig själv efter den.",
+    "givesWayUnnamed": "En brådskande förfrågan går först. Denna går vidare av sig själv efter den.",
+    "waitsFor": "Väntar på resultatet av ”{request}” och fortsätter sedan av sig själv.",
+    "waitsForUnnamed": "Väntar på resultatet av en annan förfrågan och fortsätter sedan av sig själv.",
     "plan": "Plan",
     "planStatus": {
       "pending": "att göra",
@@ -2043,7 +2049,11 @@
       "file": "Öppna filen",
       "app": "Öppna appen",
       "api": "Öppna API:erna",
-      "workshop": "Öppna verkstaden"
+      "workshop": "Öppna verkstaden",
+      "training": "Öppna träningen",
+      "teaching": "Öppna vad den lärde sig",
+      "robot": "Öppna roboten",
+      "run": "Öppna förfrågan"
     },
     "created": {
       "title": "Det som skapades",
@@ -2905,6 +2915,45 @@
       "forgetAll": "Glöm allt",
       "forgetAllConfirm": "{count, plural, one {Bragnan glömmer den här rättelsen. Det du rättade förblir som det är.} other {Bragnan glömmer de här {count} rättelserna. Det du rättade förblir som det är.}}",
       "more": "Visa alla {count}"
+    }
+  },
+  "urgent": {
+    "title": "Brådskande",
+    "hint": {
+      "all": "Dina andra förfrågningar stannar där de är och går vidare av sig själva efter denna.",
+      "needed": "Några av dina andra förfrågningar stannar om denna inte har någon plats och går vidare av sig själva efter den.",
+      "off": "Du har stängt av brådskande förfrågningar (Min Bragnan, Assistent)."
+    },
+    "remove": "Inte brådskande",
+    "mark": "Gör den brådskande",
+    "unmark": "Inte längre brådskande",
+    "setting": {
+      "title": "Brådskande förfrågningar",
+      "about": "När du markerar en förfrågan som brådskande låter dina andra förfrågningar den gå först: de stannar mellan två steg, behåller vad de gjorde och går vidare av sig själva när den är klar, eller medan den väntar på dig.",
+      "label": "Vilka som stannar",
+      "all": {
+        "name": "Alla mina andra förfrågningar",
+        "about": "Bragnan arbetar endast med den brådskande förfrågan."
+      },
+      "needed": {
+        "name": "Endast så många som behövs",
+        "about": "De stannar endast när det inte finns någon plats kvar för den brådskande förfrågan. Automatiseringar stannar först."
+      },
+      "off": {
+        "name": "Inga: inga brådskande förfrågningar",
+        "about": "Ingen förfrågan kan markeras som brådskande."
+      }
+    }
+  },
+  "together": {
+    "handedBy": "Överlämnad av <link>”{request}”</link>",
+    "handedByUnnamed": "Överlämnad av en annan av dina förfrågningar",
+    "setting": {
+      "title": "Förfrågningar som arbetar tillsammans",
+      "about": "Dina förfrågningar kan se varandra, berätta för varandra vad de hittade, vänta på varandra och lämna över ett arbete till en ny förfrågan. Du ser allt i deras steg. Privata förfrågningar hålls åtskilda.",
+      "label": "Mina förfrågningar arbetar tillsammans",
+      "help": "Av: varje förfrågan arbetar ensam.",
+      "offHere": "En administratör har stängt av detta för alla."
     }
   },
   "tasksAlone": {
@@ -4220,6 +4269,7 @@
     },
     "trigger": {
       "user": "Frågad av dig",
+      "request": "Överlämnad av en annan förfrågan",
       "automation": "Automatisering",
       "system": "System",
       "channel": "Chattapp",
@@ -6797,6 +6847,38 @@
         "placeholder": "Som {channel} anger det",
         "invalid": "{channel} accepterar inte denna destination."
       }
+    },
+    "places": {
+      "title": "Grupper och ämnen",
+      "intro": "Varje grupp, och varje ämne i den, är en egen konversation med samma assistent och samma minne.",
+      "connect": "Anslut en grupp",
+      "add": "Lägg till {address} i din grupp på {channel}.",
+      "addAccount": "Lägg till denna servers konto i din grupp på {channel}.",
+      "write": "Skriv {command} i gruppen.",
+      "shows": "Gruppen visas här inom några sekunder.",
+      "hears": {
+        "telegram": "För att få svar där utan att nämna din assistent, gör dess bot till administratör för gruppen.",
+        "discord": "För att få svar där utan att nämna din assistent, aktiverar en administratör för denna server ”Message Content Intent” i Discord Developer Portal."
+      },
+      "everybody": "I en grupp svarar din assistent bara dig, men alla där kan läsa dess svar: dina uppgifter, din kalender eller dina filer också, om du frågar efter dem där.",
+      "unnamed": "Grupp utan namn",
+      "unnamedTopic": "Ämne utan namn",
+      "outside": "Utanför alla ämnen",
+      "private": "I din privata chatt",
+      "since": "Ansluten {date}",
+      "used": "Senaste meddelande {date}",
+      "answers": "Vad din assistent svarar",
+      "all": "Varje meddelande",
+      "allHint": "Allt du skriver där.",
+      "mention": "Endast när den nämns",
+      "mentionHint": "Det som nämner den, svarar på den, eller är ett kommando.",
+      "disconnect": "Koppla från",
+      "disconnectConfirm": "Koppla från {group}? Din assistent slutar svara där. Det som sagts finns kvar i appen.",
+      "disconnected": "Grupp frånkopplad.",
+      "subjects": "Vilket ämne i ditt minne var och en handlar om:",
+      "subjectOf": "Ämne i ditt minne för {topic}",
+      "found": "Hittas för varje förfrågan",
+      "foundHint": "Din assistent hittar ämnet själv."
     }
   },
   "apis": {
@@ -10269,6 +10351,10 @@
       "create_reminder": "Ställ in en påminnelse",
       "create_task": "Skapa en uppgift",
       "delegate": "Delegera en deluppgift",
+      "other_requests": "Se dina andra förfrågningar",
+      "tell_request": "Meddelande mellan förfrågningar",
+      "wait_for_request": "Vänta på en annan förfrågan",
+      "hand_over": "Lämna över arbete till en ny förfrågan",
       "delete_task": "Ta bort en uppgift",
       "take_task": "Ta en uppgift för att göra den själv",
       "drive_delete": "Ta bort från onlinelagring",
@@ -10412,6 +10498,10 @@
       "create_reminder": "Påminner dig om något vid en given tidpunkt, en gång eller regelbundet.",
       "create_task": "Lägger till en uppgift, med ett datum, en prioritet, en lista eller en påminnelse.",
       "delegate": "Ger en del av arbetet till en hjälpare, med samma behörigheter.",
+      "other_requests": "Tittar på vad dina andra förfrågningar gör, eller vad de hittade.",
+      "tell_request": "Berättar för en annan av dina förfrågningar något den behöver.",
+      "wait_for_request": "Väntar på att en annan av dina förfrågningar ska avslutas och använder sedan dess resultat.",
+      "hand_over": "Startar en ny förfrågan för ett arbete, med eget kort.",
       "delete_task": "Tar bort en uppgift och dess underuppgifter permanent.",
       "take_task": "Påbörjar en av dina uppgifter på egen hand, efter att du godkänt den.",
       "drive_delete": "Tar bort en fil eller mapp från en enhet; frågar dig varje gång.",
@@ -10555,6 +10645,10 @@
       "create_reminder": "Påminner dig om något vid den tid du anger, en gång eller varje dag, vardag, vecka eller månad. Den kommer under Påminnelser, och på din telefon och chattar när de är anslutna.",
       "create_task": "Lägger till en uppgift för dig, med anteckningar, ett datum, en prioritet, en lista, etiketter, en påminnelse eller en överordnad uppgift. En uppgift du inte bad om är bara föreslagen: den väntar i din inkorg tills du accepterar den.",
       "delegate": "Ger en oberoende del av en större uppgift till en hjälpare, för att arbeta med den separat. Hjälparen har samma behörigheter, aldrig mer, och kan inte be dig godkänna något.",
+      "other_requests": "Ger listan över dina förfrågningar som pågår eller avslutats under det senaste dygnet: deras titel, vad du frågade och var de är. Den läser endast dina egna förfrågningar, aldrig privata, och ändrar ingenting.",
+      "tell_request": "Lägger till några ord till en annan av dina pågående förfrågningar, som läser dem före nästa steg: något som hittats, en fil som skapats, ett beslut du tagit. Du ser meddelandet i båda förfrågningarnas steg. Det är endast information: det beordrar ingenting, tillåter ingenting du inte redan tillåtit, och ett lösenord eller en nyckel avvisas. En förfrågan skickar högst 10 meddelanden.",
+      "wait_for_request": "Pausar denna förfrågan tills en annan av dina avslutas, som standard en timme och högst ett dygn, och läser sedan dess svar. Det kostar inget under tiden, och ”Fortsätt nu” avslutar väntan. Två förfrågningar väntar aldrig på varandra.",
+      "hand_over": "Startar en annan av dina förfrågningar för arbete som står för sig själv, med den modell, det djup och den brådska du valde för denna. Den har ett eget kort: du följer den, stoppar den eller svarar den som vilken annan som helst, och den frågar dig om samma saker. En förfrågan lämnar över högst 5 arbeten, en överlämnad förfrågan lämnar inget vidare, och en med egen budget behåller sitt arbete.",
       "delete_task": "Tar bort en uppgift och dess underuppgifter för gott: de kan inte återställas. Att markera en uppgift som avbruten behåller den istället.",
       "take_task": "Tar en av dina uppgifter för att utföra den på egen hand, så snart som möjligt eller på förfallodagen. Du godkänner varje uppgift innan den tas. Varje uppgift är en förfrågan till din modell och räknas i din budget; det som kräver ditt godkännande längs vägen frågar dig fortfarande. Den markerar aldrig uppgiften som klar: du läser resultatet först. En automatisering, eller en uppgift som utförs på egen hand, kan inte ta en annan uppgift.",
       "drive_delete": "Tar bort en fil eller en mapp från en ansluten enhet. Google Drive, OneDrive och Dropbox behåller den i sin papperskorg; WebDAV, Nextcloud och S3 tar bort den för gott. Den frågar dig varje gång.",
@@ -10808,7 +10902,7 @@
       },
       "telegram": {
         "name": "Telegram",
-        "about": "En bot som personer skriver till, privat.",
+        "about": "En bot som folk skriver till, privat, i sina grupper och i ämnen.",
         "open": "BotFather",
         "steps": [
           "I Telegram, skriv till @BotFather och skicka /newbot.",
@@ -10816,7 +10910,9 @@
         ],
         "bot_token": "Bot-token",
         "webhook_secret": "Webhook-hemlighet",
-        "webhook_secretHint": "Endast för en server som är nåbar från internet: Telegram levererar då meddelanden till den, signerade med denna hemlighet (16 till 256 bokstäver, siffror, - eller _). När tom frågar Bragnan Telegram efter nya meddelanden själv, vilket fungerar överallt."
+        "webhook_secretHint": "Endast för en server som är nåbar från internet: Telegram levererar då meddelanden till den, signerade med denna hemlighet (16 till 256 bokstäver, siffror, - eller _). När tom frågar Bragnan Telegram efter nya meddelanden själv, vilket fungerar överallt.",
+        "topics": "Ämnen i privata chattar",
+        "topicsHint": "I den privata chatten med boten kan folk öppna ämnen, var och en en egen konversation, och aviseringar kommer i det ämne de handlar om. Oändrat förblir det som inställt med BotFather."
       },
       "whatsapp": {
         "name": "WhatsApp",
@@ -10846,8 +10942,9 @@
         "open": "Utvecklarportal",
         "steps": [
           "I Discord Developer Portal, skapa en applikation, öppna Bot och kopiera dess token hit.",
-          "Under Installation, lägg till boten på en server där de som ska använda den är med: Discord tillåter bara att de skriver till en bot de delar server med.",
-          "Bragnan håller en anslutning till Discord öppen själv: inget behöver nå denna server från internet."
+          "Under Installation, lägg till boten på en server där de som ska använda den är: Discord låter dem bara skriva till en bot de delar server med.",
+          "Bragnan håller själv en anslutning till Discord öppen: inget behöver nå denna server från internet.",
+          "För att låta den svara i kanalerna på en server utan att nämnas, aktivera Message Content Intent under Bot. Utan den läser den bara det som nämner den där."
         ],
         "bot_token": "Bot-token"
       },
@@ -10856,9 +10953,9 @@
         "about": "En app i din arbetsyta som folk skriver till i dess flik Meddelanden.",
         "open": "Slack-appar",
         "steps": [
-          "Skapa en app på Slack och aktivera Socket Mode: kopiera appnivå-token som skapas, med connections:write, hit.",
-          "I OAuth & Permissions, lägg till bot-scopes chat:write, im:history, files:write och users:read, installera appen och kopiera dess bot-token hit.",
-          "I App Home, aktivera fliken Meddelanden. I Event Subscriptions, prenumerera boten på message.im. Aktivera Interactivity."
+          "Skapa en app på Slack och aktivera Socket Mode: kopiera app-nivå-token den skapar, med connections:write, hit.",
+          "I OAuth & Permissions, lägg till bot-scopes chat:write, im:history, files:read, files:write och users:read, och för kanaler app_mentions:read, channels:history, groups:history, channels:read och groups:read. Installera appen och kopiera dess bot-token hit.",
+          "I App Home, aktivera fliken Messages. I Event Subscriptions, prenumerera boten på message.im, och för kanaler på app_mention, message.channels och message.groups. Aktivera Interactivity."
         ],
         "bot_token": "Bot-token",
         "bot_tokenHint": "Börjar med xoxb-.",
@@ -11527,6 +11624,12 @@
         "build_cpusHint": "Hur snabbt en app byggs.",
         "build_work_mb": "Diskutrymme för ett bygge",
         "build_work_mbHint": "Töms när bygget är klart."
+      },
+      "feature_requests_together": {
+        "name": "Förfrågningar som arbetar tillsammans",
+        "about": "En persons förfrågningar ser varandra, berättar för varandra vad de hittade, väntar på varandra och lämnar över arbete till en ny förfrågan. Aldrig från en person till en annan, och aldrig med privata förfrågningar.",
+        "value_on": "På: varje person kan stänga av det för sina egna förfrågningar",
+        "value_off": "Av: varje förfrågan arbetar ensam"
       },
       "feature_openai_api": {
         "name": "Andra program pratar med Bragnan som med en modell",

@@ -33,6 +33,8 @@ pub static ABOUT: About = About {
     stop: "unlink",
     slash: "",
     files: true,
+    groups: false,
+    topics: "",
     window_hours: None,
     batches: false,
     buttons: true,
@@ -187,6 +189,7 @@ impl GoogleChat {
             _ => return None,
         };
         Some(Inbound {
+            at: crate::At::default(),
             update_id,
             from: from.to_owned(),
             lang,

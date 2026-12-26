@@ -1723,6 +1723,7 @@
       "not_automatic": "Bragnan non può farlo da sé qui: segui i passaggi indicati.",
       "model_choice_off": "La scelta del modello è disattivata qui.",
       "thinking_off": "La scelta di quanto Bragnan pensa è disattivata qui.",
+      "urgent_off": "Le richieste urgenti sono disattivate (Il mio Bragnan, Assistente).",
       "model_not_allowed": "Questo modello non può essere scelto qui.",
       "model_unavailable": "Il fornitore di questo modello non può più essere usato.",
       "model_unknown": "Questo fornitore non offre questo modello.",
@@ -1813,6 +1814,11 @@
     "pausing": "In pausa…",
     "resume": "Riprendi",
     "paused": "In pausa. Riprendi quando vuoi.",
+    "resumeNow": "Procedi ora",
+    "givesWay": "Una richiesta urgente va prima: «{request}». Questa procede da sola dopo di essa.",
+    "givesWayUnnamed": "Una richiesta urgente va prima. Questa procede da sola dopo.",
+    "waitsFor": "Attende il risultato di «{request}», poi prosegue da sola.",
+    "waitsForUnnamed": "Attende il risultato di un'altra richiesta, poi prosegue da sola.",
     "plan": "Piano",
     "planStatus": {
       "pending": "da fare",
@@ -2043,7 +2049,11 @@
       "file": "Apri il file",
       "app": "Apri l'app",
       "api": "Apri le API",
-      "workshop": "Apri l'officina"
+      "workshop": "Apri l'officina",
+      "training": "Apri l'addestramento",
+      "teaching": "Apri ciò che ha imparato",
+      "robot": "Apri il robot",
+      "run": "Apri la richiesta"
     },
     "created": {
       "title": "Cosa è stato creato",
@@ -2905,6 +2915,45 @@
       "forgetAll": "Dimentica tutto",
       "forgetAllConfirm": "{count, plural, one {Bragnan dimentica questa correzione. Quello che hai corretto rimane com'è.} other {Bragnan dimentica queste {count} correzioni. Quello che hai corretto rimane com'è.}}",
       "more": "Mostra tutto ({count})"
+    }
+  },
+  "urgent": {
+    "title": "Urgente",
+    "hint": {
+      "all": "Le tue altre richieste si fermano dove sono e procedono da sole dopo questa.",
+      "needed": "Alcune delle tue altre richieste si fermano se questa non ha spazio, e procedono da sole dopo di essa.",
+      "off": "Hai disattivato le richieste urgenti (Il mio Bragnan, Assistente)."
+    },
+    "remove": "Non urgente",
+    "mark": "Rendila urgente",
+    "unmark": "Non più urgente",
+    "setting": {
+      "title": "Richieste urgenti",
+      "about": "Quando contrassegni una richiesta come urgente, le tue altre richieste la lasciano passare prima: si fermano tra due passaggi, mantengono ciò che hanno fatto e procedono da sole una volta completata, o mentre ti aspetta.",
+      "label": "Quali si fermano",
+      "all": {
+        "name": "Tutte le mie altre richieste",
+        "about": "Bragnan lavora solo sulla richiesta urgente."
+      },
+      "needed": {
+        "name": "Solo quelle necessarie",
+        "about": "Si fermano solo quando non c'è più spazio per la richiesta urgente. Le automazioni si fermano per prime."
+      },
+      "off": {
+        "name": "Nessuna: nessuna richiesta urgente",
+        "about": "Nessuna richiesta può essere contrassegnata come urgente."
+      }
+    }
+  },
+  "together": {
+    "handedBy": "Affidata da <link>«{request}»</link>",
+    "handedByUnnamed": "Affidata da un'altra delle tue richieste",
+    "setting": {
+      "title": "Richieste che lavorano insieme",
+      "about": "Le tue richieste possono vedersi a vicenda, dirsi ciò che hanno trovato, aspettarsi l'un l'altra e consegnare un lavoro a una nuova richiesta. Vedi tutto nei loro passaggi. Le richieste private rimangono separate.",
+      "label": "Le mie richieste lavorano insieme",
+      "help": "Disattivato, ogni richiesta lavora da sola.",
+      "offHere": "Un amministratore ha disattivato questa opzione per tutti."
     }
   },
   "tasksAlone": {
@@ -4220,6 +4269,7 @@
     },
     "trigger": {
       "user": "Chiesta da te",
+      "request": "Affidata da un'altra richiesta",
       "automation": "Automazione",
       "system": "Sistema",
       "channel": "App di chat",
@@ -6797,6 +6847,38 @@
         "placeholder": "Come lo fornisce {channel}",
         "invalid": "{channel} non accetta questa destinazione."
       }
+    },
+    "places": {
+      "title": "Gruppi e argomenti",
+      "intro": "Ogni gruppo, e ogni argomento al suo interno, è una conversazione a sé stante, con lo stesso assistente e la stessa memoria.",
+      "connect": "Collega un gruppo",
+      "add": "Aggiungi {address} al tuo gruppo su {channel}.",
+      "addAccount": "Aggiungi l'account di questo server al tuo gruppo su {channel}.",
+      "write": "Scrivi {command} nel gruppo.",
+      "shows": "Il gruppo appare qui entro pochi secondi.",
+      "hears": {
+        "telegram": "Per ricevere risposte lì senza menzionare il tuo assistente, rendi il suo bot amministratore del gruppo.",
+        "discord": "Per ricevere risposte lì senza menzionare il tuo assistente, un amministratore di questo server attiva «Message Content Intent» nel portale per sviluppatori di Discord."
+      },
+      "everybody": "In un gruppo, il tuo assistente risponde solo a te, ma tutti i presenti possono leggere le sue risposte: anche le tue attività, il tuo calendario o i tuoi file, se li richiedi lì.",
+      "unnamed": "Gruppo senza nome",
+      "unnamedTopic": "Argomento senza nome",
+      "outside": "Al di fuori di qualsiasi argomento",
+      "private": "Nella tua chat privata",
+      "since": "Connesso {date}",
+      "used": "Ultimo messaggio {date}",
+      "answers": "Cosa risponde il tuo assistente",
+      "all": "Ogni messaggio",
+      "allHint": "Tutto ciò che scrivi lì.",
+      "mention": "Solo quando menzionato",
+      "mentionHint": "Ciò che lo menziona, gli risponde o è un comando.",
+      "disconnect": "Disconnetti",
+      "disconnectConfirm": "Disconnettere {group}? Il tuo assistente smette di rispondere lì. Quanto detto rimane nell'app.",
+      "disconnected": "Gruppo disconnesso.",
+      "subjects": "A quale argomento della tua memoria si riferisce ciascuno:",
+      "subjectOf": "Argomento della tua memoria per {topic}",
+      "found": "Trovato per ogni richiesta",
+      "foundHint": "Il tuo assistente trova l'argomento da solo."
     }
   },
   "apis": {
@@ -10269,6 +10351,10 @@
       "create_reminder": "Impostare un promemoria",
       "create_task": "Creare un’attività",
       "delegate": "Delegare una sottoattività",
+      "other_requests": "Vedi le tue altre richieste",
+      "tell_request": "Messaggio tra richieste",
+      "wait_for_request": "Aspetta un'altra richiesta",
+      "hand_over": "Affida un lavoro a una nuova richiesta",
       "delete_task": "Eliminare un’attività",
       "take_task": "Prendi un'attività per farla da solo",
       "drive_delete": "Eliminare da un archivio cloud",
@@ -10412,6 +10498,10 @@
       "create_reminder": "Ti ricorda qualcosa all’ora indicata, una volta o regolarmente.",
       "create_task": "Aggiunge un’attività, con data, priorità, elenco o promemoria.",
       "delegate": "Affida una parte del lavoro a un aiutante, con gli stessi permessi.",
+      "other_requests": "Guarda cosa stanno facendo le tue altre richieste, o cosa hanno trovato.",
+      "tell_request": "Dice a un'altra delle tue richieste qualcosa di cui ha bisogno.",
+      "wait_for_request": "Aspetta che un'altra delle tue richieste finisca, poi usa il suo risultato.",
+      "hand_over": "Avvia una nuova richiesta per un lavoro, con la propria scheda.",
       "delete_task": "Elimina definitivamente un’attività e le sue sottoattività.",
       "take_task": "Avvia automaticamente una delle tue attività, dopo la tua approvazione.",
       "drive_delete": "Elimina un file o una cartella di un archivio cloud; chiede ogni volta.",
@@ -10555,6 +10645,10 @@
       "create_reminder": "Ti ricorda qualcosa all’ora che indichi, una volta oppure ogni giorno, giorno feriale, settimana o mese. Arriva in Promemoria, e sul telefono e nelle chat se sono collegati.",
       "create_task": "Aggiunge un’attività per te, con note, data, priorità, elenco, etichette, promemoria o attività principale. Un’attività che non hai chiesto viene solo proposta: aspetta il tuo consenso nella posta in arrivo.",
       "delegate": "Affida una parte indipendente di un lavoro più grande a un aiutante, che se ne occupa a parte. Ha gli stessi permessi, mai di più, e non può chiederti di approvare nulla.",
+      "other_requests": "Fornisce l'elenco delle tue richieste in corso o terminate nell'ultimo giorno: il loro titolo, cosa hai chiesto e dove si trovano. Legge solo le tue richieste, mai quelle private, e non modifica nulla.",
+      "tell_request": "Aggiunge alcune parole a un'altra delle tue richieste in corso, che le legge prima del suo passo successivo: qualcosa trovato, un file creato, una decisione presa. Vedi il messaggio nei passaggi di entrambe. È solo informazione: non ordina nulla, non permette nulla che tu non abbia permesso, e una password o una chiave viene rifiutata. Una richiesta invia al massimo 10 messaggi.",
+      "wait_for_request": "Mette in pausa questa richiesta fino a quando un'altra delle tue termina, un'ora per impostazione predefinita e al massimo un giorno, poi legge la sua risposta. Nel frattempo non costa nulla, e «Procedi ora» termina l'attesa. Due richieste non si aspettano mai a vicenda.",
+      "hand_over": "Avvia un'altra delle tue richieste per un lavoro autonomo, con il modello, la profondità e l'urgenza che hai scelto per questa. Ha la sua scheda: la segui, la interrompi o le rispondi come qualsiasi altra, e ti chiede le stesse cose. Una richiesta consegna al massimo 5 lavori, una richiesta consegnata non consegna nulla, e una con il proprio budget mantiene il suo lavoro.",
       "delete_task": "Elimina per sempre un’attività e le sue sottoattività: non si possono recuperare. Segnare un’attività come annullata, invece, la conserva.",
       "take_task": "Prende una delle tue attività per eseguirla da solo, il prima possibile o nel giorno di scadenza. Approvi ciascuna prima che venga presa. Ogni attività è una richiesta al tuo modello e conta nel tuo budget; ciò che necessita del tuo consenso lungo il percorso ti viene comunque chiesto. Non segna mai l'attività come completata: leggi prima il risultato. Un'automazione o un'attività in esecuzione da sola non può prenderne un'altra.",
       "drive_delete": "Elimina un file o una cartella di un archivio cloud collegato. Google Drive, OneDrive e Dropbox lo tengono nel cestino; WebDAV, Nextcloud e S3 lo eliminano per sempre. Ti chiede ogni volta.",
@@ -10808,7 +10902,7 @@
       },
       "telegram": {
         "name": "Telegram",
-        "about": "Un bot a cui ognuno scrive in privato.",
+        "about": "Un bot a cui le persone scrivono, in privato, nei loro gruppi e negli argomenti.",
         "open": "BotFather",
         "steps": [
           "In Telegram, scrivi a @BotFather e invia /newbot.",
@@ -10816,7 +10910,9 @@
         ],
         "bot_token": "Token del bot",
         "webhook_secret": "Segreto del webhook",
-        "webhook_secretHint": "Solo per un server raggiungibile da internet: Telegram gli consegna allora i messaggi, firmati con questo segreto (da 16 a 256 lettere, cifre, - o _). Vuoto, Bragnan chiede da sé i nuovi messaggi a Telegram, cosa che funziona ovunque."
+        "webhook_secretHint": "Solo per un server raggiungibile da internet: Telegram gli consegna allora i messaggi, firmati con questo segreto (da 16 a 256 lettere, cifre, - o _). Vuoto, Bragnan chiede da sé i nuovi messaggi a Telegram, cosa che funziona ovunque.",
+        "topics": "Argomenti nelle chat private",
+        "topicsHint": "Nella chat privata con il bot, le persone possono aprire argomenti, ciascuno una conversazione a sé stante, e le notifiche arrivano nell'argomento a cui si riferiscono. Se non modificato, rimane come impostato con BotFather."
       },
       "whatsapp": {
         "name": "WhatsApp",
@@ -10845,9 +10941,10 @@
         "about": "Un bot a cui le persone scrivono in messaggi diretti. Devono condividere un server con esso.",
         "open": "Portale sviluppatori",
         "steps": [
-          "Nel Portale sviluppatori di Discord, crea un'applicazione, apri Bot e copia il suo token qui.",
-          "In Installazione, aggiungi il bot a un server in cui si trovano le persone che lo utilizzeranno: Discord permette loro di scrivere solo a un bot con cui condividono un server.",
-          "Bragnan mantiene aperta una connessione a Discord da solo: nulla deve raggiungere questo server da Internet."
+          "Nel portale per sviluppatori di Discord, crea un'applicazione, apri Bot e copia qui il suo token.",
+          "In Installazione, aggiungi il bot a un server in cui si trovano le persone che lo utilizzeranno: Discord consente loro di scrivere solo a un bot con cui condividono un server.",
+          "Bragnan mantiene aperta una connessione a Discord da solo: nulla deve raggiungere questo server da internet.",
+          "Per fargli rispondere nei canali di un server senza essere menzionato, attiva Message Content Intent in Bot. Senza di esso, legge solo ciò che lo menziona lì."
         ],
         "bot_token": "Token del bot"
       },
@@ -10856,9 +10953,9 @@
         "about": "Un'app del tuo workspace a cui le persone scrivono nella scheda Messaggi.",
         "open": "App Slack",
         "steps": [
-          "Crea un'app su Slack e attiva la Modalità Socket: copia qui il token a livello di app che crea, con connections:write.",
-          "In OAuth e Autorizzazioni, aggiungi gli ambiti del bot chat:write, im:history, files:write e users:read, installa l'app e copia qui il suo token del bot.",
-          "In App Home, attiva la scheda Messaggi. In Sottoscrizioni eventi, iscrivi il bot a message.im. Attiva l'interattività."
+          "Crea un'app su Slack e attiva la modalità Socket: copia qui il token a livello di app che genera, con connections:write.",
+          "In OAuth e Autorizzazioni, aggiungi gli ambiti del bot chat:write, im:history, files:read, files:write e users:read, e per i canali app_mentions:read, channels:history, groups:history, channels:read e groups:read. Installa l'app e copia qui il suo token del bot.",
+          "In Home dell'app, attiva la scheda Messaggi. In Sottoscrizioni eventi, iscrivi il bot a message.im e per i canali a app_mention, message.channels e message.groups. Attiva l'interattività."
         ],
         "bot_token": "Token del bot",
         "bot_tokenHint": "Inizia con xoxb-.",
@@ -11527,6 +11624,12 @@
         "build_cpusHint": "Quanto velocemente viene creata un'app.",
         "build_work_mb": "Spazio su disco di una build",
         "build_work_mbHint": "Viene svuotato quando la build termina."
+      },
+      "feature_requests_together": {
+        "name": "Richieste che lavorano insieme",
+        "about": "Le richieste di una persona si vedono a vicenda, si dicono ciò che hanno trovato, si aspettano l'un l'altra e consegnano il lavoro a una nuova richiesta. Mai da una persona all'altra, e mai con richieste private.",
+        "value_on": "Attivo: ogni persona può disattivarlo per le proprie richieste",
+        "value_off": "Spento: ogni richiesta lavora da sola"
       },
       "feature_openai_api": {
         "name": "Altri programmi parlano con Bragnan come con un modello",

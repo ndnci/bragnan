@@ -25,7 +25,7 @@ its Conventional Commits.
   read that the site did not open.
 
 ### Chat apps
-- **Matrix: a room that somebody else joined is no longer read.** After a third person joined a room linked to your Bragnan, what they wrote
+- **Matrix: a room that somebody else joined is no longer read as a private one**, but as a group, once you connect it. After a third person joined a room linked to your Bragnan, what they wrote
   there could be taken for yours. Bragnan now asks who is in the room each time a message arrives.
 
 ### Asked first
@@ -161,6 +161,10 @@ its Conventional Commits.
   spent… They answer at once and cost nothing. In the other apps, `help` writes the list.
 - **`/stop` now stops the answer being prepared. `/unlink` unlinks the chat**, which `/stop` did until now.
 - `/new` starts a new conversation without leaving the chat.
+- **Your assistant answers you in groups, and each topic is a conversation of its own**: one for work, one for the house, one for a trip,
+  with the same memory. On Telegram, Discord, Slack, Mattermost, Rocket.Chat, Zulip and Matrix: add it to a group and write `/here`
+  (`!here` on the last five). It answers only you there. My Bragnan → Chats and `bragnan chats` show your groups and topics, what is answered, and
+  which topic of your memory each one is about.
 - **Send voice messages, pictures and files from your chat app**: a voice message is written down and answered, pictures and documents
   are read and kept in Files → From chats, and several pictures sent together are one request. In every app but Teams, Nextcloud Talk,
   IRC and XMPP. On Slack and Feishu, your administrator adds one permission first
@@ -186,6 +190,14 @@ its Conventional Commits.
   on a hard question, and costs more. Without a choice nothing changes: the model thinks as it usually does. What the model in
   use does not allow is greyed out, with the reason. It works with OpenRouter, Anthropic, Gemini and a ChatGPT plan, not yet with an OpenAI
   key. In the terminal: `--think quick`, `--think deep`. An administrator can turn the choice off in Administration → Features.
+- **Urgent requests.** Mark a request as **Urgent** in the “+” of the message box, or in the “…” menu of a message already sent: your other
+  requests stop where they are, say which one goes first, and go on by themselves after it. In My Bragnan → Assistant you choose whether
+  all of them stop, only as many as needed, or none. In the terminal: `--urgent`, `/urgent`, `bragnan requests urgent`.
+- **Requests that work together.** One of your requests can look at what the others are doing, tell one what it needs, wait for the result of
+  another, or hand a piece of work over to a new request with its own card. You see it all in their steps. What comes from another
+  request never allows anything you did not allow, and private requests stay apart. You can turn it off in My Bragnan → Assistant, and an
+  administrator in Administration → Features.
+- In the details of a request, the buttons that open a training, what it learnt or a robot have their words again.
 - Phone app: a message deleted from its full-screen answer is no longer shown in the conversation when you go back.
 
 ## 0.13.0 — 2026-12-25

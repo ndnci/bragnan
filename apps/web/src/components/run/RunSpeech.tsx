@@ -12,6 +12,7 @@ import {
   IconRefresh,
   IconRoute,
 } from "@tabler/icons-react";
+import { waitsWords } from "@bragnan/client/urgent";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -225,7 +226,10 @@ function Now({
   if (phase === "failed") text = t("failed");
   else if (phase === "cancelled") text = t("stopped");
   else if (phase === "paused" && view.stopped?.limit) text = t("atLimit.paused");
-  else if (phase === "paused") text = t("paused");
+  else if (view.givesWay) {
+    const { key, request } = waitsWords(view.givesWay);
+    text = t(key, { request });
+  } else if (phase === "paused") text = t("paused");
   else if (spent)
     text = t(spent.level === "exceeded" ? "budgetExceeded" : "budgetAlert", {
       scope: t(`budgetScope.${spent.scope}`),
@@ -264,7 +268,7 @@ function Now({
           loading={resume.isPending}
           onClick={() => resume.mutate(runId, { onError: notify.error })}
         >
-          {t("resume")}
+          {t(view.givesWay ? "resumeNow" : "resume")}
         </Button>
       )}
       {browsing && (
@@ -314,7 +318,8 @@ function Now({
           <Words text={text} />
         ) : (
           <p
-            className="m-0 line-clamp-3 min-w-0 flex-1 text-start text-[13.5px] leading-snug"
+            // Why it waits is read to its end: the name of the other request takes the first lines.
+            className={`m-0 min-w-0 flex-1 text-start text-[13.5px] leading-snug ${view.givesWay ? "" : "line-clamp-3"}`}
             data-testid="run-now"
           >
             {text}

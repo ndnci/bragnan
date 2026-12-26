@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { emptyDraft, uploadName, type Draft } from "@bragnan/client/draft";
 import { activeChoice, type NextModel } from "@bragnan/client/modelChoice";
 import { NO_OPTIONS, type RequestOptions } from "@bragnan/client/requestLimits";
+import { urgentRule, type Urgent } from "@bragnan/client/urgent";
 import type { Session } from "@bragnan/client";
 import { unwrap } from "@bragnan/sdk";
 import { uploadFile, type PhoneFile } from "@/attach";
@@ -74,6 +75,15 @@ export function useCurrency(): string | null {
     queryFn: () => unwrap(api.GET("/api/v1/budgets")),
   });
   return budgets.data?.currency ?? null;
+}
+
+/** Which of their requests let an urgent one go first (ADR-0172); null on an instance that does not know it. */
+export function useUrgentRule(): Urgent | null {
+  const api = useApi();
+  const { instance } = useApp();
+  const me = useQuery({ queryKey: ["me", instance?.id], queryFn: () => unwrap(api.GET("/api/v1/me")) });
+  const said: string | undefined = me.data?.user.preferences?.urgent;
+  return said === undefined ? null : urgentRule(said);
 }
 
 /** Whether the role of the person has deep research; the instance decides, this only shows it. */
