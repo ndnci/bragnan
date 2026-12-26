@@ -20,6 +20,13 @@ its Conventional Commits.
 - **Matrix: a room that somebody else joined is no longer read.** After a third person joined a room linked to your Bragnan, what they wrote
   there could be taken for yours. Bragnan now asks who is in the room each time a message arrives.
 
+### Other apps (MCP)
+- **Your assistant can add an MCP server.** Ask it for a service: a card under its answer shows the address and why, and **Connect** takes you
+  to the sign-in, or asks for the token. It can also check a server, rename it, turn it off, and remove it after asking you.
+- **A sign-in for servers that also work without an account**, such as Product Hunt's. They were shown as working while most of their tools
+  were refused. **Sign in** is now beside them; for a server you already have, press **Check** once.
+- Sign-ins also work with services that read a client's own document instead of registering it (CIMD).
+
 ### Models that end
 - **Bragnan sees by itself that a model is about to stop.** It reads the list of each of your services again every day. The lists where
   you choose a model say “Its service stops it on…”, and Bragnan no longer picks such a model by itself.
