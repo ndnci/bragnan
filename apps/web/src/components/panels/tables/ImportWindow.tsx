@@ -1,6 +1,7 @@
 "use client";
 
-import { Alert, Button, Checkbox, FileButton, TextInput } from "@mantine/core";
+import { Button, Checkbox, FileButton, TextInput } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import { IconFileSpreadsheet, IconUpload } from "@tabler/icons-react";
 import { ApiError } from "@bragnan/sdk";
 import { useTranslations } from "next-intl";

@@ -1,6 +1,7 @@
 "use client";
 
-import { Alert, Button, SegmentedControl, TextInput } from "@mantine/core";
+import { Button, SegmentedControl, TextInput } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import {
   IconBrandGithub,
   IconExternalLink,

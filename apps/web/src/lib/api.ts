@@ -10,6 +10,7 @@ import {
   useQuery,
   useQueryClient,
 } from "@tanstack/react-query";
+import { useEffect, useRef } from "react";
 import { unsubscribe as unsubscribePush } from "./push";
 import { notifications } from "@mantine/notifications";
 import { HOME } from "./routes";
@@ -2073,15 +2074,30 @@ export function useUndoTidying() {
 
 /** Folders of the person's drives kept in their memory (ADR-0190). */
 export function useKeptFolders() {
-  return useQuery({
+  const qc = useQueryClient();
+  const folders = useQuery({
     queryKey: memoryKeys.folders,
     queryFn: () => unwrap(api.GET("/api/v1/memory/folders")),
-    // They are read in the background, a few documents at a time.
-    refetchInterval: (q) =>
-      q.state.data?.folders.some((f) => !f.stopped && !f.error && (f.waiting > 0 || !f.seen_at))
-        ? 15_000
-        : false,
+    // They are read in the background, a few documents at a time: one just chosen at once, the rest of a large one
+    // every few minutes.
+    refetchInterval: (q) => {
+      const reading = q.state.data?.folders.filter((f) => !f.stopped && !f.error) ?? [];
+      if (reading.some((f) => !f.seen_at)) return 2_000;
+      return reading.some((f) => f.waiting > 0) ? 15_000 : false;
+    },
   });
+  // What a folder brought or took away is in the lists beside it too.
+  const documents = folders.data?.folders.reduce((n, f) => n + f.documents, 0);
+  const shown = useRef(documents);
+  useEffect(() => {
+    if (shown.current !== undefined && documents !== shown.current)
+      void qc.invalidateQueries({
+        queryKey: memoryKeys.all,
+        predicate: (q) => q.queryKey[1] !== memoryKeys.folders[1],
+      });
+    shown.current = documents;
+  }, [documents, qc]);
+  return folders;
 }
 
 export function useAddKeptFolder() {
@@ -2090,11 +2106,15 @@ export function useAddKeptFolder() {
   );
 }
 
-/** Looks at a folder at the next turn, also one that failed too many times. */
+/** Looks at a folder now, also one that failed too many times. */
 export function useCheckKeptFolder() {
-  return useMemoryMutation((id: string) =>
-    unwrap(api.POST("/api/v1/memory/folders/{id}/check", { params: { path: { id } } })),
-  );
+  const qc = useQueryClient();
+  return useMemoryMutation(async (id: string) => {
+    const folder = await unwrap(api.POST("/api/v1/memory/folders/{id}/check", { params: { path: { id } } }));
+    // It is looked at in the background: what was found is there a moment later.
+    window.setTimeout(() => void qc.invalidateQueries({ queryKey: memoryKeys.folders }), 4_000);
+    return folder;
+  });
 }
 
 export function useRemoveKeptFolder() {

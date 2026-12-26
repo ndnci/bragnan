@@ -2,8 +2,8 @@
 
 import { draftOf, isComplete, replyOf, type ServerAsks, type Written } from "@bragnan/client/question";
 import { ApiError } from "@bragnan/sdk";
-import { Alert } from "@mantine/core";
-import { IconAlertTriangle, IconInfoCircle, IconPlugConnected } from "@tabler/icons-react";
+import { Alert } from "@/components/Alert";
+import { IconInfoCircle, IconPlugConnected } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { useMcpEvents, useMcpServers, type Automation } from "@/lib/api";
@@ -151,22 +151,12 @@ export function ServiceEvent({
         </Alert>
       )}
       {failed && (
-        <Alert
-          color="orange"
-          variant="light"
-          icon={<IconAlertTriangle size={18} />}
-          title={t("notAnswering", { service: name })}
-        >
+        <Alert color="orange" variant="light" title={t("notAnswering", { service: name })}>
           {failed}
         </Alert>
       )}
       {!failed && follows?.error && (
-        <Alert
-          color="orange"
-          variant="light"
-          icon={<IconAlertTriangle size={18} />}
-          title={t("notAnswering", { service: follows.service })}
-        >
+        <Alert color="orange" variant="light" title={t("notAnswering", { service: follows.service })}>
           {problem(follows.error, follows.said)}
         </Alert>
       )}

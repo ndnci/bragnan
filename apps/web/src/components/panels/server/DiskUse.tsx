@@ -3,8 +3,9 @@
 import "@mantine/charts/styles.layer.css";
 import "../../answer/views/views.css";
 import { AreaChart } from "@mantine/charts";
-import { Alert, Button } from "@mantine/core";
-import { IconAlertTriangle, IconRefresh } from "@tabler/icons-react";
+import { Button } from "@mantine/core";
+import { Alert } from "@/components/Alert";
+import { IconRefresh } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { InfoBadge } from "@/components/Explain";
 import { useReadServerDisk, type ServerDisk } from "@/lib/api";
@@ -68,7 +69,7 @@ export function DiskUse({ disk, size }: { disk: ServerDisk; size: (bytes: number
         </div>
       </div>
       {full != null && full <= SOON && (
-        <Alert variant="light" color="yellow" icon={<IconAlertTriangle size={16} aria-hidden="true" />}>
+        <Alert variant="light" color="yellow">
           {t("soon", { count: full })}
         </Alert>
       )}

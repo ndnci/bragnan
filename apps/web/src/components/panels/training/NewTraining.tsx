@@ -1,6 +1,7 @@
 "use client";
 
-import { Alert, Loader, SegmentedControl, TextInput } from "@mantine/core";
+import { Loader, SegmentedControl, TextInput } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import { ApiError } from "@bragnan/sdk";
 import { useDebouncedValue } from "@mantine/hooks";
 import { IconFileSpreadsheet } from "@tabler/icons-react";

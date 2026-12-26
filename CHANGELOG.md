@@ -6,6 +6,10 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Screens
+- **Every message box has a mark**: a triangle for what needs care or went wrong, a tick for what went well, an "i" for the rest. Until now, about 150 of
+  them had only their colour, which says nothing to people who do not tell colours apart.
+
 ### Your documents, always up to date
 - **Choose a folder of your drive, and Bragnan keeps its documents in its memory.** Google Drive, OneDrive, Dropbox, Nextcloud, WebDAV or S3: ask
   about a contract without saying where it is. What changes is read again, what you delete is forgotten a day later, and your files are never

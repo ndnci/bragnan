@@ -1,7 +1,8 @@
 "use client";
 
 import { IconArrowRight } from "@tabler/icons-react";
-import { Alert, Progress } from "@mantine/core";
+import { Progress } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import { useFormatter, useTranslations } from "next-intl";
 import type { Training, TrainingReport } from "@/lib/api";
 import { isShare, MEASURES, placed } from "@/lib/training";

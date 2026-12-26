@@ -1,6 +1,7 @@
 "use client";
 
-import { Alert, Button, SegmentedControl } from "@mantine/core";
+import { Button, SegmentedControl } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { useAnswerLinks, useShareAnswer } from "@/lib/api";

@@ -408,6 +408,14 @@ async fn a_file_is_read_once_and_a_new_one_takes_its_place() {
     let (s, v) = i.file(&format!("account_id={id}"), &one).await;
     assert_eq!((s, v["contacts"].as_i64()), (StatusCode::CREATED, Some(1)), "{v}");
     assert_eq!(i.names("").await, ["Zoé Moreau"]);
+
+    let captain = card("Nora Hale", "nora@example.test").replace("UID", "TITLE:Captain\r\nUID");
+    let (s, v) = i.file(&format!("account_id={id}"), &(one + &captain)).await;
+    assert_eq!((s, v["contacts"].as_i64()), (StatusCode::CREATED, Some(2)), "{v}");
+    assert_eq!(i.names("captain").await, ["Nora Hale"], "by what somebody does");
+    for word in ["work", "label", "value"] {
+        assert!(i.names(word).await.is_empty(), "{word} is no word of theirs");
+    }
 }
 
 #[tokio::test]

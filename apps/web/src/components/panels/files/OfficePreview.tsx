@@ -1,7 +1,7 @@
 "use client";
 
-import { Alert, SegmentedControl } from "@mantine/core";
-import { IconAlertTriangle } from "@tabler/icons-react";
+import { SegmentedControl } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import { useQuery } from "@tanstack/react-query";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
@@ -44,7 +44,7 @@ export function OfficePreview({ src, name, kind }: { src: string; name: string; 
   });
   if (file.isError) {
     return (
-      <Alert color="yellow" icon={<IconAlertTriangle size={18} aria-hidden="true" />} className="m-3 w-full">
+      <Alert color="yellow" className="m-3 w-full">
         {t("failed")}
       </Alert>
     );

@@ -1,8 +1,9 @@
 "use client";
 
-import { Alert, Button, NumberInput, Progress, Textarea } from "@mantine/core";
+import { Button, NumberInput, Progress, Textarea } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import { ApiError } from "@bragnan/sdk";
-import { IconAlertTriangle, IconPlus } from "@tabler/icons-react";
+import { IconPlus } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { confirmAction } from "@/components/Confirm";
@@ -47,7 +48,7 @@ export function Goals() {
       }
     >
       {off && (
-        <Alert color="yellow" icon={<IconAlertTriangle size={18} aria-hidden="true" />}>
+        <Alert color="yellow">
           <div className="flex flex-col items-start gap-2">
             {t("off")}
             <OpenOption section="features" />

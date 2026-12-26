@@ -1,7 +1,8 @@
 "use client";
 
 import { ApiError, type Schemas } from "@bragnan/sdk";
-import { Alert, Anchor, Breadcrumbs, Button, Checkbox } from "@mantine/core";
+import { Anchor, Breadcrumbs, Button, Checkbox } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import { IconAlertTriangle, IconFolder, IconFolderPlus, IconRefresh, IconTrash } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
@@ -71,11 +72,7 @@ export function KeptFolders() {
         </DisabledReason>
       }
     >
-      {folders.data && !on && (
-        <Alert color="yellow" icon={<IconAlertTriangle size={16} aria-hidden="true" />}>
-          {t("off")}
-        </Alert>
-      )}
+      {folders.data && !on && <Alert color="yellow">{t("off")}</Alert>}
       {!folders.data ? (
         <ListSkeleton />
       ) : list.length === 0 ? (
@@ -139,7 +136,7 @@ function FolderRow({ folder: f, on }: { folder: Folder; on: boolean }) {
         </Alert>
       )}
       {f.truncated && (
-        <Alert color="yellow" icon={<IconAlertTriangle size={16} aria-hidden="true" />} p="xs">
+        <Alert color="yellow" p="xs">
           <p className="m-0 text-xs">{t("truncated")}</p>
         </Alert>
       )}
@@ -309,7 +306,7 @@ function Browse({ drive, kept, onDone }: { drive: Drive; kept: Folder[]; onDone:
             <ListSkeleton />
           </div>
         ) : items.error ? (
-          <Alert color="red" icon={<IconAlertTriangle size={16} aria-hidden="true" />} m="xs">
+          <Alert color="red" m="xs">
             <p className="m-0 text-sm">{needsSignIn ? tb("needsSignIn") : errorMessage(items.error, tc)}</p>
           </Alert>
         ) : folders.length === 0 ? (
@@ -343,11 +340,7 @@ function Browse({ drive, kept, onDone }: { drive: Drive; kept: Folder[]; onDone:
           clearable
         />
       )}
-      {folder === "" && (
-        <Alert color="yellow" icon={<IconAlertTriangle size={16} aria-hidden="true" />}>
-          {t("wholeDrive")}
-        </Alert>
-      )}
+      {folder === "" && <Alert color="yellow">{t("wholeDrive")}</Alert>}
       <FormActions onCancel={onDone}>
         <DisabledReason reason={already ? t("already") : null}>
           <SubmitButton disabled={!items.data || already} loading={add.isPending}>

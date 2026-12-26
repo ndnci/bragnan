@@ -1,6 +1,7 @@
 "use client";
 
-import { Alert, Skeleton } from "@mantine/core";
+import { Skeleton } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import type { ChartView } from "@bragnan/client/views";
 import { utc } from "@bragnan/client/calendar";
 import { IconChartBar, IconChartLine, IconChartPie } from "@tabler/icons-react";

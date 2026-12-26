@@ -1,6 +1,7 @@
 "use client";
 
-import { ActionIcon, Alert, Button, Loader, Tooltip } from "@mantine/core";
+import { ActionIcon, Button, Loader, Tooltip } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import { IconChevronsDown } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";

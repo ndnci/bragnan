@@ -1,6 +1,7 @@
 "use client";
 
-import { Alert, Button, FileButton, TextInput } from "@mantine/core";
+import { Button, FileButton, TextInput } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import { IconUpload } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";

@@ -1,10 +1,10 @@
 "use client";
 
-import { Alert, Anchor, Button, FileButton, PasswordInput, TextInput } from "@mantine/core";
+import { Anchor, Button, FileButton, PasswordInput, TextInput } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import { useDebouncedValue } from "@mantine/hooks";
 import { ApiError } from "@bragnan/sdk";
 import {
-  IconAlertTriangle,
   IconBrandGoogle,
   IconBrandWindows,
   IconFileText,
@@ -146,11 +146,7 @@ export function ContactSettings() {
           </>
         }
       >
-        {off && (
-          <Alert color="yellow" icon={<IconAlertTriangle size={18} aria-hidden="true" />}>
-            {t("off")}
-          </Alert>
-        )}
+        {off && <Alert color="yellow">{t("off")}</Alert>}
         {data && !off && (!data.google || !data.microsoft) && (
           <div
             className="flex flex-wrap items-center gap-3 rounded-xl border border-line p-3 text-xs text-muted"
@@ -255,7 +251,7 @@ function AccountRow({
         </InfoBadge>
       </div>
       {!ok && (
-        <Alert color="red" p="xs" icon={<IconAlertTriangle size={16} aria-hidden="true" />}>
+        <Alert color="red" p="xs">
           {problem(a.status)}
           {a.given_up && !signInAgain && ` ${t("givenUp")}`}
         </Alert>

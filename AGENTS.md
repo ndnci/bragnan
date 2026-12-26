@@ -152,10 +152,10 @@ Toolchain: Rust stable pinned by `rust-toolchain.toml`; Node 24 LTS + pnpm 10 (s
     `crates/agent/src/settings_catalog.rs`, a new instance setting is found by `find_settings` by itself, and
     what asks for a password or a key on its screen is never changed from a conversation. A new screen says
     how the terminal does the same in `crates/terminal/src/places.rs`. Tests compare the lists; do not add an exception to them, add the missing side.
-14. **Alerts**: what went wrong, or needs care, is said in the `Alert` of Mantine, with its colour and its mark, never in a
-    paragraph in red or orange nor beside a warning icon drawn by hand (`apps/web/src/lib/alerts.test.ts` checks). One
-    sentence is a `Notice` (`apps/web/src/components/Notice.tsx`, which is that `Alert`); the phone app has its own
-    (`apps/mobile/src/ui/kit.tsx`). The
+14. **Alerts**: what went wrong, or needs care, is said in the `Alert` of `apps/web/src/components/Alert.tsx`, which is
+    Mantine's with the mark of its colour, never in Mantine's own, in a paragraph in red or orange, nor beside a warning icon
+    drawn by hand (`apps/web/src/lib/alerts.test.ts` checks). One sentence is a `Notice`
+    (`apps/web/src/components/Notice.tsx`, which is that `Alert`); the phone app has its own (`apps/mobile/src/ui/kit.tsx`). The
     state of something in a list is a badge at the top of its card, at the end of the line, above its buttons.
 15. **Confirmations**: what one click does not undo is asked first, with what will happen: `useSure`
     (`apps/web/src/lib/useSure.ts`, its words in `confirms`) or `confirmAction`, never a second click on the same

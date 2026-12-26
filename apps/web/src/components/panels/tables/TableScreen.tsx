@@ -1,6 +1,7 @@
 "use client";
 
-import { ActionIcon, Alert, Button, Checkbox, Menu, Pagination, TextInput, Tooltip } from "@mantine/core";
+import { ActionIcon, Button, Checkbox, Menu, Pagination, TextInput, Tooltip } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import { useDebouncedValue } from "@mantine/hooks";
 import {
   IconArchive,

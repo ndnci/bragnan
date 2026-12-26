@@ -1,6 +1,7 @@
 "use client";
 
-import { Alert, Button, Switch, Table, Tooltip } from "@mantine/core";
+import { Button, Switch, Table, Tooltip } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import {
   IconAlertTriangle,
   IconBell,

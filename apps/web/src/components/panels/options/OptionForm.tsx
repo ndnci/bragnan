@@ -1,8 +1,9 @@
 "use client";
 
-import { Alert, Button, NumberInput, PasswordInput, Switch, Textarea, TextInput } from "@mantine/core";
+import { Button, NumberInput, PasswordInput, Switch, Textarea, TextInput } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import { useMediaQuery } from "@mantine/hooks";
-import { IconAlertTriangle, IconExternalLink, IconWorldOff } from "@tabler/icons-react";
+import { IconExternalLink, IconWorldOff } from "@tabler/icons-react";
 import { ApiError } from "@bragnan/sdk";
 import { useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
@@ -427,7 +428,7 @@ function Field({
             data-autofocus
           />
           {f.recommended != null && Number(value) > f.recommended && (
-            <Alert color="yellow" variant="light" icon={<IconAlertTriangle size={16} aria-hidden="true" />}>
+            <Alert color="yellow" variant="light">
               {t("overSuits", { value: f.recommended })}
             </Alert>
           )}

@@ -1,6 +1,7 @@
 "use client";
 
-import { Alert, Anchor, Button, Modal, Skeleton, Tabs } from "@mantine/core";
+import { Anchor, Button, Modal, Skeleton, Tabs } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import { useMediaQuery } from "@mantine/hooks";
 import { IconExternalLink, IconShieldCheck } from "@tabler/icons-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";

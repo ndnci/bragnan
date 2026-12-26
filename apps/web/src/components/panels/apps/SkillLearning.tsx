@@ -1,6 +1,7 @@
 "use client";
 
-import { Accordion, Alert, Button } from "@mantine/core";
+import { Accordion, Button } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import { IconArrowBackUp, IconSettings } from "@tabler/icons-react";
 import { useNow, useTranslations } from "next-intl";
 import type { ReactNode } from "react";

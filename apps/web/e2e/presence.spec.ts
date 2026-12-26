@@ -3672,6 +3672,8 @@ test("kept folders: one of a drive is read into the memory, looked at again, the
   const folder = card.getByRole("listitem").filter({ hasText: "Projects" });
   await expect(folder).toContainText("Up to date", { timeout: 200_000 });
   await expect(folder).toContainText("2 documents");
+  // Its documents are in the list below too, without opening the page again.
+  await expect(dialog.getByText("No documents yet.")).toHaveCount(0);
   const found = await (await still()).include('[role="dialog"]').analyze();
   expect(
     found.violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => v.id),

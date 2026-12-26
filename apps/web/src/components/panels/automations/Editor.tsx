@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  Alert,
   Button,
   Chip,
   CopyButton,
@@ -12,6 +11,7 @@ import {
   Textarea,
   TextInput,
 } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import { IconCheck, IconCopy, IconEye, IconKey } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";

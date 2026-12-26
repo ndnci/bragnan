@@ -16,7 +16,7 @@ book.
 
 You can connect ten address books. Each one is read again every six hours, and **Read again** does it at once.
 
-Below, **What is in them** finds people as your assistant does: a part of a name, an organization, an address or a number. Accents
+Below, **What is in them** finds people as your assistant does: a part of a name, an organization, a job, an address or a number. Accents
 and capitals do not count, and a number is found however it is written.
 
 ## With your assistant

@@ -392,7 +392,7 @@ pub struct Card {
 const CARD_COLUMNS: &str = "c.id, a.label AS account, c.name, c.nickname, c.organization, c.job, c.emails, c.phones,
      c.birth_day, c.birth_month, c.birth_year, c.address FROM contacts c JOIN contact_accounts a ON a.id = c.account_id";
 
-/// Contacts whose name, organization, address or number has every word of `q`, or whose name is close to it. Accents and
+/// Contacts whose name, organization, job, address or number has every word of `q`, or whose name is close to it. Accents and
 /// capitals do not count; a number is found however it is spaced.
 pub async fn search(tx: &mut Tx, q: &str, limit: i64) -> Result<Vec<Card>, Error> {
     let q: String = q.trim().chars().take(200).collect();

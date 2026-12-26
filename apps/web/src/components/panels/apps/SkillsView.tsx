@@ -1,15 +1,7 @@
 "use client";
 
-import {
-  Accordion,
-  Alert,
-  Button,
-  FileButton,
-  SegmentedControl,
-  Switch,
-  TextInput,
-  Textarea,
-} from "@mantine/core";
+import { Accordion, Button, FileButton, SegmentedControl, Switch, TextInput, Textarea } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import { IconArrowLeft, IconDownload, IconPlus, IconSearch, IconUpload } from "@tabler/icons-react";
 import { useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";

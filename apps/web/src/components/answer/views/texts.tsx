@@ -1,6 +1,7 @@
 "use client";
 
-import { Accordion, Alert, Tabs, Timeline } from "@mantine/core";
+import { Accordion, Tabs, Timeline } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import type {
   AccordionView,
   BoardView,

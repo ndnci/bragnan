@@ -57,7 +57,8 @@ CREATE TABLE contacts (
     updated_at   timestamptz NOT NULL DEFAULT now(),
     -- What a search looks at.
     words        text NOT NULL GENERATED ALWAYS AS (
-        contacts_plain(name || ' ' || coalesce(nickname, '') || ' ' || coalesce(organization, '') || ' ' || emails::text)
+        contacts_plain(name || ' ' || coalesce(nickname, '') || ' ' || coalesce(organization, '') || ' ' || coalesce(job, '')
+            || ' ' || jsonb_path_query_array(emails, '$[*].value')::text)
     ) STORED,
     UNIQUE (account_id, remote_id),
     CHECK ((birth_day IS NULL) = (birth_month IS NULL))

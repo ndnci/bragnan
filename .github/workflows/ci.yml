@@ -393,6 +393,7 @@ jobs:
           cache: pnpm
       - name: Development environment (random secrets, PostgreSQL)
         run: |
+          sh .github/scripts/reserve-dev-ports.sh
           make setup
           make up
           for _ in $(seq 1 60); do docker compose --env-file .env -f deploy/compose/compose.dev.yml exec -T postgres pg_isready -q -U postgres -d bragnan && break; sleep 2; done

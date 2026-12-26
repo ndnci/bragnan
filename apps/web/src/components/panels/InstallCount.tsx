@@ -1,6 +1,7 @@
 "use client";
 
-import { Alert, Button, Switch } from "@mantine/core";
+import { Button, Switch } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import { IconUsersGroup } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useCan } from "@/lib/access";

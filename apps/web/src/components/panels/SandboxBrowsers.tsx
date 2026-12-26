@@ -1,6 +1,7 @@
 "use client";
 
-import { Alert, Button, Loader, Radio, Switch } from "@mantine/core";
+import { Button, Loader, Radio, Switch } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import { IconAlertTriangle, IconDeviceDesktop, IconInfoCircle, IconWorldSearch } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useId, useState } from "react";
@@ -392,12 +393,7 @@ function Try({ ready }: { ready: boolean }) {
 export function OwnBrowserImage() {
   const t = useTranslations("settings.sandbox.browsers");
   return (
-    <Alert
-      className="sm:ms-12"
-      variant="light"
-      color="gray"
-      icon={<IconInfoCircle size={16} aria-hidden="true" />}
-    >
+    <Alert className="sm:ms-12" variant="light" color="gray">
       {t("ownImage")}
     </Alert>
   );

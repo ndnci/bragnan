@@ -24,12 +24,12 @@ static DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     title: "Find a contact",
     description: "Finds people in the address books the person connected (Google, Outlook, iCloud, a file…): their \
                   email addresses, phone numbers, organization, birthday and postal address. Use it before asking \
-                  the person for somebody's address or number. Search a name, an organization, an address or a \
-                  number. When several match, ask which one: never guess who a message goes to.",
+                  the person for somebody's address or number. Search a name, an organization, a job, an address \
+                  or a number. When several match, ask which one: never guess who a message goes to.",
     parameters: json!({
         "type": "object",
         "properties": {
-            "query": { "type": "string", "description": "A name or a part of it, an organization, an email address or a phone number." }
+            "query": { "type": "string", "description": "A name or a part of it, an organization, a job, an email address or a phone number." }
         },
         "required": ["query"],
         "additionalProperties": false

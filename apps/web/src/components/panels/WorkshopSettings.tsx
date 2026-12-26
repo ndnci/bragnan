@@ -1,6 +1,7 @@
 "use client";
 
-import { ActionIcon, Alert, Button, Loader, Progress, Tooltip } from "@mantine/core";
+import { ActionIcon, Button, Loader, Progress, Tooltip } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import {
   IconBrandNpm,
   IconBrandPython,

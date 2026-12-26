@@ -1,6 +1,7 @@
 "use client";
 
-import { Alert, Button, Pagination, Skeleton } from "@mantine/core";
+import { Button, Pagination, Skeleton } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import { IconChevronRight, IconHistory } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";

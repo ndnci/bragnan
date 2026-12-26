@@ -1,6 +1,7 @@
 "use client";
 
-import { Alert, Button, Switch, UnstyledButton } from "@mantine/core";
+import { Button, Switch, UnstyledButton } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import { IconFileImport, IconPlus, IconTable } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
