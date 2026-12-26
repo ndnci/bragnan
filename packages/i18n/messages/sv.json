@@ -4011,6 +4011,7 @@
       "promptHelp": "Körs som ett meddelande från dig, med dina behörigheter; känsliga åtgärder frågar fortfarande först.",
       "title": "Titel",
       "titleHelp": "'{date}' blir datumet för körningen.",
+      "rowHelp": "Namnet på en kolumn inom klamrar, som '{Company}', blir vad raden säger där, i titeln och i texten.",
       "notes": "Anteckningar",
       "body": "Meddelande",
       "priority": "Prioritet",

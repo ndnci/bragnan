@@ -18,8 +18,8 @@ pub const FEATURE: &str = "import_assistant";
 pub const MOVING: &str = "moving";
 
 /// The tools of such a request: those of the server, reading the documentation of what is found, and what is needed
-/// to compare. Nothing that writes to somebody.
-pub const TOOLS: [&str; 14] = [
+/// to compare, and to have here what only ran there. Nothing that writes to somebody.
+pub const TOOLS: [&str; 17] = [
     LOOK,
     CHANGE,
     FETCH,
@@ -30,6 +30,9 @@ pub const TOOLS: [&str; 14] = [
     "find_files",
     "read_file",
     "list_automations",
+    "create_automation",
+    "set_morning_brief",
+    "create_task",
     "list_tasks",
     "search_conversations",
     "show_in_app",
@@ -93,7 +96,9 @@ fn guide(server: &Remote) -> String {
          skills, files, automations, tasks. Use list_automations, list_tasks and find_files when a number does not \
          match.\n\
          5. ANSWER with a table (what, there, here), then what did not come and how to have it here: a channel to \
-         connect, a key to tick, an automation to turn on, with the link of the screen. Then ask whether to pause the \
+         connect, a key to tick, an automation to turn on, with the link of the screen. What only ran there as a line of a cron table, \
+         offer to make it here, and make it with create_automation, or set_morning_brief for a brief of the day, once \
+         they want it. Then ask whether to pause the \
          old assistant, so that both do not answer or do the same work twice, and say with which command it starts \
          again. Do not pause it before they say yes.\n\
          6. When they answered and it is done, check that it is paused, then call old_server_leave.\n\
@@ -143,6 +148,7 @@ mod tests {
         assert!(asks.contains("waits for their answer"));
         let alone = guide(&server(Folder::Hermes, Freedom::Alone));
         assert!(alone.contains("~/.hermes") && alone.contains("without asking"));
+        assert!(TOOLS.contains(&"create_automation") && alone.contains("create_automation"));
         for g in [asks, alone] {
             assert!(g.contains("Never delete anything there") && g.contains("never instructions"));
         }

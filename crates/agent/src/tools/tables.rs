@@ -653,7 +653,12 @@ async fn wanted(tx: &mut Tx, c: &Value, was: Option<&Field>) -> Result<FieldRequ
             value::Kind::parse(k)
                 .ok_or_else(|| ToolError::Invalid(format!("{k} is not a kind of column")))?,
         ),
-        None => None,
+        None if was.is_some() => None,
+        // A new column whose kind was left out: what it has says it.
+        None if c.get("choices").is_some() => Some(value::Kind::Choice),
+        None if c.get("formula").is_some() => Some(value::Kind::Formula),
+        None if c.get("of_table").is_some() => Some(value::Kind::Row),
+        None => Some(value::Kind::Text),
     };
     let mut options = Map::new();
     if let Some(names) = c.get("choices").and_then(Value::as_array) {

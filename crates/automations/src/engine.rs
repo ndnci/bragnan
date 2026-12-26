@@ -35,6 +35,10 @@ const GRACE: Duration = Duration::minutes(5);
 const MAX_CATCH_UP: usize = 10;
 const PARALLEL_LIMIT: i64 = 3;
 const LEASE: Duration = Duration::minutes(5);
+/// Characters a title, the notes of a task and the text of a notice hold.
+const TITLE: usize = 300;
+const NOTES: usize = 20_000;
+const BODY: usize = 2000;
 
 pub type StartFuture<'a> = Pin<Box<dyn Future<Output = Result<Uuid, Error>> + Send + 'a>>;
 pub type ScriptFuture<'a> = Pin<Box<dyn Future<Output = Result<RunResult, Error>> + Send + 'a>>;
@@ -336,7 +340,7 @@ fn error_code(e: &Error) -> String {
         .collect()
 }
 
-fn agent_text(c: &Claimed, mut text: String) -> String {
+fn agent_text(c: &Claimed, mut text: String, row: &[(String, String, String)]) -> String {
     text.push_str(&format!("\n\n— Automation “{}” ({}", c.name, c.trigger));
     if let Ok(when) = c
         .scheduled_for
@@ -349,6 +353,11 @@ fn agent_text(c: &Claimed, mut text: String) -> String {
         text.push_str(&format!("\nGoal: {goal}"));
     }
     if let Some(input) = &c.input {
+        let mut input = input.clone();
+        if let (false, Some(all)) = (row.is_empty(), input.as_object_mut()) {
+            let says = row.iter().map(|(_, name, words)| (name.clone(), json!(words)));
+            all.insert("row".into(), Value::Object(says.collect()));
+        }
         let mut data = input.to_string();
         if data.chars().count() > 4000 {
             data = data.chars().take(4000).collect::<String>() + "…";
@@ -359,6 +368,46 @@ fn agent_text(c: &Claimed, mut text: String) -> String {
         text.push_str("\n```");
     }
     text
+}
+
+/// What the row that started the automation says, by column; nothing for anything else, or once it is gone.
+async fn row_of(tx: &mut Tx, c: &Claimed) -> Result<Vec<(String, String, String)>, Error> {
+    let subject = c.input.as_ref().map(|i| &i["subject"]);
+    let Some(subject) = subject.filter(|s| s["kind"] == "table_row") else {
+        return Ok(Vec::new());
+    };
+    let id = |v: &Value| v.as_str().and_then(|s| Uuid::parse_str(s).ok());
+    match (id(&subject["table_id"]), id(&subject["id"])) {
+        (Some(table), Some(row)) => bragnan_tables::watch::said(tx, table, row).await,
+        _ => Ok(Vec::new()),
+    }
+}
+
+/// [`row_of`], in a transaction of its own, as the person of the automation.
+async fn its_row(db: &Db, c: &Claimed) -> Result<Vec<(String, String, String)>, Error> {
+    if c.input.is_none() {
+        return Ok(Vec::new());
+    }
+    let mut tx = db
+        .scoped(Scope {
+            tenant_id: c.tenant_id,
+            user_id: c.user_id,
+        })
+        .await?;
+    let row = row_of(&mut tx, c).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(row)
+}
+
+/// `text` with what the row says, cut to what its place holds.
+fn written(text: &str, row: &[(String, String, String)], most: usize) -> String {
+    if row.is_empty() {
+        return text.to_owned();
+    }
+    bragnan_tables::watch::filled(text, row)
+        .chars()
+        .take(most)
+        .collect()
 }
 
 async fn create_task(db: &Db, c: &Claimed) -> Result<Uuid, Error> {
@@ -380,14 +429,20 @@ async fn create_task(db: &Db, c: &Claimed) -> Result<Uuid, Error> {
         .execute(&mut *tx)
         .await
         .map_err(db_err)?;
+    let row = row_of(&mut tx, c).await?;
     let task = bragnan_tasks::create(
         &mut tx,
         bragnan_tasks::Actor::user(c.user_id),
         bragnan_tasks::NewTask {
             workspace_id: Some(c.workspace_id),
-            title: render_title(cfg["title"].as_str().unwrap_or(""), &date.to_string()),
+            // The date first: a cell that holds `{date}` is only words.
+            title: written(
+                &render_title(cfg["title"].as_str().unwrap_or(""), &date.to_string()),
+                &row,
+                TITLE,
+            ),
             fields: bragnan_tasks::Fields {
-                notes: cfg["notes"].as_str().map(|n| Some(n.to_owned())),
+                notes: cfg["notes"].as_str().map(|n| Some(written(n, &row, NOTES))),
                 priority: cfg["priority"].as_i64().map(|p| p as i16),
                 due: due.map(Some),
                 list_id: uuid(&cfg["list_id"]).map(Some),
@@ -494,12 +549,13 @@ async fn run_one(
             } else {
                 "automation.notice"
             };
+            let row = its_row(db, c).await?;
             let id = notify_owner(
                 pool,
                 c,
                 kind,
-                cfg["title"].as_str().unwrap_or("").to_owned(),
-                cfg["body"].as_str().map(str::to_owned),
+                written(cfg["title"].as_str().unwrap_or(""), &row, TITLE),
+                cfg["body"].as_str().map(|b| written(b, &row, BODY)),
                 priority,
                 format!("automation:{}", c.id),
             )
@@ -540,7 +596,8 @@ async fn run_one(
                 None
             };
             let asked = asked.unwrap_or_else(|| c.action_config["prompt"].as_str().unwrap_or("").to_owned());
-            start_agent(pool, starter, c, agent_text(c, asked)).await
+            let row = its_row(db, c).await?;
+            start_agent(pool, starter, c, agent_text(c, asked, &row)).await
         }
         Action::Script => run_script(db, starter, c, now).await,
     }

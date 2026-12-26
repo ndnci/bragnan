@@ -142,7 +142,9 @@ static CREATE: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
                   (table.value_set, with table_id, field and value). It then asks you something (action agent_run, \
                   config {prompt}), creates a task (create_task, config {title, notes?, priority?, \
                   due_in_days?}; {date} in the title becomes the run's date) or sends a notification \
-                  (notify, config {title, body?}). Times are in the user's time zone unless timezone is set.",
+                  (notify, config {title, body?}). For a row of a table, {the name of a column} in the title, \
+                  the notes or the body becomes what the row has there. Never change the user's own data to try \
+                  an automation. Times are in the user's time zone unless timezone is set.",
     parameters: json!({
         "type": "object",
         "properties": {
