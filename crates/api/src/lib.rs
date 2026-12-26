@@ -1280,6 +1280,7 @@ pub fn router(state: AppState) -> Router {
             post(routes::imports::remote_host_key),
         )
         .route("/imports/remote/{id}/fetch", post(routes::imports::fetch_remote))
+        .route("/imports/remote/{id}/start", post(routes::imports::start_remote))
         .route("/imports/{id}/digest/pause", post(routes::imports::pause_digest))
         .route(
             "/imports/{id}/digest/resume",
