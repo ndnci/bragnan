@@ -122,11 +122,13 @@ Het leest er 24: **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, Gemini*
 OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan en
 Chatbox. Wat je hebt, wordt net ervoor geback-upt, een import kan ongedaan worden gemaakt en automatiseringen komen gepauzeerd binnen. Het originele archief blijft versleuteld bewaard tot je het verwijdert. De [handleiding](docs/guide/import-from-another-assistant.md) legt uit hoe je het bestand uit elke assistent haalt en wat sommige ervan niet meenemen.
 
-<!-- from 85b9b405cda5 -->
+<!-- from 7792b6f347be -->
 ## Wat het doet
 
 - **Een herinnering die je kunt zien.** Wat het leert, wordt opgeslagen onder onderwerpen en projecten, met waar het vandaan komt. Je kunt het aanpassen, exporteren of laten vergeten; de privémodus stopt het leren.
+- **Een geheugen dat up-to-date blijft.** Het leest opnieuw wat er verandert in de mappen die je kiest in je online opslag, vindt in je contacten de mensen die je noemt, en stelt één keer per week voor welke herinneringen je moet samenvoegen of vergeten.
 - **Werk, met goedkeuring.** Taken met een bord en een kalender, automatiseringen op een schema, op gebeurtenissen of op ondertekende webhooks, e-mailaccounts, bestanden met versies, deellinks en een editor voor tekst en code. Alles met een effect buiten (verzenden, verwijderen, uitgeven) wacht op jouw beslissing.
+- **Doelen die het bijhoudt.** Zeg wat er bereikt moet worden: het werkt beurt na beurt, controleert na elke beurt, en vertelt je wanneer het klaar is of wanneer het jou nodig heeft, binnen jouw budget.
 - **Jouw eigen tabellen.** Sollicitaties, prospects, voorraad, uitgaven: de kolommen die je kiest, weergegeven als een tabel, kaarten, een kalender of een grafiek. De assistent en jouw automatiseringen vullen ze, tellen erin en voegen nooit hetzelfde twee keer toe. CSV- en Excel-bestanden, en exports van Notion en Airtable, kunnen worden geïmporteerd.
 - **Van een opname naar notities.** Voeg een vergadering of een spraakmemo toe: wat er wordt gezegd, wordt uitgeschreven met tijdsaanduidingen, vervolgens samengevat, met wat er is besloten en de taken die moeten worden gedaan.
 - **Elk model, echte budgetten.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, gateways zoals OpenRouter en Vercel AI Gateway, een dozijn hosts van open modellen, elke OpenAI-compatibele server, of Ollama. Terugval tussen modellen, prijzen die je instelt, en uitgavenlimieten die in de database worden gecontroleerd voor elke aanroep.
@@ -141,6 +143,7 @@ Chatbox. Wat je hebt, wordt net ervoor geback-upt, een import kan ongedaan worde
 - **Het leert van zijn werk.** Na een moeilijk verzoek houdt het wat werkte als een vaardigheid en corrigeert het de vaardigheid die het fout leidde. Wijzigingen worden automatisch toegepast of wachten op jou, zoals jij kiest, en eerdere tekst kan worden teruggezet.
 - **Diepgaand onderzoek, binnen een budget.** Het doorzoekt het web en wetenschappelijke artikelen, leest PDF- en kantoorbestanden, stuurt helpers naast elkaar en rapporteert onderweg; elk verzoek kan zijn eigen budget en tijd hebben, die tijdens het draaien kunnen worden gewijzigd. Science kits (data, R, CAD, chemie, biologie…) geven de werkplaats de tools van een vakgebied.
 - **Rollen en autonomie.** Rollen bepalen wat elke persoon mag doen en uitgeven; drie modi, van voorzichtig tot vrij, bepalen hoeveel de assistent mag doen zonder te vragen, en alles blijft aanpasbaar.
+- **Bewaakt door een tweede blik.** Waar het handelt zonder te vragen, wordt elke zware actie vooraf met jouw verzoek vergeleken. Verborgen opdrachten in pagina's en e-mails worden eruit gehaald, sleutels en kaartnummers gaan nooit weg zonder jou, en jouw persoonlijke gegevens kunnen worden verborgen voor de dienst van jouw model.
 - **Overal waar je bent.** De webapp, een telefoonapp, een browserextensie en een opdracht voor je terminal, rechtstreeks gekoppeld aan jouw instantie; wat je deelt vanuit elke app op je telefoon; 22 chat-apps, van Telegram, WhatsApp, Signal, Slack, Teams en Matrix tot IRC, XMPP, LINE, Zalo, Feishu en DingTalk; meldingen in ntfy, Gotify, Pushover of een door jou ondertekende webhook; spraak in de browser of op de server. In 22 talen, van Engels tot Arabisch, Chinees en Oekraïens.
 - **Gebouwd om te draaien.** Een gezondheidscentrum, statistieken, Prometheus-metrieken, ondertekende updatemeldingen, versleutelde back-ups en veilige herstelbewerkingen.
 

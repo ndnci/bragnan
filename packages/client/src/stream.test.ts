@@ -114,6 +114,7 @@ describe("run view", () => {
         summary: "Added “Milk”",
         blocked: null,
         since: null,
+        trap: null,
       },
     ]);
     // What the step made, when it says so: its card is shown under the answer
@@ -133,6 +134,7 @@ describe("run view", () => {
         summary: "To Bob",
         can_remember: false,
         reason: "outside_content",
+        reasonDetail: null,
       }),
     );
     for (const id of ["a2", "a3"])

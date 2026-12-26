@@ -7,7 +7,7 @@
       "name": "Apache-2.0",
       "identifier": "Apache-2.0"
     },
-    "version": "0.15.0"
+    "version": "0.16.0"
   },
   "paths": {
     "/.well-known/bragnan": {
@@ -2010,6 +2010,66 @@
             }
           },
           "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/health/checks/{id}": {
+      "put": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Leaves a security check of the instance as it is, or takes that back (ADR-0198; administrators). It is shown again\nwhen what it finds changes. `409` when there is nothing to accept.",
+        "operationId": "acceptHealthCheck",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The check, one that has `can_accept`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AcceptCheckRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {},
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
             "content": {
               "application/json": {
                 "schema": {
@@ -15293,6 +15353,26 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/HealthReport"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/health/own-access/close": {
+      "post": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Closes the caller's own API tokens and devices that nothing used for 90 days: what the check `own_access` counts.",
+        "operationId": "closeIdleAccess",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClosedAccessDto"
                 }
               }
             }
@@ -34864,6 +34944,19 @@
   },
   "components": {
     "schemas": {
+      "AcceptCheckRequest": {
+        "type": "object",
+        "description": "What a check that needs care becomes.",
+        "required": [
+          "accepted"
+        ],
+        "properties": {
+          "accepted": {
+            "type": "boolean",
+            "description": "Left as it is, on purpose; false takes it back."
+          }
+        }
+      },
       "AcceptInvitation": {
         "type": "object",
         "required": [
@@ -39392,7 +39485,14 @@
               "string",
               "null"
             ],
-            "description": "`outside_content` when asked because the request had read outside content (a web page, an\nemail, another service's answer) before this outgoing action, though the person's rules\nwould have let it run; `unknown_address` when, after such content, it wants to open an address\nthat nobody gave it; absent when the tool's own rule asked."
+            "description": "`outside_content` when asked because the request had read outside content (a web page, an\nemail, another service's answer) before this outgoing action, though the person's rules\nwould have let it run; `unknown_address` when, after such content, it wants to open an address\nthat nobody gave it; `secret` when it would send a private key, the key of a service or the number of\na card; `trap` when the request met a text made to steer the assistant; `second_opinion` when another look\nfound that it does not fit what was asked; absent when the tool's own rule asked."
+          },
+          "reason_detail": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "For `secret`, what it would send: `private_key`, `key` or `card`. For `second_opinion`, what does not fit,\nin the person's language; absent when no opinion could be given."
           },
           "remember": {
             "type": [
@@ -43214,6 +43314,26 @@
             ],
             "format": "uuid",
             "description": "Where to keep it (the personal workspace by default)."
+          }
+        }
+      },
+      "ClosedAccessDto": {
+        "type": "object",
+        "description": "How many were closed.",
+        "required": [
+          "tokens",
+          "devices"
+        ],
+        "properties": {
+          "devices": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "tokens": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
           }
         }
       },
@@ -47817,9 +47937,15 @@
           "id",
           "category",
           "status",
-          "facts"
+          "facts",
+          "security",
+          "can_accept"
         ],
         "properties": {
+          "can_accept": {
+            "type": "boolean",
+            "description": "An administrator may leave it as it is: it comes back when what is found changes."
+          },
           "category": {
             "$ref": "#/components/schemas/HealthCategory"
           },
@@ -47830,6 +47956,10 @@
           "id": {
             "type": "string",
             "description": "Stable id; also the translation key of its title, explanation and action."
+          },
+          "security": {
+            "type": "boolean",
+            "description": "It is about what somebody could do here, rather than about what works."
           },
           "status": {
             "$ref": "#/components/schemas/HealthStatus"
@@ -47883,6 +48013,7 @@
           "warning",
           "unknown",
           "off",
+          "accepted",
           "ok"
         ]
       },
@@ -56245,6 +56376,9 @@
           "tasks_alone",
           "automation_care",
           "memory_tidy",
+          "second_opinion",
+          "hide_personal",
+          "hidden_words",
           "header"
         ],
         "properties": {
@@ -56300,6 +56434,17 @@
             },
             "description": "The rows of the avatar's menu that also have a button in the bar at the top: a place of the menu\n(`files`, `tasks`…), `theme`, `logout`, or `workspace:<id>`."
           },
+          "hidden_words": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "What is hidden besides addresses and numbers, which are recognized: 100 words or groups of words at most."
+          },
+          "hide_personal": {
+            "type": "boolean",
+            "description": "Personal data is taken out of what is sent to every model that is not on their own network (ADR-0197)."
+          },
           "hologram": {
             "type": "boolean",
             "description": "The sphere projects what the assistant is doing, above it."
@@ -56319,6 +56464,10 @@
           "memory_tidy": {
             "type": "string",
             "description": "What the assistant does when it tidies their memory (ADR-0191): `propose`, `apply` or `off`."
+          },
+          "second_opinion": {
+            "type": "string",
+            "description": "Where a weighty action that nobody is asked about is looked at once more (ADR-0195): `free` (where the\nassistant acts without asking), `always` or `never`."
           },
           "sphere": {
             "type": "string",
@@ -56936,6 +57085,7 @@
           "has_key",
           "enabled",
           "is_default",
+          "mask_personal",
           "managed",
           "built_in",
           "models",
@@ -57005,6 +57155,10 @@
           "managed": {
             "type": "boolean",
             "description": "Supplied by the host of the instance: it can be chosen as the default, never edited or removed."
+          },
+          "mask_personal": {
+            "type": "boolean",
+            "description": "Personal data is taken out of what is sent to it, for everyone who uses it (ADR-0197)."
           },
           "models": {
             "type": "array",
@@ -66788,6 +66942,22 @@
             },
             "description": "The whole list, empty for none."
           },
+          "hidden_words": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "The whole list, empty for none; 2 to 80 characters each."
+          },
+          "hide_personal": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
           "hologram": {
             "type": [
               "boolean",
@@ -66816,6 +66986,12 @@
             "description": "`instance`, `propose` or `off`."
           },
           "memory_tidy": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "second_opinion": {
             "type": [
               "string",
               "null"
@@ -66900,6 +67076,13 @@
               "string",
               "null"
             ]
+          },
+          "mask_personal": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Take personal data out of what is sent to it. The host's provider takes it too, not the models of this server."
           },
           "shared": {
             "type": [

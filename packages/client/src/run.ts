@@ -12,6 +12,12 @@ import { givesWay, handedBy, type GivesWay, type OtherRequest } from "./urgent";
 export type RunPhase =
   "queued" | "running" | "waiting_user" | "paused" | "succeeded" | "failed" | "cancelled";
 
+/** How a text from outside was found to be a trap: words nobody sees, or orders that a model read in it. */
+export type Trap = "hidden" | "orders";
+
+export const trapOf = (value: unknown): Trap | null =>
+  value === "hidden" || value === "orders" ? value : null;
+
 export interface RunStep {
   id: string;
   /** `tool`, or what else it did, as asking a colleague. */
@@ -28,6 +34,8 @@ export interface RunStep {
   blocked?: Blocked | null;
   /** Since when it waits. */
   since?: string | null;
+  /** What it brought back was made to steer Bragnan (ADR-0196). */
+  trap?: Trap | null;
 }
 
 export interface Approval {
@@ -44,6 +52,8 @@ export interface Approval {
   /** Why it asks although it may be allowed for good: what the request read could be steering it
    *  (`outside_content`), or it is about an address nobody gave (`unknown_address`). */
   reason: string | null;
+  /** What it would send, or what does not fit (`secret`, `second_opinion`). */
+  reasonDetail: string | null;
   /** Those asked at the same time share it: one answer settles them. */
   batchId: string;
   status: string;
@@ -253,6 +263,7 @@ export function applyEvent(v: RunView, event: string, data: string): RunView {
                 ...(kind && of ? { subject: { kind, id: of } } : {}),
                 blocked: blockedOf(p.blocked),
                 since: str(p.since) ?? null,
+                trap: trapOf(p.trap),
               }
             : s,
         ),
@@ -276,6 +287,7 @@ export function applyEvent(v: RunView, event: string, data: string): RunView {
             canRemember: p.can_remember === true,
             question: readAsks(p.question),
             reason: str(p.reason) ?? null,
+            reasonDetail: str(p.reason_detail) ?? null,
             batchId: str(p.batch_id) ?? id,
             status: "pending",
           },

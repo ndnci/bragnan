@@ -95,6 +95,9 @@ const LINES: &[(On, &str, Needs)] = &[
     (All, "/admin/diagnostics", One(C::Server)),
     (All, "/admin/vault/rotate", One(C::Server)),
     (All, "/admin/health/recheck", One(C::Server)),
+    (All, "/admin/health/checks", One(C::Server)),
+    // Closing one's own doors needs no right.
+    (Post, "/health/own-access/close", Nothing),
     (All, "/admin/subscription", One(C::Owners)),
     // Nothing of the instance is open because a line was forgotten.
     (All, "/admin", One(C::Owners)),

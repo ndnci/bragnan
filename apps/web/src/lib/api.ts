@@ -184,6 +184,7 @@ export type ProviderPatch = {
   enabled?: boolean;
   is_default?: boolean;
   shared?: boolean;
+  mask_personal?: boolean;
 };
 
 /** Who else uses a provider, as counts, and why it must stay shared if so (administrators only). */
@@ -3651,6 +3652,25 @@ export function useRecheckHealth() {
   return useMutation({
     mutationFn: () => unwrap(api.POST("/api/v1/admin/health/recheck")),
     onSettled: () => void qc.invalidateQueries({ queryKey: ["health"] }),
+  });
+}
+
+/** Leaves a security check of the instance as it is, or takes that back (ADR-0198). */
+export function useAcceptCheck() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, accepted }: { id: string; accepted: boolean }) =>
+      unwrap(api.PUT("/api/v1/admin/health/checks/{id}", { params: { path: { id } }, body: { accepted } })),
+    onSettled: () => qc.invalidateQueries({ queryKey: ["health"] }),
+  });
+}
+
+/** Closes one's own tokens and devices that nothing used for months. */
+export function useCloseIdleAccess() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => unwrap(api.POST("/api/v1/health/own-access/close")),
+    onSettled: () => qc.invalidateQueries(),
   });
 }
 

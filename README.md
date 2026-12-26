@@ -137,9 +137,13 @@ from each one, and what some of them leave out of it.
 
 - **Memory you can see.** What it learns is filed under topics and projects, with where it came
   from. You correct it, export it or make it forget; private mode stops it from learning.
+- **A memory that stays up to date.** It reads again what changes in the folders you choose in your online storage, finds in your
+  contacts the people you name, and proposes once a week which memories to merge or to forget.
 - **Work, with approval.** Tasks with a board and a calendar, automations on a schedule, on
   events or on signed webhooks, mail accounts, files with versions, share links and an editor for text and code. Anything
   with an effect outside (sending, deleting, spending) waits for your decision.
+- **Goals it keeps at.** Say what has to be reached: it works turn after turn, checks after each one, and tells you when it
+  is done or when it needs you, within your budget.
 - **Tables of your own.** Applications, prospects, stock, expenses: the columns you choose, shown as a table, cards, a
   calendar or a chart. The assistant and your automations fill them, count in them and never add the same thing twice.
   CSV and Excel files, and exports of Notion and Airtable, come in.
@@ -178,6 +182,9 @@ from each one, and what some of them leave out of it.
   give its workshop the tools of a field.
 - **Roles and autonomy.** Roles say what each person may do and spend; three modes, from careful
   to free, set how much the assistant may do without asking, and everything stays adjustable.
+- **Watched by a second look.** Where it acts without asking, each weighty action is checked against your request
+  beforehand. Orders hidden in pages and emails are taken out, keys and card numbers never leave without you, and your personal data can be
+  hidden from the service of your model.
 - **Everywhere you are.** The web app, a phone app, a browser extension and a command for your
   terminal, paired straight to your instance; what you share with it from any app of your phone; 22 chat apps, from Telegram, WhatsApp, Signal, Slack, Teams and Matrix to IRC,
   XMPP, LINE, Zalo, Feishu and DingTalk; notifications in ntfy, Gotify, Pushover or a signed

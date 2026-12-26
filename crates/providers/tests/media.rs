@@ -87,6 +87,7 @@ impl Service {
                 api_key: Some(Zeroizing::new(KEY.into())),
                 allow_private: true,
                 token: None,
+                mask: None,
             },
             Mode::Test,
         )

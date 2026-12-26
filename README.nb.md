@@ -124,11 +124,13 @@ Chatbox. Det du har blir sikkerhetskopiert rett før, en import kan angres, og a
 bevares, kryptert, til du sletter det. [Veiledningen](docs/guide/import-from-another-assistant.md) forklarer hvordan du får filen
 fra hver enkelt, og hva noen av dem utelater fra den.
 
-<!-- from 85b9b405cda5 -->
+<!-- from 7792b6f347be -->
 ## Hva den gjør
 
 - **Hukommelse du kan se.** Det den lærer, arkiveres under emner og prosjekter, med kilden. Du retter det, eksporterer det eller får den til å glemme; privatmodus hindrer den i å lære.
+- **Et minne som holder seg oppdatert.** Den leser igjen det som endrer seg i mappene du velger i ditt nettlager, finner i kontaktene dine de personene du nevner, og foreslår én gang i uken hvilke minner som skal slås sammen eller glemmes.
 - **Arbeid, med godkjenning.** Oppgaver med en tavle og en kalender, automatiseringer etter en tidsplan, ved hendelser eller på signerte webhooks, e-postkontoer, filer med versjoner, delingslenker og en editor for tekst og kode. Alt som har en effekt utenfor (sende, slette, bruke penger) venter på din beslutning.
+- **Mål den holder seg til.** Si hva som skal oppnås: den jobber runde etter runde, sjekker etter hver eneste, og forteller deg når den er ferdig eller når den trenger deg, innenfor budsjettet ditt.
 - **Dine egne tabeller.** Jobbsøknader, potensielle kunder, lager, utgifter: kolonnene du velger, vist som en tabell, kort, en kalender eller et diagram. Assistenten og dine automatiseringer fyller dem, teller i dem og legger aldri til det samme to ganger. CSV- og Excel-filer, og eksporter fra Notion og Airtable, kommer inn.
 - **Fra et opptak til notater.** Legg ved et møte eller en talemelding: det som sies, skrives ned med tidsstempler, deretter oppsummeres, med det som ble bestemt og oppgavene som skal gjøres.
 - **Enhver modell, ekte budsjetter.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, gatewayer som OpenRouter og Vercel AI Gateway, et dusin verter med åpne modeller, enhver OpenAI-kompatibel server, eller Ollama. Fallback mellom modeller, priser du setter, og forbruksgrenser sjekket i databasen før hvert kall.
@@ -143,6 +145,7 @@ fra hver enkelt, og hva noen av dem utelater fra den.
 - **Den lærer av sitt arbeid.** Etter en vanskelig forespørsel beholder den det som fungerte som en ferdighet og retter ferdigheten som førte den på villspor. Endringer brukes selv eller venter på deg, som du velger, og enhver tidligere tekst kan settes tilbake.
 - **Dyp forskning, innenfor et budsjett.** Den søker på nettet og i vitenskapelige artikler, leser PDF- og kontordokumenter, sender hjelpere side om side og rapporterer underveis; hver forespørsel kan ha sitt eget budsjett og tid, endret mens den kjører. Vitenskapssett (data, R, CAD, kjemi, biologi…) gir verkstedet dens verktøyene til et felt.
 - **Roller og autonomi.** Roller sier hva hver person kan gjøre og bruke; tre moduser, fra forsiktig til fri, setter hvor mye assistenten kan gjøre uten å spørre, og alt forblir justerbart.
+- **Overvåket av en ekstra kontroll.** Der den handler uten å spørre, blir hver tyngre handling først sammenlignet med forespørselen din. Skjulte ordre i sider og e-poster blir tatt ut, nøkler og kortnumre sendes aldri uten deg, og dine personopplysninger kan skjules for modellens tjeneste.
 - **Overalt du er.** Nettappen, en telefonapp, en nettleserutvidelse og en kommando for terminalen din, paret direkte til instansen din; det du deler med den fra hvilken som helst app på telefonen din; 22 chat-apper, fra Telegram, WhatsApp, Signal, Slack, Teams og Matrix til IRC, XMPP, LINE, Zalo, Feishu og DingTalk; varsler i ntfy, Gotify, Pushover eller en signert webhook av deg; tale i nettleseren eller på serveren. På 22 språk, fra engelsk til arabisk, kinesisk og ukrainsk.
 - **Bygget for å kjøres.** Et helsesenter, statistikk, Prometheus-metrikker, signerte oppdateringsvarsler, krypterte sikkerhetskopier og trygge gjenopprettinger.
 

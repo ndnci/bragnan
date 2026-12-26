@@ -158,6 +158,8 @@ pub struct ProviderDto {
     pub default_model: Option<String>,
     pub enabled: bool,
     pub is_default: bool,
+    /// Personal data is taken out of what is sent to it, for everyone who uses it (ADR-0197).
+    pub mask_personal: bool,
     /// Supplied by the host of the instance: it can be chosen as the default, never edited or removed.
     pub managed: bool,
     /// The models of this server (ADR-0087): an administrator installs and removes them, and may
@@ -233,6 +235,7 @@ pub(crate) fn dto(p: ProviderRow, is_admin: bool, connection: Option<&Connection
         default_model: p.default_model,
         enabled: p.enabled,
         is_default: p.is_default,
+        mask_personal: p.mask_personal,
         models,
         models_fetched_at: p.models_fetched_at.map(rfc3339),
         connection: connection.map(|c| ProviderConnectionDto {
@@ -427,6 +430,8 @@ pub struct UpdateProviderRequest {
     /// Taking it back is refused with a code on `shared`: `managed`, `memory_search` or
     /// `private_address`.
     pub shared: Option<bool>,
+    /// Take personal data out of what is sent to it. The host's provider takes it too, not the models of this server.
+    pub mask_personal: Option<bool>,
     /// Save a new key or address without reaching the provider first (a server of your own only).
     #[serde(default)]
     pub skip_test: bool,
@@ -450,6 +455,7 @@ pub async fn update(
         enabled: req.enabled,
         is_default: req.is_default,
         shared: req.shared,
+        mask_personal: req.mask_personal,
     };
     // A new key or address is tested before it replaces the one that works.
     let cfg = {

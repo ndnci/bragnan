@@ -248,6 +248,42 @@
       "sensitive": false,
       "section": "features",
       "tools": ["my_phone"]
+    },
+    {
+      "id": "security_check",
+      "name": "Weekly security check",
+      "about": "Once a week, administrators are told of what is new in how the instance is set up and could let somebody in; Health has the checks at any time",
+      "group": "guard",
+      "switch": "own",
+      "default": true,
+      "section": "features"
+    },
+    {
+      "id": "second_opinion",
+      "name": "A second opinion",
+      "about": "Before a weighty action that nobody is asked about, the model checks that it fits what was asked, and asks if not",
+      "group": "guard",
+      "switch": "own",
+      "default": true,
+      "section": "features"
+    },
+    {
+      "id": "traps",
+      "name": "Traps and secrets",
+      "about": "Characters nobody sees are taken out of what is read, and Bragnan asks before a key or a card number leaves",
+      "group": "guard",
+      "switch": "own",
+      "default": true,
+      "section": "features"
+    },
+    {
+      "id": "trap_reader",
+      "name": "Texts read twice for traps",
+      "about": "Before Bragnan uses a page or an email, the model says whether it gives orders to an assistant: one more short request for each",
+      "group": "guard",
+      "switch": "own",
+      "default": false,
+      "section": "features"
     }
   ]
 }

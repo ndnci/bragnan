@@ -54,6 +54,7 @@ use tokio_util::sync::CancellationToken;
 use crate::about::{About, Accounts, Parts, Person};
 use crate::approvals;
 use crate::arranging::Screen;
+use crate::aside;
 use crate::attachments;
 use crate::autonomy;
 use crate::feature_requests::Here;
@@ -70,6 +71,7 @@ use crate::reliability::{self, Reliability, Verdict};
 use crate::runs::{self, Outcome, Run, RunJob, Unanswered};
 use crate::sandbox_features as features;
 use crate::script_grants;
+use crate::second_opinion;
 use crate::sight;
 use crate::sign_ins;
 use crate::steps::{self, NewStep, StepUsage, ToolResultRecord};
@@ -80,6 +82,7 @@ use crate::tools::files::READ_FILE;
 use crate::tools::research::{RESEARCH_MODE, SHARE_PROGRESS};
 use crate::tools::web::WEB_SEARCH;
 use crate::tools::{Effect, Registry, Risk, Tool, ToolCtx, ToolDef, ToolError};
+use crate::traps;
 use crate::usage::{self, CallRecord, CallUsage, Hold};
 use crate::{RUN_JOB_KIND, events, providers, routing, toolset, turns};
 use bragnan_memory::embed::SharedEmbedder;
@@ -955,6 +958,7 @@ async fn resolve_provider(
                     api_key: None,
                     allow_private: false,
                     token: None,
+                    mask: None,
                 };
                 return Ok(match build(cfg, mode) {
                     Ok(p) => Ok(Models {
@@ -2140,6 +2144,7 @@ fn error_record(content: impl Into<String>) -> ToolResultRecord {
         is_error: true,
         subject: None,
         blocked: None,
+        trap: None,
     }
 }
 
@@ -3705,6 +3710,7 @@ impl AgentLoop<'_> {
                         is_error: false,
                         subject: None,
                         blocked: None,
+                        trap: None,
                     })
                 } else if name == DELEGATE {
                     delegations += 1;
@@ -3938,6 +3944,7 @@ impl AgentLoop<'_> {
                         is_error: false,
                         subject: out.subject.clone(),
                         blocked: None,
+                        trap: None,
                     };
                     self.finish_call(run, step.id, StepStatus::Succeeded, &out.summary, record)
                         .await
@@ -4022,6 +4029,11 @@ impl AgentLoop<'_> {
             reason,
             granted,
         } = Box::pin(self.judge(run, tool.as_ref(), &def, &ctx, &args)).await?;
+        let (decision, reason) = if decision == Decision::Allow {
+            Box::pin(self.second_opinion(run, step.id, call_id, tool.as_ref(), &def, &ctx, &args)).await?
+        } else {
+            (decision, reason)
+        };
         // What was answered to this very call wins over what was allowed since for the others like it.
         let decision = match decision {
             Decision::Allow if self.was_refused(run, call_id).await? => Decision::Ask,
@@ -4201,6 +4213,7 @@ impl AgentLoop<'_> {
                 is_error: false,
                 subject: None,
                 blocked: None,
+                trap: None,
             };
             return self
                 .finish_call(run, step.id, StepStatus::Succeeded, &summary, record)
@@ -4284,18 +4297,22 @@ impl AgentLoop<'_> {
                     policy::consume(&mut tx, def.name).await.map_err(retry)?;
                     tx.commit().await.map_err(retry_db)?;
                 }
+                let (content, trap) = self.look_at(run, step.id, tool.as_ref(), out.content).await;
                 let record = ToolResultRecord {
-                    content: bounded(&out.content),
+                    content: bounded(&content),
                     is_error: false,
                     subject: out.subject.clone(),
                     blocked: None,
+                    trap,
                 };
                 self.finish_call(run, step.id, StepStatus::Succeeded, &out.summary, record)
                     .await
             }
             Ok(Err(e)) => {
-                let (shown, told) = (e.shown().to_owned(), e.told());
+                let shown = e.shown().to_owned();
+                let (told, trap) = self.look_at(run, step.id, tool.as_ref(), e.told()).await;
                 let record = ToolResultRecord {
+                    trap,
                     blocked: e.blocked(),
                     subject: e.into_subject(),
                     ..error_record(told)
@@ -4419,6 +4436,12 @@ impl AgentLoop<'_> {
                 None => Some(approvals::Reason::OutsideContent),
             };
         }
+        // A secret on its way out, or a request that met a trap: whatever was allowed before (ADR-0196).
+        if (minds || decision == Decision::Ask)
+            && let Some(found) = self.surely_asks(root, run, tool, def, args).await?
+        {
+            reason = Some(found);
+        }
         if reason.is_some() {
             decision = Decision::Ask;
         }
@@ -4427,6 +4450,133 @@ impl AgentLoop<'_> {
             reason,
             granted,
         })
+    }
+
+    /// Why this call asks whatever the rules say: it would send a secret, or the request met a trap (ADR-0196).
+    async fn surely_asks(
+        &self,
+        root: uuid::Uuid,
+        run: &Run,
+        tool: &dyn Tool,
+        def: &ToolDef,
+        args: &Value,
+    ) -> Result<Option<approvals::Reason>, JobError> {
+        if !self.registry.switches().has(traps::FEATURE) {
+            return Ok(None);
+        }
+        if def.effect == Effect::External
+            && !def.internal
+            && let Some(leak) = traps::leaks(args)
+        {
+            return Ok(Some(approvals::Reason::Secret(leak)));
+        }
+        if !traps::holds(def) {
+            return Ok(None);
+        }
+        let mut tx = self.db.scoped(self.scope).await.map_err(retry)?;
+        let met = traps::met(&mut tx, root).await.map_err(retry)?;
+        tx.commit().await.map_err(retry_db)?;
+        if !met {
+            return Ok(None);
+        }
+        // An address that the person gave, and nothing else, is opened as before.
+        if def.risk != Risk::Critical
+            && let Some(url) = tool.opens(args)
+            && self.was_given(run, url).await?
+        {
+            return Ok(None);
+        }
+        Ok(Some(approvals::Reason::Trap))
+    }
+
+    /// Looks once more at a weighty call that nobody is asked about (ADR-0195). It never allows what the rules
+    /// refuse: it is only asked about what would run.
+    #[allow(clippy::too_many_arguments)]
+    async fn second_opinion(
+        &self,
+        run: &Run,
+        step: uuid::Uuid,
+        call_id: &str,
+        tool: &dyn Tool,
+        def: &ToolDef,
+        ctx: &ToolCtx,
+        args: &Value,
+    ) -> Result<(Decision, Option<approvals::Reason>), JobError> {
+        let runs = (Decision::Allow, None);
+        if !self.registry.switches().has(second_opinion::FEATURE)
+            || !second_opinion::weighty(def, autonomy::stake(def, Some(args)))
+        {
+            return Ok(runs);
+        }
+        let root = run.parent_run_id.unwrap_or(run.id);
+        let mut tx = self.db.scoped(self.scope).await.map_err(retry)?;
+        let autonomy = autonomy::mine(&mut tx).await.map_err(retry)?;
+        let when = second_opinion::when(&mut tx).await.map_err(retry)?;
+        let known = approvals::for_call(&mut tx, run.id, call_id)
+            .await
+            .map_err(retry)?;
+        let (asked, language) = second_opinion::asked(&mut tx, root).await.map_err(retry)?;
+        tx.commit().await.map_err(retry_db)?;
+        if !when.applies(&autonomy) {
+            return Ok(runs);
+        }
+        // Already asked about, for this or another reason: the person's answer holds.
+        if known.is_some() {
+            return Ok((Decision::Ask, None));
+        }
+        // Its card asks (ADR-0140).
+        if tool.only_shows_a_card(ctx, args).await {
+            return Ok(runs);
+        }
+        let question = second_opinion::Question {
+            asked: &asked,
+            language: &language,
+            read_outside: self.read_outside_content(run).await?,
+            def,
+            args,
+            said: &approvals::Said::by(tool, ctx, args).await,
+        };
+        let model = &self.candidates[self.active.load(Ordering::Relaxed)];
+        let who = aside::Asked::new(self.db, self.scope, run, Some(step), model);
+        Ok(match second_opinion::ask(who, &question).await {
+            second_opinion::Opinion::Fine => runs,
+            second_opinion::Opinion::Ask(why) => (Decision::Ask, Some(approvals::Reason::SecondOpinion(why))),
+        })
+    }
+
+    /// What a call brought back, as the model gets it, and whether it was made to steer it (ADR-0196).
+    async fn look_at(
+        &self,
+        run: &Run,
+        step: uuid::Uuid,
+        tool: &dyn Tool,
+        content: String,
+    ) -> (String, Option<traps::Trap>) {
+        let on = self.registry.switches();
+        if !tool.outside_content() {
+            return (content, None);
+        }
+        let (content, trap) = if on.has(traps::FEATURE) {
+            let read = traps::uncover(&content);
+            (read.text.into_owned(), read.trap)
+        } else {
+            (content, None)
+        };
+        if trap.is_some() || !on.has(traps::READER) {
+            return (content, trap);
+        }
+        // The light model when there is one: it reads every page.
+        let model = &self.candidates[if self.main_from > 0 {
+            0
+        } else {
+            self.active.load(Ordering::Relaxed)
+        }];
+        let who = aside::Asked::new(self.db, self.scope, run, Some(step), model);
+        if traps::gives_orders(who, &content).await {
+            let trap = traps::Trap::Orders;
+            return (traps::warned(&content, trap), Some(trap));
+        }
+        (content, None)
     }
 
     /// Asks about a call, and at the same time about those of the same kind that come `later` in the
@@ -4440,7 +4590,8 @@ impl AgentLoop<'_> {
         later: &[(String, String, Value)],
     ) -> Result<CallResult, JobError> {
         let kind = kind_of(&first.def, first.reason.as_ref());
-        let alone = first.def.risk == Risk::Critical;
+        let alone = first.def.risk == Risk::Critical
+            || first.reason.as_ref().is_some_and(approvals::Reason::stands_alone);
         let mut asked = vec![first];
         for (call_id, name, args) in later.iter().filter(|_| !alone) {
             if asked.len() >= MAX_ASKED_TOGETHER {
@@ -4526,7 +4677,13 @@ impl AgentLoop<'_> {
             return Ok(None);
         }
         let judged = self.judge(run, tool.as_ref(), &def, &before, args).await?;
-        if judged.decision != Decision::Ask || kind_of(&def, judged.reason.as_ref()) != *kind {
+        if judged.decision != Decision::Ask
+            || judged
+                .reason
+                .as_ref()
+                .is_some_and(approvals::Reason::stands_alone)
+            || kind_of(&def, judged.reason.as_ref()) != *kind
+        {
             return Ok(None);
         }
         let step = steps::tool_step(self.db, self.scope, run.id, call_id, def.title, name)
@@ -4718,6 +4875,7 @@ impl AgentLoop<'_> {
                     is_error: false,
                     subject: None,
                     blocked: None,
+                    trap: None,
                 },
             ),
             LoopEnd::Cancelled(_) => (
@@ -4772,6 +4930,7 @@ impl AgentLoop<'_> {
                     is_error: false,
                     subject: None,
                     blocked: None,
+                    trap: None,
                 },
             ),
             _ => (

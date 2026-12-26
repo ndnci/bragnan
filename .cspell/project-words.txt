@@ -38,6 +38,7 @@ anythingllm
 apikey
 appdb
 appendonly
+appleid
 aresample
 asimd
 aspf
@@ -414,6 +415,7 @@ messageformat
 metalness
 Meteo
 micromamba
+microsoftonline
 MILTERD
 minicpm
 miniflux

@@ -24,6 +24,7 @@ Each check has a category and a status.
 | Check | Who sees it | What it looks at | How to fix it |
 |---|---|---|---|
 | Your sign-in | everyone | two-step sign-in or a passkey on your account | My Bragnan → Security |
+| Your devices and tokens | everyone | your devices and API tokens that nothing used for 90 days | **Close them all**, or one by one in My Bragnan |
 | Database | admins | the database answers, no migration is pending | `bragnan db migrate`, then restart |
 | Background worker | admins | a worker reported in the last two minutes | start the worker service (`docker compose up -d worker`) |
 | Background jobs | admins | failed jobs, jobs waiting for more than five minutes | [Server activity](server-activity.md) says which; then the worker and its logs |
@@ -34,7 +35,6 @@ Each check has a category and a status.
 | Limits often reached | admins | the limits people waited for at least three times in a day, in the last seven days: programs and workshops of the sandbox, requests at the same time | **Change the limit**, when this server has room for more (ADR-0142) |
 | HTTPS | admins | the public URL uses HTTPS (not needed on `localhost`) | put Bragnan behind a reverse proxy with a certificate ([Compose](docker-compose.md)) |
 | Vault keys | admins | every secret uses the newest master key | `bragnan vault rotate` |
-| Administrator sign-in | admins | administrators without two-step sign-in or a passkey | ask them to add one |
 | Language models | admins | at least one model provider | My Bragnan → Models |
 | Spending limits | admins | at least one budget | Administration → Limits & prices |
 | Backups | admins | whether the last backup is recent and worked, unless your host makes them | Administration → Server, or `./install.sh backup` on a schedule; test `./install.sh restore` ([Installing](install.md)) |
@@ -43,6 +43,26 @@ Each check has a category and a status.
 | Memory search | admins | whether memories and files are also found by what they mean | Administration → Memory search |
 | Chat apps | admins | the chat apps people can talk to Bragnan from | Administration → Chat apps and phones |
 | Email, malware scan, single sign-on | admins | whether they are set up (and, for ClamAV, whether it answers) | Administration → Outgoing email (or `BRAGNAN_SMTP_*`), `BRAGNAN_CLAMAV_ADDR`, Administration → Single sign-on |
+
+### Security
+
+The view **Security** keeps the checks about what somebody could do here: the sign-ins, HTTPS, the vault keys, the sandbox, updates, and how the
+instance is set up ([ADR-0198](../architecture/adr/0198-security-check.md)):
+
+| Check | What it looks at | How to fix it |
+|---|---|---|
+| Administrator sign-in | who runs the instance with a password alone | each adds two-step sign-in or a passkey |
+| Freedom of the assistant | whether it acts without asking for people who do not run the instance, or no longer asks for what always does | Administration → Autonomy |
+| Sensitive features | the features that open a way in or let something out, and are on | Administration → Features |
+| New accounts | whether a first sign-in creates an account, at a service where anybody can have one | Administration → Single sign-on |
+| Accounts nobody uses | accounts without a sign of life for 180 days | Administration → Members |
+| Privacy of backups | whether the last backup is encrypted | `./install.sh backup --age-recipient age1…` ([Installing](install.md)) |
+
+Some of these are choices. **Leave it as it is** takes a check out of what needs attention; it comes back when what it finds changes, such as one
+more sensitive feature. Who accepted it is in the audit log.
+
+Once a week, administrators get a message when something new needs care. **Administration → Features → Weekly security check** turns it off.
+`bragnan doctor` says the same on the server, with what to do.
 
 The worker reports every time it looks for expired jobs; reports older than a day are deleted.
 

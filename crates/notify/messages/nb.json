@@ -29,6 +29,8 @@
   "strain_load": "{load} programmer vil kjøre samtidig, for {cores} prosessorer. Bragnan satte sitt eget bakgrunnsarbeid på vent: minnesøk, læring og trening venter til serveren er frisk igjen. Det folk spør etter kjører fortsatt. Helse viser mer.",
   "strain_memory": "Nesten ikke noe minne er igjen. Bragnan satte sitt eget bakgrunnsarbeid på vent: minnesøk, læring og trening venter til serveren er frisk igjen. Det folk spør etter kjører fortsatt. Helse viser mer.",
   "strain_worker": "Den delen av Bragnan som gjør arbeidet er nær minnegrensen. Den satte bakgrunnsarbeidet på vent: minnesøk, læring og trening venter. Det folk spør etter kjører fortsatt. Helse viser mer.",
+  "security_check_title": "Sikkerhetssjekk",
+  "security_check_body": "Nye ting som trenger oppmerksomhet: {count}. Helse sier hvilke og hva du skal gjøre, eller lar deg la dem være som de er.",
   "sandbox_off_title": "Kodesandkassen skrudde seg av",
   "sandbox_limits_title": "Denne serveren er ikke den som sandkassens grenser ble satt for",
   "sandbox_limits_body": "Minnet eller prosessorene er endret, så Bragnan anbefaler andre grenser for kodesandkassen. De som er satt manuelt, forblir som de er: sammenlign dem i Administrasjon.",

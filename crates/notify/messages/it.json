@@ -29,6 +29,8 @@
   "strain_load": "{load} programmi vogliono essere eseguiti contemporaneamente, per {cores} processori. Bragnan ha messo in pausa i propri lavori in background: la ricerca in memoria, l'apprendimento e l'addestramento aspettano che il server si riprenda. Le richieste degli utenti continuano a funzionare. Salute mostra di più.",
   "strain_memory": "Non è rimasta quasi più memoria. Bragnan ha messo in pausa i propri lavori in background: la ricerca in memoria, l'apprendimento e l'addestramento aspettano che il server si riprenda. Le richieste degli utenti continuano a funzionare. Salute mostra di più.",
   "strain_worker": "La parte di Bragnan che esegue il lavoro è vicina al limite di memoria. Ha messo in pausa i lavori in background: la ricerca in memoria, l'apprendimento e l'addestramento aspettano. Le richieste degli utenti continuano a funzionare. Salute mostra di più.",
+  "security_check_title": "Controllo di sicurezza",
+  "security_check_body": "Nuove cose che richiedono attenzione: {count}. Health indica quali sono e cosa fare, oppure ti permette di lasciarle come sono.",
   "sandbox_off_title": "Il sandbox del codice si è spento da solo",
   "sandbox_limits_title": "Questo server non è quello per cui sono stati impostati i limiti della sandbox",
   "sandbox_limits_body": "La sua memoria o i suoi processori sono cambiati, quindi Bragnan consiglia altri limiti per la sandbox del codice. Quelli impostati manualmente rimangono invariati: confrontali in Amministrazione.",

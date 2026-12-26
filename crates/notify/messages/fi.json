@@ -29,6 +29,8 @@
   "strain_load": "{load} ohjelmaa haluaa käydä samanaikaisesti, {cores} prosessoreille. Bragnan laittoi oman taustatyönsä tauolle: muistihaku, oppiminen ja harjoittelu odottavat, kunnes palvelin on taas kunnossa. Ihmisten pyynnöt toimivat edelleen. Terveys näyttää lisää.",
   "strain_memory": "Muistia ei ole juuri jäljellä. Bragnan laittoi oman taustatyönsä tauolle: muistihaku, oppiminen ja harjoittelu odottavat, kunnes palvelin on taas kunnossa. Ihmisten pyynnöt toimivat edelleen. Terveys näyttää lisää.",
   "strain_worker": "Bragnanin työtä tekevä osa on lähellä muistirajaansa. Se laittoi taustatyönsä tauolle: muistihaku, oppiminen ja harjoittelu odottavat. Ihmisten pyynnöt toimivat edelleen. Terveys näyttää lisää.",
+  "security_check_title": "Turvatarkistus",
+  "security_check_body": "Uusia asioita, jotka tarvitsevat huomiota: {count}. Terveys kertoo, mitkä ne ovat ja mitä tehdä, tai antaa sinun jättää ne ennalleen.",
   "sandbox_off_title": "Koodihiekkalaatikko sammutti itsensä",
   "sandbox_limits_title": "Hiekkalaatikon rajat asetettiin toiselle palvelimelle",
   "sandbox_limits_body": "Tämän palvelimen muisti tai prosessorit ovat muuttuneet, joten Bragnan suosittelee koodihiekkalaatikolle muita rajoja. Käsin asetetut rajat pysyvät ennallaan: vertaa niitä Hallinnassa.",

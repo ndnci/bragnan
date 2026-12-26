@@ -124,11 +124,13 @@ Chatbox. Ce que vous avez est sauvegardé juste avant, une importation peut êtr
 est conservée, chiffrée, jusqu’à ce que vous la supprimiez. Le [guide](docs/guide/import-from-another-assistant.md) explique comment obtenir le fichier
 depuis chacun d’eux, et ce que certains omettent.
 
-<!-- from 85b9b405cda5 -->
+<!-- from 7792b6f347be -->
 ## Ce qu’il fait
 
 - **Une mémoire que vous voyez.** Ce qu’il apprend est classé par sujets et projets, avec la source. Vous le corrigez, l’exportez ou le faites oublier ; le mode privé l’empêche d’apprendre.
+- **Une mémoire qui reste à jour.** Il relit ce qui change dans les dossiers que vous choisissez dans votre stockage en ligne, trouve dans vos contacts les personnes que vous nommez, et propose une fois par semaine quels souvenirs fusionner ou oublier.
 - **Du travail, avec approbation.** Des tâches avec un tableau et un calendrier, des automatisations planifiées, sur événements ou sur webhooks signés, des comptes e-mail, des fichiers avec versions, des liens de partage et un éditeur de texte et de code. Tout ce qui a un effet à l’extérieur (envoi, suppression, dépense) attend votre décision.
+- **Des objectifs qu’il tient.** Dites ce qui doit être atteint : il travaille tour après tour, vérifie après chaque tour, et vous dit quand c’est fait ou quand il a besoin de vous, dans votre budget.
 - **Vos propres tableaux.** Candidatures, prospects, stock, dépenses : les colonnes que vous choisissez, affichées en tableau, cartes, calendrier ou graphique. L’assistant et vos automatisations les remplissent, y comptent et n’ajoutent jamais deux fois la même chose. Les fichiers CSV et Excel, ainsi que les exports de Notion et Airtable, s’importent.
 - **D’un enregistrement à ses notes.** Joignez une réunion ou un mémo vocal : ce qui est dit est retranscrit avec ses horodatages, puis résumé, avec ce qui a été décidé et les tâches à faire.
 - **N’importe quel modèle, de vrais budgets.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, des passerelles comme OpenRouter et Vercel AI Gateway, une douzaine d’hébergeurs de modèles ouverts, n’importe quel serveur compatible OpenAI, ou Ollama. Des bascules entre modèles, des prix que vous fixez, et des limites de dépenses vérifiées dans la base de données avant chaque appel.
@@ -143,6 +145,7 @@ depuis chacun d’eux, et ce que certains omettent.
 - **Il apprend de son travail.** Après une demande difficile, il garde ce qui a fonctionné comme un skill et corrige le skill qui l’a mené dans l’erreur. Les changements s’appliquent seuls ou attendent votre accord, comme vous le choisissez, et tout texte antérieur peut être rétabli.
 - **Recherche approfondie, dans un budget.** Il cherche sur le web et dans les articles scientifiques, lit des PDF et des documents bureautiques, envoie des assistants en parallèle et rend compte en cours de route ; chaque demande peut avoir son propre budget et son propre temps, modifiables pendant l’exécution. Des kits scientifiques (données, R, CAO, chimie, biologie…) donnent à son atelier les outils d’un domaine.
 - **Rôles et autonomie.** Les rôles définissent ce que chaque personne peut faire et dépenser ; trois modes, de prudent à libre, fixent à quel point l’assistant peut agir sans demander, et tout reste ajustable.
+- **Surveillé par un second regard.** Là où il agit sans demander, chaque action importante est d’abord comparée à votre demande. Les ordres cachés dans les pages et les e-mails sont retirés, les clés et les numéros de carte ne partent jamais sans vous, et vos données personnelles peuvent être cachées du service de votre modèle.
 - **Partout où vous êtes.** L’app web, une app téléphone, une extension navigateur et une commande pour votre terminal, appairés directement à votre instance ; ce que vous partagez avec elle depuis n’importe quelle app de votre téléphone ; 22 apps de chat, de Telegram, WhatsApp, Signal, Slack, Teams et Matrix à IRC, XMPP, LINE, Zalo, Feishu et DingTalk ; des notifications dans ntfy, Gotify, Pushover ou un webhook signé à vous ; la voix dans le navigateur ou sur le serveur. En 22 langues, de l’anglais à l’arabe, au chinois et à l’ukrainien.
 - **Conçu pour être exécuté.** Un centre de santé, des statistiques, des métriques Prometheus, des avis de mise à jour signés, des sauvegardes chiffrées et des restaurations sûres.
 

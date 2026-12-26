@@ -29,6 +29,8 @@
   "strain_load": "{load} programs want to run at the same time, for {cores} processors. Bragnan put its own background work on hold: memory search, learning and training wait until the server is well again. What people ask still runs. Health shows more.",
   "strain_memory": "Almost no memory is left. Bragnan put its own background work on hold: memory search, learning and training wait until the server is well again. What people ask still runs. Health shows more.",
   "strain_worker": "The part of Bragnan that does the work is close to its memory limit. It put its background work on hold: memory search, learning and training wait. What people ask still runs. Health shows more.",
+  "security_check_title": "Security check",
+  "security_check_body": "New things that need care: {count}. Health says which ones and what to do, or lets you leave them as they are.",
   "sandbox_off_title": "The code sandbox turned itself off",
   "sandbox_limits_title": "This server is not the one the sandbox’s limits were set for",
   "sandbox_limits_body": "Its memory or its processors changed, so Bragnan recommends other limits for the code sandbox. Those set by hand stay as they are: compare them in Administration.",

@@ -25,11 +25,29 @@ pub struct Approval {
     /// Asked because of an address that nobody gave: a longer answer is about any address.
     pub address: bool,
     pub site: Option<String>,
+    /// Why it asks beyond its own rule, when that needs care.
+    pub why: Option<String>,
     /// Those asked at the same time share it.
     pub batch: String,
     pub search_missing: bool,
     /// What a connected service asks, instead of an approval (ADR-0164).
     pub question: Option<Value>,
+}
+
+/// Why it asks whatever was allowed before (ADR-0195, ADR-0196).
+fn why(a: &Value) -> Option<String> {
+    let detail = text(&a["reason_detail"]);
+    Some(match (a["reason"].as_str()?, detail.as_deref()) {
+        ("secret", Some("private_key")) => "It would send a private key.".into(),
+        ("secret", Some("card")) => "It would send the number of a payment card.".into(),
+        ("secret", _) => "It would send the key of a service.".into(),
+        ("trap", _) => "This request read a text made to steer Bragnan: look closely at what leaves.".into(),
+        ("second_opinion", Some(why)) => {
+            format!("A second look found that it may not be what you asked: {why}")
+        }
+        ("second_opinion", None) => "Nothing could check that this is what you asked.".into(),
+        _ => return None,
+    })
 }
 
 impl Approval {
@@ -47,6 +65,7 @@ impl Approval {
             can_remember: a["can_remember"] == true,
             address: a["reason"] == "unknown_address",
             site: text(&a["site"]),
+            why: why(a),
             batch: text(&a["batch_id"]).unwrap_or_else(|| id.clone()),
             search_missing: a["search_missing"] == true,
             question: a.get("question").filter(|q| q.is_object()).cloned(),
@@ -607,6 +626,11 @@ async fn decide(client: &mut Client, asked: &[Approval], ink: Ink) -> Result<Opt
     for a in asked {
         for line in clean(what(a)).lines() {
             eprintln!("  {line}");
+        }
+    }
+    if let Some(why) = &first.why {
+        for line in clean(why).lines() {
+            eprintln!("  {}", ink.warning(line));
         }
     }
     if first.risk == "critical" {

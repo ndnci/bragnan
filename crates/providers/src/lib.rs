@@ -17,6 +17,7 @@ pub mod chatgpt;
 pub mod fake;
 pub mod gemini;
 mod http;
+mod masked;
 pub mod media;
 pub mod openai;
 mod prompt;
@@ -547,6 +548,17 @@ pub struct ProviderConfig {
     pub allow_private: bool,
     /// Where a provider without a key gets its bearer token (a ChatGPT plan).
     pub token: Option<TokenSource>,
+    /// Personal data is taken out of the conversations sent to it, and put back in its answers (ADR-0197).
+    pub mask: Option<Mask>,
+}
+
+/// What to take out besides what is recognized by itself (addresses, numbers).
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct Mask {
+    /// Found whatever their capitals.
+    pub words: Vec<String>,
+    /// Found as they are written.
+    pub names: Vec<String>,
 }
 
 /// How long one answer may take, from the request to its last byte.
@@ -617,7 +629,7 @@ pub fn build(
 /// [`build`] as if this process ran in `isolation`: in development and demo modes, only the
 /// offline model runs outside the dev VM (ADR-0037).
 pub fn build_in(
-    cfg: ProviderConfig,
+    mut cfg: ProviderConfig,
     mode: bragnan_core::config::Mode,
     isolation: bragnan_core::isolation::Isolation,
 ) -> Result<Box<dyn ChatProvider>, ProviderError> {
@@ -633,6 +645,7 @@ pub fn build_in(
             "an API key is required for this provider",
         ));
     }
+    let mask = cfg.mask.take();
     let inner: Box<dyn ChatProvider> = match cfg.kind {
         ProviderKind::Chatgpt => Box::new(chatgpt::ChatgptPlan::new(cfg)?),
         ProviderKind::Anthropic => Box::new(anthropic::Anthropic::new(cfg)?),
@@ -641,12 +654,13 @@ pub fn build_in(
         kind if !kind.thinks() => Box::new(studio::Studio::new(cfg)?),
         _ => Box::new(openai::OpenAiCompatible::new(cfg)?),
     };
-    Ok(Box::new(Guarded { inner }))
+    Ok(Box::new(Guarded { inner, mask }))
 }
 
 /// Capability and limit checks shared by every adapter.
 struct Guarded {
     inner: Box<dyn ChatProvider>,
+    mask: Option<Mask>,
 }
 
 fn require(ok: bool, kind: ProviderKind, what: &str) -> Result<(), ProviderError> {
@@ -704,7 +718,12 @@ impl ChatProvider for Guarded {
         Box::pin(async move {
             require(self.capabilities().chat, self.kind(), "conversations")?;
             check_chat(self.kind(), self.capabilities(), &req)?;
-            self.inner.chat(req).await
+            let Some(mask) = &self.mask else {
+                return self.inner.chat(req).await;
+            };
+            let (req, aside) = masked::hide(req, mask);
+            let answer = self.inner.chat(req).await.map_err(|e| masked::error(e, &aside))?;
+            Ok(masked::show(answer, aside))
         })
     }
 
@@ -901,6 +920,7 @@ mod tests {
                 api_key: Some(Zeroizing::new("sk-test-0123456789".into())),
                 allow_private: false,
                 token: None,
+                mask: None,
             },
             Mode::Test,
         )
@@ -916,6 +936,7 @@ mod tests {
             api_key: Some(Zeroizing::new("sk-test-0123456789".into())),
             allow_private: false,
             token: None,
+            mask: None,
         };
         let fake = || ProviderConfig {
             kind: ProviderKind::Fake,
@@ -923,6 +944,7 @@ mod tests {
             api_key: None,
             allow_private: false,
             token: None,
+            mask: None,
         };
         for mode in [Mode::Development, Mode::Demo] {
             let e = build_in(real(), mode, Isolation::Host).err().unwrap();

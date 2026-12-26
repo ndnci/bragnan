@@ -290,7 +290,11 @@ goals|on|||Goals|The assistant keeps at what a person wants to reach, turn after
 mcp_screens|on|||Screens of connected services|A connected service may show its result in a page of its own under the answer, kept apart from the rest
 recordings|on|||Notes of recordings|What is said in a meeting, a memo or a video is written down, then summed up
 your_browser|off||sensitive|Acting in people's own browsers|With the browser extension, Bragnan reads and uses the sites each person allows, where they are signed in
-your_phone|on|||Asking people's phones|Bragnan asks the phone app for a place, a contact or calendar events, and the person sends it or not"
+your_phone|on|||Asking people's phones|Bragnan asks the phone app for a place, a contact or calendar events, and the person sends it or not
+security_check|on|||Weekly security check|Once a week, administrators are told of what is new in how the instance is set up and could let somebody in; Health has the checks at any time
+second_opinion|on|||A second opinion|Before a weighty action that nobody is asked about, the model checks that it fits what was asked, and asks if not
+traps|on|||Traps and secrets|Characters nobody sees are taken out of what is read, and Bragnan asks before a key or a card number leaves
+trap_reader|off|||Texts read twice for traps|Before Bragnan uses a page or an email, the model says whether it gives orders to an assistant: one more short request for each"
 # Those the helpers of a big request can have, the recommended one first (ADR-0161).
 HELPERS_BROWSERS="text light same"
 # How the home screen can be arranged (contracts/layouts.json).

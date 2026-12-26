@@ -6,7 +6,7 @@ import { useState } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "use-intl";
-import { whatIsAsked, type Shown } from "@bragnan/client/asked";
+import { whatIsAsked, whyAsked, type Shown } from "@bragnan/client/asked";
 import type { ServerAsks } from "@bragnan/client/question";
 import { unwrap } from "@bragnan/sdk";
 import { useApi } from "@/state";
@@ -31,6 +31,8 @@ export interface ApprovalLike {
   question: ServerAsks | null;
   /** `outside_content` or `unknown_address`: what the request read could be steering it. */
   reason: string | null;
+  /** What it would send, or what does not fit (`secret`, `second_opinion`). */
+  reasonDetail: string | null;
   status: string;
 }
 
@@ -112,6 +114,7 @@ function ActionCard({ asked }: Asked) {
       </>
     );
   const several = asked.length > 1;
+  const why = whyAsked(a.reason, a.reasonDetail);
   const decide = async (approve: boolean, remember: "once" | (typeof LONGER)[number]) => {
     setBusy(approve ? remember : "deny");
     setError(false);
@@ -141,7 +144,12 @@ function ActionCard({ asked }: Asked) {
       {asked.map((one) => (
         <What key={one.id} asked={one} />
       ))}
-      {a.reason && <Note>{ts(a.reason === "unknown_address" ? "unknownAddress" : "outsideContent")}</Note>}
+      {why &&
+        (why.care ? (
+          <Notice>{ts(why.text, { why: a.reasonDetail ?? "" })}</Notice>
+        ) : (
+          <Note>{ts(why.text)}</Note>
+        ))}
       {a.risk === "critical" && !a.shown.some((s) => s.name === "for_minutes") && (
         <Notice tone="warn">{t("critical")}</Notice>
       )}

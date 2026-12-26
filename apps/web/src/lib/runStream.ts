@@ -2,6 +2,7 @@
 
 import { givesWay, handedBy, type GivesWay, type OtherRequest } from "@bragnan/client/urgent";
 import { blockedOf, type Blocked } from "@bragnan/client/blocks";
+import { trapOf, type Trap } from "@bragnan/client/run";
 import type { Shown } from "@bragnan/client/asked";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
@@ -34,6 +35,8 @@ export interface RunStep {
   blocked?: Blocked | null;
   /** Since when it waits. */
   since?: string | null;
+  /** What it brought back was made to steer Bragnan (ADR-0196). */
+  trap?: Trap | null;
 }
 
 export interface PendingApproval {
@@ -47,6 +50,8 @@ export interface PendingApproval {
   question: ServerAsks | null;
   /** `outside_content` or `unknown_address` when asked because of what the request read (ADR-0039). */
   reason: string | null;
+  /** What it would send, or what does not fit (`secret`, `second_opinion`). */
+  reasonDetail: string | null;
   /** The site it wants to open, for `unknown_address`. */
   site: string | null;
   /** Those asked at the same time share it. */
@@ -408,6 +413,7 @@ export function useRunStream(runId: string, { fresh = false, quiet = false } = {
         subject?: { kind?: string; id?: string } | null;
         blocked?: unknown;
         since?: string | null;
+        trap?: unknown;
       };
       if (!p.step_id) return;
       const subject = p.subject?.kind && p.subject.id ? { kind: p.subject.kind, id: p.subject.id } : null;
@@ -425,6 +431,7 @@ export function useRunStream(runId: string, { fresh = false, quiet = false } = {
                 subject: subject ?? s.subject,
                 blocked: blockedOf(p.blocked),
                 since: p.since ?? null,
+                trap: trapOf(p.trap),
               }
             : s,
         ),
@@ -444,6 +451,7 @@ export function useRunStream(runId: string, { fresh = false, quiet = false } = {
         can_remember?: boolean;
         question?: unknown;
         reason?: string | null;
+        reason_detail?: string | null;
         site?: string | null;
         batch_id?: string;
         search_missing?: boolean;
@@ -461,6 +469,7 @@ export function useRunStream(runId: string, { fresh = false, quiet = false } = {
         canRemember: p.can_remember ?? false,
         question: readAsks(p.question),
         reason: p.reason ?? null,
+        reasonDetail: p.reason_detail ?? null,
         site: p.site ?? null,
         batchId: p.batch_id ?? p.approval_id,
         searchMissing: p.search_missing ?? false,

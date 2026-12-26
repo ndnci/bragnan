@@ -302,6 +302,7 @@ pub const LEFT_OUT: &[(&str, &str)] = &[
     ("python_runtime_status", INSTANCE),
     ("registry_index", INSTANCE),
     ("registry_submissions", INSTANCE),
+    ("security_checks", INSTANCE),
     ("storage_backends", INSTANCE),
     ("storage_migration_items", INSTANCE),
     ("storage_migrations", INSTANCE),

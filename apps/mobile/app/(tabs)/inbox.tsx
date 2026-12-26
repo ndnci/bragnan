@@ -63,6 +63,7 @@ export default function Inbox() {
       canRemember: a.can_remember,
       question: a.question ?? null,
       reason: a.reason ?? null,
+      reasonDetail: a.reason_detail ?? null,
       batchId: a.batch_id,
       status: a.status,
     }));

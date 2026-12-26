@@ -134,14 +134,16 @@ OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat,
 Chatbox. Lo que tienes se respalda justo antes, una importación se puede deshacer y las automatizaciones llegan pausadas. El archivo original se conserva cifrado hasta que lo elimines. La [guía](docs/guide/import-from-another-assistant.md) explica cómo obtener el archivo
 de cada uno y qué omiten algunos de ellos.
 
-<!-- from 85b9b405cda5 -->
+<!-- from 7792b6f347be -->
 ## Lo que hace
 
 - **Recuerdos que puedes ver.** Lo que aprende se archiva bajo temas y proyectos, con su origen.
   Tú lo corriges, lo exportas o lo haces olvidar; el modo privado evita que aprenda.
+- **Una memoria que se mantiene al día.** Vuelve a leer lo que cambia en las carpetas que eliges en tu almacenamiento en línea, encuentra en tus contactos a las personas que nombras y propone una vez a la semana qué recuerdos fusionar u olvidar.
 - **Trabajo, con aprobación.** Tareas con un tablero y un calendario, automatizaciones programadas, por
   eventos o por webhooks firmados, cuentas de correo, archivos con versiones, enlaces para compartir y un editor de texto y código. Cualquier cosa
   con efecto externo (enviar, eliminar, gastar) espera tu decisión.
+- **Metas que cumple.** Di lo que hay que lograr: trabaja turno tras turno, comprueba después de cada uno y te avisa cuando termina o cuando te necesita, dentro de tu presupuesto.
 - **Tablas propias.** Solicitudes, prospectos, stock, gastos: las columnas que elijas, mostradas como tabla, tarjetas, un
   calendario o un gráfico. El asistente y tus automatizaciones las rellenan, cuentan en ellas y nunca añaden lo mismo dos veces.
   Archivos CSV y Excel, y exportaciones de Notion y Airtable, se importan.
@@ -180,6 +182,7 @@ de cada uno y qué omiten algunos de ellos.
   le dan a su taller las herramientas de un campo.
 - **Roles y autonomía.** Los roles dicen qué puede hacer y gastar cada persona; tres modos, de cuidadoso
   a libre, establecen cuánto puede hacer el asistente sin preguntar, y todo sigue siendo ajustable.
+- **Vigilado por una segunda mirada.** Donde actúa sin preguntar, cada acción importante se compara antes con tu solicitud. Las órdenes ocultas en páginas y correos se eliminan, las claves y números de tarjeta nunca salen sin ti, y tus datos personales pueden ocultarse al servicio de tu modelo.
 - **En todas partes donde estés.** La app web, una app para el teléfono, una extensión de navegador y un comando para tu
   terminal, emparejados directamente con tu instancia; lo que compartes con ella desde cualquier app de tu teléfono; 22 apps de chat, desde Telegram, WhatsApp, Signal, Slack, Teams y Matrix hasta IRC,
   XMPP, LINE, Zalo, Feishu y DingTalk; notificaciones en ntfy, Gotify, Pushover o un webhook firmado

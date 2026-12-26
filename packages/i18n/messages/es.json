@@ -1872,6 +1872,14 @@
       "everyTime": "Las acciones críticas preguntan cada vez.",
       "outsideContent": "Se pregunta porque esta solicitud ha leído contenido externo (una página web, un correo, otro servicio) que podría intentar desviar a Bragnan.",
       "unknownAddress": "Se pregunta porque esta solicitud leyó contenido externo y nadie le dio esta dirección: ni tú ni lo que leyó. Una dirección puede sacar datos.",
+      "why": {
+        "privateKey": "Enviaría una clave privada. Quien la tenga puede iniciar sesión como tú. Permítelo solo si sabes quién la recibe.",
+        "key": "Enviaría la clave o el token de un servicio. Quien lo tenga puede usar ese servicio como tú.",
+        "card": "Enviaría el número de una tarjeta de pago.",
+        "trap": "Esta solicitud leyó un texto hecho para engañar a Bragnan. Hasta que termine, todo lo que sale te espera. Mira bien lo que se envía y a quién.",
+        "secondOpinion": "Una segunda revisión encontró que esto puede no ser lo que pediste: {why}",
+        "noOpinion": "Bragnan no pudo verificar que esto es lo que pediste, por lo que te pregunta."
+      },
       "approve": "Permitir",
       "deny": "Rechazar",
       "handover": {
@@ -1988,6 +1996,10 @@
         "askAdmin": "Un administrador puede elegir uno en Servicios conectados.",
         "choose": "Elige un servicio de búsqueda"
       }
+    },
+    "trap": {
+      "hidden": "Este texto contenía palabras en caracteres que nadie ve, una forma conocida de dar órdenes a un asistente. Bragnan los eliminó. Lo que sale de esta solicitud ahora te espera.",
+      "orders": "Este texto parece dar órdenes a un asistente. Bragnan no las sigue. Lo que sale de esta solicitud ahora te espera."
     },
     "question": {
       "title": "{server} te pregunta algo",
@@ -3114,6 +3126,31 @@
     "help": "Después de {$automationAnswers} respuestas, o {$automationFailures} fallos consecutivos. Nada cambia hasta que lo aceptes. Cada revisión es una solicitud breve a tu modelo y cuenta en tu presupuesto.",
     "open": "Ver mis automatizaciones"
   },
+  "secondOpinion": {
+    "title": "Una segunda opinión",
+    "about": "Algunas acciones se ejecutan sin preguntarte: enviar un correo donde Bragnan actúa libremente, o lo que permitiste para siempre. Justo antes, una breve solicitud a tu modelo compara la acción con lo que pediste. Cuando no coincide, Bragnan te pregunta y dice por qué. Solo puede hacer que Bragnan pregunte más, nunca menos.",
+    "label": "Revisar dos veces una acción",
+    "value_free": "Donde Bragnan actúa libremente",
+    "value_always": "Cada acción importante",
+    "value_never": "Nunca",
+    "hint_free": "Solo donde un administrador permite que Bragnan actúe sin preguntarte.",
+    "hint_always": "También para las acciones que permitiste para siempre. Cada revisión es una solicitud breve más, y cuenta en tu presupuesto.",
+    "hint_never": "Lo permitido se ejecuta de inmediato."
+  },
+  "hidePersonal": {
+    "title": "Tus datos personales",
+    "about": "Para responderte, Bragnan envía tu conversación al servicio de tu modelo. Primero puede reemplazar lo que sea personal en ella: direcciones de correo electrónico, números de teléfono, cuentas bancarias, tarjetas de pago, tu nombre y las palabras que enumeres aquí. El modelo ve sustitutos como person001@masked.invalid. Los valores reales vuelven a aparecer en la respuesta antes de que la leas, y en lo que Bragnan hace por ti.",
+    "label": "Ocultar mis datos personales de todos los servicios",
+    "hint": "Los modelos que se ejecutan en tu propia red aún reciben todo.",
+    "limits": "Se envían tal cual: imágenes, grabaciones, los documentos que lee tu búsqueda en los recuerdos y los nombres que no están en tu lista. Un modelo que ve sustitutos puede responder un poco peor sobre nombres y direcciones.",
+    "words": "Ocultar también estas palabras",
+    "wordsHint": "El nombre de un familiar, una calle, una empresa: hasta {$hiddenWords}, una a la vez. Las mayúsculas no importan. Sin contraseñas aquí: guárdalas en la bóveda.",
+    "wordsPlaceholder": "Escribe una palabra y luego presiona Enter",
+    "wordsUnused": "Usado por los servicios que ocultan datos personales, y por todos ellos una vez que esto esté activado.",
+    "service": "Ocultar datos personales",
+    "serviceHint": "Las direcciones, números y nombres se reemplazan antes de que una conversación salga hacia este servicio, para todos los que lo usan, y se vuelven a poner en la respuesta.",
+    "badge": "Datos personales ocultos"
+  },
   "tasks": {
     "place": "Mostrar",
     "search": "Buscar",
@@ -4030,6 +4067,7 @@
       },
       "instance": {
         "strain": "El servidor sufre",
+        "security": "Verificación de seguridad",
         "sandbox_off": "El sandbox de código está apagado",
         "sandbox_limits": "Límites del sandbox de código",
         "limit_reached": "Límite alcanzado a menudo",
@@ -6135,6 +6173,13 @@
     "introAdmin": "Comprobaciones de esta instancia y de tu cuenta.",
     "introUser": "Comprobaciones de tu cuenta. Tu administrador ve las de la instancia.",
     "checkedAt": "Comprobado a las {time} · versión {version}.",
+    "views": {
+      "label": "Qué comprobaciones",
+      "all": "Todo",
+      "care": "Para revisar",
+      "security": "Seguridad"
+    },
+    "nothingHere": "No hay nada que revisar aquí.",
     "refresh": "Comprobar de nuevo",
     "diagnostics": "Descargar diagnóstico",
     "diagnosticsSaved": "Diagnóstico descargado.",
@@ -6145,6 +6190,7 @@
       "warning": "Requiere atención",
       "unknown": "Desconocido",
       "off": "Sin configurar",
+      "accepted": "Dejado como está",
       "ok": "OK"
     },
     "category": {
@@ -6159,6 +6205,15 @@
         "warning": "Solo tu contraseña protege tu cuenta. Añade el inicio de sesión en dos pasos o una llave de acceso.",
         "unknown": "Bragnan no pudo comprobarlo. No cuenta como OK.",
         "action": "Abrir la seguridad de acceso"
+      },
+      "own_access": {
+        "title": "Tus dispositivos y tokens",
+        "ok": "Todos los dispositivos y tokens que abren tu cuenta se han usado recientemente.",
+        "warning": "Sin usar durante {days} días, y aún pueden abrir tu cuenta: {devices, plural, one {# dispositivo} other {# dispositivos}}, {tokens, plural, one {# token API} other {# tokens API}}. Cierra los que ya no uses.",
+        "unknown": "Bragnan no pudo comprobarlo. No se cuenta como correcto.",
+        "action": "Verlos",
+        "close": "Cerrarlos todos",
+        "closed": "Cerrados. Un dispositivo que aún sea tuyo puede iniciar sesión de nuevo."
       },
       "database": {
         "title": "Base de datos",
@@ -6213,7 +6268,46 @@
         "title": "Acceso de administradores",
         "ok": "Todos los administradores usan el inicio de sesión en dos pasos o una llave de acceso.",
         "warning": "{without, plural, one {# administrador entra} other {# administradores entran}} solo con contraseña. Pídeles que añadan el inicio de sesión en dos pasos o una llave de acceso.",
-        "unknown": "Bragnan no pudo comprobarlo. No cuenta como OK."
+        "unknown": "Bragnan no pudo comprobarlo. No cuenta como OK.",
+        "action": "Añadir el mío"
+      },
+      "assistant_freedom": {
+        "title": "Libertad del asistente",
+        "ok": "El asistente pregunta antes de actuar, para todos los que no administran esta instancia.",
+        "people": "El asistente actúa sin preguntar para {people, plural, one {# persona} other {# personas}} que no administran esta instancia. Lo que hace por ellos puede costar dinero o salir del servidor.",
+        "rules": "{rules, plural, one {# acción que siempre preguntaba ya no lo hace} other {# acciones que siempre preguntaban ya no lo hacen}}: pagar, mostrar un secreto, eliminar definitivamente, o enviar algo o abrir una dirección después de leer lo que viene de fuera.",
+        "both": "El asistente actúa sin preguntar para {people, plural, one {# persona} other {# personas}} que no administran esta instancia. Además, {rules, plural, one {# acción que siempre preguntaba ya no lo hace} other {# acciones que siempre preguntaban ya no lo hacen}}: pagar, mostrar un secreto, eliminar definitivamente, o enviar algo o abrir una dirección después de leer lo que viene de fuera.",
+        "unknown": "Bragnan no pudo comprobarlo. No se cuenta como correcto.",
+        "action": "Cambiar lo que puede hacer"
+      },
+      "sensitive_features": {
+        "title": "Funciones sensibles",
+        "ok": "Ninguna función que abra una vía de entrada está activada.",
+        "warning": "Activadas, y abren una vía de entrada o dejan salir algo: {list}. Mantén las que uses.",
+        "unknown": "Bragnan no pudo comprobarlo. No se cuenta como correcto.",
+        "action": "Abrir las funciones"
+      },
+      "new_accounts": {
+        "title": "Cuentas nuevas",
+        "ok": "Nadie obtiene una cuenta aquí sin ser invitado o autorizado por tu propio proveedor de identidad.",
+        "warning": "Cualquiera puede abrir una cuenta en {name}, y un primer inicio de sesión crea una aquí. Desactiva la creación de cuentas, o usa una dirección que pertenezca a tu organización.",
+        "unknown": "Bragnan no pudo comprobarlo. No se cuenta como correcto.",
+        "action": "Abrir inicio de sesión único"
+      },
+      "idle_accounts": {
+        "title": "Cuentas que nadie usa",
+        "ok": "Todas las cuentas se usaron en los últimos {days} días.",
+        "warning": "{accounts, plural, one {# cuenta no muestra signos de vida} other {# cuentas no muestran signos de vida}} durante {days} días y aún se pueden abrir. Desactiva las de personas que se fueron.",
+        "unknown": "Bragnan no pudo comprobarlo. No se cuenta como correcto.",
+        "action": "Ver las cuentas"
+      },
+      "backup_secrecy": {
+        "title": "Privacidad de las copias de seguridad",
+        "ok": "La última copia de seguridad está cifrada.",
+        "warning": "La última copia de seguridad no está cifrada: quien encuentre el archivo puede leer su contenido, excepto los secretos de la bóveda. Proporciona tu clave pública una vez para cifrar las siguientes.",
+        "off": "Aún no hay copia de seguridad que revisar.",
+        "unknown": "Bragnan no pudo comprobarlo. No se cuenta como correcto.",
+        "action": "Abrir copias de seguridad"
       },
       "models": {
         "title": "Modelos de lenguaje",
@@ -6361,7 +6455,13 @@
     "retry": "Intentar de nuevo ahora",
     "retryWorked": "Los programas se inician en el sandbox de nuevo.",
     "retryFailed": "Todavía no se inicia nada en el sandbox.",
-    "retryAsked": "Bragnan lo intenta de nuevo en unos minutos."
+    "retryAsked": "Bragnan lo intenta de nuevo en unos minutos.",
+    "accept": {
+      "leave": "Dejarlo como está",
+      "take": "Revisarlo de nuevo",
+      "left": "Un administrador lo dejó como está el {date}. Vuelve a aparecer cuando cambie.",
+      "saved": "Dejado como está. Vuelve a aparecer cuando cambie."
+    }
   },
   "stats": {
     "period": "Periodo",
@@ -12740,6 +12840,30 @@
         "about": "El asistente puede pedir a la app del teléfono lo que solo el teléfono tiene: dónde está, un contacto, lo que contienen sus calendarios, o un evento para añadir. La app muestra lo que se pide y por qué, y cada persona decide si enviarlo o no. Nada se entrega por sí solo, y no se rastrea el teléfono de nadie.",
         "value_on": "Activado: el asistente puede preguntar, cada persona decide",
         "value_off": "Desactivado: nunca se pregunta a los teléfonos"
+      },
+      "feature_security_check": {
+        "name": "Comprobación de seguridad semanal",
+        "about": "Una vez a la semana, Bragnan revisa cómo está configurada la instancia: inicio de sesión de administradores, libertad del asistente, funciones sensibles, cuentas que nadie usa, copias de seguridad. Los administradores reciben un mensaje cuando algo nuevo necesita atención. Salud tiene estas comprobaciones en cualquier momento.",
+        "value_on": "Activado: se informa a los administradores de las novedades una vez por semana",
+        "value_off": "Desactivado: las comprobaciones solo están en Salud"
+      },
+      "feature_second_opinion": {
+        "name": "Una segunda opinión",
+        "about": "Antes de una acción importante sobre la que no se pregunta a nadie, una breve solicitud al modelo la compara con lo que la persona pidió. Cuando no coincide, se pregunta a la persona, con el motivo. Solo hace que el asistente pregunte más.",
+        "value_on": "Activado: donde el asistente actúa libremente, y donde cada persona lo desee",
+        "value_off": "Desactivado: lo permitido se ejecuta de inmediato"
+      },
+      "feature_traps": {
+        "name": "Trampas y secretos",
+        "about": "Los caracteres que nadie ve se eliminan de las páginas, correos y archivos que Bragnan lee: una forma conocida de darle órdenes. Una vez que una solicitud encuentra tal texto, lo que sale espera a la persona. Una acción que enviaría una clave privada, la clave de un servicio o un número de tarjeta siempre pregunta.",
+        "value_on": "Activado: no se envía nada a ningún lado por ello, y no cuesta nada",
+        "value_off": "Desactivado: los textos se leen tal como vienen"
+      },
+      "feature_trap_reader": {
+        "name": "Textos leídos dos veces para detectar trampas",
+        "about": "Antes de que Bragnan use una página, un correo o un archivo externo, el modelo dice si da órdenes a un asistente. Encuentra trampas escritas en palabras claras. Cada texto cuesta una solicitud breve más, y la respuesta llega un poco más tarde.",
+        "value_on": "Activado: cada texto externo se lee una vez más",
+        "value_off": "Desactivado: las otras protecciones permanecen"
       }
     },
     "amounts": {
@@ -13174,7 +13298,8 @@
       "work": "Para trabajar y crear cosas",
       "voice": "Voz",
       "share": "Para compartir",
-      "access": "Desde otros programas"
+      "access": "Desde otros programas",
+      "guard": "Para vigilar"
     },
     "fixed": {
       "elsewhere": "Se configura en su propia pantalla.",
@@ -13611,6 +13736,7 @@
       "people_birthdays": "Buscar cumpleaños",
       "robot_step": "Entrenar un robot",
       "sandbox_build_image": "Preparar un kit",
+      "security_check": "Comprobación de seguridad",
       "server_backup_nightly": "Iniciar la copia de seguridad nocturna",
       "server_disk": "Midiendo qué llena el disco",
       "tables_import": "Importar un archivo en una tabla",
@@ -14150,6 +14276,11 @@
       "title": "¿Detener esto ahora?",
       "what": "Termina donde está. Lo que no se terminó se pierde.",
       "do": "Detener"
+    },
+    "idleAccess": {
+      "title": "¿Cerrar estos dispositivos y tokens?",
+      "what": "Ya no abrirán tu cuenta. Un programa que aún use uno de los tokens dejará de funcionar, y uno de tus dispositivos tendrá que iniciar sesión nuevamente.",
+      "do": "Cerrarlos todos"
     }
   },
   "brief": {

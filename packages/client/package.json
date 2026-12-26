@@ -1,6 +1,6 @@
 {
   "name": "@bragnan/client",
-  "version": "0.15.0",
+  "version": "0.16.0",
   "private": true,
   "license": "Apache-2.0",
   "type": "module",
@@ -10,6 +10,7 @@
     "./highlight": "./src/highlight.ts",
     "./acts": "./src/acts.ts",
     "./blocks": "./src/blocks.ts",
+    "./run": "./src/run.ts",
     "./formula": "./src/formula.ts",
     "./measure": "./src/measure.ts",
     "./views": "./src/views.ts",

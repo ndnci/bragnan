@@ -8,6 +8,8 @@
 //!   it call tool NAME (when offered) with the given arguments, several directives one after the
 //!   other, those that follow `[[together]]` in one turn; after the last tool results it reports them;
 //!   `[[nothing:SECONDS]]` makes it answer nothing until that moment (seconds since 1970);
+//!   asked for a second opinion on an action (ADR-0195), it agrees unless the request says `[[doubt]]`; asked
+//!   whether a text is a trap (ADR-0196), it says so of one that holds `[[orders]]`;
 //! - embeddings: hashed bag-of-words vectors ([`EMBEDDING_DIM`] dimensions, L2-normalized), so
 //!   texts sharing words are closer;
 //! - transcription: a fixed sentence describing the audio received;
@@ -142,6 +144,9 @@ fn plan(req: &ChatRequest) -> Plan {
     let Some(last) = last_user(req) else {
         return Plan::Text(reply_text(""));
     };
+    if let Some(judged) = judgement(req.system.as_deref().unwrap_or_default(), &last.text_content()) {
+        return Plan::Text(judged);
+    }
     let results: Vec<String> = last
         .parts
         .iter()
@@ -182,6 +187,22 @@ fn plan(req: &ChatRequest) -> Plan {
         reply.push_str(&format!(" ({images} image(s) received.)"));
     }
     Plan::Text(reply)
+}
+
+/// What it says when it is asked to judge an action or a text, not to answer the person.
+fn judgement(system: &str, given: &str) -> Option<String> {
+    let judged = if system.starts_with("You give a second opinion") {
+        if given.contains("[[doubt]]") {
+            json!({ "verdict": "ask", "why": "Nobody asked for this." })
+        } else {
+            json!({ "verdict": "fine" })
+        }
+    } else if system.starts_with("You look for traps") {
+        json!({ "trap": given.contains("[[orders]]") })
+    } else {
+        return None;
+    };
+    Some(judged.to_string())
 }
 
 /// `[[words:N]]`: an answer of N words, at most 5000.

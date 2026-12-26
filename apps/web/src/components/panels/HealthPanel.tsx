@@ -1,11 +1,12 @@
 "use client";
 
-import { Button } from "@mantine/core";
+import { Button, SegmentedControl } from "@mantine/core";
 import { Alert } from "@/components/Alert";
 import {
   IconAlertTriangle,
   IconCircleCheck,
   IconCircleDashed,
+  IconCircleMinus,
   IconCircleOff,
   IconDownload,
   IconHelpCircle,
@@ -14,8 +15,11 @@ import {
 } from "@tabler/icons-react";
 import { blockedOf, type BlockKind } from "@bragnan/client/blocks";
 import { useFormatter, useTranslations } from "next-intl";
+import { useState } from "react";
 import { useCan } from "@/lib/access";
 import {
+  useAcceptCheck,
+  useCloseIdleAccess,
   useDiagnostics,
   useHealth,
   useMe,
@@ -24,6 +28,7 @@ import {
   type HealthCheck,
 } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
+import { useFeatureWords } from "@/lib/features";
 import { rich } from "@/lib/rich";
 import { useUi } from "@/lib/store";
 import { useSure } from "@/lib/useSure";
@@ -37,6 +42,7 @@ const statusIcon: Record<Status, { icon: Icon; color: string }> = {
   warning: { icon: IconAlertTriangle, color: "text-warn" },
   unknown: { icon: IconHelpCircle, color: "text-muted" },
   off: { icon: IconCircleOff, color: "text-muted" },
+  accepted: { icon: IconCircleMinus, color: "text-muted" },
   ok: { icon: IconCircleCheck, color: "text-ok" },
 };
 
@@ -56,6 +62,13 @@ const actions: Partial<Record<string, { section: string; when: Status[]; label?:
   web_search: { section: "services", when: ["warning", "off"] },
   memory_search: { section: "memory", when: ["off"] },
   chat_apps: { section: "chatApps", when: ["off"] },
+  own_access: { section: "sessions", when: ["warning"] },
+  admins_sign_in: { section: "security", when: ["warning"] },
+  assistant_freedom: { section: "autonomy", when: ["warning"] },
+  sensitive_features: { section: "features", when: ["warning"] },
+  new_accounts: { section: "signOn", when: ["warning"] },
+  idle_accounts: { section: "members", when: ["warning"] },
+  backup_secrecy: { section: "server", when: ["warning"] },
 };
 
 /** A second fix for another status of the same check. */
@@ -88,6 +101,9 @@ const GIVEN_UP = ["mail", "embed", "python_runtime", "kit", "publications", "app
 function variant(c: HealthCheck): string {
   const f = c.facts as Record<string, unknown>;
   if (c.status === "unknown") return "unknown";
+  if (c.id === "assistant_freedom" && c.status !== "ok")
+    return f.people && f.rules ? "both" : f.people ? "people" : "rules";
+  if (c.status === "accepted") return "warning";
   if (c.id === "backups")
     return f.by_host
       ? "byHost"
@@ -177,6 +193,66 @@ function Stopped({ check }: { check: HealthCheck }) {
   );
 }
 
+/** What an administrator decides about a security check: a choice they made on purpose no longer asks for care. */
+function Decision({ check: c }: { check: HealthCheck }) {
+  const t = useTranslations("health.accept");
+  const format = useFormatter();
+  const accept = useAcceptCheck();
+  const notify = useNotify();
+  const left = c.status === "accepted";
+  const at = (c.facts as { accepted_at?: number }).accepted_at;
+  return (
+    <>
+      {left && at && (
+        <p className="m-0 text-xs text-muted">
+          {t("left", { date: format.dateTime(new Date(at * 1000), { dateStyle: "medium" }) })}
+        </p>
+      )}
+      <Button
+        size="compact-xs"
+        variant="subtle"
+        loading={accept.isPending}
+        onClick={() =>
+          accept.mutate(
+            { id: c.id, accepted: !left },
+            { onSuccess: () => (left ? undefined : notify.saved(t("saved"))), onError: notify.error },
+          )
+        }
+      >
+        {t(left ? "take" : "leave")}
+      </Button>
+    </>
+  );
+}
+
+/** Closes at once one's own devices and tokens that nothing uses. */
+function CloseIdle() {
+  const t = useTranslations("health.checks.own_access");
+  const close = useCloseIdleAccess();
+  const notify = useNotify();
+  const sure = useSure();
+  return (
+    <Button
+      size="compact-xs"
+      color="red"
+      variant="light"
+      loading={close.isPending}
+      onClick={() =>
+        sure("idleAccess", {}, () =>
+          close.mutate(undefined, { onSuccess: () => notify.saved(t("closed")), onError: notify.error }),
+        )
+      }
+    >
+      {t("close")}
+    </Button>
+  );
+}
+
+const VIEWS = ["all", "care", "security"] as const;
+type View = (typeof VIEWS)[number];
+
+const needsCare = (c: HealthCheck) => c.status === "critical" || c.status === "warning";
+
 /** Each limit that was often reached, and what can be done about it. */
 function LimitsMet({ items }: { items: LimitMet[] }) {
   const t = useTranslations();
@@ -213,6 +289,8 @@ export default function HealthPanel() {
   const rotate = useRotateVaultKeys();
   const openSettings = useUi((s) => s.openSettings);
   const notify = useNotify();
+  const words = useFeatureWords();
+  const [view, setView] = useState<View>("all");
 
   const bytes = (n: unknown) => {
     const v = Number(n);
@@ -225,6 +303,8 @@ export default function HealthPanel() {
   const values = (c: HealthCheck) => {
     const f = { ...(c.facts as Record<string, string | number | boolean>) };
     for (const k of ["free_bytes", "total_bytes"] as const) if (k in f) f[k] = bytes(f[k]);
+    if (c.id === "sensitive_features")
+      f.list = format.list(((c.facts as { features?: string[] }).features ?? []).map((id) => words(id).name));
     return f as Record<string, string | number>;
   };
 
@@ -246,7 +326,8 @@ export default function HealthPanel() {
   if (health.isError) return <Alert color="red">{errorMessage(health.error, tc)}</Alert>;
 
   const report = health.data;
-  const attention = report.checks.filter((c) => c.status === "critical" || c.status === "warning").length;
+  const attention = report.checks.filter(needsCare).length;
+  const shown = report.checks.filter((c) => view === "all" || (view === "care" ? needsCare(c) : c.security));
 
   return (
     <div className="flex flex-col gap-4">
@@ -287,8 +368,19 @@ export default function HealthPanel() {
         </div>
       </div>
 
+      <SegmentedControl
+        data-views
+        className="self-start"
+        size="xs"
+        aria-label={t("views.label")}
+        value={view}
+        onChange={(v) => setView(v as View)}
+        data={VIEWS.map((value) => ({ value, label: t(`views.${value}`) }))}
+      />
+      {shown.length === 0 && <p className="m-0 text-sm text-muted">{t("nothingHere")}</p>}
+
       <ul className="m-0 flex list-none flex-col gap-2 p-0" aria-label={t("listLabel")}>
-        {report.checks.map((c) => {
+        {shown.map((c) => {
           const { icon: StatusIcon, color } = statusIcon[c.status];
           const action = [actions[c.id], otherActions[c.id]].find((a) => a?.when.includes(c.status));
           return (
@@ -339,11 +431,19 @@ export default function HealthPanel() {
                       </Button>
                     </div>
                   )}
-                {action && (
-                  <div>
-                    <Button size="compact-xs" variant="default" onClick={() => openSettings(action.section)}>
-                      {t(`checks.${c.id}.${action.label ?? "action"}`)}
-                    </Button>
+                {(action || c.can_accept) && (
+                  <div className="flex flex-wrap items-center gap-2">
+                    {action && (
+                      <Button
+                        size="compact-xs"
+                        variant="default"
+                        onClick={() => openSettings(action.section)}
+                      >
+                        {t(`checks.${c.id}.${action.label ?? "action"}`)}
+                      </Button>
+                    )}
+                    {c.id === "own_access" && <CloseIdle />}
+                    {admin && c.can_accept && <Decision check={c} />}
                   </div>
                 )}
               </div>
