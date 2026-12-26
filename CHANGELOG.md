@@ -36,6 +36,16 @@ its Conventional Commits.
   API token: it answers with what it knows of you and what it can do. It is off until an administrator turns it on
   ([Bragnan in other programs](https://github.com/ndnci/bragnan/blob/main/docs/operations/openai-address.md)).
 
+### On a phone
+- **The settings open on their list.** My Bragnan and Administration first show their sections, with a search; press one to open it, and
+  the arrow brings you back to the list. A link to a section still opens that section.
+- **Two fingers zoom inside a window**, and pressing a field no longer zooms the page by itself.
+
+### Administration
+- **The home screen everyone starts with is chosen with the same pictures as your own**, instead of a list of names, also when your
+  assistant proposes it.
+- The eye that hides a row of the menu no longer stays there after a click.
+
 ### Your requests
 - On a phone, the “…” menu of a message is under it, and the message has the whole width.
 - Sentences dictated with Safari are no longer stuck together (“two adultsAnd for lunch”).
