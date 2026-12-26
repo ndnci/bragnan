@@ -670,7 +670,7 @@ async fn a_server_shows_its_result_in_a_screen_that_calls_its_tools() {
     // The server is removed: its screens go with it, the request stays.
     let mut tx = db.scoped(ada).await.unwrap();
     let server = servers::list(&mut tx).await.unwrap().remove(0);
-    servers::delete(&mut tx, ada, server.id).await.unwrap();
+    servers::delete(&mut tx, ada, "user", server.id).await.unwrap();
     let left: i64 =
         sqlx::query_scalar("SELECT (SELECT count(*) FROM mcp_screens) + (SELECT count(*) FROM mcp_pages)")
             .fetch_one(&mut *tx)
