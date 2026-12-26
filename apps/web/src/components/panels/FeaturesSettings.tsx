@@ -7,6 +7,7 @@ import {
   IconEar,
   IconHammer,
   IconLink,
+  IconPlayerPlay,
   IconMicrophone,
   IconScan,
   IconSearch,
@@ -41,6 +42,7 @@ const ICONS: Record<string, Icon> = {
   answer_links: IconLink,
   morning_brief: IconSunrise,
   read_scans: IconScan,
+  outside_media: IconPlayerPlay,
 };
 
 /** The model other programs name: Bragnan chooses the real one, as for any request. */

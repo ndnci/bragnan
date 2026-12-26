@@ -110,6 +110,8 @@ worker**, then restart them. Secrets also have a `_FILE` form: the path of a fil
 | Links that show a copy of an answer ([Answers](../guide/answers.md#share-an-answer)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_ANSWER_LINKS` |
 | The morning brief each person can turn on ([Inbox](../guide/inbox-subjects.md#the-morning-brief)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_MORNING_BRIEF` |
 | Scans and photos of text read by a model that sees pictures ([Models](../guide/models.md#scans-and-photos-of-text)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_READ_SCANS` |
+| Videos and sounds of other sites that play in an answer after a click ([Answers](../guide/answers.md#videos-and-sounds-of-other-sites)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_OUTSIDE_MEDIA` |
+| PeerTube servers whose videos play there too | `BRAGNAN_VIDEO_SITES` |
 | What the assistant does with what it learns (`mode`, `off`, `propose`, `apply` or `all`) | `BRAGNAN_LEARNING` |
 | Search on the web (`off`, `searxng`, `brave`, `tavily`, `exa`, `kagi`, `firecrawl`, `perplexity` or `serper`), the address of SearXNG, the key of the service | `BRAGNAN_WEB_SEARCH`, `BRAGNAN_SEARXNG_URL`, `BRAGNAN_WEB_SEARCH_API_KEY_FILE` |
 | Scientific papers (`on` or `off`), the contact address, the keys of OpenAlex and Semantic Scholar | `BRAGNAN_PAPERS`, `BRAGNAN_PAPERS_CONTACT`, `BRAGNAN_OPENALEX_API_KEY_FILE`, `BRAGNAN_SEMANTIC_SCHOLAR_API_KEY_FILE` |

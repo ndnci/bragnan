@@ -125,6 +125,7 @@ creds
 CRET
 crosspost
 ctap
+Dailymotion
 datadome
 dataid
 datelike
@@ -206,7 +207,9 @@ Freebox
 fromdate
 frsize
 Fruntime
+Fsets
 FSIZE
+Fsoundcloud
 ftyp
 ftypisom
 Fung
@@ -450,6 +453,7 @@ otpauth
 pacman
 pannable
 Patchright
+peertube
 Perc
 perpage
 persistentkeepalive
@@ -573,6 +577,7 @@ skiptoken
 slock
 smtppro
 SMTPS
+soundcloud
 SPDY
 splitn
 spreadsheetml
@@ -696,6 +701,7 @@ xoxp
 xscope
 xyflow
 ymail
+youtu
 YTBOI
 YYYYMMDDTHHMMSSZ
 zeroclaw

@@ -205,6 +205,7 @@ const OPEN: &[&str] = &[
     "GET /channels/{channel}/webhook",
     "POST /channels/{channel}/webhook",
     "GET /domains/allowed",
+    "GET /players",
     "GET /files/signed/{id}",
     "GET /github/callback",
     "GET /github/manifest/callback",

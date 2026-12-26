@@ -2430,6 +2430,15 @@
         "way_out": "为 API 选择的出口没有让任何流量通过。请在“上网出口”中检查或关闭它。",
         "address_refused": "此 API 拒绝服务器的地址。换一个出口可能有用：请在“上网出口”中为 API 选择一个。"
       }
+    },
+    "media": {
+      "video": "{name}上的视频",
+      "sound": "在{name}上收听",
+      "link": "在{name}上",
+      "play": "在此播放",
+      "stop": "关闭播放器",
+      "open": "在{name}上打开",
+      "before": "在您按下“{play}”之前，不会向{name}索取任何信息。之后，它会接收您的地址以及此Bragnan的地址。"
     }
   },
   "memory": {
@@ -10939,6 +10948,11 @@
         "about": "发布者的公钥。使用这些公钥之一签名的应用将被标记为受信任。",
         "example": "base64 公钥"
       },
+      "video_sites": {
+        "name": "PeerTube服务器",
+        "about": "这些服务器的视频会在点击后于答案内播放。其他任何PeerTube视频仍保持为链接。仅列出您信任的服务器：其页面会在此显示。",
+        "example": "video.example.org"
+      },
       "update_channel": {
         "name": "提供的版本",
         "about": "Beta 版本会更早发布，但可能仍存在问题。",
@@ -11208,6 +11222,12 @@
         "about": "每个回答旁边的按钮会生成一个链接，该链接向任何拥有它的人显示该回答或其整个对话的副本，无需账户。它需要一个允许通过链接分享的角色。",
         "value_on": "开启：其角色允许的人可以创建链接",
         "value_off": "关闭：不会创建链接，已创建的链接也不会打开任何内容"
+      },
+      "feature_outside_media": {
+        "name": "其他网站的视频和音频",
+        "about": "指向YouTube、Vimeo、Dailymotion、SoundCloud或Spotify的链接会在答案内播放。在用户按下“在此播放”之前，不会向该网站请求任何信息；之后，该网站会收到用户的地址。PeerTube同样适用，但仅限于“网络与信任”中指定的服务器。",
+        "value_on": "开启：此类链接会显示“在此播放”按钮",
+        "value_off": "关闭：此类链接保持为普通链接"
       },
       "feature_read_scans": {
         "name": "读取扫描件和照片",

@@ -2430,6 +2430,15 @@
         "way_out": "De gekozen internetuitgang voor API's liet niets door. Controleer hem, of zet hem uit, in Internetuitgangen.",
         "address_refused": "Deze API weigert het adres van de server. Een internetuitgang kan helpen: kies er een voor API's in Internetuitgangen."
       }
+    },
+    "media": {
+      "video": "Video op {name}",
+      "sound": "Om te beluisteren op {name}",
+      "link": "Op {name}",
+      "play": "Hier afspelen",
+      "stop": "Speler sluiten",
+      "open": "Openen op {name}",
+      "before": "Er wordt niets aan {name} gevraagd totdat je op “{play}” drukt. Het ontvangt dan jouw adres en dat van deze Bragnan."
     }
   },
   "memory": {
@@ -10939,6 +10948,11 @@
         "about": "Openbare sleutels van uitgevers. Apps die met een van deze zijn ondertekend, worden als vertrouwd gemarkeerd.",
         "example": "base64 openbare sleutel"
       },
+      "video_sites": {
+        "name": "PeerTube-servers",
+        "about": "Video's van deze servers worden na een klik in een antwoord afgespeeld. Elke andere PeerTube-video blijft een link. Noem alleen servers die je vertrouwt: hun pagina wordt daar getoond.",
+        "example": "video.example.org"
+      },
       "update_channel": {
         "name": "Aangeboden versies",
         "about": "Bètaversies komen eerder en kunnen nog problemen hebben.",
@@ -11208,6 +11222,12 @@
         "about": "Een knop naast elk antwoord maakt een link die een kopie toont van het antwoord of van het hele gesprek, voor iedereen die de link heeft, zonder account. Hiervoor is een rol nodig die delen via link toestaat.",
         "value_on": "Aan: mensen wier rol het toestaat, kunnen links maken",
         "value_off": "Uit: er wordt geen link gemaakt en bestaande links openen niets"
+      },
+      "feature_outside_media": {
+        "name": "Video's en geluiden van andere sites",
+        "about": "Een link naar YouTube, Vimeo, Dailymotion, SoundCloud of Spotify wordt in het antwoord afgespeeld. De site wordt niets gevraagd voordat de persoon op “Hier afspelen” drukt; het ontvangt dan hun adres. PeerTube werkt ook, op de servers die zijn genoemd in Netwerk en vertrouwen.",
+        "value_on": "Aan: zo'n link heeft een knop “Hier afspelen”",
+        "value_off": "Uit: zo'n link blijft een link"
       },
       "feature_read_scans": {
         "name": "Scans en foto's lezen",

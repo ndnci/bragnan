@@ -15,6 +15,7 @@ pub mod isolation;
 pub mod layouts;
 pub mod locale;
 pub mod platform;
+pub mod players;
 pub mod proxies;
 pub mod redact;
 pub mod reference;

@@ -2430,6 +2430,15 @@
         "way_out": "Der für APIs gewählte Internet-Ausgang hat nichts durchgelassen. Prüfe ihn oder schalte ihn unter „Internet-Ausgänge“ aus.",
         "address_refused": "Diese API lehnt die Adresse des Servers ab. Ein Internet-Ausgang kann helfen: Wähle unter „Internet-Ausgänge“ einen für APIs."
       }
+    },
+    "media": {
+      "video": "Video auf {name}",
+      "sound": "Zum Anhören auf {name}",
+      "link": "Auf {name}",
+      "play": "Hier abspielen",
+      "stop": "Player schließen",
+      "open": "Auf {name} öffnen",
+      "before": "Von {name} wird nichts verlangt, bis du „{play}“ drückst. Es erhält dann deine Adresse und die dieses Bragnan."
     }
   },
   "memory": {
@@ -10939,6 +10948,11 @@
         "about": "Öffentliche Schlüssel von Herausgebern. Damit signierte Apps werden als vertrauenswürdig markiert.",
         "example": "öffentlicher Schlüssel in base64"
       },
+      "video_sites": {
+        "name": "PeerTube-Server",
+        "about": "Videos dieser Server werden nach einem Klick innerhalb einer Antwort abgespielt. Jedes andere PeerTube-Video bleibt ein Link. Nenne nur Server, denen du vertraust: Deren Seite wird dort angezeigt.",
+        "example": "video.example.org"
+      },
       "update_channel": {
         "name": "Angebotene Versionen",
         "about": "Beta-Versionen erscheinen früher und können noch Probleme aufweisen.",
@@ -11208,6 +11222,12 @@
         "about": "Ein Button neben jeder Antwort erstellt einen Link, der eine Kopie davon oder der gesamten Unterhaltung für jeden anzeigt, der den Link hat, ohne Konto. Er erfordert eine Rolle, die das Teilen per Link erlaubt.",
         "value_on": "Ein: Personen, deren Rolle es erlaubt, können Links erstellen",
         "value_off": "Aus: Es wird kein Link erstellt, und bereits erstellte öffnen nichts"
+      },
+      "feature_outside_media": {
+        "name": "Videos und Audios von anderen Seiten",
+        "about": "Ein Link zu YouTube, Vimeo, Dailymotion, SoundCloud oder Spotify wird innerhalb der Antwort abgespielt. Die Seite wird vor dem Drücken von „Play here“ um nichts gebeten; sie erhält dann deine Adresse. PeerTube funktioniert ebenfalls, auf den unter Netzwerk und Vertrauen genannten Servern.",
+        "value_on": "Ein: Ein solcher Link hat einen „Play here“-Button",
+        "value_off": "Aus: Ein solcher Link bleibt ein Link"
       },
       "feature_read_scans": {
         "name": "Scans und Fotos lesen",

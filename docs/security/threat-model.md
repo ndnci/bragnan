@@ -305,6 +305,9 @@ A user, a webhook URL or the model makes the server call `169.254.169.254` or a 
 
 - Files are served with their own strict CSP and a sandbox. Share links store only a hash of the
   token and can expire, be revoked and be limited in downloads.
+- A player of another site (ADR-0180) opens only from a closed list of platforms, on an address made here from an identifier,
+  after a click, in a sandboxed frame of another origin; `frame-src` names those addresses only. A page the assistant read can
+  have a link written, not a frame opened, and cannot add a server to the list: that asks an administrator for the password.
 - A link to an answer (ADR-0158) opens a copy made when it was, never the account: no id, no file, nothing an API of
   the person says. Its token is after the `#` of the address, stored as a hash, and works for 90 days at most. The assistant cannot
   make one, and a private conversation has none.

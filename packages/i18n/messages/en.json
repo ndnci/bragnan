@@ -2430,6 +2430,15 @@
         "way_out": "The way out chosen for APIs let nothing through. Check it, or turn it off, in Ways out.",
         "address_refused": "This API refuses the address of the server. A way out can help: choose one for APIs in Ways out."
       }
+    },
+    "media": {
+      "video": "Video on {name}",
+      "sound": "To listen to on {name}",
+      "link": "On {name}",
+      "play": "Play here",
+      "stop": "Close the player",
+      "open": "Open on {name}",
+      "before": "Nothing is asked of {name} until you press “{play}”. It then receives your address and the one of this Bragnan."
     }
   },
   "memory": {
@@ -10939,6 +10948,11 @@
         "about": "Public keys of publishers. Apps signed with one of them are marked as trusted.",
         "example": "base64 public key"
       },
+      "video_sites": {
+        "name": "PeerTube servers",
+        "about": "Videos of these servers play inside an answer, after a click. Any other PeerTube video stays a link. Name only servers you trust: their page shows there.",
+        "example": "video.example.org"
+      },
       "update_channel": {
         "name": "Versions offered",
         "about": "Beta versions come earlier and may still have problems.",
@@ -11208,6 +11222,12 @@
         "about": "A button beside each answer makes a link that shows a copy of it, or of its whole conversation, to anyone who has the link, without an account. It needs a role that may share by link.",
         "value_on": "On: people whose role allows it can make links",
         "value_off": "Off: no link is made, and those already made open nothing"
+      },
+      "feature_outside_media": {
+        "name": "Videos and sounds of other sites",
+        "about": "A link to YouTube, Vimeo, Dailymotion, SoundCloud or Spotify plays inside the answer. The site is asked for nothing before the person presses “Play here”; it then receives their address. PeerTube works too, on the servers named in Network and trust.",
+        "value_on": "On: such a link has a “Play here” button",
+        "value_off": "Off: such a link stays a link"
       },
       "feature_read_scans": {
         "name": "Reading scans and photos",

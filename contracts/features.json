@@ -99,6 +99,12 @@
       "name": "Reading scans and photos",
       "about": "Scanned pages and photos of text are read by a model that sees pictures",
       "group": "work",
+    },
+    {
+      "id": "outside_media",
+      "name": "Videos and sounds of other sites",
+      "about": "A YouTube, Vimeo, Dailymotion, SoundCloud or Spotify link plays inside the answer, after a click",
+      "group": "share",
       "switch": "own",
       "default": true,
       "section": "features"

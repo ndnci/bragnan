@@ -2430,6 +2430,15 @@
         "way_out": "Internettutgangen som er valgt for API-er, slapp ingenting gjennom. Sjekk den, eller slå den av, i Internettutganger.",
         "address_refused": "Denne API-en avviser adressen til serveren. En internettutgang kan hjelpe: velg en for API-er i Internettutganger."
       }
+    },
+    "media": {
+      "video": "Video på {name}",
+      "sound": "For å lytte på {name}",
+      "link": "På {name}",
+      "play": "Spill her",
+      "stop": "Lukk spilleren",
+      "open": "Åpne på {name}",
+      "before": "Ingenting blir spurt av {name} før du trykker på «{play}». Den mottar deretter adressen din og adressen til denne Bragnan."
     }
   },
   "memory": {
@@ -10939,6 +10948,11 @@
         "about": "Offentlige nøkler til utgivere. Apper signert med en av dem markeres som troverdige.",
         "example": "base64 public key"
       },
+      "video_sites": {
+        "name": "PeerTube-tjenere",
+        "about": "Videoer fra disse tjenerne spilles inne i et svar, etter et klikk. Enhver annen PeerTube-video forblir en lenke. Navngi bare tjenere du stoler på: siden deres vises der.",
+        "example": "video.example.org"
+      },
       "update_channel": {
         "name": "Tilbudte versjoner",
         "about": "Betaversjoner kommer tidligere og kan fortsatt ha problemer.",
@@ -11208,6 +11222,12 @@
         "about": "En knapp ved siden av hvert svar lager en lenke som viser en kopi av det, eller av hele samtalen, til alle som har lenken, uten konto. Det krever en rolle som kan dele via lenke.",
         "value_on": "På: personer hvis rolle tillater det kan lage lenker",
         "value_off": "Av: ingen lenke lages, og de som allerede er laget åpner ingenting"
+      },
+      "feature_outside_media": {
+        "name": "Videoer og lyder fra andre nettsteder",
+        "about": "En lenke til YouTube, Vimeo, Dailymotion, SoundCloud eller Spotify spilles inne i svaret. Nettstedet blir ikke spurt om noe før personen trykker på «Spill her»; det mottar da adressen deres. PeerTube fungerer også, på tjenerne som er navngitt i Nettverk og tillit.",
+        "value_on": "På: en slik lenke har en «Spill her»-knapp",
+        "value_off": "Av: en slik lenke forblir en lenke"
       },
       "feature_read_scans": {
         "name": "Lesing av skanninger og bilder",
