@@ -137,7 +137,7 @@ OpenBot、nanobot、ZeroClaw、NullClaw、PicoClaw、NanoClaw、Open WebUI、Lib
 - **どこにいても利用可能。** ウェブアプリ、電話アプリ、ブラウザ拡張機能、ターミナル用コマンドがインスタンスに直接ペアリングされます。22のチャットアプリ（Telegram、WhatsApp、Signal、Slack、Teams、Matrix、IRC、XMPP、LINE、Zalo、Feishu、DingTalkなど）に対応しています。ntfy、Gotify、Pushover、またはあなたの署名付きウェブフックへの通知が可能です。ブラウザまたはサーバー上の音声も利用できます。英語からアラビア語、中国語、ウクライナ語までの22言語に対応しています。
 - **運用のために設計。** ヘルスセンター、統計、Prometheusメトリクス、署名付き更新通知、暗号化バックアップ、安全な復元を備えています。
 
-<!-- from 7837a3e6d809 -->
+<!-- from c2e7f31b28db -->
 ## スクリーンショット
 
 実際のスクリーンショットは、新しいデモインスタンスの架空のデータを使用したもので、リリースごとに再取得されています（ローカルで `make screenshots` を実行）。これらはあなたの GitHub テーマに従います。クリックするとフルサイズで表示されます。
@@ -170,6 +170,10 @@ OpenBot、nanobot、ZeroClaw、NullClaw、PicoClaw、NanoClaw、Open WebUI、Lib
   <tr>
     <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png" alt="編集中のファイル"></picture></a><p align="center"><sub><b>編集するファイル</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png">ライト</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-dark.png">ダーク</a></sub></p></td>
     <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png" alt="3つの自律モード"></picture></a><p align="center"><sub><b>自由に決められる</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png">ライト</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-dark.png">ダーク</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-light.png" alt="求人応募の表"></picture></a><p align="center"><sub><b>表</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-light.png">ライト</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-dark.png">ダーク</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-light.png" alt="メッセージを送信するチャットアプリ"></picture></a><p align="center"><sub><b>チャットアプリから</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-light.png">ライト</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-dark.png">ダーク</a></sub></p></td>
   </tr>
 </table>
 
