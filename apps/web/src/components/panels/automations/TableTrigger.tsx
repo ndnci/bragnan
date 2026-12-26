@@ -45,12 +45,12 @@ export function TableTrigger({
           { value: "false", label: t("table.unticked") },
         ]
       : (field?.options.choices ?? []).map((c) => ({
-          value: c.id,
+          value: c.id ?? "",
           label: c.name,
           icon: (
             <span
               className="size-2.5 shrink-0 rounded-full"
-              style={{ background: inkOf(c.color) }}
+              style={{ background: inkOf(c.color ?? "") }}
               aria-hidden="true"
             />
           ),

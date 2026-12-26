@@ -44,7 +44,8 @@ export default function Table() {
   // The first column with choices says where a row stands.
   const stage = table.data?.fields.find((f) => f.kind === "choice" && (f.options.choices ?? []).length > 0);
   const body = {
-    conditions: stage && state ? [{ field: stage.key, op: "is" as const, value: state }] : [],
+    // The document of the API says of a value that it is any JSON, which its types cannot.
+    conditions: stage && state ? [{ field: stage.key, op: "is" as const, value: state as never }] : [],
     search: search || null,
     sort: [],
     limit,
@@ -101,7 +102,7 @@ export default function Table() {
             label={stage.name}
             options={[
               { value: "", label: t("all") },
-              ...(stage.options.choices ?? []).map((c) => ({ value: c.id, label: c.name })),
+              ...(stage.options.choices ?? []).map((c) => ({ value: c.id ?? "", label: c.name })),
             ]}
             chosen={[state]}
             onChange={([one]) => setState(one ?? "")}

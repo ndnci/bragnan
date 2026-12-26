@@ -150,7 +150,7 @@ interface Writing {
 function Editor({ field: f, value, wrong, onChange }: Omit<Writing, "label">) {
   const t = useTranslations("shared.tables");
   const label = f.required ? `${f.name} *` : f.name;
-  const choices = (f.options.choices ?? []).map((c) => ({ value: c.id, label: c.name }));
+  const choices = (f.options.choices ?? []).map((c) => ({ value: c.id ?? "", label: c.name }));
   switch (f.kind) {
     case "checkbox":
       return (
