@@ -304,7 +304,8 @@ function match(pattern: string, parts: readonly string[]): Params | null {
     }
     const part = parts[i];
     if (part === undefined) return null;
-    const name = /^\{(id|helper|view|row|app|date)\}$/.exec(want)?.[1] as Exclude<keyof Params, "trail"> | undefined;
+    const name = /^\{(id|helper|view|row|app|date)\}$/.exec(want)?.[1] as
+      Exclude<keyof Params, "trail"> | undefined;
     if (!name) {
       if (part !== want) return null;
     } else {
