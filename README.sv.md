@@ -122,12 +122,13 @@ Den läser 24 av dem: **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, Ge
 OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan och
 Chatbox. Det du har säkerhetskopieras precis innan, en import kan ångras och automatiseringar anländer pausade. Det ursprungliga arkivet behålls, krypterat, tills du tar bort det. [Guide](docs/guide/import-from-another-assistant.md) berättar hur du får filen från var och en, och vad några av dem utelämnar.
 
-<!-- from 06c2e9ef8575 -->
+<!-- from 85b9b405cda5 -->
 ## Vad den gör
 
 - **Ett minne du kan se.** Det den lär sig arkiveras under ämnen och projekt, med källan angiven. Du rättar det, exporterar det eller får det att glömma; privatläge hindrar den från att lära sig.
 - **Arbete, med godkännande.** Uppgifter med en tavla och en kalender, automatiseringar enligt schema, vid händelser eller via signerade webhooks, e-postkonton, filer med versioner, delningslänkar och en redigerare för text och kod. Allt som har en effekt utanför (skicka, ta bort, spendera) väntar på ditt beslut.
 - **Dina egna tabeller.** Jobbansökningar, leads, lager, utgifter: de kolumner du väljer, visade som en tabell, kort, en kalender eller ett diagram. Assistenten och dina automatiseringar fyller dem, räknar i dem och lägger aldrig till samma sak två gånger. CSV- och Excel-filer, samt exporter från Notion och Airtable, kan importeras.
+- **Från en inspelning till anteckningar.** Bifoga ett möte eller ett röstmeddelande: det som sägs skrivs ner med tidsangivelser, sammanfattas sedan, med vad som beslutades och vilka uppgifter som ska göras.
 - **Valfri modell, riktiga budgetar.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, gateways som OpenRouter och Vercel AI Gateway, ett dussin värdar för öppna modeller, vilken OpenAI-kompatibel server som helst, eller Ollama. Reservmodeller, priser du anger och utgiftsgränser som kontrolleras i databasen före varje anrop.
 - **Modeller du tränar själv.** En liten modell på en av dina tabeller, som först säger om den gör bättre ifrån sig än en gissning; en språkmodell som lär sig en uppgift från exempel du rättat; en robot som lär sig gå i en simulering. Alla tre från en skärm, eller genom att fråga.
 - **Eller modeller på din egen hårdvara.** Med en knapp laddar en administratör ner modeller som körs på servern: text, bilder, video, musik, tal. Varje modell anger om din maskin kan köra den. Valfritt, och frånvarande tills du ber om det.
@@ -140,7 +141,7 @@ Chatbox. Det du har säkerhetskopieras precis innan, en import kan ångras och a
 - **Den lär sig av sitt arbete.** Efter en svår förfrågan sparar den det som fungerade som en färdighet och rättar den färdighet som ledde den fel. Ändringar tillämpas automatiskt eller väntar på dig, som du väljer, och vilken tidigare text som helst kan återställas.
 - **Djup research, inom en budget.** Den söker på webben och i vetenskapliga artiklar, läser PDF- och kontorsdokument, skickar hjälpare sida vid sida och rapporterar under vägen; varje förfrågan kan ha sin egen budget och tid, som ändras medan den körs. Vetenskapspaket (data, R, CAD, kemi, biologi…) ger dess verkstad en fälts verktyg.
 - **Roller och autonomi.** Roller anger vad varje person får göra och spendera; tre lägen, från försiktig till fri, bestämmer hur mycket assistenten får göra utan att fråga, och allt förblir justerbart.
-- **Överallt där du är.** Webbappen, en telefonapp, ett webbläsartillägg och ett kommando för din terminal, ihopparade direkt med din instans; 22 chattappar, från Telegram, WhatsApp, Signal, Slack, Teams och Matrix till IRC, XMPP, LINE, Zalo, Feishu och DingTalk; notifikationer i ntfy, Gotify, Pushover eller en signerad webhook du äger; röst i webbläsaren eller på servern. På 22 språk, från engelska till arabiska, kinesiska och ukrainska.
+- **Överallt du är.** Webbappen, en mobilapp, ett webbläsartillägg och ett kommando för din terminal, ihopparade direkt med din instans; vad du delar med den från vilken app som helst på din telefon; 22 chattappar, från Telegram, WhatsApp, Signal, Slack, Teams och Matrix till IRC, XMPP, LINE, Zalo, Feishu och DingTalk; notiser i ntfy, Gotify, Pushover eller en signerad webhook du själv anger; röst i webbläsaren eller på servern. På 22 språk, från engelska till arabiska, kinesiska och ukrainska.
 - **Byggd för att köras.** En hälsocentral, statistik, Prometheus-metrik, signerade uppdateringsmeddelanden, krypterade säkerhetskopior och säkra återställningar.
 
 <!-- from c2e7f31b28db -->
@@ -218,16 +219,16 @@ vakt. Läs [arkitektursöversikten](docs/architecture/overview.md) och
 Installationsprogrammet skriver `.env` bredvid `compose.yml` med slumpmässiga hemligheter och adressen du angav.
 Allt annat är valfritt och kan läggas till där senare: OpenID Connect för enkel inloggning, kodsandlådan, röst, ClamAV, Telegram. Varje inställning beskrivs i [`.env.example`](.env.example); hemligheter kan också anges som filer (`*_FILE`). Modellleverantörer, utgående e-post, budgetar, lagring, personer och behörigheter sätts i appen av en administratör.
 
-<!-- from ef17385cf844 -->
+<!-- from d6f550361e9b -->
 ## API och kommandorad
 
-Allt appen gör går genom ett dokumenterat HTTP-API under `/api/v1`; varje instans serverar sitt OpenAPI-dokument på `/api/openapi.json`. Personliga API-tokens låter skript agera som du:
+Allt som appen gör går via ett dokumenterat HTTP-API under `/api/v1`; varje instans serverar sitt OpenAPI-dokument på `/api/openapi.json`. Personliga API-tokens låter skript agera som du:
 
 ```sh
 curl -fsS -H "Authorization: Bearer $BRAGNAN_TOKEN" https://bragnan.example.org/api/v1/me
 ```
 
-På din dator öppnar [en app](docs/guide/desktop.md) för Linux, Windows och macOS din Bragnan i ett eget fönster, med dess notifikationer och en genväg från vilket program som helst. Din assistent kan också [arbeta på din egen dator](docs/guide/computers.md), i de mappar och med de program du väljer där, och ingen annanstans.
+På din dator öppnar [en app](docs/guide/desktop.md) för Linux, Windows och macOS din Bragnan i ett eget fönster, med sina notiser och en genväg från vilket program som helst. Din assistent kan också [arbeta på din egen dator](docs/guide/computers.md), i de mappar och med de program du väljer där, och ingen annanstans, och [i din egen webbläsare](docs/guide/browser.md), på de webbplatser du tillåter en efter en.
 
 Från en terminal på din dator pratar `bragnan` med din assistent, skickar vad en pipe ger, svarar på dess frågor, och når dina filer, uppgifter och inställningar:
 

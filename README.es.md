@@ -134,7 +134,7 @@ OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat,
 Chatbox. Lo que tienes se respalda justo antes, una importación se puede deshacer y las automatizaciones llegan pausadas. El archivo original se conserva cifrado hasta que lo elimines. La [guía](docs/guide/import-from-another-assistant.md) explica cómo obtener el archivo
 de cada uno y qué omiten algunos de ellos.
 
-<!-- from 06c2e9ef8575 -->
+<!-- from 85b9b405cda5 -->
 ## Lo que hace
 
 - **Recuerdos que puedes ver.** Lo que aprende se archiva bajo temas y proyectos, con su origen.
@@ -145,6 +145,8 @@ de cada uno y qué omiten algunos de ellos.
 - **Tablas propias.** Solicitudes, prospectos, stock, gastos: las columnas que elijas, mostradas como tabla, tarjetas, un
   calendario o un gráfico. El asistente y tus automatizaciones las rellenan, cuentan en ellas y nunca añaden lo mismo dos veces.
   Archivos CSV y Excel, y exportaciones de Notion y Airtable, se importan.
+- **De una grabación a sus notas.** Adjunta una reunión o una nota de voz: lo que se dice se escribe con sus tiempos, luego se
+  resume, con lo decidido y las tareas por hacer.
 - **Cualquier modelo, presupuestos reales.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, pasarelas como
   OpenRouter y Vercel AI Gateway, una docena de servidores de modelos abiertos, cualquier servidor compatible con OpenAI, u
   Ollama. Fallbacks entre modelos, precios que tú fijas, y límites de gasto
@@ -178,8 +180,8 @@ de cada uno y qué omiten algunos de ellos.
   le dan a su taller las herramientas de un campo.
 - **Roles y autonomía.** Los roles dicen qué puede hacer y gastar cada persona; tres modos, de cuidadoso
   a libre, establecen cuánto puede hacer el asistente sin preguntar, y todo sigue siendo ajustable.
-- **En todas partes donde estés.** La app web, una app para el teléfono, una extensión del navegador y un comando para tu
-  terminal, emparejados directamente con tu instancia; 22 apps de chat, desde Telegram, WhatsApp, Signal, Slack, Teams y Matrix hasta IRC,
+- **En todas partes donde estés.** La app web, una app para el teléfono, una extensión de navegador y un comando para tu
+  terminal, emparejados directamente con tu instancia; lo que compartes con ella desde cualquier app de tu teléfono; 22 apps de chat, desde Telegram, WhatsApp, Signal, Slack, Teams y Matrix hasta IRC,
   XMPP, LINE, Zalo, Feishu y DingTalk; notificaciones en ntfy, Gotify, Pushover o un webhook firmado
   tuyo; voz en el navegador o en el servidor. En 22 idiomas, desde inglés hasta árabe,
   chino y ucraniano.
@@ -259,7 +261,7 @@ Todo lo demás es opcional y se puede añadir después: OpenID Connect para inic
 descrito en [`.env.example`](.env.example); los secretos también se pueden dar como archivos (`*_FILE`). Los
 proveedores de modelos, el correo saliente, los presupuestos, el almacenamiento, las personas y los permisos se configuran en la app, por un administrador.
 
-<!-- from ef17385cf844 -->
+<!-- from d6f550361e9b -->
 ## API y línea de comandos
 
 Todo lo que hace la app pasa por una API HTTP documentada en `/api/v1`; cada instancia sirve su documento OpenAPI en `/api/openapi.json`. Los tokens personales de la API permiten que los scripts actúen como tú:
@@ -268,7 +270,7 @@ Todo lo que hace la app pasa por una API HTTP documentada en `/api/v1`; cada ins
 curl -fsS -H "Authorization: Bearer $BRAGNAN_TOKEN" https://bragnan.example.org/api/v1/me
 ```
 
-En tu ordenador, [una app](docs/guide/desktop.md) para Linux, Windows y macOS abre tu Bragnan en una ventana propia, con sus notificaciones y un acceso directo desde cualquier programa. Tu asistente también puede [trabajar en tu propio ordenador](docs/guide/computers.md), en las carpetas y con los programas que tú elijas allí, y en ningún otro sitio.
+En tu ordenador, [una app](docs/guide/desktop.md) para Linux, Windows y macOS abre tu Bragnan en una ventana propia, con sus notificaciones y un acceso directo desde cualquier programa. Tu asistente también puede [trabajar en tu propio ordenador](docs/guide/computers.md), en las carpetas y con los programas que tú elijas allí, y en ningún otro sitio, y [en tu propio navegador](docs/guide/browser.md), en los sitios que permitas uno por uno.
 
 Desde una terminal de tu ordenador, `bragnan` habla con tu asistente, le envía lo que le da un pipe, responde a sus preguntas y accede a tus archivos, tareas y ajustes:
 
@@ -276,9 +278,9 @@ Desde una terminal de tu ordenador, `bragnan` habla con tu asistente, le envía 
 journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
 ```
 
-Consulta [Bragnan en una terminal](docs/guide/terminal.md).
+Mira [Bragnan en una terminal](docs/guide/terminal.md).
 
-El cliente TypeScript tipado está en [`packages/sdk`](packages/sdk). El comando `bragnan` dentro del contenedor de la API es otro distinto, y cubre lo que necesita un operador: `doctor`, migraciones, enlaces de configuración, cuentas, trabajos en segundo plano, rotación de claves. Consulta [La API](docs/reference/api.md) y [El comando bragnan](docs/operations/cli.md).
+El cliente TypeScript tipado está en [`packages/sdk`](packages/sdk). El comando `bragnan` dentro del contenedor de la API es otro, y cubre lo que necesita un operador: `doctor`, migraciones, enlaces de configuración, cuentas, trabajos en segundo plano, rotación de claves. Mira [La API](docs/reference/api.md) y [El comando bragnan](docs/operations/cli.md).
 
 <!-- from a399e0c7781b -->
 ## Solución de problemas

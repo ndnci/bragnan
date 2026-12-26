@@ -6,6 +6,29 @@ its Conventional Commits.
 
 ## Unreleased
 
+Nothing yet.
+
+## 0.15.0 — 2026-12-26
+
+### On your phone
+- **Share with Bragnan from any app**: a link, a text, pictures or files wait in the message, where you say what you want done with them.
+- **Your assistant can ask your phone for what only it has**: where you are, a contact that you pick, what its calendars hold, or an event to
+  add. The app says why, shows what would be sent, and sends it only when you press the button. Your place is rounded to about a
+  kilometer unless the exact one is needed, and nothing is read in the background. An administrator turns it off in **Administration →
+  Features**. ([The phone app](https://github.com/ndnci/bragnan/blob/main/docs/operations/mobile.md#what-your-assistant-can-ask-your-phone))
+
+### In your own browser
+- **Bragnan can read and use pages in your browser, where you are signed in**, on the sites you allow one by one in its extension: follow
+  an order, answer a message, fill in a form. Acting asks you first, once for each request; passwords, codes and bank cards are never read
+  nor filled. A frame says when it works in a page, with a button to stop it. Off until an administrator turns it on in **Administration →
+  Features**. ([Your own browser](https://github.com/ndnci/bragnan/blob/main/docs/guide/browser.md))
+
+### Recordings
+- **Notes of a meeting, from its recording.** Attach a sound or a video to a message, or name one that is in Files, and ask for its notes:
+  Bragnan writes down what is said, with the time of each passage, up to 4 hours, then sums it up, lists what was decided or makes your tasks. The sound goes to
+  what you use for your voice, this server or a provider. A long recording goes on where it stopped. An administrator turns it off in
+  **Administration → Features**.
+
 ### Automations
 - **Ask for a change, in one click.** Each automation has a button for it, in the list, on its page and with its messages in the inbox: choose
   what is asked most often (shorter messages, less often, better) or write it in your own words. Bragnan already knows which one it is, its
@@ -17,16 +40,6 @@ its Conventional Commits.
   and then run without asking you, as long as they reach no other site and may do nothing more. Otherwise you are asked, and told why. You take it back
   on the page of the automation. In a terminal: `bragnan automations approve --always`.
 - On a phone, the name of a step is no longer cut in the middle of a word.
-
-### The assistant's browser
-- **A light browser for its helpers.** For a big request, the assistant hands parts of the work to helpers that read side by side.
-  Each now opens pages with Lightpanda, which takes about 300 MB of memory instead of 1 GB. Choose another one, or the same as the
-  assistant, in **Administration → Instance → Code sandbox**; the installer and the first visit ask too. A page it cannot use goes back
-  to the assistant's own browser. It takes 0.35 GB of disk, downloaded only where the browser is on.
-- A request that finds every browser taken waits for one, instead of failing at once.
-- The browser you choose, and the limits of the sandbox, are shown and tried as soon as they are saved, not after a restart.
-- The browsers of the list have their logos and say which program they are.
-- **Deep research** says how many helpers at once suit your server, and accepts up to 50.
 
 ### Connected services
 - **An automation can start from what happens in a connected service (MCP)**: a new incident, a new order, a table that is booked.
@@ -42,24 +55,15 @@ its Conventional Commits.
   Bragnan. There is nothing to change.
 - When you come back from signing in to a service that names itself, Bragnan checks that it is the one you were sent to.
 
-### Recordings
-- **Notes of a meeting, from its recording.** Attach a sound or a video to a message, or name one that is in Files, and ask for its notes:
-  Bragnan writes down what is said, with the time of each passage, up to 4 hours, then sums it up, lists what was decided or makes your tasks. The sound goes to
-  what you use for your voice, this server or a provider. A long recording goes on where it stopped. An administrator turns it off in
-  **Administration → Features**.
-
-### In your own browser
-- **Bragnan can read and use pages in your browser, where you are signed in**, on the sites you allow one by one in its extension: follow
-  an order, answer a message, fill in a form. Acting asks you first, once for each request; passwords, codes and bank cards are never read
-  nor filled. A frame says when it works in a page, with a button to stop it. Off until an administrator turns it on in **Administration →
-  Features**. ([Your own browser](https://github.com/ndnci/bragnan/blob/main/docs/guide/browser.md))
-
-### On your phone
-- **Share with Bragnan from any app**: a link, a text, pictures or files wait in the message, where you say what you want done with them.
-- **Your assistant can ask your phone for what only it has**: where you are, a contact that you pick, what its calendars hold, or an event to
-  add. The app says why, shows what would be sent, and sends it only when you press the button. Your place is rounded to about a
-  kilometer unless the exact one is needed, and nothing is read in the background. An administrator turns it off in **Administration →
-  Features**. ([The phone app](https://github.com/ndnci/bragnan/blob/main/docs/operations/mobile.md#what-your-assistant-can-ask-your-phone))
+### The assistant's browser
+- **A light browser for its helpers.** For a big request, the assistant hands parts of the work to helpers that read side by side.
+  Each now opens pages with Lightpanda, which takes about 300 MB of memory instead of 1 GB. Choose another one, or the same as the
+  assistant, in **Administration → Instance → Code sandbox**; the installer and the first visit ask too. A page it cannot use goes back
+  to the assistant's own browser. It takes 0.35 GB of disk, downloaded only where the browser is on.
+- A request that finds every browser taken waits for one, instead of failing at once.
+- The browser you choose, and the limits of the sandbox, are shown and tried as soon as they are saved, not after a restart.
+- The browsers of the list have their logos and say which program they are.
+- **Deep research** says how many helpers at once suit your server, and accepts up to 50.
 
 ## 0.14.0 — 2026-12-26
 
