@@ -13,6 +13,7 @@ its Conventional Commits.
 - When something failed, the message beside the sphere no longer goes under the bar at the top.
 - On the phone, once you delete the last request of a conversation, the one before it comes back at the top.
 - The account menu is read correctly by screen readers.
+- A request that nobody wrote any words for, files sent alone for example, no longer shows an empty message.
 
 ## 0.16.0 — 2026-12-26
 
