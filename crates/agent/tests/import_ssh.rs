@@ -688,7 +688,7 @@ async fn it_does_alone_what_is_undone_as_easily_and_brings_the_folder_without_it
         loop {
             tokio::time::sleep(std::time::Duration::from_millis(100)).await;
             let mut tx = m.w.db.scoped(m.w.me).await.unwrap();
-            let all = imports::list(&mut tx).await.unwrap();
+            let all = imports::list(&m.w.x, &mut tx).await.unwrap();
             tx.commit().await.unwrap();
             if let Some(i) = all.iter().find(|i| i.status == "running") {
                 imports::job::carry_out(&m.w.x, m.w.me, i.id).await.unwrap();
