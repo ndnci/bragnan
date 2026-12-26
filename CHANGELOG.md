@@ -13,6 +13,12 @@ its Conventional Commits.
   in the menu of the icon by the clock, and the page of your browser says what is left to do.
 - **Uninstall Bragnan…**, at the bottom of **Connections and options**, takes the app off your computer with all it kept there. In a
   terminal, `bragnan-desktop uninstall` opens the same question, and `bragnan-desktop --help` says what else it understands.
+- On Linux, the packages say who makes the app, its page and what it does, and software centers show its name, its icon and pictures of it once
+  it is installed. Ubuntu still says “Potentially unsafe” of any `.deb` that is not from its store: the guide explains it.
+
+### Chat apps
+- **Matrix: a room that somebody else joined is no longer read.** After a third person joined a room linked to your Bragnan, what they wrote
+  there could be taken for yours. Bragnan now asks who is in the room each time a message arrives.
 
 ### Tables
 - **Tables of your own**, with the columns you choose: job applications, prospects, stock to watch, expenses. Start from a model, from
@@ -20,14 +26,6 @@ its Conventional Commits.
   other tables, and who changed what.
 - **Your assistant and your automations fill them, and count in them.** A column can hold a value once only: what an automation finds every
   morning is never added twice. Deleting rows always asks you first.
-
-### The app for computers
-- On Linux, the packages say who makes the app, its page and what it does, and software centers show its name, its icon and pictures of it once
-  it is installed. Ubuntu still says “Potentially unsafe” of any `.deb` that is not from its store: the guide explains it.
-
-### Chat apps
-- **Matrix: a room that somebody else joined is no longer read.** After a third person joined a room linked to your Bragnan, what they wrote
-  there could be taken for yours. Bragnan now asks who is in the room each time a message arrives.
 
 ### Models that end
 - **Bragnan sees by itself that a model is about to stop.** It reads the list of each of your services again every day. The lists where
