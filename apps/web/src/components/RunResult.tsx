@@ -24,6 +24,7 @@ import { RunSteps } from "./run/RunSteps";
 import { TopicNote } from "./run/TopicNote";
 import { AnswerBody, isAnswered } from "./answer/AnswerBody";
 import { Asked } from "./thread/Asked";
+import { HandedBy } from "./thread/HandedBy";
 import { MessageTools, useMessageMenu } from "./thread/MessageMenu";
 import { useCut } from "./thread/WholeMessage";
 import { Waiting } from "./thread/PastExchange";
@@ -274,30 +275,39 @@ export function RunResult({
         )}
         {(aside || low) && helped && <HelperCount runId={runId} busy={!done} />}
         {thread ? (
-          <Asked runId={runId} question={whole} busy={!done && !reading} />
+          <Asked runId={runId} question={whole} busy={!done && !reading} handedBy={view.handedBy} />
         ) : (
-          <p
-            className="run-question m-0 max-w-[560px] shrink-0 text-center text-xs text-muted [overflow-wrap:anywhere]"
-            data-held
-            {...press}
-          >
-            <span className="sr-only">{t("you")}: </span>
-            {/* Its own first letter says its direction, not the word before it. */}
-            {cut ? (
-              <button
-                type="button"
-                data-words
-                title={tm("whole")}
-                className="block w-full cursor-pointer border-0 bg-transparent p-0 text-inherit [font:inherit] [text-align:inherit]"
-                onClick={() => menu.showWhole(true)}
-              >
-                {asked}
-              </button>
-            ) : (
-              asked
-            )}
-            <MessageTools runId={runId} question={question} busy={!done && !reading} cut={cut} menu={menu} />
-          </p>
+          <>
+            <HandedBy by={view.handedBy} />
+            <p
+              className="run-question m-0 max-w-[560px] shrink-0 text-center text-xs text-muted [overflow-wrap:anywhere]"
+              data-held
+              {...press}
+            >
+              <span className="sr-only">{t(view.handedBy ? "agent" : "you")}: </span>
+              {/* Its own first letter says its direction, not the word before it. */}
+              {cut ? (
+                <button
+                  type="button"
+                  data-words
+                  title={tm("whole")}
+                  className="block w-full cursor-pointer border-0 bg-transparent p-0 text-inherit [font:inherit] [text-align:inherit]"
+                  onClick={() => menu.showWhole(true)}
+                >
+                  {asked}
+                </button>
+              ) : (
+                asked
+              )}
+              <MessageTools
+                runId={runId}
+                question={question}
+                busy={!done && !reading}
+                cut={cut}
+                menu={menu}
+              />
+            </p>
+          </>
         )}
         <Attached runId={runId} names={files} />
         {aside && view.context && (
@@ -322,6 +332,7 @@ export function RunResult({
             onDetails={() => showDetails(true)}
             onApp={canMakeApp ? () => setMaking(true) : undefined}
             question={whole}
+            handedBy={view.handedBy}
             answered={answered}
             text={text}
             topic={topic}

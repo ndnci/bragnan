@@ -291,6 +291,7 @@ export function Presence({ opening }: { opening?: string }) {
         workspace_id: place ?? undefined,
         research: options.research || undefined,
         thinking: options.thinking ?? undefined,
+        urgent: options.urgent || undefined,
         budget_micros: options.budgetMicros ?? undefined,
         time_limit_min: options.minutes ?? undefined,
         introduction: introduction || undefined,

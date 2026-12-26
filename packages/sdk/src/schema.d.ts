@@ -3283,6 +3283,44 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/chats/groups/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Disconnects a group: nothing is answered there any more. Its conversations stay in the app. */
+        delete: operations["deleteChatGroup"];
+        options?: never;
+        head?: never;
+        /**
+         * Changes what the assistant answers in a group. A group is connected from itself, with the command of
+         *     `GET /chats/channels`.
+         */
+        patch: operations["updateChatGroup"];
+        trace?: never;
+    };
+    "/api/v1/chats/places/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Chooses the subject of the memory a group or a topic is about. */
+        patch: operations["updateChatPlace"];
+        trace?: never;
+    };
     "/api/v1/chats/{id}": {
         parameters: {
             query?: never;
@@ -7858,6 +7896,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/runs/{id}/urgent": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Marks a request in progress as urgent, or not any more: the person's other requests let it go first, or go
+         *     on at once.
+         */
+        put: operations["setRunUrgent"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/setup/bootstrap": {
         parameters: {
             query?: never;
@@ -10049,6 +10107,13 @@ export interface components {
             error_message?: string | null;
             /** Format: date-time */
             finished_at?: string | null;
+            /** @description It stops to let an urgent request go first, and goes on by itself after it. */
+            gives_way: boolean;
+            /**
+             * Format: uuid
+             * @description The request that handed it over (ADR-0173).
+             */
+            handed_by?: string | null;
             /** Format: int64 */
             helpers: number;
             /** Format: uuid */
@@ -10088,6 +10153,8 @@ export interface components {
              *     (helpers).
              */
             trigger: string;
+            /** @description The person's other requests give way to it (ADR-0172). */
+            urgent: boolean;
         };
         /** @description One step of a run, as public as the run log. */
         ActivityStep: {
@@ -12468,6 +12535,10 @@ export interface components {
             configured: boolean;
             /** @description Tried against the real service. When not, it may still need changes. */
             confirmed: boolean;
+            /** @description What to send in a group to connect it; empty where groups are not read. */
+            connect: string;
+            /** @description The assistant can be added to a group there, and answers in it. */
+            groups: boolean;
             /** @description Its name in addresses and links (`telegram`). */
             id: string;
             /**
@@ -12481,6 +12552,11 @@ export interface components {
             stop: string;
             /** @description Its own name, never translated. */
             title: string;
+            /**
+             * @description How the app calls what has a conversation of its own inside a chat (`topic`, `thread`, `channel`);
+             *     empty when it has none.
+             */
+            topics: string;
             /** @description People talk to their assistant there; otherwise it only receives notifications. */
             two_way: boolean;
             /**
@@ -12506,6 +12582,26 @@ export interface components {
              */
             secret?: string | null;
         };
+        ChatGroup: {
+            channel: string;
+            /** Format: date-time */
+            created_at: string;
+            /** @description Everything the person writes there is answered; otherwise only what mentions the assistant. */
+            every_message: boolean;
+            /** Format: uuid */
+            id: string;
+            /**
+             * Format: uuid
+             * @description The chat it was connected from: unlinking that one disconnects it too.
+             */
+            link_id: string;
+            /** @description Its name in the app; empty when the app does not give it. */
+            title: string;
+        };
+        ChatGroupUpdate: {
+            /** @description Everything the person writes there is answered; otherwise only what mentions the assistant. */
+            every_message: boolean;
+        };
         ChatLink: {
             /** @description Approval requests of runs started there come with Allow / Deny buttons. */
             approvals: boolean;
@@ -12523,6 +12619,35 @@ export interface components {
         };
         ChatLinkUpdate: {
             approvals: boolean;
+        };
+        ChatPlace: {
+            /**
+             * Format: uuid
+             * @description The subject of the memory everything written there is about, when the person chose one.
+             */
+            context_id?: string | null;
+            /**
+             * Format: uuid
+             * @description The group it is in; absent for a topic of the private chat.
+             */
+            group_id?: string | null;
+            /** Format: uuid */
+            id: string;
+            /** Format: date-time */
+            last_used_at: string;
+            /** Format: uuid */
+            link_id: string;
+            /** @description The name of the topic; empty when the app does not give it. */
+            title: string;
+            /** @description A topic or thread, not the group outside of any. */
+            topic: boolean;
+        };
+        ChatPlaceUpdate: {
+            /**
+             * Format: uuid
+             * @description A subject of `GET /memory/contexts`; `null` lets the assistant find it for each request.
+             */
+            context_id: string | null;
         };
         /** @description A saved ChatGPT registration of the signed-in person. */
         ChatgptAccount: {
@@ -12554,8 +12679,12 @@ export interface components {
             account_id?: string | null;
         };
         Chats: {
+            /** @description The groups where their assistant answers them. */
+            groups: components["schemas"]["ChatGroup"][];
             /** @description The person's linked chats. */
             links: components["schemas"]["ChatLink"][];
+            /** @description The groups and topics they wrote in, each a conversation of its own, the last used first. */
+            places: components["schemas"]["ChatPlace"][];
         };
         ChoosableModelDto: {
             /**
@@ -13038,6 +13167,12 @@ export interface components {
              * @description How long it may work, in minutes (1 to 10080), time paused or waiting not counted.
              */
             time_limit_min?: number | null;
+            /**
+             * @description It cannot wait (ADR-0172): the person's other requests stop where they are, between two steps, and go
+             *     on by themselves once it is done. Which ones is the preference `urgent` of the person; refused with
+             *     `urgent_off` (field `urgent`) when they turned it off.
+             */
+            urgent?: boolean;
             /**
              * Format: uuid
              * @description The space the person is working in (the one open in the app), whose setting says whether
@@ -16432,6 +16567,16 @@ export interface components {
             /** @description Where to send the person. */
             url: string;
         };
+        /**
+         * @description Another request of the person: the urgent one it lets go first, the one it waits for, or the one that
+         *     handed it over.
+         */
+        OtherRequestDto: {
+            /** Format: uuid */
+            id: string;
+            /** @description Its title or what it was asked, shortened; nothing when it is private or deleted. */
+            request?: string | null;
+        };
         OutgoingEmail: {
             account?: components["schemas"]["OutgoingEmailAccount"] | null;
             /** @description Where the test goes: the administrator's own address. */
@@ -16829,11 +16974,18 @@ export interface components {
             sphere: string;
             /** @description The steps of a finished request are shown at the top of its answer. */
             steps_open: boolean;
+            /** @description Their requests see each other, tell each other what they found, wait for one another and hand work over. */
+            together: boolean;
             /**
              * @description Whether requests are filed under topics by themselves: `instance` (as the instance does), `auto`,
              *     `propose` or `off`.
              */
             topics: string;
+            /**
+             * @description Which of their requests give way to one they mark as urgent: `all`, `needed` (as few as it takes for it
+             *     to start at once) or `off` (no request is urgent).
+             */
+            urgent: string;
         };
         PressAnswerButton: components["schemas"]["AnswerView"] & {
             action: number;
@@ -17953,6 +18105,8 @@ export interface components {
             files?: components["schemas"]["SentFileDto"][] | null;
             /** Format: date-time */
             finished_at?: string | null;
+            gives_way_to?: components["schemas"]["OtherRequestDto"] | null;
+            handed_by?: components["schemas"]["OtherRequestDto"] | null;
             /** Format: uuid */
             id: string;
             /**
@@ -18024,7 +18178,10 @@ export interface components {
             tokens_in: number;
             /** Format: int64 */
             tokens_out: number;
+            /** @description The person's other requests give way to it. */
+            urgent: boolean;
             waits?: components["schemas"]["Blocked"] | null;
+            waits_for?: components["schemas"]["OtherRequestDto"] | null;
             /**
              * Format: int64
              * @description Minutes it worked so far, pauses and waits not counted.
@@ -20294,7 +20451,10 @@ export interface components {
             /** @description `layout`, `on` or `off`. */
             sphere?: string | null;
             steps_open?: boolean | null;
+            together?: boolean | null;
             topics?: string | null;
+            /** @description `all`, `needed` or `off`. */
+            urgent?: string | null;
         };
         UpdateProviderRequest: {
             /** @description Write-only; replaces the stored key. */
@@ -20354,6 +20514,9 @@ export interface components {
             manager: boolean;
             /** @description Releases newer than this one, newest first, from the last verified manifest. */
             releases: components["schemas"]["Release"][];
+        };
+        UrgentRequest: {
+            urgent: boolean;
         };
         UsageDayDto: {
             /** Format: int64 */
@@ -29466,6 +29629,105 @@ export interface operations {
                 };
             };
             429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteChatGroup: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    updateChatGroup: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChatGroupUpdate"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChatGroup"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    updateChatPlace: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChatPlaceUpdate"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -40365,6 +40627,55 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["RunTopic"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setRunUrgent: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UrgentRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunDto"];
                 };
             };
             404: {

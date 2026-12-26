@@ -600,6 +600,8 @@ test("what it may do alone, and the apps one writes to it from", async () => {
           approvals: true,
           created_at: new Date(BROWSER_NOW - days * 86_400_000).toISOString(),
         })),
+        groups: [],
+        places: [],
       },
     }),
   );

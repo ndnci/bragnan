@@ -105,6 +105,12 @@ export const useLearning = () => usePreference("learning", "instance");
 export const TOPIC_FILING = ["instance", "auto", "propose", "off"] as const;
 export const useTopicFiling = () => usePreference("topics", "instance");
 
+/** Which of their requests stop while an urgent one works (ADR-0172). */
+export const useUrgentRule = () => usePreference("urgent", "all");
+
+/** Whether their requests work together (ADR-0173). */
+export const useTogether = () => usePreference("together", true);
+
 /** Whether what the person corrects by hand teaches Bragnan (ADR-0134), and what of it does. */
 export const useCorrectionsOn = () => usePreference("corrections", true);
 export const CORRECTION_KINDS = ["topics", "files", "tasks", "drafts", "approvals", "notifications"] as const;

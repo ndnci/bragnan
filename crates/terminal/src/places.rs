@@ -132,7 +132,7 @@ pub const PLACES: &[(&str, Way)] = &[
     ("/account/email", Api("GET /mail/accounts")),
     ("/account/calendars", Api("GET /calendar/accounts")),
     ("/account/addresses", Api("GET /me/addresses")),
-    ("/account/chats", Api("GET /chats")),
+    ("/account/chats", Command("chats")),
     ("/account/connections", Api("GET /oauth/connections")),
     ("/account/apis", Api("GET /apis")),
     ("/account/ways-out", Api("GET /ways-out")),

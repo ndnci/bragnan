@@ -7,9 +7,9 @@
 
 use std::sync::Arc;
 
-use bragnan_channels::links::{self, Link};
+use bragnan_channels::links::Link;
 use bragnan_channels::media::{Attached, MAX_BYTES};
-use bragnan_channels::{Clients, Outgoing};
+use bragnan_channels::{Clients, Outgoing, places};
 use bragnan_core::config::Mode;
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{Db, Tx, db_err, sqlx};
@@ -38,18 +38,23 @@ pub async fn keep(db: &Db, link: &Link, text: &str, files: &[Attached]) -> Resul
     let id = Uuid::now_v7();
     let mut tx = db.scoped(link.scope()).await?;
     write(&mut tx, link, id, text, files).await?;
-    let job = NewJob::new("default", RECEIVE_KIND, json!({ "id": id, "link_id": link.id }))
-        .tenant(link.tenant_id)
-        .priority(10)
-        .run_at(OffsetDateTime::now_utc() + GATHER)
-        .max_attempts(3);
+    let job = NewJob::new(
+        "default",
+        RECEIVE_KIND,
+        json!({ "id": id, "link_id": link.id, "place_id": link.place_id() }),
+    )
+    .tenant(link.tenant_id)
+    .priority(10)
+    .run_at(OffsetDateTime::now_utc() + GATHER)
+    .max_attempts(3);
     Queue::enqueue_in(&mut tx, job).await?;
     tx.commit().await.map_err(db_err)
 }
 
 async fn write(tx: &mut Tx, link: &Link, id: Uuid, text: &str, files: &[Attached]) -> Result<(), Error> {
     sqlx::query(
-        "INSERT INTO chat_received (id, tenant_id, user_id, link_id, words, files) VALUES ($1, $2, $3, $4, $5, $6)",
+        "INSERT INTO chat_received (id, tenant_id, user_id, link_id, words, files, place_id)
+         VALUES ($1, $2, $3, $4, $5, $6, $7)",
     )
     .bind(id)
     .bind(link.tenant_id)
@@ -57,6 +62,7 @@ async fn write(tx: &mut Tx, link: &Link, id: Uuid, text: &str, files: &[Attached
     .bind(link.id)
     .bind(text)
     .bind(serde_json::to_value(files).map_err(Error::internal)?)
+    .bind(link.place_id())
     .execute(&mut **tx)
     .await
     .map_err(db_err)?;
@@ -78,9 +84,11 @@ pub async fn joins(db: &Db, link: &Link, text: &str) -> Result<bool, Error> {
     let mut tx = db.scoped(link.scope()).await?;
     alone(&mut tx, link).await?;
     let waiting: bool = sqlx::query_scalar(
-        "SELECT EXISTS (SELECT 1 FROM chat_received WHERE link_id = $1 AND taken_by IS NULL)",
+        "SELECT EXISTS (SELECT 1 FROM chat_received
+          WHERE link_id = $1 AND place_id IS NOT DISTINCT FROM $2 AND taken_by IS NULL)",
     )
     .bind(link.id)
+    .bind(link.place_id())
     .fetch_one(&mut *tx)
     .await
     .map_err(db_err)?;
@@ -124,18 +132,20 @@ impl Got {
 impl Receiver {
     /// Takes what waits in a chat, `id` being the message the job was made for. A job that starts again
     /// after the worker stopped finds what it had taken.
-    pub async fn receive(&self, id: Uuid, link_id: Uuid) -> Result<(), Error> {
-        let Some(link) = links::by_id(&self.db, link_id).await? else {
+    pub async fn receive(&self, id: Uuid, link_id: Uuid, place_id: Option<Uuid>) -> Result<(), Error> {
+        let Some(link) = places::by_id(&self.db, link_id, place_id).await? else {
             return Ok(());
         };
         let mut tx = self.db.scoped(link.scope()).await?;
         alone(&mut tx, &link).await?;
         let mut rows: Vec<(Uuid, String, serde_json::Value)> = sqlx::query_as(
-            "UPDATE chat_received SET taken_by = $2 WHERE link_id = $1 AND (taken_by IS NULL OR taken_by = $2)
+            "UPDATE chat_received SET taken_by = $2 WHERE link_id = $1 AND place_id IS NOT DISTINCT FROM $3
+               AND (taken_by IS NULL OR taken_by = $2)
              RETURNING id, words, files",
         )
         .bind(link.id)
         .bind(id)
+        .bind(link.place_id())
         .fetch_all(&mut *tx)
         .await
         .map_err(db_err)?;
@@ -149,9 +159,7 @@ impl Receiver {
             return Ok(());
         }
         rows.sort_by_key(|r| r.0);
-        if let Some(app) = self.clients.get(link.channel) {
-            app.typing(&link.external_id).await;
-        }
+        self.clients.typing(&link).await;
         let w = &texts(&locale).chat;
         let mut words: Vec<String> = Vec::new();
         let mut got = Got::default();

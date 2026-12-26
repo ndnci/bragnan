@@ -61,6 +61,7 @@ export const OPTION_CARDS = {
   wake: ["wake_phrase"],
   // Shown by FeaturesSettings, with every other feature that is on or off.
   features: [
+    "feature_requests_together",
     "feature_openai_api",
     "feature_answer_links",
     "feature_morning_brief",

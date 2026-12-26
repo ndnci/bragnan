@@ -287,10 +287,10 @@ answers() { # terminal, keys
 }
 answers xterm '1\n'
 check "keeping the choices of Bragnan writes nothing" quiet_about "set:"
-answers xterm '2\n\033[B \033[B\033[B\033[B\033[B \n'
+answers xterm '2\n\033[B \033[B\033[B\033[B\033[B\033[B \n'
 check "a list is ticked with the arrows and the space bar" says "set: BRAGNAN_INSTALL_FEATURES=browser,-wake_phrase"
 check "and leaves the terminal as it was" says "the terminal is as it was"
-answers dumb '2\n2 6\n\n'
+answers dumb '2\n2 7\n\n'
 check "a terminal that cannot draw it has numbers instead" says "set: BRAGNAN_INSTALL_FEATURES=browser,-wake_phrase"
 
 echo "The images of earlier versions"
