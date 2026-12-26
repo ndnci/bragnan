@@ -2851,7 +2851,7 @@ test("automations: Bragnan writes a program; the person approves it, runs it and
   // Taken back on its page.
   const always = dialog.getByRole("switch", { name: "New versions run without asking" });
   await expect(always).toBeChecked();
-  await dialog.getByText("New versions run without asking", { exact: true }).click();
+  await always.click({ force: true });
   await expect(always).not.toBeChecked();
   await dialog.getByRole("button", { name: "Run now" }).click();
   const history = dialog.getByRole("region", { name: "Run history" });
