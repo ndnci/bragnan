@@ -137,8 +137,19 @@ export function Asked({
   );
 }
 
-/** Beside the small sphere, or in its place where there is none: two lines at most, and all of it once touched. `children`: what can be done about it. */
-export function Said({ text, tone, children }: { text: string; tone: string; children?: ReactNode }) {
+/** Beside the small sphere, or in its place where there is none: two lines at most, and all of it once touched, or at once with
+ *  `open`. `children`: what can be done about it. */
+export function Said({
+  text,
+  tone,
+  open = false,
+  children,
+}: {
+  text: string;
+  tone: string;
+  open?: boolean;
+  children?: ReactNode;
+}) {
   const theme = useTheme();
   const { sphere } = useLayout();
   /** The words that are shown whole: others that follow are short again. */
@@ -148,7 +159,7 @@ export function Said({ text, tone, children }: { text: string; tone: string; chi
     <View style={[styles.bubble, styles.said, { backgroundColor: color }]}>
       <Text
         accessibilityLiveRegion="polite"
-        numberOfLines={whole === text ? undefined : 2}
+        numberOfLines={open || whole === text ? undefined : 2}
         onPress={() => setWhole(whole === text ? undefined : text)}
         suppressHighlighting
         style={[styles.words, { color: theme.text }]}
@@ -177,7 +188,15 @@ const styles = StyleSheet.create({
     gap: 8,
     paddingVertical: 3,
   },
-  handed: { alignSelf: "flex-end", marginEnd: OUT, fontSize: 13, lineHeight: 18 },
+  // Away from the round corner of what scrolls, which would cut its first letter.
+  handed: {
+    alignSelf: "flex-end",
+    marginStart: 14,
+    marginEnd: OUT,
+    marginTop: 4,
+    fontSize: 13,
+    lineHeight: 18,
+  },
   words: { flexShrink: 1, fontSize: 14, lineHeight: 17 },
   tail: { position: "absolute", bottom: 0 },
 });

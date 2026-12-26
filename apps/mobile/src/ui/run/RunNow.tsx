@@ -92,6 +92,8 @@ export function RunNow({
     onError,
   });
   const { phase } = view;
+  /** Why it waits, and that it goes on by itself: nothing of it is cut. */
+  const explains = Boolean(view.givesWay) && !stopping && !view.stopping;
   const canPause =
     (phase === "running" || phase === "queued") && !view.pausing && !view.stopping && !stopping;
   const tone = phase === "running" || phase === "queued" ? theme.accent : theme.warn;
@@ -126,7 +128,7 @@ export function RunNow({
   );
   if (line)
     return (
-      <Said text={text} tone={tone}>
+      <Said text={text} tone={tone} open={explains}>
         {ways}
       </Said>
     );
@@ -137,7 +139,11 @@ export function RunNow({
         { backgroundColor: mix(tone, theme.surface, 0.08), borderColor: mix(tone, theme.line, 0.3) },
       ]}
     >
-      <Text accessibilityLiveRegion="polite" numberOfLines={3} style={[styles.text, { color: theme.text }]}>
+      <Text
+        accessibilityLiveRegion="polite"
+        numberOfLines={explains ? undefined : 3}
+        style={[styles.text, { color: theme.text }]}
+      >
         {text}
       </Text>
       {ways}

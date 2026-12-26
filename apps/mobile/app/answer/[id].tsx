@@ -9,6 +9,8 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslations } from "use-intl";
 import { applyEvent, emptyRun, follow, isTerminal, type RunView } from "@bragnan/client";
+import { stagesOf } from "@bragnan/client/stages";
+import { subjectOf } from "@bragnan/client/tools";
 import { topicWays, WAYS } from "@bragnan/client/topic";
 import { handedBy } from "@bragnan/client/urgent";
 import { unwrap } from "@bragnan/sdk";
@@ -16,10 +18,13 @@ import { useApi, useApp } from "@/state";
 import { AnswerValues } from "@/ui/answer/context";
 import { CopyAnswer } from "@/ui/answer/CopyAnswer";
 import { Icon } from "@/ui/icons";
-import { Note } from "@/ui/kit";
+import { useFailure } from "@/ui/failure";
+import { Note, Notice } from "@/ui/kit";
 import { Markdown } from "@/ui/Markdown";
 import { Sent } from "@/ui/pictures";
 import { Asked } from "@/ui/run/Bubble";
+import { RunHeld, RunNow } from "@/ui/run/RunNow";
+import { RunSteps } from "@/ui/run/RunSteps";
 import { SkeletonRows } from "@/ui/Skeleton";
 import { useTheme } from "@/ui/theme";
 import { Text } from "@/ui/Text";
@@ -43,6 +48,9 @@ export default function AnswerScreen() {
     placeholderData: (before) => before,
   });
   const view = useAnswer(id);
+  const stages = view ? stagesOf(view, subjectOf) : [];
+  const failure = useFailure();
+  const [failed, setFailed] = useState<string | null>(null);
   const requests = topic.data?.requests ?? [];
   const at = requests.findIndex((r) => r.run_id === id);
   const ways = topicWays(requests, id);
@@ -63,8 +71,23 @@ export default function AnswerScreen() {
           </Asked>
         )}
         <Sent runId={id} />
-        {!view || !isTerminal(view.phase) ? (
+        {failed && <Notice tone="danger">{failed}</Notice>}
+        {!view ? (
           <SkeletonRows />
+        ) : !isTerminal(view.phase) ? (
+          // Still at work, from the one that handed work to it or beside it in its topic: what it is doing.
+          <>
+            <RunNow
+              key={id}
+              runId={id}
+              view={view}
+              stages={stages}
+              stopping={false}
+              onError={(e) => setFailed(failure(e))}
+            />
+            <RunHeld runId={id} view={view} />
+            <RunSteps stages={stages} steps={view.steps} />
+          </>
         ) : view.text ? (
           <View ref={sheet} collapsable={false} style={[styles.sheet, { backgroundColor: theme.surface }]}>
             {/* Read here; what a form of it says is sent from the conversation. */}
@@ -108,14 +131,16 @@ export default function AnswerScreen() {
           </View>
         )}
         <View style={styles.copy}>
-          {view?.text ? <CopyAnswer id={id} text={view.text} sheet={() => sheet.current} /> : null}
+          {view?.text && isTerminal(view.phase) ? (
+            <CopyAnswer id={id} text={view.text} sheet={() => sheet.current} />
+          ) : null}
         </View>
       </View>
     </SafeAreaView>
   );
 }
 
-/** A request read from its beginning, as it is now. */
+/** A request read from its beginning, as it is now, and followed while it is at work. */
 function useAnswer(id: string): RunView | null {
   const { session, streaming } = useApp();
   const [read, setRead] = useState<{ id: string; view: RunView } | null>(null);
@@ -123,16 +148,28 @@ function useAnswer(id: string): RunView | null {
     if (!session) return;
     const ctl = new AbortController();
     let view = emptyRun;
+    let soon: ReturnType<typeof setTimeout> | undefined;
+    const show = () => {
+      soon = undefined;
+      setRead({ id, view });
+    };
     void follow(
       `${session.instance.url}/api/v1/runs/${id}/events/stream`,
       async () => ({ authorization: `Bearer ${await session.accessToken()}` }),
       (e) => {
         view = applyEvent(view, e.event, e.data);
-        if (isTerminal(view.phase)) setRead({ id, view });
+        // What it already did comes all at once: shown as it is now, not lived again.
+        if (isTerminal(view.phase)) {
+          clearTimeout(soon);
+          show();
+        } else soon ??= setTimeout(show, 200);
       },
       { f: streaming, signal: ctl.signal, stop: () => isTerminal(view.phase) },
     ).catch(() => undefined);
-    return () => ctl.abort();
+    return () => {
+      ctl.abort();
+      clearTimeout(soon);
+    };
   }, [id, session, streaming]);
   return read?.id === id ? read.view : null;
 }

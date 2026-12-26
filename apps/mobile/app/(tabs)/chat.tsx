@@ -91,6 +91,9 @@ import { Text, TextInput } from "@/ui/Text";
 import { WakeChip } from "@/ui/wake/WakeChip";
 import { setWake, useWake } from "@/wake";
 
+/** What is said beside the small sphere, on two lines at most (`Said`). */
+const ASIDE_LINE = 40;
+
 interface Turn {
   runId: string;
   text: string;
@@ -620,7 +623,7 @@ export default function Chat() {
     reading || (turns.length > 0 && !action && window.width / 2 + 60 < window.width - 12 - leaveWidth);
   const top = beside ? insets.top : under;
   const aside = {
-    top: top + (ASIDE.line - 40) / 2,
+    top: top + (ASIDE.line - ASIDE_LINE) / 2,
     start: sphere ? ASIDE.edge + ASIDE.size + 14 : ASIDE.edge,
     end: demo ? leaveWidth + 24 : ASIDE.edge,
   };
@@ -631,6 +634,8 @@ export default function Chat() {
     rtl: I18nManager.isRTL,
   });
   const words = useGlide(places.words);
+  /** How tall what it says beside the small sphere is: more than two lines push what is read down. */
+  const [line, setLine] = useState(0);
   const waiting = useInboxCount().data?.pending_approvals ?? 0;
 
   /** A touch on the sphere: they talk together, or the keyboard opens where this phone cannot hear. */
@@ -686,9 +691,15 @@ export default function Chat() {
       <AboveKeyboard>
         <View style={styles.fill} onLayout={(e) => setRoom(e.nativeEvent.layout.height)}>
           <Animated.View style={{ height: words }} />
+          {last && busy && reading && <View style={{ height: Math.max(0, line - ASIDE_LINE) }} />}
           {/* Under the sphere, as it says it. */}
           {last && busy && (
-            <View style={reading ? [styles.line, aside] : styles.now}>{now(last, reading)}</View>
+            <View
+              style={reading ? [styles.line, aside] : styles.now}
+              onLayout={(e) => setLine(e.nativeEvent.layout.height)}
+            >
+              {now(last, reading)}
+            </View>
           )}
           {reading && !busy && front?.view.phase === "succeeded" && !front.loading && (
             <View style={[styles.line, aside]}>
@@ -1057,7 +1068,6 @@ const styles = StyleSheet.create({
   // Beside the small sphere.
   line: {
     position: "absolute",
-    // Over the answer once all of a long sentence is shown.
     zIndex: 1,
   },
   status: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 8 },
