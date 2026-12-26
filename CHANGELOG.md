@@ -51,6 +51,13 @@ its Conventional Commits.
   running and at which step, with **See the progress**, also after the page was reloaded. The other buttons name what they wait for
   instead of “Another job is running”, and Administration → Server keeps how the last one ended.
 
+### Chat apps
+- **Your assistant has a menu of commands in Telegram, Discord, Messenger and WhatsApp**, each with its emoji (WhatsApp takes none), in your
+  language: today's tasks with a button to tick them, your calendar, your unread messages, what is going on, the model, what you
+  spent… They answer at once and cost nothing. In the other apps, `help` writes the list.
+- **`/stop` now stops the answer being prepared. `/unlink` unlinks the chat**, which `/stop` did until now.
+- `/new` starts a new conversation without leaving the chat.
+
 ### Your requests
 - **A past request opens at once, with its answer.** It no longer goes through its steps again as if it were being done, and going back to
   one you have just read is immediate.

@@ -16,7 +16,7 @@ use serde_json::{Value, json};
 use tokio::sync::{Mutex, OnceCell};
 use tokio::time::Instant;
 
-use crate::channel::{About, Channel, ChatChannel, Fut, Hook, HookReply};
+use crate::channel::{About, Channel, ChatChannel, Fut, Hook, HookReply, Menus};
 use crate::socket::{self, Read};
 use crate::{Api, Inbound, Kind, Outgoing, unavailable};
 
@@ -28,7 +28,8 @@ pub static ABOUT: About = About {
     setting: "discord",
     secret_field: "bot_token",
     link: "link {code}",
-    stop: "stop",
+    stop: "/unlink",
+    slash: "/",
     window_hours: None,
     batches: false,
     buttons: true,
@@ -110,6 +111,7 @@ impl Discord {
         let request = match method {
             "GET" => client.get(url),
             "PATCH" => client.patch(url),
+            "PUT" => client.put(url),
             _ => client.post(url),
         };
         let res = fill(
@@ -254,8 +256,8 @@ impl Discord {
                         }
                         Some(t) => {
                             if let Some((inbound, press)) = parse_dispatch(t, d, &me) {
-                                if let Some((id, token)) = press {
-                                    self.acknowledge_press(&id, &token).await;
+                                if let Some(press) = press {
+                                    self.acknowledge_press(&press).await;
                                 }
                                 out.push(inbound);
                             }
@@ -301,8 +303,14 @@ impl Discord {
         Ok(())
     }
 
-    /// Tells Discord a press was seen (within its three seconds); the message is changed later.
-    async fn acknowledge_press(&self, id: &str, token: &str) {
+    /// Tells Discord a press was seen (within its three seconds); the message is changed later. A command of
+    /// the menu wants a message instead, which only the person sees: the answer follows it.
+    async fn acknowledge_press(&self, Press { id, token, command }: &Press) {
+        let body = if *command {
+            json!({ "type": 4, "data": { "content": "👍", "flags": 64 } })
+        } else {
+            json!({ "type": 6 })
+        };
         let ok = snowflake(id).is_ok()
             && token
                 .bytes()
@@ -311,17 +319,64 @@ impl Discord {
             return;
         }
         let path = format!("/interactions/{id}/{token}/callback");
-        if let Err(e) = self.call("POST", &path, |r| r.json(&json!({ "type": 6 }))).await {
+        if let Err(e) = self.call("POST", &path, |r| r.json(&body)).await {
             tracing::debug!(error = %e.message, "Discord press not acknowledged");
         }
     }
 }
 
-/// A button press to acknowledge: its interaction id and token.
-type Press = Option<(String, String)>;
+/// A press to acknowledge: a button, or a command of the menu.
+#[derive(Debug, PartialEq, Eq)]
+pub struct Press {
+    id: String,
+    token: String,
+    command: bool,
+}
+
+/// Discord's names for the languages of Bragnan; it does not have them all.
+fn discord_locale(locale: &str) -> Option<&str> {
+    match locale {
+        "en" => Some("en-US"),
+        "es" => Some("es-ES"),
+        "pt" => Some("pt-BR"),
+        "sv" => Some("sv-SE"),
+        "nb" => Some("no"),
+        "zh" => Some("zh-CN"),
+        "ar" | "az" | "hy" | "ka" => None,
+        other => Some(other),
+    }
+}
+
+/// The commands, each with what it does in every language (at most 100 characters), in direct messages.
+fn menu_body(menus: &Menus) -> Value {
+    let Some((_, first)) = menus.first() else {
+        return json!([]);
+    };
+    let commands = first.iter().enumerate().map(|(i, c)| {
+        let said: serde_json::Map<String, Value> = menus
+            .iter()
+            .filter_map(|(l, all)| Some((discord_locale(l)?.to_owned(), json!(all.get(i)?.line(100)))))
+            .collect();
+        let mut body = json!({ "type": 1, "name": c.name, "description": c.line(100),
+                               "description_localizations": said, "contexts": [1] });
+        if c.words {
+            body["options"] = json!([{ "type": 3, "name": "words", "description": "…", "required": false }]);
+        }
+        body
+    });
+    Value::Array(commands.collect())
+}
+
+fn press_of(d: &Value, command: bool) -> Option<Press> {
+    Some(Press {
+        id: d["id"].as_str()?.to_owned(),
+        token: d["token"].as_str()?.to_owned(),
+        command,
+    })
+}
 
 /// One Gateway event; `None` for what is not a direct message of a person or a press of a button.
-pub fn parse_dispatch(t: &str, d: &Value, me: &str) -> Option<(Inbound, Press)> {
+pub fn parse_dispatch(t: &str, d: &Value, me: &str) -> Option<(Inbound, Option<Press>)> {
     // Direct messages only: a server's messages have its id.
     if d.get("guild_id").is_some_and(|g| !g.is_null()) {
         return None;
@@ -367,8 +422,25 @@ pub fn parse_dispatch(t: &str, d: &Value, me: &str) -> Option<(Inbound, Press)> 
                     message_ref: d["message"]["id"].as_str().map(str::to_owned),
                 },
             };
-            let press = (d["id"].as_str()?.to_owned(), d["token"].as_str()?.to_owned());
-            Some((inbound, Some(press)))
+            Some((inbound, Some(press_of(d, false)?)))
+        }
+        // A command of the menu (type 2), with the words written after it: as if it had been typed.
+        "INTERACTION_CREATE" if d["type"].as_i64() == Some(2) => {
+            let channel = d["channel_id"].as_str().or(d["channel"]["id"].as_str())?;
+            let user = &d["user"];
+            let name = user["global_name"].as_str().or(user["username"].as_str());
+            let words = d["data"]["options"][0]["value"].as_str().unwrap_or_default();
+            let text = format!("/{} {words}", d["data"]["name"].as_str()?);
+            let inbound = Inbound {
+                update_id: d["id"].as_str()?.to_owned(),
+                from: channel.to_owned(),
+                lang: d["locale"].as_str().map(|l| l.chars().take(16).collect()),
+                kind: Kind::Text {
+                    name: name.unwrap_or_default().chars().take(120).collect(),
+                    text: text.trim_end().to_owned(),
+                },
+            };
+            Some((inbound, Some(press_of(d, true)?)))
         }
         _ => None,
     }
@@ -415,6 +487,15 @@ impl ChatChannel for Discord {
 
     fn webhook(&self, _hook: &Hook<'_>) -> Result<HookReply, Error> {
         Err(Error::not_found())
+    }
+
+    /// Replaces the whole list of the bot's commands. The id of a bot is the one of its application.
+    fn set_menu<'a>(&'a self, menus: &'a Menus) -> Fut<'a, Result<(), Error>> {
+        Box::pin(async move {
+            let path = format!("/applications/{}/commands", snowflake(&self.me().await?.0)?);
+            let body = menu_body(menus);
+            self.call("PUT", &path, |r| r.json(&body)).await.map(|_| ())
+        })
     }
 
     fn check(&self) -> Fut<'_, Result<(), Error>> {
@@ -523,7 +604,61 @@ mod tests {
                 message_ref: Some("66".into())
             }
         );
-        assert_eq!(press, Some(("55".into(), "tok".into())));
+        let seen = |command| {
+            Some(Press {
+                id: "55".into(),
+                token: "tok".into(),
+                command,
+            })
+        };
+        assert_eq!(press, seen(false));
+
+        // A command of the menu is read as if it had been typed, with the words after it.
+        let mut asked = json!({ "id": "55", "type": 2, "token": "tok", "channel_id": "22", "locale": "fr",
+                                "data": { "name": "model", "options": [{ "name": "words", "value": "mini" }] },
+                                "user": { "id": "33", "username": "ada" } });
+        for (words, written) in [(true, "/model mini"), (false, "/model")] {
+            if !words {
+                asked["data"]["options"] = Value::Null;
+            }
+            let (inbound, press) =
+                parse_dispatch("INTERACTION_CREATE", &asked, "99").unwrap_or_else(|| panic!("command"));
+            assert_eq!(inbound.from, "22");
+            assert_eq!(
+                inbound.kind,
+                Kind::Text {
+                    name: "ada".into(),
+                    text: written.into()
+                }
+            );
+            assert_eq!(press, seen(true));
+        }
+    }
+
+    #[test]
+    fn the_menu_is_only_in_direct_messages_and_in_the_languages_discord_has() {
+        let menu = |title| {
+            vec![crate::MenuCommand {
+                name: "model",
+                emoji: "🧠",
+                title,
+                words: true,
+            }]
+        };
+        let body = menu_body(&[
+            ("fr", menu("Choisir le modèle")),
+            ("en", menu("Choose the model")),
+            ("ka", menu("x")),
+        ]);
+        assert_eq!(body.as_array().map(Vec::len), Some(1));
+        assert_eq!(body[0]["description"], "🧠 Choisir le modèle");
+        assert_eq!(
+            body[0]["description_localizations"],
+            json!({ "fr": "🧠 Choisir le modèle", "en-US": "🧠 Choose the model" })
+        );
+        assert_eq!(body[0]["contexts"], json!([1]));
+        assert_eq!(body[0]["options"][0]["required"], false);
+        assert_eq!(menu_body(&[]), json!([]));
     }
 
     #[test]

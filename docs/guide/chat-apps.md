@@ -39,6 +39,30 @@ WhatsApp, Messenger and WeCom let a business write to you only within 24 hours o
 there. After that, your notifications stay in your inbox until you write again (WhatsApp may still
 send a short notice when your administrator set one up).
 
+## Commands
+
+Some things need no sentence: Bragnan answers these by itself, at once, without using a model.
+
+| Command | What it does |
+| --- | --- |
+| ✨ `/new` | Starts a new conversation. Words after it are its first message: `/new Plan a weekend in Rome`. |
+| ⏹️ `/stop` | Stops what is being done in this chat. |
+| ⏳ `/status` | Shows what is going on, here and in the app. |
+| 🔁 `/retry` | Tries your last request again when it failed. |
+| ✅ `/tasks` | Your tasks for today and the late ones, each with a button to mark it done. |
+| 📅 `/agenda` | Your calendar, today and tomorrow. |
+| 🔔 `/inbox` | Your unread messages. |
+| 🧠 `/model` | Chooses the model for your messages. `/model gpt` looks for one by its name. |
+| ⚙️ `/automations` | What runs by itself, and when next. |
+| 💰 `/usage` | What you spent this month. |
+| 🌐 `/app` | The address of your Bragnan. |
+| ❓ `/help` | This list, in your language. |
+| 🔌 `/unlink` | Unlinks this chat. |
+
+Telegram, Discord, Messenger and WhatsApp show the list beside the message box: open the menu, or type `/`. In the
+other apps, several of which keep `/` for their own commands, write the name alone (`tasks`), or with an exclamation
+mark when words follow it (`!new Plan a weekend in Rome`).
+
 ## Notifications
 
 Choose in **My Bragnan → Notifications** whether they reach your chat apps, with your quiet hours
@@ -48,8 +72,8 @@ notifications of a subject are gathered into one message.
 
 ## Unlinking
 
-Press **Unlink** in My Bragnan → Chats, or send `stop` in the chat (`/stop` on Telegram, `unlink` by
-text message). You can link it again later.
+Press **Unlink** in My Bragnan → Chats, or send `/unlink` in the chat (`unlink` where the app keeps the slash for
+itself). You can link it again later. `/stop` only stops the answer being prepared.
 
 ## Apps that only receive notifications
 

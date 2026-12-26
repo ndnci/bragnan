@@ -305,8 +305,8 @@ async fn telegram_link_talk_and_approve_from_the_chat() {
     assert!(ask["text"].as_str().unwrap().contains("in the Bragnan app"));
     assert!(ask.get("reply_markup").is_none());
 
-    // /stop unlinks; the chat is a stranger again.
-    chat::handle(&db, &cl, Channel::TELEGRAM, text(10, "777", "/stop"))
+    // /unlink unlinks; the chat is a stranger again.
+    chat::handle(&db, &cl, Channel::TELEGRAM, text(10, "777", "/unlink"))
         .await
         .unwrap();
     assert!(texts(&calls).last().unwrap().contains("no longer linked"));
@@ -509,8 +509,8 @@ async fn whatsapp_link_answer_and_the_24_hour_window() {
             .unwrap();
     assert_eq!(words.last().map(String::as_str), Some("strength"));
 
-    // STOP from WhatsApp unlinks.
-    chat::handle(&db, &cl, Channel::WHATSAPP, text(4, "33612345678", "STOP"))
+    // The word alone unlinks too.
+    chat::handle(&db, &cl, Channel::WHATSAPP, text(4, "33612345678", "Unlink"))
         .await
         .unwrap();
     assert!(
@@ -671,7 +671,7 @@ async fn chats_are_answered_in_the_persons_language() {
     let fr = bragnan_notify::text::texts("fr");
     assert_eq!(texts(&calls)[0], fr.chat.not_linked);
 
-    // Linked: the language of the account, whatever the chat app says, with its own stop word.
+    // Linked: the language of the account, whatever the chat app says, with the commands to know first.
     let c = code(&db, ada, Channel::WHATSAPP).await;
     chat::handle(
         &db,
@@ -684,9 +684,9 @@ async fn chats_are_answered_in_the_persons_language() {
     let de = bragnan_notify::text::texts("de");
     assert_eq!(
         texts(&calls)[1],
-        bragnan_notify::text::fill(de.chat.linked, &[("stop", "STOP")])
+        bragnan_notify::text::fill(de.chat.linked, &[("stop", "/unlink"), ("help", "/help")])
     );
-    chat::handle(&db, &cl, Channel::WHATSAPP, text(3, "33612345678", "STOP"))
+    chat::handle(&db, &cl, Channel::WHATSAPP, text(3, "33612345678", "/unlink"))
         .await
         .unwrap();
     assert_eq!(texts(&calls)[2], de.chat.unlinked);
@@ -770,4 +770,200 @@ async fn an_encrypted_message_is_answered_with_what_to_do() {
     chat::handle(&db, &cl, Channel::ZULIP, encrypted).await.unwrap();
     let said = texts(&calls).pop().unwrap();
     assert!(said.contains("chiffr"), "{said}");
+}
+
+/// Sends one message, and gives what was said back.
+async fn told(db: &Db, cl: &Clients, calls: &FakeChats, id: u32, words: &str) -> Vec<Value> {
+    let before = sent(calls, "sendMessage").len();
+    chat::handle(db, cl, Channel::TELEGRAM, text(id, "777", words))
+        .await
+        .unwrap();
+    sent(calls, "sendMessage").split_off(before)
+}
+
+fn said(messages: &[Value]) -> String {
+    let all: Vec<&str> = messages.iter().filter_map(|m| m["text"].as_str()).collect();
+    all.join("\n")
+}
+
+/// The data of the buttons of the last message.
+fn buttons(messages: &[Value]) -> Vec<String> {
+    let rows = messages
+        .last()
+        .map(|m| m["reply_markup"]["inline_keyboard"].clone());
+    rows.iter()
+        .flat_map(|r| r.as_array().into_iter().flatten())
+        .flat_map(|r| r.as_array().into_iter().flatten())
+        .filter_map(|b| b["callback_data"].as_str().map(str::to_owned))
+        .collect()
+}
+
+async fn linked(db: &Db, cl: &Clients, scope: Scope) {
+    let c = code(db, scope, Channel::TELEGRAM).await;
+    chat::handle(db, cl, Channel::TELEGRAM, text(1, "777", &format!("/start {c}")))
+        .await
+        .unwrap();
+}
+
+async fn runs_count(db: &Db) -> i64 {
+    sqlx::query_scalar("SELECT count(*) FROM runs")
+        .fetch_one(db.system())
+        .await
+        .unwrap()
+}
+
+#[tokio::test]
+async fn commands_are_answered_without_a_model_and_only_with_what_is_the_persons() {
+    let db = fresh_db().await;
+    let calls = FakeChats::start().await;
+    let cl = calls.clients();
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let bob = seed(&db, Uuid::now_v7(), "bob@example.test", false).await;
+
+    // A chat that is not linked learns nothing from a command.
+    let stranger = told(&db, &cl, &calls, 90, "/tasks").await;
+    assert!(said(&stranger).contains("not linked"));
+    linked(&db, &cl, ada).await;
+
+    let help = said(&told(&db, &cl, &calls, 2, "/help").await);
+    for c in bragnan_agent::chat_commands::ALL {
+        assert!(
+            help.contains(&format!("{} /{} · ", c.emoji(), c.name())),
+            "{help}"
+        );
+    }
+    assert!(said(&told(&db, &cl, &calls, 3, "/dance").await).contains("/help"));
+
+    // Every command says something, even with nothing to show.
+    for (i, c) in [
+        "status",
+        "tasks",
+        "agenda",
+        "inbox",
+        "model",
+        "automations",
+        "usage",
+        "app",
+        "retry",
+        "stop",
+    ]
+    .iter()
+    .enumerate()
+    {
+        let id = 10 + u32::try_from(i).unwrap();
+        let out = told(&db, &cl, &calls, id, &format!("/{c}")).await;
+        assert!(!said(&out).trim().is_empty(), "/{c}");
+    }
+    assert_eq!(runs_count(&db).await, 0);
+
+    // The tasks of today, ticked from there; those of others are neither shown nor ticked.
+    let rent = task(&db, ada, "Pay the *rent*").await;
+    let secret = task(&db, bob, "A surprise for Ada").await;
+    sqlx::query("UPDATE tasks SET due_at = now(), due_has_time = true")
+        .execute(db.system())
+        .await
+        .unwrap();
+    let list = told(&db, &cl, &calls, 30, "/tasks").await;
+    assert!(said(&list).contains("Pay the *rent*"), "{list:?}");
+    assert!(!said(&list).contains("surprise"));
+    assert_eq!(buttons(&list), vec![format!("t:{}", rent.simple())]);
+    for (id, which) in [(31, rent), (32, secret)] {
+        let pressed = Inbound {
+            update_id: id.to_string(),
+            from: "777".into(),
+            lang: None,
+            kind: Kind::Button {
+                data: format!("t:{}", which.simple()),
+                callback_id: Some(format!("cb-{id}")),
+                message_ref: None,
+            },
+        };
+        chat::handle(&db, &cl, Channel::TELEGRAM, pressed).await.unwrap();
+    }
+    let done: Vec<Uuid> = sqlx::query_scalar("SELECT id FROM tasks WHERE status = 'done'")
+        .fetch_all(db.system())
+        .await
+        .unwrap();
+    assert_eq!(done, vec![rent]);
+    assert!(
+        texts(&calls)
+            .iter()
+            .any(|t| t.contains("Pay the *rent*") && t.contains('✅'))
+    );
+}
+
+#[tokio::test]
+async fn a_new_conversation_a_stop_and_a_second_try_from_a_chat() {
+    let db = fresh_db().await;
+    let calls = FakeChats::start().await;
+    let cl = calls.clients();
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    linked(&db, &cl, ada).await;
+    let conversation = async |run: Uuid| -> Uuid {
+        sqlx::query_scalar("SELECT conversation_id FROM runs WHERE id = $1")
+            .bind(run)
+            .fetch_one(db.system())
+            .await
+            .unwrap()
+    };
+
+    let mut seen = Vec::new();
+    for (id, words) in [
+        (2, "Hello"),
+        (3, "And then?"),
+        (4, "/new Something else"),
+        (5, "Go on"),
+    ] {
+        told(&db, &cl, &calls, id, words).await;
+        let run = chat_run(&db).await;
+        run_once(&db, ada, run).await;
+        chat::relay(&db, &cl).await.unwrap();
+        seen.push(conversation(run).await);
+    }
+    assert_eq!(seen[0], seen[1]);
+    assert_ne!(seen[1], seen[2]);
+    assert_eq!(seen[2], seen[3]);
+
+    // A second try is only for a request that failed, and its answer comes to the chat.
+    assert!(said(&told(&db, &cl, &calls, 6, "/retry").await).contains("did not fail"));
+    let run = chat_run(&db).await;
+    sqlx::query("UPDATE runs SET status = 'failed' WHERE id = $1")
+        .bind(run)
+        .execute(db.system())
+        .await
+        .unwrap();
+    told(&db, &cl, &calls, 7, "/retry").await;
+    run_once(&db, ada, run).await;
+    assert_eq!(status(&db, ada, run).await, "succeeded");
+    assert_eq!(chat::relay(&db, &cl).await.unwrap(), 1);
+
+    // Stopping keeps the link, and is said once by the relay.
+    told(&db, &cl, &calls, 8, "Something long").await;
+    let run = chat_run(&db).await;
+    assert!(said(&told(&db, &cl, &calls, 9, "/status").await).contains("Something long"));
+    assert!(told(&db, &cl, &calls, 10, "/stop").await.is_empty());
+    assert_eq!(status(&db, ada, run).await, "cancelled");
+    assert_eq!(chat::relay(&db, &cl).await.unwrap(), 1);
+    assert!(
+        links::find(&db, Channel::TELEGRAM, "777")
+            .await
+            .unwrap()
+            .is_some()
+    );
+}
+
+#[tokio::test]
+async fn telegram_gets_the_menu_in_every_language() {
+    let calls = FakeChats::start().await;
+    let menus = bragnan_agent::chat_commands::menus("fr");
+    for app in calls.clients().all() {
+        app.set_menu(&menus).await.unwrap();
+    }
+    let given = sent(&calls, "setMyCommands");
+    assert_eq!(given.len(), menus.len() + 1);
+    assert!(given[0].get("language_code").is_none());
+    let first = &given[0]["commands"][0];
+    assert_eq!(first["command"], "new");
+    assert!(first["description"].as_str().unwrap().starts_with("✨ "));
+    assert_eq!(sent(&calls, "setChatMenuButton").len(), 1);
 }
