@@ -1723,6 +1723,7 @@
       "not_automatic": "Bragnan cannot do this by itself here: follow the steps shown.",
       "model_choice_off": "Choosing a model is turned off here.",
       "thinking_off": "Choosing how much Bragnan thinks is turned off here.",
+      "urgent_off": "Urgent requests are turned off in My Bragnan, Assistant.",
       "model_not_allowed": "This model cannot be chosen here.",
       "model_unavailable": "This model's provider can no longer be used.",
       "model_unknown": "This provider does not offer this model.",
@@ -1813,6 +1814,11 @@
     "pausing": "Pausing…",
     "resume": "Resume",
     "paused": "Paused. Resume when you’re ready.",
+    "resumeNow": "Go on now",
+    "givesWay": "An urgent request goes first: “{request}”. This one goes on by itself after it.",
+    "givesWayUnnamed": "An urgent request goes first. This one goes on by itself after it.",
+    "waitsFor": "Waits for the result of “{request}”, and goes on by itself then.",
+    "waitsForUnnamed": "Waits for the result of another request, and goes on by itself then.",
     "plan": "Plan",
     "planStatus": {
       "pending": "to do",
@@ -2030,7 +2036,11 @@
       "file": "Open the file",
       "app": "Open the app",
       "api": "Open the APIs",
-      "workshop": "Open the workshop"
+      "workshop": "Open the workshop",
+      "training": "Open the training",
+      "teaching": "Open what it learnt",
+      "robot": "Open the robot",
+      "run": "Open the request"
     },
     "created": {
       "title": "What was created",
@@ -2892,6 +2902,45 @@
       "forgetAll": "Forget everything",
       "forgetAllConfirm": "{count, plural, one {Bragnan forgets this correction. What you corrected stays as it is.} other {Bragnan forgets these {count} corrections. What you corrected stays as it is.}}",
       "more": "Show all {count}"
+    }
+  },
+  "urgent": {
+    "title": "Urgent",
+    "hint": {
+      "all": "Your other requests stop where they are, and go on by themselves after this one.",
+      "needed": "Some of your other requests stop if this one has no place, and go on by themselves after it.",
+      "off": "You turned urgent requests off in My Bragnan, Assistant."
+    },
+    "remove": "Not urgent",
+    "mark": "Make it urgent",
+    "unmark": "Not urgent any more",
+    "setting": {
+      "title": "Urgent requests",
+      "about": "When you mark a request as urgent, your other requests let it go first: they stop between two steps, keep what they did, and go on by themselves once it is done, or while it waits for you.",
+      "label": "Which ones stop",
+      "all": {
+        "name": "All my other requests",
+        "about": "Bragnan works on the urgent request only."
+      },
+      "needed": {
+        "name": "Only as many as needed",
+        "about": "They stop only when there is no place left for the urgent request. Automations stop first."
+      },
+      "off": {
+        "name": "None: no urgent requests",
+        "about": "No request can be marked as urgent."
+      }
+    }
+  },
+  "together": {
+    "handedBy": "Handed over by <link>“{request}”</link>",
+    "handedByUnnamed": "Handed over by another of your requests",
+    "setting": {
+      "title": "Requests that work together",
+      "about": "Your requests can see each other, tell each other what they found, wait for one another, and hand a piece of work over to a new request. You see all of it in their steps. Private requests stay apart.",
+      "label": "My requests work together",
+      "help": "Off, each request works alone.",
+      "offHere": "An administrator turned this off for everyone."
     }
   },
   "tasksAlone": {
@@ -4207,6 +4256,7 @@
     },
     "trigger": {
       "user": "Asked by you",
+      "request": "Handed over by another request",
       "automation": "Automation",
       "system": "System",
       "channel": "Chat app",
@@ -6784,6 +6834,38 @@
         "placeholder": "As {channel} gives it",
         "invalid": "{channel} does not accept this destination."
       }
+    },
+    "places": {
+      "title": "Groups and topics",
+      "intro": "Each group, and each topic in it, is a conversation of its own, with the same assistant and the same memory.",
+      "connect": "Connect a group",
+      "add": "Add {address} to your group on {channel}.",
+      "addAccount": "Add this server's account to your group on {channel}.",
+      "write": "Write {command} in the group.",
+      "shows": "The group shows here within a few seconds.",
+      "hears": {
+        "telegram": "To be answered there without mentioning your assistant, make its bot an administrator of the group.",
+        "discord": "To be answered there without mentioning your assistant, an administrator of this server turns on “Message Content Intent” in the Discord Developer Portal."
+      },
+      "everybody": "In a group, your assistant answers only you, but everybody there can read its answers: your tasks, your calendar or your files too, if you ask for them there.",
+      "unnamed": "Group without a name",
+      "unnamedTopic": "Topic without a name",
+      "outside": "Outside of any topic",
+      "private": "In your private chat",
+      "since": "Connected {date}",
+      "used": "Last message {date}",
+      "answers": "What your assistant answers",
+      "all": "Every message",
+      "allHint": "Everything you write there.",
+      "mention": "Only when mentioned",
+      "mentionHint": "What mentions it, answers it, or is a command.",
+      "disconnect": "Disconnect",
+      "disconnectConfirm": "Disconnect {group}? Your assistant stops answering there. What was said stays in the app.",
+      "disconnected": "Group disconnected.",
+      "subjects": "Which topic of your memory each one is about:",
+      "subjectOf": "Topic of your memory for {topic}",
+      "found": "Found for each request",
+      "foundHint": "Your assistant finds the topic by itself."
     }
   },
   "apis": {
@@ -10256,6 +10338,10 @@
       "create_reminder": "Set a reminder",
       "create_task": "Create a task",
       "delegate": "Delegate a sub-task",
+      "other_requests": "See your other requests",
+      "tell_request": "Message between requests",
+      "wait_for_request": "Wait for another request",
+      "hand_over": "Hand work over to a new request",
       "delete_task": "Delete a task",
       "take_task": "Take a task to do it alone",
       "drive_delete": "Delete from a drive",
@@ -10398,6 +10484,10 @@
       "create_reminder": "Reminds you of something at a given time, once or regularly.",
       "create_task": "Adds a task, with a date, a priority, a list or a reminder.",
       "delegate": "Gives one part of the work to a helper, with the same permissions.",
+      "other_requests": "Looks at what your other requests are doing, or what they found.",
+      "tell_request": "Tells another of your requests something it needs.",
+      "wait_for_request": "Waits for another of your requests to end, then uses its result.",
+      "hand_over": "Starts a new request for a piece of work, with its own card.",
       "delete_task": "Deletes a task and its subtasks for good.",
       "take_task": "Begins one of your tasks by itself, after you approve it.",
       "drive_delete": "Deletes a file or folder of a drive; asks you every time.",
@@ -10540,6 +10630,10 @@
       "create_reminder": "Reminds you of something at the time you give, once or every day, weekday, week or month. It arrives under Reminders, and on your phone and chats when they are connected.",
       "create_task": "Adds a task for you, with notes, a date, a priority, a list, labels, a reminder or a parent task. A task you did not ask for is only proposed: it waits in your inbox until you accept it.",
       "delegate": "Gives an independent part of a larger task to a helper, to work on it apart. The helper has the same permissions, never more, and cannot ask you to approve anything.",
+      "other_requests": "Gives the list of your requests in progress or ended in the last day: their title, what you asked, and where they are. It reads only your own requests, never private ones, and changes nothing.",
+      "tell_request": "Adds a few words to another of your requests in progress, which reads them before its next step: something found, a file made, a decision you took. You see the message in the steps of both. It is only information: it orders nothing, allows nothing you did not allow, and a password or a key is refused. A request sends 10 messages at most.",
+      "wait_for_request": "Pauses this request until another of yours ends, one hour by default and one day at most, then reads its answer. It costs nothing meanwhile, and “Go on now” ends the wait. Two requests never wait for each other.",
+      "hand_over": "Starts another of your requests for work that stands by itself, with the model, the depth and the urgency you chose for this one. It has its own card: you follow it, stop it or answer it like any other, and it asks you for the same things. A request hands over 5 pieces of work at most, a request handed over hands nothing over, and one with its own budget keeps its work.",
       "delete_task": "Deletes a task and its subtasks for good: they cannot be brought back. Marking a task cancelled keeps it instead.",
       "take_task": "Takes one of your tasks to do it by itself, as soon as possible or on the day it is due. You approve each one before it is taken. Each is a request to your model and counts in your budget; what needs your agreement along the way still asks you. It never marks the task done: you read the result first. An automation, or a task being done alone, cannot take another one.",
       "drive_delete": "Deletes a file or a folder of a connected drive. Google Drive, OneDrive and Dropbox keep it in their trash; WebDAV, Nextcloud and S3 delete it for good. It asks you every time.",
@@ -10792,7 +10886,7 @@
       },
       "telegram": {
         "name": "Telegram",
-        "about": "A bot people write to, in private.",
+        "about": "A bot people write to, in private, in their groups and in topics.",
         "open": "BotFather",
         "steps": [
           "In Telegram, write to @BotFather and send /newbot.",
@@ -10800,7 +10894,9 @@
         ],
         "bot_token": "Bot token",
         "webhook_secret": "Webhook secret",
-        "webhook_secretHint": "Only for a server reachable from the internet: Telegram then delivers messages to it, signed with this secret (16 to 256 letters, digits, - or _). When empty, Bragnan asks Telegram for new messages itself, which works everywhere."
+        "webhook_secretHint": "Only for a server reachable from the internet: Telegram then delivers messages to it, signed with this secret (16 to 256 letters, digits, - or _). When empty, Bragnan asks Telegram for new messages itself, which works everywhere.",
+        "topics": "Topics in private chats",
+        "topicsHint": "In the private chat with the bot, people can open topics, each a conversation of its own, and notifications arrive in the topic they are about. Untouched, it stays as set with BotFather."
       },
       "whatsapp": {
         "name": "WhatsApp",
@@ -10831,7 +10927,8 @@
         "steps": [
           "In the Discord Developer Portal, create an application, open Bot and copy its token here.",
           "Under Installation, add the bot to a server the people who will use it are in: Discord only lets them write to a bot they share a server with.",
-          "Bragnan keeps a connection to Discord open itself: nothing needs to reach this server from the internet."
+          "Bragnan keeps a connection to Discord open itself: nothing needs to reach this server from the internet.",
+          "To let it answer in the channels of a server without being mentioned, turn on Message Content Intent under Bot. Without it, it only reads what mentions it there."
         ],
         "bot_token": "Bot token"
       },
@@ -10841,8 +10938,8 @@
         "open": "Slack apps",
         "steps": [
           "Create an app at Slack and turn on Socket Mode: copy the app-level token it makes, with connections:write, here.",
-          "In OAuth & Permissions, add the bot scopes chat:write, im:history, files:write and users:read, install the app and copy its bot token here.",
-          "In App Home, turn on the Messages tab. In Event Subscriptions, subscribe the bot to message.im. Turn on Interactivity."
+          "In OAuth & Permissions, add the bot scopes chat:write, im:history, files:read, files:write and users:read, and for channels app_mentions:read, channels:history, groups:history, channels:read and groups:read. Install the app and copy its bot token here.",
+          "In App Home, turn on the Messages tab. In Event Subscriptions, subscribe the bot to message.im, and for channels to app_mention, message.channels and message.groups. Turn on Interactivity."
         ],
         "bot_token": "Bot token",
         "bot_tokenHint": "Starts with xoxb-.",
@@ -11511,6 +11608,12 @@
         "build_cpusHint": "How fast an app is built.",
         "build_work_mb": "Disk space of a build",
         "build_work_mbHint": "Emptied when the build ends."
+      },
+      "feature_requests_together": {
+        "name": "Requests that work together",
+        "about": "The requests of one person see each other, tell each other what they found, wait for one another and hand work over to a new request. Never from one person to another, and never with private requests.",
+        "value_on": "On: each person can turn it off for their own requests",
+        "value_off": "Off: each request works alone"
       },
       "feature_openai_api": {
         "name": "Other programs talk to Bragnan like to a model",

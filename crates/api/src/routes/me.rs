@@ -89,6 +89,11 @@ pub struct PreferencesDto {
     /// Whether requests are filed under topics by themselves: `instance` (as the instance does), `auto`,
     /// `propose` or `off`.
     pub topics: String,
+    /// Which of their requests give way to one they mark as urgent: `all`, `needed` (as few as it takes for it
+    /// to start at once) or `off` (no request is urgent).
+    pub urgent: String,
+    /// Their requests see each other, tell each other what they found, wait for one another and hand work over.
+    pub together: bool,
     /// What they correct by hand teaches their assistant; `false` turns off all the ones below.
     pub corrections: bool,
     /// The requests they file under a topic themselves teach it.
@@ -191,6 +196,8 @@ impl From<Me> for MeDto {
                     sphere: m.user.preferences.sphere,
                     learning: m.user.preferences.learning,
                     topics: m.user.preferences.topics,
+                    urgent: m.user.preferences.urgent,
+                    together: m.user.preferences.together,
                     corrections: m.user.preferences.corrections,
                     corrections_topics: m.user.preferences.corrections_topics,
                     corrections_files: m.user.preferences.corrections_files,
@@ -300,6 +307,9 @@ pub struct UpdatePreferencesRequest {
     /// `instance`, `propose` or `off`.
     pub learning: Option<String>,
     pub topics: Option<String>,
+    /// `all`, `needed` or `off`.
+    pub urgent: Option<String>,
+    pub together: Option<bool>,
     pub corrections: Option<bool>,
     pub corrections_topics: Option<bool>,
     pub corrections_files: Option<bool>,
@@ -341,6 +351,8 @@ pub async fn update_me(
                 sphere: p.sphere,
                 learning: p.learning,
                 topics: p.topics,
+                urgent: p.urgent,
+                together: p.together,
                 corrections: p.corrections,
                 corrections_topics: p.corrections_topics,
                 corrections_files: p.corrections_files,

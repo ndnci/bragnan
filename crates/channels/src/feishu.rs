@@ -39,6 +39,8 @@ pub static ABOUT: About = About {
     stop: "unlink",
     slash: "",
     files: true,
+    groups: false,
+    topics: "",
     window_hours: None,
     batches: false,
     buttons: false,
@@ -191,6 +193,7 @@ impl Feishu {
             _ => Kind::Other,
         };
         Some(Inbound {
+            at: crate::At::default(),
             update_id: id.to_owned(),
             from: from.to_owned(),
             lang: None,

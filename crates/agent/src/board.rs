@@ -29,7 +29,7 @@ const MAX_REQUESTS: i64 = 200;
 /// The topic of a request, or its conversation until it is filed (always, in private mode).
 pub(crate) const CARD: &str = "coalesce(r.context_id, r.conversation_id)";
 /// What the person asked themselves: not helpers, automations or other apps.
-pub(crate) const ASKED: &str = "r.parent_run_id IS NULL AND r.trigger IN ('user', 'channel')";
+pub(crate) const ASKED: &str = "r.parent_run_id IS NULL AND r.trigger IN ('user', 'channel', 'request')";
 pub(crate) const LIVE: &str = "r.status IN ('queued', 'running', 'waiting_user', 'paused')";
 
 /// Where a card is at.
@@ -79,8 +79,10 @@ impl CardState {
         }
     }
 
-    fn of(status: &str, stopped_early: bool, seen: bool) -> Self {
+    fn of(status: &str, stopped_early: bool, gives_way: bool, seen: bool) -> Self {
         match status {
+            // It lets an urgent request go first (ADR-0172): its turn comes by itself.
+            "paused" if gives_way => CardState::Queued,
             "queued" => CardState::Queued,
             "running" => CardState::Running,
             "waiting_user" => CardState::Waiting,
@@ -139,6 +141,7 @@ struct Row {
     question: String,
     status: String,
     stop_reason: Option<String>,
+    gives_way: bool,
     seen: bool,
     plan: Option<Value>,
     requests: i64,
@@ -195,7 +198,8 @@ pub async fn cards(tx: &mut Tx, keep_hours: i32, part: Part) -> Result<Vec<Card>
            ORDER BY card, live DESC, status = 'waiting_user' DESC, created_at DESC
          )
          SELECT l.card, r.context_id, c.title, r.id AS run_id, r.conversation_id,
-                left(m.content, 300) AS question, r.status::text AS status, r.stop_reason, l.seen, r.plan,
+                left(m.content, 300) AS question, r.status::text AS status, r.stop_reason,
+                (r.gives_way_to IS NOT NULL OR r.waits_for IS NOT NULL) AS gives_way, l.seen, r.plan,
                 CASE WHEN r.context_id IS NULL
                   THEN (SELECT count(*) FROM runs r WHERE r.conversation_id = l.card
                           AND r.context_id IS NULL AND {ASKED})
@@ -237,7 +241,7 @@ pub async fn cards(tx: &mut Tx, keep_hours: i32, part: Part) -> Result<Vec<Card>
                     .unwrap_or_else(|| bragnan_memory::contexts::title_from(&r.question)),
                 run_id: r.run_id,
                 conversation_id: r.conversation_id,
-                state: CardState::of(&r.status, r.stop_reason.is_some(), r.seen),
+                state: CardState::of(&r.status, r.stop_reason.is_some(), r.gives_way, r.seen),
                 question: r.question,
                 status: r.status,
                 plan: r.plan,
@@ -376,12 +380,13 @@ mod tests {
 
     #[test]
     fn where_a_card_is_at() {
-        let at = |status, early, seen| CardState::of(status, early, seen).as_str();
+        let at = |status, early, seen| CardState::of(status, early, false, seen).as_str();
         assert_eq!(at("queued", false, false), "queued");
         assert_eq!(at("running", false, false), "running");
         assert_eq!(at("waiting_user", false, false), "waiting");
         assert_eq!(at("paused", false, false), "paused");
         assert_eq!(at("paused", true, false), "waiting");
+        assert_eq!(CardState::of("paused", false, true, false), CardState::Queued);
         assert_eq!(at("succeeded", false, false), "unread");
         assert_eq!(at("succeeded", false, true), "done");
         // Stopped before its end or failed: read or not, something is left to decide.

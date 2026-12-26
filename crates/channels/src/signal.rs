@@ -35,6 +35,8 @@ pub static ABOUT: About = About {
     stop: "unlink",
     slash: "",
     files: true,
+    groups: false,
+    topics: "",
     window_hours: None,
     batches: false,
     buttons: false,
@@ -231,6 +233,7 @@ pub fn parse(v: &Value, account: &str) -> Option<Inbound> {
         .or_else(|| envelope["sourceNumber"].as_str())
         .unwrap_or("Signal");
     Some(Inbound {
+        at: crate::At::default(),
         update_id: format!("{from}:{timestamp}"),
         from: from.to_owned(),
         lang: None,
@@ -383,6 +386,7 @@ mod tests {
         assert_eq!(
             parse(&message(json!({})), ME),
             Some(Inbound {
+                at: crate::At::default(),
                 update_id: format!("{ADA}:1700000000000"),
                 from: ADA.into(),
                 lang: None,
