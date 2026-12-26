@@ -993,3 +993,5 @@ mediatype
 oars
 launchable
 bugtracker
+constraintdef
+conname
