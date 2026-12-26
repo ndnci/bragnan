@@ -20,6 +20,10 @@ its Conventional Commits.
 - Every warning and error is now shown the same way, on a background of its own with its mark, in the web app and on the phone, instead of
   a small line of coloured text. On the phone, an error while forgetting a memory was shown in green, as if it had worked.
 
+### Browsing
+- **A site opens again right after one that was refused.** The error page of the first could take the place of the second, and your assistant
+  read that the site did not open.
+
 ### Chat apps
 - **Matrix: a room that somebody else joined is no longer read as a private one**, but as a group, once you connect it. After a third person joined a room linked to your Bragnan, what they wrote
   there could be taken for yours. Bragnan now asks who is in the room each time a message arrives.
