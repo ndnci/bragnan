@@ -179,6 +179,13 @@
     "failed_because": "En voinut suorittaa tätä loppuun: {error}",
     "reply_number": "Vastaa vastauksesi numerolla.",
     "encrypted": "En voi lukea salattuja viestejä. Aloita uusi keskustelu kanssani salaus pois päältä.",
+    "not_read": "Luen täällä tekstiviestejä, ääniviestejä, kuvia ja tiedostoja, en tätä.",
+    "too_many_files": "Otan kerralla {max} tiedostoa. Jätin pois: {count}. Lähetä ne uudelleen vastaukseni jälkeen.",
+    "file_too_big": "Tänne lähetetty tiedosto voi olla korkeintaan {max} Mt. Lisää isompi Bragnaniin: {url}",
+    "file_failed": "En voinut vastaanottaa tätä tiedostoa: {name}. Lähetä se uudelleen tai lisää se Bragnaniin: {url}",
+    "no_voice": "En voi vielä kuunnella ääniviestejä. Valitse, mikä niitä kuuntelee täällä: {url}",
+    "voice_failed": "En voinut kuunnella ääniviestiäsi. {error}",
+    "heard_nothing": "En kuullut mitään ääniviestistäsi.",
     "commands": {
       "new": "Aloita uusi keskustelu",
       "stop": "Pysäytä mitä täällä tehdään",

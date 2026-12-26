@@ -1417,7 +1417,14 @@
             "maxItems": 60,
             "items": {
               "type": "object",
-              "anyOf": [{ "required": ["file"] }, { "required": ["image"] }],
+              "anyOf": [
+                {
+                  "required": ["file"]
+                },
+                {
+                  "required": ["image"]
+                }
+              ],
               "properties": {
                 "file": {
                   "$ref": "#/$defs/file"
@@ -1452,6 +1459,37 @@
             "link": "https://example.org/lisbon"
           }
         ]
+      }
+    },
+    "media": {
+      "about": "a YouTube, Vimeo, Dailymotion, SoundCloud or Spotify link, played here",
+      "schema": {
+        "type": "object",
+        "required": ["url"],
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "url": {
+            "$ref": "#/$defs/link",
+            "description": "the page of the video, track, album or playlist, exactly as a tool gave it"
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "why this one, or what to listen for"
+          },
+          "image": {
+            "$ref": "#/$defs/link",
+            "description": "address of its picture, exactly as web_read or web_search gave it"
+          }
+        }
+      },
+      "example": {
+        "title": "How the tram climbs",
+        "url": "https://www.youtube.com/watch?v=M7lc1UVf-VE&t=90",
+        "text": "From 1:30, the steepest street."
       }
     },
     "scene": {

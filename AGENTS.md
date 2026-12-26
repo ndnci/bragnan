@@ -157,6 +157,10 @@ Toolchain: Rust stable pinned by `rust-toolchain.toml`; Node 24 LTS + pnpm 10 (s
     sentence is a `Notice` (`apps/web/src/components/Notice.tsx`, which is that `Alert`); the phone app has its own
     (`apps/mobile/src/ui/kit.tsx`). The
     state of something in a list is a badge at the top of its card, at the end of the line, above its buttons.
+15. **Confirmations**: what one click does not undo is asked first, with what will happen: `useSure`
+    (`apps/web/src/lib/useSure.ts`, its words in `confirms`) or `confirmAction`, never a second click on the same
+    button nor the browser's own window. What is done at once is in the list of `apps/web/src/lib/confirms.test.ts`, with its
+    reason. The phone app asks with `Alert.alert` (`apps/mobile/tests/confirms.test.mjs`).
 
 ## Disk space
 

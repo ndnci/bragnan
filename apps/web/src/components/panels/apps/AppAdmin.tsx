@@ -12,6 +12,7 @@ import {
   type App,
   type AppsList,
 } from "@/lib/api";
+import { useSure } from "@/lib/useSure";
 import { DisabledReason, InfoBadge, SubmitButton } from "../../Explain";
 import { Card, Empty, useNotify } from "../ui";
 import { appName } from "./text";
@@ -111,6 +112,7 @@ export function AppVersions({ app }: { app: App }) {
   const format = useFormatter();
   const locale = useLocale();
   const notify = useNotify();
+  const sure = useSure();
   const remove = useRemoveAppPackage();
   const block = useBlockApp();
   const [target, setTarget] = useState<BlockTarget | null>(null);
@@ -177,7 +179,11 @@ export function AppVersions({ app }: { app: App }) {
                   color="red"
                   disabled={(v.installs ?? 0) > 0}
                   aria-label={t("remove", { version: v.version })}
-                  onClick={() => remove.mutate(v.checksum, { onError: notify.error })}
+                  onClick={() =>
+                    void sure("appVersion", { version: v.version }, () =>
+                      remove.mutate(v.checksum, { onError: notify.error }),
+                    )
+                  }
                 >
                   <IconTrash size={16} aria-hidden="true" />
                 </ActionIcon>

@@ -276,6 +276,7 @@ answer_links|on|||Sharing an answer by link|A link shows a copy of an answer, or
 morning_brief|on|||Morning brief|A summary of the day, at the time each person chooses, for those who turn it on
 read_scans|on|||Reading scans and photos|Scanned pages and photos of text are read by a model that sees pictures
 office_files|on|||Word, Excel and PowerPoint files|Bragnan writes them in Files, without the sandbox
+outside_media|on|||Videos and sounds of other sites|A YouTube, Vimeo, Dailymotion, SoundCloud or Spotify link plays inside the answer, after a click
 tasks_alone|on|||Tasks done alone|The assistant begins by itself the tasks people leave to it, and tells them when they can read the result"
 # Those the helpers of a big request can have, the recommended one first (ADR-0161).
 HELPERS_BROWSERS="text light same"

@@ -179,6 +179,13 @@
     "failed_because": "Não foi possível concluir isso: {error}",
     "reply_number": "Responda com o número da sua resposta.",
     "encrypted": "Não consigo ler mensagens encriptadas. Inicie uma nova conversa comigo com a encriptação desativada.",
+    "not_read": "Aqui leio mensagens de texto, mensagens de voz, imagens e ficheiros, mas não este.",
+    "too_many_files": "Aceito {max} ficheiros de cada vez. Ficaram de fora: {count}. Envie-os novamente após minha resposta.",
+    "file_too_big": "Um ficheiro enviado aqui pode ter no máximo {max} MB. Adicione um maior no Bragnan: {url}",
+    "file_failed": "Não consegui receber este ficheiro: {name}. Envie-o novamente ou adicione-o no Bragnan: {url}",
+    "no_voice": "Ainda não consigo ouvir mensagens de voz. Escolha onde ouvi-las aqui: {url}",
+    "voice_failed": "Não consegui ouvir a sua mensagem de voz. {error}",
+    "heard_nothing": "Não ouvi nada na sua mensagem de voz.",
     "commands": {
       "new": "Iniciar uma nova conversa",
       "stop": "Parar o que está a ser feito aqui",

@@ -114,6 +114,15 @@
       "tools": ["write_office_file"]
     },
     {
+      "id": "outside_media",
+      "name": "Videos and sounds of other sites",
+      "about": "A YouTube, Vimeo, Dailymotion, SoundCloud or Spotify link plays inside the answer, after a click",
+      "group": "share",
+      "switch": "own",
+      "default": true,
+      "section": "features"
+    },
+    {
       "id": "tasks_alone",
       "name": "Tasks done alone",
       "about": "The assistant begins by itself the tasks people leave to it, and tells them when they can read the result",
