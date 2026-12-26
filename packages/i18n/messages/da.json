@@ -5422,7 +5422,7 @@
       "summary": "Opsummer",
       "summaryAbout": "Din assistent fortæller, hvad der er vigtigt, på et par linjer med din model.",
       "summaryWorking": "Opsummerer…",
-      "noModel": "Dette kræver en model: tilføj en i My Bragnan, Modeller.",
+      "noModel": "Dette kræver en model: tilføj en i Min Bragnan, Modeller.",
       "failed": "Noterne kunne ikke læses af assistenten",
       "byBragnan": "Skrevet af din assistent ud fra projektets noter, som er reference."
     },

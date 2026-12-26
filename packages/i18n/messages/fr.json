@@ -5442,7 +5442,7 @@
         "last": "Dernière page"
       },
       "currentInfo": "La version que ce serveur utilise en ce moment.",
-      "newerInfo": "Plus récente que la version de ce serveur : vous pouvez l’installer.",
+      "newerInfo": "Plus récente que la version de ce serveur : vous pouvez l’installer.",
       "betaInfo": "Une version publiée en avance, à essayer avant que tout le monde la reçoive."
     }
   },
