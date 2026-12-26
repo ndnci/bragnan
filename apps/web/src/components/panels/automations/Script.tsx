@@ -145,7 +145,8 @@ export function ScriptReview({ automationId, inChat = false }: { automationId: s
     decide.mutate(
       { id: automationId, versionId: pending.id, approve, always },
       {
-        onSuccess: () => notify.saved(!approve ? t("declined") : always ? t("approvedAlways") : t("approved")),
+        onSuccess: () =>
+          notify.saved(!approve ? t("declined") : always ? t("approvedAlways") : t("approved")),
         onError: notify.error,
       },
     );
@@ -189,6 +190,7 @@ export function ScriptReview({ automationId, inChat = false }: { automationId: s
               busy={decide.isPending}
               onPick={(value) => answer(true, value === "always")}
               testId="script-longer"
+              position="bottom-start"
               answers={[
                 {
                   value: "once",

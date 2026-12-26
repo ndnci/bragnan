@@ -1555,8 +1555,12 @@ async fn automations_crud_preview_and_signed_webhooks() {
     assert_eq!(asked["run"]["status"], "queued");
     let (s, _, _) = call(&app, ask(&id, "  ")).await;
     assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY);
-    let (s, _, _) = call(&app, ask(&Uuid::now_v7().to_string(), "Repair it")).await;
+    let (s, _, _) = call(&app, ask("01a2b1dc-0000-7000-8000-000000000000", "Repair it")).await;
     assert_eq!(s, StatusCode::NOT_FOUND);
+    // There is no program to compare the next ones with.
+    let path = format!("/api/v1/automations/{id}/script/always");
+    let (s, _, _) = call(&app, send("PUT", &path, json!({ "always": true }))).await;
+    assert_eq!(s, StatusCode::CONFLICT);
 
     let mut renamed = weekly.clone();
     renamed["name"] = json!("Monday review");

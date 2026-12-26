@@ -2839,7 +2839,9 @@ test("automations: Bragnan writes a program; the person approves it, runs it and
   await expect(longer).toContainText("The next one asks you again.");
   await page.screenshot({ path: "e2e/.results/automations-approval-longer.png" });
   await longer.getByRole("menuitem", { name: /^Always, for this automation/ }).click();
-  await expect(page.getByText("Approved. The next versions run without asking you", { exact: false })).toBeVisible();
+  await expect(
+    page.getByText("Approved. The next versions run without asking you", { exact: false }),
+  ).toBeVisible();
   await expect(page.getByText("“Plants watch”: version 1 is approved and runs.")).toBeVisible();
 
   // The panel shows the approved program; run now, the worker runs it in the sandbox.

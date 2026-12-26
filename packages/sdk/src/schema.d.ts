@@ -2614,6 +2614,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/automations/{id}/ask": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Asks the assistant to repair or to change this automation (ADR-0187): a request in a conversation of its own, about it.
+         *     Each change is approved by the person before it is made.
+         */
+        post: operations["askAboutAutomation"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/automations/{id}/paused": {
         parameters: {
             query?: never;
@@ -2687,6 +2707,26 @@ export interface paths {
         };
         get: operations["listAutomationScripts"];
         put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/automations/{id}/script/always": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * The person lets the next versions of the program run without asking them, or takes it back. A
+         *     version whose test failed, or that goes further than the one approved, still waits for them.
+         */
+        put: operations["setAutomationScriptAlways"];
         post?: never;
         delete?: never;
         options?: never;
@@ -11549,6 +11589,13 @@ export interface components {
             /** @description Blocked apps, versions and publishers (administrators only). */
             blocks: components["schemas"]["AppBlock"][];
         };
+        AskAboutAutomation: {
+            /**
+             * @description What to repair or to change, in the person's words. Which automation it is, its settings and its last runs are
+             *     already known to the assistant.
+             */
+            text: string;
+        };
         Assessment: {
             /** @description `suited`, `limited` or `not_recommended`. */
             rating: string;
@@ -11647,6 +11694,11 @@ export interface components {
             run_at?: string | null;
             schedule?: string | null;
             schedule_kind?: string | null;
+            /**
+             * @description The person lets the next versions run without asking, once their test passed and as long as
+             *     they go no further than what was approved.
+             */
+            script_always: boolean;
             /** @description A version of the program waits for the person's approval. */
             script_pending: boolean;
             /**
@@ -11818,6 +11870,9 @@ export interface components {
             /** Format: int32 */
             version: number;
             wake_prompt?: string | null;
+        };
+        AutomationScriptAlways: {
+            always: boolean;
         };
         /** @description A saved login an automation may use on a site. */
         AutomationSignIn: {
@@ -27865,6 +27920,63 @@ export interface operations {
             };
         };
     };
+    askAboutAutomation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AskAboutAutomation"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CreatedRun"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     setAutomationPaused: {
         parameters: {
             query?: never;
@@ -28037,9 +28149,53 @@ export interface operations {
             };
         };
     };
-    approveAutomationScript: {
+    setAutomationScriptAlways: {
         parameters: {
             query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AutomationScriptAlways"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Automation"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    approveAutomationScript: {
+        parameters: {
+            query?: {
+                /** @description The next versions run without asking, within what is approved here. */
+                always?: boolean;
+            };
             header?: never;
             path: {
                 id: string;

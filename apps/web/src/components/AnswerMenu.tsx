@@ -22,6 +22,7 @@ export function AnswerMenu<T extends string>({
   busy,
   onPick,
   testId,
+  position = "bottom-end",
 }: {
   label: string;
   answers: readonly Answer<T>[];
@@ -29,10 +30,12 @@ export function AnswerMenu<T extends string>({
   busy: boolean;
   onPick: (value: T) => void;
   testId: string;
+  /** Where it opens: from the start when the buttons are at the start of the card, or it would leave it. */
+  position?: "bottom-start" | "bottom-end";
 }) {
   const [open, setOpen] = useState(false);
   return (
-    <Menu position="bottom-end" withinPortal width={270} opened={open} onChange={setOpen}>
+    <Menu position={position} withinPortal width={270} opened={open} onChange={setOpen}>
       <Tooltip label={label} disabled={open}>
         <Menu.Target>
           <Button

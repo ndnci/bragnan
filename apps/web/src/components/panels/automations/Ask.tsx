@@ -24,6 +24,7 @@ import {
 import { useUi } from "@/lib/store";
 import { DisabledReason, SubmitButton } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
+import { Notice } from "../../Notice";
 import { useNotify } from "../ui";
 
 /** What is asked most often of an automation: one click each. */
@@ -117,7 +118,7 @@ export function AskBar({ automation: a }: { automation: Automation }) {
     );
   return (
     <Alert
-      color="orange"
+      color="yellow"
       variant="light"
       className="shrink-0"
       icon={<IconAlertTriangle aria-hidden="true" />}
@@ -168,7 +169,13 @@ export function RepairRun({ automation: a, run }: { automation: Automation; run:
 }
 
 /** The window: one click on what is asked most often, or one's own words. */
-export function AskWindow({ automation: a, onClose }: { automation: Automation | null; onClose: () => void }) {
+export function AskWindow({
+  automation: a,
+  onClose,
+}: {
+  automation: Automation | null;
+  onClose: () => void;
+}) {
   const t = useTranslations("automations.ask");
   return (
     <FormModal opened={a !== null} onClose={onClose} title={a ? t("title", { name: a.name }) : ""}>
@@ -191,6 +198,7 @@ function AskForm({ automation: a, onClose }: { automation: Automation; onClose: 
       }}
     >
       <p className="m-0 text-sm text-muted">{t("about")}</p>
+      {reason && <Notice tone="warn">{reason}</Notice>}
       <ul className="m-0 grid list-none grid-cols-1 gap-2 p-0 sm:grid-cols-2" aria-label={t("ideasLabel")}>
         {ideasFor(a, failure !== null).map((idea) => {
           const Mark = ICONS[idea];
@@ -199,6 +207,7 @@ function AskForm({ automation: a, onClose }: { automation: Automation; onClose: 
               <UnstyledButton
                 className="flex h-full w-full items-start gap-3 rounded-xl border border-line bg-surface px-3 py-2.5 text-start enabled:hover:border-accent disabled:opacity-60"
                 disabled={reason !== null || pending}
+                data-reason-shown
                 onClick={() =>
                   idea === "repair" && failure
                     ? repair(failure)
@@ -210,11 +219,7 @@ function AskForm({ automation: a, onClose }: { automation: Automation; onClose: 
                   <span className="block text-sm font-medium">{t(`ideas.${idea}.name`)}</span>
                   <span className="block text-xs text-muted">{t(`ideas.${idea}.about`)}</span>
                 </span>
-                <IconChevronRight
-                  size={16}
-                  aria-hidden="true"
-                  className="mt-0.5 shrink-0 text-muted"
-                />
+                <IconChevronRight size={16} aria-hidden="true" className="mt-0.5 shrink-0 text-muted" />
               </UnstyledButton>
             </li>
           );

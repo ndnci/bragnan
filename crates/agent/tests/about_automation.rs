@@ -151,7 +151,7 @@ async fn it_reads_why_it_failed_and_shows_each_change_before_it_is_made() {
         [
             Shown::text("automation", "Price of the bike"),
             Shown::text("schedule_now", "0 * * * *"),
-            Shown::text("schedule", "0 8 * * *"),
+            Shown::text("schedule_new", "0 8 * * *"),
         ]
     );
     assert_eq!(shown[3].name, "next_runs");

@@ -324,7 +324,10 @@ fn parts(before: &Definition, after: &Definition) -> Vec<Shown> {
     .filter(|(_, was, is)| was != is)
     .flat_map(|(name, was, is)| {
         let now = Shown::text(&format!("{name}_now"), was);
-        [(!now.text.is_empty()).then_some(now), Some(Shown::text(name, is))]
+        [
+            (!now.text.is_empty()).then_some(now),
+            Some(Shown::text(&format!("{name}_new"), is)),
+        ]
     })
     .flatten()
     .collect()
