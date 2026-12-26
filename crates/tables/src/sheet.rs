@@ -1,3 +1,4 @@
+// cspell:ignore Lampe
 // Months of a test, and what French spreadsheets write. cspell:ignore vrai faux
 //! The rows of a file somebody wants to make a table of: CSV and its cousins, Excel (`.xlsx`), and the archive Notion gives.
 //!
