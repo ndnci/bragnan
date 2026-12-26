@@ -141,7 +141,7 @@ Chatbox. ما لديك يُنسخ احتياطيًا قبل ذلك مباشرة�
 - **أينما كنت.** تطبيق الويب، تطبيق هاتف، إضافة متصفح وأمر للطرفية، مقترنة مباشرة بمثيلك؛ 22 تطبيق دردشة، من Telegram وWhatsApp وSignal وSlack وTeams وMatrix إلى IRC وXMPP وLINE وZalo وFeishu وDingTalk؛ إشعارات في ntfy أو Gotify أو Pushover أو webhook موقع منك؛ صوت في المتصفح أو على الخادم. بـ22 لغة، من الإنجليزية إلى العربية والصينية والأوكرانية.
 - **مبني للتشغيل.** مركز صحي، إحصائيات، مقاييس Prometheus، إشعارات تحديث موقعة، نسخ احتياطية مشفرة واستعادة آمنة.
 
-<!-- from 7837a3e6d809 -->
+<!-- from c2e7f31b28db -->
 ## لقطات الشاشة
 
 لقطات حقيقية من نسخة تجريبية جديدة ببيانات خيالية، تُلتقط من جديد مع كل إصدار
@@ -175,6 +175,10 @@ Chatbox. ما لديك يُنسخ احتياطيًا قبل ذلك مباشرة�
   <tr>
     <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png" alt="ملف يتم تحريره"></picture></a><p align="center"><sub><b>ملفات للتحرير</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png">فاتح</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-dark.png">داكن</a></sub></p></td>
     <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png" alt="ثلاثة أوضاع للاستقلالية"></picture></a><p align="center"><sub><b>بحرية تختارها</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png">فاتح</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-dark.png">داكن</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-light.png" alt="جدول طلبات التوظيف"></picture></a><p align="center"><sub><b>الجداول</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-light.png">فاتح</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-dark.png">داكن</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-light.png" alt="تطبيقات الدردشة التي يكتب منها المستخدم"></picture></a><p align="center"><sub><b>من تطبيقات الدردشة</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-light.png">فاتح</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-dark.png">داكن</a></sub></p></td>
   </tr>
 </table>
 

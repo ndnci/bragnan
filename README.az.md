@@ -145,7 +145,7 @@ Chatbox. Sahib olduqlarınız az öncə ehtiyat nüsxələnir, idxal geri alına
 - **Harada olsanız da.** Veb tətbiq, telefon tətbiqi, brauzer uzantısı və terminalınız üçün bir əmr – birbaşa nüsxənizə qoşulur; 22 söhbət tətbiqi: Telegram, WhatsApp, Signal, Slack, Teams və Matrix-dən IRC, XMPP, LINE, Zalo, Feishu və DingTalk-a qədər; ntfy, Gotify, Pushover və ya öz imzalanmış webhook-unuzda bildirişlər; brauzerdə və ya serverdə səs. 22 dildə – İngilis dilindən Ərəb, Çin və Ukrayna dilinə.
 - **İşlədilmək üçün qurulub.** Sağlamlıq mərkəzi, statistikalar, Prometheus metrikası, imzalanmış yeniləmə bildirişləri, şifrələnmiş ehtiyat nüsxələr və təhlükəsiz bərpalar.
 
-<!-- from 7837a3e6d809 -->
+<!-- from c2e7f31b28db -->
 ## Ekran Görüntüləri
 
 Hər buraxılışda yenidən çəkilmiş, uydurma məlumatlarla təzə bir demo nümunəsinin real ekran görüntüləri (yerli olaraq `make screenshots`). Onlar sizin GitHub mövzunuzu izləyir; tam ölçüdə açmaq üçün birinə klikləyin.
@@ -178,6 +178,10 @@ Hər buraxılışda yenidən çəkilmiş, uydurma məlumatlarla təzə bir demo 
   <tr>
     <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png" alt="Redaktə olunan bir fayl"></picture></a><p align="center"><sub><b>Redaktə ediləcək fayllar</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png">açıq</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-dark.png">qaranlıq</a></sub></p></td>
     <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png" alt="Üç muxtariyyət rejimi"></picture></a><p align="center"><sub><b>Qərar verdiyiniz qədər sərbəst</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png">açıq</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-dark.png">qaranlıq</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-light.png" alt="İş müraciətləri cədvəli"></picture></a><p align="center"><sub><b>Cədvəllər</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-light.png">açıq</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-dark.png">tünd</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-light.png" alt="Ona yazılan söhbət tətbiqləri"></picture></a><p align="center"><sub><b>Söhbət tətbiqlərinizdən</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-light.png">açıq</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-dark.png">tünd</a></sub></p></td>
   </tr>
 </table>
 

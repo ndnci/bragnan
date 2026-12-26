@@ -249,7 +249,8 @@ export function AutomationEditor({
         </Button>
       }
     >
-      <form className="flex flex-col gap-4" onSubmit={submit}>
+      {/* What is missing is said beside its field, in the language of the app: not by the browser. */}
+      <form noValidate className="flex flex-col gap-4" onSubmit={submit}>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <TextInput
             size="xs"
