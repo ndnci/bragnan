@@ -40,32 +40,36 @@ function put(href, ics) {
   seq += 1;
   resources.set(href, { ics, etag: `"e${seq}"`, deleted: false });
 }
-put(
-  `${WORK}standup.ics`,
-  vevent("standup@fake", [
-    `DTSTART;TZID=Europe/Paris:${day(-3)}T093000`,
-    `DTEND;TZID=Europe/Paris:${day(-3)}T094500`,
-    "RRULE:FREQ=DAILY;COUNT=10",
-    "SUMMARY:Team standup",
-  ]),
-);
-put(
-  `${WORK}review.ics`,
-  vevent("review@fake", [
-    `DTSTART:${day(1)}T130000Z`,
-    `DTEND:${day(1)}T143000Z`,
-    "SUMMARY:Design review",
-    "LOCATION:Room 2",
-  ]),
-);
-put(
-  `${HOLIDAYS}founders.ics`,
-  vevent("founders@fake", [
-    `DTSTART;VALUE=DATE:${day(2)}`,
-    `DTEND;VALUE=DATE:${day(3)}`,
-    "SUMMARY:Office closed",
-  ]),
-);
+/** Placed when somebody asks for the first time: a run that began before midnight reads them the day after. */
+function place() {
+  if (resources.size > 0) return;
+  put(
+    `${WORK}standup.ics`,
+    vevent("standup@fake", [
+      `DTSTART;TZID=Europe/Paris:${day(-3)}T093000`,
+      `DTEND;TZID=Europe/Paris:${day(-3)}T094500`,
+      "RRULE:FREQ=DAILY;COUNT=10",
+      "SUMMARY:Team standup",
+    ]),
+  );
+  put(
+    `${WORK}review.ics`,
+    vevent("review@fake", [
+      `DTSTART:${day(1)}T130000Z`,
+      `DTEND:${day(1)}T143000Z`,
+      "SUMMARY:Design review",
+      "LOCATION:Room 2",
+    ]),
+  );
+  put(
+    `${HOLIDAYS}founders.ics`,
+    vevent("founders@fake", [
+      `DTSTART;VALUE=DATE:${day(2)}`,
+      `DTEND;VALUE=DATE:${day(3)}`,
+      "SUMMARY:Office closed",
+    ]),
+  );
+}
 
 const feed = () =>
   [
@@ -111,6 +115,7 @@ function send(res, status, body = "", headers = {}) {
 }
 
 function dav(req, res, body) {
+  place();
   const path = decodeURIComponent(new URL(req.url, "http://x").pathname);
   const calendars = [WORK, HOLIDAYS];
   const calendarOf = (p) => calendars.find((c) => p.startsWith(c) && p.length > c.length);
