@@ -40,7 +40,17 @@ const list = (value: Cell): string[] =>
   Array.isArray(value) ? value : typeof value === "string" && value ? [value] : [];
 
 /** Writes the value of a cell, with the field that suits its column: nobody types what can be picked. */
-export function CellEditor({ field, value, labels, onChange, workspaceId, label, error, disabled, autoFocus }: Props) {
+export function CellEditor({
+  field,
+  value,
+  labels,
+  onChange,
+  workspaceId,
+  label,
+  error,
+  disabled,
+  autoFocus,
+}: Props) {
   const t = useTranslations("tables");
   const tz = useTimeZone();
   const number = useNumbers();
@@ -175,7 +185,10 @@ function Choices({ field, value, onChange, common }: Shared & { field: Field }) 
     const name = typed.trim();
     if (!name) return notify.warn(t("choices.typeFirst"));
     update.mutate(
-      { field: field.id, options: { ...field.options, choices: [...choices, { id: "", name, color: "grey" }] } },
+      {
+        field: field.id,
+        options: { ...field.options, choices: [...choices, { id: "", name, color: "grey" }] },
+      },
       {
         onError: notify.error,
         onSuccess: ({ field: now }) => {

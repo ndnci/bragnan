@@ -231,7 +231,10 @@ function Opened({ table, view: viewId, row }: { table: TableDetail; view?: strin
               onEditField={(f) => setColumn(f ?? "new")}
               onFilter={(f) => {
                 viewing.change({
-                  filter: { ...config.filter, conditions: [...complete(config.filter.conditions ?? []), startOf(f)] },
+                  filter: {
+                    ...config.filter,
+                    conditions: [...complete(config.filter.conditions ?? []), startOf(f)],
+                  },
                 });
                 setFiltering(true);
               }}
@@ -295,8 +298,7 @@ function Head({ table, viewing }: { table: TableDetail; viewing: Viewing }) {
       message: t("deleteTable.confirm", { name: table.name, count: table.rows }),
       confirmLabel: tc("common.delete"),
     });
-    if (yes)
-      remove.mutate(table.id, { onError: notify.error, onSuccess: () => go({ panel: "tables" }) });
+    if (yes) remove.mutate(table.id, { onError: notify.error, onSuccess: () => go({ panel: "tables" }) });
   };
   return (
     <div className="flex items-start gap-3">
@@ -352,7 +354,10 @@ function Head({ table, viewing }: { table: TableDetail; viewing: Viewing }) {
             </Menu.Item>
           )}
           {table.can_edit && (
-            <Menu.Item leftSection={<IconPencil size={14} aria-hidden="true" />} onClick={() => setEditing(true)}>
+            <Menu.Item
+              leftSection={<IconPencil size={14} aria-hidden="true" />}
+              onClick={() => setEditing(true)}
+            >
               {t("edit")}
             </Menu.Item>
           )}
@@ -598,9 +603,7 @@ function ChangeSeveral({
   const notify = useNotify();
   // A column that says the same in two rows only once cannot be given one value for all.
   const fields = table.fields.filter((f) => f.kind !== "formula" && !f.unique);
-  const [key, setKey] = useState(
-    (fields.find((f) => f.kind === "choice") ?? fields[0])?.key ?? null,
-  );
+  const [key, setKey] = useState((fields.find((f) => f.kind === "choice") ?? fields[0])?.key ?? null);
   const [value, setValue] = useState<Cell>(null);
   const field = fields.find((f) => f.key === key);
   return (

@@ -100,9 +100,7 @@ export function useRow(id: string, row: string | null | undefined) {
     enabled: !!row,
     refetchInterval: AGAIN,
     queryFn: () =>
-      unwrap(
-        api.GET("/api/v1/tables/{id}/rows/{row_id}", { params: { path: { id, row_id: row ?? "" } } }),
-      ),
+      unwrap(api.GET("/api/v1/tables/{id}/rows/{row_id}", { params: { path: { id, row_id: row ?? "" } } })),
   });
 }
 
@@ -150,7 +148,9 @@ export const useUpdateField = (id: string) =>
 
 export const useDeleteField = (id: string) =>
   useTableMutation((field: string) =>
-    unwrap(api.DELETE("/api/v1/tables/{id}/fields/{field_id}", { params: { path: { id, field_id: field } } })),
+    unwrap(
+      api.DELETE("/api/v1/tables/{id}/fields/{field_id}", { params: { path: { id, field_id: field } } }),
+    ),
   );
 
 export type RowToSave = { id?: string; cells: Cells; position?: number };

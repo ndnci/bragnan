@@ -47,7 +47,12 @@ export function ViewTabs({
   return (
     <div className="flex flex-wrap items-center gap-1.5">
       {table.views.length > 0 && (
-        <div data-views className="flex flex-wrap items-center gap-1.5" role="group" aria-label={t("views.title")}>
+        <div
+          data-views
+          className="flex flex-wrap items-center gap-1.5"
+          role="group"
+          aria-label={t("views.title")}
+        >
           {[undefined, ...table.views].map((v) => {
             const on = v?.id === view?.id;
             return (
@@ -175,7 +180,11 @@ function NameView({
         aria-label={t("views.name")}
         onSubmit={(e) => {
           e.preventDefault();
-          if (view) update.mutate({ view: view.id, name: name.trim() }, { onError: notify.error, onSuccess: onClose });
+          if (view)
+            update.mutate(
+              { view: view.id, name: name.trim() },
+              { onError: notify.error, onSuccess: onClose },
+            );
           else
             create.mutate(
               { name: name.trim(), kind: "grid", config: viewing.config },

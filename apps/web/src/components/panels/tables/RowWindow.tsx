@@ -77,15 +77,7 @@ const missing = (table: TableDetail, cells: Cells) =>
   table.fields.filter((f) => f.required && (cells[f.key] === undefined || cells[f.key] === null));
 
 /** A new row, with all its columns. */
-export function NewRow({
-  table,
-  start,
-  onClose,
-}: {
-  table: TableDetail;
-  start: Cells;
-  onClose: () => void;
-}) {
+export function NewRow({ table, start, onClose }: { table: TableDetail; start: Cells; onClose: () => void }) {
   const t = useTranslations("tables");
   const tc = useTranslations();
   const save = useSaveRows(table.id);
@@ -341,9 +333,12 @@ function History({ fields, events, labels }: { fields: Field[]; events: RowEvent
             <span className="flex flex-wrap items-center gap-x-2">
               {e.by_agent && <IconRobot size={14} aria-hidden="true" />}
               <span className="text-ink">
-                {t(`history.${e.kind === "created" ? "created" : "changed"}.${e.by_agent ? "agent" : "person"}`, {
-                  who,
-                })}
+                {t(
+                  `history.${e.kind === "created" ? "created" : "changed"}.${e.by_agent ? "agent" : "person"}`,
+                  {
+                    who,
+                  },
+                )}
               </span>
               <time dateTime={e.created_at}>
                 {format.dateTime(new Date(e.created_at), {

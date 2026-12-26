@@ -106,9 +106,7 @@ export function FieldWindow({
     void save(false);
   };
   const lacks =
-    !name.trim() ||
-    (kind === "row" && !options.table_id) ||
-    (kind === "formula" && !options.formula?.trim());
+    !name.trim() || (kind === "row" && !options.table_id) || (kind === "formula" && !options.formula?.trim());
   const shown = ["name", "formula", "unit", "table_id", "choices", "unique"];
   const asked = error instanceof ApiError && error.fields.some((f) => f.code === "would_empty");
 
@@ -126,7 +124,11 @@ export function FieldWindow({
         />
         <KindSelect value={kind} onChange={setKind} />
         {(kind === "choice" || kind === "tags") && (
-          <Choices choices={options.choices ?? []} error={errors.choices} onChange={(choices) => set({ choices })} />
+          <Choices
+            choices={options.choices ?? []}
+            error={errors.choices}
+            onChange={(choices) => set({ choices })}
+          />
         )}
         {kind === "money" && (
           <CurrencySelect
@@ -135,7 +137,9 @@ export function FieldWindow({
             onChange={(currency) => set({ currency })}
           />
         )}
-        {kind === "row" && <OtherTable value={options.table_id ?? null} onChange={(table_id) => set({ table_id })} />}
+        {kind === "row" && (
+          <OtherTable value={options.table_id ?? null} onChange={(table_id) => set({ table_id })} />
+        )}
         {kind === "formula" && (
           <Formula
             table={table}

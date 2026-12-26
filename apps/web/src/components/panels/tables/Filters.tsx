@@ -212,7 +212,11 @@ function Compared({
             onChange={(v) => set(v === "day" ? "" : v)}
           />
           {picks && (
-            <DateField aria-label={t("days.day")} value={typeof value === "string" ? value : ""} onChange={set} />
+            <DateField
+              aria-label={t("days.day")}
+              value={typeof value === "string" ? value : ""}
+              onChange={set}
+            />
           )}
         </div>
       );

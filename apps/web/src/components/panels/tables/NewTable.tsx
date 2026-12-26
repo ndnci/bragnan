@@ -171,7 +171,9 @@ export function NewTable({ onClose }: { onClose: () => void }) {
                   <b className="font-medium">{t(`templates.${x.id}.name`)}</b>
                   <span className="text-xs text-muted">
                     {new Intl.ListFormat(locale, { type: "unit" }).format(
-                      x.columns.map((c) => t(`templates.${x.id}.columns.${c.key}` as Parameters<typeof t>[0])),
+                      x.columns.map((c) =>
+                        t(`templates.${x.id}.columns.${c.key}` as Parameters<typeof t>[0]),
+                      ),
                     )}
                   </span>
                 </Way>

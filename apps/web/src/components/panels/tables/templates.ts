@@ -4,7 +4,13 @@ import type { FieldKind } from "@/lib/tables";
  * Tables to start from: what each column is called, and its choices, are in the catalogs
  * (`tables.templates.<id>`), so a table begins in the person's language.
  */
-type Column = { key: string; kind: FieldKind; choices?: Record<string, string>; unique?: true; required?: true };
+type Column = {
+  key: string;
+  kind: FieldKind;
+  choices?: Record<string, string>;
+  unique?: true;
+  required?: true;
+};
 type Template = { id: string; icon: string; color: string; columns: readonly Column[] };
 
 export const TEMPLATES = [
