@@ -258,7 +258,7 @@ fn separator(text: &str) -> u8 {
         .map_or(b',', |i| SEPARATORS[i])
 }
 
-const SEPARATORS: [u8; 4] = [b',', b';', b'\t', b'|'];
+const SEPARATORS: [u8; 4] = *b",;\t|";
 
 /// The first line names the columns. One without a name gets the letter spreadsheets give it, and a name that comes twice
 /// gets a number.

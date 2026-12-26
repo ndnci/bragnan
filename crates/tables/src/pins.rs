@@ -87,10 +87,13 @@ pub async fn set(tx: &mut Tx, table: Uuid, req: PinRequest) -> Result<(), Error>
     Ok(())
 }
 
+/// The table, its view, then the name, the icon and the colour of the table.
+type Kept = (Uuid, Option<Uuid>, String, Option<String>, String);
+
 /// The caller's pins, in the order they were made, with their numbers. A table put away, or of a space they left, is not
 /// among them; it comes back with its table.
 pub async fn list(tx: &mut Tx) -> Result<Vec<Pin>, Error> {
-    let kept: Vec<(Uuid, Option<Uuid>, String, Option<String>, String)> = sqlx::query_as(
+    let kept: Vec<Kept> = sqlx::query_as(
         "SELECT t.id, p.view_id, t.name, t.icon, t.color FROM data_pins p JOIN data_tables t ON t.id = p.table_id
          WHERE t.archived_at IS NULL ORDER BY p.created_at, p.id",
     )
