@@ -185,6 +185,8 @@ export default function Chat() {
   const [seenIn, setSeenIn] = useState(0);
   /** The height of that question, over its answer. */
   const [askedIn, setAskedIn] = useState(0);
+  /** Where each question on screen is: one that becomes the last does not move, and is not measured again. */
+  const placed = useRef(new Map<string, { y: number; height: number }>());
   const land = () => {
     if (question.current.held) scroll.current?.scrollTo({ y: question.current.y, animated: false });
   };
@@ -372,6 +374,13 @@ export default function Chat() {
     setTurns((ts) => ts.filter((x) => x.runId !== runId));
     setPage((p) => (p === runId ? null : p));
     setConversation(end.conversation);
+    placed.current.delete(runId);
+    // The last one is gone: the one before takes its place at the top.
+    const before = turns.at(-1)?.runId === runId && placed.current.get(end.runId);
+    if (before) {
+      question.current = { y: before.y, held: true };
+      setAskedIn(before.height);
+    }
   });
 
   const openCard = async (card: Opened) => {
@@ -829,9 +838,11 @@ export default function Chat() {
                   key={`${turn.runId}-asked`}
                   style={styles.asked}
                   onLayout={(e) => {
+                    const { y, height } = e.nativeEvent.layout;
+                    placed.current.set(turn.runId, { y, height });
                     if (turn !== front) return;
-                    question.current.y = e.nativeEvent.layout.y;
-                    setAskedIn(e.nativeEvent.layout.height);
+                    question.current.y = y;
+                    setAskedIn(height);
                     land();
                   }}
                 >

@@ -1,16 +1,33 @@
 import { isEditable } from "@bragnan/client/edit";
 
-/** Human-readable size with binary units (what file managers show). */
-export function formatBytes(n: number): string {
-  if (n < 1024) return `${n} B`;
-  const units = ["KB", "MB", "GB", "TB"];
-  let v = n / 1024;
+const UNITS = ["byte", "kilobyte", "megabyte", "gigabyte", "terabyte"] as const;
+const IN_ENGLISH = ["B", "KB", "MB", "GB", "TB"];
+
+/** The language of the page. */
+const pageLanguage = () => (typeof document === "undefined" ? "" : document.documentElement.lang) || "en";
+
+/**
+ * Human-readable size with binary units (what file managers show), with the number and the unit of the
+ * language: “1.5 MB”, « 1,5 Mo ».
+ */
+export function formatBytes(n: number, language = pageLanguage()): string {
+  let v = n;
   let i = 0;
-  while (v >= 1024 && i < units.length - 1) {
+  while (v >= 1024 && i < UNITS.length - 1) {
     v /= 1024;
     i += 1;
   }
-  return `${v >= 10 ? Math.round(v) : Math.round(v * 10) / 10} ${units[i]}`;
+  const maximumFractionDigits = i > 0 && v < 10 ? 1 : 0;
+  // English has “kB” and “byte” there, which file managers do not say.
+  if (language.startsWith("en"))
+    return `${v.toLocaleString("en", { maximumFractionDigits, useGrouping: false })} ${IN_ENGLISH[i]}`;
+  return new Intl.NumberFormat(language, {
+    style: "unit",
+    unit: UNITS[i],
+    // The short one of a byte is a whole word.
+    unitDisplay: i === 0 ? "narrow" : "short",
+    maximumFractionDigits,
+  }).format(v);
 }
 
 /** The files of Office shown in the app (ADR-0162), by the last word of their type. */

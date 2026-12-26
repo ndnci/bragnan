@@ -7,6 +7,12 @@ its Conventional Commits.
 ## Unreleased
 
 ### Screens
+- **The search finds your files in every space you can open**, by their words in any order, and one you just sent at once. Until now it looked in
+  your own space only.
+- Sizes of files are written as your language writes them.
+- When something failed, the message beside the sphere no longer goes under the bar at the top.
+- On the phone, once you delete the last request of a conversation, the one before it comes back at the top.
+- The account menu is read correctly by screen readers.
 - **Every message box has a mark**: a triangle for what needs care or went wrong, a tick for what went well, an "i" for the rest. Until now, about 150 of
   them had only their colour, which says nothing to people who do not tell colours apart.
 

@@ -326,7 +326,7 @@ async fn roles_isolation_and_share_links() {
     let db = fresh_db().await;
     let stores = stores();
     let (owner, ws) = seed(&db, None).await;
-    let (viewer, _) = seed(&db, Some(owner.tenant_id)).await;
+    let (viewer, own) = seed(&db, Some(owner.tenant_id)).await;
     let (stranger, _) = seed(&db, None).await;
     sqlx::query(
         "INSERT INTO memberships (tenant_id, workspace_id, user_id, role) VALUES ($1, $2, $3, 'viewer')",
@@ -388,6 +388,27 @@ async fn roles_isolation_and_share_links() {
         .is_err()
     );
     tx.rollback().await.unwrap();
+
+    // Searched by its words in any order: in one's own space, or in every space one can read, and in no other.
+    for (who, q, everywhere, found) in [
+        (owner, "PDF plan", false, 1),
+        (owner, "plan holiday", false, 0),
+        (viewer, "plan", false, 0),
+        (viewer, "plan", true, 1),
+        (stranger, "plan", true, 0),
+        (viewer, "", true, 0),
+    ] {
+        let mut tx = db.scoped(who).await.unwrap();
+        let asked = Query {
+            workspace_id: (who.user_id == viewer.user_id).then_some(own),
+            q: Some(q.into()),
+            everywhere,
+            ..Default::default()
+        };
+        let listing = files::list(&mut tx, &asked).await.unwrap();
+        assert_eq!(listing.files.len(), found, "{q}, everywhere: {everywhere}");
+        tx.rollback().await.unwrap();
+    }
 
     // Share links: limited downloads, expiry, revocation; one answer for every refusal.
     let now = OffsetDateTime::now_utc();

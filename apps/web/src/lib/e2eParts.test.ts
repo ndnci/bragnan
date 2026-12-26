@@ -47,9 +47,10 @@ describe("the end-to-end story in parts", () => {
   });
 
   it("keeps together the stories that leave the app in French", () => {
-    const last = told(3).slice(-3);
+    const last = told(3).slice(-4);
     expect(last.map((title) => title.split(":")[0])).toEqual([
       "settings",
+      "accessibility",
       "accessibility",
       "logout then login again",
     ]);

@@ -1,6 +1,6 @@
 "use client";
 
-import { ActionIcon, Menu, SegmentedControl, Tooltip, useMantineColorScheme } from "@mantine/core";
+import { ActionIcon, Menu, Tooltip, UnstyledButton, useMantineColorScheme } from "@mantine/core";
 import {
   IconCheck,
   IconCreditCard,
@@ -263,7 +263,10 @@ function RowEye({
         color="gray"
         size={28}
         radius="md"
-        aria-label={label}
+        // In a menu, what is not one of its items is one that is on or off.
+        role="menuitemcheckbox"
+        aria-checked={shown}
+        aria-label={t("show", { name })}
         // It changes the bar, it opens nothing: the screenshot tour leaves it alone.
         data-tour="skip"
         onClick={() => choose(toggled(chosen, id))}
@@ -365,26 +368,28 @@ function ThemeSwitch() {
       <span className="min-w-0 flex-1 text-sm">{t("theme")}</span>
       {/* Beside it, the tooltip would hide the name of the row. */}
       <RowEye id="theme" name={t("theme")} className="shrink-0" tooltip="top" />
-      <SegmentedControl
-        size="xs"
-        radius="xl"
+      {/* The items of a menu, not the radio buttons of a form: a menu may not hold those. */}
+      <div
+        role="group"
         aria-label={t("theme")}
         // A setting, not a screen: the screenshot tour leaves it alone.
         data-tour="skip"
-        value={theme}
-        onChange={(v) => setTheme(v as Theme)}
-        data={THEMES.map(({ value, icon: Icon }) => ({
-          value,
-          label: (
-            <Tooltip label={t(`themes.${value}`)}>
-              <span className="grid h-5 w-6 place-items-center">
-                <Icon size={15} stroke={1.7} aria-hidden="true" />
-                <span className="sr-only">{t(`themes.${value}`)}</span>
-              </span>
-            </Tooltip>
-          ),
-        }))}
-      />
+        className="theme-switch flex shrink-0 rounded-full p-1"
+      >
+        {THEMES.map(({ value, icon: Icon }) => (
+          <Tooltip key={value} label={t(`themes.${value}`)}>
+            <UnstyledButton
+              role="menuitemradio"
+              aria-checked={theme === value}
+              aria-label={t(`themes.${value}`)}
+              onClick={() => setTheme(value)}
+              className="grid h-6 w-10 place-items-center rounded-full"
+            >
+              <Icon size={15} stroke={1.7} aria-hidden="true" />
+            </UnstyledButton>
+          </Tooltip>
+        ))}
+      </div>
     </div>
   );
 }

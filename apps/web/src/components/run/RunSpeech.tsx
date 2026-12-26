@@ -93,8 +93,10 @@ export function RunSpeech({
       : approval || view.phase === "paused" || view.phase === "waiting_user" || view.trouble
         ? "warn"
         : "accent";
-  // A question grows upwards beside the sphere: a long one stops under the header, and scrolls.
-  const room = useRoomAbove<HTMLDivElement>(!!approval && !inline && !aside && !bare);
+  const wide = !approval && view.phase === "failed";
+  // A question grows upwards beside the sphere: a long one stops under the header, and scrolls. What went wrong,
+  // with a note on its topic, is tall too: it starts lower then.
+  const room = useRoomAbove<HTMLDivElement>((!!approval || wide) && !inline && !aside && !bare);
   if (aside && !approval)
     return (
       <div
@@ -135,7 +137,7 @@ export function RunSpeech({
         data-plain={(bare && tone === "accent") || undefined}
         data-tone={tone}
         data-tall={approval ? "" : undefined}
-        data-wide={!approval && view.phase === "failed" ? "" : undefined}
+        data-wide={wide ? "" : undefined}
         data-inline={inline || undefined}
         data-testid="run-speech"
       >
