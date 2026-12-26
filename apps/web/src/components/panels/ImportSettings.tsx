@@ -48,6 +48,7 @@ import {
 } from "@/lib/importCards";
 import { useUi, usePanelRoute } from "@/lib/store";
 import { useRelativeTime } from "@/lib/time";
+import { useSure } from "@/lib/useSure";
 import { ServiceMark } from "../BrandLogo";
 import { ProviderMark } from "../ProviderMark";
 import { DisabledReason, InfoBadge } from "../Explain";
@@ -465,6 +466,7 @@ function PreviewCard({
 }) {
   const t = useTranslations("agentImports");
   const format = useFormatter();
+  const sure = useSure();
   const cancel = useCancelAgentImport();
   const p = item.preview;
   const platform = t(`platforms.${item.platform}`);
@@ -686,7 +688,7 @@ function PreviewCard({
           loading={cancel.isPending}
           disabled={starting}
           data-reason-shown
-          onClick={() => cancel.mutate(item.id)}
+          onClick={() => void sure("importing", {}, () => cancel.mutate(item.id))}
         >
           {t("preview.cancel")}
         </Button>

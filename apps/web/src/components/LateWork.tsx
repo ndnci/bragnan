@@ -7,6 +7,7 @@ import { useEffect, useRef } from "react";
 import { useCan } from "@/lib/access";
 import { useLateWork, useStopWork, type ServerWork } from "@/lib/api";
 import { useUi } from "@/lib/store";
+import { useSure } from "@/lib/useSure";
 import { useKindName } from "./panels/server/words";
 import { useNotify } from "./panels/ui";
 
@@ -64,6 +65,7 @@ function Watch() {
 function Choices({ work, id }: { work: ServerWork | null; id: string }) {
   const t = useTranslations("work");
   const openSettings = useUi((s) => s.openSettings);
+  const sure = useSure();
   const stop = useStopWork();
   const notify = useNotify();
   return (
@@ -89,7 +91,9 @@ function Choices({ work, id }: { work: ServerWork | null; id: string }) {
             color="red"
             loading={stop.isPending}
             onClick={() =>
-              stop.mutate(work, { onSuccess: () => notifications.hide(id), onError: notify.error })
+              void sure("lateWork", {}, () =>
+                stop.mutate(work, { onSuccess: () => notifications.hide(id), onError: notify.error }),
+              )
             }
           >
             {t("stop")}

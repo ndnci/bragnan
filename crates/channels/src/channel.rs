@@ -11,7 +11,7 @@ use bragnan_core::config::Config;
 use bragnan_core::error::{Error, ErrorKind};
 use serde::{Serialize, Serializer};
 
-use crate::{Inbound, Outgoing};
+use crate::{Attached, Inbound, Outgoing};
 
 /// A future a chat app returns; boxed, so that clients of every app fit in one list.
 pub type Fut<'a, T> = Pin<Box<dyn Future<Output = T> + Send + 'a>>;
@@ -41,6 +41,8 @@ pub struct About {
     /// The sign written before a command (`/tasks`). Empty where the app keeps the slash for its own
     /// commands, or shows none: the name alone is then enough.
     pub slash: &'static str,
+    /// Voice notes, pictures and documents sent there reach the assistant ([`ChatChannel::fetch`]).
+    pub files: bool,
     /// The service only lets a business answer within so many hours of the person's last message.
     pub window_hours: Option<i64>,
     /// Several notifications of a subject go as one message (each message counts there).
@@ -354,6 +356,16 @@ pub trait ChatChannel: Send + Sync + 'static {
         true
     }
 
+    /// The content of a file a person sent, at most `max` bytes. `from` is the chat it came from.
+    fn fetch<'a>(
+        &'a self,
+        _from: &'a str,
+        _file: &'a Attached,
+        _max: usize,
+    ) -> Fut<'a, Result<Vec<u8>, Error>> {
+        Box::pin(async { Err(unsupported()) })
+    }
+
     /// Gives the app the commands of its menu, when it has one that a bot fills.
     fn set_menu<'a>(&'a self, _menus: &'a Menus) -> Fut<'a, Result<(), Error>> {
         Box::pin(async { Ok(()) })
@@ -395,7 +407,7 @@ mod tests {
             } else {
                 // Nothing is written there: a person gives a destination instead of a code.
                 assert!(
-                    a.link.is_empty() && a.stop.is_empty() && !a.callback && !a.buttons,
+                    a.link.is_empty() && a.stop.is_empty() && !a.callback && !a.buttons && !a.files,
                     "{}",
                     a.id
                 );

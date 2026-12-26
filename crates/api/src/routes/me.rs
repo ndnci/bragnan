@@ -2,7 +2,7 @@
 
 use axum::{Json, extract::State, http::StatusCode};
 use bragnan_agent::policy;
-use bragnan_core::{Error, ErrorKind};
+use bragnan_core::{Error, ErrorKind, players};
 use bragnan_identity::preferences::PreferencesUpdate;
 use bragnan_identity::profile::{self, Me, ProfileUpdate};
 use bragnan_identity::roles::MyRole;
@@ -29,6 +29,8 @@ pub struct MeDto {
     pub home_layout: String,
     /// What this instance offers, among the features with a switch of their own (ADR-0157).
     pub features: Vec<String>,
+    /// The PeerTube servers whose videos play in an answer, while `outside_media` is on (ADR-0180).
+    pub video_sites: Vec<String>,
     /// Where the owner of an instance that a service hosts finds their subscription (ADR-0148). Nobody
     /// else is told, and an instance people host themselves has none.
     pub hosting_account_url: Option<String>,
@@ -231,6 +233,7 @@ impl From<Me> for MeDto {
             instance_halted: false,
             home_layout: bragnan_core::layouts::FIRST.into(),
             features: Vec::new(),
+            video_sites: Vec::new(),
             hosting_account_url: None,
             hosting_subscription: false,
         }
@@ -248,6 +251,9 @@ pub(crate) async fn with_halt_state(
     dto.instance_halted = policy::instance_halted(&mut tx).await?;
     dto.home_layout = state.cfg.home_layout.into();
     dto.features = state.cfg.features.ids().map(str::to_owned).collect();
+    if state.cfg.features.has(players::FEATURE) {
+        dto.video_sites.clone_from(&state.cfg.video_sites);
+    }
     if dto.role.key.as_deref() == Some("owner") {
         dto.hosting_account_url = state.cfg.cloud_account_url.clone();
         dto.hosting_subscription = state.cfg.cloud_subscription.is_some();

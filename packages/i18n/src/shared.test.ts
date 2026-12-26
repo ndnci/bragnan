@@ -48,6 +48,7 @@ interface Web {
   together: Texts;
   thread: Texts;
   message: Texts;
+  confirms: { importing: Texts };
   agentImports: Texts &
     Record<"preview" | "report" | "digest" | "steps", Texts> & { report: { left: Texts } };
   guide: Record<"next" | "back" | "done" | "leave" | "progress", string> & {
@@ -173,6 +174,7 @@ function shared() {
                 web.agentImports.preview,
                 "title intro choose all none nothing secrets secretsIntro asProvider kept run cancel",
               ),
+              cancelling: web.confirms.importing,
               report: only(web.agentImports.report, "title failed paused byHand left"),
               digest: only(
                 web.agentImports.digest,
