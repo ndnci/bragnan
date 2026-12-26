@@ -4,6 +4,7 @@ import { Button, Skeleton, Switch } from "@mantine/core";
 import { ApiError, type Schemas } from "@bragnan/sdk";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { Notice } from "@/components/Notice";
 import { useProviderSharing, useUpdateProvider } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
 import { DisabledReason } from "../Explain";
@@ -66,11 +67,7 @@ export function ProviderSharing({
       >
         <div className="flex flex-col gap-3 text-sm">
           <p className="m-0">{taking ? t("unshareIntro") : t("shareIntro")}</p>
-          {!taking && personal && (
-            <p role="note" className="m-0 text-warn">
-              {tNotice(`${personal}_shared`)}
-            </p>
-          )}
+          {!taking && personal && <Notice tone="warn">{tNotice(`${personal}_shared`)}</Notice>}
           {taking && usage.isFetching && <Skeleton h={48} radius="md" />}
           {taking && !usage.isFetching && usage.data && (
             <div className="rounded-xl border border-line px-4 py-3">
@@ -90,9 +87,9 @@ export function ProviderSharing({
             </div>
           )}
           {(update.error || (taking && usage.error)) && (
-            <p role="alert" className="m-0 text-danger">
+            <Notice role="alert">
               {refused ? t(`blocked.${refused}`) : errorMessage(update.error ?? usage.error, tAll)}
-            </p>
+            </Notice>
           )}
           <div className="flex justify-end gap-2">
             <Button variant="default" onClick={() => setOpen(false)}>

@@ -8262,6 +8262,7 @@
       "thinking": "생각 과정",
       "steps": "{count, plural, one {단계 #개} other {단계 #개}}",
       "stepFailed": "실패",
+      "stepFailedInfo": "이 단계가 오류로 응답했습니다.",
       "stepCut": "전체를 표시하기에는 너무 깁니다. 원본 아카이브에 나머지가 있습니다.",
       "attachmentAt": "이 파일은 {path}에 있었습니다. 가져오지 않았습니다.",
       "attachmentMissing": "이 파일의 이름만 아카이브에 있습니다."

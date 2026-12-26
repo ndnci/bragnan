@@ -3,7 +3,6 @@
 import { Alert, Button, Loader, PasswordInput, Switch, TextInput } from "@mantine/core";
 import {
   IconAlertTriangle,
-  IconCircleCheck,
   IconClockCheck,
   IconExternalLink,
   IconInfoCircle,
@@ -13,6 +12,7 @@ import {
 } from "@tabler/icons-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Notice } from "@/components/Notice";
 import { Command } from "@/components/Copy";
 import { DisabledReason, GuideLink, InfoBadge, SubmitButton } from "@/components/Explain";
 import { FormActions, FormModal } from "@/components/FormModal";
@@ -208,12 +208,7 @@ function ByItself({ auto, onPlatform }: { auto: Updates["auto"]; onPlatform: boo
           {said}
         </p>
       )}
-      {auto.failed && (
-        <p className="m-0 flex items-start gap-2">
-          <IconAlertTriangle size={16} className="mt-0.5 shrink-0 text-warn" aria-hidden="true" />
-          {t("failed", { version: auto.failed })}
-        </p>
-      )}
+      {auto.failed && <Notice tone="warn">{t("failed", { version: auto.failed })}</Notice>}
     </div>
   );
 }
@@ -249,12 +244,7 @@ function VersionCard({
     changelog: <Changelog release={release} />,
     about: (
       <div className="flex flex-col gap-2 text-sm">
-        {release.breaking && (
-          <p className="m-0 flex items-start gap-2 rounded-xl border border-line bg-surface p-3">
-            <IconAlertTriangle size={16} className="mt-0.5 shrink-0 text-warn" aria-hidden="true" />
-            {t("breaking")}
-          </p>
-        )}
+        {release.breaking && <Notice tone="warn">{t("breaking")}</Notice>}
         <p className="m-0">{rollbackText(t, release, current)}</p>
       </div>
     ),
@@ -438,22 +428,18 @@ function PlatformUpdate({
     >
       <p className="m-0 text-sm">{t("intro", { platform: name })}</p>
       {change?.kind === "update" && change.target === release.version && (
-        <p className="m-0 flex items-start gap-2 text-sm" role="status">
+        <div role="status" className="text-sm">
           {running ? (
-            <Loader size={14} />
+            <p className="m-0 flex items-center gap-2">
+              <Loader size={14} />
+              {t("running", { version: change.target })}
+            </p>
           ) : change.state === "succeeded" ? (
-            <IconCircleCheck size={16} className="mt-0.5 shrink-0 text-ok" aria-hidden="true" />
+            <Notice tone="ok">{t("succeeded", { version: change.target })}</Notice>
           ) : (
-            <IconAlertTriangle size={16} className="mt-0.5 shrink-0 text-warn" aria-hidden="true" />
+            <Notice>{change.error ? tc(`errors.fields.platform_${change.error}`) : t("failed")}</Notice>
           )}
-          {running
-            ? t("running", { version: change.target })
-            : change.state === "succeeded"
-              ? t("succeeded", { version: change.target })
-              : change.error
-                ? tc(`errors.fields.platform_${change.error}`)
-                : t("failed")}
-        </p>
+        </div>
       )}
       {about}
       <FormModal
@@ -536,12 +522,7 @@ function PlatformCard({ platform }: { platform: PlatformSettings }) {
         </>
       }
     >
-      {c?.last_test_error && (
-        <p className="m-0 flex items-start gap-2 text-sm">
-          <IconAlertTriangle size={16} className="mt-0.5 shrink-0 text-warn" aria-hidden="true" />
-          {tc(`errors.fields.platform_${c.last_test_error}`)}
-        </p>
-      )}
+      {c?.last_test_error && <Notice>{tc(`errors.fields.platform_${c.last_test_error}`)}</Notice>}
       <FormModal opened={open} onClose={() => setOpen(false)} title={t("connectTitle", { platform: name })}>
         <ConnectForm platform={platform} onDone={() => setOpen(false)} />
       </FormModal>

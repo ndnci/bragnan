@@ -8262,6 +8262,7 @@
       "thinking": "Gedachtegang",
       "steps": "{count, plural, one {# stap} other {# stappen}}",
       "stepFailed": "mislukt",
+      "stepFailedInfo": "Deze stap gaf een foutmelding.",
       "stepCut": "Te lang om helemaal te tonen: de rest staat in het originele archief.",
       "attachmentAt": "Dit bestand bevond zich op {path}. Het is niet geïmporteerd.",
       "attachmentMissing": "Alleen de naam van dit bestand staat in het archief."

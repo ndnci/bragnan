@@ -15,6 +15,7 @@ import { IconCheck, IconCopy, IconEye, IconKey } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 import { confirmAction } from "@/components/Confirm";
+import { Notice } from "@/components/Notice";
 import {
   useBudgets,
   useGithubRepositories,
@@ -292,9 +293,7 @@ export function AutomationEditor({
                   />
                 </div>
               )}
-              {mode === "simple" && errs.schedule && (
-                <p className="m-0 text-xs text-red-500">{errs.schedule}</p>
-              )}
+              {mode === "simple" && errs.schedule && <Notice role="alert">{errs.schedule}</Notice>}
             </div>
           )}
 

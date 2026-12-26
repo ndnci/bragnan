@@ -8262,6 +8262,7 @@
       "thinking": "O seu raciocínio",
       "steps": "{count, plural, one {# passo} other {# passos}}",
       "stepFailed": "falhou",
+      "stepFailedInfo": "Esta etapa respondeu com um erro.",
       "stepCut": "Demasiado longo para mostrar tudo: o resto está no arquivo comprimido original.",
       "attachmentAt": "Este ficheiro estava em {path}. Não foi importado.",
       "attachmentMissing": "Deste ficheiro só se conserva o nome."

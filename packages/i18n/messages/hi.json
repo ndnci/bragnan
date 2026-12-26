@@ -8262,6 +8262,7 @@
       "thinking": "इसकी सोच",
       "steps": "{count, plural, one {# चरण} other {# चरण}}",
       "stepFailed": "विफल",
+      "stepFailedInfo": "इस चरण ने एक त्रुटि के साथ उत्तर दिया।",
       "stepCut": "पूरा दिखाने के लिए बहुत लंबा: मूल संग्रह में शेष है।",
       "attachmentAt": "यह फ़ाइल {path} पर थी। इसे आयात नहीं किया गया।",
       "attachmentMissing": "इस फ़ाइल का केवल नाम संग्रह में है।"

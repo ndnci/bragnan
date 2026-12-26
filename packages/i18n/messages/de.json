@@ -8262,6 +8262,7 @@
       "thinking": "Gedankengang",
       "steps": "{count, plural, one {# Schritt} other {# Schritte}}",
       "stepFailed": "fehlgeschlagen",
+      "stepFailedInfo": "Dieser Schritt hat mit einem Fehler geantwortet.",
       "stepCut": "Zu lang, um alles anzuzeigen: Das Originalarchiv enthält den Rest.",
       "attachmentAt": "Diese Datei befand sich unter {path}. Sie wurde nicht importiert.",
       "attachmentMissing": "Nur der Name dieser Datei ist im Archiv."

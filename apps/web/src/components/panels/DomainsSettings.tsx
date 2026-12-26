@@ -14,6 +14,7 @@ import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { CopyIcon } from "../Copy";
 import { confirmAction } from "@/components/Confirm";
+import { Notice } from "@/components/Notice";
 import { InfoBadge, SubmitButton } from "@/components/Explain";
 import { FormActions, FormModal } from "@/components/FormModal";
 import {
@@ -211,9 +212,7 @@ function DomainRow({
           </InfoBadge>
         )}
       </div>
-      {d.last_error && d.status !== "verified" && (
-        <p className="m-0 text-xs text-danger">{t(`problem.${problemKey(d.last_error)}`)}</p>
-      )}
+      {d.last_error && d.status !== "verified" && <Notice>{t(`problem.${problemKey(d.last_error)}`)}</Notice>}
       {d.checked_at && <p className="m-0 text-xs text-muted">{t("checked", { when: ago(d.checked_at) })}</p>}
       <div className="flex flex-wrap gap-2">
         <Button size="xs" variant="default" onClick={onRecords}>

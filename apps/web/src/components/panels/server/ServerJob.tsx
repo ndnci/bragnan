@@ -1,8 +1,9 @@
 "use client";
 
 import { Alert, Button, Loader, PasswordInput } from "@mantine/core";
+import { Notice } from "@/components/Notice";
 import { SubmitButton } from "@/components/Explain";
-import { IconAlertTriangle, IconCircleCheck, IconCircleDashed } from "@tabler/icons-react";
+import { IconCircleCheck, IconCircleDashed } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState, type ReactNode } from "react";
 import { FormActions, FormModal } from "@/components/FormModal";
@@ -191,16 +192,16 @@ export function JobProgress({ job, onClose }: { job: ServerJob; onClose: () => v
 
   return (
     <div className="flex flex-col gap-4" aria-live="polite">
-      <p className="m-0 flex items-center gap-2 text-sm font-medium" role="status">
-        {running ? (
+      {running ? (
+        <p className="m-0 flex items-center gap-2 text-sm font-medium" role="status">
           <Loader size={16} />
-        ) : job.state === "done" ? (
-          <IconCircleCheck size={18} className="text-ok" aria-hidden="true" />
-        ) : (
-          <IconAlertTriangle size={18} className="text-danger" aria-hidden="true" />
-        )}
-        {running ? say(job.step) : job.state === "done" ? t("done") : t("failed")}
-      </p>
+          {say(job.step)}
+        </p>
+      ) : (
+        <Notice tone={job.state === "done" ? "ok" : "danger"} role="status">
+          {job.state === "done" ? t("done") : t("failed")}
+        </Notice>
+      )}
       {steps.length > 0 && (
         <ol className="m-0 flex list-none flex-col gap-1 p-0 text-sm">
           {steps.map((s, i) => (
