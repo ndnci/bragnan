@@ -1067,4 +1067,6 @@ mediatype
 oars
 launchable
 bugtracker
+conname
+constraintdef
 chromewebdata

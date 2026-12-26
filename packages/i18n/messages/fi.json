@@ -1896,7 +1896,11 @@
         "first_click": "Klikkaa ensin",
         "first_type": "Kirjoita ensin",
         "first_keys": "Paina ensin näitä näppäimiä",
-        "first_scroll": "Vieritä ensin"
+        "first_scroll": "Vieritä ensin",
+        "server": "Palvelin",
+        "folder_to_bring": "Tuotava kansio",
+        "command": "Komento",
+        "command_input": "Mitä komento vastaanottaa"
       },
       "oneByOne": "Vastaa yksi kerrallaan",
       "together": "Vastaa kaikki kerralla ({count})",
@@ -8251,7 +8255,8 @@
       "khoj": "Khoj",
       "goose": "Goose",
       "jan": "Jan",
-      "chatbox": "Chatbox"
+      "chatbox": "Chatbox",
+      "other": "Toinen avustaja"
     },
     "status": {
       "previewed": "Odottaa sinua",
@@ -8342,6 +8347,11 @@
         "hint": "Se on edelleen alkuperäisessä arkistossa.",
         "gone": "Alkuperäinen arkisto poistettiin: lataa se uudelleen tuodaksesi tämän.",
         "run": "Tuo se nyt"
+      },
+      "keys": {
+        "choose": "Valitse säilytettävät avaimet",
+        "keep": "Säilytä nämä avaimet",
+        "none": "Valitse vähintään yksi avain."
       }
     },
     "outcomes": {
@@ -8489,7 +8499,8 @@
         "zeroclaw": "ZeroClaw (~/.zeroclaw)",
         "nullclaw": "NullClaw (~/.nullclaw)",
         "picoclaw": "PicoClaw (~/.picoclaw)",
-        "path": "Toinen kansio"
+        "path": "Toinen kansio",
+        "unknown": "En tiedä, tai toinen avustaja"
       },
       "path": "Kansio",
       "pathHint": "Absoluuttinen tai kotihakemistosta (~/…).",
@@ -8500,7 +8511,8 @@
         "title": "Salli tämä avain palvelimella",
         "intro": "Lisää tämä rivi yhtenä rivinä palvelimen käyttäjän {user} tiedostoon ~/.ssh/authorized_keys.",
         "until": "Voimassa {time} asti",
-        "restricted": "Rivi antaa tälle avaimelle vain yhden tehtävän: arkistoida tämän kansion. Ei pääteyhteyttä, ei edelleenohjausta, ja palvelin hylkää sen yllä olevan päivämäärän jälkeen. Poista rivi, kun tuonti on valmis."
+        "restricted": "Rivi antaa tälle avaimelle vain yhden tehtävän: arkistoida tämän kansion. Ei pääteyhteyttä, ei edelleenohjausta, ja palvelin hylkää sen yllä olevan päivämäärän jälkeen. Poista rivi, kun tuonti on valmis.",
+        "open": "Tämä rivi antaa Bragnanin suorittaa komentoja käyttäjänä {user} yllä olevaan päivämäärään asti. Ei päätettä, ei edelleenohjausta. Poista rivi, kun se on valmis."
       },
       "copy": "Kopioi",
       "copied": "Kopioitu",
@@ -8528,8 +8540,53 @@
         "remote_failed": "Kansiota ei voitu arkistoida palvelimella. Tarkista, että se on olemassa ja että tämä tili voi lukea sitä.",
         "too_large": "Kansio on suurempi kuin tämä instanssi hyväksyy.",
         "timeout": "Kansion nouto kesti liian kauan.",
-        "not_waiting": "Tämä tuonti ei enää odota kansiotaan. Aloita uudelleen."
-      }
+        "not_waiting": "Tämä tuonti ei enää odota kansiotaan. Aloita uudelleen.",
+        "one_at_a_time": "Bragnan hoitaa jo yhtä palvelinta. Odota, kunnes se on valmis, tai pysäytä se."
+      },
+      "way": {
+        "title": "Kuka tekee työn",
+        "simple": {
+          "name": "Tiedän missä se on",
+          "about": "Palvelin arkistoi nimeämäsi kansion, eikä mitään muuta. Näet sen sisällön ennen kuin mitään tuodaan."
+        },
+        "assistant": {
+          "name": "Pyydä Bragnania hoitamaan se",
+          "about": "Bragnan tarkastelee palvelinta, löytää avustajan, tuo sen sisällön, tarkistaa ettei mitään puutu, ja tarjoaa sitten sen pysäyttämistä."
+        }
+      },
+      "freedom": {
+        "title": "Mitä Bragnan saa muuttaa kyseisellä palvelimella",
+        "ask": {
+          "name": "Kysy minulta ennen kuin muutat mitään",
+          "about": "Tarkastelu ja tuonti tapahtuvat ilman sinua. Jokainen komento, joka tekee enemmän, näytetään sinulle kokonaisena ja odottaa vastaustasi.",
+          "care": "Tee tämä vain omalla palvelimellasi. Enintään yhden päivän ajan tämä avain antaa Bragnanin suorittaa komentoja siellä nimeämäsi tilin kautta."
+        },
+        "alone": {
+          "name": "Tee yksinkertaiset asiat itse",
+          "about": "Vanhan avustajan pysäyttäminen, sen uudelleenkäynnistäminen, oma vienti, uusi kansio tai kopio, joka ei korvaa mitään, tapahtuvat ilman kysymistä. Kaikki muu odottaa silti vastaustasi.",
+          "care": "Tee tämä vain omalla palvelimellasi. Enintään yhden päivän ajan tämä avain antaa Bragnanin suorittaa komentoja siellä nimeämäsi tilin kautta, ja se voi pysäyttää vanhan avustajan kysymättä sinulta."
+        }
+      },
+      "start": {
+        "title": "Anna Bragnanin aloittaa",
+        "reading": "Bragnan hoitaa kohdetta {where}",
+        "go": "Aloita",
+        "offer": "Pyydä Bragnania hoitamaan se",
+        "intro": {
+          "ask": "Aukeaa keskustelu, jossa näet jokaisen vaiheen. Bragnan kysyy sinulta ennen kuin se muuttaa mitään palvelimella ja ennen kuin se pysäyttää vanhan avustajan. Sillä ei ole syytä poistaa mitään sieltä: sano ei, jos se kysyy.",
+          "alone": "Aukeaa keskustelu, jossa näet jokaisen vaiheen. Bragnan pysäyttää, käynnistää uudelleen ja vie vanhan avustajan kysymättä; kaikki muu odottaa vastaustasi. Sillä ei ole syytä poistaa mitään sieltä: sano ei, jos se kysyy."
+        },
+        "ask": "Siirrä minut palvelimellani {host} olevasta avustajasta polussa {path}: katso mitä sillä on, tuo se tänne, tarkista ettei mitään puutu, ja kerro sitten mitä on vielä tehtävänä.",
+        "askUnknown": "Siirrä minut palvelimellani {host} olevasta avustajasta: löydä se, katso mitä sillä on, tuo se tänne, tarkista ettei mitään puutu, ja kerro sitten mitä on vielä tehtävänä."
+      },
+      "working": {
+        "title": "Bragnan hoitaa kohdetta {where}",
+        "about": "Sen avain poistetaan, kun se on valmis, kun pysäytät sen tai päivän kuluttua.",
+        "open": "Avaa keskustelu",
+        "stop": "Pysäytä ja poista avain",
+        "stopConfirm": "Bragnan ei voi enää tavoittaa tätä palvelinta. Se, mitä se jo toi, jää tänne, ja se, mitä se muutti siellä, pysyy ennallaan."
+      },
+      "noPasswordAssistant": "Avain toimii yhden päivän ajan ja poistetaan heti, kun Bragnan on valmis. Salasanaa ei kysytä."
     },
     "statusInfo": {
       "previewed": "Arkisto luettiin. Mitään ei tuoda, ennen kuin valitset, mitä säilytetään.",
@@ -10192,7 +10249,11 @@
       "app_from_answer": "Tee sovellus vastauksesta",
       "app_page_apis": "Katso sovelluksen tarvitsemat API:t",
       "app_page_connect": "Yhdistä sovellus API:iin",
-      "delete_requests": "Poista pyynnöt"
+      "delete_requests": "Poista pyynnöt",
+      "old_server_look": "Katso vanhaa palvelinta",
+      "old_server_change": "Muuta jotain vanhalla palvelimella",
+      "old_server_fetch": "Tuo kansio vanhalta palvelimelta",
+      "old_server_leave": "Poistu vanhalta palvelimelta"
     },
     "about": {
       "addresses_create": "Luo aliaksen tai väliaikaisen osoitteen, joka toimittaa sinulle.",
@@ -10327,7 +10388,11 @@
       "app_from_answer": "Muuttaa vastauksen, jossa on asetuksia tai painikkeita, omaksi sovellukseksesi.",
       "app_page_apis": "Tarkastelee, mitä API:ja sovelluksesi tarvitsevat ja mitkä yhteyksistäsi sopivat.",
       "app_page_connect": "Valitsee, minkä API-yhteytesi kautta sovellus toimii.",
-      "delete_requests": "Poistaa valitsemasi menneet pyynnöt vastauksineen."
+      "delete_requests": "Poistaa valitsemasi menneet pyynnöt vastauksineen.",
+      "old_server_look": "Suorittaa komennon, joka vain lukee palvelimelta, jolta siirryt.",
+      "old_server_change": "Suorittaa minkä tahansa muun komennon palvelimella, jolta siirryt, vastauksesi jälkeen.",
+      "old_server_fetch": "Tuo vanhan avustajasi kansion ja tuo sen, paitsi sen avaimet.",
+      "old_server_leave": "Poistaa palvelimen avaimen, jolta siirryt."
     },
     "details": {
       "addresses_create": "Luo osoitteen tämän palvelimen verkkotunnuksella, joka toimittaa viestit pääosoitteeseesi: aliaksen haluamallasi nimellä tai tilapäisen osoitteen satunnaisella nimellä, esimerkiksi rekisteröitymistä varten. Tilapäinen osoite lakkaa vastaanottamasta viestejä annetun ajan jälkeen, yhdestä tunnista {$addressDays} päivään. Hyväksyt jokaisen osoitteen ennen sen luomista.",
@@ -10462,7 +10527,11 @@
       "app_from_answer": "Säilyttää keskustelun aiemman vastauksen sovelluksen sivuna sanasta sanaan, kun pyydät sitä. Se on luonnos, jonka vain sinä näet: ennen asennusta sinulta kysytään lupa, eivätkä avaimesi ole koskaan siinä.",
       "app_page_apis": "Listaa API:t, joita asennettujen sovellustesi sivut lukevat tai joihin ne lähettävät tietoja, mitä ne niiltä pyytävät, ja sinun yhteytesi samoihin API:hin. Se ei koskaan näe avaimiasi eikä muuta mitään.",
       "app_page_connect": "Määrittää asennetun sovelluksen käyttämään omaa yhteyttäsi, vain siihen API:iin, jota varten sovellus on tehty. Hyväksyt sen ensin, ellet ole päättänyt toisin; avaimesi pysyy holvissasi, ja voit valita toisen yhteyden sovelluksen näytöllä.",
-      "delete_requests": "Poistaa pyynnöt, jotka pyydät sitä poistamaan, esimerkiksi kopiot pyynnöstä, jonka lähetit useita kertoja, jokainen vastauksineen ja vaiheineen. Tämä on lopullista, ja se näyttää sinulle listan ensin. Mitä ne loivat, kuten tiedostot tai tehtävät, ja muistosi säilyvät. Se ei voi poistaa pyyntöä, johon se vastaa, eikä sellaista, joka on vielä työn alla."
+      "delete_requests": "Poistaa pyynnöt, jotka pyydät sitä poistamaan, esimerkiksi kopiot pyynnöstä, jonka lähetit useita kertoja, jokainen vastauksineen ja vaiheineen. Tämä on lopullista, ja se näyttää sinulle listan ensin. Mitä ne loivat, kuten tiedostot tai tehtävät, ja muistosi säilyvät. Se ei voi poistaa pyyntöä, johon se vastaa, eikä sellaista, joka on vielä työn alla.",
+      "old_server_look": "Listaa kansioita, lukee tiedostoja ja lokitiedostoja ja kysyy palveluilta ja vanhalta avustajalta, miten heillä menee, palvelimella, jonka avaimen annoit tuonnissa. Vain suljetun listan komentoja, jotka lukevat eivätkä muuta mitään. Tiedostoja, jotka sisältävät avaimia ja salasanoja, ei koskaan lueta, ja se, mikä näyttää sellaiselta vastauksessa, piilotetaan. Se on olemassa vain tuonnista aloittamassasi keskustelussa, kunnes sen avain poistetaan, enintään päivän kuluttua.",
+      "old_server_change": "Suorittaa komennon, joka ei ole vain lukevien listalla: vanhan avustajan pysäyttäminen, sen uudelleenkäynnistäminen, sen vienti tai mikä tahansa muu. Luet koko komennon ensin, ja jokainen odottaa vastaustasi, ellet antanut Bragnanin pysäyttää, käynnistää uudelleen, viedä ja kopioida itse, kun teit avaimen. Sitä, mitä se tekee siellä, ei voi peruuttaa Bragnanista. Enintään {$oldServerCommands} komentoa suoritetaan yhdellä palvelimella.",
+      "old_server_fetch": "Arkistoi vanhan palvelimen kansion, tuo sen tänne SSH:n yli ja tuo sen: muistot, keskustelut, taidot, tiedostot, tehtävät ja automaatiot, jotka pysyvät pysäytettyinä. Löydetyt avaimet ja salasanat odottavat sinua tuonnin näytöllä. Kaiken, mitä se toi, voi poistaa kokonaan uudelleen samalta näytöltä.",
+      "old_server_leave": "Lopettaa työn vanhalla palvelimella ja poistaa sen avaimen Bragnanista. Sinne ei voi enää ottaa yhteyttä, ellet tee toista avainta tuonnissa."
     }
   },
   "notFound": {
@@ -11382,6 +11451,12 @@
         "about": "Jokainen voi pyytää yhteenvedon päivästään haluamaansa aikaan. Kenellekään, joka ei ole ottanut sitä käyttöön, ei lähetetä mitään.",
         "value_on": "Päällä: jokainen voi ottaa oman käyttöön kohdassa Oma Bragnan, Aamukatsaus",
         "value_off": "Pois: kukaan ei saa yhtään, ja ne jotka on asetettu, odottavat"
+      },
+      "feature_import_assistant": {
+        "name": "Muutto avustajan avulla",
+        "about": "Tuonnissa henkilö voi antaa Bragnanin huolehtia vanhan avustajansa palvelimesta SSH:n yli, avaimella, joka kestää päivän. Se kysyy heiltä ennen kuin se muuttaa siellä mitään, elleivät he anna sen tehdä yksinkertaisia asioita yksin. Kansion hakeminen SSH:n yli on silti mahdollista kummassakin tapauksessa.",
+        "value_on": "Päällä: tarjotaan tuonnissa",
+        "value_off": "Pois: kansio voidaan silti hakea"
       },
       "feature_tasks_alone": {
         "name": "Yksin tehtävät tehtävät",

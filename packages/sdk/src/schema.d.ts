@@ -4515,6 +4515,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/imports/remote/{id}/start": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Lets the assistant take care of the old server (ADR-0181): checks that it is the one the person confirmed and
+         *     that it lets the key in, then starts the conversation that moves them in. The key is deleted when the assistant is
+         *     done, when the person stops it, or after a day.
+         */
+        post: operations["startAgentImportRemote"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/imports/{id}": {
         parameters: {
             query?: never;
@@ -10088,7 +10109,12 @@ export interface components {
          * @description The folder read on the old server.
          * @enum {string}
          */
-        AgentImportFolder: "openclaw" | "hermes" | "claude_code" | "nanobot" | "zeroclaw" | "nullclaw" | "picoclaw" | "path";
+        AgentImportFolder: "openclaw" | "hermes" | "claude_code" | "nanobot" | "zeroclaw" | "nullclaw" | "picoclaw" | "path" | "unknown";
+        /**
+         * @description What the assistant changes on the server without asking.
+         * @enum {string}
+         */
+        AgentImportFreedom: "ask" | "alone";
         /** @description The key the server presents, for the person to compare with the old server's. */
         AgentImportHostKey: {
             /** @description `ssh-ed25519`, `ecdsa-sha2-nistp256`, … */
@@ -10110,6 +10136,11 @@ export interface components {
             count: number;
             part: components["schemas"]["AgentImportPart"];
         };
+        /**
+         * @description Who does the work there.
+         * @enum {string}
+         */
+        AgentImportMode: "simple" | "assistant";
         /** @description A file (or part of one) that is not imported, and why. */
         AgentImportNote: {
             path: string;
@@ -10165,7 +10196,7 @@ export interface components {
         AgentImportRemote: {
             /** @description The ready line for `~/.ssh/authorized_keys`: restricted, expiring, one command. */
             authorized_key: string;
-            /** @description The only command the key can run. */
+            /** @description The only command the key can run; empty when the assistant takes care of it. */
             command: string;
             /** Format: date-time */
             created_at: string;
@@ -10174,6 +10205,7 @@ export interface components {
             /** Format: date-time */
             expires_at: string;
             folder: components["schemas"]["AgentImportFolder"];
+            freedom: components["schemas"]["AgentImportFreedom"];
             host: string;
             /** @description The host key fingerprint the person confirmed. */
             host_key?: string | null;
@@ -10184,13 +10216,19 @@ export interface components {
              * @description The import made from the fetched folder.
              */
             import_id?: string | null;
+            mode: components["schemas"]["AgentImportMode"];
             /** @description The folder read, as shown to the person (`~/.openclaw`). */
             path: string;
             /** Format: int32 */
             port: number;
             /** @description The public key to allow on the old server (OpenSSH format). */
             public_key: string;
-            /** @description `waiting`, `fetched`, `failed`, `cancelled` or `expired`. */
+            /**
+             * Format: uuid
+             * @description The last request of the conversation where the assistant takes care of it.
+             */
+            run_id?: string | null;
+            /** @description `waiting`, `working`, `fetched`, `failed`, `cancelled`, `expired` or, once the assistant is done, `finished`. */
             status: string;
             user: string;
         };
@@ -15529,7 +15567,10 @@ export interface components {
         /** @description Where to read from. */
         NewAgentImportRemote: {
             folder: components["schemas"]["AgentImportFolder"];
+            /** @description With `mode: assistant`. */
+            freedom?: components["schemas"]["AgentImportFreedom"];
             host: string;
+            mode?: components["schemas"]["AgentImportMode"];
             /** @description With `folder: path`: the folder, absolute or from the home directory (`~/…`). */
             path?: string | null;
             /** Format: int32 */
@@ -16293,7 +16334,7 @@ export interface components {
             token: string;
         };
         /** @enum {string} */
-        Platform: "openclaw" | "hermes" | "claude_code" | "chatgpt" | "claude" | "gemini" | "grok" | "deepseek" | "mistral" | "perplexity" | "openbot" | "nanobot" | "zeroclaw" | "nullclaw" | "picoclaw" | "nanoclaw" | "open_webui" | "librechat" | "lobehub" | "anythingllm" | "khoj" | "goose" | "jan" | "chatbox";
+        Platform: "openclaw" | "hermes" | "claude_code" | "chatgpt" | "claude" | "gemini" | "grok" | "deepseek" | "mistral" | "perplexity" | "openbot" | "nanobot" | "zeroclaw" | "nullclaw" | "picoclaw" | "nanoclaw" | "open_webui" | "librechat" | "lobehub" | "anythingllm" | "khoj" | "goose" | "jan" | "chatbox" | "other";
         /** @description The last change Bragnan asked the platform for. */
         PlatformChange: {
             /**
@@ -18612,6 +18653,12 @@ export interface components {
             /** @description Messages moved to the new context. */
             message_ids: string[];
             title: string;
+        };
+        StartAgentImportRemote: {
+            /** @description The host key fingerprint the person confirmed (`SHA256:…`). */
+            host_key: string;
+            /** @description What the person asks, in their language: the first message of the conversation. */
+            text: string;
         };
         StatsDayDto: {
             /** Format: int64 */
@@ -31674,6 +31721,71 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AgentImportHostKey"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    startAgentImportRemote: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StartAgentImportRemote"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CreatedRun"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
                 };
             };
             404: {
