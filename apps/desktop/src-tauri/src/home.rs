@@ -104,7 +104,7 @@ pub fn look(app: AppHandle) -> Look {
         fresh: held(&desk.fresh).clone(),
         rights_of: held(&desk.rights_of).take(),
         leaving: std::mem::take(&mut *held(&desk.leaving)),
-        leaves: leave::way(&app),
+        leaves: leave::way(),
         trouble: *held(&desk.trouble),
         closed: held(&desk.closed).clone(),
         options: desk.options(),

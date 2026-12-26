@@ -57,9 +57,10 @@ pub fn ask(app: &AppHandle) {
     window::home(app).ok();
 }
 
-pub fn way(app: &AppHandle) -> Way {
+pub fn way() -> Way {
     let exe = current_exe().unwrap_or_default();
-    let appimage = app.env().appimage.map(PathBuf::from);
+    // Said by the AppImage itself (`app.env()` only has it on Linux).
+    let appimage = std::env::var_os("APPIMAGE").map(PathBuf::from);
     way_of(bundle_type(), &exe, appimage)
 }
 
@@ -83,7 +84,7 @@ pub async fn uninstall(app: AppHandle) -> Result<(), Trouble> {
     if work::state(&app).is_some_and(|s| s.now.is_some()) {
         return Err("uninstall_working");
     }
-    let way = way(&app);
+    let way = way();
     if way == Way::Package {
         tauri::async_runtime::spawn_blocking(package)
             .await
