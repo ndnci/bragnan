@@ -413,7 +413,10 @@ export class DemoTables {
     if (!k) return undefined;
     if (!second) {
       if (method === "GET") return this.detail(k);
-      if (method === "DELETE") return void this.kept.splice(at, 1) ?? null;
+      if (method === "DELETE") {
+        this.kept.splice(at, 1);
+        return null;
+      }
       const { archived, fields: _, ...rest } = input;
       Object.assign(k.table, given(rest));
       if (typeof archived === "boolean") k.table.archived_at = archived ? this.state.now() : null;
@@ -435,7 +438,10 @@ export class DemoTables {
       }
       const i = k.views.findIndex((v) => v.id === third);
       if (i < 0) return undefined;
-      if (method === "DELETE") return void k.views.splice(i, 1) ?? null;
+      if (method === "DELETE") {
+        k.views.splice(i, 1);
+        return null;
+      }
       return Object.assign(k.views[i]!, given(input));
     }
     return undefined;

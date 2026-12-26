@@ -109,7 +109,8 @@ export function Filters({
 export const startOf = (field: Field): Condition => ({
   field: field.key,
   op: opsOf(field.kind)[0]!,
-  value: (field.kind === "checkbox" ? true : null) as Condition["value"],
+  // The contract says no more of a value than that it is one.
+  value: (field.kind === "checkbox" ? true : null) as unknown as Condition["value"],
 });
 
 function OneCondition({

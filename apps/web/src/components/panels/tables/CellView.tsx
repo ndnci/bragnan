@@ -86,7 +86,13 @@ export function CellView({
         {ids.map((id) => {
           const choice = field.options.choices?.find((c) => c.id === id);
           return choice ? (
-            <WordBadge key={id} size="sm" variant="light" tt="none" color={mantineColor(choice.color)}>
+            <WordBadge
+              key={id}
+              size="sm"
+              variant="light"
+              tt="none"
+              color={mantineColor(choice.color ?? "grey")}
+            >
               {choice.name}
             </WordBadge>
           ) : null;

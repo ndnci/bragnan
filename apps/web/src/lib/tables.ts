@@ -36,6 +36,12 @@ export const EVERYTHING: ViewConfig = {
   filter: { conditions: [], any: false },
   sort: [],
   hidden: [],
+  group_by: null,
+  period: null,
+  date: null,
+  measure: null,
+  chart: null,
+  widths: {},
 };
 
 export const tableKeys = {
@@ -175,7 +181,7 @@ export function useSaveRows(id: string) {
               ...page,
               rows: page.rows.map((r) => {
                 const cells = changed.get(r.id);
-                return cells ? { ...r, cells: { ...r.cells, ...cells } } : r;
+                return cells ? { ...r, cells: { ...r.cells, ...cells } as typeof r.cells } : r;
               }),
             }
           : page,
@@ -249,9 +255,7 @@ export const needsValue = (op: Op) => op !== "empty" && op !== "not_empty";
 
 /** The conditions that are complete: one being written does not empty the table. */
 export const complete = (conditions: readonly Condition[]) =>
-  conditions.filter(
-    (c) => !needsValue(c.op) || !(c.value === null || c.value === undefined || c.value === ""),
-  );
+  conditions.filter((c) => !needsValue(c.op) || !([null, undefined, ""] as unknown[]).includes(c.value));
 
 /** What a view asks of the server, without the columns that are gone since. */
 export function askedBy(config: ViewConfig, fields: readonly Field[], search: string) {

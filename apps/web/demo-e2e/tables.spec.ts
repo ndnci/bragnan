@@ -1,3 +1,4 @@
+// cspell:ignore Toits Lumière Bois moreau
 // Tables (ADR-0182): their list, their rows, what is changed in them. The rules are the server's, tested in crates/tables.
 import { expect, test, type Page } from "@playwright/test";
 
