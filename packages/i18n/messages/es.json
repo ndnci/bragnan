@@ -6736,6 +6736,38 @@
         "placeholder": "Como lo da {channel}",
         "invalid": "{channel} no acepta este destino."
       }
+    },
+    "places": {
+      "title": "Grupos y temas",
+      "intro": "Cada grupo, y cada tema dentro de él, es una conversación propia, con el mismo asistente y el mismo recuerdo.",
+      "connect": "Conectar un grupo",
+      "add": "Añadir {address} a tu grupo en {channel}.",
+      "addAccount": "Añadir la cuenta de este servidor a tu grupo en {channel}.",
+      "write": "Escribir {command} en el grupo.",
+      "shows": "El grupo aparece aquí en unos segundos.",
+      "hears": {
+        "telegram": "Para que responda allí sin mencionar a tu asistente, haz que su bot sea administrador del grupo.",
+        "discord": "Para que responda allí sin mencionar a tu asistente, un administrador de este servidor activa «Message Content Intent» en el Portal de Desarrolladores de Discord."
+      },
+      "everybody": "En un grupo, tu asistente solo te responde a ti, pero todos los presentes pueden leer sus respuestas: tus tareas, tu calendario o tus archivos también, si los solicitas allí.",
+      "unnamed": "Grupo sin nombre",
+      "unnamedTopic": "Tema sin nombre",
+      "outside": "Fuera de cualquier tema",
+      "private": "En tu chat privado",
+      "since": "Conectado {date}",
+      "used": "Último mensaje {date}",
+      "answers": "Lo que responde tu asistente",
+      "all": "Cada mensaje",
+      "allHint": "Todo lo que escribas allí.",
+      "mention": "Solo cuando lo mencionan",
+      "mentionHint": "Lo que lo menciona, le responde o es un comando.",
+      "disconnect": "Desconectar",
+      "disconnectConfirm": "¿Desconectar {group}? Tu asistente deja de responder allí. Lo dicho permanece en la app.",
+      "disconnected": "Grupo desconectado.",
+      "subjects": "De qué tema de tu recuerdo trata cada uno:",
+      "subjectOf": "Tema de tu recuerdo para {topic}",
+      "found": "Encontrado para cada solicitud",
+      "foundHint": "Tu asistente encuentra el tema por sí mismo."
     }
   },
   "apis": {
@@ -10740,7 +10772,7 @@
       },
       "telegram": {
         "name": "Telegram",
-        "about": "Un bot al que cada persona escribe en privado.",
+        "about": "Un bot al que la gente escribe, en privado, en sus grupos y en temas.",
         "open": "BotFather",
         "steps": [
           "En Telegram, escribe a @BotFather y envía /newbot.",
@@ -10748,7 +10780,9 @@
         ],
         "bot_token": "Token del bot",
         "webhook_secret": "Secreto del webhook",
-        "webhook_secretHint": "Solo para un servidor accesible desde internet: Telegram le entrega entonces los mensajes, firmados con este secreto (de 16 a 256 letras, cifras, - o _). Vacío, Bragnan pide él mismo los mensajes nuevos a Telegram, lo que funciona en todas partes."
+        "webhook_secretHint": "Solo para un servidor accesible desde internet: Telegram le entrega entonces los mensajes, firmados con este secreto (de 16 a 256 letras, cifras, - o _). Vacío, Bragnan pide él mismo los mensajes nuevos a Telegram, lo que funciona en todas partes.",
+        "topics": "Temas en chats privados",
+        "topicsHint": "En el chat privado con el bot, la gente puede abrir temas, cada uno una conversación propia, y las notificaciones llegan al tema al que pertenecen. Sin cambios, se mantiene como se configuró con BotFather."
       },
       "whatsapp": {
         "name": "WhatsApp",
@@ -10777,9 +10811,10 @@
         "about": "Un bot al que la gente escribe en mensajes directos. Necesita compartir un servidor con él.",
         "open": "Portal para desarrolladores",
         "steps": [
-          "En el Portal para desarrolladores de Discord, crea una aplicación, abre Bot y copia su token aquí.",
-          "En Instalación, agrega el bot a un servidor donde estén las personas que lo usarán: Discord solo les permite escribir a un bot con el que compartan un servidor.",
-          "Bragnan mantiene una conexión abierta con Discord por sí mismo: no es necesario que nada llegue a este servidor desde internet."
+          "En el Portal de Desarrolladores de Discord, crea una app, abre Bot y copia su token aquí.",
+          "En Instalación, añade el bot a un servidor en el que estén las personas que lo usarán: Discord solo les permite escribir a un bot con el que compartan servidor.",
+          "Bragnan mantiene una conexión abierta con Discord por sí mismo: nada necesita llegar a este servidor desde internet.",
+          "Para que responda en los canales de un servidor sin ser mencionado, activa Message Content Intent en Bot. Sin ello, solo lee lo que lo menciona allí."
         ],
         "bot_token": "Token del bot"
       },
@@ -10788,9 +10823,9 @@
         "about": "Una app de tu espacio de trabajo a la que la gente escribe en su pestaña de Mensajes.",
         "open": "Apps de Slack",
         "steps": [
-          "Crea una aplicación en Slack y activa el Modo Socket: copia aquí el token a nivel de aplicación que genera, con connections:write.",
-          "En OAuth y Permisos, agrega los alcances del bot chat:write, im:history, files:write y users:read, instala la aplicación y copia aquí su token del bot.",
-          "En Inicio de la aplicación, activa la pestaña Mensajes. En Suscripciones a eventos, suscribe el bot a message.im. Activa la Interactividad."
+          "Crea una app en Slack y activa el Modo Socket: copia aquí el token a nivel de app que genera, con connections:write.",
+          "En OAuth y Permisos, añade los alcances del bot chat:write, im:history, files:read, files:write y users:read, y para canales app_mentions:read, channels:history, groups:history, channels:read y groups:read. Instala la app y copia aquí su token de bot.",
+          "En Inicio de la App, activa la pestaña Mensajes. En Suscripciones a Eventos, suscribe el bot a message.im, y para canales a app_mention, message.channels y message.groups. Activa la Interactividad."
         ],
         "bot_token": "Token del bot",
         "bot_tokenHint": "Comienza con xoxb-.",

@@ -6736,6 +6736,38 @@
         "placeholder": "Som {channel} anger det",
         "invalid": "{channel} accepterar inte denna destination."
       }
+    },
+    "places": {
+      "title": "Grupper och ämnen",
+      "intro": "Varje grupp, och varje ämne i den, är en egen konversation med samma assistent och samma minne.",
+      "connect": "Anslut en grupp",
+      "add": "Lägg till {address} i din grupp på {channel}.",
+      "addAccount": "Lägg till denna servers konto i din grupp på {channel}.",
+      "write": "Skriv {command} i gruppen.",
+      "shows": "Gruppen visas här inom några sekunder.",
+      "hears": {
+        "telegram": "För att få svar där utan att nämna din assistent, gör dess bot till administratör för gruppen.",
+        "discord": "För att få svar där utan att nämna din assistent, aktiverar en administratör för denna server ”Message Content Intent” i Discord Developer Portal."
+      },
+      "everybody": "I en grupp svarar din assistent bara dig, men alla där kan läsa dess svar: dina uppgifter, din kalender eller dina filer också, om du frågar efter dem där.",
+      "unnamed": "Grupp utan namn",
+      "unnamedTopic": "Ämne utan namn",
+      "outside": "Utanför alla ämnen",
+      "private": "I din privata chatt",
+      "since": "Ansluten {date}",
+      "used": "Senaste meddelande {date}",
+      "answers": "Vad din assistent svarar",
+      "all": "Varje meddelande",
+      "allHint": "Allt du skriver där.",
+      "mention": "Endast när den nämns",
+      "mentionHint": "Det som nämner den, svarar på den, eller är ett kommando.",
+      "disconnect": "Koppla från",
+      "disconnectConfirm": "Koppla från {group}? Din assistent slutar svara där. Det som sagts finns kvar i appen.",
+      "disconnected": "Grupp frånkopplad.",
+      "subjects": "Vilket ämne i ditt minne var och en handlar om:",
+      "subjectOf": "Ämne i ditt minne för {topic}",
+      "found": "Hittas för varje förfrågan",
+      "foundHint": "Din assistent hittar ämnet själv."
     }
   },
   "apis": {
@@ -10740,7 +10772,7 @@
       },
       "telegram": {
         "name": "Telegram",
-        "about": "En bot som personer skriver till, privat.",
+        "about": "En bot som folk skriver till, privat, i sina grupper och i ämnen.",
         "open": "BotFather",
         "steps": [
           "I Telegram, skriv till @BotFather och skicka /newbot.",
@@ -10748,7 +10780,9 @@
         ],
         "bot_token": "Bot-token",
         "webhook_secret": "Webhook-hemlighet",
-        "webhook_secretHint": "Endast för en server som är nåbar från internet: Telegram levererar då meddelanden till den, signerade med denna hemlighet (16 till 256 bokstäver, siffror, - eller _). När tom frågar Bragnan Telegram efter nya meddelanden själv, vilket fungerar överallt."
+        "webhook_secretHint": "Endast för en server som är nåbar från internet: Telegram levererar då meddelanden till den, signerade med denna hemlighet (16 till 256 bokstäver, siffror, - eller _). När tom frågar Bragnan Telegram efter nya meddelanden själv, vilket fungerar överallt.",
+        "topics": "Ämnen i privata chattar",
+        "topicsHint": "I den privata chatten med boten kan folk öppna ämnen, var och en en egen konversation, och aviseringar kommer i det ämne de handlar om. Oändrat förblir det som inställt med BotFather."
       },
       "whatsapp": {
         "name": "WhatsApp",
@@ -10778,8 +10812,9 @@
         "open": "Utvecklarportal",
         "steps": [
           "I Discord Developer Portal, skapa en applikation, öppna Bot och kopiera dess token hit.",
-          "Under Installation, lägg till boten på en server där de som ska använda den är med: Discord tillåter bara att de skriver till en bot de delar server med.",
-          "Bragnan håller en anslutning till Discord öppen själv: inget behöver nå denna server från internet."
+          "Under Installation, lägg till boten på en server där de som ska använda den är: Discord låter dem bara skriva till en bot de delar server med.",
+          "Bragnan håller själv en anslutning till Discord öppen: inget behöver nå denna server från internet.",
+          "För att låta den svara i kanalerna på en server utan att nämnas, aktivera Message Content Intent under Bot. Utan den läser den bara det som nämner den där."
         ],
         "bot_token": "Bot-token"
       },
@@ -10788,9 +10823,9 @@
         "about": "En app i din arbetsyta som folk skriver till i dess flik Meddelanden.",
         "open": "Slack-appar",
         "steps": [
-          "Skapa en app på Slack och aktivera Socket Mode: kopiera appnivå-token som skapas, med connections:write, hit.",
-          "I OAuth & Permissions, lägg till bot-scopes chat:write, im:history, files:write och users:read, installera appen och kopiera dess bot-token hit.",
-          "I App Home, aktivera fliken Meddelanden. I Event Subscriptions, prenumerera boten på message.im. Aktivera Interactivity."
+          "Skapa en app på Slack och aktivera Socket Mode: kopiera app-nivå-token den skapar, med connections:write, hit.",
+          "I OAuth & Permissions, lägg till bot-scopes chat:write, im:history, files:read, files:write och users:read, och för kanaler app_mentions:read, channels:history, groups:history, channels:read och groups:read. Installera appen och kopiera dess bot-token hit.",
+          "I App Home, aktivera fliken Messages. I Event Subscriptions, prenumerera boten på message.im, och för kanaler på app_mention, message.channels och message.groups. Aktivera Interactivity."
         ],
         "bot_token": "Bot-token",
         "bot_tokenHint": "Börjar med xoxb-.",

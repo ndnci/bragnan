@@ -848,6 +848,9 @@ pub struct TelegramConfig {
     /// secret; otherwise the worker asks Telegram for updates (long polling), which also works
     /// behind NAT.
     pub webhook_secret: Option<Secret<String>>,
+    /// People may open topics in their private chat with the bot, each a conversation of its own
+    /// (`BRAGNAN_TELEGRAM_TOPICS`); absent: as it was set with BotFather.
+    pub topics: Option<bool>,
     /// Bot API base URL (`BRAGNAN_TELEGRAM_API_URL`, default `https://api.telegram.org`).
     pub api_url: String,
 }
@@ -2962,6 +2965,10 @@ fn telegram_from(
     Ok(Some(TelegramConfig {
         token: Secret::new(token),
         webhook_secret: webhook_secret.map(Secret::new),
+        topics: match get("BRAGNAN_TELEGRAM_TOPICS") {
+            Some(v) if !v.trim().is_empty() => Some(parse_or(get, "BRAGNAN_TELEGRAM_TOPICS", false)?),
+            _ => None,
+        },
         api_url: api_url_from(get, "BRAGNAN_TELEGRAM_API_URL", "https://api.telegram.org", mode)?,
     }))
 }

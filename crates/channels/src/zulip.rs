@@ -1,6 +1,7 @@
 //! Zulip (<https://zulip.com/api/>): a bot of the organization. Direct messages arrive through
 //! the real-time events API (a queue registered by the worker, then long polling), which works
-//! behind NAT. Zulip reads Markdown; it has no buttons, so answers are numbered ([`crate::ask`]).
+//! behind NAT. A channel the bot is subscribed to is a group (`#<id>`), with its topics (ADR-0186), which Zulip
+//! names by their title. Zulip reads Markdown; it has no buttons, so answers are numbered ([`crate::ask`]).
 
 use std::sync::Arc;
 use std::time::Duration;
@@ -15,7 +16,8 @@ use serde_json::json;
 use tokio::sync::OnceCell;
 
 use crate::channel::{About, Channel, ChatChannel, Fut, Hook, HookReply};
-use crate::{Api, Attached, FormBody, Inbound, Kind, Outgoing, unavailable};
+use crate::places::{Named, unnamed};
+use crate::{Api, At, Attached, FormBody, GroupFacts, Inbound, Kind, Outgoing, unavailable};
 
 pub static ABOUT: About = About {
     id: "zulip",
@@ -28,6 +30,8 @@ pub static ABOUT: About = About {
     stop: "unlink",
     slash: "",
     files: true,
+    groups: true,
+    topics: "topic",
     window_hours: None,
     batches: false,
     buttons: false,
@@ -52,8 +56,15 @@ pub struct Zulip {
     api: Api,
     email: String,
     key: String,
-    /// The bot's own user id and name.
-    me: OnceCell<(i64, String)>,
+    me: OnceCell<Me>,
+}
+
+/// Who the bot is.
+pub struct Me {
+    pub id: i64,
+    pub email: String,
+    /// What its mentions hold (`@**Nova**`).
+    pub name: String,
 }
 
 impl Zulip {
@@ -98,21 +109,24 @@ impl Zulip {
         Err(Error::new(kind, format!("Zulip refused {path} ({status}).")))
     }
 
-    async fn me(&self) -> Result<&(i64, String), Error> {
+    async fn me(&self) -> Result<&Me, Error> {
         self.me
             .get_or_try_init(|| async {
                 let me = self.call("GET", "/api/v1/users/me", |r| r).await?;
                 let id = me["user_id"].as_i64().ok_or_else(|| unavailable("Zulip"))?;
-                Ok((id, me["email"].as_str().unwrap_or(&self.email).to_owned()))
+                Ok(Me {
+                    id,
+                    email: me["email"].as_str().unwrap_or(&self.email).to_owned(),
+                    name: me["full_name"].as_str().unwrap_or_default().to_owned(),
+                })
             })
             .await
     }
 
-    /// A queue of the bot's direct messages: `queue_id:last_event_id`.
+    /// A queue of the bot's messages, direct or in its channels: `queue_id:last_event_id`.
     async fn register(&self) -> Result<String, Error> {
         let form = [
-            ("event_types", r#"["message"]"#),
-            ("narrow", r#"[["is","dm"]]"#),
+            ("event_types", r#"["message","update_message"]"#),
             ("apply_markdown", "false"),
         ];
         let v = self
@@ -139,7 +153,7 @@ impl Zulip {
             Err(e) if e.kind == ErrorKind::NotFound => return Ok((Vec::new(), String::new())),
             Err(e) => return Err(e),
         };
-        let me = self.me().await?.0;
+        let me = self.me().await?;
         let mut next: i64 = last.parse().unwrap_or(-1);
         let mut out = Vec::new();
         for e in v["events"].as_array().into_iter().flatten() {
@@ -151,23 +165,33 @@ impl Zulip {
         Ok((out, format!("{queue}:{next}")))
     }
 
-    async fn post(&self, to: &str, content: &str) -> Result<String, Error> {
-        let form = [
-            ("type", "private"),
-            (
-                "to",
-                &format!(
-                    "[{}]",
-                    to.parse::<i64>().map_err(|_| Error::field("to", "invalid"))?
-                ),
-            ),
-            ("content", content),
-        ];
+    async fn post(&self, to: &str, topic: Option<&str>, content: &str) -> Result<String, Error> {
+        let (stream, id) = target(to)?;
+        let people = format!("[{id}]");
+        let number = id.to_string();
+        // `stream` is what every version of Zulip understands.
+        let form = if stream {
+            vec![
+                ("type", "stream"),
+                ("to", number.as_str()),
+                ("topic", topic.unwrap_or_default()),
+                ("content", content),
+            ]
+        } else {
+            vec![("type", "private"), ("to", people.as_str()), ("content", content)]
+        };
         let v = self
             .call("POST", "/api/v1/messages", |r| r.form_body(&form))
             .await?;
         Ok(v["id"].as_i64().map(|i| i.to_string()).unwrap_or_default())
     }
+}
+
+/// Where to write: a channel (`#12`) or a person (`12`), and its id.
+fn target(to: &str) -> Result<(bool, i64), Error> {
+    let (stream, id) = to.strip_prefix('#').map_or((false, to), |id| (true, id));
+    let id = id.parse().map_err(|_| Error::field("to", "invalid"))?;
+    Ok((stream, id))
 }
 
 /// The Markdown of a message: the subject's name first, then the answer.
@@ -202,23 +226,62 @@ fn attached(content: &str) -> (String, Vec<Attached>) {
     (words.trim().to_owned(), files)
 }
 
-/// One event of the queue; `None` for what is not a message from one person to the bot.
-pub fn parse_event(e: &Value, me: i64) -> Option<Inbound> {
-    if e["type"].as_str() != Some("message") {
+/// A topic that has another title: all its messages, in the same channel.
+fn renamed(e: &Value) -> Option<Inbound> {
+    let (from, to) = (e["orig_subject"].as_str()?, e["subject"].as_str()?);
+    if e["propagate_mode"].as_str() != Some("change_all") || e["new_stream_id"].is_i64() {
         return None;
+    }
+    let at = At {
+        group: Some(Named::default()),
+        ..At::default()
+    };
+    Some(Inbound {
+        update_id: format!("e{}:{}", e["message_id"].as_i64()?, e["edit_timestamp"].as_i64()?),
+        from: format!("#{}", e["stream_id"].as_i64()?),
+        at: at.in_topic(Some(to.to_owned()), Some(to)),
+        lang: None,
+        kind: Kind::Renamed {
+            from: from.to_owned(),
+        },
+    })
+}
+
+/// One event of the queue; `None` for what is not a message of a person, or a topic with a new title.
+pub fn parse_event(e: &Value, me: &Me) -> Option<Inbound> {
+    match e["type"].as_str() {
+        Some("message") => {}
+        Some("update_message") => return renamed(e),
+        _ => return None,
     }
     let m = &e["message"];
     let sender = m["sender_id"].as_i64()?;
-    // Direct messages only, between the bot and one person; never its own.
-    let people = m["display_recipient"].as_array().map_or(0, Vec::len);
-    if sender == me || m["type"].as_str() != Some("private") || people > 2 {
+    if sender == me.id {
         return None;
     }
     let name = m["sender_full_name"].as_str().unwrap_or_default();
-    let (text, files) = attached(m["content"].as_str().unwrap_or_default());
+    let (mut text, files) = attached(m["content"].as_str().unwrap_or_default());
+    let mut at = At::private(Some(sender.to_string()));
+    let from = if m["type"].as_str() == Some("private") {
+        // Between the bot and one person: a conversation of more has no id of its own to answer to.
+        if m["display_recipient"].as_array().map_or(0, Vec::len) > 2 {
+            return None;
+        }
+        sender.to_string()
+    } else {
+        at.group = Some(Named {
+            title: m["display_recipient"].as_str().map(str::to_owned),
+        });
+        let topic = m["subject"].as_str();
+        at = at.in_topic(topic.map(str::to_owned), topic);
+        let (long, short) = (format!("@**{}|{}**", me.name, me.id), format!("@**{}**", me.name));
+        (text, at.mentioned) = unnamed(&text, &[&long, &short]);
+        format!("#{}", m["stream_id"].as_i64()?)
+    };
     Some(Inbound {
+        at,
         update_id: m["id"].as_i64()?.to_string(),
-        from: sender.to_string(),
+        from,
         lang: None,
         kind: Kind::said(name, &text, files),
     })
@@ -230,7 +293,7 @@ impl ChatChannel for Zulip {
     }
 
     fn send<'a>(&'a self, to: &'a str, out: &'a Outgoing) -> Fut<'a, Result<String, Error>> {
-        Box::pin(async move { self.post(to, &content(out)).await })
+        Box::pin(async move { self.post(to, out.thread.as_deref(), &content(out)).await })
     }
 
     fn webhook(&self, _hook: &Hook<'_>) -> Result<HookReply, Error> {
@@ -265,10 +328,37 @@ impl ChatChannel for Zulip {
     }
 
     fn address(&self) -> Fut<'_, Option<String>> {
-        Box::pin(async { self.me().await.ok().map(|m| m.1.clone()) })
+        Box::pin(async { self.me().await.ok().map(|m| m.email.clone()) })
+    }
+
+    fn group<'a>(&'a self, id: &'a str) -> Fut<'a, GroupFacts> {
+        Box::pin(async move {
+            let there = match target(id) {
+                Ok((true, id)) => self
+                    .call("GET", &format!("/api/v1/streams/{id}/members"), |r| r)
+                    .await
+                    .ok(),
+                _ => None,
+            };
+            GroupFacts {
+                members: there.and_then(|v| u32::try_from(v["subscribers"].as_array()?.len()).ok()),
+                hears_all: Some(true),
+                ..GroupFacts::default()
+            }
+        })
     }
 
     fn send_picture<'a>(&'a self, to: &'a str, png: Vec<u8>, caption: String) -> Fut<'a, Result<(), Error>> {
+        self.send_picture_in(to, None, png, caption)
+    }
+
+    fn send_picture_in<'a>(
+        &'a self,
+        to: &'a str,
+        topic: Option<&'a str>,
+        png: Vec<u8>,
+        caption: String,
+    ) -> Fut<'a, Result<(), Error>> {
         Box::pin(async move {
             let file = Part::bytes(png)
                 .file_name("chart.png")
@@ -288,7 +378,7 @@ impl ChatChannel for Zulip {
                 spans: Vec::new(),
             }
             .markdown();
-            self.post(to, &format!("{caption}\n[chart.png]({url})"))
+            self.post(to, topic, &format!("{caption}\n[chart.png]({url})"))
                 .await
                 .map(|_| ())
         })
@@ -309,12 +399,25 @@ impl ChatChannel for Zulip {
     }
 
     fn typing<'a>(&'a self, to: &'a str) -> Fut<'a, ()> {
+        self.typing_in(to, None)
+    }
+
+    fn typing_in<'a>(&'a self, to: &'a str, topic: Option<&'a str>) -> Fut<'a, ()> {
         Box::pin(async move {
-            let Ok(id) = to.parse::<i64>() else {
+            let Ok((stream, id)) = target(to) else {
                 return;
             };
-            let to = format!("[{id}]");
-            let form = [("op", "start"), ("to", to.as_str())];
+            let (people, number) = (format!("[{id}]"), id.to_string());
+            let form = if stream {
+                vec![
+                    ("type", "stream"),
+                    ("op", "start"),
+                    ("stream_id", number.as_str()),
+                    ("topic", topic.unwrap_or_default()),
+                ]
+            } else {
+                vec![("op", "start"), ("to", people.as_str())]
+            };
             let _ = self.call("POST", "/api/v1/typing", |r| r.form_body(&form)).await;
         })
     }
@@ -332,14 +435,46 @@ impl ChatChannel for Zulip {
 mod tests {
     use super::*;
 
+    fn nova(id: i64) -> Me {
+        Me {
+            id,
+            email: "nova-bot@zulip.test".into(),
+            name: "Nova".into(),
+        }
+    }
+
+    #[test]
+    fn a_channel_is_a_group_with_topics_that_can_be_renamed() {
+        let said = json!({ "id": 3, "type": "message", "message": { "id": 78, "sender_id": 9, "stream_id": 12,
+            "sender_full_name": "Ada", "type": "stream", "content": "@**Nova** what now?",
+            "display_recipient": "home", "subject": "trip" } });
+        let i = parse_event(&said, &nova(1)).unwrap_or_else(|| panic!("read"));
+        assert_eq!((i.from.as_str(), i.at.sender.as_deref()), ("#12", Some("9")));
+        assert!(i.at.mentioned);
+        assert_eq!(i.at.group.and_then(|g| g.title).as_deref(), Some("home"));
+        assert_eq!(i.at.topic.map(|t| t.id).as_deref(), Some("trip"));
+        assert!(matches!(i.kind, Kind::Text { text, .. } if text == "what now?"));
+        assert!(matches!(target("#12"), Ok((true, 12))) && matches!(target("9"), Ok((false, 9))));
+
+        let mut moved = json!({ "id": 4, "type": "update_message", "message_id": 78, "edit_timestamp": 5,
+            "stream_id": 12, "orig_subject": "trip", "subject": "trip to Porto", "propagate_mode": "change_all" });
+        let i = parse_event(&moved, &nova(1)).unwrap_or_else(|| panic!("renamed"));
+        assert_eq!(i.kind, Kind::Renamed { from: "trip".into() });
+        assert_eq!(i.at.topic.map(|t| t.id).as_deref(), Some("trip to Porto"));
+        // Only some of its messages went elsewhere: the topic is still there.
+        moved["propagate_mode"] = json!("change_one");
+        assert_eq!(parse_event(&moved, &nova(1)), None);
+    }
+
     #[test]
     fn direct_messages_of_one_person_are_read_others_are_not() {
         let dm = json!({ "id": 3, "type": "message", "message": { "id": 77, "sender_id": 9,
             "sender_full_name": "Ada", "type": "private", "content": "link ABCD2345",
             "display_recipient": [{ "id": 9 }, { "id": 1 }] } });
         assert_eq!(
-            parse_event(&dm, 1),
+            parse_event(&dm, &nova(1)),
             Some(Inbound {
+                at: At::private(Some("9".into())),
                 update_id: "77".into(),
                 from: "9".into(),
                 lang: None,
@@ -349,13 +484,13 @@ mod tests {
                 }
             })
         );
-        assert_eq!(parse_event(&dm, 9), None, "its own message");
+        assert_eq!(parse_event(&dm, &nova(9)), None, "its own message");
         let mut group = dm.clone();
         group["message"]["display_recipient"] = json!([{ "id": 9 }, { "id": 1 }, { "id": 4 }]);
-        assert_eq!(parse_event(&group, 1), None);
-        let mut stream = dm.clone();
-        stream["message"]["type"] = json!("stream");
-        assert_eq!(parse_event(&stream, 1), None);
-        assert_eq!(parse_event(&json!({ "id": 4, "type": "heartbeat" }), 1), None);
+        assert_eq!(parse_event(&group, &nova(1)), None);
+        assert_eq!(
+            parse_event(&json!({ "id": 4, "type": "heartbeat" }), &nova(1)),
+            None
+        );
     }
 }

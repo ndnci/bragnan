@@ -6736,6 +6736,38 @@
         "placeholder": "按 {channel} 提供的方式",
         "invalid": "{channel} 不接受此目标。"
       }
+    },
+    "places": {
+      "title": "群组与话题",
+      "intro": "每个群组及其中的每个话题都是独立的对话，拥有相同的助手和相同的记忆。",
+      "connect": "连接群组",
+      "add": "将 {address} 添加到您在 {channel} 上的群组中。",
+      "addAccount": "将此服务器的账户添加到您在 {channel} 上的群组中。",
+      "write": "在群组中输入 {command}。",
+      "shows": "群组会在几秒钟内显示在这里。",
+      "hears": {
+        "telegram": "若要在不提及您的助手的情况下在那里得到回应，请将其机器人设为群组管理员。",
+        "discord": "若要在不提及您的助手的情况下在那里得到回应，请让此服务器的管理员在 Discord 开发者门户中开启“消息内容意图”。"
+      },
+      "everybody": "在群组中，您的助手只回答您，但群组中的每个人都可以阅读其回答：您的任务、您的日历，甚至您的文件（如果您在那里询问它们）。",
+      "unnamed": "未命名的群组",
+      "unnamedTopic": "未命名的话题",
+      "outside": "在任何话题之外",
+      "private": "在您的私聊中",
+      "since": "已连接 {date}",
+      "used": "最后消息 {date}",
+      "answers": "您的助手回答什么",
+      "all": "每条消息",
+      "allHint": "您在那里输入的所有内容。",
+      "mention": "仅在被提及时",
+      "mentionHint": "提及它、回答它或是指令的内容。",
+      "disconnect": "断开连接",
+      "disconnectConfirm": "断开 {group}？您的助手将停止在那里回答。已说的内容将保留在应用中。",
+      "disconnected": "群组已断开连接。",
+      "subjects": "每个联系人涉及您记忆中的哪个话题：",
+      "subjectOf": "您记忆中关于 {topic} 的话题",
+      "found": "为每个请求找到",
+      "foundHint": "您的助手会自动找到话题。"
     }
   },
   "apis": {
@@ -10740,7 +10772,7 @@
       },
       "telegram": {
         "name": "Telegram",
-        "about": "一个用户可私下发送消息的机器人。",
+        "about": "一个机器人，人们可以私聊、在群组和话题中向其发送消息。",
         "open": "BotFather",
         "steps": [
           "在 Telegram 中，向 @BotFather 发送 /newbot。",
@@ -10748,7 +10780,9 @@
         ],
         "bot_token": "机器人令牌",
         "webhook_secret": "Webhook 密钥",
-        "webhook_secretHint": "仅适用于可从互联网访问的服务器：Telegram 会将消息发送到该服务器，并使用此密钥进行签名（16 到 256 个字符，包括字母、数字、- 或 _）。如果留空，Bragnan 会自行向 Telegram 请求新消息，这适用于任何环境。"
+        "webhook_secretHint": "仅适用于可从互联网访问的服务器：Telegram 会将消息发送到该服务器，并使用此密钥进行签名（16 到 256 个字符，包括字母、数字、- 或 _）。如果留空，Bragnan 会自行向 Telegram 请求新消息，这适用于任何环境。",
+        "topics": "私聊中的话题",
+        "topicsHint": "在与机器人的私聊中，人们可以打开话题，每个话题都是独立的对话，通知会发送到相关话题中。如果不做更改，则保持与 BotFather 中的设置一致。"
       },
       "whatsapp": {
         "name": "WhatsApp",
@@ -10777,9 +10811,10 @@
         "about": "您通过私信与机器人交流。您需要与机器人共享一个服务器。",
         "open": "开发者门户",
         "steps": [
-          "在 Discord 开发者门户中，创建一个应用，打开 Bot 页面，然后将它的令牌复制到这里。",
-          "在“安装”部分，将机器人添加到用户所在的服务器：Discord 只允许用户与共享服务器的机器人私信。",
-          "Bragnan 自身保持与 Discord 的连接：无需从互联网访问此服务器。"
+          "在 Discord 开发者门户中，创建一个应用，打开 Bot 并将它的令牌复制到这里。",
+          "在“安装”下，将机器人添加到要使用它的人所在的服务器：Discord 只允许他们向共享服务器的机器人发送消息。",
+          "Bragnan 自身保持与 Discord 的连接：无需从互联网访问此服务器。",
+          "若要让它无需被提及即可在服务器频道中回复，请开启 Bot 下的“消息内容意图”。若不开启，它只会读取在那里提及它的内容。"
         ],
         "bot_token": "机器人令牌"
       },
@@ -10788,9 +10823,9 @@
         "about": "工作区的一个应用，用户在其“消息”选项卡中与它交流。",
         "open": "Slack 应用",
         "steps": [
-          "在 Slack 创建一个应用，并启用 Socket 模式：将生成的应用级令牌（具有 connections:write 权限）复制到这里。",
-          "在“OAuth 与权限”中，添加机器人作用域：chat:write、im:history、files:write 和 users:read，安装应用并将其机器人令牌复制到这里。",
-          "在“应用主页”中，启用“消息”选项卡。在“事件订阅”中，让机器人订阅 message.im 事件。启用“交互性”。"
+          "在 Slack 创建一个应用并开启 Socket 模式：复制它生成的应用级令牌（带有 connections:write）到此。",
+          "在 OAuth 与权限中，添加机器人的范围：chat:write、im:history、files:read、files:write 和 users:read，对于频道还需添加 app_mentions:read、channels:history、groups:history、channels:read 和 groups:read。安装应用并将它的机器人令牌复制到此。",
+          "在应用主页中，开启消息选项卡。在事件订阅中，让机器人订阅 message.im，对于频道订阅 app_mention、message.channels 和 message.groups。开启互动性。"
         ],
         "bot_token": "机器人令牌",
         "bot_tokenHint": "以 xoxb- 开头。",

@@ -6736,6 +6736,38 @@
         "placeholder": "{channel} nasıl veriyorsa",
         "invalid": "{channel} bu hedefi kabul etmiyor."
       }
+    },
+    "places": {
+      "title": "Gruplar ve konular",
+      "intro": "Her grup ve içindeki her konu, aynı asistan ve aynı bellek ile kendine ait bir sohbettir.",
+      "connect": "Bir grubu bağla",
+      "add": "{address} adresini {channel} üzerindeki grubuna ekle.",
+      "addAccount": "Bu sunucunun hesabını {channel} üzerindeki grubuna ekle.",
+      "write": "Gruba {command} yaz.",
+      "shows": "Grup birkaç saniye içinde burada görünür.",
+      "hears": {
+        "telegram": "Asistanından bahsetmeden orada yanıtlanmak için, botunu grubun yöneticisi yap.",
+        "discord": "Asistanından bahsetmeden orada yanıtlanmak için, bu sunucunun bir yöneticisi Discord Geliştirici Portalı'nda “Mesaj İçeriği Niyeti”ni açar."
+      },
+      "everybody": "Bir grupta, asistanın yalnızca sana yanıt verir, ancak oradaki herkes yanıtlarını okuyabilir: görevlerini, takvimini veya dosyalarını da, eğer orada istersen.",
+      "unnamed": "Adsız grup",
+      "unnamedTopic": "Adsız konu",
+      "outside": "Herhangi bir konunun dışında",
+      "private": "Özel sohbetinde",
+      "since": "{date} tarihinden beri bağlı",
+      "used": "Son mesaj {date}",
+      "answers": "Asistanının neyi yanıtladığı",
+      "all": "Her mesaj",
+      "allHint": "Oraya yazdığın her şey.",
+      "mention": "Yalnızca bahsedildiğinde",
+      "mentionHint": "Ondan bahseden, onu yanıtlayan veya bir komut olan şeyler.",
+      "disconnect": "Bağlantıyı kes",
+      "disconnectConfirm": "{group} bağlantısı kesilsin mi? Asistanın orada yanıt vermeyi durdurur. Söylenenler uygulamada kalır.",
+      "disconnected": "Grubun bağlantısı kesildi.",
+      "subjects": "Belleğinin hangi konusu her biriyle ilgili:",
+      "subjectOf": "{topic} için belleğinin konusu",
+      "found": "Her istek için bulundu",
+      "foundHint": "Asistanın konuyu kendisi bulur."
     }
   },
   "apis": {
@@ -10740,7 +10772,7 @@
       },
       "telegram": {
         "name": "Telegram",
-        "about": "Kişilerin özel olarak yazdığı bir bot.",
+        "about": "İnsanların özel olarak, gruplarında ve konularda yazdığı bir bot.",
         "open": "BotFather",
         "steps": [
           "Telegram'da @BotFather'a yazın ve /newbot gönderin.",
@@ -10748,7 +10780,9 @@
         ],
         "bot_token": "Bot belirteci",
         "webhook_secret": "Webhook gizli anahtarı",
-        "webhook_secretHint": "Yalnızca internetten erişilebilen bir sunucu için: Telegram daha sonra mesajları bu gizli anahtarla (16 ila 256 harf, rakam, - veya _) imzalanmış olarak sunucuya iletir. Boş olduğunda, Bragnan yeni mesajlar için Telegram'a kendisi sorar ve bu her yerde çalışır."
+        "webhook_secretHint": "Yalnızca internetten erişilebilen bir sunucu için: Telegram daha sonra mesajları bu gizli anahtarla (16 ila 256 harf, rakam, - veya _) imzalanmış olarak sunucuya iletir. Boş olduğunda, Bragnan yeni mesajlar için Telegram'a kendisi sorar ve bu her yerde çalışır.",
+        "topics": "Özel sohbetlerde konular",
+        "topicsHint": "Botla özel sohbette, insanlar her biri kendine ait bir sohbet olan konular açabilir ve bildirimler ilgili oldukları konuya gelir. Dokunulmazsa, BotFather ile ayarlandığı gibi kalır."
       },
       "whatsapp": {
         "name": "WhatsApp",
@@ -10777,9 +10811,10 @@
         "about": "Kullanıcıların doğrudan mesaj yoluyla yazdığı bir bot. Botla aynı sunucuda olmaları gerekir.",
         "open": "Geliştirici Portalı",
         "steps": [
-          "Discord Geliştirici Portalı'nda bir uygulama oluşturun, Bot bölümünü açın ve token'ını buraya kopyalayın.",
-          "Kurulum altında, botu kullanacak kişilerin bulunduğu bir sunucuya ekleyin: Discord yalnızca aynı sunucuyu paylaştıkları botlara yazmalarına izin verir.",
-          "Bragnan, Discord'a kendi başına açık bir bağlantı tutar: bu sunucuya internetten erişilmesi gerekmez."
+          "Discord Geliştirici Portalı'nda bir uygulama oluşturun, Bot'u açın ve token'ını buraya kopyalayın.",
+          "Kurulum altında, botu kullanacak kişilerin bulunduğu bir sunucuya ekleyin: Discord, yalnızca aynı sunucuyu paylaştıkları bir bota yazmalarına izin verir.",
+          "Bragnan, Discord'a kendi başına açık bir bağlantı tutar: bu sunucuya internetten hiçbir şeyin ulaşması gerekmez.",
+          "Bir sunucunun kanallarında bahsedilmeden yanıt vermesini sağlamak için, Bot altında Mesaj İçeriği Niyeti'ni açın. Bu olmadan, yalnızca orada kendisinden bahsedenleri okur."
         ],
         "bot_token": "Bot token'ı"
       },
@@ -10788,9 +10823,9 @@
         "about": "Çalışma alanınızın, kullanıcıların Mesajlar sekmesine yazdığı bir uygulaması.",
         "open": "Slack uygulamaları",
         "steps": [
-          "Slack'te bir uygulama oluşturun ve Soket Modu'nu etkinleştirin: oluşturulan uygulama düzeyindeki token'ı (connections:write izniyle) buraya kopyalayın.",
-          "OAuth ve İzinler'de chat:write, im:history, files:write ve users:read bot kapsamlarını ekleyin, uygulamayı yükleyin ve bot token'ını buraya kopyalayın.",
-          "Uygulama Ana Sayfası'nda Mesajlar sekmesini etkinleştirin. Olay Abonelikleri'nde botu message.im olayına abone yapın. Etkileşimliliği etkinleştirin."
+          "Slack'te bir uygulama oluşturun ve Soket Modu'nu açın: oluşturduğu, connections:write ile uygulama düzeyinde token'ı buraya kopyalayın.",
+          "OAuth ve İzinler'de, chat:write, im:history, files:read, files:write ve users:read bot kapsamlarını ve kanallar için app_mentions:read, channels:history, groups:history, channels:read ve groups:read kapsamlarını ekleyin. Uygulamayı yükleyin ve bot token'ını buraya kopyalayın.",
+          "Uygulama Ana Sayfası'nda Mesajlar sekmesini açın. Olay Abonelikleri'nde, botu message.im'e ve kanallar için app_mention, message.channels ve message.groups'a abone yapın. Etkileşimliliği açın."
         ],
         "bot_token": "Bot token'ı",
         "bot_tokenHint": "xoxb- ile başlar.",

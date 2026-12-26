@@ -6736,6 +6736,38 @@
         "placeholder": "Wie von {channel} angegeben",
         "invalid": "{channel} akzeptiert dieses Ziel nicht."
       }
+    },
+    "places": {
+      "title": "Gruppen und Themen",
+      "intro": "Jede Gruppe und jedes Thema darin ist eine eigene Unterhaltung mit demselben Assistenten und demselben Gedächtnis.",
+      "connect": "Eine Gruppe verbinden",
+      "add": "Füge {address} zu deiner Gruppe auf {channel} hinzu.",
+      "addAccount": "Füge das Konto dieses Servers zu deiner Gruppe auf {channel} hinzu.",
+      "write": "Schreibe {command} in die Gruppe.",
+      "shows": "Die Gruppe erscheint hier innerhalb weniger Sekunden.",
+      "hears": {
+        "telegram": "Um dort beantwortet zu werden, ohne deinen Assistenten zu erwähnen, mache seinen Bot zum Administrator der Gruppe.",
+        "discord": "Um dort beantwortet zu werden, ohne deinen Assistenten zu erwähnen, schaltet ein Administrator dieses Servers die „Message Content Intent“-Option im Discord Developer Portal ein."
+      },
+      "everybody": "In einer Gruppe antwortet dein Assistent nur dir, aber alle dort können seine Antworten lesen: auch deine Aufgaben, deinen Kalender oder deine Dateien, wenn du dort danach fragst.",
+      "unnamed": "Gruppe ohne Namen",
+      "unnamedTopic": "Thema ohne Namen",
+      "outside": "Außerhalb jedes Themas",
+      "private": "In deinem privaten Chat",
+      "since": "Verbunden {date}",
+      "used": "Letzte Nachricht {date}",
+      "answers": "Was dein Assistent beantwortet",
+      "all": "Jede Nachricht",
+      "allHint": "Alles, was du dort schreibst.",
+      "mention": "Nur wenn erwähnt",
+      "mentionHint": "Was es erwähnt, beantwortet oder ein Befehl ist.",
+      "disconnect": "Trennen",
+      "disconnectConfirm": "{group} trennen? Dein Assistent antwortet dort nicht mehr. Was gesagt wurde, bleibt in der App.",
+      "disconnected": "Gruppe getrennt.",
+      "subjects": "Über welches Thema deines Gedächtnisses jedes handelt:",
+      "subjectOf": "Thema deines Gedächtnisses für {topic}",
+      "found": "Für jede Anfrage gefunden",
+      "foundHint": "Dein Assistent findet das Thema selbstständig."
     }
   },
   "apis": {
@@ -10740,7 +10772,7 @@
       },
       "telegram": {
         "name": "Telegram",
-        "about": "Ein Bot, dem man privat schreibt.",
+        "about": "Ein Bot, dem Leute privat, in ihren Gruppen und in Themen schreiben.",
         "open": "BotFather",
         "steps": [
           "Schreibe in Telegram an @BotFather und sende /newbot.",
@@ -10748,7 +10780,9 @@
         ],
         "bot_token": "Bot-Token",
         "webhook_secret": "Webhook-Geheimnis",
-        "webhook_secretHint": "Nur für einen Server, der aus dem Internet erreichbar ist: Telegram stellt ihm die Nachrichten dann zu, mit diesem Geheimnis signiert (16 bis 256 Buchstaben, Ziffern, - oder _). Leer fragt Bragnan selbst bei Telegram nach neuen Nachrichten, was überall funktioniert."
+        "webhook_secretHint": "Nur für einen Server, der aus dem Internet erreichbar ist: Telegram stellt ihm die Nachrichten dann zu, mit diesem Geheimnis signiert (16 bis 256 Buchstaben, Ziffern, - oder _). Leer fragt Bragnan selbst bei Telegram nach neuen Nachrichten, was überall funktioniert.",
+        "topics": "Themen in privaten Chats",
+        "topicsHint": "Im privaten Chat mit dem Bot können Leute Themen eröffnen, jedes eine eigene Unterhaltung, und Benachrichtigungen kommen in dem Thema an, um das es geht. Unverändert bleibt es so, wie mit BotFather eingestellt."
       },
       "whatsapp": {
         "name": "WhatsApp",
@@ -10777,9 +10811,10 @@
         "about": "Ein Bot, dem Leute in Direktnachrichten schreiben. Sie müssen einen Server mit ihm teilen.",
         "open": "Entwicklerportal",
         "steps": [
-          "Erstelle im Discord-Entwicklerportal eine Anwendung, öffne Bot und kopiere dessen Token hierher.",
-          "Füge unter Installation den Bot zu einem Server hinzu, auf dem sich die Personen befinden, die ihn nutzen werden: Discord erlaubt ihnen nur, einem Bot zu schreiben, mit dem sie einen Server teilen.",
-          "Bragnan hält selbst eine Verbindung zu Discord offen: Es muss nichts aus dem Internet an diesen Server gelangen."
+          "Erstelle im Discord Developer Portal eine Anwendung, öffne Bot und kopiere dessen Token hierher.",
+          "Füge unter Installation den Bot zu einem Server hinzu, auf dem sich die Leute befinden, die ihn nutzen werden: Discord erlaubt ihnen nur, einem Bot zu schreiben, mit dem sie einen Server teilen.",
+          "Bragnan hält selbst eine Verbindung zu Discord offen: nichts muss von außen an diesen Server gelangen.",
+          "Um es in den Kanälen eines Servers antworten zu lassen, ohne erwähnt zu werden, aktiviere Message Content Intent unter Bot. Ohne diese liest es nur, was es dort erwähnt."
         ],
         "bot_token": "Bot-Token"
       },
@@ -10788,9 +10823,9 @@
         "about": "Eine App deines Workspace, der Leute im Reiter „Messages“ schreiben.",
         "open": "Slack-Apps",
         "steps": [
-          "Erstelle eine App bei Slack und aktiviere den Socket-Modus: Kopiere das dadurch erstellte App-Level-Token mit connections:write hierher.",
-          "Füge unter OAuth & Permissions die Bot-Berechtigungen chat:write, im:history, files:write und users:read hinzu, installiere die App und kopiere deren Bot-Token hierher.",
-          "Aktiviere unter App Home den Reiter „Messages“. Abonniere unter Event Subscriptions den Bot für message.im. Aktiviere Interactivity."
+          "Erstelle eine App bei Slack und aktiviere den Socket-Modus: kopiere das dadurch erstellte App-Level-Token mit connections:write hierher.",
+          "Füge unter OAuth & Permissions die Bot-Bereiche chat:write, im:history, files:read, files:write und users:read hinzu, und für Kanäle app_mentions:read, channels:history, groups:history, channels:read und groups:read. Installiere die App und kopiere ihren Bot-Token hierher.",
+          "Aktiviere unter App Home den Reiter Nachrichten. Abonniere unter Event Subscriptions den Bot für message.im und für Kanäle für app_mention, message.channels und message.groups. Aktiviere Interaktivität."
         ],
         "bot_token": "Bot-Token",
         "bot_tokenHint": "Beginnt mit xoxb-.",

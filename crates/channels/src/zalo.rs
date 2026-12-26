@@ -27,6 +27,8 @@ pub static ABOUT: About = About {
     stop: "unlink",
     slash: "",
     files: true,
+    groups: false,
+    topics: "",
     window_hours: None,
     // The free plan allows a few thousand messages a month.
     batches: true,
@@ -112,6 +114,7 @@ impl Zalo {
             }
         };
         Some(Inbound {
+            at: crate::At::default(),
             update_id: id.to_owned(),
             from: from.to_owned(),
             lang: None,
@@ -255,6 +258,7 @@ mod tests {
         assert_eq!(
             Zalo::parse(&event("PRIVATE")),
             Some(Inbound {
+                at: crate::At::default(),
                 update_id: "2d758cb5e222177a4e35".into(),
                 from: "6ede9afa66b88fe6d6a9".into(),
                 lang: None,

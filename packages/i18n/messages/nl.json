@@ -6736,6 +6736,38 @@
         "placeholder": "Zoals {channel} het aangeeft",
         "invalid": "{channel} accepteert deze bestemming niet."
       }
+    },
+    "places": {
+      "title": "Groepen en onderwerpen",
+      "intro": "Elke groep en elk onderwerp daarin is een eigen gesprek, met dezelfde assistent en hetzelfde geheugen.",
+      "connect": "Een groep koppelen",
+      "add": "Voeg {address} toe aan je groep op {channel}.",
+      "addAccount": "Voeg het account van deze server toe aan je groep op {channel}.",
+      "write": "Schrijf {command} in de groep.",
+      "shows": "De groep verschijnt hier binnen enkele seconden.",
+      "hears": {
+        "telegram": "Om daar te worden beantwoord zonder je assistent te vermelden, maak je de bot beheerder van de groep.",
+        "discord": "Om daar te worden beantwoord zonder je assistent te vermelden, schakelt een beheerder van deze server 'Message Content Intent' in in de Discord Developer Portal."
+      },
+      "everybody": "In een groep antwoordt je assistent alleen aan jou, maar iedereen daar kan de antwoorden lezen: ook je taken, agenda of bestanden, als je erom vraagt.",
+      "unnamed": "Groep zonder naam",
+      "unnamedTopic": "Onderwerp zonder naam",
+      "outside": "Buiten elk onderwerp",
+      "private": "In je privéchat",
+      "since": "Verbonden {date}",
+      "used": "Laatste bericht {date}",
+      "answers": "Wat je assistent beantwoordt",
+      "all": "Elk bericht",
+      "allHint": "Alles wat je daar schrijft.",
+      "mention": "Alleen bij vermelding",
+      "mentionHint": "Wat hem vermeldt, beantwoordt of een commando is.",
+      "disconnect": "Ontkoppelen",
+      "disconnectConfirm": "{group} ontkoppelen? Je assistent stopt met antwoorden daar. Wat er is gezegd blijft in de app.",
+      "disconnected": "Groep ontkoppeld.",
+      "subjects": "Over welk onderwerp van je geheugen elk gaat:",
+      "subjectOf": "Onderwerp van je geheugen voor {topic}",
+      "found": "Gevonden voor elk verzoek",
+      "foundHint": "Je assistent vindt het onderwerp zelf."
     }
   },
   "apis": {
@@ -10740,7 +10772,7 @@
       },
       "telegram": {
         "name": "Telegram",
-        "about": "Een bot waarmee mensen privé communiceren.",
+        "about": "Een bot waar mensen naar schrijven, privé, in hun groepen en in onderwerpen.",
         "open": "BotFather",
         "steps": [
           "Schrijf in Telegram naar @BotFather en stuur /newbot.",
@@ -10748,7 +10780,9 @@
         ],
         "bot_token": "Bot-token",
         "webhook_secret": "Webhook-geheim",
-        "webhook_secretHint": "Alleen voor een server die bereikbaar is vanaf internet: Telegram levert dan berichten af, ondertekend met dit geheim (16 tot 256 letters, cijfers, - of _). Leeg gelaten vraagt Bragnan zelf nieuwe berichten aan Telegram, wat overal werkt."
+        "webhook_secretHint": "Alleen voor een server die bereikbaar is vanaf internet: Telegram levert dan berichten af, ondertekend met dit geheim (16 tot 256 letters, cijfers, - of _). Leeg gelaten vraagt Bragnan zelf nieuwe berichten aan Telegram, wat overal werkt.",
+        "topics": "Onderwerpen in privégesprekken",
+        "topicsHint": "In het privégesprek met de bot kunnen mensen onderwerpen openen, elk een eigen gesprek, en meldingen komen in het onderwerp waar ze over gaan. Onaangeroerd blijft het zoals ingesteld met BotFather."
       },
       "whatsapp": {
         "name": "WhatsApp",
@@ -10777,9 +10811,10 @@
         "about": "Een bot waar mensen naar schrijven in directe berichten. Ze moeten er een server mee delen.",
         "open": "Ontwikkelaarsportaal",
         "steps": [
-          "Maak in het Discord-ontwikkelaarsportaal een applicatie aan, open Bot en kopieer de token hier.",
-          "Voeg onder Installatie de bot toe aan een server waar de gebruikers in zitten: Discord laat hen alleen schrijven naar een bot waarmee ze een server delen.",
-          "Bragnan houdt zelf een verbinding met Discord open: er hoeft niets vanaf internet naar deze server te komen."
+          "Maak in de Discord Developer Portal een applicatie aan, open Bot en kopieer de token hier.",
+          "Voeg onder Installatie de bot toe aan een server waar de mensen die hem gaan gebruiken in zitten: Discord staat alleen toe dat ze schrijven naar een bot waarmee ze een server delen.",
+          "Bragnan houdt zelf een verbinding met Discord open: er hoeft niets deze server te bereiken vanaf het internet.",
+          "Om te laten antwoorden in de kanalen van een server zonder vermelding, schakel je Message Content Intent in onder Bot. Zonder dat leest het alleen wat hem daar vermeldt."
         ],
         "bot_token": "Bot-token"
       },
@@ -10788,9 +10823,9 @@
         "about": "Een app van je werkruimte waar mensen naar schrijven in het tabblad Berichten.",
         "open": "Slack-apps",
         "steps": [
-          "Maak een app aan in Slack en schakel Socket-modus in: kopieer de app-level token die het maakt, met connections:write, hier.",
-          "Voeg onder OAuth & Permissions de bot-scopes chat:write, im:history, files:write en users:read toe, installeer de app en kopieer de bot-token hier.",
-          "Zet in App Home het tabblad Berichten aan. Abonneer onder Event Subscriptions de bot op message.im. Schakel Interactiviteit in."
+          "Maak een app aan in Slack en schakel Socket Mode in: kopieer het app-level token dat het maakt, met connections:write, hier.",
+          "Voeg in OAuth & Permissions de bot-scopes chat:write, im:history, files:read, files:write en users:read toe, en voor kanalen app_mentions:read, channels:history, groups:history, channels:read en groups:read. Installeer de app en kopieer de bot-token hier.",
+          "Schakel in App Home het tabblad Berichten in. Abonneer in Event Subscriptions de bot op message.im, en voor kanalen op app_mention, message.channels en message.groups. Schakel Interactivity in."
         ],
         "bot_token": "Bot-token",
         "bot_tokenHint": "Begint met xoxb-.",
