@@ -12144,6 +12144,7 @@
       "automations_tick": "예약된 자동화 시작",
       "browser": "어시스턴트 브라우저",
       "calendar_sync": "캘린더 동기화",
+      "chat_receive": "채팅 앱에서 전송된 파일",
       "domains_recheck": "도메인 확인 중",
       "files_migrate": "파일을 다른 저장소로 이동",
       "files_purge": "휴지통 비우기",

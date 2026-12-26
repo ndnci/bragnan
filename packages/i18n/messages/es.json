@@ -12144,6 +12144,7 @@
       "automations_tick": "Iniciar las automatizaciones pendientes",
       "browser": "Navegador del asistente",
       "calendar_sync": "Sincronización de calendario",
+      "chat_receive": "Archivos enviados desde una app de chat",
       "domains_recheck": "Verificar los dominios",
       "files_migrate": "Mover archivos a otro almacenamiento",
       "files_purge": "Vaciar la papelera",

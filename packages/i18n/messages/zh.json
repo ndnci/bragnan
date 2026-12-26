@@ -12144,6 +12144,7 @@
       "automations_tick": "启动到期的自动化任务",
       "browser": "助手浏览器",
       "calendar_sync": "日历同步",
+      "chat_receive": "从聊天应用接收的文件",
       "domains_recheck": "检查域名",
       "files_migrate": "移动文件到其他存储",
       "files_purge": "清空回收站",

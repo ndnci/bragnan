@@ -12144,6 +12144,7 @@
       "automations_tick": "Vadesi gelen otomasyonları başlatma",
       "browser": "Asistanın tarayıcısı",
       "calendar_sync": "Takvim senkronizasyonu",
+      "chat_receive": "Bir sohbet uygulamasından gönderilen dosyalar",
       "domains_recheck": "Alan adlarını kontrol etme",
       "files_migrate": "Dosyaları başka bir depolama alanına taşıma",
       "files_purge": "Çöpü boşaltma",

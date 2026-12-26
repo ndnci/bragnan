@@ -12144,6 +12144,7 @@
       "automations_tick": "Starter automatiseringene som skal kjøres",
       "browser": "Nettleser for assistenten",
       "calendar_sync": "Kalendersynkronisering",
+      "chat_receive": "Filer sendt fra en chat-app",
       "domains_recheck": "Sjekker domenene",
       "files_migrate": "Flytter filer til en annen lagring",
       "files_purge": "Tømmer papirkurven",
