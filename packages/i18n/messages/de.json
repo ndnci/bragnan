@@ -4079,6 +4079,7 @@
       "promptHelp": "Läuft wie eine Nachricht von dir, mit deinen Berechtigungen; heikle Aktionen fragen weiterhin vorher.",
       "title": "Titel",
       "titleHelp": "'{date}' wird zum Datum der Ausführung.",
+      "rowHelp": "Der Name einer Spalte in geschweiften Klammern, wie '{Company}', wird zu dem, was die Zeile dort sagt, im Titel und im Text.",
       "notes": "Notizen",
       "body": "Nachricht",
       "priority": "Priorität",

@@ -4079,6 +4079,7 @@
       "promptHelp": "Sizin mesajınız kimi, sizin icazələrinizlə işləyir; həssas əməliyyatlar hələ də əvvəlcə soruşur.",
       "title": "Başlıq",
       "titleHelp": "'{date}' icranın tarixinə çevrilir.",
+      "rowHelp": "Mötərizədə olan sütun adı, məsələn '{Company}', sətirdə, başlıqda və mətndə deyilənə çevrilir.",
       "notes": "Qeydlər",
       "body": "Mesaj",
       "priority": "Prioritet",

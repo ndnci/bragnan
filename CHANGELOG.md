@@ -55,7 +55,8 @@ its Conventional Commits.
 - **Look at a table as cards in columns, a calendar or a chart**, and keep it on your home screen with its number.
 - **Import a file**: CSV, Excel, or what Notion, Airtable and Google Sheets export. What each column holds is guessed, you correct it before
   anything is made, and the lines that could not be kept are shown.
-- **A table can start an automation**: when a row is added, or when a column takes a value.
+- **A table can start an automation**: when a row is added, or when a column takes a value. The task it makes can say what the row
+  says: `Answer {Company}`.
 - In the terminal: `bragnan tables`, to see them, add and change rows, import a file and take one out.
 - In the phone app, under **More**: find rows by words or by their state, add one, change it.
 
