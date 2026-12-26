@@ -1929,6 +1929,28 @@
         "folder_to_bring": "Mappe, der skal hentes",
         "command": "Kommando",
         "command_input": "Hvad kommandoen modtager",
+        "automation": "Automatisering",
+        "name_now": "Navn nu",
+        "goal_now": "Mål nu",
+        "goal_new": "Nyt mål",
+        "prompt_now": "Anmodning nu",
+        "prompt_new": "Ny anmodning",
+        "title_now": "Titel nu",
+        "notes_now": "Noter nu",
+        "notes_new": "Nye noter",
+        "text_now": "Tekst nu",
+        "schedule_now": "Plan nu",
+        "schedule_new": "Ny plan",
+        "run_at_now": "Dato nu",
+        "run_at_new": "Ny dato",
+        "timezone_now": "Tidszone nu",
+        "timezone_new": "Ny tidszone",
+        "next_runs": "Næste kørsler",
+        "turned_on": "Tændt igen",
+        "paused": "Pauseret",
+        "name_new": "Nyt navn",
+        "title_new": "Ny titel",
+        "text_new": "Ny tekst",
         "browser": "Browser",
         "site": "Websted",
         "page_to_open": "Side, der skal åbnes",
@@ -3890,7 +3912,8 @@
         "digestInfo": "Én besked om dagen kl. {hour} med alt nyt, i stedet for én pr. hændelse.",
         "silentInfo": "Kun gemt her: ingen notifikation på din telefon, chats eller e-mail.",
         "hour": "Tidspunkt for opsummeringen"
-      }
+      },
+      "askAutomation": "Bed om en ændring"
     },
     "reminders": {
       "new": "Ny påmindelse",
@@ -4126,7 +4149,7 @@
       "promptHelp": "Kører som en besked fra dig med dine tilladelser; følsomme handlinger spørger stadig først.",
       "title": "Titel",
       "titleHelp": "'{date}' bliver datoen for kørslen.",
-      "rowHelp": "Navnet på en kolonne i krøllede parenteser, f.eks. '{Company}', bliver til det, rækken siger der, i titlen og i teksten.",
+      "rowHelp": "Navnet på en kolonne i krøllede parenteser, f.eks. '{Virksomhed}', bliver til det, rækken siger der, i titlen og i teksten.",
       "notes": "Noter",
       "body": "Besked",
       "priority": "Prioritet",
@@ -4290,13 +4313,24 @@
       "newVersionTitle": "“{name}”: godkend version {version}?",
       "waiting": "Venter på dig",
       "waitingInfo": "Intet nyt kører, før du godkender. Indtil da fortsætter den allerede godkendte version, hvis nogen, med at køre.",
-      "approveHint": "Godkendelse lader dette program køre efter sin tidsplan, nå kun disse websteder og vække Bragnan som skrevet ovenfor. Hver ændring spørger dig igen.",
+      "approveHint": "Godkendelse lader dette program køre efter dets tidsplan, nå kun disse websteder og vække Bragnan som beskrevet ovenfor. Hver ændring spørger dig igen, medmindre du vælger Altid.",
       "approve": "Godkend",
+      "approvedAlways": "Godkendt. De næste versioner kører uden at spørge dig, inden for disse grænser.",
+      "alwaysStillAsks": "Du lader nye versioner køre uden at spørge. Denne spørger stadig: den går længere end den version, du godkendte, eller dens test er ikke bestået.",
+      "longer": {
+        "label": "Også for de næste versioner",
+        "once": "Denne version",
+        "onceAbout": "Den næste spørger dig igen.",
+        "always": "Altid, for denne automatisering",
+        "alwaysAbout": "De næste versioner kører, når deres test er bestået, så længe de ikke når andre websteder, vækker Bragnan ikke oftere og ikke får yderligere tilladelser. Ellers bliver du spurgt. Du kan trække det tilbage på automatiseringens side."
+      },
+      "always": "Nye versioner kører uden at spørge",
+      "alwaysAbout": "Kun når deres test er bestået, uden andre websteder, ikke flere vækninger og ingen andre tilladelser end den version, der kører. Ellers bliver du spurgt.",
       "decline": "Afvis",
       "runNotApproved": "Godkend dets program først.",
       "version": "Program, version {version}",
       "runs": "Kører",
-      "runsInfo": "Dette er den version, der kører. En ny version erstatter den kun, når du godkender den.",
+      "runsInfo": "Dette er den version, der kører. En ny version erstatter den, når du godkender den, eller af sig selv, hvis du har tilladt det nedenfor.",
       "nothingApproved": "Intet program er godkendt: denne automatisering kører ikke."
     },
     "templates": {
@@ -4352,6 +4386,48 @@
       "ticked": "Afkrydset",
       "unticked": "Ikke afkrydset",
       "quiet": "Rækker skrevne af en automatisering, eller importerede fra en fil, starter intet."
+    },
+    "ask": {
+      "button": "Bed om en ændring",
+      "named": "Bed om en ændring af {name}",
+      "title": "Hvad skal ændres i “{name}”?",
+      "bar": "Noget galt, eller en idé til at gøre det bedre? Bragnan kender allerede denne automatisering og dens seneste kørsler.",
+      "about": "Vælg, eller sig det med dine egne ord. Bragnan kender allerede denne automatisering, dens indstillinger og dens seneste kørsler, og viser dig hver ændring, før den foretages.",
+      "failed": "Den seneste kørsel mislykkedes",
+      "failedAbout": "Bragnan kan finde ud af hvorfor og foreslå en reparation. Den viser dig hver ændring, før den foretages.",
+      "repair": "Bed om en reparation",
+      "repairAbout": "Bragnan finder ud af, hvorfor denne kørsel mislykkedes, og foreslår en reparation. Du godkender hver ændring.",
+      "other": "Bed om noget andet",
+      "ideasLabel": "Hvad der oftest bliver spurgt om",
+      "ideas": {
+        "repair": {
+          "name": "Reparer den",
+          "about": "Find ud af, hvorfor den seneste kørsel mislykkedes, og ret det."
+        },
+        "clearer": {
+          "name": "Kortere beskeder",
+          "about": "Kun det, der betyder noget, på få linjer."
+        },
+        "calmer": {
+          "name": "Mindre ofte",
+          "about": "Foreslå en roligere plan, ud fra hvad de seneste kørsler bragte."
+        },
+        "better": {
+          "name": "Gør det bedre",
+          "about": "Se på de seneste kørsler, og foreslå, hvad der ville gøre det mere nyttigt."
+        }
+      },
+      "requests": {
+        "repair": "Reparer min automatisering “{name}”: find ud af, hvorfor dens seneste kørsel mislykkedes, og ret det.",
+        "repairRun": "Reparer min automatisering “{name}”: dens kørsel den {when} mislykkedes. Find ud af hvorfor, og ret det.",
+        "clearer": "Beskederne fra min automatisering “{name}” er for lange: gør dem kortere, med kun det, der betyder noget.",
+        "calmer": "Min automatisering “{name}” kører for ofte: foreslå en roligere plan, ud fra hvad dens seneste kørsler bragte.",
+        "better": "Se på de seneste kørsler af min automatisering “{name}”, og foreslå, hvad der ville gøre den mere nyttig."
+      },
+      "words": "Med dine egne ord",
+      "example": "For eksempel: skriv til mig kun på hverdage, og tilføj prisen fra sidste uge.",
+      "send": "Bed Bragnan",
+      "noModel": "Tilslut en model først: Bragnan har brug for en for at svare."
     },
     "service": {
       "service": "Tjeneste",
@@ -11014,6 +11090,8 @@
       "save_rows": "Skriv rækker i en tabel",
       "delete_rows": "Slet rækker i en tabel",
       "change_table": "Opret eller rediger en tabel",
+      "read_automation": "Læs en automation",
+      "change_automation": "Ændr en automation",
       "my_browser_read": "Læs sider i min browser",
       "my_browser_act": "Udfør handling i min browser"
     },
@@ -11165,6 +11243,8 @@
       "save_rows": "Tilføjer rækker til en tabel eller ændrer dem, uden at tilføje en to gange.",
       "delete_rows": "Sletter rækker i en tabel permanent.",
       "change_table": "Opretter en tabel for dig, eller ændrer dens navn og dens kolonner.",
+      "read_automation": "Læser en af dine automationer med dens sidste kørsler for at finde ud af, hvorfor den fejler, eller hvordan den kan gøres bedre.",
+      "change_automation": "Ændrer en af dine automationer, efter du har godkendt det.",
       "my_browser_read": "Åbner og læser sider i din egen browser, på de websteder, du har tilladt der.",
       "my_browser_act": "Trykker, skriver og vælger i siderne i din egen browser, på de websteder, hvor du har tilladt det."
     },
@@ -11316,6 +11396,8 @@
       "save_rows": "Tilføjer rækker til en af dine tabeller, eller ændrer dem, der er der: alle sammen, eller ingen hvis én er forkert. En række, der allerede er der, ændres i stedet for at blive tilføjet igen. Hver ændring forbliver i rækkens historik, med den anmodning, der lavede den. I et delt rum ser de andre det. En adgangskode eller en nøgle afvises.",
       "delete_rows": "Sletter rækker i en tabel permanent, med deres historik: de kan ikke bringes tilbage. Du ser navnene på rækkerne først. Kolonnerne og selve tabellen slettes kun af dig, på deres skærm.",
       "change_table": "Opretter en ny tabel med de kolonner, der passer til det, du følger, eller ændrer en: dens navn, dens kolonner, deres valg. Det tømmer aldrig en celle og sletter aldrig en kolonne eller en tabel: det gør du på deres skærm.",
+      "read_automation": "Læser en af dine automatiseringer: dens indstillinger, dens program, hvordan dens seneste kørsler endte, og hvad de svarede eller udskrev. Det ændrer intet.",
+      "change_automation": "Ændrer navnet, anmodningen eller tidspunktet for en automatisering, eller pauserer den og tænder den igen. Du ser, hvad den var, og hvad den bliver, og godkender hver ændring, før den foretages. Den godkender aldrig et program.",
       "my_browser_read": "Viser fanerne, der viser et websted, du har tilladt, åbner en side på et sådant websted i en ny fane og læser dens tekst. Det er din egen browser: webstedet kender dig, som når du besøger det. Kun de websteder, du valgte i Bragnan-udvidelsen; den ser ikke dine andre faner, din historik eller dine cookies. Den spørger dig, som du valgte for hvert websted, der eller i Bragnan, og dit ja gælder for den anmodning, højst {$computerLookMinutes} minutter. Den læser aldrig, hvad der står i et felt til en adgangskode, en kode eller et betalingskort.",
       "my_browser_act": "Trykker på en knap, udfylder et felt, vælger i en liste, ruller eller går tilbage på en side i din egen browser, én ting ad gangen, og læser siden efter hver handling. Kun på de websteder, hvor du har tilladt det, i Bragnan-udvidelsen. Den spørger altid: dit ja, i browseren eller i Bragnan, gælder for den anmodning og det websted, højst {$computerLookMinutes} minutter, og dækker alt, hvad den gør der for det. Hvad du kan gøre på det websted, kan den også gøre: sende, købe eller slette. En ramme omkring siden viser, når den arbejder, med en knap til at stoppe den. Den udfylder aldrig en adgangskode, en kode eller et betalingskort, og sender aldrig en formular, der indeholder sådan noget: den del gør du."
     }

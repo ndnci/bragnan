@@ -10,6 +10,7 @@
 //! - [`toolset`] and [`tiering`]: which tools and which model a request gets (ADR-0012).
 
 pub mod about;
+pub mod about_automation;
 pub mod activity;
 pub mod alone;
 pub mod answer_apps;

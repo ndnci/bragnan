@@ -9,6 +9,7 @@ use axum::{
     extract::{Path, Query, State},
     http::{HeaderMap, StatusCode},
 };
+use bragnan_agent::runs::{self, StartRun};
 use bragnan_agent::sign_ins::{self, SignIn};
 use bragnan_automations::script::{self as scripts, Version};
 use bragnan_automations::{
@@ -24,6 +25,7 @@ use uuid::Uuid;
 use crate::{
     auth::Authed,
     error::{ApiResult, Problem},
+    routes::runs::CreatedRun,
     state::AppState,
 };
 
@@ -165,6 +167,55 @@ pub async fn set_paused(
     let a = automations::set_paused(&mut tx, id, req.paused, OffsetDateTime::now_utc()).await?;
     tx.commit().await.map_err(db_err)?;
     Ok(Json(a))
+}
+
+/// The longest message about an automation.
+const ASKED: usize = 4_000;
+
+#[derive(Deserialize, ToSchema)]
+pub struct AskAboutAutomation {
+    /// What to repair or to change, in the person's words. Which automation it is, its settings and its last runs are
+    /// already known to the assistant.
+    #[schema(min_length = 1, max_length = 4000)]
+    pub text: String,
+}
+
+/// Asks the assistant to repair or to change this automation (ADR-0187): a request in a conversation of its own, about it.
+/// Each change is approved by the person before it is made.
+#[utoipa::path(post, operation_id = "askAboutAutomation", path = "/api/v1/automations/{id}/ask", tag = "automations",
+    params(("id" = Uuid, Path)), request_body = AskAboutAutomation,
+    responses((status = 201, body = CreatedRun), (status = 403, body = Problem), (status = 404, body = Problem),
+        (status = 422, body = Problem), (status = 429, body = Problem)))]
+pub async fn ask(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Json(req): Json<AskAboutAutomation>,
+) -> ApiResult<(StatusCode, Json<CreatedRun>)> {
+    if req.text.trim().is_empty() || req.text.chars().count() > ASKED {
+        return Err(Error::field("text", "invalid").into());
+    }
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    automations::get(&mut tx, id).await?;
+    tx.commit().await.map_err(db_err)?;
+    let (run, message) = runs::start(
+        &state.db,
+        ctx.scope(),
+        StartRun {
+            text: req.text,
+            new_topic: true,
+            about_automation: Some(id),
+            ..StartRun::default()
+        },
+    )
+    .await?;
+    Ok((
+        StatusCode::CREATED,
+        Json(CreatedRun {
+            run: run.into(),
+            message: message.into(),
+        }),
+    ))
 }
 
 #[utoipa::path(post, operation_id = "runAutomationNow", path = "/api/v1/automations/{id}/run", tag = "automations",
@@ -377,19 +428,54 @@ pub async fn script_versions(
     Ok(Json(all))
 }
 
+#[derive(Deserialize, utoipa::IntoParams)]
+#[into_params(parameter_in = Query)]
+pub struct ApproveScript {
+    /// The next versions run without asking, within what is approved here.
+    #[serde(default)]
+    pub always: bool,
+}
+
 /// The person approves a version of the program, with its sites and permissions: it runs from now
 /// on. Only from a person's session; no tool can do it.
 #[utoipa::path(post, operation_id = "approveAutomationScript",
     path = "/api/v1/automations/{id}/script/{version_id}/approve", tag = "automations",
-    params(("id" = Uuid, Path), ("version_id" = Uuid, Path)),
+    params(("id" = Uuid, Path), ("version_id" = Uuid, Path), ApproveScript),
     responses((status = 200, body = Automation), (status = 404, body = Problem), (status = 409, body = Problem)))]
 pub async fn approve_script(
     State(state): State<AppState>,
     Authed(ctx): Authed,
     Path((id, version_id)): Path<(Uuid, Uuid)>,
+    Query(q): Query<ApproveScript>,
 ) -> ApiResult<Json<Automation>> {
     let mut tx = state.db.scoped(ctx.scope()).await?;
-    let a = scripts::approve(&mut tx, ctx.scope(), id, version_id, OffsetDateTime::now_utc()).await?;
+    let mut a = scripts::approve(&mut tx, ctx.scope(), id, version_id, OffsetDateTime::now_utc()).await?;
+    if q.always {
+        a = scripts::set_always(&mut tx, ctx.scope(), id, true).await?;
+    }
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(a))
+}
+
+#[derive(Deserialize, utoipa::ToSchema)]
+#[schema(as = AutomationScriptAlways)]
+pub struct ScriptAlways {
+    pub always: bool,
+}
+
+/// The person lets the next versions of the program run without asking them, or takes it back. A
+/// version whose test failed, or that goes further than the one approved, still waits for them.
+#[utoipa::path(put, operation_id = "setAutomationScriptAlways", path = "/api/v1/automations/{id}/script/always",
+    tag = "automations", params(("id" = Uuid, Path)), request_body = ScriptAlways,
+    responses((status = 200, body = Automation), (status = 404, body = Problem), (status = 409, body = Problem)))]
+pub async fn set_script_always(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Json(req): Json<ScriptAlways>,
+) -> ApiResult<Json<Automation>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let a = scripts::set_always(&mut tx, ctx.scope(), id, req.always).await?;
     tx.commit().await.map_err(db_err)?;
     Ok(Json(a))
 }

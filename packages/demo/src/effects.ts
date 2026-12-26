@@ -709,6 +709,8 @@ export const EFFECTS: Record<string, Effect> = {
   })),
   "PUT /api/v1/automations/{id}/paused": (s, w) =>
     s.change(w.params.id!, { status: w.input.paused === true ? "paused" : "active" })[0] ?? REFUSED,
+  "PUT /api/v1/automations/{id}/script/always": (s, w) =>
+    s.change(w.params.id!, { script_always: w.input.always === true })[0] ?? REFUSED,
 
   // ── Calendar ───────────────────────────────────────────────────────────────
   "POST /api/v1/calendar/events": (s, w) => {
