@@ -4738,7 +4738,7 @@
       "gives": "Abrirá tu Bragnan en su propia ventana, con tu sesión iniciada, y mostrará tus notificaciones. Puedes desconectarla en cualquier momento en Mi Bragnan, Dispositivos.",
       "careful": "Continúa solo si acabas de pedirlo en la app de este ordenador. Si te ha traído aquí una página o un mensaje, cierra esta página.",
       "connect": "Conectar este ordenador",
-      "done": "Este ordenador está conectado. Puedes cerrar esta página y volver a la app.",
+      "connected": "La app está conectada a tu cuenta. Puedes cerrar esta página y volver a ella. Para que tu asistente también funcione en este ordenador, con sus archivos, programas y pantalla, actívalo en la app, en «Este ordenador».",
       "invalid": "Esta dirección no está completa. Abre la app Bragnan en tu ordenador, escribe la dirección de tu Bragnan y volverá a abrir esta página por sí sola."
     },
     "desktopHelp": "La app Bragnan para Linux, Windows y macOS abre tu Bragnan en su propia ventana, con notificaciones y un atajo de teclado. Instálala y escribe en ella la dirección de tu Bragnan: con eso basta. ¿Ya está instalada? Un código la conecta desde aquí."
@@ -4747,6 +4747,12 @@
     "title": "Mis ordenadores",
     "intro": "Deja que tu asistente trabaje en tu propio ordenador: abrir archivos, ordenarlos, iniciar programas, ver tu pantalla para ayudarte, y usar el ratón y el teclado por ti. Tú eliges lo que puede hacer en el ordenador mismo, y nadie puede cambiarlo desde aquí.",
     "none": "Ningún ordenador está conectado.",
+    "off": {
+      "list": "Ordenadores donde tu asistente aún no funciona",
+      "state": "No activado",
+      "stateInfo": "La app Bragnan está conectada en este ordenador, pero nadie ha permitido que el asistente trabaje allí todavía.",
+      "how": "La app está conectada allí, y tu asistente aún no puede hacer nada en él. En ese ordenador, abre «Conexiones y opciones» desde el icono de Bragnan junto al reloj, luego «Este ordenador», y actívalo."
+    },
     "unnamed": "Ordenador sin nombre",
     "connect": "Conectar un ordenador",
     "nothingAllowed": "Aún no se permite nada",

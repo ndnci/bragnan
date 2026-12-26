@@ -12218,6 +12218,11 @@ export interface components {
             created_at: string;
             /**
              * Format: uuid
+             * @description The session of the app or of the terminal program it was turned on in. None when it was connected with a code.
+             */
+            device_id?: string | null;
+            /**
+             * Format: uuid
              * @description Also the id of its session: ending it disconnects the computer.
              */
             id: string;

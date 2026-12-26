@@ -29,6 +29,7 @@ pub mod browser_sites;
 pub mod budgets;
 pub mod card_limits;
 pub mod chat;
+pub mod chat_commands;
 pub mod computers;
 pub mod embedding_models;
 pub mod erase;

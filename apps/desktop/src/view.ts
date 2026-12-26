@@ -13,6 +13,14 @@ export type Look = {
   waiting: { host: string; page: string } | null;
   /** A link that nobody here asked for. */
   offered: { host: string; fingerprint: string | null } | null;
+  /** Just connected: whether it may also work on this computer is asked. */
+  fresh: string | null;
+  /** The menu of the icon asked for what this one may do here. */
+  rights_of: string | null;
+  /** A terminal asked to uninstall the app. */
+  leaving: boolean;
+  /** How the app would leave this computer (`uninstall.how`). */
+  leaves: { way: "package" | "file" | "uninstaller" | "trash" | "unknown"; path?: string };
   trouble: string | null;
   /** The address of the instance that closed the session, to connect it again. */
   closed: string | null;

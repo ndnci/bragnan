@@ -3573,7 +3573,7 @@ test("devices: the desktop app is connected from the browser", async () => {
   });
   expect(paired.ok()).toBe(true);
   expect(((await paired.json()) as { kind: string }).kind).toBe("desktop");
-  await expect(page.getByText("This computer is connected.", { exact: false })).toBeVisible({
+  await expect(page.getByText("The app is connected to your account.", { exact: false })).toBeVisible({
     timeout: 10_000,
   });
   await page.getByRole("button", { name: "Done", exact: true }).click();
@@ -3585,6 +3585,15 @@ test("devices: the desktop app is connected from the browser", async () => {
     .getByRole("listitem")
     .filter({ hasText: "Ada's laptop" });
   await expect(device).toContainText("Computer");
+  // The app is connected, and nobody let the assistant work there: said where people look for it.
+  await page.getByRole("tab", { name: "My computers" }).click();
+  await expect(
+    page
+      .getByRole("list", { name: "Computers where your assistant does not work yet" })
+      .getByRole("listitem")
+      .filter({ hasText: "Ada's laptop" }),
+  ).toContainText("Not turned on");
+  await page.getByRole("tab", { name: "Devices" }).click();
   await device.getByRole("button", { name: "Sign out" }).click();
   await expect(device).toHaveCount(0);
   await page.keyboard.press("Escape");

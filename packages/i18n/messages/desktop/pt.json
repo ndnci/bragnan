@@ -19,6 +19,14 @@
     "disconnectSure": "Desligar este computador de {host}? Nada é eliminado no seu Bragnan. Pode voltar a ligá-lo a qualquer momento.",
     "another": "Ligar outro Bragnan"
   },
+  "fresh": {
+    "connected": "Ligado a {host}",
+    "ask": "O seu assistente também pode trabalhar neste computador?",
+    "what": "Ele poderia então abrir ficheiros, iniciar programas e ver o seu ecrã para o ajudar: apenas as pastas e programas que escolher em seguida. Até que diga sim, ele não pode fazer nada aqui.",
+    "yes": "Sim, escolha o que ele pode fazer",
+    "later": "Agora não, abra o Bragnan",
+    "where": "Pode mudar de ideias em qualquer altura: escolha “Este computador” nesta janela, ou no menu do ícone junto ao relógio."
+  },
   "options": {
     "title": "Neste computador",
     "notifications": "Mostrar notificações",
@@ -40,10 +48,26 @@
     "updating": "A atualizar. A aplicação reinicia sozinha.",
     "update": "Transferir manualmente"
   },
+  "uninstall": {
+    "open": "Desinstalar o Bragnan…",
+    "title": "Desinstalar o Bragnan deste computador?",
+    "what": "A aplicação, as suas ligações e tudo o que manteve neste computador são removidos, com a lista do que o seu assistente fez aqui.",
+    "stays": "Nada é eliminado no seu Bragnan: as suas conversas e ficheiros permanecem no servidor dele. Pode instalar a aplicação novamente a qualquer momento.",
+    "how": {
+      "package": "O seu sistema pede a sua palavra-passe e, em seguida, remove a aplicação.",
+      "file": "Este ficheiro é eliminado: {path}",
+      "uninstaller": "A aplicação fecha e o Windows remove-a.",
+      "trash": "A aplicação fecha e o Finder mostra-a: mova-a para o Lixo.",
+      "unknown": "A aplicação não sabe como foi instalada. O que manteve é removido, e elimina o programa por sua conta."
+    },
+    "yes": "Desinstalar",
+    "doing": "A desinstalar o Bragnan…"
+  },
   "tray": {
     "open": "Abrir o Bragnan",
     "talk": "Falar com o Bragnan",
     "unread": "Notificações não lidas: {count}",
+    "work": "Este computador…",
     "settings": "Ligações e opções…",
     "update": "Atualizar para a versão {version}…",
     "quit": "Sair do Bragnan",
@@ -90,7 +114,10 @@
     "busy": "Outro programa deste computador já trabalha para este Bragnan.",
     "rights": "O que permitiu não pode ser lido. Nada é permitido até que escolha novamente.",
     "not_allowed": "Isso não pode ser permitido: o computador inteiro, uma pasta de chaves ou palavras-passe, o próprio Bragnan, ou algo que não seja um programa.",
-    "left_there": "Desligado aqui. O seu Bragnan não pôde ser informado: desconecte este computador em O meu Bragnan, Os meus computadores."
+    "left_there": "Desligado aqui. O seu Bragnan não pôde ser informado: desconecte este computador em O meu Bragnan, Os meus computadores.",
+    "uninstall": "A aplicação não pôde ser removida. Nada mudou. Remova-a com os programas do seu sistema.",
+    "uninstall_working": "O Bragnan está a fazer algo neste computador. Deixe-o terminar ou pare tudo e depois desinstale.",
+    "uninstall_declined": "Nada foi removido: o seu sistema não obteve a sua concordância."
   },
   "work": {
     "open": "Este computador",
@@ -104,6 +131,7 @@
     "start": "Deixar funcionar novamente",
     "state": {
       "connecting": "Ligado. A conectar ao seu Bragnan…",
+      "empty": "Ligado, e nada é permitido ainda. Adicione uma pasta ou um programa abaixo, ou deixe-o ver o seu ecrã.",
       "ready": "Ligado. O seu assistente pode pedir o que permitir abaixo.",
       "paused": "Parado por si. Tudo é recusado até que deixe funcionar novamente."
     },

@@ -4738,7 +4738,7 @@
       "gives": "Den åpner din Bragnan i et eget vindu, innlogget som deg, og viser varslene dine. Du kan koble den fra når som helst i Min Bragnan, Enheter.",
       "careful": "Fortsett bare hvis du nettopp har bedt om dette i appen på denne datamaskinen. Hvis en side eller en melding sendte deg hit, lukk denne siden.",
       "connect": "Koble til denne datamaskinen",
-      "done": "Denne datamaskinen er tilkoblet. Du kan lukke denne siden og gå tilbake til appen.",
+      "connected": "Appen er koblet til kontoen din. Du kan lukke denne siden og gå tilbake til den. For at assistenten din skal fungere på denne datamaskinen også, med dens filer, programmer og skjerm, slå den på i appen, under «Denne datamaskinen».",
       "invalid": "Denne adressen er ikke fullstendig. Åpne Bragnan-appen på datamaskinen din, skriv inn adressen til din Bragnan, så åpner den denne siden igjen av seg selv."
     },
     "desktopHelp": "Bragnan-appen for Linux, Windows og macOS åpner din Bragnan i et eget vindu, med varsler og en hurtigtast. Installer den og skriv adressen til din Bragnan i den: Det er nok. Allerede installert? En kode kobler den til herfra."
@@ -4747,6 +4747,12 @@
     "title": "Mine datamaskiner",
     "intro": "La assistenten din jobbe på din egen datamaskin: åpne filer, sortere dem, starte programmer, se skjermen din for å hjelpe deg, og bruke musen og tastaturet for deg. Du velger hva den kan gjøre på selve datamaskinen, og ingen kan endre det herfra.",
     "none": "Ingen datamaskin er tilkoblet.",
+    "off": {
+      "list": "Datamaskiner der assistenten din ikke fungerer ennå",
+      "state": "Ikke slått på",
+      "stateInfo": "Bragnan-appen er koblet til på denne datamaskinen, men ingen har latt assistenten jobbe der ennå.",
+      "how": "Appen er koblet til der, og assistenten din kan ikke gjøre noe på den ennå. På den datamaskinen åpner du «Tilkoblinger og alternativer» fra Bragnan-ikonet ved klokken, deretter «Denne datamaskinen», og slår den på."
+    },
     "unnamed": "Datamaskin uten navn",
     "connect": "Koble til en datamaskin",
     "nothingAllowed": "Ingenting er tillatt ennå",

@@ -3,7 +3,7 @@
 //!
 //! A link is made with a one-time code created in the app (8 characters, 15 minutes, used once,
 //! only its hash kept), sent from the chat. One chat per channel per person; a chat belongs to
-//! one person. Writing `/stop` (or `STOP`) in the chat removes the link.
+//! one person. Writing `/unlink` in the chat removes the link.
 //!
 //! An app that only receives notifications (ntfy, Pushover…: [`crate::About::two_way`] false) has
 //! nothing to write a code in: the person gives their destination in the app instead
@@ -137,14 +137,6 @@ pub fn code_in(text: &str) -> Option<String> {
         .unwrap_or(t);
     let code = rest.to_ascii_uppercase();
     (code.len() == CODE_LEN && code.bytes().all(|b| ALPHABET.contains(&b))).then_some(code)
-}
-
-/// Whether a chat message asks to remove the link.
-pub fn is_stop(text: &str) -> bool {
-    let t = text.trim();
-    ["/stop", "stop", "/unlink", "unlink"]
-        .iter()
-        .any(|w| t.eq_ignore_ascii_case(w))
 }
 
 /// Links the chat with the code's owner (system path). `Ok(None)`: unknown, used or expired code.
@@ -455,6 +447,5 @@ mod tests {
         for bad in ["/start ABCD2340", "ABCD234", "ABCD23456", "hello there", "/start"] {
             assert_eq!(code_in(bad), None, "{bad}");
         }
-        assert!(is_stop(" STOP ") && is_stop("/stop") && !is_stop("stop it"));
     }
 }

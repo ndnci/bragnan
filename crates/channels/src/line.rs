@@ -27,7 +27,8 @@ pub static ABOUT: About = About {
     setting: "line",
     secret_field: "channel_token",
     link: "link {code}",
-    stop: "stop",
+    stop: "unlink",
+    slash: "",
     window_hours: None,
     // Every pushed message counts against the monthly allowance.
     batches: true,

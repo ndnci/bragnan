@@ -250,7 +250,7 @@ pub struct ChatTexts {
     pub bad_code: &'static str,
     /// The chat is linked to someone else.
     pub taken: &'static str,
-    /// `{stop}`: what to send to unlink.
+    /// `{help}`: what to send for the commands; `{stop}`: to unlink.
     pub linked: &'static str,
     pub unlinked: &'static str,
     pub text_only: &'static str,
@@ -282,6 +282,81 @@ pub struct ChatTexts {
     pub reply_number: &'static str,
     /// The chat is encrypted and the assistant cannot read it (Matrix).
     pub encrypted: &'static str,
+    pub commands: CommandTexts,
+}
+
+/// The commands of the chat apps: their titles, and what Bragnan answers them.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct CommandTexts {
+    /// The titles of the commands, for the menu of the chat apps.
+    pub new: &'static str,
+    pub stop: &'static str,
+    pub status: &'static str,
+    pub retry: &'static str,
+    pub tasks: &'static str,
+    pub agenda: &'static str,
+    pub inbox: &'static str,
+    pub model: &'static str,
+    pub automations: &'static str,
+    pub usage: &'static str,
+    pub app: &'static str,
+    pub help: &'static str,
+    pub unlink: &'static str,
+    /// The first line of the list of commands.
+    pub can: &'static str,
+    pub else_words: &'static str,
+    /// `{help}`: the command that lists them.
+    pub unknown: &'static str,
+    pub fresh: &'static str,
+    /// `{unlink}`: `/stop` unlinked a chat before.
+    pub nothing_to_stop: &'static str,
+    pub nothing_to_retry: &'static str,
+    pub retried: &'static str,
+    /// `{url}`: the address of the instance.
+    pub open: &'static str,
+    pub nothing_going: &'static str,
+    pub going: &'static str,
+    pub queued: &'static str,
+    pub working: &'static str,
+    pub waiting: &'static str,
+    pub paused: &'static str,
+    pub no_tasks: &'static str,
+    pub for_today: &'static str,
+    /// `{count}`
+    pub others: &'static str,
+    /// What opens a list of buttons: at most 20 characters (WhatsApp).
+    pub mark_done: &'static str,
+    /// `{title}`
+    pub task_done: &'static str,
+    pub no_events: &'static str,
+    pub today: &'static str,
+    pub tomorrow: &'static str,
+    pub all_day: &'static str,
+    pub no_unread: &'static str,
+    /// `{count}`
+    pub unread: &'static str,
+    pub no_automations: &'static str,
+    pub running_alone: &'static str,
+    /// `{when}`: an hour, or a day and an hour.
+    pub next: &'static str,
+    /// `{cost}`
+    pub spent: &'static str,
+    /// `{count}`
+    pub unpriced: &'static str,
+    pub no_choice: &'static str,
+    /// `{words}`: what was searched.
+    pub no_model: &'static str,
+    /// `{model}`
+    pub model_now: &'static str,
+    pub model_auto: &'static str,
+    /// A button: at most 18 characters, after its emoji.
+    pub model_by_itself: &'static str,
+    /// `{model}`
+    pub model_kept: &'static str,
+    pub model_gone: &'static str,
+    /// `{count}`, `{command}`: the command with words after it.
+    pub model_search: &'static str,
 }
 
 /// One catalog per language of [`bragnan_core::locale::LOCALES`], in `messages/`. Their texts hold no
@@ -366,6 +441,7 @@ mod tests {
                     v["views"].clone(),
                     v["chat"].clone(),
                     v["brief"].clone(),
+                    v["chat"]["commands"].clone(),
                 ]
             };
             for (en, here) in parts(&english).iter().zip(parts(&texts)) {
@@ -385,6 +461,10 @@ mod tests {
             for button in ["allow", "deny"] {
                 let label = texts["chat"][button].as_str().unwrap();
                 assert!(label.chars().count() <= 20, "{locale}: {label}");
+            }
+            for (short, most) in [("mark_done", 20), ("model_by_itself", 18)] {
+                let label = texts["chat"]["commands"][short].as_str().unwrap();
+                assert!(label.chars().count() <= most, "{locale}: {label}");
             }
         }
     }

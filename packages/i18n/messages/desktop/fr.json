@@ -19,6 +19,14 @@
     "disconnectSure": "Déconnecter cet ordinateur de {host} ? Rien n’est supprimé sur votre Bragnan. Vous pouvez le reconnecter à tout moment.",
     "another": "Connecter un autre Bragnan"
   },
+  "fresh": {
+    "connected": "Connecté à {host}",
+    "ask": "Votre assistant peut-il aussi travailler sur cet ordinateur ?",
+    "what": "Il pourrait alors ouvrir des fichiers, lancer des programmes et voir votre écran pour vous aider : uniquement les dossiers et programmes que vous choisissez ensuite. Jusqu’à ce que vous disiez oui, il ne peut rien faire ici.",
+    "yes": "Oui, choisir ce qu’il peut faire",
+    "later": "Pas maintenant, ouvrir Bragnan",
+    "where": "Vous pouvez changer d’avis à tout moment : choisissez « Cet ordinateur » dans cette fenêtre, ou dans le menu de l’icône près de l’horloge."
+  },
   "options": {
     "title": "Sur cet ordinateur",
     "notifications": "Afficher les notifications",
@@ -40,10 +48,26 @@
     "updating": "Mise à jour en cours. L’app redémarre toute seule.",
     "update": "La télécharger moi-même"
   },
+  "uninstall": {
+    "open": "Désinstaller Bragnan…",
+    "title": "Désinstaller Bragnan de cet ordinateur ?",
+    "what": "L’app, ses connexions et tout ce qu’elle a conservé sur cet ordinateur sont supprimés, avec la liste de ce que votre assistant a fait ici.",
+    "stays": "Rien n’est supprimé sur votre Bragnan : vos conversations et fichiers restent sur son serveur. Vous pouvez réinstaller l’app à tout moment.",
+    "how": {
+      "package": "Votre système demande votre mot de passe, puis supprime l’app.",
+      "file": "Ce fichier est supprimé : {path}",
+      "uninstaller": "L’app se ferme, et Windows la supprime.",
+      "trash": "L’app se ferme et le Finder l’affiche : déplacez-la dans la Corbeille.",
+      "unknown": "L’app ne sait pas comment elle a été installée. Ce qu’elle a conservé est supprimé, et vous supprimez le programme vous-même."
+    },
+    "yes": "Désinstaller",
+    "doing": "Désinstallation de Bragnan…"
+  },
   "tray": {
     "open": "Ouvrir Bragnan",
     "talk": "Parler à Bragnan",
     "unread": "Notifications non lues : {count}",
+    "work": "Cet ordinateur…",
     "settings": "Connexions et options…",
     "update": "Mettre à jour vers la version {version}…",
     "quit": "Quitter Bragnan",
@@ -51,7 +75,7 @@
     "now": "Sur cet ordinateur maintenant : {what}",
     "paused": "Bragnan est arrêté sur cet ordinateur",
     "stop": "Tout arrêter",
-    "start": "Laissez Bragnan travailler à nouveau",
+    "start": "Laisser Bragnan travailler à nouveau",
     "pauseListening": "Ne plus écouter ma phrase",
     "listenAgain": "Écouter à nouveau ma phrase"
   },
@@ -90,7 +114,10 @@
     "busy": "Un autre programme de cet ordinateur travaille déjà pour ce Bragnan.",
     "rights": "Ce que vous avez autorisé ne peut pas être lu. Rien n’est autorisé tant que vous ne choisissez pas à nouveau.",
     "not_allowed": "Cela ne peut pas être autorisé : tout l’ordinateur, un dossier de clés ou de mots de passe, Bragnan lui-même, ou quelque chose qui n’est pas un programme.",
-    "left_there": "Éteint ici. Votre Bragnan n’a pas pu être informé : déconnectez cet ordinateur dans Mon Bragnan, Mes ordinateurs."
+    "left_there": "Éteint ici. Votre Bragnan n’a pas pu être informé : déconnectez cet ordinateur dans Mon Bragnan, Mes ordinateurs.",
+    "uninstall": "L’app n’a pas pu être supprimée. Rien n’a changé. Supprimez-la avec les programmes de votre système.",
+    "uninstall_working": "Bragnan fait quelque chose sur cet ordinateur. Laissez-le terminer, ou arrêtez tout, puis désinstallez.",
+    "uninstall_declined": "Rien n’a été supprimé : votre système n’a pas obtenu votre accord."
   },
   "work": {
     "open": "Cet ordinateur",
@@ -98,12 +125,13 @@
     "back": "Retour",
     "intro": "Votre assistant sur {host} peut ouvrir des fichiers, lancer des programmes, voir votre écran et utiliser votre souris et votre clavier ici, seulement ce que vous choisissez ci-dessous. Personne ne peut modifier ce choix depuis votre Bragnan.",
     "careful": "Quiconque prend le contrôle de ce Bragnan pourrait faire ici ce que vous autorisez sans être demandé. Autorisez uniquement ce dont vous avez besoin.",
-    "on": "Laissez-le travailler sur cet ordinateur",
+    "on": "Le laisser travailler sur cet ordinateur",
     "off": "Désactiver",
     "stop": "Tout arrêter",
-    "start": "Laissez-le travailler à nouveau",
+    "start": "Le laisser travailler à nouveau",
     "state": {
       "connecting": "Activé. Connexion à votre Bragnan…",
+      "empty": "Allumée, et rien n’est encore autorisé. Ajoutez un dossier ou un programme ci-dessous, ou laissez-la voir votre écran.",
       "ready": "Activé. Votre assistant peut demander ce que vous autorisez ci-dessous.",
       "paused": "Arrêté par vous. Tout est refusé jusqu’à ce que vous le laissiez travailler à nouveau."
     },

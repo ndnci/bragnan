@@ -4738,7 +4738,7 @@
       "gives": "Aprirà il tuo Bragnan in una finestra tutta sua, con la tua sessione attiva, e mostrerà le tue notifiche. Puoi scollegarla in qualsiasi momento in Il mio Bragnan, Dispositivi.",
       "careful": "Continua solo se lo hai appena richiesto nell'app su questo computer. Se una pagina o un messaggio ti ha portato qui, chiudi questa pagina.",
       "connect": "Collega questo computer",
-      "done": "Questo computer è collegato. Puoi chiudere questa pagina e tornare all'app.",
+      "connected": "L'app è connessa al tuo account. Puoi chiudere questa pagina e tornarci. Per far sì che il tuo assistente funzioni anche su questo computer, con i suoi file, programmi e schermo, attivalo nell'app, sotto «Questo computer».",
       "invalid": "Questo indirizzo non è completo. Apri l'app Bragnan sul tuo computer, digita l'indirizzo del tuo Bragnan, e riaprirà questa pagina da sola."
     },
     "desktopHelp": "L'app Bragnan per Linux, Windows e macOS apre il tuo Bragnan in una finestra tutta sua, con notifiche e una scorciatoia da tastiera. Installala, poi digita lì l'indirizzo del tuo Bragnan: è sufficiente. Già installata? Un codice la collega da qui."
@@ -4747,6 +4747,12 @@
     "title": "I miei computer",
     "intro": "Lascia che il tuo assistente lavori sul tuo computer: apra file, li ordini, avvii programmi, veda il tuo schermo per aiutarti, e usi il mouse e la tastiera per te. Scegli tu cosa può fare sul computer stesso, e nessuno può cambiarlo da qui.",
     "none": "Nessun computer è collegato.",
+    "off": {
+      "list": "Computer in cui il tuo assistente non funziona ancora",
+      "state": "Non acceso",
+      "stateInfo": "L'app Bragnan è connessa su questo computer, ma nessuno ha ancora permesso all'assistente di lavorarci.",
+      "how": "L'app è connessa lì e il tuo assistente non può ancora fare nulla su di esso. Su quel computer, apri «Connessioni e opzioni» dall'icona di Bragnan vicino all'orologio, poi «Questo computer», e attivalo."
+    },
     "unnamed": "Computer senza nome",
     "connect": "Collega un computer",
     "nothingAllowed": "Niente è ancora consentito",

@@ -4738,7 +4738,7 @@
       "gives": "It will open your Bragnan in its own window, signed in as you, and show your notifications. You can disconnect it at any time in My Bragnan, Devices.",
       "careful": "Only continue if you have just asked for it in the app on this computer. If a page or a message sent you here, close this page.",
       "connect": "Connect this computer",
-      "done": "This computer is connected. You can close this page and go back to the app.",
+      "connected": "The app is connected to your account. You can close this page and go back to it. For your assistant to work on this computer too, with its files, programs and screen, turn it on in the app, under “This computer”.",
       "invalid": "This address is not complete. Open the Bragnan app on your computer, type the address of your Bragnan, and it opens this page again by itself."
     },
     "desktopHelp": "The Bragnan app for Linux, Windows and macOS opens your Bragnan in its own window, with notifications and a shortcut. Install it, then type the address of your Bragnan in it: that is enough. Already installed? A code connects it from here."
@@ -4747,6 +4747,12 @@
     "title": "My computers",
     "intro": "Let your assistant work on your own computer: open files, sort them, start programs, see your screen to help you, and use the mouse and the keyboard for you. You choose what it may do on the computer itself, and nobody can change that from here.",
     "none": "No computer is connected.",
+    "off": {
+      "list": "Computers where your assistant does not work yet",
+      "state": "Not turned on",
+      "stateInfo": "The Bragnan app is connected on this computer, but nobody let the assistant work there yet.",
+      "how": "The app is connected there, and your assistant may do nothing on it yet. On that computer, open “Connections and options” from the Bragnan icon by the clock, then “This computer”, and turn it on."
+    },
     "unnamed": "Computer without a name",
     "connect": "Connect a computer",
     "nothingAllowed": "Nothing is allowed yet",

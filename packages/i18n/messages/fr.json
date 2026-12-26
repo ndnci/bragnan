@@ -4738,7 +4738,7 @@
       "gives": "Elle ouvrira votre Bragnan dans sa propre fenêtre, avec votre session, et affichera vos notifications. Vous pouvez la déconnecter à tout moment dans Mon Bragnan, Appareils.",
       "careful": "Continuez uniquement si vous venez de le demander dans l’app sur cet ordinateur. Si une page ou un message vous a envoyé ici, fermez cette page.",
       "connect": "Connecter cet ordinateur",
-      "done": "Cet ordinateur est connecté. Vous pouvez fermer cette page et retourner à l’app.",
+      "connected": "L’app est connectée à votre compte. Vous pouvez fermer cette page et y revenir. Pour que votre assistant travaille aussi sur cet ordinateur, avec ses fichiers, programmes et écran, activez-le dans l’app, sous « Cet ordinateur ».",
       "invalid": "Cette adresse n’est pas complète. Ouvrez l’app Bragnan sur votre ordinateur, tapez l’adresse de votre Bragnan, et elle rouvre cette page toute seule."
     },
     "desktopHelp": "L’app Bragnan pour Linux, Windows et macOS ouvre votre Bragnan dans sa propre fenêtre, avec des notifications et un raccourci clavier. Installez-la, puis tapez-y l’adresse de votre Bragnan : cela suffit. Déjà installée ? Un code la connecte depuis ici."
@@ -4747,6 +4747,12 @@
     "title": "Mes ordinateurs",
     "intro": "Laissez votre assistant travailler sur votre propre ordinateur : ouvrir des fichiers, les trier, lancer des programmes, voir votre écran pour vous aider, et utiliser la souris et le clavier pour vous. Vous choisissez ce qu’il peut faire sur l’ordinateur lui-même, et personne ne peut le modifier depuis ici.",
     "none": "Aucun ordinateur n’est connecté.",
+    "off": {
+      "list": "Ordinateurs où votre assistant ne travaille pas encore",
+      "state": "Pas activé",
+      "stateInfo": "L’app Bragnan est connectée sur cet ordinateur, mais personne n’a encore laissé l’assistant y travailler.",
+      "how": "L’app y est connectée, et votre assistant ne peut encore rien y faire. Sur cet ordinateur, ouvrez « Connexions et options » à partir de l’icône Bragnan près de l’horloge, puis « Cet ordinateur », et activez-le."
+    },
     "unnamed": "Ordinateur sans nom",
     "connect": "Connecter un ordinateur",
     "nothingAllowed": "Rien n’est encore autorisé",
