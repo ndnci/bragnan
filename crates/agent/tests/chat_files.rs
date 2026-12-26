@@ -14,7 +14,7 @@ use bragnan_channels::testing::{FakeChats, PNG};
 use bragnan_channels::{Attached, Channel, Inbound, Kind, links};
 use bragnan_core::config::Mode;
 use bragnan_core::redact::Secret;
-use bragnan_db::{Db, Scope, sqlx, testing::fresh_db};
+use bragnan_db::{Db, sqlx, testing::fresh_db};
 use bragnan_files::{Limits, Stores};
 use serde_json::{Value, json};
 use uuid::Uuid;
