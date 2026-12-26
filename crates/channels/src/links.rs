@@ -16,7 +16,8 @@ use sha2::{Digest, Sha256};
 use time::{Duration, OffsetDateTime};
 use uuid::Uuid;
 
-use crate::Channel;
+use crate::places::Place;
+use crate::{Channel, Outgoing};
 
 /// Letters and digits that cannot be mistaken for one another (no I, O, 0, 1).
 const ALPHABET: &[u8] = b"ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -29,7 +30,10 @@ pub struct Link {
     pub tenant_id: Uuid,
     pub user_id: Uuid,
     pub channel: Channel,
+    /// Where to write: the person's own chat, or the group of [`Link::place`].
     pub external_id: String,
+    /// The topic or the group it is used in; none in the private chat as a whole ([`crate::places::at`]).
+    pub place: Option<Place>,
     pub display_name: String,
     pub approvals: bool,
     pub last_inbound_at: Option<OffsetDateTime>,
@@ -58,6 +62,7 @@ fn from_row(r: Row) -> Option<Link> {
         user_id: r.2,
         channel: Channel::parse(&r.3)?,
         external_id: r.4,
+        place: None,
         display_name: r.5,
         approvals: r.6,
         last_inbound_at: r.7,
@@ -71,6 +76,24 @@ impl Link {
             tenant_id: self.tenant_id,
             user_id: self.user_id,
         }
+    }
+
+    pub fn place_id(&self) -> Option<Uuid> {
+        self.place.as_ref().map(|p| p.id)
+    }
+
+    /// The topic to write in.
+    pub fn topic(&self) -> Option<&str> {
+        self.place.as_ref().and_then(|p| p.topic.as_deref())
+    }
+
+    /// The same message, in the topic of this link when it has one and the message is not in another.
+    pub(crate) fn placed(&self, out: &Outgoing) -> Outgoing {
+        let mut out = out.clone();
+        if out.thread.is_none() {
+            out.thread = self.topic().map(str::to_owned);
+        }
+        out
     }
 
     /// Whether a free-form message may be sent now: always, unless the chat app only allows

@@ -24,6 +24,8 @@ pub static ABOUT: About = About {
     stop: "",
     slash: "",
     files: false,
+    groups: false,
+    topics: "",
     window_hours: None,
     // Each message counts against the month's allowance.
     batches: true,

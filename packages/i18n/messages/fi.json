@@ -1723,6 +1723,7 @@
       "not_automatic": "Bragnan ei voi tehdä tätä itsekseen täällä: seuraa näytettyjä ohjeita.",
       "model_choice_off": "Mallin valinta on poistettu käytöstä täällä.",
       "thinking_off": "Valinta siitä, kuinka paljon Bragnan ajattelee, on poistettu käytöstä täällä.",
+      "urgent_off": "Kiireelliset pyynnöt on poistettu käytöstä (Oma Bragnan, Avustaja).",
       "model_not_allowed": "Tätä mallia ei voi valita täällä.",
       "model_unavailable": "Tämän mallin tarjoajaa ei voi enää käyttää.",
       "model_unknown": "Tämä tarjoaja ei tarjoa tätä mallia.",
@@ -1823,6 +1824,11 @@
     "pausing": "Keskeytetään…",
     "resume": "Jatka",
     "paused": "Keskeytetty. Jatka kun olet valmis.",
+    "resumeNow": "Jatka nyt",
+    "givesWay": "Kiireellinen pyyntö menee ensin: ”{request}”. Tämä jatkuu itsestään sen jälkeen.",
+    "givesWayUnnamed": "Kiireellinen pyyntö menee ensin. Tämä jatkuu itsestään sen jälkeen.",
+    "waitsFor": "Odottaa tulosta pyynnöstä ”{request}” ja jatkaa sitten itsestään.",
+    "waitsForUnnamed": "Odottaa toisen pyynnön tulosta ja jatkaa sitten itsestään.",
     "plan": "Suunnitelma",
     "planStatus": {
       "pending": "tehtävä",
@@ -2001,7 +2007,11 @@
       "file": "Avaa tiedosto",
       "app": "Avaa sovellus",
       "api": "Avaa API:t",
-      "workshop": "Avaa verstas"
+      "workshop": "Avaa verstas",
+      "training": "Avaa koulutus",
+      "teaching": "Avaa mitä se oppi",
+      "robot": "Avaa robotti",
+      "run": "Avaa pyyntö"
     },
     "created": {
       "title": "Mitä luotiin",
@@ -2863,6 +2873,45 @@
       "forgetAll": "Unohda kaikki",
       "forgetAllConfirm": "{count, plural, one {Bragnan unohtaa tämän korjauksen. Korjaamasi pysyy ennallaan.} other {Bragnan unohtaa nämä {count} korjausta. Korjaamasi pysyy ennallaan.}}",
       "more": "Näytä kaikki {count}"
+    }
+  },
+  "urgent": {
+    "title": "Kiireellinen",
+    "hint": {
+      "all": "Muut pyyntösi pysähtyvät siihen, missä ovat, ja jatkuvat itsestään tämän jälkeen.",
+      "needed": "Jotkut muista pyynnöistäsi pysähtyvät, jos tälle ei ole tilaa, ja jatkuvat itsestään sen jälkeen.",
+      "off": "Olet poistanut kiireelliset pyynnöt käytöstä (Oma Bragnan, Avustaja)."
+    },
+    "remove": "Ei kiireellinen",
+    "mark": "Merkitse kiireelliseksi",
+    "unmark": "Ei enää kiireellinen",
+    "setting": {
+      "title": "Kiireelliset pyynnöt",
+      "about": "Kun merkitset pyynnön kiireelliseksi, muut pyyntösi antavat sen mennä ensin: ne pysähtyvät kahden vaiheen välissä, säilyttävät tekemänsä ja jatkuvat itsestään, kun se on valmis tai odottaa sinua.",
+      "label": "Mitkä pysähtyvät",
+      "all": {
+        "name": "Kaikki muut pyyntöni",
+        "about": "Bragnan työskentelee vain kiireellisen pyynnön parissa."
+      },
+      "needed": {
+        "name": "Vain niin monta kuin tarvitaan",
+        "about": "Ne pysähtyvät vain, kun kiireelliselle pyynnölle ei ole enää tilaa. Automaatiot pysähtyvät ensin."
+      },
+      "off": {
+        "name": "Ei mitään: ei kiireellisiä pyyntöjä",
+        "about": "Yhtäkään pyyntöä ei voida merkitä kiireelliseksi."
+      }
+    }
+  },
+  "together": {
+    "handedBy": "Luovuttanut <link>”{request}”</link>",
+    "handedByUnnamed": "Luovuttanut toinen pyyntösi",
+    "setting": {
+      "title": "Yhdessä toimivat pyynnöt",
+      "about": "Pyyntösi näkevät toisensa, kertovat toisilleen löytämänsä, odottavat toisiaan ja voivat luovuttaa työn uudelle pyynnölle. Näet kaiken niiden vaiheissa. Yksityiset pyynnöt pysyvät erillään.",
+      "label": "Pyyntöni toimivat yhdessä",
+      "help": "Pois päältä: jokainen pyyntö toimii yksin.",
+      "offHere": "Ylläpitäjä on kytkenyt tämän pois päältä kaikilta."
     }
   },
   "tasks": {
@@ -4490,6 +4539,7 @@
     },
     "trigger": {
       "user": "Sinun pyytämä",
+      "request": "Toisen pyynnön luovuttama",
       "automation": "Automaatio",
       "system": "Järjestelmä",
       "channel": "Chat-sovellus",
@@ -7046,6 +7096,38 @@
         "placeholder": "Kuten {channel} antaa sen",
         "invalid": "{channel} ei hyväksy tätä kohdetta."
       }
+    },
+    "places": {
+      "title": "Ryhmät ja aiheet",
+      "intro": "Jokainen ryhmä ja sen jokainen aihe on oma keskustelunsa, samalla avustajalla ja samalla muistilla.",
+      "connect": "Yhdistä ryhmä",
+      "add": "Lisää {address} ryhmääsi kanavalla {channel}.",
+      "addAccount": "Lisää tämän palvelimen tili ryhmääsi kanavalla {channel}.",
+      "write": "Kirjoita {command} ryhmässä.",
+      "shows": "Ryhmä näkyy täällä muutamassa sekunnissa.",
+      "hears": {
+        "telegram": "Jotta sinulle vastataan siellä mainitsematta avustajaasi, tee sen botista ryhmän ylläpitäjä.",
+        "discord": "Jotta sinulle vastataan siellä mainitsematta avustajaasi, tämän palvelimen ylläpitäjä ottaa käyttöön ”Message Content Intent” -asetuksen Discord Developer Portalissa."
+      },
+      "everybody": "Ryhmässä avustajasi vastaa vain sinulle, mutta kaikki siellä voivat lukea sen vastaukset: tehtäväsi, kalenterisi tai tiedostosi, jos pyydät niitä siellä.",
+      "unnamed": "Ryhmä ilman nimeä",
+      "unnamedTopic": "Aihe ilman nimeä",
+      "outside": "Minkään aiheen ulkopuolella",
+      "private": "Yksityisessä keskustelussasi",
+      "since": "Yhdistetty {date}",
+      "used": "Viimeisin viesti {date}",
+      "answers": "Mihin avustajasi vastaa",
+      "all": "Jokaiseen viestiin",
+      "allHint": "Kaikkeen, mitä kirjoitat siellä.",
+      "mention": "Vain kun mainitaan",
+      "mentionHint": "Se, mikä mainitsee sen, vastaa sille tai on komento.",
+      "disconnect": "Katkaise yhteys",
+      "disconnectConfirm": "Katkaistaanko yhteys ryhmään {group}? Avustajasi lakkaa vastaamasta siellä. Sanottu jää sovellukseen.",
+      "disconnected": "Ryhmän yhteys katkaistu.",
+      "subjects": "Mikä muistisi aihe kukin on",
+      "subjectOf": "Muistisi aihe kohteelle {topic}",
+      "found": "Löydetty jokaiselle pyynnölle",
+      "foundHint": "Avustajasi löytää aiheen itse."
     }
   },
   "apis": {
@@ -10514,6 +10596,10 @@
       "create_reminder": "Aseta muistutus",
       "create_task": "Luo tehtävä",
       "delegate": "Delegoi alitehtävä",
+      "other_requests": "Näe muut pyyntösi",
+      "tell_request": "Viesti pyyntöjen välillä",
+      "wait_for_request": "Odota toista pyyntöä",
+      "hand_over": "Luovuta työ uudelle pyynnölle",
       "delete_task": "Poista tehtävä",
       "drive_delete": "Poista pilvitallennustilasta",
       "drive_list": "Listaa pilvitallennustila",
@@ -10657,6 +10743,10 @@
       "create_reminder": "Muistuttaa sinua jostakin tiettynä aikana, kerran tai säännöllisesti.",
       "create_task": "Lisää tehtävän, jolla on päivämäärä, prioriteetti, lista tai muistutus.",
       "delegate": "Antaa yhden osan työstä avustajalle, samoilla käyttöoikeuksilla.",
+      "other_requests": "Katselee, mitä muut pyyntösi tekevät tai mitä ne löysivät.",
+      "tell_request": "Kertoo toiselle pyynnöllesi jotain, mitä se tarvitsee.",
+      "wait_for_request": "Odottaa toisen pyyntösi päättymistä ja käyttää sitten sen tulosta.",
+      "hand_over": "Aloittaa uuden pyynnön työlle, jolla on oma kortti.",
       "delete_task": "Poistaa tehtävän ja sen alitehtävät pysyvästi.",
       "drive_delete": "Poistaa tiedoston tai kansion pilvitallennustilasta; kysyy joka kerta.",
       "drive_list": "Näyttää yhdistetyt pilvitallennustilat ja niiden kansioiden sisällön.",
@@ -10800,6 +10890,10 @@
       "create_reminder": "Muistuttaa sinua jostakin antamallasi ajalla, kerran tai joka päivä, arkipäivä, viikko tai kuukausi. Se saapuu Muistutuksiin sekä puhelimeesi ja keskusteluihisi, kun ne on yhdistetty.",
       "create_task": "Lisää tehtävän puolestasi, muistiinpanoilla, päivämäärällä, prioriteetilla, listalla, tunnisteilla, muistutuksella tai ylätehtävällä. Tehtävä, jota et pyytänyt, on vain ehdotus: se odottaa saapuneissa-kansiossasi, kunnes hyväksyt sen.",
       "delegate": "Antaa itsenäisen osan suuremmasta tehtävästä avustajalle, työstääkseen sitä erikseen. Avustajalla on samat oikeudet, ei koskaan enempää, eikä se voi pyytää sinua hyväksymään mitään.",
+      "other_requests": "Antaa listan pyynnöistäsi, jotka ovat käynnissä tai päättyneet viimeisen vuorokauden aikana: niiden otsikko, mitä kysyit ja missä vaiheessa ne ovat. Se lukee vain omia pyyntöjäsi, ei koskaan yksityisiä, eikä muuta mitään.",
+      "tell_request": "Lisää muutaman sanan toiselle käynnissä olevalle pyynnöllesi, joka lukee ne ennen seuraavaa vaihettaan: jotain löydettyä, tehty tiedosto, tekemäsi päätös. Näet viestin molempien vaiheissa. Se on vain tietoa: se ei käske mitään, ei salli mitään, mitä et ole sallinut, ja salasana tai avain hylätään. Pyyntö lähettää enintään 10 viestiä.",
+      "wait_for_request": "Keskeyttää tämän pyynnön, kunnes toinen pyyntösi päättyy, oletuksena tunniksi ja enintään vuorokaudeksi, ja lukee sitten sen vastauksen. Se ei maksa mitään odotuksen aikana, ja ”Jatka nyt” päättää odotuksen. Kaksi pyyntöä eivät koskaan odota toisiaan.",
+      "hand_over": "Aloittaa toisen pyyntösi työlle, joka on itsenäinen, käyttäen tälle valitsemaasi mallia, syvyyttä ja kiireellisyyttä. Sillä on oma kortti: seuraat sitä, pysäytät sen tai vastaat sille kuten muillekin, ja se kysyy sinulta samoja asioita. Pyyntö luovuttaa enintään 5 työtä, luovutettu pyyntö ei luovuta mitään, ja omalla budjetilla varustettu pyyntö pitää työnsä.",
       "delete_task": "Poistaa tehtävän ja sen alitehtävät pysyvästi: niitä ei voi palauttaa. Tehtävän merkitseminen peruutetuksi sen sijaan säilyttää sen.",
       "drive_delete": "Poistaa tiedoston tai kansion yhdistetystä tallennustilasta. Google Drive, OneDrive ja Dropbox säilyttävät sen roskakorissaan; WebDAV, Nextcloud ja S3 poistavat sen pysyvästi. Se kysyy sinua joka kerta.",
       "drive_list": "Listaa yhdistämäsi tallennustilat (Google Drive, OneDrive, Dropbox, WebDAV tai Nextcloud, S3) ja mitä niiden kansiot sisältävät: nimet ja koot, ei tiedostojen sisältöä.",
@@ -11051,7 +11145,7 @@
       },
       "telegram": {
         "name": "Telegram",
-        "about": "Botti, jolle ihmiset kirjoittavat yksityisesti.",
+        "about": "Botti, jolle ihmiset kirjoittavat yksityisesti, ryhmissään ja aiheissa.",
         "open": "BotFather",
         "steps": [
           "Telegramissa kirjoita @BotFatherille ja lähetä /newbot.",
@@ -11059,7 +11153,9 @@
         ],
         "bot_token": "Bottitunnus",
         "webhook_secret": "Webhook-salaisuus",
-        "webhook_secretHint": "Vain internetistä tavoitettavalle palvelimelle: Telegram toimittaa sitten viestit tälle palvelimelle, allekirjoitettuna tällä salaisuudella (16–256 kirjainta, numeroa, - tai _). Kun tyhjä, Bragnan kysyy itse Telegramilta uusia viestejä, mikä toimii kaikkialla."
+        "webhook_secretHint": "Vain internetistä tavoitettavalle palvelimelle: Telegram toimittaa sitten viestit tälle palvelimelle, allekirjoitettuna tällä salaisuudella (16–256 kirjainta, numeroa, - tai _). Kun tyhjä, Bragnan kysyy itse Telegramilta uusia viestejä, mikä toimii kaikkialla.",
+        "topics": "Aiheet yksityisissä keskusteluissa",
+        "topicsHint": "Yksityisessä keskustelussa botin kanssa ihmiset voivat avata aiheita, joista jokainen on oma keskustelunsa, ja ilmoitukset saapuvat siihen aiheeseen, jota ne koskevat. Koskemattomana se pysyy BotFatherin asetusten mukaisena."
       },
       "whatsapp": {
         "name": "WhatsApp",
@@ -11088,9 +11184,10 @@
         "about": "Botti, jolle ihmiset kirjoittavat suorissa viesteissä. Heidän täytyy jakaa palvelin sen kanssa.",
         "open": "Kehittäjäportaali",
         "steps": [
-          "Luo Discord-kehittäjäportaalissa sovellus, avaa Bot ja kopioi sen tunnus tähän.",
-          "Asenna botti Asennus-välilehdellä palvelimelle, jolla käyttäjät ovat: Discord sallii kirjoittamisen vain yhteisellä palvelimella olevalle botille.",
-          "Bragnan pitää yhteyden Discordiin auki itse: minkään ei tarvitse tavoittaa tätä palvelinta internetistä."
+          "Luo Discord Developer Portalissa sovellus, avaa Bot ja kopioi sen token tähän.",
+          "Asennuksen (Installation) alla lisää botti palvelimelle, jolla sitä käyttävät ihmiset ovat: Discord sallii heidän kirjoittaa vain botille, jonka kanssa he jakavat palvelimen.",
+          "Bragnan pitää itse yhteyttä Discordiin auki: minkään ei tarvitse saavuttaa tätä palvelinta internetistä.",
+          "Jotta se voi vastata palvelimen kanavilla ilman mainintaa, ota käyttöön Message Content Intent Bot-osiossa. Ilman sitä se lukee vain sen, mikä mainitsee sen siellä."
         ],
         "bot_token": "Bottitunnus"
       },
@@ -11099,9 +11196,9 @@
         "about": "Työtilasi sovellus, jolle ihmiset kirjoittavat sen Viestit-välilehdellä.",
         "open": "Slack-sovellukset",
         "steps": [
-          "Luo sovellus Slackissa ja ota Socket Mode käyttöön: kopioi sen luoma sovellustason tunnus, jolla on connections:write-oikeus, tähän.",
-          "Lisää OAuth & Permissions -osiossa bottialueet chat:write, im:history, files:write ja users:read, asenna sovellus ja kopioi sen bottitunnus tähän.",
-          "Ota App Home -osiossa Viestit-välilehti käyttöön. Tilaa Event Subscriptions -osiossa botti tapahtumalle message.im. Ota Interactivity käyttöön."
+          "Luo sovellus Slackissa ja ota käyttöön Socket Mode: kopioi sen luoma sovellustason token, jossa on connections:write, tähän.",
+          "OAuth & Permissions -osiossa lisää botin laajuudet chat:write, im:history, files:read, files:write ja users:read, sekä kanaville app_mentions:read, channels:history, groups:history, channels:read ja groups:read. Asenna sovellus ja kopioi sen bot-token tähän.",
+          "Ota App Home -osiossa käyttöön Messages-välilehti. Tilaa Event Subscriptions -osiossa botti tapahtumille message.im, ja kanaville app_mention, message.channels ja message.groups. Ota käyttöön Interactivity."
         ],
         "bot_token": "Bottitunnus",
         "bot_tokenHint": "Alkaa xoxb-.",
@@ -11762,6 +11859,12 @@
         "build_cpusHint": "Kuinka nopeasti sovellus rakennetaan.",
         "build_work_mb": "Koonnin levytila",
         "build_work_mbHint": "Tyhjennetään, kun koonti päättyy."
+      },
+      "feature_requests_together": {
+        "name": "Yhdessä toimivat pyynnöt",
+        "about": "Yhden henkilön pyynnöt näkevät toisensa, kertovat toisilleen löytämänsä, odottavat toisiaan ja luovuttavat työn uudelle pyynnölle. Ei koskaan henkilöltä toiselle eikä koskaan yksityisten pyyntöjen kanssa.",
+        "value_on": "Päällä: jokainen voi kytkeä sen pois omilta pyynnöiltään",
+        "value_off": "Pois päältä: jokainen pyyntö toimii yksin"
       },
       "feature_openai_api": {
         "name": "Muut ohjelmat puhuvat Bragnanille kuten mallille",

@@ -809,8 +809,8 @@ test("home as a thread: the whole topic, read as one scrolls, and nothing moves"
   expect(column!.height).toBe(page.viewportSize()!.height);
   expect(middle!.x).toBeGreaterThanOrEqual(column!.x + column!.width);
   expect(right!.x).toBeGreaterThanOrEqual(middle!.x + middle!.width);
-  // An earlier answer, from its first lines in the conversation.
-  await thread.getByTestId("thread-brief").first().click();
+  // An earlier answer, from its first lines in the conversation: its own, whichever of them is read first.
+  await thread.locator("li").first().getByTestId("thread-brief").click();
   await expect(answer.getByTestId("agent-reply")).toContainText("morning");
 
   // A phone has its own: one answer per screen, and a finger goes from one to the other.
@@ -1499,6 +1499,77 @@ test("thinking: chosen in the composer for one message, then said in its details
     });
   });
   await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
+});
+
+test("urgent: one request goes before the others, as the person chose in My Bragnan", async () => {
+  const more = page.getByRole("button", { name: "Model, deep research, budget…" });
+  const chip = page.getByTestId("urgent-chip");
+  const item = page.getByRole("menuitem", { name: /^Urgent/ });
+  await more.click();
+  await item.click();
+  await expect(chip).toContainText("Urgent");
+  await chip.getByRole("button", { name: "Not urgent" }).click();
+  await expect(chip).toHaveCount(0);
+  await more.click();
+  await item.click();
+  const sent = page.waitForResponse(
+    (r) => r.request().method() === "POST" && r.url().endsWith("/api/v1/runs"),
+  );
+  await send("Where did I put my passport?");
+  expect(((await (await sent).json()) as { run: { urgent: boolean } }).run.urgent).toBe(true);
+  // The next one is not.
+  await expect(chip).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
+
+  const choose = async (name: string) => {
+    await page.goto("/account/agent");
+    await page.getByRole("combobox", { name: "Which ones stop" }).click();
+    const saved = page.waitForResponse(
+      (r) => r.request().method() === "PATCH" && r.url().endsWith("/api/v1/me"),
+    );
+    await page.getByRole("option", { name: new RegExp(`^${name}`) }).click();
+    expect((await saved).ok()).toBe(true);
+    await page.goto("/");
+  };
+  await choose("None: no urgent requests");
+  await more.click();
+  await expect(item).toBeDisabled();
+  await expect(item).toContainText("You turned urgent requests off");
+  await page.keyboard.press("Escape");
+  await choose("All my other requests");
+});
+
+test("together: a request hands work over to a new one, each says so, and the person can turn it off", async () => {
+  const work = { title: "Compare the hotels", task: "Compare three hotels near the station." };
+  await send(`Plan a weekend in Lisbon. [[tool:hand_over ${JSON.stringify(work)}]]`);
+  await inDetails(async (details) => {
+    const step = details.getByTestId("run-steps").getByRole("listitem").filter({ hasText: "Hand work over" });
+    await expect(step).toContainText(work.title, { timeout: 30_000 });
+    await expect(step.getByRole("button", { name: /^Open the request/ })).toBeVisible();
+    await page.screenshot({ path: "e2e/.results/handed-over.png" });
+  });
+  const found = await page.request.get("/api/v1/activity/runs?limit=50");
+  const runs = (await found.json()) as { id: string; trigger: string; handed_by?: string | null }[];
+  const handed = runs.find((r) => r.handed_by)!;
+  expect(handed.trigger).toBe("request");
+  await page.goto(`/requests/${handed.id}`);
+  const by = page.locator(".handed-by").first();
+  await expect(by).toContainText("Handed over by", { timeout: 30_000 });
+  await page.screenshot({ path: "e2e/.results/handed-by.png" });
+  await by.getByRole("button").click();
+  await expect(page).toHaveURL(new RegExp(handed.handed_by!));
+
+  await page.goto("/account/agent");
+  const on = page.getByTestId("together-switch");
+  for (const wanted of [false, true]) {
+    const saved = page.waitForResponse(
+      (r) => r.request().method() === "PATCH" && r.url().endsWith("/api/v1/me"),
+    );
+    await on.click();
+    expect((await saved).ok()).toBe(true);
+    await expect(on).toBeChecked({ checked: wanted });
+  }
+  await page.goto("/");
 });
 
 test("deep research: asked in the composer with a budget, then turned on by the assistant with its reason", async () => {

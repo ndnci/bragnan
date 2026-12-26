@@ -50,6 +50,16 @@
       "section": "providers"
     },
     {
+      "id": "requests_together",
+      "name": "Requests that work together",
+      "about": "A person's requests tell each other what they find, wait for one another and hand work over",
+      "group": "work",
+      "switch": "own",
+      "default": true,
+      "section": "features",
+      "tools": ["other_requests", "tell_request", "wait_for_request", "hand_over"]
+    },
+    {
       "id": "voice",
       "name": "Speech on this server",
       "about": "What is said and read aloud stays on this server",

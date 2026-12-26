@@ -64,6 +64,9 @@ struct WithArgs {
     /// How much it thinks before it answers: at once, or longer (it costs more). As usual without it
     #[arg(long, value_name = "HOW")]
     think: Option<talk::Think>,
+    /// It cannot wait: your other requests stop where they are, and go on by themselves after it
+    #[arg(long)]
+    urgent: bool,
     /// The model that answers
     #[arg(long, short = 'm')]
     model: Option<String>,
@@ -153,6 +156,11 @@ enum Cmd {
         /// What is in the trash
         #[arg(long)]
         trash: bool,
+    },
+    /// Your chat apps, and the groups and topics where your assistant answers you
+    Chats {
+        #[command(subcommand)]
+        action: Option<ChatsCmd>,
     },
     /// Your tasks
     #[command(args_conflicts_with_subcommands = true)]
@@ -288,6 +296,13 @@ enum RequestCmd {
     Pause { request: String },
     /// Let it go on
     Resume { request: String },
+    /// It cannot wait: your other requests stop where they are, and go on by themselves after it
+    Urgent {
+        request: String,
+        /// Not urgent any more: the others go on at once
+        #[arg(long)]
+        off: bool,
+    },
     /// Take up one that failed where it stopped, and see it work; the last one without an id
     Retry { request: Option<String> },
     /// Delete one for good, with its answer and its steps
@@ -396,6 +411,25 @@ enum TaskCmd {
 }
 
 #[derive(Subcommand)]
+enum ChatsCmd {
+    /// What is answered in a group: everything you write there, or only what mentions your assistant
+    Answer { group: String, what: things::Heard },
+    /// Disconnect a group: nothing is answered there any more
+    Leave {
+        group: String,
+        #[arg(long)]
+        yes: bool,
+    },
+    /// The topic of your memory a group's topic is about; without one, your assistant finds it each time
+    Subject {
+        /// Its ID or its name, as `bragnan chats` shows them
+        place: String,
+        /// One of `bragnan topics`
+        topic: Option<String>,
+    },
+}
+
+#[derive(Subcommand)]
 enum SettingsCmd {
     /// Change one
     Set { name: String, value: String },
@@ -472,6 +506,7 @@ fn with(args: WithArgs) -> talk::With {
         new: args.new,
         deep: args.deep,
         think: args.think,
+        urgent: args.urgent,
         model: args.model,
         private: args.private,
         introduction: false,
@@ -594,6 +629,9 @@ async fn run(cli: Cli) -> Result<u8> {
             Some(RequestCmd::Cancel { request }) => act(c, &request, "cancel", out).await?,
             Some(RequestCmd::Pause { request }) => act(c, &request, "pause", out).await?,
             Some(RequestCmd::Resume { request }) => act(c, &request, "resume", out).await?,
+            Some(RequestCmd::Urgent { request, off }) => {
+                things::urgent(c, &request, !off, out).await?;
+            }
             Some(RequestCmd::Delete { request, yes }) => {
                 things::delete_request(c, &request, yes, out).await?
             }
@@ -662,6 +700,14 @@ async fn run(cli: Cli) -> Result<u8> {
             Some(TaskCmd::Done { task }) => things::task_state(c, &task, "done", out).await?,
             Some(TaskCmd::Start { task }) => things::task_state(c, &task, "in_progress", out).await?,
             Some(TaskCmd::Reopen { task }) => things::task_state(c, &task, "todo", out).await?,
+        },
+        Cmd::Chats { action } => match action {
+            None => things::chats(c, out).await?,
+            Some(ChatsCmd::Answer { group, what }) => things::chat_answer(c, &group, what, out).await?,
+            Some(ChatsCmd::Leave { group, yes }) => things::chat_leave(c, &group, yes, out).await?,
+            Some(ChatsCmd::Subject { place, topic }) => {
+                things::chat_subject(c, &place, topic.as_deref(), out).await?;
+            }
         },
         Cmd::Settings { action } => match action {
             None => settings::mine(c, out).await?,

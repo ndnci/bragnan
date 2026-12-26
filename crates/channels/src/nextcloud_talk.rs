@@ -31,6 +31,8 @@ pub static ABOUT: About = About {
     stop: "unlink",
     slash: "",
     files: false,
+    groups: false,
+    topics: "",
     window_hours: None,
     batches: false,
     buttons: false,
@@ -146,6 +148,7 @@ impl NextcloudTalk {
             _ => Kind::Other,
         };
         Some(Inbound {
+            at: crate::At::default(),
             update_id: format!("{token}:{id}"),
             from: format!("{token}:{actor_id}"),
             lang: None,
@@ -284,6 +287,7 @@ mod tests {
         assert_eq!(
             NextcloudTalk::parse(&event("users/ada", "message")),
             Some(Inbound {
+                at: crate::At::default(),
                 update_id: "n3xtc10ud:1567".into(),
                 from: "n3xtc10ud:users/ada".into(),
                 lang: None,

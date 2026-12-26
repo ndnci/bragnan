@@ -32,6 +32,7 @@ import {
 import { PHONE } from "@/lib/screen";
 import { useRelativeTime } from "@/lib/time";
 import { QrCode } from "../QrCode";
+import { ChatPlaces } from "./ChatPlaces";
 import { OpenOption } from "./OptionsSettings";
 import { Card, Empty, ListSkeleton, useNotify } from "./ui";
 
@@ -191,6 +192,7 @@ function ChannelRow({ app, link }: { app: ChatApp; link?: ChatLink }) {
           {t("stopHint", { stop: app.stop })}
         </p>
       )}
+      {link && <ChatPlaces app={app} link={link} />}
 
       {!link && code && (
         <div

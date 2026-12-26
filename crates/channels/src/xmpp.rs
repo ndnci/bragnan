@@ -45,6 +45,8 @@ pub static ABOUT: About = About {
     stop: "unlink",
     slash: "",
     files: false,
+    groups: false,
+    topics: "",
     window_hours: None,
     batches: false,
     buttons: false,
@@ -823,6 +825,7 @@ pub fn parse(el: &El, me: &str) -> Option<Inbound> {
     );
     let name = who.split('@').next().unwrap_or_default();
     Some(Inbound {
+        at: crate::At::default(),
         update_id: format!("{who}:{}", id.chars().take(120).collect::<String>()),
         from: who.clone(),
         lang: el

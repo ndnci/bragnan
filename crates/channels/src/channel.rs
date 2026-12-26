@@ -43,6 +43,11 @@ pub struct About {
     pub slash: &'static str,
     /// Voice notes, pictures and documents sent there reach the assistant ([`ChatChannel::fetch`]).
     pub files: bool,
+    /// The assistant can be added to a group and answer there ([`crate::places`]).
+    pub groups: bool,
+    /// How the app calls what has a conversation of its own inside a chat, in English (`topic`, `thread`); empty when
+    /// it has none, or none that Bragnan reads.
+    pub topics: &'static str,
     /// The service only lets a business answer within so many hours of the person's last message.
     pub window_hours: Option<i64>,
     /// Several notifications of a subject go as one message (each message counts there).
@@ -239,6 +244,8 @@ pub struct MenuCommand {
     pub title: &'static str,
     /// Words may be written after it.
     pub words: bool,
+    /// It only makes sense in a group.
+    pub in_groups: bool,
 }
 
 impl MenuCommand {
@@ -294,6 +301,17 @@ pub trait ChatChannel: Send + Sync + 'static {
         Box::pin(async { Err(unsupported()) })
     }
 
+    /// [`ChatChannel::send_picture`], in a topic when there is one.
+    fn send_picture_in<'a>(
+        &'a self,
+        to: &'a str,
+        _topic: Option<&'a str>,
+        png: Vec<u8>,
+        caption: String,
+    ) -> Fut<'a, Result<(), Error>> {
+        self.send_picture(to, png, caption)
+    }
+
     /// Replaces a message once its buttons were answered.
     fn settle<'a>(
         &'a self,
@@ -313,6 +331,16 @@ pub trait ChatChannel: Send + Sync + 'static {
     /// Shows that the assistant is writing.
     fn typing<'a>(&'a self, _to: &'a str) -> Fut<'a, ()> {
         Box::pin(async {})
+    }
+
+    /// [`ChatChannel::typing`], in a topic when there is one.
+    fn typing_in<'a>(&'a self, to: &'a str, _topic: Option<&'a str>) -> Fut<'a, ()> {
+        self.typing(to)
+    }
+
+    /// What the app can say of a group the assistant is in.
+    fn group<'a>(&'a self, _id: &'a str) -> Fut<'a, crate::GroupFacts> {
+        Box::pin(async { crate::GroupFacts::default() })
     }
 
     /// Sends outside the window of [`About::window_hours`] (an approved template).

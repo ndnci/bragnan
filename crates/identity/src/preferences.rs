@@ -29,6 +29,11 @@ pub struct Preferences {
     pub learning: String,
     /// Whether this person's requests are filed under topics by themselves: one of [`TOPICS`].
     pub topics: String,
+    /// Which of their requests give way to one they mark as urgent (ADR-0172): one of [`URGENT`].
+    pub urgent: String,
+    /// Their requests see each other, tell each other what they found, wait for one another and hand work over
+    /// (ADR-0173).
+    pub together: bool,
     /// What this person corrects by hand teaches their assistant (ADR-0134). Off, nothing is learned from it
     /// and nothing learned from it is used, whatever the ones below say.
     pub corrections: bool,
@@ -88,6 +93,9 @@ pub fn header_item(item: &str) -> bool {
 /// As the instance does, or as this person prefers (ADR-0116).
 pub const TOPICS: [&str; 4] = ["instance", "auto", "propose", "off"];
 
+/// All of them, as few as it takes for the urgent one to start, or no request is urgent.
+pub const URGENT: [&str; 3] = ["all", "needed", "off"];
+
 /// As the instance does, or more carefully than it: proposed first, or not at all (ADR-0095).
 pub const LEARNING: [&str; 3] = ["instance", "propose", "off"];
 
@@ -107,6 +115,8 @@ impl Default for Preferences {
             sphere: layouts::SPHERE[0].into(),
             learning: LEARNING[0].into(),
             topics: TOPICS[0].into(),
+            urgent: URGENT[0].into(),
+            together: true,
             corrections: true,
             corrections_topics: true,
             corrections_files: true,
@@ -142,6 +152,10 @@ pub struct PreferencesUpdate {
     pub learning: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub topics: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub urgent: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub together: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub corrections: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -195,6 +209,9 @@ impl PreferencesUpdate {
         }
         if self.topics.as_deref().is_some_and(|how| !TOPICS.contains(&how)) {
             return Err(Error::field("topics", "invalid"));
+        }
+        if self.urgent.as_deref().is_some_and(|how| !URGENT.contains(&how)) {
+            return Err(Error::field("urgent", "invalid"));
         }
         if self
             .header

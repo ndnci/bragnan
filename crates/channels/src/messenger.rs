@@ -27,6 +27,8 @@ pub static ABOUT: About = About {
     stop: "/unlink",
     slash: "/",
     files: true,
+    groups: false,
+    topics: "",
     // Meta's standard messaging window.
     window_hours: Some(24),
     batches: true,
@@ -139,6 +141,7 @@ impl Messenger {
             };
             // Messenger events do not say which language the person uses.
             out.push(Inbound {
+                at: crate::At::default(),
                 update_id: id.to_owned(),
                 from: from.to_owned(),
                 lang: None,

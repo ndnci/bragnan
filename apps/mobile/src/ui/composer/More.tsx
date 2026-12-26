@@ -1,6 +1,6 @@
 /**
  * What the paperclip opens, the files to add, and what the "+" opens, what the request is given (deep
- * research, how much it thinks, a budget, a model), in the order of the web.
+ * research, how much it thinks, its urgency, a budget, a model), in the order of the web.
  * One sheet whose content changes: a phone does not open a second one over the first.
  */
 import { useRef, useState } from "react";
@@ -15,7 +15,7 @@ import { SEARCH_FROM } from "../Pick";
 import { Sheet } from "../Sheet";
 import { useTheme } from "../theme";
 import { LimitsForm } from "./LimitsForm";
-import { useMayResearch, useModels, type Change, type Message } from "./message";
+import { useMayResearch, useModels, useUrgentRule, type Change, type Message } from "./message";
 import { Text } from "@/ui/Text";
 
 export type Pane = "attach" | "more" | "thinking" | "model" | "budget";
@@ -46,7 +46,9 @@ export function More({
   const tp = useTranslations("pick");
   const ts = useTranslations("shared.composer");
   const tk = useTranslations("shared.thinking");
+  const tu = useTranslations("shared.urgent");
   const mayResearch = useMayResearch();
+  const urgent = useUrgentRule();
   const { choice } = useModels(message.model);
   // Its content stays while it goes down.
   const [shown, setShown] = useState<Pane>("more");
@@ -112,6 +114,19 @@ export function More({
               on={options.thinking !== null}
               off={thinkingClosed !== null}
               onPress={() => onPane("thinking")}
+            />
+          )}
+          {urgent && (
+            <Line
+              icon="urgent"
+              label={tu("title")}
+              hint={tu(`hint.${urgent}`)}
+              on={options.urgent}
+              off={urgent === "off"}
+              onPress={() => {
+                onChange((m) => ({ ...m, options: { ...m.options, urgent: !m.options.urgent } }));
+                close();
+              }}
             />
           )}
           <Line

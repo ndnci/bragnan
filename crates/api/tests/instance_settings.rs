@@ -157,7 +157,7 @@ async fn services() -> String {
                 if bot == "bot42:good" {
                     (
                         StatusCode::OK,
-                        Json(json!({ "ok": true, "result": { "username": "ada_bot" } })),
+                        Json(json!({ "ok": true, "result": { "id": 42, "username": "ada_bot" } })),
                     )
                 } else {
                     (StatusCode::UNAUTHORIZED, Json(json!({ "ok": false })))

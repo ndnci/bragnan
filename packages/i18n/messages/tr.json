@@ -1723,6 +1723,7 @@
       "not_automatic": "Bragnan bunu burada kendi başına yapamaz: gösterilen adımları izleyin.",
       "model_choice_off": "Burada model seçimi kapalı.",
       "thinking_off": "Bragnan'ın ne kadar düşüneceğini seçme özelliği burada kapatılmıştır.",
+      "urgent_off": "Acil istekler kapalı (Bragnan'ım, Asistan).",
       "model_not_allowed": "Bu model burada seçilemez.",
       "model_unavailable": "Bu modelin sağlayıcısı artık kullanılamıyor.",
       "model_unknown": "Bu sağlayıcı bu modeli sunmuyor.",
@@ -1823,6 +1824,11 @@
     "pausing": "Duraklatılıyor…",
     "resume": "Devam et",
     "paused": "Duraklatıldı. Hazır olduğunuzda devam edin.",
+    "resumeNow": "Şimdi devam et",
+    "givesWay": "Acil bir istek önce gelir: “{request}”. Bu, ondan sonra kendi kendine devam eder.",
+    "givesWayUnnamed": "Acil bir istek önce gelir. Bu, ondan sonra kendi kendine devam eder.",
+    "waitsFor": "“{request}” sonucunu bekler ve sonra kendi kendine devam eder.",
+    "waitsForUnnamed": "Başka bir isteğin sonucunu bekler ve sonra kendi kendine devam eder.",
     "plan": "Plan",
     "planStatus": {
       "pending": "yapılacak",
@@ -2001,7 +2007,11 @@
       "file": "Dosyayı aç",
       "app": "Uygulamayı aç",
       "api": "API'leri açın",
-      "workshop": "Atölyeyi aç"
+      "workshop": "Atölyeyi aç",
+      "training": "Eğitimi açın",
+      "teaching": "Öğrendiklerini açın",
+      "robot": "Robot'u açın",
+      "run": "İsteği açın"
     },
     "created": {
       "title": "Oluşturulanlar",
@@ -2863,6 +2873,45 @@
       "forgetAll": "Hepsini unut",
       "forgetAllConfirm": "{count, plural, one {Bragnan bu düzeltmeyi unutur. Düzelttiğiniz şey olduğu gibi kalır.} other {Bragnan bu {count} düzeltmeyi unutur. Düzelttiğiniz şey olduğu gibi kalır.}}",
       "more": "Tümünü göster ({count})"
+    }
+  },
+  "urgent": {
+    "title": "Acil",
+    "hint": {
+      "all": "Diğer istekleriniz oldukları yerde durur ve bu istekten sonra kendi kendilerine devam eder.",
+      "needed": "Bu isteğin yeri yoksa diğer isteklerinizden bazıları durur ve ondan sonra kendi kendilerine devam eder.",
+      "off": "Acil istekleri kapattınız (Bragnan'ım, Asistan)."
+    },
+    "remove": "Acil değil",
+    "mark": "Acil yap",
+    "unmark": "Artık acil değil",
+    "setting": {
+      "title": "Acil istekler",
+      "about": "Bir isteği acil olarak işaretlediğinizde, diğer istekleriniz onun önce gitmesine izin verir: iki adım arasında durur, yaptıklarını korur ve bu istek tamamlandığında veya sizi beklerken kendi kendilerine devam eder.",
+      "label": "Hangileri durur",
+      "all": {
+        "name": "Diğer tüm isteklerim",
+        "about": "Bragnan yalnızca acil istek üzerinde çalışır."
+      },
+      "needed": {
+        "name": "Yalnızca gerektiği kadar",
+        "about": "Yalnızca acil istek için yer kalmadığında dururlar. Otomasyonlar önce durur."
+      },
+      "off": {
+        "name": "Hiçbiri: acil istek yok",
+        "about": "Hiçbir istek acil olarak işaretlenemez."
+      }
+    }
+  },
+  "together": {
+    "handedBy": "<link>“{request}”</link> tarafından devredildi",
+    "handedByUnnamed": "Diğer bir isteğiniz tarafından devredildi",
+    "setting": {
+      "title": "Birlikte çalışan istekler",
+      "about": "İstekleriniz birbirini görebilir, bulduklarını birbirine söyleyebilir, birbirini bekleyebilir ve bir iş parçasını yeni bir isteğe devredebilir. Tüm bunları adımlarında görürsünüz. Özel istekler ayrı kalır.",
+      "label": "İsteklerim birlikte çalışsın",
+      "help": "Kapalı, her istek tek başına çalışır.",
+      "offHere": "Bir yönetici bunu herkes için kapattı."
     }
   },
   "tasks": {
@@ -4490,6 +4539,7 @@
     },
     "trigger": {
       "user": "Sizin tarafınızdan istendi",
+      "request": "Başka bir istek tarafından devredildi",
       "automation": "Otomasyon",
       "system": "Sistem",
       "channel": "Sohbet uygulaması",
@@ -7046,6 +7096,38 @@
         "placeholder": "{channel} nasıl veriyorsa",
         "invalid": "{channel} bu hedefi kabul etmiyor."
       }
+    },
+    "places": {
+      "title": "Gruplar ve konular",
+      "intro": "Her grup ve içindeki her konu, aynı asistan ve aynı bellek ile kendine ait bir sohbettir.",
+      "connect": "Bir grubu bağla",
+      "add": "{address} adresini {channel} üzerindeki grubuna ekle.",
+      "addAccount": "Bu sunucunun hesabını {channel} üzerindeki grubuna ekle.",
+      "write": "Gruba {command} yaz.",
+      "shows": "Grup birkaç saniye içinde burada görünür.",
+      "hears": {
+        "telegram": "Asistanından bahsetmeden orada yanıtlanmak için, botunu grubun yöneticisi yap.",
+        "discord": "Asistanından bahsetmeden orada yanıtlanmak için, bu sunucunun bir yöneticisi Discord Geliştirici Portalı'nda “Mesaj İçeriği Niyeti”ni açar."
+      },
+      "everybody": "Bir grupta, asistanın yalnızca sana yanıt verir, ancak oradaki herkes yanıtlarını okuyabilir: görevlerini, takvimini veya dosyalarını da, eğer orada istersen.",
+      "unnamed": "Adsız grup",
+      "unnamedTopic": "Adsız konu",
+      "outside": "Herhangi bir konunun dışında",
+      "private": "Özel sohbetinde",
+      "since": "{date} tarihinden beri bağlı",
+      "used": "Son mesaj {date}",
+      "answers": "Asistanının neyi yanıtladığı",
+      "all": "Her mesaj",
+      "allHint": "Oraya yazdığın her şey.",
+      "mention": "Yalnızca bahsedildiğinde",
+      "mentionHint": "Ondan bahseden, onu yanıtlayan veya bir komut olan şeyler.",
+      "disconnect": "Bağlantıyı kes",
+      "disconnectConfirm": "{group} bağlantısı kesilsin mi? Asistanın orada yanıt vermeyi durdurur. Söylenenler uygulamada kalır.",
+      "disconnected": "Grubun bağlantısı kesildi.",
+      "subjects": "Belleğinin hangi konusu her biriyle ilgili:",
+      "subjectOf": "{topic} için belleğinin konusu",
+      "found": "Her istek için bulundu",
+      "foundHint": "Asistanın konuyu kendisi bulur."
     }
   },
   "apis": {
@@ -10514,6 +10596,10 @@
       "create_reminder": "Bir hatırlatıcı ayarla",
       "create_task": "Bir görev oluştur",
       "delegate": "Bir alt görevi devret",
+      "other_requests": "Diğer isteklerinizi görün",
+      "tell_request": "İstekler arası mesaj",
+      "wait_for_request": "Başka bir isteği bekleyin",
+      "hand_over": "İşi yeni bir isteğe devredin",
       "delete_task": "Bir görevi sil",
       "drive_delete": "Bir sürücüden sil",
       "drive_list": "Bir sürücüyü listele",
@@ -10657,6 +10743,10 @@
       "create_reminder": "Belirli bir zamanda, bir kez veya düzenli olarak bir şeyi hatırlatır.",
       "create_task": "Tarih, öncelik, liste veya hatırlatıcı ile bir görev ekler.",
       "delegate": "İşin bir kısmını aynı izinlerle bir yardımcıya verir.",
+      "other_requests": "Diğer isteklerinizin ne yaptığına veya ne bulduğuna bakar.",
+      "tell_request": "Başka bir isteğinize ihtiyacı olan bir şeyi söyler.",
+      "wait_for_request": "Başka bir isteğinizin bitmesini bekler, ardından sonucunu kullanır.",
+      "hand_over": "Kendi kartı olan bir iş parçası için yeni bir istek başlatır.",
       "delete_task": "Bir görevi ve alt görevlerini kalıcı olarak siler.",
       "drive_delete": "Bir çevrimiçi depolamadaki dosyayı veya klasörü siler; her seferinde size sorar.",
       "drive_list": "Bağlı çevrimiçi depolamalarınızı ve klasörlerinin içerdiklerini gösterir.",
@@ -10800,6 +10890,10 @@
       "create_reminder": "Belirttiğiniz zamanda, bir kez veya her gün, hafta içi, hafta veya ay sizi bir şey hakkında hatırlatır. Hatırlatıcılar altında ve bağlı olduklarında telefonunuzda ve sohbetlerinizde görünür.",
       "create_task": "Sizin için notlar, bir tarih, bir öncelik, bir liste, etiketler, bir hatırlatıcı veya bir üst görev ile bir görev ekler. İstemediğiniz bir görev yalnızca önerilir: kabul edene kadar gelen kutunuzda bekler.",
       "delegate": "Daha büyük bir görevin bağımsız bir bölümünü, ayrı olarak çalışması için bir yardımcıya verir. Yardımcı aynı izinlere sahiptir, asla daha fazlasına değil ve sizden herhangi bir şeyi onaylamanızı isteyemez.",
+      "other_requests": "Devam eden veya son bir günde biten isteklerinizin listesini verir: başlıkları, ne istediğiniz ve nerede oldukları. Yalnızca kendi isteklerinizi okur, asla özel olanları okumaz ve hiçbir şeyi değiştirmez.",
+      "tell_request": "Devam eden başka bir isteğinize birkaç kelime ekler, istek bunları bir sonraki adımından önce okur: bulunan bir şey, oluşturulan bir dosya, aldığınız bir karar. Mesajı her ikisinin adımlarında görürsünüz. Bu yalnızca bilgidir: hiçbir şey emretmez, izin vermediğiniz hiçbir şeye izin vermez ve bir parola veya anahtar reddedilir. Bir istek en fazla 10 mesaj gönderir.",
+      "wait_for_request": "Bu isteği, sizin başka bir isteğiniz bitene kadar duraklatır, varsayılan olarak bir saat ve en fazla bir gün, ardından cevabını okur. Bu sırada hiçbir maliyeti yoktur ve “Şimdi devam et” beklemeyi sonlandırır. İki istek asla birbirini beklemez.",
+      "hand_over": "Kendi başına duran bir iş için, bu istek için seçtiğiniz model, derinlik ve aciliyetle başka bir isteğinizi başlatır. Kendi kartı vardır: onu diğerleri gibi takip eder, durdurur veya yanıtlarsınız ve sizden aynı şeyleri ister. Bir istek en fazla 5 iş parçası devreder, devredilen bir istek hiçbir şey devretmez ve kendi bütçesi olan bir istek işini kendinde tutar.",
       "delete_task": "Bir görevi ve alt görevlerini kalıcı olarak siler: geri getirilemezler. Bir görevi iptal edilmiş olarak işaretlemek onu korur.",
       "drive_delete": "Bağlı bir sürücüdeki bir dosyayı veya klasörü siler. Google Drive, OneDrive ve Dropbox onu çöp kutusunda tutar; WebDAV, Nextcloud ve S3 kalıcı olarak siler. Her seferinde size sorar.",
       "drive_list": "Bağladığınız sürücüleri (Google Drive, OneDrive, Dropbox, WebDAV veya Nextcloud, S3) ve klasörlerinin içerdiklerini listeler: adlar ve boyutlar, dosyaların içeriğini değil.",
@@ -11051,7 +11145,7 @@
       },
       "telegram": {
         "name": "Telegram",
-        "about": "Kişilerin özel olarak yazdığı bir bot.",
+        "about": "İnsanların özel olarak, gruplarında ve konularda yazdığı bir bot.",
         "open": "BotFather",
         "steps": [
           "Telegram'da @BotFather'a yazın ve /newbot gönderin.",
@@ -11059,7 +11153,9 @@
         ],
         "bot_token": "Bot belirteci",
         "webhook_secret": "Webhook gizli anahtarı",
-        "webhook_secretHint": "Yalnızca internetten erişilebilen bir sunucu için: Telegram daha sonra mesajları bu gizli anahtarla (16 ila 256 harf, rakam, - veya _) imzalanmış olarak sunucuya iletir. Boş olduğunda, Bragnan yeni mesajlar için Telegram'a kendisi sorar ve bu her yerde çalışır."
+        "webhook_secretHint": "Yalnızca internetten erişilebilen bir sunucu için: Telegram daha sonra mesajları bu gizli anahtarla (16 ila 256 harf, rakam, - veya _) imzalanmış olarak sunucuya iletir. Boş olduğunda, Bragnan yeni mesajlar için Telegram'a kendisi sorar ve bu her yerde çalışır.",
+        "topics": "Özel sohbetlerde konular",
+        "topicsHint": "Botla özel sohbette, insanlar her biri kendine ait bir sohbet olan konular açabilir ve bildirimler ilgili oldukları konuya gelir. Dokunulmazsa, BotFather ile ayarlandığı gibi kalır."
       },
       "whatsapp": {
         "name": "WhatsApp",
@@ -11088,9 +11184,10 @@
         "about": "Kullanıcıların doğrudan mesaj yoluyla yazdığı bir bot. Botla aynı sunucuda olmaları gerekir.",
         "open": "Geliştirici Portalı",
         "steps": [
-          "Discord Geliştirici Portalı'nda bir uygulama oluşturun, Bot bölümünü açın ve token'ını buraya kopyalayın.",
-          "Kurulum altında, botu kullanacak kişilerin bulunduğu bir sunucuya ekleyin: Discord yalnızca aynı sunucuyu paylaştıkları botlara yazmalarına izin verir.",
-          "Bragnan, Discord'a kendi başına açık bir bağlantı tutar: bu sunucuya internetten erişilmesi gerekmez."
+          "Discord Geliştirici Portalı'nda bir uygulama oluşturun, Bot'u açın ve token'ını buraya kopyalayın.",
+          "Kurulum altında, botu kullanacak kişilerin bulunduğu bir sunucuya ekleyin: Discord, yalnızca aynı sunucuyu paylaştıkları bir bota yazmalarına izin verir.",
+          "Bragnan, Discord'a kendi başına açık bir bağlantı tutar: bu sunucuya internetten hiçbir şeyin ulaşması gerekmez.",
+          "Bir sunucunun kanallarında bahsedilmeden yanıt vermesini sağlamak için, Bot altında Mesaj İçeriği Niyeti'ni açın. Bu olmadan, yalnızca orada kendisinden bahsedenleri okur."
         ],
         "bot_token": "Bot token'ı"
       },
@@ -11099,9 +11196,9 @@
         "about": "Çalışma alanınızın, kullanıcıların Mesajlar sekmesine yazdığı bir uygulaması.",
         "open": "Slack uygulamaları",
         "steps": [
-          "Slack'te bir uygulama oluşturun ve Soket Modu'nu etkinleştirin: oluşturulan uygulama düzeyindeki token'ı (connections:write izniyle) buraya kopyalayın.",
-          "OAuth ve İzinler'de chat:write, im:history, files:write ve users:read bot kapsamlarını ekleyin, uygulamayı yükleyin ve bot token'ını buraya kopyalayın.",
-          "Uygulama Ana Sayfası'nda Mesajlar sekmesini etkinleştirin. Olay Abonelikleri'nde botu message.im olayına abone yapın. Etkileşimliliği etkinleştirin."
+          "Slack'te bir uygulama oluşturun ve Soket Modu'nu açın: oluşturduğu, connections:write ile uygulama düzeyinde token'ı buraya kopyalayın.",
+          "OAuth ve İzinler'de, chat:write, im:history, files:read, files:write ve users:read bot kapsamlarını ve kanallar için app_mentions:read, channels:history, groups:history, channels:read ve groups:read kapsamlarını ekleyin. Uygulamayı yükleyin ve bot token'ını buraya kopyalayın.",
+          "Uygulama Ana Sayfası'nda Mesajlar sekmesini açın. Olay Abonelikleri'nde, botu message.im'e ve kanallar için app_mention, message.channels ve message.groups'a abone yapın. Etkileşimliliği açın."
         ],
         "bot_token": "Bot token'ı",
         "bot_tokenHint": "xoxb- ile başlar.",
@@ -11762,6 +11859,12 @@
         "build_cpusHint": "Bir uygulamanın ne kadar hızlı oluşturulduğu.",
         "build_work_mb": "Bir derlemenin disk alanı",
         "build_work_mbHint": "Derleme bittiğinde boşaltılır."
+      },
+      "feature_requests_together": {
+        "name": "Birlikte çalışan istekler",
+        "about": "Bir kişinin istekleri birbirini görür, bulduklarını birbirine söyler, birbirini bekler ve işi yeni bir isteğe devreder. Asla bir kişiden diğerine ve asla özel isteklerle olmaz.",
+        "value_on": "Açık: her kişi kendi istekleri için kapatabilir",
+        "value_off": "Kapalı: her istek tek başına çalışır"
       },
       "feature_openai_api": {
         "name": "Diğer programlar Bragnan ile bir model gibi konuşur",

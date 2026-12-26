@@ -978,6 +978,8 @@ async fn to_chats(
             user_id,
             channel,
             external_id,
+            // A notice goes to the private chat, never to a group.
+            place: None,
             display_name: String::new(),
             approvals: false,
             last_inbound_at,
