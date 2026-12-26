@@ -2607,7 +2607,7 @@
       "statusesInfo": {
         "pending": "Bragnan lukee vielä tätä asiakirjaa. Sen kohdat tulevat, kun se on valmis.",
         "indexed": "Bragnan luki sen: se voi löytää ja lainata sitä.",
-        "failed": "Bragnan ei löytänyt luettavaa tekstiä tästä asiakirjasta."
+        "failed": "Bragnan ei voinut lukea tätä asiakirjaa. Syy on kirjoitettu sen nimen alle."
       },
       "noSpace": "Et ole missään jaetussa tilassa, johon voit lisätä. Luo sellainen tai liity sellaiseen Oma Bragnan -osiossa, kohdassa Ihmiset.",
       "sharedIn": "Jaettu tilassa {space}",
@@ -2617,7 +2617,28 @@
       "shareIntro": "Valitsemasi tilan jäsenet voivat lukea ”{title}” ja heidän Bragnaninsa voi lainata sitä. Se, mitä Bragnan oppi siitä, pysyy sinun.",
       "shareWith": "Jaa kanssa",
       "shareButton": "Jaa",
-      "sharedDone": "Jaettu tilassa {space}."
+      "sharedDone": "Jaettu tilassa {space}.",
+      "introScans": "Skannatut sivut ja tekstikuvat (PNG, JPEG, WebP) luetaan myös, kuvia näkevän mallin avulla: enintään {$scanPages} sivua dokumentista.",
+      "again": "Lue uudelleen",
+      "addModel": "Valitse malli",
+      "seen": "{count, plural, one {# sivu luettu kuvasta} other {# sivua luettu kuvista}}",
+      "seenInfo": "Nämä sivut olivat kuvia, eikä tiedostossa ollut tekstiä. {model} kirjasi ylös, mitä niissä sanotaan: sana tai luku voi olla väärin.",
+      "unread": "{count, plural, one {# sivu lukematta} other {# sivua lukematta}}",
+      "unreadInfo": {
+        "too_many": "Nämä sivut ovat kuvia. Bragnan lukee niistä enintään {$scanPages} yhdestä dokumentista.",
+        "no_model_sees": "Nämä sivut ovat kuvia, eikä yksikään malleistasi lue kuvia.",
+        "budget": "Nämä sivut ovat kuvia, ja kulutusraja pysäytti niiden lukemisen.",
+        "other": "Nämä sivut ovat kuvia, ja malli lakkasi vastaamasta ennen loppua."
+      },
+      "why": {
+        "too_large": "Tämä dokumentti on liian suuri luettavaksi.",
+        "empty": "Bragnan ei löytänyt tekstiä tästä dokumentista. Jos sen sivut ovat kuvia, skannausten lukeminen saattaa olla pois päältä tässä instanssissa.",
+        "unreadable": "Tämä tiedosto on vaurioitunut, suojattu salasanalla tai sellaisessa muodossa, jota Bragnan ei lue.",
+        "no_model_sees": "Tämän dokumentin sivut ovat kuvia, eikä yksikään malleistasi lue kuvia. Valitse sellainen, joka lukee, ja lue sitten uudelleen.",
+        "budget": "Tämän dokumentin sivut ovat kuvia, ja niiden lukeminen ylittäisi kulutusrajan. Nosta sitä tai odota, ja lue sitten uudelleen.",
+        "model_failed": "Tämän dokumentin sivut ovat kuvia, eikä malli pystynyt lukemaan niitä. Yritä uudelleen hetken kuluttua.",
+        "internal": "Jotain meni pieleen tässä dokumenttia luettaessa. Yritä uudelleen."
+      }
     },
     "notes": {
       "title": "Kirjoita muistiinpano",
@@ -10231,7 +10252,7 @@
       "mail_read": "Lukee yhden sähköpostin postilaatikostasi: lähettäjä, vastaanottajat, päivämäärä, aihe, teksti ja liitteiden nimet. Se pysyy sinulle lukemattomana.",
       "mail_search": "Hakee sähköpostisi saapuneesta tai toisesta kansiosta lähettäjän, sanojen tai päivämäärien perusteella, uusin ensin. Antaa jokaisen sähköpostin päivämäärän, lähettäjän ja aiheen; mitään ei merkitä luetuksi.",
       "mail_send": "Lähettää uuden sähköpostin tai vastauksen yhdeltä sähköpostitililtäsi. Näet jokaisen viestin ja hyväksyt sen ennen kuin se lähtee.",
-      "read_file": "Lukee viestiisi liitetyn tai Tiedostoissasi olevan tiedoston tekstin, useassa osassa jos se on pitkä: tekstitiedostot sekä PDF-, Word-, Excel- ja PowerPoint-tiedostojen ja sähköpostien teksti, erotettuna tällä palvelimella omassa prosessissaan. Ei kuvia eikä skannattujen sivujen kuvia.",
+      "read_file": "Lukee viestiisi liitetyn tai tiedostoissasi olevan tiedoston tekstin, useassa osassa, kun se on pitkä: tekstitiedostot sekä PDF-, Word-, Excel- ja PowerPoint-tiedostojen ja sähköpostien teksti, joka on erotettu tällä palvelimella omassa prosessissaan. Skannatuilla sivuilla ja tekstivalokuvilla (PNG, JPEG, WebP) ei ole tekstiä erotettavaksi: malli, joka näkee kuvia, yksi sinun malleistasi, kirjoittaa muistiin, mitä ne sanovat, enintään {$scanPages} sivua, ellei ylläpitäjä ole poistanut sitä käytöstä.",
       "write_file": "Kirjoittaa tekstitiedoston Tiedostoihisi (muistiinpanot, Markdown, koodi, CSV, asetukset) tai muuttaa olemassa olevaa, kokonaan tai muutamia kohtia. Jokainen muutos on uusi versio: edellinen säilyy, ja voit palata siihen Tiedostoissa. Se ei koskaan muuta tiedostoa, jonka olet jakanut linkillä, roskakorissa olevaa tai sellaista, joka on muuttunut lukemisen jälkeen. Ei PDF-, toimisto- tai kuvatiedostoille.",
       "recall": "Hakee muististaan sinua ja antamiasi asiakirjoja koskevia tietoja vastatakseen sillä, mitä olet jo kertonut. Jokainen tulos tulee lähteensä kanssa.",
       "remember": "Säilyttää pysyvän tosiasian, mieltymyksen, päätöksen tai toimintatavan sinusta tai tuntemistasi ihmisistä. Uusi arvo korvaa vanhan, kuten uusi kaupunki. Salasanoja, korttinumeroita ja muita salaisuuksia ei koskaan säilytetä täällä, ja voit korjata tai poistaa kaiken Muistista.",
@@ -11155,6 +11176,12 @@
         "about": "Painike jokaisen vastauksen vieressä tekee linkin, joka näyttää kopion siitä tai koko keskustelusta kenelle tahansa, jolla on linkki, ilman tiliä. Se vaatii roolin, joka saa jakaa linkillä.",
         "value_on": "Päällä: henkilöt, joiden rooli sen sallii, voivat tehdä linkkejä",
         "value_off": "Pois: linkkejä ei tehdä, ja jo tehdyt eivät avaa mitään"
+      },
+      "feature_read_scans": {
+        "name": "Skannausten ja valokuvien lukeminen",
+        "about": "Skannatuissa sivuissa ja tekstikuvissa ei ole tekstiä tiedostossa: kuvia näkevä malli kirjaa ylös, mitä niissä sanotaan, sivu sivulta. Se on malli, joka jokaisella on jo, tällä palvelimella tai palveluntarjoajalla, ja se lasketaan heidän kulutusrajoihinsa.",
+        "value_on": "Päällä: skannaukset ja valokuvat luetaan",
+        "value_off": "Pois: vain tekstiä sisältävät dokumentit luetaan"
       },
       "home_layout": {
         "name": "Kotisivun asettelu",

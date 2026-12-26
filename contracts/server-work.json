@@ -40,7 +40,7 @@
     "manager.uninstall": 600,
     "manager.update": 1800,
     "memory.embed": 600,
-    "memory.ingest": 600,
+    "memory.ingest": 1800,
     "memory.install_model": 1800,
     "memory.sweep": 600,
     "models.refresh": 300,

@@ -2607,7 +2607,7 @@
       "statusesInfo": {
         "pending": "O Bragnan ainda está a ler este documento. Os trechos aparecerão quando terminar.",
         "indexed": "O Bragnan leu-o: pode encontrá-lo e citá-lo.",
-        "failed": "O Bragnan não encontrou texto legível neste documento."
+        "failed": "Bragnan não conseguiu ler este documento. O motivo está escrito abaixo do seu nome."
       },
       "noSpace": "Não está em nenhum espaço partilhado ao qual possa adicionar. Crie um ou entre num, em O meu Bragnan, em Pessoas.",
       "sharedIn": "Partilhado em {space}",
@@ -2617,7 +2617,28 @@
       "shareIntro": "Os membros do espaço que escolher podem ler “{title}” e o Bragnan deles pode citá-lo. O que o Bragnan aprendeu com ele permanece seu.",
       "shareWith": "Partilhar com",
       "shareButton": "Partilhar",
-      "sharedDone": "Partilhado em {space}."
+      "sharedDone": "Partilhado em {space}.",
+      "introScans": "Páginas digitalizadas e fotos de texto (PNG, JPEG, WebP) também são lidas por um modelo que vê imagens: no máximo {$scanPages} páginas de um documento.",
+      "again": "Ler novamente",
+      "addModel": "Escolher um modelo",
+      "seen": "{count, plural, one {# página lida a partir da sua imagem} other {# páginas lidas a partir das suas imagens}}",
+      "seenInfo": "Estas páginas eram imagens, sem texto no ficheiro. {model} escreveu o que elas dizem: uma palavra ou figura pode estar errada.",
+      "unread": "{count, plural, one {# página não lida} other {# páginas não lidas}}",
+      "unreadInfo": {
+        "too_many": "Estas páginas são imagens. O Bragnan lê {$scanPages} delas num documento no máximo.",
+        "no_model_sees": "Estas páginas são imagens, e nenhum dos seus modelos lê imagens.",
+        "budget": "Estas páginas são imagens, e um limite de gastos interrompeu a leitura.",
+        "other": "Estas páginas são imagens, e o modelo parou de responder antes do fim."
+      },
+      "why": {
+        "too_large": "Este documento é grande demais para ser lido.",
+        "empty": "O Bragnan não encontrou texto neste documento. Se as suas páginas são imagens, a leitura de digitalizações pode estar desativada nesta instância.",
+        "unreadable": "Este ficheiro está danificado, protegido por palavra-passe ou num formato que o Bragnan não lê.",
+        "no_model_sees": "As páginas deste documento são imagens, e nenhum dos seus modelos lê imagens. Escolha um que leia e leia novamente.",
+        "budget": "As páginas deste documento são imagens, e lê-las excederia um limite de gastos. Aumente-o ou aguarde, e leia novamente.",
+        "model_failed": "As páginas deste documento são imagens, e o modelo não conseguiu lê-las. Tente novamente num momento.",
+        "internal": "Algo deu errado aqui ao ler este documento. Tente novamente."
+      }
     },
     "notes": {
       "title": "Escrever uma nota",
@@ -10231,7 +10252,7 @@
       "mail_read": "Lê um e-mail da sua caixa de correio: remetente, destinatários, data, assunto, texto e os nomes dos seus anexos. Permanece não lido para si.",
       "mail_search": "Pesquisa na sua caixa de entrada ou noutra pasta da sua caixa de correio, por remetente, palavras ou datas, do mais recente para o mais antigo. Mostra a data, o remetente e o assunto de cada e-mail; nada é marcado como lido.",
       "mail_send": "Envia um novo e-mail ou uma resposta a partir de uma das suas contas de e-mail. Vê cada mensagem e aprova-a antes de ser enviada.",
-      "read_file": "Lê o texto de um ficheiro anexado à sua mensagem ou guardado nos seus Ficheiros, em várias partes quando é longo: ficheiros de texto e o texto de ficheiros PDF, Word, Excel e PowerPoint e e-mails, extraídos neste servidor num processo próprio. Não imagens, nem as imagens de páginas digitalizadas.",
+      "read_file": "Lê o texto de um ficheiro anexado à sua mensagem ou mantido nos seus Ficheiros, em várias partes quando é longo: ficheiros de texto e o texto de ficheiros PDF, Word, Excel e PowerPoint e e-mails, extraído neste servidor num processo próprio. Páginas digitalizadas e fotos de texto (PNG, JPEG, WebP) não têm texto para extrair: um modelo que vê imagens, um dos seus, escreve o que elas dizem, no máximo {$scanPages} páginas, a menos que o administrador o tenha desativado.",
       "write_file": "Escreve um ficheiro de texto nos seus Ficheiros (notas, Markdown, código, CSV, definições) ou altera um existente, inteiro ou algumas passagens. Cada alteração é uma nova versão: a anterior é mantida e pode voltar a ela em Ficheiros. Nunca altera um ficheiro que tenha partilhado por um link, um no lixo ou um que mudou desde que foi lido. Não para PDF, documentos do Office ou imagens.",
       "recall": "Pesquisa o que se lembra sobre si e os documentos que lhe deu, para responder com o que já lhe disse. Cada resultado vem com a sua fonte.",
       "remember": "Guarda um facto duradouro, preferência, decisão ou modo de fazer as coisas, sobre si ou pessoas que conhece. Um novo valor substitui o antigo, como uma nova cidade. Palavras-passe, números de cartão e outros segredos nunca são guardados aqui, e pode corrigir ou apagar tudo em Memória.",
@@ -11155,6 +11176,12 @@
         "about": "Um botão ao lado de cada resposta cria um link que mostra uma cópia dela, ou da sua conversa inteira, para qualquer pessoa que tenha o link, sem precisar de uma conta. Requer uma função que permita partilhar por link.",
         "value_on": "Ativado: pessoas cuja função permite podem criar links",
         "value_off": "Desativado: nenhum link é criado, e os já existentes não abrem nada"
+      },
+      "feature_read_scans": {
+        "name": "Leitura de digitalizações e fotos",
+        "about": "Páginas digitalizadas e fotos de texto não têm texto no ficheiro: um modelo que vê imagens escreve o que elas dizem, página por página. É um modelo que cada pessoa já possui, neste servidor ou num provedor, e conta nos seus limites de gastos.",
+        "value_on": "Ativado: digitalizações e fotos são lidas",
+        "value_off": "Desativado: apenas documentos que contêm texto são lidos"
       },
       "home_layout": {
         "name": "Disposição do ecrã inicial",

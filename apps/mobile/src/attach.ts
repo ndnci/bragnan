@@ -2,9 +2,10 @@
 import * as DocumentPicker from "expo-document-picker";
 import { File, Paths } from "expo-file-system";
 import * as ImagePicker from "expo-image-picker";
-import { Platform } from "react-native";
+import { Alert, Platform } from "react-native";
 import type { Session } from "@bragnan/client";
 import type { FileLike } from "@bragnan/client/draft";
+import { scanPdf } from "@bragnan/client/scan";
 import { isDemo } from "./demo";
 import { ApiError, type Problem, type Schemas } from "@bragnan/sdk";
 
@@ -54,6 +55,62 @@ export async function pickPhotos(): Promise<PhoneFile[]> {
 export async function takePicture(): Promise<PhoneFile[] | null> {
   if (!(await ImagePicker.requestCameraPermissionsAsync()).granted) return null;
   return ofPictures(await ImagePicker.launchCameraAsync({ mediaTypes: ["images"], quality: 0.9 }));
+}
+
+/** The words of [`scanPages`], in the person's language. */
+export interface ScanWords {
+  /** The title of the question asked after each page. */
+  taken: (pages: number) => string;
+  another: string;
+  done: string;
+  /** The name of the document, without its ending. */
+  name: string;
+}
+
+/** What a document made of photos may weigh, under what Bragnan reads of one (`MAX_INPUT_BYTES`). */
+const MAX_SCAN_BYTES = 24 * 1024 * 1024;
+
+/** Whether to photograph another page. */
+const another = (pages: number, words: ScanWords): Promise<boolean> =>
+  new Promise((resolve) =>
+    Alert.alert(
+      words.taken(pages),
+      undefined,
+      [
+        { text: words.another, onPress: () => resolve(true) },
+        { text: words.done, style: "cancel", onPress: () => resolve(false) },
+      ],
+      { cancelable: false },
+    ),
+  );
+
+/** Photographs a paper document page by page, as one PDF; null when the camera is not allowed. */
+export async function scanPages(words: ScanWords): Promise<PhoneFile[] | null> {
+  if (!(await ImagePicker.requestCameraPermissionsAsync()).granted) return null;
+  const pages: Uint8Array[] = [];
+  let weight = 0;
+  do {
+    // Enough to read small print, and light enough for many pages.
+    const taken = ofPictures(await ImagePicker.launchCameraAsync({ mediaTypes: ["images"], quality: 0.5 }));
+    const photo = taken[0];
+    if (!photo) break;
+    const bytes = await new File(photo.uri).bytes();
+    forget(taken);
+    pages.push(bytes);
+    weight += bytes.length;
+  } while (weight < MAX_SCAN_BYTES * 0.8 && (await another(pages.length, words)));
+  if (pages.length === 0) return [];
+  const file = new File(Paths.cache, `scan-${Date.now()}.pdf`);
+  file.write(scanPdf(pages));
+  return [
+    {
+      uri: file.uri,
+      name: `${words.name}.pdf`,
+      type: "application/pdf",
+      size: file.size ?? 0,
+      lastModified: Date.now(),
+    },
+  ];
 }
 
 export async function pickFiles(multiple = true): Promise<PhoneFile[]> {

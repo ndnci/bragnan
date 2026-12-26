@@ -2607,7 +2607,7 @@
       "statusesInfo": {
         "pending": "Bragnan is still reading this document. Its passages come when it is done.",
         "indexed": "Bragnan read it: it can find it and quote it.",
-        "failed": "Bragnan found no readable text in this document."
+        "failed": "Bragnan could not read this document. The reason is written under its name."
       },
       "noSpace": "You are in no shared space you can add to. Create one, or join one, in My Bragnan, under People.",
       "sharedIn": "Shared in {space}",
@@ -2617,7 +2617,28 @@
       "shareIntro": "The members of the space you choose can read “{title}” and their Bragnan can quote it. What Bragnan learned from it stays yours.",
       "shareWith": "Share with",
       "shareButton": "Share",
-      "sharedDone": "Shared in {space}."
+      "sharedDone": "Shared in {space}.",
+      "introScans": "Scanned pages and photos of text (PNG, JPEG, WebP) are read too, by a model that sees pictures: {$scanPages} pages of a document at most.",
+      "again": "Read it again",
+      "addModel": "Choose a model",
+      "seen": "{count, plural, one {# page read from its picture} other {# pages read from their picture}}",
+      "seenInfo": "These pages were pictures, with no text in the file. {model} wrote down what they say: a word or a figure may be wrong.",
+      "unread": "{count, plural, one {# page not read} other {# pages not read}}",
+      "unreadInfo": {
+        "too_many": "These pages are pictures. Bragnan reads {$scanPages} of them in one document at most.",
+        "no_model_sees": "These pages are pictures, and none of your models reads pictures.",
+        "budget": "These pages are pictures, and a spending limit stopped their reading.",
+        "other": "These pages are pictures, and the model stopped answering before the end."
+      },
+      "why": {
+        "too_large": "This document is too large to be read.",
+        "empty": "Bragnan found no text in this document. If its pages are pictures, reading scans may be off on this instance.",
+        "unreadable": "This file is damaged, protected by a password or in a form Bragnan does not read.",
+        "no_model_sees": "The pages of this document are pictures, and none of your models reads pictures. Choose one that does, then read it again.",
+        "budget": "The pages of this document are pictures, and reading them would go over a spending limit. Raise it or wait, then read it again.",
+        "model_failed": "The pages of this document are pictures, and the model could not read them. Try again in a moment.",
+        "internal": "Something went wrong here while reading this document. Try again."
+      }
     },
     "notes": {
       "title": "Write a note",
@@ -10231,7 +10252,7 @@
       "mail_read": "Reads one email of your mailbox: sender, recipients, date, subject, text and the names of its attachments. It stays unread for you.",
       "mail_search": "Searches your inbox or another folder of your mailbox, by sender, words or dates, newest first. Gives the date, sender and subject of each email; nothing is marked as read.",
       "mail_send": "Sends a new email or a reply from one of your email accounts. You see every message and approve it before it leaves.",
-      "read_file": "Reads the text of a file attached to your message or kept in your Files, in several parts when it is long: text files, and the text of PDF, Word, Excel and PowerPoint files and emails, extracted on this server in a process of its own. Not images, nor the pictures of scanned pages.",
+      "read_file": "Reads the text of a file attached to your message or kept in your Files, in several parts when it is long: text files, and the text of PDF, Word, Excel and PowerPoint files and emails, extracted on this server in a process of its own. Scanned pages and photos of text (PNG, JPEG, WebP) have no text to extract: a model that sees pictures, one of yours, writes down what they say, {$scanPages} pages at most, unless the administrator turned it off.",
       "write_file": "Writes a text file in your Files (notes, Markdown, code, CSV, settings), or changes one that is there, whole or a few passages. Each change is a new version: the one before is kept, and you can go back to it in Files. It never changes a file you shared by a link, one in the trash, or one that changed since it was read. Not for PDF, office documents or pictures.",
       "recall": "Searches what it remembers about you and the documents you gave it, to answer with what you already told it. Each result comes with its source.",
       "remember": "Keeps a lasting fact, preference, decision or way of doing things, about you or people you know. A new value replaces the old one, such as a new city. Passwords, card numbers and other secrets are never kept here, and you can correct or erase everything in Memory.",
@@ -11155,6 +11176,12 @@
         "about": "A button beside each answer makes a link that shows a copy of it, or of its whole conversation, to anyone who has the link, without an account. It needs a role that may share by link.",
         "value_on": "On: people whose role allows it can make links",
         "value_off": "Off: no link is made, and those already made open nothing"
+      },
+      "feature_read_scans": {
+        "name": "Reading scans and photos",
+        "about": "Scanned pages and photos of text have no text in the file: a model that sees pictures writes down what they say, page by page. It is a model each person already has, on this server or at a provider, and it counts in their spending limits.",
+        "value_on": "On: scans and photos are read",
+        "value_off": "Off: only documents that contain text are read"
       },
       "home_layout": {
         "name": "Arrangement of the home screen",

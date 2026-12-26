@@ -402,6 +402,7 @@ use crate::{error, routes};
         routes::memory::add_note,
         routes::memory::get_source,
         routes::memory::forget_source,
+        routes::memory::read_source_again,
         routes::memory::source_chunks,
         routes::memory::source_original,
         routes::memory::share_source,

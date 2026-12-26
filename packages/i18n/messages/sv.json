@@ -2607,7 +2607,7 @@
       "statusesInfo": {
         "pending": "Bragnan läser fortfarande detta dokument. Dess passager kommer när det är klart.",
         "indexed": "Bragnan har läst det: kan hitta och citera det.",
-        "failed": "Bragnan fann ingen läsbar text i detta dokument."
+        "failed": "Bragnan kunde inte läsa detta dokument. Orsaken står under dess namn."
       },
       "noSpace": "Du är inte i något delat utrymme som du kan lägga till i. Skapa ett eller gå med i ett i Min Bragnan, under Personer.",
       "sharedIn": "Delat i {space}",
@@ -2617,7 +2617,28 @@
       "shareIntro": "Medlemmarna i det utrymme du väljer kan läsa ”{title}” och deras Bragnan kan citera det. Vad Bragnan lärde sig från det förblir ditt.",
       "shareWith": "Dela med",
       "shareButton": "Dela",
-      "sharedDone": "Delat i {space}."
+      "sharedDone": "Delat i {space}.",
+      "introScans": "Skannade sidor och foton av text (PNG, JPEG, WebP) läses också, av en modell som ser bilder: högst {$scanPages} sidor i ett dokument.",
+      "again": "Läs det igen",
+      "addModel": "Välj en modell",
+      "seen": "{count, plural, one {# sida läst från sin bild} other {# sidor lästa från sina bilder}}",
+      "seenInfo": "Dessa sidor var bilder, utan text i filen. {model} skrev ner vad de säger: ett ord eller en siffra kan vara fel.",
+      "unread": "{count, plural, one {# sida inte läst} other {# sidor inte lästa}}",
+      "unreadInfo": {
+        "too_many": "Dessa sidor är bilder. Bragnan läser högst {$scanPages} av dem i ett dokument.",
+        "no_model_sees": "Dessa sidor är bilder, och ingen av dina modeller läser bilder.",
+        "budget": "Dessa sidor är bilder, och en utgiftsgräns stoppade deras läsning.",
+        "other": "Dessa sidor är bilder, och modellen slutade svara innan slutet."
+      },
+      "why": {
+        "too_large": "Detta dokument är för stort för att läsas.",
+        "empty": "Bragnan hittade ingen text i detta dokument. Om dess sidor är bilder, kan läsning av skanningar vara avstängd på denna instans.",
+        "unreadable": "Denna fil är skadad, skyddad av ett lösenord eller i ett format som Bragnan inte läser.",
+        "no_model_sees": "Sidorna i detta dokument är bilder, och ingen av dina modeller läser bilder. Välj en som gör det, läs det sedan igen.",
+        "budget": "Sidorna i detta dokument är bilder, och att läsa dem skulle överskrida en utgiftsgräns. Höj den eller vänta, läs det sedan igen.",
+        "model_failed": "Sidorna i detta dokument är bilder, och modellen kunde inte läsa dem. Försök igen om en stund.",
+        "internal": "Något gick fel här när detta dokument lästes. Försök igen."
+      }
     },
     "notes": {
       "title": "Skriv en anteckning",
@@ -10231,7 +10252,7 @@
       "mail_read": "Läser ett e-postmeddelande i din brevlåda: avsändare, mottagare, datum, ämne, text och namnen på dess bilagor. Det förblir oläst för dig.",
       "mail_search": "Söker i din inkorg eller en annan mapp i din brevlåda, efter avsändare, ord eller datum, nyast först. Ger datum, avsändare och ämne för varje e-post; inget markeras som läst.",
       "mail_send": "Skickar ett nytt e-postmeddelande eller ett svar från ett av dina e-postkonton. Du ser varje meddelande och godkänner det innan det skickas.",
-      "read_file": "Läser texten i en fil som är bifogad till ditt meddelande eller sparad i dina Filer, i flera delar när den är lång: textfiler, och texten i PDF-, Word-, Excel- och PowerPoint-filer samt e-postmeddelanden, extraherad på denna server i en egen process. Inte bilder, inte heller bilder från skannade sidor.",
+      "read_file": "Läser texten i en fil som är bifogad till ditt meddelande eller som finns i dina filer, i flera delar när den är lång: textfiler, och texten i PDF-, Word-, Excel- och PowerPoint-filer samt e-postmeddelanden, extraherade på denna server i en egen process. Skannade sidor och foton med text (PNG, JPEG, WebP) har ingen text att extrahera: en modell som ser bilder, en av dina, skriver ner vad de säger, högst {$scanPages} sidor, om inte administratören stängt av det.",
       "write_file": "Skriver en textfil i dina Filer (anteckningar, Markdown, kod, CSV, inställningar), eller ändrar en som finns där, helt eller några avsnitt. Varje ändring är en ny version: den föregående behålls och du kan gå tillbaka till den i Filer. Den ändrar aldrig en fil som du delat via en länk, en i papperskorgen eller en som ändrats sedan den lästes. Inte för PDF, kontorsdokument eller bilder.",
       "recall": "Söker i det den kommer ihåg om dig och de dokument du har gett den, för att svara med vad du redan har berättat. Varje resultat kommer med sin källa.",
       "remember": "Behåller en bestående uppgift, preferens, beslut eller arbetssätt, om dig eller personer du känner. Ett nytt värde ersätter det gamla, till exempel en ny stad. Lösenord, kortnummer och andra hemligheter sparas aldrig här, och du kan rätta eller radera allt i Minne.",
@@ -11155,6 +11176,12 @@
         "about": "En knapp bredvid varje svar skapar en länk som visar en kopia av svaret, eller av hela konversationen, för alla som har länken, utan att de behöver ett konto. Det kräver en roll som får dela via länk.",
         "value_on": "På: personer vars roll tillåter det kan skapa länkar",
         "value_off": "Av: ingen länk skapas, och redan skapade länkar öppnar inget"
+      },
+      "feature_read_scans": {
+        "name": "Läsa skanningar och foton",
+        "about": "Skannade sidor och foton av text har ingen text i filen: en modell som ser bilder skriver ner vad de säger, sida för sida. Det är en modell som varje person redan har, på denna server eller hos en leverantör, och den räknas mot deras utgiftsgränser.",
+        "value_on": "På: skanningar och foton läses",
+        "value_off": "Av: endast dokument som innehåller text läses"
       },
       "home_layout": {
         "name": "Layout för startsidan",

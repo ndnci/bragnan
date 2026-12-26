@@ -1,17 +1,22 @@
 //! Memory jobs (ADR-0011): document ingestion with isolated extraction, background embeddings,
 //! and the sweep that catches up and switches search to a new embedding model atomically.
 
-use std::process::Stdio;
+use std::process::{ExitCode, Stdio};
 use std::time::Duration;
 
 use bragnan_agent::memory::{
     EMBED_KIND, EmbedJob, Embedders, INGEST_KIND, IngestJob, SWEEP_KIND, request_embedding,
 };
+use bragnan_agent::scans::{self, Eyes, Unread};
 use bragnan_db::{Scope, db_err, tries};
 use bragnan_memory::embed;
 use bragnan_memory::extract::{self, ExtractError, Extracted, Kind};
-use bragnan_memory::ingest;
+use bragnan_memory::ingest::{self, NotIndexed};
+use bragnan_memory::pages::{self, Drawn, Look, Looked};
 use bragnan_queue::{ClaimedJob, Handler, HandlerFuture, JobContext, JobError, NewJob, Queue};
+use bragnan_vault::Envelope;
+use serde::Serialize;
+use serde::de::DeserializeOwned;
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 
 /// Wall-clock limit of one extraction.
@@ -33,7 +38,38 @@ fn retry(e: impl std::fmt::Display) -> JobError {
 /// JSON on stdout. Runs in a child process with no environment (no database URL, no key file),
 /// limited CPU time and memory, and no right to create files: a parser bug or a hostile document
 /// can at worst kill this process.
-pub fn extract_main(kind: &str) -> std::process::ExitCode {
+pub fn extract_main(kind: &str) -> ExitCode {
+    confined(kind, |kind, bytes| extract::extract(kind, &bytes))
+}
+
+/// `bragnan-worker pages <kind> <look>`: the same, for the pages of a document that has no text
+/// (ADR-0160). `look` is a [`Look`] as JSON.
+pub fn pages_main(kind: &str, look: &str) -> ExitCode {
+    let Ok(look) = serde_json::from_str::<Look>(look) else {
+        return ExitCode::from(2);
+    };
+    confined(kind, |kind, bytes| match kind {
+        Kind::Pdf => pages::of_pdf(bytes, &look),
+        Kind::Picture => match look {
+            Look::Texts => Ok(Looked::Texts(vec![String::new()])),
+            Look::Pages(_) => {
+                let made = bragnan_files::picture::fitted_from(&bytes, pages::SIDE, extract::MAX_INPUT_BYTES)
+                    .map_err(|e| ExtractError::Unreadable(e.message))?;
+                Ok(Looked::Pages(vec![Some(Drawn::new(
+                    made.content_type,
+                    &made.bytes,
+                ))]))
+            }
+        },
+        _ => Err(ExtractError::Unreadable("it has no pages to draw".into())),
+    })
+}
+
+/// Reads stdin and answers on stdout, once the limits of this process are set.
+fn confined<T: Serialize>(
+    kind: &str,
+    work: impl FnOnce(Kind, Vec<u8>) -> Result<T, ExtractError>,
+) -> ExitCode {
     let limits = [
         (rlimit::Resource::CPU, EXTRACT_CPU_SECONDS),
         (rlimit::Resource::AS, EXTRACT_MEMORY_BYTES),
@@ -44,12 +80,12 @@ pub fn extract_main(kind: &str) -> std::process::ExitCode {
     for (r, v) in limits {
         if r.set(v, v).is_err() {
             eprintln!("could not apply resource limits");
-            return std::process::ExitCode::from(3);
+            return ExitCode::from(3);
         }
     }
     let kind: Kind = match serde_json::from_value(serde_json::Value::String(kind.into())) {
         Ok(k) => k,
-        Err(_) => return std::process::ExitCode::from(2),
+        Err(_) => return ExitCode::from(2),
     };
     let mut bytes = Vec::new();
     if std::io::Read::read_to_end(
@@ -58,12 +94,11 @@ pub fn extract_main(kind: &str) -> std::process::ExitCode {
     )
     .is_err()
     {
-        return std::process::ExitCode::from(2);
+        return ExitCode::from(2);
     }
-    let result = extract::extract(kind, &bytes);
-    match serde_json::to_writer(std::io::stdout(), &result) {
-        Ok(()) => std::process::ExitCode::SUCCESS,
-        Err(_) => std::process::ExitCode::from(2),
+    match serde_json::to_writer(std::io::stdout(), &work(kind, bytes)) {
+        Ok(()) => ExitCode::SUCCESS,
+        Err(_) => ExitCode::from(2),
     }
 }
 
@@ -71,8 +106,41 @@ pub fn extract_main(kind: &str) -> std::process::ExitCode {
 /// worker has.
 static EXTRACTING: tokio::sync::Semaphore = tokio::sync::Semaphore::const_new(1);
 
-/// Runs the extractor in a child process (this same binary) and returns its result.
+/// The text of a document, extracted in a process of its own.
 pub async fn extract_isolated(kind: Kind, bytes: &[u8]) -> Result<Extracted, ExtractError> {
+    // The JSON result is bounded by the text limit (plus escaping).
+    isolated("extract", kind, None, bytes, extract::MAX_TEXT_BYTES * 3).await
+}
+
+/// The most that the pictures of a few pages take, in base64.
+const MAX_DRAWN_BYTES: usize = 32 * 1024 * 1024;
+
+/// The pages of a document, looked at in a process of its own.
+pub async fn pages_isolated(kind: Kind, bytes: &[u8], look: &Look) -> Result<Looked, ExtractError> {
+    let look = serde_json::to_string(look)
+        .map_err(|_| ExtractError::Unreadable("its pages could not be asked for".into()))?;
+    let most = MAX_DRAWN_BYTES.max(extract::MAX_TEXT_BYTES * 3);
+    isolated("pages", kind, Some(look), bytes, most).await
+}
+
+/// What reads scans and photos, where the instance allows it.
+pub fn eyes(cfg: &bragnan_core::config::Config) -> Option<Eyes> {
+    let draw: scans::Draw = std::sync::Arc::new(|kind, bytes, look| {
+        Box::pin(async move { pages_isolated(kind, &bytes, &look).await })
+    });
+    cfg.features
+        .has(scans::FEATURE)
+        .then(|| Eyes::new(draw, cfg.mode))
+}
+
+/// Runs this same binary as a child that reads `bytes`, and returns its result.
+async fn isolated<T: DeserializeOwned>(
+    work: &str,
+    kind: Kind,
+    more: Option<String>,
+    bytes: &[u8],
+    most: usize,
+) -> Result<T, ExtractError> {
     let unreadable = |m: &str| ExtractError::Unreadable(m.to_string());
     let _place = EXTRACTING
         .acquire()
@@ -84,8 +152,9 @@ pub async fn extract_isolated(kind: Kind, bytes: &[u8]) -> Result<Extracted, Ext
         .and_then(|v| v.as_str().map(str::to_string))
         .ok_or_else(|| unreadable("unknown document kind"))?;
     let mut child = tokio::process::Command::new(exe)
-        .arg("extract")
+        .arg(work)
         .arg(kind_arg)
+        .args(more)
         .env_clear()
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
@@ -102,25 +171,21 @@ pub async fn extract_isolated(kind: Kind, bytes: &[u8]) -> Result<Extracted, Ext
         .take()
         .ok_or_else(|| unreadable("the extractor could not start"))?;
     let input = bytes.to_vec();
-    let work = async move {
+    let answer = async move {
         let writer = tokio::spawn(async move {
             let _ = stdin.write_all(&input).await;
             let _ = stdin.shutdown().await;
         });
         let mut out = Vec::new();
-        // The JSON result is bounded by the text limit (plus escaping).
-        let read = (&mut stdout)
-            .take((extract::MAX_TEXT_BYTES * 3) as u64)
-            .read_to_end(&mut out)
-            .await;
+        let read = (&mut stdout).take(most as u64).read_to_end(&mut out).await;
         let _ = writer.await;
         let status = child.wait().await;
         (read, status, out)
     };
-    match tokio::time::timeout(EXTRACT_TIMEOUT, work).await {
+    match tokio::time::timeout(EXTRACT_TIMEOUT, answer).await {
         Err(_) => Err(unreadable("reading the document took too long")),
         Ok((Ok(_), Ok(status), out)) if status.success() => {
-            serde_json::from_slice::<Result<Extracted, ExtractError>>(&out)
+            serde_json::from_slice::<Result<T, ExtractError>>(&out)
                 .map_err(|_| unreadable("the extractor returned an invalid result"))?
         }
         Ok(_) => Err(unreadable("the document could not be processed safely")),
@@ -129,7 +194,10 @@ pub async fn extract_isolated(kind: Kind, bytes: &[u8]) -> Result<Extracted, Ext
 
 // ── Ingestion ───────────────────────────────────────────────────────────────
 
-pub struct Ingest;
+pub struct Ingest {
+    pub envelope: Envelope,
+    pub eyes: Option<Eyes>,
+}
 
 impl Handler for Ingest {
     fn kind(&self) -> &'static str {
@@ -137,6 +205,7 @@ impl Handler for Ingest {
     }
 
     fn handle(&self, job: ClaimedJob, ctx: JobContext) -> HandlerFuture {
+        let (envelope, eyes) = (self.envelope.clone(), self.eyes.clone());
         Box::pin(async move {
             let p: IngestJob = serde_json::from_value(job.payload.clone())
                 .map_err(|e| JobError::Permanent(format!("invalid ingest payload: {e}")))?;
@@ -153,7 +222,26 @@ impl Handler for Ingest {
                 Err(e) => return Err(retry(e)),
             };
             tx.commit().await.map_err(|e| retry(db_err(e)))?;
-            let result = extract_isolated(kind, &bytes).await;
+            let found = match kind {
+                Kind::Picture => Err(ExtractError::Empty),
+                _ => extract_isolated(kind, &bytes).await,
+            };
+            let result = match eyes.filter(|_| scans::to_be_seen(kind, &found)) {
+                Some(eyes) => match eyes
+                    .read_alone(db, &envelope, scope, kind, bytes, &ctx.cancel)
+                    .await
+                {
+                    Ok(text) => Ok(text),
+                    // The worker stops: another one does it again.
+                    Err(Unread::Cancelled) => return Err(retry("the worker is stopping")),
+                    // What the file says as text is still true.
+                    Err(why) => found.map_err(|_| NotIndexed {
+                        code: why.code(),
+                        error: why.to_string(),
+                    }),
+                },
+                None => found.map_err(NotIndexed::from),
+            };
             let mut tx = db.scoped(scope).await.map_err(retry)?;
             let src = ingest::index(&mut tx, scope, p.source_id, result)
                 .await
@@ -314,7 +402,14 @@ mod tests {
 
     #[test]
     fn kinds_round_trip_as_arguments() {
-        for k in [Kind::Text, Kind::Markdown, Kind::Html, Kind::Email, Kind::Pdf] {
+        for k in [
+            Kind::Text,
+            Kind::Markdown,
+            Kind::Html,
+            Kind::Email,
+            Kind::Pdf,
+            Kind::Picture,
+        ] {
             let s = serde_json::to_value(k).unwrap();
             let back: Kind = serde_json::from_value(s).unwrap();
             assert_eq!(back, k);

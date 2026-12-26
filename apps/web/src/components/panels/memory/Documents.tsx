@@ -21,14 +21,22 @@ import {
   useSources,
   useUploadSource,
 } from "@/lib/api";
+import { useOffered } from "@/lib/access";
 import { DisabledReason, InfoBadge, SubmitButton } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, useNotify, ListSkeleton } from "../ui";
 import { Select } from "../../Select";
+import { NotRead, PagesSeen } from "./reading";
 
 type Source = Schemas["Source"];
-/** What can be read: text, Markdown, web pages, emails, PDF, Word, Excel and PowerPoint. */
-export const ACCEPT =
+/** Photos and scans, read by a model that sees pictures (ADR-0160). */
+const PICTURES = ".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp";
+/** What can be read: text, Markdown, web pages, emails, PDF, Word, Excel and PowerPoint; photos too, where
+ *  the instance reads scans. */
+export function useAccept(): string {
+  return useOffered("read_scans") ? `${ACCEPT},${PICTURES}` : ACCEPT;
+}
+const ACCEPT =
   ".txt,.md,.markdown,.html,.htm,.eml,.pdf,.csv,.log,.docx,.xlsx,.pptx,text/plain,text/markdown,text/html,message/rfc822,application/pdf," +
   "application/vnd.openxmlformats-officedocument.wordprocessingml.document," +
   "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet," +
@@ -52,12 +60,14 @@ export function Documents() {
   const upload = useUploadSource();
   const notify = useNotify();
   const [writing, setWriting] = useState(false);
+  const accept = useAccept();
+  const scans = useOffered("read_scans");
   return (
     <div className="flex flex-col gap-4">
       <Card
         id="documents-title"
         title={t("documents.title")}
-        intro={t("documents.intro")}
+        intro={scans ? `${t("documents.intro")} ${t("documents.introScans")}` : t("documents.intro")}
         actions={
           <>
             <Button
@@ -69,7 +79,7 @@ export function Documents() {
               {t("notes.title")}
             </Button>
             <FileButton
-              accept={ACCEPT}
+              accept={accept}
               onChange={(file) => {
                 if (!file) return;
                 if (file.size > MAX_BYTES) {
@@ -164,10 +174,11 @@ function SourceRow({ source: s }: { source: Source }) {
                 {t("documents.sharedIn", { space: space.name })}
               </InfoBadge>
             )}
+            <PagesSeen source={s} />
             <span aria-hidden="true">·</span>
             <span>{format.dateTime(new Date(s.created_at), { dateStyle: "medium" })}</span>
           </div>
-          {s.error && <p className="m-0 mt-1 text-[11px] text-red-500">{s.error}</p>}
+          <NotRead source={s} />
         </div>
         <div className="flex shrink-0 items-center gap-1">
           {s.owned && (

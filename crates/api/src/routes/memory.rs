@@ -773,7 +773,8 @@ pub struct UploadQuery {
     pub workspace_id: Option<Uuid>,
 }
 
-/// Upload a document as the raw request body (text, Markdown, HTML, email or PDF; at most 25 MB).
+/// Upload a document as the raw request body (text, Markdown, HTML, email, PDF, Word, Excel,
+/// PowerPoint, or a photo in PNG, JPEG or WebP; at most 25 MB).
 #[utoipa::path(post, operation_id = "uploadSource", path = "/api/v1/memory/sources/upload", tag = "memory",
     params(UploadQuery), request_body(content = Vec<u8>, content_type = "application/octet-stream"),
     responses((status = 201, body = AddedSource), (status = 413, body = Problem), (status = 422, body = Problem)))]
@@ -884,6 +885,24 @@ pub async fn forget_source(
     let f = forget::forget_source(&mut tx, id).await?;
     commit(tx).await?;
     Ok(Json(f))
+}
+
+/// Read again a document that could not be read: a model that reads pictures was added meanwhile, a limit
+/// was raised, a service is back.
+#[utoipa::path(post, operation_id = "readSourceAgain", path = "/api/v1/memory/sources/{id}/again", tag = "memory",
+    params(("id" = Uuid, Path)), responses((status = 200, body = Source), (status = 404, body = Problem),
+    (status = 409, body = Problem)))]
+pub async fn read_source_again(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<Json<Source>> {
+    let scope = ctx.scope();
+    let mut tx = state.db.scoped(scope).await?;
+    let source = ingest::again(&mut tx, id).await?;
+    agent_memory::request_ingest_again(&mut tx, scope, id).await?;
+    commit(tx).await?;
+    Ok(Json(source))
 }
 
 #[utoipa::path(get, operation_id = "listSourceChunks", path = "/api/v1/memory/sources/{id}/chunks", tag = "memory",

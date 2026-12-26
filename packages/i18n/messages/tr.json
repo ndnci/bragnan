@@ -2607,7 +2607,7 @@
       "statusesInfo": {
         "pending": "Bragnan bu belgeyi hâlâ okuyor. Pasajları okuma bittiğinde gelir.",
         "indexed": "Bragnan okudu: onu bulabilir ve alıntı yapabilir.",
-        "failed": "Bragnan bu belgede okunabilir metin bulamadı."
+        "failed": "Bragnan bu belgeyi okuyamadı. Sebebi adının altında yazıyor."
       },
       "noSpace": "Ekleyebileceğiniz paylaşımlı bir alanınız yok. Bragnan'ımda, Kişiler altında bir tane oluşturun veya birine katılın.",
       "sharedIn": "{space} içinde paylaşıldı",
@@ -2617,7 +2617,28 @@
       "shareIntro": "Seçtiğiniz alanın üyeleri “{title}” belgesini okuyabilir ve Bragnan'ları alıntı yapabilir. Bragnan'ın öğrendikleri size ait kalır.",
       "shareWith": "Şununla paylaş",
       "shareButton": "Paylaş",
-      "sharedDone": "{space} içinde paylaşıldı."
+      "sharedDone": "{space} içinde paylaşıldı.",
+      "introScans": "Taranmış sayfalar ve metin fotoğrafları (PNG, JPEG, WebP), resimleri gören bir model tarafından da okunur: bir belgede en fazla {$scanPages} sayfa.",
+      "again": "Tekrar oku",
+      "addModel": "Bir model seçin",
+      "seen": "{count, plural, one {# sayfa resminden okundu} other {# sayfa resimlerinden okundu}}",
+      "seenInfo": "Bu sayfalar, dosyada metin olmayan resimlerdi. {model} ne söylediklerini yazdı: bir kelime veya rakam yanlış olabilir.",
+      "unread": "{count, plural, one {# sayfa okunmadı} other {# sayfa okunmadı}}",
+      "unreadInfo": {
+        "too_many": "Bu sayfalar resimdir. Bragnan, bir belgede bunlardan en fazla {$scanPages} tanesini okur.",
+        "no_model_sees": "Bu sayfalar resimdir ve modellerinizden hiçbiri resim okumaz.",
+        "budget": "Bu sayfalar resimdir ve bir harcama limiti okumalarını durdurdu.",
+        "other": "Bu sayfalar resimdir ve model bitmeden önce yanıt vermeyi durdurdu."
+      },
+      "why": {
+        "too_large": "Bu belge okunamayacak kadar büyük.",
+        "empty": "Bragnan bu belgede metin bulamadı. Sayfaları resimse, tarama okuma bu örnekte kapalı olabilir.",
+        "unreadable": "Bu dosya hasarlı, parola korumalı veya Bragnan'ın okumadığı bir formatta.",
+        "no_model_sees": "Bu belgenin sayfaları resimdir ve modellerinizden hiçbiri resim okumaz. Bunu yapan birini seçin, ardından tekrar okuyun.",
+        "budget": "Bu belgenin sayfaları resimdir ve bunları okumak bir harcama limitini aşar. Limiti yükseltin veya bekleyin, ardından tekrar okuyun.",
+        "model_failed": "Bu belgenin sayfaları resimdir ve model bunları okuyamadı. Bir süre sonra tekrar deneyin.",
+        "internal": "Bu belge okunurken bir şeyler ters gitti. Tekrar deneyin."
+      }
     },
     "notes": {
       "title": "Not yaz",
@@ -10231,7 +10252,7 @@
       "mail_read": "Posta kutunuzdan bir e-posta okur: gönderen, alıcılar, tarih, konu, metin ve eklerinin adları. Sizin için okunmamış olarak kalır.",
       "mail_search": "Gelen kutunuzda veya posta kutunuzun başka bir klasöründe, gönderen, kelimeler veya tarihlere göre, en yeniden en eskiye doğru arama yapar. Her e-postanın tarihini, gönderenini ve konusunu verir; hiçbir şey okunmuş olarak işaretlenmez.",
       "mail_send": "E-posta hesaplarınızdan birinden yeni bir e-posta veya yanıt gönderir. Her mesajı görür ve çıkmadan önce onaylarsınız.",
-      "read_file": "Mesajınıza eklenmiş veya Dosyalarınızda saklanan bir dosyanın metnini, uzunsa birkaç bölüm halinde okur: metin dosyaları ve PDF, Word, Excel ve PowerPoint dosyaları ile e-postaların metni, bu sunucuda kendi işleminde çıkarılır. Görüntüler veya taranmış sayfaların resimleri değil.",
+      "read_file": "Mesajınıza eklenmiş veya Dosyalarınızda bulunan bir dosyanın metnini, uzun olduğunda birkaç parça halinde okur: metin dosyaları ve PDF, Word, Excel ve PowerPoint dosyaları ile e-postaların metni, bu sunucuda kendine ait bir süreçte çıkarılır. Taranan sayfalar ve metin fotoğrafları (PNG, JPEG, WebP) çıkarılacak metin içermez: resimleri gören bir model (sizinkilerden biri) ne söylediklerini yazar, yönetici kapatmadıysa en fazla {$scanPages} sayfa.",
       "write_file": "Dosyalarınıza bir metin dosyası (notlar, Markdown, kod, CSV, ayarlar) yazar veya orada olanı tamamen veya birkaç pasaj halinde değiştirir. Her değişiklik yeni bir sürümdür: önceki korunur ve Dosyalar'da ona geri dönebilirsiniz. Bir bağlantıyla paylaştığınız, çöp kutusundaki veya okunduğundan beri değişen bir dosyayı asla değiştirmez. PDF, ofis belgeleri veya resimler için değildir.",
       "recall": "Sizinle ilgili hatırladıklarını ve ona verdiğiniz belgeleri arayarak, daha önce söylediklerinizle yanıt verir. Her sonuç kaynağıyla birlikte gelir.",
       "remember": "Sizin veya tanıdığınız kişilerin kalıcı bir gerçeğini, tercihini, kararını veya yapma şeklini saklar. Yeni bir değer eskisinin yerini alır, örneğin yeni bir şehir. Parolalar, kart numaraları ve diğer sırlar asla burada saklanmaz ve Bellek'teki her şeyi düzeltebilir veya silebilirsiniz.",
@@ -11155,6 +11176,12 @@
         "about": "Her cevabın yanındaki bir düğme, bağlantıya sahip olan herkese, hesap açmadan, cevabın veya tüm konuşmasının bir kopyasını gösteren bir bağlantı oluşturur. Bağlantı ile paylaşma izni olan bir role ihtiyaç duyar.",
         "value_on": "Açık: rolü izin veren kişiler bağlantı oluşturabilir",
         "value_off": "Kapalı: hiçbir bağlantı oluşturulmaz ve daha önce oluşturulanlar hiçbir şey açmaz"
+      },
+      "feature_read_scans": {
+        "name": "Tarama ve fotoğrafları okuma",
+        "about": "Taranmış sayfalar ve metin fotoğraflarının dosyada metni yoktur: resimleri gören bir model, sayfa sayfa ne söylediklerini yazar. Bu, her kişinin zaten sahip olduğu, bu sunucuda veya bir sağlayıcıda bulunan bir modeldir ve harcama limitlerine dahildir.",
+        "value_on": "Açık: taramalar ve fotoğraflar okunur",
+        "value_off": "Kapalı: yalnızca metin içeren belgeler okunur"
       },
       "home_layout": {
         "name": "Ana ekran düzeni",

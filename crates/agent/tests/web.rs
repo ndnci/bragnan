@@ -104,7 +104,8 @@ async fn ctx(db: &Db, scope: Scope, tool: &str) -> ToolCtx {
 
 /// An extractor that says what it was given, as the worker's would extract it.
 fn documents() -> Arc<Documents> {
-    Documents::new(Arc::new(|kind, bytes| {
+    // Scans are read in tests/scans.rs.
+    let extract: bragnan_agent::tools::documents::Extract = Arc::new(|kind, bytes| {
         Box::pin(async move {
             Ok(Extracted {
                 text: format!("{kind:?}: {}", String::from_utf8_lossy(&bytes)),
@@ -113,7 +114,8 @@ fn documents() -> Arc<Documents> {
                 metadata: json!({}),
             })
         })
-    }))
+    });
+    Documents::new(extract, None)
 }
 
 #[tokio::test]

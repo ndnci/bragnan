@@ -27,6 +27,7 @@ export function More({
   onChange,
   onPhotos,
   onCamera,
+  onScan,
   onFiles,
 }: {
   /** What it shows; null when it is closed. */
@@ -36,6 +37,8 @@ export function More({
   onChange: Change;
   onPhotos: () => void;
   onCamera: () => void;
+  /** Photographs a paper document, page by page. */
+  onScan: () => void;
   onFiles: () => void;
 }) {
   const t = useTranslations("chat");
@@ -84,6 +87,7 @@ export function More({
         <View style={styles.tiles}>
           <Tile icon="photo" label={t("photos")} onPress={pick(onPhotos)} />
           <Tile icon="camera" label={t("camera")} onPress={pick(onCamera)} />
+          <Tile icon="scan" label={t("scan")} onPress={pick(onScan)} />
           <Tile icon="files" label={tf("root")} onPress={pick(onFiles)} />
         </View>
       )}
