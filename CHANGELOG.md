@@ -6,7 +6,9 @@ its Conventional Commits.
 
 ## Unreleased
 
-Nothing yet.
+### Screens
+- **Every message box has a mark**: a triangle for what needs care or went wrong, a tick for what went well, an "i" for the rest. Until now, about 150 of
+  them had only their colour, which says nothing to people who do not tell colours apart.
 
 ## 0.15.0 — 2026-12-26
 

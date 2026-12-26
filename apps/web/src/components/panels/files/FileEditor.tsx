@@ -2,7 +2,8 @@
 
 import { editKind, isEditable, MAX_EDIT_BYTES, openText, place, savedText } from "@bragnan/client/edit";
 import { ApiError } from "@bragnan/sdk";
-import { Alert, Button, SegmentedControl } from "@mantine/core";
+import { Button, SegmentedControl } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import { IconArrowLeft, IconDeviceFloppy } from "@tabler/icons-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useFormatter, useTranslations } from "next-intl";

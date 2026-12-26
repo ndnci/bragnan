@@ -1,6 +1,7 @@
 "use client";
 
-import { Alert, Switch } from "@mantine/core";
+import { Switch } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import { useTranslations } from "next-intl";
 import { useMe } from "@/lib/api";
 import { useTogether } from "@/lib/preferences";

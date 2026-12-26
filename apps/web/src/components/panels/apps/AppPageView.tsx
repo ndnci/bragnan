@@ -1,7 +1,8 @@
 "use client";
 
 import { appPlace } from "@bragnan/client/answerApp";
-import { Alert, Button, Tooltip } from "@mantine/core";
+import { Button, Tooltip } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import { useElementSize } from "@mantine/hooks";
 import { IconPlugConnected, IconSparkles } from "@tabler/icons-react";
 import { useLocale, useTranslations } from "next-intl";

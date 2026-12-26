@@ -1,15 +1,7 @@
 "use client";
 
-import {
-  Alert,
-  Button,
-  CopyButton,
-  NumberInput,
-  Pagination,
-  Progress,
-  Textarea,
-  TextInput,
-} from "@mantine/core";
+import { Button, CopyButton, NumberInput, Pagination, Progress, Textarea, TextInput } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import {
   IconArrowLeft,
   IconCheck,

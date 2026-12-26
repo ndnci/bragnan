@@ -1,6 +1,7 @@
 "use client";
 
-import { Alert, Button, Loader, PasswordInput, TextInput } from "@mantine/core";
+import { Button, Loader, PasswordInput, TextInput } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import { ApiError, unwrap } from "@bragnan/sdk";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "next-intl";

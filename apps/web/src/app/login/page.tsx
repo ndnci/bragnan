@@ -1,6 +1,7 @@
 "use client";
 
-import { Alert, Button, Divider, PasswordInput, TextInput } from "@mantine/core";
+import { Button, Divider, PasswordInput, TextInput } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import { ApiError, getPasskey, passkeysSupported, unwrap } from "@bragnan/sdk";
 import { IconKey } from "@tabler/icons-react";
 import { useQueryClient } from "@tanstack/react-query";

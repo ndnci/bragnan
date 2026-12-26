@@ -32,7 +32,17 @@ function byHand(dir: string, root = dir): [string, number][] {
   });
 }
 
-it("what went wrong or needs care is said in the Alert of Mantine (AGENTS.md, Alerts)", () => {
+it("every Alert is the one of components/Alert.tsx, which has a mark (AGENTS.md, Alerts)", () => {
+  const root = join(__dirname, "..");
+  const theirs = readdirSync(root, { recursive: true, encoding: "utf8" })
+    .filter((file) => file.endsWith(".tsx") && file !== join("components", "Alert.tsx"))
+    .filter((file) =>
+      /import \{[^}]*\bAlert\b[^}]*\} from "@mantine\/core"/.test(readFileSync(join(root, file), "utf8")),
+    );
+  expect(theirs).toEqual([]);
+});
+
+it("what went wrong or needs care is said in an Alert (AGENTS.md, Alerts)", () => {
   const found = byHand(join(__dirname, ".."));
   expect(found).toEqual(Object.keys(STATES).map((file) => [file, 1]));
 });

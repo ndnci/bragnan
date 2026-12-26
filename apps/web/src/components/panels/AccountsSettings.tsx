@@ -1,7 +1,8 @@
 "use client";
 
 import type { Schemas } from "@bragnan/sdk";
-import { Alert, Button } from "@mantine/core";
+import { Button } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import { IconUserCheck, IconUserOff, IconUserShield } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";

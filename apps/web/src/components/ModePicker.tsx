@@ -1,8 +1,8 @@
 "use client";
 
-import { Alert, SegmentedControl } from "@mantine/core";
+import { SegmentedControl } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import { useMediaQuery } from "@mantine/hooks";
-import { IconAlertTriangle } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { type AutonomyMode, MODES } from "@/lib/autonomy";
 
@@ -44,12 +44,7 @@ export function ModePicker({
             <>
               <p className="m-0">{t("keeps")}</p>
               {opensFeatures && <p className="m-0">{t("opens")}</p>}
-              <Alert
-                color="yellow"
-                variant="light"
-                p="xs"
-                icon={<IconAlertTriangle size={16} aria-hidden="true" />}
-              >
+              <Alert color="yellow" variant="light" p="xs">
                 <span className="text-xs">{t(`modes.${value}.warning`)}</span>
               </Alert>
             </>

@@ -1,7 +1,8 @@
 "use client";
 
 import type { Schemas } from "@bragnan/sdk";
-import { Alert, Button, Loader } from "@mantine/core";
+import { Button, Loader } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import { useTranslations } from "next-intl";
 import { useCan, useOffered } from "@/lib/access";
 import { useAssignables, useMe, useStartTaskWork, useStopTaskWork, useUpdateTask } from "@/lib/api";

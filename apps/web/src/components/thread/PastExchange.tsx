@@ -1,6 +1,7 @@
 "use client";
 
-import { Alert, Skeleton, UnstyledButton } from "@mantine/core";
+import { Skeleton, UnstyledButton } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import { spokenText } from "@bragnan/client";
 import { useTranslations } from "next-intl";
 import { useMemo } from "react";

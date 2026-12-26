@@ -1,6 +1,7 @@
 "use client";
 
-import { Alert, Button, Loader, Switch, Tooltip } from "@mantine/core";
+import { Button, Loader, Switch, Tooltip } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import {
   IconArrowBack,
   IconCircleCheck,
@@ -232,12 +233,7 @@ export function TunnelsMissing() {
   const openSettings = useUi((s) => s.openSettings);
   const admin = opens(role, "server");
   return (
-    <Alert
-      color="yellow"
-      variant="light"
-      role="note"
-      icon={<IconAlertTriangle size={18} aria-hidden="true" />}
-    >
+    <Alert color="yellow" variant="light" role="note">
       <div className="flex flex-wrap items-center gap-3">
         <span className="min-w-0 flex-1 basis-[220px]">
           {t("tunnelsMissing")} {!admin && t("tunnelsAsk")}

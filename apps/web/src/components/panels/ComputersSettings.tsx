@@ -1,7 +1,8 @@
 "use client";
 
 import { actOf, inSite } from "@bragnan/client/acts";
-import { Alert, Button, SegmentedControl, TextInput } from "@mantine/core";
+import { Button, SegmentedControl, TextInput } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import {
   IconArrowLeft,
   IconChevronRight,

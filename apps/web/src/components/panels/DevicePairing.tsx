@@ -1,7 +1,8 @@
 "use client";
 
-import { Alert, Button, SegmentedControl, TextInput, Tooltip } from "@mantine/core";
-import { IconCircleCheck, IconCopy, IconDeviceMobilePlus, IconExternalLink } from "@tabler/icons-react";
+import { Button, SegmentedControl, TextInput, Tooltip } from "@mantine/core";
+import { Alert } from "@/components/Alert";
+import { IconCopy, IconDeviceMobilePlus, IconExternalLink } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { useCancelPairing, useCreatePairing, usePairing, type NewDevicePairing } from "@/lib/api";
@@ -149,7 +150,7 @@ export function Waiting({
   if (done)
     return (
       <div className="flex flex-col gap-3">
-        <Alert variant="light" color="teal" icon={<IconCircleCheck size={16} aria-hidden="true" />}>
+        <Alert variant="light" color="teal">
           {paired ?? t("paired")}
         </Alert>
         <Button className="self-end" onClick={onClose}>

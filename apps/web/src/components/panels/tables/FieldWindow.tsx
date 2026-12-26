@@ -1,6 +1,7 @@
 "use client";
 
-import { ActionIcon, Alert, Button, Switch, TextInput, Tooltip } from "@mantine/core";
+import { ActionIcon, Button, Switch, TextInput, Tooltip } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import { IconPlus, IconX } from "@tabler/icons-react";
 import { ApiError } from "@bragnan/sdk";
 import { useTranslations } from "next-intl";

@@ -1,6 +1,7 @@
 "use client";
 
-import { Alert, Anchor, Button, Checkbox, Loader, SegmentedControl, TextInput, Tooltip } from "@mantine/core";
+import { Anchor, Button, Checkbox, Loader, SegmentedControl, TextInput, Tooltip } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import {
   IconClock,
   IconCopy,

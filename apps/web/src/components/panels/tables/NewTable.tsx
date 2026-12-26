@@ -1,6 +1,7 @@
 "use client";
 
-import { Alert, Textarea, TextInput, UnstyledButton } from "@mantine/core";
+import { Textarea, TextInput, UnstyledButton } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import { IconSparkles } from "@tabler/icons-react";
 import { useLocale, useMessages, useTranslations } from "next-intl";
 import { useState } from "react";

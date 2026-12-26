@@ -1,8 +1,8 @@
 "use client";
 
-import { Alert, Badge, Button, Checkbox, CopyButton, NumberInput, Radio, TextInput } from "@mantine/core";
+import { Badge, Button, Checkbox, CopyButton, NumberInput, Radio, TextInput } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import {
-  IconAlertTriangle,
   IconCheck,
   IconCopy,
   IconFolder,
@@ -235,15 +235,11 @@ function NewRemoteForm({ again, busy }: { again: Draft | null; busy: boolean }) 
               ))}
             </div>
           </Radio.Group>
-          <Alert color="yellow" icon={<IconAlertTriangle size={16} />}>
-            {t(freedom === "alone" ? "freedom.alone.care" : "freedom.ask.care")}
-          </Alert>
+          <Alert color="yellow">{t(freedom === "alone" ? "freedom.alone.care" : "freedom.ask.care")}</Alert>
         </>
       )}
       {create.error && Object.keys(fields).every((f) => f === "ssh") && (
-        <Alert color="red" icon={<IconAlertTriangle size={16} />}>
-          {sshError(create.error)}
-        </Alert>
+        <Alert color="red">{sshError(create.error)}</Alert>
       )}
       <DisabledReason reason={asked && busy ? t("errors.one_at_a_time") : null}>
         <Button
@@ -397,9 +393,7 @@ function Steps({
           </small>
         </div>
         {assistant ? (
-          <Alert color="yellow" icon={<IconAlertTriangle size={16} />}>
-            {t("allow.open", { user: remote.user })}
-          </Alert>
+          <Alert color="yellow">{t("allow.open", { user: remote.user })}</Alert>
         ) : (
           <p className="m-0 text-xs text-muted">{t("allow.restricted")}</p>
         )}
@@ -459,7 +453,7 @@ function Steps({
         </div>
       </Step>
       {error && (
-        <Alert color="red" icon={<IconAlertTriangle size={16} />}>
+        <Alert color="red">
           {error}
           {offered && !assistant && IT_CAN_HELP.has(failed) && (
             <Button

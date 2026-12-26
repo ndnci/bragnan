@@ -1,6 +1,7 @@
 "use client";
 
-import { Alert, Button, Progress } from "@mantine/core";
+import { Button, Progress } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import { IconChevronDown, IconChevronUp, IconCpu } from "@tabler/icons-react";
 import dynamic from "next/dynamic";
 import { useFormatter, useTranslations } from "next-intl";

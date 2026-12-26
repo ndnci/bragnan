@@ -1,6 +1,7 @@
 "use client";
 
-import { Alert, Button, Loader, PasswordInput } from "@mantine/core";
+import { Button, Loader, PasswordInput } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import { Notice } from "@/components/Notice";
 import { SubmitButton } from "@/components/Explain";
 import { IconCircleCheck, IconCircleDashed } from "@tabler/icons-react";

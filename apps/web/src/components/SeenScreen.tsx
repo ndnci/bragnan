@@ -1,7 +1,8 @@
 "use client";
 
 import { ApiError } from "@bragnan/sdk";
-import { Alert, Modal } from "@mantine/core";
+import { Modal } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import { useTranslations } from "next-intl";
 import { useRunSight } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";

@@ -1,6 +1,7 @@
 "use client";
 
-import { Alert, Button, NumberInput } from "@mantine/core";
+import { Button, NumberInput } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import type { Schemas } from "@bragnan/sdk";
 import { useTranslations } from "next-intl";
 import { useState } from "react";

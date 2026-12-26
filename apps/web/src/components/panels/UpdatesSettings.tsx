@@ -1,6 +1,7 @@
 "use client";
 
-import { Alert, Button, Loader, PasswordInput, Switch, TextInput } from "@mantine/core";
+import { Button, Loader, PasswordInput, Switch, TextInput } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import {
   IconAlertTriangle,
   IconClockCheck,

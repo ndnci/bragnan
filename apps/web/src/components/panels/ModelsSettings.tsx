@@ -1,9 +1,9 @@
 "use client";
 
-import { Alert, Anchor, Button, Checkbox, PasswordInput, Switch, TextInput } from "@mantine/core";
+import { Anchor, Button, Checkbox, PasswordInput, Switch, TextInput } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import { notifications } from "@mantine/notifications";
 import {
-  IconAlertTriangle,
   IconExternalLink,
   IconFeather,
   IconKey,
@@ -448,11 +448,7 @@ function ProviderCard({
       ) : (
         <div className="mt-3 flex flex-col gap-3">
           {ending && ending.when !== "later" && (
-            <Alert
-              color="yellow"
-              icon={<IconAlertTriangle size={18} />}
-              title={t(ending.when === "over" ? "overTitle" : "endingTitle")}
-            >
+            <Alert color="yellow" title={t(ending.when === "over" ? "overTitle" : "endingTitle")}>
               {t(ending.when === "over" ? "over" : "ending", {
                 model: p.default_model ?? "",
                 date: ending.date,

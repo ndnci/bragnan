@@ -1,9 +1,9 @@
 "use client";
 
 import { modelFailure, providerSaid } from "@bragnan/client/modelTrouble";
-import { Alert, Anchor, Button, SegmentedControl } from "@mantine/core";
+import { Anchor, Button, SegmentedControl } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import {
-  IconAlertTriangle,
   IconListDetails,
   IconPlayerPause,
   IconPlayerPlay,
@@ -263,12 +263,7 @@ function RunHeader({
         )}
       </div>
       {run.error_message && (
-        <Alert
-          color="red"
-          variant="light"
-          radius="lg"
-          icon={<IconAlertTriangle size={18} aria-hidden="true" />}
-        >
+        <Alert color="red" variant="light" radius="lg">
           <div className="flex flex-col gap-1.5 text-xs [overflow-wrap:anywhere]">
             {failure ? (
               <>
