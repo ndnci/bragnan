@@ -116,6 +116,11 @@ pub const TABLES: &[Table] = &[
     t("task_links", Row("task_id", "tasks")),
     t("task_reminders", Row("task_id", "tasks")),
     told("task_events", Row("task_id", "tasks")),
+    t("data_tables", Workspace),
+    t("data_fields", Row("table_id", "data_tables")),
+    t("data_rows", Row("table_id", "data_tables")),
+    t("data_views", Row("table_id", "data_tables")),
+    told("data_row_events", Row("row_id", "data_rows")),
     // Going back starts nothing: a task the assistant was to do, or was doing, is only marked as left to it.
     Table {
         only: Some("state IN ('review', 'failed', 'stopped')"),
@@ -307,6 +312,7 @@ pub const LEFT_OUT: &[(&str, &str)] = &[
 /// else names them).
 pub const ASIDE: &[(&str, Option<&str>)] = &[
     ("api_connections", Some("slug = left(md5(id::text), 16)")),
+    ("data_fields", Some("name = id::text, key = 'x' || md5(id::text)")),
     ("files", Some("name = id::text")),
     ("folders", Some("name = id::text")),
     ("media_routes", None),

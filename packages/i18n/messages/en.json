@@ -106,6 +106,10 @@
         "label": "Tasks",
         "description": "Your shared action list"
       },
+      "tables": {
+        "label": "Tables",
+        "description": "Your lists with columns: applications, stock, contacts…"
+      },
       "automations": {
         "label": "Automations",
         "description": "Recurring and event-driven work"
@@ -1795,6 +1799,19 @@
       "no_answer": "There is no answer to share yet.",
       "too_many_links": "You have many links already. Stop one you no longer need first.",
       "already_connected": "This server is already connected.",
+      "computed": "This column is computed: it cannot be written.",
+      "not_there": "It is not there any more, or you cannot see it.",
+      "unknown_choice": "This is not one of the choices of the column.",
+      "unknown_field": "This table has no such column.",
+      "too_many_tables": "This space has as many tables as it can hold.",
+      "too_many_fields": "This table has as many columns as it can hold.",
+      "too_many_views": "This table has as many views as it can hold.",
+      "table_full": "This table has as many rows as it can hold.",
+      "would_empty": "Some values cannot follow this change.",
+      "already_twice": "Several rows have the same value in this column.",
+      "already_there": "Another row has this value already, and the column takes it once only.",
+      "last_field": "A table keeps at least one column.",
+      "used_by_formula": "A computed column uses this one: change its formula first.",
       "feature_off": "This is turned off here. An administrator can turn it on in Administration, Features.",
       "someone_else": "This task belongs to someone else.",
       "asks_too_much": "This service asks for something that Bragnan does not give."
@@ -3208,6 +3225,417 @@
       "yearly": "Every year"
     }
   },
+  "tables": {
+    "intro": "Your own lists, with the columns you choose. Your assistant and your automations can fill them, and answer from them.",
+    "none": {
+      "title": "Your first table",
+      "about": "Applications sent, prospects, stock to watch, expenses… You choose the columns; your assistant and your automations fill them with you."
+    },
+    "all": "All tables",
+    "rows": "{count, plural, one {# row} other {# rows}}",
+    "archived": "Put away",
+    "archivedInfo": "Put away: it is kept, and no longer shown among your tables",
+    "showArchived": "Show the tables put away",
+    "search": "Search",
+    "groupBy": "Group by",
+    "noGroup": "No group",
+    "columns": "Columns",
+    "hiddenColumns": "{count, plural, one {# hidden column} other {# hidden columns}}",
+    "empty": "No row yet.",
+    "page": "Page {page}",
+    "ask": "Ask Bragnan",
+    "askRequest": "About my table “{name}”: ",
+    "more": "Everything this table can do",
+    "edit": "Name and icon",
+    "export": "Export as CSV",
+    "archive": "Put away",
+    "unarchive": "Bring back",
+    "name": "Name",
+    "about": "What it is for",
+    "aboutHelp": "Your assistant reads it too: say here what goes in this table, and how.",
+    "icon": "Icon",
+    "iconTable": "Table",
+    "yes": "Yes",
+    "no": "No",
+    "gone": "Not there any more",
+    "nothing": "nothing",
+    "without": "Without",
+    "untitled": "Without a name",
+    "computed": "Computed from the other columns",
+    "nobody": "Nobody to choose in this space",
+    "noFile": "No file found",
+    "noTask": "No task found",
+    "noRow": "No row matches.",
+    "open": "Open",
+    "openRow": "Open {name}",
+    "choose": "Select {name}",
+    "chooseAll": "Select every row of this page",
+    "sum": "Sum: {value}",
+    "sortUp": "Sort, smallest first",
+    "sortDown": "Sort, largest first",
+    "filterBy": "Filter by this column",
+    "hide": "Hide",
+    "editCell": "Change {field} of {row}: {value}",
+    "add": "Add",
+    "addRow": "Add a row",
+    "addWithAll": "With all its columns",
+    "rowAdded": "The row was added.",
+    "missing": "Still to fill in: {fields}",
+    "allEmpty": "Fill in at least one column",
+    "namedBy": "Named by",
+    "namedIn": "{table}, {field}",
+    "deleteRow": {
+      "action": "Delete this row",
+      "confirm": "Delete “{name}” and its history? This cannot be undone."
+    },
+    "deleteTable": {
+      "action": "Delete this table",
+      "confirm": "Delete “{name}” with {count, plural, =0 {its columns} one {its # row} other {its # rows}}, its views and its history? This cannot be undone. To keep it out of sight, put it away instead."
+    },
+    "task": {
+      "make": "Create a task",
+      "made": "The task was created, and is linked to this row.",
+      "column": "Tasks",
+      "needsColumn": "A column “Tasks” will be added to this table, to link the task to its row."
+    },
+    "history": {
+      "title": "What happened",
+      "none": "Nothing yet.",
+      "someone": "Someone",
+      "created": {
+        "person": "{who} added this row",
+        "agent": "{who}’s assistant added this row"
+      },
+      "changed": {
+        "person": "{who} changed this row",
+        "agent": "{who}’s assistant changed this row"
+      },
+      "change": "{field}: {before}, then {after}",
+      "request": "See the request"
+    },
+    "fields": {
+      "add": "Add a column",
+      "edit": "Change this column",
+      "delete": "Delete this column",
+      "deleteConfirm": "Delete the column “{name}”, with what it holds in every row? This cannot be undone.",
+      "more": "Everything the column {name} can do",
+      "before": "Move before",
+      "after": "Move after",
+      "name": "Name",
+      "kind": "What it holds",
+      "wouldEmpty": "Some values of “{name}” cannot follow this change, and will be emptied. Go on?",
+      "emptyThem": "Change, and empty them",
+      "currency": "Currency",
+      "decimals": "Digits after the point",
+      "decimalsAuto": "As many as there are",
+      "unit": "Unit",
+      "unitExample": "km, %, h…",
+      "required": "Required",
+      "requiredAbout": "No row is kept without it.",
+      "unique": "Once only",
+      "uniqueAbout": "Two rows never have the same value: nothing is added twice, by you or by an automation.",
+      "uniqueNot": "Only for a text, a link, an email address, a phone number, a number or a date",
+      "table": "Table",
+      "tableAbout": "The rows of that table can then be chosen here.",
+      "formula": "Formula",
+      "formulaAbout": "For example price * quantity. Also: round, min, max, avg, if.",
+      "formulaPut": "Put in:",
+      "formulaNothing": "Add a column with a number or an amount first: a formula computes from them."
+    },
+    "kindGroups": {
+      "words": "Words",
+      "numbers": "Numbers",
+      "states": "Choices",
+      "moments": "Dates",
+      "links": "Links"
+    },
+    "kinds": {
+      "text": {
+        "name": "Text",
+        "about": "A name, a few words"
+      },
+      "long_text": {
+        "name": "Long text",
+        "about": "Notes, on several lines"
+      },
+      "url": {
+        "name": "Web address",
+        "about": "A link that opens"
+      },
+      "email": {
+        "name": "Email address",
+        "about": "Opens a new message"
+      },
+      "phone": {
+        "name": "Phone number",
+        "about": "Calls from a phone"
+      },
+      "number": {
+        "name": "Number",
+        "about": "With a unit if you like, and its sum"
+      },
+      "money": {
+        "name": "Amount",
+        "about": "In the currency you choose, and its sum"
+      },
+      "formula": {
+        "name": "Computed",
+        "about": "Worked out from the other columns"
+      },
+      "choice": {
+        "name": "Choice",
+        "about": "One of several states, each with its colour"
+      },
+      "tags": {
+        "name": "Tags",
+        "about": "Several choices in one row"
+      },
+      "checkbox": {
+        "name": "Box to tick",
+        "about": "Yes or no"
+      },
+      "date": {
+        "name": "Date",
+        "about": "A day"
+      },
+      "date_time": {
+        "name": "Date and time",
+        "about": "A precise moment"
+      },
+      "person": {
+        "name": "Person",
+        "about": "Someone of this space"
+      },
+      "file": {
+        "name": "File",
+        "about": "From your files"
+      },
+      "row": {
+        "name": "Row of a table",
+        "about": "Links two tables: a contact and their company"
+      },
+      "task": {
+        "name": "Task",
+        "about": "From your tasks"
+      }
+    },
+    "choices": {
+      "title": "Choices",
+      "name": "Name",
+      "add": "Add a choice",
+      "remove": "Remove this choice",
+      "removeOne": "Remove the choice {name}",
+      "typeFirst": "Type its name in the search first."
+    },
+    "filter": {
+      "title": "Which rows are shown",
+      "button": "Filter",
+      "count": "{count, plural, one {# filter} other {# filters}}",
+      "which": "How the conditions go together",
+      "all": "All of them",
+      "any": "One is enough",
+      "none": "No condition: every row is shown.",
+      "add": "Add a condition",
+      "remove": "Remove this condition",
+      "removeOne": "Remove the condition on {field}",
+      "done": "Done",
+      "field": "Column",
+      "op": "Condition",
+      "value": "Value",
+      "me": "Me",
+      "these": "These people"
+    },
+    "ops": {
+      "values": {
+        "is": "is",
+        "is_not": "is not",
+        "contains": "contains",
+        "does_not_contain": "does not contain",
+        "less": "is less than",
+        "at_most": "is at most",
+        "more": "is more than",
+        "at_least": "is at least",
+        "empty": "is empty",
+        "not_empty": "is not empty"
+      },
+      "days": {
+        "is": "is",
+        "is_not": "is not",
+        "contains": "contains",
+        "does_not_contain": "does not contain",
+        "less": "is before",
+        "at_most": "is until",
+        "more": "is after",
+        "at_least": "is from",
+        "empty": "is empty",
+        "not_empty": "is not empty"
+      }
+    },
+    "days": {
+      "today": "Today",
+      "today-7": "7 days ago",
+      "today-30": "30 days ago",
+      "today+7": "In 7 days",
+      "today+30": "In 30 days",
+      "day": "A date"
+    },
+    "views": {
+      "title": "Views",
+      "all": "Every row",
+      "more": "Everything the view {name} can do",
+      "rename": "Rename",
+      "delete": "Delete this view",
+      "deleteConfirm": "Delete the view “{name}”? The rows stay.",
+      "reset": "Undo the changes",
+      "save": "Save in “{name}”",
+      "keep": "Keep as a view",
+      "keepAbout": "Its filters, its order and its columns, found again in one click.",
+      "name": "Name of the view",
+      "nameExample": "To follow up this week"
+    },
+    "several": {
+      "count": "{count, plural, one {# row selected} other {# rows selected}}",
+      "change": "Change",
+      "changeTitle": "{count, plural, one {Change # row} other {Change # rows}}",
+      "value": "New value",
+      "emptyInfo": "Left empty, it empties this column in these rows.",
+      "deleteConfirm": "{count, plural, one {Delete # row and its history?} other {Delete # rows and their history?}} This cannot be undone.",
+      "none": "Select nothing"
+    },
+    "new": {
+      "button": "New table",
+      "title": "New table",
+      "ask": "Ask Bragnan to make it",
+      "askAbout": "Say what you want to follow: your assistant chooses the columns, and can fill it.",
+      "askExample": "The job offers I answer, with the company, the date, where it stands and the link",
+      "askSend": "Prepare the request",
+      "request": "Make me a table: {wish}",
+      "from": "Or start from",
+      "empty": "An empty table",
+      "emptyAbout": "One column, and you add the others",
+      "firstColumn": "Name",
+      "space": "Space",
+      "spaceAbout": "The people of a shared space see its tables.",
+      "make": "Create the table"
+    },
+    "templates": {
+      "applications": {
+        "name": "Job applications",
+        "columns": {
+          "job": "Job",
+          "company": "Company",
+          "state": "State",
+          "sentOn": "Sent on",
+          "link": "Offer",
+          "pay": "Salary",
+          "notes": "Notes"
+        },
+        "choices": {
+          "state": {
+            "toSend": "To send",
+            "sent": "Sent",
+            "interview": "Interview",
+            "offer": "Offer received",
+            "refused": "Refused"
+          }
+        }
+      },
+      "prospects": {
+        "name": "Prospects",
+        "columns": {
+          "name": "Name",
+          "email": "Email",
+          "phone": "Phone",
+          "state": "State",
+          "amount": "Amount",
+          "followUp": "Follow up on",
+          "notes": "Notes"
+        },
+        "choices": {
+          "state": {
+            "toContact": "To contact",
+            "contacted": "Contacted",
+            "interested": "Interested",
+            "won": "Won",
+            "lost": "Lost"
+          }
+        }
+      },
+      "stock": {
+        "name": "Stock to watch",
+        "columns": {
+          "product": "Product",
+          "shop": "Page",
+          "price": "Price",
+          "state": "Stock",
+          "seenAt": "Seen at"
+        },
+        "choices": {
+          "state": {
+            "inStock": "In stock",
+            "few": "Few left",
+            "soldOut": "Sold out"
+          }
+        }
+      },
+      "expenses": {
+        "name": "Expenses",
+        "columns": {
+          "what": "What",
+          "amount": "Amount",
+          "day": "Date",
+          "category": "Category",
+          "receipt": "Receipt"
+        },
+        "choices": {
+          "category": {
+            "home": "Home",
+            "food": "Food",
+            "transport": "Transport",
+            "leisure": "Leisure",
+            "other": "Other"
+          }
+        }
+      },
+      "contacts": {
+        "name": "Contacts",
+        "columns": {
+          "name": "Name",
+          "email": "Email",
+          "phone": "Phone",
+          "birthday": "Birthday",
+          "groups": "Groups"
+        },
+        "choices": {
+          "groups": {
+            "family": "Family",
+            "friends": "Friends",
+            "work": "Work"
+          }
+        }
+      },
+      "reading": {
+        "name": "Books and films",
+        "columns": {
+          "title": "Title",
+          "by": "By",
+          "state": "State",
+          "score": "Score",
+          "link": "Link"
+        },
+        "choices": {
+          "state": {
+            "later": "For later",
+            "now": "Under way",
+            "done": "Finished"
+          }
+        }
+      }
+    },
+    "readOnly": "You can look at this table, not change it.",
+    "lastColumn": "One column always stays.",
+    "linkedGone": "The table these rows were in no longer exists."
+  },
   "inbox": {
     "label": "Notifications",
     "labelCount": "{count, plural, one {Notifications: # new} other {Notifications: # new}}",
@@ -4207,6 +4635,7 @@
       "memories": "Memories",
       "files": "Files",
       "tasks": "Tasks",
+      "tables": "Tables",
       "people": "People"
     },
     "in": {
@@ -10249,6 +10678,7 @@
     "groups": {
       "memory": "Memory",
       "tasks": "Tasks and reminders",
+      "tables": "Tables",
       "automations": "Automations",
       "calendar": "Calendar",
       "mail": "Email",
@@ -10407,7 +10837,12 @@
       "old_server_look": "Look at the old server",
       "old_server_change": "Change something on the old server",
       "old_server_fetch": "Bring a folder from the old server",
-      "old_server_leave": "Leave the old server"
+      "old_server_leave": "Leave the old server",
+      "list_tables": "Look at the tables",
+      "find_rows": "Find rows in a table",
+      "save_rows": "Write rows in a table",
+      "delete_rows": "Delete rows of a table",
+      "change_table": "Make or change a table"
     },
     "about": {
       "addresses_create": "Makes an alias or a temporary address that delivers to you.",
@@ -10551,7 +10986,12 @@
       "old_server_look": "Runs a command that only reads on the server you move in from.",
       "old_server_change": "Runs any other command on the server you move in from, after your answer.",
       "old_server_fetch": "Brings the folder of your old assistant and imports it, except its keys.",
-      "old_server_leave": "Deletes the key of the server you move in from."
+      "old_server_leave": "Deletes the key of the server you move in from.",
+      "list_tables": "Reads the list of your tables and their columns.",
+      "find_rows": "Finds rows of a table, counts them and adds them up.",
+      "save_rows": "Adds rows to a table or changes them, without adding one twice.",
+      "delete_rows": "Deletes rows of a table for good.",
+      "change_table": "Makes a table for you, or changes its name and its columns."
     },
     "details": {
       "addresses_create": "Makes an address on this server’s domain that delivers to your main one: an alias with the name you want, or a temporary address with a random name, for a sign-up for example. A temporary one stops receiving after the time given, from one hour to {$addressDays} days. You approve each address before it exists.",
@@ -10695,7 +11135,12 @@
       "old_server_look": "Lists folders, reads files and logs, and asks the services and the old assistant how they are, on the server whose key you gave in Import. Only commands of a closed list, that read and change nothing. Files that hold keys and passwords are never read, and what looks like one in an answer is hidden. It is there in the conversation you started from Import only, until its key is deleted, after a day at most.",
       "old_server_change": "Runs a command that is not on the list of those that only read: pausing the old assistant, starting it again, its export, or anything else. You read the whole command first, and each one waits for your answer, unless you let Bragnan pause, start again, export and copy by itself when you made the key. What it does over there cannot be undone from Bragnan. At most {$oldServerCommands} commands are run on one server.",
       "old_server_fetch": "Archives a folder of the old server, brings it here over SSH and imports it: memories, conversations, skills, files, tasks, and automations, which stay paused. The keys and passwords found wait for you on the screen of the import. Everything it brought can be taken away again, whole, from that screen.",
-      "old_server_leave": "Ends the work on the old server and deletes its key from Bragnan. Nothing can be reached there any more, unless you make another key in Import."
+      "old_server_leave": "Ends the work on the old server and deletes its key from Bragnan. Nothing can be reached there any more, unless you make another key in Import.",
+      "list_tables": "Reads the names of your tables and of those shared in your spaces, how many rows they have, and the columns of one. It changes nothing.",
+      "find_rows": "Finds rows of one of your tables with conditions, words and an order, or counts them and adds up their numbers. It reads your tables and those shared in your spaces, and changes nothing.",
+      "save_rows": "Adds rows to one of your tables, or changes those that are there: all of them, or none if one is wrong. A row that is already there is changed instead of being added again. Each change stays in the history of the row, with the request that made it. In a shared space, the others see it. A password or a key is refused.",
+      "delete_rows": "Deletes rows of a table for good, with their history: they cannot be brought back. You see the names of the rows first. The columns and the table itself are only deleted by you, on their screen.",
+      "change_table": "Makes a new table with the columns that suit what you follow, or changes one: its name, its columns, their choices. It never empties a cell, and never deletes a column or a table: you do it on their screen."
     }
   },
   "notFound": {
@@ -11630,6 +12075,12 @@
         "about": "In Import, a person may let Bragnan take care of the server of their old assistant, over SSH, with a key that lasts a day. It asks them before it changes anything there, unless they let it do the simple things alone. Fetching a folder over SSH stays possible either way.",
         "value_on": "On: offered in Import",
         "value_off": "Off: a folder can still be fetched"
+      },
+      "feature_tables": {
+        "name": "Tables",
+        "about": "People make tables of their own (applications, stock, contacts…), with the columns they choose. Their assistant and their automations fill them, and count what is in them. Turning it off deletes nothing.",
+        "value_on": "On: everyone has Tables in the menu",
+        "value_off": "Off: the tables are kept, and nobody opens them"
       },
       "feature_tasks_alone": {
         "name": "Tasks done alone",

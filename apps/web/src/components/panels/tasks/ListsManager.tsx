@@ -35,7 +35,7 @@ export function ListsManager({ opened, onClose }: { opened: boolean; onClose: ()
   );
 }
 
-function ColorSelect({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+export function ColorSelect({ value, onChange }: { value: string; onChange: (v: string) => void }) {
   const t = useTranslations("tasks");
   return (
     <Select

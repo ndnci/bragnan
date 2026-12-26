@@ -106,6 +106,10 @@
         "label": "Uppgifter",
         "description": "Din delade åtgärdslista"
       },
+      "tables": {
+        "label": "Tabeller",
+        "description": "Dina listor med kolumner: ansökningar, lager, kontakter…"
+      },
       "automations": {
         "label": "Automatiseringar",
         "description": "Återkommande och händelsestyrda arbeten"
@@ -1795,6 +1799,19 @@
       "no_answer": "Det finns inget svar att dela än.",
       "too_many_links": "Du har redan många länkar. Stoppa en du inte längre behöver först.",
       "already_connected": "Denna server är redan ansluten.",
+      "computed": "Denna kolumn är beräknad: den kan inte skrivas.",
+      "not_there": "Den finns inte längre, eller så kan du inte se den.",
+      "unknown_choice": "Detta är inte ett av kolumnens val.",
+      "unknown_field": "Denna tabell har ingen sådan kolumn.",
+      "too_many_tables": "Detta utrymme har så många tabeller som det kan rymma.",
+      "too_many_fields": "Denna tabell har så många kolumner som den kan rymma.",
+      "too_many_views": "Denna tabell har så många vyer som den kan rymma.",
+      "table_full": "Denna tabell har så många rader som den kan rymma.",
+      "would_empty": "Vissa värden kan inte följa denna ändring.",
+      "already_twice": "Flera rader har samma värde i denna kolumn.",
+      "already_there": "En annan rad har redan detta värde, och kolumnen tar det bara en gång.",
+      "last_field": "En tabell behåller minst en kolumn.",
+      "used_by_formula": "En beräknad kolumn använder denna: ändra dess formel först.",
       "feature_off": "Detta är avstängt här. En administratör kan slå på det under Administration, Funktioner.",
       "someone_else": "Denna uppgift tillhör någon annan.",
       "asks_too_much": "Denna tjänst ber om något som Bragnan inte ger."
@@ -3208,6 +3225,417 @@
       "yearly": "Varje år"
     }
   },
+  "tables": {
+    "intro": "Dina egna listor, med de kolumner du väljer. Din assistent och dina automatiseringar kan fylla dem och svara från dem.",
+    "none": {
+      "title": "Din första tabell",
+      "about": "Ansökningar skickade, prospekt, lager att bevaka, utgifter… Du väljer kolumnerna; din assistent och dina automatiseringar fyller dem tillsammans med dig."
+    },
+    "all": "Alla tabeller",
+    "rows": "{count, plural, one {# rad} other {# rader}}",
+    "archived": "Undanlagd",
+    "archivedInfo": "Undanlagd: den sparas och visas inte längre bland dina tabeller",
+    "showArchived": "Visa undanlagda tabeller",
+    "search": "Sök",
+    "groupBy": "Gruppera efter",
+    "noGroup": "Ingen grupp",
+    "columns": "Kolumner",
+    "hiddenColumns": "{count, plural, one {# dold kolumn} other {# dolda kolumner}}",
+    "empty": "Ingen rad ännu.",
+    "page": "Sida {page}",
+    "ask": "Fråga Bragnan",
+    "askRequest": "Om min tabell ”{name}”: ",
+    "more": "Allt denna tabell kan göra",
+    "edit": "Namn och ikon",
+    "export": "Exportera som CSV",
+    "archive": "Lägg undan",
+    "unarchive": "Ta tillbaka",
+    "name": "Namn",
+    "about": "Vad den är till för",
+    "aboutHelp": "Din assistent läser också den: säg här vad som går in i denna tabell och hur.",
+    "icon": "Ikon",
+    "iconTable": "Tabell",
+    "yes": "Ja",
+    "no": "Nej",
+    "gone": "Finns inte längre",
+    "nothing": "ingenting",
+    "without": "Utan",
+    "untitled": "Utan namn",
+    "computed": "Beräknad från de andra kolumnerna",
+    "nobody": "Ingen att välja i detta utrymme",
+    "noFile": "Ingen fil hittades",
+    "noTask": "Ingen uppgift hittades",
+    "noRow": "Ingen rad matchar.",
+    "open": "Öppna",
+    "openRow": "Öppna {name}",
+    "choose": "Välj {name}",
+    "chooseAll": "Välj alla rader på denna sida",
+    "sum": "Summa: {value}",
+    "sortUp": "Sortera, minst först",
+    "sortDown": "Sortera, störst först",
+    "filterBy": "Filtrera efter denna kolumn",
+    "hide": "Dölj",
+    "editCell": "Ändra {field} för {row}: {value}",
+    "add": "Lägg till",
+    "addRow": "Lägg till en rad",
+    "addWithAll": "Med alla dess kolumner",
+    "rowAdded": "Raden lades till.",
+    "missing": "Återstår att fylla i: {fields}",
+    "allEmpty": "Fyll i minst en kolumn",
+    "namedBy": "Namngiven av",
+    "namedIn": "{table}, {field}",
+    "deleteRow": {
+      "action": "Ta bort denna rad",
+      "confirm": "Ta bort ”{name}” och dess historik? Detta kan inte ångras."
+    },
+    "deleteTable": {
+      "action": "Ta bort denna tabell",
+      "confirm": "Ta bort ”{name}” med {count, plural, =0 {sina kolumner} one {sin # rad} other {sina # rader}}, sina vyer och sin historik? Detta kan inte ångras. För att hålla den utom synhåll, lägg undan den istället."
+    },
+    "task": {
+      "make": "Skapa en uppgift",
+      "made": "Uppgiften skapades och är länkad till denna rad.",
+      "column": "Uppgifter",
+      "needsColumn": "En kolumn ”Uppgifter” kommer att läggas till i denna tabell för att länka uppgiften till sin rad."
+    },
+    "history": {
+      "title": "Vad hände",
+      "none": "Inget än.",
+      "someone": "Någon",
+      "created": {
+        "person": "{who} lade till denna rad",
+        "agent": "{who}:s assistent lade till denna rad"
+      },
+      "changed": {
+        "person": "{who} ändrade denna rad",
+        "agent": "{who}:s assistent ändrade denna rad"
+      },
+      "change": "{field}: {before}, sedan {after}",
+      "request": "Se förfrågan"
+    },
+    "fields": {
+      "add": "Lägg till en kolumn",
+      "edit": "Ändra denna kolumn",
+      "delete": "Ta bort denna kolumn",
+      "deleteConfirm": "Ta bort kolumnen ”{name}”, med vad den innehåller i varje rad? Detta kan inte ångras.",
+      "more": "Allt som kolumnen {name} kan göra",
+      "before": "Flytta före",
+      "after": "Flytta efter",
+      "name": "Namn",
+      "kind": "Vad den innehåller",
+      "wouldEmpty": "Vissa värden i ”{name}” kan inte följa denna ändring och kommer att tömmas. Fortsätta?",
+      "emptyThem": "Ändra och töm dem",
+      "currency": "Valuta",
+      "decimals": "Siffror efter decimaltecknet",
+      "decimalsAuto": "Så många som finns",
+      "unit": "Enhet",
+      "unitExample": "km, %, h…",
+      "required": "Obligatorisk",
+      "requiredAbout": "Ingen rad sparas utan den.",
+      "unique": "Endast en gång",
+      "uniqueAbout": "Två rader har aldrig samma värde: inget läggs till två gånger, varken av dig eller av en automatisering.",
+      "uniqueNot": "Endast för text, länk, e-postadress, telefonnummer, nummer eller datum",
+      "table": "Tabell",
+      "tableAbout": "Raderna i den tabellen kan sedan väljas här.",
+      "formula": "Formel",
+      "formulaAbout": "Till exempel pris * kvantitet. Även: round, min, max, avg, if.",
+      "formulaPut": "Lägg in:",
+      "formulaNothing": "Lägg först till en kolumn med ett nummer eller ett belopp: en formel beräknar utifrån dem."
+    },
+    "kindGroups": {
+      "words": "Ord",
+      "numbers": "Siffror",
+      "states": "Val",
+      "moments": "Datum",
+      "links": "Länkar"
+    },
+    "kinds": {
+      "text": {
+        "name": "Text",
+        "about": "Ett namn, några ord"
+      },
+      "long_text": {
+        "name": "Lång text",
+        "about": "Anteckningar, på flera rader"
+      },
+      "url": {
+        "name": "Webbadress",
+        "about": "En länk som öppnas"
+      },
+      "email": {
+        "name": "E-postadress",
+        "about": "Öppnar ett nytt meddelande"
+      },
+      "phone": {
+        "name": "Telefonnummer",
+        "about": "Ringer från en telefon"
+      },
+      "number": {
+        "name": "Nummer",
+        "about": "Med en enhet om du vill, och dess summa"
+      },
+      "money": {
+        "name": "Belopp",
+        "about": "I den valuta du väljer, och dess summa"
+      },
+      "formula": {
+        "name": "Beräknad",
+        "about": "Beräknad från de andra kolumnerna"
+      },
+      "choice": {
+        "name": "Val",
+        "about": "Ett av flera tillstånd, var och en med sin färg"
+      },
+      "tags": {
+        "name": "Taggar",
+        "about": "Flera val i en rad"
+      },
+      "checkbox": {
+        "name": "Kryssruta",
+        "about": "Ja eller nej"
+      },
+      "date": {
+        "name": "Datum",
+        "about": "En dag"
+      },
+      "date_time": {
+        "name": "Datum och tid",
+        "about": "En exakt tidpunkt"
+      },
+      "person": {
+        "name": "Person",
+        "about": "Någon i detta utrymme"
+      },
+      "file": {
+        "name": "Fil",
+        "about": "Från dina filer"
+      },
+      "row": {
+        "name": "Rad i en tabell",
+        "about": "Länkar två tabeller: en kontakt och deras företag"
+      },
+      "task": {
+        "name": "Uppgift",
+        "about": "Från dina uppgifter"
+      }
+    },
+    "choices": {
+      "title": "Val",
+      "name": "Namn",
+      "add": "Lägg till ett val",
+      "remove": "Ta bort detta val",
+      "removeOne": "Ta bort valet {name}",
+      "typeFirst": "Skriv in namnet i sökfältet först."
+    },
+    "filter": {
+      "title": "Vilka rader som visas",
+      "button": "Filter",
+      "count": "{count, plural, one {# filter} other {# filter}}",
+      "which": "Hur villkoren kombineras",
+      "all": "Alla",
+      "any": "Ett räcker",
+      "none": "Inget villkor: varje rad visas.",
+      "add": "Lägg till ett villkor",
+      "remove": "Ta bort detta villkor",
+      "removeOne": "Ta bort villkoret för {field}",
+      "done": "Klar",
+      "field": "Kolumn",
+      "op": "Villkor",
+      "value": "Värde",
+      "me": "Mig",
+      "these": "Dessa personer"
+    },
+    "ops": {
+      "values": {
+        "is": "är",
+        "is_not": "är inte",
+        "contains": "innehåller",
+        "does_not_contain": "innehåller inte",
+        "less": "är mindre än",
+        "at_most": "är högst",
+        "more": "är mer än",
+        "at_least": "är minst",
+        "empty": "är tom",
+        "not_empty": "är inte tom"
+      },
+      "days": {
+        "is": "är",
+        "is_not": "är inte",
+        "contains": "innehåller",
+        "does_not_contain": "innehåller inte",
+        "less": "är före",
+        "at_most": "är senast",
+        "more": "är efter",
+        "at_least": "är från",
+        "empty": "är tom",
+        "not_empty": "är inte tom"
+      }
+    },
+    "days": {
+      "today": "Idag",
+      "today-7": "För 7 dagar sedan",
+      "today-30": "För 30 dagar sedan",
+      "today+7": "Om 7 dagar",
+      "today+30": "Om 30 dagar",
+      "day": "Ett datum"
+    },
+    "views": {
+      "title": "Vyer",
+      "all": "Varje rad",
+      "more": "Allt som vyn {name} kan göra",
+      "rename": "Byt namn",
+      "delete": "Ta bort denna vy",
+      "deleteConfirm": "Ta bort vyn ”{name}”? Raderna blir kvar.",
+      "reset": "Ångra ändringarna",
+      "save": "Spara i ”{name}”",
+      "keep": "Behåll som vy",
+      "keepAbout": "Dess filter, ordning och kolumner, återfinns med ett klick.",
+      "name": "Namn på vyn",
+      "nameExample": "För att följa upp denna vecka"
+    },
+    "several": {
+      "count": "{count, plural, one {# rad vald} other {# rader valda}}",
+      "change": "Ändra",
+      "changeTitle": "{count, plural, one {Ändra # rad} other {Ändra # rader}}",
+      "value": "Nytt värde",
+      "emptyInfo": "Om den lämnas tom töms denna kolumn i dessa rader.",
+      "deleteConfirm": "{count, plural, one {Ta bort # rad och dess historik?} other {Ta bort # rader och deras historik?}} Detta kan inte ångras.",
+      "none": "Välj inget"
+    },
+    "new": {
+      "button": "Ny tabell",
+      "title": "Ny tabell",
+      "ask": "Be Bragnan skapa den",
+      "askAbout": "Säg vad du vill följa: din assistent väljer kolumnerna och kan fylla i den.",
+      "askExample": "Jobberbjudandena jag svarar på, med företag, datum, status och länk",
+      "askSend": "Förbered förfrågan",
+      "request": "Skapa en tabell: {wish}",
+      "from": "Eller börja från",
+      "empty": "En tom tabell",
+      "emptyAbout": "En kolumn, och du lägger till de andra",
+      "firstColumn": "Namn",
+      "space": "Utrymme",
+      "spaceAbout": "Personerna i ett delat utrymme ser dess tabeller.",
+      "make": "Skapa tabellen"
+    },
+    "templates": {
+      "applications": {
+        "name": "Jobbansökningar",
+        "columns": {
+          "job": "Jobb",
+          "company": "Företag",
+          "state": "Status",
+          "sentOn": "Skickad den",
+          "link": "Erbjudande",
+          "pay": "Lön",
+          "notes": "Anteckningar"
+        },
+        "choices": {
+          "state": {
+            "toSend": "Att skicka",
+            "sent": "Skickad",
+            "interview": "Intervju",
+            "offer": "Erbjudande mottaget",
+            "refused": "Avvisad"
+          }
+        }
+      },
+      "prospects": {
+        "name": "Prospekt",
+        "columns": {
+          "name": "Namn",
+          "email": "E-post",
+          "phone": "Telefon",
+          "state": "Status",
+          "amount": "Belopp",
+          "followUp": "Uppföljning",
+          "notes": "Anteckningar"
+        },
+        "choices": {
+          "state": {
+            "toContact": "Kontakta",
+            "contacted": "Kontaktad",
+            "interested": "Intresserad",
+            "won": "Vunnen",
+            "lost": "Förlorad"
+          }
+        }
+      },
+      "stock": {
+        "name": "Lager att bevaka",
+        "columns": {
+          "product": "Produkt",
+          "shop": "Sida",
+          "price": "Pris",
+          "state": "Lagerstatus",
+          "seenAt": "Senast sedd"
+        },
+        "choices": {
+          "state": {
+            "inStock": "I lager",
+            "few": "Få kvar",
+            "soldOut": "Slutsåld"
+          }
+        }
+      },
+      "expenses": {
+        "name": "Utgifter",
+        "columns": {
+          "what": "Vad",
+          "amount": "Belopp",
+          "day": "Datum",
+          "category": "Kategori",
+          "receipt": "Kvitto"
+        },
+        "choices": {
+          "category": {
+            "home": "Hem",
+            "food": "Mat",
+            "transport": "Transport",
+            "leisure": "Fritid",
+            "other": "Annat"
+          }
+        }
+      },
+      "contacts": {
+        "name": "Kontakter",
+        "columns": {
+          "name": "Namn",
+          "email": "E-post",
+          "phone": "Telefon",
+          "birthday": "Födelsedag",
+          "groups": "Grupper"
+        },
+        "choices": {
+          "groups": {
+            "family": "Familj",
+            "friends": "Vänner",
+            "work": "Arbete"
+          }
+        }
+      },
+      "reading": {
+        "name": "Böcker och filmer",
+        "columns": {
+          "title": "Titel",
+          "by": "Av",
+          "state": "Status",
+          "score": "Betyg",
+          "link": "Länk"
+        },
+        "choices": {
+          "state": {
+            "later": "Senare",
+            "now": "Pågående",
+            "done": "Avslutad"
+          }
+        }
+      }
+    },
+    "readOnly": "Du kan titta på den här tabellen, men inte ändra den.",
+    "lastColumn": "En kolumn finns alltid kvar.",
+    "linkedGone": "Tabellen som dessa rader fanns i finns inte längre."
+  },
   "inbox": {
     "label": "Aviseringar",
     "labelCount": "{count, plural, one {Aviseringar: # ny} other {Aviseringar: # nya}}",
@@ -4207,6 +4635,7 @@
       "memories": "Minnen",
       "files": "Filer",
       "tasks": "Uppgifter",
+      "tables": "Tabeller",
       "people": "Personer"
     },
     "in": {
@@ -10249,6 +10678,7 @@
     "groups": {
       "memory": "Minne",
       "tasks": "Uppgifter och påminnelser",
+      "tables": "Tabeller",
       "automations": "Automatiseringar",
       "calendar": "Kalender",
       "mail": "E-post",
@@ -10407,7 +10837,12 @@
       "old_server_look": "Titta på den gamla servern",
       "old_server_change": "Ändra något på den gamla servern",
       "old_server_fetch": "Hämta en mapp från den gamla servern",
-      "old_server_leave": "Lämna den gamla servern"
+      "old_server_leave": "Lämna den gamla servern",
+      "list_tables": "Titta på tabellerna",
+      "find_rows": "Hitta rader i en tabell",
+      "save_rows": "Skriv rader i en tabell",
+      "delete_rows": "Ta bort rader från en tabell",
+      "change_table": "Skapa eller ändra en tabell"
     },
     "about": {
       "addresses_create": "Skapar ett alias eller en tillfällig adress som levererar till dig.",
@@ -10551,7 +10986,12 @@
       "old_server_look": "Kör ett kommando som endast läser på servern du flyttar in från.",
       "old_server_change": "Kör ett annat kommando på servern du flyttar in från, efter ditt svar.",
       "old_server_fetch": "Hämtar mappen från din gamla assistent och importerar den, förutom dess nycklar.",
-      "old_server_leave": "Raderar nyckeln till servern du flyttar in från."
+      "old_server_leave": "Raderar nyckeln till servern du flyttar in från.",
+      "list_tables": "Läser listan över dina tabeller och deras kolumner.",
+      "find_rows": "Hittar rader i en tabell, räknar dem och summerar dem.",
+      "save_rows": "Lägger till rader i en tabell eller ändrar dem, utan att lägga till en två gånger.",
+      "delete_rows": "Tar bort rader från en tabell permanent.",
+      "change_table": "Skapar en tabell åt dig, eller ändrar dess namn och dess kolumner."
     },
     "details": {
       "addresses_create": "Skapar en adress på denna servers domän som levererar till din huvudadress: ett alias med det namn du vill ha, eller en tillfällig adress med ett slumpmässigt namn, till exempel för en registrering. En tillfällig adress slutar ta emot efter angiven tid, från en timme till {$addressDays} dagar. Du godkänner varje adress innan den skapas.",
@@ -10695,7 +11135,12 @@
       "old_server_look": "Listar mappar, läser filer och loggar, och frågar tjänsterna och den gamla assistenten hur de mår, på servern vars nyckel du angav i Import. Endast kommandon från en sluten lista, som läser och inte ändrar något. Filer som innehåller nycklar och lösenord läses aldrig, och det som ser ut som ett sådant i ett svar döljs. Det finns endast i konversationen du startade från Import, tills dess nyckel raderas, efter högst en dag.",
       "old_server_change": "Kör ett kommando som inte finns på listan över de som endast läser: pausa den gamla assistenten, starta den igen, dess export, eller något annat. Du läser hela kommandot först, och varje kommando väntar på ditt svar, om du inte låter Bragnan pausa, starta om, exportera och kopiera själv när du skapade nyckeln. Det som görs där borta kan inte ångras från Bragnan. Högst {$oldServerCommands} kommandon körs på en server.",
       "old_server_fetch": "Arkiverar en mapp från den gamla servern, hämtar den hit via SSH och importerar den: minnen, konversationer, färdigheter, filer, uppgifter och automatiseringar, som förblir pausade. Nycklarna och lösenorden som hittas väntar på dig på importskärmen. Allt som hämtats kan tas bort igen, i sin helhet, från den skärmen.",
-      "old_server_leave": "Avslutar arbetet på den gamla servern och raderar dess nyckel från Bragnan. Inget kan nås där längre, om du inte skapar en annan nyckel i Import."
+      "old_server_leave": "Avslutar arbetet på den gamla servern och raderar dess nyckel från Bragnan. Inget kan nås där längre, om du inte skapar en annan nyckel i Import.",
+      "list_tables": "Läser namnen på dina tabeller och de som delas i dina utrymmen, hur många rader de har, och kolumnerna för en. Det ändrar ingenting.",
+      "find_rows": "Hittar rader i en av dina tabeller med villkor, ord och en ordning, eller räknar dem och summerar deras siffror. Det läser dina tabeller och de som delas i dina utrymmen, och ändrar ingenting.",
+      "save_rows": "Lägger till rader i en av dina tabeller, eller ändrar de som finns där: alla, eller ingen om en är fel. En rad som redan finns ändras istället för att läggas till igen. Varje ändring finns kvar i radens historik, med förfrågan som gjorde den. I ett delat utrymme ser andra den. Ett lösenord eller en nyckel avvisas.",
+      "delete_rows": "Tar bort rader från en tabell permanent, med deras historik: de kan inte återställas. Du ser namnen på raderna först. Kolumnerna och själva tabellen tas bara bort av dig, på deras skärm.",
+      "change_table": "Skapar en ny tabell med kolumner som passar det du följer, eller ändrar en: dess namn, dess kolumner, deras val. Den tömmer aldrig en cell och tar aldrig bort en kolumn eller en tabell: du gör det på deras skärm."
     }
   },
   "notFound": {
@@ -11630,6 +12075,12 @@
         "about": "I Import kan en person låta Bragnan ta hand om servern för sin gamla assistent, över SSH, med en nyckel som varar en dag. Den frågar dem innan den ändrar något där, om de inte låter den göra de enkla sakerna själv. Att hämta en mapp över SSH är fortfarande möjligt oavsett.",
         "value_on": "På: erbjuds i Import",
         "value_off": "Av: en mapp kan fortfarande hämtas"
+      },
+      "feature_tables": {
+        "name": "Tabeller",
+        "about": "Människor skapar egna tabeller (applikationer, lager, kontakter…), med de kolumner de väljer. Deras assistent och deras automatiseringar fyller dem och räknar vad som finns i dem. Att stänga av det tar inte bort något.",
+        "value_on": "På: alla har Tabeller i menyn",
+        "value_off": "Av: tabellerna behålls, och ingen öppnar dem"
       },
       "feature_tasks_alone": {
         "name": "Uppgifter som utförs på egen hand",
