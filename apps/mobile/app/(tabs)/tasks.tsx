@@ -7,7 +7,7 @@ import { unwrap } from "@bragnan/sdk";
 import { useApi, useApp } from "@/state";
 import { useFailure } from "@/ui/failure";
 import { Icon } from "@/ui/icons";
-import { Button, Field, Note } from "@/ui/kit";
+import { Button, Field, Note, Notice } from "@/ui/kit";
 import { SkeletonRows } from "@/ui/Skeleton";
 import { useTheme } from "@/ui/theme";
 import { Text } from "@/ui/Text";
@@ -76,7 +76,7 @@ export default function Tasks() {
           onPress={() => add.mutate(title.trim())}
         />
       </View>
-      {failed && <Note tone="danger">{failure(failed)}</Note>}
+      {failed && <Notice tone="danger">{failure(failed)}</Notice>}
       {list.length === 0 && !tasks.isLoading && <Note>{t("empty")}</Note>}
       {tasks.isLoading && <SkeletonRows />}
       {list.map((task) => {

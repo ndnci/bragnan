@@ -16,6 +16,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useFormatter, useNow, useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import { confirmAction } from "@/components/Confirm";
+import { Notice } from "@/components/Notice";
 import {
   fileContentUrl,
   fileKeys,
@@ -123,9 +124,7 @@ function Preview({ file: f }: { file: FileEntry }) {
       aria-label={t("preview")}
     >
       {f.scan_status === "infected" ? (
-        <p className="m-0 p-6 text-center text-sm text-red-500">
-          {t("scan.quarantined", { detail: f.scan_detail ?? "" })}
-        </p>
+        <Notice className="m-6">{t("scan.quarantined", { detail: f.scan_detail ?? "" })}</Notice>
       ) : kind === "image" ? (
         // eslint-disable-next-line @next/next/no-img-element -- served by the API, not optimizable
         <img src={src} alt={f.name} className="max-h-[420px] max-w-full object-contain" />

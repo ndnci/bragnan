@@ -6368,6 +6368,24 @@ test("oauth: an MCP server that asks for a sign-in is connected in the browser, 
   );
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  // Asked in the conversation, the assistant proposes it; connecting it from the card goes to the sign-in.
+  const proposal = { name: "Team notes", url: address, reason: "To read the notes of the team." };
+  await send(`Connect the team notes [[tool:connect_mcp_server ${JSON.stringify(proposal)}]]`);
+  await did("Proposed to connect Team notes.");
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
+  const card = page.getByTestId("mcp-review").last();
+  await expect(card).toContainText(address);
+  await expect(card).toContainText("To read the notes of the team.");
+  await page.screenshot({ path: "e2e/.results/mcp-proposal.png" });
+  await card.getByRole("button", { name: "Connect", exact: true }).click();
+  await page.getByRole("button", { name: "Allow" }).click();
+  await expect(page.getByText("Signed in. The connection is ready.")).toBeVisible({ timeout: 30_000 });
+  await expect(again).toContainText("Working");
+  await page.getByRole("dialog").getByRole("button", { name: "Remove Team notes" }).click();
+  await confirmWith("Remove Team notes");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
 test("subscriptions: a ChatGPT plan and OpenRouter connected by signing in, then disconnected", async () => {

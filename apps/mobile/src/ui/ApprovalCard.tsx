@@ -12,7 +12,7 @@ import { unwrap } from "@bragnan/sdk";
 import { useApi } from "@/state";
 import { useTheme } from "./theme";
 import { MONO } from "./fonts";
-import { Button, Card, Label, Note } from "./kit";
+import { Button, Card, Label, Note, Notice } from "./kit";
 import { PhoneQuestion } from "./PhoneQuestion";
 import { ServerQuestion } from "./ServerQuestion";
 import { useToolName } from "./toolName";
@@ -143,9 +143,9 @@ function ActionCard({ asked }: Asked) {
       ))}
       {a.reason && <Note>{ts(a.reason === "unknown_address" ? "unknownAddress" : "outsideContent")}</Note>}
       {a.risk === "critical" && !a.shown.some((s) => s.name === "for_minutes") && (
-        <Note tone="warn">{t("critical")}</Note>
+        <Notice tone="warn">{t("critical")}</Notice>
       )}
-      {error && <Note tone="danger">{tc("error")}</Note>}
+      {error && <Notice tone="danger">{tc("error")}</Notice>}
       {now === "pending" ? (
         <>
           <View style={styles.row}>

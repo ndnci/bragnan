@@ -1795,6 +1795,7 @@
       "private": "Şəxsi söhbət paylaşılmır: ondan heç nə qalmaq üçün nəzərdə tutulmur.",
       "no_answer": "Hələ paylaşmaq üçün cavab yoxdur.",
       "too_many_links": "Artıq çoxlu bağlantınız var. Əvvəlcə ehtiyacınız olmayan birini dayandırın.",
+      "already_connected": "Bu server artıq qoşulub.",
       "feature_off": "Burada söndürülmüşdür. Administrator onu İdarəetmə, Xüsusiyyətlər bölməsində yandıra bilər.",
       "someone_else": "Bu tapşırıq başqa bir şəxsə məxsusdur.",
       "asks_too_much": "Bu xidmət Bragnanın vermədiyi bir şey tələb edir."
@@ -7701,7 +7702,9 @@
       "required": "Bu server sizdən daxil olmağı tələb edir. Onun giriş səhifəsinə gedəcək və bura qayıdacaqsınız.",
       "button": "Daxil ol",
       "again": "Yenidən daxil ol",
-      "needed": "Bu server sizin daxil olmağınıza ehtiyac duyur."
+      "needed": "Bu server sizin daxil olmağınıza ehtiyac duyur.",
+      "offered": "Bu server hesab olmadan işləyir. Hesab tələb edən alətlərdən, məsələn, öz hesabınızla bağlı olanlardan istifadə etmək üçün daxil olun.",
+      "later": "Daha sonra"
     },
     "kind": "Server növü",
     "kindHttp": "Ünvan",
@@ -7748,7 +7751,18 @@
     "programInfo": "Bu server veb ünvanı əvəzinə burada, sandboxda işləyən bir proqramdır.",
     "internetInfo": "Bu proqram administratorun icazə verdiyi saytlara çata bilər.",
     "envMax": "Bir proqramın ən çoxu {$programVariables} dəyişəni ola bilər.",
-    "networkOff": "Administrator proqramlar üçün internetə girişi söndürdü."
+    "networkOff": "Administrator proqramlar üçün internetə girişi söndürdü.",
+    "proposed": {
+      "title": "Qərarınız gözlənilir",
+      "intro": "Köməkçiniz bu serverləri təklif edir. Onları birləşdirmədən əvvəl heç nə göndərilmir.",
+      "connect": "Birləşdir",
+      "decline": "Rədd et",
+      "connected": "{name} birləşdirildi",
+      "declined": "Bu server rədd edildi və ya sonradan silindi.",
+      "open": "Aç",
+      "outside": "Köməkçiniz indicə kənardan, məsələn, veb səhifədən bir şey oxudu. Birləşdirmədən əvvəl bunun xidmətin öz ünvanı olduğundan əmin olun.",
+      "token": "{name} üçün giriş nişanı"
+    }
   },
   "oauth": {
     "title": "Qoşulmuş hesablar",
@@ -8487,6 +8501,7 @@
       "thinking": "Düşünmə gedişi",
       "steps": "{count, plural, one {# addım} other {# addım}}",
       "stepFailed": "alınmadı",
+      "stepFailedInfo": "Bu addım xəta ilə cavab verdi.",
       "stepCut": "Bütünü göstərmək üçün çox uzun: orijinal arxivdə qalanı var.",
       "attachmentAt": "Bu fayl {path} ünvanında idi. İdxal edilmədi.",
       "attachmentMissing": "Bu faylın yalnız adı arxivdədir."
@@ -10258,6 +10273,11 @@
       "api_connect": "Qoşulmaq üçün API təklif et",
       "api_update": "Qoşulmuş API-ni dəyiş",
       "api_remove": "Qoşulmuş API-ni sil",
+      "list_mcp_servers": "MCP serverlərini siyahıla",
+      "connect_mcp_server": "Birləşdirmək üçün MCP serveri təklif et",
+      "update_mcp_server": "MCP serverini dəyiş",
+      "check_mcp_server": "MCP serverini yoxla",
+      "remove_mcp_server": "MCP serverini sil",
       "workshop_files": "Emalatxana faylları",
       "workshop_install": "Emalatxanada proqram quraşdır",
       "workshop_manage": "Emalatxananı idarə et",
@@ -10392,6 +10412,11 @@
       "api_connect": "Yeni xidmətlə əlaqəni hazırlayır, sizin təsdiqiniz üçün.",
       "api_update": "Qoşulmanın adını dəyişir, onu yandırır və ya söndürür, yaxud ona başqa ünvan təklif edir.",
       "api_remove": "Qoşduğunuz xidməti unudur.",
+      "list_mcp_servers": "Hansı MCP serverlərinin birləşdirildiyini və hər birinin işləyib-işləmədiyini göstərir.",
+      "connect_mcp_server": "MCP danışan bir xidmətlə əlaqəni hazırlayır, sizin təsdiqiniz üçün.",
+      "update_mcp_server": "MCP serverinin adını dəyişir və ya onu yandırır və ya söndürür.",
+      "check_mcp_server": "MCP serverinə yenidən çatır və işləyib-işləmədiyini bildirir.",
+      "remove_mcp_server": "Birləşdirdiyiniz MCP serverini unudur.",
       "workshop_files": "Fayllarınızla emalatxananız arasında faylları kopyalayır.",
       "workshop_install": "Proqramı emalatxananızda quraşdırır və orada qalır.",
       "workshop_manage": "Emalatxananızda nəyin quraşdırıldığını göstərir, proqramı silir, emalatxananı saxlayır və ya əvvəlki vəziyyətinə qaytarır.",
@@ -10526,6 +10551,11 @@
       "api_connect": "Xidmətin ünvanını və ona necə daxil olmağı yazır, sonra qərarı sizə buraxır: Mənim Bragnan, API-lər bölməsində. Siz təsdiq etməyincə heç nə ilə əlaqə saxlanılmır və heç bir açar istifadə edilmir. Açarı özünüz seçirsiniz; köməkçi söhbətdə onu heç vaxt istəmir.",
       "api_update": "Qoşulmanın adını dəyişir, onu söndürür və ya yenidən yandırır, yaxud xidmətin nə edə biləcəyini qeyd edir. Başqa ünvan, başqa daxil olma üsulu və ya nəyisə dəyişmək hüququ yalnız təklifdir: sizi Mənim Bragnan, API-lər bölməsində gözləyir.",
       "api_remove": "Sizdən soruşduqdan sonra xidmətlə əlaqəni silir. Açar anbarınızda qalır və xidmətin özündə heç nə silinmir.",
+      "list_mcp_servers": "Birləşdirdiyiniz MCP serverlərini, hər birinin işləyib-işləmədiyini və köməkçinin onun neçə alətindən istifadə etdiyini siyahılayır. Onların heç biri ilə əlaqə saxlamır.",
+      "connect_mcp_server": "Bir serverin ünvanını və niyə kömək edəcəyini yazır, sonra qərarı sizə buraxır, cavabın altında və ya “Mənim Bragnan”ımda, MCP serverlərində. Siz birləşdirmədən əvvəl ora heç nə göndərilmir. Siz xidmətə özünüz daxil olursunuz və ya onun nişanını özünüz yazırsınız; köməkçi bunu heç vaxt görmür.",
+      "update_mcp_server": "Birləşdirdiyiniz serverin adını dəyişir və ya onu söndürür və ya yenidən yandırır. Onun ünvanını, nişanını və ya hansı alətlərinin istifadə edildiyini dəyişə bilməz.",
+      "check_mcp_server": "Birləşdirdiyiniz serverə verdiyiniz giriş məlumatı ilə çatır və işləyib-işləmədiyini qeyd edir. Server alətlərini dəyişibsə, yeniləri sizin onları qəbul etməyinizi gözləyir.",
+      "remove_mcp_server": "Birləşdirdiyiniz serveri, sizdən soruşduqdan sonra, onun nişanı və ya giriş məlumatı ilə silir. Xidmətin özündə heç nə silinmir.",
       "workshop_files": "Fayllarınızdan birini emalatxanıza kopyalayır ki, oradakı proqram onun üzərində işləyə bilsin, emalatxanadan bir nəticəni Fayllarınızda saxlayır və ya emalatxanada nə olduğunu siyahılayır. Fayllarınız heç vaxt bütövlükdə emalatxanaya açılmır: hər bir fayl adı ilə, {$workshopCopyMb} MB-a qədər kopyalanır. O, sizdən əvvəlcədən soruşmur.",
       "workshop_install": "PyPI (Python), npm (Node.js) və ya conda-forge (ffmpeg və ya pandoc kimi proqramlar) vasitəsilə alətləri və kitabxanaları emalatxananızda quraşdırır, onlar növbəti dəfə üçün orada qalır. O, sizdən əvvəlcədən soruşur, dəqiq adlarla: hər kəs bu yerlərdə paket dərc edə bilər. Serverin özündə heç nə quraşdırılmır, heç nə onun administratoru kimi işləmir və quraşdırma yalnız həmin yerlərə çatır. Emalatxana əvvəlcədən saxlanılır ki, geri qayıda biləsiniz.",
       "workshop_manage": "Emalatxananızda nəyin quraşdırıldığını və onun tutduğu yeri göstərir, proqramı silir və emalatxananı soruşmadan saxlayır (ən son üçü saxlanılır). Onu əvvəlki vəziyyətinə qaytarmaq sizdən əvvəlcədən soruşur: o vaxtdan bəri edilənlər itir. Onu boşaltmaq hər dəfə sizdən soruşur: içindəki hər şey birdəfəlik silinir, saxlanmış surətləri də daxil olmaqla.",

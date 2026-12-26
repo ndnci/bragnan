@@ -298,6 +298,21 @@
     "refusedKey": "API 拒绝了此密钥。",
     "notReached": "无法连接。站点会说明原因，并允许您进行更正。"
   },
+  "mcp": {
+    "title": "连接 {name} 的工具？",
+    "address": "地址：{url}",
+    "outside": "您的助手刚刚从外部读取了一些内容，例如网页。在连接之前，请确保这是服务本身的地址。",
+    "token": "访问令牌",
+    "tokenKept": "它会被尝试使用，然后加密保存。助手永远不会看到它。",
+    "connect": "连接",
+    "decline": "拒绝",
+    "onSite": "在网站上打开",
+    "connected": "{name} 已连接",
+    "declined": "此服务器已被拒绝，或之后被移除。",
+    "signIn": "此服务器要求您登录：请在刚刚打开的网站上连接它。",
+    "refusedToken": "服务器拒绝了此令牌。",
+    "notReached": "无法连接。网站说明了原因。"
+  },
   "approval": {
     "title": "允许：{title}？",
     "allow": "允许",

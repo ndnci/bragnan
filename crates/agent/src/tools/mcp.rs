@@ -209,18 +209,42 @@ impl McpTool {
         answers: Option<Answers>,
         screen: Option<&str>,
     ) -> Result<(Reply, Option<Page>), ToolError> {
-        let mut session = connect(
+        let opened = connect(
             (db, envelope, scope),
             &self.access,
             self.server_id,
             &self.endpoint,
             self.protocol.as_deref(),
         )
-        .await?
-        .map_err(|f| ToolError::Failed(f.message()))?;
-        let result = self.speak(&mut session, args, answers, screen).await;
-        session.close().await;
-        result.map_err(|f| ToolError::Failed(f.message()))
+        .await?;
+        let result = match opened {
+            Ok(mut session) => {
+                let result = self.speak(&mut session, args, answers, screen).await;
+                session.close().await;
+                result
+            }
+            Err(f) => Err(f),
+        };
+        match result {
+            Err(Failure::Unauthorized) => {
+                self.wants_sign_in(db, scope).await?;
+                Err(ToolError::Failed(format!(
+                    "The MCP server “{}” wants the person to sign in for this: they do it with its button in \
+                     [MCP servers]({}). Tell them, with that link, and do not try again before.",
+                    self.server_name,
+                    bragnan_core::app_links::section("mcp").unwrap_or("/account")
+                )))
+            }
+            other => other.map_err(|f| ToolError::Failed(f.message())),
+        }
+    }
+
+    /// The screen offers the sign-in from now on, without waiting for the next check.
+    async fn wants_sign_in(&self, db: &Db, scope: Scope) -> Result<(), ToolError> {
+        let mut tx = db.scoped(scope).await?;
+        servers::offer_sign_in(&mut tx, self.server_id, true).await?;
+        tx.commit().await.map_err(bragnan_db::db_err)?;
+        Ok(())
     }
 
     async fn answer(
@@ -471,6 +495,8 @@ mod tests {
             checked_at: None,
             created_at: time::OffsetDateTime::UNIX_EPOCH,
             oauth_connection_id: None,
+            sign_in_offered: false,
+            proposal: None,
         }
     }
 

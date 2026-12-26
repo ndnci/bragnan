@@ -1795,6 +1795,7 @@
       "private": "A private conversation is not shared: nothing of it is meant to stay.",
       "no_answer": "There is no answer to share yet.",
       "too_many_links": "You have many links already. Stop one you no longer need first.",
+      "already_connected": "This server is already connected.",
       "feature_off": "This is turned off here. An administrator can turn it on in Administration, Features.",
       "someone_else": "This task belongs to someone else.",
       "asks_too_much": "This service asks for something that Bragnan does not give."
@@ -7701,7 +7702,9 @@
       "required": "This server asks you to sign in. You will go to its sign-in page and come back here.",
       "button": "Sign in",
       "again": "Sign in again",
-      "needed": "This server needs you to sign in."
+      "needed": "This server needs you to sign in.",
+      "offered": "This server works without an account. Sign in to use the tools that need one, such as those about your own account.",
+      "later": "Later"
     },
     "kind": "Kind of server",
     "kindHttp": "Address",
@@ -7748,7 +7751,18 @@
     "programInfo": "This server is a program that runs here, in the sandbox, instead of an address on the web.",
     "internetInfo": "This program may reach the sites the administrator allows.",
     "envMax": "A program can have {$programVariables} variables at most.",
-    "networkOff": "An administrator turned off internet access for programs."
+    "networkOff": "An administrator turned off internet access for programs.",
+    "proposed": {
+      "title": "Waiting for your decision",
+      "intro": "Your assistant proposes these servers. Nothing is sent to them before you connect them.",
+      "connect": "Connect",
+      "decline": "Decline",
+      "connected": "{name} is connected",
+      "declined": "This server was declined, or removed since.",
+      "open": "Open",
+      "outside": "Your assistant had just read something from outside, such as a web page. Make sure this is the service's own address before you connect it.",
+      "token": "Access token of {name}"
+    }
   },
   "oauth": {
     "title": "Connected accounts",
@@ -8487,6 +8501,7 @@
       "thinking": "How it thought",
       "steps": "{count, plural, one {# step} other {# steps}}",
       "stepFailed": "failed",
+      "stepFailedInfo": "This step answered with an error.",
       "stepCut": "Too long to show whole: the original archive has the rest.",
       "attachmentAt": "This file was at {path}. It was not imported.",
       "attachmentMissing": "Only the name of this file is in the archive."
@@ -10258,6 +10273,11 @@
       "api_connect": "Propose an API to connect",
       "api_update": "Change a connected API",
       "api_remove": "Remove a connected API",
+      "list_mcp_servers": "List MCP servers",
+      "connect_mcp_server": "Propose an MCP server to connect",
+      "update_mcp_server": "Change an MCP server",
+      "check_mcp_server": "Check an MCP server",
+      "remove_mcp_server": "Remove an MCP server",
       "workshop_files": "Files of the workshop",
       "workshop_install": "Install software in the workshop",
       "workshop_manage": "Manage the workshop",
@@ -10392,6 +10412,11 @@
       "api_connect": "Prepares the connection with a new service, for you to approve.",
       "api_update": "Renames a connection, turns it on or off, or proposes another address for it.",
       "api_remove": "Forgets a service you connected.",
+      "list_mcp_servers": "Says which MCP servers are connected, and whether each one works.",
+      "connect_mcp_server": "Prepares the connection with a service that speaks MCP, for you to approve.",
+      "update_mcp_server": "Renames an MCP server, or turns it on or off.",
+      "check_mcp_server": "Reaches an MCP server again and says whether it works.",
+      "remove_mcp_server": "Forgets an MCP server you connected.",
       "workshop_files": "Copies files between your Files and your workshop.",
       "workshop_install": "Installs software in your workshop, where it stays.",
       "workshop_manage": "Shows what is installed in your workshop, uninstalls, saves it or puts it back.",
@@ -10526,6 +10551,11 @@
       "api_connect": "Writes down the address of a service and how to sign in to it, then leaves the decision to you in My Bragnan, APIs. Nothing is contacted and no key is used before you approve. You choose the key yourself; the assistant never asks for it in the conversation.",
       "api_update": "Renames a connection, turns it off or on again, or notes what the service can do. Another address, another way to sign in or the right to change things is only a proposal: it waits for you in My Bragnan, APIs.",
       "api_remove": "Removes the connection with a service, after asking you. The key stays in your vault, and nothing is deleted at the service itself.",
+      "list_mcp_servers": "Lists the MCP servers you connected, whether each one works, and how many of its tools the assistant has. It contacts none of them.",
+      "connect_mcp_server": "Writes down the address of a server and why it would help, then leaves the decision to you, under the answer or in My Bragnan, MCP servers. Nothing is sent there before you connect it. You sign in at the service yourself, or type its token yourself; the assistant never sees it.",
+      "update_mcp_server": "Renames a server you connected, or turns it off or on again. It cannot change its address, its token, or which of its tools are used.",
+      "check_mcp_server": "Reaches a server you connected with the sign-in you gave it, and notes whether it works. If the server changed its tools, the new ones wait for you to accept them.",
+      "remove_mcp_server": "Removes a server you connected, after asking you, with its token or its sign-in. Nothing is deleted at the service itself.",
       "workshop_files": "Copies one of your files into your workshop so that the software there can work on it, saves a result from the workshop in your Files, or lists what is in the workshop. Your Files are never opened to the workshop as a whole: each file is copied by name, up to {$workshopCopyMb} MB. It does not ask you first.",
       "workshop_install": "Installs tools and libraries from PyPI (Python), npm (Node.js) or conda-forge (programs such as ffmpeg or pandoc) in your workshop, where they stay for next time. It asks you first, with the exact names: anyone can publish a package in these places. Nothing is installed on the server itself, nothing runs as its administrator, and the installation reaches those places only. The workshop is saved before, so you can go back.",
       "workshop_manage": "Shows what is installed in your workshop and the space it takes, uninstalls software and saves the workshop (the latest three are kept) without asking. Putting it back as it was asks you first: what was done there since is lost. Emptying it asks you every time: everything in it is deleted for good, its saved copies included.",

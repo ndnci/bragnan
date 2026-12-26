@@ -271,6 +271,7 @@ async fn tools_run_with_policy_approvals_and_reviewed_definitions() {
         &mut tx,
         &env(),
         ada,
+        "user",
         server.id,
         Update {
             disabled_tools: Some(vec!["wipe_notes".into()]),
@@ -287,6 +288,7 @@ async fn tools_run_with_policy_approvals_and_reviewed_definitions() {
         &mut tx,
         &env(),
         ada,
+        "user",
         server.id,
         Update {
             enabled: Some(false),
@@ -304,7 +306,7 @@ async fn tools_run_with_policy_approvals_and_reviewed_definitions() {
     // Bob cannot see or remove Ada's server.
     let mut tx = db.scoped(bob).await.unwrap();
     assert!(servers::list(&mut tx).await.unwrap().is_empty());
-    assert!(servers::delete(&mut tx, bob, server.id).await.is_err());
+    assert!(servers::delete(&mut tx, bob, "user", server.id).await.is_err());
     drop(tx);
     let audit: Vec<String> =
         sqlx::query_scalar("SELECT action FROM audit_log WHERE action LIKE 'mcp.%' ORDER BY created_at")
@@ -677,4 +679,187 @@ async fn a_server_shows_its_result_in_a_screen_that_calls_its_tools() {
     assert_eq!(left, 0);
     tx.commit().await.unwrap();
     assert_eq!(status(&db, ada, job.run_id).await, "succeeded");
+}
+
+/// Calls a tool as a request would, without the policy.
+async fn hand(
+    db: &Db,
+    scope: Scope,
+    registry: &Registry,
+    tool: &str,
+    args: serde_json::Value,
+) -> Result<String, String> {
+    let start = runs::StartRun {
+        text: "x".into(),
+        ..Default::default()
+    };
+    let (run, _) = runs::start(db, scope, start).await.unwrap();
+    let ctx = bragnan_agent::tools::ToolCtx {
+        db: db.clone(),
+        scope,
+        run_id: run.id,
+        step_id: Uuid::now_v7(),
+        idempotency_key: format!("{}:c1", run.id),
+        cancel: CancellationToken::new(),
+        embedder: None,
+        envelope: env(),
+        outside: true,
+    };
+    let tool = registry.get(tool).unwrap();
+    let said = tool.call(ctx, args).await;
+    // Over: only so many requests are in progress at once.
+    sqlx::query("UPDATE runs SET status = 'succeeded', finished_at = now() WHERE id = $1")
+        .bind(run.id)
+        .execute(db.system())
+        .await
+        .unwrap();
+    said.map(|o| o.content).map_err(|e| e.told())
+}
+
+#[tokio::test]
+async fn the_assistant_proposes_a_server_and_looks_after_those_there_are() {
+    use serde_json::json;
+    let db = fresh_db().await;
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let fake = testing::start(TOKEN).await;
+    let access = mcp::McpAccess {
+        private_origins: Arc::new(vec![fake.origin.clone()]),
+        ..Default::default()
+    };
+    let reg = Registry::builtin().with_mcp_servers(access.clone());
+    let all = async || {
+        let mut tx = db.scoped(ada).await.unwrap();
+        servers::list(&mut tx).await.unwrap()
+    };
+    let told = async || -> (i64, i64) {
+        sqlx::query_as(
+            "SELECT count(*), count(*) FILTER (WHERE read_at IS NULL) FROM notifications WHERE kind = 'approval.mcp'",
+        )
+        .fetch_one(db.system())
+        .await
+        .unwrap()
+    };
+
+    let proposed = json!({ "name": "Notes", "url": fake.url, "reason": "To read your notes." });
+    let said = hand(&db, ada, &reg, "connect_mcp_server", proposed.clone())
+        .await
+        .unwrap();
+    assert!(said.contains("/account/mcp"), "{said}");
+    // Proposed again, it is the one already waiting, and told once.
+    hand(&db, ada, &reg, "connect_mcp_server", proposed.clone())
+        .await
+        .unwrap();
+    let [waiting] = &all().await[..] else {
+        panic!("one server")
+    };
+    assert!(!waiting.enabled && waiting.tools.0.is_empty());
+    assert!(waiting.proposal.as_ref().is_some_and(|p| p.outside));
+    assert_eq!(told().await, (1, 1));
+    // It gives no tool, and is neither reached nor changed before the person decides.
+    assert!(servers::usable(&db, ada).await.unwrap().is_empty());
+    for (tool, args) in [
+        ("check_mcp_server", json!({ "server": "notes" })),
+        ("update_mcp_server", json!({ "server": "notes", "enabled": true })),
+    ] {
+        let e = hand(&db, ada, &reg, tool, args).await.unwrap_err();
+        assert!(e.contains("waits for the person"), "{e}");
+    }
+    // An address with a key in it, and one without https, are refused.
+    for url in [
+        "https://mcp.example.com/mcp?key=abc",
+        "https://me:secret@mcp.example.com/mcp",
+        "ftp://mcp.example.com/",
+    ] {
+        let args = json!({ "name": "X", "url": url, "reason": "x" });
+        hand(&db, ada, &reg, "connect_mcp_server", args)
+            .await
+            .unwrap_err();
+    }
+
+    // Connected by the person.
+    let (info, tools) = client::check(Target {
+        url: &fake.url,
+        token: Some(TOKEN),
+        private_origins: &access.private_origins,
+        known: None,
+    })
+    .await
+    .unwrap();
+    let mut tx = db.scoped(ada).await.unwrap();
+    servers::approve(&mut tx, &env(), ada, waiting.id, Some(TOKEN), &info, &tools)
+        .await
+        .unwrap();
+    tx.commit().await.unwrap();
+    assert_eq!(servers::usable(&db, ada).await.unwrap().len(), 1);
+    let e = hand(&db, ada, &reg, "connect_mcp_server", proposed)
+        .await
+        .unwrap_err();
+    assert!(e.contains("already connected"), "{e}");
+    let said = hand(&db, ada, &reg, "check_mcp_server", json!({ "server": "Notes" }))
+        .await
+        .unwrap();
+    assert!(said.contains("works; 3 tools"), "{said}");
+    let off = json!({ "server": "notes", "name": "Old notes", "enabled": false });
+    hand(&db, ada, &reg, "update_mcp_server", off).await.unwrap();
+    let said = hand(&db, ada, &reg, "list_mcp_servers", json!({})).await.unwrap();
+    assert!(said.contains("Old notes (server: notes): off"), "{said}");
+    hand(&db, ada, &reg, "remove_mcp_server", json!({ "server": "notes" }))
+        .await
+        .unwrap();
+    assert!(all().await.is_empty());
+    assert_eq!(told().await, (1, 0));
+    // What it did is written as its own.
+    let by_agent: Vec<String> = sqlx::query_scalar(
+        "SELECT action FROM audit_log WHERE actor_type = 'agent' AND action LIKE 'mcp.%' ORDER BY created_at",
+    )
+    .fetch_all(db.system())
+    .await
+    .unwrap();
+    assert_eq!(
+        by_agent,
+        ["mcp.server.proposed", "mcp.server.updated", "mcp.server.deleted"]
+    );
+}
+
+#[tokio::test]
+async fn a_call_refused_for_want_of_an_account_offers_the_sign_in() {
+    let db = fresh_db().await;
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let fake = testing::start_open(Arc::new(|_: &str| false), "http://127.0.0.1:1").await;
+    let access = mcp::McpAccess {
+        private_origins: Arc::new(vec![fake.origin.clone()]),
+        ..Default::default()
+    };
+    let (info, tools) = client::check(Target {
+        url: &fake.url,
+        token: None,
+        private_origins: &access.private_origins,
+        known: None,
+    })
+    .await
+    .unwrap();
+    let mut tx = db.scoped(ada).await.unwrap();
+    let new = New {
+        name: "Notes",
+        url: &fake.url,
+        token: None,
+    };
+    let s = servers::create(&mut tx, &env(), ada, new, &info, &tools)
+        .await
+        .unwrap();
+    assert!(!s.sign_in_offered);
+    tx.commit().await.unwrap();
+    let reg = mcp::registry_for(&db, ada, &Registry::builtin(), &access).await;
+    let e = hand(
+        &db,
+        ada,
+        &reg,
+        "mcp_notes_search_notes",
+        serde_json::json!({ "query": "x" }),
+    )
+    .await
+    .unwrap_err();
+    assert!(e.contains("sign in") && e.contains("/account/mcp"), "{e}");
+    let mut tx = db.scoped(ada).await.unwrap();
+    assert!(servers::get(&mut tx, s.id).await.unwrap().sign_in_offered);
 }

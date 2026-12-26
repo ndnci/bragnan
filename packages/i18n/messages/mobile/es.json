@@ -298,6 +298,21 @@
     "refusedKey": "La API rechazó esta clave.",
     "notReached": "No se pudo conectar. El sitio dice por qué y te permite corregirlo."
   },
+  "mcp": {
+    "title": "¿Conectar las herramientas de {name}?",
+    "address": "Dirección: {url}",
+    "outside": "Tu asistente acaba de leer algo externo, como una página web. Asegúrate de que sea la dirección del propio servicio antes de conectarlo.",
+    "token": "Token de acceso",
+    "tokenKept": "Se prueba y luego se guarda cifrado. El asistente nunca lo ve.",
+    "connect": "Conectar",
+    "decline": "Rechazar",
+    "onSite": "Abrir en el sitio",
+    "connected": "{name} está conectado",
+    "declined": "Este servidor fue rechazado o eliminado desde entonces.",
+    "signIn": "Este servidor te pide que inicies sesión: conéctalo en el sitio, que acaba de abrirse.",
+    "refusedToken": "El servidor rechazó este token.",
+    "notReached": "No se pudo conectar. El sitio explica por qué."
+  },
   "approval": {
     "title": "¿Permitir: {title}?",
     "allow": "Permitir",

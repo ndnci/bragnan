@@ -128,6 +128,7 @@
   "limit_body": "“{request}” is paused with everything it found. Give it more, or ask for what it has so far.",
   "api_title": "{name}: a connection waits for your approval",
   "api_body": "Your assistant proposes to connect it. Read where your key would go, choose it, then approve or decline.",
+  "mcp_body": "Your assistant proposes to connect it. Read where it is and why, then connect it or decline.",
   "script_title": "{name}: a program waits for your approval",
   "script_body": "Read it in Automations, with the sites it may reach, then approve it or not.",
   "views": {

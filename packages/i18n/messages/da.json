@@ -1795,6 +1795,7 @@
       "private": "En privat samtale deles ikke: intet af den er ment til at blive.",
       "no_answer": "Der er endnu intet svar at dele.",
       "too_many_links": "Du har allerede mange links. Stop et, du ikke længere har brug for, først.",
+      "already_connected": "Denne server er allerede tilknyttet.",
       "feature_off": "Dette er slået fra her. En administrator kan slå det til under Administration, Funktioner.",
       "someone_else": "Denne opgave tilhører en anden.",
       "asks_too_much": "Denne tjeneste beder om noget, som Bragnan ikke giver."
@@ -7701,7 +7702,9 @@
       "required": "Denne server beder dig om at logge ind. Du vil blive sendt til dens loginside og komme tilbage hertil.",
       "button": "Log ind",
       "again": "Log ind igen",
-      "needed": "Denne server har brug for, at du logger ind."
+      "needed": "Denne server har brug for, at du logger ind.",
+      "offered": "Denne server fungerer uden en konto. Log ind for at bruge værktøjer, der kræver en, såsom dem om din egen konto.",
+      "later": "Senere"
     },
     "kind": "Servertype",
     "kindHttp": "Adresse",
@@ -7748,7 +7751,18 @@
     "programInfo": "Denne server er et program, der kører her, i sandkassen, i stedet for en adresse på nettet.",
     "internetInfo": "Dette program kan nå de sider administratoren tillader.",
     "envMax": "Et program kan højst have {$programVariables} variabler.",
-    "networkOff": "En administrator slukkede for internetadgang for programmer."
+    "networkOff": "En administrator slukkede for internetadgang for programmer.",
+    "proposed": {
+      "title": "Venter på din beslutning",
+      "intro": "Din assistent foreslår disse servere. Intet sendes til dem, før du opretter forbindelse.",
+      "connect": "Opret forbindelse",
+      "decline": "Afvis",
+      "connected": "{name} er tilsluttet",
+      "declined": "Denne server blev afvist eller fjernet siden da.",
+      "open": "Åbn",
+      "outside": "Din assistent har lige læst noget udefra, f.eks. en webside. Sørg for, at dette er tjenestens egen adresse, før du opretter forbindelse.",
+      "token": "Adgangstoken for {name}"
+    }
   },
   "oauth": {
     "title": "Forbundne konti",
@@ -8487,6 +8501,7 @@
       "thinking": "Sådan ræsonnerede den",
       "steps": "{count, plural, one {# trin} other {# trin}}",
       "stepFailed": "mislykkedes",
+      "stepFailedInfo": "Dette trin svarede med en fejl.",
       "stepCut": "For langt til at vise det hele: det originale arkiv har resten.",
       "attachmentAt": "Denne fil var på {path}. Den blev ikke importeret.",
       "attachmentMissing": "Kun filens navn er i arkivet."
@@ -10258,6 +10273,11 @@
       "api_connect": "Foreslå et API at tilslutte",
       "api_update": "Ændr et tilsluttet API",
       "api_remove": "Fjern et tilsluttet API",
+      "list_mcp_servers": "List MCP-servere",
+      "connect_mcp_server": "Foreslå en MCP-server at oprette forbindelse til",
+      "update_mcp_server": "Ændr en MCP-server",
+      "check_mcp_server": "Kontrollér en MCP-server",
+      "remove_mcp_server": "Fjern en MCP-server",
       "workshop_files": "Værkstedets filer",
       "workshop_install": "Installer software i værkstedet",
       "workshop_manage": "Administrer værkstedet",
@@ -10392,6 +10412,11 @@
       "api_connect": "Forbereder forbindelsen til en ny tjeneste, så du kan godkende.",
       "api_update": "Omdøber en forbindelse, slår den til eller fra, eller foreslår en anden adresse til den.",
       "api_remove": "Glemmer en tjeneste, du har tilsluttet.",
+      "list_mcp_servers": "Angiver, hvilke MCP-servere der er tilsluttet, og om hver enkelt fungerer.",
+      "connect_mcp_server": "Forbereder forbindelsen med en tjeneste, der taler MCP, så du kan godkende den.",
+      "update_mcp_server": "Omdøber en MCP-server eller slår den til eller fra.",
+      "check_mcp_server": "Når en MCP-server igen og angiver, om den fungerer.",
+      "remove_mcp_server": "Glemmer en MCP-server, du har oprettet forbindelse til.",
       "workshop_files": "Kopierer filer mellem dine Filer og dit værksted.",
       "workshop_install": "Installerer software i dit værksted, hvor det bliver.",
       "workshop_manage": "Viser, hvad der er installeret i dit værksted, afinstallerer, gemmer det eller sætter det tilbage.",
@@ -10526,6 +10551,11 @@
       "api_connect": "Noterer adressen på en tjeneste og hvordan du logger ind på den, og overlader derefter beslutningen til dig i Mine Bragnan, API'er. Intet kontaktes og ingen nøgle bruges, før du godkender. Du vælger nøglen selv; assistenten spørger aldrig efter den i samtalen.",
       "api_update": "Omdøber en forbindelse, slår den fra eller til igen, eller noterer hvad tjenesten kan gøre. En anden adresse, en anden måde at logge ind på eller retten til at ændre ting er kun et forslag: det venter på dig i Mine Bragnan, API'er.",
       "api_remove": "Fjerner forbindelsen til en tjeneste, efter at have spurgt dig. Nøglen bliver i din boks, og intet slettes på selve tjenesten.",
+      "list_mcp_servers": "Viser de MCP-servere, du har oprettet forbindelse til, om hver enkelt fungerer, og hvor mange af dens værktøjer assistenten har. Den kontakter ingen af dem.",
+      "connect_mcp_server": "Noterer adressen på en server og hvorfor den ville hjælpe, og overlader derefter beslutningen til dig, under svaret eller i Min Bragnan, MCP-servere. Intet sendes dertil, før du opretter forbindelse. Du logger ind på tjenesten selv eller indtaster dens token selv; assistenten ser det aldrig.",
+      "update_mcp_server": "Omdøber en server, du har oprettet forbindelse til, eller slår den fra eller til igen. Den kan ikke ændre dens adresse, dens token eller hvilke af dens værktøjer der bruges.",
+      "check_mcp_server": "Når en server, du har oprettet forbindelse til, med det login, du gav den, og noterer, om den fungerer. Hvis serveren ændrede sine værktøjer, venter de nye på, at du accepterer dem.",
+      "remove_mcp_server": "Fjerner en server, du har oprettet forbindelse til, efter at have spurgt dig, med dens token eller login. Intet slettes på selve tjenesten.",
       "workshop_files": "Kopierer en af dine filer ind i dit værksted, så softwaren der kan arbejde på den, gemmer et resultat fra værkstedet i dine Filer, eller viser, hvad der er i værkstedet. Dine Filer åbnes aldrig for værkstedet som helhed: hver fil kopieres efter navn, op til {$workshopCopyMb} MB. Den spørger dig ikke først.",
       "workshop_install": "Installerer værktøjer og biblioteker fra PyPI (Python), npm (Node.js) eller conda-forge (programmer som ffmpeg eller pandoc) i dit værksted, hvor de bliver til næste gang. Den spørger dig først med de præcise navne: alle kan udgive en pakke på disse steder. Intet installeres på serveren selv, intet kører som dens administrator, og installationen når kun disse steder. Værkstedet gemmes før, så du kan gå tilbage.",
       "workshop_manage": "Viser, hvad der er installeret i dit værksted og den plads, det tager, afinstallerer software og gemmer værkstedet (de seneste tre bevares) uden at spørge. At sætte det tilbage, som det var, spørger dig først: hvad der er gjort der siden, går tabt. At tømme det spørger dig hver gang: alt i det slettes for altid, inklusive dets gemte kopier.",

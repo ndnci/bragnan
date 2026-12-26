@@ -128,6 +128,7 @@
   "limit_body": "«{request}» está pausada con todo lo que encontró. Dale más, o pide lo que tiene hasta ahora.",
   "api_title": "{name}: una conexión espera tu aprobación",
   "api_body": "Tu asistente propone conectarla. Lee dónde iría tu clave, elígela, luego aprueba o rechaza.",
+  "mcp_body": "Tu asistente propone conectarlo. Lee dónde está y por qué, luego conéctalo o recházalo.",
   "script_title": "{name}: un programa espera tu aprobación",
   "script_body": "Léelo en Automatizaciones, con los sitios a los que puede acceder, y apruébalo o no.",
   "views": {

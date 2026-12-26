@@ -7,7 +7,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "use-intl";
 import { unwrap, type components } from "@bragnan/sdk";
 import { useApi, useApp } from "@/state";
-import { Button, Card, Label, Note, Title } from "./kit";
+import { Button, Card, Label, Notice, Title } from "./kit";
 import { useToolName } from "./toolName";
 
 type Proposal = components["schemas"]["HabitProposal"];
@@ -62,7 +62,7 @@ function One({ proposal: p }: { proposal: Proposal }) {
           onPress={() => answer.mutate(false)}
         />
       </View>
-      {answer.isError && <Note tone="danger">{tc("error")}</Note>}
+      {answer.isError && <Notice tone="danger">{tc("error")}</Notice>}
     </Card>
   );
 }

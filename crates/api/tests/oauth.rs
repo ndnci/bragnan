@@ -45,6 +45,7 @@ fn location(h: &HeaderMap) -> String {
 }
 
 struct Instance {
+    db: bragnan_db::Db,
     app: Router,
     session: String,
     csrf: String,
@@ -119,6 +120,7 @@ async fn instance(private: String, google: Option<&FakeAuth>) -> Instance {
     )
     .await;
     Instance {
+        db,
         app,
         session: cookie(&h, "bragnan_session").unwrap(),
         csrf: cookie(&h, "bragnan_csrf").unwrap(),
@@ -273,6 +275,171 @@ async fn mcp_servers_sign_in_through_the_browser() {
     assert!(s.is_success());
     let (_, _, conns) = call(&i.app, i.web("GET", "/api/v1/oauth/connections", Value::Null)).await;
     assert_eq!(conns, json!([]));
+}
+
+/// A server that works without an account, and wants one for its calls only.
+async fn open_server(fake: &FakeAuth) -> bragnan_mcp::testing::FakeServer {
+    let checker = fake.clone();
+    let server =
+        bragnan_mcp::testing::start_open(Arc::new(move |t: &str| checker.accepts(t)), &fake.issuer).await;
+    fake.protect(&server.url);
+    server
+}
+
+#[tokio::test]
+async fn a_server_that_works_without_an_account_offers_its_sign_in() {
+    let fake = auth::start(auth::Options::default()).await;
+    let server = open_server(&fake).await;
+    let i = instance(format!("{},{}", server.origin, fake.issuer), None).await;
+    let (s, _, v) = call(
+        &i.app,
+        i.web(
+            "POST",
+            "/api/v1/mcp/servers",
+            json!({ "name": "Notes", "url": server.url }),
+        ),
+    )
+    .await;
+    assert_eq!(
+        (s, v["status"].as_str()),
+        (StatusCode::CREATED, Some("ok")),
+        "{v}"
+    );
+    assert_eq!(v["sign_in_offered"], true, "{v}");
+    let id = v["id"].as_str().unwrap().to_owned();
+    // A check keeps offering it.
+    let (_, _, v) = call(
+        &i.app,
+        i.web("POST", &format!("/api/v1/mcp/servers/{id}/check"), Value::Null),
+    )
+    .await;
+    assert_eq!(v["sign_in_offered"], true, "{v}");
+
+    let (s, _, v) = call(
+        &i.app,
+        i.web("POST", &format!("/api/v1/mcp/servers/{id}/sign-in"), Value::Null),
+    )
+    .await;
+    assert_eq!(s, StatusCode::CREATED, "{v}");
+    let back = fake.consent(v["url"].as_str().unwrap()).await;
+    assert_eq!(
+        i.come_back(&back).await,
+        "http://localhost:3000/account/mcp#oauth=connected"
+    );
+    let (_, _, list) = call(&i.app, i.web("GET", "/api/v1/mcp/servers", Value::Null)).await;
+    let now = &list["servers"][0];
+    assert_eq!(
+        (now["oauth"].as_bool(), now["sign_in_offered"].as_bool()),
+        (Some(true), Some(false)),
+        "{now}"
+    );
+
+    // This instance has no public https address: it has no document to show to other services.
+    let (s, _, _) = call(
+        &i.app,
+        Request::get("/api/v1/oauth/client.json")
+            .body(Body::empty())
+            .unwrap(),
+    )
+    .await;
+    assert_eq!(s, StatusCode::NOT_FOUND);
+}
+
+#[tokio::test]
+async fn a_server_the_assistant_proposes_is_reached_once_the_person_connects_it() {
+    use bragnan_mcp::servers::{self, Proposal};
+    let fake = auth::start(auth::Options::default()).await;
+    let checker = fake.clone();
+    let closed = bragnan_mcp::testing::start_oauth(
+        Arc::new(move |t: &str| checker.accepts(t)),
+        &fake.resource_metadata_url(),
+    )
+    .await;
+    fake.protect(&closed.url);
+    let keyed = bragnan_mcp::testing::start("a-token").await;
+    let private = vec![closed.origin.clone(), keyed.origin.clone()];
+    let i = instance(
+        format!("{},{},{}", closed.origin, keyed.origin, fake.issuer),
+        None,
+    )
+    .await;
+    let (tenant_id, user_id) = bragnan_db::sqlx::query_as("SELECT tenant_id, id FROM users")
+        .fetch_one(i.db.system())
+        .await
+        .unwrap();
+    let scope = bragnan_db::Scope { tenant_id, user_id };
+    let mut ids = Vec::new();
+    for (name, url) in [("Closed", &closed.url), ("Keyed", &keyed.url)] {
+        let mut tx = i.db.scoped(scope).await.unwrap();
+        let why = Proposal {
+            reason: "To read your notes.".into(),
+            outside: true,
+        };
+        let (s, new) = servers::propose(&mut tx, scope, name, url, &why, &private)
+            .await
+            .unwrap();
+        assert!(new);
+        tx.commit().await.unwrap();
+        ids.push(s.id);
+    }
+    let at = |id: usize, what: &str| format!("/api/v1/mcp/servers/{}{what}", ids[id]);
+    let (_, _, list) = call(&i.app, i.web("GET", "/api/v1/mcp/servers", Value::Null)).await;
+    let first = &list["servers"][0];
+    assert_eq!(
+        (first["status"].as_str(), first["enabled"].as_bool()),
+        (Some("proposed"), Some(false))
+    );
+    assert_eq!(
+        first["proposal"],
+        json!({ "reason": "To read your notes.", "outside": true })
+    );
+    // Before the decision it is neither checked nor turned on.
+    for (method, what, body) in [
+        ("POST", "/check", Value::Null),
+        ("PATCH", "", json!({ "enabled": true })),
+        ("PATCH", "", json!({ "token": "a-token" })),
+    ] {
+        let (s, _, v) = call(&i.app, i.web(method, &at(1, what), body)).await;
+        assert_eq!(s, StatusCode::CONFLICT, "{v}");
+    }
+
+    // One that wants a sign-in says so, and the sign-in connects it.
+    let (s, _, v) = call(&i.app, i.web("POST", &at(0, "/approve"), json!({}))).await;
+    assert_eq!(
+        (s, v["fields"][0]["code"].as_str()),
+        (StatusCode::UNPROCESSABLE_ENTITY, Some("sign_in_required"))
+    );
+    let (_, _, v) = call(&i.app, i.web("POST", &at(0, "/sign-in"), Value::Null)).await;
+    let back = fake.consent(v["url"].as_str().unwrap()).await;
+    i.come_back(&back).await;
+    // One that wants a token takes it.
+    let (s, _, v) = call(&i.app, i.web("POST", &at(1, "/approve"), json!({}))).await;
+    assert_eq!(
+        (s, v["fields"][0]["code"].as_str()),
+        (StatusCode::UNPROCESSABLE_ENTITY, Some("unauthorized"))
+    );
+    let (s, _, v) = call(
+        &i.app,
+        i.web("POST", &at(1, "/approve"), json!({ "token": "a-token" })),
+    )
+    .await;
+    assert_eq!((s, v["has_token"].as_bool()), (StatusCode::OK, Some(true)), "{v}");
+    let (_, _, list) = call(&i.app, i.web("GET", "/api/v1/mcp/servers", Value::Null)).await;
+    for now in list["servers"].as_array().unwrap() {
+        assert_eq!(
+            (now["status"].as_str(), now["enabled"].as_bool()),
+            (Some("ok"), Some(true)),
+            "{now}"
+        );
+        assert!(now["proposal"].is_null() && !now["tools"].as_array().unwrap().is_empty());
+    }
+    // Decided once.
+    let (s, _, _) = call(
+        &i.app,
+        i.web("POST", &at(1, "/approve"), json!({ "token": "a-token" })),
+    )
+    .await;
+    assert_eq!(s, StatusCode::CONFLICT);
 }
 
 #[tokio::test]

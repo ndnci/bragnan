@@ -298,6 +298,21 @@
     "refusedKey": "De API heeft deze sleutel geweigerd.",
     "notReached": "Het kon niet worden verbonden. De site geeft de reden en laat je het corrigeren."
   },
+  "mcp": {
+    "title": "De tools van {name} verbinden?",
+    "address": "Adres: {url}",
+    "outside": "Je assistent heeft zojuist iets van buitenaf gelezen, zoals een webpagina. Zorg ervoor dat dit het eigen adres van de dienst is voordat je deze verbindt.",
+    "token": "Toegangstoken",
+    "tokenKept": "Het wordt geprobeerd en vervolgens versleuteld bewaard. De assistent ziet het nooit.",
+    "connect": "Verbinden",
+    "decline": "Afwijzen",
+    "onSite": "Openen op de site",
+    "connected": "{name} is verbonden",
+    "declined": "Deze server is afgewezen of sindsdien verwijderd.",
+    "signIn": "Deze server vraagt je om in te loggen: verbind deze op de site, die zojuist is geopend.",
+    "refusedToken": "De server heeft dit token geweigerd.",
+    "notReached": "Het kon niet worden verbonden. De site vertelt waarom."
+  },
   "approval": {
     "title": "Toestaan: {title}?",
     "allow": "Toestaan",

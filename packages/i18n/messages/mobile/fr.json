@@ -298,6 +298,21 @@
     "refusedKey": "L’API a refusé cette clé.",
     "notReached": "La connexion n’a pas pu être établie. Le site en explique la raison et vous permet de la corriger."
   },
+  "mcp": {
+    "title": "Connecter les outils de {name} ?",
+    "address": "Adresse : {url}",
+    "outside": "Votre assistant vient de lire quelque chose provenant de l’extérieur, comme une page web. Assurez-vous qu’il s’agit bien de l’adresse du service avant de le connecter.",
+    "token": "Jeton d’accès",
+    "tokenKept": "Il est essayé, puis conservé chiffré. L’assistant ne le voit jamais.",
+    "connect": "Connecter",
+    "decline": "Refuser",
+    "onSite": "Ouvrir sur le site",
+    "connected": "{name} est connecté",
+    "declined": "Ce serveur a été refusé, ou supprimé depuis.",
+    "signIn": "Ce serveur vous demande de vous connecter : connectez-le sur le site, qui vient de s’ouvrir.",
+    "refusedToken": "Le serveur a refusé ce jeton.",
+    "notReached": "Impossible de le connecter. Le site en donne la raison."
+  },
   "approval": {
     "title": "Autoriser : {title} ?",
     "allow": "Autoriser",
