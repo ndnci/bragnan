@@ -3320,6 +3320,51 @@ test("composer: a long pasted text is an attachment, goes back in the message, o
   await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible();
 });
 
+test("files: the notes of a recording are asked for from its page", async () => {
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  // Two seconds of a note, 8 kHz, one channel.
+  const sound = Buffer.alloc(44 + 32_000);
+  sound.write("RIFF", 0);
+  sound.writeUInt32LE(sound.length - 8, 4);
+  sound.write("WAVEfmt ", 8);
+  sound.writeUInt32LE(16, 16);
+  sound.writeUInt16LE(1, 20);
+  sound.writeUInt16LE(1, 22);
+  sound.writeUInt32LE(8_000, 24);
+  sound.writeUInt32LE(16_000, 28);
+  sound.writeUInt16LE(2, 32);
+  sound.writeUInt16LE(16, 34);
+  sound.write("data", 36);
+  sound.writeUInt32LE(sound.length - 44, 40);
+  for (let i = 0; i < 16_000; i++)
+    sound.writeInt16LE(Math.round(8_000 * Math.sin((i * 440 * Math.PI) / 4_000)), 44 + i * 2);
+
+  await openMenuItem("Files");
+  const dialog = page.getByRole("dialog");
+  await dialog
+    .locator('input[type="file"]')
+    .setInputFiles([{ name: "team-meeting.wav", mimeType: "audio/wav", buffer: sound }]);
+  const list = dialog.getByRole("list", { name: "Files" });
+  await list.getByRole("button", { name: /^team-meeting\.wav/ }).click();
+  await expect(page).toHaveURL(/\/files\/[0-9a-f-]{36}/);
+  const id = page.url().match(/[0-9a-f-]{36}/)![0];
+  const notes = dialog.getByRole("button", { name: "Make notes" });
+  await expect(notes).toBeVisible();
+  await page.screenshot({ path: "e2e/.results/recording-notes.png" });
+
+  // The request is written for the person, who completes it and sends it.
+  await notes.click();
+  await expect(dialog).toHaveCount(0);
+  const composer = page.getByRole("textbox", { name: "Message Bragnan" });
+  await expect(composer).toHaveValue(/^Make the notes of the recording “team-meeting\.wav” in my Files/);
+  await page.screenshot({ path: "e2e/.results/recording-request.png" });
+  await composer.fill("");
+  // The next stories count the files.
+  const headers = { "x-csrf-token": await csrfToken() };
+  expect((await page.request.delete(`/api/v1/files/${id}`, { headers })).ok()).toBe(true);
+  expect((await page.request.delete(`/api/v1/files/${id}/forever`, { headers })).ok()).toBe(true);
+});
+
 test("files: sorting rules preview, suggest, accept and undo", async () => {
   await openMenuItem("Files");
   const dialog = page.getByRole("dialog");
