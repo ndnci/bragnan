@@ -24,6 +24,13 @@ its Conventional Commits.
 - **Matrix: a room that somebody else joined is no longer read.** After a third person joined a room linked to your Bragnan, what they wrote
   there could be taken for yours. Bragnan now asks who is in the room each time a message arrives.
 
+### Other apps (MCP)
+- **Your assistant can add an MCP server.** Ask it for a service: a card under its answer shows the address and why, and **Connect** takes you
+  to the sign-in, or asks for the token. It can also check a server, rename it, turn it off, and remove it after asking you.
+- **A sign-in for servers that also work without an account**, such as Product Hunt's. They were shown as working while most of their tools
+  were refused. **Sign in** is now beside them; for a server you already have, press **Check** once.
+- Sign-ins also work with services that read a client's own document instead of registering it (CIMD).
+
 ### Moving in
 - **Bragnan can move you in by itself from the server of your old assistant.** In **My Bragnan → Import → From a server (SSH)**, choose **Ask
   Bragnan to take care of it**: it finds the assistant, brings what it has, checks that nothing is missing, says what is left to do, and offers to
@@ -53,6 +60,13 @@ its Conventional Commits.
 - **On your own server if you prefer**: a small model made for reading, among the local models, is used first.
 - **Scan paper with your phone.** Behind the paperclip of the phone app, **Scan a document** photographs page after page and makes one PDF.
 - **A document that could not be read says why**, and is read again with one press.
+
+### Word, Excel and PowerPoint
+- **Ask Bragnan for a presentation, a budget or a letter, and get the file**: a Word document with its headings, tables and table of
+  contents, an Excel workbook with formulas, totals and charts, or a PowerPoint presentation with charts you can change and notes
+  for the one who speaks. Five looks to choose from. It works on every server, without the sandbox.
+- **They are shown** under the answer and in Files, without downloading them, and so are those you upload.
+- It never writes over a file of yours, and refuses formulas that would reach a website or another file.
 
 ### Features, in one list
 - **Administration → Features** shows everything that can be on or off for everyone, with what it does, a search, and a switch. What

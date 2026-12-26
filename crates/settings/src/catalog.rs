@@ -849,6 +849,10 @@ pub const UNITS: &[Unit] = &[
         &[switch("BRAGNAN_FEATURE_READ_SCANS", "on")],
     ),
     feature(
+        "feature_office_files",
+        &[switch("BRAGNAN_FEATURE_OFFICE_FILES", "on")],
+    ),
+    feature(
         "feature_import_assistant",
         &[switch("BRAGNAN_FEATURE_IMPORT_ASSISTANT", "on")],
     ),

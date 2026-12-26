@@ -1790,7 +1790,8 @@
       "backup_no_room": "O disco tem muito pouco espaço livre para restaurar esta cópia de segurança com segurança.",
       "private": "Uma conversa privada não é partilhada: nada dela deve permanecer.",
       "no_answer": "Ainda não há resposta para partilhar.",
-      "too_many_links": "Já tem muitos links. Pare primeiro um de que já não precisa."
+      "too_many_links": "Já tem muitos links. Pare primeiro um de que já não precisa.",
+      "already_connected": "Este servidor já está ligado."
     },
     "payload_too_large": "Isto é maior do que o permitido.",
     "demo": "Não faz parte da demonstração: no seu próprio Bragnan, isto funciona."
@@ -3890,6 +3891,15 @@
     "scanInfo": {
       "infected": "Uma verificação de malware sinalizou este ficheiro: não pode ser aberto, transferido ou partilhado.",
       "pending": "O ficheiro está a ser verificado quanto a malware."
+    },
+    "office": {
+      "sheets": "Folhas",
+      "page": "Pré-visualização de {name}",
+      "rows": "As primeiras {shown} linhas de {total} são exibidas. Transfira o ficheiro para vê-las todas.",
+      "failed": "Este ficheiro não pôde ser exibido aqui. Transfira-o para abri-lo.",
+      "approximate": "Esta pré-visualização é aproximada, não exata: fontes e quebras de página podem diferir no Word, Excel ou PowerPoint.",
+      "loading": "A ler o ficheiro…",
+      "empty": "Esta folha está vazia."
     }
   },
   "storage": {
@@ -7516,7 +7526,9 @@
       "required": "Este servidor pede que inicie sessão. Irá para a página de início de sessão e voltará aqui.",
       "button": "Iniciar sessão",
       "again": "Iniciar sessão novamente",
-      "needed": "Este servidor precisa que inicie sessão."
+      "needed": "Este servidor precisa que inicie sessão.",
+      "offered": "Este servidor funciona sem uma conta. Iniciar sessão para usar as ferramentas que precisam de uma, como aquelas sobre a sua própria conta.",
+      "later": "Mais tarde"
     },
     "kind": "Tipo de servidor",
     "kindHttp": "Endereço",
@@ -7559,7 +7571,18 @@
     "programInfo": "Este servidor é um programa que é executado aqui, na sandbox, em vez de um endereço na web.",
     "internetInfo": "Este programa pode aceder aos sites que o administrador permite.",
     "envMax": "Um programa pode ter no máximo {$programVariables} variáveis.",
-    "networkOff": "Um administrador desativou o acesso à Internet para programas."
+    "networkOff": "Um administrador desativou o acesso à Internet para programas.",
+    "proposed": {
+      "title": "A aguardar a sua decisão",
+      "intro": "O seu assistente propõe estes servidores. Nada é enviado a eles antes de os ligar.",
+      "connect": "Ligar",
+      "decline": "Recusar",
+      "connected": "{name} está ligado",
+      "declined": "Este servidor foi recusado ou removido desde então.",
+      "open": "Abrir",
+      "outside": "O seu assistente acabou de ler algo de fora, como uma página da web. Certificar-se de que este é o endereço do próprio serviço antes de o ligar.",
+      "token": "Token de acesso de {name}"
+    }
   },
   "oauth": {
     "title": "Contas ligadas",
@@ -10087,6 +10110,7 @@
       "mail_send": "Enviar um e-mail",
       "read_file": "Ler um ficheiro em Ficheiros",
       "write_file": "Escrever um ficheiro de texto em Ficheiros",
+      "write_office_file": "Escrever um ficheiro Word, Excel ou PowerPoint",
       "recall": "Pesquisar memória",
       "remember": "Lembrar algo",
       "run_code": "Executar código",
@@ -10119,6 +10143,11 @@
       "api_connect": "Propor uma API para ligar",
       "api_update": "Alterar uma API ligada",
       "api_remove": "Remover uma API ligada",
+      "list_mcp_servers": "Listar servidores MCP",
+      "connect_mcp_server": "Propor um servidor MCP para ligar",
+      "update_mcp_server": "Alterar um servidor MCP",
+      "check_mcp_server": "Verificar um servidor MCP",
+      "remove_mcp_server": "Remover um servidor MCP",
       "workshop_files": "Ficheiros da oficina",
       "workshop_install": "Instalar software na oficina",
       "workshop_manage": "Gerir a oficina",
@@ -10219,6 +10248,7 @@
       "mail_send": "Envia um email da sua conta, após a sua aprovação.",
       "read_file": "Lê o texto de um dos seus ficheiros.",
       "write_file": "Escreve um ficheiro de texto nos seus Ficheiros ou altera um.",
+      "write_office_file": "Escreve um ficheiro Word, Excel ou PowerPoint nos seus Arquivos.",
       "recall": "Pesquisa o que se lembra e os seus documentos.",
       "remember": "Guarda um facto, uma preferência ou uma decisão sobre si ou pessoas que conhece.",
       "run_code": "Executa um pequeno programa para calcular ou converter, isolado e offline.",
@@ -10251,6 +10281,11 @@
       "api_connect": "Prepara a ligação com um novo serviço, para aprovar.",
       "api_update": "Renomeia uma ligação, ativa ou desativa, ou propõe outro endereço para ela.",
       "api_remove": "Esquece um serviço que ligou.",
+      "list_mcp_servers": "Informa quais servidores MCP estão ligados e se cada um funciona.",
+      "connect_mcp_server": "Prepara a ligação com um serviço que fala MCP, para aprovar.",
+      "update_mcp_server": "Renomeia um servidor MCP, ou o ativa ou desativa.",
+      "check_mcp_server": "Acede a um servidor MCP novamente e informa se funciona.",
+      "remove_mcp_server": "Esquece um servidor MCP que o utilizador ligou.",
       "workshop_files": "Copia ficheiros entre os seus Ficheiros e a sua oficina.",
       "workshop_install": "Instala software na sua oficina, onde ele permanece.",
       "workshop_manage": "Mostra o que está instalado na sua oficina, desinstala, salva ou restaura.",
@@ -10351,6 +10386,7 @@
       "mail_send": "Envia um novo e-mail ou uma resposta a partir de uma das suas contas de e-mail. Vê cada mensagem e aprova-a antes de ser enviada.",
       "read_file": "Lê o texto de um ficheiro anexado à sua mensagem ou mantido nos seus Ficheiros, em várias partes quando é longo: ficheiros de texto e o texto de ficheiros PDF, Word, Excel e PowerPoint e e-mails, extraído neste servidor num processo próprio. Páginas digitalizadas e fotos de texto (PNG, JPEG, WebP) não têm texto para extrair: um modelo que vê imagens, um dos seus, escreve o que elas dizem, no máximo {$scanPages} páginas, a menos que o administrador o tenha desativado.",
       "write_file": "Escreve um ficheiro de texto nos seus Ficheiros (notas, Markdown, código, CSV, definições) ou altera um existente, inteiro ou algumas passagens. Cada alteração é uma nova versão: a anterior é mantida e pode voltar a ela em Ficheiros. Nunca altera um ficheiro que tenha partilhado por um link, um no lixo ou um que mudou desde que foi lido. Não para PDF, documentos do Office ou imagens.",
+      "write_office_file": "Escreve um documento Word, uma pasta de trabalho Excel ou uma apresentação PowerPoint nos seus Arquivos, neste servidor: nada é enviado para lugar nenhum. Os seus gráficos e fórmulas podem ser alterados posteriormente. Usa apenas imagens dos seus Arquivos e recusa fórmulas que acessariam um site, outro ficheiro ou um programa. Reescreve apenas um ficheiro que ele mesmo escreveu, como uma nova versão: um dos seus ficheiros nunca é sobrescrito.",
       "recall": "Pesquisa o que se lembra sobre si e os documentos que lhe deu, para responder com o que já lhe disse. Cada resultado vem com a sua fonte.",
       "remember": "Guarda um facto duradouro, preferência, decisão ou modo de fazer as coisas, sobre si ou pessoas que conhece. Um novo valor substitui o antigo, como uma nova cidade. Palavras-passe, números de cartão e outros segredos nunca são guardados aqui, e pode corrigir ou apagar tudo em Memória.",
       "run_code": "Executa um pequeno programa (Python, Node.js ou Bash) para calcular, converter ou analisar dados. Está isolado: sem internet, sem acesso aos seus ficheiros exceto os que lhe são fornecidos, e nada é guardado depois.",
@@ -10383,6 +10419,11 @@
       "api_connect": "Anota o endereço de um serviço e como fazer login nele, depois deixa a decisão com o utilizador no meu Bragnan, APIs. Nada é contactado e nenhuma chave é usada antes de o utilizador aprovar. O utilizador escolhe a chave pessoalmente; o assistente nunca a solicita na conversa.",
       "api_update": "Renomeia uma ligação, desativa ou reativa, ou anota o que o serviço pode fazer. Outro endereço, outra forma de login ou o direito de alterar coisas é apenas uma proposta: aguarda o utilizador no meu Bragnan, APIs.",
       "api_remove": "Remove a ligação com um serviço, após perguntar ao utilizador. A chave permanece no seu cofre, e nada é eliminado no próprio serviço.",
+      "list_mcp_servers": "Lista os servidores MCP que o utilizador ligou, se cada um funciona e quantas das suas ferramentas o assistente possui. Ele não contacta nenhum deles.",
+      "connect_mcp_server": "Anota o endereço de um servidor e por que ele ajudaria, e deixa a decisão ao utilizador, na resposta ou em O meu Bragnan, servidores MCP. Nada é enviado para lá antes de o ligar. O utilizador inicia sessão no serviço ou digita o seu token; o assistente nunca o vê.",
+      "update_mcp_server": "Renomeia um servidor que o utilizador ligou, ou o desativa ou ativa novamente. Não pode alterar o seu endereço, o seu token ou quais das suas ferramentas são usadas.",
+      "check_mcp_server": "Acede a um servidor que o utilizador ligou com o início de sessão que forneceu e verifica se funciona. Se o servidor alterou as suas ferramentas, as novas aguardam a sua aceitação.",
+      "remove_mcp_server": "Remove um servidor que o utilizador ligou, após lhe perguntar, com o seu token ou o seu início de sessão. Nada é eliminado no próprio serviço.",
       "workshop_files": "Copia um dos seus ficheiros para a sua oficina para que o software lá possa trabalhar nele, salva um resultado da oficina nos seus Ficheiros ou lista o que está na oficina. Os seus Ficheiros nunca são abertos para a oficina como um todo: cada ficheiro é copiado pelo nome, até {$workshopCopyMb} MB. Ele não pergunta primeiro.",
       "workshop_install": "Instala ferramentas e bibliotecas do PyPI (Python), npm (Node.js) ou conda-forge (programas como ffmpeg ou pandoc) na sua oficina, onde permanecem para a próxima vez. Ele pergunta primeiro, com os nomes exatos: qualquer um pode publicar um pacote nesses lugares. Nada é instalado no servidor em si, nada é executado como administrador, e a instalação atinge apenas esses lugares. A oficina é guardada antes, para que possa voltar.",
       "workshop_manage": "Mostra o que está instalado na sua oficina e o espaço que ocupa, desinstala software e salva a oficina (os três mais recentes são mantidos) sem perguntar. Restaurá-la como era pergunta primeiro: o que foi feito desde então é perdido. Esvaziá-la pergunta toda vez: tudo nela é eliminado permanentemente, incluindo as suas cópias guardadas.",
@@ -11283,6 +11324,12 @@
         "about": "Páginas digitalizadas e fotos de texto não têm texto no ficheiro: um modelo que vê imagens escreve o que elas dizem, página por página. É um modelo que cada pessoa já possui, neste servidor ou num provedor, e conta nos seus limites de gastos.",
         "value_on": "Ativado: digitalizações e fotos são lidas",
         "value_off": "Desativado: apenas documentos que contêm texto são lidos"
+      },
+      "feature_office_files": {
+        "name": "Ficheiros Word, Excel e PowerPoint",
+        "about": "Bragnan escreve documentos Word, pastas de trabalho Excel e apresentações PowerPoint nos Arquivos da pessoa que pede, neste servidor e sem a sandbox. Desativado, os já escritos permanecem e ainda são exibidos nos Arquivos.",
+        "value_on": "Ativado: as pessoas podem pedi-los",
+        "value_off": "Desativado: Bragnan escreve apenas ficheiros de texto"
       },
       "home_layout": {
         "name": "Disposição do ecrã inicial",

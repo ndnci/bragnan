@@ -104,6 +104,16 @@
       "section": "features"
     },
     {
+      "id": "office_files",
+      "name": "Word, Excel and PowerPoint files",
+      "about": "Bragnan writes them in Files, without the sandbox",
+      "group": "work",
+      "switch": "own",
+      "default": true,
+      "section": "features",
+      "tools": ["write_office_file"]
+    },
+    {
       "id": "import_assistant",
       "name": "Moving in with the help of the assistant",
       "about": "Over SSH, Bragnan looks at a person's old server, brings what it finds and compares",

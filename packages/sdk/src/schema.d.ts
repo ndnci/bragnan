@@ -4959,6 +4959,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/mcp/servers/{id}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Connects a server the assistant proposed: reached now for the first time, then kept with its tools. One
+         *     that asks to sign in answers `sign_in_required` (field `url`): the sign-in approves it.
+         */
+        post: operations["approveMcpServer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/mcp/servers/{id}/check": {
         parameters: {
             query?: never;
@@ -6399,6 +6419,26 @@ export interface paths {
          *     outcome travels in the URL fragment (`/account/<section>#oauth=<outcome>`).
          */
         get: operations["oauthCallback"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/oauth/client.json": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The document that describes this instance to the services that read it instead of registering it (MCP
+         *     authorization, client ID metadata documents). Public, and it holds no secret.
+         */
+        get: operations["oauthClientDocument"];
         put?: never;
         post?: never;
         delete?: never;
@@ -14946,6 +14986,12 @@ export interface components {
             /** Format: int64 */
             updated: number;
         };
+        McpProposal: {
+            /** @description The request had read a page, a message or a file from outside before it proposed this server. */
+            outside: boolean;
+            /** @description What the assistant says it is for. */
+            reason: string;
+        };
         McpServer: {
             /** Format: date-time */
             checked_at?: string | null;
@@ -14966,13 +15012,16 @@ export interface components {
             oauth: boolean;
             /** @description Different tools found by the last check, waiting for review. */
             pending_tools?: components["schemas"]["McpToolEntry"][] | null;
+            proposal?: components["schemas"]["McpProposal"] | null;
             protocol_version?: string | null;
             server_name?: string | null;
             server_version?: string | null;
+            /** @description It works without an account and offers a sign-in, which more of its tools need. */
+            sign_in_offered: boolean;
             /** @description Prefix of its tools for the agent: `mcp_<slug>_…`. */
             slug: string;
             /**
-             * @description `ok`, `review`, `sign_in` (waiting for the first sign-in) or the code of the last failure
+             * @description `ok`, `review`, `sign_in` (waiting for the first sign-in), `proposed` or the code of the last failure
              *     (`unauthorized`: a new sign-in or token is needed).
              */
             status: string;
@@ -14981,6 +15030,10 @@ export interface components {
             /** @description `http` (an address) or `stdio` (a program in the code sandbox). */
             transport: string;
             url?: string | null;
+        };
+        McpServerApproval: {
+            /** @description Sent to the server as `Authorization: Bearer …`, for one that asks for a token. */
+            token?: string | null;
         };
         McpServerInput: {
             /** @description Instead of an address: a program and its arguments, started in the code sandbox (stdio). */
@@ -32832,6 +32885,63 @@ export interface operations {
             };
         };
     };
+    approveMcpServer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["McpServerApproval"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["McpServer"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     checkMcpServer: {
         parameters: {
             query?: never;
@@ -36174,6 +36284,34 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    oauthClientDocument: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+            /** @description The instance has no https address */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
             };
         };
     };

@@ -13,6 +13,7 @@ pub fn needs(tool: &str) -> &'static [Capability] {
     match tool {
         "remember"
         | "write_file"
+        | "write_office_file"
         | "forget_memory"
         | crate::erase::DELETE_REQUESTS
         | "rename_topic"
@@ -51,6 +52,8 @@ pub fn needs(tool: &str) -> &'static [Capability] {
         // The person's old server, and what comes from it (ADR-0181).
         "old_server_look" | "old_server_change" | "old_server_leave" => &[Connect],
         "old_server_fetch" => &[Connect, Write],
+        "list_mcp_servers" | "connect_mcp_server" | "update_mcp_server" | "check_mcp_server"
+        | "remove_mcp_server" => &[Connect],
         // Reading a page without the browser is still reaching websites.
         "web_read" => &[Browser],
         "create_image" | "create_video" | "create_audio" => &[Media],

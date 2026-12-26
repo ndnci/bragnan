@@ -87,6 +87,7 @@ fn every_tool() -> Registry {
         })
         .with_calendar(Default::default())
         .with_apis(Arc::default())
+        .with_mcp_servers(Default::default())
         .with_github(bragnan_github::Settings {
             web_url: String::new(),
             api_url: String::new(),
