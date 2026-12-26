@@ -123,7 +123,8 @@ pub fn excludes(folder: Folder, name: &str) -> String {
         Folder::Path if name.starts_with(".hermes") => Some(Platform::Hermes),
         Folder::Path if name.starts_with(".openclaw") => Some(Platform::Openclaw),
         Folder::Path if name.starts_with(".claude") => Some(Platform::ClaudeCode),
-        Folder::Path => None,
+        // Named by nobody: the assistant asked for a path, or none.
+        Folder::Path | Folder::Unknown => None,
     };
     let heavy = |why: &str| matches!(why, "installed" | "older_copies");
     let mut out = String::new();

@@ -1898,6 +1898,10 @@
         "first_type": "Prima, scrivi",
         "first_keys": "Prima, premi questi tasti",
         "first_scroll": "Prima, scorri",
+        "server": "Server",
+        "folder_to_bring": "Cartella da portare",
+        "command": "Comando",
+        "command_input": "Cosa riceve il comando",
         "browser": "Browser",
         "site": "Sito",
         "page_to_open": "Pagina da aprire",
@@ -8362,7 +8366,8 @@
       "khoj": "Khoj",
       "goose": "Goose",
       "jan": "Jan",
-      "chatbox": "Chatbox"
+      "chatbox": "Chatbox",
+      "other": "Un altro assistente"
     },
     "status": {
       "previewed": "In attesa di te",
@@ -8453,6 +8458,11 @@
         "hint": "È ancora nell'archivio originale.",
         "gone": "L'archivio originale è stato eliminato: caricalo di nuovo per importarlo.",
         "run": "Importalo ora"
+      },
+      "keys": {
+        "choose": "Scegli le chiavi da mantenere",
+        "keep": "Mantieni queste chiavi",
+        "none": "Seleziona almeno una chiave."
       }
     },
     "outcomes": {
@@ -8600,7 +8610,8 @@
         "zeroclaw": "ZeroClaw (~/.zeroclaw)",
         "nullclaw": "NullClaw (~/.nullclaw)",
         "picoclaw": "PicoClaw (~/.picoclaw)",
-        "path": "Un'altra cartella"
+        "path": "Un'altra cartella",
+        "unknown": "Non lo so, o un altro assistente"
       },
       "path": "Cartella",
       "pathHint": "Assoluta, o dalla cartella home (~/…).",
@@ -8611,7 +8622,8 @@
         "title": "Autorizza questa chiave sul server",
         "intro": "Aggiungi questa riga, su una sola riga, a ~/.ssh/authorized_keys di {user} sul server.",
         "until": "Valida fino al {time}",
-        "restricted": "La riga permette alla chiave una sola cosa: archiviare questa cartella. Niente terminale, niente inoltri, e il server la rifiuta dopo la data qui sopra. Togli la riga quando l'importazione è finita."
+        "restricted": "La riga permette alla chiave una sola cosa: archiviare questa cartella. Niente terminale, niente inoltri, e il server la rifiuta dopo la data qui sopra. Togli la riga quando l'importazione è finita.",
+        "open": "Questa riga permette a Bragnan di eseguire comandi come {user} fino alla data sopra. Nessun terminale, nessun inoltro. Rimuovi la riga una volta terminato."
       },
       "copy": "Copia",
       "copied": "Copiato",
@@ -8639,8 +8651,53 @@
         "remote_failed": "Non è stato possibile archiviare la cartella sul server. Controlla che esista e che questo account possa leggerla.",
         "too_large": "La cartella è più grande di quanto questa istanza accetti.",
         "timeout": "Il recupero della cartella ha richiesto troppo tempo.",
-        "not_waiting": "Questa importazione non aspetta più la sua cartella. Ricomincia."
-      }
+        "not_waiting": "Questa importazione non aspetta più la sua cartella. Ricomincia.",
+        "one_at_a_time": "Bragnan si sta già occupando di un server. Aspetta che finisca o fermalo."
+      },
+      "way": {
+        "title": "Chi fa il lavoro",
+        "simple": {
+          "name": "So dove si trova",
+          "about": "Il server archivia la cartella che nomini e nient'altro. Vedi cosa contiene prima che venga importato qualsiasi cosa."
+        },
+        "assistant": {
+          "name": "Chiedi a Bragnan di occuparsene",
+          "about": "Bragnan guarda il server, trova l'assistente, porta ciò che ha, controlla che non manchi nulla, poi si offre di metterlo in pausa."
+        }
+      },
+      "freedom": {
+        "title": "Cosa può cambiare Bragnan su quel server",
+        "ask": {
+          "name": "Chiedimi prima di cambiare qualsiasi cosa",
+          "about": "Guardare e portare avvengono senza di te. Ogni comando che fa di più ti viene mostrato per intero e attende la tua risposta.",
+          "care": "Fallo solo su un server di tua proprietà. Per al massimo un giorno, questa chiave permette a Bragnan di eseguire comandi lì, come l'account che nomini."
+        },
+        "alone": {
+          "name": "Fai le cose semplici da solo",
+          "about": "Mettere in pausa il vecchio assistente, riavviarlo, la sua esportazione, una nuova cartella o una copia che non sostituisce nulla avvengono senza chiedere. Qualsiasi altra cosa attende ancora la tua risposta.",
+          "care": "Fallo solo su un server di tua proprietà. Per al massimo un giorno, questa chiave permette a Bragnan di eseguire comandi lì, come l'account che nomini, e può mettere in pausa il vecchio assistente senza chiederti."
+        }
+      },
+      "start": {
+        "title": "Lascia che Bragnan inizi",
+        "reading": "Bragnan si occupa di {where}",
+        "go": "Inizia",
+        "offer": "Chiedi a Bragnan di occuparsene",
+        "intro": {
+          "ask": "Si apre una conversazione, dove vedi ogni passaggio. Bragnan ti chiede prima di cambiare qualsiasi cosa sul server e prima di mettere in pausa il vecchio assistente. Non ha motivo di cancellare nulla lì: dì di no se lo chiede.",
+          "alone": "Si apre una conversazione, dove vedi ogni passaggio. Bragnan mette in pausa, riavvia ed esporta il vecchio assistente senza chiedere; qualsiasi altra cosa attende la tua risposta. Non ha motivo di cancellare nulla lì: dì di no se lo chiede."
+        },
+        "ask": "Trasferiscimi dall'assistente sul mio server {host}, in {path}: guarda cosa ha, portalo qui, controlla che non manchi nulla, poi dimmi cosa resta da fare.",
+        "askUnknown": "Trasferiscimi dall'assistente sul mio server {host}: trovalo, guarda cosa ha, portalo qui, controlla che non manchi nulla, poi dimmi cosa resta da fare."
+      },
+      "working": {
+        "title": "Bragnan si sta occupando di {where}",
+        "about": "La sua chiave viene eliminata quando ha finito, quando la fermi o dopo un giorno.",
+        "open": "Apri la conversazione",
+        "stop": "Ferma ed elimina la chiave",
+        "stopConfirm": "Bragnan non può più raggiungere questo server. Ciò che ha già portato rimane qui, e ciò che ha cambiato lì rimane com'è."
+      },
+      "noPasswordAssistant": "La chiave funziona per un giorno e viene eliminata non appena Bragnan ha finito. Non viene richiesta alcuna password."
     },
     "statusInfo": {
       "previewed": "L’archivio è stato letto. Non viene importato nulla finché non scegli cosa tenere.",
@@ -10305,6 +10362,10 @@
       "app_page_apis": "Vedere le API di cui un'app ha bisogno",
       "app_page_connect": "Collegare un'app a un'API",
       "delete_requests": "Elimina richieste",
+      "old_server_look": "Guarda il vecchio server",
+      "old_server_change": "Cambia qualcosa sul vecchio server",
+      "old_server_fetch": "Porta una cartella dal vecchio server",
+      "old_server_leave": "Lascia il vecchio server",
       "my_browser_read": "Leggi pagine nel mio browser",
       "my_browser_act": "Agisci nel mio browser",
       "my_phone": "Chiedi al mio telefono"
@@ -10444,6 +10505,10 @@
       "app_page_apis": "Esamina di quali API hanno bisogno le tue app e quali delle tue connessioni sono adatte.",
       "app_page_connect": "Sceglie per quale delle tue connessioni API passa un'app.",
       "delete_requests": "Elimina le richieste passate che scegli, con le loro risposte.",
+      "old_server_look": "Esegue un comando che legge solo sul server da cui ti stai trasferendo.",
+      "old_server_change": "Esegue qualsiasi altro comando sul server da cui ti stai trasferendo, dopo la tua risposta.",
+      "old_server_fetch": "Porta la cartella del tuo vecchio assistente e la importa, tranne le sue chiavi.",
+      "old_server_leave": "Elimina la chiave del server da cui ti stai trasferendo.",
       "my_browser_read": "Apre e legge pagine nel tuo browser, sui siti che hai consentito lì.",
       "my_browser_act": "Preme, scrive e sceglie nelle pagine del tuo browser, sui siti dove lo hai autorizzato.",
       "my_phone": "Chiede al tuo telefono un luogo, un contatto o eventi, e tu lo invii o meno."
@@ -10583,6 +10648,10 @@
       "app_page_apis": "Elenca le API che le pagine delle tue app installate leggono o a cui inviano dati, con ciò che richiedono loro, e le tue connessioni alle stesse API. Non vede mai le tue chiavi e non modifica nulla.",
       "app_page_connect": "Configura un'app installata con una delle tue connessioni, solo all'API per cui quell'app è stata creata. Devi approvarlo prima, a meno che tu non abbia deciso diversamente; la tua chiave rimane nella tua cassaforte e puoi scegliere un'altra connessione nella schermata dell'app.",
       "delete_requests": "Elimina le richieste che gli chiedi di eliminare, ad esempio le copie di una che hai inviato più volte, ciascuna con la sua risposta e i suoi passaggi. Questo è definitivo, e ti mostra prima l'elenco. Ciò che hanno creato, come file o attività, e i tuoi ricordi rimangono. Non può eliminare la richiesta a cui sta rispondendo, né una che è ancora in lavorazione.",
+      "old_server_look": "Elenca cartelle, legge file e log, e chiede ai servizi e al vecchio assistente come stanno, sul server di cui hai fornito la chiave in Importazione. Solo comandi di una lista chiusa, che leggono e non cambiano nulla. I file che contengono chiavi e password non vengono mai letti, e ciò che sembra tale in una risposta viene nascosto. È presente nella conversazione che hai avviato da Importazione solo fino a quando la sua chiave non viene eliminata, dopo al massimo un giorno.",
+      "old_server_change": "Esegue un comando che non è nell'elenco di quelli che leggono solo: mettere in pausa il vecchio assistente, riavviarlo, la sua esportazione o qualsiasi altra cosa. Leggi prima l'intero comando e ognuno attende la tua risposta, a meno che tu non abbia permesso a Bragnan di mettere in pausa, riavviare, esportare e copiare da solo quando hai creato la chiave. Ciò che fa laggiù non può essere annullato da Bragnan. Al massimo {$oldServerCommands} comandi vengono eseguiti su un server.",
+      "old_server_fetch": "Archivia una cartella del vecchio server, la porta qui tramite SSH e la importa: ricordi, conversazioni, abilità, file, attività e automazioni, che rimangono in pausa. Le chiavi e le password trovate ti aspettano sullo schermo dell'importazione. Tutto ciò che ha portato può essere rimosso di nuovo, interamente, da quello schermo.",
+      "old_server_leave": "Termina il lavoro sul vecchio server ed elimina la sua chiave da Bragnan. Non è più possibile raggiungere nulla lì, a meno che non crei un'altra chiave in Importazione.",
       "my_browser_read": "Elenca le schede che mostrano un sito che hai autorizzato, apre una pagina di tale sito in una nuova scheda e ne legge il testo. È il tuo browser: il sito ti riconosce come quando lo visiti. Solo i siti che hai scelto nell'estensione Bragnan; non vede le altre schede, la cronologia o i cookie. Ti chiede come hai scelto per ogni sito, lì o in Bragnan, e il tuo sì vale per quella richiesta, al massimo {$computerLookMinutes} minuti. Non legge mai ciò che è in un campo per una password, un codice o una carta bancaria.",
       "my_browser_act": "Preme un pulsante, compila un campo, sceglie in un elenco, scorre o torna indietro in una pagina del tuo browser, una cosa alla volta, e legge la pagina dopo ciascuna. Solo sui siti dove lo hai autorizzato, nell'estensione Bragnan. Chiede sempre: il tuo sì, nel browser o in Bragnan, vale per quella richiesta e quel sito, al massimo {$computerLookMinutes} minuti, e copre tutto ciò che fa lì per essa. Ciò che puoi fare su quel sito, può farlo anche lui: inviare, acquistare o eliminare. Una cornice intorno alla pagina indica quando funziona, con un pulsante per fermarlo. Non compila mai una password, un codice o una carta bancaria, e non invia mai un modulo che ne contenga uno: quella parte la fai tu.",
       "my_phone": "Chiede all'app Bragnan sul tuo telefono una cosa: dove si trova, un contatto che scegli, cosa contengono i suoi calendari per al massimo {$phoneDays} giorni, o un evento da aggiungere. L'app spiega il motivo, mostra cosa verrebbe inviato e lo invia solo quando premi il pulsante: nulla viene dato da solo e funziona solo mentre usi l'app. Se non viene richiesta la tua posizione esatta, viene arrotondata a circa un chilometro. La domanda attende un giorno, poi la richiesta prosegue senza di essa."
@@ -11511,6 +11580,12 @@
         "about": "Ogni persona può richiedere un riepilogo della propria giornata, all'ora che sceglie. Niente viene inviato a chi non lo ha attivato.",
         "value_on": "Attivo: ogni persona può attivare il proprio in Il mio Bragnan, Riepilogo mattutino",
         "value_off": "Disattivo: nessuno ne riceve uno, e quelli configurati aspettano"
+      },
+      "feature_import_assistant": {
+        "name": "Trasferimento con l'aiuto dell'assistente",
+        "about": "In Import, una persona può lasciare che Bragnan si occupi del server del suo vecchio assistente, tramite SSH, con una chiave che dura un giorno. Chiede il permesso prima di modificare qualsiasi cosa, a meno che non gli venga consentito di fare da solo le cose semplici. Resta comunque possibile recuperare una cartella tramite SSH.",
+        "value_on": "Attivo: offerto in Import",
+        "value_off": "Disattivo: una cartella può ancora essere recuperata"
       },
       "feature_tasks_alone": {
         "name": "Attività eseguite da sole",

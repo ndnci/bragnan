@@ -135,6 +135,10 @@
       "app_page_apis": "See the APIs an app needs",
       "app_page_connect": "Connect an app to an API",
       "delete_requests": "Delete requests",
+      "old_server_look": "Look at the old server",
+      "old_server_change": "Change something on the old server",
+      "old_server_fetch": "Bring a folder from the old server",
+      "old_server_leave": "Leave the old server",
       "my_browser_read": "Read pages in my browser",
       "my_browser_act": "Act in my browser",
       "my_phone": "Ask my phone"
@@ -202,6 +206,10 @@
         "first_type": "First, write",
         "first_keys": "First, press these keys",
         "first_scroll": "First, scroll",
+        "server": "Server",
+        "folder_to_bring": "Folder to bring",
+        "command": "Command",
+        "command_input": "What the command receives",
         "browser": "Browser",
         "site": "Site",
         "page_to_open": "Page to open",
@@ -820,7 +828,8 @@
         "khoj": "Khoj",
         "goose": "Goose",
         "jan": "Jan",
-        "chatbox": "Chatbox"
+        "chatbox": "Chatbox",
+        "other": "Another assistant"
       },
       "providers": {
         "openai": "OpenAI",
@@ -1373,6 +1382,10 @@
       "app_page_apis": "Voir les API dont une app a besoin",
       "app_page_connect": "Connecter une app à une API",
       "delete_requests": "Supprimer des demandes",
+      "old_server_look": "Regarder l’ancien serveur",
+      "old_server_change": "Changer quelque chose sur l’ancien serveur",
+      "old_server_fetch": "Rapporter un dossier de l’ancien serveur",
+      "old_server_leave": "Quitter l’ancien serveur",
       "my_browser_read": "Lire des pages dans mon navigateur",
       "my_browser_act": "Agir dans mon navigateur",
       "my_phone": "Interroger mon téléphone"
@@ -1440,6 +1453,10 @@
         "first_type": "D’abord, écrire",
         "first_keys": "D’abord, appuyer sur ces touches",
         "first_scroll": "D’abord, faire défiler",
+        "server": "Serveur",
+        "folder_to_bring": "Dossier à rapporter",
+        "command": "Commande",
+        "command_input": "Ce que la commande reçoit",
         "browser": "Navigateur",
         "site": "Site",
         "page_to_open": "Page à ouvrir",
@@ -2058,7 +2075,8 @@
         "khoj": "Khoj",
         "goose": "Goose",
         "jan": "Jan",
-        "chatbox": "Chatbox"
+        "chatbox": "Chatbox",
+        "other": "Autre assistant"
       },
       "providers": {
         "openai": "OpenAI",
@@ -2611,6 +2629,10 @@
       "app_page_apis": "Ver las API que necesita una app",
       "app_page_connect": "Conectar una app a una API",
       "delete_requests": "Eliminar solicitudes",
+      "old_server_look": "Mirar el servidor antiguo",
+      "old_server_change": "Cambiar algo en el servidor antiguo",
+      "old_server_fetch": "Traer una carpeta del servidor antiguo",
+      "old_server_leave": "Abandonar el servidor antiguo",
       "my_browser_read": "Leer páginas en mi navegador",
       "my_browser_act": "Actuar en mi navegador",
       "my_phone": "Preguntar a mi teléfono"
@@ -2678,6 +2700,10 @@
         "first_type": "Primero, escribe",
         "first_keys": "Primero, presiona estas teclas",
         "first_scroll": "Primero, desplázate",
+        "server": "Servidor",
+        "folder_to_bring": "Carpeta a traer",
+        "command": "Comando",
+        "command_input": "Lo que recibe el comando",
         "browser": "Navegador",
         "site": "Sitio",
         "page_to_open": "Página a abrir",
@@ -3296,7 +3322,8 @@
         "khoj": "Khoj",
         "goose": "Goose",
         "jan": "Jan",
-        "chatbox": "Chatbox"
+        "chatbox": "Chatbox",
+        "other": "Otro asistente"
       },
       "providers": {
         "openai": "OpenAI",
@@ -3849,6 +3876,10 @@
       "app_page_apis": "Vedere le API di cui un'app ha bisogno",
       "app_page_connect": "Collegare un'app a un'API",
       "delete_requests": "Elimina richieste",
+      "old_server_look": "Guarda il vecchio server",
+      "old_server_change": "Cambia qualcosa sul vecchio server",
+      "old_server_fetch": "Porta una cartella dal vecchio server",
+      "old_server_leave": "Lascia il vecchio server",
       "my_browser_read": "Leggi pagine nel mio browser",
       "my_browser_act": "Agisci nel mio browser",
       "my_phone": "Chiedi al mio telefono"
@@ -3916,6 +3947,10 @@
         "first_type": "Prima, scrivi",
         "first_keys": "Prima, premi questi tasti",
         "first_scroll": "Prima, scorri",
+        "server": "Server",
+        "folder_to_bring": "Cartella da portare",
+        "command": "Comando",
+        "command_input": "Cosa riceve il comando",
         "browser": "Browser",
         "site": "Sito",
         "page_to_open": "Pagina da aprire",
@@ -4534,7 +4569,8 @@
         "khoj": "Khoj",
         "goose": "Goose",
         "jan": "Jan",
-        "chatbox": "Chatbox"
+        "chatbox": "Chatbox",
+        "other": "Un altro assistente"
       },
       "providers": {
         "openai": "OpenAI",
@@ -5087,6 +5123,10 @@
       "app_page_apis": "APIs anzeigen, die eine App benötigt",
       "app_page_connect": "App mit einer API verbinden",
       "delete_requests": "Anfragen löschen",
+      "old_server_look": "Alten Server ansehen",
+      "old_server_change": "Etwas auf dem alten Server ändern",
+      "old_server_fetch": "Einen Ordner vom alten Server holen",
+      "old_server_leave": "Alten Server verlassen",
       "my_browser_read": "Seiten in meinem Browser lesen",
       "my_browser_act": "In meinem Browser handeln",
       "my_phone": "Mein Telefon fragen"
@@ -5154,6 +5194,10 @@
         "first_type": "Zuerst schreiben",
         "first_keys": "Zuerst diese Tasten drücken",
         "first_scroll": "Zuerst scrollen",
+        "server": "Server",
+        "folder_to_bring": "Zu bringender Ordner",
+        "command": "Befehl",
+        "command_input": "Was der Befehl empfängt",
         "browser": "Browser",
         "site": "Seite",
         "page_to_open": "Zu öffnende Seite",
@@ -5772,7 +5816,8 @@
         "khoj": "Khoj",
         "goose": "Goose",
         "jan": "Jan",
-        "chatbox": "Chatbox"
+        "chatbox": "Chatbox",
+        "other": "Ein anderer Assistent"
       },
       "providers": {
         "openai": "OpenAI",
@@ -6325,6 +6370,10 @@
       "app_page_apis": "De API's bekijken die een app nodig heeft",
       "app_page_connect": "Een app met een API verbinden",
       "delete_requests": "Verwijder verzoeken",
+      "old_server_look": "Bekijk de oude server",
+      "old_server_change": "Iets wijzigen op de oude server",
+      "old_server_fetch": "Een map ophalen van de oude server",
+      "old_server_leave": "Oude server verlaten",
       "my_browser_read": "Lees pagina's in mijn browser",
       "my_browser_act": "Handel in mijn browser",
       "my_phone": "Vraag mijn telefoon"
@@ -6392,6 +6441,10 @@
         "first_type": "Typ eerst",
         "first_keys": "Druk eerst op deze toetsen",
         "first_scroll": "Scroll eerst",
+        "server": "Server",
+        "folder_to_bring": "Map om te brengen",
+        "command": "Commando",
+        "command_input": "Wat het commando ontvangt",
         "browser": "Browser",
         "site": "Site",
         "page_to_open": "Te openen pagina",
@@ -7010,7 +7063,8 @@
         "khoj": "Khoj",
         "goose": "Goose",
         "jan": "Jan",
-        "chatbox": "Chatbox"
+        "chatbox": "Chatbox",
+        "other": "Een andere assistent"
       },
       "providers": {
         "openai": "OpenAI",
@@ -7563,6 +7617,10 @@
       "app_page_apis": "Ver as API de que uma aplicação precisa",
       "app_page_connect": "Ligar uma aplicação a uma API",
       "delete_requests": "Eliminar pedidos",
+      "old_server_look": "Olhar o servidor antigo",
+      "old_server_change": "Alterar algo no servidor antigo",
+      "old_server_fetch": "Trazer uma pasta do servidor antigo",
+      "old_server_leave": "Sair do servidor antigo",
       "my_browser_read": "Ler páginas no meu navegador",
       "my_browser_act": "Agir no meu navegador",
       "my_phone": "Perguntar ao meu telefone"
@@ -7630,6 +7688,10 @@
         "first_type": "Primeiro, escreva",
         "first_keys": "Primeiro, prima estas teclas",
         "first_scroll": "Primeiro, desloque",
+        "server": "Servidor",
+        "folder_to_bring": "Pasta a trazer",
+        "command": "Comando",
+        "command_input": "O que o comando recebe",
         "browser": "Navegador",
         "site": "Site",
         "page_to_open": "Página a abrir",
@@ -8248,7 +8310,8 @@
         "khoj": "Khoj",
         "goose": "Goose",
         "jan": "Jan",
-        "chatbox": "Chatbox"
+        "chatbox": "Chatbox",
+        "other": "Outro assistente"
       },
       "providers": {
         "openai": "OpenAI",
@@ -8801,6 +8864,10 @@
       "app_page_apis": "Se API:erna som en app behöver",
       "app_page_connect": "Anslut en app till ett API",
       "delete_requests": "Radera förfrågningar",
+      "old_server_look": "Titta på den gamla servern",
+      "old_server_change": "Ändra något på den gamla servern",
+      "old_server_fetch": "Hämta en mapp från den gamla servern",
+      "old_server_leave": "Lämna den gamla servern",
       "my_browser_read": "Läs sidor i min webbläsare",
       "my_browser_act": "Agera i min webbläsare",
       "my_phone": "Fråga min telefon"
@@ -8868,6 +8935,10 @@
         "first_type": "Skriv först",
         "first_keys": "Tryck först på dessa tangenter",
         "first_scroll": "Scrolla först",
+        "server": "Server",
+        "folder_to_bring": "Mapp att hämta",
+        "command": "Kommando",
+        "command_input": "Vad kommandot tar emot",
         "browser": "Webbläsare",
         "site": "Webbplats",
         "page_to_open": "Sida att öppna",
@@ -9486,7 +9557,8 @@
         "khoj": "Khoj",
         "goose": "Goose",
         "jan": "Jan",
-        "chatbox": "Chatbox"
+        "chatbox": "Chatbox",
+        "other": "En annan assistent"
       },
       "providers": {
         "openai": "OpenAI",
@@ -10039,6 +10111,10 @@
       "app_page_apis": "Se de API'er, en app har brug for",
       "app_page_connect": "Forbind en app til et API",
       "delete_requests": "Slet anmodninger",
+      "old_server_look": "Se på den gamle server",
+      "old_server_change": "Ændre noget på den gamle server",
+      "old_server_fetch": "Hent en mappe fra den gamle server",
+      "old_server_leave": "Forlad den gamle server",
       "my_browser_read": "Læs sider i min browser",
       "my_browser_act": "Udfør handling i min browser",
       "my_phone": "Spørg min telefon"
@@ -10106,6 +10182,10 @@
         "first_type": "Skriv først",
         "first_keys": "Tryk først på disse taster",
         "first_scroll": "Rul først",
+        "server": "Server",
+        "folder_to_bring": "Mappe, der skal hentes",
+        "command": "Kommando",
+        "command_input": "Hvad kommandoen modtager",
         "browser": "Browser",
         "site": "Websted",
         "page_to_open": "Side, der skal åbnes",
@@ -10724,7 +10804,8 @@
         "khoj": "Khoj",
         "goose": "Goose",
         "jan": "Jan",
-        "chatbox": "Chatbox"
+        "chatbox": "Chatbox",
+        "other": "En anden assistent"
       },
       "providers": {
         "openai": "OpenAI",
@@ -11277,6 +11358,10 @@
       "app_page_apis": "Se API-ene en app trenger",
       "app_page_connect": "Koble en app til en API",
       "delete_requests": "Slett forespørsler",
+      "old_server_look": "Se på den gamle serveren",
+      "old_server_change": "Endre noe på den gamle serveren",
+      "old_server_fetch": "Hent en mappe fra den gamle serveren",
+      "old_server_leave": "Forlat den gamle serveren",
       "my_browser_read": "Les sider i nettleseren min",
       "my_browser_act": "Handle i nettleseren min",
       "my_phone": "Spør telefonen min"
@@ -11344,6 +11429,10 @@
         "first_type": "Først, skriv",
         "first_keys": "Først, trykk disse tastene",
         "first_scroll": "Først, rull",
+        "server": "Server",
+        "folder_to_bring": "Mappe som skal hentes",
+        "command": "Kommando",
+        "command_input": "Hva kommandoen mottar",
         "browser": "Nettleser",
         "site": "Nettsted",
         "page_to_open": "Side som skal åpnes",
@@ -11962,7 +12051,8 @@
         "khoj": "Khoj",
         "goose": "Goose",
         "jan": "Jan",
-        "chatbox": "Chatbox"
+        "chatbox": "Chatbox",
+        "other": "En annen assistent"
       },
       "providers": {
         "openai": "OpenAI",
@@ -12515,6 +12605,10 @@
       "app_page_apis": "Katso sovelluksen tarvitsemat API:t",
       "app_page_connect": "Yhdistä sovellus API:iin",
       "delete_requests": "Poista pyynnöt",
+      "old_server_look": "Katso vanhaa palvelinta",
+      "old_server_change": "Muuta jotain vanhalla palvelimella",
+      "old_server_fetch": "Tuo kansio vanhalta palvelimelta",
+      "old_server_leave": "Poistu vanhalta palvelimelta",
       "my_browser_read": "Lue sivuja omassa selaimessani",
       "my_browser_act": "Toimi omassa selaimessani",
       "my_phone": "Kysy puhelimeltani"
@@ -12582,6 +12676,10 @@
         "first_type": "Kirjoita ensin",
         "first_keys": "Paina ensin näitä näppäimiä",
         "first_scroll": "Vieritä ensin",
+        "server": "Palvelin",
+        "folder_to_bring": "Tuotava kansio",
+        "command": "Komento",
+        "command_input": "Mitä komento vastaanottaa",
         "browser": "Selain",
         "site": "Sivusto",
         "page_to_open": "Avattava sivu",
@@ -13200,7 +13298,8 @@
         "khoj": "Khoj",
         "goose": "Goose",
         "jan": "Jan",
-        "chatbox": "Chatbox"
+        "chatbox": "Chatbox",
+        "other": "Toinen avustaja"
       },
       "providers": {
         "openai": "OpenAI",
@@ -13753,6 +13852,10 @@
       "app_page_apis": "查看应用所需的API",
       "app_page_connect": "将应用连接到API",
       "delete_requests": "删除请求",
+      "old_server_look": "查看旧服务器",
+      "old_server_change": "更改旧服务器上的内容",
+      "old_server_fetch": "从旧服务器导入文件夹",
+      "old_server_leave": "离开旧服务器",
       "my_browser_read": "在我的浏览器中阅读页面",
       "my_browser_act": "在我的浏览器中操作",
       "my_phone": "询问我的手机"
@@ -13820,6 +13923,10 @@
         "first_type": "首先，输入",
         "first_keys": "首先，按下这些键",
         "first_scroll": "首先，滚动",
+        "server": "服务器",
+        "folder_to_bring": "要导入的文件夹",
+        "command": "命令",
+        "command_input": "命令接收的内容",
         "browser": "浏览器",
         "site": "站点",
         "page_to_open": "要打开的页面",
@@ -14438,7 +14545,8 @@
         "khoj": "Khoj",
         "goose": "Goose",
         "jan": "Jan",
-        "chatbox": "Chatbox"
+        "chatbox": "Chatbox",
+        "other": "其他助手"
       },
       "providers": {
         "openai": "OpenAI",
@@ -14991,6 +15099,10 @@
       "app_page_apis": "アプリが必要とするAPIを確認",
       "app_page_connect": "アプリをAPIに接続",
       "delete_requests": "リクエスト削除",
+      "old_server_look": "古いサーバーを確認",
+      "old_server_change": "古いサーバーで変更",
+      "old_server_fetch": "古いサーバーからフォルダーを持ち込む",
+      "old_server_leave": "古いサーバーから離脱",
       "my_browser_read": "自分のブラウザでページを読む",
       "my_browser_act": "自分のブラウザで操作する",
       "my_phone": "電話に尋ねる"
@@ -15058,6 +15170,10 @@
         "first_type": "最初に入力する文字",
         "first_keys": "最初に押すキー",
         "first_scroll": "最初のスクロール",
+        "server": "サーバー",
+        "folder_to_bring": "持ち込むフォルダー",
+        "command": "コマンド",
+        "command_input": "コマンドが受け取るもの",
         "browser": "ブラウザ",
         "site": "サイト",
         "page_to_open": "開くページ",
@@ -15676,7 +15792,8 @@
         "khoj": "Khoj",
         "goose": "Goose",
         "jan": "Jan",
-        "chatbox": "Chatbox"
+        "chatbox": "Chatbox",
+        "other": "別のアシスタント"
       },
       "providers": {
         "openai": "OpenAI",
@@ -16229,6 +16346,10 @@
       "app_page_apis": "앱에 필요한 API 보기",
       "app_page_connect": "앱을 API에 연결",
       "delete_requests": "요청 삭제",
+      "old_server_look": "이전 서버 조회",
+      "old_server_change": "이전 서버에서 변경",
+      "old_server_fetch": "이전 서버에서 폴더 가져오기",
+      "old_server_leave": "이전 서버 나가기",
       "my_browser_read": "내 브라우저에서 페이지 읽기",
       "my_browser_act": "내 브라우저에서 작업",
       "my_phone": "내 휴대폰에 요청"
@@ -16296,6 +16417,10 @@
         "first_type": "먼저 입력할 내용",
         "first_keys": "먼저 누를 키",
         "first_scroll": "먼저 스크롤",
+        "server": "서버",
+        "folder_to_bring": "가져올 폴더",
+        "command": "명령어",
+        "command_input": "명령어가 수신하는 내용",
         "browser": "브라우저",
         "site": "사이트",
         "page_to_open": "열 페이지",
@@ -16914,7 +17039,8 @@
         "khoj": "Khoj",
         "goose": "Goose",
         "jan": "Jan",
-        "chatbox": "Chatbox"
+        "chatbox": "Chatbox",
+        "other": "다른 도우미"
       },
       "providers": {
         "openai": "OpenAI",
@@ -17467,6 +17593,10 @@
       "app_page_apis": "عرض واجهات برمجة التطبيقات التي يحتاجها التطبيق",
       "app_page_connect": "ربط تطبيق بواجهة برمجة تطبيقات",
       "delete_requests": "حذف الطلبات",
+      "old_server_look": "النظر إلى الخادم القديم",
+      "old_server_change": "تغيير شيء على الخادم القديم",
+      "old_server_fetch": "إحضار مجلد من الخادم القديم",
+      "old_server_leave": "ترك الخادم القديم",
       "my_browser_read": "قراءة الصفحات في متصفحي",
       "my_browser_act": "التفاعل في متصفحي",
       "my_phone": "اسأل هاتفي"
@@ -17534,6 +17664,10 @@
         "first_type": "أولاً، اكتب",
         "first_keys": "أولاً، اضغط على هذه المفاتيح",
         "first_scroll": "أولاً، قم بالتمرير",
+        "server": "الخادم",
+        "folder_to_bring": "المجلد المراد جلبه",
+        "command": "الأمر",
+        "command_input": "ما يستقبله الأمر",
         "browser": "المتصفح",
         "site": "الموقع",
         "page_to_open": "الصفحة المراد فتحها",
@@ -18152,7 +18286,8 @@
         "khoj": "Khoj",
         "goose": "Goose",
         "jan": "Jan",
-        "chatbox": "Chatbox"
+        "chatbox": "Chatbox",
+        "other": "مساعد آخر"
       },
       "providers": {
         "openai": "OpenAI",
@@ -18705,6 +18840,10 @@
       "app_page_apis": "ऐप को आवश्यक API देखें",
       "app_page_connect": "ऐप को API से जोड़ें",
       "delete_requests": "अनुरोध हटाएं",
+      "old_server_look": "पुराने सर्वर को देखें",
+      "old_server_change": "पुराने सर्वर पर कुछ बदलें",
+      "old_server_fetch": "पुराने सर्वर से एक फ़ोल्डर लाएँ",
+      "old_server_leave": "पुराने सर्वर को छोड़ें",
       "my_browser_read": "मेरे ब्राउज़र में पृष्ठ पढ़ें",
       "my_browser_act": "मेरे ब्राउज़र में कार्य करें",
       "my_phone": "मेरे फ़ोन से पूछें"
@@ -18772,6 +18911,10 @@
         "first_type": "पहले, टाइप करें",
         "first_keys": "पहले, ये कुंजियाँ दबाएं",
         "first_scroll": "पहले, स्क्रॉल करें",
+        "server": "सर्वर",
+        "folder_to_bring": "लाने के लिए फ़ोल्डर",
+        "command": "कमांड",
+        "command_input": "कमांड को क्या प्राप्त होता है",
         "browser": "ब्राउज़र",
         "site": "साइट",
         "page_to_open": "खोलने के लिए पृष्ठ",
@@ -19390,7 +19533,8 @@
         "khoj": "Khoj",
         "goose": "Goose",
         "jan": "Jan",
-        "chatbox": "Chatbox"
+        "chatbox": "Chatbox",
+        "other": "दूसरा सहायक"
       },
       "providers": {
         "openai": "OpenAI",
@@ -19943,6 +20087,10 @@
       "app_page_apis": "Tətbiqə lazım olan API-lərə bax",
       "app_page_connect": "Tətbiqi API-yə qoş",
       "delete_requests": "Sorğuları sil",
+      "old_server_look": "Köhnə serverə bax",
+      "old_server_change": "Köhnə serverdə bir şey dəyiş",
+      "old_server_fetch": "Köhnə serverdən qovluq gətir",
+      "old_server_leave": "Köhnə serveri tərk et",
       "my_browser_read": "Brauzerimdə səhifələri oxu",
       "my_browser_act": "Brauzerimdə hərəkət et",
       "my_phone": "Telefonumdan soruş"
@@ -20010,6 +20158,10 @@
         "first_type": "Əvvəlcə, yazın",
         "first_keys": "Əvvəlcə, bu düymələri basın",
         "first_scroll": "Əvvəlcə, sürüşdürün",
+        "server": "Server",
+        "folder_to_bring": "Gətiriləcək qovluq",
+        "command": "Əmr",
+        "command_input": "Əmrin qəbul etdiyi şey",
         "browser": "Brauzer",
         "site": "Sayt",
         "page_to_open": "Açılacaq səhifə",
@@ -20628,7 +20780,8 @@
         "khoj": "Khoj",
         "goose": "Goose",
         "jan": "Jan",
-        "chatbox": "Chatbox"
+        "chatbox": "Chatbox",
+        "other": "Başqa köməkçi"
       },
       "providers": {
         "openai": "OpenAI",
@@ -21181,6 +21334,10 @@
       "app_page_apis": "Տեսնել հավելվածին անհրաժեշտ API-ները",
       "app_page_connect": "Հավելվածը միացնել API-ին",
       "delete_requests": "Ջնջել հարցումները",
+      "old_server_look": "Նայեք հին սերվերին",
+      "old_server_change": "Փոխեք ինչ-որ բան հին սերվերում",
+      "old_server_fetch": "Բերեք թղթապանակ հին սերվերից",
+      "old_server_leave": "Թողնել հին սերվերը",
       "my_browser_read": "Կարդալ էջեր իմ դիտարկչում",
       "my_browser_act": "Գործել իմ դիտարկչում",
       "my_phone": "Հարցնել իմ հեռախոսին"
@@ -21248,6 +21405,10 @@
         "first_type": "Նախ, գրեք",
         "first_keys": "Նախ, սեղմեք այս ստեղները",
         "first_scroll": "Նախ, ոլորեք",
+        "server": "Սերվեր",
+        "folder_to_bring": "Բերելու թղթապանակ",
+        "command": "Հրաման",
+        "command_input": "Հրամանի ստացածը",
         "browser": "Դիտարկիչ",
         "site": "Կայք",
         "page_to_open": "Բացելու էջ",
@@ -21866,7 +22027,8 @@
         "khoj": "Khoj",
         "goose": "Goose",
         "jan": "Jan",
-        "chatbox": "Chatbox"
+        "chatbox": "Chatbox",
+        "other": "Մեկ այլ օգնական"
       },
       "providers": {
         "openai": "OpenAI",
@@ -22419,6 +22581,10 @@
       "app_page_apis": "აპისთვის საჭირო API-ების ნახვა",
       "app_page_connect": "აპის API-სთან დაკავშირება",
       "delete_requests": "მოთხოვნების წაშლა",
+      "old_server_look": "ძველი სერვერის დათვალიერება",
+      "old_server_change": "რაღაცის შეცვლა ძველ სერვერზე",
+      "old_server_fetch": "საქაღალდის მოტანა ძველი სერვერიდან",
+      "old_server_leave": "ძველი სერვერის დატოვება",
       "my_browser_read": "წაიკითხეთ გვერდები ჩემს ბრაუზერში",
       "my_browser_act": "იმოქმედეთ ჩემს ბრაუზერში",
       "my_phone": "ჰკითხეთ ჩემს ტელეფონს"
@@ -22486,6 +22652,10 @@
         "first_type": "პირველად, დაწერეთ",
         "first_keys": "პირველად, დააჭირეთ ამ კლავიშებს",
         "first_scroll": "პირველად, გადახვიეთ",
+        "server": "სერვერი",
+        "folder_to_bring": "საქაღალდე, რომლის მოტანაც გსურთ",
+        "command": "ბრძანება",
+        "command_input": "რას იღებს ბრძანება",
         "browser": "ბრაუზერი",
         "site": "საიტი",
         "page_to_open": "გასახსნელი გვერდი",
@@ -23104,7 +23274,8 @@
         "khoj": "Khoj",
         "goose": "Goose",
         "jan": "Jan",
-        "chatbox": "Chatbox"
+        "chatbox": "Chatbox",
+        "other": "სხვა ასისტენტი"
       },
       "providers": {
         "openai": "OpenAI",
@@ -23657,6 +23828,10 @@
       "app_page_apis": "Bir uygulamanın ihtiyaç duyduğu API'leri gör",
       "app_page_connect": "Bir uygulamayı bir API'ye bağla",
       "delete_requests": "İstekleri sil",
+      "old_server_look": "Eski sunucuya bak",
+      "old_server_change": "Eski sunucuda bir şeyi değiştir",
+      "old_server_fetch": "Eski sunucudan bir klasör getir",
+      "old_server_leave": "Eski sunucudan ayrılın",
       "my_browser_read": "Tarayıcımda sayfaları oku",
       "my_browser_act": "Tarayıcımda işlem yap",
       "my_phone": "Telefonuma sor"
@@ -23724,6 +23899,10 @@
         "first_type": "İlk olarak, yazın",
         "first_keys": "İlk olarak, bu tuşlara basın",
         "first_scroll": "İlk olarak, kaydırın",
+        "server": "Sunucu",
+        "folder_to_bring": "Getirilecek klasör",
+        "command": "Komut",
+        "command_input": "Komutun aldığı girdi",
         "browser": "Tarayıcı",
         "site": "Site",
         "page_to_open": "Açılacak sayfa",
@@ -24342,7 +24521,8 @@
         "khoj": "Khoj",
         "goose": "Goose",
         "jan": "Jan",
-        "chatbox": "Chatbox"
+        "chatbox": "Chatbox",
+        "other": "Başka bir asistan"
       },
       "providers": {
         "openai": "OpenAI",
@@ -24895,6 +25075,10 @@
       "app_page_apis": "Посмотреть API, которые нужны приложению",
       "app_page_connect": "Подключить приложение к API",
       "delete_requests": "Удалить запросы",
+      "old_server_look": "Посмотреть на старый сервер",
+      "old_server_change": "Изменить что-то на старом сервере",
+      "old_server_fetch": "Перенести папку со старого сервера",
+      "old_server_leave": "Покинуть старый сервер",
       "my_browser_read": "Читать страницы в моем браузере",
       "my_browser_act": "Действовать в моем браузере",
       "my_phone": "Спросить мой телефон"
@@ -24962,6 +25146,10 @@
         "first_type": "Сначала напишите",
         "first_keys": "Сначала нажмите эти клавиши",
         "first_scroll": "Сначала прокрутите",
+        "server": "Сервер",
+        "folder_to_bring": "Папка для переноса",
+        "command": "Команда",
+        "command_input": "Что получает команда",
         "browser": "Браузер",
         "site": "Сайт",
         "page_to_open": "Страница для открытия",
@@ -25580,7 +25768,8 @@
         "khoj": "Khoj",
         "goose": "Goose",
         "jan": "Jan",
-        "chatbox": "Chatbox"
+        "chatbox": "Chatbox",
+        "other": "Другой ассистент"
       },
       "providers": {
         "openai": "OpenAI",
@@ -26133,6 +26322,10 @@
       "app_page_apis": "Переглянути API, потрібні застосунку",
       "app_page_connect": "Підключити застосунок до API",
       "delete_requests": "Видалити запити",
+      "old_server_look": "Подивитися на старий сервер",
+      "old_server_change": "Змінити щось на старому сервері",
+      "old_server_fetch": "Принести папку зі старого сервера",
+      "old_server_leave": "Залишити старий сервер",
       "my_browser_read": "Читати сторінки в моєму браузері",
       "my_browser_act": "Діяти в моєму браузері",
       "my_phone": "Запитати мій телефон"
@@ -26200,6 +26393,10 @@
         "first_type": "Спочатку напишіть",
         "first_keys": "Спочатку натисніть ці клавіші",
         "first_scroll": "Спочатку прокрутіть",
+        "server": "Сервер",
+        "folder_to_bring": "Папка для перенесення",
+        "command": "Команда",
+        "command_input": "Що отримує команда",
         "browser": "Браузер",
         "site": "Сайт",
         "page_to_open": "Сторінка для відкриття",
@@ -26818,7 +27015,8 @@
         "khoj": "Khoj",
         "goose": "Goose",
         "jan": "Jan",
-        "chatbox": "Chatbox"
+        "chatbox": "Chatbox",
+        "other": "Інший помічник"
       },
       "providers": {
         "openai": "OpenAI",

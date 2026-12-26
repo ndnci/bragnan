@@ -173,6 +173,11 @@ export const SCENE_OF_TOOL = {
   my_browser_act: "act",
   my_phone: "service",
 
+  old_server_look: "find",
+  old_server_change: "code",
+  old_server_fetch: "download",
+  old_server_leave: "act",
+
   github_repos: "github",
   github_read: "github",
   github_search: "github",

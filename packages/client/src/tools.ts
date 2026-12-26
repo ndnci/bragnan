@@ -147,6 +147,10 @@ export const TOOL_GROUPS = {
     "my_browser_read",
     "my_browser_act",
     "my_phone",
+    "old_server_look",
+    "old_server_change",
+    "old_server_fetch",
+    "old_server_leave",
   ],
   apps: [
     "app_authoring_guide",
