@@ -1,19 +1,8 @@
 "use client";
 
-import {
-  ActionIcon,
-  Button,
-  CopyButton,
-  FileButton,
-  NumberInput,
-  TagsInput,
-  TextInput,
-  Tooltip,
-} from "@mantine/core";
+import { ActionIcon, Button, FileButton, NumberInput, TagsInput, TextInput, Tooltip } from "@mantine/core";
 import {
   IconArrowLeft,
-  IconCheck,
-  IconCopy,
   IconDownload,
   IconLink,
   IconLinkOff,
@@ -44,6 +33,7 @@ import {
 } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
 import { DisabledReason, InfoBadge, SubmitButton } from "../../Explain";
+import { CopyLine } from "../../CopyLine";
 import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, PanelSkeleton, useNotify, ListSkeleton } from "../ui";
 import { canEditText, FileEditor, useWhyNotEditable } from "./FileEditor";
@@ -623,32 +613,7 @@ function CreatedLink({ url, onDone }: { url: string; onDone: () => void }) {
   return (
     <div className="flex flex-col gap-3" role="status">
       <span className="text-sm text-muted">{t("links.once")}</span>
-      <div className="flex items-center gap-2">
-        <code
-          className="min-w-0 flex-1 break-all rounded-lg border border-line bg-surface px-2 py-1 text-xs"
-          aria-label={t("links.url")}
-        >
-          {url}
-        </code>
-        <CopyButton value={url}>
-          {({ copied, copy }) => (
-            <Button
-              size="compact-sm"
-              variant="default"
-              onClick={copy}
-              leftSection={
-                copied ? (
-                  <IconCheck size={14} aria-hidden="true" />
-                ) : (
-                  <IconCopy size={14} aria-hidden="true" />
-                )
-              }
-            >
-              {copied ? t("links.copied") : t("links.copy")}
-            </Button>
-          )}
-        </CopyButton>
-      </div>
+      <CopyLine text={url} label={t("links.url")} />
       <Button className="self-end" onClick={onDone}>
         {tc("done")}
       </Button>

@@ -3,7 +3,7 @@
 import { Button, Modal, Progress, SegmentedControl } from "@mantine/core";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { opens } from "@/lib/access";
+import { offers, opens } from "@/lib/access";
 import {
   useEmbeddingSettings,
   useHardware,
@@ -38,6 +38,7 @@ const STEPS: Step[] = [
   { id: "general" },
   { id: "autonomy" },
   { id: "features" },
+  { id: "brief" },
   { id: "models" },
   { id: "services", advanced: true, open: "search" },
   { id: "memory", advanced: true, open: "memory" },
@@ -95,7 +96,9 @@ export default function Onboarding() {
   const unanswered = useUnanswered(open);
   const steps = STEPS.filter(
     (s) =>
-      (mode === "advanced" || !s.advanced || (s.open && unanswered[s.open])) && opens(me.data?.role, s.id),
+      (mode === "advanced" || !s.advanced || (s.open && unanswered[s.open])) &&
+      opens(me.data?.role, s.id) &&
+      offers(me.data, s.id),
   );
   // Switching modes keeps the section on screen when the new mode has it.
   const at = Math.max(

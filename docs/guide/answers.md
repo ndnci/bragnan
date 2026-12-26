@@ -135,6 +135,22 @@ others. Charts with Chinese, Japanese or Korean text arrive as tables.
 Maps are drawn by Bragnan itself, with no map service. **Open in OpenStreetMap** opens that site, and
 only when you press it.
 
+## Share an answer
+
+The arrow beside **Copy** has **Share by link…**. It makes a link that shows this answer, or its whole conversation, to anyone who
+has it, without an account.
+
+- **It is a copy**, made at that moment: what you ask later is not in it. Charts, tables and formulas are there; files,
+  pictures and what your connected services show are replaced by their name or description.
+- **It ends** after 1, 7, 30 or 90 days, or when you stop it: in the same window, or in **My Bragnan → Devices**, which lists
+  the links that still work and how many times each was opened. The copy is then deleted.
+- **It is shown once.** Copy it before you close the window. If you lose it, stop that link and make another.
+- A private conversation is never shared.
+
+In a terminal: `bragnan requests share`, with `--whole` for the conversation and `--days 30`; `bragnan requests links` lists them, and
+`--stop` ends one. Your role must allow sharing by link, and an administrator can turn this off for everyone in
+**Administration → Features**.
+
 ## How it is written
 
 You never need this to use Bragnan. It is for those who write [skills](features.md), apps or clients.

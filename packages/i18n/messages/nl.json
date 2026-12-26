@@ -347,7 +347,8 @@
       "localModels": "Lokale modellen",
       "waysOut": "Internetuitgangen",
       "sharedWaysOut": "Internetuitgangen",
-      "support": "Ondersteuning"
+      "support": "Ondersteuning",
+      "brief": "Ochtendbriefing"
     },
     "appearance": "Weergave",
     "theme": "Thema",
@@ -1781,7 +1782,10 @@
       "damaged_backup": "Deze back-up is beschadigd: hij kan niet worden teruggezet.",
       "backup_encrypted": "Deze back-up is versleuteld en wat hem opent staat niet op deze server. Herstel hem vanaf de server.",
       "backup_no_checksum": "Deze back-up heeft geen checksum, dus het is niet zeker dat hij compleet is. Herstel hem vanaf de server.",
-      "backup_no_room": "De schijf heeft te weinig ruimte over om deze back-up veilig te herstellen."
+      "backup_no_room": "De schijf heeft te weinig ruimte over om deze back-up veilig te herstellen.",
+      "private": "Een privégesprek wordt niet gedeeld: niets ervan is bedoeld om te blijven.",
+      "no_answer": "Er is nog geen antwoord om te delen.",
+      "too_many_links": "Je hebt al veel links. Stop eerst een link die je niet meer nodig hebt."
     },
     "payload_too_large": "Dit is groter dan toegestaan.",
     "demo": "Geen onderdeel van de demo: op je eigen Bragnan werkt dit."
@@ -2240,7 +2244,23 @@
       "copied": "Gekopieerd.",
       "saved": "De afbeelding staat in je downloads.",
       "failed": "Kopiëren is niet gelukt. Selecteer de tekst en kopieer die zelf.",
-      "asked": "Je verzoek kopiëren"
+      "asked": "Je verzoek kopiëren",
+      "share": "Delen via link…"
+    },
+    "share": {
+      "title": "Delen via link",
+      "intro": "Iedereen die de link heeft, leest het antwoord zonder account.",
+      "copy": "De link toont een kopie die nu is gemaakt. Wat je later vraagt, staat er niet in en niemand kan naar Bragnan schrijven of jouw account zien.",
+      "files": "Afbeeldingen, bestanden en wat je verbonden services tonen, worden niet meegenomen: in plaats daarvan wordt hun naam of beschrijving getoond.",
+      "stop": "Je kunt de link op elk moment stoppen, hier of in Mijn Bragnan, Apparaten. De kopie wordt dan verwijderd.",
+      "what": "Wat te delen",
+      "answer": "Dit antwoord",
+      "whole": "Het hele gesprek",
+      "wholeHint": "De laatste {$sharedExchanges} vragen van dit onderwerp, met hun antwoorden. Lees ze opnieuw voordat je deelt.",
+      "already": "Links naar dit antwoord die nog werken",
+      "mine": "Links naar mijn antwoorden",
+      "mineIntro": "Elk van deze links toont een kopie van een antwoord aan iedereen die de link heeft. Stop de links die je niet meer nodig hebt.",
+      "summary": "{count, plural, one {# antwoord} other {# antwoorden}} · gemaakt {created} · stopt op {expires} · geopend {opened, plural, one {# keer} other {# keer}}"
     }
   },
   "thread": {
@@ -3431,6 +3451,7 @@
       "errors": {
         "missed": "gemist terwijl offline",
         "budget": "maandelijks budget bereikt",
+        "feature_off": "de ochtendbriefing is uitgeschakeld op deze instantie",
         "busy": "vorige uitvoering loopt nog",
         "rate_limited": "te veel uitvoeringen dit uur",
         "paused": "automatisering gepauzeerd",
@@ -4885,6 +4906,12 @@
     "signIn": "{email} heeft al een account hier. Meld je aan en accepteer de uitnodiging in Mijn Bragnan, Personen.",
     "otherAccount": "Deze uitnodiging is voor {email}. Meld je af en meld je aan met dat account om deze te accepteren.",
     "create": "Mijn account aanmaken"
+  },
+  "shared": {
+    "title": "Een gedeeld antwoord",
+    "gone": "Deze link werkt niet meer: hij is verlopen of de persoon die hem maakte, heeft hem gestopt.",
+    "when": "Gedeeld op {created}. De link werkt tot {expires}.",
+    "note": "Dit is een kopie van een antwoord geschreven door een AI-assistent. Controleer wat belangrijk is voordat je erop vertrouwt."
   },
   "sso": {
     "title": "Aanmelden met {name}",
@@ -9198,6 +9225,8 @@
       "file_delete": "Bestand verwijderd",
       "file_link_create": "Deellink voor bestand aangemaakt",
       "file_link_revoke": "Deellink ingetrokken",
+      "answer_link_create": "Een link naar een antwoord gemaakt",
+      "answer_link_stop": "Een link naar een antwoord gestopt",
       "file_trash_empty": "Prullenbak geleegd",
       "instance_identity": "Identiteit van de instantie gewijzigd",
       "invitation_accepted": "Uitnodiging geaccepteerd",
@@ -9898,6 +9927,7 @@
       "change_setting": "Wijzig een instelling",
       "confirm_credential": "Bevestig een nieuwe login",
       "create_automation": "Maak een automatisering",
+      "set_morning_brief": "Ochtendbriefing instellen",
       "create_automation_script": "Schrijf een automatiseringsprogramma",
       "create_credential": "Bewaar een nieuwe login",
       "create_reminder": "Stel een herinnering in",
@@ -10025,6 +10055,7 @@
       "change_setting": "Wijzigt een voorkeur zoals thema, taal of stille uren; nooit beveiliging of machtigingen.",
       "confirm_credential": "Bewaart de nieuwe inloggegevens als de registratie is gelukt, verwijdert ze anders.",
       "create_automation": "Stelt werk in dat op een schema of bij een gebeurtenis wordt uitgevoerd, nadat je het goedkeurt.",
+      "set_morning_brief": "Stelt uw ochtendbriefing in, wijzigt of pauzeert deze, nadat u deze goedkeurt.",
       "create_automation_script": "Schrijft een klein programma voor een automatisering; je keurt het goed voordat het wordt uitgevoerd.",
       "create_credential": "Maakt een sterk wachtwoord voor een nieuw account en bewaart het in je kluis.",
       "create_reminder": "Herinnert je aan iets op een bepaald tijdstip, eenmalig of regelmatig.",
@@ -10152,6 +10183,7 @@
       "change_setting": "Wijzigt een van jouw voorkeuren wanneer je erom vraagt: thema, taal, tijdzone, naam, stem, meldingen, stille uren, afbeeldingen van de browser. Wat jouw account beschermt, jouw wachtwoord en deze machtigingen kunnen nooit op deze manier worden gewijzigd.",
       "confirm_credential": "Geeft aan hoe een registratie is verlopen: de nieuwe inloggegevens blijven in jouw kluis als het is gelukt en worden verwijderd als de site het heeft geweigerd.",
       "create_automation": "Stelt iets in dat zonder jou gebeurt: volgens een schema, eenmalig op een datum, of wanneer een taak wordt aangemaakt, voltooid of toegewezen. Het kan vervolgens Bragnan iets vragen, een taak toevoegen of je een melding sturen. Jij keurt elke automatisering goed voordat deze start.",
+      "set_morning_brief": "Stelt de tijd en de dagen van uw ochtendbriefing in, waar hij naar kijkt (agenda, taken, herinneringen, e-mail, de inbox van Bragnan) en wat u nog meer wilt, of pauzeert hem. Er is er één per persoon. U keurt elke wijziging goed voordat deze van toepassing is, en elke brief is een verzoek aan uw model. Het verwijdert nooit uw brief of de geschiedenis ervan: u doet dat op het scherm ervan.",
       "create_automation_script": "Schrijft een klein programma dat iets voor je in de gaten houdt, zoals een prijs, een voorraad of nieuwe vacatures, en dat automatisch volgens een schema draait. Het draait geïsoleerd en bereikt alleen de vermelde sites. Jij leest het programma en keurt het goed voordat het ooit draait.",
       "create_credential": "Bereidt een nieuw account op een site voor: maakt een sterk wachtwoord op de server en bewaart de inloggegevens in jouw kluis. Het model ziet het wachtwoord nooit; het kan het alleen op die site laten invullen.",
       "create_reminder": "Herinnert je aan iets op het door jou opgegeven tijdstip, eenmalig of elke dag, weekdag, week of maand. Het verschijnt onder Herinneringen en op jouw telefoon en chats wanneer deze zijn verbonden.",
@@ -11106,6 +11138,12 @@
         "value_on": "Aan: elke persoon kan een programma een API-token geven",
         "value_off": "Uit: het adres antwoordt niet"
       },
+      "feature_answer_links": {
+        "name": "Een antwoord delen via link",
+        "about": "Een knop naast elk antwoord maakt een link die een kopie toont van het antwoord of van het hele gesprek, voor iedereen die de link heeft, zonder account. Hiervoor is een rol nodig die delen via link toestaat.",
+        "value_on": "Aan: mensen wier rol het toestaat, kunnen links maken",
+        "value_off": "Uit: er wordt geen link gemaakt en bestaande links openen niets"
+      },
       "home_layout": {
         "name": "Indeling van het startscherm",
         "about": "Hoe het startscherm is ingedeeld, voor wie niets heeft gekozen.",
@@ -11116,6 +11154,12 @@
         "value_workbench": "Werkbank: je verzoeken, dan het gesprek in korte bubbels. Aan de rechterkant wat Bragnan nu doet, en onder een lijn het volledige antwoord.",
         "value_workbench-flow": "Werkbank, in één geheel: hetzelfde als Werkbank, zonder de lijnen: het gesprek en het antwoord zijn één pagina.",
         "value_focus": "Lezen: één groot antwoord en niets anders. Je verzoeken zitten achter een knop boven het berichtvenster."
+      },
+      "feature_morning_brief": {
+        "name": "Ochtendbriefing",
+        "about": "Elke persoon kan een samenvatting van hun dag vragen, op het tijdstip dat zij kiezen. Er wordt niets verzonden naar iemand die het niet heeft ingeschakeld.",
+        "value_on": "Aan: elke persoon kan zijn eigen inschakelen in Mijn Bragnan, Ochtendbriefing",
+        "value_off": "Uit: niemand ontvangt er een, en degenen die zijn ingesteld wachten"
       }
     },
     "amounts": {
@@ -11549,6 +11593,7 @@
       "web": "Op het web",
       "work": "Om te werken en dingen te maken",
       "voice": "Stem",
+      "share": "Om te delen",
       "access": "Vanuit andere programma's"
     },
     "fixed": {
@@ -12270,5 +12315,56 @@
     "about": "Jouw bericht, het antwoord en de stappen worden definitief verwijderd. Wat het heeft gemaakt, zoals bestanden of taken, en wat ik ervan onthoud, blijft behouden.",
     "working": "Stop het voordat je het verwijdert.",
     "deleted": "Het verzoek is verwijderd."
+  },
+  "brief": {
+    "title": "Ochtendbriefing",
+    "intro": "Op het tijdstip dat u kiest, kijkt Bragnan naar wat u aanvinkt en vertelt u wat er vandaag toe doet. Het komt in uw inbox, en op uw telefoon en chats wanneer ze zijn verbonden.",
+    "state": {
+      "on": "Aan",
+      "paused": "Gepauzeerd",
+      "off": "Uit"
+    },
+    "send": "Stuur mij de brief",
+    "next": "Volgende: {when}",
+    "pausedHint": "Er wordt niets verzonden totdat u het weer inschakelt.",
+    "time": "Tijd",
+    "timeHint": "In de tijdzone van uw profiel.",
+    "days": "Dagen",
+    "reads": "Waar het naar kijkt",
+    "readsHint": "Het leest alleen: het verandert niets, verzendt niets en antwoordt niemand.",
+    "sources": {
+      "calendar": {
+        "name": "Agenda",
+        "about": "Vandaag, en wat u moet voorbereiden voor morgen"
+      },
+      "tasks": {
+        "name": "Taken",
+        "about": "Die te laat zijn of vandaag moeten worden afgerond"
+      },
+      "reminders": {
+        "name": "Herinneringen",
+        "about": "Die van vandaag"
+      },
+      "mail": {
+        "name": "E-mail",
+        "about": "Wat sinds gisteren is binnengekomen en wacht op iets van u"
+      },
+      "inbox": {
+        "name": "Inbox van Bragnan",
+        "about": "Wat u nog niet heeft gelezen"
+      }
+    },
+    "noMail": "Verbind eerst een e-mailaccount, in Mijn Bragnan, E-mail",
+    "words": "Iets meer",
+    "wordsHint": "In uw eigen woorden. Het wordt elke keer gevraagd.",
+    "wordsExample": "Het weer in Lyon, en het nieuws over elektrische fietsen",
+    "cost": "Elke brief is een verzoek aan uw model en telt mee in uw budget.",
+    "turnOn": "Inschakelen",
+    "turnedOn": "Uw ochtendbriefing is ingeschakeld",
+    "sendNow": "Stuur er nu een",
+    "sentNow": "Jouw brief wordt geschreven. Hij komt in jouw inbox.",
+    "history": "Bekijk de vorige",
+    "remove": "Verwijderen",
+    "removeConfirm": "Jouw ochtendbriefing en de geschiedenis ervan verwijderen? Je kunt op elk moment een nieuwe instellen."
   }
 }

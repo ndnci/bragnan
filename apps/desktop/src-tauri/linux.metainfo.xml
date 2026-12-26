@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- What software centers show of the app once it is installed: its name, its icon (through the desktop entry), its text. -->
+<component type="desktop-application">
+  <id>com.bragnan.desktop</id>
+  <name>Bragnan</name>
+  <summary>Not another chatbot. Your own intelligence.</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>Apache-2.0</project_license>
+  <developer id="com.bragnan">
+    <name>Bragnan</name>
+  </developer>
+  <description>
+    <p>An open-source personal AI that remembers, works, learns and lives on your own infrastructure.</p>
+    <p>This app opens your Bragnan, the one on your own server, in a window of its own:</p>
+    <ul>
+      <li>an icon by the clock, and the notifications of your computer</li>
+      <li>a shortcut to talk to it from any program</li>
+      <li>your files, programs and screen, only if you allow them, folder by folder</li>
+    </ul>
+    <p>It needs the address of a Bragnan: yours, or the one somebody runs for you.</p>
+  </description>
+  <launchable type="desktop-id">Bragnan.desktop</launchable>
+  <provides>
+    <binary>bragnan-desktop</binary>
+    <mediatype>x-scheme-handler/bragnan</mediatype>
+  </provides>
+  <url type="homepage">https://github.com/ndnci/bragnan</url>
+  <url type="bugtracker">https://github.com/ndnci/bragnan/issues</url>
+  <screenshots>
+    <screenshot type="default">
+      <caption>The home screen</caption>
+      <image type="source">https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/presence-dark.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Tasks</caption>
+      <image type="source">https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-dark.png</image>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1"/>
+</component>

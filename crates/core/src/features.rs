@@ -119,6 +119,11 @@ impl On {
         self.0.contains(id)
     }
 
+    /// Those that are on.
+    pub fn ids(&self) -> impl Iterator<Item = &'static str> {
+        self.0.iter().copied()
+    }
+
     /// The tools of those that are off.
     pub fn off_tools(&self) -> Vec<&'static str> {
         own()

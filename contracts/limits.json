@@ -21,6 +21,11 @@
     "file": "apps/web/src/lib/avatars.ts",
     "find": "MAX_PICTURE_BYTES = "
   },
+  "sharedExchanges": {
+    "value": 100,
+    "file": "crates/agent/src/answer_links.rs",
+    "find": "MAX_EXCHANGES: i64 = "
+  },
   "sites": { "value": 100, "file": "crates/net/src/proxy.rs", "find": "MAX_SITES: usize = " },
   "imageRoomGb": {
     "value": 5,

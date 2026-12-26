@@ -203,5 +203,15 @@
   "github_assigned_title": "{repository} : qui vous est assigné",
   "github_mentioned_title": "{repository} : vous êtes mentionné",
   "github_removed_title": "GitHub : {account} n’est plus connecté",
-  "github_removed_body": "Bragnan ne peut plus atteindre ses dépôts. Ajoutez-le à nouveau dans Mon Bragnan, GitHub."
+  "github_removed_body": "Bragnan ne peut plus atteindre ses dépôts. Ajoutez-le à nouveau dans Mon Bragnan, GitHub.",
+  "brief": {
+    "name": "Résumé matinal",
+    "ask": "Rédigez mon résumé matinal : ce qui compte aujourd’hui, en quelques lignes. Regardez :",
+    "calendar": "mon calendrier : aujourd’hui, et ce que je dois préparer pour demain",
+    "tasks": "mes tâches en retard ou à faire aujourd’hui",
+    "reminders": "mes rappels du jour",
+    "mail": "les e-mails reçus depuis hier qui attendent quelque chose de ma part",
+    "inbox": "ce que je n’ai pas encore lu dans Bragnan, donné ci-dessous",
+    "rules": "Commencez par ce qui ne peut pas attendre, et dites quand. Laissez de côté ce qui n’a rien de nouveau. Si vous ne pouvez pas consulter l’un de ces éléments, dites-le en une ligne à la fin. Lisez et dites seulement : ne changez rien, n’envoyez rien et ne répondez à personne."
+  }
 }

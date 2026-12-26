@@ -347,7 +347,8 @@
       "localModels": "Lokale modeller",
       "waysOut": "Internettutganger",
       "sharedWaysOut": "Internettutganger",
-      "support": "Brukerstøtte"
+      "support": "Brukerstøtte",
+      "brief": "Morgenbriefing"
     },
     "appearance": "Utseende",
     "theme": "Tema",
@@ -1781,7 +1782,10 @@
       "damaged_backup": "Denne sikkerhetskopien er skadet: den kan ikke gjenopprettes.",
       "backup_encrypted": "Denne sikkerhetskopien er kryptert, og det som åpner den er ikke på denne serveren. Gjenopprett den fra serveren.",
       "backup_no_checksum": "Denne sikkerhetskopien har ingen sjekksum, så det er ikke sikkert at den er hel. Gjenopprett den fra serveren.",
-      "backup_no_room": "Disken har for lite plass igjen til å gjenopprette denne sikkerhetskopien trygt."
+      "backup_no_room": "Disken har for lite plass igjen til å gjenopprette denne sikkerhetskopien trygt.",
+      "private": "En privat samtale deles ikke: ingenting av den er ment å bli værende.",
+      "no_answer": "Det er ikke noe svar å dele ennå.",
+      "too_many_links": "Du har allerede mange lenker. Stopp en du ikke lenger trenger først."
     },
     "payload_too_large": "Dette er større enn tillatt.",
     "demo": "Ikke en del av demoen: på din egen Bragnan fungerer dette."
@@ -2240,7 +2244,23 @@
       "copied": "Kopiert.",
       "saved": "Bildet er i nedlastingene dine.",
       "failed": "Kunne ikke kopiere. Merk teksten og kopier den selv.",
-      "asked": "Kopier forespørselen din"
+      "asked": "Kopier forespørselen din",
+      "share": "Del via lenke…"
+    },
+    "share": {
+      "title": "Del via lenke",
+      "intro": "Alle som har lenken kan lese svaret, uten konto.",
+      "copy": "Lenken viser en kopi som er laget nå. Det du spør om senere er ikke med, og ingen kan skrive til Bragnan eller se kontoen din.",
+      "files": "Bilder, filer og hva de tilkoblede tjenestene dine viser er ikke inkludert: navnet eller beskrivelsen deres vises i stedet.",
+      "stop": "Du kan stoppe lenken når som helst, her eller i Min Bragnan, Enheter. Kopien blir da slettet.",
+      "what": "Hva skal deles",
+      "answer": "Dette svaret",
+      "whole": "Hele samtalen",
+      "wholeHint": "De siste {$sharedExchanges} spørsmålene i dette emnet, med svarene deres. Les dem igjen før du deler.",
+      "already": "Lenker til dette svaret som fortsatt fungerer",
+      "mine": "Lenker til svarene mine",
+      "mineIntro": "Hver av disse lenkene viser en kopi av et svar til alle som har den. Stopp dem du ikke lenger trenger.",
+      "summary": "{count, plural, one {# svar} other {# svar}} · opprettet {created} · stopper {expires} · åpnet {opened, plural, one {# gang} other {# ganger}}"
     }
   },
   "thread": {
@@ -3431,6 +3451,7 @@
       "errors": {
         "missed": "gikk glipp av mens den var offline",
         "budget": "månedlig budsjett nådd",
+        "feature_off": "morgenbriefingen er slått av på denne instansen",
         "busy": "forrige kjøring pågår fortsatt",
         "rate_limited": "for mange kjøringer denne timen",
         "paused": "automatisering satt på pause",
@@ -4886,6 +4907,12 @@
     "otherAccount": "Denne invitasjonen er for {email}. Logg ut og logg inn med den kontoen for å godta den.",
     "create": "Opprett min konto"
   },
+  "shared": {
+    "title": "Et delt svar",
+    "gone": "Denne lenken fungerer ikke lenger: den er utløpt, eller personen som laget den har stoppet den.",
+    "when": "Delt {created}. Lenken fungerer til {expires}.",
+    "note": "Dette er en kopi av et svar skrevet av en AI-assistent. Sjekk det som er viktig før du stoler på det."
+  },
   "sso": {
     "title": "Logg inn med {name}",
     "intro": "Koble til {name}-kontoen din for å logge inn uten passord. Passordet ditt og to-trinns pålogging fungerer fortsatt.",
@@ -6036,7 +6063,7 @@
         "description": "Leser molekyler fra SMILES eller filer og beregner deres egenskaper, likhet og bilder med RDKit."
       },
       "morning-brief": {
-        "title": "Min morgenbrief",
+        "title": "Min morgenbriefing",
         "description": "Forteller deg hvordan dagen din ser ut: avtaler, oppgaver som forfaller, og viktige e-poster."
       },
       "moving-home": {
@@ -9198,6 +9225,8 @@
       "file_delete": "Slettet en fil",
       "file_link_create": "Opprettet en delingslenke for en fil",
       "file_link_revoke": "Tilbakekalte en delingslenke",
+      "answer_link_create": "Opprettet en lenke til et svar",
+      "answer_link_stop": "Stoppet en lenke til et svar",
       "file_trash_empty": "Tømte papirkurven",
       "instance_identity": "Endret instansens identitet",
       "invitation_accepted": "Aksepterte en invitasjon",
@@ -9898,6 +9927,7 @@
       "change_setting": "Endre en innstilling",
       "confirm_credential": "Bekreft en ny pålogging",
       "create_automation": "Opprett en automatisering",
+      "set_morning_brief": "Sett morgenbriefingen",
       "create_automation_script": "Skriv et automatiseringsprogram",
       "create_credential": "Lagre en ny pålogging",
       "create_reminder": "Sett en påminnelse",
@@ -10025,6 +10055,7 @@
       "change_setting": "Endrer en innstilling som tema, språk eller stille timer; aldri sikkerhet eller tillatelser.",
       "confirm_credential": "Beholder den nye innloggingen hvis registreringen fungerte, fjerner den ellers.",
       "create_automation": "Setter opp arbeid som gjøres etter en tidsplan eller ved en hendelse, etter at du har godkjent det.",
+      "set_morning_brief": "Setter opp, endrer eller setter morgenbriefingen på pause, etter at du godkjenner den.",
       "create_automation_script": "Skriver et lite program for en automasjon; du godkjenner det før det kjører.",
       "create_credential": "Lager et sterkt passord for en ny konto og lagrer det i hvelvet ditt.",
       "create_reminder": "Minner deg på noe på et gitt tidspunkt, én gang eller regelmessig.",
@@ -10152,6 +10183,7 @@
       "change_setting": "Endrer en av innstillingene dine når du ber om det: tema, språk, tidssone, navn, stemme, varsler, stille timer, bilder i nettleseren. Det som beskytter kontoen din, passordet ditt og disse tillatelsene kan aldri endres på denne måten.",
       "confirm_credential": "Sier hvordan en registrering gikk: den nye påloggingen blir i hvelvet ditt hvis det fungerte, og fjernes hvis nettstedet avviste den.",
       "create_automation": "Setter opp noe som skjer uten deg: på en tidsplan, én gang på en dato, eller når en oppgave opprettes, fullføres eller tildeles. Den kan deretter spørre Bragnan om noe, legge til en oppgave eller varsle deg. Du godkjenner hver automatisering før den starter.",
+      "set_morning_brief": "Setter tid og dager for morgenbriefingen, hva den ser på (kalender, oppgaver, påminnelser, e-post, innboksen til Bragnan) og hva du ønsker mer, eller setter den på pause. Det er én per person. Du godkjenner hver endring før den trer i kraft, og hver brief er en forespørsel til modellen din. Den fjerner aldri briefen eller historikken: du gjør det på skjermen.",
       "create_automation_script": "Skriver et lite program som overvåker noe for deg, for eksempel en pris, en aksje eller nye jobbtilbud, og kjører av seg selv på en tidsplan. Det kjører isolert og når bare nettstedene som er oppført. Du leser programmet og godkjenner det før det noen gang kjører.",
       "create_credential": "Forbereder en ny konto på et nettsted: lager et sterkt passord på serveren og holder påloggingen i hvelvet ditt. Modellen ser aldri passordet; den kan bare få det fylt inn på det nettstedet.",
       "create_reminder": "Minner deg på noe på det tidspunktet du gir, én gang eller hver dag, ukedag, uke eller måned. Det kommer under Påminnelser, og på telefonen og chatter når de er tilkoblet.",
@@ -11106,6 +11138,12 @@
         "value_on": "På: hver person kan gi et program et API-token",
         "value_off": "Av: adressen svarer ikke"
       },
+      "feature_answer_links": {
+        "name": "Dele et svar via lenke",
+        "about": "En knapp ved siden av hvert svar lager en lenke som viser en kopi av det, eller av hele samtalen, til alle som har lenken, uten konto. Det krever en rolle som kan dele via lenke.",
+        "value_on": "På: personer hvis rolle tillater det kan lage lenker",
+        "value_off": "Av: ingen lenke lages, og de som allerede er laget åpner ingenting"
+      },
       "home_layout": {
         "name": "Oppstilling av startskjermen",
         "about": "Hvordan startskjermen er arrangert, for de som ikke valgte noe.",
@@ -11116,6 +11154,12 @@
         "value_workbench": "Arbeidsbenk: dine forespørsler, deretter samtalen i korte bobler. Til høyre, hva Bragnan gjør nå, og under en linje hele svaret.",
         "value_workbench-flow": "Arbeidsbenk, i ett stykke: samme som Arbeidsbenk, uten linjene: samtalen og svaret er én side.",
         "value_focus": "Lesing: ett stort svar og ingenting annet. Dine forespørsler er bak en knapp over meldingsboksen."
+      },
+      "feature_morning_brief": {
+        "name": "Morgenbriefing",
+        "about": "Hver person kan be om et sammendrag av dagen sin, på det tidspunktet de velger. Ingenting sendes til noen som ikke har slått den på.",
+        "value_on": "På: hver person kan slå på sin egen i Min Bragnan, Morgenbriefing",
+        "value_off": "Av: ingen mottar en, og de som er satt opp venter"
       }
     },
     "amounts": {
@@ -11549,6 +11593,7 @@
       "web": "På nettet",
       "work": "For å jobbe og lage ting",
       "voice": "Stemme",
+      "share": "Å dele",
       "access": "Fra andre programmer"
     },
     "fixed": {
@@ -12270,5 +12315,56 @@
     "about": "Meldingen din, svaret og trinnene slettes permanent. Hva den har laget, som filer eller oppgaver, og hva jeg husker fra den, blir værende.",
     "working": "Stopp den før du sletter den.",
     "deleted": "Forespørselen er slettet."
+  },
+  "brief": {
+    "title": "Morgenbriefing",
+    "intro": "På det tidspunktet du velger, ser Bragnan på hva du har krysset av og forteller deg hva som er viktig i dag. Den kommer i innboksen din, og på telefonen og chatter når de er tilkoblet.",
+    "state": {
+      "on": "På",
+      "paused": "Pauset",
+      "off": "Av"
+    },
+    "send": "Send meg briefen",
+    "next": "Neste: {when}",
+    "pausedHint": "Ingenting sendes før du slår den på igjen.",
+    "time": "Tid",
+    "timeHint": "I tidssonen til profilen din.",
+    "days": "Dager",
+    "reads": "Hva den ser på",
+    "readsHint": "Den leser bare: den endrer ingenting, sender ingenting og svarer ingen.",
+    "sources": {
+      "calendar": {
+        "name": "Kalender",
+        "about": "I dag, og hva du skal forberede til i morgen"
+      },
+      "tasks": {
+        "name": "Oppgaver",
+        "about": "De som er forsinket eller forfaller i dag"
+      },
+      "reminders": {
+        "name": "Påminnelser",
+        "about": "Dagens påminnelser"
+      },
+      "mail": {
+        "name": "E-post",
+        "about": "Det som har kommet siden i går og venter på noe fra deg"
+      },
+      "inbox": {
+        "name": "Innboks til Bragnan",
+        "about": "Det du ikke har lest ennå"
+      }
+    },
+    "noMail": "Koble til en e-postkonto først, i Min Bragnan, E-post",
+    "words": "Noe mer",
+    "wordsHint": "Med dine egne ord. Det blir spurt hver gang.",
+    "wordsExample": "Været i Lyon, og nyheter om elsykler",
+    "cost": "Hver brief er en forespørsel til modellen din, og teller i budsjettet ditt.",
+    "turnOn": "Slå på",
+    "turnedOn": "Morgenbriefingen din er på",
+    "sendNow": "Send en nå",
+    "sentNow": "Briefen din blir skrevet. Den kommer i innboksen din.",
+    "history": "Se de tidligere",
+    "remove": "Fjern",
+    "removeConfirm": "Fjerne morgenbriefingen og historikken? Du kan sette opp en ny når som helst."
   }
 }

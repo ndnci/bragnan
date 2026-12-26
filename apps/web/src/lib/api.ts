@@ -1191,6 +1191,37 @@ export function useRevokeApiToken() {
   });
 }
 
+// ── Links that show an answer (ADR-0158) ─────────────────────────────────────
+
+export type AnswerLink = Schemas["AnswerLink"];
+const answerLinkKeys = { all: ["answer-links"] as const };
+
+/** The links of the person that open; those of one request with `run`. */
+export function useAnswerLinks(run?: string) {
+  return useQuery({
+    queryKey: [...answerLinkKeys.all, run ?? null],
+    queryFn: () => unwrap(api.GET("/api/v1/me/answer-links", { params: { query: { run } } })),
+  });
+}
+
+export function useShareAnswer(run: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: Schemas["NewAnswerLink"]) =>
+      unwrap(api.POST("/api/v1/runs/{id}/links", { params: { path: { id: run } }, body })),
+    onSuccess: () => void qc.invalidateQueries({ queryKey: answerLinkKeys.all }),
+  });
+}
+
+export function useStopAnswerLink() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      unwrap(api.DELETE("/api/v1/me/answer-links/{id}", { params: { path: { id } } })),
+    onSuccess: () => void qc.invalidateQueries({ queryKey: answerLinkKeys.all }),
+  });
+}
+
 // ── Two-step sign-in (B-008) ─────────────────────────────────────────────────
 
 export const twoFactorKeys = { status: ["two-factor"] as const };
@@ -2818,6 +2849,31 @@ export function useAutomations() {
     queryKey: automationKeys.all,
     queryFn: () => unwrap(api.GET("/api/v1/automations")),
     refetchInterval: 30_000,
+  });
+}
+
+export type MorningBrief = Schemas["MorningBrief"];
+
+const briefKey = [...automationKeys.all, "brief"] as const;
+
+/** The morning brief of the person signed in (ADR-0159): an automation of its own kind. */
+export function useBrief() {
+  return useQuery({ queryKey: briefKey, queryFn: () => unwrap(api.GET("/api/v1/me/brief")) });
+}
+
+export function useSetBrief() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: Schemas["NewMorningBrief"]) => unwrap(api.PUT("/api/v1/me/brief", { body })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: automationKeys.all }),
+  });
+}
+
+export function useRemoveBrief() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => unwrap(api.DELETE("/api/v1/me/brief")),
+    onSuccess: () => qc.invalidateQueries({ queryKey: automationKeys.all }),
   });
 }
 

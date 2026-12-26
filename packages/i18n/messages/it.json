@@ -347,7 +347,8 @@
       "localModels": "Modelli locali",
       "waysOut": "Vie d'uscita",
       "sharedWaysOut": "Vie d'uscita",
-      "support": "Supporto"
+      "support": "Supporto",
+      "brief": "Riepilogo mattutino"
     },
     "appearance": "Aspetto",
     "theme": "Tema",
@@ -1781,7 +1782,10 @@
       "damaged_backup": "Questo backup è danneggiato: non può essere ripristinato.",
       "backup_encrypted": "Questo backup è crittografato e ciò che lo apre non si trova su questo server. Ripristinalo dal server.",
       "backup_no_checksum": "Questo backup non ha un checksum, quindi nulla garantisce che sia integro. Ripristinalo dal server.",
-      "backup_no_room": "Il disco ha troppo poco spazio libero per ripristinare questo backup in sicurezza."
+      "backup_no_room": "Il disco ha troppo poco spazio libero per ripristinare questo backup in sicurezza.",
+      "private": "Una conversazione privata non è condivisa: nulla di essa è destinato a rimanere.",
+      "no_answer": "Non c'è ancora una risposta da condividere.",
+      "too_many_links": "Hai già molti link. Fermane prima uno di cui non hai più bisogno."
     },
     "payload_too_large": "Supera la dimensione consentita.",
     "demo": "Non fa parte della demo: sul tuo Bragnan funziona."
@@ -2240,7 +2244,23 @@
       "copied": "Copiato.",
       "saved": "L'immagine è nei tuoi download.",
       "failed": "Impossibile copiare. Seleziona il testo e copialo a mano.",
-      "asked": "Copia la tua richiesta"
+      "asked": "Copia la tua richiesta",
+      "share": "Condividi tramite link…"
+    },
+    "share": {
+      "title": "Condividi tramite link",
+      "intro": "Chiunque abbia il link legge la risposta, senza un account.",
+      "copy": "Il link mostra una copia creata ora. Quello che chiedi dopo non è incluso, e nessuno può scrivere a Bragnan o vedere il tuo account.",
+      "files": "Immagini, file e ciò che mostrano i tuoi servizi collegati non sono inclusi: al loro posto vengono mostrati il nome o la descrizione.",
+      "stop": "Puoi interrompere il link in qualsiasi momento, qui o in Il mio Bragnan, Dispositivi. La copia viene quindi eliminata.",
+      "what": "Cosa condividere",
+      "answer": "Questa risposta",
+      "whole": "L'intera conversazione",
+      "wholeHint": "Le ultime {$sharedExchanges} domande di questo argomento, con le relative risposte. Rileggile prima di condividere.",
+      "already": "Link a questa risposta ancora funzionanti",
+      "mine": "Link alle mie risposte",
+      "mineIntro": "Ciascuno di questi link mostra una copia di una risposta a chiunque lo possieda. Interrompi quelli di cui non hai più bisogno.",
+      "summary": "{count, plural, one {# risposta} other {# risposte}} · creato {created} · scade il {expires} · aperto {opened, plural, one {# volta} other {# volte}}"
     }
   },
   "thread": {
@@ -3431,6 +3451,7 @@
       "errors": {
         "missed": "persa mentre era offline",
         "budget": "budget mensile raggiunto",
+        "feature_off": "il riepilogo mattutino è disattivato su questa istanza",
         "busy": "esecuzione precedente ancora in corso",
         "rate_limited": "troppe esecuzioni in quest'ora",
         "paused": "automazione in pausa",
@@ -4885,6 +4906,12 @@
     "signIn": "{email} ha già un account qui. Accedi, poi accetta l’invito in Il mio Bragnan, Persone.",
     "otherAccount": "Questo invito è per {email}. Esci e accedi con quell’account per accettarlo.",
     "create": "Crea il mio account"
+  },
+  "shared": {
+    "title": "Una risposta condivisa",
+    "gone": "Questo link non funziona più: è scaduto o la persona che lo ha creato lo ha interrotto.",
+    "when": "Condiviso il {created}. Il link funziona fino al {expires}.",
+    "note": "Questa è una copia di una risposta scritta da un assistente AI. Verifica ciò che è importante prima di fare affidamento su di essa."
   },
   "sso": {
     "title": "Accedi con {name}",
@@ -9198,6 +9225,8 @@
       "file_delete": "Ha eliminato un file",
       "file_link_create": "Ha creato un link di condivisione per un file",
       "file_link_revoke": "Ha revocato un link di condivisione",
+      "answer_link_create": "Creato un link a una risposta",
+      "answer_link_stop": "Interrotto un link a una risposta",
       "file_trash_empty": "Ha svuotato il cestino",
       "instance_identity": "Ha cambiato l’identità dell’istanza",
       "invitation_accepted": "Ha accettato un invito",
@@ -9898,6 +9927,7 @@
       "change_setting": "Cambiare un’impostazione",
       "confirm_credential": "Confermare un nuovo accesso",
       "create_automation": "Creare un’automazione",
+      "set_morning_brief": "Imposta il riepilogo mattutino",
       "create_automation_script": "Scrivere un programma di automazione",
       "create_credential": "Salvare un nuovo accesso",
       "create_reminder": "Impostare un promemoria",
@@ -10025,6 +10055,7 @@
       "change_setting": "Cambia una preferenza come tema, lingua o ore di silenzio; mai la sicurezza o i permessi.",
       "confirm_credential": "Conserva il nuovo accesso se l’iscrizione è riuscita, altrimenti lo elimina.",
       "create_automation": "Prepara un lavoro a orari fissi o su un evento, dopo la tua approvazione.",
+      "set_morning_brief": "Configura, modifica o mette in pausa il tuo riepilogo mattutino, dopo che lo approvi.",
       "create_automation_script": "Scrive un piccolo programma per un’automazione; lo approvi prima tu.",
       "create_credential": "Crea una password robusta per un nuovo account e la mette nella cassaforte.",
       "create_reminder": "Ti ricorda qualcosa all’ora indicata, una volta o regolarmente.",
@@ -10152,6 +10183,7 @@
       "change_setting": "Cambia una delle tue preferenze quando lo chiedi: tema, lingua, fuso orario, nome, voce, notifiche, ore di silenzio, immagini del browser. Ciò che protegge il tuo account, la password e questi permessi non può mai essere cambiato così.",
       "confirm_credential": "Dice com’è andata un’iscrizione: il nuovo accesso resta nella tua cassaforte se è riuscita e viene tolto se il sito l’ha rifiutata.",
       "create_automation": "Imposta qualcosa che avviene senza di te: a orari fissi, una volta a una data, o quando un’attività viene creata, completata o assegnata. Può allora chiedere qualcosa a Bragnan, aggiungere un’attività o avvisarti. Approvi ogni automazione prima che cominci.",
+      "set_morning_brief": "Imposta l'ora e i giorni del tuo riepilogo mattutino, cosa controlla (calendario, attività, promemoria, email, la posta in arrivo di Bragnan) e cosa vuoi in più, o lo mette in pausa. Ce n'è uno per ogni persona. Approvi ogni modifica prima che venga applicata, e ogni riepilogo è una richiesta al tuo modello. Non rimuove mai il tuo riepilogo o la sua cronologia: lo fai tu nella sua schermata.",
       "create_automation_script": "Scrive un piccolo programma che tiene d’occhio qualcosa per te, come un prezzo, una disponibilità o nuove offerte di lavoro, e gira da solo a orari fissi. È isolato e raggiunge solo i siti indicati. Leggi il programma e lo approvi prima che giri per la prima volta.",
       "create_credential": "Prepara un nuovo account su un sito: crea una password sicura sul server e conserva l’accesso nella tua cassaforte. Il modello non vede mai la password; può solo farla inserire in quel sito.",
       "create_reminder": "Ti ricorda qualcosa all’ora che indichi, una volta oppure ogni giorno, giorno feriale, settimana o mese. Arriva in Promemoria, e sul telefono e nelle chat se sono collegati.",
@@ -11106,6 +11138,12 @@
         "value_on": "Attivo: ogni persona può dare a un programma un token API",
         "value_off": "Disattivo: l'indirizzo non risponde"
       },
+      "feature_answer_links": {
+        "name": "Condivisione di una risposta tramite link",
+        "about": "Un pulsante accanto a ogni risposta crea un link che mostra una copia di essa, o dell'intera conversazione, a chiunque abbia il link, senza un account. Richiede un ruolo che possa condividere tramite link.",
+        "value_on": "Attivo: le persone il cui ruolo lo consente possono creare link",
+        "value_off": "Disattivo: nessun link viene creato e quelli già creati non aprono nulla"
+      },
       "home_layout": {
         "name": "Disposizione della schermata iniziale",
         "about": "Come è organizzata la schermata principale, per chi non ha scelto nulla.",
@@ -11116,6 +11154,12 @@
         "value_workbench": "Banco di lavoro: le tue richieste, poi la conversazione in brevi bolle. A destra, cosa sta facendo Bragnan ora, e sotto una riga l'intera risposta.",
         "value_workbench-flow": "Banco di lavoro, tutto in uno: lo stesso di Banco di lavoro, senza le righe: la conversazione e la risposta sono una pagina unica.",
         "value_focus": "Lettura: una grande risposta e nient'altro. Le tue richieste sono dietro un pulsante sopra la casella di messaggio."
+      },
+      "feature_morning_brief": {
+        "name": "Riepilogo mattutino",
+        "about": "Ogni persona può richiedere un riepilogo della propria giornata, all'ora che sceglie. Niente viene inviato a chi non lo ha attivato.",
+        "value_on": "Attivo: ogni persona può attivare il proprio in Il mio Bragnan, Riepilogo mattutino",
+        "value_off": "Disattivo: nessuno ne riceve uno, e quelli configurati aspettano"
       }
     },
     "amounts": {
@@ -11549,6 +11593,7 @@
       "web": "Sul web",
       "work": "Per lavorare e creare",
       "voice": "Voce",
+      "share": "Da condividere",
       "access": "Da altri programmi"
     },
     "fixed": {
@@ -12270,5 +12315,56 @@
     "about": "Il tuo messaggio, la sua risposta e i suoi passaggi vengono eliminati definitivamente. Ciò che ha creato, come file o attività, e ciò che ricordo da esso rimangono.",
     "working": "Fermala prima di eliminarla.",
     "deleted": "La richiesta è stata eliminata."
+  },
+  "brief": {
+    "title": "Riepilogo mattutino",
+    "intro": "All'ora che scegli, Bragnan controlla cosa hai selezionato e ti dice cosa è importante oggi. Arriva nella tua posta in arrivo, e sul tuo telefono e chat quando sono connessi.",
+    "state": {
+      "on": "Attivo",
+      "paused": "In pausa",
+      "off": "Disattivo"
+    },
+    "send": "Inviami il riepilogo",
+    "next": "Prossimo: {when}",
+    "pausedHint": "Niente viene inviato finché non lo riattivi.",
+    "time": "Ora",
+    "timeHint": "Nel fuso orario del tuo profilo.",
+    "days": "Giorni",
+    "reads": "Cosa controlla",
+    "readsHint": "Legge solo: non modifica nulla, non invia nulla e non risponde a nessuno.",
+    "sources": {
+      "calendar": {
+        "name": "Calendario",
+        "about": "Oggi, e cosa preparare per domani"
+      },
+      "tasks": {
+        "name": "Attività",
+        "about": "Quelle in ritardo o in scadenza oggi"
+      },
+      "reminders": {
+        "name": "Promemoria",
+        "about": "Quelli di oggi"
+      },
+      "mail": {
+        "name": "Email",
+        "about": "Ciò che è arrivato da ieri e aspetta qualcosa da te"
+      },
+      "inbox": {
+        "name": "Posta in arrivo di Bragnan",
+        "about": "Ciò che non hai ancora letto"
+      }
+    },
+    "noMail": "Collega prima un account email, in Il mio Bragnan, Email",
+    "words": "Qualcosa in più",
+    "wordsHint": "Con le tue parole. Viene chiesto ogni volta.",
+    "wordsExample": "Il meteo a Lione e le notizie sulle bici elettriche",
+    "cost": "Ogni riepilogo è una richiesta al tuo modello e conta nel tuo budget.",
+    "turnOn": "Attiva",
+    "turnedOn": "Il tuo riepilogo mattutino è attivo",
+    "sendNow": "Inviane uno ora",
+    "sentNow": "Il tuo riepilogo è in fase di scrittura. Arriva nella tua posta in arrivo.",
+    "history": "Vedi i precedenti",
+    "remove": "Rimuovi",
+    "removeConfirm": "Rimuovere il tuo riepilogo mattutino e la sua cronologia? Puoi configurarne un altro in qualsiasi momento."
   }
 }

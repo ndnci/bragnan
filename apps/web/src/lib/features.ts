@@ -3,7 +3,7 @@ import { useTranslations } from "next-intl";
 import type { InstanceFeature } from "./api";
 
 /** The parts of the list, in the order they are read. */
-export const FEATURE_GROUPS = ["web", "work", "voice", "access"] as const;
+export const FEATURE_GROUPS = ["web", "work", "voice", "share", "access"] as const;
 
 export type FeatureFilter = "all" | "on" | "off";
 export type FeatureWords = (id: string) => { name: string; about: string };

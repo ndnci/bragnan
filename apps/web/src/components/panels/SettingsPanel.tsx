@@ -40,6 +40,7 @@ import { PasswordSettings } from "./PasswordSettings";
 import { SecuritySettings } from "./SecuritySettings";
 import { AccountsSettings } from "./AccountsSettings";
 import { MyRole, RolesSettings } from "./RolesSettings";
+import { AnswerLinks } from "./AnswerLinks";
 import { ApiTokens } from "./ApiTokens";
 import { AvatarSettings } from "./AvatarSettings";
 import { AuditLog } from "./AuditLog";
@@ -58,6 +59,7 @@ import { ComputersSettings } from "./ComputersSettings";
 import { ConnectionsSettings } from "./ConnectionsSettings";
 import { DrivesSettings } from "./DrivesSettings";
 import { ImportSettings } from "./ImportSettings";
+import { BriefSettings } from "./BriefSettings";
 import { LearningSettings } from "./LearningSettings";
 import { CorrectionsSettings } from "./CorrectionsSettings";
 import { TopicsFiling } from "./TopicsFiling";
@@ -115,6 +117,7 @@ export const sections: Record<string, React.ComponentType> = {
   people: PeopleSettings,
   support: SupportSettings,
   agent: Agent,
+  brief: BriefSettings,
   models: ModelsSettings,
   voice: VoiceSettings,
   budgets: BudgetsSettings,
@@ -514,6 +517,7 @@ function Sessions() {
         {t("settings.logout")}
       </Button>
       <ApiTokens />
+      <AnswerLinks />
     </div>
   );
 }

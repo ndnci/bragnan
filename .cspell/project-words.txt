@@ -123,6 +123,7 @@ Cranelift
 createapp
 creds
 CRET
+crosspost
 ctap
 datadome
 dataid
@@ -980,3 +981,10 @@ chatcmpl
 logprobs
 icanon
 xhigh
+metainfo
+appstream
+appstreamcli
+mediatype
+oars
+launchable
+bugtracker

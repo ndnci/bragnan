@@ -111,6 +111,7 @@ pub const PLACES: &[(&str, Way)] = &[
         ),
     ),
     ("/account/agent", Api("GET /skills/learning")),
+    ("/account/brief", Command("brief")),
     ("/account/models", Api("GET /models/choice")),
     ("/account/voice", Api("GET /voice/settings")),
     ("/account/permissions", Api("GET /tools")),
@@ -176,6 +177,7 @@ pub const PLACES: &[(&str, Way)] = &[
     ("/invite", Screen("an invitation opens in a browser")),
     ("/import", Screen("it shows the text another app shares")),
     ("/connect", Command("pair")),
+    ("/shared", Screen("a shared answer opens in a browser")),
 ];
 
 /// Said for a screen, on one line.

@@ -2,8 +2,9 @@
 
 import { UnstyledButton } from "@mantine/core";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { fileContentUrl } from "@/lib/api";
+import { Outside } from "./outside";
 
 /**
  * What is tried in turn. An answer names a file, never its type: what has no small copy may be a picture of
@@ -27,9 +28,12 @@ export function FilePicture({
 }) {
   const t = useTranslations("run.created");
   const tv = useTranslations("views");
+  const outside = useContext(Outside);
   const [tried, setTried] = useState(small ? 0 : 1);
   const now = TRIES[tried];
   const next = () => setTried((n) => n + 1);
+  // Its place is said: whoever reads a shared answer has no way to the file.
+  if (outside) return <span className="text-muted">{alt || tv("picture")}</span>;
   if (now === "gone") return <span className="text-muted">{alt ? `${alt} (${t("gone")})` : t("gone")}</span>;
   if (now === "video")
     return (

@@ -80,6 +80,7 @@
     "/account/people",
     "/account/support",
     "/account/agent",
+    "/account/brief",
     "/account/models",
     "/account/voice",
     "/account/permissions",
@@ -135,7 +136,8 @@
     "/setup",
     "/invite",
     "/import",
-    "/connect"
+    "/connect",
+    "/shared"
   ],
   "sections": {
     "general": "/account/general",
@@ -144,6 +146,7 @@
     "people": "/account/people",
     "support": "/account/support",
     "agent": "/account/agent",
+    "brief": "/account/brief",
     "models": "/account/models",
     "voice": "/account/voice",
     "permissions": "/account/permissions",

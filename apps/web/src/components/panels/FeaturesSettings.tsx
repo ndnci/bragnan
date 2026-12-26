@@ -6,9 +6,11 @@ import {
   IconBulb,
   IconEar,
   IconHammer,
+  IconLink,
   IconMicrophone,
   IconSearch,
   IconToggleRight,
+  IconSunrise,
   IconTool,
   IconWorld,
   IconWorldSearch,
@@ -35,6 +37,8 @@ const ICONS: Record<string, Icon> = {
   thinking: IconBulb,
   wake_phrase: IconEar,
   openai_api: IconApi,
+  answer_links: IconLink,
+  morning_brief: IconSunrise,
 };
 
 /** The model other programs name: Bragnan chooses the real one, as for any request. */

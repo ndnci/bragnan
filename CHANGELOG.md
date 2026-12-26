@@ -6,11 +6,25 @@ its Conventional Commits.
 
 ## Unreleased
 
+### The app for computers
+- On Linux, the packages say who makes the app, its page and what it does, and software centers show its name, its icon and pictures of it once
+  it is installed. Ubuntu still says “Potentially unsafe” of any `.deb` that is not from its store: the guide explains it.
+
 ### Models that end
 - **Bragnan sees by itself that a model is about to stop.** It reads the list of each of your services again every day. The lists where
   you choose a model say “Its service stops it on…”, and Bragnan no longer picks such a model by itself.
 - **If you chose a model that ends, you are told in time**, with the one its service recommends when it names one, and the notification
   opens the screen where you change it. You are also told when a service takes a model out of its list without a word.
+
+### Every morning
+- **A morning brief**, at the time and on the days you choose: what matters today, from your calendar, your tasks, your reminders, your email
+  and what you have not read in Bragnan, and one thing more in your own words, such as the weather. Turn it on in **My Bragnan → Morning
+  brief**, at the first visit, or by asking for it. It only reads, and nothing is sent before you turn it on. In the terminal: `bragnan brief`.
+
+### Sharing an answer
+- **A link that shows an answer, or the whole conversation, to someone without an account**, with its charts and tables. **Share by link…** is
+  beside the copy button. It shows a copy made at that moment, for 1 to 90 days or until you stop it, without your files nor what your
+  connected services show. In the terminal: `bragnan requests share`.
 
 ### Features, in one list
 - **Administration → Features** shows everything that can be on or off for everyone, with what it does, a search, and a switch. What

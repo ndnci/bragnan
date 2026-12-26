@@ -129,6 +129,7 @@ export const SCENE_OF_TOOL = {
 
   list_automations: "automation",
   create_automation: "automation",
+  set_morning_brief: "automation",
   create_automation_script: "automation",
   update_automation_script: "automation",
   test_automation_script: "automation",

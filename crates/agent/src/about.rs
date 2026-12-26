@@ -232,6 +232,7 @@ pub const THINGS: &[Thing] = &[
     thing("First conversation", "/", "For someone who does not know where to begin: the button under the greeting, as long as they have no topic (`/start` in the terminal's chat). Bragnan asks a few short questions, says what it understood, saves it once they agree, puts what identifies them on their own card in Memory, People, and offers what to start with. Later, they only have to say it: get to know me."),
     // What is kept.
     thing("Files", "/files", "Folders, versions, trash, favourites, automatic sorting, links to share a file. Text files (notes, Markdown, code, .env) are edited in place."),
+    thing("Sharing an answer by link", "/account/sessions", "Beside the copy button of an answer, Share by link: anyone who has the link reads a copy of this answer, or of its whole conversation, without an account, until it expires (90 days at most) or the person stops it. Later messages, files and pictures are not in it. A private conversation is not shared. The person makes the link, not you; those already made are listed there.").needs(Needs::Switch("answer_links")).role(Capability::ShareLinks),
     thing("Storage", "/account/storage", "How much of their space the person's files take. Administrators choose where everyone's files are kept in Administration, File storage."),
     thing("Memory", "/memory", "What Bragnan remembers, topics, people, documents and the graph of knowledge. All of it can be read, corrected and deleted."),
     thing("Vault", "/vault", "Passwords, keys and cards, encrypted. Bragnan uses them without seeing them. Import from other password managers."),
@@ -240,6 +241,7 @@ pub const THINGS: &[Thing] = &[
     thing("Tasks and reminders", "/tasks", "Tasks, lists, a board, due dates, reminders."),
     thing("Calendar", "/calendar", "The events of connected calendars (Google, Outlook, CalDAV, an ICS link) with the tasks due.").needs(Needs::Account(Account::Calendar)),
     thing("Automations", "/automations", "Work done on a schedule or on an event (an email, a file, a webhook): a watch on a price, a weekly report. Some run a small program and wake you only when needed.").role(Capability::Automations),
+    thing("Morning brief", "/account/brief", "What matters today, at the time and on the days the person chooses: you look at what they tick (calendar, tasks, reminders, email, the inbox of Bragnan), and at one thing more in their own words, such as the weather. Off until they turn it on, there or with set_morning_brief; `bragnan brief` in a terminal. Suggest it to someone who asks for a summary of their day more than once.").needs(Needs::Switch("morning_brief")).role(Capability::Automations),
     thing("Skills", "/skills", "Procedures you follow, written by the person, learned from requests, or taken from the catalog."),
     thing("Requests filed by themselves", "/account/agent", "Each request joins the topic it is about, or opens one, and the bubble says so with a button to undo it. The person can prefer to be asked first, or to file everything themselves."),
     thing("Learning from corrections", "/account/agent", "What the person corrects by hand teaches you: a request moved to another topic, a file you made put in another folder, a task you created with another list, label or priority, an email draft rewritten before it was sent. Two corrections that agree are a habit. What they always approve, and the messages they never open, are only proposed: they answer once, on this screen or above the notifications. The screen lists what was learned, where each line can be removed, and has a switch for all of it and one for each (settings corrections and corrections_topics, _files, _tasks, _notifications, _drafts; corrections_approvals is changed on that screen only). Private requests teach nothing."),
@@ -603,8 +605,12 @@ mod tests {
                 (true, 2) | (false, 0 | 1) => path,
                 _ => continue,
             };
-            // Where the account's sections start, and the pages before signing in.
-            if ["/account", "/login", "/setup", "/invite", "/import", "/connect"].contains(&first) {
+            // Where the account's sections start, and the pages read without an account.
+            if [
+                "/account", "/login", "/setup", "/invite", "/import", "/connect", "/shared",
+            ]
+            .contains(&first)
+            {
                 continue;
             }
             if !known(first) {

@@ -2,6 +2,7 @@
 
 mod api;
 mod ask;
+mod brief;
 mod computer;
 mod features;
 mod layouts;
@@ -121,6 +122,11 @@ enum Cmd {
         /// Delete them all now
         #[arg(long)]
         delete_all: bool,
+    },
+    /// Your morning brief: what matters today, at the time you choose
+    Brief {
+        #[command(subcommand)]
+        action: Option<BriefCmd>,
     },
     /// What waits for your answer, and what you did not read
     Inbox {
@@ -247,6 +253,22 @@ enum RequestCmd {
         #[arg(long, value_name = "NUMBER")]
         stop: Option<u32>,
     },
+    /// Make a link that shows a copy of its answer to anyone who has it; the last request without an id
+    Share {
+        request: Option<String>,
+        /// Its whole conversation, not this answer alone
+        #[arg(long)]
+        whole: bool,
+        /// How long the link works
+        #[arg(long, default_value_t = 7, value_parser = clap::value_parser!(u32).range(1..=90))]
+        days: u32,
+    },
+    /// Your links to answers that still work
+    Links {
+        /// Stop this one, by its id or its words
+        #[arg(long, value_name = "LINK")]
+        stop: Option<String>,
+    },
     /// Stop it for good
     Cancel { request: String },
     /// Make it wait
@@ -262,6 +284,33 @@ enum RequestCmd {
         #[arg(long)]
         yes: bool,
     },
+}
+
+#[derive(Subcommand)]
+enum BriefCmd {
+    /// Set it up or change it; what you leave out stays as it is
+    Set {
+        /// HH:MM, in the time zone of your profile
+        #[arg(long)]
+        time: Option<String>,
+        /// The days, such as mo,tu,we,th,fr
+        #[arg(long, value_delimiter = ',')]
+        days: Option<Vec<String>>,
+        /// What it looks at: calendar, tasks, reminders, mail, inbox
+        #[arg(long, value_delimiter = ',')]
+        reads: Option<Vec<String>>,
+        /// Something more to ask each time, in your own words
+        #[arg(long)]
+        words: Option<String>,
+    },
+    /// Pause it
+    Off,
+    /// Send it again after a pause
+    On,
+    /// Send one now
+    Now,
+    /// Remove it, with its history
+    Remove,
 }
 
 #[derive(Subcommand)]
@@ -525,6 +574,10 @@ async fn run(cli: Cli) -> Result<u8> {
             Some(RequestCmd::Helpers { request, stop }) => {
                 things::helpers(c, request.as_deref(), stop, out).await?;
             }
+            Some(RequestCmd::Share { request, whole, days }) => {
+                things::share(c, request.as_deref(), whole, days, out).await?;
+            }
+            Some(RequestCmd::Links { stop }) => things::shared(c, stop.as_deref(), out).await?,
             Some(RequestCmd::Cancel { request }) => act(c, &request, "cancel", out).await?,
             Some(RequestCmd::Pause { request }) => act(c, &request, "pause", out).await?,
             Some(RequestCmd::Resume { request }) => act(c, &request, "resume", out).await?,
@@ -540,6 +593,27 @@ async fn run(cli: Cli) -> Result<u8> {
         Cmd::Private { delete, delete_all } => {
             talk::private_talks(c, delete.as_deref(), delete_all, out).await?
         }
+        Cmd::Brief { action } => match action {
+            None => brief::show(c, out).await?,
+            Some(BriefCmd::Set {
+                time,
+                days,
+                reads,
+                words,
+            }) => {
+                let wanted = brief::Wanted {
+                    time,
+                    days,
+                    reads,
+                    words,
+                };
+                brief::set(c, wanted, out).await?
+            }
+            Some(BriefCmd::Off) => brief::pause(c, true, out).await?,
+            Some(BriefCmd::On) => brief::pause(c, false, out).await?,
+            Some(BriefCmd::Now) => brief::now(c, out).await?,
+            Some(BriefCmd::Remove) => brief::remove(c, out).await?,
+        },
         Cmd::Inbox { answer } => things::inbox(c, answer, out).await?,
         Cmd::Memory { action } => match action.unwrap_or(MemoryCmd::List { limit: 50 }) {
             MemoryCmd::Search { words } => things::memory_search(c, &some(&words)?, out).await?,

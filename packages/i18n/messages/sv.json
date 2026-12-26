@@ -347,7 +347,8 @@
       "localModels": "Lokala modeller",
       "waysOut": "Internetutgångar",
       "sharedWaysOut": "Internetutgångar",
-      "support": "Support"
+      "support": "Support",
+      "brief": "Morgonbriefing"
     },
     "appearance": "Utseende",
     "theme": "Tema",
@@ -1781,7 +1782,10 @@
       "damaged_backup": "Denna säkerhetskopia är skadad: den kan inte återställas.",
       "backup_encrypted": "Denna säkerhetskopia är krypterad, och vad som öppnar den finns inte på denna server. Återställ den från servern.",
       "backup_no_checksum": "Denna säkerhetskopia har ingen kontrollsumma, så det går inte att veta att den är hel. Återställ den från servern.",
-      "backup_no_room": "Disken har för lite ledigt utrymme för att återställa denna säkerhetskopia säkert."
+      "backup_no_room": "Disken har för lite ledigt utrymme för att återställa denna säkerhetskopia säkert.",
+      "private": "En privat konversation delas inte: inget av den är avsett att finnas kvar.",
+      "no_answer": "Det finns inget svar att dela än.",
+      "too_many_links": "Du har redan många länkar. Stoppa en du inte längre behöver först."
     },
     "payload_too_large": "Detta är större än tillåtet.",
     "demo": "Ingår inte i demon: på din egen Bragnan fungerar detta."
@@ -2240,7 +2244,23 @@
       "copied": "Kopierat.",
       "saved": "Bilden finns i dina nedladdningar.",
       "failed": "Det gick inte att kopiera. Markera texten och kopiera den själv.",
-      "asked": "Kopiera din förfrågan"
+      "asked": "Kopiera din förfrågan",
+      "share": "Dela via länk…"
+    },
+    "share": {
+      "title": "Dela via länk",
+      "intro": "Alla som har länken kan läsa svaret utan att ha ett konto.",
+      "copy": "Länken visar en kopia som görs nu. Vad du frågar senare finns inte med, och ingen kan skriva till Bragnan eller se ditt konto.",
+      "files": "Bilder, filer och vad dina anslutna tjänster visar ingår inte: deras namn eller beskrivning visas istället.",
+      "stop": "Du kan stoppa länken när som helst, här eller i Min Bragnan, Enheter. Kopian raderas då.",
+      "what": "Vad som ska delas",
+      "answer": "Detta svar",
+      "whole": "Hela konversationen",
+      "wholeHint": "De senaste {$sharedExchanges} frågorna i detta ämne, med deras svar. Läs dem igen innan du delar.",
+      "already": "Länkar till detta svar som fortfarande fungerar",
+      "mine": "Länkar till mina svar",
+      "mineIntro": "Var och en av dessa länkar visar en kopia av ett svar för alla som har den. Stoppa dem du inte längre behöver.",
+      "summary": "{count, plural, one {# svar} other {# svar}} · skapat {created} · stoppas {expires} · öppnat {opened, plural, one {# gång} other {# gånger}}"
     }
   },
   "thread": {
@@ -3431,6 +3451,7 @@
       "errors": {
         "missed": "missades medan offline",
         "budget": "månadsbudget nådd",
+        "feature_off": "morgonbriefingen är avstängd på denna instans",
         "busy": "föregående körning pågår fortfarande",
         "rate_limited": "för många körningar denna timme",
         "paused": "automatisering pausad",
@@ -4885,6 +4906,12 @@
     "signIn": "{email} har redan ett konto här. Logga in och acceptera sedan inbjudan i Min Bragnan, Personer.",
     "otherAccount": "Denna inbjudan är för {email}. Logga ut och logga in med det kontot för att acceptera den.",
     "create": "Skapa mitt konto"
+  },
+  "shared": {
+    "title": "Ett delat svar",
+    "gone": "Denna länk fungerar inte längre: den har upphört, eller personen som skapade den har stoppat den.",
+    "when": "Delat {created}. Länken fungerar tills {expires}.",
+    "note": "Detta är en kopia av ett svar skrivet av en AI-assistent. Kontrollera vad som är viktigt innan du litar på det."
   },
   "sso": {
     "title": "Logga in med {name}",
@@ -9198,6 +9225,8 @@
       "file_delete": "Tog bort en fil",
       "file_link_create": "Skapade en delningslänk för en fil",
       "file_link_revoke": "Återkallade en delningslänk",
+      "answer_link_create": "Skapade en länk till ett svar",
+      "answer_link_stop": "Stoppade en länk till ett svar",
       "file_trash_empty": "Tömde papperskorgen",
       "instance_identity": "Ändrade instansens identitet",
       "invitation_accepted": "Accepterade en inbjudan",
@@ -9898,6 +9927,7 @@
       "change_setting": "Ändra en inställning",
       "confirm_credential": "Bekräfta en ny inloggning",
       "create_automation": "Skapa en automatisering",
+      "set_morning_brief": "Ställ in morgonbriefingen",
       "create_automation_script": "Skriv ett automatiseringsprogram",
       "create_credential": "Spara en ny inloggning",
       "create_reminder": "Ställ in en påminnelse",
@@ -10025,6 +10055,7 @@
       "change_setting": "Ändrar en inställning som tema, språk eller tysta timmar; aldrig säkerhet eller behörigheter.",
       "confirm_credential": "Behåller den nya inloggningen om registreringen fungerade, annars tas den bort.",
       "create_automation": "Ställer in arbete som utförs enligt ett schema eller vid en händelse, efter att du godkänt det.",
+      "set_morning_brief": "Ställer in, ändrar eller pausar din morgonbriefing, efter att du godkänt den.",
       "create_automation_script": "Skriver ett litet program för en automatisering; du godkänner det innan det körs.",
       "create_credential": "Skapar ett starkt lösenord för ett nytt konto och sparar det i ditt valv.",
       "create_reminder": "Påminner dig om något vid en given tidpunkt, en gång eller regelbundet.",
@@ -10152,6 +10183,7 @@
       "change_setting": "Ändrar en av dina inställningar när du ber om det: tema, språk, tidszon, namn, röst, aviseringar, tysta timmar, bilder i webbläsaren. Det som skyddar ditt konto, ditt lösenord och dessa behörigheter kan aldrig ändras på detta sätt.",
       "confirm_credential": "Berättar hur en registrering gick: den nya inloggningen stannar i ditt valv om det fungerade, och tas bort om webbplatsen avvisade den.",
       "create_automation": "Ställer in något som händer utan dig: enligt ett schema, en gång vid ett datum, eller när en uppgift skapas, slutförs eller tilldelas. Den kan sedan fråga Bragnan något, lägga till en uppgift eller meddela dig. Du godkänner varje automatisering innan den startar.",
+      "set_morning_brief": "Ställer in tid och dagar för din morgonbriefing, vad den tittar på (kalender, uppgifter, påminnelser, e-post, Bragnans inkorg) och vad du vill ha mer, eller pausar den. Det finns en för varje person. Du godkänner varje ändring innan den tillämpas, och varje brief är en förfrågan till din modell. Den tar aldrig bort din brief eller dess historik: du gör det på dess skärm.",
       "create_automation_script": "Skriver ett litet program som övervakar något åt dig, till exempel ett pris, en aktie eller nya jobberbjudanden, och körs av sig själv enligt ett schema. Det körs isolerat och når endast de listade webbplatserna. Du läser programmet och godkänner det innan det någonsin körs.",
       "create_credential": "Förbereder ett nytt konto på en webbplats: skapar ett starkt lösenord på servern och sparar inloggningen i ditt valv. Modellen ser aldrig lösenordet; den kan bara få det ifyllt på den webbplatsen.",
       "create_reminder": "Påminner dig om något vid den tid du anger, en gång eller varje dag, vardag, vecka eller månad. Den kommer under Påminnelser, och på din telefon och chattar när de är anslutna.",
@@ -11106,6 +11138,12 @@
         "value_on": "På: varje person kan ge ett program en API-token",
         "value_off": "Av: adressen svarar inte"
       },
+      "feature_answer_links": {
+        "name": "Dela ett svar via länk",
+        "about": "En knapp bredvid varje svar skapar en länk som visar en kopia av svaret, eller av hela konversationen, för alla som har länken, utan att de behöver ett konto. Det kräver en roll som får dela via länk.",
+        "value_on": "På: personer vars roll tillåter det kan skapa länkar",
+        "value_off": "Av: ingen länk skapas, och redan skapade länkar öppnar inget"
+      },
       "home_layout": {
         "name": "Layout för startsidan",
         "about": "Hur hemskärmen är ordnad, för den som inte valde något.",
@@ -11116,6 +11154,12 @@
         "value_workbench": "Arbetsbänk: dina förfrågningar, sedan konversationen i korta bubblor. Till höger, vad Bragnan gör nu, och under en linje hela svaret.",
         "value_workbench-flow": "Arbetsbänk, i ett stycke: samma som Arbetsbänk, utan linjerna: konversationen och svaret är en sida.",
         "value_focus": "Läsning: ett stort svar och inget annat. Dina förfrågningar finns bakom en knapp ovanför meddelanderutan."
+      },
+      "feature_morning_brief": {
+        "name": "Morgonbriefing",
+        "about": "Varje person kan be om en sammanfattning av sin dag, vid den tid de väljer. Ingenting skickas till någon som inte har slagit på den.",
+        "value_on": "På: varje person kan slå på sin egen i Min Bragnan, Morgonbriefing",
+        "value_off": "Av: ingen får en, och de som är inställda väntar"
       }
     },
     "amounts": {
@@ -11549,6 +11593,7 @@
       "web": "På webben",
       "work": "För att arbeta och skapa saker",
       "voice": "Röst",
+      "share": "Att dela",
       "access": "Från andra program"
     },
     "fixed": {
@@ -12270,5 +12315,56 @@
     "about": "Ditt meddelande, dess svar och dess steg raderas permanent. Vad det skapade, såsom filer eller uppgifter, och vad jag minns från det finns kvar.",
     "working": "Stoppa den innan du raderar den.",
     "deleted": "Förfrågan är raderad."
+  },
+  "brief": {
+    "title": "Morgonbriefing",
+    "intro": "Vid den tid du väljer tittar Bragnan på vad du markerar och berättar vad som är viktigt idag. Den kommer i din inkorg, och på din telefon och chattar när de är anslutna.",
+    "state": {
+      "on": "På",
+      "paused": "Pausad",
+      "off": "Av"
+    },
+    "send": "Skicka mig briefen",
+    "next": "Nästa: {when}",
+    "pausedHint": "Ingenting skickas förrän du slår på den igen.",
+    "time": "Tid",
+    "timeHint": "I din profils tidszon.",
+    "days": "Dagar",
+    "reads": "Vad den tittar på",
+    "readsHint": "Den läser bara: den ändrar inget, skickar inget och svarar ingen.",
+    "sources": {
+      "calendar": {
+        "name": "Kalender",
+        "about": "Idag, och vad som ska förberedas inför imorgon"
+      },
+      "tasks": {
+        "name": "Uppgifter",
+        "about": "De som är försenade eller förfaller idag"
+      },
+      "reminders": {
+        "name": "Påminnelser",
+        "about": "Dagens påminnelser"
+      },
+      "mail": {
+        "name": "E-post",
+        "about": "Det som kom sedan igår och väntar på något från dig"
+      },
+      "inbox": {
+        "name": "Bragnans inkorg",
+        "about": "Det du inte har läst än"
+      }
+    },
+    "noMail": "Anslut ett e-postkonto först, i Min Bragnan, E-post",
+    "words": "Något mer",
+    "wordsHint": "Med dina egna ord. Det frågas varje gång.",
+    "wordsExample": "Vädret i Lyon, och nyheterna om elcyklar",
+    "cost": "Varje brief är en förfrågan till din modell och räknas i din budget.",
+    "turnOn": "Slå på",
+    "turnedOn": "Din morgonbriefing är på",
+    "sendNow": "Skicka en nu",
+    "sentNow": "Din brief skrivs. Den kommer i din inkorg.",
+    "history": "Se de tidigare",
+    "remove": "Ta bort",
+    "removeConfirm": "Ta bort din morgonbriefing och dess historik? Du kan ställa in en ny när som helst."
   }
 }

@@ -1,6 +1,7 @@
 pub mod activity;
 pub mod addresses;
 pub mod agent;
+pub mod answer_links;
 pub mod api_tokens;
 pub mod apis;
 pub mod app_drafts;
@@ -14,6 +15,7 @@ pub mod avatars;
 pub mod backups;
 pub mod billing;
 pub mod board;
+pub mod brief;
 pub mod browser;
 pub mod calendar;
 pub mod card_issuers;

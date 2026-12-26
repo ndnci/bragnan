@@ -2,8 +2,9 @@
 
 import { UnstyledButton } from "@mantine/core";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { FilePicture } from "../answer/FilePicture";
+import { Outside } from "../answer/outside";
 
 /** A picture of Files, or one of a page the assistant read: the server fetches it, never this browser. */
 export interface Shown {
@@ -29,8 +30,9 @@ export function Picture({
   onOpen?: () => void;
 }) {
   const t = useTranslations("views");
+  const outside = useContext(Outside);
   const [gone, setGone] = useState(false);
-  if (file) return <FilePicture id={file} alt={caption} small={small} onOpen={onOpen} />;
+  if (file && !outside) return <FilePicture id={file} alt={caption} small={small} onOpen={onOpen} />;
   if (!src || gone) return <span className="picture-gone">{caption || t("picture")}</span>;
   const picture = (
     // eslint-disable-next-line @next/next/no-img-element -- served by the API, not optimizable
