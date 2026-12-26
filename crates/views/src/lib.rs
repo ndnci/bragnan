@@ -8,7 +8,7 @@
 mod chart;
 mod contract;
 mod copy;
-mod formula;
+pub mod formula;
 pub mod live;
 mod number;
 pub mod page;

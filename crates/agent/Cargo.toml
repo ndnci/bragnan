@@ -38,6 +38,7 @@ bragnan-ways-out.workspace = true
 bragnan-local-models.workspace = true
 bragnan-providers.workspace = true
 bragnan-memory.workspace = true
+bragnan-tables.workspace = true
 bragnan-tasks.workspace = true
 bragnan-automations.workspace = true
 bragnan-net.workspace = true

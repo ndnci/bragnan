@@ -28,6 +28,7 @@ bragnan-identity.workspace = true
 bragnan-computer.workspace = true
 bragnan-agent.workspace = true
 bragnan-memory.workspace = true
+bragnan-tables.workspace = true
 bragnan-tasks.workspace = true
 bragnan-notify.workspace = true
 bragnan-views.workspace = true

@@ -142,11 +142,17 @@
       "old_server_look": "Look at the old server",
       "old_server_change": "Change something on the old server",
       "old_server_fetch": "Bring a folder from the old server",
-      "old_server_leave": "Leave the old server"
+      "old_server_leave": "Leave the old server",
+      "list_tables": "Look at the tables",
+      "find_rows": "Find rows in a table",
+      "save_rows": "Write rows in a table",
+      "delete_rows": "Delete rows of a table",
+      "change_table": "Make or change a table"
     },
     "subjects": {
       "memory": "Memory",
       "tasks": "Tasks and reminders",
+      "tables": "Tables",
       "automations": "Automations",
       "calendar": "Calendar",
       "mail": "Email",
@@ -1394,11 +1400,17 @@
       "old_server_look": "Regarder l’ancien serveur",
       "old_server_change": "Changer quelque chose sur l’ancien serveur",
       "old_server_fetch": "Rapporter un dossier de l’ancien serveur",
-      "old_server_leave": "Quitter l’ancien serveur"
+      "old_server_leave": "Quitter l’ancien serveur",
+      "list_tables": "Regarder les tableaux",
+      "find_rows": "Trouver des lignes dans un tableau",
+      "save_rows": "Écrire des lignes dans un tableau",
+      "delete_rows": "Supprimer des lignes d’un tableau",
+      "change_table": "Créer ou modifier un tableau"
     },
     "subjects": {
       "memory": "Mémoire",
       "tasks": "Tâches et rappels",
+      "tables": "Tableaux",
       "automations": "Automatisations",
       "calendar": "Agenda",
       "mail": "E-mail",
@@ -2646,11 +2658,17 @@
       "old_server_look": "Mirar el servidor antiguo",
       "old_server_change": "Cambiar algo en el servidor antiguo",
       "old_server_fetch": "Traer una carpeta del servidor antiguo",
-      "old_server_leave": "Abandonar el servidor antiguo"
+      "old_server_leave": "Abandonar el servidor antiguo",
+      "list_tables": "Mirar las tablas",
+      "find_rows": "Buscar filas en una tabla",
+      "save_rows": "Escribir filas en una tabla",
+      "delete_rows": "Eliminar filas de una tabla",
+      "change_table": "Crear o modificar una tabla"
     },
     "subjects": {
       "memory": "Memoria",
       "tasks": "Tareas y recordatorios",
+      "tables": "Tablas",
       "automations": "Automatizaciones",
       "calendar": "Calendario",
       "mail": "Correo",
@@ -3898,11 +3916,17 @@
       "old_server_look": "Guarda il vecchio server",
       "old_server_change": "Cambia qualcosa sul vecchio server",
       "old_server_fetch": "Porta una cartella dal vecchio server",
-      "old_server_leave": "Lascia il vecchio server"
+      "old_server_leave": "Lascia il vecchio server",
+      "list_tables": "Guarda le tabelle",
+      "find_rows": "Trova righe in una tabella",
+      "save_rows": "Scrivi righe in una tabella",
+      "delete_rows": "Elimina righe di una tabella",
+      "change_table": "Crea o modifica una tabella"
     },
     "subjects": {
       "memory": "Memoria",
       "tasks": "Attività e promemoria",
+      "tables": "Tabelle",
       "automations": "Automazioni",
       "calendar": "Calendario",
       "mail": "Email",
@@ -5150,11 +5174,17 @@
       "old_server_look": "Alten Server ansehen",
       "old_server_change": "Etwas auf dem alten Server ändern",
       "old_server_fetch": "Einen Ordner vom alten Server holen",
-      "old_server_leave": "Alten Server verlassen"
+      "old_server_leave": "Alten Server verlassen",
+      "list_tables": "Tabellen anzeigen",
+      "find_rows": "Zeilen in einer Tabelle suchen",
+      "save_rows": "Zeilen in eine Tabelle schreiben",
+      "delete_rows": "Zeilen einer Tabelle löschen",
+      "change_table": "Tabelle erstellen oder ändern"
     },
     "subjects": {
       "memory": "Gedächtnis",
       "tasks": "Aufgaben und Erinnerungen",
+      "tables": "Tabellen",
       "automations": "Automatisierungen",
       "calendar": "Kalender",
       "mail": "E-Mail",
@@ -6402,11 +6432,17 @@
       "old_server_look": "Bekijk de oude server",
       "old_server_change": "Iets wijzigen op de oude server",
       "old_server_fetch": "Een map ophalen van de oude server",
-      "old_server_leave": "Oude server verlaten"
+      "old_server_leave": "Oude server verlaten",
+      "list_tables": "Bekijk de tabellen",
+      "find_rows": "Zoek rijen in een tabel",
+      "save_rows": "Schrijf rijen in een tabel",
+      "delete_rows": "Verwijder rijen van een tabel",
+      "change_table": "Maak of wijzig een tabel"
     },
     "subjects": {
       "memory": "Geheugen",
       "tasks": "Taken en herinneringen",
+      "tables": "Tabellen",
       "automations": "Automatiseringen",
       "calendar": "Agenda",
       "mail": "E-mail",
@@ -7654,11 +7690,17 @@
       "old_server_look": "Olhar o servidor antigo",
       "old_server_change": "Alterar algo no servidor antigo",
       "old_server_fetch": "Trazer uma pasta do servidor antigo",
-      "old_server_leave": "Sair do servidor antigo"
+      "old_server_leave": "Sair do servidor antigo",
+      "list_tables": "Ver as tabelas",
+      "find_rows": "Encontrar linhas numa tabela",
+      "save_rows": "Escrever linhas numa tabela",
+      "delete_rows": "Eliminar linhas de uma tabela",
+      "change_table": "Criar ou alterar uma tabela"
     },
     "subjects": {
       "memory": "Memória",
       "tasks": "Tarefas e lembretes",
+      "tables": "Tabelas",
       "automations": "Automações",
       "calendar": "Calendário",
       "mail": "E-mail",
@@ -8906,11 +8948,17 @@
       "old_server_look": "Titta på den gamla servern",
       "old_server_change": "Ändra något på den gamla servern",
       "old_server_fetch": "Hämta en mapp från den gamla servern",
-      "old_server_leave": "Lämna den gamla servern"
+      "old_server_leave": "Lämna den gamla servern",
+      "list_tables": "Titta på tabellerna",
+      "find_rows": "Hitta rader i en tabell",
+      "save_rows": "Skriv rader i en tabell",
+      "delete_rows": "Ta bort rader från en tabell",
+      "change_table": "Skapa eller ändra en tabell"
     },
     "subjects": {
       "memory": "Minne",
       "tasks": "Uppgifter och påminnelser",
+      "tables": "Tabeller",
       "automations": "Automatiseringar",
       "calendar": "Kalender",
       "mail": "E-post",
@@ -10158,11 +10206,17 @@
       "old_server_look": "Se på den gamle server",
       "old_server_change": "Ændre noget på den gamle server",
       "old_server_fetch": "Hent en mappe fra den gamle server",
-      "old_server_leave": "Forlad den gamle server"
+      "old_server_leave": "Forlad den gamle server",
+      "list_tables": "Se på tabellerne",
+      "find_rows": "Find rækker i en tabel",
+      "save_rows": "Skriv rækker i en tabel",
+      "delete_rows": "Slet rækker i en tabel",
+      "change_table": "Opret eller rediger en tabel"
     },
     "subjects": {
       "memory": "Hukommelse",
       "tasks": "Opgaver og påmindelser",
+      "tables": "Tabeller",
       "automations": "Automatiseringer",
       "calendar": "Kalender",
       "mail": "E-mail",
@@ -11410,11 +11464,17 @@
       "old_server_look": "Se på den gamle serveren",
       "old_server_change": "Endre noe på den gamle serveren",
       "old_server_fetch": "Hent en mappe fra den gamle serveren",
-      "old_server_leave": "Forlat den gamle serveren"
+      "old_server_leave": "Forlat den gamle serveren",
+      "list_tables": "Se på tabellene",
+      "find_rows": "Finn rader i en tabell",
+      "save_rows": "Skriv rader i en tabell",
+      "delete_rows": "Slett rader i en tabell",
+      "change_table": "Lag eller endre en tabell"
     },
     "subjects": {
       "memory": "Minne",
       "tasks": "Oppgaver og påminnelser",
+      "tables": "Tabeller",
       "automations": "Automatiseringer",
       "calendar": "Kalender",
       "mail": "E-post",
@@ -12662,11 +12722,17 @@
       "old_server_look": "Katso vanhaa palvelinta",
       "old_server_change": "Muuta jotain vanhalla palvelimella",
       "old_server_fetch": "Tuo kansio vanhalta palvelimelta",
-      "old_server_leave": "Poistu vanhalta palvelimelta"
+      "old_server_leave": "Poistu vanhalta palvelimelta",
+      "list_tables": "Katso taulukoita",
+      "find_rows": "Etsi rivejä taulukosta",
+      "save_rows": "Kirjoita rivejä taulukkoon",
+      "delete_rows": "Poista rivejä taulukosta",
+      "change_table": "Tee tai muuta taulukkoa"
     },
     "subjects": {
       "memory": "Muisti",
       "tasks": "Tehtävät ja muistutukset",
+      "tables": "Taulukot",
       "automations": "Automaatiot",
       "calendar": "Kalenteri",
       "mail": "Sähköposti",
@@ -13914,11 +13980,17 @@
       "old_server_look": "查看旧服务器",
       "old_server_change": "更改旧服务器上的内容",
       "old_server_fetch": "从旧服务器导入文件夹",
-      "old_server_leave": "离开旧服务器"
+      "old_server_leave": "离开旧服务器",
+      "list_tables": "查看表格",
+      "find_rows": "在表格中查找行",
+      "save_rows": "在表格中写入行",
+      "delete_rows": "删除表格中的行",
+      "change_table": "创建或修改表格"
     },
     "subjects": {
       "memory": "记忆",
       "tasks": "任务和提醒",
+      "tables": "表格",
       "automations": "自动化",
       "calendar": "日历",
       "mail": "电子邮件",
@@ -15166,11 +15238,17 @@
       "old_server_look": "古いサーバーを確認",
       "old_server_change": "古いサーバーで変更",
       "old_server_fetch": "古いサーバーからフォルダーを持ち込む",
-      "old_server_leave": "古いサーバーから離脱"
+      "old_server_leave": "古いサーバーから離脱",
+      "list_tables": "テーブルを表示する",
+      "find_rows": "テーブル内の行を検索",
+      "save_rows": "テーブルに行を書き込む",
+      "delete_rows": "テーブルの行を削除",
+      "change_table": "テーブルを作成または変更"
     },
     "subjects": {
       "memory": "記憶",
       "tasks": "タスクとリマインダー",
+      "tables": "テーブル",
       "automations": "自動化",
       "calendar": "カレンダー",
       "mail": "メール",
@@ -16418,11 +16496,17 @@
       "old_server_look": "이전 서버 조회",
       "old_server_change": "이전 서버에서 변경",
       "old_server_fetch": "이전 서버에서 폴더 가져오기",
-      "old_server_leave": "이전 서버 나가기"
+      "old_server_leave": "이전 서버 나가기",
+      "list_tables": "테이블 보기",
+      "find_rows": "테이블에서 행 찾기",
+      "save_rows": "테이블에 행 쓰기",
+      "delete_rows": "테이블의 행 삭제",
+      "change_table": "테이블 만들기 또는 변경"
     },
     "subjects": {
       "memory": "메모리",
       "tasks": "작업 및 알림",
+      "tables": "테이블",
       "automations": "자동화",
       "calendar": "달력",
       "mail": "이메일",
@@ -17670,11 +17754,17 @@
       "old_server_look": "النظر إلى الخادم القديم",
       "old_server_change": "تغيير شيء على الخادم القديم",
       "old_server_fetch": "إحضار مجلد من الخادم القديم",
-      "old_server_leave": "ترك الخادم القديم"
+      "old_server_leave": "ترك الخادم القديم",
+      "list_tables": "انظر إلى الجداول",
+      "find_rows": "ابحث عن صفوف في جدول",
+      "save_rows": "اكتب صفوفًا في جدول",
+      "delete_rows": "احذف صفوف جدول",
+      "change_table": "أنشئ جدولًا أو غيّره"
     },
     "subjects": {
       "memory": "الذاكرة",
       "tasks": "المهام والتذكيرات",
+      "tables": "الجداول",
       "automations": "الأتمتة",
       "calendar": "التقويم",
       "mail": "البريد الإلكتروني",
@@ -18922,11 +19012,17 @@
       "old_server_look": "पुराने सर्वर को देखें",
       "old_server_change": "पुराने सर्वर पर कुछ बदलें",
       "old_server_fetch": "पुराने सर्वर से एक फ़ोल्डर लाएँ",
-      "old_server_leave": "पुराने सर्वर को छोड़ें"
+      "old_server_leave": "पुराने सर्वर को छोड़ें",
+      "list_tables": "तालिकाएँ देखें",
+      "find_rows": "तालिका में पंक्तियाँ खोजें",
+      "save_rows": "तालिका में पंक्तियाँ लिखें",
+      "delete_rows": "तालिका की पंक्तियाँ हटाएँ",
+      "change_table": "तालिका बनाएँ या बदलें"
     },
     "subjects": {
       "memory": "मेमोरी",
       "tasks": "कार्य और अनुस्मारक",
+      "tables": "तालिकाएँ",
       "automations": "ऑटोमेशन",
       "calendar": "कैलेंडर",
       "mail": "ईमेल",
@@ -20174,11 +20270,17 @@
       "old_server_look": "Köhnə serverə bax",
       "old_server_change": "Köhnə serverdə bir şey dəyiş",
       "old_server_fetch": "Köhnə serverdən qovluq gətir",
-      "old_server_leave": "Köhnə serveri tərk et"
+      "old_server_leave": "Köhnə serveri tərk et",
+      "list_tables": "Cədvəllərə baxın",
+      "find_rows": "Cədvəldə sətirləri tapın",
+      "save_rows": "Cədvələ sətirlər yazın",
+      "delete_rows": "Cədvəlin sətirlərini silin",
+      "change_table": "Cədvəl yaradın və ya dəyişdirin"
     },
     "subjects": {
       "memory": "Yaddaş",
       "tasks": "Tapşırıqlar və xatırlatmalar",
+      "tables": "Cədvəllər",
       "automations": "Avtomatlaşdırmalar",
       "calendar": "Təqvim",
       "mail": "E-poçt",
@@ -21426,11 +21528,17 @@
       "old_server_look": "Նայեք հին սերվերին",
       "old_server_change": "Փոխեք ինչ-որ բան հին սերվերում",
       "old_server_fetch": "Բերեք թղթապանակ հին սերվերից",
-      "old_server_leave": "Թողնել հին սերվերը"
+      "old_server_leave": "Թողնել հին սերվերը",
+      "list_tables": "Դիտել աղյուսակները",
+      "find_rows": "Գտնել տողեր աղյուսակում",
+      "save_rows": "Գրել տողեր աղյուսակում",
+      "delete_rows": "Ջնջել աղյուսակի տողերը",
+      "change_table": "Ստեղծել կամ փոխել աղյուսակը"
     },
     "subjects": {
       "memory": "Հիշողություն",
       "tasks": "Առաջադրանքներ և հիշեցումներ",
+      "tables": "Աղյուսակներ",
       "automations": "Ավտոմատացումներ",
       "calendar": "Օրացույց",
       "mail": "Էլ. փոստ",
@@ -22678,11 +22786,17 @@
       "old_server_look": "ძველი სერვერის დათვალიერება",
       "old_server_change": "რაღაცის შეცვლა ძველ სერვერზე",
       "old_server_fetch": "საქაღალდის მოტანა ძველი სერვერიდან",
-      "old_server_leave": "ძველი სერვერის დატოვება"
+      "old_server_leave": "ძველი სერვერის დატოვება",
+      "list_tables": "ცხრილების ნახვა",
+      "find_rows": "ცხრილში სტრიქონების მოძებნა",
+      "save_rows": "ცხრილში სტრიქონების ჩაწერა",
+      "delete_rows": "ცხრილის სტრიქონების წაშლა",
+      "change_table": "ცხრილის შექმნა ან შეცვლა"
     },
     "subjects": {
       "memory": "მეხსიერება",
       "tasks": "დავალებები და შეხსენებები",
+      "tables": "ცხრილები",
       "automations": "ავტომატიზაციები",
       "calendar": "კალენდარი",
       "mail": "ელ. ფოსტა",
@@ -23930,11 +24044,17 @@
       "old_server_look": "Eski sunucuya bak",
       "old_server_change": "Eski sunucuda bir şeyi değiştir",
       "old_server_fetch": "Eski sunucudan bir klasör getir",
-      "old_server_leave": "Eski sunucudan ayrılın"
+      "old_server_leave": "Eski sunucudan ayrılın",
+      "list_tables": "Tablolara bakın",
+      "find_rows": "Bir tablodaki satırları bulun",
+      "save_rows": "Bir tabloya satır yazın",
+      "delete_rows": "Bir tablonun satırlarını silin",
+      "change_table": "Tablo oluşturun veya değiştirin"
     },
     "subjects": {
       "memory": "Bellek",
       "tasks": "Görevler ve hatırlatıcılar",
+      "tables": "Tablolar",
       "automations": "Otomasyonlar",
       "calendar": "Takvim",
       "mail": "E-posta",
@@ -25182,11 +25302,17 @@
       "old_server_look": "Посмотреть на старый сервер",
       "old_server_change": "Изменить что-то на старом сервере",
       "old_server_fetch": "Перенести папку со старого сервера",
-      "old_server_leave": "Покинуть старый сервер"
+      "old_server_leave": "Покинуть старый сервер",
+      "list_tables": "Посмотреть таблицы",
+      "find_rows": "Найти строки в таблице",
+      "save_rows": "Записать строки в таблицу",
+      "delete_rows": "Удалить строки из таблицы",
+      "change_table": "Создать или изменить таблицу"
     },
     "subjects": {
       "memory": "Память",
       "tasks": "Задачи и напоминания",
+      "tables": "Таблицы",
       "automations": "Автоматизации",
       "calendar": "Календарь",
       "mail": "Электронная почта",
@@ -26434,11 +26560,17 @@
       "old_server_look": "Подивитися на старий сервер",
       "old_server_change": "Змінити щось на старому сервері",
       "old_server_fetch": "Принести папку зі старого сервера",
-      "old_server_leave": "Залишити старий сервер"
+      "old_server_leave": "Залишити старий сервер",
+      "list_tables": "Переглянути таблиці",
+      "find_rows": "Знайти рядки в таблиці",
+      "save_rows": "Записати рядки в таблицю",
+      "delete_rows": "Видалити рядки з таблиці",
+      "change_table": "Створити або змінити таблицю"
     },
     "subjects": {
       "memory": "Пам’ять",
       "tasks": "Завдання та нагадування",
+      "tables": "Таблиці",
       "automations": "Автоматизації",
       "calendar": "Календар",
       "mail": "Електронна пошта",

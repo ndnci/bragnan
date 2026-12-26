@@ -48,7 +48,7 @@ export function Header() {
   // On a phone, what the sphere says stops before them while an answer is read (run/RunSpeech.tsx).
   const actions = useCssSize("--header-actions", "offsetWidth");
   if (!me) return null;
-  const places = menuFor(me.role);
+  const places = menuFor(me);
   const account = t("account.menu", { name: me.user.display_name });
   // The name of a button holds the text it shows (WCAG 2.5.3): somebody who speaks to their computer
   // says what they read, and without a picture they read initials. After a comma, a pause when it is

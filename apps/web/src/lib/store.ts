@@ -288,6 +288,7 @@ export function openSubject(
   const ui = useUi.getState();
   if (!subject?.kind) return false;
   if (subject.kind === "task" && subject.id) ui.openTask(subject.id);
+  else if (subject.kind === "table" && subject.id) ui.go({ panel: "tables", table: subject.id });
   else if (subject.kind === "person" && subject.id) ui.openPerson(subject.id);
   else if (subject.kind === "settings" && subject.id) ui.openSettings(subject.id);
   else if (subject.kind === "automation" && subject.id) ui.openAutomation(subject.id);

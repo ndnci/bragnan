@@ -105,5 +105,33 @@
   "reminders": {
     "library": "Lämna tillbaka böckerna på biblioteket",
     "cake": "Fråga Sam om tårtan"
+  },
+  "tables": {
+    "quotes": "Offerter för huset",
+    "quotesAbout": "Vem erbjöd vad, och vad jag bestämde.",
+    "company": "Företag",
+    "state": "Var det är",
+    "asked": "Förfrågan",
+    "received": "Mottaget",
+    "accepted": "Accepterat",
+    "declined": "Avböjt",
+    "work": "Arbete",
+    "roof": "Tak",
+    "gutters": "Hängrännor",
+    "terrace": "Terrass",
+    "price": "Pris",
+    "deposit": "Handpenning 30 %",
+    "visit": "Besök",
+    "insured": "Försäkrad",
+    "email": "E-post",
+    "waiting": "Väntar på svar",
+    "books": "Böcker att läsa",
+    "title": "Titel",
+    "pages": "Sidor",
+    "read": "Läst",
+    "before": "Att läsa före",
+    "novel": "En kort roman vid havet",
+    "essay": "En essä om promenader",
+    "letters": "Breven som Nora föreslog"
   }
 }
