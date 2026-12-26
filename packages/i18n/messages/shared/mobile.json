@@ -2328,7 +2328,7 @@
     },
     "tables": {
       "title": "Tableaux",
-      "none": "Candidatures envoyées, prospects, stocks à surveiller, dépenses… Vous choisissez les colonnes ; votre assistant et vos automatisations les remplissent avec vous.",
+      "none": "Candidatures envoyées, prospects, stocks à surveiller, dépenses… Vous choisissez les colonnes ; votre assistant et vos automatisations les remplissent avec vous.",
       "noRowYet": "Aucune ligne pour l’instant.",
       "rows": "{count, plural, one {# ligne} other {# lignes}}",
       "search": "Rechercher",
@@ -2339,10 +2339,10 @@
       "untitled": "Sans nom",
       "addRow": "Ajouter une ligne",
       "noRow": "Aucune ligne ne correspond.",
-      "missing": "Encore à remplir : {fields}",
+      "missing": "Encore à remplir : {fields}",
       "deleteRow": {
         "action": "Supprimer cette ligne",
-        "confirm": "Supprimer « {name} » et son historique ? C’est définitif."
+        "confirm": "Supprimer « {name} » et son historique ? C’est définitif."
       },
       "all": "Toutes",
       "more": "Afficher plus",
@@ -18268,7 +18268,7 @@
       "title": "الجداول",
       "none": "الطلبات المرسلة، العملاء المحتملون، المخزون للمراقبة، النفقات... تختار الأعمدة؛ يملؤها معك مساعدك وأتمتتك.",
       "noRowYet": "لا توجد صفوف بعد.",
-      "rows": "{count, plural, one {# صف} other {# صفوف}}",
+      "rows": "{count, plural, zero {لا صفوف} one {صف واحد} two {صفان} few {# صفوف} many {# صفًا} other {# صف}}",
       "search": "بحث",
       "yes": "نعم",
       "no": "لا",

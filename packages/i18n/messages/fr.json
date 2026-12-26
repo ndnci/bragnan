@@ -3487,9 +3487,9 @@
       "calendar": "Calendrier",
       "chart": "Graphique",
       "lacks": {
-        "choice": "Ajoutez une colonne avec des choix, ou une case à cocher : les cartes sont rangées selon elle.",
-        "date": "Ajoutez une colonne avec une date : elle donne le jour de chaque ligne.",
-        "part": "Ajoutez une colonne avec des choix, une date ou un texte : les lignes sont comptées selon elle."
+        "choice": "Ajoutez une colonne avec des choix, ou une case à cocher : les cartes sont rangées selon elle.",
+        "date": "Ajoutez une colonne avec une date : elle donne le jour de chaque ligne.",
+        "part": "Ajoutez une colonne avec des choix, une date ou un texte : les lignes sont comptées selon elle."
       },
       "laneBy": "Une colonne pour chaque",
       "dayBy": "Jour de chaque ligne",
@@ -3497,10 +3497,10 @@
       "measure": "Ce qui est mesuré",
       "count": "Nombre de lignes",
       "measureOf": {
-        "sum": "{field} : total",
-        "average": "{field} : moyenne",
-        "least": "{field} : le plus bas",
-        "most": "{field} : le plus haut"
+        "sum": "{field} : total",
+        "average": "{field} : moyenne",
+        "least": "{field} : le plus bas",
+        "most": "{field} : le plus haut"
       },
       "chartOf": "{what}, par {by}",
       "shape": "Dessiné en",
@@ -3516,47 +3516,47 @@
         "month": "Mois",
         "year": "Année"
       },
-      "nothingToDraw": "Rien à dessiner pour l’instant : aucune ligne n’a ce qui est mesuré.",
+      "nothingToDraw": "Rien à dessiner pour l’instant : aucune ligne n’a ce qui est mesuré.",
       "noRowThatDay": "Aucune ligne ce jour-là.",
       "noCard": "Aucune carte ici.",
       "addIn": "Ajouter une ligne dans {name}",
-      "someOnly": "Les {count, number} premières lignes sur {total, number} sont affichées ici : un filtre ou une recherche montre les autres."
+      "someOnly": "Les {count, number} premières lignes sur {total, number} sont affichées ici : un filtre ou une recherche montre les autres."
     },
     "pins": {
       "title": "Vos tableaux sur l’accueil",
       "add": "Garder sur l’accueil",
-      "addView": "Garder « {name} » sur l’accueil",
+      "addView": "Garder « {name} » sur l’accueil",
       "remove": "Retirer de l’accueil",
       "added": "C’est maintenant sous le message de votre accueil.",
       "removed": "Ce n’est plus sur votre accueil.",
-      "open": "{name}, {table} : {count}"
+      "open": "{name}, {table} : {count}"
     },
     "import": {
       "button": "Importer un fichier",
       "into": "Importer des lignes d’un fichier",
       "title": "Importer un tableau",
-      "intoTitle": "Importer des lignes dans « {name} »",
+      "intoTitle": "Importer des lignes dans « {name} »",
       "drop": "Déposez un fichier ici, ou choisissez-le.",
       "choose": "Choisir un fichier",
       "formats": "CSV, TSV ou Excel (.xlsx), ou le .zip d’un export Notion. {$tableFileMb} Mo et {$tableRows} lignes au plus.",
       "whereTitle": "Où trouver le fichier",
       "where": {
-        "notion": "<b>Notion</b> : sur la page de la base de données, ••• puis Exporter, au format « Markdown & CSV ». Donnez le .zip tel quel.",
-        "airtable": "<b>Airtable</b> : la flèche à côté du nom de la vue, puis Download CSV.",
-        "sheets": "<b>Google Sheets</b> : Fichier, Télécharger, puis Microsoft Excel ou CSV.",
-        "excel": "<b>Excel</b> : le fichier .xlsx lui-même. Un ancien .xls doit d’abord être enregistré en .xlsx."
+        "notion": "<b>Notion</b> : sur la page de la base de données, ••• puis Exporter, au format « Markdown & CSV ». Donnez le .zip tel quel.",
+        "airtable": "<b>Airtable</b> : la flèche à côté du nom de la vue, puis Download CSV.",
+        "sheets": "<b>Google Sheets</b> : Fichier, Télécharger, puis Microsoft Excel ou CSV.",
+        "excel": "<b>Excel</b> : le fichier .xlsx lui-même. Un ancien .xls doit d’abord être enregistré en .xlsx."
       },
       "other": "Un autre fichier",
       "sheet": "Feuille",
       "sheetNumber": "Feuille {number}",
       "twice": "Lignes déjà présentes",
       "addAll": "Ajouter toutes les lignes",
-      "compare": "Comparer par « {column} »",
+      "compare": "Comparer par « {column} »",
       "twiceAll": "Importer le même fichier une seconde fois ajoute ses lignes en double.",
       "twiceBy": "Une ligne qui y a la même valeur est mise à jour au lieu d’être ajoutée une seconde fois.",
       "columns": "Colonnes",
       "columnsAbout": "Ce que chacune contient a été deviné d’après ses valeurs. Corrigez ce qui est faux, et décochez ce dont vous n’avez pas besoin.",
-      "samples": "Par exemple : {values}",
+      "samples": "Par exemple : {values}",
       "noValue": "Aucune valeur dans ce fichier",
       "newColumn": "Une nouvelle colonne",
       "dayOrder": "Comment ses dates sont écrites",
@@ -3565,14 +3565,14 @@
         "day_first": "Le jour d’abord (31/12)",
         "month_first": "Le mois d’abord (12/31)"
       },
-      "tooManyColumns": "C’est trop de colonnes : ce tableau peut en recevoir {count, plural, =0 {aucune autre} one {encore #} other {encore #}}. Décochez-en quelques-unes.",
+      "tooManyColumns": "C’est trop de colonnes : ce tableau peut en recevoir {count, plural, =0 {aucune autre} one {encore #} other {encore #}}. Décochez-en quelques-unes.",
       "start": "Importer {count, plural, one {# ligne} other {# lignes}}",
-      "running": "Import de « {name} »",
+      "running": "Import de « {name} »",
       "progress": "{done, number} lignes sur {total, number}",
       "stop": "Arrêter",
-      "stopConfirm": "Arrêter l’import de « {name} » ? {count, plural, =0 {Les lignes déjà écrites restent} one {La ligne déjà écrite reste} other {Les # lignes déjà écrites restent}} dans le tableau.",
-      "done": "« {name} » a été importé",
-      "failed": "« {name} » n’a pas été importé jusqu’au bout",
+      "stopConfirm": "Arrêter l’import de « {name} » ? {count, plural, =0 {Les lignes déjà écrites restent} one {La ligne déjà écrite reste} other {Les # lignes déjà écrites restent}} dans le tableau.",
+      "done": "« {name} » a été importé",
+      "failed": "« {name} » n’a pas été importé jusqu’au bout",
       "forget": "Ne plus afficher",
       "reasons": {
         "table_full": "Le tableau contient autant de lignes qu’il peut en avoir ({$tableRows}).",
@@ -3585,7 +3585,7 @@
       "emptied": "{count, plural, one {# case laissée vide} other {# cases laissées vides}}",
       "showNotes": "Voir ce qui n’a pas pu être gardé",
       "hideNotes": "Masquer le détail",
-      "noteCell": "Ligne {row}, {column} : « {value} ».",
+      "noteCell": "Ligne {row}, {column} : « {value} ».",
       "noteRow": "Ligne {row}, laissée de côté.",
       "moreNotes": "{count, plural, one {Et # autre} other {Et # autres}}"
     },
@@ -13340,7 +13340,7 @@
   },
   "lanes": {
     "move": "Déplacer",
-    "moveOne": "Déplacer « {name} »",
+    "moveOne": "Déplacer « {name} »",
     "to": "Déplacer vers"
   }
 }
