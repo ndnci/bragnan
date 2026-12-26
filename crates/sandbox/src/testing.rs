@@ -249,6 +249,13 @@ pub async fn browser_text_image() -> String {
     image
 }
 
+/// The complete browser's image, made when it is missing: no test counts on another one for it.
+pub async fn browser_full_image() -> String {
+    let image = browser_image();
+    ensure_browser_image(&Docker::new("/var/run/docker.sock"), &image).await;
+    image
+}
+
 /// The same, with the browser of this image, which is there.
 pub async fn controller_with_image(
     memory_mb: i64,
