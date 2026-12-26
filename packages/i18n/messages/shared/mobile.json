@@ -126,11 +126,17 @@
       "app_from_answer": "Make an app from an answer",
       "app_page_apis": "See the APIs an app needs",
       "app_page_connect": "Connect an app to an API",
-      "delete_requests": "Delete requests"
+      "delete_requests": "Delete requests",
+      "list_tables": "Look at the tables",
+      "find_rows": "Find rows in a table",
+      "save_rows": "Write rows in a table",
+      "delete_rows": "Delete rows of a table",
+      "change_table": "Make or change a table"
     },
     "subjects": {
       "memory": "Memory",
       "tasks": "Tasks and reminders",
+      "tables": "Tables",
       "automations": "Automations",
       "calendar": "Calendar",
       "mail": "Email",
@@ -1307,11 +1313,17 @@
       "app_from_answer": "Créer une app à partir d’une réponse",
       "app_page_apis": "Voir les API dont une app a besoin",
       "app_page_connect": "Connecter une app à une API",
-      "delete_requests": "Supprimer des demandes"
+      "delete_requests": "Supprimer des demandes",
+      "list_tables": "Regarder les tableaux",
+      "find_rows": "Trouver des lignes dans un tableau",
+      "save_rows": "Écrire des lignes dans un tableau",
+      "delete_rows": "Supprimer des lignes d’un tableau",
+      "change_table": "Créer ou modifier un tableau"
     },
     "subjects": {
       "memory": "Mémoire",
       "tasks": "Tâches et rappels",
+      "tables": "Tableaux",
       "automations": "Automatisations",
       "calendar": "Agenda",
       "mail": "E-mail",
@@ -2488,11 +2500,17 @@
       "app_from_answer": "Crear una app a partir de una respuesta",
       "app_page_apis": "Ver las API que necesita una app",
       "app_page_connect": "Conectar una app a una API",
-      "delete_requests": "Eliminar solicitudes"
+      "delete_requests": "Eliminar solicitudes",
+      "list_tables": "Mirar las tablas",
+      "find_rows": "Buscar filas en una tabla",
+      "save_rows": "Escribir filas en una tabla",
+      "delete_rows": "Eliminar filas de una tabla",
+      "change_table": "Crear o modificar una tabla"
     },
     "subjects": {
       "memory": "Memoria",
       "tasks": "Tareas y recordatorios",
+      "tables": "Tablas",
       "automations": "Automatizaciones",
       "calendar": "Calendario",
       "mail": "Correo",
@@ -3669,11 +3687,17 @@
       "app_from_answer": "Creare un'app da una risposta",
       "app_page_apis": "Vedere le API di cui un'app ha bisogno",
       "app_page_connect": "Collegare un'app a un'API",
-      "delete_requests": "Elimina richieste"
+      "delete_requests": "Elimina richieste",
+      "list_tables": "Guarda le tabelle",
+      "find_rows": "Trova righe in una tabella",
+      "save_rows": "Scrivi righe in una tabella",
+      "delete_rows": "Elimina righe di una tabella",
+      "change_table": "Crea o modifica una tabella"
     },
     "subjects": {
       "memory": "Memoria",
       "tasks": "Attività e promemoria",
+      "tables": "Tabelle",
       "automations": "Automazioni",
       "calendar": "Calendario",
       "mail": "Email",
@@ -4850,11 +4874,17 @@
       "app_from_answer": "App aus einer Antwort erstellen",
       "app_page_apis": "APIs anzeigen, die eine App benötigt",
       "app_page_connect": "App mit einer API verbinden",
-      "delete_requests": "Anfragen löschen"
+      "delete_requests": "Anfragen löschen",
+      "list_tables": "Tabellen anzeigen",
+      "find_rows": "Zeilen in einer Tabelle suchen",
+      "save_rows": "Zeilen in eine Tabelle schreiben",
+      "delete_rows": "Zeilen einer Tabelle löschen",
+      "change_table": "Tabelle erstellen oder ändern"
     },
     "subjects": {
       "memory": "Gedächtnis",
       "tasks": "Aufgaben und Erinnerungen",
+      "tables": "Tabellen",
       "automations": "Automatisierungen",
       "calendar": "Kalender",
       "mail": "E-Mail",
@@ -6031,11 +6061,17 @@
       "app_from_answer": "Een app maken van een antwoord",
       "app_page_apis": "De API's bekijken die een app nodig heeft",
       "app_page_connect": "Een app met een API verbinden",
-      "delete_requests": "Verwijder verzoeken"
+      "delete_requests": "Verwijder verzoeken",
+      "list_tables": "Bekijk de tabellen",
+      "find_rows": "Zoek rijen in een tabel",
+      "save_rows": "Schrijf rijen in een tabel",
+      "delete_rows": "Verwijder rijen van een tabel",
+      "change_table": "Maak of wijzig een tabel"
     },
     "subjects": {
       "memory": "Geheugen",
       "tasks": "Taken en herinneringen",
+      "tables": "Tabellen",
       "automations": "Automatiseringen",
       "calendar": "Agenda",
       "mail": "E-mail",
@@ -7212,11 +7248,17 @@
       "app_from_answer": "Criar uma aplicação a partir de uma resposta",
       "app_page_apis": "Ver as API de que uma aplicação precisa",
       "app_page_connect": "Ligar uma aplicação a uma API",
-      "delete_requests": "Eliminar pedidos"
+      "delete_requests": "Eliminar pedidos",
+      "list_tables": "Ver as tabelas",
+      "find_rows": "Encontrar linhas numa tabela",
+      "save_rows": "Escrever linhas numa tabela",
+      "delete_rows": "Eliminar linhas de uma tabela",
+      "change_table": "Criar ou alterar uma tabela"
     },
     "subjects": {
       "memory": "Memória",
       "tasks": "Tarefas e lembretes",
+      "tables": "Tabelas",
       "automations": "Automações",
       "calendar": "Calendário",
       "mail": "E-mail",
@@ -8393,11 +8435,17 @@
       "app_from_answer": "Skapa en app från ett svar",
       "app_page_apis": "Se API:erna som en app behöver",
       "app_page_connect": "Anslut en app till ett API",
-      "delete_requests": "Radera förfrågningar"
+      "delete_requests": "Radera förfrågningar",
+      "list_tables": "Titta på tabellerna",
+      "find_rows": "Hitta rader i en tabell",
+      "save_rows": "Skriv rader i en tabell",
+      "delete_rows": "Ta bort rader från en tabell",
+      "change_table": "Skapa eller ändra en tabell"
     },
     "subjects": {
       "memory": "Minne",
       "tasks": "Uppgifter och påminnelser",
+      "tables": "Tabeller",
       "automations": "Automatiseringar",
       "calendar": "Kalender",
       "mail": "E-post",
@@ -9574,11 +9622,17 @@
       "app_from_answer": "Lav en app ud fra et svar",
       "app_page_apis": "Se de API'er, en app har brug for",
       "app_page_connect": "Forbind en app til et API",
-      "delete_requests": "Slet anmodninger"
+      "delete_requests": "Slet anmodninger",
+      "list_tables": "Se på tabellerne",
+      "find_rows": "Find rækker i en tabel",
+      "save_rows": "Skriv rækker i en tabel",
+      "delete_rows": "Slet rækker i en tabel",
+      "change_table": "Opret eller rediger en tabel"
     },
     "subjects": {
       "memory": "Hukommelse",
       "tasks": "Opgaver og påmindelser",
+      "tables": "Tabeller",
       "automations": "Automatiseringer",
       "calendar": "Kalender",
       "mail": "E-mail",
@@ -10755,11 +10809,17 @@
       "app_from_answer": "Lag en app fra et svar",
       "app_page_apis": "Se API-ene en app trenger",
       "app_page_connect": "Koble en app til en API",
-      "delete_requests": "Slett forespørsler"
+      "delete_requests": "Slett forespørsler",
+      "list_tables": "Se på tabellene",
+      "find_rows": "Finn rader i en tabell",
+      "save_rows": "Skriv rader i en tabell",
+      "delete_rows": "Slett rader i en tabell",
+      "change_table": "Lag eller endre en tabell"
     },
     "subjects": {
       "memory": "Minne",
       "tasks": "Oppgaver og påminnelser",
+      "tables": "Tabeller",
       "automations": "Automatiseringer",
       "calendar": "Kalender",
       "mail": "E-post",
@@ -11936,11 +11996,17 @@
       "app_from_answer": "Tee sovellus vastauksesta",
       "app_page_apis": "Katso sovelluksen tarvitsemat API:t",
       "app_page_connect": "Yhdistä sovellus API:iin",
-      "delete_requests": "Poista pyynnöt"
+      "delete_requests": "Poista pyynnöt",
+      "list_tables": "Katso taulukoita",
+      "find_rows": "Etsi rivejä taulukosta",
+      "save_rows": "Kirjoita rivejä taulukkoon",
+      "delete_rows": "Poista rivejä taulukosta",
+      "change_table": "Tee tai muuta taulukkoa"
     },
     "subjects": {
       "memory": "Muisti",
       "tasks": "Tehtävät ja muistutukset",
+      "tables": "Taulukot",
       "automations": "Automaatiot",
       "calendar": "Kalenteri",
       "mail": "Sähköposti",
@@ -13117,11 +13183,17 @@
       "app_from_answer": "从回答创建应用",
       "app_page_apis": "查看应用所需的API",
       "app_page_connect": "将应用连接到API",
-      "delete_requests": "删除请求"
+      "delete_requests": "删除请求",
+      "list_tables": "查看表格",
+      "find_rows": "在表格中查找行",
+      "save_rows": "在表格中写入行",
+      "delete_rows": "删除表格中的行",
+      "change_table": "创建或修改表格"
     },
     "subjects": {
       "memory": "记忆",
       "tasks": "任务和提醒",
+      "tables": "表格",
       "automations": "自动化",
       "calendar": "日历",
       "mail": "电子邮件",
@@ -14298,11 +14370,17 @@
       "app_from_answer": "回答からアプリを作成",
       "app_page_apis": "アプリが必要とするAPIを確認",
       "app_page_connect": "アプリをAPIに接続",
-      "delete_requests": "リクエスト削除"
+      "delete_requests": "リクエスト削除",
+      "list_tables": "テーブルを表示する",
+      "find_rows": "テーブル内の行を検索",
+      "save_rows": "テーブルに行を書き込む",
+      "delete_rows": "テーブルの行を削除",
+      "change_table": "テーブルを作成または変更"
     },
     "subjects": {
       "memory": "記憶",
       "tasks": "タスクとリマインダー",
+      "tables": "テーブル",
       "automations": "自動化",
       "calendar": "カレンダー",
       "mail": "メール",
@@ -15479,11 +15557,17 @@
       "app_from_answer": "답변에서 앱 만들기",
       "app_page_apis": "앱에 필요한 API 보기",
       "app_page_connect": "앱을 API에 연결",
-      "delete_requests": "요청 삭제"
+      "delete_requests": "요청 삭제",
+      "list_tables": "테이블 보기",
+      "find_rows": "테이블에서 행 찾기",
+      "save_rows": "테이블에 행 쓰기",
+      "delete_rows": "테이블의 행 삭제",
+      "change_table": "테이블 만들기 또는 변경"
     },
     "subjects": {
       "memory": "메모리",
       "tasks": "작업 및 알림",
+      "tables": "테이블",
       "automations": "자동화",
       "calendar": "달력",
       "mail": "이메일",
@@ -16660,11 +16744,17 @@
       "app_from_answer": "إنشاء تطبيق من إجابة",
       "app_page_apis": "عرض واجهات برمجة التطبيقات التي يحتاجها التطبيق",
       "app_page_connect": "ربط تطبيق بواجهة برمجة تطبيقات",
-      "delete_requests": "حذف الطلبات"
+      "delete_requests": "حذف الطلبات",
+      "list_tables": "انظر إلى الجداول",
+      "find_rows": "ابحث عن صفوف في جدول",
+      "save_rows": "اكتب صفوفًا في جدول",
+      "delete_rows": "احذف صفوف جدول",
+      "change_table": "أنشئ جدولًا أو غيّره"
     },
     "subjects": {
       "memory": "الذاكرة",
       "tasks": "المهام والتذكيرات",
+      "tables": "الجداول",
       "automations": "الأتمتة",
       "calendar": "التقويم",
       "mail": "البريد الإلكتروني",
@@ -17841,11 +17931,17 @@
       "app_from_answer": "उत्तर से ऐप बनाएं",
       "app_page_apis": "ऐप को आवश्यक API देखें",
       "app_page_connect": "ऐप को API से जोड़ें",
-      "delete_requests": "अनुरोध हटाएं"
+      "delete_requests": "अनुरोध हटाएं",
+      "list_tables": "तालिकाएँ देखें",
+      "find_rows": "तालिका में पंक्तियाँ खोजें",
+      "save_rows": "तालिका में पंक्तियाँ लिखें",
+      "delete_rows": "तालिका की पंक्तियाँ हटाएँ",
+      "change_table": "तालिका बनाएँ या बदलें"
     },
     "subjects": {
       "memory": "मेमोरी",
       "tasks": "कार्य और अनुस्मारक",
+      "tables": "तालिकाएँ",
       "automations": "ऑटोमेशन",
       "calendar": "कैलेंडर",
       "mail": "ईमेल",
@@ -19022,11 +19118,17 @@
       "app_from_answer": "Cavabdan tətbiq yarat",
       "app_page_apis": "Tətbiqə lazım olan API-lərə bax",
       "app_page_connect": "Tətbiqi API-yə qoş",
-      "delete_requests": "Sorğuları sil"
+      "delete_requests": "Sorğuları sil",
+      "list_tables": "Cədvəllərə baxın",
+      "find_rows": "Cədvəldə sətirləri tapın",
+      "save_rows": "Cədvələ sətirlər yazın",
+      "delete_rows": "Cədvəlin sətirlərini silin",
+      "change_table": "Cədvəl yaradın və ya dəyişdirin"
     },
     "subjects": {
       "memory": "Yaddaş",
       "tasks": "Tapşırıqlar və xatırlatmalar",
+      "tables": "Cədvəllər",
       "automations": "Avtomatlaşdırmalar",
       "calendar": "Təqvim",
       "mail": "E-poçt",
@@ -20203,11 +20305,17 @@
       "app_from_answer": "Հավելված ստեղծել պատասխանից",
       "app_page_apis": "Տեսնել հավելվածին անհրաժեշտ API-ները",
       "app_page_connect": "Հավելվածը միացնել API-ին",
-      "delete_requests": "Ջնջել հարցումները"
+      "delete_requests": "Ջնջել հարցումները",
+      "list_tables": "Դիտել աղյուսակները",
+      "find_rows": "Գտնել տողեր աղյուսակում",
+      "save_rows": "Գրել տողեր աղյուսակում",
+      "delete_rows": "Ջնջել աղյուսակի տողերը",
+      "change_table": "Ստեղծել կամ փոխել աղյուսակը"
     },
     "subjects": {
       "memory": "Հիշողություն",
       "tasks": "Առաջադրանքներ և հիշեցումներ",
+      "tables": "Աղյուսակներ",
       "automations": "Ավտոմատացումներ",
       "calendar": "Օրացույց",
       "mail": "Էլ. փոստ",
@@ -21384,11 +21492,17 @@
       "app_from_answer": "აპის შექმნა პასუხიდან",
       "app_page_apis": "აპისთვის საჭირო API-ების ნახვა",
       "app_page_connect": "აპის API-სთან დაკავშირება",
-      "delete_requests": "მოთხოვნების წაშლა"
+      "delete_requests": "მოთხოვნების წაშლა",
+      "list_tables": "ცხრილების ნახვა",
+      "find_rows": "ცხრილში სტრიქონების მოძებნა",
+      "save_rows": "ცხრილში სტრიქონების ჩაწერა",
+      "delete_rows": "ცხრილის სტრიქონების წაშლა",
+      "change_table": "ცხრილის შექმნა ან შეცვლა"
     },
     "subjects": {
       "memory": "მეხსიერება",
       "tasks": "დავალებები და შეხსენებები",
+      "tables": "ცხრილები",
       "automations": "ავტომატიზაციები",
       "calendar": "კალენდარი",
       "mail": "ელ. ფოსტა",
@@ -22565,11 +22679,17 @@
       "app_from_answer": "Bir yanıttan uygulama yap",
       "app_page_apis": "Bir uygulamanın ihtiyaç duyduğu API'leri gör",
       "app_page_connect": "Bir uygulamayı bir API'ye bağla",
-      "delete_requests": "İstekleri sil"
+      "delete_requests": "İstekleri sil",
+      "list_tables": "Tablolara bakın",
+      "find_rows": "Bir tablodaki satırları bulun",
+      "save_rows": "Bir tabloya satır yazın",
+      "delete_rows": "Bir tablonun satırlarını silin",
+      "change_table": "Tablo oluşturun veya değiştirin"
     },
     "subjects": {
       "memory": "Bellek",
       "tasks": "Görevler ve hatırlatıcılar",
+      "tables": "Tablolar",
       "automations": "Otomasyonlar",
       "calendar": "Takvim",
       "mail": "E-posta",
@@ -23746,11 +23866,17 @@
       "app_from_answer": "Создать приложение из ответа",
       "app_page_apis": "Посмотреть API, которые нужны приложению",
       "app_page_connect": "Подключить приложение к API",
-      "delete_requests": "Удалить запросы"
+      "delete_requests": "Удалить запросы",
+      "list_tables": "Посмотреть таблицы",
+      "find_rows": "Найти строки в таблице",
+      "save_rows": "Записать строки в таблицу",
+      "delete_rows": "Удалить строки из таблицы",
+      "change_table": "Создать или изменить таблицу"
     },
     "subjects": {
       "memory": "Память",
       "tasks": "Задачи и напоминания",
+      "tables": "Таблицы",
       "automations": "Автоматизации",
       "calendar": "Календарь",
       "mail": "Электронная почта",
@@ -24927,11 +25053,17 @@
       "app_from_answer": "Створити застосунок із відповіді",
       "app_page_apis": "Переглянути API, потрібні застосунку",
       "app_page_connect": "Підключити застосунок до API",
-      "delete_requests": "Видалити запити"
+      "delete_requests": "Видалити запити",
+      "list_tables": "Переглянути таблиці",
+      "find_rows": "Знайти рядки в таблиці",
+      "save_rows": "Записати рядки в таблицю",
+      "delete_rows": "Видалити рядки з таблиці",
+      "change_table": "Створити або змінити таблицю"
     },
     "subjects": {
       "memory": "Пам’ять",
       "tasks": "Завдання та нагадування",
+      "tables": "Таблиці",
       "automations": "Автоматизації",
       "calendar": "Календар",
       "mail": "Електронна пошта",

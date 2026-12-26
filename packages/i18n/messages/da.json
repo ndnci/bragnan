@@ -106,6 +106,10 @@
         "label": "Opgaver",
         "description": "Din delte handlingsliste"
       },
+      "tables": {
+        "label": "Tabeller",
+        "description": "Dine lister med kolonner: ansøgninger, lager, kontakter…"
+      },
       "automations": {
         "label": "Automatiseringer",
         "description": "Gentagende og hændelsesdrevet arbejde"
@@ -1790,7 +1794,20 @@
       "backup_no_room": "Disken har for lidt plads tilbage til at gendanne denne sikkerhedskopi sikkert.",
       "private": "En privat samtale deles ikke: intet af den er ment til at blive.",
       "no_answer": "Der er endnu intet svar at dele.",
-      "too_many_links": "Du har allerede mange links. Stop et, du ikke længere har brug for, først."
+      "too_many_links": "Du har allerede mange links. Stop et, du ikke længere har brug for, først.",
+      "computed": "Denne kolonne er beregnet: den kan ikke skrives.",
+      "not_there": "Den findes ikke længere, eller du kan ikke se den.",
+      "unknown_choice": "Dette er ikke en af kolonnens valgmuligheder.",
+      "unknown_field": "Denne tabel har ikke en sådan kolonne.",
+      "too_many_tables": "Dette rum har så mange tabeller, som det kan indeholde.",
+      "too_many_fields": "Denne tabel har så mange kolonner, som den kan indeholde.",
+      "too_many_views": "Denne tabel har så mange visninger, som den kan indeholde.",
+      "table_full": "Denne tabel har så mange rækker, som den kan indeholde.",
+      "would_empty": "Nogle værdier kan ikke følge denne ændring.",
+      "already_twice": "Flere rækker har samme værdi i denne kolonne.",
+      "already_there": "En anden række har allerede denne værdi, og kolonnen accepterer den kun én gang.",
+      "last_field": "En tabel beholder mindst én kolonne.",
+      "used_by_formula": "En beregnet kolonne bruger denne: ændr dens formel først."
     },
     "payload_too_large": "Dette er større end tilladt.",
     "demo": "Ikke en del af demoen: på din egen Bragnan virker dette."
@@ -3045,6 +3062,414 @@
       "yearly": "Hvert år"
     }
   },
+  "tables": {
+    "intro": "Dine egne lister med de kolonner, du vælger. Din assistent og dine automatiseringer kan udfylde dem og svare ud fra dem.",
+    "none": {
+      "title": "Din første tabel",
+      "about": "Sendte ansøgninger, potentielle kunder, lager, der skal overvåges, udgifter… Du vælger kolonnerne; din assistent og dine automatiseringer udfylder dem sammen med dig."
+    },
+    "all": "Alle tabeller",
+    "rows": "{count, plural, one {# række} other {# rækker}}",
+    "archived": "Gemt væk",
+    "archivedInfo": "Gemt væk: den bevares og vises ikke længere blandt dine tabeller",
+    "showArchived": "Vis de gemte tabeller",
+    "search": "Søg",
+    "groupBy": "Gruppér efter",
+    "noGroup": "Ingen gruppe",
+    "columns": "Kolonner",
+    "hiddenColumns": "{count, plural, one {# skjult kolonne} other {# skjulte kolonner}}",
+    "empty": "Ingen række endnu.",
+    "page": "Side {page}",
+    "ask": "Spørg Bragnan",
+    "askRequest": "Om min tabel “{name}”: ",
+    "more": "Alt, hvad denne tabel kan",
+    "edit": "Navn og ikon",
+    "export": "Eksportér som CSV",
+    "archive": "Gem væk",
+    "unarchive": "Hent tilbage",
+    "name": "Navn",
+    "about": "Hvad den bruges til",
+    "aboutHelp": "Din assistent læser det også: skriv her, hvad der kommer i denne tabel, og hvordan.",
+    "icon": "Ikon",
+    "iconTable": "Tabel",
+    "yes": "Ja",
+    "no": "Nej",
+    "gone": "Findes ikke længere",
+    "nothing": "intet",
+    "without": "Uden",
+    "untitled": "Uden navn",
+    "computed": "Beregnet ud fra de andre kolonner",
+    "nobody": "Ingen at vælge i dette rum",
+    "noFile": "Ingen fil fundet",
+    "noTask": "Ingen opgave fundet",
+    "noRow": "Ingen række matcher.",
+    "open": "Åbn",
+    "openRow": "Åbn {name}",
+    "choose": "Vælg {name}",
+    "chooseAll": "Vælg alle rækker på denne side",
+    "sum": "Sum: {value}",
+    "sortUp": "Sorter, mindste først",
+    "sortDown": "Sorter, størst først",
+    "filterBy": "Filtrér efter denne kolonne",
+    "hide": "Skjul",
+    "editCell": "Ændr {field} i {row}: {value}",
+    "add": "Tilføj",
+    "addRow": "Tilføj en række",
+    "addWithAll": "Med alle dens kolonner",
+    "rowAdded": "Rækken blev tilføjet.",
+    "missing": "Mangler at udfylde: {fields}",
+    "allEmpty": "Udfyld mindst én kolonne",
+    "namedBy": "Navngivet af",
+    "namedIn": "{table}, {field}",
+    "deleteRow": {
+      "action": "Slet denne række",
+      "confirm": "Slet “{name}” og dens historik? Dette kan ikke fortrydes."
+    },
+    "deleteTable": {
+      "action": "Slet denne tabel",
+      "confirm": "Slet “{name}” med {count, plural, =0 {dens kolonner} one {dens # række} other {dens # rækker}}, dens visninger og dens historik? Dette kan ikke fortrydes. For at holde den ude af syne, læg den væk i stedet."
+    },
+    "task": {
+      "make": "Opret en opgave",
+      "made": "Opgaven blev oprettet og er knyttet til denne række.",
+      "column": "Opgaver",
+      "needsColumn": "En kolonne “Opgaver” vil blive tilføjet til denne tabel for at knytte opgaven til dens række."
+    },
+    "history": {
+      "title": "Hvad skete der",
+      "none": "Intet endnu.",
+      "someone": "Nogen",
+      "created": {
+        "person": "{who} tilføjede denne række",
+        "agent": "{who}’s assistent tilføjede denne række"
+      },
+      "changed": {
+        "person": "{who} ændrede denne række",
+        "agent": "{who}’s assistent ændrede denne række"
+      },
+      "change": "{field}: {before} → {after}",
+      "request": "Se anmodningen"
+    },
+    "fields": {
+      "add": "Tilføj en kolonne",
+      "edit": "Ændr denne kolonne",
+      "delete": "Slet denne kolonne",
+      "deleteConfirm": "Slet kolonnen “{name}” med det, den indeholder i hver række? Dette kan ikke fortrydes.",
+      "more": "Alt, hvad kolonnen {name} kan gøre",
+      "before": "Flyt før",
+      "after": "Flyt efter",
+      "name": "Navn",
+      "kind": "Hvad den indeholder",
+      "wouldEmpty": "Nogle værdier i “{name}” kan ikke følge denne ændring og vil blive tømt. Fortsæt?",
+      "emptyThem": "Ændr, og tøm dem",
+      "currency": "Valuta",
+      "decimals": "Cifre efter kommaet",
+      "decimalsAuto": "Så mange som der er",
+      "unit": "Enhed",
+      "unitExample": "km, %, h…",
+      "required": "Påkrævet",
+      "requiredAbout": "Ingen række gemmes uden den.",
+      "unique": "Kun én gang",
+      "uniqueAbout": "To rækker har aldrig samme værdi: intet tilføjes to gange, hverken af dig eller en automatisering.",
+      "uniqueNot": "Kun for tekst, link, e-mailadresse, telefonnummer, tal eller dato",
+      "table": "Tabel",
+      "tableAbout": "Rækkerne i den tabel kan derefter vælges her.",
+      "formula": "Formel",
+      "formulaAbout": "For eksempel pris * antal. Også: round, min, max, avg, if.",
+      "formulaPut": "Indsæt:",
+      "formulaNothing": "Tilføj først en kolonne med et tal eller et beløb: en formel beregner ud fra dem."
+    },
+    "kindGroups": {
+      "words": "Ord",
+      "numbers": "Tal",
+      "states": "Valg",
+      "moments": "Datoer",
+      "links": "Links"
+    },
+    "kinds": {
+      "text": {
+        "name": "Tekst",
+        "about": "Et navn, et par ord"
+      },
+      "long_text": {
+        "name": "Lang tekst",
+        "about": "Noter, på flere linjer"
+      },
+      "url": {
+        "name": "Webadresse",
+        "about": "Et link, der åbner"
+      },
+      "email": {
+        "name": "E-mailadresse",
+        "about": "Åbner en ny besked"
+      },
+      "phone": {
+        "name": "Telefonnummer",
+        "about": "Ringer fra en telefon"
+      },
+      "number": {
+        "name": "Tal",
+        "about": "Med en enhed, hvis du vil, og dets sum"
+      },
+      "money": {
+        "name": "Beløb",
+        "about": "I den valuta, du vælger, og dets sum"
+      },
+      "formula": {
+        "name": "Beregnet",
+        "about": "Udregnet ud fra de andre kolonner"
+      },
+      "choice": {
+        "name": "Valg",
+        "about": "En af flere tilstande, hver med sin farve"
+      },
+      "tags": {
+        "name": "Tags",
+        "about": "Flere valg i én række"
+      },
+      "checkbox": {
+        "name": "Afkrydsningsfelt",
+        "about": "Ja eller nej"
+      },
+      "date": {
+        "name": "Dato",
+        "about": "En dag"
+      },
+      "date_time": {
+        "name": "Dato og tid",
+        "about": "Et præcist tidspunkt"
+      },
+      "person": {
+        "name": "Person",
+        "about": "En person i dette rum"
+      },
+      "file": {
+        "name": "Fil",
+        "about": "Fra dine filer"
+      },
+      "row": {
+        "name": "Række i en tabel",
+        "about": "Forbinder to tabeller: en kontakt og dennes virksomhed"
+      },
+      "task": {
+        "name": "Opgave",
+        "about": "Fra dine opgaver"
+      }
+    },
+    "choices": {
+      "title": "Valg",
+      "name": "Navn",
+      "add": "Tilføj et valg",
+      "remove": "Fjern dette valg",
+      "removeOne": "Fjern valget {name}",
+      "typeFirst": "Skriv dets navn i søgningen først."
+    },
+    "filter": {
+      "title": "Hvilke rækker vises",
+      "button": "Filter",
+      "count": "{count, plural, one {# filter} other {# filtre}}",
+      "which": "Hvordan betingelserne hænger sammen",
+      "all": "Alle sammen",
+      "any": "Én er nok",
+      "none": "Ingen betingelse: alle rækker vises.",
+      "add": "Tilføj en betingelse",
+      "remove": "Fjern denne betingelse",
+      "removeOne": "Fjern betingelsen på {field}",
+      "done": "Færdig",
+      "field": "Kolonne",
+      "op": "Betingelse",
+      "value": "Værdi",
+      "me": "Mig",
+      "these": "Disse personer"
+    },
+    "ops": {
+      "values": {
+        "is": "er",
+        "is_not": "er ikke",
+        "contains": "indeholder",
+        "does_not_contain": "indeholder ikke",
+        "less": "er mindre end",
+        "at_most": "er højst",
+        "more": "er mere end",
+        "at_least": "er mindst",
+        "empty": "er tom",
+        "not_empty": "er ikke tom"
+      },
+      "days": {
+        "is": "er",
+        "is_not": "er ikke",
+        "contains": "indeholder",
+        "does_not_contain": "indeholder ikke",
+        "less": "er før",
+        "at_most": "er indtil",
+        "more": "er efter",
+        "at_least": "er fra",
+        "empty": "er tom",
+        "not_empty": "er ikke tom"
+      }
+    },
+    "days": {
+      "today": "I dag",
+      "today-7": "For 7 dage siden",
+      "today-30": "For 30 dage siden",
+      "today+7": "Om 7 dage",
+      "today+30": "Om 30 dage",
+      "day": "En dato"
+    },
+    "views": {
+      "title": "Visninger",
+      "all": "Hver række",
+      "more": "Alt, hvad visningen {name} kan",
+      "rename": "Omdøb",
+      "delete": "Slet denne visning",
+      "deleteConfirm": "Slet visningen “{name}”? Rækkerne forbliver.",
+      "reset": "Fortryd ændringerne",
+      "save": "Gem i “{name}”",
+      "keep": "Behold som visning",
+      "keepAbout": "Dens filtre, rækkefølge og kolonner, fundet igen med ét klik.",
+      "name": "Visningens navn",
+      "nameExample": "For at følge op denne uge"
+    },
+    "several": {
+      "count": "{count, plural, one {# række valgt} other {# rækker valgt}}",
+      "change": "Ændr",
+      "changeTitle": "{count, plural, one {Ændr # række} other {Ændr # rækker}}",
+      "value": "Ny værdi",
+      "emptyInfo": "Efterlades tom, tømmes denne kolonne i disse rækker.",
+      "deleteConfirm": "{count, plural, one {Slet # række og dens historik?} other {Slet # rækker og deres historik?}} Dette kan ikke fortrydes.",
+      "none": "Vælg intet"
+    },
+    "new": {
+      "button": "Ny tabel",
+      "title": "Ny tabel",
+      "ask": "Bed Bragnan om at lave den",
+      "askAbout": "Sig, hvad du vil følge: din assistent vælger kolonnerne og kan udfylde dem.",
+      "askExample": "De jobtilbud, jeg svarer på, med virksomheden, datoen, status og linket",
+      "askSend": "Forbered anmodningen",
+      "request": "Lav en tabel til mig: {wish}",
+      "from": "Eller start fra",
+      "empty": "En tom tabel",
+      "emptyAbout": "Én kolonne, og du tilføjer de andre",
+      "firstColumn": "Navn",
+      "space": "Område",
+      "spaceAbout": "Personerne i et delt område ser dets tabeller.",
+      "make": "Opret tabellen"
+    },
+    "templates": {
+      "applications": {
+        "name": "Jobansøgninger",
+        "columns": {
+          "job": "Job",
+          "company": "Virksomhed",
+          "state": "Status",
+          "sentOn": "Sendt den",
+          "link": "Tilbud",
+          "pay": "Løn",
+          "notes": "Noter"
+        },
+        "choices": {
+          "state": {
+            "toSend": "Skal sendes",
+            "sent": "Sendt",
+            "interview": "Samtale",
+            "offer": "Tilbud modtaget",
+            "refused": "Afvist"
+          }
+        }
+      },
+      "prospects": {
+        "name": "Potentielle kunder",
+        "columns": {
+          "name": "Navn",
+          "email": "E-mail",
+          "phone": "Telefon",
+          "state": "Status",
+          "amount": "Beløb",
+          "followUp": "Opfølgning",
+          "notes": "Noter"
+        },
+        "choices": {
+          "state": {
+            "toContact": "Skal kontaktes",
+            "contacted": "Kontaktet",
+            "interested": "Interesseret",
+            "won": "Vundet",
+            "lost": "Tabt"
+          }
+        }
+      },
+      "stock": {
+        "name": "Lagerovervågning",
+        "columns": {
+          "product": "Produkt",
+          "shop": "Side",
+          "price": "Pris",
+          "state": "Lagerstatus",
+          "seenAt": "Set"
+        },
+        "choices": {
+          "state": {
+            "inStock": "På lager",
+            "few": "Få tilbage",
+            "soldOut": "Udsolgt"
+          }
+        }
+      },
+      "expenses": {
+        "name": "Udgifter",
+        "columns": {
+          "what": "Hvad",
+          "amount": "Beløb",
+          "day": "Dato",
+          "category": "Kategori",
+          "receipt": "Kvittering"
+        },
+        "choices": {
+          "category": {
+            "home": "Hjem",
+            "food": "Mad",
+            "transport": "Transport",
+            "leisure": "Fritid",
+            "other": "Andet"
+          }
+        }
+      },
+      "contacts": {
+        "name": "Kontakter",
+        "columns": {
+          "name": "Navn",
+          "email": "E-mail",
+          "phone": "Telefon",
+          "birthday": "Fødselsdag",
+          "groups": "Grupper"
+        },
+        "choices": {
+          "groups": {
+            "family": "Familie",
+            "friends": "Venner",
+            "work": "Arbejde"
+          }
+        }
+      },
+      "reading": {
+        "name": "Bøger og film",
+        "columns": {
+          "title": "Titel",
+          "by": "Af",
+          "state": "Status",
+          "score": "Bedømmelse",
+          "link": "Link"
+        },
+        "choices": {
+          "state": {
+            "later": "Til senere",
+            "now": "I gang",
+            "done": "Færdig"
+          }
+        }
+      }
+    }
+  },
   "inbox": {
     "label": "Notifikationer",
     "labelCount": "{count, plural, one {Notifikationer: # ny} other {Notifikationer: # nye}}",
@@ -4003,6 +4428,7 @@
       "memories": "Erindringer",
       "files": "Filer",
       "tasks": "Opgaver",
+      "tables": "Tabeller",
       "people": "Personer"
     },
     "in": {
@@ -9908,6 +10334,7 @@
     "groups": {
       "memory": "Hukommelse",
       "tasks": "Opgaver og påmindelser",
+      "tables": "Tabeller",
       "automations": "Automatiseringer",
       "calendar": "Kalender",
       "mail": "E-mail",
@@ -10050,7 +10477,12 @@
       "app_from_answer": "Lav en app ud fra et svar",
       "app_page_apis": "Se de API'er, en app har brug for",
       "app_page_connect": "Forbind en app til et API",
-      "delete_requests": "Slet anmodninger"
+      "delete_requests": "Slet anmodninger",
+      "list_tables": "Se på tabellerne",
+      "find_rows": "Find rækker i en tabel",
+      "save_rows": "Skriv rækker i en tabel",
+      "delete_rows": "Slet rækker i en tabel",
+      "change_table": "Opret eller rediger en tabel"
     },
     "about": {
       "addresses_create": "Opretter et alias eller en midlertidig adresse, der leverer til dig.",
@@ -10178,7 +10610,12 @@
       "app_from_answer": "Omdanner et svar med indstillinger eller knapper til en af dine apps.",
       "app_page_apis": "Ser på, hvilke API'er dine apps har brug for, og hvilke af dine forbindelser der passer.",
       "app_page_connect": "Vælger, hvilken af dine API-forbindelser en app går igennem.",
-      "delete_requests": "Sletter tidligere anmodninger, du vælger, sammen med deres svar."
+      "delete_requests": "Sletter tidligere anmodninger, du vælger, sammen med deres svar.",
+      "list_tables": "Læser listen over dine tabeller og deres kolonner.",
+      "find_rows": "Finder rækker i en tabel, tæller dem og summerer dem.",
+      "save_rows": "Tilføjer rækker til en tabel eller ændrer dem, uden at tilføje en to gange.",
+      "delete_rows": "Sletter rækker i en tabel permanent.",
+      "change_table": "Opretter en tabel for dig, eller ændrer dens navn og dens kolonner."
     },
     "details": {
       "addresses_create": "Opretter en adresse på denne servers domæne, der leverer til din hovedadresse: et alias med det navn, du ønsker, eller en midlertidig adresse med et tilfældigt navn, f.eks. til en tilmelding. En midlertidig adresse stopper med at modtage efter den angivne tid, fra en time til {$addressDays} dage. Du godkender hver adresse, før den oprettes.",
@@ -10306,7 +10743,12 @@
       "app_from_answer": "Bevarer et tidligere svar fra samtalen som siden i en app, ord for ord, når du beder om det. Det er et udkast, som kun du kan se: du bliver spurgt, før det installeres, og dine nøgler er aldrig i det.",
       "app_page_apis": "Lister de API'er, som siderne i dine installerede apps læser fra eller sender til, med hvad de beder om, og dine forbindelser til de samme API'er. Det ser aldrig dine nøgler og ændrer intet.",
       "app_page_connect": "Opsætter en installeret app med en af dine egne forbindelser, kun til det API, som appen blev lavet til. Du godkender det først, medmindre du har besluttet andet; din nøgle forbliver i din boks, og du kan vælge en anden forbindelse på appens skærm.",
-      "delete_requests": "Sletter de anmodninger, du beder den om at slette, for eksempel kopier af en, du har sendt flere gange, hver med sit svar og sine trin. Dette er permanent, og den viser dig først listen. Det, de har oprettet, såsom filer eller opgaver, og dine erindringer forbliver. Den kan ikke slette den anmodning, den svarer på, eller en, der stadig er i gang."
+      "delete_requests": "Sletter de anmodninger, du beder den om at slette, for eksempel kopier af en, du har sendt flere gange, hver med sit svar og sine trin. Dette er permanent, og den viser dig først listen. Det, de har oprettet, såsom filer eller opgaver, og dine erindringer forbliver. Den kan ikke slette den anmodning, den svarer på, eller en, der stadig er i gang.",
+      "list_tables": "Læser navnene på dine tabeller og dem, der er delt i dine rum, hvor mange rækker de har, og kolonnerne i én. Det ændrer intet.",
+      "find_rows": "Finder rækker i en af dine tabeller med betingelser, ord og en sortering, eller tæller dem og summerer deres tal. Det læser dine tabeller og dem, der er delt i dine rum, og ændrer intet.",
+      "save_rows": "Tilføjer rækker til en af dine tabeller, eller ændrer dem, der er der: alle sammen, eller ingen hvis én er forkert. En række, der allerede er der, ændres i stedet for at blive tilføjet igen. Hver ændring forbliver i rækkens historik, med den anmodning, der lavede den. I et delt rum ser de andre det. En adgangskode eller en nøgle afvises.",
+      "delete_rows": "Sletter rækker i en tabel permanent, med deres historik: de kan ikke bringes tilbage. Du ser navnene på rækkerne først. Kolonnerne og selve tabellen slettes kun af dig, på deres skærm.",
+      "change_table": "Opretter en ny tabel med de kolonner, der passer til det, du følger, eller ændrer en: dens navn, dens kolonner, deres valg. Det tømmer aldrig en celle og sletter aldrig en kolonne eller en tabel: det gør du på deres skærm."
     }
   },
   "notFound": {
@@ -11199,6 +11641,12 @@
         "about": "Hver person kan bede om en opsummering af deres dag på det tidspunkt, de vælger. Der sendes ikke noget til nogen, der ikke har slået det til.",
         "value_on": "Til: hver person kan slå deres egen til i Min Bragnan, Morgenbriefing",
         "value_off": "Fra: ingen modtager én, og dem, der er opsat, venter"
+      },
+      "feature_tables": {
+        "name": "Tabeller",
+        "about": "Folk opretter deres egne tabeller (applikationer, lager, kontakter…), med de kolonner de vælger. Deres assistent og deres automatiseringer udfylder dem og tæller, hvad der er i dem. At slå det fra sletter intet.",
+        "value_on": "Til: alle har Tabeller i menuen",
+        "value_off": "Fra: tabellerne bevares, og ingen åbner dem"
       }
     },
     "amounts": {

@@ -106,6 +106,10 @@
         "label": "Aufgaben",
         "description": "Eure gemeinsame Aufgabenliste"
       },
+      "tables": {
+        "label": "Tabellen",
+        "description": "Deine Listen mit Spalten: Bewerbungen, Bestand, Kontakte…"
+      },
       "automations": {
         "label": "Automatisierungen",
         "description": "Wiederkehrende und ereignisgesteuerte Arbeit"
@@ -1790,7 +1794,20 @@
       "backup_no_room": "Die Festplatte hat zu wenig freien Speicherplatz, um dieses Backup sicher wiederherzustellen.",
       "private": "Eine private Unterhaltung wird nicht geteilt: nichts davon soll erhalten bleiben.",
       "no_answer": "Es gibt noch keine Antwort zum Teilen.",
-      "too_many_links": "Du hast bereits viele Links. Beende zuerst einen, den du nicht mehr benötigst."
+      "too_many_links": "Du hast bereits viele Links. Beende zuerst einen, den du nicht mehr benötigst.",
+      "computed": "Diese Spalte wird berechnet: Sie kann nicht beschrieben werden.",
+      "not_there": "Sie ist nicht mehr vorhanden oder du kannst sie nicht sehen.",
+      "unknown_choice": "Dies ist keine der Auswahlmöglichkeiten der Spalte.",
+      "unknown_field": "Diese Tabelle hat keine solche Spalte.",
+      "too_many_tables": "Dieser Bereich hat so viele Tabellen, wie er aufnehmen kann.",
+      "too_many_fields": "Diese Tabelle hat so viele Spalten, wie sie aufnehmen kann.",
+      "too_many_views": "Diese Tabelle hat so viele Ansichten, wie sie aufnehmen kann.",
+      "table_full": "Diese Tabelle hat so viele Zeilen, wie sie aufnehmen kann.",
+      "would_empty": "Einige Werte können dieser Änderung nicht folgen.",
+      "already_twice": "Mehrere Zeilen haben denselben Wert in dieser Spalte.",
+      "already_there": "Eine andere Zeile hat diesen Wert bereits, und die Spalte akzeptiert ihn nur einmal.",
+      "last_field": "Eine Tabelle behält mindestens eine Spalte.",
+      "used_by_formula": "Eine berechnete Spalte verwendet diese: Ändere zuerst ihre Formel."
     },
     "payload_too_large": "Das ist größer als erlaubt.",
     "demo": "In der Demo nicht dabei: auf deinem eigenen Bragnan funktioniert es."
@@ -3045,6 +3062,414 @@
       "yearly": "Jährlich"
     }
   },
+  "tables": {
+    "intro": "Deine eigenen Listen mit den von dir gewählten Spalten. Dein Assistent und deine Automatisierungen können sie ausfüllen und daraus antworten.",
+    "none": {
+      "title": "Deine erste Tabelle",
+      "about": "Gesendete Bewerbungen, Interessenten, zu überwachender Bestand, Ausgaben… Du wählst die Spalten; dein Assistent und deine Automatisierungen füllen sie gemeinsam mit dir aus."
+    },
+    "all": "Alle Tabellen",
+    "rows": "{count, plural, one {# Zeile} other {# Zeilen}}",
+    "archived": "Weggelegt",
+    "archivedInfo": "Weggelegt: es wird behalten und nicht mehr unter deinen Tabellen angezeigt",
+    "showArchived": "Weggelegte Tabellen anzeigen",
+    "search": "Suchen",
+    "groupBy": "Gruppieren nach",
+    "noGroup": "Keine Gruppe",
+    "columns": "Spalten",
+    "hiddenColumns": "{count, plural, one {# ausgeblendete Spalte} other {# ausgeblendete Spalten}}",
+    "empty": "Noch keine Zeile.",
+    "page": "Seite {page}",
+    "ask": "Bragnan fragen",
+    "askRequest": "Über meine Tabelle „{name}“: ",
+    "more": "Alles, was diese Tabelle kann",
+    "edit": "Name und Symbol",
+    "export": "Als CSV exportieren",
+    "archive": "Weglegen",
+    "unarchive": "Zurückholen",
+    "name": "Name",
+    "about": "Wofür sie da ist",
+    "aboutHelp": "Dein Assistent liest es auch: Sag hier, was in diese Tabelle kommt und wie.",
+    "icon": "Symbol",
+    "iconTable": "Tabelle",
+    "yes": "Ja",
+    "no": "Nein",
+    "gone": "Nicht mehr vorhanden",
+    "nothing": "nichts",
+    "without": "Ohne",
+    "untitled": "Ohne Namen",
+    "computed": "Aus den anderen Spalten berechnet",
+    "nobody": "Niemand zur Auswahl in diesem Bereich",
+    "noFile": "Keine Datei gefunden",
+    "noTask": "Keine Aufgabe gefunden",
+    "noRow": "Keine Zeile stimmt überein.",
+    "open": "Öffnen",
+    "openRow": "{name} öffnen",
+    "choose": "{name} auswählen",
+    "chooseAll": "Alle Zeilen dieser Seite auswählen",
+    "sum": "Summe: {value}",
+    "sortUp": "Sortieren, kleinste zuerst",
+    "sortDown": "Sortieren, größte zuerst",
+    "filterBy": "Nach dieser Spalte filtern",
+    "hide": "Ausblenden",
+    "editCell": "{field} von {row} ändern: {value}",
+    "add": "Hinzufügen",
+    "addRow": "Eine Zeile hinzufügen",
+    "addWithAll": "Mit allen Spalten",
+    "rowAdded": "Die Zeile wurde hinzugefügt.",
+    "missing": "Noch auszufüllen: {fields}",
+    "allEmpty": "Fülle mindestens eine Spalte aus",
+    "namedBy": "Benannt von",
+    "namedIn": "{table}, {field}",
+    "deleteRow": {
+      "action": "Diese Zeile löschen",
+      "confirm": "„{name}“ und dessen Verlauf löschen? Dies kann nicht rückgängig gemacht werden."
+    },
+    "deleteTable": {
+      "action": "Diese Tabelle löschen",
+      "confirm": "„{name}“ mit {count, plural, =0 {ihren Spalten} one {ihrer # Zeile} other {ihren # Zeilen}}, ihren Ansichten und ihrem Verlauf löschen? Dies kann nicht rückgängig gemacht werden. Um es aus dem Blickfeld zu entfernen, lege es stattdessen beiseite."
+    },
+    "task": {
+      "make": "Eine Aufgabe erstellen",
+      "made": "Die Aufgabe wurde erstellt und ist mit dieser Zeile verknüpft.",
+      "column": "Aufgaben",
+      "needsColumn": "Eine Spalte „Aufgaben“ wird zu dieser Tabelle hinzugefügt, um die Aufgabe mit ihrer Zeile zu verknüpfen."
+    },
+    "history": {
+      "title": "Was passiert ist",
+      "none": "Noch nichts.",
+      "someone": "Jemand",
+      "created": {
+        "person": "{who} hat diese Zeile hinzugefügt",
+        "agent": "Der Assistent von {who} hat diese Zeile hinzugefügt"
+      },
+      "changed": {
+        "person": "{who} hat diese Zeile geändert",
+        "agent": "Der Assistent von {who} hat diese Zeile geändert"
+      },
+      "change": "{field}: {before} → {after}",
+      "request": "Anfrage anzeigen"
+    },
+    "fields": {
+      "add": "Eine Spalte hinzufügen",
+      "edit": "Diese Spalte ändern",
+      "delete": "Diese Spalte löschen",
+      "deleteConfirm": "Die Spalte „{name}“ mit ihrem Inhalt in jeder Zeile löschen? Dies kann nicht rückgängig gemacht werden.",
+      "more": "Alles, was die Spalte {name} kann",
+      "before": "Vor verschieben",
+      "after": "Nach verschieben",
+      "name": "Name",
+      "kind": "Art",
+      "wouldEmpty": "Einige Werte von „{name}“ können dieser Änderung nicht folgen und werden geleert. Fortfahren?",
+      "emptyThem": "Ändern und leeren",
+      "currency": "Währung",
+      "decimals": "Nachkommastellen",
+      "decimalsAuto": "So viele wie vorhanden",
+      "unit": "Einheit",
+      "unitExample": "km, %, h…",
+      "required": "Erforderlich",
+      "requiredAbout": "Ohne dieses Feld wird keine Zeile gespeichert.",
+      "unique": "Einmalig",
+      "uniqueAbout": "Zwei Zeilen haben nie denselben Wert: Nichts wird doppelt hinzugefügt, weder von dir noch durch eine Automatisierung.",
+      "uniqueNot": "Nur für Text, Link, E-Mail-Adresse, Telefonnummer, Zahl oder Datum",
+      "table": "Tabelle",
+      "tableAbout": "Die Zeilen dieser Tabelle können dann hier ausgewählt werden.",
+      "formula": "Formel",
+      "formulaAbout": "Zum Beispiel Preis * Menge. Auch: runden, min, max, avg, wenn.",
+      "formulaPut": "Eingeben:",
+      "formulaNothing": "Füge zuerst eine Spalte mit einer Zahl oder einem Betrag hinzu: Eine Formel berechnet daraus."
+    },
+    "kindGroups": {
+      "words": "Wörter",
+      "numbers": "Zahlen",
+      "states": "Auswahlen",
+      "moments": "Daten",
+      "links": "Verknüpfungen"
+    },
+    "kinds": {
+      "text": {
+        "name": "Text",
+        "about": "Ein Name, ein paar Wörter"
+      },
+      "long_text": {
+        "name": "Langer Text",
+        "about": "Notizen, über mehrere Zeilen"
+      },
+      "url": {
+        "name": "Webadresse",
+        "about": "Ein Link, der geöffnet wird"
+      },
+      "email": {
+        "name": "E-Mail-Adresse",
+        "about": "Öffnet eine neue Nachricht"
+      },
+      "phone": {
+        "name": "Telefonnummer",
+        "about": "Anrufe von einem Telefon"
+      },
+      "number": {
+        "name": "Zahl",
+        "about": "Mit einer Einheit, wenn gewünscht, und ihrer Summe"
+      },
+      "money": {
+        "name": "Betrag",
+        "about": "In der von dir gewählten Währung und ihrer Summe"
+      },
+      "formula": {
+        "name": "Berechnet",
+        "about": "Aus den anderen Spalten errechnet"
+      },
+      "choice": {
+        "name": "Auswahl",
+        "about": "Einer von mehreren Zuständen, jeder mit seiner Farbe"
+      },
+      "tags": {
+        "name": "Tags",
+        "about": "Mehrere Auswahlen in einer Zeile"
+      },
+      "checkbox": {
+        "name": "Kontrollkästchen",
+        "about": "Ja oder nein"
+      },
+      "date": {
+        "name": "Datum",
+        "about": "Ein Tag"
+      },
+      "date_time": {
+        "name": "Datum und Uhrzeit",
+        "about": "Ein genauer Zeitpunkt"
+      },
+      "person": {
+        "name": "Person",
+        "about": "Jemand aus diesem Bereich"
+      },
+      "file": {
+        "name": "Datei",
+        "about": "Aus deinen Dateien"
+      },
+      "row": {
+        "name": "Zeile einer Tabelle",
+        "about": "Verbindet zwei Tabellen: einen Kontakt und dessen Unternehmen"
+      },
+      "task": {
+        "name": "Aufgabe",
+        "about": "Aus deinen Aufgaben"
+      }
+    },
+    "choices": {
+      "title": "Auswahlmöglichkeiten",
+      "name": "Name",
+      "add": "Auswahl hinzufügen",
+      "remove": "Diese Auswahl entfernen",
+      "removeOne": "Auswahl {name} entfernen",
+      "typeFirst": "Gib zuerst den Namen in die Suche ein."
+    },
+    "filter": {
+      "title": "Welche Zeilen angezeigt werden",
+      "button": "Filter",
+      "count": "{count, plural, one {# Filter} other {# Filter}}",
+      "which": "Wie die Bedingungen zusammenhängen",
+      "all": "Alle",
+      "any": "Eine reicht",
+      "none": "Keine Bedingung: Alle Zeilen werden angezeigt.",
+      "add": "Bedingung hinzufügen",
+      "remove": "Diese Bedingung entfernen",
+      "removeOne": "Bedingung für {field} entfernen",
+      "done": "Fertig",
+      "field": "Spalte",
+      "op": "Bedingung",
+      "value": "Wert",
+      "me": "Ich",
+      "these": "Diese Personen"
+    },
+    "ops": {
+      "values": {
+        "is": "ist",
+        "is_not": "ist nicht",
+        "contains": "enthält",
+        "does_not_contain": "enthält nicht",
+        "less": "ist kleiner als",
+        "at_most": "ist höchstens",
+        "more": "ist größer als",
+        "at_least": "ist mindestens",
+        "empty": "ist leer",
+        "not_empty": "ist nicht leer"
+      },
+      "days": {
+        "is": "ist",
+        "is_not": "ist nicht",
+        "contains": "enthält",
+        "does_not_contain": "enthält nicht",
+        "less": "ist vor",
+        "at_most": "ist bis",
+        "more": "ist nach",
+        "at_least": "ist ab",
+        "empty": "ist leer",
+        "not_empty": "ist nicht leer"
+      }
+    },
+    "days": {
+      "today": "Heute",
+      "today-7": "Vor 7 Tagen",
+      "today-30": "Vor 30 Tagen",
+      "today+7": "In 7 Tagen",
+      "today+30": "In 30 Tagen",
+      "day": "Ein Datum"
+    },
+    "views": {
+      "title": "Ansichten",
+      "all": "Jede Zeile",
+      "more": "Alles, was die Ansicht {name} kann",
+      "rename": "Umbenennen",
+      "delete": "Diese Ansicht löschen",
+      "deleteConfirm": "Die Ansicht „{name}“ löschen? Die Zeilen bleiben erhalten.",
+      "reset": "Änderungen rückgängig machen",
+      "save": "In „{name}“ speichern",
+      "keep": "Als Ansicht behalten",
+      "keepAbout": "Ihre Filter, ihre Sortierung und ihre Spalten, mit einem Klick wiederfinden.",
+      "name": "Name der Ansicht",
+      "nameExample": "Für diese Woche nachverfolgen"
+    },
+    "several": {
+      "count": "{count, plural, one {# Zeile ausgewählt} other {# Zeilen ausgewählt}}",
+      "change": "Ändern",
+      "changeTitle": "{count, plural, one {# Zeile ändern} other {# Zeilen ändern}}",
+      "value": "Neuer Wert",
+      "emptyInfo": "Wenn leer gelassen, wird diese Spalte in diesen Zeilen geleert.",
+      "deleteConfirm": "{count, plural, one {# Zeile und ihren Verlauf löschen?} other {# Zeilen und ihren Verlauf löschen?}} Dies kann nicht rückgängig gemacht werden.",
+      "none": "Nichts auswählen"
+    },
+    "new": {
+      "button": "Neue Tabelle",
+      "title": "Neue Tabelle",
+      "ask": "Bragnan bitten, sie zu erstellen",
+      "askAbout": "Sag, was du verfolgen möchtest: dein Assistent wählt die Spalten aus und kann sie ausfüllen.",
+      "askExample": "Die Stellenangebote, auf die ich antworte, mit Unternehmen, Datum, Status und Link",
+      "askSend": "Anfrage vorbereiten",
+      "request": "Erstelle mir eine Tabelle: {wish}",
+      "from": "Oder starte von",
+      "empty": "Eine leere Tabelle",
+      "emptyAbout": "Eine Spalte, und du fügst die anderen hinzu",
+      "firstColumn": "Name",
+      "space": "Bereich",
+      "spaceAbout": "Die Personen eines gemeinsamen Bereichs sehen dessen Tabellen.",
+      "make": "Tabelle erstellen"
+    },
+    "templates": {
+      "applications": {
+        "name": "Bewerbungen",
+        "columns": {
+          "job": "Stelle",
+          "company": "Unternehmen",
+          "state": "Status",
+          "sentOn": "Gesendet am",
+          "link": "Angebot",
+          "pay": "Gehalt",
+          "notes": "Notizen"
+        },
+        "choices": {
+          "state": {
+            "toSend": "Zu senden",
+            "sent": "Gesendet",
+            "interview": "Vorstellungsgespräch",
+            "offer": "Angebot erhalten",
+            "refused": "Abgelehnt"
+          }
+        }
+      },
+      "prospects": {
+        "name": "Interessenten",
+        "columns": {
+          "name": "Name",
+          "email": "E-Mail",
+          "phone": "Telefon",
+          "state": "Status",
+          "amount": "Betrag",
+          "followUp": "Folgetermin",
+          "notes": "Notizen"
+        },
+        "choices": {
+          "state": {
+            "toContact": "Zu kontaktieren",
+            "contacted": "Kontaktiert",
+            "interested": "Interessiert",
+            "won": "Gewonnen",
+            "lost": "Verloren"
+          }
+        }
+      },
+      "stock": {
+        "name": "Zu beobachtender Bestand",
+        "columns": {
+          "product": "Produkt",
+          "shop": "Seite",
+          "price": "Preis",
+          "state": "Bestand",
+          "seenAt": "Gesehen am"
+        },
+        "choices": {
+          "state": {
+            "inStock": "Auf Lager",
+            "few": "Wenige übrig",
+            "soldOut": "Ausverkauft"
+          }
+        }
+      },
+      "expenses": {
+        "name": "Ausgaben",
+        "columns": {
+          "what": "Was",
+          "amount": "Betrag",
+          "day": "Datum",
+          "category": "Kategorie",
+          "receipt": "Beleg"
+        },
+        "choices": {
+          "category": {
+            "home": "Haushalt",
+            "food": "Essen",
+            "transport": "Transport",
+            "leisure": "Freizeit",
+            "other": "Sonstiges"
+          }
+        }
+      },
+      "contacts": {
+        "name": "Kontakte",
+        "columns": {
+          "name": "Name",
+          "email": "E-Mail",
+          "phone": "Telefon",
+          "birthday": "Geburtstag",
+          "groups": "Gruppen"
+        },
+        "choices": {
+          "groups": {
+            "family": "Familie",
+            "friends": "Freunde",
+            "work": "Arbeit"
+          }
+        }
+      },
+      "reading": {
+        "name": "Bücher und Filme",
+        "columns": {
+          "title": "Titel",
+          "by": "Von",
+          "state": "Status",
+          "score": "Bewertung",
+          "link": "Link"
+        },
+        "choices": {
+          "state": {
+            "later": "Für später",
+            "now": "In Bearbeitung",
+            "done": "Fertig"
+          }
+        }
+      }
+    }
+  },
   "inbox": {
     "label": "Benachrichtigungen",
     "labelCount": "{count, plural, one {Benachrichtigungen: # neu} other {Benachrichtigungen: # neu}}",
@@ -4003,6 +4428,7 @@
       "memories": "Erinnerungen",
       "files": "Dateien",
       "tasks": "Aufgaben",
+      "tables": "Tabellen",
       "people": "Personen"
     },
     "in": {
@@ -9908,6 +10334,7 @@
     "groups": {
       "memory": "Gedächtnis",
       "tasks": "Aufgaben und Erinnerungen",
+      "tables": "Tabellen",
       "automations": "Automatisierungen",
       "calendar": "Kalender",
       "mail": "E-Mail",
@@ -10050,7 +10477,12 @@
       "app_from_answer": "App aus einer Antwort erstellen",
       "app_page_apis": "APIs anzeigen, die eine App benötigt",
       "app_page_connect": "App mit einer API verbinden",
-      "delete_requests": "Anfragen löschen"
+      "delete_requests": "Anfragen löschen",
+      "list_tables": "Tabellen anzeigen",
+      "find_rows": "Zeilen in einer Tabelle suchen",
+      "save_rows": "Zeilen in eine Tabelle schreiben",
+      "delete_rows": "Zeilen einer Tabelle löschen",
+      "change_table": "Tabelle erstellen oder ändern"
     },
     "about": {
       "addresses_create": "Legt einen Alias oder eine temporäre Adresse an, die bei dir ankommt.",
@@ -10178,7 +10610,12 @@
       "app_from_answer": "Verwandelt eine Antwort mit Einstellungen oder Schaltflächen in eine eigene App.",
       "app_page_apis": "Prüft, welche APIs deine Apps benötigen und welche deiner Verbindungen passen.",
       "app_page_connect": "Wählt, über welche deiner API-Verbindungen eine App läuft.",
-      "delete_requests": "Löscht von dir ausgewählte vergangene Anfragen zusammen mit ihren Antworten."
+      "delete_requests": "Löscht von dir ausgewählte vergangene Anfragen zusammen mit ihren Antworten.",
+      "list_tables": "Liest die Liste deiner Tabellen und ihrer Spalten.",
+      "find_rows": "Findet Zeilen einer Tabelle, zählt sie und summiert sie auf.",
+      "save_rows": "Fügt Zeilen zu einer Tabelle hinzu oder ändert sie, ohne eine doppelt hinzuzufügen.",
+      "delete_rows": "Löscht Zeilen einer Tabelle endgültig.",
+      "change_table": "Erstellt eine Tabelle für dich oder ändert ihren Namen und ihre Spalten."
     },
     "details": {
       "addresses_create": "Legt eine Adresse auf der Domain dieses Servers an, die bei deiner Hauptadresse ankommt: einen Alias mit einem Namen deiner Wahl oder eine temporäre Adresse mit zufälligem Namen, etwa für eine Anmeldung. Eine temporäre Adresse empfängt nur für die angegebene Zeit, von einer Stunde bis zu {$addressDays} Tagen. Du genehmigst jede Adresse, bevor es sie gibt.",
@@ -10306,7 +10743,12 @@
       "app_from_answer": "Behält eine frühere Antwort des Gesprächs Wort für Wort als Seite einer App, wenn du darum bittest. Es ist ein Entwurf, den nur du siehst: Vor der Installation wirst du gefragt, und deine Schlüssel sind nie darin.",
       "app_page_apis": "Listet die APIs auf, die die Seiten deiner installierten Apps lesen oder an die sie senden, was sie dort abfragen, und deine Verbindungen zu denselben APIs. Es sieht deine Schlüssel nie und ändert nichts.",
       "app_page_connect": "Richtet eine installierte App mit einer deiner eigenen Verbindungen ein, nur zu der API, für die diese App erstellt wurde. Du gibst es zuerst frei, es sei denn, du hast anders entschieden; dein Schlüssel bleibt in deinem Tresor, und du kannst auf dem Bildschirm der App eine andere Verbindung wählen.",
-      "delete_requests": "Löscht die Anfragen, die du zum Löschen aufforderst, zum Beispiel die Kopien einer Anfrage, die du mehrfach gesendet hast, jeweils mit Antwort und Schritten. Dies ist endgültig, und es zeigt dir zuerst die Liste. Was sie erstellt haben, wie Dateien oder Aufgaben, und deine Erinnerungen bleiben erhalten. Es kann nicht die Anfrage löschen, die es gerade beantwortet, noch eine, die noch in Arbeit ist."
+      "delete_requests": "Löscht die Anfragen, die du zum Löschen aufforderst, zum Beispiel die Kopien einer Anfrage, die du mehrfach gesendet hast, jeweils mit Antwort und Schritten. Dies ist endgültig, und es zeigt dir zuerst die Liste. Was sie erstellt haben, wie Dateien oder Aufgaben, und deine Erinnerungen bleiben erhalten. Es kann nicht die Anfrage löschen, die es gerade beantwortet, noch eine, die noch in Arbeit ist.",
+      "list_tables": "Liest die Namen deiner Tabellen und der in deinen Räumen geteilten, wie viele Zeilen sie haben, und die Spalten einer. Es ändert nichts.",
+      "find_rows": "Findet Zeilen einer deiner Tabellen mit Bedingungen, Wörtern und einer Reihenfolge, oder zählt sie und summiert ihre Zahlen. Es liest deine Tabellen und die in deinen Räumen geteilten und ändert nichts.",
+      "save_rows": "Fügt Zeilen zu einer deiner Tabellen hinzu oder ändert die vorhandenen: alle oder keine, wenn eine falsch ist. Eine bereits vorhandene Zeile wird geändert, anstatt erneut hinzugefügt zu werden. Jede Änderung bleibt im Verlauf der Zeile, mit der Anfrage, die sie ausgelöst hat. In einem geteilten Raum sehen die anderen sie. Ein Passwort oder ein Schlüssel wird abgelehnt.",
+      "delete_rows": "Löscht Zeilen einer Tabelle endgültig, mit ihrem Verlauf: Sie können nicht wiederhergestellt werden. Du siehst zuerst die Namen der Zeilen. Die Spalten und die Tabelle selbst werden nur von dir auf deren Bildschirm gelöscht.",
+      "change_table": "Erstellt eine neue Tabelle mit den Spalten, die zu dem passen, was du verfolgst, oder ändert eine: ihren Namen, ihre Spalten, deren Auswahlmöglichkeiten. Es leert nie eine Zelle und löscht nie eine Spalte oder eine Tabelle: Du tust dies auf deren Bildschirm."
     }
   },
   "notFound": {
@@ -11199,6 +11641,12 @@
         "about": "Jede Person kann eine Zusammenfassung ihres Tages zu einer selbst gewählten Zeit anfordern. Es wird nichts an jemanden gesendet, der es nicht aktiviert hat.",
         "value_on": "Ein: Jede Person kann ihr eigenes in Mein Bragnan, Morgenbriefing aktivieren",
         "value_off": "Aus: Niemand erhält eines, und eingerichtete warten"
+      },
+      "feature_tables": {
+        "name": "Tabellen",
+        "about": "Personen erstellen eigene Tabellen (Anwendungen, Bestand, Kontakte…), mit den von ihnen gewählten Spalten. Ihr Assistent und ihre Automatisierungen füllen sie und zählen, was darin ist. Das Ausschalten löscht nichts.",
+        "value_on": "Ein: Jeder hat Tabellen im Menü",
+        "value_off": "Aus: Die Tabellen bleiben erhalten, und niemand öffnet sie"
       }
     },
     "amounts": {

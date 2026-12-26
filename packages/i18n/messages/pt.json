@@ -106,6 +106,10 @@
         "label": "Tarefas",
         "description": "A sua lista de ações partilhada"
       },
+      "tables": {
+        "label": "Tabelas",
+        "description": "As suas listas com colunas: candidaturas, stock, contactos…"
+      },
       "automations": {
         "label": "Automações",
         "description": "Trabalhos recorrentes e orientados a eventos"
@@ -1790,7 +1794,20 @@
       "backup_no_room": "O disco tem muito pouco espaço livre para restaurar esta cópia de segurança com segurança.",
       "private": "Uma conversa privada não é partilhada: nada dela deve permanecer.",
       "no_answer": "Ainda não há resposta para partilhar.",
-      "too_many_links": "Já tem muitos links. Pare primeiro um de que já não precisa."
+      "too_many_links": "Já tem muitos links. Pare primeiro um de que já não precisa.",
+      "computed": "Esta coluna é calculada: não pode ser editada.",
+      "not_there": "Não está mais aqui, ou não a pode ver.",
+      "unknown_choice": "Esta não é uma das opções da coluna.",
+      "unknown_field": "Esta tabela não possui essa coluna.",
+      "too_many_tables": "Este espaço já atingiu o limite de tabelas.",
+      "too_many_fields": "Esta tabela já atingiu o limite de colunas.",
+      "too_many_views": "Esta tabela já atingiu o limite de visualizações.",
+      "table_full": "Esta tabela já atingiu o limite de linhas.",
+      "would_empty": "Alguns valores não podem seguir esta alteração.",
+      "already_twice": "Várias linhas têm o mesmo valor nesta coluna.",
+      "already_there": "Outra linha já possui este valor, e a coluna aceita apenas um.",
+      "last_field": "Uma tabela mantém pelo menos uma coluna.",
+      "used_by_formula": "Uma coluna calculada usa esta: altere a sua fórmula primeiro."
     },
     "payload_too_large": "Isto é maior do que o permitido.",
     "demo": "Não faz parte da demonstração: no seu próprio Bragnan, isto funciona."
@@ -3045,6 +3062,414 @@
       "yearly": "Todos os anos"
     }
   },
+  "tables": {
+    "intro": "As suas próprias listas, com as colunas que escolher. O seu assistente e as suas automações podem preenchê-las e responder a partir delas.",
+    "none": {
+      "title": "A sua primeira tabela",
+      "about": "Candidaturas enviadas, prospects, stock para monitorizar, despesas… Escolhe as colunas; o seu assistente e as suas automações as preenchem consigo."
+    },
+    "all": "Todas as tabelas",
+    "rows": "{count, plural, one {# linha} other {# linhas}}",
+    "archived": "Arquivada",
+    "archivedInfo": "Arquivada: mantida, mas não aparece mais entre as suas tabelas",
+    "showArchived": "Mostrar tabelas arquivadas",
+    "search": "Pesquisar",
+    "groupBy": "Agrupar por",
+    "noGroup": "Sem grupo",
+    "columns": "Colunas",
+    "hiddenColumns": "{count, plural, one {# coluna oculta} other {# colunas ocultas}}",
+    "empty": "Nenhuma linha ainda.",
+    "page": "Página {page}",
+    "ask": "Perguntar ao Bragnan",
+    "askRequest": "Sobre a minha tabela “{name}”: ",
+    "more": "Tudo que esta tabela pode fazer",
+    "edit": "Nome e ícone",
+    "export": "Exportar como CSV",
+    "archive": "Arquivar",
+    "unarchive": "Restaurar",
+    "name": "Nome",
+    "about": "Para que serve",
+    "aboutHelp": "O seu assistente também lê: diga aqui o que vai nesta tabela e como.",
+    "icon": "Ícone",
+    "iconTable": "Tabela",
+    "yes": "Sim",
+    "no": "Não",
+    "gone": "Não está mais aqui",
+    "nothing": "nada",
+    "without": "Sem",
+    "untitled": "Sem nome",
+    "computed": "Calculado a partir das outras colunas",
+    "nobody": "Ninguém para escolher neste espaço",
+    "noFile": "Nenhum ficheiro encontrado",
+    "noTask": "Nenhuma tarefa encontrada",
+    "noRow": "Nenhuma linha corresponde.",
+    "open": "Abrir",
+    "openRow": "Abrir {name}",
+    "choose": "Selecionar {name}",
+    "chooseAll": "Selecionar todas as linhas desta página",
+    "sum": "Soma: {value}",
+    "sortUp": "Ordenar, do menor para o maior",
+    "sortDown": "Ordenar, do maior para o menor",
+    "filterBy": "Filtrar por esta coluna",
+    "hide": "Ocultar",
+    "editCell": "Alterar {field} de {row}: {value}",
+    "add": "Adicionar",
+    "addRow": "Adicionar uma linha",
+    "addWithAll": "Com todas as suas colunas",
+    "rowAdded": "A linha foi adicionada.",
+    "missing": "Ainda a preencher: {fields}",
+    "allEmpty": "Preencha pelo menos uma coluna",
+    "namedBy": "Nomeado por",
+    "namedIn": "{table}, {field}",
+    "deleteRow": {
+      "action": "Eliminar esta linha",
+      "confirm": "Eliminar “{name}” e o seu histórico? Esta ação não pode ser desfeita."
+    },
+    "deleteTable": {
+      "action": "Eliminar esta tabela",
+      "confirm": "Excluir “{name}” com {count, plural, =0 {suas colunas} one {sua # linha} other {suas # linhas}}, suas visualizações e seu histórico? Esta ação não pode ser desfeita. Para mantê-la fora de vista, guarde-a."
+    },
+    "task": {
+      "make": "Criar uma tarefa",
+      "made": "A tarefa foi criada e está vinculada a esta linha.",
+      "column": "Tarefas",
+      "needsColumn": "Uma coluna “Tarefas” será adicionada a esta tabela para vincular a tarefa à sua linha."
+    },
+    "history": {
+      "title": "O que aconteceu",
+      "none": "Nada ainda.",
+      "someone": "Alguém",
+      "created": {
+        "person": "{who} adicionou esta linha",
+        "agent": "O assistente de {who} adicionou esta linha"
+      },
+      "changed": {
+        "person": "{who} alterou esta linha",
+        "agent": "O assistente de {who} alterou esta linha"
+      },
+      "change": "{field}: {before} → {after}",
+      "request": "Ver o pedido"
+    },
+    "fields": {
+      "add": "Adicionar uma coluna",
+      "edit": "Alterar esta coluna",
+      "delete": "Eliminar esta coluna",
+      "deleteConfirm": "Eliminar a coluna “{name}”, com o que ela contém em cada linha? Esta ação não pode ser desfeita.",
+      "more": "Tudo o que a coluna {name} pode fazer",
+      "before": "Mover antes",
+      "after": "Mover depois",
+      "name": "Nome",
+      "kind": "O que contém",
+      "wouldEmpty": "Alguns valores de “{name}” não podem seguir esta alteração e serão esvaziados. Continuar?",
+      "emptyThem": "Alterar e esvaziá-los",
+      "currency": "Moeda",
+      "decimals": "Dígitos após a vírgula",
+      "decimalsAuto": "Quantos houver",
+      "unit": "Unidade",
+      "unitExample": "km, %, h…",
+      "required": "Obrigatório",
+      "requiredAbout": "Nenhuma linha é mantida sem ele.",
+      "unique": "Apenas uma vez",
+      "uniqueAbout": "Duas linhas nunca têm o mesmo valor: nada é adicionado duas vezes, por si ou por uma automação.",
+      "uniqueNot": "Apenas para texto, link, endereço de e-mail, número de telefone, número ou data",
+      "table": "Tabela",
+      "tableAbout": "As linhas dessa tabela podem então ser escolhidas aqui.",
+      "formula": "Fórmula",
+      "formulaAbout": "Por exemplo, preço * quantidade. Também: round, min, max, avg, if.",
+      "formulaPut": "Colocar em:",
+      "formulaNothing": "Adicione primeiro uma coluna com um número ou um valor: uma fórmula calcula a partir deles."
+    },
+    "kindGroups": {
+      "words": "Palavras",
+      "numbers": "Números",
+      "states": "Escolhas",
+      "moments": "Datas",
+      "links": "Links"
+    },
+    "kinds": {
+      "text": {
+        "name": "Texto",
+        "about": "Um nome, algumas palavras"
+      },
+      "long_text": {
+        "name": "Texto longo",
+        "about": "Notas, em várias linhas"
+      },
+      "url": {
+        "name": "Endereço web",
+        "about": "Um link que abre"
+      },
+      "email": {
+        "name": "Endereço de e-mail",
+        "about": "Abre uma nova mensagem"
+      },
+      "phone": {
+        "name": "Número de telefone",
+        "about": "Chama de um telefone"
+      },
+      "number": {
+        "name": "Número",
+        "about": "Com uma unidade se desejar, e a sua soma"
+      },
+      "money": {
+        "name": "Valor",
+        "about": "Na moeda que escolher, e a sua soma"
+      },
+      "formula": {
+        "name": "Calculado",
+        "about": "Calculado a partir das outras colunas"
+      },
+      "choice": {
+        "name": "Escolha",
+        "about": "Um de vários estados, cada um com a sua cor"
+      },
+      "tags": {
+        "name": "Etiquetas",
+        "about": "Várias escolhas numa linha"
+      },
+      "checkbox": {
+        "name": "Caixa de seleção",
+        "about": "Sim ou não"
+      },
+      "date": {
+        "name": "Data",
+        "about": "Um dia"
+      },
+      "date_time": {
+        "name": "Data e hora",
+        "about": "Um momento preciso"
+      },
+      "person": {
+        "name": "Pessoa",
+        "about": "Alguém deste espaço"
+      },
+      "file": {
+        "name": "Ficheiro",
+        "about": "Dos seus ficheiros"
+      },
+      "row": {
+        "name": "Linha de uma tabela",
+        "about": "Vincula duas tabelas: um contacto e a sua empresa"
+      },
+      "task": {
+        "name": "Tarefa",
+        "about": "Das suas tarefas"
+      }
+    },
+    "choices": {
+      "title": "Opções",
+      "name": "Nome",
+      "add": "Adicionar uma opção",
+      "remove": "Remover esta opção",
+      "removeOne": "Remover a opção {name}",
+      "typeFirst": "Digite o nome na pesquisa primeiro."
+    },
+    "filter": {
+      "title": "Quais linhas são exibidas",
+      "button": "Filtrar",
+      "count": "{count, plural, one {# filtro} other {# filtros}}",
+      "which": "Como as condições se combinam",
+      "all": "Todas elas",
+      "any": "Uma é suficiente",
+      "none": "Nenhuma condição: todas as linhas são exibidas.",
+      "add": "Adicionar uma condição",
+      "remove": "Remover esta condição",
+      "removeOne": "Remover a condição em {field}",
+      "done": "Concluído",
+      "field": "Coluna",
+      "op": "Condição",
+      "value": "Valor",
+      "me": "Eu",
+      "these": "Estas pessoas"
+    },
+    "ops": {
+      "values": {
+        "is": "é",
+        "is_not": "não é",
+        "contains": "contém",
+        "does_not_contain": "não contém",
+        "less": "é menor que",
+        "at_most": "é no máximo",
+        "more": "é maior que",
+        "at_least": "é pelo menos",
+        "empty": "está vazio",
+        "not_empty": "não está vazio"
+      },
+      "days": {
+        "is": "é",
+        "is_not": "não é",
+        "contains": "contém",
+        "does_not_contain": "não contém",
+        "less": "é antes de",
+        "at_most": "é até",
+        "more": "é depois de",
+        "at_least": "é a partir de",
+        "empty": "está vazio",
+        "not_empty": "não está vazio"
+      }
+    },
+    "days": {
+      "today": "Hoje",
+      "today-7": "7 dias atrás",
+      "today-30": "30 dias atrás",
+      "today+7": "Em 7 dias",
+      "today+30": "Em 30 dias",
+      "day": "Uma data"
+    },
+    "views": {
+      "title": "Visualizações",
+      "all": "Todas as linhas",
+      "more": "Tudo o que a visualização {name} pode fazer",
+      "rename": "Renomear",
+      "delete": "Eliminar esta visualização",
+      "deleteConfirm": "Eliminar a visualização “{name}”? As linhas permanecem.",
+      "reset": "Desfazer as alterações",
+      "save": "Guardar em “{name}”",
+      "keep": "Manter como visualização",
+      "keepAbout": "Os seus filtros, a sua ordem e as suas colunas, encontrados novamente num clique.",
+      "name": "Nome da visualização",
+      "nameExample": "Para acompanhar esta semana"
+    },
+    "several": {
+      "count": "{count, plural, one {# linha selecionada} other {# linhas selecionadas}}",
+      "change": "Alterar",
+      "changeTitle": "{count, plural, one {Alterar # linha} other {Alterar # linhas}}",
+      "value": "Novo valor",
+      "emptyInfo": "Deixado vazio, esvazia esta coluna nestas linhas.",
+      "deleteConfirm": "{count, plural, one {Excluir # linha e seu histórico?} other {Excluir # linhas e seu histórico?}} Isso não pode ser desfeito.",
+      "none": "Selecionar nada"
+    },
+    "new": {
+      "button": "Nova tabela",
+      "title": "Nova tabela",
+      "ask": "Peça ao Bragnan para a criar",
+      "askAbout": "Diga o que deseja acompanhar: o seu assistente escolhe as colunas e pode preenchê-la.",
+      "askExample": "As ofertas de emprego que respondo, com a empresa, a data, o estado e o link",
+      "askSend": "Prepare o pedido",
+      "request": "Faça-me uma tabela: {wish}",
+      "from": "Ou comece a partir de",
+      "empty": "Uma tabela vazia",
+      "emptyAbout": "Uma coluna, e adiciona as outras",
+      "firstColumn": "Nome",
+      "space": "Espaço",
+      "spaceAbout": "As pessoas de um espaço partilhado veem as suas tabelas.",
+      "make": "Criar a tabela"
+    },
+    "templates": {
+      "applications": {
+        "name": "Candidaturas a empregos",
+        "columns": {
+          "job": "Cargo",
+          "company": "Empresa",
+          "state": "Estado",
+          "sentOn": "Enviado em",
+          "link": "Oferta",
+          "pay": "Salário",
+          "notes": "Notas"
+        },
+        "choices": {
+          "state": {
+            "toSend": "Para enviar",
+            "sent": "Enviado",
+            "interview": "Entrevista",
+            "offer": "Oferta recebida",
+            "refused": "Recusado"
+          }
+        }
+      },
+      "prospects": {
+        "name": "Prospectos",
+        "columns": {
+          "name": "Nome",
+          "email": "E-mail",
+          "phone": "Telefone",
+          "state": "Estado",
+          "amount": "Valor",
+          "followUp": "Acompanhamento em",
+          "notes": "Notas"
+        },
+        "choices": {
+          "state": {
+            "toContact": "A contactar",
+            "contacted": "Contactado",
+            "interested": "Interessado",
+            "won": "Ganho",
+            "lost": "Perdido"
+          }
+        }
+      },
+      "stock": {
+        "name": "Stock a monitorizar",
+        "columns": {
+          "product": "Produto",
+          "shop": "Página",
+          "price": "Preço",
+          "state": "Stock",
+          "seenAt": "Visto em"
+        },
+        "choices": {
+          "state": {
+            "inStock": "Em stock",
+            "few": "Poucos restantes",
+            "soldOut": "Esgotado"
+          }
+        }
+      },
+      "expenses": {
+        "name": "Despesas",
+        "columns": {
+          "what": "O quê",
+          "amount": "Valor",
+          "day": "Data",
+          "category": "Categoria",
+          "receipt": "Recibo"
+        },
+        "choices": {
+          "category": {
+            "home": "Casa",
+            "food": "Alimentação",
+            "transport": "Transporte",
+            "leisure": "Lazer",
+            "other": "Outro"
+          }
+        }
+      },
+      "contacts": {
+        "name": "Contactos",
+        "columns": {
+          "name": "Nome",
+          "email": "E-mail",
+          "phone": "Telefone",
+          "birthday": "Aniversário",
+          "groups": "Grupos"
+        },
+        "choices": {
+          "groups": {
+            "family": "Família",
+            "friends": "Amigos",
+            "work": "Trabalho"
+          }
+        }
+      },
+      "reading": {
+        "name": "Livros e filmes",
+        "columns": {
+          "title": "Título",
+          "by": "Por",
+          "state": "Estado",
+          "score": "Pontuação",
+          "link": "Link"
+        },
+        "choices": {
+          "state": {
+            "later": "Para depois",
+            "now": "Em andamento",
+            "done": "Concluído"
+          }
+        }
+      }
+    }
+  },
   "inbox": {
     "label": "Notificações",
     "labelCount": "{count, plural, one {Notificações: # nova} other {Notificações: # novas}}",
@@ -4003,6 +4428,7 @@
       "memories": "Memórias",
       "files": "Ficheiros",
       "tasks": "Tarefas",
+      "tables": "Tabelas",
       "people": "Pessoas"
     },
     "in": {
@@ -9908,6 +10334,7 @@
     "groups": {
       "memory": "Memória",
       "tasks": "Tarefas e lembretes",
+      "tables": "Tabelas",
       "automations": "Automações",
       "calendar": "Calendário",
       "mail": "E-mail",
@@ -10050,7 +10477,12 @@
       "app_from_answer": "Criar uma aplicação a partir de uma resposta",
       "app_page_apis": "Ver as API de que uma aplicação precisa",
       "app_page_connect": "Ligar uma aplicação a uma API",
-      "delete_requests": "Eliminar pedidos"
+      "delete_requests": "Eliminar pedidos",
+      "list_tables": "Ver as tabelas",
+      "find_rows": "Encontrar linhas numa tabela",
+      "save_rows": "Escrever linhas numa tabela",
+      "delete_rows": "Eliminar linhas de uma tabela",
+      "change_table": "Criar ou alterar uma tabela"
     },
     "about": {
       "addresses_create": "Cria um alias ou um endereço temporário que lhe entrega.",
@@ -10178,7 +10610,12 @@
       "app_from_answer": "Transforma uma resposta com definições ou botões numa aplicação sua.",
       "app_page_apis": "Vê de que API as suas aplicações precisam e quais das suas ligações servem.",
       "app_page_connect": "Escolhe por qual das suas ligações a API passa uma aplicação.",
-      "delete_requests": "Elimina pedidos passados que escolher, juntamente com as suas respostas."
+      "delete_requests": "Elimina pedidos passados que escolher, juntamente com as suas respostas.",
+      "list_tables": "Lê a lista das suas tabelas e das suas colunas.",
+      "find_rows": "Encontra linhas de uma tabela, conta-as e soma-as.",
+      "save_rows": "Adiciona linhas a uma tabela ou as altera, sem adicionar uma duas vezes.",
+      "delete_rows": "Elimina linhas de uma tabela permanentemente.",
+      "change_table": "Cria uma tabela para si, ou altera o seu nome e as suas colunas."
     },
     "details": {
       "addresses_create": "Cria um endereço no domínio deste servidor que entrega no seu principal: um alias com o nome que quiser, ou um endereço temporário com um nome aleatório, para um registo, por exemplo. Um temporário deixa de receber após o tempo definido, de uma hora a {$addressDays} dias. Aprova cada endereço antes de existir.",
@@ -10306,7 +10743,12 @@
       "app_from_answer": "Guarda uma resposta anterior da conversa como página de uma aplicação, palavra por palavra, quando o pede. É um rascunho que mais ninguém vê: antes de o instalar, é-lhe pedida autorização, e as suas chaves nunca lá estão.",
       "app_page_apis": "Lista as API que as páginas das suas aplicações instaladas leem ou para as quais enviam, o que lhes pedem, e as suas ligações às mesmas API. Nunca vê as suas chaves e não altera nada.",
       "app_page_connect": "Configura uma aplicação instalada com uma das suas próprias ligações, apenas à API para a qual essa aplicação foi feita. Primeiro dá a sua aprovação, a menos que tenha decidido o contrário; a sua chave permanece no seu cofre, e pode escolher outra ligação no ecrã da aplicação.",
-      "delete_requests": "Elimina os pedidos que pedir para eliminar, por exemplo, as cópias de um que enviou várias vezes, cada um com a sua resposta e as suas etapas. Isto é definitivo, e primeiro mostra a lista. O que criaram, como ficheiros ou tarefas, e as suas memórias permanecem. Não é possível eliminar o pedido que está a ser respondido, nem um que ainda está em andamento."
+      "delete_requests": "Elimina os pedidos que pedir para eliminar, por exemplo, as cópias de um que enviou várias vezes, cada um com a sua resposta e as suas etapas. Isto é definitivo, e primeiro mostra a lista. O que criaram, como ficheiros ou tarefas, e as suas memórias permanecem. Não é possível eliminar o pedido que está a ser respondido, nem um que ainda está em andamento.",
+      "list_tables": "Lê os nomes das suas tabelas e daquelas partilhadas nos seus espaços, quantas linhas elas têm e as colunas de uma. Não altera nada.",
+      "find_rows": "Encontra linhas de uma das suas tabelas com condições, palavras e uma ordem, ou as conta e soma os seus números. Lê as suas tabelas e aquelas partilhadas nos seus espaços, e não altera nada.",
+      "save_rows": "Adiciona linhas a uma das suas tabelas, ou altera as que já estão lá: todas elas, ou nenhuma se uma estiver errada. Uma linha que já está lá é alterada em vez de ser adicionada novamente. Cada alteração permanece no histórico da linha, com o pedido que a fez. Num espaço partilhado, os outros veem-na. Uma palavra-passe ou chave é recusada.",
+      "delete_rows": "Elimina linhas de uma tabela permanentemente, com o seu histórico: elas não podem ser recuperadas. Vê os nomes das linhas primeiro. As colunas e a própria tabela são eliminadas apenas por si, no seu ecrã.",
+      "change_table": "Cria uma nova tabela com as colunas que se adequam ao que acompanha, ou altera uma: o seu nome, as suas colunas, as suas opções. Nunca esvazia uma célula e nunca elimina uma coluna ou tabela: faz isso no seu ecrã."
     }
   },
   "notFound": {
@@ -11199,6 +11641,12 @@
         "about": "Cada pessoa pode solicitar um resumo do seu dia, no horário que escolher. Nada é enviado para quem não o ativou.",
         "value_on": "Ativado: cada pessoa pode ativar o seu próprio em Meu Bragnan, Resumo matinal",
         "value_off": "Desativado: ninguém recebe um, e os configurados aguardam"
+      },
+      "feature_tables": {
+        "name": "Tabelas",
+        "about": "As pessoas criam as suas próprias tabelas (aplicações, stock, contactos…), com as colunas que escolhem. O seu assistente e as suas automações as preenchem e contam o que está nelas. Desativar não elimina nada.",
+        "value_on": "Ativado: todos têm Tabelas no menu",
+        "value_off": "Desativado: as tabelas são mantidas e ninguém as abre"
       }
     },
     "amounts": {
