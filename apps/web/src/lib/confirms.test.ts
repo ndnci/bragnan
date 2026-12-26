@@ -39,6 +39,7 @@ const AT_ONCE: Record<string, [number, string]> = {
   "components/panels/memory/Memories.tsx": [1, "its own window asks first, with words to type"],
   "components/panels/options/OptionForm.tsx": [1, "its own window asks first, with the password"],
   "components/panels/tasks/Proposals.tsx": [1, "says no to a proposal: nothing changes"],
+  "components/panels/tasks/TaskWork.tsx": [1, "stops the work on a task, which one click begins again"],
   "components/panels/training/RobotDetails.tsx": [1, "asked by the card it is in"],
   "components/panels/training/TeachingDetails.tsx": [1, "asked by the card it is in"],
   "components/panels/training/TrainingDetails.tsx": [1, "asked by the card it is in"],
