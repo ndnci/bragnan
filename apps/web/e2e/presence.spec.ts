@@ -1732,11 +1732,21 @@ test("memory: remember, recall, documents, topics, graph, people and private mod
   await expect(dialog.getByText("The hotel is in Alfama, near the castle.")).toBeVisible();
 
   // A photo of text has none in its file: a model that sees pictures reads it, and the page says so.
-  const letter = await page.context().newPage();
-  await letter.setViewportSize({ width: 620, height: 400 });
-  await letter.setContent("<h1>Rent for May</h1><p>820 EUR, due on the fifth.</p>");
-  const photo = await letter.screenshot();
-  await letter.close();
+  // Drawn, not taken from a second tab: Chromium sometimes refuses to capture one.
+  const drawn = await page.evaluate(() => {
+    const canvas = document.createElement("canvas");
+    [canvas.width, canvas.height] = [620, 400];
+    const pen = canvas.getContext("2d")!;
+    pen.fillStyle = "white";
+    pen.fillRect(0, 0, canvas.width, canvas.height);
+    pen.fillStyle = "black";
+    pen.font = "32px serif";
+    pen.fillText("Rent for May", 24, 60);
+    pen.font = "18px serif";
+    pen.fillText("820 EUR, due on the fifth.", 24, 110);
+    return canvas.toDataURL("image/png").replace(/^.*,/, "");
+  });
+  const photo = Buffer.from(drawn, "base64");
   const add = dialog.locator('input[type="file"]');
   await add.setInputFiles({ name: "rent.png", mimeType: "image/png", buffer: photo });
   await expect(dialog.getByText("1 page read from its picture")).toBeVisible({ timeout: 30_000 });
