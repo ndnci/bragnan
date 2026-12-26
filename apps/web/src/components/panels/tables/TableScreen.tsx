@@ -313,7 +313,7 @@ function Head({ table, viewing }: { table: TableDetail; viewing: Viewing }) {
           aria-label={t("all")}
           onClick={() => go({ panel: "tables" })}
         >
-          <IconArrowLeft size={18} className="rtl:rotate-180" aria-hidden="true" />
+          <IconArrowLeft size={18} aria-hidden="true" />
         </ActionIcon>
       </Tooltip>
       <TableMark table={table} />

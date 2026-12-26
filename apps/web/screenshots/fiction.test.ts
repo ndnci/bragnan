@@ -32,7 +32,12 @@ describe("the fictional account", () => {
         ]),
       ]),
     ]);
-    const catalog = Object.values(fiction).flatMap((things) =>
+    // The tables are not recorded: the demo makes them itself, with these words.
+    const { tables, ...recorded } = fiction;
+    const made = readFileSync(join(__dirname, "../../../packages/demo/src/tables.ts"), "utf8");
+    expect(Object.values(tables ?? {}).filter((word) => !made.includes(JSON.stringify(word)))).toEqual([]);
+
+    const catalog = Object.values(recorded).flatMap((things) =>
       Object.values(things).flatMap((t) => (typeof t === "string" ? [t] : [t.title, documentText(t)])),
     );
     expect(catalog.sort()).toEqual([...written].sort());
