@@ -30,6 +30,8 @@ struct Shared {
     token: String,
     /// With OAuth: the check, and the protected resource metadata announced on 401.
     oauth: Option<(Accepts, String)>,
+    /// It lists its tools to anyone, and only calls need a token.
+    open: bool,
     changed: bool,
     calls: Vec<(String, Value)>,
     sessions: Vec<String>,
@@ -126,7 +128,8 @@ async fn handle(State(shared): State<Arc<Mutex<Shared>>>, headers: HeaderMap, bo
             .is_some_and(|t| accepts(t)),
         None => auth == Some(&format!("Bearer {}", s.token)),
     };
-    if !accepted {
+    let calling = body.contains("\"tools/call\"");
+    if !accepted && (!s.open || calling) {
         let mut r = json_reply(StatusCode::UNAUTHORIZED, &json!({ "error": "unauthorized" }));
         if let Some((_, metadata)) = &s.oauth {
             r.headers_mut().insert(
@@ -400,10 +403,45 @@ pub async fn start_oauth(accepts: Accepts, resource_metadata: &str) -> FakeServe
     .await
 }
 
+/// A server that answers anyone and lists its tools, but wants a token of `issuer` for a call: only its
+/// own metadata says so.
+pub async fn start_open(accepts: Accepts, issuer: &str) -> FakeServer {
+    serve(Shared {
+        oauth: Some((accepts, issuer.to_owned())),
+        open: true,
+        ..Shared::default()
+    })
+    .await
+}
+
+/// The protected resource metadata of [`start_open`].
+async fn about_itself(State(shared): State<Arc<Mutex<Shared>>>, headers: HeaderMap) -> Response {
+    let s = shared.lock().unwrap();
+    let host = headers
+        .get(header::HOST)
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or_default();
+    match &s.oauth {
+        Some((_, issuer)) if s.open => json_reply(
+            StatusCode::OK,
+            &json!({
+                "resource": format!("http://{host}/mcp"),
+                "authorization_servers": [issuer],
+                "scopes_supported": ["notes"],
+            }),
+        ),
+        _ => json_reply(StatusCode::NOT_FOUND, &json!({ "error": "not_found" })),
+    }
+}
+
 async fn serve(shared: Shared) -> FakeServer {
     let shared = Arc::new(Mutex::new(shared));
     let app = Router::new()
         .route("/mcp", post(handle).delete(|| async { StatusCode::OK }))
+        .route(
+            "/.well-known/oauth-protected-resource/mcp",
+            axum::routing::get(about_itself),
+        )
         .with_state(shared.clone());
     let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
     let addr = listener.local_addr().unwrap();

@@ -14,7 +14,7 @@ import { useApi, useApp } from "@/state";
 import { goGuide } from "@/ui/guideSteps";
 import { Computers } from "@/ui/Computers";
 import { useLeaveDemo } from "@/ui/Demo";
-import { Button, Card, Label, Note, Row, Screen, Title, Toggle } from "@/ui/kit";
+import { Button, Card, Label, Note, Notice, Row, Screen, Title, Toggle } from "@/ui/kit";
 import { LayoutPicture } from "@/ui/LayoutPicture";
 import { useTheme } from "@/ui/theme";
 import { VoiceSettings } from "@/ui/VoiceSettings";
@@ -139,8 +139,8 @@ export default function Settings() {
               onChange={(on) => togglePush.mutate(on)}
             />
           </Row>
-          {push === "denied" && <Note tone="warn">{t("pushDenied")}</Note>}
-          {push === "no_build" && <Note tone="warn">{t("pushNoBuild")}</Note>}
+          {push === "denied" && <Notice tone="warn">{t("pushDenied")}</Notice>}
+          {push === "no_build" && <Notice tone="warn">{t("pushNoBuild")}</Notice>}
           <Note>{t("pushPrivacy")}</Note>
         </>
       )}

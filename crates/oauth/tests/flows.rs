@@ -461,6 +461,34 @@ async fn mcp_discovery_refuses_what_it_cannot_use_safely() {
         Err(Failure::NoRegistration)
     ));
 
+    // One that reads a client's own document instead takes Bragnan's, once it has a public address.
+    fake.set_options(Options {
+        registration: false,
+        client_documents: true,
+        ..Options::default()
+    });
+    let found = discovery::discover(&c, &server).await.unwrap();
+    assert!(matches!(
+        discovery::register(&c, &found).await,
+        Err(Failure::NoRegistration)
+    ));
+    assert!(discovery::client_document(&c).is_none());
+    let public = Clients {
+        redirect_uri: "https://bragnan.example/api/v1/oauth/callback".into(),
+        ..c.clone()
+    };
+    let client = discovery::register(&public, &found).await.unwrap();
+    assert_eq!(
+        client.client_id,
+        "https://bragnan.example/api/v1/oauth/client.json"
+    );
+    assert!(client.client_secret.is_none());
+    let document = discovery::client_document(&public).unwrap();
+    assert_eq!(document["client_id"], client.client_id);
+    assert_eq!(document["redirect_uris"], json!([public.redirect_uri]));
+    assert_eq!(document["token_endpoint_auth_method"], "none");
+    assert_eq!(document["application_type"], "web");
+
     // A server on a private network that was not allowed is never contacted.
     let closed = clients(&fake, &[]);
     assert!(matches!(
@@ -474,36 +502,6 @@ async fn mcp_discovery_refuses_what_it_cannot_use_safely() {
         discovery::discover(&c, &fake_issuer).await,
         Err(Failure::NotOAuth)
     ));
-}
-
-#[tokio::test]
-async fn a_server_without_registration_reads_who_bragnan_is() {
-    let fake = testing::start(Options {
-        registration: false,
-        documents: true,
-        ..Options::default()
-    })
-    .await;
-    let server = protected_server(&fake).await;
-    let mut c = clients(&fake, &[&origin(&server)]);
-    let found = discovery::discover(&c, &server).await.unwrap();
-    // It can only read an address in HTTPS.
-    assert!(matches!(
-        discovery::register(&c, &found).await,
-        Err(Failure::NoRegistration)
-    ));
-    c.redirect_uri = "https://bragnan.example.org/api/v1/oauth/callback".into();
-    let client = discovery::register(&c, &found).await.unwrap();
-    assert_eq!(
-        client.client_id,
-        "https://bragnan.example.org/api/v1/oauth/client.json"
-    );
-    assert!(client.client_secret.is_none());
-    let document = discovery::document(&c);
-    assert_eq!(document["client_id"], client.client_id);
-    assert_eq!(document["redirect_uris"], json!([c.redirect_uri]));
-    assert_eq!(document["token_endpoint_auth_method"], "none");
-    assert_eq!(document["application_type"], "web");
 }
 
 #[tokio::test]

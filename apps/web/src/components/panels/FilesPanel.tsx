@@ -40,11 +40,11 @@ import {
   type Drive,
   type FileQuery,
 } from "@/lib/api";
-import { fieldErrors } from "@/lib/errors";
+import { errorMessage, fieldErrors } from "@/lib/errors";
 import { usePanelPage } from "@/lib/scrollMemory";
 import { useUi, usePanelRoute } from "@/lib/store";
 import { type RouteOf } from "@/lib/routes";
-import { DisabledReason, SubmitButton } from "../Explain";
+import { DisabledReason, InfoBadge, SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { useCurrentWorkspace, useWorkspaceLabel } from "../WorkspaceIcon";
 import { DriveIcon } from "./DrivesSettings";
@@ -58,7 +58,7 @@ import { Select } from "../Select";
 
 type View = "all" | "favorites" | "trash" | "sorting";
 
-type Upload = { key: string; name: string; progress: number; error?: string };
+type Upload = { key: string; name: string; progress: number; error?: unknown };
 
 /**
  * Files (S-002/S-003/S-005): folders, uploads, versions, favorites and tags, the trash, share links
@@ -520,7 +520,7 @@ function useUploads() {
           done += 1;
           uploadStore.set(uploadStore.get().filter((u) => u.key !== key));
         } catch (e) {
-          update(key, { error: "failed" });
+          update(key, { error: e });
           notify.error(e);
         }
         await qc.invalidateQueries({ queryKey: fileKeys.all });
@@ -532,6 +532,7 @@ function useUploads() {
 
 function UploadList() {
   const t = useTranslations("files");
+  const tc = useTranslations();
   const items = useSyncExternalStore(uploadStore.subscribe, uploadStore.get, noUploads);
   if (items.length === 0) return null;
   return (
@@ -544,7 +545,9 @@ function UploadList() {
           <span className="min-w-0 flex-1 truncate">{u.name}</span>
           {u.error ? (
             <>
-              <span className="text-xs text-red-500">{t("uploadFailed")}</span>
+              <InfoBadge variant="light" color="red" info={errorMessage(u.error, tc)}>
+                {t("uploadFailed")}
+              </InfoBadge>
               <Tooltip label={t("dismiss")}>
                 <ActionIcon
                   size="sm"

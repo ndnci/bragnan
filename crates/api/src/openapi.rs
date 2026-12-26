@@ -208,6 +208,7 @@ use crate::{error, routes};
         routes::mcp::update,
         routes::mcp::check,
         routes::mcp::accept,
+        routes::mcp::approve,
         routes::mcp::sign_in,
         routes::mcp::sign_in_again,
         routes::mcp::events,

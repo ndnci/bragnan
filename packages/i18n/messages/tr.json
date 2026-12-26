@@ -1795,6 +1795,7 @@
       "private": "Özel bir konuşma paylaşılmaz: hiçbir şeyin kalması amaçlanmamıştır.",
       "no_answer": "Henüz paylaşılacak bir cevap yok.",
       "too_many_links": "Zaten çok fazla bağlantınız var. Önce ihtiyacınız olmayan birini durdurun.",
+      "already_connected": "Bu sunucu zaten bağlı.",
       "feature_off": "Bu özellik burada kapalı. Bir yönetici, Yönetim, Özellikler bölümünden açabilir.",
       "someone_else": "Bu görev başka birine ait.",
       "asks_too_much": "Bu hizmet, Bragnan'ın vermediği bir şey istiyor."
@@ -7661,7 +7662,9 @@
       "required": "Bu sunucu sizden oturum açmanızı istiyor. Oturum açma sayfasına gidip buraya geri döneceksiniz.",
       "button": "Oturum aç",
       "again": "Tekrar oturum aç",
-      "needed": "Bu sunucu için oturum açmanız gerekiyor."
+      "needed": "Bu sunucu için oturum açmanız gerekiyor.",
+      "offered": "Bu sunucu hesap olmadan çalışır. Hesap gerektiren araçları (kendi hesabınızla ilgili olanlar gibi) kullanmak için oturum açın.",
+      "later": "Daha sonra"
     },
     "kind": "Sunucu türü",
     "kindHttp": "Adres",
@@ -7708,7 +7711,18 @@
     "programInfo": "Bu sunucu, web'deki bir adres yerine burada, sanal alanda çalışan bir programdır.",
     "internetInfo": "Bu program, yöneticinin izin verdiği sitelere erişebilir.",
     "envMax": "Bir program en fazla {$programVariables} değişkene sahip olabilir.",
-    "networkOff": "Bir yönetici programlar için internet erişimini kapattı."
+    "networkOff": "Bir yönetici programlar için internet erişimini kapattı.",
+    "proposed": {
+      "title": "Kararınız bekleniyor",
+      "intro": "Asistanınız bu sunucuları öneriyor. Siz bağlanana kadar onlara hiçbir şey gönderilmez.",
+      "connect": "Bağlanın",
+      "decline": "Reddedin",
+      "connected": "{name} bağlandı",
+      "declined": "Bu sunucu reddedildi veya o zamandan beri kaldırıldı.",
+      "open": "Açın",
+      "outside": "Asistanınız az önce dışarıdan bir şey okudu (bir web sayfası gibi). Bağlamadan önce bunun hizmetin kendi adresi olduğundan emin olun.",
+      "token": "{name} erişim belirteci"
+    }
   },
   "oauth": {
     "title": "Bağlı hesaplar",
@@ -8447,6 +8461,7 @@
       "thinking": "Nasıl düşündüğü",
       "steps": "{count, plural, one {# adım} other {# adım}}",
       "stepFailed": "başarısız",
+      "stepFailedInfo": "Bu adım bir hata ile yanıt verdi.",
       "stepCut": "Tamamını göstermek için çok uzun: kalanı orijinal arşivde.",
       "attachmentAt": "Bu dosya {path} konumundaydı. İçe aktarılmadı.",
       "attachmentMissing": "Arşivde bu dosyanın yalnızca adı var."
@@ -10218,6 +10233,11 @@
       "api_connect": "Bağlanmak için bir API öner",
       "api_update": "Bağlı bir API'yi değiştir",
       "api_remove": "Bağlı bir API'yi kaldır",
+      "list_mcp_servers": "MCP sunucularını listeleyin",
+      "connect_mcp_server": "Bağlanmak için bir MCP sunucusu önerin",
+      "update_mcp_server": "Bir MCP sunucusunu değiştirin",
+      "check_mcp_server": "Bir MCP sunucusunu kontrol edin",
+      "remove_mcp_server": "Bir MCP sunucusunu kaldırın",
       "workshop_files": "Atölye dosyaları",
       "workshop_install": "Atölyeye yazılım yükle",
       "workshop_manage": "Atölyeyi yönet",
@@ -10349,6 +10369,11 @@
       "api_connect": "Onaylamanız için yeni bir hizmetle bağlantıyı hazırlar.",
       "api_update": "Bir bağlantıyı yeniden adlandırır, açar veya kapatır veya ona başka bir adres önerir.",
       "api_remove": "Bağladığınız bir hizmeti unutur.",
+      "list_mcp_servers": "Hangi MCP sunucularının bağlı olduğunu ve her birinin çalışıp çalışmadığını söyler.",
+      "connect_mcp_server": "MCP konuşan bir hizmetle bağlantıyı hazırlar, onaylamanız için.",
+      "update_mcp_server": "Bir MCP sunucusunu yeniden adlandırır veya açar veya kapatır.",
+      "check_mcp_server": "Bir MCP sunucusuna tekrar ulaşır ve çalışıp çalışmadığını söyler.",
+      "remove_mcp_server": "Bağladığınız bir MCP sunucusunu unutur.",
       "workshop_files": "Dosyalarınız ile atölyeniz arasında dosya kopyalar.",
       "workshop_install": "Atölyenize yazılım yükler ve orada kalır.",
       "workshop_manage": "Atölyenizde nelerin yüklü olduğunu gösterir, kaldırır, kaydeder veya geri yükler.",
@@ -10480,6 +10505,11 @@
       "api_connect": "Bir hizmetin adresini ve ona nasıl giriş yapılacağını yazar, ardından kararı size bırakır: Bragnan'ım, API'ler. Onaylamadan önce hiçbir şeyle iletişim kurulmaz ve hiçbir anahtar kullanılmaz. Anahtarı kendiniz seçersiniz; asistan bunu konuşmada hiç sormaz.",
       "api_update": "Bir bağlantıyı yeniden adlandırır, kapatır veya yeniden açar veya hizmetin ne yapabileceğini not eder. Başka bir adres, başka bir giriş yöntemi veya şeyleri değiştirme yetkisi yalnızca bir öneridir: sizi Bragnan'ım, API'ler'de bekler.",
       "api_remove": "Size sorduktan sonra bir hizmetle bağlantıyı kaldırır. Anahtar kasanızda kalır ve hizmetin kendisinde hiçbir şey silinmez.",
+      "list_mcp_servers": "Bağladığınız MCP sunucularını, her birinin çalışıp çalışmadığını ve asistanın kaç tane aracına sahip olduğunu listeler. Hiçbiriyle iletişime geçmez.",
+      "connect_mcp_server": "Bir sunucunun adresini ve neden yardımcı olacağını yazar, ardından kararı size bırakır (yanıtın altında veya Bragnan'ım, MCP sunucuları bölümünde). Siz bağlanana kadar oraya hiçbir şey gönderilmez. Hizmete kendiniz oturum açarsınız veya belirtecini kendiniz yazarsınız; asistan bunu asla görmez.",
+      "update_mcp_server": "Bağladığınız bir sunucuyu yeniden adlandırır veya kapatır veya tekrar açar. Adresini, belirtecini veya hangi araçlarının kullanıldığını değiştiremez.",
+      "check_mcp_server": "Verdiğiniz oturum açma bilgileriyle bağladığınız bir sunucuya ulaşır ve çalışıp çalışmadığını not eder. Sunucu araçlarını değiştirdiyse, yenileri sizin kabul etmenizi bekler.",
+      "remove_mcp_server": "Soru sorduktan sonra, belirteci veya oturum açma bilgileriyle bağladığınız bir sunucuyu kaldırır. Hizmetin kendisinde hiçbir şey silinmez.",
       "workshop_files": "Dosyalarınızdan birini atölyenize kopyalar, böylece oradaki yazılım üzerinde çalışabilir; atölyeden bir sonucu Dosyalarınıza kaydeder veya atölyedekileri listeler. Dosyalarınız bir bütün olarak atölyeye açılmaz: her dosya adıyla, en fazla {$workshopCopyMb} MB olacak şekilde kopyalanır. Önceden sormaz.",
       "workshop_install": "Atölyenize PyPI (Python), npm (Node.js) veya conda-forge'den (ffmpeg veya pandoc gibi programlar) araçlar ve kütüphaneler yükler; bir sonraki sefere kadar orada kalır. Önce tam adlarıyla sorar: bu yerlerde herkes bir paket yayınlayabilir. Sunucunun kendisine hiçbir şey yüklenmez, hiçbir şey yönetici olarak çalışmaz ve yükleme yalnızca bu yerlere ulaşır. Atölye önceden kaydedilir, böylece geri dönebilirsiniz.",
       "workshop_manage": "Atölyenizde nelerin yüklü olduğunu ve kapladığı alanı gösterir, yazılımı kaldırır ve atölyeyi (son üçü saklanır) sormadan kaydeder. Eski haline döndürmek önce sizi sorar: o zamandan beri yapılanlar kaybolur. Boşaltmak her seferinde sorar: içindeki her şey kalıcı olarak silinir, kaydedilmiş kopyaları da dahil.",

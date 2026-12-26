@@ -4,6 +4,7 @@ import { Button, Loader, SegmentedControl, Switch, Textarea } from "@mantine/cor
 import { ApiError } from "@bragnan/sdk";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
+import { Notice } from "@/components/Notice";
 import {
   type FeatureRequest,
   type SandboxFeature,
@@ -280,9 +281,9 @@ function FeatureImage({
   }
   if (state === "failed" || state === "no_room") {
     return (
-      <p className="m-0 ps-12 text-xs text-red-600" role="alert">
+      <Notice role="alert" className="ms-12">
         {state === "failed" ? t("failed", { error: error ?? "" }) : all("noRoom")}
-      </p>
+      </Notice>
     );
   }
   return (

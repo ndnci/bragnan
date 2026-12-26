@@ -12,6 +12,7 @@ import {
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { confirmAction } from "@/components/Confirm";
+import { Notice } from "@/components/Notice";
 import { useCan } from "@/lib/access";
 import {
   githubManifestUrl,
@@ -326,7 +327,7 @@ function Account() {
               {t("synced", { date: ago(account.synced_at) })}
             </small>
           )}
-          {!active && <small className="block text-[11px] text-red-600">{t("reconnectHelp")}</small>}
+          {!active && <Notice className="mt-1.5">{t("reconnectHelp")}</Notice>}
         </div>
         <div className="flex flex-wrap gap-2">
           {active ? (

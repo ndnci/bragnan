@@ -127,6 +127,7 @@
   "limit_body": "“{request}” is gepauzeerd met alles wat het heeft gevonden. Geef het meer, of vraag om wat het tot nu toe heeft.",
   "api_title": "{name}: een verbinding wacht op jouw goedkeuring",
   "api_body": "Je assistent stelt voor om het te verbinden. Lees waar je sleutel naartoe zou gaan, kies deze en keur goed of wijs af.",
+  "mcp_body": "Uw assistent stelt voor om het te verbinden. Lees waar het is en waarom, en verbind het of wijs het af.",
   "script_title": "{name}: een programma wacht op je goedkeuring",
   "script_body": "Lees het in Automatiseringen, met de sites die het kan bereiken, en keur het vervolgens goed of af.",
   "views": {

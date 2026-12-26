@@ -300,6 +300,7 @@ export function openSubject(
   else if (subject.kind === "run" && subject.id) ui.go({ panel: null, request: subject.id });
   else if (subject.kind === "health") ui.openPanel("health");
   else if (subject.kind === "api") ui.openSettings("apis");
+  else if (subject.kind === "mcp") ui.openSettings("mcp");
   else if (subject.kind === "workshop") ui.openSettings("workshop");
   else if (subject.kind === "training" && subject.id)
     ui.go({ panel: "account", section: "training", view: subject.id });
