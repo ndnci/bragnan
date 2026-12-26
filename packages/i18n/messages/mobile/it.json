@@ -270,6 +270,15 @@
         "way_out": "La via d'uscita scelta per le API non ha lasciato passare nulla. Controllala o disattivala in Vie d'uscita.",
         "address_refused": "Questa API rifiuta l'indirizzo del server. Una via d'uscita può aiutare: scegline una per le API in Vie d'uscita."
       }
+    },
+    "media": {
+      "video": "Video su {name}",
+      "sound": "Per ascoltare su {name}",
+      "link": "Su {name}",
+      "play": "Riproduci qui",
+      "stop": "Chiudi il lettore",
+      "open": "Apri su {name}",
+      "before": "Non viene chiesto nulla a {name} finché non premi «{play}». Riceve quindi il tuo indirizzo e quello di questo Bragnan."
     }
   },
   "pick": {

@@ -270,6 +270,15 @@
         "way_out": "为 API 选择的出口没有让任何流量通过。请在“上网出口”中检查或关闭它。",
         "address_refused": "此 API 拒绝服务器的地址。换一个出口可能有用：请在“上网出口”中为 API 选择一个。"
       }
+    },
+    "media": {
+      "video": "{name}上的视频",
+      "sound": "在{name}上收听",
+      "link": "在{name}上",
+      "play": "在此播放",
+      "stop": "关闭播放器",
+      "open": "在{name}上打开",
+      "before": "在您按下“{play}”之前，不会向{name}索取任何信息。之后，它会接收您的地址以及此Bragnan的地址。"
     }
   },
   "pick": {

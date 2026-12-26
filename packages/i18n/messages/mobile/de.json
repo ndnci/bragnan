@@ -270,6 +270,15 @@
         "way_out": "Der für APIs gewählte Internet-Ausgang hat nichts durchgelassen. Prüfe ihn oder schalte ihn unter „Internet-Ausgänge“ aus.",
         "address_refused": "Diese API lehnt die Adresse des Servers ab. Ein Internet-Ausgang kann helfen: Wähle unter „Internet-Ausgänge“ einen für APIs."
       }
+    },
+    "media": {
+      "video": "Video auf {name}",
+      "sound": "Zum Anhören auf {name}",
+      "link": "Auf {name}",
+      "play": "Hier abspielen",
+      "stop": "Player schließen",
+      "open": "Auf {name} öffnen",
+      "before": "Von {name} wird nichts verlangt, bis du „{play}“ drückst. Es erhält dann deine Adresse und die dieses Bragnan."
     }
   },
   "pick": {

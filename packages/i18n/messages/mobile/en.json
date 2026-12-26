@@ -270,6 +270,15 @@
         "way_out": "The way out chosen for APIs let nothing through. Check it, or turn it off, in Ways out.",
         "address_refused": "This API refuses the address of the server. A way out can help: choose one for APIs in Ways out."
       }
+    },
+    "media": {
+      "video": "Video on {name}",
+      "sound": "To listen to on {name}",
+      "link": "On {name}",
+      "play": "Play here",
+      "stop": "Close the player",
+      "open": "Open on {name}",
+      "before": "Nothing is asked of {name} until you press “{play}”. It then receives your address and the one of this Bragnan."
     }
   },
   "pick": {

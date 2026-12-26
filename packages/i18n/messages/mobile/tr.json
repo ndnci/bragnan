@@ -270,6 +270,15 @@
         "way_out": "API'ler için seçilen internet çıkışı hiçbir şeyi geçirmedi. İnternet çıkışları bölümünde kontrol edin veya kapatın.",
         "address_refused": "Bu API, sunucunun adresini reddediyor. Bir internet çıkışı yardımcı olabilir: İnternet çıkışları bölümünde API'ler için bir tane seçin."
       }
+    },
+    "media": {
+      "video": "{name} üzerinde video",
+      "sound": "{name} üzerinde dinlemek için",
+      "link": "{name} üzerinde",
+      "play": "Burada oynat",
+      "stop": "Oynatıcıyı kapat",
+      "open": "{name} üzerinde aç",
+      "before": "{name}'den, “{play}” düğmesine basmanıza kadar hiçbir şey istenmez. Ardından, sizin adresinizi ve bu Bragnan'ınkini alır."
     }
   },
   "pick": {
