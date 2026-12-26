@@ -425,6 +425,7 @@ pub async fn create(
             notes: None,
             introduction: req.introduction,
             moving: None,
+            about_automation: None,
         },
     )
     .await?;

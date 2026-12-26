@@ -6,6 +6,18 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Automations
+- **Ask for a change, in one click.** Each automation has a button for it, in the list, on its page and with its messages in the inbox: choose
+  what is asked most often (shorter messages, less often, better) or write it in your own words. Bragnan already knows which one it is, its
+  settings and its last runs. In a terminal: `bragnan automations ask`.
+- **A run that failed can be repaired from the history**: Bragnan finds out why, and proposes a correction.
+- Your assistant can now read an automation and change its request, its time or its pause. You see what it was and what it becomes before
+  you approve. An automation that is not complete is no longer put to you: the assistant corrects it first.
+- **Approve the next versions too.** The arrow beside Approve has "Always, for this automation": the next versions of its program are tested
+  and then run without asking you, as long as they reach no other site and may do nothing more. Otherwise you are asked, and told why. You take it back
+  on the page of the automation. In a terminal: `bragnan automations approve --always`.
+- On a phone, the name of a step is no longer cut in the middle of a word.
+
 ### The assistant's browser
 - **A light browser for its helpers.** For a big request, the assistant hands parts of the work to helpers that read side by side.
   Each now opens pages with Lightpanda, which takes about 300 MB of memory instead of 1 GB. Choose another one, or the same as the
