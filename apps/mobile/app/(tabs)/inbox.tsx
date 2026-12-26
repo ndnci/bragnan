@@ -58,6 +58,7 @@ export default function Inbox() {
       shown: a.shown,
       risk: a.risk,
       canRemember: a.can_remember,
+      question: a.question ?? null,
       reason: a.reason ?? null,
       batchId: a.batch_id,
       status: a.status,

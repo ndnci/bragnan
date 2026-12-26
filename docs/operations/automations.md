@@ -3,7 +3,7 @@
 Automations are routines that run without anyone asking each time. People ask for them in the
 chat: the assistant writes a small program that checks by itself, and the person approves it.
 A request sent to the assistant on a schedule can still be written by hand in the Automations
-panel. Design: ADR-0014 and ADR-0066.
+panel. Design: ADR-0014, ADR-0066 and ADR-0166.
 
 ## What the operator runs
 
@@ -13,6 +13,11 @@ The **worker** runs everything. Its `automations.tick` job runs every minute and
 - matches task events;
 - executes queued runs;
 - records the outcome of the agent runs those runs started.
+
+A second job, `mcp.events`, also runs every minute. It asks the connected services (MCP) that automations follow what
+happened there, when their time has come: up to 60 services a minute, 6 at a time. It logs how many runs it started, never what a
+service said. One that fails is tried again after 5 minutes, then later and later, for about three days; the automation is then paused
+and its owner told. See [MCP](mcp.md).
 
 No extra configuration is needed. With several worker replicas, each minute still runs one tick,
 and each occurrence runs once.

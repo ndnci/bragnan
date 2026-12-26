@@ -1817,7 +1817,8 @@
       "old_excel": "Este é um ficheiro Excel antigo (.xls). Salve-o como .xlsx e tente novamente.",
       "too_many_rows": "Esta folha tem mais linhas do que uma tabela pode conter ({$tableRows}).",
       "feature_off": "Isso está desativado aqui. Um administrador pode ativá-lo em Administração, Recursos.",
-      "someone_else": "Esta tarefa pertence a outra pessoa."
+      "someone_else": "Esta tarefa pertence a outra pessoa.",
+      "asks_too_much": "Este serviço pede algo que o Bragnan não fornece."
     },
     "payload_too_large": "Isto é maior do que o permitido.",
     "demo": "Não faz parte da demonstração: no seu próprio Bragnan, isto funciona."
@@ -1970,6 +1971,38 @@
         "askAdmin": "Um administrador pode escolher um em Serviços ligados.",
         "choose": "Escolher um serviço de pesquisa"
       }
+    },
+    "question": {
+      "title": "{server} pergunta algo a você",
+      "what": "O que pergunta",
+      "who": "Esta pergunta vem de {server}, um serviço que ligou, e a sua resposta é enviada para lá. Nunca escreva uma palavra-passe ou chave nela.",
+      "open": "Abrir {site}",
+      "pageHint": "Faça o que a página pede, depois volte aqui e continue.",
+      "choose": "Escolher…",
+      "time": "Hora",
+      "send": "Enviar",
+      "continue": "Continuar",
+      "decline": "Não responder",
+      "answered": "Resposta enviada.",
+      "declined": "Não respondeu.",
+      "problem": {
+        "required": "Este campo é obrigatório.",
+        "out_of_range": "Isto é muito curto, muito longo ou fora do intervalo.",
+        "invalid": "Este valor não é válido."
+      }
+    },
+    "screen": {
+      "title": "Ecrã de {server}",
+      "sites": "pode usar {sites}",
+      "gone": "Um ecrã estava aqui. Desapareceu com o servidor de onde veio.",
+      "failed": "Este ecrã não pôde ser exibido.",
+      "wants": "O ecrã de {server} quer usar “{tool}”.",
+      "linkTitle": "Abrir esta página?",
+      "opens": "O ecrã de {server} quer abrir esta página num novo separador:",
+      "open": "Abrir",
+      "linkDeclined": "Não abriu esta página.",
+      "elsewhere": "{server} mostra este resultado num ecrã próprio, que abre na aplicação web.",
+      "openElsewhere": "Abrir o ecrã"
     },
     "fallback": "{from} não respondeu; mudou para {to} ({provider}).",
     "light": "Pedido simples: respondido pelo modelo leve {model}.",
@@ -4052,7 +4085,8 @@
       "github_issue": "Quando uma issue do GitHub muda",
       "github_comment": "Quando alguém comenta no GitHub",
       "table_row_added": "Quando uma linha é adicionada a uma tabela",
-      "table_value_set": "Quando uma coluna de uma tabela assume um valor"
+      "table_value_set": "Quando uma coluna de uma tabela assume um valor",
+      "mcp_event": "Quando algo acontece num serviço ligado"
     },
     "when": {
       "hourly": "{interval, plural, one {A cada hora} other {A cada # horas}} no minuto {minute}",
@@ -4063,7 +4097,9 @@
       "once": "Uma vez",
       "webhook": "Num webhook assinado",
       "manual": "Manual",
-      "minutes": "{count, plural, one {A cada minuto} other {A cada # minutos}}"
+      "minutes": "{count, plural, one {A cada minuto} other {A cada # minutos}}",
+      "service": "Quando “{event}” acontece em {service}",
+      "serviceGone": "Quando “{event}” acontece num serviço que já não está ligado"
     },
     "concurrency": {
       "skip": "Saltar se ainda estiver em execução",
@@ -4385,6 +4421,33 @@
       "example": "Por exemplo: escreva para mim apenas em dias úteis e adicione o preço da última semana.",
       "send": "Perguntar ao Bragnan",
       "noModel": "Ligue um modelo primeiro: o Bragnan precisa de um para responder."
+    },
+    "service": {
+      "service": "Serviço",
+      "chooseService": "Escolher um serviço",
+      "connect": "Ligar um serviço",
+      "event": "O que acontece lá",
+      "chooseEvent": "Escolher o que acontece",
+      "asking": "A perguntar a {service}…",
+      "required": "Escolha um.",
+      "hint": "O Bragnan pergunta ao serviço regularmente o que há de novo e inicia uma vez para cada evento, a partir de agora. O que o serviço diz são dados para trabalhar: nunca conta como um pedido seu.",
+      "silent": "{service} não diz o que acontece nele, por isso não pode iniciar uma automação. Serviços que o podem dizer na sua documentação, em “Eventos MCP”.",
+      "notAnswering": "{service} não disse o que acontece nele",
+      "obstacles": {
+        "only_sent": "Não é possível iniciar uma automação: o serviço envia-o para um endereço na internet e não pode ser consultado.",
+        "arguments": "Não é possível iniciar uma automação: ela quer detalhes que nenhum campo aqui pode conter."
+      },
+      "errors": {
+        "no_events": "Este serviço não diz mais o que acontece nele.",
+        "no_event": "Este serviço não anuncia este evento.",
+        "arguments": "Os detalhes fornecidos não são os que o serviço deseja."
+      },
+      "gone": "Serviço removido",
+      "goneInfo": "O serviço que esta automação segue não está mais ligado, então nada a inicia. Abra a automação para escolher outro.",
+      "off": "Serviço desligado",
+      "offInfo": "{service} está desligado no meu Bragnan, outras aplicações: nada inicia esta automação até que seja ligado novamente.",
+      "noAnswer": "Nenhuma resposta do serviço",
+      "againInfo": "Bragnan pergunta novamente, cada vez menos, então pausa a automação e avisa-o."
     }
   },
   "files": {
@@ -8368,6 +8431,10 @@
     "readOnlyInfo": "Ele apenas consulta informações, então é executado sem lhe perguntar.",
     "changesInfo": "Ele pode alterar coisas na outra aplicação, então pergunta-lhe primeiro.",
     "destructiveInfo": "Ele pode eliminar ou sobrescrever coisas, então pergunta-lhe todas as vezes.",
+    "screen": "Com um ecrã",
+    "screenInfo": "O seu resultado é mostrado em uma página deste servidor, abaixo da resposta. Essa página é mantida separada do Bragnan: ela recebe apenas este resultado.",
+    "screenOnly": "Para os seus ecrãs",
+    "screenOnlyInfo": "Apenas os ecrãs deste servidor o utilizam. O seu assistente não o vê.",
     "statusInfo": {
       "ok": "O servidor responde e o seu assistente pode usar as suas ferramentas.",
       "review": "O servidor alterou as suas ferramentas. Veja as alterações abaixo e aceite-as, ou não.",
@@ -10915,6 +10982,7 @@
       "github_repos": "Listar repositórios do GitHub",
       "github_search": "Pesquisar código no GitHub",
       "list_automations": "Listar automações",
+      "list_service_events": "Listar os eventos dos serviços",
       "list_reminders": "Listar lembretes",
       "list_tasks": "Listar tarefas",
       "mail_draft": "Escrever um rascunho de e-mail",
@@ -11065,6 +11133,7 @@
       "github_repos": "Lista os repositórios que abriu para o Bragnan.",
       "github_search": "Pesquisa o código de um repositório.",
       "list_automations": "Lê as suas automações: o que as inicia e quando são executadas a seguir.",
+      "list_service_events": "Pergunta aos seus serviços ligados o que pode acontecer neles, para que uma automação possa começar a partir disso.",
       "list_reminders": "Lê os seus próximos lembretes e com que frequência se repetem.",
       "list_tasks": "Lê as suas tarefas e as partilhadas, por lista, data ou estado.",
       "mail_draft": "Escreve um email e deixa-o nos seus rascunhos; nada é enviado.",
@@ -11179,7 +11248,7 @@
       "card_issue": "Cria um cartão virtual no emissor de cartões que ligou, para uma única compra num único site, limitado ao seu valor. O modelo nunca vê o número, e o cartão fecha-se sozinho após a compra. Aprova a compra, a menos que uma das suas regras de compra cubra o site e o valor.",
       "change_setting": "Altera uma das suas preferências quando solicita: tema, idioma, fuso horário, nome, voz, notificações, horas de silêncio, imagens do navegador. O que protege a sua conta, a sua palavra-passe e estas permissões nunca pode ser alterado desta forma.",
       "confirm_credential": "Informa como foi um registo: o novo início de sessão permanece no seu cofre se funcionou e é removido se o site o recusou.",
-      "create_automation": "Configura algo que acontece sem si: numa agenda, uma vez numa data, ou quando uma tarefa é criada, concluída ou atribuída. Pode então perguntar algo ao Bragnan, adicionar uma tarefa ou notificá-lo. Aprova cada automação antes de começar.",
+      "create_automation": "Configura algo que acontece sem a sua intervenção: em um cronograma, uma vez em uma data, quando uma tarefa é criada, concluída ou atribuída, ou quando algo acontece em um serviço que ligou. Ela pode então perguntar algo ao Bragnan, adicionar uma tarefa ou notificá-lo. O utilizador aprova cada automação antes de ela começar.",
       "set_morning_brief": "Define o horário e os dias do seu resumo matinal, o que ele verifica (calendário, tarefas, lembretes, e-mail, a caixa de entrada do Bragnan) e o que desejar mais, ou o pausa. Há um para cada pessoa. Aprova cada alteração antes de ser aplicada, e cada resumo é um pedido ao seu modelo. Ele nunca remove o seu resumo ou o seu histórico: faz isso no ecrã dele.",
       "create_automation_script": "Escreve um pequeno programa que monitoriza algo para si, como um preço, um stock ou novas ofertas de emprego, e é executado automaticamente numa agenda. É executado em isolamento e acede apenas aos sites listados. Lê o programa e aprova-o antes de ser executado.",
       "create_credential": "Prepara uma nova conta num site: gera uma palavra-passe forte no servidor e guarda o início de sessão no seu cofre. O modelo nunca vê a palavra-passe; só pode tê-la preenchida nesse site.",
@@ -11215,6 +11284,7 @@
       "github_repos": "Lista os repositórios do GitHub que abriu para o Bragnan: nome, branch principal, privado ou público, e se alterações são possíveis. Nenhum outro repositório pode ser lido ou alterado.",
       "github_search": "Pesquisa o código de um dos seus repositórios, no seu branch principal. Ficheiros muito grandes são deixados de fora, e o GitHub limita a cerca de dez pesquisas por minuto.",
       "list_automations": "Lê as suas automações: o que inicia cada uma, o que faz, se está pausada e quando é executada a seguir.",
+      "list_service_events": "Pergunta aos serviços que ligou (MCP) o que pode acontecer neles, como um novo incidente ou um novo pedido, e o que cada evento deseja saber, para que uma automação possa começar a partir disso. Não lê nem altera nada, e não envia nada seu além do acesso que concedeu a esse serviço.",
       "list_reminders": "Lê os seus lembretes futuros, o próximo primeiro, com a frequência com que cada um se repete.",
       "list_tasks": "Lê as suas tarefas e as partilhadas nos seus espaços: as abertas, a menos que peça outras, por palavras, lista, data ou estado.",
       "mail_draft": "Escreve um novo e-mail ou uma resposta e deixa-o nos rascunhos da sua caixa de correio, para rever e enviar por si. Nada é enviado.",
@@ -12239,6 +12309,12 @@
         "about": "O assistente inicia sozinho as tarefas que as pessoas lhe deixam, uma de cada vez para cada pessoa, e avisa-as quando podem ler o resultado.",
         "value_on": "Ativado: uma tarefa deixada para Bragnan é feita sem perguntar novamente",
         "value_off": "Desativado: uma tarefa só pode ser marcada para Bragnan, e nada é iniciado sozinho"
+      },
+      "feature_mcp_screens": {
+        "name": "Ecrãs de serviços ligados",
+        "about": "Um serviço ligado (MCP) pode mostrar o seu resultado numa página própria sob a resposta: um mapa, um plano, um quadro. Essa página obtém apenas este resultado, e, se desejar alterar algo, pede primeiro à pessoa.",
+        "value_on": "Ativado: a página é exibida sob a resposta",
+        "value_off": "Desativado: os resultados são exibidos como texto e os ecrãs anteriores ficam ocultos"
       }
     },
     "amounts": {
@@ -13092,6 +13168,7 @@
       "manager_restart": "A reiniciar o Bragnan",
       "manager_uninstall": "A remover uma parte do servidor",
       "manager_update": "Atualização do Bragnan",
+      "mcp_events": "Perguntando aos serviços conectados o que há de novo",
       "memory_embed": "A preparar a busca na memória",
       "memory_ingest": "A ler um ficheiro para a memória",
       "memory_install_model": "A instalar o modelo de busca na memória",

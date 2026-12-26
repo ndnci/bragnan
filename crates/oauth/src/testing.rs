@@ -41,6 +41,8 @@ pub struct Options {
     pub pkce: bool,
     /// Offer dynamic client registration.
     pub registration: bool,
+    /// Announce that it says who it is when the person comes back.
+    pub names_itself: bool,
     /// Read the document at a client's own address: any `https` client ID is known.
     pub client_documents: bool,
     /// The person refuses at the consent screen.
@@ -56,6 +58,7 @@ impl Default for Options {
             granted: None,
             pkce: true,
             registration: true,
+            names_itself: false,
             client_documents: false,
             deny: false,
         }
@@ -209,6 +212,7 @@ async fn metadata(State(s): State<Arc<Mutex<Shared>>>) -> Response {
     if o.registration {
         m["registration_endpoint"] = json!(format!("{i}/register"));
     }
+    m["authorization_response_iss_parameter_supported"] = json!(o.names_itself);
     if o.client_documents {
         m["client_id_metadata_document_supported"] = json!(true);
     }

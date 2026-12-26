@@ -57,6 +57,16 @@ pub(super) fn describe(a: &automations::Automation) -> String {
             a.timezone
         ),
         Trigger::Once => format!("once at {}", a.run_at.map(|t| t.to_string()).unwrap_or_default()),
+        Trigger::Event if a.event_kind.as_deref() == Some(automations::SERVICE_EVENT) => {
+            let event = a.event_filter["event"].as_str().unwrap_or_default();
+            match &a.follows {
+                Some(f) if f.error.is_some() => {
+                    format!("on “{event}” in {}, which did not answer last time", f.service)
+                }
+                Some(f) => format!("on “{event}” in {}", f.service),
+                None => format!("on “{event}” in a service that is no longer connected"),
+            }
+        }
         Trigger::Event => format!("on {}", a.event_kind.as_deref().unwrap_or_default()),
         Trigger::Webhook => "on a signed webhook".into(),
         Trigger::Manual => "by hand".into(),
@@ -139,7 +149,9 @@ static CREATE: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
                   RRULE such as FREQ=WEEKLY;BYDAY=MO;BYHOUR=9;BYMINUTE=0), once at a date and time, or when \
                   a task is created, completed or assigned, or when a table gets a row (table.row_added, with \
                   event_filter.table_id) or a choice, a tag or a checkbox of a row takes a value \
-                  (table.value_set, with table_id, field and value). It then asks you something (action agent_run, \
+                  (table.value_set, with table_id, field and value), or when something happens in a service the \
+                  user connected (event_kind mcp.event, event_filter {server_id, event, arguments}: read them \
+                  with list_service_events first). It then asks you something (action agent_run, \
                   config {prompt}), creates a task (create_task, config {title, notes?, priority?, \
                   due_in_days?}; {date} in the title becomes the run's date) or sends a notification \
                   (notify, config {title, body?}). For a row of a table, {the name of a column} in the title, \
@@ -162,7 +174,10 @@ static CREATE: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
                     "priority": { "type": "integer", "minimum": 0, "maximum": 4 },
                     "table_id": { "type": "string", "maxLength": 36 },
                     "field": { "type": "string", "maxLength": 80, "description": "The column, by its key or name" },
-                    "value": { "type": "string", "maxLength": 80, "description": "A choice by its name; true or false for a checkbox" }
+                    "value": { "type": "string", "maxLength": 80, "description": "A choice by its name; true or false for a checkbox" },
+                    "server_id": { "type": "string", "format": "uuid", "description": "mcp.event only" },
+                    "event": { "type": "string", "maxLength": 200, "description": "mcp.event only" },
+                    "arguments": { "type": "object", "description": "mcp.event only" }
                 },
                 "additionalProperties": false
             },

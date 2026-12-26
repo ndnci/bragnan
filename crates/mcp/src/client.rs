@@ -1,11 +1,14 @@
 //! An MCP client over Streamable HTTP: JSON-RPC requests POSTed to one endpoint, answered with
 //! JSON or with a server-sent event stream. Or over stdio: a program started in the code sandbox
-//! for the session, which relays the messages (ADR-0027). Each use opens its own session (initialize, then the
-//! requests, then a DELETE that ends it), so nothing is shared between people or runs.
+//! for the session, which relays the messages (ADR-0027). Nothing is shared between people or runs.
+//!
+//! A server of the revision 2026-07-28 is asked who it is (`server/discover`), then each request stands alone.
+//! An older one gets a session for each use: initialize, then the requests, then a DELETE that ends it. Which of
+//! the two it is was kept with the server when it was checked, and is asked again when that is no longer true.
 //!
 //! Servers are reached through the egress guard: public ones over HTTPS only, private ones when an
-//! administrator listed their origin (`BRAGNAN_MCP_PRIVATE`). Redirects are never followed. Server
-//! requests sent back on a stream (sampling, elicitation…) are not supported and are ignored.
+//! administrator listed their origin (`BRAGNAN_MCP_PRIVATE`). Redirects are never followed. What an older
+//! server asks back on a stream (sampling, elicitation…) is ignored: it is told that nothing answers.
 
 use std::time::Duration;
 
@@ -14,7 +17,10 @@ use bragnan_net::{Policy, Url, reqwest};
 use serde_json::{Value, json};
 use zeroize::Zeroizing;
 
+use crate::events::{self, Batch, EventInfo};
+use crate::modern::{self, Answers, Reply};
 use crate::protocol::{notification, request, tool_info};
+use crate::screens::{self, Page};
 use crate::{MAX_TOOLS, PROTOCOL_VERSIONS, ToolInfo};
 
 /// Largest response read from a server.
@@ -25,7 +31,11 @@ pub const CHECK_TIMEOUT: Duration = Duration::from_secs(20);
 pub const CALL_TIMEOUT: Duration = Duration::from_secs(60);
 /// Checking a program (stdio): starting it may first install it.
 pub const STDIO_CHECK_TIMEOUT: Duration = Duration::from_secs(120);
+/// Asking a program who it is: an older one may say nothing at all.
+const PROBE_TIMEOUT: Duration = Duration::from_secs(15);
 const MAX_PAGES: usize = 20;
+/// A server may only ask to be called again (`requestState` alone) this many times in a row.
+const MAX_TURNS: usize = 3;
 
 /// Why talking to a server failed. Codes are stable (`url` field errors in the API).
 #[derive(Debug, Clone, PartialEq)]
@@ -43,6 +53,8 @@ pub enum Failure {
     Timeout,
     /// The server answered the request with a JSON-RPC error.
     Rpc(String),
+    /// It asks for something Bragnan does not do, such as using the person's model.
+    AsksTooMuch,
     /// A program (stdio) stopped; the end of its standard error, never shown to the model.
     Stopped(String),
     /// The instance has no code sandbox to start a program in.
@@ -63,6 +75,7 @@ impl Failure {
             Failure::TooLarge => "too_large",
             Failure::Timeout => "timeout",
             Failure::Rpc(_) => "refused",
+            Failure::AsksTooMuch => "asks_too_much",
             Failure::Stopped(_) => "stopped",
             Failure::NoSandbox => "no_sandbox",
             Failure::Busy => "busy",
@@ -79,6 +92,7 @@ impl Failure {
         match self {
             Failure::Rpc(m) => format!("The MCP server refused: {m}"),
             Failure::Unauthorized => "The MCP server refused the token.".into(),
+            Failure::AsksTooMuch => "The MCP server asked for something Bragnan does not give.".into(),
             Failure::Timeout => "The MCP server did not answer in time.".into(),
             Failure::NotAllowed => "This MCP server's address is not allowed.".into(),
             Failure::Stopped(_) => "The MCP server's program stopped.".into(),
@@ -101,9 +115,12 @@ pub struct Target<'a> {
     pub token: Option<&'a str>,
     /// Origins (`scheme://host:port`) an administrator allowed on private networks.
     pub private_origins: &'a [String],
+    /// The revision it spoke when it was last checked, so that it is not asked again.
+    pub known: Option<&'a str>,
 }
 
 /// A program to start in the code sandbox (ADR-0027).
+#[derive(Clone)]
 pub struct StdioTarget<'a> {
     /// `None` when the instance has no sandbox.
     pub sandbox: Option<&'a bragnan_sandbox::client::SandboxClient>,
@@ -113,6 +130,8 @@ pub struct StdioTarget<'a> {
     pub network: bool,
     /// With `network`, the sites the instance allows (ADR-0045); `None`: the sandbox's own list.
     pub allow: Option<Vec<String>>,
+    /// The revision it spoke when it was last checked.
+    pub known: Option<String>,
 }
 
 /// What the server said about itself.
@@ -168,10 +187,25 @@ struct Http {
     token: Option<Zeroizing<String>>,
     session_id: Option<String>,
     protocol: Option<String>,
+    /// The last answer was an error of the server, sent with the status of a request it could not read.
+    unsure: bool,
+}
+
+/// An error only a server of the newer revisions gives.
+fn is_modern_error(v: &Value) -> bool {
+    matches!(
+        v["error"]["code"].as_i64(),
+        Some(modern::UNSUPPORTED_VERSION | modern::HEADER_MISMATCH | modern::MISSING_CAPABILITY)
+    )
 }
 
 impl Http {
-    async fn post(&mut self, body: Value, expect: Option<u64>) -> Result<Option<Value>, Failure> {
+    async fn post(
+        &mut self,
+        body: Value,
+        expect: Option<u64>,
+        headers: &[(String, String)],
+    ) -> Result<Option<Value>, Failure> {
         let mut req = self
             .client
             .post(self.url.clone())
@@ -186,10 +220,34 @@ impl Http {
         if let Some(p) = &self.protocol {
             req = req.header("mcp-protocol-version", p);
         }
+        for (name, value) in headers {
+            req = req.header(name, value);
+        }
+        self.unsure = false;
         let mut res = req.send().await.map_err(|e| send_failure(&e))?;
         match res.status().as_u16() {
             401 | 403 => return Err(Failure::Unauthorized),
             200..=299 => {}
+            // A newer server says what is wrong in the body of its refusal.
+            400 | 404 if expect.is_some() => {
+                let mut said: Vec<u8> = Vec::new();
+                while let Ok(Some(chunk)) = res.chunk().await {
+                    if said.len() + chunk.len() > MAX_BODY {
+                        return Err(Failure::TooLarge);
+                    }
+                    said.extend_from_slice(&chunk);
+                }
+                let v: Value = serde_json::from_slice(&said).map_err(|_| Failure::NotMcp)?;
+                if is_modern_error(&v) {
+                    return Ok(Some(v));
+                }
+                self.unsure = true;
+                return expect
+                    .and_then(|id| answer_to(&v.to_string(), id))
+                    .filter(|v| v.get("error").is_some())
+                    .map(Some)
+                    .ok_or(Failure::NotMcp);
+            }
             _ => return Err(Failure::NotMcp),
         }
         if self.session_id.is_none()
@@ -237,34 +295,66 @@ impl Http {
     }
 }
 
-/// One open session with a server.
+/// Talking to one server.
 pub struct Session {
     wire: Wire,
     timeout: Duration,
     next_id: u64,
+    /// The revision comes from the last check of the server: nothing said yet that it is still right.
+    assumed: bool,
+    /// It said that it tells what happens (ADR-0166).
+    tells: bool,
     pub info: ServerInfo,
 }
 
+/// What asking a server who it is gave.
+enum Era {
+    /// It speaks this revision, without a handshake.
+    Modern(String),
+    /// It is older: it wants a handshake.
+    Legacy,
+}
+
 impl Session {
-    /// Connects over Streamable HTTP and initializes; the server must speak one of
+    /// Connects over Streamable HTTP. The server must speak one of [`modern::MODERN`] or
     /// [`PROTOCOL_VERSIONS`].
     pub async fn open(t: Target<'_>, timeout: Duration) -> Result<Self, Failure> {
         let (url, policy) = endpoint(t.url, t.private_origins)?;
         let client = bragnan_net::client_for(&url, policy, timeout)
             .await
             .map_err(net_failure)?;
-        let wire = Wire::Http(Http {
-            client,
-            url,
-            token: t.token.map(|t| Zeroizing::new(t.to_owned())),
-            session_id: None,
-            protocol: None,
-        });
-        Self::start(wire, timeout).await
+        let mut s = Self::over(
+            Wire::Http(Http {
+                client,
+                url,
+                token: t.token.map(|t| Zeroizing::new(t.to_owned())),
+                session_id: None,
+                protocol: None,
+                unsure: false,
+            }),
+            timeout,
+        );
+        s.greet(t.known, timeout).await?;
+        Ok(s)
     }
 
-    /// Starts the program in the code sandbox and initializes it.
+    /// Starts the program in the code sandbox.
     pub async fn open_stdio(t: StdioTarget<'_>, timeout: Duration) -> Result<Self, Failure> {
+        let known = t.known.clone();
+        let mut s = Self::over(Self::program(&t).await?, timeout);
+        match s.greet(known.as_deref(), PROBE_TIMEOUT.min(timeout)).await {
+            // Some older programs stop at a request that comes before the handshake.
+            Err(Failure::Stopped(_)) if known.is_none() => {
+                let mut again = Self::over(Self::program(&t).await?, timeout);
+                again.greet(Some(PROTOCOL_VERSIONS[0]), timeout).await?;
+                Ok(again)
+            }
+            Err(f) => Err(f),
+            Ok(()) => Ok(s),
+        }
+    }
+
+    async fn program(t: &StdioTarget<'_>) -> Result<Wire, Failure> {
         let sandbox = t.sandbox.ok_or(Failure::NoSandbox)?;
         // Network for programs follows the same switch as code runs with internet access.
         if t.network && !sandbox.internet() {
@@ -272,106 +362,225 @@ impl Session {
         }
         let req = bragnan_sandbox::session::SessionRequest {
             command: t.command.to_vec(),
-            env: t.env,
+            env: t.env.clone(),
             network: t.network,
-            allow: t.allow,
+            allow: t.allow.clone(),
             out: None,
             browser: false,
             engine: None,
             own: None,
         };
-        let session = sandbox
+        // A program's standard error may echo what it was given: it is never logged.
+        sandbox
             .open_session(&req)
             .await
-            .map_err(|e| sandbox_failure(&e))?;
-        // A program's standard error may echo what it was given: it is never logged.
-        Self::start(Wire::Stdio(Some(session)), timeout).await
+            .map(|session| Wire::Stdio(Some(session)))
+            .map_err(|e| sandbox_failure(&e))
     }
 
-    async fn start(wire: Wire, timeout: Duration) -> Result<Self, Failure> {
-        let mut s = Session {
+    fn over(wire: Wire, timeout: Duration) -> Self {
+        Session {
             wire,
             timeout,
             next_id: 1,
+            assumed: false,
+            tells: false,
             info: ServerInfo {
                 name: String::new(),
                 version: String::new(),
                 protocol_version: String::new(),
             },
-        };
-        let init = match s
-            .request(
-                "initialize",
-                json!({
-                    "protocolVersion": PROTOCOL_VERSIONS[0],
-                    "capabilities": {},
-                    "clientInfo": { "name": "Bragnan", "version": env!("CARGO_PKG_VERSION") }
-                }),
-            )
-            .await
-        {
-            Ok(init) => init,
-            Err(f) => {
-                s.close().await;
-                return Err(f);
+        }
+    }
+
+    /// Finds out what the server speaks, unless it is `known`, and does the handshake of an older one. Closed
+    /// when it fails.
+    async fn greet(&mut self, known: Option<&str>, probe: Duration) -> Result<(), Failure> {
+        let done = async {
+            // A program answers at once when it speaks a newer revision: only the silence of an older one is
+            // worth sparing.
+            let http = matches!(self.wire, Wire::Http(_));
+            match known {
+                Some(v) if http && modern::is_modern(v) => {
+                    self.speaks(v.to_owned());
+                    self.assumed = true;
+                    Ok(())
+                }
+                Some(v) if PROTOCOL_VERSIONS.contains(&v) => match self.initialize().await {
+                    // It may have left the handshake behind since.
+                    Err(f @ (Failure::NotMcp | Failure::UnsupportedVersion | Failure::Rpc(_))) => {
+                        match self.discover(probe).await {
+                            Ok(Era::Modern(version)) => {
+                                self.speaks(version);
+                                Ok(())
+                            }
+                            _ => Err(f),
+                        }
+                    }
+                    done => done,
+                },
+                _ => match self.discover(probe).await? {
+                    Era::Modern(version) => {
+                        self.speaks(version);
+                        Ok(())
+                    }
+                    Era::Legacy => self.initialize().await,
+                },
             }
+        }
+        .await;
+        if done.is_err() {
+            self.end().await;
+        }
+        done
+    }
+
+    fn speaks(&mut self, version: String) {
+        if let Wire::Http(h) = &mut self.wire {
+            h.protocol = Some(version.clone());
+        }
+        self.info.protocol_version = version;
+    }
+
+    /// Asks the server who it is, as the newer revisions do. An older one refuses, or says nothing.
+    async fn discover(&mut self, wait: Duration) -> Result<Era, Failure> {
+        self.speaks(modern::MODERN[0].to_owned());
+        let patience = std::mem::replace(&mut self.timeout, wait);
+        let reply = self.exchange("server/discover", json!({}), &[]).await;
+        self.timeout = patience;
+        let reply = match reply {
+            Ok(reply) => reply,
+            // Not an answer to such a question: it is older. A refused token, an address that is not reached or
+            // a program that stopped say nothing about it.
+            Err(Failure::NotMcp) => json!({}),
+            Err(Failure::Timeout) if matches!(self.wire, Wire::Stdio(_)) => json!({}),
+            Err(f) => return Err(f),
         };
+        let spoken = match reply["error"]["code"].as_i64() {
+            Some(modern::UNSUPPORTED_VERSION) => &reply["error"]["data"]["supported"],
+            Some(modern::HEADER_MISMATCH | modern::MISSING_CAPABILITY) => return Err(refusal(&reply)),
+            _ => &reply["result"]["supportedVersions"],
+        };
+        if let Wire::Http(h) = &mut self.wire {
+            h.protocol = None;
+            h.session_id = None;
+        }
+        let Some(spoken) = spoken.as_array() else {
+            return Ok(Era::Legacy);
+        };
+        let speaks = |v: &&&str| spoken.iter().any(|x| x.as_str() == Some(**v));
+        let Some(version) = modern::MODERN.iter().find(speaks) else {
+            return if PROTOCOL_VERSIONS.iter().any(|v| speaks(&v)) {
+                Ok(Era::Legacy)
+            } else {
+                Err(Failure::UnsupportedVersion)
+            };
+        };
+        let result = &reply["result"];
+        if result.is_object() {
+            if result["capabilities"].get("tools").is_none() {
+                return Err(Failure::NotMcp);
+            }
+            self.tells = events::announced(&result["capabilities"]);
+            self.named(&result["_meta"][modern::SERVER]);
+        }
+        Ok(Era::Modern((*version).to_owned()))
+    }
+
+    fn named(&mut self, info: &Value) {
+        let text = |v: &Value, max: usize| v.as_str().unwrap_or_default().chars().take(max).collect();
+        self.info.name = text(&info["name"], 200);
+        self.info.version = text(&info["version"], 100);
+    }
+
+    /// The handshake of the older revisions.
+    async fn initialize(&mut self) -> Result<(), Failure> {
+        self.info.protocol_version.clear();
+        let hello = json!({
+            "protocolVersion": PROTOCOL_VERSIONS[0],
+            "capabilities": { "extensions": { screens::EXTENSION: screens::capability() } },
+            "clientInfo": { "name": "Bragnan", "version": env!("CARGO_PKG_VERSION") }
+        });
+        let init = result_of(self.exchange("initialize", hello, &[]).await?)?;
         let version = init["protocolVersion"].as_str().unwrap_or_default().to_owned();
-        let refused = if !PROTOCOL_VERSIONS.contains(&version.as_str()) {
-            Some(Failure::UnsupportedVersion)
-        } else if init["capabilities"].get("tools").is_none() {
-            Some(Failure::NotMcp)
-        } else {
-            None
-        };
-        if let Some(f) = refused {
-            s.close().await;
-            return Err(f);
+        if !PROTOCOL_VERSIONS.contains(&version.as_str()) {
+            return Err(Failure::UnsupportedVersion);
         }
-        let text = |v: &Value, max: usize| {
-            v.as_str()
-                .unwrap_or_default()
-                .chars()
-                .take(max)
-                .collect::<String>()
-        };
-        s.info = ServerInfo {
-            name: text(&init["serverInfo"]["name"], 200),
-            version: text(&init["serverInfo"]["version"], 100),
-            protocol_version: version.clone(),
-        };
-        if let Wire::Http(h) = &mut s.wire {
-            h.protocol = Some(version);
+        if init["capabilities"].get("tools").is_none() {
+            return Err(Failure::NotMcp);
         }
-        if let Err(f) = s.post(notification("notifications/initialized"), None).await {
-            s.close().await;
-            return Err(f);
-        }
-        Ok(s)
+        self.named(&init["serverInfo"]);
+        self.speaks(version);
+        self.post(notification("notifications/initialized"), None, &[])
+            .await
+            .map(|_| ())
     }
 
     async fn request(&mut self, method: &str, params: Value) -> Result<Value, Failure> {
-        let id = self.next_id;
-        self.next_id += 1;
-        let reply = self
-            .post(request(id, method, params), Some(id))
-            .await?
-            .ok_or(Failure::NotMcp)?;
-        if let Some(e) = reply.get("error") {
-            let msg: String = e["message"]
-                .as_str()
-                .unwrap_or("error")
-                .chars()
-                .take(300)
-                .collect();
-            return Err(Failure::Rpc(msg));
-        }
-        reply.get("result").cloned().ok_or(Failure::NotMcp)
+        self.request_with(method, params, &[]).await
     }
 
-    async fn post(&mut self, body: Value, expect: Option<u64>) -> Result<Option<Value>, Failure> {
+    async fn request_with(
+        &mut self,
+        method: &str,
+        params: Value,
+        headers: &[(String, String)],
+    ) -> Result<Value, Failure> {
+        let first = self
+            .exchange(method, params.clone(), headers)
+            .await
+            .and_then(result_of);
+        let assumed = std::mem::take(&mut self.assumed);
+        let unsure = matches!(&self.wire, Wire::Http(h) if h.unsure);
+        let f = match first {
+            Err(f @ (Failure::NotMcp | Failure::UnsupportedVersion)) if assumed => f,
+            Err(f @ Failure::Rpc(_)) if assumed && unsure => f,
+            done => return done,
+        };
+        // It did not understand the request: it may have changed since it was checked. Asked once, and the
+        // request is sent again only if it speaks something else now.
+        let before = self.info.protocol_version.clone();
+        match self.discover(self.timeout).await? {
+            Era::Modern(now) if now == before => return Err(f),
+            Era::Modern(now) => self.speaks(now),
+            Era::Legacy => self.initialize().await?,
+        }
+        self.exchange(method, params, headers).await.and_then(result_of)
+    }
+
+    /// One request and its answer, whichever it is.
+    async fn exchange(
+        &mut self,
+        method: &str,
+        params: Value,
+        headers: &[(String, String)],
+    ) -> Result<Value, Failure> {
+        let id = self.next_id;
+        self.next_id += 1;
+        let version = self.info.protocol_version.clone();
+        let (params, headers) = if modern::is_modern(&version) {
+            let mut all = vec![("Mcp-Method".to_owned(), method.to_owned())];
+            if let Some(name) = params["name"].as_str().or(params["uri"].as_str()) {
+                all.push(("Mcp-Name".to_owned(), modern::header_value(name)));
+            }
+            all.extend_from_slice(headers);
+            (modern::with_meta(params, &version), all)
+        } else {
+            (params, Vec::new())
+        };
+        self.post(request(id, method, params), Some(id), &headers)
+            .await?
+            .ok_or(Failure::NotMcp)
+    }
+
+    async fn post(
+        &mut self,
+        body: Value,
+        expect: Option<u64>,
+        headers: &[(String, String)],
+    ) -> Result<Option<Value>, Failure> {
         match &mut self.wire {
-            Wire::Http(h) => h.post(body, expect).await,
+            Wire::Http(h) => h.post(body, expect, headers).await,
             Wire::Stdio(session) => {
                 let session = session.as_ref().ok_or(Failure::Stopped(String::new()))?;
                 let reply = session
@@ -400,7 +609,11 @@ impl Session {
             };
             let page = self.request("tools/list", params).await?;
             for t in page["tools"].as_array().into_iter().flatten() {
-                match tool_info(t) {
+                // A tool whose marks for headers are wrong is left out, over HTTP only.
+                let fit = matches!(self.wire, Wire::Stdio(_))
+                    || !modern::is_modern(&self.info.protocol_version)
+                    || modern::marked(&t["inputSchema"]).is_some();
+                match tool_info(t).filter(|_| fit) {
                     Some(info) if !out.iter().any(|o| o.name == info.name) => out.push(info),
                     _ => tracing::debug!("an MCP tool was left out"),
                 }
@@ -416,15 +629,104 @@ impl Session {
         Ok(out)
     }
 
-    /// Calls a tool; returns the `tools/call` result (`content`, `structuredContent`, `isError`).
-    pub async fn call_tool(&mut self, name: &str, arguments: Value) -> Result<Value, Failure> {
-        self.request("tools/call", json!({ "name": name, "arguments": arguments }))
-            .await
+    /// Calls a tool; gives its result (`content`, `structuredContent`, `isError`), or what the server asks the
+    /// person first. `schema`: its input schema, which may want some arguments in headers. `answers`: those of
+    /// the person, when it is called again.
+    pub async fn call_tool(
+        &mut self,
+        name: &str,
+        arguments: Value,
+        schema: &Value,
+        answers: Option<Answers>,
+    ) -> Result<Reply, Failure> {
+        let headers = modern::param_headers(schema, &arguments);
+        let mut params = json!({ "name": name, "arguments": arguments });
+        if let Some(a) = answers {
+            params["inputResponses"] = Value::Object(a.responses);
+            if let Some(state) = a.state {
+                params["requestState"] = Value::String(state);
+            }
+        }
+        for _ in 0..MAX_TURNS {
+            let result = self.request_with("tools/call", params.clone(), &headers).await?;
+            match modern::reply_of(result).ok_or(Failure::AsksTooMuch)? {
+                // It only wants to be called again.
+                Reply::Asks(a) if a.questions.is_empty() => {
+                    params["requestState"] = json!(a.state);
+                }
+                reply => return Ok(reply),
+            }
+        }
+        Err(Failure::AsksTooMuch)
+    }
+
+    /// The page a tool shows its result in (`ui://…`). `None` when what the server has there cannot be shown.
+    pub async fn read_page(&mut self, uri: &str) -> Result<Option<Page>, Failure> {
+        let result = self.request("resources/read", json!({ "uri": uri })).await?;
+        Ok(screens::page_of(&result, uri))
+    }
+
+    /// What can happen there. `None`: the server does not say.
+    pub async fn list_events(&mut self) -> Result<Option<Vec<EventInfo>>, Failure> {
+        // Its revision was known, not what it can do.
+        if std::mem::take(&mut self.assumed) {
+            match self.discover(self.timeout).await? {
+                Era::Modern(now) => self.speaks(now),
+                Era::Legacy => return Ok(None),
+            }
+        }
+        if !self.tells {
+            return Ok(None);
+        }
+        let mut out: Vec<EventInfo> = Vec::new();
+        let mut cursor: Option<String> = None;
+        for _ in 0..MAX_PAGES {
+            let params = match &cursor {
+                Some(c) => json!({ "cursor": c }),
+                None => json!({}),
+            };
+            let page = self.request("events/list", params).await?;
+            for e in page["events"].as_array().into_iter().flatten() {
+                match events::event_of(e) {
+                    Some(info) if !out.iter().any(|o| o.name == info.name) => out.push(info),
+                    _ => tracing::debug!("an MCP event was left out"),
+                }
+                if out.len() >= events::MAX_EVENTS {
+                    return Ok(Some(out));
+                }
+            }
+            cursor = page["nextCursor"].as_str().map(str::to_owned);
+            if cursor.is_none() {
+                break;
+            }
+        }
+        Ok(Some(out))
+    }
+
+    /// What happened since `cursor`; without one, nothing yet, and where to go on from. `schema`: what the event
+    /// wants to know, which may be asked for in headers.
+    pub async fn poll_events(
+        &mut self,
+        name: &str,
+        arguments: &Value,
+        schema: &Value,
+        cursor: Option<&str>,
+    ) -> Result<Batch, Failure> {
+        let headers = modern::param_headers(schema, arguments);
+        let params = json!({
+            "name": name, "arguments": arguments, "cursor": cursor, "maxEvents": events::MAX_BATCH,
+        });
+        let result = self.request_with("events/poll", params, &headers).await?;
+        events::batch_of(&result).ok_or(Failure::NotMcp)
     }
 
     /// Ends the session (HTTP servers may not support it; errors are ignored). A program is
     /// stopped and its container removed.
     pub async fn close(mut self) {
+        self.end().await;
+    }
+
+    async fn end(&mut self) {
         match &mut self.wire {
             Wire::Http(h) => {
                 if let Some(id) = &h.session_id {
@@ -442,6 +744,23 @@ impl Session {
             }
         }
     }
+}
+
+/// The result in a server's answer, or why there is none.
+fn result_of(reply: Value) -> Result<Value, Failure> {
+    if reply["error"]["code"].as_i64() == Some(modern::UNSUPPORTED_VERSION) {
+        return Err(Failure::UnsupportedVersion);
+    }
+    if reply.get("error").is_some() {
+        return Err(refusal(&reply));
+    }
+    reply.get("result").cloned().ok_or(Failure::NotMcp)
+}
+
+/// The words of an error a server answered with.
+fn refusal(reply: &Value) -> Failure {
+    let words = reply["error"]["message"].as_str().unwrap_or("error");
+    Failure::Rpc(words.chars().take(300).collect())
 }
 
 /// Connects, reads the server's tools and ends the session.

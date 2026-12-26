@@ -1817,7 +1817,8 @@
       "old_excel": "Tämä on vanha Excel-tiedosto (.xls). Tallenna se .xlsx-muodossa ja yritä uudelleen.",
       "too_many_rows": "Tällä arkilla on enemmän rivejä kuin taulukkoon mahtuu ({$tableRows}).",
       "feature_off": "Tämä on poistettu käytöstä täällä. Ylläpitäjä voi ottaa sen käyttöön hallinnassa, ominaisuuksissa.",
-      "someone_else": "Tämä tehtävä kuuluu jollekin toiselle."
+      "someone_else": "Tämä tehtävä kuuluu jollekin toiselle.",
+      "asks_too_much": "Tämä palvelu pyytää jotain, mitä Bragnan ei anna."
     },
     "payload_too_large": "Tämä on suurempi kuin sallittu.",
     "demo": "Ei kuulu demoon: omassa Bragnanissasi tämä toimii."
@@ -1970,6 +1971,38 @@
         "askAdmin": "Ylläpitäjä voi valita sellaisen kohdassa Yhdistetyt palvelut.",
         "choose": "Valitse hakupalvelu"
       }
+    },
+    "question": {
+      "title": "{server} kysyy sinulta jotain",
+      "what": "Mitä se kysyy",
+      "who": "Tämä kysymys tulee palvelusta {server}, jonka olet yhdistänyt, ja vastauksesi lähetetään sinne. Älä koskaan kirjoita siihen salasanaa tai avainta.",
+      "open": "Avaa {site}",
+      "pageHint": "Tee mitä sivu pyytää, palaa sitten tänne ja jatka.",
+      "choose": "Valitse…",
+      "time": "Kellonaika",
+      "send": "Lähetä",
+      "continue": "Jatka",
+      "decline": "Älä vastaa",
+      "answered": "Vastaus lähetetty.",
+      "declined": "Et vastannut.",
+      "problem": {
+        "required": "Tämä kenttä on pakollinen.",
+        "out_of_range": "Tämä on liian lyhyt, liian pitkä tai alueen ulkopuolella.",
+        "invalid": "Tämä arvo ei ole kelvollinen."
+      }
+    },
+    "screen": {
+      "title": "{server}:n näyttö",
+      "sites": "se voi käyttää {sites}",
+      "gone": "Täällä oli näyttö. Se on poissa sen palvelimen mukana, josta se tuli.",
+      "failed": "Tätä näyttöä ei voitu näyttää.",
+      "wants": "{server}:n näyttö haluaa käyttää työkalua ”{tool}”.",
+      "linkTitle": "Avataanko tämä sivu?",
+      "opens": "{server}:n näyttö haluaa avata tämän sivun uudessa välilehdessä:",
+      "open": "Avaa",
+      "linkDeclined": "Et avannut tätä sivua.",
+      "elsewhere": "{server} näyttää tämän tuloksen omassa näytössään, joka avautuu verkkosovelluksessa.",
+      "openElsewhere": "Avaa näyttö"
     },
     "fallback": "{from} ei vastannut; vaihdettiin kohteeseen {to} ({provider}).",
     "light": "Yksinkertainen pyyntö: kevyt malli {model} vastasi.",
@@ -4052,7 +4085,8 @@
       "github_issue": "Kun GitHub-issue muuttuu",
       "github_comment": "Kun joku kommentoi GitHubissa",
       "table_row_added": "Kun rivi lisätään taulukkoon",
-      "table_value_set": "Kun taulukon sarake saa arvon"
+      "table_value_set": "Kun taulukon sarake saa arvon",
+      "mcp_event": "Kun jotain tapahtuu yhdistetyssä palvelussa"
     },
     "when": {
       "hourly": "{interval, plural, one {Joka tunti} other {Joka # tuntia}} minuutilla {minute}",
@@ -4063,7 +4097,9 @@
       "once": "Kerran",
       "webhook": "Allekirjoitetulla webhookilla",
       "manual": "Käsin",
-      "minutes": "{count, plural, one {Joka minuutti} other {Joka # minuuttia}}"
+      "minutes": "{count, plural, one {Joka minuutti} other {Joka # minuuttia}}",
+      "service": "Kun ”{event}” tapahtuu palvelussa {service}",
+      "serviceGone": "Kun ”{event}” tapahtuu palvelussa, joka ei ole enää yhdistetty"
     },
     "concurrency": {
       "skip": "Ohita, jos vielä käynnissä",
@@ -4385,6 +4421,33 @@
       "example": "Esimerkiksi: kirjoita minulle vain arkipäivisin ja lisää viime viikon hinta.",
       "send": "Kysy Bragnanilta",
       "noModel": "Yhdistä ensin malli: Bragnan tarvitsee sellaisen vastatakseen."
+    },
+    "service": {
+      "service": "Palvelu",
+      "chooseService": "Valitse palvelu",
+      "connect": "Yhdistä palvelu",
+      "event": "Mitä siellä tapahtuu",
+      "chooseEvent": "Valitse mitä tapahtuu",
+      "asking": "Kysytään {service}…",
+      "required": "Valitse yksi.",
+      "hint": "Bragnan kysyy palvelulta säännöllisesti, mitä uutta, ja käynnistyy kerran jokaista tapahtumaa kohden tästä lähtien. Palvelun kertoma on työstettävää dataa: se ei koskaan ole pyyntö sinulta.",
+      "silent": "{service} ei kerro, mitä siinä tapahtuu, joten se ei voi käynnistää automaatiota. Palvelut, jotka voivat kertoa, tekevät sen dokumentaatiossaan kohdassa ”MCP Events”.",
+      "notAnswering": "{service} ei kertonut, mitä siinä tapahtuu",
+      "obstacles": {
+        "only_sent": "Automaatiota ei voi käynnistää: palvelu lähettää sen internetosoitteeseen, eikä sitä voi kysyä.",
+        "arguments": "Automaatiota ei voi käynnistää: se haluaa yksityiskohtia, joita mikään kenttä täällä ei voi sisältää."
+      },
+      "errors": {
+        "no_events": "Tämä palvelu ei enää kerro, mitä siinä tapahtuu.",
+        "no_event": "Tämä palvelu ei ilmoita tästä tapahtumasta.",
+        "arguments": "Annetut tiedot eivät ole niitä, joita palvelu haluaa."
+      },
+      "gone": "Palvelu poistettu",
+      "goneInfo": "Palvelu, jota tämä automaatio seuraa, ei ole enää yhdistetty, joten mikään ei käynnistä sitä. Avaa automaatio valitaksesi toinen.",
+      "off": "Palvelu pois päältä",
+      "offInfo": "{service} on pois päältä kohdassa Oma Bragnan, Muut sovellukset: mikään ei käynnistä tätä automaatiota ennen kuin se on taas päällä.",
+      "noAnswer": "Ei vastausta palvelulta",
+      "againInfo": "Bragnan kysyy uudelleen, yhä harvemmin, sitten keskeyttää automaation ja kertoo sinulle."
     }
   },
   "files": {
@@ -8368,6 +8431,10 @@
     "readOnlyInfo": "Se vain tarkastelee tietoja, joten se toimii kysymättä sinulta.",
     "changesInfo": "Se saattaa muuttaa asioita toisessa sovelluksessa, joten se kysyy sinulta ensin.",
     "destructiveInfo": "Se saattaa poistaa tai korvata tietoja, joten se kysyy sinulta joka kerta.",
+    "screen": "Näytöllä",
+    "screenInfo": "Sen tulos näytetään tämän palvelimen sivulla, vastauksen alla. Sivu pidetään erillään Bragnanista: se saa vain tämän tuloksen.",
+    "screenOnly": "Vain sen näytöille",
+    "screenOnlyInfo": "Vain tämän palvelimen näytöt käyttävät sitä. Avustajasi ei näe sitä.",
     "statusInfo": {
       "ok": "Palvelin vastaa, ja avustajasi voi käyttää sen työkaluja.",
       "review": "Palvelin muutti työkalujaan. Katso alla olevia muutoksia ja hyväksy ne tai älä.",
@@ -10915,6 +10982,7 @@
       "github_repos": "Listaa GitHub-arkistot",
       "github_search": "Hae koodia GitHubissa",
       "list_automations": "Listaa automaatiot",
+      "list_service_events": "Listaa palveluiden tapahtumat",
       "list_reminders": "Listaa muistutukset",
       "list_tasks": "Listaa tehtävät",
       "mail_draft": "Kirjoita sähköpostiluonnos",
@@ -11065,6 +11133,7 @@
       "github_repos": "Listaa repositoriot, jotka olet avannut Bragnanille.",
       "github_search": "Etsii repositorion koodia.",
       "list_automations": "Lukee automaatiosi: mikä käynnistää ne ja milloin ne seuraavan kerran suoritetaan.",
+      "list_service_events": "Kysyy yhdistetyiltä palveluiltasi, mitä niissä voi tapahtua, jotta automaatio voi alkaa siitä.",
       "list_reminders": "Lukee tulevat muistutuksesi ja kuinka usein ne toistuvat.",
       "list_tasks": "Lukee tehtäväsi ja jaetut tehtävät listan, päivämäärän tai tilan mukaan.",
       "mail_draft": "Kirjoittaa sähköpostin ja jättää sen luonnoksiisi; mitään ei lähetetä.",
@@ -11179,7 +11248,7 @@
       "card_issue": "Luo virtuaalikortin yhdistämässäsi kortinlaskuttajassa yhtä ostosta varten yhdellä sivustolla, rajoitettuna sen summaan. Malli ei koskaan näe numeroa, ja kortti sulkeutuu itsestään oston jälkeen. Hyväksyt sen, ellei joku ostosäännöistäsi kata sivustoa ja summaa.",
       "change_setting": "Muuttaa yhtä asetuksistasi, kun pyydät: teema, kieli, aikavyöhyke, nimi, ääni, ilmoitukset, hiljaiset tunnit, selaimen kuvat. Sitä, mikä suojaa tiliäsi, salasanaasi ja näitä oikeuksia, ei voi koskaan muuttaa tällä tavalla.",
       "confirm_credential": "Kertoo, miten rekisteröityminen sujui: uusi kirjautuminen jää holviisi, jos se onnistui, ja poistetaan, jos sivusto hylkäsi sen.",
-      "create_automation": "Asettaa jotain, mikä tapahtuu ilman sinua: aikataulun mukaan, kerran tiettynä päivänä tai kun tehtävä luodaan, valmistuu tai määrätään. Se voi sitten kysyä Bragnanilta jotain, lisätä tehtävän tai ilmoittaa sinulle. Hyväksyt jokaisen automaation ennen kuin se käynnistyy.",
+      "create_automation": "Asettaa jotain, joka tapahtuu ilman sinua: aikataulun mukaan, kerran tiettynä päivämääränä, kun tehtävä luodaan, valmistuu tai määrätään, tai kun jotain tapahtuu yhdistämässäsi palvelussa. Se voi sitten kysyä Bragnanilta jotain, lisätä tehtävän tai ilmoittaa sinulle. Hyväksyt jokaisen automaation ennen kuin se alkaa.",
       "set_morning_brief": "Asettaa aamukatsauksesi ajan ja päivät, mitä se tarkastelee (kalenteri, tehtävät, muistutukset, sähköposti, Bragnanin saapuneet) ja mitä haluat lisää, tai keskeyttää sen. Jokaisella on oma. Hyväksyt jokaisen muutoksen ennen sen voimaantuloa, ja jokainen brief on pyyntö mallillesi. Se ei koskaan poista briefiäsi tai sen historiaa: sinä teet sen sen näytöllä.",
       "create_automation_script": "Kirjoittaa pienen ohjelman, joka tarkkailee jotain puolestasi, kuten hintaa, osaketta tai uusia työtarjouksia, ja suorittaa itsestään aikataulun mukaan. Se toimii eristettynä ja tavoittaa vain listatut sivustot. Luet ohjelman ja hyväksyt sen ennen kuin se koskaan suoritetaan.",
       "create_credential": "Valmistelee uuden tilin sivustolla: luo vahvan salasanan palvelimella ja säilyttää kirjautumistiedot holvissasi. Malli ei koskaan näe salasanaa; se voi vain täyttää sen kyseisellä sivustolla.",
@@ -11215,6 +11284,7 @@
       "github_repos": "Listaa GitHub-repositoriot, jotka olet avannut Bragnanille: nimi, päähaara, yksityinen tai julkinen, ja onko muutokset mahdollisia. Mitään muuta repositoriota ei voida lukea tai muuttaa.",
       "github_search": "Etsii yhden repositoriosi koodia sen päähaarasta. Erittäin suuret tiedostot jätetään pois, ja GitHub rajoittaa sen noin kymmeneen hakuun minuutissa.",
       "list_automations": "Lukee automaatiosi: mikä käynnistää kunkin, mitä se tekee, onko se keskeytetty ja milloin se seuraavan kerran suoritetaan.",
+      "list_service_events": "Kysyy yhdistämiltäsi palveluilta (MCP), mitä niissä voi tapahtua, kuten uusi tapaus tai uusi tilaus, ja mitä kukin tapahtuma haluaa tietää, jotta automaatio voi alkaa siitä. Se ei lue tai muuta mitään, eikä lähetä mitään sinun tietojasi, paitsi pääsyn, jonka annoit sille palvelulle.",
       "list_reminders": "Lukee tulevat muistutuksesi, seuraavan ensin, ja kuinka usein kukin toistuu.",
       "list_tasks": "Lukee tehtäväsi ja tiloissasi jaetut tehtävät: avoimet, ellet pyydä muita, sanojen, listan, päivämäärän tai tilan perusteella.",
       "mail_draft": "Kirjoittaa uuden sähköpostin tai vastauksen ja jättää sen postilaatikkosi luonnoksiin, jotta voit tarkistaa ja lähettää sen itse. Mitään ei lähetetä.",
@@ -12239,6 +12309,12 @@
         "about": "Avustaja aloittaa itsestään tehtävät, jotka ihmiset jättävät sille, yksi kerrallaan jokaiselle henkilölle, ja kertoo heille, milloin he voivat lukea tuloksen.",
         "value_on": "Päällä: Bragnanille jätetty tehtävä tehdään kysymättä uudelleen",
         "value_off": "Pois: tehtävä voidaan vain merkitä Bragnanille, eikä mikään ala itsestään"
+      },
+      "feature_mcp_screens": {
+        "name": "Yhdistettyjen palveluiden näytöt",
+        "about": "Yhdistetty palvelu (MCP) voi näyttää tuloksensa omalla sivullaan vastauksen alla: kartta, suunnitelma, taulu. Tämä sivu saa vain tämän tuloksen, ja se, mitä se haluaa muuttaa, kysyy ensin sinulta.",
+        "value_on": "Päällä: sivu näytetään vastauksen alla",
+        "value_off": "Pois: tulokset näytetään tekstinä, ja aiemmat näytöt piilotetaan"
       }
     },
     "amounts": {
@@ -13092,6 +13168,7 @@
       "manager_restart": "Käynnistetään Bragnan uudelleen",
       "manager_uninstall": "Poistetaan palvelimen osaa",
       "manager_update": "Bragnanin päivitys",
+      "mcp_events": "Kysytään yhdistetyiltä palveluilta, mitä uutta",
       "memory_embed": "Valmistellaan muistihakua",
       "memory_ingest": "Luetaan tiedostoa muistia varten",
       "memory_install_model": "Asennetaan muistihakumalli",

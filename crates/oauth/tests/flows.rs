@@ -486,6 +486,8 @@ async fn mcp_discovery_refuses_what_it_cannot_use_safely() {
     let document = discovery::client_document(&public).unwrap();
     assert_eq!(document["client_id"], client.client_id);
     assert_eq!(document["redirect_uris"], json!([public.redirect_uri]));
+    assert_eq!(document["token_endpoint_auth_method"], "none");
+    assert_eq!(document["application_type"], "web");
 
     // A server on a private network that was not allowed is never contacted.
     let closed = clients(&fake, &[]);
@@ -500,4 +502,48 @@ async fn mcp_discovery_refuses_what_it_cannot_use_safely() {
         discovery::discover(&c, &fake_issuer).await,
         Err(Failure::NotOAuth)
     ));
+}
+
+#[tokio::test]
+async fn an_answer_from_another_server_is_refused() {
+    let db = fresh_db().await;
+    let env = envelope();
+    let fake = testing::start(Options {
+        names_itself: true,
+        ..Options::default()
+    })
+    .await;
+    let server = protected_server(&fake).await;
+    let c = clients(&fake, &[&origin(&server)]);
+    let ada = seed(&db, "ada@example.test").await;
+    for (iss, taken) in [
+        (Some("https://evil.example"), false),
+        (None, false),
+        (Some(fake.issuer.as_str()), true),
+    ] {
+        let found = discovery::discover(&c, &server).await.unwrap();
+        let client = discovery::register(&c, &found).await.unwrap();
+        let start = flow::Start {
+            provider: Provider::Mcp,
+            purpose: Purpose::Mcp,
+            target_id: None,
+            connection_id: None,
+            extra: json!({}),
+            login_hint: None,
+        };
+        let sign_in = flow::McpSignIn {
+            server: found,
+            client,
+            name: "Notes".into(),
+        };
+        let url = flow::begin(&db, &env, &c, ada, start, Some(sign_in))
+            .await
+            .unwrap();
+        let back = fake.consent(&url).await;
+        let done =
+            flow::complete_from(&db, &env, &c, ada, &back["state"], iss, Some(&back["code"]), None).await;
+        assert_eq!(done.is_ok(), taken, "{iss:?}");
+    }
+    let asked = fake.log().iter().filter(|l| l.starts_with("token")).count();
+    assert_eq!(asked, 1, "the code of the others went nowhere");
 }

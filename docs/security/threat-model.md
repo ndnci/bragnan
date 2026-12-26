@@ -614,7 +614,21 @@ An app holding an API token tries to do more over MCP than the person allowed.
   (only their names are); its error output is neither logged nor shown, since it may echo them.
 - A program has no network unless the instance allows code with internet access and the person
   turned it on; it then reaches only the egress proxy's allowlist (ADR-0026). Requests from a
-  program to Bragnan are refused except `ping`: no sampling, roots or elicitation.
+  program to Bragnan are refused except `ping`: no sampling and no roots.
+- A server may ask the person something during a call (ADR-0164), to obtain a password or to send them to a page.
+  The card names the server and says that the answer goes there and that no password belongs in it; its words are shown as text;
+  a page has to be `https`, is shown with its whole address and is never opened by itself. Only the
+  person answers: neither the assistant, nor a helper, nor a chat can. The number of questions is limited, and an answer is
+  forgotten once it was used.
+- The page of a server under an answer (ADR-0165) is a program of somebody else. It is served in a sandbox without an origin,
+  under a policy that allows only the public sites its server declared, and gets the result of one call, nothing of the
+  conversation. Through the messages it sends, it can only: call the tools of its own server that the person accepted, under their
+  rules and with their yes; write in the message box, without sending; ask to open an address that is shown whole.
+- What a server says of its events (ADR-0166) can be written by anybody who can make something happen there: a customer, a
+  stranger. A run started by one counts as having read outside content from its first step, so that its outgoing actions
+  ask first (ADR-0039). Bragnan asks the server; the server is given no address to send to. The size and the number of
+  events, and how often it is asked, are limited whatever it says.
+- Who answers a sign-in is compared with the server the person was sent to, before the code goes anywhere (RFC 9207).
 - Bragnan's endpoint accepts bearer tokens only, refuses foreign `Origin` headers, and offers only
   tools the policy allows without asking for that person (read tools only for a read-only token).
   Every call is checked again, runs as an `mcp` run and is audited; the kill switch stops it.

@@ -10,6 +10,9 @@
 //! Similar calls of one turn ask together (ADR-0117): they share a batch, that one answer settles, and
 //! the run goes on once none of them waits any more. An answer can cover the same kind of request for
 //! longer ([`Remember`], [`grants`]).
+//!
+//! A service may also ask the person something in the middle of a call (ADR-0164). The question waits here
+//! like an approval, and [`reply`] answers it; the call is then made again with the answer.
 
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_core::ids::new_id;
@@ -24,7 +27,9 @@ use crate::autonomy;
 use crate::grants::{self, Kind, Reach};
 use crate::policy::{self, Decision, Origin, Rule};
 use crate::protocol::{EventType, RunStatus};
-use crate::tools::{Risk, Shown, Tool, ToolCtx, ToolDef};
+use bragnan_mcp::modern::{self, Answers, Asks};
+
+use crate::tools::{Risk, ServerAsks, Shown, Tool, ToolCtx, ToolDef};
 use crate::{RUN_QUEUE, events, runs};
 
 pub const APPROVAL_TTL: Duration = Duration::hours(24);
@@ -75,6 +80,8 @@ pub struct Approval {
     pub batch_id: Uuid,
     /// The request keeps asking for addresses, and cannot search the web here.
     pub search_missing: bool,
+    /// What a service asks, instead of an approval: answered by [`reply`].
+    pub question: Option<sqlx::types::Json<Asks>>,
     #[serde(with = "time::serde::rfc3339")]
     pub expires_at: OffsetDateTime,
     #[serde(with = "time::serde::rfc3339::option")]
@@ -86,7 +93,7 @@ pub struct Approval {
 impl Approval {
     /// Whether the answer may count for longer than this call. A critical one asks every time.
     pub fn can_remember(&self) -> bool {
-        self.risk != Risk::Critical.as_str()
+        self.risk != Risk::Critical.as_str() && self.question.is_none()
     }
 
     /// What it has in common with others.
@@ -100,8 +107,8 @@ impl Approval {
 
 const COLUMNS: &str =
     "id, run_id, step_id, tool, tool_call_id, risk, summary, shown, arguments, status::text AS status,
-     remember, reason, site, coalesce(batch_id, id) AS batch_id, search_missing, expires_at, decided_at,
-     created_at";
+     remember, reason, site, coalesce(batch_id, id) AS batch_id, search_missing, question, expires_at,
+     decided_at, created_at";
 
 /// How long an approval answer counts for.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -459,6 +466,12 @@ async fn request(
     if batch.is_none() {
         notify_pending(tx, scope, &approval, def.title).await?;
     }
+    expire_later(tx, scope, &approval).await?;
+    Ok(approval)
+}
+
+/// Lets the run finish by itself if nobody answers.
+async fn expire_later(tx: &mut Tx, scope: Scope, approval: &Approval) -> Result<(), Error> {
     let job = NewJob::new(
         RUN_QUEUE,
         EXPIRE_JOB_KIND,
@@ -470,10 +483,153 @@ async fn request(
         .map_err(Error::internal)?,
     )
     .tenant(scope.tenant_id)
-    .run_at(expires_at)
+    .run_at(approval.expires_at)
     .idempotency_key(format!("approval-expire:{}", approval.id));
     Queue::enqueue_in(tx, job).await?;
+    Ok(())
+}
+
+// ── Questions of a service ─────────────────────────────────────────────────────────────────────
+
+/// Times a service may ask something during one call.
+pub const MAX_ROUNDS: usize = 5;
+
+/// What a service asked during a call so far.
+#[derive(Debug, PartialEq)]
+pub enum Asked {
+    Nothing,
+    Waiting,
+    /// The last answer, and how many times it asked.
+    Answered(Answers, usize),
+    Declined,
+    Expired,
+}
+
+fn question_id(call_id: &str, round: usize) -> String {
+    format!("{call_id}#q{round}")
+}
+
+type LastQuestion = (String, Option<Value>, Option<String>);
+
+/// Where the questions of a call are.
+pub async fn asked(tx: &mut Tx, run_id: Uuid, call_id: &str) -> Result<Asked, Error> {
+    let rows: Vec<LastQuestion> = sqlx::query_as(
+        "SELECT status::text, reply, server_state FROM approvals
+          WHERE run_id = $1 AND question IS NOT NULL AND starts_with(tool_call_id, $2)
+          ORDER BY created_at DESC, id DESC",
+    )
+    .bind(run_id)
+    .bind(format!("{call_id}#q"))
+    .fetch_all(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    let rounds = rows.len();
+    let Some((status, reply, state)) = rows.into_iter().next() else {
+        return Ok(Asked::Nothing);
+    };
+    Ok(match (status.as_str(), reply) {
+        ("pending", _) => Asked::Waiting,
+        ("approved", Some(Value::Object(responses))) => Asked::Answered(Answers { responses, state }, rounds),
+        // Its answer was used and forgotten already: the call starts over.
+        ("approved", _) => Asked::Nothing,
+        ("denied", _) => Asked::Declined,
+        _ => Asked::Expired,
+    })
+}
+
+/// Asks the person what a service wants to know during a call. `round`: from 1.
+pub async fn question(
+    tx: &mut Tx,
+    scope: Scope,
+    run_id: Uuid,
+    step_id: Uuid,
+    def: &ToolDef,
+    (call_id, round): (&str, usize),
+    wants: &ServerAsks,
+) -> Result<Approval, Error> {
+    let said: Vec<String> = wants
+        .asks
+        .questions
+        .iter()
+        .map(|q| match &q.url {
+            Some(url) => format!("{} ({url})", q.message),
+            None => q.message.clone(),
+        })
+        .collect();
+    let summary = cut(format!("{}: {}", wants.asks.server, said.join("\n")), 1900);
+    let id = new_id();
+    let approval = sqlx::query_as::<_, Approval>(sqlx::AssertSqlSafe(format!(
+        "INSERT INTO approvals (id, tenant_id, user_id, run_id, step_id, tool, tool_call_id, risk, summary, expires_at, batch_id, question, server_state)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $1, $11, $12) RETURNING {COLUMNS}"
+    )))
+    .bind(id)
+    .bind(scope.tenant_id)
+    .bind(scope.user_id)
+    .bind(run_id)
+    .bind(step_id)
+    .bind(def.name)
+    .bind(question_id(call_id, round))
+    .bind(def.risk.as_str())
+    .bind(&summary)
+    .bind(OffsetDateTime::now_utc() + APPROVAL_TTL)
+    .bind(sqlx::types::Json(&wants.asks))
+    .bind(&wants.state)
+    .fetch_one(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    events::append(
+        tx,
+        scope.tenant_id,
+        run_id,
+        Some(step_id),
+        EventType::ApprovalRequested,
+        json!({ "approval_id": approval.id, "tool": def.name, "title": def.title, "risk": def.risk.as_str(),
+                "summary": summary, "expires_at": approval.expires_at.unix_timestamp(), "can_remember": false,
+                "reason": null, "site": null, "batch_id": approval.batch_id, "search_missing": false,
+                "shown": [], "question": wants.asks }),
+    )
+    .await?;
+    notify_pending(tx, scope, &approval, def.title).await?;
+    expire_later(tx, scope, &approval).await?;
     Ok(approval)
+}
+
+/// The person's answer to what a service asked: for each question, by its key, the values of its fields.
+/// Saying no is [`answer`], as for an approval.
+pub async fn reply(db: &Db, scope: Scope, id: Uuid, given: &Value) -> Result<Approval, Error> {
+    let mut tx = db.scoped(scope).await?;
+    let current = waiting(&mut tx, id).await?;
+    let Some(asks) = &current.question else {
+        return Err(Error::field("reply", "invalid"));
+    };
+    let responses =
+        modern::accepted(&asks.0.questions, given).map_err(|(field, code)| Error::field(&field, code))?;
+    let settled = sqlx::query_as::<_, Approval>(sqlx::AssertSqlSafe(format!(
+        "UPDATE approvals SET status = 'approved', remember = 'once', decided_at = now(), reply = $2
+          WHERE id = $1 RETURNING {COLUMNS}"
+    )))
+    .bind(id)
+    .bind(Value::Object(responses))
+    .fetch_one(&mut *tx)
+    .await
+    .map_err(db_err)?;
+    requeue(&mut tx, scope, &settled, "approved").await?;
+    settle_notification(&mut tx, &settled).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(settled)
+}
+
+/// Forgets what was answered during a call that ended.
+pub async fn forget_replies(tx: &mut Tx, step_id: Uuid) -> Result<(), Error> {
+    sqlx::query(
+        "UPDATE approvals SET reply = NULL, server_state = NULL
+          WHERE step_id = $1 AND question IS NOT NULL AND status <> 'pending'",
+    )
+    .bind(step_id)
+    .execute(&mut **tx)
+    .await
+    .map(|_| ())
+    .map_err(db_err)
 }
 
 /// Tells the person that a request waits for them, in their language.
@@ -489,8 +645,18 @@ async fn notify_pending(tx: &mut Tx, scope: Scope, a: &Approval, action: &str) -
         bragnan_notify::New {
             user_id: scope.user_id,
             kind: "approval.requested",
-            title: t.approval_title.into(),
-            body: Some(bragnan_notify::text::fill(t.approval_body, &[("action", action)])),
+            title: match &a.question {
+                Some(asks) => bragnan_notify::text::fill(t.question_title, &[("name", &asks.0.server)]),
+                None => t.approval_title.into(),
+            },
+            body: Some(match &a.question {
+                Some(asks) => asks
+                    .0
+                    .questions
+                    .first()
+                    .map_or_else(String::new, |q| q.message.clone()),
+                None => bragnan_notify::text::fill(t.approval_body, &[("action", action)]),
+            }),
             subject: json!({ "kind": "approval", "id": a.id, "run_id": a.run_id }),
             priority: bragnan_notify::Priority::High,
             group_key: Some("approval.requested".into()),
@@ -614,22 +780,13 @@ pub async fn decide(
     answer(db, scope, id, said, def).await
 }
 
-/// The user's answer. Only the user can call this (API, user session); never a tool. It also settles
-/// the other requests it covers: those asked at the same time, those of a kind it allows for longer.
-/// `def`: the tool, when it still exists; "always" writes no rule without it.
-pub async fn answer(
-    db: &Db,
-    scope: Scope,
-    id: Uuid,
-    said: Answer,
-    def: Option<&ToolDef>,
-) -> Result<Approval, Error> {
-    let mut tx = db.scoped(scope).await?;
+/// The one to answer, locked. Refused when it was answered already, or too late.
+async fn waiting(tx: &mut Tx, id: Uuid) -> Result<Approval, Error> {
     let current = sqlx::query_as::<_, Approval>(sqlx::AssertSqlSafe(format!(
         "SELECT {COLUMNS} FROM approvals WHERE id = $1 FOR UPDATE"
     )))
     .bind(id)
-    .fetch_optional(&mut *tx)
+    .fetch_optional(&mut **tx)
     .await
     .map_err(db_err)?
     .ok_or_else(Error::not_found)?;
@@ -641,6 +798,25 @@ pub async fn answer(
     }
     if current.expires_at <= OffsetDateTime::now_utc() {
         return Err(Error::new(ErrorKind::Conflict, "This request has expired."));
+    }
+    Ok(current)
+}
+
+/// The user's answer. Only the user can call this (API, user session); never a tool. It also settles
+/// the other requests it covers: those asked at the same time, those of a kind it allows for longer.
+/// `def`: the tool, when it still exists; "always" writes no rule without it.
+pub async fn answer(
+    db: &Db,
+    scope: Scope,
+    id: Uuid,
+    said: Answer,
+    def: Option<&ToolDef>,
+) -> Result<Approval, Error> {
+    let mut tx = db.scoped(scope).await?;
+    let current = waiting(&mut tx, id).await?;
+    // A question is not answered by a yes.
+    if said.approve && current.question.is_some() {
+        return Err(Error::field("reply", "required"));
     }
     let remember = if said.approve {
         said.remember
@@ -664,7 +840,7 @@ pub async fn answer(
     }
     let others: Vec<Approval> = sqlx::query_as(sqlx::AssertSqlSafe(format!(
         "SELECT {COLUMNS} FROM approvals a
-          WHERE status = 'pending' AND expires_at > now() AND id <> $1 AND risk <> 'critical'
+          WHERE status = 'pending' AND expires_at > now() AND id <> $1 AND risk <> 'critical' AND question IS NULL
             AND (($2 AND batch_id = $3)
                  OR ($4 AND reason IS NOT DISTINCT FROM $5 AND ($5 IS NOT DISTINCT FROM $6 OR tool = $7)
                      AND ($8 OR EXISTS (SELECT 1 FROM runs r

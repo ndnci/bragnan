@@ -6,6 +6,7 @@ import type { Shown } from "@bragnan/client/asked";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { picturesUnseen, type PicturesUnseen } from "@bragnan/client/modelTrouble";
+import { readAsks, type ServerAsks } from "@bragnan/client/question";
 import type { PlanStep } from "@bragnan/client/stages";
 import { findPlace, type GuideStep } from "./guide";
 import { LiveSource } from "./liveSource";
@@ -42,6 +43,8 @@ export interface PendingApproval {
   risk: "low" | "sensitive" | "critical";
   summary: string;
   canRemember: boolean;
+  /** What a connected service asks, instead of an approval (ADR-0164). */
+  question: ServerAsks | null;
   /** `outside_content` or `unknown_address` when asked because of what the request read (ADR-0039). */
   reason: string | null;
   /** The site it wants to open, for `unknown_address`. */
@@ -439,6 +442,7 @@ export function useRunStream(runId: string, { fresh = false, quiet = false } = {
         risk?: PendingApproval["risk"];
         summary?: string;
         can_remember?: boolean;
+        question?: unknown;
         reason?: string | null;
         site?: string | null;
         batch_id?: string;
@@ -455,6 +459,7 @@ export function useRunStream(runId: string, { fresh = false, quiet = false } = {
         summary: p.summary ?? "",
         shown: p.shown ?? [],
         canRemember: p.can_remember ?? false,
+        question: readAsks(p.question),
         reason: p.reason ?? null,
         site: p.site ?? null,
         batchId: p.batch_id ?? p.approval_id,

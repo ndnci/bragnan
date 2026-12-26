@@ -109,16 +109,21 @@ pub struct CallbackQuery {
     pub code: Option<String>,
     /// Set by the service when the person cancelled or it refused.
     pub error: Option<String>,
+    /// Who the service says it is (RFC 9207).
+    pub iss: Option<String>,
 }
 
 /// The document that describes this instance to the services that read it instead of registering it (MCP
 /// authorization, client ID metadata documents). Public, and it holds no secret.
 #[utoipa::path(get, operation_id = "oauthClientDocument", path = "/api/v1/oauth/client.json", tag = "oauth",
     responses((status = 200, body = Object), (status = 404, body = Problem, description = "The instance has no https address")))]
-pub async fn client_document(State(state): State<AppState>) -> ApiResult<Json<serde_json::Value>> {
-    Ok(Json(
-        bragnan_oauth::discovery::client_document(&state.oauth).ok_or_else(Error::not_found)?,
-    ))
+pub async fn client_document(State(state): State<AppState>) -> ApiResult<Response> {
+    let document = bragnan_oauth::discovery::client_document(&state.oauth).ok_or_else(Error::not_found)?;
+    Ok((
+        [(axum::http::header::CACHE_CONTROL, "public, max-age=3600")],
+        Json(document),
+    )
+        .into_response())
 }
 
 /// Where services send the browser back. Always answers with a redirect into the web app; the
@@ -143,12 +148,13 @@ pub async fn callback(
         return back("connections", Failure::Expired.code());
     };
     let scope = ctx.scope();
-    let done = flow::complete(
+    let done = flow::complete_from(
         &state.db,
         &state.envelope,
         &state.oauth,
         scope,
         &st,
+        q.iss.as_deref(),
         q.code.as_deref(),
         q.error.as_deref(),
     )

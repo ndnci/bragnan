@@ -11,6 +11,7 @@ import {
   IconShieldQuestion,
 } from "@tabler/icons-react";
 import { whatIsAsked, type Shown } from "@bragnan/client/asked";
+import type { ServerAsks } from "@bragnan/client/question";
 import { useTranslations } from "next-intl";
 import { useId, useState, type ReactNode } from "react";
 import { useCan } from "@/lib/access";
@@ -22,6 +23,7 @@ import { CodeBlock } from "../answer/CodeBlock";
 import { AnswerMenu } from "../AnswerMenu";
 import { InfoBadge } from "../Explain";
 import { useNotify } from "../panels/ui";
+import { ServerQuestion } from "./ServerQuestion";
 
 /** What the card needs of a request for approval, wherever it comes from. */
 export interface Asked {
@@ -33,8 +35,22 @@ export interface Asked {
   /** What to show, one thing after the other; empty when `summary` says everything. */
   shown: Shown[];
   canRemember: boolean;
+  /** What a connected service asks, instead of an approval. */
+  question: ServerAsks | null;
   reason: string | null;
   searchMissing: boolean;
+}
+
+/** What waits for the person: an action to allow, or a question of a connected service. */
+export function ApprovalCard(props: Parameters<typeof ActionCard>[0]) {
+  const [first] = props.asked;
+  if (first.question)
+    return (
+      <ServerQuestion key={first.id} id={first.id} asks={first.question}>
+        {props.children}
+      </ServerQuestion>
+    );
+  return <ActionCard {...props} />;
 }
 
 /**
@@ -42,7 +58,7 @@ export interface Asked {
  * time are answered at once, or one by one. "Allow" is about them; its arrow allows everything of
  * the same kind for longer (ADR-0117).
  */
-export function ApprovalCard({
+function ActionCard({
   asked,
   onLive,
   children,

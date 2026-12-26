@@ -79,7 +79,7 @@ use crate::tools::builtin::{DELEGATE, FIND_TOOLS, UPDATE_PLAN};
 use crate::tools::files::READ_FILE;
 use crate::tools::research::{RESEARCH_MODE, SHARE_PROGRESS};
 use crate::tools::web::WEB_SEARCH;
-use crate::tools::{Effect, Registry, Risk, Tool, ToolCtx, ToolDef};
+use crate::tools::{Effect, Registry, Risk, Tool, ToolCtx, ToolDef, ToolError};
 use crate::usage::{self, CallRecord, CallUsage, Hold};
 use crate::{RUN_JOB_KIND, events, providers, routing, toolset, turns};
 use bragnan_memory::embed::SharedEmbedder;
@@ -1085,7 +1085,9 @@ pub async fn execute_with_files(
         // Each turn found one more model without tools; the last one ends the request, whatever happens.
         for left in (0..WITHOUT_TOOLS_TRIES).rev() {
             let may_again = left > 0;
-            match work(
+            // The work of a request is one inside the other (a turn, its calls, one call, its helpers), and each
+            // holds all the state of what it waits for. Boxed at each level, or the stack of a thread is too small.
+            let work = Box::pin(work(
                 db,
                 env,
                 mode,
@@ -1098,9 +1100,8 @@ pub async fn execute_with_files(
                 &stop,
                 before,
                 may_again,
-            )
-            .await?
-            {
+            ));
+            match work.await? {
                 Worked::Done => break,
                 Worked::Again(b) => before = Some(b),
             }
@@ -1519,7 +1520,7 @@ async fn work(
         thought: Thought::new(run.thinking(), mode),
     };
     let answering = async {
-        let end = agent.run(&run).await;
+        let end = Box::pin(agent.run(&run)).await;
         // What it worked is kept, whatever happens next.
         runs::set_worked(db, scope, run.id, clock.worked_ms())
             .await
@@ -2428,7 +2429,7 @@ impl AgentLoop<'_> {
 
             let pending = pending_calls(&transcript);
             if !pending.is_empty() {
-                match self.process_calls(run, &transcript, pending).await? {
+                match Box::pin(self.process_calls(run, &transcript, pending)).await? {
                     CallsOutcome::Results(msg, stop) => {
                         turns::push(self.db, self.scope, run.id, &msg)
                             .await
@@ -2516,7 +2517,7 @@ impl AgentLoop<'_> {
                 (specs, self.full_messages(transcript))
             };
             let light = self.on_light_model();
-            let turn = match self.call_model(run, messages, specs, title).await? {
+            let turn = match Box::pin(self.call_model(run, messages, specs, title)).await? {
                 Ok(t) => t,
                 Err(end) => return Ok(end),
             };
@@ -3726,8 +3727,16 @@ impl AgentLoop<'_> {
                             }
                             None => {
                                 let _slot = slots.acquire().await.ok();
-                                self.run_call(run, offered, id, name, (*arguments).clone(), later, asked)
-                                    .await
+                                Box::pin(self.run_call(
+                                    run,
+                                    offered,
+                                    id,
+                                    name,
+                                    (*arguments).clone(),
+                                    later,
+                                    asked,
+                                ))
+                                .await
                             }
                         }
                     }
@@ -4003,7 +4012,7 @@ impl AgentLoop<'_> {
             decision,
             reason,
             granted,
-        } = self.judge(run, tool.as_ref(), &def, &ctx, &args).await?;
+        } = Box::pin(self.judge(run, tool.as_ref(), &def, &ctx, &args)).await?;
         // What was answered to this very call wins over what was allowed since for the others like it.
         let decision = match decision {
             Decision::Allow if self.was_refused(run, call_id).await? => Decision::Ask,
@@ -4098,6 +4107,46 @@ impl AgentLoop<'_> {
                 }
             }
         }
+        // What the service asked the person during this call, and the answer (ADR-0164).
+        let asked_before = {
+            let mut tx = self.db.scoped(self.scope).await.map_err(retry)?;
+            let asked = approvals::asked(&mut tx, run.id, call_id).await.map_err(retry)?;
+            tx.commit().await.map_err(retry_db)?;
+            asked
+        };
+        let (answers, rounds) = match asked_before {
+            approvals::Asked::Nothing => (None, 0),
+            approvals::Asked::Answered(answers, rounds) => (Some(answers), rounds),
+            approvals::Asked::Waiting => return self.park_for_approval(run).await,
+            approvals::Asked::Declined => {
+                return self
+                    .finish_call(
+                        run,
+                        step.id,
+                        StepStatus::Cancelled,
+                        "You declined to answer.",
+                        error_record(
+                            "The service asked the user something, and the user declined to answer. The \
+                             action was not done.",
+                        ),
+                    )
+                    .await;
+            }
+            approvals::Asked::Expired => {
+                return self
+                    .finish_call(
+                        run,
+                        step.id,
+                        StepStatus::Cancelled,
+                        "No answer was given in time; not done.",
+                        error_record(
+                            "The service asked the user something, and there was no answer in time. The \
+                             action was not done.",
+                        ),
+                    )
+                    .await;
+            }
+        };
         if step.status == StepStatus::WaitingUser {
             steps::set_status(self.db, self.scope, run.id, step.id, StepStatus::Running, None)
                 .await
@@ -4106,7 +4155,7 @@ impl AgentLoop<'_> {
 
         if def.name == DELEGATE {
             // A helper that stopped where it is leaves its step running: it goes on from there.
-            return match self.delegate(run, step.id, offered, &args, asked).await? {
+            return match Box::pin(self.delegate(run, step.id, offered, &args, asked)).await? {
                 Ok((status, summary, record)) => {
                     self.finish_call(run, step.id, status, &summary, record).await
                 }
@@ -4151,9 +4200,14 @@ impl AgentLoop<'_> {
 
         // What waits for a place says so with its step, and when it has it.
         let (told, mut heard) = tokio::sync::mpsc::unbounded_channel();
+        let answered = answers.is_some();
+        let call = match answers {
+            Some(answers) => tool.call_answered(ctx, args, answers),
+            None => tool.call(ctx, args),
+        };
         let mut calling = pin!(tokio::time::timeout(
             def.timeout,
-            bragnan_sandbox::waiting::listened(told, tool.call(ctx, args)),
+            bragnan_sandbox::waiting::listened(told, call),
         ));
         let mut waits: Option<Blocked> = None;
         let mut since = OffsetDateTime::now_utc();
@@ -4188,7 +4242,33 @@ impl AgentLoop<'_> {
                 r = &mut calling => break r,
             }
         };
+        if answered {
+            let mut tx = self.db.scoped(self.scope).await.map_err(retry)?;
+            approvals::forget_replies(&mut tx, step.id).await.map_err(retry)?;
+            tx.commit().await.map_err(retry_db)?;
+        }
         match outcome {
+            Ok(Err(ToolError::Asks(wants))) if self.can_ask && rounds < approvals::MAX_ROUNDS => {
+                // First, as for an approval: a step that waits without a question is called again, and the
+                // service did nothing yet.
+                steps::set_status(
+                    self.db,
+                    self.scope,
+                    run.id,
+                    step.id,
+                    StepStatus::WaitingUser,
+                    Some("Waiting for your answer."),
+                )
+                .await
+                .map_err(retry)?;
+                let mut tx = self.db.scoped(self.scope).await.map_err(retry)?;
+                let at = (call_id, rounds + 1);
+                approvals::question(&mut tx, self.scope, run.id, step.id, &def, at, &wants)
+                    .await
+                    .map_err(retry)?;
+                tx.commit().await.map_err(retry_db)?;
+                self.park_for_approval(run).await
+            }
             Ok(Ok(out)) => {
                 if !def.internal {
                     let mut tx = self.db.scoped(self.scope).await.map_err(retry)?;

@@ -1817,7 +1817,8 @@
       "old_excel": "Bu köhnə Excel faylıdır (.xls). Onu .xlsx olaraq yadda saxlayın, sonra yenidən cəhd edin.",
       "too_many_rows": "Bu vərəqdə cədvəlin saxlaya biləcəyindən daha çox sətir var ({$tableRows}).",
       "feature_off": "Burada söndürülmüşdür. Administrator onu İdarəetmə, Xüsusiyyətlər bölməsində yandıra bilər.",
-      "someone_else": "Bu tapşırıq başqa bir şəxsə məxsusdur."
+      "someone_else": "Bu tapşırıq başqa bir şəxsə məxsusdur.",
+      "asks_too_much": "Bu xidmət Bragnanın vermədiyi bir şey tələb edir."
     },
     "payload_too_large": "Bu icazə veriləndən daha böyükdür.",
     "demo": "Demonun bir hissəsi deyil: öz Bragnan-ınızda bu işləyir."
@@ -1970,6 +1971,38 @@
         "askAdmin": "İnzibatçı Qoşulmuş xidmətlər bölməsində birini seçə bilər.",
         "choose": "Axtarış xidməti seçin"
       }
+    },
+    "question": {
+      "title": "{server} sizdən bir şey soruşur",
+      "what": "Nə soruşur",
+      "who": "Bu sual {server} tərəfindən gəlir, qoşulduğunuz bir xidmətdir və cavabınız ora göndərilir. Heç vaxt şifrə və ya açar yazmayın.",
+      "open": "{site} saytını açın",
+      "pageHint": "Səhifənin tələb etdiyini edin, sonra buraya qayıdın və davam edin.",
+      "choose": "Seçin…",
+      "time": "Vaxt",
+      "send": "Göndərin",
+      "continue": "Davam edin",
+      "decline": "Cavab verməyin",
+      "answered": "Cavab göndərildi.",
+      "declined": "Cavab vermədiniz.",
+      "problem": {
+        "required": "Bu sahə məcburidir.",
+        "out_of_range": "Bu çox qısa, çox uzun və ya diapazondan kənardır.",
+        "invalid": "Bu dəyər etibarlı deyil."
+      }
+    },
+    "screen": {
+      "title": "{server} ekranı",
+      "sites": "{sites} saytlarından istifadə edə bilər",
+      "gone": "Burada bir ekran var idi. Geldiyi serverlə birlikdə yox oldu.",
+      "failed": "Bu ekran göstərilə bilmədi.",
+      "wants": "{server} ekranı “{tool}”dan istifadə etmək istəyir.",
+      "linkTitle": "Bu səhifəni açmaq istəyirsiniz?",
+      "opens": "{server} ekranı bu səhifəni yeni bir vərəqdə açmaq istəyir:",
+      "open": "Açın",
+      "linkDeclined": "Bu səhifəni açmadınız.",
+      "elsewhere": "{server} bu nəticəni öz ekranında göstərir, veb tətbiqində açılır.",
+      "openElsewhere": "Ekranı açın"
     },
     "fallback": "{from} cavab vermədi; {to} ({provider}) keçildi.",
     "light": "Sadə sorğu: yüngül model {model} tərəfindən cavablandı.",
@@ -4052,7 +4085,8 @@
       "github_issue": "GitHub issue dəyişdikdə",
       "github_comment": "GitHub-da şərh edildikdə",
       "table_row_added": "Cədvələ sətir əlavə edildikdə",
-      "table_value_set": "Cədvəlin sütunu dəyər qəbul etdikdə"
+      "table_value_set": "Cədvəlin sütunu dəyər qəbul etdikdə",
+      "mcp_event": "Qoşulmuş bir xidmətdə bir şey baş verdikdə"
     },
     "when": {
       "hourly": "{interval, plural, one {Hər saat} other {Hər # saat}} {minute} dəqiqəsində",
@@ -4063,7 +4097,9 @@
       "once": "Bir dəfə",
       "webhook": "İmzalanmış webhook-da",
       "manual": "Əllə",
-      "minutes": "{count, plural, one {Hər dəqiqə} other {Hər # dəqiqə}}"
+      "minutes": "{count, plural, one {Hər dəqiqə} other {Hər # dəqiqə}}",
+      "service": "{service} xidmətində “{event}” baş verdikdə",
+      "serviceGone": "Artıq qoşulmayan bir xidmətdə “{event}” baş verdikdə"
     },
     "concurrency": {
       "skip": "Hələ işləyirsə keç",
@@ -4385,6 +4421,33 @@
       "example": "Məsələn: mənə yalnız iş günlərində yaz və keçən həftənin qiymətini əlavə et.",
       "send": "Bragnana soruş",
       "noModel": "Əvvəlcə bir model qoşun: Bragnanın cavab vermək üçün birinə ehtiyacı var."
+    },
+    "service": {
+      "service": "Xidmət",
+      "chooseService": "Bir xidmət seçin",
+      "connect": "Bir xidmətə qoşulun",
+      "event": "Orada nə baş verir",
+      "chooseEvent": "Nə baş verdiyini seçin",
+      "asking": "{service} soruşulur…",
+      "required": "Birini seçin.",
+      "hint": "Bragnan xidmətdən mütəmadi olaraq nə yenilik olduğunu soruşur və bundan sonra hər hadisə üçün bir dəfə başlayır. Xidmətin dedikləri işlənəcək məlumatlardır: heç vaxt sizin sorğunuz sayılmaz.",
+      "silent": "{service} içində nə baş verdiyini demir, buna görə avtomatlaşdırma başlada bilməz. Bunu deyə bilən xidmətlər sənədlərində “MCP Hadisələri” altında qeyd olunur.",
+      "notAnswering": "{service} içində nə baş verdiyini demədi",
+      "obstacles": {
+        "only_sent": "Avtomatlaşdırma başlada bilməz: xidmət onu internetdəki bir ünvana göndərir və soruşula bilməz.",
+        "arguments": "Avtomatlaşdırma başlada bilməz: burada heç bir sahənin saxlaya bilməyəcəyi təfərrüatlar tələb edir."
+      },
+      "errors": {
+        "no_events": "Bu xidmət artıq içində nə baş verdiyini demir.",
+        "no_event": "Bu xidmət bu hadisəni elan etmir.",
+        "arguments": "Verilən təfərrüatlar xidmətin istədikləri deyil."
+      },
+      "gone": "Xidmət silindi",
+      "goneInfo": "Bu avtomatlaşdırmanın izlədiyi xidmət artıq qoşulmayıb, buna görə heç nə onu başlatmır. Başqa birini seçmək üçün avtomatlaşdırmanı açın.",
+      "off": "Xidmət söndürüldü",
+      "offInfo": "{service} Mənim Bragnan, Digər tətbiqlər bölməsində söndürülüb: yenidən açılana qədər bu avtomatlaşdırma başlamaz.",
+      "noAnswer": "Xidmətdən cavab yoxdur",
+      "againInfo": "Bragnan təkrar soruşur, getdikcə daha az, sonra avtomatlaşdırmanı dayandırır və sizə xəbər verir."
     }
   },
   "files": {
@@ -8368,6 +8431,10 @@
     "readOnlyInfo": "Yalnız məlumatları axtarır, ona görə də sizdən soruşmadan işləyir.",
     "changesInfo": "Digər tətbiqdə şeyləri dəyişə bilər, ona görə də əvvəlcə sizdən soruşur.",
     "destructiveInfo": "Şeyləri silə və ya üzərinə yaza bilər, ona görə də hər dəfə sizdən soruşur.",
+    "screen": "Ekran ilə",
+    "screenInfo": "Onun nəticəsi bu serverin bir səhifəsində, cavabın altında göstərilir. Həmin səhifə Bragnandan ayrı saxlanılır: o, yalnız bu nəticəni alır.",
+    "screenOnly": "Onun ekranları üçün",
+    "screenOnlyInfo": "Yalnız bu serverin ekranları ondan istifadə edir. Köməkçiniz onu görmür.",
     "statusInfo": {
       "ok": "Server cavab verir və köməkçiniz onun alətlərindən istifadə edə bilər.",
       "review": "Server alətlərini dəyişdi. Aşağıdakı dəyişikliklərə baxın və qəbul edin, ya yox.",
@@ -10915,6 +10982,7 @@
       "github_repos": "GitHub depolarını siyahıla",
       "github_search": "GitHub-da kod axtar",
       "list_automations": "Avtomatlaşdırmaları siyahıla",
+      "list_service_events": "Xidmətlərin hadisələrini siyahıya al",
       "list_reminders": "Xatırlatmaları siyahıla",
       "list_tasks": "Tapşırıqları siyahıla",
       "mail_draft": "E-poçt qaralaması yaz",
@@ -11065,6 +11133,7 @@
       "github_repos": "Bragnan-a açdığınız repozitoriyaları siyahılayır.",
       "github_search": "Repozitoriyanın kodunu axtarır.",
       "list_automations": "Avtomatlaşdırmalarınızı oxuyur: onları nəyin başlatdığı və növbəti dəfə nə vaxt işləyəcəkləri.",
+      "list_service_events": "Qoşulmuş xidmətlərinizdən onlarda nə baş verə biləcəyini soruşur ki, avtomatlaşdırma bundan başlaya bilsin.",
       "list_reminders": "Gələcək xatırlatmalarınızı və onların nə qədər tez-tez təkrarlandığını oxuyur.",
       "list_tasks": "Tapşırıqlarınızı və paylaşılanları siyahı, tarix və ya statusa görə oxuyur.",
       "mail_draft": "E-poçt yazır və onu qaralamalarınızda saxlayır; heç nə göndərilmir.",
@@ -11179,7 +11248,7 @@
       "card_issue": "Qoşduğunuz kart verənində virtual kart yaradır, tək bir saytda tək bir satınalma üçün, məbləği ilə məhdudlaşdırılmışdır. Model nömrəni heç vaxt görmür və kart satınalmadan sonra öz-özünə bağlanır. Satınalma qaydalarınızdan biri saytı və məbləği əhatə etmədikdə, siz təsdiq edirsiniz.",
       "change_setting": "İstədiyiniz zaman parametrlərinizdən birini dəyişir: mövzu, dil, saat qurşağı, ad, səs, bildirişlər, sakit saatlar, brauzerin şəkilləri. Hesabınızı, şifrənizi və bu icazələri qoruyan şeylər heç vaxt bu yolla dəyişdirilə bilməz.",
       "confirm_credential": "Qeydiyyatın necə keçdiyini bildirir: işlədisə yeni giriş anbarınızda qalır, sayt rədd etdisə silinir.",
-      "create_automation": "Siz olmadan baş verən bir şey qurur: cədvəl əsasında, bir tarixdə bir dəfə və ya tapşırıq yaradıldıqda, tamamlandıqda və ya təyin edildikdə. Sonra Bragnandan bir şey soruşa, tapşırıq əlavə edə və ya sizə xəbər verə bilər. Hər avtomatlaşdırmanı başlamazdan əvvəl təsdiq edirsiniz.",
+      "create_automation": "Siz olmadan baş verən bir şeyi qurur: cədvəl üzrə, bir tarixdə bir dəfə, tapşırıq yaradıldıqda, tamamlandıqda və ya təyin edildikdə, və ya qoşduğunuz bir xidmətdə nə isə baş verdikdə. Daha sonra Bragnandan bir şey soruşa, tapşırıq əlavə edə və ya sizə bildiriş göndərə bilər. Hər bir avtomatlaşdırmanı başlamazdan əvvəl təsdiqləyirsiniz.",
       "set_morning_brief": "Səhər brifinqinin vaxtını və günlərini, nəyə baxdığını (təqvim, tapşırıqlar, xatırlatmalar, e-poçt, Bragnanın gələn qutusu) və daha nə istəsəniz, ya da onu dayandırır. Hər şəxs üçün bir var. Hər dəyişikliyi tətbiq etməzdən əvvəl təsdiq edirsiniz və hər brifinq modelinizə edilən sorğudur. O, heç vaxt brifinqinizi və ya onun tarixçəsini silmir: bunu onun ekranında edirsiniz.",
       "create_automation_script": "Sizin üçün bir şeyi izləyən kiçik proqram yazır, məsələn qiymət, stok və ya yeni iş təklifləri və cədvəl üzrə öz-özünə işləyir. Təcrid olunmuş şəkildə işləyir və yalnız siyahıdakı saytlara çatır. Proqramı oxuyursunuz və işə düşməzdən əvvəl təsdiq edirsiniz.",
       "create_credential": "Saytda yeni hesab hazırlayır: serverdə güclü şifrə yaradır və girişi anbarınızda saxlayır. Model şifrəni heç vaxt görmür; onu yalnız həmin saytda doldurula bilər.",
@@ -11215,6 +11284,7 @@
       "github_repos": "Bragnana açdığınız GitHub repozitoriyalarını siyahıya alır: ad, əsas branch, özəl və ya ictimai və dəyişikliklərin mümkün olub-olmaması. Başqa heç bir repozitoriya oxuna və ya dəyişdirilə bilməz.",
       "github_search": "Repozitoriyalarınızdan birinin kodunu, əsas branch-də axtarır. Çox böyük fayllar buraxılır və GitHub onu dəqiqədə təxminən on axtarışla məhdudlaşdırır.",
       "list_automations": "Avtomatlaşdırmalarınızı oxuyur: hər birini nə başladır, nə edir, dayandırılıb-dayandırılmadığı və növbəti dəfə nə vaxt işləyəcəyi.",
+      "list_service_events": "Qoşduğunuz xidmətlərdən (MCP) onlarda nə baş verə biləcəyini, məsələn, yeni bir hadisə və ya yeni bir sifariş, və hər bir hadisənin nə bilmək istədiyini soruşur ki, avtomatlaşdırma ondan başlaya bilsin. O, heç nə oxumur və dəyişdirmir, və o xidmətə verdiyiniz icazədən başqa heç nə göndərmir.",
       "list_reminders": "Gələcək xatırlatmalarınızı oxuyur, ilk növbədə növbətini, hər birinin nə qədər tez təkrarlandığını.",
       "list_tasks": "Tapşırıqlarınızı və məkanlarınızda paylaşılanları oxuyur: başqalarını istəməsəniz açıq olanları, sözlər, siyahı, tarix və ya statusa görə.",
       "mail_draft": "Yeni e-poçt və ya cavab yazır və onu poçt qutunuzun qaralamalarında qoyur, özünüzün nəzərdən keçirməyiniz və göndərməyiniz üçün. Heç nə göndərilmir.",
@@ -12239,6 +12309,12 @@
         "about": "Köməkçi insanların ona buraxdığı tapşırıqları özü başlayır, hər bir şəxs üçün bir-bir, və onlara nəticəni nə vaxt oxuya biləcəklərini deyir.",
         "value_on": "Aktiv: Bragnana buraxılmış tapşırıq təkrar soruşmadan yerinə yetirilir",
         "value_off": "Deaktiv: tapşırıq yalnız Bragnan üçün qeyd edilə bilər və heç bir şey özü başlamır"
+      },
+      "feature_mcp_screens": {
+        "name": "Qoşulmuş xidmətlərin ekranları",
+        "about": "Qoşulmuş xidmət (MCP) öz nəticəsini cavabın altında ayrıca səhifədə göstərə bilər: xəritə, plan, lövhə. Bu səhifə yalnız bu nəticəni alır və dəyişdirmək istədiyi şey üçün əvvəlcə şəxsdən soruşur.",
+        "value_on": "Aktiv: səhifə cavabın altında göstərilir",
+        "value_off": "Deaktiv: nəticələr mətn kimi göstərilir və əvvəlki ekranlar gizlədilir"
       }
     },
     "amounts": {
@@ -13092,6 +13168,7 @@
       "manager_restart": "Bragnan-ın yenidən başladılması",
       "manager_uninstall": "Server hissəsinin silinməsi",
       "manager_update": "Bragnan-ın yenilənməsi",
+      "mcp_events": "Qoşulmuş xidmətlərdən nə yenilik olduğunu soruşmaq",
       "memory_embed": "Yaddaş axtarışının hazırlanması",
       "memory_ingest": "Yaddaş üçün faylın oxunması",
       "memory_install_model": "Yaddaş axtarış modelinin quraşdırılması",

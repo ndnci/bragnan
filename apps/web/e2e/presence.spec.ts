@@ -6487,6 +6487,186 @@ test("subscriptions: a ChatGPT plan and OpenRouter connected by signing in, then
 /** A one-line MCP server over stdio (one argument per line in the form), run by Node in the sandbox. */
 const GREETER = String.raw`const rl=require('readline').createInterface({input:process.stdin});const send=(m)=>process.stdout.write(JSON.stringify(m)+'\n');rl.on('line',(l)=>{const m=JSON.parse(l);if(m.method==='initialize')send({jsonrpc:'2.0',id:m.id,result:{protocolVersion:'2025-06-18',capabilities:{tools:{}},serverInfo:{name:'Greeter',version:'1'}}});else if(m.method==='tools/list')send({jsonrpc:'2.0',id:m.id,result:{tools:[{name:'greet',title:'Greet',description:'Greets someone by name.',inputSchema:{type:'object',properties:{name:{type:'string'}}},annotations:{readOnlyHint:true}}]}});else if(m.method==='tools/call')send({jsonrpc:'2.0',id:m.id,result:{content:[{type:'text',text:process.env.GREETING+', '+m.params.arguments.name+'!'}]}});else if(m.id!==undefined&&m.method)send({jsonrpc:'2.0',id:m.id,error:{code:-32601,message:'Method not found'}});});`;
 
+test("mcp question: a server asks something, the person answers in a form, then declines", async () => {
+  const address = `http://127.0.0.1:${process.env.MCP_OAUTH_PORT ?? "18092"}/tables`;
+  await openAccount("My Bragnan");
+  await page.getByRole("tab", { name: "Other apps (MCP)" }).click();
+  const servers = page.getByRole("dialog").getByRole("region", { name: "MCP servers" });
+  await servers.getByRole("button", { name: "Add a server" }).click();
+  const add = page.getByRole("dialog", { name: "Add a server" });
+  await add.getByRole("textbox", { name: "Name" }).fill("Tables");
+  await add.getByRole("textbox", { name: "Server address" }).fill(address);
+  await add.getByRole("button", { name: "Check and add" }).click();
+  await expect(servers.getByRole("listitem").filter({ hasText: "Tables" }).first()).toContainText("Working");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  const ask = 'Find me a table [[tool:mcp_tables_find_table {"place":"the Old Mill"}]]';
+  await send(ask);
+  const card = page.getByTestId("server-question");
+  await expect(card).toContainText("Tables asks you something", { timeout: 30_000 });
+  await expect(card).toContainText("When do you want to go to the Old Mill?");
+  await expect(card.getByLabel("Seats")).toHaveValue("2");
+  // What is required is asked for before anything leaves.
+  await card.getByRole("button", { name: "Send", exact: true }).click();
+  await expect(card).toContainText("This field is required.");
+  await card.getByLabel("Day").click();
+  await page.getByRole("button", { name: "Tomorrow" }).click();
+  await card.getByLabel("Where").click();
+  await page.getByRole("option", { name: "On the terrace" }).click();
+  await page.mouse.move(0, 0);
+  await page.waitForTimeout(400);
+  // A long question stops under the header, and its buttons stay in sight.
+  const bar = (await page.getByRole("banner").boundingBox())!;
+  const bubble = (await page.getByTestId("run-speech").boundingBox())!;
+  expect(bubble.y).toBeGreaterThanOrEqual(bar.y + bar.height);
+  await expect(card.getByRole("button", { name: "Send", exact: true })).toBeInViewport({ ratio: 1 });
+  await page.screenshot({ path: "e2e/.results/mcp-question.png" });
+  // What is written stays when the window is made narrow, as when a phone is turned.
+  const size = page.viewportSize()!;
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(card.getByLabel("Where")).toContainText("On the terrace");
+  await page.setViewportSize(size);
+  await expect(card.getByLabel("Where")).toContainText("On the terrace");
+  const results = await (await still()).include('[data-testid="server-question"]').analyze();
+  const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+  expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
+  await card.getByRole("button", { name: "Send", exact: true }).click();
+  await did("Tables: Find a table answered.");
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
+
+  // Not answering stops the action, and the request goes on without it.
+  await send(ask);
+  await expect(card).toBeVisible({ timeout: 30_000 });
+  await card.getByRole("button", { name: "Do not answer" }).click();
+  await did("You declined to answer.");
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
+});
+
+test("mcp screen: a server shows its result in a page of its own, kept apart, that acts with a yes", async () => {
+  await send('Show me the room [[tool:mcp_tables_show_room {"place":"the Old Mill"}]]');
+  await did("Tables: Show the room answered.");
+  const screen = page.getByTestId("server-screen").last();
+  await expect(screen).toContainText("Screen of Tables", { timeout: 30_000 });
+  const inside = screen.frameLocator("iframe");
+  await expect(inside.getByRole("heading", { name: "The room of the Old Mill" })).toBeVisible();
+  // Neither the page around it, nor a cookie, nor the API.
+  await expect(inside.getByText("Kept apart")).toBeVisible();
+  await expect(inside.getByRole("button", { name: "Table 1" })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
+  await screen.scrollIntoViewIfNeeded();
+  await page.mouse.move(0, 0);
+  await page.waitForTimeout(400);
+  await page.screenshot({ path: "e2e/.results/mcp-screen.png" });
+  const results = await (await still()).include('[data-testid="server-screen"]').analyze();
+  const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+  expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
+
+  // What it changes asks first: no, then yes.
+  const ask = page.getByRole("dialog", { name: "Allow this action?" });
+  await inside.getByRole("button", { name: "Table 2" }).click();
+  await expect(ask).toContainText("The screen of Tables wants to use “Tables: Hold a table”.");
+  await page.screenshot({ path: "e2e/.results/mcp-screen-asks.png" });
+  await ask.getByRole("button", { name: "Don't allow" }).click();
+  await expect(inside.getByRole("status")).toHaveText("You did not allow this action.");
+  await expect(inside.getByRole("button", { name: "Table 2" })).toBeEnabled();
+  await inside.getByRole("button", { name: "Table 2" }).click();
+  await ask.getByRole("button", { name: "Allow", exact: true }).click();
+  await expect(inside.getByRole("status")).toHaveText("Table 2 is held for you.");
+  await expect(inside.getByRole("button", { name: "Table 2" })).toBeDisabled();
+
+  // A link is shown whole before it opens.
+  await inside.getByRole("button", { name: "See the menu" }).click();
+  const link = page.getByRole("dialog", { name: "Open this page?" });
+  await expect(link).toContainText("https://example.org/menu");
+  await link.getByRole("button", { name: "Cancel" }).click();
+  await expect(inside.getByRole("status")).toHaveText("You did not open this page.");
+
+  // The whole window, and back, without starting the page again.
+  await screen.getByRole("button", { name: "Full screen: Tables" }).click();
+  await expect(inside.getByRole("status")).toHaveText("You did not open this page.");
+  const size = page.viewportSize()!;
+  expect((await screen.boundingBox())!.width).toBe(size.width);
+  await page.waitForTimeout(300);
+  await page.screenshot({ path: "e2e/.results/mcp-screen-full.png" });
+  await screen.getByRole("button", { name: "Leave full screen: Tables" }).click();
+  await expect(inside.getByRole("button", { name: "Table 2" })).toBeDisabled();
+
+  // What it writes waits for the person.
+  await inside.getByRole("button", { name: "Ask for the quiet one" }).click();
+  const box = page.getByRole("textbox", { name: "Message Bragnan" });
+  await expect(box).toHaveValue("Book the quiet table by the window");
+  await box.fill("");
+
+  // Its page asked the API who is signed in, and the browser said why it was stopped: nothing else is complained of.
+  const stopped = pageErrors.filter((m) => m.includes("/api/v1/me"));
+  expect(stopped.length).toBeGreaterThan(0);
+  pageErrors.splice(0, pageErrors.length, ...pageErrors.filter((m) => !stopped.includes(m)));
+});
+
+test("mcp events: an automation starts from what happens in a connected service", async () => {
+  await openMenuItem("Automations");
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("button", { name: "Scheduled request" }).click();
+  await dialog.getByLabel("Name").fill("Welcome the guests");
+  await dialog
+    .locator("label")
+    .filter({ hasText: /^On an event$/ })
+    .click();
+  await dialog.getByRole("combobox", { name: "Event", exact: true }).click();
+  await page.getByRole("option", { name: "When something happens in a connected service" }).click();
+  const chosen = dialog.getByTestId("service-event");
+
+  // Nothing is saved before the service, what happens there and what it wants to know are chosen.
+  await dialog.getByRole("button", { name: "Create", exact: true }).click();
+  await expect(chosen).toContainText("Choose one.");
+  await chosen.getByRole("combobox", { name: "Service" }).click();
+  await page.getByRole("option", { name: "Tables" }).click();
+  await chosen.getByRole("combobox", { name: "What happens there" }).click();
+  const closed = page.getByRole("option", { name: /kitchen\.closed/ });
+  await expect(closed).toContainText("Cannot start an automation");
+  await expect(closed).toHaveAttribute("data-combobox-disabled", "true");
+  await page.getByRole("option", { name: /table\.booked/ }).click();
+  await dialog
+    .locator("label")
+    .filter({ hasText: /^Notify me$/ })
+    .click();
+  await dialog.getByLabel("Title").fill("Somebody booked a table");
+  await dialog.getByRole("button", { name: "Create", exact: true }).click();
+  await expect(chosen).toContainText("This field is required.");
+  await chosen.getByLabel("Restaurant").fill("the Old Mill");
+  await page.mouse.move(0, 0);
+  await page.waitForTimeout(300);
+  await page.screenshot({ path: "e2e/.results/mcp-events.png", fullPage: true });
+  const results = await (await still()).include('[data-testid="service-event"]').analyze();
+  const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+  expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
+  await dialog.getByRole("button", { name: "Create", exact: true }).click();
+  await dialog.getByRole("button", { name: "Back to the list" }).click();
+  const list = dialog.getByRole("list", { name: "Your automations" });
+  await expect(list).toContainText("When “table.booked” happens in Tables");
+  await page.mouse.move(0, 0);
+  await page.screenshot({ path: "e2e/.results/mcp-events-list.png" });
+
+  // Opened again, what was chosen is there.
+  await list.getByRole("button", { name: /^Welcome the guests/ }).click();
+  await expect(chosen.getByLabel("Restaurant")).toHaveValue("the Old Mill");
+  await dialog.getByRole("button", { name: "Back to the list" }).click();
+
+  // The next stories find neither the automation nor the service.
+  await list.getByRole("button", { name: "Delete Welcome the guests" }).click();
+  await confirmWith("Delete");
+  await expect(dialog).not.toContainText("Welcome the guests");
+  await page.keyboard.press("Escape");
+  await openAccount("My Bragnan");
+  await page.getByRole("tab", { name: "Other apps (MCP)" }).click();
+  await dialog.getByRole("button", { name: "Remove Tables" }).click();
+  await confirmWith("Remove Tables");
+  await expect(dialog.getByRole("region", { name: "MCP servers" })).toContainText("No MCP server yet.");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
 test("mcp program: a server started in the code sandbox, with a sealed variable", async () => {
   test.skip(!process.env.SANDBOX, "needs the code sandbox controller (cargo on the host)");
   // A container starts for the program: the steps below wait up to a minute for it.

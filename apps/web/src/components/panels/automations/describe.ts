@@ -5,7 +5,7 @@ type T = (key: string, values?: Record<string, string | number>) => string;
 
 /** One line saying when an automation runs, in the user's words where the schedule allows. */
 export function describeTrigger(
-  a: Pick<Automation, "trigger" | "schedule" | "schedule_kind" | "event_kind">,
+  a: Pick<Automation, "trigger" | "schedule" | "schedule_kind" | "event_kind" | "event_filter" | "follows">,
   t: T,
 ) {
   switch (a.trigger) {
@@ -27,6 +27,12 @@ export function describeTrigger(
     case "once":
       return t("when.once");
     case "event":
+      if (a.event_kind === "mcp.event") {
+        const event = String((a.event_filter as Record<string, unknown>).event ?? "");
+        return a.follows
+          ? t("when.service", { event, service: a.follows.service })
+          : t("when.serviceGone", { event });
+      }
       return t(`events.${(a.event_kind ?? "").replace(".", "_")}`);
     case "webhook":
       return t("when.webhook");

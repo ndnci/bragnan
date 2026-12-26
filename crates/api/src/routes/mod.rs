@@ -41,6 +41,7 @@ pub mod live;
 pub mod local_models;
 pub mod mail;
 pub mod mcp;
+pub mod mcp_screens;
 pub mod me;
 pub mod memory;
 pub mod model_choice;

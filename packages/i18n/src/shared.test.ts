@@ -15,6 +15,8 @@ interface Web {
   tools: { names: Record<string, string>; groups: Record<string, string> };
   run: Texts & {
     approval: { outsideContent: string; unknownAddress: string; named: string; fields: Texts };
+    question: Texts & { problem: Texts };
+    screen: Texts;
     atLimit: Texts;
     stage: Texts;
     say: Texts;
@@ -81,6 +83,8 @@ function shared() {
             tools: web.tools.names,
             subjects: web.tools.groups,
             approval: { outsideContent, unknownAddress, named, fields },
+            question: web.run.question,
+            screen: only(web.run.screen, "elsewhere openElsewhere"),
             presence: {
               ...only(web.presence, "greeting start startAsk fromAnother"),
               state: web.presence.state,

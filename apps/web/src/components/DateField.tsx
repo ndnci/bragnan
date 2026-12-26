@@ -91,6 +91,7 @@ function Field({
 }) {
   const tc = useTranslations("common");
   const t = useTranslations("common.dates");
+  const tf = useTranslations("errors.fields");
   const locale = useLocale();
   const format = useFormatter();
   const tz = useTimeZone();
@@ -129,7 +130,8 @@ function Field({
           type="button"
           pointer
           withAsterisk={required}
-          aria-required={required}
+          // A button has no `aria-required`: it is said in words.
+          aria-description={required ? tf("required") : undefined}
           leftSection={<IconCalendar size={14} aria-hidden="true" />}
           leftSectionPointerEvents="none"
           rightSection={

@@ -30,6 +30,8 @@ pub struct AuthServer {
     /// It reads the document at a client's own address instead of registering it.
     pub client_documents: bool,
     pub revocation_endpoint: Option<String>,
+    /// It always says who it is when the person comes back (RFC 9207).
+    pub names_itself: bool,
     /// The protected resource tokens are asked for (RFC 8707).
     pub resource: String,
     pub scopes: Vec<String>,
@@ -113,7 +115,8 @@ pub async fn discover(clients: &Clients, server_url: &str) -> Result<AuthServer,
     )
     .await?;
     // It answers without a sign-in: only its metadata can say that it offers one.
-    let open = (200..300).contains(&probe.status);
+    // One of the revision 2026-07-28 has no handshake, and refuses this one with 400.
+    let open = (200..300).contains(&probe.status) || probe.status == 400;
     if probe.status != 401 && !open {
         return Err(Failure::NotOAuth);
     }
@@ -222,12 +225,14 @@ pub async fn discover(clients: &Clients, server_url: &str) -> Result<AuthServer,
             None => Ok(None),
         }
     };
+    let says = |key: &str| meta.get(key).and_then(Value::as_bool).unwrap_or(false);
     Ok(AuthServer {
+        names_itself: says("authorization_response_iss_parameter_supported"),
         issuer: announced,
         authorization_endpoint: endpoint("authorization_endpoint")?.ok_or(Failure::InvalidResponse)?,
         token_endpoint: endpoint("token_endpoint")?.ok_or(Failure::InvalidResponse)?,
         registration_endpoint: endpoint("registration_endpoint")?,
-        client_documents: meta.get("client_id_metadata_document_supported") == Some(&Value::Bool(true)),
+        client_documents: says("client_id_metadata_document_supported"),
         revocation_endpoint: endpoint("revocation_endpoint")?,
         resource,
         scopes,
@@ -247,10 +252,12 @@ pub fn client_document(clients: &Clients) -> Option<Value> {
     Some(json!({
         "client_id": id,
         "client_name": "Bragnan",
+        "client_uri": clients.redirect_uri.strip_suffix(crate::CALLBACK_PATH),
         "redirect_uris": [clients.redirect_uri],
         "grant_types": ["authorization_code", "refresh_token"],
         "response_types": ["code"],
         "token_endpoint_auth_method": "none",
+        "application_type": "web",
     }))
 }
 
@@ -270,12 +277,17 @@ pub async fn register(clients: &Clients, server: &AuthServer) -> Result<Register
             method: Method::None,
         });
     };
+    let local = bragnan_net::Url::parse(&clients.redirect_uri)
+        .ok()
+        .and_then(|u| u.host_str().map(str::to_owned))
+        .is_some_and(|h| matches!(h.as_str(), "localhost" | "127.0.0.1" | "[::1]"));
     let mut body = json!({
         "client_name": "Bragnan",
         "redirect_uris": [clients.redirect_uri],
         "grant_types": ["authorization_code", "refresh_token"],
         "response_types": ["code"],
         "token_endpoint_auth_method": "none",
+        "application_type": if local { "native" } else { "web" },
     });
     if !server.scopes.is_empty() {
         body["scope"] = json!(server.scopes.join(" "));

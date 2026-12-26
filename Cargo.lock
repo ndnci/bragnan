@@ -1165,6 +1165,7 @@ name = "bragnan-mcp"
 version = "0.14.0"
 dependencies = [
  "axum",
+ "base64 0.23.1",
  "bragnan-core",
  "bragnan-db",
  "bragnan-net",
@@ -1628,6 +1629,7 @@ dependencies = [
  "bragnan-identity",
  "bragnan-mail",
  "bragnan-manager",
+ "bragnan-mcp",
  "bragnan-memory",
  "bragnan-net",
  "bragnan-notify",

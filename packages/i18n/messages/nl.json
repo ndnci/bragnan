@@ -1817,7 +1817,8 @@
       "old_excel": "Dit is een oud Excel-bestand (.xls). Sla het op als .xlsx en probeer het opnieuw.",
       "too_many_rows": "Dit blad heeft meer rijen dan een tabel kan bevatten ({$tableRows}).",
       "feature_off": "Dit is hier uitgeschakeld. Een beheerder kan het inschakelen in Beheer, Functies.",
-      "someone_else": "Deze taak is van iemand anders."
+      "someone_else": "Deze taak is van iemand anders.",
+      "asks_too_much": "Deze service vraagt om iets dat Bragnan niet geeft."
     },
     "payload_too_large": "Dit is groter dan toegestaan.",
     "demo": "Geen onderdeel van de demo: op je eigen Bragnan werkt dit."
@@ -1970,6 +1971,38 @@
         "askAdmin": "Een beheerder kan er een kiezen in Verbonden diensten.",
         "choose": "Kies een zoekdienst"
       }
+    },
+    "question": {
+      "title": "{server} vraagt je iets",
+      "what": "Wat het vraagt",
+      "who": "Deze vraag komt van {server}, een dienst waarmee je verbonden bent, en je antwoord wordt daar naartoe gestuurd. Schrijf er nooit een wachtwoord of een sleutel in.",
+      "open": "Open {site}",
+      "pageHint": "Doe wat de pagina vraagt, kom dan hier terug en ga verder.",
+      "choose": "Kies…",
+      "time": "Tijd",
+      "send": "Verzenden",
+      "continue": "Doorgaan",
+      "decline": "Niet beantwoorden",
+      "answered": "Antwoord verzonden.",
+      "declined": "Je hebt niet geantwoord.",
+      "problem": {
+        "required": "Dit veld is verplicht.",
+        "out_of_range": "Dit is te kort, te lang, of buiten bereik.",
+        "invalid": "Deze waarde is niet geldig."
+      }
+    },
+    "screen": {
+      "title": "Scherm van {server}",
+      "sites": "het kan {sites} gebruiken",
+      "gone": "Er was een scherm. Het is verdwenen met de server waar het vandaan kwam.",
+      "failed": "Dit scherm kon niet worden getoond.",
+      "wants": "Het scherm van {server} wil “{tool}” gebruiken.",
+      "linkTitle": "Deze pagina openen?",
+      "opens": "Het scherm van {server} wil deze pagina in een nieuw tabblad openen:",
+      "open": "Openen",
+      "linkDeclined": "Je hebt deze pagina niet geopend.",
+      "elsewhere": "{server} toont dit resultaat in een eigen scherm, dat opent in de webapp.",
+      "openElsewhere": "Het scherm openen"
     },
     "fallback": "{from} heeft niet geantwoord; overgeschakeld naar {to} ({provider}).",
     "light": "Eenvoudig verzoek: beantwoord door het lichte model {model}.",
@@ -4052,7 +4085,8 @@
       "github_issue": "Wanneer een GitHub-issue wijzigt",
       "github_comment": "Wanneer iemand reageert op GitHub",
       "table_row_added": "Wanneer een rij aan een tabel wordt toegevoegd",
-      "table_value_set": "Wanneer een kolom van een tabel een waarde aanneemt"
+      "table_value_set": "Wanneer een kolom van een tabel een waarde aanneemt",
+      "mcp_event": "Wanneer er iets gebeurt in een verbonden dienst"
     },
     "when": {
       "hourly": "{interval, plural, one {Elk uur} other {Elke # uur}} op minuut {minute}",
@@ -4063,7 +4097,9 @@
       "once": "Eenmalig",
       "webhook": "Bij een ondertekende webhook",
       "manual": "Handmatig",
-      "minutes": "{count, plural, one {Elke minuut} other {Elke # minuten}}"
+      "minutes": "{count, plural, one {Elke minuut} other {Elke # minuten}}",
+      "service": "Wanneer “{event}” gebeurt in {service}",
+      "serviceGone": "Wanneer “{event}” gebeurt in een dienst die niet meer verbonden is"
     },
     "concurrency": {
       "skip": "Overslaan als nog bezig",
@@ -4385,6 +4421,33 @@
       "example": "Bijvoorbeeld: schrijf me alleen op weekdagen, en voeg de prijs van vorige week toe.",
       "send": "Vraag het aan Bragnan",
       "noModel": "Sluit eerst een model aan: Bragnan heeft er een nodig om te antwoorden."
+    },
+    "service": {
+      "service": "Dienst",
+      "chooseService": "Kies een dienst",
+      "connect": "Een dienst verbinden",
+      "event": "Wat daar gebeurt",
+      "chooseEvent": "Kies wat er gebeurt",
+      "asking": "{service} wordt gevraagd…",
+      "required": "Kies er een.",
+      "hint": "Bragnan vraagt de dienst regelmatig wat er nieuw is, en start één keer voor elke gebeurtenis, vanaf nu. Wat de dienst zegt is gegevens om mee te werken: het telt nooit als een verzoek van jou.",
+      "silent": "{service} zegt niet wat er in gebeurt, dus het kan geen automatisering starten. Diensten die dit kunnen, vermelden het in hun documentatie, onder “MCP Events”.",
+      "notAnswering": "{service} zei niet wat er in gebeurt",
+      "obstacles": {
+        "only_sent": "Kan geen automatisering starten: de dienst stuurt het naar een adres op internet en kan niet worden gevraagd.",
+        "arguments": "Kan geen automatisering starten: het wil details die geen enkel veld hier kan bevatten."
+      },
+      "errors": {
+        "no_events": "Deze dienst zegt niet meer wat er in gebeurt.",
+        "no_event": "Deze dienst kondigt deze gebeurtenis niet aan.",
+        "arguments": "De gegeven details zijn niet wat de dienst wil."
+      },
+      "gone": "Dienst verwijderd",
+      "goneInfo": "De dienst die deze automatisering volgt, is niet meer verbonden, dus niets start het. Open de automatisering om een andere te kiezen.",
+      "off": "Dienst uitgeschakeld",
+      "offInfo": "{service} is uitgeschakeld in Mijn Bragnan, Andere apps: niets start deze automatisering totdat het weer aan staat.",
+      "noAnswer": "Geen antwoord van de dienst",
+      "againInfo": "Bragnan vraagt opnieuw, steeds minder vaak, pauzeert dan de automatisering en vertelt het je."
     }
   },
   "files": {
@@ -8368,6 +8431,10 @@
     "readOnlyInfo": "Het zoekt alleen dingen op, dus het draait zonder het je te vragen.",
     "changesInfo": "Het kan dingen wijzigen in de andere app, dus het vraagt het je eerst.",
     "destructiveInfo": "Het kan dingen verwijderen of overschrijven, dus het vraagt het je elke keer.",
+    "screen": "Met een scherm",
+    "screenInfo": "Het resultaat wordt weergegeven op een pagina van deze server, onder het antwoord. Die pagina staat los van Bragnan: deze krijgt alleen dit resultaat.",
+    "screenOnly": "Voor zijn schermen",
+    "screenOnlyInfo": "Alleen de schermen van deze server gebruiken het. Je assistent ziet het niet.",
     "statusInfo": {
       "ok": "De server antwoordt en je assistent kan de tools gebruiken.",
       "review": "De server heeft zijn tools gewijzigd. Bekijk de wijzigingen hieronder en accepteer ze, of niet.",
@@ -10915,6 +10982,7 @@
       "github_repos": "Lijst GitHub-repositories",
       "github_search": "Zoek code op GitHub",
       "list_automations": "Lijst automatiseringen",
+      "list_service_events": "Lijst de gebeurtenissen van services",
       "list_reminders": "Lijst herinneringen",
       "list_tasks": "Lijst taken",
       "mail_draft": "Schrijf een e-mailconcept",
@@ -11065,6 +11133,7 @@
       "github_repos": "Toont de repositories die je voor Bragnan hebt geopend.",
       "github_search": "Doorzoekt de code van een repository.",
       "list_automations": "Leest je automatiseringen: wat ze start en wanneer ze de volgende keer worden uitgevoerd.",
+      "list_service_events": "Vraagt aan je verbonden services wat er in hen kan gebeuren, zodat een automatisering kan starten.",
       "list_reminders": "Leest je aankomende herinneringen en hoe vaak ze worden herhaald.",
       "list_tasks": "Leest je taken en de gedeelde taken, op lijst, datum of status.",
       "mail_draft": "Schrijft een e-mail en laat deze in je concepten achter; er wordt niets verzonden.",
@@ -11179,7 +11248,7 @@
       "card_issue": "Maakt een virtuele kaart aan bij de kaartuitgever die je hebt verbonden, voor een enkele aankoop op een enkele site, beperkt tot het bedrag ervan. Het model ziet het nummer nooit en de kaart sluit vanzelf na de aankoop. Jij keurt het goed tenzij een van jouw aankoopregels de site en het bedrag dekt.",
       "change_setting": "Wijzigt een van jouw voorkeuren wanneer je erom vraagt: thema, taal, tijdzone, naam, stem, meldingen, stille uren, afbeeldingen van de browser. Wat jouw account beschermt, jouw wachtwoord en deze machtigingen kunnen nooit op deze manier worden gewijzigd.",
       "confirm_credential": "Geeft aan hoe een registratie is verlopen: de nieuwe inloggegevens blijven in jouw kluis als het is gelukt en worden verwijderd als de site het heeft geweigerd.",
-      "create_automation": "Stelt iets in dat zonder jou gebeurt: volgens een schema, eenmalig op een datum, of wanneer een taak wordt aangemaakt, voltooid of toegewezen. Het kan vervolgens Bragnan iets vragen, een taak toevoegen of je een melding sturen. Jij keurt elke automatisering goed voordat deze start.",
+      "create_automation": "Stelt iets in dat zonder jou gebeurt: op een schema, eenmalig op een datum, wanneer een taak wordt aangemaakt, voltooid of toegewezen, of wanneer er iets gebeurt in een service die je hebt verbonden. Het kan dan Bragnan iets vragen, een taak toevoegen of je een melding sturen. Je keurt elke automatisering goed voordat deze start.",
       "set_morning_brief": "Stelt de tijd en de dagen van uw ochtendbriefing in, waar hij naar kijkt (agenda, taken, herinneringen, e-mail, de inbox van Bragnan) en wat u nog meer wilt, of pauzeert hem. Er is er één per persoon. U keurt elke wijziging goed voordat deze van toepassing is, en elke brief is een verzoek aan uw model. Het verwijdert nooit uw brief of de geschiedenis ervan: u doet dat op het scherm ervan.",
       "create_automation_script": "Schrijft een klein programma dat iets voor je in de gaten houdt, zoals een prijs, een voorraad of nieuwe vacatures, en dat automatisch volgens een schema draait. Het draait geïsoleerd en bereikt alleen de vermelde sites. Jij leest het programma en keurt het goed voordat het ooit draait.",
       "create_credential": "Bereidt een nieuw account op een site voor: maakt een sterk wachtwoord op de server en bewaart de inloggegevens in jouw kluis. Het model ziet het wachtwoord nooit; het kan het alleen op die site laten invullen.",
@@ -11215,6 +11284,7 @@
       "github_repos": "Toont de GitHub-repositories die je voor Bragnan hebt geopend: naam, main-branch, privé of openbaar, en of wijzigingen mogelijk zijn. Geen andere repository kan worden gelezen of gewijzigd.",
       "github_search": "Doorzoekt de code van een van jouw repositories op de main-branch. Zeer grote bestanden worden overgeslagen en GitHub beperkt het tot ongeveer tien zoekopdrachten per minuut.",
       "list_automations": "Leest jouw automatiseringen: wat elke start, wat het doet, of het is gepauzeerd en wanneer het volgende wordt uitgevoerd.",
+      "list_service_events": "Vraagt aan de services die je hebt verbonden (MCP) wat er in hen kan gebeuren, zoals een nieuw incident of een nieuwe bestelling, en wat elke gebeurtenis wil weten, zodat een automatisering ervan kan starten. Het leest en verandert niets, en stuurt niets van jou behalve de toegang die je aan die service hebt gegeven.",
       "list_reminders": "Leest jouw toekomstige herinneringen, eerst de volgende, met hoe vaak elke herhaalt.",
       "list_tasks": "Leest jouw taken en die welke zijn gedeeld in jouw ruimtes: de openstaande tenzij je om andere vraagt, op basis van woorden, lijst, datum of status.",
       "mail_draft": "Schrijft een nieuwe e-mail of een antwoord en laat deze achter in de concepten van jouw mailbox, zodat je deze zelf kunt bekijken en verzenden. Er wordt niets verzonden.",
@@ -12239,6 +12309,12 @@
         "about": "De assistent start zelfstandig de taken die mensen aan hem overlaten, één voor één per persoon, en vertelt hen wanneer ze het resultaat kunnen lezen.",
         "value_on": "Aan: een taak overgelaten aan Bragnan wordt uitgevoerd zonder opnieuw te vragen",
         "value_off": "Uit: een taak kan alleen worden gemarkeerd voor Bragnan, en er start niets vanzelf"
+      },
+      "feature_mcp_screens": {
+        "name": "Schermen van gekoppelde diensten",
+        "about": "Een gekoppelde dienst (MCP) kan het resultaat tonen op een eigen pagina onder het antwoord: een kaart, een plan, een bord. Die pagina krijgt alleen dit resultaat, en wat het wil wijzigen vraagt het eerst aan de persoon.",
+        "value_on": "Aan: de pagina wordt onder het antwoord getoond",
+        "value_off": "Uit: resultaten worden als tekst getoond en eerdere schermen worden verborgen"
       }
     },
     "amounts": {
@@ -13092,6 +13168,7 @@
       "manager_restart": "Bragnan herstarten",
       "manager_uninstall": "Een onderdeel van de server verwijderen",
       "manager_update": "Update van Bragnan",
+      "mcp_events": "Verbonden services vragen wat er nieuw is",
       "memory_embed": "Het geheugenzoeken voorbereiden",
       "memory_ingest": "Een bestand lezen voor het geheugen",
       "memory_install_model": "Het geheugenzoekmodel installeren",

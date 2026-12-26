@@ -18,6 +18,8 @@ pub struct AppState {
     pub auth_limiter: Arc<RateLimiter>,
     /// Every API request, per client address (`BRAGNAN_API_RATE_LIMIT`); `None` when off.
     pub api_limiter: Option<Arc<RateLimiter>>,
+    /// Checks of the connected services of a person: each one reaches another server.
+    pub mcp_limiter: Arc<RateLimiter>,
     /// Tool calls from app interfaces, per user and app.
     pub app_call_limiter: Arc<RateLimiter>,
     /// The question "is this a verified domain?" (ADR-0075), per name and as a whole: Caddy asks it
@@ -129,6 +131,8 @@ impl AppState {
             db,
             // 10 attempts per 5 minutes per (ip, route) — generous for humans, slow for brute force.
             auth_limiter: Arc::new(RateLimiter::new(10, Duration::from_secs(300))),
+            // Enough to connect a few services and mend their addresses in one go.
+            mcp_limiter: Arc::new(RateLimiter::new(30, Duration::from_secs(300))),
             app_call_limiter: Arc::new(RateLimiter::new(60, Duration::from_secs(60))),
             domain_name_limiter: Arc::new(RateLimiter::new(20, Duration::from_secs(60))),
             domains_limiter: Arc::new(RateLimiter::new(600, Duration::from_secs(60))),
@@ -228,10 +232,15 @@ impl Configured {
                 })
                 .with_calendar(calendar.clone())
                 .with_apis(std::sync::Arc::new(cfg.api_private.clone()))
+                .with_service_events(bragnan_agent::tools::mcp::McpAccess {
+                    private_origins: std::sync::Arc::new(cfg.mcp_private.clone()),
+                    oauth: oauth.clone(),
+                    ..Default::default()
+                })
                 .with_mcp_servers(bragnan_agent::tools::mcp::McpAccess {
                     private_origins: std::sync::Arc::new(cfg.mcp_private.clone()),
                     oauth: oauth.clone(),
-                    sandbox: None,
+                    ..Default::default()
                 })
                 .with_github(bragnan_github::Settings::from_config(cfg))
                 .with_addresses(bragnan_addresses::Addresses::from_config(cfg))

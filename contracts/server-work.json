@@ -40,6 +40,7 @@
     "manager.restore": 3600,
     "manager.uninstall": 600,
     "manager.update": 1800,
+    "mcp.events": 120,
     "memory.embed": 600,
     "memory.ingest": 1800,
     "memory.install_model": 1800,

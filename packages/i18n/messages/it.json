@@ -1817,7 +1817,8 @@
       "old_excel": "Questo è un vecchio file Excel (.xls). Salvalo come .xlsx e riprova.",
       "too_many_rows": "Questo foglio ha più righe di quante una tabella possa contenerne ({$tableRows}).",
       "feature_off": "Questa funzione è disattivata qui. Un amministratore può attivarla in Amministrazione, Funzionalità.",
-      "someone_else": "Questa attività appartiene a qualcun altro."
+      "someone_else": "Questa attività appartiene a qualcun altro.",
+      "asks_too_much": "Questo servizio chiede qualcosa che Bragnan non dà."
     },
     "payload_too_large": "Supera la dimensione consentita.",
     "demo": "Non fa parte della demo: sul tuo Bragnan funziona."
@@ -1970,6 +1971,38 @@
         "askAdmin": "Un amministratore può sceglierne uno in Servizi collegati.",
         "choose": "Scegli un servizio di ricerca"
       }
+    },
+    "question": {
+      "title": "{server} ti chiede qualcosa",
+      "what": "Cosa chiede",
+      "who": "Questa domanda proviene da {server}, un servizio che hai collegato, e la tua risposta viene inviata lì. Non scrivere mai una password o una chiave.",
+      "open": "Apri {site}",
+      "pageHint": "Fai ciò che chiede la pagina, poi torna qui e continua.",
+      "choose": "Scegli…",
+      "time": "Ora",
+      "send": "Invia",
+      "continue": "Continua",
+      "decline": "Non rispondere",
+      "answered": "Risposta inviata.",
+      "declined": "Non hai risposto.",
+      "problem": {
+        "required": "Questo campo è obbligatorio.",
+        "out_of_range": "È troppo corto, troppo lungo o fuori intervallo.",
+        "invalid": "Questo valore non è valido."
+      }
+    },
+    "screen": {
+      "title": "Schermata di {server}",
+      "sites": "può utilizzare {sites}",
+      "gone": "C'era una schermata qui. È sparita insieme al server da cui proveniva.",
+      "failed": "Impossibile mostrare questa schermata.",
+      "wants": "La schermata di {server} vuole usare «{tool}».",
+      "linkTitle": "Aprire questa pagina?",
+      "opens": "La schermata di {server} vuole aprire questa pagina in una nuova scheda:",
+      "open": "Apri",
+      "linkDeclined": "Non hai aperto questa pagina.",
+      "elsewhere": "{server} mostra questo risultato in una propria schermata, che si apre nell'app web.",
+      "openElsewhere": "Apri la schermata"
     },
     "fallback": "{from} non ha risposto; passato a {to} ({provider}).",
     "light": "Richiesta semplice: ha risposto il modello leggero {model}.",
@@ -4052,7 +4085,8 @@
       "github_issue": "Quando cambia una issue GitHub",
       "github_comment": "Quando qualcuno commenta su GitHub",
       "table_row_added": "Quando viene aggiunta una riga a una tabella",
-      "table_value_set": "Quando una colonna di una tabella assume un valore"
+      "table_value_set": "Quando una colonna di una tabella assume un valore",
+      "mcp_event": "Quando accade qualcosa in un servizio collegato"
     },
     "when": {
       "hourly": "{interval, plural, one {Ogni ora} other {Ogni # ore}} al minuto {minute}",
@@ -4063,7 +4097,9 @@
       "once": "Una volta",
       "webhook": "Tramite un webhook firmato",
       "manual": "A mano",
-      "minutes": "{count, plural, one {Ogni minuto} other {Ogni # minuti}}"
+      "minutes": "{count, plural, one {Ogni minuto} other {Ogni # minuti}}",
+      "service": "Quando «{event}» accade in {service}",
+      "serviceGone": "Quando «{event}» accade in un servizio che non è più collegato"
     },
     "concurrency": {
       "skip": "Salta se ancora in corso",
@@ -4385,6 +4421,33 @@
       "example": "Ad esempio: scrivimi solo nei giorni feriali e aggiungi il prezzo della scorsa settimana.",
       "send": "Chiedi a Bragnan",
       "noModel": "Collega prima un modello: Bragnan ne ha bisogno per rispondere."
+    },
+    "service": {
+      "service": "Servizio",
+      "chooseService": "Scegli un servizio",
+      "connect": "Collega un servizio",
+      "event": "Cosa accade lì",
+      "chooseEvent": "Scegli cosa accade",
+      "asking": "Richiesta a {service}…",
+      "required": "Scegline uno.",
+      "hint": "Bragnan interroga regolarmente il servizio per sapere cosa c'è di nuovo e avvia un'automazione per ogni evento, da ora in poi. Ciò che il servizio dice sono dati su cui lavorare: non conta mai come una tua richiesta.",
+      "silent": "{service} non comunica cosa accade al suo interno, quindi non può avviare un'automazione. I servizi che lo fanno lo indicano nella loro documentazione, sotto «MCP Events».",
+      "notAnswering": "{service} non ha comunicato cosa accade al suo interno",
+      "obstacles": {
+        "only_sent": "Impossibile avviare un'automazione: il servizio invia i dati a un indirizzo internet e non può essere interrogato.",
+        "arguments": "Impossibile avviare un'automazione: richiede dettagli che nessun campo qui può contenere."
+      },
+      "errors": {
+        "no_events": "Questo servizio non comunica più cosa accade al suo interno.",
+        "no_event": "Questo servizio non annuncia questo evento.",
+        "arguments": "I dettagli forniti non corrispondono a quelli richiesti dal servizio."
+      },
+      "gone": "Servizio rimosso",
+      "goneInfo": "Il servizio seguito da questa automazione non è più collegato, quindi nulla la avvia. Apri l'automazione per sceglierne un altro.",
+      "off": "Servizio disattivato",
+      "offInfo": "{service} è disattivato in Il mio Bragnan, Altre app: nulla avvierà questa automazione finché non sarà riattivato.",
+      "noAnswer": "Nessuna risposta dal servizio",
+      "againInfo": "Bragnan riprova, sempre meno spesso, poi mette in pausa l'automazione e te lo comunica."
     }
   },
   "files": {
@@ -8368,6 +8431,10 @@
     "readOnlyInfo": "Consulta soltanto, quindi viene eseguito senza chiederti.",
     "changesInfo": "Può modificare qualcosa nell’altra app, quindi prima ti viene chiesto.",
     "destructiveInfo": "Può eliminare o sovrascrivere qualcosa, quindi ti viene chiesto ogni volta.",
+    "screen": "Con uno schermo",
+    "screenInfo": "Il suo risultato viene mostrato in una pagina di questo server, sotto la risposta. Quella pagina è tenuta separata da Bragnan: riceve solo questo risultato.",
+    "screenOnly": "Per i suoi schermi",
+    "screenOnlyInfo": "Solo gli schermi di questo server lo usano. Il tuo assistente non lo vede.",
     "statusInfo": {
       "ok": "Il server risponde e il tuo assistente può usarne gli strumenti.",
       "review": "Il server ha cambiato i suoi strumenti. Guarda le modifiche qui sotto e accettale, oppure no.",
@@ -10915,6 +10982,7 @@
       "github_repos": "Elencare i repository GitHub",
       "github_search": "Cercare codice su GitHub",
       "list_automations": "Elencare le automazioni",
+      "list_service_events": "Elenca gli eventi dei servizi",
       "list_reminders": "Elencare i promemoria",
       "list_tasks": "Elencare le attività",
       "mail_draft": "Scrivere una bozza di email",
@@ -11065,6 +11133,7 @@
       "github_repos": "Elenca i repository che hai aperto a Bragnan.",
       "github_search": "Cerca nel codice di un repository.",
       "list_automations": "Legge le tue automazioni: cosa le avvia e quando girano.",
+      "list_service_events": "Chiede ai tuoi servizi connessi cosa può accadere in essi, affinché un'automazione possa iniziare da lì.",
       "list_reminders": "Legge i tuoi prossimi promemoria e la loro frequenza.",
       "list_tasks": "Legge le tue attività e quelle condivise, per elenco, data o stato.",
       "mail_draft": "Scrive un’email e la lascia nelle bozze; non viene inviato nulla.",
@@ -11179,7 +11248,7 @@
       "card_issue": "Crea una carta virtuale presso l’emittente che hai collegato, per un solo acquisto su un solo sito, limitata all’importo. Il modello non vede mai il numero e la carta si chiude da sola dopo l’acquisto. La approvi tu, a meno che una tua regola d’acquisto copra il sito e l’importo.",
       "change_setting": "Cambia una delle tue preferenze quando lo chiedi: tema, lingua, fuso orario, nome, voce, notifiche, ore di silenzio, immagini del browser. Ciò che protegge il tuo account, la password e questi permessi non può mai essere cambiato così.",
       "confirm_credential": "Dice com’è andata un’iscrizione: il nuovo accesso resta nella tua cassaforte se è riuscita e viene tolto se il sito l’ha rifiutata.",
-      "create_automation": "Imposta qualcosa che avviene senza di te: a orari fissi, una volta a una data, o quando un’attività viene creata, completata o assegnata. Può allora chiedere qualcosa a Bragnan, aggiungere un’attività o avvisarti. Approvi ogni automazione prima che cominci.",
+      "create_automation": "Imposta qualcosa che accade senza di te: secondo una pianificazione, una volta a una data, quando un'attività viene creata, completata o assegnata, o quando accade qualcosa in un servizio che hai connesso. Può quindi chiedere qualcosa a Bragnan, aggiungere un'attività o notificarti. Approvi ogni automazione prima che inizi.",
       "set_morning_brief": "Imposta l'ora e i giorni del tuo riepilogo mattutino, cosa controlla (calendario, attività, promemoria, email, la posta in arrivo di Bragnan) e cosa vuoi in più, o lo mette in pausa. Ce n'è uno per ogni persona. Approvi ogni modifica prima che venga applicata, e ogni riepilogo è una richiesta al tuo modello. Non rimuove mai il tuo riepilogo o la sua cronologia: lo fai tu nella sua schermata.",
       "create_automation_script": "Scrive un piccolo programma che tiene d’occhio qualcosa per te, come un prezzo, una disponibilità o nuove offerte di lavoro, e gira da solo a orari fissi. È isolato e raggiunge solo i siti indicati. Leggi il programma e lo approvi prima che giri per la prima volta.",
       "create_credential": "Prepara un nuovo account su un sito: crea una password sicura sul server e conserva l’accesso nella tua cassaforte. Il modello non vede mai la password; può solo farla inserire in quel sito.",
@@ -11215,6 +11284,7 @@
       "github_repos": "Elenca i repository GitHub che hai aperto a Bragnan: nome, ramo principale, privato o pubblico, e se si possono fare modifiche. Nessun altro repository può essere letto o modificato.",
       "github_search": "Cerca nel codice di uno dei tuoi repository, sul ramo principale. I file molto grandi sono esclusi e GitHub consente circa dieci ricerche al minuto.",
       "list_automations": "Legge le tue automazioni: che cosa avvia ciascuna, che cosa fa, se è in pausa e quando gira la prossima volta.",
+      "list_service_events": "Chiede ai servizi che hai connesso (MCP) cosa può accadere in essi, come un nuovo incidente o un nuovo ordine, e cosa ogni evento vuole sapere, in modo che un'automazione possa iniziare da esso. Non legge né modifica nulla, e non invia nulla di tuo oltre all'accesso che hai concesso a quel servizio.",
       "list_reminders": "Legge i tuoi prossimi promemoria, dal più vicino, con la frequenza di ciascuno.",
       "list_tasks": "Legge le tue attività e quelle condivise nei tuoi spazi: quelle aperte se non ne chiedi altre, per parole, elenco, data o stato.",
       "mail_draft": "Scrive una nuova email o una risposta e la lascia nelle bozze della tua casella, perché tu la riveda e la invii. Non viene inviato nulla.",
@@ -12239,6 +12309,12 @@
         "about": "L'assistente avvia automaticamente le attività che le persone gli lasciano, una alla volta per ogni persona, e le avvisa quando possono leggere il risultato.",
         "value_on": "Attivo: un'attività lasciata a Bragnan viene eseguita senza ulteriori richieste",
         "value_off": "Disattivo: un'attività può solo essere contrassegnata per Bragnan, e nulla viene avviato automaticamente"
+      },
+      "feature_mcp_screens": {
+        "name": "Schermate dei servizi connessi",
+        "about": "Un servizio connesso (MCP) può mostrare il suo risultato in una pagina propria sotto la risposta: una mappa, una pianta, una bacheca. Quella pagina riceve solo questo risultato, e per ciò che vuole modificare chiede prima il consenso alla persona.",
+        "value_on": "Attivo: la pagina viene mostrata sotto la risposta",
+        "value_off": "Disattivo: i risultati vengono mostrati come testo e le schermate precedenti sono nascoste"
       }
     },
     "amounts": {
@@ -13092,6 +13168,7 @@
       "manager_restart": "Riavvio di Bragnan",
       "manager_uninstall": "Rimozione di una parte del server",
       "manager_update": "Aggiornamento di Bragnan",
+      "mcp_events": "Chiedere ai servizi connessi cosa c'è di nuovo",
       "memory_embed": "Preparazione della ricerca in memoria",
       "memory_ingest": "Lettura di un file per la memoria",
       "memory_install_model": "Installazione del modello di ricerca in memoria",

@@ -4,6 +4,7 @@ import { Alert, Button, SegmentedControl, Switch, TextInput } from "@mantine/cor
 import {
   IconApi,
   IconArrowsExchange,
+  IconAppWindow,
   IconChecklist,
   IconBulb,
   IconEar,
@@ -53,6 +54,7 @@ const ICONS: Record<string, Icon> = {
   import_assistant: IconServerBolt,
   tables: IconTable,
   tasks_alone: IconChecklist,
+  mcp_screens: IconAppWindow,
 };
 
 /** The model other programs name: Bragnan chooses the real one, as for any request. */

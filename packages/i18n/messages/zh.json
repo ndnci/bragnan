@@ -1817,7 +1817,8 @@
       "old_excel": "这是一个旧版 Excel 文件 (.xls)。请将其保存为 .xlsx 后重试。",
       "too_many_rows": "此工作表包含的行数超过表格可容纳的行数（{$tableRows}）。",
       "feature_off": "此功能已在此处关闭。管理员可以在“管理”的“功能”中开启。",
-      "someone_else": "此任务属于其他人。"
+      "someone_else": "此任务属于其他人。",
+      "asks_too_much": "此服务请求Bragnan不提供的内容。"
     },
     "payload_too_large": "此内容超出允许大小。",
     "demo": "演示版不包含此功能：在您自己的 Bragnan 上，此功能可用。"
@@ -1970,6 +1971,38 @@
         "askAdmin": "管理员可以在“已连接的服务”中选择一个。",
         "choose": "选择搜索服务"
       }
+    },
+    "question": {
+      "title": "{server} 向您询问某事",
+      "what": "它询问的内容",
+      "who": "此问题来自 {server}，这是您连接的服务，您的答案将发送到那里。切勿在其中写入密码或密钥。",
+      "open": "打开 {site}",
+      "pageHint": "按照页面要求操作，然后返回此处继续。",
+      "choose": "选择…",
+      "time": "时间",
+      "send": "发送",
+      "continue": "继续",
+      "decline": "不回答",
+      "answered": "答案已发送。",
+      "declined": "您未回答。",
+      "problem": {
+        "required": "此字段为必填项。",
+        "out_of_range": "内容太短、太长或超出范围。",
+        "invalid": "此值无效。"
+      }
+    },
+    "screen": {
+      "title": "{server} 的屏幕",
+      "sites": "它可能使用 {sites}",
+      "gone": "这里曾有一个屏幕。它随其来源服务器一起消失了。",
+      "failed": "无法显示此屏幕。",
+      "wants": "{server} 的屏幕想要使用“{tool}”。",
+      "linkTitle": "打开此页面？",
+      "opens": "{server} 的屏幕想要在新标签页中打开此页面：",
+      "open": "打开",
+      "linkDeclined": "您未打开此页面。",
+      "elsewhere": "{server} 在其自己的屏幕中显示此结果，该屏幕将在 Web 应用中打开。",
+      "openElsewhere": "打开屏幕"
     },
     "fallback": "{from} 未响应；已切换至 {to}（{provider}）。",
     "light": "简单请求：由轻量模型 {model} 回答。",
@@ -4052,7 +4085,8 @@
       "github_issue": "当 GitHub 问题变更时",
       "github_comment": "当有人在 GitHub 上评论时",
       "table_row_added": "当向表格添加一行时",
-      "table_value_set": "当表格的某一列被赋予一个值时"
+      "table_value_set": "当表格的某一列被赋予一个值时",
+      "mcp_event": "当已连接的服务中发生某事时"
     },
     "when": {
       "hourly": "{interval, plural, one {每小时} other {每 # 小时}} 在第 {minute} 分钟",
@@ -4063,7 +4097,9 @@
       "once": "一次",
       "webhook": "通过签名的 Webhook",
       "manual": "手动",
-      "minutes": "{count, plural, one {每分钟} other {每 # 分钟}}"
+      "minutes": "{count, plural, one {每分钟} other {每 # 分钟}}",
+      "service": "当 {service} 中发生“{event}”时",
+      "serviceGone": "当不再连接的服务中发生“{event}”时"
     },
     "concurrency": {
       "skip": "如果仍在运行则跳过",
@@ -4385,6 +4421,33 @@
       "example": "例如：仅在工作日通知我，并添加上周的价格。",
       "send": "询问 Bragnan",
       "noModel": "请先连接模型：Bragnan 需要模型才能回答。"
+    },
+    "service": {
+      "service": "服务",
+      "chooseService": "选择服务",
+      "connect": "连接服务",
+      "event": "那里发生什么",
+      "chooseEvent": "选择发生什么",
+      "asking": "正在询问 {service}…",
+      "required": "请选择一个。",
+      "hint": "Bragnan 会定期询问服务是否有新内容，并从现在开始为每个事件启动一次。服务返回的数据是待处理的数据：它永远不会被视为您的请求。",
+      "silent": "{service} 未说明其内部发生的情况，因此无法启动自动化。能够说明的服务会在其文档的“MCP 事件”下注明。",
+      "notAnswering": "{service} 未说明其内部发生的情况",
+      "obstacles": {
+        "only_sent": "无法启动自动化：服务将其发送到互联网上的地址，且无法被询问。",
+        "arguments": "无法启动自动化：它需要此处任何字段都无法容纳的详细信息。"
+      },
+      "errors": {
+        "no_events": "此服务不再说明其内部发生的情况。",
+        "no_event": "此服务未声明此事件。",
+        "arguments": "提供的详细信息并非服务所需。"
+      },
+      "gone": "服务已移除",
+      "goneInfo": "此自动化所跟随的服务已不再连接，因此无法启动。打开自动化以选择另一个服务。",
+      "off": "服务已关闭",
+      "offInfo": "{service} 已在“我的 Bragnan”的“其他应用”中关闭：在重新开启之前，此自动化不会启动。",
+      "noAnswer": "服务无响应",
+      "againInfo": "Bragnan 会再次询问，频率逐渐降低，然后暂停自动化并通知您。"
     }
   },
   "files": {
@@ -8368,6 +8431,10 @@
     "readOnlyInfo": "它只进行查询操作，因此运行时不会询问您。",
     "changesInfo": "它可能会在其他应用中更改内容，因此会先询问您。",
     "destructiveInfo": "它可能会删除或覆盖内容，因此每次都会询问您。",
+    "screen": "带屏幕",
+    "screenInfo": "其结果会显示在此服务器的某个页面中，位于答案下方。该页面与Bragnan分开保存：它只获取此结果。",
+    "screenOnly": "仅用于其屏幕",
+    "screenOnlyInfo": "仅此服务器的屏幕使用它。您的助手看不到它。",
     "statusInfo": {
       "ok": "服务器已回应，您的助手可以使用其工具。",
       "review": "服务器已更改其工具。请查看下面的更改并选择接受或不接受。",
@@ -10915,6 +10982,7 @@
       "github_repos": "列出GitHub仓库",
       "github_search": "在GitHub上搜索代码",
       "list_automations": "列出自动化",
+      "list_service_events": "列出服务事件",
       "list_reminders": "列出提醒",
       "list_tasks": "列出任务",
       "mail_draft": "撰写邮件草稿",
@@ -11065,6 +11133,7 @@
       "github_repos": "列出您向 Bragnan 开放的仓库。",
       "github_search": "搜索仓库的代码。",
       "list_automations": "读取您的自动化：触发条件及下次运行时间。",
+      "list_service_events": "询问您已连接的服务中可能发生的事件，以便自动化流程可以由此启动。",
       "list_reminders": "读取您即将到来的提醒及其重复频率。",
       "list_tasks": "按列表、日期或状态读取您的任务和共享任务。",
       "mail_draft": "撰写邮件并留在草稿箱中；不会发送任何内容。",
@@ -11179,7 +11248,7 @@
       "card_issue": "在您连接的卡片发行商处生成一张虚拟卡，用于在单个站点上进行单次购买，金额受限。模型永远不会看到卡号，购买后卡片会自动关闭。除非您的某个购买规则涵盖该站点和金额，否则您需要批准。",
       "change_setting": "根据您的要求更改您的偏好设置：主题、语言、时区、名称、语音、通知、免打扰时间、浏览器图片。保护您账户、密码和这些权限的设置无法通过此方式更改。",
       "confirm_credential": "说明注册结果：如果成功，新登录信息将保留在您的保险库中；如果站点拒绝，则将其删除。",
-      "create_automation": "设置无需您干预即可发生的事件：按计划、在某个日期一次，或在任务创建、完成或分配时触发。然后它可以向 Bragnan 询问某事、添加任务或通知您。每个自动化在启动前都需要您批准。",
+      "create_automation": "设置一些无需您干预即可自动发生的事情：按计划、在某个日期一次性执行、当任务被创建、完成或分配时，或者当您已连接的服务中发生某些事件时。然后它可以向Bragnan提问、添加任务或通知您。每个自动化流程在启动前都需要您批准。",
       "set_morning_brief": "设置晨间简报的时间和日期，它查看的内容（日历、任务、提醒、电子邮件、Bragnan 的收件箱）以及您想要的其他内容，或暂停它。每人一个。在应用之前，您需要批准每项更改，每份简报都是对您模型的一次请求。它永远不会删除您的简报或其历史记录：您可以在其屏幕上自行操作。",
       "create_automation_script": "编写一个小程序，为您监控某些内容，例如价格、股票或新工作机会，并按计划自动运行。它在隔离环境中运行，仅访问列出的站点。在运行之前，您需要阅读并批准该程序。",
       "create_credential": "在站点上准备一个新账户：在服务器上生成强密码，并将登录信息保存在您的保险库中。模型永远不会看到密码；它只能在该站点上自动填写。",
@@ -11215,6 +11284,7 @@
       "github_repos": "列出您向 Bragnan 开放的 GitHub 仓库：名称、主分支、私有或公开，以及是否可以进行更改。无法读取或更改其他仓库。",
       "github_search": "在您某个仓库的主分支上搜索代码。非常大的文件会被排除，GitHub 限制每分钟大约十次搜索。",
       "list_automations": "读取您的自动化：每个自动化的触发条件、执行内容、是否暂停以及下次运行时间。",
+      "list_service_events": "询问您已连接的服务（MCP）中可能发生的事件，例如新事件或新订单，以及每个事件需要了解什么信息，以便自动化流程可以由此启动。它不会读取或更改任何内容，也不会发送您的任何信息，除了您已授予该服务的访问权限。",
       "list_reminders": "读取您即将到来的提醒，首先显示下一个，并显示每个提醒的重复频率。",
       "list_tasks": "读取您的任务以及空间中共享的任务：默认显示未完成的任务，除非您要求其他，可按关键词、列表、日期或状态筛选。",
       "mail_draft": "撰写新邮件或回复，并将其保留在邮箱的草稿中，供您自行查看和发送。不会发送任何内容。",
@@ -12239,6 +12309,12 @@
         "about": "助手会自动开始执行人们留给它的任务，每人每次一项，并在结果可查看时通知他们。",
         "value_on": "开启：留给Bragnan的任务无需再次询问即可执行",
         "value_off": "关闭：任务只能标记给Bragnan，不会自动开始任何操作"
+      },
+      "feature_mcp_screens": {
+        "name": "连接服务的屏幕",
+        "about": "连接服务（MCP）可以在答案下方以独立页面显示其结果：地图、计划、面板。该页面仅显示此结果，且任何更改操作都会先征询用户意见。",
+        "value_on": "开启：页面显示在答案下方",
+        "value_off": "关闭：结果以文本形式显示，之前的屏幕将被隐藏"
       }
     },
     "amounts": {
@@ -13092,6 +13168,7 @@
       "manager_restart": "重启 Bragnan",
       "manager_uninstall": "移除服务器部件",
       "manager_update": "更新 Bragnan",
+      "mcp_events": "询问已连接的服务有什么新内容",
       "memory_embed": "准备记忆搜索",
       "memory_ingest": "为记忆读取文件",
       "memory_install_model": "安装记忆搜索模型",

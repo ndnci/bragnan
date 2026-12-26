@@ -7,11 +7,13 @@ import { ScrollView, StyleSheet, View } from "react-native";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "use-intl";
 import { whatIsAsked, type Shown } from "@bragnan/client/asked";
+import type { ServerAsks } from "@bragnan/client/question";
 import { unwrap } from "@bragnan/sdk";
 import { useApi } from "@/state";
 import { useTheme } from "./theme";
 import { MONO } from "./fonts";
 import { Button, Card, Label, Note, Notice } from "./kit";
+import { ServerQuestion } from "./ServerQuestion";
 import { useToolName } from "./toolName";
 import { Text } from "@/ui/Text";
 
@@ -24,6 +26,8 @@ export interface ApprovalLike {
   shown: Shown[];
   risk: string;
   canRemember: boolean;
+  /** What a connected service asks, instead of an approval. */
+  question: ServerAsks | null;
   /** `outside_content` or `unknown_address`: what the request read could be steering it. */
   reason: string | null;
   status: string;
@@ -72,7 +76,19 @@ function What({ asked: a }: { asked: ApprovalLike }) {
 
 const LONGER = ["request", "hour", "always"] as const;
 
-export function ApprovalCard({ asked }: { asked: readonly [ApprovalLike, ...ApprovalLike[]] }) {
+type Asked = { asked: readonly [ApprovalLike, ...ApprovalLike[]] };
+
+/** What waits for the person: an action to allow, or a question of a connected service. */
+export function ApprovalCard({ asked }: Asked) {
+  const [a] = asked;
+  return a.question ? (
+    <ServerQuestion id={a.id} asks={a.question} status={a.status} />
+  ) : (
+    <ActionCard asked={asked} />
+  );
+}
+
+function ActionCard({ asked }: Asked) {
   const t = useTranslations("approval");
   const tc = useTranslations("common");
   const ts = useTranslations("shared.approval");
@@ -88,7 +104,7 @@ export function ApprovalCard({ asked }: { asked: readonly [ApprovalLike, ...Appr
     return (
       <>
         {asked.map((one) => (
-          <ApprovalCard key={one.id} asked={[one]} />
+          <ActionCard key={one.id} asked={[one]} />
         ))}
       </>
     );

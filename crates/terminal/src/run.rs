@@ -28,6 +28,8 @@ pub struct Approval {
     /// Those asked at the same time share it.
     pub batch: String,
     pub search_missing: bool,
+    /// What a connected service asks, instead of an approval (ADR-0164).
+    pub question: Option<Value>,
 }
 
 impl Approval {
@@ -47,6 +49,7 @@ impl Approval {
             site: text(&a["site"]),
             batch: text(&a["batch_id"]).unwrap_or_else(|| id.clone()),
             search_missing: a["search_missing"] == true,
+            question: a.get("question").filter(|q| q.is_object()).cloned(),
             id,
         }
     }
@@ -119,6 +122,8 @@ pub struct Run {
     pub approvals: Vec<Approval>,
     /// The settings it proposed to change (ADR-0140).
     pub proposals: Vec<String>,
+    /// The results a connected server shows in a screen of its own (ADR-0165).
+    pub screens: Vec<String>,
     /// Where it was filed by itself, or could be.
     pub filed: Option<Filed>,
 }
@@ -190,6 +195,12 @@ impl Run {
                     && !self.proposals.contains(&id)
                 {
                     self.proposals.push(id);
+                }
+                if p["subject"]["kind"] == "mcp_screen"
+                    && let Some(id) = text(&p["subject"]["id"])
+                    && !self.screens.contains(&id)
+                {
+                    self.screens.push(id);
                 }
                 match (step, p["status"].as_str()) {
                     (Some((_, title)), Some("succeeded" | "failed")) => News::Ended {
@@ -449,6 +460,11 @@ pub async fn follow(client: &mut Client, id: &str, look: &Look<'_>) -> Result<(R
                 eprintln!("{}", look.ink.warning("This request was cancelled."));
             }
             if !look.quiet {
+                if !run.screens.is_empty() {
+                    let said =
+                        format!("There is a screen to see with this answer: {site}/requests/{id}/answer");
+                    eprintln!("{}", look.ink.quiet(&said));
+                }
                 crate::proposals::offer(client, &run.proposals, look.ink).await?;
             }
             let end = if run.status == "succeeded" {
@@ -579,6 +595,9 @@ async fn decide(client: &mut Client, asked: &[Approval], ink: Ink) -> Result<Opt
     let Some(first) = asked.first() else {
         return Ok(Some(Said::Refuse));
     };
+    if let Some(question) = &first.question {
+        return reply(client, first, question, ink).await;
+    }
     let title = short(&first.title, 120);
     let title = match asked.len() {
         1 => title,
@@ -621,20 +640,145 @@ async fn decide(client: &mut Client, asked: &[Approval], ink: Ink) -> Result<Opt
             Said::Allow(how) => json!({ "approve": true, "remember": how, "all": asked.len() > 1 }),
             Said::Refuse => json!({ "approve": false, "all": asked.len() > 1 }),
         };
-        let path = format!("/api/v1/approvals/{}/decide", part(&first.id));
-        return match client.call(Method::POST, &path, Some(&body)).await {
-            Ok(_) => Ok(Some(*said)),
-            // Answered in the app meanwhile, or out of time: the request says what came of it.
-            Err(e)
-                if e.downcast_ref::<bragnan_paired::http::Refused>()
-                    .is_some_and(|r| r.status == 409) =>
-            {
-                eprintln!("  It was already answered elsewhere.");
-                Ok(Some(*said))
+        return settle(client, &first.id, &body).await.map(|()| Some(*said));
+    }
+}
+
+/// Sends an answer.
+async fn settle(client: &mut Client, id: &str, body: &Value) -> Result<()> {
+    let path = format!("/api/v1/approvals/{}/decide", part(id));
+    match client.call(Method::POST, &path, Some(body)).await {
+        Ok(_) => Ok(()),
+        // Answered in the app meanwhile, or out of time: the request says what came of it.
+        Err(e)
+            if e.downcast_ref::<bragnan_paired::http::Refused>()
+                .is_some_and(|r| r.status == 409) =>
+        {
+            eprintln!("  It was already answered elsewhere.");
+            Ok(())
+        }
+        Err(e) => Err(e),
+    }
+}
+
+/// One line per field of what a service asks. `None` when nobody answered.
+async fn reply(client: &mut Client, a: &Approval, question: &Value, ink: Ink) -> Result<Option<Said>> {
+    let words = |v: &Value| clean(v.as_str().unwrap_or_default());
+    eprintln!(
+        "\n{} {}",
+        ink.warning("?"),
+        ink.bold(&format!("{} asks you something", words(&question["server"])))
+    );
+    eprintln!("  Your answer is sent to this service: never write a password or a key.");
+    let mut given = serde_json::Map::new();
+    for q in question["questions"].as_array().into_iter().flatten() {
+        for line in words(&q["message"]).lines() {
+            eprintln!("  {line}");
+        }
+        if q["url"].is_string() {
+            eprintln!(
+                "  Open this page, do what it asks, then come back:\n  {}",
+                words(&q["url"])
+            );
+        }
+        let mut fields = serde_json::Map::new();
+        for f in q["fields"].as_array().into_iter().flatten() {
+            let said = loop {
+                eprintln!("  {}", asked_of(f));
+                let Some(line) = ask::line("> ")? else {
+                    return Ok(None);
+                };
+                match value_of(f, &line) {
+                    Ok(v) => break v,
+                    Err(why) => eprintln!("  {}", ink.warning(why)),
+                }
+            };
+            if let (Some(name), Some(v)) = (f["name"].as_str(), said) {
+                fields.insert(name.to_owned(), v);
             }
-            Err(e) => Err(e),
+        }
+        if let Some(key) = q["key"].as_str() {
+            given.insert(key.to_owned(), Value::Object(fields));
+        }
+    }
+    loop {
+        eprintln!("  [y] send it\n  [n] do not answer: the action stops");
+        let (body, said) = match ask::line("> ")?.as_deref() {
+            Some("y" | "Y") => (json!({ "approve": true, "reply": given }), Said::Allow("once")),
+            Some("n" | "N") => (json!({ "approve": false }), Said::Refuse),
+            Some(_) => continue,
+            None => return Ok(None),
+        };
+        return settle(client, &a.id, &body).await.map(|()| Some(said));
+    }
+}
+
+/// A field in one line: its name, how it is written, what can be picked, and what is taken by itself.
+fn asked_of(f: &Value) -> String {
+    let words = |v: &Value| clean(v.as_str().unwrap_or_default());
+    let mut line = words(&f["title"]);
+    let about = words(&f["description"]);
+    if !about.is_empty() {
+        line += &format!(" — {about}");
+    }
+    let choices: Vec<String> = f["choices"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .enumerate()
+        .map(|(i, c)| format!("{}) {}", i + 1, words(&c["title"])))
+        .collect();
+    let how = match f["kind"].as_str().unwrap_or_default() {
+        "date" => "YYYY-MM-DD".to_owned(),
+        "date_time" => "YYYY-MM-DDTHH:MM:SSZ".to_owned(),
+        "switch" => "y or n".to_owned(),
+        "choice" => choices.join("  "),
+        "choices" => format!("{}  (several: 1,2)", choices.join("  ")),
+        _ => String::new(),
+    };
+    if !how.is_empty() {
+        line += &format!(" [{how}]");
+    }
+    match &f["default"] {
+        Value::Null if f["required"] != true => line + " (optional)",
+        Value::Null => line,
+        Value::String(s) => format!("{line} (by default: {})", clean(s)),
+        other => format!("{line} (by default: {})", clean(&other.to_string())),
+    }
+}
+
+/// What was typed, as the service expects it. Nothing: what it proposes, or nothing at all.
+fn value_of(f: &Value, line: &str) -> Result<Option<Value>, &'static str> {
+    let line = line.trim();
+    if line.is_empty() {
+        return match &f["default"] {
+            Value::Null if f["required"] == true => Err("An answer is needed here."),
+            Value::Null => Ok(None),
+            by_default => Ok(Some(by_default.clone())),
         };
     }
+    let picked = |n: &str| {
+        let at = n.trim().parse::<usize>().ok()?.checked_sub(1)?;
+        f["choices"].get(at).map(|c| c["value"].clone())
+    };
+    let unknown = "Give its number.";
+    Ok(Some(match f["kind"].as_str().unwrap_or_default() {
+        "switch" => match line.to_ascii_lowercase().as_str() {
+            "y" | "yes" => json!(true),
+            "n" | "no" => json!(false),
+            _ => return Err("Answer y or n."),
+        },
+        "integer" => json!(line.parse::<i64>().map_err(|_| "A whole number is needed.")?),
+        "number" => json!(line.parse::<f64>().map_err(|_| "A number is needed.")?),
+        "choice" => picked(line).ok_or(unknown)?,
+        "choices" => Value::Array(
+            line.split(',')
+                .map(picked)
+                .collect::<Option<Vec<_>>>()
+                .ok_or(unknown)?,
+        ),
+        _ => json!(line),
+    }))
 }
 
 /// A request that waits: at a limit, or because someone paused it. False when it stays so.

@@ -780,6 +780,13 @@ main:has(.answer-card) .hologram {
 /* Its middle may be far above the sphere: the arrow stays at the height of the sphere. */
 .speech[data-tall]:not([data-inline]) {
   --at: calc(100% - min(100% - 40px, 110px) - 9px);
+  /* As high as the header lets it (lib/roomAbove.ts): then what is asked scrolls, and the buttons stay. */
+  display: flex;
+  flex-direction: column;
+  max-height: var(--room, none);
+}
+.speech[data-tall]:not([data-inline]) > * {
+  min-height: 0;
 }
 /*
  * What went wrong, with what to do about it: wide enough for its buttons side by side, and a little higher

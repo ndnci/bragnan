@@ -71,6 +71,7 @@ export const OPTION_CARDS = {
     "feature_import_assistant",
     "feature_tables",
     "feature_tasks_alone",
+    "feature_mcp_screens",
   ],
   // Shown by SandboxLimits and SandboxBrowsers, with what the server recommends.
   sandbox: [

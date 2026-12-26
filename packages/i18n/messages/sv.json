@@ -1817,7 +1817,8 @@
       "old_excel": "Det här är en gammal Excel-fil (.xls). Spara den som .xlsx och försök igen.",
       "too_many_rows": "Det här bladet har fler rader än en tabell kan innehålla ({$tableRows}).",
       "feature_off": "Detta är avstängt här. En administratör kan slå på det under Administration, Funktioner.",
-      "someone_else": "Denna uppgift tillhör någon annan."
+      "someone_else": "Denna uppgift tillhör någon annan.",
+      "asks_too_much": "Denna tjänst ber om något som Bragnan inte ger."
     },
     "payload_too_large": "Detta är större än tillåtet.",
     "demo": "Ingår inte i demon: på din egen Bragnan fungerar detta."
@@ -1970,6 +1971,38 @@
         "askAdmin": "En administratör kan välja en i Anslutna tjänster.",
         "choose": "Välj en söktjänst"
       }
+    },
+    "question": {
+      "title": "{server} frågar dig något",
+      "what": "Vad den frågar",
+      "who": "Denna fråga kommer från {server}, en tjänst du har kopplat, och ditt svar skickas dit. Skriv aldrig ett lösenord eller en nyckel i den.",
+      "open": "Öppna {site}",
+      "pageHint": "Gör vad sidan ber om, kom sedan tillbaka hit och fortsätt.",
+      "choose": "Välj…",
+      "time": "Tid",
+      "send": "Skicka",
+      "continue": "Fortsätt",
+      "decline": "Svara inte",
+      "answered": "Svar skickat.",
+      "declined": "Du svarade inte.",
+      "problem": {
+        "required": "Detta fält är obligatoriskt.",
+        "out_of_range": "Detta är för kort, för långt eller utanför intervallet.",
+        "invalid": "Detta värde är inte giltigt."
+      }
+    },
+    "screen": {
+      "title": "Skärm från {server}",
+      "sites": "den kan använda {sites}",
+      "gone": "En skärm fanns här. Den är borta med servern den kom ifrån.",
+      "failed": "Denna skärm kunde inte visas.",
+      "wants": "Skärmen från {server} vill använda ”{tool}”.",
+      "linkTitle": "Öppna denna sida?",
+      "opens": "Skärmen från {server} vill öppna denna sida i en ny flik:",
+      "open": "Öppna",
+      "linkDeclined": "Du öppnade inte denna sida.",
+      "elsewhere": "{server} visar detta resultat i en egen skärm, som öppnas i webbappen.",
+      "openElsewhere": "Öppna skärmen"
     },
     "fallback": "{from} svarade inte; bytte till {to} ({provider}).",
     "light": "Enkel förfrågan: besvarad av lättviktsmodellen {model}.",
@@ -4052,7 +4085,8 @@
       "github_issue": "När en GitHub-issue ändras",
       "github_comment": "När någon kommenterar på GitHub",
       "table_row_added": "När en rad läggs till i en tabell",
-      "table_value_set": "När en kolumn i en tabell får ett värde"
+      "table_value_set": "När en kolumn i en tabell får ett värde",
+      "mcp_event": "När något händer i en kopplad tjänst"
     },
     "when": {
       "hourly": "{interval, plural, one {Varje timme} other {Var #:e timme}} vid minut {minute}",
@@ -4063,7 +4097,9 @@
       "once": "En gång",
       "webhook": "Vid en signerad webhook",
       "manual": "Manuellt",
-      "minutes": "{count, plural, one {Varje minut} other {Var #:e minut}}"
+      "minutes": "{count, plural, one {Varje minut} other {Var #:e minut}}",
+      "service": "När ”{event}” händer i {service}",
+      "serviceGone": "När ”{event}” händer i en tjänst som inte längre är kopplad"
     },
     "concurrency": {
       "skip": "Hoppa över om fortfarande körs",
@@ -4385,6 +4421,33 @@
       "example": "Till exempel: skriv till mig bara på vardagar och lägg till priset från förra veckan.",
       "send": "Fråga Bragnan",
       "noModel": "Anslut en modell först: Bragnan behöver en för att kunna svara."
+    },
+    "service": {
+      "service": "Tjänst",
+      "chooseService": "Välj en tjänst",
+      "connect": "Koppla en tjänst",
+      "event": "Vad som händer där",
+      "chooseEvent": "Välj vad som händer",
+      "asking": "Frågar {service}…",
+      "required": "Välj en.",
+      "hint": "Bragnan frågar tjänsten regelbundet vad som är nytt och startar en gång för varje händelse, från och med nu. Vad tjänsten säger är data att arbeta med: det räknas aldrig som en förfrågan från dig.",
+      "silent": "{service} säger inte vad som händer i den, så den kan inte starta en automatisering. Tjänster som kan säga det i sin dokumentation, under ”MCP Events”.",
+      "notAnswering": "{service} sade inte vad som händer i den",
+      "obstacles": {
+        "only_sent": "Kan inte starta en automatisering: tjänsten skickar den till en adress på internet och kan inte tillfrågas.",
+        "arguments": "Kan inte starta en automatisering: den vill ha detaljer som inget fält här kan innehålla."
+      },
+      "errors": {
+        "no_events": "Denna tjänst säger inte längre vad som händer i den.",
+        "no_event": "Denna tjänst annonserar inte denna händelse.",
+        "arguments": "De angivna detaljerna är inte de som tjänsten vill ha."
+      },
+      "gone": "Tjänst borttagen",
+      "goneInfo": "Tjänsten som denna automatisering följer är inte längre kopplad, så inget startar den. Öppna automatiseringen för att välja en annan.",
+      "off": "Tjänst avstängd",
+      "offInfo": "{service} är avstängd i Min Bragnan, Andra appar: inget startar denna automatisering förrän den är på igen.",
+      "noAnswer": "Inget svar från tjänsten",
+      "againInfo": "Bragnan frågar igen, mer och mer sällan, och pausar sedan automatiseringen och meddelar dig."
     }
   },
   "files": {
@@ -8368,6 +8431,10 @@
     "readOnlyInfo": "Det slår bara upp saker, så det körs utan att fråga dig.",
     "changesInfo": "Det kan ändra saker i den andra appen, så det frågar dig först.",
     "destructiveInfo": "Det kan ta bort eller skriva över saker, så det frågar dig varje gång.",
+    "screen": "Med en skärm",
+    "screenInfo": "Dess resultat visas på en sida på denna server, under svaret. Den sidan hålls separat från Bragnan: den får bara detta resultat.",
+    "screenOnly": "För dess skärmar",
+    "screenOnlyInfo": "Endast skärmarna på denna server använder det. Din assistent ser det inte.",
     "statusInfo": {
       "ok": "Servern svarar och din assistent kan använda dess verktyg.",
       "review": "Servern har ändrat sina verktyg. Titta på ändringarna nedan och acceptera dem, eller inte.",
@@ -10915,6 +10982,7 @@
       "github_repos": "Lista GitHub-repositories",
       "github_search": "Sök kod på GitHub",
       "list_automations": "Lista automatiseringar",
+      "list_service_events": "Lista händelser för tjänster",
       "list_reminders": "Lista påminnelser",
       "list_tasks": "Lista uppgifter",
       "mail_draft": "Skriv ett e-postutkast",
@@ -11065,6 +11133,7 @@
       "github_repos": "Listar de arkiv du har öppnat för Bragnan.",
       "github_search": "Söker i koden för ett arkiv.",
       "list_automations": "Läser dina automatiseringar: vad som startar dem och när de körs nästa gång.",
+      "list_service_events": "Frågar dina anslutna tjänster vad som kan hända i dem, för att en automatisering ska kunna starta från dem.",
       "list_reminders": "Läser dina kommande påminnelser och hur ofta de upprepas.",
       "list_tasks": "Läser dina uppgifter och de delade, efter lista, datum eller status.",
       "mail_draft": "Skriver ett e-postmeddelande och lämnar det i dina utkast; inget skickas.",
@@ -11179,7 +11248,7 @@
       "card_issue": "Skapar ett virtuellt kort hos den kortutgivare du anslutit, för ett enda köp på en enda webbplats, begränsat till dess belopp. Modellen ser aldrig numret, och kortet stängs av sig själv efter köpet. Du godkänner det om inte en av dina köpregler täcker webbplatsen och beloppet.",
       "change_setting": "Ändrar en av dina inställningar när du ber om det: tema, språk, tidszon, namn, röst, aviseringar, tysta timmar, bilder i webbläsaren. Det som skyddar ditt konto, ditt lösenord och dessa behörigheter kan aldrig ändras på detta sätt.",
       "confirm_credential": "Berättar hur en registrering gick: den nya inloggningen stannar i ditt valv om det fungerade, och tas bort om webbplatsen avvisade den.",
-      "create_automation": "Ställer in något som händer utan dig: enligt ett schema, en gång vid ett datum, eller när en uppgift skapas, slutförs eller tilldelas. Den kan sedan fråga Bragnan något, lägga till en uppgift eller meddela dig. Du godkänner varje automatisering innan den startar.",
+      "create_automation": "Skapar något som händer utan dig: enligt ett schema, en gång vid ett datum, när en uppgift skapas, slutförs eller tilldelas, eller när något händer i en tjänst du har anslutit. Den kan sedan fråga Bragnan något, lägga till en uppgift eller meddela dig. Du godkänner varje automatisering innan den startar.",
       "set_morning_brief": "Ställer in tid och dagar för din morgonbriefing, vad den tittar på (kalender, uppgifter, påminnelser, e-post, Bragnans inkorg) och vad du vill ha mer, eller pausar den. Det finns en för varje person. Du godkänner varje ändring innan den tillämpas, och varje brief är en förfrågan till din modell. Den tar aldrig bort din brief eller dess historik: du gör det på dess skärm.",
       "create_automation_script": "Skriver ett litet program som övervakar något åt dig, till exempel ett pris, en aktie eller nya jobberbjudanden, och körs av sig själv enligt ett schema. Det körs isolerat och når endast de listade webbplatserna. Du läser programmet och godkänner det innan det någonsin körs.",
       "create_credential": "Förbereder ett nytt konto på en webbplats: skapar ett starkt lösenord på servern och sparar inloggningen i ditt valv. Modellen ser aldrig lösenordet; den kan bara få det ifyllt på den webbplatsen.",
@@ -11215,6 +11284,7 @@
       "github_repos": "Listar de GitHub-repositories du öppnat för Bragnan: namn, main-branch, privat eller offentlig, och om ändringar är möjliga. Inget annat repository kan läsas eller ändras.",
       "github_search": "Söker i koden i ett av dina repositories, på dess main-branch. Mycket stora filer utelämnas, och GitHub begränsar det till ungefär tio sökningar per minut.",
       "list_automations": "Läser dina automatiseringar: vad som startar varje, vad den gör, om den är pausad och när den körs nästa gång.",
+      "list_service_events": "Frågar de tjänster du har anslutit (MCP) vad som kan hända i dem, såsom en ny incident eller en ny beställning, och vad varje händelse vill veta, så att en automatisering kan starta från den. Den läser och ändrar ingenting, och skickar inget av ditt förutom den åtkomst du gav till den tjänsten.",
       "list_reminders": "Läser dina kommande påminnelser, den nästa först, med hur ofta varje upprepas.",
       "list_tasks": "Läser dina uppgifter och de som delas i dina utrymmen: de öppna om du inte ber om andra, efter ord, lista, datum eller status.",
       "mail_draft": "Skriver ett nytt e-postmeddelande eller ett svar och lämnar det i utkasten i din brevlåda, för dig att granska och skicka själv. Ingenting skickas.",
@@ -12239,6 +12309,12 @@
         "about": "Assistenten påbörjar på egen hand de uppgifter som människor lämnar till den, en i taget för varje person, och meddelar dem när de kan läsa resultatet.",
         "value_on": "På: en uppgift som lämnats till Bragnan utförs utan att fråga igen",
         "value_off": "Av: en uppgift kan endast markeras för Bragnan, och ingenting påbörjas på egen hand"
+      },
+      "feature_mcp_screens": {
+        "name": "Skärmar för anslutna tjänster",
+        "about": "En ansluten tjänst (MCP) kan visa sitt resultat på en egen sida under svaret: en karta, en plan, en tavla. Den sidan visar endast detta resultat, och om den vill ändra något frågar den personen först.",
+        "value_on": "På: sidan visas under svaret",
+        "value_off": "Av: resultat visas som text, och tidigare skärmar är dolda"
       }
     },
     "amounts": {
@@ -13092,6 +13168,7 @@
       "manager_restart": "Startar om Bragnan",
       "manager_uninstall": "Tar bort en del av servern",
       "manager_update": "Uppdatering av Bragnan",
+      "mcp_events": "Frågar anslutna tjänster vad som är nytt",
       "memory_embed": "Förbereder minnessökning",
       "memory_ingest": "Läser en fil för minnet",
       "memory_install_model": "Installerar minnessökningsmodellen",

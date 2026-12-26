@@ -10,6 +10,7 @@ import { ScriptReview } from "../panels/automations/Script";
 import { Created } from "../run/Created";
 import { PicturesNote } from "../run/ModelTrouble";
 import { ProposalReview } from "../run/Proposal";
+import { ServerScreen } from "../run/ServerScreen";
 import { SiteRefused } from "../run/SiteRefused";
 import { Markdown } from "../Markdown";
 import { AnswerValues } from "./context";
@@ -54,6 +55,10 @@ function madeBy(steps: readonly RunStep[]) {
         .map((s) => s.subject?.id ?? ""),
     ),
   ].filter(Boolean);
+  // The screens of connected servers, in the order of their calls (ADR-0165).
+  const screens = steps.flatMap((s) =>
+    s.status === "succeeded" && s.subject?.kind === "mcp_screen" ? [s.subject.id] : [],
+  );
   // Sites that refused the server's address, one card each, three at most (ADR-0137).
   const refusedSites = [
     ...new Set(
@@ -62,18 +67,19 @@ function madeBy(steps: readonly RunStep[]) {
       ),
     ),
   ].slice(0, 3);
-  return { scripts, apis, servers, proposals, refusedSites };
+  return { scripts, apis, servers, proposals, screens, refusedSites };
 }
 
 /** Whether there is something to read, or to decide, in the answer of a request. */
 export function isAnswered(view: RunView): boolean {
-  const { scripts, apis, servers, proposals } = madeBy(view.steps);
+  const { scripts, apis, servers, proposals, screens } = madeBy(view.steps);
   return (
     view.text !== "" ||
     scripts.length > 0 ||
     apis.size > 0 ||
     servers.length > 0 ||
     proposals.length > 0 ||
+    screens.length > 0 ||
     view.created.length > 0
   );
 }
@@ -99,7 +105,7 @@ export function AnswerBody({
   /** Something else was asked after it: it no longer proposes to go on from there. */
   over?: boolean;
 }) {
-  const { scripts, apis, servers, proposals, refusedSites } = madeBy(view.steps);
+  const { scripts, apis, servers, proposals, screens, refusedSites } = madeBy(view.steps);
   const stopped = view.phase === "succeeded" ? view.stopped : null;
   const retry = done ? onRetry : undefined;
   return (
@@ -117,6 +123,9 @@ export function AnswerBody({
         </div>
       )}
       <Created media={view.created} />
+      {screens.map((id) => (
+        <ServerScreen key={id} id={id} />
+      ))}
       {/* A program the assistant wrote waits for the person's approval, under the reply that
           presents it (ADR-0066). */}
       {scripts.map((id) => (

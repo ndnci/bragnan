@@ -294,6 +294,7 @@ export const settingsTabs: SettingsTab[] = [
       "options.units.feature_import_assistant",
       "options.units.feature_tables",
       "options.units.feature_tasks_alone",
+      "options.units.feature_mcp_screens",
     ],
   },
   {

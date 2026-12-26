@@ -183,6 +183,8 @@ pub struct Texts {
     pub approval_title: &'static str,
     /// `{action}`: the tool's title.
     pub approval_body: &'static str,
+    /// `{name}`: a connected service that asks the person something in the middle of an action.
+    pub question_title: &'static str,
     /// `{name}`: a web API the assistant proposes to connect waits for the person's decision (ADR-0089).
     pub api_title: &'static str,
     pub api_body: &'static str,
@@ -281,6 +283,8 @@ pub struct ChatTexts {
     pub approvals_off: &'static str,
     /// It uses the mouse and the keyboard of the person's computer: it could press the button itself.
     pub approvals_hands: &'static str,
+    /// Before what a connected service asks. Answered in the app only.
+    pub question: &'static str,
     /// `{summary}`: what the assistant wants to do.
     pub asks: &'static str,
     /// `{summary}`

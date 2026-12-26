@@ -255,6 +255,10 @@ pub fn router(state: AppState) -> Router {
         .route("/mcp/servers/{id}/sign-in", post(routes::mcp::sign_in_again))
         .route("/mcp/servers/{id}/check", post(routes::mcp::check))
         .route("/mcp/servers/{id}/accept", post(routes::mcp::accept))
+        .route("/mcp/servers/{id}/events", get(routes::mcp::events))
+        .route("/mcp/screens/{id}", get(routes::mcp_screens::get))
+        .route("/mcp/screens/{id}/page", get(routes::mcp_screens::page))
+        .route("/mcp/screens/{id}/call", post(routes::mcp_screens::call))
         .route("/mcp/servers/{id}/approve", post(routes::mcp::approve))
         .route(
             "/mcp",

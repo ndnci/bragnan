@@ -409,6 +409,9 @@ impl Process {
             tunnels: bragnan_ways_out::Tunnels::from_config(cfg),
             briefs: cfg.features.has(bragnan_automations::brief::FEATURE),
         })
+        .register(bragnan_worker::service_jobs::Events::from_config(
+            cfg, envelope, &oauth,
+        ))
         .register(bragnan_worker::mail_jobs::Commands {
             envelope: envelope.clone(),
             settings: mail_settings.clone(),
@@ -555,10 +558,15 @@ impl Process {
                 .with_mail(mail_settings.clone())
                 .with_calendar(calendar_settings.clone())
                 .with_apis(std::sync::Arc::new(cfg.api_private.clone()))
+                .with_service_events(bragnan_agent::tools::mcp::McpAccess {
+                    private_origins: std::sync::Arc::new(cfg.mcp_private.clone()),
+                    oauth: oauth.clone(),
+                    ..Default::default()
+                })
                 .with_mcp_servers(bragnan_agent::tools::mcp::McpAccess {
                     private_origins: std::sync::Arc::new(cfg.mcp_private.clone()),
                     oauth: oauth.clone(),
-                    sandbox: None,
+                    ..Default::default()
                 })
                 .with_github(bragnan_github::Settings::from_config(cfg))
                 .with_addresses(bragnan_addresses::Addresses::from_config(cfg))
@@ -587,6 +595,7 @@ impl Process {
                 private_origins: std::sync::Arc::new(cfg.mcp_private.clone()),
                 oauth: oauth.clone(),
                 sandbox: bragnan_sandbox::client::SandboxClient::from_config(cfg),
+                no_screens: !cfg.features.has(bragnan_mcp::screens::FEATURE),
             }),
         })
         .register(bragnan_agent::approvals::ExpireApprovals)
