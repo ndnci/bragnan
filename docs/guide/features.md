@@ -208,6 +208,12 @@ the apps it writes for you in a repository (one commit per revision), and tells 
 is asked of you or someone mentions you. An administrator creates the instance's GitHub App in two
 clicks; anyone installs it on their own accounts and organizations. ([GitHub](github.md))
 
+## Tables
+
+A [table](tables.md) is a list with the columns you choose: job applications, prospects, stock to watch, expenses. You fill it, your
+assistant fills it, and your automations add what they find, never twice. Filters, groups, totals and views you keep; computed columns;
+links to people, files, tasks and rows of other tables; and who changed what. Your assistant counts in them without guessing.
+
 ## Tasks and automations
 
 The agent writes tasks with due dates and reminders, and you can too. A task can come back: choose how

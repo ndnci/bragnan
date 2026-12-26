@@ -13,6 +13,15 @@ its Conventional Commits.
   in the menu of the icon by the clock, and the page of your browser says what is left to do.
 - **Uninstall Bragnan…**, at the bottom of **Connections and options**, takes the app off your computer with all it kept there. In a
   terminal, `bragnan-desktop uninstall` opens the same question, and `bragnan-desktop --help` says what else it understands.
+
+### Tables
+- **Tables of your own**, with the columns you choose: job applications, prospects, stock to watch, expenses. Start from a model, from
+  nothing, or ask Bragnan to make it. Filters, groups, totals, views you keep, computed columns, links to people, files, tasks and rows of
+  other tables, and who changed what.
+- **Your assistant and your automations fill them, and count in them.** A column can hold a value once only: what an automation finds every
+  morning is never added twice. Deleting rows always asks you first.
+
+### The app for computers
 - On Linux, the packages say who makes the app, its page and what it does, and software centers show its name, its icon and pictures of it once
   it is installed. Ubuntu still says “Potentially unsafe” of any `.deb` that is not from its store: the guide explains it.
 
