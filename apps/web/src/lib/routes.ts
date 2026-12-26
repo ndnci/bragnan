@@ -294,7 +294,7 @@ function decodePart(part: string): string | null {
 
 function match(pattern: string, parts: readonly string[]): Params | null {
   const wanted = pattern.split("/").filter(Boolean);
-  const params: Params = { id: "", helper: "", app: "", date: "", trail: [] };
+  const params: Params = { id: "", helper: "", view: "", row: "", app: "", date: "", trail: [] };
   for (const [i, want] of wanted.entries()) {
     if (want === "{trail...}") {
       const rest = parts.slice(i).map(decodePart);
@@ -304,7 +304,7 @@ function match(pattern: string, parts: readonly string[]): Params | null {
     }
     const part = parts[i];
     if (part === undefined) return null;
-    const name = /^\{(id|helper|app|date)\}$/.exec(want)?.[1] as Exclude<keyof Params, "trail"> | undefined;
+    const name = /^\{(id|helper|view|row|app|date)\}$/.exec(want)?.[1] as Exclude<keyof Params, "trail"> | undefined;
     if (!name) {
       if (part !== want) return null;
     } else {
