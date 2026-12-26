@@ -227,8 +227,8 @@ export function Header() {
 }
 
 /**
- * A row of the menu with its eye, at the far end. Shown under the pointer or the focus, always where
- * there is no pointer to hover with.
+ * A row of the menu with its eye, at the far end. Shown under the pointer or the focus of the keyboard, always
+ * where there is no pointer to hover with. A press leaves the focus on the eye: that alone does not keep it in sight.
  */
 function Row({ id, name, children }: { id: string; name: string; children: ReactNode }) {
   return (
@@ -267,7 +267,7 @@ function RowEye({
         // It changes the bar, it opens nothing: the screenshot tour leaves it alone.
         data-tour="skip"
         onClick={() => choose(toggled(chosen, id))}
-        className={`${className} opacity-0 focus-visible:opacity-100 group-focus-within:opacity-100 group-hover:opacity-100 [@media(hover:none)]:opacity-100`}
+        className={`${className} opacity-0 focus-visible:opacity-100 group-has-[:focus-visible]:opacity-100 group-hover:opacity-100 [@media(hover:none)]:opacity-100`}
       >
         <Eye size={16} stroke={1.7} aria-hidden="true" />
       </ActionIcon>

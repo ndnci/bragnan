@@ -945,6 +945,11 @@
       "account": "Omat Bragnan-osion",
       "admin": "Ylläpito-osion"
     },
+    "sections": {
+      "all": "Kaikki osiot",
+      "search": "Etsi asetusta",
+      "none": "Yksikään asetus ei täsmää."
+    },
     "sandbox": {
       "title": "Koodihiekkalaatikko",
       "intro": "Missä avustaja suorittaa kirjoittamiaan ohjelmia kaikille tässä instanssissa. Jokainen alla oleva ominaisuus voidaan kytkeä pois päältä milloin tahansa.",

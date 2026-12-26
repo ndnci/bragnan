@@ -945,6 +945,11 @@
       "account": "Mina Bragnan-sektioner",
       "admin": "Administrationssektioner"
     },
+    "sections": {
+      "all": "Alla sektioner",
+      "search": "Sök efter en inställning",
+      "none": "Ingen inställning matchar."
+    },
     "sandbox": {
       "title": "Kodsandlåda",
       "intro": "Där assistenten kör programmen den skriver, för alla på denna instans. Varje funktion nedan kan stängas av när som helst.",

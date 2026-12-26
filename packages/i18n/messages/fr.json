@@ -945,6 +945,11 @@
       "account": "Rubriques de Mon Bragnan",
       "admin": "Sections de l’administration"
     },
+    "sections": {
+      "all": "Toutes les sections",
+      "search": "Rechercher un réglage",
+      "none": "Aucun réglage ne correspond."
+    },
     "sandbox": {
       "title": "Bac à sable de code",
       "intro": "Là où l’assistant exécute les programmes qu’il écrit, pour tout le monde sur cette instance. Chaque fonction ci-dessous peut être coupée à tout moment.",

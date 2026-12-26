@@ -945,6 +945,11 @@
       "account": "Mijn Bragnan-secties",
       "admin": "Beheersecties"
     },
+    "sections": {
+      "all": "Alle secties",
+      "search": "Een instelling zoeken",
+      "none": "Geen overeenkomende instelling."
+    },
     "sandbox": {
       "title": "Code sandbox",
       "intro": "Waar de assistent de programma's uitvoert die hij schrijft, voor iedereen op deze instantie. Elke functie hieronder kan op elk moment worden uitgeschakeld.",
