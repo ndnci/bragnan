@@ -43,6 +43,7 @@ fn on(state: &AppState) -> Result<(), Error> {
 }
 
 #[derive(Deserialize, IntoParams)]
+#[into_params(parameter_in = Query)]
 pub struct TablesQuery {
     /// Also those put away.
     #[serde(default)]
@@ -281,6 +282,7 @@ pub async fn get_row(
 }
 
 #[derive(Deserialize, IntoParams)]
+#[into_params(parameter_in = Query)]
 pub struct SearchTablesQuery {
     pub q: String,
     pub limit: Option<i64>,

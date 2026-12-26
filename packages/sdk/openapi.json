@@ -26353,6 +26353,1130 @@
         }
       }
     },
+    "/api/v1/tables": {
+      "get": {
+        "tags": [
+          "tables"
+        ],
+        "operationId": "listTables",
+        "parameters": [
+          {
+            "name": "archived",
+            "in": "query",
+            "description": "Also those put away.",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DataTable"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "tables"
+        ],
+        "operationId": "createTable",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DataTableRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataTableDetail"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tables/search": {
+      "get": {
+        "tags": [
+          "tables"
+        ],
+        "summary": "Rows of any table that have these words.",
+        "operationId": "searchTables",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TableRowFound"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tables/{id}": {
+      "get": {
+        "tags": [
+          "tables"
+        ],
+        "operationId": "getTable",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataTableDetail"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "tables"
+        ],
+        "summary": "Deletes a table with its columns, its rows and their history, for good.",
+        "operationId": "deleteTable",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "tables"
+        ],
+        "operationId": "updateTable",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DataTableRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataTableDetail"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tables/{id}/export": {
+      "post": {
+        "tags": [
+          "tables"
+        ],
+        "summary": "The rows that match, as a CSV file.",
+        "operationId": "exportTable",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExportTableRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The rows, with the names of the columns first",
+            "content": {
+              "text/csv": {}
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tables/{id}/fields": {
+      "post": {
+        "tags": [
+          "tables"
+        ],
+        "operationId": "addTableField",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TableFieldRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TableField"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tables/{id}/fields/{field_id}": {
+      "delete": {
+        "tags": [
+          "tables"
+        ],
+        "summary": "Deletes a column and what it held in every row.",
+        "operationId": "deleteTableField",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "field_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "tables"
+        ],
+        "summary": "Changes a column. A new kind keeps the values that can follow it; the others are only emptied with `accept_loss`.",
+        "operationId": "updateTableField",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "field_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TableFieldRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TableFieldChanged"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tables/{id}/rows": {
+      "post": {
+        "tags": [
+          "tables"
+        ],
+        "summary": "Adds and changes rows, all of them or none.",
+        "operationId": "saveTableRows",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveRowsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SavedRows"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tables/{id}/rows/delete": {
+      "post": {
+        "tags": [
+          "tables"
+        ],
+        "summary": "Deletes rows with their history, for good.",
+        "operationId": "deleteTableRows",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeleteRowsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeletedRows"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tables/{id}/rows/find": {
+      "post": {
+        "tags": [
+          "tables"
+        ],
+        "summary": "The rows that match conditions and words, in an order.",
+        "operationId": "findTableRows",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TableQuery"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TablePage"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tables/{id}/rows/{row_id}": {
+      "get": {
+        "tags": [
+          "tables"
+        ],
+        "summary": "A row with what it names, the rows that name it and what happened to it.",
+        "operationId": "getTableRow",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "row_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TableRowDetail"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tables/{id}/summary": {
+      "post": {
+        "tags": [
+          "tables"
+        ],
+        "summary": "How many rows match, in all and for each value of a column, with sums, averages and extremes.",
+        "operationId": "summarizeTable",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TableSummaryRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TableSummary"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tables/{id}/views": {
+      "post": {
+        "tags": [
+          "tables"
+        ],
+        "operationId": "createTableView",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TableViewRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TableView"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tables/{id}/views/{view_id}": {
+      "delete": {
+        "tags": [
+          "tables"
+        ],
+        "operationId": "deleteTableView",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "view_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "tables"
+        ],
+        "operationId": "updateTableView",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "view_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TableViewRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TableView"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/task-labels": {
       "get": {
         "tags": [
@@ -40475,6 +41599,161 @@
           }
         }
       },
+      "DataTable": {
+        "type": "object",
+        "required": [
+          "id",
+          "workspace_id",
+          "name",
+          "color",
+          "position",
+          "created_by_agent",
+          "rows",
+          "can_edit",
+          "updated_at"
+        ],
+        "properties": {
+          "archived_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "can_edit": {
+            "type": "boolean",
+            "description": "The caller may change it."
+          },
+          "color": {
+            "type": "string"
+          },
+          "created_by_agent": {
+            "type": "boolean"
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "icon": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "position": {
+            "type": "number",
+            "format": "double"
+          },
+          "rows": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "DataTableDetail": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/DataTable"
+          },
+          {
+            "type": "object",
+            "required": [
+              "fields",
+              "views"
+            ],
+            "properties": {
+              "fields": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/TableField"
+                },
+                "description": "In their order; the first text names a row."
+              },
+              "views": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/TableView"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "DataTableRequest": {
+        "type": "object",
+        "properties": {
+          "archived": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "color": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TableFieldRequest"
+            },
+            "description": "When creating: its columns, in order. Without any, it has one text, `Name`."
+          },
+          "icon": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Required when creating."
+          },
+          "position": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double"
+          },
+          "workspace_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "When creating (default: the personal one)."
+          }
+        }
+      },
       "DecideApprovalRequest": {
         "type": "object",
         "required": [
@@ -40497,7 +41776,35 @@
           }
         }
       },
+      "DeleteRowsRequest": {
+        "type": "object",
+        "required": [
+          "rows"
+        ],
+        "properties": {
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        }
+      },
       "DeletedRecordings": {
+        "type": "object",
+        "required": [
+          "deleted"
+        ],
+        "properties": {
+          "deleted": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          }
+        }
+      },
+      "DeletedRows": {
         "type": "object",
         "required": [
           "deleted"
@@ -41694,6 +43001,24 @@
             "type": "string"
           }
         }
+      },
+      "ExportTableRequest": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/TableFilter"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "sort": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/TableSort"
+                }
+              }
+            }
+          }
+        ]
       },
       "FailedInstall": {
         "type": "object",
@@ -54836,6 +56161,63 @@
           }
         }
       },
+      "SaveRowsRequest": {
+        "type": "object",
+        "required": [
+          "rows"
+        ],
+        "properties": {
+          "add_choices": {
+            "type": "boolean",
+            "description": "Adds to a column the choices it does not have yet, instead of refusing them."
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TableRowRequest"
+            }
+          },
+          "unique_by": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A column that tells rows apart: a row that is already there with the same value is changed instead of being added\na second time."
+          }
+        }
+      },
+      "SavedRows": {
+        "type": "object",
+        "required": [
+          "created",
+          "updated",
+          "unchanged"
+        ],
+        "properties": {
+          "created": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "unchanged": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "They were already like this."
+          },
+          "updated": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        }
+      },
       "ScienceKit": {
         "allOf": [
           {
@@ -57623,6 +59005,25 @@
           }
         }
       },
+      "TableChoice": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "color": {
+            "type": "string",
+            "description": "One of the interface's named colours."
+          },
+          "id": {
+            "type": "string",
+            "description": "Given by the server when it is empty; what the rows hold."
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
       "TableColumn": {
         "type": "object",
         "description": "A column of a table, from its first rows.",
@@ -57668,6 +59069,843 @@
           },
           "separator": {
             "type": "string"
+          }
+        }
+      },
+      "TableCondition": {
+        "type": "object",
+        "required": [
+          "field",
+          "op"
+        ],
+        "properties": {
+          "field": {
+            "type": "string",
+            "description": "The key or the name of a column."
+          },
+          "op": {
+            "$ref": "#/components/schemas/TableConditionOp"
+          },
+          "value": {
+            "type": "object",
+            "description": "What it is compared with, or a list of which one is enough. A date may be said from today: `today`, `today-7`,\n`today+30`. A person may be `me`."
+          }
+        }
+      },
+      "TableConditionOp": {
+        "type": "string",
+        "enum": [
+          "is",
+          "is_not",
+          "contains",
+          "does_not_contain",
+          "less",
+          "at_most",
+          "more",
+          "at_least",
+          "empty",
+          "not_empty"
+        ]
+      },
+      "TableField": {
+        "type": "object",
+        "description": "A column.",
+        "required": [
+          "id",
+          "table_id",
+          "key",
+          "name",
+          "kind",
+          "options",
+          "required",
+          "unique",
+          "position"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "key": {
+            "type": "string",
+            "description": "What rows, formulas and filters call it. It never changes."
+          },
+          "kind": {
+            "$ref": "#/components/schemas/TableFieldKind"
+          },
+          "name": {
+            "type": "string"
+          },
+          "options": {
+            "$ref": "#/components/schemas/TableFieldOptions"
+          },
+          "position": {
+            "type": "number",
+            "format": "double"
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "table_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "unique": {
+            "type": "boolean",
+            "description": "Two rows cannot have the same value."
+          }
+        }
+      },
+      "TableFieldChanged": {
+        "type": "object",
+        "description": "A column after it changed, and how many cells were emptied by it.",
+        "required": [
+          "field",
+          "emptied"
+        ],
+        "properties": {
+          "emptied": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "field": {
+            "$ref": "#/components/schemas/TableField"
+          }
+        }
+      },
+      "TableFieldKind": {
+        "type": "string",
+        "enum": [
+          "text",
+          "long_text",
+          "number",
+          "money",
+          "checkbox",
+          "date",
+          "date_time",
+          "choice",
+          "tags",
+          "url",
+          "email",
+          "phone",
+          "person",
+          "file",
+          "row",
+          "task",
+          "formula"
+        ]
+      },
+      "TableFieldOptions": {
+        "type": "object",
+        "description": "What a column needs besides its kind; each kind uses its own.",
+        "properties": {
+          "choices": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TableChoice"
+            },
+            "description": "Of a choice and of tags."
+          },
+          "currency": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Of an amount: ISO 4217."
+          },
+          "decimals": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "Digits shown after the point, for a number, an amount and a formula.",
+            "minimum": 0
+          },
+          "formula": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Of `formula`: arithmetic on the keys of the other columns (`price * quantity`)."
+          },
+          "table_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "Of `row`: the table its rows are in. Empty once that table is deleted."
+          },
+          "unit": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Written after a number or a formula: `km`, `%`."
+          }
+        }
+      },
+      "TableFieldRequest": {
+        "type": "object",
+        "description": "A column to make or to change. What is absent stays.",
+        "properties": {
+          "accept_loss": {
+            "type": "boolean",
+            "description": "Changing the kind of a column empties the cells whose value cannot follow: `true` accepts it. Without it, the\nchange is refused and says how many."
+          },
+          "kind": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/TableFieldKind",
+                "description": "Required when creating."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Required when creating."
+          },
+          "options": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/TableFieldOptions"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "position": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double"
+          },
+          "required": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "unique": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        }
+      },
+      "TableFilter": {
+        "type": "object",
+        "description": "Which rows.",
+        "properties": {
+          "any": {
+            "type": "boolean",
+            "description": "One condition is enough, instead of all of them."
+          },
+          "conditions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TableCondition"
+            }
+          },
+          "search": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Words that the row has, in any of its texts and choices."
+          }
+        }
+      },
+      "TableGroup": {
+        "type": "object",
+        "required": [
+          "count",
+          "measures"
+        ],
+        "properties": {
+          "count": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "measures": {
+            "type": "array",
+            "items": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "format": "double"
+            },
+            "description": "In the order they were asked; absent when no row has a number there."
+          },
+          "value": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The value, the id of the choice, or the first day of the period; absent for the rows without any."
+          }
+        }
+      },
+      "TableMeasure": {
+        "type": "string",
+        "enum": [
+          "sum",
+          "average",
+          "least",
+          "most"
+        ]
+      },
+      "TableMeasureOf": {
+        "type": "object",
+        "required": [
+          "field",
+          "measure"
+        ],
+        "properties": {
+          "field": {
+            "type": "string",
+            "description": "A number, an amount or a formula."
+          },
+          "measure": {
+            "$ref": "#/components/schemas/TableMeasure"
+          }
+        }
+      },
+      "TablePage": {
+        "type": "object",
+        "required": [
+          "rows",
+          "total",
+          "labels"
+        ],
+        "properties": {
+          "labels": {
+            "type": "object",
+            "description": "The names of the people, files, rows and tasks they name, by their id. What the caller cannot see is absent.",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TableRow"
+            }
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64",
+            "description": "How many there are in all."
+          }
+        }
+      },
+      "TablePeriod": {
+        "type": "string",
+        "enum": [
+          "day",
+          "week",
+          "month",
+          "year"
+        ]
+      },
+      "TableQuery": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/TableFilter"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "limit": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "format": "int64"
+              },
+              "offset": {
+                "type": "integer",
+                "format": "int64"
+              },
+              "sort": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/TableSort"
+                },
+                "description": "Without any, the order people gave the rows."
+              }
+            }
+          }
+        ]
+      },
+      "TableRow": {
+        "type": "object",
+        "required": [
+          "id",
+          "cells",
+          "position",
+          "created_by_agent",
+          "created_at",
+          "updated_at"
+        ],
+        "properties": {
+          "cells": {
+            "type": "object",
+            "description": "By the key of their column; an empty cell is absent."
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "created_by_agent": {
+            "type": "boolean"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "position": {
+            "type": "number",
+            "format": "double"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "TableRowDetail": {
+        "type": "object",
+        "required": [
+          "row",
+          "labels",
+          "named_by",
+          "events"
+        ],
+        "properties": {
+          "events": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TableRowEvent"
+            },
+            "description": "What happened to it, newest first."
+          },
+          "labels": {
+            "type": "object",
+            "description": "The names of the people, files, rows and tasks this row names, by their id. What the caller cannot see is absent.",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "named_by": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TableRowReference"
+            },
+            "description": "The rows that name this one."
+          },
+          "row": {
+            "$ref": "#/components/schemas/TableRow"
+          }
+        }
+      },
+      "TableRowEvent": {
+        "type": "object",
+        "required": [
+          "id",
+          "by_agent",
+          "kind",
+          "data",
+          "created_at"
+        ],
+        "properties": {
+          "actor_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "actor_user_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "by_agent": {
+            "type": "boolean"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "data": {
+            "type": "object",
+            "description": "`{\"<key of the column>\": [before, after]}`"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "type": "string",
+            "description": "`created` or `changed`."
+          },
+          "run_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          }
+        }
+      },
+      "TableRowFound": {
+        "type": "object",
+        "description": "Rows of any table that have these words, for the search of the whole app: the newest first.",
+        "required": [
+          "table_id",
+          "table_name",
+          "row_id",
+          "title"
+        ],
+        "properties": {
+          "row_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "table_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "table_name": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          }
+        }
+      },
+      "TableRowReference": {
+        "type": "object",
+        "description": "Something a row names, or that names it.",
+        "required": [
+          "table_id",
+          "table_name",
+          "field_name",
+          "row_id",
+          "title"
+        ],
+        "properties": {
+          "field_name": {
+            "type": "string",
+            "description": "The column of that table that names this row."
+          },
+          "row_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "table_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "table_name": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          }
+        }
+      },
+      "TableRowRequest": {
+        "type": "object",
+        "description": "A row to add or to change.",
+        "properties": {
+          "cells": {
+            "type": "object",
+            "description": "By the key or the name of their column. What is absent stays, and `null` empties a cell."
+          },
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The row to change; absent, it is a new one, or the one `unique_by` finds."
+          },
+          "position": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double"
+          }
+        }
+      },
+      "TableSort": {
+        "type": "object",
+        "required": [
+          "field"
+        ],
+        "properties": {
+          "descending": {
+            "type": "boolean"
+          },
+          "field": {
+            "type": "string"
+          }
+        }
+      },
+      "TableSummary": {
+        "type": "object",
+        "required": [
+          "total",
+          "groups",
+          "labels"
+        ],
+        "properties": {
+          "groups": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TableGroup"
+            }
+          },
+          "labels": {
+            "type": "object",
+            "description": "The names of what the groups are about, as in a page of rows.",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "total": {
+            "$ref": "#/components/schemas/TableGroup",
+            "description": "All the rows found."
+          }
+        }
+      },
+      "TableSummaryRequest": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/TableFilter"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "group_by": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "One group per value of this column; a row with several values counts in each."
+              },
+              "measures": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/TableMeasureOf"
+                }
+              },
+              "period": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/TablePeriod",
+                    "description": "For a date: one group per period (default: the month)."
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "TableView": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "kind",
+          "config",
+          "position"
+        ],
+        "properties": {
+          "config": {
+            "$ref": "#/components/schemas/TableViewConfig"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/TableViewKind"
+          },
+          "name": {
+            "type": "string"
+          },
+          "position": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      },
+      "TableViewConfig": {
+        "type": "object",
+        "description": "What a view shows. The columns are named by their key; the app leaves out those that are gone.",
+        "properties": {
+          "chart": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "`bars`, `line` or `pie`.",
+            "default": null
+          },
+          "date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The day of a row in `calendar`.",
+            "default": null
+          },
+          "filter": {
+            "$ref": "#/components/schemas/TableFilter",
+            "default": {
+              "any": false,
+              "conditions": [],
+              "search": null
+            }
+          },
+          "group_by": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The columns of `columns` and the bars of `chart`; the groups of `grid`.",
+            "default": null
+          },
+          "hidden": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Columns that are not shown.",
+            "default": []
+          },
+          "measure": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/TableMeasureOf",
+                "description": "What a chart measures; without it, how many rows."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "period": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/TablePeriod"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "sort": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TableSort"
+            },
+            "default": []
+          },
+          "widths": {
+            "type": "object",
+            "description": "Widths of the columns, in pixels.",
+            "default": {},
+            "additionalProperties": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "TableViewKind": {
+        "type": "string",
+        "enum": [
+          "grid",
+          "columns",
+          "calendar",
+          "chart"
+        ]
+      },
+      "TableViewRequest": {
+        "type": "object",
+        "properties": {
+          "config": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/TableViewConfig"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "kind": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/TableViewKind",
+                "description": "Required when creating."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Required when creating."
+          },
+          "position": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double"
           }
         }
       },
@@ -61816,6 +64054,10 @@
     {
       "name": "people",
       "description": "People the user knows: cards, birthdays, duplicates"
+    },
+    {
+      "name": "tables",
+      "description": "Tables people make: their columns, rows, totals and views"
     },
     {
       "name": "tasks",
