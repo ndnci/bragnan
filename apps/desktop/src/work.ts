@@ -93,7 +93,8 @@ export async function work({ id, trouble, busy, t, button, run, back }: Tools): 
     dateStyle: "short",
     timeStyle: "short",
   });
-  const state = !look.connected ? "connecting" : look.paused ? "paused" : "ready";
+  const empty = !look.folders.length && !look.programs.length && !look.screen;
+  const state = !look.connected ? "connecting" : look.paused ? "paused" : empty ? "empty" : "ready";
 
   return [
     make(
@@ -102,7 +103,12 @@ export async function work({ id, trouble, busy, t, button, run, back }: Tools): 
       make("img", { src: "/logo.png", alt: "", width: 40, height: 40 }),
       make("h1", {}, t("work.title")),
     ),
-    button(t("work.back"), back, "quiet start"),
+    make(
+      "div",
+      { class: "ways" },
+      button(t("work.back"), back, "quiet"),
+      button(t("tray.open"), () => void run("open", { id }), "", "open"),
+    ),
     make(
       "section",
       {},

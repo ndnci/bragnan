@@ -545,6 +545,7 @@ PYTHONSTARTUP
 Qonto
 qpos
 qquad
+queryformat
 quicktime
 QUJD
 Qulcy
@@ -1069,3 +1070,11 @@ chatcmpl
 icanon
 logprobs
 selfh
+xhigh
+metainfo
+appstream
+appstreamcli
+mediatype
+oars
+launchable
+bugtracker

@@ -9,9 +9,10 @@ import { readAsks, type ServerAsks } from "@bragnan/client/question";
 import type { PlanStep } from "@bragnan/client/stages";
 import { findPlace, type GuideStep } from "./guide";
 import { LiveSource } from "./liveSource";
+import { CatchUp } from "./catchUp";
 import { keepOver, overAs } from "./runsOver";
 import { inboxKeys } from "./queryKeys";
-import { useUi } from "./store";
+import { useUi, type PresenceState } from "./store";
 import { signalUniverse as signal } from "@bragnan/presence/universe";
 
 export type { PlanStep } from "@bragnan/client/stages";
@@ -204,6 +205,8 @@ export function withCreated(shown: CreatedMedia[], payload: Record<string, unkno
 
 export interface RunView {
   phase: RunPhase;
+  /** What happened before this page came is being read: it is shown whole, in a moment. */
+  reading: boolean;
   pauseRequested: boolean;
   cancelRequested: boolean;
   /** Tool calls and helper work, in order (model steps are not listed). */
@@ -246,6 +249,7 @@ const terminal = new Set<RunPhase>(["succeeded", "failed", "cancelled"]);
 
 const NOTHING_YET: RunView = {
   phase: "queued",
+  reading: true,
   pauseRequested: false,
   cancelRequested: false,
   steps: [],
@@ -275,30 +279,48 @@ const NOTHING_YET: RunView = {
   guide: null,
 };
 
-const silent = () => undefined;
-
 /**
  * Follows a run over Server-Sent Events. The browser resumes automatically with `Last-Event-ID`
  * after network hiccups, and a page opened in the middle of a request gets all of it: persisted events
  * are replayed by the server, with the answer as far as it is written, until the final
  * `message.created` event takes its place. Mount it keyed by run id.
  *
- * `kept`: once over, it is not read again when it comes back on screen. `quiet`: another request is the one on
- * screen, the sphere says nothing of this one.
+ * What happened before is not lived again: it is shown whole, and neither the sphere nor the universe acts it out.
+ * Once over, a request is not read again when it comes back on screen (runsOver.ts).
+ *
+ * `fresh`: it was just sent from here, there is nothing before. `quiet`: another request is the one on screen, the
+ * sphere says nothing of this one.
  */
-export function useRunStream(runId: string, { kept = false, quiet = false } = {}): RunView {
-  const [view, setView] = useState<RunView>(() => (kept ? overAs(runId) : undefined) ?? NOTHING_YET);
+export function useRunStream(runId: string, { fresh = false, quiet = false } = {}): RunView {
+  const [first] = useState<RunView>(() => overAs(runId) ?? { ...NOTHING_YET, reading: !fresh });
+  const [view, setShown] = useState(first);
   const tellPresence = useUi((s) => s.setPresence);
-  const setPresence = quiet ? silent : tellPresence;
   const qc = useQueryClient();
 
   useEffect(() => {
-    if (kept && terminal.has(view.phase)) keepOver(runId, view);
-  }, [kept, runId, view]);
+    if (terminal.has(view.phase)) keepOver(runId, view);
+  }, [runId, view]);
 
   useEffect(() => {
-    if (kept && overAs(runId)) return;
-    const signalUniverse = quiet ? silent : signal;
+    if (overAs(runId)) return;
+    let now = first;
+    let wanted: PresenceState = "thinking";
+    const past = new CatchUp(() => {
+      setView((v) => ({ ...v, reading: false }));
+      if (!terminal.has(now.phase)) setPresence(wanted);
+    }, !first.reading);
+    const setView = (change: (v: RunView) => RunView) => {
+      now = change(now);
+      if (past.done) setShown(now);
+      else past.heard();
+    };
+    const setPresence = (presence: PresenceState) => {
+      wanted = presence;
+      if (!quiet && past.done) tellPresence(presence);
+    };
+    const signalUniverse: typeof signal = (event) => {
+      if (!quiet && past.done) signal(event);
+    };
     const source = new LiveSource(`/api/v1/runs/${runId}/events/stream`, true);
     let streamed = false;
     /** It waits for an answer: the words before the question, sent again to a page that comes, change nothing. */
@@ -321,6 +343,8 @@ export function useRunStream(runId: string, { kept = false, quiet = false } = {}
         whole?: boolean;
       };
       if (!text) return;
+      // Written now: all that came before was read.
+      if (!waits) past.end();
       if (whole && waits) {
         setView((v) => ({ ...v, text }));
         return;
@@ -381,7 +405,8 @@ export function useRunStream(runId: string, { kept = false, quiet = false } = {}
       if (!p.step_id) return;
       const subject = p.subject?.kind && p.subject.id ? { kind: p.subject.kind, id: p.subject.id } : null;
       // A setting changed from the chat (ADR-0040): reload what the app shows.
-      if (!quiet && subject?.kind === "settings" && p.status === "succeeded") void qc.invalidateQueries();
+      if (!quiet && past.done && subject?.kind === "settings" && p.status === "succeeded")
+        void qc.invalidateQueries();
       setView((v) => ({
         ...v,
         steps: v.steps.map((s) =>
@@ -678,6 +703,10 @@ export function useRunStream(runId: string, { kept = false, quiet = false } = {}
       if (phase === "waiting_user") setPresence("waitingConfirmation");
       if (terminal.has(phase)) {
         source.close();
+        if (!past.done) {
+          past.end();
+          return;
+        }
         // What was remembered, filed or indexed meanwhile joins the universe.
         signalUniverse({ type: "learnt" });
         if (phase === "succeeded") {
@@ -692,12 +721,13 @@ export function useRunStream(runId: string, { kept = false, quiet = false } = {}
     });
 
     return () => {
+      past.stop();
       source.close();
       if (settle) clearTimeout(settle);
       // No longer on screen: the sphere does not go on with a request that does.
       if (useUi.getState().presence !== "offline") setPresence("idle");
     };
-  }, [runId, setPresence, qc, kept, quiet]);
+  }, [runId, tellPresence, qc, first, quiet]);
 
   return view;
 }

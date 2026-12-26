@@ -25,6 +25,7 @@ mod sse;
 mod studio;
 #[cfg(feature = "testing")]
 pub mod testing;
+pub mod thinking;
 pub mod uses;
 
 pub use retired::in_service;
@@ -40,6 +41,7 @@ use zeroize::Zeroizing;
 
 pub use catalog::{Capabilities, ProviderKind, catalog};
 pub use media::{CreateRequest, Progress, Started, Task};
+pub use thinking::{CanThink, Level, Thinking, Thinks};
 pub use uses::ModelUse;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -130,6 +132,9 @@ pub struct ChatRequest {
     /// A word or a few are waited for, now: a model that thinks before it answers is asked not to, where
     /// the service has a way to say so. Its thoughts would use up the time and `max_tokens` before the answer.
     pub brief: bool,
+    /// How much it thinks before it answers, when the person said it and the model takes it (ADR-0170).
+    /// `brief` wins. One the service refuses is a wrong request: the caller asks again without it.
+    pub thinking: Option<Level>,
     pub messages: Vec<ChatMessage>,
     pub max_tokens: u32,
     pub temperature: Option<f32>,
@@ -209,6 +214,9 @@ pub struct ModelInfo {
     /// The model its service recommends in its place.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub instead: Option<String>,
+    /// How much it can be asked to think, when it is known (ADR-0170).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub thinking: Option<Thinks>,
 }
 
 impl ModelInfo {
@@ -974,6 +982,7 @@ mod tests {
             context: None,
             reuse_history: false,
             brief: false,
+            thinking: None,
             session: None,
             messages: vec![ChatMessage::text(Role::User, "hi")],
             max_tokens: 10,

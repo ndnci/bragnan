@@ -15,8 +15,8 @@
   border-radius: 12px;
   background: linear-gradient(color-mix(in srgb, var(--accent) 7%, var(--surface)), var(--surface));
   cursor: grab;
-  /* A finger that goes up or down still moves the page. */
-  touch-action: pan-y;
+  /* A finger that goes up or down still moves the page, and two fingers still zoom. */
+  touch-action: pan-y pinch-zoom;
 }
 .scene-stage:active {
   cursor: grabbing;

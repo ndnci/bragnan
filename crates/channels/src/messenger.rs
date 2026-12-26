@@ -13,7 +13,7 @@ use bragnan_net::reqwest::RequestBuilder;
 use bragnan_net::reqwest::multipart::{Form, Part};
 use serde_json::{Value, json};
 
-use crate::channel::{About, Channel, ChatChannel, Fut, Hook, HookReply};
+use crate::channel::{About, Channel, ChatChannel, Fut, Hook, HookReply, MenuCommand, Menus};
 use crate::{Api, Inbound, Kind, Outgoing, short_label, unavailable, with_long_labels};
 
 pub static ABOUT: About = About {
@@ -24,7 +24,8 @@ pub static ABOUT: About = About {
     setting: "messenger",
     secret_field: "page_token",
     link: "link {code}",
-    stop: "stop",
+    stop: "/unlink",
+    slash: "/",
     // Meta's standard messaging window.
     window_hours: Some(24),
     batches: true,
@@ -192,9 +193,71 @@ pub fn message_body(to: &str, out: &Outgoing) -> Value {
     json!({ "recipient": { "id": to }, "messaging_type": "RESPONSE", "message": message })
 }
 
+/// Meta's names for the languages of Bragnan.
+fn meta_locale(locale: &str) -> Option<&'static str> {
+    Some(match locale {
+        "en" => "en_US",
+        "fr" => "fr_FR",
+        "es" => "es_ES",
+        "it" => "it_IT",
+        "de" => "de_DE",
+        "nl" => "nl_NL",
+        "pt" => "pt_PT",
+        "sv" => "sv_SE",
+        "da" => "da_DK",
+        "nb" => "nb_NO",
+        "fi" => "fi_FI",
+        "zh" => "zh_CN",
+        "ja" => "ja_JP",
+        "ko" => "ko_KR",
+        "ar" => "ar_AR",
+        "hi" => "hi_IN",
+        "az" => "az_AZ",
+        "hy" => "hy_AM",
+        "ka" => "ka_GE",
+        "tr" => "tr_TR",
+        "ru" => "ru_RU",
+        "uk" => "uk_UA",
+        _ => return None,
+    })
+}
+
+/// The commands of a Page in one language: at most 64 characters each.
+fn menu_of(locale: &str, commands: &[MenuCommand]) -> Value {
+    let commands: Vec<Value> = commands
+        .iter()
+        .map(|c| json!({ "name": c.name, "description": c.line(64) }))
+        .collect();
+    json!({ "locale": locale, "commands": commands })
+}
+
 impl ChatChannel for Messenger {
     fn channel(&self) -> Channel {
         Channel::MESSENGER
+    }
+
+    fn set_menu<'a>(&'a self, menus: &'a Menus) -> Fut<'a, Result<(), Error>> {
+        Box::pin(async move {
+            let Some((_, first)) = menus.first() else {
+                return Ok(());
+            };
+            let mut all = vec![menu_of("default", first)];
+            let path = format!("/{}/messenger_profile", self.page_id);
+            all.extend(
+                menus
+                    .iter()
+                    .filter_map(|(l, commands)| Some(menu_of(meta_locale(l)?, commands))),
+            );
+            let every = json!({ "commands": all });
+            match self.ask(&path, |r| r.json(&every)).await {
+                // One language Meta does not take refuses them all: the first alone is better than none.
+                Err(e) if e.kind == ErrorKind::BadRequest => {
+                    let one = json!({ "commands": [menu_of("default", first)] });
+                    self.ask(&path, |r| r.json(&one)).await.map(|_| ())
+                }
+                other => other.map(|_| ()),
+            }
+        })
     }
 
     fn send<'a>(&'a self, to: &'a str, out: &'a Outgoing) -> Fut<'a, Result<String, Error>> {

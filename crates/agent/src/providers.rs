@@ -49,15 +49,42 @@ pub struct ProviderRow {
 }
 
 impl ProviderRow {
-    /// The models of its last test, each with what it is for.
+    /// The models of its last test, each with what it is for and how much it can be asked to think.
     pub fn listed(&self) -> Vec<ModelInfo> {
+        let kind = ProviderKind::parse(&self.kind);
         self.models
             .as_ref()
             .and_then(|m| serde_json::from_value::<Vec<ModelInfo>>(m.clone()).ok())
             .unwrap_or_default()
             .into_iter()
-            .map(|m| ModelInfo { uses: m.uses(), ..m })
+            .map(|m| ModelInfo {
+                uses: m.uses(),
+                thinking: m
+                    .thinking
+                    .clone()
+                    .or_else(|| bragnan_providers::thinking::by_name(kind?, &m.id)),
+                ..m
+            })
             .collect()
+    }
+
+    /// What can be asked of one of its models about thinking, as far as is known (ADR-0170). A list kept from before it
+    /// was read there says it of no model: both can be asked then, and the request reads the list again.
+    pub fn can_think(&self, model: &str) -> Option<bragnan_providers::CanThink> {
+        let kind = ProviderKind::parse(&self.kind)?;
+        let listed = self.listed();
+        if kind.lists_thinking() && listed.iter().all(|m| m.thinking.is_none()) {
+            return Some(bragnan_providers::CanThink {
+                quick: true,
+                deep: true,
+            });
+        }
+        listed
+            .into_iter()
+            .find(|m| m.id == model)
+            .and_then(|m| m.thinking)
+            .or_else(|| bragnan_providers::thinking::by_name(kind, model))
+            .map(|t| t.can())
     }
 
     /// Its listed models for one use, those that are about to end last: the first may be picked for someone.

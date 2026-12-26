@@ -24,6 +24,7 @@ pub static ABOUT: About = About {
     secret_field: "url",
     link: "",
     stop: "",
+    slash: "",
     window_hours: None,
     batches: false,
     buttons: false,

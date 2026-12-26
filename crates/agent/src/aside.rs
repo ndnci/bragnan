@@ -160,6 +160,7 @@ impl<'a> Asked<'a> {
             context: None,
             reuse_history: false,
             brief: true,
+            thinking: None,
             session: Some(self.run.conversation_id.to_string()),
             messages: vec![ChatMessage {
                 role: Role::User,

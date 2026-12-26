@@ -289,6 +289,7 @@ export function Presence({ opening }: { opening?: string }) {
         model: next ? { provider_id: next.provider_id, model: next.model } : undefined,
         workspace_id: place ?? undefined,
         research: options.research || undefined,
+        thinking: options.thinking ?? undefined,
         budget_micros: options.budgetMicros ?? undefined,
         time_limit_min: options.minutes ?? undefined,
         introduction: introduction || undefined,

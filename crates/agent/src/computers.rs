@@ -39,6 +39,8 @@ const KEPT_DAYS: i32 = 90;
 #[derive(Debug, Clone, sqlx::FromRow)]
 pub struct Computer {
     pub id: Uuid,
+    /// The app or the terminal program it was turned on in, when it has one: a device of the person.
+    pub device_id: Option<Uuid>,
     pub name: Option<String>,
     pub system: String,
     pub version: String,
@@ -123,7 +125,7 @@ impl Computer {
     }
 }
 
-const COMPUTERS: &str = "SELECT c.id, s.device_name AS name, c.system, c.version, c.rights, c.paused, c.seen_at, \
+const COMPUTERS: &str = "SELECT c.id, s.device_session_id AS device_id, s.device_name AS name, c.system, c.version, c.rights, c.paused, c.seen_at, \
      c.created_at, c.stream IS NOT NULL AND c.seen_at > now() - make_interval(secs => $1) AS there \
      FROM computers c JOIN sessions s ON s.id = c.id \
      WHERE s.revoked_at IS NULL AND s.expires_at > now()";
@@ -667,6 +669,7 @@ mod tests {
     fn computer(system: &str, folder: &str, program: &str, ask: Ask) -> Computer {
         Computer {
             id: Uuid::nil(),
+            device_id: None,
             name: None,
             system: system.into(),
             version: String::new(),

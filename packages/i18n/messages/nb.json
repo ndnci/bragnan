@@ -945,6 +945,11 @@
       "account": "Mine Bragnan-seksjoner",
       "admin": "Administrasjonsseksjoner"
     },
+    "sections": {
+      "all": "Alle seksjoner",
+      "search": "Søk etter en innstilling",
+      "none": "Ingen innstilling samsvarer."
+    },
     "sandbox": {
       "title": "Kodesandkasse",
       "intro": "Der assistenten kjører programmene den skriver, for alle på denne instansen. Hver funksjon nedenfor kan slås av når som helst.",
@@ -1719,6 +1724,7 @@
       "in_cloud": "Vertskontoen din administrerer domenene.",
       "not_automatic": "Bragnan kan ikke gjøre dette av seg selv her: følg trinnene som vises.",
       "model_choice_off": "Valg av modell er slått av her.",
+      "thinking_off": "Valget av hvor mye Bragnan tenker er slått av her.",
       "model_not_allowed": "Denne modellen kan ikke velges her.",
       "model_unavailable": "Denne modellens leverandør kan ikke lenger brukes.",
       "model_unknown": "Denne leverandøren tilbyr ikke denne modellen.",
@@ -2131,6 +2137,11 @@
         "never": "Dyp forskning slått av av deg: Bragnan slår den ikke på igjen",
         "none": "En vanlig forespørsel"
       },
+      "thinking": {
+        "quick": "Et raskt svar, som du ba om.",
+        "deep": "Dyp tenkning, som du ba om."
+      },
+      "thinkingUnheard": "{model} tillater det ikke: den tenkte som den pleier.",
       "rounds": "{count, plural, one {Gitt mer én gang} other {Gitt mer # ganger}}",
       "change": "Endre budsjettet eller tiden",
       "researchOn": "Slå på dyp forskning",
@@ -4867,7 +4878,7 @@
       "gives": "Den åpner din Bragnan i et eget vindu, innlogget som deg, og viser varslene dine. Du kan koble den fra når som helst i Min Bragnan, Enheter.",
       "careful": "Fortsett bare hvis du nettopp har bedt om dette i appen på denne datamaskinen. Hvis en side eller en melding sendte deg hit, lukk denne siden.",
       "connect": "Koble til denne datamaskinen",
-      "done": "Denne datamaskinen er tilkoblet. Du kan lukke denne siden og gå tilbake til appen.",
+      "connected": "Appen er koblet til kontoen din. Du kan lukke denne siden og gå tilbake til den. For at assistenten din skal fungere på denne datamaskinen også, med dens filer, programmer og skjerm, slå den på i appen, under «Denne datamaskinen».",
       "invalid": "Denne adressen er ikke fullstendig. Åpne Bragnan-appen på datamaskinen din, skriv inn adressen til din Bragnan, så åpner den denne siden igjen av seg selv."
     },
     "desktopHelp": "Bragnan-appen for Linux, Windows og macOS åpner din Bragnan i et eget vindu, med varsler og en hurtigtast. Installer den og skriv adressen til din Bragnan i den: Det er nok. Allerede installert? En kode kobler den til herfra."
@@ -4876,6 +4887,12 @@
     "title": "Mine datamaskiner",
     "intro": "La assistenten din jobbe på din egen datamaskin: åpne filer, sortere dem, starte programmer, se skjermen din for å hjelpe deg, og bruke musen og tastaturet for deg. Du velger hva den kan gjøre på selve datamaskinen, og ingen kan endre det herfra.",
     "none": "Ingen datamaskin er tilkoblet.",
+    "off": {
+      "list": "Datamaskiner der assistenten din ikke fungerer ennå",
+      "state": "Ikke slått på",
+      "stateInfo": "Bragnan-appen er koblet til på denne datamaskinen, men ingen har latt assistenten jobbe der ennå.",
+      "how": "Appen er koblet til der, og assistenten din kan ikke gjøre noe på den ennå. På den datamaskinen åpner du «Tilkoblinger og alternativer» fra Bragnan-ikonet ved klokken, deretter «Denne datamaskinen», og slår den på."
+    },
     "unnamed": "Datamaskin uten navn",
     "connect": "Koble til en datamaskin",
     "nothingAllowed": "Ingenting er tillatt ennå",
@@ -5493,7 +5510,6 @@
     "availableMany": "Bragnan {version} er tilgjengelig, {count} versjoner etter din. Endringsloggen for hver enkelt sier hva den endrer.",
     "noBundle": "Denne versjonen lister ikke opp distribusjonsfilene: oppdater den manuelt.",
     "managerSilent": "Manageren svarer ikke. Sjekk at containeren kjører.",
-    "managerBusy": "En annen jobb kjører. Vent til den er ferdig.",
     "updateTitle": "Oppdater til {version}",
     "managerIntro": "Manageren tar sikkerhetskopi, oppdaterer, sjekker at den nye versjonen svarer, og går tilbake hvis den ikke gjør det.",
     "updateNow": "Oppdater",
@@ -8757,7 +8773,6 @@
       "limit": "{most} på det meste.",
       "unlimited": "Uten en grense.",
       "chosen": "Valgt her.",
-      "busy": "En annen jobb kjører. Vent til den er ferdig.",
       "change": "Endre",
       "changeOf": "Endre minnet for: {name}",
       "most": "Minne, høyst",
@@ -8786,7 +8801,6 @@
       "title": "Sikkerhetskopier",
       "intro": "Databasen, filene og, når sikkerhetskopier er kryptert, hvelvnøkkelen.",
       "now": "Sikkerhetskopier nå",
-      "busy": "En annen jobb kjører. Vent til den er ferdig.",
       "last": "Siste sikkerhetskopi: {time}, {size}.",
       "encrypted": "Kryptert, med hvelvnøkkelen.",
       "plain": "Ikke kryptert: behold en kopi av hvelvnøkkelen (secrets/master.key) selv.",
@@ -8866,7 +8880,12 @@
       "restoring": {
         "verifying": "Sjekker at sikkerhetskopien er hel",
         "going_back": "Bragnan startet ikke med den: det som var der før, kommer tilbake"
-      }
+      },
+      "busy": "«{job}» kjører. Vent til den er ferdig.",
+      "see": "Se fremdriften",
+      "happened": "Se hva som skjedde",
+      "last": "Siste jobb: «{job}», fullført {when}.",
+      "lastFailed": "Siste jobb: «{job}» fungerte ikke, {when}."
     },
     "restart": {
       "title": "Start på nytt",
@@ -8884,7 +8903,6 @@
         "what": "Hele maskinen starter på nytt, med alt annet som kjører på den. Bragnan starter igjen med den, vanligvis innen noen få minutter. Hvis det ikke gjør det, kan bare konsollen til serveren eller verten hjelpe."
       },
       "nothingLost": "Ingenting går tapt: det som er i gang har to minutter på å fullføre, og det som er igjen fortsetter når Bragnan er tilbake.",
-      "busy": "En annen jobb kjører. Vent til den er ferdig.",
       "needsManager": "Trenger manageren, som denne installasjonen ikke har.",
       "silent": "Manageren svarer ikke. Sjekk at beholderen dens kjører.",
       "rootless": "Docker kjører uten root her: manageren kan kanskje ikke starte maskinen på nytt. Gjør det fra serverens konsoll.",
@@ -11132,6 +11150,12 @@
         "at_once": "Hjelpere samtidig",
         "at_onceHint": "Hvor mange hjelpere som jobber side om side. Flere går raskere, og bruker mer av serveren og av leverandørens grenser."
       },
+      "thinking": {
+        "name": "Velge hvor mye Bragnan tenker",
+        "about": "Om personer kan be om et raskt svar eller dypere tenkning, melding for melding, i +-menyen i komponisten. Dypere tenkning er tregere og koster mer. Uten et valg tenker hver modell som den vanligvis gjør.",
+        "value_on": "Personer velger, melding for melding",
+        "value_off": "Av: hver modell tenker som den vanligvis gjør"
+      },
       "web_search": {
         "name": "Søk på nettet",
         "about": "Hvordan Bragnan søker på nettet. Uten en søketjeneste kan den fortsatt lese en side på en adresse den får oppgitt.",
@@ -11755,6 +11779,33 @@
       "both": "Opptil {amount}, i {time}",
       "budgetAbout": "Hva denne forespørselen kan bruke og hvor lenge den kan jobbe. Trykk for å endre.",
       "budgetRemove": "Uten eget budsjett"
+    }
+  },
+  "thinking": {
+    "title": "Tenkning",
+    "intro": "Hvor lenge Bragnan tenker før den svarer på denne meldingen.",
+    "auto": {
+      "name": "Automatisk",
+      "about": "Modellen bestemmer, som den vanligvis gjør."
+    },
+    "quick": {
+      "name": "Rask",
+      "chip": "Raskt svar",
+      "about": "Den svarer med lite tenkning, eller ingen. Raskere og billigere; mindre sikker på et vanskelig spørsmål."
+    },
+    "deep": {
+      "name": "Dyp",
+      "chip": "Dyp tenkning",
+      "about": "Den tenker lenger før den svarer. Bedre på et vanskelig spørsmål; tregere, og det koster mer."
+    },
+    "remove": "Tenk som vanlig",
+    "off": {
+      "loading": "Laster inn hva modellen i bruk tillater…",
+      "instance": "En administrator slo av valget av hvor mye Bragnan tenker.",
+      "unknown": "For modellen i bruk kan dette ikke velges: den tenker som den vanligvis gjør.",
+      "fixed": "Modellen i bruk tenker alltid på samme måte, eller aldri.",
+      "least": "Modellen i bruk tenker allerede så lite som mulig.",
+      "most": "Modellen i bruk tenker allerede så mye som mulig."
     }
   },
   "features": {

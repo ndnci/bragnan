@@ -39,7 +39,14 @@ CREATE POLICY task_works_change ON task_works FOR UPDATE TO bragnan_app
                 AND (user_id = app_user() OR state = 'stopped'));
 GRANT SELECT, INSERT, UPDATE ON task_works TO bragnan_app;
 
-ALTER TABLE runs DROP CONSTRAINT runs_trigger_check;
-ALTER TABLE runs ADD CONSTRAINT runs_trigger_check
-    CHECK (trigger IN ('user', 'automation', 'channel', 'system', 'mcp', 'import', 'learning', 'teaching',
-                       'reading', 'task'));
+-- `task` is added to the list there is, whatever other migrations put in it.
+DO $$
+DECLARE
+    known text;
+BEGIN
+    SELECT string_agg(quote_literal(m[1]), ', ') INTO STRICT known
+      FROM pg_constraint c, regexp_matches(pg_get_constraintdef(c.oid), '''([a-z_]+)''', 'g') m
+     WHERE c.conrelid = 'runs'::regclass AND c.conname = 'runs_trigger_check';
+    ALTER TABLE runs DROP CONSTRAINT runs_trigger_check;
+    EXECUTE format('ALTER TABLE runs ADD CONSTRAINT runs_trigger_check CHECK (trigger IN (%s, ''task''))', known);
+END $$;

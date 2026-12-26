@@ -30,7 +30,8 @@ pub static ABOUT: About = About {
     setting: "dingtalk",
     secret_field: "client_secret",
     link: "link {code}",
-    stop: "stop",
+    stop: "unlink",
+    slash: "",
     window_hours: None,
     // Each message sent counts against the organization's monthly calls.
     batches: true,

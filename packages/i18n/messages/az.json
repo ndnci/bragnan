@@ -945,6 +945,11 @@
       "account": "Mənim Bragnan bölmələrim",
       "admin": "İdarəetmə bölmələri"
     },
+    "sections": {
+      "all": "Bütün bölmələr",
+      "search": "Tənzimləmə axtarın",
+      "none": "Uyğun tənzimləmə tapılmadı"
+    },
     "sandbox": {
       "title": "Kod qum qutusu",
       "intro": "Köməkçinin yazdığı proqramları bu nüsxədəki hər kəs üçün işlətdiyi yer. Aşağıdakı hər bir xüsusiyyət istənilən vaxt söndürülə bilər.",
@@ -1719,6 +1724,7 @@
       "in_cloud": "Hostinq hesabınız domenləri idarə edir.",
       "not_automatic": "Bragnan bunu burada təkbaşına edə bilməz: göstərilən addımları izləyin.",
       "model_choice_off": "Burada model seçimi söndürülüb.",
+      "thinking_off": "Bragnanın nə qədər düşünəcəyini seçmək burada söndürülüb.",
       "model_not_allowed": "Bu model burada seçilə bilməz.",
       "model_unavailable": "Bu modelin təminatçısı artıq istifadə edilə bilməz.",
       "model_unknown": "Bu təminatçı bu modeli təklif etmir.",
@@ -2131,6 +2137,11 @@
         "never": "Sizin tərəfinizdən söndürülən dərin araşdırma: Bragnan onu bir daha açmır",
         "none": "Adi bir sorğu"
       },
+      "thinking": {
+        "quick": "Sürətli cavab, sizin istədiyiniz kimi.",
+        "deep": "Dərin düşüncə, sizin istədiyiniz kimi."
+      },
+      "thinkingUnheard": "{model} buna icazə vermir: o, həmişəki kimi düşündü.",
       "rounds": "{count, plural, one {Bir dəfə daha verildi} other {# dəfə daha verildi}}",
       "change": "Büdcəni və ya vaxtı dəyiş",
       "researchOn": "Dərin araşdırmanı aç",
@@ -4867,7 +4878,7 @@
       "gives": "O, Bragnanınızı öz pəncərəsində, sizin hesabınızla açacaq və bildirişlərinizi göstərəcək. İstənilən vaxt Mənim Bragnan, Cihazlar bölməsində onu ayıra bilərsiniz.",
       "careful": "Yalnız bunu indicə bu kompüterdəki tətbiqdə istəmisinizsə, davam edin. Sizi bura bir səhifə və ya mesaj göndəribsə, bu səhifəni bağlayın.",
       "connect": "Bu kompüteri qoş",
-      "done": "Bu kompüter qoşuldu. Bu səhifəni bağlayıb tətbiqə qayıda bilərsiniz.",
+      "connected": "Tətbiq hesabınıza qoşulub. Bu səhifəni bağlayıb geri qayıda bilərsiniz. Köməkçinizin bu kompüterdə də işləməsi üçün, bu kompüterin faylları, proqramları və ekranı ilə birlikdə, tətbiqdə “Bu kompüter” bölməsində onu yandırın.",
       "invalid": "Bu ünvan tam deyil. Kompüterinizdə Bragnan tətbiqini açın, Bragnanınızın ünvanını yazın və o, bu səhifəni özü yenidən açacaq."
     },
     "desktopHelp": "Linux, Windows və macOS üçün Bragnan tətbiqi Bragnanınızı öz pəncərəsində, bildirişlər və klaviatura qısayolu ilə açır. Onu quraşdırın, sonra orada Bragnanınızın ünvanını yazın: bu kifayətdir. Artıq quraşdırılıb? Bir kod onu buradan qoşur."
@@ -4876,6 +4887,12 @@
     "title": "Kompüterlərim",
     "intro": "Köməkçinizin öz kompüterinizdə işləməsinə icazə verin: faylları açmaq, onları çeşidləmək, proqramları işə salmaq, sizə kömək etmək üçün ekranınızı görmək və siçan və klaviaturadan sizin üçün istifadə etmək. Siz onun kompüterdə nə edə biləcəyini seçirsiniz və heç kim bunu buradan dəyişə bilməz.",
     "none": "Heç bir kompüter qoşulmayıb.",
+    "off": {
+      "list": "Köməkçinizin hələ işləmədiyi kompüterlər",
+      "state": "Yandırılmayıb",
+      "stateInfo": "Bragnan tətbiqi bu kompüterə qoşulub, lakin hələ heç kim köməkçinin orada işləməsinə icazə verməyib.",
+      "how": "Tətbiq orada qoşulub və köməkçiniz hələ heç nə edə bilməz. Həmin kompüterdə saatın yanındakı Bragnan ikonasından “Qoşulmalar və seçimlər”i, sonra “Bu kompüter”i açın və onu yandırın."
+    },
     "unnamed": "Adsız kompüter",
     "connect": "Kompüteri qoşun",
     "nothingAllowed": "Hələ heç nəyə icazə verilməyib",
@@ -5493,7 +5510,6 @@
     "availableMany": "Bragnan {version} mövcuddur, sizinkindən {count} versiya sonra. Hər birinin Dəyişiklik jurnalı nəyi dəyişdiyini deyir.",
     "noBundle": "Bu versiya yerləşdirmə fayllarını siyahıya almır: onu əl ilə yeniləyin.",
     "managerSilent": "Menecer cavab vermir. Onun konteynerinin işlədiyini yoxlayın.",
-    "managerBusy": "Başqa bir iş işləyir. Bitənə qədər gözləyin.",
     "updateTitle": "{version} versiyasına yenilə",
     "managerIntro": "Menecer ehtiyat nüsxə yaradır, yeniləyir, yeni versiyanın cavab verdiyini yoxlayır və cavab vermirsə geri qayıdır.",
     "updateNow": "Yenilə",
@@ -8757,7 +8773,6 @@
       "limit": "Ən çox {most}.",
       "unlimited": "Limitsiz.",
       "chosen": "Burada seçilmiş.",
-      "busy": "Başqa bir iş işləyir. Tamamlanmasını gözləyin.",
       "change": "Dəyişdir",
       "changeOf": "Yaddaşı dəyişdir: {name}",
       "most": "Maksimum yaddaş",
@@ -8786,7 +8801,6 @@
       "title": "Ehtiyat nüsxələr",
       "intro": "Verilənlər bazası, fayllar və ehtiyat nüsxələr şifrələndikdə, anbar açarı.",
       "now": "İndi ehtiyat nüsxə yarat",
-      "busy": "Başqa bir iş işləyir. Onun bitməsini gözləyin.",
       "last": "Son ehtiyat nüsxə: {time}, {size}.",
       "encrypted": "Anbar açarı ilə şifrələnmişdir.",
       "plain": "Şifrələnməmişdir: anbar açarının (secrets/master.key) bir nüsxəsini özünüz saxlayın.",
@@ -8866,7 +8880,12 @@
       "restoring": {
         "verifying": "Ehtiyat nüsxənin tam olduğu yoxlanılır",
         "going_back": "Bragnan bu nüsxə ilə işə düşmədi: əvvəlki vəziyyət geri qayıdır"
-      }
+      },
+      "busy": "“{job}” işləyir. Bitənə qədər gözləyin.",
+      "see": "Tərəqqini görün",
+      "happened": "Nə olduğunu görün",
+      "last": "Son iş: “{job}”, {when} tamamlandı.",
+      "lastFailed": "Son iş: “{job}” işləmədi, {when}."
     },
     "restart": {
       "title": "Yenidən başlatma",
@@ -8884,7 +8903,6 @@
         "what": "Bütün maşın, üzərində işləyən hər şeylə birlikdə yenidən başlayır. Bragnan da onunla birlikdə, adətən bir neçə dəqiqə ərzində yenidən başlayır. Əgər başlamazsa, yalnız serverin və ya onun hostunun konsolu kömək edə bilər."
       },
       "nothingLost": "Heç nə itirilmir: davam edən işlərin bitməsi üçün iki dəqiqə var, qalan işlər isə Bragnan qayıtdıqdan sonra davam edir.",
-      "busy": "Başqa bir iş işləyir. Bitənə qədər gözləyin.",
       "needsManager": "Menecer tələb olunur, bu quraşdırmada isə menecer yoxdur.",
       "silent": "Menecer cavab vermir. Onun konteynerinin işlədiyini yoxlayın.",
       "rootless": "Docker burada root olmadan işləyir: menecer maşını yenidən başlada bilməz. Bunu serverin konsolundan edin.",
@@ -11132,6 +11150,12 @@
         "at_once": "Eyni anda köməkçilər",
         "at_onceHint": "Neçə köməkçinin eyni anda işlədiyi. Daha çox olması daha sürətli olur, lakin server və provayder limitlərindən daha çox istifadə edir."
       },
+      "thinking": {
+        "name": "Bragnan'ın nə qədər düşünəcəyini seçmək",
+        "about": "İstifadəçilərin kompozitorun + menyusunda, mesajdan mesaja, sürətli cavab və ya daha dərin düşüncə tələb edə bilməsi. Dərin düşüncə daha yavaş və daha bahalıdır. Seçim olmadan, hər model adətən etdiyi kimi düşünür.",
+        "value_on": "İstifadəçilər seçir, mesajdan mesaja",
+        "value_off": "Söndürülmüş: hər model adətən etdiyi kimi düşünür"
+      },
       "web_search": {
         "name": "Vebdə axtarış",
         "about": "Bragnan-ın interneti necə axtardığı. Axtarış xidməti olmadan, ona verilən ünvandakı səhifəni yenə də oxuya bilər.",
@@ -11755,6 +11779,33 @@
       "both": "{amount}-ə qədər, {time} müddətinə",
       "budgetAbout": "Bu sorğunun nə qədər xərcləyə biləcəyi və nə qədər işləyə biləcəyi. Dəyişdirmək üçün basın.",
       "budgetRemove": "Öz büdcəsi olmadan"
+    }
+  },
+  "thinking": {
+    "title": "Düşüncə",
+    "intro": "Bragnan'ın bu mesaja cavab verməzdən əvvəl nə qədər düşünəcəyi.",
+    "auto": {
+      "name": "Avtomatik",
+      "about": "Model adətən etdiyi kimi qərar verir."
+    },
+    "quick": {
+      "name": "Sürətli",
+      "chip": "Sürətli cavab",
+      "about": "Az düşünərək və ya heç düşünmədən cavab verir. Daha sürətli və daha ucuz; çətin sualda daha az əmin."
+    },
+    "deep": {
+      "name": "Dərin",
+      "chip": "Dərin düşüncə",
+      "about": "Cavab verməzdən əvvəl daha uzun düşünür. Çətin sualda daha yaxşı; daha yavaş və daha bahalıdır."
+    },
+    "remove": "Adi kimi düşün",
+    "off": {
+      "loading": "İstifadə olunan modelin icazə verdiyi yüklənir...",
+      "instance": "Administrator Bragnan'ın nə qədər düşünəcəyini seçməyi söndürdü.",
+      "unknown": "İstifadə olunan model üçün bu seçilə bilməz: adətən etdiyi kimi düşünür.",
+      "fixed": "İstifadə olunan model həmişə eyni şəkildə düşünür və ya heç vaxt düşünmür.",
+      "least": "İstifadə olunan model artıq mümkün olduğu qədər az düşünür.",
+      "most": "İstifadə olunan model artıq mümkün olduğu qədər çox düşünür."
     }
   },
   "features": {

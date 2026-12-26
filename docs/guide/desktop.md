@@ -18,19 +18,24 @@ in the version of your server
 The files for Linux are for x86-64 processors. To check that a file comes from the project's releases:
 `gh attestation verify <file> --repo OWNER/REPO`.
 
-### What Windows and macOS say the first time
+### What your system says the first time
 
-These files do not have the paid signature of Microsoft or Apple yet, so both systems warn you:
+These files do not have the paid signature of Microsoft or Apple yet, and are not in the store of a Linux
+system, so you may be warned:
 
 - **Windows** shows “Windows protected your PC”. Choose **More info**, then **Run anyway**.
 - **macOS** says that the app cannot be checked. Close the message, open **System Settings → Privacy &
   Security**, go down to **Security**, and choose **Open Anyway**. It asks once.
+- **Ubuntu**'s App Center says “Potentially unsafe” and “unknown publisher” of any `.deb` that does not come from
+  its store, whoever made it. Press **Install** if you took the file from the links above.
 
 ## Connect it
 
 1. Open the app and type the address of your Bragnan, the one you type in your browser.
 2. Your browser opens, where you are signed in already. Press **Connect this computer**.
-3. The browser asks whether it may open Bragnan: accept. The window of your Bragnan opens.
+3. The browser asks whether it may open Bragnan: accept.
+4. The app asks whether your assistant may also [work on this computer](computers.md). Answer now or later: your Bragnan opens
+   either way.
 
 If the browser cannot open the app, type in the app the code that the page shows. A code works once, for ten
 minutes, and only in the app that asked for it.
@@ -79,6 +84,21 @@ connected.
 
 **Disconnect** in the app, **Sign out** in its window, or **Sign out** in **My Bragnan → Devices** from any other
 device: each closes the window and removes the keys of this computer.
+
+## Uninstall it
+
+Open **Connections and options** in the menu of the icon by the clock, then **Uninstall Bragnan…** at the bottom. In a terminal,
+`bragnan-desktop uninstall` opens the same question. Once you agree, the app:
+
+1. removes itself: your system asks for your password for a `.deb` or `.rpm` package; on macOS, the Finder shows the app and you move
+   it to the Trash;
+2. signs this computer out of each Bragnan it was connected to;
+3. deletes its keys, its options, what its windows kept and the list of what your assistant did here.
+
+Nothing is deleted on your Bragnan. If you say no to your system, nothing changes.
+
+Without the app, `sudo apt remove bragnan` (or `sudo dnf remove bragnan`) removes the program only. What it kept is in
+`~/.local/share/com.bragnan.desktop` and `~/.config/com.bragnan.desktop`; sign this computer out in **My Bragnan → Devices**.
 
 ## What it can do on your computer
 

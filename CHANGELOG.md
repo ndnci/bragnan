@@ -6,6 +6,16 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Your computers
+- **My computers** also shows a computer where the app is connected and your assistant may not work yet, and says how to turn it on
+  there. It used to say that no computer was connected.
+- **The app for computers asks it by itself once connected**: may your assistant also work on this computer? **This computer** is also
+  in the menu of the icon by the clock, and the page of your browser says what is left to do.
+- **Uninstall Bragnan…**, at the bottom of **Connections and options**, takes the app off your computer with all it kept there. In a
+  terminal, `bragnan-desktop uninstall` opens the same question, and `bragnan-desktop --help` says what else it understands.
+- On Linux, the packages say who makes the app, its page and what it does, and software centers show its name, its icon and pictures of it once
+  it is installed. Ubuntu still says “Potentially unsafe” of any `.deb` that is not from its store: the guide explains it.
+
 ### Models that end
 - **Bragnan sees by itself that a model is about to stop.** It reads the list of each of your services again every day. The lists where
   you choose a model say “Its service stops it on…”, and Bragnan no longer picks such a model by itself.
@@ -82,10 +92,38 @@ its Conventional Commits.
   API token: it answers with what it knows of you and what it can do. It is off until an administrator turns it on
   ([Bragnan in other programs](https://github.com/ndnci/bragnan/blob/main/docs/operations/openai-address.md)).
 
+### On a phone
+- **The settings open on their list.** My Bragnan and Administration first show their sections, with a search; press one to open it, and
+  the arrow brings you back to the list. A link to a section still opens that section.
+- **Two fingers zoom inside a window**, and pressing a field no longer zooms the page by itself.
+
+### Administration
+- **The home screen everyone starts with is chosen with the same pictures as your own**, instead of a list of names, also when your
+  assistant proposes it.
+- The eye that hides a row of the menu no longer stays there after a click.
+
+### The server
+- **An update or an installation that was hidden can be seen again.** Administration → Updates, Server and Local models say what is
+  running and at which step, with **See the progress**, also after the page was reloaded. The other buttons name what they wait for
+  instead of “Another job is running”, and Administration → Server keeps how the last one ended.
+
+### Chat apps
+- **Your assistant has a menu of commands in Telegram, Discord, Messenger and WhatsApp**, each with its emoji (WhatsApp takes none), in your
+  language: today's tasks with a button to tick them, your calendar, your unread messages, what is going on, the model, what you
+  spent… They answer at once and cost nothing. In the other apps, `help` writes the list.
+- **`/stop` now stops the answer being prepared. `/unlink` unlinks the chat**, which `/stop` did until now.
+- `/new` starts a new conversation without leaving the chat.
+
 ### Your requests
+- **A past request opens at once, with its answer.** It no longer goes through its steps again as if it were being done, and going back to
+  one you have just read is immediate.
 - On a phone, the “…” menu of a message is under it, and the message has the whole width.
 - Sentences dictated with Safari are no longer stuck together (“two adultsAnd for lunch”).
 - In an answer, the name of a fact is no longer cut into pieces of a few letters on a narrow screen.
+- **Choose how much Bragnan thinks.** In the “+” of the message box, beside Deep research: **Quick** answers at once, **Deep** thinks longer
+  on a hard question, and costs more. Without a choice nothing changes: the model thinks as it usually does. What the model in
+  use does not allow is greyed out, with the reason. It works with OpenRouter, Anthropic, Gemini and a ChatGPT plan, not yet with an OpenAI
+  key. In the terminal: `--think quick`, `--think deep`. An administrator can turn the choice off in Administration → Features.
 - Phone app: a message deleted from its full-screen answer is no longer shown in the conversation when you go back.
 
 ## 0.13.0 — 2026-12-25

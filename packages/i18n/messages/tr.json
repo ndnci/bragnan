@@ -945,6 +945,11 @@
       "account": "Bragnan bölümlerim",
       "admin": "Yönetim bölümleri"
     },
+    "sections": {
+      "all": "Tüm bölümler",
+      "search": "Bir ayar ara",
+      "none": "Eşleşen ayar yok."
+    },
     "sandbox": {
       "title": "Kod kum havuzu",
       "intro": "Asistanın yazdığı programları bu örnekteki herkes için çalıştırdığı yerdir. Aşağıdaki her özellik istediğiniz zaman kapatılabilir.",
@@ -1719,6 +1724,7 @@
       "in_cloud": "Barındırma hesabınız alan adlarını yönetir.",
       "not_automatic": "Bragnan bunu burada kendi başına yapamaz: gösterilen adımları izleyin.",
       "model_choice_off": "Burada model seçimi kapalı.",
+      "thinking_off": "Bragnan'ın ne kadar düşüneceğini seçme özelliği burada kapatılmıştır.",
       "model_not_allowed": "Bu model burada seçilemez.",
       "model_unavailable": "Bu modelin sağlayıcısı artık kullanılamıyor.",
       "model_unknown": "Bu sağlayıcı bu modeli sunmuyor.",
@@ -2131,6 +2137,11 @@
         "never": "Sizin tarafınızdan kapatılan derin araştırma: Bragnan tekrar açmaz",
         "none": "Sıradan bir istek"
       },
+      "thinking": {
+        "quick": "İstediğiniz gibi hızlı bir yanıt.",
+        "deep": "İstediğiniz gibi derin düşünme."
+      },
+      "thinkingUnheard": "{model} buna izin vermiyor: her zamanki gibi düşündü.",
       "rounds": "{count, plural, one {Bir kez daha verildi} other {# kez daha verildi}}",
       "change": "Bütçeyi veya süreyi değiştir",
       "researchOn": "Derin araştırmayı aç",
@@ -4867,7 +4878,7 @@
       "gives": "Bragnan'ınızı kendi penceresinde, sizin oturumunuzla açar ve bildirimlerinizi gösterir. Bağlantısını istediğiniz zaman Bragnan'ım, Cihazlar bölümünden kesebilirsiniz.",
       "careful": "Yalnızca bu bilgisayardaki uygulamada az önce bunu istediyseniz devam edin. Bir sayfa veya mesaj sizi buraya yönlendirdiyse bu sayfayı kapatın.",
       "connect": "Bu bilgisayarı bağla",
-      "done": "Bu bilgisayar bağlandı. Bu sayfayı kapatıp uygulamaya dönebilirsiniz.",
+      "connected": "Uygulama hesabınıza bağlandı. Bu sayfayı kapatıp geri dönebilirsiniz. Asistanınızın bu bilgisayarda da dosyaları, programları ve ekranıyla çalışması için, uygulamada 'Bu bilgisayar' altında açın.",
       "invalid": "Bu adres tam değil. Bilgisayarınızda Bragnan uygulamasını açın, Bragnan'ınızın adresini yazın; uygulama bu sayfayı kendiliğinden yeniden açar."
     },
     "desktopHelp": "Linux, Windows ve macOS için Bragnan uygulaması, Bragnan'ınızı kendi penceresinde, bildirimler ve bir klavye kısayoluyla açar. Kurun, ardından içine Bragnan'ınızın adresini yazın: bu yeterlidir. Zaten kurulu mu? Bir kod onu buradan bağlar."
@@ -4876,6 +4887,12 @@
     "title": "Bilgisayarlarım",
     "intro": "Asistanınızın kendi bilgisayarınızda çalışmasına izin verin: dosyaları açar, sıralar, programları başlatır, size yardımcı olmak için ekranınızı görür ve sizin için fareyi ve klavyeyi kullanır. Bilgisayarın kendisinde ne yapabileceğini siz seçersiniz ve hiç kimse bunu buradan değiştiremez.",
     "none": "Hiçbir bilgisayar bağlı değil.",
+    "off": {
+      "list": "Asistanınızın henüz çalışmadığı bilgisayarlar",
+      "state": "Açık değil",
+      "stateInfo": "Bragnan uygulaması bu bilgisayara bağlı, ancak henüz kimse asistanın orada çalışmasına izin vermedi.",
+      "how": "Uygulama oraya bağlı ve asistanınız henüz orada hiçbir şey yapamaz. O bilgisayarda, saatin yanındaki Bragnan simgesinden 'Bağlantılar ve seçenekler'i, ardından 'Bu bilgisayar'ı açın ve etkinleştirin."
+    },
     "unnamed": "Adsız bilgisayar",
     "connect": "Bir bilgisayar bağlayın",
     "nothingAllowed": "Henüz hiçbir şeye izin verilmedi",
@@ -5493,7 +5510,6 @@
     "availableMany": "Bragnan {version} mevcut, sizinkinden {count} sürüm sonra. Her birinin Değişiklik Günlüğü, neyi değiştirdiğini söyler.",
     "noBundle": "Bu sürüm, dağıtım dosyalarını listelemiyor: elle güncelleyin.",
     "managerSilent": "Yönetici yanıt vermiyor. Kabının çalıştığını kontrol edin.",
-    "managerBusy": "Başka bir iş çalışıyor. Bitene kadar bekleyin.",
     "updateTitle": "{version} sürümüne güncelle",
     "managerIntro": "Yönetici yedek alır, günceller, yeni sürümün yanıt verdiğini kontrol eder ve yanıt vermezse geri döner.",
     "updateNow": "Güncelle",
@@ -8757,7 +8773,6 @@
       "limit": "En fazla {most}.",
       "unlimited": "Sınırsız.",
       "chosen": "Burada seçildi.",
-      "busy": "Başka bir iş çalışıyor. Bitene kadar bekleyin.",
       "change": "Değiştir",
       "changeOf": "Belleğini değiştir: {name}",
       "most": "En fazla bellek",
@@ -8786,7 +8801,6 @@
       "title": "Yedekler",
       "intro": "Veritabanı, dosyalar ve yedekler şifrelendiğinde kasa anahtarı.",
       "now": "Şimdi yedekle",
-      "busy": "Başka bir işlem çalışıyor. Bitene kadar bekleyin.",
       "last": "Son yedek: {time}, {size}.",
       "encrypted": "Kasa anahtarıyla şifrelenmiş.",
       "plain": "Şifrelenmemiş: kasa anahtarının (secrets/master.key) bir kopyasını kendiniz saklayın.",
@@ -8866,7 +8880,12 @@
       "restoring": {
         "verifying": "Yedeğin eksiksiz olduğu kontrol ediliyor",
         "going_back": "Bragnan bu yedekle açılmadı: daha önceki durum geri geliyor"
-      }
+      },
+      "busy": "“{job}” çalışıyor. Bitene kadar bekleyin.",
+      "see": "İlerlemeyi görün",
+      "happened": "Ne olduğunu görün",
+      "last": "Son iş: “{job}”, {when} tamamlandı.",
+      "lastFailed": "Son iş: “{job}” çalışmadı, {when}."
     },
     "restart": {
       "title": "Yeniden Başlat",
@@ -8884,7 +8903,6 @@
         "what": "Tüm makine, üzerinde çalışan diğer her şeyle birlikte yeniden başlar. Bragnan da onunla birlikte, genellikle birkaç dakika içinde yeniden başlar. Başlamazsa, yalnızca sunucunun veya ana bilgisayarının konsolu yardımcı olabilir."
       },
       "nothingLost": "Hiçbir şey kaybolmaz: devam eden işlerin bitmesi için iki dakikası vardır ve kalanlar Bragnan geri geldiğinde devam eder.",
-      "busy": "Başka bir iş çalışıyor. Bitene kadar bekleyin.",
       "needsManager": "Yönetici gerektirir, bu kurulumda yok.",
       "silent": "Yönetici yanıt vermiyor. Kabının çalıştığını kontrol edin.",
       "rootless": "Docker burada root olmadan çalışıyor: yönetici makineyi yeniden başlatamayabilir. Bunu sunucunun konsolundan yapın.",
@@ -11132,6 +11150,12 @@
         "at_once": "Aynı anda yardımcılar",
         "at_onceHint": "Kaç yardımcının yan yana çalıştığı. Daha fazlası daha hızlıdır ve sunucuyu ve sağlayıcının sınırlarını daha fazla kullanır."
       },
+      "thinking": {
+        "name": "Bragnan'ın ne kadar düşüneceğini seçme",
+        "about": "Kişilerin, oluşturucunun + menüsünden mesaj mesaj hızlı yanıt veya daha derin düşünme isteyip isteyemeyeceği. Daha derin düşünme daha yavaş ve daha pahalıdır. Seçenek olmadan her model her zamanki gibi düşünür.",
+        "value_on": "Kişiler mesaj mesaj seçer",
+        "value_off": "Kapalı: her model her zamanki gibi düşünür"
+      },
       "web_search": {
         "name": "Web'de ara",
         "about": "Bragnan'ın web'de nasıl arama yaptığı. Bir arama hizmeti olmadan, kendisine verilen bir adresteki sayfayı yine de okuyabilir.",
@@ -11755,6 +11779,33 @@
       "both": "{amount}'a kadar, {time} boyunca",
       "budgetAbout": "Bu isteğin ne harcayabileceği ve ne kadar süre çalışabileceği. Değiştirmek için basın.",
       "budgetRemove": "Kendi bütçesi olmadan"
+    }
+  },
+  "thinking": {
+    "title": "Düşünme",
+    "intro": "Bragnan'ın bu mesajı yanıtlamadan önce ne kadar düşüneceği.",
+    "auto": {
+      "name": "Otomatik",
+      "about": "Model her zamanki gibi karar verir."
+    },
+    "quick": {
+      "name": "Hızlı",
+      "chip": "Hızlı yanıt",
+      "about": "Az düşünerek veya hiç düşünmeden yanıt verir. Daha hızlı ve daha ucuz; zor bir soruda daha az emin."
+    },
+    "deep": {
+      "name": "Derin",
+      "chip": "Derin düşünme",
+      "about": "Yanıtlamadan önce daha uzun düşünür. Zor bir soruda daha iyi; daha yavaş ve daha pahalıdır."
+    },
+    "remove": "Her zamanki gibi düşünün",
+    "off": {
+      "loading": "Kullanılan modelin izin verdiği yükleniyor…",
+      "instance": "Bir yönetici, Bragnan'ın ne kadar düşüneceğini seçme özelliğini kapattı.",
+      "unknown": "Kullanılan model için bu seçilemez: her zamanki gibi düşünür.",
+      "fixed": "Kullanılan model her zaman aynı şekilde düşünür veya hiç düşünmez.",
+      "least": "Kullanılan model zaten olabildiğince az düşünüyor.",
+      "most": "Kullanılan model zaten olabildiğince çok düşünüyor."
     }
   },
   "features": {

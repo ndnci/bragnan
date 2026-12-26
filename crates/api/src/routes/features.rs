@@ -65,6 +65,7 @@ fn is_on(cfg: &Config, sandbox: Features, f: &Feature) -> Option<bool> {
     Some(match (f.switch, f.id.as_str()) {
         (Switch::Own, id) => cfg.features.has(id),
         (Switch::Setting, "wake_phrase") => cfg.wake_phrase,
+        (Switch::Setting, "thinking") => cfg.thinking_choice,
         (Switch::Sandbox, "internet") => sandbox.internet,
         (Switch::Sandbox, "browser") => sandbox.browser,
         (Switch::Sandbox, "app_builds") => sandbox.app_builds,
