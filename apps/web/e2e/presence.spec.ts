@@ -697,6 +697,10 @@ test("home as a thread: the whole topic, read as one scrolls, and nothing moves"
   await expect(page.getByTestId("answer-full")).toHaveCount(0);
   await expect(morning).toHaveAttribute("data-current", "true");
   await expect(replies).toHaveCount(2);
+  // Where the page draws it: between a change and the picture that follows, it is not back in its place yet.
+  await page.evaluate(
+    () => new Promise((drawn) => requestAnimationFrame(() => requestAnimationFrame(drawn))),
+  );
   expect(Math.abs((await morning.boundingBox())!.y - at)).toBeLessThanOrEqual(2);
   await again;
   await page.waitForTimeout(300);
