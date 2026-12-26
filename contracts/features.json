@@ -104,6 +104,16 @@
       "section": "features"
     },
     {
+      "id": "office_files",
+      "name": "Word, Excel and PowerPoint files",
+      "about": "Bragnan writes them in Files, without the sandbox",
+      "group": "work",
+      "switch": "own",
+      "default": true,
+      "section": "features",
+      "tools": ["write_office_file"]
+    },
+    {
       "id": "tables",
       "name": "Tables",
       "about": "Databases people make for what they follow, that Bragnan fills, finds and counts",

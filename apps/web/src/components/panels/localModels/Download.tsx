@@ -4,6 +4,7 @@ import { Button, Progress } from "@mantine/core";
 import { IconDownload, IconRefresh, IconX } from "@tabler/icons-react";
 import { ApiError } from "@bragnan/sdk";
 import { useTranslations } from "next-intl";
+import { Notice } from "@/components/Notice";
 import { useCancelLocalModel, useInstallLocalModel } from "@/lib/api";
 import type { LocalInstall } from "@/lib/localModels";
 import { DisabledReason } from "../../Explain";
@@ -39,12 +40,12 @@ export function Download({ install: i }: { install: LocalInstall }) {
   if (failed)
     return (
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="m-0 min-w-0 flex-1 basis-56 text-xs text-danger" role="alert">
+        <Notice role="alert" className="min-w-0 flex-1 basis-56">
           {t("failed")}{" "}
           <span className="break-words">
             {known ? tf(known) : i.error === "stopped" ? t("failedStopped") : i.error}
           </span>
-        </p>
+        </Notice>
         <div className="flex gap-2">
           <Button
             size="compact-sm"

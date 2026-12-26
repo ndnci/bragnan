@@ -2,43 +2,23 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { expect, it } from "vitest";
 
-/** A paragraph or a block in the colour of a warning or an error, or that says it is one. */
-const BY_HAND =
-  /<(p|div|section)\b[^>]*?(\btext-(danger|warn|red-\d+|orange-\d+|yellow-\d+)\b|role="alert")/g;
+const COLOR = "(danger|warn|red-\\d+|orange-\\d+|yellow-\\d+)\\b";
+/** A text or a block in the colour of a warning or an error, or that says it is one. */
+const BY_HAND = new RegExp(
+  `<(p|div|section|span|small|strong|li)\\b[^>]*?(\\btext-${COLOR}|role="alert")`,
+  "g",
+);
 /** The mark of a warning drawn beside a text; the one of an `Alert` is given to it, and has its colour. */
-const MARKS = /<Icon(Alert\w+|Exclamation\w+)\b[^>]*?\btext-(danger|warn|red-\d+|orange-\d+|yellow-\d+)\b/g;
+const MARKS = new RegExp(`<Icon(Alert\\w+|Exclamation\\w+)\\b[^>]*?\\btext-${COLOR}`, "g");
+/** The same with the texts of Mantine. */
+const TEXTS = /<(Text|Title)\b[^>]*?\bc="(red|orange|yellow)\b/g;
 
-/**
- * Written before the rule, with how many each has: it only goes down. A message becomes an `Alert`, and its line here
- * goes away or gets the number that is left.
- */
-const BEFORE: Record<string, number> = {
-  "components/Composer.tsx": 1,
-  "components/Guide.tsx": 1,
-  "components/panels/ApisSettings.tsx": 4,
-  "components/panels/DomainsSettings.tsx": 1,
-  "components/panels/DrivesSettings.tsx": 1,
-  "components/panels/EmbeddingsSettings.tsx": 4,
-  "components/panels/McpSettings.tsx": 2,
-  "components/panels/ModelsSettings.tsx": 3,
-  "components/panels/OutgoingSettings.tsx": 2,
-  "components/panels/PermissionsSettings.tsx": 1,
-  "components/panels/ProviderSharing.tsx": 2,
-  "components/panels/SandboxSettings.tsx": 1,
-  "components/panels/SecuritySettings.tsx": 1,
-  "components/panels/ServerSettings.tsx": 1,
-  "components/panels/StorageMigration.tsx": 1,
-  "components/panels/StorageSettings.tsx": 1,
-  "components/panels/UpdatesSettings.tsx": 4,
-  "components/panels/VoiceSettings.tsx": 2,
-  "components/panels/agentImport/ImportCards.tsx": 1,
-  "components/panels/apps/PythonAppsCard.tsx": 1,
-  "components/panels/automations/Editor.tsx": 1,
-  "components/panels/files/FileDetails.tsx": 1,
-  "components/panels/files/Sorting.tsx": 1,
-  "components/panels/localModels/Download.tsx": 1,
-  "components/panels/server/ServerActionModal.tsx": 1,
-  "components/panels/server/ServerJob.tsx": 1,
+/** Not a message: a mark or a chip that shows a state, with its words beside it or in its tooltip. */
+const STATES: Record<string, string> = {
+  "components/composer/ModelChip.tsx": "the chip of the model of the next message",
+  "components/panels/PermissionsSettings.tsx": "the mark of a switch that lets everything through",
+  "components/panels/agentImport/ImportCards.tsx": "the mark of a card whose list is cut",
+  "components/panels/server/WorkInProgress.tsx": "the clock beside a job that is late",
 };
 
 function byHand(dir: string, root = dir): [string, number][] {
@@ -47,12 +27,12 @@ function byHand(dir: string, root = dir): [string, number][] {
     if (entry.isDirectory()) return byHand(path, root);
     if (!entry.name.endsWith(".tsx")) return [];
     const text = readFileSync(path, "utf8");
-    const found = [...text.matchAll(BY_HAND), ...text.matchAll(MARKS)].length;
+    const found = [BY_HAND, MARKS, TEXTS].flatMap((what) => [...text.matchAll(what)]).length;
     return found ? [[relative(root, path), found]] : [];
   });
 }
 
 it("what went wrong or needs care is said in the Alert of Mantine (AGENTS.md, Alerts)", () => {
-  const added = byHand(join(__dirname, "..")).filter(([file, found]) => found > (BEFORE[file] ?? 0));
-  expect(added).toEqual([]);
+  const found = byHand(join(__dirname, ".."));
+  expect(found).toEqual(Object.keys(STATES).map((file) => [file, 1]));
 });

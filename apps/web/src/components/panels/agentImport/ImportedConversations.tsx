@@ -270,7 +270,17 @@ function Said({ message: m }: { message: ImportedMessage }) {
               <li key={i} className="markdown flex min-w-0 flex-col gap-1">
                 <b className="text-[13px] font-medium">
                   {s.tool}
-                  {s.failed && <span className="ms-2 text-xs text-danger">{t("stepFailed")}</span>}
+                  {s.failed && (
+                    <InfoBadge
+                      className="ms-2"
+                      size="sm"
+                      variant="light"
+                      color="red"
+                      info={t("stepFailedInfo")}
+                    >
+                      {t("stepFailed")}
+                    </InfoBadge>
+                  )}
                 </b>
                 {s.input && <CodeBlock text={s.input} lang={looksLikeJson(s.input) ? "json" : ""} closed />}
                 {s.output && (

@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet } from "react-native";
 import { useFormatter, useTranslations } from "use-intl";
 import { useRecentRequests, type Opened } from "@/board";
-import { Field, Note } from "../kit";
+import { Field, Note, Notice } from "../kit";
 import { Sheet } from "../Sheet";
 import { useTheme } from "../theme";
 import { Text } from "@/ui/Text";
@@ -39,7 +39,7 @@ export function Recent({
         returnKeyType="search"
       />
       {recent.isError ? (
-        <Note tone="danger">{t("error")}</Note>
+        <Notice tone="danger">{t("error")}</Notice>
       ) : recent.isPending ? (
         <ActivityIndicator color={theme.accent} />
       ) : (

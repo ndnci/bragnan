@@ -136,6 +136,7 @@
     "/admin/network",
     "/admin/shared-ways-out",
     "/admin/updates",
+    "/admin/updates/versions",
     "/login",
     "/setup",
     "/invite",

@@ -45,6 +45,7 @@ bragnan-local-models = { path = "crates/local-models" }
 bragnan-evals = { path = "crates/evals" }
 bragnan-notify = { path = "crates/notify" }
 bragnan-views = { path = "crates/views" }
+bragnan-office = { path = "crates/office" }
 bragnan-automations = { path = "crates/automations" }
 bragnan-backups = { path = "crates/backups" }
 bragnan-tables = { path = "crates/tables" }
@@ -139,6 +140,8 @@ russh = { version = "0.66.1", default-features = false, features = ["aws-lc-rs",
 # Vault import/export: CSV files and zip archives (1Password 1PUX, Proton Pass), read in memory only.
 csv = "1.4"
 zip = { version = "9.9", default-features = false, features = ["deflate"] }
+# Excel files written by the assistant (ADR-0162).
+rust_xlsxwriter = { version = "0.107.0", default-features = false }
 # Conversations OpenClaw keeps compressed (ADR-0135): Zstandard in Rust only.
 ruzstd = "0.9"
 

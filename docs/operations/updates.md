@@ -35,6 +35,13 @@ check found and says why. Administrators get one notification per new version, i
 language. The Health center shows **Updates** as needing attention while a newer version is
 offered.
 
+## What each version changed
+
+**All versions**, in the same screen, lists every version of the signed list, newest first, with the one that runs and the day each one
+first ran here (from the version that added this list on). Press one to read its notes. **Translate** and **Summarize** ask the assistant, with
+the model of whoever presses: it gets the notes of the signed list and nothing about the person, and has no tool. The result stays
+in the browser, so that reading it again costs nothing. In the terminal: `bragnan versions`, `bragnan versions 0.13.0 --summary`.
+
 ## Updates that install themselves
 
 With the manager, or on a connected platform, corrections (from 1.2.3 to 1.2.4) install themselves at 3:00, on the
