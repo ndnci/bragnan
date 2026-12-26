@@ -139,6 +139,9 @@ russh = { version = "0.66.1", default-features = false, features = ["aws-lc-rs",
 
 # Vault import/export: CSV files and zip archives (1Password 1PUX, Proton Pass), read in memory only.
 csv = "1.4"
+# Reads Excel files, cell by cell; what an archive unpacks to is counted before.
+calamine = "0.41"
+encoding_rs = "0.8"
 zip = { version = "9.9", default-features = false, features = ["deflate"] }
 # Excel files written by the assistant (ADR-0162).
 rust_xlsxwriter = { version = "0.107.0", default-features = false }

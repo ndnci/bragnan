@@ -1812,6 +1812,10 @@
       "already_there": "Başqa bir sətir artıq bu dəyərə malikdir və sütun onu yalnız bir dəfə qəbul edir.",
       "last_field": "Cədvəl ən azı bir sütun saxlayır.",
       "used_by_formula": "Hesablanmış sütun bundan istifadə edir: əvvəlcə onun düsturunu dəyişdirin.",
+      "too_many_pins": "Ana ekranda göstərilə biləcək qədər cədvəl var. Əvvəlcə birini çıxarın.",
+      "not_a_table": "Bu faylda oxuna bilən cədvəl yoxdur. CSV, TSV, .xlsx və Notion ixracının .zip faylı ola bilər.",
+      "old_excel": "Bu köhnə Excel faylıdır (.xls). Onu .xlsx olaraq yadda saxlayın, sonra yenidən cəhd edin.",
+      "too_many_rows": "Bu vərəqdə cədvəlin saxlaya biləcəyindən daha çox sətir var ({$tableRows}).",
       "feature_off": "Burada söndürülmüşdür. Administrator onu İdarəetmə, Xüsusiyyətlər bölməsində yandıra bilər.",
       "someone_else": "Bu tapşırıq başqa bir şəxsə məxsusdur.",
       "asks_too_much": "Bu xidmət Bragnanın vermədiyi bir şey tələb edir."
@@ -3639,6 +3643,126 @@
         }
       }
     },
+    "looks": {
+      "title": "Sətirlərin necə göstərildiyi",
+      "grid": "Sətirlər",
+      "columns": "Kartlar",
+      "calendar": "Təqvim",
+      "chart": "Diaqram",
+      "lacks": {
+        "choice": "Seçimlər olan bir sütun və ya işarələnəcək bir qutu əlavə edin: kartlar buna görə sıralanır.",
+        "date": "Tarix olan bir sütun əlavə edin: hər sətrin gününü göstərir.",
+        "part": "Seçimlər, tarix və ya mətn olan bir sütun əlavə edin: sətirlər buna görə sayılır."
+      },
+      "laneBy": "Hər biri üçün bir sütun",
+      "dayBy": "Hər sətrin günü",
+      "by": "Hər biri üçün",
+      "measure": "Nə ölçülür",
+      "count": "Sətirlərin sayı",
+      "measureOf": {
+        "sum": "{field}: cəmi",
+        "average": "{field}: ortalama",
+        "least": "{field}: ən aşağı",
+        "most": "{field}: ən yüksək"
+      },
+      "chartOf": "{what}, {by} ilə",
+      "shape": "Çəkiliş forması",
+      "shapes": {
+        "bars": "Sütunlar",
+        "line": "Xətt",
+        "pie": "Paylar"
+      },
+      "period": "Dövr",
+      "periods": {
+        "day": "Gün",
+        "week": "Həftə",
+        "month": "Ay",
+        "year": "İl"
+      },
+      "nothingToDraw": "Hələ çəkmək üçün heç nə yox: ölçülən heç bir sətir yoxdur.",
+      "noRowThatDay": "Bu gün heç bir sətir yoxdur.",
+      "noCard": "Burada kart yoxdur.",
+      "addIn": "{name} cədvəlinə sətir əlavə edin",
+      "someOnly": "Burada {total, number} sətirdən yalnız ilk {count, number} sətir göstərilir: filtr və ya axtarış digərlərini göstərir."
+    },
+    "pins": {
+      "title": "Ana ekrandakı cədvəlləriniz",
+      "add": "Ana ekranda saxla",
+      "addView": "“{name}” cədvəlini ana ekranda saxla",
+      "remove": "Ana ekrandan çıxar",
+      "added": "İndi ana ekranınızın salamlaşma hissəsinin altındadır.",
+      "removed": "Artıq ana ekranınızda deyil.",
+      "open": "{name}, {table}: {count}"
+    },
+    "import": {
+      "button": "Fayl idxal et",
+      "into": "Fayldan sətirləri idxal et",
+      "title": "Cədvəl idxal et",
+      "intoTitle": "“{name}” cədvəlinə sətirləri idxal et",
+      "drop": "Faylı bura buraxın və ya seçin.",
+      "choose": "Fayl seçin",
+      "formats": "CSV, TSV və ya Excel (.xlsx), yaxud Notion ixracının .zip faylı. Ən çoxu {$tableFileMb} MB və {$tableRows} sətir.",
+      "whereTitle": "Faylı harada tapmaq olar",
+      "where": {
+        "notion": "<b>Notion</b>: verilənlər bazasının səhifəsində, ••• sonra Export, “Markdown & CSV” formatında. .zip faylını olduğu kimi verin.",
+        "airtable": "<b>Airtable</b>: görünüşün adının yanındakı ox, sonra Download CSV.",
+        "sheets": "<b>Google Sheets</b>: File, Download, sonra Microsoft Excel və ya CSV.",
+        "excel": "<b>Excel</b>: .xlsx faylının özü. Köhnə .xls əvvəlcə .xlsx kimi saxlanmalıdır."
+      },
+      "other": "Başqa fayl",
+      "sheet": "Vərəq",
+      "sheetNumber": "Vərəq {number}",
+      "twice": "Artıq mövcud olan sətirlər",
+      "addAll": "Hər sətri əlavə et",
+      "compare": "“{column}” sütununa görə müqayisə et",
+      "twiceAll": "Eyni faylı yenidən idxal etmək onun sətirlərini ikinci dəfə əlavə edir.",
+      "twiceBy": "Orada eyni dəyərə malik sətir yenidən əlavə edilmək əvəzinə yenilənir.",
+      "columns": "Sütunlar",
+      "columnsAbout": "Hər birinin nə saxladığı dəyərlərindən təxmin edildi. Səhv olanı dəyişdirin və ehtiyacınız olmayanı işarələməyin.",
+      "samples": "Məsələn: {values}",
+      "noValue": "Bu faylda dəyər yoxdur",
+      "newColumn": "Yeni sütun",
+      "dayOrder": "Tarixlərinin necə yazıldığı",
+      "dayOrderAbout": "03/04 iki cür oxuna bilər.",
+      "orders": {
+        "day_first": "Gün birinci (31/12)",
+        "month_first": "Ay birinci (12/31)"
+      },
+      "tooManyColumns": "Bu çox sütundur: bu cədvəl {count, plural, =0 {başqa heç bir} one {# daha} other {# daha}} qəbul edə bilər. Onlardan bəzilərini işarələməyin.",
+      "start": "{count, plural, one {# sətir} other {# sətir}} idxal et",
+      "running": "“{name}” idxal edilir",
+      "progress": "{done, number} / {total, number} sətir",
+      "stop": "Dayandır",
+      "stopConfirm": "“{name}” idxalını dayandırsın? Artıq yazılmış {count, plural, =0 {sətirlər} one {# sətir} other {# sətir}} cədvəldə qalır.",
+      "done": "“{name}” idxal edildi",
+      "failed": "“{name}” sona qədər idxal edilmədi",
+      "forget": "Bunu bir daha göstərməyin",
+      "reasons": {
+        "table_full": "Cədvəldə saxlaya biləcəyi qədər sətir var ({$tableRows}).",
+        "table_gone": "Cədvəl silindi və ya siz artıq orada yaza bilməzsiniz.",
+        "stopped": "Server sona çatmadan dayandı. Yazılanlar cədvəldədir. Faylı yenidən idxal edin və heç nəyin iki dəfə əlavə edilməməsi üçün sütuna görə müqayisə edin."
+      },
+      "created": "{count, plural, one {# sətir əlavə edildi} other {# sətir əlavə edildi}}",
+      "updated": "{count, plural, one {# sətir yeniləndi} other {# sətir yeniləndi}}",
+      "skipped": "{count, plural, one {# sətir buraxıldı} other {# sətir buraxıldı}}",
+      "emptied": "{count, plural, one {# xana boş qaldı} other {# xana boş qaldı}}",
+      "showNotes": "Saxlanılmayanlara bax",
+      "hideNotes": "Təfərrüatları gizlət",
+      "noteCell": "Sətir {row}, {column}: “{value}”.",
+      "noteRow": "Sətir {row}, buraxıldı.",
+      "moreNotes": "{count, plural, one {Və # başqa} other {Və # başqa}}"
+    },
+    "phone": {
+      "all": "Hamısı",
+      "more": "Daha çox göstər",
+      "clear": "Təmizlə",
+      "elsewhere": "İnsanlar, fayllar, tapşırıqlar və digər cədvəllərin sətirləri kompüterdəki tətbiqdə seçilir.",
+      "wider": "Cədvəl yaratmaq, sütunlarını dəyişdirmək və ya fayl idxal etmək üçün kompüterdəki tətbiqdən istifadə edin.",
+      "hour": "Vaxt",
+      "notNumber": "Bu rəqəm deyil.",
+      "notHour": "Bu, 09:30 kimi bir vaxt deyil.",
+      "twice": "Başqa bir sətirdə artıq bu dəyər var, hər dəyəri yalnız bir dəfə qəbul edən sütunda."
+    },
     "readOnly": "Bu cədvələ baxa bilərsiniz, ancaq dəyişdirə bilməzsiniz.",
     "lastColumn": "Bir sütun həmişə qalır.",
     "linkedGone": "Bu sətirlərin olduğu cədvəl artıq mövcud deyil."
@@ -3944,6 +4068,8 @@
       "github_pull_request": "GitHub pull request dəyişdikdə",
       "github_issue": "GitHub issue dəyişdikdə",
       "github_comment": "GitHub-da şərh edildikdə",
+      "table_row_added": "Cədvələ sətir əlavə edildikdə",
+      "table_value_set": "Cədvəlin sütunu dəyər qəbul etdikdə",
       "mcp_event": "Qoşulmuş bir xidmətdə bir şey baş verdikdə"
     },
     "when": {
@@ -4011,7 +4137,10 @@
       "budget": "Aylıq büdcə ({currency})",
       "budgetHelp": "Çatıldıqda ay üçün icralar dayanır. Boş: limit yoxdur.",
       "repository": "Repozitoriya",
-      "githubAction": "Yalnız o zaman"
+      "githubAction": "Yalnız o zaman",
+      "table": "Cədvəl",
+      "column": "Sütun",
+      "takes": "Dəyəri qəbul edir"
     },
     "preview": {
       "button": "Ön izləmə",
@@ -4212,6 +4341,16 @@
       "labeled": "Etiketləndi",
       "created": "Göndərildi",
       "edited": "Redaktə edildi"
+    },
+    "table": {
+      "choose": "Cədvəl seç",
+      "none": "Hələ dəyişdirə biləcəyiniz heç bir cədvəliniz yoxdur.",
+      "make": "Cədvəlləri aç",
+      "columnHelp": "Seçim, etiketlər və ya işarə qutusu.",
+      "noColumn": "Bu cədvəldə seçim, etiketlər və ya işarə qutusu yoxdur.",
+      "ticked": "İşarələnmiş",
+      "unticked": "İşarələnməmiş",
+      "quiet": "Avtomatlaşdırma ilə yazılan və ya fayldan idxal edilən sətirlər heç nə başlatmır."
     },
     "service": {
       "service": "Xidmət",
@@ -13007,6 +13146,7 @@
       "sandbox_build_image": "Dəstin hazırlanması",
       "server_backup_nightly": "Gecə ehtiyat nüsxəsinin başladılması",
       "server_disk": "Diski nə doldurduğunu ölçmək",
+      "tables_import": "Faylın cədvələ idxal edilməsi",
       "tasks_alone": "Bragnana qalan tapşırıqlara başlanılır",
       "tasks_reminders": "Tapşırıq xatırlatmaları",
       "teaching_follow": "Öyrənən kiçik modelin izlənilməsi",
@@ -13595,5 +13735,10 @@
     "history": "Keçmiş olanlara baxın",
     "remove": "Sil",
     "removeConfirm": "Səhər brifinqinizi və onun tarixçəsini silmək istəyirsiniz? İstənilən vaxt başqa birini qura bilərsiniz."
+  },
+  "lanes": {
+    "move": "Köçür",
+    "moveOne": "“{name}” köçür",
+    "to": "Köçürüləcək yer"
   }
 }
