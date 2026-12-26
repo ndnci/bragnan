@@ -784,3 +784,23 @@ export function keepable(v) {
 export function versionOf(agent) {
   return (/(?:Lightpanda|HeadlessChrome|Chrome)\/([\d.]+)/.exec(agent)?.[1] ?? "").replace(/(\.0)+$/, "");
 }
+
+/** How many times an address is asked again because of the page that failed before it. */
+const PAST_ERRORS = 2;
+
+/**
+ * Opens an address, also right after one that failed: the error page the browser shows for the first may still be on its
+ * way, and takes the place of the second. Only that is tried again, a few times.
+ * @template T
+ * @param {() => Promise<T>} open
+ * @returns {Promise<T>}
+ */
+export async function pastTheErrorPage(open) {
+  for (let left = PAST_ERRORS; ; left--) {
+    try {
+      return await open();
+    } catch (e) {
+      if (left === 0 || !/interrupted by another navigation to "chrome-error:/.test(String(e))) throw e;
+    }
+  }
+}
