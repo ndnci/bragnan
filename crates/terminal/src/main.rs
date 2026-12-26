@@ -11,6 +11,7 @@ mod proposals;
 mod run;
 mod settings;
 mod show;
+mod tables;
 mod talk;
 mod things;
 mod trouble;
@@ -163,6 +164,14 @@ enum Cmd {
         /// Those done too
         #[arg(long)]
         all: bool,
+    },
+    /// Your tables: see them, their rows, add some, import a file
+    #[command(args_conflicts_with_subcommands = true)]
+    Tables {
+        #[command(subcommand)]
+        action: Option<TableCmd>,
+        /// Only those with these words
+        search: Option<String>,
     },
     /// Your settings
     Settings {
@@ -380,6 +389,67 @@ enum TaskCmd {
     Start { task: String },
     /// It is to do again
     Reopen { task: String },
+}
+
+#[derive(Subcommand)]
+enum TableCmd {
+    /// The rows of one
+    Show {
+        table: String,
+        /// Only those with these words
+        search: Option<String>,
+        /// As one of its views filters and sorts them
+        #[arg(long)]
+        view: Option<String>,
+        #[arg(long, default_value_t = 50, value_parser = clap::value_parser!(u32).range(1..=500))]
+        limit: u32,
+    },
+    /// Add a row: `bragnan tables add applications company=Acme state=Waiting`
+    Add {
+        table: String,
+        #[arg(required = true, value_name = "COLUMN=VALUE")]
+        cells: Vec<String>,
+        /// When a row has the same value in this column, change it instead of adding one
+        #[arg(long, value_name = "COLUMN")]
+        once: Option<String>,
+    },
+    /// Change a row; `column=` empties a cell
+    Set {
+        table: String,
+        /// The end of its id, or words only it has
+        row: String,
+        #[arg(required = true, value_name = "COLUMN=VALUE")]
+        cells: Vec<String>,
+    },
+    /// Make a table from a CSV, TSV or Excel file, or from the .zip of a Notion export
+    Import {
+        file: PathBuf,
+        /// Add its rows to this table instead
+        #[arg(long, value_name = "TABLE")]
+        into: Option<String>,
+        /// The name of the new table
+        #[arg(long, conflicts_with = "into")]
+        name: Option<String>,
+        /// Which sheet, when the file has several
+        #[arg(long)]
+        sheet: Option<String>,
+        /// Rows that have the same value in this column are updated instead of being added again
+        #[arg(long, value_name = "COLUMN")]
+        compare: Option<String>,
+        /// Do not ask first
+        #[arg(long)]
+        yes: bool,
+    },
+    /// Take one out, as a CSV file
+    Export {
+        table: String,
+        /// Where: a folder, a name, or `-` for the standard output
+        #[arg(long, short = 'o', value_name = "PATH")]
+        to: Option<PathBuf>,
+        /// Write over what is there
+        #[arg(long)]
+        force: bool,
+    },
 }
 
 #[derive(Subcommand)]
@@ -649,6 +719,48 @@ async fn run(cli: Cli) -> Result<u8> {
             Some(TaskCmd::Done { task }) => things::task_state(c, &task, "done", out).await?,
             Some(TaskCmd::Start { task }) => things::task_state(c, &task, "in_progress", out).await?,
             Some(TaskCmd::Reopen { task }) => things::task_state(c, &task, "todo", out).await?,
+        },
+        Cmd::Tables { action, search } => match action {
+            None => tables::list(c, search.as_deref(), out).await?,
+            Some(TableCmd::Show {
+                table,
+                search,
+                view,
+                limit,
+            }) => {
+                let wanted = tables::Wanted {
+                    words: search.as_deref(),
+                    view: view.as_deref(),
+                    limit: limit as usize,
+                };
+                tables::show(c, &table, wanted, out).await?;
+            }
+            Some(TableCmd::Add { table, cells, once }) => {
+                tables::add(c, &table, &cells, once.as_deref(), out).await?;
+            }
+            Some(TableCmd::Set { table, row, cells }) => {
+                tables::change(c, &table, &row, &cells, out).await?;
+            }
+            Some(TableCmd::Import {
+                file,
+                into,
+                name,
+                sheet,
+                compare,
+                yes,
+            }) => {
+                let wanted = tables::Bringing {
+                    into: into.as_deref(),
+                    name: name.as_deref(),
+                    sheet: sheet.as_deref(),
+                    compare: compare.as_deref(),
+                    yes,
+                };
+                tables::import(c, &file, wanted, out).await?;
+            }
+            Some(TableCmd::Export { table, to, force }) => {
+                tables::export(c, &table, to.as_deref(), force, out).await?;
+            }
         },
         Cmd::Settings { action } => match action {
             None => settings::mine(c, out).await?,

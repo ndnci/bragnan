@@ -30,6 +30,7 @@ its Conventional Commits.
 - **Import a file**: CSV, Excel, or what Notion, Airtable and Google Sheets export. What each column holds is guessed, you correct it before
   anything is made, and the lines that could not be kept are shown.
 - **A table can start an automation**: when a row is added, or when a column takes a value.
+- In the terminal: `bragnan tables`, to see them, add and change rows, import a file and take one out.
 
 ### Models that end
 - **Bragnan sees by itself that a model is about to stop.** It reads the list of each of your services again every day. The lists where
