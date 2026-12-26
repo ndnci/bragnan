@@ -6,6 +6,10 @@ its Conventional Commits.
 
 ## Unreleased
 
+Nothing yet.
+
+## 0.14.0 — 2026-12-26
+
 ### Tables
 - **Tables of your own**, with the columns you choose: job applications, prospects, stock to watch, expenses. Start from a model, from
   nothing, or ask Bragnan to make it. Filters, groups, totals, views you keep, computed columns, links to people, files, tasks and rows of
