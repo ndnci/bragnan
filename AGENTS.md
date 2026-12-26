@@ -160,7 +160,7 @@ Toolchain: Rust stable pinned by `rust-toolchain.toml`; Node 24 LTS + pnpm 10 (s
 15. **Confirmations**: what one click does not undo is asked first, with what will happen: `useSure`
     (`apps/web/src/lib/useSure.ts`, its words in `confirms`) or `confirmAction`, never a second click on the same
     button nor the browser's own window. What is done at once is in the list of `apps/web/src/lib/confirms.test.ts`, with its
-    reason. The phone app asks with `Alert.alert`.
+    reason. The phone app asks with `Alert.alert` (`apps/mobile/tests/confirms.test.mjs`).
 
 ## Disk space
 
