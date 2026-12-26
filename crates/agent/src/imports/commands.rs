@@ -1,3 +1,4 @@
+// Names of programs, files and flags of the old servers. cspell:ignore clawdbot moltbot jlist nostream iregex xdev gshadow mybot okdir
 //! What a command does on the person's old server (ADR-0181), decided by the code and never by the model.
 //!
 //! A command is a program and its arguments, one by one: there is no shell to put one command inside
