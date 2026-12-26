@@ -3574,7 +3574,7 @@
       "running": "Importing “{name}”",
       "progress": "{done, number} of {total, number} rows",
       "stop": "Stop",
-      "stopConfirm": "Stop the import of “{name}”? The {count, plural, =0 {rows} one {# row} other {# rows}} already written stay in the table.",
+      "stopConfirm": "Stop the import of “{name}”? {count, plural, =0 {The rows already written stay} one {The row already written stays} other {The # rows already written stay}} in the table.",
       "done": "“{name}” was imported",
       "failed": "“{name}” was not imported to the end",
       "forget": "Do not show this any more",

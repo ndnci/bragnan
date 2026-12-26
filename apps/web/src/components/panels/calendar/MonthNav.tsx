@@ -30,7 +30,7 @@ export function MonthNav({
           aria-label={t("previous")}
           onClick={() => onMonth(addMonths(month, -1))}
         >
-          <IconChevronLeft size={16} className="rtl:rotate-180" />
+          <IconChevronLeft size={16} />
         </ActionIcon>
       </Tooltip>
       <h3 id={id} className="m-0 min-w-[10rem] text-center text-sm font-semibold first-letter:uppercase">
@@ -38,7 +38,7 @@ export function MonthNav({
       </h3>
       <Tooltip label={t("next")}>
         <ActionIcon variant="default" aria-label={t("next")} onClick={() => onMonth(addMonths(month, 1))}>
-          <IconChevronRight size={16} className="rtl:rotate-180" />
+          <IconChevronRight size={16} />
         </ActionIcon>
       </Tooltip>
       <DisabledReason reason={month === now ? t("todayShown") : null}>
