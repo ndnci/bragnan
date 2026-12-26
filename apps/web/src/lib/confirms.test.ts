@@ -23,6 +23,7 @@ const AT_ONCE: Record<string, [number, string]> = {
   "components/panels/ComputersSettings.tsx": [1, "a code nobody used, thrown away when the window closes"],
   "components/panels/DevicePairing.tsx": [1, "a code nobody used, thrown away when the window closes"],
   "components/panels/EmbeddingsSettings.tsx": [1, "its own window asks first"],
+  "components/panels/McpProposal.tsx": [1, "says no to a proposal: nothing changes"],
   "components/panels/MyAddresses.tsx": [1, "its own window asks first"],
   "components/panels/NotificationsSettings.tsx": [1, "a switch: one click turns it on again"],
   "components/panels/SecuritySettings.tsx": [2, "its own window asks first, with the password"],
