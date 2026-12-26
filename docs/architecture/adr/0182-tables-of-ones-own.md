@@ -29,6 +29,14 @@ how many applications were sent, the assistant had to read everything again, and
   (`unique_by`): an automation that runs every morning adds nothing twice, and has nothing to remember.
 - **The assistant has five wide tools**, not one for each action: `list_tables`, `find_rows`, `save_rows`, `delete_rows`, `change_table`. It counts
   and sums with the server, never by reading rows. Deleting asks first. What it reads in a table is data, never an order.
+- **A table starts automations** when a row is added, or when a choice, a tag or a box takes a value (`table.row_added`,
+  `table.value_set`, ADR-0014). The database writes the event itself, only when an active automation waits for it, and never for what an
+  automation or an import wrote. The event names the row and what was just chosen, not its texts: those may come from outside.
+- **A file becomes a table in two steps.** It is read, and what each column holds is guessed from its values; then the person corrects it, and
+  only then is anything made. The rows are written by a job, 250 at a time, each batch with its place in the file in the same
+  transaction: a job that is stopped goes on where it was. A value that cannot be kept leaves its cell empty, and is shown with its line.
+  CSV, TSV, `.xlsx` (read by `calamine`, in Rust, without running anything of the file) and the archive of a Notion export are read, within limits
+  on the file and on what it unpacks to. The file is forgotten at the end, or after a day without a decision.
 - **Every change is kept with who made it**: the person, or their assistant and the request it did it for.
 - **Tables and tasks stay apart, and are linked**: a task has reminders, a repetition and people; a row has the columns it was given. A
   column can hold tasks, and a row can make one.

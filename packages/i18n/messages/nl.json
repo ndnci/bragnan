@@ -1812,6 +1812,10 @@
       "already_there": "Een andere rij heeft deze waarde al, en de kolom accepteert deze slechts eenmaal.",
       "last_field": "Een tabel heeft ten minste één kolom.",
       "used_by_formula": "Een berekende kolom gebruikt deze: wijzig eerst de formule.",
+      "too_many_pins": "Het startscherm heeft al het maximale aantal tabellen dat het kan weergeven. Verwijder er eerst een.",
+      "not_a_table": "Dit bestand bevat geen tabel die kan worden gelezen. CSV, TSV, .xlsx en de .zip van een Notion-export wel.",
+      "old_excel": "Dit is een oud Excel-bestand (.xls). Sla het op als .xlsx en probeer het opnieuw.",
+      "too_many_rows": "Dit blad heeft meer rijen dan een tabel kan bevatten ({$tableRows}).",
       "feature_off": "Dit is hier uitgeschakeld. Een beheerder kan het inschakelen in Beheer, Functies.",
       "someone_else": "Deze taak is van iemand anders.",
       "asks_too_much": "Deze service vraagt om iets dat Bragnan niet geeft."
@@ -3652,6 +3656,126 @@
         }
       }
     },
+    "looks": {
+      "title": "Hoe de rijen worden weergegeven",
+      "grid": "Rijen",
+      "columns": "Kaarten",
+      "calendar": "Kalender",
+      "chart": "Grafiek",
+      "lacks": {
+        "choice": "Voeg een kolom met keuzes toe, of een vakje om aan te vinken: de kaarten worden erop gesorteerd.",
+        "date": "Voeg een kolom met een datum toe: deze geeft de dag van elke rij aan.",
+        "part": "Voeg een kolom met keuzes, een datum of een tekst toe: de rijen worden erop geteld."
+      },
+      "laneBy": "Eén kolom voor elke",
+      "dayBy": "Dag van elke rij",
+      "by": "Per",
+      "measure": "Wat wordt gemeten",
+      "count": "Aantal rijen",
+      "measureOf": {
+        "sum": "{field}: totaal",
+        "average": "{field}: gemiddelde",
+        "least": "{field}: laagste",
+        "most": "{field}: hoogste"
+      },
+      "chartOf": "{what}, per {by}",
+      "shape": "Getekend als",
+      "shapes": {
+        "bars": "Staafdiagram",
+        "line": "Lijn",
+        "pie": "Taartdiagram"
+      },
+      "period": "Periode",
+      "periods": {
+        "day": "Dag",
+        "week": "Week",
+        "month": "Maand",
+        "year": "Jaar"
+      },
+      "nothingToDraw": "Nog niets om te tekenen: geen enkele rij heeft wat wordt gemeten.",
+      "noRowThatDay": "Geen rij op deze dag.",
+      "noCard": "Geen kaart hier.",
+      "addIn": "Voeg een rij toe in {name}",
+      "someOnly": "De eerste {count, number} rijen van {total, number} worden hier weergegeven: een filter of zoekopdracht toont de andere."
+    },
+    "pins": {
+      "title": "Jouw tabellen op het startscherm",
+      "add": "Op het startscherm houden",
+      "addView": "Houden “{name}” op het startscherm",
+      "remove": "Van het startscherm verwijderen",
+      "added": "Het staat nu onder de begroeting van jouw startscherm.",
+      "removed": "Het staat niet langer op jouw startscherm.",
+      "open": "{name}, {table}: {count}"
+    },
+    "import": {
+      "button": "Een bestand importeren",
+      "into": "Rijen uit een bestand importeren",
+      "title": "Een tabel importeren",
+      "intoTitle": "Rijen importeren in “{name}”",
+      "drop": "Sleep een bestand hierheen of kies het.",
+      "choose": "Een bestand kiezen",
+      "formats": "CSV, TSV of Excel (.xlsx), of de .zip van een Notion-export. Maximaal {$tableFileMb} MB en {$tableRows} rijen.",
+      "whereTitle": "Waar het bestand te vinden",
+      "where": {
+        "notion": "<b>Notion</b>: op de pagina van de database, ••• dan Exporteren, in de indeling “Markdown & CSV”. Geef het .zip-bestand zoals het is.",
+        "airtable": "<b>Airtable</b>: de pijl naast de naam van de weergave, dan CSV downloaden.",
+        "sheets": "<b>Google Sheets</b>: Bestand, Downloaden, dan Microsoft Excel of CSV.",
+        "excel": "<b>Excel</b>: het .xlsx-bestand zelf. Een oude .xls moet eerst worden opgeslagen als .xlsx."
+      },
+      "other": "Een ander bestand",
+      "sheet": "Blad",
+      "sheetNumber": "Blad {number}",
+      "twice": "Rijen al aanwezig",
+      "addAll": "Elke rij toevoegen",
+      "compare": "Vergelijken op “{column}”",
+      "twiceAll": "Hetzelfde bestand opnieuw importeren voegt de rijen een tweede keer toe.",
+      "twiceBy": "Een rij met dezelfde waarde wordt bijgewerkt in plaats van opnieuw toegevoegd.",
+      "columns": "Kolommen",
+      "columnsAbout": "Wat elke kolom bevat, is geraden op basis van de waarden. Wijzig wat fout is en vink uit wat je niet nodig hebt.",
+      "samples": "Bijvoorbeeld: {values}",
+      "noValue": "Geen waarde in dit bestand",
+      "newColumn": "Een nieuwe kolom",
+      "dayOrder": "Hoe de datums worden geschreven",
+      "dayOrderAbout": "03/04 kan op twee manieren worden gelezen.",
+      "orders": {
+        "day_first": "Dag eerst (31/12)",
+        "month_first": "Maand eerst (12/31)"
+      },
+      "tooManyColumns": "Dat zijn te veel kolommen: deze tabel kan {count, plural, =0 {geen andere} one {# meer} other {# meer}} hebben. Vink er een aantal uit.",
+      "start": "{count, plural, one {# rij} other {# rijen}} importeren",
+      "running": "Bezig met importeren van “{name}”",
+      "progress": "{done, number} van {total, number} rijen",
+      "stop": "Stoppen",
+      "stopConfirm": "Importeren van “{name}” stoppen? De {count, plural, =0 {rijen} one {# rij} other {# rijen}} die al zijn geschreven, blijven in de tabel.",
+      "done": "“{name}” is geïmporteerd",
+      "failed": "“{name}” is niet volledig geïmporteerd",
+      "forget": "Dit niet meer tonen",
+      "reasons": {
+        "table_full": "De tabel heeft het maximale aantal rijen ({$tableRows}).",
+        "table_gone": "De tabel is verwijderd of je kunt er niet meer in schrijven.",
+        "stopped": "De server is gestopt voordat het klaar was. Wat is geschreven, staat in de tabel. Importeer het bestand opnieuw en vergelijk op een kolom, zodat niets dubbel wordt toegevoegd."
+      },
+      "created": "{count, plural, one {# rij toegevoegd} other {# rijen toegevoegd}}",
+      "updated": "{count, plural, one {# rij bijgewerkt} other {# rijen bijgewerkt}}",
+      "skipped": "{count, plural, one {# rij overgeslagen} other {# rijen overgeslagen}}",
+      "emptied": "{count, plural, one {# cel leeg gelaten} other {# cellen leeg gelaten}}",
+      "showNotes": "Bekijken wat niet kon worden bewaard",
+      "hideNotes": "Details verbergen",
+      "noteCell": "Regel {row}, {column}: “{value}”.",
+      "noteRow": "Regel {row}, overgeslagen.",
+      "moreNotes": "{count, plural, one {En # andere} other {En # anderen}}"
+    },
+    "phone": {
+      "all": "Alles",
+      "more": "Meer tonen",
+      "clear": "Leegmaken",
+      "elsewhere": "Mensen, bestanden, taken en rijen van andere tabellen worden gekozen in de app op een computer.",
+      "wider": "Om een tabel te maken, de kolommen te wijzigen of een bestand te importeren, gebruik de app op een computer.",
+      "hour": "Tijd",
+      "notNumber": "Dit is geen getal.",
+      "notHour": "Dit is geen tijd, zoals 09:30.",
+      "twice": "Een andere rij heeft deze waarde al, in een kolom die elke waarde slechts één keer aanneemt."
+    },
     "readOnly": "Je kunt deze tabel bekijken, maar niet wijzigen.",
     "lastColumn": "Er blijft altijd één kolom over.",
     "linkedGone": "De tabel waarin deze rijen stonden, bestaat niet meer."
@@ -3957,6 +4081,8 @@
       "github_pull_request": "Wanneer een GitHub-pull-request wijzigt",
       "github_issue": "Wanneer een GitHub-issue wijzigt",
       "github_comment": "Wanneer iemand reageert op GitHub",
+      "table_row_added": "Wanneer een rij aan een tabel wordt toegevoegd",
+      "table_value_set": "Wanneer een kolom van een tabel een waarde aanneemt",
       "mcp_event": "Wanneer er iets gebeurt in een verbonden dienst"
     },
     "when": {
@@ -4024,7 +4150,10 @@
       "budget": "Maandelijks budget ({currency})",
       "budgetHelp": "Uitvoeringen stoppen voor de maand zodra dit is bereikt. Leeg: geen limiet.",
       "repository": "Repository",
-      "githubAction": "Alleen wanneer"
+      "githubAction": "Alleen wanneer",
+      "table": "Tabel",
+      "column": "Kolom",
+      "takes": "Neemt de waarde aan"
     },
     "preview": {
       "button": "Voorbeeld",
@@ -4225,6 +4354,16 @@
       "labeled": "Gelabeld",
       "created": "Geplaatst",
       "edited": "Bewerkt"
+    },
+    "table": {
+      "choose": "Een tabel kiezen",
+      "none": "Je hebt nog geen tabel die je kunt wijzigen.",
+      "make": "Tabellen openen",
+      "columnHelp": "Een keuze, tags of een selectievakje.",
+      "noColumn": "Deze tabel heeft geen keuze, geen tags en geen selectievakje.",
+      "ticked": "Aangevinkt",
+      "unticked": "Niet aangevinkt",
+      "quiet": "Rijen die door een automatisering worden geschreven of uit een bestand worden geïmporteerd, starten niets."
     },
     "service": {
       "service": "Dienst",
@@ -13029,6 +13168,7 @@
       "sandbox_build_image": "Een kit voorbereiden",
       "server_backup_nightly": "De nachtback-up starten",
       "server_disk": "Meten wat de schijf vult",
+      "tables_import": "Een bestand importeren in een tabel",
       "tasks_alone": "Het starten van de taken die aan Bragnan zijn overgelaten",
       "tasks_reminders": "Taakherinneringen",
       "teaching_follow": "Een klein model volgen dat leert",
@@ -13617,5 +13757,10 @@
     "history": "Bekijk de vorige",
     "remove": "Verwijderen",
     "removeConfirm": "Jouw ochtendbriefing en de geschiedenis ervan verwijderen? Je kunt op elk moment een nieuwe instellen."
+  },
+  "lanes": {
+    "move": "Verplaatsen",
+    "moveOne": "Verplaatsen “{name}”",
+    "to": "Verplaatsen naar"
   }
 }

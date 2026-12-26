@@ -3,6 +3,9 @@ import {
   IconAlignLeft,
   IconAt,
   IconCalendar,
+  IconChartBar,
+  IconLayoutKanban,
+  IconTable,
   IconCalendarTime,
   IconCheckbox,
   IconChecklist,
@@ -18,7 +21,20 @@ import {
   IconUser,
   type Icon,
 } from "@tabler/icons-react";
+import type { Look } from "@/lib/tableLooks";
 import type { FieldKind } from "@/lib/tables";
+import { mantineColor } from "../tasks/meta";
+
+export const LOOK_ICONS: Record<Look, Icon> = {
+  grid: IconTable,
+  columns: IconLayoutKanban,
+  calendar: IconCalendar,
+  chart: IconChartBar,
+};
+
+/** The colour of a choice, as a value of CSS. */
+export const inkOf = (color = "gray") =>
+  color === "violet" ? "var(--accent)" : `var(--mantine-color-${mantineColor(color)}-6)`;
 
 export const KIND_ICONS: Record<FieldKind, Icon> = {
   text: IconAbc,

@@ -764,3 +764,201 @@ async fn an_automation_that_keeps_failing_is_paused_and_its_owner_told() {
     }
     assert_eq!(status(b.id).await, "paused");
 }
+
+#[tokio::test]
+async fn a_table_starts_what_follows_it_and_never_what_an_automation_wrote() {
+    let db = fresh_db().await;
+    let pool = db.system();
+    let (ada, ws) = seed(&db, "ada@example.test").await;
+    let now = OffsetDateTime::now_utc();
+    let actor = bragnan_tables::Actor::user(ada.user_id);
+    let of = |v: Value| -> bragnan_tables::TableRequest { serde_json::from_value(v).unwrap() };
+
+    let mut tx = db.scoped(ada).await.unwrap();
+    let mut made = Vec::new();
+    for name in ["Applications", "Stock"] {
+        made.push(
+            bragnan_tables::create(
+                &mut tx,
+                actor,
+                of(json!({ "name": name, "fields": [
+                    { "name": "Company", "kind": "text" },
+                    { "name": "Stage", "kind": "choice", "options": { "choices": [
+                        { "name": "Sent", "color": "blue" }, { "name": "Interview, first", "color": "green" } ] } },
+                    { "name": "Marks", "kind": "tags", "options": { "choices": [ { "name": "Urgent", "color": "red" } ] } },
+                    { "name": "Paid", "kind": "checkbox" },
+                ] })),
+            )
+            .await
+            .unwrap(),
+        );
+    }
+    tx.commit().await.unwrap();
+    let (table, other) = (made[0].table.id, made[1].table.id);
+
+    let follow = |name: &str, kind: &str, filter: Value| {
+        let mut d = def(name, Trigger::Event, Action::Notify, json!({ "title": name }));
+        d.event_kind = Some(kind.into());
+        d.event_filter = Some(filter);
+        d.concurrency = Concurrency::Parallel;
+        d
+    };
+
+    // What cannot be followed is refused, with its place.
+    for (kind, filter, field) in [
+        ("table.row_added", json!({}), "event_filter.table_id"),
+        (
+            "table.row_added",
+            json!({ "table_id": Uuid::now_v7() }),
+            "event_filter.table_id",
+        ),
+        (
+            "table.value_set",
+            json!({ "table_id": table, "value": "Sent" }),
+            "event_filter.field",
+        ),
+        (
+            "table.value_set",
+            json!({ "table_id": table, "field": "Company", "value": "x" }),
+            "event_filter.field",
+        ),
+        (
+            "table.value_set",
+            json!({ "table_id": table, "field": "Stage", "value": "Lost" }),
+            "event_filter.value",
+        ),
+    ] {
+        let mut tx = db.scoped(ada).await.unwrap();
+        let e = automations::create(&mut tx, &follow("no", kind, filter), false, now)
+            .await
+            .unwrap_err();
+        assert_eq!(e.fields[0].field, field, "{kind}");
+    }
+
+    let added = create(
+        &db,
+        ada,
+        &follow("Added", "table.row_added", json!({ "table_id": table })),
+        now,
+    )
+    .await;
+    assert_eq!(added.workspace_id, ws);
+    let stage = create(
+        &db,
+        ada,
+        &follow(
+            "Interview",
+            "table.value_set",
+            json!({ "table_id": table, "field": "Stage", "value": "interview, first" }),
+        ),
+        now,
+    )
+    .await;
+    // Kept as the table writes them: a choice that changes its name is still followed.
+    let interview = made[0].fields[1].options.choices[1].id.clone();
+    assert_eq!(
+        stage.event_filter,
+        json!({ "table_id": table, "field": "stage", "value": interview })
+    );
+    let urgent = create(
+        &db,
+        ada,
+        &follow(
+            "Urgent",
+            "table.value_set",
+            json!({ "table_id": table, "field": "Marks", "value": "Urgent" }),
+        ),
+        now,
+    )
+    .await;
+    let unpaid = create(
+        &db,
+        ada,
+        &follow(
+            "Unpaid",
+            "table.value_set",
+            json!({ "table_id": table, "field": "Paid", "value": "false" }),
+        ),
+        now,
+    )
+    .await;
+
+    let write = async |table: Uuid, rows: Value, setting: Option<&str>| {
+        let mut tx = db.scoped(ada).await.unwrap();
+        if let Some(name) = setting {
+            sqlx::query("SELECT set_config($1, 'on', true)")
+                .bind(name)
+                .execute(&mut *tx)
+                .await
+                .unwrap();
+        }
+        let saved = bragnan_tables::rows::save(
+            &mut tx,
+            actor,
+            table,
+            serde_json::from_value(json!({ "rows": rows })).unwrap(),
+        )
+        .await
+        .unwrap();
+        tx.commit().await.unwrap();
+        saved
+    };
+    let count = async |a: &automations::Automation| history(&db, ada, a.id).await.len();
+
+    // A table nobody follows writes no event at all.
+    write(other, json!([{ "cells": { "Company": "Nobody" } }]), None).await;
+    let pending: i64 = sqlx::query_scalar("SELECT count(*) FROM app_events")
+        .fetch_one(pool)
+        .await
+        .unwrap();
+    assert_eq!(pending, 0);
+
+    let row = write(
+        table,
+        json!([{ "cells": { "Company": "Acme", "Stage": "Sent", "Marks": "Urgent" } }]),
+        None,
+    )
+    .await
+    .created[0];
+    assert_eq!(engine::events(pool, now).await.unwrap(), 2, "added, and urgent");
+    let input: Value = sqlx::query_scalar("SELECT input FROM automation_runs WHERE automation_id = $1")
+        .bind(added.id)
+        .fetch_one(pool)
+        .await
+        .unwrap();
+    assert_eq!(input["subject"]["id"], json!(row));
+    assert_eq!(input["subject"]["table"], "Applications");
+    assert!(
+        !input.to_string().contains("Acme"),
+        "the texts of a row stay in it"
+    );
+
+    // The value has to be new: the same row written again, or changed elsewhere, starts nothing.
+    let change = |cells: Value| json!([{ "id": row, "cells": cells }]);
+    write(table, change(json!({ "Stage": "Interview, first" })), None).await;
+    write(table, change(json!({ "Stage": "Interview, first" })), None).await;
+    write(table, change(json!({ "Company": "Acme Ltd" })), None).await;
+    write(table, change(json!({ "Stage": null })), None).await;
+    write(table, change(json!({ "Paid": true })), None).await;
+    write(table, change(json!({ "Paid": false })), None).await;
+    engine::events(pool, now).await.unwrap();
+    assert_eq!(count(&added).await, 1);
+    assert_eq!(count(&stage).await, 1);
+    assert_eq!(count(&urgent).await, 1);
+    assert_eq!(count(&unpaid).await, 1);
+
+    // Neither what an automation writes nor the rows of an imported file start anything.
+    for setting in ["bragnan.automation", "bragnan.quiet"] {
+        write(table, json!([{ "cells": { "Marks": "Urgent" } }]), Some(setting)).await;
+    }
+    assert_eq!(engine::events(pool, now).await.unwrap(), 0);
+
+    // Paused, it waits for nothing.
+    let mut tx = db.scoped(ada).await.unwrap();
+    automations::set_paused(&mut tx, added.id, true, now)
+        .await
+        .unwrap();
+    tx.commit().await.unwrap();
+    write(table, json!([{ "cells": { "Company": "Later" } }]), None).await;
+    assert_eq!(engine::events(pool, now).await.unwrap(), 0);
+}

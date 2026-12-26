@@ -37,6 +37,7 @@ bragnan-channels.workspace = true
 bragnan-agent.workspace = true
 bragnan-mcp.workspace = true
 bragnan-memory.workspace = true
+bragnan-tables.workspace = true
 bragnan-tasks.workspace = true
 bragnan-notify.workspace = true
 bragnan-automations.workspace = true

@@ -14,6 +14,21 @@ Open **Tables** in the menu, then **New table**:
 
 If you share a space with others, choose it when you make the table: they will see it, and those who can write in the space can fill it.
 
+## Bring one you already have
+
+**Import a file**, beside **New table**, makes a table from a CSV or TSV file, an Excel file (`.xlsx`), or the `.zip` of a Notion export.
+Airtable and Google Sheets give a CSV. A file can have 20 MB and 50,000 rows.
+
+1. **Choose the file.** Bragnan reads it and guesses what each column holds. Nothing is made yet.
+2. **Look at the columns**: change a name or what it holds, and untick what you do not need. When dates can be read in two ways (03/04),
+   say which one is right.
+3. **Import.** The rows are written in the background: you can close the window and do something else.
+
+At the end, the table says how many rows were added, and shows what could not be kept, line by line: one wrong line never loses a file.
+
+To add rows to a table you already have, use **Import rows from a file** in its menu. Each column of the file goes into the one with the same
+name, or into the one you choose. **Compare by** a column, and the rows that are already there are updated instead of being added again.
+
 ## Columns
 
 | It holds | Good to know |
@@ -43,7 +58,8 @@ Dates can be said from today, so a view stays right tomorrow.
 Tick several rows to change or delete them together. Open a row to see all its columns, the rows that name it, and **what happened** to it:
 who changed what, you or your assistant, and in which request. **Create a task** makes a task linked to the row.
 
-On a phone, each row is a card.
+On a phone, each row is a card. The phone app has your tables too, under **More**: find rows by words or by their state, add one, change it.
+In a terminal, `bragnan tables` does the same ([the terminal](terminal.md)).
 
 ## Ask, and automate
 
@@ -56,6 +72,15 @@ Your assistant looks in your tables when a question is about them, and counts wi
 An automation can do it by itself:
 
 > Every morning, look for front-end jobs in Lyon, and add the new ones to my table “Job applications”.
+
+A table can also start an automation. In **Automations**, choose **On an event**, then:
+
+- **When a row is added to a table**;
+- **When a column of a table takes a value**: a choice, a tag, or a box that is ticked or unticked.
+
+> When an application becomes “Interview”, create a task to prepare it, due in two days.
+
+A row that an automation wrote starts no other one, so nothing ever goes round in circles. The rows of a file you import start nothing either.
 
 It adds and changes rows without asking you, as it does for your tasks; it always asks before it deletes any. You can change this in
 **My Bragnan → Permissions**.
