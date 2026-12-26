@@ -2373,11 +2373,13 @@ test("tasks left to Bragnan: done by itself, read, then marked done by the perso
   expect(
     found.violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => v.id),
   ).toEqual([]);
+  await work.scrollIntoViewIfNeeded();
   await page.screenshot({ path: "e2e/.results/task-left.png" });
 
   await expect(work).toContainText("To read", { timeout: 200_000 });
   // It is not done before the person says so.
   await expect(dialog.getByRole("checkbox", { name: "Mark “Compare two bikes” as done" })).not.toBeChecked();
+  await work.scrollIntoViewIfNeeded();
   await page.screenshot({ path: "e2e/.results/task-to-read.png" });
   await work.getByRole("button", { name: "Read the result" }).click();
   await expect(page.getByRole("dialog")).toHaveCount(0);
@@ -2387,7 +2389,7 @@ test("tasks left to Bragnan: done by itself, read, then marked done by the perso
   await work.getByRole("button", { name: "Mark as done" }).click();
   await expect(work).toHaveCount(0);
   await editor.getByRole("button", { name: "Delete", exact: true }).click();
-  await page.getByRole("dialog").last().getByRole("button", { name: "Delete", exact: true }).click();
+  await confirmWith("Delete");
   await expect(editor).toHaveCount(0);
   await page.keyboard.press("Escape");
 
