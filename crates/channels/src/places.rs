@@ -234,7 +234,7 @@ pub async fn connect(
     Ok(made)
 }
 
-fn entry(scope: Scope, action: &'static str, g: &Group) -> AuditEntry {
+fn entry(scope: Scope, action: &'static str, g: &Group) -> AuditEntry<'static> {
     AuditEntry {
         tenant_id: Some(scope.tenant_id),
         actor_type: "user",
