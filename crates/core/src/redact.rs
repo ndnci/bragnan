@@ -251,6 +251,7 @@ fn mask_line(line: &str) -> String {
             }
             _ => !name.is_empty() && names_a_secret(name),
         };
+        let lower = name.to_lowercase();
         out.push_str(before);
         out.push(mark);
         if !secret {
@@ -261,7 +262,6 @@ fn mask_line(line: &str) -> String {
         let value = &after[start..];
         out.push_str(&after[..start]);
         let quote = value.chars().next().filter(|c| matches!(c, '"' | '\''));
-        let lower = name.to_lowercase();
         let end = match quote {
             Some(q) => value[1..].find(q).map_or(value.len(), |i| i + 1),
             // Several words are the value of a header.
