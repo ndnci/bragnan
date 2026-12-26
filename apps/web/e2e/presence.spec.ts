@@ -6451,25 +6451,6 @@ test("subscriptions: a ChatGPT plan and OpenRouter connected by signing in, then
 /** A one-line MCP server over stdio (one argument per line in the form), run by Node in the sandbox. */
 const GREETER = String.raw`const rl=require('readline').createInterface({input:process.stdin});const send=(m)=>process.stdout.write(JSON.stringify(m)+'\n');rl.on('line',(l)=>{const m=JSON.parse(l);if(m.method==='initialize')send({jsonrpc:'2.0',id:m.id,result:{protocolVersion:'2025-06-18',capabilities:{tools:{}},serverInfo:{name:'Greeter',version:'1'}}});else if(m.method==='tools/list')send({jsonrpc:'2.0',id:m.id,result:{tools:[{name:'greet',title:'Greet',description:'Greets someone by name.',inputSchema:{type:'object',properties:{name:{type:'string'}}},annotations:{readOnlyHint:true}}]}});else if(m.method==='tools/call')send({jsonrpc:'2.0',id:m.id,result:{content:[{type:'text',text:process.env.GREETING+', '+m.params.arguments.name+'!'}]}});else if(m.id!==undefined&&m.method)send({jsonrpc:'2.0',id:m.id,error:{code:-32601,message:'Method not found'}});});`;
 
-
-const lookAt = async (name: string) => {
-  const size = page.viewportSize() ?? { width: 1280, height: 800 };
-  for (const [as, colorScheme, viewport] of [
-    ["light", "light", { width: 1440, height: 900 }],
-    ["dark", "dark", { width: 1440, height: 900 }],
-    ["phone", "light", { width: 390, height: 844 }],
-  ] as const) {
-    await page.emulateMedia({ colorScheme });
-    await page.setViewportSize(viewport);
-    // LOOK_AT
-    await page.waitForTimeout(1500);
-    await page.screenshot({ path: `e2e/.results/${name}-${as}.png` });
-  }
-  await page.emulateMedia({ colorScheme: null });
-  await page.setViewportSize(size);
-  await page.waitForTimeout(500);
-};
-
 test("mcp question: a server asks something, the person answers in a form, then declines", async () => {
   const address = `http://127.0.0.1:${process.env.MCP_OAUTH_PORT ?? "18092"}/tables`;
   await openAccount("My Bragnan");
@@ -6504,7 +6485,13 @@ test("mcp question: a server asks something, the person answers in a form, then 
   const bubble = (await page.getByTestId("run-speech").boundingBox())!;
   expect(bubble.y).toBeGreaterThanOrEqual(bar.y + bar.height);
   await expect(card.getByRole("button", { name: "Send", exact: true })).toBeInViewport({ ratio: 1 });
-  await lookAt("mcp-question");
+  await page.screenshot({ path: "e2e/.results/mcp-question.png" });
+  // What is written stays when the window is made narrow, as when a phone is turned.
+  const size = page.viewportSize()!;
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(card.getByLabel("Where")).toContainText("On the terrace");
+  await page.setViewportSize(size);
+  await expect(card.getByLabel("Where")).toContainText("On the terrace");
   const results = await (await still()).include('[data-testid="server-question"]').analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
@@ -6534,7 +6521,7 @@ test("mcp screen: a server shows its result in a page of its own, kept apart, th
   await screen.scrollIntoViewIfNeeded();
   await page.mouse.move(0, 0);
   await page.waitForTimeout(400);
-  await lookAt("mcp-screen");
+  await page.screenshot({ path: "e2e/.results/mcp-screen.png" });
   const results = await (await still()).include('[data-testid="server-screen"]').analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
@@ -6543,7 +6530,7 @@ test("mcp screen: a server shows its result in a page of its own, kept apart, th
   const ask = page.getByRole("dialog", { name: "Allow this action?" });
   await inside.getByRole("button", { name: "Table 2" }).click();
   await expect(ask).toContainText("The screen of Tables wants to use “Tables: Hold a table”.");
-  await lookAt("mcp-screen-asks");
+  await page.screenshot({ path: "e2e/.results/mcp-screen-asks.png" });
   await ask.getByRole("button", { name: "Don't allow" }).click();
   await expect(inside.getByRole("status")).toHaveText("You did not allow this action.");
   await expect(inside.getByRole("button", { name: "Table 2" })).toBeEnabled();
@@ -6565,7 +6552,7 @@ test("mcp screen: a server shows its result in a page of its own, kept apart, th
   const size = page.viewportSize()!;
   expect((await screen.boundingBox())!.width).toBe(size.width);
   await page.waitForTimeout(300);
-  await lookAt("mcp-screen-full");
+  await page.screenshot({ path: "e2e/.results/mcp-screen-full.png" });
   await screen.getByRole("button", { name: "Leave full screen: Tables" }).click();
   await expect(inside.getByRole("button", { name: "Table 2" })).toBeDisabled();
 
