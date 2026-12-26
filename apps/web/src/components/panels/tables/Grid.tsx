@@ -334,7 +334,7 @@ function Header({
                 </Menu.Item>
                 {before && (
                   <Menu.Item
-                    leftSection={<IconArrowLeft size={14} className="rtl:rotate-180" aria-hidden="true" />}
+                    leftSection={<IconArrowLeft size={14} aria-hidden="true" />}
                     onClick={() => move(before, -1)}
                   >
                     {t("fields.before")}
@@ -342,7 +342,7 @@ function Header({
                 )}
                 {after && (
                   <Menu.Item
-                    leftSection={<IconArrowRight size={14} className="rtl:rotate-180" aria-hidden="true" />}
+                    leftSection={<IconArrowRight size={14} aria-hidden="true" />}
                     onClick={() => move(after, 1)}
                   >
                     {t("fields.after")}
