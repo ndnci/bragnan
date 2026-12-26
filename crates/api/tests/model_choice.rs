@@ -98,6 +98,11 @@ async fn person(db: &Db, app: &Router, headers: &HeaderMap, email: &str) -> Pers
 
 /// An instance with an administrator, Ada, and a member, Bob; two shared providers.
 async fn instance() -> (Db, Person, Person, String, String) {
+    instance_with(&[]).await
+}
+
+/// The same, with other variables.
+async fn instance_with(vars: &'static [(&str, &str)]) -> (Db, Person, Person, String, String) {
     let db = fresh_db().await;
     let storage = std::env::temp_dir().join(format!("bragnan-choice-{}", Uuid::now_v7()));
     let cfg = Config::from_lookup(move |k| match k {
@@ -105,7 +110,10 @@ async fn instance() -> (Db, Person, Person, String, String) {
         "BRAGNAN_PUBLIC_URL" => Some("http://localhost:3000".into()),
         "DATABASE_URL" => Some("postgres://unused".into()),
         "BRAGNAN_STORAGE_DIR" => Some(storage.to_string_lossy().into_owned()),
-        _ => None,
+        k => vars
+            .iter()
+            .find(|(name, _)| *name == k)
+            .map(|(_, v)| (*v).to_owned()),
     })
     .expect("config");
     let envelope = bragnan_vault::Envelope::new(Arc::new(bragnan_vault::Keyring::from_key(1, [8u8; 32])));
@@ -535,4 +543,75 @@ async fn a_shared_space_decides_for_work_in_it() {
         (s, field(&v)),
         (StatusCode::UNPROCESSABLE_ENTITY, ("workspace_id", "invalid"))
     );
+}
+
+/// What the lists of the providers say of their models, as a test of the provider keeps it.
+async fn lists(db: &Db, provider: &str, kind: &str, models: Value) {
+    sqlx::query("UPDATE model_providers SET kind = $2, models = $3 WHERE id = $1::uuid")
+        .bind(provider)
+        .bind(kind)
+        .bind(models)
+        .execute(db.system())
+        .await
+        .unwrap();
+}
+
+#[tokio::test]
+async fn how_much_to_think_is_offered_as_the_model_allows_and_kept_with_the_request() {
+    let (db, _, bob, team, other) = instance().await;
+
+    // Nothing is known of the models of these servers.
+    let v = bob.choice(None).await;
+    assert_eq!(v["thinking"], json!({ "allowed": true, "usual": null }));
+    assert_eq!(v["models"][0]["thinking"], Value::Null);
+
+    let some = |levels: Value, usual: &str| json!({ "levels": levels, "usual": usual });
+    lists(
+        &db,
+        &team,
+        "openrouter",
+        json!([{ "id": "team-model", "thinking": some(json!(["none", "high", "max"]), "high") }]),
+    )
+    .await;
+    // A list kept from before thinking was read there says it of no model: nothing is refused for it.
+    lists(&db, &other, "openrouter", json!([{ "id": "other-model" }])).await;
+    let v = bob.choice(None).await;
+    let both = json!({ "quick": true, "deep": true });
+    assert_eq!(v["thinking"]["usual"], both);
+    assert_eq!(v["models"][0]["thinking"], both);
+    assert_eq!(v["models"][1]["thinking"], both);
+    lists(
+        &db,
+        &team,
+        "openrouter",
+        json!([{ "id": "team-model", "thinking": some(json!(["low", "high"]), "high") }]),
+    )
+    .await;
+    assert_eq!(
+        bob.choice(None).await["thinking"]["usual"],
+        json!({ "quick": true, "deep": false }),
+        "it already thinks as much as it can"
+    );
+
+    // It goes with one request, and the next one is as usual.
+    let (s, v) = bob.ask(json!({ "thinking": "deep" })).await;
+    assert_eq!(s, StatusCode::CREATED, "{v}");
+    assert_eq!(v["run"]["thinking"], "deep");
+    let (_, v) = bob.ask(json!({})).await;
+    assert_eq!(v["run"]["thinking"], Value::Null);
+    let (s, _) = bob.ask(json!({ "thinking": "xhigh" })).await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY);
+}
+
+#[tokio::test]
+async fn an_administrator_can_turn_off_choosing_how_much_to_think() {
+    let (_, _, bob, _, _) = instance_with(&[("BRAGNAN_THINKING_CHOICE", "off")]).await;
+    assert_eq!(bob.choice(None).await["thinking"]["allowed"], false);
+    let (s, v) = bob.ask(json!({ "thinking": "deep" })).await;
+    assert_eq!(
+        (s, field(&v)),
+        (StatusCode::UNPROCESSABLE_ENTITY, ("thinking", "thinking_off"))
+    );
+    let (s, _) = bob.ask(json!({})).await;
+    assert_eq!(s, StatusCode::CREATED);
 }

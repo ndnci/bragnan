@@ -38209,6 +38209,24 @@
           }
         }
       },
+      "CanThinkDto": {
+        "type": "object",
+        "description": "What asking a model to think less or more would change (ADR-0170).",
+        "required": [
+          "quick",
+          "deep"
+        ],
+        "properties": {
+          "deep": {
+            "type": "boolean",
+            "description": "It can think more than it usually does."
+          },
+          "quick": {
+            "type": "boolean",
+            "description": "It can think less than it usually does."
+          }
+        }
+      },
       "CapabilitiesDto": {
         "type": "object",
         "description": "What a provider kind offers. A given model may still lack a feature; its error is then shown.",
@@ -39129,6 +39147,17 @@
           "shared": {
             "type": "boolean",
             "description": "Lent to everyone by an administrator."
+          },
+          "thinking": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/CanThinkDto",
+                "description": "Null when nothing is known of it."
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         }
       },
@@ -39409,6 +39438,14 @@
           "created_at": {
             "type": "string",
             "format": "date-time"
+          },
+          "device_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The session of the app or of the terminal program it was turned on in. None when it was connected with a code."
           },
           "id": {
             "type": "string",
@@ -40347,6 +40384,17 @@
           "text": {
             "type": "string",
             "description": "What the user asked, as typed in the composer."
+          },
+          "thinking": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ThinkingRequest",
+                "description": "How much it thinks before it answers (ADR-0170). Without it, as its model usually does. Refused when the\ninstance keeps people from choosing; a model that cannot follow answers all the same, and\n`thinking_unheard` names it."
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "time_limit_min": {
             "type": [
@@ -48076,7 +48124,8 @@
         "required": [
           "allowed",
           "models",
-          "failover"
+          "failover",
+          "thinking"
         ],
         "properties": {
           "allowed": {
@@ -48111,6 +48160,10 @@
               "null"
             ],
             "description": "Why it is not: `instance` (an administrator turned it off) or `workspace` (this space's\nowners did)."
+          },
+          "thinking": {
+            "$ref": "#/components/schemas/ThinkingChoiceDto",
+            "description": "How much a request thinks before it answers."
           }
         }
       },
@@ -54301,6 +54354,20 @@
             ],
             "description": "Why the run stopped early: `max_steps`, `max_tool_calls`, `budget_exceeded` (tokens),\n`time_limit`, `request_budget` (the budget the person gave it), `cost_unknown` (it has a budget, and\nthe cost of its model is not known), `spending_limit`,\n`loop_detected` or `no_progress`. A request the person asked in the app waits for them\n(`paused`) at the first six: they give it more (`PATCH /runs/{id}/limits`) or ask for\nwhat it has (`POST /runs/{id}/conclude`)."
           },
+          "thinking": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "How much the person asked it to think: `quick`, `deep`, or null as usual."
+          },
+          "thinking_unheard": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The model that could not be asked to."
+          },
           "time_limit_min": {
             "type": [
               "integer",
@@ -58670,6 +58737,37 @@
             "format": "uuid"
           }
         }
+      },
+      "ThinkingChoiceDto": {
+        "type": "object",
+        "required": [
+          "allowed"
+        ],
+        "properties": {
+          "allowed": {
+            "type": "boolean",
+            "description": "The instance lets people choose."
+          },
+          "usual": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/CanThinkDto",
+                "description": "The model that answers with the person's settings, when they chose none."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "ThinkingRequest": {
+        "type": "string",
+        "description": "How much a request thinks before it answers.",
+        "enum": [
+          "quick",
+          "deep"
+        ]
       },
       "ToolDto": {
         "type": "object",

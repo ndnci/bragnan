@@ -19,6 +19,14 @@
     "disconnectSure": "Vil du afbryde denne computers forbindelse til {host}? Intet slettes på din Bragnan. Du kan oprette forbindelse igen når som helst.",
     "another": "Forbind en anden Bragnan"
   },
+  "fresh": {
+    "connected": "Forbundet til {host}",
+    "ask": "Må din assistent også arbejde på denne computer?",
+    "what": "Den kan så åbne filer, starte programmer og se din skærm for at hjælpe dig: kun de mapper og programmer, du vælger næste gang. Indtil du siger ja, kan den ikke gøre noget her.",
+    "yes": "Ja, vælg hvad den må gøre",
+    "later": "Ikke nu, åbn Bragnan",
+    "where": "Du kan altid ændre mening: vælg “Denne computer” i dette vindue eller i menuen på ikonet ved uret."
+  },
   "options": {
     "title": "På denne computer",
     "notifications": "Vis notifikationer",
@@ -40,10 +48,26 @@
     "updating": "Opdaterer. Appen starter selv igen.",
     "update": "Download den selv"
   },
+  "uninstall": {
+    "open": "Afinstaller Bragnan…",
+    "title": "Afinstaller Bragnan fra denne computer?",
+    "what": "Appen, dens forbindelser og alt, hvad den har gemt på denne computer, fjernes, sammen med listen over, hvad din assistent har gjort her.",
+    "stays": "Intet slettes på din Bragnan: dine samtaler og filer forbliver på dens server. Du kan installere appen igen når som helst.",
+    "how": {
+      "package": "Dit system beder om din adgangskode og fjerner derefter appen.",
+      "file": "Denne fil slettes: {path}",
+      "uninstaller": "Appen lukkes, og Windows fjerner den.",
+      "trash": "Appen lukkes, og Finder viser den: flyt den til papirkurven.",
+      "unknown": "Appen ved ikke, hvordan den blev installeret. Det, den har gemt, fjernes, og du sletter programmet selv."
+    },
+    "yes": "Afinstaller",
+    "doing": "Afinstallerer Bragnan…"
+  },
   "tray": {
     "open": "Åbn Bragnan",
     "talk": "Tal med Bragnan",
     "unread": "Ulæste notifikationer: {count}",
+    "work": "Denne computer…",
     "settings": "Forbindelser og indstillinger…",
     "update": "Opdater til version {version}…",
     "quit": "Afslut Bragnan",
@@ -90,7 +114,10 @@
     "busy": "Et andet program på denne computer arbejder allerede for denne Bragnan.",
     "rights": "Hvad du tilladte kan ikke læses. Intet er tilladt, før du vælger igen.",
     "not_allowed": "Dette kan ikke tillades: hele computeren, en mappe med nøgler eller adgangskoder, Bragnan selv, eller noget, der ikke er et program.",
-    "left_there": "Slukket her. Din Bragnan kunne ikke informeres: afbryd denne computer i Min Bragnan, Mine computere."
+    "left_there": "Slukket her. Din Bragnan kunne ikke informeres: afbryd denne computer i Min Bragnan, Mine computere.",
+    "uninstall": "Appen kunne ikke fjernes. Intet er ændret. Fjern den med dit systems programmer.",
+    "uninstall_working": "Bragnan er i gang med noget på denne computer. Lad den afslutte, eller stop alt, og afinstaller derefter.",
+    "uninstall_declined": "Intet blev fjernet: dit system fik ikke din godkendelse."
   },
   "work": {
     "open": "Denne computer",
@@ -104,6 +131,7 @@
     "start": "Lad den arbejde igen",
     "state": {
       "connecting": "Tændt. Forbinder til din Bragnan…",
+      "empty": "Tændt, og intet er tilladt endnu. Tilføj en mappe eller et program nedenfor, eller lad den se din skærm.",
       "ready": "Tændt. Din assistent kan spørge om, hvad du tillader nedenfor.",
       "paused": "Stoppet af dig. Alt afvises, indtil du lader den arbejde igen."
     },

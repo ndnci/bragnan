@@ -43,6 +43,7 @@ interface Web {
     tabs: { permissions: string; notifications: string; import: string };
     layout: Texts & { phone: Texts; sphere: { label: string }; preview: { label: string } };
   };
+  thinking: Texts;
   thread: Texts;
   message: Texts;
   agentImports: Texts &
@@ -129,6 +130,7 @@ function shared() {
               web.requestLimits,
               "title help amount amountIn amountHelp noBudget invalidAmount time timeHelp noTime save chip",
             ),
+            thinking: web.thinking,
             blocks: only(web.blocks, "kinds buttons wait waited raise room noRoom ask"),
             proposals: { ...web.proposals, ...only(web.options, "password passwordWhy signInAgain") },
             models: only(

@@ -10,6 +10,7 @@ use tauri_plugin_autostart::ManagerExt as _;
 use tauri_plugin_opener::OpenerExt as _;
 
 use crate::desk::{Asked, DESKTOP, Desk, Options, SHORTCUTS, ShortcutState, held, host};
+use crate::leave::{self, Way};
 use crate::texts::TEXTS;
 use crate::{notes, shortcut, tray, window};
 
@@ -39,6 +40,14 @@ pub struct Look {
     instances: Vec<Instance>,
     waiting: Option<Waiting>,
     offered: Option<Offered>,
+    /// The instance just connected, until its person said whether it may work on this computer.
+    fresh: Option<String>,
+    /// The instance whose rights were asked for by the menu of the icon: said once.
+    rights_of: Option<String>,
+    /// A terminal asked to uninstall the app: said once.
+    leaving: bool,
+    /// How the app would leave this computer.
+    leaves: Way,
     trouble: Option<Trouble>,
     /// The address to connect again.
     closed: Option<String>,
@@ -92,6 +101,10 @@ pub fn look(app: AppHandle) -> Look {
             host: host(&l.url),
             fingerprint: l.fingerprint.clone(),
         }),
+        fresh: held(&desk.fresh).clone(),
+        rights_of: held(&desk.rights_of).take(),
+        leaving: std::mem::take(&mut *held(&desk.leaving)),
+        leaves: leave::way(),
         trouble: *held(&desk.trouble),
         closed: held(&desk.closed).clone(),
         options: desk.options(),
@@ -197,7 +210,8 @@ async fn finish(app: &AppHandle, asked: Asked, code: &str) -> Result<(), Trouble
     paired(app, &asked.url, &asked.who, code, Some(&asked.verifier)).await
 }
 
-/// Trades the code for the session of this computer, and opens the instance.
+/// Trades the code for the session of this computer, then asks whether the instance may also work on it. The
+/// answer opens the instance: [`open`], or the page of what is allowed.
 async fn paired(
     app: &AppHandle,
     url: &str,
@@ -217,6 +231,7 @@ async fn paired(
                 window.destroy().ok();
             }
         }
+        crate::work::renewed(app, &id);
         store.save(&session)
     }
     .await;
@@ -224,10 +239,10 @@ async fn paired(
     *held(&desk.asked) = None;
     *held(&desk.offered) = None;
     *held(&desk.trouble) = None;
+    *held(&desk.fresh) = Some(id.clone());
     tray::refresh(app);
-    window::changed(app);
     notes::watch(app, &id);
-    window::open(app, &id, None).await.map_err(|_| "unreachable")
+    window::home(app).map_err(|_| "unknown")
 }
 
 #[tauri::command]

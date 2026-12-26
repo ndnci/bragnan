@@ -19,6 +19,14 @@
     "disconnectSure": "Katkaistaanko tämän tietokoneen yhteys osoitteeseen {host}? Bragnanistasi ei poisteta mitään. Voit yhdistää uudelleen milloin tahansa.",
     "another": "Yhdistä toiseen Bragnaniin"
   },
+  "fresh": {
+    "connected": "Yhdistetty kohteeseen {host}",
+    "ask": "Saako avustajasi työskennellä myös tällä tietokoneella?",
+    "what": "Se voisi sitten avata tiedostoja, käynnistää ohjelmia ja nähdä näyttösi auttaakseen sinua: vain ne kansiot ja ohjelmat, jotka valitset seuraavaksi. Ennen kuin sanot kyllä, se ei voi tehdä täällä mitään.",
+    "yes": "Kyllä, valitse mitä se saa tehdä",
+    "later": "Ei nyt, avaa Bragnan",
+    "where": "Voit muuttaa mieltäsi milloin tahansa: valitse ”Tämä tietokone” tässä ikkunassa tai kellon vieressä olevan kuvakkeen valikosta."
+  },
   "options": {
     "title": "Tällä tietokoneella",
     "notifications": "Näytä ilmoitukset",
@@ -40,10 +48,26 @@
     "updating": "Päivitetään. Sovellus käynnistyy uudelleen itsestään.",
     "update": "Lataan sen itse"
   },
+  "uninstall": {
+    "open": "Poista Bragnan…",
+    "title": "Poistetaanko Bragnan tästä tietokoneesta?",
+    "what": "Sovellus, sen yhteydet ja kaikki, mitä se piti tällä tietokoneella, poistetaan, mukaan lukien lista siitä, mitä avustajasi teki täällä.",
+    "stays": "Mitään ei poisteta Bragnanistasi: keskustelusi ja tiedostosi pysyvät sen palvelimella. Voit asentaa sovelluksen uudelleen milloin tahansa.",
+    "how": {
+      "package": "Järjestelmäsi pyytää salasanaasi ja poistaa sitten sovelluksen.",
+      "file": "Tämä tiedosto poistetaan: {path}",
+      "uninstaller": "Sovellus sulkeutuu ja Windows poistaa sen.",
+      "trash": "Sovellus sulkeutuu ja Finder näyttää sen: siirrä se roskakoriin.",
+      "unknown": "Sovellus ei tiedä, miten se asennettiin. Sen pitämät tiedot poistetaan, ja poistat ohjelman itse."
+    },
+    "yes": "Poista",
+    "doing": "Poistetaan Bragnania…"
+  },
   "tray": {
     "open": "Avaa Bragnan",
     "talk": "Puhu Bragnanin kanssa",
     "unread": "Lukemattomat ilmoitukset: {count}",
+    "work": "Tämä tietokone…",
     "settings": "Yhteydet ja asetukset…",
     "update": "Päivitä versioon {version}…",
     "quit": "Lopeta Bragnan",
@@ -90,7 +114,10 @@
     "busy": "Tämän tietokoneen toinen ohjelma toimii jo tälle Bragnanille.",
     "rights": "Sallimaasi ei voida lukea. Mitään ei ole sallittu, ennen kuin valitset uudelleen.",
     "not_allowed": "Tätä ei voida sallia: koko tietokone, avainten tai salasanojen kansio, Bragnan itse tai jokin, joka ei ole ohjelma.",
-    "left_there": "Sammutettu täällä. Bragnanillesi ei voitu ilmoittaa: poista tämä tietokone käytöstä Oma Bragnan, Omat tietokoneet -kohdassa."
+    "left_there": "Sammutettu täällä. Bragnanillesi ei voitu ilmoittaa: poista tämä tietokone käytöstä Oma Bragnan, Omat tietokoneet -kohdassa.",
+    "uninstall": "Sovellusta ei voitu poistaa. Mikään ei muuttunut. Poista se järjestelmäsi ohjelmien avulla.",
+    "uninstall_working": "Bragnan tekee jotain tällä tietokoneella. Anna sen lopettaa tai pysäytä kaikki ja poista sitten.",
+    "uninstall_declined": "Mitään ei poistettu: järjestelmäsi ei saanut suostumustasi."
   },
   "work": {
     "open": "Tämä tietokone",
@@ -104,6 +131,7 @@
     "start": "Anna sen toimia uudelleen",
     "state": {
       "connecting": "Päällä. Yhdistetään Bragnaniisi…",
+      "empty": "Päällä, eikä mitään ole vielä sallittu. Lisää alla oleva kansio tai ohjelma tai anna sen nähdä näyttösi.",
       "ready": "Päällä. Avustajasi voi pyytää sitä, minkä sallit alla.",
       "paused": "Sinun pysäyttämä. Kaikki evätään, kunnes annat sen toimia uudelleen."
     },

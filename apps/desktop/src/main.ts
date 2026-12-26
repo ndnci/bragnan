@@ -21,6 +21,8 @@ const mine = {
   another: false,
   leaving: "",
   working: "",
+  /** Whether to take the app off this computer is asked. */
+  removing: false,
   busy: "",
   trouble: "",
   /** What `trouble` is about; null until the page is drawn with it. */
@@ -48,6 +50,8 @@ async function draw() {
   // A link that was pasted there has done its work.
   if (look.offered && mine.address.trim().startsWith("bragnan:")) mine.address = "";
   mine.address ||= look.closed ?? "";
+  if (look.rights_of) mine.working = look.rights_of;
+  if (look.leaving) mine.removing = true;
   const t = (path: string, values?: Record<string, string>) => say(look.texts, path, values);
   document.documentElement.lang = look.locale;
   document.documentElement.dir = look.locale === "ar" ? "rtl" : "ltr";
@@ -138,6 +142,30 @@ async function draw() {
     );
   };
 
+  /** Connected, and nothing else yet: said here, where nobody has to look for it. */
+  const fresh = (id: string, host: string) =>
+    make(
+      "section",
+      {},
+      make("h2", { role: "status" }, t("fresh.connected", { host })),
+      make("p", {}, t("fresh.ask")),
+      make("small", {}, t("fresh.what")),
+      alert,
+      button(
+        t("fresh.yes"),
+        () =>
+          void run("work_on", { id }).then(() => {
+            if (mine.trouble) return;
+            mine.working = id;
+            return draw();
+          }),
+        "main",
+        "work_on",
+      ),
+      button(t("fresh.later"), () => void run("open", { id }), "", "open"),
+      make("small", {}, t("fresh.where")),
+    );
+
   const yours = () =>
     make(
       "section",
@@ -208,6 +236,26 @@ async function draw() {
       ),
     );
 
+  if (mine.removing) {
+    const doing = mine.busy === "uninstall";
+    page.replaceChildren(
+      make(
+        "section",
+        {},
+        make("h1", {}, t("uninstall.title")),
+        make("p", {}, t("uninstall.what")),
+        make("p", {}, t("uninstall.stays")),
+        make("small", {}, t(`uninstall.how.${look.leaves.way}`, { path: look.leaves.path ?? "" })),
+        // What was said before the question is not about it.
+        mine.trouble.startsWith("uninstall") && shown,
+        doing && make("p", { role: "status" }, t("uninstall.doing")),
+        button(t("home.cancel"), () => ((mine.removing = false), (mine.trouble = ""), void draw()), "main"),
+        button(t("uninstall.yes"), () => void run("uninstall"), "danger", "uninstall"),
+      ),
+    );
+    return;
+  }
+
   if (look.instances.every(({ id }) => id !== mine.working) || look.offered || look.waiting)
     mine.working = "";
   if (mine.working) {
@@ -222,6 +270,7 @@ async function draw() {
   const caret =
     document.activeElement instanceof HTMLInputElement ? document.activeElement.selectionStart : null;
   const ask = look.offered || look.waiting || mine.another || look.instances.length === 0;
+  const justNow = ask ? undefined : look.instances.find(({ id }) => id === look.fresh);
   page.replaceChildren(
     make(
       "header",
@@ -244,9 +293,14 @@ async function draw() {
           button(t("options.update"), () => void run("update")),
         )
       : "",
-    ask ? connecting() : yours(),
-    options(),
-    make("footer", {}, t("options.version", { version: look.version })),
+    ask ? connecting() : justNow ? fresh(justNow.id, justNow.host) : yours(),
+    justNow ? "" : options(),
+    make(
+      "footer",
+      { class: "ways" },
+      make("span", {}, t("options.version", { version: look.version })),
+      button(t("uninstall.open"), () => ((mine.removing = true), (mine.trouble = ""), void draw()), "quiet"),
+    ),
   );
   // Drawn again under the person's fingers: they go on where they were.
   const back = typing ? document.getElementById(typing) : null;

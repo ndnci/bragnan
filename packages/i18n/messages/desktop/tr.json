@@ -19,6 +19,14 @@
     "disconnectSure": "Bu bilgisayarın {host} ile bağlantısı kesilsin mi? Bragnan'ınızda hiçbir şey silinmez. İstediğiniz zaman yeniden bağlayabilirsiniz.",
     "another": "Başka bir Bragnan bağla"
   },
+  "fresh": {
+    "connected": "{host} bağlantısı kuruldu",
+    "ask": "Asistanınız bu bilgisayarda da çalışsın mı?",
+    "what": "Böylece dosyaları açabilir, programları başlatabilir ve size yardımcı olmak için ekranınızı görebilir: yalnızca bir sonraki adımda seçtiğiniz klasörler ve programlar. Siz evet diyene kadar burada hiçbir şey yapamaz.",
+    "yes": "Evet, ne yapabileceğini seç",
+    "later": "Şimdi değil, Bragnan'ı aç",
+    "where": "Fikrinizi istediğiniz zaman değiştirebilirsiniz: bu pencerede veya saatin yanındaki simgenin menüsünde “Bu bilgisayar”ı seçin."
+  },
   "options": {
     "title": "Bu bilgisayarda",
     "notifications": "Bildirimleri göster",
@@ -40,10 +48,26 @@
     "updating": "Güncelleniyor. Uygulama kendiliğinden yeniden başlar.",
     "update": "Kendim indir"
   },
+  "uninstall": {
+    "open": "Bragnan'ı Kaldırın…",
+    "title": "Bragnan bu bilgisayardan kaldırılsın mı?",
+    "what": "Uygulama, bağlantıları ve bu bilgisayarda tuttuğu her şey, asistanınızın burada yaptıklarının listesiyle birlikte kaldırılır.",
+    "stays": "Bragnan'ınızda hiçbir şey silinmez: konuşmalarınız ve dosyalarınız sunucusunda kalır. Uygulamayı istediğiniz zaman yeniden yükleyebilirsiniz.",
+    "how": {
+      "package": "Sisteminiz parolanızı ister, ardından uygulamayı kaldırır.",
+      "file": "Bu dosya silinir: {path}",
+      "uninstaller": "Uygulama kapanır ve Windows onu kaldırır.",
+      "trash": "Uygulama kapanır ve Finder onu gösterir: Çöp Kutusu'na taşıyın.",
+      "unknown": "Uygulama nasıl yüklendiğini bilmiyor. Tuttuğu şeyler kaldırılır ve programı kendiniz silersiniz."
+    },
+    "yes": "Kaldırın",
+    "doing": "Bragnan Kaldırılıyor…"
+  },
   "tray": {
     "open": "Bragnan'ı aç",
     "talk": "Bragnan ile konuş",
     "unread": "Okunmamış bildirimler: {count}",
+    "work": "Bu bilgisayar…",
     "settings": "Bağlantılar ve seçenekler…",
     "update": "{version} sürümüne güncelle…",
     "quit": "Bragnan'dan çık",
@@ -90,7 +114,10 @@
     "busy": "Bu bilgisayarın başka bir programı zaten bu Bragnan için çalışıyor.",
     "rights": "İzin verdiğiniz şey okunamıyor. Tekrar seçene kadar hiçbir şeye izin verilmez.",
     "not_allowed": "Buna izin verilemez: tüm bilgisayar, anahtarlar veya parolalar klasörü, Bragnan'ın kendisi veya program olmayan bir şey.",
-    "left_there": "Burada kapatıldı. Bragnan'ınıza bildirilemedi: Bu bilgisayarı Bragnan'ım, Bilgisayarlarım bölümünde bağlantıyı kesin."
+    "left_there": "Burada kapatıldı. Bragnan'ınıza bildirilemedi: Bu bilgisayarı Bragnan'ım, Bilgisayarlarım bölümünde bağlantıyı kesin.",
+    "uninstall": "Uygulama kaldırılamadı. Hiçbir şey değişmedi. Sisteminizin programlarıyla kaldırın.",
+    "uninstall_working": "Bragnan bu bilgisayarda bir şey yapıyor. Bitirmesine izin verin veya her şeyi durdurun, ardından kaldırın.",
+    "uninstall_declined": "Hiçbir şey kaldırılmadı: sisteminiz onayınızı almadı."
   },
   "work": {
     "open": "Bu bilgisayar",
@@ -104,6 +131,7 @@
     "start": "Tekrar çalışmasına izin verin",
     "state": {
       "connecting": "Açık. Bragnan'ınıza bağlanıyor…",
+      "empty": "Açık, ancak henüz hiçbir şeye izin verilmiyor. Aşağıya bir klasör veya program ekleyin veya ekranınızı görmesine izin verin.",
       "ready": "Açık. Asistanınız aşağıda izin verdiğiniz şeyleri isteyebilir.",
       "paused": "Sizin tarafınızdan durduruldu. Tekrar çalışmasına izin verene kadar her şey reddedilir."
     },

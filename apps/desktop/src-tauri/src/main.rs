@@ -5,6 +5,7 @@
 mod band;
 mod desk;
 mod home;
+mod leave;
 mod notes;
 mod phrase;
 #[cfg_attr(not(any(target_os = "linux", windows)), path = "screen/none.rs")]
@@ -32,8 +33,29 @@ const HIDDEN: &str = "--hidden";
 /// Opens the app's own window: the way to it where the desktop shows no icon by the clock.
 const OPTIONS: &str = "--options";
 
+const HELP: &str = "\
+Bragnan on this computer. Started alone, it opens your Bragnan.
+
+  bragnan-desktop --options    connections and options
+  bragnan-desktop uninstall    remove the app from this computer: it asks first
+  bragnan-desktop --hidden     start without a window
+  bragnan-desktop --version
+  bragnan-desktop --help
+";
+
+/// What a terminal is answered without opening anything.
+fn answer(args: &[String]) -> Option<String> {
+    match args.get(1)?.as_str() {
+        "--help" | "-h" | "help" => Some(HELP.to_owned()),
+        "--version" | "-V" => Some(concat!("bragnan-desktop ", env!("CARGO_PKG_VERSION"), "\n").to_owned()),
+        _ => None,
+    }
+}
+
 fn opens(app: &AppHandle, args: &[String]) {
-    if args.iter().any(|a| a == OPTIONS) {
+    if leave::asked(args) {
+        leave::ask(app);
+    } else if args.iter().any(|a| a == OPTIONS) {
         window::home(app).ok();
     } else if !args.iter().any(|a| a.starts_with("bragnan://") || a == HIDDEN) {
         tray::open(app, None);
@@ -83,6 +105,11 @@ fn start(app: &AppHandle) -> anyhow::Result<()> {
 }
 
 fn main() {
+    if let Some(says) = answer(&std::env::args().collect::<Vec<_>>()) {
+        // Written without `print!`, which stops the program when nobody reads.
+        std::io::Write::write_all(&mut std::io::stdout(), says.as_bytes()).ok();
+        return;
+    }
     let app = tauri::Builder::default()
         // First: a second start gives its link to the one that runs, then ends.
         .plugin(tauri_plugin_single_instance::init(|app, args, _| {
@@ -132,6 +159,7 @@ fn main() {
             home::set_option,
             home::update,
             update::update_now,
+            leave::uninstall,
             work::work,
             work::work_on,
             work::work_off,
@@ -152,18 +180,38 @@ fn main() {
         .setup(|app| Ok(start(app.handle())?))
         .build(tauri::generate_context!());
     match app {
-        Ok(app) => app.run(|app, event| match event {
-            // The last window closed: the icon by the clock stays, unless the person chose otherwise.
-            RunEvent::ExitRequested { api, code: None, .. } if app.state::<Desk>().keeps() => {
-                api.prevent_exit();
-            }
-            #[cfg(target_os = "macos")]
-            RunEvent::Reopen { .. } => tray::open(app, None),
-            _ => {}
-        }),
+        Ok(app) => {
+            let code = app.run_return(|app, event| match event {
+                // The last window closed: the icon by the clock stays, unless the person chose otherwise.
+                RunEvent::ExitRequested { api, code: None, .. } if app.state::<Desk>().keeps() => {
+                    api.prevent_exit();
+                }
+                #[cfg(target_os = "macos")]
+                RunEvent::Reopen { .. } => tray::open(app, None),
+                _ => {}
+            });
+            leave::last();
+            std::process::exit(code);
+        }
         Err(e) => {
             eprintln!("bragnan-desktop: {e}");
             std::process::exit(1);
         }
+    }
+}
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_terminal_is_answered_without_a_window() {
+        let said = |arg: &str| answer(&["bragnan-desktop".to_owned(), arg.to_owned()]);
+        assert!(said("--help").unwrap().contains("bragnan-desktop uninstall"));
+        assert!(said("--version").unwrap().contains(env!("CARGO_PKG_VERSION")));
+        assert!(said(HIDDEN).is_none());
+        assert!(said("uninstall").is_none());
+        assert!(answer(&["bragnan-desktop".to_owned()]).is_none());
     }
 }

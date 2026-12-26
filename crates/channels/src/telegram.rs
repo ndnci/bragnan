@@ -12,7 +12,7 @@ use bragnan_net::reqwest::multipart::{Form, Part};
 use serde_json::{Value, json};
 use tokio::sync::{Mutex, OnceCell};
 
-use crate::channel::{About, Channel, ChatChannel, Fut, Hook, HookReply};
+use crate::channel::{About, Channel, ChatChannel, Fut, Hook, HookReply, MenuCommand, Menus};
 use crate::{Api, Inbound, Kind, Outgoing, bounded, unavailable};
 
 pub static ABOUT: About = About {
@@ -23,7 +23,8 @@ pub static ABOUT: About = About {
     setting: "telegram",
     secret_field: "bot_token",
     link: "/start {code}",
-    stop: "/stop",
+    stop: "/unlink",
+    slash: "/",
     window_hours: None,
     batches: false,
     buttons: true,
@@ -150,6 +151,25 @@ impl Telegram {
         Ok((out, next))
     }
 
+    /// Fills the menu beside the message box, in private chats: one list per language, which Telegram
+    /// chooses by the language of the person's app, and one for all the others.
+    pub async fn set_menu(&self, menus: &Menus) -> Result<(), Error> {
+        for (i, (locale, commands)) in menus.iter().enumerate() {
+            if i == 0 {
+                self.call("setMyCommands", menu_body(None, commands)).await?;
+            }
+            self.call("setMyCommands", menu_body(Some(locale), commands))
+                .await?;
+        }
+        // The button opens the list, also for a bot whose button was set to something else before.
+        self.call(
+            "setChatMenuButton",
+            json!({ "menu_button": { "type": "commands" } }),
+        )
+        .await
+        .map(|_| ())
+    }
+
     /// Points Telegram at this instance's webhook (or back to polling with `None`).
     pub async fn set_webhook(&self, url: Option<&str>) -> Result<(), Error> {
         match (url, &self.webhook_secret) {
@@ -249,6 +269,19 @@ impl Telegram {
         .await
         .map(|_| ())
     }
+}
+
+/// The `setMyCommands` body, for one language or for every other one.
+fn menu_body(locale: Option<&str>, commands: &[MenuCommand]) -> Value {
+    let commands: Vec<Value> = commands
+        .iter()
+        .map(|c| json!({ "command": c.name, "description": c.line(256) }))
+        .collect();
+    let mut body = json!({ "commands": commands, "scope": { "type": "all_private_chats" } });
+    if let Some(l) = locale {
+        body["language_code"] = json!(l);
+    }
+    body
 }
 
 /// The `sendMessage` body: the text and, beside it, what its parts are (entities, no parse mode, so
@@ -408,6 +441,10 @@ impl ChatChannel for Telegram {
             let (updates, after) = self.updates(offset).await?;
             Ok((updates, after.to_string()))
         })
+    }
+
+    fn set_menu<'a>(&'a self, menus: &'a Menus) -> Fut<'a, Result<(), Error>> {
+        Box::pin(Telegram::set_menu(self, menus))
     }
 
     fn set_webhook<'a>(&'a self, url: Option<&'a str>) -> Fut<'a, Result<(), Error>> {

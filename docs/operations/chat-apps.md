@@ -41,6 +41,10 @@ Messenger, LINE, Viber, SMS, Signal, IRC, XMPP, Nextcloud Talk, Zalo, Feishu / L
 DingTalk, ntfy, Gotify and Pushover are not yet. Signed webhooks follow a published specification
 whose reference test they pass.
 
+Bragnan gives Telegram, Discord, Messenger and WhatsApp the list of [its commands](../guide/chat-apps.md#commands) by
+itself each time it starts: there is nothing to enter in BotFather or in a developer portal. A list written there by
+hand is replaced. WhatsApp has only one language for everyone: the one most people of the instance use.
+
 An administrator connects each app once, in **Administration → Chat apps and phones**, with the steps
 below: what is entered is checked with the service, sealed, and used at once. For the apps that call
 this instance, the card shows the webhook address to give the service. The same settings can be
@@ -280,7 +284,7 @@ language the person's phone is set, and the first answers use it.
    `BRAGNAN_PUBLIC_URL/api/v1/channels/sms/webhook`, **HTTP POST**.
 
 Every call is signed by Twilio with the auth token, over the exact address above: if
-`BRAGNAN_PUBLIC_URL` changes, change it at Twilio too. **People unlink with the word `unlink`**:
+`BRAGNAN_PUBLIC_URL` changes, change it at Twilio too. **People unlink with `/unlink`**, and commands keep their slash (`/help`):
 Twilio answers STOP, START and HELP itself and stops delivering to someone who sent STOP, so Bragnan
 leaves those messages alone. Text messages have neither buttons nor pictures: questions are
 numbered, charts are sent as text, and an answer is cut at 1,600 characters. Each message is paid

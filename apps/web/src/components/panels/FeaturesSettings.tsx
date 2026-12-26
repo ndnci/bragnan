@@ -4,6 +4,7 @@ import { Alert, Button, SegmentedControl, Switch, TextInput } from "@mantine/cor
 import {
   IconApi,
   IconChecklist,
+  IconBulb,
   IconEar,
   IconFileTypePpt,
   IconHammer,
@@ -36,6 +37,7 @@ const ICONS: Record<string, Icon> = {
   workshop: IconTool,
   app_builds: IconHammer,
   voice: IconMicrophone,
+  thinking: IconBulb,
   wake_phrase: IconEar,
   openai_api: IconApi,
   answer_links: IconLink,

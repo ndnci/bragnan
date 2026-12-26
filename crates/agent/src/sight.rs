@@ -10,7 +10,9 @@ use std::time::{Duration, Instant};
 
 use bragnan_core::config::Mode;
 use bragnan_db::{Db, Scope};
-use bragnan_providers::{ChatMessage, ErrorKind, Part, ProviderError, ProviderKind, build};
+use bragnan_providers::{
+    ChatMessage, ErrorKind, ModelInfo, Part, ProviderError, ProviderKind, Thinks, build,
+};
 use bragnan_vault::Envelope;
 use serde::Serialize;
 use time::OffsetDateTime;
@@ -118,12 +120,20 @@ pub fn may_be_the_pictures(kind: ErrorKind) -> bool {
     )
 }
 
-/// What the lists asked by this process said, by provider: when, and which models see. A list lent by
+/// What the list of a provider says of a model.
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct Said {
+    pub sees: Option<bool>,
+    /// How much it can be asked to think (ADR-0170).
+    pub thinking: Option<Thinks>,
+}
+
+/// What the lists asked by this process said, by provider: when, and of which models. A list lent by
 /// someone else cannot be stored by the person who uses it.
-type Lists = HashMap<Uuid, (Instant, HashMap<String, bool>)>;
+type Lists = HashMap<Uuid, (Instant, HashMap<String, Said>)>;
 static LISTS: LazyLock<Mutex<Lists>> = LazyLock::new(Mutex::default);
 
-fn listed(provider: Uuid) -> Option<(Instant, HashMap<String, bool>)> {
+fn listed(provider: Uuid) -> Option<(Instant, HashMap<String, Said>)> {
     LISTS
         .lock()
         .unwrap_or_else(PoisonError::into_inner)
@@ -140,6 +150,40 @@ pub async fn known(
     scope: Scope,
     provider: Uuid,
 ) -> HashMap<String, bool> {
+    said(db, env, mode, scope, provider, |_, m| m.sees.is_some())
+        .await
+        .into_iter()
+        .filter_map(|(id, m)| Some((id, m.sees?)))
+        .collect()
+}
+
+/// How much the models of a provider can be asked to think, read the same way.
+pub async fn thinking(
+    db: &Db,
+    env: &Envelope,
+    mode: Mode,
+    scope: Scope,
+    provider: Uuid,
+) -> HashMap<String, Thinks> {
+    // A list that never says it is not asked again for it.
+    said(db, env, mode, scope, provider, |kind, m| {
+        !kind.lists_thinking() || m.thinking.is_some()
+    })
+    .await
+    .into_iter()
+    .filter_map(|(id, m)| Some((id, m.thinking?)))
+    .collect()
+}
+
+/// `enough`: what one model of a stored list must say for the list to be believed while it is recent.
+async fn said(
+    db: &Db,
+    env: &Envelope,
+    mode: Mode,
+    scope: Scope,
+    provider: Uuid,
+    enough: fn(ProviderKind, &Said) -> bool,
+) -> HashMap<String, Said> {
     if let Some((_, models)) = listed(provider).filter(|(at, _)| at.elapsed() < ASKED) {
         return models;
     }
@@ -153,17 +197,31 @@ pub async fn known(
     let Some((row, cfg)) = read.await else {
         return HashMap::new();
     };
-    let of = |models: &[bragnan_providers::ModelInfo]| -> HashMap<String, bool> {
+    let kind = cfg.kind;
+    let of = |models: &[ModelInfo]| -> HashMap<String, Said> {
         models
             .iter()
-            .filter_map(|m| Some((m.id.clone(), m.sees?)))
+            .map(|m| {
+                let thinking = m
+                    .thinking
+                    .clone()
+                    .or_else(|| bragnan_providers::thinking::by_name(kind, &m.id));
+                (
+                    m.id.clone(),
+                    Said {
+                        sees: m.sees,
+                        thinking,
+                    },
+                )
+            })
             .collect()
     };
     let stored = of(&row.listed());
     let fresh = row
         .models_fetched_at
         .is_some_and(|at| OffsetDateTime::now_utc() - at < OLD);
-    if row.built_in() || cfg.kind == ProviderKind::Fake || (fresh && !stored.is_empty()) {
+    if row.built_in() || cfg.kind == ProviderKind::Fake || (fresh && stored.values().any(|m| enough(kind, m)))
+    {
         return stored;
     }
     let asked = match build(cfg, mode) {

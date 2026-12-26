@@ -19,6 +19,14 @@
     "disconnectSure": "Disconnect this computer from {host}? Nothing is deleted on your Bragnan. You can connect again at any time.",
     "another": "Connect another Bragnan"
   },
+  "fresh": {
+    "connected": "Connected to {host}",
+    "ask": "May your assistant also work on this computer?",
+    "what": "It could then open files, start programs and see your screen to help you: only the folders and programs you choose next. Until you say yes, it can do nothing here.",
+    "yes": "Yes, choose what it may do",
+    "later": "Not now, open Bragnan",
+    "where": "You can change your mind at any time: choose “This computer” in this window, or in the menu of the icon by the clock."
+  },
   "options": {
     "title": "On this computer",
     "notifications": "Show notifications",
@@ -40,10 +48,26 @@
     "updating": "Updating. The app starts again by itself.",
     "update": "Download it myself"
   },
+  "uninstall": {
+    "open": "Uninstall Bragnan…",
+    "title": "Uninstall Bragnan from this computer?",
+    "what": "The app, its connections and all it kept on this computer are removed, with the list of what your assistant did here.",
+    "stays": "Nothing is deleted on your Bragnan: your conversations and files stay on its server. You can install the app again at any time.",
+    "how": {
+      "package": "Your system asks for your password, then removes the app.",
+      "file": "This file is deleted: {path}",
+      "uninstaller": "The app closes, and Windows removes it.",
+      "trash": "The app closes and the Finder shows it: move it to the Trash.",
+      "unknown": "The app does not know how it was installed. What it kept is removed, and you delete the program yourself."
+    },
+    "yes": "Uninstall",
+    "doing": "Uninstalling Bragnan…"
+  },
   "tray": {
     "open": "Open Bragnan",
     "talk": "Talk to Bragnan",
     "unread": "Unread notifications: {count}",
+    "work": "This computer…",
     "settings": "Connections and options…",
     "update": "Update to version {version}…",
     "quit": "Quit Bragnan",
@@ -90,7 +114,10 @@
     "busy": "Another program of this computer already works for this Bragnan.",
     "rights": "What you allowed cannot be read. Nothing is allowed until you choose again.",
     "not_allowed": "This cannot be allowed: the whole computer, a folder of keys or passwords, Bragnan itself, or something that is not a program.",
-    "left_there": "Turned off here. Your Bragnan could not be told: disconnect this computer in My Bragnan, My computers."
+    "left_there": "Turned off here. Your Bragnan could not be told: disconnect this computer in My Bragnan, My computers.",
+    "uninstall": "The app could not be removed. Nothing changed. Remove it with the programs of your system.",
+    "uninstall_working": "Bragnan is doing something on this computer. Let it finish, or stop everything, then uninstall.",
+    "uninstall_declined": "Nothing was removed: your system did not get your agreement."
   },
   "work": {
     "open": "This computer",
@@ -104,6 +131,7 @@
     "start": "Let it work again",
     "state": {
       "connecting": "On. Connecting to your Bragnan…",
+      "empty": "Turned on, and nothing is allowed yet. Add a folder or a program below, or let it see your screen.",
       "ready": "On. Your assistant can ask for what you allow below.",
       "paused": "Stopped by you. Everything is refused until you let it work again."
     },

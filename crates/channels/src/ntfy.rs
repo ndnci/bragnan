@@ -23,6 +23,7 @@ pub static ABOUT: About = About {
     secret_field: "token",
     link: "",
     stop: "",
+    slash: "",
     window_hours: None,
     batches: false,
     buttons: false,

@@ -9,6 +9,7 @@ use bragnan_core::config::{RequestLimits, RunLimits};
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_core::ids::new_id;
 use bragnan_db::{Db, Scope, Tx, db_err, sqlx};
+use bragnan_providers::Thinking;
 use bragnan_queue::{NewJob, Queue};
 use serde::Serialize;
 use serde_json::json;
@@ -71,6 +72,10 @@ pub struct Run {
     pub research: Option<String>,
     /// Why the assistant turned it on.
     pub research_reason: Option<String>,
+    /// How much the person asked it to think: `quick` or `deep` (ADR-0170).
+    pub thinking: Option<String>,
+    /// The model that could not follow it.
+    pub thinking_unheard: Option<String>,
     /// How many times the person gave it the limits of the instance again.
     pub rounds: i16,
     /// Time spent working, in milliseconds: neither paused nor waiting.
@@ -94,6 +99,11 @@ pub struct Run {
 impl Run {
     pub fn status(&self) -> RunStatus {
         RunStatus::parse(&self.status).unwrap_or(RunStatus::Failed)
+    }
+
+    /// How much the person asked it to think.
+    pub fn thinking(&self) -> Option<Thinking> {
+        self.thinking.as_deref().and_then(Thinking::parse)
     }
 
     /// Deep research is on.
@@ -132,7 +142,7 @@ const RUN_COLUMNS: &str = "id, workspace_id, agent_id, conversation_id, input_me
      performance_reason, trigger, budget_micros,
      (SELECT coalesce(sum(x.cost_micros), 0)::bigint FROM runs x WHERE x.id = runs.id OR x.parent_run_id = runs.id)
          AS spent_micros,
-     time_limit_min, research, research_reason, rounds, worked_ms, conclude, parent_step_id,
+     time_limit_min, research, research_reason, thinking, thinking_unheard, rounds, worked_ms, conclude, parent_step_id,
      (SELECT v.private FROM conversations v WHERE v.id = runs.conversation_id) AS private,
      purpose, created_at, started_at, finished_at";
 
@@ -200,6 +210,8 @@ pub struct StartRun {
     pub workspace_id: Option<Uuid>,
     /// A deep research, asked by the person (ADR-0098).
     pub research: bool,
+    /// How much it thinks before it answers; `None`: as the model usually does (ADR-0170).
+    pub thinking: Option<Thinking>,
     /// The most it may cost, in millionths of the instance currency unit.
     pub budget_micros: Option<i64>,
     /// How long it may work, in minutes.
@@ -436,8 +448,8 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
         "INSERT INTO runs (id, tenant_id, workspace_id, user_id, agent_id, conversation_id, input_message_id, context_id,
                            trigger, automation_id, automation_run_id, shows_guides,
                            chosen_provider_id, chosen_model, model_chosen_by, choice_workspace_id,
-                           research, budget_micros, time_limit_min, near_context_id, new_topic, purpose)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22)
+                           research, budget_micros, time_limit_min, near_context_id, new_topic, purpose, thinking)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23)
          RETURNING {RUN_COLUMNS}"
     )))
     .bind(run_id)
@@ -466,6 +478,7 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
     .bind(near)
     .bind(input.new_topic)
     .bind(purpose)
+    .bind(input.thinking.map(Thinking::as_str))
     .fetch_one(&mut *tx)
     .await
     .map_err(db_err)?;
@@ -1478,6 +1491,18 @@ pub async fn controls(db: &Db, scope: Scope, id: Uuid) -> Result<Controls, Error
         minutes: minutes.and_then(|m| u32::try_from(m).ok()),
         worked_ms,
     })
+}
+
+/// Worker: the model that answers cannot be asked to think as the person chose. The first one is kept.
+pub async fn thinking_unheard(db: &Db, scope: Scope, id: Uuid, model: &str) -> Result<(), Error> {
+    let mut tx = db.scoped(scope).await?;
+    sqlx::query("UPDATE runs SET thinking_unheard = coalesce(thinking_unheard, $2) WHERE id = $1")
+        .bind(id)
+        .bind(model)
+        .execute(&mut *tx)
+        .await
+        .map_err(db_err)?;
+    tx.commit().await.map_err(db_err)
 }
 
 /// Worker: whether someone is there to raise a limit the request reaches: one the person asked in

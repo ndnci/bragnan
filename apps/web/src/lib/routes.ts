@@ -79,8 +79,18 @@ export type PanelRoute =
   | { panel: "apps"; filter?: AppsFilter; app?: string; open?: true; draft?: string }
   /** `view`: what Bragnan learned, or the catalog, where `entry` is the skill whose page is open. */
   | { panel: "skills"; skill?: string; view?: "learned" | "catalog"; entry?: string }
-  /** `entry`: what is open in a view of a section (a small model taught a task, ADR-0114). */
-  | { panel: SectionsPanelId; section: string; view?: string; entry?: string };
+  | SectionRoute;
+/**
+ * `entry`: what is open in a view of a section (a small model taught a task, ADR-0114). `list`: the space
+ * itself. A phone shows its sections there (lib/sections.ts); a wide screen always has one open.
+ */
+export type SectionRoute = {
+  panel: SectionsPanelId;
+  section: string;
+  view?: string;
+  entry?: string;
+  list?: true;
+};
 
 export type Route = HomeRoute | PanelRoute;
 export type RouteOf<P extends PanelId> = Extract<PanelRoute, { panel: P }>;
@@ -211,7 +221,7 @@ const ENTRIES: Entry[] = [
 
   ...(["account", "admin"] as const).map((panel): Entry => ({
     path: `/${panel}`,
-    read: () => ({ panel, section: firstSection(panel) }),
+    read: () => ({ panel, section: firstSection(panel), list: true }),
   })),
   {
     path: "/account/training/taught/{id}",
@@ -349,6 +359,7 @@ export function pathOf(route: Route): string {
       return route.view ? join("skills", route.view, route.entry) : join("skills", route.skill);
     case "account":
     case "admin":
+      if (route.list) return join(route.panel);
       return join(route.panel, slugOf(route.section), route.view, route.entry);
     default:
       return join(route.panel);
@@ -358,7 +369,7 @@ export function pathOf(route: Route): string {
 /** What a place of the menus opens on. */
 export function routeOfPanel(panel: PanelId): PanelRoute {
   return panel === "account" || panel === "admin"
-    ? { panel, section: firstSection(panel) }
+    ? { panel, section: firstSection(panel), list: true }
     : ({ panel } as PanelRoute);
 }
 

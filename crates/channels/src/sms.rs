@@ -3,7 +3,7 @@
 //! the webhook with a form signed with the account's auth token (`X-Twilio-Signature`: the
 //! webhook address and the sorted fields, HMAC-SHA1, base64) and expects TwiML back; answers are
 //! sent with the Messages API. Twilio keeps STOP, START, HELP and a few other words for itself
-//! and answers them alone, so a chat is unlinked with another word. Text messages carry neither
+//! and answers them alone, so commands are written with a slash there (`/help`), and `/unlink` unlinks. Text messages carry neither
 //! buttons (answers are numbered) nor pictures.
 
 use std::sync::Arc;
@@ -28,7 +28,9 @@ pub static ABOUT: About = About {
     secret_field: "auth_token",
     link: "link {code}",
     // Twilio answers STOP itself and stops delivering to the person (ADR-0103).
-    stop: "unlink",
+    stop: "/unlink",
+    // Twilio also answers a bare HELP itself: with the slash, the word reaches Bragnan.
+    slash: "/",
     window_hours: None,
     // Each text message is paid for.
     batches: true,

@@ -3,12 +3,13 @@
 //! - Updates: a chat app that sends webhooks has its address registered (when it has a way to);
 //!   one that is polled (Telegram without a webhook secret) is polled by one worker at a time
 //!   (a PostgreSQL advisory lock per chat app).
+//! - Menu: the commands are given to the chat apps that show them beside their message box.
 //! - Relay, every two seconds: answers of finished runs and approval requests go back to chats.
 
 use std::sync::Arc;
 use std::time::Duration;
 
-use bragnan_agent::chat;
+use bragnan_agent::{chat, chat_commands};
 use bragnan_channels::{ChatChannel, Clients};
 use bragnan_db::{Db, sqlx};
 use tokio_util::sync::CancellationToken;
@@ -40,6 +41,11 @@ pub async fn run(db: Db, clients: Clients, public_url: String, shutdown: Cancell
             }
         }));
     }
+    receivers.push(tokio::spawn(give_menus(
+        db.clone(),
+        clients.clone(),
+        shutdown.clone(),
+    )));
     let mut tick = tokio::time::interval(Duration::from_secs(2));
     let mut pruned = tokio::time::Instant::now();
     loop {
@@ -64,6 +70,41 @@ pub async fn run(db: Db, clients: Clients, public_url: String, shutdown: Cancell
         {
             r.abort();
         }
+    }
+}
+
+/// How long to wait before giving a menu again to an app that did not take it: three times, then not
+/// before Bragnan starts again. Without it, `/help` still lists the commands.
+const MENU_TRIES: [Duration; 3] = [
+    Duration::from_secs(10),
+    Duration::from_secs(120),
+    Duration::from_secs(1800),
+];
+
+/// Gives the list of the commands to the apps that have a menu for it, once each time Bragnan starts: a
+/// new version may have other commands, or say them in another way.
+async fn give_menus(db: Db, clients: Clients, shutdown: CancellationToken) {
+    let first = chat_commands::main_language(&db)
+        .await
+        .unwrap_or_else(|_| "en".into());
+    let menus = chat_commands::menus(&first);
+    let mut left: Vec<_> = clients.all().cloned().collect();
+    for wait in std::iter::once(Duration::ZERO).chain(MENU_TRIES) {
+        tokio::select! {
+            _ = shutdown.cancelled() => return,
+            _ = tokio::time::sleep(wait) => {}
+        }
+        let mut again = Vec::new();
+        for app in left {
+            if let Err(e) = app.set_menu(&menus).await {
+                tracing::info!(channel = app.channel().as_str(), error = %e.message, "the menu of commands was not taken");
+                again.push(app);
+            }
+        }
+        if again.is_empty() {
+            return;
+        }
+        left = again;
     }
 }
 

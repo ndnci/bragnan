@@ -29,6 +29,7 @@ import {
   SERVICES,
   valuesOf,
 } from "@/lib/instanceOptions";
+import { OPTION_EDITORS } from "@/lib/optionEditors";
 import { PHONE } from "@/lib/screen";
 import { GuideLink, SubmitButton } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
@@ -92,6 +93,11 @@ export function OptionForm({
   onClose: () => void;
 }) {
   const t = useTranslations("options");
+  // Kept while its window closes.
+  const [last, setLast] = useState(setting);
+  if (setting && setting !== last) setLast(setting);
+  const Own = last && OPTION_EDITORS[last.id];
+  if (Own) return <Own setting={last} opened={!!setting} onSaved={onSaved} onClose={onClose} />;
   return (
     <FormModal opened={!!setting} onClose={onClose} title={setting ? t(`units.${setting.id}.name`) : ""}>
       {setting && <Fields setting={setting} proposed={proposed} onSaved={onSaved} onClose={onClose} />}
