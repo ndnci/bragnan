@@ -30,7 +30,7 @@ pub async fn check(
     if !on {
         return Ok(None);
     }
-    match bragnan_releases::newer(cfg, production, current).await {
+    match bragnan_releases::read(cfg, production, current).await {
         Err(e) => {
             // Keep what the last good check found; only record the failure.
             sqlx::query("UPDATE update_status SET checked_at = now(), error = $1")
@@ -44,14 +44,15 @@ pub async fn check(
             }
             Ok(None)
         }
-        Ok(releases) => {
-            let latest = releases.first().map(|r| r.version.clone());
-            let json = serde_json::to_value(&releases).unwrap_or(Value::Array(vec![]));
+        Ok(found) => {
+            let latest = found.newer.first().map(|r| r.version.clone());
+            let json = |list| serde_json::to_value(list).unwrap_or(Value::Array(vec![]));
             let notified: Option<String> = sqlx::query_scalar(
-                "UPDATE update_status SET checked_at = now(), error = NULL, releases = $1
+                "UPDATE update_status SET checked_at = now(), error = NULL, releases = $1, published = $2
                  RETURNING notified_version",
             )
-            .bind(json)
+            .bind(json(&found.newer))
+            .bind(json(&found.all))
             .fetch_one(pool)
             .await
             .map_err(|e| e.to_string())?;
@@ -83,8 +84,14 @@ async fn look_again(db: &bragnan_db::Db) -> Result<(), bragnan_core::Error> {
 
 const PUBLISHING: time::Duration = time::Duration::minutes(15);
 
-/// At the start of a version that never looked: what the previous one found is about itself.
+/// At the start of a version that never looked: what the previous one found is about itself. The day it first ran
+/// here is written down, for the list of all versions.
 pub async fn check_new_version(queue: &Queue) -> Result<(), bragnan_core::Error> {
+    sqlx::query("INSERT INTO instance_versions (version) VALUES ($1) ON CONFLICT DO NOTHING")
+        .bind(env!("CARGO_PKG_VERSION"))
+        .execute(queue.db().system())
+        .await
+        .map_err(bragnan_db::db_err)?;
     let job = NewJob::new(crate::MAINTENANCE_QUEUE, CHECK_KIND, serde_json::json!({}))
         .idempotency_key(format!("updates.check:version:{}", env!("CARGO_PKG_VERSION")))
         .max_attempts(2);

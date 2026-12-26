@@ -5495,6 +5495,37 @@
       "needsManager": "Inget installerar sig självt på denna server: det kräver hanteraren, som denna installation inte har.",
       "connectFirst": "Inget installerar sig självt än: anslut Bragnan till sin plattform först.",
       "failed": "Bragnan {version} installerade inte sig själv, och försöks inte igen. Du kan fortfarande trycka på Uppdatera."
+    },
+    "notes": {
+      "original": "Original",
+      "translation": "Översätt",
+      "translationAbout": "Din assistent översätter dessa anteckningar till ditt språk med din modell.",
+      "translationWorking": "Översätter…",
+      "summary": "Sammanfatta",
+      "summaryAbout": "Din assistent sammanfattar det viktigaste på några rader med din modell.",
+      "summaryWorking": "Sammanfattar…",
+      "noModel": "Detta kräver en modell: lägg till en i Mitt Bragnan, Modeller.",
+      "failed": "Assistenten kunde inte läsa anteckningarna",
+      "byBragnan": "Skrivet av din assistent från projektets anteckningar, som är referensen."
+    },
+    "versions": {
+      "all": "Alla versioner ({count})",
+      "title": "Alla versioner",
+      "intro": "Vad varje version av Bragnan ändrade. Tryck på en för att läsa den.",
+      "none": "Listan kommer vid nästa kontroll av nya versioner.",
+      "current": "Installerad",
+      "newer": "Tillgänglig",
+      "beta": "Beta",
+      "ran": "installerad här den {day}",
+      "pages": {
+        "first": "Första sidan",
+        "previous": "Föregående sida",
+        "next": "Nästa sida",
+        "last": "Sista sidan"
+      },
+      "currentInfo": "Den version som denna server kör just nu.",
+      "newerInfo": "Nyare än den version som denna server kör: du kan installera den.",
+      "betaInfo": "En version som publiceras tidigt, för att testas innan alla får den."
     }
   },
   "installCount": {
@@ -12461,6 +12492,8 @@
   },
   "message": {
     "options": "Alternativ för detta meddelande",
+    "whole": "Se hela meddelandet",
+    "yours": "Din förfrågan",
     "delete": "Radera",
     "sure": "Radera denna förfrågan?",
     "about": "Ditt meddelande, dess svar och dess steg raderas permanent. Vad det skapade, såsom filer eller uppgifter, och vad jag minns från det finns kvar.",

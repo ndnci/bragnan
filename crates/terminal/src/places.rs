@@ -169,6 +169,7 @@ pub const PLACES: &[(&str, Way)] = &[
     ("/admin/network", Command("admin settings network")),
     ("/admin/shared-ways-out", Api("GET /ways-out")),
     ("/admin/updates", Api("GET /admin/updates")),
+    ("/admin/updates/versions", Command("versions")),
     ("/login", Command("pair")),
     (
         "/setup",

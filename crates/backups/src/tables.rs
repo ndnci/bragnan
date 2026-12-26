@@ -274,6 +274,7 @@ pub const LEFT_OUT: &[(&str, &str)] = &[
     ("storage_orphans", INSTANCE),
     ("tenants", INSTANCE),
     ("update_status", INSTANCE),
+    ("instance_versions", INSTANCE),
     ("worker_heartbeats", INSTANCE),
     ("agent_imports", IMPORTS),
     ("agent_import_pieces", IMPORTS),
