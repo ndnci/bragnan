@@ -2900,6 +2900,68 @@ async function fakeBucket(): Promise<{ endpoint: string; objects: Map<string, Bu
   return { endpoint: `http://127.0.0.1:${port}`, objects, close: () => server.close() };
 }
 
+test("tables: a CSV file becomes a table, and the same file again adds nothing twice", async () => {
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await openMenuItem("Tables");
+  const dialog = page.getByRole("dialog").first();
+  const csv = (rows: string[]) => ({
+    name: "applications.csv",
+    mimeType: "text/csv",
+    buffer: Buffer.from(["Company;Sent on;Status;Contact", ...rows].join("\n")),
+  });
+  const sent = [
+    "Northwind;2026-11-03;Waiting;jobs@northwind.example",
+    "Blue Harbor;2026-11-05;Refused;hello@blueharbor.example",
+    "Oak & Pine;2026-11-09;Waiting;team@oakandpine.example",
+  ];
+
+  // What each column holds is read from its values, and shown before anything is made.
+  await dialog.getByRole("button", { name: "Import a file" }).click();
+  const first = page.getByRole("dialog", { name: "Import a table" });
+  await first.locator('input[type="file"]').setInputFiles(csv(sent));
+  await expect(first.getByRole("textbox", { name: "Name", exact: true }).first()).toHaveValue("applications");
+  await expect(first.getByText("For example: Northwind · Blue Harbor · Oak & Pine")).toBeVisible();
+  await page.screenshot({ path: "e2e/.results/table-import.png" });
+  await first.getByRole("button", { name: "Import 3 rows" }).click();
+  await expect(first).toHaveCount(0);
+
+  // The worker writes the rows; the table that is open says when it is done.
+  await expect(dialog.getByText("“applications.csv” was imported")).toBeVisible({ timeout: 60_000 });
+  await expect(dialog.getByText("3 rows added")).toBeVisible();
+  const rows = dialog.getByTestId("table-row");
+  await expect(rows).toHaveCount(3);
+  await expect(rows.filter({ hasText: "Blue Harbor" })).toContainText("Refused");
+
+  // A newer file, compared by a column: what is there is updated, what is not is added.
+  await dialog.getByRole("button", { name: "Everything this table can do" }).click();
+  await page.getByRole("menuitem", { name: "Import rows from a file" }).click();
+  const again = page.getByRole("dialog", { name: "Import rows into “applications”" });
+  await again
+    .locator('input[type="file"]')
+    .setInputFiles(
+      csv([sent[0]!.replace("Waiting", "Refused"), ...sent.slice(1), "Studio Lumen;2026-11-12;Waiting;"]),
+    );
+  await again.getByRole("combobox", { name: "Rows already there" }).click();
+  await page.getByRole("option", { name: "Compare by “Company”" }).click();
+  await again.getByRole("button", { name: "Import 4 rows" }).click();
+  await expect(again).toHaveCount(0);
+  await expect(dialog.getByText("1 row added")).toBeVisible({ timeout: 60_000 });
+  await expect(rows).toHaveCount(4);
+  await expect(rows.filter({ hasText: "Northwind" })).toContainText("Refused");
+  await page.screenshot({ path: "e2e/.results/table-imported.png" });
+
+  // Its address opens it again.
+  await page.reload();
+  await expect(rows).toHaveCount(4);
+
+  await dialog.getByRole("button", { name: "Everything this table can do" }).click();
+  await page.getByRole("menuitem", { name: "Delete this table" }).click();
+  await confirmWith("Delete");
+  await expect(dialog.getByText("Your first table")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
 test("composer: attached files go to Files and the agent receives them", async () => {
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await page.locator('form input[type="file"]').setInputFiles({
