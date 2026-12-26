@@ -40788,7 +40788,7 @@ export interface operations {
         parameters: {
             query: {
                 q: string;
-                limit?: number | null;
+                limit?: number;
             };
             header?: never;
             path?: never;
