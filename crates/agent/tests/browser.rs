@@ -913,7 +913,7 @@ async fn a_helper_reads_with_a_light_browser() {
         subnets: Default::default(),
     };
     let others = vec![("text", bragnan_sandbox::testing::browser_text_image().await)];
-    let full = bragnan_sandbox::testing::browser_image();
+    let full = bragnan_sandbox::testing::browser_full_image().await;
     let (client, _, _docker) =
         bragnan_sandbox::testing::controller_with_browsers(128, Some(egress), Some((full, others))).await;
     let storage = std::env::temp_dir().join(format!("bragnan-browser-{}", Uuid::now_v7()));
