@@ -10661,6 +10661,137 @@
         }
       }
     },
+    "/api/v1/chats/groups/{id}": {
+      "delete": {
+        "tags": [
+          "chats"
+        ],
+        "summary": "Disconnects a group: nothing is answered there any more. Its conversations stay in the app.",
+        "operationId": "deleteChatGroup",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "chats"
+        ],
+        "summary": "Changes what the assistant answers in a group. A group is connected from itself, with the command of\n`GET /chats/channels`.",
+        "operationId": "updateChatGroup",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChatGroupUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChatGroup"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/chats/places/{id}": {
+      "patch": {
+        "tags": [
+          "chats"
+        ],
+        "summary": "Chooses the subject of the memory a group or a topic is about.",
+        "operationId": "updateChatPlace",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChatPlaceUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/chats/{id}": {
       "delete": {
         "tags": [
@@ -39186,6 +39317,9 @@
           "confirmed",
           "link",
           "stop",
+          "groups",
+          "topics",
+          "connect",
           "setting"
         ],
         "properties": {
@@ -39203,6 +39337,14 @@
           "confirmed": {
             "type": "boolean",
             "description": "Tried against the real service. When not, it may still need changes."
+          },
+          "connect": {
+            "type": "string",
+            "description": "What to send in a group to connect it; empty where groups are not read."
+          },
+          "groups": {
+            "type": "boolean",
+            "description": "The assistant can be added to a group there, and answers in it."
           },
           "id": {
             "type": "string",
@@ -39223,6 +39365,10 @@
           "title": {
             "type": "string",
             "description": "Its own name, never translated."
+          },
+          "topics": {
+            "type": "string",
+            "description": "How the app calls what has a conversation of its own inside a chat (`topic`, `thread`, `channel`);\nempty when it has none."
           },
           "two_way": {
             "type": "boolean",
@@ -39280,6 +39426,55 @@
           }
         }
       },
+      "ChatGroup": {
+        "type": "object",
+        "required": [
+          "id",
+          "link_id",
+          "channel",
+          "title",
+          "every_message",
+          "created_at"
+        ],
+        "properties": {
+          "channel": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "every_message": {
+            "type": "boolean",
+            "description": "Everything the person writes there is answered; otherwise only what mentions the assistant."
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "link_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The chat it was connected from: unlinking that one disconnects it too."
+          },
+          "title": {
+            "type": "string",
+            "description": "Its name in the app; empty when the app does not give it."
+          }
+        }
+      },
+      "ChatGroupUpdate": {
+        "type": "object",
+        "required": [
+          "every_message"
+        ],
+        "properties": {
+          "every_message": {
+            "type": "boolean",
+            "description": "Everything the person writes there is answered; otherwise only what mentions the assistant."
+          }
+        }
+      },
       "ChatLink": {
         "type": "object",
         "required": [
@@ -39320,6 +39515,70 @@
         "properties": {
           "approvals": {
             "type": "boolean"
+          }
+        }
+      },
+      "ChatPlace": {
+        "type": "object",
+        "required": [
+          "id",
+          "link_id",
+          "topic",
+          "title",
+          "last_used_at"
+        ],
+        "properties": {
+          "context_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The subject of the memory everything written there is about, when the person chose one."
+          },
+          "group_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The group it is in; absent for a topic of the private chat."
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "last_used_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "link_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string",
+            "description": "The name of the topic; empty when the app does not give it."
+          },
+          "topic": {
+            "type": "boolean",
+            "description": "A topic or thread, not the group outside of any."
+          }
+        }
+      },
+      "ChatPlaceUpdate": {
+        "type": "object",
+        "required": [
+          "context_id"
+        ],
+        "properties": {
+          "context_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "A subject of `GET /memory/contexts`; `null` lets the assistant find it for each request."
           }
         }
       },
@@ -39396,15 +39655,31 @@
       "Chats": {
         "type": "object",
         "required": [
-          "links"
+          "links",
+          "groups",
+          "places"
         ],
         "properties": {
+          "groups": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ChatGroup"
+            },
+            "description": "The groups where their assistant answers them."
+          },
           "links": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/ChatLink"
             },
             "description": "The person's linked chats."
+          },
+          "places": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ChatPlace"
+            },
+            "description": "The groups and topics they wrote in, each a conversation of its own, the last used first."
           }
         }
       },
@@ -62555,7 +62830,7 @@
     },
     {
       "name": "chats",
-      "description": "Chat apps (Telegram, WhatsApp, Signal, Slack…): the ones this instance has, linking chats, the destinations of the apps that only receive notifications (ntfy, Pushover…), and the webhooks those services call"
+      "description": "Chat apps (Telegram, WhatsApp, Signal, Slack…): the ones this instance has, linking chats, the groups where the assistant answers and their topics, the destinations of the apps that only receive notifications (ntfy, Pushover…), and the webhooks those services call"
     },
     {
       "name": "apis",

@@ -33,6 +33,8 @@ pub static ABOUT: About = About {
     stop: "unlink",
     slash: "",
     files: true,
+    groups: false,
+    topics: "",
     window_hours: None,
     // Each message sent counts against the organization's monthly calls.
     batches: true,
@@ -128,6 +130,7 @@ pub fn parse(frame: &Value) -> Option<Inbound> {
         _ => Kind::Other,
     };
     Some(Inbound {
+        at: crate::At::default(),
         update_id: id.to_owned(),
         from: from.to_owned(),
         lang: None,
@@ -369,6 +372,7 @@ mod tests {
         assert_eq!(
             parse(&robot("1")),
             Some(Inbound {
+                at: crate::At::default(),
                 update_id: "msgL1".into(),
                 from: "manager4321".into(),
                 lang: None,

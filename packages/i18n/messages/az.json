@@ -6667,6 +6667,38 @@
         "placeholder": "{channel} verdiyi kimi",
         "invalid": "{channel} bu hədəfi qəbul etmir."
       }
+    },
+    "places": {
+      "title": "Qruplar və mövzular",
+      "intro": "Hər bir qrup və onun içindəki hər bir mövzu, eyni köməkçi və eyni yaddaşla öz söhbətidir.",
+      "connect": "Qrupu birləşdirin",
+      "add": "{address} ünvanını {channel} kanalındakı qrupunuza əlavə edin.",
+      "addAccount": "Bu serverin hesabını {channel} kanalındakı qrupunuza əlavə edin.",
+      "write": "Qrupda {command} yazın.",
+      "shows": "Qrup bir neçə saniyə ərzində burada görünür.",
+      "hears": {
+        "telegram": "Köməkçinizi qeyd etmədən orada cavab vermək üçün onun botunu qrupun administratoru edin.",
+        "discord": "Köməkçinizi qeyd etmədən orada cavab vermək üçün bu serverin administratoru Discord Developer Portalında “Message Content Intent”i aktivləşdirsin."
+      },
+      "everybody": "Bir qrupda köməkçiniz yalnız sizə cavab verir, lakin oradakı hər kəs onun cavablarını oxuya bilər: tapşırıqlarınızı, təqviminizi və ya fayllarınızı da, əgər onları orada soruşsanız.",
+      "unnamed": "Adsız qrup",
+      "unnamedTopic": "Adsız mövzu",
+      "outside": "Hər hansı bir mövzudan kənar",
+      "private": "Şəxsi söhbətinizdə",
+      "since": "{date} tarixindən birləşdirilib",
+      "used": "Son mesaj {date}",
+      "answers": "Köməkçinizin cavab verdiyi şeylər",
+      "all": "Hər mesaj",
+      "allHint": "Orada yazdığınız hər şey.",
+      "mention": "Yalnız qeyd edildikdə",
+      "mentionHint": "Onu qeyd edən, ona cavab verən və ya əmr olan şeylər.",
+      "disconnect": "Əlaqəni kəs",
+      "disconnectConfirm": "{group} qrupunun əlaqəsini kəsmək istəyirsiniz? Köməkçiniz orada cavab verməyi dayandırır. Deyilənlər tətbiqdə qalır.",
+      "disconnected": "Qrupun əlaqəsi kəsildi.",
+      "subjects": "Yaddaşınızın hər birinin hansı mövzusu haqqında olduğu:",
+      "subjectOf": "{topic} üçün yaddaşınızın mövzusu",
+      "found": "Hər sorğu üçün tapıldı",
+      "foundHint": "Köməkçiniz mövzunu özü tapır."
     }
   },
   "apis": {
@@ -10668,7 +10700,7 @@
       },
       "telegram": {
         "name": "Telegram",
-        "about": "İnsanların şəxsi yazışmalarda yazdığı bot.",
+        "about": "İnsanların özəl, qruplarda və mövzularda yazdığı bir bot.",
         "open": "BotFather",
         "steps": [
           "Telegram-da @BotFather-a yazın və /newbot göndərin.",
@@ -10676,7 +10708,9 @@
         ],
         "bot_token": "Bot tokeni",
         "webhook_secret": "Vebhook sirri",
-        "webhook_secretHint": "Yalnız internetdən əlçatan server üçün: Telegram daha sonra mesajları bu sirrlə imzalanmış şəkildə çatdırır (16-256 hərf, rəqəm, - və ya _). Boş olduqda, Bragnan Telegram-dan yeni mesajları özü sorğulayır, bu hər yerdə işləyir."
+        "webhook_secretHint": "Yalnız internetdən əlçatan server üçün: Telegram daha sonra mesajları bu sirrlə imzalanmış şəkildə çatdırır (16-256 hərf, rəqəm, - və ya _). Boş olduqda, Bragnan Telegram-dan yeni mesajları özü sorğulayır, bu hər yerdə işləyir.",
+        "topics": "Şəxsi söhbətlərdə mövzular",
+        "topicsHint": "Botla şəxsi söhbətdə insanlar mövzular aça bilər, hər biri öz söhbətidir və bildirişlər aid olduqları mövzuya gəlir. Dəyişdirilməzsə, BotFather ilə təyin olunduğu kimi qalır."
       },
       "whatsapp": {
         "name": "WhatsApp",
@@ -10705,9 +10739,10 @@
         "about": "İnsanların birbaşa mesajlarda yazdığı bir bot. Onunla bir serveri paylaşmalıdırlar.",
         "open": "Tərtibatçı Portalı",
         "steps": [
-          "Discord Tərtibatçı Portalında bir tətbiq yaradın, Bot-u açın və onun tokenini buraya kopyalayın.",
-          "Quraşdırma bölməsində, botu istifadə edəcək insanların olduğu serverə əlavə edin: Discord yalnız eyni serveri paylaşdıqları botlara yazmağa icazə verir.",
-          "Bragnan Discord-a özü açıq bir əlaqə saxlayır: bu serverə internetdən heç nə çatmalı deyil."
+          "Discord Developer Portalında bir tətbiq yaradın, Bot-u açın və onun tokenini buraya köçürün.",
+          "Quraşdırma altında, botu ondan istifadə edəcək insanların olduğu bir serverə əlavə edin: Discord yalnız ortaq serveri olan botlara yazmağa icazə verir.",
+          "Bragnan özü Discord ilə əlaqəni açıq saxlayır: bu serverə internetdən heç nə çatmalı deyil.",
+          "Qeyd edilmədən serverin kanallarında cavab verməsinə icazə vermək üçün Bot altında Message Content Intent-i aktivləşdirin. Olmazsa, yalnız orada onu qeyd edənləri oxuyur."
         ],
         "bot_token": "Bot tokeni"
       },
@@ -10716,9 +10751,9 @@
         "about": "İnsanların Mesajlar sekmesinde yazdığı iş məkanınızın bir tətbiqi.",
         "open": "Slack tətbiqləri",
         "steps": [
-          "Slack-də bir tətbiq yaradın və Socket Mode-u aktivləşdirin: onun yaratdığı tətbiq səviyyəli tokeni, connections:write ilə birlikdə buraya kopyalayın.",
-          "OAuth və İcazələr bölməsində bot üçün chat:write, im:history, files:write və users:read icazələrini əlavə edin, tətbiqi quraşdırın və onun bot tokenini buraya kopyalayın.",
-          "Tətbiq Evində Mesajlar sekmesini aktivləşdirin. Hadisə Abunəliklərində botu message.im-ə abunə edin. İnteraktivliyi aktivləşdirin."
+          "Slack-də bir tətbiq yaradın və Socket Mode-u aktivləşdirin: onun yaratdığı connections:write ilə tətbiq səviyyəli tokeni buraya köçürün.",
+          "OAuth & Permissions-da chat:write, im:history, files:read, files:write və users:read bot icazələrini, kanallar üçün isə app_mentions:read, channels:history, groups:history, channels:read və groups:read icazələrini əlavə edin. Tətbiqi quraşdırın və bot tokenini buraya köçürün.",
+          "App Home-da Messages sekmesini aktivləşdirin. Event Subscriptions-da botu message.im-ə, kanallar üçün isə app_mention, message.channels və message.groups-a abunə edin. Interactivity-ni aktivləşdirin."
         ],
         "bot_token": "Bot tokeni",
         "bot_tokenHint": "xoxb- ilə başlayır.",

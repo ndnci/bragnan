@@ -95,6 +95,7 @@ see [your computer](computers.md#without-a-window).
 | `bragnan memory` | what is remembered; `memory search`, `add`, `forget` |
 | `bragnan topics` | your topics |
 | `bragnan files` | your files; `files get`, `put`, `edit`, `trash` |
+| `bragnan chats` | your chat apps, and the groups and topics where your assistant answers; `chats answer <group> all` or `mention`, `chats subject <topic> <subject>`, `chats leave <group>` |
 | `bragnan tasks` | your tasks; `tasks add`, `start`, `done`, `reopen` |
 | `bragnan settings` | your settings; `settings set language fr`; `settings layouts` draws the arrangements of the home screen, `--phone` those of a phone, `--ask "like a messenger"` lets your assistant say which ones suit you |
 | `bragnan admin settings` | the settings of the instance, for its administrators; `admin set`, `admin reset` |

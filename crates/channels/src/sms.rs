@@ -32,6 +32,8 @@ pub static ABOUT: About = About {
     // Twilio also answers a bare HELP itself: with the slash, the word reaches Bragnan.
     slash: "/",
     files: true,
+    groups: false,
+    topics: "",
     window_hours: None,
     // Each text message is paid for.
     batches: true,
@@ -117,6 +119,7 @@ impl Sms {
         let kind = Kind::said("", body, files.collect());
         // A text message says nothing of the language its writer uses.
         Some(Inbound {
+            at: crate::At::default(),
             update_id: sid.to_owned(),
             from: from.to_owned(),
             lang: None,
@@ -336,6 +339,7 @@ mod tests {
         assert_eq!(
             updates,
             [Inbound {
+                at: crate::At::default(),
                 update_id: "SM1".into(),
                 from: "+33612345678".into(),
                 lang: None,

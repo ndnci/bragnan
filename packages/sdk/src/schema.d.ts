@@ -3283,6 +3283,44 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/chats/groups/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Disconnects a group: nothing is answered there any more. Its conversations stay in the app. */
+        delete: operations["deleteChatGroup"];
+        options?: never;
+        head?: never;
+        /**
+         * Changes what the assistant answers in a group. A group is connected from itself, with the command of
+         *     `GET /chats/channels`.
+         */
+        patch: operations["updateChatGroup"];
+        trace?: never;
+    };
+    "/api/v1/chats/places/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Chooses the subject of the memory a group or a topic is about. */
+        patch: operations["updateChatPlace"];
+        trace?: never;
+    };
     "/api/v1/chats/{id}": {
         parameters: {
             query?: never;
@@ -12186,6 +12224,10 @@ export interface components {
             configured: boolean;
             /** @description Tried against the real service. When not, it may still need changes. */
             confirmed: boolean;
+            /** @description What to send in a group to connect it; empty where groups are not read. */
+            connect: string;
+            /** @description The assistant can be added to a group there, and answers in it. */
+            groups: boolean;
             /** @description Its name in addresses and links (`telegram`). */
             id: string;
             /**
@@ -12199,6 +12241,11 @@ export interface components {
             stop: string;
             /** @description Its own name, never translated. */
             title: string;
+            /**
+             * @description How the app calls what has a conversation of its own inside a chat (`topic`, `thread`, `channel`);
+             *     empty when it has none.
+             */
+            topics: string;
             /** @description People talk to their assistant there; otherwise it only receives notifications. */
             two_way: boolean;
             /**
@@ -12224,6 +12271,26 @@ export interface components {
              */
             secret?: string | null;
         };
+        ChatGroup: {
+            channel: string;
+            /** Format: date-time */
+            created_at: string;
+            /** @description Everything the person writes there is answered; otherwise only what mentions the assistant. */
+            every_message: boolean;
+            /** Format: uuid */
+            id: string;
+            /**
+             * Format: uuid
+             * @description The chat it was connected from: unlinking that one disconnects it too.
+             */
+            link_id: string;
+            /** @description Its name in the app; empty when the app does not give it. */
+            title: string;
+        };
+        ChatGroupUpdate: {
+            /** @description Everything the person writes there is answered; otherwise only what mentions the assistant. */
+            every_message: boolean;
+        };
         ChatLink: {
             /** @description Approval requests of runs started there come with Allow / Deny buttons. */
             approvals: boolean;
@@ -12241,6 +12308,35 @@ export interface components {
         };
         ChatLinkUpdate: {
             approvals: boolean;
+        };
+        ChatPlace: {
+            /**
+             * Format: uuid
+             * @description The subject of the memory everything written there is about, when the person chose one.
+             */
+            context_id?: string | null;
+            /**
+             * Format: uuid
+             * @description The group it is in; absent for a topic of the private chat.
+             */
+            group_id?: string | null;
+            /** Format: uuid */
+            id: string;
+            /** Format: date-time */
+            last_used_at: string;
+            /** Format: uuid */
+            link_id: string;
+            /** @description The name of the topic; empty when the app does not give it. */
+            title: string;
+            /** @description A topic or thread, not the group outside of any. */
+            topic: boolean;
+        };
+        ChatPlaceUpdate: {
+            /**
+             * Format: uuid
+             * @description A subject of `GET /memory/contexts`; `null` lets the assistant find it for each request.
+             */
+            context_id: string | null;
         };
         /** @description A saved ChatGPT registration of the signed-in person. */
         ChatgptAccount: {
@@ -12272,8 +12368,12 @@ export interface components {
             account_id?: string | null;
         };
         Chats: {
+            /** @description The groups where their assistant answers them. */
+            groups: components["schemas"]["ChatGroup"][];
             /** @description The person's linked chats. */
             links: components["schemas"]["ChatLink"][];
+            /** @description The groups and topics they wrote in, each a conversation of its own, the last used first. */
+            places: components["schemas"]["ChatPlace"][];
         };
         ChoosableModelDto: {
             /**
@@ -28726,6 +28826,105 @@ export interface operations {
                 };
             };
             429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteChatGroup: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    updateChatGroup: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChatGroupUpdate"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChatGroup"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    updateChatPlace: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChatPlaceUpdate"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };

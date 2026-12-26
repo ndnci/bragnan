@@ -121,6 +121,9 @@ async fn called(State(s): State<Shared>, uri: Uri, body: Bytes) -> Json<Value> {
                            "has_topics_enabled": s.topics.load(Ordering::Relaxed) }),
         "sendMessage" => json!({ "message_id": 500 + n }),
         "createForumTopic" => json!({ "message_thread_id": 55, "name": "x", "icon_color": 7_322_096 }),
+        // Two people in every group, where the bot reads everything.
+        "getChatMemberCount" => json!(2),
+        "getChatMember" => json!({ "status": "administrator" }),
         "getUpdates" => json!([]),
         "getFile" => {
             json!({ "file_path": format!("files/{}", asked["file_id"].as_str().unwrap_or_default()) })
@@ -150,6 +153,7 @@ impl FakeChats {
         TelegramConfig {
             token: Secret::new(TELEGRAM_TOKEN.into()),
             webhook_secret: webhook_secret.map(|s| Secret::new(s.into())),
+            topics: None,
             api_url: self.base.clone(),
         }
     }

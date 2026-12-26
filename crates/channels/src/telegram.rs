@@ -1,6 +1,9 @@
 //! The Telegram Bot API (<https://core.telegram.org/bots/api>): updates by long polling or by
 //! webhook, plain-text messages (no Markdown or HTML, so nothing in a reply is interpreted) and
-//! inline buttons. Only private chats are handled; groups are ignored.
+//! inline buttons, in private chats and in groups, each with its topics (ADR-0186).
+//!
+//! `message_thread_id` alone does not make a topic: a reply has one too. Telegram says `is_topic_message` for a
+//! topic, and nothing for the one called General, where a message is sent without an id.
 
 use std::sync::Arc;
 use std::time::{Duration, Instant};
@@ -13,7 +16,8 @@ use serde_json::{Value, json};
 use tokio::sync::{Mutex, OnceCell};
 
 use crate::channel::{About, Channel, ChatChannel, Fut, Hook, HookReply, MenuCommand, Menus};
-use crate::{Api, Attached, Inbound, Kind, Outgoing, bounded, unavailable};
+use crate::places::{Named, unnamed};
+use crate::{Api, At, Attached, GroupFacts, Inbound, Kind, Outgoing, bounded, unavailable};
 
 pub static ABOUT: About = About {
     id: "telegram",
@@ -26,6 +30,8 @@ pub static ABOUT: About = About {
     stop: "/unlink",
     slash: "/",
     files: true,
+    groups: true,
+    topics: "topic",
     window_hours: None,
     batches: false,
     buttons: true,
@@ -43,11 +49,20 @@ fn build(cfg: &Config) -> Result<Option<Arc<dyn ChatChannel>>, Error> {
 /// How long one `getUpdates` call waits for news.
 pub const POLL_SECONDS: u64 = 25;
 
+/// Who the bot is: what its mentions look like, and whose messages are answered.
+#[derive(Debug, Clone)]
+pub struct Me {
+    pub id: i64,
+    pub username: String,
+}
+
 pub struct Telegram {
     api: Api,
     token: String,
     webhook_secret: Option<String>,
-    username: OnceCell<String>,
+    /// People may have topics in their private chat; `None`: as it was set with BotFather.
+    own_topics: Option<bool>,
+    me: OnceCell<Me>,
     /// Whether the bot has forum topics in private chats, read from `getMe` every ten minutes.
     topics: Mutex<Option<(Instant, bool)>>,
 }
@@ -64,7 +79,8 @@ impl Telegram {
             api: Api::new(&cfg.api_url, Duration::from_secs(POLL_SECONDS + 15))?,
             token: cfg.token.expose().clone(),
             webhook_secret: cfg.webhook_secret.as_ref().map(|s| s.expose().clone()),
-            username: OnceCell::new(),
+            own_topics: cfg.topics,
+            me: OnceCell::new(),
             topics: Mutex::new(None),
         })
     }
@@ -139,20 +155,27 @@ impl Telegram {
 
     /// The bot's user name, for `https://t.me/<name>?start=<code>` links.
     pub async fn username(&self) -> Result<String, Error> {
-        self.username
+        self.me().await.map(|m| m.username.clone())
+    }
+
+    async fn me(&self) -> Result<&Me, Error> {
+        self.me
             .get_or_try_init(|| async {
                 let me = self.call("getMe", json!({})).await?;
-                me["username"]
-                    .as_str()
-                    .map(str::to_owned)
-                    .ok_or_else(|| unavailable("Telegram"))
+                match (me["id"].as_i64(), me["username"].as_str()) {
+                    (Some(id), Some(name)) => Ok(Me {
+                        id,
+                        username: name.to_owned(),
+                    }),
+                    _ => Err(unavailable("Telegram")),
+                }
             })
             .await
-            .cloned()
     }
 
     /// Waits up to [`POLL_SECONDS`] for updates after `offset`; returns them with the next offset.
     pub async fn updates(&self, offset: i64) -> Result<(Vec<Inbound>, i64), Error> {
+        let me = self.me().await?;
         let result = self
             .call(
                 "getUpdates",
@@ -166,30 +189,42 @@ impl Telegram {
             if let Some(id) = u["update_id"].as_i64() {
                 next = next.max(id + 1);
             }
-            if let Some(i) = parse_update(u) {
+            if let Some(i) = parse_update(u, Some(me)) {
                 out.push(i);
             }
         }
         Ok((out, next))
     }
 
-    /// Fills the menu beside the message box, in private chats: one list per language, which Telegram
-    /// chooses by the language of the person's app, and one for all the others.
+    /// Fills the menu beside the message box, in private chats then in groups: one list per language, which
+    /// Telegram chooses by the language of the person's app, and one for all the others.
     pub async fn set_menu(&self, menus: &Menus) -> Result<(), Error> {
-        for (i, (locale, commands)) in menus.iter().enumerate() {
-            if i == 0 {
-                self.call("setMyCommands", menu_body(None, commands)).await?;
+        for groups in [false, true] {
+            for (i, (locale, commands)) in menus.iter().enumerate() {
+                if i == 0 {
+                    self.call("setMyCommands", menu_body(None, commands, groups))
+                        .await?;
+                }
+                self.call("setMyCommands", menu_body(Some(locale), commands, groups))
+                    .await?;
             }
-            self.call("setMyCommands", menu_body(Some(locale), commands))
-                .await?;
         }
         // The button opens the list, also for a bot whose button was set to something else before.
         self.call(
             "setChatMenuButton",
             json!({ "menu_button": { "type": "commands" } }),
         )
-        .await
-        .map(|_| ())
+        .await?;
+        // Topics in private chats, when the administrator chose (Bot API 10.5).
+        if let Some(on) = self.own_topics {
+            self.call(
+                "setMySettings",
+                json!({ "has_topics_enabled": on, "allows_users_to_create_topics": on }),
+            )
+            .await?;
+            *self.topics.lock().await = None;
+        }
+        Ok(())
     }
 
     /// Points Telegram at this instance's webhook (or back to polling with `None`).
@@ -219,15 +254,24 @@ impl Telegram {
     }
 
     /// A picture with a few words under it (`sendPhoto`).
-    pub async fn send_picture(&self, chat_id: &str, png: Vec<u8>, caption: String) -> Result<(), Error> {
+    pub async fn send_picture(
+        &self,
+        chat_id: &str,
+        topic: Option<&str>,
+        png: Vec<u8>,
+        caption: String,
+    ) -> Result<(), Error> {
         let photo = Part::bytes(png)
             .file_name("chart.png")
             .mime_str("image/png")
             .map_err(Error::internal)?;
-        let form = Form::new()
+        let mut form = Form::new()
             .text("chat_id", chat_id.to_owned())
             .text("caption", caption)
             .part("photo", photo);
+        if let Some(thread) = thread(topic) {
+            form = form.text("message_thread_id", thread.to_string());
+        }
         self.ask("sendPhoto", |r| r.multipart(form)).await.map(|_| ())
     }
 
@@ -261,13 +305,39 @@ impl Telegram {
     }
 
     /// Shows "typing…" while the assistant works.
-    pub async fn typing(&self, chat_id: &str) {
-        let _ = self
+    pub async fn typing(&self, chat_id: &str, topic: Option<&str>) {
+        let mut body = json!({ "chat_id": chat_id, "action": "typing" });
+        if let Some(thread) = thread(topic) {
+            body["message_thread_id"] = json!(thread);
+        }
+        let _ = self.call("sendChatAction", body).await;
+    }
+
+    /// How many are in a group, and whether Telegram gives the bot everything written there: an administrator
+    /// gets it, and a bot whose privacy mode was turned off with BotFather.
+    pub async fn group_facts(&self, chat_id: &str) -> GroupFacts {
+        let members = self
+            .call("getChatMemberCount", json!({ "chat_id": chat_id }))
+            .await;
+        let bot = self.call("getMe", json!({})).await.unwrap_or_default();
+        let mine = self
             .call(
-                "sendChatAction",
-                json!({ "chat_id": chat_id, "action": "typing" }),
+                "getChatMember",
+                json!({ "chat_id": chat_id, "user_id": bot["id"] }),
             )
             .await;
+        let admin = mine
+            .ok()
+            .and_then(|m| Some(matches!(m["status"].as_str()?, "administrator" | "creator")));
+        GroupFacts {
+            members: members.ok().and_then(|n| u32::try_from(n.as_u64()?).ok()),
+            hears_all: match (bot["can_read_all_group_messages"].as_bool(), admin) {
+                (Some(true), _) | (_, Some(true)) => Some(true),
+                (Some(false), Some(false)) => Some(false),
+                _ => None,
+            },
+            ..GroupFacts::default()
+        }
     }
 
     /// Stops the spinner on a pressed button, with an optional short notice.
@@ -293,13 +363,24 @@ impl Telegram {
     }
 }
 
-/// The `setMyCommands` body, for one language or for every other one.
-fn menu_body(locale: Option<&str>, commands: &[MenuCommand]) -> Value {
+/// The id of a topic as Telegram writes it.
+fn thread(topic: Option<&str>) -> Option<i64> {
+    topic.and_then(|t| t.parse().ok())
+}
+
+/// The `setMyCommands` body, for one language or for every other one, in private chats or in groups.
+fn menu_body(locale: Option<&str>, commands: &[MenuCommand], groups: bool) -> Value {
     let commands: Vec<Value> = commands
         .iter()
+        .filter(|c| groups || !c.in_groups)
         .map(|c| json!({ "command": c.name, "description": c.line(256) }))
         .collect();
-    let mut body = json!({ "commands": commands, "scope": { "type": "all_private_chats" } });
+    let scope = if groups {
+        "all_group_chats"
+    } else {
+        "all_private_chats"
+    };
+    let mut body = json!({ "commands": commands, "scope": { "type": scope } });
     if let Some(l) = locale {
         body["language_code"] = json!(l);
     }
@@ -317,7 +398,7 @@ pub fn message_body(chat_id: &str, out: &Outgoing) -> Value {
     if !entities.is_empty() {
         body["entities"] = json!(entities);
     }
-    if let Some(thread) = out.thread.as_deref().and_then(|t| t.parse::<i64>().ok()) {
+    if let Some(thread) = thread(out.thread.as_deref()) {
         body["message_thread_id"] = json!(thread);
     }
     if !out.buttons.is_empty() {
@@ -358,8 +439,52 @@ fn attached(m: &Value) -> Option<Attached> {
         .and_then(|k| of(&m[*k], false))
 }
 
-/// One update from `getUpdates` or the webhook; `None` for what is not handled (groups, edits…).
-pub fn parse_update(u: &Value) -> Option<Inbound> {
+/// Which chat, group and topic a message is in; `None` for a channel.
+fn place(m: &Value, from: &Value) -> Option<(String, At)> {
+    let chat = &m["chat"];
+    let group = match chat["type"].as_str()? {
+        "private" => None,
+        "group" | "supergroup" => Some(Named {
+            title: chat["title"].as_str().map(str::to_owned),
+        }),
+        _ => return None,
+    };
+    // The administrator of a group who writes in its name is not known: `from` is then a stand-in.
+    let hidden = group.is_some() && m["sender_chat"].is_object();
+    let topic = (m["is_topic_message"].as_bool() == Some(true))
+        .then(|| m["message_thread_id"].as_i64())
+        .flatten();
+    // The first messages of a topic carry the one that made it, with its name.
+    let title = m["reply_to_message"]["forum_topic_created"]["name"].as_str();
+    let at = At {
+        sender: from["id"].as_i64().filter(|_| !hidden).map(|i| i.to_string()),
+        group,
+        ..At::default()
+    };
+    Some((
+        chat["id"].as_i64()?.to_string(),
+        at.in_topic(topic.map(|t| t.to_string()), title),
+    ))
+}
+
+/// The words of a message in a group without the bot's name, and whether it was there; `None` for the command of
+/// another bot (`/help@other_bot`).
+fn without_name(text: &str, me: &Me) -> Option<(String, bool)> {
+    let name = format!("@{}", me.username).to_ascii_lowercase();
+    if let Some(command) = text.strip_prefix('/') {
+        let word = command.split(char::is_whitespace).next().unwrap_or_default();
+        if let Some((command, bot)) = word.split_once('@') {
+            let after = &text[1 + word.len()..];
+            return (format!("@{bot}").to_ascii_lowercase() == name)
+                .then(|| (format!("/{command}{after}"), true));
+        }
+    }
+    Some(unnamed(text, &[name.as_str()]))
+}
+
+/// One update from `getUpdates` or the webhook; `None` for what is not handled (channels, edits, other bots…).
+/// `me`: the bot, to see that a message in a group mentions it.
+pub fn parse_update(u: &Value, me: Option<&Me>) -> Option<Inbound> {
     let update_id = u["update_id"].as_i64()?.to_string();
     let lang = |from: &Value| {
         from["language_code"]
@@ -367,13 +492,11 @@ pub fn parse_update(u: &Value) -> Option<Inbound> {
             .map(|l| l.chars().take(16).collect())
     };
     if let Some(q) = u.get("callback_query") {
-        let chat = &q["message"]["chat"];
-        if chat["type"].as_str() != Some("private") {
-            return None;
-        }
+        let (from, at) = place(&q["message"], &q["from"])?;
         return Some(Inbound {
             update_id,
-            from: chat["id"].as_i64()?.to_string(),
+            from,
+            at,
             lang: lang(&q["from"]),
             kind: Kind::Button {
                 data: q["data"].as_str().unwrap_or_default().to_owned(),
@@ -383,21 +506,64 @@ pub fn parse_update(u: &Value) -> Option<Inbound> {
         });
     }
     let m = u.get("message")?;
-    if m["chat"]["type"].as_str() != Some("private") {
+    let (from, mut at) = place(m, &m["from"])?;
+    let said = |at: At, kind: Kind| {
+        Some(Inbound {
+            update_id: update_id.clone(),
+            from: from.clone(),
+            at,
+            lang: lang(&m["from"]),
+            kind,
+        })
+    };
+    if let Some(to) = m["migrate_to_chat_id"].as_i64() {
+        return said(at, Kind::Moved { to: to.to_string() });
+    }
+    if m["from"]["is_bot"].as_bool() == Some(true) && !m["sender_chat"].is_object() {
         return None;
     }
-    let from = m["chat"]["id"].as_i64()?.to_string();
+    let named = [&m["forum_topic_created"], &m["forum_topic_edited"]]
+        .into_iter()
+        .find(|t| t.is_object());
+    if let Some(topic) = named {
+        let name = topic["name"].as_str()?.to_owned();
+        if let Some(t) = &mut at.topic {
+            t.title = Some(name.clone());
+        }
+        return said(at, Kind::Topic { name });
+    }
+    // What Telegram says of the chat itself (a closed topic, a pinned message, who joined) is nobody's message.
+    const EVENTS: &[&str] = &[
+        "forum_topic_closed",
+        "forum_topic_reopened",
+        "general_forum_topic_hidden",
+        "general_forum_topic_unhidden",
+        "pinned_message",
+        "new_chat_members",
+        "left_chat_member",
+        "new_chat_title",
+        "migrate_from_chat_id",
+    ];
+    if EVENTS.iter().any(|e| m.get(*e).is_some()) {
+        return None;
+    }
     let first = m["from"]["first_name"].as_str().unwrap_or_default();
     let user = m["from"]["username"].as_str().map(|u| format!("@{u}"));
     let name = user.unwrap_or_else(|| first.to_owned());
-    let text = m["text"].as_str().or(m["caption"].as_str()).unwrap_or_default();
-    let kind = Kind::said(&name, text, attached(m).into_iter().collect());
-    Some(Inbound {
-        update_id,
-        from,
-        lang: lang(&m["from"]),
-        kind,
-    })
+    let mut text = m["text"]
+        .as_str()
+        .or(m["caption"].as_str())
+        .unwrap_or_default()
+        .to_owned();
+    if let (Some(_), Some(me)) = (&at.group, me) {
+        (text, at.mentioned) = without_name(&text, me)?;
+        // An answer to one of its messages; in a topic, every message answers the one that made it.
+        let answered = &m["reply_to_message"];
+        at.mentioned |=
+            answered["from"]["id"].as_i64() == Some(me.id) && !answered["forum_topic_created"].is_object();
+    }
+    let kind = Kind::said(&name, &text, attached(m).into_iter().collect());
+    said(at, kind)
 }
 
 impl ChatChannel for Telegram {
@@ -421,7 +587,19 @@ impl ChatChannel for Telegram {
             ));
         }
         let update: Value = serde_json::from_slice(hook.body).map_err(|_| Error::field("body", "invalid"))?;
-        Ok(HookReply::Updates(parse_update(&update).into_iter().collect()))
+        Ok(HookReply::Updates(
+            parse_update(&update, self.me.get()).into_iter().collect(),
+        ))
+    }
+
+    /// Its own name is needed to see that a message mentions it.
+    fn receive<'a>(&'a self, hook: &'a Hook<'a>) -> Fut<'a, Result<HookReply, Error>> {
+        Box::pin(async move {
+            if self.webhook_allowed(hook.header("x-telegram-bot-api-secret-token")) {
+                let _ = self.me().await;
+            }
+            self.webhook(hook)
+        })
     }
 
     fn fetch<'a>(
@@ -449,7 +627,17 @@ impl ChatChannel for Telegram {
     }
 
     fn send_picture<'a>(&'a self, to: &'a str, png: Vec<u8>, caption: String) -> Fut<'a, Result<(), Error>> {
-        Box::pin(Telegram::send_picture(self, to, png, caption))
+        Box::pin(Telegram::send_picture(self, to, None, png, caption))
+    }
+
+    fn send_picture_in<'a>(
+        &'a self,
+        to: &'a str,
+        topic: Option<&'a str>,
+        png: Vec<u8>,
+        caption: String,
+    ) -> Fut<'a, Result<(), Error>> {
+        Box::pin(Telegram::send_picture(self, to, topic, png, caption))
     }
 
     fn settle<'a>(&'a self, to: &'a str, message_ref: &'a str, text: &'a str) -> Fut<'a, Result<(), Error>> {
@@ -464,7 +652,15 @@ impl ChatChannel for Telegram {
     }
 
     fn typing<'a>(&'a self, to: &'a str) -> Fut<'a, ()> {
-        Box::pin(Telegram::typing(self, to))
+        Box::pin(Telegram::typing(self, to, None))
+    }
+
+    fn typing_in<'a>(&'a self, to: &'a str, topic: Option<&'a str>) -> Fut<'a, ()> {
+        Box::pin(Telegram::typing(self, to, topic))
+    }
+
+    fn group<'a>(&'a self, id: &'a str) -> Fut<'a, GroupFacts> {
+        Box::pin(self.group_facts(id))
     }
 
     fn topics(&self) -> Fut<'_, bool> {
@@ -505,12 +701,13 @@ mod tests {
     use super::*;
 
     #[test]
-    fn private_messages_and_buttons_are_read_groups_are_not() {
+    fn private_messages_and_buttons_are_read_channels_are_not() {
         let text = json!({ "update_id": 7, "message": { "message_id": 1, "text": "/start ABCD",
             "chat": { "id": 42, "type": "private" }, "from": { "id": 42, "first_name": "Ada", "username": "ada" } } });
         assert_eq!(
-            parse_update(&text),
+            parse_update(&text, None),
             Some(Inbound {
+                at: At::private(Some("42".into())),
                 update_id: "7".into(),
                 from: "42".into(),
                 lang: None,
@@ -524,8 +721,9 @@ mod tests {
             "from": { "id": 42, "language_code": "fr" },
             "message": { "message_id": 5, "chat": { "id": 42, "type": "private" } } } });
         assert_eq!(
-            parse_update(&button),
+            parse_update(&button, None),
             Some(Inbound {
+                at: At::private(Some("42".into())),
                 update_id: "8".into(),
                 from: "42".into(),
                 lang: Some("fr".into()),
@@ -536,20 +734,86 @@ mod tests {
                 }
             })
         );
-        let group =
-            json!({ "update_id": 9, "message": { "text": "hi", "chat": { "id": -5, "type": "group" } } });
-        assert_eq!(parse_update(&group), None);
+        let channel =
+            json!({ "update_id": 9, "message": { "text": "hi", "chat": { "id": -5, "type": "channel" } } });
+        assert_eq!(parse_update(&channel, None), None);
         let photo =
             json!({ "update_id": 10, "message": { "photo": [], "chat": { "id": 42, "type": "private" } } });
         assert_eq!(
-            parse_update(&photo),
+            parse_update(&photo, None),
             Some(Inbound {
+                at: crate::At::default(),
                 update_id: "10".into(),
                 from: "42".into(),
                 lang: None,
                 kind: Kind::Other
             })
         );
+    }
+
+    #[test]
+    fn a_group_its_topics_and_who_writes_are_told_apart() {
+        let me = Me {
+            id: 1,
+            username: "nova_bot".into(),
+        };
+        let read = |extra: Value| {
+            let mut m = json!({ "message_id": 3, "from": { "id": 42, "first_name": "Ada" },
+                "chat": { "id": -1001, "type": "supergroup", "title": "Home", "is_forum": true } });
+            for (k, v) in extra.as_object().into_iter().flatten() {
+                m[k] = v.clone();
+            }
+            parse_update(&json!({ "update_id": 1, "message": m }), Some(&me))
+        };
+        let words = |i: &Inbound| match &i.kind {
+            Kind::Text { text, .. } => text.clone(),
+            other => format!("{other:?}"),
+        };
+        let general = read(json!({ "text": "hello" })).unwrap_or_else(|| panic!("read"));
+        assert_eq!(general.from, "-1001");
+        assert_eq!(general.at.sender.as_deref(), Some("42"));
+        assert_eq!(general.at.group.and_then(|g| g.title).as_deref(), Some("Home"));
+        assert!(general.at.topic.is_none() && !general.at.mentioned);
+        // The first message of a topic carries the one that made it: its name, not an answer to the bot.
+        let topic = read(
+            json!({ "text": "hello", "message_thread_id": 9, "is_topic_message": true,
+            "reply_to_message": { "from": { "id": 1 }, "forum_topic_created": { "name": "Trip" } } }),
+        )
+        .unwrap_or_else(|| panic!("read"));
+        let at = topic.at.topic.unwrap_or_else(|| panic!("topic"));
+        assert_eq!((at.id.as_str(), at.title.as_deref()), ("9", Some("Trip")));
+        assert!(!topic.at.mentioned);
+        // The thread of an ordinary reply is not a topic; an answer to the bot is for it.
+        let reply = read(
+            json!({ "text": "yes", "message_thread_id": 7, "reply_to_message": { "from": { "id": 1 } } }),
+        )
+        .unwrap_or_else(|| panic!("read"));
+        assert!(reply.at.topic.is_none() && reply.at.mentioned);
+        for (said, kept, mentioned) in [
+            ("/new@nova_bot a trip", "/new a trip", true),
+            ("@Nova_Bot, what now?", "what now?", true),
+            ("what now @nova_bot", "what now", true),
+            ("ask @nova_bot about it", "ask about it", true),
+            ("@nova_bottle is empty", "@nova_bottle is empty", false),
+            ("/new", "/new", false),
+        ] {
+            let i = read(json!({ "text": said })).unwrap_or_else(|| panic!("{said}"));
+            assert_eq!((words(&i).as_str(), i.at.mentioned), (kept, mentioned), "{said}");
+        }
+        assert_eq!(read(json!({ "text": "/new@other_bot" })), None);
+        assert_eq!(
+            read(json!({ "text": "hi", "from": { "id": 8, "is_bot": true } })),
+            None
+        );
+        assert_eq!(read(json!({ "pinned_message": {} })), None);
+        let hidden =
+            read(json!({ "text": "hi", "sender_chat": { "id": -1001 } })).unwrap_or_else(|| panic!("read"));
+        assert_eq!(hidden.at.sender, None);
+        let named = read(json!({ "message_thread_id": 9, "is_topic_message": true,
+            "forum_topic_edited": { "name": "Trip to Porto" } }));
+        assert!(matches!(named, Some(Inbound { kind: Kind::Topic { name }, .. }) if name == "Trip to Porto"));
+        let moved = read(json!({ "migrate_to_chat_id": -1002 }));
+        assert!(matches!(moved, Some(Inbound { kind: Kind::Moved { to }, .. }) if to == "-1002"));
     }
 
     #[test]
@@ -614,6 +878,7 @@ mod tests {
         let cfg = |secret: Option<&str>| TelegramConfig {
             token: bragnan_core::redact::Secret::new("1:a".into()),
             webhook_secret: secret.map(|s| bragnan_core::redact::Secret::new(s.into())),
+            topics: None,
             api_url: "https://api.telegram.org".into(),
         };
         let t = Telegram::new(&cfg(Some("s3cret-value-0123"))).unwrap_or_else(|e| panic!("{e}"));

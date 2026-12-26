@@ -1,7 +1,8 @@
 //! Rocket.Chat (<https://developer.rocket.chat>): a user of the server with the bot role. As
 //! Rocket.Chat advises, events come from its Realtime API (DDP over a WebSocket the worker keeps
 //! open: `login` with the personal access token, then the bot's own messages stream) and actions go
-//! through the REST API. Only direct rooms of the bot and one person are read. Buttons only reach
+//! through the REST API. A direct room of the bot and one person is a private chat; any other room the bot is a
+//! member of is a group, a discussion included, and a thread is a topic (ADR-0186). Buttons only reach
 //! an app installed in Rocket.Chat, so answers are numbered ([`crate::ask`]).
 
 use std::sync::Arc;
@@ -16,8 +17,9 @@ use serde_json::{Value, json};
 use tokio::sync::{Mutex, OnceCell};
 
 use crate::channel::{About, Channel, ChatChannel, Fut, Hook, HookReply};
+use crate::places::{Named, unnamed};
 use crate::socket::{self, Read};
-use crate::{Api, Attached, Inbound, Kind, MAX_TEXT, Outgoing, unavailable};
+use crate::{Api, At, Attached, GroupFacts, Inbound, Kind, MAX_TEXT, Outgoing, unavailable};
 
 pub static ABOUT: About = About {
     id: "rocket_chat",
@@ -30,6 +32,8 @@ pub static ABOUT: About = About {
     stop: "unlink",
     slash: "",
     files: true,
+    groups: true,
+    topics: "thread",
     window_hours: None,
     batches: false,
     buttons: false,
@@ -152,6 +156,7 @@ impl RocketChat {
     }
 
     async fn listen(&self) -> Result<Vec<Inbound>, Error> {
+        let name = self.username().await?;
         let mut slot = self.socket.lock().await;
         if slot.is_none() {
             *slot = Some(self.connect().await?);
@@ -179,15 +184,18 @@ impl RocketChat {
                 *slot = None;
                 return Err(e);
             }
-            out.extend(parse_change(&v, &self.user_id));
+            out.extend(parse_change(&v, &self.user_id, name));
             if !out.is_empty() {
                 return Ok(out);
             }
         }
     }
 
-    async fn post(&self, room: &str, text: &str) -> Result<String, Error> {
-        let body = json!({ "roomId": room, "text": text, "parseUrls": false });
+    async fn post(&self, room: &str, thread: Option<&str>, text: &str) -> Result<String, Error> {
+        let mut body = json!({ "roomId": room, "text": text, "parseUrls": false });
+        if let Some(thread) = thread {
+            body["tmid"] = json!(thread);
+        }
         let v = self
             .call("POST", "/api/v1/chat.postMessage", |r| r.json(&body))
             .await?;
@@ -201,22 +209,35 @@ fn is_direct(room: &str, a: &str, b: &str) -> bool {
     room.len() == a.len() + b.len() && room.starts_with(first) && room.ends_with(second)
 }
 
-/// One DDP message; `None` for what is not a new message of a person in a direct room.
-pub fn parse_change(v: &Value, me: &str) -> Option<Inbound> {
+/// One DDP message; `None` for what is not a new message of a person in a room of the bot. `me` and `my_name`: the
+/// bot's id and user name.
+pub fn parse_change(v: &Value, me: &str, my_name: &str) -> Option<Inbound> {
     if v["msg"].as_str() != Some("changed") || v["collection"].as_str() != Some("stream-room-messages") {
         return None;
     }
     let m = &v["fields"]["args"][0];
     let (room, user) = (m["rid"].as_str()?, m["u"]["_id"].as_str()?);
-    // Not the bot's own, not an edit or a system message, only a room of two.
+    // Not the bot's own, not an edit, a system message or what another program wrote.
     if user == me
         || m.get("t").is_some_and(|t| !t.is_null())
         || m.get("editedAt").is_some()
-        || !is_direct(room, me, user)
+        || m.get("bot").is_some_and(|b| !b.is_null())
     {
         return None;
     }
-    let text = m["msg"].as_str().unwrap_or_default();
+    let mut text = m["msg"].as_str().unwrap_or_default().to_owned();
+    let mut at = At::private(Some(user.to_owned())).in_topic(m["tmid"].as_str().map(str::to_owned), None);
+    if !is_direct(room, me, user) {
+        // The stream also has the rooms the bot could open without being in them.
+        let about = &v["fields"]["args"][1];
+        if about["roomParticipant"].as_bool() != Some(true) {
+            return None;
+        }
+        at.group = Some(Named {
+            title: about["roomName"].as_str().map(str::to_owned),
+        });
+        (text, at.mentioned) = unnamed(&text, &[&format!("@{my_name}")]);
+    }
     // `files` also has the small copy of a picture: `file` is the one that was sent.
     let file = Attached::new(m["file"]["_id"].as_str()).map(|f| {
         f.named(m["file"]["name"].as_str())
@@ -225,10 +246,11 @@ pub fn parse_change(v: &Value, me: &str) -> Option<Inbound> {
     });
     let name = m["u"]["username"].as_str().unwrap_or(user);
     Some(Inbound {
+        at,
         update_id: m["_id"].as_str()?.to_owned(),
         from: room.to_owned(),
         lang: None,
-        kind: Kind::said(&format!("@{name}"), text, file.into_iter().collect()),
+        kind: Kind::said(&format!("@{name}"), &text, file.into_iter().collect()),
     })
 }
 
@@ -240,7 +262,7 @@ impl ChatChannel for RocketChat {
     fn send<'a>(&'a self, to: &'a str, out: &'a Outgoing) -> Fut<'a, Result<String, Error>> {
         Box::pin(async move {
             let text = out.rich_headed().fit(MAX_TEXT, crate::format::Rich::rocket_chat);
-            self.post(to, &text).await
+            self.post(to, out.thread.as_deref(), &text).await
         })
     }
 
@@ -285,7 +307,29 @@ impl ChatChannel for RocketChat {
         Box::pin(async { Some(self.api.url(&format!("/direct/{}", self.username().await.ok()?))) })
     }
 
+    fn group<'a>(&'a self, id: &'a str) -> Fut<'a, GroupFacts> {
+        Box::pin(async move {
+            let path = format!("/api/v1/rooms.info?{}", crate::encode(&[("roomId", id)]));
+            let about = self.call("GET", &path, |r| r).await.ok();
+            GroupFacts {
+                members: about.and_then(|a| u32::try_from(a["room"]["usersCount"].as_u64()?).ok()),
+                hears_all: Some(true),
+                ..GroupFacts::default()
+            }
+        })
+    }
+
     fn send_picture<'a>(&'a self, to: &'a str, png: Vec<u8>, caption: String) -> Fut<'a, Result<(), Error>> {
+        self.send_picture_in(to, None, png, caption)
+    }
+
+    fn send_picture_in<'a>(
+        &'a self,
+        to: &'a str,
+        topic: Option<&'a str>,
+        png: Vec<u8>,
+        caption: String,
+    ) -> Fut<'a, Result<(), Error>> {
         Box::pin(async move {
             if !to.bytes().all(|b| b.is_ascii_alphanumeric()) {
                 return Err(Error::field("to", "invalid"));
@@ -305,7 +349,10 @@ impl ChatChannel for RocketChat {
             if !id.bytes().all(|b| b.is_ascii_alphanumeric()) {
                 return Err(unavailable("Rocket.Chat"));
             }
-            let body = json!({ "msg": caption });
+            let mut body = json!({ "msg": caption });
+            if let Some(thread) = topic {
+                body["tmid"] = json!(thread);
+            }
             self.call("POST", &format!("/api/v1/rooms.mediaConfirm/{to}/{id}"), |r| {
                 r.json(&body)
             })
@@ -349,8 +396,9 @@ mod tests {
         let m = json!({ "_id": "m1", "rid": "BOTaaa", "msg": "link ABCD2345",
                         "u": { "_id": "aaa", "username": "ada" } });
         assert_eq!(
-            parse_change(&changed(m.clone()), "BOT"),
+            parse_change(&changed(m.clone()), "BOT", "nova"),
             Some(Inbound {
+                at: At::private(Some("aaa".into())),
                 update_id: "m1".into(),
                 from: "BOTaaa".into(),
                 lang: None,
@@ -362,15 +410,31 @@ mod tests {
         );
         let mut channel = m.clone();
         channel["rid"] = json!("GENERAL");
-        assert_eq!(parse_change(&changed(channel), "BOT"), None);
+        assert_eq!(parse_change(&changed(channel), "BOT", "nova"), None);
         let mut system = m.clone();
         system["t"] = json!("uj");
-        assert_eq!(parse_change(&changed(system), "BOT"), None);
+        assert_eq!(parse_change(&changed(system), "BOT", "nova"), None);
         let mut edited = m.clone();
         edited["editedAt"] = json!({ "$date": 1 });
-        assert_eq!(parse_change(&changed(edited), "BOT"), None);
-        assert_eq!(parse_change(&changed(m), "aaa"), None, "its own");
-        assert_eq!(parse_change(&json!({ "msg": "ping" }), "BOT"), None);
+        assert_eq!(parse_change(&changed(edited), "BOT", "nova"), None);
+        assert_eq!(parse_change(&changed(m), "aaa", "nova"), None, "its own");
+        assert_eq!(parse_change(&json!({ "msg": "ping" }), "BOT", "nova"), None);
+    }
+
+    #[test]
+    fn a_room_the_bot_is_in_is_a_group_and_a_thread_is_a_topic() {
+        let m = json!({ "_id": "m2", "rid": "R1", "tmid": "m1", "msg": "@nova what now?",
+                        "u": { "_id": "aaa", "username": "ada" } });
+        let mut v = changed(m.clone());
+        v["fields"]["args"] = json!([m, { "roomParticipant": true, "roomType": "p", "roomName": "home" }]);
+        let i = parse_change(&v, "BOT", "nova").unwrap_or_else(|| panic!("read"));
+        assert_eq!((i.from.as_str(), i.at.sender.as_deref()), ("R1", Some("aaa")));
+        assert!(i.at.mentioned);
+        assert_eq!(i.at.group.and_then(|g| g.title).as_deref(), Some("home"));
+        assert_eq!(i.at.topic.map(|t| t.id).as_deref(), Some("m1"));
+        assert!(matches!(i.kind, Kind::Text { text, .. } if text == "what now?"));
+        v["fields"]["args"][1]["roomParticipant"] = json!(false);
+        assert_eq!(parse_change(&v, "BOT", "nova"), None, "a room it is not in");
     }
 
     #[test]

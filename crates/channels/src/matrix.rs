@@ -1,7 +1,8 @@
 //! Matrix (<https://spec.matrix.org/v1.16/client-server-api/>): an account of the homeserver for
 //! the assistant. Messages arrive by long polling `/sync`, which works behind NAT; invitations are
-//! accepted. Only unencrypted rooms of two people are read: the assistant has no encryption keys,
-//! so in an encrypted room it says that it cannot read it. Answers are HTML; Matrix has no
+//! accepted. Only unencrypted rooms are read: the assistant has no encryption keys, so in an encrypted
+//! room it says that it cannot read it. A room of more than two people is a group, and a thread a topic
+//! (ADR-0186). Answers are HTML; Matrix has no
 //! buttons, so they are numbered ([`crate::ask`]).
 
 use std::sync::Arc;
@@ -16,7 +17,8 @@ use uuid::Uuid;
 
 use crate::channel::{About, Channel, ChatChannel, Fut, Hook, HookReply};
 use crate::format::Rich;
-use crate::{Api, Attached, Inbound, Kind, Outgoing, unavailable};
+use crate::places::{Named, unnamed};
+use crate::{Api, At, Attached, GroupFacts, Inbound, Kind, Outgoing, unavailable};
 
 pub static ABOUT: About = About {
     id: "matrix",
@@ -29,6 +31,8 @@ pub static ABOUT: About = About {
     stop: "unlink",
     slash: "",
     files: true,
+    groups: true,
+    topics: "thread",
     window_hours: None,
     batches: false,
     buttons: false,
@@ -158,28 +162,45 @@ impl Matrix {
         }
         let mut out = Vec::new();
         for (room, data) in v["rooms"]["join"].as_object().into_iter().flatten() {
-            let messages = parse_room(room, data, &me);
-            if !messages.is_empty() && self.is_private(room).await? {
-                out.extend(messages);
+            let mut messages = parse_room(room, data, &me);
+            if messages.is_empty() {
+                continue;
             }
+            let Some(members) = self.members(room).await? else {
+                continue;
+            };
+            if members > 2 {
+                let title = self.name(room).await;
+                for m in &mut messages {
+                    m.at.group = Some(Named { title: title.clone() });
+                }
+            }
+            out.extend(messages);
         }
         Ok((out, next))
     }
 
-    /// Whether the room has two people at most, asked each time it has something to read: `/sync` only tells
-    /// the number of its members when it changes, so that a room somebody else joined would pass for a private
-    /// one. A room whose members cannot be known is not read; when the homeserver does not answer, the same
-    /// messages are read again later.
-    async fn is_private(&self, room: &str) -> Result<bool, Error> {
+    /// How many are in the room, asked each time it has something to read: `/sync` only tells the number of
+    /// its members when it changes, so that a room somebody else joined would pass for a private one. A room
+    /// whose members cannot be known is not read; when the homeserver does not answer, the same messages are
+    /// read again later.
+    async fn members(&self, room: &str) -> Result<Option<usize>, Error> {
         let path = format!("/_matrix/client/v3/rooms/{}/joined_members", seg(room));
         match self.call("GET", &path, |r| r).await {
-            Ok(v) => Ok(v["joined"].as_object().is_some_and(|m| m.len() <= 2)),
+            Ok(v) => Ok(v["joined"].as_object().map(serde_json::Map::len)),
             Err(e) if matches!(e.kind, ErrorKind::Unavailable | ErrorKind::RateLimited) => Err(e),
             Err(e) => {
                 tracing::info!(error = %e.message, "members of a Matrix room not known, room not read");
-                Ok(false)
+                Ok(None)
             }
         }
+    }
+
+    /// The name of a room, when it has one.
+    async fn name(&self, room: &str) -> Option<String> {
+        let path = format!("/_matrix/client/v3/rooms/{}/state/m.room.name", seg(room));
+        let v = self.call("GET", &path, |r| r).await.ok()?;
+        v["name"].as_str().map(str::to_owned)
     }
 
     async fn put_event(&self, room: &str, kind: &str, content: &Value) -> Result<String, Error> {
@@ -203,7 +224,16 @@ fn text_content(rich: &Rich) -> Value {
     c
 }
 
-/// The messages of one joined room for the assistant; [`Matrix::is_private`] says whether they may be read.
+/// The same content in a thread, which older apps show as an answer to its first message.
+fn in_thread(mut content: Value, thread: Option<&str>) -> Value {
+    if let Some(root) = thread {
+        content["m.relates_to"] = json!({ "rel_type": "m.thread", "event_id": root, "is_falling_back": true,
+                                          "m.in_reply_to": { "event_id": root } });
+    }
+    content
+}
+
+/// The messages of one joined room for the assistant; [`Matrix::members`] says whether it is a group.
 pub fn parse_room(room: &str, data: &Value, me: &str) -> Vec<Inbound> {
     let mut out = Vec::new();
     for e in data["timeline"]["events"].as_array().into_iter().flatten() {
@@ -223,7 +253,7 @@ pub fn parse_room(room: &str, data: &Value, me: &str) -> Vec<Inbound> {
                 match (e["content"]["msgtype"].as_str(), e["content"]["body"].as_str()) {
                     (Some("m.text"), Some(body)) => Kind::Text {
                         name: sender.chars().take(120).collect(),
-                        text: body.to_owned(),
+                        text: unnamed(body, &[me]).0,
                     },
                     (Some("m.image" | "m.audio" | "m.video" | "m.file"), body) => {
                         let c = &e["content"];
@@ -243,7 +273,21 @@ pub fn parse_room(room: &str, data: &Value, me: &str) -> Vec<Inbound> {
             }
             _ => continue,
         };
+        let relates = &e["content"]["m.relates_to"];
+        let thread = (relates["rel_type"].as_str() == Some("m.thread"))
+            .then(|| relates["event_id"].as_str().map(str::to_owned))
+            .flatten();
+        let mut named = e["content"]["m.mentions"]["user_ids"]
+            .as_array()
+            .into_iter()
+            .flatten();
+        let at = At {
+            mentioned: named.any(|u| u.as_str() == Some(me))
+                || e["content"]["body"].as_str().is_some_and(|b| unnamed(b, &[me]).1),
+            ..At::private(Some(sender.to_owned()))
+        };
         out.push(Inbound {
+            at: at.in_topic(thread, None),
             update_id: id.chars().take(200).collect(),
             from: room.to_owned(),
             lang: None,
@@ -260,7 +304,7 @@ impl ChatChannel for Matrix {
 
     fn send<'a>(&'a self, to: &'a str, out: &'a Outgoing) -> Fut<'a, Result<String, Error>> {
         Box::pin(async move {
-            let content = text_content(&out.rich_headed());
+            let content = in_thread(text_content(&out.rich_headed()), out.thread.as_deref());
             self.put_event(to, "m.room.message", &content).await
         })
     }
@@ -313,7 +357,28 @@ impl ChatChannel for Matrix {
         Box::pin(async { Some(format!("https://matrix.to/#/{}", self.me().await.ok()?)) })
     }
 
+    fn group<'a>(&'a self, id: &'a str) -> Fut<'a, GroupFacts> {
+        Box::pin(async move {
+            let members = self.members(id).await.ok().flatten();
+            GroupFacts {
+                members: members.and_then(|n| u32::try_from(n).ok()),
+                hears_all: Some(true),
+                ..GroupFacts::default()
+            }
+        })
+    }
+
     fn send_picture<'a>(&'a self, to: &'a str, png: Vec<u8>, caption: String) -> Fut<'a, Result<(), Error>> {
+        self.send_picture_in(to, None, png, caption)
+    }
+
+    fn send_picture_in<'a>(
+        &'a self,
+        to: &'a str,
+        topic: Option<&'a str>,
+        png: Vec<u8>,
+        caption: String,
+    ) -> Fut<'a, Result<(), Error>> {
         Box::pin(async move {
             let size = png.len();
             let v = self
@@ -324,7 +389,9 @@ impl ChatChannel for Matrix {
             let uri = v["content_uri"].as_str().ok_or_else(|| unavailable("Matrix"))?;
             let content = json!({ "msgtype": "m.image", "body": caption, "filename": "chart.png",
                                   "url": uri, "info": { "mimetype": "image/png", "size": size } });
-            self.put_event(to, "m.room.message", &content).await.map(|_| ())
+            self.put_event(to, "m.room.message", &in_thread(content, topic))
+                .await
+                .map(|_| ())
         })
     }
 
@@ -408,13 +475,16 @@ mod tests {
     }
 
     #[tokio::test]
-    async fn a_room_that_somebody_else_joined_is_not_read() {
+    async fn a_room_that_somebody_else_joined_is_a_group() {
         let (ada, nova, eve) = ("@ada:x.example", "@nova:x.example", "@eve:x.example");
         let two = homeserver(Some(&[ada, nova])).await;
         let (read, cursor) = two.sync("s1").await.unwrap();
         assert_eq!((read.len(), cursor.as_str()), (1, "s2"));
+        assert!(read[0].at.group.is_none());
+        assert_eq!(read[0].at.sender.as_deref(), Some(ada));
         let three = homeserver(Some(&[ada, nova, eve])).await;
-        assert!(three.sync("s1").await.unwrap().0.is_empty());
+        let (read, _) = three.sync("s1").await.unwrap();
+        assert!(read.len() == 1 && read[0].at.group.is_some());
         // Nobody can say who is there: not read, and later messages still arrive.
         let unknown = homeserver(None).await;
         let (read, cursor) = unknown.sync("s1").await.unwrap();
@@ -448,6 +518,30 @@ mod tests {
             ]
         );
         assert!(got.iter().all(|i| i.from == "!r:x.example"));
+    }
+
+    #[test]
+    fn threads_are_topics_and_mentions_are_seen() {
+        let room = json!({ "timeline": { "events": [
+            { "type": "m.room.message", "event_id": "$2", "sender": "@ada:x.example",
+              "content": { "msgtype": "m.text", "body": "Nova: what now?",
+                           "m.mentions": { "user_ids": ["@nova:x.example"] },
+                           "m.relates_to": { "rel_type": "m.thread", "event_id": "$1" } } },
+            { "type": "m.room.message", "event_id": "$3", "sender": "@ada:x.example",
+              "content": { "msgtype": "m.text", "body": "@nova:x.example !here" } },
+            { "type": "m.room.message", "event_id": "$4", "sender": "@ada:x.example",
+              "content": { "msgtype": "m.text", "body": "hello" } }
+        ] } });
+        let got = parse_room("!r:x.example", &room, "@nova:x.example");
+        let seen: Vec<_> = got.iter().map(|i| i.at.mentioned).collect();
+        assert_eq!(seen, [true, true, false]);
+        let topic = got[0].at.topic.as_ref().unwrap();
+        assert_eq!(topic.id, "$1");
+        assert!(got[1].at.topic.is_none());
+        assert!(matches!(&got[1].kind, Kind::Text { text, .. } if text == "!here"));
+        let answer = in_thread(json!({ "body": "hi" }), Some(&topic.id));
+        assert_eq!(answer["m.relates_to"]["event_id"], "$1");
+        assert_eq!(answer["m.relates_to"]["is_falling_back"], true);
     }
 
     #[test]

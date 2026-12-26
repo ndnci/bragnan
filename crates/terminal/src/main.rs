@@ -157,6 +157,11 @@ enum Cmd {
         #[arg(long)]
         trash: bool,
     },
+    /// Your chat apps, and the groups and topics where your assistant answers you
+    Chats {
+        #[command(subcommand)]
+        action: Option<ChatsCmd>,
+    },
     /// Your tasks
     #[command(args_conflicts_with_subcommands = true)]
     Tasks {
@@ -403,6 +408,25 @@ enum TaskCmd {
     Start { task: String },
     /// It is to do again
     Reopen { task: String },
+}
+
+#[derive(Subcommand)]
+enum ChatsCmd {
+    /// What is answered in a group: everything you write there, or only what mentions your assistant
+    Answer { group: String, what: things::Heard },
+    /// Disconnect a group: nothing is answered there any more
+    Leave {
+        group: String,
+        #[arg(long)]
+        yes: bool,
+    },
+    /// The topic of your memory a group's topic is about; without one, your assistant finds it each time
+    Subject {
+        /// Its ID or its name, as `bragnan chats` shows them
+        place: String,
+        /// One of `bragnan topics`
+        topic: Option<String>,
+    },
 }
 
 #[derive(Subcommand)]
@@ -676,6 +700,14 @@ async fn run(cli: Cli) -> Result<u8> {
             Some(TaskCmd::Done { task }) => things::task_state(c, &task, "done", out).await?,
             Some(TaskCmd::Start { task }) => things::task_state(c, &task, "in_progress", out).await?,
             Some(TaskCmd::Reopen { task }) => things::task_state(c, &task, "todo", out).await?,
+        },
+        Cmd::Chats { action } => match action {
+            None => things::chats(c, out).await?,
+            Some(ChatsCmd::Answer { group, what }) => things::chat_answer(c, &group, what, out).await?,
+            Some(ChatsCmd::Leave { group, yes }) => things::chat_leave(c, &group, yes, out).await?,
+            Some(ChatsCmd::Subject { place, topic }) => {
+                things::chat_subject(c, &place, topic.as_deref(), out).await?;
+            }
         },
         Cmd::Settings { action } => match action {
             None => settings::mine(c, out).await?,

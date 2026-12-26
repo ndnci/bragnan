@@ -6667,6 +6667,38 @@
         "placeholder": "{channel}が指定する形式で",
         "invalid": "{channel}はこの送信先を受け付けません。"
       }
+    },
+    "places": {
+      "title": "グループとトピック",
+      "intro": "各グループとその中の各トピックは、それぞれ独自の会話であり、同じアシスタントと同じメモリを共有します。",
+      "connect": "グループを接続",
+      "add": "{channel} のグループに {address} を追加します。",
+      "addAccount": "{channel} のグループにこのサーバーのアカウントを追加します。",
+      "write": "グループ内で {command} と入力します。",
+      "shows": "グループは数秒以内にここに表示されます。",
+      "hears": {
+        "telegram": "アシスタントに言及せずにそこで回答を得るには、そのボットをグループの管理者にします。",
+        "discord": "アシスタントに言及せずにそこで回答を得るには、このサーバーの管理者がDiscord Developer Portalで「Message Content Intent」をオンにします。"
+      },
+      "everybody": "グループでは、アシスタントはあなただけに回答しますが、そこにいる全員がその回答を読むことができます：あなたのタスク、カレンダー、ファイルも、そこで要求すれば読めます。",
+      "unnamed": "名前のないグループ",
+      "unnamedTopic": "名前のないトピック",
+      "outside": "トピック外",
+      "private": "プライベートチャット内",
+      "since": "{date} に接続",
+      "used": "最終メッセージ {date}",
+      "answers": "アシスタントが回答する内容",
+      "all": "すべてのメッセージ",
+      "allHint": "そこに書いたすべてのもの。",
+      "mention": "メンションされたときのみ",
+      "mentionHint": "メンション、返信、またはコマンドであるもの。",
+      "disconnect": "切断",
+      "disconnectConfirm": "{group} を切断しますか？アシスタントはそこで回答しなくなります。発言はアプリに残ります。",
+      "disconnected": "グループが切断されました。",
+      "subjects": "それぞれがあなたのメモリのどのトピックに関するものか：",
+      "subjectOf": "{topic} のメモリのトピック",
+      "found": "各リクエストに対して見つける",
+      "foundHint": "アシスタントが自動的にトピックを見つけます。"
     }
   },
   "apis": {
@@ -10668,7 +10700,7 @@
       },
       "telegram": {
         "name": "Telegram",
-        "about": "ユーザーがプライベートでメッセージを送信するボット。",
+        "about": "人々がプライベート、グループ、トピックで書き込むボット。",
         "open": "BotFather",
         "steps": [
           "Telegramで@BotFatherに連絡し、/newbotを送信してください。",
@@ -10676,7 +10708,9 @@
         ],
         "bot_token": "ボットトークン",
         "webhook_secret": "Webhookシークレット",
-        "webhook_secretHint": "インターネットからアクセス可能なサーバーの場合のみ：Telegramはこのシークレット（16～256文字の英数字、-、_）で署名されたメッセージを配信します。空の場合、Bragnan自身がTelegramに新しいメッセージを問い合わせます。これはどこでも機能します。"
+        "webhook_secretHint": "インターネットからアクセス可能なサーバーの場合のみ：Telegramはこのシークレット（16～256文字の英数字、-、_）で署名されたメッセージを配信します。空の場合、Bragnan自身がTelegramに新しいメッセージを問い合わせます。これはどこでも機能します。",
+        "topics": "プライベートチャットのトピック",
+        "topicsHint": "ボットとのプライベートチャットでは、人々はトピックを開くことができ、それぞれが独自の会話となり、通知は該当するトピックに届きます。変更しない場合、BotFatherで設定されたままになります。"
       },
       "whatsapp": {
         "name": "WhatsApp",
@@ -10705,9 +10739,10 @@
         "about": "ユーザーがダイレクトメッセージでメッセージを送るボットです。ユーザーはボットと同じサーバーに参加している必要があります。",
         "open": "デベロッパーポータル",
         "steps": [
-          "Discordデベロッパーポータルでアプリケーションを作成し、Botを開いてトークンをここにコピーしてください。",
-          "インストールの下で、ボットを使用するユーザーがいるサーバーにボットを追加します。Discordでは、同じサーバーを共有しているボットにのみメッセージを送信できます。",
-          "BragnanはDiscordへの接続を自身で維持します。インターネットからこのサーバーに到達する必要はありません。"
+          "Discord Developer Portalでアプリケーションを作成し、Botを開いてそのトークンをここにコピーします。",
+          "インストールの下で、使用する人々がいるサーバーにボットを追加します：Discordでは、同じサーバーを共有するボットにのみ書き込むことができます。",
+          "Bragnanは自身でDiscordへの接続を維持します：インターネットからこのサーバーに到達する必要はありません。",
+          "メンションされずにサーバーのチャンネルで回答させるには、Botの下でMessage Content Intentをオンにします。これがないと、そこでメンションされたものだけを読み取ります。"
         ],
         "bot_token": "ボットトークン"
       },
@@ -10716,9 +10751,9 @@
         "about": "ワークスペースのアプリで、ユーザーがメッセージタブにメッセージを送信します。",
         "open": "Slackアプリ",
         "steps": [
-          "Slackでアプリを作成し、ソケットモードをオンにします。生成されたアプリレベルトークン（connections:write）をここにコピーしてください。",
-          "OAuthと権限で、ボットのスコープとしてchat:write、im:history、files:write、users:readを追加し、アプリをインストールしてボットトークンをここにコピーしてください。",
-          "App Homeでメッセージタブをオンにします。イベントサブスクリプションで、ボットをmessage.imに購読します。インタラクティブ機能をオンにします。"
+          "Slackでアプリを作成し、Socket Modeをオンにします：生成されるアプリレベルトークン（connections:write付き）をここにコピーします。",
+          "OAuth & Permissionsで、ボットスコープ chat:write, im:history, files:read, files:write, users:read を追加し、チャンネル用に app_mentions:read, channels:history, groups:history, channels:read, groups:read を追加します。アプリをインストールし、そのボットトークンをここにコピーします。",
+          "App HomeでMessagesタブをオンにします。Event Subscriptionsで、ボットを message.im に購読し、チャンネル用に app_mention, message.channels, message.groups に購読します。Interactivityをオンにします。"
         ],
         "bot_token": "ボットトークン",
         "bot_tokenHint": "xoxb-で始まります。",
