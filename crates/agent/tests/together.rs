@@ -376,6 +376,11 @@ async fn work_handed_over_is_a_request_of_its_own_that_is_not_the_persons_words(
         .unwrap();
     assert!(w.outside(out.subject.unwrap().id.parse().unwrap()).await);
     assert!(!w.outside(hotels).await);
+    let seen = w.tool(trip, OTHER_REQUESTS, json!({})).await.unwrap().content;
+    assert!(
+        !seen.contains("Again") && !seen.contains("Once more"),
+        "the others are not shown words that may come from outside: {seen}"
+    );
 
     let bounded = w
         .start(StartRun {

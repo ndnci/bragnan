@@ -598,14 +598,15 @@ impl Tool for OtherRequests {
                     } else {
                         ""
                     };
-                    let asked = o
-                        .question
-                        .as_deref()
-                        .unwrap_or("(work handed over by another request)");
+                    // Written by a request that read outside content: neither its words nor the title it gave
+                    // them are shown here, where nothing would say so.
+                    let (name, asked) = match o.question.as_deref() {
+                        Some(asked) => (o.name(), asked),
+                        None => ("another request".into(), "(work handed over by another request)"),
+                    };
                     format!(
-                        "- [{}] “{}”: {}{by}, asked {}\n  {}",
+                        "- [{}] “{name}”: {}{by}, asked {}\n  {}",
                         o.id,
-                        o.name(),
                         o.state(),
                         o.created_at.date(),
                         asked.split_whitespace().collect::<Vec<_>>().join(" ")
