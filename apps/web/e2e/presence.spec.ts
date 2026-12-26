@@ -6561,6 +6561,11 @@ test("mcp screen: a server shows its result in a page of its own, kept apart, th
   const box = page.getByRole("textbox", { name: "Message Bragnan" });
   await expect(box).toHaveValue("Book the quiet table by the window");
   await box.fill("");
+
+  // Its page asked the API who is signed in, and the browser said why it was stopped: nothing else is complained of.
+  const stopped = pageErrors.filter((m) => m.includes("/api/v1/me"));
+  expect(stopped.length).toBeGreaterThan(0);
+  pageErrors.splice(0, pageErrors.length, ...pageErrors.filter((m) => !stopped.includes(m)));
 });
 
 test("mcp events: an automation starts from what happens in a connected service", async () => {
