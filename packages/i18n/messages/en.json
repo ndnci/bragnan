@@ -5602,6 +5602,37 @@
       "needsManager": "Nothing installs itself on this server: it takes the manager, which this install does not have.",
       "connectFirst": "Nothing installs itself yet: connect Bragnan to its platform first.",
       "failed": "Bragnan {version} did not install itself, and is not tried again. You can still press Update."
+    },
+    "notes": {
+      "original": "Original",
+      "translation": "Translate",
+      "translationAbout": "Your assistant translates these notes into your language, with your model.",
+      "translationWorking": "Translating…",
+      "summary": "Summarize",
+      "summaryAbout": "Your assistant says what matters in a few lines, with your model.",
+      "summaryWorking": "Summarizing…",
+      "noModel": "This needs a model: add one in My Bragnan, Models.",
+      "failed": "The notes could not be read by the assistant",
+      "byBragnan": "Written by your assistant from the notes of the project, which are the reference."
+    },
+    "versions": {
+      "all": "All versions ({count})",
+      "title": "All versions",
+      "intro": "What each version of Bragnan changed. Press one to read it.",
+      "none": "The list comes with the next check for new versions.",
+      "current": "Installed",
+      "newer": "Available",
+      "beta": "Beta",
+      "ran": "installed here on {day}",
+      "pages": {
+        "first": "First page",
+        "previous": "Previous page",
+        "next": "Next page",
+        "last": "Last page"
+      },
+      "currentInfo": "The version this server runs now.",
+      "newerInfo": "Newer than the version this server runs: you can install it.",
+      "betaInfo": "A version published early, to be tried before everybody gets it."
     }
   },
   "installCount": {
@@ -12609,6 +12640,8 @@
   },
   "message": {
     "options": "Options for this message",
+    "whole": "See the whole message",
+    "yours": "Your request",
     "delete": "Delete",
     "sure": "Delete this request?",
     "about": "Your message, its answer and its steps are deleted for good. What it made, such as files or tasks, and what I remember from it stay.",

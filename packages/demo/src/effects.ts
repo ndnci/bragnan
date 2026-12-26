@@ -526,6 +526,8 @@ export const EFFECTS: Record<string, Effect> = {
   "PUT /api/v1/admin/server/backups": settings("/admin/server", (b, { input }) => {
     b.backups = { ...(isItem(b.backups) ? b.backups : {}), ...input };
   }),
+  // It would be the work of a model.
+  "POST /api/v1/admin/updates/notes": () => REFUSED,
   "PUT /api/v1/admin/updates/checks": settings("/admin/updates", (b, { input }) => {
     b.checks_on = input.on === true;
   }),

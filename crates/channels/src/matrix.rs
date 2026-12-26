@@ -157,9 +157,28 @@ impl Matrix {
         }
         let mut out = Vec::new();
         for (room, data) in v["rooms"]["join"].as_object().into_iter().flatten() {
-            out.extend(parse_room(room, data, &me));
+            let messages = parse_room(room, data, &me);
+            if !messages.is_empty() && self.is_private(room).await? {
+                out.extend(messages);
+            }
         }
         Ok((out, next))
+    }
+
+    /// Whether the room has two people at most, asked each time it has something to read: `/sync` only tells
+    /// the number of its members when it changes, so that a room somebody else joined would pass for a private
+    /// one. A room whose members cannot be known is not read; when the homeserver does not answer, the same
+    /// messages are read again later.
+    async fn is_private(&self, room: &str) -> Result<bool, Error> {
+        let path = format!("/_matrix/client/v3/rooms/{}/joined_members", seg(room));
+        match self.call("GET", &path, |r| r).await {
+            Ok(v) => Ok(v["joined"].as_object().is_some_and(|m| m.len() <= 2)),
+            Err(e) if matches!(e.kind, ErrorKind::Unavailable | ErrorKind::RateLimited) => Err(e),
+            Err(e) => {
+                tracing::info!(error = %e.message, "members of a Matrix room not known, room not read");
+                Ok(false)
+            }
+        }
     }
 
     async fn put_event(&self, room: &str, kind: &str, content: &Value) -> Result<String, Error> {
@@ -183,12 +202,8 @@ fn text_content(rich: &Rich) -> Value {
     c
 }
 
-/// The messages of one joined room for the assistant: only rooms of two people.
-pub fn parse_room(room: &str, data: &Value, me: &str) -> Vec<Inbound> {
-    let members = data["summary"]["m.joined_member_count"].as_i64().unwrap_or(2);
-    if members > 2 {
-        return Vec::new();
-    }
+/// The messages of one joined room for the assistant; [`Matrix::is_private`] says whether they may be read.
+fn parse_room(room: &str, data: &Value, me: &str) -> Vec<Inbound> {
     let mut out = Vec::new();
     for e in data["timeline"]["events"].as_array().into_iter().flatten() {
         let (Some(id), Some(sender)) = (e["event_id"].as_str(), e["sender"].as_str()) else {
@@ -302,12 +317,71 @@ impl ChatChannel for Matrix {
 }
 
 #[cfg(test)]
+#[allow(clippy::unwrap_used)]
 mod tests {
     use super::*;
+    use axum::routing::get;
+    use axum::{Json, Router};
+    use bragnan_core::redact::Secret;
+
+    /// A homeserver where Ada wrote in one room, whose members are these; `/sync` does not say how many they are.
+    async fn homeserver(members: Option<&[&str]>) -> Matrix {
+        let joined: Option<serde_json::Map<String, Value>> =
+            members.map(|m| m.iter().map(|id| ((*id).to_owned(), json!({}))).collect());
+        let app = Router::new()
+            .route(
+                "/_matrix/client/v3/account/whoami",
+                get(|| async { Json(json!({ "user_id": "@nova:x.example" })) }),
+            )
+            .route(
+                "/_matrix/client/v3/sync",
+                get(|| async {
+                    Json(json!({ "next_batch": "s2", "rooms": { "join": { "!r:x.example": {
+                        "summary": {}, "timeline": { "events": [
+                            { "type": "m.room.message", "event_id": "$1", "sender": "@ada:x.example",
+                              "content": { "msgtype": "m.text", "body": "hello" } }
+                        ] } } } } }))
+                }),
+            )
+            .route(
+                "/_matrix/client/v3/rooms/{room}/joined_members",
+                get(move || async move {
+                    match joined {
+                        Some(joined) => (axum::http::StatusCode::OK, Json(json!({ "joined": joined }))),
+                        None => (
+                            axum::http::StatusCode::FORBIDDEN,
+                            Json(json!({ "errcode": "M_FORBIDDEN" })),
+                        ),
+                    }
+                }),
+            );
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let addr = listener.local_addr().unwrap();
+        tokio::spawn(async move { axum::serve(listener, app).await.unwrap() });
+        Matrix::new(&MatrixConfig {
+            homeserver_url: format!("http://{addr}"),
+            access_token: Secret::new("token".into()),
+        })
+        .unwrap()
+    }
+
+    #[tokio::test]
+    async fn a_room_that_somebody_else_joined_is_not_read() {
+        let (ada, nova, eve) = ("@ada:x.example", "@nova:x.example", "@eve:x.example");
+        let two = homeserver(Some(&[ada, nova])).await;
+        let (read, cursor) = two.sync("s1").await.unwrap();
+        assert_eq!((read.len(), cursor.as_str()), (1, "s2"));
+        let three = homeserver(Some(&[ada, nova, eve])).await;
+        assert!(three.sync("s1").await.unwrap().0.is_empty());
+        // Nobody can say who is there: not read, and later messages still arrive.
+        let unknown = homeserver(None).await;
+        let (read, cursor) = unknown.sync("s1").await.unwrap();
+        assert_eq!((read.len(), cursor.as_str()), (0, "s2"));
+    }
 
     #[test]
-    fn a_room_of_two_is_read_and_encryption_is_said() {
-        let room = json!({ "summary": { "m.joined_member_count": 2 }, "timeline": { "events": [
+    fn messages_are_read_and_encryption_is_said() {
+        let room = json!({ "timeline": { "events": [
             { "type": "m.room.message", "event_id": "$1", "sender": "@ada:x.example",
               "content": { "msgtype": "m.text", "body": "link ABCD2345" } },
             { "type": "m.room.message", "event_id": "$2", "sender": "@nova:x.example",
@@ -332,9 +406,6 @@ mod tests {
             ]
         );
         assert!(got.iter().all(|i| i.from == "!r:x.example"));
-        let mut crowded = room.clone();
-        crowded["summary"]["m.joined_member_count"] = json!(3);
-        assert!(parse_room("!r:x.example", &crowded, "@nova:x.example").is_empty());
     }
 
     #[test]

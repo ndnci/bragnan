@@ -5602,6 +5602,37 @@
       "needsManager": "Mikään ei asennu itsestään tälle palvelimelle: se tarvitsee hallinnan, jota tällä asennuksella ei ole.",
       "connectFirst": "Mikään ei asennu vielä: yhdistä Bragnan ensin alustaansa.",
       "failed": "Bragnan {version} ei asentunut itsestään, eikä sitä yritetä uudelleen. Voit silti painaa Päivitä."
+    },
+    "notes": {
+      "original": "Alkuperäinen",
+      "translation": "Käännä",
+      "translationAbout": "Avustajasi kääntää nämä muistiinpanot kielellesi omalla mallillasi.",
+      "translationWorking": "Käännetään…",
+      "summary": "Tiivistä",
+      "summaryAbout": "Avustajasi kertoo olennaisen muutamalla rivillä omalla mallillasi.",
+      "summaryWorking": "Tiivistetään…",
+      "noModel": "Tämä vaatii mallin: lisää yksi kohtaan Oma Bragnan, Mallit.",
+      "failed": "Avustaja ei pystynyt lukemaan muistiinpanoja",
+      "byBragnan": "Avustajasi kirjoittama projektin muistiinpanoista, jotka ovat viite."
+    },
+    "versions": {
+      "all": "Kaikki versiot ({count})",
+      "title": "Kaikki versiot",
+      "intro": "Mitä kukin Bragnanin versio muutti. Paina yhtä lukeaksesi sen.",
+      "none": "Lista tulee seuraavan uusien versioiden tarkistuksen yhteydessä.",
+      "current": "Asennettu",
+      "newer": "Saatavilla",
+      "beta": "Beta",
+      "ran": "asennettu tänne {day}",
+      "pages": {
+        "first": "Ensimmäinen sivu",
+        "previous": "Edellinen sivu",
+        "next": "Seuraava sivu",
+        "last": "Viimeinen sivu"
+      },
+      "currentInfo": "Tämän palvelimen nykyinen versio.",
+      "newerInfo": "Uudempi kuin tämän palvelimen versio: voit asentaa sen.",
+      "betaInfo": "Varhain julkaistu versio, jota voi kokeilla ennen kuin kaikki saavat sen."
     }
   },
   "installCount": {
@@ -12609,6 +12640,8 @@
   },
   "message": {
     "options": "Tämän viestin asetukset",
+    "whole": "Näe koko viesti",
+    "yours": "Pyyntösi",
     "delete": "Poista",
     "sure": "Poistetaanko tämä pyyntö?",
     "about": "Viestisi, sen vastaus ja sen vaiheet poistetaan lopullisesti. Mitä se loi, kuten tiedostot tai tehtävät, ja mitä muistan siitä, säilyvät.",

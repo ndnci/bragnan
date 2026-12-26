@@ -313,3 +313,82 @@ async fn an_administrator_switches_the_checks_off_and_on() {
             .unwrap();
     assert_eq!(audited, 2);
 }
+
+#[tokio::test]
+async fn every_version_can_be_read_with_what_ran_here() {
+    let (db, app, ada, bob) = instance(true).await;
+    let release = |version: &str, channel: &str| {
+        json!({ "version": version, "channel": channel, "date": "2026-01-01",
+                "notes": { "en": format!("### New\n- What {version} brings.") }, "images": {}, "url": null,
+                "bundle": null, "rollback": "safe", "breaking": false })
+    };
+    let mut all = vec![release("99.0.0", "stable"), release("98.0.0-beta.1", "beta")];
+    all.push(release(env!("CARGO_PKG_VERSION"), "stable"));
+    all.extend((0..12).rev().map(|n| release(&format!("0.0.{n}"), "stable")));
+    sqlx::query("UPDATE update_status SET published = $1")
+        .bind(Value::Array(all))
+        .execute(db.system())
+        .await
+        .unwrap();
+    sqlx::query("INSERT INTO instance_versions (version) VALUES ('0.0.11'), ($1)")
+        .bind(env!("CARGO_PKG_VERSION"))
+        .execute(db.system())
+        .await
+        .unwrap();
+    let page = async |n: u32| -> Value {
+        let (s, _, body) = call(
+            &app,
+            get(&format!("/api/v1/admin/updates/history?page={n}"), &ada),
+        )
+        .await;
+        assert_eq!(s, StatusCode::OK, "{body}");
+        serde_json::from_str(&body).unwrap()
+    };
+    let first = page(1).await;
+    // The beta version is not for this instance.
+    assert_eq!(
+        (first["total"].as_u64(), first["pages"].as_u64()),
+        (Some(14), Some(2))
+    );
+    let of = |v: &Value| {
+        (
+            v["release"]["version"].as_str().unwrap().to_owned(),
+            v["state"].as_str().unwrap().to_owned(),
+            v["first_ran_at"].is_string(),
+        )
+    };
+    let versions = first["versions"].as_array().unwrap();
+    assert_eq!(versions.len(), 10);
+    assert_eq!(of(&versions[0]), ("99.0.0".into(), "newer".into(), false));
+    assert_eq!(
+        of(&versions[1]),
+        (env!("CARGO_PKG_VERSION").into(), "current".into(), true)
+    );
+    assert_eq!(of(&versions[2]), ("0.0.11".into(), "older".into(), true));
+    assert_eq!(of(&versions[3]), ("0.0.10".into(), "older".into(), false));
+    // Past the end, the last page.
+    assert_eq!(page(9).await["versions"].as_array().unwrap().len(), 4);
+    let (s, _, _) = call(&app, get("/api/v1/admin/updates/history", &bob)).await;
+    assert_eq!(s, StatusCode::FORBIDDEN);
+
+    // Its notes are read by the assistant from the list, whatever the screen has.
+    let ask = |version: &str, who: &(String, String)| {
+        let body = json!({ "version": version, "wanted": "summary" });
+        req("POST", "/api/v1/admin/updates/notes", who, body)
+    };
+    let (s, _, body) = call(&app, ask("0.0.3", &ada)).await;
+    assert_eq!(s, StatusCode::CREATED, "{body}");
+    let (text, purpose, private): (String, String, String) = sqlx::query_as(
+        "SELECT m.content, r.purpose, c.private FROM runs r JOIN messages m ON m.id = r.input_message_id
+         JOIN conversations c ON c.id = r.conversation_id",
+    )
+    .fetch_one(db.system())
+    .await
+    .unwrap();
+    assert_eq!(text, "### New\n- What 0.0.3 brings.");
+    assert_eq!((purpose.as_str(), private.as_str()), ("notes_summary", "blank"));
+    let (s, _, _) = call(&app, ask("0.0.99", &ada)).await;
+    assert_eq!(s, StatusCode::NOT_FOUND);
+    let (s, _, _) = call(&app, ask("0.0.3", &bob)).await;
+    assert_eq!(s, StatusCode::FORBIDDEN);
+}

@@ -183,7 +183,8 @@ no buttons: questions are numbered.
 
 The assistant has no encryption keys: in an encrypted room it answers that it cannot read it. A
 homeserver that encrypts every new room (`encryption_enabled_by_default_for_room_type` in Synapse)
-cannot be used. Rooms of more than two people are ignored. Matrix has no buttons: questions are
+cannot be used. Rooms of more than two people are ignored, also when somebody
+joins later: who is there is asked each time a message arrives. Matrix has no buttons: questions are
 numbered, and the question is edited to show what was chosen.
 
 ## Microsoft Teams
