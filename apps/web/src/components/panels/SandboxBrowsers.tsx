@@ -1,7 +1,7 @@
 "use client";
 
 import { Alert, Button, Loader, Radio, Switch } from "@mantine/core";
-import { IconAlertTriangle, IconInfoCircle } from "@tabler/icons-react";
+import { IconAlertTriangle, IconDeviceDesktop, IconInfoCircle, IconWorldSearch } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useId, useState } from "react";
 import {
@@ -12,8 +12,11 @@ import {
   useSaveInstanceSetting,
   useTrySandboxBrowser,
 } from "@/lib/api";
+import type { Brand } from "@/lib/brandLogos";
 import { confirmAction } from "@/lib/confirm";
+import { BrandLogo } from "../BrandLogo";
 import { DisabledReason, InfoBadge } from "../Explain";
+import { Select } from "../Select";
 import { useSizes } from "./localModels/Rating";
 import { OptionForm } from "./options/OptionForm";
 import { useNotify } from "./ui";
@@ -23,6 +26,19 @@ const AUTO = "auto";
 const KNOWN = ["full", "light", "chrome", "text", "own"] as const;
 type Known = (typeof KNOWN)[number];
 const known = (id: string): id is Known => (KNOWN as readonly string[]).includes(id);
+
+/** The program each one is, by its logo; somebody's own may be any. */
+const LOGOS: Record<Exclude<Known, "own">, Brand> = {
+  full: "chromium",
+  light: "chromium",
+  chrome: "chrome",
+  text: "lightpanda",
+};
+
+function Logo({ id }: { id: Known }) {
+  if (id === "own") return <IconDeviceDesktop size={18} aria-hidden="true" className="shrink-0" />;
+  return <BrandLogo brand={LOGOS[id]} />;
+}
 
 /** Which browser the assistant has (ADR-0153): what each one can do, takes and lacks. */
 export function SandboxBrowsers({ browsers }: { browsers: SandboxBrowser[] }) {
@@ -36,6 +52,7 @@ export function SandboxBrowsers({ browsers }: { browsers: SandboxBrowser[] }) {
   const unit = settings.find((u) => u.id === "browser_engine");
   const own = settings.find((u) => u.id === "own_browser");
   const camouflage = settings.find((u) => u.id === "browser_camouflage");
+  const helpers = settings.find((u) => u.id === "helpers_browser");
   /** The address of one's own browser is being written: to use it once it is there, or only to change it. */
   const [writing, setWriting] = useState<"use" | "change" | null>(null);
   const shown = browsers.filter((b) => known(b.id));
@@ -128,6 +145,7 @@ export function SandboxBrowsers({ browsers }: { browsers: SandboxBrowser[] }) {
         onSaved={() => writing === "use" && take("own")}
         onClose={() => setWriting(null)}
       />
+      {helpers && <Helpers setting={helpers} browsers={shown} />}
       {camouflage && <Camouflage setting={camouflage} used={shown.find((b) => b.used)} />}
       <Try ready={shown.some((b) => b.used && b.image.state === "ready")} />
     </section>
@@ -159,7 +177,12 @@ function Choice({
           className="min-w-0 flex-[1_1_260px]"
           value={b.id}
           disabled={busy}
-          label={names(`engine_${id}`)}
+          label={
+            <span className="flex items-center gap-2">
+              <Logo id={id} />
+              {names(`engine_${id}`)}
+            </span>
+          }
           description={t(`about.${id}`)}
         />
         <div className="flex flex-wrap items-center gap-2">
@@ -171,6 +194,11 @@ function Choice({
           {b.used && (
             <InfoBadge info={t("usedInfo")} size="sm" color="accent" variant="outline">
               {t("used")}
+            </InfoBadge>
+          )}
+          {b.helpers && (
+            <InfoBadge info={t("helpersInfo")} size="sm" color="gray" variant="outline">
+              {t("helpers")}
             </InfoBadge>
           )}
         </div>
@@ -194,13 +222,59 @@ function Choice({
           )}
         </div>
       )}
-      {b.used && b.image.state === "downloading" && (
+      {(b.used || b.helpers) && b.image.state === "downloading" && (
         <p className="m-0 flex items-center gap-2 ps-8 text-xs text-muted" role="status">
           <Loader size="xs" />
           {t(b.made_here ? "making" : "downloading")}
         </p>
       )}
     </div>
+  );
+}
+
+const HELPERS = ["text", "light", "same"] as const;
+
+/** The browser of the helpers of a request (ADR-0161): several work side by side, so theirs takes less. */
+function Helpers({ setting, browsers }: { setting: InstanceSetting; browsers: SandboxBrowser[] }) {
+  const t = useTranslations("settings.sandbox.browsers");
+  const names = useTranslations("options.units.helpers_browser");
+  const { bytes } = useSizes();
+  const notify = useNotify();
+  const save = useSaveInstanceSetting();
+  const own = browsers.some((b) => b.id === "own" && b.used);
+  const takes = (id: string) => {
+    const b = browsers.find((x) => x.id === id);
+    return b && t("memory", { memory: bytes(b.memory_mb * 2 ** 20) });
+  };
+  return (
+    <DisabledReason className="max-w-xl" reason={own ? t("helpersOwn") : null}>
+      <Select
+        label={names("name")}
+        description={names("about")}
+        value={own ? "same" : setting.fields[0]?.value || "text"}
+        disabled={own || save.isPending}
+        allowDeselect={false}
+        data={HELPERS.map((id) => ({
+          value: id,
+          label: names(`engine_${id}`),
+          hint: [id === "text" && t("recommended"), id === "same" ? t("helpersSame") : takes(id)]
+            .filter(Boolean)
+            .join(" · "),
+          icon:
+            id === "same" ? (
+              <IconWorldSearch size={18} aria-hidden="true" />
+            ) : (
+              <BrandLogo brand={LOGOS[id]} />
+            ),
+        }))}
+        onChange={(engine) =>
+          save.mutate(
+            { unit: setting.id, values: { engine } },
+            { onSuccess: () => notify.saved(), onError: notify.error },
+          )
+        }
+      />
+    </DisabledReason>
   );
 }
 

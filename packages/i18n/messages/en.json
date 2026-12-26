@@ -986,7 +986,7 @@
         "failed": "The browser's image could not be downloaded: {error}. Turn the option off and on to try again."
       },
       "browsers": {
-        "intro": "Only the one you choose stays on the server. The new one is brought first, then the old one is removed.",
+        "intro": "Only the one you choose stays on the server, with the one of the helpers. The new one is brought first, then the old one is removed.",
         "autoNow": "Here: {name}.",
         "about": {
           "full": "The most accepted by sites. You can watch it live and take over, to sign in for example.",
@@ -999,6 +999,10 @@
         "recommendedInfo": "The one that fits the memory of this server.",
         "used": "In use",
         "usedInfo": "The one the assistant opens pages with.",
+        "helpers": "Helpers",
+        "helpersInfo": "The one the helpers of a big request open pages with. A page they cannot use with it goes back to the assistant.",
+        "helpersSame": "Each helper then takes as much memory as the assistant.",
+        "helpersOwn": "With your own browser, helpers use it too: no page goes out by this server instead.",
         "memory": "up to {memory} of memory",
         "disk": "{disk} of disk",
         "downloading": "Downloading its image…",
@@ -8383,7 +8387,8 @@
     "open": "Run the setup assistant",
     "why": {
       "search": "To look things up, your assistant needs a search service. SearXNG runs on this server, without an account or a key; the others ask for one.",
-      "memory": "Your assistant finds what it remembers by its words. With a small model that runs on this server, it also finds it by meaning: “my landlord” finds “the owner of the flat”."
+      "memory": "Your assistant finds what it remembers by its words. With a small model that runs on this server, it also finds it by meaning: “my landlord” finds “the owner of the flat”.",
+      "browser": "With a browser, your assistant opens pages, fills in forms and signs in for you, while you watch if you like. For big requests, its helpers have a lighter one."
     },
     "recommend": {
       "comfortable": {
@@ -11238,6 +11243,8 @@
     "listHint": "One per line.",
     "noLimit": "0 means no limit.",
     "range": "Between {min} and {max}.",
+    "suits": "Recommended for this server: {value}.",
+    "overSuits": "This server may slow down: for its memory and its processors, {value} is recommended.",
     "default": "Default: {value}.",
     "errors": {
       "required": "Fill this in.",
@@ -12010,11 +12017,19 @@
         "about": "The browser the assistant opens web pages with. The others are not kept on the server.",
         "engine": "Browser",
         "engine_auto": "Automatic: the one recommended for this server",
-        "engine_full": "Complete browser",
-        "engine_light": "Light browser",
+        "engine_full": "Complete browser (Chromium)",
+        "engine_light": "Light browser (Chromium)",
         "engine_chrome": "Google Chrome",
-        "engine_text": "Text only",
+        "engine_text": "Text only (Lightpanda)",
         "engine_own": "Your own browser"
+      },
+      "helpers_browser": {
+        "name": "Browser of the helpers",
+        "about": "For big requests, the assistant hands parts of the work to helpers that search and read side by side. A light browser each keeps the server at ease.",
+        "engine": "Browser",
+        "engine_text": "Text only (Lightpanda)",
+        "engine_light": "Light browser (Chromium)",
+        "engine_same": "The same as the assistant"
       },
       "own_browser": {
         "name": "Your own browser",

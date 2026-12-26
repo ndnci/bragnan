@@ -986,7 +986,7 @@
         "failed": "Webbläsarens avbildning kunde inte laddas ner: {error}. Stäng av och sätt på alternativet för att försöka igen."
       },
       "browsers": {
-        "intro": "Endast den du väljer finns kvar på servern. Den nya hämtas först, sedan tas den gamla bort.",
+        "intro": "Endast den du väljer stannar på servern, tillsammans med den från hjälparna. Den nya tas först, sedan tas den gamla bort.",
         "autoNow": "Här: {name}.",
         "about": {
           "full": "Mest accepterad av webbplatser. Du kan se den live och ta över, till exempel för att logga in.",
@@ -999,6 +999,10 @@
         "recommendedInfo": "Den som passar minnet på denna server.",
         "used": "Används",
         "usedInfo": "Den som assistenten öppnar sidor med.",
+        "helpers": "Hjälpare",
+        "helpersInfo": "Den som hjälparna för en stor förfrågan öppnar sidor med. En sida de inte kan använda med den går tillbaka till assistenten.",
+        "helpersSame": "Varje hjälpare tar då lika mycket minne som assistenten.",
+        "helpersOwn": "Med din egen webbläsare använder hjälparna den också: ingen sida går ut via denna server istället.",
         "memory": "upp till {memory} minne",
         "disk": "{disk} diskutrymme",
         "downloading": "Laddar ner dess avbildning…",
@@ -8383,7 +8387,8 @@
     "open": "Kör konfigurationsassistenten",
     "why": {
       "search": "För att slå upp saker behöver din assistent en söktjänst. SearXNG körs på denna server, utan konto eller nyckel; de andra kräver en.",
-      "memory": "Din assistent hittar det den minns genom sina ord. Med en liten modell som körs på denna server hittar den det också genom betydelse: 'min hyresvärd' hittar 'ägaren av lägenheten'."
+      "memory": "Din assistent hittar det den minns genom sina ord. Med en liten modell som körs på denna server hittar den det också genom betydelse: 'min hyresvärd' hittar 'ägaren av lägenheten'.",
+      "browser": "Med en webbläsare öppnar din assistent sidor, fyller i formulär och loggar in åt dig, medan du tittar på om du vill. För stora förfrågningar har dess hjälpare en lättare."
     },
     "recommend": {
       "comfortable": {
@@ -11238,6 +11243,8 @@
     "listHint": "En per rad.",
     "noLimit": "0 betyder ingen gräns.",
     "range": "Mellan {min} och {max}.",
+    "suits": "Rekommenderas för denna server: {value}.",
+    "overSuits": "Denna server kan bli långsammare: för dess minne och processorer rekommenderas {value}.",
     "default": "Standard: {value}.",
     "errors": {
       "required": "Fyll i detta.",
@@ -12010,11 +12017,19 @@
         "about": "Webbläsaren som assistenten öppnar webbsidor med. De andra sparas inte på servern.",
         "engine": "Webbläsare",
         "engine_auto": "Automatisk: den som rekommenderas för denna server",
-        "engine_full": "Fullständig webbläsare",
-        "engine_light": "Lätt webbläsare",
+        "engine_full": "Fullständig webbläsare (Chromium)",
+        "engine_light": "Lätt webbläsare (Chromium)",
         "engine_chrome": "Google Chrome",
-        "engine_text": "Endast text",
+        "engine_text": "Endast text (Lightpanda)",
         "engine_own": "Din egen webbläsare"
+      },
+      "helpers_browser": {
+        "name": "Hjälparnas webbläsare",
+        "about": "För stora förfrågningar överlämnar assistenten delar av arbetet till hjälpare som söker och läser sida vid sida. En lätt webbläsare per hjälpare håller servern lugn.",
+        "engine": "Webbläsare",
+        "engine_text": "Endast text (Lightpanda)",
+        "engine_light": "Lätt webbläsare (Chromium)",
+        "engine_same": "Samma som assistenten"
       },
       "own_browser": {
         "name": "Din egen webbläsare",

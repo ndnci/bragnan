@@ -986,7 +986,7 @@
         "failed": "Browserens image kunne ikke downloades: {error}. Slå indstillingen fra og til for at prøve igen."
       },
       "browsers": {
-        "intro": "Kun den, du vælger, bliver på serveren. Den nye hentes først, derefter fjernes den gamle.",
+        "intro": "Kun den, du vælger, forbliver på serveren sammen med hjælpernes. Den nye bringes først, derefter fjernes den gamle.",
         "autoNow": "Her: {name}.",
         "about": {
           "full": "Den mest accepterede af websteder. Du kan se den live og overtage den for f.eks. at logge ind.",
@@ -999,6 +999,10 @@
         "recommendedInfo": "Den, der passer til denne servers hukommelse.",
         "used": "I brug",
         "usedInfo": "Den, som assistenten åbner sider med.",
+        "helpers": "Hjælpere",
+        "helpersInfo": "Den browser, som hjælperne for en stor anmodning åbner sider med. En side, de ikke kan bruge med den, går tilbage til assistenten.",
+        "helpersSame": "Hver hjælper tager derefter lige så meget hukommelse som assistenten.",
+        "helpersOwn": "Med din egen browser bruger hjælperne også den: ingen side går ud via denne server i stedet.",
         "memory": "op til {memory} hukommelse",
         "disk": "{disk} diskplads",
         "downloading": "Downloader dets billede…",
@@ -8383,7 +8387,8 @@
     "open": "Kør opsætningsassistenten",
     "why": {
       "search": "For at slå ting op, har din assistent brug for en søgetjeneste. SearXNG kører på denne server uden konto eller nøgle; de andre kræver en.",
-      "memory": "Din assistent finder, hvad den husker, via ord. Med en lille model, der kører på denne server, finder den det også via betydning: 'min udlejer' finder 'ejeren af lejligheden'."
+      "memory": "Din assistent finder, hvad den husker, via ord. Med en lille model, der kører på denne server, finder den det også via betydning: 'min udlejer' finder 'ejeren af lejligheden'.",
+      "browser": "Med en browser åbner din assistent sider, udfylder formularer og logger ind for dig, mens du kan se med, hvis du vil. For store anmodninger har dens hjælpere en lettere en."
     },
     "recommend": {
       "comfortable": {
@@ -11238,6 +11243,8 @@
     "listHint": "En pr. linje.",
     "noLimit": "0 betyder ingen grænse.",
     "range": "Mellem {min} og {max}.",
+    "suits": "Anbefalet til denne server: {value}.",
+    "overSuits": "Denne server kan blive langsommere: for dens hukommelse og processorer anbefales {value}.",
     "default": "Standard: {value}.",
     "errors": {
       "required": "Udfyld dette.",
@@ -12010,11 +12017,19 @@
         "about": "Browseren, som assistenten åbner websider med. De andre opbevares ikke på serveren.",
         "engine": "Browser",
         "engine_auto": "Automatisk: den anbefalede til denne server",
-        "engine_full": "Fuld browser",
-        "engine_light": "Let browser",
+        "engine_full": "Fuld browser (Chromium)",
+        "engine_light": "Let browser (Chromium)",
         "engine_chrome": "Google Chrome",
-        "engine_text": "Kun tekst",
+        "engine_text": "Kun tekst (Lightpanda)",
         "engine_own": "Din egen browser"
+      },
+      "helpers_browser": {
+        "name": "Hjælpernes browser",
+        "about": "For store anmodninger overdrager assistenten dele af arbejdet til hjælpere, der søger og læser side om side. En let browser til hver holder serveren i ro.",
+        "engine": "Browser",
+        "engine_text": "Kun tekst (Lightpanda)",
+        "engine_light": "Let browser (Chromium)",
+        "engine_same": "Samme som assistenten"
       },
       "own_browser": {
         "name": "Din egen browser",

@@ -683,9 +683,17 @@ async fn a_browser_closes_with_its_request() {
         },
         run.id,
     );
-    assert!(open(third_id).await.is_err(), "two browsers at most");
-    runs::cancel(&db, ada, waiting_id).await.unwrap();
-    open(third_id).await.unwrap();
+    let place = async |light| sessions::take_place(&db, ada, third_id, light).await.unwrap();
+    assert!(!place(false).await, "two browsers at most");
+    assert!(place(true).await, "those of helpers are counted apart");
+    sessions::give_back(&db, ada, third_id).await.unwrap();
+    assert!(session(third_id).await.is_none(), "nothing started");
+    // It waits, instead of failing.
+    let (opened, ()) = tokio::join!(open(third_id), async {
+        tokio::time::sleep(std::time::Duration::from_secs(3)).await;
+        runs::cancel(&db, ada, waiting_id).await.unwrap();
+    });
+    opened.unwrap();
     assert!(session(waiting_id).await.is_none(), "its request was stopped");
 
     // Its own request ends: the browser is gone, at the controller as well.
@@ -858,5 +866,96 @@ async fn a_site_remembers_the_person_until_they_say_no() {
     tx.commit().await.unwrap();
     visit(ada, "/signin", false).await;
     assert!(kept(ada).await.is_empty());
+    let _ = std::fs::remove_dir_all(storage);
+}
+
+/// Helpers that start side by side do not have more browsers than there are places (ADR-0161).
+#[tokio::test]
+async fn places_taken_at_the_same_moment_are_counted_one_by_one() {
+    let db = fresh_db().await;
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let mut asking = Vec::new();
+    for _ in 0..5 {
+        let (run, _) = runs::start(
+            &db,
+            ada,
+            runs::StartRun {
+                text: "Hello".into(),
+                new_topic: true,
+                ..Default::default()
+            },
+        )
+        .await
+        .unwrap();
+        let db = db.clone();
+        asking.push(tokio::spawn(async move {
+            sessions::take_place(&db, ada, run.id, true).await.unwrap()
+        }));
+    }
+    let mut taken = 0;
+    for one in asking {
+        taken += i64::from(one.await.unwrap());
+    }
+    assert_eq!(taken, sessions::PER_PERSON);
+}
+
+/// A helper has a light browser of its own while its request keeps the complete one (ADR-0161), and is told to give back
+/// what that one cannot do.
+#[tokio::test]
+async fn a_helper_reads_with_a_light_browser() {
+    let _one = ONE_AT_A_TIME.lock().await;
+    let db = fresh_db().await;
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let port = origin().await;
+    let egress = Egress {
+        rules: Arc::new(bragnan_net::proxy::Rules::parse("", &format!("localhost:{port}")).unwrap()),
+        container: None,
+        subnets: Default::default(),
+    };
+    let others = vec![("text", bragnan_sandbox::testing::browser_text_image().await)];
+    let full = bragnan_sandbox::testing::browser_full_image().await;
+    let (client, _, _docker) =
+        bragnan_sandbox::testing::controller_with_browsers(128, Some(egress), Some((full, others))).await;
+    let storage = std::env::temp_dir().join(format!("bragnan-browser-{}", Uuid::now_v7()));
+    let registry = Registry::builtin().with_browser(Some(BrowserAccess {
+        client: client.with_internet(true).with_browser(true).with_helpers("text"),
+        stores: Stores::new(env(), storage.clone()),
+        limits: Limits {
+            default_quota: None,
+            scanning: false,
+        },
+    }));
+    let request = run_job(&db, ada, "Compare these pages").await.run_id;
+    let helper = run_job(&db, ada, "Read this page").await.run_id;
+    bragnan_db::sqlx::query("UPDATE runs SET parent_run_id = $2, depth = 1 WHERE id = $1")
+        .bind(helper)
+        .bind(request)
+        .execute(db.system())
+        .await
+        .unwrap();
+    let call = |run: Uuid, name: &'static str, args: Value| {
+        let (tool, c) = (registry.get(name).unwrap().clone(), ctx(&db, ada, run));
+        async move { tool.call(c, args).await }
+    };
+    let page = json!({ "url": format!("http://localhost:{port}/") });
+    call(request, browser::OPEN, page.clone()).await.unwrap();
+    call(helper, browser::OPEN, page).await.unwrap();
+    let mut tx = db.scoped(ada).await.unwrap();
+    assert!(!sessions::get(&mut tx, request).await.unwrap().unwrap().light);
+    assert!(sessions::get(&mut tx, helper).await.unwrap().unwrap().light);
+    drop(tx);
+    let read = |run| call(run, browser::READ, json!({ "mode": "text" }));
+    let (theirs, own) = (read(helper).await.unwrap(), read(request).await.unwrap());
+    assert!(theirs.content.contains("page content") && own.content.contains("page content"));
+
+    call(request, browser::SCREENSHOT, json!({})).await.unwrap();
+    let refused = call(helper, browser::SCREENSHOT, json!({})).await.unwrap_err();
+    assert!(
+        format!("{refused:?}").contains("give this page back"),
+        "{refused:?}"
+    );
+    for run in [request, helper] {
+        call(run, browser::CLOSE, json!({})).await.unwrap();
+    }
     let _ = std::fs::remove_dir_all(storage);
 }

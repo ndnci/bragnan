@@ -14666,6 +14666,11 @@ export interface components {
              */
             min?: number | null;
             name: string;
+            /**
+             * Format: double
+             * @description The number that suits this server, where its size matters: more is accepted.
+             */
+            recommended?: number | null;
             required: boolean;
             /** @description For a secret: one is set. */
             set: boolean;
@@ -18258,6 +18263,8 @@ export interface components {
             disk_mb: number;
             /** @description Pages can be watched, photographed and taken over. */
             draws: boolean;
+            /** @description The one the helpers of a request have, when it is not that of their request (ADR-0161). */
+            helpers: boolean;
             /** @description `full`, `light`, `chrome`, `text` or `own`. */
             id: string;
             image: components["schemas"]["SandboxBuildImage"];

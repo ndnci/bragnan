@@ -75,6 +75,7 @@ export const OPTION_CARDS = {
   // Shown by SandboxLimits and SandboxBrowsers, with what the server recommends.
   sandbox: [
     "browser_engine",
+    "helpers_browser",
     "own_browser",
     "browser_camouflage",
     "sandbox_programs",

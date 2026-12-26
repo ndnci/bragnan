@@ -788,9 +788,13 @@ export function versionOf(agent) {
 /** How many times an address is asked again because of the page that failed before it. */
 const PAST_ERRORS = 2;
 
+/** What Playwright says when an error page, or the same address once more, takes the place of what is opened. */
+const OVERTAKEN = /Navigation to "([^"]*)" is interrupted by another navigation to "(?:chrome-error:|\1")/;
+
 /**
  * Opens an address, also right after one that failed: the error page the browser shows for the first may still be on its
- * way, and takes the place of the second. Only that is tried again, a few times.
+ * way, and takes the place of the second. So does the browser's own second try at the same address. Only that is tried
+ * again, a few times.
  * @template T
  * @param {() => Promise<T>} open
  * @returns {Promise<T>}
@@ -800,7 +804,7 @@ export async function pastTheErrorPage(open) {
     try {
       return await open();
     } catch (e) {
-      if (left === 0 || !/interrupted by another navigation to "chrome-error:/.test(String(e))) throw e;
+      if (left === 0 || !OVERTAKEN.test(String(e))) throw e;
     }
   }
 }

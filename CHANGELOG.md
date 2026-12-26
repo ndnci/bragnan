@@ -6,7 +6,14 @@ its Conventional Commits.
 
 ## Unreleased
 
-Nothing yet.
+### The assistant's browser
+- **A light browser for its helpers.** For a big request, the assistant hands parts of the work to helpers that read side by side.
+  Each now opens pages with Lightpanda, which takes about 300 MB of memory instead of 1 GB. Choose another one, or the same as the
+  assistant, in **Administration → Instance → Code sandbox**; the installer and the first visit ask too. A page it cannot use goes back
+  to the assistant's own browser. It takes 0.35 GB of disk, downloaded only where the browser is on.
+- A request that finds every browser taken waits for one, instead of failing at once.
+- The browsers of the list have their logos and say which program they are.
+- **Deep research** says how many helpers at once suit your server, and accepts up to 50.
 
 ## 0.14.0 — 2026-12-26
 

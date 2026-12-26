@@ -165,7 +165,7 @@ impl Unit {
             | "push_contact" | "backups" | "model_retries" | "model_failover" | "learning" | "topics"
             | "private_hours" | "private_listed" | "wake_phrase" | "request_limits" | "research"
             | "thinking" | "papers" | "mobile_push" | "sandbox_programs" | "sandbox_workshops"
-            | "sandbox_builds" | "browser_engine" | "home_layout" => Accept::Apply,
+            | "sandbox_builds" | "browser_engine" | "home_layout" | "helpers_browser" => Accept::Apply,
             _ => Accept::Screen,
         }
     }
@@ -921,7 +921,7 @@ pub const UNITS: &[Unit] = &[
             field("ktokens", "BRAGNAN_RESEARCH_KTOKENS", number(50, 1_000_000)).or("4000"),
             field("minutes", "BRAGNAN_RESEARCH_MINUTES", number(5, 10_080)).or("120"),
             field("helpers", "BRAGNAN_RESEARCH_HELPERS", number(0, 200)).or("20"),
-            field("at_once", "BRAGNAN_RESEARCH_HELPERS_AT_ONCE", number(1, 16)).or("4"),
+            field("at_once", "BRAGNAN_RESEARCH_HELPERS_AT_ONCE", number(1, 50)).or("4"),
         ],
     ),
     // Whether people may choose how much a request thinks (ADR-0170).
@@ -1151,6 +1151,17 @@ pub const UNITS: &[Unit] = &[
             Kind::Choice(bragnan_core::browser_engines::CHOICES),
         )
         .or(bragnan_core::browser_engines::AUTO)],
+    ),
+    // The one of the helpers of a request (ADR-0161).
+    alone(
+        "helpers_browser",
+        Group::Limits,
+        &[field(
+            "engine",
+            "BRAGNAN_SANDBOX_HELPERS_BROWSER",
+            Kind::Choice(bragnan_core::browser_engines::FOR_HELPERS),
+        )
+        .or(bragnan_core::browser_engines::HELPERS)],
     ),
     // Where somebody's own one is (ADR-0154). Often with a key in it: it is sealed whole.
     alone(

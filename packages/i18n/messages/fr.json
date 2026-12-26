@@ -986,7 +986,7 @@
         "failed": "L’image du navigateur n’a pas pu être téléchargée : {error}. Désactivez puis réactivez l’option pour réessayer."
       },
       "browsers": {
-        "intro": "Seul celui que vous choisissez reste sur le serveur. Le nouveau est d’abord téléchargé, puis l’ancien est supprimé.",
+        "intro": "Seul celui que vous choisissez reste sur le serveur, avec celui des assistants. Le nouveau est apporté en premier, puis l’ancien est supprimé.",
         "autoNow": "Ici : {name}.",
         "about": {
           "full": "Le mieux accepté par les sites. Vous pouvez le regarder en direct et prendre la main, pour vous connecter par exemple.",
@@ -999,6 +999,10 @@
         "recommendedInfo": "Celui qui correspond à la mémoire vive de ce serveur.",
         "used": "En cours d’utilisation",
         "usedInfo": "Celui avec lequel l’assistant ouvre les pages.",
+        "helpers": "Aides",
+        "helpersInfo": "Le navigateur avec lequel les aides d’une grande demande ouvrent des pages. Une page qu’elles ne peuvent pas utiliser avec celui-ci revient à l’assistant.",
+        "helpersSame": "Chaque aide prend alors autant de mémoire vive que l’assistant.",
+        "helpersOwn": "Avec votre propre navigateur, les aides l’utilisent aussi : aucune page ne sort par ce serveur à la place.",
         "memory": "jusqu’à {memory} de mémoire vive",
         "disk": "{disk} de disque",
         "downloading": "Téléchargement de son image…",
@@ -8383,7 +8387,8 @@
     "open": "Lancer l’assistant de configuration",
     "why": {
       "search": "Pour chercher des choses, votre assistant a besoin d’un service de recherche. SearXNG fonctionne sur ce serveur, sans compte ni clé ; les autres en demandent une.",
-      "memory": "Votre assistant retrouve ce dont il se souvient par les mots. Avec un petit modèle qui tourne sur ce serveur, il le retrouve aussi par le sens : « mon propriétaire » trouve « le propriétaire de l’appartement »."
+      "memory": "Votre assistant retrouve ce dont il se souvient par les mots. Avec un petit modèle qui tourne sur ce serveur, il le retrouve aussi par le sens : « mon propriétaire » trouve « le propriétaire de l’appartement ».",
+      "browser": "Avec un navigateur, votre assistant ouvre des pages, remplit des formulaires et se connecte pour vous, pendant que vous regardez si vous le souhaitez. Pour les grandes demandes, ses aides en ont un plus léger."
     },
     "recommend": {
       "comfortable": {
@@ -11238,6 +11243,8 @@
     "listHint": "Un par ligne.",
     "noLimit": "0 : sans limite.",
     "range": "Entre {min} et {max}.",
+    "suits": "Recommandé pour ce serveur : {value}.",
+    "overSuits": "Ce serveur peut ralentir : pour sa mémoire vive et ses processeurs, {value} est recommandé.",
     "default": "Par défaut : {value}.",
     "errors": {
       "required": "À remplir.",
@@ -12010,11 +12017,19 @@
         "about": "Le navigateur avec lequel l’assistant ouvre les pages web. Les autres ne sont pas conservés sur le serveur.",
         "engine": "Navigateur",
         "engine_auto": "Automatique : celui recommandé pour ce serveur",
-        "engine_full": "Navigateur complet",
-        "engine_light": "Navigateur léger",
+        "engine_full": "Navigateur complet (Chromium)",
+        "engine_light": "Navigateur léger (Chromium)",
         "engine_chrome": "Google Chrome",
-        "engine_text": "Texte uniquement",
+        "engine_text": "Texte uniquement (Lightpanda)",
         "engine_own": "Votre propre navigateur"
+      },
+      "helpers_browser": {
+        "name": "Navigateur des aides",
+        "about": "Pour les grandes demandes, l’assistant confie des parties du travail à des aides qui recherchent et lisent côte à côte. Un navigateur léger pour chacune maintient le serveur à l’aise.",
+        "engine": "Navigateur",
+        "engine_text": "Texte uniquement (Lightpanda)",
+        "engine_light": "Navigateur léger (Chromium)",
+        "engine_same": "Le même que l’assistant"
       },
       "own_browser": {
         "name": "Votre propre navigateur",

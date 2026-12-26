@@ -239,7 +239,11 @@ fn accepts(field: &Value) -> String {
             } else {
                 ""
             };
-            format!("{} to {}{zero}", bound("min"), bound("max"))
+            let suits = match field["recommended"].as_f64() {
+                Some(n) => format!(", {n} recommended for this server"),
+                None => String::new(),
+            };
+            format!("{} to {}{zero}{suits}", bound("min"), bound("max"))
         }
         kind => clean(kind),
     }

@@ -986,7 +986,7 @@
         "failed": "Nettleserens avbildning kunne ikke lastes ned: {error}. Slå av og på alternativet for å prøve igjen."
       },
       "browsers": {
-        "intro": "Bare den du velger blir værende på serveren. Den nye hentes først, deretter fjernes den gamle.",
+        "intro": "Bare den du velger blir værende på serveren, sammen med den til hjelperne. Den nye hentes først, deretter fjernes den gamle.",
         "autoNow": "Her: {name}.",
         "about": {
           "full": "Den mest aksepterte av nettsteder. Du kan se den live og ta over, for eksempel for å logge inn.",
@@ -999,6 +999,10 @@
         "recommendedInfo": "Den som passer minnet på denne serveren.",
         "used": "I bruk",
         "usedInfo": "Den assistenten åpner sider med.",
+        "helpers": "Hjelpere",
+        "helpersInfo": "Den som hjelperne til en stor forespørsel åpner sider med. En side de ikke kan bruke med den, går tilbake til assistenten.",
+        "helpersSame": "Hver hjelper tar da like mye minne som assistenten.",
+        "helpersOwn": "Med din egen nettleser bruker hjelperne den også: ingen side går ut via denne serveren i stedet.",
         "memory": "opptil {memory} minne",
         "disk": "{disk} disk",
         "downloading": "Laster ned bildet…",
@@ -8383,7 +8387,8 @@
     "open": "Kjør oppsettsassistenten",
     "why": {
       "search": "For å slå opp ting trenger assistenten din en søketjeneste. SearXNG kjører på denne serveren, uten konto eller nøkkel; de andre krever en.",
-      "memory": "Assistenten din finner det den husker ved hjelp av ordene. Med en liten modell som kjører på denne serveren, finner den det også etter betydning: «utleieren min» finner «eieren av leiligheten»."
+      "memory": "Assistenten din finner det den husker ved hjelp av ordene. Med en liten modell som kjører på denne serveren, finner den det også etter betydning: «utleieren min» finner «eieren av leiligheten».",
+      "browser": "Med en nettleser åpner assistenten din sider, fyller ut skjemaer og logger inn for deg, mens du ser på om du vil. For store forespørsler har hjelperne en lettere en."
     },
     "recommend": {
       "comfortable": {
@@ -11238,6 +11243,8 @@
     "listHint": "Én per linje.",
     "noLimit": "0 betyr ingen grense.",
     "range": "Mellom {min} og {max}.",
+    "suits": "Anbefalt for denne serveren: {value}.",
+    "overSuits": "Denne serveren kan bli treg: for minnet og prosessorene, anbefales {value}.",
     "default": "Standard: {value}.",
     "errors": {
       "required": "Fyll ut dette.",
@@ -12010,11 +12017,19 @@
         "about": "Nettleseren assistenten åpner nettsider med. De andre beholdes ikke på serveren.",
         "engine": "Nettleser",
         "engine_auto": "Automatisk: den anbefalte for denne serveren",
-        "engine_full": "Full nettleser",
-        "engine_light": "Lett nettleser",
+        "engine_full": "Full nettleser (Chromium)",
+        "engine_light": "Lett nettleser (Chromium)",
         "engine_chrome": "Google Chrome",
-        "engine_text": "Kun tekst",
+        "engine_text": "Kun tekst (Lightpanda)",
         "engine_own": "Din egen nettleser"
+      },
+      "helpers_browser": {
+        "name": "Hjelpernes nettleser",
+        "about": "For store forespørsler overlater assistenten deler av arbeidet til hjelpere som søker og leser side om side. En lett nettleser hver holder serveren avslappet.",
+        "engine": "Nettleser",
+        "engine_text": "Kun tekst (Lightpanda)",
+        "engine_light": "Lett nettleser (Chromium)",
+        "engine_same": "Samme som assistenten"
       },
       "own_browser": {
         "name": "Din egen nettleser",
