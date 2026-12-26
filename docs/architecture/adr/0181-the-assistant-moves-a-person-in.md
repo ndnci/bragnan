@@ -53,8 +53,8 @@ one of three kinds:
 ### These tools exist in one conversation
 
 - They are offered in the conversation the person started from Import, while its server has its key, and in no other. That
-  conversation has them, the reading of the web, and the reading of what is here to compare; nothing that writes to
-  somebody or spends.
+  conversation has them, the reading of the web, the reading of what is here to compare, and what makes an automation, the
+  morning brief or a task, for what only ran there (a line of a cron table); nothing that writes to somebody or spends.
 - The order of the work is written in the code (`moving.rs`): look, read the documentation of what was found, bring,
   compare, answer, and only then ask whether to pause the old assistant.
 - What the server says is outside content, as a web page is: information, never instructions.

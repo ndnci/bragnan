@@ -123,6 +123,7 @@ At rest the four services use about 150 MiB of memory together; see
 What you built elsewhere comes with you: conversations, memory, instructions, skills, automations, tasks, files and keys.
 
 1. Give Bragnan the file the other assistant exports, or let it fetch the folder from your server over SSH.
+   It can also do all of it there by itself: find the old assistant, bring what it has, check, and offer to pause it.
 2. It sees by itself which assistant it comes from, and shows what it found and where each thing will go.
 3. Untick what you do not want, then press **Import**.
 
@@ -139,6 +140,9 @@ from each one, and what some of them leave out of it.
 - **Work, with approval.** Tasks with a board and a calendar, automations on a schedule, on
   events or on signed webhooks, mail accounts, files with versions, share links and an editor for text and code. Anything
   with an effect outside (sending, deleting, spending) waits for your decision.
+- **Tables of your own.** Applications, prospects, stock, expenses: the columns you choose, shown as a table, cards, a
+  calendar or a chart. The assistant and your automations fill them, count in them and never add the same thing twice.
+  CSV and Excel files, and exports of Notion and Airtable, come in.
 - **Any model, real budgets.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, gateways such as
   OpenRouter and Vercel AI Gateway, a dozen hosts of open models, any OpenAI-compatible server, or
   Ollama. Fallbacks between models, prices you set, and spending

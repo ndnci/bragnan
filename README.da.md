@@ -102,40 +102,42 @@ Skabeloner til **Coolify**, **Dokploy** og **OpenShip** findes i [`deploy/platfo
 
 I hvile bruger de fire tjenester omkring 150 MiB hukommelse tilsammen; se [Ressourceforbrug](docs/operations/resources.md) for målinger i hvile og under belastning.
 
-<!-- from 404e9eb7a8f8 -->
-## Skift fra en anden assistent
+<!-- from a79f434873e9 -->
+## Flytning fra en anden assistent
 
-Det, du har bygget andre steder, følger med dig: samtaler, hukommelse, instruktioner, færdigheder, automatiseringer, opgaver, filer og nøgler.
+Det, du har bygget andre steder, følger med dig: samtaler, erindringer, instruktioner, færdigheder, automatiseringer, opgaver, filer og nøgler.
 
-1. Giv Bragnan den fil, den anden assistent eksporterer, eller lad den hente mappen fra din server over SSH.
-2. Den ser selv, hvilken assistent den kommer fra, og viser, hvad den fandt, og hvor hver ting kommer hen.
-3. Fjern flueben ved det, du ikke vil have, og tryk derefter på **Importer**.
+1. Giv Bragnan den fil, som den anden assistent eksporterer, eller lad den hente mappen fra din server via SSH.
+   Den kan også klare det hele der selv: finde den gamle assistent, hente det, den har, tjekke og tilbyde at sætte den på pause.
+2. Den ser selv, hvilken assistent den kommer fra, og viser, hvad den fandt, og hvor hver ting skal hen.
+3. Fjern markeringen af det, du ikke vil have, og tryk derefter på **Importér**.
 
-Den læser data fra 24 assistenter: **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, Gemini**, Grok, DeepSeek, Mistral, Perplexity,
+Den læser 24 af dem: **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, Gemini**, Grok, DeepSeek, Mistral, Perplexity,
 OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan og
-Chatbox. Det, du har, bliver sikkerhedskopieret lige før, en import kan fortrydes, og automatiseringer er sat på pause, når de kommer. Det originale arkiv
-opbevares krypteret, indtil du sletter det. [Vejledningen](docs/guide/import-from-another-assistant.md) forklarer, hvordan du får filen
-fra hver enkelt, og hvad nogle af dem ikke tager med i den.
+Chatbox. Det, du har, bliver sikkerhedskopieret lige før, en import kan fortrydes, og automatiseringer ankommer sat på pause. Det originale arkiv
+bevares, krypteret, indtil du sletter det. [Guiden](docs/guide/import-from-another-assistant.md) forklarer, hvordan du får filen
+fra hver enkelt, og hvad nogle af dem udelader fra den.
 
-<!-- from 1f497189a5c1 -->
+<!-- from 06c2e9ef8575 -->
 ## Hvad den gør
 
-- **Hukommelse du kan se.** Det, den lærer, arkiveres under emner og projekter, med kildeangivelse. Du retter det, eksporterer det eller får den til at glemme; privat tilstand forhindrer den i at lære.
-- **Arbejde, med godkendelse.** Opgaver med et board og en kalender, automatiseringer efter tidsplan, ved hændelser eller på signerede webhooks, mailkonti, filer med versioner, delingslinks og en editor til tekst og kode. Alt, der har en effekt udenfor (sende, slette, bruge penge), venter på din beslutning.
-- **Enhver model, reelle budgetter.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, gateways som OpenRouter og Vercel AI Gateway, et dusin værter med åbne modeller, enhver OpenAI-kompatibel server, eller Ollama. Faldback mellem modeller, priser du sætter, og forbrugsgrænser der tjekkes i databasen før hvert kald.
-- **Modeller du selv træner.** En lille model på en af dine tabeller, der først siger om den gør det bedre end et gæt; en sprogmodel der undervises i én opgave ud fra eksempler du har rettet; en robot der lærer at gå i en simulation. Alle tre fra en skærm, eller ved at spørge.
-- **Eller modeller på din egen hardware.** Med en knap downloader en administrator modeller der kører på serveren: tekst, billeder, video, musik, tale. Hver siger om din maskine kan køre den. Valgfri, og fraværende før du spørger.
-- **Hvert skridt synligt.** Hver forespørgsel er et run, hvis skridt streames live og bliver i Aktivitet, som et kort eller en tidslinje, med modellen, tokens og omkostningerne for hvert.
-- **Et pengeskab.** Logins, API-nøgler, noter og engangskoder, krypteret med instansens nøgle, brugt af assistenten gennem en mægler der aldrig viser den hemmeligheden.
-- **En sandkasse og en browser.** Kode kører i lukkede containere; browseren kører også derinde, og du kan overtage fra et live-view for at logge ind.
-- **Apps og MCP.** Signerede WebAssembly-apps med gennemgåede rettigheder og registre, en Rust SDK, apps assistenten skriver og tester for dig, og MCP-servere over HTTP eller stdio.
-- **Svar du kan se og bruge.** Præsenteret i et kort, med diagrammer, tabeller, kort og tegninger, og skyderknapper, formularer og valg der svarer med et tryk. En del, en robot eller en simuleret bevægelse vises i 3D, til at dreje rundt og afspille. Spørg om flere ting på én gang: hvert emne har sit kort ved siden af kuglen.
-- **Den kender sig selv.** Spørg hvad Bragnan kan: den siger hvad der er klar, hvad der er slået fra og hvordan man får det, og dens svar linker til appens skærme. Administratorer ændrer indstillinger ved at spørge.
-- **Den lærer af sit arbejde.** Efter en svær forespørgsel gemmer den hvad der virkede som en færdighed og retter den færdighed der førte den forkert. Ændringer anvendes automatisk eller venter på dig, som du vælger, og enhver tidligere tekst kan sættes tilbage.
-- **Dyb forskning, inden for et budget.** Den søger på nettet og i videnskabelige artikler, læser PDF- og kontordokumenter, sender hjælpere sideløbende og rapporterer undervejs; hver forespørgsel kan have sit eget budget og tid, ændret mens den kører. Videnskabssæt (data, R, CAD, kemi, biologi…) giver dens værksted værktøjerne fra et felt.
-- **Roller og autonomi.** Roller siger hvad hver person må gøre og bruge; tre tilstande, fra forsigtig til fri, bestemmer hvor meget assistenten må gøre uden at spørge, og alt kan justeres.
-- **Overalt hvor du er.** Webappen, en telefonapp, en browserudvidelse og en kommando til din terminal, parret direkte til din instans; 22 chat-apps, fra Telegram, WhatsApp, Signal, Slack, Teams og Matrix til IRC, XMPP, LINE, Zalo, Feishu og DingTalk; notifikationer i ntfy, Gotify, Pushover eller et signeret webhook hos dig; tale i browseren eller på serveren. På 22 sprog, fra engelsk til arabisk, kinesisk og ukrainsk.
-- **Bygget til at køre.** Et sundhedscenter, statistikker, Prometheus-metrikker, signerede opdateringsbeskeder, krypterede backups og sikre gendannelser.
+- **Hukommelse du kan se.** Det, den lærer, arkiveres under emner og projekter, med hvor det kom fra. Du retter det, eksporterer det eller får den til at glemme; privat tilstand forhindrer den i at lære.
+- **Arbejde, med godkendelse.** Opgaver med en tavle og en kalender, automatiseringer efter en tidsplan, ved hændelser eller på signerede webhooks, mailkonti, filer med versioner, delingslinks og en editor til tekst og kode. Alt med en effekt udenfor (sende, slette, bruge penge) venter på din beslutning.
+- **Dine egne tabeller.** Ansøgninger, kundeemner, lager, udgifter: de kolonner du vælger, vist som en tabel, kort, en kalender eller et diagram. Assistenten og dine automatiseringer udfylder dem, tæller i dem og tilføjer aldrig det samme to gange. CSV- og Excel-filer, og eksporter fra Notion og Airtable, kan importeres.
+- **Enhver model, rigtige budgetter.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, gateways som OpenRouter og Vercel AI Gateway, et dusin værter med åbne modeller, enhver OpenAI-kompatibel server, eller Ollama. Failover mellem modeller, priser du sætter, og forbrugsgrænser kontrolleret i databasen før hvert kald.
+- **Modeller du selv træner.** En lille model på en af dine tabeller, der først siger, om den gør det bedre end et gæt; en sprogmodel trænet i én opgave ud fra eksempler du har rettet; en robot der lærer at gå i en simulation. Alle tre fra en skærm, eller ved at spørge.
+- **Eller modeller på din egen hardware.** Med en knap downloader en administrator modeller, der kører på serveren: tekst, billeder, video, musik, tale. Hver siger, om din maskine kan køre den. Valgfri, og fraværende indtil du spørger.
+- **Hvert trin synligt.** Hver anmodning er en kørsel, hvis trin streames live og forbliver i Aktivitet, som et kort eller en tidslinje, med modellen, tokens og omkostningerne for hver.
+- **En boks.** Logins, API-nøgler, noter og engangskoder, krypteret med instansens nøgle, brugt af assistenten gennem en mægler, der aldrig viser den hemmeligheden.
+- **En sandkasse og en browser.** Kode kører i låste containere; browseren kører også der, og du kan overtage fra en live-visning for at logge ind.
+- **Apps og MCP.** Signerede WebAssembly-apps med gennemgåede tilladelser og registre, et Rust SDK, apps som assistenten skriver og tester for dig, og MCP-servere over HTTP eller stdio.
+- **Svar du kan se og bruge.** Præsenteret i et kort, med diagrammer, tabeller, kort og grafer, og skyder, formularer og valg, der svarer med et tryk. En del, en robot eller en simuleret bevægelse vises i 3D, til at dreje rundt og afspille igen. Spørg om flere ting på én gang: hvert emne har sit kort ved siden af kuglen.
+- **Den kender sig selv.** Spørg hvad Bragnan kan: den siger, hvad der er klar, hvad der er slået fra, og hvordan man får det, og dens svar linker til appens skærme. Administratorer ændrer indstillinger ved at spørge.
+- **Den lærer af sit arbejde.** Efter en svær anmodning gemmer den, hvad der virkede som en færdighed, og retter den færdighed, der førte den forkert. Ændringer anvender sig selv eller venter på dig, som du vælger, og enhver tidligere tekst kan sættes tilbage.
+- **Dybdegående research, inden for et budget.** Den søger på nettet og i videnskabelige artikler, læser PDF- og kontordokumenter, sender hjælpere sideløbende og rapporterer undervejs; hver anmodning kan have sit eget budget og tid, ændret mens den kører. Videnskabssæt (data, R, CAD, kemi, biologi…) giver dens værksted værktøjerne fra et felt.
+- **Roller og autonomi.** Roller siger, hvad hver person må gøre og bruge; tre tilstande, fra forsigtig til fri, bestemmer, hvor meget assistenten må gøre uden at spørge, og alt forbliver justerbart.
+- **Overalt hvor du er.** Webappen, en telefonapp, en browserudvidelse og en kommando til din terminal, parret direkte til din instans; 22 chat-apps, fra Telegram, WhatsApp, Signal, Slack, Teams og Matrix til IRC, XMPP, LINE, Zalo, Feishu og DingTalk; notifikationer i ntfy, Gotify, Pushover eller en signeret webhook fra dig; stemme i browseren eller på serveren. På 22 sprog, fra engelsk til arabisk, kinesisk og ukrainsk.
+- **Bygget til at køre.** Et sundhedscenter, statistik, Prometheus-metrikker, signerede opdateringsmeddelelser, krypterede sikkerhedskopier og sikre gendannelser.
 
 <!-- from 7837a3e6d809 -->
 ## Skærmbilleder
@@ -205,21 +207,18 @@ Installationsprogrammet skriver `.env` ved siden af `compose.yml` med tilfældig
 Alt andet er valgfrit og kan tilføjes senere: OpenID Connect til single sign-on, kodesandkassen, stemme, ClamAV, Telegram. Hver indstilling er
 beskrevet i [`.env.example`](.env.example); hemmeligheder kan også angives som filer (`*_FILE`). Modeludbydere, udgående e-mail, budgetter, lagerplads, personer og tilladelser indstilles i appen af en administrator.
 
-<!-- from 5fc3ab3cda36 -->
+<!-- from ef17385cf844 -->
 ## API og kommandolinje
 
-Alt, hvad appen gør, går gennem en dokumenteret HTTP-API under `/api/v1`; hver instans serverer
-sit OpenAPI-dokument på `/api/openapi.json`. Personlige API-tokens lader scripts handle som dig:
+Alt, hvad appen gør, går gennem en dokumenteret HTTP API under `/api/v1`; hver instans serverer sit OpenAPI-dokument på `/api/openapi.json`. Personlige API-tokens lader scripts handle som dig:
 
 ```sh
 curl -fsS -H "Authorization: Bearer $BRAGNAN_TOKEN" https://bragnan.example.org/api/v1/me
 ```
 
-På din computer åbner [en app](docs/guide/desktop.md) til Linux, Windows og macOS din Bragnan i sit eget vindue, med
-dine notifikationer og en genvej fra ethvert program.
+På din computer åbner [en app](docs/guide/desktop.md) til Linux, Windows og macOS din Bragnan i et selvstændigt vindue med dens notifikationer og en genvej fra ethvert program. Din assistent kan også [arbejde på din egen computer](docs/guide/computers.md), i de mapper og med de programmer, du vælger der, og ingen andre steder.
 
-Fra en terminal på din computer taler `bragnan` med din assistent, sender den hvad en pipe giver, besvarer dens
-spørgsmål og tilgår dine filer, opgaver og indstillinger:
+Fra en terminal på din computer taler `bragnan` med din assistent, sender den, hvad en pipe giver, besvarer dens spørgsmål og når dine filer, opgaver og indstillinger:
 
 ```sh
 journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
@@ -227,10 +226,7 @@ journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
 
 Se [Bragnan i en terminal](docs/guide/terminal.md).
 
-Den typede TypeScript-klient er i [`packages/sdk`](packages/sdk). `bragnan`-kommandoen inde i
-API-containeren er en anden og dækker hvad en operatør har brug for: `doctor`, migrationer, opsætningslinks, konti,
-baggrundsjob og nøglerotation. Se [API'en](docs/reference/api.md) og
-[bragnan-kommandoen](docs/operations/cli.md).
+Den typed TypeScript-klient er i [`packages/sdk`](packages/sdk). Kommandoen `bragnan` inde i API-containeren er en anden og dækker, hvad en operatør har brug for: `doctor`, migrationer, opsætningslinks, konti, baggrundsjob, nøglerotation. Se [API'en](docs/reference/api.md) og [Kommandoen bragnan](docs/operations/cli.md).
 
 <!-- from a399e0c7781b -->
 ## Fejlfinding

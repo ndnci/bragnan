@@ -431,6 +431,38 @@ async fn an_openclaw_folder_is_previewed_then_imported_where_each_part_belongs()
 }
 
 #[tokio::test]
+async fn a_skill_whose_name_is_taken_comes_under_another_one() {
+    let w = world().await;
+    let mut tx = w.db.scoped(w.me).await.unwrap();
+    let draft = bragnan_agent::skills::Draft {
+        name: "weekly-review".into(),
+        description: "Mine".into(),
+        instructions: "Do it my way.".into(),
+        tools: Vec::new(),
+    };
+    bragnan_agent::skills::create(&mut tx, w.me, draft, "user", serde_json::json!({}))
+        .await
+        .unwrap();
+    tx.commit().await.unwrap();
+
+    let p = upload(&w, "openclaw").await;
+    let done = run_import(&w.x, w.me, p.id, &[], &Read::default()).await.unwrap();
+    let skill = &done.report.unwrap().skills[0];
+    assert_eq!(skill.name.as_deref(), Some("weekly-review-openclaw"));
+    assert!(
+        skill.skill_id.is_some() && skill.error.is_none(),
+        "{:?}",
+        skill.error
+    );
+    let mut tx = w.db.scoped(w.me).await.unwrap();
+    let names: Vec<String> = sqlx::query_scalar("SELECT name FROM skills ORDER BY name")
+        .fetch_all(&mut *tx)
+        .await
+        .unwrap();
+    assert_eq!(names, ["weekly-review", "weekly-review-openclaw"]);
+}
+
+#[tokio::test]
 async fn hermes_claude_code_and_chatgpt_archives_are_imported_too() {
     let w = world().await;
 

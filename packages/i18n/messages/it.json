@@ -4119,6 +4119,7 @@
       "promptHelp": "Viene eseguita come un tuo messaggio, con i tuoi permessi; le azioni delicate chiedono comunque prima.",
       "title": "Titolo",
       "titleHelp": "'{date}' diventa la data dell'esecuzione.",
+      "rowHelp": "Il nome di una colonna tra parentesi graffe, come '{Company}', diventa ciò che la riga dice lì, nel titolo e nel testo.",
       "notes": "Note",
       "body": "Messaggio",
       "priority": "Priorità",
