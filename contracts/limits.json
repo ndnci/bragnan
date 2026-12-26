@@ -161,6 +161,11 @@
     "file": "crates/db/migrations/20270103000001_mcp_stdio.sql",
     "find": "CHECK (cardinality(env_names) <= "
   },
+  "oldServerCommands": {
+    "value": 200,
+    "file": "crates/agent/src/imports/remote.rs",
+    "find": "MAX_COMMANDS: i32 = "
+  },
   "computerRunMinutes": {
     "value": 5,
     "per": 60,

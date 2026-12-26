@@ -67,6 +67,7 @@ export const OPTION_CARDS = {
     "feature_read_scans",
     "feature_office_files",
     "feature_outside_media",
+    "feature_import_assistant",
     "feature_tasks_alone",
   ],
   // Shown by SandboxLimits and SandboxBrowsers, with what the server recommends.

@@ -1892,7 +1892,11 @@
         "first_click": "Primeiro, clique em",
         "first_type": "Primeiro, escreva",
         "first_keys": "Primeiro, prima estas teclas",
-        "first_scroll": "Primeiro, desloque"
+        "first_scroll": "Primeiro, desloque",
+        "server": "Servidor",
+        "folder_to_bring": "Pasta a trazer",
+        "command": "Comando",
+        "command_input": "O que o comando recebe"
       },
       "oneByOne": "Responder um por um",
       "together": "Responder todos de uma vez ({count})",
@@ -8246,7 +8250,8 @@
       "khoj": "Khoj",
       "goose": "Goose",
       "jan": "Jan",
-      "chatbox": "Chatbox"
+      "chatbox": "Chatbox",
+      "other": "Outro assistente"
     },
     "status": {
       "previewed": "A aguardar",
@@ -8337,6 +8342,11 @@
         "hint": "Ainda está no arquivo comprimido original.",
         "gone": "O arquivo comprimido original foi eliminado: carregue-o novamente para importar isto.",
         "run": "Importar agora"
+      },
+      "keys": {
+        "choose": "Escolha as chaves a manter",
+        "keep": "Manter estas chaves",
+        "none": "Marque pelo menos uma chave."
       }
     },
     "outcomes": {
@@ -8484,7 +8494,8 @@
         "zeroclaw": "ZeroClaw (~/.zeroclaw)",
         "nullclaw": "NullClaw (~/.nullclaw)",
         "picoclaw": "PicoClaw (~/.picoclaw)",
-        "path": "Outra pasta"
+        "path": "Outra pasta",
+        "unknown": "Não sei, ou outro assistente"
       },
       "path": "Pasta",
       "pathHint": "Absoluto, ou a partir do diretório pessoal (~/…).",
@@ -8495,7 +8506,8 @@
         "title": "Permitir esta chave no servidor",
         "intro": "Adicione esta linha, numa única linha, a ~/.ssh/authorized_keys de {user} no servidor.",
         "until": "Válida até {time}",
-        "restricted": "A linha permite que esta chave faça uma coisa: arquivar esta pasta. Sem terminal, sem redirecionamento, e o servidor a recusa após a data acima. Remova a linha assim que a importação estiver concluída."
+        "restricted": "A linha permite que esta chave faça uma coisa: arquivar esta pasta. Sem terminal, sem redirecionamento, e o servidor a recusa após a data acima. Remova a linha assim que a importação estiver concluída.",
+        "open": "Esta linha permite que o Bragnan execute comandos como {user} até a data acima. Sem terminal, sem encaminhamento. Remova a linha quando terminar."
       },
       "copy": "Copiar",
       "copied": "Copiado",
@@ -8523,8 +8535,53 @@
         "remote_failed": "Não foi possível arquivar a pasta no servidor. Verifique se ela existe e se esta conta pode lê-la.",
         "too_large": "A pasta é maior do que esta instância aceita.",
         "timeout": "A busca da pasta demorou demasiado tempo.",
-        "not_waiting": "Esta importação já não aguarda a sua pasta. Comece de novo."
-      }
+        "not_waiting": "Esta importação já não aguarda a sua pasta. Comece de novo.",
+        "one_at_a_time": "O Bragnan já está a cuidar de um servidor. Aguarde até terminar ou pare-o."
+      },
+      "way": {
+        "title": "Quem faz o trabalho",
+        "simple": {
+          "name": "Eu sei onde está",
+          "about": "O servidor arquiva a pasta que nomeia, e nada mais. Vê o que há nela antes de qualquer importação."
+        },
+        "assistant": {
+          "name": "Peça ao Bragnan para cuidar disso",
+          "about": "O Bragnan olha o servidor, encontra o assistente, traz o que ele tem, verifica se nada está a faltar e depois oferece pausá-lo."
+        }
+      },
+      "freedom": {
+        "title": "O que o Bragnan pode alterar nesse servidor",
+        "ask": {
+          "name": "Pergunte-me antes de alterar qualquer coisa",
+          "about": "Olhar e trazer continuam sem si. Cada comando que faz mais é mostrado a si por inteiro e aguarda a sua resposta.",
+          "care": "Faça isso apenas num servidor seu. Por no máximo um dia, esta chave permite que o Bragnan execute comandos lá, como a conta que indicar."
+        },
+        "alone": {
+          "name": "Faça as coisas simples sozinho",
+          "about": "Pausar o assistente antigo, reiniciá-lo, a sua própria exportação, uma nova pasta ou uma cópia que não substitui nada prosseguem sem perguntar. Qualquer outra coisa ainda aguarda a sua resposta.",
+          "care": "Faça isso apenas num servidor seu. Por no máximo um dia, esta chave permite que o Bragnan execute comandos lá, como a conta que indicar, e ele pode pausar o assistente antigo sem lhe perguntar."
+        }
+      },
+      "start": {
+        "title": "Deixe o Bragnan começar",
+        "reading": "O Bragnan está a cuidar de {where}",
+        "go": "Começar",
+        "offer": "Peça ao Bragnan para cuidar disso",
+        "intro": {
+          "ask": "Abre-se uma conversa, onde vê cada etapa. O Bragnan pergunta antes de alterar qualquer coisa no servidor e antes de pausar o assistente antigo. Não há motivo para eliminar nada lá: diga não se ele perguntar.",
+          "alone": "Abre-se uma conversa, onde vê cada etapa. O Bragnan pausa, reinicia e exporta o assistente antigo sem perguntar; qualquer outra coisa aguarda a sua resposta. Não há motivo para eliminar nada lá: diga não se ele perguntar."
+        },
+        "ask": "Transfira-me do assistente no meu servidor {host}, em {path}: veja o que ele tem, traga para cá, verifique se nada está a faltar e depois me diga o que falta fazer.",
+        "askUnknown": "Transfira-me do assistente no meu servidor {host}: encontre-o, veja o que ele tem, traga para cá, verifique se nada está a faltar e depois me diga o que falta fazer."
+      },
+      "working": {
+        "title": "O Bragnan está a cuidar de {where}",
+        "about": "A sua chave é eliminada quando terminar, quando parar ou após um dia.",
+        "open": "Abrir a conversa",
+        "stop": "Parar e eliminar a chave",
+        "stopConfirm": "O Bragnan não pode mais aceder a este servidor. O que já trouxe fica aqui, e o que alterou lá permanece como está."
+      },
+      "noPasswordAssistant": "A chave funciona por um dia e é eliminada assim que o Bragnan terminar. Nenhuma palavra-passe é pedida."
     },
     "statusInfo": {
       "previewed": "O arquivo comprimido foi lido. Nada é importado até que escolha o que manter.",
@@ -10187,7 +10244,11 @@
       "app_from_answer": "Criar uma aplicação a partir de uma resposta",
       "app_page_apis": "Ver as API de que uma aplicação precisa",
       "app_page_connect": "Ligar uma aplicação a uma API",
-      "delete_requests": "Eliminar pedidos"
+      "delete_requests": "Eliminar pedidos",
+      "old_server_look": "Olhar o servidor antigo",
+      "old_server_change": "Alterar algo no servidor antigo",
+      "old_server_fetch": "Trazer uma pasta do servidor antigo",
+      "old_server_leave": "Sair do servidor antigo"
     },
     "about": {
       "addresses_create": "Cria um alias ou um endereço temporário que lhe entrega.",
@@ -10322,7 +10383,11 @@
       "app_from_answer": "Transforma uma resposta com definições ou botões numa aplicação sua.",
       "app_page_apis": "Vê de que API as suas aplicações precisam e quais das suas ligações servem.",
       "app_page_connect": "Escolhe por qual das suas ligações a API passa uma aplicação.",
-      "delete_requests": "Elimina pedidos passados que escolher, juntamente com as suas respostas."
+      "delete_requests": "Elimina pedidos passados que escolher, juntamente com as suas respostas.",
+      "old_server_look": "Executa um comando que apenas lê no servidor de onde a pessoa está a migrar.",
+      "old_server_change": "Executa qualquer outro comando no servidor de onde a pessoa está a migrar, após a sua resposta.",
+      "old_server_fetch": "Traz a pasta do seu assistente antigo e a importa, exceto as suas chaves.",
+      "old_server_leave": "Elimina a chave do servidor de onde a pessoa está a migrar."
     },
     "details": {
       "addresses_create": "Cria um endereço no domínio deste servidor que entrega no seu principal: um alias com o nome que quiser, ou um endereço temporário com um nome aleatório, para um registo, por exemplo. Um temporário deixa de receber após o tempo definido, de uma hora a {$addressDays} dias. Aprova cada endereço antes de existir.",
@@ -10457,7 +10522,11 @@
       "app_from_answer": "Guarda uma resposta anterior da conversa como página de uma aplicação, palavra por palavra, quando o pede. É um rascunho que mais ninguém vê: antes de o instalar, é-lhe pedida autorização, e as suas chaves nunca lá estão.",
       "app_page_apis": "Lista as API que as páginas das suas aplicações instaladas leem ou para as quais enviam, o que lhes pedem, e as suas ligações às mesmas API. Nunca vê as suas chaves e não altera nada.",
       "app_page_connect": "Configura uma aplicação instalada com uma das suas próprias ligações, apenas à API para a qual essa aplicação foi feita. Primeiro dá a sua aprovação, a menos que tenha decidido o contrário; a sua chave permanece no seu cofre, e pode escolher outra ligação no ecrã da aplicação.",
-      "delete_requests": "Elimina os pedidos que pedir para eliminar, por exemplo, as cópias de um que enviou várias vezes, cada um com a sua resposta e as suas etapas. Isto é definitivo, e primeiro mostra a lista. O que criaram, como ficheiros ou tarefas, e as suas memórias permanecem. Não é possível eliminar o pedido que está a ser respondido, nem um que ainda está em andamento."
+      "delete_requests": "Elimina os pedidos que pedir para eliminar, por exemplo, as cópias de um que enviou várias vezes, cada um com a sua resposta e as suas etapas. Isto é definitivo, e primeiro mostra a lista. O que criaram, como ficheiros ou tarefas, e as suas memórias permanecem. Não é possível eliminar o pedido que está a ser respondido, nem um que ainda está em andamento.",
+      "old_server_look": "Lista pastas, lê ficheiros e logs, e pergunta aos serviços e ao assistente antigo como estão, no servidor cuja chave a pessoa forneceu em Import. Apenas comandos de uma lista fechada, que leem e não alteram nada. Ficheiros que contêm chaves e palavras-passe nunca são lidos, e o que parece ser um numa resposta é ocultado. Está presente na conversa que a pessoa iniciou em Import apenas, até que a sua chave seja eliminada, após no máximo um dia.",
+      "old_server_change": "Executa um comando que não está na lista dos que apenas leem: pausar o assistente antigo, reiniciá-lo, a sua exportação, ou qualquer outra coisa. A pessoa lê o comando inteiro primeiro, e cada um aguarda a sua resposta, a menos que a pessoa tenha permitido que o Bragnan pause, reinicie, exporte e copie por conta própria ao criar a chave. O que ele faz lá não pode ser desfeito pelo Bragnan. No máximo {$oldServerCommands} comandos são executados em um servidor.",
+      "old_server_fetch": "Arquiva uma pasta do servidor antigo, traz para cá via SSH e a importa: memórias, conversas, competências, ficheiros, tarefas e automações, que permanecem pausados. As chaves e palavras-passe encontradas aguardam pela pessoa no ecrã da importação. Tudo o que trouxe pode ser removido novamente, por inteiro, a partir desse ecrã.",
+      "old_server_leave": "Encerra o trabalho no servidor antigo e elimina a sua chave do Bragnan. Nada mais pode ser acedido lá, a menos que a pessoa crie outra chave em Import."
     }
   },
   "notFound": {
@@ -11367,6 +11436,12 @@
         "about": "Cada pessoa pode solicitar um resumo do seu dia, no horário que escolher. Nada é enviado para quem não o ativou.",
         "value_on": "Ativado: cada pessoa pode ativar o seu próprio em Meu Bragnan, Resumo matinal",
         "value_off": "Desativado: ninguém recebe um, e os configurados aguardam"
+      },
+      "feature_import_assistant": {
+        "name": "Migração com a ajuda do assistente",
+        "about": "No Import, uma pessoa pode deixar o Bragnan cuidar do servidor do seu assistente antigo, via SSH, com uma chave que dura um dia. Ele pergunta antes de alterar algo lá, a menos que a pessoa o deixe fazer as coisas simples sozinho. Buscar uma pasta via SSH continua possível de qualquer forma.",
+        "value_on": "Ativado: oferecido no Import",
+        "value_off": "Desativado: uma pasta ainda pode ser buscada"
       },
       "feature_tasks_alone": {
         "name": "Tarefas realizadas sozinhas",

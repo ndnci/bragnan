@@ -133,7 +133,11 @@
       "app_from_answer": "Make an app from an answer",
       "app_page_apis": "See the APIs an app needs",
       "app_page_connect": "Connect an app to an API",
-      "delete_requests": "Delete requests"
+      "delete_requests": "Delete requests",
+      "old_server_look": "Look at the old server",
+      "old_server_change": "Change something on the old server",
+      "old_server_fetch": "Bring a folder from the old server",
+      "old_server_leave": "Leave the old server"
     },
     "subjects": {
       "memory": "Memory",
@@ -197,7 +201,11 @@
         "first_click": "First, click on",
         "first_type": "First, write",
         "first_keys": "First, press these keys",
-        "first_scroll": "First, scroll"
+        "first_scroll": "First, scroll",
+        "server": "Server",
+        "folder_to_bring": "Folder to bring",
+        "command": "Command",
+        "command_input": "What the command receives"
       }
     },
     "presence": {
@@ -777,7 +785,8 @@
         "khoj": "Khoj",
         "goose": "Goose",
         "jan": "Jan",
-        "chatbox": "Chatbox"
+        "chatbox": "Chatbox",
+        "other": "Another assistant"
       },
       "providers": {
         "openai": "OpenAI",
@@ -1328,7 +1337,11 @@
       "app_from_answer": "Créer une app à partir d’une réponse",
       "app_page_apis": "Voir les API dont une app a besoin",
       "app_page_connect": "Connecter une app à une API",
-      "delete_requests": "Supprimer des demandes"
+      "delete_requests": "Supprimer des demandes",
+      "old_server_look": "Regarder l’ancien serveur",
+      "old_server_change": "Changer quelque chose sur l’ancien serveur",
+      "old_server_fetch": "Rapporter un dossier de l’ancien serveur",
+      "old_server_leave": "Quitter l’ancien serveur"
     },
     "subjects": {
       "memory": "Mémoire",
@@ -1392,7 +1405,11 @@
         "first_click": "D’abord, cliquer sur",
         "first_type": "D’abord, écrire",
         "first_keys": "D’abord, appuyer sur ces touches",
-        "first_scroll": "D’abord, faire défiler"
+        "first_scroll": "D’abord, faire défiler",
+        "server": "Serveur",
+        "folder_to_bring": "Dossier à rapporter",
+        "command": "Commande",
+        "command_input": "Ce que la commande reçoit"
       }
     },
     "presence": {
@@ -1972,7 +1989,8 @@
         "khoj": "Khoj",
         "goose": "Goose",
         "jan": "Jan",
-        "chatbox": "Chatbox"
+        "chatbox": "Chatbox",
+        "other": "Autre assistant"
       },
       "providers": {
         "openai": "OpenAI",
@@ -2523,7 +2541,11 @@
       "app_from_answer": "Crear una app a partir de una respuesta",
       "app_page_apis": "Ver las API que necesita una app",
       "app_page_connect": "Conectar una app a una API",
-      "delete_requests": "Eliminar solicitudes"
+      "delete_requests": "Eliminar solicitudes",
+      "old_server_look": "Mirar el servidor antiguo",
+      "old_server_change": "Cambiar algo en el servidor antiguo",
+      "old_server_fetch": "Traer una carpeta del servidor antiguo",
+      "old_server_leave": "Abandonar el servidor antiguo"
     },
     "subjects": {
       "memory": "Memoria",
@@ -2587,7 +2609,11 @@
         "first_click": "Primero, haz clic en",
         "first_type": "Primero, escribe",
         "first_keys": "Primero, presiona estas teclas",
-        "first_scroll": "Primero, desplázate"
+        "first_scroll": "Primero, desplázate",
+        "server": "Servidor",
+        "folder_to_bring": "Carpeta a traer",
+        "command": "Comando",
+        "command_input": "Lo que recibe el comando"
       }
     },
     "presence": {
@@ -3167,7 +3193,8 @@
         "khoj": "Khoj",
         "goose": "Goose",
         "jan": "Jan",
-        "chatbox": "Chatbox"
+        "chatbox": "Chatbox",
+        "other": "Otro asistente"
       },
       "providers": {
         "openai": "OpenAI",
@@ -3718,7 +3745,11 @@
       "app_from_answer": "Creare un'app da una risposta",
       "app_page_apis": "Vedere le API di cui un'app ha bisogno",
       "app_page_connect": "Collegare un'app a un'API",
-      "delete_requests": "Elimina richieste"
+      "delete_requests": "Elimina richieste",
+      "old_server_look": "Guarda il vecchio server",
+      "old_server_change": "Cambia qualcosa sul vecchio server",
+      "old_server_fetch": "Porta una cartella dal vecchio server",
+      "old_server_leave": "Lascia il vecchio server"
     },
     "subjects": {
       "memory": "Memoria",
@@ -3782,7 +3813,11 @@
         "first_click": "Prima, clicca su",
         "first_type": "Prima, scrivi",
         "first_keys": "Prima, premi questi tasti",
-        "first_scroll": "Prima, scorri"
+        "first_scroll": "Prima, scorri",
+        "server": "Server",
+        "folder_to_bring": "Cartella da portare",
+        "command": "Comando",
+        "command_input": "Cosa riceve il comando"
       }
     },
     "presence": {
@@ -4362,7 +4397,8 @@
         "khoj": "Khoj",
         "goose": "Goose",
         "jan": "Jan",
-        "chatbox": "Chatbox"
+        "chatbox": "Chatbox",
+        "other": "Un altro assistente"
       },
       "providers": {
         "openai": "OpenAI",
@@ -4913,7 +4949,11 @@
       "app_from_answer": "App aus einer Antwort erstellen",
       "app_page_apis": "APIs anzeigen, die eine App benötigt",
       "app_page_connect": "App mit einer API verbinden",
-      "delete_requests": "Anfragen löschen"
+      "delete_requests": "Anfragen löschen",
+      "old_server_look": "Alten Server ansehen",
+      "old_server_change": "Etwas auf dem alten Server ändern",
+      "old_server_fetch": "Einen Ordner vom alten Server holen",
+      "old_server_leave": "Alten Server verlassen"
     },
     "subjects": {
       "memory": "Gedächtnis",
@@ -4977,7 +5017,11 @@
         "first_click": "Zuerst klicken",
         "first_type": "Zuerst schreiben",
         "first_keys": "Zuerst diese Tasten drücken",
-        "first_scroll": "Zuerst scrollen"
+        "first_scroll": "Zuerst scrollen",
+        "server": "Server",
+        "folder_to_bring": "Zu bringender Ordner",
+        "command": "Befehl",
+        "command_input": "Was der Befehl empfängt"
       }
     },
     "presence": {
@@ -5557,7 +5601,8 @@
         "khoj": "Khoj",
         "goose": "Goose",
         "jan": "Jan",
-        "chatbox": "Chatbox"
+        "chatbox": "Chatbox",
+        "other": "Ein anderer Assistent"
       },
       "providers": {
         "openai": "OpenAI",
@@ -6108,7 +6153,11 @@
       "app_from_answer": "Een app maken van een antwoord",
       "app_page_apis": "De API's bekijken die een app nodig heeft",
       "app_page_connect": "Een app met een API verbinden",
-      "delete_requests": "Verwijder verzoeken"
+      "delete_requests": "Verwijder verzoeken",
+      "old_server_look": "Bekijk de oude server",
+      "old_server_change": "Iets wijzigen op de oude server",
+      "old_server_fetch": "Een map ophalen van de oude server",
+      "old_server_leave": "Oude server verlaten"
     },
     "subjects": {
       "memory": "Geheugen",
@@ -6172,7 +6221,11 @@
         "first_click": "Klik eerst op",
         "first_type": "Typ eerst",
         "first_keys": "Druk eerst op deze toetsen",
-        "first_scroll": "Scroll eerst"
+        "first_scroll": "Scroll eerst",
+        "server": "Server",
+        "folder_to_bring": "Map om te brengen",
+        "command": "Commando",
+        "command_input": "Wat het commando ontvangt"
       }
     },
     "presence": {
@@ -6752,7 +6805,8 @@
         "khoj": "Khoj",
         "goose": "Goose",
         "jan": "Jan",
-        "chatbox": "Chatbox"
+        "chatbox": "Chatbox",
+        "other": "Een andere assistent"
       },
       "providers": {
         "openai": "OpenAI",
@@ -7303,7 +7357,11 @@
       "app_from_answer": "Criar uma aplicação a partir de uma resposta",
       "app_page_apis": "Ver as API de que uma aplicação precisa",
       "app_page_connect": "Ligar uma aplicação a uma API",
-      "delete_requests": "Eliminar pedidos"
+      "delete_requests": "Eliminar pedidos",
+      "old_server_look": "Olhar o servidor antigo",
+      "old_server_change": "Alterar algo no servidor antigo",
+      "old_server_fetch": "Trazer uma pasta do servidor antigo",
+      "old_server_leave": "Sair do servidor antigo"
     },
     "subjects": {
       "memory": "Memória",
@@ -7367,7 +7425,11 @@
         "first_click": "Primeiro, clique em",
         "first_type": "Primeiro, escreva",
         "first_keys": "Primeiro, prima estas teclas",
-        "first_scroll": "Primeiro, desloque"
+        "first_scroll": "Primeiro, desloque",
+        "server": "Servidor",
+        "folder_to_bring": "Pasta a trazer",
+        "command": "Comando",
+        "command_input": "O que o comando recebe"
       }
     },
     "presence": {
@@ -7947,7 +8009,8 @@
         "khoj": "Khoj",
         "goose": "Goose",
         "jan": "Jan",
-        "chatbox": "Chatbox"
+        "chatbox": "Chatbox",
+        "other": "Outro assistente"
       },
       "providers": {
         "openai": "OpenAI",
@@ -8498,7 +8561,11 @@
       "app_from_answer": "Skapa en app från ett svar",
       "app_page_apis": "Se API:erna som en app behöver",
       "app_page_connect": "Anslut en app till ett API",
-      "delete_requests": "Radera förfrågningar"
+      "delete_requests": "Radera förfrågningar",
+      "old_server_look": "Titta på den gamla servern",
+      "old_server_change": "Ändra något på den gamla servern",
+      "old_server_fetch": "Hämta en mapp från den gamla servern",
+      "old_server_leave": "Lämna den gamla servern"
     },
     "subjects": {
       "memory": "Minne",
@@ -8562,7 +8629,11 @@
         "first_click": "Klicka först på",
         "first_type": "Skriv först",
         "first_keys": "Tryck först på dessa tangenter",
-        "first_scroll": "Scrolla först"
+        "first_scroll": "Scrolla först",
+        "server": "Server",
+        "folder_to_bring": "Mapp att hämta",
+        "command": "Kommando",
+        "command_input": "Vad kommandot tar emot"
       }
     },
     "presence": {
@@ -9142,7 +9213,8 @@
         "khoj": "Khoj",
         "goose": "Goose",
         "jan": "Jan",
-        "chatbox": "Chatbox"
+        "chatbox": "Chatbox",
+        "other": "En annan assistent"
       },
       "providers": {
         "openai": "OpenAI",
@@ -9693,7 +9765,11 @@
       "app_from_answer": "Lav en app ud fra et svar",
       "app_page_apis": "Se de API'er, en app har brug for",
       "app_page_connect": "Forbind en app til et API",
-      "delete_requests": "Slet anmodninger"
+      "delete_requests": "Slet anmodninger",
+      "old_server_look": "Se på den gamle server",
+      "old_server_change": "Ændre noget på den gamle server",
+      "old_server_fetch": "Hent en mappe fra den gamle server",
+      "old_server_leave": "Forlad den gamle server"
     },
     "subjects": {
       "memory": "Hukommelse",
@@ -9757,7 +9833,11 @@
         "first_click": "Klik først på",
         "first_type": "Skriv først",
         "first_keys": "Tryk først på disse taster",
-        "first_scroll": "Rul først"
+        "first_scroll": "Rul først",
+        "server": "Server",
+        "folder_to_bring": "Mappe, der skal hentes",
+        "command": "Kommando",
+        "command_input": "Hvad kommandoen modtager"
       }
     },
     "presence": {
@@ -10337,7 +10417,8 @@
         "khoj": "Khoj",
         "goose": "Goose",
         "jan": "Jan",
-        "chatbox": "Chatbox"
+        "chatbox": "Chatbox",
+        "other": "En anden assistent"
       },
       "providers": {
         "openai": "OpenAI",
@@ -10888,7 +10969,11 @@
       "app_from_answer": "Lag en app fra et svar",
       "app_page_apis": "Se API-ene en app trenger",
       "app_page_connect": "Koble en app til en API",
-      "delete_requests": "Slett forespørsler"
+      "delete_requests": "Slett forespørsler",
+      "old_server_look": "Se på den gamle serveren",
+      "old_server_change": "Endre noe på den gamle serveren",
+      "old_server_fetch": "Hent en mappe fra den gamle serveren",
+      "old_server_leave": "Forlat den gamle serveren"
     },
     "subjects": {
       "memory": "Minne",
@@ -10952,7 +11037,11 @@
         "first_click": "Først, klikk på",
         "first_type": "Først, skriv",
         "first_keys": "Først, trykk disse tastene",
-        "first_scroll": "Først, rull"
+        "first_scroll": "Først, rull",
+        "server": "Server",
+        "folder_to_bring": "Mappe som skal hentes",
+        "command": "Kommando",
+        "command_input": "Hva kommandoen mottar"
       }
     },
     "presence": {
@@ -11532,7 +11621,8 @@
         "khoj": "Khoj",
         "goose": "Goose",
         "jan": "Jan",
-        "chatbox": "Chatbox"
+        "chatbox": "Chatbox",
+        "other": "En annen assistent"
       },
       "providers": {
         "openai": "OpenAI",
@@ -12083,7 +12173,11 @@
       "app_from_answer": "Tee sovellus vastauksesta",
       "app_page_apis": "Katso sovelluksen tarvitsemat API:t",
       "app_page_connect": "Yhdistä sovellus API:iin",
-      "delete_requests": "Poista pyynnöt"
+      "delete_requests": "Poista pyynnöt",
+      "old_server_look": "Katso vanhaa palvelinta",
+      "old_server_change": "Muuta jotain vanhalla palvelimella",
+      "old_server_fetch": "Tuo kansio vanhalta palvelimelta",
+      "old_server_leave": "Poistu vanhalta palvelimelta"
     },
     "subjects": {
       "memory": "Muisti",
@@ -12147,7 +12241,11 @@
         "first_click": "Klikkaa ensin",
         "first_type": "Kirjoita ensin",
         "first_keys": "Paina ensin näitä näppäimiä",
-        "first_scroll": "Vieritä ensin"
+        "first_scroll": "Vieritä ensin",
+        "server": "Palvelin",
+        "folder_to_bring": "Tuotava kansio",
+        "command": "Komento",
+        "command_input": "Mitä komento vastaanottaa"
       }
     },
     "presence": {
@@ -12727,7 +12825,8 @@
         "khoj": "Khoj",
         "goose": "Goose",
         "jan": "Jan",
-        "chatbox": "Chatbox"
+        "chatbox": "Chatbox",
+        "other": "Toinen avustaja"
       },
       "providers": {
         "openai": "OpenAI",
@@ -13278,7 +13377,11 @@
       "app_from_answer": "从回答创建应用",
       "app_page_apis": "查看应用所需的API",
       "app_page_connect": "将应用连接到API",
-      "delete_requests": "删除请求"
+      "delete_requests": "删除请求",
+      "old_server_look": "查看旧服务器",
+      "old_server_change": "更改旧服务器上的内容",
+      "old_server_fetch": "从旧服务器导入文件夹",
+      "old_server_leave": "离开旧服务器"
     },
     "subjects": {
       "memory": "记忆",
@@ -13342,7 +13445,11 @@
         "first_click": "首先，点击",
         "first_type": "首先，输入",
         "first_keys": "首先，按下这些键",
-        "first_scroll": "首先，滚动"
+        "first_scroll": "首先，滚动",
+        "server": "服务器",
+        "folder_to_bring": "要导入的文件夹",
+        "command": "命令",
+        "command_input": "命令接收的内容"
       }
     },
     "presence": {
@@ -13922,7 +14029,8 @@
         "khoj": "Khoj",
         "goose": "Goose",
         "jan": "Jan",
-        "chatbox": "Chatbox"
+        "chatbox": "Chatbox",
+        "other": "其他助手"
       },
       "providers": {
         "openai": "OpenAI",
@@ -14473,7 +14581,11 @@
       "app_from_answer": "回答からアプリを作成",
       "app_page_apis": "アプリが必要とするAPIを確認",
       "app_page_connect": "アプリをAPIに接続",
-      "delete_requests": "リクエスト削除"
+      "delete_requests": "リクエスト削除",
+      "old_server_look": "古いサーバーを確認",
+      "old_server_change": "古いサーバーで変更",
+      "old_server_fetch": "古いサーバーからフォルダーを持ち込む",
+      "old_server_leave": "古いサーバーから離脱"
     },
     "subjects": {
       "memory": "記憶",
@@ -14537,7 +14649,11 @@
         "first_click": "最初にクリックするもの",
         "first_type": "最初に入力する文字",
         "first_keys": "最初に押すキー",
-        "first_scroll": "最初のスクロール"
+        "first_scroll": "最初のスクロール",
+        "server": "サーバー",
+        "folder_to_bring": "持ち込むフォルダー",
+        "command": "コマンド",
+        "command_input": "コマンドが受け取るもの"
       }
     },
     "presence": {
@@ -15117,7 +15233,8 @@
         "khoj": "Khoj",
         "goose": "Goose",
         "jan": "Jan",
-        "chatbox": "Chatbox"
+        "chatbox": "Chatbox",
+        "other": "別のアシスタント"
       },
       "providers": {
         "openai": "OpenAI",
@@ -15668,7 +15785,11 @@
       "app_from_answer": "답변에서 앱 만들기",
       "app_page_apis": "앱에 필요한 API 보기",
       "app_page_connect": "앱을 API에 연결",
-      "delete_requests": "요청 삭제"
+      "delete_requests": "요청 삭제",
+      "old_server_look": "이전 서버 조회",
+      "old_server_change": "이전 서버에서 변경",
+      "old_server_fetch": "이전 서버에서 폴더 가져오기",
+      "old_server_leave": "이전 서버 나가기"
     },
     "subjects": {
       "memory": "메모리",
@@ -15732,7 +15853,11 @@
         "first_click": "먼저 클릭할 것",
         "first_type": "먼저 입력할 내용",
         "first_keys": "먼저 누를 키",
-        "first_scroll": "먼저 스크롤"
+        "first_scroll": "먼저 스크롤",
+        "server": "서버",
+        "folder_to_bring": "가져올 폴더",
+        "command": "명령어",
+        "command_input": "명령어가 수신하는 내용"
       }
     },
     "presence": {
@@ -16312,7 +16437,8 @@
         "khoj": "Khoj",
         "goose": "Goose",
         "jan": "Jan",
-        "chatbox": "Chatbox"
+        "chatbox": "Chatbox",
+        "other": "다른 도우미"
       },
       "providers": {
         "openai": "OpenAI",
@@ -16863,7 +16989,11 @@
       "app_from_answer": "إنشاء تطبيق من إجابة",
       "app_page_apis": "عرض واجهات برمجة التطبيقات التي يحتاجها التطبيق",
       "app_page_connect": "ربط تطبيق بواجهة برمجة تطبيقات",
-      "delete_requests": "حذف الطلبات"
+      "delete_requests": "حذف الطلبات",
+      "old_server_look": "النظر إلى الخادم القديم",
+      "old_server_change": "تغيير شيء على الخادم القديم",
+      "old_server_fetch": "إحضار مجلد من الخادم القديم",
+      "old_server_leave": "ترك الخادم القديم"
     },
     "subjects": {
       "memory": "الذاكرة",
@@ -16927,7 +17057,11 @@
         "first_click": "أولاً، انقر على",
         "first_type": "أولاً، اكتب",
         "first_keys": "أولاً، اضغط على هذه المفاتيح",
-        "first_scroll": "أولاً، قم بالتمرير"
+        "first_scroll": "أولاً، قم بالتمرير",
+        "server": "الخادم",
+        "folder_to_bring": "المجلد المراد جلبه",
+        "command": "الأمر",
+        "command_input": "ما يستقبله الأمر"
       }
     },
     "presence": {
@@ -17507,7 +17641,8 @@
         "khoj": "Khoj",
         "goose": "Goose",
         "jan": "Jan",
-        "chatbox": "Chatbox"
+        "chatbox": "Chatbox",
+        "other": "مساعد آخر"
       },
       "providers": {
         "openai": "OpenAI",
@@ -18058,7 +18193,11 @@
       "app_from_answer": "उत्तर से ऐप बनाएं",
       "app_page_apis": "ऐप को आवश्यक API देखें",
       "app_page_connect": "ऐप को API से जोड़ें",
-      "delete_requests": "अनुरोध हटाएं"
+      "delete_requests": "अनुरोध हटाएं",
+      "old_server_look": "पुराने सर्वर को देखें",
+      "old_server_change": "पुराने सर्वर पर कुछ बदलें",
+      "old_server_fetch": "पुराने सर्वर से एक फ़ोल्डर लाएँ",
+      "old_server_leave": "पुराने सर्वर को छोड़ें"
     },
     "subjects": {
       "memory": "मेमोरी",
@@ -18122,7 +18261,11 @@
         "first_click": "पहले, क्लिक करें",
         "first_type": "पहले, टाइप करें",
         "first_keys": "पहले, ये कुंजियाँ दबाएं",
-        "first_scroll": "पहले, स्क्रॉल करें"
+        "first_scroll": "पहले, स्क्रॉल करें",
+        "server": "सर्वर",
+        "folder_to_bring": "लाने के लिए फ़ोल्डर",
+        "command": "कमांड",
+        "command_input": "कमांड को क्या प्राप्त होता है"
       }
     },
     "presence": {
@@ -18702,7 +18845,8 @@
         "khoj": "Khoj",
         "goose": "Goose",
         "jan": "Jan",
-        "chatbox": "Chatbox"
+        "chatbox": "Chatbox",
+        "other": "दूसरा सहायक"
       },
       "providers": {
         "openai": "OpenAI",
@@ -19253,7 +19397,11 @@
       "app_from_answer": "Cavabdan tətbiq yarat",
       "app_page_apis": "Tətbiqə lazım olan API-lərə bax",
       "app_page_connect": "Tətbiqi API-yə qoş",
-      "delete_requests": "Sorğuları sil"
+      "delete_requests": "Sorğuları sil",
+      "old_server_look": "Köhnə serverə bax",
+      "old_server_change": "Köhnə serverdə bir şey dəyiş",
+      "old_server_fetch": "Köhnə serverdən qovluq gətir",
+      "old_server_leave": "Köhnə serveri tərk et"
     },
     "subjects": {
       "memory": "Yaddaş",
@@ -19317,7 +19465,11 @@
         "first_click": "Əvvəlcə, klikləyin",
         "first_type": "Əvvəlcə, yazın",
         "first_keys": "Əvvəlcə, bu düymələri basın",
-        "first_scroll": "Əvvəlcə, sürüşdürün"
+        "first_scroll": "Əvvəlcə, sürüşdürün",
+        "server": "Server",
+        "folder_to_bring": "Gətiriləcək qovluq",
+        "command": "Əmr",
+        "command_input": "Əmrin qəbul etdiyi şey"
       }
     },
     "presence": {
@@ -19897,7 +20049,8 @@
         "khoj": "Khoj",
         "goose": "Goose",
         "jan": "Jan",
-        "chatbox": "Chatbox"
+        "chatbox": "Chatbox",
+        "other": "Başqa köməkçi"
       },
       "providers": {
         "openai": "OpenAI",
@@ -20448,7 +20601,11 @@
       "app_from_answer": "Հավելված ստեղծել պատասխանից",
       "app_page_apis": "Տեսնել հավելվածին անհրաժեշտ API-ները",
       "app_page_connect": "Հավելվածը միացնել API-ին",
-      "delete_requests": "Ջնջել հարցումները"
+      "delete_requests": "Ջնջել հարցումները",
+      "old_server_look": "Նայեք հին սերվերին",
+      "old_server_change": "Փոխեք ինչ-որ բան հին սերվերում",
+      "old_server_fetch": "Բերեք թղթապանակ հին սերվերից",
+      "old_server_leave": "Թողնել հին սերվերը"
     },
     "subjects": {
       "memory": "Հիշողություն",
@@ -20512,7 +20669,11 @@
         "first_click": "Նախ, կտտացրեք",
         "first_type": "Նախ, գրեք",
         "first_keys": "Նախ, սեղմեք այս ստեղները",
-        "first_scroll": "Նախ, ոլորեք"
+        "first_scroll": "Նախ, ոլորեք",
+        "server": "Սերվեր",
+        "folder_to_bring": "Բերելու թղթապանակ",
+        "command": "Հրաման",
+        "command_input": "Հրամանի ստացածը"
       }
     },
     "presence": {
@@ -21092,7 +21253,8 @@
         "khoj": "Khoj",
         "goose": "Goose",
         "jan": "Jan",
-        "chatbox": "Chatbox"
+        "chatbox": "Chatbox",
+        "other": "Մեկ այլ օգնական"
       },
       "providers": {
         "openai": "OpenAI",
@@ -21643,7 +21805,11 @@
       "app_from_answer": "აპის შექმნა პასუხიდან",
       "app_page_apis": "აპისთვის საჭირო API-ების ნახვა",
       "app_page_connect": "აპის API-სთან დაკავშირება",
-      "delete_requests": "მოთხოვნების წაშლა"
+      "delete_requests": "მოთხოვნების წაშლა",
+      "old_server_look": "ძველი სერვერის დათვალიერება",
+      "old_server_change": "რაღაცის შეცვლა ძველ სერვერზე",
+      "old_server_fetch": "საქაღალდის მოტანა ძველი სერვერიდან",
+      "old_server_leave": "ძველი სერვერის დატოვება"
     },
     "subjects": {
       "memory": "მეხსიერება",
@@ -21707,7 +21873,11 @@
         "first_click": "პირველად, დააწკაპუნეთ",
         "first_type": "პირველად, დაწერეთ",
         "first_keys": "პირველად, დააჭირეთ ამ კლავიშებს",
-        "first_scroll": "პირველად, გადახვიეთ"
+        "first_scroll": "პირველად, გადახვიეთ",
+        "server": "სერვერი",
+        "folder_to_bring": "საქაღალდე, რომლის მოტანაც გსურთ",
+        "command": "ბრძანება",
+        "command_input": "რას იღებს ბრძანება"
       }
     },
     "presence": {
@@ -22287,7 +22457,8 @@
         "khoj": "Khoj",
         "goose": "Goose",
         "jan": "Jan",
-        "chatbox": "Chatbox"
+        "chatbox": "Chatbox",
+        "other": "სხვა ასისტენტი"
       },
       "providers": {
         "openai": "OpenAI",
@@ -22838,7 +23009,11 @@
       "app_from_answer": "Bir yanıttan uygulama yap",
       "app_page_apis": "Bir uygulamanın ihtiyaç duyduğu API'leri gör",
       "app_page_connect": "Bir uygulamayı bir API'ye bağla",
-      "delete_requests": "İstekleri sil"
+      "delete_requests": "İstekleri sil",
+      "old_server_look": "Eski sunucuya bak",
+      "old_server_change": "Eski sunucuda bir şeyi değiştir",
+      "old_server_fetch": "Eski sunucudan bir klasör getir",
+      "old_server_leave": "Eski sunucudan ayrılın"
     },
     "subjects": {
       "memory": "Bellek",
@@ -22902,7 +23077,11 @@
         "first_click": "İlk olarak, tıklayın",
         "first_type": "İlk olarak, yazın",
         "first_keys": "İlk olarak, bu tuşlara basın",
-        "first_scroll": "İlk olarak, kaydırın"
+        "first_scroll": "İlk olarak, kaydırın",
+        "server": "Sunucu",
+        "folder_to_bring": "Getirilecek klasör",
+        "command": "Komut",
+        "command_input": "Komutun aldığı girdi"
       }
     },
     "presence": {
@@ -23482,7 +23661,8 @@
         "khoj": "Khoj",
         "goose": "Goose",
         "jan": "Jan",
-        "chatbox": "Chatbox"
+        "chatbox": "Chatbox",
+        "other": "Başka bir asistan"
       },
       "providers": {
         "openai": "OpenAI",
@@ -24033,7 +24213,11 @@
       "app_from_answer": "Создать приложение из ответа",
       "app_page_apis": "Посмотреть API, которые нужны приложению",
       "app_page_connect": "Подключить приложение к API",
-      "delete_requests": "Удалить запросы"
+      "delete_requests": "Удалить запросы",
+      "old_server_look": "Посмотреть на старый сервер",
+      "old_server_change": "Изменить что-то на старом сервере",
+      "old_server_fetch": "Перенести папку со старого сервера",
+      "old_server_leave": "Покинуть старый сервер"
     },
     "subjects": {
       "memory": "Память",
@@ -24097,7 +24281,11 @@
         "first_click": "Сначала нажмите на",
         "first_type": "Сначала напишите",
         "first_keys": "Сначала нажмите эти клавиши",
-        "first_scroll": "Сначала прокрутите"
+        "first_scroll": "Сначала прокрутите",
+        "server": "Сервер",
+        "folder_to_bring": "Папка для переноса",
+        "command": "Команда",
+        "command_input": "Что получает команда"
       }
     },
     "presence": {
@@ -24677,7 +24865,8 @@
         "khoj": "Khoj",
         "goose": "Goose",
         "jan": "Jan",
-        "chatbox": "Chatbox"
+        "chatbox": "Chatbox",
+        "other": "Другой ассистент"
       },
       "providers": {
         "openai": "OpenAI",
@@ -25228,7 +25417,11 @@
       "app_from_answer": "Створити застосунок із відповіді",
       "app_page_apis": "Переглянути API, потрібні застосунку",
       "app_page_connect": "Підключити застосунок до API",
-      "delete_requests": "Видалити запити"
+      "delete_requests": "Видалити запити",
+      "old_server_look": "Подивитися на старий сервер",
+      "old_server_change": "Змінити щось на старому сервері",
+      "old_server_fetch": "Принести папку зі старого сервера",
+      "old_server_leave": "Залишити старий сервер"
     },
     "subjects": {
       "memory": "Пам’ять",
@@ -25292,7 +25485,11 @@
         "first_click": "Спочатку натисніть на",
         "first_type": "Спочатку напишіть",
         "first_keys": "Спочатку натисніть ці клавіші",
-        "first_scroll": "Спочатку прокрутіть"
+        "first_scroll": "Спочатку прокрутіть",
+        "server": "Сервер",
+        "folder_to_bring": "Папка для перенесення",
+        "command": "Команда",
+        "command_input": "Що отримує команда"
       }
     },
     "presence": {
@@ -25872,7 +26069,8 @@
         "khoj": "Khoj",
         "goose": "Goose",
         "jan": "Jan",
-        "chatbox": "Chatbox"
+        "chatbox": "Chatbox",
+        "other": "Інший помічник"
       },
       "providers": {
         "openai": "OpenAI",

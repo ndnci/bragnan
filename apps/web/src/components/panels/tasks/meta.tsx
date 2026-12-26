@@ -101,6 +101,7 @@ export function WorkBadge({ state }: { state: keyof typeof WORK_COLORS }) {
       variant="light"
       color={WORK_COLORS[state]}
       leftSection={<IconRobot size={10} />}
+      className="shrink-0"
     >
       {t(`states.${state}`)}
     </InfoBadge>

@@ -7,6 +7,7 @@
 
 pub mod archive;
 mod aside;
+pub mod commands;
 pub mod conv;
 pub mod digest;
 pub mod job;
@@ -394,10 +395,11 @@ fn list_files(dir: &Path) -> Vec<String> {
     out
 }
 
-async fn scan_dir(dir: PathBuf) -> Result<Option<Scan>, Error> {
+/// `any`: an assistant that is not known is read too, for its files and its documents.
+async fn scan_dir(dir: PathBuf, any: bool) -> Result<Option<Scan>, Error> {
     tokio::task::spawn_blocking(move || {
         let files = list_files(&dir);
-        let mut found = scan::scan(&dir, &files)?;
+        let mut found = scan::scan(&dir, &files, any)?;
         let left = std::fs::read(dir.join(job::WHOLE)).unwrap_or_default();
         found
             .not_imported
@@ -424,6 +426,26 @@ pub async fn create(
     staged: &Staged,
     file_name: Option<String>,
 ) -> Result<AgentImport, Error> {
+    preview_of(x, scope, staged, file_name, false).await
+}
+
+/// The same for a folder known to be an assistant's, even one that Bragnan has never heard of (ADR-0181).
+pub async fn create_any(
+    x: &Imports,
+    scope: Scope,
+    staged: &Staged,
+    file_name: Option<String>,
+) -> Result<AgentImport, Error> {
+    preview_of(x, scope, staged, file_name, true).await
+}
+
+async fn preview_of(
+    x: &Imports,
+    scope: Scope,
+    staged: &Staged,
+    file_name: Option<String>,
+    any: bool,
+) -> Result<AgentImport, Error> {
     {
         let mut tx = x.db.scoped(scope).await?;
         sweep(x, &mut tx).await?;
@@ -439,7 +461,7 @@ pub async fn create(
         staged.discard().await;
     }
     job::mark_whole(&dir, &unpacked??.left).await?;
-    let Some(found) = scan_dir(dir.clone()).await? else {
+    let Some(found) = scan_dir(dir.clone(), any).await? else {
         staged.discard().await;
         remove_dir(&dir).await;
         return Err(archive::file_error(

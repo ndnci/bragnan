@@ -4693,7 +4693,12 @@ const remotesKey = ["agent-import-remotes"] as const;
 
 /** Imports over SSH waiting for their folder (ADR-0057). */
 export function useAgentImportRemotes() {
-  return useQuery({ queryKey: remotesKey, queryFn: () => unwrap(api.GET("/api/v1/imports/remote")) });
+  return useQuery({
+    queryKey: remotesKey,
+    queryFn: () => unwrap(api.GET("/api/v1/imports/remote")),
+    // While the assistant works there, it ends without this screen.
+    refetchInterval: (q) => (q.state.data?.some((r) => r.status === "working") ? 10_000 : false),
+  });
 }
 
 /** Makes the key pair of an import over SSH and returns the line to allow it. */
@@ -4728,6 +4733,21 @@ export function useFetchAgentImportRemote() {
       void qc.invalidateQueries({ queryKey: remotesKey });
       void qc.invalidateQueries({ queryKey: importsKey });
     },
+  });
+}
+
+/** Lets the assistant take care of the confirmed server (ADR-0181): the request that does it. */
+export function useStartAgentImportRemote() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (b: { id: string; hostKey: string; text: string }) =>
+      unwrap(
+        api.POST("/api/v1/imports/remote/{id}/start", {
+          params: { path: { id: b.id } },
+          body: { host_key: b.hostKey, text: b.text },
+        }),
+      ),
+    onSettled: () => qc.invalidateQueries({ queryKey: remotesKey }),
   });
 }
 

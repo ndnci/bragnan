@@ -14894,6 +14894,92 @@
         }
       }
     },
+    "/api/v1/imports/remote/{id}/start": {
+      "post": {
+        "tags": [
+          "imports"
+        ],
+        "summary": "Lets the assistant take care of the old server (ADR-0181): checks that it is the one the person confirmed and\nthat it lets the key in, then starts the conversation that moves them in. The key is deleted when the assistant is\ndone, when the person stops it, or after a day.",
+        "operationId": "startAgentImportRemote",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StartAgentImportRemote"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreatedRun"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/imports/{id}": {
       "get": {
         "tags": [
@@ -32899,7 +32985,16 @@
           "zeroclaw",
           "nullclaw",
           "picoclaw",
-          "path"
+          "path",
+          "unknown"
+        ]
+      },
+      "AgentImportFreedom": {
+        "type": "string",
+        "description": "What the assistant changes on the server without asking.",
+        "enum": [
+          "ask",
+          "alone"
         ]
       },
       "AgentImportHostKey": {
@@ -32962,6 +33057,14 @@
             "$ref": "#/components/schemas/AgentImportPart"
           }
         }
+      },
+      "AgentImportMode": {
+        "type": "string",
+        "description": "Who does the work there.",
+        "enum": [
+          "simple",
+          "assistant"
+        ]
       },
       "AgentImportNote": {
         "type": "object",
@@ -33146,6 +33249,8 @@
           "public_key",
           "authorized_key",
           "command",
+          "mode",
+          "freedom",
           "status",
           "created_at",
           "expires_at"
@@ -33157,7 +33262,7 @@
           },
           "command": {
             "type": "string",
-            "description": "The only command the key can run."
+            "description": "The only command the key can run; empty when the assistant takes care of it."
           },
           "created_at": {
             "type": "string",
@@ -33176,6 +33281,9 @@
           },
           "folder": {
             "$ref": "#/components/schemas/AgentImportFolder"
+          },
+          "freedom": {
+            "$ref": "#/components/schemas/AgentImportFreedom"
           },
           "host": {
             "type": "string"
@@ -33199,6 +33307,9 @@
             "format": "uuid",
             "description": "The import made from the fetched folder."
           },
+          "mode": {
+            "$ref": "#/components/schemas/AgentImportMode"
+          },
           "path": {
             "type": "string",
             "description": "The folder read, as shown to the person (`~/.openclaw`)."
@@ -33212,9 +33323,17 @@
             "type": "string",
             "description": "The public key to allow on the old server (OpenSSH format)."
           },
+          "run_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The last request of the conversation where the assistant takes care of it."
+          },
           "status": {
             "type": "string",
-            "description": "`waiting`, `fetched`, `failed`, `cancelled` or `expired`."
+            "description": "`waiting`, `working`, `fetched`, `failed`, `cancelled`, `expired` or, once the assistant is done, `finished`."
           },
           "user": {
             "type": "string"
@@ -48771,8 +48890,15 @@
           "folder": {
             "$ref": "#/components/schemas/AgentImportFolder"
           },
+          "freedom": {
+            "$ref": "#/components/schemas/AgentImportFreedom",
+            "description": "With `mode: assistant`."
+          },
           "host": {
             "type": "string"
+          },
+          "mode": {
+            "$ref": "#/components/schemas/AgentImportMode"
           },
           "path": {
             "type": [
@@ -51079,7 +51205,8 @@
           "khoj",
           "goose",
           "jan",
-          "chatbox"
+          "chatbox",
+          "other"
         ]
       },
       "PlatformChange": {
@@ -57518,6 +57645,23 @@
           },
           "title": {
             "type": "string"
+          }
+        }
+      },
+      "StartAgentImportRemote": {
+        "type": "object",
+        "required": [
+          "host_key",
+          "text"
+        ],
+        "properties": {
+          "host_key": {
+            "type": "string",
+            "description": "The host key fingerprint the person confirmed (`SHA256:…`)."
+          },
+          "text": {
+            "type": "string",
+            "description": "What the person asks, in their language: the first message of the conversation."
           }
         }
       },
