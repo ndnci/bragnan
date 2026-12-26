@@ -20,6 +20,7 @@ mod http;
 pub mod media;
 pub mod openai;
 mod prompt;
+mod responses;
 mod retired;
 mod sse;
 mod studio;
@@ -69,7 +70,8 @@ pub enum Part {
         id: String,
         name: String,
         arguments: Value,
-        /// Opaque provider token that must be sent back with the call (Gemini thought signatures).
+        /// Opaque provider token that must be sent back with the call (Gemini thought signatures, what a model of
+        /// OpenAI thought before it).
         #[serde(default, skip_serializing_if = "Option::is_none")]
         signature: Option<String>,
     },
