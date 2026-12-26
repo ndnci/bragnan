@@ -21,6 +21,7 @@ import {
   IconTrash,
   IconUsers,
   IconX,
+  IconSparkles,
 } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState, type ComponentType } from "react";
@@ -282,6 +283,7 @@ function SubjectView({ id, onBack, onLeave }: { id: string; onBack: () => void; 
   const markRead = useMarkRead();
   const remove = useDeleteNotification();
   const openAutomation = useUi((s) => s.openAutomation);
+  const go = useUi((s) => s.go);
   const subject = subjects.data?.find((s) => s.id === id);
   const name = subject ? subjectName(subject, (k) => t(`subjects.${k}`)) : "";
 
@@ -315,17 +317,29 @@ function SubjectView({ id, onBack, onLeave }: { id: string; onBack: () => void; 
       <div className="flex max-h-[460px] flex-col gap-3 overflow-y-auto p-3">
         {subject && <DeliveryChoice subject={subject} />}
         {subject?.automation_id && (
-          <Button
-            size="compact-xs"
-            variant="default"
-            className="self-start"
-            onClick={() => {
-              openAutomation(subject.automation_id!);
-              onLeave();
-            }}
-          >
-            {t("subjects.openAutomation")}
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            <Button
+              size="compact-xs"
+              variant="default"
+              onClick={() => {
+                openAutomation(subject.automation_id!);
+                onLeave();
+              }}
+            >
+              {t("subjects.openAutomation")}
+            </Button>
+            <Button
+              size="compact-xs"
+              variant="light"
+              leftSection={<IconSparkles size={14} aria-hidden="true" />}
+              onClick={() => {
+                go({ panel: "automations", automation: subject.automation_id!, ask: true });
+                onLeave();
+              }}
+            >
+              {t("subjects.askAutomation")}
+            </Button>
+          </div>
         )}
         {subject?.key === "reminders" && <ComingReminders />}
         {!inbox.data ? (

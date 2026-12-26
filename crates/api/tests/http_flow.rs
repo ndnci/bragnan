@@ -1541,6 +1541,23 @@ async fn automations_crud_preview_and_signed_webhooks() {
     let (_, _, all) = call(&app, get("/api/v1/automations")).await;
     assert_eq!(all.as_array().unwrap().len(), 1);
 
+    // A change asked for from its screen is a request like any other (ADR-0187).
+    let ask = |id: &str, text: &str| {
+        send(
+            "POST",
+            &format!("/api/v1/automations/{id}/ask"),
+            json!({ "text": text }),
+        )
+    };
+    let (s, _, asked) = call(&app, ask(&id, "On Tuesdays rather")).await;
+    assert_eq!(s, StatusCode::CREATED, "{asked}");
+    assert_eq!(asked["message"]["content"], "On Tuesdays rather");
+    assert_eq!(asked["run"]["status"], "queued");
+    let (s, _, _) = call(&app, ask(&id, "  ")).await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY);
+    let (s, _, _) = call(&app, ask(&Uuid::now_v7().to_string(), "Repair it")).await;
+    assert_eq!(s, StatusCode::NOT_FOUND);
+
     let mut renamed = weekly.clone();
     renamed["name"] = json!("Monday review");
     let (s, _, a) = call(&app, send("PUT", &format!("/api/v1/automations/{id}"), renamed)).await;

@@ -257,6 +257,9 @@ pub struct StartRun {
     /// It takes care of this server, whose key was checked (`crate::moving`), in a conversation of its own. What
     /// follows there does too, until the key is deleted.
     pub moving: Option<Uuid>,
+    /// Asked from the screen of this automation (`crate::about_automation`), in a conversation of its own: what follows
+    /// there is about it too.
+    pub about_automation: Option<Uuid>,
 }
 
 /// Checks the budget and the time a person gives a request.
@@ -434,21 +437,20 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
         };
         goes_on.then_some(crate::introduction::INTRODUCTION)
     };
-    let conversation_id =
-        match existing {
-            Some((id, _)) => {
-                sqlx::query("UPDATE conversations SET updated_at = now() WHERE id = $1")
-                    .bind(id)
-                    .execute(&mut *tx)
-                    .await
-                    .map_err(db_err)?;
-                id
-            }
-            None => {
-                let id = new_id();
-                sqlx::query(
-                "INSERT INTO conversations (id, tenant_id, workspace_id, user_id, agent_id, title, private)
-                 VALUES ($1, $2, $3, $4, $5, $6, $7)",
+    let conversation_id = match existing {
+        Some((id, _)) => {
+            sqlx::query("UPDATE conversations SET updated_at = now() WHERE id = $1")
+                .bind(id)
+                .execute(&mut *tx)
+                .await
+                .map_err(db_err)?;
+            id
+        }
+        None => {
+            let id = new_id();
+            sqlx::query(
+                "INSERT INTO conversations (id, tenant_id, workspace_id, user_id, agent_id, title, private, automation_id)
+                 VALUES ($1, $2, $3, $4, $5, $6, $7, $8)",
             )
             .bind(id)
             .bind(scope.tenant_id)
@@ -457,12 +459,13 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
             .bind(agent_id)
             .bind(input.handed.as_ref().map_or_else(|| title_from(text), |h| title_from(&h.title)))
             .bind(private.map(Private::as_str))
+            .bind(input.about_automation)
             .execute(&mut *tx)
             .await
             .map_err(db_err)?;
-                id
-            }
-        };
+            id
+        }
+    };
 
     if let Some(server) = input.moving {
         crate::imports::remote::give(&mut tx, server, conversation_id).await?;

@@ -8,7 +8,9 @@
 //! - `test_automation_script`: one run of a version in the sandbox, reaching only its sites. What
 //!   the program reads on the internet comes back as outside content.
 //!
-//! Writing a program changes nothing that runs, so it does not ask; nothing is approved by a tool.
+//! Writing a program changes nothing that runs, so it does not ask; nothing is approved by a tool. When
+//! the person said that the next versions of an automation need no answer (ADR-0187), one that goes no
+//! further than what they approved runs once its test passed.
 //! A run started by an automation cannot write programs (no automation creates automations).
 
 use std::sync::{Arc, LazyLock};
@@ -256,6 +258,16 @@ fn waiting(name: &str, v: &Version) -> String {
     )
 }
 
+/// The person said that the next versions need no answer: this one runs once its test passes.
+fn only_to_test(name: &str, v: &Version) -> String {
+    format!(
+        "Version {} of “{name}” does not wait for the person: they let the next versions of this automation run \
+         without asking, and this one goes no further than what they approved. It runs as soon as its test \
+         passes: call {TEST} now, then tell them what changed. If the test fails, write another version.",
+        v.version
+    )
+}
+
 fn draft_of(args: &Value, base: Option<&Version>) -> Result<Draft, ToolError> {
     let text = |k: &str| args.get(k).and_then(Value::as_str).map(str::to_owned);
     let permissions: Option<Vec<Permission>> = match args.get("permissions") {
@@ -384,14 +396,19 @@ impl Tool for UpdateScript {
             let base = scripts::version(&mut tx, id, None).await.ok();
             let draft = draft_of(&args, base.as_ref())?;
             let v = scripts::propose(&mut tx, id, &draft).await.map_err(tool_error)?;
-            notify_pending(&mut tx, &ctx, &a.name, &v).await?;
+            let alone = scripts::needs_only_its_test(&mut tx, &v).await?;
+            if !alone {
+                notify_pending(&mut tx, &ctx, &a.name, &v).await?;
+            }
             tx.commit().await.map_err(db_err)?;
+            let (content, then) = if alone {
+                (only_to_test(&a.name, &v), "it runs once its test passes")
+            } else {
+                (waiting(&a.name, &v), "it waits for your approval")
+            };
             Ok(ToolOutput {
-                content: waiting(&a.name, &v),
-                summary: format!(
-                    "Wrote version {} of “{}”; it waits for your approval.",
-                    v.version, a.name
-                ),
+                content,
+                summary: format!("Wrote version {} of “{}”; {then}.", v.version, a.name),
                 subject: Subject::new("automation", a.id),
             })
         })
@@ -510,10 +527,28 @@ impl Tool for TestScript {
             });
             let mut tx = ctx.db.scoped(ctx.scope).await?;
             scripts::record_test(&mut tx, v.id, &test).await?;
+            let now = OffsetDateTime::now_utc();
+            let runs = scripts::run_once_tested(&mut tx, ctx.scope, id, v.id, now)
+                .await?
+                .is_some();
             tx.commit().await.map_err(db_err)?;
+            let then = if runs {
+                format!(
+                    "\nVersion {} runs from now on, without asking the person: they allowed it. Tell them what \
+                     changed.",
+                    v.version
+                )
+            } else {
+                String::new()
+            };
             Ok(ToolOutput {
-                content: format!("{}\n{verdict}", super::code::describe(&r)),
-                summary: if ok {
+                content: format!("{}\n{verdict}{then}", super::code::describe(&r)),
+                summary: if runs {
+                    format!(
+                        "Tested version {} of the program: it works, and runs from now on.",
+                        v.version
+                    )
+                } else if ok {
                     format!("Tested version {} of the program: it works.", v.version)
                 } else {
                     format!("Tested version {} of the program: it failed.", v.version)

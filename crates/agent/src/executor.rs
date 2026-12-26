@@ -264,6 +264,8 @@ struct PromptContext {
     /// What it is for, when it is made for one thing alone: finding past requests (ADR-0119), or an arrangement of
     /// the home screen (ADR-0156).
     guide: Option<String>,
+    /// The conversation is about one automation: what reads and changes it is at hand.
+    about_automation: bool,
     /// The first conversation, where it gets to know the person: how many answers it already gave there.
     introducing: Option<i64>,
     /// The APIs they connected: the name calls and views give each, and the one people read.
@@ -308,6 +310,7 @@ async fn load_context(
         }
         _ => None,
     };
+    let automation = crate::about_automation::of_conversation(&mut tx, run.conversation_id).await?;
     let private = run.private.as_deref().and_then(Private::parse);
     // A skill may be about the person, or learned from what they do.
     let skills = match private {
@@ -421,7 +424,8 @@ async fn load_context(
         _ if run.handed_by.is_some() => Some(together::HANDED.to_owned()),
         other => Screen::of(other)
             .map(Screen::guide)
-            .or_else(|| Some(Wanted::of(other)?.guide(&locale))),
+            .or_else(|| Some(Wanted::of(other)?.guide(&locale)))
+            .or_else(|| automation.map(crate::about_automation::guide)),
     };
     Ok(PromptContext {
         display_name,
@@ -434,6 +438,7 @@ async fn load_context(
         skills,
         private,
         guide,
+        about_automation: automation.is_some(),
         introducing,
         apis,
     })
@@ -1331,6 +1336,10 @@ async fn work(
     } else {
         BTreeSet::new()
     };
+    if ctx.about_automation && main_tools {
+        let own = crate::about_automation::TOOLS.into_iter();
+        offered.extend(own.filter(|n| tools.get(n).is_some()).map(str::to_owned));
+    }
     if introducing && main_tools {
         let known = crate::introduction::TOOLS
             .into_iter()
@@ -4916,6 +4925,7 @@ mod tests {
                     skills: crate::skills::Index::default(),
                     private,
                     guide: None,
+                    about_automation: false,
                     introducing: None,
                     apis: Vec::new(),
                 },

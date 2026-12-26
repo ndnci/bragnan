@@ -1,7 +1,14 @@
 "use client";
 
 import { ActionIcon, Button, NumberInput, SegmentedControl, Switch, Tooltip } from "@mantine/core";
-import { IconArrowLeft, IconCode, IconPlayerPlay, IconTrash } from "@tabler/icons-react";
+import {
+  IconArrowLeft,
+  IconCheck,
+  IconCode,
+  IconInfinity,
+  IconPlayerPlay,
+  IconTrash,
+} from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
 import { confirmAction } from "@/components/Confirm";
@@ -13,14 +20,17 @@ import {
   useRunAutomation,
   useSetAutomationPaused,
   useSetAutomationSchedule,
+  useSetAutomationScriptAlways,
   type Automation,
   type AutomationScript,
 } from "@/lib/api";
 import { DEFAULT_SIMPLE, fromRrule, toRrule, type Simple } from "@/lib/schedule";
 import { useUi } from "@/lib/store";
 import { ProgramText } from "../../answer/ProgramText";
+import { AnswerMenu } from "../../AnswerMenu";
 import { DisabledReason, InfoBadge } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
+import { Notice } from "../../Notice";
 import { Card, ListSkeleton, useNotify } from "../ui";
 import { SimpleBuilder } from "./Editor";
 import { describeTrigger } from "./describe";
@@ -101,8 +111,9 @@ function TestResult({ v }: { v: AutomationScript }) {
 
 /**
  * A version that waits for the person: what it does, the sites it reaches, what it may do
- * without asking, its test and its code, then Approve or Decline. Shown in the chat under the
- * assistant's answer and in the automation's page.
+ * without asking, its test and its code, then Approve or Decline. The arrow of Approve lets the next
+ * versions run without asking, within this one (ADR-0187). Shown in the chat under the assistant's
+ * answer and in the automation's page.
  */
 export function ScriptReview({ automationId, inChat = false }: { automationId: string; inChat?: boolean }) {
   const t = useTranslations("automations.script");
@@ -130,11 +141,11 @@ export function ScriptReview({ automationId, inChat = false }: { automationId: s
       </div>
     );
   }
-  const answer = (approve: boolean) =>
+  const answer = (approve: boolean, always = false) =>
     decide.mutate(
-      { id: automationId, versionId: pending.id, approve },
+      { id: automationId, versionId: pending.id, approve, always },
       {
-        onSuccess: () => notify.saved(approve ? t("approved") : t("declined")),
+        onSuccess: () => notify.saved(!approve ? t("declined") : always ? t("approvedAlways") : t("approved")),
         onError: notify.error,
       },
     );
@@ -160,12 +171,48 @@ export function ScriptReview({ automationId, inChat = false }: { automationId: s
       <Facts v={pending} />
       <TestResult v={pending} />
       <Program v={pending} />
+      {a.script_always && <Notice tone="warn">{t("alwaysStillAsks")}</Notice>}
       <p className="m-0 text-[11px] text-muted">{t("approveHint")}</p>
       <div className="flex flex-wrap gap-2">
-        <Button size="compact-sm" loading={decide.isPending} onClick={() => answer(true)}>
-          {t("approve")}
-        </Button>
-        <Button size="compact-sm" variant="default" disabled={decide.isPending} onClick={() => answer(false)}>
+        {/* Once it is allowed for the next versions, it is taken back on the page of the automation. */}
+        {a.script_always ? (
+          <Button size="compact-sm" radius="xl" loading={decide.isPending} onClick={() => answer(true)}>
+            {t("approve")}
+          </Button>
+        ) : (
+          <Button.Group>
+            <Button size="compact-sm" radius="xl" loading={decide.isPending} onClick={() => answer(true)}>
+              {t("approve")}
+            </Button>
+            <AnswerMenu
+              label={t("longer.label")}
+              busy={decide.isPending}
+              onPick={(value) => answer(true, value === "always")}
+              testId="script-longer"
+              answers={[
+                {
+                  value: "once",
+                  icon: IconCheck,
+                  name: t("longer.once"),
+                  about: t("longer.onceAbout"),
+                },
+                {
+                  value: "always",
+                  icon: IconInfinity,
+                  name: t("longer.always"),
+                  about: t("longer.alwaysAbout"),
+                },
+              ]}
+            />
+          </Button.Group>
+        )}
+        <Button
+          size="compact-sm"
+          radius="xl"
+          variant="default"
+          disabled={decide.isPending}
+          onClick={() => answer(false)}
+        >
           {t("decline")}
         </Button>
       </div>
@@ -263,6 +310,7 @@ export function ScriptAutomation({
   const notify = useNotify();
   const versions = useAutomationScripts(a.id);
   const paused = useSetAutomationPaused();
+  const always = useSetAutomationScriptAlways();
   const run = useRunAutomation();
   const remove = useDeleteAutomation();
   const [editing, setEditing] = useState(false);
@@ -360,6 +408,20 @@ export function ScriptAutomation({
             <p className="m-0 text-sm">{approved.summary}</p>
             <Facts v={approved} />
             <Program v={approved} />
+            <Switch
+              size="sm"
+              color="accent"
+              checked={a.script_always}
+              disabled={always.isPending}
+              label={t("script.always")}
+              description={t("script.alwaysAbout")}
+              onChange={(e) =>
+                always.mutate(
+                  { id: a.id, always: e.currentTarget.checked },
+                  { onSuccess: () => notify.saved(), onError: notify.error },
+                )
+              }
+            />
           </div>
         ) : (
           !a.script_pending && <p className="m-0 text-xs text-muted">{t("script.nothingApproved")}</p>

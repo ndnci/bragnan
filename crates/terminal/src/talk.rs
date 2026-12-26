@@ -291,7 +291,12 @@ pub async fn once(client: &mut Client, said: &str, with: &With, detach: bool, ou
         );
         return Ok(0);
     }
-    watch(client, &id, std::io::stderr().is_terminal(), out).await
+    watched(client, &id, out).await
+}
+
+/// Follows a request that another command started, until its answer.
+pub async fn watched(client: &mut Client, id: &str, out: Out) -> Result<u8> {
+    watch(client, id, std::io::stderr().is_terminal(), out).await
 }
 
 // ── A conversation ──────────────────────────────────────────────────────────

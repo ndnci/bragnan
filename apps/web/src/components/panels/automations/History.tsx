@@ -14,6 +14,7 @@ import { formatMoney } from "@bragnan/client/money";
 import { InfoBadge } from "../../Explain";
 import { FormModal } from "../../FormModal";
 import { Card, Empty, useNotify, ListSkeleton } from "../ui";
+import { RepairRun } from "./Ask";
 
 const COLORS: Record<AutomationRun["status"], string> = {
   queued: "gray",
@@ -106,7 +107,9 @@ export function RunHistory({ automation: a }: { automation: Automation }) {
                   <Table.Td>
                     {r.cost_micros > 0 ? formatMoney(format, r.cost_micros, currency) : "—"}
                   </Table.Td>
-                  <Table.Td className="text-end">
+                  <Table.Td>
+                    <span className="flex flex-wrap items-center justify-end gap-1">
+                    {r.status === "failed" && <RepairRun automation={a} run={r} />}
                     {(r.status === "queued" || r.status === "running") && (
                       <Button
                         size="compact-xs"
@@ -132,6 +135,7 @@ export function RunHistory({ automation: a }: { automation: Automation }) {
                           {t("retry")}
                         </Button>
                       )}
+                    </span>
                   </Table.Td>
                 </Table.Tr>
               ))}

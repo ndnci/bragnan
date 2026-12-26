@@ -1921,7 +1921,26 @@
         "server": "Sunucu",
         "folder_to_bring": "Getirilecek klasör",
         "command": "Komut",
-        "command_input": "Komutun aldığı girdi"
+        "command_input": "Komutun aldığı girdi",
+        "automation": "Otomasyon",
+        "name_now": "Mevcut ad",
+        "goal_now": "Mevcut hedef",
+        "goal": "Yeni hedef",
+        "prompt_now": "Mevcut istek",
+        "prompt": "Yeni istek",
+        "title_now": "Mevcut başlık",
+        "notes_now": "Mevcut notlar",
+        "notes": "Yeni notlar",
+        "text_now": "Mevcut metin",
+        "schedule_now": "Mevcut zamanlama",
+        "schedule": "Yeni zamanlama",
+        "run_at_now": "Mevcut tarih",
+        "run_at": "Yeni tarih",
+        "timezone_now": "Mevcut saat dilimi",
+        "timezone": "Yeni saat dilimi",
+        "next_runs": "Sonraki çalıştırmalar",
+        "turned_on": "Tekrar açıldı",
+        "paused": "Duraklatıldı"
       },
       "oneByOne": "Tek tek yanıtla",
       "together": "Hepsini bir kerede yanıtla ({count})",
@@ -3778,7 +3797,8 @@
         "digestInfo": "Her etkinlik için bir mesaj yerine, {hour} saatinde tüm yenilikleri içeren günde bir mesaj.",
         "silentInfo": "Yalnızca burada tutulur: telefonunuza, sohbetlerinize veya e-postanıza bildirim gelmez.",
         "hour": "Özetin saati"
-      }
+      },
+      "askAutomation": "Değişiklik isteyin"
     },
     "reminders": {
       "new": "Yeni hatırlatıcı",
@@ -4174,13 +4194,24 @@
       "newVersionTitle": "“{name}”: {version} sürümünü onaylıyor musunuz?",
       "waiting": "Sizi bekliyor",
       "waitingInfo": "Siz onaylayana kadar yeni bir şey çalışmaz. O zamana kadar, varsa onaylanmış sürüm çalışmaya devam eder.",
-      "approveHint": "Onaylamak, bu programın kendi zamanlamasına göre çalışmasına, yalnızca bu sitelere erişmesine ve Bragnan'ı yukarıda yazıldığı gibi uyandırmasına izin verir. Her değişiklik sizi tekrar sorar.",
+      "approveHint": "Onaylama, bu programın kendi programında çalışmasına, yalnızca bu sitelere erişmesine ve yukarıda yazıldığı gibi Bragnan'ı uyandırmasına izin verir. Her değişiklikte size tekrar sorar, Her Zaman'ı seçmediğiniz sürece.",
       "approve": "Onayla",
+      "approvedAlways": "Onaylandı. Sonraki sürümler size sormadan, bu sınırlar içinde çalışır.",
+      "alwaysStillAsks": "Yeni sürümlerin sormadan çalışmasına izin verdiniz. Bu sürüm hala soruyor: onayladığınız sürümden daha ileri gidiyor veya testi geçmedi.",
+      "longer": {
+        "label": "Sonraki sürümler için de",
+        "once": "Bu sürüm",
+        "onceAbout": "Bir sonraki sürüm size tekrar sorar.",
+        "always": "Her Zaman, bu otomasyon için",
+        "alwaysAbout": "Sonraki sürümler, testleri geçtikten sonra, başka bir siteye erişmedikleri, Bragnan'ı daha sık uyandırmadıkları ve daha fazla izin verilmediği sürece çalışır. Aksi takdirde size sorulur. Bunu otomasyon sayfasında geri alabilirsiniz."
+      },
+      "always": "Yeni sürümler sormadan çalışır",
+      "alwaysAbout": "Yalnızca testleri geçtikten sonra, başka site olmadan, daha fazla uyandırma olmadan ve çalışan sürümden başka izin olmadan. Aksi takdirde size sorulur.",
       "decline": "Reddet",
       "runNotApproved": "Önce programını onaylayın.",
       "version": "Program, sürüm {version}",
       "runs": "Çalışıyor",
-      "runsInfo": "Bu, çalışan sürümdür. Yeni bir sürüm, yalnızca siz onayladıktan sonra onun yerini alır.",
+      "runsInfo": "Bu, çalışan sürümdür. Yeni bir sürüm, onayladığınızda veya aşağıda izin verdiyseniz kendi kendine onu değiştirir.",
       "nothingApproved": "Hiçbir program onaylanmadı: bu otomasyon çalışmıyor."
     },
     "templates": {
@@ -4236,6 +4267,48 @@
       "ticked": "İşaretli",
       "unticked": "İşaretsiz",
       "quiet": "Bir otomasyon tarafından yazılan veya bir dosyadan içe aktarılan satırlar hiçbir şey başlatmaz."
+    },
+    "ask": {
+      "button": "Değişiklik iste",
+      "named": "{name} için değişiklik iste",
+      "title": "“{name}” içinde ne değişmeli?",
+      "bar": "Bir sorun mu var, yoksa daha iyi hale getirmek için bir fikir mi? Bragnan bu otomasyonu ve son çalıştırmalarını zaten biliyor.",
+      "about": "Seçin veya kendi kelimelerinizle söyleyin. Bragnan bu otomasyonu, ayarlarını ve son çalıştırmalarını zaten biliyor ve her değişikliği yapmadan önce size gösteriyor.",
+      "failed": "Son çalıştırma başarısız oldu",
+      "failedAbout": "Bragnan nedenini bulup bir onarım önerebilir. Her değişikliği yapmadan önce size gösterir.",
+      "repair": "Onarım iste",
+      "repairAbout": "Bragnan bu çalıştırmanın neden başarısız olduğunu bulur ve bir onarım önerir. Her değişikliği siz onaylarsınız.",
+      "other": "Başka bir şey iste",
+      "ideasLabel": "En sık sorulan nedir?",
+      "ideas": {
+        "repair": {
+          "name": "Onar",
+          "about": "Son çalıştırmanın neden başarısız olduğunu bulun ve düzeltin."
+        },
+        "clearer": {
+          "name": "Daha kısa mesajlar",
+          "about": "Sadece önemli olan, birkaç satırda."
+        },
+        "calmer": {
+          "name": "Daha seyrek",
+          "about": "Son çalıştırmaların getirdiklerine göre daha sakin bir zamanlama önerin."
+        },
+        "better": {
+          "name": "Daha iyi yap",
+          "about": "Son çalıştırmalara bakın ve onu daha kullanışlı hale getirecek şeyi önerin."
+        }
+      },
+      "requests": {
+        "repair": "Otomasyonum “{name}”i onarın: son çalıştırmasının neden başarısız olduğunu bulun ve düzeltin.",
+        "repairRun": "Otomasyonum “{name}”i onar: {when} tarihli çalıştırması başarısız oldu. Nedenini bul ve düzelt.",
+        "clearer": "Otomasyonum “{name}”in mesajları çok uzun: sadece önemli olanı bırakarak kısalt.",
+        "calmer": "Otomasyonum “{name}” çok sık çalışıyor: son çalıştırmalarının getirdiklerine göre daha sakin bir zamanlama öner.",
+        "better": "Otomasyonum “{name}”in son çalıştırmalarına bak ve onu daha kullanışlı hale getirecek şeyi öner."
+      },
+      "words": "Kendi kelimelerinizle",
+      "example": "Örneğin: bana sadece hafta içi yaz ve geçen haftanın fiyatını ekle.",
+      "send": "Bragnan'a sor",
+      "noModel": "Önce bir model bağlayın: Bragnan'ın yanıtlamak için bir modele ihtiyacı var."
     }
   },
   "files": {
@@ -10838,7 +10911,9 @@
       "find_rows": "Bir tablodaki satırları bulun",
       "save_rows": "Bir tabloya satır yazın",
       "delete_rows": "Bir tablonun satırlarını silin",
-      "change_table": "Tablo oluşturun veya değiştirin"
+      "change_table": "Tablo oluşturun veya değiştirin",
+      "read_automation": "Bir otomasyonu okuyun",
+      "change_automation": "Bir otomasyonu değiştirin"
     },
     "about": {
       "addresses_create": "Size ulaşan bir takma ad veya geçici adres oluşturur.",
@@ -10985,7 +11060,9 @@
       "find_rows": "Bir tablonun satırlarını bulur, sayar ve toplar.",
       "save_rows": "Bir tabloya satır ekler veya onları değiştirir, aynı satırı iki kez eklemez.",
       "delete_rows": "Bir tablonun satırlarını kalıcı olarak siler.",
-      "change_table": "Sizin için bir tablo oluşturur veya adını ve sütunlarını değiştirir."
+      "change_table": "Sizin için bir tablo oluşturur veya adını ve sütunlarını değiştirir.",
+      "read_automation": "Son çalıştırmalarıyla birlikte otomasyonlarınızdan birini okur, neden başarısız olduğunu veya nasıl daha iyi hale getirileceğini bulur.",
+      "change_automation": "Onayınızdan sonra otomasyonlarınızdan birini değiştirir."
     },
     "details": {
       "addresses_create": "Bu sunucunun alan adında, ana adresinize ileten bir adres oluşturur: istediğiniz isimde bir takma ad veya örneğin bir kayıt için rastgele isimli geçici bir adres. Geçici olan, verilen süreden sonra (bir saatten {$addressDays} güne kadar) almayı durdurur. Her adresi var olmadan önce onaylarsınız.",
@@ -11132,7 +11209,9 @@
       "find_rows": "Tablolarınızdan birinin satırlarını koşullar, kelimeler ve bir sıra ile bulur veya onları sayar ve sayılarını toplar. Tablolarınızı ve alanlarınızda paylaşılanları okur ve hiçbir şeyi değiştirmez.",
       "save_rows": "Tablolarınızdan birine satır ekler veya orada olanları değiştirir: tümü veya biri yanlışsa hiçbiri. Zaten orada olan bir satır tekrar eklenmek yerine değiştirilir. Her değişiklik, onu yapan istekle birlikte satırın geçmişinde kalır. Paylaşılan bir alanda, diğerleri onu görür. Bir parola veya anahtar reddedilir.",
       "delete_rows": "Bir tablonun satırlarını geçmişleriyle birlikte kalıcı olarak siler: geri getirilemezler. Önce satırların adlarını görürsünüz. Sütunlar ve tablonun kendisi yalnızca sizin tarafınızdan, onların ekranında silinir.",
-      "change_table": "Takip ettiğiniz şeye uygun sütunlarla yeni bir tablo oluşturur veya birini değiştirir: adını, sütunlarını, seçeneklerini. Asla bir hücreyi boşaltmaz ve asla bir sütunu veya tabloyu silmez: bunu siz onların ekranında yaparsınız."
+      "change_table": "Takip ettiğiniz şeye uygun sütunlarla yeni bir tablo oluşturur veya birini değiştirir: adını, sütunlarını, seçeneklerini. Asla bir hücreyi boşaltmaz ve asla bir sütunu veya tabloyu silmez: bunu siz onların ekranında yaparsınız.",
+      "read_automation": "Otomasyonlarınızdan birini okur: ayarları, programı, son çalıştırmalarının nasıl bittiği ve ne yanıtladıkları veya yazdırdıkları. Hiçbir şeyi değiştirmez.",
+      "change_automation": "Bir otomasyonun adını, isteğini veya zamanını değiştirir, ya da duraklatır ve tekrar açar. Ne olduğunu ve ne olacağını görürsünüz ve her değişikliği yapılmadan önce onaylarsınız. Asla bir programı onaylamaz."
     }
   },
   "notFound": {

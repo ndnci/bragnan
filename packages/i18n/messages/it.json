@@ -1921,7 +1921,26 @@
         "server": "Server",
         "folder_to_bring": "Cartella da portare",
         "command": "Comando",
-        "command_input": "Cosa riceve il comando"
+        "command_input": "Cosa riceve il comando",
+        "automation": "Automazione",
+        "name_now": "Nome attuale",
+        "goal_now": "Obiettivo attuale",
+        "goal": "Nuovo obiettivo",
+        "prompt_now": "Richiesta attuale",
+        "prompt": "Nuova richiesta",
+        "title_now": "Titolo attuale",
+        "notes_now": "Note attuali",
+        "notes": "Nuove note",
+        "text_now": "Testo attuale",
+        "schedule_now": "Programmazione attuale",
+        "schedule": "Nuova programmazione",
+        "run_at_now": "Data attuale",
+        "run_at": "Nuova data",
+        "timezone_now": "Fuso orario attuale",
+        "timezone": "Nuovo fuso orario",
+        "next_runs": "Prossime esecuzioni",
+        "turned_on": "Riattivata",
+        "paused": "In pausa"
       },
       "oneByOne": "Rispondi uno per uno",
       "together": "Rispondi a tutti insieme ({count})",
@@ -3778,7 +3797,8 @@
         "digestInfo": "Un solo messaggio al giorno alle {hour} con tutte le novità, invece di uno per evento.",
         "silentInfo": "Restano solo qui: nessuna notifica su telefono, chat o e-mail.",
         "hour": "Ora del riepilogo"
-      }
+      },
+      "askAutomation": "Richiedi una modifica"
     },
     "reminders": {
       "new": "Nuovo promemoria",
@@ -4174,13 +4194,24 @@
       "newVersionTitle": "«{name}»: approvi la versione {version}?",
       "waiting": "Ti aspetta",
       "waitingInfo": "Niente di nuovo parte prima della tua approvazione. Fino ad allora la versione già approvata, se c'è, continua a girare.",
-      "approveHint": "Approvando, questo programma parte secondo il suo orario, raggiunge solo questi siti e sveglia Bragnan come scritto sopra. Ogni modifica ti viene chiesta di nuovo.",
+      "approveHint": "Approvando, questo programma viene eseguito secondo la sua pianificazione, raggiunge solo questi siti e riattiva Bragnan come scritto sopra. Ogni modifica ti chiede di nuovo, a meno che tu non scelga 'Sempre'.",
       "approve": "Approva",
+      "approvedAlways": "Approvato. Le versioni successive vengono eseguite senza chiederti, entro questi limiti.",
+      "alwaysStillAsks": "Hai permesso l'esecuzione delle nuove versioni senza chiedere. Questa versione chiede comunque: va oltre la versione che hai approvato, oppure il suo test non è stato superato.",
+      "longer": {
+        "label": "Anche per le versioni successive",
+        "once": "Questa versione",
+        "onceAbout": "La prossima versione ti chiederà di nuovo.",
+        "always": "Sempre, per questa automazione",
+        "alwaysAbout": "Le versioni successive vengono eseguite una volta superato il test, purché non raggiungano altri siti, non riattivino Bragnan più spesso e non abbiano permessi aggiuntivi. Altrimenti ti viene chiesto. Puoi revocare questa autorizzazione nella pagina dell'automazione."
+      },
+      "always": "Le nuove versioni vengono eseguite senza chiedere",
+      "alwaysAbout": "Solo dopo aver superato il test, senza altri siti, senza riattivazioni aggiuntive e senza altri permessi rispetto alla versione in esecuzione. Altrimenti ti viene chiesto.",
       "decline": "Rifiuta",
       "runNotApproved": "Approva prima il suo programma.",
       "version": "Programma, versione {version}",
       "runs": "Attivo",
-      "runsInfo": "È la versione che gira. Una nuova versione la sostituisce solo quando la approvi.",
+      "runsInfo": "Questa è la versione in esecuzione. Una nuova versione la sostituisce dopo la tua approvazione, o automaticamente se lo hai permesso qui sotto.",
       "nothingApproved": "Nessun programma è approvato: questa automazione non parte."
     },
     "templates": {
@@ -4236,6 +4267,48 @@
       "ticked": "Selezionato",
       "unticked": "Deselezionato",
       "quiet": "Le righe scritte da un'automazione o importate da un file non avviano nulla."
+    },
+    "ask": {
+      "button": "Richiedi una modifica",
+      "named": "Richiedi una modifica a {name}",
+      "title": "Cosa dovrebbe cambiare in «{name}»?",
+      "bar": "Qualcosa non va, o un'idea per migliorarla? Bragnan conosce già questa automazione e le sue ultime esecuzioni.",
+      "about": "Scegli o dillo con parole tue. Bragnan conosce già questa automazione, le sue impostazioni e le sue ultime esecuzioni, e ti mostra ogni modifica prima di applicarla.",
+      "failed": "L'ultima esecuzione è fallita",
+      "failedAbout": "Bragnan può scoprire il motivo e proporre una riparazione. Ti mostra ogni modifica prima di applicarla.",
+      "repair": "Richiedi una riparazione",
+      "repairAbout": "Bragnan scopre perché questa esecuzione è fallita e propone una riparazione. Approvi ogni modifica.",
+      "other": "Richiedi altro",
+      "ideasLabel": "Cosa viene chiesto più spesso",
+      "ideas": {
+        "repair": {
+          "name": "Riparala",
+          "about": "Scopri perché l'ultima esecuzione è fallita e correggila."
+        },
+        "clearer": {
+          "name": "Messaggi più brevi",
+          "about": "Solo l'essenziale, in poche righe."
+        },
+        "calmer": {
+          "name": "Meno spesso",
+          "about": "Proponi una programmazione più rilassata, in base a ciò che hanno portato le ultime esecuzioni."
+        },
+        "better": {
+          "name": "Migliorala",
+          "about": "Guarda le ultime esecuzioni e proponi cosa la renderebbe più utile."
+        }
+      },
+      "requests": {
+        "repair": "Ripara la mia automazione «{name}»: scopri perché la sua ultima esecuzione è fallita e correggila.",
+        "repairRun": "Ripara la mia automazione «{name}»: la sua esecuzione del {when} è fallita. Scopri perché e correggila.",
+        "clearer": "I messaggi della mia automazione «{name}» sono troppo lunghi: accorciali, lasciando solo l'essenziale.",
+        "calmer": "La mia automazione «{name}» viene eseguita troppo spesso: proponi una programmazione più rilassata, in base a ciò che hanno portato le sue ultime esecuzioni.",
+        "better": "Guarda le ultime esecuzioni della mia automazione «{name}» e proponi cosa la renderebbe più utile."
+      },
+      "words": "Con parole tue",
+      "example": "Ad esempio: scrivimi solo nei giorni feriali e aggiungi il prezzo della scorsa settimana.",
+      "send": "Chiedi a Bragnan",
+      "noModel": "Collega prima un modello: Bragnan ne ha bisogno per rispondere."
     }
   },
   "files": {
@@ -10838,7 +10911,9 @@
       "find_rows": "Trova righe in una tabella",
       "save_rows": "Scrivi righe in una tabella",
       "delete_rows": "Elimina righe di una tabella",
-      "change_table": "Crea o modifica una tabella"
+      "change_table": "Crea o modifica una tabella",
+      "read_automation": "Leggi un'automazione",
+      "change_automation": "Modifica un'automazione"
     },
     "about": {
       "addresses_create": "Crea un alias o un indirizzo temporaneo che arriva a te.",
@@ -10985,7 +11060,9 @@
       "find_rows": "Trova righe di una tabella, le conta e le somma.",
       "save_rows": "Aggiunge righe a una tabella o le modifica, senza aggiungerne una due volte.",
       "delete_rows": "Elimina definitivamente le righe di una tabella.",
-      "change_table": "Crea una tabella per te, o ne modifica il nome e le colonne."
+      "change_table": "Crea una tabella per te, o ne modifica il nome e le colonne.",
+      "read_automation": "Legge una delle tue automazioni con le sue ultime esecuzioni, per scoprire perché fallisce o come migliorarla.",
+      "change_automation": "Modifica una delle tue automazioni, dopo che l'hai approvata."
     },
     "details": {
       "addresses_create": "Crea un indirizzo sul dominio di questo server che arriva al tuo indirizzo principale: un alias con il nome che vuoi o un indirizzo temporaneo con un nome casuale, per esempio per un’iscrizione. Un indirizzo temporaneo smette di ricevere dopo il tempo indicato, da un’ora a {$addressDays} giorni. Approvi ogni indirizzo prima che esista.",
@@ -11132,7 +11209,9 @@
       "find_rows": "Trova righe di una delle tue tabelle con condizioni, parole e un ordine, oppure le conta e somma i loro numeri. Legge le tue tabelle e quelle condivise nei tuoi spazi e non modifica nulla.",
       "save_rows": "Aggiunge righe a una delle tue tabelle o modifica quelle esistenti: tutte, o nessuna se una è sbagliata. Una riga già presente viene modificata invece di essere aggiunta di nuovo. Ogni modifica rimane nella cronologia della riga, con la richiesta che l'ha generata. In uno spazio condiviso, gli altri la vedono. Una password o una chiave viene rifiutata.",
       "delete_rows": "Elimina definitivamente le righe di una tabella, con la loro cronologia: non possono essere recuperate. Prima vedi i nomi delle righe. Le colonne e la tabella stessa vengono eliminate solo da te, nella loro schermata.",
-      "change_table": "Crea una nuova tabella con le colonne adatte a ciò che segui, o ne modifica una: il nome, le colonne, le loro scelte. Non svuota mai una cella e non elimina mai una colonna o una tabella: lo fai tu nella loro schermata."
+      "change_table": "Crea una nuova tabella con le colonne adatte a ciò che segui, o ne modifica una: il nome, le colonne, le loro scelte. Non svuota mai una cella e non elimina mai una colonna o una tabella: lo fai tu nella loro schermata.",
+      "read_automation": "Legge una delle tue automazioni: le sue impostazioni, il suo programma, come sono terminate le sue ultime esecuzioni e cosa hanno risposto o stampato. Non cambia nulla.",
+      "change_automation": "Modifica il nome, la richiesta o l'orario di un'automazione, o la mette in pausa e la riattiva. Vedi com'era e cosa diventa, e approvi ogni modifica prima che venga applicata. Non approva mai un programma."
     }
   },
   "notFound": {

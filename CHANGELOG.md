@@ -28,6 +28,18 @@ its Conventional Commits.
 - **Matrix: a room that somebody else joined is no longer read as a private one**, but as a group, once you connect it. After a third person joined a room linked to your Bragnan, what they wrote
   there could be taken for yours. Bragnan now asks who is in the room each time a message arrives.
 
+### Automations
+- **Ask for a change, in one click.** Each automation has a button for it, in the list, on its page and with its messages in the inbox: choose
+  what is asked most often (shorter messages, less often, better) or write it in your own words. Bragnan already knows which one it is, its
+  settings and its last runs. In a terminal: `bragnan automations ask`.
+- **A run that failed can be repaired from the history**: Bragnan finds out why, and proposes a correction.
+- Your assistant can now read an automation and change its request, its time or its pause. You see what it was and what it becomes before
+  you approve. An automation that is not complete is no longer put to you: the assistant corrects it first.
+- **Approve the next versions too.** The arrow beside Approve has "Always, for this automation": the next versions of its program run once
+  their test passes, as long as they reach no other site and may do nothing more. Otherwise you are asked, and told why. You take it back
+  on the page of the automation. In a terminal: `bragnan automations approve --always`.
+- On a phone, the name of a step is no longer cut in the middle of a word.
+
 ### Asked first
 - **Bragnan asks before doing what one click does not undo**, and says what will happen: forget a memory, a document or a topic with all it holds,
   revoke a key or a link, remove someone from a space, close a virtual card, disconnect a service, stop a long job, and some forty others.

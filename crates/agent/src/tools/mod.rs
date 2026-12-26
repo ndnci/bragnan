@@ -17,6 +17,7 @@ pub mod app_catalog;
 pub mod app_drafts;
 pub mod app_pages;
 pub mod apps;
+pub mod automation_changes;
 pub mod automation_scripts;
 pub mod automations;
 pub mod browser;
@@ -949,6 +950,7 @@ impl Registry {
             .chain(tables::all())
             .chain(tasks::all())
             .chain(automations::all())
+            .chain(automation_changes::all())
             .chain(reminders::all())
             .chain(credentials::all())
             .chain(virtual_cards::all())
@@ -1032,6 +1034,7 @@ mod tests {
                 + tables::all().len()
                 + tasks::all().len()
                 + automations::all().len()
+                + automation_changes::all().len()
                 + reminders::all().len()
                 + credentials::all().len()
                 + virtual_cards::all().len()
@@ -1176,7 +1179,7 @@ mod tests {
             .with_mail(bragnan_mail::Settings::default())
             .with_sandbox(Some(client.with_internet(true)));
         let tools = r.outside_content_tools();
-        assert_eq!(tools.len(), 5, "{tools:?}");
+        assert_eq!(tools.len(), 6, "{tools:?}");
         let has = |name: &str| tools.iter().any(|t| t == name);
         assert!(
             has(automation_scripts::TEST),
@@ -1184,6 +1187,10 @@ mod tests {
         );
         assert!(has(credentials::CALL_API) && has(code::RUN_ONLINE), "{tools:?}");
         assert!(has(mail::READ) && has(mail::SEARCH), "{tools:?}");
+        assert!(
+            has(automation_changes::READ_AUTOMATION),
+            "what a run answered or printed may come from a website: {tools:?}"
+        );
     }
 
     /// Without an embedder only shared words count: asking for an email must offer the email tools.

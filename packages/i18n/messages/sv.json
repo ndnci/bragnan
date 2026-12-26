@@ -1921,7 +1921,26 @@
         "server": "Server",
         "folder_to_bring": "Mapp att hämta",
         "command": "Kommando",
-        "command_input": "Vad kommandot tar emot"
+        "command_input": "Vad kommandot tar emot",
+        "automation": "Automatisering",
+        "name_now": "Namn nu",
+        "goal_now": "Mål nu",
+        "goal": "Nytt mål",
+        "prompt_now": "Förfrågan nu",
+        "prompt": "Ny förfrågan",
+        "title_now": "Titel nu",
+        "notes_now": "Anteckningar nu",
+        "notes": "Nya anteckningar",
+        "text_now": "Text nu",
+        "schedule_now": "Schema nu",
+        "schedule": "Nytt schema",
+        "run_at_now": "Datum nu",
+        "run_at": "Nytt datum",
+        "timezone_now": "Tidszon nu",
+        "timezone": "Ny tidszon",
+        "next_runs": "Nästa körningar",
+        "turned_on": "Påslagen igen",
+        "paused": "Pausad"
       },
       "oneByOne": "Svara en i taget",
       "together": "Svara alla på en gång ({count})",
@@ -3778,7 +3797,8 @@
         "digestInfo": "Ett meddelande om dagen klockan {hour} med allt nytt, istället för ett per händelse.",
         "silentInfo": "Endast här: ingen notifikation på din telefon, chattar eller e-post.",
         "hour": "Tid för sammanfattningen"
-      }
+      },
+      "askAutomation": "Be om en ändring"
     },
     "reminders": {
       "new": "Ny påminnelse",
@@ -4174,13 +4194,24 @@
       "newVersionTitle": "”{name}”: godkänn version {version}?",
       "waiting": "Väntar på dig",
       "waitingInfo": "Inget nytt körs innan du godkänner. Fram till dess fortsätter den redan godkända versionen, om någon, att köras.",
-      "approveHint": "Godkännande låter detta program köras enligt sitt schema, nå endast dessa webbplatser och väcka Bragnan enligt ovan. Varje ändring frågar dig igen.",
+      "approveHint": "Godkännande låter detta program köras enligt sitt schema, nå endast dessa webbplatser och väcka Bragnan som skrivet ovan. Varje ändring frågar dig igen, om du inte väljer Alltid.",
       "approve": "Godkänn",
+      "approvedAlways": "Godkänt. De nästa versionerna körs utan att fråga dig, inom dessa gränser.",
+      "alwaysStillAsks": "Du låter nya versioner köras utan att fråga. Den här frågar fortfarande: den går längre än den version du godkände, eller så har dess test inte godkänts.",
+      "longer": {
+        "label": "För nästa versioner också",
+        "once": "Den här versionen",
+        "onceAbout": "Nästa frågar dig igen.",
+        "always": "Alltid, för denna automatisering",
+        "alwaysAbout": "De nästa versionerna körs när deras test godkänns, så länge de inte når någon annan webbplats, väcker Bragnan inte oftare och inte tillåts något mer. Annars blir du tillfrågad. Du kan återkalla det på automatiseringens sida."
+      },
+      "always": "Nya versioner körs utan att fråga",
+      "alwaysAbout": "Endast när deras test godkänns, utan annan webbplats, inga fler väckningar och inget annat tillstånd än den version som körs. Annars blir du tillfrågad.",
       "decline": "Avvisa",
       "runNotApproved": "Godkänn dess program först.",
       "version": "Program, version {version}",
       "runs": "Körs",
-      "runsInfo": "Detta är versionen som körs. En ny version ersätter den först när du godkänner den.",
+      "runsInfo": "Detta är den version som körs. En ny version ersätter den när du godkänner den, eller av sig själv om du tillät det nedan.",
       "nothingApproved": "Inget program är godkänt: denna automatisering körs inte."
     },
     "templates": {
@@ -4236,6 +4267,48 @@
       "ticked": "Kryssad",
       "unticked": "Avkryssad",
       "quiet": "Rader som skrivs av en automatisering, eller importeras från en fil, startar ingenting."
+    },
+    "ask": {
+      "button": "Be om en ändring",
+      "named": "Be om en ändring av {name}",
+      "title": "Vad ska ändras i ”{name}”?",
+      "bar": "Något fel, eller en idé för att göra det bättre? Bragnan känner redan till denna automatisering och dess senaste körningar.",
+      "about": "Välj, eller säg det med egna ord. Bragnan känner redan till denna automatisering, dess inställningar och dess senaste körningar, och visar dig varje ändring innan den görs.",
+      "failed": "Den senaste körningen misslyckades",
+      "failedAbout": "Bragnan kan ta reda på varför och föreslå en reparation. Den visar dig varje ändring innan den görs.",
+      "repair": "Be om en reparation",
+      "repairAbout": "Bragnan tar reda på varför denna körning misslyckades och föreslår en reparation. Du godkänner varje ändring.",
+      "other": "Be om något annat",
+      "ideasLabel": "Vad som efterfrågas oftast",
+      "ideas": {
+        "repair": {
+          "name": "Reparera den",
+          "about": "Ta reda på varför den senaste körningen misslyckades och åtgärda det."
+        },
+        "clearer": {
+          "name": "Kortare meddelanden",
+          "about": "Bara det viktiga, på några rader."
+        },
+        "calmer": {
+          "name": "Mindre ofta",
+          "about": "Föreslå ett lugnare schema, utifrån vad de senaste körningarna gav."
+        },
+        "better": {
+          "name": "Gör det bättre",
+          "about": "Titta på de senaste körningarna och föreslå vad som skulle göra det mer användbart."
+        }
+      },
+      "requests": {
+        "repair": "Reparera min automatisering ”{name}”: ta reda på varför dess senaste körning misslyckades och åtgärda det.",
+        "repairRun": "Reparera min automatisering ”{name}”: dess körning från {when} misslyckades. Ta reda på varför och åtgärda det.",
+        "clearer": "Meddelandena från min automatisering ”{name}” är för långa: gör dem kortare, med bara det viktiga.",
+        "calmer": "Min automatisering ”{name}” körs för ofta: föreslå ett lugnare schema, utifrån vad dess senaste körningar gav.",
+        "better": "Titta på de senaste körningarna av min automatisering ”{name}” och föreslå vad som skulle göra den mer användbar."
+      },
+      "words": "Med egna ord",
+      "example": "Till exempel: skriv till mig bara på vardagar och lägg till priset från förra veckan.",
+      "send": "Fråga Bragnan",
+      "noModel": "Anslut en modell först: Bragnan behöver en för att kunna svara."
     }
   },
   "files": {
@@ -10838,7 +10911,9 @@
       "find_rows": "Hitta rader i en tabell",
       "save_rows": "Skriv rader i en tabell",
       "delete_rows": "Ta bort rader från en tabell",
-      "change_table": "Skapa eller ändra en tabell"
+      "change_table": "Skapa eller ändra en tabell",
+      "read_automation": "Läs en automatisering",
+      "change_automation": "Ändra en automatisering"
     },
     "about": {
       "addresses_create": "Skapar ett alias eller en tillfällig adress som levererar till dig.",
@@ -10985,7 +11060,9 @@
       "find_rows": "Hittar rader i en tabell, räknar dem och summerar dem.",
       "save_rows": "Lägger till rader i en tabell eller ändrar dem, utan att lägga till en två gånger.",
       "delete_rows": "Tar bort rader från en tabell permanent.",
-      "change_table": "Skapar en tabell åt dig, eller ändrar dess namn och dess kolumner."
+      "change_table": "Skapar en tabell åt dig, eller ändrar dess namn och dess kolumner.",
+      "read_automation": "Läser en av dina automatiseringar med dess senaste körningar, för att hitta varför den misslyckas eller hur man kan göra den bättre.",
+      "change_automation": "Ändrar en av dina automatiseringar, efter att du godkänner det."
     },
     "details": {
       "addresses_create": "Skapar en adress på denna servers domän som levererar till din huvudadress: ett alias med det namn du vill ha, eller en tillfällig adress med ett slumpmässigt namn, till exempel för en registrering. En tillfällig adress slutar ta emot efter angiven tid, från en timme till {$addressDays} dagar. Du godkänner varje adress innan den skapas.",
@@ -11132,7 +11209,9 @@
       "find_rows": "Hittar rader i en av dina tabeller med villkor, ord och en ordning, eller räknar dem och summerar deras siffror. Det läser dina tabeller och de som delas i dina utrymmen, och ändrar ingenting.",
       "save_rows": "Lägger till rader i en av dina tabeller, eller ändrar de som finns där: alla, eller ingen om en är fel. En rad som redan finns ändras istället för att läggas till igen. Varje ändring finns kvar i radens historik, med förfrågan som gjorde den. I ett delat utrymme ser andra den. Ett lösenord eller en nyckel avvisas.",
       "delete_rows": "Tar bort rader från en tabell permanent, med deras historik: de kan inte återställas. Du ser namnen på raderna först. Kolumnerna och själva tabellen tas bara bort av dig, på deras skärm.",
-      "change_table": "Skapar en ny tabell med kolumner som passar det du följer, eller ändrar en: dess namn, dess kolumner, deras val. Den tömmer aldrig en cell och tar aldrig bort en kolumn eller en tabell: du gör det på deras skärm."
+      "change_table": "Skapar en ny tabell med kolumner som passar det du följer, eller ändrar en: dess namn, dess kolumner, deras val. Den tömmer aldrig en cell och tar aldrig bort en kolumn eller en tabell: du gör det på deras skärm.",
+      "read_automation": "Läser en av dina automatiseringar: dess inställningar, dess program, hur dess senaste körningar slutade och vad de svarade eller skrev ut. Det ändrar ingenting.",
+      "change_automation": "Ändrar namnet, förfrågan eller tiden för en automatisering, eller pausar den och sätter på den igen. Du ser vad den var och vad den blir, och godkänner varje ändring innan den görs. Den godkänner aldrig ett program."
     }
   },
   "notFound": {

@@ -97,6 +97,7 @@ see [your computer](computers.md#without-a-window).
 | `bragnan files` | your files; `files get`, `put`, `edit`, `trash` |
 | `bragnan chats` | your chat apps, and the groups and topics where your assistant answers; `chats answer <group> all` or `mention`, `chats subject <topic> <subject>`, `chats leave <group>` |
 | `bragnan tasks` | your tasks; `tasks add`, `start`, `done`, `reopen` |
+| `bragnan automations` | your automations; `automations show "Weekly review"`, `pause`, `resume`, `run`; `approve` shows the program that waits and approves it (`--always` for the next versions too, `automations always "Weekly review" off` to be asked again), `decline`; `automations ask "Weekly review" on Tuesdays rather` asks Bragnan to change it, and without words to repair it |
 | `bragnan tables` | your tables; `tables show applications --view "To follow up"`, `tables add applications company=Acme state=Waiting`, `tables set`, `tables import prospects.csv`, `tables export` |
 | `bragnan settings` | your settings; `settings set language fr`; `settings layouts` draws the arrangements of the home screen, `--phone` those of a phone, `--ask "like a messenger"` lets your assistant say which ones suit you |
 | `bragnan admin settings` | the settings of the instance, for its administrators; `admin set`, `admin reset` |

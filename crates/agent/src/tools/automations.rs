@@ -21,7 +21,7 @@ use serde_json::{Value, json};
 use time::OffsetDateTime;
 use uuid::Uuid;
 
-use super::{Effect, Risk, Subject, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
+use super::{Effect, Refusal, Risk, Subject, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
 
 pub const LIST_AUTOMATIONS: &str = "list_automations";
 pub const CREATE_AUTOMATION: &str = "create_automation";
@@ -35,7 +35,7 @@ pub fn all() -> Vec<Arc<dyn Tool>> {
     ]
 }
 
-fn tool_error(e: Error) -> ToolError {
+pub(super) fn tool_error(e: Error) -> ToolError {
     if e.kind == ErrorKind::Validation && !e.fields.is_empty() {
         let fields: Vec<String> = e
             .fields
@@ -48,7 +48,7 @@ fn tool_error(e: Error) -> ToolError {
     }
 }
 
-fn describe(a: &automations::Automation) -> String {
+pub(super) fn describe(a: &automations::Automation) -> String {
     let when = match a.trigger {
         Trigger::Schedule => format!(
             "{} “{}” in {}",
@@ -179,7 +179,7 @@ static CREATE: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
 });
 
 /// An automation never sets another one up.
-async fn asked_by_the_person(tx: &mut Tx, run: Uuid) -> Result<(), ToolError> {
+pub(super) async fn asked_by_the_person(tx: &mut Tx, run: Uuid) -> Result<(), ToolError> {
     let from_automation: Option<Uuid> = sqlx::query_scalar("SELECT automation_id FROM runs WHERE id = $1")
         .bind(run)
         .fetch_optional(&mut **tx)
@@ -211,6 +211,26 @@ fn definition(args: &Value) -> Result<Definition, ToolError> {
 impl Tool for CreateAutomation {
     fn def(&self) -> &ToolDef {
         &CREATE
+    }
+
+    /// What is wrong with it is said to the model, never put to the person first.
+    fn refusal<'a>(&'a self, ctx: &'a ToolCtx, args: &'a Value) -> BoxFuture<'a, Option<Refusal>> {
+        Box::pin(async move {
+            let mut tx = ctx.db.scoped(ctx.scope).await.ok()?;
+            let checked = async {
+                let d = definition(args)?;
+                automations::preview(&mut tx, &d, OffsetDateTime::now_utc())
+                    .await
+                    .map_err(tool_error)
+            };
+            match checked.await {
+                Err(ToolError::Invalid(told) | ToolError::Failed(told)) => Some(Refusal {
+                    summary: "This automation is not complete.",
+                    told,
+                }),
+                _ => None,
+            }
+        })
     }
 
     fn call(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {

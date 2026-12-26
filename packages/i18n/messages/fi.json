@@ -1921,7 +1921,26 @@
         "server": "Palvelin",
         "folder_to_bring": "Tuotava kansio",
         "command": "Komento",
-        "command_input": "Mitä komento vastaanottaa"
+        "command_input": "Mitä komento vastaanottaa",
+        "automation": "Automaatio",
+        "name_now": "Nykyinen nimi",
+        "goal_now": "Nykyinen tavoite",
+        "goal": "Uusi tavoite",
+        "prompt_now": "Nykyinen pyyntö",
+        "prompt": "Uusi pyyntö",
+        "title_now": "Nykyinen otsikko",
+        "notes_now": "Nykyiset muistiinpanot",
+        "notes": "Uudet muistiinpanot",
+        "text_now": "Nykyinen teksti",
+        "schedule_now": "Nykyinen aikataulu",
+        "schedule": "Uusi aikataulu",
+        "run_at_now": "Nykyinen päivämäärä",
+        "run_at": "Uusi päivämäärä",
+        "timezone_now": "Nykyinen aikavyöhyke",
+        "timezone": "Uusi aikavyöhyke",
+        "next_runs": "Seuraavat suoritukset",
+        "turned_on": "Kytketty uudelleen päälle",
+        "paused": "Keskeytetty"
       },
       "oneByOne": "Vastaa yksi kerrallaan",
       "together": "Vastaa kaikki kerralla ({count})",
@@ -3778,7 +3797,8 @@
         "digestInfo": "Yksi viesti päivässä kello {hour} kaikesta uudesta, yhden tapahtuman sijaan.",
         "silentInfo": "Säilytetään vain täällä: ei ilmoitusta puhelimeen, keskusteluihin tai sähköpostiin.",
         "hour": "Koosteen aika"
-      }
+      },
+      "askAutomation": "Pyydä muutosta"
     },
     "reminders": {
       "new": "Uusi muistutus",
@@ -4174,13 +4194,24 @@
       "newVersionTitle": "”{name}”: hyväksy versio {version}?",
       "waiting": "Odottaa sinua",
       "waitingInfo": "Mikään uusi ei toimi ennen kuin hyväksyt. Siihen asti jo hyväksytty versio, jos sellainen on, jatkaa toimintaa.",
-      "approveHint": "Hyväksyminen antaa tämän ohjelman toimia aikataulunsa mukaan, käyttää vain näitä sivustoja ja herättää Bragnan kuten yllä on kirjoitettu. Jokainen muutos kysyy sinulta uudelleen.",
+      "approveHint": "Hyväksyminen antaa tämän ohjelman toimia aikataulunsa mukaan, saavuttaa vain nämä sivustot ja herättää Bragnan kuten yllä on kirjoitettu. Jokainen muutos kysyy sinulta uudelleen, ellet valitse Aina.",
       "approve": "Hyväksy",
+      "approvedAlways": "Hyväksytty. Seuraavat versiot toimivat kysymättä sinulta, näiden rajojen puitteissa.",
+      "alwaysStillAsks": "Annoit uusien versioiden toimia kysymättä. Tämä versio kysyy silti: se menee pidemmälle kuin hyväksymäsi versio, tai sen testi ei ole läpäissyt.",
+      "longer": {
+        "label": "Myös seuraaville versioille",
+        "once": "Tämä versio",
+        "onceAbout": "Seuraava kysyy sinulta uudelleen.",
+        "always": "Aina, tälle automaatiolle",
+        "alwaysAbout": "Seuraavat versiot toimivat, kun niiden testi läpäisee, kunhan ne eivät saavuta muita sivustoja, eivät herätä Bragnan useammin eikä niille ole sallittu mitään muuta. Muussa tapauksessa sinulta kysytään. Voit peruuttaa sen automaation sivulla."
+      },
+      "always": "Uudet versiot toimivat kysymättä",
+      "alwaysAbout": "Vain kun niiden testi läpäisee, ilman muita sivustoja, ei enempää herätyksiä eikä muita lupia kuin toimivalla versiolla. Muussa tapauksessa sinulta kysytään.",
       "decline": "Hylkää",
       "runNotApproved": "Hyväksy sen ohjelma ensin.",
       "version": "Ohjelma, versio {version}",
       "runs": "Toimii",
-      "runsInfo": "Tämä on versio, joka toimii. Uusi versio korvaa sen vasta kun hyväksyt sen.",
+      "runsInfo": "Tämä on versio, joka toimii. Uusi versio korvaa sen, kun hyväksyt sen, tai itsestään, jos sallit sen alla.",
       "nothingApproved": "Mikään ohjelma ei ole hyväksytty: tämä automaatio ei toimi."
     },
     "templates": {
@@ -4236,6 +4267,48 @@
       "ticked": "Valittu",
       "unticked": "Valitsematon",
       "quiet": "Automaation kirjoittamat tai tiedostosta tuodut rivit eivät käynnistä mitään."
+    },
+    "ask": {
+      "button": "Pyydä muutosta",
+      "named": "Pyydä muutosta kohteeseen {name}",
+      "title": "Mikä pitäisi muuttua kohteessa ”{name}”?",
+      "bar": "Jotain vialla, tai idea parannukseksi? Bragnan tuntee jo tämän automaation ja sen viimeisimmät suoritukset.",
+      "about": "Valitse, tai kerro omin sanoin. Bragnan tuntee jo tämän automaation, sen asetukset ja viimeisimmät suoritukset, ja näyttää jokaisen muutoksen ennen sen tekemistä.",
+      "failed": "Viimeisin suoritus epäonnistui",
+      "failedAbout": "Bragnan voi selvittää miksi ja ehdottaa korjausta. Se näyttää jokaisen muutoksen ennen sen tekemistä.",
+      "repair": "Pyydä korjausta",
+      "repairAbout": "Bragnan selvittää, miksi tämä suoritus epäonnistui, ja ehdottaa korjausta. Hyväksyt jokaisen muutoksen.",
+      "other": "Pyydä jotain muuta",
+      "ideasLabel": "Useimmin kysytyt",
+      "ideas": {
+        "repair": {
+          "name": "Korjaa se",
+          "about": "Selvitä, miksi viimeisin suoritus epäonnistui, ja korjaa se."
+        },
+        "clearer": {
+          "name": "Lyhyemmät viestit",
+          "about": "Vain oleellinen, muutamalla rivillä."
+        },
+        "calmer": {
+          "name": "Harvemmin",
+          "about": "Ehdota rauhallisempaa aikataulua viimeisimpien suoritusten perusteella."
+        },
+        "better": {
+          "name": "Paranna sitä",
+          "about": "Katso viimeisimpiä suorituksia ja ehdota, mikä tekisi siitä hyödyllisemmän."
+        }
+      },
+      "requests": {
+        "repair": "Korjaa automaationi ”{name}”: selvitä, miksi sen viimeisin suoritus epäonnistui, ja korjaa se.",
+        "repairRun": "Korjaa automaationi ”{name}”: sen suoritus {when} epäonnistui. Selvitä miksi ja korjaa se.",
+        "clearer": "Automaationi ”{name}” viestit ovat liian pitkiä: tee niistä lyhyempiä, vain oleellinen.",
+        "calmer": "Automaationi ”{name}” suoritetaan liian usein: ehdota rauhallisempaa aikataulua viimeisimpien suoritusten perusteella.",
+        "better": "Katso automaationi ”{name}” viimeisimpiä suorituksia ja ehdota, mikä tekisi siitä hyödyllisemmän."
+      },
+      "words": "Omin sanoin",
+      "example": "Esimerkiksi: kirjoita minulle vain arkipäivisin ja lisää viime viikon hinta.",
+      "send": "Kysy Bragnanilta",
+      "noModel": "Yhdistä ensin malli: Bragnan tarvitsee sellaisen vastatakseen."
     }
   },
   "files": {
@@ -10838,7 +10911,9 @@
       "find_rows": "Etsi rivejä taulukosta",
       "save_rows": "Kirjoita rivejä taulukkoon",
       "delete_rows": "Poista rivejä taulukosta",
-      "change_table": "Tee tai muuta taulukkoa"
+      "change_table": "Tee tai muuta taulukkoa",
+      "read_automation": "Lue automaatio",
+      "change_automation": "Muuta automaatiota"
     },
     "about": {
       "addresses_create": "Luo aliaksen tai väliaikaisen osoitteen, joka toimittaa sinulle.",
@@ -10985,7 +11060,9 @@
       "find_rows": "Etsii taulukon rivejä, laskee ne ja summaa ne.",
       "save_rows": "Lisää rivejä taulukkoon tai muuttaa niitä, lisäämättä samaa kahdesti.",
       "delete_rows": "Poistaa taulukon rivejä pysyvästi.",
-      "change_table": "Luo taulukon puolestasi tai muuttaa sen nimeä ja sarakkeita."
+      "change_table": "Luo taulukon puolestasi tai muuttaa sen nimeä ja sarakkeita.",
+      "read_automation": "Lukee yhden automaatiosi viimeisimpine suorituksineen selvittääkseen, miksi se epäonnistuu tai miten sitä voidaan parantaa.",
+      "change_automation": "Muuttaa yhtä automaatiotasi hyväksyntäsi jälkeen."
     },
     "details": {
       "addresses_create": "Luo osoitteen tämän palvelimen verkkotunnuksella, joka toimittaa viestit pääosoitteeseesi: aliaksen haluamallasi nimellä tai tilapäisen osoitteen satunnaisella nimellä, esimerkiksi rekisteröitymistä varten. Tilapäinen osoite lakkaa vastaanottamasta viestejä annetun ajan jälkeen, yhdestä tunnista {$addressDays} päivään. Hyväksyt jokaisen osoitteen ennen sen luomista.",
@@ -11132,7 +11209,9 @@
       "find_rows": "Etsii yhden taulukkosi rivejä ehdoilla, sanoilla ja järjestyksellä, tai laskee ne ja summaa niiden luvut. Se lukee taulukoitasi ja tiloissasi jaettuja, eikä muuta mitään.",
       "save_rows": "Lisää rivejä yhteen taulukkoosi tai muuttaa olemassa olevia: kaikki tai ei yhtään, jos yksi on virheellinen. Jo olemassa oleva rivi muutetaan sen sijaan, että se lisättäisiin uudelleen. Jokainen muutos jää rivin historiaan yhdessä sen tehneen pyynnön kanssa. Jaetussa tilassa muut näkevät sen. Salasana tai avain hylätään.",
       "delete_rows": "Poistaa taulukon rivejä pysyvästi niiden historian kanssa: niitä ei voi palauttaa. Näet rivien nimet ensin. Sarakkeet ja itse taulukon poistat vain sinä, niiden näytöllä.",
-      "change_table": "Luo uuden taulukon sarakkeilla, jotka sopivat seuraamaasi, tai muuttaa olemassa olevaa: sen nimeä, sarakkeita, niiden valintoja. Se ei koskaan tyhjennä solua eikä koskaan poista saraketta tai taulukkoa: teet sen itse niiden näytöllä."
+      "change_table": "Luo uuden taulukon sarakkeilla, jotka sopivat seuraamaasi, tai muuttaa olemassa olevaa: sen nimeä, sarakkeita, niiden valintoja. Se ei koskaan tyhjennä solua eikä koskaan poista saraketta tai taulukkoa: teet sen itse niiden näytöllä.",
+      "read_automation": "Lukee yhden automaatiosi: sen asetukset, ohjelman, miten viimeisimmät suoritukset päättyivät ja mitä ne vastasivat tai tulostivat. Se ei muuta mitään.",
+      "change_automation": "Muuttaa automaation nimeä, pyyntöä tai aikaa, tai keskeyttää sen ja kytkee sen uudelleen päälle. Näet, mikä se oli ja mikä siitä tulee, ja hyväksyt jokaisen muutoksen ennen sen tekemistä. Se ei koskaan hyväksy ohjelmaa."
     }
   },
   "notFound": {
