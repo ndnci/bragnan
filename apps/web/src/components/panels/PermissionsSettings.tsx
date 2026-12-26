@@ -5,6 +5,7 @@ import { notifications } from "@mantine/notifications";
 import { IconAlertOctagon, IconSearch } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
+import { Notice } from "@/components/Notice";
 import { useRevokeToolGrant, useSetHalted, useSetToolPolicy, useTools, type ToolGrant } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
 import { fold } from "@bragnan/client/table";
@@ -341,9 +342,9 @@ export function KillSwitch(props: {
         <h3 className="m-0 text-[15px] font-semibold">{props.title}</h3>
         <p className="m-0 mt-1 text-xs text-muted">{props.help}</p>
         {props.notice && (
-          <p role="status" className="m-0 mt-2 text-xs text-danger">
+          <Notice role="status" className="mt-2">
             {props.notice}
-          </p>
+          </Notice>
         )}
       </div>
       <Switch

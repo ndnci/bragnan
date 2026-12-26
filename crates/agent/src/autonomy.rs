@@ -55,6 +55,7 @@ pub fn stake(def: &ToolDef, args: Option<&Value>) -> Option<Stake> {
         | "drive_delete"
         | "calendar_delete_event"
         | "api_remove"
+        | crate::tools::mcp_servers::REMOVE
         | crate::erase::DELETE_REQUESTS => Some(Stake::Erase),
         "api_write" if arg("method") == Some("DELETE") => Some(Stake::Erase),
         "call_api" if arg("method") == Some("DELETE") => Some(Stake::Erase),

@@ -1,9 +1,9 @@
 "use client";
 
 import { Button, NumberInput } from "@mantine/core";
-import { IconAlertTriangle } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { type FormEvent, useState } from "react";
+import { Notice } from "@/components/Notice";
 import {
   type InstanceSetting,
   type SandboxFeatures,
@@ -145,10 +145,9 @@ function Form({
                         })}
                   </small>
                   {over.includes(f.name) && (
-                    <small role="status" className="mt-1 flex items-start gap-1 text-xs text-warn">
-                      <IconAlertTriangle size={14} className="mt-px shrink-0" aria-hidden="true" />
+                    <Notice tone="warn" role="status" className="mt-1.5">
                       {t("tooMuch")}
-                    </small>
+                    </Notice>
                   )}
                 </div>
               );

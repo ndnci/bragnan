@@ -50,6 +50,8 @@ pub fn needs(tool: &str) -> &'static [Capability] {
         "teach_model" => &[OwnModels],
         "card_issue" => &[Cards, Payments],
         "call_api" => &[Connect],
+        "list_mcp_servers" | "connect_mcp_server" | "update_mcp_server" | "check_mcp_server"
+        | "remove_mcp_server" => &[Connect],
         // Reading a page without the browser is still reaching websites.
         "web_read" => &[Browser],
         "create_image" | "create_video" | "create_audio" => &[Media],

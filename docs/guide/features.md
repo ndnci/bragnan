@@ -370,7 +370,8 @@ administrators a request and is told of their answer.
   Assistant…), any other is connected by its address and its document. The key stays in your vault, the
   assistant never sees it, and it changes nothing there until you allow it. It can also read an API's
   documentation and propose the connection to you. ([Connect an API](apis.md))
-- **MCP servers** add tools from outside, over HTTP or as programs run in the sandbox.
+- **MCP servers** add tools from outside, over HTTP or as programs run in the sandbox. Ask for one in the
+  conversation, then connect it from the card under the answer.
   ([MCP servers](../operations/mcp.md))
 
 ## Voice

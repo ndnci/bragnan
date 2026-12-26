@@ -6,7 +6,7 @@ import { useTranslations } from "use-intl";
 import { unwrap, type Schemas } from "@bragnan/sdk";
 import { useApi, useApp } from "@/state";
 import { useFailure } from "./failure";
-import { Button, Card, Label, Note, Title } from "./kit";
+import { Button, Card, Label, Note, Notice, Title } from "./kit";
 
 type Computer = Schemas["Computer"];
 
@@ -66,7 +66,7 @@ export function Computers() {
         );
       })}
       <Note>{t("chosenThere")}</Note>
-      {disconnect.error && <Note tone="danger">{failure(disconnect.error)}</Note>}
+      {disconnect.error && <Notice tone="danger">{failure(disconnect.error)}</Notice>}
     </>
   );
 }

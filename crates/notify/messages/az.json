@@ -127,6 +127,7 @@
   "limit_body": "“{request}” tapdığı hər şeylə dayandırıldı. Daha çox verin və ya indiyə qədər əldə etdiyini soruşun.",
   "api_title": "{name}: bir əlaqə təsdiqinizi gözləyir",
   "api_body": "Köməkçiniz onu birləşdirməyi təklif edir. Açarınızın hara gedəcəyini oxuyun, seçin, sonra təsdiqləyin və ya rədd edin.",
+  "mcp_body": "Köməkçiniz onu bağlamağı təklif edir. Onun harada və niyə olduğunu oxuyun, sonra bağlayın və ya imtina edin.",
   "script_title": "{name}: bir proqram təsdiqinizi gözləyir",
   "script_body": "Onu Avtomatlaşdırmalar bölməsində, çata biləcəyi saytlarla birlikdə oxuyun, sonra təsdiqləyin və ya rədd edin.",
   "views": {

@@ -114,6 +114,7 @@ chatbox
 checkins
 checkpointed
 chrono
+CIMD
 citext
 cksum
 clamav
