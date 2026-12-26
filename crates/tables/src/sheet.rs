@@ -1,5 +1,4 @@
-// cspell:ignore Lampe
-// Months of a test, and what French spreadsheets write. cspell:ignore vrai faux
+// Months of a test, and what French spreadsheets write. cspell:ignore vrai faux Lampe
 //! The rows of a file somebody wants to make a table of: CSV and its cousins, Excel (`.xlsx`), and the archive Notion gives.
 //!
 //! A file comes from anywhere: what it unpacks to is counted before anything reads it, its cells are read one by one (a
