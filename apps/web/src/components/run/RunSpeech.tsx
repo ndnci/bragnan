@@ -26,6 +26,7 @@ import {
 import { useGuide } from "@/lib/guide";
 import { CHOICE_RUN_ERRORS } from "@/lib/modelChoice";
 import { currentStage, doing, lookedAtScreen, type Stage } from "@/lib/runSteps";
+import { useRoomAbove } from "@/lib/roomAbove";
 import { isTerminal, type ModelTrouble, type RunView } from "@/lib/runStream";
 import { useUi } from "@/lib/store";
 import { useToolTitle } from "@/lib/tools";
@@ -92,6 +93,8 @@ export function RunSpeech({
       : approval || view.phase === "paused" || view.phase === "waiting_user" || view.trouble
         ? "warn"
         : "accent";
+  // A question grows upwards beside the sphere: a long one stops under the header, and scrolls.
+  const room = useRoomAbove<HTMLDivElement>(!!approval && !inline && !aside && !bare);
   if (aside && !approval)
     return (
       <div
@@ -123,6 +126,7 @@ export function RunSpeech({
         </p>
       )}
       <div
+        ref={room}
         role="status"
         aria-live="polite"
         aria-label={label}
