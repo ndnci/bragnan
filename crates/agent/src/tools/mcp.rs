@@ -10,7 +10,7 @@ use std::sync::Arc;
 use std::time::Duration;
 
 use bragnan_db::{Db, Scope};
-use bragnan_mcp::client::{CALL_TIMEOUT, STDIO_CHECK_TIMEOUT, Session, StdioTarget, Target};
+use bragnan_mcp::client::{CALL_TIMEOUT, Failure, STDIO_CHECK_TIMEOUT, Session, StdioTarget, Target};
 use bragnan_mcp::servers::{self, Server};
 use bragnan_mcp::{ToolInfo, agent_tool_name, protocol};
 use bragnan_providers::BoxFuture;
@@ -135,12 +135,34 @@ impl McpTool {
             token: token.as_ref().map(|t| t.as_str()),
             private_origins: &self.access.private_origins,
         };
-        let mut session = Session::open(target, CALL_TIMEOUT)
-            .await
-            .map_err(|f| ToolError::Failed(f.message()))?;
-        let result = session.call_tool(&self.tool, args).await;
-        session.close().await;
-        result.map_err(|f| ToolError::Failed(f.message()))
+        let result = match Session::open(target, CALL_TIMEOUT).await {
+            Ok(mut session) => {
+                let result = session.call_tool(&self.tool, args).await;
+                session.close().await;
+                result
+            }
+            Err(f) => Err(f),
+        };
+        match result {
+            Err(Failure::Unauthorized) => {
+                self.wants_sign_in(ctx).await?;
+                Err(ToolError::Failed(format!(
+                    "The MCP server “{}” wants the person to sign in for this: they do it with its button in \
+                     [MCP servers]({}). Tell them, with that link, and do not try again before.",
+                    self.server_name,
+                    bragnan_core::app_links::section("mcp").unwrap_or("/account")
+                )))
+            }
+            other => other.map_err(|f| ToolError::Failed(f.message())),
+        }
+    }
+
+    /// The screen offers the sign-in from now on, without waiting for the next check.
+    async fn wants_sign_in(&self, ctx: &ToolCtx) -> Result<(), ToolError> {
+        let mut tx = ctx.db.scoped(ctx.scope).await?;
+        servers::offer_sign_in(&mut tx, self.server_id, true).await?;
+        tx.commit().await.map_err(bragnan_db::db_err)?;
+        Ok(())
     }
 }
 
@@ -257,6 +279,8 @@ mod tests {
             checked_at: None,
             created_at: time::OffsetDateTime::UNIX_EPOCH,
             oauth_connection_id: None,
+            sign_in_offered: false,
+            proposal: None,
         }
     }
 

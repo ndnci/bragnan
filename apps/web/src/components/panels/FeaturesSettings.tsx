@@ -6,6 +6,7 @@ import {
   IconArrowsExchange,
   IconBulb,
   IconEar,
+  IconFileTypePpt,
   IconHammer,
   IconLink,
   IconMicrophone,
@@ -43,6 +44,7 @@ const ICONS: Record<string, Icon> = {
   answer_links: IconLink,
   morning_brief: IconSunrise,
   read_scans: IconScan,
+  office_files: IconFileTypePpt,
 };
 
 /** The model other programs name: Bragnan chooses the real one, as for any request. */

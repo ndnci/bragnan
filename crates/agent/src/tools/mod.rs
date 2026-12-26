@@ -33,9 +33,11 @@ pub mod github;
 pub mod instance_settings;
 pub mod mail;
 pub mod mcp;
+pub mod mcp_servers;
 pub mod media;
 pub mod memory;
 pub mod needs;
+pub mod office;
 pub mod papers;
 pub mod propose;
 pub mod reminders;
@@ -617,6 +619,17 @@ impl Registry {
         self
     }
 
+    /// Adds the tools about the MCP servers people connect (ADR-0185). The tools of those servers are
+    /// added to each request by [`mcp::registry_for`].
+    pub fn with_mcp_servers(mut self, access: mcp::McpAccess) -> Self {
+        for t in mcp_servers::all(access) {
+            if let Err(e) = self.register(t) {
+                tracing::error!(error = %e, "MCP server tool rejected");
+            }
+        }
+        self
+    }
+
     pub(crate) fn apis_private(&self) -> &[String] {
         &self.apis_private
     }
@@ -823,14 +836,21 @@ impl Registry {
         self
     }
 
-    /// Adds the tool that writes text files in Files (ADR-0110).
+    /// Adds the tools that write in Files: text files (ADR-0110), and those of Office (ADR-0162).
     pub fn with_file_writing(
         mut self,
         stores: Arc<bragnan_files::Stores>,
         limits: bragnan_files::Limits,
     ) -> Self {
-        if let Err(e) = self.register(Arc::new(write_file::WriteFile { stores, limits })) {
-            tracing::error!(error = %e, "file tool rejected");
+        let text = write_file::WriteFile {
+            stores: stores.clone(),
+            limits,
+        };
+        let office = office::WriteOffice { stores, limits };
+        for t in [Arc::new(text) as Arc<dyn Tool>, Arc::new(office)] {
+            if let Err(e) = self.register(t) {
+                tracing::error!(error = %e, "file tool rejected");
+            }
         }
         self
     }

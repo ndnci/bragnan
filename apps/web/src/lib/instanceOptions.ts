@@ -65,6 +65,7 @@ export const OPTION_CARDS = {
     "feature_answer_links",
     "feature_morning_brief",
     "feature_read_scans",
+    "feature_office_files",
   ],
   // Shown by SandboxLimits and SandboxBrowsers, with what the server recommends.
   sandbox: [

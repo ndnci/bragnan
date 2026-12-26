@@ -1791,7 +1791,8 @@
       "backup_no_room": "De schijf heeft te weinig ruimte over om deze back-up veilig te herstellen.",
       "private": "Een privégesprek wordt niet gedeeld: niets ervan is bedoeld om te blijven.",
       "no_answer": "Er is nog geen antwoord om te delen.",
-      "too_many_links": "Je hebt al veel links. Stop eerst een link die je niet meer nodig hebt."
+      "too_many_links": "Je hebt al veel links. Stop eerst een link die je niet meer nodig hebt.",
+      "already_connected": "Deze server is al verbonden."
     },
     "payload_too_large": "Dit is groter dan toegestaan.",
     "demo": "Geen onderdeel van de demo: op je eigen Bragnan werkt dit."
@@ -3935,6 +3936,15 @@
     "scanInfo": {
       "infected": "Een malwarescan heeft dit bestand gemarkeerd: het kan niet worden geopend, gedownload of gedeeld.",
       "pending": "Het bestand wordt gecontroleerd op malware."
+    },
+    "office": {
+      "sheets": "Bladen",
+      "page": "Voorbeeld van {name}",
+      "rows": "De eerste {shown} van de {total} regels worden getoond. Download het bestand om ze allemaal te zien.",
+      "failed": "Dit bestand kan hier niet worden weergegeven. Download het om het te openen.",
+      "approximate": "Dit voorbeeld is dicht bij het bestand, maar niet exact: lettertypen en pagina-einden kunnen afwijken in Word, Excel of PowerPoint.",
+      "loading": "Bestand wordt gelezen…",
+      "empty": "Dit blad is leeg."
     }
   },
   "storage": {
@@ -7562,7 +7572,9 @@
       "required": "Deze server vraagt je om je aan te melden. Je gaat naar de aanmeldpagina en komt hier terug.",
       "button": "Aanmelden",
       "again": "Opnieuw aanmelden",
-      "needed": "Deze server vereist dat je je aanmeldt."
+      "needed": "Deze server vereist dat je je aanmeldt.",
+      "offered": "Deze server werkt zonder account. Log in om de tools te gebruiken die er een nodig hebben, zoals die over je eigen account.",
+      "later": "Later"
     },
     "kind": "Soort server",
     "kindHttp": "Adres",
@@ -7605,7 +7617,18 @@
     "programInfo": "Deze server is een programma dat hier, in de sandbox, draait in plaats van een adres op het web.",
     "internetInfo": "Dit programma kan de sites bereiken die de beheerder toestaat.",
     "envMax": "Een programma kan maximaal {$programVariables} variabelen hebben.",
-    "networkOff": "Een beheerder heeft internettoegang voor programma's uitgeschakeld."
+    "networkOff": "Een beheerder heeft internettoegang voor programma's uitgeschakeld.",
+    "proposed": {
+      "title": "Wachten op je beslissing",
+      "intro": "Je assistent stelt deze servers voor. Er wordt niets naar hen gestuurd voordat je ze verbindt.",
+      "connect": "Verbinden",
+      "decline": "Afwijzen",
+      "connected": "{name} is verbonden",
+      "declined": "Deze server is afgewezen of sindsdien verwijderd.",
+      "open": "Openen",
+      "outside": "Je assistent heeft zojuist iets van buitenaf gelezen, zoals een webpagina. Zorg ervoor dat dit het eigen adres van de service is voordat je het verbindt.",
+      "token": "Toegangstoken van {name}"
+    }
   },
   "oauth": {
     "title": "Verbonden accounts",
@@ -10084,6 +10107,7 @@
       "mail_send": "Verstuur een e-mail",
       "read_file": "Lees een bestand in Bestanden",
       "write_file": "Een tekstbestand schrijven in Bestanden",
+      "write_office_file": "Een Word-, Excel- of PowerPoint-bestand schrijven",
       "recall": "Doorzoek geheugen",
       "remember": "Iets onthouden",
       "run_code": "Code uitvoeren",
@@ -10116,6 +10140,11 @@
       "api_connect": "Een API voorstellen om aan te sluiten",
       "api_update": "Een aangesloten API wijzigen",
       "api_remove": "Een aangesloten API verwijderen",
+      "list_mcp_servers": "MCP-servers weergeven",
+      "connect_mcp_server": "Een MCP-server voorstellen om te verbinden",
+      "update_mcp_server": "Een MCP-server wijzigen",
+      "check_mcp_server": "Een MCP-server controleren",
+      "remove_mcp_server": "Een MCP-server verwijderen",
       "workshop_files": "Bestanden van de workshop",
       "workshop_install": "Software installeren in de workshop",
       "workshop_manage": "De workshop beheren",
@@ -10216,6 +10245,7 @@
       "mail_send": "Verzendt een e-mail vanaf je account, nadat je deze goedkeurt.",
       "read_file": "Leest de tekst van een van je bestanden.",
       "write_file": "Schrijft een tekstbestand in je Bestanden, of wijzigt er een.",
+      "write_office_file": "Schrijft een Word-, Excel- of PowerPoint-bestand in je Bestanden.",
       "recall": "Doorzoekt wat het onthoudt en je documenten.",
       "remember": "Bewaart een feit, een voorkeur of een beslissing over jou of mensen die je kent.",
       "run_code": "Voert een kort programma uit om te berekenen of te converteren, geïsoleerd en offline.",
@@ -10248,6 +10278,11 @@
       "api_connect": "Bereidt de verbinding met een nieuwe service voor, zodat je deze kunt goedkeuren.",
       "api_update": "Hernoemt een verbinding, schakelt deze in of uit, of stelt een ander adres voor.",
       "api_remove": "Vergeet een service die je hebt aangesloten.",
+      "list_mcp_servers": "Geeft aan welke MCP-servers zijn verbonden en of elke server werkt.",
+      "connect_mcp_server": "Bereidt de verbinding voor met een service die MCP spreekt, zodat jij deze kunt goedkeuren.",
+      "update_mcp_server": "Hernoemt een MCP-server of schakelt deze in of uit.",
+      "check_mcp_server": "Neemt opnieuw contact op met een MCP-server en geeft aan of deze werkt.",
+      "remove_mcp_server": "Vergeet een MCP-server die je hebt verbonden.",
       "workshop_files": "Kopieert bestanden tussen je Bestanden en je workshop.",
       "workshop_install": "Installeert software in je workshop, waar het blijft.",
       "workshop_manage": "Toont wat er in je workshop is geïnstalleerd, verwijdert, slaat het op of zet het terug.",
@@ -10348,6 +10383,7 @@
       "mail_send": "Verzendt een nieuwe e-mail of een antwoord vanaf een van jouw e-mailaccounts. Je ziet elk bericht en keurt het goed voordat het wordt verzonden.",
       "read_file": "Leest de tekst van een bestand dat aan je bericht is toegevoegd of in je Bestanden staat, in meerdere delen als het lang is: tekstbestanden, en de tekst van PDF-, Word-, Excel- en PowerPoint-bestanden en e-mails, geëxtraheerd op deze server in een eigen proces. Gescande pagina's en foto's van tekst (PNG, JPEG, WebP) hebben geen tekst om te extraheren: een model dat afbeeldingen ziet, een van de jouwe, schrijft op wat ze zeggen, maximaal {$scanPages} pagina's, tenzij de beheerder het heeft uitgeschakeld.",
       "write_file": "Schrijft een tekstbestand in je Bestanden (notities, Markdown, code, CSV, instellingen), of wijzigt een bestaand bestand, geheel of enkele passages. Elke wijziging is een nieuwe versie: de vorige wordt bewaard en je kunt er in Bestanden naar terugkeren. Het wijzigt nooit een bestand dat je via een link hebt gedeeld, een bestand in de prullenbak, of een bestand dat is gewijzigd sinds het werd gelezen. Niet voor PDF, office-documenten of afbeeldingen.",
+      "write_office_file": "Schrijft een Word-document, een Excel-werkmap of een PowerPoint-presentatie in je Bestanden, op deze server: er wordt niets naar elders gestuurd. De grafieken en formules kunnen later worden gewijzigd. Het gebruikt alleen afbeeldingen uit je Bestanden en weigert formules die een website, een ander bestand of een programma zouden bereiken. Het overschrijft alleen een bestand dat het zelf heeft geschreven, als een nieuwe versie: een van jouw bestanden wordt nooit overschreven.",
       "recall": "Doorzoekt wat het over jou onthoudt en de documenten die je het hebt gegeven, om te antwoorden met wat je het al hebt verteld. Elk resultaat komt met zijn bron.",
       "remember": "Bewaart een blijvend feit, voorkeur, beslissing of manier van doen, over jou of mensen die je kent. Een nieuwe waarde vervangt de oude, zoals een nieuwe stad. Wachtwoorden, kaartnummers en andere geheimen worden hier nooit bewaard, en je kunt alles in Herinnering corrigeren of wissen.",
       "run_code": "Voert een kort programma uit (Python, Node.js of Bash) om gegevens te berekenen, converteren of analyseren. Het is geïsoleerd: geen internet, geen toegang tot jouw bestanden behalve die eraan worden gegeven, en er wordt niets bewaard.",
@@ -10380,6 +10416,11 @@
       "api_connect": "Schrijft het adres van een service op en hoe je je daarbij aanmeldt, en laat de beslissing aan je over in Mijn Bragnan, API's. Er wordt geen contact opgenomen en er wordt geen sleutel gebruikt voordat je goedkeurt. Je kiest zelf de sleutel; de assistent vraagt er nooit naar in het gesprek.",
       "api_update": "Hernoemt een verbinding, schakelt deze uit of weer in, of noteert wat de service kan doen. Een ander adres, een andere manier om aan te melden of het recht om dingen te wijzigen is slechts een voorstel: het wacht op je in Mijn Bragnan, API's.",
       "api_remove": "Verwijdert de verbinding met een service, na je te hebben gevraagd. De sleutel blijft in jouw kluis en er wordt niets verwijderd bij de service zelf.",
+      "list_mcp_servers": "Geeft een lijst van de MCP-servers die je hebt verbonden, of elke server werkt en hoeveel van de tools van elke server de assistent heeft. Het neemt geen contact met hen op.",
+      "connect_mcp_server": "Schrijft het adres van een server op en waarom het zou helpen, en laat de beslissing aan jou over, onder het antwoord of in Mijn Bragnan, MCP-servers. Er wordt niets naartoe gestuurd voordat je het verbindt. Je logt zelf in bij de service of typt zelf het token; de assistent ziet het nooit.",
+      "update_mcp_server": "Hernoemt een server die je hebt verbonden, of schakelt deze weer uit of in. Het kan het adres, het token of welke van zijn tools worden gebruikt niet wijzigen.",
+      "check_mcp_server": "Neemt contact op met een server die je hebt verbonden met de aanmelding die je hebt gegeven, en noteert of deze werkt. Als de server zijn tools heeft gewijzigd, wachten de nieuwe totdat je ze accepteert.",
+      "remove_mcp_server": "Verwijdert een server die je hebt verbonden, na het vragen, met het token of de aanmelding. Er wordt niets verwijderd bij de service zelf.",
       "workshop_files": "Kopieert een van je bestanden naar je workshop, zodat de software eraan kan werken, slaat een resultaat uit de workshop op in je Bestanden, of toont wat er in de workshop staat. Je Bestanden worden nooit als geheel geopend voor de workshop: elk bestand wordt op naam gekopieerd, tot {$workshopCopyMb} MB. Het vraagt niet eerst.",
       "workshop_install": "Installeert tools en bibliotheken van PyPI (Python), npm (Node.js) of conda-forge (programma's zoals ffmpeg of pandoc) in je workshop, waar ze blijven voor de volgende keer. Het vraagt je eerst, met de exacte namen: iedereen kan een pakket publiceren op deze plaatsen. Er wordt niets op de server zelf geïnstalleerd, niets wordt uitgevoerd als beheerder, en de installatie bereikt alleen die plaatsen. De workshop wordt van tevoren opgeslagen, zodat je terug kunt gaan.",
       "workshop_manage": "Toont wat er in je workshop is geïnstalleerd en de ruimte die het inneemt, verwijdert software en slaat de workshop op (de laatste drie worden bewaard) zonder te vragen. Het terugzetten zoals het was vraagt je eerst: wat er sindsdien is gedaan, is verloren. Het leegmaken vraagt je elke keer: alles erin wordt definitief verwijderd, inclusief de opgeslagen kopieën.",
@@ -11282,6 +11323,12 @@
         "about": "Gescande pagina's en foto's van tekst bevatten geen tekst in het bestand: een model dat afbeeldingen ziet, schrijft op wat er staat, pagina voor pagina. Het is een model dat elke persoon al heeft, op deze server of bij een provider, en het telt mee in hun uitgavenlimieten.",
         "value_on": "Aan: scans en foto's worden gelezen",
         "value_off": "Uit: alleen documenten die tekst bevatten worden gelezen"
+      },
+      "feature_office_files": {
+        "name": "Word-, Excel- en PowerPoint-bestanden",
+        "about": "Bragnan schrijft Word-documenten, Excel-werkmappen en PowerPoint-presentaties in de Bestanden van de persoon die erom vraagt, op deze server en zonder de sandbox. Uitgeschakeld blijven reeds geschreven bestanden behouden en worden nog steeds getoond in Bestanden.",
+        "value_on": "Aan: mensen kunnen erom vragen",
+        "value_off": "Uit: Bragnan schrijft alleen tekstbestanden"
       },
       "home_layout": {
         "name": "Indeling van het startscherm",

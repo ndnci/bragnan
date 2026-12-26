@@ -1791,7 +1791,8 @@
       "backup_no_room": "Bu yedeği güvenli bir şekilde geri yüklemek için diskte çok az yer kaldı.",
       "private": "Özel bir konuşma paylaşılmaz: hiçbir şeyin kalması amaçlanmamıştır.",
       "no_answer": "Henüz paylaşılacak bir cevap yok.",
-      "too_many_links": "Zaten çok fazla bağlantınız var. Önce ihtiyacınız olmayan birini durdurun."
+      "too_many_links": "Zaten çok fazla bağlantınız var. Önce ihtiyacınız olmayan birini durdurun.",
+      "already_connected": "Bu sunucu zaten bağlı."
     },
     "payload_too_large": "Bu, izin verilenden daha büyük.",
     "demo": "Demo'nun parçası değil: kendi Bragnan'ınızda bu çalışır."
@@ -3935,6 +3936,15 @@
     "scanInfo": {
       "infected": "Kötü amaçlı yazılım taraması bu dosyayı işaretledi: açılamaz, indirilemez veya paylaşılamaz.",
       "pending": "Dosya kötü amaçlı yazılım açısından kontrol ediliyor."
+    },
+    "office": {
+      "sheets": "Sayfalar",
+      "page": "{name} önizlemesi",
+      "rows": "{total} satırdan ilk {shown} satır gösteriliyor. Tümünü görmek için dosyayı indirin.",
+      "failed": "Bu dosya burada gösterilemiyor. Açmak için indirin.",
+      "approximate": "Bu önizleme dosyaya yakındır ancak birebir aynısı değildir: Word, Excel veya PowerPoint'te yazı tipleri ve sayfa sonları farklılık gösterebilir.",
+      "loading": "Dosya okunuyor…",
+      "empty": "Bu sayfa boş."
     }
   },
   "storage": {
@@ -7562,7 +7572,9 @@
       "required": "Bu sunucu sizden oturum açmanızı istiyor. Oturum açma sayfasına gidip buraya geri döneceksiniz.",
       "button": "Oturum aç",
       "again": "Tekrar oturum aç",
-      "needed": "Bu sunucu için oturum açmanız gerekiyor."
+      "needed": "Bu sunucu için oturum açmanız gerekiyor.",
+      "offered": "Bu sunucu hesap olmadan çalışır. Hesap gerektiren araçları (kendi hesabınızla ilgili olanlar gibi) kullanmak için oturum açın.",
+      "later": "Daha sonra"
     },
     "kind": "Sunucu türü",
     "kindHttp": "Adres",
@@ -7605,7 +7617,18 @@
     "programInfo": "Bu sunucu, web'deki bir adres yerine burada, sanal alanda çalışan bir programdır.",
     "internetInfo": "Bu program, yöneticinin izin verdiği sitelere erişebilir.",
     "envMax": "Bir program en fazla {$programVariables} değişkene sahip olabilir.",
-    "networkOff": "Bir yönetici programlar için internet erişimini kapattı."
+    "networkOff": "Bir yönetici programlar için internet erişimini kapattı.",
+    "proposed": {
+      "title": "Kararınız bekleniyor",
+      "intro": "Asistanınız bu sunucuları öneriyor. Siz bağlanana kadar onlara hiçbir şey gönderilmez.",
+      "connect": "Bağlanın",
+      "decline": "Reddedin",
+      "connected": "{name} bağlandı",
+      "declined": "Bu sunucu reddedildi veya o zamandan beri kaldırıldı.",
+      "open": "Açın",
+      "outside": "Asistanınız az önce dışarıdan bir şey okudu (bir web sayfası gibi). Bağlamadan önce bunun hizmetin kendi adresi olduğundan emin olun.",
+      "token": "{name} erişim belirteci"
+    }
   },
   "oauth": {
     "title": "Bağlı hesaplar",
@@ -10084,6 +10107,7 @@
       "mail_send": "Bir e-posta gönder",
       "read_file": "Dosyalar'da bir dosya oku",
       "write_file": "Dosyalar'da bir metin dosyası yaz",
+      "write_office_file": "Word, Excel veya PowerPoint dosyası yaz",
       "recall": "Bellekte ara",
       "remember": "Bir şeyi hatırla",
       "run_code": "Kodu çalıştır",
@@ -10116,6 +10140,11 @@
       "api_connect": "Bağlanmak için bir API öner",
       "api_update": "Bağlı bir API'yi değiştir",
       "api_remove": "Bağlı bir API'yi kaldır",
+      "list_mcp_servers": "MCP sunucularını listeleyin",
+      "connect_mcp_server": "Bağlanmak için bir MCP sunucusu önerin",
+      "update_mcp_server": "Bir MCP sunucusunu değiştirin",
+      "check_mcp_server": "Bir MCP sunucusunu kontrol edin",
+      "remove_mcp_server": "Bir MCP sunucusunu kaldırın",
       "workshop_files": "Atölye dosyaları",
       "workshop_install": "Atölyeye yazılım yükle",
       "workshop_manage": "Atölyeyi yönet",
@@ -10216,6 +10245,7 @@
       "mail_send": "Hesabınızdan, onayınızdan sonra bir e-posta gönderir.",
       "read_file": "Dosyalarınızdan birinin metnini okur.",
       "write_file": "Dosyalarınıza bir metin dosyası yazar veya birini değiştirir.",
+      "write_office_file": "Dosyalarınıza bir Word, Excel veya PowerPoint dosyası yazar.",
       "recall": "Hatırladıklarında ve belgelerinizde arama yapar.",
       "remember": "Sizin veya tanıdığınız kişiler hakkında bir bilgiyi, tercihi veya kararı saklar.",
       "run_code": "Hesaplama veya dönüştürme için kısa bir program çalıştırır, izole ve çevrimdışı.",
@@ -10248,6 +10278,11 @@
       "api_connect": "Onaylamanız için yeni bir hizmetle bağlantıyı hazırlar.",
       "api_update": "Bir bağlantıyı yeniden adlandırır, açar veya kapatır veya ona başka bir adres önerir.",
       "api_remove": "Bağladığınız bir hizmeti unutur.",
+      "list_mcp_servers": "Hangi MCP sunucularının bağlı olduğunu ve her birinin çalışıp çalışmadığını söyler.",
+      "connect_mcp_server": "MCP konuşan bir hizmetle bağlantıyı hazırlar, onaylamanız için.",
+      "update_mcp_server": "Bir MCP sunucusunu yeniden adlandırır veya açar veya kapatır.",
+      "check_mcp_server": "Bir MCP sunucusuna tekrar ulaşır ve çalışıp çalışmadığını söyler.",
+      "remove_mcp_server": "Bağladığınız bir MCP sunucusunu unutur.",
       "workshop_files": "Dosyalarınız ile atölyeniz arasında dosya kopyalar.",
       "workshop_install": "Atölyenize yazılım yükler ve orada kalır.",
       "workshop_manage": "Atölyenizde nelerin yüklü olduğunu gösterir, kaldırır, kaydeder veya geri yükler.",
@@ -10348,6 +10383,7 @@
       "mail_send": "E-posta hesaplarınızdan birinden yeni bir e-posta veya yanıt gönderir. Her mesajı görür ve çıkmadan önce onaylarsınız.",
       "read_file": "Mesajınıza eklenmiş veya Dosyalarınızda bulunan bir dosyanın metnini, uzun olduğunda birkaç parça halinde okur: metin dosyaları ve PDF, Word, Excel ve PowerPoint dosyaları ile e-postaların metni, bu sunucuda kendine ait bir süreçte çıkarılır. Taranan sayfalar ve metin fotoğrafları (PNG, JPEG, WebP) çıkarılacak metin içermez: resimleri gören bir model (sizinkilerden biri) ne söylediklerini yazar, yönetici kapatmadıysa en fazla {$scanPages} sayfa.",
       "write_file": "Dosyalarınıza bir metin dosyası (notlar, Markdown, kod, CSV, ayarlar) yazar veya orada olanı tamamen veya birkaç pasaj halinde değiştirir. Her değişiklik yeni bir sürümdür: önceki korunur ve Dosyalar'da ona geri dönebilirsiniz. Bir bağlantıyla paylaştığınız, çöp kutusundaki veya okunduğundan beri değişen bir dosyayı asla değiştirmez. PDF, ofis belgeleri veya resimler için değildir.",
+      "write_office_file": "Bu sunucuda, Dosyalarınıza bir Word belgesi, Excel çalışma kitabı veya PowerPoint sunumu yazar: hiçbir şey başka bir yere gönderilmez. Grafikleri ve formülleri daha sonra değiştirilebilir. Yalnızca Dosyalarınızdaki resimleri kullanır ve bir web sitesine, başka bir dosyaya veya bir programa erişecek formülleri reddeder. Yalnızca kendi yazdığı bir dosyayı yeni bir sürüm olarak yeniden yazar: sizin dosyalarınızdan biri asla üzerine yazılmaz.",
       "recall": "Sizinle ilgili hatırladıklarını ve ona verdiğiniz belgeleri arayarak, daha önce söylediklerinizle yanıt verir. Her sonuç kaynağıyla birlikte gelir.",
       "remember": "Sizin veya tanıdığınız kişilerin kalıcı bir gerçeğini, tercihini, kararını veya yapma şeklini saklar. Yeni bir değer eskisinin yerini alır, örneğin yeni bir şehir. Parolalar, kart numaraları ve diğer sırlar asla burada saklanmaz ve Bellek'teki her şeyi düzeltebilir veya silebilirsiniz.",
       "run_code": "Verileri hesaplamak, dönüştürmek veya analiz etmek için kısa bir program (Python, Node.js veya Bash) çalıştırır. İzole edilmiştir: internet yok, kendisine verilenler dışında dosyalarınıza erişimi yok ve sonrasında hiçbir şey saklanmaz.",
@@ -10380,6 +10416,11 @@
       "api_connect": "Bir hizmetin adresini ve ona nasıl giriş yapılacağını yazar, ardından kararı size bırakır: Bragnan'ım, API'ler. Onaylamadan önce hiçbir şeyle iletişim kurulmaz ve hiçbir anahtar kullanılmaz. Anahtarı kendiniz seçersiniz; asistan bunu konuşmada hiç sormaz.",
       "api_update": "Bir bağlantıyı yeniden adlandırır, kapatır veya yeniden açar veya hizmetin ne yapabileceğini not eder. Başka bir adres, başka bir giriş yöntemi veya şeyleri değiştirme yetkisi yalnızca bir öneridir: sizi Bragnan'ım, API'ler'de bekler.",
       "api_remove": "Size sorduktan sonra bir hizmetle bağlantıyı kaldırır. Anahtar kasanızda kalır ve hizmetin kendisinde hiçbir şey silinmez.",
+      "list_mcp_servers": "Bağladığınız MCP sunucularını, her birinin çalışıp çalışmadığını ve asistanın kaç tane aracına sahip olduğunu listeler. Hiçbiriyle iletişime geçmez.",
+      "connect_mcp_server": "Bir sunucunun adresini ve neden yardımcı olacağını yazar, ardından kararı size bırakır (yanıtın altında veya Bragnan'ım, MCP sunucuları bölümünde). Siz bağlanana kadar oraya hiçbir şey gönderilmez. Hizmete kendiniz oturum açarsınız veya belirtecini kendiniz yazarsınız; asistan bunu asla görmez.",
+      "update_mcp_server": "Bağladığınız bir sunucuyu yeniden adlandırır veya kapatır veya tekrar açar. Adresini, belirtecini veya hangi araçlarının kullanıldığını değiştiremez.",
+      "check_mcp_server": "Verdiğiniz oturum açma bilgileriyle bağladığınız bir sunucuya ulaşır ve çalışıp çalışmadığını not eder. Sunucu araçlarını değiştirdiyse, yenileri sizin kabul etmenizi bekler.",
+      "remove_mcp_server": "Soru sorduktan sonra, belirteci veya oturum açma bilgileriyle bağladığınız bir sunucuyu kaldırır. Hizmetin kendisinde hiçbir şey silinmez.",
       "workshop_files": "Dosyalarınızdan birini atölyenize kopyalar, böylece oradaki yazılım üzerinde çalışabilir; atölyeden bir sonucu Dosyalarınıza kaydeder veya atölyedekileri listeler. Dosyalarınız bir bütün olarak atölyeye açılmaz: her dosya adıyla, en fazla {$workshopCopyMb} MB olacak şekilde kopyalanır. Önceden sormaz.",
       "workshop_install": "Atölyenize PyPI (Python), npm (Node.js) veya conda-forge'den (ffmpeg veya pandoc gibi programlar) araçlar ve kütüphaneler yükler; bir sonraki sefere kadar orada kalır. Önce tam adlarıyla sorar: bu yerlerde herkes bir paket yayınlayabilir. Sunucunun kendisine hiçbir şey yüklenmez, hiçbir şey yönetici olarak çalışmaz ve yükleme yalnızca bu yerlere ulaşır. Atölye önceden kaydedilir, böylece geri dönebilirsiniz.",
       "workshop_manage": "Atölyenizde nelerin yüklü olduğunu ve kapladığı alanı gösterir, yazılımı kaldırır ve atölyeyi (son üçü saklanır) sormadan kaydeder. Eski haline döndürmek önce sizi sorar: o zamandan beri yapılanlar kaybolur. Boşaltmak her seferinde sorar: içindeki her şey kalıcı olarak silinir, kaydedilmiş kopyaları da dahil.",
@@ -11282,6 +11323,12 @@
         "about": "Taranmış sayfalar ve metin fotoğraflarının dosyada metni yoktur: resimleri gören bir model, sayfa sayfa ne söylediklerini yazar. Bu, her kişinin zaten sahip olduğu, bu sunucuda veya bir sağlayıcıda bulunan bir modeldir ve harcama limitlerine dahildir.",
         "value_on": "Açık: taramalar ve fotoğraflar okunur",
         "value_off": "Kapalı: yalnızca metin içeren belgeler okunur"
+      },
+      "feature_office_files": {
+        "name": "Word, Excel ve PowerPoint dosyaları",
+        "about": "Bragnan, soran kişinin Dosyalarına, bu sunucuda ve korumalı alan olmadan Word belgeleri, Excel çalışma kitapları ve PowerPoint sunumları yazar. Kapalıyken, daha önce yazılmış olanlar kalır ve Dosyalar'da gösterilmeye devam eder.",
+        "value_on": "Açık: kişiler bunları isteyebilir",
+        "value_off": "Kapalı: Bragnan yalnızca metin dosyaları yazar"
       },
       "home_layout": {
         "name": "Ana ekran düzeni",

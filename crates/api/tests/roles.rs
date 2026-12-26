@@ -214,6 +214,7 @@ const OPEN: &[&str] = &[
     "POST /invitations/accept",
     "POST /invitations/preview",
     "GET /oauth/callback",
+    "GET /oauth/client.json",
     "GET /providers/chatgpt/callback",
     "GET /providers/chatgpt/finish",
     "GET /providers/openrouter/callback",

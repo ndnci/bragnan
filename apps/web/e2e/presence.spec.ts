@@ -1803,11 +1803,21 @@ test("memory: remember, recall, documents, topics, graph, people and private mod
   await expect(dialog.getByText("The hotel is in Alfama, near the castle.")).toBeVisible();
 
   // A photo of text has none in its file: a model that sees pictures reads it, and the page says so.
-  const letter = await page.context().newPage();
-  await letter.setViewportSize({ width: 620, height: 400 });
-  await letter.setContent("<h1>Rent for May</h1><p>820 EUR, due on the fifth.</p>");
-  const photo = await letter.screenshot();
-  await letter.close();
+  // Drawn, not taken from a second tab: Chromium sometimes refuses to capture one.
+  const drawn = await page.evaluate(() => {
+    const canvas = document.createElement("canvas");
+    [canvas.width, canvas.height] = [620, 400];
+    const pen = canvas.getContext("2d")!;
+    pen.fillStyle = "white";
+    pen.fillRect(0, 0, canvas.width, canvas.height);
+    pen.fillStyle = "black";
+    pen.font = "32px serif";
+    pen.fillText("Rent for May", 24, 60);
+    pen.font = "18px serif";
+    pen.fillText("820 EUR, due on the fifth.", 24, 110);
+    return canvas.toDataURL("image/png").replace(/^.*,/, "");
+  });
+  const photo = Buffer.from(drawn, "base64");
   const add = dialog.locator('input[type="file"]');
   await add.setInputFiles({ name: "rent.png", mimeType: "image/png", buffer: photo });
   await expect(dialog.getByText("1 page read from its picture")).toBeVisible({ timeout: 30_000 });
@@ -2970,6 +2980,55 @@ async function fakeBucket(): Promise<{ endpoint: string; objects: Map<string, Bu
   const { port } = server.address() as AddressInfo;
   return { endpoint: `http://127.0.0.1:${port}`, objects, close: () => server.close() };
 }
+
+test("files: Word, Excel and PowerPoint files are written, shown under the answer and in Files", async () => {
+  await page.goto("/");
+  const made = page.getByRole("list", { name: "What was created" });
+  const sheets = {
+    name: "Trip budget",
+    sheets: [
+      {
+        name: "Costs",
+        columns: [{ title: "What" }, { title: "Price", format: "money", currency: "€" }],
+        rows: [
+          ["Train", 88.5],
+          ["Hotel", 240],
+        ],
+        total: "Total",
+      },
+      { name: "Notes", columns: [{ title: "Note" }], rows: [["Book early"]] },
+    ],
+  };
+  await send(`A budget [[tool:write_office_file ${JSON.stringify(sheets)}]]`);
+  // The total is worked out in the file, and shown as money.
+  await expect(made.getByRole("cell", { name: /328\.50/ })).toBeVisible({ timeout: 30_000 });
+  await made.getByText("Notes", { exact: true }).click();
+  await expect(made.getByRole("cell", { name: "Book early" })).toBeVisible();
+
+  const slides = {
+    name: "Trip",
+    slides: [
+      { kind: "cover", title: "Four days in Lyon" },
+      { title: "What we see", points: ["The old town", "The two rivers"] },
+    ],
+  };
+  await send(`Slides [[tool:write_office_file ${JSON.stringify(slides)}]]`);
+  const deck = page.frameLocator('iframe[title="Preview of Trip.pptx"]');
+  await expect(deck.getByText("Four days in Lyon")).toBeVisible({ timeout: 30_000 });
+  await expect(deck.getByText("The two rivers")).toBeAttached();
+
+  const letter = { name: "Letter", document: { text: "# To the hotel\n\nWe arrive **late**." } };
+  await send(`A letter [[tool:write_office_file ${JSON.stringify(letter)}]]`);
+  const page1 = page.frameLocator('iframe[title="Preview of Letter.docx"]');
+  await expect(page1.getByText("To the hotel")).toBeVisible({ timeout: 30_000 });
+
+  await made.getByRole("button", { name: "Open the file: Letter.docx" }).click();
+  await expect(page.getByRole("heading", { name: "Letter.docx" })).toBeVisible();
+  await expect(
+    page.getByRole("dialog").frameLocator('iframe[title="Preview of Letter.docx"]').getByText("late"),
+  ).toBeVisible({ timeout: 30_000 });
+  await page.keyboard.press("Escape");
+});
 
 test("composer: attached files go to Files and the agent receives them", async () => {
   await expect(page.getByRole("dialog")).toHaveCount(0);
@@ -6179,6 +6238,24 @@ test("oauth: an MCP server that asks for a sign-in is connected in the browser, 
   await expect(page.getByRole("dialog").getByRole("region", { name: "MCP servers" })).toContainText(
     "No MCP server yet.",
   );
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  // Asked in the conversation, the assistant proposes it; connecting it from the card goes to the sign-in.
+  const proposal = { name: "Team notes", url: address, reason: "To read the notes of the team." };
+  await send(`Connect the team notes [[tool:connect_mcp_server ${JSON.stringify(proposal)}]]`);
+  await did("Proposed to connect Team notes.");
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
+  const card = page.getByTestId("mcp-review").last();
+  await expect(card).toContainText(address);
+  await expect(card).toContainText("To read the notes of the team.");
+  await page.screenshot({ path: "e2e/.results/mcp-proposal.png" });
+  await card.getByRole("button", { name: "Connect", exact: true }).click();
+  await page.getByRole("button", { name: "Allow" }).click();
+  await expect(page.getByText("Signed in. The connection is ready.")).toBeVisible({ timeout: 30_000 });
+  await expect(again).toContainText("Working");
+  await page.getByRole("dialog").getByRole("button", { name: "Remove Team notes" }).click();
+  await confirmWith("Remove Team notes");
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });

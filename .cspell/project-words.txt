@@ -41,9 +41,13 @@ authenticat
 AUTHENTICATIONFAILED
 authori
 Authserv
+autofilter
 autopush
 autorename
 avdmanager
+AVERAGEA
+AVERAGEIF
+AVERAGEIFS
 averylongservern
 Axyz
 Backblaze
@@ -82,15 +86,18 @@ caddytls
 calcom
 caldav
 calendarlist
+Calibri
 calname
 cals
 Camoufox
 cand
 cardnumber
+Carlito
 Catmull
 ccnum
 cdef
 cdots
+CDTF
 cdylib
 CGNAT
 chacha
@@ -98,6 +105,7 @@ chatbox
 checkins
 checkpointed
 chrono
+CIMD
 citext
 cksum
 clamav
@@ -114,11 +122,16 @@ confkey
 confrelid
 conkey
 conrelid
+Consolas
 contenv
 contoso
 contype
 convs
 coolify
+COUNTA
+COUNTBLANK
+COUNTIF
+COUNTIFS
 Cranelift
 createapp
 creds
@@ -127,6 +140,7 @@ crosspost
 ctap
 datadome
 dataid
+DATEDIF
 datelike
 dateutil
 datname
@@ -136,6 +150,8 @@ DBOWNER
 dbpw
 DBUILD
 DCMAKE
+dcterms
+DDEA
 debuginfo
 decryptable
 deepl
@@ -145,6 +161,7 @@ defaultdict
 dejavu
 deltatoken
 demux
+descr
 DGGML
 Dgreenmail
 displayfd
@@ -156,6 +173,7 @@ domcontentloaded
 Donenfeld
 dotenvy
 DPEHPK
+drawingml
 dropboxapi
 dsync
 dtend
@@ -163,6 +181,7 @@ dtstamp
 DTSTART
 dups
 DWHISPER
+EDATE
 eddsa
 efgh
 Efmt
@@ -171,6 +190,7 @@ Emby
 endfacet
 endloop
 endsolid
+EOMONTH
 ERRCODE
 etik
 evals
@@ -197,6 +217,7 @@ filechooser
 firstname
 flate
 Flocalhost
+fmla
 Foauth
 formatjs
 FOWNER
@@ -212,6 +233,7 @@ ftypisom
 Fung
 gapless
 geminicli
+GEOMEAN
 geoms
 getaffinity
 getcontentlength
@@ -241,6 +263,7 @@ GRACETIME
 gradlew
 grapharea
 greppable
+Gridlines
 gsub
 gvisor
 hashtext
@@ -253,6 +276,8 @@ heix
 hexdigit
 Hinnant
 hline
+hlink
+HLOOKUP
 HNSW
 holi
 homeassistant
@@ -268,8 +293,10 @@ ical
 iconbtn
 icontains
 idlen
+IFNA
 IHDR
 ikmail
+ilvl
 imageops
 imapmail
 imappro
@@ -290,7 +317,12 @@ IONOS
 iorigin
 ipath
 iphonesimulator
+IPMT
+ISEVEN
+ISNA
+ISODD
 isready
+ISTEXT
 italiaonline
 iurl
 IVPN
@@ -299,6 +331,7 @@ JBSWY
 jellyfin
 journalctl
 jsqr
+jvmr
 Jxpf
 kdevelop
 keepclassmembers
@@ -315,6 +348,7 @@ laposte
 lastname
 lastpass
 lavfi
+Lbls
 ldflags
 ldots
 lettre
@@ -347,6 +381,7 @@ mathml
 mathrm
 mathsf
 mawk
+MAXIFS
 maxmemory
 maxpagesize
 MAXTIME
@@ -358,6 +393,7 @@ micromamba
 MILTERD
 minicpm
 miniflux
+MINIFS
 minilm
 mistralai
 Mixtral
@@ -375,6 +411,7 @@ MPLBACKEND
 MPLCONFIGDIR
 MPLE
 mrelease
+MROUND
 msword
 MTOK
 mudler
@@ -396,6 +433,7 @@ ndcg
 ndnci
 Nemotron
 nent
+NETWORKDAYS
 networkidle
 newbot
 newerct
@@ -419,6 +457,7 @@ nostdin
 nosuid
 notesplain
 notif
+NPER
 nullclaw
 numnode
 NXDOMAIN
@@ -449,8 +488,10 @@ orbglow
 otpauth
 pacman
 pannable
+parsererror
 Patchright
 Perc
+PERCENTRANK
 perpage
 persistentkeepalive
 PGBIN
@@ -466,6 +507,7 @@ plainto
 plpgsql
 posteo
 Posteo
+PPMT
 preopened
 presentationml
 presharedkey
@@ -477,6 +519,7 @@ propstat
 propstats
 protonmail
 protonpass
+prst
 pyfunction
 pymodule
 PYTHONDONTWRITEBYTECODE
@@ -491,6 +534,7 @@ QUJD
 Qulcy
 qwen
 Radicale
+RANDBETWEEN
 rdate
 rdates
 readwise
@@ -527,6 +571,7 @@ Rnbzlw
 rocketmail
 rolname
 Rootfs
+ROUNDDOWN
 ROWTYPE
 roxmltree
 rposition
@@ -570,6 +615,7 @@ Sigstore
 siwc
 siwis
 skiptoken
+slidenum
 slock
 smtppro
 SMTPS
@@ -584,11 +630,16 @@ startxref
 statedir
 statfs
 statvfs
+STDEVP
 stix
 strerror
 strs
 stty
 subsec
+SUMIF
+SUMIFS
+SUMPRODUCT
+SUMSQ
 Surfshark
 svix
 swapfile
@@ -607,6 +658,7 @@ taskset
 teamnotes
 temml
 tensordot
+TEXTJOIN
 thiserror
 threeds
 timedatectl
@@ -627,6 +679,7 @@ tuta
 Tuta
 Tutanota
 tutanota
+twips
 typeform
 tzdb
 uiautomator
@@ -644,6 +697,7 @@ urandom
 ustar
 utoipa
 valarm
+VARP
 vaultimport
 vcalendar
 vcard
@@ -659,6 +713,7 @@ Virgilio
 virgilio
 Vixie
 vline
+VLOOKUP
 voxtral
 vtimezone
 wamid
@@ -670,8 +725,10 @@ webdav
 webde
 webmock
 webpush
+WEBSERVICE
 Webshare
 webui
+WEEKNUM
 whsec
 Windscribe
 wireproxy
@@ -688,13 +745,19 @@ xact
 xcdn
 xclippy
 xcworkspace
+xfrm
 xinfo
+XIRR
+XLOOKUP
 xmat
+XMATCH
+XNPV
 xoauth
 xoxb
 xoxp
 xscope
 xyflow
+YEARFRAC
 ymail
 YTBOI
 YYYYMMDDTHHMMSSZ
@@ -995,3 +1058,4 @@ launchable
 bugtracker
 constraintdef
 conname
+chromewebdata

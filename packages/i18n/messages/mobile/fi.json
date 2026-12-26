@@ -297,6 +297,21 @@
     "refusedKey": "API hylkäsi tämän avaimen.",
     "notReached": "Yhteyttä ei voitu muodostaa. Sivusto kertoo miksi ja antaa sinun korjata sen."
   },
+  "mcp": {
+    "title": "Yhdistetäänkö {name}:n työkalut?",
+    "address": "Osoite: {url}",
+    "outside": "Avustajasi on juuri lukenut jotain ulkopuolelta, kuten verkkosivulta. Varmista, että tämä on palvelun oma osoite ennen yhdistämistä.",
+    "token": "Pääsytunnus",
+    "tokenKept": "Sitä kokeillaan ja säilytetään salattuna. Avustaja ei koskaan näe sitä.",
+    "connect": "Yhdistä",
+    "decline": "Hylkää",
+    "onSite": "Avaa sivustolla",
+    "connected": "{name} on yhdistetty",
+    "declined": "Tämä palvelin hylättiin tai se on poistettu sen jälkeen.",
+    "signIn": "Tämä palvelin pyytää sinua kirjautumaan sisään: yhdistä se sivustolla, joka on juuri avautunut.",
+    "refusedToken": "Palvelin hylkäsi tämän tunnuksen.",
+    "notReached": "Sitä ei voitu yhdistää. Sivusto kertoo miksi."
+  },
   "approval": {
     "title": "Sallitaanko: {title}?",
     "allow": "Salli",
