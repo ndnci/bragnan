@@ -75,6 +75,10 @@ its Conventional Commits.
   spent… They answer at once and cost nothing. In the other apps, `help` writes the list.
 - **`/stop` now stops the answer being prepared. `/unlink` unlinks the chat**, which `/stop` did until now.
 - `/new` starts a new conversation without leaving the chat.
+- **Your assistant answers you in groups, and each topic is a conversation of its own**: one for work, one for the house, one for a trip,
+  with the same memory. On Telegram, Discord, Slack, Mattermost, Rocket.Chat, Zulip and Matrix: add it to a group and write `/here`
+  (`!here` on the last five). It answers only you there. My Bragnan → Chats and `bragnan chats` show your groups and topics, what is answered, and
+  which topic of your memory each one is about.
 - **Send voice messages, pictures and files from your chat app**: a voice message is written down and answered, pictures and documents
   are read and kept in Files → From chats, and several pictures sent together are one request. In every app but Teams, Nextcloud Talk,
   IRC and XMPP. On Slack and Feishu, your administrator adds one permission first

@@ -49,7 +49,8 @@ zero-knowledge.
    in locked-down containers without network (ADR-0025). Web pages are rendered by a Chromium
    in such a container too, reaching the network only through the egress proxy (ADR-0028).
 7. **Chat apps → API and worker.** Chat apps deliver what anyone writes to the bot, account or
-   number; a chat acts for a person only once linked with a one-time code (ADR-0022, ADR-0101). Apps
+   number; a chat acts for a person only once linked with a one-time code (ADR-0022, ADR-0101). In a group, who
+   wrote is checked for each message, and only the person who connected it is answered (ADR-0186). Apps
    that only receive notifications are given a destination by each person instead (ADR-0106).
 8. **MCP servers ↔ assistant.** Tools of servers people connect reach the model; other apps call
    Bragnan's own MCP endpoint with an API token (ADR-0023). Servers that are a program run in the
@@ -566,11 +567,14 @@ chat webhooks directly.
   assistant read cannot add links or mentions of its own; Discord mentions never ping anyone.
 
 **Residual:** whoever controls a linked chat (an unlocked phone, a hijacked Telegram account) can
-act as the person within their permissions, and approve from the chat unless turned off.
+act as the person within their permissions, and approve from the chat unless turned off. In a group,
+everybody reads what the assistant answers the person who connected it: it is said when the group is connected and on the
+screen, and nothing else stops them from asking there for something private.
 
 **Tested** (`crates/agent/tests/chat.rs`, `crates/api/tests/chats.rs`): unknown chats, wrong and
 used codes, a forged button from another person's chat, a missing or wrong secret token, a
-missing or wrong signature, a retried update, and a number answering a question of another chat;
+missing or wrong signature, a retried update, a number answering a question of another chat, and in a group somebody else who writes, mentions
+the assistant, presses a button or tries to connect it;
 `crates/agent/tests/chat_files.rs`: a chat that is not linked, a file too large, a full storage, what waits
 seen by nobody else; `crates/channels` tests that each app reads only direct messages of one person and escapes answers.
 
