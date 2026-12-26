@@ -131,16 +131,17 @@ impl World {
         .fetch_all(self.db.system())
         .await
         .unwrap();
-        let mut ids: Vec<(Uuid, Uuid)> = jobs
+        let mut ids: Vec<(Uuid, Uuid, Option<Uuid>)> = jobs
             .iter()
             .map(|j| {
                 let id = |k: &str| j[k].as_str().unwrap().parse().unwrap();
-                (id("id"), id("link_id"))
+                let place = j["place_id"].as_str().map(|p| p.parse().unwrap());
+                (id("id"), id("link_id"), place)
             })
             .collect();
         ids.sort();
-        for (id, link) in &ids {
-            self.receiver.receive(*id, *link).await.unwrap();
+        for (id, link, place) in &ids {
+            self.receiver.receive(*id, *link, *place).await.unwrap();
         }
         ids.len()
     }
@@ -296,7 +297,7 @@ async fn a_job_started_again_finds_what_it_had_taken_and_nobody_else_sees_it() {
     assert_eq!(seen, 0);
     drop(tx);
 
-    w.receiver.receive(id, link).await.unwrap();
+    w.receiver.receive(id, link, None).await.unwrap();
     let asked = w.requests().await;
     assert_eq!(
         (asked.len(), asked[1].0.as_str(), asked[1].1.len()),
