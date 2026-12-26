@@ -809,8 +809,8 @@ test("home as a thread: the whole topic, read as one scrolls, and nothing moves"
   expect(column!.height).toBe(page.viewportSize()!.height);
   expect(middle!.x).toBeGreaterThanOrEqual(column!.x + column!.width);
   expect(right!.x).toBeGreaterThanOrEqual(middle!.x + middle!.width);
-  // An earlier answer, from its first lines in the conversation.
-  await thread.getByTestId("thread-brief").first().click();
+  // An earlier answer, from its first lines in the conversation: its own, whichever of them is read first.
+  await thread.locator("li").first().getByTestId("thread-brief").click();
   await expect(answer.getByTestId("agent-reply")).toContainText("morning");
 
   // A phone has its own: one answer per screen, and a finger goes from one to the other.
