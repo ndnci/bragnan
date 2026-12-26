@@ -53,6 +53,7 @@ pub fn stake(def: &ToolDef, args: Option<&Value>) -> Option<Stake> {
         "find_credentials" if arg("for") == Some("payment") => Some(Stake::Pay),
         "find_credentials" => Some(Stake::Reveal),
         "delete_task"
+        | crate::tools::tables::DELETE
         | "forget_memory"
         | "drive_delete"
         | "calendar_delete_event"

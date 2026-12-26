@@ -14,6 +14,7 @@ export const PANELS = [
   "memory",
   "vault",
   "tasks",
+  "tables",
   "calendar",
   "automations",
   "stats",
@@ -70,6 +71,8 @@ export type PanelRoute =
   | { panel: "vault"; view?: VaultView; item?: string }
   /** `list`: one of the person's lists (its id), or `inbox` for the tasks in no list. */
   | { panel: "tasks"; view?: TasksView; list?: string; task?: string }
+  /** A table, in one of its views; `row`: the row that is open. */
+  | { panel: "tables"; table?: string; view?: string; row?: string }
   /** Without a view, the one that fits the screen; without a date, today. */
   | { panel: "calendar"; view?: CalendarView; date?: string }
   | { panel: "automations"; automation?: string }
@@ -106,11 +109,21 @@ const DATE = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
 const PARAMS: Record<string, (value: string) => boolean> = {
   id: (v) => ID.test(v),
   helper: (v) => ID.test(v),
+  view: (v) => ID.test(v),
+  row: (v) => ID.test(v),
   app: (v) => v.length <= 200 && APP_ID.test(v),
   date: (v) => DATE.test(v) && !Number.isNaN(Date.parse(`${v}T00:00:00Z`)),
 };
 
-type Params = { id: string; helper: string; app: string; date: string; trail: string[] };
+type Params = {
+  id: string;
+  helper: string;
+  view: string;
+  row: string;
+  app: string;
+  date: string;
+  trail: string[];
+};
 type Entry = { path: string; read: (p: Params, query: URLSearchParams) => Route };
 
 /** A section's name in an address: `githubApp` → `github-app`. */
@@ -193,6 +206,10 @@ const ENTRIES: Entry[] = [
     read: (_, q) => ({ panel: "tasks", view, ...tasksList(q) }),
   })),
   { path: "/tasks/{id}", read: ({ id }) => ({ panel: "tasks", task: id }) },
+  { path: "/tables", read: () => ({ panel: "tables" }) },
+  { path: "/tables/{id}", read: ({ id }) => ({ panel: "tables", table: id }) },
+  { path: "/tables/{id}/views/{view}", read: ({ id, view }) => ({ panel: "tables", table: id, view }) },
+  { path: "/tables/{id}/rows/{row}", read: ({ id, row }) => ({ panel: "tables", table: id, row }) },
 
   { path: "/calendar", read: () => ({ panel: "calendar" }) },
   ...(["day", "week", "month"] as const).flatMap((view): Entry[] => [
@@ -278,7 +295,7 @@ function decodePart(part: string): string | null {
 
 function match(pattern: string, parts: readonly string[]): Params | null {
   const wanted = pattern.split("/").filter(Boolean);
-  const params: Params = { id: "", helper: "", app: "", date: "", trail: [] };
+  const params: Params = { id: "", helper: "", view: "", row: "", app: "", date: "", trail: [] };
   for (const [i, want] of wanted.entries()) {
     if (want === "{trail...}") {
       const rest = parts.slice(i).map(decodePart);
@@ -288,7 +305,8 @@ function match(pattern: string, parts: readonly string[]): Params | null {
     }
     const part = parts[i];
     if (part === undefined) return null;
-    const name = /^\{(id|helper|app|date)\}$/.exec(want)?.[1] as Exclude<keyof Params, "trail"> | undefined;
+    const name = /^\{(id|helper|view|row|app|date)\}$/.exec(want)?.[1] as
+      Exclude<keyof Params, "trail"> | undefined;
     if (!name) {
       if (part !== want) return null;
     } else {
@@ -348,6 +366,10 @@ export function pathOf(route: Route): string {
       const path = join("tasks", route.view === "list" ? undefined : route.view);
       return route.list ? `${path}?list=${route.list}` : path;
     }
+    case "tables":
+      if (!route.table) return "/tables";
+      if (route.row) return join("tables", route.table, "rows", route.row);
+      return join("tables", route.table, route.view && "views", route.view);
     case "calendar":
       return route.view ? join("calendar", route.view, route.date) : "/calendar";
     case "automations":

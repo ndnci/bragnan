@@ -69,6 +69,7 @@ export const OPTION_CARDS = {
     "feature_office_files",
     "feature_outside_media",
     "feature_import_assistant",
+    "feature_tables",
     "feature_tasks_alone",
     "feature_mcp_screens",
     "feature_recordings",

@@ -250,8 +250,7 @@ What the model in use does not allow is greyed out, with the reason: some models
 think as much as they can. If another model takes over and cannot follow, it answers as it usually does, and the request's
 details name it. In the terminal: `bragnan ask --think deep "…"`, or `/think deep` in a conversation.
 
-It works with OpenRouter, Anthropic, Gemini and a ChatGPT plan. The other services do not say what each of their models takes, and
-an OpenAI key does not allow thinking and tools together yet.
+It works with OpenRouter, Anthropic, Gemini, OpenAI and a ChatGPT plan. The other services do not say what each of their models takes.
 
 An administrator can turn the choice off for everyone in **Administration → Shared models**.
 

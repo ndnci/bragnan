@@ -106,6 +106,10 @@
         "label": "Tehtävät",
         "description": "Jaettu tehtävälistasi"
       },
+      "tables": {
+        "label": "Taulukot",
+        "description": "Listasi sarakkeineen: hakemukset, varasto, yhteystiedot…"
+      },
       "automations": {
         "label": "Automaatiot",
         "description": "Toistuva ja tapahtumapohjainen työ"
@@ -1795,6 +1799,19 @@
       "no_answer": "Jaettavaa vastausta ei ole vielä.",
       "too_many_links": "Sinulla on jo paljon linkkejä. Lopeta ensin yksi, jota et enää tarvitse.",
       "already_connected": "Tämä palvelin on jo yhdistetty.",
+      "computed": "Tämä sarake on laskennallinen: sitä ei voi kirjoittaa.",
+      "not_there": "Se ei ole enää olemassa, tai et näe sitä.",
+      "unknown_choice": "Tämä ei ole yksi sarakkeen valinnoista.",
+      "unknown_field": "Tässä taulukossa ei ole tällaista saraketta.",
+      "too_many_tables": "Tässä tilassa on jo enimmäismäärä taulukoita.",
+      "too_many_fields": "Tässä taulukossa on jo enimmäismäärä sarakkeita.",
+      "too_many_views": "Tässä taulukossa on jo enimmäismäärä näkymiä.",
+      "table_full": "Tässä taulukossa on jo enimmäismäärä rivejä.",
+      "would_empty": "Jotkin arvot eivät voi seurata tätä muutosta.",
+      "already_twice": "Usealla rivillä on sama arvo tässä sarakkeessa.",
+      "already_there": "Toisella rivillä on jo tämä arvo, ja sarake hyväksyy sen vain kerran.",
+      "last_field": "Taulukossa on oltava vähintään yksi sarake.",
+      "used_by_formula": "Laskennallinen sarake käyttää tätä: muuta sen kaava ensin.",
       "feature_off": "Tämä on poistettu käytöstä täällä. Ylläpitäjä voi ottaa sen käyttöön hallinnassa, ominaisuuksissa.",
       "someone_else": "Tämä tehtävä kuuluu jollekin toiselle.",
       "asks_too_much": "Tämä palvelu pyytää jotain, mitä Bragnan ei anna."
@@ -3228,6 +3245,417 @@
       "yearly": "Joka vuosi"
     }
   },
+  "tables": {
+    "intro": "Omat listasi valitsemillasi sarakkeilla. Avustajasi ja automaatiosi voivat täyttää niitä ja vastata niistä.",
+    "none": {
+      "title": "Ensimmäinen taulukkosi",
+      "about": "Lähetetyt hakemukset, potentiaaliset asiakkaat, seurattava varasto, kulut… Valitset sarakkeet; avustajasi ja automaatiosi täyttävät ne kanssasi."
+    },
+    "all": "Kaikki taulukot",
+    "rows": "{count, plural, one {# rivi} other {# riviä}}",
+    "archived": "Arkistoitu",
+    "archivedInfo": "Arkistoitu: se säilytetään, eikä se enää näy taulukoidesi joukossa",
+    "showArchived": "Näytä arkistoidut taulukot",
+    "search": "Hae",
+    "groupBy": "Ryhmittele",
+    "noGroup": "Ei ryhmää",
+    "columns": "Sarakkeet",
+    "hiddenColumns": "{count, plural, one {# piilotettu sarake} other {# piilotettua saraketta}}",
+    "empty": "Ei vielä rivejä.",
+    "page": "Sivu {page}",
+    "ask": "Kysy Bragnanilta",
+    "askRequest": "Taulukostani ”{name}”: ",
+    "more": "Kaikki mitä tämä taulukko voi tehdä",
+    "edit": "Nimi ja kuvake",
+    "export": "Vie CSV-muodossa",
+    "archive": "Arkistoi",
+    "unarchive": "Palauta",
+    "name": "Nimi",
+    "about": "Käyttötarkoitus",
+    "aboutHelp": "Avustajasi lukee tämän: kerro tässä, mitä tähän taulukkoon tulee ja miten.",
+    "icon": "Kuvake",
+    "iconTable": "Taulukko",
+    "yes": "Kyllä",
+    "no": "Ei",
+    "gone": "Ei enää olemassa",
+    "nothing": "ei mitään",
+    "without": "Ilman",
+    "untitled": "Nimetön",
+    "computed": "Laskettu muista sarakkeista",
+    "nobody": "Ei ketään valittavana tässä tilassa",
+    "noFile": "Tiedostoa ei löytynyt",
+    "noTask": "Tehtävää ei löytynyt",
+    "noRow": "Yhtään riviä ei vastaa.",
+    "open": "Avaa",
+    "openRow": "Avaa {name}",
+    "choose": "Valitse {name}",
+    "chooseAll": "Valitse kaikki tämän sivun rivit",
+    "sum": "Summa: {value}",
+    "sortUp": "Lajittele, pienin ensin",
+    "sortDown": "Lajittele, suurin ensin",
+    "filterBy": "Suodata tämän sarakkeen mukaan",
+    "hide": "Piilota",
+    "editCell": "Muuta {field} rivillä {row}: {value}",
+    "add": "Lisää",
+    "addRow": "Lisää rivi",
+    "addWithAll": "Kaikkine sarakkeineen",
+    "rowAdded": "Rivi lisättiin.",
+    "missing": "Vielä täytettävä: {fields}",
+    "allEmpty": "Täytä vähintään yksi sarake",
+    "namedBy": "Nimennyt",
+    "namedIn": "{table}, {field}",
+    "deleteRow": {
+      "action": "Poista tämä rivi",
+      "confirm": "Poistetaanko ”{name}” ja sen historia? Tätä ei voi peruuttaa."
+    },
+    "deleteTable": {
+      "action": "Poista tämä taulukko",
+      "confirm": "Poistetaanko ”{name}” {count, plural, =0 {sarakkeineen} one {# rivineen} other {# rivineen}} näkymineen ja historioineen? Tätä ei voi peruuttaa. Jos haluat pitää sen poissa näkyvistä, laita se sivuun."
+    },
+    "task": {
+      "make": "Luo tehtävä",
+      "made": "Tehtävä luotiin ja se on linkitetty tähän riviin.",
+      "column": "Tehtävät",
+      "needsColumn": "Tähän taulukkoon lisätään sarake ”Tehtävät” tehtävän linkittämiseksi riviinsä."
+    },
+    "history": {
+      "title": "Mitä tapahtui",
+      "none": "Ei vielä mitään.",
+      "someone": "Joku",
+      "created": {
+        "person": "{who} lisäsi tämän rivin",
+        "agent": "{who}n avustaja lisäsi tämän rivin"
+      },
+      "changed": {
+        "person": "{who} muutti tätä riviä",
+        "agent": "{who}n avustaja muutti tätä riviä"
+      },
+      "change": "{field}: {before}, sitten {after}",
+      "request": "Näe pyyntö"
+    },
+    "fields": {
+      "add": "Lisää sarake",
+      "edit": "Muuta tätä saraketta",
+      "delete": "Poista tämä sarake",
+      "deleteConfirm": "Poistetaanko sarake ”{name}” sisältöineen jokaiselta riviltä? Tätä ei voi peruuttaa.",
+      "more": "Kaikki mitä sarake {name} voi tehdä",
+      "before": "Siirrä ennen",
+      "after": "Siirrä jälkeen",
+      "name": "Nimi",
+      "kind": "Mitä se sisältää",
+      "wouldEmpty": "Jotkin arvot sarakkeessa ”{name}” eivät sovi tähän muutokseen, ja ne tyhjennetään. Jatketaanko?",
+      "emptyThem": "Muuta ja tyhjennä ne",
+      "currency": "Valuutta",
+      "decimals": "Desimaalit",
+      "decimalsAuto": "Niin monta kuin on",
+      "unit": "Yksikkö",
+      "unitExample": "km, %, h…",
+      "required": "Pakollinen",
+      "requiredAbout": "Ilman sitä ei riviä säilytetä.",
+      "unique": "Vain kerran",
+      "uniqueAbout": "Kahdella rivillä ei ole koskaan samaa arvoa: mitään ei lisätä kahdesti, sinun tai automaation toimesta.",
+      "uniqueNot": "Vain tekstille, linkille, sähköpostiosoitteelle, puhelinnumerolle, numerolle tai päivämäärälle",
+      "table": "Taulukko",
+      "tableAbout": "Tämän taulukon rivit voidaan sitten valita täältä.",
+      "formula": "Kaava",
+      "formulaAbout": "Esimerkiksi hinta * määrä. Myös: pyöristys, min, max, avg, jos.",
+      "formulaPut": "Laita:",
+      "formulaNothing": "Lisää ensin sarake, jossa on numero tai summa: kaava laskee niistä."
+    },
+    "kindGroups": {
+      "words": "Sanat",
+      "numbers": "Numerot",
+      "states": "Valinnat",
+      "moments": "Päivämäärät",
+      "links": "Linkit"
+    },
+    "kinds": {
+      "text": {
+        "name": "Teksti",
+        "about": "Nimi, muutama sana"
+      },
+      "long_text": {
+        "name": "Pitkä teksti",
+        "about": "Muistiinpanot, usealla rivillä"
+      },
+      "url": {
+        "name": "Verkko-osoite",
+        "about": "Linkki, joka avautuu"
+      },
+      "email": {
+        "name": "Sähköpostiosoite",
+        "about": "Avaa uuden viestin"
+      },
+      "phone": {
+        "name": "Puhelinnumero",
+        "about": "Soittaa puhelimesta"
+      },
+      "number": {
+        "name": "Numero",
+        "about": "Yksiköllä, jos haluat, ja sen summa"
+      },
+      "money": {
+        "name": "Summa",
+        "about": "Valitsemassasi valuutassa ja sen summa"
+      },
+      "formula": {
+        "name": "Laskettu",
+        "about": "Laskettu muista sarakkeista"
+      },
+      "choice": {
+        "name": "Valinta",
+        "about": "Yksi useista tiloista, jokaisella oma värinsä"
+      },
+      "tags": {
+        "name": "Tunnisteet",
+        "about": "Useita valintoja yhdellä rivillä"
+      },
+      "checkbox": {
+        "name": "Valintaruutu",
+        "about": "Kyllä tai ei"
+      },
+      "date": {
+        "name": "Päivämäärä",
+        "about": "Päivä"
+      },
+      "date_time": {
+        "name": "Päivämäärä ja aika",
+        "about": "Tarkka hetki"
+      },
+      "person": {
+        "name": "Henkilö",
+        "about": "Joku tästä tilasta"
+      },
+      "file": {
+        "name": "Tiedosto",
+        "about": "Tiedostoistasi"
+      },
+      "row": {
+        "name": "Taulukon rivi",
+        "about": "Yhdistää kaksi taulukkoa: yhteystiedon ja sen yrityksen"
+      },
+      "task": {
+        "name": "Tehtävä",
+        "about": "Tehtävistäsi"
+      }
+    },
+    "choices": {
+      "title": "Valinnat",
+      "name": "Nimi",
+      "add": "Lisää valinta",
+      "remove": "Poista tämä valinta",
+      "removeOne": "Poista valinta {name}",
+      "typeFirst": "Kirjoita sen nimi ensin hakuun."
+    },
+    "filter": {
+      "title": "Mitkä rivit näytetään",
+      "button": "Suodata",
+      "count": "{count, plural, one {# suodatin} other {# suodatinta}}",
+      "which": "Miten ehdot yhdistetään",
+      "all": "Kaikki ehdot",
+      "any": "Yksi riittää",
+      "none": "Ei ehtoja: kaikki rivit näytetään.",
+      "add": "Lisää ehto",
+      "remove": "Poista tämä ehto",
+      "removeOne": "Poista ehto kentältä {field}",
+      "done": "Valmis",
+      "field": "Sarake",
+      "op": "Ehto",
+      "value": "Arvo",
+      "me": "Minä",
+      "these": "Nämä ihmiset"
+    },
+    "ops": {
+      "values": {
+        "is": "on",
+        "is_not": "ei ole",
+        "contains": "sisältää",
+        "does_not_contain": "ei sisällä",
+        "less": "on pienempi kuin",
+        "at_most": "on enintään",
+        "more": "on suurempi kuin",
+        "at_least": "on vähintään",
+        "empty": "on tyhjä",
+        "not_empty": "ei ole tyhjä"
+      },
+      "days": {
+        "is": "on",
+        "is_not": "ei ole",
+        "contains": "sisältää",
+        "does_not_contain": "ei sisällä",
+        "less": "on ennen",
+        "at_most": "on viimeistään",
+        "more": "on jälkeen",
+        "at_least": "on aikaisintaan",
+        "empty": "on tyhjä",
+        "not_empty": "ei ole tyhjä"
+      }
+    },
+    "days": {
+      "today": "Tänään",
+      "today-7": "7 päivää sitten",
+      "today-30": "30 päivää sitten",
+      "today+7": "7 päivän päästä",
+      "today+30": "30 päivän päästä",
+      "day": "Päivämäärä"
+    },
+    "views": {
+      "title": "Näkymät",
+      "all": "Jokainen rivi",
+      "more": "Kaikki, mitä näkymä {name} voi tehdä",
+      "rename": "Nimeä uudelleen",
+      "delete": "Poista tämä näkymä",
+      "deleteConfirm": "Poistetaanko näkymä ”{name}”? Rivit säilyvät.",
+      "reset": "Kumoa muutokset",
+      "save": "Tallenna näkymään ”{name}”",
+      "keep": "Säilytä näkymänä",
+      "keepAbout": "Sen suodattimet, järjestys ja sarakkeet löytyvät yhdellä napsautuksella.",
+      "name": "Näkymän nimi",
+      "nameExample": "Tämän viikon seuranta"
+    },
+    "several": {
+      "count": "{count, plural, one {# rivi valittu} other {# riviä valittu}}",
+      "change": "Muuta",
+      "changeTitle": "{count, plural, one {Muuta # rivi} other {Muuta # riviä}}",
+      "value": "Uusi arvo",
+      "emptyInfo": "Jos jätetään tyhjäksi, se tyhjentää tämän sarakkeen näiltä riveiltä.",
+      "deleteConfirm": "{count, plural, one {Poistetaanko # rivi ja sen historia?} other {Poistetaanko # riviä ja niiden historia?}} Tätä ei voi peruuttaa.",
+      "none": "Älä valitse mitään"
+    },
+    "new": {
+      "button": "Uusi taulukko",
+      "title": "Uusi taulukko",
+      "ask": "Pyydä Bragnania tekemään se",
+      "askAbout": "Kerro, mitä haluat seurata: avustajasi valitsee sarakkeet ja voi täyttää sen.",
+      "askExample": "Työtarjoukset, joihin vastaan, yritys, päivämäärä, tilanne ja linkki",
+      "askSend": "Valmistele pyyntö",
+      "request": "Tee minulle taulukko: {wish}",
+      "from": "Tai aloita",
+      "empty": "Tyhjä taulukko",
+      "emptyAbout": "Yksi sarake, ja lisäät muut.",
+      "firstColumn": "Nimi",
+      "space": "Tila",
+      "spaceAbout": "Jaetun tilan ihmiset näkevät sen taulukot.",
+      "make": "Luo taulukko"
+    },
+    "templates": {
+      "applications": {
+        "name": "Työhakemukset",
+        "columns": {
+          "job": "Työpaikka",
+          "company": "Yritys",
+          "state": "Tila",
+          "sentOn": "Lähetetty",
+          "link": "Tarjous",
+          "pay": "Palkka",
+          "notes": "Muistiinpanot"
+        },
+        "choices": {
+          "state": {
+            "toSend": "Lähetettävä",
+            "sent": "Lähetetty",
+            "interview": "Haastattelu",
+            "offer": "Tarjous saatu",
+            "refused": "Hylätty"
+          }
+        }
+      },
+      "prospects": {
+        "name": "Potentiaaliset asiakkaat",
+        "columns": {
+          "name": "Nimi",
+          "email": "Sähköposti",
+          "phone": "Puhelin",
+          "state": "Tila",
+          "amount": "Summa",
+          "followUp": "Seuranta",
+          "notes": "Muistiinpanot"
+        },
+        "choices": {
+          "state": {
+            "toContact": "Otettava yhteyttä",
+            "contacted": "Otettu yhteyttä",
+            "interested": "Kiinnostunut",
+            "won": "Voitettu",
+            "lost": "Hävitty"
+          }
+        }
+      },
+      "stock": {
+        "name": "Seurattava varasto",
+        "columns": {
+          "product": "Tuote",
+          "shop": "Sivu",
+          "price": "Hinta",
+          "state": "Varasto",
+          "seenAt": "Nähty"
+        },
+        "choices": {
+          "state": {
+            "inStock": "Varastossa",
+            "few": "Vähän jäljellä",
+            "soldOut": "Loppuunmyyty"
+          }
+        }
+      },
+      "expenses": {
+        "name": "Kulut",
+        "columns": {
+          "what": "Mitä",
+          "amount": "Summa",
+          "day": "Päivämäärä",
+          "category": "Kategoria",
+          "receipt": "Kuitti"
+        },
+        "choices": {
+          "category": {
+            "home": "Koti",
+            "food": "Ruoka",
+            "transport": "Kuljetus",
+            "leisure": "Vapaa-aika",
+            "other": "Muu"
+          }
+        }
+      },
+      "contacts": {
+        "name": "Yhteystiedot",
+        "columns": {
+          "name": "Nimi",
+          "email": "Sähköposti",
+          "phone": "Puhelin",
+          "birthday": "Syntymäpäivä",
+          "groups": "Ryhmät"
+        },
+        "choices": {
+          "groups": {
+            "family": "Perhe",
+            "friends": "Ystävät",
+            "work": "Työ"
+          }
+        }
+      },
+      "reading": {
+        "name": "Kirjat ja elokuvat",
+        "columns": {
+          "title": "Otsikko",
+          "by": "Tekijä",
+          "state": "Tila",
+          "score": "Arvosana",
+          "link": "Linkki"
+        },
+        "choices": {
+          "state": {
+            "later": "Myöhemmäksi",
+            "now": "Kesken",
+            "done": "Valmis"
+          }
+        }
+      }
+    },
+    "readOnly": "Voit katsella tätä taulukkoa, mutta et voi muokata sitä.",
+    "lastColumn": "Yksi sarake pysyy aina.",
+    "linkedGone": "Taulukkoa, jossa nämä rivit olivat, ei enää ole."
+  },
   "inbox": {
     "label": "Ilmoitukset",
     "labelCount": "{count, plural, one {Ilmoitukset: # uusi} other {Ilmoitukset: # uutta}}",
@@ -4231,6 +4659,7 @@
       "memories": "Muistot",
       "files": "Tiedostot",
       "tasks": "Tehtävät",
+      "tables": "Taulukot",
       "people": "Henkilöt"
     },
     "in": {
@@ -10293,6 +10722,7 @@
     "groups": {
       "memory": "Muisti",
       "tasks": "Tehtävät ja muistutukset",
+      "tables": "Taulukot",
       "automations": "Automaatiot",
       "calendar": "Kalenteri",
       "mail": "Sähköposti",
@@ -10452,6 +10882,11 @@
       "old_server_change": "Muuta jotain vanhalla palvelimella",
       "old_server_fetch": "Tuo kansio vanhalta palvelimelta",
       "old_server_leave": "Poistu vanhalta palvelimelta",
+      "list_tables": "Katso taulukoita",
+      "find_rows": "Etsi rivejä taulukosta",
+      "save_rows": "Kirjoita rivejä taulukkoon",
+      "delete_rows": "Poista rivejä taulukosta",
+      "change_table": "Tee tai muuta taulukkoa",
       "my_browser_read": "Lue sivuja omassa selaimessani",
       "my_browser_act": "Toimi omassa selaimessani",
       "my_phone": "Kysy puhelimeltani"
@@ -10599,6 +11034,11 @@
       "old_server_change": "Suorittaa minkä tahansa muun komennon palvelimella, jolta siirryt, vastauksesi jälkeen.",
       "old_server_fetch": "Tuo vanhan avustajasi kansion ja tuo sen, paitsi sen avaimet.",
       "old_server_leave": "Poistaa palvelimen avaimen, jolta siirryt.",
+      "list_tables": "Lukee taulukoidesi ja niiden sarakkeiden listan.",
+      "find_rows": "Etsii taulukon rivejä, laskee ne ja summaa ne.",
+      "save_rows": "Lisää rivejä taulukkoon tai muuttaa niitä, lisäämättä samaa kahdesti.",
+      "delete_rows": "Poistaa taulukon rivejä pysyvästi.",
+      "change_table": "Luo taulukon puolestasi tai muuttaa sen nimeä ja sarakkeita.",
       "my_browser_read": "Avaa ja lukee sivuja omassa selaimessasi, sivustoilla, jotka olet sallinut siellä.",
       "my_browser_act": "Painaa, kirjoittaa ja valitsee omassa selaimessasi olevilla sivuilla, sivustoilla, joilla olet sen sallinut.",
       "my_phone": "Kysyy puhelimeltasi paikkaa, yhteystietoa tai tapahtumia, ja voit lähettää sen tai olla lähettämättä."
@@ -10746,6 +11186,11 @@
       "old_server_change": "Suorittaa komennon, joka ei ole vain lukevien listalla: vanhan avustajan pysäyttäminen, sen uudelleenkäynnistäminen, sen vienti tai mikä tahansa muu. Luet koko komennon ensin, ja jokainen odottaa vastaustasi, ellet antanut Bragnanin pysäyttää, käynnistää uudelleen, viedä ja kopioida itse, kun teit avaimen. Sitä, mitä se tekee siellä, ei voi peruuttaa Bragnanista. Enintään {$oldServerCommands} komentoa suoritetaan yhdellä palvelimella.",
       "old_server_fetch": "Arkistoi vanhan palvelimen kansion, tuo sen tänne SSH:n yli ja tuo sen: muistot, keskustelut, taidot, tiedostot, tehtävät ja automaatiot, jotka pysyvät pysäytettyinä. Löydetyt avaimet ja salasanat odottavat sinua tuonnin näytöllä. Kaiken, mitä se toi, voi poistaa kokonaan uudelleen samalta näytöltä.",
       "old_server_leave": "Lopettaa työn vanhalla palvelimella ja poistaa sen avaimen Bragnanista. Sinne ei voi enää ottaa yhteyttä, ellet tee toista avainta tuonnissa.",
+      "list_tables": "Lukee taulukoidesi ja tiloissasi jaettujen taulukoiden nimet, niiden rivimäärät ja yhden taulukon sarakkeet. Se ei muuta mitään.",
+      "find_rows": "Etsii yhden taulukkosi rivejä ehdoilla, sanoilla ja järjestyksellä, tai laskee ne ja summaa niiden luvut. Se lukee taulukoitasi ja tiloissasi jaettuja, eikä muuta mitään.",
+      "save_rows": "Lisää rivejä yhteen taulukkoosi tai muuttaa olemassa olevia: kaikki tai ei yhtään, jos yksi on virheellinen. Jo olemassa oleva rivi muutetaan sen sijaan, että se lisättäisiin uudelleen. Jokainen muutos jää rivin historiaan yhdessä sen tehneen pyynnön kanssa. Jaetussa tilassa muut näkevät sen. Salasana tai avain hylätään.",
+      "delete_rows": "Poistaa taulukon rivejä pysyvästi niiden historian kanssa: niitä ei voi palauttaa. Näet rivien nimet ensin. Sarakkeet ja itse taulukon poistat vain sinä, niiden näytöllä.",
+      "change_table": "Luo uuden taulukon sarakkeilla, jotka sopivat seuraamaasi, tai muuttaa olemassa olevaa: sen nimeä, sarakkeita, niiden valintoja. Se ei koskaan tyhjennä solua eikä koskaan poista saraketta tai taulukkoa: teet sen itse niiden näytöllä.",
       "my_browser_read": "Listaa välilehdet, jotka näyttävät sallimasi sivuston, avaa tällaisen sivuston sivun uudessa välilehdessä ja lukee sen tekstin. Se on oma selaimesi: sivusto tuntee sinut kuten vieraillessasi siellä. Vain sivustot, jotka valitsit Bragnan-laajennuksessa; se ei näe muita välilehtiäsi, historiaasi tai evästeitäsi. Se kysyy sinua valintasi mukaan jokaisella sivustolla, siellä tai Bragnanissa, ja kyllä-vastauksesi on voimassa kyseiselle pyynnölle, enintään {$computerLookMinutes} minuuttia. Se ei koskaan lue salasana-, koodi- tai pankkikorttikenttään kirjoitettua.",
       "my_browser_act": "Painaa painiketta, täyttää kentän, valitsee listasta, vierittää tai palaa takaisin omassa selaimessasi olevalla sivulla, yksi asia kerrallaan, ja lukee sivun jokaisen jälkeen. Vain sivustoilla, joilla olet sen sallinut Bragnan-laajennuksessa. Se kysyy aina: kyllä-vastauksesi selaimessa tai Bragnanissa on voimassa kyseiselle pyynnölle ja sivustolle, enintään {$computerLookMinutes} minuuttia, ja kattaa kaiken, mitä se tekee siellä sen puolesta. Mitä voit tehdä sillä sivustolla, se voi tehdä myös: lähettää, ostaa tai poistaa. Sivun ympärillä oleva kehys kertoo, kun se toimii, ja siinä on painike sen pysäyttämiseksi. Se ei koskaan täytä salasana-, koodi- tai pankkikorttikenttää, eikä koskaan lähetä lomaketta, joka sisältää sellaisen: sinä teet sen osan.",
       "my_phone": "Kysyy Bragnan-sovellukselta puhelimessasi yhtä asiaa: missä se on, valitsemaasi yhteystietoa, mitä sen kalenterit sisältävät enintään {$phoneDays} päivältä, tai tapahtumaa lisättäväksi. Sovellus kertoo miksi, näyttää mitä lähetettäisiin, ja lähettää sen vasta kun painat painiketta: mitään ei anneta itsestään, ja se toimii vain kun käytät sovellusta. Jos tarkkaa sijaintia ei kysytä, se pyöristetään noin kilometrin tarkkuuteen. Kysymys odottaa päivän, minkä jälkeen pyyntö jatkuu ilman sitä."
@@ -11689,6 +12134,12 @@
         "about": "Tuonnissa henkilö voi antaa Bragnanin huolehtia vanhan avustajansa palvelimesta SSH:n yli, avaimella, joka kestää päivän. Se kysyy heiltä ennen kuin se muuttaa siellä mitään, elleivät he anna sen tehdä yksinkertaisia asioita yksin. Kansion hakeminen SSH:n yli on silti mahdollista kummassakin tapauksessa.",
         "value_on": "Päällä: tarjotaan tuonnissa",
         "value_off": "Pois: kansio voidaan silti hakea"
+      },
+      "feature_tables": {
+        "name": "Taulukot",
+        "about": "Ihmiset tekevät omia taulukoitaan (sovellukset, varasto, yhteystiedot…), valitsemillaan sarakkeilla. Heidän avustajansa ja automaationsa täyttävät ne ja laskevat niiden sisällön. Sen pois päältä kytkeminen ei poista mitään.",
+        "value_on": "Päällä: kaikilla on Taulukot valikossa",
+        "value_off": "Pois: taulukot säilytetään, eikä kukaan avaa niitä"
       },
       "feature_tasks_alone": {
         "name": "Yksin tehtävät tehtävät",

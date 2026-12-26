@@ -105,5 +105,33 @@
   "reminders": {
     "library": "把书还给图书馆",
     "cake": "问萨姆蛋糕的事"
+  },
+  "tables": {
+    "quotes": "房屋报价",
+    "quotesAbout": "谁提供了什么报价，以及我的决定",
+    "company": "公司",
+    "state": "所在地",
+    "asked": "要价",
+    "received": "收到",
+    "accepted": "已接受",
+    "declined": "已拒绝",
+    "work": "工程",
+    "roof": "屋顶",
+    "gutters": "排水沟",
+    "terrace": "露台",
+    "price": "价格",
+    "deposit": "30% 定金",
+    "visit": "看房",
+    "insured": "已投保",
+    "email": "邮箱",
+    "waiting": "等待回复",
+    "books": "待读书籍",
+    "title": "书名",
+    "pages": "页数",
+    "read": "已读",
+    "before": "阅读期限",
+    "novel": "海边短篇小说",
+    "essay": "步行随笔",
+    "letters": "诺拉推荐的信件"
   }
 }

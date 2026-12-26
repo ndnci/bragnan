@@ -3,7 +3,15 @@
 import { ActionIcon, CloseButton, Kbd, UnstyledButton, Tooltip } from "@mantine/core";
 import { useDebouncedValue } from "@mantine/hooks";
 import { createSpotlight, Spotlight } from "@mantine/spotlight";
-import { IconBrain, IconChecklist, IconFile, IconHistory, IconSearch, IconUser } from "@tabler/icons-react";
+import {
+  IconBrain,
+  IconChecklist,
+  IconFile,
+  IconHistory,
+  IconSearch,
+  IconTable,
+  IconUser,
+} from "@tabler/icons-react";
 import { unwrap } from "@bragnan/sdk";
 import { useQuery } from "@tanstack/react-query";
 import { useMessages, useTranslations } from "next-intl";
@@ -14,6 +22,7 @@ import { menuFor, placesApart } from "@/lib/menu";
 import { rich } from "@/lib/rich";
 import { matchesSearch, messageStrings } from "@/lib/search";
 import { useUi } from "@/lib/store";
+import { tableKeys } from "@/lib/tables";
 
 const [store, spotlight] = createSpotlight();
 
@@ -41,7 +50,7 @@ type Result = {
   run: () => void;
 };
 
-/** Global search (Ctrl/⌘ K): places, settings sections, your requests, memories, files, tasks and people. */
+/** Global search (Ctrl/⌘ K): places, settings sections, your requests, memories, files, tasks, tables and people. */
 export function Search() {
   const t = useTranslations("search");
   const tm = useTranslations("menu.items");
@@ -82,11 +91,18 @@ export function Search() {
     queryFn: () => unwrap(api.GET("/api/v1/people", { params: { query: { q } } })),
   });
 
+  const tabled = me?.features?.includes("tables") ?? false;
+  const rows = useQuery({
+    queryKey: [...tableKeys.all, "search", q],
+    enabled: live && tabled,
+    queryFn: () => unwrap(api.GET("/api/v1/tables/search", { params: { query: { q, limit: 6 } } })),
+  });
+
   const rank = (rs: Result[]) => [...rs.filter((r) => r.strong), ...rs.filter((r) => !r.strong)];
   const strong = (label: string) => query.trim() !== "" && matchesSearch(query, label);
 
   const places: Result[] = rank(
-    [...menuFor(role), ...placesApart]
+    [...menuFor(me), ...placesApart]
       .map(({ id, icon: Icon }) => ({
         key: `panel-${id}`,
         label: tm(`${id}.label`),
@@ -163,6 +179,17 @@ export function Search() {
     })),
   );
 
+  const rowResults = found(
+    rows.data?.map((r) => ({
+      key: `row-${r.row_id}`,
+      label: r.title,
+      description: r.table_name,
+      icon: <IconTable size={20} stroke={1.6} aria-hidden="true" />,
+      strong: true,
+      run: () => ui.go({ panel: "tables", table: r.table_id, row: r.row_id }),
+    })),
+  );
+
   const groups: [string, Result[]][] = [
     ["places", places],
     ["settings", settings],
@@ -170,12 +197,11 @@ export function Search() {
     ["memories", memoryResults],
     ["files", fileResults],
     ["tasks", taskResults],
+    ["tables", rowResults],
     ["people", personResults],
   ];
   const count = groups.reduce((n, [, rs]) => n + rs.length, 0);
-  const loading =
-    live &&
-    (files.isFetching || tasks.isFetching || people.isFetching || requests.isFetching || memories.isFetching);
+  const loading = live && [files, tasks, people, requests, memories, rows].some((found) => found.isFetching);
 
   return (
     <>

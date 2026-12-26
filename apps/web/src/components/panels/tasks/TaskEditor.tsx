@@ -190,7 +190,7 @@ function Fields({ detail: d, onOpen }: { detail: Detail; onOpen: (id: string) =>
   const [v, setV] = useState(initial);
   const alone = useBegunAlone();
   /** Leaving it to Bragnan begins it, and when is still to be chosen. */
-  const startable =
+  const mayStart =
     alone &&
     v.agent &&
     (!d.assignee_agent || d.alone?.state === "waiting") &&
@@ -216,7 +216,7 @@ function Fields({ detail: d, onOpen }: { detail: Detail; onOpen: (id: string) =>
       assignee_user_id: v.assignee,
       assignee_agent: v.agent,
       // Said again only when it changes something: it would begin a finished task again.
-      start: startable && (!d.assignee_agent || v.start !== initial.start) ? start : undefined,
+      start: mayStart && (!d.assignee_agent || v.start !== initial.start) ? start : undefined,
       label_ids: v.labelIds,
       progress: v.progress,
     };
@@ -452,7 +452,7 @@ function Fields({ detail: d, onOpen }: { detail: Detail; onOpen: (id: string) =>
               {t("editor.agentAsk")}
             </Button>
           </Tooltip>
-          {startable && (
+          {mayStart && (
             <Select
               className="basis-full"
               size="xs"
