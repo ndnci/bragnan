@@ -373,10 +373,13 @@ pub async fn start(
     let (status, kept, more): (String, bool, bool) = sqlx::query_as(
         r#"SELECT status, EXISTS (SELECT 1 FROM kept_files a WHERE a.id = i.id),
                 coalesce(jsonb_array_length(report->'left_out') > 0, false)
-                    OR coalesce(report @> '{"secrets": [{"outcome": "not_chosen"}]}', false)
+                    -- A key that was left aside, ticked now.
+                    OR EXISTS (SELECT 1 FROM jsonb_array_elements(coalesce(report->'secrets', '[]')) s
+                               WHERE s->>'outcome' = 'not_chosen' AND s->>'id' = ANY ($2))
          FROM agent_imports i WHERE i.id = $1 FOR UPDATE"#,
     )
     .bind(id)
+    .bind(secrets.iter().map(|s| s.id.clone()).collect::<Vec<_>>())
     .fetch_optional(&mut *tx)
     .await
     .map_err(db_err)?

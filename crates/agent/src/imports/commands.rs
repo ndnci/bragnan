@@ -343,7 +343,7 @@ fn light(name: &str, args: &[&str], names: &[String]) -> bool {
         "service" => matches!(args, [unit, "stop" | "start" | "restart"] if about_it(unit, names)),
         "docker" | "podman" => match args {
             ["container", verb, rest @ ..] | [verb, rest @ ..] if ON_AND_OFF[..5].contains(verb) => {
-                only(rest, &["-t", "--time"]) && all_about_it(rest.iter().copied(), names)
+                only(rest, &["-t", "--time"]) && all_about_it(plain(rest), names)
             }
             ["compose", rest @ ..] => match compose(rest) {
                 Some(([verb, services @ ..], about)) => {

@@ -223,8 +223,32 @@ fn names_a_secret(name: &str) -> bool {
 /// [`looks_like_secret`]. The names stay: they say what there is. For what another computer answers, before a
 /// model sees it.
 pub fn mask_values(text: &str) -> String {
-    let masked: Vec<String> = text.split('\n').map(mask_line).collect();
-    mask_secret_lines(&masked.join("\n")).into_owned()
+    let masked = text.split('\n').map(mask_line).collect::<Vec<_>>().join("\n");
+    if masked.contains("PRIVATE KEY") {
+        return REDACTED.to_owned();
+    }
+    // What was taken out is no secret any more, and the name beside it says what there is.
+    let bare = |line: &str| line.replace(REDACTED, "");
+    let lines: Vec<&str> = masked
+        .split('\n')
+        .map(|line| {
+            if looks_like_secret(&bare(line)) {
+                REDACTED
+            } else {
+                line
+            }
+        })
+        .collect();
+    // A secret split across lines hides the whole passage. A name without its value gives nothing to the next line.
+    let left: Vec<&str> = lines
+        .iter()
+        .copied()
+        .filter(|line| !line.contains(REDACTED) && !line.ends_with('='))
+        .collect();
+    if looks_like_secret(&left.join("\n")) {
+        return REDACTED.to_owned();
+    }
+    lines.join("\n")
 }
 
 fn mask_line(line: &str) -> String {
@@ -360,6 +384,13 @@ mod tests {
         }
         let several = mask_values("A=1\nB_SECRET=x\nC=3");
         assert_eq!(several, "A=1\nB_SECRET=[REDACTED]\nC=3");
+        // The lines beside a password stay.
+        let file = mask_values("db_password: hunter2\nport: 8000\nAPI_KEY=\nHOST=example.com");
+        assert_eq!(
+            file,
+            "db_password: [REDACTED]\nport: 8000\nAPI_KEY=\nHOST=example.com"
+        );
+        assert_eq!(mask_values("password:\n  hunter2"), REDACTED);
     }
 
     #[test]

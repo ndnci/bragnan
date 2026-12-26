@@ -819,6 +819,17 @@ async fn what_is_left_aside_comes_later_from_the_same_archive() {
     assert_eq!(all.total, 2);
     tx.commit().await.unwrap();
 
+    // Only a key that was left aside, once it is ticked. What is there already is not made twice.
+    let ticked = [Choice {
+        id: "s3".into(),
+        as_provider: false,
+    }];
+    let keys = run_import(&w.x, w.me, p.id, &ticked, &read).await.unwrap();
+    let r = keys.report.unwrap();
+    assert_eq!(r.secrets[2].outcome, "vault");
+    assert!(r.check.unwrap().whole);
+    assert_eq!(count(&w, "SELECT count(*) FROM conversations").await, 2);
+
     // Each time had its own backup before it, and undoing takes away what all of them brought.
     let saved = [first.backup_id, second.backup_id, third.backup_id];
     assert!(saved.iter().all(Option::is_some));
