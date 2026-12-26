@@ -1,3 +1,4 @@
+// Labels of a test in French. cspell:ignore unitaire
 //! Tables people make for what they follow (ADR-0182): job applications, prospects, stock, readings…
 //!
 //! A table belongs to a workspace, with the rule of the tasks: every member sees it, owners, admins and members change it,

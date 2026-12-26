@@ -1,3 +1,4 @@
+// cspell:ignore Demandé demande Toits Couverture Jardins Blanchet
 import { describe, expect, it } from "vitest";
 import openapi from "@bragnan/sdk/openapi.json";
 import { DemoApi } from "./api";

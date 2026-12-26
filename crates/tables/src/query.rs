@@ -3,7 +3,7 @@
 //! What a condition compares is decided by the kind of its column, and every key and every value is a parameter of the
 //! query, never a part of its text.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, btree_map::Entry};
 
 use bragnan_core::error::Error;
 use bragnan_db::{Tx, db_err, sqlx};
@@ -642,14 +642,15 @@ pub async fn search(tx: &mut Tx, words: &str, limit: i64) -> Result<Vec<Found>, 
     let mut known: BTreeMap<Uuid, Vec<Field>> = BTreeMap::new();
     let mut out = Vec::with_capacity(there.len());
     for (table_id, table_name, row_id, cells) in there {
-        if !known.contains_key(&table_id) {
-            known.insert(table_id, fields(tx, table_id).await?);
-        }
+        let columns = match known.entry(table_id) {
+            Entry::Occupied(e) => e.into_mut(),
+            Entry::Vacant(e) => e.insert(fields(tx, table_id).await?),
+        };
         out.push(Found {
             table_id,
             table_name,
             row_id,
-            title: rows::named(&known[&table_id], &cells),
+            title: rows::named(columns, &cells),
         });
     }
     Ok(out)

@@ -1,3 +1,4 @@
+// cspell:ignore Demandé demande Toits Couverture Jardins Blanchet
 // The tables of the demo (ADR-0182). Their rows are found, sorted and added up by the server, whatever is
 // asked, so no recording holds the answers: this does the same with two tables of the fictional account,
 // written here in English and shown in the language of the page (packages/i18n/messages/demo, `tables`).

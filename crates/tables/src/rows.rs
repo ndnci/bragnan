@@ -74,6 +74,9 @@ pub(crate) fn uniques(fields: &[Field], cells: &Map<String, Value>) -> Vec<Strin
         .collect()
 }
 
+/// What a row is given, by the key of each column; `None` empties the cell.
+type Cells = BTreeMap<String, Option<Value>>;
+
 /// Adds and changes rows, all of them or none. An error names its column, after the number of its row when there are
 /// several (`rows.3.price`).
 pub async fn save(tx: &mut Tx, actor: Actor, table: Uuid, req: Saving) -> Result<Saved, Error> {
@@ -100,7 +103,7 @@ pub async fn save(tx: &mut Tx, actor: Actor, table: Uuid, req: Saving) -> Result
     };
 
     // Everything is read before anything is written.
-    let mut read: Vec<(Option<Uuid>, BTreeMap<String, Option<Value>>, Option<f64>)> = Vec::new();
+    let mut read: Vec<(Option<Uuid>, Cells, Option<f64>)> = Vec::new();
     let mut wrong: Vec<FieldError> = Vec::new();
     let several = req.rows.len() > 1;
     for (n, row) in req.rows.into_iter().enumerate() {
