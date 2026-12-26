@@ -1,3 +1,4 @@
+// Names of its commands in French. cspell:ignore Choisir modèle
 //! Discord (<https://docs.discord.com/developers>): a bot of the Developer Portal. Direct messages
 //! only arrive over the Gateway, a WebSocket the worker keeps open (`DIRECT_MESSAGES` intent, which
 //! gives their text without the privileged message content intent), with its heartbeat; a lost
