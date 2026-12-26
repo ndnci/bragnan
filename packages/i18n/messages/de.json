@@ -3887,6 +3887,15 @@
     "scanInfo": {
       "infected": "Ein Malware-Scan hat diese Datei gemeldet: Sie lässt sich nicht öffnen, herunterladen oder teilen.",
       "pending": "Die Datei wird auf Malware geprüft."
+    },
+    "office": {
+      "sheets": "Tabellenblätter",
+      "page": "Vorschau von {name}",
+      "rows": "Die ersten {shown} Zeilen von {total} werden angezeigt. Lade die Datei herunter, um alle zu sehen.",
+      "failed": "Diese Datei konnte hier nicht angezeigt werden. Lade sie herunter, um sie zu öffnen.",
+      "approximate": "Diese Vorschau ist nah an der Datei, aber nicht exakt: Schriftarten und Seitenumbrüche können in Word, Excel oder PowerPoint abweichen.",
+      "loading": "Datei wird gelesen…",
+      "empty": "Dieses Tabellenblatt ist leer."
     }
   },
   "storage": {
@@ -10044,6 +10053,7 @@
       "mail_send": "Eine E-Mail senden",
       "read_file": "Eine Datei in „Dateien“ lesen",
       "write_file": "Eine Textdatei in Dateien schreiben",
+      "write_office_file": "Word-, Excel- oder PowerPoint-Datei schreiben",
       "recall": "Das Gedächtnis durchsuchen",
       "remember": "Sich etwas merken",
       "run_code": "Code ausführen",
@@ -10177,6 +10187,7 @@
       "mail_send": "Sendet eine E-Mail von deinem Konto, nachdem du zugestimmt hast.",
       "read_file": "Liest den Text einer deiner Dateien.",
       "write_file": "Schreibt eine Textdatei in deinen Dateien oder ändert eine.",
+      "write_office_file": "Schreibt eine Word-, Excel- oder PowerPoint-Datei in deinen Dateien.",
       "recall": "Durchsucht das Gedächtnis und deine Dokumente.",
       "remember": "Merkt sich eine Tatsache, Vorliebe oder Entscheidung über dich oder Menschen, die du kennst.",
       "run_code": "Führt ein kurzes Programm zum Rechnen oder Umwandeln aus, isoliert und offline.",
@@ -10310,6 +10321,7 @@
       "mail_send": "Sendet eine neue E-Mail oder eine Antwort von einem deiner E-Mail-Konten. Du siehst jede Nachricht und genehmigst sie, bevor sie hinausgeht.",
       "read_file": "Liest den Text einer Datei, die an deine Nachricht angehängt oder in deinen Dateien gespeichert ist, bei langen Dateien in mehreren Teilen: Textdateien sowie den Text von PDF-, Word-, Excel- und PowerPoint-Dateien und E-Mails, die auf diesem Server in einem eigenen Prozess extrahiert werden. Gescannte Seiten und Textfotos (PNG, JPEG, WebP) enthalten keinen zu extrahierenden Text: Ein Modell, das Bilder sieht – eines deiner Modelle – schreibt auf, was sie zeigen, höchstens {$scanPages} Seiten, sofern der Administrator es nicht ausgeschaltet hat.",
       "write_file": "Schreibt eine Textdatei in deinen Dateien (Notizen, Markdown, Code, CSV, Einstellungen) oder ändert eine vorhandene, ganz oder in wenigen Passagen. Jede Änderung ist eine neue Version: Die vorherige bleibt erhalten und du kannst in Dateien darauf zurückgehen. Es ändert niemals eine Datei, die du über einen Link geteilt hast, eine im Papierkorb oder eine, die sich seit dem Lesen geändert hat. Nicht für PDF, Office-Dokumente oder Bilder.",
+      "write_office_file": "Schreibt ein Word-Dokument, eine Excel-Arbeitsmappe oder eine PowerPoint-Präsentation in deinen Dateien, auf diesem Server: es wird nichts irgendwohin gesendet. Seine Diagramme und Formeln können nachträglich geändert werden. Es verwendet nur Bilder aus deinen Dateien und lehnt Formeln ab, die auf eine Website, eine andere Datei oder ein Programm zugreifen würden. Es überschreibt nur eine Datei, die es selbst erstellt hat, als neue Version: eine deiner Dateien wird niemals überschrieben.",
       "recall": "Durchsucht, was Bragnan über dich weiß, und die Dokumente, die du ihm gegeben hast, um mit dem zu antworten, was du schon gesagt hast. Jedes Ergebnis nennt seine Quelle.",
       "remember": "Merkt sich eine bleibende Tatsache, Vorliebe, Entscheidung oder Vorgehensweise, zu dir oder zu Menschen, die du kennst. Ein neuer Wert ersetzt den alten, etwa eine neue Stadt. Passwörter, Kartennummern und andere Geheimnisse werden hier nie behalten, und unter Gedächtnis kannst du alles berichtigen oder löschen.",
       "run_code": "Führt ein kurzes Programm aus (Python, Node.js oder Bash), um zu rechnen, umzuwandeln oder Daten auszuwerten. Es ist isoliert: kein Internet, kein Zugriff auf deine Dateien außer den übergebenen, und danach bleibt nichts erhalten.",
@@ -11243,6 +11255,12 @@
         "about": "Eingescannte Seiten und Fotos von Text enthalten keinen Text in der Datei: Ein Modell, das Bilder sieht, notiert Seite für Seite, was darauf steht. Es ist ein Modell, das jede Person bereits hat, auf diesem Server oder bei einem Anbieter, und es zählt zu ihren Ausgabenlimits.",
         "value_on": "Ein: Scans und Fotos werden gelesen",
         "value_off": "Aus: Nur Dokumente mit Text werden gelesen"
+      },
+      "feature_office_files": {
+        "name": "Word-, Excel- und PowerPoint-Dateien",
+        "about": "Bragnan schreibt Word-Dokumente, Excel-Arbeitsmappen und PowerPoint-Präsentationen in den Dateien der Person, die danach fragt, auf diesem Server und ohne die Sandbox. Ausgeschaltet bleiben die bereits geschriebenen Dateien erhalten und werden weiterhin in den Dateien angezeigt.",
+        "value_on": "Ein: Personen können danach fragen",
+        "value_off": "Aus: Bragnan schreibt nur Textdateien"
       },
       "home_layout": {
         "name": "Anordnung des Startbildschirms",

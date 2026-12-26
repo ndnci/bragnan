@@ -3887,6 +3887,15 @@
     "scanInfo": {
       "infected": "Kötü amaçlı yazılım taraması bu dosyayı işaretledi: açılamaz, indirilemez veya paylaşılamaz.",
       "pending": "Dosya kötü amaçlı yazılım açısından kontrol ediliyor."
+    },
+    "office": {
+      "sheets": "Sayfalar",
+      "page": "{name} önizlemesi",
+      "rows": "{total} satırdan ilk {shown} satır gösteriliyor. Tümünü görmek için dosyayı indirin.",
+      "failed": "Bu dosya burada gösterilemiyor. Açmak için indirin.",
+      "approximate": "Bu önizleme dosyaya yakındır ancak birebir aynısı değildir: Word, Excel veya PowerPoint'te yazı tipleri ve sayfa sonları farklılık gösterebilir.",
+      "loading": "Dosya okunuyor…",
+      "empty": "Bu sayfa boş."
     }
   },
   "storage": {
@@ -10044,6 +10053,7 @@
       "mail_send": "Bir e-posta gönder",
       "read_file": "Dosyalar'da bir dosya oku",
       "write_file": "Dosyalar'da bir metin dosyası yaz",
+      "write_office_file": "Word, Excel veya PowerPoint dosyası yaz",
       "recall": "Bellekte ara",
       "remember": "Bir şeyi hatırla",
       "run_code": "Kodu çalıştır",
@@ -10177,6 +10187,7 @@
       "mail_send": "Hesabınızdan, onayınızdan sonra bir e-posta gönderir.",
       "read_file": "Dosyalarınızdan birinin metnini okur.",
       "write_file": "Dosyalarınıza bir metin dosyası yazar veya birini değiştirir.",
+      "write_office_file": "Dosyalarınıza bir Word, Excel veya PowerPoint dosyası yazar.",
       "recall": "Hatırladıklarında ve belgelerinizde arama yapar.",
       "remember": "Sizin veya tanıdığınız kişiler hakkında bir bilgiyi, tercihi veya kararı saklar.",
       "run_code": "Hesaplama veya dönüştürme için kısa bir program çalıştırır, izole ve çevrimdışı.",
@@ -10310,6 +10321,7 @@
       "mail_send": "E-posta hesaplarınızdan birinden yeni bir e-posta veya yanıt gönderir. Her mesajı görür ve çıkmadan önce onaylarsınız.",
       "read_file": "Mesajınıza eklenmiş veya Dosyalarınızda bulunan bir dosyanın metnini, uzun olduğunda birkaç parça halinde okur: metin dosyaları ve PDF, Word, Excel ve PowerPoint dosyaları ile e-postaların metni, bu sunucuda kendine ait bir süreçte çıkarılır. Taranan sayfalar ve metin fotoğrafları (PNG, JPEG, WebP) çıkarılacak metin içermez: resimleri gören bir model (sizinkilerden biri) ne söylediklerini yazar, yönetici kapatmadıysa en fazla {$scanPages} sayfa.",
       "write_file": "Dosyalarınıza bir metin dosyası (notlar, Markdown, kod, CSV, ayarlar) yazar veya orada olanı tamamen veya birkaç pasaj halinde değiştirir. Her değişiklik yeni bir sürümdür: önceki korunur ve Dosyalar'da ona geri dönebilirsiniz. Bir bağlantıyla paylaştığınız, çöp kutusundaki veya okunduğundan beri değişen bir dosyayı asla değiştirmez. PDF, ofis belgeleri veya resimler için değildir.",
+      "write_office_file": "Bu sunucuda, Dosyalarınıza bir Word belgesi, Excel çalışma kitabı veya PowerPoint sunumu yazar: hiçbir şey başka bir yere gönderilmez. Grafikleri ve formülleri daha sonra değiştirilebilir. Yalnızca Dosyalarınızdaki resimleri kullanır ve bir web sitesine, başka bir dosyaya veya bir programa erişecek formülleri reddeder. Yalnızca kendi yazdığı bir dosyayı yeni bir sürüm olarak yeniden yazar: sizin dosyalarınızdan biri asla üzerine yazılmaz.",
       "recall": "Sizinle ilgili hatırladıklarını ve ona verdiğiniz belgeleri arayarak, daha önce söylediklerinizle yanıt verir. Her sonuç kaynağıyla birlikte gelir.",
       "remember": "Sizin veya tanıdığınız kişilerin kalıcı bir gerçeğini, tercihini, kararını veya yapma şeklini saklar. Yeni bir değer eskisinin yerini alır, örneğin yeni bir şehir. Parolalar, kart numaraları ve diğer sırlar asla burada saklanmaz ve Bellek'teki her şeyi düzeltebilir veya silebilirsiniz.",
       "run_code": "Verileri hesaplamak, dönüştürmek veya analiz etmek için kısa bir program (Python, Node.js veya Bash) çalıştırır. İzole edilmiştir: internet yok, kendisine verilenler dışında dosyalarınıza erişimi yok ve sonrasında hiçbir şey saklanmaz.",
@@ -11243,6 +11255,12 @@
         "about": "Taranmış sayfalar ve metin fotoğraflarının dosyada metni yoktur: resimleri gören bir model, sayfa sayfa ne söylediklerini yazar. Bu, her kişinin zaten sahip olduğu, bu sunucuda veya bir sağlayıcıda bulunan bir modeldir ve harcama limitlerine dahildir.",
         "value_on": "Açık: taramalar ve fotoğraflar okunur",
         "value_off": "Kapalı: yalnızca metin içeren belgeler okunur"
+      },
+      "feature_office_files": {
+        "name": "Word, Excel ve PowerPoint dosyaları",
+        "about": "Bragnan, soran kişinin Dosyalarına, bu sunucuda ve korumalı alan olmadan Word belgeleri, Excel çalışma kitapları ve PowerPoint sunumları yazar. Kapalıyken, daha önce yazılmış olanlar kalır ve Dosyalar'da gösterilmeye devam eder.",
+        "value_on": "Açık: kişiler bunları isteyebilir",
+        "value_off": "Kapalı: Bragnan yalnızca metin dosyaları yazar"
       },
       "home_layout": {
         "name": "Ana ekran düzeni",

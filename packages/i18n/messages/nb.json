@@ -3887,6 +3887,15 @@
     "scanInfo": {
       "infected": "En skanning for skadelig programvare flagget denne filen: den kan ikke åpnes, lastes ned eller deles.",
       "pending": "Filen blir sjekket for skadelig programvare."
+    },
+    "office": {
+      "sheets": "Ark",
+      "page": "Forhåndsvisning av {name}",
+      "rows": "De første {shown} linjene av {total} vises. Last ned filen for å se alle.",
+      "failed": "Denne filen kunne ikke vises her. Last den ned for å åpne den.",
+      "approximate": "Denne forhåndsvisningen er nær filen, men ikke nøyaktig: skrifttyper og sideskift kan avvike i Word, Excel eller PowerPoint.",
+      "loading": "Leser filen…",
+      "empty": "Dette arket er tomt."
     }
   },
   "storage": {
@@ -10044,6 +10053,7 @@
       "mail_send": "Send en e-post",
       "read_file": "Les en fil i Filer",
       "write_file": "Skriv en tekstfil i Filer",
+      "write_office_file": "Skriv en Word-, Excel- eller PowerPoint-fil",
       "recall": "Søk i minne",
       "remember": "Huske noe",
       "run_code": "Kjøre kode",
@@ -10177,6 +10187,7 @@
       "mail_send": "Sender en e-post fra kontoen din, etter at du godkjenner den.",
       "read_file": "Leser teksten i en av filene dine.",
       "write_file": "Skriver en tekstfil i Filer, eller endrer en.",
+      "write_office_file": "Skriver en Word-, Excel- eller PowerPoint-fil i filene dine.",
       "recall": "Søker i det den husker og dokumentene dine.",
       "remember": "Lagrer et faktum, en preferanse eller en beslutning om deg eller personer du kjenner.",
       "run_code": "Kjører et kort program for å beregne eller konvertere, isolert og offline.",
@@ -10310,6 +10321,7 @@
       "mail_send": "Sender en ny e-post eller et svar fra en av e-postkontoene dine. Du ser hver melding og godkjenner den før den sendes.",
       "read_file": "Leser teksten i en fil som er vedlagt meldingen din eller lagret i Filene dine, i flere deler når den er lang: tekstfiler, og teksten i PDF-, Word-, Excel- og PowerPoint-filer og e-poster, hentet ut på denne serveren i en egen prosess. Skannede sider og bilder av tekst (PNG, JPEG, WebP) har ingen tekst å hente ut: en modell som ser bilder, en av dine, skriver ned hva de sier, {$scanPages} sider på det meste, med mindre administratoren har slått det av.",
       "write_file": "Skriver en tekstfil i Filer (notater, Markdown, kode, CSV, innstillinger), eller endrer en som finnes, helt eller delvis. Hver endring er en ny versjon: den forrige beholdes, og du kan gå tilbake til den i Filer. Den endrer aldri en fil du har delt via en lenke, en i søpla, eller en som har endret seg siden den ble lest. Ikke for PDF, kontordokumenter eller bilder.",
+      "write_office_file": "Skriver et Word-dokument, en Excel-arbeidsbok eller en PowerPoint-presentasjon i filene dine, på denne serveren: ingenting sendes noe sted. Diagrammer og formler kan endres i etterkant. Den bruker kun bilder fra filene dine, og avviser formler som vil nå et nettsted, en annen fil eller et program. Den skriver kun på nytt en fil den selv har skrevet, som en ny versjon: dine filer blir aldri overskrevet.",
       "recall": "Søker i det den husker om deg og dokumentene du har gitt den, for å svare med det du allerede har fortalt. Hvert resultat kommer med kilden.",
       "remember": "Lagrer et varig faktum, en preferanse, en beslutning eller en måte å gjøre ting på, om deg eller folk du kjenner. En ny verdi erstatter den gamle, for eksempel en ny by. Passord, kortnumre og andre hemmeligheter lagres aldri her, og du kan rette eller slette alt i Minne.",
       "run_code": "Kjører et kort program (Python, Node.js eller Bash) for å beregne, konvertere eller analysere data. Det er isolert: ikke internett, ingen tilgang til filene dine utenom de som blir gitt til det, og ingenting lagres etterpå.",
@@ -11243,6 +11255,12 @@
         "about": "Skannede sider og bilder av tekst har ingen tekst i filen: en modell som ser bilder skriver ned hva de sier, side for side. Det er en modell hver person allerede har, på denne serveren eller hos en leverandør, og den teller i deres utgiftsgrenser.",
         "value_on": "På: skanninger og bilder leses",
         "value_off": "Av: bare dokumenter som inneholder tekst leses"
+      },
+      "feature_office_files": {
+        "name": "Word-, Excel- og PowerPoint-filer",
+        "about": "Bragnan skriver Word-dokumenter, Excel-arbeidsbøker og PowerPoint-presentasjoner i filene til personen som spør, på denne serveren og uten sandkasse. Slått av, forblir de allerede skrevne filene, og vises fortsatt i filene.",
+        "value_on": "På: personer kan be om dem",
+        "value_off": "Av: Bragnan skriver kun tekstfiler"
       },
       "home_layout": {
         "name": "Oppstilling av startskjermen",

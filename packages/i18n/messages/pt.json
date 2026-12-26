@@ -3887,6 +3887,15 @@
     "scanInfo": {
       "infected": "Uma verificação de malware sinalizou este ficheiro: não pode ser aberto, transferido ou partilhado.",
       "pending": "O ficheiro está a ser verificado quanto a malware."
+    },
+    "office": {
+      "sheets": "Folhas",
+      "page": "Pré-visualização de {name}",
+      "rows": "As primeiras {shown} linhas de {total} são exibidas. Transfira o ficheiro para vê-las todas.",
+      "failed": "Este ficheiro não pôde ser exibido aqui. Transfira-o para abri-lo.",
+      "approximate": "Esta pré-visualização é aproximada, não exata: fontes e quebras de página podem diferir no Word, Excel ou PowerPoint.",
+      "loading": "A ler o ficheiro…",
+      "empty": "Esta folha está vazia."
     }
   },
   "storage": {
@@ -10044,6 +10053,7 @@
       "mail_send": "Enviar um e-mail",
       "read_file": "Ler um ficheiro em Ficheiros",
       "write_file": "Escrever um ficheiro de texto em Ficheiros",
+      "write_office_file": "Escrever um ficheiro Word, Excel ou PowerPoint",
       "recall": "Pesquisar memória",
       "remember": "Lembrar algo",
       "run_code": "Executar código",
@@ -10177,6 +10187,7 @@
       "mail_send": "Envia um email da sua conta, após a sua aprovação.",
       "read_file": "Lê o texto de um dos seus ficheiros.",
       "write_file": "Escreve um ficheiro de texto nos seus Ficheiros ou altera um.",
+      "write_office_file": "Escreve um ficheiro Word, Excel ou PowerPoint nos seus Arquivos.",
       "recall": "Pesquisa o que se lembra e os seus documentos.",
       "remember": "Guarda um facto, uma preferência ou uma decisão sobre si ou pessoas que conhece.",
       "run_code": "Executa um pequeno programa para calcular ou converter, isolado e offline.",
@@ -10310,6 +10321,7 @@
       "mail_send": "Envia um novo e-mail ou uma resposta a partir de uma das suas contas de e-mail. Vê cada mensagem e aprova-a antes de ser enviada.",
       "read_file": "Lê o texto de um ficheiro anexado à sua mensagem ou mantido nos seus Ficheiros, em várias partes quando é longo: ficheiros de texto e o texto de ficheiros PDF, Word, Excel e PowerPoint e e-mails, extraído neste servidor num processo próprio. Páginas digitalizadas e fotos de texto (PNG, JPEG, WebP) não têm texto para extrair: um modelo que vê imagens, um dos seus, escreve o que elas dizem, no máximo {$scanPages} páginas, a menos que o administrador o tenha desativado.",
       "write_file": "Escreve um ficheiro de texto nos seus Ficheiros (notas, Markdown, código, CSV, definições) ou altera um existente, inteiro ou algumas passagens. Cada alteração é uma nova versão: a anterior é mantida e pode voltar a ela em Ficheiros. Nunca altera um ficheiro que tenha partilhado por um link, um no lixo ou um que mudou desde que foi lido. Não para PDF, documentos do Office ou imagens.",
+      "write_office_file": "Escreve um documento Word, uma pasta de trabalho Excel ou uma apresentação PowerPoint nos seus Arquivos, neste servidor: nada é enviado para lugar nenhum. Os seus gráficos e fórmulas podem ser alterados posteriormente. Usa apenas imagens dos seus Arquivos e recusa fórmulas que acessariam um site, outro ficheiro ou um programa. Reescreve apenas um ficheiro que ele mesmo escreveu, como uma nova versão: um dos seus ficheiros nunca é sobrescrito.",
       "recall": "Pesquisa o que se lembra sobre si e os documentos que lhe deu, para responder com o que já lhe disse. Cada resultado vem com a sua fonte.",
       "remember": "Guarda um facto duradouro, preferência, decisão ou modo de fazer as coisas, sobre si ou pessoas que conhece. Um novo valor substitui o antigo, como uma nova cidade. Palavras-passe, números de cartão e outros segredos nunca são guardados aqui, e pode corrigir ou apagar tudo em Memória.",
       "run_code": "Executa um pequeno programa (Python, Node.js ou Bash) para calcular, converter ou analisar dados. Está isolado: sem internet, sem acesso aos seus ficheiros exceto os que lhe são fornecidos, e nada é guardado depois.",
@@ -11243,6 +11255,12 @@
         "about": "Páginas digitalizadas e fotos de texto não têm texto no ficheiro: um modelo que vê imagens escreve o que elas dizem, página por página. É um modelo que cada pessoa já possui, neste servidor ou num provedor, e conta nos seus limites de gastos.",
         "value_on": "Ativado: digitalizações e fotos são lidas",
         "value_off": "Desativado: apenas documentos que contêm texto são lidos"
+      },
+      "feature_office_files": {
+        "name": "Ficheiros Word, Excel e PowerPoint",
+        "about": "Bragnan escreve documentos Word, pastas de trabalho Excel e apresentações PowerPoint nos Arquivos da pessoa que pede, neste servidor e sem a sandbox. Desativado, os já escritos permanecem e ainda são exibidos nos Arquivos.",
+        "value_on": "Ativado: as pessoas podem pedi-los",
+        "value_off": "Desativado: Bragnan escreve apenas ficheiros de texto"
       },
       "home_layout": {
         "name": "Disposição do ecrã inicial",

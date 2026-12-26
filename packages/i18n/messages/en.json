@@ -3887,6 +3887,15 @@
     "scanInfo": {
       "infected": "A malware scan flagged this file: it cannot be opened, downloaded or shared.",
       "pending": "The file is being checked for malware."
+    },
+    "office": {
+      "sheets": "Sheets",
+      "page": "Preview of {name}",
+      "rows": "The first {shown} lines of {total} are shown. Download the file to see them all.",
+      "failed": "This file could not be shown here. Download it to open it.",
+      "approximate": "This preview is close to the file, not exact: fonts and page breaks may differ in Word, Excel or PowerPoint.",
+      "loading": "Reading the file…",
+      "empty": "This sheet is empty."
     }
   },
   "storage": {
@@ -10044,6 +10053,7 @@
       "mail_send": "Send an email",
       "read_file": "Read a file in Files",
       "write_file": "Write a text file in Files",
+      "write_office_file": "Write a Word, Excel or PowerPoint file",
       "recall": "Search memory",
       "remember": "Remember something",
       "run_code": "Run code",
@@ -10177,6 +10187,7 @@
       "mail_send": "Sends an email from your account, after you approve it.",
       "read_file": "Reads the text of one of your files.",
       "write_file": "Writes a text file in your Files, or changes one.",
+      "write_office_file": "Writes a Word, Excel or PowerPoint file in your Files.",
       "recall": "Searches what it remembers and your documents.",
       "remember": "Keeps a fact, a preference or a decision about you or people you know.",
       "run_code": "Runs a short program to calculate or convert, isolated and offline.",
@@ -10310,6 +10321,7 @@
       "mail_send": "Sends a new email or a reply from one of your email accounts. You see every message and approve it before it leaves.",
       "read_file": "Reads the text of a file attached to your message or kept in your Files, in several parts when it is long: text files, and the text of PDF, Word, Excel and PowerPoint files and emails, extracted on this server in a process of its own. Scanned pages and photos of text (PNG, JPEG, WebP) have no text to extract: a model that sees pictures, one of yours, writes down what they say, {$scanPages} pages at most, unless the administrator turned it off.",
       "write_file": "Writes a text file in your Files (notes, Markdown, code, CSV, settings), or changes one that is there, whole or a few passages. Each change is a new version: the one before is kept, and you can go back to it in Files. It never changes a file you shared by a link, one in the trash, or one that changed since it was read. Not for PDF, office documents or pictures.",
+      "write_office_file": "Writes a Word document, an Excel workbook or a PowerPoint presentation in your Files, on this server: nothing is sent anywhere. Its charts and formulas can be changed afterwards. It uses pictures of your Files only, and refuses formulas that would reach a website, another file or a program. It writes again only a file it wrote itself, as a new version: one of yours is never written over.",
       "recall": "Searches what it remembers about you and the documents you gave it, to answer with what you already told it. Each result comes with its source.",
       "remember": "Keeps a lasting fact, preference, decision or way of doing things, about you or people you know. A new value replaces the old one, such as a new city. Passwords, card numbers and other secrets are never kept here, and you can correct or erase everything in Memory.",
       "run_code": "Runs a short program (Python, Node.js or Bash) to calculate, convert or analyse data. It is isolated: no internet, no access to your files except those handed to it, and nothing kept afterwards.",
@@ -11243,6 +11255,12 @@
         "about": "Scanned pages and photos of text have no text in the file: a model that sees pictures writes down what they say, page by page. It is a model each person already has, on this server or at a provider, and it counts in their spending limits.",
         "value_on": "On: scans and photos are read",
         "value_off": "Off: only documents that contain text are read"
+      },
+      "feature_office_files": {
+        "name": "Word, Excel and PowerPoint files",
+        "about": "Bragnan writes Word documents, Excel workbooks and PowerPoint presentations in the Files of the person who asks, on this server and without the sandbox. Turned off, those already written stay, and are still shown in Files.",
+        "value_on": "On: people can ask for them",
+        "value_off": "Off: Bragnan writes text files only"
       },
       "home_layout": {
         "name": "Arrangement of the home screen",

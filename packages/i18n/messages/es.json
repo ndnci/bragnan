@@ -3887,6 +3887,15 @@
     "scanInfo": {
       "infected": "Un análisis de malware marcó este archivo: no se puede abrir, descargar ni compartir.",
       "pending": "Se está analizando el archivo en busca de malware."
+    },
+    "office": {
+      "sheets": "Hojas",
+      "page": "Vista previa de {name}",
+      "rows": "Se muestran las primeras {shown} líneas de {total}. Descarga el archivo para verlas todas.",
+      "failed": "Este archivo no se puede mostrar aquí. Descárgalo para abrirlo.",
+      "approximate": "Esta vista previa se aproxima al archivo, no es exacta: las fuentes y los saltos de página pueden diferir en Word, Excel o PowerPoint.",
+      "loading": "Leyendo el archivo…",
+      "empty": "Esta hoja está vacía."
     }
   },
   "storage": {
@@ -10044,6 +10053,7 @@
       "mail_send": "Enviar un correo",
       "read_file": "Leer un archivo en Archivos",
       "write_file": "Escribir un archivo de texto en Archivos",
+      "write_office_file": "Escribir un archivo de Word, Excel o PowerPoint",
       "recall": "Buscar en la memoria",
       "remember": "Recordar algo",
       "run_code": "Ejecutar código",
@@ -10177,6 +10187,7 @@
       "mail_send": "Envía un correo desde tu cuenta, con tu aprobación.",
       "read_file": "Lee el texto de uno de tus archivos.",
       "write_file": "Escribe un archivo de texto en tus Archivos, o modifica uno.",
+      "write_office_file": "Escribe un archivo de Word, Excel o PowerPoint en tus Archivos.",
       "recall": "Busca en lo que recuerda y en tus documentos.",
       "remember": "Guarda un dato, una preferencia o una decisión sobre ti o tus conocidos.",
       "run_code": "Ejecuta un programa corto para calcular o convertir, aislado y sin conexión.",
@@ -10310,6 +10321,7 @@
       "mail_send": "Envía un correo nuevo o una respuesta desde una de tus cuentas de correo. Ves cada mensaje y lo apruebas antes de que salga.",
       "read_file": "Lee el texto de un archivo adjunto a tu mensaje o guardado en tus Archivos, en varias partes cuando es largo: archivos de texto, y el texto de archivos PDF, Word, Excel y PowerPoint y correos electrónicos, extraído en este servidor en un proceso propio. Las páginas escaneadas y las fotos de texto (PNG, JPEG, WebP) no tienen texto que extraer: un modelo que ve imágenes, uno de los tuyos, escribe lo que dicen, {$scanPages} páginas como máximo, a menos que el administrador lo haya desactivado.",
       "write_file": "Escribe un archivo de texto en tus Archivos (notas, Markdown, código, CSV, configuraciones), o modifica uno que ya esté allí, completo o algunos pasajes. Cada cambio es una nueva versión: la anterior se conserva y puedes volver a ella en Archivos. Nunca modifica un archivo que hayas compartido mediante un enlace, uno en la papelera o uno que haya cambiado desde que se leyó. No para PDF, documentos de oficina o imágenes.",
+      "write_office_file": "Escribe un documento de Word, un libro de Excel o una presentación de PowerPoint en tus Archivos, en este servidor: no se envía nada a ningún lado. Sus gráficos y fórmulas se pueden modificar después. Solo utiliza imágenes de tus Archivos y rechaza fórmulas que accedan a un sitio web, otro archivo o un programa. Solo reescribe un archivo que él mismo escribió, como una nueva versión: nunca se sobrescribe uno tuyo.",
       "recall": "Busca en lo que recuerda de ti y en los documentos que le has dado, para responder con lo que ya le contaste. Cada resultado viene con su fuente.",
       "remember": "Guarda un hecho duradero, una preferencia, una decisión o una forma de hacer las cosas, sobre ti o sobre personas que conoces. Un valor nuevo reemplaza al anterior, como una nueva ciudad. Las contraseñas, los números de tarjeta y otros secretos nunca se guardan aquí, y puedes corregir o borrar todo en Memoria.",
       "run_code": "Ejecuta un programa corto (Python, Node.js o Bash) para calcular, convertir o analizar datos. Está aislado: sin internet, sin acceso a tus archivos salvo los que se le entregan, y después no se guarda nada.",
@@ -11243,6 +11255,12 @@
         "about": "Las páginas escaneadas y fotos de texto no tienen texto en el archivo: un modelo que ve imágenes escribe lo que dicen, página por página. Es un modelo que cada persona ya tiene, en este servidor o en un proveedor, y cuenta en sus límites de gasto.",
         "value_on": "Activado: se leen escaneos y fotos",
         "value_off": "Desactivado: solo se leen documentos que contienen texto"
+      },
+      "feature_office_files": {
+        "name": "Archivos de Word, Excel y PowerPoint",
+        "about": "Bragnan escribe documentos de Word, libros de Excel y presentaciones de PowerPoint en los Archivos de la persona que lo solicita, en este servidor y sin el entorno aislado. Desactivado, los ya escritos permanecen y aún se muestran en Archivos.",
+        "value_on": "Activado: las personas pueden solicitarlos",
+        "value_off": "Desactivado: Bragnan solo escribe archivos de texto"
       },
       "home_layout": {
         "name": "Disposición de la pantalla de inicio",

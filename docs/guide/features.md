@@ -189,6 +189,12 @@ deletions for 30 days by default. Optional ClamAV scanning. Storage is local, or
 S3-compatible service; an administrator can move the files from one store to the other.
 ([Files and storage](../operations/files.md))
 
+**Ask for a Word, Excel or PowerPoint file**: “make me a presentation of this”, “a budget for the trip, in Excel”, “write that letter in
+Word”. Bragnan writes it in your Files and shows it under its answer, where you open and download it. The headings, tables and charts are
+real ones: you go on in Word, Excel, PowerPoint or LibreOffice, and in a workbook the totals are formulas. Say which look you prefer: blue, green, warm,
+classic or, for slides, dark. Ask for a correction and the file gets a new version. A file you made is never written over. Those you
+upload are shown in Files too; a preview is close to the file, not exact.
+
 **Edit a text file where it is**, with **Edit**, or start one with **New text file**. The editor suits the
 file: a plain page for a note, Markdown with its result on the side, code (`.env`, `.json`, `.py`,
 `.yml`…) with its colours and numbered lines. Each save is a new version, so you can always go back.

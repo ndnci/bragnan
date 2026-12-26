@@ -55,6 +55,13 @@ its Conventional Commits.
 - **Scan paper with your phone.** Behind the paperclip of the phone app, **Scan a document** photographs page after page and makes one PDF.
 - **A document that could not be read says why**, and is read again with one press.
 
+### Word, Excel and PowerPoint
+- **Ask Bragnan for a presentation, a budget or a letter, and get the file**: a Word document with its headings, tables and table of
+  contents, an Excel workbook with formulas, totals and charts, or a PowerPoint presentation with charts you can change and notes
+  for the one who speaks. Five looks to choose from. It works on every server, without the sandbox.
+- **They are shown** under the answer and in Files, without downloading them, and so are those you upload.
+- It never writes over a file of yours, and refuses formulas that would reach a website or another file.
+
 ### Features, in one list
 - **Administration → Features** shows everything that can be on or off for everyone, with what it does, a search, and a switch. What
   needs more than a switch has the way to its screen, and what cannot be changed says why. In the terminal: `bragnan features`,

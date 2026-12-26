@@ -177,7 +177,10 @@ export interface ModelRouting {
   chosenBy: string | null;
 }
 
-/** Images, videos or sounds a model created in this request, kept in Files (ADR-0086). */
+/**
+ * Images, videos or sounds a model created in this request, kept in Files (ADR-0086); Office files the
+ * assistant wrote (ADR-0162), which name no model.
+ */
 export interface CreatedMedia {
   model: string;
   service: string;
