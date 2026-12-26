@@ -138,7 +138,7 @@ Chatbox. 가지고 있는 내용은 바로 직전에 백업되며, 가져오기�
 - **어디서나 사용.** 웹 앱, 휴대폰 앱, 브라우저 확장 프로그램, 터미널 명령어(인스턴스에 직접 연결). Telegram, WhatsApp, Signal, Slack, Teams, Matrix부터 IRC, XMPP, LINE, Zalo, Feishu, DingTalk까지 22개의 채팅 앱. ntfy, Gotify, Pushover 또는 사용자 서명 웹훅으로 알림. 브라우저 또는 서버에서 음성 지원. 영어부터 아랍어, 중국어, 우크라이나어까지 22개 언어 지원.
 - **운영에 최적화.** 상태 센터, 통계, Prometheus 메트릭, 서명된 업데이트 알림, 암호화된 백업 및 안전한 복원.
 
-<!-- from 7837a3e6d809 -->
+<!-- from c2e7f31b28db -->
 ## 스크린샷
 
 가상 데이터가 포함된 새 데모 인스턴스의 실제 스크린샷이며, 각 릴리스마다 다시 촬영됩니다(로컬에서 `make screenshots` 실행). GitHub 테마를 따르며, 클릭하면 전체 크기로 열립니다.
@@ -171,6 +171,10 @@ Chatbox. 가지고 있는 내용은 바로 직전에 백업되며, 가져오기�
   <tr>
     <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png" alt="편집 중인 파일"></picture></a><p align="center"><sub><b>편집 파일</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png">라이트</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-dark.png">다크</a></sub></p></td>
     <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png" alt="세 가지 자율성 모드"></picture></a><p align="center"><sub><b>원하는 만큼 자유롭게</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png">라이트</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-dark.png">다크</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-light.png" alt="지원서 표"></picture></a><p align="center"><sub><b>표</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-light.png">라이트</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-dark.png">다크</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-light.png" alt="메시지를 보낼 수 있는 채팅 앱"></picture></a><p align="center"><sub><b>채팅 앱에서</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-light.png">라이트</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-dark.png">다크</a></sub></p></td>
   </tr>
 </table>
 

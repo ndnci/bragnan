@@ -156,7 +156,7 @@ Chatbox. თქვენი მონაცემების სარეზე
 - **ყველგან, სადაც ხართ.** ვებ აპი, ტელეფონის აპი, ბრაუზერის გაფართოება და ბრძანება თქვენი ტერმინალისთვის, პირდაპირ დაწყვილებული თქვენს ინსტანციასთან; 22 ჩატის აპები, Telegram-დან, WhatsApp-იდან, Signal-იდან, Slack-იდან, Teams-იდან და Matrix-იდან IRC-მდე, XMPP, LINE, Zalo, Feishu და DingTalk; შეტყობინებები ntfy-ში, Gotify-ში, Pushover-ში ან თქვენს ხელმოწერილ ვებჰუკში; ხმა ბრაუზერში ან სერვერზე. 22 ენაზე, ინგლისურიდან არაბულამდე, ჩინურამდე და უკრაინულამდე.
 - **აშენებულია გასაშვებად.** ჯანმრთელობის ცენტრი, სტატისტიკა, Prometheus მეტრიკები, ხელმოწერილი განახლების შეტყობინებები, დაშიფრული სარეზერვო ასლები და უსაფრთხო აღდგენები.
 
-<!-- from 7837a3e6d809 -->
+<!-- from c2e7f31b28db -->
 ## სკრინშოტები
 
 ახალი დემო ინსტანციის რეალური სკრინშოტები, გამოგონილი მონაცემებით, ყოველი გამოშვებისას ხელახლა გადაღებული (ადგილობრივად `make screenshots`). ისინი მიჰყვებიან თქვენი GitHub-ის თემას; დააწკაპუნეთ ერთ-ერთზე, რომ სრული ზომით გახსნათ.
@@ -189,6 +189,10 @@ Chatbox. თქვენი მონაცემების სარეზე
   <tr>
     <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png" alt="ფაილი, რომელიც რედაქტირდება"></picture></a><p align="center"><sub><b>რედაქტირებადი ფაილები</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png">ღია</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-dark.png">მუქი</a></sub></p></td>
     <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png" alt="ავტონომიის სამი რეჟიმი"></picture></a><p align="center"><sub><b>თავისუფლება, როგორც თქვენ გადაწყვეტთ</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png">ღია</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-dark.png">მუქი</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-light.png" alt="სამუშაო განაცხადების ცხრილი"></picture></a><p align="center"><sub><b>ცხრილები</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-light.png">ღია</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-dark.png">მუქი</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-light.png" alt="ჩატის აპები, საიდანაც მას წერენ"></picture></a><p align="center"><sub><b>თქვენი ჩატის აპებიდან</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-light.png">ღია</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-dark.png">მუქი</a></sub></p></td>
   </tr>
 </table>
 

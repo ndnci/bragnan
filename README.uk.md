@@ -138,7 +138,7 @@ Chatbox. Перед імпортом створюється резервна к�
 - **Скрізь, де ви є.** Вебзастосунок, мобільний застосунок, розширення для браузера та команда для термінала, підключені безпосередньо до вашого екземпляра; 22 чат-застосунки: від Telegram, WhatsApp, Signal, Slack, Teams та Matrix до IRC, XMPP, LINE, Zalo, Feishu та DingTalk; сповіщення в ntfy, Gotify, Pushover або через ваш підписаний вебхук; голос у браузері або на сервері. 22 мовами: від англійської до арабської, китайської та української.
 - **Створено для роботи.** Центр здоров’я, статистика, метрики Prometheus, підписані сповіщення про оновлення, зашифровані резервні копії та безпечне відновлення.
 
-<!-- from 7837a3e6d809 -->
+<!-- from c2e7f31b28db -->
 ## Скриншоти
 
 Справжні скриншоти свіжого демо-екземпляра з вигаданими даними, перезняті для кожного релізу
@@ -172,6 +172,10 @@ Chatbox. Перед імпортом створюється резервна к�
   <tr>
     <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png" alt="Файл, який редагують"></picture></a><p align="center"><sub><b>Файли для редагування</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png">світла</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-dark.png">темна</a></sub></p></td>
     <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png" alt="Три режими автономності"></picture></a><p align="center"><sub><b>Настільки вільно, як ви вирішите</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png">світла</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-dark.png">темна</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-light.png" alt="Таблиця заявок на роботу"></picture></a><p align="center"><sub><b>Таблиці</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-light.png">світла</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-dark.png">темна</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-light.png" alt="Чат-застосунки, з яких йому пишуть"></picture></a><p align="center"><sub><b>З ваших чат-застосунків</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-light.png">світла</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-dark.png">темна</a></sub></p></td>
   </tr>
 </table>
 

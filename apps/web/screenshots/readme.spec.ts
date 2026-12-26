@@ -650,6 +650,75 @@ test("a file being edited", async () => {
   });
 });
 
+/** A search for a job, in a table: invented companies, their state, and the days before an answer is late. */
+const APPLICATIONS: [string, string, string, number | null, number, string[], boolean][] = [
+  ["Northwind Studio", "Product designer", "Interview", 46_000, -12, ["Remote", "Design"], true],
+  ["Harbour Labs", "Design lead", "Sent", 52_000, -4, ["Hybrid", "Design"], false],
+  ["Kestrel Maps", "UX researcher", "Offer", 48_500, -21, ["Remote", "Research"], true],
+  ["Lumen Garden", "Product designer", "Sent", null, -2, ["On site"], false],
+  ["Papertrail Press", "Art director", "Refused", 41_000, -30, ["On site", "Design"], true],
+  ["Tidewater Energy", "Service designer", "Interview", 50_000, -9, ["Hybrid", "Research"], true],
+  ["Orchard Bank", "UX researcher", "To send", 49_000, 2, ["Hybrid", "Research"], false],
+  ["Blue Lantern", "Product designer", "To send", null, 4, ["Remote"], false],
+];
+
+test("a table of one's own", async () => {
+  const choices = (names: [string, string][]) => ({
+    choices: names.map(([name, color]) => ({ id: "", name, color })),
+  });
+  const { id } = (await api("POST", "/tables", {
+    name: "Job applications",
+    description: "Where each one stands.",
+    icon: "briefcase",
+    fields: [
+      { name: "Company", kind: "text", required: true, unique: true },
+      { name: "Job", kind: "text" },
+      {
+        name: "State",
+        kind: "choice",
+        options: choices([
+          ["To send", "grey"],
+          ["Sent", "blue"],
+          ["Interview", "violet"],
+          ["Offer", "green"],
+          ["Refused", "red"],
+        ]),
+      },
+      { name: "Salary", kind: "money", options: { currency: "EUR" } },
+      { name: "Date", kind: "date" },
+      {
+        name: "Where",
+        kind: "tags",
+        options: choices([
+          ["Remote", "green"],
+          ["Hybrid", "amber"],
+          ["On site", "blue"],
+          ["Design", "violet"],
+          ["Research", "grey"],
+        ]),
+      },
+      { name: "Answered", kind: "checkbox" },
+    ],
+  })) as { id: string };
+  await api("POST", `/tables/${id}/rows`, {
+    rows: APPLICATIONS.map(([Company, Job, State, Salary, days, Where, Answered]) => ({
+      cells: {
+        Company,
+        Job,
+        State,
+        Salary,
+        Date: new Date(BROWSER_NOW + days * 86_400_000).toISOString().slice(0, 10),
+        Where,
+        Answered,
+      },
+    })),
+  });
+  await shoot("tables", async () => {
+    await page.goto(`/tables/${id}`);
+    await expect(page.getByRole("dialog").getByText("Kestrel Maps")).toBeVisible();
+  });
+});
+
 // What a robot learned in fifteen minutes on four processors: the simulator is not installed here, so
 // walker.json keeps what a real training gave.
 test("a robot that learned to walk", async () => {

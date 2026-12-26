@@ -147,7 +147,7 @@ Chatbox. Was du hast, wird kurz zuvor gesichert, ein Import kann rückgängig ge
 - **Überall, wo du bist.** Die Web-App, eine Telefon-App, eine Browsererweiterung und ein Befehl für dein Terminal, direkt mit deiner Instanz verbunden; 22 Chat-Apps, von Telegram, WhatsApp, Signal, Slack, Teams und Matrix bis IRC, XMPP, LINE, Zalo, Feishu und DingTalk; Benachrichtigungen in ntfy, Gotify, Pushover oder einem signierten Webhook von dir; Sprache im Browser oder auf dem Server. In 22 Sprachen, von Englisch bis Arabisch, Chinesisch und Ukrainisch.
 - **Gebaut, um betrieben zu werden.** Ein Gesundheitscenter, Statistiken, Prometheus-Metriken, signierte Update-Hinweise, verschlüsselte Sicherungen und sichere Wiederherstellungen.
 
-<!-- from 7837a3e6d809 -->
+<!-- from c2e7f31b28db -->
 ## Screenshots
 
 Echte Screenshots einer frischen Demo-Instanz mit fiktiven Daten, bei jedem Release neu erstellt (`make screenshots` lokal). Sie folgen deinem GitHub-Theme; klicke auf eines, um es in voller Größe zu öffnen.
@@ -180,6 +180,10 @@ Echte Screenshots einer frischen Demo-Instanz mit fiktiven Daten, bei jedem Rele
   <tr>
     <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png" alt="Eine Datei, die bearbeitet wird"></picture></a><p align="center"><sub><b>Dateien zum Bearbeiten</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png">hell</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-dark.png">dunkel</a></sub></p></td>
     <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png" alt="Drei Autonomiemodi"></picture></a><p align="center"><sub><b>So frei, wie du entscheidest</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png">hell</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-dark.png">dunkel</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-light.png" alt="Eine Tabelle mit Bewerbungen"></picture></a><p align="center"><sub><b>Tabellen</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-light.png">hell</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-dark.png">dunkel</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-light.png" alt="Die Chat-Apps, von denen aus man ihm schreibt"></picture></a><p align="center"><sub><b>Von deinen Chat-Apps aus</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-light.png">hell</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-dark.png">dunkel</a></sub></p></td>
   </tr>
 </table>
 

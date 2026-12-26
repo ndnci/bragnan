@@ -137,7 +137,7 @@ Chatbox։ Ձեր ունեցածը պահուստավորվում է հենց դ�
 - **Ամենուր, որտեղ դուք եք։** Վեբ հավելված, հեռախոսի հավելված, զննարկչի ընդլայնում և հրաման ձեր տերմինալի համար, ուղղակիորեն միացված ձեր օրինակին; 22 չաթ հավելվածներ՝ Telegram-ից, WhatsApp-ից, Signal-ից, Slack-ից, Teams-ից և Matrix-ից մինչև IRC, XMPP, LINE, Zalo, Feishu և DingTalk; ծանուցումներ ntfy-ում, Gotify-ում, Pushover-ում կամ ձեր ստորագրված վեբհուքում; ձայն զննարկչում կամ սերվերում։ 22 լեզուներով՝ անգլերենից մինչև արաբերեն, չինարեն և ուկրաիներեն։
 - **Ստեղծված է գործարկվելու համար։** Առողջության կենտրոն, վիճակագրություն, Prometheus չափումներ, ստորագրված թարմացման ծանուցումներ, գաղտնագրված պահուստավորումներ և անվտանգ վերականգնումներ։
 
-<!-- from 7837a3e6d809 -->
+<!-- from c2e7f31b28db -->
 ## Սքրինշոթներ
 
 Նոր ցուցադրական օրինակի իրական սքրինշոթներ՝ հորինված տվյալներով, արված ամեն թողարկումից հետո (տեղում `make screenshots`): Դրանք հետևում են Ձեր GitHub թեմային; սեղմեք մեկի վրա՝ ամբողջական չափով բացելու համար:
@@ -170,6 +170,10 @@ Chatbox։ Ձեր ունեցածը պահուստավորվում է հենց դ�
   <tr>
     <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png" alt="Ֆայլ, որը խմբագրվում է"></picture></a><p align="center"><sub><b>Խմբագրվող ֆայլեր</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png">բաց</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-dark.png">մութ</a></sub></p></td>
     <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png" alt="Ինքնավարության երեք ռեժիմներ"></picture></a><p align="center"><sub><b>Այնքան ազատ, ինչպես որոշում եք</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png">բաց</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-dark.png">մութ</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-light.png" alt="Աշխատանքի դիմումների աղյուսակ"></picture></a><p align="center"><sub><b>Աղյուսակներ</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-light.png">բաց</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-dark.png">մութ</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-light.png" alt="Զրույցի հավելվածները, որոնցից գրում են դրան"></picture></a><p align="center"><sub><b>Ձեր զրույցի հավելվածներից</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-light.png">բաց</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-dark.png">մութ</a></sub></p></td>
   </tr>
 </table>
 
