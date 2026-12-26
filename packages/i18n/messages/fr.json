@@ -8470,11 +8470,11 @@
         "go": "Commencer",
         "offer": "Demander à Bragnan de s’en charger",
         "intro": {
-          "ask": "Une conversation s’ouvre, où vous voyez chaque étape. Bragnan vous demande avant de changer quoi que ce soit sur le serveur, et avant de mettre l’ancien assistant en pause. Il n’a aucune raison d’y supprimer quelque chose : refusez s’il le demande.",
-          "alone": "Une conversation s’ouvre, où vous voyez chaque étape. Bragnan met en pause, relance et exporte l’ancien assistant sans demander ; tout le reste attend votre réponse. Il n’a aucune raison d’y supprimer quelque chose : refusez s’il le demande."
+          "ask": "Une conversation s’ouvre, où vous voyez chaque étape. Bragnan vous demande avant de changer quoi que ce soit sur le serveur, et avant de mettre l’ancien assistant en pause. Il n’a aucune raison d’y supprimer quelque chose : refusez s’il le demande.",
+          "alone": "Une conversation s’ouvre, où vous voyez chaque étape. Bragnan met en pause, relance et exporte l’ancien assistant sans demander ; tout le reste attend votre réponse. Il n’a aucune raison d’y supprimer quelque chose : refusez s’il le demande."
         },
-        "ask": "Fais-moi emménager depuis l’assistant de mon serveur {host}, dans {path} : regarde ce qu’il a, rapporte-le ici, vérifie qu’il ne manque rien, puis dis-moi ce qu’il reste à faire.",
-        "askUnknown": "Fais-moi emménager depuis l’assistant de mon serveur {host} : trouve-le, regarde ce qu’il a, rapporte-le ici, vérifie qu’il ne manque rien, puis dis-moi ce qu’il reste à faire."
+        "ask": "Fais-moi emménager depuis l’assistant de mon serveur {host}, dans {path} : regarde ce qu’il a, rapporte-le ici, vérifie qu’il ne manque rien, puis dis-moi ce qu’il reste à faire.",
+        "askUnknown": "Fais-moi emménager depuis l’assistant de mon serveur {host} : trouve-le, regarde ce qu’il a, rapporte-le ici, vérifie qu’il ne manque rien, puis dis-moi ce qu’il reste à faire."
       },
       "working": {
         "title": "Bragnan s’occupe de {where}",
@@ -10405,8 +10405,8 @@
       "app_page_connect": "Configure une app installée avec l’une de vos connexions, uniquement vers l’API pour laquelle cette app a été faite. Vous donnez d’abord votre accord, sauf si vous en avez décidé autrement ; votre clé reste dans votre coffre, et vous pouvez choisir une autre connexion sur l’écran de l’app.",
       "delete_requests": "Supprime les demandes que vous lui demandez de supprimer, par exemple les copies d’une demande envoyée plusieurs fois, chacune avec sa réponse et ses étapes. C’est définitif, et la liste vous est montrée avant. Ce qu’elles ont créé, comme des fichiers ou des tâches, et vos souvenirs restent. L’outil ne peut supprimer ni la demande à laquelle il répond, ni une demande encore en cours.",
       "old_server_look": "Liste des dossiers, lit des fichiers et des journaux, et demande aux services et à l’ancien assistant comment ils vont, sur le serveur dont vous avez donné la clé dans Import. Seulement des commandes d’une liste fermée, qui lisent et ne changent rien. Les fichiers de clés et de mots de passe ne sont jamais lus, et ce qui y ressemble dans une réponse est masqué. Il n’existe que dans la conversation lancée depuis Import, jusqu’à la suppression de sa clé, après un jour au plus.",
-      "old_server_change": "Lance une commande qui n’est pas dans la liste de celles qui ne font que lire : mettre l’ancien assistant en pause, le relancer, son export, ou autre chose. Vous lisez d’abord la commande entière, et chacune attend votre réponse, sauf si vous avez laissé Bragnan mettre en pause, relancer, exporter et copier seul en créant la clé. Ce qu’elle fait là-bas ne se défait pas depuis Bragnan. Au plus {$oldServerCommands} commandes sont lancées sur un serveur.",
-      "old_server_fetch": "Archive un dossier de l’ancien serveur, le rapporte ici par SSH et l’importe : souvenirs, conversations, compétences, fichiers, tâches, et automatisations, qui restent en pause. Les clés et mots de passe trouvés vous attendent sur l’écran de l’import. Tout ce qu’il a rapporté peut être retiré, en entier, depuis cet écran.",
+      "old_server_change": "Lance une commande qui n’est pas dans la liste de celles qui ne font que lire : mettre l’ancien assistant en pause, le relancer, son export, ou autre chose. Vous lisez d’abord la commande entière, et chacune attend votre réponse, sauf si vous avez laissé Bragnan mettre en pause, relancer, exporter et copier seul en créant la clé. Ce qu’elle fait là-bas ne se défait pas depuis Bragnan. Au plus {$oldServerCommands} commandes sont lancées sur un serveur.",
+      "old_server_fetch": "Archive un dossier de l’ancien serveur, le rapporte ici par SSH et l’importe : souvenirs, conversations, compétences, fichiers, tâches, et automatisations, qui restent en pause. Les clés et mots de passe trouvés vous attendent sur l’écran de l’import. Tout ce qu’il a rapporté peut être retiré, en entier, depuis cet écran.",
       "old_server_leave": "Termine le travail sur l’ancien serveur et supprime sa clé de Bragnan. Plus rien n’y est accessible, sauf si vous créez une autre clé dans Import."
     }
   },
@@ -11304,8 +11304,8 @@
       "feature_import_assistant": {
         "name": "Emménager avec l’aide de l’assistant",
         "about": "Dans Import, une personne peut laisser Bragnan s’occuper du serveur de son ancien assistant, par SSH, avec une clé qui dure un jour. Il lui demande avant d’y changer quoi que ce soit, sauf si elle le laisse faire seul ce qui est simple. Récupérer un dossier par SSH reste possible dans tous les cas.",
-        "value_on": "Activé : proposé dans Import",
-        "value_off": "Désactivé : un dossier peut toujours être récupéré"
+        "value_on": "Activé : proposé dans Import",
+        "value_off": "Désactivé : un dossier peut toujours être récupéré"
       }
     },
     "amounts": {
