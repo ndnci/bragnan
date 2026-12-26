@@ -3558,12 +3558,12 @@
         "day_first": "اليوم أولاً (31/12)",
         "month_first": "الشهر أولاً (12/31)"
       },
-      "tooManyColumns": "هذا عدد كبير جداً من الأعمدة: يمكن لهذا الجدول استيعاب {count, plural, =0 {لا يوجد عمود آخر} one {# عمود آخر} other {# أعمدة أخرى}}. ألغِ تحديد بعضها.",
-      "start": "استيراد {count, plural, one {# صف} other {# صفوف}}",
+      "tooManyColumns": "هذا عدد كبير جداً من الأعمدة: يمكن لهذا الجدول استيعاب {count, plural, =0 {لا أعمدة أخرى} one {عمود آخر واحد} two {عمودين آخرين} few {# أعمدة أخرى} many {# عمودًا آخر} other {# عمود آخر}}. ألغِ تحديد بعضها.",
+      "start": "استيراد {count, plural, one {صف واحد} two {صفين} few {# صفوف} many {# صفًا} other {# صف}}",
       "running": "جارٍ استيراد “{name}”",
       "progress": "{done, number} من {total, number} صفوف",
       "stop": "إيقاف",
-      "stopConfirm": "إيقاف استيراد “{name}”؟ تبقى {count, plural, =0 {صفوف} one {# صف} other {# صفوف}} المكتوبة بالفعل في الجدول.",
+      "stopConfirm": "إيقاف استيراد “{name}”؟ يبقى في الجدول ما كُتب فيه بالفعل: {count, plural, =0 {لا صفوف} one {صف واحد} two {صفان} few {# صفوف} many {# صفًا} other {# صف}}.",
       "done": "تم استيراد “{name}”",
       "failed": "لم يتم استيراد “{name}” حتى النهاية",
       "forget": "لا تظهر هذا مرة أخرى",
@@ -3572,15 +3572,15 @@
         "table_gone": "تم حذف الجدول، أو لم يعد بإمكانك الكتابة فيه.",
         "stopped": "توقف الخادم قبل النهاية. ما تم كتابته موجود في الجدول. استورد الملف مرة أخرى، وقارن بواسطة عمود حتى لا يتم إضافة شيء مرتين."
       },
-      "created": "{count, plural, one {تمت إضافة # صف} other {تمت إضافة # صفوف}}",
-      "updated": "{count, plural, one {تم تحديث # صف} other {تم تحديث # صفوف}}",
-      "skipped": "{count, plural, one {تم استبعاد # صف} other {تم استبعاد # صفوف}}",
-      "emptied": "{count, plural, one {تم ترك # خلية فارغة} other {تم ترك # خلايا فارغة}}",
+      "created": "{count, plural, one {تمت إضافة صف واحد} two {تمت إضافة صفين} few {تمت إضافة # صفوف} many {تمت إضافة # صفًا} other {تمت إضافة # صف}}",
+      "updated": "{count, plural, one {تم تحديث صف واحد} two {تم تحديث صفين} few {تم تحديث # صفوف} many {تم تحديث # صفًا} other {تم تحديث # صف}}",
+      "skipped": "{count, plural, one {تم استبعاد صف واحد} two {تم استبعاد صفين} few {تم استبعاد # صفوف} many {تم استبعاد # صفًا} other {تم استبعاد # صف}}",
+      "emptied": "{count, plural, one {تُركت خلية واحدة فارغة} two {تُركت خليتان فارغتين} few {تُركت # خلايا فارغة} many {تُركت # خلية فارغة} other {تُركت # خلية فارغة}}",
       "showNotes": "رؤية ما لا يمكن الاحتفاظ به",
       "hideNotes": "إخفاء التفاصيل",
       "noteCell": "السطر {row}، {column}: “{value}”.",
       "noteRow": "السطر {row}، تم استبعاده.",
-      "moreNotes": "{count, plural, one {و # أخرى} other {و # أخريات}}"
+      "moreNotes": "{count, plural, one {وواحدة أخرى} two {واثنتان أخريان} few {و# أخرى} many {و# أخرى} other {و# أخرى}}"
     },
     "phone": {
       "all": "الكل",

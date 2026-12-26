@@ -3151,7 +3151,7 @@
         "person": "{who} がこの行を変更しました",
         "agent": "{who} のアシスタントがこの行を変更しました"
       },
-      "change": "{field}: {before} → {after}",
+      "change": "{field}：{before}から{after}に変更",
       "request": "リクエストを表示"
     },
     "fields": {
