@@ -175,9 +175,9 @@ pub struct McpServersDto {
     pub programs_online: bool,
 }
 
-/// Each check reaches another server: limited like sign-in attempts.
+/// Each check reaches another server: a person makes a few of them, not hundreds.
 fn limit(state: &AppState, ctx: &AuthContext) -> Result<(), Error> {
-    if !state.auth_limiter.check(&format!("mcp|{}", ctx.user_id)) {
+    if !state.mcp_limiter.check(&ctx.user_id.to_string()) {
         return Err(Error::new(
             ErrorKind::RateLimited,
             "Too many attempts. Try again in a few minutes.",
