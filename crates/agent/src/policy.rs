@@ -128,6 +128,8 @@ pub async fn read_outside_content(tx: &mut Tx, root: Uuid, tools: &[String]) -> 
              OR EXISTS (
                     SELECT 1 FROM runs r JOIN automation_runs ar ON ar.id = r.automation_run_id
                      WHERE r.id = $1 AND ar.outside_content)
+             -- Told, handed or given as a result by a request that had read some (ADR-0173).
+             OR EXISTS (SELECT 1 FROM run_words w WHERE w.run_id = $1 AND w.outside)
              -- Written in a chat while Bragnan used the person's mouse and keyboard: it may have written it there itself.
              OR EXISTS (
                     SELECT 1 FROM runs r JOIN chat_runs c ON c.run_id = r.id

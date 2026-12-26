@@ -25345,6 +25345,74 @@
         }
       }
     },
+    "/api/v1/runs/{id}/urgent": {
+      "put": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "Marks a request in progress as urgent, or not any more: the person's other requests let it go first, or go\non at once.",
+        "operationId": "setRunUrgent",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UrgentRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/setup/bootstrap": {
       "post": {
         "tags": [
@@ -31911,6 +31979,8 @@
           "helpers",
           "pending_approvals",
           "pause_requested",
+          "urgent",
+          "gives_way",
           "cancel_requested",
           "created_at"
         ],
@@ -31956,6 +32026,18 @@
               "null"
             ],
             "format": "date-time"
+          },
+          "gives_way": {
+            "type": "boolean",
+            "description": "It stops to let an urgent request go first, and goes on by itself after it."
+          },
+          "handed_by": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The request that handed it over (ADR-0173)."
           },
           "helpers": {
             "type": "integer",
@@ -32032,6 +32114,10 @@
           "trigger": {
             "type": "string",
             "description": "`user`, `automation`, `channel` (a chat app or email), `mcp` (another app) or `system`\n(helpers)."
+          },
+          "urgent": {
+            "type": "boolean",
+            "description": "The person's other requests give way to it (ADR-0172)."
           }
         }
       },
@@ -40619,6 +40705,10 @@
             ],
             "format": "int32",
             "description": "How long it may work, in minutes (1 to 10080), time paused or waiting not counted."
+          },
+          "urgent": {
+            "type": "boolean",
+            "description": "It cannot wait (ADR-0172): the person's other requests stop where they are, between two steps, and go\non by themselves once it is done. Which ones is the preference `urgent` of the person; refused with\n`urgent_off` (field `urgent`) when they turned it off."
           },
           "workspace_id": {
             "type": [
@@ -50191,6 +50281,26 @@
           }
         }
       },
+      "OtherRequestDto": {
+        "type": "object",
+        "description": "Another request of the person: the urgent one it lets go first, the one it waits for, or the one that\nhanded it over.",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "request": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Its title or what it was asked, shortened; nothing when it is private or deleted."
+          }
+        }
+      },
       "OutgoingEmail": {
         "type": "object",
         "required": [
@@ -51341,6 +51451,8 @@
           "sphere",
           "learning",
           "topics",
+          "urgent",
+          "together",
           "corrections",
           "corrections_topics",
           "corrections_files",
@@ -51423,9 +51535,17 @@
             "type": "boolean",
             "description": "The steps of a finished request are shown at the top of its answer."
           },
+          "together": {
+            "type": "boolean",
+            "description": "Their requests see each other, tell each other what they found, wait for one another and hand work over."
+          },
           "topics": {
             "type": "string",
             "description": "Whether requests are filed under topics by themselves: `instance` (as the instance does), `auto`,\n`propose` or `off`."
+          },
+          "urgent": {
+            "type": "string",
+            "description": "Which of their requests give way to one they mark as urgent: `all`, `needed` (as few as it takes for it\nto start at once) or `off` (no request is urgent)."
           }
         }
       },
@@ -54508,6 +54628,7 @@
           "cost_micros",
           "spent_micros",
           "worked_min",
+          "urgent",
           "rounds",
           "conclude",
           "last_seq",
@@ -54589,6 +54710,28 @@
               "null"
             ],
             "format": "date-time"
+          },
+          "gives_way_to": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/OtherRequestDto",
+                "description": "It is paused, or about to be, to let an urgent request go first, and goes on by itself after it."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "handed_by": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/OtherRequestDto",
+                "description": "The request that handed this one over: its words are the assistant's."
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "id": {
             "type": "string",
@@ -54720,11 +54863,26 @@
             "type": "integer",
             "format": "int64"
           },
+          "urgent": {
+            "type": "boolean",
+            "description": "The person's other requests give way to it."
+          },
           "waits": {
             "oneOf": [
               {
                 "$ref": "#/components/schemas/Blocked",
                 "description": "Why it has not started yet, in the answer to `GET /runs/{id}` only (ADR-0142)."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "waits_for": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/OtherRequestDto",
+                "description": "It is paused until this request ends, whose result it needs, and goes on by itself then."
               },
               {
                 "type": "null"
@@ -60260,11 +60418,24 @@
               "null"
             ]
           },
+          "together": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
           "topics": {
             "type": [
               "string",
               "null"
             ]
+          },
+          "urgent": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "`all`, `needed` or `off`."
           }
         }
       },
@@ -60445,6 +60616,17 @@
               "$ref": "#/components/schemas/Release"
             },
             "description": "Releases newer than this one, newest first, from the last verified manifest."
+          }
+        }
+      },
+      "UrgentRequest": {
+        "type": "object",
+        "required": [
+          "urgent"
+        ],
+        "properties": {
+          "urgent": {
+            "type": "boolean"
           }
         }
       },

@@ -1719,6 +1719,7 @@
       "not_automatic": "O Bragnan não pode fazer isto sozinho aqui: siga os passos apresentados.",
       "model_choice_off": "A escolha de um modelo está desativada aqui.",
       "thinking_off": "A opção de escolher quanto o Bragnan pensa está desativada aqui.",
+      "urgent_off": "Os pedidos urgentes estão desativados (O meu Bragnan, Assistente).",
       "model_not_allowed": "Este modelo não pode ser escolhido aqui.",
       "model_unavailable": "O fornecedor deste modelo já não pode ser utilizado.",
       "model_unknown": "Este fornecedor não oferece este modelo.",
@@ -1806,6 +1807,11 @@
     "pausing": "A pausar…",
     "resume": "Retomar",
     "paused": "Pausado. Retome quando estiver pronto.",
+    "resumeNow": "Continuar agora",
+    "givesWay": "Um pedido urgente vai primeiro: “{request}”. Este continua sozinho depois dele.",
+    "givesWayUnnamed": "Um pedido urgente vai primeiro. Este continua sozinho depois dele.",
+    "waitsFor": "Aguarda o resultado de “{request}” e prossegue sozinho.",
+    "waitsForUnnamed": "Aguarda o resultado de outro pedido e prossegue sozinho.",
     "plan": "Plano",
     "planStatus": {
       "pending": "a fazer",
@@ -1984,7 +1990,11 @@
       "file": "Abrir o ficheiro",
       "app": "Abrir a aplicação",
       "api": "Abrir as APIs",
-      "workshop": "Abrir a oficina"
+      "workshop": "Abrir a oficina",
+      "training": "Abrir o treino",
+      "teaching": "Abrir o que aprendeu",
+      "robot": "Abrir o robô",
+      "run": "Abrir o pedido"
     },
     "created": {
       "title": "O que foi criado",
@@ -2846,6 +2856,45 @@
       "forgetAll": "Esquecer tudo",
       "forgetAllConfirm": "{count, plural, one {O Bragnan esquece esta correção. O que corrigiu fica como está.} other {O Bragnan esquece estas {count} correções. O que corrigiu fica como está.}}",
       "more": "Mostrar tudo ({count})"
+    }
+  },
+  "urgent": {
+    "title": "Urgente",
+    "hint": {
+      "all": "Os seus outros pedidos param onde estão e continuam sozinhos depois deste.",
+      "needed": "Alguns dos seus outros pedidos param se este não tiver lugar, e continuam sozinhos depois dele.",
+      "off": "Desativou os pedidos urgentes (O meu Bragnan, Assistente)."
+    },
+    "remove": "Não urgente",
+    "mark": "Marcar como urgente",
+    "unmark": "Já não urgente",
+    "setting": {
+      "title": "Pedidos urgentes",
+      "about": "Quando marca um pedido como urgente, os seus outros pedidos deixam-no ir primeiro: param entre dois passos, mantêm o que fizeram e continuam sozinhos depois de ele estar concluído ou enquanto espera por si.",
+      "label": "Quais param",
+      "all": {
+        "name": "Todos os meus outros pedidos",
+        "about": "O Bragnan trabalha apenas no pedido urgente."
+      },
+      "needed": {
+        "name": "Apenas os necessários",
+        "about": "Param apenas quando não há lugar para o pedido urgente. As automatizações param primeiro."
+      },
+      "off": {
+        "name": "Nenhum: sem pedidos urgentes",
+        "about": "Nenhum pedido pode ser marcado como urgente."
+      }
+    }
+  },
+  "together": {
+    "handedBy": "Repassado por <link>“{request}”</link>",
+    "handedByUnnamed": "Repassado por outro dos seus pedidos",
+    "setting": {
+      "title": "Pedidos que trabalham juntos",
+      "about": "Os seus pedidos podem ver-se, contar uns aos outros o que encontraram, esperar uns pelos outros e repassar um trabalho para um novo pedido. Vê tudo isso nas etapas deles. Pedidos privados permanecem separados.",
+      "label": "Os meus pedidos trabalham juntos",
+      "help": "Desligado: cada pedido trabalha sozinho.",
+      "offHere": "Um administrador desativou isso para todos."
     }
   },
   "tasks": {
@@ -4061,6 +4110,7 @@
     },
     "trigger": {
       "user": "Perguntado por si",
+      "request": "Repassado por outro pedido",
       "automation": "Automação",
       "system": "Sistema",
       "channel": "Aplicação de chat",
@@ -10084,6 +10134,10 @@
       "create_reminder": "Definir um lembrete",
       "create_task": "Criar uma tarefa",
       "delegate": "Delegar uma subtarefa",
+      "other_requests": "Ver os seus outros pedidos",
+      "tell_request": "Mensagem entre pedidos",
+      "wait_for_request": "Aguardar outro pedido",
+      "hand_over": "Repassar trabalho para um novo pedido",
       "delete_task": "Eliminar uma tarefa",
       "drive_delete": "Eliminar de um armazenamento online",
       "drive_list": "Listar um armazenamento online",
@@ -10222,6 +10276,10 @@
       "create_reminder": "Lembra-o de algo num determinado horário, uma vez ou regularmente.",
       "create_task": "Adiciona uma tarefa, com data, prioridade, lista ou lembrete.",
       "delegate": "Atribui uma parte do trabalho a um ajudante, com as mesmas permissões.",
+      "other_requests": "Observa o que os seus outros pedidos estão a fazer ou o que encontraram.",
+      "tell_request": "Diz a outro dos seus pedidos algo que ele precisa.",
+      "wait_for_request": "Aguarda outro dos seus pedidos terminar e então usa o resultado.",
+      "hand_over": "Inicia um novo pedido para um trabalho, com o seu próprio cartão.",
       "delete_task": "Elimina uma tarefa e suas subtarefas permanentemente.",
       "drive_delete": "Elimina um ficheiro ou pasta de um armazenamento online; pergunta sempre antes.",
       "drive_list": "Mostra os seus armazenamentos online ligados e o que as suas pastas contêm.",
@@ -10360,6 +10418,10 @@
       "create_reminder": "Lembra-o de algo na hora que fornecer, uma vez ou todos os dias, dias úteis, semanas ou meses. Chega em Lembretes, e no seu telemóvel e chats quando estiverem ligados.",
       "create_task": "Adiciona uma tarefa para si, com notas, uma data, uma prioridade, uma lista, etiquetas, um lembrete ou uma tarefa pai. Uma tarefa que não solicitou é apenas proposta: aguarda na sua caixa de entrada até a aceitar.",
       "delegate": "Atribui uma parte independente de uma tarefa maior a um auxiliar, para trabalhar nela separadamente. O auxiliar tem as mesmas permissões, nunca mais, e não pode pedir que aprove nada.",
+      "other_requests": "Fornece a lista dos seus pedidos em andamento ou concluídos no último dia: título, o que pediu e onde estão. Lê apenas os seus próprios pedidos, nunca os privados, e não altera nada.",
+      "tell_request": "Adiciona algumas palavras a outro dos seus pedidos em andamento, que as lê antes do próximo passo: algo encontrado, um ficheiro criado, uma decisão que tomou. Vê a mensagem nas etapas de ambos. É apenas informação: não ordena nada, não permite nada que não tenha permitido, e uma palavra-passe ou chave é recusada. Um pedido envia no máximo 10 mensagens.",
+      "wait_for_request": "Pausa este pedido até que outro seu termine, uma hora por padrão e no máximo um dia, e então lê a resposta. Não custa nada enquanto isso, e “Continuar agora” encerra a espera. Dois pedidos nunca esperam um pelo outro.",
+      "hand_over": "Inicia outro dos seus pedidos para um trabalho independente, com o modelo, a profundidade e a urgência que escolheu para este. Tem o seu próprio cartão: acompanha-o, interrompe-o ou responde como qualquer outro, e ele pede as mesmas coisas. Um pedido repassa no máximo 5 trabalhos, um pedido repassado não repassa nada, e um com orçamento próprio mantém o seu trabalho.",
       "delete_task": "Elimina uma tarefa e as suas subtarefas para sempre: não podem ser recuperadas. Marcar uma tarefa como cancelada mantém-na.",
       "drive_delete": "Elimina um ficheiro ou uma pasta de uma unidade ligada. Google Drive, OneDrive e Dropbox mantêm-no no lixo; WebDAV, Nextcloud e S3 eliminam-no para sempre. Pergunta-lhe sempre.",
       "drive_list": "Lista as unidades que ligou (Google Drive, OneDrive, Dropbox, WebDAV ou Nextcloud, S3) e o que as suas pastas contêm: nomes e tamanhos, não o conteúdo dos ficheiros.",
@@ -11317,6 +11379,12 @@
         "build_cpusHint": "A que velocidade uma aplicação é compilada.",
         "build_work_mb": "Espaço em disco de uma compilação",
         "build_work_mbHint": "Esvaziado quando a compilação termina."
+      },
+      "feature_requests_together": {
+        "name": "Pedidos que trabalham juntos",
+        "about": "Os pedidos de uma pessoa veem-se, contam uns aos outros o que encontraram, esperam uns pelos outros e repassam trabalho para um novo pedido. Nunca de uma pessoa para outra, e nunca com pedidos privados.",
+        "value_on": "Ativado: cada pessoa pode desativar para os seus próprios pedidos",
+        "value_off": "Desativado: cada pedido trabalha sozinho"
       },
       "feature_openai_api": {
         "name": "Outros programas falam com o Bragnan como se fosse um modelo",

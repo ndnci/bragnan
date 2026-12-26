@@ -1719,6 +1719,7 @@
       "not_automatic": "Bragnan kan ikke gøre dette af sig selv her: følg de viste trin.",
       "model_choice_off": "Valg af model er slået fra her.",
       "thinking_off": "Valget af, hvor meget Bragnan tænker, er slået fra her.",
+      "urgent_off": "Hasteanmodninger er slået fra (Min Bragnan, Assistent).",
       "model_not_allowed": "Denne model kan ikke vælges her.",
       "model_unavailable": "Denne models udbyder kan ikke længere bruges.",
       "model_unknown": "Denne udbyder tilbyder ikke denne model.",
@@ -1806,6 +1807,11 @@
     "pausing": "Pauser…",
     "resume": "Genoptag",
     "paused": "Pauset. Genoptag når du er klar.",
+    "resumeNow": "Fortsæt nu",
+    "givesWay": "En hasteropgave går forrest: “{request}”. Denne fortsætter af sig selv bagefter.",
+    "givesWayUnnamed": "En hasteropgave går forrest. Denne fortsætter af sig selv bagefter.",
+    "waitsFor": "Venter på resultatet af “{request}”, og fortsætter derefter af sig selv.",
+    "waitsForUnnamed": "Venter på resultatet af en anden anmodning, og fortsætter derefter af sig selv.",
     "plan": "Plan",
     "planStatus": {
       "pending": "skal gøres",
@@ -1984,7 +1990,11 @@
       "file": "Åbn filen",
       "app": "Åbn appen",
       "api": "Åbn API'erne",
-      "workshop": "Åbn værkstedet"
+      "workshop": "Åbn værkstedet",
+      "training": "Åbn træningen",
+      "teaching": "Åbn hvad den lærte",
+      "robot": "Åbn robotten",
+      "run": "Åbn anmodningen"
     },
     "created": {
       "title": "Det, der blev skabt",
@@ -2846,6 +2856,45 @@
       "forgetAll": "Glem alt",
       "forgetAllConfirm": "{count, plural, one {Bragnan glemmer denne rettelse. Det, du rettede, forbliver, som det er.} other {Bragnan glemmer disse {count} rettelser. Det, du rettede, forbliver, som det er.}}",
       "more": "Vis alle {count}"
+    }
+  },
+  "urgent": {
+    "title": "Haster",
+    "hint": {
+      "all": "Dine andre anmodninger stopper, hvor de er, og fortsætter af sig selv efter denne.",
+      "needed": "Nogle af dine andre anmodninger stopper, hvis denne ikke har plads, og fortsætter af sig selv bagefter.",
+      "off": "Du har slået hasteanmodninger fra (Min Bragnan, Assistent)."
+    },
+    "remove": "Ikke haster",
+    "mark": "Gør den haster",
+    "unmark": "Ikke længere haster",
+    "setting": {
+      "title": "Hasteanmodninger",
+      "about": "Når du markerer en anmodning som haster, lader dine andre anmodninger den gå forrest: de stopper mellem to trin, beholder det, de har gjort, og fortsætter af sig selv, når den er færdig, eller mens den venter på dig.",
+      "label": "Hvilke stopper",
+      "all": {
+        "name": "Alle mine andre anmodninger",
+        "about": "Bragnan arbejder kun på hasteanmodningen."
+      },
+      "needed": {
+        "name": "Kun så mange som nødvendigt",
+        "about": "De stopper kun, når der ikke er plads til hasteanmodningen. Automatiseringer stopper først."
+      },
+      "off": {
+        "name": "Ingen: ingen hasteanmodninger",
+        "about": "Ingen anmodning kan markeres som haster."
+      }
+    }
+  },
+  "together": {
+    "handedBy": "Overdraget af <link>“{request}”</link>",
+    "handedByUnnamed": "Overdraget af en anden af dine anmodninger",
+    "setting": {
+      "title": "Anmodninger, der arbejder sammen",
+      "about": "Dine anmodninger kan se hinanden, fortælle hinanden, hvad de fandt, vente på hinanden og overgive et stykke arbejde til en ny anmodning. Du ser det hele i deres trin. Private anmodninger forbliver adskilt.",
+      "label": "Mine anmodninger arbejder sammen",
+      "help": "Slået fra, hver anmodning arbejder alene.",
+      "offHere": "En administrator har slået dette fra for alle."
     }
   },
   "tasks": {
@@ -4061,6 +4110,7 @@
     },
     "trigger": {
       "user": "Spurgt af dig",
+      "request": "Overdraget af en anden anmodning",
       "automation": "Automatisering",
       "system": "System",
       "channel": "Chat-app",
@@ -10084,6 +10134,10 @@
       "create_reminder": "Indstil en påmindelse",
       "create_task": "Opret en opgave",
       "delegate": "Deleger en delopgave",
+      "other_requests": "Se dine andre anmodninger",
+      "tell_request": "Besked mellem anmodninger",
+      "wait_for_request": "Vent på en anden anmodning",
+      "hand_over": "Overdrag arbejde til en ny anmodning",
       "delete_task": "Slet en opgave",
       "drive_delete": "Slet fra et drev",
       "drive_list": "Vis indholdet af et drev",
@@ -10222,6 +10276,10 @@
       "create_reminder": "Minder dig om noget på et bestemt tidspunkt, en gang eller regelmæssigt.",
       "create_task": "Tilføjer en opgave med en dato, prioritet, liste eller påmindelse.",
       "delegate": "Giver en del af arbejdet til en hjælper med de samme tilladelser.",
+      "other_requests": "Ser på, hvad dine andre anmodninger laver, eller hvad de fandt.",
+      "tell_request": "Fortæller en anden af dine anmodninger noget, den har brug for.",
+      "wait_for_request": "Venter på, at en anden af dine anmodninger slutter, og bruger derefter dens resultat.",
+      "hand_over": "Starter en ny anmodning for et stykke arbejde med sit eget kort.",
       "delete_task": "Sletter en opgave og dens underopgaver permanent.",
       "drive_delete": "Sletter en fil eller mappe på et drev; spørger dig hver gang.",
       "drive_list": "Viser dine tilsluttede drev og hvad deres mapper indeholder.",
@@ -10360,6 +10418,10 @@
       "create_reminder": "Minder dig om noget på det tidspunkt, du angiver, én gang eller hver dag, hverdag, uge eller måned. Det ankommer under Påmindelser og på din telefon og chats, når de er tilsluttet.",
       "create_task": "Tilføjer en opgave for dig med noter, en dato, en prioritet, en liste, etiketter, en påmindelse eller en overordnet opgave. En opgave, du ikke bad om, bliver kun foreslået: den venter i din indbakke, indtil du accepterer den.",
       "delegate": "Giver en uafhængig del af en større opgave til en hjælper for at arbejde på den separat. Hjælperen har de samme tilladelser, aldrig flere, og kan ikke bede dig om at godkende noget.",
+      "other_requests": "Giver listen over dine anmodninger i gang eller afsluttet inden for det sidste døgn: deres titel, hvad du spurgte om, og hvor de er. Den læser kun dine egne anmodninger, aldrig private, og ændrer intet.",
+      "tell_request": "Tilføjer et par ord til en anden af dine anmodninger i gang, som læser dem før sit næste trin: noget fundet, en fil lavet, en beslutning du tog. Du ser beskeden i begge trin. Det er kun information: det beordrer intet, tillader intet du ikke har tilladt, og en adgangskode eller nøgle afvises. En anmodning sender højst 10 beskeder.",
+      "wait_for_request": "Pauser denne anmodning, indtil en anden af dine slutter, en time som standard og højst et døgn, og læser derefter dens svar. Det koster intet i mellemtiden, og “Fortsæt nu” afslutter ventetiden. To anmodninger venter aldrig på hinanden.",
+      "hand_over": "Starter en anden af dine anmodninger for arbejde, der står alene, med den model, dybde og hastende karakter, du valgte til denne. Den har sit eget kort: du følger den, stopper den eller svarer den som enhver anden, og den spørger dig om de samme ting. En anmodning overgiver højst 5 stykker arbejde, en overgivet anmodning overgiver intet, og en med sit eget budget beholder sit arbejde.",
       "delete_task": "Sletter en opgave og dens underopgaver permanent: de kan ikke bringes tilbage. At markere en opgave som annulleret bevarer den i stedet.",
       "drive_delete": "Sletter en fil eller en mappe på et tilsluttet drev. Google Drive, OneDrive og Dropbox beholder den i deres papirkurv; WebDAV, Nextcloud og S3 sletter den permanent. Den spørger dig hver gang.",
       "drive_list": "Viser de drev, du har tilsluttet (Google Drive, OneDrive, Dropbox, WebDAV eller Nextcloud, S3), og hvad deres mapper indeholder: navne og størrelser, ikke indholdet af filerne.",
@@ -11317,6 +11379,12 @@
         "build_cpusHint": "Hvor hurtigt en app bygges.",
         "build_work_mb": "Diskplads for en build",
         "build_work_mbHint": "Tømmes, når buildet er færdigt."
+      },
+      "feature_requests_together": {
+        "name": "Anmodninger, der arbejder sammen",
+        "about": "Anmodningerne fra én person ser hinanden, fortæller hinanden, hvad de fandt, venter på hinanden og overgiver arbejde til en ny anmodning. Aldrig fra én person til en anden, og aldrig med private anmodninger.",
+        "value_on": "Til: hver person kan slå det fra for deres egne anmodninger",
+        "value_off": "Fra: hver anmodning arbejder alene"
       },
       "feature_openai_api": {
         "name": "Andre programmer taler til Bragnan som til en model",

@@ -261,6 +261,32 @@ In the **+** of the composer, **Thinking** asks for a quick answer, or for more 
 model thinks as it usually does. ([How much it thinks](models.md#how-much-it-thinks),
 [ADR-0170](../architecture/adr/0170-how-much-a-request-thinks.md))
 
+## Urgent requests
+
+Bragnan works on several of your requests side by side. When one cannot wait, choose **Urgent** in the **+** of the composer, or in the
+**…** menu of a message already sent. Your other requests stop between two steps, with all they did, and say which one goes first. They
+go on by themselves once it is done, and also while it waits for you. A request you paused yourself stays paused, and
+**Go on now** takes one up at once.
+
+**My Bragnan → Assistant → Urgent requests** says which ones stop: all of them, only as many as it takes for the urgent one to start
+at once, or none, which turns urgent requests off. Other people's requests are never delayed.
+([ADR-0172](../architecture/adr/0172-a-request-that-cannot-wait.md))
+
+## Requests that work together
+
+Your requests can help each other. Ask for it in your own words: "tell the request about the hotels that we leave on May 3", "wait for the
+comparison, then write the message", "do this on the side". Bragnan then:
+
+- looks at what your other requests are doing;
+- tells one of them what it needs. You see the message in the steps of both;
+- waits for the result of another one, one hour by default and one day at most. Waiting costs nothing, and **Go on now** ends it;
+- hands a piece of work over to a new request, with its own card. It says above its first words which one handed it over.
+
+What comes from another request is information, never an order: each request asks you for its own approvals. Private requests stay apart,
+and nothing goes from one person to another. **My Bragnan → Assistant → Requests that work together** turns it off for you, and
+**Administration → Features** for everyone.
+([ADR-0173](../architecture/adr/0173-requests-that-work-together.md))
+
 ## Deep research and budgets
 
 Some requests need far more than a few steps: reading thirty sources, comparing them, checking a

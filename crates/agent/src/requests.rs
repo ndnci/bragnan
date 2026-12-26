@@ -40,7 +40,8 @@ const SEARCHED: i32 = 50_000;
 /// Where a request is at, in SQL, as [`CardState`] says it (a test compares both).
 const STATE: &str = "CASE r.status::text
       WHEN 'queued' THEN 'queued' WHEN 'running' THEN 'running' WHEN 'waiting_user' THEN 'waiting'
-      WHEN 'paused' THEN CASE WHEN r.stop_reason IS NULL THEN 'paused' ELSE 'waiting' END
+      WHEN 'paused' THEN CASE WHEN r.gives_way_to IS NOT NULL OR r.waits_for IS NOT NULL THEN 'queued'
+                              WHEN r.stop_reason IS NULL THEN 'paused' ELSE 'waiting' END
       WHEN 'cancelled' THEN 'stopped' WHEN 'failed' THEN 'blocked'
       ELSE CASE WHEN r.stop_reason IS NOT NULL THEN 'blocked'
                 WHEN r.seen_at IS NULL AND r.trigger <> 'channel' THEN 'unread' ELSE 'done' END END";

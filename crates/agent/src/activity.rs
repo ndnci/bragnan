@@ -40,6 +40,12 @@ pub struct RunSummary {
     /// Approvals waiting for an answer.
     pub pending_approvals: i64,
     pub pause_requested: bool,
+    /// The person's other requests give way to it (ADR-0172).
+    pub urgent: bool,
+    /// It stops to let an urgent request go first, and goes on by itself after it.
+    pub gives_way: bool,
+    /// The request that handed it over (ADR-0173).
+    pub handed_by: Option<Uuid>,
     pub cancel_requested: bool,
     pub error_code: Option<String>,
     pub error_message: Option<String>,
@@ -63,7 +69,8 @@ const SUMMARY: &str = "SELECT r.id, r.parent_run_id, r.status::text AS status,
     (SELECT count(*) FROM run_steps s WHERE s.run_id = r.id) AS steps,
     (SELECT count(*) FROM runs x WHERE x.parent_run_id = r.id) AS helpers,
     (SELECT count(*) FROM approvals p WHERE p.run_id = r.id AND p.status = 'pending') AS pending_approvals,
-    r.pause_requested, r.cancel_requested, r.error_code, r.error_message, r.stop_reason,
+    r.pause_requested, r.urgent, (r.gives_way_to IS NOT NULL OR r.waits_for IS NOT NULL) AS gives_way, r.handed_by,
+    r.cancel_requested, r.error_code, r.error_message, r.stop_reason,
     r.created_at, r.started_at, r.finished_at
     FROM runs r LEFT JOIN messages m ON m.id = r.input_message_id
     LEFT JOIN automations a ON a.id = r.automation_id";

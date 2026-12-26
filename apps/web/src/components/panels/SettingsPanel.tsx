@@ -64,6 +64,8 @@ import { ImportSettings } from "./ImportSettings";
 import { BriefSettings } from "./BriefSettings";
 import { LearningSettings } from "./LearningSettings";
 import { CorrectionsSettings } from "./CorrectionsSettings";
+import { TogetherSettings } from "./TogetherSettings";
+import { UrgentSettings } from "./UrgentSettings";
 import { TopicsFiling } from "./TopicsFiling";
 import { LocalModelsSettings } from "./LocalModelsSettings";
 import { ApisSettings } from "./ApisSettings";
@@ -432,6 +434,8 @@ function Agent() {
     <div className="flex flex-col gap-4">
       <GuideAndSetup />
       <TopicsFiling />
+      <UrgentSettings />
+      <TogetherSettings />
       <CorrectionsSettings />
       <LearningSettings />
       <BrowserSites />

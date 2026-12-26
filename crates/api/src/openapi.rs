@@ -378,6 +378,7 @@ use crate::{error, routes};
         routes::runs::cancel,
         routes::runs::pause,
         routes::runs::resume,
+        routes::runs::set_urgent,
         routes::runs::retry,
         routes::runs::delete,
         routes::runs::conclude,
