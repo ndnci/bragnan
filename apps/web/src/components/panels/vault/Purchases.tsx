@@ -13,6 +13,7 @@ import {
   type PurchaseRule,
 } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
+import { useSure } from "@/lib/useSure";
 import { InfoBadge } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { useNotify } from "../ui";
@@ -90,6 +91,7 @@ function RuleRow({ rule }: { rule: PurchaseRule }) {
   const t = useTranslations("vault.purchases");
   const format = useFormatter();
   const notify = useNotify();
+  const sure = useSure();
   const remove = useDeletePurchaseRule();
   const expired = rule.expires_at != null && new Date(rule.expires_at) <= new Date();
   return (
@@ -124,7 +126,11 @@ function RuleRow({ rule }: { rule: PurchaseRule }) {
             size="sm"
             aria-label={t("deleteRule", { merchant: rule.merchant })}
             loading={remove.isPending}
-            onClick={() => remove.mutate(rule.id, { onError: notify.error })}
+            onClick={() =>
+              void sure("purchaseRule", { merchant: rule.merchant }, () =>
+                remove.mutate(rule.id, { onError: notify.error }),
+              )
+            }
           >
             <IconTrash size={14} aria-hidden="true" />
           </ActionIcon>

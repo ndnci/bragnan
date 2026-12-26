@@ -24,6 +24,11 @@ its Conventional Commits.
 - **Matrix: a room that somebody else joined is no longer read.** After a third person joined a room linked to your Bragnan, what they wrote
   there could be taken for yours. Bragnan now asks who is in the room each time a message arrives.
 
+### Asked first
+- **Bragnan asks before doing what one click does not undo**, and says what will happen: forget a memory, a document or a topic with all it holds,
+  revoke a key or a link, remove someone from a space, close a virtual card, disconnect a service, stop a long job, and some forty others.
+  What is undone in one click still happens at once.
+
 ### Models that end
 - **Bragnan sees by itself that a model is about to stop.** It reads the list of each of your services again every day. The lists where
   you choose a model say “Its service stops it on…”, and Bragnan no longer picks such a model by itself.

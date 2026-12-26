@@ -26,6 +26,7 @@ import {
 } from "@/lib/api";
 import { useRelativeTime } from "@/lib/time";
 import { usePanelRoute, useUi } from "@/lib/store";
+import { useSure } from "@/lib/useSure";
 import { DisabledReason, Fact, InfoBadge, SubmitButton } from "../../Explain";
 import { Card, Empty, useNotify, ListSkeleton } from "../ui";
 import { Select } from "../../Select";
@@ -116,6 +117,7 @@ function TopicRow({
   const t = useTranslations("memory");
   const ago = useRelativeTime();
   const update = useUpdateContext();
+  const sure = useSure();
   const forget = useForgetContext();
   const notify = useNotify();
   const [renaming, setRenaming] = useState<string | null>(null);
@@ -211,7 +213,11 @@ function TopicRow({
               color="red"
               aria-label={t("actions.forget")}
               loading={forget.isPending}
-              onClick={() => forget.mutate({ id: c.id, with_messages: false }, { onError: notify.error })}
+              onClick={() =>
+                void sure("topic", { name: c.title }, () =>
+                  forget.mutate({ id: c.id, with_messages: false }, { onError: notify.error }),
+                )
+              }
             >
               <IconTrash size={16} />
             </ActionIcon>

@@ -28,6 +28,7 @@ import {
   removeBlocked,
 } from "@/lib/embeddingModels";
 import { fieldErrors } from "@/lib/errors";
+import { useSure } from "@/lib/useSure";
 import { ProviderMark } from "../ProviderMark";
 import { DisabledReason, InfoBadge, SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
@@ -209,6 +210,7 @@ function ModelRow({ s, model }: { s: Settings; model: Model }) {
   const fail = useFail();
   const notify = useNotify();
   const install = useInstallEmbeddingModel();
+  const sure = useSure();
   const cancel = useCancelEmbeddingModel();
   const remove = useRemoveEmbeddingModel();
   const save = useSetEmbeddingSettings();
@@ -312,7 +314,9 @@ function ModelRow({ s, model }: { s: Settings; model: Model }) {
               size="compact-sm"
               variant="default"
               loading={cancel.isPending}
-              onClick={() => cancel.mutate(model.id, { onError: fail })}
+              onClick={() =>
+                void sure("download", { name: model.name }, () => cancel.mutate(model.id, { onError: fail }))
+              }
             >
               {t("cancel")}
             </Button>
