@@ -110,38 +110,40 @@ Quraşdırıcı domeni soruşur, maşını yoxlayır, Docker yoxdursa onu quraş
 
 İstirahət halında dörd xidmət birlikdə təxminən 150 MiB yaddaş istifadə edir; istirahət və yük altında ölçmələr üçün [Resurs istifadəsi](docs/operations/resources.md) bölməsinə baxın.
 
-<!-- from 404e9eb7a8f8 -->
-## Başqa bir köməkçidən köçmək
+<!-- from a79f434873e9 -->
+## Başqa bir köməkçidən köçmə
 
-Başqa yerdə qurduğunuz hər şey sizinlə gəlir: söhbətlər, yaddaş, təlimatlar, bacarıqlar, avtomatlaşdırmalar, tapşırıqlar, fayllar və açarlar.
+Başqa yerdə qurduqlarınız sizinlə gəlir: söhbətlər, yaddaş, təlimatlar, bacarıqlar, avtomatlaşdırmalar, tapşırıqlar, fayllar və açarlar.
 
-1. Bragnan-a digər köməkçinin ixrac etdiyi faylı verin və ya ona SSH vasitəsilə serverinizdən qovluğu gətirməsinə icazə verin.
-2. Məlumatların hansı köməkçidən gəldiyini özü tanıyır və nə tapdığını, hər şeyin hara gedəcəyini göstərir.
-3. İstəmədiyiniz şeylərin işarəsini silin, sonra **İdxal** düyməsini basın.
+1. Bragnana digər köməkçinin ixrac etdiyi faylı verin və ya ona SSH vasitəsilə serverinizdən qovluğu gətirməsinə icazə verin.
+   O, həmçinin hər şeyi özbaşına edə bilər: köhnə köməkçini tapar, malik olduqlarını gətirər, yoxlayar və onu dayandırmağı təklif edər.
+2. O, özbaşına hansı köməkçidən gəldiyini görür və tapdıqlarını, hər şeyin hara gedəcəyini göstərir.
+3. İstəmədiklərinizin işarəsini silin, sonra **İdxal** düyməsini basın.
 
-O, 24 köməkçinin məlumatlarını oxuyur: **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, Gemini**, Grok, DeepSeek, Mistral, Perplexity,
+O, 24 növünü oxuyur: **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, Gemini**, Grok, DeepSeek, Mistral, Perplexity,
 OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan və
-Chatbox. Mövcud məlumatlarınız idxaldan dərhal əvvəl yedəklənir, idxal geri alına bilər və avtomatlaşdırmalar dayandırılmış vəziyyətdə gəlir. Orijinal arxiv siz onu silənə qədər şifrələnmiş şəkildə saxlanılır. [Bələdçi](docs/guide/import-from-another-assistant.md) hər birindən faylın necə alınacağını və bəzilərinin ora nəyi daxil etmədiyini izah edir.
+Chatbox. Sahib olduqlarınız az öncə ehtiyat nüsxələnir, idxal geri alına bilər və avtomatlaşdırmalar dayandırılmış halda gəlir. Orijinal arxiv şifrələnmiş şəkildə siz onu silənə qədər saxlanılır. [Təlimat](docs/guide/import-from-another-assistant.md) hər birindən faylı necə əldə edəcəyinizi və bəzilərinin nələri buraxdıqlarını izah edir.
 
-<!-- from 1f497189a5c1 -->
+<!-- from 06c2e9ef8575 -->
 ## Nə edir
 
-- **Gördüyünüz yaddaş.** Öyrəndikləri mövzular və layihələr altında, haradan gəldiyi ilə birlikdə qeyd olunur. Siz onu düzəldə, ixrac edə və ya unutdura bilərsiniz; şəxsi rejim onun öyrənməsini dayandırır.
-- **Təsdiqlə iş.** Lövhə və təqvimlə tapşırıqlar, cədvəl üzrə, hadisələrə və ya imzalanmış webhook-lara əsaslanan avtomatlaşdırmalar, poçt hesabları, versiyalı fayllar, paylaşma linkləri və mətn/kod redaktoru. Xaricə təsiri olan hər şey (göndərmə, silmə, xərcləmə) qərarınızı gözləyir.
-- **İstənilən model, real büdcələr.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, OpenRouter və Vercel AI Gateway kimi şlüzlər, onlarla açıq model hostu, istənilən OpenAI-uyğun server və ya Ollama. Modellər arasında ehtiyat variantlar, sizin təyin etdiyiniz qiymətlər və hər zəngdən əvvəl verilənlər bazasında yoxlanılan xərc limitləri.
-- **Özünüzün təlim verdiyiniz modellər.** Cədvəllərinizdən birində kiçik bir model, əvvəlcə təxmindən daha yaxşı işləyib‑işləmədiyini söyləyir; sizin düzəltdiyiniz nümunələrdən bir tapşırığı öyrənən dil modeli; simulyasiyada yeriməyi öyrənən robot. Hər üçü ekrandan və ya soruşmaqla.
-- **Və ya öz avadanlığınızdakı modellər.** Bir düymə ilə administrator serverdə işləyən modelləri endirir: mətn, şəkil, video, musiqi, nitq. Hər biri maşınınızın onu işlədə biləcəyini söyləyir. İstəyə bağlıdır və siz istəyənə qədər mövcud deyil.
-- **Hər addım görünür.** Hər sorğu bir işləmədir, addımları canlı yayımlanır və Fəaliyyətdə qalır, xəritə və ya zaman xətti şəklində, hər birinin modeli, tokenləri və dəyəri ilə.
-- **Bir anbar.** Girişlər, API açarları, qeydlər və birdəfəlik kodlar, instansiyanın açarı ilə şifrələnir, köməkçi tərəfindən sirri heç vaxt göstərməyən bir vasitəçi vasitəsilə istifadə olunur.
-- **Bir qum qutusu və brauzer.** Kod məhdud konteynerlərdə işləyir; brauzer də orada işləyir və siz canlı görüntüdən nəzarəti ələ alıb daxil ola bilərsiniz.
-- **Tətbiqlər və MCP.** İmzalanmış WebAssembly tətbiqləri, nəzərdən keçirilmiş icazələr və reyestrlər, bir Rust SDK, köməkçinin sizin üçün yazdığı və sınadığı tətbiqlər, və HTTP və ya stdio üzərindən MCP serverləri.
-- **Görə və istifadə edə biləcəyiniz cavablar.** Kartda düzülmüş, qrafiklər, cədvəllər, xəritələr, diaqramlar, həmçinin bir basışla cavab verən sürüşdürmələr, formalar və seçimlər. Bir hissə, robot və ya simulyasiya edilmiş hərəkət 3D‑də göstərilir, döndərmək və təkrar oynatmaq üçün. Eyni anda bir neçə şey soruşun: hər mövzunun sferanın yanında öz kartı var.
-- **Özünü tanıyır.** Bragnan'ın nə edə biləcəyini soruşun: nəyin hazır olduğunu, nəyin söndüyünü və onu necə əldə edəcəyini söyləyir və cavabları tətbiqin ekranlarına keçid verir. Administratorlar soruşaraq parametrləri dəyişir.
-- **İşindən öyrənir.** Çətin bir sorğudan sonra işə yarayanı bacarıq kimi saxlayır və onu səhvə aparan bacarığı düzəldir. Dəyişikliklər özlüyündə tətbiq olunur və ya sizi gözləyir, seçdiyiniz kimi, və istənilən əvvəlki mətn geri qaytarıla bilər.
-- **Dərin araşdırma, büdcə daxilində.** İnternetdə və elmi məqalələrdə axtarış edir, PDF və ofis sənədlərini oxuyur, yan‑yana köməkçilər göndərir və yol boyu hesabat verir; hər sorğunun öz büdcəsi və vaxtı ola bilər, işləyərkən dəyişdirilə bilər. Elm dəstləri (məlumat, R, CAD, kimya, biologiya…) onun emalatxanasına bir sahənin alətlərini verir.
-- **Rollar və muxtariyyət.** Rollar hər bir şəxsin nə edə və xərcləyə biləcəyini söyləyir; üç rejim, ehtiyatlıdan sərbəstə qədər, köməkçinin soruşmadan nə qədər edə biləcəyini təyin edir və hər şey tənzimlənə bilər.
-- **Harada olsanız da.** Veb tətbiq, telefon tətbiqi, brauzer genişləndirməsi və terminalınız üçün bir əmr, birbaşa instansiyanıza qoşulur; 22 söhbət tətbiqi, Telegram, WhatsApp, Signal, Slack, Teams və Matrix‑dən IRC, XMPP, LINE, Zalo, Feishu və DingTalk‑a qədər; ntfy, Gotify, Pushover və ya sizin imzalanmış webhook‑unuzda bildirişlər; brauzerdə və ya serverdə səs. 22 dildə, İngilis dilindən Ərəb, Çin və Ukrayna dillərinə qədər.
-- **İşə salınmaq üçün qurulmuşdur.** Sağlamlıq mərkəzi, statistika, Prometheus metrikaları, imzalanmış yeniləmə bildirişləri, şifrələnmiş ehtiyat nüsxələri və təhlükəsiz bərpalar.
+- **Gördüyünüz yaddaş.** Öyrəndikləri mövzular və layihələr altında, mənbəyi ilə birlikdə saxlanılır. Siz düzəldir, ixrac edir və ya unutdurursunuz; şəxsi rejim onun öyrənməsini dayandırır.
+- **Təsdiqlə iş.** Lövhə və təqvimlə tapşırıqlar, cədvəl üzrə, hadisələrə görə və ya imzalanmış webhook-lar vasitəsilə avtomatlaşdırmalar, poçt hesabları, versiyalı fayllar, paylaşma linkləri və mətn/kod redaktoru. Xarici təsir göstərən hər şey (göndərmə, silmə, xərcləmə) qərarınızı gözləyir.
+- **Öz cədvəlləriniz.** İş müraciətləri, potensial müştərilər, stok, xərclər: seçdiyiniz sütunlar, cədvəl, kartlar, təqvim və ya diaqram kimi göstərilir. Köməkçi və avtomatlaşdırmalarınız onları doldurur, içində sayar və eyni şeyi iki dəfə əlavə etmir. CSV və Excel faylları, Notion və Airtable ixracatları daxil olur.
+- **İstənilən model, real büdcələr.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, OpenRouter və Vercel AI Gateway kimi şlüzlər, açıq modellərin onlarla hostu, OpenAI-uyğumlu hər hansı server və ya Ollama. Modellər arasında yedəkləmə, təyin etdiyiniz qiymətlər və hər sorğudan əvvəl verilənlər bazasında yoxlanılan xərc limitləri.
+- **Özünüzün təlim keçdiyi modellər.** Cədvəllərinizdən birində kiçik bir model – ilk olaraq təxmindən yaxşı işlədiyini söyləyir; düzəltdiyiniz nümunələrdən bir tapşırıq öyrənmiş dil modeli; simulyasiyada yeriməyi öyrənən robot. Hər üçü ekrandan və ya sorğu ilə.
+- **Və ya öz avadanlığınızda modellər.** Bir düymə ilə administrator serverdə işləyən modelləri endirir: mətn, şəkil, video, musiqi, səs. Hər biri maşınınızın onu işlədə biləcəyini söyləyir. İstəyə qədər seçimlidir və yoxdur.
+- **Hər addım görünür.** Hər sorğu, addımları canlı axın edən və Fəaliyyətdə qalan bir işləmədir – xəritə və ya zaman xətti kimi, hər birinin modeli, tokenləri və dəyəri ilə.
+- **Bir seyf.** Girişlər, API açarları, qeydlər və birdəfəlik kodlar, nüsxənin açarı ilə şifrələnir, köməkçi tərəfindən sirri heç vaxt göstərməyən vasitəçi ilə istifadə olunur.
+- **Qum qutusu və brauzer.** Kod kilidlənmiş konteynerlərdə işləyir; brauzer də orada işləyir və siz canlı görünüşdən onu ələ keçirib daxil ola bilərsiniz.
+- **Tətbiqlər və MCP.** İmzalanmış WebAssembly tətbiqləri, nəzərdən keçirilmiş icazələr və registrlər, bir Rust SDK, köməkçinin sizin üçün yazdığı və sınaqdan keçirdiyi tətbiqlər, HTTP və ya stdio üzərindən MCP serverləri.
+- **Görə və istifadə edə biləcəyiniz cavablar.** Kartda düzülmüş, diaqramlar, cədvəllər, xəritələr və qrafiklərlə, sürgülər, formalar və seçimlərlə – bir düyməyə basmaqla cavablanır. Bir hissə, bir robot və ya simulyasiya edilmiş hərəkət 3D-də göstərilir, döndərmək və geri oxutmaq üçün. Eyni anda bir neçə şey soruşun: hər mövzunun sferanın yanında öz kartı var.
+- **Özünü tanıyır.** Bragnan nə edə bilər deyə soruşun: nəyin hazır olduğunu, nəyin söndürüldüyünü və onu necə əldə edəcəyini söyləyir və cavabları tətbiqin ekranlarına keçidlər verir. Administratorlar soruşaraq parametrləri dəyişirlər.
+- **İşindən öyrənir.** Çətin bir sorğudan sonra işləyən şeyi bacarıq kimi saxlayır və onu səhv istiqamətə yönəldən bacarığı düzəldir. Dəyişikliklər seçiminizə görə öz-özünə tətbiq olunur və ya sizi gözləyir; istənilən əvvəlki mətn geri qaytarıla bilər.
+- **Dərin araşdırma, büdcə daxilində.** İnternetdə və elmi məqalələrdə axtarır, PDF və ofis sənədlərini oxuyur, yan-yana köməkçilər göndərir və yol boyu hesabat verir; hər sorğunun öz büdcəsi və vaxtı ola bilər, işləyərkən dəyişdirilə bilər. Elm dəstləri (məlumat, R, CAD, kimya, biologiya…) onun emalatxanasına bir sahənin alətlərini verir.
+- **Rollar və muxtariyyət.** Rollar hər kəsin nə edə biləcəyini və nə qədər xərcləyəcəyini söyləyir; ehtiyatlıdan sərbəstə üç rejim köməkçinin soruşmadan nə qədər edə biləcəyini təyin edir və hər şey tənzimlənə bilər.
+- **Harada olsanız da.** Veb tətbiq, telefon tətbiqi, brauzer uzantısı və terminalınız üçün bir əmr – birbaşa nüsxənizə qoşulur; 22 söhbət tətbiqi: Telegram, WhatsApp, Signal, Slack, Teams və Matrix-dən IRC, XMPP, LINE, Zalo, Feishu və DingTalk-a qədər; ntfy, Gotify, Pushover və ya öz imzalanmış webhook-unuzda bildirişlər; brauzerdə və ya serverdə səs. 22 dildə – İngilis dilindən Ərəb, Çin və Ukrayna dilinə.
+- **İşlədilmək üçün qurulub.** Sağlamlıq mərkəzi, statistikalar, Prometheus metrikası, imzalanmış yeniləmə bildirişləri, şifrələnmiş ehtiyat nüsxələr və təhlükəsiz bərpalar.
 
 <!-- from 7837a3e6d809 -->
 ## Ekran Görüntüləri
@@ -211,16 +213,16 @@ Qalan hər şey isteğe bağlıdır və sonradan ora əlavə edilə bilər: tək
 [`.env.example`](.env.example) faylında təsvir edilmişdir; sirlər fayl kimi də verilə bilər (`*_FILE`). Model
 təminatçıları, gedən e-poçt, büdcələr, saxlama, istifadəçilər və icazələr tətbiq daxilində, administrator tərəfindən təyin edilir.
 
-<!-- from 5fc3ab3cda36 -->
+<!-- from ef17385cf844 -->
 ## API və komanda sətri
 
-Tətbiqin etdiyi hər şey `/api/v1` altında sənədləşdirilmiş HTTP API vasitəsilə işləyir; hər bir nüsxə öz OpenAPI sənədini `/api/openapi.json` ünvanında təqdim edir. Şəxsi API tokenləri skriptlərin sizin adınızdan işləməsinə imkan verir:
+Tətbiqin etdiyi hər şey `/api/v1` altında sənədləşdirilmiş HTTP API vasitəsilə həyata keçirilir; hər bir nüsxə OpenAPI sənədini `/api/openapi.json` ünvanında təqdim edir. Şəxsi API nişanları skriptlərin sizin kimi hərəkət etməsinə imkan verir:
 
 ```sh
 curl -fsS -H "Authorization: Bearer $BRAGNAN_TOKEN" https://bragnan.example.org/api/v1/me
 ```
 
-Kompüterinizdə, Linux, Windows və macOS üçün [bir tətbiq](docs/guide/desktop.md) Bragnan-ı öz pəncərəsində, bildirişləri və istənilən proqramdan qısayolu ilə açır.
+Kompüterinizdə, Linux, Windows və macOS üçün [bir tətbiq](docs/guide/desktop.md) Bragnan'ı öz pəncərəsində, bildirişləri və istənilən proqramdan qısayolu ilə açır. Köməkçiniz həmçinin [öz kompüterinizdə işləyə bilər](docs/guide/computers.md), seçdiyiniz qovluqlarda və proqramlarla, başqa heç bir yerdə.
 
 Kompüterinizin terminalından `bragnan` köməkçinizlə danışır, borunun verdiyini ona göndərir, suallarını cavablandırır və fayllarınıza, tapşırıqlarınıza və parametrlərinizə çatır:
 
@@ -228,9 +230,9 @@ Kompüterinizin terminalından `bragnan` köməkçinizlə danışır, borunun ve
 journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
 ```
 
-[Bragnan terminalda](docs/guide/terminal.md) baxın.
+Baxın: [Terminalda Bragnan](docs/guide/terminal.md).
 
-Yazılmış TypeScript müştərisi [`packages/sdk`](packages/sdk) qovluğundadır. API konteynerinin içindəki `bragnan` əmri başqa biridir və operatorun ehtiyac duyduğu hər şeyi əhatə edir: `doctor`, miqrasiyalar, quraşdırma keçidləri, hesablar, arxa plan işləri, açar dövriyyəsi. [API](docs/reference/api.md) və [bragnan əmri](docs/operations/cli.md) bölmələrinə baxın.
+Tipli TypeScript müştərisi [`packages/sdk`](packages/sdk) qovluğundadır. API konteynerindəki `bragnan` əmri başqadır və operatorun ehtiyac duyduğu şeyləri əhatə edir: `doctor`, miqrasiyalar, quraşdırma bağlantıları, hesablar, fon işləri, açar dəyişdirmə. Baxın: [API](docs/reference/api.md) və [bragnan əmri](docs/operations/cli.md).
 
 <!-- from a399e0c7781b -->
 ## Problemlərin həlli
