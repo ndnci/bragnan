@@ -11,6 +11,7 @@ import { Cards } from "./Cards";
 import { DocumentOf } from "./DocumentOf";
 import { Colors, Diagram, Gallery, MapOf } from "./drawn";
 import { Facts, ProgressOf, Stats } from "./figures";
+import { Media } from "./Media";
 import { Scene } from "./Scene";
 import { Table } from "./Table";
 import {
@@ -66,6 +67,7 @@ const components: { [N in ViewName]: ComponentType<Views[N]> } = {
   map: MapOf,
   diff: Diff,
   gallery: Gallery,
+  media: Media,
   scene: Scene,
   sources: Sources,
   colors: Colors,

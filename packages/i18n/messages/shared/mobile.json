@@ -882,6 +882,11 @@
         "run": "Import",
         "cancel": "Cancel"
       },
+      "cancelling": {
+        "title": "Cancel this import?",
+        "what": "What was sent for it is deleted, and nothing is imported.",
+        "do": "Cancel the import"
+      },
       "report": {
         "title": "Imported from {platform}",
         "failed": "The import stopped before the end, and its archive is no longer here. Upload it again to retry: nothing is added twice.",
@@ -2071,6 +2076,11 @@
         "kept": "L’archive d’origine est conservée, chiffrée, jusqu’à ce que vous la supprimiez.",
         "run": "Importer",
         "cancel": "Annuler"
+      },
+      "cancelling": {
+        "title": "Annuler cette importation ?",
+        "what": "Ce qui a été envoyé pour cette importation est supprimé, et rien n’est importé.",
+        "do": "Annuler l’importation"
       },
       "report": {
         "title": "Importé depuis {platform}",
@@ -3262,6 +3272,11 @@
         "run": "Importar",
         "cancel": "Cancelar"
       },
+      "cancelling": {
+        "title": "¿Cancelar esta importación?",
+        "what": "Lo que se envió para ella se elimina y no se importa nada.",
+        "do": "Cancelar la importación"
+      },
       "report": {
         "title": "Importado desde {platform}",
         "failed": "La importación se detuvo antes del final y su archivo comprimido ya no está aquí. Vuelve a subirlo para reintentarlo: nada se añade dos veces.",
@@ -4451,6 +4466,11 @@
         "kept": "L'archivio originale viene conservato crittografato finché non lo elimini.",
         "run": "Importa",
         "cancel": "Annulla"
+      },
+      "cancelling": {
+        "title": "Annullare questa importazione?",
+        "what": "Ciò che è stato inviato viene cancellato e non viene importato nulla.",
+        "do": "Annulla l'importazione"
       },
       "report": {
         "title": "Importato da {platform}",
@@ -5642,6 +5662,11 @@
         "run": "Importieren",
         "cancel": "Abbrechen"
       },
+      "cancelling": {
+        "title": "Diesen Import abbrechen?",
+        "what": "Was dafür gesendet wurde, wird gelöscht, und es wird nichts importiert.",
+        "do": "Import abbrechen"
+      },
       "report": {
         "title": "Aus {platform} importiert",
         "failed": "Der Import wurde vor dem Ende gestoppt, und sein Archiv ist nicht mehr hier. Lade es erneut hoch, um es noch einmal zu versuchen: Nichts wird doppelt hinzugefügt.",
@@ -6831,6 +6856,11 @@
         "kept": "Het originele archief wordt bewaard, versleuteld, totdat je het verwijdert.",
         "run": "Importeren",
         "cancel": "Annuleren"
+      },
+      "cancelling": {
+        "title": "Deze import annuleren?",
+        "what": "Wat ervoor is verzonden, wordt verwijderd en er wordt niets geïmporteerd.",
+        "do": "Import annuleren"
       },
       "report": {
         "title": "Geïmporteerd van {platform}",
@@ -8022,6 +8052,11 @@
         "run": "Importar",
         "cancel": "Cancelar"
       },
+      "cancelling": {
+        "title": "Cancelar esta importação?",
+        "what": "O que foi enviado para ela é excluído e nada é importado.",
+        "do": "Cancelar a importação"
+      },
       "report": {
         "title": "Importado de {platform}",
         "failed": "A importação parou antes do fim e o seu arquivo comprimido já não está aqui. Carregue-o novamente para tentar de novo: nada é adicionado duas vezes.",
@@ -9211,6 +9246,11 @@
         "kept": "Det ursprungliga arkivet sparas, krypterat, tills du tar bort det.",
         "run": "Importera",
         "cancel": "Avbryt"
+      },
+      "cancelling": {
+        "title": "Avbryt denna import?",
+        "what": "Det som skickades för den raderas, och inget importeras.",
+        "do": "Avbryt importen"
       },
       "report": {
         "title": "Importerat från {platform}",
@@ -10402,6 +10442,11 @@
         "run": "Importer",
         "cancel": "Annuller"
       },
+      "cancelling": {
+        "title": "Annullér denne import?",
+        "what": "Det, der blev sendt til den, slettes, og intet importeres.",
+        "do": "Annullér importen"
+      },
       "report": {
         "title": "Importeret fra {platform}",
         "failed": "Importen stoppede før slutningen, og dens arkiv er ikke længere her. Upload det igen for at prøve igen: intet tilføjes to gange.",
@@ -11591,6 +11636,11 @@
         "kept": "Det opprinnelige arkivet blir oppbevart, kryptert, til du sletter det.",
         "run": "Importer",
         "cancel": "Avbryt"
+      },
+      "cancelling": {
+        "title": "Avbryte denne importen?",
+        "what": "Det som ble sendt for den, slettes, og ingenting importeres.",
+        "do": "Avbryt importen"
       },
       "report": {
         "title": "Importert fra {platform}",
@@ -12782,6 +12832,11 @@
         "run": "Tuo",
         "cancel": "Peruuta"
       },
+      "cancelling": {
+        "title": "Peruutetaanko tämä tuonti?",
+        "what": "Sitä varten lähetetyt tiedot poistetaan, eikä mitään tuoda.",
+        "do": "Peruuta tuonti"
+      },
       "report": {
         "title": "Tuotu kohteesta {platform}",
         "failed": "Tuonti pysähtyi ennen loppua, eikä sen arkisto ole enää täällä. Yritä uudelleen lähettämällä se uudestaan: mitään ei lisätä kahdesti.",
@@ -13971,6 +14026,11 @@
         "kept": "原始存档将被加密保存，直到您删除它。",
         "run": "导入",
         "cancel": "取消"
+      },
+      "cancelling": {
+        "title": "取消此导入？",
+        "what": "已发送的导入内容将被删除，不会导入任何内容。",
+        "do": "取消导入"
       },
       "report": {
         "title": "从 {platform} 导入",
@@ -15162,6 +15222,11 @@
         "run": "インポート",
         "cancel": "キャンセル"
       },
+      "cancelling": {
+        "title": "このインポートをキャンセルしますか？",
+        "what": "送信されたものは削除され、何もインポートされません。",
+        "do": "インポートをキャンセル"
+      },
       "report": {
         "title": "{platform} からインポートしました",
         "failed": "インポートが途中で停止し、そのアーカイブはもうここにありません。再試行するには再度アップロードしてください。何も二重に追加されることはありません。",
@@ -16351,6 +16416,11 @@
         "kept": "원본 아카이브는 삭제할 때까지 암호화된 상태로 보관됩니다.",
         "run": "가져오기",
         "cancel": "취소"
+      },
+      "cancelling": {
+        "title": "이 가져오기를 취소할까요?",
+        "what": "전송된 내용이 삭제되며, 아무것도 가져오지 않습니다.",
+        "do": "가져오기 취소"
       },
       "report": {
         "title": "{platform}에서 가져옴",
@@ -17542,6 +17612,11 @@
         "run": "استيراد",
         "cancel": "إلغاء"
       },
+      "cancelling": {
+        "title": "إلغاء هذا الاستيراد؟",
+        "what": "سيتم حذف ما تم إرساله له، ولن يتم استيراد أي شيء.",
+        "do": "إلغاء الاستيراد"
+      },
       "report": {
         "title": "مستورد من {platform}",
         "failed": "توقف الاستيراد قبل النهاية، ولم يعد أرشيفه موجودًا هنا. قم برفعه مرة أخرى لإعادة المحاولة: لا يتم إضافة أي شيء مرتين.",
@@ -18731,6 +18806,11 @@
         "kept": "मूल संग्रह तब तक एन्क्रिप्टेड रखा जाता है जब तक आप इसे हटा नहीं देते।",
         "run": "आयात करें",
         "cancel": "रद्द करें"
+      },
+      "cancelling": {
+        "title": "इस आयात को रद्द करें?",
+        "what": "इसके लिए भेजा गया सब कुछ हटा दिया जाता है, और कुछ भी आयात नहीं किया जाता।",
+        "do": "आयात रद्द करें"
       },
       "report": {
         "title": "{platform} से आयातित",
@@ -19922,6 +20002,11 @@
         "run": "İdxal",
         "cancel": "Ləğv et"
       },
+      "cancelling": {
+        "title": "Bu idxal ləğv edilsin?",
+        "what": "Onun üçün göndərilənlər silinir və heç nə idxal edilmir.",
+        "do": "İdxalı ləğv et"
+      },
       "report": {
         "title": "{platform} platformundan idxal edildi",
         "failed": "İdxal sona çatmadan dayandı və onun arxivi artıq burada deyil. Yenidən cəhd etmək üçün onu yenidən yükləyin: heç nə iki dəfə əlavə edilmir.",
@@ -21111,6 +21196,11 @@
         "kept": "Բնօրինակ արխիվը պահվում է գաղտնագրված, մինչև ջնջեք այն։",
         "run": "Ներմուծել",
         "cancel": "Չեղարկել"
+      },
+      "cancelling": {
+        "title": "Չեղարկել այս ներմուծումը?",
+        "what": "Այն, ինչ ուղարկվել է դրա համար, ջնջվում է, և ոչինչ չի ներմուծվում։",
+        "do": "Չեղարկել ներմուծումը"
       },
       "report": {
         "title": "Ներմուծված է {platform}-ից",
@@ -22302,6 +22392,11 @@
         "run": "იმპორტი",
         "cancel": "გაუქმება"
       },
+      "cancelling": {
+        "title": "გავაუქმოთ ეს იმპორტი?",
+        "what": "ის, რაც გაიგზავნა მისთვის, წაიშლება და არაფერი იმპორტირდება.",
+        "do": "იმპორტის გაუქმება"
+      },
       "report": {
         "title": "იმპორტირებულია {platform}-დან",
         "failed": "იმპორტი დასრულებამდე შეჩერდა და მისი არქივი აქ აღარ არის. განსამეორებლად ხელახლა ატვირთეთ: არაფერი დაემატება ორჯერ.",
@@ -23491,6 +23586,11 @@
         "kept": "Orijinal arşiv, siz silene kadar şifreli olarak saklanır.",
         "run": "İçe Aktar",
         "cancel": "İptal"
+      },
+      "cancelling": {
+        "title": "Bu içe aktarma iptal edilsin mi?",
+        "what": "Bunun için gönderilenler silinir ve hiçbir şey içe aktarılmaz.",
+        "do": "İçe aktarmayı iptal et"
       },
       "report": {
         "title": "{platform} kaynağından içe aktarıldı",
@@ -24682,6 +24782,11 @@
         "run": "Импортировать",
         "cancel": "Отмена"
       },
+      "cancelling": {
+        "title": "Отменить этот импорт?",
+        "what": "Всё, что было отправлено для него, будет удалено, и ничего не импортируется.",
+        "do": "Отменить импорт"
+      },
       "report": {
         "title": "Импортировано из {platform}",
         "failed": "Импорт остановился, не завершившись, а его архива здесь больше нет. Загрузите его снова, чтобы повторить: ничего не будет добавлено дважды.",
@@ -25871,6 +25976,11 @@
         "kept": "Оригінальний архів зберігається зашифрованим, доки ви його не видалите.",
         "run": "Імпортувати",
         "cancel": "Скасувати"
+      },
+      "cancelling": {
+        "title": "Скасувати цей імпорт?",
+        "what": "Те, що було надіслано для нього, видаляється, і нічого не імпортується.",
+        "do": "Скасувати імпорт"
       },
       "report": {
         "title": "Імпортовано з {platform}",

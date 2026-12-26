@@ -15,7 +15,7 @@ use serde_json::json;
 use tokio::sync::OnceCell;
 
 use crate::channel::{About, Channel, ChatChannel, Fut, Hook, HookReply};
-use crate::{Api, FormBody, Inbound, Kind, Outgoing, unavailable};
+use crate::{Api, Attached, FormBody, Inbound, Kind, Outgoing, unavailable};
 
 pub static ABOUT: About = About {
     id: "zulip",
@@ -27,6 +27,7 @@ pub static ABOUT: About = About {
     link: "link {code}",
     stop: "unlink",
     slash: "",
+    files: true,
     window_hours: None,
     batches: false,
     buttons: false,
@@ -174,6 +175,33 @@ fn content(out: &Outgoing) -> String {
     out.rich_headed().fit(MAX_TEXT, crate::format::Rich::markdown)
 }
 
+/// The files of a message, which are links in its Markdown (`[plan.pdf](/user_uploads/2/ab/plan.pdf)`),
+/// and the words without them.
+fn attached(content: &str) -> (String, Vec<Attached>) {
+    let mut words = String::new();
+    let mut files = Vec::new();
+    let mut rest = content;
+    while let Some(at) = rest.find("](/user_uploads/") {
+        let (before, after) = rest.split_at(at);
+        let (Some(open), Some(close)) = (before.rfind('['), after.find(')')) else {
+            break;
+        };
+        let file = Attached::new(after.get(2..close))
+            .filter(|f| !f.id.contains(".."))
+            .map(|f| f.named(before.get(open + 1..)));
+        if let Some(f) = file {
+            words.push_str(before[..open].trim_end_matches('!'));
+            files.push(f);
+        } else {
+            words.push_str(before);
+            words.push_str(&after[..=close]);
+        }
+        rest = &after[close + 1..];
+    }
+    words.push_str(rest);
+    (words.trim().to_owned(), files)
+}
+
 /// One event of the queue; `None` for what is not a message from one person to the bot.
 pub fn parse_event(e: &Value, me: i64) -> Option<Inbound> {
     if e["type"].as_str() != Some("message") {
@@ -187,14 +215,12 @@ pub fn parse_event(e: &Value, me: i64) -> Option<Inbound> {
         return None;
     }
     let name = m["sender_full_name"].as_str().unwrap_or_default();
+    let (text, files) = attached(m["content"].as_str().unwrap_or_default());
     Some(Inbound {
         update_id: m["id"].as_i64()?.to_string(),
         from: sender.to_string(),
         lang: None,
-        kind: Kind::Text {
-            name: name.chars().take(120).collect(),
-            text: m["content"].as_str().unwrap_or_default().to_owned(),
-        },
+        kind: Kind::said(name, &text, files),
     })
 }
 
@@ -209,6 +235,29 @@ impl ChatChannel for Zulip {
 
     fn webhook(&self, _hook: &Hook<'_>) -> Result<HookReply, Error> {
         Err(Error::not_found())
+    }
+
+    fn fetch<'a>(
+        &'a self,
+        _from: &'a str,
+        file: &'a Attached,
+        max: usize,
+    ) -> Fut<'a, Result<Vec<u8>, Error>> {
+        Box::pin(async move {
+            // A short-lived address is asked for each file.
+            let v = self.call("GET", &format!("/api/v1{}", file.id), |r| r).await?;
+            let path = v["url"]
+                .as_str()
+                .filter(|u| u.starts_with("/user_uploads/"))
+                .ok_or_else(|| unavailable("Zulip"))?;
+            let client = self.api.client().await?;
+            let res = client
+                .get(self.api.url(path))
+                .send()
+                .await
+                .map_err(|_| unavailable("Zulip"))?;
+            crate::media::read(res, "Zulip", max).await
+        })
     }
 
     fn check(&self) -> Fut<'_, Result<(), Error>> {

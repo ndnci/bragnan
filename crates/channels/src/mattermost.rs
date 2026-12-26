@@ -17,7 +17,7 @@ use tokio::sync::{Mutex, OnceCell};
 
 use crate::channel::{About, Channel, ChatChannel, Fut, Hook, HookReply};
 use crate::socket::{self, Read};
-use crate::{Api, Inbound, Kind, Outgoing, unavailable};
+use crate::{Api, Attached, Inbound, Kind, Outgoing, unavailable};
 
 pub static ABOUT: About = About {
     id: "mattermost",
@@ -29,6 +29,7 @@ pub static ABOUT: About = About {
     link: "link {code}",
     stop: "unlink",
     slash: "",
+    files: true,
     window_hours: None,
     batches: false,
     buttons: false,
@@ -177,20 +178,26 @@ pub fn parse_event(v: &Value, me: &str) -> Option<Inbound> {
         return None;
     }
     let message = post["message"].as_str().unwrap_or_default();
-    let has_files = post["file_ids"].as_array().is_some_and(|f| !f.is_empty());
+    let about = |id: Option<&str>| {
+        let mut all = post["metadata"]["files"].as_array().into_iter().flatten();
+        all.find(|f| f["id"].as_str() == id).cloned().unwrap_or_default()
+    };
+    let ids = post["file_ids"].as_array().into_iter().flatten();
+    let files = ids.filter_map(|id| {
+        let f = about(id.as_str());
+        Some(
+            Attached::new(id.as_str())?
+                .named(f["name"].as_str())
+                .typed(f["mime_type"].as_str())
+                .sized(f["size"].as_u64()),
+        )
+    });
     let name = v["data"]["sender_name"].as_str().unwrap_or(user);
     Some(Inbound {
         update_id: post["id"].as_str()?.to_owned(),
         from: post["channel_id"].as_str()?.to_owned(),
         lang: None,
-        kind: if message.trim().is_empty() && has_files {
-            Kind::Other
-        } else {
-            Kind::Text {
-                name: name.chars().take(120).collect(),
-                text: message.to_owned(),
-            }
-        },
+        kind: Kind::said(name, message, files.collect()),
     })
 }
 
@@ -208,6 +215,27 @@ impl ChatChannel for Mattermost {
 
     fn webhook(&self, _hook: &Hook<'_>) -> Result<HookReply, Error> {
         Err(Error::not_found())
+    }
+
+    fn fetch<'a>(
+        &'a self,
+        _from: &'a str,
+        file: &'a Attached,
+        max: usize,
+    ) -> Fut<'a, Result<Vec<u8>, Error>> {
+        Box::pin(async move {
+            let client = self.api.client().await?;
+            let res = client
+                .get(
+                    self.api
+                        .url(&format!("/api/v4/files/{}", crate::segment(&file.id))),
+                )
+                .bearer_auth(&self.token)
+                .send()
+                .await
+                .map_err(|_| unavailable("Mattermost"))?;
+            crate::media::read(res, "Mattermost", max).await
+        })
     }
 
     fn check(&self) -> Fut<'_, Result<(), Error>> {
@@ -295,10 +323,10 @@ mod tests {
         let mut picture = post;
         picture["message"] = json!("");
         picture["file_ids"] = json!(["f1"]);
-        assert_eq!(
+        assert!(matches!(
             parse_event(&posted(picture, "D"), "bot").map(|i| i.kind),
-            Some(Kind::Other)
-        );
+            Some(Kind::Files { files, .. }) if files.len() == 1 && files[0].id == "f1"
+        ));
         assert_eq!(parse_event(&json!({ "event": "hello" }), "bot"), None);
     }
 }

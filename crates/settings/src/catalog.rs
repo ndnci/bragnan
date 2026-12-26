@@ -152,10 +152,12 @@ impl Unit {
             };
         }
         match self.id {
-            // Who signs in, whose code is trusted, who is believed about where a visitor comes from, and
-            // whether anyone may have the server call an address: a page the assistant read must not even
-            // be able to have it filled in.
-            "oidc" | "app_registries" | "app_publishers" | "trusted_proxies" | "webhooks" => Accept::Never,
+            // Who signs in, whose code is trusted, who is believed about where a visitor comes from, whose
+            // pages show inside an answer, and whether anyone may have the server call an address: a page
+            // the assistant read must not even be able to have it filled in.
+            "oidc" | "app_registries" | "app_publishers" | "trusted_proxies" | "webhooks" | "video_sites" => {
+                Accept::Never
+            }
             // What Bragnan may reach on the private network, and when its own version changes.
             "private_mail" | "private_calendars" | "private_apis" | "private_mcp" | "private_vaults"
             | "private_ssh" | "update_channel" | "auto_updates" => Accept::Password,
@@ -853,6 +855,10 @@ pub const UNITS: &[Unit] = &[
         &[switch("BRAGNAN_FEATURE_OFFICE_FILES", "on")],
     ),
     feature(
+        "feature_outside_media",
+        &[switch("BRAGNAN_FEATURE_OUTSIDE_MEDIA", "on")],
+    ),
+    feature(
         "feature_tasks_alone",
         &[switch("BRAGNAN_FEATURE_TASKS_ALONE", "on")],
     ),
@@ -1059,6 +1065,12 @@ pub const UNITS: &[Unit] = &[
         "app_publishers",
         Group::Network,
         &[field("value", "BRAGNAN_APP_PUBLISHER_KEYS", Kind::List)],
+    ),
+    // The PeerTube servers whose player an answer may open (ADR-0180).
+    alone(
+        "video_sites",
+        Group::Network,
+        &[field("value", "BRAGNAN_VIDEO_SITES", Kind::List)],
     ),
     alone(
         "update_channel",
@@ -1343,7 +1355,8 @@ mod tests {
                 "webhooks",
                 "trusted_proxies",
                 "app_registries",
-                "app_publishers"
+                "app_publishers",
+                "video_sites"
             ]
         );
     }

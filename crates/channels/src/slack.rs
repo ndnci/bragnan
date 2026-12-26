@@ -15,7 +15,7 @@ use tokio::sync::{Mutex, OnceCell};
 
 use crate::channel::{About, Channel, ChatChannel, Fut, Hook, HookReply};
 use crate::socket::{self, Read};
-use crate::{Api, FormBody, Inbound, Kind, Outgoing, unavailable};
+use crate::{Api, Attached, FormBody, Inbound, Kind, Outgoing, unavailable};
 
 pub static ABOUT: About = About {
     id: "slack",
@@ -27,6 +27,7 @@ pub static ABOUT: About = About {
     link: "link {code}",
     stop: "unlink",
     slash: "",
+    files: true,
     window_hours: None,
     batches: false,
     buttons: true,
@@ -201,7 +202,7 @@ pub fn parse_envelope(v: &Value) -> Option<Inbound> {
             if e["type"].as_str() != Some("message")
                 || e["channel_type"].as_str() != Some("im")
                 || e.get("bot_id").is_some_and(|b| !b.is_null())
-                || e.get("subtype").is_some_and(|s| !s.is_null())
+                || e["subtype"].as_str().is_some_and(|s| s != "file_share")
             {
                 return None;
             }
@@ -209,10 +210,11 @@ pub fn parse_envelope(v: &Value) -> Option<Inbound> {
                 update_id: p["event_id"].as_str()?.to_owned(),
                 from: e["channel"].as_str()?.to_owned(),
                 lang: None,
-                kind: Kind::Text {
-                    name: e["user"].as_str().unwrap_or_default().chars().take(120).collect(),
-                    text: unescape(e["text"].as_str().unwrap_or_default()),
-                },
+                kind: Kind::said(
+                    e["user"].as_str().unwrap_or_default(),
+                    &unescape(e["text"].as_str().unwrap_or_default()),
+                    attached(e),
+                ),
             })
         }
         "interactive" if p["type"].as_str() == Some("block_actions") => {
@@ -235,6 +237,24 @@ pub fn parse_envelope(v: &Value) -> Option<Inbound> {
         }
         _ => None,
     }
+}
+
+/// The files of a message; one kept elsewhere (a Google document) is only a link, and stays out.
+fn attached(e: &Value) -> Vec<Attached> {
+    let files = e["files"].as_array().into_iter().flatten();
+    files
+        .filter(|f| f["is_external"].as_bool() != Some(true) && f["mode"].as_str() != Some("external"))
+        .filter_map(|f| {
+            let url = f["url_private_download"].as_str().or(f["url_private"].as_str());
+            Some(
+                Attached::new(url)?
+                    .named(f["name"].as_str())
+                    .typed(f["mimetype"].as_str())
+                    .sized(f["size"].as_u64())
+                    .spoken(f["subtype"].as_str() == Some("slack_audio")),
+            )
+        })
+        .collect()
 }
 
 /// What a person typed: Slack escapes `&`, `<` and `>`.
@@ -287,6 +307,35 @@ impl ChatChannel for Slack {
 
     fn webhook(&self, _hook: &Hook<'_>) -> Result<HookReply, Error> {
         Err(Error::not_found())
+    }
+
+    fn fetch<'a>(
+        &'a self,
+        _from: &'a str,
+        file: &'a Attached,
+        max: usize,
+    ) -> Fut<'a, Result<Vec<u8>, Error>> {
+        Box::pin(async move {
+            let (client, at) =
+                crate::media::client_at(&file.id, &["slack.com"], self.api.policy(), "Slack").await?;
+            let res = client
+                .get(at)
+                .bearer_auth(&self.bot_token)
+                .send()
+                .await
+                .map_err(|_| unavailable("Slack"))?;
+            // Without the permission to read files, Slack sends to its sign-in page.
+            let page = res.headers().get("content-type").and_then(|t| t.to_str().ok());
+            let page =
+                page.is_some_and(|t| t.starts_with("text/html")) && file.mime.as_deref() != Some("text/html");
+            if res.status().is_redirection() || page {
+                return Err(Error::new(
+                    ErrorKind::Forbidden,
+                    "Slack did not give the file: its app needs the files:read permission.",
+                ));
+            }
+            crate::media::read(res, "Slack", max).await
+        })
     }
 
     fn check(&self) -> Fut<'_, Result<(), Error>> {

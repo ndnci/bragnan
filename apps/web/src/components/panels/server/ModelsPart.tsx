@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { DisabledReason } from "@/components/Explain";
 import { usePlatform, useServer, useSetPlatformServices, type ServerAction } from "@/lib/api";
+import { useSure } from "@/lib/useSure";
 import { Command } from "../../Copy";
 import { useNotify } from "../ui";
 import { SeeJob } from "./RunningJob";
@@ -18,6 +19,8 @@ import { ServerActionModal } from "./ServerActionModal";
 export function ModelsPart({ installed }: { installed: boolean }) {
   const t = useTranslations("server");
   const tl = useTranslations("settings.localModels");
+  const tu = useTranslations("updates.platform");
+  const sure = useSure();
   const server = useServer();
   const platform = usePlatform();
   const setServices = useSetPlatformServices();
@@ -48,7 +51,10 @@ export function ModelsPart({ installed }: { installed: boolean }) {
     : null;
   const reason = blocked ? t(`parts.blocked.${blocked}`) : busy ? t("manager.busy") : null;
   const ask = () => {
-    if (onPlatform) setServices.mutate({ ...p.services, models: !installed }, { onError: notify.error });
+    if (onPlatform)
+      void sure(installed ? "modelsPartOff" : "modelsPartOn", { platform: tu(`names.${p.platform}`) }, () =>
+        setServices.mutate({ ...p.services, models: !installed }, { onError: notify.error }),
+      );
     else if (installed) setAction({ kind: "uninstall", component: "models", delete_models: false });
     else setAction({ kind: "install", component: "models" });
   };

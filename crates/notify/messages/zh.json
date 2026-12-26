@@ -179,6 +179,13 @@
     "failed_because": "无法完成此操作：{error}",
     "reply_number": "请用您的答案编号回复。",
     "encrypted": "我无法读取加密消息。请关闭加密后与我开始新的对话。",
+    "not_read": "我在这里读取文本消息、语音消息、图片和文件，但不读取这一条。",
+    "too_many_files": "我一次最多接收 {max} 个文件。遗漏了 {count} 个。请您在我回复后重新发送。",
+    "file_too_big": "发送到这里的文件最大只能有 {max} MB。更大的文件请您添加到 Bragnan：{url}",
+    "file_failed": "我无法接收此文件：{name}。请您重新发送，或将其添加到 Bragnan：{url}",
+    "no_voice": "我还无法收听语音消息。请您在此处选择能收听它们的工具：{url}",
+    "voice_failed": "我无法收听您的语音消息。{error}",
+    "heard_nothing": "我在您的语音消息中没有听到任何内容。",
     "commands": {
       "new": "开始新对话",
       "stop": "停止当前操作",

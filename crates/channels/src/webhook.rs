@@ -35,6 +35,7 @@ pub static ABOUT: About = About {
     link: "",
     stop: "",
     slash: "",
+    files: false,
     window_hours: None,
     batches: false,
     buttons: false,

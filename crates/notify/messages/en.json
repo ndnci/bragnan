@@ -179,6 +179,13 @@
     "failed_because": "I could not finish this: {error}",
     "reply_number": "Reply with the number of your answer.",
     "encrypted": "I cannot read encrypted messages. Start a new conversation with me with encryption turned off.",
+    "not_read": "I read text messages, voice messages, pictures and files here, not this one.",
+    "too_many_files": "I take {max} files at a time. Left out: {count}. Send them again after my answer.",
+    "file_too_big": "A file sent here can have {max} MB at most. Add a bigger one in Bragnan: {url}",
+    "file_failed": "I could not receive this file: {name}. Send it again, or add it in Bragnan: {url}",
+    "no_voice": "I cannot listen to voice messages yet. Choose what listens to them here: {url}",
+    "voice_failed": "I could not listen to your voice message. {error}",
+    "heard_nothing": "I heard nothing in your voice message.",
     "commands": {
       "new": "Start a new conversation",
       "stop": "Stop what is being done here",

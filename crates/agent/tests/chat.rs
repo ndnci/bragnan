@@ -440,13 +440,13 @@ async fn whatsapp_link_answer_and_the_24_hour_window() {
     .unwrap();
     assert!(texts(&calls)[0].contains("now linked"));
 
-    // A photo: text only here.
+    // A sticker, a place on a map…: what is read here is said.
     chat::handle(
         &db,
         &cl,
         Channel::WHATSAPP,
         Inbound {
-            update_id: "wamid.photo".into(),
+            update_id: "wamid.sticker".into(),
             from: "33612345678".into(),
             lang: None,
             kind: Kind::Other,
@@ -454,7 +454,7 @@ async fn whatsapp_link_answer_and_the_24_hour_window() {
     )
     .await
     .unwrap();
-    assert!(texts(&calls)[1].contains("text messages"));
+    assert!(texts(&calls)[1].contains("not this one"));
 
     chat::handle(
         &db,

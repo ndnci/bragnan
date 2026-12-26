@@ -7,6 +7,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import { useState, useSyncExternalStore, type FormEvent } from "react";
 import { useAddPasskey, usePasskeys, useRemovePasskey } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
+import { useSure } from "@/lib/useSure";
 import { DisabledReason, SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { useNoPasswordNote } from "./PasswordSettings";
@@ -21,6 +22,7 @@ export function Passkeys() {
   const format = useFormatter();
   const supported = useSyncExternalStore(noopSubscribe, passkeysSupported, () => true);
   const list = usePasskeys();
+  const sure = useSure();
   const remove = useRemovePasskey();
   const notify = useNotify();
   const [adding, setAdding] = useState(false);
@@ -64,10 +66,12 @@ export function Passkeys() {
                 aria-label={t("removeNamed", { name: p.name })}
                 loading={remove.isPending && remove.variables === p.id}
                 onClick={() =>
-                  remove.mutate(p.id, {
-                    onSuccess: () => notify.saved(t("removed")),
-                    onError: (e) => notify.warn(errorMessage(e, tc)),
-                  })
+                  void sure("passkey", { name: p.name }, () =>
+                    remove.mutate(p.id, {
+                      onSuccess: () => notify.saved(t("removed")),
+                      onError: (e) => notify.warn(errorMessage(e, tc)),
+                    }),
+                  )
                 }
               >
                 {t("remove")}

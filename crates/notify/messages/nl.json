@@ -179,6 +179,13 @@
     "failed_because": "Ik kon dit niet voltooien: {error}",
     "reply_number": "Antwoord met het nummer van je antwoord.",
     "encrypted": "Ik kan versleutelde berichten niet lezen. Start een nieuw gesprek met mij met versleuteling uitgeschakeld.",
+    "not_read": "Ik lees hier tekstberichten, spraakberichten, afbeeldingen en bestanden, maar deze niet.",
+    "too_many_files": "Ik neem {max} bestanden tegelijk aan. Niet meegenomen: {count}. Stuur ze opnieuw na mijn antwoord.",
+    "file_too_big": "Een hier verzonden bestand mag maximaal {max} MB zijn. Voeg een grotere toe in Bragnan: {url}",
+    "file_failed": "Ik kon dit bestand niet ontvangen: {name}. Stuur het opnieuw, of voeg het toe in Bragnan: {url}",
+    "no_voice": "Ik kan nog geen spraakberichten beluisteren. Kies hier wie ze beluistert: {url}",
+    "voice_failed": "Ik kon je spraakbericht niet beluisteren. {error}",
+    "heard_nothing": "Ik hoorde niets in je spraakbericht.",
     "commands": {
       "new": "Start een nieuw gesprek",
       "stop": "Stop wat hier wordt gedaan",
