@@ -3147,7 +3147,7 @@
         "person": "{who} endret denne raden",
         "agent": "{who} sin assistent endret denne raden"
       },
-      "change": "{field}: {before} → {after}",
+      "change": "{field}: {before}, så {after}",
       "request": "Se forespørselen"
     },
     "fields": {
@@ -3468,7 +3468,10 @@
           }
         }
       }
-    }
+    },
+    "readOnly": "Du kan se på denne tabellen, men ikke endre den.",
+    "lastColumn": "Én kolonne blir alltid værende.",
+    "linkedGone": "Tabellen som disse radene var i, finnes ikke lenger."
   },
   "inbox": {
     "label": "Varsler",

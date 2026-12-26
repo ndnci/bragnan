@@ -63,6 +63,7 @@ function Fields({
             workspaceId={table.workspace_id}
             error={errors[f.key]}
             disabled={!table.can_edit}
+            data-reason-shown // Said above the columns.
             autoFocus={i === 0 && !cells[f.key]}
             onChange={(v) => onChange(f.key, v === "" ? null : v)}
           />
@@ -193,6 +194,7 @@ function Open({
 
   return (
     <div className="flex flex-col gap-6">
+      {!table.can_edit && <Alert color="gray">{t("readOnly")}</Alert>}
       <form className="flex flex-col gap-4" onSubmit={submit} aria-label={title}>
         <Fields
           table={table}

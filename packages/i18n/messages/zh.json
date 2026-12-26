@@ -3147,7 +3147,7 @@
         "person": "{who} 更改了此行",
         "agent": "{who} 的助手更改了此行"
       },
-      "change": "{field}：{before} → {after}",
+      "change": "{field}: {before}，然后 {after}",
       "request": "查看请求"
     },
     "fields": {
@@ -3468,7 +3468,10 @@
           }
         }
       }
-    }
+    },
+    "readOnly": "您可以查看此表格，但不能修改。",
+    "lastColumn": "总有一列会保留。",
+    "linkedGone": "这些行所在的表格已不存在。"
   },
   "inbox": {
     "label": "通知",

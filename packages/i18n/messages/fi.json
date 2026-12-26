@@ -3147,7 +3147,7 @@
         "person": "{who} muutti tätä riviä",
         "agent": "{who}n avustaja muutti tätä riviä"
       },
-      "change": "{field}: {before} → {after}",
+      "change": "{field}: {before}, sitten {after}",
       "request": "Näe pyyntö"
     },
     "fields": {
@@ -3468,7 +3468,10 @@
           }
         }
       }
-    }
+    },
+    "readOnly": "Voit katsella tätä taulukkoa, mutta et voi muokata sitä.",
+    "lastColumn": "Yksi sarake pysyy aina.",
+    "linkedGone": "Taulukkoa, jossa nämä rivit olivat, ei enää ole."
   },
   "inbox": {
     "label": "Ilmoitukset",

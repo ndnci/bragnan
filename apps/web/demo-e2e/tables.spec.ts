@@ -56,7 +56,7 @@ test("a row is added from its name alone, opened, and deleted after a question",
   const row = page.getByRole("dialog").last();
   await expect(row.getByText("What happened")).toBeVisible();
   await row.getByRole("button", { name: "Delete this row" }).click();
-  await page.getByRole("dialog").last().getByRole("button", { name: "Delete this row" }).click();
+  await page.getByRole("dialog").last().getByRole("button", { name: "Delete", exact: true }).click();
   await expect(rows).toHaveCount(6);
 });
 

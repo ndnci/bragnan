@@ -3147,7 +3147,7 @@
         "person": "{who}님이 이 행을 변경했습니다",
         "agent": "{who}님의 어시스턴트가 이 행을 변경했습니다"
       },
-      "change": "{field}: {before} → {after}",
+      "change": "{field}: {before}, 그 다음 {after}",
       "request": "요청 보기"
     },
     "fields": {
@@ -3468,7 +3468,10 @@
           }
         }
       }
-    }
+    },
+    "readOnly": "이 테이블을 볼 수는 있지만, 변경할 수는 없습니다.",
+    "lastColumn": "하나의 열은 항상 남아 있습니다.",
+    "linkedGone": "이 행들이 있던 테이블이 더 이상 존재하지 않습니다."
   },
   "inbox": {
     "label": "알림",

@@ -292,16 +292,18 @@ function Header({
           {sorted && <Arrow size={13} aria-hidden="true" />}
         </button>
         <Menu position="bottom-end" withinPortal>
-          <Menu.Target>
-            <ActionIcon
-              variant="subtle"
-              color="gray"
-              size="sm"
-              aria-label={t("fields.more", { name: field.name })}
-            >
-              <IconDots size={14} aria-hidden="true" />
-            </ActionIcon>
-          </Menu.Target>
+          <Tooltip label={t("fields.more", { name: field.name })}>
+            <Menu.Target>
+              <ActionIcon
+                variant="subtle"
+                color="gray"
+                size="sm"
+                aria-label={t("fields.more", { name: field.name })}
+              >
+                <IconDots size={14} aria-hidden="true" />
+              </ActionIcon>
+            </Menu.Target>
+          </Tooltip>
           <Menu.Dropdown>
             <Menu.Item
               leftSection={<IconArrowUp size={14} aria-hidden="true" />}

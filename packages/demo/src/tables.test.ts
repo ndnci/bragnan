@@ -104,6 +104,32 @@ describe("the tables of the demo", () => {
     expect(found).toMatchObject([{ table_name: "Prospects", title: "Ada" }]);
   });
 
+  it("changes a table, its columns and its views, and forgets them", async () => {
+    const api = make();
+    const [quotes] = await said<Table[]>(api, "GET", "");
+    const table = `/${quotes!.id}`;
+    const gone = (path: string) => {
+      const { status } = api.handle("DELETE", at(path), null);
+      expect(status, path).toBe(contract.find("DELETE", at(path).pathname)!.status);
+    };
+    expect(await said(api, "PATCH", table, { name: "Quotes" })).toMatchObject({ name: "Quotes" });
+
+    const added = await said<Item>(api, "POST", `${table}/fields`, { name: "Phone", kind: "phone" });
+    const changed = await said<Item>(api, "PATCH", `${table}/fields/${String(added.id)}`, { name: "Mobile" });
+    expect(changed).toMatchObject({ field: { key: "phone", name: "Mobile" }, emptied: 0 });
+    gone(`${table}/fields/${String(added.id)}`);
+
+    const view = await said<Item>(api, "POST", `${table}/views`, { name: "Mine", kind: "grid", config: {} });
+    const renamed = await said<Item>(api, "PATCH", `${table}/views/${String(view.id)}`, { name: "Ours" });
+    expect(renamed).toMatchObject({ id: view.id, name: "Ours" });
+    gone(`${table}/views/${String(view.id)}`);
+
+    // A file cannot be made here: the page says so.
+    expect(api.handle("POST", at(`${table}/export`), "{}").status).toBe(403);
+    gone(table);
+    expect(await said<Table[]>(api, "GET", "")).toHaveLength(1);
+  });
+
   it("is in the language of the page, which finds its words", async () => {
     const api = make((text) => (text === "Asked" ? "Demandé" : text));
     const [quotes] = await said<Table[]>(api, "GET", "");

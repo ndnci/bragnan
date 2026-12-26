@@ -3147,7 +3147,7 @@
         "person": "{who} cambió esta fila",
         "agent": "El asistente de {who} cambió esta fila"
       },
-      "change": "{field}: {before} → {after}",
+      "change": "{field}: {before}, luego {after}",
       "request": "Ver la solicitud"
     },
     "fields": {
@@ -3468,7 +3468,10 @@
           }
         }
       }
-    }
+    },
+    "readOnly": "Puedes ver esta tabla, no cambiarla.",
+    "lastColumn": "Una columna siempre se queda.",
+    "linkedGone": "La tabla en la que estaban estas filas ya no existe."
   },
   "inbox": {
     "label": "Notificaciones",

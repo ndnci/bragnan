@@ -3147,7 +3147,7 @@
         "person": "{who} bu satırı değiştirdi",
         "agent": "{who}’nun asistanı bu satırı değiştirdi"
       },
-      "change": "{field}: {before} → {after}",
+      "change": "{field}: {before}, ardından {after}",
       "request": "İsteği görün"
     },
     "fields": {
@@ -3468,7 +3468,10 @@
           }
         }
       }
-    }
+    },
+    "readOnly": "Bu tabloya bakabilirsiniz, değiştiremezsiniz.",
+    "lastColumn": "Bir sütun her zaman kalır.",
+    "linkedGone": "Bu satırların bulunduğu tablo artık mevcut değil."
   },
   "inbox": {
     "label": "Bildirimler",

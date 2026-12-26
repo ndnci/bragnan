@@ -3147,7 +3147,7 @@
         "person": "{who} ændrede denne række",
         "agent": "{who}’s assistent ændrede denne række"
       },
-      "change": "{field}: {before} → {after}",
+      "change": "{field}: {before}, derefter {after}",
       "request": "Se anmodningen"
     },
     "fields": {
@@ -3468,7 +3468,10 @@
           }
         }
       }
-    }
+    },
+    "readOnly": "Du kan se denne tabel, men ikke ændre den.",
+    "lastColumn": "En kolonne bliver altid tilbage.",
+    "linkedGone": "Tabellen, som disse rækker var i, findes ikke længere."
   },
   "inbox": {
     "label": "Notifikationer",

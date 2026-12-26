@@ -107,6 +107,7 @@ export function CellEditor({
           label={label ?? field.name}
           error={error}
           disabled={disabled}
+          data-reason-shown // Its window says that the table can only be read.
           checked={value === true}
           onChange={(e) => onChange(e.currentTarget.checked)}
         />
@@ -299,6 +300,8 @@ function Rows({ field, value, labels, onChange, common }: Named & { field: Field
     <MultiSelect
       {...common}
       disabled={common.disabled || !other}
+      data-reason-shown
+      description={other ? undefined : t("linkedGone")}
       data={withChosen(data, value, labels, t("gone"))}
       value={list(value)}
       onChange={onChange}

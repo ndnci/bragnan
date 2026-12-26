@@ -81,7 +81,10 @@ export function TableScreen({ id, view, row }: { id: string; view?: string; row?
   return <Opened table={table.data} view={view} row={row} />;
 }
 
-/** The rows in the groups of the view: the server gave them in the order of the groups. */
+/**
+ * The rows in the groups of the view, which the server gives in the order of the groups. Those on screen while it
+ * looks are in another order: a group still comes once.
+ */
 function useLots(
   rows: Row[],
   field: Field | undefined,
@@ -89,22 +92,22 @@ function useLots(
 ): Lot[] {
   const words = useWords();
   if (!field) return [{ key: "all", name: null, count: null, rows }];
-  const lots: Lot[] = [];
+  const lots = new Map<string, Lot>();
   for (const row of rows) {
     const value = row.cells[field.key];
     // A box that was never ticked and one that was unticked are the same to people.
     const key = field.kind === "checkbox" ? String(value === true) : typeof value === "string" ? value : "";
-    const last = lots.at(-1);
-    if (last?.key === key) last.rows.push(row);
+    const lot = lots.get(key);
+    if (lot) lot.rows.push(row);
     else
-      lots.push({
+      lots.set(key, {
         key,
         name: words(field, field.kind === "checkbox" ? value === true : value),
         count: counts?.get(key || null) ?? null,
         rows: [row],
       });
   }
-  return lots;
+  return [...lots.values()];
 }
 
 function Opened({ table, view: viewId, row }: { table: TableDetail; view?: string; row?: string }) {
@@ -429,6 +432,7 @@ function Columns({ table, viewing }: { table: TableDetail; viewing: Viewing }) {
               role="menuitemcheckbox"
               aria-checked={on}
               disabled={last}
+              data-reason-shown // In its description.
               onClick={() =>
                 viewing.change({ hidden: on ? [...hidden, f.key] : hidden.filter((k) => k !== f.key) })
               }
@@ -441,6 +445,7 @@ function Columns({ table, viewing }: { table: TableDetail; viewing: Viewing }) {
                 disabled={last}
                 data-reason-shown
                 label={f.name}
+                description={last ? t("lastColumn") : undefined}
                 styles={{ root: { pointerEvents: "none" } }}
               />
             </Menu.Item>

@@ -3147,7 +3147,7 @@
         "person": "{who} changed this row",
         "agent": "{who}’s assistant changed this row"
       },
-      "change": "{field}: {before} → {after}",
+      "change": "{field}: {before}, then {after}",
       "request": "See the request"
     },
     "fields": {
@@ -3468,7 +3468,10 @@
           }
         }
       }
-    }
+    },
+    "readOnly": "You can look at this table, not change it.",
+    "lastColumn": "One column always stays.",
+    "linkedGone": "The table these rows were in no longer exists."
   },
   "inbox": {
     "label": "Notifications",

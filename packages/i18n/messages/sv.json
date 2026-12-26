@@ -3147,7 +3147,7 @@
         "person": "{who} ändrade denna rad",
         "agent": "{who}:s assistent ändrade denna rad"
       },
-      "change": "{field}: {before} → {after}",
+      "change": "{field}: {before}, sedan {after}",
       "request": "Se förfrågan"
     },
     "fields": {
@@ -3468,7 +3468,10 @@
           }
         }
       }
-    }
+    },
+    "readOnly": "Du kan titta på den här tabellen, men inte ändra den.",
+    "lastColumn": "En kolumn finns alltid kvar.",
+    "linkedGone": "Tabellen som dessa rader fanns i finns inte längre."
   },
   "inbox": {
     "label": "Aviseringar",

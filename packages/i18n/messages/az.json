@@ -3147,7 +3147,7 @@
         "person": "{who} bu sətiri dəyişdi",
         "agent": "{who} köməkçisi bu sətiri dəyişdi"
       },
-      "change": "{field}: {before} → {after}",
+      "change": "{field}: {before}, sonra {after}",
       "request": "Sorğuya bax"
     },
     "fields": {
@@ -3468,7 +3468,10 @@
           }
         }
       }
-    }
+    },
+    "readOnly": "Bu cədvələ baxa bilərsiniz, ancaq dəyişdirə bilməzsiniz.",
+    "lastColumn": "Bir sütun həmişə qalır.",
+    "linkedGone": "Bu sətirlərin olduğu cədvəl artıq mövcud deyil."
   },
   "inbox": {
     "label": "Bildirişlər",

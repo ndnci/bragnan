@@ -3147,7 +3147,7 @@
         "person": "{who} heeft deze rij gewijzigd",
         "agent": "{who}’s assistent heeft deze rij gewijzigd"
       },
-      "change": "{field}: {before} → {after}",
+      "change": "{field}: {before}, daarna {after}",
       "request": "Het verzoek bekijken"
     },
     "fields": {
@@ -3468,7 +3468,10 @@
           }
         }
       }
-    }
+    },
+    "readOnly": "Je kunt deze tabel bekijken, maar niet wijzigen.",
+    "lastColumn": "Er blijft altijd één kolom over.",
+    "linkedGone": "De tabel waarin deze rijen stonden, bestaat niet meer."
   },
   "inbox": {
     "label": "Meldingen",

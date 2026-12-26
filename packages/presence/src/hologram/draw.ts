@@ -738,7 +738,7 @@ const tasks: Draw = (p, t) => {
   }
 };
 
-/** Rows that come one after the other, and a state that changes in one of them. */
+/** Rows that come one after the other, and a state that changes in two of them. */
 const table: Draw = (p, t) => {
   const at = loop(t, 5.6);
   const widths = [170, 130, 110];
@@ -761,7 +761,7 @@ const table: Draw = (p, t) => {
       widths.forEach((width, column) => {
         if (row === 0) p.box(x, y + 20, width * 0.55, 13, 6, { alpha: 0.95 });
         else if (column === 1) {
-          const done = row === 3 ? during(at, 3.2, 3.7) : row % 2;
+          const done = row === 3 ? during(at, 3.2, 3.7) : row === 4 ? during(at, 4.5, 5) : row % 2;
           p.box(x, y + 15, 92, 24, 12, {
             alpha: 0.25 + 0.3 * done,
             color: done > 0 ? p.inks.accent : undefined,
