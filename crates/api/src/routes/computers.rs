@@ -262,7 +262,7 @@ pub struct ConnectedDto {
 }
 
 /// Connects the computer that this program runs on, for a program that is signed in already (the desktop app,
-/// the terminal): it is disconnected with that program. Nothing is allowed there until its person chooses it on
+/// the terminal), or the browser of the extension: it is disconnected with that program. Nothing is allowed there until its person chooses it on
 /// that computer. Another program uses a pairing code of the kind `computer`.
 #[utoipa::path(post, operation_id = "connectComputer", path = "/api/v1/computers", tag = "computers", request_body = ConnectRequest,
     responses((status = 201, body = ConnectedDto), (status = 403, body = Problem), (status = 422, body = Problem)))]

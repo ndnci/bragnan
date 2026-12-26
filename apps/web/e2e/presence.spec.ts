@@ -4043,6 +4043,7 @@ test("my browser: a site allowed in the extension is read and used after an appr
     await popup.setViewportSize({ width: 420, height: 760 });
     await popup.goto(`chrome-extension://${id}/popup.html`);
     await popup.getByRole("button", { name: "Act in this browser" }).click();
+    await expect(popup.getByRole("button", { name: "Turn on in this browser" })).toBeVisible();
     await popup.screenshot({ path: "e2e/.results/hands-begin.png" });
     await popup.getByRole("button", { name: "Turn on in this browser" }).click();
     await expect(popup.getByRole("status")).toContainText("Connected. Allow a first site below.");

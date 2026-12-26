@@ -1192,10 +1192,7 @@ async fn a_computer_connected_by_the_desktop_app_ends_with_it() {
         .call(Method::POST, "/api/v1/computers", json!({ "name": "Desk" }))
         .await;
     assert_eq!(s, StatusCode::FORBIDDEN);
-    assert!(
-        why.to_string().contains("the desktop app and the terminal"),
-        "{why}"
-    );
+    assert!(why.to_string().contains("the browser extension connect"), "{why}");
 
     static DESKTOP: Program = Program {
         agent: "bragnan-desktop/test",
@@ -1360,6 +1357,48 @@ async fn a_browser_has_sites_and_nothing_else() {
     let tool = lab.tools.get(COMPUTER_FILES).unwrap();
     let none = tool.call(lab.ctx("c", false), files).await;
     assert!(matches!(none, Err(ToolError::Missing(_))));
+}
+
+#[tokio::test]
+async fn the_extension_connects_its_browser_and_takes_it_away_with_it() {
+    static EXTENSION: Program = Program {
+        agent: "bragnan-extension/test",
+        kind: "extension",
+        other_kind: "another kind",
+        pair_first: "pair first",
+        pair_again: "pair again",
+    };
+    let lab = lab().await;
+    let http = bragnan_paired::http::plain_client(&EXTENSION).unwrap();
+    let who = pair::inspect(&http, &lab.url, None).await.unwrap();
+    let code = lab.code("extension").await;
+    let session = pair::redeem(&http, &lab.url, &code, None, "Chrome", &who, &EXTENSION)
+        .await
+        .unwrap();
+    let extension = Store::new(lab.root.join("bragnan/extension"), &EXTENSION);
+    extension.save(&session).unwrap();
+    let mut person = bragnan_paired::http::Client::open(extension).unwrap();
+    let own = Store::new(lab.root.join("bragnan/browser"), &COMPUTER);
+    link::connect(&mut person, &own, "Chrome").await.unwrap();
+
+    let browser = own.load().unwrap();
+    let told = lab
+        .http
+        .put(format!("{}/api/v1/computer", lab.url))
+        .bearer_auth(browser.token)
+        .json(&json!({ "system": "browser", "version": "Chrome 148", "rights": sites(), "paused": false }))
+        .send()
+        .await
+        .unwrap();
+    assert_eq!(told.status(), StatusCode::NO_CONTENT);
+    let id: Uuid = browser.id.unwrap().parse().unwrap();
+    assert_eq!(lab.seen(id).await["system"], "browser");
+
+    // The extension signed out, its browser is no longer there.
+    let extension = format!("/api/v1/auth/sessions/{}", session.id.unwrap());
+    let (s, v) = lab.call(Method::DELETE, &extension, Value::Null).await;
+    assert!(s.is_success(), "{s} {v}");
+    assert_eq!(lab.seen(id).await, Value::Null);
 }
 
 #[tokio::test]
