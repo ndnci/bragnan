@@ -986,7 +986,7 @@
         "failed": "De image van de browser kon niet worden gedownload: {error}. Schakel de optie uit en weer in om het opnieuw te proberen."
       },
       "browsers": {
-        "intro": "Alleen degene die je kiest blijft op de server. De nieuwe wordt eerst geplaatst, daarna wordt de oude verwijderd.",
+        "intro": "Alleen degene die je kiest blijft op de server, samen met die van de helpers. De nieuwe wordt eerst gebracht, daarna wordt de oude verwijderd.",
         "autoNow": "Hier: {name}.",
         "about": {
           "full": "De meest geaccepteerde door websites. Je kunt hem live bekijken en overnemen, om bijvoorbeeld in te loggen.",
@@ -999,6 +999,10 @@
         "recommendedInfo": "Degene die past bij het geheugen van deze server.",
         "used": "In gebruik",
         "usedInfo": "De browser die de assistent gebruikt om pagina's te openen.",
+        "helpers": "Hulpen",
+        "helpersInfo": "De browser waarmee de helpers van een groot verzoek pagina's openen. Een pagina die ze niet kunnen gebruiken, gaat terug naar de assistent.",
+        "helpersSame": "Elke helper gebruikt dan evenveel geheugen als de assistent.",
+        "helpersOwn": "Als je je eigen browser gebruikt, gebruiken de helpers die ook: er gaat geen pagina via deze server naar buiten.",
         "memory": "tot {memory} aan geheugen",
         "disk": "{disk} aan schijfruimte",
         "downloading": "Bezig met downloaden van de image…",
@@ -8459,7 +8463,8 @@
     "open": "Voer de installatieassistent uit",
     "why": {
       "search": "Om dingen op te zoeken heeft je assistent een zoekdienst nodig. SearXNG draait op deze server, zonder account of sleutel; de anderen vragen erom.",
-      "memory": "Je assistent vindt wat hij onthoudt op basis van woorden. Met een klein model dat op deze server draait, vindt hij het ook op basis van betekenis: 'mijn verhuurder' vindt 'de eigenaar van het appartement'."
+      "memory": "Je assistent vindt wat hij onthoudt op basis van woorden. Met een klein model dat op deze server draait, vindt hij het ook op basis van betekenis: 'mijn verhuurder' vindt 'de eigenaar van het appartement'.",
+      "browser": "Met een browser opent je assistent pagina's, vult formulieren in en logt voor je in, terwijl je kunt toekijken als je wilt. Voor grote verzoeken hebben de helpers een lichtere browser."
     },
     "recommend": {
       "comfortable": {
@@ -11320,6 +11325,8 @@
     "listHint": "Eén per regel.",
     "noLimit": "0 betekent geen limiet.",
     "range": "Tussen {min} en {max}.",
+    "suits": "Aanbevolen voor deze server: {value}.",
+    "overSuits": "Deze server kan trager worden: voor zijn geheugen en processors wordt {value} aanbevolen.",
     "default": "Standaard: {value}.",
     "errors": {
       "required": "Vul dit in.",
@@ -12092,11 +12099,19 @@
         "about": "De browser waarmee de assistent webpagina's opent. De anderen worden niet op de server bewaard.",
         "engine": "Browser",
         "engine_auto": "Automatisch: de aanbevolen voor deze server",
-        "engine_full": "Volledige browser",
-        "engine_light": "Lichte browser",
+        "engine_full": "Volledige browser (Chromium)",
+        "engine_light": "Lichte browser (Chromium)",
         "engine_chrome": "Google Chrome",
-        "engine_text": "Alleen tekst",
+        "engine_text": "Alleen tekst (Lightpanda)",
         "engine_own": "Jouw eigen browser"
+      },
+      "helpers_browser": {
+        "name": "Browser van de helpers",
+        "about": "Voor grote verzoeken geeft de assistent delen van het werk aan helpers die tegelijk zoeken en lezen. Een lichte browser per helper houdt de server ontspannen.",
+        "engine": "Browser",
+        "engine_text": "Alleen tekst (Lightpanda)",
+        "engine_light": "Lichte browser (Chromium)",
+        "engine_same": "Hetzelfde als de assistent"
       },
       "own_browser": {
         "name": "Jouw eigen browser",

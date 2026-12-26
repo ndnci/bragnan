@@ -81,6 +81,7 @@ x-server-env: &server-env
   BRAGNAN_INSTALL_KITS: ${BRAGNAN_INSTALL_KITS:-}
   BRAGNAN_INSTALL_MEMORY_SEARCH: ${BRAGNAN_INSTALL_MEMORY_SEARCH:-}
   BRAGNAN_INSTALL_BROWSER: ${BRAGNAN_INSTALL_BROWSER:-}
+  BRAGNAN_INSTALL_HELPERS_BROWSER: ${BRAGNAN_INSTALL_HELPERS_BROWSER:-}
   BRAGNAN_INSTALL_LAYOUT: ${BRAGNAN_INSTALL_LAYOUT:-}
   BRAGNAN_INSTALL_FEATURES: ${BRAGNAN_INSTALL_FEATURES:-}
   # Update checks read the signed release list of whoever built these images. Another list needs
@@ -246,6 +247,8 @@ x-server-env: &server-env
   BRAGNAN_SANDBOX_BROWSER: ${BRAGNAN_SANDBOX_BROWSER:-false}
   # Which browser (ADR-0153): auto, full, light, chrome, text or own. Set here, the app cannot change it.
   BRAGNAN_SANDBOX_BROWSER_ENGINE: ${BRAGNAN_SANDBOX_BROWSER_ENGINE:-}
+  # The one of the helpers of a big request (ADR-0161): text, light or same. Set here, the app cannot change it.
+  BRAGNAN_SANDBOX_HELPERS_BROWSER: ${BRAGNAN_SANDBOX_HELPERS_BROWSER:-}
   # With own, where that browser is (ADR-0154).
   BRAGNAN_SANDBOX_OWN_BROWSER: ${BRAGNAN_SANDBOX_OWN_BROWSER:-}
   BRAGNAN_SANDBOX_OWN_BROWSER_FILE: ${BRAGNAN_SANDBOX_OWN_BROWSER_FILE:-}

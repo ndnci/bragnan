@@ -229,5 +229,11 @@ it("opens a page past the error page of the one before, and gives up on anything
   expect(await opening([])).toEqual(["opened", 1]);
   expect(await opening([late, late])).toEqual(["opened", 3]);
   expect(await opening([late, late, late, late])).toEqual([late, 3]);
+  // The browser asked for the same address again by itself.
+  const again = late.replace("chrome-error://chromewebdata/", "http://a.example/");
+  expect(await opening([again])).toEqual(["opened", 2]);
+  // Somewhere else is where the page went: that is said.
+  const elsewhere = late.replace("chrome-error://chromewebdata/", "http://b.example/");
+  expect(await opening([elsewhere])).toEqual([elsewhere, 1]);
   expect(await opening(["net::ERR_BLOCKED_BY_CLIENT"])).toEqual(["net::ERR_BLOCKED_BY_CLIENT", 1]);
 });

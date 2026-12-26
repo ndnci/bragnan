@@ -29,6 +29,7 @@ pub struct SandboxClient {
     internet: bool,
     browser: bool,
     engine: String,
+    helpers: String,
     own: Option<Secret<String>>,
     camouflage: bool,
     builds: bool,
@@ -184,6 +185,7 @@ impl SandboxClient {
                 c.with_internet(sb.internet)
                     .with_browser(sb.browser)
                     .with_engine(&sb.browser_engine)
+                    .with_helpers(&sb.helpers_browser)
                     .with_own_browser(sb.own_browser.clone())
                     .with_camouflage(sb.browser_camouflage)
                     .with_builds(sb.app_builds)
@@ -206,6 +208,7 @@ impl SandboxClient {
             internet: false,
             browser: false,
             engine: browser_engines::AUTO.to_owned(),
+            helpers: browser_engines::SAME.to_owned(),
             own: None,
             camouflage: false,
             builds: false,
@@ -253,6 +256,41 @@ impl SandboxClient {
 
     pub fn engine(&self) -> &str {
         &self.engine
+    }
+
+    /// Which browser the helpers of a request open (ADR-0161): one of [`browser_engines::FOR_HELPERS`].
+    #[must_use]
+    pub fn with_helpers(mut self, choice: &str) -> Self {
+        choice.clone_into(&mut self.helpers);
+        self
+    }
+
+    /// The browser helpers have of their own, there or not yet; `None`: that of their request. Somebody's own browser
+    /// is everybody's: what leaves by its network does not leave by the server's for a helper.
+    pub fn engine_of_helpers(&self, health: &Health) -> Option<&'static browser_engines::Engine> {
+        if self.browses_elsewhere() || self.helpers == browser_engines::SAME || health.browsers.is_empty() {
+            return None;
+        }
+        browser_engines::get(&self.helpers).filter(|e| {
+            health
+                .engine(&self.engine)
+                .is_none_or(|of_request| of_request.id != e.id)
+        })
+    }
+
+    /// The one a helper opens now. Until its image is on the server, that of its request: a helper is not left
+    /// without a browser.
+    pub async fn browser_of_helper(&self) -> Option<&'static browser_engines::Engine> {
+        if self.browses_elsewhere() || self.helpers == browser_engines::SAME {
+            return None;
+        }
+        let health = self.health().await.ok()?;
+        self.engine_of_helpers(&health).filter(|e| {
+            health
+                .browsers
+                .get(&e.id)
+                .is_some_and(|i| i.state == crate::images::ImageState::Ready)
+        })
     }
 
     /// Where somebody's own browser is, for the choice [`browser_engines::OWN`] (ADR-0154).

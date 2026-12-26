@@ -14,6 +14,15 @@ pub const OWN: &str = "own";
 /// What a choice is worth: [`AUTO`], then every browser of the list.
 pub const CHOICES: &[&str] = &[AUTO, "full", "light", "chrome", "text", OWN];
 
+/// The browser of the helpers of a request (ADR-0161): the one of the request itself.
+pub const SAME: &str = "same";
+
+/// What the helpers of a request can have: only what takes less than a complete browser, or the same as the request.
+pub const FOR_HELPERS: &[&str] = &["text", "light", SAME];
+
+/// The one they have unless an administrator chose.
+pub const HELPERS: &str = "text";
+
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
 pub struct Engine {
     pub id: String,

@@ -986,7 +986,7 @@
         "failed": "无法下载浏览器镜像：{error}。请您关闭并重新打开该选项以重试。"
       },
       "browsers": {
-        "intro": "只有您选择的那一个会保留在服务器上。新的会先被引入，然后旧的会被移除。",
+        "intro": "只有您选择的浏览器会保留在服务器上，同时保留辅助浏览器。新浏览器会先被引入，然后旧浏览器会被移除。",
         "autoNow": "当前：{name}。",
         "about": {
           "full": "最受网站接受。您可以实时查看并接管，例如用于登录。",
@@ -999,6 +999,10 @@
         "recommendedInfo": "适合此服务器内存的那一个。",
         "used": "使用中",
         "usedInfo": "助手用来打开页面的那个。",
+        "helpers": "助手",
+        "helpersInfo": "大型请求的助手们用来打开页面的浏览器。无法在该浏览器中使用的页面将返回给主助手。",
+        "helpersSame": "每个助手随后会占用与主助手相同的内存。",
+        "helpersOwn": "使用您自己的浏览器时，助手也会使用它：不会再有页面由该服务器代替发出。",
         "memory": "最多 {memory} 内存",
         "disk": "{disk} 磁盘",
         "downloading": "正在下载其镜像…",
@@ -8459,7 +8463,8 @@
     "open": "运行设置助手",
     "why": {
       "search": "为了查找信息，您的助手需要一个搜索服务。SearXNG 在此服务器上运行，无需账户或密钥；其他服务则需要提供。",
-      "memory": "您的助手通过词语来回忆所记内容。借助在此服务器上运行的小型模型，它还能通过含义来查找：“我的房东”会找到“公寓的主人”。"
+      "memory": "您的助手通过词语来回忆所记内容。借助在此服务器上运行的小型模型，它还能通过含义来查找：“我的房东”会找到“公寓的主人”。",
+      "browser": "有了浏览器，您的助手可以为您打开页面、填写表单并登录，您可以选择观看。对于大型请求，其助手会使用一个更轻量的浏览器。"
     },
     "recommend": {
       "comfortable": {
@@ -11320,6 +11325,8 @@
     "listHint": "每行一项。",
     "noLimit": "0 表示无限制。",
     "range": "介于 {min} 和 {max} 之间。",
+    "suits": "推荐用于此服务器：{value}。",
+    "overSuits": "此服务器可能会变慢：鉴于其内存和处理器，推荐{value}。",
     "default": "默认值：{value}。",
     "errors": {
       "required": "请填写此项。",
@@ -12092,11 +12099,19 @@
         "about": "助手用来打开网页的浏览器。其他浏览器不会保留在服务器上。",
         "engine": "浏览器",
         "engine_auto": "自动：为此服务器推荐的那一个",
-        "engine_full": "完整浏览器",
-        "engine_light": "轻量浏览器",
+        "engine_full": "完整浏览器 (Chromium)",
+        "engine_light": "轻量浏览器 (Chromium)",
         "engine_chrome": "Google Chrome",
-        "engine_text": "仅文本",
+        "engine_text": "仅文本 (Lightpanda)",
         "engine_own": "您自己的浏览器"
+      },
+      "helpers_browser": {
+        "name": "助手们的浏览器",
+        "about": "对于大型请求，助手会将部分工作分配给同时进行搜索和阅读的助手们。每个助手使用轻量浏览器可让服务器保持轻松。",
+        "engine": "浏览器",
+        "engine_text": "仅文本（Lightpanda）",
+        "engine_light": "轻量浏览器（Chromium）",
+        "engine_same": "与助手相同"
       },
       "own_browser": {
         "name": "您自己的浏览器",

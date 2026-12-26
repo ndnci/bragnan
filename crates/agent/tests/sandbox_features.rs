@@ -243,6 +243,53 @@ async fn only_the_chosen_browser_stays() {
     assert!(having("chrome", Features::default()).await.is_empty());
 }
 
+/// Helpers have a light browser of their own (ADR-0161), brought beside the one of their request: not twice the same,
+/// not for somebody's own browser, and only once it is there.
+#[tokio::test]
+async fn helpers_have_a_light_browser_of_their_own() {
+    use bragnan_sandbox::images::ImageState;
+
+    let db = fresh_db().await;
+    let on = Features {
+        internet: true,
+        browser: true,
+        ..Features::default()
+    };
+    let sandbox = bragnan_sandbox::testing::stand_in(ImageState::Ready).await;
+    let having = async |choice: &str, helpers: &str| {
+        let client = sandbox.client.clone().with_engine(choice).with_helpers(helpers);
+        features::reconcile_images(db.system(), on, Some(&client), false)
+            .await
+            .unwrap();
+        let mut all = sandbox.wanted();
+        all.retain(|i| i.starts_with("browser"));
+        (all, client.browser_of_helper().await.map(|e| e.id.as_str()))
+    };
+    let two = |a: &str, b: &str| vec![a.to_owned(), b.to_owned()];
+    assert_eq!(
+        having("full", "text").await,
+        (two("browser", "browser-text"), Some("text"))
+    );
+    assert_eq!(
+        having("chrome", "light").await,
+        (two("browser-chrome", "browser-light"), Some("light"))
+    );
+    assert_eq!(
+        having("light", "light").await,
+        (vec!["browser-light".to_owned()], None)
+    );
+    assert_eq!(having("full", "same").await, (vec!["browser".to_owned()], None));
+    assert_eq!(having("own", "text").await.1, None);
+
+    let failing = bragnan_sandbox::testing::stand_in(ImageState::Failed).await;
+    let client = failing.client.clone().with_helpers("text");
+    assert_eq!(
+        client.browser_of_helper().await,
+        None,
+        "that of the request meanwhile"
+    );
+}
+
 /// A download that fails does not take away the browser that works.
 #[tokio::test]
 async fn the_browser_that_works_stays_until_the_new_one_is_there() {

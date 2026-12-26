@@ -1056,8 +1056,9 @@ FSETID
 krunner
 Lightpanda
 chatcmpl
-logprobs
 icanon
+logprobs
+selfh
 xhigh
 metainfo
 appstream

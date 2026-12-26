@@ -986,7 +986,7 @@
         "failed": "Brauzerin görüntüsü endirilə bilmədi: {error}. Təkrar cəhd etmək üçün seçimi söndürüb yandırın."
       },
       "browsers": {
-        "intro": "Yalnız seçdiyiniz serverdə qalır. Yeni əvvəlcə gətirilir, sonra köhnə silinir.",
+        "intro": "Yalnız seçdiyiniz serverdə qalır, köməkçilərdən biri ilə. Yeni biri əvvəlcə gətirilir, sonra köhnəsi silinir.",
         "autoNow": "Burada: {name}.",
         "about": {
           "full": "Saytlar tərəfindən ən çox qəbul edilən. Onu canlı izləyə və idarə edə bilərsiniz, məsələn, daxil olmaq üçün.",
@@ -999,6 +999,10 @@
         "recommendedInfo": "Bu serverin yaddaşına uyğun olan.",
         "used": "İstifadədə",
         "usedInfo": "Köməkçinin səhifələri açdığı brauzer.",
+        "helpers": "Köməkçilər",
+        "helpersInfo": "Böyük sorğunun köməkçilərinin səhifələri açdığı brauzer. İstifadə edə bilmədikləri səhifə assistentə qayıdır.",
+        "helpersSame": "Hər bir köməkçi daha sonra assistent qədər yaddaş tutur.",
+        "helpersOwn": "Öz brauzerinizlə köməkçilər də ondan istifadə edir: heç bir səhifə bu server vasitəsilə xaricə çıxmır.",
         "memory": "{memory} qədər yaddaş",
         "disk": "{disk} disk",
         "downloading": "Onun şəkli yüklənir…",
@@ -8459,7 +8463,8 @@
     "open": "Quraşdırma köməkçisini işə salın",
     "why": {
       "search": "Bir şey axtarmaq üçün köməkçinizə axtarış xidməti lazımdır. SearXNG bu serverdə hesab və ya açar olmadan işləyir; digərləri isə birini tələb edir.",
-      "memory": "Köməkçiniz xatırladıqlarını sözlərinə görə tapır. Bu serverdə işləyən kiçik bir modellə, o, həm də mənaya görə tapır: “mənim ev sahibim” “mənzilin sahibini” tapır."
+      "memory": "Köməkçiniz xatırladıqlarını sözlərinə görə tapır. Bu serverdə işləyən kiçik bir modellə, o, həm də mənaya görə tapır: “mənim ev sahibim” “mənzilin sahibini” tapır.",
+      "browser": "Brauzer ilə assistentiniz sizin üçün səhifələri açır, formaları doldurur və daxil olur, istəsəniz izləyə bilərsiniz. Böyük sorğular üçün onun köməkçilərinin daha yüngül brauzeri var."
     },
     "recommend": {
       "comfortable": {
@@ -11320,6 +11325,8 @@
     "listHint": "Hər sətirdə bir.",
     "noLimit": "0 limitsiz deməkdir.",
     "range": "{min} və {max} arasında.",
+    "suits": "Bu server üçün tövsiyə olunur: {value}.",
+    "overSuits": "Bu server yavaşlaya bilər: yaddaşı və prosessorları üçün {value} tövsiyə olunur.",
     "default": "Defolt: {value}.",
     "errors": {
       "required": "Bunu doldurun.",
@@ -12092,11 +12099,19 @@
         "about": "Köməkçinin veb səhifələri açdığı brauzer. Digərləri serverdə saxlanılmır.",
         "engine": "Brauzer",
         "engine_auto": "Avtomatik: bu server üçün tövsiyə olunan",
-        "engine_full": "Tam brauzer",
-        "engine_light": "Yüngül brauzer",
+        "engine_full": "Tam brauzer (Chromium)",
+        "engine_light": "Yüngül brauzer (Chromium)",
         "engine_chrome": "Google Chrome",
-        "engine_text": "Yalnız mətn",
+        "engine_text": "Yalnız mətn (Lightpanda)",
         "engine_own": "Öz brauzeriniz"
+      },
+      "helpers_browser": {
+        "name": "Köməkçilərin brauzeri",
+        "about": "Böyük sorğular üçün assistent işin hissələrini yan-yana axtarış edən və oxuyan köməkçilərə ötürür. Hər birinin yüngül brauzeri serveri rahat saxlayır.",
+        "engine": "Brauzer",
+        "engine_text": "Yalnız mətn (Lightpanda)",
+        "engine_light": "Yüngül brauzer (Chromium)",
+        "engine_same": "Assistentlə eyni"
       },
       "own_browser": {
         "name": "Öz brauzeriniz",

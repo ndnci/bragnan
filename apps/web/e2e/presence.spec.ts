@@ -203,22 +203,22 @@ test("pages carry a nonce-based Content-Security-Policy", async () => {
 test("setup assistant: simple steps, a model recommendation, advanced mode, then the guide", async () => {
   const wizard = page.getByRole("dialog", { name: "Set up your assistant" });
   await expect(wizard).toBeVisible();
-  await expect(wizard.getByRole("heading", { name: "Step 1 of 8 · Profile" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 1 of 9 · Profile" })).toBeVisible();
   await expect(wizard.getByText("nothing subscribes you to a paid service")).toBeVisible();
   await wizard.getByRole("button", { name: "Next" }).click();
   // The mode chosen on the page before is in place, and can be changed here.
-  await expect(wizard.getByRole("heading", { name: "Step 2 of 8 · Autonomy" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 2 of 9 · Autonomy" })).toBeVisible();
   await expect(wizard.getByText("Now: Careful")).toBeVisible();
   await wizard.getByRole("button", { name: "Next" }).click();
   // What everyone has here, one switch each.
-  await expect(wizard.getByRole("heading", { name: "Step 3 of 8 · Features" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 3 of 9 · Features" })).toBeVisible();
   await expect(wizard.getByRole("switch", { name: "Waking Bragnan by voice" })).toBeChecked();
   await wizard.getByRole("button", { name: "Next" }).click();
   // Proposed, and off: nobody receives one without asking for it.
-  await expect(wizard.getByRole("heading", { name: "Step 4 of 8 · Morning brief" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 4 of 9 · Morning brief" })).toBeVisible();
   await expect(wizard.getByRole("button", { name: "Turn on" })).toBeVisible();
   await wizard.getByRole("button", { name: "Next" }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 5 of 8 · Models" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 5 of 9 · Models" })).toBeVisible();
   // The recommendation comes from this server's memory, shown to administrators.
   await expect(
     wizard.getByRole("region", { name: /fit on this server|A hosted service is recommended/ }),
@@ -238,12 +238,15 @@ test("setup assistant: simple steps, a model recommendation, advanced mode, then
   await expect(wizard.getByRole("heading", { name: "Step 8 of 21 · Voice" })).toBeVisible();
   await expect(wizard.getByRole("radio", { name: "Your browser" })).toBeChecked();
   await wizard.getByText("Simple", { exact: true }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 1 of 8 · Profile" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 1 of 9 · Profile" })).toBeVisible();
   // Nobody chose a search service on this server yet: the simple mode asks too.
   for (let i = 0; i < 5; i++) await wizard.getByRole("button", { name: "Next" }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 6 of 8 · Search on the web" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 6 of 9 · Search on the web" })).toBeVisible();
+  // Nor a browser: the sandbox of this instance can have one.
+  await wizard.getByRole("button", { name: "Next" }).click();
+  await expect(wizard.getByRole("heading", { name: "Step 7 of 9 · Browser" })).toBeVisible();
   for (let i = 0; i < 2; i++) await wizard.getByRole("button", { name: "Next" }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 8 of 8 · Security" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 9 of 9 · Security" })).toBeVisible();
   await wizard.getByRole("button", { name: "Finish" }).click();
   await expect(wizard).toHaveCount(0);
 });

@@ -2,7 +2,7 @@
 
 import { Alert, Button, NumberInput, PasswordInput, Switch, Textarea, TextInput } from "@mantine/core";
 import { useMediaQuery } from "@mantine/hooks";
-import { IconExternalLink, IconWorldOff } from "@tabler/icons-react";
+import { IconAlertTriangle, IconExternalLink, IconWorldOff } from "@tabler/icons-react";
 import { ApiError } from "@bragnan/sdk";
 import { useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
@@ -409,21 +409,29 @@ function Field({
           />
         );
       return (
-        <NumberInput
-          {...common}
-          description={said(
-            hint,
-            f.min != null && f.max != null && t("range", { min: f.min, max: f.max }),
-            f.zero && t("noLimit"),
-            f.default && t("default", { value: f.default }),
+        <div className="flex flex-col gap-2">
+          <NumberInput
+            {...common}
+            description={said(
+              hint,
+              f.recommended != null && t("suits", { value: f.recommended }),
+              f.min != null && f.max != null && t("range", { min: f.min, max: f.max }),
+              f.zero && t("noLimit"),
+              f.default && t("default", { value: f.default }),
+            )}
+            allowDecimal={false}
+            allowNegative={false}
+            thousandSeparator=" "
+            value={value === "" ? "" : Number(value)}
+            onChange={(v) => onChange(String(v))}
+            data-autofocus
+          />
+          {f.recommended != null && Number(value) > f.recommended && (
+            <Alert color="yellow" variant="light" icon={<IconAlertTriangle size={16} aria-hidden="true" />}>
+              {t("overSuits", { value: f.recommended })}
+            </Alert>
           )}
-          allowDecimal={false}
-          allowNegative={false}
-          thousandSeparator=" "
-          value={value === "" ? "" : Number(value)}
-          onChange={(v) => onChange(String(v))}
-          data-autofocus
-        />
+        </div>
       );
     case "list":
       return (
