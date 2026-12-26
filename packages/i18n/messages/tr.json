@@ -5562,6 +5562,37 @@
       "needsManager": "Bu sunucuda hiçbir şey kendiliğinden yüklenmez: yönetici gerektirir, bu kurulumda yok.",
       "connectFirst": "Henüz hiçbir şey kendiliğinden yüklenmiyor: önce Bragnan'ı platformuna bağlayın.",
       "failed": "Bragnan {version} kendini yükleyemedi ve tekrar denenmiyor. Yine de Güncelle'ye basabilirsiniz."
+    },
+    "notes": {
+      "original": "Orijinal",
+      "translation": "Çevir",
+      "translationAbout": "Asistanınız bu notları sizin modelinizle dilinize çevirir.",
+      "translationWorking": "Çevriliyor…",
+      "summary": "Özetle",
+      "summaryAbout": "Asistanınız önemli olanı birkaç satırda sizin modelinizle anlatır.",
+      "summaryWorking": "Özetleniyor…",
+      "noModel": "Bu bir model gerektirir: Bragnan'ım, Modeller bölümüne bir tane ekleyin.",
+      "failed": "Notlar asistan tarafından okunamadı",
+      "byBragnan": "Projenin referans notlarından asistanınız tarafından yazılmıştır."
+    },
+    "versions": {
+      "all": "Tüm sürümler ({count})",
+      "title": "Tüm sürümler",
+      "intro": "Bragnan'ın her sürümünde nelerin değiştiği. Okumak için birine basın.",
+      "none": "Liste, yeni sürümler için bir sonraki kontrolde gelir.",
+      "current": "Yüklü",
+      "newer": "Mevcut",
+      "beta": "Beta",
+      "ran": "{day} tarihinde buraya yüklendi",
+      "pages": {
+        "first": "İlk sayfa",
+        "previous": "Önceki sayfa",
+        "next": "Sonraki sayfa",
+        "last": "Son sayfa"
+      },
+      "currentInfo": "Bu sunucunun şu anda çalıştırdığı sürüm.",
+      "newerInfo": "Bu sunucunun çalıştırdığı sürümden daha yeni: yükleyebilirsiniz.",
+      "betaInfo": "Herkes almadan önce denenmek üzere erken yayınlanan bir sürüm."
     }
   },
   "installCount": {
@@ -12548,6 +12579,8 @@
   },
   "message": {
     "options": "Bu mesaj için seçenekler",
+    "whole": "Mesajın tamamını gör",
+    "yours": "Talebiniz",
     "delete": "Sil",
     "sure": "Bu istek silinsin mi?",
     "about": "Mesajınız, yanıtı ve adımları kalıcı olarak silinir. Oluşturduğu dosyalar veya görevler gibi şeyler ve bundan hatırladıklarım kalır.",

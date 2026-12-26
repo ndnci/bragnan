@@ -3,18 +3,26 @@
 
 use std::collections::BTreeMap;
 
-use axum::{Json, extract::State, http::StatusCode};
+use axum::{
+    Json,
+    extract::{Query, State},
+    http::StatusCode,
+};
+use bragnan_agent::private::Private;
+use bragnan_agent::release_notes::Wanted;
+use bragnan_agent::runs::{self, StartRun};
 use bragnan_core::Error;
 use bragnan_core::config::AutoMode;
 use bragnan_db::{db_err, sqlx};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use time::OffsetDateTime;
-use utoipa::ToSchema;
+use utoipa::{IntoParams, ToSchema};
 
 use crate::{
     auth::Authed,
     error::{ApiResult, Problem},
+    routes::runs::CreatedRun,
     state::AppState,
 };
 
@@ -366,4 +374,147 @@ pub async fn check_now(
     }
     check(&state).await?;
     Ok((StatusCode::ACCEPTED, Json(view(&state).await?)))
+}
+
+/// How many versions a page of the list has.
+const PER_PAGE: usize = 10;
+
+#[derive(Deserialize, IntoParams)]
+pub struct HistoryQuery {
+    /// From 1.
+    pub page: Option<usize>,
+}
+
+/// One version of the signed list, and what it is here.
+#[derive(Serialize, ToSchema)]
+#[schema(as = PublishedVersion)]
+pub struct VersionDto {
+    pub release: ReleaseDto,
+    /// `current` runs here, `newer` comes after it, `older` came before.
+    pub state: &'static str,
+    /// The first time it ran here, when Bragnan was already writing it down.
+    #[schema(value_type = Option<String>, format = DateTime)]
+    pub first_ran_at: Option<String>,
+}
+
+#[derive(Serialize, ToSchema)]
+#[schema(as = VersionsPage)]
+pub struct HistoryDto {
+    /// Newest first.
+    pub versions: Vec<VersionDto>,
+    pub page: usize,
+    pub pages: usize,
+    pub total: usize,
+}
+
+/// Every version the last verified list has. Beta ones only for who gets them, or where one ran.
+async fn published(state: &AppState) -> Result<Vec<VersionDto>, Error> {
+    let pool = state.db.system();
+    let list: Value = sqlx::query_scalar("SELECT published FROM update_status")
+        .fetch_one(pool)
+        .await
+        .map_err(db_err)?;
+    let list: Vec<ReleaseDto> = serde_json::from_value(list).unwrap_or_default();
+    let ran: Vec<(String, OffsetDateTime)> =
+        sqlx::query_as("SELECT version, first_ran_at FROM instance_versions")
+            .fetch_all(pool)
+            .await
+            .map_err(db_err)?;
+    let beta = state.cfg.updates.as_ref().is_some_and(|u| u.channel == "beta");
+    let format = &time::format_description::well_known::Rfc3339;
+    Ok(list
+        .into_iter()
+        .map(|release| VersionDto {
+            state: if release.version == CURRENT {
+                "current"
+            } else if bragnan_releases::is_newer(&release.version, CURRENT) {
+                "newer"
+            } else {
+                "older"
+            },
+            first_ran_at: ran
+                .iter()
+                .find(|(v, _)| *v == release.version)
+                .and_then(|(_, at)| at.format(format).ok()),
+            release,
+        })
+        .filter(|v| {
+            let stable = v.release.channel == "stable" && !v.release.version.contains('-');
+            beta || stable || v.state == "current" || v.first_ran_at.is_some()
+        })
+        .collect())
+}
+
+/// Every version published, with what each changed and whether it ran here, ten at a time.
+#[utoipa::path(get, operation_id = "listVersions", path = "/api/v1/admin/updates/history", tag = "health",
+    params(HistoryQuery),
+    responses((status = 200, body = HistoryDto), (status = 403, body = Problem)))]
+pub async fn history(
+    State(state): State<AppState>,
+    _: Authed,
+    Query(q): Query<HistoryQuery>,
+) -> ApiResult<Json<HistoryDto>> {
+    let all = published(&state).await?;
+    let (total, pages) = (all.len(), all.len().div_ceil(PER_PAGE).max(1));
+    let page = q.page.unwrap_or(1).clamp(1, pages);
+    Ok(Json(HistoryDto {
+        versions: all
+            .into_iter()
+            .skip((page - 1) * PER_PAGE)
+            .take(PER_PAGE)
+            .collect(),
+        page,
+        pages,
+        total,
+    }))
+}
+
+#[derive(Deserialize, ToSchema)]
+pub struct ReleaseNotesRequest {
+    pub version: String,
+    /// What is wanted of its notes, in the language of the person's app.
+    pub wanted: Wanted,
+}
+
+/// Has the assistant translate the notes of a version, or sum them up: a request of its own, private, without a tool,
+/// that knows nothing of the person. The notes are those of the signed list. Follow it, stop it and pay for it as for
+/// any other; it is in no list, and deleted like private requests are.
+#[utoipa::path(post, operation_id = "readReleaseNotes", path = "/api/v1/admin/updates/notes", tag = "health",
+    request_body = ReleaseNotesRequest,
+    responses((status = 201, body = CreatedRun), (status = 403, body = Problem), (status = 404, body = Problem)))]
+pub async fn notes(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Json(req): Json<ReleaseNotesRequest>,
+) -> ApiResult<(StatusCode, Json<CreatedRun>)> {
+    // What was found before every version was kept is only among those offered.
+    let mut all: Vec<ReleaseDto> = published(&state).await?.into_iter().map(|v| v.release).collect();
+    all.extend(offered(&state).await?);
+    let release = all.into_iter().find(|r| r.version == req.version);
+    let mut notes = release.map(|r| r.notes).ok_or_else(Error::not_found)?;
+    let text = match notes.remove("en") {
+        Some(text) => text,
+        None => notes.into_values().next().unwrap_or_default(),
+    };
+    if text.trim().is_empty() {
+        return Err(Error::not_found().into());
+    }
+    let (run, message) = runs::start(
+        &state.db,
+        ctx.scope(),
+        StartRun {
+            text: text.chars().take(runs::MAX_INPUT_CHARS).collect(),
+            private: Some(Private::Blank),
+            notes: Some(req.wanted),
+            ..Default::default()
+        },
+    )
+    .await?;
+    Ok((
+        StatusCode::CREATED,
+        Json(CreatedRun {
+            run: run.into(),
+            message: message.into(),
+        }),
+    ))
 }

@@ -222,6 +222,8 @@ pub struct StartRun {
     pub finding: bool,
     /// It only says which arrangements of the home screen suit what is described, for this screen (ADR-0156).
     pub arranging: Option<crate::arranging::Screen>,
+    /// It only translates or sums up its text, the notes of a version ([`crate::release_notes`]).
+    pub notes: Option<crate::release_notes::Wanted>,
     /// The first conversation: the person lets the assistant get to know them (`crate::introduction`). What
     /// follows in its conversation is part of it.
     pub introduction: bool,
@@ -370,6 +372,8 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
         Some(crate::requests::FIND)
     } else if let Some(screen) = input.arranging {
         Some(screen.purpose())
+    } else if let Some(wanted) = input.notes {
+        Some(wanted.purpose())
     } else if private.is_some() || input.automation.is_some() || input.task.is_some() || input.research {
         // Nothing is kept of a private request, and the others have a work of their own
         None
