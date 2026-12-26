@@ -161,33 +161,43 @@ pub fn can_be_app(markdown: &str) -> bool {
 
 /// The page with other names for its APIs, wherever a view reads or sends.
 pub fn with_apis(markdown: &str, name: &impl Fn(&str) -> String) -> String {
-    fn renamed(value: &mut Value, depth: usize, name: &impl Fn(&str) -> String) {
+    changed(markdown, &|key, value| {
+        let api = value.get("api")?.as_str()?;
+        (key == "source" || key == "call").then(|| {
+            let mut value = value.clone();
+            value["api"] = name(api).into();
+            value
+        })
+    })
+}
+
+/// The page where `change` gives something else for what a view holds under a key, however deep the view is.
+pub(crate) fn changed(markdown: &str, change: &impl Fn(&str, &Value) -> Option<Value>) -> String {
+    fn within(value: &mut Value, depth: usize, change: &impl Fn(&str, &Value) -> Option<Value>) {
         match value {
             Value::String(text) if depth <= DEPTH && text.contains("view:") => {
-                *text = page(text, depth + 1, name);
+                *text = page(text, depth + 1, change);
             }
-            Value::Array(all) => all.iter_mut().for_each(|v| renamed(v, depth, name)),
+            Value::Array(all) => all.iter_mut().for_each(|v| within(v, depth, change)),
             Value::Object(all) => {
                 for (key, v) in all {
-                    if (key == "source" || key == "call")
-                        && let Some(api) = v.get("api").and_then(Value::as_str).map(name)
-                    {
-                        v["api"] = api.into();
+                    if let Some(other) = change(key, v) {
+                        *v = other;
                     }
-                    renamed(v, depth, name);
+                    within(v, depth, change);
                 }
             }
             _ => {}
         }
     }
-    fn page(text: &str, depth: usize, name: &impl Fn(&str) -> String) -> String {
+    fn page(text: &str, depth: usize, change: &impl Fn(&str, &Value) -> Option<Value>) -> String {
         let mut out = text.to_owned();
         for f in find(text).0.into_iter().rev() {
             let Ok(mut data) = serde_json::from_str::<Value>(&f.body) else {
                 continue;
             };
             let before = data.clone();
-            renamed(&mut data, depth, name);
+            within(&mut data, depth, change);
             if data != before {
                 let end = if text[f.range.clone()].ends_with('\n') {
                     "\n"
@@ -199,7 +209,7 @@ pub fn with_apis(markdown: &str, name: &impl Fn(&str) -> String) -> String {
         }
         out
     }
-    page(markdown, 0, name)
+    page(markdown, 0, change)
 }
 
 /// Entries shown of a list in a sample.

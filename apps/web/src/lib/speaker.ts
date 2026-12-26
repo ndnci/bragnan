@@ -6,6 +6,7 @@
 
 import { useSyncExternalStore } from "react";
 import { speakText } from "./api";
+import { speaks } from "@bragnan/client/interpreter";
 import { chunkText } from "@bragnan/client/speech";
 import { pickSystemVoice } from "./voice";
 
@@ -16,10 +17,15 @@ export interface SpeakOptions {
   rate: number;
   /** System mode: the browser voice's name. */
   voice?: string | null;
+  /** Fails with `NoVoice` rather than being read by a voice of another language. */
+  onlyLang?: boolean;
   /** Called when everything was read (not when stopped). */
   onEnd?: () => void;
   onError?: (e: unknown) => void;
 }
+
+/** No voice of this device speaks the language. */
+export class NoVoice extends Error {}
 
 class Speaker {
   private generation = 0;
@@ -75,7 +81,12 @@ class Speaker {
   private async withBrowser(chunks: string[], opts: SpeakOptions, generation: number) {
     if (!("speechSynthesis" in window)) throw new Error("unsupported");
     const synth = window.speechSynthesis;
-    const voice = pickSystemVoice(synth.getVoices(), opts.lang, opts.voice);
+    const all = synth.getVoices();
+    const of = opts.onlyLang ? all.filter((v) => speaks(v.lang, opts.lang)) : all;
+    // A browser that has not listed its voices yet says nothing of them.
+    if (all.length > 0 && of.length === 0) throw new NoVoice();
+    const chosen = of.some((v) => v.name === opts.voice) ? opts.voice : null;
+    const voice = pickSystemVoice(of, opts.lang, chosen);
     for (const chunk of chunks) {
       if (generation !== this.generation) return;
       const u = new SpeechSynthesisUtterance(chunk);
@@ -94,11 +105,13 @@ class Speaker {
     const abort = new AbortController();
     this.abort = abort;
     const lang = opts.lang.split(/[-_]/)[0];
-    let next: Promise<Blob> | null = speakText(chunks[0] ?? "", lang, abort.signal);
+    const piece = (i: number) =>
+      speakText(chunks[i] ?? "", { language: lang, onlyLanguage: opts.onlyLang, signal: abort.signal });
+    let next: Promise<Blob> | null = piece(0);
     for (let i = 0; i < chunks.length && next; i++) {
       const blob = await next;
       if (generation !== this.generation) return;
-      next = i + 1 < chunks.length ? speakText(chunks[i + 1] ?? "", lang, abort.signal) : null;
+      next = i + 1 < chunks.length ? piece(i + 1) : null;
       // Keep the next fetch from failing unobserved while this piece plays.
       next?.catch(() => undefined);
       const url = URL.createObjectURL(blob);

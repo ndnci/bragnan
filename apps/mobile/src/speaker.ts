@@ -8,6 +8,7 @@ import { createAudioPlayer, type AudioPlayer } from "expo-audio";
 import { File, Paths } from "expo-file-system";
 import * as Speech from "expo-speech";
 import type { Session } from "@bragnan/client";
+import { speaks } from "@bragnan/client/interpreter";
 import { chunkText } from "@bragnan/client/speech";
 
 interface Voice {
@@ -15,7 +16,12 @@ interface Voice {
   session: Session;
   language: string;
   rate: number;
+  /** Fails with `NoVoice` rather than being read by a voice of another language. */
+  onlyLanguage?: boolean;
 }
+
+/** No voice of this phone speaks the language. */
+export class NoVoice extends Error {}
 
 let turn = 0;
 let speaking = false;
@@ -47,14 +53,21 @@ export async function say(text: string, voice: Voice): Promise<boolean> {
   try {
     await (voice.mode === "system" ? withPhone(pieces, voice, mine) : withInstance(pieces, voice, mine));
     return mine === turn;
-  } catch {
+  } catch (e) {
+    // Somebody who only wants an answer read goes on without it; here it has to be said.
+    if (voice.onlyLanguage && mine === turn) throw e;
     return false;
   } finally {
     if (mine === turn) set(false);
   }
 }
 
-async function withPhone(pieces: string[], { language, rate }: Voice, mine: number) {
+async function withPhone(pieces: string[], { language, rate, onlyLanguage }: Voice, mine: number) {
+  if (onlyLanguage) {
+    const voices = await Speech.getAvailableVoicesAsync();
+    // Some phones list none, and speak all the same.
+    if (voices.length > 0 && !voices.some((v) => speaks(v.language, language))) throw new NoVoice();
+  }
   for (const piece of pieces) {
     if (mine !== turn) return;
     await new Promise<void>((resolve, reject) => {
@@ -70,13 +83,21 @@ async function withPhone(pieces: string[], { language, rate }: Voice, mine: numb
 }
 
 /** One piece as a sound, in a file that lasts until it was played. */
-async function fetched(text: string, { session, language }: Voice): Promise<File> {
+async function fetched(text: string, { session, language, onlyLanguage }: Voice): Promise<File> {
   const r = await session.fetch(`${session.instance.url}/api/v1/voice/speak`, {
     method: "POST",
     headers: { "content-type": "application/json" },
-    body: JSON.stringify({ text, language }),
+    body: JSON.stringify({
+      text,
+      language: onlyLanguage ? language.split("-")[0] : language,
+      only_language: onlyLanguage ?? false,
+    }),
   });
-  if (!r.ok) throw new Error(`speak ${r.status}`);
+  if (!r.ok) {
+    // The only field it refuses with a language that is one: no voice of the instance speaks it.
+    if (onlyLanguage && r.status === 422) throw new NoVoice();
+    throw new Error(`speak ${r.status}`);
+  }
   const file = new File(Paths.cache, `reply-${Date.now()}-${Math.random().toString(36).slice(2)}.audio`);
   file.write(new Uint8Array(await r.arrayBuffer()));
   return file;

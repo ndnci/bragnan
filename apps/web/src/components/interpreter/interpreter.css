@@ -1,0 +1,96 @@
+/* Two people talk (ADR-0201): their sides, beside each other or, on a phone, face to face. */
+.interpreter-sides {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.interpreter-side {
+  display: flex;
+  min-width: 0;
+  height: min(56dvh, 520px);
+  flex-direction: column;
+  gap: 12px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  padding: 14px;
+}
+.interpreter-lines {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+.interpreter-lines > li {
+  display: flex;
+  max-width: 92%;
+  align-items: center;
+  gap: 4px;
+}
+.interpreter-lines > li[data-own] {
+  flex-direction: row-reverse;
+  align-self: flex-end;
+}
+.interpreter-lines p {
+  margin: 0;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  padding: 8px 12px;
+  font-size: 17px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.interpreter-lines > li[data-own] p {
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+/* What the other person just said is read from across a table. */
+.interpreter-lines > li:last-child:not([data-own]) p {
+  font-size: 22px;
+}
+.interpreter-lines > .interpreter-empty {
+  margin: auto;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+.interpreter-foot {
+  display: flex;
+  min-height: 58px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.interpreter-speak {
+  display: inline-flex;
+  min-height: 54px;
+  align-items: center;
+  gap: 10px;
+  border-radius: 999px;
+  background: var(--mantine-primary-color-filled);
+  color: var(--mantine-primary-color-contrast);
+  padding: 0 26px;
+  font-size: 17px;
+  font-weight: 600;
+}
+.interpreter-speak:disabled {
+  opacity: 0.45;
+}
+@media (max-width: 640px) {
+  .interpreter-sides {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 10px;
+  }
+  .interpreter-side {
+    height: calc(50dvh - 84px);
+    min-height: 240px;
+  }
+  .interpreter-sides[data-across] .interpreter-side[data-side="theirs"] {
+    transform: rotate(180deg);
+  }
+}

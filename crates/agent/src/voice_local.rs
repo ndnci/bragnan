@@ -357,6 +357,33 @@ pub fn pick_voice(status: &LocalStatus, chosen: Option<&str>, language: Option<&
         .or_else(|| voices.first().map(|m| m.id.clone()))
 }
 
+/// A voice that speaks this language, the chosen one first; none rather than a voice of another language.
+pub fn voice_of(status: &LocalStatus, chosen: Option<&str>, language: &str) -> Option<String> {
+    let speaks = |m: &LocalModel| {
+        m.kind == "tts" && m.installed && m.languages.iter().any(|l| same_speech(l, language))
+    };
+    let chosen = chosen.filter(|c| status.models.iter().any(|m| m.id == **c && speaks(m)));
+    let some = status.models.iter().filter(|m| speaks(m));
+    chosen.map(str::to_owned).or_else(|| {
+        some.clone()
+            .find(|m| m.gender.as_deref() == Some("female"))
+            .or_else(|| some.clone().next())
+            .map(|m| m.id.clone())
+    })
+}
+
+/// The two writings of Norwegian are spoken by the same voices.
+fn same_speech(a: &str, b: &str) -> bool {
+    let base = |l: &str| {
+        if matches!(l, "nb" | "nn") {
+            "no".to_owned()
+        } else {
+            l.to_owned()
+        }
+    };
+    base(a) == base(b)
+}
+
 /// Installs a model in the background (the download may take minutes): payload `{"model": id}`.
 pub struct Install {
     pub voice: Option<LocalVoice>,
@@ -469,5 +496,9 @@ mod tests {
         // No voice of the language: any installed one rather than silence.
         assert_eq!(pick_voice(&s, None, Some("de")).as_deref(), Some("joe"));
         assert_eq!(pick_stt(&status(&[]), None), None);
+        // For somebody who understands nothing else, no voice rather than one of another language.
+        assert_eq!(voice_of(&s, Some("gilles"), "fr").as_deref(), Some("gilles"));
+        assert_eq!(voice_of(&s, Some("gilles"), "en").as_deref(), Some("joe"));
+        assert_eq!(voice_of(&s, Some("gilles"), "de"), None);
     }
 }

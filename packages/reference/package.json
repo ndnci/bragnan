@@ -8,6 +8,7 @@
     "./licenses.json": "./licenses.json",
     "./currencies.json": "./currencies.json",
     "./countries.json": "./countries.json",
+    "./languages.json": "./languages.json",
     "./regions.json": "./regions.json"
   }
 }

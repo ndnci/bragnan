@@ -109,11 +109,14 @@ worker**, then restart them. Secrets also have a `_FILE` form: the path of a fil
 | Requests of the same person tell each other what they find, wait for one another and hand work over (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_REQUESTS_TOGETHER` |
 | Programs made for a model talk to Bragnan ([Bragnan in other programs](openai-address.md)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_OPENAI_API` |
 | Links that show a copy of an answer ([Answers](../guide/answers.md#share-an-answer)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_ANSWER_LINKS` |
+| The page of an app on the web, for people without an account ([Apps](../guide/features.md#apps-skills-apis-and-mcp)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_PUBLIC_APPS` |
 | The morning brief each person can turn on ([Inbox](../guide/inbox-subjects.md#the-morning-brief)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_MORNING_BRIEF` |
 | Scans and photos of text read by a model that sees pictures ([Models](../guide/models.md#scans-and-photos-of-text)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_READ_SCANS` |
 | Folders of people's drives kept in their memory, and up to date ([Drives](drives.md#folders-kept-in-the-memory)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_KEPT_FOLDERS` |
 | People's memory tidied once a week ([Tidying the memory](../guide/memory-tidying.md)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_MEMORY_TIDY` |
 | People's address books, read only ([Contacts](contacts.md)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_CONTACTS` |
+| An earlier message asked again in other words, and the versions of a conversation ([Requests](../guide/features.md#change-a-message)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_EDIT_MESSAGES` |
+| The same message answered by several models, side by side ([Comparing models](../guide/models.md#comparing-models)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_COMPARE_MODELS` |
 | Word, Excel and PowerPoint files written by Bragnan ([Files](../guide/features.md#files)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_OFFICE_FILES` |
 | Videos and sounds of other sites that play in an answer after a click ([Answers](../guide/answers.md#videos-and-sounds-of-other-sites)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_OUTSIDE_MEDIA` |
 | PeerTube servers whose videos play there too | `BRAGNAN_VIDEO_SITES` |
@@ -123,6 +126,7 @@ worker**, then restart them. Secrets also have a `_FILE` form: the path of a fil
 | The assistant proposes better automations and repairs their programs ([Automations](automations.md#automations-that-improve)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_AUTOMATION_CARE` |
 | The assistant keeps at a goal, turn after turn ([Goals](../guide/goals.md)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_GOALS` |
 | Results of connected services shown in a page of their own ([MCP](mcp.md)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_MCP_SCREENS` |
+| Two people, two languages, one screen that interprets ([Interpreter](../guide/interpreter.md)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_INTERPRETER` |
 | What is said in recordings and videos written down ([Recordings](../guide/recordings.md)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_RECORDINGS` |
 | Reading and using the sites that each person allows in their own browser ([Your own browser](../guide/browser.md)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_YOUR_BROWSER` |
 | Asking the phones of people for a place, a contact or calendar events ([The phone app](mobile.md#what-your-assistant-can-ask-your-phone)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_YOUR_PHONE` |

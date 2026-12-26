@@ -10,6 +10,7 @@ use axum::{
     http::{HeaderMap, StatusCode, header},
     response::IntoResponse,
 };
+use bragnan_agent::interpreting::{self, Languages};
 use bragnan_agent::voice::{self, Engine, Settings};
 use bragnan_agent::voice_local::{self, Benchmark, LocalStatus};
 use bragnan_agent::wake;
@@ -24,6 +25,7 @@ use utoipa::{IntoParams, ToSchema};
 use crate::{
     auth::Authed,
     error::{ApiResult, Problem},
+    routes::runs::CreatedRun,
     state::AppState,
 };
 
@@ -246,6 +248,10 @@ pub struct SpeakRequest {
     /// Its language (ISO 639-1), to choose a voice when none is set.
     #[serde(default)]
     pub language: Option<String>,
+    /// Refuse (`no_voice_speaks`) rather than read it with a voice of another language: the person who listens
+    /// understands no other.
+    #[serde(default)]
+    pub only_language: bool,
 }
 
 /// Reads text aloud with the caller's voice settings: the audio itself (`audio/wav` or
@@ -275,15 +281,21 @@ pub async fn speak(
         )
         .await?
     };
+    // `pt-BR` is read by a voice of `pt`.
     let language = req
         .language
+        .as_deref()
+        .and_then(|l| l.split('-').next())
         .filter(|l| l.len() == 2 && l.bytes().all(|b| b.is_ascii_lowercase()));
+    if req.only_language && language.is_none() {
+        return Err(Error::field("language", "invalid").into());
+    }
     let (mime, audio) = match engine {
         Engine::Browser => return Err(browser_mode().into()),
         Engine::NoLocal => return Err(no_local().into()),
         Engine::Local { service, settings } => (
             "audio/wav".to_owned(),
-            voice::speak_local(&service, &settings, &text, language.as_deref()).await?,
+            voice::speak_local(&service, &settings, &text, language, req.only_language).await?,
         ),
         Engine::Provider {
             provider,
@@ -302,6 +314,46 @@ pub async fn speak(
             (header::CACHE_CONTROL, "no-store".to_owned()),
         ],
         audio,
+    ))
+}
+
+#[derive(Deserialize, ToSchema)]
+pub struct InterpretRequest {
+    /// What was just said, in the language `from`.
+    #[schema(max_length = 4000)]
+    pub text: String,
+    /// The language it was said in, and that of the other person (ISO 639-1, such as `fr`).
+    pub from: String,
+    pub to: String,
+    /// The conversation of what was said before, given back by the first call: a name or a "she" is understood.
+    #[serde(default)]
+    pub conversation_id: Option<uuid::Uuid>,
+}
+
+/// Interprets between two people, in two languages (ADR-0201): a request of its own, private, without a tool, that
+/// knows nothing of the person. Its answer is the same thing in the other language, and nothing else. Follow it,
+/// stop it and pay for it as for any other; it is in no list, and deleted like private requests are.
+#[utoipa::path(post, operation_id = "interpretSpeech", path = "/api/v1/voice/interpret", tag = "voice",
+    request_body = InterpretRequest,
+    responses((status = 201, body = CreatedRun), (status = 403, body = Problem), (status = 422, body = Problem),
+              (status = 429, body = Problem)))]
+pub async fn interpret(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Json(req): Json<InterpretRequest>,
+) -> ApiResult<(StatusCode, Json<CreatedRun>)> {
+    if !state.cfg.features.has(interpreting::FEATURE) {
+        return Err(Error::field("text", "feature_off").into());
+    }
+    let languages = Languages::new(&req.from, &req.to)?;
+    let (run, message) =
+        interpreting::say(&state.db, ctx.scope(), languages, req.text, req.conversation_id).await?;
+    Ok((
+        StatusCode::CREATED,
+        Json(CreatedRun {
+            run: run.into(),
+            message: message.into(),
+        }),
     ))
 }
 

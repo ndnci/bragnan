@@ -12,6 +12,8 @@ import {
   pastedBetween,
   pasteOf,
   removeItem,
+  sameFiles,
+  sentDraft,
   uploadName,
   viewOf,
   withReferences,
@@ -138,6 +140,23 @@ describe("the message", () => {
   it("counts characters as the server does", () => {
     expect(characters("aé😀")).toBe(3);
     expect(characters("\ud83d")).toBe(1);
+  });
+
+  it("takes back the files of a message, and tells whether they are still the same", () => {
+    const sent = [
+      { id: "1", name: "a.png", mime: "image/png", size: 3 },
+      { id: "2", name: "b.pdf", mime: "application/pdf", size: 4 },
+    ];
+    const draft = sentDraft(sent, (f) => new File([], f.name, { type: f.mime }));
+    expect(draft.items.map((i) => [i.label, i.sent])).toEqual([
+      ["a.png", "1"],
+      ["b.pdf", "2"],
+    ]);
+    expect(sameFiles(draft.items, sent)).toBe(true);
+    expect(sameFiles(removeItem(draft, 0).items, sent)).toBe(false);
+    const more = addFiles(draft, [doc("scan.pdf")], imageLabel);
+    expect(sameFiles(more.items, sent)).toBe(false);
+    expect(sameFiles(removeItem(more, more.items[2]!.key).items, sent)).toBe(true);
   });
 
   it("takes a text back where the cursor is, over the selection", () => {
