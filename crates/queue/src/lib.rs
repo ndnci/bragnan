@@ -42,6 +42,7 @@ pub const OPTIONAL_KINDS: &[&str] = &[
     "memory.sweep",
     "models.refresh",
     "sandbox.build_image",
+    "tables.import",
     "training.step",
     "updates.check",
     "vault.rewrap",

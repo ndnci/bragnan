@@ -13,8 +13,11 @@ workspace = true
 [dependencies]
 bragnan-core.workspace = true
 bragnan-db.workspace = true
+bragnan-queue.workspace = true
 bragnan-views.workspace = true
+calamine.workspace = true
 csv.workspace = true
+encoding_rs.workspace = true
 sqlx.workspace = true
 serde.workspace = true
 serde_json.workspace = true
@@ -22,6 +25,5 @@ uuid.workspace = true
 time.workspace = true
 jiff.workspace = true
 utoipa.workspace = true
-
-[dev-dependencies]
 tokio.workspace = true
+zip.workspace = true

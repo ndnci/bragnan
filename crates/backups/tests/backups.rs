@@ -288,6 +288,7 @@ async fn no_table_is_forgotten() {
         "card_limits",
         "chunks",
         "conversations",
+        "data_pins",
         "data_rows",
         "data_tables",
         "file_versions",

@@ -120,6 +120,7 @@ pub const TABLES: &[Table] = &[
     t("data_fields", Row("table_id", "data_tables")),
     t("data_rows", Row("table_id", "data_tables")),
     t("data_views", Row("table_id", "data_tables")),
+    t("data_pins", Member),
     told("data_row_events", Row("row_id", "data_rows")),
     // What was learned from what they corrected by hand, in their files, their tasks and their emails.
     t("habits", Member),
@@ -244,6 +245,7 @@ pub const LEFT_OUT: &[(&str, &str)] = &[
     ("notifications", PASSING),
     ("notification_deliveries", PASSING),
     ("app_events", PASSING),
+    ("data_imports", PASSING),
     ("media_jobs", PASSING),
     ("agent_import_remotes", PASSING),
     ("jobs", PASSING),

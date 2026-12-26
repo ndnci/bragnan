@@ -1133,6 +1133,34 @@
         "again": "Type it again: Bragnan does not send it to another address without you."
       }
     },
+    "tables": {
+      "title": "Tables",
+      "none": "Applications sent, prospects, stock to watch, expenses… You choose the columns; your assistant and your automations fill them with you.",
+      "noRowYet": "No row yet.",
+      "rows": "{count, plural, one {# row} other {# rows}}",
+      "search": "Search",
+      "yes": "Yes",
+      "no": "No",
+      "gone": "Not there any more",
+      "without": "Without",
+      "untitled": "Without a name",
+      "addRow": "Add a row",
+      "noRow": "No row matches.",
+      "missing": "Still to fill in: {fields}",
+      "deleteRow": {
+        "action": "Delete this row",
+        "confirm": "Delete “{name}” and its history? This cannot be undone."
+      },
+      "all": "All",
+      "more": "Show more",
+      "clear": "Empty it",
+      "elsewhere": "People, files, tasks and rows of other tables are chosen in the app on a computer.",
+      "wider": "To make a table, change its columns or import a file, use the app on a computer.",
+      "hour": "Time",
+      "notNumber": "This is not a number.",
+      "notHour": "This is not a time, such as 09:30.",
+      "twice": "Another row already has this value, in a column that takes each value once only."
+    },
     "guide": {
       "next": "Next",
       "back": "Back",
@@ -2363,6 +2391,34 @@
         "wireguard_endpoint": "Ce fichier n’indique pas où se connecter (son « Endpoint »).",
         "again": "Saisissez-le à nouveau : Bragnan ne l’envoie pas à une autre adresse sans vous."
       }
+    },
+    "tables": {
+      "title": "Tableaux",
+      "none": "Candidatures envoyées, prospects, stocks à surveiller, dépenses… Vous choisissez les colonnes ; votre assistant et vos automatisations les remplissent avec vous.",
+      "noRowYet": "Aucune ligne pour l’instant.",
+      "rows": "{count, plural, one {# ligne} other {# lignes}}",
+      "search": "Rechercher",
+      "yes": "Oui",
+      "no": "Non",
+      "gone": "N’existe plus",
+      "without": "Sans",
+      "untitled": "Sans nom",
+      "addRow": "Ajouter une ligne",
+      "noRow": "Aucune ligne ne correspond.",
+      "missing": "Encore à remplir : {fields}",
+      "deleteRow": {
+        "action": "Supprimer cette ligne",
+        "confirm": "Supprimer « {name} » et son historique ? C’est définitif."
+      },
+      "all": "Toutes",
+      "more": "Afficher plus",
+      "clear": "Vider",
+      "elsewhere": "Les personnes, les fichiers, les tâches et les lignes d’autres tableaux se choisissent dans l’app sur un ordinateur.",
+      "wider": "Pour créer un tableau, changer ses colonnes ou importer un fichier, utilisez l’app sur un ordinateur.",
+      "hour": "Heure",
+      "notNumber": "Ce n’est pas un nombre.",
+      "notHour": "Ce n’est pas une heure, comme 09:30.",
+      "twice": "Une autre ligne a déjà cette valeur, dans une colonne qui ne prend chaque valeur qu’une fois."
     },
     "guide": {
       "next": "Suivant",
@@ -3595,6 +3651,34 @@
         "again": "Escríbelo de nuevo: Bragnan no lo envía a otra dirección sin ti."
       }
     },
+    "tables": {
+      "title": "Tablas",
+      "none": "Solicitudes enviadas, prospectos, stock a vigilar, gastos… Tú eliges las columnas; tu asistente y tus automatizaciones las llenan contigo.",
+      "noRowYet": "Aún no hay filas.",
+      "rows": "{count, plural, one {# fila} other {# filas}}",
+      "search": "Buscar",
+      "yes": "Sí",
+      "no": "No",
+      "gone": "Ya no está",
+      "without": "Sin",
+      "untitled": "Sin nombre",
+      "addRow": "Añadir una fila",
+      "noRow": "Ninguna fila coincide.",
+      "missing": "Aún por rellenar: {fields}",
+      "deleteRow": {
+        "action": "Eliminar esta fila",
+        "confirm": "¿Eliminar «{name}» y su historial? Esto no se puede deshacer."
+      },
+      "all": "Todo",
+      "more": "Mostrar más",
+      "clear": "Vaciar",
+      "elsewhere": "Personas, archivos, tareas y filas de otras tablas se eligen en la app en un ordenador.",
+      "wider": "Para hacer una tabla, cambiar sus columnas o importar un archivo, usa la app en un ordenador.",
+      "hour": "Hora",
+      "notNumber": "Esto no es un número.",
+      "notHour": "Esto no es una hora, como 09:30.",
+      "twice": "Otra fila ya tiene este valor, en una columna que solo toma cada valor una vez."
+    },
     "guide": {
       "next": "Siguiente",
       "back": "Atrás",
@@ -4825,6 +4909,34 @@
         "wireguard_endpoint": "Questo file non indica dove connettersi (il suo «Endpoint»).",
         "again": "Scrivilo di nuovo: Bragnan non lo invia a un altro indirizzo senza di te."
       }
+    },
+    "tables": {
+      "title": "Tabelle",
+      "none": "Candidature inviate, prospettive, stock da monitorare, spese… Scegli le colonne; il tuo assistente e le tue automazioni le riempiono con te.",
+      "noRowYet": "Nessuna riga ancora.",
+      "rows": "{count, plural, one {# riga} other {# righe}}",
+      "search": "Cerca",
+      "yes": "Sì",
+      "no": "No",
+      "gone": "Non più presente",
+      "without": "Senza",
+      "untitled": "Senza nome",
+      "addRow": "Aggiungi una riga",
+      "noRow": "Nessuna riga corrisponde.",
+      "missing": "Ancora da compilare: {fields}",
+      "deleteRow": {
+        "action": "Elimina questa riga",
+        "confirm": "Eliminare «{name}» e la sua cronologia? Questa operazione non può essere annullata."
+      },
+      "all": "Tutti",
+      "more": "Mostra di più",
+      "clear": "Svuota",
+      "elsewhere": "Persone, file, attività e righe di altre tabelle si scelgono nell'app su un computer.",
+      "wider": "Per creare una tabella, modificarne le colonne o importare un file, usa l'app su un computer.",
+      "hour": "Ora",
+      "notNumber": "Questo non è un numero.",
+      "notHour": "Questo non è un orario, ad esempio 09:30.",
+      "twice": "Un'altra riga ha già questo valore, in una colonna che accetta ogni valore una sola volta."
     },
     "guide": {
       "next": "Avanti",
@@ -6057,6 +6169,34 @@
         "again": "Gib es erneut ein: Bragnan sendet es nicht ohne dich an eine andere Adresse."
       }
     },
+    "tables": {
+      "title": "Tabellen",
+      "none": "Gesendete Bewerbungen, Interessenten, zu überwachender Bestand, Ausgaben… Du wählst die Spalten; dein Assistent und deine Automatisierungen füllen sie gemeinsam mit dir aus.",
+      "noRowYet": "Noch keine Zeile.",
+      "rows": "{count, plural, one {# Zeile} other {# Zeilen}}",
+      "search": "Suchen",
+      "yes": "Ja",
+      "no": "Nein",
+      "gone": "Nicht mehr vorhanden",
+      "without": "Ohne",
+      "untitled": "Ohne Namen",
+      "addRow": "Eine Zeile hinzufügen",
+      "noRow": "Keine Zeile stimmt überein.",
+      "missing": "Noch auszufüllen: {fields}",
+      "deleteRow": {
+        "action": "Diese Zeile löschen",
+        "confirm": "„{name}“ und dessen Verlauf löschen? Dies kann nicht rückgängig gemacht werden."
+      },
+      "all": "Alle",
+      "more": "Mehr anzeigen",
+      "clear": "Leeren",
+      "elsewhere": "Personen, Dateien, Aufgaben und Zeilen anderer Tabellen werden in der App auf einem Computer ausgewählt.",
+      "wider": "Um eine Tabelle zu erstellen, ihre Spalten zu ändern oder eine Datei zu importieren, verwende die App auf einem Computer.",
+      "hour": "Uhrzeit",
+      "notNumber": "Dies ist keine Zahl.",
+      "notHour": "Dies ist keine Uhrzeit, wie z.B. 09:30.",
+      "twice": "Eine andere Zeile hat diesen Wert bereits, in einer Spalte, die jeden Wert nur einmal annimmt."
+    },
     "guide": {
       "next": "Weiter",
       "back": "Zurück",
@@ -7287,6 +7427,34 @@
         "wireguard_endpoint": "Dit bestand geeft niet aan waar verbinding moet worden gemaakt (het “Endpoint”).",
         "again": "Typ het opnieuw: Bragnan stuurt het niet zonder jou naar een ander adres."
       }
+    },
+    "tables": {
+      "title": "Tabellen",
+      "none": "Verzonden sollicitaties, prospects, voorraad om in de gaten te houden, uitgaven… Je kiest de kolommen; je assistent en je automatiseringen vullen ze samen met je.",
+      "noRowYet": "Nog geen rijen.",
+      "rows": "{count, plural, one {# rij} other {# rijen}}",
+      "search": "Zoeken",
+      "yes": "Ja",
+      "no": "Nee",
+      "gone": "Niet meer aanwezig",
+      "without": "Zonder",
+      "untitled": "Zonder naam",
+      "addRow": "Een rij toevoegen",
+      "noRow": "Geen rij komt overeen.",
+      "missing": "Nog in te vullen: {fields}",
+      "deleteRow": {
+        "action": "Deze rij verwijderen",
+        "confirm": "Verwijder “{name}” en zijn geschiedenis? Dit kan niet ongedaan worden gemaakt."
+      },
+      "all": "Alles",
+      "more": "Meer tonen",
+      "clear": "Leegmaken",
+      "elsewhere": "Mensen, bestanden, taken en rijen van andere tabellen worden gekozen in de app op een computer.",
+      "wider": "Om een tabel te maken, de kolommen te wijzigen of een bestand te importeren, gebruik de app op een computer.",
+      "hour": "Tijd",
+      "notNumber": "Dit is geen getal.",
+      "notHour": "Dit is geen tijd, zoals 09:30.",
+      "twice": "Een andere rij heeft deze waarde al, in een kolom die elke waarde slechts één keer aanneemt."
     },
     "guide": {
       "next": "Volgende",
@@ -8519,6 +8687,34 @@
         "again": "Escreva-o novamente: o Bragnan não o envia para outro endereço sem si."
       }
     },
+    "tables": {
+      "title": "Tabelas",
+      "none": "Candidaturas enviadas, prospects, stock para monitorizar, despesas… Escolhe as colunas; o seu assistente e as suas automações as preenchem consigo.",
+      "noRowYet": "Nenhuma linha ainda.",
+      "rows": "{count, plural, one {# linha} other {# linhas}}",
+      "search": "Pesquisar",
+      "yes": "Sim",
+      "no": "Não",
+      "gone": "Não está mais aqui",
+      "without": "Sem",
+      "untitled": "Sem nome",
+      "addRow": "Adicionar uma linha",
+      "noRow": "Nenhuma linha corresponde.",
+      "missing": "Ainda a preencher: {fields}",
+      "deleteRow": {
+        "action": "Eliminar esta linha",
+        "confirm": "Eliminar “{name}” e o seu histórico? Esta ação não pode ser desfeita."
+      },
+      "all": "Todos",
+      "more": "Mostrar mais",
+      "clear": "Esvaziar",
+      "elsewhere": "Pessoas, ficheiros, tarefas e linhas de outras tabelas são escolhidos na aplicação num computador.",
+      "wider": "Para criar uma tabela, alterar as suas colunas ou importar um ficheiro, use a aplicação num computador.",
+      "hour": "Hora",
+      "notNumber": "Isto não é um número.",
+      "notHour": "Isto não é uma hora, como 09:30.",
+      "twice": "Outra linha já tem este valor, numa coluna que aceita cada valor apenas uma vez."
+    },
     "guide": {
       "next": "Próximo",
       "back": "Voltar",
@@ -9749,6 +9945,34 @@
         "wireguard_endpoint": "Denna fil anger inte vart den ska ansluta (dess ”Endpoint”).",
         "again": "Skriv det igen: Bragnan skickar det inte till en annan adress utan dig."
       }
+    },
+    "tables": {
+      "title": "Tabeller",
+      "none": "Ansökningar skickade, prospekt, lager att bevaka, utgifter… Du väljer kolumnerna; din assistent och dina automatiseringar fyller dem tillsammans med dig.",
+      "noRowYet": "Ingen rad ännu.",
+      "rows": "{count, plural, one {# rad} other {# rader}}",
+      "search": "Sök",
+      "yes": "Ja",
+      "no": "Nej",
+      "gone": "Finns inte längre",
+      "without": "Utan",
+      "untitled": "Utan namn",
+      "addRow": "Lägg till en rad",
+      "noRow": "Ingen rad matchar.",
+      "missing": "Återstår att fylla i: {fields}",
+      "deleteRow": {
+        "action": "Ta bort denna rad",
+        "confirm": "Ta bort ”{name}” och dess historik? Detta kan inte ångras."
+      },
+      "all": "Alla",
+      "more": "Visa mer",
+      "clear": "Töm den",
+      "elsewhere": "Personer, filer, uppgifter och rader från andra tabeller väljs i appen på en dator.",
+      "wider": "För att skapa en tabell, ändra dess kolumner eller importera en fil, använd appen på en dator.",
+      "hour": "Tid",
+      "notNumber": "Detta är inte ett nummer.",
+      "notHour": "Detta är inte en tid, till exempel 09:30.",
+      "twice": "En annan rad har redan detta värde, i en kolumn som bara tar varje värde en gång."
     },
     "guide": {
       "next": "Nästa",
@@ -10981,6 +11205,34 @@
         "again": "Skriv det igen: Bragnan sender det ikke til en anden adresse uden dig."
       }
     },
+    "tables": {
+      "title": "Tabeller",
+      "none": "Sendte ansøgninger, potentielle kunder, lager, der skal overvåges, udgifter… Du vælger kolonnerne; din assistent og dine automatiseringer udfylder dem sammen med dig.",
+      "noRowYet": "Ingen række endnu.",
+      "rows": "{count, plural, one {# række} other {# rækker}}",
+      "search": "Søg",
+      "yes": "Ja",
+      "no": "Nej",
+      "gone": "Findes ikke længere",
+      "without": "Uden",
+      "untitled": "Uden navn",
+      "addRow": "Tilføj en række",
+      "noRow": "Ingen række matcher.",
+      "missing": "Mangler at udfylde: {fields}",
+      "deleteRow": {
+        "action": "Slet denne række",
+        "confirm": "Slet “{name}” og dens historik? Dette kan ikke fortrydes."
+      },
+      "all": "Alle",
+      "more": "Vis mere",
+      "clear": "Tøm den",
+      "elsewhere": "Personer, filer, opgaver og rækker fra andre tabeller vælges i appen på en computer.",
+      "wider": "For at oprette en tabel, ændre dens kolonner eller importere en fil, skal du bruge appen på en computer.",
+      "hour": "Tid",
+      "notNumber": "Dette er ikke et tal.",
+      "notHour": "Dette er ikke et tidspunkt, f.eks. 09:30.",
+      "twice": "En anden række har allerede denne værdi, i en kolonne der kun tager hver værdi én gang."
+    },
     "guide": {
       "next": "Næste",
       "back": "Tilbage",
@@ -12211,6 +12463,34 @@
         "wireguard_endpoint": "Denne filen sier ikke hvor den skal koble til (dens «Endpoint»).",
         "again": "Skriv det på nytt: Bragnan sender det ikke til en annen adresse uten deg."
       }
+    },
+    "tables": {
+      "title": "Tabeller",
+      "none": "Søknader sendt, potensielle kunder, lager å følge med på, utgifter… Du velger kolonnene; assistenten din og automatiseringene dine fyller dem sammen med deg.",
+      "noRowYet": "Ingen rad ennå.",
+      "rows": "{count, plural, one {# rad} other {# rader}}",
+      "search": "Søk",
+      "yes": "Ja",
+      "no": "Nei",
+      "gone": "Ikke der lenger",
+      "without": "Uten",
+      "untitled": "Uten navn",
+      "addRow": "Legg til en rad",
+      "noRow": "Ingen rad samsvarer.",
+      "missing": "Gjenstår å fylle ut: {fields}",
+      "deleteRow": {
+        "action": "Slett denne raden",
+        "confirm": "Slett «{name}» og historikken? Dette kan ikke angres."
+      },
+      "all": "Alle",
+      "more": "Vis mer",
+      "clear": "Tøm den",
+      "elsewhere": "Personer, filer, oppgaver og rader fra andre tabeller velges i appen på en datamaskin.",
+      "wider": "For å lage en tabell, endre kolonnene eller importere en fil, bruk appen på en datamaskin.",
+      "hour": "Tid",
+      "notNumber": "Dette er ikke et tall.",
+      "notHour": "Dette er ikke et klokkeslett, som 09:30.",
+      "twice": "En annen rad har allerede denne verdien, i en kolonne som kun tar hver verdi én gang."
     },
     "guide": {
       "next": "Neste",
@@ -13443,6 +13723,34 @@
         "again": "Kirjoita se uudelleen: Bragnan ei lähetä sitä toiseen osoitteeseen ilman sinua."
       }
     },
+    "tables": {
+      "title": "Taulukot",
+      "none": "Lähetetyt hakemukset, potentiaaliset asiakkaat, seurattava varasto, kulut… Valitset sarakkeet; avustajasi ja automaatiosi täyttävät ne kanssasi.",
+      "noRowYet": "Ei vielä rivejä.",
+      "rows": "{count, plural, one {# rivi} other {# riviä}}",
+      "search": "Hae",
+      "yes": "Kyllä",
+      "no": "Ei",
+      "gone": "Ei enää olemassa",
+      "without": "Ilman",
+      "untitled": "Nimetön",
+      "addRow": "Lisää rivi",
+      "noRow": "Yhtään riviä ei vastaa.",
+      "missing": "Vielä täytettävä: {fields}",
+      "deleteRow": {
+        "action": "Poista tämä rivi",
+        "confirm": "Poistetaanko ”{name}” ja sen historia? Tätä ei voi peruuttaa."
+      },
+      "all": "Kaikki",
+      "more": "Näytä lisää",
+      "clear": "Tyhjennä",
+      "elsewhere": "Ihmiset, tiedostot, tehtävät ja muiden taulukoiden rivit valitaan sovelluksessa tietokoneella.",
+      "wider": "Taulukon luomiseen, sen sarakkeiden muuttamiseen tai tiedoston tuomiseen käytä sovellusta tietokoneella.",
+      "hour": "Aika",
+      "notNumber": "Tämä ei ole numero.",
+      "notHour": "Tämä ei ole aika, kuten 09:30.",
+      "twice": "Toisella rivillä on jo tämä arvo, sarakkeessa, joka ottaa jokaisen arvon vain kerran."
+    },
     "guide": {
       "next": "Seuraava",
       "back": "Takaisin",
@@ -14673,6 +14981,34 @@
         "wireguard_endpoint": "此文件未说明连接位置（其“Endpoint”）。",
         "again": "请重新输入：没有您的操作，Bragnan 不会把它发送到其他地址。"
       }
+    },
+    "tables": {
+      "title": "表格",
+      "none": "已发送的申请、潜在客户、要关注的库存、费用……您选择列；您的助手和自动化程序与您一起填充它们。",
+      "noRowYet": "暂无行。",
+      "rows": "{count, plural, one {# 行} other {# 行}}",
+      "search": "搜索",
+      "yes": "是",
+      "no": "否",
+      "gone": "已不存在",
+      "without": "无",
+      "untitled": "无名称",
+      "addRow": "添加一行",
+      "noRow": "没有匹配的行。",
+      "missing": "仍需填写：{fields}",
+      "deleteRow": {
+        "action": "删除此行",
+        "confirm": "删除“{name}”及其历史记录？此操作无法撤销。"
+      },
+      "all": "全部",
+      "more": "显示更多",
+      "clear": "清空",
+      "elsewhere": "人物、文件、任务和其他表的行请在电脑版应用中选择。",
+      "wider": "创建表、修改列或导入文件，请使用电脑版应用。",
+      "hour": "时间",
+      "notNumber": "这不是数字。",
+      "notHour": "这不是一个时间，例如09:30。",
+      "twice": "另一行已包含此值，该列中每个值只能出现一次。"
     },
     "guide": {
       "next": "下一步",
@@ -15905,6 +16241,34 @@
         "again": "もう一度入力してください。Bragnan があなたの操作なしに別のアドレスへ送ることはありません。"
       }
     },
+    "tables": {
+      "title": "テーブル",
+      "none": "送信したアプリケーション、見込み客、監視する在庫、経費… 列を選択し、アシスタントと自動化機能が一緒に入力します。",
+      "noRowYet": "まだ行がありません。",
+      "rows": "{count}行",
+      "search": "検索",
+      "yes": "はい",
+      "no": "いいえ",
+      "gone": "もう存在しません",
+      "without": "なし",
+      "untitled": "名前なし",
+      "addRow": "行を追加",
+      "noRow": "一致する行がありません。",
+      "missing": "まだ入力が必要: {fields}",
+      "deleteRow": {
+        "action": "この行を削除",
+        "confirm": "「{name}」とその履歴を削除しますか？この操作は元に戻せません。"
+      },
+      "all": "すべて",
+      "more": "さらに表示",
+      "clear": "空にする",
+      "elsewhere": "人物、ファイル、タスク、他のテーブルの行は、コンピューターのアプリで選択します。",
+      "wider": "テーブルの作成、列の変更、ファイルのインポートは、コンピューターのアプリを使用してください。",
+      "hour": "時刻",
+      "notNumber": "これは数字ではありません。",
+      "notHour": "これは時刻（例：09:30）ではありません。",
+      "twice": "別の行がすでにこの値を持っています。この列は各値を一度だけ受け入れます。"
+    },
     "guide": {
       "next": "次へ",
       "back": "戻る",
@@ -17135,6 +17499,34 @@
         "wireguard_endpoint": "이 파일은 연결할 위치('Endpoint')를 지정하지 않습니다.",
         "again": "다시 입력하세요. Bragnan은 사용자 없이 다른 주소로 보내지 않습니다."
       }
+    },
+    "tables": {
+      "title": "테이블",
+      "none": "보낸 애플리케이션, 잠재 고객, 주시할 재고, 지출… 열을 선택하면 어시스턴트와 자동화 기능이 함께 채워줍니다.",
+      "noRowYet": "아직 행이 없습니다.",
+      "rows": "{count, plural, one {#행} other {#행}}",
+      "search": "검색",
+      "yes": "예",
+      "no": "아니요",
+      "gone": "더 이상 없습니다",
+      "without": "없이",
+      "untitled": "이름 없음",
+      "addRow": "행 추가",
+      "noRow": "일치하는 행이 없습니다.",
+      "missing": "아직 입력해야 할 항목: {fields}",
+      "deleteRow": {
+        "action": "이 행 삭제",
+        "confirm": "“{name}” 및 해당 기록을 삭제하시겠습니까? 이 작업은 취소할 수 없습니다."
+      },
+      "all": "전체",
+      "more": "더 보기",
+      "clear": "비우기",
+      "elsewhere": "사람, 파일, 작업 및 다른 테이블의 행은 컴퓨터 앱에서 선택합니다.",
+      "wider": "테이블을 만들거나, 열을 변경하거나, 파일을 가져오려면 컴퓨터 앱을 사용하세요.",
+      "hour": "시간",
+      "notNumber": "숫자가 아닙니다.",
+      "notHour": "09:30과 같은 시간 형식이 아닙니다.",
+      "twice": "각 값을 한 번만 허용하는 열에 이미 이 값이 있는 다른 행이 있습니다."
     },
     "guide": {
       "next": "다음",
@@ -18367,6 +18759,34 @@
         "again": "اكتبها من جديد: لا يرسلها Bragnan إلى عنوان آخر من دونك."
       }
     },
+    "tables": {
+      "title": "الجداول",
+      "none": "الطلبات المرسلة، العملاء المحتملون، المخزون للمراقبة، النفقات... تختار الأعمدة؛ يملؤها معك مساعدك وأتمتتك.",
+      "noRowYet": "لا توجد صفوف بعد.",
+      "rows": "{count, plural, zero {لا صفوف} one {صف واحد} two {صفان} few {# صفوف} many {# صفًا} other {# صف}}",
+      "search": "بحث",
+      "yes": "نعم",
+      "no": "لا",
+      "gone": "لم يعد موجودًا",
+      "without": "بدون",
+      "untitled": "بدون اسم",
+      "addRow": "إضافة صف",
+      "noRow": "لا يوجد صف مطابق.",
+      "missing": "لا يزال يتعين ملؤها: {fields}",
+      "deleteRow": {
+        "action": "حذف هذا الصف",
+        "confirm": "حذف “{name}” وسجلها؟ لا يمكن التراجع عن هذا."
+      },
+      "all": "الكل",
+      "more": "عرض المزيد",
+      "clear": "تفريغ",
+      "elsewhere": "يتم اختيار الأشخاص والملفات والمهام والصفوف من الجداول الأخرى في التطبيق على جهاز كمبيوتر.",
+      "wider": "لإنشاء جدول أو تغيير أعمدةه أو استيراد ملف، استخدم التطبيق على جهاز كمبيوتر.",
+      "hour": "الوقت",
+      "notNumber": "هذا ليس رقمًا.",
+      "notHour": "هذا ليس وقتًا، مثل 09:30.",
+      "twice": "يحتوي صف آخر بالفعل على هذه القيمة، في عمود يأخذ كل قيمة مرة واحدة فقط."
+    },
     "guide": {
       "next": "التالي",
       "back": "رجوع",
@@ -19597,6 +20017,34 @@
         "wireguard_endpoint": "यह फ़ाइल यह नहीं बताती कि कहाँ कनेक्ट करना है (इसका “Endpoint”)।",
         "again": "इसे फिर से टाइप करें: Bragnan इसे आपके बिना किसी दूसरे पते पर नहीं भेजता।"
       }
+    },
+    "tables": {
+      "title": "तालिकाएँ",
+      "none": "भेजे गए आवेदन, संभावनाएँ, देखने के लिए स्टॉक, खर्च... आप कॉलम चुनते हैं; आपका सहायक और आपके ऑटोमेशन आपके साथ उन्हें भरते हैं।",
+      "noRowYet": "अभी तक कोई पंक्ति नहीं।",
+      "rows": "{count, plural, one {# पंक्ति} other {# पंक्तियाँ}}",
+      "search": "खोजें",
+      "yes": "हाँ",
+      "no": "नहीं",
+      "gone": "अब वहाँ नहीं",
+      "without": "बिना",
+      "untitled": "बिना नाम का",
+      "addRow": "एक पंक्ति जोड़ें",
+      "noRow": "कोई पंक्ति मेल नहीं खाती।",
+      "missing": "अभी भरना है: {fields}",
+      "deleteRow": {
+        "action": "इस पंक्ति को हटाएँ",
+        "confirm": "“{name}” और इसका इतिहास हटाएँ? इसे पूर्ववत नहीं किया जा सकता।"
+      },
+      "all": "सभी",
+      "more": "और दिखाएँ",
+      "clear": "इसे खाली करें",
+      "elsewhere": "लोग, फ़ाइलें, कार्य और अन्य तालिकाओं की पंक्तियाँ कंप्यूटर पर ऐप में चुनी जाती हैं।",
+      "wider": "तालिका बनाने, उसके कॉलम बदलने या फ़ाइल आयात करने के लिए, कंप्यूटर पर ऐप का उपयोग करें।",
+      "hour": "समय",
+      "notNumber": "यह कोई संख्या नहीं है।",
+      "notHour": "यह कोई समय नहीं है, जैसे 09:30।",
+      "twice": "एक अन्य पंक्ति में पहले से ही यह मान है, एक ऐसे कॉलम में जो प्रत्येक मान केवल एक बार लेता है।"
     },
     "guide": {
       "next": "अगला",
@@ -20829,6 +21277,34 @@
         "again": "Yenidən yazın: Bragnan onu sizsiz başqa ünvana göndərmir."
       }
     },
+    "tables": {
+      "title": "Cədvəllər",
+      "none": "Göndərilən tətbiqlər, perspektivlər, izləniləcək ehtiyat, xərclər… Sütunları siz seçirsiniz; köməkçiniz və avtomatlaşdırmalarınız onları sizinlə birlikdə doldurur.",
+      "noRowYet": "Hələ sətir yoxdur.",
+      "rows": "{count, plural, one {# sətir} other {# sətir}}",
+      "search": "Axtar",
+      "yes": "Bəli",
+      "no": "Xeyr",
+      "gone": "Artıq orada deyil",
+      "without": "Olmadan",
+      "untitled": "Adsız",
+      "addRow": "Sətir əlavə et",
+      "noRow": "Uyğun sətir yoxdur.",
+      "missing": "Hələ doldurulmalı: {fields}",
+      "deleteRow": {
+        "action": "Bu sətiri sil",
+        "confirm": "“{name}” sətirini və onun tarixçəsini silmək? Bu geri qaytarıla bilməz."
+      },
+      "all": "Hamısı",
+      "more": "Daha çox göstər",
+      "clear": "Təmizlə",
+      "elsewhere": "İnsanlar, fayllar, tapşırıqlar və digər cədvəllərin sətirləri kompüterdəki tətbiqdə seçilir.",
+      "wider": "Cədvəl yaratmaq, sütunlarını dəyişdirmək və ya fayl idxal etmək üçün kompüterdəki tətbiqdən istifadə edin.",
+      "hour": "Vaxt",
+      "notNumber": "Bu rəqəm deyil.",
+      "notHour": "Bu, 09:30 kimi bir vaxt deyil.",
+      "twice": "Başqa bir sətirdə artıq bu dəyər var, hər dəyəri yalnız bir dəfə qəbul edən sütunda."
+    },
     "guide": {
       "next": "Növbəti",
       "back": "Geri",
@@ -22059,6 +22535,34 @@
         "wireguard_endpoint": "Այս ֆայլը չի նշում, թե որտեղ միանալ (նրա «Endpoint»-ը)։",
         "again": "Մուտքագրեք կրկին. Bragnan-ը առանց ձեզ այն չի ուղարկում այլ հասցեի։"
       }
+    },
+    "tables": {
+      "title": "Աղյուսակներ",
+      "none": "Ուղարկված հավելվածներ, հեռանկարներ, դիտարկվող պաշար, ծախսեր… Դուք ընտրում եք սյունակները; ձեր օգնականն ու ավտոմատացումները լրացնում են դրանք ձեզ հետ։",
+      "noRowYet": "Դեռ տող չկա։",
+      "rows": "{count, plural, one {# տող} other {# տողեր}}",
+      "search": "Որոնել",
+      "yes": "Այո",
+      "no": "Ոչ",
+      "gone": "Այլևս չկա",
+      "without": "Առանց",
+      "untitled": "Անանուն",
+      "addRow": "Ավելացնել տող",
+      "noRow": "Ոչ մի տող չի համապատասխանում։",
+      "missing": "Դեռ պետք է լրացնել՝ {fields}",
+      "deleteRow": {
+        "action": "Ջնջել այս տողը",
+        "confirm": "Ջնջե՞լ «{name}»-ը և դրա պատմությունը։ Սա հնարավոր չէ հետարկել։"
+      },
+      "all": "Բոլորը",
+      "more": "Ցույց տալ ավելին",
+      "clear": "Դատարկել",
+      "elsewhere": "Մարդիկ, ֆայլերը, առաջադրանքները և այլ աղյուսակների տողերը ընտրվում են հավելվածում համակարգչի վրա։",
+      "wider": "Աղյուսակ ստեղծելու, նրա սյունակները փոխելու կամ ֆայլ ներմուծելու համար օգտագործեք հավելվածը համակարգչի վրա։",
+      "hour": "Ժամանակ",
+      "notNumber": "Սա թիվ չէ։",
+      "notHour": "Սա ժամանակ չէ, օրինակ՝ 09:30:",
+      "twice": "Մեկ այլ տող արդեն ունի այս արժեքը, մի սյունակում, որը յուրաքանչյուր արժեքը վերցնում է միայն մեկ անգամ։"
     },
     "guide": {
       "next": "Հաջորդ",
@@ -23291,6 +23795,34 @@
         "again": "აკრიფეთ ხელახლა: Bragnan მას თქვენ გარეშე სხვა მისამართზე არ გაგზავნის."
       }
     },
+    "tables": {
+      "title": "ცხრილები",
+      "none": "გაგზავნილი განაცხადები, პერსპექტივები, მარაგი, ხარჯები… თქვენ ირჩევთ სვეტებს; თქვენი ასისტენტი და ავტომატიზაციები ავსებენ მათ თქვენთან ერთად.",
+      "noRowYet": "ჯერ არ არის რიგი.",
+      "rows": "{count, plural, one {# რიგი} other {# რიგები}}",
+      "search": "ძებნა",
+      "yes": "დიახ",
+      "no": "არა",
+      "gone": "აღარ არის",
+      "without": "გარეშე",
+      "untitled": "სახელის გარეშე",
+      "addRow": "მწკრივის დამატება",
+      "noRow": "რიგი არ ემთხვევა",
+      "missing": "შესავსები: {fields}",
+      "deleteRow": {
+        "action": "ამ მწკრივის წაშლა",
+        "confirm": "წაშალეთ „{name}“ და მისი ისტორია? ამის გაუქმება შეუძლებელია."
+      },
+      "all": "ყველა",
+      "more": "მეტის ჩვენება",
+      "clear": "გასუფთავება",
+      "elsewhere": "ადამიანები, ფაილები, დავალებები და სხვა ცხრილების სტრიქონები ირჩევიან აპში კომპიუტერზე.",
+      "wider": "ცხრილის შესაქმნელად, მისი სვეტების შესაცვლელად ან ფაილის იმპორტისთვის, გამოიყენეთ აპი კომპიუტერზე.",
+      "hour": "დრო",
+      "notNumber": "ეს არ არის რიცხვი.",
+      "notHour": "ეს არ არის დრო, მაგალითად 09:30.",
+      "twice": "სხვა მწკრივს უკვე აქვს ეს მნიშვნელობა, სვეტში, რომელიც იღებს თითოეულ მნიშვნელობას მხოლოდ ერთხელ."
+    },
     "guide": {
       "next": "შემდეგი",
       "back": "უკან",
@@ -24521,6 +25053,34 @@
         "wireguard_endpoint": "Bu dosya nereye bağlanacağını belirtmiyor (“Endpoint” alanı).",
         "again": "Tekrar yazın: Bragnan onu siz olmadan başka bir adrese göndermez."
       }
+    },
+    "tables": {
+      "title": "Tablolar",
+      "none": "Gönderilen başvurular, potansiyel müşteriler, izlenecek stok, giderler… Sütunları siz seçersiniz; asistanınız ve otomasyonlarınız sizinle birlikte doldurur.",
+      "noRowYet": "Henüz satır yok.",
+      "rows": "{count, plural, one {# satır} other {# satır}}",
+      "search": "Ara",
+      "yes": "Evet",
+      "no": "Hayır",
+      "gone": "Artık orada değil",
+      "without": "Olmadan",
+      "untitled": "Adsız",
+      "addRow": "Satır ekleyin",
+      "noRow": "Eşleşen satır yok.",
+      "missing": "Doldurulması gerekenler: {fields}",
+      "deleteRow": {
+        "action": "Bu satırı silin",
+        "confirm": "“{name}” ve geçmişi silinsin mi? Bu işlem geri alınamaz."
+      },
+      "all": "Tümü",
+      "more": "Daha fazla göster",
+      "clear": "Temizle",
+      "elsewhere": "Kişiler, dosyalar, görevler ve diğer tabloların satırları bilgisayardaki uygulamada seçilir.",
+      "wider": "Tablo oluşturmak, sütunlarını değiştirmek veya dosya içe aktarmak için bilgisayardaki uygulamayı kullanın.",
+      "hour": "Saat",
+      "notNumber": "Bu bir sayı değil.",
+      "notHour": "Bu bir saat değil, örneğin 09:30 gibi.",
+      "twice": "Başka bir satırda bu değer zaten var, her değeri yalnızca bir kez alan bir sütunda."
     },
     "guide": {
       "next": "İleri",
@@ -25753,6 +26313,34 @@
         "again": "Введите ещё раз: Bragnan не отправит это на другой адрес без вас."
       }
     },
+    "tables": {
+      "title": "Таблицы",
+      "none": "Отправленные заявки, потенциальные клиенты, склад для отслеживания, расходы… Вы выбираете колонки; Ваш ассистент и автоматизации заполняют их вместе с Вами.",
+      "noRowYet": "Пока нет строк.",
+      "rows": "{count, plural, one {# строка} few {# строки} many {# строк} other {# строк}}",
+      "search": "Искать",
+      "yes": "Да",
+      "no": "Нет",
+      "gone": "Больше нет",
+      "without": "Без",
+      "untitled": "Без названия",
+      "addRow": "Добавить строку",
+      "noRow": "Нет подходящих строк.",
+      "missing": "Ещё нужно заполнить: {fields}",
+      "deleteRow": {
+        "action": "Удалить эту строку",
+        "confirm": "Удалить «{name}» и её историю? Это действие необратимо."
+      },
+      "all": "Все",
+      "more": "Показать ещё",
+      "clear": "Очистить",
+      "elsewhere": "Люди, файлы, задачи и строки других таблиц выбираются в приложении на компьютере.",
+      "wider": "Чтобы создать таблицу, изменить её столбцы или импортировать файл, используйте приложение на компьютере.",
+      "hour": "Время",
+      "notNumber": "Это не число.",
+      "notHour": "Это не время, например 09:30.",
+      "twice": "Другая строка уже имеет это значение в столбце, который принимает каждое значение только один раз."
+    },
     "guide": {
       "next": "Далее",
       "back": "Назад",
@@ -26983,6 +27571,34 @@
         "wireguard_endpoint": "У цьому файлі не вказано, куди підключатися (його «Endpoint»).",
         "again": "Введіть ще раз: Bragnan не надсилає це на іншу адресу без вас."
       }
+    },
+    "tables": {
+      "title": "Таблиці",
+      "none": "Надіслані заявки, потенційні клієнти, запаси для відстеження, витрати… Ви обираєте колонки; ваш помічник і автоматизації заповнюють їх разом з вами.",
+      "noRowYet": "Ще немає рядків.",
+      "rows": "{count, plural, one {# рядок} few {# рядки} many {# рядків} other {# рядків}}",
+      "search": "Пошук",
+      "yes": "Так",
+      "no": "Ні",
+      "gone": "Більше немає",
+      "without": "Без",
+      "untitled": "Без назви",
+      "addRow": "Додати рядок",
+      "noRow": "Рядків не знайдено.",
+      "missing": "Залишилося заповнити: {fields}",
+      "deleteRow": {
+        "action": "Видалити цей рядок",
+        "confirm": "Видалити «{name}» та його історію? Цю дію не можна скасувати."
+      },
+      "all": "Усі",
+      "more": "Показати більше",
+      "clear": "Очистити",
+      "elsewhere": "Людей, файли, завдання та рядки інших таблиць вибирають у застосунку на комп’ютері.",
+      "wider": "Щоб створити таблицю, змінити її стовпці або імпортувати файл, скористайтеся застосунком на комп’ютері.",
+      "hour": "Час",
+      "notNumber": "Це не число.",
+      "notHour": "Це не час, наприклад 09:30.",
+      "twice": "Інший рядок вже має це значення, у стовпці, який приймає кожне значення лише один раз."
     },
     "guide": {
       "next": "Далі",

@@ -788,6 +788,13 @@ pub fn router(state: AppState) -> Router {
         .route("/conversations/{id}/messages", get(routes::runs::messages))
         .route("/tables", get(routes::tables::list).post(routes::tables::create))
         .route("/tables/search", get(routes::tables::search))
+        .route("/tables/pins", get(routes::tables::pins))
+        .route(
+            "/tables/imports/{id}",
+            get(routes::tables::get_import).delete(routes::tables::stop_import),
+        )
+        .route("/tables/imports/{id}/start", post(routes::tables::start_import))
+        .route("/tables/{id}/pin", axum::routing::put(routes::tables::pin))
         .route(
             "/tables/{id}",
             get(routes::tables::get)
@@ -1219,6 +1226,11 @@ pub fn router(state: AppState) -> Router {
         .route("/memory/sources/upload", post(routes::memory::upload_source))
         .route("/workspaces/{id}/knowledge/upload", post(routes::team::upload))
         .route("/memory/import", post(routes::memory::import_memory))
+        // A file to make a table of.
+        .route(
+            "/tables/imports",
+            get(routes::tables::imports).post(routes::tables::receive_file),
+        )
         // An OpenAPI document given as a file can come with these.
         .route("/apis", get(routes::apis::list).post(routes::apis::create))
         .route(

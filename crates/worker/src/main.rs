@@ -425,6 +425,7 @@ impl Process {
         .register(bragnan_worker::file_jobs::Migrate {
             stores: stores.clone(),
         })
+        .register(bragnan_worker::table_jobs::Import)
         .register(bragnan_worker::file_jobs::Purge {
             stores: stores.clone(),
             trash_days: cfg.files.trash_days,

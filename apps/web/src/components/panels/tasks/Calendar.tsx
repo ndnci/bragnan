@@ -1,14 +1,13 @@
 "use client";
 
-import { ActionIcon, Button, Tooltip } from "@mantine/core";
-import { IconChevronLeft, IconChevronRight, IconRepeat } from "@tabler/icons-react";
+import { IconRepeat } from "@tabler/icons-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { useAutomationCalendar, useTasks, type TaskQuery } from "@/lib/api";
 import { useUi } from "@/lib/store";
 import { useTimeZone, zonedParts, zonedToIso } from "@/lib/zoned";
-import { addDays, addMonths, utc, weeksOf, weekStartOf } from "@bragnan/client/calendar";
-import { DisabledReason } from "../../Explain";
+import { addDays, utc, weeksOf, weekStartOf } from "@bragnan/client/calendar";
+import { MonthNav } from "../calendar/MonthNav";
 import { isOverdue, type Task } from "./meta";
 
 /** Entries shown in a day before "+N more". */
@@ -66,7 +65,6 @@ export function Calendar({ base, onOpen }: { base: TaskQuery; onOpen: (id: strin
       });
   }
 
-  const monthLabel = format.dateTime(utc(`${month}-01`), { month: "long", year: "numeric", timeZone: "UTC" });
   const weekdays = weeks[0]!.map((d) => ({
     short: format.dateTime(utc(d), { weekday: "short", timeZone: "UTC" }),
     long: format.dateTime(utc(d), { weekday: "long", timeZone: "UTC" }),
@@ -74,38 +72,7 @@ export function Calendar({ base, onOpen }: { base: TaskQuery; onOpen: (id: strin
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex flex-wrap items-center gap-2">
-        <Tooltip label={t("previous")}>
-          <ActionIcon
-            variant="default"
-            aria-label={t("previous")}
-            onClick={() => setMonth(addMonths(month, -1))}
-          >
-            <IconChevronLeft size={16} />
-          </ActionIcon>
-        </Tooltip>
-        <h3
-          id="calendar-month"
-          className="m-0 min-w-[10rem] text-center text-sm font-semibold first-letter:uppercase"
-        >
-          {monthLabel}
-        </h3>
-        <Tooltip label={t("next")}>
-          <ActionIcon variant="default" aria-label={t("next")} onClick={() => setMonth(addMonths(month, 1))}>
-            <IconChevronRight size={16} />
-          </ActionIcon>
-        </Tooltip>
-        <DisabledReason reason={month === today.slice(0, 7) ? t("todayShown") : null}>
-          <Button
-            size="compact-xs"
-            variant="default"
-            disabled={month === today.slice(0, 7)}
-            onClick={() => setMonth(today.slice(0, 7))}
-          >
-            {t("today")}
-          </Button>
-        </DisabledReason>
-      </div>
+      <MonthNav id="calendar-month" month={month} now={today.slice(0, 7)} onMonth={setMonth} />
       <div className="overflow-x-auto" tabIndex={0} role="region" aria-labelledby="calendar-month">
         <table aria-labelledby="calendar-month" className="w-full min-w-[640px] table-fixed border-collapse">
           <thead>

@@ -9,8 +9,11 @@ import {
   IconColumns3,
   IconDots,
   IconDownload,
+  IconFileImport,
   IconFilter,
   IconPencil,
+  IconPin,
+  IconPinnedOff,
   IconPlus,
   IconSearch,
   IconSparkles,
@@ -26,19 +29,23 @@ import { errorMessage } from "@/lib/errors";
 import { usePanelPage } from "@/lib/scrollMemory";
 import { usePhone } from "@/lib/screen";
 import { useUi } from "@/lib/store";
+import { chosenField, dayFields, lacks, laneFields } from "@/lib/tableLooks";
 import {
   askedBy,
   cellsOf,
   complete,
+  MOST_ROWS,
   PAGE,
   titleField,
   useDeleteRows,
   useDeleteTable,
   useExportTable,
+  usePinTable,
   useRows,
   useSaveRows,
   useSummary,
   useTable,
+  useTablePins,
   useUpdateTable,
   type Cell,
   type Cells,
@@ -46,19 +53,27 @@ import {
   type Labels,
   type Row,
   type TableDetail,
+  type View,
 } from "@/lib/tables";
 import { DisabledReason, SubmitButton } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { Select } from "../../Select";
 import { Empty, ListSkeleton, useNotify } from "../ui";
+import { CalendarView } from "./CalendarView";
 import { CellEditor } from "./CellEditor";
 import { CellView, useWords } from "./CellView";
+import { ColumnsView } from "./ColumnsView";
 import { FieldWindow } from "./FieldWindow";
 import { Filters, startOf } from "./Filters";
 import { Grid, type Lot } from "./Grid";
+import { ImportState } from "./ImportState";
+import { ImportWindow } from "./ImportWindow";
 import { canGroup, isNumber, KIND_ICONS } from "./kinds";
-import { TableForm, TableMark } from "./NewTable";
+import { LookPicker } from "./LookPicker";
+import { TableForm } from "./NewTable";
 import { NewRow, RowWindow } from "./RowWindow";
+import { ChartChoices, FieldChoice, TableChart } from "./TableChart";
+import { TableMark } from "./TableMark";
 import { shownFields, useView, type Viewing } from "./useView";
 import { ViewTabs } from "./ViewTabs";
 
@@ -130,24 +145,34 @@ function Opened({ table, view: viewId, row }: { table: TableDetail; view?: strin
   const [column, setColumn] = useState<Field | "new" | null>(null);
 
   const fields = shownFields(table.fields, config);
-  const group = table.fields.find((f) => f.key === config.group_by && canGroup(f.kind));
+  // What a view needs may have been deleted since: its rows are shown all the same.
+  const kind = lacks(viewing.kind, table.fields) ? "grid" : viewing.kind;
+  const lane = kind === "columns" ? chosenField(laneFields(table.fields), config.group_by) : undefined;
+  const day = kind === "calendar" ? chosenField(dayFields(table.fields), config.date) : undefined;
+  const group =
+    kind === "grid" ? table.fields.find((f) => f.key === config.group_by && canGroup(f.kind)) : undefined;
   const asked = askedBy(config, table.fields, words);
   const sort = group
     ? [{ field: group.key, descending: false }, ...asked.sort.filter((s) => s.field !== group.key)]
     : asked.sort;
   // What is looked for changed: its first page.
-  const looking = JSON.stringify([asked, group?.key, from]);
+  const looking = JSON.stringify([asked, group?.key, kind, from]);
   const [lookedFor, setLookedFor] = useState(looking);
   if (lookedFor !== looking) {
     setLookedFor(looking);
     setPage(1);
     setChosen(new Set());
   }
-  const rows = useRows(table.id, { filter: asked.filter, sort, limit: PAGE, offset: (page - 1) * PAGE });
+  const rows = useRows(table.id, {
+    filter: asked.filter,
+    sort,
+    limit: lane ? MOST_ROWS : PAGE,
+    offset: lane ? 0 : (page - 1) * PAGE,
+  });
   const numbers = fields.filter((f) => isNumber(f.kind));
   const summary = useSummary(table.id, {
     ...asked.filter,
-    group_by: group?.key,
+    group_by: (lane ?? group)?.key,
     measures: numbers.map((f) => ({ field: f.key, measure: "sum" as const })),
   });
   const sums = Object.fromEntries(
@@ -160,15 +185,17 @@ function Opened({ table, view: viewId, row }: { table: TableDetail; view?: strin
   const lots = useLots(shown, group, counts);
   const labels = rows.data?.labels ?? {};
   const total = rows.data?.total ?? 0;
-  const pages = Math.ceil(total / PAGE);
+  const pages = kind === "grid" ? Math.ceil(total / PAGE) : 1;
   const narrowed = asked.filter.conditions.length > 0 || !!asked.filter.search;
   const open = (id: string) => go({ panel: "tables", table: table.id, row: id });
 
   return (
     <div className="flex flex-col gap-4">
-      <Head table={table} viewing={viewing} />
+      <Head table={table} view={view} viewing={viewing} />
       {table.archived_at && <Alert color="gray">{t("archivedInfo")}</Alert>}
+      <ImportState table={table.id} />
       <ViewTabs table={table} view={view} viewing={viewing} />
+      <LookPicker fields={table.fields} viewing={viewing} />
       <div className="flex flex-wrap items-end gap-2">
         <TextInput
           className="words"
@@ -188,8 +215,25 @@ function Opened({ table, view: viewId, row }: { table: TableDetail; view?: strin
             ? t("filter.count", { count: asked.filter.conditions.length })
             : t("filter.button")}
         </Button>
-        <Columns table={table} viewing={viewing} />
-        {table.fields.some((f) => canGroup(f.kind)) && (
+        {(kind === "grid" || kind === "columns") && <Columns table={table} viewing={viewing} />}
+        {lane && (
+          <FieldChoice
+            label={t("looks.laneBy")}
+            fields={laneFields(table.fields)}
+            value={lane}
+            onChange={(group_by) => viewing.change({ group_by })}
+          />
+        )}
+        {day && (
+          <FieldChoice
+            label={t("looks.dayBy")}
+            fields={dayFields(table.fields)}
+            value={day}
+            onChange={(date) => viewing.change({ date })}
+          />
+        )}
+        {kind === "chart" && <ChartChoices table={table} viewing={viewing} />}
+        {kind === "grid" && table.fields.some((f) => canGroup(f.kind)) && (
           <Select
             size="xs"
             className="min-w-[150px]"
@@ -207,12 +251,29 @@ function Opened({ table, view: viewId, row }: { table: TableDetail; view?: strin
           />
         )}
       </div>
-      {table.can_edit && !table.archived_at && <QuickAdd table={table} />}
-      {chosen.size > 0 && <Several table={table} chosen={chosen} onOver={() => setChosen(new Set())} />}
+      {table.can_edit && !table.archived_at && kind !== "chart" && <QuickAdd table={table} />}
+      {chosen.size > 0 && kind === "grid" && (
+        <Several table={table} chosen={chosen} onOver={() => setChosen(new Set())} />
+      )}
       {rows.isError && !rows.data ? (
         <Alert color="red">{errorMessage(rows.error, tc)}</Alert>
       ) : !rows.data ? (
         <ListSkeleton rows={6} />
+      ) : lane ? (
+        <ColumnsView
+          table={table}
+          field={lane}
+          fields={fields}
+          rows={shown}
+          labels={labels}
+          counts={counts}
+          total={total}
+          onOpen={open}
+        />
+      ) : day ? (
+        <CalendarView key={day.id} table={table} field={day} filter={asked.filter} onOpen={open} />
+      ) : kind === "chart" ? (
+        <TableChart table={table} config={config} filter={asked.filter} />
       ) : (
         <>
           {total === 0 && narrowed && <Empty>{t("noRow")}</Empty>}
@@ -285,7 +346,7 @@ function Opened({ table, view: viewId, row }: { table: TableDetail; view?: strin
   );
 }
 
-function Head({ table, viewing }: { table: TableDetail; viewing: Viewing }) {
+function Head({ table, view, viewing }: { table: TableDetail; view: View | undefined; viewing: Viewing }) {
   const t = useTranslations("tables");
   const tc = useTranslations();
   const go = useUi((s) => s.go);
@@ -294,8 +355,14 @@ function Head({ table, viewing }: { table: TableDetail; viewing: Viewing }) {
   const update = useUpdateTable(table.id);
   const remove = useDeleteTable();
   const save = useExportTable(table.id);
+  const pins = useTablePins();
+  const pin = usePinTable(table.id);
+  const pinned = !!pins.data?.some(
+    (p) => p.table_id === table.id && (p.view_id ?? null) === (view?.id ?? null),
+  );
   const notify = useNotify();
   const [editing, setEditing] = useState(false);
+  const [importing, setImporting] = useState(false);
   const askDelete = async () => {
     const yes = await confirmAction({
       message: t("deleteTable.confirm", { name: table.name, count: table.rows }),
@@ -364,6 +431,36 @@ function Head({ table, viewing }: { table: TableDetail; viewing: Viewing }) {
               {t("edit")}
             </Menu.Item>
           )}
+          {!table.archived_at && (
+            <Menu.Item
+              leftSection={
+                pinned ? (
+                  <IconPinnedOff size={14} aria-hidden="true" />
+                ) : (
+                  <IconPin size={14} aria-hidden="true" />
+                )
+              }
+              onClick={() =>
+                pin.mutate(
+                  { view_id: view?.id ?? null, pinned: !pinned },
+                  {
+                    onError: notify.error,
+                    onSuccess: () => notify.saved(t(pinned ? "pins.removed" : "pins.added")),
+                  },
+                )
+              }
+            >
+              {pinned ? t("pins.remove") : view ? t("pins.addView", { name: view.name }) : t("pins.add")}
+            </Menu.Item>
+          )}
+          {table.can_edit && !table.archived_at && (
+            <Menu.Item
+              leftSection={<IconFileImport size={14} aria-hidden="true" />}
+              onClick={() => setImporting(true)}
+            >
+              {t("import.into")}
+            </Menu.Item>
+          )}
           <Menu.Item
             leftSection={<IconDownload size={14} aria-hidden="true" />}
             onClick={() =>
@@ -402,6 +499,7 @@ function Head({ table, viewing }: { table: TableDetail; viewing: Viewing }) {
         </Menu.Dropdown>
       </Menu>
       {editing && <TableForm table={table} onClose={() => setEditing(false)} />}
+      {importing && <ImportWindow table={table} onClose={() => setImporting(false)} />}
     </div>
   );
 }

@@ -73,6 +73,20 @@ pub struct Filter {
     /// Words that the row has, in any of its texts and choices.
     #[serde(default)]
     pub search: Option<String>,
+    /// Only what happens in these days, besides the conditions: a month of a calendar.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub days: Option<Days>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, utoipa::ToSchema)]
+#[schema(as = TableDays)]
+pub struct Days {
+    /// A date, or a date and time: the day it was for whoever asks.
+    pub field: String,
+    /// The first day, `2026-12-01`.
+    pub from: String,
+    /// The last one.
+    pub to: String,
 }
 
 #[derive(Debug, Clone, Default, Deserialize, utoipa::ToSchema)]
@@ -391,6 +405,21 @@ fn wanted(q: &mut Sql, table: Uuid, columns: &[Field], filter: &Filter, here: &H
         }
         for word in words.split_whitespace().take(12) {
             q.push(" AND r.words LIKE ").push_bind(escaped(word));
+        }
+    }
+    if let Some(d) = &filter.days {
+        let f = find(columns, &d.field).ok_or_else(|| Error::field(&d.field, "unknown_field"))?;
+        if !matches!(f.kind.shape(), Shape::Day | Shape::Instant) {
+            return Err(Error::field(&d.field, "invalid"));
+        }
+        for (op, said) in [(Op::AtLeast, &d.from), (Op::AtMost, &d.to)] {
+            q.push(" AND ");
+            let c = Condition {
+                field: d.field.clone(),
+                op,
+                value: Value::String(said.clone()),
+            };
+            condition(q, f, &c, here)?;
         }
     }
     if filter.conditions.is_empty() {

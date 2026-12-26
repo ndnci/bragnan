@@ -1807,7 +1807,11 @@
       "already_twice": "Flere rækker har samme værdi i denne kolonne.",
       "already_there": "En anden række har allerede denne værdi, og kolonnen accepterer den kun én gang.",
       "last_field": "En tabel beholder mindst én kolonne.",
-      "used_by_formula": "En beregnet kolonne bruger denne: ændr dens formel først."
+      "used_by_formula": "En beregnet kolonne bruger denne: ændr dens formel først.",
+      "too_many_pins": "Startskærmen har så mange tabeller, som den kan vise. Fjern en først.",
+      "not_a_table": "Denne fil indeholder ingen tabel, der kan læses. CSV, TSV, .xlsx og .zip fra en Notion-eksport kan.",
+      "old_excel": "Dette er en gammel Excel-fil (.xls). Gem den som .xlsx, og prøv igen.",
+      "too_many_rows": "Dette ark har flere rækker, end en tabel kan indeholde ({$tableRows})."
     },
     "payload_too_large": "Dette er større end tilladt.",
     "demo": "Ikke en del af demoen: på din egen Bragnan virker dette."
@@ -3529,6 +3533,126 @@
         }
       }
     },
+    "looks": {
+      "title": "Hvordan rækkerne vises",
+      "grid": "Rækker",
+      "columns": "Kort",
+      "calendar": "Kalender",
+      "chart": "Diagram",
+      "lacks": {
+        "choice": "Tilføj en kolonne med valgmuligheder eller en afkrydsningsboks: kortene sorteres efter den.",
+        "date": "Tilføj en kolonne med en dato: den angiver dagen for hver række.",
+        "part": "Tilføj en kolonne med valgmuligheder, en dato eller en tekst: rækkerne tælles efter den."
+      },
+      "laneBy": "Én kolonne for hver",
+      "dayBy": "Dag for hver række",
+      "by": "For hver",
+      "measure": "Hvad der måles",
+      "count": "Antal rækker",
+      "measureOf": {
+        "sum": "{field}: total",
+        "average": "{field}: gennemsnit",
+        "least": "{field}: laveste",
+        "most": "{field}: højeste"
+      },
+      "chartOf": "{what}, efter {by}",
+      "shape": "Tegnet som",
+      "shapes": {
+        "bars": "Søjler",
+        "line": "Linje",
+        "pie": "Andele"
+      },
+      "period": "Periode",
+      "periods": {
+        "day": "Dag",
+        "week": "Uge",
+        "month": "Måned",
+        "year": "År"
+      },
+      "nothingToDraw": "Intet at tegne endnu: ingen række har det, der måles.",
+      "noRowThatDay": "Ingen række på denne dag.",
+      "noCard": "Intet kort her.",
+      "addIn": "Tilføj en række i {name}",
+      "someOnly": "De første {count, number} rækker af {total, number} vises her: et filter eller en søgning viser de andre."
+    },
+    "pins": {
+      "title": "Dine tabeller på startskærmen",
+      "add": "Behold på startskærmen",
+      "addView": "Behold “{name}” på startskærmen",
+      "remove": "Fjern fra startskærmen",
+      "added": "Den er nu under hilsenen på din startskærm.",
+      "removed": "Den er ikke længere på din startskærm.",
+      "open": "{name}, {table}: {count}"
+    },
+    "import": {
+      "button": "Importer en fil",
+      "into": "Importer rækker fra en fil",
+      "title": "Importer en tabel",
+      "intoTitle": "Importer rækker til “{name}”",
+      "drop": "Drop en fil her, eller vælg den.",
+      "choose": "Vælg en fil",
+      "formats": "CSV, TSV eller Excel (.xlsx), eller .zip fra en Notion-eksport. {$tableFileMb} MB og {$tableRows} rækker højst.",
+      "whereTitle": "Hvor finder du filen",
+      "where": {
+        "notion": "<b>Notion</b>: på databasesiden, ••• derefter Eksport, i formatet “Markdown & CSV”. Giv .zip-filen som den er.",
+        "airtable": "<b>Airtable</b>: pilen ved siden af visningens navn, derefter Download CSV.",
+        "sheets": "<b>Google Sheets</b>: Fil, Download, derefter Microsoft Excel eller CSV.",
+        "excel": "<b>Excel</b>: selve .xlsx-filen. En gammel .xls skal først gemmes som .xlsx."
+      },
+      "other": "En anden fil",
+      "sheet": "Ark",
+      "sheetNumber": "Ark {number}",
+      "twice": "Rækker, der allerede er der",
+      "addAll": "Tilføj alle rækker",
+      "compare": "Sammenlign efter “{column}”",
+      "twiceAll": "Hvis du importerer den samme fil igen, tilføjes dens rækker en anden gang.",
+      "twiceBy": "En række, der har samme værdi der, opdateres i stedet for at blive tilføjet igen.",
+      "columns": "Kolonner",
+      "columnsAbout": "Hvad hver enkelt indeholder, blev gættet ud fra dens værdier. Ret det, der er forkert, og fjern markeringen af det, du ikke har brug for.",
+      "samples": "For eksempel: {values}",
+      "noValue": "Ingen værdi i denne fil",
+      "newColumn": "En ny kolonne",
+      "dayOrder": "Hvordan dens datoer skrives",
+      "dayOrderAbout": "03/04 kan læses på to måder.",
+      "orders": {
+        "day_first": "Dag først (31/12)",
+        "month_first": "Måned først (12/31)"
+      },
+      "tooManyColumns": "Det er for mange kolonner: denne tabel kan tage {count, plural, =0 {ingen andre} one {# mere} other {# flere}}. Fjern markeringen af nogle af dem.",
+      "start": "Importer {count, plural, one {# række} other {# rækker}}",
+      "running": "Importerer “{name}”",
+      "progress": "{done, number} af {total, number} rækker",
+      "stop": "Stop",
+      "stopConfirm": "Stop importen af “{name}”? De {count, plural, =0 {rækker} one {# række} other {# rækker}}, der allerede er skrevet, bliver i tabellen.",
+      "done": "“{name}” blev importeret",
+      "failed": "“{name}” blev ikke importeret til ende",
+      "forget": "Vis ikke dette mere",
+      "reasons": {
+        "table_full": "Tabellen har så mange rækker, som den kan indeholde ({$tableRows}).",
+        "table_gone": "Tabellen blev slettet, eller du kan ikke længere skrive i den.",
+        "stopped": "Serveren stoppede før slutningen. Det, der blev skrevet, er i tabellen. Importer filen igen, og sammenlign efter en kolonne, så intet tilføjes to gange."
+      },
+      "created": "{count, plural, one {# række tilføjet} other {# rækker tilføjet}}",
+      "updated": "{count, plural, one {# række opdateret} other {# rækker opdateret}}",
+      "skipped": "{count, plural, one {# række udeladt} other {# rækker udeladt}}",
+      "emptied": "{count, plural, one {# celle efterladt tom} other {# celler efterladt tomme}}",
+      "showNotes": "Se, hvad der ikke kunne beholdes",
+      "hideNotes": "Skjul detaljerne",
+      "noteCell": "Linje {row}, {column}: “{value}”.",
+      "noteRow": "Linje {row}, udeladt.",
+      "moreNotes": "{count, plural, one {Og # anden} other {Og # andre}}"
+    },
+    "phone": {
+      "all": "Alle",
+      "more": "Vis mere",
+      "clear": "Tøm den",
+      "elsewhere": "Personer, filer, opgaver og rækker fra andre tabeller vælges i appen på en computer.",
+      "wider": "For at oprette en tabel, ændre dens kolonner eller importere en fil, skal du bruge appen på en computer.",
+      "hour": "Tid",
+      "notNumber": "Dette er ikke et tal.",
+      "notHour": "Dette er ikke et tidspunkt, f.eks. 09:30.",
+      "twice": "En anden række har allerede denne værdi, i en kolonne der kun tager hver værdi én gang."
+    },
     "readOnly": "Du kan se denne tabel, men ikke ændre den.",
     "lastColumn": "En kolonne bliver altid tilbage.",
     "linkedGone": "Tabellen, som disse rækker var i, findes ikke længere."
@@ -3831,7 +3955,9 @@
       "github_push": "Når kode skubbes til GitHub",
       "github_pull_request": "Når en GitHub pull request ændres",
       "github_issue": "Når en GitHub issue ændres",
-      "github_comment": "Når nogen kommenterer på GitHub"
+      "github_comment": "Når nogen kommenterer på GitHub",
+      "table_row_added": "Når en række tilføjes til en tabel",
+      "table_value_set": "Når en kolonne i en tabel får en værdi"
     },
     "when": {
       "hourly": "{interval, plural, one {Hver time} other {Hver # timer}} på minut {minute}",
@@ -3896,7 +4022,10 @@
       "budget": "Månedligt budget ({currency})",
       "budgetHelp": "Kørsler stopper for måneden, når det er nået. Tomt: ingen grænse.",
       "repository": "Repository",
-      "githubAction": "Kun når"
+      "githubAction": "Kun når",
+      "table": "Tabel",
+      "column": "Kolonne",
+      "takes": "Får værdien"
     },
     "preview": {
       "button": "Forhåndsvisning",
@@ -4097,6 +4226,16 @@
       "labeled": "Mærket",
       "created": "Postet",
       "edited": "Redigeret"
+    },
+    "table": {
+      "choose": "Vælg en tabel",
+      "none": "Du har endnu ingen tabel, som du kan ændre.",
+      "make": "Åbn tabellerne",
+      "columnHelp": "Et valg, tags eller en afkrydsningsboks.",
+      "noColumn": "Denne tabel har intet valg, ingen tags og ingen afkrydsningsboks.",
+      "ticked": "Afkrydset",
+      "unticked": "Ikke afkrydset",
+      "quiet": "Rækker skrevne af en automatisering, eller importerede fra en fil, starter intet."
     }
   },
   "files": {
@@ -12788,6 +12927,7 @@
       "sandbox_build_image": "Forberedelse af et kit",
       "server_backup_nightly": "Start af nattens backup",
       "server_disk": "Måler hvad der fylder disken",
+      "tables_import": "Importerer en fil til en tabel",
       "tasks_reminders": "Opgavereminders",
       "teaching_follow": "Overvågning af en lille model, der lærer",
       "teaching_write": "Skrivning af eksempler til en lille model",
@@ -13375,5 +13515,10 @@
     "history": "Se de tidligere",
     "remove": "Fjern",
     "removeConfirm": "Fjern din morgenbriefing og dens historik? Du kan opsætte en ny når som helst."
+  },
+  "lanes": {
+    "move": "Flyt",
+    "moveOne": "Flyt “{name}”",
+    "to": "Flyt til"
   }
 }
