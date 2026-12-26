@@ -4126,6 +4126,7 @@
       "promptHelp": "Kører som en besked fra dig med dine tilladelser; følsomme handlinger spørger stadig først.",
       "title": "Titel",
       "titleHelp": "'{date}' bliver datoen for kørslen.",
+      "rowHelp": "Navnet på en kolonne i krøllede parenteser, f.eks. '{Company}', bliver til det, rækken siger der, i titlen og i teksten.",
       "notes": "Noter",
       "body": "Besked",
       "priority": "Prioritet",

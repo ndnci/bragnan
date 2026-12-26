@@ -4126,6 +4126,7 @@
       "promptHelp": "Se ejecuta como un mensaje tuyo, con tus permisos; las acciones delicadas siguen pidiendo confirmación.",
       "title": "Título",
       "titleHelp": "'{date}' se convierte en la fecha de la ejecución.",
+      "rowHelp": "El nombre de una columna entre llaves, como '{Company}', se convierte en lo que dice la fila allí, en el título y en el texto.",
       "notes": "Notas",
       "body": "Mensaje",
       "priority": "Prioridad",
