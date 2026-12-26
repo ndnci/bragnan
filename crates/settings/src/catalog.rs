@@ -162,8 +162,8 @@ impl Unit {
             "max_upload" | "storage_quota" | "trash" | "usage_detail" | "session" | "device" | "api_rate"
             | "push_contact" | "backups" | "model_retries" | "model_failover" | "learning" | "topics"
             | "private_hours" | "private_listed" | "wake_phrase" | "request_limits" | "research"
-            | "papers" | "mobile_push" | "sandbox_programs" | "sandbox_workshops" | "sandbox_builds"
-            | "browser_engine" | "home_layout" => Accept::Apply,
+            | "thinking" | "papers" | "mobile_push" | "sandbox_programs" | "sandbox_workshops"
+            | "sandbox_builds" | "browser_engine" | "home_layout" => Accept::Apply,
             _ => Accept::Screen,
         }
     }
@@ -895,6 +895,12 @@ pub const UNITS: &[Unit] = &[
             field("helpers", "BRAGNAN_RESEARCH_HELPERS", number(0, 200)).or("20"),
             field("at_once", "BRAGNAN_RESEARCH_HELPERS_AT_ONCE", number(1, 16)).or("4"),
         ],
+    ),
+    // Whether people may choose how much a request thinks (ADR-0170).
+    alone(
+        "thinking",
+        Group::Models,
+        &[field("value", "BRAGNAN_THINKING_CHOICE", Kind::Choice(&["on", "off"])).or("on")],
     ),
     // Where the assistant searches (ADR-0099). The key is asked again when the service changes,
     // so that it never goes to another one.

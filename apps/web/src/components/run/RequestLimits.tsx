@@ -2,6 +2,7 @@
 
 import { Button, TextInput } from "@mantine/core";
 import {
+  IconBulb,
   IconCoins,
   IconFlag,
   IconMessageCircle,
@@ -282,6 +283,15 @@ export function LimitsSection({ runId, view }: { runId: string; view: RunView })
               : t(`research.${research ?? "none"}`)}
           </span>
         </li>
+        {(r.thinking === "quick" || r.thinking === "deep") && (
+          <li className="flex items-start gap-2">
+            <IconBulb size={15} className="mt-0.5 shrink-0 text-muted" aria-hidden="true" />
+            <span className="[overflow-wrap:anywhere]">
+              {t(`thinking.${r.thinking}`)}
+              {r.thinking_unheard && ` ${t("thinkingUnheard", { model: r.thinking_unheard })}`}
+            </span>
+          </li>
+        )}
         {r.rounds > 0 && <li className="ms-6 text-xs text-muted">{t("rounds", { count: r.rounds })}</li>}
       </ul>
       {!helper && (

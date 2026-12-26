@@ -11762,6 +11762,13 @@ export interface components {
             /** @description Shown in the calendar views (and read by the assistant). */
             shown?: boolean | null;
         };
+        /** @description What asking a model to think less or more would change (ADR-0170). */
+        CanThinkDto: {
+            /** @description It can think more than it usually does. */
+            deep: boolean;
+            /** @description It can think less than it usually does. */
+            quick: boolean;
+        };
         /** @description What a provider kind offers. A given model may still lack a feature; its error is then shown. */
         CapabilitiesDto: {
             chat: boolean;
@@ -12098,6 +12105,7 @@ export interface components {
             sees?: boolean | null;
             /** @description Lent to everyone by an administrator. */
             shared: boolean;
+            thinking?: components["schemas"]["CanThinkDto"] | null;
         };
         ChooseAppConnection: {
             /**
@@ -12552,6 +12560,7 @@ export interface components {
             shows_guides?: boolean;
             /** @description What the user asked, as typed in the composer. */
             text: string;
+            thinking?: components["schemas"]["ThinkingRequest"] | null;
             /**
              * Format: int32
              * @description How long it may work, in minutes (1 to 10080), time paused or waiting not counted.
@@ -15242,6 +15251,8 @@ export interface components {
              *     owners did).
              */
             off_by?: string | null;
+            /** @description How much a request thinks before it answers. */
+            thinking: components["schemas"]["ThinkingChoiceDto"];
         };
         ModelChoicePolicyDto: {
             /** @description `off` (nobody chooses), `all` (any model the person may use) or `list` (only `models`). */
@@ -17422,6 +17433,10 @@ export interface components {
              *     what it has (`POST /runs/{id}/conclude`).
              */
             stop_reason?: string | null;
+            /** @description How much the person asked it to think: `quick`, `deep`, or null as usual. */
+            thinking?: string | null;
+            /** @description The model that could not be asked to. */
+            thinking_unheard?: string | null;
             /**
              * Format: int32
              * @description How long it may work, in minutes, as the person set it.
@@ -18865,6 +18880,16 @@ export interface components {
             /** Format: uuid */
             id: string;
         };
+        ThinkingChoiceDto: {
+            /** @description The instance lets people choose. */
+            allowed: boolean;
+            usual?: components["schemas"]["CanThinkDto"] | null;
+        };
+        /**
+         * @description How much a request thinks before it answers.
+         * @enum {string}
+         */
+        ThinkingRequest: "quick" | "deep";
         ToolDto: {
             /** @description False for critical tools: they ask every time. */
             can_allow: boolean;

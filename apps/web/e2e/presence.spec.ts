@@ -1470,6 +1470,35 @@ test("model choice: a model for the next message, for every message, and the adm
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+test("thinking: chosen in the composer for one message, then said in its details", async () => {
+  const more = page.getByRole("button", { name: "Model, deep research, budget…" });
+  const chip = page.getByTestId("thinking-chip");
+  await more.click();
+  await page.getByRole("menuitem", { name: /^Thinking/ }).click();
+  const picker = page.getByRole("dialog", { name: "Thinking" });
+  await expect(picker.getByRole("button", { name: /^Automatic/ })).toHaveAttribute("aria-pressed", "true");
+  await still();
+  await page.screenshot({ path: "e2e/.results/thinking.png" });
+  await picker.getByRole("button", { name: /^Quick/ }).click();
+  await expect(picker).toHaveCount(0);
+  await expect(chip).toContainText("Quick answer");
+  await chip.getByRole("button", { name: "Think as usual" }).click();
+  await expect(chip).toHaveCount(0);
+  await more.click();
+  await page.getByRole("menuitem", { name: /^Thinking/ }).click();
+  await picker.getByRole("button", { name: /^Deep/ }).click();
+  await expect(chip).toContainText("Deep thinking");
+  await send("How many primes are there below a hundred?");
+  // It went with the request, and the next one starts without it.
+  await expect(chip).toHaveCount(0);
+  await inDetails(async (details) => {
+    await expect(details.getByTestId("run-limits")).toContainText("Deep thinking, which you asked for.", {
+      timeout: 30_000,
+    });
+  });
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
+});
+
 test("deep research: asked in the composer with a budget, then turned on by the assistant with its reason", async () => {
   const more = page.getByRole("button", { name: "Model, deep research, budget…" });
   const research = page.getByTestId("research-chip");

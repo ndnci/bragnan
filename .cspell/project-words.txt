@@ -980,6 +980,7 @@ Lightpanda
 chatcmpl
 logprobs
 icanon
+xhigh
 metainfo
 appstream
 appstreamcli
