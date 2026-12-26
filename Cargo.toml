@@ -47,6 +47,7 @@ bragnan-notify = { path = "crates/notify" }
 bragnan-views = { path = "crates/views" }
 bragnan-automations = { path = "crates/automations" }
 bragnan-backups = { path = "crates/backups" }
+bragnan-tables = { path = "crates/tables" }
 bragnan-tasks = { path = "crates/tasks" }
 bragnan-apps = { path = "crates/apps" }
 bragnan-apis = { path = "crates/apis" }
