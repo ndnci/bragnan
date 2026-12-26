@@ -1,10 +1,9 @@
 "use client";
 
-import { Anchor, Button, Menu, Tooltip } from "@mantine/core";
+import { Anchor, Button } from "@mantine/core";
 import {
   IconBrowser,
   IconCheck,
-  IconChevronDown,
   IconClock,
   IconInfinity,
   IconMessageCheck,
@@ -20,6 +19,7 @@ import { useFades } from "@/lib/fades";
 import { useUi } from "@/lib/store";
 import { useToolTitle } from "@/lib/tools";
 import { CodeBlock } from "../answer/CodeBlock";
+import { AnswerMenu } from "../AnswerMenu";
 import { InfoBadge } from "../Explain";
 import { useNotify } from "../panels/ui";
 
@@ -234,46 +234,20 @@ function Longer({
   onPick: (remember: Remember) => void;
 }) {
   const t = useTranslations("run.approval.longer");
-  const [open, setOpen] = useState(false);
   return (
-    <Menu position="bottom-end" withinPortal width={270} opened={open} onChange={setOpen}>
-      <Tooltip label={t("label")} disabled={open}>
-        <Menu.Target>
-          <Button
-            size="compact-sm"
-            radius="xl"
-            px={6}
-            disabled={busy}
-            aria-label={t("label")}
-            style={{
-              borderInlineStart: "1px solid color-mix(in srgb, var(--mantine-color-white) 45%, transparent)",
-            }}
-          >
-            <IconChevronDown size={14} stroke={2} aria-hidden="true" />
-          </Button>
-        </Menu.Target>
-      </Tooltip>
-      <Menu.Dropdown data-testid="approval-longer">
-        {LONGER.map(({ value, icon: Icon }) => (
-          <Menu.Item
-            key={value}
-            leftSection={<Icon size={16} aria-hidden="true" />}
-            onClick={() => onPick(value)}
-          >
-            <span className="flex flex-col" data-explained>
-              <span>{t(value === "once" && several ? "these" : value)}</span>
-              <span className="text-[11px] text-muted">
-                {value === "once"
-                  ? t("onceAbout")
-                  : value === "always"
-                    ? `${about} ${t("alwaysAbout")}`
-                    : about}
-              </span>
-            </span>
-          </Menu.Item>
-        ))}
-      </Menu.Dropdown>
-    </Menu>
+    <AnswerMenu
+      label={t("label")}
+      busy={busy}
+      onPick={onPick}
+      testId="approval-longer"
+      answers={LONGER.map(({ value, icon }) => ({
+        value,
+        icon,
+        name: t(value === "once" && several ? "these" : value),
+        about:
+          value === "once" ? t("onceAbout") : value === "always" ? `${about} ${t("alwaysAbout")}` : about,
+      }))}
+    />
   );
 }
 

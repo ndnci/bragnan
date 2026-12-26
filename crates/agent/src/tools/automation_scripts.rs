@@ -8,8 +8,10 @@
 //! - `test_automation_script`: one run of a version in the sandbox, reaching only its sites. What
 //!   the program reads on the internet comes back as outside content.
 //!
-//! Writing a program changes nothing that runs, so it does not ask; nothing is approved by a tool.
-//! A run started by an automation cannot write programs (no automation creates automations).
+//! Writing a program changes nothing that runs, so it does not ask; nothing is approved by a tool. When
+//! the person said that the next versions of an automation need no answer (ADR-0187), one that goes no
+//! further than what they approved runs once its test passed.
+//! What runs without the person cannot write programs: neither an automation nor a task left to the assistant.
 
 use std::sync::{Arc, LazyLock};
 use std::time::Duration;
@@ -24,6 +26,7 @@ use serde_json::{Value, json};
 use time::OffsetDateTime;
 use uuid::Uuid;
 
+use super::automations::asked_by_the_person;
 use super::{Effect, Risk, Subject, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
 use crate::feature_requests::Feature;
 use crate::missing::{Missing, What};
@@ -201,22 +204,6 @@ fn tool_error(e: Error) -> ToolError {
     }
 }
 
-/// A run started by an automation never writes programs.
-async fn refuse_in_automation(tx: &mut Tx, run_id: Uuid) -> Result<(), ToolError> {
-    let from_automation: Option<Uuid> = sqlx::query_scalar("SELECT automation_id FROM runs WHERE id = $1")
-        .bind(run_id)
-        .fetch_optional(&mut **tx)
-        .await
-        .map_err(db_err)?
-        .flatten();
-    if from_automation.is_some() {
-        return Err(ToolError::Failed(
-            "an automation's run cannot write automation programs; suggest it to the user instead".into(),
-        ));
-    }
-    Ok(())
-}
-
 /// Tells the person a version waits for them (ADR-0066), in their language.
 async fn notify_pending(tx: &mut Tx, ctx: &ToolCtx, name: &str, v: &Version) -> Result<(), Error> {
     let locale: String = sqlx::query_scalar("SELECT locale FROM users WHERE id = $1")
@@ -252,6 +239,16 @@ fn waiting(name: &str, v: &Version) -> String {
         "Version {} of “{name}” waits for the person's approval (sites: {sites}). Nothing runs before: \
          tell them to read it and approve it on the card shown with your answer, or in Automations. Test \
          it with {TEST} if you have not.",
+        v.version
+    )
+}
+
+/// The person said that the next versions need no answer: this one runs once its test passes.
+fn only_to_test(name: &str, v: &Version) -> String {
+    format!(
+        "Version {} of “{name}” does not wait for the person: they let the next versions of this automation run \
+         without asking, and this one goes no further than what they approved. It runs as soon as its test \
+         passes: call {TEST} now, then tell them what changed. If the test fails, write another version.",
         v.version
     )
 }
@@ -342,7 +339,7 @@ impl Tool for CreateScript {
             let d = definition(&args)?;
             let draft = draft_of(&args, None)?;
             let mut tx = ctx.db.scoped(ctx.scope).await?;
-            refuse_in_automation(&mut tx, ctx.run_id).await?;
+            asked_by_the_person(&mut tx, ctx.run_id).await?;
             let now = OffsetDateTime::now_utc();
             let alert = args.get("alert").and_then(Value::as_bool).unwrap_or(false);
             let (a, v) = scripts::create(&mut tx, &d, &draft, now, alert)
@@ -379,19 +376,24 @@ impl Tool for UpdateScript {
         Box::pin(async move {
             let id = automation_id(&args)?;
             let mut tx = ctx.db.scoped(ctx.scope).await?;
-            refuse_in_automation(&mut tx, ctx.run_id).await?;
+            asked_by_the_person(&mut tx, ctx.run_id).await?;
             let a = automations::get(&mut tx, id).await.map_err(tool_error)?;
             let base = scripts::version(&mut tx, id, None).await.ok();
             let draft = draft_of(&args, base.as_ref())?;
             let v = scripts::propose(&mut tx, id, &draft).await.map_err(tool_error)?;
-            notify_pending(&mut tx, &ctx, &a.name, &v).await?;
+            let alone = scripts::needs_only_its_test(&mut tx, &v).await?;
+            if !alone {
+                notify_pending(&mut tx, &ctx, &a.name, &v).await?;
+            }
             tx.commit().await.map_err(db_err)?;
+            let (content, then) = if alone {
+                (only_to_test(&a.name, &v), "it runs once its test passes")
+            } else {
+                (waiting(&a.name, &v), "it waits for your approval")
+            };
             Ok(ToolOutput {
-                content: waiting(&a.name, &v),
-                summary: format!(
-                    "Wrote version {} of “{}”; it waits for your approval.",
-                    v.version, a.name
-                ),
+                content,
+                summary: format!("Wrote version {} of “{}”; {then}.", v.version, a.name),
                 subject: Subject::new("automation", a.id),
             })
         })
@@ -426,6 +428,23 @@ impl TestScript {
         let instance = crate::sandbox_features::read_sites(&ctx.db, ctx.scope).await?;
         Ok(scripts::allowed_sites(&v.sites, instance.as_deref()))
     }
+
+    /// The person let the next versions of this automation run without asking (ADR-0187), and this one goes
+    /// no further than the one that runs: its test does nothing that its next run would not do.
+    async fn allowed_for_good(&self, ctx: &ToolCtx, args: &Value) -> bool {
+        let Ok(id) = automation_id(args) else {
+            return false;
+        };
+        let number = args.get("version").and_then(Value::as_i64).map(|n| n as i32);
+        let Ok(mut tx) = ctx.db.scoped(ctx.scope).await else {
+            return false;
+        };
+        let Ok(v) = scripts::version(&mut tx, id, number).await else {
+            return false;
+        };
+        matches!(v.status.as_str(), "pending" | "approved")
+            && scripts::needs_only_its_test(&mut tx, &v).await.unwrap_or(false)
+    }
 }
 
 impl Tool for TestScript {
@@ -436,6 +455,15 @@ impl Tool for TestScript {
     /// The program reads web pages.
     fn outside_content(&self) -> bool {
         true
+    }
+
+    fn standing_approval<'a>(&'a self, ctx: &'a ToolCtx, args: &'a Value) -> BoxFuture<'a, bool> {
+        Box::pin(self.allowed_for_good(ctx, args))
+    }
+
+    /// Also once the request has read what the last runs found, which every repair does.
+    fn stays_on_site<'a>(&'a self, ctx: &'a ToolCtx, args: &'a Value) -> BoxFuture<'a, bool> {
+        Box::pin(self.allowed_for_good(ctx, args))
     }
 
     fn approval_note<'a>(&'a self, ctx: &'a ToolCtx, args: &'a Value) -> BoxFuture<'a, Option<String>> {
@@ -510,10 +538,28 @@ impl Tool for TestScript {
             });
             let mut tx = ctx.db.scoped(ctx.scope).await?;
             scripts::record_test(&mut tx, v.id, &test).await?;
+            let now = OffsetDateTime::now_utc();
+            let runs = scripts::run_once_tested(&mut tx, ctx.scope, id, v.id, now)
+                .await?
+                .is_some();
             tx.commit().await.map_err(db_err)?;
+            let then = if runs {
+                format!(
+                    "\nVersion {} runs from now on, without asking the person: they allowed it. Tell them what \
+                     changed.",
+                    v.version
+                )
+            } else {
+                String::new()
+            };
             Ok(ToolOutput {
-                content: format!("{}\n{verdict}", super::code::describe(&r)),
-                summary: if ok {
+                content: format!("{}\n{verdict}{then}", super::code::describe(&r)),
+                summary: if runs {
+                    format!(
+                        "Tested version {} of the program: it works, and runs from now on.",
+                        v.version
+                    )
+                } else if ok {
                     format!("Tested version {} of the program: it works.", v.version)
                 } else {
                     format!("Tested version {} of the program: it failed.", v.version)

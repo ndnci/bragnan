@@ -1927,7 +1927,29 @@
         "server": "Server",
         "folder_to_bring": "Gətiriləcək qovluq",
         "command": "Əmr",
-        "command_input": "Əmrin qəbul etdiyi şey"
+        "command_input": "Əmrin qəbul etdiyi şey",
+        "automation": "Avtomatlaşdırma",
+        "name_now": "Hazırkı ad",
+        "goal_now": "Hazırkı məqsəd",
+        "goal_new": "Yeni məqsəd",
+        "prompt_now": "Hazırkı sorğu",
+        "prompt_new": "Yeni sorğu",
+        "title_now": "Hazırkı başlıq",
+        "notes_now": "Hazırkı qeydlər",
+        "notes_new": "Yeni qeydlər",
+        "text_now": "Hazırkı mətn",
+        "schedule_now": "Hazırkı cədvəl",
+        "schedule_new": "Yeni cədvəl",
+        "run_at_now": "Hazırkı tarix",
+        "run_at_new": "Yeni tarix",
+        "timezone_now": "Hazırkı saat qurşağı",
+        "timezone_new": "Yeni saat qurşağı",
+        "next_runs": "Növbəti işləmələr",
+        "turned_on": "Yenidən aktivləşdirildi",
+        "paused": "Dayandırıldı",
+        "name_new": "Yeni ad",
+        "title_new": "Yeni başlıq",
+        "text_new": "Yeni mətn"
       },
       "oneByOne": "Bir-bir cavablandır",
       "together": "Hamısını bir dəfəyə cavablandır ({count})",
@@ -3850,7 +3872,8 @@
         "digestInfo": "Hər hadisə üçün bir mesaj əvəzinə, gündə bir dəfə {hour} saatında bütün yeniliklərlə bir mesaj.",
         "silentInfo": "Yalnız burada saxlanılır: telefon, söhbət və ya e-poçtda bildiriş yoxdur.",
         "hour": "Xülasənin vaxtı"
-      }
+      },
+      "askAutomation": "Dəyişiklik tələb et"
     },
     "reminders": {
       "new": "Yeni xatırlatma",
@@ -4083,7 +4106,7 @@
       "promptHelp": "Sizin mesajınız kimi, sizin icazələrinizlə işləyir; həssas əməliyyatlar hələ də əvvəlcə soruşur.",
       "title": "Başlıq",
       "titleHelp": "'{date}' icranın tarixinə çevrilir.",
-      "rowHelp": "Mötərizədə olan sütun adı, məsələn '{Company}', sətirdə, başlıqda və mətndə deyilənə çevrilir.",
+      "rowHelp": "Mötərizədə olan sütun adı, məsələn '{Şirkət}', sətirdə, başlıqda və mətndə deyilənə çevrilir.",
       "notes": "Qeydlər",
       "body": "Mesaj",
       "priority": "Prioritet",
@@ -4247,13 +4270,24 @@
       "newVersionTitle": "“{name}”: {version} versiyasını təsdiq edirsiniz?",
       "waiting": "Sizi gözləyir",
       "waitingInfo": "Siz təsdiq etməyincə heç bir yenilik işləməyəcək. O vaxta qədər, əgər varsa, artıq təsdiqlənmiş versiya işləməyə davam edir.",
-      "approveHint": "Təsdiq etmək bu proqramın öz cədvəlinə uyğun işləməsinə, yalnız bu saytlara daxil olmasına və yuxarıda yazıldığı kimi Bragnanı oyandırmasına icazə verir. Hər dəyişiklik sizi yenidən soruşur.",
+      "approveHint": "Təsdiqləmək bu proqramın öz cədvəli üzrə işləməsinə, yalnız bu saytlara çatmasına və yuxarıda yazıldığı kimi Bragnanı oyatmasına imkan verir. Hər dəyişiklik sizi yenidən soruşur, “Həmişə” seçməsəniz.",
       "approve": "Təsdiq et",
+      "approvedAlways": "Təsdiqləndi. Növbəti versiyalar sizi soruşmadan, bu məhdudiyyətlər daxilində işləyir.",
+      "alwaysStillAsks": "Yeni versiyaların soruşmadan işləməsinə icazə verdiniz. Bu versiya hələ də soruşur: təsdiqlədiyiniz versiyadan daha irəli gedir və ya testi keçməyib.",
+      "longer": {
+        "label": "Növbəti versiyalar üçün də",
+        "once": "Bu versiya",
+        "onceAbout": "Növbəti versiya sizi yenidən soruşacaq.",
+        "always": "Həmişə, bu avtomatlaşdırma üçün",
+        "alwaysAbout": "Növbəti versiyalar testi keçdikdən sonra, başqa sayta çatmadıqları, Bragnanı daha tez-tez oyatmadıqları və daha çox şeyə icazə verilmədiyi müddətcə işləyir. Əks halda siz soruşulursunuz. Bunu avtomatlaşdırma səhifəsində geri götürə bilərsiniz."
+      },
+      "always": "Yeni versiyalar soruşmadan işləyir",
+      "alwaysAbout": "Yalnız testi keçdikdən sonra, başqa sayt olmadan, daha çox oyanma olmadan və işləyən versiyadan başqa icazə olmadan. Əks halda siz soruşulursunuz.",
       "decline": "Rədd et",
       "runNotApproved": "Əvvəlcə proqramını təsdiq edin.",
       "version": "Proqram, {version} versiyası",
       "runs": "İşləyir",
-      "runsInfo": "Bu, işləyən versiyadır. Yeni versiya yalnız siz təsdiq etdikdən sonra onu əvəz edir.",
+      "runsInfo": "Bu, işləyən versiyadır. Yeni versiya onu təsdiqlədikdən sonra və ya aşağıda icazə vermisinizsə, özü əvəz edir.",
       "nothingApproved": "Heç bir proqram təsdiqlənməyib: bu avtomatlaşdırma işləmir."
     },
     "templates": {
@@ -4309,6 +4343,48 @@
       "ticked": "İşarələnmiş",
       "unticked": "İşarələnməmiş",
       "quiet": "Avtomatlaşdırma ilə yazılan və ya fayldan idxal edilən sətirlər heç nə başlatmır."
+    },
+    "ask": {
+      "button": "Dəyişiklik tələb et",
+      "named": "{name} üçün dəyişiklik tələb et",
+      "title": "“{name}”də nə dəyişməlidir?",
+      "bar": "Bir şey səhvdir, yoxsa onu yaxşılaşdırmaq üçün fikriniz var? Bragnan bu avtomatlaşdırmanı və son işləmələrini artıq bilir.",
+      "about": "Seçin və ya öz sözlərinizlə deyin. Bragnan bu avtomatlaşdırmanı, onun parametrlərini və son işləmələrini artıq bilir və hər dəyişikliyi etməzdən əvvəl sizə göstərir.",
+      "failed": "Son işləmə uğursuz oldu",
+      "failedAbout": "Bragnan səbəbi tapıb təmir təklif edə bilər. Hər dəyişikliyi etməzdən əvvəl sizə göstərir.",
+      "repair": "Təmir tələb et",
+      "repairAbout": "Bragnan bu işləmənin niyə uğursuz olduğunu tapır və təmir təklif edir. Siz hər dəyişikliyi təsdiqləyirsiniz.",
+      "other": "Başqa bir şey tələb et",
+      "ideasLabel": "Ən çox nə soruşulur",
+      "ideas": {
+        "repair": {
+          "name": "Təmir et",
+          "about": "Son işləmənin niyə uğursuz olduğunu tapın və düzəldin."
+        },
+        "clearer": {
+          "name": "Daha qısa mesajlar",
+          "about": "Yalnız vacib olan, bir neçə sətirdə."
+        },
+        "calmer": {
+          "name": "Daha az tez-tez",
+          "about": "Son işləmələrin gətirdiklərindən daha sakit bir cədvəl təklif edin."
+        },
+        "better": {
+          "name": "Daha yaxşı et",
+          "about": "Son işləmələrə baxın və onu daha faydalı edəcək nəyi təklif edin."
+        }
+      },
+      "requests": {
+        "repair": "Avtomatlaşdırmamı “{name}” təmir et: son işləməsinin niyə uğursuz olduğunu tap və düzəlt.",
+        "repairRun": "Avtomatlaşdırmamı “{name}” təmir et: {when} tarixli işləməsi uğursuz oldu. Səbəbini tap və düzəlt.",
+        "clearer": "Avtomatlaşdırmam “{name}”in mesajları çox uzundur: onları qısalt, yalnız vacib olanları saxla.",
+        "calmer": "Avtomatlaşdırmam “{name}” çox tez-tez işləyir: son işləmələrin gətirdiklərindən daha sakit bir cədvəl təklif et.",
+        "better": "Avtomatlaşdırmam “{name}”in son işləmələrinə bax və onu daha faydalı edəcək nəyi təklif et."
+      },
+      "words": "Öz sözlərinizlə",
+      "example": "Məsələn: mənə yalnız iş günlərində yaz və keçən həftənin qiymətini əlavə et.",
+      "send": "Bragnana soruş",
+      "noModel": "Əvvəlcə bir model qoşun: Bragnanın cavab vermək üçün birinə ehtiyacı var."
     }
   },
   "files": {
@@ -10914,7 +10990,9 @@
       "find_rows": "Cədvəldə sətirləri tapın",
       "save_rows": "Cədvələ sətirlər yazın",
       "delete_rows": "Cədvəlin sətirlərini silin",
-      "change_table": "Cədvəl yaradın və ya dəyişdirin"
+      "change_table": "Cədvəl yaradın və ya dəyişdirin",
+      "read_automation": "Avtomatlaşdırmanı oxu",
+      "change_automation": "Avtomatlaşdırmanı dəyiş"
     },
     "about": {
       "addresses_create": "Sizə çatdıran ləqəb və ya müvəqqəti ünvan yaradır.",
@@ -11062,7 +11140,9 @@
       "find_rows": "Cədvəlin sətirlərini tapır, onları sayır və cəmləyir.",
       "save_rows": "Cədvələ sətirlər əlavə edir və ya onları dəyişdirir, eyni sətri iki dəfə əlavə etmədən.",
       "delete_rows": "Cədvəlin sətirlərini birdəfəlik silir.",
-      "change_table": "Sizin üçün cədvəl yaradır və ya onun adını və sütunlarını dəyişdirir."
+      "change_table": "Sizin üçün cədvəl yaradır və ya onun adını və sütunlarını dəyişdirir.",
+      "read_automation": "Avtomatlaşdırmalarınızdan birini son işləmələri ilə oxuyur, niyə uğursuz olduğunu və ya onu necə yaxşılaşdıracağını tapmaq üçün.",
+      "change_automation": "Siz təsdiq etdikdən sonra avtomatlaşdırmalarınızdan birini dəyişir."
     },
     "details": {
       "addresses_create": "Bu serverin domenində əsas ünvanınıza çatdıran bir ünvan yaradır: istədiyiniz adla bir ləqəb və ya qeydiyyat üçün təsadüfi adla müvəqqəti ünvan. Müvəqqəti ünvan verilən vaxtdan sonra, bir saatdan {$addressDays} günə qədər, qəbul etməyi dayandırır. Hər bir ünvanı mövcud olmamışdan əvvəl təsdiq edirsiniz.",
@@ -11210,7 +11290,9 @@
       "find_rows": "Cədvəllərinizdən birinin sətirlərini şərtlər, sözlər və sıra ilə tapır, ya da onları sayır və nömrələrini cəmləyir. Cədvəllərinizi və məkanlarınızda paylaşılanları oxuyur və heç nəyi dəyişmir.",
       "save_rows": "Cədvəllərinizdən birinə sətirlər əlavə edir və ya orada olanları dəyişdirir: hamısını, ya da biri səhvdirsə heç birini. Artıq orada olan sətir yenidən əlavə edilmək əvəzinə dəyişdirilir. Hər dəyişiklik sətrin tarixçəsində, onu edən sorğu ilə birlikdə qalır. Paylaşılan məkanda başqaları onu görür. Şifrə və ya açar rədd edilir.",
       "delete_rows": "Cədvəlin sətirlərini tarixçələri ilə birlikdə birdəfəlik silir: onlar geri qaytarıla bilməz. Əvvəlcə sətirlərin adlarını görürsünüz. Sütunlar və cədvəlin özü yalnız sizin tərəfinizdən, onların ekranında silinir.",
-      "change_table": "İzlədiyiniz şeyə uyğun sütunlarla yeni cədvəl yaradır və ya birini dəyişdirir: onun adını, sütunlarını, onların seçimlərini. Heç vaxt xananı boşaltmır və heç vaxt sütun və ya cədvəl silmir: bunu siz onların ekranında edirsiniz."
+      "change_table": "İzlədiyiniz şeyə uyğun sütunlarla yeni cədvəl yaradır və ya birini dəyişdirir: onun adını, sütunlarını, onların seçimlərini. Heç vaxt xananı boşaltmır və heç vaxt sütun və ya cədvəl silmir: bunu siz onların ekranında edirsiniz.",
+      "read_automation": "Avtomatlaşdırmalarınızdan birini oxuyur: onun parametrləri, proqramı, son işləmələrinin necə bitdiyi və nə cavab verdiyi və ya çap etdiyi. Heç nəyi dəyişmir.",
+      "change_automation": "Avtomatlaşdırmanın adını, sorğusunu və ya vaxtını dəyişir, ya da onu dayandırır və yenidən aktivləşdirir. Nə olduğunu və nəyə çevrildiyini görürsünüz və hər dəyişikliyi etməzdən əvvəl təsdiqləyirsiniz. Proqramı heç vaxt təsdiqləmir."
     }
   },
   "notFound": {

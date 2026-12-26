@@ -75,7 +75,8 @@ export type PanelRoute =
   | { panel: "tables"; table?: string; view?: string; row?: string }
   /** Without a view, the one that fits the screen; without a date, today. */
   | { panel: "calendar"; view?: CalendarView; date?: string }
-  | { panel: "automations"; automation?: string }
+  /** `ask`: the window that asks Bragnan to repair or change it (ADR-0187). */
+  | { panel: "automations"; automation?: string; ask?: true }
   | { panel: "stats" }
   | { panel: "health" }
   /** `open`: the app's own page, not its card. */
@@ -219,6 +220,7 @@ const ENTRIES: Entry[] = [
 
   { path: "/automations", read: () => ({ panel: "automations" }) },
   { path: "/automations/{id}", read: ({ id }) => ({ panel: "automations", automation: id }) },
+  { path: "/automations/{id}/ask", read: ({ id }) => ({ panel: "automations", automation: id, ask: true }) },
   { path: "/stats", read: () => ({ panel: "stats" }) },
 
   { path: "/apps", read: () => ({ panel: "apps" }) },
@@ -373,7 +375,7 @@ export function pathOf(route: Route): string {
     case "calendar":
       return route.view ? join("calendar", route.view, route.date) : "/calendar";
     case "automations":
-      return join("automations", route.automation);
+      return join("automations", route.automation, route.automation && route.ask && "ask");
     case "apps":
       if (route.draft) return join("apps", "drafts", route.draft);
       if (route.app) return join("apps", route.app, route.open && "open");

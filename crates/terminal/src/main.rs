@@ -2,6 +2,7 @@
 
 mod api;
 mod ask;
+mod automations;
 mod brief;
 mod computer;
 mod features;
@@ -181,6 +182,11 @@ enum Cmd {
         action: Option<TableCmd>,
         /// Only those with these words
         search: Option<String>,
+    },
+    /// Your automations: see them, pause them, ask Bragnan to repair or change one
+    Automations {
+        #[command(subcommand)]
+        action: Option<AutomationCmd>,
     },
     /// Your settings
     Settings {
@@ -426,6 +432,42 @@ enum TaskCmd {
     },
     /// The assistant no longer does it by itself
     Stop { task: String },
+}
+
+#[derive(Subcommand)]
+enum AutomationCmd {
+    /// What one does, and its last runs
+    Show { automation: String },
+    /// Nothing runs until you resume it
+    Pause { automation: String },
+    /// Turns a paused one on again
+    Resume { automation: String },
+    /// Runs one now
+    Run { automation: String },
+    /// Shows the program that waits for you, and approves it
+    Approve {
+        automation: String,
+        /// The next versions too, as long as their test passes and they go no further than this one
+        #[arg(long)]
+        always: bool,
+        /// Without showing it nor asking
+        #[arg(long)]
+        yes: bool,
+    },
+    /// The program that waits for you never runs
+    Decline { automation: String },
+    /// Whether new versions of its program run without asking: `on` or `off`
+    Always {
+        automation: String,
+        #[arg(value_parser = ["on", "off"])]
+        state: String,
+    },
+    /// Asks Bragnan to repair or change one: it knows its settings and its last runs, and shows you each change first
+    Ask {
+        automation: String,
+        /// What to change, in your own words; without them, to repair what failed
+        words: Vec<String>,
+    },
 }
 
 #[derive(Subcommand)]
@@ -783,6 +825,38 @@ async fn run(cli: Cli) -> Result<u8> {
             Some(TaskCmd::Done { task }) => things::task_state(c, &task, "done", out).await?,
             Some(TaskCmd::Start { task }) => things::task_state(c, &task, "in_progress", out).await?,
             Some(TaskCmd::Reopen { task }) => things::task_state(c, &task, "todo", out).await?,
+        },
+        Cmd::Automations { action } => match action {
+            None => automations::list(c, out).await?,
+            Some(AutomationCmd::Show { automation }) => automations::show(c, &automation, out).await?,
+            Some(AutomationCmd::Pause { automation }) => {
+                automations::pause(c, &automation, true, out).await?;
+            }
+            Some(AutomationCmd::Resume { automation }) => {
+                automations::pause(c, &automation, false, out).await?;
+            }
+            Some(AutomationCmd::Run { automation }) => automations::run(c, &automation, out).await?,
+            Some(AutomationCmd::Approve {
+                automation,
+                always,
+                yes,
+            }) => {
+                let how = if always {
+                    automations::Answer::Always
+                } else {
+                    automations::Answer::Once
+                };
+                automations::answer(c, &automation, how, yes, out).await?;
+            }
+            Some(AutomationCmd::Decline { automation }) => {
+                automations::answer(c, &automation, automations::Answer::No, true, out).await?;
+            }
+            Some(AutomationCmd::Always { automation, state }) => {
+                automations::always(c, &automation, state == "on", out).await?;
+            }
+            Some(AutomationCmd::Ask { automation, words }) => {
+                return automations::ask(c, &automation, &words.join(" "), out).await;
+            }
         },
         Cmd::Tables { action, search } => match action {
             None => tables::list(c, search.as_deref(), out).await?,

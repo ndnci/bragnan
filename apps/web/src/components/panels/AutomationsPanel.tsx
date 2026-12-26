@@ -15,6 +15,7 @@ import {
 import { usePanelPage } from "@/lib/scrollMemory";
 import { useUi, usePanelRoute } from "@/lib/store";
 import { DisabledReason, InfoBadge } from "../Explain";
+import { AskBar, AskWindow } from "./automations/Ask";
 import { AutomationEditor } from "./automations/Editor";
 import { RunHistory } from "./automations/History";
 import { ScriptAutomation } from "./automations/Script";
@@ -32,7 +33,7 @@ import { Card, Empty, PanelSkeleton, useNotify } from "./ui";
 export default function AutomationsPanel() {
   const t = useTranslations("automations");
   const list = useAutomations();
-  const { automation: selected } = usePanelRoute("automations");
+  const { automation: selected, ask } = usePanelRoute("automations");
   const go = useUi((s) => s.go);
   const setSelected = (automation?: string) => go({ panel: "automations", automation });
   const openTemplates = useUi((s) => s.openAutomationTemplates);
@@ -45,9 +46,13 @@ export default function AutomationsPanel() {
 
   if (!list.data) return <PanelSkeleton />;
 
+  const asking = <AskWindow automation={ask ? current : null} onClose={() => setSelected(selected)} />;
+
   if (current?.purpose === "brief") {
     return (
       <div className="flex flex-col gap-4">
+        {asking}
+        <AskBar automation={current} />
         <BriefSettings onClose={() => setSelected()} />
         <RunHistory automation={current} />
       </div>
@@ -57,6 +62,8 @@ export default function AutomationsPanel() {
   if (current?.action === "script") {
     return (
       <div className="flex flex-col gap-4">
+        {asking}
+        <AskBar automation={current} />
         <ScriptAutomation key={current.id} automation={current} onClose={() => setSelected()} />
         <RunHistory automation={current} />
       </div>
@@ -66,6 +73,8 @@ export default function AutomationsPanel() {
   if (creating || current) {
     return (
       <div className="flex flex-col gap-4">
+        {asking}
+        {current && <AskBar automation={current} />}
         <AutomationEditor
           key={current ? current.id + current.updated_at : "new"}
           automation={current}
@@ -118,7 +127,12 @@ export default function AutomationsPanel() {
         ) : (
           <ul className="m-0 flex list-none flex-col gap-2 p-0" aria-label={t("title")}>
             {shown.map((a) => (
-              <Row key={a.id} automation={a} onOpen={() => setSelected(a.id)} />
+              <Row
+                key={a.id}
+                automation={a}
+                onOpen={() => setSelected(a.id)}
+                onAsk={() => go({ panel: "automations", automation: a.id, ask: true })}
+              />
             ))}
           </ul>
         )}
@@ -127,7 +141,15 @@ export default function AutomationsPanel() {
   );
 }
 
-function Row({ automation: a, onOpen }: { automation: Automation; onOpen: () => void }) {
+function Row({
+  automation: a,
+  onOpen,
+  onAsk,
+}: {
+  automation: Automation;
+  onOpen: () => void;
+  onAsk: () => void;
+}) {
   const t = useTranslations("automations");
   const format = useFormatter();
   const notify = useNotify();
@@ -190,6 +212,16 @@ function Row({ automation: a, onOpen }: { automation: Automation; onOpen: () => 
         </span>
       </button>
       <div className="flex items-center gap-1">
+        <Tooltip label={t("ask.button")}>
+          <ActionIcon
+            variant="subtle"
+            color="gray"
+            aria-label={t("ask.named", { name: a.name })}
+            onClick={onAsk}
+          >
+            <IconSparkles size={16} aria-hidden="true" />
+          </ActionIcon>
+        </Tooltip>
         <DisabledReason reason={runReason}>
           <Tooltip label={t("runNow")} disabled={runReason !== null}>
             <ActionIcon

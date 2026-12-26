@@ -1927,7 +1927,29 @@
         "server": "Servidor",
         "folder_to_bring": "Carpeta a traer",
         "command": "Comando",
-        "command_input": "Lo que recibe el comando"
+        "command_input": "Lo que recibe el comando",
+        "automation": "Automatización",
+        "name_now": "Nombre actual",
+        "goal_now": "Objetivo actual",
+        "goal_new": "Nuevo objetivo",
+        "prompt_now": "Solicitud actual",
+        "prompt_new": "Nueva solicitud",
+        "title_now": "Título actual",
+        "notes_now": "Notas actuales",
+        "notes_new": "Nuevas notas",
+        "text_now": "Texto actual",
+        "schedule_now": "Horario actual",
+        "schedule_new": "Nuevo horario",
+        "run_at_now": "Fecha actual",
+        "run_at_new": "Nueva fecha",
+        "timezone_now": "Zona horaria actual",
+        "timezone_new": "Nueva zona horaria",
+        "next_runs": "Próximas ejecuciones",
+        "turned_on": "Reactivar",
+        "paused": "Pausada",
+        "name_new": "Nuevo nombre",
+        "title_new": "Nuevo título",
+        "text_new": "Nuevo texto"
       },
       "oneByOne": "Responde una por una",
       "together": "Responde todas a la vez ({count})",
@@ -3850,7 +3872,8 @@
         "digestInfo": "Un solo mensaje al día a las {hour} con todas las novedades, en lugar de uno por evento.",
         "silentInfo": "Se quedan solo aquí: ninguna notificación en tu teléfono, tus chats ni por correo.",
         "hour": "Hora del resumen"
-      }
+      },
+      "askAutomation": "Solicitar un cambio"
     },
     "reminders": {
       "new": "Nuevo recordatorio",
@@ -4083,7 +4106,7 @@
       "promptHelp": "Se ejecuta como un mensaje tuyo, con tus permisos; las acciones delicadas siguen pidiendo confirmación.",
       "title": "Título",
       "titleHelp": "'{date}' se convierte en la fecha de la ejecución.",
-      "rowHelp": "El nombre de una columna entre llaves, como '{Company}', se convierte en lo que dice la fila allí, en el título y en el texto.",
+      "rowHelp": "El nombre de una columna entre llaves, como '{Empresa}', se convierte en lo que dice la fila allí, en el título y en el texto.",
       "notes": "Notas",
       "body": "Mensaje",
       "priority": "Prioridad",
@@ -4247,13 +4270,24 @@
       "newVersionTitle": "«{name}»: ¿apruebas la versión {version}?",
       "waiting": "Te espera",
       "waitingInfo": "Nada nuevo se ejecuta antes de que apruebes. Mientras tanto, la versión ya aprobada, si la hay, sigue ejecutándose.",
-      "approveHint": "Al aprobar, este programa se ejecuta según su horario, accede solo a estos sitios y despierta a Bragnan como se indica arriba. Cada cambio te lo vuelve a preguntar.",
+      "approveHint": "Aprobar permite que este programa se ejecute según su horario, acceda solo a estos sitios y active a Bragnan como se indicó anteriormente. Cada cambio te preguntará de nuevo, a menos que elijas 'Siempre'.",
       "approve": "Aprobar",
+      "approvedAlways": "Aprobado. Las próximas versiones se ejecutarán sin preguntarte, dentro de estos límites.",
+      "alwaysStillAsks": "Permitiste que las nuevas versiones se ejecuten sin preguntar. Esta aún pregunta: va más allá de la versión que aprobaste, o su prueba no ha pasado.",
+      "longer": {
+        "label": "También para las próximas versiones",
+        "once": "Esta versión",
+        "onceAbout": "La próxima te preguntará de nuevo.",
+        "always": "Siempre, para esta automatización",
+        "alwaysAbout": "Las próximas versiones se ejecutarán una vez que su prueba pase, siempre que no accedan a otros sitios, no activen a Bragnan con más frecuencia y no se les permita nada más. De lo contrario, se te preguntará. Puedes revocarlo en la página de la automatización."
+      },
+      "always": "Las nuevas versiones se ejecutan sin preguntar",
+      "alwaysAbout": "Solo una vez que su prueba pase, sin otros sitios, sin más activaciones y sin otro permiso que la versión que se ejecuta. De lo contrario, se te preguntará.",
       "decline": "Rechazar",
       "runNotApproved": "Aprueba primero su programa.",
       "version": "Programa, versión {version}",
       "runs": "Activo",
-      "runsInfo": "Es la versión que se ejecuta. Una nueva versión solo la sustituye cuando la apruebas.",
+      "runsInfo": "Esta es la versión que se ejecuta. Una nueva versión la reemplazará una vez que la apruebes, o por sí sola si lo permitiste abajo.",
       "nothingApproved": "Ningún programa está aprobado: esta automatización no se ejecuta."
     },
     "templates": {
@@ -4309,6 +4343,48 @@
       "ticked": "Marcado",
       "unticked": "Desmarcado",
       "quiet": "Las filas escritas por una automatización, o importadas desde un archivo, no inician nada."
+    },
+    "ask": {
+      "button": "Solicitar un cambio",
+      "named": "Solicitar un cambio en {name}",
+      "title": "¿Qué debería cambiar en «{name}»?",
+      "bar": "¿Algo está mal o tienes una idea para mejorarlo? Bragnan ya conoce esta automatización y sus últimas ejecuciones.",
+      "about": "Elige o dilo con tus propias palabras. Bragnan ya conoce esta automatización, su configuración y sus últimas ejecuciones, y te muestra cada cambio antes de realizarlo.",
+      "failed": "La última ejecución falló",
+      "failedAbout": "Bragnan puede averiguar por qué y proponer una reparación. Te muestra cada cambio antes de realizarlo.",
+      "repair": "Solicitar una reparación",
+      "repairAbout": "Bragnan averigua por qué falló esta ejecución y propone una reparación. Tú apruebas cada cambio.",
+      "other": "Solicitar otra cosa",
+      "ideasLabel": "Lo que más se solicita",
+      "ideas": {
+        "repair": {
+          "name": "Reparar",
+          "about": "Averiguar por qué falló la última ejecución y corregirla."
+        },
+        "clearer": {
+          "name": "Mensajes más cortos",
+          "about": "Solo lo importante, en pocas líneas."
+        },
+        "calmer": {
+          "name": "Menos frecuente",
+          "about": "Proponer un horario más tranquilo, según lo que trajeron las últimas ejecuciones."
+        },
+        "better": {
+          "name": "Mejorar",
+          "about": "Revisar las últimas ejecuciones y proponer qué la haría más útil."
+        }
+      },
+      "requests": {
+        "repair": "Reparar mi automatización «{name}»: averiguar por qué falló su última ejecución y corregirla.",
+        "repairRun": "Reparar mi automatización «{name}»: su ejecución del {when} falló. Averiguar por qué y corregirla.",
+        "clearer": "Los mensajes de mi automatización «{name}» son demasiado largos: hazlos más cortos, solo con lo importante.",
+        "calmer": "Mi automatización «{name}» se ejecuta con demasiada frecuencia: propón un horario más tranquilo, según lo que trajeron sus últimas ejecuciones.",
+        "better": "Revisa las últimas ejecuciones de mi automatización «{name}» y propón qué la haría más útil."
+      },
+      "words": "Con tus propias palabras",
+      "example": "Por ejemplo: escríbeme solo entre semana y añade el precio de la semana pasada.",
+      "send": "Preguntar a Bragnan",
+      "noModel": "Conecta un modelo primero: Bragnan necesita uno para responder."
     }
   },
   "files": {
@@ -10914,7 +10990,9 @@
       "find_rows": "Buscar filas en una tabla",
       "save_rows": "Escribir filas en una tabla",
       "delete_rows": "Eliminar filas de una tabla",
-      "change_table": "Crear o modificar una tabla"
+      "change_table": "Crear o modificar una tabla",
+      "read_automation": "Leer una automatización",
+      "change_automation": "Cambiar una automatización"
     },
     "about": {
       "addresses_create": "Crea un alias o una dirección temporal que te llega a ti.",
@@ -11062,7 +11140,9 @@
       "find_rows": "Busca filas de una tabla, las cuenta y las suma.",
       "save_rows": "Añade filas a una tabla o las modifica, sin añadir una fila dos veces.",
       "delete_rows": "Elimina filas de una tabla de forma permanente.",
-      "change_table": "Crea una tabla para ti, o cambia su nombre y sus columnas."
+      "change_table": "Crea una tabla para ti, o cambia su nombre y sus columnas.",
+      "read_automation": "Lee una de tus automatizaciones con sus últimas ejecuciones, para descubrir por qué falla o cómo mejorarla.",
+      "change_automation": "Cambia una de tus automatizaciones, después de que la apruebes."
     },
     "details": {
       "addresses_create": "Crea una dirección en el dominio de este servidor que llega a tu dirección principal: un alias con el nombre que quieras o una dirección temporal con un nombre aleatorio, para un registro por ejemplo. Una dirección temporal deja de recibir tras el tiempo indicado, de una hora a {$addressDays} días. Apruebas cada dirección antes de que exista.",
@@ -11210,7 +11290,9 @@
       "find_rows": "Busca filas de una de tus tablas con condiciones, palabras y un orden, o las cuenta y suma sus números. Lee tus tablas y las compartidas en tus espacios, y no cambia nada.",
       "save_rows": "Añade filas a una de tus tablas, o modifica las que ya están: todas, o ninguna si una es incorrecta. Una fila que ya existe se modifica en lugar de añadirse de nuevo. Cada cambio queda en el historial de la fila, con la solicitud que lo hizo. En un espacio compartido, los demás lo ven. Se rechaza una contraseña o una clave.",
       "delete_rows": "Elimina filas de una tabla de forma permanente, con su historial: no se pueden recuperar. Primero ves los nombres de las filas. Las columnas y la tabla en sí solo las eliminas tú, en su pantalla.",
-      "change_table": "Crea una nueva tabla con las columnas que se adapten a lo que sigues, o modifica una: su nombre, sus columnas, sus opciones. Nunca vacía una celda, y nunca elimina una columna o una tabla: lo haces tú en su pantalla."
+      "change_table": "Crea una nueva tabla con las columnas que se adapten a lo que sigues, o modifica una: su nombre, sus columnas, sus opciones. Nunca vacía una celda, y nunca elimina una columna o una tabla: lo haces tú en su pantalla.",
+      "read_automation": "Lee una de tus automatizaciones: su configuración, su programa, cómo terminaron sus últimas ejecuciones y qué respondieron o imprimieron. No cambia nada.",
+      "change_automation": "Cambia el nombre, la solicitud o la hora de una automatización, o la pausa y la reactiva. Ves lo que era y lo que será, y apruebas cada cambio antes de que se realice. Nunca aprueba un programa."
     }
   },
   "notFound": {

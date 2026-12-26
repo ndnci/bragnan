@@ -210,6 +210,9 @@ pub struct Automation {
     pub script_version: Option<i32>,
     /// A version of the program waits for the person's approval.
     pub script_pending: bool,
+    /// The person lets the next versions run without asking, once their test passed and as long as
+    /// they go no further than what was approved.
+    pub script_always: bool,
     /// `automation`; `reminder` (sends its text at its time) or `alert` (a program that watches
     /// something), each with its messages in a subject of its own (ADR-0068); `brief`: what matters
     /// today (ADR-0159), set with `/me/brief`.
@@ -229,6 +232,7 @@ const COLUMNS: &str = "a.id, a.workspace_id, a.name, a.description, a.goal, a.tr
     EXISTS (SELECT 1 FROM automation_webhook_keys k WHERE k.id = a.id) AS has_webhook_secret,
     (SELECT s.version FROM automation_scripts s WHERE s.id = a.script_id) AS script_version,
     EXISTS (SELECT 1 FROM automation_scripts s WHERE s.automation_id = a.id AND s.status = 'pending') AS script_pending,
+    a.script_always,
     a.purpose, a.created_at, a.updated_at";
 
 /// A validated definition, ready to store.
@@ -935,7 +939,7 @@ pub async fn delete(tx: &mut Tx, id: Uuid) -> Result<(), Error> {
     Ok(())
 }
 
-pub(crate) fn definition_of(a: &Automation) -> Definition {
+pub fn definition_of(a: &Automation) -> Definition {
     let fmt = |t: OffsetDateTime| t.format(&time::format_description::well_known::Rfc3339).ok();
     Definition {
         name: a.name.clone(),

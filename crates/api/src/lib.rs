@@ -949,6 +949,7 @@ pub fn router(state: AppState) -> Router {
             axum::routing::put(routes::automations::set_paused),
         )
         .route("/automations/{id}/run", post(routes::automations::run_now))
+        .route("/automations/{id}/ask", post(routes::automations::ask))
         .route(
             "/automations/{id}/script",
             get(routes::automations::script_versions),
@@ -960,6 +961,10 @@ pub fn router(state: AppState) -> Router {
         .route(
             "/automations/{id}/script/{version_id}/reject",
             post(routes::automations::reject_script),
+        )
+        .route(
+            "/automations/{id}/script/always",
+            put(routes::automations::set_script_always),
         )
         .route(
             "/automations/{id}/schedule",
