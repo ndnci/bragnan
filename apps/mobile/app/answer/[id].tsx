@@ -10,6 +10,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useTranslations } from "use-intl";
 import { applyEvent, emptyRun, follow, isTerminal, type RunView } from "@bragnan/client";
 import { topicWays, WAYS } from "@bragnan/client/topic";
+import { handedBy } from "@bragnan/client/urgent";
 import { unwrap } from "@bragnan/sdk";
 import { useApi, useApp } from "@/state";
 import { AnswerValues } from "@/ui/answer/context";
@@ -55,6 +56,7 @@ export default function AnswerScreen() {
           <Asked
             id={id}
             busy={!view || !isTerminal(view.phase)}
+            handedBy={handedBy(request.data)}
             onDeleted={() => (beside ? router.setParams({ id: beside.run_id }) : router.back())}
           >
             {request.data.question}

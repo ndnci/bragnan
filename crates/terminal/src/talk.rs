@@ -24,6 +24,8 @@ pub struct With {
     pub deep: bool,
     /// How much the next message is thought about; without it, as usual.
     pub think: Option<Think>,
+    /// The person's other requests let the next message go first.
+    pub urgent: bool,
     pub model: Option<String>,
     /// The conversation started with it is private.
     pub private: Option<Private>,
@@ -180,7 +182,7 @@ async fn say(
     }
     let mut body = json!({
         "text": message, "attachments": attachments, "new_topic": with.new, "research": with.deep,
-        "thinking": with.think.map(Think::said),
+        "thinking": with.think.map(Think::said), "urgent": with.urgent,
         "conversation_id": conversation, "private": with.private.map(Private::said),
         "introduction": with.introduction,
     });
@@ -307,6 +309,7 @@ const HELP: &str = "\
 /model <name>   the model of the next messages; without a name, your usual one
 /deep           the next message is a deep research
 /think <how>    quick: the next message is answered at once; deep: it is thought about longer, and costs more
+/urgent         the next message cannot wait: your other requests stop, and go on by themselves after it
 /stop           stop the last request
 /open [screen]  open the app, or one of its screens
 /quit           leave (Ctrl+D). Requests go on without this terminal
@@ -435,6 +438,10 @@ impl Chat {
                 self.with.deep = true;
                 said("The next message is a deep research.");
             }
+            "urgent" => {
+                self.with.urgent = true;
+                said("The next message goes first; your other requests go on by themselves after it.");
+            }
             "think" => {
                 let how = <Think as clap::ValueEnum>::from_str(rest, true)
                     .map_err(|_| anyhow::anyhow!("say /think quick or /think deep"))?;
@@ -469,7 +476,7 @@ impl Chat {
         // These were for one message.
         self.with.files.clear();
         (self.with.new, self.with.deep, self.with.introduction) = (false, false, false);
-        self.with.think = None;
+        (self.with.think, self.with.urgent) = (None, false);
         let look = Look {
             ink,
             locale: &self.locale,

@@ -1721,6 +1721,7 @@
       "not_automatic": "Bragnan no puede hacerlo por sí mismo aquí: sigue los pasos indicados.",
       "model_choice_off": "La elección del modelo está desactivada aquí.",
       "thinking_off": "La opción de elegir cuánto piensa Bragnan está desactivada aquí.",
+      "urgent_off": "Las solicitudes urgentes están desactivadas (Mi Bragnan, Asistente).",
       "model_not_allowed": "Este modelo no se puede elegir aquí.",
       "model_unavailable": "El proveedor de este modelo ya no se puede usar.",
       "model_unknown": "Este proveedor no ofrece este modelo.",
@@ -1807,6 +1808,11 @@
     "pausing": "Pausando…",
     "resume": "Reanudar",
     "paused": "En pausa. Reanuda cuando quieras.",
+    "resumeNow": "Continuar ahora",
+    "givesWay": "Una solicitud urgente tiene prioridad: «{request}». Esta se reanudará automáticamente después.",
+    "givesWayUnnamed": "Una solicitud urgente tiene prioridad. Esta se reanudará automáticamente después.",
+    "waitsFor": "Espera el resultado de «{request}» y luego continúa sola.",
+    "waitsForUnnamed": "Espera el resultado de otra solicitud y luego continúa sola.",
     "plan": "Plan",
     "planStatus": {
       "pending": "pendiente",
@@ -1981,7 +1987,11 @@
       "file": "Abrir el archivo",
       "app": "Abrir la app",
       "api": "Abrir las APIs",
-      "workshop": "Abrir el taller"
+      "workshop": "Abrir el taller",
+      "training": "Abrir el entrenamiento",
+      "teaching": "Abrir lo que aprendió",
+      "robot": "Abrir el robot",
+      "run": "Abrir la solicitud"
     },
     "created": {
       "title": "Lo que se creó",
@@ -2834,6 +2844,45 @@
       "forgetAll": "Olvidar todo",
       "forgetAllConfirm": "{count, plural, one {Bragnan olvida esta corrección. Lo que corregiste permanece como está.} other {Bragnan olvida estas {count} correcciones. Lo que corregiste permanece como está.}}",
       "more": "Mostrar todo ({count})"
+    }
+  },
+  "urgent": {
+    "title": "Urgente",
+    "hint": {
+      "all": "Tus otras solicitudes se detienen donde están y se reanudan automáticamente después de esta.",
+      "needed": "Algunas de tus otras solicitudes se detienen si esta no tiene espacio, y se reanudan automáticamente después.",
+      "off": "Desactivaste las solicitudes urgentes (Mi Bragnan, Asistente)."
+    },
+    "remove": "No urgente",
+    "mark": "Marcar como urgente",
+    "unmark": "Ya no es urgente",
+    "setting": {
+      "title": "Solicitudes urgentes",
+      "about": "Cuando marcas una solicitud como urgente, tus otras solicitudes le ceden el paso: se detienen entre dos pasos, conservan lo que hicieron y se reanudan automáticamente una vez que se completa, o mientras espera por ti.",
+      "label": "Cuáles se detienen",
+      "all": {
+        "name": "Todas mis otras solicitudes",
+        "about": "Bragnan trabaja solo en la solicitud urgente."
+      },
+      "needed": {
+        "name": "Solo las necesarias",
+        "about": "Se detienen solo cuando no queda espacio para la solicitud urgente. Las automatizaciones se detienen primero."
+      },
+      "off": {
+        "name": "Ninguna: sin solicitudes urgentes",
+        "about": "Ninguna solicitud puede marcarse como urgente."
+      }
+    }
+  },
+  "together": {
+    "handedBy": "Encargada por <link>«{request}»</link>",
+    "handedByUnnamed": "Encargada por otra de tus solicitudes",
+    "setting": {
+      "title": "Solicitudes que trabajan juntas",
+      "about": "Tus solicitudes pueden verse entre sí, contarse lo que encontraron, esperarse mutuamente y pasar un trabajo a una nueva solicitud. Ves todo en sus pasos. Las solicitudes privadas permanecen separadas.",
+      "label": "Mis solicitudes trabajan juntas",
+      "help": "Desactivado, cada solicitud trabaja sola.",
+      "offHere": "Un administrador desactivó esto para todos."
     }
   },
   "tasks": {
@@ -4041,6 +4090,7 @@
     },
     "trigger": {
       "user": "Pedida por ti",
+      "request": "Encargada por otra solicitud",
       "automation": "Automatización",
       "system": "Sistema",
       "channel": "App de chat",
@@ -9966,6 +10016,10 @@
       "create_reminder": "Crear un recordatorio",
       "create_task": "Crear una tarea",
       "delegate": "Delegar una subtarea",
+      "other_requests": "Ver tus otras solicitudes",
+      "tell_request": "Mensaje entre solicitudes",
+      "wait_for_request": "Esperar otra solicitud",
+      "hand_over": "Encargar un trabajo a una nueva solicitud",
       "delete_task": "Eliminar una tarea",
       "drive_delete": "Eliminar del almacenamiento en línea",
       "drive_list": "Ver el contenido del almacenamiento en línea",
@@ -10094,6 +10148,10 @@
       "create_reminder": "Te recuerda algo a la hora indicada, una vez o con regularidad.",
       "create_task": "Añade una tarea, con fecha, prioridad, lista o recordatorio.",
       "delegate": "Confía una parte del trabajo a un ayudante, con los mismos permisos.",
+      "other_requests": "Observa lo que hacen tus otras solicitudes o lo que encontraron.",
+      "tell_request": "Le dice a otra de tus solicitudes algo que necesita.",
+      "wait_for_request": "Espera a que termine otra de tus solicitudes y luego usa su resultado.",
+      "hand_over": "Inicia una nueva solicitud para un trabajo, con su propia tarjeta.",
       "delete_task": "Elimina para siempre una tarea y sus subtareas.",
       "drive_delete": "Elimina un archivo o una carpeta de una unidad; te pregunta siempre.",
       "drive_list": "Muestra tus unidades conectadas y el contenido de sus carpetas.",
@@ -10222,6 +10280,10 @@
       "create_reminder": "Te recuerda algo a la hora que indiques, una vez o cada día, día laborable, semana o mes. Llega a Recordatorios, y a tu teléfono y tus chats si están conectados.",
       "create_task": "Añade una tarea para ti, con notas, fecha, prioridad, lista, etiquetas, recordatorio o tarea principal. Una tarea que no has pedido solo se propone: espera tu aceptación en la bandeja de entrada.",
       "delegate": "Da una parte independiente de un trabajo mayor a un ayudante, que la trata por separado. Tiene los mismos permisos, nunca más, y no puede pedirte que apruebes nada.",
+      "other_requests": "Proporciona la lista de tus solicitudes en curso o finalizadas en el último día: su título, lo que pediste y dónde están. Solo lee tus propias solicitudes, nunca las privadas, y no cambia nada.",
+      "tell_request": "Añade unas palabras a otra de tus solicitudes en curso, que las lee antes de su siguiente paso: algo encontrado, un archivo creado, una decisión que tomaste. Ves el mensaje en los pasos de ambas. Es solo información: no ordena nada, no permite nada que no hayas permitido, y se rechaza una contraseña o clave. Una solicitud envía 10 mensajes como máximo.",
+      "wait_for_request": "Pausa esta solicitud hasta que termine otra de las tuyas, una hora por defecto y un día como máximo, luego lee su respuesta. No cuesta nada mientras tanto, y «Continuar ahora» termina la espera. Dos solicitudes nunca se esperan mutuamente.",
+      "hand_over": "Inicia otra de tus solicitudes para un trabajo independiente, con el modelo, la profundidad y la urgencia que elegiste para esta. Tiene su propia tarjeta: la sigues, la detienes o le respondes como cualquier otra, y te pide las mismas cosas. Una solicitud pasa 5 trabajos como máximo, una solicitud pasada no pasa nada, y una con su propio presupuesto conserva su trabajo.",
       "delete_task": "Elimina para siempre una tarea y sus subtareas: no se pueden recuperar. Marcar una tarea como cancelada, en cambio, la conserva.",
       "drive_delete": "Elimina un archivo o una carpeta de una unidad conectada. Google Drive, OneDrive y Dropbox lo guardan en su papelera; WebDAV, Nextcloud y S3 lo eliminan para siempre. Te pregunta cada vez.",
       "drive_list": "Muestra las unidades que has conectado (Google Drive, OneDrive, Dropbox, WebDAV o Nextcloud, S3) y lo que contienen sus carpetas: nombres y tamaños, no el contenido de los archivos.",
@@ -11164,6 +11226,12 @@
         "build_cpusHint": "A qué velocidad se compila una app.",
         "build_work_mb": "Espacio en disco de una compilación",
         "build_work_mbHint": "Se vacía cuando termina la compilación."
+      },
+      "feature_requests_together": {
+        "name": "Solicitudes que trabajan juntas",
+        "about": "Las solicitudes de una persona se ven entre sí, se cuentan lo que encontraron, se esperan mutuamente y pasan trabajo a una nueva solicitud. Nunca de una persona a otra, y nunca con solicitudes privadas.",
+        "value_on": "Activado: cada persona puede desactivarlo para sus propias solicitudes",
+        "value_off": "Desactivado: cada solicitud trabaja sola"
       },
       "feature_openai_api": {
         "name": "Otros programas hablan con Bragnan como si fuera un modelo",

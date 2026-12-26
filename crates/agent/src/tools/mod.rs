@@ -911,6 +911,7 @@ impl Registry {
         for t in builtin::all()
             .into_iter()
             .chain(crate::requests::all())
+            .chain(crate::together::all())
             .chain(crate::erase::all())
             .chain(memory::all())
             .chain(tasks::all())
@@ -992,6 +993,7 @@ mod tests {
             r.defs().count(),
             builtin::all().len()
                 + crate::requests::all().len()
+                + crate::together::all().len()
                 + crate::erase::all().len()
                 + memory::all().len()
                 + tasks::all().len()

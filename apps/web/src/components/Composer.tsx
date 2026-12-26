@@ -4,6 +4,7 @@ import { ActionIcon, Anchor, Menu, Progress, Textarea, Tooltip } from "@mantine/
 import { useMediaQuery } from "@mantine/hooks";
 import {
   IconArrowUp,
+  IconBolt,
   IconBulb,
   IconCheck,
   IconChevronDown,
@@ -50,7 +51,9 @@ import { useCssSize } from "@/lib/cssSize";
 import { keepMessage, keptMessage } from "@/lib/fileDrafts";
 import { NO_OPTIONS, type RequestOptions } from "@bragnan/client/requestLimits";
 import { offersThinking, thinkingOff } from "@bragnan/client/thinking";
+import { urgentRule } from "@bragnan/client/urgent";
 import type { Private } from "@/lib/requestLimits";
+import { useUrgentRule } from "@/lib/preferences";
 import { LOW } from "@/lib/screen";
 import { speaker, useSpeaking } from "@/lib/speaker";
 import { useUi } from "@/lib/store";
@@ -143,6 +146,8 @@ export function Composer({
 }: ComposerProps) {
   const t = useTranslations("composer");
   const tk = useTranslations("thinking");
+  const tu = useTranslations("urgent");
+  const urgent = urgentRule(useUrgentRule()[0]);
   const [text, setText] = useState("");
   const [draft, setDraft] = useState<Draft>(emptyDraft);
   const [dragging, setDragging] = useState(false);
@@ -409,6 +414,7 @@ export function Composer({
   const given =
     options.research ||
     options.thinking !== null ||
+    options.urgent ||
     options.budgetMicros !== null ||
     options.minutes !== null;
   const blocked = !canSend && !onUnavailable;
@@ -668,6 +674,18 @@ export function Composer({
                   </span>
                 </Menu.Item>
               )}
+              <Menu.Item
+                leftSection={<IconBolt size={16} aria-hidden="true" />}
+                rightSection={options.urgent ? <IconCheck size={14} aria-hidden="true" /> : null}
+                disabled={urgent === "off"}
+                data-reason-shown
+                onClick={() => setOptions((o) => ({ ...o, urgent: !o.urgent }))}
+              >
+                <span className="flex flex-col" data-explained>
+                  <span>{tu("title")}</span>
+                  <span className="max-w-[240px] text-[11px] text-muted">{tu(`hint.${urgent}`)}</span>
+                </span>
+              </Menu.Item>
               <Menu.Item
                 leftSection={<IconCoins size={16} aria-hidden="true" />}
                 rightSection={

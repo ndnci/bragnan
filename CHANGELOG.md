@@ -82,6 +82,14 @@ its Conventional Commits.
   on a hard question, and costs more. Without a choice nothing changes: the model thinks as it usually does. What the model in
   use does not allow is greyed out, with the reason. It works with OpenRouter, Anthropic, Gemini and a ChatGPT plan, not yet with an OpenAI
   key. In the terminal: `--think quick`, `--think deep`. An administrator can turn the choice off in Administration → Features.
+- **Urgent requests.** Mark a request as **Urgent** in the “+” of the message box, or in the “…” menu of a message already sent: your other
+  requests stop where they are, say which one goes first, and go on by themselves after it. In My Bragnan → Assistant you choose whether
+  all of them stop, only as many as needed, or none. In the terminal: `--urgent`, `/urgent`, `bragnan requests urgent`.
+- **Requests that work together.** One of your requests can look at what the others are doing, tell one what it needs, wait for the result of
+  another, or hand a piece of work over to a new request with its own card. You see it all in their steps. What comes from another
+  request never allows anything you did not allow, and private requests stay apart. You can turn it off in My Bragnan → Assistant, and an
+  administrator in Administration → Features.
+- In the details of a request, the buttons that open a training, what it learnt or a robot have their words again.
 - Phone app: a message deleted from its full-screen answer is no longer shown in the conversation when you go back.
 
 ## 0.13.0 — 2026-12-25

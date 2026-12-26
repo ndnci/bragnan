@@ -24,6 +24,7 @@ import { RunSteps } from "./run/RunSteps";
 import { TopicNote } from "./run/TopicNote";
 import { AnswerBody, isAnswered } from "./answer/AnswerBody";
 import { Asked } from "./thread/Asked";
+import { HandedBy } from "./thread/HandedBy";
 import { MessageTools, useMessageMenu } from "./thread/MessageMenu";
 import { Waiting } from "./thread/PastExchange";
 import { AnswerCard } from "./answer/AnswerCard";
@@ -265,20 +266,23 @@ export function RunResult({
         )}
         {(aside || low) && helped && <HelperCount runId={runId} busy={!done} />}
         {thread ? (
-          <Asked runId={runId} question={whole} busy={!done && !reading} />
+          <Asked runId={runId} question={whole} busy={!done && !reading} handedBy={view.handedBy} />
         ) : (
-          <p
-            className="run-question m-0 max-w-[560px] shrink-0 text-center text-xs text-muted [overflow-wrap:anywhere]"
-            data-held
-            {...press}
-          >
-            <span className="sr-only">{t("you")}: </span>
-            {/* Its own first letter says its direction, not the word before it. */}
-            <span className="line-clamp-2" dir="auto">
-              {question}
-            </span>
-            <MessageTools runId={runId} question={question} busy={!done && !reading} menu={menu} />
-          </p>
+          <>
+            <HandedBy by={view.handedBy} />
+            <p
+              className="run-question m-0 max-w-[560px] shrink-0 text-center text-xs text-muted [overflow-wrap:anywhere]"
+              data-held
+              {...press}
+            >
+              <span className="sr-only">{t(view.handedBy ? "agent" : "you")}: </span>
+              {/* Its own first letter says its direction, not the word before it. */}
+              <span className="line-clamp-2" dir="auto">
+                {question}
+              </span>
+              <MessageTools runId={runId} question={question} busy={!done && !reading} menu={menu} />
+            </p>
+          </>
         )}
         <Attached runId={runId} names={files} />
         {aside && view.context && (
@@ -303,6 +307,7 @@ export function RunResult({
             onDetails={() => showDetails(true)}
             onApp={canMakeApp ? () => setMaking(true) : undefined}
             question={whole}
+            handedBy={view.handedBy}
             answered={answered}
             text={text}
             topic={topic}

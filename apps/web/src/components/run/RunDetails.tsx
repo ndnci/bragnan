@@ -245,6 +245,7 @@ const OPENABLE = new Set([
   "training",
   "teaching",
   "robot",
+  "run",
 ]);
 
 /** Each action in order, with what came out of it and a way to open what it made. */

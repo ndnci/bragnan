@@ -13,7 +13,7 @@ use bragnan_core::access::Capability;
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_core::layouts;
 use bragnan_db::{Db, Scope, db_err};
-use bragnan_identity::preferences::{HEADER_ITEMS, HEADER_WORKSPACE, PreferencesUpdate, header_item};
+use bragnan_identity::preferences::{HEADER_ITEMS, HEADER_WORKSPACE, PreferencesUpdate, URGENT, header_item};
 use bragnan_identity::profile::{self, ProfileUpdate};
 use bragnan_identity::validate;
 use serde::Serialize;
@@ -95,6 +95,8 @@ pub const CATALOG: &[Setting] = &[
     setting("corrections_approvals", "agent", "corrections.approvals.label", "When the person approves the same tool each time, Bragnan proposes once to stop asking for it; it never stops by itself (needs corrections).", SCREEN),
     setting("corrections_notifications", "agent", "corrections.notifications.label", "When the person removes the messages of a kind without opening them, Bragnan proposes once to stop sending them by push, email and chat; it never stops by itself (needs corrections).", TOGGLE),
     setting("corrections_drafts", "agent", "corrections.drafts.label", "How the person rewrites an email draft before sending it teaches Bragnan how to write the next ones: it compares the draft with the sent email (needs corrections).", TOGGLE),
+    setting("urgent", "agent", "urgent.setting.label", "Which of the person's other requests stop while one they marked as urgent works; they go on by themselves after it. all: every one of them. needed: as few as it takes for the urgent one to start at once. off: no request can be marked as urgent.", Kind::Choice { values: &URGENT }),
+    setting("requests_together", "agent", "together.setting.label", "The person's requests work together: you see the others, tell one what it needs, wait for the result of another and hand work over to a new one. Off, each request works alone.", TOGGLE),
     setting("shortcuts", "general", "header.shortcuts", "Buttons in the bar at the top, between the search and the notifications, for rows of the avatar's menu. The person adds or removes one with the eye of its row in that menu, not on the Profile screen.", Kind::Shortcuts),
     setting("timezone", "general", "settings.timezone", "Time zone for dates, reminders and quiet hours.", Kind::TimeZone),
     // Voice.
@@ -262,6 +264,8 @@ impl Snapshot {
             "corrections_approvals" => json!(u.preferences.corrections_approvals),
             "corrections_notifications" => json!(u.preferences.corrections_notifications),
             "corrections_drafts" => json!(u.preferences.corrections_drafts),
+            "urgent" => json!(u.preferences.urgent),
+            "requests_together" => json!(u.preferences.together),
             "shortcuts" if u.preferences.header.is_empty() => json!("none"),
             "shortcuts" => json!(u.preferences.header.join(", ")),
             "timezone" => json!(u.timezone),
@@ -440,6 +444,8 @@ pub async fn change(db: &Db, scope: Scope, id: &str, value: &Value) -> Result<Ch
         | "corrections_tasks"
         | "corrections_notifications"
         | "corrections_drafts"
+        | "urgent"
+        | "requests_together"
         | "shortcuts"
         | "timezone" => {
             let mut u = ProfileUpdate::default();
@@ -469,6 +475,18 @@ pub async fn change(db: &Db, scope: Scope, id: &str, value: &Value) -> Result<Ch
                 "sphere" => {
                     u.preferences = Some(PreferencesUpdate {
                         sphere: Some(text),
+                        ..PreferencesUpdate::default()
+                    });
+                }
+                "urgent" => {
+                    u.preferences = Some(PreferencesUpdate {
+                        urgent: Some(text),
+                        ..PreferencesUpdate::default()
+                    });
+                }
+                "requests_together" => {
+                    u.preferences = Some(PreferencesUpdate {
+                        together: Some(on),
                         ..PreferencesUpdate::default()
                     });
                 }

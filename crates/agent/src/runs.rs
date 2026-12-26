@@ -60,7 +60,8 @@ pub struct Run {
     pub choice_workspace_id: Option<Uuid>,
     /// Why it moved to the performance models: `writes_code` or `code_helper`.
     pub performance_reason: Option<String>,
-    /// `user`, `automation`, `channel`, `system` (helpers), `mcp`, `import` or `learning`.
+    /// `user`, `automation`, `channel`, `request` (handed over by another one), `system` (helpers), `mcp`,
+    /// `import` or `learning`.
     pub trigger: String,
     /// The most the request may cost, its helpers included, as the person set it (ADR-0098).
     pub budget_micros: Option<i64>,
@@ -88,6 +89,18 @@ pub struct Run {
     pub private: Option<String>,
     /// `find`: it looks for past requests of the person (ADR-0119). `introduction`: the first conversation.
     pub purpose: Option<String>,
+    /// The person's other requests give way to it (ADR-0172).
+    pub urgent: bool,
+    /// The urgent request it lets go first; it goes on by itself after it.
+    pub gives_way_to: Option<Uuid>,
+    /// What that one was asked, shortened.
+    pub gives_way_to_request: Option<String>,
+    /// The request that handed this one over (ADR-0173), and its title.
+    pub handed_by: Option<Uuid>,
+    pub handed_by_request: Option<String>,
+    /// The request whose result it waits for, paused, and its title.
+    pub waits_for: Option<Uuid>,
+    pub waits_for_request: Option<String>,
     #[serde(with = "time::serde::rfc3339")]
     pub created_at: OffsetDateTime,
     #[serde(with = "time::serde::rfc3339::option")]
@@ -144,7 +157,18 @@ const RUN_COLUMNS: &str = "id, workspace_id, agent_id, conversation_id, input_me
          AS spent_micros,
      time_limit_min, research, research_reason, thinking, thinking_unheard, rounds, worked_ms, conclude, parent_step_id,
      (SELECT v.private FROM conversations v WHERE v.id = runs.conversation_id) AS private,
-     purpose, created_at, started_at, finished_at";
+     purpose, urgent, gives_way_to,
+     (SELECT left(m.content, 120) FROM runs u JOIN messages m ON m.id = u.input_message_id
+      WHERE u.id = runs.gives_way_to AND NOT m.ephemeral) AS gives_way_to_request,
+     handed_by,
+     (SELECT coalesce(c.title, v.title) FROM runs u JOIN conversations v ON v.id = u.conversation_id
+        LEFT JOIN contexts c ON c.id = u.context_id
+      WHERE u.id = runs.handed_by AND v.private IS NULL) AS handed_by_request,
+     waits_for,
+     (SELECT coalesce(c.title, v.title) FROM runs u JOIN conversations v ON v.id = u.conversation_id
+        LEFT JOIN contexts c ON c.id = u.context_id
+      WHERE u.id = runs.waits_for AND v.private IS NULL) AS waits_for_request,
+     created_at, started_at, finished_at";
 
 #[derive(Debug, Clone, Serialize, sqlx::FromRow)]
 pub struct Message {
@@ -210,6 +234,8 @@ pub struct StartRun {
     pub research: bool,
     /// How much it thinks before it answers; `None`: as the model usually does (ADR-0170).
     pub thinking: Option<Thinking>,
+    /// It cannot wait: the person's other requests give way to it (ADR-0172).
+    pub urgent: bool,
     /// The most it may cost, in millionths of the instance currency unit.
     pub budget_micros: Option<i64>,
     /// How long it may work, in minutes.
@@ -223,6 +249,8 @@ pub struct StartRun {
     /// The first conversation: the person lets the assistant get to know them (`crate::introduction`). What
     /// follows in its conversation is part of it.
     pub introduction: bool,
+    /// Another request of the person hands it this work (ADR-0173): the words are the assistant's.
+    pub handed: Option<crate::together::Handed>,
 }
 
 /// Checks the budget and the time a person gives a request.
@@ -256,8 +284,9 @@ fn title_from(text: &str) -> String {
     t
 }
 
-/// Refuses one more request while the person has as many in progress as they may.
-async fn room_for_another(tx: &mut Tx, scope: Scope) -> Result<(), Error> {
+/// How many requests of the person are in progress besides `but`, and how many may be. One that gives
+/// way to an urgent one is not.
+pub(crate) async fn in_progress(tx: &mut Tx, scope: Scope, but: Uuid) -> Result<(i64, i64), Error> {
     let at_once: Option<i16> = sqlx::query_scalar("SELECT runs_at_once FROM roles WHERE id = app_role()")
         .fetch_one(&mut **tx)
         .await
@@ -266,13 +295,21 @@ async fn room_for_another(tx: &mut Tx, scope: Scope) -> Result<(), Error> {
     let (active,): (i64,) =
         // Helpers work for a request: they are not requests of their own.
         sqlx::query_as(
-            "SELECT count(*) FROM runs WHERE user_id = $1 AND parent_run_id IS NULL AND status IN ('queued', 'running')",
+            "SELECT count(*) FROM runs WHERE user_id = $1 AND id <> $2 AND parent_run_id IS NULL
+               AND gives_way_to IS NULL AND status IN ('queued', 'running')",
         )
             .bind(scope.user_id)
+            .bind(but)
             .fetch_one(&mut **tx)
             .await
             .map_err(db_err)?;
-    if active >= at_once.map_or(MAX_ACTIVE_RUNS, i64::from) {
+    Ok((active, at_once.map_or(MAX_ACTIVE_RUNS, i64::from)))
+}
+
+/// Refuses `id` while the person has as many other requests in progress as they may.
+async fn room_for(tx: &mut Tx, scope: Scope, id: Uuid) -> Result<(), Error> {
+    let (active, limit) = in_progress(tx, scope, id).await?;
+    if active >= limit {
         let mut e = Error::new(
             ErrorKind::RateLimited,
             "Too many requests are in progress. Wait for one to finish or stop it.",
@@ -282,7 +319,6 @@ async fn room_for_another(tx: &mut Tx, scope: Scope) -> Result<(), Error> {
             code: "at_once".into(),
         }];
         let count = |n: i64| u32::try_from(n).unwrap_or(u32::MAX);
-        let limit = at_once.map_or(MAX_ACTIVE_RUNS, i64::from);
         return Err(e.blocked(Blocked::new(Kind::RequestsAtOnce).at(count(active), count(limit))));
     }
     Ok(())
@@ -319,7 +355,12 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
     if input.research {
         role.require(Capability::DeepResearch)?;
     }
-    room_for_another(&mut tx, scope).await?;
+    let run_id = new_id();
+    if input.urgent {
+        crate::urgent::allowed(&mut tx).await?;
+    } else {
+        room_for(&mut tx, scope, run_id).await?;
+    }
 
     let (agent_id, workspace_id): (Uuid, Uuid) =
         sqlx::query_as("SELECT id, workspace_id FROM agents WHERE owner_user_id = $1")
@@ -368,7 +409,7 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
         Some(crate::requests::FIND)
     } else if let Some(screen) = input.arranging {
         Some(screen.purpose())
-    } else if private.is_some() || input.automation.is_some() || input.research {
+    } else if private.is_some() || input.automation.is_some() || input.research || input.handed.is_some() {
         // Nothing is kept of a private request, and the others have a work of their own
         None
     } else {
@@ -378,18 +419,19 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
         };
         goes_on.then_some(crate::introduction::INTRODUCTION)
     };
-    let conversation_id = match existing {
-        Some((id, _)) => {
-            sqlx::query("UPDATE conversations SET updated_at = now() WHERE id = $1")
-                .bind(id)
-                .execute(&mut *tx)
-                .await
-                .map_err(db_err)?;
-            id
-        }
-        None => {
-            let id = new_id();
-            sqlx::query(
+    let conversation_id =
+        match existing {
+            Some((id, _)) => {
+                sqlx::query("UPDATE conversations SET updated_at = now() WHERE id = $1")
+                    .bind(id)
+                    .execute(&mut *tx)
+                    .await
+                    .map_err(db_err)?;
+                id
+            }
+            None => {
+                let id = new_id();
+                sqlx::query(
                 "INSERT INTO conversations (id, tenant_id, workspace_id, user_id, agent_id, title, private)
                  VALUES ($1, $2, $3, $4, $5, $6, $7)",
             )
@@ -398,17 +440,16 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
             .bind(workspace_id)
             .bind(scope.user_id)
             .bind(agent_id)
-            .bind(title_from(text))
+            .bind(input.handed.as_ref().map_or_else(|| title_from(text), |h| title_from(&h.title)))
             .bind(private.map(Private::as_str))
             .execute(&mut *tx)
             .await
             .map_err(db_err)?;
-            id
-        }
-    };
+                id
+            }
+        };
 
     let message_id = new_id();
-    let run_id = new_id();
     // A private request belongs to no topic.
     let (topic, near) = match private {
         Some(_) => (None, None),
@@ -446,8 +487,9 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
         "INSERT INTO runs (id, tenant_id, workspace_id, user_id, agent_id, conversation_id, input_message_id, context_id,
                            trigger, automation_id, automation_run_id, shows_guides,
                            chosen_provider_id, chosen_model, model_chosen_by, choice_workspace_id,
-                           research, budget_micros, time_limit_min, near_context_id, new_topic, purpose, thinking)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23)
+                           research, budget_micros, time_limit_min, near_context_id, new_topic, purpose, thinking, urgent, handed_by)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23,
+                 $24, $25)
          RETURNING {RUN_COLUMNS}"
     )))
     .bind(run_id)
@@ -458,7 +500,11 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
     .bind(conversation_id)
     .bind(message_id)
     .bind(topic)
-    .bind(if input.automation.is_some() { "automation" } else { "user" })
+    .bind(match (&input.handed, input.automation) {
+        (Some(_), _) => crate::together::TRIGGER,
+        (None, Some(_)) => "automation",
+        (None, None) => "user",
+    })
     .bind(input.automation.map(|a| a.0))
     .bind(input.automation.map(|a| a.1))
     .bind(input.shows_guides)
@@ -473,9 +519,19 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
     .bind(input.new_topic)
     .bind(purpose)
     .bind(input.thinking.map(Thinking::as_str))
+    .bind(input.urgent)
+    .bind(input.handed.as_ref().map(|h| h.by))
     .fetch_one(&mut *tx)
     .await
     .map_err(db_err)?;
+    if let Some(h) = &input.handed {
+        crate::together::handed(&mut tx, scope, run_id, h).await?;
+    }
+    if input.urgent {
+        // Its place is the one the others leave.
+        crate::urgent::others_give_way(&mut tx, scope, run_id).await?;
+        room_for(&mut tx, scope, run_id).await?;
+    }
     if !attachments.is_empty() {
         // Only files the sender can read now, outside the trash and not quarantined.
         let usable: i64 = sqlx::query_scalar(
@@ -513,7 +569,12 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
         run_id,
         None,
         EventType::RunStatus,
-        json!({ "status": "queued" }),
+        match run.handed_by {
+            Some(by) => {
+                json!({ "status": "queued", "handed_by": { "id": by, "request": run.handed_by_request } })
+            }
+            None => json!({ "status": "queued" }),
+        },
     )
     .await?;
     // What the person gave the request, for the screens that follow it.
@@ -808,6 +869,8 @@ pub enum Unanswered {
     Stopped,
     /// It waits at a limit, or where the person paused it: nothing goes on until they say so.
     Paused,
+    /// It lets an urgent request go first, and goes on by itself.
+    GivesWay,
 }
 
 /// The other requests of a run's conversation that have no answer: neither is this one's to do.
@@ -816,8 +879,8 @@ pub async fn unanswered(
     run: &Run,
     topic: Option<Uuid>,
 ) -> Result<HashMap<Uuid, Unanswered>, Error> {
-    let rows: Vec<(Uuid, String)> = sqlx::query_as(
-        "SELECT id, status::text FROM runs
+    let rows: Vec<(Uuid, String, bool, bool)> = sqlx::query_as(
+        "SELECT id, status::text, gives_way_to IS NOT NULL, waits_for IS NOT NULL FROM runs
          WHERE (conversation_id = $1 OR context_id = $3) AND id <> $2 AND status NOT IN ('succeeded', 'failed')",
     )
     .bind(run.conversation_id)
@@ -828,10 +891,11 @@ pub async fn unanswered(
     .map_err(db_err)?;
     Ok(rows
         .into_iter()
-        .map(|(id, status)| {
+        .map(|(id, status, gives_way, waits)| {
             let why = match status.as_str() {
                 "cancelled" => Unanswered::Stopped,
-                "paused" => Unanswered::Paused,
+                "paused" if gives_way => Unanswered::GivesWay,
+                "paused" if !waits => Unanswered::Paused,
                 _ => Unanswered::Working,
             };
             (id, why)
@@ -839,8 +903,14 @@ pub async fn unanswered(
         .collect())
 }
 
-/// Schedules (or reschedules) the execution of a run. `key` makes the enqueue idempotent.
+/// Schedules (or reschedules) the execution of a run. `key` makes the enqueue idempotent. A job of the
+/// same run that has not begun is replaced: two of them would work on it side by side.
 pub async fn enqueue(tx: &mut Tx, scope: Scope, run_id: Uuid, key: &str) -> Result<(), Error> {
+    sqlx::query("SELECT forget_waiting_run_jobs($1)")
+        .bind(run_id)
+        .execute(&mut **tx)
+        .await
+        .map_err(db_err)?;
     let job = NewJob::new(
         RUN_QUEUE,
         RUN_JOB_KIND,
@@ -858,7 +928,7 @@ pub async fn enqueue(tx: &mut Tx, scope: Scope, run_id: Uuid, key: &str) -> Resu
     Ok(())
 }
 
-async fn status_for_update(tx: &mut Tx, id: Uuid) -> Result<RunStatus, Error> {
+pub(crate) async fn status_for_update(tx: &mut Tx, id: Uuid) -> Result<RunStatus, Error> {
     let (status,): (String,) = sqlx::query_as("SELECT status::text FROM runs WHERE id = $1 FOR UPDATE")
         .bind(id)
         .fetch_optional(&mut **tx)
@@ -875,25 +945,42 @@ pub(crate) async fn set_status(
     status: RunStatus,
     extra: serde_json::Value,
 ) -> Result<(), Error> {
-    sqlx::query("UPDATE runs SET status = $2::run_status WHERE id = $1")
-        .bind(id)
-        .bind(status.as_str())
-        .execute(&mut **tx)
-        .await
-        .map_err(db_err)?;
+    let urgent: bool =
+        sqlx::query_scalar("UPDATE runs SET status = $2::run_status WHERE id = $1 RETURNING urgent")
+            .bind(id)
+            .bind(status.as_str())
+            .fetch_one(&mut **tx)
+            .await
+            .map_err(db_err)?;
     let mut payload = json!({ "status": status.as_str() });
     if let (Some(p), Some(e)) = (payload.as_object_mut(), extra.as_object()) {
         p.extend(e.clone());
     }
     events::append(tx, scope.tenant_id, id, None, EventType::RunStatus, payload).await?;
+    if urgent {
+        crate::urgent::moved(tx, scope, id, status).await?;
+    }
     Ok(())
 }
 
-/// Asks a run to pause at its next checkpoint (a queued run pauses at once).
+/// Asks a run to pause at its next checkpoint (a queued run pauses at once). One that gives way to an
+/// urgent request, or that waits for another one, is then the person's to continue.
 pub async fn pause(db: &Db, scope: Scope, id: Uuid) -> Result<Run, Error> {
     let mut tx = db.scoped(scope).await?;
     let status = status_for_update(&mut tx, id).await?;
+    let by_itself: bool = sqlx::query_scalar(
+        "UPDATE runs r SET gives_way_to = NULL, waits_for = NULL FROM runs before
+         WHERE r.id = $1 AND before.id = r.id
+         RETURNING before.gives_way_to IS NOT NULL OR before.waits_for IS NOT NULL",
+    )
+    .bind(id)
+    .fetch_one(&mut *tx)
+    .await
+    .map_err(db_err)?;
     match status {
+        RunStatus::Paused if by_itself => {
+            set_status(&mut tx, scope, id, RunStatus::Paused, json!({})).await?;
+        }
         RunStatus::Queued => {
             sqlx::query("UPDATE runs SET pause_requested = true WHERE id = $1")
                 .bind(id)
@@ -932,7 +1019,7 @@ pub async fn pause(db: &Db, scope: Scope, id: Uuid) -> Result<Run, Error> {
 
 /// Resumes a paused run. One that reached a limit of the instance goes on with those limits once
 /// more; one that reached the budget or the time the person gave it waits for them to change it
-/// ([`set_limits`]).
+/// ([`set_limits`]). One that gave way to an urgent request does not any more.
 pub async fn resume(db: &Db, scope: Scope, id: Uuid) -> Result<Run, Error> {
     let mut tx = db.scoped(scope).await?;
     let status = status_for_update(&mut tx, id).await?;
@@ -953,6 +1040,13 @@ pub async fn resume(db: &Db, scope: Scope, id: Uuid) -> Result<Run, Error> {
             ));
         }
         sqlx::query("UPDATE runs SET rounds = least(rounds + 1, 1000) WHERE id = $1")
+            .bind(id)
+            .execute(&mut *tx)
+            .await
+            .map_err(db_err)?;
+    }
+    if run.gives_way_to.is_some() {
+        sqlx::query("UPDATE runs SET keeps_going = true WHERE id = $1")
             .bind(id)
             .execute(&mut *tx)
             .await
@@ -999,7 +1093,7 @@ pub async fn retry(
     if going {
         return Err(Error::not_found());
     }
-    room_for_another(&mut tx, scope).await?;
+    room_for(&mut tx, scope, id).await?;
     let input = StartRun {
         model,
         workspace_id: workspace_id.or(run.choice_workspace_id),
@@ -1039,12 +1133,15 @@ pub async fn retry(
 }
 
 /// Queues a paused run again, its reason to stop forgotten.
-async fn go_on(tx: &mut Tx, scope: Scope, id: Uuid) -> Result<(), Error> {
-    sqlx::query("UPDATE runs SET pause_requested = false, stop_reason = NULL WHERE id = $1")
-        .bind(id)
-        .execute(&mut **tx)
-        .await
-        .map_err(db_err)?;
+pub(crate) async fn go_on(tx: &mut Tx, scope: Scope, id: Uuid) -> Result<(), Error> {
+    sqlx::query(
+        "UPDATE runs SET pause_requested = false, stop_reason = NULL, gives_way_to = NULL, waits_for = NULL
+         WHERE id = $1",
+    )
+    .bind(id)
+    .execute(&mut **tx)
+    .await
+    .map_err(db_err)?;
     bragnan_notify::follow::settled(tx, &format!("run.limit:{id}")).await?;
     set_status(tx, scope, id, RunStatus::Queued, json!({})).await?;
     let seq: i64 = sqlx::query_scalar("SELECT last_seq FROM runs WHERE id = $1")
@@ -1501,7 +1598,7 @@ pub async fn thinking_unheard(db: &Db, scope: Scope, id: Uuid, model: &str) -> R
 pub async fn waits_for_person(db: &Db, scope: Scope, id: Uuid) -> Result<bool, Error> {
     let mut tx = db.scoped(scope).await?;
     let waits: bool = sqlx::query_scalar(
-        "SELECT r.trigger = 'user' AND r.parent_run_id IS NULL AND r.input_message_id IS NOT NULL
+        "SELECT r.trigger IN ('user', 'request') AND r.parent_run_id IS NULL AND r.input_message_id IS NOT NULL
                 AND NOT EXISTS (SELECT 1 FROM chat_runs c WHERE c.run_id = r.id)
          FROM runs r WHERE r.id = $1",
     )
@@ -1601,6 +1698,25 @@ pub async fn park(
     tx.commit().await.map_err(db_err)
 }
 
+/// Worker: the run stops where it is, since a pause was asked. One that gave way to an urgent request
+/// that ended in the meantime goes on instead.
+pub async fn park_paused(db: &Db, scope: Scope, id: Uuid) -> Result<(), Error> {
+    let mut tx = db.scoped(scope).await?;
+    status_for_update(&mut tx, id).await?;
+    let run = get(&mut tx, id).await?;
+    if run.pause_requested {
+        pause_helpers(&mut tx, scope, id).await?;
+        let extra = run.gives_way_to.map_or_else(
+            || json!({}),
+            |to| json!({ "gives_way_to": { "id": to, "request": run.gives_way_to_request } }),
+        );
+        set_status(&mut tx, scope, id, RunStatus::Paused, extra).await?;
+    } else {
+        go_on(&mut tx, scope, id).await?;
+    }
+    tx.commit().await.map_err(db_err)
+}
+
 /// The helpers at work of a request that pauses pause with it.
 async fn pause_helpers(tx: &mut Tx, scope: Scope, id: Uuid) -> Result<(), Error> {
     let helpers: Vec<Uuid> = sqlx::query_scalar(
@@ -1667,6 +1783,8 @@ pub async fn cancel(db: &Db, scope: Scope, id: Uuid) -> Result<Run, Error> {
             json!({ "status": "cancelled" }),
         )
         .await?;
+        crate::urgent::others_go_on(&mut tx, scope, id).await?;
+        crate::together::ended(&mut tx, scope, id).await?;
     } else {
         sqlx::query("UPDATE runs SET cancel_requested = true WHERE id = $1")
             .bind(id)
@@ -1701,7 +1819,7 @@ pub async fn cancel(db: &Db, scope: Scope, id: Uuid) -> Result<Run, Error> {
 }
 
 /// The requests that `agent.run` jobs work on; the others end with the job or the call that made them.
-const RUN_BY_JOB: [&str; 3] = ["user", "channel", "automation"];
+pub(crate) const RUN_BY_JOB: [&str; 4] = ["user", "channel", "automation", crate::together::TRIGGER];
 
 /// Whether a worker is working on the run at this moment.
 async fn worked_on(db: &Db, id: Uuid) -> Result<bool, Error> {
@@ -1739,8 +1857,11 @@ pub async fn end_if_stopped(db: &Db, scope: Scope, id: Uuid) -> Result<(), Error
 const SETTLE_EVERY: std::time::Duration = std::time::Duration::from_secs(30);
 
 /// Ends the requests shown as in progress that no job will work on again: their worker stopped too
-/// many times, or they were stopped while it was away. Returns how many.
+/// many times, or they were stopped while it was away. Those that let an urgent one go first that is
+/// not there any more go on, and those that waited for another one long enough. Returns how many were ended.
 pub async fn settle_lost(db: &Db) -> Result<usize, Error> {
+    crate::urgent::settle(db).await?;
+    crate::together::settle(db).await?;
     let lost: Vec<(Uuid, Uuid, Uuid, bool)> = sqlx::query_as(
         "SELECT r.id, r.tenant_id, r.user_id, r.cancel_requested FROM runs r
          WHERE r.status IN ('queued', 'running') AND r.parent_run_id IS NULL AND r.trigger = ANY($2)
@@ -1921,6 +2042,8 @@ pub async fn finish(db: &Db, scope: Scope, id: Uuid, outcome: Outcome) -> Result
         events::append(&mut tx, scope.tenant_id, id, None, EventType::RunStatus, payload).await?;
         crate::learning::settle(&mut tx, id, status).await?;
         stop_helpers(&mut tx, scope, id).await?;
+        crate::urgent::others_go_on(&mut tx, scope, id).await?;
+        crate::together::ended(&mut tx, scope, id).await?;
     }
     // Credential handles never outlive their run.
     bragnan_vault::broker::revoke_run(&mut tx, id).await?;

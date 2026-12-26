@@ -456,6 +456,7 @@ export default function Chat() {
             model: m.model ? { provider_id: m.model.provider_id, model: m.model.model } : undefined,
             research: m.options.research || undefined,
             thinking: m.options.thinking ?? undefined,
+            urgent: m.options.urgent || undefined,
             budget_micros: m.options.budgetMicros ?? undefined,
             time_limit_min: m.options.minutes ?? undefined,
             introduction: introduction || undefined,
@@ -806,7 +807,7 @@ export default function Chat() {
                   }}
                 >
                   {!!turn.text && (
-                    <Asked id={turn.runId} busy={!isTerminal(turn.view.phase)}>
+                    <Asked id={turn.runId} busy={!isTerminal(turn.view.phase)} handedBy={turn.view.handedBy}>
                       {turn.text}
                     </Asked>
                   )}

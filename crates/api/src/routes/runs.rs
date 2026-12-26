@@ -92,6 +92,11 @@ pub struct CreateRunRequest {
     /// instance keeps people from choosing; a model that cannot follow answers all the same, and
     /// `thinking_unheard` names it.
     pub thinking: Option<ThinkingRequest>,
+    /// It cannot wait (ADR-0172): the person's other requests stop where they are, between two steps, and go
+    /// on by themselves once it is done. Which ones is the preference `urgent` of the person; refused with
+    /// `urgent_off` (field `urgent`) when they turned it off.
+    #[serde(default)]
+    pub urgent: bool,
     /// The most it may cost, its helpers included, in millionths of the instance currency unit
     /// (1 to 10^12). Reached, the request waits for the person (`stop_reason` `request_budget`).
     pub budget_micros: Option<i64>,
@@ -164,6 +169,14 @@ pub struct RunDto {
     pub thinking: Option<String>,
     /// The model that could not be asked to.
     pub thinking_unheard: Option<String>,
+    /// The person's other requests give way to it.
+    pub urgent: bool,
+    /// It is paused, or about to be, to let an urgent request go first, and goes on by itself after it.
+    pub gives_way_to: Option<OtherRequestDto>,
+    /// It is paused until this request ends, whose result it needs, and goes on by itself then.
+    pub waits_for: Option<OtherRequestDto>,
+    /// The request that handed this one over: its words are the assistant's.
+    pub handed_by: Option<OtherRequestDto>,
     /// How many times the person gave it the limits of the instance again.
     pub rounds: i16,
     /// The person asked for what it found so far: it writes its conclusion.
@@ -192,6 +205,15 @@ pub struct RunDto {
     /// Those of them the person can still open, as they are shown with what was asked.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub files: Option<Vec<SentFileDto>>,
+}
+
+/// Another request of the person: the urgent one it lets go first, the one it waits for, or the one that
+/// handed it over.
+#[derive(Serialize, ToSchema)]
+pub struct OtherRequestDto {
+    pub id: Uuid,
+    /// Its title or what it was asked, shortened; nothing when it is private or deleted.
+    pub request: Option<String>,
 }
 
 /// A file sent with a request.
@@ -246,6 +268,19 @@ impl From<Run> for RunDto {
             research_reason: r.research_reason,
             thinking: r.thinking,
             thinking_unheard: r.thinking_unheard,
+            urgent: r.urgent,
+            gives_way_to: r.gives_way_to.map(|id| OtherRequestDto {
+                id,
+                request: r.gives_way_to_request,
+            }),
+            waits_for: r.waits_for.map(|id| OtherRequestDto {
+                id,
+                request: r.waits_for_request,
+            }),
+            handed_by: r.handed_by.map(|id| OtherRequestDto {
+                id,
+                request: r.handed_by_request,
+            }),
             rounds: r.rounds,
             conclude: r.conclude,
             error_code: r.error_code,
@@ -379,6 +414,8 @@ pub async fn create(
             workspace_id: req.workspace_id,
             research: req.research,
             thinking: req.thinking.map(Into::into),
+            urgent: req.urgent,
+            handed: None,
             budget_micros: req.budget_micros,
             time_limit_min: req.time_limit_min,
             private: req.private,
@@ -515,6 +552,27 @@ pub async fn resume(
     Path(id): Path<Uuid>,
 ) -> ApiResult<Json<RunDto>> {
     Ok(Json(runs::resume(&state.db, ctx.scope(), id).await?.into()))
+}
+
+#[derive(Deserialize, ToSchema)]
+pub struct UrgentRequest {
+    pub urgent: bool,
+}
+
+/// Marks a request in progress as urgent, or not any more: the person's other requests let it go first, or go
+/// on at once.
+#[utoipa::path(put, operation_id = "setRunUrgent", path = "/api/v1/runs/{id}/urgent", tag = "runs", params(("id" = Uuid, Path)),
+    request_body = UrgentRequest,
+    responses((status = 200, body = RunDto), (status = 404, body = Problem), (status = 409, body = Problem),
+              (status = 422, body = Problem)))]
+pub async fn set_urgent(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Json(req): Json<UrgentRequest>,
+) -> ApiResult<Json<RunDto>> {
+    let run = bragnan_agent::urgent::set(&state.db, ctx.scope(), id, req.urgent).await?;
+    Ok(Json(run.into()))
 }
 
 /// How a request that failed is tried again.

@@ -3,7 +3,9 @@ import { type ReactNode, useEffect, useState } from "react";
 import { AccessibilityInfo, Alert, I18nManager, Pressable, StyleSheet, View } from "react-native";
 import * as Clipboard from "expo-clipboard";
 import Svg, { Path } from "react-native-svg";
+import { useRouter } from "expo-router";
 import { useTranslations } from "use-intl";
+import type { OtherRequest } from "@bragnan/client/urgent";
 import { unwrap } from "@bragnan/sdk";
 import { useLayout } from "@/layout";
 import { useApi } from "@/state";
@@ -34,6 +36,27 @@ function Tail({ color, side }: { color: string; side: "start" | "end" }) {
   );
 }
 
+/** Above the words of a request that another one handed over (ADR-0173): the person did not write them. */
+function HandedBy({ by }: { by: OtherRequest }) {
+  const t = useTranslations("shared.together");
+  const theme = useTheme();
+  const router = useRouter();
+  if (!by.request) return <Text style={[styles.handed, { color: theme.muted }]}>{t("handedByUnnamed")}</Text>;
+  return (
+    <Text
+      accessibilityRole="link"
+      onPress={() => router.push({ pathname: "/answer/[id]", params: { id: by.id } })}
+      suppressHighlighting
+      style={[styles.handed, { color: theme.muted }]}
+    >
+      {t.rich("handedBy", {
+        request: by.request,
+        link: (words) => <Text style={{ color: theme.accent }}>{words}</Text>,
+      })}
+    </Text>
+  );
+}
+
 /** The lists of requests cut the longest questions there. */
 const CUT = 300;
 
@@ -42,6 +65,7 @@ export function Asked({
   id,
   busy,
   onDeleted,
+  handedBy,
   children,
 }: {
   /** The request. */
@@ -50,6 +74,8 @@ export function Asked({
   busy: boolean;
   /** The request is no more: something else takes its place. The conversation hears of it by itself (`useDeleted`). */
   onDeleted?: () => void;
+  /** The request that wrote these words instead of the person. */
+  handedBy?: OtherRequest | null;
   children: string;
 }) {
   const t = useTranslations("shared.reading");
@@ -78,33 +104,36 @@ export function Asked({
     }
   };
   return (
-    <View style={styles.sent}>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={tm("options")}
-        hitSlop={4}
-        onPress={() => setMenu(true)}
-        style={({ pressed }) => [styles.options, { opacity: pressed ? 0.5 : 1 }]}
-      >
-        <Icon name={copied ? "check" : "more"} color={copied ? theme.accent : theme.muted} size={18} />
-      </Pressable>
-      <Pressable
-        accessible={false}
-        onLongPress={() => setMenu(true)}
-        style={[styles.bubble, styles.asked, { backgroundColor: theme.accent }]}
-      >
-        <Text style={[styles.question, { color: theme.accentText }]}>{children}</Text>
-        <Tail color={theme.accent} side="end" />
-      </Pressable>
-      <MessageMenu
-        runId={id}
-        open={menu}
-        busy={busy}
-        onCopy={() => void copy()}
-        onDeleted={onDeleted}
-        onClose={() => setMenu(false)}
-      />
-    </View>
+    <>
+      {handedBy && <HandedBy by={handedBy} />}
+      <View style={styles.sent}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={tm("options")}
+          hitSlop={4}
+          onPress={() => setMenu(true)}
+          style={({ pressed }) => [styles.options, { opacity: pressed ? 0.5 : 1 }]}
+        >
+          <Icon name={copied ? "check" : "more"} color={copied ? theme.accent : theme.muted} size={18} />
+        </Pressable>
+        <Pressable
+          accessible={false}
+          onLongPress={() => setMenu(true)}
+          style={[styles.bubble, styles.asked, { backgroundColor: theme.accent }]}
+        >
+          <Text style={[styles.question, { color: theme.accentText }]}>{children}</Text>
+          <Tail color={theme.accent} side="end" />
+        </Pressable>
+        <MessageMenu
+          runId={id}
+          open={menu}
+          busy={busy}
+          onCopy={() => void copy()}
+          onDeleted={onDeleted}
+          onClose={() => setMenu(false)}
+        />
+      </View>
+    </>
   );
 }
 
@@ -148,6 +177,7 @@ const styles = StyleSheet.create({
     gap: 8,
     paddingVertical: 3,
   },
+  handed: { alignSelf: "flex-end", marginEnd: OUT, fontSize: 13, lineHeight: 18 },
   words: { flexShrink: 1, fontSize: 14, lineHeight: 17 },
   tail: { position: "absolute", bottom: 0 },
 });

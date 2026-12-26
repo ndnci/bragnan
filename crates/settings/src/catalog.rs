@@ -833,6 +833,10 @@ pub const UNITS: &[Unit] = &[
     ),
     // The features with a switch of their own, in the order of the contract.
     feature(
+        "feature_requests_together",
+        &[switch("BRAGNAN_FEATURE_REQUESTS_TOGETHER", "on")],
+    ),
+    feature(
         "feature_openai_api",
         &[switch("BRAGNAN_FEATURE_OPENAI_API", "off")],
     ),
