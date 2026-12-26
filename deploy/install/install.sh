@@ -274,6 +274,7 @@ answer_links|on|||Sharing an answer by link|A link shows a copy of an answer, or
 morning_brief|on|||Morning brief|A summary of the day, at the time each person chooses, for those who turn it on
 read_scans|on|||Reading scans and photos|Scanned pages and photos of text are read by a model that sees pictures
 office_files|on|||Word, Excel and PowerPoint files|Bragnan writes them in Files, without the sandbox
+outside_media|on|||Videos and sounds of other sites|A YouTube, Vimeo, Dailymotion, SoundCloud or Spotify link plays inside the answer, after a click
 import_assistant|on|||Moving in with the help of the assistant|Over SSH, Bragnan looks at a person's old server, brings what it finds and compares"
 # How the home screen can be arranged (contracts/layouts.json).
 # <layouts> written by scripts/layout-art.mjs

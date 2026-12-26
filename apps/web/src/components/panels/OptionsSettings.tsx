@@ -4,6 +4,7 @@ import { Alert, Button } from "@mantine/core";
 import {
   IconApi,
   IconApps,
+  IconVideo,
   IconArrowsExchange,
   IconBellRinging,
   IconBooks,
@@ -129,6 +130,7 @@ const ICONS: Record<string, Icon> = {
   private_vaults: IconVault,
   private_ssh: IconServer,
   app_registries: IconApps,
+  video_sites: IconVideo,
   app_publishers: IconCertificate,
   trusted_proxies: IconRoute,
   update_channel: IconRefresh,
@@ -159,6 +161,7 @@ export const NetworkSettings = () => (
     <OptionCard id="private" />
     <OptionCard id="proxies" />
     <OptionCard id="trusted" />
+    <OptionCard id="videos" />
   </div>
 );
 
@@ -183,6 +186,7 @@ export function OptionCard({ id, only }: OptionsOf) {
     private: { title: t("network.private"), intro: t("network.intro") },
     proxies: { title: t("network.proxies") },
     trusted: { title: t("network.trusted") },
+    videos: { title: t("units.video_sites.name") },
     updates: { title: t("updates.title") },
     installCount: { title: t("units.install_count.name") },
     backups: { title: t("units.backups.name") },

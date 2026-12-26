@@ -6,6 +6,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
 import { useLinkIdentity, useLinkedIdentities, useOidcStatus, useUnlinkIdentity } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
+import { useSure } from "@/lib/useSure";
 import { SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { useNoPasswordNote } from "./PasswordSettings";
@@ -18,6 +19,7 @@ export function SingleSignOn() {
   const status = useOidcStatus();
   const enabled = Boolean(status.data?.enabled);
   const identities = useLinkedIdentities(enabled);
+  const sure = useSure();
   const unlink = useUnlinkIdentity();
   const notify = useNotify();
   const tc = useTranslations();
@@ -63,10 +65,12 @@ export function SingleSignOn() {
                 color="red"
                 loading={unlink.isPending && unlink.variables === i.id}
                 onClick={() =>
-                  unlink.mutate(i.id, {
-                    onSuccess: () => notify.saved(t("unlinked")),
-                    onError: (e) => notify.warn(errorMessage(e, tc)),
-                  })
+                  void sure("signOn", {}, () =>
+                    unlink.mutate(i.id, {
+                      onSuccess: () => notify.saved(t("unlinked")),
+                      onError: (e) => notify.warn(errorMessage(e, tc)),
+                    }),
+                  )
                 }
               >
                 {t("unlink")}

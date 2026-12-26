@@ -23,6 +23,7 @@ pub mod line;
 pub mod links;
 pub mod matrix;
 pub mod mattermost;
+pub mod media;
 pub mod messenger;
 mod meta;
 pub mod nextcloud_talk;
@@ -57,6 +58,7 @@ use tokio::sync::Mutex;
 
 pub use channel::{ALL, About, Channel, ChatChannel, Destination, Hook, HookReply, MenuCommand, Menus};
 pub use choices::ask;
+pub use media::Attached;
 
 /// Longest text sent in one chat message (both APIs allow 4,096 characters).
 pub const MAX_TEXT: usize = 4000;
@@ -77,6 +79,12 @@ pub struct Inbound {
 pub enum Kind {
     /// A text message.
     Text { name: String, text: String },
+    /// Voice notes, pictures or documents, and the words beside them.
+    Files {
+        name: String,
+        text: String,
+        files: Vec<Attached>,
+    },
     /// A button of an earlier message was pressed (`data` as sent).
     Button {
         data: String,
@@ -85,7 +93,7 @@ pub enum Kind {
         /// The message carrying the button.
         message_ref: Option<String>,
     },
-    /// Anything else (a photo, a sticker, a voice note…).
+    /// Anything else (a sticker, a place, a photo where the app does not give it…).
     Other,
     /// An encrypted message the assistant cannot read (Matrix).
     Encrypted,
@@ -509,7 +517,13 @@ pub async fn prune_updates(db: &Db) -> Result<u64, Error> {
         .await
         .map_err(db_err)?
         .rows_affected();
-    Ok(updates + codes)
+    // What a job that never ended left behind.
+    let files = sqlx::query("DELETE FROM chat_received WHERE created_at < now() - interval '1 day'")
+        .execute(db.system())
+        .await
+        .map_err(db_err)?
+        .rows_affected();
+    Ok(updates + codes + files)
 }
 
 #[cfg(test)]

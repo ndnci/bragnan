@@ -17,7 +17,7 @@ use tokio::sync::{Mutex, OnceCell};
 
 use crate::channel::{About, Channel, ChatChannel, Fut, Hook, HookReply};
 use crate::socket::{self, Read};
-use crate::{Api, Inbound, Kind, MAX_TEXT, Outgoing, unavailable};
+use crate::{Api, Attached, Inbound, Kind, MAX_TEXT, Outgoing, unavailable};
 
 pub static ABOUT: About = About {
     id: "rocket_chat",
@@ -29,6 +29,7 @@ pub static ABOUT: About = About {
     link: "link {code}",
     stop: "unlink",
     slash: "",
+    files: true,
     window_hours: None,
     batches: false,
     buttons: false,
@@ -216,20 +217,18 @@ pub fn parse_change(v: &Value, me: &str) -> Option<Inbound> {
         return None;
     }
     let text = m["msg"].as_str().unwrap_or_default();
-    let has_files = m.get("file").is_some() || m["files"].as_array().is_some_and(|f| !f.is_empty());
+    // `files` also has the small copy of a picture: `file` is the one that was sent.
+    let file = Attached::new(m["file"]["_id"].as_str()).map(|f| {
+        f.named(m["file"]["name"].as_str())
+            .typed(m["file"]["type"].as_str())
+            .sized(m["file"]["size"].as_u64())
+    });
     let name = m["u"]["username"].as_str().unwrap_or(user);
     Some(Inbound {
         update_id: m["_id"].as_str()?.to_owned(),
         from: room.to_owned(),
         lang: None,
-        kind: if text.trim().is_empty() && has_files {
-            Kind::Other
-        } else {
-            Kind::Text {
-                name: format!("@{}", name.chars().take(119).collect::<String>()),
-                text: text.to_owned(),
-            }
-        },
+        kind: Kind::said(&format!("@{name}"), text, file.into_iter().collect()),
     })
 }
 
@@ -247,6 +246,31 @@ impl ChatChannel for RocketChat {
 
     fn webhook(&self, _hook: &Hook<'_>) -> Result<HookReply, Error> {
         Err(Error::not_found())
+    }
+
+    fn fetch<'a>(
+        &'a self,
+        _from: &'a str,
+        file: &'a Attached,
+        max: usize,
+    ) -> Fut<'a, Result<Vec<u8>, Error>> {
+        Box::pin(async move {
+            let name = file.name.as_deref().unwrap_or("file");
+            let path = format!(
+                "/file-upload/{}/{}",
+                crate::segment(&file.id),
+                crate::segment(name)
+            );
+            let client = self.api.client().await?;
+            let res = client
+                .get(self.api.url(&path))
+                .header("x-auth-token", &self.token)
+                .header("x-user-id", &self.user_id)
+                .send()
+                .await
+                .map_err(|_| unavailable("Rocket.Chat"))?;
+            crate::media::read(res, "Rocket.Chat", max).await
+        })
     }
 
     fn check(&self) -> Fut<'_, Result<(), Error>> {

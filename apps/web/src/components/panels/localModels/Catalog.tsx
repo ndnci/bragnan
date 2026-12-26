@@ -179,7 +179,11 @@ function CatalogRow({ model: m, status }: { model: LocalCatalogModel; status: Lo
             </InfoBadge>
           ) : (
             here.state === "available" && (
-              <DownloadButton id={m.id} reason={stops.map(say).filter(Boolean).join(" ") || null} />
+              <DownloadButton
+                id={m.id}
+                size={bytes(m.size)}
+                reason={stops.map(say).filter(Boolean).join(" ") || null}
+              />
             )
           )}
           {m.page && (

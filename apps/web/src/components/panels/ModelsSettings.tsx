@@ -33,6 +33,7 @@ import { useModelEnds } from "@/lib/modelEnds";
 import { modelsFor, thinks } from "@/lib/modelUses";
 import { providerKind } from "@bragnan/client/providers";
 import { useUi } from "@/lib/store";
+import { useSure } from "@/lib/useSure";
 import { ProfileIcon } from "../ProfileSelect";
 import { ProviderMark } from "../ProviderMark";
 import { DisabledReason, InfoBadge, SubmitButton } from "../Explain";
@@ -340,7 +341,7 @@ function ProviderCard({
   const remove = useDeleteProvider();
   const me = useMe();
   const isAdmin = can(me.data?.role, "models");
-  const [confirm, setConfirm] = useState(false);
+  const sure = useSure();
   const [replacing, setReplacing] = useState(false);
   const name = p.built_in ? tAll("settings.localModels.provider") : p.label;
   const kind = p.built_in ? null : providerKind(p, entry && [entry]);
@@ -524,23 +525,17 @@ function ProviderCard({
             <Button
               ml="auto"
               size="compact-sm"
-              variant={confirm ? "filled" : "subtle"}
+              variant="subtle"
               color="red"
               leftSection={<IconTrash size={14} />}
               loading={remove.isPending}
-              onBlur={() => setConfirm(false)}
-              onClick={() => {
-                if (!confirm) return setConfirm(true);
-                remove.mutate(p.id, { onError: (e) => notifyError(e, tAll) });
-              }}
+              onClick={() =>
+                void sure(p.connection ? "planSignIn" : "modelService", { name: p.label }, () =>
+                  remove.mutate(p.id, { onError: (e) => notifyError(e, tAll) }),
+                )
+              }
             >
-              {p.connection
-                ? confirm
-                  ? t("subs.card.confirmDisconnect")
-                  : t("subs.card.disconnect")
-                : confirm
-                  ? t("confirmDelete")
-                  : t("delete")}
+              {t(p.connection ? "subs.card.disconnect" : "delete")}
             </Button>
           </div>
           <FormModal

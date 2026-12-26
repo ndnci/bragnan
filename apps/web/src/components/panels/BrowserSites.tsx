@@ -12,6 +12,7 @@ import {
   type BrowserSite,
 } from "@/lib/api";
 import { useRelativeTime } from "@/lib/time";
+import { useSure } from "@/lib/useSure";
 import { confirmAction } from "../Confirm";
 import { Card, Empty, ListSkeleton, useNotify } from "./ui";
 
@@ -56,6 +57,7 @@ function Sites({ sites }: { sites: BrowserSite[] }) {
   const t = useTranslations("browserSites");
   const ago = useRelativeTime();
   const notify = useNotify();
+  const sure = useSure();
   const forget = useForgetBrowserSites();
   const [all, setAll] = useState(false);
   const busy = (id: string | null) => forget.isPending && forget.variables === id;
@@ -102,7 +104,11 @@ function Sites({ sites }: { sites: BrowserSite[] }) {
                   color="gray"
                   aria-label={t("forget", { site: s.site })}
                   loading={busy(s.id)}
-                  onClick={() => forget.mutate(s.id, { onError: notify.error })}
+                  onClick={() =>
+                    void sure("browserSite", { site: s.site }, () =>
+                      forget.mutate(s.id, { onError: notify.error }),
+                    )
+                  }
                 >
                   <IconTrash size={16} aria-hidden="true" />
                 </ActionIcon>

@@ -19,7 +19,7 @@ use tokio::time::Instant;
 
 use crate::channel::{About, Channel, ChatChannel, Fut, Hook, HookReply, Menus};
 use crate::socket::{self, Read};
-use crate::{Api, Inbound, Kind, Outgoing, unavailable};
+use crate::{Api, Attached, Inbound, Kind, Outgoing, unavailable};
 
 pub static ABOUT: About = About {
     id: "discord",
@@ -31,6 +31,7 @@ pub static ABOUT: About = About {
     link: "link {code}",
     stop: "/unlink",
     slash: "/",
+    files: true,
     window_hours: None,
     batches: false,
     buttons: true,
@@ -389,19 +390,20 @@ pub fn parse_dispatch(t: &str, d: &Value, me: &str) -> Option<(Inbound, Option<P
                 return None;
             }
             let text = d["content"].as_str().unwrap_or_default();
-            let files = d["attachments"].as_array().is_some_and(|a| !a.is_empty());
+            // A voice message is one whose flags have this bit.
+            let voice = d["flags"].as_u64().unwrap_or_default() & (1 << 13) != 0;
+            let files = d["attachments"].as_array().into_iter().flatten().filter_map(|a| {
+                let file = Attached::new(a["url"].as_str())?
+                    .named(a["filename"].as_str())
+                    .typed(a["content_type"].as_str())
+                    .sized(a["size"].as_u64());
+                Some(file.spoken(voice))
+            });
             let name = author["global_name"]
                 .as_str()
                 .or(author["username"].as_str())
                 .unwrap_or_default();
-            let kind = if text.trim().is_empty() && files {
-                Kind::Other
-            } else {
-                Kind::Text {
-                    name: name.chars().take(120).collect(),
-                    text: text.to_owned(),
-                }
-            };
+            let kind = Kind::said(name, text, files.collect());
             let inbound = Inbound {
                 update_id: d["id"].as_str()?.to_owned(),
                 from: d["channel_id"].as_str()?.to_owned(),
@@ -496,6 +498,24 @@ impl ChatChannel for Discord {
             let path = format!("/applications/{}/commands", snowflake(&self.me().await?.0)?);
             let body = menu_body(menus);
             self.call("PUT", &path, |r| r.json(&body)).await.map(|_| ())
+        })
+    }
+
+    fn fetch<'a>(
+        &'a self,
+        _from: &'a str,
+        file: &'a Attached,
+        max: usize,
+    ) -> Fut<'a, Result<Vec<u8>, Error>> {
+        Box::pin(async move {
+            let policy = self.api.policy();
+            // Its addresses are signed for a day, and only on its own servers.
+            if !crate::media::belongs(&file.id, &["discordapp.com", "discordapp.net"])
+                && policy != bragnan_net::Policy::AllowPrivate
+            {
+                return Err(unavailable("Discord"));
+            }
+            crate::media::at_address(&file.id, policy, "Discord", max).await
         })
     }
 

@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl";
 import { Notice } from "@/components/Notice";
 import { useCancelLocalModel, useInstallLocalModel } from "@/lib/api";
 import type { LocalInstall } from "@/lib/localModels";
+import { useSure } from "@/lib/useSure";
 import { DisabledReason } from "../../Explain";
 import { useNotify } from "../ui";
 import { useSizes } from "./Rating";
@@ -32,6 +33,7 @@ export function Download({ install: i }: { install: LocalInstall }) {
   const tf = useTranslations("errors.fields");
   const { bytes } = useSizes();
   const { stop, pending } = useStopDownload();
+  const sure = useSure();
   const again = useInstallLocalModel();
   const notify = useNotify();
   const failed = i.state === "failed";
@@ -100,7 +102,7 @@ export function Download({ install: i }: { install: LocalInstall }) {
         variant="default"
         leftSection={<IconX size={14} aria-hidden="true" />}
         loading={pending}
-        onClick={() => stop(i.name)}
+        onClick={() => void sure("download", { name: i.name }, () => stop(i.name))}
       >
         {t("cancel")}
       </Button>
@@ -109,9 +111,10 @@ export function Download({ install: i }: { install: LocalInstall }) {
 }
 
 /** Asks for a model; off, with the reason, when this server cannot run it. */
-export function DownloadButton({ id, reason }: { id: string; reason: string | null }) {
+export function DownloadButton({ id, size, reason }: { id: string; size: string; reason: string | null }) {
   const t = useTranslations("settings.localModels");
   const install = useInstallLocalModel();
+  const sure = useSure();
   const notify = useNotify();
   return (
     <DisabledReason reason={reason}>
@@ -122,7 +125,9 @@ export function DownloadButton({ id, reason }: { id: string; reason: string | nu
         disabled={reason !== null}
         loading={install.isPending}
         aria-label={t("downloadName", { name: id })}
-        onClick={() => install.mutate({ id }, { onError: notify.error })}
+        onClick={() =>
+          void sure("localModel", { name: id, size }, () => install.mutate({ id }, { onError: notify.error }))
+        }
       >
         {t("download")}
       </Button>

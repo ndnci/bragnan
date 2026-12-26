@@ -33,6 +33,7 @@ import { useToolOptions } from "@/lib/tools";
 import { usePanelRoute, useUi } from "@/lib/store";
 import { confirmAction } from "@/lib/confirm";
 import { categoryOf, matches, useSkillText } from "@/lib/skills";
+import { useSure } from "@/lib/useSure";
 import { MultiSelect } from "../../Select";
 import { LicenseBadge } from "../../LicenseSelect";
 import { PublishSkill } from "./PublishSkill";
@@ -304,6 +305,7 @@ function SkillEditor({ skill, onClose }: { skill: Skill | null; onClose: () => v
   const create = useCreateSkill();
   const update = useUpdateSkill();
   const setStatus = useSetSkillStatus();
+  const sure = useSure();
   const remove = useDeleteSkill();
   const [name, setName] = useState(skill?.name ?? "");
   const [description, setDescription] = useState(skill?.description ?? "");
@@ -363,7 +365,11 @@ function SkillEditor({ skill, onClose }: { skill: Skill | null; onClose: () => v
               <Button
                 size="compact-sm"
                 variant="default"
-                onClick={() => remove.mutate(skill.id, { onSuccess: onClose, onError: notify.error })}
+                onClick={() =>
+                  void sure("skill", { name: text(skill).title }, () =>
+                    remove.mutate(skill.id, { onSuccess: onClose, onError: notify.error }),
+                  )
+                }
               >
                 {t("reject")}
               </Button>
@@ -450,7 +456,11 @@ function SkillEditor({ skill, onClose }: { skill: Skill | null; onClose: () => v
               <Button
                 variant="light"
                 color="red"
-                onClick={() => remove.mutate(skill.id, { onSuccess: onClose, onError: notify.error })}
+                onClick={() =>
+                  void sure("skill", { name: text(skill).title }, () =>
+                    remove.mutate(skill.id, { onSuccess: onClose, onError: notify.error }),
+                  )
+                }
               >
                 {t("delete")}
               </Button>

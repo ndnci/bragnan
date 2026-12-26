@@ -32,6 +32,7 @@ import { ApiError } from "@bragnan/sdk";
 import { useOffered } from "@/lib/access";
 import { confirmAction } from "@/lib/confirm";
 import { errorMessage, fieldErrors } from "@/lib/errors";
+import { useSure } from "@/lib/useSure";
 import { useUi } from "@/lib/store";
 import { ServiceMark } from "../BrandLogo";
 import { DisabledReason } from "../Explain";
@@ -319,6 +320,7 @@ function Steps({
   const sshError = useSshError();
   const hostKey = useAgentImportHostKey();
   const fetch = useFetchAgentImportRemote();
+  const sure = useSure();
   const cancel = useCancelAgentImportRemote();
   const [key, setKey] = useState<AgentImportHostKey | null>(null);
   const [same, setSame] = useState(false);
@@ -450,7 +452,7 @@ function Steps({
             variant="subtle"
             color="gray"
             loading={cancel.isPending}
-            onClick={() => cancel.mutate(remote.id)}
+            onClick={() => void sure("importing", {}, () => cancel.mutate(remote.id))}
           >
             {t("cancel")}
           </Button>

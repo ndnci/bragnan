@@ -22,6 +22,7 @@ import { usePhone } from "@/lib/screen";
 import { usePanelPage, usePanelPlace, useScrollMemoryAround } from "@/lib/scrollMemory";
 import { useUi, usePanelRoute } from "@/lib/store";
 import { useRelativeTime } from "@/lib/time";
+import { useSure } from "@/lib/useSure";
 import { NameFields, type PersonName } from "../NameFields";
 import { DeviceIcon } from "../DeviceIcon";
 import { InfoBadge } from "../Explain";
@@ -469,6 +470,7 @@ function Sessions() {
   const t = useTranslations();
   const ago = useRelativeTime();
   const { data, isLoading, error, refetch } = useSessions();
+  const sure = useSure();
   const revoke = useRevokeSession();
   const logout = useLogout();
   if (isLoading) return <PanelSkeleton />;
@@ -509,7 +511,7 @@ function Sessions() {
                 size="xs"
                 variant="default"
                 loading={revoke.isPending && revoke.variables === s.id}
-                onClick={() => revoke.mutate(s.id)}
+                onClick={() => void sure("session", {}, () => revoke.mutate(s.id))}
               >
                 {t("settings.revoke")}
               </Button>

@@ -6,6 +6,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
 import { useApiTokens, useCreateApiToken, useRevokeApiToken } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
+import { useSure } from "@/lib/useSure";
 import { SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { useNoPasswordNote } from "./PasswordSettings";
@@ -20,6 +21,7 @@ export function ApiTokens() {
   const tc = useTranslations();
   const format = useFormatter();
   const list = useApiTokens();
+  const sure = useSure();
   const revoke = useRevokeApiToken();
   const notify = useNotify();
   const [adding, setAdding] = useState(false);
@@ -66,10 +68,12 @@ export function ApiTokens() {
                 aria-label={t("revokeNamed", { name: k.name })}
                 loading={revoke.isPending && revoke.variables === k.id}
                 onClick={() =>
-                  revoke.mutate(k.id, {
-                    onSuccess: () => notify.saved(t("revoked")),
-                    onError: (e) => notify.warn(errorMessage(e, tc)),
-                  })
+                  void sure("apiToken", { name: k.name }, () =>
+                    revoke.mutate(k.id, {
+                      onSuccess: () => notify.saved(t("revoked")),
+                      onError: (e) => notify.warn(errorMessage(e, tc)),
+                    }),
+                  )
                 }
               >
                 {t("revoke")}

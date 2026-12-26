@@ -8,6 +8,7 @@
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 
+use axum::response::{IntoResponse, Response};
 use axum::{Json, Router, body::Bytes, extract::State, http::Uri};
 use bragnan_core::config::{TelegramConfig, WhatsAppConfig, ZulipConfig};
 use bragnan_core::redact::Secret;
@@ -22,6 +23,10 @@ pub const WHATSAPP_NUMBER: &str = "15550001111";
 pub const WHATSAPP_APP_SECRET: &str = "wa-app-secret";
 pub const WHATSAPP_TEMPLATE: &str = "bragnan_notice";
 pub const ZULIP_BOT: &str = "nova-bot@zulip.test";
+
+/// What the files of the stand-in hold: a recording when its name says so, else a picture.
+pub const OGG: &[u8] = b"OggS\0\x02 a short recording";
+pub const PNG: &[u8] = b"\x89PNG\r\n\x1a\n\0\0\0\rIHDR";
 
 pub type Calls = Arc<Mutex<Vec<(String, Value)>>>;
 
@@ -38,7 +43,30 @@ pub struct FakeChats {
     shared: Shared,
 }
 
-async fn answer(State(s): State<Shared>, uri: Uri, body: Bytes) -> Json<Value> {
+/// The files people send, then everything else.
+async fn answer(state: State<Shared>, headers: axum::http::HeaderMap, uri: Uri, body: Bytes) -> Response {
+    let path = uri.path();
+    let content = path.starts_with("/file/bot")
+        || path.starts_with("/zulip/user_uploads/temporary/")
+        || path.starts_with("/lookaside/");
+    if content {
+        return if path.contains("voice") { OGG } else { PNG }.into_response();
+    }
+    // WhatsApp gives the address of a file by its id.
+    if let Some(id) = path.strip_prefix("/wa-") {
+        let host = headers
+            .get("host")
+            .and_then(|h| h.to_str().ok())
+            .unwrap_or_default();
+        return Json(json!({ "url": format!("http://{host}/lookaside/{id}") })).into_response();
+    }
+    if path.starts_with("/zulip/api/v1/user_uploads/") {
+        return Json(json!({ "result": "success", "url": "/user_uploads/temporary/a.png" })).into_response();
+    }
+    called(state, uri, body).await.into_response()
+}
+
+async fn called(State(s): State<Shared>, uri: Uri, body: Bytes) -> Json<Value> {
     let path = uri.path().to_owned();
     let zulip = path.starts_with("/zulip/");
     let twilio = path.starts_with("/twilio/");
@@ -60,6 +88,7 @@ async fn answer(State(s): State<Shared>, uri: Uri, body: Bytes) -> Json<Value> {
     if twilio {
         last = format!("twilio:{last}");
     }
+    let asked = body.clone();
     let n = {
         let mut c = s.calls.lock().unwrap();
         c.push((last.clone(), body));
@@ -93,6 +122,9 @@ async fn answer(State(s): State<Shared>, uri: Uri, body: Bytes) -> Json<Value> {
         "sendMessage" => json!({ "message_id": 500 + n }),
         "createForumTopic" => json!({ "message_thread_id": 55, "name": "x", "icon_color": 7_322_096 }),
         "getUpdates" => json!([]),
+        "getFile" => {
+            json!({ "file_path": format!("files/{}", asked["file_id"].as_str().unwrap_or_default()) })
+        }
         _ => json!(true),
     };
     Json(json!({ "ok": true, "result": result }))
