@@ -3421,7 +3421,7 @@ export interface paths {
         put?: never;
         /**
          * Connects the computer that this program runs on, for a program that is signed in already (the desktop app,
-         *     the terminal): it is disconnected with that program. Nothing is allowed there until its person chooses it on
+         *     the terminal), or the browser of the extension: it is disconnected with that program. Nothing is allowed there until its person chooses it on
          *     that computer. Another program uses a pairing code of the kind `computer`.
          */
         post: operations["connectComputer"];

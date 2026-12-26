@@ -11076,7 +11076,7 @@
         "tags": [
           "computers"
         ],
-        "summary": "Connects the computer that this program runs on, for a program that is signed in already (the desktop app,\nthe terminal): it is disconnected with that program. Nothing is allowed there until its person chooses it on\nthat computer. Another program uses a pairing code of the kind `computer`.",
+        "summary": "Connects the computer that this program runs on, for a program that is signed in already (the desktop app,\nthe terminal), or the browser of the extension: it is disconnected with that program. Nothing is allowed there until its person chooses it on\nthat computer. Another program uses a pairing code of the kind `computer`.",
         "operationId": "connectComputer",
         "requestBody": {
           "content": {
