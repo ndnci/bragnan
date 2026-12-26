@@ -109,6 +109,7 @@ const SUBJECT_COLORS: Record<Subject, string> = {
 
 /** What a request does besides its actions. */
 const KINDS: Record<string, { icon: Icon; color: string }> = {
+  request: { icon: IconUser, color: "blue" },
   interpret: { icon: IconBrain, color: "violet" },
   context: { icon: IconDatabase, color: "grape" },
   plan: { icon: IconListDetails, color: "indigo" },

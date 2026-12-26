@@ -36,6 +36,8 @@ type StepData = {
   title: string;
   /** The name of the tool, as Permissions and the timeline write it. */
   tool: string | null;
+  /** The words of what was asked, in place of a state. */
+  words: string | null;
   look: ReturnType<typeof stepLook>;
   status: string;
   statusLabel: string;
@@ -86,14 +88,20 @@ function StepBox({ data }: NodeProps<StepNode>) {
           )}
         </span>
         {data.tool && <span className="truncate font-mono text-[10.5px] text-muted">{data.tool}</span>}
-        <span className="flex items-center gap-1.5 text-[11px] text-muted">
-          <span
-            aria-hidden="true"
-            className={`h-2 w-2 shrink-0 rounded-full ${data.status === "running" ? "motion-safe:animate-pulse" : ""}`}
-            style={{ background: statusColor(data.status) }}
-          />
-          <span className="truncate">{data.statusLabel}</span>
-        </span>
+        {data.words ? (
+          <span className="line-clamp-2 text-[11px] leading-tight text-muted" dir="auto">
+            {data.words}
+          </span>
+        ) : (
+          <span className="flex items-center gap-1.5 text-[11px] text-muted">
+            <span
+              aria-hidden="true"
+              className={`h-2 w-2 shrink-0 rounded-full ${data.status === "running" ? "motion-safe:animate-pulse" : ""}`}
+              style={{ background: statusColor(data.status) }}
+            />
+            <span className="truncate">{data.statusLabel}</span>
+          </span>
+        )}
       </span>
       <Handle
         type="source"
@@ -152,7 +160,12 @@ export function RunMap({
     const status = groupStatus(n.steps);
     const along = n.row * ((across ? WIDTH : HEIGHT) + ALONG);
     const aside = n.column * ((across ? HEIGHT : WIDTH) + ASIDE);
-    const name = title(first?.tool, first?.title ?? "") || t(`kind.${first?.kind ?? "tool"}`);
+    const asked = n.kind === "request";
+    // A model step is recorded under the name of its model, which says nothing of what it did.
+    const thought = n.kind === "respond" || n.kind === "model";
+    const name = asked
+      ? tr("request")
+      : (!thought && title(first?.tool, first?.title ?? "")) || t(`kind.${n.kind}`);
     return {
       id: n.id,
       type: "step",
@@ -161,7 +174,8 @@ export function RunMap({
       data: {
         title: name,
         tool: first?.tool ?? null,
-        look: stepLook({ kind: first?.kind ?? "tool", tool: first?.tool }),
+        words: asked ? graph.run.title || null : null,
+        look: stepLook({ kind: n.kind, tool: first?.tool }),
         status,
         statusLabel: tr(`stepStatus.${status}`),
         count: n.steps.length,
