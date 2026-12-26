@@ -13,6 +13,7 @@ import {
   type AppStoreItem,
   type AppStorePage,
 } from "@/lib/api";
+import { useSure } from "@/lib/useSure";
 import { Markdown } from "@/components/Markdown";
 import { useHoldsEscape } from "../../FormModal";
 import { InfoBadge, WordBadge } from "../../Explain";
@@ -417,6 +418,7 @@ function Requests({ page }: { page: AppStorePage }) {
   const t = useTranslations("apps");
   const format = useFormatter();
   const notify = useNotify();
+  const sure = useSure();
   const decline = useDeclineAppRequests();
   return (
     <div className="flex flex-col gap-3">
@@ -438,10 +440,12 @@ function Requests({ page }: { page: AppStorePage }) {
           size="compact-sm"
           loading={decline.isPending}
           onClick={() =>
-            decline.mutate(page.item.app_id, {
-              onSuccess: () => notify.saved(t("page.declined")),
-              onError: notify.error,
-            })
+            void sure("appRequests", {}, () =>
+              decline.mutate(page.item.app_id, {
+                onSuccess: () => notify.saved(t("page.declined")),
+                onError: notify.error,
+              }),
+            )
           }
         >
           {t("page.decline")}

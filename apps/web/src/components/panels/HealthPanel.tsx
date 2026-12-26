@@ -25,6 +25,7 @@ import {
 import { errorMessage } from "@/lib/errors";
 import { rich } from "@/lib/rich";
 import { useUi } from "@/lib/store";
+import { useSure } from "@/lib/useSure";
 import { BlockedNote } from "../run/BlockedNote";
 import { PanelSkeleton, useNotify } from "./ui";
 
@@ -207,6 +208,7 @@ export default function HealthPanel() {
   const health = useHealth();
   const admin = useCan("server");
   const diagnostics = useDiagnostics();
+  const sure = useSure();
   const rotate = useRotateVaultKeys();
   const openSettings = useUi((s) => s.openSettings);
   const notify = useNotify();
@@ -326,7 +328,11 @@ export default function HealthPanel() {
                         size="compact-xs"
                         variant="default"
                         loading={rotate.isPending}
-                        onClick={() => rotate.mutate(undefined, { onError: notify.error })}
+                        onClick={() =>
+                          void sure("vaultKeys", {}, () =>
+                            rotate.mutate(undefined, { onError: notify.error }),
+                          )
+                        }
                       >
                         {t("checks.vault_keys.action")}
                       </Button>

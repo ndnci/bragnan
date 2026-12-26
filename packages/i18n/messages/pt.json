@@ -398,7 +398,6 @@
       "keyHint": "Chave a terminar em {hint}",
       "noKey": "Sem chave",
       "delete": "Remover",
-      "confirmDelete": "Clique novamente para remover",
       "readOnly": "Gerido por um administrador.",
       "managedBadge": "Incluído",
       "managed": "Vem com a sua hospedagem: não há nada para configurar.",
@@ -509,7 +508,6 @@
           "signInAgain": "Iniciar sessão novamente",
           "signInAgainWhy": "A OpenAI já não aceita este início de sessão, ou o plano não foi permitido. Inicie sessão novamente para continuar a utilizar o seu plano.",
           "disconnect": "Desligar",
-          "confirmDisconnect": "Clique novamente para desligar",
           "using": "A utilizar o plano ChatGPT: as respostas contam para os limites do seu plano."
         },
         "welcome": {
@@ -2431,6 +2429,15 @@
         "way_out": "A via de saída escolhida para as APIs não deixou passar nada. Verifique-a, ou desligue-a, em Vias de saída.",
         "address_refused": "Esta API recusa o endereço do servidor. Uma via de saída pode ajudar: escolha uma para as APIs em Vias de saída."
       }
+    },
+    "media": {
+      "video": "Vídeo em {name}",
+      "sound": "Para ouvir em {name}",
+      "link": "Em {name}",
+      "play": "Reproduzir aqui",
+      "stop": "Fechar o reprodutor",
+      "open": "Abrir em {name}",
+      "before": "Nada é pedido a {name} até que pressione “{play}”. Ele então recebe o seu endereço e o deste Bragnan."
     }
   },
   "memory": {
@@ -2904,7 +2911,6 @@
       "unarchive": "Restaurar",
       "archived": "arquivada",
       "delete": "Eliminar {name}",
-      "confirmDelete": "Eliminar a lista",
       "new": "Nova lista",
       "kindsInfo": {
         "list": "Uma lista simples de tarefas que vão juntas.",
@@ -11015,6 +11021,11 @@
         "about": "Chaves públicas dos publicadores. Aplicações assinadas com uma delas são marcadas como confiáveis.",
         "example": "base64 public key"
       },
+      "video_sites": {
+        "name": "Servidores PeerTube",
+        "about": "Os vídeos desses servidores são reproduzidos dentro de uma resposta, após um clique. Qualquer outro vídeo do PeerTube permanece como link. Nomeie apenas servidores em que confia: a página deles aparece lá.",
+        "example": "video.example.org"
+      },
       "update_channel": {
         "name": "Versões oferecidas",
         "about": "As versões beta chegam mais cedo e ainda podem ter problemas.",
@@ -11284,6 +11295,12 @@
         "about": "Um botão ao lado de cada resposta cria um link que mostra uma cópia dela, ou da sua conversa inteira, para qualquer pessoa que tenha o link, sem precisar de uma conta. Requer uma função que permita partilhar por link.",
         "value_on": "Ativado: pessoas cuja função permite podem criar links",
         "value_off": "Desativado: nenhum link é criado, e os já existentes não abrem nada"
+      },
+      "feature_outside_media": {
+        "name": "Vídeos e sons de outros sites",
+        "about": "Um link para YouTube, Vimeo, Dailymotion, SoundCloud ou Spotify é reproduzido dentro da resposta. Nada é solicitado ao site antes de a pessoa pressionar “Reproduzir aqui”; em seguida, ele recebe o endereço da pessoa. O PeerTube também funciona, nos servidores nomeados em Rede e confiança.",
+        "value_on": "Ativado: esse link tem um botão “Reproduzir aqui”",
+        "value_off": "Desativado: esse link permanece como link"
       },
       "feature_read_scans": {
         "name": "Leitura de digitalizações e fotos",
@@ -12471,6 +12488,248 @@
     "about": "A sua mensagem, a resposta e as etapas são eliminadas permanentemente. O que o pedido criou, como ficheiros ou tarefas, e o que me lembro dele permanecem.",
     "working": "Pare-o antes de o eliminar.",
     "deleted": "O pedido foi eliminado."
+  },
+  "confirms": {
+    "answerLink": {
+      "title": "Parar este link?",
+      "what": "Ninguém pode mais abrir o que ele mostra, nem mesmo quem já o possui.",
+      "do": "Parar o link"
+    },
+    "apiToken": {
+      "title": "Revogar o token “{name}”?",
+      "what": "Os programas que o usam param de funcionar imediatamente. Não pode ser recuperado: você criaria outro.",
+      "do": "Revogar"
+    },
+    "appVersion": {
+      "title": "Remover a versão {version}?",
+      "what": "Ela é excluída deste Bragnan. Para oferecê-la novamente, você adicionaria seu pacote novamente.",
+      "do": "Remover"
+    },
+    "appRequests": {
+      "title": "Recusar estes pedidos?",
+      "what": "As pessoas que solicitaram este aplicativo são informadas.",
+      "do": "Recusar"
+    },
+    "appSecret": {
+      "title": "Limpar “{name}”?",
+      "what": "O valor que você forneceu é excluído e o aplicativo não pode mais usá-lo.",
+      "do": "Limpar"
+    },
+    "skill": {
+      "title": "Excluir “{name}”?",
+      "what": "Suas etapas e seus arquivos são excluídos, e o Bragnan não o segue mais.",
+      "do": "Excluir"
+    },
+    "signIn": {
+      "title": "Remover {name} em {site}?",
+      "what": "Esta automação não pode mais fazer login lá sozinha.",
+      "do": "Remover"
+    },
+    "browserSite": {
+      "title": "Esquecer {site}?",
+      "what": "Seu assistente é desconectado dele no navegador. Você faz login novamente na próxima vez.",
+      "do": "Esquecer"
+    },
+    "download": {
+      "title": "Parar a instalação de {name}?",
+      "what": "O que já foi baixado é excluído.",
+      "do": "Parar"
+    },
+    "fileVersion": {
+      "title": "Tornar a versão {n} atual?",
+      "what": "O arquivo volta ao que era naquela época. A versão de hoje permanece na lista.",
+      "do": "Tornar atual"
+    },
+    "fileLink": {
+      "title": "Revogar este link?",
+      "what": "Ninguém pode mais baixar o arquivo com ele, nem mesmo quem já o possui.",
+      "do": "Revogar"
+    },
+    "vaultKeys": {
+      "title": "Recriptografar o cofre agora?",
+      "what": "Cada segredo é criptografado novamente com a chave mestra mais recente, em segundo plano. Nada para de funcionar enquanto isso.",
+      "do": "Recriptografar"
+    },
+    "importing": {
+      "title": "Cancelar esta importação?",
+      "what": "O que foi enviado para ela é excluído e nada é importado.",
+      "do": "Cancelar a importação"
+    },
+    "memory": {
+      "title": "Esquecer esta memória?",
+      "what": "O Bragnan já não a conhece e ela não pode ser recuperada.",
+      "do": "Esquecer"
+    },
+    "document": {
+      "title": "Esquecer “{title}”?",
+      "what": "O seu texto e tudo o que o Bragnan aprendeu com ele são eliminados. Não podem ser recuperados.",
+      "do": "Esquecer"
+    },
+    "topic": {
+      "title": "Esquecer o tópico “{name}”?",
+      "what": "As suas memórias e os seus documentos são eliminados com ele e não podem ser recuperados. As suas mensagens permanecem.",
+      "do": "Esquecer"
+    },
+    "correction": {
+      "title": "Esquecer esta correção?",
+      "what": "O Bragnan já não a tem em consideração. O que corrigiu permanece como está.",
+      "do": "Esquecer"
+    },
+    "planSignIn": {
+      "title": "Desligar do Bragnan “{name}”?",
+      "what": "Os seus modelos já não podem responder aqui até que faça login novamente.",
+      "do": "Desligar do Bragnan"
+    },
+    "modelService": {
+      "title": "Remover “{name}”?",
+      "what": "A sua chave é eliminada e os seus modelos já não podem responder. O que os usava continua com o seu próximo modelo.",
+      "do": "Remover"
+    },
+    "pushDevice": {
+      "title": "Remover {name}?",
+      "what": "Já não recebe as suas notificações. Para voltar a recebê-las, ative-as a partir desse dispositivo.",
+      "do": "Remover"
+    },
+    "passkey": {
+      "title": "Remover a chave de acesso “{name}”?",
+      "what": "Já não pode fazer login no Bragnan com ela.",
+      "do": "Remover"
+    },
+    "invitationToMe": {
+      "title": "Recusar o convite para {place}?",
+      "what": "Para entrar mais tarde, teria de ser convidado novamente.",
+      "do": "Recusar"
+    },
+    "leaving": {
+      "title": "Sair de {place}?",
+      "what": "Já não vê o que é partilhado lá. Para voltar, teria de ser convidado novamente.",
+      "do": "Sair"
+    },
+    "member": {
+      "title": "Remover {name}?",
+      "what": "Já não têm acesso a {place}.",
+      "do": "Remover"
+    },
+    "invitation": {
+      "title": "Revogar este convite?",
+      "what": "O seu link já não funciona.",
+      "do": "Revogar"
+    },
+    "permission": {
+      "title": "Retirar “{action}”?",
+      "what": "O Bragnan pergunta-lhe novamente antes de fazer isto.",
+      "do": "Retirar"
+    },
+    "session": {
+      "title": "Sair deste dispositivo?",
+      "what": "Quem o usar terá de fazer login novamente.",
+      "do": "Sair"
+    },
+    "signOn": {
+      "title": "Desvincular esta conta?",
+      "what": "Já não poderá iniciar sessão no Bragnan com ela.",
+      "do": "Desvincular"
+    },
+    "taskList": {
+      "title": "Eliminar a lista “{name}”?",
+      "what": "As suas tarefas voltam para a caixa de entrada. A lista não pode ser recuperada.",
+      "do": "Eliminar a lista"
+    },
+    "taskLabel": {
+      "title": "Eliminar o rótulo “{name}”?",
+      "what": "Ele é removido de todas as tarefas que o possuem. As tarefas permanecem.",
+      "do": "Eliminar o rótulo"
+    },
+    "taskDependency": {
+      "title": "Parar de esperar por “{title}”?",
+      "what": "Esta tarefa pode começar sem ele. A outra tarefa permanece.",
+      "do": "Parar de esperar"
+    },
+    "taskLink": {
+      "title": "Remover o link “{title}”?",
+      "what": "Apenas o link desaparece. O que ele leva permanece.",
+      "do": "Remover"
+    },
+    "taskReminder": {
+      "title": "Remover este lembrete?",
+      "what": "Já não será lembrado desta tarefa naquele horário.",
+      "do": "Remover"
+    },
+    "training": {
+      "title": "Parar “{name}” agora?",
+      "what": "Termina onde está, e o tempo já gasto nele é perdido.",
+      "do": "Parar"
+    },
+    "platform": {
+      "title": "Desligar do {name}?",
+      "what": "O Bragnan já não pode atualizar-se a partir daqui até que o ligue novamente.",
+      "do": "Desligar"
+    },
+    "virtualCard": {
+      "title": "Fechar o cartão para {merchant}?",
+      "what": "Ele está fechado para sempre: nenhum pagamento passa mais por ele.",
+      "do": "Fechar o cartão"
+    },
+    "secretShare": {
+      "title": "Parar de partilhar com {name}?",
+      "what": "Eles já não veem este item. Se o copiaram, altere-o no serviço para o qual ele é.",
+      "do": "Parar de partilhar"
+    },
+    "purchaseRule": {
+      "title": "Remover a regra para {merchant}?",
+      "what": "O Bragnan pergunta novamente antes de comprar lá.",
+      "do": "Remover"
+    },
+    "budget": {
+      "title": "Eliminar este orçamento?",
+      "what": "Os gastos já não são limitados nem monitorizados por ele.",
+      "do": "Eliminar"
+    },
+    "price": {
+      "title": "Eliminar o preço de {model}?",
+      "what": "O custo das suas próximas respostas é contado com o preço conhecido, quando houver um.",
+      "do": "Eliminar"
+    },
+    "kit": {
+      "title": "Instalar {name}?",
+      "what": "{download} são transferidos e ocupam {disk} neste servidor.",
+      "do": "Instalar"
+    },
+    "localModel": {
+      "title": "Transferir {name}?",
+      "what": "{size} são transferidos e ocupam o mesmo espaço neste servidor.",
+      "do": "Transferir"
+    },
+    "sandboxOn": {
+      "title": "Ativar “{name}”?",
+      "what": "Está ativado para todos aqui, de uma vez.",
+      "do": "Ativar"
+    },
+    "sandboxOff": {
+      "title": "Desativar “{name}”?",
+      "what": "Está desativado para todos aqui, de uma vez. O que está a usar agora pode falhar.",
+      "do": "Desativar"
+    },
+    "modelsPartOn": {
+      "title": "Instalar os modelos locais?",
+      "what": "{platform} implementa Bragnan novamente com esta parte e reinicia-o.",
+      "do": "Instalar"
+    },
+    "modelsPartOff": {
+      "title": "Desinstalar os modelos locais?",
+      "what": "{platform} implementa Bragnan novamente sem esta parte e reinicia-o. Os modelos deste servidor já não podem responder.",
+      "do": "Desinstalar"
+    },
+    "ownAddress": {
+      "title": "Desativar este endereço?",
+      "what": "Bragnan já não responde em {address}.",
+      "do": "Desativar"
+    },
+    "lateWork": {
+      "title": "Parar isto agora?",
+      "what": "Termina onde está. O que não foi concluído perde-se.",
+      "do": "Parar"
+    }
   },
   "brief": {
     "title": "Resumo matinal",

@@ -52,6 +52,7 @@ export const OPTION_CARDS = {
     "private_ssh",
   ],
   trusted: ["app_registries", "app_publishers"],
+  videos: ["video_sites"],
   proxies: ["trusted_proxies"],
   updates: ["update_channel", "auto_updates"],
   installCount: ["install_count"],
@@ -65,6 +66,7 @@ export const OPTION_CARDS = {
     "feature_morning_brief",
     "feature_read_scans",
     "feature_office_files",
+    "feature_outside_media",
   ],
   // Shown by SandboxLimits and SandboxBrowsers, with what the server recommends.
   sandbox: [

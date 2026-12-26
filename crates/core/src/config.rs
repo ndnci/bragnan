@@ -357,6 +357,8 @@ pub struct Config {
     pub features: crate::features::On,
     /// Whether people may choose how much a request thinks (`BRAGNAN_THINKING_CHOICE`, `on` or `off`).
     pub thinking_choice: bool,
+    /// The PeerTube servers whose videos play in an answer (`BRAGNAN_VIDEO_SITES`, comma-separated, ADR-0180).
+    pub video_sites: Vec<String>,
     /// What one request may use (`BRAGNAN_REQUEST_*`), and a deep research (`BRAGNAN_RESEARCH_*`).
     pub requests: RequestLimits,
     /// Where to read the signed release manifest (`BRAGNAN_UPDATE_MANIFEST_URL`); `None`: update
@@ -1556,6 +1558,21 @@ impl Config {
                 });
             }
         };
+        let mut video_sites: Vec<String> = Vec::new();
+        for site in get("BRAGNAN_VIDEO_SITES")
+            .unwrap_or_default()
+            .split(',')
+            .map(str::trim)
+            .filter(|s| !s.is_empty())
+        {
+            let site = crate::hostname::normalize(site).map_err(|_| ConfigError::Invalid {
+                key: "BRAGNAN_VIDEO_SITES",
+                reason: "must be names of servers, such as video.example.org".into(),
+            })?;
+            if !video_sites.contains(&site) {
+                video_sites.push(site);
+            }
+        }
         let usage_detail_days: u32 = parse_or(&get, "BRAGNAN_USAGE_DETAIL_DAYS", 90)?;
         if usage_detail_days < 62 {
             return Err(ConfigError::Invalid {
@@ -1868,6 +1885,7 @@ impl Config {
             wake_phrase,
             features,
             thinking_choice,
+            video_sites,
             requests: RequestLimits::from_env(&get)?,
             updates,
             auto_updates,
@@ -5251,6 +5269,33 @@ mod tests {
         ]);
         assert!(catalog_from(&local, Mode::Production, built).is_err());
         assert!(catalog_from(&local, Mode::Test, built).unwrap().is_some());
+    }
+
+    #[test]
+    fn servers_of_videos_are_names_and_nothing_else() {
+        let sites = |text: &str| {
+            cfg(&[
+                ("BRAGNAN_PUBLIC_URL", "https://bragnan.example"),
+                ("DATABASE_URL", "postgres://x"),
+                ("BRAGNAN_VIDEO_SITES", text),
+            ])
+            .map(|c| c.video_sites)
+        };
+        assert!(sites("").expect("none").is_empty());
+        assert_eq!(
+            sites("Video.example, https://tube.example/,video.example").expect("valid"),
+            ["video.example", "tube.example"]
+        );
+        for bad in [
+            "video.example/w",
+            "video.example:9000",
+            "*.example",
+            "10.0.0.1",
+            "localhost",
+            "a.example; script-src *",
+        ] {
+            assert!(sites(bad).is_err(), "{bad}");
+        }
     }
 
     #[test]
