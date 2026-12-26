@@ -47,8 +47,8 @@ describe("the menu around the sphere", () => {
   it("keeps its items apart, or says the circle is too small for them", () => {
     // Twelve items of 80 px: a chord of 2 r sin(15°) needs a radius of about 155 px.
     expect(ringFits(178, 12, 80)).toBe(true);
-    // Every place of the menu, in a window 720 px high (RadialMenu.tsx).
-    expect(ringFits(178, menuItems.length, 78)).toBe(true);
+    // Every place of the menu, in a window 720 px high: 376 px are left there for its area (RadialMenu.tsx).
+    expect(ringFits(376 * 0.445, menuItems.length, 74)).toBe(true);
     expect(ringFits(98, 12, 80)).toBe(false);
     expect(ringFits(115, 12, 58)).toBe(true);
     expect(ringFits(10, 1, 80)).toBe(true);
