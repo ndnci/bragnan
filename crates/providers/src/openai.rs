@@ -12,6 +12,7 @@ use crate::catalog::KeyTest;
 use crate::http::{self, Decoder, SHORT_TIMEOUT};
 use crate::media::{self, Wire};
 use crate::prompt::{in_tool_loop, lay_out};
+use crate::responses::{self, By, ResponsesDecoder};
 use crate::thinking::Level;
 use crate::{
     BoxFuture, ChatEvent, ChatProvider, ChatRequest, ChatStream, CreateRequest, EmbedRequest, Embeddings,
@@ -64,6 +65,13 @@ impl OpenAiCompatible {
             headers: self.headers()?,
             key: &self.key,
         })
+    }
+
+    /// OpenAI itself, with a key: its newest models take tools through its Responses API only. An address of
+    /// somebody else that this kind was given speaks the older one, as every compatible server does.
+    fn responds(&self) -> bool {
+        let host = self.endpoint.base.host_str().unwrap_or_default();
+        self.kind == ProviderKind::Openai && (host == "openai.com" || host.ends_with(".openai.com"))
     }
 
     /// The lists of models a service keeps apart from the others.
@@ -420,6 +428,22 @@ impl ChatProvider for OpenAiCompatible {
 
     fn chat(&self, req: ChatRequest) -> BoxFuture<'_, Result<ChatStream, ProviderError>> {
         Box::pin(async move {
+            if self.responds() {
+                let answer = http::stream_sse(
+                    &self.endpoint,
+                    self.endpoint.join("responses")?,
+                    self.headers()?,
+                    responses::body(&req, By::Key),
+                    self.key.clone(),
+                    Box::new(ResponsesDecoder::new(By::Key)),
+                )
+                .await;
+                match answer {
+                    // An old model that only has the older API: OpenAI names it.
+                    Err(e) if e.message.contains("v1/chat/completions") => {}
+                    other => return other,
+                }
+            }
             let url = self.endpoint.join("chat/completions")?;
             let headers = self.chat_headers(&req)?;
             let send = |body: Value| {
