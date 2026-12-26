@@ -1,16 +1,10 @@
 "use client";
 
 import { Alert, Badge, Button, Switch, TextInput } from "@mantine/core";
-import {
-  IconAlertTriangle,
-  IconDatabaseExport,
-  IconDownload,
-  IconPower,
-  IconRefresh,
-  IconTrash,
-} from "@tabler/icons-react";
+import { IconDatabaseExport, IconDownload, IconPower, IconRefresh, IconTrash } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
+import { Notice } from "@/components/Notice";
 import { DisabledReason, InfoBadge, SubmitButton } from "@/components/Explain";
 import { FormActions, FormModal } from "@/components/FormModal";
 import {
@@ -296,12 +290,11 @@ function Backups({
           <p className="m-0">{t(b.by_host ? "byHostNone" : "never")}</p>
         )}
         {b.failed_at && (
-          <p className="m-0 flex items-start gap-2">
-            <IconAlertTriangle size={16} className="mt-0.5 shrink-0 text-warn" aria-hidden="true" />
+          <Notice tone="warn">
             {t("failed", {
               time: format.dateTime(new Date(b.failed_at), { dateStyle: "medium", timeStyle: "short" }),
             })}
-          </p>
+          </Notice>
         )}
         {!manager && (
           <div className="flex flex-wrap items-center gap-2 text-muted">

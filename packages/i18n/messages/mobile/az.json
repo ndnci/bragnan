@@ -297,6 +297,21 @@
     "refusedKey": "API bu açarı rədd etdi.",
     "notReached": "Qoşulmaq mümkün olmadı. Sayt səbəbini göstərir və düzəltməyə imkan verir."
   },
+  "mcp": {
+    "title": "{name} alətlərini birləşdirsin?",
+    "address": "Ünvan: {url}",
+    "outside": "Köməkçiniz xaricdən, məsələn, veb səhifədən bir şey oxudu. Birləşdirməzdən əvvəl bunun xidmətin öz ünvanı olduğundan əmin olun.",
+    "token": "Giriş tokeni",
+    "tokenKept": "Sınanır, sonra şifrələnmiş şəkildə saxlanılır. Köməkçi onu heç vaxt görmür.",
+    "connect": "Birləşdir",
+    "decline": "Rədd et",
+    "onSite": "Saytda aç",
+    "connected": "{name} birləşdirildi",
+    "declined": "Bu server rədd edildi və ya sonradan silindi.",
+    "signIn": "Bu server sizdən daxil olmağı xahiş edir: onu yeni açılmış saytda birləşdirin.",
+    "refusedToken": "Server bu tokeni rədd etdi.",
+    "notReached": "Birləşdirilə bilmədi. Sayt səbəbini izah edir."
+  },
   "approval": {
     "title": "İcazə ver: {title}?",
     "allow": "İcazə ver",

@@ -1795,6 +1795,7 @@
       "private": "Une conversation privée n’est pas partagée : rien de ce qu’elle contient n’est destiné à rester.",
       "no_answer": "Il n’y a pas encore de réponse à partager.",
       "too_many_links": "Vous avez déjà de nombreux liens. Arrêtez d’abord celui dont vous n’avez plus besoin.",
+      "already_connected": "Ce serveur est déjà connecté.",
       "feature_off": "C’est désactivé ici. Un administrateur peut l’activer dans Administration, Fonctionnalités.",
       "someone_else": "Cette tâche appartient à quelqu’un d’autre."
     },
@@ -7594,7 +7595,9 @@
       "required": "Ce serveur vous demande de vous connecter. Vous irez sur sa page de connexion puis reviendrez ici.",
       "button": "Se connecter",
       "again": "Se reconnecter",
-      "needed": "Ce serveur demande que vous vous connectiez."
+      "needed": "Ce serveur demande que vous vous connectiez.",
+      "offered": "Ce serveur fonctionne sans compte. Connectez-vous pour utiliser les outils qui en nécessitent un, comme ceux concernant votre propre compte.",
+      "later": "Plus tard"
     },
     "kind": "Type de serveur",
     "kindHttp": "Adresse",
@@ -7637,7 +7640,18 @@
     "programInfo": "Ce serveur est un programme exécuté ici, dans le bac à sable, et non une adresse sur le web.",
     "internetInfo": "Ce programme peut accéder aux sites que l’administrateur autorise.",
     "envMax": "Un programme peut avoir {$programVariables} variables au maximum.",
-    "networkOff": "Un administrateur a désactivé l’accès à internet des programmes."
+    "networkOff": "Un administrateur a désactivé l’accès à internet des programmes.",
+    "proposed": {
+      "title": "En attente de votre décision",
+      "intro": "Votre assistant vous propose ces serveurs. Rien ne leur est envoyé avant que vous ne les connectiez.",
+      "connect": "Connecter",
+      "decline": "Refuser",
+      "connected": "{name} est connecté",
+      "declined": "Ce serveur a été refusé ou supprimé depuis.",
+      "open": "Ouvrir",
+      "outside": "Votre assistant vient de lire quelque chose à l’extérieur, comme une page web. Assurez-vous qu’il s’agit de l’adresse propre du service avant de le connecter.",
+      "token": "Jeton d’accès de {name}"
+    }
   },
   "oauth": {
     "title": "Comptes connectés",
@@ -8376,6 +8390,7 @@
       "thinking": "Son raisonnement",
       "steps": "{count, plural, one {# étape} other {# étapes}}",
       "stepFailed": "échec",
+      "stepFailedInfo": "Cette étape a répondu par une erreur.",
       "stepCut": "Trop long pour être affiché en entier : la suite est dans l’archive d’origine.",
       "attachmentAt": "Ce fichier se trouvait à {path}. Il n’a pas été importé.",
       "attachmentMissing": "L’archive ne contient que le nom de ce fichier."
@@ -10146,6 +10161,11 @@
       "api_connect": "Proposer une API à connecter",
       "api_update": "Modifier une API connectée",
       "api_remove": "Supprimer une API connectée",
+      "list_mcp_servers": "Lister les serveurs MCP",
+      "connect_mcp_server": "Proposer un serveur MCP à connecter",
+      "update_mcp_server": "Modifier un serveur MCP",
+      "check_mcp_server": "Vérifier un serveur MCP",
+      "remove_mcp_server": "Supprimer un serveur MCP",
       "workshop_files": "Fichiers de l’atelier",
       "workshop_install": "Installer un logiciel dans l’atelier",
       "workshop_manage": "Gérer l’atelier",
@@ -10276,6 +10296,11 @@
       "api_connect": "Prépare la connexion avec un nouveau service, pour que vous l’approuviez.",
       "api_update": "Renomme une connexion, l’active ou la désactive, ou propose une autre adresse pour celle-ci.",
       "api_remove": "Oublie un service que vous avez connecté.",
+      "list_mcp_servers": "Indique quels serveurs MCP sont connectés et si chacun fonctionne.",
+      "connect_mcp_server": "Prépare la connexion avec un service qui parle MCP, pour que vous l’approuviez.",
+      "update_mcp_server": "Renomme un serveur MCP, ou l’active ou le désactive.",
+      "check_mcp_server": "Contacte à nouveau un serveur MCP et indique s’il fonctionne.",
+      "remove_mcp_server": "Oublie un serveur MCP que vous avez connecté.",
       "workshop_files": "Copie des fichiers entre vos Fichiers et votre atelier.",
       "workshop_install": "Installe un logiciel dans votre atelier, où il reste.",
       "workshop_manage": "Affiche ce qui est installé dans votre atelier, désinstalle, sauvegarde ou restaure.",
@@ -10406,6 +10431,11 @@
       "api_connect": "Enregistre l’adresse d’un service et comment s’y connecter, puis laisse la décision dans Mon Bragnan, API. Rien n’est contacté et aucune clé n’est utilisée avant votre approbation. Vous choisissez vous-même la clé ; l’assistant ne la demande jamais dans la conversation.",
       "api_update": "Renomme une connexion, la désactive ou la réactive, ou note ce que le service peut faire. Une autre adresse, une autre méthode de connexion ou le droit de modifier des choses n’est qu’une proposition : elle vous attend dans Mon Bragnan, API.",
       "api_remove": "Supprime la connexion avec un service, après vous avoir demandé. La clé reste dans votre coffre, et rien n’est supprimé chez le service lui-même.",
+      "list_mcp_servers": "Liste les serveurs MCP que vous avez connectés, si chacun fonctionne et combien de ses outils l’assistant possède. Il n’en contacte aucun.",
+      "connect_mcp_server": "Note l’adresse d’un serveur et pourquoi il serait utile, puis vous laisse la décision, sous la réponse ou dans Mon Bragnan, serveurs MCP. Rien n’y est envoyé avant que vous ne le connectiez. Vous vous connectez vous-même au service ou saisissez vous-même son jeton ; l’assistant ne le voit jamais.",
+      "update_mcp_server": "Renomme un serveur que vous avez connecté, ou le désactive ou le réactive. Il ne peut pas modifier son adresse, son jeton ni quels outils sont utilisés.",
+      "check_mcp_server": "Contacte un serveur que vous avez connecté avec l’identifiant que vous lui avez donné, et note s’il fonctionne. Si le serveur a modifié ses outils, les nouveaux attendent que vous les acceptiez.",
+      "remove_mcp_server": "Supprime un serveur que vous avez connecté, après vous avoir demandé, avec son jeton ou son identifiant. Rien n’est supprimé sur le service lui-même.",
       "workshop_files": "Copie un de vos fichiers dans votre atelier pour que les logiciels qui s’y trouvent puissent travailler dessus, enregistre un résultat de l’atelier dans vos Fichiers, ou liste le contenu de l’atelier. Vos Fichiers ne sont jamais ouverts à l’atelier dans leur ensemble : chaque fichier est copié par son nom, jusqu’à {$workshopCopyMb} Mo. Il ne demande pas votre accord au préalable.",
       "workshop_install": "Installe des outils et bibliothèques depuis PyPI (Python), npm (Node.js) ou conda-forge (programmes comme ffmpeg ou pandoc) dans votre atelier, où ils restent pour la prochaine fois. Il demande votre accord au préalable, avec les noms exacts : n’importe qui peut publier un paquet dans ces dépôts. Rien n’est installé sur le serveur lui-même, rien ne s’exécute en tant qu’administrateur, et l’installation n’accède qu’à ces dépôts. L’atelier est sauvegardé avant, pour pouvoir revenir en arrière.",
       "workshop_manage": "Affiche ce qui est installé dans votre atelier et l’espace qu’il occupe, désinstalle un logiciel et sauvegarde l’atelier (les trois dernières sauvegardes sont conservées) sans demander. La restauration de l’état antérieur demande votre accord : ce qui a été fait depuis est perdu. La vidange de l’atelier demande votre accord à chaque fois : tout ce qu’il contient est définitivement supprimé, y compris ses copies sauvegardées.",

@@ -10,7 +10,7 @@ import { unwrap } from "@bragnan/sdk";
 import { closeNote, useChoices } from "@/phone";
 import { useApi } from "@/state";
 import { Icon } from "./icons";
-import { Button, Card, Note } from "./kit";
+import { Button, Card, Note, Notice } from "./kit";
 import { PickList } from "./Pick";
 import { Sheet } from "./Sheet";
 import { useTheme } from "./theme";
@@ -85,7 +85,7 @@ export function TopicNote({
           <Icon name="close" color={theme.muted} size={16} />
         </Pressable>
       </View>
-      {error && <Note tone="danger">{tc("error")}</Note>}
+      {error && <Notice tone="danger">{tc("error")}</Notice>}
       <View style={styles.ways}>
         <Button
           small

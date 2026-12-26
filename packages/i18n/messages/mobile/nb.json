@@ -297,6 +297,21 @@
     "refusedKey": "API-en avviste denne nøkkelen.",
     "notReached": "Den kunne ikke kobles til. Nettstedet sier hvorfor, og lar deg rette det."
   },
+  "mcp": {
+    "title": "Koble til verktøyene til {name}?",
+    "address": "Adresse: {url}",
+    "outside": "Assistenten din har nettopp lest noe utenfra, for eksempel en nettside. Forsikre deg om at dette er tjenestens egen adresse før du kobler til.",
+    "token": "Tilgangstoken",
+    "tokenKept": "Det prøves, deretter lagres det kryptert. Assistenten ser det aldri.",
+    "connect": "Koble til",
+    "decline": "Avslå",
+    "onSite": "Åpne på nettstedet",
+    "connected": "{name} er tilkoblet",
+    "declined": "Denne serveren ble avslått, eller fjernet siden.",
+    "signIn": "Denne serveren ber deg logge inn: koble til på nettstedet, som nettopp har åpnet seg.",
+    "refusedToken": "Serveren avviste dette tokenet.",
+    "notReached": "Det kunne ikke kobles til. Nettstedet forklarer hvorfor."
+  },
   "approval": {
     "title": "Tillat: {title}?",
     "allow": "Tillat",

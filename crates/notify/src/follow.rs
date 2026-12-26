@@ -19,6 +19,7 @@ pub enum Follow {
 pub const KINDS: &[(&str, Follow)] = &[
     ("app.notification", Follow::Opened),
     ("approval.api", Follow::Settled),
+    ("approval.mcp", Follow::Settled),
     ("approval.requested", Follow::Settled),
     ("apps.new_version", Follow::Opened),
     ("apps.publication_settled", Follow::Opened),

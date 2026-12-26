@@ -18,6 +18,11 @@ lists its tools.
   accepts the new definitions.
 - A server or any of its tools can be turned off. Every call appears in Activity.
 
+**From the conversation.** Ask the assistant to connect a service that has an MCP server. It proposes it: a
+card under its answer shows the address and why. **Connect** takes you to the service's sign-in, or asks for
+its token when it wants one; nothing is sent to the address before that. The assistant has the tools from your
+next message. It can also check a server, rename it, turn it off, and remove it after asking. Design: ADR-0185.
+
 **Private servers.** Addresses must be public `https` by default. To let people add a server on
 your network, list its origin (`scheme://host:port`) in **Administration → Network and trust**, one per
 line, or in `BRAGNAN_MCP_PRIVATE`, comma-separated, in the environment of **both the API and the
@@ -34,8 +39,15 @@ Cloud metadata addresses stay blocked whatever this says.
 back to Bragnan, which finds the server's authorization server, registers itself there and keeps
 the tokens encrypted, renewing them by itself (docs/operations/oauth.md, ADR-0024). The
 authorization server's addresses follow the same rule as the server: public `https`, or an origin
-listed in `BRAGNAN_MCP_PRIVATE`. A server that offers no sign-in Bragnan can use (no PKCE, no
-dynamic registration) takes an access token instead.
+listed in `BRAGNAN_MCP_PRIVATE`. A server that offers no sign-in Bragnan can use (no PKCE, no way to
+register) takes an access token instead.
+
+Some servers work without an account and need one for part of their tools. Bragnan then adds the server and
+offers **Sign in** beside it. For a server added before version 0.14, press **Check** once to see it.
+
+Bragnan registers itself (dynamic client registration). Servers that instead read a client's own document
+(client ID metadata document) are given `<public address>/api/v1/oauth/client.json`: this needs an instance
+with a public `https` address that the service can reach.
 
 ## Servers that run as a program (stdio)
 
