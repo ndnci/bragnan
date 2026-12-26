@@ -46,6 +46,7 @@ pub const KINDS: &[(&str, Follow)] = &[
     ("instance.limit_reached", Follow::Opened),
     ("instance.sandbox_limits", Follow::Opened),
     ("instance.sandbox_off", Follow::Opened),
+    ("instance.security", Follow::Opened),
     ("instance.setting_request", Follow::Settled),
     ("instance.setting_settled", Follow::Opened),
     ("instance.slow_request", Follow::Opened),

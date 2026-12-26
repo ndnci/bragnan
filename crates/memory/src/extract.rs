@@ -323,7 +323,8 @@ pub fn extract(kind: Kind, bytes: &[u8]) -> Result<Extracted, ExtractError> {
             json!({ "format": "xlsx" }),
         ),
     };
-    let (text, truncated) = clean(&raw);
+    // What nobody sees in a file is not given to the assistant either (ADR-0196).
+    let (text, truncated) = clean(&bragnan_core::hidden::seen(&raw).text);
     if text.is_empty() {
         return Err(ExtractError::Empty);
     }

@@ -58,6 +58,7 @@
     "people.birthdays": 60,
     "robot.step": 600,
     "sandbox.build_image": 3600,
+    "security.check": 60,
     "server.backup.nightly": 60,
     "server.disk": 180,
     "tables.import": 900,

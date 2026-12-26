@@ -146,6 +146,7 @@ pub async fn call(
                     is_error: false,
                     subject: None,
                     blocked: None,
+                    trap: None,
                 },
             )
         }
@@ -156,6 +157,7 @@ pub async fn call(
                 content: e.told(),
                 is_error: true,
                 blocked: None,
+                trap: None,
                 subject: e.into_subject(),
             },
         ),
@@ -167,6 +169,7 @@ pub async fn call(
                 is_error: true,
                 subject: None,
                 blocked: None,
+                trap: None,
             },
         ),
         Err(_) => (
@@ -178,6 +181,7 @@ pub async fn call(
                 is_error: true,
                 subject: None,
                 blocked: None,
+                trap: None,
             },
         ),
     };

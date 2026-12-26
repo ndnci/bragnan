@@ -68,6 +68,11 @@ pub fn router(state: AppState) -> Router {
         .route("/health", get(routes::health_center::report))
         .route("/admin/diagnostics", get(routes::health_center::diagnostics))
         .route("/admin/health/recheck", post(routes::health_center::recheck))
+        .route("/admin/health/checks/{id}", put(routes::health_center::accept))
+        .route(
+            "/health/own-access/close",
+            post(routes::health_center::close_idle_access),
+        )
         .route(
             "/admin/vault/rotate",
             post(routes::health_center::rotate_vault_keys),

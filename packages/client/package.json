@@ -10,6 +10,7 @@
     "./highlight": "./src/highlight.ts",
     "./acts": "./src/acts.ts",
     "./blocks": "./src/blocks.ts",
+    "./run": "./src/run.ts",
     "./formula": "./src/formula.ts",
     "./measure": "./src/measure.ts",
     "./views": "./src/views.ts",

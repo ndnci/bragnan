@@ -3,7 +3,7 @@
  * it means to do next. Three at once on a phone, the others a swipe away; they follow the request,
  * except while somebody is looking at others. A touch opens them in full, with what was done in each.
  */
-import { useEffect, useRef, useState, type ComponentRef } from "react";
+import { Fragment, useEffect, useRef, useState, type ComponentRef } from "react";
 import {
   Animated,
   Easing,
@@ -21,7 +21,7 @@ import type { RunStep } from "@bragnan/client";
 import { currentStage, isInner, type StageState } from "@bragnan/client/stages";
 import { useStill } from "@/presence/still";
 import { Icon, type IconName } from "../icons";
-import { Note } from "../kit";
+import { Note, Notice } from "../kit";
 import { Sheet } from "../Sheet";
 import { mix, useTheme, type Theme } from "../theme";
 import { useToolName } from "../toolName";
@@ -332,15 +332,15 @@ function Whole({
 function Done({ steps, alone }: { steps: readonly RunStep[]; alone?: string }) {
   const theme = useTheme();
   const toolName = useToolName();
+  const t = useTranslations("shared.run.trap");
   return steps.map((s) => {
     const name = toolName(s.tool, s.title);
     const said = [name !== alone && name, s.summary].filter(Boolean).join(" · ");
     return (
-      said !== "" && (
-        <Text key={s.id} style={[styles.small, { color: theme.muted }]}>
-          {said}
-        </Text>
-      )
+      <Fragment key={s.id}>
+        {said !== "" && <Text style={[styles.small, { color: theme.muted }]}>{said}</Text>}
+        {s.trap && <Notice>{t(s.trap)}</Notice>}
+      </Fragment>
     );
   });
 }

@@ -121,6 +121,16 @@ export const useLearnsFrom = (kind: CorrectionKind) => usePreference(`correction
 export const MEMORY_TIDY = ["propose", "apply", "off"] as const;
 export const useMemoryTidy = () => usePreference("memory_tidy", "propose");
 
+/** Where a weighty action that nobody is asked about is looked at once more (ADR-0195). */
+export const SECOND_OPINION = ["free", "always", "never"] as const;
+export const useSecondOpinion = () => usePreference("second_opinion", "free");
+
+/** Whether personal data is taken out of what is sent to models, and which words besides (ADR-0197). */
+export const useHidePersonal = () => usePreference("hide_personal", false);
+export const useHiddenWords = () => usePreference("hidden_words", NONE);
+/** What the server takes (`crates/core/src/personal.rs`). */
+export const HIDDEN_WORDS = { most: 100, shortest: 2, longest: 80 } as const;
+
 /** Whether Bragnan proposes better automations and repairs their programs (ADR-0194). */
 export const useAutomationCare = () => usePreference("automation_care", true);
 

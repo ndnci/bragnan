@@ -114,6 +114,13 @@ pub struct PreferencesDto {
     pub automation_care: bool,
     /// What the assistant does when it tidies their memory (ADR-0191): `propose`, `apply` or `off`.
     pub memory_tidy: String,
+    /// Where a weighty action that nobody is asked about is looked at once more (ADR-0195): `free` (where the
+    /// assistant acts without asking), `always` or `never`.
+    pub second_opinion: String,
+    /// Personal data is taken out of what is sent to every model that is not on their own network (ADR-0197).
+    pub hide_personal: bool,
+    /// What is hidden besides addresses and numbers, which are recognized: 100 words or groups of words at most.
+    pub hidden_words: Vec<String>,
     /// The rows of the avatar's menu that also have a button in the bar at the top: a place of the menu
     /// (`files`, `tasks`…), `theme`, `logout`, or `workspace:<id>`.
     pub header: Vec<String>,
@@ -212,6 +219,9 @@ impl From<Me> for MeDto {
                     tasks_alone: m.user.preferences.tasks_alone,
                     automation_care: m.user.preferences.automation_care,
                     memory_tidy: m.user.preferences.memory_tidy,
+                    second_opinion: m.user.preferences.second_opinion,
+                    hide_personal: m.user.preferences.hide_personal,
+                    hidden_words: m.user.preferences.hidden_words,
                     header: m.user.preferences.header,
                 },
                 avatar,
@@ -326,6 +336,10 @@ pub struct UpdatePreferencesRequest {
     pub tasks_alone: Option<bool>,
     pub automation_care: Option<bool>,
     pub memory_tidy: Option<String>,
+    pub second_opinion: Option<String>,
+    pub hide_personal: Option<bool>,
+    /// The whole list, empty for none; 2 to 80 characters each.
+    pub hidden_words: Option<Vec<String>>,
     /// The whole list, empty for none.
     pub header: Option<Vec<String>>,
 }
@@ -371,6 +385,9 @@ pub async fn update_me(
                 tasks_alone: p.tasks_alone,
                 automation_care: p.automation_care,
                 memory_tidy: p.memory_tidy,
+                second_opinion: p.second_opinion,
+                hide_personal: p.hide_personal,
+                hidden_words: p.hidden_words,
                 header: p.header,
             }),
         },

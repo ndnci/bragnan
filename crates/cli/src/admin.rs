@@ -288,6 +288,7 @@ fn mark(s: Status) -> &'static str {
     match s {
         Status::Ok => "✓",
         Status::Off => "·",
+        Status::Accepted => "=",
         Status::Unknown => "?",
         Status::Warning => "!",
         Status::Critical => "✗",
@@ -345,6 +346,27 @@ pub async fn install_settings(cfg: &Config, db: &Db, owner: bragnan_db::Scope) {
     }
 }
 
+/// What to do about how the instance is set up (ADR-0198).
+fn advice(check: &str) -> Option<&'static str> {
+    Some(match check {
+        "admins_sign_in" => {
+            "Some administrators sign in with a password alone: they add a second step in My Bragnan, Security."
+        }
+        "assistant_freedom" => {
+            "The assistant acts without asking for others, or no longer asks for what always does: Administration, Autonomy."
+        }
+        "sensitive_features" => {
+            "They open a way in or let something out: turn off those nobody uses in Administration, Features."
+        }
+        "new_accounts" => "Anybody can get an account here: set BRAGNAN_OIDC_CREATE_ACCOUNTS=false.",
+        "idle_accounts" => "Turn off the accounts of people who left: Administration, Members.",
+        "backup_secrecy" => {
+            "Whoever finds the file can read it: ./install.sh backup --age-recipient <your public key>."
+        }
+        _ => return None,
+    })
+}
+
 /// Runs the health center's instance checks. False when one of them is critical.
 pub async fn doctor(cfg: Config, db: Db) -> anyhow::Result<bool> {
     let ring = match bragnan_vault::Keyring::load(&cfg.master_key_file) {
@@ -361,9 +383,12 @@ pub async fn doctor(cfg: Config, db: Db) -> anyhow::Result<bool> {
             serde_json::Value::Object(m) if m.is_empty() => String::new(),
             f => format!("  {f}"),
         };
-        println!("{} {:<16} {:?}{facts}", mark(c.status), c.id, c.status);
+        println!("{} {:<18} {:?}{facts}", mark(c.status), c.id, c.status);
+        if let Some(advice) = advice(c.id).filter(|_| c.status == Status::Warning) {
+            println!("    {advice}");
+        }
     }
-    println!("(✓ ok, · off, ? cannot tell, ! warning, ✗ critical; details in Health)");
+    println!("(✓ ok, = left as it is, · off, ? cannot tell, ! warning, ✗ critical; details in Health)");
     Ok(!checks.iter().any(|c| c.status == Status::Critical))
 }
 

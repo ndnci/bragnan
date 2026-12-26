@@ -131,6 +131,7 @@ export function withInbox(
     status: "pending",
     can_remember: true,
     batch_id: id(1),
+    reason_detail: null,
     search_missing: false,
     reason: null,
     site: null,

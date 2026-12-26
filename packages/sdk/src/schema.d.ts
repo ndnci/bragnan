@@ -634,6 +634,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/health/checks/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Leaves a security check of the instance as it is, or takes that back (ADR-0198; administrators). It is shown again
+         *     when what it finds changes. `409` when there is nothing to accept.
+         */
+        put: operations["acceptHealthCheck"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/health/recheck": {
         parameters: {
             query?: never;
@@ -4587,6 +4607,23 @@ export interface paths {
         get: operations["healthReport"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/health/own-access/close": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Closes the caller's own API tokens and devices that nothing used for 90 days: what the check `own_access` counts. */
+        post: operations["closeIdleAccess"];
         delete?: never;
         options?: never;
         head?: never;
@@ -10397,6 +10434,11 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** @description What a check that needs care becomes. */
+        AcceptCheckRequest: {
+            /** @description Left as it is, on purpose; false takes it back. */
+            accepted: boolean;
+        };
         AcceptInvitation: {
             /** @description The whole name, from a client that does not know the two others: its first word is the first name. */
             display_name?: string | null;
@@ -11890,9 +11932,16 @@ export interface components {
              * @description `outside_content` when asked because the request had read outside content (a web page, an
              *     email, another service's answer) before this outgoing action, though the person's rules
              *     would have let it run; `unknown_address` when, after such content, it wants to open an address
-             *     that nobody gave it; absent when the tool's own rule asked.
+             *     that nobody gave it; `secret` when it would send a private key, the key of a service or the number of
+             *     a card; `trap` when the request met a text made to steer the assistant; `second_opinion` when another look
+             *     found that it does not fit what was asked; absent when the tool's own rule asked.
              */
             reason?: string | null;
+            /**
+             * @description For `secret`, what it would send: `private_key`, `key` or `card`. For `second_opinion`, what does not fit,
+             *     in the person's language; absent when no opinion could be given.
+             */
+            reason_detail?: string | null;
             /** @description `once`, `site`, `request`, `hour`, `day` or `always` once answered. */
             remember?: string | null;
             /** @description `low`, `sensitive` or `critical`. */
@@ -13253,6 +13302,13 @@ export interface components {
              * @description Where to keep it (the personal workspace by default).
              */
             workspace_id?: string | null;
+        };
+        /** @description How many were closed. */
+        ClosedAccessDto: {
+            /** Format: int64 */
+            devices: number;
+            /** Format: int64 */
+            tokens: number;
         };
         CodeOnPerformanceRequest: {
             enabled: boolean;
@@ -14810,11 +14866,15 @@ export interface components {
         /** @enum {string} */
         HealthCategory: "required" | "recommended" | "optional";
         HealthCheck: {
+            /** @description An administrator may leave it as it is: it comes back when what is found changes. */
+            can_accept: boolean;
             category: components["schemas"]["HealthCategory"];
             /** @description Values for the explanation (counts, sizes, dates). Never secrets. */
             facts: Record<string, never>;
             /** @description Stable id; also the translation key of its title, explanation and action. */
             id: string;
+            /** @description It is about what somebody could do here, rather than about what works. */
+            security: boolean;
             status: components["schemas"]["HealthStatus"];
         };
         HealthRecheckDto: {
@@ -14833,7 +14893,7 @@ export interface components {
             version: string;
         };
         /** @enum {string} */
-        HealthStatus: "critical" | "warning" | "unknown" | "off" | "ok";
+        HealthStatus: "critical" | "warning" | "unknown" | "off" | "accepted" | "ok";
         /**
          * @description Where a helper stands, as people group them.
          * @enum {string}
@@ -17770,6 +17830,10 @@ export interface components {
              *     (`files`, `tasks`…), `theme`, `logout`, or `workspace:<id>`.
              */
             header: string[];
+            /** @description What is hidden besides addresses and numbers, which are recognized: 100 words or groups of words at most. */
+            hidden_words: string[];
+            /** @description Personal data is taken out of what is sent to every model that is not on their own network (ADR-0197). */
+            hide_personal: boolean;
             /** @description The sphere projects what the assistant is doing, above it. */
             hologram: boolean;
             /**
@@ -17786,6 +17850,11 @@ export interface components {
             learning: string;
             /** @description What the assistant does when it tidies their memory (ADR-0191): `propose`, `apply` or `off`. */
             memory_tidy: string;
+            /**
+             * @description Where a weighty action that nobody is asked about is looked at once more (ADR-0195): `free` (where the
+             *     assistant acts without asking), `always` or `never`.
+             */
+            second_opinion: string;
             /** @description Whether the sphere is on it: `layout` (as the arrangement has it), `on` or `off`. */
             sphere: string;
             /** @description The steps of a finished request are shown at the top of its answer. */
@@ -18035,6 +18104,8 @@ export interface components {
             label: string;
             /** @description Supplied by the host of the instance: it can be chosen as the default, never edited or removed. */
             managed: boolean;
+            /** @description Personal data is taken out of what is sent to it, for everyone who uses it (ADR-0197). */
+            mask_personal: boolean;
             /** @description Models from the last successful connection test. */
             models: components["schemas"]["ModelDto"][];
             /** Format: date-time */
@@ -21337,6 +21408,9 @@ export interface components {
             corrections_topics?: boolean | null;
             /** @description The whole list, empty for none. */
             header?: string[] | null;
+            /** @description The whole list, empty for none; 2 to 80 characters each. */
+            hidden_words?: string[] | null;
+            hide_personal?: boolean | null;
             hologram?: boolean | null;
             /** @description `instance`, or one of `contracts/layouts.json`. */
             layout?: string | null;
@@ -21345,6 +21419,7 @@ export interface components {
             /** @description `instance`, `propose` or `off`. */
             learning?: string | null;
             memory_tidy?: string | null;
+            second_opinion?: string | null;
             /** @description `layout`, `on` or `off`. */
             sphere?: string | null;
             steps_open?: boolean | null;
@@ -21362,6 +21437,8 @@ export interface components {
             enabled?: boolean | null;
             is_default?: boolean | null;
             label?: string | null;
+            /** @description Take personal data out of what is sent to it. The host's provider takes it too, not the models of this server. */
+            mask_personal?: boolean | null;
             /**
              * @description Share with every user of the instance, or take it back as your own (administrators only).
              *     Taking it back is refused with a code on `shared`: `managed`, `memory_search` or
@@ -23634,6 +23711,54 @@ export interface operations {
                 };
             };
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    acceptHealthCheck: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The check, one that has `can_accept` */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AcceptCheckRequest"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -33904,6 +34029,25 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HealthReport"];
+                };
+            };
+        };
+    };
+    closeIdleAccess: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClosedAccessDto"];
                 };
             };
         };

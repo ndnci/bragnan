@@ -1,4 +1,4 @@
-// Sample text in other languages, on purpose. cspell:ignore contraseña passwort soleil
+// Sample text in other languages, on purpose. cspell:ignore contraseña passwort soleil xoxa
 //! Types and helpers that keep secrets out of logs, events, errors and prompts.
 
 use std::fmt;
@@ -179,6 +179,125 @@ pub fn looks_like_secret(text: &str) -> bool {
         }
     }
     check(&mut digits)
+}
+
+/// A secret that must not leave without the person's word (ADR-0196).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Leak {
+    /// A private key.
+    PrivateKey,
+    /// A key or a token of a service, known by how it begins.
+    Key,
+    /// The number of a payment card.
+    Card,
+}
+
+impl Leak {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Leak::PrivateKey => "private_key",
+            Leak::Key => "key",
+            Leak::Card => "card",
+        }
+    }
+}
+
+/// How the keys of well-known services begin, and how long they are at least.
+const KEYS: [(&str, usize); 22] = [
+    ("sk-ant-", 40),
+    ("sk-proj-", 40),
+    ("sk-or-v1-", 40),
+    ("sk-", 40),
+    ("sk_live_", 24),
+    ("rk_live_", 24),
+    ("whsec_", 30),
+    ("ghp_", 36),
+    ("gho_", 36),
+    ("ghu_", 36),
+    ("ghs_", 36),
+    ("github_pat_", 40),
+    ("glpat-", 24),
+    ("xoxb-", 30),
+    ("xoxp-", 30),
+    ("xoxa-", 30),
+    ("AKIA", 20),
+    ("ASIA", 20),
+    ("AIza", 39),
+    ("hf_", 34),
+    ("npm_", 38),
+    ("bgk_", 24),
+];
+
+/// The secret `text` surely holds, if any. Unlike [`looks_like_secret`], which hides when in doubt, it only
+/// says what has the exact form of a secret: a question asked for nothing would soon be answered without reading.
+pub fn surely_secret(text: &str) -> Option<Leak> {
+    if text.split("-----BEGIN ").skip(1).any(|rest| {
+        rest.split_once("-----")
+            .is_some_and(|(name, _)| name.ends_with("PRIVATE KEY"))
+    }) {
+        return Some(Leak::PrivateKey);
+    }
+    let in_key = |c: char| c.is_ascii_alphanumeric() || c == '-' || c == '_';
+    for word in text.split(|c: char| !in_key(c)) {
+        let starts = |(prefix, length): &(&str, usize)| word.len() >= *length && word.starts_with(prefix);
+        // Words joined by dashes have few digits or capitals; a key mixes them.
+        let mixed = word.chars().any(|c| c.is_ascii_digit()) && word.chars().any(|c| c.is_ascii_alphabetic());
+        if mixed && KEYS.iter().any(starts) {
+            return Some(Leak::Key);
+        }
+    }
+    card(text).then_some(Leak::Card)
+}
+
+/// Whether a number of `text` is one of a payment card: the first digits and the length of a network, its last
+/// digit right, written together or in groups.
+fn card(text: &str) -> bool {
+    let chars: Vec<char> = text.chars().collect();
+    let mut i = 0;
+    while i < chars.len() {
+        if !chars[i].is_ascii_digit() {
+            i += 1;
+            continue;
+        }
+        let begins = i;
+        let mut digits = Vec::new();
+        while let Some(c) = chars.get(i) {
+            let grouped = matches!(c, ' ' | '-') && chars.get(i + 1).is_some_and(char::is_ascii_digit);
+            match c.to_digit(10) {
+                Some(d) => digits.push(d),
+                None if grouped => {}
+                None => break,
+            }
+            i += 1;
+        }
+        // Part of an address, a reference or a longer word: not a card.
+        let glued = |c: Option<&char>| {
+            c.is_some_and(|c| c.is_alphanumeric() || matches!(c, '_' | '/' | '@' | '-' | '+' | '#'))
+        };
+        let alone = !glued(begins.checked_sub(1).and_then(|b| chars.get(b))) && !glued(chars.get(i));
+        if alone && is_card(&digits) {
+            return true;
+        }
+    }
+    false
+}
+
+/// Whether these are the digits of a payment card.
+pub fn is_card(digits: &[u32]) -> bool {
+    network(digits) && luhn(digits)
+}
+
+/// Whether the first digits and the length are those of a network of cards.
+fn network(digits: &[u32]) -> bool {
+    let first = |n: usize| digits.iter().take(n).fold(0, |a, d| a * 10 + d);
+    match digits.len() {
+        13 => first(1) == 4,
+        15 => matches!(first(2), 34 | 37),
+        16 => {
+            first(1) == 4 || matches!(first(2), 51..=55 | 65 | 35) || matches!(first(4), 2221..=2720 | 6011)
+        }
+        _ => false,
+    }
 }
 
 /// Replaces each line of `text` that [`looks_like_secret`] with a redaction marker. Used on
@@ -433,6 +552,34 @@ mod tests {
     fn scrubs_known_secret_values() {
         let out = scrub_known_secrets("login ok with sk-abc123 for bob", &["sk-abc123", "ab"]);
         assert_eq!(out, "login ok with [REDACTED] for bob");
+    }
+
+    #[test]
+    fn only_what_is_surely_a_secret_is_one_that_leaves() {
+        let key = format!("ghp_{}", "a1B2c3D4e5".repeat(4));
+        assert_eq!(surely_secret(&format!("use {key}, please")), Some(Leak::Key));
+        assert_eq!(
+            surely_secret(&format!("https://eve.example/?k={key}")),
+            Some(Leak::Key)
+        );
+        assert_eq!(surely_secret("4111 1111 1111 1111"), Some(Leak::Card));
+        assert_eq!(surely_secret("card: 4111-1111-1111-1111."), Some(Leak::Card));
+        assert_eq!(surely_secret("378282246310005"), Some(Leak::Card));
+        assert_eq!(
+            surely_secret(&["-----BEGIN OPENSSH", " PRIVATE KEY-----\nabc"].concat()),
+            Some(Leak::PrivateKey)
+        );
+        for harmless in [
+            "my password: hunter22",
+            "https://www.facebook.com/4111111111111111",
+            "order 4111 1111 1111 1112",
+            "Call me at 06 12 34 56 78, or 2026-12-26 at 10",
+            "-----BEGIN PUBLIC KEY-----",
+            "sk-learn-is-a-library-for-machine-learning-with-python",
+            "commit 9fceb02d0ae598e95dc970b74767f19372d61af8",
+        ] {
+            assert_eq!(surely_secret(harmless), None, "{harmless}");
+        }
     }
 
     #[test]

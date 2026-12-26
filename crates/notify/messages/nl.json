@@ -29,6 +29,8 @@
   "strain_load": "{load} programma's willen tegelijkertijd draaien, voor {cores} processors. Bragnan heeft zijn eigen achtergrondwerk gepauzeerd: geheugenzoekopdrachten, leren en training wachten tot de server weer hersteld is. Wat mensen vragen, draait nog wel. Gezondheid toont meer.",
   "strain_memory": "Er is bijna geen geheugen meer over. Bragnan heeft zijn eigen achtergrondwerk gepauzeerd: geheugenzoekopdrachten, leren en training wachten tot de server weer hersteld is. Wat mensen vragen, draait nog wel. Gezondheid toont meer.",
   "strain_worker": "Het deel van Bragnan dat het werk doet, zit dicht bij zijn geheugenlimiet. Het heeft zijn achtergrondwerk gepauzeerd: geheugenzoekopdrachten, leren en training wachten. Wat mensen vragen, draait nog wel. Gezondheid toont meer.",
+  "security_check_title": "Veiligheidscontrole",
+  "security_check_body": "Nieuwe dingen die aandacht nodig hebben: {count}. Gezondheid vertelt welke en wat te doen, of laat je ze zoals ze zijn.",
   "sandbox_off_title": "De code-sandbox heeft zichzelf uitgeschakeld",
   "sandbox_limits_title": "Deze server is niet de server waarvoor de sandbox-limieten zijn ingesteld",
   "sandbox_limits_body": "Het geheugen of de processors zijn gewijzigd, dus Bragnan beveelt andere limieten aan voor de code-sandbox. De handmatig ingestelde limieten blijven zoals ze zijn: vergelijk ze in Beheer.",

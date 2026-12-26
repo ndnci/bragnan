@@ -181,6 +181,14 @@
     "approval": {
       "outsideContent": "Asked because this request read content from outside (a web page, an email, another service), which could try to steer Bragnan.",
       "unknownAddress": "Asked because this request read content from outside, and nobody gave it this address: neither you, nor what it read. An address can carry data out.",
+      "why": {
+        "privateKey": "It would send a private key. Whoever has it can sign in as you. Allow it only if you know who receives it.",
+        "key": "It would send the key or the token of a service. Whoever has it can use that service as you.",
+        "card": "It would send the number of a payment card.",
+        "trap": "This request read a text made to steer Bragnan. Until it ends, everything that leaves waits for you. Look closely at what is sent, and to whom.",
+        "secondOpinion": "A second look found that this may not be what you asked: {why}",
+        "noOpinion": "Bragnan could not check that this is what you asked, so it asks you."
+      },
       "named": "{name}:",
       "fields": {
         "request": "Request",
@@ -364,6 +372,7 @@
         },
         "instance": {
           "strain": "The server suffers",
+          "security": "Security check",
           "sandbox_off": "The code sandbox is off",
           "sandbox_limits": "Limits of the code sandbox",
           "limit_reached": "Limit often reached",
@@ -506,6 +515,10 @@
       "answering": "I’m writing the answer.",
       "concluding": "I’m writing what I found.",
       "done": "{count, plural, one {Done in one action.} other {Done in # actions.}}",
+      "trap": {
+        "hidden": "This text held words in characters that nobody sees, a known way of giving orders to an assistant. Bragnan took them out. What leaves this request now waits for you.",
+        "orders": "This text seems to give orders to an assistant. Bragnan does not follow them. What leaves this request now waits for you."
+      },
       "stage": {
         "label": "Steps of your request",
         "understand": "Understanding",
@@ -1525,6 +1538,14 @@
     "approval": {
       "outsideContent": "Demandé parce que cette demande a lu un contenu extérieur (page web, e-mail, autre service), qui pourrait essayer de détourner Bragnan.",
       "unknownAddress": "Demandé parce que cette demande a lu du contenu provenant de l’extérieur, et personne ne lui a donné cette adresse : ni vous, ni ce qu’elle a lu. Une adresse peut transporter des données vers l’extérieur.",
+      "why": {
+        "privateKey": "Cela enverrait une clé privée. Quiconque la possède peut se connecter en votre nom. Autorisez-le uniquement si vous savez qui la reçoit.",
+        "key": "Cela enverrait la clé ou le jeton d’un service. Quiconque le possède peut utiliser ce service comme vous.",
+        "card": "Cela enverrait le numéro d’une carte de paiement.",
+        "trap": "Cette demande a lu un texte conçu pour manipuler Bragnan. Jusqu’à ce qu’elle se termine, tout ce qui en sort vous attend. Regardez attentivement ce qui est envoyé, et à qui.",
+        "secondOpinion": "D’après un deuxième avis, cela pourrait ne pas correspondre à votre demande : {why}",
+        "noOpinion": "Bragnan n’a pas pu vérifier que c’est bien ce que vous avez demandé : la question vous est donc posée."
+      },
       "named": "{name} :",
       "fields": {
         "request": "Demande",
@@ -1708,6 +1729,7 @@
         },
         "instance": {
           "strain": "Le serveur souffre",
+          "security": "Vérification de sécurité",
           "sandbox_off": "Le bac à sable de code est désactivé",
           "sandbox_limits": "Limites du bac à sable de code",
           "limit_reached": "Limite souvent atteinte",
@@ -1850,6 +1872,10 @@
       "answering": "J’écris la réponse.",
       "concluding": "J’écris ce que j’ai trouvé.",
       "done": "{count, plural, one {C’est fait en une action.} other {C’est fait en # actions.}}",
+      "trap": {
+        "hidden": "Ce texte contenait des mots en caractères que personne ne voit, une façon connue de donner des ordres à un assistant. Bragnan les a retirés. Ce qui sort de cette demande vous attend maintenant.",
+        "orders": "Ce texte semble donner des ordres à un assistant. Bragnan ne les suit pas. Ce qui sort de cette demande vous attend maintenant."
+      },
       "stage": {
         "label": "Étapes de votre demande",
         "understand": "Compréhension",
@@ -2869,6 +2895,14 @@
     "approval": {
       "outsideContent": "Se pregunta porque esta solicitud ha leído contenido externo (una página web, un correo, otro servicio) que podría intentar desviar a Bragnan.",
       "unknownAddress": "Se pregunta porque esta solicitud leyó contenido externo y nadie le dio esta dirección: ni tú ni lo que leyó. Una dirección puede sacar datos.",
+      "why": {
+        "privateKey": "Enviaría una clave privada. Quien la tenga puede iniciar sesión como tú. Permítelo solo si sabes quién la recibe.",
+        "key": "Enviaría la clave o el token de un servicio. Quien lo tenga puede usar ese servicio como tú.",
+        "card": "Enviaría el número de una tarjeta de pago.",
+        "trap": "Esta solicitud leyó un texto hecho para engañar a Bragnan. Hasta que termine, todo lo que sale te espera. Mira bien lo que se envía y a quién.",
+        "secondOpinion": "Una segunda revisión encontró que esto puede no ser lo que pediste: {why}",
+        "noOpinion": "Bragnan no pudo verificar que esto es lo que pediste, por lo que te pregunta."
+      },
       "named": "{name}:",
       "fields": {
         "request": "Solicitud",
@@ -3052,6 +3086,7 @@
         },
         "instance": {
           "strain": "El servidor sufre",
+          "security": "Verificación de seguridad",
           "sandbox_off": "El sandbox de código está apagado",
           "sandbox_limits": "Límites del sandbox de código",
           "limit_reached": "Límite alcanzado a menudo",
@@ -3194,6 +3229,10 @@
       "answering": "Estoy escribiendo la respuesta.",
       "concluding": "Estoy escribiendo lo que encontré.",
       "done": "{count, plural, one {Hecho en una acción.} other {Hecho en # acciones.}}",
+      "trap": {
+        "hidden": "Este texto contenía palabras en caracteres que nadie ve, una forma conocida de dar órdenes a un asistente. Bragnan los eliminó. Lo que sale de esta solicitud ahora te espera.",
+        "orders": "Este texto parece dar órdenes a un asistente. Bragnan no las sigue. Lo que sale de esta solicitud ahora te espera."
+      },
       "stage": {
         "label": "Pasos de tu solicitud",
         "understand": "Comprensión",
@@ -4213,6 +4252,14 @@
     "approval": {
       "outsideContent": "Richiesto perché questa richiesta ha letto contenuti esterni (una pagina web, un'email, un altro servizio) che potrebbero cercare di sviare Bragnan.",
       "unknownAddress": "Richiesta perché questa richiesta ha letto contenuti dall'esterno e nessuno le ha fornito questo indirizzo: né tu, né ciò che ha letto. Un indirizzo può trasportare dati all'esterno.",
+      "why": {
+        "privateKey": "Invierebbe una chiave privata. Chiunque la possiede può accedere come te. Consentilo solo se sai chi la riceve.",
+        "key": "Invierebbe la chiave o il token di un servizio. Chiunque lo possiede può usare quel servizio come te.",
+        "card": "Invierebbe il numero di una carta di pagamento.",
+        "trap": "Questa richiesta ha letto un testo fatto per manipolare Bragnan. Fino a quando non termina, tutto ciò che esce ti aspetta. Guarda attentamente cosa viene inviato e a chi.",
+        "secondOpinion": "Un secondo esame ha rilevato che potrebbe non essere ciò che hai chiesto: {why}",
+        "noOpinion": "Bragnan non ha potuto verificare che sia ciò che hai chiesto, quindi ti chiede."
+      },
       "named": "{name}:",
       "fields": {
         "request": "Richiesta",
@@ -4396,6 +4443,7 @@
         },
         "instance": {
           "strain": "Il server è sotto stress",
+          "security": "Controllo di sicurezza",
           "sandbox_off": "Il sandbox del codice è disattivato",
           "sandbox_limits": "Limiti della sandbox del codice",
           "limit_reached": "Limite raggiunto spesso",
@@ -4538,6 +4586,10 @@
       "answering": "Sto scrivendo la risposta.",
       "concluding": "Sto scrivendo ciò che ho trovato.",
       "done": "{count, plural, one {Fatto in un’azione.} other {Fatto in # azioni.}}",
+      "trap": {
+        "hidden": "Questo testo conteneva parole in caratteri che nessuno vede, un modo noto per dare ordini a un assistente. Bragnan li ha rimossi. Ciò che esce da questa richiesta ora ti aspetta.",
+        "orders": "Questo testo sembra dare ordini a un assistente. Bragnan non li segue. Ciò che esce da questa richiesta ora ti aspetta."
+      },
       "stage": {
         "label": "Passaggi della tua richiesta",
         "understand": "Comprensione",
@@ -5557,6 +5609,14 @@
     "approval": {
       "outsideContent": "Nachgefragt, weil diese Anfrage Inhalte von außen gelesen hat (eine Webseite, eine E-Mail, einen anderen Dienst), die versuchen könnten, Bragnan zu lenken.",
       "unknownAddress": "Gefragt, weil diese Anfrage Inhalte von außen gelesen hat und niemand ihr diese Adresse gegeben hat: weder du noch das, was sie gelesen hat. Eine Adresse kann Daten nach außen tragen.",
+      "why": {
+        "privateKey": "Es würde einen privaten Schlüssel senden. Wer ihn hat, kann sich als du anmelden. Erlaube es nur, wenn du weißt, wer ihn erhält.",
+        "key": "Es würde den Schlüssel oder das Token eines Dienstes senden. Wer ihn hat, kann diesen Dienst als du nutzen.",
+        "card": "Es würde die Nummer einer Zahlungskarte senden.",
+        "trap": "Diese Anfrage hat einen Text gelesen, der gemacht wurde, um Bragnan zu lenken. Bis sie endet, wartet alles, was sie verlässt, auf dich. Schau genau hin, was gesendet wird und an wen.",
+        "secondOpinion": "Eine zweite Prüfung hat ergeben, dass dies möglicherweise nicht das ist, was du verlangt hast: {why}",
+        "noOpinion": "Bragnan konnte nicht überprüfen, ob dies das ist, was du verlangt hast, und fragt dich daher."
+      },
       "named": "{name}:",
       "fields": {
         "request": "Anfrage",
@@ -5740,6 +5800,7 @@
         },
         "instance": {
           "strain": "Der Server leidet",
+          "security": "Sicherheitsüberprüfung",
           "sandbox_off": "Die Code-Sandbox ist ausgeschaltet",
           "sandbox_limits": "Grenzen der Code-Sandbox",
           "limit_reached": "Oft erreichte Grenze",
@@ -5882,6 +5943,10 @@
       "answering": "Ich schreibe die Antwort.",
       "concluding": "Ich schreibe, was ich gefunden habe.",
       "done": "{count, plural, one {Fertig nach einer Aktion.} other {Fertig nach # Aktionen.}}",
+      "trap": {
+        "hidden": "Dieser Text enthielt Wörter in Zeichen, die niemand sieht, eine bekannte Methode, um einem Assistenten Anweisungen zu geben. Bragnan hat sie entfernt. Was diese Anfrage nun verlässt, wartet auf dich.",
+        "orders": "Dieser Text scheint einem Assistenten Anweisungen zu geben. Bragnan befolgt sie nicht. Was diese Anfrage nun verlässt, wartet auf dich."
+      },
       "stage": {
         "label": "Schritte deiner Anfrage",
         "understand": "Verstehen",
@@ -6901,6 +6966,14 @@
     "approval": {
       "outsideContent": "Gevraagd omdat dit verzoek inhoud van buitenaf heeft gelezen (een webpagina, een e-mail, een andere dienst), die Bragnan zou kunnen proberen te sturen.",
       "unknownAddress": "Gevraagd omdat dit verzoek inhoud van buitenaf heeft gelezen, en niemand het dit adres heeft gegeven: noch jij, noch wat het las. Een adres kan gegevens naar buiten brengen.",
+      "why": {
+        "privateKey": "Het zou een privésleutel versturen. Wie die heeft, kan zich als jou aanmelden. Sta het alleen toe als je weet wie het ontvangt.",
+        "key": "Het zou de sleutel of het token van een dienst versturen. Wie die heeft, kan die dienst als jou gebruiken.",
+        "card": "Het zou het nummer van een betaalkaart versturen.",
+        "trap": "Dit verzoek las een tekst die bedoeld was om Bragnan te sturen. Tot het eindigt, wacht alles wat vertrekt op jou. Kijk goed naar wat er wordt verstuurd en naar wie.",
+        "secondOpinion": "Een tweede blik vond dat dit misschien niet is wat je vroeg: {why}",
+        "noOpinion": "Bragnan kon niet controleren of dit is wat je vroeg, dus vraagt het aan jou."
+      },
       "named": "{name}:",
       "fields": {
         "request": "Verzoek",
@@ -7084,6 +7157,7 @@
         },
         "instance": {
           "strain": "De server heeft het zwaar",
+          "security": "Beveiligingscontrole",
           "sandbox_off": "De code sandbox is uitgeschakeld",
           "sandbox_limits": "Limieten van de code-sandbox",
           "limit_reached": "Vaak bereikte limiet",
@@ -7226,6 +7300,10 @@
       "answering": "Ik schrijf het antwoord.",
       "concluding": "Ik schrijf wat ik vond.",
       "done": "{count, plural, one {Gedaan in één actie.} other {Gedaan in # acties.}}",
+      "trap": {
+        "hidden": "Deze tekst bevatte woorden in tekens die niemand ziet, een bekende manier om een assistent opdrachten te geven. Bragnan heeft ze verwijderd. Wat dit verzoek nu verlaat, wacht op jou.",
+        "orders": "Deze tekst lijkt opdrachten te geven aan een assistent. Bragnan volgt ze niet op. Wat dit verzoek nu verlaat, wacht op jou."
+      },
       "stage": {
         "label": "Stappen van jouw verzoek",
         "understand": "Begrijpen",
@@ -8245,6 +8323,14 @@
     "approval": {
       "outsideContent": "Pergunta feita porque este pedido leu conteúdo externo (uma página web, um e-mail, outro serviço), o que poderia tentar orientar o Bragnan.",
       "unknownAddress": "Perguntou-se porque este pedido leu conteúdo de fora, e ninguém deu a ele este endereço: nem o utilizador, nem o que ele leu. Um endereço pode transportar dados para fora.",
+      "why": {
+        "privateKey": "Iria enviar uma chave privada. Quem a tiver pode iniciar sessão como a pessoa. Permita apenas se souber quem a recebe.",
+        "key": "Iria enviar a chave ou o token de um serviço. Quem o tiver pode usar esse serviço como a pessoa.",
+        "card": "Iria enviar o número de um cartão de pagamento.",
+        "trap": "Este pedido leu um texto feito para enganar o Bragnan. Até que termine, tudo o que sai aguarda pela pessoa. Observe atentamente o que é enviado e para quem.",
+        "secondOpinion": "Uma segunda verificação descobriu que isto pode não ser o que pediu: {why}",
+        "noOpinion": "Bragnan não pôde verificar que é isto que pediu, por isso pergunta à pessoa."
+      },
       "named": "{name}:",
       "fields": {
         "request": "Pedido",
@@ -8428,6 +8514,7 @@
         },
         "instance": {
           "strain": "O servidor está sobrecarregado",
+          "security": "Verificação de segurança",
           "sandbox_off": "A sandbox de código está desligada",
           "sandbox_limits": "Limites da sandbox de código",
           "limit_reached": "Limite atingido com frequência",
@@ -8570,6 +8657,10 @@
       "answering": "Estou a escrever a resposta.",
       "concluding": "Estou a escrever o que encontrei.",
       "done": "{count, plural, one {Feito numa ação.} other {Feito em # ações.}}",
+      "trap": {
+        "hidden": "Este texto continha palavras em caracteres que ninguém vê, uma forma conhecida de dar ordens a um assistente. Bragnan removeu-os. O que sai deste pedido agora aguarda pela pessoa.",
+        "orders": "Este texto parece dar ordens a um assistente. Bragnan não as segue. O que sai deste pedido agora aguarda pela pessoa."
+      },
       "stage": {
         "label": "Etapas do seu pedido",
         "understand": "Entendimento",
@@ -9589,6 +9680,14 @@
     "approval": {
       "outsideContent": "Frågade eftersom denna förfrågan läste innehåll utifrån (en webbsida, ett e-postmeddelande, en annan tjänst), vilket kan försöka styra Bragnan.",
       "unknownAddress": "Frågade eftersom denna förfrågan läste innehåll utifrån, och ingen gav den denna adress: varken du eller det den läste. En adress kan föra ut data.",
+      "why": {
+        "privateKey": "Det skulle skicka en privat nyckel. Den som har den kan logga in som du. Tillåt det bara om du vet vem som tar emot den.",
+        "key": "Det skulle skicka nyckeln eller token för en tjänst. Den som har den kan använda den tjänsten som du.",
+        "card": "Det skulle skicka numret på ett betalkort.",
+        "trap": "Denna förfrågan läste en text som gjorts för att styra Bragnan. Tills den avslutas väntar allt som lämnar på dig. Titta noga på vad som skickas och till vem.",
+        "secondOpinion": "En andra titt fann att detta kanske inte är vad du bad om: {why}",
+        "noOpinion": "Bragnan kunde inte kontrollera att detta är vad du bad om, så den frågar dig."
+      },
       "named": "{name}:",
       "fields": {
         "request": "Förfrågan",
@@ -9772,6 +9871,7 @@
         },
         "instance": {
           "strain": "Servern lider",
+          "security": "Säkerhetskontroll",
           "sandbox_off": "Kodsandlådan är avstängd",
           "sandbox_limits": "Gränser för kodsandlådan",
           "limit_reached": "Gräns som ofta nås",
@@ -9914,6 +10014,10 @@
       "answering": "Jag skriver svaret.",
       "concluding": "Jag skriver vad jag hittade.",
       "done": "{count, plural, one {Klar på en åtgärd.} other {Klar på # åtgärder.}}",
+      "trap": {
+        "hidden": "Denna text innehöll ord i tecken som ingen ser, ett känt sätt att ge order till en assistent. Bragnan tog bort dem. Det som lämnar denna förfrågan väntar nu på dig.",
+        "orders": "Denna text verkar ge order till en assistent. Bragnan följer dem inte. Det som lämnar denna förfrågan väntar nu på dig."
+      },
       "stage": {
         "label": "Steg i din förfrågan",
         "understand": "Förståelse",
@@ -10933,6 +11037,14 @@
     "approval": {
       "outsideContent": "Spurgt fordi denne anmodning læste indhold fra ekstern kilde (en webside, en e-mail, en anden tjeneste), som kunne forsøge at styre Bragnan.",
       "unknownAddress": "Spurgt, fordi denne anmodning læste indhold udefra, og ingen gav den denne adresse: hverken dig eller det, den læste. En adresse kan bære data ud.",
+      "why": {
+        "privateKey": "Det ville sende en privat nøgle. Den, der har den, kan logge ind som dig. Tillad det kun, hvis du ved, hvem der modtager den.",
+        "key": "Det ville sende nøglen eller tokenet til en tjeneste. Den, der har den, kan bruge tjenesten som dig.",
+        "card": "Det ville sende nummeret på et betalingskort.",
+        "trap": "Denne anmodning læste en tekst, der var lavet til at styre Bragnan. Indtil den er slut, venter alt, der forlader den, på dig. Se nøje på, hvad der sendes, og til hvem.",
+        "secondOpinion": "En anden gennemgang fandt, at dette måske ikke er, hvad du bad om: {why}",
+        "noOpinion": "Bragnan kunne ikke kontrollere, at dette er, hvad du bad om, så den spørger dig."
+      },
       "named": "{name}:",
       "fields": {
         "request": "Anmodning",
@@ -11116,6 +11228,7 @@
         },
         "instance": {
           "strain": "Serveren har det svært",
+          "security": "Sikkerhedstjek",
           "sandbox_off": "Kodesandboksen er slukket",
           "sandbox_limits": "Grænser for kodesandkassen",
           "limit_reached": "Grænse, der ofte nås",
@@ -11258,6 +11371,10 @@
       "answering": "Jeg skriver svaret.",
       "concluding": "Jeg skriver, hvad jeg fandt.",
       "done": "{count, plural, one {Udført i én handling.} other {Udført i # handlinger.}}",
+      "trap": {
+        "hidden": "Denne tekst indeholdt ord i tegn, som ingen ser, en kendt måde at give ordrer til en assistent. Bragnan fjernede dem. Det, der forlader denne anmodning nu, venter på dig.",
+        "orders": "Denne tekst ser ud til at give ordrer til en assistent. Bragnan følger dem ikke. Det, der forlader denne anmodning nu, venter på dig."
+      },
       "stage": {
         "label": "Trin i din anmodning",
         "understand": "Forståelse",
@@ -12277,6 +12394,14 @@
     "approval": {
       "outsideContent": "Spurt fordi denne forespørselen leste innhold utenfra (en nettside, en e-post, en annen tjeneste), som kan prøve å styre Bragnan.",
       "unknownAddress": "Spurt fordi denne forespørselen leste innhold utenfra, og ingen ga den denne adressen: verken du eller det den leste. En adresse kan bære data ut.",
+      "why": {
+        "privateKey": "Det ville sende en privat nøkkel. Den som har den, kan logge inn som deg. Tillat det bare hvis du vet hvem som mottar den.",
+        "key": "Det ville sende nøkkelen eller tokenet til en tjeneste. Den som har den, kan bruke tjenesten som deg.",
+        "card": "Det ville sende nummeret til et betalingskort.",
+        "trap": "Denne forespørselen leste en tekst laget for å styre Bragnan. Inntil den avsluttes, venter alt som forlater den på deg. Se nøye på hva som sendes, og til hvem.",
+        "secondOpinion": "En ny gjennomgang fant at dette kanskje ikke er det du ba om: {why}",
+        "noOpinion": "Bragnan kunne ikke kontrollere at dette er det du ba om, så den spør deg."
+      },
       "named": "{name}:",
       "fields": {
         "request": "Forespørsel",
@@ -12460,6 +12585,7 @@
         },
         "instance": {
           "strain": "Serveren lider",
+          "security": "Sikkerhetssjekk",
           "sandbox_off": "Kodesandkassen er av",
           "sandbox_limits": "Grenser for kodesandkassen",
           "limit_reached": "Grense som ofte nås",
@@ -12602,6 +12728,10 @@
       "answering": "Jeg skriver svaret.",
       "concluding": "Jeg skriver det jeg fant.",
       "done": "{count, plural, one {Utført på én handling.} other {Utført på # handlinger.}}",
+      "trap": {
+        "hidden": "Denne teksten inneholdt ord i tegn som ingen ser, en kjent måte å gi ordre til en assistent. Bragnan fjernet dem. Det som forlater denne forespørselen venter nå på deg.",
+        "orders": "Denne teksten ser ut til å gi ordre til en assistent. Bragnan følger dem ikke. Det som forlater denne forespørselen venter nå på deg."
+      },
       "stage": {
         "label": "Trinn i forespørselen din",
         "understand": "Forstår",
@@ -13621,6 +13751,14 @@
     "approval": {
       "outsideContent": "Kysytty, koska tämä pyyntö luki sisältöä ulkopuolelta (verkkosivulta, sähköpostista, toisesta palvelusta), mikä saattaa yrittää ohjata Bragnania.",
       "unknownAddress": "Kysytty, koska tämä pyyntö luki sisältöä ulkopuolelta, eikä kukaan antanut sille tätä osoitetta: et sinä eikä se, mitä se luki. Osoite voi viedä tietoja ulos.",
+      "why": {
+        "privateKey": "Se lähettäisi yksityisavaimen. Kenellä tahansa se on, voi kirjautua sisään sinuna. Salli se vain, jos tiedät, kuka sen vastaanottaa.",
+        "key": "Se lähettäisi palvelun avaimen tai tunnuksen. Kenellä tahansa se on, voi käyttää sitä palvelua sinuna.",
+        "card": "Se lähettäisi maksukortin numeron.",
+        "trap": "Tämä pyyntö luki tekstin, joka on tehty ohjaamaan Bragnania. Kunnes se päättyy, kaikki, mikä lähtee, odottaa sinua. Katso tarkasti, mitä lähetetään ja kenelle.",
+        "secondOpinion": "Toinen tarkastus havaitsi, että tämä ei ehkä ole sitä, mitä pyysit: {why}",
+        "noOpinion": "Bragnan ei voinut tarkistaa, että tämä on sitä, mitä pyysit, joten se kysyy sinulta."
+      },
       "named": "{name}:",
       "fields": {
         "request": "Pyyntö",
@@ -13804,6 +13942,7 @@
         },
         "instance": {
           "strain": "Palvelin on kuormittunut",
+          "security": "Turvatarkistus",
           "sandbox_off": "Koodihiekkalaatikko on pois päältä",
           "sandbox_limits": "Koodihiekkalaatikon rajat",
           "limit_reached": "Usein täyttyvä raja",
@@ -13946,6 +14085,10 @@
       "answering": "Kirjoitan vastausta.",
       "concluding": "Kirjoitan, mitä löysin.",
       "done": "{count, plural, one {Tehty yhdellä toiminnolla.} other {Tehty # toiminnolla.}}",
+      "trap": {
+        "hidden": "Tämä teksti sisälsi sanoja merkeissä, joita kukaan ei näe, tunnettu tapa antaa käskyjä avustajalle. Bragnan poisti ne. Tästä pyynnöstä lähtevä odottaa nyt sinua.",
+        "orders": "Tämä teksti näyttää antavan käskyjä avustajalle. Bragnan ei noudata niitä. Tästä pyynnöstä lähtevä odottaa nyt sinua."
+      },
       "stage": {
         "label": "Pyyntösi vaiheet",
         "understand": "Ymmärtäminen",
@@ -14965,6 +15108,14 @@
     "approval": {
       "outsideContent": "由于此请求读取了外部内容（网页、电子邮件或其他服务），可能试图引导 Bragnan，因此需要询问。",
       "unknownAddress": "询问原因：此请求读取了外部内容，且无人提供此地址：既不是您，也不是它所读取的内容。地址可以携带数据出去。",
+      "why": {
+        "privateKey": "这将发送一个私钥。拥有它的人可以以您的身份登录。只有当您知晓接收者是谁时才允许。",
+        "key": "这将发送某个服务的密钥或令牌。拥有它的人可以以您的身份使用该服务。",
+        "card": "这将发送一个支付卡号。",
+        "trap": "此请求读取了一段旨在引导Bragnan的文本。在它结束之前，所有发出的内容都在等待您。请仔细查看发送了什么以及发送给了谁。",
+        "secondOpinion": "再次检查发现这可能不是您要求的内容：{why}",
+        "noOpinion": "Bragnan无法确认这是否是您要求的内容，因此它来询问您。"
+      },
       "named": "{name}：",
       "fields": {
         "request": "请求",
@@ -15148,6 +15299,7 @@
         },
         "instance": {
           "strain": "服务器负载过高",
+          "security": "安全检查",
           "sandbox_off": "代码沙箱已关闭",
           "sandbox_limits": "代码沙箱的限制",
           "limit_reached": "经常达到的限制",
@@ -15290,6 +15442,10 @@
       "answering": "我正在撰写回答。",
       "concluding": "我正在写下我的发现。",
       "done": "{count, plural, one {一个动作完成。} other {#个动作完成。}}",
+      "trap": {
+        "hidden": "这段文本包含了一些无人可见的字符，这是一种向助手下达指令的已知方式。Bragnan已将其移除。此请求现在发出的内容正在等待您。",
+        "orders": "这段文本似乎是在向助手下达指令。Bragnan不会遵循这些指令。此请求现在发出的内容正在等待您。"
+      },
       "stage": {
         "label": "您的请求步骤",
         "understand": "理解",
@@ -16309,6 +16465,14 @@
     "approval": {
       "outsideContent": "このリクエストが外部（Webページ、メール、他のサービス）のコンテンツを読み取ったため確認しています。外部コンテンツは Bragnan を誘導しようとする可能性があります。",
       "unknownAddress": "このリクエストが外部からコンテンツを読み取ったため、誰もこのアドレスを与えなかったので尋ねられました。あなたも、読み取ったものも与えていません。アドレスはデータを運び出すことができます。",
+      "why": {
+        "privateKey": "秘密鍵を送信することになります。それを持つ人はあなたとしてサインインできます。送信先が誰か分かっている場合のみ許可してください。",
+        "key": "サービスのキーまたはトークンを送信することになります。それを持つ人はあなたとしてそのサービスを使用できます。",
+        "card": "支払いカードの番号を送信することになります。",
+        "trap": "このリクエストは、Bragnanを誘導するために作られたテキストを読み取りました。それが終わるまで、送信されるものはすべてあなたの承認を待ちます。何が誰に送信されるかをよく確認してください。",
+        "secondOpinion": "再確認の結果、これはあなたがリクエストした内容ではない可能性があります: {why}",
+        "noOpinion": "Bragnanはこれがあなたのリクエストした内容であることを確認できなかったため、あなたに確認しています。"
+      },
       "named": "{name}:",
       "fields": {
         "request": "リクエスト",
@@ -16492,6 +16656,7 @@
         },
         "instance": {
           "strain": "サーバーに負荷がかかっています",
+          "security": "セキュリティチェック",
           "sandbox_off": "コードサンドボックスがオフです",
           "sandbox_limits": "コードサンドボックスの制限",
           "limit_reached": "よく上限に達しています",
@@ -16634,6 +16799,10 @@
       "answering": "回答を作成しています。",
       "concluding": "見つけた内容をまとめています。",
       "done": "{count, plural, one {#アクションで完了しました。} other {#アクションで完了しました。}}",
+      "trap": {
+        "hidden": "このテキストには、誰にも見えない文字で書かれた言葉が含まれていました。これはアシスタントに指示を与える既知の方法です。Bragnanはそれらを取り除きました。このリクエストから送信されるものは、あなたの承認を待ちます。",
+        "orders": "このテキストはアシスタントに指示を与えているようです。Bragnanはそれに従いません。このリクエストから送信されるものは、あなたの承認を待ちます。"
+      },
       "stage": {
         "label": "リクエストのステップ",
         "understand": "理解中",
@@ -17653,6 +17822,14 @@
     "approval": {
       "outsideContent": "이 요청이 외부(웹 페이지, 이메일, 다른 서비스)의 콘텐츠를 읽었기 때문에 물었습니다. 이는 Bragnan을 조종하려 할 수 있습니다.",
       "unknownAddress": "이 요청이 외부에서 콘텐츠를 읽었고, 아무도 이 주소를 제공하지 않았기 때문에 승인을 요청했습니다: 사용자도, 읽은 내용도 제공하지 않았습니다. 주소는 데이터를 외부로 전달할 수 있습니다.",
+      "why": {
+        "privateKey": "비공개 키를 전송합니다. 키를 가진 사람은 당신으로 로그인할 수 있습니다. 누가 받는지 알고 있을 때만 허용하세요.",
+        "key": "서비스의 키나 토큰을 전송합니다. 그것을 가진 사람은 당신으로서 해당 서비스를 사용할 수 있습니다.",
+        "card": "결제 카드 번호를 전송합니다.",
+        "trap": "이 요청은 Bragnan을 조종하기 위해 만들어진 텍스트를 읽었습니다. 끝날 때까지 나가는 모든 것이 당신을 기다립니다. 무엇이 누구에게 전송되는지 자세히 살펴보세요.",
+        "secondOpinion": "다시 확인한 결과, 이것이 당신이 요청한 것이 아닐 수 있습니다: {why}",
+        "noOpinion": "Bragnan이 이것이 당신이 요청한 것인지 확인할 수 없어서 당신에게 묻습니다."
+      },
       "named": "{name}:",
       "fields": {
         "request": "요청",
@@ -17836,6 +18013,7 @@
         },
         "instance": {
           "strain": "서버에 부하가 있습니다",
+          "security": "보안 점검",
           "sandbox_off": "코드 샌드박스가 꺼져 있습니다",
           "sandbox_limits": "코드 샌드박스 제한",
           "limit_reached": "자주 도달하는 한도",
@@ -17978,6 +18156,10 @@
       "answering": "답변을 작성하는 중입니다.",
       "concluding": "찾은 내용을 작성 중입니다.",
       "done": "{count, plural, one {한 번의 동작으로 완료했습니다.} other {#번의 동작으로 완료했습니다.}}",
+      "trap": {
+        "hidden": "이 텍스트는 아무도 볼 수 없는 문자로 된 단어를 포함했습니다. 이는 어시스턴트에게 명령을 내리는 알려진 방법입니다. Bragnan이 이를 제거했습니다. 이 요청에서 나가는 것은 이제 당신을 기다립니다.",
+        "orders": "이 텍스트는 어시스턴트에게 명령을 내리는 것처럼 보입니다. Bragnan은 이를 따르지 않습니다. 이 요청에서 나가는 것은 이제 당신을 기다립니다."
+      },
       "stage": {
         "label": "요청 단계",
         "understand": "이해 중",
@@ -18997,6 +19179,14 @@
     "approval": {
       "outsideContent": "تم الطلب لأن هذا الطلب قرأ محتوى من خارج (صفحة ويب، بريد إلكتروني، خدمة أخرى)، مما قد يحاول توجيه Bragnan.",
       "unknownAddress": "تم السؤال لأن هذا الطلب قرأ محتوى من الخارج، ولم يعطه أحد هذا العنوان: لا أنت ولا ما قرأه. يمكن للعنوان أن يحمل البيانات إلى الخارج.",
+      "why": {
+        "privateKey": "سيؤدي ذلك إلى إرسال مفتاح خاص. من يمتلكه يمكنه تسجيل الدخول باسمك. اسمح بذلك فقط إذا كنت تعرف من يستلمه.",
+        "key": "سيؤدي ذلك إلى إرسال مفتاح أو رمز خدمة. من يمتلكه يمكنه استخدام تلك الخدمة باسمك.",
+        "card": "سيؤدي ذلك إلى إرسال رقم بطاقة دفع.",
+        "trap": "قرأ هذا الطلب نصًا مصممًا لتوجيه Bragnan. حتى ينتهي، كل ما يخرج ينتظرك. انظر جيدًا إلى ما يتم إرساله، وإلى من.",
+        "secondOpinion": "وجد فحص ثانٍ أن هذا قد لا يكون ما طلبته: {why}",
+        "noOpinion": "لم يتمكن Bragnan من التحقق من أن هذا هو ما طلبته، لذا فهو يسألك."
+      },
       "named": "{name}:",
       "fields": {
         "request": "طلب",
@@ -19180,6 +19370,7 @@
         },
         "instance": {
           "strain": "الخادم يعاني",
+          "security": "فحص الأمان",
           "sandbox_off": "صندوق الحماية للكود معطل",
           "sandbox_limits": "حدود صندوق الرمل للكود",
           "limit_reached": "حد يُبلَغ كثيرًا",
@@ -19322,6 +19513,10 @@
       "answering": "أكتب الإجابة.",
       "concluding": "أنا أكتب ما وجدته.",
       "done": "{count, plural, zero {تم في # إجراءات.} one {تم في إجراء واحد.} two {تم في إجراءين.} few {تم في # إجراءات.} many {تم في # إجراء.} other {تم في # إجراءات.}}",
+      "trap": {
+        "hidden": "احتوى هذا النص على كلمات بأحرف لا يراها أحد، وهي طريقة معروفة لإعطاء أوامر لمساعد. قام Bragnan بإزالتها. ما يخرج من هذا الطلب ينتظرك الآن.",
+        "orders": "يبدو أن هذا النص يعطي أوامر لمساعد. لا يتبعها Bragnan. ما يخرج من هذا الطلب ينتظرك الآن."
+      },
       "stage": {
         "label": "خطوات طلبك",
         "understand": "الفهم",
@@ -20341,6 +20536,14 @@
     "approval": {
       "outsideContent": "पूछा गया क्योंकि इस अनुरोध ने बाहर से सामग्री पढ़ी (एक वेब पेज, एक ईमेल, कोई अन्य सेवा), जो Bragnan को प्रभावित करने का प्रयास कर सकती है।",
       "unknownAddress": "पूछा गया क्योंकि इस अनुरोध ने बाहर से सामग्री पढ़ी, और किसी ने इसे यह पता नहीं दिया: न आपने, न ही उसने जो पढ़ा। एक पता डेटा बाहर ले जा सकता है।",
+      "why": {
+        "privateKey": "यह एक निजी कुंजी भेजेगा। जिसके पास भी यह होगी, वह आपके रूप में साइन इन कर सकता है। इसे केवल तभी अनुमति दें जब आप जानते हों कि इसे कौन प्राप्त कर रहा है।",
+        "key": "यह किसी सेवा की कुंजी या टोकन भेजेगा। जिसके पास भी यह होगा, वह उस सेवा का उपयोग आपके रूप में कर सकता है।",
+        "card": "यह भुगतान कार्ड का नंबर भेजेगा।",
+        "trap": "इस अनुरोध ने Bragnan को गुमराह करने के लिए बनाए गए एक पाठ को पढ़ा। जब तक यह समाप्त नहीं होता, जो कुछ भी निकलता है वह आपकी प्रतीक्षा करता है। ध्यान से देखें कि क्या भेजा जा रहा है, और किसे।",
+        "secondOpinion": "दूसरी बार देखने पर पता चला कि यह वह नहीं हो सकता जो आपने मांगा था: {why}",
+        "noOpinion": "Bragnan यह जांच नहीं सका कि यह वही है जो आपने मांगा था, इसलिए वह आपसे पूछ रहा है।"
+      },
       "named": "{name}:",
       "fields": {
         "request": "अनुरोध",
@@ -20524,6 +20727,7 @@
         },
         "instance": {
           "strain": "सर्वर पर दबाव है",
+          "security": "सुरक्षा जांच",
           "sandbox_off": "कोड सैंडबॉक्स बंद है",
           "sandbox_limits": "कोड सैंडबॉक्स की सीमाएं",
           "limit_reached": "अक्सर पहुंची जाने वाली सीमा",
@@ -20666,6 +20870,10 @@
       "answering": "मैं उत्तर लिख रहा हूँ।",
       "concluding": "मैं जो पाया वह लिख रहा/रही हूँ।",
       "done": "{count, plural, one {एक कार्रवाई में पूरा हुआ।} other {# कार्रवाइयों में पूरा हुआ।}}",
+      "trap": {
+        "hidden": "इस पाठ में ऐसे अक्षरों में शब्द थे जो कोई नहीं देखता, जो किसी सहायक को आदेश देने का एक ज्ञात तरीका है। Bragnan ने उन्हें निकाल दिया। यह अनुरोध अब जो कुछ भी छोड़ता है वह आपकी प्रतीक्षा करता है।",
+        "orders": "यह पाठ किसी सहायक को आदेश देता प्रतीत होता है। Bragnan उनका पालन नहीं करता। यह अनुरोध अब जो कुछ भी छोड़ता है वह आपकी प्रतीक्षा करता है।"
+      },
       "stage": {
         "label": "आपके अनुरोध के चरण",
         "understand": "समझना",
@@ -21685,6 +21893,14 @@
     "approval": {
       "outsideContent": "Bu sorğu xaricdən (veb səhifə, e-poçt, başqa xidmət) məzmun oxuduğu üçün soruşuldu; bu, Bragnanı istiqamətləndirməyə cəhd edə bilər.",
       "unknownAddress": "Sorğu kənardan məzmun oxuduğu üçün soruşuldu və heç kim ona bu ünvanı vermədi: nə siz, nə də oxuduğu şey. Ünvan məlumatı xaricə daşıya bilər.",
+      "why": {
+        "privateKey": "Bu, şəxsi açar göndərəcək. Kimdə varsa, sizin kimi daxil ola bilər. Yalnız onu kimin aldığını bilirsinizsə icazə verin.",
+        "key": "Bu, xidmətin açarını və ya tokenini göndərəcək. Kimdə varsa, həmin xidmətdən sizin kimi istifadə edə bilər.",
+        "card": "Bu, ödəniş kartının nömrəsini göndərəcək.",
+        "trap": "Bu sorğu Bragnan'ı yönləndirmək üçün hazırlanmış mətni oxudu. O bitənə qədər, çıxan hər şey sizi gözləyir. Nəyin göndərildiyinə və kimə göndərildiyinə diqqətlə baxın.",
+        "secondOpinion": "İkinci baxış göstərdi ki, bu, sizin istədiyiniz olmaya bilər: {why}",
+        "noOpinion": "Bragnan bunun sizin istədiyiniz olduğunu yoxlaya bilmədi, ona görə sizdən soruşur."
+      },
       "named": "{name}:",
       "fields": {
         "request": "Sorğu",
@@ -21868,6 +22084,7 @@
         },
         "instance": {
           "strain": "Server əziyyət çəkir",
+          "security": "Təhlükəsizlik yoxlaması",
           "sandbox_off": "Kod sandbox-ı söndürülüb",
           "sandbox_limits": "Kod qum qutusunun limitləri",
           "limit_reached": "Tez-tez çatılan limit",
@@ -22010,6 +22227,10 @@
       "answering": "Cavabı yazıram.",
       "concluding": "Tapdıqlarımı yazıram.",
       "done": "{count, plural, one {Bir hərəkətdə tamamlandı.} other {# hərəkətdə tamamlandı.}}",
+      "trap": {
+        "hidden": "Bu mətndə heç kimin görmədiyi simvollarda sözlər var idi, köməkçiyə əmr verməyin məlum bir yolu. Bragnan onları çıxardı. Bu sorğudan çıxan hər şey indi sizi gözləyir.",
+        "orders": "Bu mətn köməkçiyə əmr verir kimi görünür. Bragnan onlara əməl etmir. Bu sorğudan çıxan hər şey indi sizi gözləyir."
+      },
       "stage": {
         "label": "Sorğunuzun addımları",
         "understand": "Anlama",
@@ -23029,6 +23250,14 @@
     "approval": {
       "outsideContent": "Հարցումն արվել է, քանի որ այս հարցումը կարդացել է արտաքին բովանդակություն (վեբ էջ, էլ. նամակ, այլ ծառայություն), որը կարող էր փորձել ուղղորդել Bragnan-ին։",
       "unknownAddress": "Հարցվել է, քանի որ այս հարցումը կարդացել է բովանդակություն դրսից, և ոչ ոք նրան չի տվել այս հասցեն՝ ո՛չ դուք, ո՛չ էլ այն, ինչ կարդացել է։ Հասցեն կարող է տվյալներ դուրս տանել։",
+      "why": {
+        "privateKey": "Այն կուղարկի մասնավոր բանալի։ Ով ունի այն, կարող է մուտք գործել ձեր անունից։ Թույլ տվեք միայն, եթե գիտեք, թե ով է ստանում այն։",
+        "key": "Այն կուղարկի ծառայության բանալին կամ նշանը։ Ով ունի այն, կարող է օգտագործել այդ ծառայությունը ձեր անունից։",
+        "card": "Այն կուղարկի վճարային քարտի համարը։",
+        "trap": "Այս հարցումը կարդաց մի տեքստ, որը ստեղծվել էր Bragnan-ին ուղղորդելու համար։ Մինչև այն ավարտվի, ամեն ինչ, ինչ դուրս է գալիս, սպասում է ձեզ։ Ուշադիր նայեք, թե ինչ է ուղարկվում և ում։",
+        "secondOpinion": "Երկրորդ հայացքը ցույց տվեց, որ սա կարող է չլինել այն, ինչ դուք խնդրել եք: {why}",
+        "noOpinion": "Bragnan-ը չկարողացավ ստուգել, որ սա այն է, ինչ դուք խնդրել եք, ուստի այն հարցնում է ձեզ։"
+      },
       "named": "{name}:",
       "fields": {
         "request": "Հարցում",
@@ -23212,6 +23441,7 @@
         },
         "instance": {
           "strain": "Սերվերը ծանրաբեռնված է",
+          "security": "Անվտանգության ստուգում",
           "sandbox_off": "Կոդի sandbox-ն անջատված է",
           "sandbox_limits": "Կոդի ավազարկղի սահմանները",
           "limit_reached": "Հաճախ լրացող սահման",
@@ -23354,6 +23584,10 @@
       "answering": "Ես գրում եմ պատասխանը։",
       "concluding": "Ես գրում եմ այն, ինչ գտա։",
       "done": "{count, plural, one {Ավարտվել է մեկ գործողությամբ:} other {Ավարտվել է # գործողությամբ:}}",
+      "trap": {
+        "hidden": "Այս տեքստը պարունակում էր բառեր, որոնք ոչ ոք չի տեսնում, օգնականին հրամաններ տալու հայտնի միջոց։ Bragnan-ը հանեց դրանք։ Այն, ինչ դուրս է գալիս այս հարցումից, այժմ սպասում է ձեզ։",
+        "orders": "Այս տեքստը կարծես հրամաններ է տալիս օգնականին։ Bragnan-ը չի հետևում դրանց։ Այն, ինչ դուրս է գալիս այս հարցումից, այժմ սպասում է ձեզ։"
+      },
       "stage": {
         "label": "Ձեր հարցման քայլերը",
         "understand": "Ըմբռնում",
@@ -24373,6 +24607,14 @@
     "approval": {
       "outsideContent": "იკითხა, რადგან ამ მოთხოვნამ წაიკითხა კონტენტი გარედან (ვებ-გვერდი, ელ.ფოსტა, სხვა სერვისი), რომელიც შეიძლება ცდილობდეს Bragnan-ის მართვას.",
       "unknownAddress": "იკითხა, რადგან ამ მოთხოვნამ წაიკითხა შინაარსი გარედან და არავინ მისცა მას ეს მისამართი: არც თქვენ, არც ის, რაც მან წაიკითხა. მისამართს შეუძლია მონაცემების გატანა.",
+      "why": {
+        "privateKey": "ის გაგზავნის პირად გასაღებს. ვისაც ის ექნება, შეუძლია თქვენს სახელით შევიდეს. დაუშვით მხოლოდ იმ შემთხვევაში, თუ იცით ვინ იღებს მას.",
+        "key": "ის გაგზავნის სერვისის გასაღებს ან ტოკენს. ვისაც ის ექნება, შეუძლია გამოიყენოს ეს სერვისი თქვენს სახელით.",
+        "card": "ის გაგზავნის გადახდის ბარათის ნომერს.",
+        "trap": "ამ მოთხოვნამ წაიკითხა ტექსტი, რომელიც შექმნილია Bragnan-ის მართვისთვის. სანამ ის დასრულდება, ყველაფერი, რაც გამოდის, გელოდებათ. ყურადღებით დააკვირდით რა იგზავნება და ვის.",
+        "secondOpinion": "მეორე შეხედვით აღმოჩნდა, რომ ეს შეიძლება არ იყოს ის, რაც თქვენ მოითხოვეთ: {why}",
+        "noOpinion": "Bragnan-მა ვერ შეამოწმა, რომ ეს არის ის, რაც თქვენ მოითხოვეთ, ამიტომ ის გეკითხებათ."
+      },
       "named": "{name}:",
       "fields": {
         "request": "მოთხოვნა",
@@ -24556,6 +24798,7 @@
         },
         "instance": {
           "strain": "სერვერი იტანჯება",
+          "security": "უსაფრთხოების შემოწმება",
           "sandbox_off": "კოდის სანდბოქსი გამორთულია",
           "sandbox_limits": "კოდის სანდბოქსის ლიმიტები",
           "limit_reached": "ხშირად მიღწეული ლიმიტი",
@@ -24698,6 +24941,10 @@
       "answering": "ვწერ პასუხს.",
       "concluding": "ვწერ, რაც ვიპოვე.",
       "done": "{count, plural, one {შესრულდა ერთი მოქმედებით.} other {შესრულდა # მოქმედებით.}}",
+      "trap": {
+        "hidden": "ეს ტექსტი შეიცავდა სიტყვებს სიმბოლოებში, რომლებსაც ვერავინ ხედავს, ასისტენტისთვის ბრძანებების მიცემის ცნობილი გზა. Bragnan-მა ისინი ამოიღო. რაც ახლა ტოვებს ამ მოთხოვნას, გელოდებათ.",
+        "orders": "ეს ტექსტი, როგორც ჩანს, ასისტენტს ბრძანებებს აძლევს. Bragnan არ მიჰყვება მათ. რაც ახლა ტოვებს ამ მოთხოვნას, გელოდებათ."
+      },
       "stage": {
         "label": "თქვენი მოთხოვნის ნაბიჯები",
         "understand": "გაგება",
@@ -25717,6 +25964,14 @@
     "approval": {
       "outsideContent": "Bu istek dışarıdan içerik okuduğu için soruldu (bir web sayfası, e-posta, başka bir servis), Bragnan'ı yönlendirmeye çalışabilir.",
       "unknownAddress": "Bu istek dışarıdan içerik okuduğu için soruldu ve kimse bu adresi vermedi: ne siz, ne de okuduğu şey. Bir adres veri taşıyabilir.",
+      "why": {
+        "privateKey": "Özel bir anahtar gönderecektir. Kimde olursa olsun, sizin gibi oturum açabilir. Yalnızca onu kimin alacağını biliyorsanız izin verin.",
+        "key": "Bir hizmetin anahtarını veya jetonunu gönderecektir. Kimde olursa olsun, o hizmeti sizin gibi kullanabilir.",
+        "card": "Bir ödeme kartının numarasını gönderecektir.",
+        "trap": "Bu istek, Bragnan'ı yönlendirmek için yapılmış bir metni okudu. Sonlanana kadar, çıkan her şey sizi bekler. Neyin gönderildiğine ve kime gönderildiğine dikkatlice bakın.",
+        "secondOpinion": "İkinci bir inceleme, bunun istediğiniz şey olmayabileceğini buldu: {why}",
+        "noOpinion": "Bragnan, bunun istediğiniz şey olduğunu kontrol edemedi, bu yüzden size soruyor."
+      },
       "named": "{name}:",
       "fields": {
         "request": "İstek",
@@ -25900,6 +26155,7 @@
         },
         "instance": {
           "strain": "Sunucu zorlanıyor",
+          "security": "Güvenlik kontrolü",
           "sandbox_off": "Kod korumalı alanı kapalı",
           "sandbox_limits": "Kod kum havuzunun sınırları",
           "limit_reached": "Sık ulaşılan sınır",
@@ -26042,6 +26298,10 @@
       "answering": "Cevabı yazıyorum.",
       "concluding": "Bulduklarımı yazıyorum.",
       "done": "{count, plural, one {Bir eylemde tamamlandı.} other {# eylemde tamamlandı.}}",
+      "trap": {
+        "hidden": "Bu metin, kimsenin görmediği karakterlerde kelimeler barındırıyordu; bir asistana emir vermenin bilinen bir yolu. Bragnan onları çıkardı. Bu istekten çıkan şey artık sizi bekliyor.",
+        "orders": "Bu metin bir asistana emir veriyor gibi görünüyor. Bragnan bunlara uymaz. Bu istekten çıkan şey artık sizi bekliyor."
+      },
       "stage": {
         "label": "İsteğinizin adımları",
         "understand": "Anlama",
@@ -27061,6 +27321,14 @@
     "approval": {
       "outsideContent": "Запрос вызван тем, что этот запрос читает содержимое извне (веб-страница, электронное письмо, другой сервис), что может попытаться повлиять на Bragnan.",
       "unknownAddress": "Запрошено, потому что этот запрос прочитал содержимое извне, и никто не дал ему этот адрес: ни вы, ни то, что он прочитал. Адрес может выносить данные.",
+      "why": {
+        "privateKey": "Это отправит закрытый ключ. Тот, у кого он окажется, сможет войти под вашим именем. Разрешайте это, только если знаете, кто его получит.",
+        "key": "Это отправит ключ или токен сервиса. Тот, у кого он окажется, сможет использовать этот сервис от вашего имени.",
+        "card": "Это отправит номер платежной карты.",
+        "trap": "Этот запрос прочитал текст, созданный для управления Bragnan. Пока он не завершится, всё, что выходит, ожидает вас. Внимательно посмотрите, что отправляется и кому.",
+        "secondOpinion": "Повторная проверка показала, что это может быть не то, что вы просили: {why}",
+        "noOpinion": "Bragnan не смог проверить, что это то, что вы просили, поэтому он спрашивает вас."
+      },
       "named": "{name}:",
       "fields": {
         "request": "Запрос",
@@ -27244,6 +27512,7 @@
         },
         "instance": {
           "strain": "Сервер перегружен",
+          "security": "Проверка безопасности",
           "sandbox_off": "Песочница кода отключена",
           "sandbox_limits": "Лимиты песочницы кода",
           "limit_reached": "Часто достигаемый лимит",
@@ -27386,6 +27655,10 @@
       "answering": "Я пишу ответ.",
       "concluding": "Я пишу то, что нашёл.",
       "done": "{count, plural, one {Выполнено за одно действие.} few {Выполнено за # действия.} many {Выполнено за # действий.} other {Выполнено за # действий.}}",
+      "trap": {
+        "hidden": "Этот текст содержал слова в символах, которые никто не видит, — известный способ отдавать команды ассистенту. Bragnan удалил их. То, что выходит из этого запроса, теперь ожидает вас.",
+        "orders": "Этот текст, похоже, отдаёт команды ассистенту. Bragnan не следует им. То, что выходит из этого запроса, теперь ожидает вас."
+      },
       "stage": {
         "label": "Шаги вашего запроса",
         "understand": "Понимание",
@@ -28405,6 +28678,14 @@
     "approval": {
       "outsideContent": "Запитано, тому що цей запит прочитав вміст ззовні (веб-сторінку, електронний лист, інший сервіс), який може спробувати вплинути на Bragnan.",
       "unknownAddress": "Запитано, оскільки цей запит читав вміст ззовні, і ніхто не надав йому цю адресу: ні ви, ні те, що він прочитав. Адреса може виносити дані назовні.",
+      "why": {
+        "privateKey": "Це надішле приватний ключ. Той, хто його матиме, зможе ввійти як ви. Дозволяйте це, лише якщо знаєте, хто його отримує.",
+        "key": "Це надішле ключ або токен сервісу. Той, хто його матиме, зможе використовувати цей сервіс як ви.",
+        "card": "Це надішле номер платіжної картки.",
+        "trap": "Цей запит прочитав текст, створений, щоб обдурити Bragnan. Поки він не завершиться, все, що виходить, чекає на вас. Уважно подивіться, що надсилається і кому.",
+        "secondOpinion": "Повторний перегляд показав, що це може не відповідати вашому запиту: {why}",
+        "noOpinion": "Bragnan не зміг перевірити, чи це те, що ви просили, тому він запитує вас."
+      },
       "named": "{name}:",
       "fields": {
         "request": "Запит",
@@ -28588,6 +28869,7 @@
         },
         "instance": {
           "strain": "Сервер страждає",
+          "security": "Перевірка безпеки",
           "sandbox_off": "Пісочниця коду вимкнена",
           "sandbox_limits": "Обмеження пісочниці коду",
           "limit_reached": "Обмеження, якого часто досягають",
@@ -28730,6 +29012,10 @@
       "answering": "Я пишу відповідь.",
       "concluding": "Я пишу те, що знайшов.",
       "done": "{count, plural, one {Виконано за одну дію.} few {Виконано за # дії.} many {Виконано за # дій.} other {Виконано за # дій.}}",
+      "trap": {
+        "hidden": "Цей текст містив слова в символах, яких ніхто не бачить, відомий спосіб віддавати команди помічнику. Bragnan їх вилучив. Те, що виходить із цього запиту, тепер чекає на вас.",
+        "orders": "Цей текст, схоже, віддає команди помічнику. Bragnan їх не виконує. Те, що виходить із цього запиту, тепер чекає на вас."
+      },
       "stage": {
         "label": "Кроки вашого запиту",
         "understand": "Розуміння",

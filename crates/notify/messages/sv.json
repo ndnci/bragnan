@@ -29,6 +29,8 @@
   "strain_load": "{load} program vill köras samtidigt, för {cores} processorer. Bragnan satte sitt eget bakgrundsarbete på paus: minnessökning, inlärning och träning väntar tills servern är frisk igen. Det som folk frågar körs fortfarande. Hälsa visar mer.",
   "strain_memory": "Nästan inget minne finns kvar. Bragnan satte sitt eget bakgrundsarbete på paus: minnessökning, inlärning och träning väntar tills servern är frisk igen. Det som folk frågar körs fortfarande. Hälsa visar mer.",
   "strain_worker": "Den del av Bragnan som utför arbetet är nära sin minnesgräns. Den satte sitt bakgrundsarbete på paus: minnessökning, inlärning och träning väntar. Det som folk frågar körs fortfarande. Hälsa visar mer.",
+  "security_check_title": "Säkerhetskontroll",
+  "security_check_body": "Nya saker som behöver uppmärksamhet: {count}. Hälsa anger vilka och vad som ska göras, eller låter dig lämna dem som de är.",
   "sandbox_off_title": "Kodsandlådan stängde av sig själv",
   "sandbox_limits_title": "Denna server är inte den som sandlådans gränser var inställda för",
   "sandbox_limits_body": "Dess minne eller processorer har ändrats, så Bragnan rekommenderar andra gränser för kodsandlådan. De som ställts in för hand förblir som de är: jämför dem i Administration.",

@@ -40,6 +40,12 @@ pub const EXPIRE_JOB_KIND: &str = "agent.approval_expire";
 pub const OUTSIDE_CONTENT: &str = "outside_content";
 /// The same, before opening an address that neither the person nor what was read gave (ADR-0109).
 pub const UNKNOWN_ADDRESS: &str = "unknown_address";
+/// It would send a private key, the key of a service or the number of a card (ADR-0196).
+pub const SECRET: &str = "secret";
+/// The request met a text made to steer the assistant (ADR-0196).
+pub const TRAP: &str = "trap";
+/// The second opinion found that it does not fit what was asked (ADR-0195).
+pub const SECOND_OPINION: &str = "second_opinion";
 
 /// Why an approval is asked beyond the tool's own rule.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -47,15 +53,40 @@ pub enum Reason {
     OutsideContent,
     /// Opening an address of this site.
     UnknownAddress(String),
+    Secret(bragnan_core::redact::Leak),
+    Trap,
+    /// With the words of who looked at it; empty when nobody could.
+    SecondOpinion(String),
 }
 
 impl Reason {
+    /// Whether the answer is for this very action, whatever its risk: the next one may be another matter.
+    pub fn stands_alone(&self) -> bool {
+        alone(self.as_str())
+    }
+
     fn as_str(&self) -> &'static str {
         match self {
             Reason::OutsideContent => OUTSIDE_CONTENT,
             Reason::UnknownAddress(_) => UNKNOWN_ADDRESS,
+            Reason::Secret(_) => SECRET,
+            Reason::Trap => TRAP,
+            Reason::SecondOpinion(_) => SECOND_OPINION,
         }
     }
+
+    /// What goes with it on the card.
+    fn detail(&self) -> Option<&str> {
+        match self {
+            Reason::Secret(leak) => Some(leak.as_str()),
+            Reason::SecondOpinion(why) => Some(why.as_str()).filter(|w| !w.is_empty()),
+            Reason::OutsideContent | Reason::UnknownAddress(_) | Reason::Trap => None,
+        }
+    }
+}
+
+fn alone(reason: &str) -> bool {
+    matches!(reason, SECRET | TRAP | SECOND_OPINION)
 }
 
 #[derive(Debug, Clone, Serialize, sqlx::FromRow)]
@@ -72,9 +103,12 @@ pub struct Approval {
     pub arguments: Value,
     pub status: String,
     pub remember: Option<String>,
-    /// [`OUTSIDE_CONTENT`] or [`UNKNOWN_ADDRESS`] when asked because of outside content; `None` for the
-    /// tool's own rule.
+    /// [`OUTSIDE_CONTENT`] or [`UNKNOWN_ADDRESS`] when asked because of outside content; [`SECRET`], [`TRAP`]
+    /// or [`SECOND_OPINION`]; `None` for the tool's own rule.
     pub reason: Option<String>,
+    /// For [`SECRET`], what it would send (`private_key`, `key` or `card`); for [`SECOND_OPINION`], why, in
+    /// the person's language.
+    pub reason_detail: Option<String>,
     /// The site of the address to open, for [`UNKNOWN_ADDRESS`].
     pub site: Option<String>,
     /// The first of those asked at the same time; its own id when it is alone.
@@ -94,7 +128,9 @@ pub struct Approval {
 impl Approval {
     /// Whether the answer may count for longer than this call. A critical one asks every time.
     pub fn can_remember(&self) -> bool {
-        self.risk != Risk::Critical.as_str() && self.question.is_none()
+        self.risk != Risk::Critical.as_str()
+            && self.question.is_none()
+            && !self.reason.as_deref().is_some_and(alone)
     }
 
     /// What it has in common with others.
@@ -108,7 +144,7 @@ impl Approval {
 
 const COLUMNS: &str =
     "id, run_id, step_id, tool, tool_call_id, risk, summary, shown, arguments, status::text AS status,
-     remember, reason, site, coalesce(batch_id, id) AS batch_id, search_missing, question, expires_at,
+     remember, reason, reason_detail, site, coalesce(batch_id, id) AS batch_id, search_missing, question, expires_at,
      decided_at, created_at";
 
 /// How long an approval answer counts for.
@@ -246,7 +282,8 @@ impl Said {
 /// Longest text of the arguments on a card.
 const SHOWN: usize = 600;
 
-/// The arguments as a person reads them: one on each line with its name, a single one alone.
+/// The arguments as a person reads them: one on each line with its name, a single one alone. A key among them
+/// stays hidden: this text is also in the notification.
 fn readable(args: &Value) -> String {
     fn value(v: &Value) -> String {
         match v {
@@ -262,7 +299,12 @@ fn readable(args: &Value) -> String {
         .into_iter()
         .flatten()
         .filter(|(_, v)| !v.is_null())
-        .map(|(name, v)| (name, value(v)))
+        .map(|(name, v)| {
+            (
+                name,
+                bragnan_core::redact::mask_secret_lines(&value(v)).into_owned(),
+            )
+        })
         .collect();
     // A long text comes last: what is cut is never whom it goes to.
     given.sort_by_key(|(_, v)| v.chars().count() > 120);
@@ -430,8 +472,8 @@ async fn request(
     let expires_at = OffsetDateTime::now_utc() + APPROVAL_TTL;
     let id = new_id();
     let approval = sqlx::query_as::<_, Approval>(sqlx::AssertSqlSafe(format!(
-        "INSERT INTO approvals (id, tenant_id, user_id, run_id, step_id, tool, tool_call_id, risk, summary, arguments, expires_at, reason, site, batch_id, search_missing, shown)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16) RETURNING {COLUMNS}"
+        "INSERT INTO approvals (id, tenant_id, user_id, run_id, step_id, tool, tool_call_id, risk, summary, arguments, expires_at, reason, site, batch_id, search_missing, shown, reason_detail)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17) RETURNING {COLUMNS}"
     )))
     .bind(id)
     .bind(scope.tenant_id)
@@ -449,6 +491,7 @@ async fn request(
     .bind(batch.unwrap_or(id))
     .bind(search_missing)
     .bind(sqlx::types::Json(&shown))
+    .bind(reason.and_then(Reason::detail))
     .fetch_one(&mut **tx)
     .await
     .map_err(db_err)?;
@@ -460,7 +503,8 @@ async fn request(
         EventType::ApprovalRequested,
         json!({ "approval_id": approval.id, "tool": def.name, "title": def.title, "risk": def.risk.as_str(),
                 "summary": summary, "expires_at": expires_at.unix_timestamp(),
-                "can_remember": approval.can_remember(), "reason": approval.reason, "site": site,
+                "can_remember": approval.can_remember(), "reason": approval.reason,
+                "reason_detail": approval.reason_detail, "site": site,
                 "batch_id": approval.batch_id, "search_missing": search_missing, "shown": shown }),
     )
     .await?;

@@ -1872,6 +1872,14 @@
       "everyTime": "Kritiska åtgärder frågar varje gång.",
       "outsideContent": "Frågade eftersom denna förfrågan läste innehåll utifrån (en webbsida, ett e-postmeddelande, en annan tjänst), vilket kan försöka styra Bragnan.",
       "unknownAddress": "Frågade eftersom denna förfrågan läste innehåll utifrån, och ingen gav den denna adress: varken du eller det den läste. En adress kan föra ut data.",
+      "why": {
+        "privateKey": "Det skulle skicka en privat nyckel. Den som har den kan logga in som du. Tillåt det bara om du vet vem som tar emot den.",
+        "key": "Det skulle skicka nyckeln eller token för en tjänst. Den som har den kan använda den tjänsten som du.",
+        "card": "Det skulle skicka numret på ett betalkort.",
+        "trap": "Denna förfrågan läste en text som gjorts för att styra Bragnan. Tills den avslutas väntar allt som lämnar på dig. Titta noga på vad som skickas och till vem.",
+        "secondOpinion": "En andra titt fann att detta kanske inte är vad du bad om: {why}",
+        "noOpinion": "Bragnan kunde inte kontrollera att detta är vad du bad om, så den frågar dig."
+      },
       "approve": "Tillåt",
       "deny": "Neka",
       "handover": {
@@ -1988,6 +1996,10 @@
         "askAdmin": "En administratör kan välja en i Anslutna tjänster.",
         "choose": "Välj en söktjänst"
       }
+    },
+    "trap": {
+      "hidden": "Denna text innehöll ord i tecken som ingen ser, ett känt sätt att ge order till en assistent. Bragnan tog bort dem. Det som lämnar denna förfrågan väntar nu på dig.",
+      "orders": "Denna text verkar ge order till en assistent. Bragnan följer dem inte. Det som lämnar denna förfrågan väntar nu på dig."
     },
     "question": {
       "title": "{server} frågar dig något",
@@ -3114,6 +3126,31 @@
     "help": "Efter {$automationAnswers} svar, eller {$automationFailures} misslyckanden i rad. Ingenting ändras förrän du accepterar det. Varje granskning är en kort förfrågan till din modell och räknas i din budget.",
     "open": "Se mina automatiseringar"
   },
+  "secondOpinion": {
+    "title": "En andra åsikt",
+    "about": "Vissa åtgärder körs utan att fråga dig: skicka ett e-postmeddelande där Bragnan agerar fritt, eller vad du har tillåtit för gott. Strax innan jämför en kort förfrågan till din modell åtgärden med vad du bad om. När det inte stämmer frågar Bragnan dig och säger varför. Det kan bara få Bragnan att fråga mer, aldrig mindre.",
+    "label": "Titta två gånger på en åtgärd",
+    "value_free": "Där Bragnan agerar fritt",
+    "value_always": "Varje viktig åtgärd",
+    "value_never": "Aldrig",
+    "hint_free": "Endast där en administratör låter Bragnan agera utan att fråga dig.",
+    "hint_always": "Även för de åtgärder du tillåtit för gott. Varje titt är en kort förfrågan mer, och räknas i din budget.",
+    "hint_never": "Det som är tillåtet körs omedelbart."
+  },
+  "hidePersonal": {
+    "title": "Dina personuppgifter",
+    "about": "För att kunna svara dig skickar Bragnan din konversation till din modells tjänst. Den kan först ersätta det som är personligt i den: e-postadresser, telefonnummer, bankkonton, betalkort, ditt namn och de ord du listar här. Modellen ser ersättningar som person001@masked.invalid. De verkliga värdena är tillbaka i svaret innan du läser det, och i det som Bragnan gör för dig.",
+    "label": "Dölj mina personuppgifter från varje tjänst",
+    "hint": "Modeller som körs på ditt eget nätverk får fortfarande allt.",
+    "limits": "Skickas som de är: bilder, inspelningar, dokumenten som din minnessökning läser, och namn som inte finns i din lista. En modell som ser ersättningar kan svara lite sämre om namn och adresser.",
+    "words": "Dölj även dessa ord",
+    "wordsHint": "Namnet på en släkting, en gata, ett företag: upp till {$hiddenWords}, en i taget. Versaler spelar ingen roll. Inga lösenord här: behåll dem i valvet.",
+    "wordsPlaceholder": "Skriv ett ord, tryck sedan Enter",
+    "wordsUnused": "Används av tjänsterna som döljer personuppgifter, och av alla när detta är aktiverat.",
+    "service": "Dölj personuppgifter",
+    "serviceHint": "Adresser, nummer och namn ersätts innan en konversation skickas till denna tjänst, för alla som använder den, och sätts tillbaka i svaret.",
+    "badge": "Personuppgifter dolda"
+  },
   "tasks": {
     "place": "Visa",
     "search": "Sök",
@@ -4030,6 +4067,7 @@
       },
       "instance": {
         "strain": "Servern lider",
+        "security": "Säkerhetskontroll",
         "sandbox_off": "Kodsandlådan är avstängd",
         "sandbox_limits": "Gränser för kodsandlådan",
         "limit_reached": "Gräns som ofta nås",
@@ -6135,6 +6173,13 @@
     "introAdmin": "Kontroller för denna instans och för ditt konto.",
     "introUser": "Kontroller för ditt konto. Din administratör ser instanskontrollerna.",
     "checkedAt": "Kontrollerades {time} · version {version}.",
+    "views": {
+      "label": "Vilka kontroller",
+      "all": "Allt",
+      "care": "Att titta på",
+      "security": "Säkerhet"
+    },
+    "nothingHere": "Inget att titta på här.",
     "refresh": "Kontrollera igen",
     "diagnostics": "Ladda ner diagnostik",
     "diagnosticsSaved": "Diagnostik nedladdad.",
@@ -6145,6 +6190,7 @@
       "warning": "Behöver uppmärksamhet",
       "unknown": "Okänd",
       "off": "Inte konfigurerad",
+      "accepted": "Lämnat som det är",
       "ok": "OK"
     },
     "category": {
@@ -6159,6 +6205,15 @@
         "warning": "Endast ditt lösenord skyddar ditt konto. Lägg till tvåstegsinloggning eller en lösenordsnyckel.",
         "unknown": "Bragnan kunde inte kontrollera detta. Det räknas inte som OK.",
         "action": "Öppna inloggningssäkerhet"
+      },
+      "own_access": {
+        "title": "Dina enheter och token",
+        "ok": "Varje enhet och token som öppnar ditt konto har använts nyligen.",
+        "warning": "Inte använda på {days} dagar, och de kan fortfarande öppna ditt konto: {devices, plural, one {# enhet} other {# enheter}}, {tokens, plural, one {# API-nyckel} other {# API-nycklar}}. Stäng det du inte längre använder.",
+        "unknown": "Bragnan kunde inte kontrollera detta. Det räknas inte som OK.",
+        "action": "Lägg till mina",
+        "close": "Stäng alla",
+        "closed": "Stängt. En enhet som fortfarande är din kan logga in igen."
       },
       "database": {
         "title": "Databas",
@@ -6213,7 +6268,46 @@
         "title": "Inloggning för administratör",
         "ok": "Varje administratör använder tvåstegsinloggning eller en passkey.",
         "warning": "{without, plural, one {# administratör loggar} other {# administratörer loggar}} bara in med lösenord. Be dem att lägga till tvåstegsinloggning eller en passkey.",
-        "unknown": "Bragnan kunde inte kontrollera detta. Det räknas inte som OK."
+        "unknown": "Bragnan kunde inte kontrollera detta. Det räknas inte som OK.",
+        "action": "Lägg till min"
+      },
+      "assistant_freedom": {
+        "title": "Assistentens frihet",
+        "ok": "Assistenten frågar innan den agerar, för alla som inte kör denna instans.",
+        "people": "Assistenten agerar utan att fråga för {people, plural, one {# person} other {# personer}} som inte kör denna instans. Vad den gör för dem kan kosta pengar eller lämna servern.",
+        "rules": "{rules, plural, one {# åtgärd som alltid frågar gör inte längre det} other {# åtgärder som alltid frågar gör inte längre det}}: betala, visa en hemlighet, radera för gott, eller skicka ut något eller öppna en adress efter att ha läst vad som kommer utifrån.",
+        "both": "Assistenten agerar utan att fråga för {people, plural, one {# person} other {# personer}} som inte kör denna instans. Dessutom {rules, plural, one {# åtgärd som alltid frågar gör inte längre det} other {# åtgärder som alltid frågar gör inte längre det}}: betala, visa en hemlighet, radera för gott, eller skicka ut något eller öppna en adress efter att ha läst vad som kommer utifrån.",
+        "unknown": "Bragnan kunde inte kontrollera detta. Det räknas inte som OK.",
+        "action": "Ändra vad den får göra"
+      },
+      "sensitive_features": {
+        "title": "Känsliga funktioner",
+        "ok": "Ingen funktion som öppnar en väg in är på.",
+        "warning": "På, och de öppnar en väg in eller släpper ut något: {list}. Behåll dem du använder.",
+        "unknown": "Bragnan kunde inte kontrollera detta. Det räknas inte som OK.",
+        "action": "Öppna funktionerna"
+      },
+      "new_accounts": {
+        "title": "Nya konton",
+        "ok": "Ingen får ett konto här utan att bli inbjuden eller insläppt av din egen identitetsleverantör.",
+        "warning": "Vem som helst kan öppna ett konto på {name}, och en första inloggning skapar ett här. Stäng av skapandet av konton, eller använd en adress som tillhör din organisation.",
+        "unknown": "Bragnan kunde inte kontrollera detta. Det räknas inte som OK.",
+        "action": "Öppna enkel inloggning"
+      },
+      "idle_accounts": {
+        "title": "Konton som ingen använder",
+        "ok": "Varje konto användes under de senaste {days} dagarna.",
+        "warning": "{accounts, plural, one {# konto visar inga livstecken} other {# konton visar inga livstecken}} i {days} dagar och kan fortfarande öppnas. Stäng av dem som tillhör personer som har slutat.",
+        "unknown": "Bragnan kunde inte kontrollera detta. Det räknas inte som OK.",
+        "action": "Se kontona"
+      },
+      "backup_secrecy": {
+        "title": "Sekretess för säkerhetskopior",
+        "ok": "Den senaste säkerhetskopian är krypterad.",
+        "warning": "Den senaste säkerhetskopian är inte krypterad: den som hittar filen kan läsa vad som finns i den, förutom valvets hemligheter. Ge din publika nyckel en gång för att kryptera nästa.",
+        "off": "Ingen säkerhetskopia att titta på än.",
+        "unknown": "Bragnan kunde inte kontrollera detta. Det räknas inte som OK.",
+        "action": "Öppna säkerhetskopior"
       },
       "models": {
         "title": "Språkmodeller",
@@ -6361,7 +6455,13 @@
     "retry": "Försök igen nu",
     "retryWorked": "Program startar i sandlådan igen.",
     "retryFailed": "Fortfarande startar inget i sandlådan.",
-    "retryAsked": "Bragnan försöker igen inom några minuter."
+    "retryAsked": "Bragnan försöker igen inom några minuter.",
+    "accept": {
+      "leave": "Lämna det som det är",
+      "take": "Titta på det igen",
+      "left": "En administratör lämnade detta som det är den {date}. Det kommer tillbaka när det ändras.",
+      "saved": "Lämnat som det är. Det kommer tillbaka när det ändras."
+    }
   },
   "stats": {
     "period": "Period",
@@ -12740,6 +12840,30 @@
         "about": "Assistenten kan fråga telefonappen efter vad bara telefonen har: var den är, en kontakt, vad dess kalendrar innehåller, eller en händelse att lägga till. Appen visar vad som frågas och varför, och varje person skickar det eller inte. Inget ges av sig självt, och ingens telefon följs.",
         "value_on": "På: assistenten får fråga, varje person bestämmer",
         "value_off": "Av: telefoner frågas aldrig"
+      },
+      "feature_security_check": {
+        "name": "Veckovis säkerhetskontroll",
+        "about": "En gång i veckan tittar Bragnan på hur instansen är inställd: inloggning av administratörer, assistentens frihet, känsliga funktioner, konton som ingen använder, säkerhetskopior. Administratörer får ett meddelande när något nytt behöver åtgärdas. Hälsa har dessa kontroller när som helst.",
+        "value_on": "På: administratörer informeras om vad som är nytt, en gång i veckan",
+        "value_off": "Av: kontrollerna finns endast i Hälsa"
+      },
+      "feature_second_opinion": {
+        "name": "En andra åsikt",
+        "about": "Innan en viktig åtgärd som ingen tillfrågas om, jämför en kort förfrågan till modellen den med vad personen bad om. När det inte stämmer tillfrågas personen, med anledningen. Det får bara assistenten att fråga mer.",
+        "value_on": "På: där assistenten agerar fritt, och varje person vill ha det",
+        "value_off": "Av: det som är tillåtet körs omedelbart"
+      },
+      "feature_traps": {
+        "name": "Fällor och hemligheter",
+        "about": "Tecken som ingen ser tas bort från sidor, e-postmeddelanden och filer som Bragnan läser: ett känt sätt att ge den order. När en förfrågan har stött på en sådan text väntar det som lämnar den på personen. En åtgärd som skulle skicka en privat nyckel, nyckeln till en tjänst eller ett kortnummer frågar alltid.",
+        "value_on": "På: ingenting skickas någonstans för det, och det kostar ingenting",
+        "value_off": "Av: texter läses som de kommer"
+      },
+      "feature_trap_reader": {
+        "name": "Texter läses två gånger för fällor",
+        "about": "Innan Bragnan använder en sida, ett e-postmeddelande eller en fil utifrån, säger modellen om den ger order till en assistent. Den hittar fällor skrivna i klartext. Varje text kostar en kort förfrågan till, och svaret kommer lite senare.",
+        "value_on": "På: varje text utifrån läses en gång till",
+        "value_off": "Av: de andra skydden finns kvar"
       }
     },
     "amounts": {
@@ -13174,7 +13298,8 @@
       "work": "För att arbeta och skapa saker",
       "voice": "Röst",
       "share": "Att dela",
-      "access": "Från andra program"
+      "access": "Från andra program",
+      "guard": "Att hålla vakt"
     },
     "fixed": {
       "elsewhere": "Den ställs in på sin egen skärm.",
@@ -13611,6 +13736,7 @@
       "people_birthdays": "Letar efter födelsedagar",
       "robot_step": "Tränar en robot",
       "sandbox_build_image": "Förbereder ett kit",
+      "security_check": "Säkerhetskontroll",
       "server_backup_nightly": "Startar nattens säkerhetskopiering",
       "server_disk": "Mäter vad som fyller disken",
       "tables_import": "Importera en fil till en tabell",
@@ -14150,6 +14276,11 @@
       "title": "Stoppa detta nu?",
       "what": "Det slutar där det är. Det som inte var färdigt är förlorat.",
       "do": "Stoppa"
+    },
+    "idleAccess": {
+      "title": "Stäng dessa enheter och token?",
+      "what": "De öppnar inte längre ditt konto. Ett program som fortfarande använder en av token slutar fungera, och en av dina enheter måste logga in igen.",
+      "do": "Stäng alla"
     }
   },
   "brief": {
