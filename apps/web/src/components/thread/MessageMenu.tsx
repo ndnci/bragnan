@@ -7,17 +7,19 @@ import {
   IconCheck,
   IconCopy,
   IconDots,
+  IconFileText,
   IconTrash,
   type Icon,
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef, useState, type MouseEvent, type PointerEvent } from "react";
-import { useRunLimits, useSetUrgent, wholeQuestion } from "@/lib/api";
+import { isCut, useRunLimits, useSetUrgent, wholeQuestion } from "@/lib/api";
 import { asWritten, copyText } from "@/lib/copyAnswer";
 import { useDeleteRequest } from "@/lib/deleteRequest";
 import { useUrgentRule } from "@/lib/preferences";
 import { useCopying } from "../answer/useCopying";
 import { useNotify } from "../panels/ui";
+import { WholeMessage } from "./WholeMessage";
 
 /** A finger that stays this long on a message asks what can be done with it. */
 const LONG_MS = 450;
@@ -38,6 +40,8 @@ interface Action {
 /** The menu of a message, and what its bubble needs so that a long press opens it on a touch screen. */
 export function useMessageMenu() {
   const [opened, setOpened] = useState(false);
+  /** All of the message is in its window. */
+  const [whole, setWhole] = useState(false);
   const wait = useRef(0);
   const from = useRef<{ x: number; y: number } | null>(null);
   /** Lifting the finger that opened it does not close it. */
@@ -51,7 +55,7 @@ export function useMessageMenu() {
     return {
       onPointerDown: (e: PointerEvent<HTMLElement>) => {
         stop();
-        if (e.pointerType !== "touch" || (e.target as Element).closest("button, a")) return;
+        if (e.pointerType !== "touch" || (e.target as Element).closest("button:not([data-words]), a")) return;
         from.current = { x: e.clientX, y: e.clientY };
         wait.current = window.setTimeout(() => {
           since.current = performance.now();
@@ -74,7 +78,11 @@ export function useMessageMenu() {
   const change = (open: boolean) => {
     if (open || performance.now() - since.current > LONG_MS * 2) setOpened(open);
   };
-  return { opened, change, press };
+  const showWhole = (show: boolean) => {
+    // Lifting the finger that opened the menu is not a press on the message.
+    if (!show || performance.now() - since.current > LONG_MS * 2) setWhole(show);
+  };
+  return { opened, change, whole, showWhole, press };
 }
 
 /** Beside what the person asked: the menu of what can be done with it, which shows for a moment that it is copied. */
@@ -82,13 +90,16 @@ export function MessageTools({
   runId,
   question,
   busy,
+  cut = isCut(question),
   menu,
 }: {
   runId: string;
   question: string;
   /** It is not over. */
   busy: boolean;
-  menu: Pick<ReturnType<typeof useMessageMenu>, "opened" | "change">;
+  /** The bubble does not show all of it. */
+  cut?: boolean;
+  menu: Omit<ReturnType<typeof useMessageMenu>, "press">;
 }) {
   const t = useTranslations("message");
   const tc = useTranslations("answer.copy");
@@ -102,6 +113,7 @@ export function MessageTools({
   const setUrgent = useSetUrgent();
   const urgent = now?.urgent ?? false;
   const actions: Action[] = [
+    ...(cut ? [{ id: "whole", label: t("whole"), icon: IconFileText, run: () => menu.showWhole(true) }] : []),
     {
       id: "copy",
       label: tc("asked"),
@@ -166,6 +178,7 @@ export function MessageTools({
           ))}
         </Menu.Dropdown>
       </Menu>
+      {menu.whole && <WholeMessage runId={runId} question={question} onClose={() => menu.showWhole(false)} />}
     </span>
   );
 }

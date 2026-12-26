@@ -3283,7 +3283,7 @@ test("activity: find a past run, follow its map and timeline, inspect a step", a
   await expect(dialog.getByRole("heading", { name: /Delete the old draft/ })).toBeVisible();
 
   const map = dialog.getByRole("group", { name: "Map of the run's steps" });
-  const node = map.locator(".react-flow__node").filter({ hasText: "delete_task" });
+  const node = map.getByRole("group", { name: /^Delete a task/ });
   await expect(node).toBeVisible();
   await node.click();
   const inspector = dialog.getByRole("region").filter({ hasText: "Step details" });

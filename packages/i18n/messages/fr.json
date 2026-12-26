@@ -5463,6 +5463,37 @@
       "needsManager": "Rien ne s’installe tout seul sur ce serveur : il faut le gestionnaire, que cette installation n’a pas.",
       "connectFirst": "Rien ne s’installe encore : connectez d’abord Bragnan à sa plateforme.",
       "failed": "Bragnan {version} ne s’est pas installé tout seul, et on ne réessaie pas. Vous pouvez toujours appuyer sur Mettre à jour."
+    },
+    "notes": {
+      "original": "Original",
+      "translation": "Traduire",
+      "translationAbout": "Votre assistant traduit ces notes dans votre langue, avec votre modèle.",
+      "translationWorking": "Traduction…",
+      "summary": "Résumer",
+      "summaryAbout": "Votre assistant résume l’essentiel en quelques lignes, avec votre modèle.",
+      "summaryWorking": "Résumé…",
+      "noModel": "Cela nécessite un modèle : ajoutez-en un dans Mon Bragnan, Modèles.",
+      "failed": "Les notes n’ont pas pu être lues par l’assistant.",
+      "byBragnan": "Écrit par votre assistant à partir des notes du projet, qui sont la référence."
+    },
+    "versions": {
+      "all": "Toutes les versions ({count})",
+      "title": "Toutes les versions",
+      "intro": "Ce que chaque version de Bragnan a changé. Appuyez sur l’une d’elles pour la lire.",
+      "none": "La liste apparaîtra lors de la prochaine vérification des nouvelles versions.",
+      "current": "Installée",
+      "newer": "Disponible",
+      "beta": "Bêta",
+      "ran": "installée ici le {day}",
+      "pages": {
+        "first": "Première page",
+        "previous": "Page précédente",
+        "next": "Page suivante",
+        "last": "Dernière page"
+      },
+      "currentInfo": "La version que ce serveur utilise en ce moment.",
+      "newerInfo": "Plus récente que la version de ce serveur : vous pouvez l’installer.",
+      "betaInfo": "Une version publiée en avance, à essayer avant que tout le monde la reçoive."
     }
   },
   "installCount": {
@@ -8312,6 +8343,7 @@
       "thinking": "Son raisonnement",
       "steps": "{count, plural, one {# étape} other {# étapes}}",
       "stepFailed": "échec",
+      "stepFailedInfo": "Cette étape a répondu par une erreur.",
       "stepCut": "Trop long pour être affiché en entier : la suite est dans l’archive d’origine.",
       "attachmentAt": "Ce fichier se trouvait à {path}. Il n’a pas été importé.",
       "attachmentMissing": "L’archive ne contient que le nom de ce fichier."
@@ -12417,6 +12449,8 @@
   },
   "message": {
     "options": "Options de ce message",
+    "whole": "Voir le message complet",
+    "yours": "Votre demande",
     "delete": "Supprimer",
     "sure": "Supprimer cette demande ?",
     "about": "Votre message, sa réponse et ses étapes sont supprimés définitivement. Ce qu’elle a créé, comme des fichiers ou des tâches, et ce que j’en ai retenu restent.",

@@ -1,6 +1,6 @@
 /** Messages, as in a messenger: what was asked with its tail on the person's side, what the sphere says on its own. */
 import { type ReactNode, useEffect, useState } from "react";
-import { AccessibilityInfo, Alert, I18nManager, Pressable, StyleSheet, View } from "react-native";
+import { AccessibilityInfo, Alert, I18nManager, Pressable, ScrollView, StyleSheet, View } from "react-native";
 import * as Clipboard from "expo-clipboard";
 import Svg, { Path } from "react-native-svg";
 import { useRouter } from "expo-router";
@@ -10,6 +10,7 @@ import { unwrap } from "@bragnan/sdk";
 import { useLayout } from "@/layout";
 import { useApi } from "@/state";
 import { Icon } from "../icons";
+import { Sheet } from "../Sheet";
 import { mix, useTheme } from "../theme";
 import { MessageMenu } from "./MessageMenu";
 import { Text } from "@/ui/Text";
@@ -80,6 +81,8 @@ export function Asked({
 }) {
   const t = useTranslations("shared.reading");
   const tm = useTranslations("shared.message");
+  const tc = useTranslations("common");
+  const tv = useTranslations("views");
   const [menu, setMenu] = useState(false);
   const theme = useTheme();
   const api = useApi();
@@ -90,13 +93,23 @@ export function Asked({
     const over = setTimeout(() => setCopied(false), 2500);
     return () => clearTimeout(over);
   }, [copied]);
+  const cut = [...children].length >= CUT;
+  /** All of what was asked, once it is shown in its sheet. */
+  const [whole, setWhole] = useState<string>();
+  const read = async () => {
+    if (!cut) return children;
+    return (await unwrap(api.GET("/api/v1/runs/{id}", { params: { path: { id } } }))).question ?? children;
+  };
+  const show = async () => {
+    try {
+      setWhole(await read());
+    } catch {
+      Alert.alert(tm("yours"), tc("error"));
+    }
+  };
   const copy = async () => {
     try {
-      const whole =
-        [...children].length < CUT
-          ? children
-          : (await unwrap(api.GET("/api/v1/runs/{id}", { params: { path: { id } } }))).question;
-      await Clipboard.setStringAsync(whole ?? children);
+      await Clipboard.setStringAsync(await read());
       setCopied(true);
       AccessibilityInfo.announceForAccessibility(t("copied"));
     } catch {
@@ -117,7 +130,11 @@ export function Asked({
           <Icon name={copied ? "check" : "more"} color={copied ? theme.accent : theme.muted} size={18} />
         </Pressable>
         <Pressable
-          accessible={false}
+          accessible={cut}
+          accessibilityRole={cut ? "button" : undefined}
+          accessibilityLabel={cut ? children : undefined}
+          accessibilityHint={cut ? tm("whole") : undefined}
+          onPress={cut ? () => void show() : undefined}
           onLongPress={() => setMenu(true)}
           style={[styles.bubble, styles.asked, { backgroundColor: theme.accent }]}
         >
@@ -128,10 +145,23 @@ export function Asked({
           runId={id}
           open={menu}
           busy={busy}
+          onWhole={cut ? () => void show() : undefined}
           onCopy={() => void copy()}
           onDeleted={onDeleted}
           onClose={() => setMenu(false)}
         />
+        <Sheet
+          open={whole !== undefined}
+          title={tm("yours")}
+          close={tv("close")}
+          onClose={() => setWhole(undefined)}
+        >
+          <ScrollView style={styles.whole}>
+            <Text selectable style={[styles.question, { color: theme.text }]}>
+              {whole}
+            </Text>
+          </ScrollView>
+        </Sheet>
       </View>
     </>
   );
@@ -179,6 +209,7 @@ const styles = StyleSheet.create({
   options: { width: 40, height: 30, alignItems: "center", justifyContent: "center" },
   asked: { flexShrink: 1, marginEnd: OUT, paddingVertical: 9 },
   question: { fontSize: 16, lineHeight: 22 },
+  whole: { maxHeight: 420 },
   said: {
     alignSelf: "flex-start",
     maxWidth: "100%",

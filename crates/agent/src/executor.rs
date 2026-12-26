@@ -65,6 +65,7 @@ use crate::policy::{self, Decision};
 use crate::private::Private;
 use crate::protocol::{EventType, RunStatus, StepKind, StepStatus};
 use crate::providers::ProviderRow;
+use crate::release_notes::Wanted;
 use crate::reliability::{self, Reliability, Verdict};
 use crate::runs::{self, Outcome, Run, RunJob, Unanswered};
 use crate::sandbox_features as features;
@@ -407,6 +408,13 @@ async fn load_context(
         }
         push_merged(&mut history, m);
     }
+    let guide = match run.purpose.as_deref() {
+        Some(crate::requests::FIND) => Some(crate::requests::FINDING.to_owned()),
+        _ if run.handed_by.is_some() => Some(together::HANDED.to_owned()),
+        other => Screen::of(other)
+            .map(Screen::guide)
+            .or_else(|| Some(Wanted::of(other)?.guide(&locale))),
+    };
     Ok(PromptContext {
         display_name,
         first_name,
@@ -417,11 +425,7 @@ async fn load_context(
         recall,
         skills,
         private,
-        guide: match run.purpose.as_deref() {
-            Some(crate::requests::FIND) => Some(crate::requests::FINDING.to_owned()),
-            _ if run.handed_by.is_some() => Some(together::HANDED.to_owned()),
-            other => Screen::of(other).map(Screen::guide),
-        },
+        guide,
         introducing,
         apis,
     })
@@ -1186,7 +1190,7 @@ async fn work(
     // The only tools of a request made for one thing.
     let alone: Option<&[&str]> = match run.purpose.as_deref() {
         Some(crate::requests::FIND) => Some(&crate::requests::FINDING_TOOLS),
-        other => Screen::of(other).map(|_| [].as_slice()),
+        other => (Screen::of(other).is_some() || Wanted::of(other).is_some()).then_some([].as_slice()),
     };
     let introducing = run.purpose.as_deref() == Some(crate::introduction::INTRODUCTION);
     // Nothing about the person is saved before the assistant said a word to them.

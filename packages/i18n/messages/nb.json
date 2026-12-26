@@ -5463,6 +5463,37 @@
       "needsManager": "Ingenting installerer seg selv på denne serveren: det krever manageren, som denne installasjonen ikke har.",
       "connectFirst": "Ingenting installerer seg selv ennå: koble Bragnan til plattformen først.",
       "failed": "Bragnan {version} installerte seg ikke selv, og prøves ikke igjen. Du kan fortsatt trykke Oppdater."
+    },
+    "notes": {
+      "original": "Original",
+      "translation": "Oversett",
+      "translationAbout": "Assistenten din oversetter disse notatene til ditt språk, med din modell.",
+      "translationWorking": "Oversetter…",
+      "summary": "Oppsummer",
+      "summaryAbout": "Assistenten din sier hva som er viktig på noen få linjer, med din modell.",
+      "summaryWorking": "Oppsummerer…",
+      "noModel": "Dette trenger en modell: legg til en i Min Bragnan, Modeller.",
+      "failed": "Notatene kunne ikke leses av assistenten",
+      "byBragnan": "Skrevet av assistenten din fra prosjektets notater, som er referansen."
+    },
+    "versions": {
+      "all": "Alle versjoner ({count})",
+      "title": "Alle versjoner",
+      "intro": "Hva hver versjon av Bragnan endret. Trykk på en for å lese den.",
+      "none": "Listen kommer ved neste sjekk etter nye versjoner.",
+      "current": "Installert",
+      "newer": "Tilgjengelig",
+      "beta": "Beta",
+      "ran": "installert her den {day}",
+      "pages": {
+        "first": "Første side",
+        "previous": "Forrige side",
+        "next": "Neste side",
+        "last": "Siste side"
+      },
+      "currentInfo": "Versjonen denne serveren kjører nå.",
+      "newerInfo": "Nyere enn versjonen denne serveren kjører: du kan installere den.",
+      "betaInfo": "En versjon publisert tidlig, for å bli prøvd før alle får den."
     }
   },
   "installCount": {
@@ -8312,6 +8343,7 @@
       "thinking": "Slik resonnerte den",
       "steps": "{count, plural, one {# trinn} other {# trinn}}",
       "stepFailed": "mislyktes",
+      "stepFailedInfo": "Dette trinnet svarte med en feil.",
       "stepCut": "For langt til å vises i sin helhet: resten er i det opprinnelige arkivet.",
       "attachmentAt": "Denne filen var på {path}. Den ble ikke importert.",
       "attachmentMissing": "Bare navnet på denne filen er i arkivet."
@@ -12417,6 +12449,8 @@
   },
   "message": {
     "options": "Alternativer for denne meldingen",
+    "whole": "Se hele meldingen",
+    "yours": "Din forespørsel",
     "delete": "Slett",
     "sure": "Slette denne forespørselen?",
     "about": "Meldingen din, svaret og trinnene slettes permanent. Hva den har laget, som filer eller oppgaver, og hva jeg husker fra den, blir værende.",

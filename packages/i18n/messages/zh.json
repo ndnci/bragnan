@@ -5463,6 +5463,37 @@
       "needsManager": "此服务器上无法自动安装：需要管理器，但此安装没有管理器。",
       "connectFirst": "尚未自动安装：请先将 Bragnan 连接到其平台。",
       "failed": "Bragnan {version} 未能自动安装，且不会重试。您仍然可以点击“更新”。"
+    },
+    "notes": {
+      "original": "原文",
+      "translation": "翻译",
+      "translationAbout": "您的助手使用您的模型将这些笔记翻译成您的语言。",
+      "translationWorking": "正在翻译…",
+      "summary": "总结",
+      "summaryAbout": "您的助手使用您的模型用几行话说明重点。",
+      "summaryWorking": "正在总结…",
+      "noModel": "这需要一个模型：请在“我的 Bragnan”的“模型”中添加一个。",
+      "failed": "助手无法读取这些笔记。",
+      "byBragnan": "由您的助手根据项目笔记（即参考内容）编写。"
+    },
+    "versions": {
+      "all": "所有版本 ({count})",
+      "title": "所有版本",
+      "intro": "每个 Bragnan 版本的更改内容。点击即可阅读。",
+      "none": "该列表将在下次检查新版本时出现。",
+      "current": "已安装",
+      "newer": "可用",
+      "beta": "Beta",
+      "ran": "于 {day} 在此安装",
+      "pages": {
+        "first": "第一页",
+        "previous": "上一页",
+        "next": "下一页",
+        "last": "最后一页"
+      },
+      "currentInfo": "此服务器当前运行的版本。",
+      "newerInfo": "比此服务器运行的版本更新：您可以安装它。",
+      "betaInfo": "提前发布的版本，供大家在正式发布前试用。"
     }
   },
   "installCount": {
@@ -8312,6 +8343,7 @@
       "thinking": "它的思考过程",
       "steps": "{count, plural, one {# 个步骤} other {# 个步骤}}",
       "stepFailed": "失败",
+      "stepFailedInfo": "此步骤回答时出现错误。",
       "stepCut": "内容过长无法完整显示：原始存档中包含其余部分。",
       "attachmentAt": "此文件位于 {path}。它未被导入。",
       "attachmentMissing": "存档中仅包含此文件的名称。"
@@ -12417,6 +12449,8 @@
   },
   "message": {
     "options": "此消息的选项",
+    "whole": "查看完整消息",
+    "yours": "您的请求",
     "delete": "删除",
     "sure": "确定删除此请求？",
     "about": "您的消息、其回答和步骤将被永久删除。它创建的内容（如文件或任务）以及我从中记住的内容将保留。",

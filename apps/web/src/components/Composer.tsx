@@ -29,6 +29,7 @@ import {
   type ReactNode,
 } from "react";
 import { flushSync } from "react-dom";
+import { Notice } from "@/components/Notice";
 import { useCan } from "@/lib/access";
 import { useModelChoice, useVoiceSettings, type RecentRequest } from "@/lib/api";
 import { activeChoice, stillChoosable } from "@bragnan/client/modelChoice";
@@ -566,9 +567,9 @@ export function Composer({
           </div>
         )}
         {problem && (
-          <p className="m-0 px-2 pb-1.5 text-[12px] text-danger" role="alert">
+          <Notice role="alert" className="mx-2 mb-1.5">
             {problem}
-          </p>
+          </Notice>
         )}
         {voice.note && (
           <p className="px-2 pb-1 text-[11px] text-muted" role="status">

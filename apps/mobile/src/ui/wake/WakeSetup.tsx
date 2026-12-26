@@ -143,7 +143,7 @@ export function WakeSetup({
               onChangeText={setPhrase}
             />
             {asked && problem ? (
-              <Note tone="danger">{t(`setup.problem.${problem}`)}</Note>
+              <Notice tone="danger">{t(`setup.problem.${problem}`)}</Notice>
             ) : (
               <Note>{t("setup.phraseHint")}</Note>
             )}

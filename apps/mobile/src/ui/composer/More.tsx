@@ -10,7 +10,7 @@ import { currentKey, groupModels, modelKey } from "@bragnan/client/modelChoice";
 import { fold } from "@bragnan/client/table";
 import { offersThinking, THINKING, thinkingOff } from "@bragnan/client/thinking";
 import { Icon, type IconName } from "../icons";
-import { Button, Field, Note } from "../kit";
+import { Button, Field, Note, Notice } from "../kit";
 import { SEARCH_FROM } from "../Pick";
 import { Sheet } from "../Sheet";
 import { useTheme } from "../theme";
@@ -289,7 +289,7 @@ function Models({ message, onChange, onDone }: { message: Message; onChange: Cha
         ))}
         {models.length > 0 && found.length === 0 && <Note>{tp("nothing")}</Note>}
       </ScrollView>
-      {(keep.isError || clear.isError) && <Note tone="danger">{tc("error")}</Note>}
+      {(keep.isError || clear.isError) && <Notice tone="danger">{tc("error")}</Notice>}
       {models.length > 0 && (
         <>
           <Button

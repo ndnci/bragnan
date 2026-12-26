@@ -8,7 +8,7 @@ import dynamic from "next/dynamic";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { Schemas } from "@bragnan/sdk";
 import { createPortal } from "react-dom";
-import { useVoiceSettings, useWholeQuestion } from "@/lib/api";
+import { isCut, useVoiceSettings, useWholeQuestion } from "@/lib/api";
 import { useSeen } from "@/lib/board";
 import { useGuide } from "@/lib/guide";
 import { stagesOf } from "@/lib/runSteps";
@@ -26,6 +26,7 @@ import { AnswerBody, isAnswered } from "./answer/AnswerBody";
 import { Asked } from "./thread/Asked";
 import { HandedBy } from "./thread/HandedBy";
 import { MessageTools, useMessageMenu } from "./thread/MessageMenu";
+import { useCut } from "./thread/WholeMessage";
 import { Waiting } from "./thread/PastExchange";
 import { AnswerCard } from "./answer/AnswerCard";
 import { TopicNav } from "./requests/TopicNav";
@@ -109,11 +110,13 @@ export function RunResult({
   bare?: boolean;
 }) {
   const t = useTranslations("run");
+  const tm = useTranslations("message");
   const notify = useNotify();
   const view = useRunStream(runId, { fresh: speak });
   const qc = useQueryClient();
   const done = isTerminal(view.phase);
   const { press, ...menu } = useMessageMenu();
+  const [folded, words] = useCut();
   const { phase, reading, steps, plan, approvals, text } = view;
   const stages = useMemo(
     () => stagesOf({ phase, steps, plan, approvals, text }),
@@ -239,7 +242,13 @@ export function RunResult({
       <RunSteps stages={stages} onOpen={() => showDetails(true)} />
     </div>
   );
-  const whole = useWholeQuestion(runId, question, full || thread);
+  const whole = useWholeQuestion(runId, question, full || thread || details);
+  const cut = folded || isCut(question);
+  const asked = (
+    <span ref={words} className="line-clamp-2" dir="auto">
+      {question}
+    </span>
+  );
 
   return (
     <>
@@ -277,10 +286,26 @@ export function RunResult({
             >
               <span className="sr-only">{t(view.handedBy ? "agent" : "you")}: </span>
               {/* Its own first letter says its direction, not the word before it. */}
-              <span className="line-clamp-2" dir="auto">
-                {question}
-              </span>
-              <MessageTools runId={runId} question={question} busy={!done && !reading} menu={menu} />
+              {cut ? (
+                <button
+                  type="button"
+                  data-words
+                  title={tm("whole")}
+                  className="block w-full cursor-pointer border-0 bg-transparent p-0 text-inherit [font:inherit] [text-align:inherit]"
+                  onClick={() => menu.showWhole(true)}
+                >
+                  {asked}
+                </button>
+              ) : (
+                asked
+              )}
+              <MessageTools
+                runId={runId}
+                question={question}
+                busy={!done && !reading}
+                cut={cut}
+                menu={menu}
+              />
             </p>
           </>
         )}
@@ -327,7 +352,7 @@ export function RunResult({
           opened
           onClose={() => showDetails(false)}
           runId={runId}
-          question={question}
+          question={whole}
           files={files}
           view={view}
           onLive={() => setLive({})}

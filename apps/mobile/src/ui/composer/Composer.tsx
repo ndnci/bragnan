@@ -24,7 +24,7 @@ import { forget, pickFiles, pickPhotos, scanPages, takePicture, textFile, type P
 import { stopSpeaking, useSpeaking } from "@/speaker";
 import type { Voice } from "@/voice";
 import { Icon, type IconName } from "../icons";
-import { Note } from "../kit";
+import { Note, Notice } from "../kit";
 import { mix, useTheme } from "../theme";
 import { Attachments } from "./Attachments";
 import { MessageChips } from "./Chips";
@@ -203,7 +203,11 @@ export function Composer({
       )}
       {said && (
         <View style={styles.note}>
-          <Note tone={wrong ? "danger" : said === told ? "ok" : undefined}>{said}</Note>
+          {wrong ? (
+            <Notice tone="danger">{said}</Notice>
+          ) : (
+            <Note tone={said === told ? "ok" : undefined}>{said}</Note>
+          )}
         </View>
       )}
       {!talking && (

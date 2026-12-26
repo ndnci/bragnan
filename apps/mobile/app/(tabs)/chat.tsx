@@ -1131,7 +1131,7 @@ function AtLimit({ runId, limit }: { runId: string; limit: string }) {
         />
       </View>
       <Note>{t(limit === "cost_unknown" ? "hintCost" : own ? "hintOwn" : "hint")}</Note>
-      {failed && <Note tone="danger">{tc("error")}</Note>}
+      {failed && <Notice tone="danger">{tc("error")}</Notice>}
       <Sheet open={editing} title={t("change")} close={tp("close")} onClose={() => setEditing(false)}>
         {run.data && (
           <LimitsForm
