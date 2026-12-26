@@ -30,7 +30,7 @@ export function RadialMenu({
 }) {
   const t = useTranslations("menu");
   const { data: me } = useMe();
-  const items = menuFor(me?.role);
+  const items = menuFor(me);
   const open = useUi((s) => s.menuOpen);
   const setMenuOpen = useUi((s) => s.setMenuOpen);
   const openPanel = useUi((s) => s.openPanel);

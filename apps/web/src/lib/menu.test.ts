@@ -20,12 +20,18 @@ describe("the menu around the sphere", () => {
   });
 
   it("is one list, with Administration for the roles that open some of it", () => {
-    const admin = menuFor({ capabilities: ["audit"] }).map((m) => m.id);
+    const admin = menuFor({ role: { capabilities: ["audit"] }, features: ["tables"] }).map((m) => m.id);
     expect(admin).toEqual(menuItems.map((m) => m.id));
     expect(admin[0]).toBe("activity");
     expect(admin.slice(-2)).toEqual(["account", "admin"]);
-    expect(menuFor({ capabilities: ["ask", "write"] }).map((m) => m.id)).toEqual(admin.slice(0, -1));
+    expect(
+      menuFor({ role: { capabilities: ["ask", "write"] }, features: ["tables"] }).map((m) => m.id),
+    ).toEqual(admin.slice(0, -1));
     expect(menuFor(null).map((m) => m.id)).not.toContain("admin");
+    // A place of something this instance does not offer is not there at all.
+    expect(menuFor({ role: { capabilities: ["ask"] }, features: [] }).map((m) => m.id)).not.toContain(
+      "tables",
+    );
   });
 
   it("forgives a click just beside a button, not one far from all", () => {

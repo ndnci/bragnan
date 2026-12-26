@@ -106,6 +106,10 @@
         "label": "Tâches",
         "description": "Votre liste d’actions partagée"
       },
+      "tables": {
+        "label": "Tableaux",
+        "description": "Vos listes avec des colonnes : candidatures, stocks, contacts…"
+      },
       "automations": {
         "label": "Automatisations",
         "description": "Travail récurrent et déclenché par événement"
@@ -9908,6 +9912,7 @@
     "groups": {
       "memory": "Mémoire",
       "tasks": "Tâches et rappels",
+      "tables": "Tableaux",
       "automations": "Automatisations",
       "calendar": "Agenda",
       "mail": "E-mail",
@@ -10050,7 +10055,12 @@
       "app_from_answer": "Créer une app à partir d’une réponse",
       "app_page_apis": "Voir les API dont une app a besoin",
       "app_page_connect": "Connecter une app à une API",
-      "delete_requests": "Supprimer des demandes"
+      "delete_requests": "Supprimer des demandes",
+      "list_tables": "Regarder les tableaux",
+      "find_rows": "Trouver des lignes dans un tableau",
+      "save_rows": "Écrire des lignes dans un tableau",
+      "delete_rows": "Supprimer des lignes d’un tableau",
+      "change_table": "Créer ou modifier un tableau"
     },
     "about": {
       "addresses_create": "Crée un alias ou une adresse temporaire qui arrive chez vous.",
@@ -10178,7 +10188,12 @@
       "app_from_answer": "Transforme une réponse qui a des réglages ou des boutons en une de vos apps.",
       "app_page_apis": "Regarde de quelles API vos apps ont besoin, et lesquelles de vos connexions conviennent.",
       "app_page_connect": "Choisit par laquelle de vos connexions API passe une app.",
-      "delete_requests": "Supprime les anciennes demandes que vous choisissez, avec leurs réponses."
+      "delete_requests": "Supprime les anciennes demandes que vous choisissez, avec leurs réponses.",
+      "list_tables": "Lit la liste de vos tableaux et leurs colonnes.",
+      "find_rows": "Trouve des lignes d’un tableau, les compte et fait les totaux.",
+      "save_rows": "Ajoute ou modifie des lignes d’un tableau, sans ajouter deux fois la même.",
+      "delete_rows": "Supprime pour de bon des lignes d’un tableau.",
+      "change_table": "Crée un tableau pour vous, ou change son nom et ses colonnes."
     },
     "details": {
       "addresses_create": "Crée une adresse sur le domaine de ce serveur, qui arrive dans votre adresse principale : un alias au nom de votre choix, ou une adresse temporaire au nom aléatoire, pour une inscription par exemple. Une adresse temporaire cesse de recevoir après la durée donnée, d’une heure à {$addressDays} jours. Vous approuvez chaque adresse avant sa création.",
@@ -10306,7 +10321,12 @@
       "app_from_answer": "Garde une réponse de la conversation comme page d’une app, mot pour mot, quand vous le demandez. C’est un brouillon que vous seul voyez : l’installer vous demande d’abord votre accord, et vos clés n’y sont jamais.",
       "app_page_apis": "Liste les API que les pages de vos apps installées lisent ou auxquelles elles envoient, ce qu’elles leur demandent, et vos connexions aux mêmes API. Il ne voit jamais vos clés et ne change rien.",
       "app_page_connect": "Configure une app installée avec l’une de vos connexions, uniquement vers l’API pour laquelle cette app a été faite. Vous donnez d’abord votre accord, sauf si vous en avez décidé autrement ; votre clé reste dans votre coffre, et vous pouvez choisir une autre connexion sur l’écran de l’app.",
-      "delete_requests": "Supprime les demandes que vous lui demandez de supprimer, par exemple les copies d’une demande envoyée plusieurs fois, chacune avec sa réponse et ses étapes. C’est définitif, et la liste vous est montrée avant. Ce qu’elles ont créé, comme des fichiers ou des tâches, et vos souvenirs restent. L’outil ne peut supprimer ni la demande à laquelle il répond, ni une demande encore en cours."
+      "delete_requests": "Supprime les demandes que vous lui demandez de supprimer, par exemple les copies d’une demande envoyée plusieurs fois, chacune avec sa réponse et ses étapes. C’est définitif, et la liste vous est montrée avant. Ce qu’elles ont créé, comme des fichiers ou des tâches, et vos souvenirs restent. L’outil ne peut supprimer ni la demande à laquelle il répond, ni une demande encore en cours.",
+      "list_tables": "Lit les noms de vos tableaux et de ceux partagés dans vos espaces, leur nombre de lignes et les colonnes de l’un d’eux. Ne change rien.",
+      "find_rows": "Trouve des lignes d’un de vos tableaux par conditions, par mots et dans un ordre, ou les compte et additionne leurs nombres. Lit vos tableaux et ceux partagés dans vos espaces, et ne change rien.",
+      "save_rows": "Ajoute des lignes à un de vos tableaux ou modifie celles qui y sont : toutes, ou aucune si l’une est fausse. Une ligne déjà présente est modifiée au lieu d’être ajoutée une seconde fois. Chaque changement reste dans l’historique de la ligne, avec la demande qui l’a fait. Dans un espace partagé, les autres le voient. Un mot de passe ou une clé est refusé.",
+      "delete_rows": "Supprime pour de bon des lignes d’un tableau, avec leur historique : impossible de les retrouver. Vous voyez d’abord le nom des lignes. Les colonnes et le tableau lui-même ne sont supprimés que par vous, sur leur écran.",
+      "change_table": "Crée un tableau avec les colonnes qui conviennent à ce que vous suivez, ou en modifie un : son nom, ses colonnes, leurs choix. Ne vide jamais une case, et ne supprime jamais une colonne ni un tableau : c’est vous qui le faites, sur leur écran."
     }
   },
   "notFound": {
@@ -11199,6 +11219,12 @@
         "about": "Chaque personne peut demander un résumé de sa journée, à l’heure de son choix. Rien n’est envoyé à quelqu’un qui ne l’a pas activé.",
         "value_on": "Activé : chaque personne peut activer le sien dans Mon Bragnan, Résumé matinal",
         "value_off": "Désactivé : personne n’en reçoit, et ceux configurés attendent"
+      },
+      "feature_tables": {
+        "name": "Tableaux",
+        "about": "Chacun crée ses propres tableaux (candidatures, stocks, contacts…), avec les colonnes de son choix. Son assistant et ses automatisations les remplissent et comptent ce qu’il y a dedans. Les désactiver ne supprime rien.",
+        "value_on": "Activé : chacun a Tableaux dans le menu",
+        "value_off": "Désactivé : les tableaux sont gardés, et personne ne les ouvre"
       }
     },
     "amounts": {

@@ -51,12 +51,13 @@ pub struct Preferences {
 
 /// The rows of the avatar's menu, besides the workspaces: the places of `apps/web/src/lib/menu.ts` in
 /// their order, the theme and signing out.
-pub const HEADER_ITEMS: [&str; 15] = [
+pub const HEADER_ITEMS: [&str; 16] = [
     "activity",
     "files",
     "memory",
     "vault",
     "tasks",
+    "tables",
     "calendar",
     "automations",
     "stats",

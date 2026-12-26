@@ -12,6 +12,7 @@ import {
   IconSearch,
   IconToggleRight,
   IconSunrise,
+  IconTable,
   IconTool,
   IconWorld,
   IconWorldSearch,
@@ -41,6 +42,7 @@ const ICONS: Record<string, Icon> = {
   answer_links: IconLink,
   morning_brief: IconSunrise,
   read_scans: IconScan,
+  tables: IconTable,
 };
 
 /** The model other programs name: Bragnan chooses the real one, as for any request. */

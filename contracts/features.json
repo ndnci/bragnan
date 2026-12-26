@@ -102,6 +102,16 @@
       "switch": "own",
       "default": true,
       "section": "features"
+    },
+    {
+      "id": "tables",
+      "name": "Tables",
+      "about": "Databases people make for what they follow, that Bragnan fills, finds and counts",
+      "group": "work",
+      "switch": "own",
+      "default": true,
+      "section": "features",
+      "tools": ["list_tables", "find_rows", "save_rows", "delete_rows", "change_table"]
     }
   ]
 }

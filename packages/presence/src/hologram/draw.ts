@@ -738,6 +738,51 @@ const tasks: Draw = (p, t) => {
   }
 };
 
+/** Rows that come one after the other, and a state that changes in one of them. */
+const table: Draw = (p, t) => {
+  const at = loop(t, 5.6);
+  const widths = [170, 130, 110];
+  p.box(100, 44, 440, 318, 16, { color: p.inks.pane });
+  p.box(100, 44, 440, 318, 16, { line: 1.8, alpha: 0.7 });
+  for (let row = 0; row < 6; row++) {
+    const y = 44 + row * 53;
+    const came = row === 0 ? 1 : during(at, 0.2 + row * 0.42, 0.6 + row * 0.42);
+    if (row > 0)
+      p.line(
+        [
+          [100, y],
+          [540, y],
+        ],
+        1.4,
+        { alpha: 0.4 },
+      );
+    p.with({ at: [(1 - came) * 30, 0], alpha: came }, () => {
+      let x = 120;
+      widths.forEach((width, column) => {
+        if (row === 0) p.box(x, y + 20, width * 0.55, 13, 6, { alpha: 0.95 });
+        else if (column === 1) {
+          const done = row === 3 ? during(at, 3.2, 3.7) : row % 2;
+          p.box(x, y + 15, 92, 24, 12, {
+            alpha: 0.25 + 0.3 * done,
+            color: done > 0 ? p.inks.accent : undefined,
+          });
+          p.tick(x + 46, y + 27, 13, done);
+        } else p.words(x, y + 23, width * 0.75, 1, { seed: row * 7 + column, alpha: 0.75 });
+        x += width;
+      });
+    });
+  }
+  for (const x of [278, 408])
+    p.line(
+      [
+        [x, 44],
+        [x, 362],
+      ],
+      1.4,
+      { alpha: 0.4 },
+    );
+};
+
 const reminder: Draw = (p, t) => {
   const at = loop(t, 4);
   const rings = at > 2.2 && at < 3.6;
@@ -1279,6 +1324,7 @@ export const DRAW: Record<Scene, Draw> = {
   send,
   calendar,
   tasks,
+  table,
   reminder,
   memory,
   talks,
@@ -1314,6 +1360,7 @@ export const STILL: Record<Scene, number> = {
   send: 1.7,
   calendar: 3,
   tasks: 3.4,
+  table: 4.4,
   reminder: 2.9,
   memory: 1.2,
   talks: 3.4,

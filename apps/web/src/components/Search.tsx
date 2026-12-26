@@ -86,7 +86,7 @@ export function Search() {
   const strong = (label: string) => query.trim() !== "" && matchesSearch(query, label);
 
   const places: Result[] = rank(
-    [...menuFor(role), ...placesApart]
+    [...menuFor(me), ...placesApart]
       .map(({ id, icon: Icon }) => ({
         key: `panel-${id}`,
         label: tm(`${id}.label`),

@@ -285,6 +285,7 @@ export const settingsTabs: SettingsTab[] = [
       "options.units.feature_answer_links",
       "options.units.feature_morning_brief",
       "options.units.feature_read_scans",
+      "options.units.feature_tables",
     ],
   },
   {

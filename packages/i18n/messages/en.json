@@ -106,6 +106,10 @@
         "label": "Tasks",
         "description": "Your shared action list"
       },
+      "tables": {
+        "label": "Tables",
+        "description": "Your lists with columns: applications, stock, contacts…"
+      },
       "automations": {
         "label": "Automations",
         "description": "Recurring and event-driven work"
@@ -9908,6 +9912,7 @@
     "groups": {
       "memory": "Memory",
       "tasks": "Tasks and reminders",
+      "tables": "Tables",
       "automations": "Automations",
       "calendar": "Calendar",
       "mail": "Email",
@@ -10050,7 +10055,12 @@
       "app_from_answer": "Make an app from an answer",
       "app_page_apis": "See the APIs an app needs",
       "app_page_connect": "Connect an app to an API",
-      "delete_requests": "Delete requests"
+      "delete_requests": "Delete requests",
+      "list_tables": "Look at the tables",
+      "find_rows": "Find rows in a table",
+      "save_rows": "Write rows in a table",
+      "delete_rows": "Delete rows of a table",
+      "change_table": "Make or change a table"
     },
     "about": {
       "addresses_create": "Makes an alias or a temporary address that delivers to you.",
@@ -10178,7 +10188,12 @@
       "app_from_answer": "Turns an answer with settings or buttons into an app of yours.",
       "app_page_apis": "Looks at which APIs your apps need, and which of your connections fit.",
       "app_page_connect": "Chooses which of your API connections an app goes through.",
-      "delete_requests": "Deletes past requests you choose, with their answers."
+      "delete_requests": "Deletes past requests you choose, with their answers.",
+      "list_tables": "Reads the list of your tables and their columns.",
+      "find_rows": "Finds rows of a table, counts them and adds them up.",
+      "save_rows": "Adds rows to a table or changes them, without adding one twice.",
+      "delete_rows": "Deletes rows of a table for good.",
+      "change_table": "Makes a table for you, or changes its name and its columns."
     },
     "details": {
       "addresses_create": "Makes an address on this server’s domain that delivers to your main one: an alias with the name you want, or a temporary address with a random name, for a sign-up for example. A temporary one stops receiving after the time given, from one hour to {$addressDays} days. You approve each address before it exists.",
@@ -10306,7 +10321,12 @@
       "app_from_answer": "Keeps an earlier answer of the conversation as the page of an app, word for word, when you ask for it. It is a draft only you can see: installing it asks you first, and your keys are never in it.",
       "app_page_apis": "Lists the APIs that the pages of your installed apps read or send to, with what they ask of them, and your connections to the same APIs. It never sees your keys, and changes nothing.",
       "app_page_connect": "Sets an installed app up with one of your own connections, only to the API that app was made for. You approve it first unless you decided otherwise; your key stays in your vault, and you can choose another connection on the screen of the app.",
-      "delete_requests": "Deletes the requests you ask it to delete, for example the copies of one you sent several times, each with its answer and its steps. This is for good, and it shows you the list first. What they made, such as files or tasks, and your memories stay. It cannot delete the request it is answering, nor one that is still at work."
+      "delete_requests": "Deletes the requests you ask it to delete, for example the copies of one you sent several times, each with its answer and its steps. This is for good, and it shows you the list first. What they made, such as files or tasks, and your memories stay. It cannot delete the request it is answering, nor one that is still at work.",
+      "list_tables": "Reads the names of your tables and of those shared in your spaces, how many rows they have, and the columns of one. It changes nothing.",
+      "find_rows": "Finds rows of one of your tables with conditions, words and an order, or counts them and adds up their numbers. It reads your tables and those shared in your spaces, and changes nothing.",
+      "save_rows": "Adds rows to one of your tables, or changes those that are there: all of them, or none if one is wrong. A row that is already there is changed instead of being added again. Each change stays in the history of the row, with the request that made it. In a shared space, the others see it. A password or a key is refused.",
+      "delete_rows": "Deletes rows of a table for good, with their history: they cannot be brought back. You see the names of the rows first. The columns and the table itself are only deleted by you, on their screen.",
+      "change_table": "Makes a new table with the columns that suit what you follow, or changes one: its name, its columns, their choices. It never empties a cell, and never deletes a column or a table: you do it on their screen."
     }
   },
   "notFound": {
@@ -11199,6 +11219,12 @@
         "about": "Each person may ask for a summary of their day, at the time they choose. Nothing is sent to someone who did not turn it on.",
         "value_on": "On: each person can turn on their own in My Bragnan, Morning brief",
         "value_off": "Off: nobody receives one, and those set up wait"
+      },
+      "feature_tables": {
+        "name": "Tables",
+        "about": "People make tables of their own (applications, stock, contacts…), with the columns they choose. Their assistant and their automations fill them, and count what is in them. Turning it off deletes nothing.",
+        "value_on": "On: everyone has Tables in the menu",
+        "value_off": "Off: the tables are kept, and nobody opens them"
       }
     },
     "amounts": {
