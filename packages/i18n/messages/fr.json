@@ -12349,6 +12349,8 @@
   },
   "message": {
     "options": "Options de ce message",
+    "whole": "Voir le message complet",
+    "yours": "Votre demande",
     "delete": "Supprimer",
     "sure": "Supprimer cette demande ?",
     "about": "Votre message, sa réponse et ses étapes sont supprimés définitivement. Ce qu’elle a créé, comme des fichiers ou des tâches, et ce que j’en ai retenu restent.",
