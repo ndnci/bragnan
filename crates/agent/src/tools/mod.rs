@@ -1221,7 +1221,16 @@ mod tests {
             .with_mail(bragnan_mail::Settings::default())
             .with_sandbox(Some(client.with_internet(true)));
         let tools = r.outside_content_tools();
-        assert_eq!(tools.len(), 5, "{tools:?}");
+        let expected = [
+            "call_api",
+            "mail_read",
+            "mail_search",
+            // What a person sends from their phone: a contact or an event somebody else may have written.
+            "my_phone",
+            "run_code_online",
+            "test_automation_script",
+        ];
+        assert_eq!(tools, expected);
         let has = |name: &str| tools.iter().any(|t| t == name);
         assert!(
             has(automation_scripts::TEST),

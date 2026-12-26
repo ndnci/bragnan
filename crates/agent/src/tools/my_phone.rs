@@ -230,7 +230,7 @@ impl Tool for MyPhone {
             if !paired(&ctx).await? {
                 return Err(ToolError::Failed(
                     "No phone is paired with Bragnan. The person installs the Bragnan app on it, then pairs it in \
-                     My Bragnan, Devices, Pair a device (/account/devices)."
+                     My Bragnan, Devices, Pair a device (/account/sessions)."
                         .into(),
                 ));
             }
