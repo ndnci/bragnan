@@ -1080,7 +1080,9 @@ pub async fn execute_with_files(
         // Each turn found one more model without tools; the last one ends the request, whatever happens.
         for left in (0..WITHOUT_TOOLS_TRIES).rev() {
             let may_again = left > 0;
-            match work(
+            // The work of a request is one inside the other (a turn, its calls, one call, its helpers), and each
+            // holds all the state of what it waits for. Boxed at each level, or the stack of a thread is too small.
+            let work = Box::pin(work(
                 db,
                 env,
                 mode,
@@ -1093,9 +1095,8 @@ pub async fn execute_with_files(
                 &stop,
                 before,
                 may_again,
-            )
-            .await?
-            {
+            ));
+            match work.await? {
                 Worked::Done => break,
                 Worked::Again(b) => before = Some(b),
             }
@@ -1510,7 +1511,7 @@ async fn work(
         thought: Thought::new(run.thinking(), mode),
     };
     let answering = async {
-        let end = agent.run(&run).await;
+        let end = Box::pin(agent.run(&run)).await;
         // What it worked is kept, whatever happens next.
         runs::set_worked(db, scope, run.id, clock.worked_ms())
             .await
@@ -2419,7 +2420,7 @@ impl AgentLoop<'_> {
 
             let pending = pending_calls(&transcript);
             if !pending.is_empty() {
-                match self.process_calls(run, &transcript, pending).await? {
+                match Box::pin(self.process_calls(run, &transcript, pending)).await? {
                     CallsOutcome::Results(msg, stop) => {
                         turns::push(self.db, self.scope, run.id, &msg)
                             .await
@@ -2507,7 +2508,7 @@ impl AgentLoop<'_> {
                 (specs, self.full_messages(transcript))
             };
             let light = self.on_light_model();
-            let turn = match self.call_model(run, messages, specs, title).await? {
+            let turn = match Box::pin(self.call_model(run, messages, specs, title)).await? {
                 Ok(t) => t,
                 Err(end) => return Ok(end),
             };
@@ -3717,8 +3718,16 @@ impl AgentLoop<'_> {
                             }
                             None => {
                                 let _slot = slots.acquire().await.ok();
-                                self.run_call(run, offered, id, name, (*arguments).clone(), later, asked)
-                                    .await
+                                Box::pin(self.run_call(
+                                    run,
+                                    offered,
+                                    id,
+                                    name,
+                                    (*arguments).clone(),
+                                    later,
+                                    asked,
+                                ))
+                                .await
                             }
                         }
                     }
@@ -3994,7 +4003,7 @@ impl AgentLoop<'_> {
             decision,
             reason,
             granted,
-        } = self.judge(run, tool.as_ref(), &def, &ctx, &args).await?;
+        } = Box::pin(self.judge(run, tool.as_ref(), &def, &ctx, &args)).await?;
         // What was answered to this very call wins over what was allowed since for the others like it.
         let decision = match decision {
             Decision::Allow if self.was_refused(run, call_id).await? => Decision::Ask,
@@ -4137,7 +4146,7 @@ impl AgentLoop<'_> {
 
         if def.name == DELEGATE {
             // A helper that stopped where it is leaves its step running: it goes on from there.
-            return match self.delegate(run, step.id, offered, &args, asked).await? {
+            return match Box::pin(self.delegate(run, step.id, offered, &args, asked)).await? {
                 Ok((status, summary, record)) => {
                     self.finish_call(run, step.id, status, &summary, record).await
                 }
