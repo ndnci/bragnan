@@ -12109,6 +12109,7 @@
       "automations_tick": "Start af de automatiseringer, der er forfaldne",
       "browser": "Assistentens browser",
       "calendar_sync": "Kalendersynkronisering",
+      "chat_receive": "Filer sendt fra en chat-app",
       "domains_recheck": "Tjek af domænerne",
       "files_migrate": "Flytning af filer til en anden opbevaring",
       "files_purge": "Tømning af papirkurven",

@@ -12109,6 +12109,7 @@
       "automations_tick": "A iniciar as automações que estão pendentes",
       "browser": "Navegador do assistente",
       "calendar_sync": "Sincronização de calendário",
+      "chat_receive": "Ficheiros enviados de uma aplicação de chat",
       "domains_recheck": "A verificar os domínios",
       "files_migrate": "A mover ficheiros para outro armazenamento",
       "files_purge": "A esvaziar o lixo",

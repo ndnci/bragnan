@@ -12109,6 +12109,7 @@
       "automations_tick": "Lancement des automatisations prévues",
       "browser": "Navigateur de l’assistant",
       "calendar_sync": "Synchronisation d’un agenda",
+      "chat_receive": "Fichiers envoyés depuis une messagerie",
       "domains_recheck": "Vérification des domaines",
       "files_migrate": "Déplacement des fichiers vers un autre stockage",
       "files_purge": "Vidage de la corbeille",

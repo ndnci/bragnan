@@ -12109,6 +12109,7 @@
       "automations_tick": "Käynnistetään erääntyneet automaatiot",
       "browser": "Avustajan selain",
       "calendar_sync": "Kalenterin synkronointi",
+      "chat_receive": "Tiedostot lähetetty chat-sovelluksesta",
       "domains_recheck": "Tarkistetaan verkkotunnukset",
       "files_migrate": "Siirretään tiedostoja toiseen tallennustilaan",
       "files_purge": "Tyhjennetään roskakori",

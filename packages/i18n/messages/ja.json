@@ -12109,6 +12109,7 @@
       "automations_tick": "実行予定の自動化を開始",
       "browser": "アシスタントのブラウザ",
       "calendar_sync": "カレンダー同期",
+      "chat_receive": "チャットアプリから送信されたファイル",
       "domains_recheck": "ドメインを確認中",
       "files_migrate": "ファイルを別のストレージに移動中",
       "files_purge": "ゴミ箱を空にする作業",
