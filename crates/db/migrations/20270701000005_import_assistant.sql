@@ -40,7 +40,14 @@ ALTER TABLE conversations ADD CONSTRAINT conversations_imported_from_check CHECK
     'lobehub', 'anythingllm', 'khoj', 'goose', 'jan', 'chatbox', 'other'
 ));
 
--- The requests of such a conversation.
-ALTER TABLE runs DROP CONSTRAINT runs_purpose_check;
-ALTER TABLE runs ADD CONSTRAINT runs_purpose_check
-    CHECK (purpose IN ('find', 'introduction', 'layout', 'layout_phone', 'moving'));
+-- The requests of such a conversation, added to the kinds there are, whatever other migrations put in the list.
+DO $$
+DECLARE
+    known text;
+BEGIN
+    SELECT string_agg(quote_literal(m[1]), ', ') INTO STRICT known
+      FROM pg_constraint c, regexp_matches(pg_get_constraintdef(c.oid), '''([a-z_]+)''', 'g') m
+     WHERE c.conrelid = 'runs'::regclass AND c.conname = 'runs_purpose_check';
+    ALTER TABLE runs DROP CONSTRAINT runs_purpose_check;
+    EXECUTE format('ALTER TABLE runs ADD CONSTRAINT runs_purpose_check CHECK (purpose IN (%s, ''moving''))', known);
+END $$;
