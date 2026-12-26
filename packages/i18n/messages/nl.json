@@ -5558,6 +5558,37 @@
       "needsManager": "Er installeert niets vanzelf op deze server: het vereist de manager, die deze installatie niet heeft.",
       "connectFirst": "Er installeert nog niets vanzelf: verbind Bragnan eerst met zijn platform.",
       "failed": "Bragnan {version} heeft zichzelf niet geïnstalleerd en wordt niet opnieuw geprobeerd. Je kunt nog steeds op Update drukken."
+    },
+    "notes": {
+      "original": "Origineel",
+      "translation": "Vertalen",
+      "translationAbout": "Je assistent vertaalt deze notities in jouw taal, met jouw model.",
+      "translationWorking": "Bezig met vertalen…",
+      "summary": "Samenvatten",
+      "summaryAbout": "Je assistent vertelt in een paar regels wat belangrijk is, met jouw model.",
+      "summaryWorking": "Bezig met samenvatten…",
+      "noModel": "Hiervoor is een model nodig: voeg er een toe in Mijn Bragnan, Modellen.",
+      "failed": "De notities konden niet worden gelezen door de assistent",
+      "byBragnan": "Geschreven door je assistent op basis van de notities van het project, die de referentie vormen."
+    },
+    "versions": {
+      "all": "Alle versies ({count})",
+      "title": "Alle versies",
+      "intro": "Wat elke versie van Bragnan heeft veranderd. Druk op een versie om deze te lezen.",
+      "none": "De lijst verschijnt bij de volgende controle op nieuwe versies.",
+      "current": "Geïnstalleerd",
+      "newer": "Beschikbaar",
+      "beta": "Bèta",
+      "ran": "hier geïnstalleerd op {day}",
+      "pages": {
+        "first": "Eerste pagina",
+        "previous": "Vorige pagina",
+        "next": "Volgende pagina",
+        "last": "Laatste pagina"
+      },
+      "currentInfo": "De versie die deze server nu draait.",
+      "newerInfo": "Nieuwere dan de versie die deze server draait: je kunt deze installeren.",
+      "betaInfo": "Een vroeg gepubliceerde versie, om uit te proberen voordat iedereen deze krijgt."
     }
   },
   "installCount": {
@@ -12538,6 +12569,8 @@
   },
   "message": {
     "options": "Opties voor dit bericht",
+    "whole": "Bekijk het volledige bericht",
+    "yours": "Uw verzoek",
     "delete": "Verwijderen",
     "sure": "Dit verzoek verwijderen?",
     "about": "Jouw bericht, het antwoord en de stappen worden definitief verwijderd. Wat het heeft gemaakt, zoals bestanden of taken, en wat ik ervan onthoud, blijft behouden.",

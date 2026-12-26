@@ -64,6 +64,7 @@ pub mod protocol;
 pub mod providers;
 pub mod purchases;
 pub mod query_vectors;
+pub mod release_notes;
 pub mod reliability;
 pub mod requests;
 pub mod robots;
