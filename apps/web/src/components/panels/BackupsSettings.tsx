@@ -1,7 +1,8 @@
 "use client";
 
 import { COUNTED, underWay } from "@bragnan/client/backups";
-import { ActionIcon, Alert, Button, Loader, Tooltip } from "@mantine/core";
+import { ActionIcon, Button, Loader, Tooltip } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import {
   IconArrowBackUp,
   IconDeviceFloppy,

@@ -1,6 +1,7 @@
 "use client";
 
-import { Alert, Button, Modal } from "@mantine/core";
+import { Button, Modal } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import { IconReplace, IconShieldCheck } from "@tabler/icons-react";
 import { useLocale, useTranslations } from "next-intl";
 import type { AppStoreVersion } from "@/lib/api";

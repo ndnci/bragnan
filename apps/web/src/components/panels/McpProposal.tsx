@@ -1,7 +1,8 @@
 "use client";
 
-import { Alert, Button, PasswordInput } from "@mantine/core";
-import { IconAlertTriangle, IconPlugConnected } from "@tabler/icons-react";
+import { Button, PasswordInput } from "@mantine/core";
+import { Alert } from "@/components/Alert";
+import { IconPlugConnected } from "@tabler/icons-react";
 import { ApiError } from "@bragnan/sdk";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
@@ -128,12 +129,7 @@ export function McpProposalCard({ server: s }: { server: McpServer }) {
           </div>
         </div>
         {s.proposal.outside && (
-          <Alert
-            color="yellow"
-            variant="light"
-            p="xs"
-            icon={<IconAlertTriangle size={16} aria-hidden="true" />}
-          >
+          <Alert color="yellow" variant="light" p="xs">
             <span className="text-xs">{t("proposed.outside")}</span>
           </Alert>
         )}

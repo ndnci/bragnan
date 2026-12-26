@@ -1,6 +1,7 @@
 "use client";
 
-import { Alert, Anchor, Button, Loader, PasswordInput, TextInput } from "@mantine/core";
+import { Anchor, Button, Loader, PasswordInput, TextInput } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import {
   IconExternalLink,
   IconMail,

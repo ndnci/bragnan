@@ -1,6 +1,7 @@
 "use client";
 
-import { Alert, Button, Loader, type ButtonProps } from "@mantine/core";
+import { Button, Loader, type ButtonProps } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import {
   IconAlertTriangle,
   IconCircleCheck,

@@ -1,6 +1,7 @@
 "use client";
 
-import { Alert, Button, Collapse } from "@mantine/core";
+import { Button, Collapse } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import type { NextModel } from "@bragnan/client/modelChoice";
 import { originalError, shortModel, type PicturesUnseen } from "@bragnan/client/modelTrouble";
 import { IconChevronDown, IconCpu, IconPhotoOff } from "@tabler/icons-react";

@@ -1,6 +1,7 @@
 "use client";
 
-import { Alert, Button } from "@mantine/core";
+import { Button } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import {
   IconApi,
   IconApps,

@@ -1,7 +1,8 @@
 "use client";
 
-import { Alert, Button, NumberInput, Progress } from "@mantine/core";
-import { IconAdjustments, IconAlertTriangle } from "@tabler/icons-react";
+import { Button, NumberInput, Progress } from "@mantine/core";
+import { Alert } from "@/components/Alert";
+import { IconAdjustments } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { DisabledReason } from "@/components/Explain";
@@ -162,7 +163,7 @@ function Change({
           />
           <p className="m-0 text-xs text-muted">{t("empty")}</p>
           {now != null && (mb ?? m.default_mb) * 2 ** 20 < now && (
-            <Alert color="yellow" icon={<IconAlertTriangle size={16} />} role="status">
+            <Alert color="yellow" role="status">
               {t("belowUse", { used: bytes(now) })}
             </Alert>
           )}

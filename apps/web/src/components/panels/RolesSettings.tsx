@@ -1,7 +1,8 @@
 "use client";
 
 import type { Schemas } from "@bragnan/sdk";
-import { Alert, Button, NumberInput, Progress, Radio, Switch, Textarea, TextInput } from "@mantine/core";
+import { Button, NumberInput, Progress, Radio, Switch, Textarea, TextInput } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import {
   IconCheck,
   IconCopy,

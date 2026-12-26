@@ -1,6 +1,7 @@
 "use client";
 
-import { Alert, Anchor, Button, NumberInput, PasswordInput, Switch, TextInput } from "@mantine/core";
+import { Anchor, Button, NumberInput, PasswordInput, Switch, TextInput } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import { IconRefresh, IconWorldWww } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";

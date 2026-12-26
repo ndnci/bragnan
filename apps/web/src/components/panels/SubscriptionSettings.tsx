@@ -1,6 +1,7 @@
 "use client";
 
-import { Alert, Button, Progress } from "@mantine/core";
+import { Button, Progress } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import {
   IconArrowUp,
   IconCreditCard,
@@ -157,11 +158,7 @@ function Plan({
         <span className="text-sm text-muted">{price(s.price)}</span>
       </div>
       {s.changing_to && (
-        <Alert
-          color="blue"
-          icon={<IconInfoCircle size={18} />}
-          title={t("changing.title", { plan: s.changing_to })}
-        >
+        <Alert color="blue" title={t("changing.title", { plan: s.changing_to })}>
           {t("changing.text")}
         </Alert>
       )}

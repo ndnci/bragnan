@@ -1,8 +1,8 @@
 "use client";
 
-import { Alert, Button, Collapse } from "@mantine/core";
+import { Button, Collapse } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import {
-  IconAlertTriangle,
   IconAt,
   IconHash,
   IconMessages,
@@ -74,13 +74,7 @@ export function ChatPlaces({ app, link }: { app: ChatApp; link: ChatLink }) {
         </Collapse>
       )}
       {(connecting || groups.length > 0) && (
-        <Alert
-          color="yellow"
-          variant="light"
-          role="note"
-          p="xs"
-          icon={<IconAlertTriangle size={16} aria-hidden="true" />}
-        >
+        <Alert color="yellow" variant="light" role="note" p="xs">
           {t("everybody")}
         </Alert>
       )}

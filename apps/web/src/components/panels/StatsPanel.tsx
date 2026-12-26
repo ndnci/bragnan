@@ -1,6 +1,7 @@
 "use client";
 
-import { Alert, Button, Menu, SegmentedControl, Switch } from "@mantine/core";
+import { Button, Menu, SegmentedControl, Switch } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import { IconChevronDown, IconDownload, IconTable } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";

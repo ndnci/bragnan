@@ -1,6 +1,7 @@
 "use client";
 
-import { Alert, Button, Checkbox, Modal, Textarea } from "@mantine/core";
+import { Button, Checkbox, Modal, Textarea } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import { IconArrowLeft, IconDownload, IconTrash } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";

@@ -1,9 +1,9 @@
 "use client";
 
-import { Alert, Button, Textarea, Tooltip, UnstyledButton } from "@mantine/core";
+import { Button, Textarea, Tooltip, UnstyledButton } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import {
   IconAdjustments,
-  IconAlertTriangle,
   IconChevronRight,
   IconClockPause,
   IconMessage2,
@@ -121,7 +121,6 @@ export function AskBar({ automation: a }: { automation: Automation }) {
       color="yellow"
       variant="light"
       className="shrink-0"
-      icon={<IconAlertTriangle aria-hidden="true" />}
       title={t("failed")}
       data-testid="automation-ask"
     >

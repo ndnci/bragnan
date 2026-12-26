@@ -1,7 +1,8 @@
 "use client";
 
-import { Alert, Button, Checkbox, SegmentedControl, Switch } from "@mantine/core";
-import { IconAlertTriangle, IconArrowRight } from "@tabler/icons-react";
+import { Button, Checkbox, SegmentedControl, Switch } from "@mantine/core";
+import { Alert } from "@/components/Alert";
+import { IconArrowRight } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { opens } from "@/lib/access";
@@ -214,13 +215,7 @@ function AlwaysAsksList({ now }: { now: Autonomy }) {
             onChange={(e) => void change(id, e.currentTarget.checked)}
           />
           {!now.settings[`ask_${id}`] && (
-            <Alert
-              color="yellow"
-              variant="light"
-              p="xs"
-              className="ms-12"
-              icon={<IconAlertTriangle size={16} aria-hidden="true" />}
-            >
+            <Alert color="yellow" variant="light" p="xs" className="ms-12">
               <span className="text-xs">{t(`asks.${id}.risk`)}</span>
             </Alert>
           )}

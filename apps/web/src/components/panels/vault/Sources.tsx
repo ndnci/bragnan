@@ -1,8 +1,8 @@
 "use client";
 
-import { Alert, Button, Checkbox, PasswordInput, TextInput } from "@mantine/core";
+import { Button, Checkbox, PasswordInput, TextInput } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import {
-  IconAlertTriangle,
   IconFileImport,
   IconFileTypeCsv,
   IconPlugConnected,
@@ -178,7 +178,7 @@ function SourceRow({ source }: { source: VaultSource }) {
         {source.synced_at ? t("synced", { when: ago(source.synced_at) }) : t("neverSynced")}
       </span>
       {source.error && (
-        <Alert color="red" variant="light" icon={<IconAlertTriangle size={16} aria-hidden="true" />} p="xs">
+        <Alert color="red" variant="light" p="xs">
           {SOURCE_ERRORS.has(source.error) ? tl(`errors.${source.error}`) : t("failed")}
         </Alert>
       )}

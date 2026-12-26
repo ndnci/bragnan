@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  Alert,
   Badge,
   Button,
   Checkbox,
@@ -11,8 +10,8 @@ import {
   SegmentedControl,
   Switch,
 } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import {
-  IconAlertTriangle,
   IconArchive,
   IconBrain,
   IconDownload,
@@ -279,11 +278,7 @@ function Upload({ onUploaded }: { onUploaded: (id: string) => void }) {
               </div>
             )}
           </div>
-          {error && (
-            <Alert color="red" icon={<IconAlertTriangle size={16} />}>
-              {error}
-            </Alert>
-          )}
+          {error && <Alert color="red">{error}</Alert>}
         </>
       )}
     </Card>
@@ -749,9 +744,7 @@ function ReportCard({
   if (r.error)
     return (
       <Card id="agent-import-report" title={t("steps.titleFailed", { platform })} actions={actions}>
-        <Alert color="red" icon={<IconAlertTriangle size={16} />}>
-          {item.archive_bytes == null ? t("report.failed") : t("steps.failed")}
-        </Alert>
+        <Alert color="red">{item.archive_bytes == null ? t("report.failed") : t("steps.failed")}</Alert>
         {item.archive_bytes != null && (
           <Button className="self-start" loading={retrying} onClick={onRetry}>
             {tc("retry")}
@@ -1001,11 +994,7 @@ function DigestCard({ item }: { item: AgentImport }) {
           </Button>
         )}
       </div>
-      {d.status === "paused" && d.reason && (
-        <Alert color="yellow" icon={<IconAlertTriangle size={16} />}>
-          {t(`reasons.${d.reason}`)}
-        </Alert>
-      )}
+      {d.status === "paused" && d.reason && <Alert color="yellow">{t(`reasons.${d.reason}`)}</Alert>}
       {r && (
         <>
           <ul className="m-0 flex list-disc flex-col gap-1 ps-5 text-[13px]">

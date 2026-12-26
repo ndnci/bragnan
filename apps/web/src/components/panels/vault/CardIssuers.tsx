@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  Alert,
   Anchor,
   Button,
   Collapse,
@@ -11,8 +10,8 @@ import {
   TextInput,
   UnstyledButton,
 } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import {
-  IconAlertTriangle,
   IconChevronDown,
   IconCreditCard,
   IconExternalLink,
@@ -143,7 +142,7 @@ export function CardIssuersSection() {
           <ConnectForm entries={catalog.data} onDone={() => setConnecting(false)} />
         ) : (
           catalog.isError && (
-            <Alert color="red" variant="light" icon={<IconAlertTriangle size={16} aria-hidden="true" />}>
+            <Alert color="red" variant="light">
               {t("errors.failed")}
             </Alert>
           )
@@ -214,7 +213,7 @@ function IssuerRow({
         </span>
       )}
       {c.status === "failed" && (
-        <Alert color="red" variant="light" icon={<IconAlertTriangle size={16} aria-hidden="true" />} p="xs">
+        <Alert color="red" variant="light" p="xs">
           {errorText(t, c.error)}
         </Alert>
       )}
@@ -555,12 +554,7 @@ function ConnectForm({ entries, onDone }: { entries: CardIssuerEntry[]; onDone: 
             </span>
             <Capabilities entry={entry} />
             {entry.audience === "business" && (
-              <Alert
-                color="yellow"
-                variant="light"
-                p="xs"
-                icon={<IconAlertTriangle size={16} aria-hidden="true" />}
-              >
+              <Alert color="yellow" variant="light" p="xs">
                 {t("businessOnly")}
               </Alert>
             )}

@@ -1,6 +1,7 @@
 "use client";
 
-import { Alert, Button, Modal, Progress, Stepper } from "@mantine/core";
+import { Button, Modal, Progress, Stepper } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import {
   IconAlertTriangle,
   IconBolt,
@@ -92,11 +93,7 @@ export function ImportProgress({
           })}
         </Stepper>
         {running && <p className="m-0 text-xs text-muted">{t("closable")}</p>}
-        {failed && (
-          <Alert color="red" icon={<IconAlertTriangle size={16} />}>
-            {t("failed")}
-          </Alert>
-        )}
+        {failed && <Alert color="red">{t("failed")}</Alert>}
         {item.report?.check && <Counted check={item.report.check} some={item.report.left_out.length > 0} />}
         <div className="flex flex-wrap justify-end gap-2">
           {failed && (

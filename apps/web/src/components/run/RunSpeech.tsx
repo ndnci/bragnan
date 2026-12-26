@@ -1,10 +1,10 @@
 "use client";
 
-import { ActionIcon, Alert, Button, Tooltip, UnstyledButton } from "@mantine/core";
+import { ActionIcon, Button, Tooltip, UnstyledButton } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import { notifications } from "@mantine/notifications";
 import { modelFailure, providerSaid } from "@bragnan/client/modelTrouble";
 import {
-  IconAlertTriangle,
   IconBrowser,
   IconDeviceDesktop,
   IconPlayerPause,
@@ -425,13 +425,7 @@ function Failure({
   const tm = useTranslations("modelTrouble");
   if (!error) return null;
   return (
-    <Alert
-      color="red"
-      variant="transparent"
-      p={0}
-      className="mt-1.5 text-start"
-      icon={<IconAlertTriangle size={18} aria-hidden="true" />}
-    >
+    <Alert color="red" variant="transparent" p={0} className="mt-1.5 text-start">
       <p className="m-0 text-xs [overflow-wrap:anywhere]">
         {failure
           ? tm(`failed.${failure}`)
