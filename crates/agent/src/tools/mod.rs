@@ -49,6 +49,7 @@ pub mod show;
 pub mod skill_catalog;
 pub mod skill_scripts;
 pub mod skills;
+pub mod tables;
 pub mod tasks;
 pub mod teaching;
 pub mod training;
@@ -945,6 +946,7 @@ impl Registry {
             .chain(crate::together::all())
             .chain(crate::erase::all())
             .chain(memory::all())
+            .chain(tables::all())
             .chain(tasks::all())
             .chain(automations::all())
             .chain(reminders::all())
@@ -1027,6 +1029,7 @@ mod tests {
                 + crate::together::all().len()
                 + crate::erase::all().len()
                 + memory::all().len()
+                + tables::all().len()
                 + tasks::all().len()
                 + automations::all().len()
                 + reminders::all().len()

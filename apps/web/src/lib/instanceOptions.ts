@@ -69,6 +69,7 @@ export const OPTION_CARDS = {
     "feature_office_files",
     "feature_outside_media",
     "feature_import_assistant",
+    "feature_tables",
   ],
   // Shown by SandboxLimits and SandboxBrowsers, with what the server recommends.
   sandbox: [

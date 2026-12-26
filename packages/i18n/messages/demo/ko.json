@@ -105,5 +105,33 @@
   "reminders": {
     "library": "도서관에 책 반납하기",
     "cake": "샘에게 케이크 물어보기"
+  },
+  "tables": {
+    "quotes": "집 견적",
+    "quotesAbout": "누가 무엇을 제안했고, 내가 무엇을 결정했는지.",
+    "company": "회사",
+    "state": "위치",
+    "asked": "제시",
+    "received": "받음",
+    "accepted": "수락",
+    "declined": "거절",
+    "work": "작업",
+    "roof": "지붕",
+    "gutters": "홈통",
+    "terrace": "테라스",
+    "price": "가격",
+    "deposit": "30% 계약금",
+    "visit": "방문",
+    "insured": "보험",
+    "email": "이메일",
+    "waiting": "답변 대기",
+    "books": "읽을 책",
+    "title": "제목",
+    "pages": "페이지",
+    "read": "읽음",
+    "before": "마감일",
+    "novel": "바닷가의 짧은 소설",
+    "essay": "걷기에 관한 에세이",
+    "letters": "노라가 추천한 편지들"
   }
 }

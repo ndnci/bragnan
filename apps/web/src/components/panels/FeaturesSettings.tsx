@@ -16,6 +16,7 @@ import {
   IconToggleRight,
   IconServerBolt,
   IconSunrise,
+  IconTable,
   IconTool,
   IconWorld,
   IconWorldSearch,
@@ -49,6 +50,7 @@ const ICONS: Record<string, Icon> = {
   office_files: IconFileTypePpt,
   outside_media: IconPlayerPlay,
   import_assistant: IconServerBolt,
+  tables: IconTable,
 };
 
 /** The model other programs name: Bragnan chooses the real one, as for any request. */

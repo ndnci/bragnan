@@ -8369,6 +8369,224 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/tables": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listTables"];
+        put?: never;
+        post: operations["createTable"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tables/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Rows of any table that have these words. */
+        get: operations["searchTables"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tables/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getTable"];
+        put?: never;
+        post?: never;
+        /** Deletes a table with its columns, its rows and their history, for good. */
+        delete: operations["deleteTable"];
+        options?: never;
+        head?: never;
+        patch: operations["updateTable"];
+        trace?: never;
+    };
+    "/api/v1/tables/{id}/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** The rows that match, as a CSV file. */
+        post: operations["exportTable"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tables/{id}/fields": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["addTableField"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tables/{id}/fields/{field_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Deletes a column and what it held in every row. */
+        delete: operations["deleteTableField"];
+        options?: never;
+        head?: never;
+        /** Changes a column. A new kind keeps the values that can follow it; the others are only emptied with `accept_loss`. */
+        patch: operations["updateTableField"];
+        trace?: never;
+    };
+    "/api/v1/tables/{id}/rows": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Adds and changes rows, all of them or none. */
+        post: operations["saveTableRows"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tables/{id}/rows/delete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Deletes rows with their history, for good. */
+        post: operations["deleteTableRows"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tables/{id}/rows/find": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** The rows that match conditions and words, in an order. */
+        post: operations["findTableRows"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tables/{id}/rows/{row_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A row with what it names, the rows that name it and what happened to it. */
+        get: operations["getTableRow"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tables/{id}/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** How many rows match, in all and for each value of a column, with sums, averages and extremes. */
+        post: operations["summarizeTable"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tables/{id}/views": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["createTableView"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tables/{id}/views/{view_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["deleteTableView"];
+        options?: never;
+        head?: never;
+        patch: operations["updateTableView"];
+        trace?: never;
+    };
     "/api/v1/task-labels": {
         parameters: {
             query?: never;
@@ -12928,6 +13146,49 @@ export interface components {
             /** Format: uuid */
             provider_id: string;
         };
+        DataTable: {
+            /** Format: date-time */
+            archived_at?: string | null;
+            /** @description The caller may change it. */
+            can_edit: boolean;
+            color: string;
+            created_by_agent: boolean;
+            description?: string | null;
+            icon?: string | null;
+            /** Format: uuid */
+            id: string;
+            name: string;
+            /** Format: double */
+            position: number;
+            /** Format: int64 */
+            rows: number;
+            /** Format: date-time */
+            updated_at: string;
+            /** Format: uuid */
+            workspace_id: string;
+        };
+        DataTableDetail: components["schemas"]["DataTable"] & {
+            /** @description In their order; the first text names a row. */
+            fields: components["schemas"]["TableField"][];
+            views: components["schemas"]["TableView"][];
+        };
+        DataTableRequest: {
+            archived?: boolean | null;
+            color?: string | null;
+            description?: string | null;
+            /** @description When creating: its columns, in order. Without any, it has one text, `Name`. */
+            fields?: components["schemas"]["TableFieldRequest"][];
+            icon?: string | null;
+            /** @description Required when creating. */
+            name?: string | null;
+            /** Format: double */
+            position?: number | null;
+            /**
+             * Format: uuid
+             * @description When creating (default: the personal one).
+             */
+            workspace_id?: string | null;
+        };
         DecideApprovalRequest: {
             /** @description The same answer for those asked at the same time (`batch_id`). */
             all?: boolean;
@@ -12940,7 +13201,14 @@ export interface components {
              */
             remember?: string | null;
         };
+        DeleteRowsRequest: {
+            rows: string[];
+        };
         DeletedRecordings: {
+            /** Format: int64 */
+            deleted: number;
+        };
+        DeletedRows: {
             /** Format: int64 */
             deleted: number;
         };
@@ -13338,6 +13606,9 @@ export interface components {
             origin?: string | null;
             text?: string | null;
             title: string;
+        };
+        ExportTableRequest: components["schemas"]["TableFilter"] & {
+            sort?: components["schemas"]["TableSort"][];
         };
         FailedInstall: {
             error: string;
@@ -18041,6 +18312,22 @@ export interface components {
              */
             sites?: string[] | null;
         };
+        SaveRowsRequest: {
+            /** @description Adds to a column the choices it does not have yet, instead of refusing them. */
+            add_choices?: boolean;
+            rows: components["schemas"]["TableRowRequest"][];
+            /**
+             * @description A column that tells rows apart: a row that is already there with the same value is changed instead of being added
+             *     a second time.
+             */
+            unique_by?: string | null;
+        };
+        SavedRows: {
+            created: string[];
+            /** @description They were already like this. */
+            unchanged: string[];
+            updated: string[];
+        };
         /** @description A kit of the catalog, and where it stands here. */
         ScienceKit: components["schemas"]["KitRecipe"] & {
             /**
@@ -18992,6 +19279,13 @@ export interface components {
             /** @description The screen it is for. */
             screen?: components["schemas"]["LayoutScreen"];
         };
+        TableChoice: {
+            /** @description One of the interface's named colours. */
+            color?: string;
+            /** @description Given by the server when it is empty; what the rows hold. */
+            id?: string;
+            name: string;
+        };
         /** @description A column of a table, from its first rows. */
         TableColumn: {
             /** @description Those are all dates. */
@@ -19005,6 +19299,279 @@ export interface components {
         TableColumns: {
             columns: components["schemas"]["TableColumn"][];
             separator: string;
+        };
+        TableCondition: {
+            /** @description The key or the name of a column. */
+            field: string;
+            op: components["schemas"]["TableConditionOp"];
+            /**
+             * @description What it is compared with, or a list of which one is enough. A date may be said from today: `today`, `today-7`,
+             *     `today+30`. A person may be `me`.
+             */
+            value?: Record<string, never>;
+        };
+        /** @enum {string} */
+        TableConditionOp: "is" | "is_not" | "contains" | "does_not_contain" | "less" | "at_most" | "more" | "at_least" | "empty" | "not_empty";
+        /** @description A column. */
+        TableField: {
+            /** Format: uuid */
+            id: string;
+            /** @description What rows, formulas and filters call it. It never changes. */
+            key: string;
+            kind: components["schemas"]["TableFieldKind"];
+            name: string;
+            options: components["schemas"]["TableFieldOptions"];
+            /** Format: double */
+            position: number;
+            required: boolean;
+            /** Format: uuid */
+            table_id: string;
+            /** @description Two rows cannot have the same value. */
+            unique: boolean;
+        };
+        /** @description A column after it changed, and how many cells were emptied by it. */
+        TableFieldChanged: {
+            /** Format: int64 */
+            emptied: number;
+            field: components["schemas"]["TableField"];
+        };
+        /** @enum {string} */
+        TableFieldKind: "text" | "long_text" | "number" | "money" | "checkbox" | "date" | "date_time" | "choice" | "tags" | "url" | "email" | "phone" | "person" | "file" | "row" | "task" | "formula";
+        /** @description What a column needs besides its kind; each kind uses its own. */
+        TableFieldOptions: {
+            /** @description Of a choice and of tags. */
+            choices?: components["schemas"]["TableChoice"][];
+            /** @description Of an amount: ISO 4217. */
+            currency?: string | null;
+            /**
+             * Format: int32
+             * @description Digits shown after the point, for a number, an amount and a formula.
+             */
+            decimals?: number | null;
+            /** @description Of `formula`: arithmetic on the keys of the other columns (`price * quantity`). */
+            formula?: string | null;
+            /**
+             * Format: uuid
+             * @description Of `row`: the table its rows are in. Empty once that table is deleted.
+             */
+            table_id?: string | null;
+            /** @description Written after a number or a formula: `km`, `%`. */
+            unit?: string | null;
+        };
+        /** @description A column to make or to change. What is absent stays. */
+        TableFieldRequest: {
+            /**
+             * @description Changing the kind of a column empties the cells whose value cannot follow: `true` accepts it. Without it, the
+             *     change is refused and says how many.
+             */
+            accept_loss?: boolean;
+            kind?: components["schemas"]["TableFieldKind"] | null;
+            /** @description Required when creating. */
+            name?: string | null;
+            options?: components["schemas"]["TableFieldOptions"] | null;
+            /** Format: double */
+            position?: number | null;
+            required?: boolean | null;
+            unique?: boolean | null;
+        };
+        /** @description Which rows. */
+        TableFilter: {
+            /** @description One condition is enough, instead of all of them. */
+            any?: boolean;
+            conditions?: components["schemas"]["TableCondition"][];
+            /** @description Words that the row has, in any of its texts and choices. */
+            search?: string | null;
+        };
+        TableGroup: {
+            /** Format: int64 */
+            count: number;
+            /** @description In the order they were asked; absent when no row has a number there. */
+            measures: (number | null)[];
+            /** @description The value, the id of the choice, or the first day of the period; absent for the rows without any. */
+            value?: string | null;
+        };
+        /** @enum {string} */
+        TableMeasure: "sum" | "average" | "least" | "most";
+        TableMeasureOf: {
+            /** @description A number, an amount or a formula. */
+            field: string;
+            measure: components["schemas"]["TableMeasure"];
+        };
+        TablePage: {
+            /** @description The names of the people, files, rows and tasks they name, by their id. What the caller cannot see is absent. */
+            labels: {
+                [key: string]: string;
+            };
+            rows: components["schemas"]["TableRow"][];
+            /**
+             * Format: int64
+             * @description How many there are in all.
+             */
+            total: number;
+        };
+        /** @enum {string} */
+        TablePeriod: "day" | "week" | "month" | "year";
+        TableQuery: components["schemas"]["TableFilter"] & {
+            /** Format: int64 */
+            limit?: number | null;
+            /** Format: int64 */
+            offset?: number;
+            /** @description Without any, the order people gave the rows. */
+            sort?: components["schemas"]["TableSort"][];
+        };
+        TableRow: {
+            /** @description By the key of their column; an empty cell is absent. */
+            cells: Record<string, never>;
+            /** Format: date-time */
+            created_at: string;
+            created_by_agent: boolean;
+            /** Format: uuid */
+            id: string;
+            /** Format: double */
+            position: number;
+            /** Format: date-time */
+            updated_at: string;
+        };
+        TableRowDetail: {
+            /** @description What happened to it, newest first. */
+            events: components["schemas"]["TableRowEvent"][];
+            /** @description The names of the people, files, rows and tasks this row names, by their id. What the caller cannot see is absent. */
+            labels: {
+                [key: string]: string;
+            };
+            /** @description The rows that name this one. */
+            named_by: components["schemas"]["TableRowReference"][];
+            row: components["schemas"]["TableRow"];
+        };
+        TableRowEvent: {
+            actor_name?: string | null;
+            /** Format: uuid */
+            actor_user_id?: string | null;
+            by_agent: boolean;
+            /** Format: date-time */
+            created_at: string;
+            /** @description `{"<key of the column>": [before, after]}` */
+            data: Record<string, never>;
+            /** Format: uuid */
+            id: string;
+            /** @description `created` or `changed`. */
+            kind: string;
+            /** Format: uuid */
+            run_id?: string | null;
+        };
+        /** @description Rows of any table that have these words, for the search of the whole app: the newest first. */
+        TableRowFound: {
+            /** Format: uuid */
+            row_id: string;
+            /** Format: uuid */
+            table_id: string;
+            table_name: string;
+            title: string;
+        };
+        /** @description Something a row names, or that names it. */
+        TableRowReference: {
+            /** @description The column of that table that names this row. */
+            field_name: string;
+            /** Format: uuid */
+            row_id: string;
+            /** Format: uuid */
+            table_id: string;
+            table_name: string;
+            title: string;
+        };
+        /** @description A row to add or to change. */
+        TableRowRequest: {
+            /** @description By the key or the name of their column. What is absent stays, and `null` empties a cell. */
+            cells?: Record<string, never>;
+            /**
+             * Format: uuid
+             * @description The row to change; absent, it is a new one, or the one `unique_by` finds.
+             */
+            id?: string | null;
+            /** Format: double */
+            position?: number | null;
+        };
+        TableSort: {
+            descending?: boolean;
+            field: string;
+        };
+        TableSummary: {
+            groups: components["schemas"]["TableGroup"][];
+            /** @description The names of what the groups are about, as in a page of rows. */
+            labels: {
+                [key: string]: string;
+            };
+            /** @description All the rows found. */
+            total: components["schemas"]["TableGroup"];
+        };
+        TableSummaryRequest: components["schemas"]["TableFilter"] & {
+            /** @description One group per value of this column; a row with several values counts in each. */
+            group_by?: string | null;
+            measures?: components["schemas"]["TableMeasureOf"][];
+            period?: components["schemas"]["TablePeriod"] | null;
+        };
+        TableView: {
+            config: components["schemas"]["TableViewConfig"];
+            /** Format: uuid */
+            id: string;
+            kind: components["schemas"]["TableViewKind"];
+            name: string;
+            /** Format: double */
+            position: number;
+        };
+        /** @description What a view shows. The columns are named by their key; the app leaves out those that are gone. */
+        TableViewConfig: {
+            /**
+             * @description `bars`, `line` or `pie`.
+             * @default null
+             */
+            chart: string | null;
+            /**
+             * @description The day of a row in `calendar`.
+             * @default null
+             */
+            date: string | null;
+            /**
+             * @default {
+             *       "any": false,
+             *       "conditions": [],
+             *       "search": null
+             *     }
+             */
+            filter: components["schemas"]["TableFilter"];
+            /**
+             * @description The columns of `columns` and the bars of `chart`; the groups of `grid`.
+             * @default null
+             */
+            group_by: string | null;
+            /**
+             * @description Columns that are not shown.
+             * @default []
+             */
+            hidden: string[];
+            /** @default null */
+            measure: components["schemas"]["TableMeasureOf"] | null;
+            /** @default null */
+            period: components["schemas"]["TablePeriod"] | null;
+            /** @default [] */
+            sort: components["schemas"]["TableSort"][];
+            /**
+             * @description Widths of the columns, in pixels.
+             * @default {}
+             */
+            widths: {
+                [key: string]: number;
+            };
+        };
+        /** @enum {string} */
+        TableViewKind: "grid" | "columns" | "calendar" | "chart";
+        TableViewRequest: {
+            config?: components["schemas"]["TableViewConfig"] | null;
+            kind?: components["schemas"]["TableViewKind"] | null;
+            /** @description Required when creating. */
+            name?: string | null;
+            /** Format: double */
+            position?: number | null;
         };
         TaskDetail: components["schemas"]["TaskRow"] & {
             /** @description Tasks waiting for this one. */
@@ -40869,6 +41436,828 @@ export interface operations {
                 };
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listTables: {
+        parameters: {
+            query?: {
+                /** @description Also those put away. */
+                archived?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DataTable"][];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    createTable: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DataTableRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DataTableDetail"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    searchTables: {
+        parameters: {
+            query: {
+                q: string;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TableRowFound"][];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getTable: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DataTableDetail"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteTable: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    updateTable: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DataTableRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DataTableDetail"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    exportTable: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ExportTableRequest"];
+            };
+        };
+        responses: {
+            /** @description The rows, with the names of the columns first */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/csv": unknown;
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    addTableField: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TableFieldRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TableField"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteTableField: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                field_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    updateTableField: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                field_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TableFieldRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TableFieldChanged"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    saveTableRows: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveRowsRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SavedRows"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteTableRows: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeleteRowsRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeletedRows"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    findTableRows: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TableQuery"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TablePage"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getTableRow: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                row_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TableRowDetail"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    summarizeTable: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TableSummaryRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TableSummary"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    createTableView: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TableViewRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TableView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteTableView: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                view_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    updateTableView: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                view_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TableViewRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TableView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };

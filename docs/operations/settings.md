@@ -115,6 +115,7 @@ worker**, then restart them. Secrets also have a `_FILE` form: the path of a fil
 | Videos and sounds of other sites that play in an answer after a click ([Answers](../guide/answers.md#videos-and-sounds-of-other-sites)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_OUTSIDE_MEDIA` |
 | PeerTube servers whose videos play there too | `BRAGNAN_VIDEO_SITES` |
 | The assistant that takes care of the server a person moves in from ([Moving from another assistant](../guide/import-from-another-assistant.md#ask-bragnan-to-take-care-of-it)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_IMPORT_ASSISTANT` |
+| [Tables](../guide/tables.md) people make, and the tools of the assistant for them (`on` or `off`; `on` by default). Off, what is in them stays | `BRAGNAN_FEATURE_TABLES` |
 | What the assistant does with what it learns (`mode`, `off`, `propose`, `apply` or `all`) | `BRAGNAN_LEARNING` |
 | Search on the web (`off`, `searxng`, `brave`, `tavily`, `exa`, `kagi`, `firecrawl`, `perplexity` or `serper`), the address of SearXNG, the key of the service | `BRAGNAN_WEB_SEARCH`, `BRAGNAN_SEARXNG_URL`, `BRAGNAN_WEB_SEARCH_API_KEY_FILE` |
 | Scientific papers (`on` or `off`), the contact address, the keys of OpenAlex and Semantic Scholar | `BRAGNAN_PAPERS`, `BRAGNAN_PAPERS_CONTACT`, `BRAGNAN_OPENALEX_API_KEY_FILE`, `BRAGNAN_SEMANTIC_SCHOLAR_API_KEY_FILE` |

@@ -105,5 +105,33 @@
   "reminders": {
     "library": "Aflever bøgerne på biblioteket",
     "cake": "Spørg Sam om kagen"
+  },
+  "tables": {
+    "quotes": "Tilbud på huset",
+    "quotesAbout": "Hvem tilbød hvad, og hvad jeg besluttede.",
+    "company": "Firma",
+    "state": "Hvor det er",
+    "asked": "Spurgt",
+    "received": "Modtaget",
+    "accepted": "Accepteret",
+    "declined": "Afslået",
+    "work": "Arbejde",
+    "roof": "Tag",
+    "gutters": "Tagrender",
+    "terrace": "Terrasse",
+    "price": "Pris",
+    "deposit": "Depositum på 30 %",
+    "visit": "Besøg",
+    "insured": "Forsikret",
+    "email": "E-mail",
+    "waiting": "Venter på svar",
+    "books": "Bøger at læse",
+    "title": "Titel",
+    "pages": "Sider",
+    "read": "Læst",
+    "before": "Skal læses inden",
+    "novel": "En kort roman ved havet",
+    "essay": "Et essay om at gå",
+    "letters": "Brevene Nora foreslog"
   }
 }

@@ -291,6 +291,7 @@ export const settingsTabs: SettingsTab[] = [
       "options.units.feature_office_files",
       "options.units.feature_outside_media",
       "options.units.feature_import_assistant",
+      "options.units.feature_tables",
     ],
   },
   {

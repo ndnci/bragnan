@@ -46,6 +46,13 @@ its Conventional Commits.
   pause the old one. It asks before it changes anything there, unless you let it do the simple things alone. An administrator can turn it off.
 - An assistant that Bragnan does not know is no longer refused: its documents and its files are imported.
 
+### Tables
+- **Tables of your own**, with the columns you choose: job applications, prospects, stock to watch, expenses. Start from a model, from
+  nothing, or ask Bragnan to make it. Filters, groups, totals, views you keep, computed columns, links to people, files, tasks and rows of
+  other tables, and who changed what.
+- **Your assistant and your automations fill them, and count in them.** A column can hold a value once only: what an automation finds every
+  morning is never added twice. Deleting rows always asks you first.
+
 ### Models that end
 - **Bragnan sees by itself that a model is about to stop.** It reads the list of each of your services again every day. The lists where
   you choose a model say “Its service stops it on…”, and Bragnan no longer picks such a model by itself.

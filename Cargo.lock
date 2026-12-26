@@ -540,6 +540,7 @@ dependencies = [
  "bragnan-sandbox",
  "bragnan-settings",
  "bragnan-storage",
+ "bragnan-tables",
  "bragnan-tasks",
  "bragnan-vault",
  "bragnan-views",
@@ -619,6 +620,7 @@ dependencies = [
  "bragnan-sandbox",
  "bragnan-settings",
  "bragnan-storage",
+ "bragnan-tables",
  "bragnan-tasks",
  "bragnan-vault",
  "bragnan-views",
@@ -1448,6 +1450,24 @@ dependencies = [
  "tracing",
  "uuid",
  "zeroize",
+]
+
+[[package]]
+name = "bragnan-tables"
+version = "0.13.0"
+dependencies = [
+ "bragnan-core",
+ "bragnan-db",
+ "bragnan-views",
+ "csv",
+ "jiff",
+ "serde",
+ "serde_json",
+ "sqlx",
+ "time",
+ "tokio",
+ "utoipa",
+ "uuid",
 ]
 
 [[package]]

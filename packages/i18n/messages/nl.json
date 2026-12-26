@@ -106,6 +106,10 @@
         "label": "Taken",
         "description": "Je gedeelde actielijst"
       },
+      "tables": {
+        "label": "Tabellen",
+        "description": "Je lijsten met kolommen: sollicitaties, voorraad, contacten…"
+      },
       "automations": {
         "label": "Automatiseringen",
         "description": "Terugkerend en gebeurtenisgestuurd werk"
@@ -1790,7 +1794,20 @@
       "private": "Een privégesprek wordt niet gedeeld: niets ervan is bedoeld om te blijven.",
       "no_answer": "Er is nog geen antwoord om te delen.",
       "too_many_links": "Je hebt al veel links. Stop eerst een link die je niet meer nodig hebt.",
-      "already_connected": "Deze server is al verbonden."
+      "already_connected": "Deze server is al verbonden.",
+      "computed": "Deze kolom is berekend: kan niet worden bewerkt.",
+      "not_there": "Het is er niet meer, of je kunt het niet zien.",
+      "unknown_choice": "Dit is geen van de keuzes van de kolom.",
+      "unknown_field": "Deze tabel heeft geen dergelijke kolom.",
+      "too_many_tables": "Deze ruimte heeft het maximale aantal tabellen bereikt.",
+      "too_many_fields": "Deze tabel heeft het maximale aantal kolommen bereikt.",
+      "too_many_views": "Deze tabel heeft het maximale aantal weergaven bereikt.",
+      "table_full": "Deze tabel heeft het maximale aantal rijen bereikt.",
+      "would_empty": "Sommige waarden kunnen deze wijziging niet volgen.",
+      "already_twice": "Meerdere rijen hebben dezelfde waarde in deze kolom.",
+      "already_there": "Een andere rij heeft deze waarde al, en de kolom accepteert deze slechts eenmaal.",
+      "last_field": "Een tabel heeft ten minste één kolom.",
+      "used_by_formula": "Een berekende kolom gebruikt deze: wijzig eerst de formule."
     },
     "payload_too_large": "Dit is groter dan toegestaan.",
     "demo": "Geen onderdeel van de demo: op je eigen Bragnan werkt dit."
@@ -3105,6 +3122,417 @@
       "yearly": "Elk jaar"
     }
   },
+  "tables": {
+    "intro": "Je eigen lijsten, met de kolommen die je kiest. Je assistent en je automatiseringen kunnen ze vullen en er antwoord op geven.",
+    "none": {
+      "title": "Je eerste tabel",
+      "about": "Verzonden sollicitaties, prospects, voorraad om in de gaten te houden, uitgaven… Je kiest de kolommen; je assistent en je automatiseringen vullen ze samen met je."
+    },
+    "all": "Alle tabellen",
+    "rows": "{count, plural, one {# rij} other {# rijen}}",
+    "archived": "Opgeborgen",
+    "archivedInfo": "Opgeborgen: het wordt bewaard en niet langer weergegeven tussen jouw tabellen",
+    "showArchived": "Toon de opgeborgen tabellen",
+    "search": "Zoeken",
+    "groupBy": "Groeperen op",
+    "noGroup": "Geen groep",
+    "columns": "Kolommen",
+    "hiddenColumns": "{count, plural, one {# verborgen kolom} other {# verborgen kolommen}}",
+    "empty": "Nog geen rijen.",
+    "page": "Pagina {page}",
+    "ask": "Vraag Bragnan",
+    "askRequest": "Over mijn tabel “{name}”: ",
+    "more": "Alles wat deze tabel kan doen",
+    "edit": "Naam en pictogram",
+    "export": "Exporteren als CSV",
+    "archive": "Opbergen",
+    "unarchive": "Terughalen",
+    "name": "Naam",
+    "about": "Waarvoor het dient",
+    "aboutHelp": "Jouw assistent leest het ook: vertel hier wat er in deze tabel komt en hoe.",
+    "icon": "Pictogram",
+    "iconTable": "Tabel",
+    "yes": "Ja",
+    "no": "Nee",
+    "gone": "Niet meer aanwezig",
+    "nothing": "niets",
+    "without": "Zonder",
+    "untitled": "Zonder naam",
+    "computed": "Berekend op basis van de andere kolommen",
+    "nobody": "Niemand om te kiezen in deze ruimte",
+    "noFile": "Geen bestand gevonden",
+    "noTask": "Geen taak gevonden",
+    "noRow": "Geen rij komt overeen.",
+    "open": "Openen",
+    "openRow": "Open {name}",
+    "choose": "Selecteer {name}",
+    "chooseAll": "Selecteer elke rij van deze pagina",
+    "sum": "Som: {value}",
+    "sortUp": "Sorteer, kleinste eerst",
+    "sortDown": "Sorteren, grootste eerst",
+    "filterBy": "Filteren op deze kolom",
+    "hide": "Verbergen",
+    "editCell": "Wijzig {field} van {row}: {value}",
+    "add": "Toevoegen",
+    "addRow": "Een rij toevoegen",
+    "addWithAll": "Met al zijn kolommen",
+    "rowAdded": "De rij is toegevoegd.",
+    "missing": "Nog in te vullen: {fields}",
+    "allEmpty": "Vul ten minste één kolom in",
+    "namedBy": "Genoemd door",
+    "namedIn": "{table}, {field}",
+    "deleteRow": {
+      "action": "Deze rij verwijderen",
+      "confirm": "Verwijder “{name}” en zijn geschiedenis? Dit kan niet ongedaan worden gemaakt."
+    },
+    "deleteTable": {
+      "action": "Deze tabel verwijderen",
+      "confirm": "Verwijder “{name}” met {count, plural, =0 {zijn kolommen} one {zijn # rij} other {zijn # rijen}}, zijn weergaven en zijn geschiedenis? Dit kan niet ongedaan worden gemaakt. Om het uit het zicht te houden, berg het in plaats daarvan op."
+    },
+    "task": {
+      "make": "Een taak maken",
+      "made": "De taak is aangemaakt en is gekoppeld aan deze rij.",
+      "column": "Taken",
+      "needsColumn": "Er wordt een kolom “Taken” aan deze tabel toegevoegd om de taak aan zijn rij te koppelen."
+    },
+    "history": {
+      "title": "Wat er gebeurde",
+      "none": "Nog niets.",
+      "someone": "Iemand",
+      "created": {
+        "person": "{who} heeft deze rij toegevoegd",
+        "agent": "{who}’s assistent heeft deze rij toegevoegd"
+      },
+      "changed": {
+        "person": "{who} heeft deze rij gewijzigd",
+        "agent": "{who}’s assistent heeft deze rij gewijzigd"
+      },
+      "change": "{field}: {before}, daarna {after}",
+      "request": "Het verzoek bekijken"
+    },
+    "fields": {
+      "add": "Een kolom toevoegen",
+      "edit": "Deze kolom wijzigen",
+      "delete": "Deze kolom verwijderen",
+      "deleteConfirm": "Verwijder de kolom “{name}”, met wat hij in elke rij bevat? Dit kan niet ongedaan worden gemaakt.",
+      "more": "Alles wat de kolom {name} kan doen",
+      "before": "Verplaatsen voor",
+      "after": "Verplaatsen na",
+      "name": "Naam",
+      "kind": "Wat hij bevat",
+      "wouldEmpty": "Sommige waarden van “{name}” kunnen deze wijziging niet volgen en worden leeggemaakt. Doorgaan?",
+      "emptyThem": "Wijzigen en leegmaken",
+      "currency": "Valuta",
+      "decimals": "Cijfers achter de komma",
+      "decimalsAuto": "Zoveel als er zijn",
+      "unit": "Eenheid",
+      "unitExample": "km, %, h…",
+      "required": "Verplicht",
+      "requiredAbout": "Geen rij wordt bewaard zonder dit veld.",
+      "unique": "Uniek",
+      "uniqueAbout": "Twee rijen hebben nooit dezelfde waarde: niets wordt dubbel toegevoegd, door jou of door een automatisering.",
+      "uniqueNot": "Alleen voor tekst, link, e-mailadres, telefoonnummer, getal of datum",
+      "table": "Tabel",
+      "tableAbout": "De rijen van die tabel kunnen hier worden gekozen.",
+      "formula": "Formule",
+      "formulaAbout": "Bijvoorbeeld prijs * aantal. Ook: round, min, max, avg, if.",
+      "formulaPut": "Plaats:",
+      "formulaNothing": "Voeg eerst een kolom met een getal of bedrag toe: een formule berekent daaruit."
+    },
+    "kindGroups": {
+      "words": "Woorden",
+      "numbers": "Getallen",
+      "states": "Keuzes",
+      "moments": "Datums",
+      "links": "Koppelingen"
+    },
+    "kinds": {
+      "text": {
+        "name": "Tekst",
+        "about": "Een naam, een paar woorden"
+      },
+      "long_text": {
+        "name": "Lange tekst",
+        "about": "Notities, op meerdere regels"
+      },
+      "url": {
+        "name": "Webadres",
+        "about": "Een link die opent"
+      },
+      "email": {
+        "name": "E-mailadres",
+        "about": "Opent een nieuw bericht"
+      },
+      "phone": {
+        "name": "Telefoonnummer",
+        "about": "Belt vanaf een telefoon"
+      },
+      "number": {
+        "name": "Getal",
+        "about": "Met een eenheid als je wilt, en de som"
+      },
+      "money": {
+        "name": "Bedrag",
+        "about": "In de door jou gekozen valuta, en de som"
+      },
+      "formula": {
+        "name": "Berekend",
+        "about": "Berekend uit de andere kolommen"
+      },
+      "choice": {
+        "name": "Keuze",
+        "about": "Een van meerdere statussen, elk met een eigen kleur"
+      },
+      "tags": {
+        "name": "Labels",
+        "about": "Meerdere keuzes in één rij"
+      },
+      "checkbox": {
+        "name": "Aankruisvakje",
+        "about": "Ja of nee"
+      },
+      "date": {
+        "name": "Datum",
+        "about": "Een dag"
+      },
+      "date_time": {
+        "name": "Datum en tijd",
+        "about": "Een precies moment"
+      },
+      "person": {
+        "name": "Persoon",
+        "about": "Iemand uit deze ruimte"
+      },
+      "file": {
+        "name": "Bestand",
+        "about": "Uit je bestanden"
+      },
+      "row": {
+        "name": "Rij van een tabel",
+        "about": "Koppelt twee tabellen: een contact en hun bedrijf"
+      },
+      "task": {
+        "name": "Taak",
+        "about": "Van je taken"
+      }
+    },
+    "choices": {
+      "title": "Keuzes",
+      "name": "Naam",
+      "add": "Een keuze toevoegen",
+      "remove": "Deze keuze verwijderen",
+      "removeOne": "Verwijder de keuze {name}",
+      "typeFirst": "Typ eerst de naam in het zoekveld."
+    },
+    "filter": {
+      "title": "Welke rijen worden getoond",
+      "button": "Filteren",
+      "count": "{count, plural, one {# filter} other {# filters}}",
+      "which": "Hoe de voorwaarden samenhangen",
+      "all": "Allemaal",
+      "any": "Eén is genoeg",
+      "none": "Geen voorwaarde: elke rij wordt getoond.",
+      "add": "Een voorwaarde toevoegen",
+      "remove": "Deze voorwaarde verwijderen",
+      "removeOne": "Verwijder de voorwaarde op {field}",
+      "done": "Gereed",
+      "field": "Kolom",
+      "op": "Voorwaarde",
+      "value": "Waarde",
+      "me": "Ik",
+      "these": "Deze personen"
+    },
+    "ops": {
+      "values": {
+        "is": "is",
+        "is_not": "is niet",
+        "contains": "bevat",
+        "does_not_contain": "bevat niet",
+        "less": "is minder dan",
+        "at_most": "is maximaal",
+        "more": "is meer dan",
+        "at_least": "is minimaal",
+        "empty": "is leeg",
+        "not_empty": "is niet leeg"
+      },
+      "days": {
+        "is": "is",
+        "is_not": "is niet",
+        "contains": "bevat",
+        "does_not_contain": "bevat niet",
+        "less": "is voor",
+        "at_most": "is tot en met",
+        "more": "is na",
+        "at_least": "is vanaf",
+        "empty": "is leeg",
+        "not_empty": "is niet leeg"
+      }
+    },
+    "days": {
+      "today": "Vandaag",
+      "today-7": "7 dagen geleden",
+      "today-30": "30 dagen geleden",
+      "today+7": "Over 7 dagen",
+      "today+30": "Over 30 dagen",
+      "day": "Een datum"
+    },
+    "views": {
+      "title": "Weergaven",
+      "all": "Elke rij",
+      "more": "Alles wat de weergave {name} kan doen",
+      "rename": "Hernoemen",
+      "delete": "Deze weergave verwijderen",
+      "deleteConfirm": "Weergave “{name}” verwijderen? De rijen blijven behouden.",
+      "reset": "Wijzigingen ongedaan maken",
+      "save": "Opslaan in “{name}”",
+      "keep": "Als weergave behouden",
+      "keepAbout": "De filters, volgorde en kolommen, in één klik terug te vinden.",
+      "name": "Naam van de weergave",
+      "nameExample": "Om deze week op te volgen"
+    },
+    "several": {
+      "count": "{count, plural, one {# rij geselecteerd} other {# rijen geselecteerd}}",
+      "change": "Wijzigen",
+      "changeTitle": "{count, plural, one {# rij wijzigen} other {# rijen wijzigen}}",
+      "value": "Nieuwe waarde",
+      "emptyInfo": "Laat leeg om deze kolom in deze rijen te legen.",
+      "deleteConfirm": "{count, plural, one {# rij en geschiedenis verwijderen?} other {# rijen en hun geschiedenis verwijderen?}} Dit kan niet ongedaan worden gemaakt.",
+      "none": "Niets selecteren"
+    },
+    "new": {
+      "button": "Nieuwe tabel",
+      "title": "Nieuwe tabel",
+      "ask": "Vraag Bragnan om het te maken",
+      "askAbout": "Zeg wat je wilt volgen: je assistent kiest de kolommen en kan deze vullen.",
+      "askExample": "De sollicitaties waarop ik reageer, met het bedrijf, de datum, de status en de link",
+      "askSend": "Verzoek voorbereiden",
+      "request": "Maak een tabel: {wish}",
+      "from": "Of begin met",
+      "empty": "Een lege tabel",
+      "emptyAbout": "Eén kolom, en je voegt de andere toe",
+      "firstColumn": "Naam",
+      "space": "Ruimte",
+      "spaceAbout": "De mensen van een gedeelde ruimte zien de tabellen.",
+      "make": "Tabel aanmaken"
+    },
+    "templates": {
+      "applications": {
+        "name": "Sollicitaties",
+        "columns": {
+          "job": "Functie",
+          "company": "Bedrijf",
+          "state": "Status",
+          "sentOn": "Verzonden op",
+          "link": "Vacature",
+          "pay": "Salaris",
+          "notes": "Notities"
+        },
+        "choices": {
+          "state": {
+            "toSend": "Te verzenden",
+            "sent": "Verzonden",
+            "interview": "Gesprek",
+            "offer": "Aanbod ontvangen",
+            "refused": "Geweigerd"
+          }
+        }
+      },
+      "prospects": {
+        "name": "Prospects",
+        "columns": {
+          "name": "Naam",
+          "email": "E-mail",
+          "phone": "Telefoon",
+          "state": "Status",
+          "amount": "Bedrag",
+          "followUp": "Opvolgen op",
+          "notes": "Notities"
+        },
+        "choices": {
+          "state": {
+            "toContact": "Te contacteren",
+            "contacted": "Gecontacteerd",
+            "interested": "Geïnteresseerd",
+            "won": "Gewonnen",
+            "lost": "Verloren"
+          }
+        }
+      },
+      "stock": {
+        "name": "Voorraad om te volgen",
+        "columns": {
+          "product": "Product",
+          "shop": "Pagina",
+          "price": "Prijs",
+          "state": "Voorraad",
+          "seenAt": "Gezien op"
+        },
+        "choices": {
+          "state": {
+            "inStock": "Op voorraad",
+            "few": "Nog weinig",
+            "soldOut": "Uitverkocht"
+          }
+        }
+      },
+      "expenses": {
+        "name": "Uitgaven",
+        "columns": {
+          "what": "Wat",
+          "amount": "Bedrag",
+          "day": "Datum",
+          "category": "Categorie",
+          "receipt": "Bonnetje"
+        },
+        "choices": {
+          "category": {
+            "home": "Huis",
+            "food": "Eten",
+            "transport": "Vervoer",
+            "leisure": "Vrije tijd",
+            "other": "Overig"
+          }
+        }
+      },
+      "contacts": {
+        "name": "Contacten",
+        "columns": {
+          "name": "Naam",
+          "email": "E-mail",
+          "phone": "Telefoon",
+          "birthday": "Verjaardag",
+          "groups": "Groepen"
+        },
+        "choices": {
+          "groups": {
+            "family": "Familie",
+            "friends": "Vrienden",
+            "work": "Werk"
+          }
+        }
+      },
+      "reading": {
+        "name": "Boeken en films",
+        "columns": {
+          "title": "Titel",
+          "by": "Door",
+          "state": "Status",
+          "score": "Score",
+          "link": "Link"
+        },
+        "choices": {
+          "state": {
+            "later": "Voor later",
+            "now": "Bezig",
+            "done": "Afgerond"
+          }
+        }
+      }
+    },
+    "readOnly": "Je kunt deze tabel bekijken, maar niet wijzigen.",
+    "lastColumn": "Er blijft altijd één kolom over.",
+    "linkedGone": "De tabel waarin deze rijen stonden, bestaat niet meer."
+  },
   "inbox": {
     "label": "Meldingen",
     "labelCount": "{count, plural, one {Meldingen: # nieuwe} other {Meldingen: # nieuwe}}",
@@ -4072,6 +4500,7 @@
       "memories": "Herinneringen",
       "files": "Bestanden",
       "tasks": "Taken",
+      "tables": "Tabellen",
       "people": "Personen"
     },
     "in": {
@@ -10108,6 +10537,7 @@
     "groups": {
       "memory": "Geheugen",
       "tasks": "Taken en herinneringen",
+      "tables": "Tabellen",
       "automations": "Automatiseringen",
       "calendar": "Agenda",
       "mail": "E-mail",
@@ -10264,7 +10694,12 @@
       "old_server_look": "Bekijk de oude server",
       "old_server_change": "Iets wijzigen op de oude server",
       "old_server_fetch": "Een map ophalen van de oude server",
-      "old_server_leave": "Oude server verlaten"
+      "old_server_leave": "Oude server verlaten",
+      "list_tables": "Bekijk de tabellen",
+      "find_rows": "Zoek rijen in een tabel",
+      "save_rows": "Schrijf rijen in een tabel",
+      "delete_rows": "Verwijder rijen van een tabel",
+      "change_table": "Maak of wijzig een tabel"
     },
     "about": {
       "addresses_create": "Maakt een alias of een tijdelijk adres dat bij jou bezorgt.",
@@ -10406,7 +10841,12 @@
       "old_server_look": "Voert een commando uit dat alleen leest op de server waarvan je verhuist.",
       "old_server_change": "Voert elk ander commando uit op de server waarvan je verhuist, na jouw antwoord.",
       "old_server_fetch": "Haalt de map van jouw oude assistent op en importeert deze, behalve de sleutels.",
-      "old_server_leave": "Verwijdert de sleutel van de server waarvan je verhuist."
+      "old_server_leave": "Verwijdert de sleutel van de server waarvan je verhuist.",
+      "list_tables": "Leest de lijst van je tabellen en hun kolommen.",
+      "find_rows": "Vindt rijen van een tabel, telt ze en telt ze op.",
+      "save_rows": "Voegt rijen toe aan een tabel of wijzigt ze, zonder een rij dubbel toe te voegen.",
+      "delete_rows": "Verwijdert rijen van een tabel voorgoed.",
+      "change_table": "Maakt een tabel voor je, of wijzigt de naam en de kolommen."
     },
     "details": {
       "addresses_create": "Maakt een adres op het domein van deze server dat doorstuurt naar je hoofdadres: een alias met de gewenste naam, of een tijdelijk adres met een willekeurige naam, bijvoorbeeld voor een aanmelding. Een tijdelijk adres stopt met ontvangen na de opgegeven tijd, van een uur tot {$addressDays} dagen. Je keurt elk adres goed voordat het bestaat.",
@@ -10548,7 +10988,12 @@
       "old_server_look": "Lijst mappen, leest bestanden en logboeken, en vraagt de services en de oude assistent hoe het met ze gaat, op de server waarvan je de sleutel hebt gegeven in Import. Alleen commando's van een gesloten lijst, die lezen en niets wijzigen. Bestanden met sleutels en wachtwoorden worden nooit gelezen, en wat er in een antwoord op lijkt wordt verborgen. Het is alleen aanwezig in het gesprek dat je vanuit Import bent gestart, totdat de sleutel wordt verwijderd, na maximaal een dag.",
       "old_server_change": "Voert een commando uit dat niet op de lijst staat van commando's die alleen lezen: het pauzeren van de oude assistent, het opnieuw starten, de export, of iets anders. Je leest eerst het hele commando en elk commando wacht op jouw antwoord, tenzij je Bragnan toestaat om zelf te pauzeren, opnieuw te starten, te exporteren en te kopiëren toen je de sleutel maakte. Wat het daar doet, kan niet ongedaan worden gemaakt vanuit Bragnan. Er worden maximaal {$oldServerCommands} commando's op één server uitgevoerd.",
       "old_server_fetch": "Archiveert een map van de oude server, brengt hem hier via SSH en importeert hem: herinneringen, gesprekken, vaardigheden, bestanden, taken en automatiseringen, die gepauzeerd blijven. De gevonden sleutels en wachtwoorden wachten op je op het scherm van de import. Alles wat het heeft gebracht kan weer volledig worden verwijderd via dat scherm.",
-      "old_server_leave": "Beëindigt het werk op de oude server en verwijdert de sleutel uit Bragnan. Er kan niets meer worden bereikt, tenzij je een andere sleutel maakt in Import."
+      "old_server_leave": "Beëindigt het werk op de oude server en verwijdert de sleutel uit Bragnan. Er kan niets meer worden bereikt, tenzij je een andere sleutel maakt in Import.",
+      "list_tables": "Leest de namen van je tabellen en van de tabellen die in je ruimtes worden gedeeld, hoeveel rijen ze hebben, en de kolommen van één. Het verandert niets.",
+      "find_rows": "Vindt rijen van een van je tabellen met voorwaarden, woorden en een volgorde, of telt ze en telt hun getallen op. Het leest je tabellen en de tabellen die in je ruimtes worden gedeeld, en verandert niets.",
+      "save_rows": "Voegt rijen toe aan een van je tabellen, of wijzigt de rijen die er zijn: allemaal, of geen als er een fout is. Een rij die er al is, wordt gewijzigd in plaats van opnieuw toegevoegd. Elke wijziging blijft in de geschiedenis van de rij, met het verzoek dat de wijziging heeft veroorzaakt. In een gedeelde ruimte zien de anderen het. Een wachtwoord of een sleutel wordt geweigerd.",
+      "delete_rows": "Verwijdert rijen van een tabel voorgoed, met hun geschiedenis: ze kunnen niet worden teruggehaald. Je ziet eerst de namen van de rijen. De kolommen en de tabel zelf worden alleen door jou verwijderd, op hun scherm.",
+      "change_table": "Maakt een nieuwe tabel met de kolommen die passen bij wat je bijhoudt, of wijzigt een tabel: de naam, de kolommen, hun keuzes. Het leegt nooit een cel, en verwijdert nooit een kolom of een tabel: jij doet dat op hun scherm."
     }
   },
   "notFound": {
@@ -11473,6 +11918,12 @@
         "about": "In Import kan een persoon Bragnan de server van hun oude assistent laten beheren via SSH, met een sleutel die een dag geldig is. Het vraagt hen voordat het iets verandert, tenzij ze het de eenvoudige dingen alleen laten doen. Het ophalen van een map via SSH blijft in beide gevallen mogelijk.",
         "value_on": "Aan: aangeboden in Import",
         "value_off": "Uit: een map kan nog steeds worden opgehaald"
+      },
+      "feature_tables": {
+        "name": "Tabellen",
+        "about": "Mensen maken hun eigen tabellen (applicaties, voorraad, contacten…), met de kolommen die ze kiezen. Hun assistent en hun automatiseringen vullen ze, en tellen wat erin staat. Uitschakelen verwijdert niets.",
+        "value_on": "Aan: iedereen heeft Tabellen in het menu",
+        "value_off": "Uit: de tabellen worden bewaard, en niemand opent ze"
       }
     },
     "amounts": {

@@ -105,5 +105,33 @@
   "reminders": {
     "library": "Rapporter les livres à la bibliothèque",
     "cake": "Demander à Sam pour le gâteau"
+  },
+  "tables": {
+    "quotes": "Devis pour la maison",
+    "quotesAbout": "Qui a proposé quoi, et ce que j’ai décidé.",
+    "company": "Entreprise",
+    "state": "Où ça en est",
+    "asked": "Demandé",
+    "received": "Reçu",
+    "accepted": "Accepté",
+    "declined": "Refusé",
+    "work": "Travaux",
+    "roof": "Toit",
+    "gutters": "Gouttières",
+    "terrace": "Terrasse",
+    "price": "Prix",
+    "deposit": "Acompte de 30 %",
+    "visit": "Visite",
+    "insured": "Assuré",
+    "email": "E-mail",
+    "waiting": "En attente de réponse",
+    "books": "Livres à lire",
+    "title": "Titre",
+    "pages": "Pages",
+    "read": "Lu",
+    "before": "À lire avant",
+    "novel": "Un court roman au bord de la mer",
+    "essay": "Un essai sur la marche",
+    "letters": "Les lettres conseillées par Nora"
   }
 }

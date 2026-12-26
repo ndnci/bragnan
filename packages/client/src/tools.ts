@@ -50,6 +50,7 @@ export const TOOL_GROUPS = {
     "create_reminder",
     "cancel_reminder",
   ],
+  tables: ["list_tables", "find_rows", "save_rows", "delete_rows", "change_table"],
   calendar: [
     "calendar_list_events",
     "calendar_find_free_time",
