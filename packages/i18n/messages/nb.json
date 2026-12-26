@@ -106,6 +106,10 @@
         "label": "Oppgaver",
         "description": "Din delte oppgaveliste"
       },
+      "tables": {
+        "label": "Tabeller",
+        "description": "Dine lister med kolonner: søknader, lager, kontakter…"
+      },
       "automations": {
         "label": "Automatiseringer",
         "description": "Gjentakende og hendelsesdrevet arbeid"
@@ -1795,6 +1799,19 @@
       "no_answer": "Det er ikke noe svar å dele ennå.",
       "too_many_links": "Du har allerede mange lenker. Stopp en du ikke lenger trenger først.",
       "already_connected": "Denne serveren er allerede tilkoblet.",
+      "computed": "Denne kolonnen er beregnet: den kan ikke skrives.",
+      "not_there": "Den er ikke der lenger, eller du kan ikke se den.",
+      "unknown_choice": "Dette er ikke et av valgene i kolonnen.",
+      "unknown_field": "Denne tabellen har ingen slik kolonne.",
+      "too_many_tables": "Dette området har så mange tabeller det kan ha.",
+      "too_many_fields": "Denne tabellen har så mange kolonner den kan ha.",
+      "too_many_views": "Denne tabellen har så mange visninger den kan ha.",
+      "table_full": "Denne tabellen har så mange rader den kan ha.",
+      "would_empty": "Noen verdier kan ikke følge denne endringen.",
+      "already_twice": "Flere rader har samme verdi i denne kolonnen.",
+      "already_there": "En annen rad har allerede denne verdien, og kolonnen tar den bare én gang.",
+      "last_field": "En tabell beholder minst én kolonne.",
+      "used_by_formula": "En beregnet kolonne bruker denne: endre formelen først.",
       "feature_off": "Dette er slått av her. En administrator kan slå det på i Administrasjon, Funksjoner.",
       "someone_else": "Denne oppgaven tilhører noen andre.",
       "asks_too_much": "Denne tjenesten ber om noe som Bragnan ikke gir."
@@ -3215,6 +3232,417 @@
       "yearly": "Hvert år"
     }
   },
+  "tables": {
+    "intro": "Dine egne lister, med kolonnene du velger. Assistenten din og automatiseringene dine kan fylle dem og svare fra dem.",
+    "none": {
+      "title": "Din første tabell",
+      "about": "Søknader sendt, potensielle kunder, lager å følge med på, utgifter… Du velger kolonnene; assistenten din og automatiseringene dine fyller dem sammen med deg."
+    },
+    "all": "Alle tabeller",
+    "rows": "{count, plural, one {# rad} other {# rader}}",
+    "archived": "Legg bort",
+    "archivedInfo": "Legg bort: den beholdes, men vises ikke lenger blant tabellene dine",
+    "showArchived": "Vis arkiverte tabeller",
+    "search": "Søk",
+    "groupBy": "Grupper etter",
+    "noGroup": "Ingen gruppe",
+    "columns": "Kolonner",
+    "hiddenColumns": "{count, plural, one {# skjult kolonne} other {# skjulte kolonner}}",
+    "empty": "Ingen rad ennå.",
+    "page": "Side {page}",
+    "ask": "Spør Bragnan",
+    "askRequest": "Om tabellen min «{name}»: ",
+    "more": "Alt denne tabellen kan gjøre",
+    "edit": "Navn og ikon",
+    "export": "Eksporter som CSV",
+    "archive": "Legg bort",
+    "unarchive": "Hent tilbake",
+    "name": "Navn",
+    "about": "Hva den brukes til",
+    "aboutHelp": "Assistenten din leser den også: si her hva som skal inn i denne tabellen, og hvordan.",
+    "icon": "Ikon",
+    "iconTable": "Tabell",
+    "yes": "Ja",
+    "no": "Nei",
+    "gone": "Ikke der lenger",
+    "nothing": "ingenting",
+    "without": "Uten",
+    "untitled": "Uten navn",
+    "computed": "Beregnet fra de andre kolonnene",
+    "nobody": "Ingen å velge i dette området",
+    "noFile": "Ingen fil funnet",
+    "noTask": "Ingen oppgave funnet",
+    "noRow": "Ingen rad samsvarer.",
+    "open": "Åpne",
+    "openRow": "Åpne {name}",
+    "choose": "Velg {name}",
+    "chooseAll": "Velg alle rader på denne siden",
+    "sum": "Sum: {value}",
+    "sortUp": "Sorter, minst først",
+    "sortDown": "Sorter, størst først",
+    "filterBy": "Filtrer etter denne kolonnen",
+    "hide": "Skjul",
+    "editCell": "Endre {field} i {row}: {value}",
+    "add": "Legg til",
+    "addRow": "Legg til en rad",
+    "addWithAll": "Med alle kolonnene",
+    "rowAdded": "Raden ble lagt til.",
+    "missing": "Gjenstår å fylle ut: {fields}",
+    "allEmpty": "Fyll ut minst én kolonne",
+    "namedBy": "Navngitt av",
+    "namedIn": "{table}, {field}",
+    "deleteRow": {
+      "action": "Slett denne raden",
+      "confirm": "Slett «{name}» og historikken? Dette kan ikke angres."
+    },
+    "deleteTable": {
+      "action": "Slett denne tabellen",
+      "confirm": "Slett «{name}» med {count, plural, =0 {kolonnene} one {# rad} other {# rader}}, visninger og historikk? Dette kan ikke angres. For å skjule den, legg den heller bort."
+    },
+    "task": {
+      "make": "Opprett en oppgave",
+      "made": "Oppgaven ble opprettet og er knyttet til denne raden.",
+      "column": "Oppgaver",
+      "needsColumn": "En kolonne «Oppgaver» vil bli lagt til i denne tabellen for å knytte oppgaven til sin rad."
+    },
+    "history": {
+      "title": "Hva skjedde",
+      "none": "Ingenting ennå.",
+      "someone": "Noen",
+      "created": {
+        "person": "{who} la til denne raden",
+        "agent": "{who} sin assistent la til denne raden"
+      },
+      "changed": {
+        "person": "{who} endret denne raden",
+        "agent": "{who} sin assistent endret denne raden"
+      },
+      "change": "{field}: {before}, så {after}",
+      "request": "Se forespørselen"
+    },
+    "fields": {
+      "add": "Legg til en kolonne",
+      "edit": "Endre denne kolonnen",
+      "delete": "Slett denne kolonnen",
+      "deleteConfirm": "Slett kolonnen «{name}» med innholdet i hver rad? Dette kan ikke angres.",
+      "more": "Alt kolonnen {name} kan gjøre",
+      "before": "Flytt før",
+      "after": "Flytt etter",
+      "name": "Navn",
+      "kind": "Hva den inneholder",
+      "wouldEmpty": "Noen verdier i «{name}» kan ikke følge denne endringen og vil bli tømt. Fortsett?",
+      "emptyThem": "Endre og tøm dem",
+      "currency": "Valuta",
+      "decimals": "Desimaler",
+      "decimalsAuto": "Så mange som det er",
+      "unit": "Enhet",
+      "unitExample": "km, %, t…",
+      "required": "Påkrevd",
+      "requiredAbout": "Ingen rad beholdes uten dette.",
+      "unique": "Kun én gang",
+      "uniqueAbout": "To rader har aldri samme verdi: ingenting legges til to ganger, verken av deg eller en automatisering.",
+      "uniqueNot": "Kun for tekst, lenke, e-postadresse, telefonnummer, tall eller dato",
+      "table": "Tabell",
+      "tableAbout": "Radene i den tabellen kan deretter velges her.",
+      "formula": "Formel",
+      "formulaAbout": "For eksempel pris * antall. Også: rund, min, maks, gjennomsnitt, hvis.",
+      "formulaPut": "Sett inn:",
+      "formulaNothing": "Legg først til en kolonne med et tall eller et beløp: en formel beregner ut fra dem."
+    },
+    "kindGroups": {
+      "words": "Ord",
+      "numbers": "Tall",
+      "states": "Valg",
+      "moments": "Datoer",
+      "links": "Lenker"
+    },
+    "kinds": {
+      "text": {
+        "name": "Tekst",
+        "about": "Et navn, noen få ord"
+      },
+      "long_text": {
+        "name": "Lang tekst",
+        "about": "Notater, på flere linjer"
+      },
+      "url": {
+        "name": "Nettadresse",
+        "about": "En lenke som åpnes"
+      },
+      "email": {
+        "name": "E-postadresse",
+        "about": "Åpner en ny melding"
+      },
+      "phone": {
+        "name": "Telefonnummer",
+        "about": "Ringer fra en telefon"
+      },
+      "number": {
+        "name": "Tall",
+        "about": "Med en enhet om du ønsker, og summen"
+      },
+      "money": {
+        "name": "Beløp",
+        "about": "I valutaen du velger, og summen"
+      },
+      "formula": {
+        "name": "Beregnet",
+        "about": "Utregnet fra de andre kolonnene"
+      },
+      "choice": {
+        "name": "Valg",
+        "about": "En av flere tilstander, hver med sin farge"
+      },
+      "tags": {
+        "name": "Tagger",
+        "about": "Flere valg i én rad"
+      },
+      "checkbox": {
+        "name": "Avkrysningsboks",
+        "about": "Ja eller nei"
+      },
+      "date": {
+        "name": "Dato",
+        "about": "En dag"
+      },
+      "date_time": {
+        "name": "Dato og tid",
+        "about": "Et presist tidspunkt"
+      },
+      "person": {
+        "name": "Person",
+        "about": "Noen i dette rommet"
+      },
+      "file": {
+        "name": "Fil",
+        "about": "Fra dine filer"
+      },
+      "row": {
+        "name": "Rad i en tabell",
+        "about": "Kobler to tabeller: en kontakt og firmaet deres"
+      },
+      "task": {
+        "name": "Oppgave",
+        "about": "Fra oppgavene dine"
+      }
+    },
+    "choices": {
+      "title": "Valg",
+      "name": "Navn",
+      "add": "Legg til et valg",
+      "remove": "Fjern dette valget",
+      "removeOne": "Fjern valget {name}",
+      "typeFirst": "Skriv navnet i søket først."
+    },
+    "filter": {
+      "title": "Hvilke rader som vises",
+      "button": "Filter",
+      "count": "{count, plural, one {# filter} other {# filtre}}",
+      "which": "Hvordan betingelsene henger sammen",
+      "all": "Alle",
+      "any": "Én er nok",
+      "none": "Ingen betingelse: alle rader vises.",
+      "add": "Legg til en betingelse",
+      "remove": "Fjern denne betingelsen",
+      "removeOne": "Fjern betingelsen på {field}",
+      "done": "Ferdig",
+      "field": "Kolonne",
+      "op": "Betingelse",
+      "value": "Verdi",
+      "me": "Meg",
+      "these": "Disse personene"
+    },
+    "ops": {
+      "values": {
+        "is": "er",
+        "is_not": "er ikke",
+        "contains": "inneholder",
+        "does_not_contain": "inneholder ikke",
+        "less": "er mindre enn",
+        "at_most": "er maksimalt",
+        "more": "er mer enn",
+        "at_least": "er minst",
+        "empty": "er tom",
+        "not_empty": "er ikke tom"
+      },
+      "days": {
+        "is": "er",
+        "is_not": "er ikke",
+        "contains": "inneholder",
+        "does_not_contain": "inneholder ikke",
+        "less": "er før",
+        "at_most": "er til og med",
+        "more": "er etter",
+        "at_least": "er fra",
+        "empty": "er tom",
+        "not_empty": "er ikke tom"
+      }
+    },
+    "days": {
+      "today": "I dag",
+      "today-7": "For 7 dager siden",
+      "today-30": "For 30 dager siden",
+      "today+7": "Om 7 dager",
+      "today+30": "Om 30 dager",
+      "day": "En dato"
+    },
+    "views": {
+      "title": "Visninger",
+      "all": "Alle rader",
+      "more": "Alt visningen {name} kan gjøre",
+      "rename": "Gi nytt navn",
+      "delete": "Slett denne visningen",
+      "deleteConfirm": "Slett visningen «{name}»? Radene blir værende.",
+      "reset": "Angre endringene",
+      "save": "Lagre i «{name}»",
+      "keep": "Behold som visning",
+      "keepAbout": "Dens filtre, rekkefølge og kolonner, funnet igjen med ett klikk.",
+      "name": "Navn på visningen",
+      "nameExample": "For å følge opp denne uken"
+    },
+    "several": {
+      "count": "{count, plural, one {# rad valgt} other {# rader valgt}}",
+      "change": "Endre",
+      "changeTitle": "{count, plural, one {Endre # rad} other {Endre # rader}}",
+      "value": "Ny verdi",
+      "emptyInfo": "Hvis den er tom, tømmer den denne kolonnen i disse radene.",
+      "deleteConfirm": "{count, plural, one {Slett # rad og dens historie?} other {Slett # rader og deres historie?}} Dette kan ikke angres.",
+      "none": "Velg ingenting"
+    },
+    "new": {
+      "button": "Ny tabell",
+      "title": "Ny tabell",
+      "ask": "Spør Bragnan om å lage den",
+      "askAbout": "Si hva du vil følge: assistenten din velger kolonnene og kan fylle den ut.",
+      "askExample": "Jobbtilbudene jeg svarer på, med firma, dato, status og lenke",
+      "askSend": "Forbered forespørselen",
+      "request": "Lag meg en tabell: {wish}",
+      "from": "Eller start fra",
+      "empty": "En tom tabell",
+      "emptyAbout": "Én kolonne, og du legger til de andre",
+      "firstColumn": "Navn",
+      "space": "Område",
+      "spaceAbout": "Personene i et delt område ser dets tabeller.",
+      "make": "Opprett tabellen"
+    },
+    "templates": {
+      "applications": {
+        "name": "Jobbsøknader",
+        "columns": {
+          "job": "Stilling",
+          "company": "Firma",
+          "state": "Status",
+          "sentOn": "Sendt den",
+          "link": "Tilbud",
+          "pay": "Lønn",
+          "notes": "Notater"
+        },
+        "choices": {
+          "state": {
+            "toSend": "Skal sendes",
+            "sent": "Sendt",
+            "interview": "Intervju",
+            "offer": "Tilbud mottatt",
+            "refused": "Avslått"
+          }
+        }
+      },
+      "prospects": {
+        "name": "Prospekter",
+        "columns": {
+          "name": "Navn",
+          "email": "E-post",
+          "phone": "Telefon",
+          "state": "Status",
+          "amount": "Beløp",
+          "followUp": "Oppfølging",
+          "notes": "Notater"
+        },
+        "choices": {
+          "state": {
+            "toContact": "Skal kontaktes",
+            "contacted": "Kontaktet",
+            "interested": "Interessert",
+            "won": "Vunnet",
+            "lost": "Tapt"
+          }
+        }
+      },
+      "stock": {
+        "name": "Lagerbeholdning",
+        "columns": {
+          "product": "Produkt",
+          "shop": "Side",
+          "price": "Pris",
+          "state": "Lagerstatus",
+          "seenAt": "Sist sett"
+        },
+        "choices": {
+          "state": {
+            "inStock": "På lager",
+            "few": "Få igjen",
+            "soldOut": "Utsolgt"
+          }
+        }
+      },
+      "expenses": {
+        "name": "Utgifter",
+        "columns": {
+          "what": "Hva",
+          "amount": "Beløp",
+          "day": "Dato",
+          "category": "Kategori",
+          "receipt": "Kvittering"
+        },
+        "choices": {
+          "category": {
+            "home": "Hjem",
+            "food": "Mat",
+            "transport": "Transport",
+            "leisure": "Fritid",
+            "other": "Annet"
+          }
+        }
+      },
+      "contacts": {
+        "name": "Kontakter",
+        "columns": {
+          "name": "Navn",
+          "email": "E-post",
+          "phone": "Telefon",
+          "birthday": "Bursdag",
+          "groups": "Grupper"
+        },
+        "choices": {
+          "groups": {
+            "family": "Familie",
+            "friends": "Venner",
+            "work": "Jobb"
+          }
+        }
+      },
+      "reading": {
+        "name": "Bøker og filmer",
+        "columns": {
+          "title": "Tittel",
+          "by": "Av",
+          "state": "Status",
+          "score": "Poengsum",
+          "link": "Lenke"
+        },
+        "choices": {
+          "state": {
+            "later": "Til senere",
+            "now": "Under arbeid",
+            "done": "Fullført"
+          }
+        }
+      }
+    },
+    "readOnly": "Du kan se på denne tabellen, men ikke endre den.",
+    "lastColumn": "Én kolonne blir alltid værende.",
+    "linkedGone": "Tabellen som disse radene var i, finnes ikke lenger."
+  },
   "inbox": {
     "label": "Varsler",
     "labelCount": "{count, plural, one {Varsler: # ny} other {Varsler: # nye}}",
@@ -4218,6 +4646,7 @@
       "memories": "Minner",
       "files": "Filer",
       "tasks": "Oppgaver",
+      "tables": "Tabeller",
       "people": "Personer"
     },
     "in": {
@@ -10280,6 +10709,7 @@
     "groups": {
       "memory": "Minne",
       "tasks": "Oppgaver og påminnelser",
+      "tables": "Tabeller",
       "automations": "Automatiseringer",
       "calendar": "Kalender",
       "mail": "E-post",
@@ -10439,6 +10869,11 @@
       "old_server_change": "Endre noe på den gamle serveren",
       "old_server_fetch": "Hent en mappe fra den gamle serveren",
       "old_server_leave": "Forlat den gamle serveren",
+      "list_tables": "Se på tabellene",
+      "find_rows": "Finn rader i en tabell",
+      "save_rows": "Skriv rader i en tabell",
+      "delete_rows": "Slett rader i en tabell",
+      "change_table": "Lag eller endre en tabell",
       "my_browser_read": "Les sider i nettleseren min",
       "my_browser_act": "Handle i nettleseren min"
     },
@@ -10585,6 +11020,11 @@
       "old_server_change": "Kjører en hvilken som helst annen kommando på serveren du flytter inn fra, etter svaret ditt.",
       "old_server_fetch": "Henter mappen til den gamle assistenten din og importerer den, bortsett fra nøklene.",
       "old_server_leave": "Sletter nøkkelen til serveren du flytter inn fra.",
+      "list_tables": "Leser listen over dine tabeller og deres kolonner.",
+      "find_rows": "Finner rader i en tabell, teller dem og summerer dem.",
+      "save_rows": "Legger til rader i en tabell eller endrer dem, uten å legge til samme rad to ganger.",
+      "delete_rows": "Sletter rader i en tabell permanent.",
+      "change_table": "Lager en tabell for deg, eller endrer navn og kolonner.",
       "my_browser_read": "Åpner og leser sider i din egen nettleser, på nettstedene du har tillatt der.",
       "my_browser_act": "Trykker, skriver og velger på sidene i din egen nettleser, på nettstedene der du har tillatt det."
     },
@@ -10731,6 +11171,11 @@
       "old_server_change": "Kjører en kommando som ikke er på listen over de som kun leser: sette den gamle assistenten på pause, starte den igjen, eksportere den, eller noe annet. Du leser hele kommandoen først, og hver enkelt venter på svaret ditt, med mindre du lot Bragnan sette på pause, starte igjen, eksportere og kopiere av seg selv da du laget nøkkelen. Det den gjør der borte kan ikke angres fra Bragnan. Maks {$oldServerCommands} kommandoer kjøres på én server.",
       "old_server_fetch": "Arkiverer en mappe fra den gamle serveren, henter den hit over SSH og importerer den: minner, samtaler, ferdigheter, filer, oppgaver og automatiseringer, som forblir satt på pause. Nøklene og passordene som blir funnet, venter på deg på importskjermen. Alt den hentet kan fjernes igjen, i sin helhet, fra den skjermen.",
       "old_server_leave": "Avslutter arbeidet på den gamle serveren og sletter nøkkelen fra Bragnan. Ingenting kan nås der lenger, med mindre du lager en ny nøkkel i Import.",
+      "list_tables": "Leser navnene på dine tabeller og de som er delt i dine områder, hvor mange rader de har, og kolonnene til én. Det endrer ingenting.",
+      "find_rows": "Finner rader i én av dine tabeller med betingelser, ord og en rekkefølge, eller teller dem og summerer tallene deres. Det leser dine tabeller og de som er delt i dine områder, og endrer ingenting.",
+      "save_rows": "Legger til rader i én av dine tabeller, eller endrer de som allerede finnes: alle, eller ingen hvis én er feil. En rad som allerede finnes, endres i stedet for å legges til på nytt. Hver endring forblir i radens historikk, med forespørselen som forårsaket den. I et delt område ser de andre den. Et passord eller en nøkkel avvises.",
+      "delete_rows": "Sletter rader i en tabell permanent, med deres historikk: de kan ikke gjenopprettes. Du ser radnavnene først. Kolonnene og selve tabellen slettes bare av deg, på deres skjerm.",
+      "change_table": "Lager en ny tabell med kolonner som passer det du følger, eller endrer én: navnet, kolonnene, deres valg. Det tømmer aldri en celle, og sletter aldri en kolonne eller en tabell: du gjør det på deres skjerm.",
       "my_browser_read": "Lister opp fanene som viser et nettsted du har tillatt, åpner en side på et slikt nettsted i en ny fane, og leser teksten. Det er din egen nettleser: nettstedet kjenner deg som når du besøker det. Bare nettstedene du valgte i Bragnan-utvidelsen; den ser ikke dine andre faner, din historikk eller dine informasjonskapsler. Den spør deg slik du valgte for hvert nettsted, der eller i Bragnan, og ditt ja gjelder for den forespørselen, i maks {$computerLookMinutes} minutter. Den leser aldri det som står i et felt for passord, kode eller bankkort.",
       "my_browser_act": "Trykker på en knapp, fyller ut et felt, velger i en liste, ruller eller går tilbake på en side i din egen nettleser, én ting om gangen, og leser siden etter hver handling. Bare på nettstedene der du har tillatt det, i Bragnan-utvidelsen. Den spør alltid: ditt ja, i nettleseren eller i Bragnan, gjelder for den forespørselen og det nettstedet, i maks {$computerLookMinutes} minutter, og dekker alt den gjør der for det. Det du kan gjøre på det nettstedet, kan den også gjøre: sende, kjøpe eller slette. En ramme rundt siden viser når den jobber, med en knapp for å stoppe den. Den fyller aldri ut et passord, en kode eller et bankkort, og sender aldri et skjema som inneholder ett: den delen gjør du."
     }
@@ -11673,6 +12118,12 @@
         "about": "I Import kan en person la Bragnan ta seg av serveren til den gamle assistenten sin, over SSH, med en nøkkel som varer en dag. Den spør dem før den endrer noe der, med mindre de lar den gjøre de enkle tingene alene. Det er fortsatt mulig å hente en mappe over SSH uansett.",
         "value_on": "På: tilbys i Import",
         "value_off": "Av: en mappe kan fortsatt hentes"
+      },
+      "feature_tables": {
+        "name": "Tabeller",
+        "about": "Personer lager sine egne tabeller (applikasjoner, lager, kontakter…), med kolonnene de velger. Assistenten og automatiseringene deres fyller dem, og teller hva som er i dem. Å slå det av sletter ingenting.",
+        "value_on": "På: alle har Tabeller i menyen",
+        "value_off": "Av: tabellene beholdes, og ingen åpner dem"
       },
       "feature_tasks_alone": {
         "name": "Oppgaver utført alene",

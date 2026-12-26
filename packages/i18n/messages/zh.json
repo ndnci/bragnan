@@ -106,6 +106,10 @@
         "label": "任务",
         "description": "你的共享行动列表"
       },
+      "tables": {
+        "label": "表格",
+        "description": "您的列表包含列：应用程序、库存、联系人……"
+      },
       "automations": {
         "label": "自动化",
         "description": "定期和事件驱动的工作"
@@ -1795,6 +1799,19 @@
       "no_answer": "尚无要分享的回答。",
       "too_many_links": "您已有太多链接。请先停止一个不再需要的链接。",
       "already_connected": "此服务器已连接。",
+      "computed": "此列为计算列：无法写入。",
+      "not_there": "它已不存在，或者您无法看到它。",
+      "unknown_choice": "这不是该列的选项之一。",
+      "unknown_field": "此表没有这样的列。",
+      "too_many_tables": "此空间已容纳了最大数量的表格。",
+      "too_many_fields": "此表已容纳了最大数量的列。",
+      "too_many_views": "此表已容纳了最大数量的视图。",
+      "table_full": "此表已容纳了最大数量的行。",
+      "would_empty": "某些值无法跟随此更改。",
+      "already_twice": "多行在此列中具有相同的值。",
+      "already_there": "另一行已具有此值，且该列仅允许出现一次。",
+      "last_field": "一个表至少保留一列。",
+      "used_by_formula": "计算列使用了此列：请先更改其公式。",
       "feature_off": "此功能已在此处关闭。管理员可以在“管理”的“功能”中开启。",
       "someone_else": "此任务属于其他人。",
       "asks_too_much": "此服务请求Bragnan不提供的内容。"
@@ -3215,6 +3232,417 @@
       "yearly": "每年"
     }
   },
+  "tables": {
+    "intro": "您自己的列表，包含您选择的列。您的助手和自动化程序可以填充它们，并从中回答。",
+    "none": {
+      "title": "您的第一个表格",
+      "about": "已发送的申请、潜在客户、要关注的库存、费用……您选择列；您的助手和自动化程序与您一起填充它们。"
+    },
+    "all": "所有表格",
+    "rows": "{count, plural, one {# 行} other {# 行}}",
+    "archived": "归档",
+    "archivedInfo": "已归档：它被保留，不再显示在您的表格中",
+    "showArchived": "显示已归档的表格",
+    "search": "搜索",
+    "groupBy": "分组依据",
+    "noGroup": "无分组",
+    "columns": "列",
+    "hiddenColumns": "{count, plural, one {# 隐藏列} other {# 隐藏列}}",
+    "empty": "暂无行。",
+    "page": "第 {page} 页",
+    "ask": "询问 Bragnan",
+    "askRequest": "关于我的表格“{name}”：",
+    "more": "此表格可执行的所有操作",
+    "edit": "名称和图标",
+    "export": "导出为 CSV",
+    "archive": "归档",
+    "unarchive": "恢复",
+    "name": "名称",
+    "about": "用途",
+    "aboutHelp": "您的助手也会阅读：在此说明此表格中包含的内容以及方式。",
+    "icon": "图标",
+    "iconTable": "表格",
+    "yes": "是",
+    "no": "否",
+    "gone": "已不存在",
+    "nothing": "无",
+    "without": "无",
+    "untitled": "无名称",
+    "computed": "根据其他列计算",
+    "nobody": "此空间中无人可选",
+    "noFile": "未找到文件",
+    "noTask": "未找到任务",
+    "noRow": "没有匹配的行。",
+    "open": "打开",
+    "openRow": "打开 {name}",
+    "choose": "选择 {name}",
+    "chooseAll": "选择本页所有行",
+    "sum": "合计：{value}",
+    "sortUp": "排序，最小值在前",
+    "sortDown": "排序，最大值在前",
+    "filterBy": "按此列筛选",
+    "hide": "隐藏",
+    "editCell": "更改 {row} 的 {field}：{value}",
+    "add": "添加",
+    "addRow": "添加一行",
+    "addWithAll": "包含所有列",
+    "rowAdded": "行已添加。",
+    "missing": "仍需填写：{fields}",
+    "allEmpty": "请至少填写一列",
+    "namedBy": "命名者",
+    "namedIn": "{table}，{field}",
+    "deleteRow": {
+      "action": "删除此行",
+      "confirm": "删除“{name}”及其历史记录？此操作无法撤销。"
+    },
+    "deleteTable": {
+      "action": "删除此表",
+      "confirm": "删除“{name}”及其{count, plural, =0 {所有列} one {#行} other {#行}}、视图和历史记录？此操作无法撤销。若想将其隐藏，请改为归档。"
+    },
+    "task": {
+      "make": "创建任务",
+      "made": "任务已创建，并链接到此行。",
+      "column": "任务",
+      "needsColumn": "将在此表中添加“任务”列，以将任务链接到其行。"
+    },
+    "history": {
+      "title": "发生了什么",
+      "none": "暂无记录。",
+      "someone": "某人",
+      "created": {
+        "person": "{who} 添加了此行",
+        "agent": "{who} 的助手添加了此行"
+      },
+      "changed": {
+        "person": "{who} 更改了此行",
+        "agent": "{who} 的助手更改了此行"
+      },
+      "change": "{field}: {before}，然后 {after}",
+      "request": "查看请求"
+    },
+    "fields": {
+      "add": "添加列",
+      "edit": "更改此列",
+      "delete": "删除此列",
+      "deleteConfirm": "删除列“{name}”及其所有行中的内容？此操作无法撤销。",
+      "more": "列 {name} 的所有功能",
+      "before": "移至前面",
+      "after": "移至后面",
+      "name": "名称",
+      "kind": "内容类型",
+      "wouldEmpty": "“{name}”中的某些值无法适应此更改，将被清空。是否继续？",
+      "emptyThem": "更改并清空它们",
+      "currency": "货币",
+      "decimals": "小数位数",
+      "decimalsAuto": "与原始位数相同",
+      "unit": "单位",
+      "unitExample": "公里, %, 小时…",
+      "required": "必填",
+      "requiredAbout": "若未填写，该行无法保留。",
+      "unique": "唯一",
+      "uniqueAbout": "两行的值不会相同：无论是您还是自动化程序，都不会重复添加。",
+      "uniqueNot": "仅适用于文本、链接、电子邮件地址、电话号码、数字或日期",
+      "table": "关联表格",
+      "tableAbout": "然后可在此选择该表格的行。",
+      "formula": "公式",
+      "formulaAbout": "例如 价格 * 数量。还有：round、min、max、avg、if。",
+      "formulaPut": "输入：",
+      "formulaNothing": "请先添加一列数字或金额：公式将根据它们进行计算。"
+    },
+    "kindGroups": {
+      "words": "文本",
+      "numbers": "数字",
+      "states": "选项",
+      "moments": "日期",
+      "links": "链接"
+    },
+    "kinds": {
+      "text": {
+        "name": "文本",
+        "about": "名称，简短文字"
+      },
+      "long_text": {
+        "name": "长文本",
+        "about": "备注，多行文本"
+      },
+      "url": {
+        "name": "网址",
+        "about": "可打开的链接"
+      },
+      "email": {
+        "name": "电子邮件地址",
+        "about": "打开新邮件"
+      },
+      "phone": {
+        "name": "电话号码",
+        "about": "通过电话拨号"
+      },
+      "number": {
+        "name": "数字",
+        "about": "可附带单位，并计算总和"
+      },
+      "money": {
+        "name": "金额",
+        "about": "以所选货币显示，并计算总和"
+      },
+      "formula": {
+        "name": "计算",
+        "about": "根据其他列计算得出"
+      },
+      "choice": {
+        "name": "单选",
+        "about": "多个状态之一，每个状态有不同颜色"
+      },
+      "tags": {
+        "name": "标签",
+        "about": "一行内可选多个"
+      },
+      "checkbox": {
+        "name": "复选框",
+        "about": "是或否"
+      },
+      "date": {
+        "name": "日期",
+        "about": "某一天"
+      },
+      "date_time": {
+        "name": "日期和时间",
+        "about": "精确时刻"
+      },
+      "person": {
+        "name": "人员",
+        "about": "此空间中的某人"
+      },
+      "file": {
+        "name": "文件",
+        "about": "来自您的文件"
+      },
+      "row": {
+        "name": "表格行",
+        "about": "关联两个表格：联系人和其公司"
+      },
+      "task": {
+        "name": "任务",
+        "about": "来自您的任务"
+      }
+    },
+    "choices": {
+      "title": "选项",
+      "name": "名称",
+      "add": "添加选项",
+      "remove": "移除该选项",
+      "removeOne": "移除选项 {name}",
+      "typeFirst": "请先在搜索框中输入名称。"
+    },
+    "filter": {
+      "title": "显示哪些行",
+      "button": "筛选",
+      "count": "{count, plural, one {# 个筛选条件} other {# 个筛选条件}}",
+      "which": "条件组合方式",
+      "all": "全部满足",
+      "any": "满足其一即可",
+      "none": "无条件：显示所有行。",
+      "add": "添加条件",
+      "remove": "移除该条件",
+      "removeOne": "移除对 {field} 的筛选条件",
+      "done": "完成",
+      "field": "列",
+      "op": "条件",
+      "value": "值",
+      "me": "我",
+      "these": "这些人"
+    },
+    "ops": {
+      "values": {
+        "is": "等于",
+        "is_not": "不等于",
+        "contains": "包含",
+        "does_not_contain": "不包含",
+        "less": "小于",
+        "at_most": "最多",
+        "more": "大于",
+        "at_least": "至少",
+        "empty": "为空",
+        "not_empty": "不为空"
+      },
+      "days": {
+        "is": "等于",
+        "is_not": "不等于",
+        "contains": "包含",
+        "does_not_contain": "不包含",
+        "less": "早于",
+        "at_most": "截止于",
+        "more": "晚于",
+        "at_least": "从",
+        "empty": "为空",
+        "not_empty": "不为空"
+      }
+    },
+    "days": {
+      "today": "今天",
+      "today-7": "7天前",
+      "today-30": "30天前",
+      "today+7": "7天后",
+      "today+30": "30天后",
+      "day": "一个日期"
+    },
+    "views": {
+      "title": "视图",
+      "all": "所有行",
+      "more": "视图 {name} 能做的所有事情",
+      "rename": "重命名",
+      "delete": "删除此视图",
+      "deleteConfirm": "删除视图“{name}”？行会保留。",
+      "reset": "撤销更改",
+      "save": "保存到“{name}”",
+      "keep": "保留为视图",
+      "keepAbout": "它的筛选条件、排序和列，一键即可找回。",
+      "name": "视图名称",
+      "nameExample": "跟进本周"
+    },
+    "several": {
+      "count": "{count, plural, one {已选择 # 行} other {已选择 # 行}}",
+      "change": "更改",
+      "changeTitle": "{count, plural, one {更改 # 行} other {更改 # 行}}",
+      "value": "新值",
+      "emptyInfo": "留空将清空这些行中此列的内容。",
+      "deleteConfirm": "{count, plural, one {删除 # 行及其历史记录？} other {删除 # 行及其历史记录？}}此操作无法撤销。",
+      "none": "取消选择"
+    },
+    "new": {
+      "button": "新建表格",
+      "title": "新建表格",
+      "ask": "让 Bragnan 来创建",
+      "askAbout": "说出您想跟踪的内容：您的助手会选择列，并可以填充数据。",
+      "askExample": "我回复的工作机会，包括公司、日期、进展和链接",
+      "askSend": "准备请求",
+      "request": "帮我创建一个表格：{wish}",
+      "from": "或从以下开始",
+      "empty": "一个空表格",
+      "emptyAbout": "一列，然后您可以添加其他列",
+      "firstColumn": "名称",
+      "space": "空间",
+      "spaceAbout": "共享空间中的成员可以看到其表格。",
+      "make": "创建表格"
+    },
+    "templates": {
+      "applications": {
+        "name": "求职申请",
+        "columns": {
+          "job": "职位",
+          "company": "公司",
+          "state": "状态",
+          "sentOn": "发送日期",
+          "link": "招聘信息",
+          "pay": "薪资",
+          "notes": "备注"
+        },
+        "choices": {
+          "state": {
+            "toSend": "待发送",
+            "sent": "已发送",
+            "interview": "面试中",
+            "offer": "已收到录用",
+            "refused": "已拒绝"
+          }
+        }
+      },
+      "prospects": {
+        "name": "潜在客户",
+        "columns": {
+          "name": "姓名",
+          "email": "电子邮件",
+          "phone": "电话",
+          "state": "状态",
+          "amount": "金额",
+          "followUp": "跟进日期",
+          "notes": "备注"
+        },
+        "choices": {
+          "state": {
+            "toContact": "待联系",
+            "contacted": "已联系",
+            "interested": "有意向",
+            "won": "已成交",
+            "lost": "已流失"
+          }
+        }
+      },
+      "stock": {
+        "name": "库存关注",
+        "columns": {
+          "product": "产品",
+          "shop": "页面",
+          "price": "价格",
+          "state": "库存",
+          "seenAt": "查看时间"
+        },
+        "choices": {
+          "state": {
+            "inStock": "有货",
+            "few": "少量",
+            "soldOut": "售罄"
+          }
+        }
+      },
+      "expenses": {
+        "name": "支出",
+        "columns": {
+          "what": "项目",
+          "amount": "金额",
+          "day": "日期",
+          "category": "类别",
+          "receipt": "收据"
+        },
+        "choices": {
+          "category": {
+            "home": "家居",
+            "food": "餐饮",
+            "transport": "交通",
+            "leisure": "休闲",
+            "other": "其他"
+          }
+        }
+      },
+      "contacts": {
+        "name": "联系人",
+        "columns": {
+          "name": "姓名",
+          "email": "电子邮件",
+          "phone": "电话",
+          "birthday": "生日",
+          "groups": "分组"
+        },
+        "choices": {
+          "groups": {
+            "family": "家人",
+            "friends": "朋友",
+            "work": "工作"
+          }
+        }
+      },
+      "reading": {
+        "name": "书籍与电影",
+        "columns": {
+          "title": "标题",
+          "by": "作者/导演",
+          "state": "状态",
+          "score": "评分",
+          "link": "链接"
+        },
+        "choices": {
+          "state": {
+            "later": "稍后",
+            "now": "进行中",
+            "done": "已完成"
+          }
+        }
+      }
+    },
+    "readOnly": "您可以查看此表格，但不能修改。",
+    "lastColumn": "总有一列会保留。",
+    "linkedGone": "这些行所在的表格已不存在。"
+  },
   "inbox": {
     "label": "通知",
     "labelCount": "{count, plural, one {通知: # 条新消息} other {通知: # 条新消息}}",
@@ -4218,6 +4646,7 @@
       "memories": "记忆",
       "files": "文件",
       "tasks": "任务",
+      "tables": "表格",
       "people": "人员"
     },
     "in": {
@@ -10280,6 +10709,7 @@
     "groups": {
       "memory": "记忆",
       "tasks": "任务和提醒",
+      "tables": "表格",
       "automations": "自动化",
       "calendar": "日历",
       "mail": "电子邮件",
@@ -10439,6 +10869,11 @@
       "old_server_change": "更改旧服务器上的内容",
       "old_server_fetch": "从旧服务器导入文件夹",
       "old_server_leave": "离开旧服务器",
+      "list_tables": "查看表格",
+      "find_rows": "在表格中查找行",
+      "save_rows": "在表格中写入行",
+      "delete_rows": "删除表格中的行",
+      "change_table": "创建或修改表格",
       "my_browser_read": "在我的浏览器中阅读页面",
       "my_browser_act": "在我的浏览器中操作"
     },
@@ -10585,6 +11020,11 @@
       "old_server_change": "在您迁出的服务器上执行其他命令，需经您确认。",
       "old_server_fetch": "带来旧助手的文件夹并导入，但不包括其密钥。",
       "old_server_leave": "删除您迁出的服务器的密钥。",
+      "list_tables": "读取您的表格及其列的列表。",
+      "find_rows": "查找表格中的行，对其进行计数并求和。",
+      "save_rows": "向表格添加行或修改行，不会重复添加。",
+      "delete_rows": "永久删除表格中的行。",
+      "change_table": "为您创建表格，或修改其名称和列。",
       "my_browser_read": "在您自己的浏览器中打开并阅读页面，仅限于您允许的站点。",
       "my_browser_act": "在您自己的浏览器页面中按下、填写和选择，仅限于您允许的站点。"
     },
@@ -10731,6 +11171,11 @@
       "old_server_change": "执行不在仅读取命令列表中的命令：暂停旧助手、重新启动、导出或其他操作。您会先看到完整命令，每个命令都需等待您的确认，除非您在创建密钥时允许 Bragnan 自行暂停、重新启动、导出和复制。在服务器上执行的操作无法从 Bragnan 撤销。每台服务器最多执行 {$oldServerCommands} 条命令。",
       "old_server_fetch": "归档旧服务器上的文件夹，通过 SSH 导入到此处：包括记忆、对话、技能、文件、任务和自动化，这些内容将保持暂停状态。找到的密钥和密码将在导入屏幕上等待您处理。所有导入的内容都可以从该屏幕整体删除。",
       "old_server_leave": "结束在旧服务器上的工作，并从 Bragnan 删除其密钥。除非您在“导入”中创建新密钥，否则无法再访问该服务器。",
+      "list_tables": "读取您的表格以及空间中共享表格的名称、行数及列信息。此操作不改变任何内容。",
+      "find_rows": "根据条件、关键词和排序方式查找某个表格中的行，或对其进行计数和求和。此操作读取您的表格及空间中共享的表格，不改变任何内容。",
+      "save_rows": "向您的某个表格添加行，或修改已有行：要么全部成功，要么一条出错则全部失败。已存在的行会被修改而非重复添加。每次修改都会保留在行历史中，并附上发起修改的请求。在共享空间中，其他人可以看到修改。密码或密钥会被拒绝。",
+      "delete_rows": "永久删除表格中的行及其历史记录：无法恢复。您会先看到行的名称。列和表格本身仅由您在相应界面上删除。",
+      "change_table": "根据您的需求创建新表格并设置合适的列，或修改现有表格：名称、列、列选项。此操作不会清空任何单元格，也不会删除任何列或表格：您需在相应界面上执行删除操作。",
       "my_browser_read": "列出显示您允许的站点的标签页，在新标签页中打开此类站点的页面，并阅读其文本。这是您自己的浏览器：站点识别您的方式与您访问时相同。仅限于您在 Bragnan 扩展中选择的站点；它不会看到您的其他标签页、历史记录或 Cookie。它会按照您为每个站点选择的方式询问您（在浏览器中或在 Bragnan 中），您的同意仅针对该请求有效，最多持续 {$computerLookMinutes} 分钟。它从不读取密码、验证码或银行卡字段中的内容。",
       "my_browser_act": "在您自己的浏览器页面中，一次执行一个操作：按下按钮、填写字段、选择列表项、滚动或返回，并在每次操作后读取页面。仅限于您在 Bragnan 扩展中允许的站点。它始终会询问：您的同意（在浏览器或 Bragnan 中）仅针对该请求和该站点有效，最多持续 {$computerLookMinutes} 分钟，并涵盖在该站点上为此所做的所有操作。您在该站点上能做的，它也能做：发送、购买或删除。页面周围会有一个框架显示其正在工作，并带有一个停止按钮。它从不填写密码、验证码或银行卡，也从不提交包含这些信息的表单：这部分由您完成。"
     }
@@ -11673,6 +12118,12 @@
         "about": "在导入功能中，用户可以让 Bragnan 通过 SSH 管理其旧助手的服务器，使用的密钥有效期为一天。除非用户允许它独自处理简单事务，否则在更改任何内容之前，它会先询问用户。无论哪种方式，通过 SSH 获取文件夹的功能仍然可用。",
         "value_on": "开启：在导入功能中提供",
         "value_off": "关闭：仍可获取文件夹"
+      },
+      "feature_tables": {
+        "name": "表格",
+        "about": "用户可以创建自己的表格（如应用、库存、联系人等），并自定义列。其助手和自动化功能可填充表格并统计内容。关闭此功能不会删除任何数据。",
+        "value_on": "开启：所有用户菜单中均显示“表格”",
+        "value_off": "关闭：表格保留，但无人能打开"
       },
       "feature_tasks_alone": {
         "name": "独立完成任务",

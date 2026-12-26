@@ -106,6 +106,10 @@
         "label": "Tapşırıqlar",
         "description": "Paylaşılan tapşırıq siyahınız"
       },
+      "tables": {
+        "label": "Cədvəllər",
+        "description": "Sütunları olan siyahılarınız: tətbiqlər, ehtiyat, əlaqələr…"
+      },
       "automations": {
         "label": "Avtomatlaşdırmalar",
         "description": "Təkrarlanan və hadisə əsaslı işlər"
@@ -1795,6 +1799,19 @@
       "no_answer": "Hələ paylaşmaq üçün cavab yoxdur.",
       "too_many_links": "Artıq çoxlu bağlantınız var. Əvvəlcə ehtiyacınız olmayan birini dayandırın.",
       "already_connected": "Bu server artıq qoşulub.",
+      "computed": "Bu sütun hesablanmışdır: ona yazmaq mümkün deyil.",
+      "not_there": "O artıq orada deyil və ya siz onu görə bilmirsiniz.",
+      "unknown_choice": "Bu, sütunun seçimlərindən biri deyil.",
+      "unknown_field": "Bu cədvəldə belə bir sütun yoxdur.",
+      "too_many_tables": "Bu məkanda saxlaya biləcəyi qədər cədvəl var.",
+      "too_many_fields": "Bu cədvəldə saxlaya biləcəyi qədər sütun var.",
+      "too_many_views": "Bu cədvəldə saxlaya biləcəyi qədər görünüş var.",
+      "table_full": "Bu cədvəldə saxlaya biləcəyi qədər sətir var.",
+      "would_empty": "Bəzi dəyərlər bu dəyişikliyə uyğun gəlmir.",
+      "already_twice": "Bir neçə sətir bu sütunda eyni dəyərə malikdir.",
+      "already_there": "Başqa bir sətir artıq bu dəyərə malikdir və sütun onu yalnız bir dəfə qəbul edir.",
+      "last_field": "Cədvəl ən azı bir sütun saxlayır.",
+      "used_by_formula": "Hesablanmış sütun bundan istifadə edir: əvvəlcə onun düsturunu dəyişdirin.",
       "feature_off": "Burada söndürülmüşdür. Administrator onu İdarəetmə, Xüsusiyyətlər bölməsində yandıra bilər.",
       "someone_else": "Bu tapşırıq başqa bir şəxsə məxsusdur.",
       "asks_too_much": "Bu xidmət Bragnanın vermədiyi bir şey tələb edir."
@@ -3215,6 +3232,417 @@
       "yearly": "Hər il"
     }
   },
+  "tables": {
+    "intro": "Öz siyahılarınız, seçdiyiniz sütunlarla. Köməkçiniz və avtomatlaşdırmalarınız onları doldura və onlardan cavab verə bilər.",
+    "none": {
+      "title": "İlk cədvəliniz",
+      "about": "Göndərilən tətbiqlər, perspektivlər, izləniləcək ehtiyat, xərclər… Sütunları siz seçirsiniz; köməkçiniz və avtomatlaşdırmalarınız onları sizinlə birlikdə doldurur."
+    },
+    "all": "Bütün cədvəllər",
+    "rows": "{count, plural, one {# sətir} other {# sətir}}",
+    "archived": "Kənara qoyulmuş",
+    "archivedInfo": "Kənara qoyulmuş: saxlanılır və artıq cədvəlləriniz arasında göstərilmir",
+    "showArchived": "Kənara qoyulmuş cədvəlləri göstər",
+    "search": "Axtar",
+    "groupBy": "Qrupla",
+    "noGroup": "Qrup yoxdur",
+    "columns": "Sütunlar",
+    "hiddenColumns": "{count, plural, one {# gizli sütun} other {# gizli sütun}}",
+    "empty": "Hələ sətir yoxdur.",
+    "page": "Səhifə {page}",
+    "ask": "Bragnana soruş",
+    "askRequest": "Cədvəlim “{name}” haqqında: ",
+    "more": "Bu cədvəlin edə biləcəyi hər şey",
+    "edit": "Ad və ikon",
+    "export": "CSV kimi ixrac et",
+    "archive": "Kənara qoy",
+    "unarchive": "Geri gətir",
+    "name": "Ad",
+    "about": "Nə üçün olduğu",
+    "aboutHelp": "Köməkçiniz də onu oxuyur: bu cədvələ nəyin daxil olduğunu və necə olduğunu burada deyin.",
+    "icon": "İkon",
+    "iconTable": "Cədvəl",
+    "yes": "Bəli",
+    "no": "Xeyr",
+    "gone": "Artıq orada deyil",
+    "nothing": "heç nə",
+    "without": "Olmadan",
+    "untitled": "Adsız",
+    "computed": "Digər sütunlardan hesablanmış",
+    "nobody": "Bu məkanda seçmək üçün heç kim yoxdur",
+    "noFile": "Fayl tapılmadı",
+    "noTask": "Tapşırıq tapılmadı",
+    "noRow": "Uyğun sətir yoxdur.",
+    "open": "Aç",
+    "openRow": "{name} sətirini aç",
+    "choose": "{name} seç",
+    "chooseAll": "Bu səhifənin bütün sətirlərini seç",
+    "sum": "Cəm: {value}",
+    "sortUp": "Sırala, ən kiçikdən",
+    "sortDown": "Sırala, ən böyükdən",
+    "filterBy": "Bu sütuna görə filtrlə",
+    "hide": "Gizlət",
+    "editCell": "{row} sətirinin {field} sahəsini dəyiş: {value}",
+    "add": "Əlavə et",
+    "addRow": "Sətir əlavə et",
+    "addWithAll": "Bütün sütunları ilə",
+    "rowAdded": "Sətir əlavə edildi.",
+    "missing": "Hələ doldurulmalı: {fields}",
+    "allEmpty": "Ən azı bir sütun doldurun",
+    "namedBy": "Adlandıran",
+    "namedIn": "{table}, {field}",
+    "deleteRow": {
+      "action": "Bu sətiri sil",
+      "confirm": "“{name}” sətirini və onun tarixçəsini silmək? Bu geri qaytarıla bilməz."
+    },
+    "deleteTable": {
+      "action": "Bu cədvəli sil",
+      "confirm": "“{name}” cədvəlini {count, plural, =0 {sütunları} one {# sətiri} other {# sətirləri}}, görünüşləri və tarixçəsi ilə birlikdə silmək? Bu geri qaytarıla bilməz. Onu gözdən uzaq saxlamaq üçün əvəzinə kənara qoyun."
+    },
+    "task": {
+      "make": "Tapşırıq yarat",
+      "made": "Tapşırıq yaradıldı və bu sətirə bağlandı.",
+      "column": "Tapşırıqlar",
+      "needsColumn": "Bu cədvələ “Tapşırıqlar” sütunu əlavə ediləcək ki, tapşırığı onun sətirinə bağlasın."
+    },
+    "history": {
+      "title": "Nə baş verdi",
+      "none": "Hələ heç nə yox.",
+      "someone": "Kimsə",
+      "created": {
+        "person": "{who} bu sətiri əlavə etdi",
+        "agent": "{who} köməkçisi bu sətiri əlavə etdi"
+      },
+      "changed": {
+        "person": "{who} bu sətiri dəyişdi",
+        "agent": "{who} köməkçisi bu sətiri dəyişdi"
+      },
+      "change": "{field}: {before}, sonra {after}",
+      "request": "Sorğuya bax"
+    },
+    "fields": {
+      "add": "Sütun əlavə et",
+      "edit": "Bu sütunu dəyiş",
+      "delete": "Bu sütunu sil",
+      "deleteConfirm": "“{name}” sütununu, hər sətirdəki məlumatları ilə birlikdə silmək? Bu geri qaytarıla bilməz.",
+      "more": "{name} sütununun edə biləcəyi hər şey",
+      "before": "Əvvəlinə köçür",
+      "after": "Sonrasına köçür",
+      "name": "Ad",
+      "kind": "Nə saxlayır",
+      "wouldEmpty": "“{name}” sütununun bəzi dəyərləri bu dəyişikliyə uyğun gəlmir və silinəcək. Davam edək?",
+      "emptyThem": "Dəyiş və onları sil",
+      "currency": "Valyuta",
+      "decimals": "Nöqtədən sonrakı rəqəmlər",
+      "decimalsAuto": "Nə qədər varsa",
+      "unit": "Vahid",
+      "unitExample": "km, %, saat…",
+      "required": "Məcburi",
+      "requiredAbout": "Onsuz heç bir sətir saxlanılmır.",
+      "unique": "Yalnız bir dəfə",
+      "uniqueAbout": "İki sətir heç vaxt eyni dəyərə malik olmur: sizin tərəfinizdən və ya avtomatlaşdırma tərəfindən heç nə iki dəfə əlavə edilmir.",
+      "uniqueNot": "Yalnız mətn, keçid, e-poçt ünvanı, telefon nömrəsi, rəqəm və ya tarix üçün",
+      "table": "Cədvəl",
+      "tableAbout": "Həmin cədvəlin sətirləri burada seçilə bilər.",
+      "formula": "Düstur",
+      "formulaAbout": "Məsələn, qiymət * miqdar. Həmçinin: round, min, max, avg, if.",
+      "formulaPut": "Daxil edin:",
+      "formulaNothing": "Əvvəlcə rəqəm və ya məbləğ olan sütun əlavə edin: düstur onlardan hesablanır."
+    },
+    "kindGroups": {
+      "words": "Sözlər",
+      "numbers": "Rəqəmlər",
+      "states": "Seçimlər",
+      "moments": "Tarixlər",
+      "links": "Keçidlər"
+    },
+    "kinds": {
+      "text": {
+        "name": "Mətn",
+        "about": "Ad, bir neçə söz"
+      },
+      "long_text": {
+        "name": "Uzun mətn",
+        "about": "Qeydlər, bir neçə sətirdə"
+      },
+      "url": {
+        "name": "Veb ünvanı",
+        "about": "Açılan keçid"
+      },
+      "email": {
+        "name": "E-poçt ünvanı",
+        "about": "Yeni mesaj açır"
+      },
+      "phone": {
+        "name": "Telefon nömrəsi",
+        "about": "Telefondan zəng edir"
+      },
+      "number": {
+        "name": "Rəqəm",
+        "about": "İstəsəniz vahidlə və cəmi ilə"
+      },
+      "money": {
+        "name": "Məbləğ",
+        "about": "Seçdiyiniz valyutada və cəmi ilə"
+      },
+      "formula": {
+        "name": "Hesablanmış",
+        "about": "Digər sütunlardan hesablanır"
+      },
+      "choice": {
+        "name": "Seçim",
+        "about": "Bir neçə vəziyyətdən biri, hər biri öz rəngi ilə"
+      },
+      "tags": {
+        "name": "Teqlər",
+        "about": "Bir sətirdə bir neçə seçim"
+      },
+      "checkbox": {
+        "name": "İşarələnəcək qutu",
+        "about": "Bəli və ya xeyr"
+      },
+      "date": {
+        "name": "Tarix",
+        "about": "Bir gün"
+      },
+      "date_time": {
+        "name": "Tarix və saat",
+        "about": "Dəqiq an"
+      },
+      "person": {
+        "name": "Şəxs",
+        "about": "Bu məkandan kimsə"
+      },
+      "file": {
+        "name": "Fayl",
+        "about": "Fayllarınızdan"
+      },
+      "row": {
+        "name": "Cədvəl sətri",
+        "about": "İki cədvəli birləşdirir: əlaqə və onun şirkəti"
+      },
+      "task": {
+        "name": "Tapşırıq",
+        "about": "Tapşırıqlarınızdan"
+      }
+    },
+    "choices": {
+      "title": "Seçimlər",
+      "name": "Ad",
+      "add": "Seçim əlavə et",
+      "remove": "Bu seçimi sil",
+      "removeOne": "{name} seçimini sil",
+      "typeFirst": "Əvvəlcə axtarışda adını yazın."
+    },
+    "filter": {
+      "title": "Hansı sətirlər göstərilir",
+      "button": "Filtrlə",
+      "count": "{count, plural, one {# filtr} other {# filtr}}",
+      "which": "Şərtlərin necə birləşdiyi",
+      "all": "Hamısı",
+      "any": "Biri kifayətdir",
+      "none": "Heç bir şərt yoxdur: bütün sətirlər göstərilir.",
+      "add": "Şərt əlavə et",
+      "remove": "Bu şərti sil",
+      "removeOne": "{field} üzrə şərti sil",
+      "done": "Hazır",
+      "field": "Sütun",
+      "op": "Şərt",
+      "value": "Dəyər",
+      "me": "Mən",
+      "these": "Bu insanlar"
+    },
+    "ops": {
+      "values": {
+        "is": "bərabərdir",
+        "is_not": "bərabər deyil",
+        "contains": "ehtiva edir",
+        "does_not_contain": "ehtiva etmir",
+        "less": "kiçikdir",
+        "at_most": "ən çox",
+        "more": "böyükdür",
+        "at_least": "ən az",
+        "empty": "boşdur",
+        "not_empty": "boş deyil"
+      },
+      "days": {
+        "is": "bərabərdir",
+        "is_not": "bərabər deyil",
+        "contains": "ehtiva edir",
+        "does_not_contain": "ehtiva etmir",
+        "less": "əvvəldir",
+        "at_most": "qədərdir",
+        "more": "sonradır",
+        "at_least": "başlayaraq",
+        "empty": "boşdur",
+        "not_empty": "boş deyil"
+      }
+    },
+    "days": {
+      "today": "Bu gün",
+      "today-7": "7 gün əvvəl",
+      "today-30": "30 gün əvvəl",
+      "today+7": "7 gün sonra",
+      "today+30": "30 gün sonra",
+      "day": "Bir tarix"
+    },
+    "views": {
+      "title": "Görünüşlər",
+      "all": "Hər sətir",
+      "more": "{name} görünüşünün edə biləcəyi hər şey",
+      "rename": "Adını dəyiş",
+      "delete": "Bu görünüşü sil",
+      "deleteConfirm": "“{name}” görünüşü silinsin? Sətirlər qalır.",
+      "reset": "Dəyişiklikləri geri al",
+      "save": "“{name}” içində saxla",
+      "keep": "Görünüş olaraq saxla",
+      "keepAbout": "Filtrləri, sıralaması və sütunları bir kliklə yenidən tapılır.",
+      "name": "Görünüşün adı",
+      "nameExample": "Bu həftəni izləmək üçün"
+    },
+    "several": {
+      "count": "{count, plural, one {# sətir seçildi} other {# sətir seçildi}}",
+      "change": "Dəyiş",
+      "changeTitle": "{count, plural, one {# sətiri dəyiş} other {# sətiri dəyiş}}",
+      "value": "Yeni dəyər",
+      "emptyInfo": "Boş buraxılsa, bu sütunu bu sətirlərdə təmizləyir.",
+      "deleteConfirm": "{count, plural, one {# sətir və onun tarixçəsi silinsin?} other {# sətir və onların tarixçəsi silinsin?}} Bu geri alına bilməz.",
+      "none": "Heç nə seçməyin"
+    },
+    "new": {
+      "button": "Yeni cədvəl",
+      "title": "Yeni cədvəl",
+      "ask": "Bragnan-a hazırlat",
+      "askAbout": "Nəyi izləmək istədiyinizi deyin: köməkçiniz sütunları seçir və doldura bilər.",
+      "askExample": "Cavab verdiyim iş təklifləri, şirkət, tarix, vəziyyət və link ilə",
+      "askSend": "Sorğunu hazırla",
+      "request": "Mənə bir cədvəl hazırlayın: {wish}",
+      "from": "Və ya başlayın",
+      "empty": "Boş bir cədvəl",
+      "emptyAbout": "Bir sütun, qalanlarını siz əlavə edirsiniz",
+      "firstColumn": "Ad",
+      "space": "Məkan",
+      "spaceAbout": "Paylaşılan məkanın üzvləri onun cədvəllərini görür.",
+      "make": "Cədvəli yarat"
+    },
+    "templates": {
+      "applications": {
+        "name": "İş müraciətləri",
+        "columns": {
+          "job": "İş",
+          "company": "Şirkət",
+          "state": "Vəziyyət",
+          "sentOn": "Göndərilmə tarixi",
+          "link": "Təklif",
+          "pay": "Maaş",
+          "notes": "Qeydlər"
+        },
+        "choices": {
+          "state": {
+            "toSend": "Göndəriləcək",
+            "sent": "Göndərildi",
+            "interview": "Müsahibə",
+            "offer": "Təklif alındı",
+            "refused": "Rədd edildi"
+          }
+        }
+      },
+      "prospects": {
+        "name": "Potensial müştərilər",
+        "columns": {
+          "name": "Ad",
+          "email": "E-poçt",
+          "phone": "Telefon",
+          "state": "Vəziyyət",
+          "amount": "Məbləğ",
+          "followUp": "Təqib tarixi",
+          "notes": "Qeydlər"
+        },
+        "choices": {
+          "state": {
+            "toContact": "Əlaqə saxlanılacaq",
+            "contacted": "Əlaqə saxlanıldı",
+            "interested": "Maraqlı",
+            "won": "Qazanıldı",
+            "lost": "İtirildi"
+          }
+        }
+      },
+      "stock": {
+        "name": "İzlənəcək stok",
+        "columns": {
+          "product": "Məhsul",
+          "shop": "Səhifə",
+          "price": "Qiymət",
+          "state": "Stok",
+          "seenAt": "Görülmə tarixi"
+        },
+        "choices": {
+          "state": {
+            "inStock": "Stokda var",
+            "few": "Az qalıb",
+            "soldOut": "Satılıb"
+          }
+        }
+      },
+      "expenses": {
+        "name": "Xərclər",
+        "columns": {
+          "what": "Nə",
+          "amount": "Məbləğ",
+          "day": "Tarix",
+          "category": "Kateqoriya",
+          "receipt": "Qəbz"
+        },
+        "choices": {
+          "category": {
+            "home": "Ev",
+            "food": "Yemək",
+            "transport": "Nəqliyyat",
+            "leisure": "İstirahət",
+            "other": "Digər"
+          }
+        }
+      },
+      "contacts": {
+        "name": "Əlaqələr",
+        "columns": {
+          "name": "Ad",
+          "email": "E-poçt",
+          "phone": "Telefon",
+          "birthday": "Doğum günü",
+          "groups": "Qruplar"
+        },
+        "choices": {
+          "groups": {
+            "family": "Ailə",
+            "friends": "Dostlar",
+            "work": "İş"
+          }
+        }
+      },
+      "reading": {
+        "name": "Kitablar və filmlər",
+        "columns": {
+          "title": "Başlıq",
+          "by": "Müəllif",
+          "state": "Vəziyyət",
+          "score": "Bal",
+          "link": "Link"
+        },
+        "choices": {
+          "state": {
+            "later": "Sonra",
+            "now": "Davam edir",
+            "done": "Bitdi"
+          }
+        }
+      }
+    },
+    "readOnly": "Bu cədvələ baxa bilərsiniz, ancaq dəyişdirə bilməzsiniz.",
+    "lastColumn": "Bir sütun həmişə qalır.",
+    "linkedGone": "Bu sətirlərin olduğu cədvəl artıq mövcud deyil."
+  },
   "inbox": {
     "label": "Bildirişlər",
     "labelCount": "{count, plural, one {Bildirişlər: # yeni} other {Bildirişlər: # yeni}}",
@@ -4218,6 +4646,7 @@
       "memories": "Xatirələr",
       "files": "Fayllar",
       "tasks": "Tapşırıqlar",
+      "tables": "Cədvəllər",
       "people": "İnsanlar"
     },
     "in": {
@@ -10280,6 +10709,7 @@
     "groups": {
       "memory": "Yaddaş",
       "tasks": "Tapşırıqlar və xatırlatmalar",
+      "tables": "Cədvəllər",
       "automations": "Avtomatlaşdırmalar",
       "calendar": "Təqvim",
       "mail": "E-poçt",
@@ -10439,6 +10869,11 @@
       "old_server_change": "Köhnə serverdə bir şey dəyiş",
       "old_server_fetch": "Köhnə serverdən qovluq gətir",
       "old_server_leave": "Köhnə serveri tərk et",
+      "list_tables": "Cədvəllərə baxın",
+      "find_rows": "Cədvəldə sətirləri tapın",
+      "save_rows": "Cədvələ sətirlər yazın",
+      "delete_rows": "Cədvəlin sətirlərini silin",
+      "change_table": "Cədvəl yaradın və ya dəyişdirin",
       "my_browser_read": "Brauzerimdə səhifələri oxu",
       "my_browser_act": "Brauzerimdə hərəkət et"
     },
@@ -10585,6 +11020,11 @@
       "old_server_change": "Köçdüyünüz serverdə cavabınızdan sonra hər hansı digər əmri işə salır.",
       "old_server_fetch": "Köhnə köməkçinizin qovluğunu gətirir və açarlarından başqa hər şeyi idxal edir.",
       "old_server_leave": "Köçdüyünüz serverin açarını silir.",
+      "list_tables": "Cədvəllərinizin və onların sütunlarının siyahısını oxuyur.",
+      "find_rows": "Cədvəlin sətirlərini tapır, onları sayır və cəmləyir.",
+      "save_rows": "Cədvələ sətirlər əlavə edir və ya onları dəyişdirir, eyni sətri iki dəfə əlavə etmədən.",
+      "delete_rows": "Cədvəlin sətirlərini birdəfəlik silir.",
+      "change_table": "Sizin üçün cədvəl yaradır və ya onun adını və sütunlarını dəyişdirir.",
       "my_browser_read": "Öz brauzerinizdə, icazə verdiyiniz saytlarda səhifələri açır və oxuyur.",
       "my_browser_act": "Öz brauzerinizin səhifələrində, icazə verdiyiniz saytlarda basır, yazır və seçir."
     },
@@ -10731,6 +11171,11 @@
       "old_server_change": "Yalnız oxuyanlar siyahısında olmayan bir əmri işə salır: köhnə köməkçini dayandırmaq, yenidən başlatmaq, onun ixracı və ya başqa bir şey. Siz əvvəlcə bütün əmri oxuyursunuz və hər biri cavabınızı gözləyir, açarı yaradarkən Bragnan-a təkbaşına dayandırmağa, yenidən başlatmağa, ixrac etməyə və surət çıxarmağa icazə verməmisinizsə. Orada etdikləri Bragnan-dan geri qaytarıla bilməz. Bir serverdə ən çoxu {$oldServerCommands} əmr işə salınır.",
       "old_server_fetch": "Köhnə serverin qovluğunu arxivləşdirir, SSH üzərindən buraya gətirir və idxal edir: xatirələr, söhbətlər, bacarıqlar, fayllar, tapşırıqlar və avtomatlaşdırmalar, dayandırılmış vəziyyətdə qalır. Tapılan açarlar və şifrələr idxal ekranında sizi gözləyir. Gətirilən hər şey həmin ekrandan tamamilə geri götürülə bilər.",
       "old_server_leave": "Köhnə serverdəki işi bitirir və onun açarını Bragnan-dan silir. Başqa bir açar yaratmadığınız müddətcə oraya daha heç nə çata bilməz.",
+      "list_tables": "Cədvəllərinizin və məkanlarınızda paylaşılanların adlarını, neçə sətir olduqlarını və birinin sütunlarını oxuyur. Heç nəyi dəyişmir.",
+      "find_rows": "Cədvəllərinizdən birinin sətirlərini şərtlər, sözlər və sıra ilə tapır, ya da onları sayır və nömrələrini cəmləyir. Cədvəllərinizi və məkanlarınızda paylaşılanları oxuyur və heç nəyi dəyişmir.",
+      "save_rows": "Cədvəllərinizdən birinə sətirlər əlavə edir və ya orada olanları dəyişdirir: hamısını, ya da biri səhvdirsə heç birini. Artıq orada olan sətir yenidən əlavə edilmək əvəzinə dəyişdirilir. Hər dəyişiklik sətrin tarixçəsində, onu edən sorğu ilə birlikdə qalır. Paylaşılan məkanda başqaları onu görür. Şifrə və ya açar rədd edilir.",
+      "delete_rows": "Cədvəlin sətirlərini tarixçələri ilə birlikdə birdəfəlik silir: onlar geri qaytarıla bilməz. Əvvəlcə sətirlərin adlarını görürsünüz. Sütunlar və cədvəlin özü yalnız sizin tərəfinizdən, onların ekranında silinir.",
+      "change_table": "İzlədiyiniz şeyə uyğun sütunlarla yeni cədvəl yaradır və ya birini dəyişdirir: onun adını, sütunlarını, onların seçimlərini. Heç vaxt xananı boşaltmır və heç vaxt sütun və ya cədvəl silmir: bunu siz onların ekranında edirsiniz.",
       "my_browser_read": "İcazə verdiyiniz saytı göstərən nişanları siyahıya alır, belə bir saytın səhifəsini yeni nişanda açır və mətnini oxuyur. Bu sizin öz brauzerinizdir: sayt sizi ziyarət etdiyiniz kimi tanıyır. Yalnız Bragnan genişləndirməsində seçdiyiniz saytlar; digər nişanlarınızı, tarixçənizi və ya kukilərinizi görmür. Hər sayt üçün seçdiyiniz kimi sizdən orada və ya Bragnanda soruşur və bəli cavabınız ən çox {$computerLookMinutes} dəqiqə ərzində həmin sorğu üçün keçərlidir. Şifrə, kod və ya bank kartı üçün sahədə olanı heç vaxt oxumur.",
       "my_browser_act": "Öz brauzerinizin səhifəsində bir düyməni basır, bir sahəni doldurur, siyahıdan seçir, sürüşdürür və ya geri qayıdır, hər dəfə bir şey edir və hər birindən sonra səhifəni oxuyur. Yalnız Bragnan genişləndirməsində icazə verdiyiniz saytlarda. Həmişə soruşur: brauzerdə və ya Bragnanda bəli cavabınız ən çox {$computerLookMinutes} dəqiqə ərzində həmin sorğu və həmin sayt üçün keçərlidir və orada etdiyi hər şeyi əhatə edir. Həmin saytda nə edə bilirsinizsə, o da edə bilər: göndərmək, almaq və ya silmək. Səhifənin ətrafında bir çərçivə işlədiyi zamanı göstərir, onu dayandırmaq üçün bir düymə ilə. Şifrə, kod və ya bank kartını heç vaxt doldurmur və belə bir şeyi saxlayan formanı heç vaxt göndərmir: o hissəni siz edirsiniz."
     }
@@ -11673,6 +12118,12 @@
         "about": "Import-da, bir şəxs Bragnan-a köhnə köməkçisinin serverinə SSH vasitəsilə, bir günlük açar ilə qulluq etməyə icazə verə bilər. O, orada bir şey dəyişməzdən əvvəl onlardan soruşur, sadə işləri təkbaşına etməsinə icazə vermədikləri təqdirdə. Hər halda SSH vasitəsilə qovluq əldə etmək mümkün olaraq qalır.",
         "value_on": "Açıq: Import-da təklif olunur",
         "value_off": "Bağlı: qovluq hələ də əldə edilə bilər"
+      },
+      "feature_tables": {
+        "name": "Cədvəllər",
+        "about": "İnsanlar öz cədvəllərini yaradır (tətbiqlər, ehtiyat, əlaqələr…), seçdikləri sütunlarla. Onların köməkçisi və avtomatlaşdırmaları onları doldurur və içindəkiləri sayır. Söndürmək heç nəyi silmir.",
+        "value_on": "Aktiv: hər kəsin menyuda Cədvəllər var",
+        "value_off": "Deaktiv: cədvəllər saxlanılır və heç kim onları açmır"
       },
       "feature_tasks_alone": {
         "name": "Tək yerinə yetirilən tapşırıqlar",

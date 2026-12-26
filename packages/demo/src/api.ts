@@ -12,6 +12,7 @@ import { EFFECTS, REFUSED, saveText } from "./effects";
 import { blocks } from "./play";
 import { graphOf, helpersOf } from "./graph";
 import { holds, State, type Entry } from "./state";
+import { DemoTables, NOT_HERE } from "./tables";
 import type { DemoAccount, DemoEvent, RecordedRun } from "./types";
 
 const JSON_TYPE = "application/json";
@@ -20,6 +21,7 @@ const ACTIVITY = "/api/v1/activity/runs";
 const HELPERS = /^\/api\/v1\/runs\/([^/]+)\/helpers$/;
 const BOARD = `${RUNS}/board`;
 const FILES = "/api/v1/files";
+const TABLES = "/api/v1/tables";
 /** Every topic, and the two ways to find a request (ADR-0119). */
 const TOPICS = `${RUNS}/topics`;
 const SEARCH = `${RUNS}/search`;
@@ -144,6 +146,7 @@ export class DemoApi {
   private readonly streams = new Map<string, string>();
   private readonly listeners = new Set<(e: DemoEvent) => void>();
   private readonly board: DemoBoard;
+  private readonly tables: DemoTables;
   private signedIn = true;
   private readonly now: () => number;
   private readonly uuid: () => string;
@@ -184,7 +187,11 @@ export class DemoApi {
       this.keep({ ...created.run, question: run.request });
     }
     this.board = new DemoBoard(this.now, (at) => new Date(at).toISOString());
-    if (options.cards) this.deal();
+    this.tables = new DemoTables(this.state);
+    if (options.cards) {
+      this.deal();
+      this.tables.fill();
+    }
   }
 
   /** Cards to look at from the start: two requests at work side by side, the others over. */
@@ -220,8 +227,10 @@ export class DemoApi {
     const m = method.toUpperCase();
     const path = url.pathname;
     if (path === "/healthz" || path === "/readyz") return new Response("ok", { status: 200 });
-    if (m === "GET" || m === "HEAD") return this.read(url);
     const input = parse(body);
+    if (path === TABLES || path.startsWith(`${TABLES}/`))
+      return this.table(m, url, isItem(input) ? input : {});
+    if (m === "GET" || m === "HEAD") return this.read(url);
     if (m === "POST" && path === "/api/v1/auth/logout") {
       this.signedIn = false;
       return json(204, undefined);
@@ -254,6 +263,14 @@ export class DemoApi {
     const stopped = m === "POST" && CANCEL.exec(path)?.[1];
     if (stopped) this.board.stop(stopped);
     return this.write(m, path, isItem(input) ? input : {});
+  }
+
+  private table(method: string, url: URL, input: Item): Response {
+    const op = this.contract.find(method, url.pathname);
+    const answer = this.tables.answer(method, url, input);
+    if (answer === NOT_HERE) return this.refuse(op?.name ?? `${method} ${url.pathname}`);
+    if (answer === undefined || !op) return problem(404, "No such table.", "not_found");
+    return json(op.status, op.answer ? this.inWords(answer) : undefined);
   }
 
   private read(url: URL): Response {

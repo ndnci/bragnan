@@ -1,0 +1,68 @@
+# Tables
+
+A table is a list with the columns you choose: the job offers you answered, your prospects, the products whose stock you watch, your
+expenses. You fill it, your assistant fills it, and your automations fill it while you do something else.
+
+## Make one
+
+Open **Tables** in the menu, then **New table**:
+
+- **Ask Bragnan to make it**: say what you want to follow, in your own words. Your assistant chooses the columns, makes the table, and
+  can put in it what it already knows.
+- **Start from a model**: job applications, prospects, stock to watch, expenses, contacts, books and films.
+- **An empty table**, whose columns you add one by one with **+** at the end of the headers.
+
+If you share a space with others, choose it when you make the table: they will see it, and those who can write in the space can fill it.
+
+## Columns
+
+| It holds | Good to know |
+| --- | --- |
+| Text, long text, web address, email address, phone number | An address opens, a number is called from a phone |
+| Number, amount | With a unit or a currency; their sum is under the table |
+| Computed | Worked out from the others: `price * quantity`, `round(total * 1.2, 2)` |
+| Choice, tags | Each choice has a colour; add one from the list itself |
+| Box to tick, date, date and time | |
+| Person, file, task | Someone of the space, one of your files, one of your tasks |
+| Row of a table | Links two tables: a contact and their company |
+
+Two settings of a column are worth knowing:
+
+- **Required**: no row is kept without it.
+- **Once only**: two rows never have the same value. With it on the link of an offer, an automation that looks every morning never adds the
+  same offer twice.
+
+You can change what a column holds later. What cannot follow (a word in a column that becomes a number) is emptied only if you say yes.
+
+## Look at it
+
+Click a cell to change it, and a header to sort. **Filter** keeps the rows that match your conditions, **Group by** puts them under their
+state, **Columns** hides those you do not need. **Keep as a view** gives a name to all this: “To follow up this week” is then one click away.
+Dates can be said from today, so a view stays right tomorrow.
+
+Tick several rows to change or delete them together. Open a row to see all its columns, the rows that name it, and **what happened** to it:
+who changed what, you or your assistant, and in which request. **Create a task** makes a task linked to the row.
+
+On a phone, each row is a card.
+
+## Ask, and automate
+
+Your assistant looks in your tables when a question is about them, and counts without guessing:
+
+> How many applications did I send this month, and how many are waiting for an answer?
+
+> Add the offer I just showed you to my applications, as sent today.
+
+An automation can do it by itself:
+
+> Every morning, look for front-end jobs in Lyon, and add the new ones to my table “Job applications”.
+
+It adds and changes rows without asking you, as it does for your tasks; it always asks before it deletes any. You can change this in
+**My Bragnan → Permissions**.
+
+## Take it elsewhere
+
+**Export as CSV**, in the menu of the table, gives the rows on screen, with your filters, for any spreadsheet. A table you no longer use can
+be **put away**: it is kept, and **Show the tables put away** brings it back. Deleting a table is for good.
+
+An administrator can turn tables off for everyone in **Administration → Features**. Nothing is deleted.

@@ -280,6 +280,7 @@ read_scans|on|||Reading scans and photos|Scanned pages and photos of text are re
 office_files|on|||Word, Excel and PowerPoint files|Bragnan writes them in Files, without the sandbox
 outside_media|on|||Videos and sounds of other sites|A YouTube, Vimeo, Dailymotion, SoundCloud or Spotify link plays inside the answer, after a click
 import_assistant|on|||Moving in with the help of the assistant|Over SSH, Bragnan looks at a person's old server, brings what it finds and compares
+tables|on|||Tables|Databases people make for what they follow, that Bragnan fills, finds and counts
 tasks_alone|on|||Tasks done alone|The assistant begins by itself the tasks people leave to it, and tells them when they can read the result
 mcp_screens|on|||Screens of connected services|A connected service may show its result in a page of its own under the answer, kept apart from the rest
 recordings|on|||Notes of recordings|What is said in a meeting, a memo or a video is written down, then summed up

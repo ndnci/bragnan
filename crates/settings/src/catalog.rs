@@ -867,6 +867,7 @@ pub const UNITS: &[Unit] = &[
         "feature_import_assistant",
         &[switch("BRAGNAN_FEATURE_IMPORT_ASSISTANT", "on")],
     ),
+    feature("feature_tables", &[switch("BRAGNAN_FEATURE_TABLES", "on")]),
     feature(
         "feature_tasks_alone",
         &[switch("BRAGNAN_FEATURE_TASKS_ALONE", "on")],
