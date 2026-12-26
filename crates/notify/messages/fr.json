@@ -29,6 +29,8 @@
   "strain_load": "{load} programmes veulent s’exécuter en même temps, pour {cores} processeurs. Bragnan a mis en pause ses propres tâches de fond : la recherche en mémoire, l’apprentissage et l’entraînement attendent jusqu’à ce que le serveur aille mieux. Ce que les gens demandent continue de fonctionner. La page Santé en dit plus.",
   "strain_memory": "Il ne reste presque plus de mémoire vive. Bragnan a mis en pause ses propres tâches de fond : la recherche en mémoire, l’apprentissage et l’entraînement attendent jusqu’à ce que le serveur aille mieux. Ce que les gens demandent continue de fonctionner. La page Santé en dit plus.",
   "strain_worker": "La partie de Bragnan qui effectue le travail est proche de sa limite de mémoire vive. Elle a mis en pause ses tâches de fond : la recherche en mémoire, l’apprentissage et l’entraînement attendent. Ce que les gens demandent continue de fonctionner. La page Santé en dit plus.",
+  "security_check_title": "Vérification de sécurité",
+  "security_check_body": "Nouveaux points à regarder : {count}. La page Santé dit lesquels et quoi faire, ou vous permet de les laisser tels quels.",
   "sandbox_off_title": "Le bac à sable de code s’est éteint tout seul",
   "sandbox_limits_title": "Les limites du bac à sable ont été réglées pour un autre serveur",
   "sandbox_limits_body": "La mémoire ou les processeurs de ce serveur ont changé : Bragnan recommande d’autres limites pour le bac à sable de code. Celles réglées à la main restent telles quelles : comparez-les dans l’Administration.",

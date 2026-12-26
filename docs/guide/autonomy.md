@@ -46,6 +46,8 @@ Two things ask in every mode: turning on a feature that is off, and changing a s
 - Administration → Autonomy has one choice for **the people who run this instance** (everyone whose role opens a
   part of Administration) and one for **everyone else**.
 - A [role](roles.md) of the instance can say otherwise: *as the instance*, *careful* or *free*.
+- **Someone looks twice.** Where the assistant acts freely, a short second look compares each weighty action with what you asked, and
+  asks you when it does not fit ([Watched actions](../security/watched-actions.md)).
 - **Your own rules come first.** In My Bragnan → Permissions, "Ask" and "Block" hold whatever the mode is.
 
 [Programs connected to Bragnan](../operations/mcp.md) and apps made by others always follow the careful rules.

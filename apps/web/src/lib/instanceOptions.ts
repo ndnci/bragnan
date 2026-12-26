@@ -80,6 +80,10 @@ export const OPTION_CARDS = {
     "feature_recordings",
     "feature_your_browser",
     "feature_your_phone",
+    "feature_security_check",
+    "feature_second_opinion",
+    "feature_traps",
+    "feature_trap_reader",
   ],
   // Shown by SandboxLimits and SandboxBrowsers, with what the server recommends.
   sandbox: [

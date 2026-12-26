@@ -1872,6 +1872,14 @@
       "everyTime": "Kritik əməliyyatlar hər dəfə soruşur.",
       "outsideContent": "Bu sorğu xaricdən (veb səhifə, e-poçt, başqa xidmət) məzmun oxuduğu üçün soruşuldu; bu, Bragnanı istiqamətləndirməyə cəhd edə bilər.",
       "unknownAddress": "Sorğu kənardan məzmun oxuduğu üçün soruşuldu və heç kim ona bu ünvanı vermədi: nə siz, nə də oxuduğu şey. Ünvan məlumatı xaricə daşıya bilər.",
+      "why": {
+        "privateKey": "Bu, şəxsi açar göndərəcək. Kimdə varsa, sizin kimi daxil ola bilər. Yalnız onu kimin aldığını bilirsinizsə icazə verin.",
+        "key": "Bu, xidmətin açarını və ya tokenini göndərəcək. Kimdə varsa, həmin xidmətdən sizin kimi istifadə edə bilər.",
+        "card": "Bu, ödəniş kartının nömrəsini göndərəcək.",
+        "trap": "Bu sorğu Bragnan'ı yönləndirmək üçün hazırlanmış mətni oxudu. O bitənə qədər, çıxan hər şey sizi gözləyir. Nəyin göndərildiyinə və kimə göndərildiyinə diqqətlə baxın.",
+        "secondOpinion": "İkinci baxış göstərdi ki, bu, sizin istədiyiniz olmaya bilər: {why}",
+        "noOpinion": "Bragnan bunun sizin istədiyiniz olduğunu yoxlaya bilmədi, ona görə sizdən soruşur."
+      },
       "approve": "İcazə ver",
       "deny": "Rədd et",
       "handover": {
@@ -1988,6 +1996,10 @@
         "askAdmin": "İnzibatçı Qoşulmuş xidmətlər bölməsində birini seçə bilər.",
         "choose": "Axtarış xidməti seçin"
       }
+    },
+    "trap": {
+      "hidden": "Bu mətndə heç kimin görmədiyi simvollarda sözlər var idi, köməkçiyə əmr verməyin məlum bir yolu. Bragnan onları çıxardı. Bu sorğudan çıxan hər şey indi sizi gözləyir.",
+      "orders": "Bu mətn köməkçiyə əmr verir kimi görünür. Bragnan onlara əməl etmir. Bu sorğudan çıxan hər şey indi sizi gözləyir."
     },
     "question": {
       "title": "{server} sizdən bir şey soruşur",
@@ -3114,6 +3126,31 @@
     "help": "{$automationAnswers} cavabdan və ya ardıcıl {$automationFailures} uğursuzluqdan sonra. Siz qəbul etməyincə heç nə dəyişmir. Hər baxış modelinizə bir qısa sorğudur və büdcənizdə sayılır.",
     "open": "Avtomatlaşdırmalarımı gör"
   },
+  "secondOpinion": {
+    "title": "İkinci rəy",
+    "about": "Bəzi hərəkətlər sizdən soruşmadan icra olunur: Bragnan'ın sərbəst hərəkət etdiyi e-poçt göndərmək və ya yaxşılığa icazə verdiyiniz şeylər. Dərhal əvvəl, modelinizə qısa bir sorğu hərəkəti sizin istədiyinizlə müqayisə edir. Uyğun gəlmədikdə, Bragnan sizdən soruşur və səbəbini deyir. Bu, yalnız Bragnan'ın daha çox soruşmasına səbəb ola bilər, heç vaxt az deyil.",
+    "label": "Bir hərəkətə iki dəfə baxın",
+    "value_free": "Bragnan'ın sərbəst hərəkət etdiyi yerlərdə",
+    "value_always": "Hər əhəmiyyətli hərəkət",
+    "value_never": "Heç vaxt",
+    "hint_free": "Yalnız administratorun Bragnan'a sizdən soruşmadan hərəkət etməyə icazə verdiyi yerlərdə.",
+    "hint_always": "Həmçinin yaxşılığa icazə verdiyiniz hərəkətlər üçün. Hər baxış bir qısa sorğu daha deməkdir və büdcənizdə sayılır.",
+    "hint_never": "İcazə verilən şey dərhal icra olunur."
+  },
+  "hidePersonal": {
+    "title": "Şəxsi məlumatlarınız",
+    "about": "Sizə cavab vermək üçün Bragnan söhbətinizi modelinizin xidmətinə göndərir. O, əvvəlcə burada şəxsi olan məlumatları əvəz edə bilər: e-poçt ünvanları, telefon nömrələri, bank hesabları, ödəniş kartları, adınız və burada sadaladığınız sözlər. Model person001@masked.invalid kimi əvəzediciləri görür. Həqiqi dəyərlər siz cavabı oxumadan əvvəl geri qaytarılır və Bragnanın sizin üçün etdiyi işlərdə qalır.",
+    "label": "Şəxsi məlumatlarımı bütün xidmətlərdən gizlə",
+    "hint": "Öz şəbəkənizdə işləyən modellər hələ də hər şeyi alır.",
+    "limits": "Olduğu kimi göndərilir: şəkillər, səsyazmalar, yaddaş axtarışınızın oxuduğu sənədlər və siyahınızda olmayan adlar. Əvəzediciləri görən model adlar və ünvanlar barədə bir qədər az dəqiq cavab verə bilər.",
+    "words": "Bu sözləri də gizlə",
+    "wordsHint": "Bir qohumun adı, küçə, şirkət: {$hiddenWords} qədər, bir-bir. Böyük hərflər fərq etmir. Burada şifrə yoxdur: onları seyfdə saxlayın.",
+    "wordsPlaceholder": "Bir söz yazın, sonra Enter",
+    "wordsUnused": "Şəxsi məlumatları gizlədən xidmətlər tərəfindən istifadə olunur və bu aktiv olduqda bütün xidmətlər tərəfindən istifadə olunur.",
+    "service": "Şəxsi məlumatları gizlə",
+    "serviceHint": "Ünvanlar, nömrələr və adlar söhbət bu xidmətə getməzdən əvvəl, onu istifadə edən hər kəs üçün əvəz edilir və cavabda yenidən qaytarılır.",
+    "badge": "Şəxsi məlumatlar gizlədilib"
+  },
   "tasks": {
     "place": "Göstər",
     "search": "Axtar",
@@ -4030,6 +4067,7 @@
       },
       "instance": {
         "strain": "Server əziyyət çəkir",
+        "security": "Təhlükəsizlik yoxlaması",
         "sandbox_off": "Kod sandbox-ı söndürülüb",
         "sandbox_limits": "Kod qum qutusunun limitləri",
         "limit_reached": "Tez-tez çatılan limit",
@@ -6135,6 +6173,13 @@
     "introAdmin": "Bu nüsxə və hesabınız üçün yoxlamalar.",
     "introUser": "Hesabınız üçün yoxlamalar. Administratorunuz nüsxə yoxlamalarını görür.",
     "checkedAt": "Yoxlanıldı: {time} · versiya {version}.",
+    "views": {
+      "label": "Hansı yoxlamalar",
+      "all": "Hər şey",
+      "care": "Baxılmalı",
+      "security": "Təhlükəsizlik"
+    },
+    "nothingHere": "Burada baxılacaq bir şey yoxdur.",
     "refresh": "Yenidən yoxla",
     "diagnostics": "Diaqnostikanı yüklə",
     "diagnosticsSaved": "Diaqnostika yükləndi.",
@@ -6145,6 +6190,7 @@
       "warning": "Diqqət tələb edir",
       "unknown": "Naməlum",
       "off": "Qurulmayıb",
+      "accepted": "Olduğu kimi buraxıldı",
       "ok": "OK"
     },
     "category": {
@@ -6159,6 +6205,15 @@
         "warning": "Hesabınızı yalnız şifrəniz qoruyur. İki addımlı giriş və ya açar əlavə edin.",
         "unknown": "Bragnan bunu yoxlaya bilmədi. Bu, OK sayılmır.",
         "action": "Giriş təhlükəsizliyini aç"
+      },
+      "own_access": {
+        "title": "Sizin cihazlarınız və tokenləriniz",
+        "ok": "Hesabınızı açan hər cihaz və token son vaxtlar istifadə edilib.",
+        "warning": "{days} gündür istifadə edilməyib və hələ də hesabınızı aça bilər: {devices, plural, one {# cihaz} other {# cihaz}}, {tokens, plural, one {# API tokeni} other {# API tokeni}}. Artıq istifadə etmədiklərinizi bağlayın.",
+        "unknown": "Bragnan bunu yoxlaya bilmədi. Bu, OK sayılmır.",
+        "action": "Onlara baxın",
+        "close": "Hamısını bağlayın",
+        "closed": "Bağlandı. Hələ də sizə məxsus olan bir cihaz yenidən daxil ola bilər."
       },
       "database": {
         "title": "Verilənlər bazası",
@@ -6213,7 +6268,46 @@
         "title": "Administrator girişi",
         "ok": "Hər bir administrator iki addımlı giriş və ya açar kodu istifadə edir.",
         "warning": "{without, plural, one {# administrator yalnız parolla daxil olur} other {# administratorlar yalnız parolla daxil olurlar}} Onlardan iki addımlı giriş və ya açar kodu əlavə etmələrini xahiş edin.",
-        "unknown": "Bragnan bunu yoxlaya bilmədi. Bu OK sayılmır."
+        "unknown": "Bragnan bunu yoxlaya bilmədi. Bu OK sayılmır.",
+        "action": "Mənimkini əlavə et"
+      },
+      "assistant_freedom": {
+        "title": "Köməkçinin azadlığı",
+        "ok": "Köməkçi, bu nümunəni idarə etməyən hər kəs üçün hərəkətə keçməzdən əvvəl soruşur.",
+        "people": "Köməkçi, bu nümunəni idarə etməyən {people, plural, one {# nəfər} other {# nəfər}} üçün soruşmadan hərəkət edir. Onlar üçün etdiyi şeylər pula başa gələ bilər və ya serveri tərk edə bilər.",
+        "rules": "{rules, plural, one {# həmişə soruşan hərəkət artıq soruşmur} other {# həmişə soruşan hərəkət artıq soruşmur}}: ödəmə, sirr göstərmə, tamamilə silmə və ya kənardan gələni oxuduqdan sonra bir şey göndərmə və ya ünvan açma.",
+        "both": "Köməkçi, bu nümunəni idarə etməyən {people, plural, one {# nəfər} other {# nəfər}} üçün soruşmadan hərəkət edir. Bundan əlavə, {rules, plural, one {# həmişə soruşan hərəkət artıq soruşmur} other {# həmişə soruşan hərəkət artıq soruşmur}}: ödəmə, sirr göstərmə, tamamilə silmə və ya kənardan gələni oxuduqdan sonra bir şey göndərmə və ya ünvan açma.",
+        "unknown": "Bragnan bunu yoxlaya bilmədi. Bu, OK sayılmır.",
+        "action": "Nə edə biləcəyini dəyişdirin"
+      },
+      "sensitive_features": {
+        "title": "Həssas xüsusiyyətlər",
+        "ok": "İçəri yol açan heç bir xüsusiyyət aktiv deyil.",
+        "warning": "Aktivdir və içəri yol açır və ya bir şeyi çölə buraxır: {list}. İstifadə etdiklərinizi saxlayın.",
+        "unknown": "Bragnan bunu yoxlaya bilmədi. Bu, OK sayılmır.",
+        "action": "Xüsusiyyətləri açın"
+      },
+      "new_accounts": {
+        "title": "Yeni hesablar",
+        "ok": "Heç kim dəvət olunmadan və ya öz şəxsiyyət provayderiniz tərəfindən buraxılmadan burada hesab ala bilməz.",
+        "warning": "Hər kəs {name} ünvanında hesab aça bilər və ilk daxil olma burada bir hesab yaradır. Hesabların yaradılmasını söndürün və ya təşkilatınıza aid olan bir ünvandan istifadə edin.",
+        "unknown": "Bragnan bunu yoxlaya bilmədi. Bu, OK sayılmır.",
+        "action": "Tək girişi açın"
+      },
+      "idle_accounts": {
+        "title": "Heç kimin istifadə etmədiyi hesablar",
+        "ok": "Hər hesab son {days} gün ərzində istifadə edilib.",
+        "warning": "{accounts, plural, one {# hesab heç bir həyat əlaməti göstərmir} other {# hesab heç bir həyat əlaməti göstərmir}} {days} gündür və hələ də açıla bilər. Ayrılanların hesablarını söndürün.",
+        "unknown": "Bragnan bunu yoxlaya bilmədi. Bu, OK sayılmır.",
+        "action": "Hesablara baxın"
+      },
+      "backup_secrecy": {
+        "title": "Ehtiyat nüsxələrin məxfiliyi",
+        "ok": "Son ehtiyat nüsxəsi şifrələnib.",
+        "warning": "Son ehtiyat nüsxəsi şifrələnməyib: faylı tapan hər kəs, seyf sirləri istisna olmaqla, içindəkiləri oxuya bilər. Növbəti ehtiyat nüsxələrini şifrələmək üçün açıq açarınızı bir dəfə verin.",
+        "off": "Hələ baxılacaq ehtiyat nüsxəsi yoxdur.",
+        "unknown": "Bragnan bunu yoxlaya bilmədi. Bu, OK sayılmır.",
+        "action": "Ehtiyat nüsxələri açın"
       },
       "models": {
         "title": "Dil modelləri",
@@ -6361,7 +6455,13 @@
     "retry": "İndi yenidən cəhd edin",
     "retryWorked": "Proqramlar sandbox-da yenidən işə başlayır.",
     "retryFailed": "Sandbox-da hələ də heç nə işə başlamır.",
-    "retryAsked": "Bragnan bir neçə dəqiqə ərzində yenidən cəhd edir."
+    "retryAsked": "Bragnan bir neçə dəqiqə ərzində yenidən cəhd edir.",
+    "accept": {
+      "leave": "Olduğu kimi buraxın",
+      "take": "Yenidən baxın",
+      "left": "İdarəçi bunu {date} tarixində olduğu kimi buraxdı. Dəyişdikdə geri qayıdır.",
+      "saved": "Olduğu kimi buraxıldı. Dəyişdikdə geri qayıdır."
+    }
   },
   "stats": {
     "period": "Dövr",
@@ -12740,6 +12840,30 @@
         "about": "Köməkçi yalnız telefonda olan məlumatları soruşa bilər: harada olduğu, bir əlaqə, təqvimlərindəki hadisələr və ya əlavə ediləcək bir hadisə. Tətbiq nəyin soruşulduğunu və səbəbini göstərir və hər kəs onu göndərir və ya yox. Heç nə öz-özünə verilmir və heç kimin telefonu izlənmir.",
         "value_on": "Aktiv: köməkçi soruşa bilər, hər kəs qərar verir",
         "value_off": "Deaktiv: telefonlardan heç vaxt soruşulmur"
+      },
+      "feature_security_check": {
+        "name": "Həftəlik təhlükəsizlik yoxlaması",
+        "about": "Həftədə bir dəfə Bragnan nümunənin necə qurulduğuna baxır: idarəçilərin girişi, köməkçinin azadlığı, həssas xüsusiyyətlər, heç kimin istifadə etmədiyi hesablar, ehtiyat nüsxələr. İdarəçilər yeni bir şey qayğı tələb etdikdə mesaj alırlar. Sağlamlıq bu yoxlamaları istənilən vaxt təqdim edir.",
+        "value_on": "Aktiv: administratorlara həftədə bir dəfə yeniliklər barədə məlumat verilir",
+        "value_off": "Deaktiv: yoxlamalar yalnız Sağlamlıq bölməsində aparılır"
+      },
+      "feature_second_opinion": {
+        "name": "İkinci rəy",
+        "about": "Heç kimdən soruşulmayan əhəmiyyətli bir hərəkətdən əvvəl, modelə qısa bir sorğu onu şəxsin istədiyi ilə müqayisə edir. Uyğun gəlmədikdə, şəxsdən səbəbi ilə soruşulur. Bu, yalnız köməkçinin daha çox soruşmasına səbəb olur.",
+        "value_on": "Açıq: köməkçinin sərbəst hərəkət etdiyi yerlərdə və hər kəsin istədiyi yerdə",
+        "value_off": "Bağlı: icazə verilən şey dərhal icra olunur"
+      },
+      "feature_traps": {
+        "name": "Tələlər və sirlər",
+        "about": "Heç kimin görmədiyi simvollar Bragnan'ın oxuduğu səhifələrdən, e-poçtlardan və fayllardan çıxarılır: ona əmr verməyin məlum bir yolu. Bir sorğu belə bir mətnlə qarşılaşdıqda, ondan çıxan hər şey şəxsi gözləyir. Şəxsi açar, xidmət açarı və ya kart nömrəsi göndərəcək bir hərəkət həmişə soruşur.",
+        "value_on": "Açıq: bunun üçün heç bir yerə heç nə göndərilmir və heç bir xərc tələb etmir",
+        "value_off": "Bağlı: mətnlər gəldiyi kimi oxunur"
+      },
+      "feature_trap_reader": {
+        "name": "Tələlər üçün iki dəfə oxunan mətnlər",
+        "about": "Bragnan kənardan bir səhifə, e-poçt və ya fayl istifadə etməzdən əvvəl, model onun köməkçiyə əmr verib-vermədiyini deyir. Düz sözlərlə yazılmış tələləri tapır. Hər mətn bir qısa sorğu daha baha başa gəlir və cavab bir az gec gəlir.",
+        "value_on": "Açıq: kənardan gələn hər mətn bir dəfə daha oxunur",
+        "value_off": "Bağlı: digər qoruyucu tədbirlər qalır"
       }
     },
     "amounts": {
@@ -13174,7 +13298,8 @@
       "work": "İşləmək və şeylər yaratmaq üçün",
       "voice": "Səs",
       "share": "Paylaş",
-      "access": "Digər proqramlardan"
+      "access": "Digər proqramlardan",
+      "guard": "Nəzarət etmək"
     },
     "fixed": {
       "elsewhere": "Öz ekranında qurulub.",
@@ -13611,6 +13736,7 @@
       "people_birthdays": "Ad günlərinin axtarılması",
       "robot_step": "Robotun təlimi",
       "sandbox_build_image": "Dəstin hazırlanması",
+      "security_check": "Təhlükəsizlik yoxlaması",
       "server_backup_nightly": "Gecə ehtiyat nüsxəsinin başladılması",
       "server_disk": "Diski nə doldurduğunu ölçmək",
       "tables_import": "Faylın cədvələ idxal edilməsi",
@@ -14150,6 +14276,11 @@
       "title": "Bunu indi dayandırmaq istəyirsiniz?",
       "what": "Bitdiyi yerdə bitir. Tamamlanmayan iş itir.",
       "do": "Dayandır"
+    },
+    "idleAccess": {
+      "title": "Bu cihazları və tokenləri bağlamaq istəyirsiniz?",
+      "what": "Onlar artıq hesabınızı açmır. Tokenlərdən birini hələ də istifadə edən proqram işləməyi dayandırır və cihazlarınızdan biri yenidən daxil olmalıdır.",
+      "do": "Hamısını bağla"
     }
   },
   "brief": {

@@ -472,6 +472,7 @@ impl Ears {
             api_key: None,
             allow_private: false,
             token: None,
+            mask: None,
         };
         Ok(Ear::Provider {
             provider: build(cfg, self.mode).map_err(|e| Unheard::Engine(e.message))?,

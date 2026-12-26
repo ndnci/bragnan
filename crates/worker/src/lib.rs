@@ -150,6 +150,17 @@ pub async fn run_maintenance_schedule(queue: Queue, shutdown: CancellationToken)
         if let Err(e) = queue.enqueue(tidy).await {
             tracing::warn!(error = %e, "could not schedule the tidying of memories");
         }
+        // How the instance is set up, once a week (ADR-0198).
+        let security = NewJob::new(
+            DEFAULT_QUEUE,
+            bragnan_agent::security_check::KIND,
+            serde_json::json!({}),
+        )
+        .idempotency_key(format!("security.check:{year}-{week}"))
+        .max_attempts(3);
+        if let Err(e) = queue.enqueue(security).await {
+            tracing::warn!(error = %e, "could not schedule the security check");
+        }
         // Automations that could be better, or that keep failing, every hour (ADR-0194).
         let care = NewJob::new(
             DEFAULT_QUEUE,

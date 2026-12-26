@@ -173,6 +173,9 @@ pub struct ToolResultRecord {
     /// What was full, when that is why it failed: shown with what can be done (ADR-0142).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub blocked: Option<Blocked>,
+    /// What it brought back was made to steer the assistant (ADR-0196).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub trap: Option<crate::traps::Trap>,
 }
 
 #[derive(Debug, Clone)]
@@ -307,7 +310,7 @@ pub async fn finish_tool(
         Some(step_id),
         EventType::StepUpdated,
         json!({ "step_id": step_id, "status": status.as_str(), "summary": summary,
-                "subject": result.subject, "blocked": result.blocked }),
+                "subject": result.subject, "blocked": result.blocked, "trap": result.trap }),
     )
     .await?;
     tx.commit().await.map_err(db_err)

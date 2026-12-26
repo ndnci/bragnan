@@ -553,6 +553,11 @@ impl Registry {
         r
     }
 
+    /// What the switches of the instance say (ADR-0157).
+    pub(crate) fn switches(&self) -> &bragnan_core::features::On {
+        &self.setup.switches
+    }
+
     /// These tools alone: those of a request made for one thing, such as finding a past one (ADR-0119).
     pub fn only(&self, names: &[&str]) -> Self {
         let mut r = self.clone();

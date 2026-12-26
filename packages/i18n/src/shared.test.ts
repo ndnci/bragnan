@@ -14,13 +14,14 @@ interface Web {
   common: { copy: string };
   tools: { names: Record<string, string>; groups: Record<string, string> };
   run: Texts & {
-    approval: { outsideContent: string; unknownAddress: string; named: string; fields: Texts };
+    approval: { outsideContent: string; unknownAddress: string; why: Texts; named: string; fields: Texts };
     question: Texts & { problem: Texts };
     screen: Texts;
     phone: { want: Texts };
     atLimit: Texts;
     stage: Texts;
     say: Texts;
+    trap: Texts;
   };
   composer: Texts & { attachments: Texts; voice: Texts; recent: Texts };
   requestLimits: Texts;
@@ -75,7 +76,7 @@ function shared() {
   return Object.fromEntries(
     locales.map((locale) => {
       const web = JSON.parse(readFileSync(join(messages, `${locale}.json`), "utf8")) as Web;
-      const { outsideContent, unknownAddress, named, fields } = web.run.approval;
+      const { outsideContent, unknownAddress, why, named, fields } = web.run.approval;
       const { next, back, done, leave, progress, tour } = web.guide;
       return [
         locale,
@@ -83,7 +84,7 @@ function shared() {
           {
             tools: web.tools.names,
             subjects: web.tools.groups,
-            approval: { outsideContent, unknownAddress, named, fields },
+            approval: { outsideContent, unknownAddress, why, named, fields },
             question: web.run.question,
             screen: only(web.run.screen, "elsewhere openElsewhere"),
             presence: {
@@ -124,6 +125,7 @@ function shared() {
                 "pause resume resumeNow paused pauseRequested givesWay givesWayUnnamed waitsFor waitsForUnnamed stopping thinking success",
               ),
               ...only(web.run.say, "queued held doing answering concluding done"),
+              trap: web.run.trap,
               stage: only(web.run.stage, "label understand understandAbout answer answerAbout helper state"),
             },
             atLimit: only(web.run.atLimit, "why more change conclude hint hintOwn hintCost"),

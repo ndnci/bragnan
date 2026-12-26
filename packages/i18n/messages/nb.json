@@ -1872,6 +1872,14 @@
       "everyTime": "Kritiske handlinger spør hver gang.",
       "outsideContent": "Spurt fordi denne forespørselen leste innhold utenfra (en nettside, en e-post, en annen tjeneste), som kan prøve å styre Bragnan.",
       "unknownAddress": "Spurt fordi denne forespørselen leste innhold utenfra, og ingen ga den denne adressen: verken du eller det den leste. En adresse kan bære data ut.",
+      "why": {
+        "privateKey": "Det ville sende en privat nøkkel. Den som har den, kan logge inn som deg. Tillat det bare hvis du vet hvem som mottar den.",
+        "key": "Det ville sende nøkkelen eller tokenet til en tjeneste. Den som har den, kan bruke tjenesten som deg.",
+        "card": "Det ville sende nummeret til et betalingskort.",
+        "trap": "Denne forespørselen leste en tekst laget for å styre Bragnan. Inntil den avsluttes, venter alt som forlater den på deg. Se nøye på hva som sendes, og til hvem.",
+        "secondOpinion": "En ny gjennomgang fant at dette kanskje ikke er det du ba om: {why}",
+        "noOpinion": "Bragnan kunne ikke kontrollere at dette er det du ba om, så den spør deg."
+      },
       "approve": "Tillat",
       "deny": "Avslå",
       "handover": {
@@ -1988,6 +1996,10 @@
         "askAdmin": "En administrator kan velge én i Tilkoblede tjenester.",
         "choose": "Velg en søketjeneste"
       }
+    },
+    "trap": {
+      "hidden": "Denne teksten inneholdt ord i tegn som ingen ser, en kjent måte å gi ordre til en assistent. Bragnan fjernet dem. Det som forlater denne forespørselen venter nå på deg.",
+      "orders": "Denne teksten ser ut til å gi ordre til en assistent. Bragnan følger dem ikke. Det som forlater denne forespørselen venter nå på deg."
     },
     "question": {
       "title": "{server} spør deg om noe",
@@ -3114,6 +3126,31 @@
     "help": "Etter {$automationAnswers} svar, eller {$automationFailures} feil på rad. Ingenting endres før du godtar det. Hver titt er én kort forespørsel til modellen din og teller i budsjettet ditt.",
     "open": "Se automatiseringene mine"
   },
+  "secondOpinion": {
+    "title": "En ny vurdering",
+    "about": "Noen handlinger utføres uten å spørre deg: sende en e-post der Bragnan handler fritt, eller det du har tillatt for godt. Rett før, sammenligner en kort forespørsel til modellen handlingen med det du ba om. Når den ikke passer, spør Bragnan deg og sier hvorfor. Den kan bare få Bragnan til å spørre mer, aldri mindre.",
+    "label": "Se to ganger på en handling",
+    "value_free": "Der Bragnan handler fritt",
+    "value_always": "Hver viktige handling",
+    "value_never": "Aldri",
+    "hint_free": "Bare der en administrator lar Bragnan handle uten å spørre deg.",
+    "hint_always": "Også for handlingene du har tillatt for godt. Hver gjennomgang er én kort forespørsel til, og teller i budsjettet ditt.",
+    "hint_never": "Det som er tillatt, utføres umiddelbart."
+  },
+  "hidePersonal": {
+    "title": "Dine personopplysninger",
+    "about": "For å svare deg sender Bragnan samtalen din til tjenesten til modellen din. Den kan først erstatte det som er personlig i den: e-postadresser, telefonnumre, bankkontoer, betalingskort, navnet ditt og ordene du lister opp her. Modellen ser stedfortredere som person001@masked.invalid. De virkelige verdiene er tilbake i svaret før du leser det, og i det Bragnan gjør for deg.",
+    "label": "Skjul mine personopplysninger fra alle tjenester",
+    "hint": "Modeller som kjører på ditt eget nettverk mottar fortsatt alt.",
+    "limits": "Sendes som de er: bilder, opptak, dokumentene minnesøket ditt leser, og navn som ikke står på listen din. En modell som ser stedfortredere kan svare litt dårligere om navn og adresser.",
+    "words": "Skjul også disse ordene",
+    "wordsHint": "Navnet på en slektning, en gate, et selskap: opptil {$hiddenWords}, ett om gangen. Store bokstaver spiller ingen rolle. Ingen passord her: hold dem i hvelvet.",
+    "wordsPlaceholder": "Skriv et ord, trykk deretter Enter",
+    "wordsUnused": "Brukes av tjenestene som skjuler personopplysninger, og av alle når dette er på.",
+    "service": "Skjul personopplysninger",
+    "serviceHint": "Adresser, numre og navn erstattes før en samtale sendes til denne tjenesten, for alle som bruker den, og settes tilbake i svaret.",
+    "badge": "Personopplysninger skjult"
+  },
   "tasks": {
     "place": "Vis",
     "search": "Søk",
@@ -4030,6 +4067,7 @@
       },
       "instance": {
         "strain": "Serveren lider",
+        "security": "Sikkerhetssjekk",
         "sandbox_off": "Kodesandkassen er av",
         "sandbox_limits": "Grenser for kodesandkassen",
         "limit_reached": "Grense som ofte nås",
@@ -6135,6 +6173,13 @@
     "introAdmin": "Sjekker for denne instansen og for kontoen din.",
     "introUser": "Sjekker for kontoen din. Administrator ser instanssjekkene.",
     "checkedAt": "Sjekket {time} · versjon {version}.",
+    "views": {
+      "label": "Hvilke sjekker",
+      "all": "Alt",
+      "care": "Å se på",
+      "security": "Sikkerhet"
+    },
+    "nothingHere": "Ingenting å se her.",
     "refresh": "Sjekk på nytt",
     "diagnostics": "Last ned diagnostikk",
     "diagnosticsSaved": "Diagnostikk lastet ned.",
@@ -6145,6 +6190,7 @@
       "warning": "Trenger oppmerksomhet",
       "unknown": "Ukjent",
       "off": "Ikke satt opp",
+      "accepted": "Latt som det er",
       "ok": "OK"
     },
     "category": {
@@ -6159,6 +6205,15 @@
         "warning": "Bare passordet ditt beskytter kontoen din. Legg til to-trinns pålogging eller en passnøkkel.",
         "unknown": "Bragnan kunne ikke sjekke dette. Det telles ikke som OK.",
         "action": "Åpne påloggingssikkerhet"
+      },
+      "own_access": {
+        "title": "Dine enheter og tokens",
+        "ok": "Alle enheter og tokens som åpner kontoen din ble brukt nylig.",
+        "warning": "Ikke brukt på {days} dager, og de kan fortsatt åpne kontoen din: {devices, plural, one {# enhet} other {# enheter}}, {tokens, plural, one {# API-token} other {# API-tokens}}. Lukk det du ikke lenger bruker.",
+        "unknown": "Bragnan kunne ikke sjekke dette. Det telles ikke som OK.",
+        "action": "Se dem",
+        "close": "Lukk alle",
+        "closed": "Lukket. En enhet som fortsatt er din kan logge inn igjen."
       },
       "database": {
         "title": "Database",
@@ -6213,7 +6268,46 @@
         "title": "Administratorinnlogging",
         "ok": "Hver administrator bruker to-trinns pålogging eller en passnøkkel.",
         "warning": "{without, plural, one {# administrator logger} other {# administratorer logger}} kun inn med passord. Be dem legge til to-trinns pålogging eller en passnøkkel.",
-        "unknown": "Bragnan kunne ikke sjekke dette. Det telles ikke som OK."
+        "unknown": "Bragnan kunne ikke sjekke dette. Det telles ikke som OK.",
+        "action": "Legg til mine"
+      },
+      "assistant_freedom": {
+        "title": "Assistentens frihet",
+        "ok": "Assistenten spør før den handler, for alle som ikke kjører denne instansen.",
+        "people": "Assistenten handler uten å spørre for {people, plural, one {# person} other {# personer}} som ikke kjører denne instansen. Det den gjør for dem kan koste penger eller forlate serveren.",
+        "rules": "{rules, plural, one {# handling som alltid spør, gjør ikke lenger} other {# handlinger som alltid spør, gjør ikke lenger}}: betale, vise en hemmelighet, slette for godt, eller sende noe ut eller åpne en adresse etter å ha lest det som kommer utenfra.",
+        "both": "Assistenten handler uten å spørre for {people, plural, one {# person} other {# personer}} som ikke kjører denne instansen. I tillegg {rules, plural, one {# handling som alltid spør, gjør ikke lenger} other {# handlinger som alltid spør, gjør ikke lenger}}: betale, vise en hemmelighet, slette for godt, eller sende noe ut eller åpne en adresse etter å ha lest det som kommer utenfra.",
+        "unknown": "Bragnan kunne ikke sjekke dette. Det telles ikke som OK.",
+        "action": "Endre hva den kan gjøre"
+      },
+      "sensitive_features": {
+        "title": "Sensitive funksjoner",
+        "ok": "Ingen funksjon som åpner en vei inn er på.",
+        "warning": "På, og de åpner en vei inn eller slipper noe ut: {list}. Behold dem du bruker.",
+        "unknown": "Bragnan kunne ikke sjekke dette. Det telles ikke som OK.",
+        "action": "Åpne funksjonene"
+      },
+      "new_accounts": {
+        "title": "Nye kontoer",
+        "ok": "Ingen får en konto her uten å bli invitert eller slippes inn av din egen identitetsleverandør.",
+        "warning": "Hvem som helst kan åpne en konto hos {name}, og en første pålogging oppretter en her. Slå av opprettelse av kontoer, eller bruk en adresse som tilhører organisasjonen din.",
+        "unknown": "Bragnan kunne ikke sjekke dette. Det telles ikke som OK.",
+        "action": "Åpne enkel pålogging"
+      },
+      "idle_accounts": {
+        "title": "Kontoer ingen bruker",
+        "ok": "Alle kontoer ble brukt i løpet av de siste {days} dagene.",
+        "warning": "{accounts, plural, one {# konto viser ingen tegn til liv} other {# kontoer viser ingen tegn til liv}} for {days} dager og kan fortsatt åpnes. Slå av de til personer som har sluttet.",
+        "unknown": "Bragnan kunne ikke sjekke dette. Det telles ikke som OK.",
+        "action": "Se kontoene"
+      },
+      "backup_secrecy": {
+        "title": "Personvern for sikkerhetskopier",
+        "ok": "Den siste sikkerhetskopien er kryptert.",
+        "warning": "Den siste sikkerhetskopien er ikke kryptert: den som finner filen kan lese hva som er i den, bortsett fra hemmelighetene i hvelvet. Oppgi din offentlige nøkkel én gang for å kryptere de neste.",
+        "off": "Ingen sikkerhetskopi å se på ennå.",
+        "unknown": "Bragnan kunne ikke sjekke dette. Det telles ikke som OK.",
+        "action": "Åpne sikkerhetskopier"
       },
       "models": {
         "title": "Språkmodeller",
@@ -6361,7 +6455,13 @@
     "retry": "Prøv igjen nå",
     "retryWorked": "Programmer starter i sandkassen igjen.",
     "retryFailed": "Fremdeles starter ingenting i sandkassen.",
-    "retryAsked": "Bragnan prøver igjen innen noen få minutter."
+    "retryAsked": "Bragnan prøver igjen innen noen få minutter.",
+    "accept": {
+      "leave": "La det være som det er",
+      "take": "Se på det igjen",
+      "left": "En administrator lot dette være som det er den {date}. Det kommer tilbake når det endres.",
+      "saved": "Latt som det er. Det kommer tilbake når det endres."
+    }
   },
   "stats": {
     "period": "Periode",
@@ -12740,6 +12840,30 @@
         "about": "Assistenten kan spørre telefonappen om det bare telefonen har: hvor den er, en kontakt, hva kalenderne inneholder, eller en hendelse å legge til. Appen viser hva som blir spurt om og hvorfor, og hver person sender det eller ikke. Ingenting gis av seg selv, og ingens telefon blir fulgt.",
         "value_on": "På: assistenten kan spørre, hver person bestemmer",
         "value_off": "Av: telefoner blir aldri spurt"
+      },
+      "feature_security_check": {
+        "name": "Ukentlig sikkerhetssjekk",
+        "about": "En gang i uken ser Bragnan på hvordan instansen er satt opp: pålogging av administratorer, assistentens frihet, sensitive funksjoner, kontoer ingen bruker, sikkerhetskopier. Administratorer får en melding når noe nytt trenger oppmerksomhet. Helse har disse sjekkene når som helst.",
+        "value_on": "På: administratorer får vite om hva som er nytt, én gang i uken",
+        "value_off": "Av: kontrollene er kun i Helse"
+      },
+      "feature_second_opinion": {
+        "name": "En ny vurdering",
+        "about": "Før en viktig handling som ingen blir spurt om, sammenligner en kort forespørsel til modellen den med det personen ba om. Når den ikke passer, blir personen spurt, med grunnen. Det får bare assistenten til å spørre mer.",
+        "value_on": "På: der assistenten handler fritt, og hvor hver person ønsker det",
+        "value_off": "Av: det som er tillatt, utføres umiddelbart"
+      },
+      "feature_traps": {
+        "name": "Feller og hemmeligheter",
+        "about": "Tegn som ingen ser, fjernes fra sidene, e-postene og filene Bragnan leser: en kjent måte å gi den ordre på. Når en forespørsel har møtt en slik tekst, venter det som forlater den på personen. En handling som ville sende en privat nøkkel, nøkkelen til en tjeneste eller et kortnummer, spør alltid.",
+        "value_on": "På: ingenting sendes noe sted for det, og det koster ingenting",
+        "value_off": "Av: tekster leses som de kommer"
+      },
+      "feature_trap_reader": {
+        "name": "Tekster lest to ganger for feller",
+        "about": "Før Bragnan bruker en side, en e-post eller en fil utenfra, sier modellen om den gir ordre til en assistent. Den finner feller skrevet i klartekst. Hver tekst koster én kort forespørsel til, og svaret kommer litt senere.",
+        "value_on": "På: hver tekst utenfra leses én gang til",
+        "value_off": "Av: de andre beskyttelsene forblir"
       }
     },
     "amounts": {
@@ -13174,7 +13298,8 @@
       "work": "For å jobbe og lage ting",
       "voice": "Stemme",
       "share": "Å dele",
-      "access": "Fra andre programmer"
+      "access": "Fra andre programmer",
+      "guard": "For å holde vakt"
     },
     "fixed": {
       "elsewhere": "Den er satt opp på sin egen skjerm.",
@@ -13611,6 +13736,7 @@
       "people_birthdays": "Ser etter bursdager",
       "robot_step": "Trener en robot",
       "sandbox_build_image": "Forbereder et sett",
+      "security_check": "Sikkerhetssjekk",
       "server_backup_nightly": "Starter nattens sikkerhetskopi",
       "server_disk": "Måler hva som fyller disken",
       "tables_import": "Importere en fil til en tabell",
@@ -14150,6 +14276,11 @@
       "title": "Stopp dette nå?",
       "what": "Det avsluttes der det er. Det som ikke var ferdig, er tapt.",
       "do": "Stopp"
+    },
+    "idleAccess": {
+      "title": "Vil du lukke disse enhetene og tokenene?",
+      "what": "De åpner ikke lenger kontoen din. Et program som fortsatt bruker et av tokenene, slutter å fungere, og en av enhetene dine må logge på igjen.",
+      "do": "Lukk dem alle"
     }
   },
   "brief": {

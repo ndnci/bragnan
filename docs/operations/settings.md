@@ -126,6 +126,10 @@ worker**, then restart them. Secrets also have a `_FILE` form: the path of a fil
 | What is said in recordings and videos written down ([Recordings](../guide/recordings.md)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_RECORDINGS` |
 | Reading and using the sites that each person allows in their own browser ([Your own browser](../guide/browser.md)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_YOUR_BROWSER` |
 | Asking the phones of people for a place, a contact or calendar events ([The phone app](mobile.md#what-your-assistant-can-ask-your-phone)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_YOUR_PHONE` |
+| A message to administrators, once a week, about what is new in the [security check](health.md#security) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_SECURITY_CHECK` |
+| A second look at the weighty actions nobody is asked about ([Watched actions](../security/watched-actions.md)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_SECOND_OPINION` |
+| Hidden characters taken out of what is read, a question before a key or a card number leaves ([Watched actions](../security/watched-actions.md)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_TRAPS` |
+| Texts from outside read once more by the model for orders to an assistant ([Watched actions](../security/watched-actions.md)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_TRAP_READER` |
 | What the assistant does with what it learns (`mode`, `off`, `propose`, `apply` or `all`) | `BRAGNAN_LEARNING` |
 | Search on the web (`off`, `searxng`, `brave`, `tavily`, `exa`, `kagi`, `firecrawl`, `perplexity` or `serper`), the address of SearXNG, the key of the service | `BRAGNAN_WEB_SEARCH`, `BRAGNAN_SEARXNG_URL`, `BRAGNAN_WEB_SEARCH_API_KEY_FILE` |
 | Scientific papers (`on` or `off`), the contact address, the keys of OpenAlex and Semantic Scholar | `BRAGNAN_PAPERS`, `BRAGNAN_PAPERS_CONTACT`, `BRAGNAN_OPENALEX_API_KEY_FILE`, `BRAGNAN_SEMANTIC_SCHOLAR_API_KEY_FILE` |

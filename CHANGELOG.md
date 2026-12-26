@@ -45,6 +45,30 @@ its Conventional Commits.
   **Automations** or with `bragnan automations` in the terminal. Turn it off in **My Bragnan → Assistant**, or for everyone in
   **Administration → Features**. ([Automations](https://github.com/ndnci/bragnan/blob/main/docs/operations/automations.md#automations-that-improve))
 
+### Actions that are watched
+- **A second opinion.** Where Bragnan acts without asking you, each weighty action is first compared with what you asked. When it does not
+  fit, Bragnan asks you and says why. Choose where in **My Bragnan → Permissions**: where it acts freely, for every weighty action, or never.
+- **Hidden orders.** Some pages and emails hold orders for an assistant in characters that nobody sees. Bragnan takes them out, tells
+  you, and from then on asks before anything leaves that request.
+- **Keys and card numbers never leave without you.** An action that would send a private key, the key of a service or a card number
+  always asks, whatever you allowed before.
+- **Texts read twice** (off by default): the model looks for orders to an assistant in each text from outside. An administrator turns it on in
+  **Administration → Features**. ([Watched actions](https://github.com/ndnci/bragnan/blob/main/docs/security/watched-actions.md))
+
+### Your data and your model
+- **Hide your personal data from the service of your model.** Email addresses, phone numbers, bank accounts, payment cards, your name and the
+  words you list are replaced before a conversation leaves, and put back in the answer and in what Bragnan does for you. Turn it on for every
+  service in **My Bragnan → Models**, or for one service on its card. Off by default.
+  ([Hiding personal data](https://github.com/ndnci/bragnan/blob/main/docs/security/personal-data.md))
+
+### A security check
+- **Health looks at how your server is set up**: administrators without a second step at sign-in, an assistant that acts without asking for others,
+  sensitive features that are on, accounts nobody uses, sign-ups open to anybody, backups anyone could read. Each has a button to the screen
+  that repairs it, or **Leave it as it is** when it is your choice.
+- **Your forgotten devices and tokens** are counted there, and one button closes them all.
+- Once a week, administrators are told when something new needs care. `bragnan doctor` says the same on the server.
+  ([Health](https://github.com/ndnci/bragnan/blob/main/docs/operations/health.md#security))
+
 ## 0.15.0 — 2026-12-26
 
 ### On your phone

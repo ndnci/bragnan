@@ -3,6 +3,7 @@
 import { Button, SegmentedControl, Switch, TextInput } from "@mantine/core";
 import { Alert } from "@/components/Alert";
 import {
+  type Icon,
   IconAddressBook,
   IconApi,
   IconArrowsExchange,
@@ -11,6 +12,7 @@ import {
   IconDeviceMobileQuestion,
   IconBulb,
   IconEar,
+  IconEyeCheck,
   IconFileTypePpt,
   IconFolderHeart,
   IconHammer,
@@ -22,17 +24,19 @@ import {
   IconScan,
   IconSearch,
   IconServerBolt,
+  IconSettingsAutomation,
+  IconShieldCheck,
+  IconShieldHalf,
   IconSunrise,
   IconTable,
   IconTargetArrow,
   IconToggleRight,
-  IconSettingsAutomation,
   IconTool,
   IconWand,
   IconWorld,
   IconWorldSearch,
   IconWorldWww,
-  type Icon,
+  IconZoomExclamation,
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useId, useState } from "react";
@@ -72,6 +76,10 @@ const ICONS: Record<string, Icon> = {
   recordings: IconNotes,
   your_browser: IconPointer,
   your_phone: IconDeviceMobileQuestion,
+  security_check: IconShieldCheck,
+  second_opinion: IconEyeCheck,
+  traps: IconShieldHalf,
+  trap_reader: IconZoomExclamation,
 };
 
 /** The model other programs name: Bragnan chooses the real one, as for any request. */

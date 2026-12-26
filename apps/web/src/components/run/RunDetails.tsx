@@ -1,6 +1,7 @@
 "use client";
 
 import { Button, Loader, Popover, Spoiler, TextInput } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import {
   IconArrowsExchange,
   IconBrain,
@@ -270,12 +271,14 @@ function StepList({
   const title = useToolTitle();
   const subjects = new Map(view.steps.map((s) => [s.id, s.subject]));
   const blocked = new Map(view.steps.map((s) => [s.id, s.blocked]));
+  const traps = new Map(view.steps.map((s) => [s.id, s.trap]));
   return (
     <ul className="m-0 flex list-none flex-col gap-0.5 p-0" aria-label={t("actions")} data-testid="run-steps">
       {steps.map((step) => {
         const name = title(step.tool, step.title);
         const subject = subjects.get(step.id);
         // It waited for a place, and there was none in the end.
+        const trap = traps.get(step.id);
         const full = step.status === "failed" ? blocked.get(step.id) : null;
         return (
           <li key={step.id} className="flex flex-wrap items-start gap-x-2 text-[13px]">
@@ -303,6 +306,17 @@ function StepList({
               >
                 {t(`openKind.${subject.kind}`)}
               </Button>
+            )}
+            {trap && (
+              <Alert
+                color="orange"
+                variant="light"
+                p="xs"
+                className="mb-2 ms-7.5 basis-full"
+                data-testid="step-trap"
+              >
+                {t(`trap.${trap}`)}
+              </Alert>
             )}
             {full && <BlockedNote blocked={full} className="basis-full ps-7.5 pe-2 pb-2" />}
           </li>

@@ -1872,6 +1872,14 @@
       "everyTime": "Kriittiset toimet kysyvät joka kerta.",
       "outsideContent": "Kysytty, koska tämä pyyntö luki sisältöä ulkopuolelta (verkkosivulta, sähköpostista, toisesta palvelusta), mikä saattaa yrittää ohjata Bragnania.",
       "unknownAddress": "Kysytty, koska tämä pyyntö luki sisältöä ulkopuolelta, eikä kukaan antanut sille tätä osoitetta: et sinä eikä se, mitä se luki. Osoite voi viedä tietoja ulos.",
+      "why": {
+        "privateKey": "Se lähettäisi yksityisavaimen. Kenellä tahansa se on, voi kirjautua sisään sinuna. Salli se vain, jos tiedät, kuka sen vastaanottaa.",
+        "key": "Se lähettäisi palvelun avaimen tai tunnuksen. Kenellä tahansa se on, voi käyttää sitä palvelua sinuna.",
+        "card": "Se lähettäisi maksukortin numeron.",
+        "trap": "Tämä pyyntö luki tekstin, joka on tehty ohjaamaan Bragnania. Kunnes se päättyy, kaikki, mikä lähtee, odottaa sinua. Katso tarkasti, mitä lähetetään ja kenelle.",
+        "secondOpinion": "Toinen tarkastus havaitsi, että tämä ei ehkä ole sitä, mitä pyysit: {why}",
+        "noOpinion": "Bragnan ei voinut tarkistaa, että tämä on sitä, mitä pyysit, joten se kysyy sinulta."
+      },
       "approve": "Salli",
       "deny": "Kieltäydy",
       "handover": {
@@ -1988,6 +1996,10 @@
         "askAdmin": "Ylläpitäjä voi valita sellaisen kohdassa Yhdistetyt palvelut.",
         "choose": "Valitse hakupalvelu"
       }
+    },
+    "trap": {
+      "hidden": "Tämä teksti sisälsi sanoja merkeissä, joita kukaan ei näe, tunnettu tapa antaa käskyjä avustajalle. Bragnan poisti ne. Tästä pyynnöstä lähtevä odottaa nyt sinua.",
+      "orders": "Tämä teksti näyttää antavan käskyjä avustajalle. Bragnan ei noudata niitä. Tästä pyynnöstä lähtevä odottaa nyt sinua."
     },
     "question": {
       "title": "{server} kysyy sinulta jotain",
@@ -3114,6 +3126,31 @@
     "help": "{$automationAnswers} vastauksen tai {$automationFailures} peräkkäisen epäonnistumisen jälkeen. Mikään ei muutu ennen kuin hyväksyt sen. Jokainen tarkistus on yksi lyhyt pyyntö mallillesi ja lasketaan budjettiisi.",
     "open": "Katso automaatioitani"
   },
+  "secondOpinion": {
+    "title": "Toinen mielipide",
+    "about": "Jotkin toiminnot suoritetaan kysymättä sinulta: sähköpostin lähettäminen, jossa Bragnan toimii vapaasti, tai mitä olet sallinut pysyvästi. Juuri ennen sitä lyhyt pyyntö mallillesi vertaa toimintoa siihen, mitä pyysit. Kun se ei sovi, Bragnan kysyy sinulta ja kertoo miksi. Se voi saada Bragnanin kysymään enemmän, ei koskaan vähemmän.",
+    "label": "Katso toimintoa kahdesti",
+    "value_free": "Missä Bragnan toimii vapaasti",
+    "value_always": "Jokainen painava toiminto",
+    "value_never": "Ei koskaan",
+    "hint_free": "Vain siellä, missä ylläpitäjä antaa Bragnanin toimia kysymättä sinulta.",
+    "hint_always": "Myös toiminnoille, jotka olet sallinut pysyvästi. Jokainen tarkastus on yksi lyhyt pyyntö lisää ja lasketaan budjettiisi.",
+    "hint_never": "Mikä on sallittu, suoritetaan heti."
+  },
+  "hidePersonal": {
+    "title": "Henkilötietosi",
+    "about": "Vastatakseen sinulle Bragnan lähettää keskustelusi mallisi palveluun. Se voi ensin korvata siinä olevat henkilötiedot: sähköpostiosoitteet, puhelinnumerot, pankkitilit, maksukortit, nimesi ja tässä luettelemasi sanat. Malli näkee korvaavia merkintöjä, kuten person001@masked.invalid. Todelliset arvot palautetaan vastaukseen ennen kuin luet sen, ja siihen, mitä Bragnan tekee puolestasi.",
+    "label": "Piilota henkilötietoni kaikilta palveluilta",
+    "hint": "Mallit, jotka toimivat omassa verkossasi, saavat silti kaiken.",
+    "limits": "Lähetetään sellaisinaan: kuvat, tallenteet, asiakirjat, joita muistihaku lukee, ja nimet, jotka eivät ole listallasi. Malli, joka näkee korvaavia merkintöjä, saattaa vastata hieman huonommin nimistä ja osoitteista.",
+    "words": "Piilota myös nämä sanat",
+    "wordsHint": "Sukulaisen nimi, katu, yritys: enintään {$hiddenWords}, yksi kerrallaan. Isot kirjaimet eivät vaikuta. Ei salasanoja tähän: pidä ne holvissa.",
+    "wordsPlaceholder": "Kirjoita sana, sitten Enter",
+    "wordsUnused": "Käytössä palveluilla, jotka piilottavat henkilötietoja, ja kaikilla niillä, kun tämä on päällä.",
+    "service": "Piilota henkilötiedot",
+    "serviceHint": "Osoitteet, numerot ja nimet korvataan ennen kuin keskustelu lähtee tähän palveluun, kaikille sitä käyttäville, ja palautetaan vastaukseen.",
+    "badge": "Henkilötiedot piilotettu"
+  },
   "tasks": {
     "place": "Näytä",
     "search": "Hae",
@@ -4030,6 +4067,7 @@
       },
       "instance": {
         "strain": "Palvelin on kuormittunut",
+        "security": "Turvatarkistus",
         "sandbox_off": "Koodihiekkalaatikko on pois päältä",
         "sandbox_limits": "Koodihiekkalaatikon rajat",
         "limit_reached": "Usein täyttyvä raja",
@@ -6135,6 +6173,13 @@
     "introAdmin": "Tarkistukset tälle instanssille ja tilillesi.",
     "introUser": "Tarkistukset tilillesi. Ylläpitäjäsi näkee instanssin tarkistukset.",
     "checkedAt": "Tarkistettu {time} · versio {version}.",
+    "views": {
+      "label": "Mitkä tarkistukset",
+      "all": "Kaikki",
+      "care": "Katsottavaa",
+      "security": "Turvallisuus"
+    },
+    "nothingHere": "Ei mitään katsottavaa täällä.",
     "refresh": "Tarkista uudelleen",
     "diagnostics": "Lataa diagnostiikka",
     "diagnosticsSaved": "Diagnostiikka ladattu.",
@@ -6145,6 +6190,7 @@
       "warning": "Vaatii huomiota",
       "unknown": "Tuntematon",
       "off": "Ei määritetty",
+      "accepted": "Jätetty ennalleen",
       "ok": "OK"
     },
     "category": {
@@ -6159,6 +6205,15 @@
         "warning": "Vain salasanasi suojaa tiliäsi. Lisää kaksivaiheinen kirjautuminen tai pääsyavain.",
         "unknown": "Bragnan ei voinut tarkistaa tätä. Sitä ei lasketa OK:ksi.",
         "action": "Avaa kirjautumisen turvallisuus"
+      },
+      "own_access": {
+        "title": "Laitteesi ja tunnuksesi",
+        "ok": "Jokaista laitetta ja tunnusta, joka avaa tilisi, on käytetty äskettäin.",
+        "warning": "Ei käytetty {days} päivään, ja ne voivat edelleen avata tilisi: {devices, plural, one {# laite} other {# laitetta}}, {tokens, plural, one {# API-tunnus} other {# API-tunnusta}}. Sulje ne, joita et enää käytä.",
+        "unknown": "Bragnan ei voinut tarkistaa tätä. Sitä ei lasketa hyväksytyksi.",
+        "action": "Näytä ne",
+        "close": "Sulje ne kaikki",
+        "closed": "Suljettu. Laite, joka on edelleen sinun, voi kirjautua uudelleen."
       },
       "database": {
         "title": "Tietokanta",
@@ -6213,7 +6268,46 @@
         "title": "Ylläpitäjän kirjautuminen",
         "ok": "Jokainen ylläpitäjä käyttää kaksivaiheista kirjautumista tai pääsyavainta.",
         "warning": "{without, plural, one {# ylläpitäjä kirjautuu} other {# ylläpitäjää kirjautuu}} sisään vain salasanalla. Pyydä heitä lisäämään kaksivaiheinen kirjautuminen tai pääsyavain.",
-        "unknown": "Bragnan ei voinut tarkistaa tätä. Sitä ei lasketa OK:ksi."
+        "unknown": "Bragnan ei voinut tarkistaa tätä. Sitä ei lasketa OK:ksi.",
+        "action": "Lisää omani"
+      },
+      "assistant_freedom": {
+        "title": "Avustajan vapaus",
+        "ok": "Avustaja kysyy ennen toimimista kaikilta, jotka eivät ylläpidä tätä instanssia.",
+        "people": "Avustaja toimii kysymättä {people, plural, one {# ihmistä} other {# ihmisiä}}, jotka eivät ylläpidä tätä instanssia. Mitä se tekee heille, voi maksaa rahaa tai poistua palvelimelta.",
+        "rules": "{rules, plural, one {# toiminto, joka aina kysyi, ei enää kysy} other {# toimintoa, jotka aina kysyivät, eivät enää kysy}}: maksaminen, salaisuuden näyttäminen, pysyvä poistaminen tai jonkin lähettäminen ulos tai osoitteen avaaminen luettuaan mitä ulkopuolelta tulee.",
+        "both": "Avustaja toimii kysymättä {people, plural, one {# ihmistä, joka ei ylläpidä tätä instanssia} other {# ihmisiä, jotka eivät ylläpidä tätä instanssia}}. Lisäksi {rules, plural, one {# toiminto, joka aina kysyi, ei enää kysy} other {# toimintoa, jotka aina kysyivät, eivät enää kysy}}: maksaminen, salaisuuden näyttäminen, pysyvä poistaminen tai jonkin lähettäminen ulos tai osoitteen avaaminen luettuaan mitä ulkopuolelta tulee.",
+        "unknown": "Bragnan ei voinut tarkistaa tätä. Sitä ei lasketa hyväksytyksi.",
+        "action": "Muuta mitä se saa tehdä"
+      },
+      "sensitive_features": {
+        "title": "Arkaluonteiset ominaisuudet",
+        "ok": "Mikään ominaisuus, joka avaa tien sisään, ei ole päällä.",
+        "warning": "Päällä, ja ne avaavat tien sisään tai päästävät jotain ulos: {list}. Pidä ne, joita käytät.",
+        "unknown": "Bragnan ei voinut tarkistaa tätä. Sitä ei lasketa hyväksytyksi.",
+        "action": "Avaa ominaisuudet"
+      },
+      "new_accounts": {
+        "title": "Uudet tilit",
+        "ok": "Kukaan ei saa tiliä tänne ilman kutsua tai oman identiteetintarjoajasi päästämänä.",
+        "warning": "Kuka tahansa voi avata tilin osoitteessa {name}, ja ensimmäinen kirjautuminen luo tilin tänne. Poista tilien luonti käytöstä tai käytä organisaatiollesi kuuluvaa osoitetta.",
+        "unknown": "Bragnan ei voinut tarkistaa tätä. Sitä ei lasketa hyväksytyksi.",
+        "action": "Avaa kertakirjautuminen"
+      },
+      "idle_accounts": {
+        "title": "Käyttämättömät tilit",
+        "ok": "Jokaista tiliä on käytetty viimeisten {days} päivän aikana.",
+        "warning": "{accounts, plural, one {# tili ei osoita elonmerkkejä} other {# tiliä eivät osoita elonmerkkejä}} {days} päivään ja voidaan edelleen avata. Poista käytöstä niiden ihmisten tilit, jotka ovat lähteneet.",
+        "unknown": "Bragnan ei voinut tarkistaa tätä. Sitä ei lasketa hyväksytyksi.",
+        "action": "Näytä tilit"
+      },
+      "backup_secrecy": {
+        "title": "Varmuuskopioiden yksityisyys",
+        "ok": "Viimeisin varmuuskopio on salattu.",
+        "warning": "Viimeisin varmuuskopio ei ole salattu: kuka tahansa tiedoston löytäjä voi lukea sen sisällön, paitsi holvin salaisuudet. Anna julkinen avaimesi kerran salataksesi seuraavat.",
+        "off": "Ei vielä varmuuskopiota katsottavaksi.",
+        "unknown": "Bragnan ei voinut tarkistaa tätä. Sitä ei lasketa hyväksytyksi.",
+        "action": "Avaa varmuuskopiot"
       },
       "models": {
         "title": "Kielimallit",
@@ -6361,7 +6455,13 @@
     "retry": "Yritä uudelleen nyt",
     "retryWorked": "Ohjelmat käynnistyvät hiekkalaatikossa uudelleen.",
     "retryFailed": "Hiekkalaatikossa ei vieläkään käynnisty mitään.",
-    "retryAsked": "Bragnan yrittää uudelleen muutaman minuutin kuluessa."
+    "retryAsked": "Bragnan yrittää uudelleen muutaman minuutin kuluessa.",
+    "accept": {
+      "leave": "Jätä ennalleen",
+      "take": "Katso uudelleen",
+      "left": "Ylläpitäjä jätti tämän ennalleen {date}. Se palaa, kun se muuttuu.",
+      "saved": "Jätetty ennalleen. Se palaa, kun se muuttuu."
+    }
   },
   "stats": {
     "period": "Ajanjakso",
@@ -12740,6 +12840,30 @@
         "about": "Avustaja voi kysyä puhelinsovellukselta sellaista, mikä on vain puhelimessa: missä se on, yhteystietoa, mitä sen kalenterit sisältävät, tai tapahtumaa lisättäväksi. Sovellus näyttää mitä kysytään ja miksi, ja jokainen henkilö lähettää sen tai ei. Mitään ei anneta itsestään, eikä kenenkään puhelinta seurata.",
         "value_on": "Päällä: avustaja voi kysyä, jokainen päättää",
         "value_off": "Pois: puhelimilta ei koskaan kysytä"
+      },
+      "feature_security_check": {
+        "name": "Viikoittainen turvatarkistus",
+        "about": "Kerran viikossa Bragnan tarkistaa instanssin asetukset: ylläpitäjien kirjautuminen, avustajan vapaus, arkaluonteiset ominaisuudet, käyttämättömät tilit, varmuuskopiot. Ylläpitäjät saavat viestin, kun jotain uutta tarvitsee hoitaa. Terveys-sivulla on nämä tarkistukset milloin tahansa.",
+        "value_on": "Päällä: ylläpitäjille kerrotaan uutuuksista kerran viikossa",
+        "value_off": "Pois päältä: tarkistukset ovat vain Healthissa"
+      },
+      "feature_second_opinion": {
+        "name": "Toinen mielipide",
+        "about": "Ennen painavaa toimintoa, josta ei kysytä keneltäkään, lyhyt pyyntö mallille vertaa sitä siihen, mitä henkilö pyysi. Kun se ei sovi, henkilöltä kysytään syyn kera. Se saa avustajan kysymään vain enemmän.",
+        "value_on": "Päällä: missä avustaja toimii vapaasti, ja missä kukin henkilö haluaa",
+        "value_off": "Pois: mikä on sallittu, suoritetaan heti"
+      },
+      "feature_traps": {
+        "name": "Ansoja ja salaisuuksia",
+        "about": "Merkit, joita kukaan ei näe, poistetaan sivuilta, sähköposteista ja tiedostoista, joita Bragnan lukee: tunnettu tapa antaa sille käskyjä. Kun pyyntö on kohdannut tällaisen tekstin, siitä lähtevä odottaa henkilöä. Toiminto, joka lähettäisi yksityisavaimen, palvelun avaimen tai korttinumeron, kysyy aina.",
+        "value_on": "Päällä: mitään ei lähetetä minnekään sen takia, eikä se maksa mitään",
+        "value_off": "Pois: tekstit luetaan sellaisina kuin ne tulevat"
+      },
+      "feature_trap_reader": {
+        "name": "Tekstit luetaan kahdesti ansojen varalta",
+        "about": "Ennen kuin Bragnan käyttää sivua, sähköpostia tai tiedostoa ulkopuolelta, malli kertoo, antaako se käskyjä avustajalle. Se löytää ansoja, jotka on kirjoitettu selkein sanoin. Jokainen teksti maksaa yhden lyhyen pyynnön lisää, ja vastaus tulee hieman myöhemmin.",
+        "value_on": "Päällä: jokainen ulkopuolinen teksti luetaan kerran lisää",
+        "value_off": "Pois: muut suojaukset pysyvät"
       }
     },
     "amounts": {
@@ -13174,7 +13298,8 @@
       "work": "Työskentelyyn ja tekemiseen",
       "voice": "Ääni",
       "share": "Jaettavaksi",
-      "access": "Muista ohjelmista"
+      "access": "Muista ohjelmista",
+      "guard": "Pitää vahtia"
     },
     "fixed": {
       "elsewhere": "Se on määritetty omalla näytöllään.",
@@ -13611,6 +13736,7 @@
       "people_birthdays": "Etsitään syntymäpäiviä",
       "robot_step": "Koulutetaan robottia",
       "sandbox_build_image": "Valmistellaan työkalupakkia",
+      "security_check": "Turvatarkastus",
       "server_backup_nightly": "Käynnistetään yön varmuuskopiointi",
       "server_disk": "Mittaus, mikä täyttää levyn",
       "tables_import": "Tuodaan tiedosto taulukkoon",
@@ -14150,6 +14276,11 @@
       "title": "Lopeta tämä nyt?",
       "what": "Se päättyy siihen, missä se on. Se, mitä ei saatu valmiiksi, menee hukkaan.",
       "do": "Lopeta"
+    },
+    "idleAccess": {
+      "title": "Suljetaanko nämä laitteet ja tokenit?",
+      "what": "Ne eivät enää avaa tiliäsi. Ohjelma, joka edelleen käyttää yhtä tokeneista, lakkaa toimimasta, ja yksi laitteistasi joutuu kirjautumaan uudelleen.",
+      "do": "Sulje ne kaikki"
     }
   },
   "brief": {

@@ -422,6 +422,7 @@ impl Create {
                     api_key: None,
                     allow_private: false,
                     token: None,
+                    mask: None,
                 };
                 (cfg, "Offline test model".to_owned())
             }

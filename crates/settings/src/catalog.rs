@@ -902,6 +902,19 @@ pub const UNITS: &[Unit] = &[
         "feature_your_phone",
         &[switch("BRAGNAN_FEATURE_YOUR_PHONE", "on")],
     ),
+    feature(
+        "feature_security_check",
+        &[switch("BRAGNAN_FEATURE_SECURITY_CHECK", "on")],
+    ),
+    feature(
+        "feature_second_opinion",
+        &[switch("BRAGNAN_FEATURE_SECOND_OPINION", "on")],
+    ),
+    feature("feature_traps", &[switch("BRAGNAN_FEATURE_TRAPS", "on")]),
+    feature(
+        "feature_trap_reader",
+        &[switch("BRAGNAN_FEATURE_TRAP_READER", "off")],
+    ),
     // How long a private conversation stays after its last message (ADR-0118).
     alone(
         "private_hours",

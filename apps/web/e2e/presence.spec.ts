@@ -1212,6 +1212,96 @@ test("tools: a sensitive action waits for approval, then runs; rules live in Per
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+test("second opinion: an allowed action that does not fit what was asked is put to the person, with why", async () => {
+  await page.goto("/account/permissions");
+  const card = page.getByRole("region", { name: "A second opinion" });
+  await card.getByRole("combobox", { name: "Look twice at an action" }).click();
+  await page.getByRole("option", { name: /^Every weighty action/ }).click();
+  await expect(card).toContainText("Also for the actions you allowed for good.");
+  await page.getByLabel("Find an action").fill("delete task");
+  const row = page.getByTestId("tool-delete_task");
+  await row.getByText("Allow", { exact: true }).click();
+  await expect(row).toContainText("Now: runs on its own");
+  await card.scrollIntoViewIfNeeded();
+  const found = await (await still()).include('[role="dialog"]').analyze();
+  expect(
+    found.violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => v.id),
+  ).toEqual([]);
+  await page.screenshot({ path: "e2e/.results/second-opinion.png" });
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toBeHidden();
+
+  // It fits what was asked: nobody is asked.
+  const old = await newTask("Old plan");
+  await send(`Delete the old plan [[tool:delete_task {"id":"${old}"}]]`);
+  await did("Deleted the task “Old plan”.");
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
+
+  // It does not: the person is, although the action is allowed, and it is not done.
+  const kept = await newTask("Tax return");
+  await send(`What is left to do? [[doubt]] [[tool:delete_task {"id":"${kept}"}]]`);
+  const asked = page.getByTestId("approval-card");
+  await expect(asked).toBeVisible({ timeout: 30_000 });
+  await expect(asked.getByTestId("approval-why")).toContainText("Nobody asked for this.");
+  await expect(asked.getByRole("button", { name: "For longer" })).toHaveCount(0);
+  await page.mouse.move(0, 0);
+  await page.screenshot({ path: "e2e/.results/second-opinion-asks.png" });
+  await asked.getByRole("button", { name: "Refuse", exact: true }).click();
+  await expect(asked).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
+  const headers = { "x-csrf-token": await csrfToken() };
+  expect((await page.request.get(`/api/v1/tasks/${kept}`)).status()).toBe(200);
+  expect((await page.request.delete(`/api/v1/tasks/${kept}`, { headers })).ok()).toBe(true);
+
+  // As before for the next stories.
+  await page.goto("/account/permissions");
+  await card.getByRole("combobox", { name: "Look twice at an action" }).click();
+  await page.getByRole("option", { name: /^Where Bragnan acts freely/ }).click();
+  await page.getByLabel("Find an action").fill("delete task");
+  await row.getByText("Default", { exact: true }).click();
+  await expect(row).toContainText("Now: asks you first");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toBeHidden();
+});
+
+test("personal data hidden: chosen with a word of one's own, and whole again in the answer", async () => {
+  await page.goto("/account/models");
+  const card = page.getByRole("region", { name: "Your personal data" });
+  const hide = card.getByRole("switch", { name: "Hide my personal data from every service" });
+  await hide.click({ force: true });
+  await expect(hide).toBeChecked();
+  const words = card.getByRole("combobox", { name: "Also hide these words" });
+  await words.fill("Harbour Street");
+  await words.press("Enter");
+  await expect(card).toContainText("Harbour Street");
+  await card.scrollIntoViewIfNeeded();
+  const found = await (await still()).include('[role="dialog"]').analyze();
+  expect(
+    found.violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => v.id),
+  ).toEqual([]);
+  await page.screenshot({ path: "e2e/.results/hide-personal.png" });
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toBeHidden();
+
+  // The offline model repeats what it was sent: the person reads their own words again, and no stand-in.
+  await send("Write to nora@oldmill.example about Harbour Street");
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
+  const answer = page.getByTestId("answer-card");
+  await expect(answer).toContainText("nora@oldmill.example");
+  await expect(answer).not.toContainText("masked.invalid");
+
+  await page.goto("/account/models");
+  await hide.click({ force: true });
+  await expect(hide).not.toBeChecked();
+  await words.focus();
+  await words.press("Backspace");
+  await expect(card).not.toContainText("Harbour Street");
+  // In the field, the first Escape is for its list.
+  await words.blur();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toBeHidden();
+});
+
 test("tools: similar actions ask on one card, answered one by one or at once, for longer if wanted", async () => {
   const titles = ["Draft A", "Draft B", "Draft C"];
   const drafts = [];
@@ -5295,6 +5385,20 @@ test("health: checks with their status, a guided action and a redacted diagnosti
   await expect(dialog.getByTestId("health-chat_apps")).toHaveAttribute("data-status", "ok");
   await expect(dialog.getByTestId("health-chat_apps")).toContainText("Telegram");
   await page.screenshot({ path: "e2e/.results/health.png" });
+  // How the instance is set up (ADR-0198): a choice made on purpose no longer asks for care, until it is taken back.
+  const views = dialog.getByRole("radiogroup", { name: "Which checks" });
+  await views.getByText("Security", { exact: true }).click();
+  await expect(dialog.getByTestId("health-database")).toHaveCount(0);
+  await expect(dialog.getByTestId("health-own_access")).toHaveAttribute("data-status", "ok");
+  const administrators = dialog.getByTestId("health-admins_sign_in");
+  await expect(administrators).toHaveAttribute("data-status", "warning");
+  await administrators.getByRole("button", { name: "Leave it as it is" }).click();
+  await expect(administrators).toHaveAttribute("data-status", "accepted");
+  await expect(administrators).toContainText("It comes back when it changes.");
+  await page.screenshot({ path: "e2e/.results/health-security.png" });
+  await administrators.getByRole("button", { name: "Look at it again" }).click();
+  await expect(administrators).toHaveAttribute("data-status", "warning");
+  await views.getByText("Everything", { exact: true }).click();
   await dialog.getByTestId("health-chat_apps").scrollIntoViewIfNeeded();
   await page.screenshot({ path: "e2e/.results/health-optional.png" });
 
