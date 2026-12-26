@@ -6,7 +6,9 @@ its Conventional Commits.
 
 ## Unreleased
 
-Nothing yet.
+### Screens
+- **Every message box has a mark**: a triangle for what needs care or went wrong, a tick for what went well, an "i" for the rest. Until now, about 150 of
+  them had only their colour, which says nothing to people who do not tell colours apart.
 
 ## 0.15.0 — 2026-12-26
 
@@ -64,10 +66,6 @@ Nothing yet.
 - The browser you choose, and the limits of the sandbox, are shown and tried as soon as they are saved, not after a restart.
 - The browsers of the list have their logos and say which program they are.
 - **Deep research** says how many helpers at once suit your server, and accepts up to 50.
-
-### Screens
-- **Every message box has a mark**: a triangle for what needs care or went wrong, a tick for what went well, an "i" for the rest. Until now, about 150 of
-  them had only their colour, which says nothing to people who do not tell colours apart.
 
 ## 0.14.0 — 2026-12-26
 
