@@ -19085,7 +19085,7 @@
       "nothingAllowed": "لم يُسمح بأي شيء بعد",
       "allows": "{folders, plural, =0 {لا يوجد مجلد} one {مجلد واحد} two {مجلدان} few {# مجلدات} many {# مجلدًا} other {# مجلد}}، {programs, plural, =0 {لا يوجد برنامج} one {برنامج واحد} two {برنامجان} few {# برامج} many {# برنامجًا} other {# برنامج}}",
       "allowsScreen": "يمكنه رؤية الشاشة",
-      "allowsSites": "{count, plural, one {# موقع} other {# مواقع}}",
+      "allowsSites": "{count, plural, zero {# موقع} one {موقع واحد} two {موقعان} few {# مواقع} many {# موقعًا} other {# موقع}}",
       "chosenThere": "تم اختيار هذا على الكمبيوتر نفسه. يعرضه Bragnan هنا ولا يمكنه تغييره.",
       "disconnect": "قطع الاتصال",
       "disconnectAsk": "قطع اتصال {name}؟ ما يحدث هناك سيتوقف، ولن يتمكن مساعدك من الوصول إليه بعد الآن. يمكنك توصيله مرة أخرى لاحقًا.",

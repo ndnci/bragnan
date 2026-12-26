@@ -38207,7 +38207,7 @@
             "oneOf": [
               {
                 "$ref": "#/components/schemas/ServerAsks",
-                "description": "A connected service asks the person something, instead of an approval: answered with `reply`, or\ndeclined with `approve: false`."
+                "description": "A connected service asks the person something, instead of an approval: answered with `reply`, or\ndeclined with `approve: false`. With `phone`, the assistant asks the person's phone."
               },
               {
                 "type": "null"
@@ -39823,6 +39823,29 @@
             "minimum": 1
           }
         }
+      },
+      "BrowserSite": {
+        "type": "object",
+        "description": "A site that a browser allows (ADR-0169).",
+        "required": [
+          "name",
+          "write",
+          "ask"
+        ],
+        "properties": {
+          "ask": {
+            "$ref": "#/components/schemas/ComputerAsk"
+          },
+          "name": {
+            "type": "string",
+            "description": "`example.com`: neither `www.` nor the sites inside it."
+          },
+          "write": {
+            "type": "boolean",
+            "description": "Also press, write and choose in its pages."
+          }
+        },
+        "additionalProperties": false
       },
       "BrowserSiteDto": {
         "type": "object",
@@ -41944,7 +41967,7 @@
           },
           "system": {
             "type": "string",
-            "description": "`linux`, `macos` or `windows`."
+            "description": "`linux`, `macos`, `windows`, or `browser` for a browser with the extension."
           },
           "there": {
             "type": "boolean",
@@ -42075,7 +42098,7 @@
           },
           "kind": {
             "type": "string",
-            "description": "What was asked: `list`, `find`, `read`, `write`, `replace`, `make_folder`, `move`, `delete`, `run` or `look`."
+            "description": "What was asked: `list`, `find`, `read`, `write`, `replace`, `make_folder`, `move`, `delete`, `run`, `look` or\n`act`; of a browser, `tabs`, `open`, `page` or `use`."
           },
           "outcome": {
             "type": [
@@ -42152,6 +42175,13 @@
                 "type": "null"
               }
             ]
+          },
+          "sites": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BrowserSite"
+            },
+            "description": "The sites of a browser, which has nothing else."
           }
         },
         "additionalProperties": false
@@ -42217,7 +42247,7 @@
           },
           "system": {
             "type": "string",
-            "description": "`linux`, `macos` or `windows`."
+            "description": "`linux`, `macos`, `windows`, or `browser` for a browser with the extension."
           },
           "version": {
             "type": "string"
@@ -53747,6 +53777,22 @@
           }
         }
       },
+      "PhoneAsks": {
+        "type": "object",
+        "required": [
+          "why",
+          "want"
+        ],
+        "properties": {
+          "want": {
+            "$ref": "#/components/schemas/PhoneWant"
+          },
+          "why": {
+            "type": "string",
+            "description": "Why, in the words of the assistant."
+          }
+        }
+      },
       "PhoneRegister": {
         "type": "object",
         "required": [
@@ -53770,6 +53816,117 @@
             "description": "The Expo push token, `ExponentPushToken[…]`."
           }
         }
+      },
+      "PhoneWant": {
+        "oneOf": [
+          {
+            "type": "object",
+            "description": "Where it is now, once. Without `precise`, within about a kilometer.",
+            "required": [
+              "precise",
+              "what"
+            ],
+            "properties": {
+              "precise": {
+                "type": "boolean"
+              },
+              "what": {
+                "type": "string",
+                "enum": [
+                  "where"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "One contact, that the person picks. `name`: who the assistant looks for.",
+            "required": [
+              "what"
+            ],
+            "properties": {
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "what": {
+                "type": "string",
+                "enum": [
+                  "contact"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "The events of its calendars, from one day to another, both included (`YYYY-MM-DD`).",
+            "required": [
+              "from",
+              "to",
+              "what"
+            ],
+            "properties": {
+              "from": {
+                "type": "string"
+              },
+              "to": {
+                "type": "string"
+              },
+              "what": {
+                "type": "string",
+                "enum": [
+                  "events"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "An event to add, in the phone's own window: from and to are `YYYY-MM-DDTHH:MM`, or days when it lasts all day.",
+            "required": [
+              "title",
+              "from",
+              "to",
+              "all_day",
+              "what"
+            ],
+            "properties": {
+              "all_day": {
+                "type": "boolean"
+              },
+              "from": {
+                "type": "string"
+              },
+              "notes": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "place": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "title": {
+                "type": "string"
+              },
+              "to": {
+                "type": "string"
+              },
+              "what": {
+                "type": "string",
+                "enum": [
+                  "add_event"
+                ]
+              }
+            }
+          }
+        ],
+        "description": "What a phone is asked. Days and times are on its own clock."
       },
       "Platform": {
         "type": "string",
@@ -58591,12 +58748,23 @@
       },
       "ServerAsks": {
         "type": "object",
-        "description": "Questions, and the server that asks them: what the person is shown.",
+        "description": "What the person is shown.",
         "required": [
           "server",
           "questions"
         ],
         "properties": {
+          "phone": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/PhoneAsks",
+                "description": "What only the person's phone can answer."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "questions": {
             "type": "array",
             "items": {
@@ -58604,7 +58772,8 @@
             }
           },
           "server": {
-            "type": "string"
+            "type": "string",
+            "description": "The service that asks. Empty when it is the assistant, of the phone."
           }
         }
       },

@@ -12154,6 +12154,14 @@ export interface components {
             /** Format: int32 */
             retention_days: number;
         };
+        /** @description A site that a browser allows (ADR-0169). */
+        BrowserSite: {
+            ask: components["schemas"]["ComputerAsk"];
+            /** @description `example.com`: neither `www.` nor the sites inside it. */
+            name: string;
+            /** @description Also press, write and choose in its pages. */
+            write: boolean;
+        };
         BrowserSiteDto: {
             /** Format: uuid */
             id: string;
@@ -12914,7 +12922,7 @@ export interface components {
             rights: components["schemas"]["ComputerRights"];
             /** Format: date-time */
             seen_at: string;
-            /** @description `linux`, `macos` or `windows`. */
+            /** @description `linux`, `macos`, `windows`, or `browser` for a browser with the extension. */
             system: string;
             /** @description It answers now. */
             there: boolean;
@@ -12968,7 +12976,10 @@ export interface components {
             created_at: string;
             /** Format: uuid */
             id: string;
-            /** @description What was asked: `list`, `find`, `read`, `write`, `replace`, `make_folder`, `move`, `delete`, `run` or `look`. */
+            /**
+             * @description What was asked: `list`, `find`, `read`, `write`, `replace`, `make_folder`, `move`, `delete`, `run`, `look` or
+             *     `act`; of a browser, `tabs`, `open`, `page` or `use`.
+             */
             kind: string;
             /**
              * @description `done`, `failed`, `not_allowed`, `unapproved`, `declined`, `paused`, `stopped`, `no_answer`, `invalid`,
@@ -12992,6 +13003,8 @@ export interface components {
             hands?: components["schemas"]["ComputerAsk"] | null;
             programs: components["schemas"]["ComputerProgram"][];
             screen?: components["schemas"]["ComputerAsk"] | null;
+            /** @description The sites of a browser, which has nothing else. */
+            sites?: components["schemas"]["BrowserSite"][];
         };
         /** @description The last picture of a screen that a request looked at. */
         ComputerSight: {
@@ -13013,7 +13026,7 @@ export interface components {
             rights: components["schemas"]["ComputerRights"];
             /** @description Its program has just started: it will never answer the orders that were taken before. */
             starts?: boolean;
-            /** @description `linux`, `macos` or `windows`. */
+            /** @description `linux`, `macos`, `windows`, or `browser` for a browser with the extension. */
             system: string;
             version: string;
         };
@@ -17000,6 +17013,11 @@ export interface components {
             text: string;
             timezone: string;
         };
+        PhoneAsks: {
+            want: components["schemas"]["PhoneWant"];
+            /** @description Why, in the words of the assistant. */
+            why: string;
+        };
         PhoneRegister: {
             /** @description A name for this phone, e.g. "Ada's phone". */
             label?: string | null;
@@ -17007,6 +17025,30 @@ export interface components {
             platform: string;
             /** @description The Expo push token, `ExponentPushToken[…]`. */
             token: string;
+        };
+        /** @description What a phone is asked. Days and times are on its own clock. */
+        PhoneWant: {
+            precise: boolean;
+            /** @enum {string} */
+            what: "where";
+        } | {
+            name?: string | null;
+            /** @enum {string} */
+            what: "contact";
+        } | {
+            from: string;
+            to: string;
+            /** @enum {string} */
+            what: "events";
+        } | {
+            all_day: boolean;
+            from: string;
+            notes?: string | null;
+            place?: string | null;
+            title: string;
+            to: string;
+            /** @enum {string} */
+            what: "add_event";
         };
         /** @enum {string} */
         Platform: "openclaw" | "hermes" | "claude_code" | "chatgpt" | "claude" | "gemini" | "grok" | "deepseek" | "mistral" | "perplexity" | "openbot" | "nanobot" | "zeroclaw" | "nullclaw" | "picoclaw" | "nanoclaw" | "open_webui" | "librechat" | "lobehub" | "anythingllm" | "khoj" | "goose" | "jan" | "chatbox" | "other";
@@ -18747,9 +18789,11 @@ export interface components {
             /** @enum {string} */
             kind: "reboot";
         };
-        /** @description Questions, and the server that asks them: what the person is shown. */
+        /** @description What the person is shown. */
         ServerAsks: {
+            phone?: components["schemas"]["PhoneAsks"] | null;
             questions: components["schemas"]["ServerQuestion"][];
+            /** @description The service that asks. Empty when it is the assistant, of the phone. */
             server: string;
         };
         /**
