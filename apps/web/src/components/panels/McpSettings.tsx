@@ -41,37 +41,8 @@ import { errorMessage, fieldErrors } from "@/lib/errors";
 import { rich } from "@/lib/rich";
 import { useRelativeTime } from "@/lib/time";
 import { DisabledReason, InfoBadge } from "../Explain";
+import { McpProposalCard, McpSignInOffer, useMcpFailure } from "./McpProposal";
 import { Card, Empty, ListSkeleton, useNotify } from "./ui";
-
-/** Failures a server check can report (field `url` or `token`). */
-const FAILURES = new Set([
-  "invalid",
-  "not_allowed",
-  "unreachable",
-  "unauthorized",
-  "not_mcp",
-  "unsupported_version",
-  "too_large",
-  "timeout",
-  "refused",
-  "not_oauth",
-  "no_pkce",
-  "no_registration",
-  "invalid_response",
-]);
-
-/** Failures only a program (stdio) can report, or that read differently for one. */
-const PROGRAM_FAILURES = new Set(["invalid", "stopped", "no_sandbox", "busy", "not_mcp", "timeout"]);
-
-function useFailure() {
-  const t = useTranslations("mcp");
-  return (code: string, program = false) =>
-    program && PROGRAM_FAILURES.has(code)
-      ? t(`programErrors.${code}`)
-      : FAILURES.has(code)
-        ? t(`errors.${code}`)
-        : null;
-}
 
 type Variable = { name: string; value: string };
 
@@ -144,8 +115,19 @@ export function McpSettings() {
   const tc = useTranslations();
   const { data, isLoading, error, refetch } = useMcpServers();
   const [adding, setAdding] = useState(false);
+  const proposed = data?.servers.filter((s) => s.proposal) ?? [];
+  const servers = data?.servers.filter((s) => !s.proposal) ?? [];
   return (
     <div className="flex flex-col gap-4">
+      {proposed.length > 0 && (
+        <Card id="mcp-proposed" title={t("proposed.title")} intro={t("proposed.intro")}>
+          <ul className="m-0 flex list-none flex-col gap-3 p-0" aria-label={t("proposed.title")}>
+            {proposed.map((s) => (
+              <McpProposalCard key={s.id} server={s} />
+            ))}
+          </ul>
+        </Card>
+      )}
       <Card
         id="mcp-servers"
         title={t("title")}
@@ -165,11 +147,11 @@ export function McpSettings() {
               {tc("common.retry")}
             </Button>
           </div>
-        ) : !data?.servers.length ? (
+        ) : !servers.length ? (
           <Empty>{t("empty")}</Empty>
         ) : (
           <ul className="m-0 flex list-none flex-col gap-3 p-0" aria-label={t("title")}>
-            {data.servers.map((s) => (
+            {servers.map((s) => (
               <ServerRow key={s.id} server={s} />
             ))}
           </ul>
@@ -232,7 +214,7 @@ function ServerRow({ server: s }: { server: McpServer }) {
   const t = useTranslations("mcp");
   const ago = useRelativeTime();
   const notify = useNotify();
-  const failure = useFailure();
+  const failure = useMcpFailure();
   const check = useCheckMcpServer();
   const accept = useAcceptMcpTools();
   const update = useUpdateMcpServer();
@@ -361,6 +343,8 @@ function ServerRow({ server: s }: { server: McpServer }) {
         </Tooltip>
       </div>
 
+      {s.sign_in_offered && <McpSignInOffer server={s} />}
+
       {s.pending_tools && (
         <div
           className="flex flex-col gap-2 rounded-lg border border-yellow-500/50 p-3"
@@ -430,7 +414,7 @@ function EditProgram({
   const t = useTranslations("mcp");
   const tc = useTranslations();
   const notify = useNotify();
-  const failure = useFailure();
+  const failure = useMcpFailure();
   const update = useUpdateMcpServer();
   // Network can be turned off at any time, and on only when the sandbox has internet access.
   const online = useMcpServers().data?.programs_online ?? false;
@@ -521,7 +505,7 @@ function AddServer({
   const signIn = useMcpSignIn();
   const online = useMcpServers().data?.programs_online ?? false;
   const notify = useNotify();
-  const failure = useFailure();
+  const failure = useMcpFailure();
   const [name, setName] = useState("");
   const [url, setUrl] = useState("");
   const [token, setToken] = useState("");
@@ -529,6 +513,8 @@ function AddServer({
   const [command, setCommand] = useState("");
   const [vars, setVars] = useState<Variable[]>([]);
   const [network, setNetwork] = useState(false);
+  // Added, and it offers a sign-in too: proposed here before the window closes.
+  const [offers, setOffers] = useState<McpServer | null>(null);
   const program = programs && kind === "stdio";
   const err = signIn.error ?? create.error;
   const errs = fieldErrors(err, tc);
@@ -559,10 +545,30 @@ function AddServer({
     setCommand("");
     setVars([]);
     setNetwork(false);
+    setOffers(null);
     create.reset();
     signIn.reset();
     onClose();
   };
+  if (offers)
+    return (
+      <Modal
+        opened={opened}
+        onClose={close}
+        title={t("proposed.connected", { name: offers.name })}
+        centered
+        closeButtonProps={{ "aria-label": tc("common.close") }}
+      >
+        <div className="flex flex-col gap-3">
+          <McpSignInOffer server={offers} />
+          <div className="flex justify-end">
+            <Button variant="default" onClick={close}>
+              {t("signIn.later")}
+            </Button>
+          </div>
+        </div>
+      </Modal>
+    );
   return (
     <Modal
       opened={opened}
@@ -587,9 +593,10 @@ function AddServer({
               }
             : { name, url, token: token.trim() || null };
           create.mutate(body, {
-            onSuccess: () => {
+            onSuccess: (server) => {
               notify.saved(t("added"));
-              close();
+              if (server.sign_in_offered) setOffers(server);
+              else close();
             },
             onError: (err) => {
               if (!(err instanceof ApiError) || !err.fields.length) notify.error(err);

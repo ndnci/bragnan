@@ -4,7 +4,8 @@
 //!   HTTP) or a program started in the code sandbox (stdio, ADR-0027). A server is checked
 //!   (initialize, then its tools) before it is saved; its token or its program's environment is
 //!   sealed and never returned. A later check that finds different tools keeps them for review:
-//!   they are used once accepted.
+//!   they are used once accepted. A server the assistant proposes (ADR-0185) waits for the person:
+//!   `approve` reaches it for the first time.
 //! - `/mcp`: Bragnan's own MCP endpoint (Streamable HTTP, JSON responses). Other programs use the
 //!   person's tools with an API token in the `Authorization` header; cookies are not accepted. See
 //!   `bragnan_agent::mcp_server` for which tools are offered.
@@ -70,17 +71,30 @@ pub struct McpServerDto {
     pub tools: Vec<McpToolDto>,
     /// Different tools found by the last check, waiting for review.
     pub pending_tools: Option<Vec<McpToolDto>>,
-    /// `ok`, `review`, `sign_in` (waiting for the first sign-in) or the code of the last failure
+    /// `ok`, `review`, `sign_in` (waiting for the first sign-in), `proposed` or the code of the last failure
     /// (`unauthorized`: a new sign-in or token is needed).
     pub status: String,
     /// Signs in with OAuth (see My Bragnan → Connected accounts) instead of a fixed token.
     pub oauth: bool,
+    /// It works without an account and offers a sign-in, which more of its tools need.
+    pub sign_in_offered: bool,
+    /// The assistant proposes this server: it is off and was never contacted, until the person decides.
+    pub proposal: Option<McpProposalDto>,
     #[serde(with = "time::serde::rfc3339::option")]
     #[schema(value_type = Option<String>, format = DateTime)]
     pub checked_at: Option<OffsetDateTime>,
     #[serde(with = "time::serde::rfc3339")]
     #[schema(value_type = String, format = DateTime)]
     pub created_at: OffsetDateTime,
+}
+
+#[derive(Serialize, ToSchema)]
+#[schema(as = McpProposal)]
+pub struct McpProposalDto {
+    /// What the assistant says it is for.
+    pub reason: String,
+    /// The request had read a page, a message or a file from outside before it proposed this server.
+    pub outside: bool,
 }
 
 #[derive(Serialize, ToSchema)]
@@ -130,6 +144,11 @@ fn dto(s: Server) -> McpServerDto {
         protocol_version: s.protocol_version,
         status: s.status,
         oauth: s.oauth_connection_id.is_some(),
+        sign_in_offered: s.sign_in_offered,
+        proposal: s.proposal.map(|p| McpProposalDto {
+            reason: p.0.reason,
+            outside: p.0.outside,
+        }),
         checked_at: s.checked_at,
         created_at: s.created_at,
     }
@@ -213,29 +232,45 @@ pub async fn create(
     };
     servers::validate(&new)?;
     limit(&state, &ctx)?;
+    let (info, tools, offered) = first_check(&state, url, token).await?;
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let id = servers::create(&mut tx, &state.envelope, ctx.scope(), new, &info, &tools)
+        .await?
+        .id;
+    servers::offer_sign_in(&mut tx, id, offered).await?;
+    let server = servers::get(&mut tx, id).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok((StatusCode::CREATED, Json(dto(server))))
+}
+
+/// Reaches a server for the first time. Without a token, one that announces OAuth asks the person to sign
+/// in instead; one that works without an account may offer a sign-in too (the last value).
+async fn first_check(
+    state: &AppState,
+    url: &str,
+    token: Option<&str>,
+) -> Result<(client::ServerInfo, Vec<ToolInfo>, bool), Error> {
     let checked = client::check(Target {
         url,
         token,
         private_origins: &state.cfg.mcp_private,
     })
     .await;
-    let (info, tools) = match checked {
-        Ok(found) => found,
-        // Without a token, a server that announces OAuth asks the person to sign in instead.
+    match checked {
         Err(client::Failure::Unauthorized)
             if token.is_none()
                 && bragnan_oauth::discovery::discover(&state.oauth, url)
                     .await
                     .is_ok() =>
         {
-            return Err(Error::field("url", "sign_in_required").into());
+            Err(Error::field("url", "sign_in_required"))
         }
-        Err(f) => return Err(f.into_error().into()),
-    };
-    let mut tx = state.db.scoped(ctx.scope()).await?;
-    let server = servers::create(&mut tx, &state.envelope, ctx.scope(), new, &info, &tools).await?;
-    tx.commit().await.map_err(db_err)?;
-    Ok((StatusCode::CREATED, Json(dto(server))))
+        Err(f) => Err(f.into_error()),
+        Ok((info, tools)) => {
+            let offered = token.is_none() && bragnan_oauth::discovery::offered(&state.oauth, url).await;
+            Ok((info, tools, offered))
+        }
+    }
 }
 
 /// The sandbox, with network for programs while the instance has internet access on (ADR-0045).
@@ -339,6 +374,9 @@ pub async fn update(
         let mut tx = state.db.scoped(ctx.scope()).await?;
         let current = servers::get(&mut tx, id).await?;
         tx.commit().await.map_err(db_err)?;
+        if current.proposal.is_some() {
+            return Err(servers::not_approved().into());
+        }
         if current.oauth_connection_id.is_some() {
             return Err(Error::field("token", "oauth").into());
         }
@@ -387,6 +425,7 @@ pub async fn update(
         &mut tx,
         &state.envelope,
         ctx.scope(),
+        "user",
         id,
         Update {
             name: body.name,
@@ -420,55 +459,43 @@ async fn run_check(state: &AppState, scope: bragnan_db::Scope, id: Uuid) -> Resu
     let mut tx = state.db.scoped(scope).await?;
     let current = servers::get(&mut tx, id).await?;
     tx.commit().await.map_err(db_err)?;
-    let outcome = if let Some(command) = current.command.as_deref() {
+    // Nothing is sent to a server before the person approved it.
+    if current.proposal.is_some() {
+        return Err(servers::not_approved());
+    }
+    let (outcome, offered) = if let Some(command) = current.command.as_deref() {
         let env = servers::environment(&state.db, &state.envelope, scope, id).await?;
         let sandbox = programs_sandbox(state, scope).await?;
-        client::check_stdio(StdioTarget {
+        let started = client::check_stdio(StdioTarget {
             sandbox: sandbox.as_ref(),
             command,
             env,
             network: current.network,
             allow: sites(state, scope, current.network).await?,
         })
-        .await
+        .await;
+        (started, false)
     } else {
-        check_http(state, scope, id, &current).await?
+        servers::check_address(
+            &state.db,
+            &state.envelope,
+            &state.oauth,
+            scope,
+            &current,
+            &state.cfg.mcp_private,
+        )
+        .await?
     };
     let mut tx = state.db.scoped(scope).await?;
+    if outcome.is_ok() {
+        servers::offer_sign_in(&mut tx, id, offered).await?;
+    }
     let server = match &outcome {
         Ok((info, tools)) => servers::record_check(&mut tx, id, Ok((info, tools))).await?,
         Err(f) => servers::record_check(&mut tx, id, Err(f)).await?,
     };
     tx.commit().await.map_err(db_err)?;
     Ok(server)
-}
-
-type Checked = Result<(client::ServerInfo, Vec<ToolInfo>), client::Failure>;
-
-async fn check_http(
-    state: &AppState,
-    scope: bragnan_db::Scope,
-    id: Uuid,
-    current: &Server,
-) -> Result<Checked, Error> {
-    let url = current.url.as_deref().unwrap_or_default();
-    Ok(
-        match servers::bearer(&state.db, &state.envelope, &state.oauth, scope, id).await {
-            Ok(token) => {
-                client::check(Target {
-                    url,
-                    token: token.as_ref().map(|t| t.as_str()),
-                    private_origins: &state.cfg.mcp_private,
-                })
-                .await
-            }
-            // The OAuth connection was refused or removed: a new sign-in is needed.
-            Err(e) if e.kind == ErrorKind::Conflict || e.kind == ErrorKind::Unavailable => {
-                Err(client::Failure::Unauthorized)
-            }
-            Err(e) => return Err(e),
-        },
-    )
 }
 
 #[derive(Serialize, ToSchema)]
@@ -554,7 +581,7 @@ pub async fn sign_in(
         )),
         Err(e) => {
             let mut tx = state.db.scoped(scope).await?;
-            servers::delete(&mut tx, scope, server.id).await?;
+            servers::delete(&mut tx, scope, "user", server.id).await?;
             tx.commit().await.map_err(db_err)?;
             Err(e.into())
         }
@@ -592,6 +619,7 @@ pub(crate) async fn finish_sign_in(
     let linked: Result<(), Error> = async {
         let mut tx = state.db.scoped(scope).await?;
         servers::use_oauth(&mut tx, scope, id, c.connection_id).await?;
+        bragnan_notify::follow::settled(&mut tx, &servers::told(id)).await?;
         tx.commit().await.map_err(db_err)
     }
     .await;
@@ -605,6 +633,48 @@ pub(crate) async fn finish_sign_in(
         Ok(s) => Err(s.status),
         Err(_) => Err("unreachable".into()),
     }
+}
+
+#[derive(Deserialize, ToSchema)]
+#[schema(as = McpServerApproval)]
+pub struct ApproveBody {
+    /// Sent to the server as `Authorization: Bearer …`, for one that asks for a token.
+    pub token: Option<String>,
+}
+
+/// Connects a server the assistant proposed: reached now for the first time, then kept with its tools. One
+/// that asks to sign in answers `sign_in_required` (field `url`): the sign-in approves it.
+#[utoipa::path(post, operation_id = "approveMcpServer", path = "/api/v1/mcp/servers/{id}/approve", tag = "mcp",
+    params(("id" = Uuid, Path)), request_body = ApproveBody,
+    responses((status = 200, body = McpServerDto), (status = 404, body = Problem), (status = 409, body = Problem),
+        (status = 422, body = Problem), (status = 429, body = Problem)))]
+pub async fn approve(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Json(body): Json<ApproveBody>,
+) -> ApiResult<Json<McpServerDto>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let proposed = servers::get(&mut tx, id).await?;
+    tx.commit().await.map_err(db_err)?;
+    let (Some(_), Some(url)) = (&proposed.proposal, proposed.url.as_deref()) else {
+        return Err(servers::decided().into());
+    };
+    let token = body.token.as_deref().map(str::trim).filter(|t| !t.is_empty());
+    servers::validate(&New {
+        name: &proposed.name,
+        url,
+        token,
+    })?;
+    limit(&state, &ctx)?;
+    let (info, tools, offered) = first_check(&state, url, token).await?;
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    servers::approve(&mut tx, &state.envelope, ctx.scope(), id, token, &info, &tools).await?;
+    servers::offer_sign_in(&mut tx, id, offered).await?;
+    let server = servers::get(&mut tx, id).await?;
+    bragnan_notify::follow::settled(&mut tx, &servers::told(id)).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(dto(server)))
 }
 
 #[utoipa::path(post, operation_id = "acceptMcpTools", path = "/api/v1/mcp/servers/{id}/accept", tag = "mcp",
@@ -630,7 +700,9 @@ pub async fn delete(
 ) -> ApiResult<StatusCode> {
     let mut tx = state.db.scoped(ctx.scope()).await?;
     let connection = servers::get(&mut tx, id).await?.oauth_connection_id;
-    servers::delete(&mut tx, ctx.scope(), id).await?;
+    servers::delete(&mut tx, ctx.scope(), "user", id).await?;
+    // Declining a server the assistant proposed is removing it: nothing is asked any more.
+    bragnan_notify::follow::settled(&mut tx, &servers::told(id)).await?;
     tx.commit().await.map_err(db_err)?;
     // Its sign-in is of no use any more: revoked at the service when it can.
     if let Some(c) = connection {
