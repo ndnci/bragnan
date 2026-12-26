@@ -9,8 +9,8 @@ import { useUi } from "@/lib/store";
 
 /** One turn of the hand, opening or closing (milliseconds). */
 const TURN_MS = 380;
-/** Room one item needs on the circle, with its label (pixels; below 640 px wide, smaller items). */
-const ITEM = 80;
+/** Room one item needs on the circle: its 76 pixels and a gap (below 640 px wide, smaller items). */
+const ITEM = 78;
 const ITEM_SMALL = 58;
 
 /**
