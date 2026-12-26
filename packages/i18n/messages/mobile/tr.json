@@ -306,6 +306,21 @@
     "refusedKey": "API bu anahtarı reddetti.",
     "notReached": "Bağlanılamadı. Site nedenini söylüyor ve düzeltmenize izin veriyor."
   },
+  "mcp": {
+    "title": "{name} araçlarına bağlanmak ister misiniz?",
+    "address": "Adres: {url}",
+    "outside": "Asistanınız az önce dışarıdan bir şey okudu, örneğin bir web sayfası. Bağlanmadan önce bunun hizmetin kendi adresi olduğundan emin olun.",
+    "token": "Erişim jetonu",
+    "tokenKept": "Denenir, ardından şifrelenmiş olarak saklanır. Asistan onu asla görmez.",
+    "connect": "Bağlanın",
+    "decline": "Reddedin",
+    "onSite": "Sitede açın",
+    "connected": "{name} bağlandı",
+    "declined": "Bu sunucu reddedildi veya sonradan kaldırıldı.",
+    "signIn": "Bu sunucu sizden oturum açmanızı istiyor: az önce açılan sitede bağlayın.",
+    "refusedToken": "Sunucu bu jetonu reddetti.",
+    "notReached": "Bağlanılamadı. Site nedenini söylüyor."
+  },
   "approval": {
     "title": "İzin ver: {title}?",
     "allow": "İzin Ver",

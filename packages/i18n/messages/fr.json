@@ -1790,7 +1790,8 @@
       "backup_no_room": "Le disque a trop peu d’espace libre pour restaurer cette sauvegarde en toute sécurité.",
       "private": "Une conversation privée n’est pas partagée : rien de ce qu’elle contient n’est destiné à rester.",
       "no_answer": "Il n’y a pas encore de réponse à partager.",
-      "too_many_links": "Vous avez déjà de nombreux liens. Arrêtez d’abord celui dont vous n’avez plus besoin."
+      "too_many_links": "Vous avez déjà de nombreux liens. Arrêtez d’abord celui dont vous n’avez plus besoin.",
+      "already_connected": "Ce serveur est déjà connecté."
     },
     "payload_too_large": "C’est plus volumineux que la limite autorisée.",
     "demo": "Pas disponible dans la démo : sur votre propre Bragnan, ça marche."
@@ -3895,6 +3896,15 @@
     "scanInfo": {
       "infected": "Une analyse antivirus a signalé ce fichier : impossible de l’ouvrir, de le télécharger ou de le partager.",
       "pending": "Le fichier passe une analyse antivirus."
+    },
+    "office": {
+      "sheets": "Feuilles",
+      "page": "Aperçu de {name}",
+      "rows": "Les {shown} premières lignes sur {total} sont affichées. Téléchargez le fichier pour toutes les voir.",
+      "failed": "Ce fichier ne peut pas être affiché ici. Téléchargez-le pour l’ouvrir.",
+      "approximate": "Cet aperçu est proche du fichier, mais pas exact : les polices et les sauts de page peuvent différer dans Word, Excel ou PowerPoint.",
+      "loading": "Lecture du fichier…",
+      "empty": "Cette feuille est vide."
     }
   },
   "storage": {
@@ -7521,7 +7531,9 @@
       "required": "Ce serveur vous demande de vous connecter. Vous irez sur sa page de connexion puis reviendrez ici.",
       "button": "Se connecter",
       "again": "Se reconnecter",
-      "needed": "Ce serveur demande que vous vous connectiez."
+      "needed": "Ce serveur demande que vous vous connectiez.",
+      "offered": "Ce serveur fonctionne sans compte. Connectez-vous pour utiliser les outils qui en nécessitent un, comme ceux concernant votre propre compte.",
+      "later": "Plus tard"
     },
     "kind": "Type de serveur",
     "kindHttp": "Adresse",
@@ -7564,7 +7576,18 @@
     "programInfo": "Ce serveur est un programme exécuté ici, dans le bac à sable, et non une adresse sur le web.",
     "internetInfo": "Ce programme peut accéder aux sites que l’administrateur autorise.",
     "envMax": "Un programme peut avoir {$programVariables} variables au maximum.",
-    "networkOff": "Un administrateur a désactivé l’accès à internet des programmes."
+    "networkOff": "Un administrateur a désactivé l’accès à internet des programmes.",
+    "proposed": {
+      "title": "En attente de votre décision",
+      "intro": "Votre assistant vous propose ces serveurs. Rien ne leur est envoyé avant que vous ne les connectiez.",
+      "connect": "Connecter",
+      "decline": "Refuser",
+      "connected": "{name} est connecté",
+      "declined": "Ce serveur a été refusé ou supprimé depuis.",
+      "open": "Ouvrir",
+      "outside": "Votre assistant vient de lire quelque chose à l’extérieur, comme une page web. Assurez-vous qu’il s’agit de l’adresse propre du service avant de le connecter.",
+      "token": "Jeton d’accès de {name}"
+    }
   },
   "oauth": {
     "title": "Comptes connectés",
@@ -10039,6 +10062,7 @@
       "mail_send": "Envoyer un e-mail",
       "read_file": "Lire un fichier dans Fichiers",
       "write_file": "Écrire un fichier texte dans Fichiers",
+      "write_office_file": "Écrire un fichier Word, Excel ou PowerPoint",
       "recall": "Chercher dans la mémoire",
       "remember": "Retenir quelque chose",
       "run_code": "Exécuter du code",
@@ -10071,6 +10095,11 @@
       "api_connect": "Proposer une API à connecter",
       "api_update": "Modifier une API connectée",
       "api_remove": "Supprimer une API connectée",
+      "list_mcp_servers": "Lister les serveurs MCP",
+      "connect_mcp_server": "Proposer un serveur MCP à connecter",
+      "update_mcp_server": "Modifier un serveur MCP",
+      "check_mcp_server": "Vérifier un serveur MCP",
+      "remove_mcp_server": "Supprimer un serveur MCP",
       "workshop_files": "Fichiers de l’atelier",
       "workshop_install": "Installer un logiciel dans l’atelier",
       "workshop_manage": "Gérer l’atelier",
@@ -10167,6 +10196,7 @@
       "mail_send": "Envoie un e-mail depuis votre compte, après votre accord.",
       "read_file": "Lit le texte d’un de vos fichiers.",
       "write_file": "Écrit un fichier texte dans vos Fichiers, ou en modifie un.",
+      "write_office_file": "Écrit un fichier Word, Excel ou PowerPoint dans vos Fichiers.",
       "recall": "Cherche dans ses souvenirs et dans vos documents.",
       "remember": "Retient un fait, une préférence ou une décision sur vous ou vos proches.",
       "run_code": "Exécute un petit programme pour calculer ou convertir, isolé et hors ligne.",
@@ -10199,6 +10229,11 @@
       "api_connect": "Prépare la connexion avec un nouveau service, pour que vous l’approuviez.",
       "api_update": "Renomme une connexion, l’active ou la désactive, ou propose une autre adresse pour celle-ci.",
       "api_remove": "Oublie un service que vous avez connecté.",
+      "list_mcp_servers": "Indique quels serveurs MCP sont connectés et si chacun fonctionne.",
+      "connect_mcp_server": "Prépare la connexion avec un service qui parle MCP, pour que vous l’approuviez.",
+      "update_mcp_server": "Renomme un serveur MCP, ou l’active ou le désactive.",
+      "check_mcp_server": "Contacte à nouveau un serveur MCP et indique s’il fonctionne.",
+      "remove_mcp_server": "Oublie un serveur MCP que vous avez connecté.",
       "workshop_files": "Copie des fichiers entre vos Fichiers et votre atelier.",
       "workshop_install": "Installe un logiciel dans votre atelier, où il reste.",
       "workshop_manage": "Affiche ce qui est installé dans votre atelier, désinstalle, sauvegarde ou restaure.",
@@ -10295,6 +10330,7 @@
       "mail_send": "Envoie un nouvel email ou une réponse depuis un de vos comptes de messagerie. Vous voyez chaque message et l’approuvez avant son envoi.",
       "read_file": "Lit le texte d’un fichier joint à votre message ou conservé dans vos Fichiers, en plusieurs parties lorsqu’il est long : fichiers texte, et texte des fichiers PDF, Word, Excel et PowerPoint ainsi que des e-mails, extrait sur ce serveur dans un processus qui lui est propre. Les pages scannées et les photos de texte (PNG, JPEG, WebP) n’ont pas de texte à extraire : un modèle qui voit des images, l’un des vôtres, écrit ce qu’elles disent, {$scanPages} pages au maximum, sauf si l’administrateur l’a désactivé.",
       "write_file": "Écrit un fichier texte dans vos Fichiers (notes, Markdown, code, CSV, réglages), ou en modifie un qui s’y trouve, en entier ou par passages. Chaque modification est une nouvelle version : la précédente est conservée et vous pouvez y revenir dans Fichiers. Il ne modifie jamais un fichier que vous avez partagé par un lien, un fichier dans la corbeille, ou un fichier qui a changé depuis sa lecture. Pas pour les PDF, documents bureautiques ou images.",
+      "write_office_file": "Écrit un document Word, un classeur Excel ou une présentation PowerPoint dans vos Fichiers, sur ce serveur : rien n’est envoyé ailleurs. Ses graphiques et formules peuvent être modifiés ultérieurement. Il utilise uniquement les images de vos Fichiers et refuse les formules qui accéderaient à un site web, un autre fichier ou un programme. Il ne réécrit qu’un fichier qu’il a lui-même écrit, en tant que nouvelle version : aucun de vos fichiers n’est jamais écrasé.",
       "recall": "Cherche dans ce que Bragnan a retenu de vous et dans les documents que vous lui avez confiés, pour répondre avec ce que vous avez déjà dit. Chaque résultat vient avec sa source.",
       "remember": "Retient un fait durable, une préférence, une décision ou une façon de faire, à propos de vous ou de personnes que vous connaissez. Une nouvelle valeur remplace l’ancienne, comme une nouvelle ville. Les mots de passe, numéros de carte et autres secrets n’y sont jamais gardés, et vous pouvez tout corriger ou effacer dans Mémoire.",
       "run_code": "Exécute un petit programme (Python, Node.js ou Bash) pour calculer, convertir ou analyser des données. Il est isolé : pas d’internet, aucun accès à vos fichiers sauf ceux qui lui sont confiés, et rien n’est gardé ensuite.",
@@ -10327,6 +10363,11 @@
       "api_connect": "Enregistre l’adresse d’un service et comment s’y connecter, puis laisse la décision dans Mon Bragnan, API. Rien n’est contacté et aucune clé n’est utilisée avant votre approbation. Vous choisissez vous-même la clé ; l’assistant ne la demande jamais dans la conversation.",
       "api_update": "Renomme une connexion, la désactive ou la réactive, ou note ce que le service peut faire. Une autre adresse, une autre méthode de connexion ou le droit de modifier des choses n’est qu’une proposition : elle vous attend dans Mon Bragnan, API.",
       "api_remove": "Supprime la connexion avec un service, après vous avoir demandé. La clé reste dans votre coffre, et rien n’est supprimé chez le service lui-même.",
+      "list_mcp_servers": "Liste les serveurs MCP que vous avez connectés, si chacun fonctionne et combien de ses outils l’assistant possède. Il n’en contacte aucun.",
+      "connect_mcp_server": "Note l’adresse d’un serveur et pourquoi il serait utile, puis vous laisse la décision, sous la réponse ou dans Mon Bragnan, serveurs MCP. Rien n’y est envoyé avant que vous ne le connectiez. Vous vous connectez vous-même au service ou saisissez vous-même son jeton ; l’assistant ne le voit jamais.",
+      "update_mcp_server": "Renomme un serveur que vous avez connecté, ou le désactive ou le réactive. Il ne peut pas modifier son adresse, son jeton ni quels outils sont utilisés.",
+      "check_mcp_server": "Contacte un serveur que vous avez connecté avec l’identifiant que vous lui avez donné, et note s’il fonctionne. Si le serveur a modifié ses outils, les nouveaux attendent que vous les acceptiez.",
+      "remove_mcp_server": "Supprime un serveur que vous avez connecté, après vous avoir demandé, avec son jeton ou son identifiant. Rien n’est supprimé sur le service lui-même.",
       "workshop_files": "Copie un de vos fichiers dans votre atelier pour que les logiciels qui s’y trouvent puissent travailler dessus, enregistre un résultat de l’atelier dans vos Fichiers, ou liste le contenu de l’atelier. Vos Fichiers ne sont jamais ouverts à l’atelier dans leur ensemble : chaque fichier est copié par son nom, jusqu’à {$workshopCopyMb} Mo. Il ne demande pas votre accord au préalable.",
       "workshop_install": "Installe des outils et bibliothèques depuis PyPI (Python), npm (Node.js) ou conda-forge (programmes comme ffmpeg ou pandoc) dans votre atelier, où ils restent pour la prochaine fois. Il demande votre accord au préalable, avec les noms exacts : n’importe qui peut publier un paquet dans ces dépôts. Rien n’est installé sur le serveur lui-même, rien ne s’exécute en tant qu’administrateur, et l’installation n’accède qu’à ces dépôts. L’atelier est sauvegardé avant, pour pouvoir revenir en arrière.",
       "workshop_manage": "Affiche ce qui est installé dans votre atelier et l’espace qu’il occupe, désinstalle un logiciel et sauvegarde l’atelier (les trois dernières sauvegardes sont conservées) sans demander. La restauration de l’état antérieur demande votre accord : ce qui a été fait depuis est perdu. La vidange de l’atelier demande votre accord à chaque fois : tout ce qu’il contient est définitivement supprimé, y compris ses copies sauvegardées.",
@@ -11234,6 +11275,12 @@
         "about": "Les pages scannées et les photos de texte n’ont pas de texte dans le fichier : un modèle qui voit des images retranscrit ce qu’elles disent, page par page. C’est un modèle que chaque personne possède déjà, sur ce serveur ou chez un fournisseur, et il compte dans leurs limites de dépenses.",
         "value_on": "Activé : les scans et photos sont lus",
         "value_off": "Désactivé : seuls les documents contenant du texte sont lus"
+      },
+      "feature_office_files": {
+        "name": "Fichiers Word, Excel et PowerPoint",
+        "about": "Bragnan écrit des documents Word, des classeurs Excel et des présentations PowerPoint dans les Fichiers de la personne qui le demande, sur ce serveur et sans bac à sable. Désactivée, les fichiers déjà écrits restent et sont toujours affichés dans les Fichiers.",
+        "value_on": "Activé : les utilisateurs peuvent en demander",
+        "value_off": "Désactivé : Bragnan écrit uniquement des fichiers texte"
       },
       "home_layout": {
         "name": "Disposition de l’écran d’accueil",

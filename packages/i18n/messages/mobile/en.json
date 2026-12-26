@@ -306,6 +306,21 @@
     "refusedKey": "The API refused this key.",
     "notReached": "It could not be connected. The site says why, and lets you correct it."
   },
+  "mcp": {
+    "title": "Connect the tools of {name}?",
+    "address": "Address: {url}",
+    "outside": "Your assistant had just read something from outside, such as a web page. Make sure this is the service's own address before you connect it.",
+    "token": "Access token",
+    "tokenKept": "It is tried, then kept encrypted. The assistant never sees it.",
+    "connect": "Connect",
+    "decline": "Decline",
+    "onSite": "Open on the site",
+    "connected": "{name} is connected",
+    "declined": "This server was declined, or removed since.",
+    "signIn": "This server asks you to sign in: connect it on the site, which has just opened.",
+    "refusedToken": "The server refused this token.",
+    "notReached": "It could not be connected. The site says why."
+  },
   "approval": {
     "title": "Allow: {title}?",
     "allow": "Allow",

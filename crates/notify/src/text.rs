@@ -186,6 +186,8 @@ pub struct Texts {
     /// `{name}`: a web API the assistant proposes to connect waits for the person's decision (ADR-0089).
     pub api_title: &'static str,
     pub api_body: &'static str,
+    /// The same of an MCP server, with `api_title` (ADR-0185).
+    pub mcp_body: &'static str,
     /// `{name}`: a program the assistant wrote for an automation waits for approval (ADR-0066).
     pub script_title: &'static str,
     pub script_body: &'static str,

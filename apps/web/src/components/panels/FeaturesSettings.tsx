@@ -5,6 +5,7 @@ import {
   IconApi,
   IconBulb,
   IconEar,
+  IconFileTypePpt,
   IconHammer,
   IconLink,
   IconPlayerPlay,
@@ -42,6 +43,7 @@ const ICONS: Record<string, Icon> = {
   answer_links: IconLink,
   morning_brief: IconSunrise,
   read_scans: IconScan,
+  office_files: IconFileTypePpt,
   outside_media: IconPlayerPlay,
 };
 

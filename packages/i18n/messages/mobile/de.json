@@ -306,6 +306,21 @@
     "refusedKey": "Die API hat diesen Schlüssel abgelehnt.",
     "notReached": "Es konnte keine Verbindung hergestellt werden. Die Website erklärt warum und ermöglicht dir die Korrektur."
   },
+  "mcp": {
+    "title": "Die Tools von {name} verbinden?",
+    "address": "Adresse: {url}",
+    "outside": "Dein Assistent hat gerade etwas von außen gelesen, z. B. eine Webseite. Stelle sicher, dass dies die eigene Adresse des Dienstes ist, bevor du ihn verbindest.",
+    "token": "Zugriffstoken",
+    "tokenKept": "Es wird versucht, dann verschlüsselt aufbewahrt. Der Assistent sieht es nie.",
+    "connect": "Verbinden",
+    "decline": "Ablehnen",
+    "onSite": "Auf der Website öffnen",
+    "connected": "{name} ist verbunden",
+    "declined": "Dieser Server wurde abgelehnt oder inzwischen entfernt.",
+    "signIn": "Dieser Server bittet dich, dich anzumelden: Verbinde ihn auf der Website, die gerade geöffnet wurde.",
+    "refusedToken": "Der Server hat dieses Token abgelehnt.",
+    "notReached": "Es konnte nicht verbunden werden. Die Website sagt warum."
+  },
   "approval": {
     "title": "Erlauben: {title}?",
     "allow": "Erlauben",

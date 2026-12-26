@@ -306,6 +306,21 @@
     "refusedKey": "API:et vägrade denna nyckel.",
     "notReached": "Det gick inte att ansluta. Webbplatsen anger varför och låter dig korrigera det."
   },
+  "mcp": {
+    "title": "Anslut verktygen för {name}?",
+    "address": "Adress: {url}",
+    "outside": "Din assistent har precis läst något utifrån, till exempel en webbsida. Se till att detta är tjänstens egen adress innan du ansluter den.",
+    "token": "Åtkomsttoken",
+    "tokenKept": "Den testas och förvaras sedan krypterad. Assistenten ser den aldrig.",
+    "connect": "Anslut",
+    "decline": "Avböj",
+    "onSite": "Öppna på webbplatsen",
+    "connected": "{name} är ansluten",
+    "declined": "Denna server avböjdes eller har tagits bort sedan dess.",
+    "signIn": "Denna server ber dig logga in: anslut den på webbplatsen, som precis har öppnats.",
+    "refusedToken": "Servern avvisade denna token.",
+    "notReached": "Den kunde inte anslutas. Webbplatsen anger varför."
+  },
   "approval": {
     "title": "Tillåt: {title}?",
     "allow": "Tillåt",

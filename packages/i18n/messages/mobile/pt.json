@@ -306,6 +306,21 @@
     "refusedKey": "A API recusou esta chave.",
     "notReached": "Não foi possível ligar. O site informa o motivo e permite que o corrija."
   },
+  "mcp": {
+    "title": "Ligar as ferramentas de {name}?",
+    "address": "Endereço: {url}",
+    "outside": "O seu assistente acabou de ler algo de fora, como uma página da web. Certifique-se de que este é o endereço do próprio serviço antes de o ligar.",
+    "token": "Token de acesso",
+    "tokenKept": "Ele é testado e mantido encriptado. O assistente nunca o vê.",
+    "connect": "Ligar",
+    "decline": "Recusar",
+    "onSite": "Abrir no site",
+    "connected": "{name} está ligado",
+    "declined": "Este servidor foi recusado ou removido desde então.",
+    "signIn": "Este servidor pede que faça login: ligue-o no site, que acabou de abrir.",
+    "refusedToken": "O servidor recusou este token.",
+    "notReached": "Não foi possível ligar. O site informa o motivo."
+  },
   "approval": {
     "title": "Permitir: {title}?",
     "allow": "Permitir",
