@@ -227,10 +227,7 @@ function Topics({ places }: { places: ChatPlace[] }) {
                 value={p.context_id ?? FOUND}
                 data={data}
                 onChange={(v) =>
-                  update.mutate(
-                    { id: p.id, context_id: v === FOUND ? null : v },
-                    { onError: notify.error },
-                  )
+                  update.mutate({ id: p.id, context_id: v === FOUND ? null : v }, { onError: notify.error })
                 }
               />
             </li>
