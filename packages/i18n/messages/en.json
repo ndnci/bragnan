@@ -1907,7 +1907,11 @@
         "first_click": "First, click on",
         "first_type": "First, write",
         "first_keys": "First, press these keys",
-        "first_scroll": "First, scroll"
+        "first_scroll": "First, scroll",
+        "server": "Server",
+        "folder_to_bring": "Folder to bring",
+        "command": "Command",
+        "command_input": "What the command receives"
       },
       "oneByOne": "Answer one by one",
       "together": "Answer all at once ({count})",
@@ -8606,7 +8610,8 @@
       "khoj": "Khoj",
       "goose": "Goose",
       "jan": "Jan",
-      "chatbox": "Chatbox"
+      "chatbox": "Chatbox",
+      "other": "Another assistant"
     },
     "status": {
       "previewed": "Waiting for you",
@@ -8697,6 +8702,11 @@
         "hint": "It is still in the original archive.",
         "gone": "The original archive was deleted: upload it again to import this.",
         "run": "Import it now"
+      },
+      "keys": {
+        "choose": "Choose the keys to keep",
+        "keep": "Keep these keys",
+        "none": "Tick at least one key."
       }
     },
     "outcomes": {
@@ -8844,7 +8854,8 @@
         "zeroclaw": "ZeroClaw (~/.zeroclaw)",
         "nullclaw": "NullClaw (~/.nullclaw)",
         "picoclaw": "PicoClaw (~/.picoclaw)",
-        "path": "Another folder"
+        "path": "Another folder",
+        "unknown": "I do not know, or another assistant"
       },
       "path": "Folder",
       "pathHint": "Absolute, or from the home directory (~/…).",
@@ -8855,7 +8866,8 @@
         "title": "Allow this key on the server",
         "intro": "Add this line, as one line, to ~/.ssh/authorized_keys of {user} on the server.",
         "until": "Valid until {time}",
-        "restricted": "The line lets this key do one thing: archive this folder. No terminal, no forwarding, and the server refuses it after the date above. Remove the line once the import is done."
+        "restricted": "The line lets this key do one thing: archive this folder. No terminal, no forwarding, and the server refuses it after the date above. Remove the line once the import is done.",
+        "open": "This line lets Bragnan run commands as {user} until the date above. No terminal, no forwarding. Remove the line once it is done."
       },
       "copy": "Copy",
       "copied": "Copied",
@@ -8883,8 +8895,53 @@
         "remote_failed": "The folder could not be archived on the server. Check that it exists and that this account can read it.",
         "too_large": "The folder is larger than this instance accepts.",
         "timeout": "Fetching the folder took too long.",
-        "not_waiting": "This import no longer waits for its folder. Start again."
-      }
+        "not_waiting": "This import no longer waits for its folder. Start again.",
+        "one_at_a_time": "Bragnan already takes care of a server. Wait until it is done, or stop it."
+      },
+      "way": {
+        "title": "Who does the work",
+        "simple": {
+          "name": "I know where it is",
+          "about": "The server archives the folder you name, and nothing else. You see what is in it before anything is imported."
+        },
+        "assistant": {
+          "name": "Ask Bragnan to take care of it",
+          "about": "Bragnan looks at the server, finds the assistant, brings what it has, checks that nothing is missing, then offers to pause it."
+        }
+      },
+      "freedom": {
+        "title": "What Bragnan may change on that server",
+        "ask": {
+          "name": "Ask me before changing anything",
+          "about": "Looking and bringing go on without you. Each command that does more is shown to you whole, and waits for your answer.",
+          "care": "Do this only on a server of yours. For one day at most, this key lets Bragnan run commands there, as the account you name."
+        },
+        "alone": {
+          "name": "Do the simple things alone",
+          "about": "Pausing the old assistant, starting it again, its own export, a new folder or a copy that replaces nothing go without asking. Anything else still waits for your answer.",
+          "care": "Do this only on a server of yours. For one day at most, this key lets Bragnan run commands there, as the account you name, and it may pause the old assistant without asking you."
+        }
+      },
+      "start": {
+        "title": "Let Bragnan start",
+        "reading": "Bragnan takes care of {where}",
+        "go": "Start",
+        "offer": "Ask Bragnan to take care of it",
+        "intro": {
+          "ask": "A conversation opens, where you see each step. Bragnan asks you before it changes anything on the server, and before it pauses the old assistant. It has no reason to delete anything there: say no if it asks.",
+          "alone": "A conversation opens, where you see each step. Bragnan pauses, starts again and exports the old assistant without asking; anything else waits for your answer. It has no reason to delete anything there: say no if it asks."
+        },
+        "ask": "Move me in from the assistant on my server {host}, in {path}: look at what it has, bring it here, check that nothing is missing, then tell me what is left to do.",
+        "askUnknown": "Move me in from the assistant on my server {host}: find it, look at what it has, bring it here, check that nothing is missing, then tell me what is left to do."
+      },
+      "working": {
+        "title": "Bragnan is taking care of {where}",
+        "about": "Its key is deleted when it is done, when you stop it, or after a day.",
+        "open": "Open the conversation",
+        "stop": "Stop and delete the key",
+        "stopConfirm": "Bragnan can no longer reach this server. What it already brought stays here, and what it changed there stays as it is."
+      },
+      "noPasswordAssistant": "The key works for one day, and is deleted as soon as Bragnan is done. No password is asked for."
     },
     "statusInfo": {
       "previewed": "The archive was read. Nothing is imported until you choose what to keep.",
@@ -10548,6 +10605,10 @@
       "app_page_apis": "See the APIs an app needs",
       "app_page_connect": "Connect an app to an API",
       "delete_requests": "Delete requests",
+      "old_server_look": "Look at the old server",
+      "old_server_change": "Change something on the old server",
+      "old_server_fetch": "Bring a folder from the old server",
+      "old_server_leave": "Leave the old server",
       "list_tables": "Look at the tables",
       "find_rows": "Find rows in a table",
       "save_rows": "Write rows in a table",
@@ -10687,6 +10748,10 @@
       "app_page_apis": "Looks at which APIs your apps need, and which of your connections fit.",
       "app_page_connect": "Chooses which of your API connections an app goes through.",
       "delete_requests": "Deletes past requests you choose, with their answers.",
+      "old_server_look": "Runs a command that only reads on the server you move in from.",
+      "old_server_change": "Runs any other command on the server you move in from, after your answer.",
+      "old_server_fetch": "Brings the folder of your old assistant and imports it, except its keys.",
+      "old_server_leave": "Deletes the key of the server you move in from.",
       "list_tables": "Reads the list of your tables and their columns.",
       "find_rows": "Finds rows of a table, counts them and adds them up.",
       "save_rows": "Adds rows to a table or changes them, without adding one twice.",
@@ -10826,6 +10891,10 @@
       "app_page_apis": "Lists the APIs that the pages of your installed apps read or send to, with what they ask of them, and your connections to the same APIs. It never sees your keys, and changes nothing.",
       "app_page_connect": "Sets an installed app up with one of your own connections, only to the API that app was made for. You approve it first unless you decided otherwise; your key stays in your vault, and you can choose another connection on the screen of the app.",
       "delete_requests": "Deletes the requests you ask it to delete, for example the copies of one you sent several times, each with its answer and its steps. This is for good, and it shows you the list first. What they made, such as files or tasks, and your memories stay. It cannot delete the request it is answering, nor one that is still at work.",
+      "old_server_look": "Lists folders, reads files and logs, and asks the services and the old assistant how they are, on the server whose key you gave in Import. Only commands of a closed list, that read and change nothing. Files that hold keys and passwords are never read, and what looks like one in an answer is hidden. It is there in the conversation you started from Import only, until its key is deleted, after a day at most.",
+      "old_server_change": "Runs a command that is not on the list of those that only read: pausing the old assistant, starting it again, its export, or anything else. You read the whole command first, and each one waits for your answer, unless you let Bragnan pause, start again, export and copy by itself when you made the key. What it does over there cannot be undone from Bragnan. At most {$oldServerCommands} commands are run on one server.",
+      "old_server_fetch": "Archives a folder of the old server, brings it here over SSH and imports it: memories, conversations, skills, files, tasks, and automations, which stay paused. The keys and passwords found wait for you on the screen of the import. Everything it brought can be taken away again, whole, from that screen.",
+      "old_server_leave": "Ends the work on the old server and deletes its key from Bragnan. Nothing can be reached there any more, unless you make another key in Import.",
       "list_tables": "Reads the names of your tables and of those shared in your spaces, how many rows they have, and the columns of one. It changes nothing.",
       "find_rows": "Finds rows of one of your tables with conditions, words and an order, or counts them and adds up their numbers. It reads your tables and those shared in your spaces, and changes nothing.",
       "save_rows": "Adds rows to one of your tables, or changes those that are there: all of them, or none if one is wrong. A row that is already there is changed instead of being added again. Each change stays in the history of the row, with the request that made it. In a shared space, the others see it. A password or a key is refused.",
@@ -11740,6 +11809,12 @@
         "about": "Each person may ask for a summary of their day, at the time they choose. Nothing is sent to someone who did not turn it on.",
         "value_on": "On: each person can turn on their own in My Bragnan, Morning brief",
         "value_off": "Off: nobody receives one, and those set up wait"
+      },
+      "feature_import_assistant": {
+        "name": "Moving in with the help of the assistant",
+        "about": "In Import, a person may let Bragnan take care of the server of their old assistant, over SSH, with a key that lasts a day. It asks them before it changes anything there, unless they let it do the simple things alone. Fetching a folder over SSH stays possible either way.",
+        "value_on": "On: offered in Import",
+        "value_off": "Off: a folder can still be fetched"
       },
       "feature_tables": {
         "name": "Tables",

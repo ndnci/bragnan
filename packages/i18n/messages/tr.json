@@ -1907,7 +1907,11 @@
         "first_click": "İlk olarak, tıklayın",
         "first_type": "İlk olarak, yazın",
         "first_keys": "İlk olarak, bu tuşlara basın",
-        "first_scroll": "İlk olarak, kaydırın"
+        "first_scroll": "İlk olarak, kaydırın",
+        "server": "Sunucu",
+        "folder_to_bring": "Getirilecek klasör",
+        "command": "Komut",
+        "command_input": "Komutun aldığı girdi"
       },
       "oneByOne": "Tek tek yanıtla",
       "together": "Hepsini bir kerede yanıtla ({count})",
@@ -8606,7 +8610,8 @@
       "khoj": "Khoj",
       "goose": "Goose",
       "jan": "Jan",
-      "chatbox": "Chatbox"
+      "chatbox": "Chatbox",
+      "other": "Başka bir asistan"
     },
     "status": {
       "previewed": "Sizi bekliyor",
@@ -8697,6 +8702,11 @@
         "hint": "Hâlâ orijinal arşivde.",
         "gone": "Orijinal arşiv silindi: bunu içe aktarmak için tekrar yükleyin.",
         "run": "Şimdi içe aktar"
+      },
+      "keys": {
+        "choose": "Saklanacak anahtarları seçin",
+        "keep": "Bu anahtarları sakla",
+        "none": "En az bir anahtar işaretleyin."
       }
     },
     "outcomes": {
@@ -8844,7 +8854,8 @@
         "zeroclaw": "ZeroClaw (~/.zeroclaw)",
         "nullclaw": "NullClaw (~/.nullclaw)",
         "picoclaw": "PicoClaw (~/.picoclaw)",
-        "path": "Başka bir klasör"
+        "path": "Başka bir klasör",
+        "unknown": "Bilmiyorum veya başka bir asistan"
       },
       "path": "Klasör",
       "pathHint": "Mutlak veya ana dizinden (~/…).",
@@ -8855,7 +8866,8 @@
         "title": "Bu anahtara sunucuda izin ver",
         "intro": "Sunucudaki {user} kullanıcısının ~/.ssh/authorized_keys dosyasına bu satırı tek satır olarak ekleyin.",
         "until": "{time} tarihine kadar geçerli",
-        "restricted": "Satır, bu anahtarın tek bir şey yapmasına izin verir: bu klasörü arşivleme. Terminal yok, yönlendirme yok ve sunucu yukarıdaki tarihten sonra bunu reddeder. İçe aktarma tamamlandıktan sonra satırı kaldırın."
+        "restricted": "Satır, bu anahtarın tek bir şey yapmasına izin verir: bu klasörü arşivleme. Terminal yok, yönlendirme yok ve sunucu yukarıdaki tarihten sonra bunu reddeder. İçe aktarma tamamlandıktan sonra satırı kaldırın.",
+        "open": "Bu satır, Bragnan'ın yukarıdaki tarihe kadar {user} olarak komut çalıştırmasına izin verir. Terminal yok, yönlendirme yok. İş bittiğinde satırı kaldırın."
       },
       "copy": "Kopyala",
       "copied": "Kopyalandı",
@@ -8883,8 +8895,53 @@
         "remote_failed": "Klasör sunucuda arşivlenemedi. Var olduğunu ve bu hesabın onu okuyabildiğini kontrol edin.",
         "too_large": "Klasör, bu örneğin kabul ettiğinden daha büyük.",
         "timeout": "Klasörü getirmek çok uzun sürdü.",
-        "not_waiting": "Bu içe aktarma artık klasörünü beklemiyor. Yeniden başlatın."
-      }
+        "not_waiting": "Bu içe aktarma artık klasörünü beklemiyor. Yeniden başlatın.",
+        "one_at_a_time": "Bragnan zaten bir sunucuyla ilgileniyor. İş bitene kadar bekleyin veya durdurun."
+      },
+      "way": {
+        "title": "İşi kim yapıyor",
+        "simple": {
+          "name": "Nerede olduğunu biliyorum",
+          "about": "Sunucu, adını verdiğiniz klasörü arşivler ve başka hiçbir şey yapmaz. Hiçbir şey içe aktarılmadan önce içinde ne olduğunu görürsünüz."
+        },
+        "assistant": {
+          "name": "Bragnan'ın halletmesini iste",
+          "about": "Bragnan sunucuya bakar, asistanı bulur, sahip olduklarını getirir, hiçbir şeyin eksik olmadığını kontrol eder, ardından duraklatmayı teklif eder."
+        }
+      },
+      "freedom": {
+        "title": "Bragnan'ın o sunucuda değiştirebilecekleri",
+        "ask": {
+          "name": "Bir şeyi değiştirmeden önce bana sor",
+          "about": "Bakma ve getirme işlemleri siz olmadan devam eder. Daha fazlasını yapan her komut size bütünüyle gösterilir ve yanıtınızı bekler.",
+          "care": "Bunu yalnızca kendi sunucunuzda yapın. En fazla bir günlüğüne, bu anahtar Bragnan'ın, adını verdiğiniz hesap olarak orada komut çalıştırmasına izin verir."
+        },
+        "alone": {
+          "name": "Basit şeyleri kendi başına yap",
+          "about": "Eski asistanı duraklatma, yeniden başlatma, kendi dışa aktarımı, yeni bir klasör veya hiçbir şeyin yerini almayan bir kopya sormadan yapılır. Bunun dışındaki her şey yine de yanıtınızı bekler.",
+          "care": "Bunu yalnızca kendi sunucunuzda yapın. En fazla bir günlüğüne, bu anahtar Bragnan'ın, adını verdiğiniz hesap olarak orada komut çalıştırmasına izin verir ve size sormadan eski asistanı duraklatabilir."
+        }
+      },
+      "start": {
+        "title": "Bragnan'ın başlamasına izin ver",
+        "reading": "Bragnan {where} ile ilgileniyor",
+        "go": "Başlat",
+        "offer": "Bragnan'ın halletmesini iste",
+        "intro": {
+          "ask": "Her adımı gördüğünüz bir konuşma açılır. Bragnan, sunucuda bir şey değiştirmeden ve eski asistanı duraklatmadan önce size sorar. Orada herhangi bir şeyi silmek için bir nedeni yoktur: sorarsa hayır deyin.",
+          "alone": "Her adımı gördüğünüz bir konuşma açılır. Bragnan, eski asistanı sormadan duraklatır, yeniden başlatır ve dışa aktarır; diğer her şey yanıtınızı bekler. Orada herhangi bir şeyi silmek için bir nedeni yoktur: sorarsa hayır deyin."
+        },
+        "ask": "Beni sunucum {host} üzerindeki asistanın {path} konumundan taşı: neye sahip olduğuna bak, buraya getir, hiçbir şeyin eksik olmadığını kontrol et, sonra bana yapılacakları söyle.",
+        "askUnknown": "Beni sunucum {host} üzerindeki asistandan taşı: onu bul, neye sahip olduğuna bak, buraya getir, hiçbir şeyin eksik olmadığını kontrol et, sonra bana yapılacakları söyle."
+      },
+      "working": {
+        "title": "Bragnan {where} ile ilgileniyor",
+        "about": "Anahtarı, iş bittiğinde, siz durdurduğunuzda veya bir gün sonra silinir.",
+        "open": "Konuşmayı aç",
+        "stop": "Durdur ve anahtarı sil",
+        "stopConfirm": "Bragnan artık bu sunucuya erişemez. Halihazırda getirdikleri burada kalır ve orada değiştirdikleri olduğu gibi kalır."
+      },
+      "noPasswordAssistant": "Anahtar bir gün geçerlidir ve Bragnan işini bitirir bitirmez silinir. Hiçbir parola istenmez."
     },
     "statusInfo": {
       "previewed": "Arşiv okundu. Ne tutacağınızı seçene kadar hiçbir şey içe aktarılmaz.",
@@ -10548,6 +10605,10 @@
       "app_page_apis": "Bir uygulamanın ihtiyaç duyduğu API'leri gör",
       "app_page_connect": "Bir uygulamayı bir API'ye bağla",
       "delete_requests": "İstekleri sil",
+      "old_server_look": "Eski sunucuya bak",
+      "old_server_change": "Eski sunucuda bir şeyi değiştir",
+      "old_server_fetch": "Eski sunucudan bir klasör getir",
+      "old_server_leave": "Eski sunucudan ayrılın",
       "list_tables": "Tablolara bakın",
       "find_rows": "Bir tablodaki satırları bulun",
       "save_rows": "Bir tabloya satır yazın",
@@ -10687,6 +10748,10 @@
       "app_page_apis": "Uygulamalarınızın hangi API'lere ihtiyaç duyduğunu ve hangi bağlantılarınızın uygun olduğunu inceler.",
       "app_page_connect": "Bir uygulamanın hangi API bağlantınızı kullanacağını seçer.",
       "delete_requests": "Seçtiğiniz geçmiş istekleri, yanıtlarıyla birlikte siler.",
+      "old_server_look": "Eski sunucunuzda yalnızca okuyan bir komut çalıştırır.",
+      "old_server_change": "Yanıtınızdan sonra, eski sunucunuzda başka herhangi bir komutu çalıştırır.",
+      "old_server_fetch": "Eski asistanınızın klasörünü getirir ve anahtarları hariç içe aktarır.",
+      "old_server_leave": "Eski sunucunuzun anahtarını siler.",
       "list_tables": "Tablolarınızın ve sütunlarının listesini okur.",
       "find_rows": "Bir tablonun satırlarını bulur, sayar ve toplar.",
       "save_rows": "Bir tabloya satır ekler veya onları değiştirir, aynı satırı iki kez eklemez.",
@@ -10826,6 +10891,10 @@
       "app_page_apis": "Yüklü uygulamalarınızın sayfalarının okuduğu veya gönderim yaptığı API'leri, onlardan ne istediklerini ve aynı API'lere olan bağlantılarınızı listeler. Anahtarlarınızı asla görmez ve hiçbir şeyi değiştirmez.",
       "app_page_connect": "Yüklü bir uygulamayı kendi bağlantılarınızdan biriyle, yalnızca o uygulamanın yapıldığı API için yapılandırır. Aksine karar vermediyseniz önce siz onaylarsınız; anahtarınız kasanızda kalır ve uygulamanın ekranında başka bir bağlantı seçebilirsiniz.",
       "delete_requests": "Silmek istediğiniz istekleri siler; örneğin, birkaç kez gönderdiğiniz bir isteğin kopyalarını, her birini yanıtı ve adımlarıyla birlikte. Bu kalıcıdır ve önce listeyi size gösterir. Oluşturdukları dosyalar veya görevler gibi şeyler ve anılarınız kalır. Yanıtlamakta olduğu isteği veya hâlâ çalışmakta olan bir isteği silemez.",
+      "old_server_look": "İçe Aktarma'da anahtarını verdiğiniz sunucuda klasörleri listeler, dosyaları ve günlükleri okur ve hizmetlere ve eski asistana nasıl olduklarını sorar. Yalnızca kapalı bir listedeki, okuyan ve hiçbir şeyi değiştirmeyen komutlar. Anahtar ve parola içeren dosyalar asla okunmaz ve bir yanıtta öyle görünen bir şey gizlenir. Yalnızca İçe Aktarma'dan başlattığınız konuşmada, anahtarı silinene kadar, en fazla bir gün boyunca bulunur.",
+      "old_server_change": "Yalnızca okuyanlar listesinde olmayan bir komutu çalıştırır: eski asistanı duraklatma, yeniden başlatma, dışa aktarma veya başka herhangi bir şey. Önce tüm komutu okursunuz ve her biri yanıtınızı bekler; anahtarı oluştururken Bragnan'ın kendi başına duraklatmasına, yeniden başlatmasına, dışa aktarmasına ve kopyalamasına izin vermediyseniz. Orada yaptıkları Bragnan'dan geri alınamaz. Bir sunucuda en fazla {$oldServerCommands} komut çalıştırılır.",
+      "old_server_fetch": "Eski sunucunun bir klasörünü arşivler, SSH üzerinden buraya getirir ve içe aktarır: anılar, konuşmalar, beceriler, dosyalar, görevler ve duraklatılmış halde kalan otomasyonlar. Bulunan anahtarlar ve parolalar içe aktarma ekranında sizi bekler. Getirdiği her şey, o ekrandan bütünüyle tekrar kaldırılabilir.",
+      "old_server_leave": "Eski sunucudaki çalışmayı sonlandırır ve anahtarını Bragnan'dan siler. Artık orada hiçbir şeye erişilemez, İçe Aktarma'da başka bir anahtar oluşturmadığınız sürece.",
       "list_tables": "Tablolarınızın ve alanlarınızda paylaşılanların adlarını, kaç satıra sahip olduklarını ve birinin sütunlarını okur. Hiçbir şeyi değiştirmez.",
       "find_rows": "Tablolarınızdan birinin satırlarını koşullar, kelimeler ve bir sıra ile bulur veya onları sayar ve sayılarını toplar. Tablolarınızı ve alanlarınızda paylaşılanları okur ve hiçbir şeyi değiştirmez.",
       "save_rows": "Tablolarınızdan birine satır ekler veya orada olanları değiştirir: tümü veya biri yanlışsa hiçbiri. Zaten orada olan bir satır tekrar eklenmek yerine değiştirilir. Her değişiklik, onu yapan istekle birlikte satırın geçmişinde kalır. Paylaşılan bir alanda, diğerleri onu görür. Bir parola veya anahtar reddedilir.",
@@ -11740,6 +11809,12 @@
         "about": "Her kişi, seçtiği zamanda gününün bir özetini isteyebilir. Açmayan birine hiçbir şey gönderilmez.",
         "value_on": "Açık: her kişi kendi özetini Bragnan'ım, Sabah özeti bölümünde açabilir",
         "value_off": "Kapalı: kimse bir tane almaz ve ayarlanmış olanlar bekler"
+      },
+      "feature_import_assistant": {
+        "name": "Asistan yardımıyla taşınma",
+        "about": "İçe Aktarma'da, bir kişi, bir gün geçerli bir anahtarla, eski asistanının sunucusuyla SSH üzerinden Bragnan'ın ilgilenmesine izin verebilir. Orada bir şey değiştirmeden önce kişiye sorar, basit şeyleri tek başına yapmasına kişi izin vermediği sürece. Her iki durumda da SSH üzerinden bir klasör getirmek mümkün kalır.",
+        "value_on": "Açık: İçe Aktarma'da sunulur",
+        "value_off": "Kapalı: bir klasör yine de getirilebilir"
       },
       "feature_tables": {
         "name": "Tablolar",
