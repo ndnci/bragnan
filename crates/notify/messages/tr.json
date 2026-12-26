@@ -181,6 +181,13 @@
     "failed_because": "Bunu tamamlayamadım: {error}",
     "reply_number": "Cevabınızın numarasıyla yanıtlayın.",
     "encrypted": "Şifrelenmiş mesajları okuyamıyorum. Şifreleme kapalıyken benimle yeni bir konuşma başlatın.",
+    "not_read": "Burada kısa mesajları, sesli mesajları, resimleri ve dosyaları okurum, bunu değil.",
+    "too_many_files": "Bir seferde {max} dosya alırım. Dışarıda kalan: {count}. Cevabımdan sonra onları tekrar gönderin.",
+    "file_too_big": "Buraya gönderilen bir dosya en fazla {max} MB olabilir. Daha büyük bir dosyayı Bragnan'a ekleyin: {url}",
+    "file_failed": "Bu dosyayı alamadım: {name}. Tekrar gönderin veya Bragnan'a ekleyin: {url}",
+    "no_voice": "Henüz sesli mesajları dinleyemiyorum. Onları dinleyecek birini buradan seçin: {url}",
+    "voice_failed": "Sesli mesajınızı dinleyemedim. {error}",
+    "heard_nothing": "Sesli mesajınızda hiçbir şey duymadım.",
     "commands": {
       "new": "Yeni bir konuşma başlat",
       "stop": "Burada yapılanı durdur",

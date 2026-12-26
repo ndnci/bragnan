@@ -13,7 +13,7 @@ use serde_json::{Value, json};
 use tokio::sync::{Mutex, OnceCell};
 
 use crate::channel::{About, Channel, ChatChannel, Fut, Hook, HookReply, MenuCommand, Menus};
-use crate::{Api, Inbound, Kind, Outgoing, bounded, unavailable};
+use crate::{Api, Attached, Inbound, Kind, Outgoing, bounded, unavailable};
 
 pub static ABOUT: About = About {
     id: "telegram",
@@ -25,6 +25,7 @@ pub static ABOUT: About = About {
     link: "/start {code}",
     stop: "/unlink",
     slash: "/",
+    files: true,
     window_hours: None,
     batches: false,
     buttons: true,
@@ -113,6 +114,27 @@ impl Telegram {
             _ => ErrorKind::Unavailable,
         };
         Err(Error::new(kind, format!("Telegram refused {method} ({status}).")))
+    }
+
+    /// Telegram gives the path of a file, good for an hour, then the file itself. The token is in the
+    /// address: no error shows it.
+    async fn file(&self, id: &str, max: usize) -> Result<Vec<u8>, Error> {
+        let v = self.call("getFile", json!({ "file_id": id })).await?;
+        let path = v["file_path"]
+            .as_str()
+            .filter(|p| {
+                !p.contains("..")
+                    && p.bytes()
+                        .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'/' | b'_' | b'-' | b'.'))
+            })
+            .ok_or_else(|| unavailable("Telegram"))?;
+        let client = self.api.client().await?;
+        let res = client
+            .get(self.api.url(&format!("/file/bot{}/{path}", self.token)))
+            .send()
+            .await
+            .map_err(|_| unavailable("Telegram"))?;
+        crate::media::read(res, "Telegram", max).await
     }
 
     /// The bot's user name, for `https://t.me/<name>?start=<code>` links.
@@ -312,6 +334,30 @@ pub fn message_body(chat_id: &str, out: &Outgoing) -> Value {
     body
 }
 
+/// The file of a message; Telegram sends one a message, also in an album.
+fn attached(m: &Value) -> Option<Attached> {
+    let of = |v: &Value, voice: bool| {
+        Some(
+            Attached::new(v["file_id"].as_str())?
+                .named(v["file_name"].as_str())
+                .typed(v["mime_type"].as_str())
+                .sized(v["file_size"].as_u64())
+                .spoken(voice),
+        )
+    };
+    if m["voice"].is_object() {
+        return of(&m["voice"], true);
+    }
+    // The same picture in several sizes, the largest last.
+    if let Some(p) = m["photo"].as_array().and_then(|p| p.last()) {
+        return of(p, false).map(|f| f.typed(Some("image/jpeg")));
+    }
+    ["audio", "document", "video", "video_note"]
+        .iter()
+        .find(|k| m[**k].is_object())
+        .and_then(|k| of(&m[*k], false))
+}
+
 /// One update from `getUpdates` or the webhook; `None` for what is not handled (groups, edits…).
 pub fn parse_update(u: &Value) -> Option<Inbound> {
     let update_id = u["update_id"].as_i64()?.to_string();
@@ -341,18 +387,11 @@ pub fn parse_update(u: &Value) -> Option<Inbound> {
         return None;
     }
     let from = m["chat"]["id"].as_i64()?.to_string();
-    let kind = match m["text"].as_str() {
-        Some(text) => {
-            let first = m["from"]["first_name"].as_str().unwrap_or_default();
-            let user = m["from"]["username"].as_str().map(|u| format!("@{u}"));
-            let name = user.unwrap_or_else(|| first.to_owned());
-            Kind::Text {
-                name: name.chars().take(120).collect(),
-                text: text.to_owned(),
-            }
-        }
-        None => Kind::Other,
-    };
+    let first = m["from"]["first_name"].as_str().unwrap_or_default();
+    let user = m["from"]["username"].as_str().map(|u| format!("@{u}"));
+    let name = user.unwrap_or_else(|| first.to_owned());
+    let text = m["text"].as_str().or(m["caption"].as_str()).unwrap_or_default();
+    let kind = Kind::said(&name, text, attached(m).into_iter().collect());
     Some(Inbound {
         update_id,
         from,
@@ -383,6 +422,15 @@ impl ChatChannel for Telegram {
         }
         let update: Value = serde_json::from_slice(hook.body).map_err(|_| Error::field("body", "invalid"))?;
         Ok(HookReply::Updates(parse_update(&update).into_iter().collect()))
+    }
+
+    fn fetch<'a>(
+        &'a self,
+        _from: &'a str,
+        file: &'a Attached,
+        max: usize,
+    ) -> Fut<'a, Result<Vec<u8>, Error>> {
+        Box::pin(async move { self.file(&file.id, max).await })
     }
 
     fn check(&self) -> Fut<'_, Result<(), Error>> {

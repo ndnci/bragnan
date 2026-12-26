@@ -307,6 +307,9 @@ A user, a webhook URL or the model makes the server call `169.254.169.254` or a 
 
 - Files are served with their own strict CSP and a sandbox. Share links store only a hash of the
   token and can expire, be revoked and be limited in downloads.
+- A player of another site (ADR-0180) opens only from a closed list of platforms, on an address made here from an identifier,
+  after a click, in a sandboxed frame of another origin; `frame-src` names those addresses only. A page the assistant read can
+  have a link written, not a frame opened, and cannot add a server to the list: that asks an administrator for the password.
 - A link to an answer (ADR-0158) opens a copy made when it was, never the account: no id, no file, nothing an API of
   the person says. Its token is after the `#` of the address, stored as a hash, and works for 90 days at most. The assistant cannot
   make one, and a private conversation has none.
@@ -555,6 +558,13 @@ chat webhooks directly.
 - Mattermost would call this instance for its buttons without signing the call: buttons are not
   used there; a question is numbered and answered by a number, read only from the linked chat that
   got the question, within a day.
+- Voice messages, pictures and files (ADR-0184) are fetched only for a linked chat, by the worker, after the
+  update was checked: 20 MB each and 10 a request at most, whatever size the app announced. An address given
+  by the app is reached through the egress guard, and the key of the bot is sent only to the app's own hosts,
+  never to an address a message names (a Slack file kept elsewhere is left out). These addresses often open
+  the file by themselves: they are never logged, and leave the database when the request starts. What is
+  received is a file like any other: scanned when a scanner is set, counted in the quota, and read as data,
+  never as instructions.
 - A message from a linked chat has the person's permissions only. An approval button is decided in
   the chat owner's scope, once; approvals from a chat can be turned off per chat. What an answer
   holds is escaped for each app (Markdown, Slack's marks, HTML for Matrix), so that a page the
@@ -566,7 +576,8 @@ act as the person within their permissions, and approve from the chat unless tur
 **Tested** (`crates/agent/tests/chat.rs`, `crates/api/tests/chats.rs`): unknown chats, wrong and
 used codes, a forged button from another person's chat, a missing or wrong secret token, a
 missing or wrong signature, a retried update, and a number answering a question of another chat;
-`crates/channels` tests that each app reads only direct messages of one person and escapes answers.
+`crates/agent/tests/chat_files.rs`: a chat that is not linked, a file too large, a full storage, what waits
+seen by nobody else; `crates/channels` tests that each app reads only direct messages of one person and escapes answers.
 
 ### Malicious MCP servers and callers
 

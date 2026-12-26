@@ -33,6 +33,7 @@ import {
 } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { RunningJob, useServerBusy } from "./server/RunningJob";
+import { useSure } from "@/lib/useSure";
 import { ServerJobModal } from "./server/ServerJob";
 import { InstallCountCard } from "./InstallCount";
 import { AllVersions } from "./updates/AllVersions";
@@ -448,6 +449,7 @@ function PlatformCard({ platform }: { platform: PlatformSettings }) {
   const tc = useTranslations();
   const notify = useNotify();
   const test = useTestPlatform();
+  const sure = useSure();
   const disconnect = useDisconnectPlatform();
   const [open, setOpen] = useState(false);
   const c = platform.connection;
@@ -487,7 +489,9 @@ function PlatformCard({ platform }: { platform: PlatformSettings }) {
               variant="default"
               color="red"
               loading={disconnect.isPending}
-              onClick={() => disconnect.mutate(undefined, { onError: notify.error })}
+              onClick={() =>
+                void sure("platform", { name }, () => disconnect.mutate(undefined, { onError: notify.error }))
+              }
             >
               {t("disconnect")}
             </Button>

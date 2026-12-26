@@ -181,6 +181,13 @@
     "failed_because": "Jag kunde inte slutföra detta: {error}",
     "reply_number": "Svara med numret på ditt svar.",
     "encrypted": "Jag kan inte läsa krypterade meddelanden. Starta en ny konversation med mig med krypteringen avstängd.",
+    "not_read": "Jag läser textmeddelanden, röstmeddelanden, bilder och filer här, inte detta.",
+    "too_many_files": "Jag tar emot {max} filer åt gången. Utelämnade: {count}. Skicka dem igen efter mitt svar.",
+    "file_too_big": "En fil som skickas här kan vara högst {max} MB. Lägg till en större i Bragnan: {url}",
+    "file_failed": "Jag kunde inte ta emot den här filen: {name}. Skicka den igen, eller lägg till den i Bragnan: {url}",
+    "no_voice": "Jag kan inte lyssna på röstmeddelanden än. Välj vad som lyssnar på dem här: {url}",
+    "voice_failed": "Jag kunde inte lyssna på ditt röstmeddelande. {error}",
+    "heard_nothing": "Jag hörde inget i ditt röstmeddelande.",
     "commands": {
       "new": "Starta en ny konversation",
       "stop": "Stoppa det som görs här",

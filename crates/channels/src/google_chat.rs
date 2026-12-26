@@ -18,7 +18,9 @@ use zeroize::Zeroizing;
 
 use crate::channel::{About, Channel, ChatChannel, Fut, Hook, HookReply};
 use crate::jwt::{self, KeySet};
-use crate::{Api, FormBody, Inbound, Kind, Outgoing, format, short_label, unavailable, webhook_url};
+use crate::{
+    Api, Attached, FormBody, Inbound, Kind, Outgoing, format, short_label, unavailable, webhook_url,
+};
 
 pub static ABOUT: About = About {
     id: "google_chat",
@@ -30,6 +32,7 @@ pub static ABOUT: About = About {
     link: "link {code}",
     stop: "unlink",
     slash: "",
+    files: true,
     window_hours: None,
     batches: false,
     buttons: true,
@@ -146,18 +149,20 @@ impl GoogleChat {
         let lang = event["common"]["userLocale"].as_str().map(str::to_owned);
         let (update_id, kind) = match event["type"].as_str()? {
             "MESSAGE" => {
-                let kind = match event["message"]["text"].as_str() {
-                    Some(text) => Kind::Text {
-                        name: event["user"]["displayName"]
-                            .as_str()
-                            .unwrap_or_default()
-                            .chars()
-                            .take(120)
-                            .collect(),
-                        text: text.to_owned(),
-                    },
-                    None => Kind::Other,
-                };
+                // What is in Google Drive has no content here, only its link.
+                let files = event["message"]["attachment"].as_array().into_iter().flatten();
+                let files = files.filter_map(|a| {
+                    Some(
+                        Attached::new(a["attachmentDataRef"]["resourceName"].as_str())?
+                            .named(a["contentName"].as_str())
+                            .typed(a["contentType"].as_str()),
+                    )
+                });
+                let kind = Kind::said(
+                    event["user"]["displayName"].as_str().unwrap_or_default(),
+                    event["message"]["text"].as_str().unwrap_or_default(),
+                    files.collect(),
+                );
                 (message.to_owned(), kind)
             }
             "CARD_CLICKED" => {
@@ -321,6 +326,27 @@ impl ChatChannel for GoogleChat {
                 content_type: "application/json",
                 body: "{}",
             })
+        })
+    }
+
+    fn fetch<'a>(
+        &'a self,
+        _from: &'a str,
+        file: &'a Attached,
+        max: usize,
+    ) -> Fut<'a, Result<Vec<u8>, Error>> {
+        Box::pin(async move {
+            let token = self.access_token().await?;
+            let client = self.api.client().await?;
+            // The name of the resource is a path: its parts are escaped, not its slashes.
+            let name: Vec<String> = file.id.split('/').map(crate::segment).collect();
+            let res = client
+                .get(self.api.url(&format!("/v1/media/{}?alt=media", name.join("/"))))
+                .bearer_auth(token.as_str())
+                .send()
+                .await
+                .map_err(|_| unavailable("Google Chat"))?;
+            crate::media::read(res, "Google Chat", max).await
         })
     }
 

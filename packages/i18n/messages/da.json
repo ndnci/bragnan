@@ -398,7 +398,6 @@
       "keyHint": "Nøgle slutter på {hint}",
       "noKey": "Ingen nøgle",
       "delete": "Fjern",
-      "confirmDelete": "Klik igen for at fjerne",
       "readOnly": "Administreres af en administrator.",
       "managedBadge": "Inkluderet",
       "managed": "Følger med din hosting: der er intet at konfigurere.",
@@ -509,7 +508,6 @@
           "signInAgain": "Log ind igen",
           "signInAgainWhy": "OpenAI accepterer ikke længere dette login, eller abonnementet var ikke tilladt. Log ind igen for at fortsætte med at bruge dit abonnement.",
           "disconnect": "Afbryd",
-          "confirmDisconnect": "Klik igen for at afbryde",
           "using": "Bruger ChatGPT-abonnement: svar tæller med i dit abonnements begrænsninger."
         },
         "welcome": {
@@ -2470,6 +2468,15 @@
         "way_out": "Den internetudgang, der er valgt til API'er, lod intet slippe igennem. Kontrollér den, eller slå den fra, under Internetudgange.",
         "address_refused": "Denne API afviser serverens adresse. En internetudgang kan hjælpe: vælg en til API'er under Internetudgange."
       }
+    },
+    "media": {
+      "video": "Video på {name}",
+      "sound": "At lytte til på {name}",
+      "link": "På {name}",
+      "play": "Afspil her",
+      "stop": "Luk afspilleren",
+      "open": "Åbn på {name}",
+      "before": "Der kræves ikke noget af {name}, før du trykker på “{play}”. Derefter modtager den din adresse og adressen på denne Bragnan."
     }
   },
   "memory": {
@@ -2991,7 +2998,6 @@
       "unarchive": "Gendan",
       "archived": "arkiveret",
       "delete": "Slet {name}",
-      "confirmDelete": "Slet listen",
       "new": "Ny liste",
       "kindsInfo": {
         "list": "En almindelig liste med opgaver, der hører sammen.",
@@ -11129,6 +11135,11 @@
         "about": "Offentlige nøgler fra udgivere. Apps signeret med en af dem markeres som betroede.",
         "example": "base64 public key"
       },
+      "video_sites": {
+        "name": "PeerTube-servere",
+        "about": "Videoer fra disse servere afspilles inde i et svar efter et klik. Enhver anden PeerTube-video forbliver et link. Navngiv kun servere, du stoler på: deres side vises der.",
+        "example": "video.example.org"
+      },
       "update_channel": {
         "name": "Tilbudte versioner",
         "about": "Betaversioner kommer tidligere og kan stadig have problemer.",
@@ -11406,6 +11417,12 @@
         "about": "En knap ved siden af hvert svar laver et link, der viser en kopi af det, eller af hele samtalen, til alle, der har linket, uden en konto. Det kræver en rolle, der må dele via link.",
         "value_on": "Til: personer, hvis rolle tillader det, kan oprette links",
         "value_off": "Fra: der oprettes intet link, og allerede oprettede links åbner intet"
+      },
+      "feature_outside_media": {
+        "name": "Videoer og lyde fra andre websteder",
+        "about": "Et link til YouTube, Vimeo, Dailymotion, SoundCloud eller Spotify afspilles inde i svaret. Webstedet bliver ikke bedt om noget, før personen trykker på “Afspil her”; det modtager derefter deres adresse. PeerTube fungerer også på de servere, der er angivet under Netværk og tillid.",
+        "value_on": "Til: et sådant link har en “Afspil her”-knap",
+        "value_off": "Fra: et sådant link forbliver et link"
       },
       "feature_read_scans": {
         "name": "Læsning af scanninger og fotos",
@@ -12278,6 +12295,7 @@
       "automations_tick": "Start af de automatiseringer, der er forfaldne",
       "browser": "Assistentens browser",
       "calendar_sync": "Kalendersynkronisering",
+      "chat_receive": "Filer sendt fra en chat-app",
       "domains_recheck": "Tjek af domænerne",
       "files_migrate": "Flytning af filer til en anden opbevaring",
       "files_purge": "Tømning af papirkurven",
@@ -12606,6 +12624,248 @@
     "about": "Din besked, dens svar og dens trin slettes permanent. Det, den oprettede, såsom filer eller opgaver, og hvad jeg husker fra den, forbliver.",
     "working": "Stop den, før du sletter den.",
     "deleted": "Anmodningen er slettet."
+  },
+  "confirms": {
+    "answerLink": {
+      "title": "Stop dette link?",
+      "what": "Ingen kan længere åbne, hvad det viser, heller ikke dem, der allerede har det.",
+      "do": "Stop linket"
+    },
+    "apiToken": {
+      "title": "Tilbagekald tokenet “{name}”?",
+      "what": "De programmer, der bruger det, holder straks op med at fungere. Det kan ikke genskabes: du ville oprette et nyt.",
+      "do": "Tilbagekald"
+    },
+    "appVersion": {
+      "title": "Fjern version {version}?",
+      "what": "Den slettes fra denne Bragnan. For at tilbyde den igen, skal du tilføje dens pakke igen.",
+      "do": "Fjern"
+    },
+    "appRequests": {
+      "title": "Afvis disse anmodninger?",
+      "what": "De personer, der har bedt om denne app, får besked.",
+      "do": "Afvis"
+    },
+    "appSecret": {
+      "title": "Ryd “{name}”?",
+      "what": "Den værdi, du angav, slettes, og appen kan ikke længere bruge den.",
+      "do": "Ryd"
+    },
+    "skill": {
+      "title": "Slet “{name}”?",
+      "what": "Dets trin og filer slettes, og Bragnan følger det ikke længere.",
+      "do": "Slet"
+    },
+    "signIn": {
+      "title": "Fjern {name} på {site}?",
+      "what": "Denne automatisering kan ikke længere logge ind der af sig selv.",
+      "do": "Fjern"
+    },
+    "browserSite": {
+      "title": "Glem {site}?",
+      "what": "Din assistent er logget ud af det i sin browser. Du logger ind igen næste gang.",
+      "do": "Glem"
+    },
+    "download": {
+      "title": "Stop installation af {name}?",
+      "what": "Det, der allerede er downloadet, slettes.",
+      "do": "Stop"
+    },
+    "fileVersion": {
+      "title": "Gør version {n} til den aktuelle?",
+      "what": "Filen går tilbage til, hvad den var dengang. Dagens version forbliver på listen.",
+      "do": "Gør aktuel"
+    },
+    "fileLink": {
+      "title": "Tilbagekald dette link?",
+      "what": "Ingen kan længere downloade filen med det, heller ikke dem, der allerede har det.",
+      "do": "Tilbagekald"
+    },
+    "vaultKeys": {
+      "title": "Genkryptér boksen nu?",
+      "what": "Hver hemmelighed krypteres igen med den nyeste hovednøgle i baggrunden. Intet holder op med at fungere i mellemtiden.",
+      "do": "Genkryptér"
+    },
+    "importing": {
+      "title": "Annullér denne import?",
+      "what": "Det, der blev sendt til den, slettes, og intet importeres.",
+      "do": "Annullér importen"
+    },
+    "memory": {
+      "title": "Glem denne hukommelse?",
+      "what": "Bragnan kender den ikke længere, og den kan ikke genskabes.",
+      "do": "Glem"
+    },
+    "document": {
+      "title": "Glem “{title}”?",
+      "what": "Dets tekst og alt, hvad Bragnan lærte fra det, slettes. De kan ikke genskabes.",
+      "do": "Glem"
+    },
+    "topic": {
+      "title": "Glem emnet “{name}”?",
+      "what": "Dets erindringer og dokumenter slettes sammen med det og kan ikke genskabes. Dine beskeder forbliver.",
+      "do": "Glem"
+    },
+    "correction": {
+      "title": "Glem denne rettelse?",
+      "what": "Bragnan tager den ikke længere i betragtning. Det, du rettede, forbliver som det er.",
+      "do": "Glem"
+    },
+    "planSignIn": {
+      "title": "Afbryd forbindelsen til “{name}”?",
+      "what": "Dens modeller kan ikke længere svare her, før du logger ind igen.",
+      "do": "Afbryd"
+    },
+    "modelService": {
+      "title": "Fjern “{name}”?",
+      "what": "Dens nøgle slettes, og dens modeller kan ikke længere svare. Det, der brugte dem, fortsætter med dens næste model.",
+      "do": "Fjern"
+    },
+    "pushDevice": {
+      "title": "Fjern {name}?",
+      "what": "Den modtager ikke længere dine notifikationer. For at få dem igen skal du slå dem til fra den enhed.",
+      "do": "Fjern"
+    },
+    "passkey": {
+      "title": "Fjern adgangsnøglen “{name}”?",
+      "what": "Du kan ikke længere logge ind på Bragnan med den.",
+      "do": "Fjern"
+    },
+    "invitationToMe": {
+      "title": "Afvis invitationen til {place}?",
+      "what": "For at deltage senere skal du inviteres igen.",
+      "do": "Afvis"
+    },
+    "leaving": {
+      "title": "Forlad {place}?",
+      "what": "Du ser ikke længere, hvad der deles der. For at komme tilbage skal du inviteres igen.",
+      "do": "Forlad"
+    },
+    "member": {
+      "title": "Fjern {name}?",
+      "what": "De har ikke længere adgang til {place}.",
+      "do": "Fjern"
+    },
+    "invitation": {
+      "title": "Tilbagekald denne invitation?",
+      "what": "Dets link virker ikke længere.",
+      "do": "Tilbagekald"
+    },
+    "permission": {
+      "title": "Træk “{action}” tilbage?",
+      "what": "Bragnan spørger dig igen, før den gør dette.",
+      "do": "Træk tilbage"
+    },
+    "session": {
+      "title": "Log ud af denne enhed?",
+      "what": "Den, der bruger den, skal logge ind igen.",
+      "do": "Log ud"
+    },
+    "signOn": {
+      "title": "Fjern tilknytningen til denne konto?",
+      "what": "Du kan ikke længere logge ind på Bragnan med den.",
+      "do": "Fjern tilknytning"
+    },
+    "taskList": {
+      "title": "Slet listen “{name}”?",
+      "what": "Dens opgaver går tilbage til indbakken. Listen kan ikke genskabes.",
+      "do": "Slet listen"
+    },
+    "taskLabel": {
+      "title": "Slet etiketten “{name}”?",
+      "what": "Den fjernes fra alle opgaver, der har den. Opgaverne forbliver.",
+      "do": "Slet etiketten"
+    },
+    "taskDependency": {
+      "title": "Stop med at vente på “{title}”?",
+      "what": "Denne opgave kan starte uden den. Den anden opgave forbliver.",
+      "do": "Stop med at vente"
+    },
+    "taskLink": {
+      "title": "Fjern linket “{title}”?",
+      "what": "Kun linket fjernes. Det, det fører til, forbliver.",
+      "do": "Fjern"
+    },
+    "taskReminder": {
+      "title": "Fjern denne påmindelse?",
+      "what": "Du bliver ikke længere mindet om denne opgave på det tidspunkt.",
+      "do": "Fjern"
+    },
+    "training": {
+      "title": "Stop “{name}” nu?",
+      "what": "Det slutter, hvor det er, og den tid, der allerede er brugt på det, er tabt.",
+      "do": "Stop"
+    },
+    "platform": {
+      "title": "Afbryd forbindelsen til {name}?",
+      "what": "Bragnan kan ikke længere opdatere sig selv herfra, før du tilslutter det igen.",
+      "do": "Afbryd"
+    },
+    "virtualCard": {
+      "title": "Luk kortet for {merchant}?",
+      "what": "Det er lukket for altid: ingen betaling går igennem med det længere.",
+      "do": "Luk kortet"
+    },
+    "secretShare": {
+      "title": "Stop deling med {name}?",
+      "what": "De ser ikke længere dette element. Hvis de har kopieret det, skal du ændre det på den tjeneste, det er til.",
+      "do": "Stop deling"
+    },
+    "purchaseRule": {
+      "title": "Fjern reglen for {merchant}?",
+      "what": "Bragnan spørger dig igen, før det køber der.",
+      "do": "Fjern"
+    },
+    "budget": {
+      "title": "Slet dette budget?",
+      "what": "Forbrug er ikke længere begrænset eller overvåget af det.",
+      "do": "Slet"
+    },
+    "price": {
+      "title": "Slet prisen for {model}?",
+      "what": "Omkostningerne ved dens næste svar tælles med den kendte pris, når der er en.",
+      "do": "Slet"
+    },
+    "kit": {
+      "title": "Installer {name}?",
+      "what": "{download} downloades, og det fylder {disk} på denne server.",
+      "do": "Installer"
+    },
+    "localModel": {
+      "title": "Download {name}?",
+      "what": "{size} downloades, og det fylder lige så meget plads på denne server.",
+      "do": "Download"
+    },
+    "sandboxOn": {
+      "title": "Slå “{name}” til?",
+      "what": "Det er tændt for alle her, med det samme.",
+      "do": "Slå til"
+    },
+    "sandboxOff": {
+      "title": "Slå “{name}” fra?",
+      "what": "Det er slukket for alle her, med det samme. Det, der bruger det nu, kan fejle.",
+      "do": "Slå fra"
+    },
+    "modelsPartOn": {
+      "title": "Installer de lokale modeller?",
+      "what": "{platform} implementerer Bragnan igen med denne del og genstarter det.",
+      "do": "Installer"
+    },
+    "modelsPartOff": {
+      "title": "Afinstaller de lokale modeller?",
+      "what": "{platform} implementerer Bragnan igen uden denne del og genstarter det. Modellerne på denne server kan ikke længere svare.",
+      "do": "Afinstaller"
+    },
+    "ownAddress": {
+      "title": "Slå denne adresse fra?",
+      "what": "Bragnan svarer ikke længere på {address}.",
+      "do": "Slå fra"
+    },
+    "lateWork": {
+      "title": "Stop dette nu?",
+      "what": "Det slutter, hvor det er. Det, der ikke var færdigt, er tabt.",
+      "do": "Stop"
+    }
   },
   "brief": {
     "title": "Morgenbriefing",
