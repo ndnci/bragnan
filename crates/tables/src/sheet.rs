@@ -86,7 +86,9 @@ fn archive(base: &str, bytes: &[u8], depth: u8) -> Result<Vec<Sheet>, Error> {
         .collect();
     // What it really unpacks to, whatever its headers say.
     let mut left = MAX_UNPACKED;
-    let excel = names.iter().any(|n| n == "xl/workbook.xml");
+    let excel = names
+        .iter()
+        .any(|n| n.starts_with("xl/workbook") && n.ends_with(".xml"));
     let mut out = Vec::new();
     for i in 0..zip.len() {
         let entry = zip.by_index(i).map_err(not)?;
@@ -403,6 +405,13 @@ mod tests {
         const REL: &str = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
         const PKG: &str = "http://schemas.openxmlformats.org/package/2006/relationships";
         let book = zipped(&[
+            (
+                "_rels/.rels",
+                format!(
+                    r#"<Relationships xmlns="{PKG}"><Relationship Id="rId1" Type="{REL}/officeDocument" Target="xl/workbook.xml"/></Relationships>"#
+                )
+                .as_bytes(),
+            ),
             (
                 "xl/workbook.xml",
                 format!(
