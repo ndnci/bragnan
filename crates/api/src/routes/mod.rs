@@ -70,6 +70,7 @@ pub mod skills;
 pub mod stats;
 pub mod subjects;
 pub mod subscriptions;
+pub mod tables;
 pub mod tasks;
 pub mod teaching;
 pub mod team;

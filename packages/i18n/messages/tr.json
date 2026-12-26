@@ -106,6 +106,10 @@
         "label": "Görevler",
         "description": "Paylaşılan eylem listeniz"
       },
+      "tables": {
+        "label": "Tablolar",
+        "description": "Sütunlar içeren listeleriniz: başvurular, stok, kişiler…"
+      },
       "automations": {
         "label": "Otomasyonlar",
         "description": "Tekrarlayan ve olay odaklı işler"
@@ -1791,6 +1795,19 @@
       "no_answer": "Henüz paylaşılacak bir cevap yok.",
       "too_many_links": "Zaten çok fazla bağlantınız var. Önce ihtiyacınız olmayan birini durdurun.",
       "already_connected": "Bu sunucu zaten bağlı.",
+      "computed": "Bu sütun hesaplanmıştır: yazılamaz.",
+      "not_there": "Artık orada değil veya siz göremiyorsunuz.",
+      "unknown_choice": "Bu, sütunun seçeneklerinden biri değil.",
+      "unknown_field": "Bu tabloda böyle bir sütun yok.",
+      "too_many_tables": "Bu alan, alabileceği kadar tabloya sahip.",
+      "too_many_fields": "Bu tablo, alabileceği kadar sütuna sahip.",
+      "too_many_views": "Bu tablo, alabileceği kadar görünüme sahip.",
+      "table_full": "Bu tablo, alabileceği kadar satıra sahip.",
+      "would_empty": "Bazı değerler bu değişikliği takip edemez.",
+      "already_twice": "Bu sütunda birkaç satır aynı değere sahip.",
+      "already_there": "Başka bir satır zaten bu değere sahip ve sütun bunu yalnızca bir kez alır.",
+      "last_field": "Bir tablo en az bir sütun tutar.",
+      "used_by_formula": "Hesaplanmış bir sütun bunu kullanıyor: önce formülünü değiştirin.",
       "feature_off": "Bu özellik burada kapalı. Bir yönetici, Yönetim, Özellikler bölümünden açabilir.",
       "someone_else": "Bu görev başka birine ait."
     },
@@ -3171,6 +3188,417 @@
       "yearly": "Her yıl"
     }
   },
+  "tables": {
+    "intro": "Kendi listeleriniz, seçtiğiniz sütunlarla. Asistanınız ve otomasyonlarınız bunları doldurabilir ve bunlardan yanıt verebilir.",
+    "none": {
+      "title": "İlk tablonuz",
+      "about": "Gönderilen başvurular, potansiyel müşteriler, izlenecek stok, giderler… Sütunları siz seçersiniz; asistanınız ve otomasyonlarınız sizinle birlikte doldurur."
+    },
+    "all": "Tüm tablolar",
+    "rows": "{count, plural, one {# satır} other {# satır}}",
+    "archived": "Kaldırıldı",
+    "archivedInfo": "Kaldırıldı: saklanır ve artık tablolarınız arasında gösterilmez",
+    "showArchived": "Kaldırılan tabloları göster",
+    "search": "Ara",
+    "groupBy": "Grupla",
+    "noGroup": "Grup yok",
+    "columns": "Sütunlar",
+    "hiddenColumns": "{count, plural, one {# gizli sütun} other {# gizli sütun}}",
+    "empty": "Henüz satır yok.",
+    "page": "Sayfa {page}",
+    "ask": "Bragnan'a sor",
+    "askRequest": "Tablom “{name}” hakkında: ",
+    "more": "Bu tablonun yapabileceği her şey",
+    "edit": "Ad ve simge",
+    "export": "CSV olarak dışa aktar",
+    "archive": "Kaldır",
+    "unarchive": "Geri getir",
+    "name": "Ad",
+    "about": "Ne işe yaradığı",
+    "aboutHelp": "Asistanınız da bunu okur: bu tabloya neyin girdiğini ve nasıl girdiğini burada belirtin.",
+    "icon": "Simge",
+    "iconTable": "Tablo",
+    "yes": "Evet",
+    "no": "Hayır",
+    "gone": "Artık orada değil",
+    "nothing": "hiçbir şey",
+    "without": "Olmadan",
+    "untitled": "Adsız",
+    "computed": "Diğer sütunlardan hesaplanmış",
+    "nobody": "Bu alanda seçilecek kimse yok",
+    "noFile": "Dosya bulunamadı",
+    "noTask": "Görev bulunamadı",
+    "noRow": "Eşleşen satır yok.",
+    "open": "Aç",
+    "openRow": "{name} satırını aç",
+    "choose": "{name} seç",
+    "chooseAll": "Bu sayfadaki tüm satırları seç",
+    "sum": "Toplam: {value}",
+    "sortUp": "Sırala, en küçükten büyüğe",
+    "sortDown": "Sıralayın, en büyükten küçüğe",
+    "filterBy": "Bu sütuna göre filtreleyin",
+    "hide": "Gizleyin",
+    "editCell": "{row} satırının {field} alanını değiştirin: {value}",
+    "add": "Ekleyin",
+    "addRow": "Satır ekleyin",
+    "addWithAll": "Tüm sütunlarıyla birlikte",
+    "rowAdded": "Satır eklendi.",
+    "missing": "Doldurulması gerekenler: {fields}",
+    "allEmpty": "En az bir sütun doldurun",
+    "namedBy": "Adlandıran",
+    "namedIn": "{table}, {field}",
+    "deleteRow": {
+      "action": "Bu satırı silin",
+      "confirm": "“{name}” ve geçmişi silinsin mi? Bu işlem geri alınamaz."
+    },
+    "deleteTable": {
+      "action": "Bu tabloyu silin",
+      "confirm": "“{name}” ve {count, plural, =0 {sütunları} one {# satırı} other {# satırları}}, görünümleri ve geçmişi silinsin mi? Bu işlem geri alınamaz. Gözden uzak tutmak için onu kaldırın."
+    },
+    "task": {
+      "make": "Görev oluşturun",
+      "made": "Görev oluşturuldu ve bu satıra bağlandı.",
+      "column": "Görevler",
+      "needsColumn": "Görevi satırına bağlamak için bu tabloya “Görevler” sütunu eklenecek."
+    },
+    "history": {
+      "title": "Ne oldu",
+      "none": "Henüz bir şey yok.",
+      "someone": "Birisi",
+      "created": {
+        "person": "{who} bu satırı ekledi",
+        "agent": "{who}’nun asistanı bu satırı ekledi"
+      },
+      "changed": {
+        "person": "{who} bu satırı değiştirdi",
+        "agent": "{who}’nun asistanı bu satırı değiştirdi"
+      },
+      "change": "{field}: {before}, ardından {after}",
+      "request": "İsteği görün"
+    },
+    "fields": {
+      "add": "Sütun ekleyin",
+      "edit": "Bu sütunu değiştirin",
+      "delete": "Bu sütunu silin",
+      "deleteConfirm": "“{name}” sütunu ve her satırdaki içeriği silinsin mi? Bu işlem geri alınamaz.",
+      "more": "{name} sütununun yapabileceği her şey",
+      "before": "Öncesine taşıyın",
+      "after": "Sonrasına taşıyın",
+      "name": "Ad",
+      "kind": "İçerdiği veri türü",
+      "wouldEmpty": "“{name}” sütunundaki bazı değerler bu değişikliğe uyum sağlayamayacak ve silinecek. Devam edilsin mi?",
+      "emptyThem": "Değiştirin ve silin",
+      "currency": "Para birimi",
+      "decimals": "Ondalık basamak sayısı",
+      "decimalsAuto": "Olduğu kadar",
+      "unit": "Birim",
+      "unitExample": "km, %, sa…",
+      "required": "Zorunlu",
+      "requiredAbout": "Bu olmadan hiçbir satır saklanmaz.",
+      "unique": "Yalnızca bir kez",
+      "uniqueAbout": "İki satır asla aynı değere sahip olmaz: sizin veya bir otomasyon tarafından hiçbir şey iki kez eklenmez.",
+      "uniqueNot": "Yalnızca metin, bağlantı, e-posta adresi, telefon numarası, sayı veya tarih için",
+      "table": "Tablo",
+      "tableAbout": "Bu tablonun satırları daha sonra buradan seçilebilir.",
+      "formula": "Formül",
+      "formulaAbout": "Örneğin fiyat * miktar. Ayrıca: round, min, max, avg, if.",
+      "formulaPut": "Şunu koyun:",
+      "formulaNothing": "Önce sayı veya miktar içeren bir sütun ekleyin: formül bunlardan hesaplama yapar."
+    },
+    "kindGroups": {
+      "words": "Kelimeler",
+      "numbers": "Sayılar",
+      "states": "Seçimler",
+      "moments": "Tarihler",
+      "links": "Bağlantılar"
+    },
+    "kinds": {
+      "text": {
+        "name": "Metin",
+        "about": "Bir isim, birkaç kelime"
+      },
+      "long_text": {
+        "name": "Uzun metin",
+        "about": "Notlar, birden çok satırda"
+      },
+      "url": {
+        "name": "Web adresi",
+        "about": "Açılan bir bağlantı"
+      },
+      "email": {
+        "name": "E-posta adresi",
+        "about": "Yeni bir mesaj açar"
+      },
+      "phone": {
+        "name": "Telefon numarası",
+        "about": "Telefondan arar"
+      },
+      "number": {
+        "name": "Sayı",
+        "about": "İsterseniz bir birimle ve toplamıyla"
+      },
+      "money": {
+        "name": "Tutar",
+        "about": "Seçtiğiniz para biriminde ve toplamıyla"
+      },
+      "formula": {
+        "name": "Hesaplanan",
+        "about": "Diğer sütunlardan hesaplanır"
+      },
+      "choice": {
+        "name": "Seçim",
+        "about": "Her biri kendi rengine sahip birkaç durumdan biri"
+      },
+      "tags": {
+        "name": "Etiketler",
+        "about": "Bir satırda birden çok seçim"
+      },
+      "checkbox": {
+        "name": "İşaretlenecek kutu",
+        "about": "Evet veya hayır"
+      },
+      "date": {
+        "name": "Tarih",
+        "about": "Bir gün"
+      },
+      "date_time": {
+        "name": "Tarih ve saat",
+        "about": "Kesin bir an"
+      },
+      "person": {
+        "name": "Kişi",
+        "about": "Bu alandan biri"
+      },
+      "file": {
+        "name": "Dosya",
+        "about": "Dosyalarınızdan"
+      },
+      "row": {
+        "name": "Tablo satırı",
+        "about": "İki tabloyu birbirine bağlar: bir kişi ve şirketi"
+      },
+      "task": {
+        "name": "Görev",
+        "about": "Görevlerinizden"
+      }
+    },
+    "choices": {
+      "title": "Seçenekler",
+      "name": "Ad",
+      "add": "Seçenek ekle",
+      "remove": "Bu seçeneği kaldır",
+      "removeOne": "{name} seçeneğini kaldır",
+      "typeFirst": "Önce aramaya adını yazın."
+    },
+    "filter": {
+      "title": "Hangi satırlar gösteriliyor",
+      "button": "Filtrele",
+      "count": "{count, plural, one {# filtre} other {# filtre}}",
+      "which": "Koşullar nasıl birleştirilsin",
+      "all": "Tümü",
+      "any": "Biri yeterli",
+      "none": "Koşul yok: tüm satırlar gösteriliyor.",
+      "add": "Koşul ekle",
+      "remove": "Bu koşulu kaldır",
+      "removeOne": "{field} alanındaki koşulu kaldır",
+      "done": "Tamam",
+      "field": "Sütun",
+      "op": "Koşul",
+      "value": "Değer",
+      "me": "Ben",
+      "these": "Bu kişiler"
+    },
+    "ops": {
+      "values": {
+        "is": "eşittir",
+        "is_not": "eşit değildir",
+        "contains": "içerir",
+        "does_not_contain": "içermez",
+        "less": "küçüktür",
+        "at_most": "en fazla",
+        "more": "büyüktür",
+        "at_least": "en az",
+        "empty": "boştur",
+        "not_empty": "boş değildir"
+      },
+      "days": {
+        "is": "eşittir",
+        "is_not": "eşit değildir",
+        "contains": "içerir",
+        "does_not_contain": "içermez",
+        "less": "önce",
+        "at_most": "en geç",
+        "more": "sonra",
+        "at_least": "en erken",
+        "empty": "boştur",
+        "not_empty": "boş değildir"
+      }
+    },
+    "days": {
+      "today": "Bugün",
+      "today-7": "7 gün önce",
+      "today-30": "30 gün önce",
+      "today+7": "7 gün içinde",
+      "today+30": "30 gün içinde",
+      "day": "Bir tarih"
+    },
+    "views": {
+      "title": "Görünümler",
+      "all": "Her satır",
+      "more": "{name} görünümünün yapabileceği her şey",
+      "rename": "Yeniden adlandır",
+      "delete": "Bu görünümü sil",
+      "deleteConfirm": "“{name}” görünümü silinsin mi? Satırlar kalır.",
+      "reset": "Değişiklikleri geri al",
+      "save": "“{name}” içine kaydet",
+      "keep": "Görünüm olarak sakla",
+      "keepAbout": "Filtreleri, sıralaması ve sütunları, tek bir tıklamayla tekrar bulunur.",
+      "name": "Görünümün adı",
+      "nameExample": "Bu hafta takip etmek için"
+    },
+    "several": {
+      "count": "{count, plural, one {# satır seçildi} other {# satır seçildi}}",
+      "change": "Değiştir",
+      "changeTitle": "{count, plural, one {# satırı değiştir} other {# satırı değiştir}}",
+      "value": "Yeni değer",
+      "emptyInfo": "Boş bırakılırsa, bu sütunu bu satırlarda boşaltır.",
+      "deleteConfirm": "{count, plural, one {# satır ve geçmişi silinsin mi?} other {# satır ve geçmişleri silinsin mi?}} Bu geri alınamaz.",
+      "none": "Hiçbirini seçme"
+    },
+    "new": {
+      "button": "Yeni tablo",
+      "title": "Yeni tablo",
+      "ask": "Bragnan'dan yapmasını iste",
+      "askAbout": "Takip etmek istediğinizi söyleyin: asistanınız sütunları seçer ve doldurabilir.",
+      "askExample": "Yanıtladığım iş teklifleri, şirket, tarih, durumu ve bağlantı ile",
+      "askSend": "İsteği hazırla",
+      "request": "Bana bir tablo yap: {wish}",
+      "from": "Veya şuradan başla",
+      "empty": "Boş bir tablo",
+      "emptyAbout": "Bir sütun, diğerlerini siz eklersiniz.",
+      "firstColumn": "Ad",
+      "space": "Alan",
+      "spaceAbout": "Paylaşılan bir alanın kişileri, tablolarını görür.",
+      "make": "Tabloyu oluştur"
+    },
+    "templates": {
+      "applications": {
+        "name": "İş başvuruları",
+        "columns": {
+          "job": "İş",
+          "company": "Şirket",
+          "state": "Durum",
+          "sentOn": "Gönderilme tarihi",
+          "link": "Teklif",
+          "pay": "Maaş",
+          "notes": "Notlar"
+        },
+        "choices": {
+          "state": {
+            "toSend": "Gönderilecek",
+            "sent": "Gönderildi",
+            "interview": "Mülakat",
+            "offer": "Teklif alındı",
+            "refused": "Reddedildi"
+          }
+        }
+      },
+      "prospects": {
+        "name": "Potansiyel müşteriler",
+        "columns": {
+          "name": "Ad",
+          "email": "E-posta",
+          "phone": "Telefon",
+          "state": "Durum",
+          "amount": "Tutar",
+          "followUp": "Takip tarihi",
+          "notes": "Notlar"
+        },
+        "choices": {
+          "state": {
+            "toContact": "İletişime geçilecek",
+            "contacted": "İletişim kuruldu",
+            "interested": "İlgili",
+            "won": "Kazanıldı",
+            "lost": "Kaybedildi"
+          }
+        }
+      },
+      "stock": {
+        "name": "İzlenecek stok",
+        "columns": {
+          "product": "Ürün",
+          "shop": "Sayfa",
+          "price": "Fiyat",
+          "state": "Stok durumu",
+          "seenAt": "Görülme zamanı"
+        },
+        "choices": {
+          "state": {
+            "inStock": "Stokta",
+            "few": "Az kaldı",
+            "soldOut": "Tükendi"
+          }
+        }
+      },
+      "expenses": {
+        "name": "Giderler",
+        "columns": {
+          "what": "Açıklama",
+          "amount": "Tutar",
+          "day": "Tarih",
+          "category": "Kategori",
+          "receipt": "Fiş"
+        },
+        "choices": {
+          "category": {
+            "home": "Ev",
+            "food": "Yiyecek",
+            "transport": "Ulaşım",
+            "leisure": "Eğlence",
+            "other": "Diğer"
+          }
+        }
+      },
+      "contacts": {
+        "name": "Kişiler",
+        "columns": {
+          "name": "Ad",
+          "email": "E-posta",
+          "phone": "Telefon",
+          "birthday": "Doğum günü",
+          "groups": "Gruplar"
+        },
+        "choices": {
+          "groups": {
+            "family": "Aile",
+            "friends": "Arkadaşlar",
+            "work": "İş"
+          }
+        }
+      },
+      "reading": {
+        "name": "Kitaplar ve filmler",
+        "columns": {
+          "title": "Başlık",
+          "by": "Yazar/Yönetmen",
+          "state": "Durum",
+          "score": "Puan",
+          "link": "Bağlantı"
+        },
+        "choices": {
+          "state": {
+            "later": "Sonra",
+            "now": "Devam ediyor",
+            "done": "Tamamlandı"
+          }
+        }
+      }
+    },
+    "readOnly": "Bu tabloya bakabilirsiniz, değiştiremezsiniz.",
+    "lastColumn": "Bir sütun her zaman kalır.",
+    "linkedGone": "Bu satırların bulunduğu tablo artık mevcut değil."
+  },
   "inbox": {
     "label": "Bildirimler",
     "labelCount": "{count, plural, one {Bildirimler: # yeni} other {Bildirimler: # yeni}}",
@@ -4140,6 +4568,7 @@
       "memories": "Anılar",
       "files": "Dosyalar",
       "tasks": "Görevler",
+      "tables": "Tablolar",
       "people": "Kişiler"
     },
     "in": {
@@ -10177,6 +10606,7 @@
     "groups": {
       "memory": "Bellek",
       "tasks": "Görevler ve hatırlatıcılar",
+      "tables": "Tablolar",
       "automations": "Otomasyonlar",
       "calendar": "Takvim",
       "mail": "E-posta",
@@ -10334,7 +10764,12 @@
       "old_server_look": "Eski sunucuya bak",
       "old_server_change": "Eski sunucuda bir şeyi değiştir",
       "old_server_fetch": "Eski sunucudan bir klasör getir",
-      "old_server_leave": "Eski sunucudan ayrılın"
+      "old_server_leave": "Eski sunucudan ayrılın",
+      "list_tables": "Tablolara bakın",
+      "find_rows": "Bir tablodaki satırları bulun",
+      "save_rows": "Bir tabloya satır yazın",
+      "delete_rows": "Bir tablonun satırlarını silin",
+      "change_table": "Tablo oluşturun veya değiştirin"
     },
     "about": {
       "addresses_create": "Size ulaşan bir takma ad veya geçici adres oluşturur.",
@@ -10477,7 +10912,12 @@
       "old_server_look": "Eski sunucunuzda yalnızca okuyan bir komut çalıştırır.",
       "old_server_change": "Yanıtınızdan sonra, eski sunucunuzda başka herhangi bir komutu çalıştırır.",
       "old_server_fetch": "Eski asistanınızın klasörünü getirir ve anahtarları hariç içe aktarır.",
-      "old_server_leave": "Eski sunucunuzun anahtarını siler."
+      "old_server_leave": "Eski sunucunuzun anahtarını siler.",
+      "list_tables": "Tablolarınızın ve sütunlarının listesini okur.",
+      "find_rows": "Bir tablonun satırlarını bulur, sayar ve toplar.",
+      "save_rows": "Bir tabloya satır ekler veya onları değiştirir, aynı satırı iki kez eklemez.",
+      "delete_rows": "Bir tablonun satırlarını kalıcı olarak siler.",
+      "change_table": "Sizin için bir tablo oluşturur veya adını ve sütunlarını değiştirir."
     },
     "details": {
       "addresses_create": "Bu sunucunun alan adında, ana adresinize ileten bir adres oluşturur: istediğiniz isimde bir takma ad veya örneğin bir kayıt için rastgele isimli geçici bir adres. Geçici olan, verilen süreden sonra (bir saatten {$addressDays} güne kadar) almayı durdurur. Her adresi var olmadan önce onaylarsınız.",
@@ -10620,7 +11060,12 @@
       "old_server_look": "İçe Aktarma'da anahtarını verdiğiniz sunucuda klasörleri listeler, dosyaları ve günlükleri okur ve hizmetlere ve eski asistana nasıl olduklarını sorar. Yalnızca kapalı bir listedeki, okuyan ve hiçbir şeyi değiştirmeyen komutlar. Anahtar ve parola içeren dosyalar asla okunmaz ve bir yanıtta öyle görünen bir şey gizlenir. Yalnızca İçe Aktarma'dan başlattığınız konuşmada, anahtarı silinene kadar, en fazla bir gün boyunca bulunur.",
       "old_server_change": "Yalnızca okuyanlar listesinde olmayan bir komutu çalıştırır: eski asistanı duraklatma, yeniden başlatma, dışa aktarma veya başka herhangi bir şey. Önce tüm komutu okursunuz ve her biri yanıtınızı bekler; anahtarı oluştururken Bragnan'ın kendi başına duraklatmasına, yeniden başlatmasına, dışa aktarmasına ve kopyalamasına izin vermediyseniz. Orada yaptıkları Bragnan'dan geri alınamaz. Bir sunucuda en fazla {$oldServerCommands} komut çalıştırılır.",
       "old_server_fetch": "Eski sunucunun bir klasörünü arşivler, SSH üzerinden buraya getirir ve içe aktarır: anılar, konuşmalar, beceriler, dosyalar, görevler ve duraklatılmış halde kalan otomasyonlar. Bulunan anahtarlar ve parolalar içe aktarma ekranında sizi bekler. Getirdiği her şey, o ekrandan bütünüyle tekrar kaldırılabilir.",
-      "old_server_leave": "Eski sunucudaki çalışmayı sonlandırır ve anahtarını Bragnan'dan siler. Artık orada hiçbir şeye erişilemez, İçe Aktarma'da başka bir anahtar oluşturmadığınız sürece."
+      "old_server_leave": "Eski sunucudaki çalışmayı sonlandırır ve anahtarını Bragnan'dan siler. Artık orada hiçbir şeye erişilemez, İçe Aktarma'da başka bir anahtar oluşturmadığınız sürece.",
+      "list_tables": "Tablolarınızın ve alanlarınızda paylaşılanların adlarını, kaç satıra sahip olduklarını ve birinin sütunlarını okur. Hiçbir şeyi değiştirmez.",
+      "find_rows": "Tablolarınızdan birinin satırlarını koşullar, kelimeler ve bir sıra ile bulur veya onları sayar ve sayılarını toplar. Tablolarınızı ve alanlarınızda paylaşılanları okur ve hiçbir şeyi değiştirmez.",
+      "save_rows": "Tablolarınızdan birine satır ekler veya orada olanları değiştirir: tümü veya biri yanlışsa hiçbiri. Zaten orada olan bir satır tekrar eklenmek yerine değiştirilir. Her değişiklik, onu yapan istekle birlikte satırın geçmişinde kalır. Paylaşılan bir alanda, diğerleri onu görür. Bir parola veya anahtar reddedilir.",
+      "delete_rows": "Bir tablonun satırlarını geçmişleriyle birlikte kalıcı olarak siler: geri getirilemezler. Önce satırların adlarını görürsünüz. Sütunlar ve tablonun kendisi yalnızca sizin tarafınızdan, onların ekranında silinir.",
+      "change_table": "Takip ettiğiniz şeye uygun sütunlarla yeni bir tablo oluşturur veya birini değiştirir: adını, sütunlarını, seçeneklerini. Asla bir hücreyi boşaltmaz ve asla bir sütunu veya tabloyu silmez: bunu siz onların ekranında yaparsınız."
     }
   },
   "notFound": {
@@ -11545,6 +11990,12 @@
         "about": "İçe Aktarma'da, bir kişi, bir gün geçerli bir anahtarla, eski asistanının sunucusuyla SSH üzerinden Bragnan'ın ilgilenmesine izin verebilir. Orada bir şey değiştirmeden önce kişiye sorar, basit şeyleri tek başına yapmasına kişi izin vermediği sürece. Her iki durumda da SSH üzerinden bir klasör getirmek mümkün kalır.",
         "value_on": "Açık: İçe Aktarma'da sunulur",
         "value_off": "Kapalı: bir klasör yine de getirilebilir"
+      },
+      "feature_tables": {
+        "name": "Tablolar",
+        "about": "İnsanlar kendi tablolarını (uygulamalar, stok, kişiler…) seçtikleri sütunlarla oluşturur. Asistanları ve otomasyonları onları doldurur ve içindekileri sayar. Kapatmak hiçbir şeyi silmez.",
+        "value_on": "Açık: herkesin menüsünde Tablolar var",
+        "value_off": "Kapalı: tablolar saklanır ve kimse onları açmaz"
       },
       "feature_tasks_alone": {
         "name": "Tek başına yapılan görevler",

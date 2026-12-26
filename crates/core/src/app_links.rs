@@ -12,6 +12,11 @@ pub fn task(id: Uuid) -> String {
     format!("/tasks/{id}")
 }
 
+/// A table.
+pub fn table(id: Uuid) -> String {
+    format!("/tables/{id}")
+}
+
 /// An automation.
 pub fn automation(id: Uuid) -> String {
     format!("/automations/{id}")
