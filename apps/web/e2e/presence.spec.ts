@@ -6615,6 +6615,18 @@ test("mcp events: an automation starts from what happens in a connected service"
   // Opened again, what was chosen is there.
   await list.getByRole("button", { name: /^Welcome the guests/ }).click();
   await expect(chosen.getByLabel("Restaurant")).toHaveValue("the Old Mill");
+  await dialog.getByRole("button", { name: "Back to the list" }).click();
+
+  // The next stories find neither the automation nor the service.
+  await list.getByRole("button", { name: "Delete Welcome the guests" }).click();
+  await confirmWith("Delete");
+  await expect(dialog).not.toContainText("Welcome the guests");
+  await page.keyboard.press("Escape");
+  await openAccount("My Bragnan");
+  await page.getByRole("tab", { name: "Other apps (MCP)" }).click();
+  await dialog.getByRole("button", { name: "Remove Tables" }).click();
+  await confirmWith("Remove Tables");
+  await expect(dialog.getByRole("region", { name: "MCP servers" })).toContainText("No MCP server yet.");
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
