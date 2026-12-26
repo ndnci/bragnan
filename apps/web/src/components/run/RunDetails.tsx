@@ -18,6 +18,7 @@ import {
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState, type ReactNode } from "react";
+import { Notice } from "@/components/Notice";
 import type { ActivityStep } from "@/lib/activityGraph";
 import { useContexts, useMoveRunToTopic, useRunBrowser } from "@/lib/api";
 import { useTopic } from "@/lib/board";
@@ -162,12 +163,18 @@ function Notices({ view }: { view: RunView }) {
     <li
       key={key}
       data-testid={testId}
-      className={`flex items-start gap-2 text-xs ${alert ? "text-danger" : "text-muted"}`}
+      className={alert ? undefined : "flex items-start gap-2 text-xs text-muted"}
     >
-      <span className="mt-px shrink-0" aria-hidden="true">
-        {icon}
-      </span>
-      {text}
+      {alert ? (
+        <Notice>{text}</Notice>
+      ) : (
+        <>
+          <span className="mt-px shrink-0" aria-hidden="true">
+            {icon}
+          </span>
+          {text}
+        </>
+      )}
     </li>
   );
   return (

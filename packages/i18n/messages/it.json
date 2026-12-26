@@ -1790,7 +1790,8 @@
       "backup_no_room": "Il disco ha troppo poco spazio libero per ripristinare questo backup in sicurezza.",
       "private": "Una conversazione privata non è condivisa: nulla di essa è destinato a rimanere.",
       "no_answer": "Non c'è ancora una risposta da condividere.",
-      "too_many_links": "Hai già molti link. Fermane prima uno di cui non hai più bisogno."
+      "too_many_links": "Hai già molti link. Fermane prima uno di cui non hai più bisogno.",
+      "already_connected": "Questo server è già connesso."
     },
     "payload_too_large": "Supera la dimensione consentita.",
     "demo": "Non fa parte della demo: sul tuo Bragnan funziona."
@@ -3886,6 +3887,15 @@
     "scanInfo": {
       "infected": "Una scansione antimalware ha segnalato questo file: non si può aprire, scaricare o condividere.",
       "pending": "Il file è in fase di scansione antimalware."
+    },
+    "office": {
+      "sheets": "Fogli",
+      "page": "Anteprima di {name}",
+      "rows": "Vengono mostrate le prime {shown} righe su {total}. Scarica il file per vederle tutte.",
+      "failed": "Questo file non può essere visualizzato qui. Scaricalo per aprirlo.",
+      "approximate": "Questa anteprima è simile al file, ma non esatta: caratteri e interruzioni di pagina potrebbero differire in Word, Excel o PowerPoint.",
+      "loading": "Lettura del file in corso…",
+      "empty": "Questo foglio è vuoto."
     }
   },
   "storage": {
@@ -5413,6 +5423,37 @@
       "needsManager": "Niente si installa automaticamente su questo server: serve il manager, che questa installazione non ha.",
       "connectFirst": "Niente si installa ancora: collega prima Bragnan alla sua piattaforma.",
       "failed": "Bragnan {version} non si è installato automaticamente e non verrà riprovato. Puoi ancora premere Aggiorna."
+    },
+    "notes": {
+      "original": "Originale",
+      "translation": "Traduci",
+      "translationAbout": "Il tuo assistente traduce queste note nella tua lingua, con il tuo modello.",
+      "translationWorking": "Traduzione in corso…",
+      "summary": "Riassumi",
+      "summaryAbout": "Il tuo assistente riassume in poche righe ciò che conta, con il tuo modello.",
+      "summaryWorking": "Riassunto in corso…",
+      "noModel": "È necessario un modello: aggiungine uno in Il mio Bragnan, Modelli.",
+      "failed": "Le note non possono essere lette dall'assistente",
+      "byBragnan": "Scritto dal tuo assistente a partire dalle note del progetto, che sono il riferimento."
+    },
+    "versions": {
+      "all": "Tutte le versioni ({count})",
+      "title": "Tutte le versioni",
+      "intro": "Cosa ha cambiato ogni versione di Bragnan. Premi una per leggerla.",
+      "none": "L'elenco arriverà con il prossimo controllo di nuove versioni.",
+      "current": "Installata",
+      "newer": "Disponibile",
+      "beta": "Beta",
+      "ran": "installata qui il {day}",
+      "pages": {
+        "first": "Prima pagina",
+        "previous": "Pagina precedente",
+        "next": "Pagina successiva",
+        "last": "Ultima pagina"
+      },
+      "currentInfo": "La versione attualmente in esecuzione su questo server.",
+      "newerInfo": "Più recente della versione in esecuzione su questo server: puoi installarla.",
+      "betaInfo": "Una versione pubblicata in anticipo, da provare prima che tutti la ricevano."
     }
   },
   "installCount": {
@@ -7481,7 +7522,9 @@
       "required": "Questo server ti chiede di accedere. Andrai alla sua pagina di accesso e poi tornerai qui.",
       "button": "Accedi",
       "again": "Accedi di nuovo",
-      "needed": "Questo server richiede che tu acceda."
+      "needed": "Questo server richiede che tu acceda.",
+      "offered": "Questo server funziona senza un account. Accedi per utilizzare gli strumenti che ne richiedono uno, come quelli relativi al tuo account.",
+      "later": "Più tardi"
     },
     "kind": "Tipo di server",
     "kindHttp": "Indirizzo",
@@ -7524,7 +7567,18 @@
     "programInfo": "Questo server è un programma eseguito qui, nella sandbox, e non un indirizzo sul web.",
     "internetInfo": "Questo programma può raggiungere i siti consentiti dall’amministratore.",
     "envMax": "Un programma può avere al massimo {$programVariables} variabili.",
-    "networkOff": "Un amministratore ha disattivato l’accesso a internet dei programmi."
+    "networkOff": "Un amministratore ha disattivato l’accesso a internet dei programmi.",
+    "proposed": {
+      "title": "In attesa della tua decisione",
+      "intro": "Il tuo assistente propone questi server. Nulla viene inviato loro prima che tu li connetta.",
+      "connect": "Connetti",
+      "decline": "Rifiuta",
+      "connected": "{name} è connesso",
+      "declined": "Questo server è stato rifiutato o rimosso successivamente.",
+      "open": "Apri",
+      "outside": "Il tuo assistente ha appena letto qualcosa dall'esterno, come una pagina web. Assicurati che questo sia l'indirizzo del servizio stesso prima di connetterlo.",
+      "token": "Token di accesso di {name}"
+    }
   },
   "oauth": {
     "title": "Account collegati",
@@ -8262,6 +8316,7 @@
       "thinking": "Il suo ragionamento",
       "steps": "{count, plural, one {# passaggio} other {# passaggi}}",
       "stepFailed": "non riuscito",
+      "stepFailedInfo": "Questo passo ha restituito un errore.",
       "stepCut": "Troppo lungo per mostrarlo tutto: il resto è nell'archivio originale.",
       "attachmentAt": "Questo file si trovava in {path}. Non è stato importato.",
       "attachmentMissing": "Nell'archivio è presente solo il nome di questo file."
@@ -9998,6 +10053,7 @@
       "mail_send": "Inviare un’email",
       "read_file": "Leggere un file in File",
       "write_file": "Scrivi un file di testo in Files",
+      "write_office_file": "Scrivi un file Word, Excel o PowerPoint",
       "recall": "Cercare nella memoria",
       "remember": "Ricordare qualcosa",
       "run_code": "Eseguire codice",
@@ -10030,6 +10086,11 @@
       "api_connect": "Proponi un'API da connettere",
       "api_update": "Modifica un'API connessa",
       "api_remove": "Rimuovi un'API connessa",
+      "list_mcp_servers": "Elenca server MCP",
+      "connect_mcp_server": "Proponi un server MCP da connettere",
+      "update_mcp_server": "Modifica un server MCP",
+      "check_mcp_server": "Verifica un server MCP",
+      "remove_mcp_server": "Rimuovi un server MCP",
       "workshop_files": "File dell'officina",
       "workshop_install": "Installa software nell'officina",
       "workshop_manage": "Gestisci l'officina",
@@ -10126,6 +10187,7 @@
       "mail_send": "Invia un’email dal tuo account, dopo la tua approvazione.",
       "read_file": "Legge il testo di uno dei tuoi file.",
       "write_file": "Scrive un file di testo nei tuoi Files, o ne modifica uno.",
+      "write_office_file": "Scrive un file Word, Excel o PowerPoint nei tuoi File.",
       "recall": "Cerca nei suoi ricordi e nei tuoi documenti.",
       "remember": "Ricorda un fatto, una preferenza o una decisione su di te o sulle persone che conosci.",
       "run_code": "Esegue un breve programma per calcolare o convertire, isolato e offline.",
@@ -10158,6 +10220,11 @@
       "api_connect": "Prepara la connessione con un nuovo servizio, per la tua approvazione.",
       "api_update": "Rinomina una connessione, la attiva o disattiva, o propone un altro indirizzo.",
       "api_remove": "Dimentica un servizio che hai connesso.",
+      "list_mcp_servers": "Indica quali server MCP sono connessi e se ciascuno funziona.",
+      "connect_mcp_server": "Prepara la connessione con un servizio che parla MCP, per la tua approvazione.",
+      "update_mcp_server": "Rinomina un server MCP, o lo attiva o disattiva.",
+      "check_mcp_server": "Raggiunge nuovamente un server MCP e indica se funziona.",
+      "remove_mcp_server": "Dimentica un server MCP che hai connesso.",
       "workshop_files": "Copia file tra i tuoi File e la tua officina.",
       "workshop_install": "Installa software nella tua officina, dove rimane.",
       "workshop_manage": "Mostra cosa è installato nella tua officina, disinstalla, la salva o la ripristina.",
@@ -10254,6 +10321,7 @@
       "mail_send": "Invia una nuova email o una risposta da uno dei tuoi account di posta. Vedi ogni messaggio e lo approvi prima che parta.",
       "read_file": "Legge il testo di un file allegato al tuo messaggio o conservato nei tuoi File, in più parti quando è lungo: file di testo, e il testo di file PDF, Word, Excel e PowerPoint e email, estratti su questo server in un processo separato. Le pagine scansionate e le foto di testo (PNG, JPEG, WebP) non hanno testo da estrarre: un modello che vede le immagini, uno dei tuoi, trascrive ciò che dicono, al massimo {$scanPages} pagine, a meno che l'amministratore non lo abbia disattivato.",
       "write_file": "Scrive un file di testo nei tuoi Files (note, Markdown, codice, CSV, impostazioni), o ne modifica uno esistente, interamente o in alcuni passaggi. Ogni modifica è una nuova versione: quella precedente viene conservata e puoi tornarci in Files. Non modifica mai un file condiviso tramite link, uno nel cestino o uno che è cambiato da quando è stato letto. Non per PDF, documenti Office o immagini.",
+      "write_office_file": "Scrive un documento Word, una cartella di lavoro Excel o una presentazione PowerPoint nei tuoi File, su questo server: nulla viene inviato altrove. I suoi grafici e le formule possono essere modificati in seguito. Utilizza solo immagini dei tuoi File e rifiuta formule che raggiungerebbero un sito web, un altro file o un programma. Riscrive solo un file che ha scritto esso stesso, come nuova versione: uno dei tuoi non viene mai sovrascritto.",
       "recall": "Cerca in ciò che ricorda di te e nei documenti che gli hai dato, per rispondere con quello che hai già detto. Ogni risultato arriva con la sua fonte.",
       "remember": "Conserva un fatto duraturo, una preferenza, una decisione o un modo di fare, su di te o su persone che conosci. Un nuovo valore sostituisce il vecchio, come una nuova città. Password, numeri di carta e altri segreti non vengono mai conservati qui, e puoi correggere o cancellare tutto in Memoria.",
       "run_code": "Esegue un breve programma (Python, Node.js o Bash) per calcolare, convertire o analizzare dati. È isolato: niente internet, nessun accesso ai tuoi file tranne quelli che gli vengono affidati, e dopo non resta nulla.",
@@ -10286,6 +10354,11 @@
       "api_connect": "Annota l'indirizzo di un servizio e come accedervi, poi lascia la decisione a te in Il mio Bragnan, API. Non viene contattato nulla e nessuna chiave viene usata prima della tua approvazione. Scegli tu stesso la chiave; l'assistente non la chiede mai nella conversazione.",
       "api_update": "Rinomina una connessione, la disattiva o riattiva, o annota cosa può fare il servizio. Un altro indirizzo, un altro metodo di accesso o il permesso di modificare cose è solo una proposta: ti aspetta in Il mio Bragnan, API.",
       "api_remove": "Rimuove la connessione con un servizio, dopo averti chiesto. La chiave rimane nella tua cassaforte e nulla viene eliminato dal servizio stesso.",
+      "list_mcp_servers": "Elenca i server MCP che hai connesso, se ciascuno funziona e quanti dei suoi strumenti ha l'assistente. Non contatta nessuno di essi.",
+      "connect_mcp_server": "Annota l'indirizzo di un server e perché sarebbe utile, poi lascia la decisione a te, sotto la risposta o ne Il mio Bragnan, server MCP. Nulla viene inviato lì prima che tu lo connetta. Accedi al servizio tu stesso o digita tu stesso il suo token; l'assistente non lo vede mai.",
+      "update_mcp_server": "Rinomina un server che hai connesso, o lo disattiva o riattiva. Non può cambiare il suo indirizzo, il suo token o quali dei suoi strumenti vengono utilizzati.",
+      "check_mcp_server": "Raggiunge un server che hai connesso con l'accesso che gli hai fornito e annota se funziona. Se il server ha cambiato i suoi strumenti, i nuovi aspettano che tu li accetti.",
+      "remove_mcp_server": "Rimuove un server che hai connesso, dopo averti chiesto, con il suo token o il suo accesso. Nulla viene eliminato presso il servizio stesso.",
       "workshop_files": "Copia uno dei tuoi file nella tua officina in modo che il software lì possa lavorarci, salva un risultato dall'officina nei tuoi File, o elenca cosa c'è nell'officina. I tuoi File non vengono mai aperti all'officina nel suo insieme: ogni file viene copiato per nome, fino a {$workshopCopyMb} MB. Non ti chiede prima.",
       "workshop_install": "Installa strumenti e librerie da PyPI (Python), npm (Node.js) o conda-forge (programmi come ffmpeg o pandoc) nella tua officina, dove rimangono per la prossima volta. Ti chiede prima, con i nomi esatti: chiunque può pubblicare un pacchetto in questi posti. Niente viene installato sul server stesso, niente viene eseguito come amministratore, e l'installazione raggiunge solo quei posti. L'officina viene salvata prima, così puoi tornare indietro.",
       "workshop_manage": "Mostra cosa è installato nella tua officina e lo spazio che occupa, disinstalla software e salva l'officina (gli ultimi tre vengono conservati) senza chiedere. Ripristinarla come era ti chiede prima: ciò che è stato fatto da allora viene perso. Svuotarla ti chiede ogni volta: tutto ciò che contiene viene cancellato definitivamente, incluse le sue copie salvate.",
@@ -11182,6 +11255,12 @@
         "about": "Le pagine scansionate e le foto di testo non hanno testo nel file: un modello che vede le immagini trascrive ciò che dicono, pagina per pagina. È un modello che ogni persona ha già, su questo server o presso un fornitore, e conta nei loro limiti di spesa.",
         "value_on": "Attivo: scansioni e foto vengono lette",
         "value_off": "Disattivo: vengono letti solo i documenti che contengono testo"
+      },
+      "feature_office_files": {
+        "name": "File Word, Excel e PowerPoint",
+        "about": "Bragnan scrive documenti Word, cartelle di lavoro Excel e presentazioni PowerPoint nei File della persona che lo richiede, su questo server e senza sandbox. Se disattivato, quelli già scritti rimangono e vengono ancora mostrati in File.",
+        "value_on": "Attivo: le persone possono richiederli",
+        "value_off": "Disattivo: Bragnan scrive solo file di testo"
       },
       "home_layout": {
         "name": "Disposizione della schermata iniziale",

@@ -1790,7 +1790,8 @@
       "backup_no_room": "Disken har for lite plass igjen til å gjenopprette denne sikkerhetskopien trygt.",
       "private": "En privat samtale deles ikke: ingenting av den er ment å bli værende.",
       "no_answer": "Det er ikke noe svar å dele ennå.",
-      "too_many_links": "Du har allerede mange lenker. Stopp en du ikke lenger trenger først."
+      "too_many_links": "Du har allerede mange lenker. Stopp en du ikke lenger trenger først.",
+      "already_connected": "Denne serveren er allerede tilkoblet."
     },
     "payload_too_large": "Dette er større enn tillatt.",
     "demo": "Ikke en del av demoen: på din egen Bragnan fungerer dette."
@@ -3886,6 +3887,15 @@
     "scanInfo": {
       "infected": "En skanning for skadelig programvare flagget denne filen: den kan ikke åpnes, lastes ned eller deles.",
       "pending": "Filen blir sjekket for skadelig programvare."
+    },
+    "office": {
+      "sheets": "Ark",
+      "page": "Forhåndsvisning av {name}",
+      "rows": "De første {shown} linjene av {total} vises. Last ned filen for å se alle.",
+      "failed": "Denne filen kunne ikke vises her. Last den ned for å åpne den.",
+      "approximate": "Denne forhåndsvisningen er nær filen, men ikke nøyaktig: skrifttyper og sideskift kan avvike i Word, Excel eller PowerPoint.",
+      "loading": "Leser filen…",
+      "empty": "Dette arket er tomt."
     }
   },
   "storage": {
@@ -5413,6 +5423,37 @@
       "needsManager": "Ingenting installerer seg selv på denne serveren: det krever manageren, som denne installasjonen ikke har.",
       "connectFirst": "Ingenting installerer seg selv ennå: koble Bragnan til plattformen først.",
       "failed": "Bragnan {version} installerte seg ikke selv, og prøves ikke igjen. Du kan fortsatt trykke Oppdater."
+    },
+    "notes": {
+      "original": "Original",
+      "translation": "Oversett",
+      "translationAbout": "Assistenten din oversetter disse notatene til ditt språk, med din modell.",
+      "translationWorking": "Oversetter…",
+      "summary": "Oppsummer",
+      "summaryAbout": "Assistenten din sier hva som er viktig på noen få linjer, med din modell.",
+      "summaryWorking": "Oppsummerer…",
+      "noModel": "Dette trenger en modell: legg til en i Min Bragnan, Modeller.",
+      "failed": "Notatene kunne ikke leses av assistenten",
+      "byBragnan": "Skrevet av assistenten din fra prosjektets notater, som er referansen."
+    },
+    "versions": {
+      "all": "Alle versjoner ({count})",
+      "title": "Alle versjoner",
+      "intro": "Hva hver versjon av Bragnan endret. Trykk på en for å lese den.",
+      "none": "Listen kommer ved neste sjekk etter nye versjoner.",
+      "current": "Installert",
+      "newer": "Tilgjengelig",
+      "beta": "Beta",
+      "ran": "installert her den {day}",
+      "pages": {
+        "first": "Første side",
+        "previous": "Forrige side",
+        "next": "Neste side",
+        "last": "Siste side"
+      },
+      "currentInfo": "Versjonen denne serveren kjører nå.",
+      "newerInfo": "Nyere enn versjonen denne serveren kjører: du kan installere den.",
+      "betaInfo": "En versjon publisert tidlig, for å bli prøvd før alle får den."
     }
   },
   "installCount": {
@@ -7481,7 +7522,9 @@
       "required": "Denne serveren ber deg logge på. Du vil bli sendt til påloggingssiden og komme tilbake hit.",
       "button": "Logg på",
       "again": "Logg på igjen",
-      "needed": "Denne serveren krever at du logger på."
+      "needed": "Denne serveren krever at du logger på.",
+      "offered": "Denne serveren fungerer uten konto. Logg inn for å bruke verktøyene som trenger en, som de om din egen konto.",
+      "later": "Senere"
     },
     "kind": "Type server",
     "kindHttp": "Adresse",
@@ -7524,7 +7567,18 @@
     "programInfo": "Denne serveren er et program som kjører her, i sandkassen, i stedet for en adresse på nettet.",
     "internetInfo": "Dette programmet kan nå nettsteder administratoren tillater.",
     "envMax": "Et program kan ha maks {$programVariables} variabler.",
-    "networkOff": "En administrator har slått av internettilgang for programmer."
+    "networkOff": "En administrator har slått av internettilgang for programmer.",
+    "proposed": {
+      "title": "Venter på din avgjørelse",
+      "intro": "Assistenten din foreslår disse serverne. Ingenting sendes til dem før du kobler dem til.",
+      "connect": "Koble til",
+      "decline": "Avslå",
+      "connected": "{name} er tilkoblet",
+      "declined": "Denne serveren ble avslått eller fjernet siden.",
+      "open": "Åpne",
+      "outside": "Assistenten din har nettopp lest noe utenfra, for eksempel en nettside. Forsikre deg om at dette er tjenestens egen adresse før du kobler den til.",
+      "token": "Tilgangstoken for {name}"
+    }
   },
   "oauth": {
     "title": "Tilkoblede kontoer",
@@ -8262,6 +8316,7 @@
       "thinking": "Slik resonnerte den",
       "steps": "{count, plural, one {# trinn} other {# trinn}}",
       "stepFailed": "mislyktes",
+      "stepFailedInfo": "Dette trinnet svarte med en feil.",
       "stepCut": "For langt til å vises i sin helhet: resten er i det opprinnelige arkivet.",
       "attachmentAt": "Denne filen var på {path}. Den ble ikke importert.",
       "attachmentMissing": "Bare navnet på denne filen er i arkivet."
@@ -9998,6 +10053,7 @@
       "mail_send": "Send en e-post",
       "read_file": "Les en fil i Filer",
       "write_file": "Skriv en tekstfil i Filer",
+      "write_office_file": "Skriv en Word-, Excel- eller PowerPoint-fil",
       "recall": "Søk i minne",
       "remember": "Huske noe",
       "run_code": "Kjøre kode",
@@ -10030,6 +10086,11 @@
       "api_connect": "Foreslå et API å koble til",
       "api_update": "Endre et tilkoblet API",
       "api_remove": "Fjern et tilkoblet API",
+      "list_mcp_servers": "List MCP-servere",
+      "connect_mcp_server": "Foreslå en MCP-server å koble til",
+      "update_mcp_server": "Endre en MCP-server",
+      "check_mcp_server": "Sjekk en MCP-server",
+      "remove_mcp_server": "Fjern en MCP-server",
       "workshop_files": "Filer i verkstedet",
       "workshop_install": "Installer programvare i verkstedet",
       "workshop_manage": "Administrer verkstedet",
@@ -10126,6 +10187,7 @@
       "mail_send": "Sender en e-post fra kontoen din, etter at du godkjenner den.",
       "read_file": "Leser teksten i en av filene dine.",
       "write_file": "Skriver en tekstfil i Filer, eller endrer en.",
+      "write_office_file": "Skriver en Word-, Excel- eller PowerPoint-fil i filene dine.",
       "recall": "Søker i det den husker og dokumentene dine.",
       "remember": "Lagrer et faktum, en preferanse eller en beslutning om deg eller personer du kjenner.",
       "run_code": "Kjører et kort program for å beregne eller konvertere, isolert og offline.",
@@ -10158,6 +10220,11 @@
       "api_connect": "Forbereder tilkoblingen til en ny tjeneste, for at du skal godkjenne.",
       "api_update": "Gir nytt navn til en tilkobling, slår den av eller på, eller foreslår en annen adresse for den.",
       "api_remove": "Glemmer en tjeneste du har koblet til.",
+      "list_mcp_servers": "Forteller hvilke MCP-servere som er tilkoblet, og om hver enkelt fungerer.",
+      "connect_mcp_server": "Forbereder tilkoblingen til en tjeneste som snakker MCP, for at du skal godkjenne.",
+      "update_mcp_server": "Omdøper en MCP-server, eller slår den av eller på.",
+      "check_mcp_server": "Når en MCP-server igjen og forteller om den fungerer.",
+      "remove_mcp_server": "Glemmer en MCP-server du har koblet til.",
       "workshop_files": "Kopierer filer mellom Dine filer og verkstedet ditt.",
       "workshop_install": "Installerer programvare i verkstedet ditt, der den blir værende.",
       "workshop_manage": "Viser hva som er installert i verkstedet ditt, avinstallerer, lagrer det eller setter det tilbake.",
@@ -10254,6 +10321,7 @@
       "mail_send": "Sender en ny e-post eller et svar fra en av e-postkontoene dine. Du ser hver melding og godkjenner den før den sendes.",
       "read_file": "Leser teksten i en fil som er vedlagt meldingen din eller lagret i Filene dine, i flere deler når den er lang: tekstfiler, og teksten i PDF-, Word-, Excel- og PowerPoint-filer og e-poster, hentet ut på denne serveren i en egen prosess. Skannede sider og bilder av tekst (PNG, JPEG, WebP) har ingen tekst å hente ut: en modell som ser bilder, en av dine, skriver ned hva de sier, {$scanPages} sider på det meste, med mindre administratoren har slått det av.",
       "write_file": "Skriver en tekstfil i Filer (notater, Markdown, kode, CSV, innstillinger), eller endrer en som finnes, helt eller delvis. Hver endring er en ny versjon: den forrige beholdes, og du kan gå tilbake til den i Filer. Den endrer aldri en fil du har delt via en lenke, en i søpla, eller en som har endret seg siden den ble lest. Ikke for PDF, kontordokumenter eller bilder.",
+      "write_office_file": "Skriver et Word-dokument, en Excel-arbeidsbok eller en PowerPoint-presentasjon i filene dine, på denne serveren: ingenting sendes noe sted. Diagrammer og formler kan endres i etterkant. Den bruker kun bilder fra filene dine, og avviser formler som vil nå et nettsted, en annen fil eller et program. Den skriver kun på nytt en fil den selv har skrevet, som en ny versjon: dine filer blir aldri overskrevet.",
       "recall": "Søker i det den husker om deg og dokumentene du har gitt den, for å svare med det du allerede har fortalt. Hvert resultat kommer med kilden.",
       "remember": "Lagrer et varig faktum, en preferanse, en beslutning eller en måte å gjøre ting på, om deg eller folk du kjenner. En ny verdi erstatter den gamle, for eksempel en ny by. Passord, kortnumre og andre hemmeligheter lagres aldri her, og du kan rette eller slette alt i Minne.",
       "run_code": "Kjører et kort program (Python, Node.js eller Bash) for å beregne, konvertere eller analysere data. Det er isolert: ikke internett, ingen tilgang til filene dine utenom de som blir gitt til det, og ingenting lagres etterpå.",
@@ -10286,6 +10354,11 @@
       "api_connect": "Skriver ned adressen til en tjeneste og hvordan du logger inn på den, og overlater deretter avgjørelsen til deg i Min Bragnan, API-er. Ingenting kontaktes og ingen nøkkel brukes før du godkjenner. Du velger nøkkelen selv; assistenten ber aldri om den i samtalen.",
       "api_update": "Gir nytt navn til en tilkobling, slår den av eller på igjen, eller noterer hva tjenesten kan gjøre. En annen adresse, en annen måte å logge inn på eller retten til å endre ting er bare et forslag: det venter på deg i Min Bragnan, API-er.",
       "api_remove": "Fjerner tilkoblingen til en tjeneste, etter å ha spurt deg. Nøkkelen blir værende i din vault, og ingenting slettes hos selve tjenesten.",
+      "list_mcp_servers": "Lister opp MCP-serverne du har koblet til, om hver enkelt fungerer, og hvor mange av verktøyene dens assistenten har. Den kontakter ingen av dem.",
+      "connect_mcp_server": "Skriver ned adressen til en server og hvorfor den vil hjelpe, og overlater avgjørelsen til deg, under svaret eller i Min Bragnan, MCP-servere. Ingenting sendes dit før du kobler den til. Du logger inn på tjenesten selv, eller skriver inn tokenet selv; assistenten ser det aldri.",
+      "update_mcp_server": "Omdøper en server du har koblet til, eller slår den av eller på igjen. Den kan ikke endre adressen, tokenet eller hvilke verktøy som brukes.",
+      "check_mcp_server": "Når en server du har koblet til med påloggingen du ga, og noterer om den fungerer. Hvis serveren endret verktøyene sine, venter de nye på at du skal godta dem.",
+      "remove_mcp_server": "Fjerner en server du har koblet til, etter å ha spurt deg, med tokenet eller påloggingen. Ingenting slettes på selve tjenesten.",
       "workshop_files": "Kopierer én av filene dine inn i verkstedet ditt slik at programvaren der kan arbeide med den, lagrer et resultat fra verkstedet i Dine filer, eller viser hva som er i verkstedet. Dine filer blir aldri åpnet for verkstedet som helhet: hver fil kopieres ved navn, opptil {$workshopCopyMb} MB. Den spør deg ikke først.",
       "workshop_install": "Installerer verktøy og biblioteker fra PyPI (Python), npm (Node.js) eller conda-forge (programmer som ffmpeg eller pandoc) i verkstedet ditt, der de blir værende til neste gang. Den spør deg først, med de nøyaktige navnene: hvem som helst kan publisere en pakke på disse stedene. Ingenting installeres på selve serveren, ingenting kjøres som administrator, og installasjonen når bare disse stedene. Verkstedet lagres på forhånd, slik at du kan gå tilbake.",
       "workshop_manage": "Viser hva som er installert i verkstedet ditt og hvor mye plass det tar, avinstallerer programvare og lagrer verkstedet (de tre siste beholdes) uten å spørre. Å sette det tilbake som det var, spør deg først: det som er gjort der siden, går tapt. Å tømme det spør deg hver gang: alt i det slettes for godt, inkludert de lagrede kopiene.",
@@ -11182,6 +11255,12 @@
         "about": "Skannede sider og bilder av tekst har ingen tekst i filen: en modell som ser bilder skriver ned hva de sier, side for side. Det er en modell hver person allerede har, på denne serveren eller hos en leverandør, og den teller i deres utgiftsgrenser.",
         "value_on": "På: skanninger og bilder leses",
         "value_off": "Av: bare dokumenter som inneholder tekst leses"
+      },
+      "feature_office_files": {
+        "name": "Word-, Excel- og PowerPoint-filer",
+        "about": "Bragnan skriver Word-dokumenter, Excel-arbeidsbøker og PowerPoint-presentasjoner i filene til personen som spør, på denne serveren og uten sandkasse. Slått av, forblir de allerede skrevne filene, og vises fortsatt i filene.",
+        "value_on": "På: personer kan be om dem",
+        "value_off": "Av: Bragnan skriver kun tekstfiler"
       },
       "home_layout": {
         "name": "Oppstilling av startskjermen",

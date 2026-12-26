@@ -176,7 +176,7 @@ pub enum EventType {
     /// Places of the app the agent shows, with its words (`show_in_app`, ADR-0059).
     #[serde(rename = "guide.shown")]
     GuideShown,
-    /// Files the agent created: images, videos, music, sounds, speech (ADR-0086).
+    /// Files the agent created: images, videos, music, sounds, speech (ADR-0086), Office files (ADR-0162).
     #[serde(rename = "media.created")]
     MediaCreated,
     /// What the request may use changed: its budget, its time, deep research (ADR-0098).

@@ -60,6 +60,7 @@ import { useApi, useApp } from "@/state";
 import { AnswerCard, AnswerHead } from "@/ui/AnswerCard";
 import { ApprovalCard } from "@/ui/ApprovalCard";
 import { ApiProposal } from "@/ui/ApiProposal";
+import { McpProposal } from "@/ui/McpProposal";
 import { Proposal } from "@/ui/Proposal";
 
 import { PicturesNote, RunFailed } from "@/ui/ModelTrouble";
@@ -854,6 +855,11 @@ export default function Chat() {
                       <ApiProposal key={s.id} id={s.subject?.id ?? ""} />
                     ))}
                   {turn.view.steps
+                    .filter((s) => s.tool === "connect_mcp_server" && s.status === "succeeded" && s.subject)
+                    .map((s) => (
+                      <McpProposal key={s.id} id={s.subject?.id ?? ""} />
+                    ))}
+                  {turn.view.steps
                     .filter((s) => s.subject?.kind === "proposal" && s.status === "succeeded")
                     .map((s) => (
                       <Proposal
@@ -1120,7 +1126,7 @@ function AtLimit({ runId, limit }: { runId: string; limit: string }) {
         />
       </View>
       <Note>{t(limit === "cost_unknown" ? "hintCost" : own ? "hintOwn" : "hint")}</Note>
-      {failed && <Note tone="danger">{tc("error")}</Note>}
+      {failed && <Notice tone="danger">{tc("error")}</Notice>}
       <Sheet open={editing} title={t("change")} close={tp("close")} onClose={() => setEditing(false)}>
         {run.data && (
           <LimitsForm

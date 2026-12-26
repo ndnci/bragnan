@@ -297,6 +297,21 @@
     "refusedKey": "API'en nægtede denne nøgle.",
     "notReached": "Det kunne ikke forbindes. Siden forklarer hvorfor og lader dig rette det."
   },
+  "mcp": {
+    "title": "Forbind værktøjerne fra {name}?",
+    "address": "Adresse: {url}",
+    "outside": "Din assistent har lige læst noget udefra, f.eks. en webside. Sørg for, at dette er tjenestens egen adresse, før du forbinder den.",
+    "token": "Adgangstoken",
+    "tokenKept": "Det afprøves og opbevares derefter krypteret. Assistenten ser det aldrig.",
+    "connect": "Forbind",
+    "decline": "Afvis",
+    "onSite": "Åbn på siden",
+    "connected": "{name} er forbundet",
+    "declined": "Denne server blev afvist eller er siden blevet fjernet.",
+    "signIn": "Denne server beder dig om at logge ind: forbind den på siden, som lige er åbnet.",
+    "refusedToken": "Serveren nægtede dette token.",
+    "notReached": "Det kunne ikke forbindes. Siden forklarer hvorfor."
+  },
   "approval": {
     "title": "Tillad: {title}?",
     "allow": "Tillad",

@@ -14,6 +14,7 @@ import {
 import { ApiError, type Schemas } from "@bragnan/sdk";
 import { useTranslations } from "next-intl";
 import { useId, useState, type FormEvent, type ReactNode } from "react";
+import { Notice } from "@/components/Notice";
 import { can } from "@/lib/access";
 import {
   useCreateProvider,
@@ -250,7 +251,11 @@ function ServiceNotice({ entry, shared }: { entry: CatalogEntry; shared: boolean
   return (
     <div role="note" className="rounded-xl border border-line bg-surface-2/60 px-3 py-2.5 text-[13px]">
       <p className="m-0">{t(notice)}</p>
-      {shared && notice !== "opencode_zen" && <p className="m-0 mt-1.5 text-warn">{t(`${notice}_shared`)}</p>}
+      {shared && notice !== "opencode_zen" && (
+        <Notice tone="warn" className="mt-2">
+          {t(`${notice}_shared`)}
+        </Notice>
+      )}
     </div>
   );
 }
@@ -566,9 +571,9 @@ function PlanStatus({ provider: p }: { provider: Provider }) {
   return (
     <div className="-mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
       {lost ? (
-        <p role="status" className="m-0 flex-1 basis-64 text-danger">
+        <Notice role="status" className="flex-1 basis-64">
           {t("card.signInAgainWhy")}
-        </p>
+        </Notice>
       ) : (
         <p className="m-0 text-muted">{t("card.using")}</p>
       )}
@@ -791,9 +796,7 @@ function AddProvider({
             <p className="m-0 text-xs text-muted">{t("sharedHelp")}</p>
           )}
           {create.error && !Object.keys(errors).length && (
-            <p role="alert" className="m-0 text-sm text-danger">
-              {errorMessage(create.error, tAll)}
-            </p>
+            <Notice role="alert">{errorMessage(create.error, tAll)}</Notice>
           )}
           {offerAnyway && <p className="m-0 text-xs text-muted">{t("guide.anywayHelp")}</p>}
         </>

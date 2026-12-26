@@ -12,6 +12,7 @@ import { After } from "@/ui/importing/After";
 import { Before, type Asked } from "@/ui/importing/Before";
 import { UndoButton, Undone } from "@/ui/importing/Undo";
 import { Button, Label, Note, Notice, Row, Screen, Title } from "@/ui/kit";
+import { Tag } from "@/ui/answer/parts";
 import { SkeletonRows } from "@/ui/Skeleton";
 
 type Item = Schemas["AgentImport"];
@@ -190,9 +191,9 @@ export default function Import() {
                   <Label>{name}</Label>
                   <Note>{when}</Note>
                 </View>
-                <Note tone={i.status === "done" ? "ok" : i.status === "failed" ? "danger" : undefined}>
+                <Tag tone={i.status === "done" ? "good" : i.status === "failed" ? "danger" : "neutral"}>
                   {state}
-                </Note>
+                </Tag>
               </Row>
             );
           })}
