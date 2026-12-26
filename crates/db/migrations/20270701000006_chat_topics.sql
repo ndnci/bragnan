@@ -4,6 +4,8 @@
 -- only names its writer: learned from what the person writes in private.
 ALTER TABLE chat_links ADD COLUMN sender_id text CHECK (length(sender_id) BETWEEN 1 AND 500);
 CREATE INDEX chat_links_sender_idx ON chat_links (channel, sender_id) WHERE sender_id IS NOT NULL;
+-- Telegram gives a private chat the id of its person: who linked theirs before is known in a group at once.
+UPDATE chat_links SET sender_id = external_id WHERE channel = 'telegram';
 
 -- A group where the assistant answers. `user_id` is the person who connected it, whoever writes there.
 CREATE TABLE chat_groups (

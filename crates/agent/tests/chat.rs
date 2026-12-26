@@ -30,9 +30,13 @@ fn texts(calls: &FakeChats) -> Vec<String> {
     calls.texts()
 }
 
+/// What somebody writes in their own chat, which Telegram names after them.
 fn text(id: u32, from: &str, text: &str) -> Inbound {
     Inbound {
-        at: At::default(),
+        at: At {
+            sender: Some(from.into()),
+            ..At::default()
+        },
         update_id: id.to_string(),
         from: from.into(),
         lang: None,
@@ -835,8 +839,10 @@ async fn commands_are_answered_without_a_model_and_only_with_what_is_the_persons
 
     let help = said(&told(&db, &cl, &calls, 2, "/help").await);
     for c in bragnan_agent::chat_commands::ALL {
-        assert!(
+        // Connecting a group is only said in a group.
+        assert_eq!(
             help.contains(&format!("{} /{} · ", c.emoji(), c.name())),
+            c.name() != "here",
             "{help}"
         );
     }
@@ -962,8 +968,18 @@ async fn telegram_gets_the_menu_in_every_language() {
         app.set_menu(&menus).await.unwrap();
     }
     let given = sent(&calls, "setMyCommands");
-    assert_eq!(given.len(), menus.len() + 1);
-    assert!(given[0].get("language_code").is_none());
+    // In private chats, then in groups, where connecting the group is one more command.
+    let each = menus.len() + 1;
+    assert_eq!(given.len(), 2 * each);
+    for (menu, scope, here) in [
+        (&given[0], "all_private_chats", false),
+        (&given[each], "all_group_chats", true),
+    ] {
+        assert!(menu.get("language_code").is_none());
+        assert_eq!(menu["scope"]["type"], scope);
+        let commands = menu["commands"].as_array().unwrap();
+        assert_eq!(commands.iter().any(|c| c["command"] == "here"), here);
+    }
     let first = &given[0]["commands"][0];
     assert_eq!(first["command"], "new");
     assert!(first["description"].as_str().unwrap().starts_with("✨ "));
