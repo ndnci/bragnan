@@ -366,7 +366,7 @@ function SkillEditor({ skill, onClose }: { skill: Skill | null; onClose: () => v
                 size="compact-sm"
                 variant="default"
                 onClick={() =>
-                  void sure("skill", { name: skill.name }, () =>
+                  void sure("skill", { name: text(skill).title }, () =>
                     remove.mutate(skill.id, { onSuccess: onClose, onError: notify.error }),
                   )
                 }
@@ -457,7 +457,7 @@ function SkillEditor({ skill, onClose }: { skill: Skill | null; onClose: () => v
                 variant="light"
                 color="red"
                 onClick={() =>
-                  void sure("skill", { name: skill.name }, () =>
+                  void sure("skill", { name: text(skill).title }, () =>
                     remove.mutate(skill.id, { onSuccess: onClose, onError: notify.error }),
                   )
                 }
