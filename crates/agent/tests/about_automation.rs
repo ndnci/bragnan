@@ -12,7 +12,7 @@ use bragnan_agent::runs::{self, RunJob, StartRun};
 use bragnan_agent::tools::automation_changes::{CHANGE_AUTOMATION, READ_AUTOMATION};
 use bragnan_agent::tools::automations::CREATE_AUTOMATION;
 use bragnan_agent::tools::{Registry, Shown, ToolCtx};
-use bragnan_automations::{self as automations, Automation, Definition, Status};
+use bragnan_automations::{self as automations, Automation, Definition, Status, script};
 use bragnan_core::config::Mode;
 use bragnan_db::testing::fresh_db;
 use bragnan_db::{Db, Scope, sqlx};
@@ -62,12 +62,16 @@ async fn asked(db: &Db, me: Scope, about: Uuid, text: &str) -> RunJob {
 }
 
 async fn work(db: &Db, job: &RunJob) {
+    work_with(db, job, &Registry::builtin()).await;
+}
+
+async fn work_with(db: &Db, job: &RunJob, tools: &Registry) {
     let models = Embedders::new(env(), Mode::Test, std::env::temp_dir().join("bragnan-no-models"));
     execute(
         db,
         &env(),
         Mode::Test,
-        &Registry::builtin(),
+        tools,
         &models,
         job,
         &CancellationToken::new(),
@@ -221,4 +225,75 @@ async fn the_request_waits_for_the_person_and_nothing_is_changed_without_them() 
         get(&db, me, a.id).await.action_config["prompt"],
         json!("What does the bike cost?")
     );
+}
+
+/// "Always, for this automation" covers the test of a version that goes no further, and of no other one.
+#[tokio::test]
+async fn under_always_the_test_of_a_version_within_the_limits_is_not_asked_about() {
+    let db = fresh_db().await;
+    let me = ada(&db).await;
+    let d: Definition = serde_json::from_value(json!({
+        "name": "Price of the bike", "trigger": "schedule", "schedule_kind": "cron", "schedule": "0 * * * *",
+        "action": "script", "action_config": {}
+    }))
+    .unwrap();
+    let draft = |sites: &[&str]| -> script::Draft {
+        serde_json::from_value(json!({
+            "language": "python", "code": "print(1)", "sites": sites, "summary": "Reads the price."
+        }))
+        .unwrap()
+    };
+    let now = OffsetDateTime::now_utc();
+    let mut tx = db.scoped(me).await.unwrap();
+    let (a, first) = script::create(&mut tx, &d, &draft(&["shop.example"]), now, true)
+        .await
+        .unwrap();
+    script::approve(&mut tx, me, a.id, first.id, now).await.unwrap();
+    tx.commit().await.unwrap();
+    let run = asked(&db, me, a.id, "It is late.").await;
+    let c = ctx(&db, me, run.run_id).await;
+    let token = bragnan_core::redact::Secret::new("x".repeat(32));
+    let client = bragnan_sandbox::client::SandboxClient::new("http://127.0.0.1:9", token).unwrap();
+    let tools = Registry::builtin().with_sandbox(Some(client));
+    let test = tools.get("test_automation_script").unwrap();
+    let write = async |sites: &[&str]| {
+        let mut tx = db.scoped(me).await.unwrap();
+        let v = script::propose(&mut tx, a.id, &draft(sites)).await.unwrap();
+        tx.commit().await.unwrap();
+        json!({ "automation_id": a.id, "version": v.version })
+    };
+    let free = async |args: &Value| {
+        let (rule, read) = (
+            test.standing_approval(&c, args).await,
+            test.stays_on_site(&c, args).await,
+        );
+        assert_eq!(rule, read);
+        rule
+    };
+    // A whole request: what the last runs found is read, then the version is tested.
+    let asks = async |args: &Value| {
+        let text = format!("[[tool:{READ_AUTOMATION} {args}]] [[tool:test_automation_script {args}]]");
+        let job = asked(&db, me, a.id, &text).await;
+        work_with(&db, &job, &tools).await;
+        let mut tx = db.scoped(me).await.unwrap();
+        let waiting = approvals::list_pending(&mut tx).await.unwrap();
+        waiting.iter().filter(|w| w.run_id == job.run_id).count()
+    };
+    let within = write(&["shop.example"]).await;
+    assert!(!free(&within).await, "the person did not say so yet");
+    assert_eq!(asks(&json!({ "automation_id": a.id })).await, 1);
+    let mut tx = db.scoped(me).await.unwrap();
+    script::set_always(&mut tx, me, a.id, true).await.unwrap();
+    tx.commit().await.unwrap();
+    assert!(free(&within).await);
+    assert_eq!(asks(&json!({ "automation_id": a.id })).await, 0);
+
+    let further = write(&["shop.example", "elsewhere.example"]).await;
+    assert!(!free(&further).await, "another site is another question");
+    assert_eq!(asks(&json!({ "automation_id": a.id })).await, 1);
+    assert!(
+        !free(&within).await,
+        "a version that was replaced is not tested freely"
+    );
+    assert!(!free(&json!({ "automation_id": Uuid::now_v7() })).await);
 }

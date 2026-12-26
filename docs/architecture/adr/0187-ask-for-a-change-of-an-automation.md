@@ -32,6 +32,8 @@ for longer (ADR-0117).
   when its test has passed and it goes no further than the version that runs: no other site, no more wakes, the same request to the
   assistant when it wakes, no other or larger permission. Any other one waits for the person, and says why. Only the person says so, from the
   app or the terminal, and takes it back on the page of the automation; the journal marks what ran without them.
+- **The test of such a version is not asked about either**, even once the request has read what the last runs found (ADR-0039): it reaches
+  nothing that the next run would not. Asking there would have been one question for each version, which is what the person gave up.
 - **No automation changes another**: a run started by one cannot call these tools to write.
 
 ## Consequences

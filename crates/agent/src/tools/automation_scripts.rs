@@ -428,6 +428,23 @@ impl TestScript {
         let instance = crate::sandbox_features::read_sites(&ctx.db, ctx.scope).await?;
         Ok(scripts::allowed_sites(&v.sites, instance.as_deref()))
     }
+
+    /// The person let the next versions of this automation run without asking (ADR-0187), and this one goes
+    /// no further than the one that runs: its test does nothing that its next run would not do.
+    async fn allowed_for_good(&self, ctx: &ToolCtx, args: &Value) -> bool {
+        let Ok(id) = automation_id(args) else {
+            return false;
+        };
+        let number = args.get("version").and_then(Value::as_i64).map(|n| n as i32);
+        let Ok(mut tx) = ctx.db.scoped(ctx.scope).await else {
+            return false;
+        };
+        let Ok(v) = scripts::version(&mut tx, id, number).await else {
+            return false;
+        };
+        matches!(v.status.as_str(), "pending" | "approved")
+            && scripts::needs_only_its_test(&mut tx, &v).await.unwrap_or(false)
+    }
 }
 
 impl Tool for TestScript {
@@ -438,6 +455,15 @@ impl Tool for TestScript {
     /// The program reads web pages.
     fn outside_content(&self) -> bool {
         true
+    }
+
+    fn standing_approval<'a>(&'a self, ctx: &'a ToolCtx, args: &'a Value) -> BoxFuture<'a, bool> {
+        Box::pin(self.allowed_for_good(ctx, args))
+    }
+
+    /// Also once the request has read what the last runs found, which every repair does.
+    fn stays_on_site<'a>(&'a self, ctx: &'a ToolCtx, args: &'a Value) -> BoxFuture<'a, bool> {
+        Box::pin(self.allowed_for_good(ctx, args))
     }
 
     fn approval_note<'a>(&'a self, ctx: &'a ToolCtx, args: &'a Value) -> BoxFuture<'a, Option<String>> {

@@ -13,8 +13,8 @@ its Conventional Commits.
 - **A run that failed can be repaired from the history**: Bragnan finds out why, and proposes a correction.
 - Your assistant can now read an automation and change its request, its time or its pause. You see what it was and what it becomes before
   you approve. An automation that is not complete is no longer put to you: the assistant corrects it first.
-- **Approve the next versions too.** The arrow beside Approve has "Always, for this automation": the next versions of its program run once
-  their test passes, as long as they reach no other site and may do nothing more. Otherwise you are asked, and told why. You take it back
+- **Approve the next versions too.** The arrow beside Approve has "Always, for this automation": the next versions of its program are tested
+  and then run without asking you, as long as they reach no other site and may do nothing more. Otherwise you are asked, and told why. You take it back
   on the page of the automation. In a terminal: `bragnan automations approve --always`.
 - On a phone, the name of a step is no longer cut in the middle of a word.
 
