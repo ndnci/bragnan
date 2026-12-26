@@ -50,7 +50,7 @@ export function TableTrigger({
           icon: (
             <span
               className="size-2.5 shrink-0 rounded-full"
-              style={{ background: inkOf(c.color ?? "") }}
+              style={{ background: inkOf(c.color) }}
               aria-hidden="true"
             />
           ),

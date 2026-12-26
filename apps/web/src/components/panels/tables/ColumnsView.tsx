@@ -75,7 +75,7 @@ export function ColumnsView({
       : [
           // Always there to put a card back, unless every row must say something.
           ...(field.required && without.items.length === 0 ? [] : [without]),
-          ...(field.options.choices ?? []).map((c) => lane(c.id, c.name, inkOf(c.color))),
+          ...(field.options.choices ?? []).map((c) => lane(c.id ?? "", c.name, inkOf(c.color))),
         ];
   return (
     <div className="flex flex-col gap-3">

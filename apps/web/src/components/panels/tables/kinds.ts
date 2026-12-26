@@ -33,7 +33,7 @@ export const LOOK_ICONS: Record<Look, Icon> = {
 };
 
 /** The colour of a choice, as a value of CSS. */
-export const inkOf = (color: string) =>
+export const inkOf = (color = "gray") =>
   color === "violet" ? "var(--accent)" : `var(--mantine-color-${mantineColor(color)}-6)`;
 
 export const KIND_ICONS: Record<FieldKind, Icon> = {
