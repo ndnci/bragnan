@@ -40,9 +40,12 @@ function put(href, ics) {
   seq += 1;
   resources.set(href, { ics, etag: `"e${seq}"`, deleted: false });
 }
-/** Placed when somebody asks for the first time: a run that began before midnight reads them the day after. */
+/** Placed when the calendars are first asked for: a run that starts before midnight and tells this story
+ * after it would look for them on the wrong day. */
+let placed = false;
 function place() {
-  if (resources.size > 0) return;
+  if (placed) return;
+  placed = true;
   put(
     `${WORK}standup.ics`,
     vevent("standup@fake", [
