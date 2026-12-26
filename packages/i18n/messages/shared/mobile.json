@@ -336,6 +336,8 @@
     },
     "message": {
       "options": "Options for this message",
+      "whole": "See the whole message",
+      "yours": "Your request",
       "delete": "Delete",
       "sure": "Delete this request?",
       "about": "Your message, its answer and its steps are deleted for good. What it made, such as files or tasks, and what I remember from it stay.",
@@ -1516,6 +1518,8 @@
     },
     "message": {
       "options": "Options de ce message",
+      "whole": "Voir le message complet",
+      "yours": "Votre demande",
       "delete": "Supprimer",
       "sure": "Supprimer cette demande ?",
       "about": "Votre message, sa réponse et ses étapes sont supprimés définitivement. Ce qu’elle a créé, comme des fichiers ou des tâches, et ce que j’en ai retenu restent.",
@@ -2696,6 +2700,8 @@
     },
     "message": {
       "options": "Opciones para este mensaje",
+      "whole": "Ver el mensaje completo",
+      "yours": "Tu solicitud",
       "delete": "Eliminar",
       "sure": "¿Eliminar esta solicitud?",
       "about": "Tu mensaje, su respuesta y sus pasos se eliminan para siempre. Lo que hizo, como archivos o tareas, y lo que recuerdo de ello permanece.",
@@ -3876,6 +3882,8 @@
     },
     "message": {
       "options": "Opzioni per questo messaggio",
+      "whole": "Vedi il messaggio completo",
+      "yours": "La tua richiesta",
       "delete": "Elimina",
       "sure": "Eliminare questa richiesta?",
       "about": "Il tuo messaggio, la sua risposta e i suoi passaggi vengono eliminati definitivamente. Ciò che ha creato, come file o attività, e ciò che ricordo da esso rimangono.",
@@ -5056,6 +5064,8 @@
     },
     "message": {
       "options": "Optionen für diese Nachricht",
+      "whole": "Die gesamte Nachricht anzeigen",
+      "yours": "Deine Anfrage",
       "delete": "Löschen",
       "sure": "Diese Anfrage löschen?",
       "about": "Deine Nachricht, ihre Antwort und ihre Schritte werden endgültig gelöscht. Was sie erstellt hat, wie Dateien oder Aufgaben, und das, woran ich mich von ihr erinnere, bleibt erhalten.",
@@ -6236,6 +6246,8 @@
     },
     "message": {
       "options": "Opties voor dit bericht",
+      "whole": "Bekijk het volledige bericht",
+      "yours": "Uw verzoek",
       "delete": "Verwijderen",
       "sure": "Dit verzoek verwijderen?",
       "about": "Jouw bericht, het antwoord en de stappen worden definitief verwijderd. Wat het heeft gemaakt, zoals bestanden of taken, en wat ik ervan onthoud, blijft behouden.",
@@ -7416,6 +7428,8 @@
     },
     "message": {
       "options": "Opções para esta mensagem",
+      "whole": "Ver a mensagem completa",
+      "yours": "Seu pedido",
       "delete": "Eliminar",
       "sure": "Eliminar este pedido?",
       "about": "A sua mensagem, a resposta e as etapas são eliminadas permanentemente. O que o pedido criou, como ficheiros ou tarefas, e o que me lembro dele permanecem.",
@@ -8596,6 +8610,8 @@
     },
     "message": {
       "options": "Alternativ för detta meddelande",
+      "whole": "Se hela meddelandet",
+      "yours": "Din förfrågan",
       "delete": "Radera",
       "sure": "Radera denna förfrågan?",
       "about": "Ditt meddelande, dess svar och dess steg raderas permanent. Vad det skapade, såsom filer eller uppgifter, och vad jag minns från det finns kvar.",
@@ -9776,6 +9792,8 @@
     },
     "message": {
       "options": "Indstillinger for denne besked",
+      "whole": "Se hele beskeden",
+      "yours": "Din anmodning",
       "delete": "Slet",
       "sure": "Slet denne anmodning?",
       "about": "Din besked, dens svar og dens trin slettes permanent. Det, den oprettede, såsom filer eller opgaver, og hvad jeg husker fra den, forbliver.",
@@ -10956,6 +10974,8 @@
     },
     "message": {
       "options": "Alternativer for denne meldingen",
+      "whole": "Se hele meldingen",
+      "yours": "Din forespørsel",
       "delete": "Slett",
       "sure": "Slette denne forespørselen?",
       "about": "Meldingen din, svaret og trinnene slettes permanent. Hva den har laget, som filer eller oppgaver, og hva jeg husker fra den, blir værende.",
@@ -12136,6 +12156,8 @@
     },
     "message": {
       "options": "Tämän viestin asetukset",
+      "whole": "Näe koko viesti",
+      "yours": "Pyyntösi",
       "delete": "Poista",
       "sure": "Poistetaanko tämä pyyntö?",
       "about": "Viestisi, sen vastaus ja sen vaiheet poistetaan lopullisesti. Mitä se loi, kuten tiedostot tai tehtävät, ja mitä muistan siitä, säilyvät.",
@@ -13316,6 +13338,8 @@
     },
     "message": {
       "options": "此消息的选项",
+      "whole": "查看完整消息",
+      "yours": "您的请求",
       "delete": "删除",
       "sure": "确定删除此请求？",
       "about": "您的消息、其回答和步骤将被永久删除。它创建的内容（如文件或任务）以及我从中记住的内容将保留。",
@@ -14496,6 +14520,8 @@
     },
     "message": {
       "options": "このメッセージのオプション",
+      "whole": "メッセージ全体を見てください",
+      "yours": "あなたのリクエスト",
       "delete": "削除",
       "sure": "このリクエストを削除しますか？",
       "about": "あなたのメッセージ、その回答、および手順は完全に削除されます。メッセージが作成したファイルやタスクなどの成果物、および私が覚えていることは残ります。",
@@ -15676,6 +15702,8 @@
     },
     "message": {
       "options": "이 메시지의 옵션",
+      "whole": "전체 메시지 보기",
+      "yours": "귀하의 요청",
       "delete": "삭제",
       "sure": "이 요청을 삭제하시겠습니까?",
       "about": "메시지, 답변 및 단계가 완전히 삭제됩니다. 생성된 파일이나 작업 등과 제가 기억하는 내용은 남아 있습니다.",
@@ -16856,6 +16884,8 @@
     },
     "message": {
       "options": "خيارات هذه الرسالة",
+      "whole": "عرض الرسالة كاملة",
+      "yours": "طلبك",
       "delete": "حذف",
       "sure": "حذف هذا الطلب؟",
       "about": "رسالتك، إجابتها وخطواتها تُحذف للأبد. ما أنشأته، مثل الملفات أو المهام، وما أتذكره منها يبقى.",
@@ -18036,6 +18066,8 @@
     },
     "message": {
       "options": "इस संदेश के विकल्प",
+      "whole": "पूरा संदेश देखें",
+      "yours": "आपका अनुरोध",
       "delete": "हटाएं",
       "sure": "क्या यह अनुरोध हटाएं?",
       "about": "आपका संदेश, उसका उत्तर और उसके चरण स्थायी रूप से हटा दिए जाते हैं। इसके द्वारा बनाई गई चीज़ें, जैसे फ़ाइलें या कार्य, और मुझे इससे जो याद है, वह बना रहता है।",
@@ -19216,6 +19248,8 @@
     },
     "message": {
       "options": "Bu mesaj üçün seçimlər",
+      "whole": "Bütün mesajı gör",
+      "yours": "Sizin sorğunuz",
       "delete": "Sil",
       "sure": "Bu sorğunu silmək istəyirsiniz?",
       "about": "Mesajınız, onun cavabı və addımları tamamilə silinir. Onun yaratdıqları, məsələn fayllar və ya tapşırıqlar, və mənim ondan xatırladıqlarım qalır.",
@@ -20396,6 +20430,8 @@
     },
     "message": {
       "options": "Այս հաղորդագրության ընտրանքները",
+      "whole": "Տեսնել ամբողջ հաղորդագրությունը",
+      "yours": "Ձեր հարցումը",
       "delete": "Ջնջել",
       "sure": "Ջնջե՞լ այս հարցումը։",
       "about": "Ձեր հաղորդագրությունը, դրա պատասխանը և քայլերը ջնջվում են ընդմիշտ։ Այն, ինչ այն ստեղծել է, օրինակ՝ ֆայլեր կամ առաջադրանքներ, և այն, ինչ ես հիշում եմ դրանից, մնում են։",
@@ -21576,6 +21612,8 @@
     },
     "message": {
       "options": "ამ შეტყობინების ვარიანტები",
+      "whole": "იხილეთ მთელი შეტყობინება",
+      "yours": "თქვენი მოთხოვნა",
       "delete": "წაშლა",
       "sure": "წავშალოთ ეს მოთხოვნა?",
       "about": "თქვენი შეტყობინება, მისი პასუხი და მისი ნაბიჯები სამუდამოდ წაიშლება. რაც მან შექმნა, როგორიცაა ფაილები ან დავალებები, და რაც მახსოვს მისგან, რჩება.",
@@ -22756,6 +22794,8 @@
     },
     "message": {
       "options": "Bu mesaj için seçenekler",
+      "whole": "Mesajın tamamını gör",
+      "yours": "Talebiniz",
       "delete": "Sil",
       "sure": "Bu istek silinsin mi?",
       "about": "Mesajınız, yanıtı ve adımları kalıcı olarak silinir. Oluşturduğu dosyalar veya görevler gibi şeyler ve bundan hatırladıklarım kalır.",
@@ -23936,6 +23976,8 @@
     },
     "message": {
       "options": "Параметры этого сообщения",
+      "whole": "Посмотреть всё сообщение",
+      "yours": "Ваш запрос",
       "delete": "Удалить",
       "sure": "Удалить этот запрос?",
       "about": "Ваше сообщение, ответ на него и шаги удаляются навсегда. То, что было создано, например файлы или задачи, и то, что я помню, остаётся.",
@@ -25116,6 +25158,8 @@
     },
     "message": {
       "options": "Параметри цього повідомлення",
+      "whole": "Переглянути все повідомлення",
+      "yours": "Ваш запит",
       "delete": "Видалити",
       "sure": "Видалити цей запит?",
       "about": "Ваше повідомлення, його відповідь та кроки видаляються назавжди. Створені ним файли, завдання та те, що я про нього пам’ятаю, залишаються.",

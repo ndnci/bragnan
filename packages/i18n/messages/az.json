@@ -5422,6 +5422,37 @@
       "needsManager": "Bu serverdə heç nə öz-özünə quraşdırılmır: menecer tələb olunur, bu quraşdırmada isə menecer yoxdur.",
       "connectFirst": "Hələ heç nə quraşdırılmır: əvvəlcə Bragnanı platformasına qoşun.",
       "failed": "Bragnan {version} özünü quraşdırmadı və bir daha cəhd edilmir. Siz hələ də Yenilə düyməsini basa bilərsiniz."
+    },
+    "notes": {
+      "original": "Orijinal",
+      "translation": "Tərcümə et",
+      "translationAbout": "Köməkçiniz bu qeydləri sizin modelinizlə dilinizə tərcümə edir.",
+      "translationWorking": "Tərcümə edilir…",
+      "summary": "Xülasə et",
+      "summaryAbout": "Köməkçiniz bir neçə sətirdə vacib olanı sizin modelinizlə deyir.",
+      "summaryWorking": "Xülasə edilir…",
+      "noModel": "Bunun üçün model lazımdır: Mənim Bragnan, Modellər bölməsinə birini əlavə edin.",
+      "failed": "Qeydlər köməkçi tərəfindən oxuna bilmədi",
+      "byBragnan": "Köməkçiniz tərəfindən layihənin qeydlərindən yazılıb, bunlar istinaddır."
+    },
+    "versions": {
+      "all": "Bütün versiyalar ({count})",
+      "title": "Bütün versiyalar",
+      "intro": "Bragnan'ın hər versiyasının nəyi dəyişdirdiyi. Oxumaq üçün birinə basın.",
+      "none": "Siyahı yeni versiyalar üçün növbəti yoxlama ilə gəlir.",
+      "current": "Quraşdırılıb",
+      "newer": "Mövcuddur",
+      "beta": "Beta",
+      "ran": "burada {day} tarixində quraşdırılıb",
+      "pages": {
+        "first": "İlk səhifə",
+        "previous": "Əvvəlki səhifə",
+        "next": "Növbəti səhifə",
+        "last": "Son səhifə"
+      },
+      "currentInfo": "Bu serverin hazırda işlədiyi versiya.",
+      "newerInfo": "Bu serverin işlədiyi versiyadan daha yenidir: onu quraşdıra bilərsiniz.",
+      "betaInfo": "Hər kəsin əldə etməsindən əvvəl sınaqdan keçirilmək üçün erkən yayımlanmış versiya."
     }
   },
   "installCount": {
@@ -12367,6 +12398,8 @@
   },
   "message": {
     "options": "Bu mesaj üçün seçimlər",
+    "whole": "Bütün mesajı gör",
+    "yours": "Sizin sorğunuz",
     "delete": "Sil",
     "sure": "Bu sorğunu silmək istəyirsiniz?",
     "about": "Mesajınız, onun cavabı və addımları tamamilə silinir. Onun yaratdıqları, məsələn fayllar və ya tapşırıqlar, və mənim ondan xatırladıqlarım qalır.",
