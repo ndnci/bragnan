@@ -1808,6 +1808,10 @@
       "already_there": "另一行已具有此值，且该列仅允许出现一次。",
       "last_field": "一个表至少保留一列。",
       "used_by_formula": "计算列使用了此列：请先更改其公式。",
+      "too_many_pins": "主屏幕已显示尽可能多的表格。请先移除一个。",
+      "not_a_table": "此文件不包含可读取的表格。CSV、TSV、.xlsx 以及 Notion 导出的 .zip 文件可以。",
+      "old_excel": "这是一个旧版 Excel 文件 (.xls)。请将其保存为 .xlsx 后重试。",
+      "too_many_rows": "此工作表包含的行数超过表格可容纳的行数（{$tableRows}）。",
       "feature_off": "此功能已在此处关闭。管理员可以在“管理”的“功能”中开启。",
       "someone_else": "此任务属于其他人。"
     },
@@ -3595,6 +3599,126 @@
         }
       }
     },
+    "looks": {
+      "title": "行的显示方式",
+      "grid": "行",
+      "columns": "卡片",
+      "calendar": "日历",
+      "chart": "图表",
+      "lacks": {
+        "choice": "添加一个包含选项的列，或一个复选框：卡片将按此排序。",
+        "date": "添加一个日期列：它将显示每行的日期。",
+        "part": "添加一个包含选项、日期或文本的列：行将按此计数。"
+      },
+      "laneBy": "每项一列",
+      "dayBy": "每行的日期",
+      "by": "按每项",
+      "measure": "测量内容",
+      "count": "行数",
+      "measureOf": {
+        "sum": "{field}：总计",
+        "average": "{field}：平均值",
+        "least": "{field}：最低值",
+        "most": "{field}：最高值"
+      },
+      "chartOf": "{what}，按 {by}",
+      "shape": "绘制为",
+      "shapes": {
+        "bars": "条形图",
+        "line": "折线图",
+        "pie": "饼图"
+      },
+      "period": "周期",
+      "periods": {
+        "day": "天",
+        "week": "周",
+        "month": "月",
+        "year": "年"
+      },
+      "nothingToDraw": "暂无内容可绘制：没有行包含测量内容。",
+      "noRowThatDay": "此日期没有行。",
+      "noCard": "此处没有卡片。",
+      "addIn": "在 {name} 中添加一行",
+      "someOnly": "此处显示 {total, number} 行中的前 {count, number} 行：筛选或搜索可显示其余行。"
+    },
+    "pins": {
+      "title": "主屏幕上的表格",
+      "add": "保留在主屏幕",
+      "addView": "将“{name}”保留在主屏幕",
+      "remove": "从主屏幕移除",
+      "added": "它现在位于主屏幕的问候语下方。",
+      "removed": "它已不在您的主屏幕上。",
+      "open": "{name}，{table}：{count}"
+    },
+    "import": {
+      "button": "导入文件",
+      "into": "从文件导入行",
+      "title": "导入表格",
+      "intoTitle": "将行导入“{name}”",
+      "drop": "将文件拖放到此处，或选择文件。",
+      "choose": "选择文件",
+      "formats": "CSV、TSV 或 Excel (.xlsx)，或 Notion 导出的 .zip 文件。最大 {$tableFileMb} MB 和 {$tableRows} 行。",
+      "whereTitle": "文件位置",
+      "where": {
+        "notion": "<b>Notion</b>：在数据库页面上，点击 ••• 然后选择导出，格式为“Markdown & CSV”。直接提供 .zip 文件。",
+        "airtable": "<b>Airtable</b>：点击视图名称旁的箭头，然后选择下载 CSV。",
+        "sheets": "<b>Google Sheets</b>：文件，下载，然后选择 Microsoft Excel 或 CSV。",
+        "excel": "<b>Excel</b>：直接使用 .xlsx 文件。旧的 .xls 文件需要先另存为 .xlsx。"
+      },
+      "other": "其他文件",
+      "sheet": "工作表",
+      "sheetNumber": "工作表 {number}",
+      "twice": "已存在的行",
+      "addAll": "添加所有行",
+      "compare": "按“{column}”比较",
+      "twiceAll": "再次导入同一文件会重复添加其行。",
+      "twiceBy": "具有相同值的行会被更新，而不是再次添加。",
+      "columns": "列",
+      "columnsAbout": "每列的内容是根据其值猜测的。请更正错误，并取消勾选不需要的列。",
+      "samples": "例如：{values}",
+      "noValue": "此文件中无值",
+      "newColumn": "新列",
+      "dayOrder": "日期书写顺序",
+      "dayOrderAbout": "03/04 有两种解读方式。",
+      "orders": {
+        "day_first": "日在前 (31/12)",
+        "month_first": "月在前 (12/31)"
+      },
+      "tooManyColumns": "列数过多：此表最多可容纳 {count, plural, =0 {0 列} one {# 列} other {# 列}}。请取消勾选其中一些。",
+      "start": "导入 {count, plural, one {# 行} other {# 行}}",
+      "running": "正在导入“{name}”",
+      "progress": "已完成 {done, number} / {total, number} 行",
+      "stop": "停止",
+      "stopConfirm": "停止导入“{name}”？已写入的 {count, plural, =0 {0 行} one {# 行} other {# 行}} 将保留在表中。",
+      "done": "“{name}”已导入",
+      "failed": "“{name}”未完全导入",
+      "forget": "不再显示",
+      "reasons": {
+        "table_full": "表已达到最大行数限制（{$tableRows}）。",
+        "table_gone": "表已被删除，或您已无写入权限。",
+        "stopped": "服务器提前停止。已写入的内容保留在表中。请重新导入文件，并通过列进行比较，避免重复添加。"
+      },
+      "created": "已添加 {count, plural, one {# 行} other {# 行}}",
+      "updated": "已更新 {count, plural, one {# 行} other {# 行}}",
+      "skipped": "已跳过 {count, plural, one {# 行} other {# 行}}",
+      "emptied": "已清空 {count, plural, one {# 个单元格} other {# 个单元格}}",
+      "showNotes": "查看无法保留的内容",
+      "hideNotes": "隐藏详情",
+      "noteCell": "第 {row} 行，{column}：“{value}”。",
+      "noteRow": "第 {row} 行，已跳过。",
+      "moreNotes": "及其他 {count, plural, one {# 个} other {# 个}}"
+    },
+    "phone": {
+      "all": "全部",
+      "more": "显示更多",
+      "clear": "清空",
+      "elsewhere": "人物、文件、任务和其他表的行请在电脑版应用中选择。",
+      "wider": "创建表、修改列或导入文件，请使用电脑版应用。",
+      "hour": "时间",
+      "notNumber": "这不是数字。",
+      "notHour": "这不是一个时间，例如09:30。",
+      "twice": "另一行已包含此值，该列中每个值只能出现一次。"
+    },
     "readOnly": "您可以查看此表格，但不能修改。",
     "lastColumn": "总有一列会保留。",
     "linkedGone": "这些行所在的表格已不存在。"
@@ -3899,7 +4023,9 @@
       "github_push": "当代码推送到 GitHub 时",
       "github_pull_request": "当 GitHub 拉取请求变更时",
       "github_issue": "当 GitHub 问题变更时",
-      "github_comment": "当有人在 GitHub 上评论时"
+      "github_comment": "当有人在 GitHub 上评论时",
+      "table_row_added": "当向表格添加一行时",
+      "table_value_set": "当表格的某一列被赋予一个值时"
     },
     "when": {
       "hourly": "{interval, plural, one {每小时} other {每 # 小时}} 在第 {minute} 分钟",
@@ -3964,7 +4090,10 @@
       "budget": "每月预算（{currency}）",
       "budgetHelp": "达到后当月停止运行。留空：无限制。",
       "repository": "仓库",
-      "githubAction": "仅当"
+      "githubAction": "仅当",
+      "table": "表格",
+      "column": "列",
+      "takes": "取值"
     },
     "preview": {
       "button": "预览",
@@ -4165,6 +4294,16 @@
       "labeled": "已标记",
       "created": "已发布",
       "edited": "已编辑"
+    },
+    "table": {
+      "choose": "选择一个表格",
+      "none": "您还没有可以更改的表格。",
+      "make": "打开表格",
+      "columnHelp": "选项、标签或复选框。",
+      "noColumn": "此表格没有选项、标签或复选框。",
+      "ticked": "已勾选",
+      "unticked": "未勾选",
+      "quiet": "由自动化写入或从文件导入的行不会触发任何操作。"
     }
   },
   "files": {
@@ -12866,6 +13005,7 @@
       "sandbox_build_image": "准备工具包",
       "server_backup_nightly": "启动夜间备份",
       "server_disk": "测量磁盘占用情况",
+      "tables_import": "将文件导入到表中",
       "tasks_alone": "开始处理留给Bragnan的任务",
       "tasks_reminders": "任务提醒",
       "teaching_follow": "跟踪正在学习的小模型",
@@ -13454,5 +13594,10 @@
     "history": "查看历史记录",
     "remove": "删除",
     "removeConfirm": "删除您的晨间简报及其历史记录？您可以随时重新设置。"
+  },
+  "lanes": {
+    "move": "移动",
+    "moveOne": "移动“{name}”",
+    "to": "移动到"
   }
 }

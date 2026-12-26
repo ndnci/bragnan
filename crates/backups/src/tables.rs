@@ -120,6 +120,7 @@ pub const TABLES: &[Table] = &[
     t("data_fields", Row("table_id", "data_tables")),
     t("data_rows", Row("table_id", "data_tables")),
     t("data_views", Row("table_id", "data_tables")),
+    t("data_pins", Member),
     told("data_row_events", Row("row_id", "data_rows")),
     // Going back starts nothing: a task the assistant was to do, or was doing, is only marked as left to it.
     Table {
@@ -249,6 +250,7 @@ pub const LEFT_OUT: &[(&str, &str)] = &[
     ("notifications", PASSING),
     ("notification_deliveries", PASSING),
     ("app_events", PASSING),
+    ("data_imports", PASSING),
     ("media_jobs", PASSING),
     ("agent_import_remotes", PASSING),
     ("jobs", PASSING),

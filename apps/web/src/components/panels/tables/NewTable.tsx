@@ -1,7 +1,7 @@
 "use client";
 
 import { Alert, Textarea, TextInput, UnstyledButton } from "@mantine/core";
-import { IconSparkles, IconTable } from "@tabler/icons-react";
+import { IconSparkles } from "@tabler/icons-react";
 import { useLocale, useMessages, useTranslations } from "next-intl";
 import { useState } from "react";
 import { useBudgets, useMe } from "@/lib/api";
@@ -22,29 +22,9 @@ import { Select } from "../../Select";
 import { useWorkspaceLabel } from "../../WorkspaceIcon";
 import { Tile } from "../AvatarSettings";
 import { ColorSelect } from "../tasks/ListsManager";
-import { mantineColor } from "../tasks/meta";
 import { useNotify } from "../ui";
+import { TableMark } from "./TableMark";
 import { TEMPLATES, type TemplateId } from "./templates";
-
-/** The mark of a table: its symbol, in its colour. */
-export function TableMark({ table, size = 36 }: { table: Pick<DataTable, "icon" | "color">; size?: number }) {
-  const Icon = (table.icon && SYMBOLS[table.icon]) || IconTable;
-  const color = mantineColor(table.color);
-  return (
-    <span
-      className="grid shrink-0 place-items-center rounded-xl"
-      style={{
-        width: size,
-        height: size,
-        background: `var(--mantine-color-${color}-light)`,
-        color: `var(--mantine-color-${color}-light-color)`,
-      }}
-      aria-hidden="true"
-    >
-      <Icon size={size * 0.52} stroke={1.6} />
-    </span>
-  );
-}
 
 type TemplateWords = {
   columns: Record<string, string>;

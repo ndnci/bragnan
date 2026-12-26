@@ -17,6 +17,7 @@ pub mod model_jobs;
 pub mod notify_jobs;
 pub mod sandbox_jobs;
 pub mod server_jobs;
+pub mod table_jobs;
 pub mod task_jobs;
 pub mod training_jobs;
 pub mod updates;

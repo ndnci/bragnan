@@ -8385,6 +8385,82 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/tables/imports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The caller's imports of the last day, the newest first. */
+        get: operations["listTableImports"];
+        put?: never;
+        /**
+         * Reads a file (CSV, TSV, Excel, or the archive Notion gives; at most 20 MB, as the raw request body) and guesses what each
+         *     of its columns holds. Nothing is made yet: `startTableImport` does it, within a day.
+         */
+        post: operations["readTableFile"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tables/imports/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** How far an import is, and what could not be kept. */
+        get: operations["getTableImport"];
+        put?: never;
+        post?: never;
+        /**
+         * Stops an import: the rows already written stay. A file that waits for a decision, and an import that is over, are
+         *     forgotten.
+         */
+        delete: operations["stopTableImport"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tables/imports/{id}/start": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Makes the table, or the columns it lacks, as the person decided; its rows are then written in the background. */
+        post: operations["startTableImport"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tables/pins": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The tables and views the caller keeps on their home screen, with how many rows each has. */
+        get: operations["listTablePins"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/tables/search": {
         parameters: {
             query?: never;
@@ -8468,6 +8544,23 @@ export interface paths {
         head?: never;
         /** Changes a column. A new kind keeps the values that can follow it; the others are only emptied with `accept_loss`. */
         patch: operations["updateTableField"];
+        trace?: never;
+    };
+    "/api/v1/tables/{id}/pin": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Puts a table, or one of its views, on the caller's home screen, or takes it off. */
+        put: operations["pinTable"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/tables/{id}/rows": {
@@ -14028,6 +14121,16 @@ export interface components {
             };
             nodes: components["schemas"]["Node"][];
         };
+        GuessedColumn: {
+            day_order?: components["schemas"]["TableDayOrder"] | null;
+            /** @description Values that are not empty. */
+            filled: number;
+            kind: components["schemas"]["TableFieldKind"];
+            name: string;
+            options: components["schemas"]["TableFieldOptions"];
+            /** @description Some of its values, as the file has them. */
+            samples: string[];
+        };
         /** @description One thing learned, as its owner sees it. */
         Habit: {
             /** @description The name of the file, the title of the task, the subject of the email. */
@@ -19330,6 +19433,19 @@ export interface components {
         };
         /** @enum {string} */
         TableConditionOp: "is" | "is_not" | "contains" | "does_not_contain" | "less" | "at_most" | "more" | "at_least" | "empty" | "not_empty";
+        /**
+         * @description How the days of a column are written, when the file does not say it: `03/04/2026`.
+         * @enum {string}
+         */
+        TableDayOrder: "day_first" | "month_first";
+        TableDays: {
+            /** @description A date, or a date and time: the day it was for whoever asks. */
+            field: string;
+            /** @description The first day, `2026-12-01`. */
+            from: string;
+            /** @description The last one. */
+            to: string;
+        };
         /** @description A column. */
         TableField: {
             /** Format: uuid */
@@ -19392,11 +19508,25 @@ export interface components {
             required?: boolean | null;
             unique?: boolean | null;
         };
+        /** @description A file that was read, before anything is made of it. */
+        TableFile: {
+            file_name: string;
+            /** Format: uuid */
+            id: string;
+            /** @description Those that have too many rows for a table are here too, with their number. */
+            sheets: components["schemas"]["TableFileSheet"][];
+        };
+        TableFileSheet: {
+            columns: components["schemas"]["GuessedColumn"][];
+            name: string;
+            rows: number;
+        };
         /** @description Which rows. */
         TableFilter: {
             /** @description One condition is enough, instead of all of them. */
             any?: boolean;
             conditions?: components["schemas"]["TableCondition"][];
+            days?: components["schemas"]["TableDays"] | null;
             /** @description Words that the row has, in any of its texts and choices. */
             search?: string | null;
         };
@@ -19407,6 +19537,76 @@ export interface components {
             measures: (number | null)[];
             /** @description The value, the id of the choice, or the first day of the period; absent for the rows without any. */
             value?: string | null;
+        };
+        TableImport: {
+            /** Format: int32 */
+            created: number;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: int32 */
+            done: number;
+            /**
+             * Format: int32
+             * @description Cells left empty because the column cannot hold what the file says.
+             */
+            emptied: number;
+            /** @description Why it failed: `table_full`, `table_gone`, `stopped`. */
+            error_code?: string | null;
+            file_name: string;
+            /** Format: uuid */
+            id: string;
+            made_table: boolean;
+            notes: components["schemas"]["TableImportNote"][];
+            /**
+             * Format: int32
+             * @description Rows left out.
+             */
+            skipped: number;
+            /** @description `running`, `done`, `failed` or `cancelled`. */
+            status: string;
+            /** Format: uuid */
+            table_id?: string | null;
+            /** Format: int32 */
+            total: number;
+            /** Format: int32 */
+            updated: number;
+        };
+        /** @description Where a column of the file goes. A column that is not named is left out. */
+        TableImportColumn: {
+            day_order?: components["schemas"]["TableDayOrder"] | null;
+            /** @description Its place in the file, from 0. */
+            from: number;
+            /** @description The key of a column the table has; without it, the column is made. */
+            into?: string | null;
+            kind?: components["schemas"]["TableFieldKind"] | null;
+            /** @description Of a column to make. */
+            name?: string | null;
+            options?: components["schemas"]["TableFieldOptions"] | null;
+        };
+        /** @description Something that could not be kept. */
+        TableImportNote: {
+            code: string;
+            /** @description Its column, for a cell; without it, the whole row was left out. */
+            column?: string | null;
+            /** @description Its line in the file. */
+            row: number;
+            value?: string | null;
+        };
+        TableImportRequest: {
+            columns: components["schemas"]["TableImportColumn"][];
+            /** @description Of the table to make; its sheet names it otherwise. */
+            name?: string | null;
+            /** @description Its place among the sheets of the file. */
+            sheet?: number;
+            /**
+             * Format: uuid
+             * @description The table to add rows to; without it, one is made.
+             */
+            table_id?: string | null;
+            /** @description The column of the file that tells rows apart: a row that is there already is changed instead of being added again. */
+            unique_by?: number | null;
+            /** Format: uuid */
+            workspace_id?: string | null;
         };
         /** @enum {string} */
         TableMeasure: "sum" | "average" | "least" | "most";
@@ -19429,6 +19629,42 @@ export interface components {
         };
         /** @enum {string} */
         TablePeriod: "day" | "week" | "month" | "year";
+        TablePin: {
+            color: string;
+            /**
+             * Format: int64
+             * @description How many rows it shows.
+             */
+            count: number;
+            icon?: string | null;
+            measured?: components["schemas"]["TablePinMeasure"] | null;
+            /** @description Of the view, or of the table. */
+            name: string;
+            /** Format: uuid */
+            table_id: string;
+            table_name: string;
+            /** Format: uuid */
+            view_id?: string | null;
+        };
+        TablePinMeasure: {
+            /** @description Of the column, to write the number as it does. */
+            kind: components["schemas"]["TableFieldKind"];
+            measure: components["schemas"]["TableMeasure"];
+            options: components["schemas"]["TableFieldOptions"];
+            /**
+             * Format: double
+             * @description Absent when no row has a number there.
+             */
+            value?: number | null;
+        };
+        TablePinRequest: {
+            pinned: boolean;
+            /**
+             * Format: uuid
+             * @description One of the views of the table; without it, every row.
+             */
+            view_id?: string | null;
+        };
         TableQuery: components["schemas"]["TableFilter"] & {
             /** Format: int64 */
             limit?: number | null;
@@ -41579,6 +41815,238 @@ export interface operations {
             };
         };
     };
+    listTableImports: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TableImport"][];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    readTableFile: {
+        parameters: {
+            query: {
+                file_name: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/octet-stream": number[];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TableFile"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getTableImport: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TableImport"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    stopTableImport: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    startTableImport: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TableImportRequest"];
+            };
+        };
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TableImport"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listTablePins: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TablePin"][];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     searchTables: {
         parameters: {
             query: {
@@ -41930,6 +42398,55 @@ export interface operations {
                 };
             };
             422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    pinTable: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TablePinRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TablePin"][];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };

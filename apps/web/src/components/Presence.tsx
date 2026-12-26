@@ -56,6 +56,7 @@ import { useCurrentWorkspace } from "./WorkspaceIcon";
 import { FirstWays } from "./FirstWays";
 import { Guide } from "./Guide";
 import { Header } from "./Header";
+import { HomePins } from "./HomePins";
 import { PanelHost } from "./panels/PanelHost";
 import { useNotify } from "./panels/ui";
 import { LateWork } from "./LateWork";
@@ -81,9 +82,9 @@ const Onboarding = dynamic(() => import("./Onboarding"));
 
 /** The sphere's area at its full size: smaller when the composer is tall or the window low, so the greeting stays above it. */
 const OPEN_SIZE = "w-[clamp(130px,calc(100dvh-var(--composer-height,150px)-170px),min(510px,92vw))]";
-/** The same, less the room of the buttons under the greeting (FirstWays), which leave when the menu opens. */
+/** The same, less the room of what is under the greeting (FirstWays, HomePins), which leaves when the menu opens. */
 const REST_SIZE =
-  "w-[clamp(130px,calc(100dvh-var(--composer-height,150px)-var(--first-ways,0px)-170px),min(510px,92vw))]";
+  "w-[clamp(130px,calc(100dvh-var(--composer-height,150px)-var(--first-ways,0px)-var(--home-pins,0px)-170px),min(510px,92vw))]";
 
 const noopSubscribe = () => () => {};
 
@@ -698,6 +699,7 @@ export function Presence({ opening }: { opening?: string }) {
               {name ? t("presence.greetingNamed", { name }) : t("presence.greeting")}
             </h1>
             {!sphere && <SphereSpeech inline messages={speech} hidden={onboardingOpen} />}
+            {!requestId && <HomePins />}
             {!requestId && (
               <FirstWays
                 ready={agent.ready}
