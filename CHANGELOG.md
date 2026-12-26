@@ -6,7 +6,12 @@ its Conventional Commits.
 
 ## Unreleased
 
-Nothing yet.
+### Your requests
+- **A request that reached its limit says so, and stays that way.** After a cut of the network, or when you came back to the app in your browser, it
+  could say "I am writing the answer" again although it waited for you, without the buttons to go on. **Give it more** is there again, and on a
+  phone the line beside the sphere leads to it.
+- **The sphere catches your eye when something waits for you**: its colour and the light around it beat, for an approval as for a limit. It
+  stays still if your device asks for less movement.
 
 ## 0.16.0 — 2026-12-26
 
