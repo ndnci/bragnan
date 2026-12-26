@@ -3582,6 +3582,17 @@
       "noteRow": "Ligne {row}, laissée de côté.",
       "moreNotes": "{count, plural, one {Et # autre} other {Et # autres}}"
     },
+    "phone": {
+      "all": "Toutes",
+      "more": "Afficher plus",
+      "clear": "Vider",
+      "elsewhere": "Les personnes, les fichiers, les tâches et les lignes d’autres tableaux se choisissent dans l’app sur un ordinateur.",
+      "wider": "Pour créer un tableau, changer ses colonnes ou importer un fichier, utilisez l’app sur un ordinateur.",
+      "hour": "Heure",
+      "notNumber": "Ce n’est pas un nombre.",
+      "notHour": "Ce n’est pas une heure, comme 09:30.",
+      "twice": "Une autre ligne a déjà cette valeur, dans une colonne qui ne prend chaque valeur qu’une fois."
+    },
     "readOnly": "Vous pouvez consulter ce tableau, pas le modifier.",
     "lastColumn": "Il reste toujours une colonne.",
     "linkedGone": "Le tableau où étaient ces lignes n’existe plus."

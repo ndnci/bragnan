@@ -37,6 +37,8 @@ interface Web {
   memberBackups: Texts;
   blocks: Texts;
   waysOut: Texts;
+  menu: { items: { tables: { label: string } } };
+  tables: Texts & { phone: Texts; empty: string; none: { about: string } };
   corrections: { proposals: Texts };
   inbox: { kinds: Texts };
   settings: {
@@ -190,6 +192,13 @@ function shared() {
                 web.errors.fields,
                 "required invalid length too_many wireguard_file wireguard_route wireguard_endpoint again",
               ),
+            },
+            tables: {
+              title: web.menu.items.tables.label,
+              none: web.tables.none.about,
+              noRowYet: web.tables.empty,
+              ...only(web.tables, "rows search yes no gone without untitled addRow noRow missing deleteRow"),
+              ...web.tables.phone,
             },
             guide: {
               next,

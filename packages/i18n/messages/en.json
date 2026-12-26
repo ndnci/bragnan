@@ -3582,6 +3582,17 @@
       "noteRow": "Line {row}, left out.",
       "moreNotes": "{count, plural, one {And # other} other {And # others}}"
     },
+    "phone": {
+      "all": "All",
+      "more": "Show more",
+      "clear": "Empty it",
+      "elsewhere": "People, files, tasks and rows of other tables are chosen in the app on a computer.",
+      "wider": "To make a table, change its columns or import a file, use the app on a computer.",
+      "hour": "Time",
+      "notNumber": "This is not a number.",
+      "notHour": "This is not a time, such as 09:30.",
+      "twice": "Another row already has this value, in a column that takes each value once only."
+    },
     "readOnly": "You can look at this table, not change it.",
     "lastColumn": "One column always stays.",
     "linkedGone": "The table these rows were in no longer exists."

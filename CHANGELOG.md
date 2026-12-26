@@ -31,6 +31,7 @@ its Conventional Commits.
   anything is made, and the lines that could not be kept are shown.
 - **A table can start an automation**: when a row is added, or when a column takes a value.
 - In the terminal: `bragnan tables`, to see them, add and change rows, import a file and take one out.
+- In the phone app, under **More**: find rows by words or by their state, add one, change it.
 
 ### Models that end
 - **Bragnan sees by itself that a model is about to stop.** It reads the list of each of your services again every day. The lists where

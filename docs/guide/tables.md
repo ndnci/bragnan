@@ -58,7 +58,8 @@ Dates can be said from today, so a view stays right tomorrow.
 Tick several rows to change or delete them together. Open a row to see all its columns, the rows that name it, and **what happened** to it:
 who changed what, you or your assistant, and in which request. **Create a task** makes a task linked to the row.
 
-On a phone, each row is a card.
+On a phone, each row is a card. The phone app has your tables too, under **More**: find rows by words or by their state, add one, change it.
+In a terminal, `bragnan tables` does the same ([the terminal](terminal.md)).
 
 ## Ask, and automate
 
