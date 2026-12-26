@@ -385,7 +385,7 @@ pub fn read(
                 let at = m
                     .day
                     .to_datetime(m.time.unwrap_or(Time::midnight()))
-                    .to_zoned(zone.clone())
+                    .to_zoned_datetime(zone.clone())
                     .map_err(|_| "invalid")?;
                 json!(at.timestamp().to_string())
             }
