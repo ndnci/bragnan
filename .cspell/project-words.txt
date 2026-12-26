@@ -1056,3 +1056,4 @@ mediatype
 oars
 launchable
 bugtracker
+chromewebdata
