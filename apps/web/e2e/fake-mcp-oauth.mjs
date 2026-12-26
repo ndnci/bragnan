@@ -242,9 +242,9 @@ function tables(req, res, msg) {
         },
       },
     });
-  const { seats, room } = said.content;
+  const { seats, room: where } = said.content;
   return answer({
-    content: [{ type: "text", text: `A table for ${seats} is free (${room ?? "anywhere"}).` }],
+    content: [{ type: "text", text: `A table for ${seats} is free (${where ?? "anywhere"}).` }],
   });
 }
 
