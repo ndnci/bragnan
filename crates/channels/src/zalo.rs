@@ -24,7 +24,8 @@ pub static ABOUT: About = About {
     setting: "zalo",
     secret_field: "token",
     link: "link {code}",
-    stop: "stop",
+    stop: "unlink",
+    slash: "",
     window_hours: None,
     // The free plan allows a few thousand messages a month.
     batches: true,

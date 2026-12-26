@@ -14,7 +14,7 @@ use bragnan_net::reqwest::RequestBuilder;
 use bragnan_net::reqwest::multipart::{Form, Part};
 use serde_json::{Value, json};
 
-use crate::channel::{About, Channel, ChatChannel, Fut, Hook, HookReply};
+use crate::channel::{About, Channel, ChatChannel, Fut, Hook, HookReply, Menus};
 use crate::{Api, Inbound, Kind, Outgoing, bounded, short_label, unavailable, with_long_labels};
 
 pub static ABOUT: About = About {
@@ -25,7 +25,8 @@ pub static ABOUT: About = About {
     setting: "whatsapp",
     secret_field: "access_token",
     link: "link {code}",
-    stop: "STOP",
+    stop: "/unlink",
+    slash: "/",
     // Meta's customer service window.
     window_hours: Some(24),
     batches: true,
@@ -294,6 +295,23 @@ impl ChatChannel for WhatsApp {
 
     fn check(&self) -> Fut<'_, Result<(), Error>> {
         Box::pin(WhatsApp::check(self))
+    }
+
+    /// The commands of a number (`conversational_automation`): one language, without any emoji.
+    fn set_menu<'a>(&'a self, menus: &'a Menus) -> Fut<'a, Result<(), Error>> {
+        Box::pin(async move {
+            let Some((_, commands)) = menus.first() else {
+                return Ok(());
+            };
+            let commands: Vec<Value> = commands
+                .iter()
+                .map(|c| json!({ "command_name": c.name, "command_description": c.title }))
+                .collect();
+            let body = json!({ "commands": commands });
+            self.ask("conversational_automation", |r| r.json(&body))
+                .await
+                .map(|_| ())
+        })
     }
 
     fn address(&self) -> Fut<'_, Option<String>> {

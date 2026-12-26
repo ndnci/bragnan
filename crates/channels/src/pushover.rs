@@ -22,6 +22,7 @@ pub static ABOUT: About = About {
     secret_field: "token",
     link: "",
     stop: "",
+    slash: "",
     window_hours: None,
     // Each message counts against the month's allowance.
     batches: true,

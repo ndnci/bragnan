@@ -24,7 +24,8 @@ pub static ABOUT: About = About {
     setting: "viber",
     secret_field: "token",
     link: "link {code}",
-    stop: "stop",
+    stop: "unlink",
+    slash: "",
     window_hours: None,
     // Messages a person did not answer recently are paid for.
     batches: true,
