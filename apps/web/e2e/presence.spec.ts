@@ -2471,6 +2471,7 @@ test("tasks left to Bragnan: done by itself, read, then marked done by the perso
   await card.scrollIntoViewIfNeeded();
   await page.screenshot({ path: "e2e/.results/tasks-alone.png" });
   await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toBeHidden();
 });
 
 test("notifications: channels, outgoing email, a test that tells the truth and where it leads", async () => {
