@@ -4119,6 +4119,7 @@
       "promptHelp": "Sizden bir mesaj gibi, izinlerinizle çalışır; hassas işlemler yine de önce sorar.",
       "title": "Başlık",
       "titleHelp": "'{date}' çalıştırma tarihi olur.",
+      "rowHelp": "Parantez içindeki bir sütun adı, örneğin '{Company}', satırın orada söylediği şey haline gelir, başlıkta ve metinde.",
       "notes": "Notlar",
       "body": "Mesaj",
       "priority": "Öncelik",

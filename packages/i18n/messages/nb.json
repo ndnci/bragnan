@@ -4119,6 +4119,7 @@
       "promptHelp": "Kjører som en melding fra deg, med dine tillatelser; sensitive handlinger spør fortsatt først.",
       "title": "Tittel",
       "titleHelp": "'{date}' blir datoen for kjøringen.",
+      "rowHelp": "Navnet på en kolonne i klammeparenteser, for eksempel '{Company}', blir det raden sier der, i tittelen og i teksten.",
       "notes": "Notater",
       "body": "Melding",
       "priority": "Prioritet",

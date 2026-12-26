@@ -108,37 +108,39 @@ Mallar för **Coolify**, **Dokploy** och **OpenShip** finns i [`deploy/platforms
 
 I vila använder de fyra tjänsterna tillsammans cirka 150 MiB minne; se [Resursanvändning](docs/operations/resources.md) för mätningar i vila och under belastning.
 
-<!-- from 404e9eb7a8f8 -->
+<!-- from a79f434873e9 -->
 ## Flytta från en annan assistent
 
-Det du har byggt på annat håll följer med dig: konversationer, minne, instruktioner, färdigheter, automatiseringar, uppgifter, filer och nycklar.
+Det du byggt på annat håll följer med dig: konversationer, minne, instruktioner, färdigheter, automatiseringar, uppgifter, filer och nycklar.
 
 1. Ge Bragnan filen som den andra assistenten exporterar, eller låt den hämta mappen från din server via SSH.
-2. Den ser själv vilken assistent filen kommer från och visar vad den har hittat och vart varje sak ska hamna.
+   Den kan också göra allt där på egen hand: hitta den gamla assistenten, hämta det den har, kontrollera och erbjuda sig att pausa den.
+2. Den ser själv vilken assistent det kommer ifrån och visar vad den hittade och vart varje sak kommer att hamna.
 3. Avmarkera det du inte vill ha, tryck sedan på **Importera**.
 
-Den läser data från 24 assistenter: **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, Gemini**, Grok, DeepSeek, Mistral, Perplexity,
+Den läser 24 av dem: **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, Gemini**, Grok, DeepSeek, Mistral, Perplexity,
 OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan och
-Chatbox. Det du har säkerhetskopieras precis innan, en import kan ångras och automatiseringar är pausade när de kommer. Det ursprungliga arkivet sparas, krypterat, tills du tar bort det. [Guiden](docs/guide/import-from-another-assistant.md) beskriver hur du får filen från var och en, och vad vissa av dem utelämnar.
+Chatbox. Det du har säkerhetskopieras precis innan, en import kan ångras och automatiseringar anländer pausade. Det ursprungliga arkivet behålls, krypterat, tills du tar bort det. [Guide](docs/guide/import-from-another-assistant.md) berättar hur du får filen från var och en, och vad några av dem utelämnar.
 
-<!-- from 1f497189a5c1 -->
+<!-- from 06c2e9ef8575 -->
 ## Vad den gör
 
-- **Minne du kan se.** Det den lär sig arkiveras under ämnen och projekt, med varifrån det kom. Du rättar det, exporterar det eller får det att glömma; privatläge hindrar den från att lära sig.
-- **Arbete, med godkännande.** Uppgifter med en tavla och en kalender, automatiseringar enligt schema, vid händelser eller vid signerade webhooks, e-postkonton, filer med versioner, dellänkar och en redigerare för text och kod. Allt som har en effekt utanför (skicka, ta bort, spendera) väntar på ditt beslut.
-- **Vilken modell som helst, riktiga budgetar.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, gateways som OpenRouter och Vercel AI Gateway, ett dussin värdar för öppna modeller, vilken OpenAI-kompatibel server som helst, eller Ollama. Reservmodeller, priser du sätter och utgiftsgränser som kontrolleras i databasen före varje anrop.
+- **Ett minne du kan se.** Det den lär sig arkiveras under ämnen och projekt, med källan angiven. Du rättar det, exporterar det eller får det att glömma; privatläge hindrar den från att lära sig.
+- **Arbete, med godkännande.** Uppgifter med en tavla och en kalender, automatiseringar enligt schema, vid händelser eller via signerade webhooks, e-postkonton, filer med versioner, delningslänkar och en redigerare för text och kod. Allt som har en effekt utanför (skicka, ta bort, spendera) väntar på ditt beslut.
+- **Dina egna tabeller.** Jobbansökningar, leads, lager, utgifter: de kolumner du väljer, visade som en tabell, kort, en kalender eller ett diagram. Assistenten och dina automatiseringar fyller dem, räknar i dem och lägger aldrig till samma sak två gånger. CSV- och Excel-filer, samt exporter från Notion och Airtable, kan importeras.
+- **Valfri modell, riktiga budgetar.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, gateways som OpenRouter och Vercel AI Gateway, ett dussin värdar för öppna modeller, vilken OpenAI-kompatibel server som helst, eller Ollama. Reservmodeller, priser du anger och utgiftsgränser som kontrolleras i databasen före varje anrop.
 - **Modeller du tränar själv.** En liten modell på en av dina tabeller, som först säger om den gör bättre ifrån sig än en gissning; en språkmodell som lär sig en uppgift från exempel du rättat; en robot som lär sig gå i en simulering. Alla tre från en skärm, eller genom att fråga.
-- **Eller modeller på din egen hårdvara.** Med en knapp laddar en administratör ner modeller som körs på servern: text, bilder, video, musik, tal. Var och en säger om din maskin kan köra den. Valfritt, och frånvarande tills du ber om det.
-- **Varje steg synligt.** Varje begäran är en körning vars steg strömmas live och finns kvar i Aktivitet, som en karta eller en tidslinje, med modell, tokens och kostnad för varje.
-- **Ett valv.** Inloggningar, API-nycklar, anteckningar och engångskoder, krypterade med instansens nyckel, använda av assistenten via en mellanhand som aldrig visar hemligheten.
-- **En sandlåda och en webbläsare.** Kod körs i låsta containrar; webbläsaren körs där också, och du kan ta över från en livevy för att logga in.
-- **Appar och MCP.** Signerade WebAssembly-appar med granskade behörigheter och register, en Rust SDK, appar som assistenten skriver och testar åt dig, och MCP-servrar över HTTP eller stdio.
-- **Svar du kan se och använda.** Upplagda i ett kort, med diagram, tabeller, kartor och figurer, samt reglage, formulär och val som svarar med ett tryck. En del, en robot eller en simulerad rörelse visas i 3D, att vrida på och spela upp. Fråga flera saker samtidigt: varje ämne har sitt kort bredvid sfären.
+- **Eller modeller på din egen hårdvara.** Med en knapp laddar en administratör ner modeller som körs på servern: text, bilder, video, musik, tal. Varje modell anger om din maskin kan köra den. Valfritt, och frånvarande tills du ber om det.
+- **Varje steg synligt.** Varje förfrågan är en körning vars steg strömmas live och finns kvar i Aktivitet, som en karta eller en tidslinje, med modell, tokens och kostnad för varje.
+- **Ett valv.** Inloggningar, API-nycklar, anteckningar och engångskoder, krypterade med instansens nyckel, använda av assistenten via en mellanhand som aldrig visar den hemligheten.
+- **En sandlåda och en webbläsare.** Kod körs i låsta containrar; webbläsaren körs också där, och du kan ta över från en livevy för att logga in.
+- **Appar och MCP.** Signerade WebAssembly-appar med granskade behörigheter och register, ett Rust SDK, appar som assistenten skriver och testar åt dig, och MCP-servrar över HTTP eller stdio.
+- **Svar du kan se och använda.** Upplagda i ett kort, med diagram, tabeller, kartor och ritningar, samt reglage, formulär och val som svarar med ett tryck. En del, en robot eller en simulerad rörelse visas i 3D, att vrida på och spela upp. Fråga flera saker samtidigt: varje ämne har sitt kort bredvid sfären.
 - **Den känner sig själv.** Fråga vad Bragnan kan göra: den säger vad som är redo, vad som är avstängt och hur man får det, och dess svar länkar till appens skärmar. Administratörer ändrar inställningar genom att fråga.
-- **Den lär sig av sitt arbete.** Efter en svår begäran sparar den det som fungerade som en färdighet och rättar den färdighet som ledde den fel. Ändringar tillämpas automatiskt eller väntar på dig, som du väljer, och vilken tidigare text som helst kan återställas.
-- **Djup forskning, inom en budget.** Den söker på webben och i vetenskapliga artiklar, läser PDF- och kontorsdokument, skickar ut hjälpare parallellt och rapporterar under vägen; varje begäran kan ha sin egen budget och tid, som ändras medan den körs. Vetenskapssatser (data, R, CAD, kemi, biologi…) ger dess verkstad ett områdes verktyg.
+- **Den lär sig av sitt arbete.** Efter en svår förfrågan sparar den det som fungerade som en färdighet och rättar den färdighet som ledde den fel. Ändringar tillämpas automatiskt eller väntar på dig, som du väljer, och vilken tidigare text som helst kan återställas.
+- **Djup research, inom en budget.** Den söker på webben och i vetenskapliga artiklar, läser PDF- och kontorsdokument, skickar hjälpare sida vid sida och rapporterar under vägen; varje förfrågan kan ha sin egen budget och tid, som ändras medan den körs. Vetenskapspaket (data, R, CAD, kemi, biologi…) ger dess verkstad en fälts verktyg.
 - **Roller och autonomi.** Roller anger vad varje person får göra och spendera; tre lägen, från försiktig till fri, bestämmer hur mycket assistenten får göra utan att fråga, och allt förblir justerbart.
-- **Överallt du är.** Webbappen, en telefonapp, ett webbläsartillägg och ett kommando för din terminal, ihopkopplade direkt med din instans; 22 chattappar, från Telegram, WhatsApp, Signal, Slack, Teams och Matrix till IRC, XMPP, LINE, Zalo, Feishu och DingTalk; notiser i ntfy, Gotify, Pushover eller en signerad webhook från dig; röst i webbläsaren eller på servern. På 22 språk, från engelska till arabiska, kinesiska och ukrainska.
+- **Överallt där du är.** Webbappen, en telefonapp, ett webbläsartillägg och ett kommando för din terminal, ihopparade direkt med din instans; 22 chattappar, från Telegram, WhatsApp, Signal, Slack, Teams och Matrix till IRC, XMPP, LINE, Zalo, Feishu och DingTalk; notifikationer i ntfy, Gotify, Pushover eller en signerad webhook du äger; röst i webbläsaren eller på servern. På 22 språk, från engelska till arabiska, kinesiska och ukrainska.
 - **Byggd för att köras.** En hälsocentral, statistik, Prometheus-metrik, signerade uppdateringsmeddelanden, krypterade säkerhetskopior och säkra återställningar.
 
 <!-- from 7837a3e6d809 -->
@@ -212,18 +214,18 @@ vakt. Läs [arkitektursöversikten](docs/architecture/overview.md) och
 Installationsprogrammet skriver `.env` bredvid `compose.yml` med slumpmässiga hemligheter och adressen du angav.
 Allt annat är valfritt och kan läggas till där senare: OpenID Connect för enkel inloggning, kodsandlådan, röst, ClamAV, Telegram. Varje inställning beskrivs i [`.env.example`](.env.example); hemligheter kan också anges som filer (`*_FILE`). Modellleverantörer, utgående e-post, budgetar, lagring, personer och behörigheter sätts i appen av en administratör.
 
-<!-- from 5fc3ab3cda36 -->
+<!-- from ef17385cf844 -->
 ## API och kommandorad
 
-Allt appen gör går via ett dokumenterat HTTP-API under `/api/v1`; varje instans serverar sitt OpenAPI-dokument på `/api/openapi.json`. Personliga API-tokens låter skript agera som du:
+Allt appen gör går genom ett dokumenterat HTTP-API under `/api/v1`; varje instans serverar sitt OpenAPI-dokument på `/api/openapi.json`. Personliga API-tokens låter skript agera som du:
 
 ```sh
 curl -fsS -H "Authorization: Bearer $BRAGNAN_TOKEN" https://bragnan.example.org/api/v1/me
 ```
 
-På din dator öppnar [en app](docs/guide/desktop.md) för Linux, Windows och macOS din Bragnan i ett eget fönster, med sina notifikationer och en genväg från vilket program som helst.
+På din dator öppnar [en app](docs/guide/desktop.md) för Linux, Windows och macOS din Bragnan i ett eget fönster, med dess notifikationer och en genväg från vilket program som helst. Din assistent kan också [arbeta på din egen dator](docs/guide/computers.md), i de mappar och med de program du väljer där, och ingen annanstans.
 
-Från en terminal på din dator pratar `bragnan` med din assistent, skickar den vad en pipe ger, svarar på dess frågor, och når dina filer, uppgifter och inställningar:
+Från en terminal på din dator pratar `bragnan` med din assistent, skickar vad en pipe ger, svarar på dess frågor, och når dina filer, uppgifter och inställningar:
 
 ```sh
 journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
@@ -231,7 +233,7 @@ journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
 
 Se [Bragnan i en terminal](docs/guide/terminal.md).
 
-Den typade TypeScript-klienten finns i [`packages/sdk`](packages/sdk). `bragnan`-kommandot inuti API-containern är ett annat, och täcker vad en operator behöver: `doctor`, migrationer, setup-länkar, konton, bakgrundsjobb, nyckelrotation. Se [API:t](docs/reference/api.md) och [Kommandot bragnan](docs/operations/cli.md).
+Den typade TypeScript-klienten finns i [`packages/sdk`](packages/sdk). Kommandot `bragnan` inuti API-containern är ett annat, och täcker vad en operatör behöver: `doctor`, migreringar, installationslänkar, konton, bakgrundsjobb, nyckelrotation. Se [API:et](docs/reference/api.md) och [Kommandot bragnan](docs/operations/cli.md).
 
 <!-- from a399e0c7781b -->
 ## Felsökning

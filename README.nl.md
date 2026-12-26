@@ -108,40 +108,40 @@ Sjablonen voor **Coolify**, **Dokploy** en **OpenShip** staan in [`deploy/platfo
 
 In rust gebruiken de vier diensten samen ongeveer 150 MiB geheugen; zie [Resourcegebruik](docs/operations/resources.md) voor metingen in rust en onder belasting.
 
-<!-- from 404e9eb7a8f8 -->
-## Overstappen van een andere assistent
+<!-- from a79f434873e9 -->
+## Verhuizen van een andere assistent
 
-Wat je elders hebt opgebouwd, neem je mee: gesprekken, geheugen, instructies, vaardigheden, automatiseringen, taken, bestanden en sleutels.
+Wat je elders hebt opgebouwd, neem je mee: gesprekken, herinneringen, instructies, vaardigheden, automatiseringen, taken, bestanden en sleutels.
 
-1. Geef Bragnan het bestand dat de andere assistent exporteert, of laat het de map ophalen van je server via SSH.
-2. Het ziet zelf van welke assistent het afkomstig is en toont wat het heeft gevonden en waar elk onderdeel terechtkomt.
-3. Vink uit wat je niet wilt en druk op **Importeren**.
+1. Geef Bragnan het bestand dat de andere assistent exporteert, of laat het de map ophalen van jouw server via SSH.
+   Het kan ook alles zelf doen: de oude assistent vinden, ophalen wat het heeft, controleren en aanbieden om die te pauzeren.
+2. Het ziet zelf van welke assistent het komt en toont wat het vond en waar elk ding terechtkomt.
+3. Vink uit wat je niet wilt, druk dan op **Importeren**.
 
-Het leest de gegevens van 24 assistenten: **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, Gemini**, Grok, DeepSeek, Mistral, Perplexity,
+Het leest er 24: **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, Gemini**, Grok, DeepSeek, Mistral, Perplexity,
 OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan en
-Chatbox. Wat je hebt, wordt vlak daarvoor geback-upt, een import kan ongedaan worden gemaakt en automatiseringen komen gepauzeerd binnen. Het originele archief
-wordt versleuteld bewaard tot je het verwijdert. De [handleiding](docs/guide/import-from-another-assistant.md) vertelt hoe je het bestand bij
-elke assistent krijgt en wat sommige er niet in zetten.
+Chatbox. Wat je hebt, wordt net ervoor geback-upt, een import kan ongedaan worden gemaakt en automatiseringen komen gepauzeerd binnen. Het originele archief blijft versleuteld bewaard tot je het verwijdert. De [handleiding](docs/guide/import-from-another-assistant.md) legt uit hoe je het bestand uit elke assistent haalt en wat sommige ervan niet meenemen.
 
-<!-- from 1f497189a5c1 -->
+<!-- from 06c2e9ef8575 -->
 ## Wat het doet
 
-- **Geheugen dat je kunt zien.** Wat het leert wordt opgeslagen onder onderwerpen en projecten, met waar het vandaan komt. Je corrigeert het, exporteert het of laat het vergeten; privémodus voorkomt dat het leert.
-- **Werk, met goedkeuring.** Taken met een bord en een kalender, automatiseringen op schema, op gebeurtenissen of op ondertekende webhooks, e-mailaccounts, bestanden met versies, deellinks en een editor voor tekst en code. Alles met een effect buiten (verzenden, verwijderen, uitgeven) wacht op jouw beslissing.
-- **Elk model, echte budgetten.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, gateways zoals OpenRouter en Vercel AI Gateway, een dozijn hosts van open modellen, elke OpenAI-compatibele server, of Ollama. Fallbacks tussen modellen, prijzen die je instelt, en uitgavenlimieten gecontroleerd in de database voor elke aanroep.
-- **Modellen die je zelf traint.** Een klein model op een van jouw tabellen, dat eerst zegt of het beter presteert dan een gok; een taalmodel dat één taak leert van voorbeelden die jij hebt gecorrigeerd; een robot die leert lopen in een simulatie. Alle drie vanaf een scherm, of door te vragen.
-- **Of modellen op je eigen hardware.** Met een knop downloadt een beheerder modellen die op de server draaien: tekst, afbeeldingen, video, muziek, spraak. Elk zegt of jouw machine het kan draaien. Optioneel, en afwezig totdat je het vraagt.
-- **Elke stap zichtbaar.** Elk verzoek is een run waarvan de stappen live streamen en in Activiteit blijven, als een kaart of een tijdlijn, met het model, tokens en kosten van elke stap.
-- **Een kluis.** Inloggegevens, API-sleutels, notities en eenmalige codes, versleuteld met de sleutel van de instantie, gebruikt door de assistent via een broker die het geheim nooit aan de assistent toont.
-- **Een sandbox en een browser.** Code draait in afgesloten containers; de browser draait daar ook, en je kunt overnemen vanuit een live weergave om in te loggen.
+- **Een herinnering die je kunt zien.** Wat het leert, wordt opgeslagen onder onderwerpen en projecten, met waar het vandaan komt. Je kunt het aanpassen, exporteren of laten vergeten; de privémodus stopt het leren.
+- **Werk, met goedkeuring.** Taken met een bord en een kalender, automatiseringen op een schema, op gebeurtenissen of op ondertekende webhooks, e-mailaccounts, bestanden met versies, deellinks en een editor voor tekst en code. Alles met een effect buiten (verzenden, verwijderen, uitgeven) wacht op jouw beslissing.
+- **Jouw eigen tabellen.** Sollicitaties, prospects, voorraad, uitgaven: de kolommen die je kiest, weergegeven als een tabel, kaarten, een kalender of een grafiek. De assistent en jouw automatiseringen vullen ze, tellen erin en voegen nooit hetzelfde twee keer toe. CSV- en Excel-bestanden, en exports van Notion en Airtable, kunnen worden geïmporteerd.
+- **Elk model, echte budgetten.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, gateways zoals OpenRouter en Vercel AI Gateway, een dozijn hosts van open modellen, elke OpenAI-compatibele server, of Ollama. Terugval tussen modellen, prijzen die je instelt, en uitgavenlimieten die in de database worden gecontroleerd voor elke aanroep.
+- **Modellen die je zelf traint.** Een klein model op een van jouw tabellen, dat eerst zegt of het beter presteert dan een gok; een taalmodel dat één taak leert uit voorbeelden die jij hebt gecorrigeerd; een robot die leert lopen in een simulatie. Alle drie via een scherm, of door te vragen.
+- **Of modellen op jouw eigen hardware.** Met een knop downloadt een beheerder modellen die op de server draaien: tekst, afbeeldingen, video, muziek, spraak. Elk zegt of jouw machine het kan draaien. Optioneel, en afwezig totdat je het vraagt.
+- **Elke stap zichtbaar.** Elk verzoek is een uitvoering waarvan de stappen live streamen en in Activiteit blijven, als een kaart of een tijdlijn, met het model, tokens en kosten van elke.
+- **Een kluis.** Inloggegevens, API-sleutels, notities en eenmalige codes, versleuteld met de sleutel van de instantie, gebruikt door de assistent via een broker die het geheim nooit laat zien.
+- **Een sandbox en een browser.** Code draait in afgesloten containers; de browser draait daar ook, en je kunt het overnemen via een liveweergave om in te loggen.
 - **Apps en MCP.** Ondertekende WebAssembly-apps met beoordeelde machtigingen en registers, een Rust SDK, apps die de assistent voor je schrijft en test, en MCP-servers via HTTP of stdio.
-- **Antwoorden die je kunt zien en gebruiken.** Uiteengezet in een kaart, met grafieken, tabellen, kaarten en diagrammen, en schuifregelaars, formulieren en keuzes die antwoorden met een druk. Een onderdeel, een robot of een gesimuleerde beweging wordt in 3D getoond, om rond te draaien en af te spelen. Vraag meerdere dingen tegelijk: elk onderwerp heeft zijn kaart naast de bol.
+- **Antwoorden die je kunt zien en gebruiken.** Weergegeven in een kaart, met grafieken, tabellen, kaarten en diagrammen, en schuifregelaars, formulieren en keuzes die met een druk antwoorden. Een onderdeel, een robot of een gesimuleerde beweging wordt in 3D getoond, om te draaien en af te spelen. Vraag meerdere dingen tegelijk: elk onderwerp heeft zijn eigen kaart naast de bol.
 - **Het kent zichzelf.** Vraag wat Bragnan kan doen: het zegt wat klaar is, wat uit staat en hoe je het krijgt, en de antwoorden linken naar de schermen van de app. Beheerders wijzigen instellingen door te vragen.
-- **Het leert van zijn werk.** Na een moeilijk verzoek bewaart het wat werkte als een vaardigheid en corrigeert het de vaardigheid die het verkeerd leidde. Wijzigingen worden automatisch toegepast of wachten op jou, zoals je kiest, en elke eerdere tekst kan worden teruggezet.
-- **Diepgaand onderzoek, binnen een budget.** Het doorzoekt het web en wetenschappelijke papers, leest PDF- en kantoordocumenten, stuurt helpers zij aan zij en rapporteert onderweg; elk verzoek kan zijn eigen budget en tijd hebben, gewijzigd terwijl het draait. Wetenschapskits (data, R, CAD, chemie, biologie…) geven zijn werkplaats de gereedschappen van een vakgebied.
-- **Rollen en autonomie.** Rollen zeggen wat elke persoon mag doen en uitgeven; drie modi, van voorzichtig tot vrij, bepalen hoeveel de assistent mag doen zonder te vragen, en alles blijft aanpasbaar.
-- **Overal waar je bent.** De webapp, een telefoonapp, een browserextensie en een opdracht voor je terminal, rechtstreeks gekoppeld aan je instantie; 22 chat-apps, van Telegram, WhatsApp, Signal, Slack, Teams en Matrix tot IRC, XMPP, LINE, Zalo, Feishu en DingTalk; meldingen in ntfy, Gotify, Pushover of een ondertekende webhook van jou; spraak in de browser of op de server. In 22 talen, van Engels tot Arabisch, Chinees en Oekraïens.
-- **Gebouwd om te draaien.** Een gezondheidscentrum, statistieken, Prometheus-metrieken, ondertekende updatemeldingen, versleutelde back-ups en veilig herstel.
+- **Het leert van zijn werk.** Na een moeilijk verzoek houdt het wat werkte als een vaardigheid en corrigeert het de vaardigheid die het fout leidde. Wijzigingen worden automatisch toegepast of wachten op jou, zoals jij kiest, en eerdere tekst kan worden teruggezet.
+- **Diepgaand onderzoek, binnen een budget.** Het doorzoekt het web en wetenschappelijke artikelen, leest PDF- en kantoorbestanden, stuurt helpers naast elkaar en rapporteert onderweg; elk verzoek kan zijn eigen budget en tijd hebben, die tijdens het draaien kunnen worden gewijzigd. Science kits (data, R, CAD, chemie, biologie…) geven de werkplaats de tools van een vakgebied.
+- **Rollen en autonomie.** Rollen bepalen wat elke persoon mag doen en uitgeven; drie modi, van voorzichtig tot vrij, bepalen hoeveel de assistent mag doen zonder te vragen, en alles blijft aanpasbaar.
+- **Overal waar jij bent.** De webapp, een telefoonapp, een browserextensie en een commando voor jouw terminal, rechtstreeks gekoppeld aan jouw instantie; 22 chatapps, van Telegram, WhatsApp, Signal, Slack, Teams en Matrix tot IRC, XMPP, LINE, Zalo, Feishu en DingTalk; meldingen in ntfy, Gotify, Pushover of een door jou ondertekende webhook; spraak in de browser of op de server. In 22 talen, van Engels tot Arabisch, Chinees en Oekraïens.
+- **Gebouwd om te draaien.** Een gezondheidscentrum, statistieken, Prometheus-metrieken, ondertekende updatemeldingen, versleutelde back-ups en veilige herstelbewerkingen.
 
 <!-- from 7837a3e6d809 -->
 ## Schermafbeeldingen
@@ -215,21 +215,22 @@ Al het andere is optioneel en kan later worden toegevoegd: OpenID Connect voor e
 beschreven in [`.env.example`](.env.example); geheimen kunnen ook als bestanden worden gegeven (`*_FILE`). Model
 providers, uitgaande e-mail, budgetten, opslag, personen en machtigingen worden in de app ingesteld door een beheerder.
 
-<!-- from 5fc3ab3cda36 -->
-## API en opdrachtregel
+<!-- from ef17385cf844 -->
+## API en commandoregel
 
-Alles wat de app doet, verloopt via een gedocumenteerde HTTP API onder `/api/v1`; elke instantie serveert
+Alles wat de app doet, verloopt via een gedocumenteerde HTTP-API onder `/api/v1`; elke instantie serveert
 zijn OpenAPI-document op `/api/openapi.json`. Persoonlijke API-tokens laten scripts namens jou handelen:
 
 ```sh
 curl -fsS -H "Authorization: Bearer $BRAGNAN_TOKEN" https://bragnan.example.org/api/v1/me
 ```
 
-Op jouw computer opent [een app](docs/guide/desktop.md) voor Linux, Windows en macOS jouw Bragnan in een eigen venster, met
-zijn meldingen en een snelkoppeling vanuit elk programma.
+Op je computer opent [een app](docs/guide/desktop.md) voor Linux, Windows en macOS je Bragnan in een eigen venster, met
+zijn meldingen en een snelkoppeling vanuit elk programma. Je assistent kan ook [op je eigen
+computer werken](docs/guide/computers.md), in de mappen en met de programma's die jij daar kiest, en nergens anders.
 
-Vanuit een terminal op jouw computer praat `bragnan` met jouw assistent, stuurt het wat een pipe geeft, beantwoordt zijn
-vragen, en bereikt jouw bestanden, taken en instellingen:
+Vanuit een terminal op je computer praat `bragnan` met je assistent, stuurt het wat een pipe geeft, beantwoordt zijn
+vragen, en bereikt je bestanden, taken en instellingen:
 
 ```sh
 journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
@@ -237,8 +238,8 @@ journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
 
 Zie [Bragnan in een terminal](docs/guide/terminal.md).
 
-De getypte TypeScript-client zit in [`packages/sdk`](packages/sdk). Het `bragnan`-commando in
-de API-container is een andere, en dekt wat een operator nodig heeft: `doctor`, migraties, setup-links, accounts,
+De getypte TypeScript-client zit in [`packages/sdk`](packages/sdk). Het `bragnan`-commando binnen
+de API-container is een andere, en dekt wat een beheerder nodig heeft: `doctor`, migraties, setup-links, accounts,
 achtergrondtaken, sleutelrotatie. Zie [De API](docs/reference/api.md) en
 [Het bragnan-commando](docs/operations/cli.md).
 
