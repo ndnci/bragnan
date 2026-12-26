@@ -18,7 +18,7 @@ import {
 } from "@bragnan/client/question";
 import { unwrap } from "@bragnan/sdk";
 import { useApi } from "@/state";
-import { Button, Card, Field, Label, Note, Toggle } from "./kit";
+import { Button, Card, Field, Label, Note, Notice, Toggle } from "./kit";
 import { Pick, PickDate } from "./Pick";
 
 const KEYBOARD = {
@@ -105,7 +105,7 @@ function Answer({
         />
       )}
       {f.description && <Note>{f.description}</Note>}
-      {problem && <Note tone="danger">{t(`problem.${problem}`)}</Note>}
+      {problem && <Notice tone="danger">{t(`problem.${problem}`)}</Notice>}
     </View>
   );
 }
@@ -173,7 +173,7 @@ export function ServerQuestion({ id, asks, status }: { id: string; asks: ServerA
             ))}
         </View>
       ))}
-      {error && <Note tone="danger">{tc("error")}</Note>}
+      {error && <Notice tone="danger">{tc("error")}</Notice>}
       {now === "pending" ? (
         <>
           <Note>{t("who", { server: asks.server })}</Note>
