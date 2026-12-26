@@ -1,9 +1,17 @@
 -- Requests of one person that work together (ADR-0173): they tell each other what they found, wait for one
 -- another and hand work over.
-ALTER TABLE runs DROP CONSTRAINT runs_trigger_check;
-ALTER TABLE runs ADD CONSTRAINT runs_trigger_check
-    -- `request`: another request of the person asked for it. Its words are the assistant's, never the person's.
-    CHECK (trigger IN ('user', 'automation', 'channel', 'system', 'mcp', 'import', 'learning', 'teaching', 'request'));
+-- `request`: another request of the person asked for it. Its words are the assistant's, never the person's.
+-- It is added to the list there is, whatever other migrations put in it.
+DO $$
+DECLARE
+    known text;
+BEGIN
+    SELECT string_agg(quote_literal(m[1]), ', ') INTO STRICT known
+      FROM pg_constraint c, regexp_matches(pg_get_constraintdef(c.oid), '''([a-z_]+)''', 'g') m
+     WHERE c.conrelid = 'runs'::regclass AND c.conname = 'runs_trigger_check';
+    ALTER TABLE runs DROP CONSTRAINT runs_trigger_check;
+    EXECUTE format('ALTER TABLE runs ADD CONSTRAINT runs_trigger_check CHECK (trigger IN (%s, ''request''))', known);
+END $$;
 ALTER TABLE runs
     -- The request that handed this one over. Neither is a foreign key: what was deleted is not found any more.
     ADD COLUMN handed_by uuid,
