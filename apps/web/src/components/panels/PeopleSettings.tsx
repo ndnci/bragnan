@@ -40,6 +40,7 @@ import {
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { useUi } from "@/lib/store";
 import { canManage as manages, type WorkspaceLook } from "@/lib/workspaces";
+import { useSure } from "@/lib/useSure";
 import { Avatar } from "../Avatar";
 import { DisabledReason, Fact, InfoBadge, SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
@@ -91,6 +92,7 @@ function ForMe() {
   const notify = useNotify();
   const mine = useMyInvitations();
   const accept = useAcceptMyInvitation();
+  const sure = useSure();
   const decline = useRevokeInvitation();
   if (!mine.data?.length) return null;
   return (
@@ -131,7 +133,9 @@ function ForMe() {
                 size="xs"
                 variant="default"
                 loading={decline.isPending && decline.variables === i.id}
-                onClick={() => decline.mutate(i.id)}
+                onClick={() =>
+                  void sure("invitationToMe", { place: i.workspace_name ?? "" }, () => decline.mutate(i.id))
+                }
               >
                 {t("decline")}
               </Button>
@@ -249,6 +253,7 @@ function Space({ workspace, me }: { workspace: Workspace; me: string }) {
   const personal = workspace.kind === "personal";
   const members = useWorkspaceMembers(personal ? "" : workspace.id);
   const setRole = useSetMemberRole(workspace.id);
+  const sure = useSure();
   const remove = useRemoveMember(workspace.id);
   const canManage = manages(workspace);
   const isOwner = workspace.role === "owner";
@@ -339,10 +344,12 @@ function Space({ workspace, me }: { workspace: Workspace; me: string }) {
                       color="red"
                       leftSection={<IconLogout2 size={14} aria-hidden="true" />}
                       onClick={() =>
-                        remove.mutate(m.user_id, {
-                          onSuccess: () => notify.saved(t("left", { place: name })),
-                          onError: failed,
-                        })
+                        void sure("leaving", { place: name }, () =>
+                          remove.mutate(m.user_id, {
+                            onSuccess: () => notify.saved(t("left", { place: name })),
+                            onError: failed,
+                          }),
+                        )
                       }
                     >
                       {t("leave")}
@@ -355,7 +362,11 @@ function Space({ workspace, me }: { workspace: Workspace; me: string }) {
                           variant="subtle"
                           color="red"
                           aria-label={t("removeWho", { name: m.display_name })}
-                          onClick={() => remove.mutate(m.user_id, { onError: failed })}
+                          onClick={() =>
+                            void sure("member", { name: m.display_name, place: name }, () =>
+                              remove.mutate(m.user_id, { onError: failed }),
+                            )
+                          }
                         >
                           <IconX size={14} aria-hidden="true" />
                         </Button>
@@ -727,6 +738,7 @@ function Sent({
   const channels = useTranslations("notificationSettings.channels");
   const format = useFormatter();
   const notify = useNotify();
+  const sure = useSure();
   const revoke = useRevokeInvitation();
   const renew = useRenewInvitation();
   const day = (date: string) => format.dateTime(new Date(date), { dateStyle: "medium" });
@@ -778,7 +790,7 @@ function Sent({
                   color="red"
                   leftSection={<IconX size={14} aria-hidden="true" />}
                   loading={revoke.isPending && revoke.variables === i.id}
-                  onClick={() => revoke.mutate(i.id)}
+                  onClick={() => void sure("invitation", {}, () => revoke.mutate(i.id))}
                 >
                   {t("revoke")}
                 </Button>

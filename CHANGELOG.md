@@ -28,6 +28,11 @@ its Conventional Commits.
 - **Matrix: a room that somebody else joined is no longer read.** After a third person joined a room linked to your Bragnan, what they wrote
   there could be taken for yours. Bragnan now asks who is in the room each time a message arrives.
 
+### Asked first
+- **Bragnan asks before doing what one click does not undo**, and says what will happen: forget a memory, a document or a topic with all it holds,
+  revoke a key or a link, remove someone from a space, close a virtual card, disconnect a service, stop a long job, and some forty others.
+  What is undone in one click still happens at once.
+
 ### Other apps (MCP)
 - **Your assistant can add an MCP server.** Ask it for a service: a card under its answer shows the address and why, and **Connect** takes you
   to the sign-in, or asks for the token. It can also check a server, rename it, turn it off, and remove it after asking you.

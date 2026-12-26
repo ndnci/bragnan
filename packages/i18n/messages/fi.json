@@ -398,7 +398,6 @@
       "keyHint": "Avain päättyy {hint}",
       "noKey": "Ei avainta",
       "delete": "Poista",
-      "confirmDelete": "Napsauta uudelleen poistaaksesi",
       "readOnly": "Ylläpitäjän hallinnoima.",
       "managedBadge": "Sisältyy",
       "managed": "Tulee hostingisi mukana: mitään ei tarvitse määrittää.",
@@ -509,7 +508,6 @@
           "signInAgain": "Kirjaudu uudelleen",
           "signInAgainWhy": "OpenAI ei enää hyväksy tätä kirjautumista tai suunnitelmaa ei sallittu. Kirjaudu uudelleen jatkaaksesi suunnitelmasi käyttöä.",
           "disconnect": "Katkaise yhteys",
-          "confirmDisconnect": "Napsauta uudelleen katkaistaksesi yhteyden",
           "using": "Käytössä ChatGPT-suunnitelma: vastaukset lasketaan suunnitelmasi rajoituksiin."
         },
         "welcome": {
@@ -2904,7 +2902,6 @@
       "unarchive": "Palauta",
       "archived": "arkistoitu",
       "delete": "Poista {name}",
-      "confirmDelete": "Poista lista",
       "new": "Uusi lista",
       "kindsInfo": {
         "list": "Tavallinen tehtävälista, jossa tehtävät kuuluvat yhteen.",
@@ -12436,6 +12433,248 @@
     "about": "Viestisi, sen vastaus ja sen vaiheet poistetaan lopullisesti. Mitä se loi, kuten tiedostot tai tehtävät, ja mitä muistan siitä, säilyvät.",
     "working": "Pysäytä se ennen poistamista.",
     "deleted": "Pyyntö on poistettu."
+  },
+  "confirms": {
+    "answerLink": {
+      "title": "Pysäytetäänkö tämä linkki?",
+      "what": "Kukaan ei voi enää avata sen näyttämää sisältöä, eivät edes ne, joilla se jo on.",
+      "do": "Pysäytä linkki"
+    },
+    "apiToken": {
+      "title": "Peruutetaanko tunnus ”{name}”?",
+      "what": "Sitä käyttävät ohjelmat lakkaavat toimimasta heti. Sitä ei voi palauttaa: sinun täytyy luoda uusi.",
+      "do": "Peruuta"
+    },
+    "appVersion": {
+      "title": "Poistetaanko versio {version}?",
+      "what": "Se poistetaan tästä Bragnanista. Tarjotaksesi sen uudelleen, lisäät sen paketin uudelleen.",
+      "do": "Poista"
+    },
+    "appRequests": {
+      "title": "Hylätäänkö nämä pyynnöt?",
+      "what": "Tästä sovelluksesta pyytäneille ihmisille ilmoitetaan.",
+      "do": "Hylkää"
+    },
+    "appSecret": {
+      "title": "Tyhjennetäänkö ”{name}”?",
+      "what": "Antamasi arvo poistetaan, eikä sovellus voi enää käyttää sitä.",
+      "do": "Tyhjennä"
+    },
+    "skill": {
+      "title": "Poistetaanko ”{name}”?",
+      "what": "Sen vaiheet ja tiedostot poistetaan, eikä Bragnan enää seuraa sitä.",
+      "do": "Poista"
+    },
+    "signIn": {
+      "title": "Poistetaanko {name} sivustolta {site}?",
+      "what": "Tämä automaatio ei voi enää kirjautua sinne itsekseen.",
+      "do": "Poista"
+    },
+    "browserSite": {
+      "title": "Unohdetaanko {site}?",
+      "what": "Avustajasi on kirjautunut ulos siitä selaimessaan. Kirjaudut uudelleen seuraavalla kerralla.",
+      "do": "Unohda"
+    },
+    "download": {
+      "title": "Pysäytetäänkö {name}:n asennus?",
+      "what": "Jo ladatut tiedot poistetaan.",
+      "do": "Pysäytä"
+    },
+    "fileVersion": {
+      "title": "Tehdäänkö versiosta {n} nykyinen?",
+      "what": "Tiedosto palautuu siihen, mitä se oli silloin. Tämän päivän versio jää listaan.",
+      "do": "Tee nykyiseksi"
+    },
+    "fileLink": {
+      "title": "Peruutetaanko tämä linkki?",
+      "what": "Kukaan ei voi enää ladata tiedostoa sen avulla, eivät edes ne, joilla se jo on.",
+      "do": "Peruuta"
+    },
+    "vaultKeys": {
+      "title": "Salataanko holvi uudelleen nyt?",
+      "what": "Jokainen salaisuus salataan uudelleen uusimmalla pääavaimella taustalla. Mikään ei lakkaa toimimasta sillä välin.",
+      "do": "Salaa uudelleen"
+    },
+    "importing": {
+      "title": "Peruutetaanko tämä tuonti?",
+      "what": "Sitä varten lähetetyt tiedot poistetaan, eikä mitään tuoda.",
+      "do": "Peruuta tuonti"
+    },
+    "memory": {
+      "title": "Unohdetaanko tämä muisto?",
+      "what": "Bragnan ei enää tiedä sitä, eikä sitä voi palauttaa.",
+      "do": "Unohda"
+    },
+    "document": {
+      "title": "Unohdatko ”{title}”?",
+      "what": "Sen teksti ja kaikki, mitä Bragnan oppi siitä, poistetaan. Niitä ei voi palauttaa.",
+      "do": "Unohda"
+    },
+    "topic": {
+      "title": "Unohdatko aiheen ”{name}”?",
+      "what": "Sen muistot ja asiakirjat poistetaan sen mukana, eikä niitä voi palauttaa. Viestisi säilyvät.",
+      "do": "Unohda"
+    },
+    "correction": {
+      "title": "Unohdatko tämän korjauksen?",
+      "what": "Bragnan ei enää ota sitä huomioon. Korjaamasi asia pysyy ennallaan.",
+      "do": "Unohda"
+    },
+    "planSignIn": {
+      "title": "Katkaisetko yhteyden ”{name}”?",
+      "what": "Sen mallit eivät voi enää vastata täällä ennen kuin kirjaudut uudelleen.",
+      "do": "Katkaise yhteys"
+    },
+    "modelService": {
+      "title": "Poistatko ”{name}”?",
+      "what": "Sen avain poistetaan ja sen mallit eivät voi enää vastata. Mikä niitä käytti, jatkaa seuraavalla mallilla.",
+      "do": "Poista"
+    },
+    "pushDevice": {
+      "title": "Poistatko {name}?",
+      "what": "Se ei enää vastaanota ilmoituksiasi. Saadaksesi niitä uudelleen, ota ne käyttöön kyseisestä laitteesta.",
+      "do": "Poista"
+    },
+    "passkey": {
+      "title": "Poistatko salasanan ”{name}”?",
+      "what": "Et voi enää kirjautua Bragnaniin sillä.",
+      "do": "Poista"
+    },
+    "invitationToMe": {
+      "title": "Hylkäätkö kutsun paikkaan {place}?",
+      "what": "Liittyäksesi myöhemmin, sinut pitäisi kutsua uudelleen.",
+      "do": "Hylkää"
+    },
+    "leaving": {
+      "title": "Poistutko paikasta {place}?",
+      "what": "Et enää näe, mitä siellä jaetaan. Palaaksesi sinut pitäisi kutsua uudelleen.",
+      "do": "Poistu"
+    },
+    "member": {
+      "title": "Poistatko {name}?",
+      "what": "Heillä ei ole enää pääsyä paikkaan {place}.",
+      "do": "Poista"
+    },
+    "invitation": {
+      "title": "Perutko tämän kutsun?",
+      "what": "Sen linkki ei enää toimi.",
+      "do": "Peru"
+    },
+    "permission": {
+      "title": "Otatko takaisin ”{action}”?",
+      "what": "Bragnan kysyy sinulta uudelleen ennen kuin se tekee tämän.",
+      "do": "Ota takaisin"
+    },
+    "session": {
+      "title": "Kirjaudutko ulos tästä laitteesta?",
+      "what": "Joka sitä käyttää, on kirjauduttava uudelleen.",
+      "do": "Kirjaudu ulos"
+    },
+    "signOn": {
+      "title": "Poista tämän tilin linkitys?",
+      "what": "Et voi enää kirjautua Bragnaniin sillä.",
+      "do": "Poista linkitys"
+    },
+    "taskList": {
+      "title": "Poista lista ”{name}”?",
+      "what": "Sen tehtävät palaavat saapuneiden-kansioon. Listaa ei voi palauttaa.",
+      "do": "Poista lista"
+    },
+    "taskLabel": {
+      "title": "Poista tunniste ”{name}”?",
+      "what": "Se poistetaan jokaisesta tehtävästä, jossa se on. Tehtävät pysyvät.",
+      "do": "Poista tunniste"
+    },
+    "taskDependency": {
+      "title": "Lopeta odottaminen ”{title}”?",
+      "what": "Tämä tehtävä voi alkaa ilman sitä. Toinen tehtävä pysyy.",
+      "do": "Lopeta odottaminen"
+    },
+    "taskLink": {
+      "title": "Poista linkki ”{title}”?",
+      "what": "Vain linkki poistuu. Kohde, johon se johtaa, pysyy.",
+      "do": "Poista"
+    },
+    "taskReminder": {
+      "title": "Poista tämä muistutus?",
+      "what": "Sinua ei enää muistuteta tästä tehtävästä kyseiseen aikaan.",
+      "do": "Poista"
+    },
+    "training": {
+      "title": "Lopeta ”{name}” nyt?",
+      "what": "Se päättyy siihen, missä se on, ja siihen jo käytetty aika menee hukkaan.",
+      "do": "Lopeta"
+    },
+    "platform": {
+      "title": "Katkaise yhteys {name}?",
+      "what": "Bragnan ei voi enää päivittää itseään täältä, ennen kuin yhdistät sen uudelleen.",
+      "do": "Katkaise yhteys"
+    },
+    "virtualCard": {
+      "title": "Sulje kortti {merchant}?",
+      "what": "Se on suljettu pysyvästi: sillä ei enää mene maksuja läpi.",
+      "do": "Sulje kortti"
+    },
+    "secretShare": {
+      "title": "Lopeta jakaminen {name}?",
+      "what": "He eivät enää näe tätä kohdetta. Jos he kopioivat sen, vaihda se siinä palvelussa, jolle se on tarkoitettu.",
+      "do": "Lopeta jakaminen"
+    },
+    "purchaseRule": {
+      "title": "Poista sääntö {merchant}?",
+      "what": "Bragnan kysyy sinulta uudelleen ennen kuin se ostaa sieltä.",
+      "do": "Poista"
+    },
+    "budget": {
+      "title": "Poista tämä budjetti?",
+      "what": "Kulutusta ei enää rajoiteta eikä valvota sen avulla.",
+      "do": "Poista"
+    },
+    "price": {
+      "title": "Poista {model} hinta?",
+      "what": "Sen seuraavien vastausten kustannus lasketaan tunnetun hinnan mukaan, kun sellainen on.",
+      "do": "Poista"
+    },
+    "kit": {
+      "title": "Asenna {name}?",
+      "what": "{download} ladataan, ja se vie {disk} tällä palvelimella.",
+      "do": "Asenna"
+    },
+    "localModel": {
+      "title": "Lataa {name}?",
+      "what": "{size} ladataan, ja se vie yhtä paljon tilaa tällä palvelimella.",
+      "do": "Lataa"
+    },
+    "sandboxOn": {
+      "title": "Ota ”{name}” käyttöön?",
+      "what": "Se on päällä kaikille täällä kerralla.",
+      "do": "Ota käyttöön"
+    },
+    "sandboxOff": {
+      "title": "Poista ”{name}” käytöstä?",
+      "what": "Se on pois päältä kaikille täällä kerralla. Se, mikä käyttää sitä nyt, saattaa epäonnistua.",
+      "do": "Poista käytöstä"
+    },
+    "modelsPartOn": {
+      "title": "Asenna paikalliset mallit?",
+      "what": "{platform} ottaa Bragnan uudelleen käyttöön tämän osan kanssa ja käynnistää sen uudelleen.",
+      "do": "Asenna"
+    },
+    "modelsPartOff": {
+      "title": "Poista paikalliset mallit?",
+      "what": "{platform} ottaa Bragnan uudelleen käyttöön ilman tätä osaa ja käynnistää sen uudelleen. Tämän palvelimen mallit eivät voi enää vastata.",
+      "do": "Poista"
+    },
+    "ownAddress": {
+      "title": "Poista tämä osoite käytöstä?",
+      "what": "Bragnan ei enää vastaa osoitteessa {address}.",
+      "do": "Poista käytöstä"
+    },
+    "lateWork": {
+      "title": "Lopeta tämä nyt?",
+      "what": "Se päättyy siihen, missä se on. Se, mitä ei saatu valmiiksi, menee hukkaan.",
+      "do": "Lopeta"
+    }
   },
   "brief": {
     "title": "Aamukatsaus",

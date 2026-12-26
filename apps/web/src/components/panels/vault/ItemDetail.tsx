@@ -31,6 +31,7 @@ import {
 } from "@/lib/api";
 import { useUi } from "@/lib/store";
 import { useRelativeTime } from "@/lib/time";
+import { useSure } from "@/lib/useSure";
 import { Avatar, type AvatarLook } from "../../Avatar";
 import { DisabledReason, SubmitButton, WordBadge } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
@@ -436,6 +437,7 @@ function Shares({
 }) {
   const t = useTranslations("vault");
   const notify = useNotify();
+  const sure = useSure();
   const unshare = useUnshareVaultItem();
   const [sharing, setSharing] = useState(false);
   const nobody =
@@ -471,7 +473,11 @@ function Shares({
                 size="xs"
                 variant="subtle"
                 color="red"
-                onClick={() => unshare.mutate({ id, user_id: s.user_id }, { onError: notify.error })}
+                onClick={() =>
+                  void sure("secretShare", { name: s.display_name }, () =>
+                    unshare.mutate({ id, user_id: s.user_id }, { onError: notify.error }),
+                  )
+                }
               >
                 {t("sharing.revoke")}
               </Button>
