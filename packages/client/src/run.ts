@@ -7,6 +7,7 @@ import { blockedOf, type Blocked } from "./blocks";
 import { modelFailure, picturesUnseen, type ModelFailure, type PicturesUnseen } from "./modelTrouble";
 import { readAsks, type ServerAsks } from "./question";
 import type { PlanStep } from "./stages";
+import { givesWay, handedBy, type GivesWay, type OtherRequest } from "./urgent";
 
 export type RunPhase =
   "queued" | "running" | "waiting_user" | "paused" | "succeeded" | "failed" | "cancelled";
@@ -133,6 +134,10 @@ export interface RunView {
   limit: string | null;
   /** Asked to pause, which it does once its step ends. */
   pausing: boolean;
+  /** The request it waits for (ADR-0172, ADR-0173): it goes on by itself after it. */
+  givesWay: GivesWay | null;
+  /** The request that handed it over. */
+  handedBy: OtherRequest | null;
   /** Asked to stop, which it does in a moment. */
   stopping: boolean;
   /** Asked to answer with what it found. */
@@ -151,6 +156,8 @@ export const emptyRun: RunView = {
   unseen: null,
   limit: null,
   pausing: false,
+  givesWay: null,
+  handedBy: null,
   stopping: false,
   concluding: false,
   filed: null,
@@ -301,6 +308,8 @@ export function applyEvent(v: RunView, event: string, data: string): RunView {
         failure: error ? modelFailure(error.code) : works ? null : v.failure,
         limit: phase === "paused" ? v.limit : null,
         pausing: phase === "running" && told(p.pause_requested, v.pausing),
+        givesWay: givesWay(p),
+        handedBy: handedBy(p) ?? v.handedBy,
         stopping: !isTerminal(phase) && told(p.cancel_requested, v.stopping),
         concluding: told(p.conclude, works && v.concluding),
       };

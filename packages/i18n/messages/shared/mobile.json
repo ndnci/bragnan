@@ -42,6 +42,10 @@
       "create_reminder": "Set a reminder",
       "create_task": "Create a task",
       "delegate": "Delegate a sub-task",
+      "other_requests": "See your other requests",
+      "tell_request": "Message between requests",
+      "wait_for_request": "Wait for another request",
+      "hand_over": "Hand work over to a new request",
       "delete_task": "Delete a task",
       "take_task": "Take a task to do it alone",
       "drive_delete": "Delete from a drive",
@@ -431,8 +435,13 @@
     "run": {
       "pause": "Pause",
       "resume": "Resume",
+      "resumeNow": "Go on now",
       "paused": "Paused. Resume when you’re ready.",
       "pauseRequested": "It pauses as soon as the current step ends.",
+      "givesWay": "An urgent request goes first: “{request}”. This one goes on by itself after it.",
+      "givesWayUnnamed": "An urgent request goes first. This one goes on by itself after it.",
+      "waitsFor": "Waits for the result of “{request}”, and goes on by itself then.",
+      "waitsForUnnamed": "Waits for the result of another request, and goes on by itself then.",
       "stopping": "I’m stopping…",
       "thinking": "Thinking…",
       "success": "Done.",
@@ -577,6 +586,21 @@
         "least": "The model in use already thinks as little as it can.",
         "most": "The model in use already thinks as much as it can."
       }
+    },
+    "urgent": {
+      "title": "Urgent",
+      "hint": {
+        "all": "Your other requests stop where they are, and go on by themselves after this one.",
+        "needed": "Some of your other requests stop if this one has no place, and go on by themselves after it.",
+        "off": "You turned urgent requests off in My Bragnan, Assistant."
+      },
+      "remove": "Not urgent",
+      "mark": "Make it urgent",
+      "unmark": "Not urgent any more"
+    },
+    "together": {
+      "handedBy": "Handed over by <link>“{request}”</link>",
+      "handedByUnnamed": "Handed over by another of your requests"
     },
     "blocks": {
       "kinds": {
@@ -1270,6 +1294,10 @@
       "create_reminder": "Créer un rappel",
       "create_task": "Créer une tâche",
       "delegate": "Déléguer une sous-tâche",
+      "other_requests": "Voir vos autres demandes",
+      "tell_request": "Message entre demandes",
+      "wait_for_request": "Attendre une autre demande",
+      "hand_over": "Confier un travail à une nouvelle demande",
       "delete_task": "Supprimer une tâche",
       "take_task": "Prendre une tâche pour la réaliser seul",
       "drive_delete": "Supprimer d’un stockage en ligne",
@@ -1659,8 +1687,13 @@
     "run": {
       "pause": "Pause",
       "resume": "Reprendre",
+      "resumeNow": "Reprendre maintenant",
       "paused": "En pause. Reprenez quand vous voulez.",
       "pauseRequested": "La pause commence dès la fin de l’étape en cours.",
+      "givesWay": "Une demande urgente passe d’abord : « {request} ». Celle-ci reprend toute seule après.",
+      "givesWayUnnamed": "Une demande urgente passe d’abord. Celle-ci reprend toute seule après.",
+      "waitsFor": "Attend le résultat de « {request} », puis continue toute seule.",
+      "waitsForUnnamed": "Attend le résultat d’une autre demande, puis continue toute seule.",
       "stopping": "Je m’arrête…",
       "thinking": "Réflexion…",
       "success": "C’est fait.",
@@ -1805,6 +1838,21 @@
         "least": "Le modèle utilisé réfléchit déjà aussi peu qu’il le peut.",
         "most": "Le modèle utilisé réfléchit déjà autant qu’il le peut."
       }
+    },
+    "urgent": {
+      "title": "Urgent",
+      "hint": {
+        "all": "Vos autres demandes s’arrêtent où elles en sont, et reprennent toutes seules après celle-ci.",
+        "needed": "Certaines de vos autres demandes s’arrêtent si celle-ci n’a pas de place, et reprennent toutes seules après elle.",
+        "off": "Vous avez désactivé les demandes urgentes dans Mon Bragnan, Assistant."
+      },
+      "remove": "Pas urgent",
+      "mark": "Rendre urgente",
+      "unmark": "Ce n’est plus urgent"
+    },
+    "together": {
+      "handedBy": "Confiée par <link>« {request} »</link>",
+      "handedByUnnamed": "Confiée par une autre de vos demandes"
     },
     "blocks": {
       "kinds": {
@@ -2498,6 +2546,10 @@
       "create_reminder": "Crear un recordatorio",
       "create_task": "Crear una tarea",
       "delegate": "Delegar una subtarea",
+      "other_requests": "Ver tus otras solicitudes",
+      "tell_request": "Mensaje entre solicitudes",
+      "wait_for_request": "Esperar otra solicitud",
+      "hand_over": "Encargar un trabajo a una nueva solicitud",
       "delete_task": "Eliminar una tarea",
       "take_task": "Tomar una tarea para hacerla solo",
       "drive_delete": "Eliminar del almacenamiento en línea",
@@ -2887,8 +2939,13 @@
     "run": {
       "pause": "Pausar",
       "resume": "Reanudar",
+      "resumeNow": "Continuar ahora",
       "paused": "En pausa. Reanuda cuando quieras.",
       "pauseRequested": "Se detiene en cuanto termine el paso actual.",
+      "givesWay": "Una solicitud urgente tiene prioridad: «{request}». Esta se reanudará automáticamente después.",
+      "givesWayUnnamed": "Una solicitud urgente tiene prioridad. Esta se reanudará automáticamente después.",
+      "waitsFor": "Espera el resultado de «{request}» y luego continúa sola.",
+      "waitsForUnnamed": "Espera el resultado de otra solicitud y luego continúa sola.",
       "stopping": "Me estoy deteniendo…",
       "thinking": "Pensando…",
       "success": "Hecho.",
@@ -3033,6 +3090,21 @@
         "least": "El modelo en uso ya piensa lo menos posible.",
         "most": "El modelo en uso ya piensa lo más posible."
       }
+    },
+    "urgent": {
+      "title": "Urgente",
+      "hint": {
+        "all": "Tus otras solicitudes se detienen donde están y se reanudan automáticamente después de esta.",
+        "needed": "Algunas de tus otras solicitudes se detienen si esta no tiene espacio, y se reanudan automáticamente después.",
+        "off": "Desactivaste las solicitudes urgentes (Mi Bragnan, Asistente)."
+      },
+      "remove": "No urgente",
+      "mark": "Marcar como urgente",
+      "unmark": "Ya no es urgente"
+    },
+    "together": {
+      "handedBy": "Encargada por <link>«{request}»</link>",
+      "handedByUnnamed": "Encargada por otra de tus solicitudes"
     },
     "blocks": {
       "kinds": {
@@ -3726,6 +3798,10 @@
       "create_reminder": "Impostare un promemoria",
       "create_task": "Creare un’attività",
       "delegate": "Delegare una sottoattività",
+      "other_requests": "Vedi le tue altre richieste",
+      "tell_request": "Messaggio tra richieste",
+      "wait_for_request": "Aspetta un'altra richiesta",
+      "hand_over": "Affida un lavoro a una nuova richiesta",
       "delete_task": "Eliminare un’attività",
       "take_task": "Prendi un'attività per farla da solo",
       "drive_delete": "Eliminare da un archivio cloud",
@@ -4115,8 +4191,13 @@
     "run": {
       "pause": "Pausa",
       "resume": "Riprendi",
+      "resumeNow": "Procedi ora",
       "paused": "In pausa. Riprendi quando vuoi.",
       "pauseRequested": "Si ferma appena termina il passaggio in corso.",
+      "givesWay": "Una richiesta urgente va prima: «{request}». Questa procede da sola dopo di essa.",
+      "givesWayUnnamed": "Una richiesta urgente va prima. Questa procede da sola dopo.",
+      "waitsFor": "Attende il risultato di «{request}», poi prosegue da sola.",
+      "waitsForUnnamed": "Attende il risultato di un'altra richiesta, poi prosegue da sola.",
       "stopping": "Mi sto fermando…",
       "thinking": "Sto pensando…",
       "success": "Fatto.",
@@ -4261,6 +4342,21 @@
         "least": "Il modello in uso pensa già il meno possibile.",
         "most": "Il modello in uso pensa già il più possibile."
       }
+    },
+    "urgent": {
+      "title": "Urgente",
+      "hint": {
+        "all": "Le tue altre richieste si fermano dove sono e procedono da sole dopo questa.",
+        "needed": "Alcune delle tue altre richieste si fermano se questa non ha spazio, e procedono da sole dopo di essa.",
+        "off": "Hai disattivato le richieste urgenti (Il mio Bragnan, Assistente)."
+      },
+      "remove": "Non urgente",
+      "mark": "Rendila urgente",
+      "unmark": "Non più urgente"
+    },
+    "together": {
+      "handedBy": "Affidata da <link>«{request}»</link>",
+      "handedByUnnamed": "Affidata da un'altra delle tue richieste"
     },
     "blocks": {
       "kinds": {
@@ -4954,6 +5050,10 @@
       "create_reminder": "Eine Erinnerung einstellen",
       "create_task": "Eine Aufgabe anlegen",
       "delegate": "Eine Teilaufgabe delegieren",
+      "other_requests": "Deine anderen Anfragen anzeigen",
+      "tell_request": "Nachricht zwischen Anfragen",
+      "wait_for_request": "Auf andere Anfrage warten",
+      "hand_over": "Aufgabe an neue Anfrage übergeben",
       "delete_task": "Eine Aufgabe löschen",
       "take_task": "Eine Aufgabe übernehmen, um sie allein zu erledigen",
       "drive_delete": "Aus einem Cloud-Speicher löschen",
@@ -5343,8 +5443,13 @@
     "run": {
       "pause": "Pausieren",
       "resume": "Fortsetzen",
+      "resumeNow": "Jetzt fortfahren",
       "paused": "Pausiert. Setze fort, wann du willst.",
       "pauseRequested": "Pausiert, sobald der aktuelle Schritt fertig ist.",
+      "givesWay": "Eine dringende Anfrage hat Vorrang: „{request}“. Diese wird danach automatisch fortgesetzt.",
+      "givesWayUnnamed": "Eine dringende Anfrage hat Vorrang. Diese wird danach automatisch fortgesetzt.",
+      "waitsFor": "Wartet auf das Ergebnis von „{request}“ und fährt dann von selbst fort.",
+      "waitsForUnnamed": "Wartet auf das Ergebnis einer anderen Anfrage und fährt dann von selbst fort.",
       "stopping": "Ich stoppe…",
       "thinking": "Denke nach…",
       "success": "Fertig.",
@@ -5489,6 +5594,21 @@
         "least": "Das verwendete Modell denkt bereits so wenig wie möglich.",
         "most": "Das verwendete Modell denkt bereits so viel wie möglich."
       }
+    },
+    "urgent": {
+      "title": "Dringend",
+      "hint": {
+        "all": "Deine anderen Anfragen werden an Ort und Stelle angehalten und nach dieser automatisch fortgesetzt.",
+        "needed": "Einige deiner anderen Anfragen werden angehalten, wenn diese keinen Platz hat, und danach automatisch fortgesetzt.",
+        "off": "Du hast dringende Anfragen ausgeschaltet (Mein Bragnan, Assistent)."
+      },
+      "remove": "Nicht dringend",
+      "mark": "Mach es dringend",
+      "unmark": "Nicht mehr dringend"
+    },
+    "together": {
+      "handedBy": "Übergeben von <link>„{request}“</link>",
+      "handedByUnnamed": "Übergeben von einer anderen deiner Anfragen"
     },
     "blocks": {
       "kinds": {
@@ -6182,6 +6302,10 @@
       "create_reminder": "Stel een herinnering in",
       "create_task": "Maak een taak",
       "delegate": "Delegeer een subtaak",
+      "other_requests": "Je andere verzoeken bekijken",
+      "tell_request": "Bericht tussen verzoeken",
+      "wait_for_request": "Wachten op een ander verzoek",
+      "hand_over": "Werk overdragen aan een nieuw verzoek",
       "delete_task": "Verwijder een taak",
       "take_task": "Een taak overnemen om deze alleen uit te voeren",
       "drive_delete": "Verwijder van een schijf",
@@ -6571,8 +6695,13 @@
     "run": {
       "pause": "Pauzeren",
       "resume": "Hervatten",
+      "resumeNow": "Nu doorgaan",
       "paused": "Gepauzeerd. Hervat wanneer je klaar bent.",
       "pauseRequested": "Het pauzeert zodra de huidige stap eindigt.",
+      "givesWay": "Een spoedverzoek gaat voor: “{request}”. Dit gaat daarna vanzelf verder.",
+      "givesWayUnnamed": "Een spoedverzoek gaat voor. Dit gaat daarna vanzelf verder.",
+      "waitsFor": "Wacht op het resultaat van “{request}” en gaat dan vanzelf verder.",
+      "waitsForUnnamed": "Wacht op het resultaat van een ander verzoek en gaat dan vanzelf verder.",
       "stopping": "Ik ben aan het stoppen…",
       "thinking": "Denkt…",
       "success": "Klaar.",
@@ -6717,6 +6846,21 @@
         "least": "Het gebruikte model denkt al zo min mogelijk.",
         "most": "Het gebruikte model denkt al zo veel mogelijk."
       }
+    },
+    "urgent": {
+      "title": "Spoed",
+      "hint": {
+        "all": "Je andere verzoeken stoppen waar ze zijn en gaan daarna vanzelf verder.",
+        "needed": "Sommige van je andere verzoeken stoppen als dit geen plek heeft, en gaan daarna vanzelf verder.",
+        "off": "Je hebt spoedverzoeken uitgeschakeld (Mijn Bragnan, Assistent)."
+      },
+      "remove": "Niet urgent",
+      "mark": "Markeren als urgent",
+      "unmark": "Niet meer urgent"
+    },
+    "together": {
+      "handedBy": "Overgedragen door <link>“{request}”</link>",
+      "handedByUnnamed": "Overgedragen door een ander van je verzoeken"
     },
     "blocks": {
       "kinds": {
@@ -7410,6 +7554,10 @@
       "create_reminder": "Definir um lembrete",
       "create_task": "Criar uma tarefa",
       "delegate": "Delegar uma subtarefa",
+      "other_requests": "Ver os seus outros pedidos",
+      "tell_request": "Mensagem entre pedidos",
+      "wait_for_request": "Aguardar outro pedido",
+      "hand_over": "Repassar trabalho para um novo pedido",
       "delete_task": "Eliminar uma tarefa",
       "take_task": "Assumir uma tarefa para a fazer sozinho",
       "drive_delete": "Eliminar de um armazenamento online",
@@ -7799,8 +7947,13 @@
     "run": {
       "pause": "Pausar",
       "resume": "Retomar",
+      "resumeNow": "Continuar agora",
       "paused": "Pausado. Retome quando estiver pronto.",
       "pauseRequested": "Pausa assim que a etapa atual termina.",
+      "givesWay": "Um pedido urgente vai primeiro: “{request}”. Este continua sozinho depois dele.",
+      "givesWayUnnamed": "Um pedido urgente vai primeiro. Este continua sozinho depois dele.",
+      "waitsFor": "Aguarda o resultado de “{request}” e prossegue sozinho.",
+      "waitsForUnnamed": "Aguarda o resultado de outro pedido e prossegue sozinho.",
       "stopping": "Estou a parar…",
       "thinking": "A pensar…",
       "success": "Feito.",
@@ -7945,6 +8098,21 @@
         "least": "O modelo em uso já pensa o mínimo possível.",
         "most": "O modelo em uso já pensa o máximo possível."
       }
+    },
+    "urgent": {
+      "title": "Urgente",
+      "hint": {
+        "all": "Os seus outros pedidos param onde estão e continuam sozinhos depois deste.",
+        "needed": "Alguns dos seus outros pedidos param se este não tiver lugar, e continuam sozinhos depois dele.",
+        "off": "Desativou os pedidos urgentes (O meu Bragnan, Assistente)."
+      },
+      "remove": "Não urgente",
+      "mark": "Marcar como urgente",
+      "unmark": "Já não urgente"
+    },
+    "together": {
+      "handedBy": "Repassado por <link>“{request}”</link>",
+      "handedByUnnamed": "Repassado por outro dos seus pedidos"
     },
     "blocks": {
       "kinds": {
@@ -8638,6 +8806,10 @@
       "create_reminder": "Ställ in en påminnelse",
       "create_task": "Skapa en uppgift",
       "delegate": "Delegera en deluppgift",
+      "other_requests": "Se dina andra förfrågningar",
+      "tell_request": "Meddelande mellan förfrågningar",
+      "wait_for_request": "Vänta på en annan förfrågan",
+      "hand_over": "Lämna över arbete till en ny förfrågan",
       "delete_task": "Ta bort en uppgift",
       "take_task": "Ta en uppgift för att göra den själv",
       "drive_delete": "Ta bort från onlinelagring",
@@ -9027,8 +9199,13 @@
     "run": {
       "pause": "Pausa",
       "resume": "Återuppta",
+      "resumeNow": "Fortsätt nu",
       "paused": "Pausad. Återuppta när du är redo.",
       "pauseRequested": "Den pausar så snart det aktuella steget är klart.",
+      "givesWay": "En brådskande förfrågan går först: ”{request}”. Denna går vidare av sig själv efter den.",
+      "givesWayUnnamed": "En brådskande förfrågan går först. Denna går vidare av sig själv efter den.",
+      "waitsFor": "Väntar på resultatet av ”{request}” och fortsätter sedan av sig själv.",
+      "waitsForUnnamed": "Väntar på resultatet av en annan förfrågan och fortsätter sedan av sig själv.",
       "stopping": "Jag stoppar…",
       "thinking": "Tänker…",
       "success": "Klar.",
@@ -9173,6 +9350,21 @@
         "least": "Modellen i användning tänker redan så lite den kan.",
         "most": "Modellen i användning tänker redan så mycket den kan."
       }
+    },
+    "urgent": {
+      "title": "Brådskande",
+      "hint": {
+        "all": "Dina andra förfrågningar stannar där de är och går vidare av sig själva efter denna.",
+        "needed": "Några av dina andra förfrågningar stannar om denna inte har någon plats och går vidare av sig själva efter den.",
+        "off": "Du har stängt av brådskande förfrågningar (Min Bragnan, Assistent)."
+      },
+      "remove": "Inte brådskande",
+      "mark": "Gör den brådskande",
+      "unmark": "Inte längre brådskande"
+    },
+    "together": {
+      "handedBy": "Överlämnad av <link>”{request}”</link>",
+      "handedByUnnamed": "Överlämnad av en annan av dina förfrågningar"
     },
     "blocks": {
       "kinds": {
@@ -9866,6 +10058,10 @@
       "create_reminder": "Indstil en påmindelse",
       "create_task": "Opret en opgave",
       "delegate": "Deleger en delopgave",
+      "other_requests": "Se dine andre anmodninger",
+      "tell_request": "Besked mellem anmodninger",
+      "wait_for_request": "Vent på en anden anmodning",
+      "hand_over": "Overdrag arbejde til en ny anmodning",
       "delete_task": "Slet en opgave",
       "take_task": "Tag en opgave for at udføre den alene",
       "drive_delete": "Slet fra et drev",
@@ -10255,8 +10451,13 @@
     "run": {
       "pause": "Pause",
       "resume": "Genoptag",
+      "resumeNow": "Fortsæt nu",
       "paused": "Pauset. Genoptag når du er klar.",
       "pauseRequested": "Den sætter på pause, så snart det aktuelle trin er slut.",
+      "givesWay": "En hasteropgave går forrest: “{request}”. Denne fortsætter af sig selv bagefter.",
+      "givesWayUnnamed": "En hasteropgave går forrest. Denne fortsætter af sig selv bagefter.",
+      "waitsFor": "Venter på resultatet af “{request}”, og fortsætter derefter af sig selv.",
+      "waitsForUnnamed": "Venter på resultatet af en anden anmodning, og fortsætter derefter af sig selv.",
       "stopping": "Jeg stopper…",
       "thinking": "Tænker…",
       "success": "Udført.",
@@ -10401,6 +10602,21 @@
         "least": "Den aktuelle model tænker allerede så lidt, som den kan.",
         "most": "Den aktuelle model tænker allerede så meget, som den kan."
       }
+    },
+    "urgent": {
+      "title": "Haster",
+      "hint": {
+        "all": "Dine andre anmodninger stopper, hvor de er, og fortsætter af sig selv efter denne.",
+        "needed": "Nogle af dine andre anmodninger stopper, hvis denne ikke har plads, og fortsætter af sig selv bagefter.",
+        "off": "Du har slået hasteanmodninger fra (Min Bragnan, Assistent)."
+      },
+      "remove": "Ikke haster",
+      "mark": "Gør den haster",
+      "unmark": "Ikke længere haster"
+    },
+    "together": {
+      "handedBy": "Overdraget af <link>“{request}”</link>",
+      "handedByUnnamed": "Overdraget af en anden af dine anmodninger"
     },
     "blocks": {
       "kinds": {
@@ -11094,6 +11310,10 @@
       "create_reminder": "Sett en påminnelse",
       "create_task": "Opprett en oppgave",
       "delegate": "Deleger en deloppgave",
+      "other_requests": "Se dine andre forespørsler",
+      "tell_request": "Melding mellom forespørsler",
+      "wait_for_request": "Vent på en annen forespørsel",
+      "hand_over": "Overlat arbeid til en ny forespørsel",
       "delete_task": "Slett en oppgave",
       "take_task": "Ta en oppgave for å gjøre den alene",
       "drive_delete": "Slett fra lagring på nett",
@@ -11483,8 +11703,13 @@
     "run": {
       "pause": "Pause",
       "resume": "Gjenoppta",
+      "resumeNow": "Fortsett nå",
       "paused": "Pauset. Gjenoppta når du er klar.",
       "pauseRequested": "Den setter på pause så snart gjeldende trinn er ferdig.",
+      "givesWay": "En haster-forespørsel går først: «{request}». Denne fortsetter av seg selv etterpå.",
+      "givesWayUnnamed": "En haster-forespørsel går først. Denne fortsetter av seg selv etterpå.",
+      "waitsFor": "Venter på resultatet av «{request}», og fortsetter så av seg selv.",
+      "waitsForUnnamed": "Venter på resultatet av en annen forespørsel, og fortsetter så av seg selv.",
       "stopping": "Jeg stopper…",
       "thinking": "Tenker…",
       "success": "Utført.",
@@ -11629,6 +11854,21 @@
         "least": "Modellen i bruk tenker allerede så lite som mulig.",
         "most": "Modellen i bruk tenker allerede så mye som mulig."
       }
+    },
+    "urgent": {
+      "title": "Haster",
+      "hint": {
+        "all": "Dine andre forespørsler stopper der de er, og fortsetter av seg selv etter denne.",
+        "needed": "Noen av dine andre forespørsler stopper hvis denne ikke har plass, og fortsetter av seg selv etterpå.",
+        "off": "Du har slått av hasteforespørsler (Min Bragnan, Assistent)."
+      },
+      "remove": "Ikke haster",
+      "mark": "Marker som haster",
+      "unmark": "Ikke haster lenger"
+    },
+    "together": {
+      "handedBy": "Overlatt av <link>«{request}»</link>",
+      "handedByUnnamed": "Overlatt av en annen av dine forespørsler"
     },
     "blocks": {
       "kinds": {
@@ -12322,6 +12562,10 @@
       "create_reminder": "Aseta muistutus",
       "create_task": "Luo tehtävä",
       "delegate": "Delegoi alitehtävä",
+      "other_requests": "Näe muut pyyntösi",
+      "tell_request": "Viesti pyyntöjen välillä",
+      "wait_for_request": "Odota toista pyyntöä",
+      "hand_over": "Luovuta työ uudelle pyynnölle",
       "delete_task": "Poista tehtävä",
       "take_task": "Ota tehtävä tehtäväksi yksin",
       "drive_delete": "Poista pilvitallennustilasta",
@@ -12711,8 +12955,13 @@
     "run": {
       "pause": "Keskeytä",
       "resume": "Jatka",
+      "resumeNow": "Jatka nyt",
       "paused": "Keskeytetty. Jatka kun olet valmis.",
       "pauseRequested": "Se keskeyttää heti, kun nykyinen vaihe päättyy.",
+      "givesWay": "Kiireellinen pyyntö menee ensin: ”{request}”. Tämä jatkuu itsestään sen jälkeen.",
+      "givesWayUnnamed": "Kiireellinen pyyntö menee ensin. Tämä jatkuu itsestään sen jälkeen.",
+      "waitsFor": "Odottaa tulosta pyynnöstä ”{request}” ja jatkaa sitten itsestään.",
+      "waitsForUnnamed": "Odottaa toisen pyynnön tulosta ja jatkaa sitten itsestään.",
       "stopping": "Pysähdyn…",
       "thinking": "Ajattelee…",
       "success": "Valmis.",
@@ -12857,6 +13106,21 @@
         "least": "Käytössä oleva malli ajattelee jo niin vähän kuin mahdollista.",
         "most": "Käytössä oleva malli ajattelee jo niin paljon kuin mahdollista."
       }
+    },
+    "urgent": {
+      "title": "Kiireellinen",
+      "hint": {
+        "all": "Muut pyyntösi pysähtyvät siihen, missä ovat, ja jatkuvat itsestään tämän jälkeen.",
+        "needed": "Jotkut muista pyynnöistäsi pysähtyvät, jos tälle ei ole tilaa, ja jatkuvat itsestään sen jälkeen.",
+        "off": "Olet poistanut kiireelliset pyynnöt käytöstä (Oma Bragnan, Avustaja)."
+      },
+      "remove": "Ei kiireellinen",
+      "mark": "Merkitse kiireelliseksi",
+      "unmark": "Ei enää kiireellinen"
+    },
+    "together": {
+      "handedBy": "Luovuttanut <link>”{request}”</link>",
+      "handedByUnnamed": "Luovuttanut toinen pyyntösi"
     },
     "blocks": {
       "kinds": {
@@ -13550,6 +13814,10 @@
       "create_reminder": "设置提醒",
       "create_task": "创建任务",
       "delegate": "委派子任务",
+      "other_requests": "查看您的其他请求",
+      "tell_request": "请求间消息",
+      "wait_for_request": "等待另一个请求",
+      "hand_over": "将工作移交给新请求",
       "delete_task": "删除任务",
       "take_task": "独自领取任务",
       "drive_delete": "从云端删除",
@@ -13939,8 +14207,13 @@
     "run": {
       "pause": "暂停",
       "resume": "继续",
+      "resumeNow": "现在继续",
       "paused": "已暂停。准备好后请继续。",
       "pauseRequested": "当前步骤结束后立即暂停。",
+      "givesWay": "紧急请求优先：“{request}”。此请求将在其后自动继续。",
+      "givesWayUnnamed": "紧急请求优先。此请求将在其后自动继续。",
+      "waitsFor": "等待“{request}”的结果，然后自行继续。",
+      "waitsForUnnamed": "等待另一个请求的结果，然后自行继续。",
       "stopping": "我正在停止…",
       "thinking": "思考中…",
       "success": "完成。",
@@ -14085,6 +14358,21 @@
         "least": "当前使用的模型已经尽可能少地思考。",
         "most": "当前使用的模型已经尽可能多地思考。"
       }
+    },
+    "urgent": {
+      "title": "紧急",
+      "hint": {
+        "all": "您的其他请求将暂停在当前步骤，并在本请求完成后自动继续。",
+        "needed": "如果本请求没有位置，部分其他请求将暂停，并在本请求完成后自动继续。",
+        "off": "您已关闭紧急请求（我的 Bragnan，助手）。"
+      },
+      "remove": "不紧急",
+      "mark": "标记为紧急",
+      "unmark": "不再紧急"
+    },
+    "together": {
+      "handedBy": "由<link>“{request}”</link>移交",
+      "handedByUnnamed": "由您的另一个请求移交"
     },
     "blocks": {
       "kinds": {
@@ -14778,6 +15066,10 @@
       "create_reminder": "リマインダーを設定する",
       "create_task": "タスクを作成する",
       "delegate": "サブタスクを委任する",
+      "other_requests": "他のリクエストを表示",
+      "tell_request": "リクエスト間のメッセージ",
+      "wait_for_request": "別のリクエストを待機",
+      "hand_over": "新しいリクエストに作業を引き継ぐ",
       "delete_task": "タスクを削除する",
       "take_task": "タスクを単独で実行する",
       "drive_delete": "オンラインストレージから削除する",
@@ -15167,8 +15459,13 @@
     "run": {
       "pause": "一時停止",
       "resume": "再開",
+      "resumeNow": "続行",
       "paused": "一時停止しました。準備ができたら再開してください。",
       "pauseRequested": "現在のステップが終了次第、一時停止します。",
+      "givesWay": "緊急リクエストが優先されます：「{request}」。このリクエストはその後自動的に続行されます。",
+      "givesWayUnnamed": "緊急リクエストが優先されます。このリクエストはその後自動的に続行されます。",
+      "waitsFor": "「{request}」の結果を待ち、その後自動的に続行します。",
+      "waitsForUnnamed": "別のリクエストの結果を待ち、その後自動的に続行します。",
       "stopping": "停止しています…",
       "thinking": "考え中…",
       "success": "完了しました。",
@@ -15313,6 +15610,21 @@
         "least": "使用中のモデルはすでに可能な限り思考を最小限にしています。",
         "most": "使用中のモデルはすでに可能な限り思考を最大限にしています。"
       }
+    },
+    "urgent": {
+      "title": "緊急",
+      "hint": {
+        "all": "他のリクエストはその場で停止し、このリクエストの後に自動的に再開されます。",
+        "needed": "このリクエストに場所がない場合、他の一部のリクエストが停止し、その後自動的に再開されます。",
+        "off": "緊急リクエストをオフにしています（マイBragnan、アシスタント）。"
+      },
+      "remove": "緊急ではない",
+      "mark": "緊急にする",
+      "unmark": "緊急を解除"
+    },
+    "together": {
+      "handedBy": "<link>「{request}」</link>から引き継がれました",
+      "handedByUnnamed": "あなたの別のリクエストから引き継がれました"
     },
     "blocks": {
       "kinds": {
@@ -16006,6 +16318,10 @@
       "create_reminder": "알림 설정",
       "create_task": "작업 만들기",
       "delegate": "하위 작업 위임",
+      "other_requests": "다른 요청 보기",
+      "tell_request": "요청 간 메시지",
+      "wait_for_request": "다른 요청 기다리기",
+      "hand_over": "작업을 새 요청에 전달",
       "delete_task": "작업 삭제",
       "take_task": "작업을 혼자 수행하기 위해 가져오기",
       "drive_delete": "온라인 저장소에서 삭제",
@@ -16395,8 +16711,13 @@
     "run": {
       "pause": "일시 중지",
       "resume": "재개",
+      "resumeNow": "지금 계속하세요",
       "paused": "일시 중지됨. 준비가 되면 재개하세요.",
       "pauseRequested": "현재 단계가 끝나는 즉시 일시 중지됩니다.",
+      "givesWay": "긴급 요청이 먼저 진행됩니다: “{request}”. 이 요청은 그 후에 자동으로 계속됩니다.",
+      "givesWayUnnamed": "긴급 요청이 먼저 진행됩니다. 이 요청은 그 후에 자동으로 계속됩니다.",
+      "waitsFor": "“{request}”의 결과를 기다린 후, 자체적으로 계속 진행됩니다.",
+      "waitsForUnnamed": "다른 요청의 결과를 기다린 후, 자체적으로 계속 진행됩니다.",
       "stopping": "중지 중입니다…",
       "thinking": "생각 중…",
       "success": "완료했습니다.",
@@ -16541,6 +16862,21 @@
         "least": "사용 중인 모델은 이미 가능한 한 적게 생각합니다.",
         "most": "사용 중인 모델은 이미 가능한 한 많이 생각합니다."
       }
+    },
+    "urgent": {
+      "title": "긴급",
+      "hint": {
+        "all": "다른 요청들은 현재 위치에서 멈추고, 이 요청이 완료된 후에 자동으로 계속됩니다.",
+        "needed": "이 요청을 위한 공간이 없으면 일부 다른 요청들이 멈추고, 그 후에 자동으로 계속됩니다.",
+        "off": "긴급 요청을 꺼 두었습니다 (내 Bragnan, 어시스턴트)."
+      },
+      "remove": "긴급이 아닙니다",
+      "mark": "긴급으로 표시하세요",
+      "unmark": "긴급 해제하세요"
+    },
+    "together": {
+      "handedBy": "<link>“{request}”</link>에서 전달됨",
+      "handedByUnnamed": "다른 요청에서 전달됨"
     },
     "blocks": {
       "kinds": {
@@ -17234,6 +17570,10 @@
       "create_reminder": "تعيين تذكير",
       "create_task": "إنشاء مهمة",
       "delegate": "تفويض مهمة فرعية",
+      "other_requests": "عرض طلباتك الأخرى",
+      "tell_request": "رسالة بين الطلبات",
+      "wait_for_request": "انتظار طلب آخر",
+      "hand_over": "تسليم العمل إلى طلب جديد",
       "delete_task": "حذف مهمة",
       "take_task": "تولّي مهمة للقيام بها بمفردك",
       "drive_delete": "حذف من التخزين السحابي",
@@ -17623,8 +17963,13 @@
     "run": {
       "pause": "إيقاف مؤقت",
       "resume": "استئناف",
+      "resumeNow": "المتابعة الآن",
       "paused": "متوقف مؤقتًا. استأنف عندما تكون مستعدًا.",
       "pauseRequested": "سيتم الإيقاف المؤقت فور انتهاء الخطوة الحالية.",
+      "givesWay": "طلب عاجل يسبق: “{request}”. هذا الطلب يستمر من تلقاء نفسه بعده.",
+      "givesWayUnnamed": "طلب عاجل يسبق. هذا الطلب يستمر من تلقاء نفسه بعده.",
+      "waitsFor": "ينتظر نتيجة “{request}”، ثم يستمر من تلقاء نفسه.",
+      "waitsForUnnamed": "ينتظر نتيجة طلب آخر، ثم يستمر من تلقاء نفسه.",
       "stopping": "أنا أتوقف…",
       "thinking": "جارٍ التفكير…",
       "success": "تم.",
@@ -17769,6 +18114,21 @@
         "least": "النموذج المستخدم يفكر بالفعل بأقل قدر ممكن.",
         "most": "النموذج المستخدم يفكر بالفعل بأقصى قدر ممكن."
       }
+    },
+    "urgent": {
+      "title": "عاجل",
+      "hint": {
+        "all": "تتوقف طلباتك الأخرى حيث هي، وتستمر من تلقاء نفسها بعد هذا الطلب.",
+        "needed": "تتوقف بعض طلباتك الأخرى إذا لم يكن لهذا الطلب مكان، وتستمر من تلقاء نفسها بعده.",
+        "off": "لقد عطّلت الطلبات العاجلة (Bragnan الخاص بي، المساعد)."
+      },
+      "remove": "غير عاجل",
+      "mark": "تحديد كعاجل",
+      "unmark": "إزالة العاجلية"
+    },
+    "together": {
+      "handedBy": "تم التسليم بواسطة <link>“{request}”</link>",
+      "handedByUnnamed": "تم التسليم بواسطة طلب آخر من طلباتك"
     },
     "blocks": {
       "kinds": {
@@ -18462,6 +18822,10 @@
       "create_reminder": "रिमाइंडर सेट करें",
       "create_task": "कार्य बनाएं",
       "delegate": "उप-कार्य सौंपें",
+      "other_requests": "अपने अन्य अनुरोध देखें",
+      "tell_request": "अनुरोधों के बीच संदेश",
+      "wait_for_request": "किसी अन्य अनुरोध की प्रतीक्षा करें",
+      "hand_over": "काम एक नए अनुरोध को सौंपें",
       "delete_task": "कार्य हटाएं",
       "take_task": "अकेले करने के लिए कार्य लें",
       "drive_delete": "क्लाउड स्टोरेज से हटाएं",
@@ -18851,8 +19215,13 @@
     "run": {
       "pause": "रोकें",
       "resume": "जारी रखें",
+      "resumeNow": "अब आगे बढ़ें",
       "paused": "रोका गया। जब तैयार हों तो जारी रखें।",
       "pauseRequested": "जैसे ही वर्तमान चरण समाप्त होगा, यह रुक जाएगा।",
+      "givesWay": "एक अत्यावश्यक अनुरोध पहले जाता है: “{request}”. यह उसके बाद अपने आप आगे बढ़ता है।",
+      "givesWayUnnamed": "एक अत्यावश्यक अनुरोध पहले जाता है। यह उसके बाद अपने आप आगे बढ़ता है।",
+      "waitsFor": "“{request}” के परिणाम की प्रतीक्षा करता है, और फिर अपने आप आगे बढ़ता है।",
+      "waitsForUnnamed": "किसी अन्य अनुरोध के परिणाम की प्रतीक्षा करता है, और फिर अपने आप आगे बढ़ता है।",
       "stopping": "मैं रुक रहा हूँ…",
       "thinking": "सोच रहा है…",
       "success": "हो गया।",
@@ -18997,6 +19366,21 @@
         "least": "उपयोग में मॉडल पहले से ही जितना हो सके उतना कम सोचता है।",
         "most": "उपयोग में मॉडल पहले से ही जितना हो सके उतना अधिक सोचता है।"
       }
+    },
+    "urgent": {
+      "title": "अत्यावश्यक",
+      "hint": {
+        "all": "आपके अन्य अनुरोध जहाँ हैं वहीं रुक जाते हैं, और इसके बाद अपने आप आगे बढ़ते हैं।",
+        "needed": "आपके कुछ अन्य अनुरोध रुक जाते हैं यदि इसके लिए जगह नहीं है, और इसके बाद अपने आप आगे बढ़ते हैं।",
+        "off": "आपने अत्यावश्यक अनुरोध बंद कर दिए हैं (मेरा Bragnan, सहायक)।"
+      },
+      "remove": "अत्यावश्यक नहीं",
+      "mark": "इसे अत्यावश्यक बनाएं",
+      "unmark": "अब अत्यावश्यक नहीं"
+    },
+    "together": {
+      "handedBy": "<link>“{request}”</link> द्वारा सौंपा गया",
+      "handedByUnnamed": "आपके किसी अन्य अनुरोध द्वारा सौंपा गया"
     },
     "blocks": {
       "kinds": {
@@ -19690,6 +20074,10 @@
       "create_reminder": "Xatırlatma təyin et",
       "create_task": "Tapşırıq yarat",
       "delegate": "Alt tapşırığı həvalə et",
+      "other_requests": "Digər sorğularınıza baxın",
+      "tell_request": "Sorğular arasında mesaj",
+      "wait_for_request": "Başqa bir sorğunu gözləyin",
+      "hand_over": "İşi yeni bir sorğuya təhvil verin",
       "delete_task": "Tapşırığı sil",
       "take_task": "Tək yerinə yetirmək üçün tapşırıq götür",
       "drive_delete": "Diskdən sil",
@@ -20079,8 +20467,13 @@
     "run": {
       "pause": "Fasilə",
       "resume": "Davam et",
+      "resumeNow": "İndi davam et",
       "paused": "Fasilə verildi. Hazır olduqda davam edin.",
       "pauseRequested": "Cari addım bitdikdən sonra dayanır.",
+      "givesWay": "Təcili sorğu öncə gedir: “{request}”. Bu, ondan sonra öz-özünə davam edir.",
+      "givesWayUnnamed": "Təcili sorğu öncə gedir. Bu, ondan sonra öz-özünə davam edir.",
+      "waitsFor": "“{request}” nəticəsini gözləyir və sonra özü davam edir.",
+      "waitsForUnnamed": "Başqa bir sorğunun nəticəsini gözləyir və sonra özü davam edir.",
       "stopping": "Dayandırıram…",
       "thinking": "Düşünür…",
       "success": "Tamamlandı.",
@@ -20225,6 +20618,21 @@
         "least": "İstifadə olunan model artıq mümkün olduğu qədər az düşünür.",
         "most": "İstifadə olunan model artıq mümkün olduğu qədər çox düşünür."
       }
+    },
+    "urgent": {
+      "title": "Təcili",
+      "hint": {
+        "all": "Digər sorğularınız olduqları yerdə dayanır və bu sorğudan sonra öz-özünə davam edir.",
+        "needed": "Bəzi digər sorğularınız, bu sorğuya yer olmadıqda dayanır və ondan sonra öz-özünə davam edir.",
+        "off": "Təcili sorğuları söndürmüsünüz (Mənim Bragnan, Köməkçi)."
+      },
+      "remove": "Təcili deyil",
+      "mark": "Təcili et",
+      "unmark": "Artıq təcili deyil"
+    },
+    "together": {
+      "handedBy": "<link>“{request}”</link> tərəfindən təhvil verildi",
+      "handedByUnnamed": "Digər sorğunuz tərəfindən təhvil verildi"
     },
     "blocks": {
       "kinds": {
@@ -20918,6 +21326,10 @@
       "create_reminder": "Սահմանել հիշեցում",
       "create_task": "Ստեղծել առաջադրանք",
       "delegate": "Պատվիրակել ենթաառաջադրանք",
+      "other_requests": "Տեսնել ձեր մյուս հարցումները",
+      "tell_request": "Հաղորդագրություն հարցումների միջև",
+      "wait_for_request": "Սպասել մեկ այլ հարցման",
+      "hand_over": "Աշխատանքը փոխանցել նոր հարցման",
       "delete_task": "Ջնջել առաջադրանք",
       "take_task": "Վերցնել առաջադրանքը՝ ինքնուրույն կատարելու համար",
       "drive_delete": "Ջնջել առցանց պահեստից",
@@ -21307,8 +21719,13 @@
     "run": {
       "pause": "Դադարեցնել",
       "resume": "Շարունակել",
+      "resumeNow": "Շարունակել հիմա",
       "paused": "Դադարեցված է. Շարունակեք, երբ պատրաստ լինեք։",
       "pauseRequested": "Այն կդադարեցվի հենց որ ընթացիկ քայլն ավարտվի։",
+      "givesWay": "Հրատապ հարցումն առաջինն է գնում՝ «{request}»։ Սա ինքն իրեն շարունակվում է դրանից հետո։",
+      "givesWayUnnamed": "Հրատապ հարցումն առաջինն է գնում։ Սա ինքն իրեն շարունակվում է դրանից հետո։",
+      "waitsFor": "Սպասում է «{request}»-ի արդյունքին, ապա ինքնուրույն շարունակում է։",
+      "waitsForUnnamed": "Սպասում է մեկ այլ հարցման արդյունքին, ապա ինքնուրույն շարունակում է։",
       "stopping": "Ես կանգնում եմ…",
       "thinking": "Մտածում…",
       "success": "Ավարտված։",
@@ -21453,6 +21870,21 @@
         "least": "Օգտագործվող մոդելն արդեն մտածում է այնքան քիչ, որքան կարող է։",
         "most": "Օգտագործվող մոդելն արդեն մտածում է այնքան շատ, որքան կարող է։"
       }
+    },
+    "urgent": {
+      "title": "Հրատապ",
+      "hint": {
+        "all": "Ձեր մյուս հարցումները կանգ են առնում այնտեղ, որտեղ կան, և ինքնուրույն շարունակվում են այս մեկից հետո։",
+        "needed": "Ձեր մյուս հարցումներից մի քանիսը կանգ են առնում, եթե այս մեկը տեղ չունի, և ինքնուրույն շարունակվում են դրանից հետո։",
+        "off": "Դուք անջատել եք հրատապ հարցումները (Իմ Bragnan, Օգնական)։"
+      },
+      "remove": "Ոչ հրատապ",
+      "mark": "Դարձնել հրատապ",
+      "unmark": "Այլևս հրատապ չէ"
+    },
+    "together": {
+      "handedBy": "Փոխանցվել է <link>«{request}»</link>-ի կողմից",
+      "handedByUnnamed": "Փոխանցվել է ձեր մեկ այլ հարցման կողմից"
     },
     "blocks": {
       "kinds": {
@@ -22146,6 +22578,10 @@
       "create_reminder": "შეხსენების დაყენება",
       "create_task": "დავალების შექმნა",
       "delegate": "ქვე-დავალების დელეგირება",
+      "other_requests": "თქვენი სხვა მოთხოვნების ნახვა",
+      "tell_request": "შეტყობინება მოთხოვნებს შორის",
+      "wait_for_request": "სხვა მოთხოვნის ლოდინი",
+      "hand_over": "სამუშაოს გადაცემა ახალ მოთხოვნაზე",
       "delete_task": "დავალების წაშლა",
       "take_task": "მიიღეთ დავალება, რომ ის დამოუკიდებლად შეასრულოთ",
       "drive_delete": "დრაივიდან წაშლა",
@@ -22535,8 +22971,13 @@
     "run": {
       "pause": "პაუზა",
       "resume": "განახლება",
+      "resumeNow": "გაგრძელება",
       "paused": "პაუზირებულია. განაახლეთ, როცა მზად იქნებით.",
       "pauseRequested": "ის შეჩერდება, როგორც კი მიმდინარე ნაბიჯი დასრულდება.",
+      "givesWay": "გადაუდებელი მოთხოვნა პირველია: „{request}“. ეს თავისით გაგრძელდება მის შემდეგ.",
+      "givesWayUnnamed": "გადაუდებელი მოთხოვნა პირველია. ეს თავისით გაგრძელდება მის შემდეგ.",
+      "waitsFor": "ელოდება „{request}“-ის შედეგს, შემდეგ კი თავისით გრძელდება.",
+      "waitsForUnnamed": "ელოდება სხვა მოთხოვნის შედეგს, შემდეგ კი თავისით გრძელდება.",
       "stopping": "ვჩერდები…",
       "thinking": "ფიქრობს…",
       "success": "შესრულდა.",
@@ -22681,6 +23122,21 @@
         "least": "გამოყენებული მოდელი უკვე იმდენად ცოტას ფიქრობს, რამდენიც შეუძლია.",
         "most": "გამოყენებული მოდელი უკვე იმდენად ბევრს ფიქრობს, რამდენიც შეუძლია."
       }
+    },
+    "urgent": {
+      "title": "გადაუდებელი",
+      "hint": {
+        "all": "თქვენი სხვა მოთხოვნები ჩერდებიან იქ, სადაც არიან, და თავისით გაგრძელდებიან ამის შემდეგ.",
+        "needed": "თქვენი ზოგიერთი სხვა მოთხოვნა ჩერდება, თუ ამას ადგილი არ აქვს, და თავისით გაგრძელდება მის შემდეგ.",
+        "off": "თქვენ გამორთეთ გადაუდებელი მოთხოვნები (ჩემი Bragnan, ასისტენტი)."
+      },
+      "remove": "არა გადაუდებელი",
+      "mark": "გადაუდებლად მონიშვნა",
+      "unmark": "გადაუდებლის მოხსნა"
+    },
+    "together": {
+      "handedBy": "გადმოცემულია <link>„{request}“-ის</link> მიერ",
+      "handedByUnnamed": "გადმოცემულია თქვენი სხვა მოთხოვნის მიერ"
     },
     "blocks": {
       "kinds": {
@@ -23374,6 +23830,10 @@
       "create_reminder": "Bir hatırlatıcı ayarla",
       "create_task": "Bir görev oluştur",
       "delegate": "Bir alt görevi devret",
+      "other_requests": "Diğer isteklerinizi görün",
+      "tell_request": "İstekler arası mesaj",
+      "wait_for_request": "Başka bir isteği bekleyin",
+      "hand_over": "İşi yeni bir isteğe devredin",
       "delete_task": "Bir görevi sil",
       "take_task": "Bir görevi tek başına yapmak için alın",
       "drive_delete": "Bir sürücüden sil",
@@ -23763,8 +24223,13 @@
     "run": {
       "pause": "Duraklat",
       "resume": "Devam et",
+      "resumeNow": "Şimdi devam et",
       "paused": "Duraklatıldı. Hazır olduğunuzda devam edin.",
       "pauseRequested": "Mevcut adım biter bitmez duraklatılır.",
+      "givesWay": "Acil bir istek önce gelir: “{request}”. Bu, ondan sonra kendi kendine devam eder.",
+      "givesWayUnnamed": "Acil bir istek önce gelir. Bu, ondan sonra kendi kendine devam eder.",
+      "waitsFor": "“{request}” sonucunu bekler ve sonra kendi kendine devam eder.",
+      "waitsForUnnamed": "Başka bir isteğin sonucunu bekler ve sonra kendi kendine devam eder.",
       "stopping": "Durduruyorum…",
       "thinking": "Düşünüyor…",
       "success": "Tamamlandı.",
@@ -23909,6 +24374,21 @@
         "least": "Kullanılan model zaten olabildiğince az düşünüyor.",
         "most": "Kullanılan model zaten olabildiğince çok düşünüyor."
       }
+    },
+    "urgent": {
+      "title": "Acil",
+      "hint": {
+        "all": "Diğer istekleriniz oldukları yerde durur ve bu istekten sonra kendi kendilerine devam eder.",
+        "needed": "Bu isteğin yeri yoksa diğer isteklerinizden bazıları durur ve ondan sonra kendi kendilerine devam eder.",
+        "off": "Acil istekleri kapattınız (Bragnan'ım, Asistan)."
+      },
+      "remove": "Acil değil",
+      "mark": "Acil yap",
+      "unmark": "Artık acil değil"
+    },
+    "together": {
+      "handedBy": "<link>“{request}”</link> tarafından devredildi",
+      "handedByUnnamed": "Diğer bir isteğiniz tarafından devredildi"
     },
     "blocks": {
       "kinds": {
@@ -24602,6 +25082,10 @@
       "create_reminder": "Установить напоминание",
       "create_task": "Создать задачу",
       "delegate": "Делегировать подзадачу",
+      "other_requests": "Посмотреть другие ваши запросы",
+      "tell_request": "Сообщение между запросами",
+      "wait_for_request": "Ожидание другого запроса",
+      "hand_over": "Поручить работу новому запросу",
       "delete_task": "Удалить задачу",
       "take_task": "Взять задачу для самостоятельного выполнения",
       "drive_delete": "Удалить из облачного хранилища",
@@ -24991,8 +25475,13 @@
     "run": {
       "pause": "Пауза",
       "resume": "Возобновить",
+      "resumeNow": "Продолжить сейчас",
       "paused": "Приостановлено. Возобновите, когда будете готовы.",
       "pauseRequested": "Пауза наступит, как только закончится текущий шаг.",
+      "givesWay": "Срочный запрос выполняется первым: «{request}». Этот продолжится сам после него.",
+      "givesWayUnnamed": "Срочный запрос выполняется первым. Этот продолжится сам после него.",
+      "waitsFor": "Ждёт результат запроса «{request}», затем продолжится сам.",
+      "waitsForUnnamed": "Ждёт результат другого запроса, затем продолжится сам.",
       "stopping": "Я останавливаюсь…",
       "thinking": "Думает…",
       "success": "Готово.",
@@ -25137,6 +25626,21 @@
         "least": "Используемая модель уже думает настолько мало, насколько возможно.",
         "most": "Используемая модель уже думает настолько много, насколько возможно."
       }
+    },
+    "urgent": {
+      "title": "Срочно",
+      "hint": {
+        "all": "Ваши остальные запросы останавливаются на месте и продолжаются сами после него.",
+        "needed": "Некоторые из ваших остальных запросов останавливаются, если этому не хватает места, и продолжаются сами после него.",
+        "off": "Вы отключили срочные запросы (Мой Bragnan, Ассистент)."
+      },
+      "remove": "Не срочно",
+      "mark": "Сделать срочным",
+      "unmark": "Больше не срочно"
+    },
+    "together": {
+      "handedBy": "Поручено запросом <link>«{request}»</link>",
+      "handedByUnnamed": "Поручено другим вашим запросом"
     },
     "blocks": {
       "kinds": {
@@ -25830,6 +26334,10 @@
       "create_reminder": "Встановити нагадування",
       "create_task": "Створити завдання",
       "delegate": "Делегувати підзавдання",
+      "other_requests": "Переглянути інші ваші запити",
+      "tell_request": "Повідомлення між запитами",
+      "wait_for_request": "Чекати на інший запит",
+      "hand_over": "Доручити роботу новому запиту",
       "delete_task": "Видалити завдання",
       "take_task": "Взяти завдання для самостійного виконання",
       "drive_delete": "Видалити з хмарного сховища",
@@ -26219,8 +26727,13 @@
     "run": {
       "pause": "Пауза",
       "resume": "Продовжити",
+      "resumeNow": "Продовжити зараз",
       "paused": "Призупинено. Продовжте, коли будете готові.",
       "pauseRequested": "Пауза настане, щойно завершиться поточний крок.",
+      "givesWay": "Терміновий запит виконується першим: «{request}». Цей продовжиться сам після нього.",
+      "givesWayUnnamed": "Терміновий запит виконується першим. Цей продовжиться сам після нього.",
+      "waitsFor": "Чекає на результат запиту «{request}», а потім продовжиться сам.",
+      "waitsForUnnamed": "Чекає на результат іншого запиту, а потім продовжиться сам.",
       "stopping": "Я зупиняюся…",
       "thinking": "Думаю…",
       "success": "Готово.",
@@ -26365,6 +26878,21 @@
         "least": "Використовувана модель вже думає якомога менше.",
         "most": "Використовувана модель вже думає якомога більше."
       }
+    },
+    "urgent": {
+      "title": "Термінове",
+      "hint": {
+        "all": "Усі ваші інші запити зупиняються на місці та продовжуються самі після цього.",
+        "needed": "Деякі з ваших інших запитів зупиняються, якщо для цього немає місця, і продовжуються самі після нього.",
+        "off": "Ви вимкнули термінові запити (Мій Bragnan, Помічник)."
+      },
+      "remove": "Не термінове",
+      "mark": "Позначити як термінове",
+      "unmark": "Більше не термінове"
+    },
+    "together": {
+      "handedBy": "Доручено запитом <link>«{request}»</link>",
+      "handedByUnnamed": "Доручено іншим вашим запитом"
     },
     "blocks": {
       "kinds": {

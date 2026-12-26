@@ -116,6 +116,8 @@ pub struct Run {
     pub unseen: Option<String>,
     /// The limit it waits at, with what it found.
     pub limit: Option<String>,
+    /// It lets an urgent request go first (ADR-0172), and goes on by itself.
+    gives_way: bool,
     steps: Vec<(String, String)>,
     pub approvals: Vec<Approval>,
     /// The settings it proposed to change (ADR-0140).
@@ -253,6 +255,27 @@ impl Run {
                 }
                 if self.status != "paused" {
                     self.limit = None;
+                }
+                let gave_way = std::mem::replace(
+                    &mut self.gives_way,
+                    p["gives_way_to"].is_object() || p["waits_for"].is_object(),
+                );
+                if self.gives_way {
+                    // It goes on by itself: it is followed all the same.
+                    if gave_way {
+                        return News::Nothing;
+                    }
+                    if let Some(other) = text(&p["waits_for"]["request"]) {
+                        return News::Waits(format!(
+                            "It waits for the result of another request ({}), and goes on by itself then.",
+                            short(&other, 80)
+                        ));
+                    }
+                    let first = text(&p["gives_way_to"]["request"]).unwrap_or_default();
+                    return News::Waits(format!(
+                        "It lets an urgent request go first ({}), and goes on by itself after it.",
+                        short(&first, 80)
+                    ));
                 }
                 if self.over() || self.status == "paused" {
                     News::Stop
@@ -452,7 +475,7 @@ pub async fn follow(client: &mut Client, id: &str, look: &Look<'_>) -> Result<(R
             return Ok((run, end));
         }
         // The events tell all that happened since the start: what they ask may be answered since.
-        if run.status == "paused" {
+        if run.status == "paused" && !run.gives_way {
             let now = client.get(&format!("/api/v1/runs/{id}")).await?;
             if now["status"] != "paused" {
                 continue;

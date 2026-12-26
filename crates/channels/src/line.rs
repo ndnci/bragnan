@@ -30,6 +30,8 @@ pub static ABOUT: About = About {
     stop: "unlink",
     slash: "",
     files: true,
+    groups: false,
+    topics: "",
     window_hours: None,
     // Every pushed message counts against the monthly allowance.
     batches: true,
@@ -132,6 +134,7 @@ impl Line {
             };
             // LINE does not say which language the person uses.
             out.push(Inbound {
+                at: crate::At::default(),
                 update_id: id.to_owned(),
                 from: from.to_owned(),
                 lang: None,

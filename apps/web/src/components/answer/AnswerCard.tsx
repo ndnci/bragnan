@@ -13,6 +13,7 @@ import {
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useEffectEvent, useId, useRef, useState, type ReactNode } from "react";
+import type { OtherRequest } from "@bragnan/client/urgent";
 import type { Schemas } from "@bragnan/sdk";
 import { useFollowEnd } from "@/lib/followEnd";
 import { useStepsOpen } from "@/lib/preferences";
@@ -48,6 +49,7 @@ export function AnswerCard({
   onDetails,
   onApp,
   question,
+  handedBy,
   answered,
   text,
   topic,
@@ -69,6 +71,8 @@ export function AnswerCard({
   /** Makes an app of it, when it does something once it is written (ADR-0139). */
   onApp?: () => void;
   question: string;
+  /** The request that wrote it, when it is not the person. */
+  handedBy: OtherRequest | null;
   /** Something of it is written, or made. */
   answered: boolean;
   /** Its words as they were written; none when it only shows what was made. */
@@ -199,7 +203,7 @@ export function AnswerCard({
         <div ref={sheet} className="answer-sheet">
           {full && (
             <>
-              <Asked runId={runId} question={question} busy={!done && !reading} />
+              <Asked runId={runId} question={question} busy={!done && !reading} handedBy={handedBy} />
               {sent}
             </>
           )}

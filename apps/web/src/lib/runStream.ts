@@ -1,5 +1,6 @@
 "use client";
 
+import { givesWay, handedBy, type GivesWay, type OtherRequest } from "@bragnan/client/urgent";
 import { blockedOf, type Blocked } from "@bragnan/client/blocks";
 import type { Shown } from "@bragnan/client/asked";
 import { useQueryClient } from "@tanstack/react-query";
@@ -208,6 +209,10 @@ export interface RunView {
   /** What happened before this page came is being read: it is shown whole, in a moment. */
   reading: boolean;
   pauseRequested: boolean;
+  /** The request it waits for (ADR-0172, ADR-0173): it goes on by itself after it. */
+  givesWay: GivesWay | null;
+  /** The request that handed it over. */
+  handedBy: OtherRequest | null;
   cancelRequested: boolean;
   /** Tool calls and helper work, in order (model steps are not listed). */
   steps: RunStep[];
@@ -251,6 +256,8 @@ const NOTHING_YET: RunView = {
   phase: "queued",
   reading: true,
   pauseRequested: false,
+  givesWay: null,
+  handedBy: null,
   cancelRequested: false,
   steps: [],
   plan: [],
@@ -681,6 +688,9 @@ export function useRunStream(runId: string, { fresh = false, quiet = false } = {
         status?: RunPhase;
         error?: { code: string; message: string };
         pause_requested?: boolean;
+        gives_way_to?: unknown;
+        waits_for?: unknown;
+        handed_by?: unknown;
         cancel_requested?: boolean;
         conclude?: boolean;
       };
@@ -697,6 +707,8 @@ export function useRunStream(runId: string, { fresh = false, quiet = false } = {
         // Taken up again: why it had failed is over too.
         error: phase === "queued" || phase === "running" ? null : (p.error ?? v.error),
         pauseRequested: phase === "running" ? (p.pause_requested ?? v.pauseRequested) : false,
+        givesWay: givesWay(p),
+        handedBy: handedBy(p) ?? v.handedBy,
         cancelRequested: p.cancel_requested ?? v.cancelRequested,
       }));
       if (phase === "paused") setPresence("idle");

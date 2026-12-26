@@ -1364,7 +1364,10 @@ async fn a_request_that_failed_is_tried_again_as_it_was() {
     .fetch_one(w.db.system())
     .await
     .unwrap();
-    assert_eq!(jobs, 2, "its first job, and the one of this try");
+    assert_eq!(
+        jobs, 1,
+        "the job of this try takes the place of the first, which no worker took here"
+    );
 
     let r = w.again(&r, Reliability::NONE).await;
     assert_eq!(r.status, "succeeded", "{:?}", r.error_message);

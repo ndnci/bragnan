@@ -12,6 +12,9 @@ const app = (id: string, configured: boolean, two_way = true): ChatApp => ({
   address: null,
   link: "/start {code}",
   stop: "/unlink",
+  groups: false,
+  topics: "",
+  connect: "",
   window_hours: null,
   setting: id,
 });

@@ -1723,6 +1723,7 @@
       "not_automatic": "Bragnan kan dit hier niet zelf doen: volg de getoonde stappen.",
       "model_choice_off": "Het kiezen van een model is hier uitgeschakeld.",
       "thinking_off": "Het kiezen van hoeveel Bragnan denkt is hier uitgeschakeld.",
+      "urgent_off": "Spoedverzoeken zijn uitgeschakeld (Mijn Bragnan, Assistent).",
       "model_not_allowed": "Dit model kan hier niet worden gekozen.",
       "model_unavailable": "De provider van dit model kan niet meer worden gebruikt.",
       "model_unknown": "Deze provider biedt dit model niet aan.",
@@ -1813,6 +1814,11 @@
     "pausing": "Pauzeren…",
     "resume": "Hervatten",
     "paused": "Gepauzeerd. Hervat wanneer je klaar bent.",
+    "resumeNow": "Nu doorgaan",
+    "givesWay": "Een spoedverzoek gaat voor: “{request}”. Dit gaat daarna vanzelf verder.",
+    "givesWayUnnamed": "Een spoedverzoek gaat voor. Dit gaat daarna vanzelf verder.",
+    "waitsFor": "Wacht op het resultaat van “{request}” en gaat dan vanzelf verder.",
+    "waitsForUnnamed": "Wacht op het resultaat van een ander verzoek en gaat dan vanzelf verder.",
     "plan": "Plan",
     "planStatus": {
       "pending": "te doen",
@@ -2023,7 +2029,11 @@
       "file": "Open het bestand",
       "app": "Open de app",
       "api": "Open de API's",
-      "workshop": "Open de werkplaats"
+      "workshop": "Open de werkplaats",
+      "training": "De training openen",
+      "teaching": "Openen wat het heeft geleerd",
+      "robot": "De robot openen",
+      "run": "Het verzoek openen"
     },
     "created": {
       "title": "Wat er is gemaakt",
@@ -2885,6 +2895,45 @@
       "forgetAll": "Alles vergeten",
       "forgetAllConfirm": "{count, plural, one {Bragnan vergeet deze correctie. Wat je hebt gecorrigeerd blijft zoals het is.} other {Bragnan vergeet deze {count} correcties. Wat je hebt gecorrigeerd blijft zoals het is.}}",
       "more": "Alles tonen ({count})"
+    }
+  },
+  "urgent": {
+    "title": "Spoed",
+    "hint": {
+      "all": "Je andere verzoeken stoppen waar ze zijn en gaan daarna vanzelf verder.",
+      "needed": "Sommige van je andere verzoeken stoppen als dit geen plek heeft, en gaan daarna vanzelf verder.",
+      "off": "Je hebt spoedverzoeken uitgeschakeld (Mijn Bragnan, Assistent)."
+    },
+    "remove": "Niet urgent",
+    "mark": "Markeren als urgent",
+    "unmark": "Niet meer urgent",
+    "setting": {
+      "title": "Spoedverzoeken",
+      "about": "Wanneer je een verzoek als urgent markeert, laten je andere verzoeken het voorgaan: ze stoppen tussen twee stappen, behouden wat ze deden, en gaan vanzelf verder zodra het is voltooid, of terwijl het op je wacht.",
+      "label": "Welke stoppen",
+      "all": {
+        "name": "Al mijn andere verzoeken",
+        "about": "Bragnan werkt alleen aan het spoedverzoek."
+      },
+      "needed": {
+        "name": "Alleen zoveel als nodig",
+        "about": "Ze stoppen alleen wanneer er geen plek meer is voor het spoedverzoek. Automatiseringen stoppen eerst."
+      },
+      "off": {
+        "name": "Geen: geen spoedverzoeken",
+        "about": "Geen enkel verzoek kan als urgent worden gemarkeerd."
+      }
+    }
+  },
+  "together": {
+    "handedBy": "Overgedragen door <link>“{request}”</link>",
+    "handedByUnnamed": "Overgedragen door een ander van je verzoeken",
+    "setting": {
+      "title": "Verzoeken die samenwerken",
+      "about": "Je verzoeken kunnen elkaar zien, elkaar vertellen wat ze hebben gevonden, op elkaar wachten en een stuk werk overdragen aan een nieuw verzoek. Je ziet dit allemaal in hun stappen. Privéverzoeken blijven apart.",
+      "label": "Mijn verzoeken werken samen",
+      "help": "Uit: elk verzoek werkt alleen.",
+      "offHere": "Een beheerder heeft dit voor iedereen uitgeschakeld."
     }
   },
   "tasksAlone": {
@@ -4196,6 +4245,7 @@
     },
     "trigger": {
       "user": "Door jou gevraagd",
+      "request": "Overgedragen door een ander verzoek",
       "automation": "Automatisering",
       "system": "Systeem",
       "channel": "Chat-app",
@@ -6753,6 +6803,38 @@
         "placeholder": "Zoals {channel} het aangeeft",
         "invalid": "{channel} accepteert deze bestemming niet."
       }
+    },
+    "places": {
+      "title": "Groepen en onderwerpen",
+      "intro": "Elke groep en elk onderwerp daarin is een eigen gesprek, met dezelfde assistent en hetzelfde geheugen.",
+      "connect": "Een groep koppelen",
+      "add": "Voeg {address} toe aan je groep op {channel}.",
+      "addAccount": "Voeg het account van deze server toe aan je groep op {channel}.",
+      "write": "Schrijf {command} in de groep.",
+      "shows": "De groep verschijnt hier binnen enkele seconden.",
+      "hears": {
+        "telegram": "Om daar te worden beantwoord zonder je assistent te vermelden, maak je de bot beheerder van de groep.",
+        "discord": "Om daar te worden beantwoord zonder je assistent te vermelden, schakelt een beheerder van deze server 'Message Content Intent' in in de Discord Developer Portal."
+      },
+      "everybody": "In een groep antwoordt je assistent alleen aan jou, maar iedereen daar kan de antwoorden lezen: ook je taken, agenda of bestanden, als je erom vraagt.",
+      "unnamed": "Groep zonder naam",
+      "unnamedTopic": "Onderwerp zonder naam",
+      "outside": "Buiten elk onderwerp",
+      "private": "In je privéchat",
+      "since": "Verbonden {date}",
+      "used": "Laatste bericht {date}",
+      "answers": "Wat je assistent beantwoordt",
+      "all": "Elk bericht",
+      "allHint": "Alles wat je daar schrijft.",
+      "mention": "Alleen bij vermelding",
+      "mentionHint": "Wat hem vermeldt, beantwoordt of een commando is.",
+      "disconnect": "Ontkoppelen",
+      "disconnectConfirm": "{group} ontkoppelen? Je assistent stopt met antwoorden daar. Wat er is gezegd blijft in de app.",
+      "disconnected": "Groep ontkoppeld.",
+      "subjects": "Over welk onderwerp van je geheugen elk gaat:",
+      "subjectOf": "Onderwerp van je geheugen voor {topic}",
+      "found": "Gevonden voor elk verzoek",
+      "foundHint": "Je assistent vindt het onderwerp zelf."
     }
   },
   "apis": {
@@ -10225,6 +10307,10 @@
       "create_reminder": "Stel een herinnering in",
       "create_task": "Maak een taak",
       "delegate": "Delegeer een subtaak",
+      "other_requests": "Je andere verzoeken bekijken",
+      "tell_request": "Bericht tussen verzoeken",
+      "wait_for_request": "Wachten op een ander verzoek",
+      "hand_over": "Werk overdragen aan een nieuw verzoek",
       "delete_task": "Verwijder een taak",
       "take_task": "Een taak overnemen om deze alleen uit te voeren",
       "drive_delete": "Verwijder van een schijf",
@@ -10365,6 +10451,10 @@
       "create_reminder": "Herinnert je aan iets op een bepaald tijdstip, eenmalig of regelmatig.",
       "create_task": "Voegt een taak toe, met een datum, prioriteit, lijst of herinnering.",
       "delegate": "Geeft een deel van het werk aan een helper, met dezelfde machtigingen.",
+      "other_requests": "Kijkt naar wat je andere verzoeken doen of wat ze hebben gevonden.",
+      "tell_request": "Vertelt een ander van je verzoeken iets wat het nodig heeft.",
+      "wait_for_request": "Wacht tot een ander van je verzoeken eindigt en gebruikt dan het resultaat.",
+      "hand_over": "Start een nieuw verzoek voor een stuk werk, met een eigen kaart.",
       "delete_task": "Verwijdert een taak en zijn subtaken definitief.",
       "take_task": "Start automatisch een van je taken, nadat je deze goedkeurt.",
       "drive_delete": "Verwijdert een bestand of map van een drive; vraagt elke keer om bevestiging.",
@@ -10505,6 +10595,10 @@
       "create_reminder": "Herinnert je aan iets op het door jou opgegeven tijdstip, eenmalig of elke dag, weekdag, week of maand. Het verschijnt onder Herinneringen en op jouw telefoon en chats wanneer deze zijn verbonden.",
       "create_task": "Voegt een taak voor je toe, met notities, een datum, een prioriteit, een lijst, labels, een herinnering of een bovenliggende taak. Een taak waar je niet om hebt gevraagd, wordt alleen voorgesteld: deze wacht in jouw inbox totdat je deze accepteert.",
       "delegate": "Geeft een onafhankelijk deel van een grotere taak aan een helper om er apart aan te werken. De helper heeft dezelfde machtigingen, nooit meer, en kan je niet vragen om iets goed te keuren.",
+      "other_requests": "Geeft de lijst van je verzoeken die bezig zijn of in de afgelopen dag zijn geëindigd: hun titel, wat je hebt gevraagd en waar ze zijn. Het leest alleen je eigen verzoeken, nooit privéverzoeken, en verandert niets.",
+      "tell_request": "Voegt een paar woorden toe aan een ander van je verzoeken dat bezig is, die deze leest vóór de volgende stap: iets gevonden, een bestand gemaakt, een beslissing die je hebt genomen. Je ziet het bericht in de stappen van beide. Het is alleen informatie: het geeft geen opdrachten, staat niets toe wat je niet hebt toegestaan, en een wachtwoord of sleutel wordt geweigerd. Een verzoek stuurt maximaal 10 berichten.",
+      "wait_for_request": "Pauzeert dit verzoek tot een ander van je eindigt, standaard één uur en maximaal één dag, en leest dan het antwoord. Het kost ondertussen niets, en “Nu doorgaan” beëindigt het wachten. Twee verzoeken wachten nooit op elkaar.",
+      "hand_over": "Start een ander van je verzoeken voor werk dat op zichzelf staat, met het model, de diepte en de urgentie die je voor dit verzoek hebt gekozen. Het heeft een eigen kaart: je volgt het, stopt het of beantwoordt het zoals elk ander, en het vraagt je om dezelfde dingen. Een verzoek draagt maximaal 5 stukken werk over, een overgedragen verzoek draagt niets over, en een met een eigen budget houdt zijn werk.",
       "delete_task": "Verwijdert een taak en de bijbehorende subtaken definitief: ze kunnen niet worden teruggehaald. Een taak als geannuleerd markeren, behoudt deze in plaats daarvan.",
       "take_task": "Neemt een van je taken over om deze zelfstandig uit te voeren, zo snel mogelijk of op de vervaldag. Je keurt elke taak goed voordat deze wordt overgenomen. Elke taak is een verzoek aan je model en telt mee in je budget; wat onderweg je goedkeuring nodig heeft, wordt nog aan je gevraagd. Het markeert de taak nooit als voltooid: je leest eerst het resultaat. Een automatisering of een taak die alleen wordt uitgevoerd, kan geen andere taak overnemen.",
       "drive_delete": "Verwijdert een bestand of map van een aangesloten schijf. Google Drive, OneDrive en Dropbox bewaren het in hun prullenbak; WebDAV, Nextcloud en S3 verwijderen het definitief. Het vraagt je elke keer.",
@@ -10755,7 +10849,7 @@
       },
       "telegram": {
         "name": "Telegram",
-        "about": "Een bot waarmee mensen privé communiceren.",
+        "about": "Een bot waar mensen naar schrijven, privé, in hun groepen en in onderwerpen.",
         "open": "BotFather",
         "steps": [
           "Schrijf in Telegram naar @BotFather en stuur /newbot.",
@@ -10763,7 +10857,9 @@
         ],
         "bot_token": "Bot-token",
         "webhook_secret": "Webhook-geheim",
-        "webhook_secretHint": "Alleen voor een server die bereikbaar is vanaf internet: Telegram levert dan berichten af, ondertekend met dit geheim (16 tot 256 letters, cijfers, - of _). Leeg gelaten vraagt Bragnan zelf nieuwe berichten aan Telegram, wat overal werkt."
+        "webhook_secretHint": "Alleen voor een server die bereikbaar is vanaf internet: Telegram levert dan berichten af, ondertekend met dit geheim (16 tot 256 letters, cijfers, - of _). Leeg gelaten vraagt Bragnan zelf nieuwe berichten aan Telegram, wat overal werkt.",
+        "topics": "Onderwerpen in privégesprekken",
+        "topicsHint": "In het privégesprek met de bot kunnen mensen onderwerpen openen, elk een eigen gesprek, en meldingen komen in het onderwerp waar ze over gaan. Onaangeroerd blijft het zoals ingesteld met BotFather."
       },
       "whatsapp": {
         "name": "WhatsApp",
@@ -10792,9 +10888,10 @@
         "about": "Een bot waar mensen naar schrijven in directe berichten. Ze moeten er een server mee delen.",
         "open": "Ontwikkelaarsportaal",
         "steps": [
-          "Maak in het Discord-ontwikkelaarsportaal een applicatie aan, open Bot en kopieer de token hier.",
-          "Voeg onder Installatie de bot toe aan een server waar de gebruikers in zitten: Discord laat hen alleen schrijven naar een bot waarmee ze een server delen.",
-          "Bragnan houdt zelf een verbinding met Discord open: er hoeft niets vanaf internet naar deze server te komen."
+          "Maak in de Discord Developer Portal een applicatie aan, open Bot en kopieer de token hier.",
+          "Voeg onder Installatie de bot toe aan een server waar de mensen die hem gaan gebruiken in zitten: Discord staat alleen toe dat ze schrijven naar een bot waarmee ze een server delen.",
+          "Bragnan houdt zelf een verbinding met Discord open: er hoeft niets deze server te bereiken vanaf het internet.",
+          "Om te laten antwoorden in de kanalen van een server zonder vermelding, schakel je Message Content Intent in onder Bot. Zonder dat leest het alleen wat hem daar vermeldt."
         ],
         "bot_token": "Bot-token"
       },
@@ -10803,9 +10900,9 @@
         "about": "Een app van je werkruimte waar mensen naar schrijven in het tabblad Berichten.",
         "open": "Slack-apps",
         "steps": [
-          "Maak een app aan in Slack en schakel Socket-modus in: kopieer de app-level token die het maakt, met connections:write, hier.",
-          "Voeg onder OAuth & Permissions de bot-scopes chat:write, im:history, files:write en users:read toe, installeer de app en kopieer de bot-token hier.",
-          "Zet in App Home het tabblad Berichten aan. Abonneer onder Event Subscriptions de bot op message.im. Schakel Interactiviteit in."
+          "Maak een app aan in Slack en schakel Socket Mode in: kopieer het app-level token dat het maakt, met connections:write, hier.",
+          "Voeg in OAuth & Permissions de bot-scopes chat:write, im:history, files:read, files:write en users:read toe, en voor kanalen app_mentions:read, channels:history, groups:history, channels:read en groups:read. Installeer de app en kopieer de bot-token hier.",
+          "Schakel in App Home het tabblad Berichten in. Abonneer in Event Subscriptions de bot op message.im, en voor kanalen op app_mention, message.channels en message.groups. Schakel Interactivity in."
         ],
         "bot_token": "Bot-token",
         "bot_tokenHint": "Begint met xoxb-.",
@@ -11474,6 +11571,12 @@
         "build_cpusHint": "Hoe snel een app wordt gebouwd.",
         "build_work_mb": "Schijfruimte van een build",
         "build_work_mbHint": "Leeggemaakt wanneer de build eindigt."
+      },
+      "feature_requests_together": {
+        "name": "Verzoeken die samenwerken",
+        "about": "De verzoeken van één persoon zien elkaar, vertellen elkaar wat ze hebben gevonden, wachten op elkaar en dragen werk over aan een nieuw verzoek. Nooit van de ene persoon naar de andere, en nooit met privéverzoeken.",
+        "value_on": "Aan: elke persoon kan het uitschakelen voor zijn eigen verzoeken",
+        "value_off": "Uit: elk verzoek werkt alleen"
       },
       "feature_openai_api": {
         "name": "Andere programma's praten met Bragnan als met een model",
