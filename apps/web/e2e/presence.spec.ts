@@ -1762,8 +1762,12 @@ test("memory: remember, recall, documents, topics, graph, people and private mod
   await expect(damaged).toBeVisible({ timeout: 30_000 });
   await damaged.scrollIntoViewIfNeeded();
   await page.screenshot({ path: "e2e/.results/memory-documents.png" });
+  const asked = page.waitForResponse(
+    (r) => r.request().method() === "POST" && /\/memory\/sources\/[^/]+\/\w+$/.test(r.url()),
+  );
   await damaged.getByRole("button", { name: "Read it again" }).click();
-  await expect(damaged).toBeHidden();
+  // It may be read, and refused again, before the screen sees it wait: what is asked is known by its answer.
+  expect((await asked).ok()).toBe(true);
   await expect(damaged).toBeVisible({ timeout: 30_000 });
 
   await dialog.getByRole("tab", { name: "Memories" }).click();
