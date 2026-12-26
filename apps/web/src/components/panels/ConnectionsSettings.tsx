@@ -10,6 +10,7 @@ import {
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { confirmAction } from "@/components/Confirm";
+import { Notice } from "@/components/Notice";
 import {
   useCheckOAuthConnection,
   useDeleteOAuthConnection,
@@ -100,7 +101,7 @@ function ConnectionRow({ connection: c }: { connection: OAuthConnection }) {
             {t("scopes", { scopes: c.scopes_granted.join(", ") })}
           </small>
         )}
-        {!active && <small className="block text-[11px] text-red-600">{t(`help.${help(c.purpose)}`)}</small>}
+        {!active && <Notice className="mt-1.5">{t(`help.${help(c.purpose)}`)}</Notice>}
       </div>
       <div className="flex gap-2">
         <Button

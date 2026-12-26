@@ -2,6 +2,7 @@
 
 import { ApiError, createBragnanClient, createPasskey, unwrap, type Schemas } from "@bragnan/sdk";
 import {
+  keepPreviousData,
   type QueryClient,
   useInfiniteQuery,
   useMutation,
@@ -3536,6 +3537,17 @@ export function useUpdates() {
   });
 }
 
+export type PublishedVersion = Schemas["PublishedVersion"];
+
+/** Every version published, ten at a time; the page before stays until the next one is there. */
+export function useVersions(page: number) {
+  return useQuery({
+    queryKey: ["updates", "versions", page],
+    queryFn: () => unwrap(api.GET("/api/v1/admin/updates/history", { params: { query: { page } } })),
+    placeholderData: keepPreviousData,
+  });
+}
+
 export function useCheckUpdates() {
   const qc = useQueryClient();
   return useMutation({
@@ -5356,6 +5368,13 @@ export function useCheckMcpServer() {
 export function useAcceptMcpTools() {
   return useMcpMutation((id: string) =>
     unwrap(api.POST("/api/v1/mcp/servers/{id}/accept", { params: { path: { id } } })),
+  );
+}
+
+/** Connects a server the assistant proposed; one with a sign-in answers `sign_in_required`. */
+export function useApproveMcpServer() {
+  return useMcpMutation((b: { id: string; body: { token: string | null } }) =>
+    unwrap(api.POST("/api/v1/mcp/servers/{id}/approve", { params: { path: { id: b.id } }, body: b.body })),
   );
 }
 

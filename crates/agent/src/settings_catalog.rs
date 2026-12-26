@@ -131,7 +131,7 @@ pub const CATALOG: &[Setting] = &[
     setting("own_addresses", "addresses", "settings.tabs.addresses", "The person's own addresses on this server's domain: main address, aliases, temporary addresses.", SCREEN),
     setting("chat_apps", "chats", "settings.tabs.chats", "Chats linked to Bragnan (Telegram, WhatsApp, Discord…), and the groups and topics where it answers: every message or only when mentioned, and which topic of the memory each one is about.", SCREEN),
     setting("workshop", "workshop", "settings.tabs.workshop", "The software Bragnan installed for the person, the space it takes, its snapshots, starting over.", SCREEN),
-    setting("mcp_servers", "mcp", "settings.tabs.mcp", "Other apps connected through MCP.", SCREEN),
+    setting("mcp_servers", "mcp", "settings.tabs.mcp", "Other apps connected through MCP. You propose one with connect_mcp_server, and can rename, turn off, check or remove one.", SCREEN),
     setting("api_connections", "apis", "settings.tabs.apis", "APIs Bragnan can call for the person (Notion, Linear, Stripe, any REST or GraphQL API), with their keys in the vault.", SCREEN),
     setting("ways_out", "waysOut", "settings.tabs.waysOut", "The address sites see instead of the server's, for sites that refuse it: the person's home connection, a VPN or a proxy; what goes through it and when.", SCREEN),
     setting("connected_accounts", "connections", "settings.tabs.connections", "Accounts connected with OAuth.", SCREEN),

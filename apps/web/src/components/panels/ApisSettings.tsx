@@ -27,6 +27,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useId, useRef, useState } from "react";
 import { ServiceMark } from "@/components/BrandLogo";
 import { confirmAction } from "@/components/Confirm";
+import { Notice } from "@/components/Notice";
 import { Select } from "@/components/Select";
 import {
   useApiConnections,
@@ -253,9 +254,7 @@ function ConnectionRow({ connection: c }: { connection: ApiConnection }) {
             </small>
           )}
           {state === "error" && (
-            <small className="block text-[11px] text-red-600">
-              {failure(c.status) ?? t("errors.refused")}
-            </small>
+            <Notice className="mt-1.5">{failure(c.status) ?? t("errors.refused")}</Notice>
           )}
           {c.source_status && (
             <small className="block text-[11px] text-muted">
@@ -356,7 +355,7 @@ function Operations({ id, name }: { id: string; name: string }) {
       {isLoading ? (
         <ListSkeleton rows={3} />
       ) : error ? (
-        <p className="m-0 text-xs text-red-600">{errorMessage(error, tc)}</p>
+        <Notice role="alert">{errorMessage(error, tc)}</Notice>
       ) : !data?.operations.length ? (
         <Empty>{t("noMatch")}</Empty>
       ) : (
@@ -974,11 +973,7 @@ export function AddApi({
             ) : (
               <CustomFields value={custom} errors={errs} onChange={setCustom} />
             )}
-            {service && errs.base_url && (
-              <p className="m-0 text-xs text-red-600" role="alert">
-                {errs.base_url}
-              </p>
-            )}
+            {service && errs.base_url && <Notice role="alert">{errs.base_url}</Notice>}
             <KeyFields auth={auth} service={service} value={key} errors={errs} onChange={setKey} />
             <TextInput
               label={t("name")}
@@ -1224,11 +1219,7 @@ function ProposalRow({ connection: c }: { connection: ApiConnection }) {
             />
           </>
         )}
-        {address && (
-          <p className="m-0 text-xs text-red-600" role="alert">
-            {address}
-          </p>
-        )}
+        {address && <Notice role="alert">{address}</Notice>}
         <div className="flex flex-wrap items-center gap-2">
           <Button type="submit" size="compact-sm" loading={approve.isPending} disabled={decline.isPending}>
             {t("proposed.accept")}
@@ -1321,11 +1312,7 @@ function Approve({ connection: c, onClose }: { connection: ApiConnection; onClos
             {t("proposed.sure", { host: new Intl.ListFormat(locale).format(setup.key_hosts) })}
           </p>
         )}
-        {wrongAddress(errs) && (
-          <p className="m-0 text-xs text-red-600" role="alert">
-            {wrongAddress(errs)}
-          </p>
-        )}
+        {wrongAddress(errs) && <Notice role="alert">{wrongAddress(errs)}</Notice>}
         {p.operations.length > 0 && (
           <ul
             className="m-0 max-h-48 list-none divide-y divide-line overflow-y-auto p-0"

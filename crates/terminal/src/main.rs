@@ -14,6 +14,7 @@ mod show;
 mod talk;
 mod things;
 mod trouble;
+mod versions;
 
 use std::path::PathBuf;
 use std::process::ExitCode;
@@ -181,6 +182,18 @@ enum Cmd {
         action: Option<FeatureCmd>,
         /// Only those with these words
         search: Option<String>,
+    },
+    /// Every version of Bragnan and what it changed, for the administrators of the instance
+    Versions {
+        /// The one to read, such as `0.13.0`
+        #[arg(value_name = "VERSION")]
+        of: Option<String>,
+        /// Your assistant says what matters in it, in a few lines
+        #[arg(long, requires = "of")]
+        summary: bool,
+        /// Your assistant translates its notes into your language
+        #[arg(long, requires = "of", conflicts_with = "summary")]
+        translate: bool,
     },
     /// The instance, for its administrators
     Admin {
@@ -695,6 +708,22 @@ async fn run(cli: Cli) -> Result<u8> {
             }
             Some(SettingsCmd::Layouts { name, phone, .. }) => {
                 layouts::show(c, name.as_deref(), phone, out).await?;
+            }
+        },
+        Cmd::Versions {
+            of,
+            summary,
+            translate,
+        } => match (of, summary, translate) {
+            (None, ..) => versions::list(c, out).await?,
+            (Some(version), false, false) => {
+                let locale = talk::language(c).await?;
+                versions::notes(c, &version, &locale, out).await?;
+            }
+            (Some(version), summary, _) => {
+                let wanted = if summary { "summary" } else { "translation" };
+                let id = versions::asked(c, &version, wanted).await?;
+                return talk::watch(c, &id, true, out).await;
             }
         },
         Cmd::Features { action, search } => match action {

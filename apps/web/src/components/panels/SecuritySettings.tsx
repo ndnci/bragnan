@@ -4,6 +4,7 @@ import { Alert, Button, PasswordInput, TextInput } from "@mantine/core";
 import { IconAlertTriangle, IconCopy, IconDownload, IconShieldCheck } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
+import { Notice } from "@/components/Notice";
 import {
   useDisableTwoFactor,
   useRecoveryCodes,
@@ -68,9 +69,11 @@ export function SecuritySettings() {
               {t("since", { date: format.dateTime(new Date(s.enabled_at), { dateStyle: "medium" }) })}
             </p>
           )}
-          <p className={`m-0 text-sm ${s.recovery_codes_left <= 3 ? "text-warn" : "text-muted"}`}>
-            {t("codesLeft", { count: s.recovery_codes_left })}
-          </p>
+          {s.recovery_codes_left <= 3 ? (
+            <Notice tone="warn">{t("codesLeft", { count: s.recovery_codes_left })}</Notice>
+          ) : (
+            <p className="m-0 text-sm text-muted">{t("codesLeft", { count: s.recovery_codes_left })}</p>
+          )}
           <div className="flex flex-wrap gap-2">
             <Button size="xs" variant="default" onClick={() => start("regenerate")}>
               {t("newCodes")}

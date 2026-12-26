@@ -16,9 +16,20 @@ its Conventional Commits.
 - On Linux, the packages say who makes the app, its page and what it does, and software centers show its name, its icon and pictures of it once
   it is installed. Ubuntu still says “Potentially unsafe” of any `.deb` that is not from its store: the guide explains it.
 
+### Warnings and errors
+- Every warning and error is now shown the same way, on a background of its own with its mark, in the web app and on the phone, instead of
+  a small line of coloured text. On the phone, an error while forgetting a memory was shown in green, as if it had worked.
+
 ### Chat apps
 - **Matrix: a room that somebody else joined is no longer read as a private one**, but as a group, once you connect it. After a third person joined a room linked to your Bragnan, what they wrote
   there could be taken for yours. Bragnan now asks who is in the room each time a message arrives.
+
+### Other apps (MCP)
+- **Your assistant can add an MCP server.** Ask it for a service: a card under its answer shows the address and why, and **Connect** takes you
+  to the sign-in, or asks for the token. It can also check a server, rename it, turn it off, and remove it after asking you.
+- **A sign-in for servers that also work without an account**, such as Product Hunt's. They were shown as working while most of their tools
+  were refused. **Sign in** is now beside them; for a server you already have, press **Check** once.
+- Sign-ins also work with services that read a client's own document instead of registering it (CIMD).
 
 ### Models that end
 - **Bragnan sees by itself that a model is about to stop.** It reads the list of each of your services again every day. The lists where
@@ -43,6 +54,13 @@ its Conventional Commits.
 - **On your own server if you prefer**: a small model made for reading, among the local models, is used first.
 - **Scan paper with your phone.** Behind the paperclip of the phone app, **Scan a document** photographs page after page and makes one PDF.
 - **A document that could not be read says why**, and is read again with one press.
+
+### Word, Excel and PowerPoint
+- **Ask Bragnan for a presentation, a budget or a letter, and get the file**: a Word document with its headings, tables and table of
+  contents, an Excel workbook with formulas, totals and charts, or a PowerPoint presentation with charts you can change and notes
+  for the one who speaks. Five looks to choose from. It works on every server, without the sandbox.
+- **They are shown** under the answer and in Files, without downloading them, and so are those you upload.
+- It never writes over a file of yours, and refuses formulas that would reach a website or another file.
 
 ### Features, in one list
 - **Administration → Features** shows everything that can be on or off for everyone, with what it does, a search, and a switch. What
@@ -84,6 +102,12 @@ its Conventional Commits.
   IRC and XMPP. On Slack and Feishu, your administrator adds one permission first
   ([how](https://github.com/ndnci/bragnan/blob/main/docs/operations/chat-apps.md)).
 - A long voice recording from an iPhone is no longer heard as silence by the voice service of the instance.
+
+### Updates
+- **Administration → Updates → All versions** lists every version of Bragnan, with the day it was installed here, and opens what each one
+  changed. In the terminal: `bragnan versions`.
+- **The notes of a version can be translated, or summed up**, in the window where you read them. It uses your model once; the result is
+  kept in your browser.
 
 ### Your requests
 - **A past request opens at once, with its answer.** It no longer goes through its steps again as if it were being done, and going back to

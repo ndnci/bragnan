@@ -132,7 +132,7 @@ async fn shown(mime: &str, bytes: Vec<u8>) -> Option<Part> {
     if IMAGE_TYPES.contains(&mime) && bytes.len() as i64 <= MAX_INLINE_IMAGE {
         return Some(part(mime, &bytes));
     }
-    let made = tokio::task::spawn_blocking(move || {
+    let (made, _) = tokio::task::spawn_blocking(move || {
         files::picture::fitted_from(&bytes, IMAGE_SIDE, MAX_IMAGE as usize)
     })
     .await

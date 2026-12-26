@@ -5,6 +5,7 @@ import { IconCheck, IconPlugConnected, IconPlus, IconTrash } from "@tabler/icons
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
 import { confirmAction } from "@/components/Confirm";
+import { Notice } from "@/components/Notice";
 import {
   useActivateStorageBackend,
   useCreateStorageBackend,
@@ -164,9 +165,7 @@ function BackendRow({ backend: b }: { backend: StorageBackend }) {
           </InfoBadge>
         )}
       </div>
-      {b.last_test_ok === false && b.last_test_error && (
-        <p className="m-0 text-xs text-red-500">{b.last_test_error}</p>
-      )}
+      {b.last_test_ok === false && b.last_test_error && <Notice>{b.last_test_error}</Notice>}
       {b.last_test_at && (
         <p className="m-0 text-xs text-muted">
           {t("lastTest", {

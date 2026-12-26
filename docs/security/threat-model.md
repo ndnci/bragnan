@@ -54,7 +54,9 @@ zero-knowledge.
    that only receive notifications are given a destination by each person instead (ADR-0106).
 8. **MCP servers ↔ assistant.** Tools of servers people connect reach the model; other apps call
    Bragnan's own MCP endpoint with an API token (ADR-0023). Servers that are a program run in the
-   code sandbox, with the credentials the person gave them (ADR-0027).
+   code sandbox, with the credentials the person gave them (ADR-0027). A server the assistant proposes is
+   not contacted before the person connects it, and its address is shown with a warning when the request had
+   read outside content (ADR-0185).
    Web APIs people connect are called with a key of their vault, and what they answer reaches the
    model (ADR-0089).
 9. **Other services' sign-in ↔ API.** The browser comes back from Google, Microsoft or an MCP
