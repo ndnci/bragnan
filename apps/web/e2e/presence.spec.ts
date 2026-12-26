@@ -2387,7 +2387,7 @@ test("tasks left to Bragnan: done by itself, read, then marked done by the perso
   await work.getByRole("button", { name: "Mark as done" }).click();
   await expect(work).toHaveCount(0);
   await editor.getByRole("button", { name: "Delete", exact: true }).click();
-  await page.getByRole("dialog").last().getByRole("button", { name: "Delete", exact: true }).click();
+  await confirmWith("Delete");
   await expect(editor).toHaveCount(0);
   await page.keyboard.press("Escape");
 
