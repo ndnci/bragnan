@@ -425,8 +425,8 @@ mod tests {
     fn a_room_the_bot_is_in_is_a_group_and_a_thread_is_a_topic() {
         let m = json!({ "_id": "m2", "rid": "R1", "tmid": "m1", "msg": "@nova what now?",
                         "u": { "_id": "aaa", "username": "ada" } });
-        let mut v = changed(m);
-        v["fields"]["args"][1] = json!({ "roomParticipant": true, "roomType": "p", "roomName": "home" });
+        let mut v = changed(m.clone());
+        v["fields"]["args"] = json!([m, { "roomParticipant": true, "roomType": "p", "roomName": "home" }]);
         let i = parse_change(&v, "BOT", "nova").unwrap_or_else(|| panic!("read"));
         assert_eq!((i.from.as_str(), i.at.sender.as_deref()), ("R1", Some("aaa")));
         assert!(i.at.mentioned);
