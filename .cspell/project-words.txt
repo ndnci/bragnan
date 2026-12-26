@@ -6,9 +6,11 @@ abcdefghijkmnopqrstuvwxyz
 ABCDEFGHJKLMNPQRSTUVWXYZ
 accesstoken
 activitygrid
+adabot
 addrs
 adkim
 adrs
+aeskey
 agentskills
 ahosts
 AILABS
@@ -147,6 +149,7 @@ deltatoken
 demux
 DGGML
 Dgreenmail
+discordapp
 displayfd
 dmarc
 Dockerfiles
@@ -188,6 +191,7 @@ Fapi
 fastembed
 fastmail
 favs
+fbsbx
 Fcallback
 feff
 FEMI

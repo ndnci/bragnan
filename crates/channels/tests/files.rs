@@ -1,3 +1,4 @@
+// Test values of the services' examples. cspell:ignore TUEFDRQ
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 //! Voice messages, pictures and files of every chat app that gives them (ADR-0184): what each one sends,
 //! as its documentation writes it, and where the bytes are then asked.
