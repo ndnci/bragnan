@@ -15,6 +15,7 @@ import {
   IconScan,
   IconSearch,
   IconToggleRight,
+  IconServerBolt,
   IconSunrise,
   IconTool,
   IconWorld,
@@ -47,6 +48,7 @@ const ICONS: Record<string, Icon> = {
   read_scans: IconScan,
   office_files: IconFileTypePpt,
   outside_media: IconPlayerPlay,
+  import_assistant: IconServerBolt,
   tasks_alone: IconChecklist,
   mcp_screens: IconAppWindow,
 };

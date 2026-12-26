@@ -113,6 +113,7 @@ worker**, then restart them. Secrets also have a `_FILE` form: the path of a fil
 | Word, Excel and PowerPoint files written by Bragnan ([Files](../guide/features.md#files)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_OFFICE_FILES` |
 | Videos and sounds of other sites that play in an answer after a click ([Answers](../guide/answers.md#videos-and-sounds-of-other-sites)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_OUTSIDE_MEDIA` |
 | PeerTube servers whose videos play there too | `BRAGNAN_VIDEO_SITES` |
+| The assistant that takes care of the server a person moves in from ([Moving from another assistant](../guide/import-from-another-assistant.md#ask-bragnan-to-take-care-of-it)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_IMPORT_ASSISTANT` |
 | The assistant begins by itself the tasks people leave to it ([Tasks](../guide/tasks.md)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_TASKS_ALONE` |
 | Results of connected services shown in a page of their own ([MCP](mcp.md)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_MCP_SCREENS` |
 | What the assistant does with what it learns (`mode`, `off`, `propose`, `apply` or `all`) | `BRAGNAN_LEARNING` |

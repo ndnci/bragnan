@@ -38,6 +38,7 @@ pub mod media;
 pub mod memory;
 pub mod needs;
 pub mod office;
+pub mod old_server;
 pub mod papers;
 pub mod propose;
 pub mod reminders;
@@ -619,6 +620,16 @@ impl Registry {
         for t in mail::all(settings) {
             if let Err(e) = self.register(t) {
                 tracing::error!(error = %e, "email tool rejected");
+            }
+        }
+        self
+    }
+
+    /// Adds the tools for a person's old server (ADR-0181), offered in the conversation that moves them in only.
+    pub fn with_old_server(mut self, access: &crate::imports::remote::Access) -> Self {
+        for t in old_server::all(access) {
+            if let Err(e) = self.register(t) {
+                tracing::error!(error = %e, "tool of an old server rejected");
             }
         }
         self
