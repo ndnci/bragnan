@@ -6,6 +6,7 @@ import {
   problemOf,
   replyOf,
   siteOfPage,
+  type Draft,
   type QuestionField,
   type ServerAsks,
   type Written,
@@ -117,6 +118,12 @@ export function QuestionInput({
 }
 
 /**
+ * What was written and not sent yet, by question. The card is made anew when a phone is turned or a window made
+ * narrower, and nobody fills a form twice for that. In memory only: it goes when the page does.
+ */
+const drafts = new Map<string, Draft>();
+
+/**
  * A connected service asks the person something in the middle of an action (ADR-0164): who asks, in its own
  * words, the fields it wants, or the page it wants opened. Not answering stops the action.
  */
@@ -134,13 +141,20 @@ export function ServerQuestion({
   const decide = useDecideApproval();
   const label = useId();
   const fades = useFades<HTMLDivElement>();
-  const [draft, setDraft] = useState(() => draftOf(asks));
+  const [draft, setDraft] = useState(() => drafts.get(id) ?? draftOf(asks));
+  const write = (question: string, field: string, value: Written) => {
+    const before = drafts.get(id) ?? draft;
+    const written = { ...before, [question]: { ...before[question], [field]: value } };
+    drafts.set(id, written);
+    setDraft(written);
+  };
+  const answered = { onSuccess: () => void drafts.delete(id), onError: notify.error };
   const [tried, setTried] = useState(false);
   const pages = asks.questions.every((q) => q.url);
   const send = () => {
     setTried(true);
     if (!isComplete(asks, draft)) return;
-    decide.mutate({ id, approve: true, reply: replyOf(asks, draft) }, { onError: notify.error });
+    decide.mutate({ id, approve: true, reply: replyOf(asks, draft) }, answered);
   };
   return (
     <form
@@ -195,7 +209,7 @@ export function ServerQuestion({
                 field={f}
                 value={draft[q.key]?.[f.name] ?? null}
                 wrong={tried}
-                onChange={(v) => setDraft((d) => ({ ...d, [q.key]: { ...d[q.key], [f.name]: v } }))}
+                onChange={(v) => write(q.key, f.name, v)}
               />
             ))}
           </div>
@@ -210,7 +224,7 @@ export function ServerQuestion({
           radius="xl"
           variant="default"
           disabled={decide.isPending}
-          onClick={() => decide.mutate({ id, approve: false }, { onError: notify.error })}
+          onClick={() => decide.mutate({ id, approve: false }, answered)}
         >
           {t("decline")}
         </Button>
