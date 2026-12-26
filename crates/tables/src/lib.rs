@@ -9,6 +9,7 @@
 //! All functions run in the caller's scoped transaction.
 
 pub mod export;
+pub mod pins;
 pub mod query;
 pub mod rows;
 pub mod value;

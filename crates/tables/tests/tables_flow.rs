@@ -5,6 +5,7 @@
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::testing::fresh_db;
 use bragnan_db::{Db, Scope, Tx, sqlx};
+use bragnan_tables::pins::{self, PinRequest};
 use bragnan_tables::query::{self, Query, SummaryRequest};
 use bragnan_tables::rows::{self, Saved, Saving};
 use bragnan_tables::views::{self, ViewRequest};
@@ -220,6 +221,26 @@ async fn a_table_from_its_columns_to_its_totals() {
         .unwrap();
     let months: Vec<Option<&str>> = by_month.groups.iter().map(|g| g.value.as_deref()).collect();
     assert_eq!(months, [Some("2026-11-01"), Some("2026-12-01"), None]);
+
+    // A month of the calendar: its days are asked besides the conditions, even when one of those is enough.
+    let december = json!({ "field": "sent_on", "from": "2026-12-01", "to": "2026-12-31" });
+    let all = found(&mut tx, id, json!({ "days": december })).await;
+    assert_eq!(all, ["Acme"]);
+    let either = json!([
+        { "field": "company", "op": "is", "value": "Acme" },
+        { "field": "company", "op": "is", "value": "Cobalt" },
+    ]);
+    let one = found(
+        &mut tx,
+        id,
+        json!({ "days": december, "any": true, "conditions": either }),
+    )
+    .await;
+    assert_eq!(one, ["Acme"]);
+    let not_a_day: Query =
+        of(json!({ "days": { "field": "company", "from": "2026-12-01", "to": "2026-12-31" } }));
+    let refused = query::find_rows(&mut tx, id, &not_a_day).await.unwrap_err();
+    assert_eq!(code(&refused), ("company", "invalid"));
 
     let csv = export::csv(&mut tx, id, query::Filter::default(), vec![])
         .await
@@ -617,4 +638,85 @@ async fn a_table_is_of_its_workspace() {
         ErrorKind::NotFound
     );
     assert!(query::search(&mut tx, "acme", 5).await.unwrap().is_empty());
+}
+
+#[tokio::test]
+async fn a_person_keeps_tables_on_their_home_screen() {
+    let db = fresh_db().await;
+    let tenant = Uuid::now_v7();
+    let (ada, _) = user(&db, tenant, "ada").await;
+    let (bob, _) = user(&db, tenant, "bob").await;
+    let team = shared(&db, tenant, &[(ada.user_id, "owner"), (bob.user_id, "viewer")]).await;
+    let me = Actor::user(ada.user_id);
+    let on = |view_id| PinRequest {
+        view_id,
+        pinned: true,
+    };
+    let off = |view_id| PinRequest {
+        view_id,
+        pinned: false,
+    };
+
+    let mut tx = db.scoped(ada).await.unwrap();
+    let id = applications(&mut tx, me, Some(team)).await.table.id;
+    put(
+        &mut tx,
+        me,
+        id,
+        json!({ "rows": [
+            { "cells": { "company": "Acme", "stage": "Sent", "monthly": 3500 } },
+            { "cells": { "company": "Bolt", "stage": "To send", "monthly": 4000 } },
+        ] }),
+    )
+    .await
+    .unwrap();
+    let sent = json!({ "conditions": [{ "field": "stage", "op": "is", "value": "Sent" }] });
+    let list: ViewRequest = of(json!({ "name": "Sent", "kind": "grid", "config": { "filter": sent } }));
+    let list = views::create(&mut tx, id, list).await.unwrap().id;
+    let chart: ViewRequest = of(json!({ "name": "Pay", "kind": "chart",
+        "config": { "group_by": "stage", "measure": { "field": "monthly", "measure": "sum" } } }));
+    let chart = views::create(&mut tx, id, chart).await.unwrap().id;
+    for view in [None, Some(list), Some(chart), Some(list)] {
+        pins::set(&mut tx, id, on(view)).await.unwrap();
+    }
+    let kept = pins::list(&mut tx).await.unwrap();
+    let said: Vec<_> = kept
+        .iter()
+        .map(|p| {
+            (
+                p.name.as_str(),
+                p.count,
+                p.measured.as_ref().and_then(|m| m.value),
+            )
+        })
+        .collect();
+    assert_eq!(
+        said,
+        [
+            (kept[0].table_name.as_str(), 2, None),
+            ("Sent", 1, None),
+            ("Pay", 2, Some(7500.0))
+        ]
+    );
+    let nowhere = pins::set(&mut tx, id, on(Some(Uuid::now_v7())))
+        .await
+        .unwrap_err();
+    assert_eq!(nowhere.kind, ErrorKind::NotFound);
+    tx.commit().await.unwrap();
+
+    // Each has their own, a viewer too; what is deleted or put away leaves by itself.
+    let mut tx = db.scoped(bob).await.unwrap();
+    assert!(pins::list(&mut tx).await.unwrap().is_empty());
+    pins::set(&mut tx, id, on(None)).await.unwrap();
+    assert_eq!(pins::list(&mut tx).await.unwrap().len(), 1);
+    tx.commit().await.unwrap();
+    let mut tx = db.scoped(ada).await.unwrap();
+    views::delete(&mut tx, id, list).await.unwrap();
+    pins::set(&mut tx, id, off(None)).await.unwrap();
+    let left = pins::list(&mut tx).await.unwrap();
+    assert_eq!(left.iter().map(|p| p.view_id).collect::<Vec<_>>(), [Some(chart)]);
+    tables::update(&mut tx, id, of(json!({ "archived": true })))
+        .await
+        .unwrap();
+    assert!(pins::list(&mut tx).await.unwrap().is_empty());
 }

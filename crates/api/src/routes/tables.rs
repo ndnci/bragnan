@@ -13,6 +13,7 @@ use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{Tx, db_err};
 use bragnan_tables::{
     self as tables, Actor, Changed, Detail, FEATURE, Field, FieldRequest, Table, TableRequest,
+    pins::{self, Pin, PinRequest},
     query::{self, Filter, Found, Page, Query, Sort, Summary, SummaryRequest},
     rows::{self, Saved, Saving},
     views::{self, View, ViewRequest},
@@ -385,4 +386,34 @@ pub async fn delete_view(
     views::delete(&mut tx, id, view_id).await?;
     commit(tx).await?;
     Ok(StatusCode::NO_CONTENT)
+}
+
+/// The tables and views the caller keeps on their home screen, with how many rows each has.
+#[utoipa::path(get, operation_id = "listTablePins", path = "/api/v1/tables/pins", tag = "tables",
+    responses((status = 200, body = Vec<Pin>), (status = 403, body = Problem)))]
+pub async fn pins(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResult<Json<Vec<Pin>>> {
+    on(&state)?;
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let all = pins::list(&mut tx).await?;
+    commit(tx).await?;
+    Ok(Json(all))
+}
+
+/// Puts a table, or one of its views, on the caller's home screen, or takes it off.
+#[utoipa::path(put, operation_id = "pinTable", path = "/api/v1/tables/{id}/pin", tag = "tables",
+    params(("id" = Uuid, Path)), request_body = PinRequest,
+    responses((status = 200, body = Vec<Pin>), (status = 403, body = Problem), (status = 404, body = Problem),
+        (status = 409, body = Problem)))]
+pub async fn pin(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Json(req): Json<PinRequest>,
+) -> ApiResult<Json<Vec<Pin>>> {
+    on(&state)?;
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    pins::set(&mut tx, id, req).await?;
+    let all = pins::list(&mut tx).await?;
+    commit(tx).await?;
+    Ok(Json(all))
 }

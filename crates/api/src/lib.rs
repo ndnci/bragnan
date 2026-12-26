@@ -774,6 +774,8 @@ pub fn router(state: AppState) -> Router {
         .route("/conversations/{id}/messages", get(routes::runs::messages))
         .route("/tables", get(routes::tables::list).post(routes::tables::create))
         .route("/tables/search", get(routes::tables::search))
+        .route("/tables/pins", get(routes::tables::pins))
+        .route("/tables/{id}/pin", axum::routing::put(routes::tables::pin))
         .route(
             "/tables/{id}",
             get(routes::tables::get)

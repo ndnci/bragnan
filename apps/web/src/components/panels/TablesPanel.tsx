@@ -13,7 +13,8 @@ import { useTables, type DataTable } from "@/lib/tables";
 import { useRelativeTime } from "@/lib/time";
 import { InfoBadge, WordBadge } from "../Explain";
 import { useWorkspaceLabel } from "../WorkspaceIcon";
-import { NewTable, TableMark } from "./tables/NewTable";
+import { NewTable } from "./tables/NewTable";
+import { TableMark } from "./tables/TableMark";
 import { TableScreen } from "./tables/TableScreen";
 import { ListSkeleton } from "./ui";
 

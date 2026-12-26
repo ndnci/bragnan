@@ -1807,7 +1807,8 @@
       "already_twice": "Plusieurs lignes ont la même valeur dans cette colonne.",
       "already_there": "Une autre ligne a déjà cette valeur, et la colonne ne l’accepte qu’une fois.",
       "last_field": "Un tableau garde au moins une colonne.",
-      "used_by_formula": "Une colonne calculée utilise celle-ci : changez d’abord sa formule."
+      "used_by_formula": "Une colonne calculée utilise celle-ci : changez d’abord sa formule.",
+      "too_many_pins": "L’accueil a déjà autant de tableaux qu’il peut en montrer. Retirez-en un d’abord."
     },
     "payload_too_large": "C’est plus volumineux que la limite autorisée.",
     "demo": "Pas disponible dans la démo : sur votre propre Bragnan, ça marche."
@@ -3468,6 +3469,57 @@
           }
         }
       }
+    },
+    "looks": {
+      "title": "Façon d’afficher les lignes",
+      "grid": "Lignes",
+      "columns": "Cartes",
+      "calendar": "Calendrier",
+      "chart": "Graphique",
+      "lacks": {
+        "choice": "Ajoutez une colonne avec des choix, ou une case à cocher : les cartes sont rangées selon elle.",
+        "date": "Ajoutez une colonne avec une date : elle donne le jour de chaque ligne.",
+        "part": "Ajoutez une colonne avec des choix, une date ou un texte : les lignes sont comptées selon elle."
+      },
+      "laneBy": "Une colonne pour chaque",
+      "dayBy": "Jour de chaque ligne",
+      "by": "Pour chaque",
+      "measure": "Ce qui est mesuré",
+      "count": "Nombre de lignes",
+      "measureOf": {
+        "sum": "{field} : total",
+        "average": "{field} : moyenne",
+        "least": "{field} : le plus bas",
+        "most": "{field} : le plus haut"
+      },
+      "chartOf": "{what}, par {by}",
+      "shape": "Dessiné en",
+      "shapes": {
+        "bars": "Barres",
+        "line": "Courbe",
+        "pie": "Parts"
+      },
+      "period": "Période",
+      "periods": {
+        "day": "Jour",
+        "week": "Semaine",
+        "month": "Mois",
+        "year": "Année"
+      },
+      "nothingToDraw": "Rien à dessiner pour l’instant : aucune ligne n’a ce qui est mesuré.",
+      "noRowThatDay": "Aucune ligne ce jour-là.",
+      "noCard": "Aucune carte ici.",
+      "addIn": "Ajouter une ligne dans {name}",
+      "someOnly": "Les {count, number} premières lignes sur {total, number} sont affichées ici : un filtre ou une recherche montre les autres."
+    },
+    "pins": {
+      "title": "Vos tableaux sur l’accueil",
+      "add": "Garder sur l’accueil",
+      "addView": "Garder « {name} » sur l’accueil",
+      "remove": "Retirer de l’accueil",
+      "added": "C’est maintenant sous le message de votre accueil.",
+      "removed": "Ce n’est plus sur votre accueil.",
+      "open": "{name}, {table} : {count}"
     },
     "readOnly": "Vous pouvez consulter ce tableau, pas le modifier.",
     "lastColumn": "Il reste toujours une colonne.",
@@ -12858,5 +12910,10 @@
     "history": "Voir les précédents",
     "remove": "Supprimer",
     "removeConfirm": "Supprimer votre résumé matinal et son historique ? Vous pouvez en configurer un autre à tout moment."
+  },
+  "lanes": {
+    "move": "Déplacer",
+    "moveOne": "Déplacer « {name} »",
+    "to": "Déplacer vers"
   }
 }

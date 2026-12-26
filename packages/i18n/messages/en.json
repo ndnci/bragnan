@@ -1807,7 +1807,8 @@
       "already_twice": "Several rows have the same value in this column.",
       "already_there": "Another row has this value already, and the column takes it once only.",
       "last_field": "A table keeps at least one column.",
-      "used_by_formula": "A computed column uses this one: change its formula first."
+      "used_by_formula": "A computed column uses this one: change its formula first.",
+      "too_many_pins": "The home screen has as many tables as it can show. Take one off first."
     },
     "payload_too_large": "This is larger than allowed.",
     "demo": "Not part of the demo: on your own Bragnan, this works."
@@ -3468,6 +3469,57 @@
           }
         }
       }
+    },
+    "looks": {
+      "title": "How the rows are shown",
+      "grid": "Rows",
+      "columns": "Cards",
+      "calendar": "Calendar",
+      "chart": "Chart",
+      "lacks": {
+        "choice": "Add a column with choices, or a box to tick: the cards are sorted by it.",
+        "date": "Add a column with a date: it says the day of each row.",
+        "part": "Add a column with choices, a date or a text: the rows are counted by it."
+      },
+      "laneBy": "One column for each",
+      "dayBy": "Day of each row",
+      "by": "For each",
+      "measure": "What is measured",
+      "count": "Number of rows",
+      "measureOf": {
+        "sum": "{field}: total",
+        "average": "{field}: average",
+        "least": "{field}: lowest",
+        "most": "{field}: highest"
+      },
+      "chartOf": "{what}, by {by}",
+      "shape": "Drawn as",
+      "shapes": {
+        "bars": "Bars",
+        "line": "Line",
+        "pie": "Shares"
+      },
+      "period": "Period",
+      "periods": {
+        "day": "Day",
+        "week": "Week",
+        "month": "Month",
+        "year": "Year"
+      },
+      "nothingToDraw": "Nothing to draw yet: no row has what is measured.",
+      "noRowThatDay": "No row on this day.",
+      "noCard": "No card here.",
+      "addIn": "Add a row in {name}",
+      "someOnly": "The first {count, number} rows of {total, number} are shown here: a filter or a search shows the others."
+    },
+    "pins": {
+      "title": "Your tables on the home screen",
+      "add": "Keep on the home screen",
+      "addView": "Keep “{name}” on the home screen",
+      "remove": "Take off the home screen",
+      "added": "It is now under the greeting of your home screen.",
+      "removed": "It is no longer on your home screen.",
+      "open": "{name}, {table}: {count}"
     },
     "readOnly": "You can look at this table, not change it.",
     "lastColumn": "One column always stays.",
@@ -12858,5 +12910,10 @@
     "history": "See the past ones",
     "remove": "Remove",
     "removeConfirm": "Remove your morning brief and its history? You can set up another one at any time."
+  },
+  "lanes": {
+    "move": "Move",
+    "moveOne": "Move “{name}”",
+    "to": "Move to"
   }
 }

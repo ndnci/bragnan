@@ -448,6 +448,8 @@ use crate::{error, routes};
         routes::tables::delete_rows,
         routes::tables::get_row,
         routes::tables::search,
+        routes::tables::pins,
+        routes::tables::pin,
         routes::tables::export,
         routes::tables::create_view,
         routes::tables::update_view,

@@ -21,6 +21,7 @@ export type ViewConfig = Schemas["TableViewConfig"];
 export type ViewRequest = Schemas["TableViewRequest"];
 export type RowDetail = Schemas["TableRowDetail"];
 export type RowEvent = Schemas["TableRowEvent"];
+export type Pin = Schemas["TablePin"];
 export type Labels = Record<string, string>;
 /** The cells by the key of their column: text, number, yes or no, or a list of ids. */
 export type Cell = string | number | boolean | string[] | null | undefined;
@@ -29,6 +30,8 @@ export type Row = Omit<Schemas["TableRow"], "cells"> & { cells: Cells };
 
 /** Rows shown at once. */
 export const PAGE = 100;
+/** What the server gives at once at most (`MAX_PAGE`): cards and a month are not in pages. */
+export const MOST_ROWS = 500;
 /** Someone else, an automation or the assistant may write in it: a table that is open is read again. */
 const AGAIN = 10_000;
 
@@ -50,6 +53,7 @@ export const tableKeys = {
   detail: (id: string) => ["tables", "detail", id] as const,
   rows: (id: string, query: unknown) => ["tables", "rows", id, query] as const,
   row: (id: string, row: string) => ["tables", "row", id, row] as const,
+  pins: ["tables", "pins"] as const,
   summary: (id: string, request: unknown) => ["tables", "summary", id, request] as const,
 };
 
@@ -212,6 +216,21 @@ export const useUpdateView = (id: string) =>
 export const useDeleteView = (id: string) =>
   useTableMutation((view: string) =>
     unwrap(api.DELETE("/api/v1/tables/{id}/views/{view_id}", { params: { path: { id, view_id: view } } })),
+  );
+
+/** What the person keeps on their home screen; read again now and then while they look at it. */
+export function useTablePins(enabled = true, every: number | false = false) {
+  return useQuery({
+    queryKey: tableKeys.pins,
+    enabled,
+    refetchInterval: every,
+    queryFn: () => unwrap(api.GET("/api/v1/tables/pins")),
+  });
+}
+
+export const usePinTable = (id: string) =>
+  useTableMutation((body: Schemas["TablePinRequest"]) =>
+    unwrap(api.PUT("/api/v1/tables/{id}/pin", { params: { path: { id } }, body })),
   );
 
 /** The rows of a view, as a CSV file. */
