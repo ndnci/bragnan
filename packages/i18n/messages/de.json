@@ -4702,7 +4702,7 @@
       "gives": "Sie öffnet dein Bragnan in einem eigenen Fenster, mit dir angemeldet, und zeigt deine Benachrichtigungen an. Du kannst sie jederzeit in Mein Bragnan, Geräte, trennen.",
       "careful": "Fahre nur fort, wenn du dies gerade in der App auf diesem Computer angefordert hast. Wenn eine Seite oder eine Nachricht dich hierher geschickt hat, schließe diese Seite.",
       "connect": "Diesen Computer verbinden",
-      "done": "Dieser Computer ist verbunden. Du kannst diese Seite schließen und zur App zurückkehren.",
+      "connected": "Die App ist mit deinem Konto verbunden. Du kannst diese Seite schließen und später zurückkehren. Damit dein Assistent auch auf diesem Computer arbeiten kann, mit seinen Dateien, Programmen und dem Bildschirm, schalte ihn in der App unter „Dieser Computer“ ein.",
       "invalid": "Diese Adresse ist nicht vollständig. Öffne die Bragnan-App auf deinem Computer, gib die Adresse deines Bragnan ein, und sie öffnet diese Seite von selbst wieder."
     },
     "desktopHelp": "Die Bragnan-App für Linux, Windows und macOS öffnet dein Bragnan in einem eigenen Fenster, mit Benachrichtigungen und einer Tastenkombination. Installiere sie und gib dann darin die Adresse deines Bragnan ein: Das reicht. Bereits installiert? Ein Code verbindet sie von hier aus."
@@ -4711,6 +4711,12 @@
     "title": "Meine Computer",
     "intro": "Lass deinen Assistenten auf deinem eigenen Computer arbeiten: Dateien öffnen, sortieren, Programme starten, deinen Bildschirm sehen, um dir zu helfen, und Maus und Tastatur für dich bedienen. Du bestimmst, was er auf dem Computer selbst tun darf, und niemand kann das von hier aus ändern.",
     "none": "Kein Computer ist verbunden.",
+    "off": {
+      "list": "Computer, auf denen dein Assistent noch nicht arbeitet",
+      "state": "Nicht eingeschaltet",
+      "stateInfo": "Die Bragnan-App ist auf diesem Computer verbunden, aber niemand hat den Assistenten dort bisher arbeiten lassen.",
+      "how": "Die App ist dort verbunden, und dein Assistent kann dort noch nichts tun. Öffne auf diesem Computer über das Bragnan-Symbol neben der Uhr „Verbindungen und Optionen“, dann „Dieser Computer“, und schalte ihn ein."
+    },
     "unnamed": "Computer ohne Namen",
     "connect": "Computer verbinden",
     "nothingAllowed": "Noch nichts erlaubt",

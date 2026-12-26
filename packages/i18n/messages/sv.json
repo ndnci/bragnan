@@ -4702,7 +4702,7 @@
       "gives": "Den öppnar din Bragnan i ett eget fönster, inloggad som du, och visar dina aviseringar. Du kan koppla från den när som helst i Min Bragnan, Enheter.",
       "careful": "Fortsätt endast om du precis har begärt detta i appen på den här datorn. Om en sida eller ett meddelande skickade dig hit, stäng den här sidan.",
       "connect": "Anslut den här datorn",
-      "done": "Den här datorn är ansluten. Du kan stänga den här sidan och gå tillbaka till appen.",
+      "connected": "Appen är ansluten till ditt konto. Du kan stänga den här sidan och gå tillbaka till den. För att din assistent också ska fungera på den här datorn, med dess filer, program och skärm, slå på den i appen under ”Den här datorn”.",
       "invalid": "Den här adressen är inte fullständig. Öppna Bragnan-appen på din dator, skriv adressen till din Bragnan, så öppnar den den här sidan igen av sig själv."
     },
     "desktopHelp": "Bragnan-appen för Linux, Windows och macOS öppnar din Bragnan i ett eget fönster, med aviseringar och ett kortkommando. Installera den och skriv sedan adressen till din Bragnan i den: det räcker. Redan installerad? En kod ansluter den härifrån."
@@ -4711,6 +4711,12 @@
     "title": "Mina datorer",
     "intro": "Låt din assistent arbeta på din egen dator: öppna filer, sortera dem, starta program, se din skärm för att hjälpa dig, och använda musen och tangentbordet åt dig. Du väljer vad den får göra på datorn själv, och ingen kan ändra det härifrån.",
     "none": "Ingen dator är ansluten.",
+    "off": {
+      "list": "Datorer där din assistent ännu inte fungerar",
+      "state": "Inte påslagen",
+      "stateInfo": "Bragnan-appen är ansluten på den här datorn, men ingen har låtit assistenten arbeta där ännu.",
+      "how": "Appen är ansluten där, och din assistent får ännu inte göra något på den. På den datorn, öppna ”Anslutningar och alternativ” från Bragnan-ikonen vid klockan, sedan ”Den här datorn”, och slå på den."
+    },
     "unnamed": "Dator utan namn",
     "connect": "Anslut en dator",
     "nothingAllowed": "Inget är tillåtet än",

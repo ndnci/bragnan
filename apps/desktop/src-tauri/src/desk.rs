@@ -93,6 +93,12 @@ pub struct Desk {
     pub asked: Mutex<Option<Asked>>,
     /// A link that nobody here asked for: the person decides.
     pub offered: Mutex<Option<Link>>,
+    /// The instance just connected: whether it may also work on this computer is asked, then it opens.
+    pub fresh: Mutex<Option<String>>,
+    /// The instance whose rights on this computer the page has to show, once.
+    pub rights_of: Mutex<Option<String>>,
+    /// The page has to ask whether to take the app off this computer, once.
+    pub leaving: Mutex<bool>,
     /// The code of the last trouble, for the page.
     pub trouble: Mutex<Option<&'static str>>,
     /// The address of the instance that closed the session of this computer, to connect it again.
@@ -180,6 +186,9 @@ impl Desk {
             options: Mutex::new(options),
             asked: Mutex::default(),
             offered: Mutex::default(),
+            fresh: Mutex::default(),
+            rights_of: Mutex::default(),
+            leaving: Mutex::default(),
             trouble: Mutex::default(),
             closed: Mutex::default(),
             unread: Mutex::default(),

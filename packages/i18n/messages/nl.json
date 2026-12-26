@@ -4702,7 +4702,7 @@
       "gives": "De app opent je Bragnan in een eigen venster, ingelogd als jij, en toont je meldingen. Je kunt de verbinding op elk moment verbreken in Mijn Bragnan, Apparaten.",
       "careful": "Ga alleen verder als je er net om hebt gevraagd in de app op deze computer. Heeft een pagina of een bericht je hierheen gestuurd, sluit dan deze pagina.",
       "connect": "Deze computer verbinden",
-      "done": "Deze computer is verbonden. Je kunt deze pagina sluiten en teruggaan naar de app.",
+      "connected": "De app is verbonden met je account. Je kunt deze pagina sluiten en teruggaan. Om je assistent ook op deze computer te laten werken, met zijn bestanden, programma's en scherm, zet je het aan in de app, onder “Deze computer”.",
       "invalid": "Dit adres is niet volledig. Open de Bragnan-app op je computer, typ het adres van je Bragnan, en de app opent deze pagina vanzelf opnieuw."
     },
     "desktopHelp": "De Bragnan-app voor Linux, Windows en macOS opent je Bragnan in een eigen venster, met meldingen en een sneltoets. Installeer de app en typ er het adres van je Bragnan in: dat is genoeg. Al geïnstalleerd? Een code verbindt de app vanaf hier."
@@ -4711,6 +4711,12 @@
     "title": "Mijn computers",
     "intro": "Laat je assistent op je eigen computer werken: bestanden openen, sorteren, programma's starten, jouw scherm bekijken om je te helpen, en de muis en het toetsenbord voor jou gebruiken. Je kiest wat het op de computer zelf mag doen, en niemand kan dat vanaf hier wijzigen.",
     "none": "Er is geen computer verbonden.",
+    "off": {
+      "list": "Computers waar je assistent nog niet werkt",
+      "state": "Niet ingeschakeld",
+      "stateInfo": "De Bragnan-app is verbonden op deze computer, maar niemand heeft de assistent daar nog laten werken.",
+      "how": "De app is daar verbonden, en je assistent mag er nog niets doen. Open op die computer “Verbindingen en opties” via het Bragnan-pictogram bij de klok, dan “Deze computer”, en zet het aan."
+    },
     "unnamed": "Computer zonder naam",
     "connect": "Een computer verbinden",
     "nothingAllowed": "Er is nog niets toegestaan",

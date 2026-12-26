@@ -483,6 +483,7 @@ PYTHONSTARTUP
 Qonto
 qpos
 qquad
+queryformat
 quicktime
 QUJD
 Qulcy

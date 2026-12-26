@@ -39239,6 +39239,14 @@
             "type": "string",
             "format": "date-time"
           },
+          "device_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The session of the app or of the terminal program it was turned on in. None when it was connected with a code."
+          },
           "id": {
             "type": "string",
             "format": "uuid",

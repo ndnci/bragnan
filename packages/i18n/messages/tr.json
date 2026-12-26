@@ -4702,7 +4702,7 @@
       "gives": "Bragnan'ınızı kendi penceresinde, sizin oturumunuzla açar ve bildirimlerinizi gösterir. Bağlantısını istediğiniz zaman Bragnan'ım, Cihazlar bölümünden kesebilirsiniz.",
       "careful": "Yalnızca bu bilgisayardaki uygulamada az önce bunu istediyseniz devam edin. Bir sayfa veya mesaj sizi buraya yönlendirdiyse bu sayfayı kapatın.",
       "connect": "Bu bilgisayarı bağla",
-      "done": "Bu bilgisayar bağlandı. Bu sayfayı kapatıp uygulamaya dönebilirsiniz.",
+      "connected": "Uygulama hesabınıza bağlandı. Bu sayfayı kapatıp geri dönebilirsiniz. Asistanınızın bu bilgisayarda da dosyaları, programları ve ekranıyla çalışması için, uygulamada 'Bu bilgisayar' altında açın.",
       "invalid": "Bu adres tam değil. Bilgisayarınızda Bragnan uygulamasını açın, Bragnan'ınızın adresini yazın; uygulama bu sayfayı kendiliğinden yeniden açar."
     },
     "desktopHelp": "Linux, Windows ve macOS için Bragnan uygulaması, Bragnan'ınızı kendi penceresinde, bildirimler ve bir klavye kısayoluyla açar. Kurun, ardından içine Bragnan'ınızın adresini yazın: bu yeterlidir. Zaten kurulu mu? Bir kod onu buradan bağlar."
@@ -4711,6 +4711,12 @@
     "title": "Bilgisayarlarım",
     "intro": "Asistanınızın kendi bilgisayarınızda çalışmasına izin verin: dosyaları açar, sıralar, programları başlatır, size yardımcı olmak için ekranınızı görür ve sizin için fareyi ve klavyeyi kullanır. Bilgisayarın kendisinde ne yapabileceğini siz seçersiniz ve hiç kimse bunu buradan değiştiremez.",
     "none": "Hiçbir bilgisayar bağlı değil.",
+    "off": {
+      "list": "Asistanınızın henüz çalışmadığı bilgisayarlar",
+      "state": "Açık değil",
+      "stateInfo": "Bragnan uygulaması bu bilgisayara bağlı, ancak henüz kimse asistanın orada çalışmasına izin vermedi.",
+      "how": "Uygulama oraya bağlı ve asistanınız henüz orada hiçbir şey yapamaz. O bilgisayarda, saatin yanındaki Bragnan simgesinden 'Bağlantılar ve seçenekler'i, ardından 'Bu bilgisayar'ı açın ve etkinleştirin."
+    },
     "unnamed": "Adsız bilgisayar",
     "connect": "Bir bilgisayar bağlayın",
     "nothingAllowed": "Henüz hiçbir şeye izin verilmedi",

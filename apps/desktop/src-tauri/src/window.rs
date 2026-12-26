@@ -207,6 +207,7 @@ async fn enter(
 pub async fn open(app: &AppHandle, id: &str, path: Option<&str>) -> Result<()> {
     let desk = app.state::<Desk>();
     let base = Url::parse(&desk.store(id)?.load()?.url).context("not an address")?;
+    *held(&desk.fresh) = None;
     desk.change(|o| o.last = Some(id.to_owned())).ok();
     if let Some(window) = of_instance(app, id) {
         if let Some(path) = path {

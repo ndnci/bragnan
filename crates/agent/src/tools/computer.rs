@@ -122,7 +122,8 @@ struct List;
 fn none_connected() -> ToolError {
     ToolError::Missing(Missing::new(
         missing::What::Account(Account::Computer),
-        "No computer of the person is connected.",
+        "No computer of the person lets you work on it. The app may be connected on one all the same: they turn it on \
+         there, in the menu of the Bragnan icon by the clock, This computer.",
     ))
 }
 

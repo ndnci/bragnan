@@ -11,6 +11,7 @@ fn main() {
         "set_option",
         "update",
         "update_now",
+        "uninstall",
         "work",
         "work_on",
         "work_off",

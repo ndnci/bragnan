@@ -19,6 +19,14 @@
     "disconnectSure": "Diesen Computer von {host} trennen? Auf deinem Bragnan wird nichts gelöscht. Du kannst ihn jederzeit wieder verbinden.",
     "another": "Ein weiteres Bragnan verbinden"
   },
+  "fresh": {
+    "connected": "Verbunden mit {host}",
+    "ask": "Darf dein Assistent auch auf diesem Computer arbeiten?",
+    "what": "Er könnte dann Dateien öffnen, Programme starten und deinen Bildschirm sehen, um dir zu helfen: nur die Ordner und Programme, die du als Nächstes auswählst. Bis du Ja sagst, kann er hier nichts tun.",
+    "yes": "Ja, wähle aus, was er tun darf",
+    "later": "Jetzt nicht, öffne Bragnan",
+    "where": "Du kannst deine Meinung jederzeit ändern: wähle „Dieser Computer“ in diesem Fenster oder im Menü des Symbols neben der Uhr."
+  },
   "options": {
     "title": "Auf diesem Computer",
     "notifications": "Benachrichtigungen anzeigen",
@@ -40,10 +48,26 @@
     "updating": "Wird aktualisiert. Die App startet von selbst neu.",
     "update": "Selbst herunterladen"
   },
+  "uninstall": {
+    "open": "Bragnan deinstallieren…",
+    "title": "Bragnan von diesem Computer deinstallieren?",
+    "what": "Die App, ihre Verbindungen und alles, was sie auf diesem Computer gespeichert hat, werden entfernt, zusammen mit der Liste der Aktionen, die dein Assistent hier durchgeführt hat.",
+    "stays": "Auf deinem Bragnan wird nichts gelöscht: deine Unterhaltungen und Dateien bleiben auf seinem Server. Du kannst die App jederzeit erneut installieren.",
+    "how": {
+      "package": "Dein System fragt nach deinem Passwort und entfernt dann die App.",
+      "file": "Diese Datei wird gelöscht: {path}",
+      "uninstaller": "Die App wird geschlossen und Windows entfernt sie.",
+      "trash": "Die App wird geschlossen und der Finder zeigt sie an: Verschiebe sie in den Papierkorb.",
+      "unknown": "Die App weiß nicht, wie sie installiert wurde. Was sie gespeichert hat, wird entfernt, und du löschst das Programm selbst."
+    },
+    "yes": "Deinstallieren",
+    "doing": "Bragnan wird deinstalliert…"
+  },
   "tray": {
     "open": "Bragnan öffnen",
     "talk": "Mit Bragnan sprechen",
     "unread": "Ungelesene Benachrichtigungen: {count}",
+    "work": "Dieser Computer…",
     "settings": "Verbindungen und Optionen…",
     "update": "Auf Version {version} aktualisieren…",
     "quit": "Bragnan beenden",
@@ -90,7 +114,10 @@
     "busy": "Ein anderes Programm dieses Computers arbeitet bereits für diesen Bragnan.",
     "rights": "Was du erlaubt hast, kann nicht gelesen werden. Nichts ist erlaubt, bis du erneut wählst.",
     "not_allowed": "Das kann nicht erlaubt werden: der gesamte Computer, ein Ordner mit Schlüsseln oder Passwörtern, Bragnan selbst oder etwas, das kein Programm ist.",
-    "left_there": "Hier ausgeschaltet. Dein Bragnan konnte nicht benachrichtigt werden: Trenne diesen Computer in Mein Bragnan, Meine Computer."
+    "left_there": "Hier ausgeschaltet. Dein Bragnan konnte nicht benachrichtigt werden: Trenne diesen Computer in Mein Bragnan, Meine Computer.",
+    "uninstall": "Die App konnte nicht entfernt werden. Es hat sich nichts geändert. Entferne sie mit den Programmen deines Systems.",
+    "uninstall_working": "Bragnan führt gerade eine Aktion auf diesem Computer aus. Lass Bragnan sie beenden oder stoppe alles und deinstalliere dann.",
+    "uninstall_declined": "Es wurde nichts entfernt: dein System hat deine Zustimmung nicht erhalten."
   },
   "work": {
     "open": "Dieser Computer",
@@ -104,6 +131,7 @@
     "start": "Lass es wieder arbeiten",
     "state": {
       "connecting": "Ein. Verbinde mit deinem Bragnan…",
+      "empty": "Eingeschaltet, und es ist noch nichts erlaubt. Füge unten einen Ordner oder ein Programm hinzu, oder lass sie deinen Bildschirm sehen.",
       "ready": "Ein. Dein Assistent kann nach dem fragen, was du unten erlaubst.",
       "paused": "Von dir gestoppt. Alles wird abgelehnt, bis du es wieder arbeiten lässt."
     },
