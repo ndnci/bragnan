@@ -11,6 +11,7 @@ import {
   contentType,
   fileName,
   keepable,
+  pastTheErrorPage,
   maskKeys,
   previewHost,
   redact,
@@ -210,4 +211,23 @@ it("gives a site back what it left, and nothing that is not that", () => {
   });
   for (const nothing of [null, undefined, "x", {}, { site: "example.com" }, { site: "", cookies }])
     expect(keepable(nothing)).toBe(null);
+});
+
+it("opens a page past the error page of the one before, and gives up on anything else", async () => {
+  const late =
+    'page.goto: Navigation to "http://a.example/" is interrupted by another navigation to "chrome-error://chromewebdata/"';
+  /** @param {string[]} errors */
+  const opening = async (errors) => {
+    let asked = 0;
+    const answer = await pastTheErrorPage(async () => {
+      const error = errors[asked++];
+      if (error) throw new Error(error);
+      return "opened";
+    }).catch((e) => e.message);
+    return [answer, asked];
+  };
+  expect(await opening([])).toEqual(["opened", 1]);
+  expect(await opening([late, late])).toEqual(["opened", 3]);
+  expect(await opening([late, late, late, late])).toEqual([late, 3]);
+  expect(await opening(["net::ERR_BLOCKED_BY_CLIENT"])).toEqual(["net::ERR_BLOCKED_BY_CLIENT", 1]);
 });
