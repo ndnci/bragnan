@@ -17,7 +17,7 @@ use bragnan_core::error::{Error, ErrorKind};
 use serde_json::Value;
 
 use crate::channel::{About, Channel, ChatChannel, Fut, Hook, HookReply};
-use crate::{Api, FormBody, Inbound, Kind, Outgoing, unavailable, webhook_url};
+use crate::{Api, Attached, FormBody, Inbound, Kind, Outgoing, unavailable, webhook_url};
 
 pub static ABOUT: About = About {
     id: "sms",
@@ -31,6 +31,7 @@ pub static ABOUT: About = About {
     stop: "/unlink",
     // Twilio also answers a bare HELP itself: with the slash, the word reaches Bragnan.
     slash: "/",
+    files: true,
     window_hours: None,
     // Each text message is paid for.
     batches: true,
@@ -108,14 +109,12 @@ impl Sms {
             return None;
         }
         let body = get("Body").unwrap_or_default().trim();
-        let kind = if body.is_empty() {
-            Kind::Other
-        } else {
-            Kind::Text {
-                name: String::new(),
-                text: body.to_owned(),
-            }
-        };
+        let count: usize = get("NumMedia").and_then(|n| n.parse().ok()).unwrap_or(0);
+        let files = (0..count.min(10)).filter_map(|i| {
+            let mime = get(&format!("MediaContentType{i}"));
+            Some(Attached::new(get(&format!("MediaUrl{i}")))?.typed(mime))
+        });
+        let kind = Kind::said("", body, files.collect());
         // A text message says nothing of the language its writer uses.
         Some(Inbound {
             update_id: sid.to_owned(),
@@ -205,6 +204,31 @@ impl ChatChannel for Sms {
             updates: Self::parse(&fields).into_iter().collect(),
             content_type: "text/xml",
             body: EMPTY_TWIML,
+        })
+    }
+
+    fn fetch<'a>(
+        &'a self,
+        _from: &'a str,
+        file: &'a Attached,
+        max: usize,
+    ) -> Fut<'a, Result<Vec<u8>, Error>> {
+        Box::pin(async move {
+            let policy = self.api.policy();
+            let (client, at) =
+                crate::media::client_at(&file.id, &["api.twilio.com"], policy, "Twilio").await?;
+            let res = client
+                .get(at)
+                .basic_auth(&self.account_sid, Some(&self.auth_token))
+                .send()
+                .await
+                .map_err(|_| unavailable("Twilio"))?;
+            // Twilio sends to where the file is, an address that opens it without our key.
+            let elsewhere = res.headers().get("location").and_then(|l| l.to_str().ok());
+            match elsewhere.filter(|_| res.status().is_redirection()) {
+                Some(url) => crate::media::at_address(url, policy, "Twilio", max).await,
+                None => crate::media::read(res, "Twilio", max).await,
+            }
         })
     }
 

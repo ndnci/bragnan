@@ -114,6 +114,15 @@
       "tools": ["write_office_file"]
     },
     {
+      "id": "outside_media",
+      "name": "Videos and sounds of other sites",
+      "about": "A YouTube, Vimeo, Dailymotion, SoundCloud or Spotify link plays inside the answer, after a click",
+      "group": "share",
+      "switch": "own",
+      "default": true,
+      "section": "features"
+    },
+    {
       "id": "tables",
       "name": "Tables",
       "about": "Databases people make for what they follow, that Bragnan fills, finds and counts",

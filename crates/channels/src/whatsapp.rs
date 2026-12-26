@@ -15,7 +15,7 @@ use bragnan_net::reqwest::multipart::{Form, Part};
 use serde_json::{Value, json};
 
 use crate::channel::{About, Channel, ChatChannel, Fut, Hook, HookReply, Menus};
-use crate::{Api, Inbound, Kind, Outgoing, bounded, short_label, unavailable, with_long_labels};
+use crate::{Api, Attached, Inbound, Kind, Outgoing, bounded, short_label, unavailable, with_long_labels};
 
 pub static ABOUT: About = About {
     id: "whatsapp",
@@ -27,6 +27,7 @@ pub static ABOUT: About = About {
     link: "link {code}",
     stop: "/unlink",
     slash: "/",
+    files: true,
     // Meta's customer service window.
     window_hours: Some(24),
     batches: true,
@@ -147,6 +148,16 @@ impl WhatsApp {
                         name: name_of(from),
                         text: m["text"]["body"].as_str().unwrap_or_default().to_owned(),
                     },
+                    (Some(t @ ("audio" | "image" | "video" | "document")), None) => {
+                        let f = &m[t];
+                        let file = Attached::new(f["id"].as_str()).map(|a| {
+                            a.named(f["filename"].as_str())
+                                .typed(f["mime_type"].as_str())
+                                .spoken(f["voice"].as_bool() == Some(true))
+                        });
+                        let caption = f["caption"].as_str().unwrap_or_default();
+                        Kind::said(&name_of(from), caption, file.into_iter().collect())
+                    }
                     _ => Kind::Other,
                 };
                 // WhatsApp does not say which language the person uses.
@@ -178,6 +189,30 @@ impl WhatsApp {
             )),
             _ => Err(unavailable("WhatsApp")),
         }
+    }
+
+    /// WhatsApp gives the address of a file, good for five minutes and only with our token.
+    async fn file(&self, id: &str, max: usize) -> Result<Vec<u8>, Error> {
+        let client = self.api.client().await?;
+        let v: Value = client
+            .get(self.api.url(&format!("/{}", crate::segment(id))))
+            .bearer_auth(&self.token)
+            .send()
+            .await
+            .map_err(|_| unavailable("WhatsApp"))?
+            .json()
+            .await
+            .map_err(|_| unavailable("WhatsApp"))?;
+        let url = v["url"].as_str().ok_or_else(|| unavailable("WhatsApp"))?;
+        let meta = &["fbsbx.com", "facebook.com", "whatsapp.net"];
+        let (client, at) = crate::media::client_at(url, meta, self.api.policy(), "WhatsApp").await?;
+        let res = client
+            .get(at)
+            .bearer_auth(&self.token)
+            .send()
+            .await
+            .map_err(|_| unavailable("WhatsApp"))?;
+        crate::media::read(res, "WhatsApp", max).await
     }
 
     async fn post(&self, body: Value) -> Result<String, Error> {
@@ -291,6 +326,15 @@ impl ChatChannel for WhatsApp {
         let payload: Value =
             serde_json::from_slice(hook.body).map_err(|_| Error::field("body", "invalid"))?;
         Ok(HookReply::Updates(self.parse(&payload)))
+    }
+
+    fn fetch<'a>(
+        &'a self,
+        _from: &'a str,
+        file: &'a Attached,
+        max: usize,
+    ) -> Fut<'a, Result<Vec<u8>, Error>> {
+        Box::pin(async move { self.file(&file.id, max).await })
     }
 
     fn check(&self) -> Fut<'_, Result<(), Error>> {

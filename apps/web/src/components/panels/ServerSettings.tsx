@@ -18,6 +18,7 @@ import {
   type ServerStatus,
 } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
+import { useSure } from "@/lib/useSure";
 import { Command } from "../Copy";
 import { OptionRows } from "./OptionsSettings";
 import { InstanceBackups } from "./server/InstanceBackups";
@@ -402,6 +403,7 @@ function Restart({
 function Antivirus({ server }: { server: ServerInfo }) {
   const t = useTranslations("server.antivirus");
   const notify = useNotify();
+  const sure = useSure();
   const save = useSetAntivirus();
   const [open, setOpen] = useState(false);
   const a = server.antivirus;
@@ -418,7 +420,9 @@ function Antivirus({ server }: { server: ServerInfo }) {
               variant="default"
               loading={save.isPending}
               onClick={() =>
-                save.mutate(null, { onSuccess: () => notify.saved(t("turnedOff")), onError: notify.error })
+                void sure("ownAddress", { address: a.address ?? "" }, () =>
+                  save.mutate(null, { onSuccess: () => notify.saved(t("turnedOff")), onError: notify.error }),
+                )
               }
             >
               {t("turnOff")}

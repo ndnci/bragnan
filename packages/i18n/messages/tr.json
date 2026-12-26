@@ -402,7 +402,6 @@
       "keyHint": "{hint} ile biten anahtar",
       "noKey": "Anahtar yok",
       "delete": "Kaldır",
-      "confirmDelete": "Kaldırmak için tekrar tıklayın",
       "readOnly": "Bir yönetici tarafından yönetiliyor.",
       "managedBadge": "Dahil",
       "managed": "Barındırma hizmetinizle birlikte gelir: kurulum gerektirmez.",
@@ -513,7 +512,6 @@
           "signInAgain": "Tekrar oturum aç",
           "signInAgainWhy": "OpenAI bu oturum açmayı artık kabul etmiyor veya plana izin verilmedi. Planınızı kullanmaya devam etmek için tekrar oturum açın.",
           "disconnect": "Bağlantıyı kes",
-          "confirmDisconnect": "Bağlantıyı kesmek için tekrar tıklayın",
           "using": "ChatGPT planı kullanılıyor: yanıtlar planınızın sınırlarına dahil edilir."
         },
         "welcome": {
@@ -2452,6 +2450,15 @@
         "way_out": "API'ler için seçilen internet çıkışı hiçbir şeyi geçirmedi. İnternet çıkışları bölümünde kontrol edin veya kapatın.",
         "address_refused": "Bu API, sunucunun adresini reddediyor. Bir internet çıkışı yardımcı olabilir: İnternet çıkışları bölümünde API'ler için bir tane seçin."
       }
+    },
+    "media": {
+      "video": "{name} üzerinde video",
+      "sound": "{name} üzerinde dinlemek için",
+      "link": "{name} üzerinde",
+      "play": "Burada oynat",
+      "stop": "Oynatıcıyı kapat",
+      "open": "{name} üzerinde aç",
+      "before": "{name}'den, “{play}” düğmesine basmanıza kadar hiçbir şey istenmez. Ardından, sizin adresinizi ve bu Bragnan'ınkini alır."
     }
   },
   "memory": {
@@ -2925,7 +2932,6 @@
       "unarchive": "Geri yükle",
       "archived": "arşivlenmiş",
       "delete": "{name} sil",
-      "confirmDelete": "Listeyi sil",
       "new": "Yeni liste",
       "kindsInfo": {
         "list": "Birlikte giden görevlerin düz bir listesi.",
@@ -11564,6 +11570,11 @@
         "about": "Yayıncıların genel anahtarları. Bunlardan biriyle imzalanmış uygulamalar güvenilir olarak işaretlenir.",
         "example": "base64 genel anahtar"
       },
+      "video_sites": {
+        "name": "PeerTube sunucuları",
+        "about": "Bu sunucuların videoları, bir tıklamadan sonra bir yanıtın içinde oynar. Diğer tüm PeerTube videoları bağlantı olarak kalır. Yalnızca güvendiğiniz sunucuları adlandırın: sayfaları orada gösterilir.",
+        "example": "video.example.org"
+      },
       "update_channel": {
         "name": "Sunulan sürümler",
         "about": "Beta sürümleri daha erken gelir ve hala sorunları olabilir.",
@@ -11833,6 +11844,12 @@
         "about": "Her cevabın yanındaki bir düğme, bağlantıya sahip olan herkese, hesap açmadan, cevabın veya tüm konuşmasının bir kopyasını gösteren bir bağlantı oluşturur. Bağlantı ile paylaşma izni olan bir role ihtiyaç duyar.",
         "value_on": "Açık: rolü izin veren kişiler bağlantı oluşturabilir",
         "value_off": "Kapalı: hiçbir bağlantı oluşturulmaz ve daha önce oluşturulanlar hiçbir şey açmaz"
+      },
+      "feature_outside_media": {
+        "name": "Diğer sitelerin videoları ve sesleri",
+        "about": "YouTube, Vimeo, Dailymotion, SoundCloud veya Spotify'a bir bağlantı, yanıtın içinde oynar. Kişi “Burada oynat” düğmesine basmadan önce siteden hiçbir şey istenmez; ardından adresini alır. PeerTube da, Ağ ve güven bölümünde adlandırılan sunucularda çalışır.",
+        "value_on": "Açık: böyle bir bağlantının “Burada oynat” düğmesi vardır.",
+        "value_off": "Kapalı: böyle bir bağlantı bağlantı olarak kalır."
       },
       "feature_read_scans": {
         "name": "Tarama ve fotoğrafları okuma",
@@ -12699,6 +12716,7 @@
       "automations_tick": "Vadesi gelen otomasyonları başlatma",
       "browser": "Asistanın tarayıcısı",
       "calendar_sync": "Takvim senkronizasyonu",
+      "chat_receive": "Bir sohbet uygulamasından gönderilen dosyalar",
       "domains_recheck": "Alan adlarını kontrol etme",
       "files_migrate": "Dosyaları başka bir depolama alanına taşıma",
       "files_purge": "Çöpü boşaltma",
@@ -13026,6 +13044,248 @@
     "about": "Mesajınız, yanıtı ve adımları kalıcı olarak silinir. Oluşturduğu dosyalar veya görevler gibi şeyler ve bundan hatırladıklarım kalır.",
     "working": "Silmeden önce durdurun.",
     "deleted": "İstek silindi."
+  },
+  "confirms": {
+    "answerLink": {
+      "title": "Bu bağlantı durdurulsun mu?",
+      "what": "Artık kimse, daha önce sahip olanlar dahil, gösterdiği şeyi açamaz.",
+      "do": "Bağlantıyı durdur"
+    },
+    "apiToken": {
+      "title": "“{name}” tokeni iptal edilsin mi?",
+      "what": "Kullanan programlar anında çalışmayı durdurur. Geri getirilemez: yenisini oluşturmanız gerekir.",
+      "do": "İptal et"
+    },
+    "appVersion": {
+      "title": "{version} sürümü silinsin mi?",
+      "what": "Bu Bragnan'dan silinir. Tekrar sunmak için paketini yeniden eklersiniz.",
+      "do": "Sil"
+    },
+    "appRequests": {
+      "title": "Bu istekler reddedilsin mi?",
+      "what": "Bu uygulamayı isteyen kişilere bildirilir.",
+      "do": "Reddet"
+    },
+    "appSecret": {
+      "title": "“{name}” temizlensin mi?",
+      "what": "Verdiğiniz değer silinir ve uygulama artık bunu kullanamaz.",
+      "do": "Temizle"
+    },
+    "skill": {
+      "title": "“{name}” silinsin mi?",
+      "what": "Adımları ve dosyaları silinir ve Bragnan artık onu izlemez.",
+      "do": "Sil"
+    },
+    "signIn": {
+      "title": "“{name}” {site} üzerinden kaldırılsın mı?",
+      "what": "Bu otomasyon artık kendi başına oraya giriş yapamaz.",
+      "do": "Kaldır"
+    },
+    "browserSite": {
+      "title": "“{site}” unutulsun mu?",
+      "what": "Asistanınız tarayıcısında oturumu kapatılır. Bir sonraki sefer tekrar giriş yaparsınız.",
+      "do": "Unut"
+    },
+    "download": {
+      "title": "“{name}” yüklenmesi durdurulsun mu?",
+      "what": "Zaten indirilmiş olan silinir.",
+      "do": "Durdur"
+    },
+    "fileVersion": {
+      "title": "“{n}” sürümü geçerli yapılsın mı?",
+      "what": "Dosya o zamanki haline geri döner. Bugünkü sürüm listede kalır.",
+      "do": "Geçerli yap"
+    },
+    "fileLink": {
+      "title": "Bu bağlantı iptal edilsin mi?",
+      "what": "Artık kimse, daha önce sahip olanlar dahil, dosyayı bu bağlantıyla indiremez.",
+      "do": "İptal et"
+    },
+    "vaultKeys": {
+      "title": "Kasa şimdi yeniden şifrelensin mi?",
+      "what": "Her sır, arka planda en yeni ana anahtarla yeniden şifrelenir. Bu sırada hiçbir şey çalışmayı durdurmaz.",
+      "do": "Yeniden şifrele"
+    },
+    "importing": {
+      "title": "Bu içe aktarma iptal edilsin mi?",
+      "what": "Bunun için gönderilenler silinir ve hiçbir şey içe aktarılmaz.",
+      "do": "İçe aktarmayı iptal et"
+    },
+    "memory": {
+      "title": "Bu anı unutulsun mu?",
+      "what": "Bragnan artık onu bilmez ve geri getirilemez.",
+      "do": "Unutun"
+    },
+    "document": {
+      "title": "“{title}” unutulsun mu?",
+      "what": "Metni ve Bragnan'ın ondan öğrendiği her şey silinir. Geri getirilemezler.",
+      "do": "Unutun"
+    },
+    "topic": {
+      "title": "“{name}” konusu unutulsun mu?",
+      "what": "Anıları ve belgeleri onunla birlikte silinir ve geri getirilemez. Mesajlarınız kalır.",
+      "do": "Unutun"
+    },
+    "correction": {
+      "title": "Bu düzeltme unutulsun mu?",
+      "what": "Bragnan artık onu dikkate almaz. Düzelttiğiniz şey aynen kalır.",
+      "do": "Unutun"
+    },
+    "planSignIn": {
+      "title": "“{name}” bağlantısı kesilsin mi?",
+      "what": "Tekrar giriş yapana kadar modelleri burada artık cevap veremez.",
+      "do": "Bağlantıyı kesin"
+    },
+    "modelService": {
+      "title": "“{name}” kaldırılsın mı?",
+      "what": "Anahtarı silinir ve modelleri artık cevap veremez. Bunu kullanan şey, sonraki modeliyle devam eder.",
+      "do": "Kaldırın"
+    },
+    "pushDevice": {
+      "title": "{name} kaldırılsın mı?",
+      "what": "Artık bildirimlerinizi almaz. Tekrar almak için o cihazdan bildirimleri açın.",
+      "do": "Kaldırın"
+    },
+    "passkey": {
+      "title": "“{name}” parola anahtarı kaldırılsın mı?",
+      "what": "Artık Bragnan'a bununla giriş yapamazsınız.",
+      "do": "Kaldırın"
+    },
+    "invitationToMe": {
+      "title": "{place} daveti reddedilsin mi?",
+      "what": "Daha sonra katılmak için tekrar davet edilmeniz gerekir.",
+      "do": "Reddedin"
+    },
+    "leaving": {
+      "title": "{place} terk edilsin mi?",
+      "what": "Orada paylaşılanları artık görmezsiniz. Geri gelmek için tekrar davet edilmeniz gerekir.",
+      "do": "Ayrılın"
+    },
+    "member": {
+      "title": "{name} kaldırılsın mı?",
+      "what": "Artık {place}'e erişimleri yok.",
+      "do": "Kaldırın"
+    },
+    "invitation": {
+      "title": "Bu davet iptal edilsin mi?",
+      "what": "Bağlantısı artık çalışmaz.",
+      "do": "İptal edin"
+    },
+    "permission": {
+      "title": "“{action}” geri alınsın mı?",
+      "what": "Bragnan bunu yapmadan önce size tekrar sorar.",
+      "do": "Geri alın"
+    },
+    "session": {
+      "title": "Bu cihazdan çıkış yapılsın mı?",
+      "what": "Kullanan kişinin tekrar giriş yapması gerekir.",
+      "do": "Çıkış yap"
+    },
+    "signOn": {
+      "title": "Bu hesabın bağlantısı kaldırılsın mı?",
+      "what": "Artık Bragnan'a bununla giriş yapamazsınız.",
+      "do": "Bağlantıyı kaldır"
+    },
+    "taskList": {
+      "title": "“{name}” listesi silinsin mi?",
+      "what": "Görevleri gelen kutusuna geri gider. Liste geri getirilemez.",
+      "do": "Listeyi sil"
+    },
+    "taskLabel": {
+      "title": "“{name}” etiketi silinsin mi?",
+      "what": "Bu etikete sahip her görevden kaldırılır. Görevler kalır.",
+      "do": "Etiketi sil"
+    },
+    "taskDependency": {
+      "title": "“{title}” beklenmesi durdurulsun mu?",
+      "what": "Bu görev onsuz başlayabilir. Diğer görev kalır.",
+      "do": "Beklemeyi durdur"
+    },
+    "taskLink": {
+      "title": "“{title}” bağlantısı kaldırılsın mı?",
+      "what": "Yalnızca bağlantı gider. Yönlendirdiği şey kalır.",
+      "do": "Kaldır"
+    },
+    "taskReminder": {
+      "title": "Bu hatırlatıcı kaldırılsın mı?",
+      "what": "Bu görevden o zamanda artık hatırlatılmazsınız.",
+      "do": "Kaldır"
+    },
+    "training": {
+      "title": "“{name}” şimdi durdurulsun mu?",
+      "what": "Bulunduğu yerde biter ve üzerinde harcanan zaman kaybolur.",
+      "do": "Durdur"
+    },
+    "platform": {
+      "title": "{name} bağlantısı kesilsin mi?",
+      "what": "Bragnan, siz tekrar bağlayana kadar buradan kendini güncelleyemez.",
+      "do": "Bağlantıyı Kes"
+    },
+    "virtualCard": {
+      "title": "{merchant} için kart kapatılsın mı?",
+      "what": "Kalıcı olarak kapatılır: artık bu kartla hiçbir ödeme yapılamaz.",
+      "do": "Kartı Kapat"
+    },
+    "secretShare": {
+      "title": "{name} ile paylaşım durdurulsun mu?",
+      "what": "Artık bu öğeyi görmezler. Kopyalamışlarsa, ait olduğu hizmette değiştirin.",
+      "do": "Paylaşımı Durdur"
+    },
+    "purchaseRule": {
+      "title": "{merchant} için kural kaldırılsın mı?",
+      "what": "Bragnan, orada alışveriş yapmadan önce size tekrar sorar.",
+      "do": "Kaldır"
+    },
+    "budget": {
+      "title": "Bu bütçe silinsin mi?",
+      "what": "Harcamalar artık onun tarafından sınırlanmaz veya izlenmez.",
+      "do": "Sil"
+    },
+    "price": {
+      "title": "{model} fiyatı silinsin mi?",
+      "what": "Sonraki yanıtlarının maliyeti, varsa bilinen fiyatla hesaplanır.",
+      "do": "Sil"
+    },
+    "kit": {
+      "title": "{name} yüklensin mi?",
+      "what": "{download} indirilir ve bu sunucuda {disk} yer kaplar.",
+      "do": "Yükle"
+    },
+    "localModel": {
+      "title": "{name} indirilsin mi?",
+      "what": "{size} indirilir ve bu sunucuda aynı miktarda yer kaplar.",
+      "do": "İndir"
+    },
+    "sandboxOn": {
+      "title": "“{name}” açılsın mı?",
+      "what": "Buradaki herkes için hemen açılır.",
+      "do": "Aç"
+    },
+    "sandboxOff": {
+      "title": "“{name}” kapatılsın mı?",
+      "what": "Buradaki herkes için hemen kapatılır. Şu anda kullananlar hata alabilir.",
+      "do": "Kapat"
+    },
+    "modelsPartOn": {
+      "title": "Yerel modeller yüklensin mi?",
+      "what": "{platform}, Bragnan'ı bu parçayla yeniden dağıtır ve yeniden başlatır.",
+      "do": "Yükle"
+    },
+    "modelsPartOff": {
+      "title": "Yerel modeller kaldırılsın mı?",
+      "what": "{platform}, Bragnan'ı bu parça olmadan yeniden dağıtır ve yeniden başlatır. Bu sunucunun modelleri artık yanıt veremez.",
+      "do": "Kaldır"
+    },
+    "ownAddress": {
+      "title": "Bu adres kapatılsın mı?",
+      "what": "Bragnan artık {address} adresinde yanıt vermez.",
+      "do": "Kapat"
+    },
+    "lateWork": {
+      "title": "Bu şimdi durdurulsun mu?",
+      "what": "Bulunduğu yerde biter. Tamamlanmayanlar kaybolur.",
+      "do": "Durdur"
+    }
   },
   "brief": {
     "title": "Sabah özeti",

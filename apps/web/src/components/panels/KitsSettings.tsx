@@ -22,6 +22,7 @@ import { errorMessage } from "@/lib/errors";
 import { busy, cannotInstall, KIT_ICONS, ordered, workshopBlock } from "@/lib/kits";
 import { licenseUrl } from "@/lib/licenses";
 import { useUi } from "@/lib/store";
+import { useSure } from "@/lib/useSure";
 import { DisabledReason, GuideLink } from "../Explain";
 import { useSizes } from "./localModels/Rating";
 import { Card, PanelSkeleton, useNotify } from "./ui";
@@ -104,6 +105,7 @@ function Kit({ view, kit }: { view: ScienceKits; kit: ScienceKit }) {
   const t = useTranslations("kits");
   const { gb } = useSizes();
   const install = useInstallScienceKit();
+  const sure = useSure();
   const remove = useRemoveScienceKit();
   const notify = useNotify();
   const Icon = KIT_ICONS[kit.id] ?? IconFlask;
@@ -112,7 +114,10 @@ function Kit({ view, kit }: { view: ScienceKits; kit: ScienceKit }) {
   const working = busy(kit) || install.isPending || remove.isPending;
   const here = kit.state === "ready" || kit.state === "failed";
 
-  const ask = () => install.mutate(kit.id, { onError: notify.error });
+  const ask = () =>
+    void sure("kit", { name, download: gb(kit.download_mb), disk: gb(kit.disk_mb) }, () =>
+      install.mutate(kit.id, { onError: notify.error }),
+    );
   const uninstall = async () => {
     const asked = { message: t("removeConfirm", { name }), confirmLabel: t("remove", { name }) };
     if (await confirmAction(asked)) remove.mutate(kit.id, { onError: notify.error });
