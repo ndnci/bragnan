@@ -21182,6 +21182,26 @@
         }
       }
     },
+    "/api/v1/players": {
+      "get": {
+        "tags": [
+          "domains"
+        ],
+        "description": "The addresses the pages of this instance may show in a frame: the players of videos and sounds of other platforms. Public: the policy of every page says the same.",
+        "operationId": "listPlayers",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Players"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/private-requests": {
       "get": {
         "tags": [
@@ -47427,6 +47447,7 @@
           "instance_halted",
           "home_layout",
           "features",
+          "video_sites",
           "hosting_subscription"
         ],
         "properties": {
@@ -47472,6 +47493,13 @@
           },
           "user": {
             "$ref": "#/components/schemas/UserDto"
+          },
+          "video_sites": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The PeerTube servers whose videos play in an answer, while `outside_media` is on (ADR-0180)."
           },
           "workspaces": {
             "type": "array",
@@ -50994,6 +51022,21 @@
           "version": {
             "type": "string",
             "description": "One of the releases of `getUpdates`."
+          }
+        }
+      },
+      "Players": {
+        "type": "object",
+        "required": [
+          "origins"
+        ],
+        "properties": {
+          "origins": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The addresses of the players an answer can open; none while `outside_media` is off."
           }
         }
       },
