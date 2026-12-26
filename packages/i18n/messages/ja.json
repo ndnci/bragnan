@@ -5136,7 +5136,8 @@
       "learning": "リクエストから学習",
       "teaching": "例文の作成",
       "task": "Bragnanに任せられたタスク",
-      "goal": "目標のターン"
+      "goal": "目標のターン",
+      "reading": "文書を読みます"
     },
     "steps": "{count, plural, one {# ステップ} other {# ステップ}}",
     "helpers": "{count, plural, one {# ヘルパー} other {# ヘルパー}}",

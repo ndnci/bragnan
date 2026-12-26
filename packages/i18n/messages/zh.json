@@ -5136,7 +5136,8 @@
       "learning": "从请求中学习",
       "teaching": "编写示例",
       "task": "留给Bragnan的任务",
-      "goal": "目标轮次"
+      "goal": "目标轮次",
+      "reading": "正在阅读文档"
     },
     "steps": "{count, plural, one {# 步骤} other {# 步骤}}",
     "helpers": "{count, plural, one {# 个助手} other {# 个助手}}",

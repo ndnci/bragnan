@@ -5136,7 +5136,8 @@
       "learning": "Learning from a request",
       "teaching": "Writing examples",
       "task": "Task left to Bragnan",
-      "goal": "Turn of a goal"
+      "goal": "Turn of a goal",
+      "reading": "Reading a document"
     },
     "steps": "{count, plural, one {# step} other {# steps}}",
     "helpers": "{count, plural, one {# helper} other {# helpers}}",

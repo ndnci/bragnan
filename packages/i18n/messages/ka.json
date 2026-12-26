@@ -5136,7 +5136,8 @@
       "learning": "სწავლა მოთხოვნიდან",
       "teaching": "მაგალითების წერა",
       "task": "Bragnan-ისთვის მინდობილი დავალება",
-      "goal": "მიზნის ნაბიჯი"
+      "goal": "მიზნის ნაბიჯი",
+      "reading": "დოკუმენტის კითხვა"
     },
     "steps": "{count, plural, one {# ნაბიჯი} other {# ნაბიჯი}}",
     "helpers": "{count, plural, one {# დამხმარე} other {# დამხმარე}}",

@@ -5136,7 +5136,8 @@
       "learning": "Leren van een verzoek",
       "teaching": "Voorbeelden schrijven",
       "task": "Taak overgelaten aan Bragnan",
-      "goal": "Beurt van een doel"
+      "goal": "Beurt van een doel",
+      "reading": "Een document lezen"
     },
     "steps": "{count, plural, one {# stap} other {# stappen}}",
     "helpers": "{count, plural, one {# helper} other {# helpers}}",

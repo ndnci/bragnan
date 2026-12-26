@@ -5136,7 +5136,8 @@
       "learning": "요청에서 학습",
       "teaching": "예제 작성 중",
       "task": "Bragnan에게 맡겨진 작업",
-      "goal": "목표의 차례"
+      "goal": "목표의 차례",
+      "reading": "문서를 읽습니다"
     },
     "steps": "{count, plural, one {# 단계} other {# 단계}}",
     "helpers": "{count, plural, one {# 도우미} other {# 도우미}}",

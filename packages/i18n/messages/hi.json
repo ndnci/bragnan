@@ -5136,7 +5136,8 @@
       "learning": "एक अनुरोध से सीखना",
       "teaching": "उदाहरण लिखना",
       "task": "Bragnan को सौंपा गया कार्य",
-      "goal": "एक लक्ष्य का चक्कर"
+      "goal": "एक लक्ष्य का चक्कर",
+      "reading": "एक दस्तावेज़ पढ़ना"
     },
     "steps": "{count, plural, one {# चरण} other {# चरण}}",
     "helpers": "{count, plural, one {# सहायक} other {# सहायक}}",

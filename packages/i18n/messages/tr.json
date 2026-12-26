@@ -5136,7 +5136,8 @@
       "learning": "Bir istekten öğrenme",
       "teaching": "Örnek yazma",
       "task": "Bragnan'a bırakılan görev",
-      "goal": "Bir hedefin turu"
+      "goal": "Bir hedefin turu",
+      "reading": "Bir belge okuma"
     },
     "steps": "{count, plural, one {# adım} other {# adım}}",
     "helpers": "{count, plural, one {# yardımcı} other {# yardımcı}}",

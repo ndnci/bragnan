@@ -5136,7 +5136,8 @@
       "learning": "Oppiminen pyynnöstä",
       "teaching": "Esimerkkien kirjoittaminen",
       "task": "Tehtävä jätetty Bragnanille",
-      "goal": "Tavoitteen kierros"
+      "goal": "Tavoitteen kierros",
+      "reading": "Dokumentin lukeminen"
     },
     "steps": "{count, plural, one {# vaihe} other {# vaihetta}}",
     "helpers": "{count, plural, one {# apuri} other {# apuria}}",

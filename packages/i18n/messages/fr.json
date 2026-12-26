@@ -5136,7 +5136,8 @@
       "learning": "Apprendre d’une demande",
       "teaching": "Rédaction d’exemples",
       "task": "Tâche laissée à Bragnan",
-      "goal": "Tour d’un objectif"
+      "goal": "Tour d’un objectif",
+      "reading": "Lecture d’un document"
     },
     "steps": "{count, plural, one {# étape} other {# étapes}}",
     "helpers": "{count, plural, one {# assistant} other {# assistants}}",

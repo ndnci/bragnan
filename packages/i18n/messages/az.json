@@ -5136,7 +5136,8 @@
       "learning": "Sorğudan öyrənmə",
       "teaching": "Nümunələr yazılır",
       "task": "Bragnana buraxılmış tapşırıq",
-      "goal": "Məqsədin dönüşü"
+      "goal": "Məqsədin dönüşü",
+      "reading": "Sənədin oxunması"
     },
     "steps": "{count, plural, one {# addım} other {# addım}}",
     "helpers": "{count, plural, one {# köməkçi} other {# köməkçi}}",

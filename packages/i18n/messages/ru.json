@@ -5136,7 +5136,8 @@
       "learning": "Обучение на основе запроса",
       "teaching": "Написание примеров",
       "task": "Задача, оставленная Bragnan",
-      "goal": "Ход цели"
+      "goal": "Ход цели",
+      "reading": "Чтение документа"
     },
     "steps": "{count, plural, one {# шаг} few {# шага} many {# шагов} other {# шага}}",
     "helpers": "{count, plural, one {# помощник} few {# помощника} many {# помощников} other {# помощника}}",

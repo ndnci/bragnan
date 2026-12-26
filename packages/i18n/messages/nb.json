@@ -5136,7 +5136,8 @@
       "learning": "Læring fra en forespørsel",
       "teaching": "Skriver eksempler",
       "task": "Oppgave overlatt til Bragnan",
-      "goal": "Omgang av et mål"
+      "goal": "Omgang av et mål",
+      "reading": "Leser et dokument"
     },
     "steps": "{count, plural, one {# trinn} other {# trinn}}",
     "helpers": "{count, plural, one {# hjelper} other {# hjelpere}}",

@@ -5136,7 +5136,8 @@
       "learning": "Навчання із запиту",
       "teaching": "Написання прикладів",
       "task": "Завдання, залишене Bragnan",
-      "goal": "Крок до мети"
+      "goal": "Крок до мети",
+      "reading": "Читання документа"
     },
     "steps": "{count, plural, one {# крок} few {# кроки} many {# кроків} other {# кроків}}",
     "helpers": "{count, plural, one {# помічник} few {# помічники} many {# помічників} other {# помічників}}",

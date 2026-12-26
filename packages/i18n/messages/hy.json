@@ -5136,7 +5136,8 @@
       "learning": "Սովորում հարցումից",
       "teaching": "Օրինակներ գրել",
       "task": "Առաջադրանքը թողնվել է Bragnan-ին",
-      "goal": "Նպատակի քայլ"
+      "goal": "Նպատակի քայլ",
+      "reading": "Փաստաթուղթ կարդալը"
     },
     "steps": "{count, plural, one {# քայլ} other {# քայլ}}",
     "helpers": "{count, plural, one {# օգնական} other {# օգնական}}",

@@ -5136,7 +5136,8 @@
       "learning": "التعلم من طلب",
       "teaching": "كتابة الأمثلة",
       "task": "مهمة متروكة لـ Bragnan",
-      "goal": "دور لهدف"
+      "goal": "دور لهدف",
+      "reading": "قراءة مستند"
     },
     "steps": "{count, plural, zero {# خطوة} one {# خطوة} two {# خطوتان} few {# خطوات} many {# خطوة} other {# خطوات}}",
     "helpers": "{count, plural, zero {# مساعد} one {# مساعد} two {# مساعدان} few {# مساعدين} many {# مساعد} other {# مساعدين}}",
