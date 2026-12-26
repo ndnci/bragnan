@@ -137,7 +137,9 @@ function Drawn({ url, title, text, image, player }: MediaView & { player: Player
         )}
         {elsewhere}
       </div>
-      {player && !playing && <p className="m-0 mt-2 text-xs text-muted">{t("before", { name, play: t("play") })}</p>}
+      {player && !playing && (
+        <p className="m-0 mt-2 text-xs text-muted">{t("before", { name, play: t("play") })}</p>
+      )}
     </section>
   );
 }

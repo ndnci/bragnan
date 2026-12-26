@@ -98,7 +98,7 @@
       "id": "read_scans",
       "name": "Reading scans and photos",
       "about": "Scanned pages and photos of text are read by a model that sees pictures",
-      "group": "work",
+      "group": "work"
     },
     {
       "id": "outside_media",
