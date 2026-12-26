@@ -15,7 +15,7 @@ use std::future::Future;
 use std::pin::Pin;
 
 use bragnan_core::error::{Error, ErrorKind};
-use bragnan_db::{Db, Scope, db_err, sqlx};
+use bragnan_db::{Db, Scope, Tx, db_err, sqlx};
 use bragnan_notify::{New, Priority};
 use bragnan_views::Shows;
 use serde_json::{Value, json};
