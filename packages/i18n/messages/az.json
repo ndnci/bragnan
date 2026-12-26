@@ -12350,6 +12350,8 @@
   },
   "message": {
     "options": "Bu mesaj üçün seçimlər",
+    "whole": "Bütün mesajı gör",
+    "yours": "Sizin sorğunuz",
     "delete": "Sil",
     "sure": "Bu sorğunu silmək istəyirsiniz?",
     "about": "Mesajınız, onun cavabı və addımları tamamilə silinir. Onun yaratdıqları, məsələn fayllar və ya tapşırıqlar, və mənim ondan xatırladıqlarım qalır.",

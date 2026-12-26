@@ -12350,6 +12350,8 @@
   },
   "message": {
     "options": "Bu mesaj için seçenekler",
+    "whole": "Mesajın tamamını gör",
+    "yours": "Talebiniz",
     "delete": "Sil",
     "sure": "Bu istek silinsin mi?",
     "about": "Mesajınız, yanıtı ve adımları kalıcı olarak silinir. Oluşturduğu dosyalar veya görevler gibi şeyler ve bundan hatırladıklarım kalır.",

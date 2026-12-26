@@ -12350,6 +12350,8 @@
   },
   "message": {
     "options": "Alternativ för detta meddelande",
+    "whole": "Se hela meddelandet",
+    "yours": "Din förfrågan",
     "delete": "Radera",
     "sure": "Radera denna förfrågan?",
     "about": "Ditt meddelande, dess svar och dess steg raderas permanent. Vad det skapade, såsom filer eller uppgifter, och vad jag minns från det finns kvar.",

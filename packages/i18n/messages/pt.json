@@ -12350,6 +12350,8 @@
   },
   "message": {
     "options": "Opções para esta mensagem",
+    "whole": "Ver a mensagem completa",
+    "yours": "Seu pedido",
     "delete": "Eliminar",
     "sure": "Eliminar este pedido?",
     "about": "A sua mensagem, a resposta e as etapas são eliminadas permanentemente. O que o pedido criou, como ficheiros ou tarefas, e o que me lembro dele permanecem.",

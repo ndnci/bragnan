@@ -12350,6 +12350,8 @@
   },
   "message": {
     "options": "Options for this message",
+    "whole": "See the whole message",
+    "yours": "Your request",
     "delete": "Delete",
     "sure": "Delete this request?",
     "about": "Your message, its answer and its steps are deleted for good. What it made, such as files or tasks, and what I remember from it stay.",

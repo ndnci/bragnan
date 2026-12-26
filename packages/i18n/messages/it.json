@@ -12350,6 +12350,8 @@
   },
   "message": {
     "options": "Opzioni per questo messaggio",
+    "whole": "Vedi il messaggio completo",
+    "yours": "La tua richiesta",
     "delete": "Elimina",
     "sure": "Eliminare questa richiesta?",
     "about": "Il tuo messaggio, la sua risposta e i suoi passaggi vengono eliminati definitivamente. Ciò che ha creato, come file o attività, e ciò che ricordo da esso rimangono.",

@@ -20,6 +20,10 @@ its Conventional Commits.
 - Every warning and error is now shown the same way, on a background of its own with its mark, in the web app and on the phone, instead of
   a small line of coloured text. On the phone, an error while forgetting a memory was shown in green, as if it had worked.
 
+### Chat apps
+- **Matrix: a room that somebody else joined is no longer read.** After a third person joined a room linked to your Bragnan, what they wrote
+  there could be taken for yours. Bragnan now asks who is in the room each time a message arrives.
+
 ### Models that end
 - **Bragnan sees by itself that a model is about to stop.** It reads the list of each of your services again every day. The lists where
   you choose a model say “Its service stops it on…”, and Bragnan no longer picks such a model by itself.
@@ -79,6 +83,9 @@ its Conventional Commits.
 ### Your requests
 - **A past request opens at once, with its answer.** It no longer goes through its steps again as if it were being done, and going back to
   one you have just read is immediate.
+- **A long message is read in full**: press the message, or **See the whole message** in its “…” menu, also in the phone app.
+- **The map of a request can be read.** It goes from left to right, or from top to bottom on a phone, each step has its icon, its tool and
+  its state, and it opens on the first steps instead of shrinking all of them.
 - On a phone, the “…” menu of a message is under it, and the message has the whole width.
 - Sentences dictated with Safari are no longer stuck together (“two adultsAnd for lunch”).
 - In an answer, the name of a fact is no longer cut into pieces of a few letters on a narrow screen.
