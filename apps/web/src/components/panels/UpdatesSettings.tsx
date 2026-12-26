@@ -3,16 +3,15 @@
 import { Alert, Button, Loader, PasswordInput, Switch, TextInput } from "@mantine/core";
 import {
   IconAlertTriangle,
-  IconCircleCheck,
   IconClockCheck,
-  IconExternalLink,
   IconInfoCircle,
   IconListDetails,
   IconRefresh,
   IconRocket,
 } from "@tabler/icons-react";
-import { useFormatter, useLocale, useTranslations } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Notice } from "@/components/Notice";
 import { Command } from "@/components/Copy";
 import { DisabledReason, GuideLink, InfoBadge, SubmitButton } from "@/components/Explain";
 import { FormActions, FormModal } from "@/components/FormModal";
@@ -33,10 +32,11 @@ import {
   type Updates,
 } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
-import { ReleaseNotes } from "@/lib/releaseNotes";
 import { RunningJob, useServerBusy } from "./server/RunningJob";
 import { ServerJobModal } from "./server/ServerJob";
 import { InstallCountCard } from "./InstallCount";
+import { AllVersions } from "./updates/AllVersions";
+import { ReleaseReader } from "./updates/ReleaseReader";
 import { OptionCard } from "./OptionsSettings";
 import { Card, PanelSkeleton, useNotify } from "./ui";
 
@@ -155,6 +155,7 @@ export function UpdatesSettings() {
                 )}
               </div>
             )}
+            <AllVersions />
           </div>
         )}
       </Card>
@@ -208,12 +209,7 @@ function ByItself({ auto, onPlatform }: { auto: Updates["auto"]; onPlatform: boo
           {said}
         </p>
       )}
-      {auto.failed && (
-        <p className="m-0 flex items-start gap-2">
-          <IconAlertTriangle size={16} className="mt-0.5 shrink-0 text-warn" aria-hidden="true" />
-          {t("failed", { version: auto.failed })}
-        </p>
-      )}
+      {auto.failed && <Notice tone="warn">{t("failed", { version: auto.failed })}</Notice>}
     </div>
   );
 }
@@ -249,12 +245,7 @@ function VersionCard({
     changelog: <Changelog release={release} />,
     about: (
       <div className="flex flex-col gap-2 text-sm">
-        {release.breaking && (
-          <p className="m-0 flex items-start gap-2 rounded-xl border border-line bg-surface p-3">
-            <IconAlertTriangle size={16} className="mt-0.5 shrink-0 text-warn" aria-hidden="true" />
-            {t("breaking")}
-          </p>
-        )}
+        {release.breaking && <Notice tone="warn">{t("breaking")}</Notice>}
         <p className="m-0">{rollbackText(t, release, current)}</p>
       </div>
     ),
@@ -285,9 +276,7 @@ function rollbackText(t: ReturnType<typeof useTranslations<"updates">>, release:
 /** What a version changes, in a window of its own: the list stays short however many there are. */
 function Changelog({ release }: { release: Release }) {
   const t = useTranslations("updates");
-  const locale = useLocale();
   const [open, setOpen] = useState(false);
-  const notes = release.notes[locale] ?? release.notes.en ?? Object.values(release.notes)[0];
   return (
     <>
       <Button
@@ -299,30 +288,7 @@ function Changelog({ release }: { release: Release }) {
       >
         {t("changelog")}
       </Button>
-      <FormModal
-        opened={open}
-        onClose={() => setOpen(false)}
-        title={t("whatsNew", { version: release.version })}
-        size="lg"
-      >
-        <div className="flex flex-col gap-4">
-          {notes ? <ReleaseNotes notes={notes} /> : <p className="m-0 text-sm text-muted">{t("noNotes")}</p>}
-          {release.url && (
-            <Button
-              component="a"
-              href={release.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              size="xs"
-              variant="default"
-              className="self-start"
-              rightSection={<IconExternalLink size={14} />}
-            >
-              {t("fullNotes")}
-            </Button>
-          )}
-        </div>
-      </FormModal>
+      <ReleaseReader release={open ? release : null} onClose={() => setOpen(false)} />
     </>
   );
 }
@@ -438,22 +404,18 @@ function PlatformUpdate({
     >
       <p className="m-0 text-sm">{t("intro", { platform: name })}</p>
       {change?.kind === "update" && change.target === release.version && (
-        <p className="m-0 flex items-start gap-2 text-sm" role="status">
+        <div role="status" className="text-sm">
           {running ? (
-            <Loader size={14} />
+            <p className="m-0 flex items-center gap-2">
+              <Loader size={14} />
+              {t("running", { version: change.target })}
+            </p>
           ) : change.state === "succeeded" ? (
-            <IconCircleCheck size={16} className="mt-0.5 shrink-0 text-ok" aria-hidden="true" />
+            <Notice tone="ok">{t("succeeded", { version: change.target })}</Notice>
           ) : (
-            <IconAlertTriangle size={16} className="mt-0.5 shrink-0 text-warn" aria-hidden="true" />
+            <Notice>{change.error ? tc(`errors.fields.platform_${change.error}`) : t("failed")}</Notice>
           )}
-          {running
-            ? t("running", { version: change.target })
-            : change.state === "succeeded"
-              ? t("succeeded", { version: change.target })
-              : change.error
-                ? tc(`errors.fields.platform_${change.error}`)
-                : t("failed")}
-        </p>
+        </div>
       )}
       {about}
       <FormModal
@@ -536,12 +498,7 @@ function PlatformCard({ platform }: { platform: PlatformSettings }) {
         </>
       }
     >
-      {c?.last_test_error && (
-        <p className="m-0 flex items-start gap-2 text-sm">
-          <IconAlertTriangle size={16} className="mt-0.5 shrink-0 text-warn" aria-hidden="true" />
-          {tc(`errors.fields.platform_${c.last_test_error}`)}
-        </p>
-      )}
+      {c?.last_test_error && <Notice>{tc(`errors.fields.platform_${c.last_test_error}`)}</Notice>}
       <FormModal opened={open} onClose={() => setOpen(false)} title={t("connectTitle", { platform: name })}>
         <ConnectForm platform={platform} onDone={() => setOpen(false)} />
       </FormModal>

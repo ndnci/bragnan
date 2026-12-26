@@ -1,8 +1,8 @@
 "use client";
 
 import { Checkbox } from "@mantine/core";
-import { IconAlertTriangle } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
+import { Notice } from "@/components/Notice";
 import { useServer, type ServerAction, type ServerComponent } from "@/lib/api";
 import { ServerJobModal } from "./ServerJob";
 
@@ -54,12 +54,7 @@ function Before({ action, onChange }: { action: ServerAction; onChange: (a: Serv
         ) : (
           <p className="m-0">{t("parts.memory", { need: gib(need), free: gib(free) })}</p>
         )}
-        {need !== null && free < need && (
-          <p className="m-0 flex items-start gap-2">
-            <IconAlertTriangle size={16} className="mt-0.5 shrink-0 text-warn" aria-hidden="true" />
-            {t("parts.short")}
-          </p>
-        )}
+        {need !== null && free < need && <Notice tone="warn">{t("parts.short")}</Notice>}
       </div>
     );
   }

@@ -204,6 +204,7 @@ pub fn router(state: AppState) -> Router {
         )
         .route("/oauth/connections/{id}/check", post(routes::oauth::check))
         .route("/oauth/callback", get(routes::oauth::callback))
+        .route("/oauth/client.json", get(routes::oauth::client_document))
         // GitHub (ADR-0078).
         .route(
             "/admin/github",
@@ -246,6 +247,7 @@ pub fn router(state: AppState) -> Router {
         .route("/mcp/servers/{id}/sign-in", post(routes::mcp::sign_in_again))
         .route("/mcp/servers/{id}/check", post(routes::mcp::check))
         .route("/mcp/servers/{id}/accept", post(routes::mcp::accept))
+        .route("/mcp/servers/{id}/approve", post(routes::mcp::approve))
         .route(
             "/mcp",
             post(routes::mcp::endpoint)
@@ -304,6 +306,8 @@ pub fn router(state: AppState) -> Router {
             get(routes::python_apps::status).put(routes::python_apps::set),
         )
         .route("/admin/updates/check", post(routes::updates::check_now))
+        .route("/admin/updates/history", get(routes::updates::history))
+        .route("/admin/updates/notes", post(routes::updates::notes))
         .route(
             "/admin/updates/checks",
             axum::routing::put(routes::updates::set_checks),

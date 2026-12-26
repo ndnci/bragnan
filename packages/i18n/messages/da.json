@@ -1795,6 +1795,7 @@
       "private": "En privat samtale deles ikke: intet af den er ment til at blive.",
       "no_answer": "Der er endnu intet svar at dele.",
       "too_many_links": "Du har allerede mange links. Stop et, du ikke længere har brug for, først.",
+      "already_connected": "Denne server er allerede tilknyttet.",
       "computed": "Denne kolonne er beregnet: den kan ikke skrives.",
       "not_there": "Den findes ikke længere, eller du kan ikke se den.",
       "unknown_choice": "Dette er ikke en af kolonnens valgmuligheder.",
@@ -4453,6 +4454,15 @@
     "scanInfo": {
       "infected": "En malware-scanning markerede denne fil: den kan ikke åbnes, downloades eller deles.",
       "pending": "Filen bliver tjekket for malware."
+    },
+    "office": {
+      "sheets": "Ark",
+      "page": "Forhåndsvisning af {name}",
+      "rows": "De første {shown} linjer af {total} vises. Download filen for at se dem alle.",
+      "failed": "Denne fil kunne ikke vises her. Download den for at åbne den.",
+      "approximate": "Denne forhåndsvisning er tæt på filen, men ikke nøjagtig: skrifttyper og sideskift kan afvige i Word, Excel eller PowerPoint.",
+      "loading": "Læser filen…",
+      "empty": "Dette ark er tomt."
     }
   },
   "storage": {
@@ -5981,6 +5991,37 @@
       "needsManager": "Intet installerer sig selv på denne server: det kræver manageren, som denne installation ikke har.",
       "connectFirst": "Intet installerer sig selv endnu: tilknyt først Bragnan til sin platform.",
       "failed": "Bragnan {version} installerede ikke sig selv og forsøges ikke igen. Du kan stadig trykke på Opdater."
+    },
+    "notes": {
+      "original": "Original",
+      "translation": "Oversæt",
+      "translationAbout": "Din assistent oversætter disse noter til dit sprog med din model.",
+      "translationWorking": "Oversætter…",
+      "summary": "Opsummer",
+      "summaryAbout": "Din assistent fortæller, hvad der er vigtigt, på et par linjer med din model.",
+      "summaryWorking": "Opsummerer…",
+      "noModel": "Dette kræver en model: tilføj en i Min Bragnan, Modeller.",
+      "failed": "Noterne kunne ikke læses af assistenten",
+      "byBragnan": "Skrevet af din assistent ud fra projektets noter, som er reference."
+    },
+    "versions": {
+      "all": "Alle versioner ({count})",
+      "title": "Alle versioner",
+      "intro": "Hvad hver version af Bragnan ændrede. Tryk på en for at læse den.",
+      "none": "Listen kommer med næste kontrol for nye versioner.",
+      "current": "Installeret",
+      "newer": "Tilgængelig",
+      "beta": "Beta",
+      "ran": "installeret her den {day}",
+      "pages": {
+        "first": "Første side",
+        "previous": "Forrige side",
+        "next": "Næste side",
+        "last": "Sidste side"
+      },
+      "currentInfo": "Den version, som denne server kører nu.",
+      "newerInfo": "Nyere end den version, som denne server kører: du kan installere den.",
+      "betaInfo": "En tidligt udgivet version, der skal afprøves, før alle får den."
     }
   },
   "installCount": {
@@ -8049,7 +8090,9 @@
       "required": "Denne server beder dig om at logge ind. Du vil blive sendt til dens loginside og komme tilbage hertil.",
       "button": "Log ind",
       "again": "Log ind igen",
-      "needed": "Denne server har brug for, at du logger ind."
+      "needed": "Denne server har brug for, at du logger ind.",
+      "offered": "Denne server fungerer uden en konto. Log ind for at bruge værktøjer, der kræver en, såsom dem om din egen konto.",
+      "later": "Senere"
     },
     "kind": "Servertype",
     "kindHttp": "Adresse",
@@ -8092,7 +8135,18 @@
     "programInfo": "Denne server er et program, der kører her, i sandkassen, i stedet for en adresse på nettet.",
     "internetInfo": "Dette program kan nå de sider administratoren tillader.",
     "envMax": "Et program kan højst have {$programVariables} variabler.",
-    "networkOff": "En administrator slukkede for internetadgang for programmer."
+    "networkOff": "En administrator slukkede for internetadgang for programmer.",
+    "proposed": {
+      "title": "Venter på din beslutning",
+      "intro": "Din assistent foreslår disse servere. Intet sendes til dem, før du opretter forbindelse.",
+      "connect": "Opret forbindelse",
+      "decline": "Afvis",
+      "connected": "{name} er tilsluttet",
+      "declined": "Denne server blev afvist eller fjernet siden da.",
+      "open": "Åbn",
+      "outside": "Din assistent har lige læst noget udefra, f.eks. en webside. Sørg for, at dette er tjenestens egen adresse, før du opretter forbindelse.",
+      "token": "Adgangstoken for {name}"
+    }
   },
   "oauth": {
     "title": "Forbundne konti",
@@ -8830,6 +8884,7 @@
       "thinking": "Sådan ræsonnerede den",
       "steps": "{count, plural, one {# trin} other {# trin}}",
       "stepFailed": "mislykkedes",
+      "stepFailedInfo": "Dette trin svarede med en fejl.",
       "stepCut": "For langt til at vise det hele: det originale arkiv har resten.",
       "attachmentAt": "Denne fil var på {path}. Den blev ikke importeret.",
       "attachmentMissing": "Kun filens navn er i arkivet."
@@ -10567,6 +10622,7 @@
       "mail_send": "Send en e-mail",
       "read_file": "Læs en fil i Filer",
       "write_file": "Skriv en tekstfil i Filer",
+      "write_office_file": "Skriv en Word-, Excel- eller PowerPoint-fil",
       "recall": "Søg i hukommelsen",
       "remember": "Husk noget",
       "run_code": "Kør kode",
@@ -10599,6 +10655,11 @@
       "api_connect": "Foreslå et API at tilslutte",
       "api_update": "Ændr et tilsluttet API",
       "api_remove": "Fjern et tilsluttet API",
+      "list_mcp_servers": "List MCP-servere",
+      "connect_mcp_server": "Foreslå en MCP-server at oprette forbindelse til",
+      "update_mcp_server": "Ændr en MCP-server",
+      "check_mcp_server": "Kontrollér en MCP-server",
+      "remove_mcp_server": "Fjern en MCP-server",
       "workshop_files": "Værkstedets filer",
       "workshop_install": "Installer software i værkstedet",
       "workshop_manage": "Administrer værkstedet",
@@ -10700,6 +10761,7 @@
       "mail_send": "Sender en e-mail fra din konto, efter du har godkendt den.",
       "read_file": "Læser teksten i en af dine filer.",
       "write_file": "Skriver en tekstfil i dine Filer eller ændrer en.",
+      "write_office_file": "Skriver en Word-, Excel- eller PowerPoint-fil i dine Filer.",
       "recall": "Søger i hvad den husker og dine dokumenter.",
       "remember": "Gemmer en kendsgerning, en præference eller en beslutning om dig eller personer, du kender.",
       "run_code": "Kører et kort program for at beregne eller konvertere, isoleret og offline.",
@@ -10732,6 +10794,11 @@
       "api_connect": "Forbereder forbindelsen til en ny tjeneste, så du kan godkende.",
       "api_update": "Omdøber en forbindelse, slår den til eller fra, eller foreslår en anden adresse til den.",
       "api_remove": "Glemmer en tjeneste, du har tilsluttet.",
+      "list_mcp_servers": "Angiver, hvilke MCP-servere der er tilsluttet, og om hver enkelt fungerer.",
+      "connect_mcp_server": "Forbereder forbindelsen med en tjeneste, der taler MCP, så du kan godkende den.",
+      "update_mcp_server": "Omdøber en MCP-server eller slår den til eller fra.",
+      "check_mcp_server": "Når en MCP-server igen og angiver, om den fungerer.",
+      "remove_mcp_server": "Glemmer en MCP-server, du har oprettet forbindelse til.",
       "workshop_files": "Kopierer filer mellem dine Filer og dit værksted.",
       "workshop_install": "Installerer software i dit værksted, hvor det bliver.",
       "workshop_manage": "Viser, hvad der er installeret i dit værksted, afinstallerer, gemmer det eller sætter det tilbage.",
@@ -10833,6 +10900,7 @@
       "mail_send": "Sender en ny e-mail eller et svar fra en af dine e-mail-konti. Du ser hver besked og godkender den, før den sendes.",
       "read_file": "Læser teksten i en fil, der er vedhæftet din besked eller gemt i dine Filer, i flere dele når den er lang: tekstfiler og teksten i PDF-, Word-, Excel- og PowerPoint-filer samt e-mails, udtrukket på denne server i en separat proces. Scanninger og fotos af tekst (PNG, JPEG, WebP) har ingen tekst at udtrække: en model, der ser billeder, en af dine, skriver ned, hvad de siger, {$scanPages} sider højst, medmindre administratoren har slået det fra.",
       "write_file": "Skriver en tekstfil i dine Filer (noter, Markdown, kode, CSV, indstillinger) eller ændrer en, der er der, helt eller i nogle passager. Hver ændring er en ny version: den forrige bevares, og du kan gå tilbage til den i Filer. Den ændrer aldrig en fil, du har delt via et link, en i papirkurven eller en, der er ændret, siden den blev læst. Ikke til PDF, kontordokumenter eller billeder.",
+      "write_office_file": "Skriver et Word-dokument, en Excel-projektmappe eller en PowerPoint-præsentation i dine Filer på denne server: intet sendes nogen steder. Dets diagrammer og formler kan ændres bagefter. Det bruger kun billeder fra dine Filer og afviser formler, der ville nå en hjemmeside, en anden fil eller et program. Det skriver kun igen en fil, det selv har skrevet, som en ny version: en af dine bliver aldrig overskrevet.",
       "recall": "Søger i det, den husker om dig og de dokumenter, du har givet den, for at svare med det, du allerede har fortalt den. Hvert resultat kommer med sin kilde.",
       "remember": "Gemmer en varig kendsgerning, præference, beslutning eller måde at gøre ting på, om dig eller personer du kender. En ny værdi erstatter den gamle, f.eks. en ny by. Adgangskoder, kortnumre og andre hemmeligheder gemmes aldrig her, og du kan rette eller slette alt i Hukommelse.",
       "run_code": "Kører et kort program (Python, Node.js eller Bash) for at beregne, konvertere eller analysere data. Det er isoleret: intet internet, ingen adgang til dine filer undtagen dem, der gives til det, og intet gemmes bagefter.",
@@ -10865,6 +10933,11 @@
       "api_connect": "Noterer adressen på en tjeneste og hvordan du logger ind på den, og overlader derefter beslutningen til dig i Mine Bragnan, API'er. Intet kontaktes og ingen nøgle bruges, før du godkender. Du vælger nøglen selv; assistenten spørger aldrig efter den i samtalen.",
       "api_update": "Omdøber en forbindelse, slår den fra eller til igen, eller noterer hvad tjenesten kan gøre. En anden adresse, en anden måde at logge ind på eller retten til at ændre ting er kun et forslag: det venter på dig i Mine Bragnan, API'er.",
       "api_remove": "Fjerner forbindelsen til en tjeneste, efter at have spurgt dig. Nøglen bliver i din boks, og intet slettes på selve tjenesten.",
+      "list_mcp_servers": "Viser de MCP-servere, du har oprettet forbindelse til, om hver enkelt fungerer, og hvor mange af dens værktøjer assistenten har. Den kontakter ingen af dem.",
+      "connect_mcp_server": "Noterer adressen på en server og hvorfor den ville hjælpe, og overlader derefter beslutningen til dig, under svaret eller i Min Bragnan, MCP-servere. Intet sendes dertil, før du opretter forbindelse. Du logger ind på tjenesten selv eller indtaster dens token selv; assistenten ser det aldrig.",
+      "update_mcp_server": "Omdøber en server, du har oprettet forbindelse til, eller slår den fra eller til igen. Den kan ikke ændre dens adresse, dens token eller hvilke af dens værktøjer der bruges.",
+      "check_mcp_server": "Når en server, du har oprettet forbindelse til, med det login, du gav den, og noterer, om den fungerer. Hvis serveren ændrede sine værktøjer, venter de nye på, at du accepterer dem.",
+      "remove_mcp_server": "Fjerner en server, du har oprettet forbindelse til, efter at have spurgt dig, med dens token eller login. Intet slettes på selve tjenesten.",
       "workshop_files": "Kopierer en af dine filer ind i dit værksted, så softwaren der kan arbejde på den, gemmer et resultat fra værkstedet i dine Filer, eller viser, hvad der er i værkstedet. Dine Filer åbnes aldrig for værkstedet som helhed: hver fil kopieres efter navn, op til {$workshopCopyMb} MB. Den spørger dig ikke først.",
       "workshop_install": "Installerer værktøjer og biblioteker fra PyPI (Python), npm (Node.js) eller conda-forge (programmer som ffmpeg eller pandoc) i dit værksted, hvor de bliver til næste gang. Den spørger dig først med de præcise navne: alle kan udgive en pakke på disse steder. Intet installeres på serveren selv, intet kører som dens administrator, og installationen når kun disse steder. Værkstedet gemmes før, så du kan gå tilbage.",
       "workshop_manage": "Viser, hvad der er installeret i dit værksted og den plads, det tager, afinstallerer software og gemmer værkstedet (de seneste tre bevares) uden at spørge. At sætte det tilbage, som det var, spørger dig først: hvad der er gjort der siden, går tabt. At tømme det spørger dig hver gang: alt i det slettes for altid, inklusive dets gemte kopier.",
@@ -11766,6 +11839,12 @@
         "about": "Scanninger og fotos af tekst har ingen tekst i filen: en model, der ser billeder, skriver ned, hvad de siger, side for side. Det er en model, hver person allerede har, på denne server eller hos en udbyder, og den tæller med i deres forbrugsgrænser.",
         "value_on": "Til: scanninger og fotos læses",
         "value_off": "Fra: kun dokumenter, der indeholder tekst, læses"
+      },
+      "feature_office_files": {
+        "name": "Word-, Excel- og PowerPoint-filer",
+        "about": "Bragnan skriver Word-dokumenter, Excel-projektmapper og PowerPoint-præsentationer i Filerne hos den person, der spørger, på denne server og uden sandkassen. Slået fra forbliver de allerede skrevne, og de vises stadig i Filer.",
+        "value_on": "Til: folk kan bede om dem",
+        "value_off": "Fra: Bragnan skriver kun tekstfiler"
       },
       "home_layout": {
         "name": "Arrangement af startskærmen",

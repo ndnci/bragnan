@@ -4772,6 +4772,98 @@
         }
       }
     },
+    "/api/v1/admin/updates/history": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Every version published, with what each changed and whether it ran here, ten at a time.",
+        "operationId": "listVersions",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "description": "From 1.",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VersionsPage"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/updates/notes": {
+      "post": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Has the assistant translate the notes of a version, or sum them up: a request of its own, private, without a tool,\nthat knows nothing of the person. The notes are those of the signed list. Follow it, stop it and pay for it as for\nany other; it is in no list, and deleted like private requests are.",
+        "operationId": "readReleaseNotes",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReleaseNotesRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreatedRun"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/admin/users": {
       "get": {
         "tags": [
@@ -16229,6 +16321,83 @@
         }
       }
     },
+    "/api/v1/mcp/servers/{id}/approve": {
+      "post": {
+        "tags": [
+          "mcp"
+        ],
+        "summary": "Connects a server the assistant proposed: reached now for the first time, then kept with its tools. One\nthat asks to sign in answers `sign_in_required` (field `url`): the sign-in approves it.",
+        "operationId": "approveMcpServer",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/McpServerApproval"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/McpServer"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/mcp/servers/{id}/check": {
       "post": {
         "tags": [
@@ -20588,6 +20757,36 @@
         "responses": {
           "303": {
             "description": "Back into the web app"
+          }
+        }
+      }
+    },
+    "/api/v1/oauth/client.json": {
+      "get": {
+        "tags": [
+          "oauth"
+        ],
+        "summary": "The document that describes this instance to the services that read it instead of registering it (MCP\nauthorization, client ID metadata documents). Public, and it holds no secret.",
+        "operationId": "oauthClientDocument",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The instance has no https address",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
           }
         }
       }
@@ -48319,6 +48518,23 @@
           }
         }
       },
+      "McpProposal": {
+        "type": "object",
+        "required": [
+          "reason",
+          "outside"
+        ],
+        "properties": {
+          "outside": {
+            "type": "boolean",
+            "description": "The request had read a page, a message or a file from outside before it proposed this server."
+          },
+          "reason": {
+            "type": "string",
+            "description": "What the assistant says it is for."
+          }
+        }
+      },
       "McpServer": {
         "type": "object",
         "required": [
@@ -48333,6 +48549,7 @@
           "tools",
           "status",
           "oauth",
+          "sign_in_offered",
           "created_at"
         ],
         "properties": {
@@ -48395,6 +48612,17 @@
             },
             "description": "Different tools found by the last check, waiting for review."
           },
+          "proposal": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/McpProposal",
+                "description": "The assistant proposes this server: it is off and was never contacted, until the person decides."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "protocol_version": {
             "type": [
               "string",
@@ -48413,13 +48641,17 @@
               "null"
             ]
           },
+          "sign_in_offered": {
+            "type": "boolean",
+            "description": "It works without an account and offers a sign-in, which more of its tools need."
+          },
           "slug": {
             "type": "string",
             "description": "Prefix of its tools for the agent: `mcp_<slug>_…`."
           },
           "status": {
             "type": "string",
-            "description": "`ok`, `review`, `sign_in` (waiting for the first sign-in) or the code of the last failure\n(`unauthorized`: a new sign-in or token is needed)."
+            "description": "`ok`, `review`, `sign_in` (waiting for the first sign-in), `proposed` or the code of the last failure\n(`unauthorized`: a new sign-in or token is needed)."
           },
           "tools": {
             "type": "array",
@@ -48437,6 +48669,18 @@
               "string",
               "null"
             ]
+          }
+        }
+      },
+      "McpServerApproval": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Sent to the server as `Authorization: Bearer …`, for one that asks for a token."
           }
         }
       },
@@ -53121,6 +53365,31 @@
           }
         }
       },
+      "PublishedVersion": {
+        "type": "object",
+        "description": "One version of the signed list, and what it is here.",
+        "required": [
+          "release",
+          "state"
+        ],
+        "properties": {
+          "first_ran_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "The first time it ran here, when Bragnan was already writing it down."
+          },
+          "release": {
+            "$ref": "#/components/schemas/Release"
+          },
+          "state": {
+            "type": "string",
+            "description": "`current` runs here, `newer` comes after it, `older` came before."
+          }
+        }
+      },
       "PurchaseAttempt": {
         "type": "object",
         "description": "One purchase attempt as the person sees it.",
@@ -54219,6 +54488,30 @@
           },
           "url": {
             "type": "string"
+          }
+        }
+      },
+      "ReleaseNotesAs": {
+        "type": "string",
+        "description": "What is wanted of the notes.",
+        "enum": [
+          "translation",
+          "summary"
+        ]
+      },
+      "ReleaseNotesRequest": {
+        "type": "object",
+        "required": [
+          "version",
+          "wanted"
+        ],
+        "properties": {
+          "version": {
+            "type": "string"
+          },
+          "wanted": {
+            "$ref": "#/components/schemas/ReleaseNotesAs",
+            "description": "What is wanted of its notes, in the language of the person's app."
           }
         }
       },
@@ -63139,6 +63432,36 @@
           },
           "name": {
             "type": "string"
+          }
+        }
+      },
+      "VersionsPage": {
+        "type": "object",
+        "required": [
+          "versions",
+          "page",
+          "pages",
+          "total"
+        ],
+        "properties": {
+          "page": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "pages": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "versions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PublishedVersion"
+            },
+            "description": "Newest first."
           }
         }
       },

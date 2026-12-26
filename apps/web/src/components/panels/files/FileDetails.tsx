@@ -15,6 +15,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useFormatter, useNow, useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import { confirmAction } from "@/components/Confirm";
+import { Notice } from "@/components/Notice";
 import {
   fileContentUrl,
   fileKeys,
@@ -37,7 +38,8 @@ import { CopyLine } from "../../CopyLine";
 import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, PanelSkeleton, useNotify, ListSkeleton } from "../ui";
 import { canEditText, FileEditor, useWhyNotEditable } from "./FileEditor";
-import { folderPaths, formatBytes, previewKind } from "./format";
+import { folderPaths, formatBytes, officeKind, previewKind } from "./format";
+import { OfficePreview } from "./OfficePreview";
 import { SceneView } from "../../scene/SceneView";
 import { FileBadges, FileIcon } from "./Rows";
 import { Select } from "../../Select";
@@ -119,9 +121,7 @@ function Preview({ file: f }: { file: FileEntry }) {
       aria-label={t("preview")}
     >
       {f.scan_status === "infected" ? (
-        <p className="m-0 p-6 text-center text-sm text-red-500">
-          {t("scan.quarantined", { detail: f.scan_detail ?? "" })}
-        </p>
+        <Notice className="m-6">{t("scan.quarantined", { detail: f.scan_detail ?? "" })}</Notice>
       ) : kind === "image" ? (
         // eslint-disable-next-line @next/next/no-img-element -- served by the API, not optimizable
         <img src={src} alt={f.name} className="max-h-[420px] max-w-full object-contain" />
@@ -135,6 +135,8 @@ function Preview({ file: f }: { file: FileEntry }) {
         </div>
       ) : kind === "pdf" ? (
         <iframe src={src} title={f.name} className="h-[480px] w-full border-0" />
+      ) : kind === "office" ? (
+        <OfficePreview src={src} name={f.name} kind={officeKind(f.mime)!} />
       ) : kind === "text" ? (
         <pre
           className="m-0 max-h-[420px] w-full self-start overflow-auto p-4 text-xs whitespace-pre-wrap"

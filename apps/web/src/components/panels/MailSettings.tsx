@@ -6,6 +6,7 @@ import { ApiError } from "@bragnan/sdk";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { confirmAction } from "@/components/Confirm";
+import { Notice } from "@/components/Notice";
 import {
   goToSignIn,
   useCreateMailAccount,
@@ -104,13 +105,13 @@ function AccountRow({ account: a, onEdit }: { account: MailAccount; onEdit: () =
           {a.checked_at && ` · ${t("checked", { date: ago(a.checked_at) })}`}
         </small>
         {!ok && (
-          <small className="block text-[11px] text-red-600">
+          <Notice className="mt-1.5">
             {needsSignIn
               ? t("status.needsSignIn")
               : a.status === "unknown"
                 ? t("status.unknown")
                 : (serverError(a.status) ?? t("status.failed"))}
-          </small>
+          </Notice>
         )}
       </div>
       <InfoBadge

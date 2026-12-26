@@ -140,6 +140,7 @@ export function firstSection(panel: SectionsPanelId): string {
 const SECTION_VIEWS: Record<string, readonly string[]> = {
   general: ["layouts", "layouts-phone"],
   import: ["ssh", "conversations"],
+  updates: ["versions"],
 };
 
 function tasksList(query: URLSearchParams): { list?: string } {
