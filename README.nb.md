@@ -124,12 +124,13 @@ Chatbox. Det du har blir sikkerhetskopiert rett før, en import kan angres, og a
 bevares, kryptert, til du sletter det. [Veiledningen](docs/guide/import-from-another-assistant.md) forklarer hvordan du får filen
 fra hver enkelt, og hva noen av dem utelater fra den.
 
-<!-- from 06c2e9ef8575 -->
+<!-- from 85b9b405cda5 -->
 ## Hva den gjør
 
 - **Hukommelse du kan se.** Det den lærer, arkiveres under emner og prosjekter, med kilden. Du retter det, eksporterer det eller får den til å glemme; privatmodus hindrer den i å lære.
 - **Arbeid, med godkjenning.** Oppgaver med en tavle og en kalender, automatiseringer etter en tidsplan, ved hendelser eller på signerte webhooks, e-postkontoer, filer med versjoner, delingslenker og en editor for tekst og kode. Alt som har en effekt utenfor (sende, slette, bruke penger) venter på din beslutning.
 - **Dine egne tabeller.** Jobbsøknader, potensielle kunder, lager, utgifter: kolonnene du velger, vist som en tabell, kort, en kalender eller et diagram. Assistenten og dine automatiseringer fyller dem, teller i dem og legger aldri til det samme to ganger. CSV- og Excel-filer, og eksporter fra Notion og Airtable, kommer inn.
+- **Fra et opptak til notater.** Legg ved et møte eller en talemelding: det som sies, skrives ned med tidsstempler, deretter oppsummeres, med det som ble bestemt og oppgavene som skal gjøres.
 - **Enhver modell, ekte budsjetter.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, gatewayer som OpenRouter og Vercel AI Gateway, et dusin verter med åpne modeller, enhver OpenAI-kompatibel server, eller Ollama. Fallback mellom modeller, priser du setter, og forbruksgrenser sjekket i databasen før hvert kall.
 - **Modeller du trener selv.** En liten modell på en av dine tabeller, som først sier om den gjør det bedre enn et gjett; en språkmodell lært én oppgave fra eksempler du har rettet; en robot som lærer å gå i en simulering. Alle tre fra en skjerm, eller ved å spørre.
 - **Eller modeller på din egen maskinvare.** Med en knapp laster en administrator ned modeller som kjører på serveren: tekst, bilder, video, musikk, tale. Hver sier om maskinen din kan kjøre den. Valgfritt, og fraværende til du spør.
@@ -142,7 +143,7 @@ fra hver enkelt, og hva noen av dem utelater fra den.
 - **Den lærer av sitt arbeid.** Etter en vanskelig forespørsel beholder den det som fungerte som en ferdighet og retter ferdigheten som førte den på villspor. Endringer brukes selv eller venter på deg, som du velger, og enhver tidligere tekst kan settes tilbake.
 - **Dyp forskning, innenfor et budsjett.** Den søker på nettet og i vitenskapelige artikler, leser PDF- og kontordokumenter, sender hjelpere side om side og rapporterer underveis; hver forespørsel kan ha sitt eget budsjett og tid, endret mens den kjører. Vitenskapssett (data, R, CAD, kjemi, biologi…) gir verkstedet dens verktøyene til et felt.
 - **Roller og autonomi.** Roller sier hva hver person kan gjøre og bruke; tre moduser, fra forsiktig til fri, setter hvor mye assistenten kan gjøre uten å spørre, og alt forblir justerbart.
-- **Overalt du er.** Nettappen, en telefonapp, en nettleserutvidelse og en kommando for terminalen din, paret direkte til instansen din; 22 chatteapper, fra Telegram, WhatsApp, Signal, Slack, Teams og Matrix til IRC, XMPP, LINE, Zalo, Feishu og DingTalk; varsler i ntfy, Gotify, Pushover eller en signert webhook av deg; tale i nettleseren eller på serveren. På 22 språk, fra engelsk til arabisk, kinesisk og ukrainsk.
+- **Overalt du er.** Nettappen, en telefonapp, en nettleserutvidelse og en kommando for terminalen din, paret direkte til instansen din; det du deler med den fra hvilken som helst app på telefonen din; 22 chat-apper, fra Telegram, WhatsApp, Signal, Slack, Teams og Matrix til IRC, XMPP, LINE, Zalo, Feishu og DingTalk; varsler i ntfy, Gotify, Pushover eller en signert webhook av deg; tale i nettleseren eller på serveren. På 22 språk, fra engelsk til arabisk, kinesisk og ukrainsk.
 - **Bygget for å kjøres.** Et helsesenter, statistikk, Prometheus-metrikker, signerte oppdateringsvarsler, krypterte sikkerhetskopier og trygge gjenopprettinger.
 
 <!-- from c2e7f31b28db -->
@@ -216,7 +217,7 @@ flowchart LR
 Installasjonsprogrammet skriver `.env` ved siden av `compose.yml` med tilfeldige hemmeligheter og adressen du oppga.
 Alt annet er valgfritt og kan legges til der senere: OpenID Connect for enkel pålogging, kodesandkassen, tale, ClamAV, Telegram. Hver innstilling er beskrevet i [`.env.example`](.env.example); hemmeligheter kan også gis som filer (`*_FILE`). Modellleverandører, utgående e-post, budsjetter, lagring, personer og tillatelser settes i appen av en administrator.
 
-<!-- from ef17385cf844 -->
+<!-- from d6f550361e9b -->
 ## API og kommandolinje
 
 Alt appen gjør går gjennom et dokumentert HTTP API under `/api/v1`; hver instans serverer
@@ -226,9 +227,10 @@ OpenAPI-dokumentet sitt på `/api/openapi.json`. Personlige API-nøkler lar skri
 curl -fsS -H "Authorization: Bearer $BRAGNAN_TOKEN" https://bragnan.example.org/api/v1/me
 ```
 
-På datamaskinen din åpner [en app](docs/guide/desktop.md) for Linux, Windows og macOS Bragnan din i et eget vindu, med
+På datamaskinen din åpner [en app](docs/guide/desktop.md) for Linux, Windows og macOS Bragnan i et eget vindu, med
 sine varsler og en snarvei fra ethvert program. Assistenten din kan også [arbeide på din egen
-datamaskin](docs/guide/computers.md), i mappene og med programmene du velger der, og ingen andre steder.
+datamaskin](docs/guide/computers.md), i mappene og med programmene du velger der, og ingen andre steder, og [i din
+egen nettleser](docs/guide/browser.md), på nettstedene du tillater én etter én.
 
 Fra en terminal på datamaskinen din snakker `bragnan` med assistenten din, sender den det en pipe gir, svarer på
 spørsmålene dens, og når filene, oppgavene og innstillingene dine:
@@ -239,10 +241,10 @@ journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
 
 Se [Bragnan i en terminal](docs/guide/terminal.md).
 
-Den typede TypeScript-klienten er i [`packages/sdk`](packages/sdk). `bragnan`-kommandoen inne i
+Den typede TypeScript-klienten ligger i [`packages/sdk`](packages/sdk). `bragnan`-kommandoen inne i
 API-containeren er en annen, og dekker det en operatør trenger: `doctor`, migreringer, oppsettslenker, kontoer,
 bakgrunnsjobber, nøkkelrotasjon. Se [API-et](docs/reference/api.md) og
-[bragnan-kommandoen](docs/operations/cli.md).
+[Kommandoen bragnan](docs/operations/cli.md).
 
 <!-- from a399e0c7781b -->
 ## Feilsøking

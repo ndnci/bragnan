@@ -124,42 +124,27 @@ Chatbox. O que tem é copiado para segurança antes, uma importação pode ser d
 é mantido, encriptado, até o eliminar. O [guia](docs/guide/import-from-another-assistant.md) diz como obter o ficheiro
 de cada um, e o que alguns deles deixam de fora.
 
-<!-- from 06c2e9ef8575 -->
+<!-- from 85b9b405cda5 -->
 ## O que faz
 
 - **Memória que se vê.** O que aprende é arquivado em tópicos e projetos, com a origem.  
   Corrige‑se, exporta‑se ou faz‑se esquecer; o modo privado impede que aprenda.
-
 - **Trabalho, com aprovação.** Tarefas com um quadro e um calendário, automações agendadas, em eventos ou em webhooks assinados, contas de correio, ficheiros com versões, links de partilha e um editor de texto e código. Qualquer coisa com efeito externo (enviar, eliminar, gastar) aguarda a sua decisão.
-
 - **Tabelas próprias.** Candidaturas, potenciais clientes, stock, despesas: as colunas que escolhe, apresentadas como tabela, cartões, calendário ou gráfico. O assistente e as suas automações preenchem‑nas, contam nelas e nunca adicionam a mesma coisa duas vezes. Ficheiros CSV e Excel, e exportações do Notion e Airtable, entram.
-
+- **De uma gravação às suas notas.** Anexe uma reunião ou uma nota de voz: o que é dito é escrito com os seus momentos, depois resumido, com o que foi decidido e as tarefas a fazer.
 - **Qualquer modelo, orçamentos reais.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, gateways como OpenRouter e Vercel AI Gateway, uma dúzia de servidores de modelos abertos, qualquer servidor compatível com OpenAI, ou Ollama. Fallbacks entre modelos, preços que define e limites de gastos verificados na base de dados antes de cada chamada.
-
 - **Modelos que treina por si próprio.** Um modelo pequeno numa das suas tabelas, que diz primeiro se é melhor que uma suposição; um modelo de linguagem ensinado a realizar uma tarefa a partir de exemplos que corrigiu; um robô que aprende a andar numa simulação. Todos os três a partir de um ecrã, ou através de um pedido.
-
 - **Ou modelos no seu próprio hardware.** Com um botão, um administrador transfere modelos que correm no servidor: texto, imagens, vídeo, música, voz. Cada um diz se a sua máquina o pode executar. Opcional, e ausente até pedir.
-
 - **Cada passo visível.** Cada pedido é uma execução cujos passos são transmitidos em direto e ficam em Atividade, como um mapa ou uma linha cronológica, com o modelo, tokens e custo de cada um.
-
 - **Um cofre.** Logins, chaves de API, notas e códigos de uso único, encriptados com a chave da instância, usados pelo assistente através de um intermediário que nunca lhe mostra o segredo.
-
 - **Uma sandbox e um browser.** O código corre em contentores isolados; o browser também corre lá, e pode assumir o controlo a partir de uma vista em direto para iniciar sessão.
-
 - **Aplicações e MCP.** Aplicações WebAssembly assinadas com permissões e registos revistos, um SDK Rust, aplicações que o assistente escreve e testa para si, e servidores MCP sobre HTTP ou stdio.
-
 - **Respostas que pode ver e usar.** Dispostas num cartão, com gráficos, tabelas, mapas e diagramas, e controlos deslizantes, formulários e opções que respondem com um toque. Uma peça, um robô ou um movimento simulado é mostrado em 3D, para rodar e reproduzir. Pergunte várias coisas ao mesmo tempo: cada tópico tem o seu cartão ao lado da esfera.
-
 - **Conhece‑se a si próprio.** Pergunte o que o Bragnan pode fazer: ele diz o que está pronto, o que está desligado e como obtê‑lo, e as suas respostas ligam para os ecrãs da aplicação. Os administradores mudam as definições perguntando.
-
 - **Aprende com o seu trabalho.** Após um pedido difícil, guarda o que funcionou como competência e corrige a competência que o levou ao erro. As alterações aplicam‑se por si ou aguardam por si, como escolhe, e qualquer texto anterior pode ser reposto.
-
 - **Investigação aprofundada, dentro de um orçamento.** Procura na web e em artigos científicos, lê PDF e documentos de office, envia ajudantes em paralelo e reporta durante o processo; cada pedido pode ter o seu próprio orçamento e tempo, alterados enquanto decorre. Kits de ciência (dados, R, CAD, química, biologia…) fornecem à sua oficina as ferramentas de uma área.
-
 - **Funções e autonomia.** As funções dizem o que cada pessoa pode fazer e gastar; três modos, de cuidadoso a livre, definem o quanto o assistente pode fazer sem perguntar, e tudo permanece ajustável.
-
-- **Em todo o lado onde está.** A aplicação web, uma aplicação para telemóvel, uma extensão de browser e um comando para o terminal, ligados diretamente à sua instância; 22 aplicações de chat, do Telegram, WhatsApp, Signal, Slack, Teams e Matrix ao IRC, XMPP, LINE, Zalo, Feishu e DingTalk; notificações no ntfy, Gotify, Pushover ou um webhook assinado seu; voz no browser ou no servidor. Em 22 idiomas, do inglês ao árabe, chinês e ucraniano.
-
+- **Em todo o lado onde está.** A aplicação web, uma aplicação para telemóvel, uma extensão de navegador e um comando para o seu terminal, emparelhados diretamente com a sua instância; o que partilha com ela a partir de qualquer aplicação do seu telemóvel; 22 aplicações de chat, desde Telegram, WhatsApp, Signal, Slack, Teams e Matrix até IRC, XMPP, LINE, Zalo, Feishu e DingTalk; notificações no ntfy, Gotify, Pushover ou um webhook assinado seu; voz no navegador ou no servidor. Em 22 idiomas, desde inglês até árabe, chinês e ucraniano.
 - **Construído para ser executado.** Um centro de saúde, estatísticas, métricas Prometheus, notificações de atualização assinadas, cópias de segurança encriptadas e restauros seguros.
 
 <!-- from c2e7f31b28db -->
@@ -239,18 +224,18 @@ Tudo o resto é opcional e pode ser adicionado lá posteriormente: OpenID Connec
 descrita em [`.env.example`](.env.example); os segredos também podem ser fornecidos como ficheiros (`*_FILE`). Os fornecedores
 de modelos, o correio eletrónico de saída, os orçamentos, o armazenamento, as pessoas e as permissões são definidos na aplicação, por um administrador.
 
-<!-- from ef17385cf844 -->
+<!-- from d6f550361e9b -->
 ## API e linha de comandos
 
-Tudo o que a aplicação faz passa por uma API HTTP documentada em `/api/v1`; cada instância disponibiliza o seu documento OpenAPI em `/api/openapi.json`. Os tokens de API pessoais permitem que os scripts ajam em seu nome:
+Tudo o que a aplicação faz passa por uma API HTTP documentada em `/api/v1`; cada instância serve o seu documento OpenAPI em `/api/openapi.json`. Os tokens de API pessoais permitem que os scripts ajam em seu nome:
 
 ```sh
 curl -fsS -H "Authorization: Bearer $BRAGNAN_TOKEN" https://bragnan.example.org/api/v1/me
 ```
 
-No seu computador, [uma aplicação](docs/guide/desktop.md) para Linux, Windows e macOS abre o seu Bragnan numa janela própria, com as suas notificações e um atalho a partir de qualquer programa. O seu assistente também pode [trabalhar no seu próprio computador](docs/guide/computers.md), nas pastas e com os programas que escolher ali, e em mais nenhum lado.
+No seu computador, [uma aplicação](docs/guide/desktop.md) para Linux, Windows e macOS abre o seu Bragnan numa janela própria, com as suas notificações e um atalho a partir de qualquer programa. O seu assistente também pode [trabalhar no seu próprio computador](docs/guide/computers.md), nas pastas e com os programas que escolhe ali, e em mais nenhum lado, e [no seu próprio navegador](docs/guide/browser.md), nos sites que permite um a um.
 
-A partir de um terminal do seu computador, o `bragnan` comunica com o seu assistente, envia-lhe o que um pipe fornece, responde às suas perguntas e acede aos seus ficheiros, tarefas e definições:
+A partir de um terminal do seu computador, o `bragnan` fala com o seu assistente, envia-lhe o que um pipe fornece, responde às suas perguntas, e acede aos seus ficheiros, tarefas e definições:
 
 ```sh
 journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
@@ -258,7 +243,7 @@ journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
 
 Consulte [Bragnan num terminal](docs/guide/terminal.md).
 
-O cliente TypeScript com tipos está em [`packages/sdk`](packages/sdk). O comando `bragnan` dentro do contentor da API é outro, e cobre o que um operador precisa: `doctor`, migrações, links de configuração, contas, tarefas em segundo plano, rotação de chaves. Consulte [A API](docs/reference/api.md) e [O comando bragnan](docs/operations/cli.md).
+O cliente TypeScript tipificado está em [`packages/sdk`](packages/sdk). O comando `bragnan` dentro do contentor da API é outro, e cobre o que um operador precisa: `doctor`, migrações, links de configuração, contas, tarefas em segundo plano, rotação de chaves. Consulte [A API](docs/reference/api.md) e [O comando bragnan](docs/operations/cli.md).
 
 <!-- from a399e0c7781b -->
 ## Resolução de Problemas

@@ -124,12 +124,13 @@ Chatbox. Ce que vous avez est sauvegardé juste avant, une importation peut êtr
 est conservée, chiffrée, jusqu’à ce que vous la supprimiez. Le [guide](docs/guide/import-from-another-assistant.md) explique comment obtenir le fichier
 depuis chacun d’eux, et ce que certains omettent.
 
-<!-- from 06c2e9ef8575 -->
+<!-- from 85b9b405cda5 -->
 ## Ce qu’il fait
 
 - **Une mémoire que vous voyez.** Ce qu’il apprend est classé par sujets et projets, avec la source. Vous le corrigez, l’exportez ou le faites oublier ; le mode privé l’empêche d’apprendre.
 - **Du travail, avec approbation.** Des tâches avec un tableau et un calendrier, des automatisations planifiées, sur événements ou sur webhooks signés, des comptes e-mail, des fichiers avec versions, des liens de partage et un éditeur de texte et de code. Tout ce qui a un effet à l’extérieur (envoi, suppression, dépense) attend votre décision.
 - **Vos propres tableaux.** Candidatures, prospects, stock, dépenses : les colonnes que vous choisissez, affichées en tableau, cartes, calendrier ou graphique. L’assistant et vos automatisations les remplissent, y comptent et n’ajoutent jamais deux fois la même chose. Les fichiers CSV et Excel, ainsi que les exports de Notion et Airtable, s’importent.
+- **D’un enregistrement à ses notes.** Joignez une réunion ou un mémo vocal : ce qui est dit est retranscrit avec ses horodatages, puis résumé, avec ce qui a été décidé et les tâches à faire.
 - **N’importe quel modèle, de vrais budgets.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, des passerelles comme OpenRouter et Vercel AI Gateway, une douzaine d’hébergeurs de modèles ouverts, n’importe quel serveur compatible OpenAI, ou Ollama. Des bascules entre modèles, des prix que vous fixez, et des limites de dépenses vérifiées dans la base de données avant chaque appel.
 - **Des modèles que vous entraînez vous-même.** Un petit modèle sur l’un de vos tableaux, qui dit d’abord s’il fait mieux qu’une supposition ; un modèle de langage formé à une tâche à partir d’exemples que vous avez corrigés ; un robot qui apprend à marcher dans une simulation. Les trois depuis un écran, ou en demandant.
 - **Ou des modèles sur votre propre matériel.** D’un bouton, un administrateur télécharge des modèles qui tournent sur le serveur : texte, images, vidéo, musique, parole. Chacun dit si votre machine peut le faire tourner. Optionnel, et absent jusqu’à ce que vous le demandiez.
@@ -142,7 +143,7 @@ depuis chacun d’eux, et ce que certains omettent.
 - **Il apprend de son travail.** Après une demande difficile, il garde ce qui a fonctionné comme un skill et corrige le skill qui l’a mené dans l’erreur. Les changements s’appliquent seuls ou attendent votre accord, comme vous le choisissez, et tout texte antérieur peut être rétabli.
 - **Recherche approfondie, dans un budget.** Il cherche sur le web et dans les articles scientifiques, lit des PDF et des documents bureautiques, envoie des assistants en parallèle et rend compte en cours de route ; chaque demande peut avoir son propre budget et son propre temps, modifiables pendant l’exécution. Des kits scientifiques (données, R, CAO, chimie, biologie…) donnent à son atelier les outils d’un domaine.
 - **Rôles et autonomie.** Les rôles définissent ce que chaque personne peut faire et dépenser ; trois modes, de prudent à libre, fixent à quel point l’assistant peut agir sans demander, et tout reste ajustable.
-- **Partout où vous êtes.** L’app web, une app téléphone, une extension de navigateur et une commande pour votre terminal, appairées directement à votre instance ; 22 apps de chat, de Telegram, WhatsApp, Signal, Slack, Teams et Matrix à IRC, XMPP, LINE, Zalo, Feishu et DingTalk ; des notifications dans ntfy, Gotify, Pushover ou un webhook signé de votre côté ; la voix dans le navigateur ou sur le serveur. En 22 langues, de l’anglais à l’arabe, au chinois et à l’ukrainien.
+- **Partout où vous êtes.** L’app web, une app téléphone, une extension navigateur et une commande pour votre terminal, appairés directement à votre instance ; ce que vous partagez avec elle depuis n’importe quelle app de votre téléphone ; 22 apps de chat, de Telegram, WhatsApp, Signal, Slack, Teams et Matrix à IRC, XMPP, LINE, Zalo, Feishu et DingTalk ; des notifications dans ntfy, Gotify, Pushover ou un webhook signé à vous ; la voix dans le navigateur ou sur le serveur. En 22 langues, de l’anglais à l’arabe, au chinois et à l’ukrainien.
 - **Conçu pour être exécuté.** Un centre de santé, des statistiques, des métriques Prometheus, des avis de mise à jour signés, des sauvegardes chiffrées et des restaurations sûres.
 
 <!-- from c2e7f31b28db -->
@@ -218,18 +219,18 @@ Tout le reste est optionnel et peut y être ajouté plus tard : OpenID Connect p
 décrit dans [`.env.example`](.env.example) ; les secrets peuvent également être fournis sous forme de fichiers (`*_FILE`). Les fournisseurs
 de modèles, les e-mails sortants, les budgets, le stockage, les personnes et les permissions sont définis dans l’application, par un administrateur.
 
-<!-- from ef17385cf844 -->
+<!-- from d6f550361e9b -->
 ## API et ligne de commande
 
-Tout ce que fait l’app passe par une API HTTP documentée sous `/api/v1` ; chaque instance sert son document OpenAPI à `/api/openapi.json`. Les jetons API personnels permettent aux scripts d’agir en votre nom :
+Tout ce que fait l’app passe par une API HTTP documentée sous `/api/v1` ; chaque instance sert son document OpenAPI à `/api/openapi.json`. Des jetons API personnels permettent aux scripts d’agir en votre nom :
 
 ```sh
 curl -fsS -H "Authorization: Bearer $BRAGNAN_TOKEN" https://bragnan.example.org/api/v1/me
 ```
 
-Sur votre ordinateur, [une app](docs/guide/desktop.md) pour Linux, Windows et macOS ouvre votre Bragnan dans sa propre fenêtre, avec ses notifications et un raccourci depuis n’importe quel programme. Votre assistant peut aussi [travailler sur votre propre ordinateur](docs/guide/computers.md), dans les dossiers et avec les programmes que vous y choisissez, et nulle part ailleurs.
+Sur votre ordinateur, [une app](docs/guide/desktop.md) pour Linux, Windows et macOS ouvre votre Bragnan dans sa propre fenêtre, avec ses notifications et un raccourci depuis n’importe quel programme. Votre assistant peut aussi [travailler sur votre propre ordinateur](docs/guide/computers.md), dans les dossiers et avec les programmes que vous y choisissez, et nulle part ailleurs, et [dans votre propre navigateur](docs/guide/browser.md), sur les sites que vous autorisez un par un.
 
-Depuis un terminal de votre ordinateur, `bragnan` parle à votre assistant, lui envoie ce qu’un pipe lui donne, répond à ses questions, et accède à vos fichiers, tâches et réglages :
+Depuis un terminal de votre ordinateur, `bragnan` dialogue avec votre assistant, lui envoie ce qu’un pipe lui fournit, répond à ses questions, et accède à vos fichiers, tâches et réglages :
 
 ```sh
 journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
@@ -237,7 +238,7 @@ journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
 
 Voir [Bragnan dans un terminal](docs/guide/terminal.md).
 
-Le client TypeScript typé se trouve dans [`packages/sdk`](packages/sdk). La commande `bragnan` à l’intérieur du conteneur API en est une autre, et couvre ce dont un opérateur a besoin : `doctor`, migrations, liens de configuration, comptes, tâches d’arrière-plan, rotation de clés. Voir [L’API](docs/reference/api.md) et [La commande bragnan](docs/operations/cli.md).
+Le client TypeScript typé se trouve dans [`packages/sdk`](packages/sdk). La commande `bragnan` à l’intérieur du conteneur API en est une autre, et couvre ce dont un opérateur a besoin : `doctor`, migrations, liens de configuration, comptes, tâches d’arrière-plan, rotation des clés. Voir [L’API](docs/reference/api.md) et [La commande bragnan](docs/operations/cli.md).
 
 <!-- from a399e0c7781b -->
 ## Dépannage
