@@ -12731,6 +12731,7 @@
       "sandbox_build_image": "Preparing a kit",
       "server_backup_nightly": "Starting the backup of the night",
       "server_disk": "Measuring what fills the disk",
+      "tables_import": "Importing a file into a table",
       "tasks_reminders": "Task reminders",
       "teaching_follow": "Following a small model that learns",
       "teaching_write": "Writing examples for a small model",

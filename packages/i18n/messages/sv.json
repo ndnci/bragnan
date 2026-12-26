@@ -12731,6 +12731,7 @@
       "sandbox_build_image": "Förbereder ett kit",
       "server_backup_nightly": "Startar nattens säkerhetskopiering",
       "server_disk": "Mäter vad som fyller disken",
+      "tables_import": "Importera en fil till en tabell",
       "tasks_reminders": "Uppgiftspåminnelser",
       "teaching_follow": "Följer en liten modell som lär sig",
       "teaching_write": "Skriver exempel för en liten modell",

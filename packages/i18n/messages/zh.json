@@ -12731,6 +12731,7 @@
       "sandbox_build_image": "准备工具包",
       "server_backup_nightly": "启动夜间备份",
       "server_disk": "测量磁盘占用情况",
+      "tables_import": "将文件导入到表中",
       "tasks_reminders": "任务提醒",
       "teaching_follow": "跟踪正在学习的小模型",
       "teaching_write": "为小模型编写示例",

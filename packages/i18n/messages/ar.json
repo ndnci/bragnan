@@ -12731,6 +12731,7 @@
       "sandbox_build_image": "تحضير مجموعة",
       "server_backup_nightly": "بدء النسخ الاحتياطي الليلي",
       "server_disk": "قياس ما يملأ القرص",
+      "tables_import": "استيراد ملف إلى جدول",
       "tasks_reminders": "تذكيرات المهام",
       "teaching_follow": "متابعة نموذج صغير يتعلم",
       "teaching_write": "كتابة أمثلة لنموذج صغير",
