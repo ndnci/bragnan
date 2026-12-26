@@ -81,6 +81,11 @@ struct Instance {
 }
 
 async fn instance() -> Instance {
+    instance_with(None).await
+}
+
+/// `assistant`: what the instance says of moving in with the help of the assistant.
+async fn instance_with(assistant: Option<&'static str>) -> Instance {
     let db = fresh_db().await;
     let storage = std::env::temp_dir().join(format!("bragnan-imports-{}", uuid::Uuid::now_v7()));
     std::fs::create_dir_all(&storage).unwrap();
@@ -90,6 +95,7 @@ async fn instance() -> Instance {
         "BRAGNAN_PUBLIC_URL" => Some("http://localhost:3000".into()),
         "DATABASE_URL" => Some("postgres://unused".into()),
         "BRAGNAN_STORAGE_DIR" => Some(storage_s.clone()),
+        "BRAGNAN_FEATURE_IMPORT_ASSISTANT" => assistant.map(str::to_owned),
         _ => None,
     })
     .expect("config");
@@ -461,4 +467,47 @@ async fn an_import_over_ssh_gives_a_restricted_key_and_stays_private() {
     )
     .await;
     assert_eq!(status, StatusCode::CONFLICT, "a cancelled import has no key left");
+}
+
+/// What the assistant does there is tested against a real SSH server in `bragnan-agent` (`tests/import_ssh.rs`).
+#[tokio::test]
+async fn the_assistant_takes_care_of_an_old_server_only_where_it_may() {
+    let wanted = json!({ "host": "127.0.0.1", "port": 1, "user": "ada", "folder": "openclaw",
+                         "mode": "assistant", "freedom": "ask" });
+    let make = |i: &Instance, body: &Value| req("POST", "/api/v1/imports/remote", &i.ada, body.clone());
+    let i = instance().await;
+    let (status, _, body) = call(&i.app, make(&i, &wanted)).await;
+    assert_eq!(status, StatusCode::CREATED, "{body}");
+    let r: Value = serde_json::from_str(&body).unwrap();
+    assert_eq!((&r["mode"], &r["freedom"]), (&json!("assistant"), &json!("ask")));
+    // Its key runs more than one command, and still opens nothing else.
+    let line = r["authorized_key"].as_str().unwrap();
+    assert!(
+        line.starts_with("restrict,expiry-time=\"") && !line.contains("command="),
+        "{line}"
+    );
+    let at = format!("/api/v1/imports/remote/{}/start", r["id"].as_str().unwrap());
+    let start = |who, text: &str| req("POST", &at, who, json!({ "host_key": "SHA256:x", "text": text }));
+
+    let (status, _, _) = call(&i.app, start(&i.bob, "Move me in")).await;
+    assert_eq!(status, StatusCode::NOT_FOUND, "another person's");
+    let long = "a".repeat(2_001);
+    for text in ["  ", long.as_str()] {
+        let (status, _, body) = call(&i.app, start(&i.ada, text)).await;
+        assert_eq!(status, StatusCode::UNPROCESSABLE_ENTITY, "{body}");
+    }
+    // 127.0.0.1 is not listed in BRAGNAN_IMPORT_SSH_PRIVATE_HOSTS: nothing is reached, and no conversation is left.
+    let (status, _, body) = call(&i.app, start(&i.ada, "Move me in")).await;
+    assert_eq!(status, StatusCode::UNPROCESSABLE_ENTITY, "{body}");
+    let (_, _, runs) = call(&i.app, get("/api/v1/runs/recent", &i.ada)).await;
+    assert_eq!(runs, "[]");
+
+    // Turned off: the simple way stays.
+    let off = instance_with(Some("off")).await;
+    let (status, _, _) = call(&off.app, make(&off, &wanted)).await;
+    assert_eq!(status, StatusCode::FORBIDDEN);
+    let mut simple = wanted.clone();
+    simple["mode"] = json!("simple");
+    let (status, _, body) = call(&off.app, make(&off, &simple)).await;
+    assert_eq!(status, StatusCode::CREATED, "{body}");
 }

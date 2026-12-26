@@ -58,6 +58,7 @@ pub mod memory;
 pub mod missing;
 pub mod model_choice;
 pub mod model_ends;
+pub mod moving;
 pub mod policy;
 pub mod private;
 pub mod proposals;

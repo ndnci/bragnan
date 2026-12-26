@@ -74,6 +74,17 @@ fn every_tool() -> Registry {
             },
         })
         .with_mail(Default::default())
+        .with_old_server(&bragnan_agent::imports::remote::Access {
+            stores: stores.clone(),
+            env: env(),
+            mode: bragnan_core::config::Mode::Production,
+            limits: bragnan_files::Limits {
+                default_quota: None,
+                scanning: false,
+            },
+            private_hosts: vec![],
+            max_upload: 1,
+        })
         .with_calendar(Default::default())
         .with_apis(Arc::default())
         .with_service_events(Default::default())
@@ -217,6 +228,7 @@ async fn what_every_critical_tool_puts_at_stake_was_decided() {
         ("drive_delete", Stake::Erase),
         ("my_browser_act", Stake::Person),
         ("my_browser_read", Stake::Person),
+        ("old_server_change", Stake::Person),
         ("request_feature", Stake::Person),
     ];
     use bragnan_agent::tools::Risk;

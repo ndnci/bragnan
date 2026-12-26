@@ -160,7 +160,8 @@ provider, or [local embeddings](../operations/local-embeddings.md) on the server
 Coming from OpenClaw, Hermes Agent, Claude, ChatGPT, Gemini, OpenBot or another assistant? **My Bragnan → Import** brings their
 instructions, memory, skills, conversations and the keys you choose, after a preview, then reads
 what you choose to learn from it like it learns from you. It can also fetch the folder itself from
-the server the other assistant runs on, over SSH, with a key made for that import only.
+the server the other assistant runs on, over SSH, with a key made for that import only. Or Bragnan does it all when you
+ask: it looks at that server, brings what it finds, checks that nothing is missing, and offers to pause the old assistant.
 ([Moving from another assistant](import-from-another-assistant.md))
 
 Everything you have is backed up just before an import, and whenever you ask: **My Bragnan → Backups** goes back

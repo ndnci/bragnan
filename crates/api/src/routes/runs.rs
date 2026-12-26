@@ -387,6 +387,7 @@ pub async fn create(
             arranging: None,
             notes: None,
             introduction: req.introduction,
+            moving: None,
         },
     )
     .await?;
