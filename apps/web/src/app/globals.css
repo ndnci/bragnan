@@ -957,6 +957,14 @@ body:has(.speech-line) .bar-shortcuts {
     align-self: flex-end;
   }
 }
+/* Files alone, or the part of a helper, which nobody wrote here: its menu, without an empty message. */
+.run-question[data-wordless] {
+  min-height: 22px;
+  background: none;
+}
+.run-question[data-wordless]::after {
+  content: none;
+}
 .speech-low {
   --tone: var(--accent);
   flex-shrink: 0;
