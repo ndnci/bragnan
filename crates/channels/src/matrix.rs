@@ -204,7 +204,7 @@ fn text_content(rich: &Rich) -> Value {
 }
 
 /// The messages of one joined room for the assistant; [`Matrix::is_private`] says whether they may be read.
-fn parse_room(room: &str, data: &Value, me: &str) -> Vec<Inbound> {
+pub fn parse_room(room: &str, data: &Value, me: &str) -> Vec<Inbound> {
     let mut out = Vec::new();
     for e in data["timeline"]["events"].as_array().into_iter().flatten() {
         let (Some(id), Some(sender)) = (e["event_id"].as_str(), e["sender"].as_str()) else {
