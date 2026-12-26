@@ -60,6 +60,7 @@ import { Card, Empty, PanelSkeleton, useNotify } from "../ui";
 import { NewLabel, NewList } from "./ListsManager";
 import { mantineColor, PriorityIcon, REPEATS, type Repeat, StatusIcon, STATUSES } from "./meta";
 import { TaskRow } from "./TaskRows";
+import { TaskWork, useBegunAlone } from "./TaskWork";
 import { MultiSelect, Select } from "../../Select";
 
 type Detail = Schemas["TaskDetail"];
@@ -143,6 +144,7 @@ function Editor({
     >
       {/* The fields start again from the saved task each time it changes; the sections below
           keep what is being typed in them (a subtask, a link) while the task is saved. */}
+      <TaskWork detail={d} />
       <Fields key={d.updated_at} detail={d} onOpen={onOpen} />
       <div className="grid grid-cols-1 gap-4 border-t border-line pt-4 md:grid-cols-2">
         <Subtasks detail={d} onOpen={onOpen} />
@@ -181,10 +183,19 @@ function Fields({ detail: d, onOpen }: { detail: Detail; onOpen: (id: string) =>
     listId: d.list_id ?? "",
     assignee: d.assignee_user_id ?? null,
     agent: d.assignee_agent,
+    start: d.alone?.start_on ?? (d.repeat ? "due" : "soon"),
     labelIds: d.label_ids,
     progress: d.progress,
   };
   const [v, setV] = useState(initial);
+  const alone = useBegunAlone();
+  /** Leaving it to Bragnan begins it, and when is still to be chosen. */
+  const mayStart =
+    alone &&
+    v.agent &&
+    (!d.assignee_agent || d.alone?.state === "waiting") &&
+    ["todo", "in_progress"].includes(v.status);
+  const start = v.dueDate ? v.start : "soon";
   const set = <K extends keyof typeof initial>(k: K, value: (typeof initial)[K]) =>
     setV((x) => ({ ...x, [k]: value }));
   /** What is being made from a list, with the name searched there. */
@@ -204,6 +215,8 @@ function Fields({ detail: d, onOpen }: { detail: Detail; onOpen: (id: string) =>
       list_id: d.parent_id ? undefined : v.listId || null,
       assignee_user_id: v.assignee,
       assignee_agent: v.agent,
+      // Said again only when it changes something: it would begin a finished task again.
+      start: mayStart && (!d.assignee_agent || v.start !== initial.start) ? start : undefined,
       label_ids: v.labelIds,
       progress: v.progress,
     };
@@ -423,7 +436,7 @@ function Fields({ detail: d, onOpen }: { detail: Detail; onOpen: (id: string) =>
             size="xs"
             color="accent"
             label={t("editor.agent")}
-            description={t("editor.agentHelp")}
+            description={alone ? t("editor.agentAloneHelp") : t("editor.agentHelp")}
             checked={v.agent}
             disabled={readOnly}
             data-reason-shown
@@ -439,6 +452,25 @@ function Fields({ detail: d, onOpen }: { detail: Detail; onOpen: (id: string) =>
               {t("editor.agentAsk")}
             </Button>
           </Tooltip>
+          {mayStart && (
+            <Select
+              className="basis-full"
+              size="xs"
+              label={t("editor.agentStart")}
+              description={v.dueDate ? t("editor.agentStartInfo") : t("editor.agentNeedsDate")}
+              data={(["soon", "due"] as const).map((s) => ({
+                value: s,
+                label: t(`editor.agentStarts.${s}.name`),
+                hint: t(`editor.agentStarts.${s}.about`),
+                disabled: s === "due" && !v.dueDate,
+              }))}
+              value={start}
+              allowDeselect={false}
+              disabled={readOnly}
+              data-reason-shown
+              onChange={(s) => set("start", s === "due" ? "due" : "soon")}
+            />
+          )}
         </div>
         {!readOnly && (
           <div className="flex flex-wrap justify-end gap-2">
@@ -895,6 +927,8 @@ function History({ id }: { id: string }) {
               "link_removed",
               "reminder_added",
               "repeated",
+              "left",
+              "stopped",
             ];
             const what = known.includes(e.kind) ? t(`history.kinds.${e.kind}`) : e.kind;
             const changes = e.kind === "updated" || e.kind === "status" ? Object.keys(e.data as object) : [];

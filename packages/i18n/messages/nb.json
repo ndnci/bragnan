@@ -1811,7 +1811,9 @@
       "too_many_pins": "Hjem-skjermen har så mange tabeller som den kan vise. Ta av en først.",
       "not_a_table": "Denne filen inneholder ingen tabell som kan leses. CSV, TSV, .xlsx og .zip fra en Notion-eksport kan.",
       "old_excel": "Dette er en gammel Excel-fil (.xls). Lagre den som .xlsx, og prøv igjen.",
-      "too_many_rows": "Dette arket har flere rader enn en tabell kan inneholde ({$tableRows})."
+      "too_many_rows": "Dette arket har flere rader enn en tabell kan inneholde ({$tableRows}).",
+      "feature_off": "Dette er slått av her. En administrator kan slå det på i Administrasjon, Funksjoner.",
+      "someone_else": "Denne oppgaven tilhører noen andre."
     },
     "payload_too_large": "Dette er større enn tillatt.",
     "demo": "Ikke en del av demoen: på din egen Bragnan fungerer dette."
@@ -2937,6 +2939,13 @@
       "offHere": "En administrator har slått dette av for alle."
     }
   },
+  "tasksAlone": {
+    "title": "Oppgaver overlatt til Bragnan",
+    "about": "Når du overlater en oppgave til Bragnan, gjør den den selv, så snart som mulig eller på forfallsdagen, og forteller deg når du kan lese resultatet. Du markerer selv oppgaven som utført.",
+    "label": "Gjør oppgavene jeg overlater til Bragnan",
+    "help": "Én om gangen, og høyst {$tasksAloneADay} i løpet av 24 timer. Hver er en forespørsel til modellen din og teller i budsjettet ditt; hva som trenger din godkjenning spør deg fortsatt. Når den er av, blir de bare merket «For Bragnan».",
+    "open": "Se oppgavene mine"
+  },
   "tasks": {
     "place": "Vis",
     "search": "Søk",
@@ -2980,6 +2989,47 @@
     "hasReminder": "Du har en påminnelse",
     "byAgent": "Lagt til av Bragnan",
     "assignedToAgent": "For Bragnan",
+    "alone": {
+      "label": "Hva Bragnan gjør med denne oppgaven",
+      "states": {
+        "marked": "For Bragnan",
+        "waiting": "Bragnan vil gjøre den",
+        "working": "Bragnan jobber med den",
+        "asking": "Trenger svar fra deg",
+        "review": "Til lesing",
+        "failed": "Ikke fullført",
+        "stopped": "Stoppet"
+      },
+      "about": {
+        "marked": "Denne oppgaven er bare merket: Bragnan starter den ikke av seg selv.",
+        "soon": "Bragnan begynner så snart den kan.",
+        "due": "Bragnan begynner på forfallsdagen.",
+        "blocked": "Bragnan begynner når oppgavene den venter på er gjort.",
+        "proposed": "Bragnan begynner når du godtar denne oppgaven.",
+        "working": "Bragnan gjør denne oppgaven. Du får beskjed når du kan lese resultatet.",
+        "asking": "Bragnan har et spørsmål, eller trenger din godkjenning, før den fortsetter.",
+        "review": "Bragnan er ferdig. Les resultatet, og marker deretter oppgaven som utført.",
+        "failed": "Noe stoppet Bragnan før slutten.",
+        "stopped": "Bragnan gjør ikke lenger denne oppgaven.",
+        "other": "Bragnan gjør denne oppgaven for {name}."
+      },
+      "why": {
+        "day_limit": "Den venter: {$tasksAloneADay} oppgaver ble allerede startet for deg de siste 24 timene.",
+        "budget": "Den venter: budsjettet ditt er brukt opp. Den begynner når det er mer igjen.",
+        "busy": "Den venter: så mange av dine forespørsler som tillatt er i gang.",
+        "changed": "En annen endret denne oppgaven etter at du overlot den til Bragnan. Les den på nytt før Bragnan begynner.",
+        "role": "Rollen din tillater ikke lenger at Bragnan jobber selvstendig."
+      },
+      "read": "Les resultatet",
+      "open": "Åpne forespørselen",
+      "answer": "Svar",
+      "stop": "Stopp",
+      "notNow": "Ikke gjør det",
+      "begin": "La Bragnan gjøre det",
+      "again": "Gjør det igjen",
+      "retry": "Prøv igjen",
+      "done": "Marker som utført"
+    },
     "proposals": {
       "title": "Foreslått av Bragnan",
       "intro": "Bragnan la merke til disse uten å bli spurt. De blir her til du godtar dem.",
@@ -3069,6 +3119,20 @@
       "addNamed": "Legg til «{name}»",
       "percent": "Fremdrift i prosent",
       "agentHelp": "Marker oppgaven «For Bragnan», slik at den finner den når du spør hva som er igjen. Ingenting starter av seg selv: spør den når du vil ha den utført.",
+      "agentAloneHelp": "Bragnan gjør denne oppgaven selv og forteller deg når du kan lese resultatet. Du markerer den selv som utført.",
+      "agentStart": "Når den begynner",
+      "agentStartInfo": "Én oppgave om gangen, når de den venter på er gjort.",
+      "agentStarts": {
+        "soon": {
+          "name": "Så snart som mulig",
+          "about": "Innen noen minutter, når ingenting annet blir gjort for deg"
+        },
+        "due": {
+          "name": "På forfallsdagen",
+          "about": "På sin tid, eller kl. {$taskMorning}:00 når den ikke har noen"
+        }
+      },
+      "agentNeedsDate": "Gi oppgaven en forfallsdato for å velge dagen.",
       "agentAsk": "Be den gjøre det nå",
       "agentAskHelp": "Forbereder forespørselen i chatten. Du leser den og sender den.",
       "agentRequest": "Arbeid med oppgaven min «{title}».",
@@ -3098,7 +3162,9 @@
         "link_added": "la til en lenke",
         "link_removed": "fjernet en lenke",
         "reminder_added": "satte en påminnelse",
-        "repeated": "la til den neste"
+        "repeated": "la til den neste",
+        "left": "overlot den til Bragnan",
+        "stopped": "stoppet Bragnan"
       },
       "fields": {
         "title": "tittel",
@@ -3688,7 +3754,9 @@
     "kinds": {
       "task": {
         "reminder": "Påminnelse",
-        "assigned": "Tildelt deg"
+        "assigned": "Tildelt deg",
+        "worked": "Resultat av en oppgave",
+        "unfinished": "Oppgave ikke fullført"
       },
       "models": {
         "ending": "En modell som avsluttes"
@@ -4031,6 +4099,7 @@
       "promptHelp": "Kjører som en melding fra deg, med dine tillatelser; sensitive handlinger spør fortsatt først.",
       "title": "Tittel",
       "titleHelp": "'{date}' blir datoen for kjøringen.",
+      "rowHelp": "Navnet på en kolonne i klammeparenteser, for eksempel '{Bedrift}', blir det raden sier der, i tittelen og i teksten.",
       "notes": "Notater",
       "body": "Melding",
       "priority": "Prioritet",
@@ -4758,7 +4827,8 @@
       "mcp": "En annen app (MCP)",
       "import": "Import",
       "learning": "Læring fra en forespørsel",
-      "teaching": "Skriver eksempler"
+      "teaching": "Skriver eksempler",
+      "task": "Oppgave overlatt til Bragnan"
     },
     "steps": "{count, plural, one {# trinn} other {# trinn}}",
     "helpers": "{count, plural, one {# hjelper} other {# hjelpere}}",
@@ -10813,6 +10883,7 @@
       "wait_for_request": "Vent på en annen forespørsel",
       "hand_over": "Overlat arbeid til en ny forespørsel",
       "delete_task": "Slett en oppgave",
+      "take_task": "Ta en oppgave for å gjøre den alene",
       "drive_delete": "Slett fra lagring på nett",
       "drive_list": "List opp lagring på nett",
       "drive_read": "Les en fil i lagring på nett",
@@ -10962,6 +11033,7 @@
       "wait_for_request": "Venter på at en annen av dine forespørsler skal avsluttes, og bruker deretter resultatet.",
       "hand_over": "Starter en ny forespørsel for et stykke arbeid, med sitt eget kort.",
       "delete_task": "Sletter en oppgave og dens underoppgaver for godt.",
+      "take_task": "Starter en av oppgavene dine av seg selv, etter at du godkjenner den.",
       "drive_delete": "Sletter en fil eller mappe i en stasjon; spør deg hver gang.",
       "drive_list": "Viser dine tilkoblede stasjoner og hva mappene deres inneholder.",
       "drive_read": "Leser teksten i en fil som er lagret i en stasjon.",
@@ -11111,6 +11183,7 @@
       "wait_for_request": "Pauser denne forespørselen til en annen av dine avsluttes, én time som standard og maksimalt ett døgn, og leser deretter svaret. Det koster ingenting i mellomtiden, og «Fortsett nå» avslutter ventingen. To forespørsler venter aldri på hverandre.",
       "hand_over": "Starter en annen av dine forespørsler for arbeid som står for seg selv, med modellen, dybden og hasten du valgte for denne. Den har sitt eget kort: du følger den, stopper den eller svarer på den som alle andre, og den spør deg om de samme tingene. En forespørsel overleverer maksimalt 5 arbeidsstykker, en overlevert forespørsel overleverer ingenting, og en med eget budsjett beholder sitt arbeid.",
       "delete_task": "Sletter en oppgave og dens underoppgaver for godt: de kan ikke hentes tilbake. Å merke en oppgave som kansellert beholder den i stedet.",
+      "take_task": "Tar en av oppgavene dine for å gjøre den av seg selv, så snart som mulig eller på forfallsdagen. Du godkjenner hver enkelt før den blir tatt. Hver er en forespørsel til modellen din og teller i budsjettet ditt; det som trenger din godkjenning underveis, spør deg fortsatt. Den markerer aldri oppgaven som fullført: du leser resultatet først. En automatisering, eller en oppgave som blir gjort alene, kan ikke ta en annen.",
       "drive_delete": "Sletter en fil eller en mappe på en tilkoblet stasjon. Google Drive, OneDrive og Dropbox beholder den i søpla; WebDAV, Nextcloud og S3 sletter den for godt. Den spør deg hver gang.",
       "drive_list": "Lister opp stasjonene du har koblet til (Google Drive, OneDrive, Dropbox, WebDAV eller Nextcloud, S3) og hva mappene deres inneholder: navn og størrelser, ikke innholdet i filene.",
       "drive_read": "Leser teksten i en fil som er lagret på en tilkoblet stasjon, i flere deler når den er lang. Bare tekstfiler (ren tekst, Markdown, CSV, JSON, kode), ikke bilder, PDF eller kontordokumenter.",
@@ -12142,6 +12215,12 @@
         "about": "Personer lager sine egne tabeller (applikasjoner, lager, kontakter…), med kolonnene de velger. Assistenten og automatiseringene deres fyller dem, og teller hva som er i dem. Å slå det av sletter ingenting.",
         "value_on": "På: alle har Tabeller i menyen",
         "value_off": "Av: tabellene beholdes, og ingen åpner dem"
+      },
+      "feature_tasks_alone": {
+        "name": "Oppgaver utført alene",
+        "about": "Assistenten starter av seg selv oppgavene folk overlater til den, én om gangen for hver person, og forteller dem når de kan lese resultatet.",
+        "value_on": "På: en oppgave overlatt til Bragnan blir gjort uten å spørre igjen",
+        "value_off": "Av: en oppgave kan bare merkes for Bragnan, og ingenting starter av seg selv"
       }
     },
     "amounts": {
@@ -13007,6 +13086,7 @@
       "server_backup_nightly": "Starter nattens sikkerhetskopi",
       "server_disk": "Måler hva som fyller disken",
       "tables_import": "Importere en fil til en tabell",
+      "tasks_alone": "Starter oppgavene som er overlatt til Bragnan",
       "tasks_reminders": "Oppgavepåminnelser",
       "teaching_follow": "Følger en liten modell som lærer",
       "teaching_write": "Skriver eksempler for en liten modell",

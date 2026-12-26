@@ -1811,7 +1811,9 @@
       "too_many_pins": "Ana ekran gösterebileceği kadar tabloya sahip. Önce birini kaldırın.",
       "not_a_table": "Bu dosya okunabilir bir tablo içermiyor. CSV, TSV, .xlsx ve Notion dışa aktarımının .zip dosyası olabilir.",
       "old_excel": "Bu eski bir Excel dosyası (.xls). .xlsx olarak kaydedin, ardından tekrar deneyin.",
-      "too_many_rows": "Bu sayfa, bir tablonun tutabileceğinden daha fazla satıra sahip ({$tableRows})."
+      "too_many_rows": "Bu sayfa, bir tablonun tutabileceğinden daha fazla satıra sahip ({$tableRows}).",
+      "feature_off": "Bu özellik burada kapalı. Bir yönetici, Yönetim, Özellikler bölümünden açabilir.",
+      "someone_else": "Bu görev başka birine ait."
     },
     "payload_too_large": "Bu, izin verilenden daha büyük.",
     "demo": "Demo'nun parçası değil: kendi Bragnan'ınızda bu çalışır."
@@ -2937,6 +2939,13 @@
       "offHere": "Bir yönetici bunu herkes için kapattı."
     }
   },
+  "tasksAlone": {
+    "title": "Bragnan'a bırakılan görevler",
+    "about": "Bir görevi Bragnan'a bıraktığınızda, mümkün olan en kısa sürede veya son teslim tarihinde kendi başına yapar ve sonucu ne zaman okuyabileceğinizi size bildirir. Görevi kendiniz tamamlanmış olarak işaretlersiniz.",
+    "label": "Bragnan'a bıraktığım görevleri yapın",
+    "help": "Bir seferde bir tane ve en fazla 24 saatte {$tasksAloneADay} tane. Her biri modelinize bir istektir ve bütçenizden sayılır; onayınızı gerektirenler size sorar. Kapalıyken, yalnızca “Bragnan İçin” olarak işaretlenirler.",
+    "open": "Görevlerimi görün"
+  },
   "tasks": {
     "place": "Göster",
     "search": "Ara",
@@ -2980,6 +2989,47 @@
     "hasReminder": "Bir hatırlatıcınız var",
     "byAgent": "Bragnan tarafından eklendi",
     "assignedToAgent": "Bragnan için",
+    "alone": {
+      "label": "Bragnan'ın bu görevle ne yaptığı",
+      "states": {
+        "marked": "Bragnan İçin",
+        "waiting": "Bragnan yapacak",
+        "working": "Bragnan üzerinde çalışıyor",
+        "asking": "Cevabınızı bekliyor",
+        "review": "Okunacak",
+        "failed": "Tamamlanmadı",
+        "stopped": "Durduruldu"
+      },
+      "about": {
+        "marked": "Bu görev yalnızca işaretlenmiştir: Bragnan kendi başına başlatmaz.",
+        "soon": "Bragnan mümkün olan en kısa sürede başlar.",
+        "due": "Bragnan son teslim tarihinde başlar.",
+        "blocked": "Bragnan beklediği görevler tamamlandığında başlar.",
+        "proposed": "Bragnan bu görevi kabul ettiğinizde başlar.",
+        "working": "Bragnan bu görevi yapıyor. Sonucu ne zaman okuyabileceğiniz size bildirilir.",
+        "asking": "Bragnan'ın bir sorusu var veya devam etmeden önce onayınız gerekiyor.",
+        "review": "Bragnan tamamladı. Sonucu okuyun, ardından görevi tamamlanmış olarak işaretleyin.",
+        "failed": "Bir şey Bragnan'ı bitmeden durdurdu.",
+        "stopped": "Bragnan artık bu görevi yapmıyor.",
+        "other": "Bragnan bu görevi {name} için yapıyor."
+      },
+      "why": {
+        "day_limit": "Bekliyor: Son 24 saatte sizin için {$tasksAloneADay} görev zaten başlatıldı.",
+        "budget": "Bekliyor: bütçeniz tükendi. Tekrar olduğunda başlar.",
+        "busy": "Bekliyor: izin verilen sayıda isteğiniz devam ediyor.",
+        "changed": "Bir başkası bu görevi Bragnan'a bıraktıktan sonra değiştirdi. Bragnan başlamadan önce tekrar okuyun.",
+        "role": "Rolünüz artık Bragnan'ın kendi başına çalışmasına izin vermiyor."
+      },
+      "read": "Sonucu okuyun",
+      "open": "İsteği açın",
+      "answer": "Yanıtlayın",
+      "stop": "Durdurun",
+      "notNow": "Yapmayın",
+      "begin": "Bragnan yapsın",
+      "again": "Tekrar yapın",
+      "retry": "Tekrar deneyin",
+      "done": "Tamamlandı olarak işaretleyin"
+    },
     "proposals": {
       "title": "Bragnan tarafından önerildi",
       "intro": "Bragnan bunları sorulmadan fark etti. Siz kabul edene kadar burada kalırlar.",
@@ -3069,6 +3119,20 @@
       "addNamed": "“{name}” ekleyin",
       "percent": "Yüzde olarak ilerleme",
       "agentHelp": "Görevi “Bragnan için” olarak işaretler, böylece ona ne kaldığını sorduğunuzda bulur. Hiçbir şey kendiliğinden başlamaz: bitmesini istediğinizde ona sorun.",
+      "agentAloneHelp": "Bragnan bu görevi kendi başına yapar ve sonucu ne zaman okuyabileceğinizi size bildirir. Siz kendiniz tamamlanmış olarak işaretlersiniz.",
+      "agentStart": "Başlama zamanı",
+      "agentStartInfo": "Bir seferde bir görev, bekledikleri tamamlandığında.",
+      "agentStarts": {
+        "soon": {
+          "name": "Mümkün olan en kısa sürede",
+          "about": "Birkaç dakika içinde, sizin için başka bir şey yapılmıyorken"
+        },
+        "due": {
+          "name": "Son teslim tarihinde",
+          "about": "Zamanında veya zamanı yoksa {$taskMorning}:00'da"
+        }
+      },
+      "agentNeedsDate": "Gününü seçmek için göreve bir son teslim tarihi verin.",
       "agentAsk": "Şimdi yapmasını iste",
       "agentAskHelp": "Sohbette isteği hazırlar. Siz okur ve gönderirsiniz.",
       "agentRequest": "“{title}” görevim üzerinde çalışın",
@@ -3098,7 +3162,9 @@
         "link_added": "bağlantı ekledi",
         "link_removed": "bağlantı kaldırdı",
         "reminder_added": "hatırlatıcı ayarladı",
-        "repeated": "bir sonrakini ekledi"
+        "repeated": "bir sonrakini ekledi",
+        "left": "Bragnan'a bıraktı",
+        "stopped": "Bragnan'ı durdurdu"
       },
       "fields": {
         "title": "başlık",
@@ -3688,7 +3754,9 @@
     "kinds": {
       "task": {
         "reminder": "Hatırlatıcı",
-        "assigned": "Size atandı"
+        "assigned": "Size atandı",
+        "worked": "Bir görevin sonucu",
+        "unfinished": "Tamamlanmamış görev"
       },
       "models": {
         "ending": "Sona erecek bir model"
@@ -4031,6 +4099,7 @@
       "promptHelp": "Sizden bir mesaj gibi, izinlerinizle çalışır; hassas işlemler yine de önce sorar.",
       "title": "Başlık",
       "titleHelp": "'{date}' çalıştırma tarihi olur.",
+      "rowHelp": "Parantez içindeki bir sütun adı, örneğin '{Şirket}', satırın orada söylediği şey haline gelir, başlıkta ve metinde.",
       "notes": "Notlar",
       "body": "Mesaj",
       "priority": "Öncelik",
@@ -4758,7 +4827,8 @@
       "mcp": "Başka bir uygulama (MCP)",
       "import": "İçe Aktar",
       "learning": "Bir istekten öğrenme",
-      "teaching": "Örnek yazma"
+      "teaching": "Örnek yazma",
+      "task": "Bragnan'a bırakılan görev"
     },
     "steps": "{count, plural, one {# adım} other {# adım}}",
     "helpers": "{count, plural, one {# yardımcı} other {# yardımcı}}",
@@ -10813,6 +10883,7 @@
       "wait_for_request": "Başka bir isteği bekleyin",
       "hand_over": "İşi yeni bir isteğe devredin",
       "delete_task": "Bir görevi sil",
+      "take_task": "Bir görevi tek başına yapmak için alın",
       "drive_delete": "Bir sürücüden sil",
       "drive_list": "Bir sürücüyü listele",
       "drive_read": "Bir sürücüdeki dosyayı oku",
@@ -10962,6 +11033,7 @@
       "wait_for_request": "Başka bir isteğinizin bitmesini bekler, ardından sonucunu kullanır.",
       "hand_over": "Kendi kartı olan bir iş parçası için yeni bir istek başlatır.",
       "delete_task": "Bir görevi ve alt görevlerini kalıcı olarak siler.",
+      "take_task": "Onayınızdan sonra, görevlerinizden birini kendi kendine başlatır.",
       "drive_delete": "Bir çevrimiçi depolamadaki dosyayı veya klasörü siler; her seferinde size sorar.",
       "drive_list": "Bağlı çevrimiçi depolamalarınızı ve klasörlerinin içerdiklerini gösterir.",
       "drive_read": "Bir çevrimiçi depolamadaki dosyanın metnini okur.",
@@ -11111,6 +11183,7 @@
       "wait_for_request": "Bu isteği, sizin başka bir isteğiniz bitene kadar duraklatır, varsayılan olarak bir saat ve en fazla bir gün, ardından cevabını okur. Bu sırada hiçbir maliyeti yoktur ve “Şimdi devam et” beklemeyi sonlandırır. İki istek asla birbirini beklemez.",
       "hand_over": "Kendi başına duran bir iş için, bu istek için seçtiğiniz model, derinlik ve aciliyetle başka bir isteğinizi başlatır. Kendi kartı vardır: onu diğerleri gibi takip eder, durdurur veya yanıtlarsınız ve sizden aynı şeyleri ister. Bir istek en fazla 5 iş parçası devreder, devredilen bir istek hiçbir şey devretmez ve kendi bütçesi olan bir istek işini kendinde tutar.",
       "delete_task": "Bir görevi ve alt görevlerini kalıcı olarak siler: geri getirilemezler. Bir görevi iptal edilmiş olarak işaretlemek onu korur.",
+      "take_task": "Görevlerinizden birini, mümkün olan en kısa sürede veya son teslim tarihinde, kendi kendine yapmak üzere alır. Her birini almadan önce siz onaylarsınız. Her biri modelinize bir istektir ve bütçenizden sayılır; yol boyunca onayınızı gerektiren şeyler yine size sorar. Görevi asla tamamlanmış olarak işaretlemez: önce sonucu siz okursunuz. Bir otomasyon veya tek başına yapılan bir görev, başka bir görevi alamaz.",
       "drive_delete": "Bağlı bir sürücüdeki bir dosyayı veya klasörü siler. Google Drive, OneDrive ve Dropbox onu çöp kutusunda tutar; WebDAV, Nextcloud ve S3 kalıcı olarak siler. Her seferinde size sorar.",
       "drive_list": "Bağladığınız sürücüleri (Google Drive, OneDrive, Dropbox, WebDAV veya Nextcloud, S3) ve klasörlerinin içerdiklerini listeler: adlar ve boyutlar, dosyaların içeriğini değil.",
       "drive_read": "Bağlı bir sürücüdeki bir dosyanın metnini, uzun olduğunda birkaç parça halinde okur. Yalnızca metin dosyaları (düz metin, Markdown, CSV, JSON, kod), resim, PDF veya ofis belgeleri değil.",
@@ -12142,6 +12215,12 @@
         "about": "İnsanlar kendi tablolarını (uygulamalar, stok, kişiler…) seçtikleri sütunlarla oluşturur. Asistanları ve otomasyonları onları doldurur ve içindekileri sayar. Kapatmak hiçbir şeyi silmez.",
         "value_on": "Açık: herkesin menüsünde Tablolar var",
         "value_off": "Kapalı: tablolar saklanır ve kimse onları açmaz"
+      },
+      "feature_tasks_alone": {
+        "name": "Tek başına yapılan görevler",
+        "about": "Asistan, insanların kendisine bıraktığı görevleri, her kişi için birer birer kendi kendine başlatır ve sonucu ne zaman okuyabileceklerini onlara söyler.",
+        "value_on": "Açık: Bragnan'a bırakılan bir görev, tekrar sormadan yapılır",
+        "value_off": "Kapalı: bir görev yalnızca Bragnan için işaretlenebilir ve hiçbir şey kendi kendine başlamaz"
       }
     },
     "amounts": {
@@ -13007,6 +13086,7 @@
       "server_backup_nightly": "Gece yedeklemesini başlatma",
       "server_disk": "Diski dolduran şeyleri ölçme",
       "tables_import": "Bir dosyayı tabloya aktarma",
+      "tasks_alone": "Bragnan'a bırakılan görevlere başlanıyor",
       "tasks_reminders": "Görev hatırlatıcıları",
       "teaching_follow": "Öğrenen küçük bir modeli takip etme",
       "teaching_write": "Küçük bir model için örnekler yazma",

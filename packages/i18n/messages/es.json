@@ -1811,7 +1811,9 @@
       "too_many_pins": "La pantalla de inicio ya tiene todas las tablas que puede mostrar. Quita una primero.",
       "not_a_table": "Este archivo no contiene ninguna tabla que se pueda leer. CSV, TSV, .xlsx y el .zip de una exportación de Notion sí pueden.",
       "old_excel": "Este es un archivo antiguo de Excel (.xls). Guárdalo como .xlsx y vuelve a intentarlo.",
-      "too_many_rows": "Esta hoja tiene más filas de las que una tabla puede contener ({$tableRows})."
+      "too_many_rows": "Esta hoja tiene más filas de las que una tabla puede contener ({$tableRows}).",
+      "feature_off": "Esto está desactivado aquí. Un administrador puede activarlo en Administración, Funciones.",
+      "someone_else": "Esta tarea pertenece a otra persona."
     },
     "payload_too_large": "Supera el tamaño permitido.",
     "demo": "No forma parte de la demo: en tu propio Bragnan, funciona."
@@ -2937,6 +2939,13 @@
       "offHere": "Un administrador desactivó esto para todos."
     }
   },
+  "tasksAlone": {
+    "title": "Tareas dejadas a Bragnan",
+    "about": "Cuando le dejas una tarea a Bragnan, la hace por sí mismo, tan pronto como sea posible o el día de vencimiento, y te avisa cuando puedes leer el resultado. Tú mismo marcas la tarea como hecha.",
+    "label": "Hacer las tareas que dejo a Bragnan",
+    "help": "Una a la vez, y {$tasksAloneADay} en 24 horas como máximo. Cada una es una solicitud a tu modelo y cuenta en tu presupuesto; lo que necesita tu acuerdo aún te lo pregunta. Desactivado, solo se marcan como «Para Bragnan».",
+    "open": "Ver mis tareas"
+  },
   "tasks": {
     "place": "Mostrar",
     "search": "Buscar",
@@ -2980,6 +2989,47 @@
     "hasReminder": "Tienes un recordatorio",
     "byAgent": "Añadida por Bragnan",
     "assignedToAgent": "Para Bragnan",
+    "alone": {
+      "label": "Lo que Bragnan está haciendo con esta tarea",
+      "states": {
+        "marked": "Para Bragnan",
+        "waiting": "Bragnan lo hará",
+        "working": "Bragnan está en ello",
+        "asking": "Necesita tu respuesta",
+        "review": "Para leer",
+        "failed": "No terminada",
+        "stopped": "Detenida"
+      },
+      "about": {
+        "marked": "Esta tarea solo está marcada: Bragnan no la inicia por sí mismo.",
+        "soon": "Bragnan comienza tan pronto como pueda.",
+        "due": "Bragnan comienza el día de vencimiento.",
+        "blocked": "Bragnan comienza cuando las tareas que espera estén hechas.",
+        "proposed": "Bragnan comienza una vez que aceptes esta tarea.",
+        "working": "Bragnan está haciendo esta tarea. Se te avisará cuando puedas leer el resultado.",
+        "asking": "Bragnan tiene una pregunta o necesita tu acuerdo antes de continuar.",
+        "review": "Bragnan ha terminado. Lee el resultado y luego marca la tarea como hecha.",
+        "failed": "Algo detuvo a Bragnan antes del final.",
+        "stopped": "Bragnan ya no hace esta tarea.",
+        "other": "Bragnan hace esta tarea para {name}."
+      },
+      "why": {
+        "day_limit": "Espera: ya se iniciaron {$tasksAloneADay} tareas para ti en las últimas 24 horas.",
+        "budget": "Espera: tu presupuesto se ha agotado. Comenzará cuando haya presupuesto nuevamente.",
+        "busy": "Espera: ya hay tantas solicitudes tuyas en curso como está permitido.",
+        "changed": "Alguien más cambió esta tarea después de que se la dejaste a Bragnan. Vuelve a leerla antes de que Bragnan comience.",
+        "role": "Tu rol ya no permite que Bragnan trabaje por sí mismo."
+      },
+      "read": "Leer el resultado",
+      "open": "Abrir la solicitud",
+      "answer": "Responder",
+      "stop": "Detener",
+      "notNow": "No hacerlo",
+      "begin": "Dejar que Bragnan lo haga",
+      "again": "Hacerlo de nuevo",
+      "retry": "Intentar de nuevo",
+      "done": "Marcar como hecha"
+    },
     "proposals": {
       "title": "Propuestas por Bragnan",
       "intro": "Bragnan las detectó sin que se lo pidieras. Se quedan aquí hasta que las aceptes.",
@@ -3069,6 +3119,20 @@
       "addNamed": "Añadir «{name}»",
       "percent": "Progreso en porcentaje",
       "agentHelp": "Marca la tarea como «Para Bragnan», para que la encuentre cuando le preguntes qué le queda. Nada comienza por sí solo: pregúntale cuando quieras que se haga.",
+      "agentAloneHelp": "Bragnan hace esta tarea por sí mismo y te avisa cuando puedes leer el resultado. Tú mismo la marcas como hecha.",
+      "agentStart": "Cuándo comienza",
+      "agentStartInfo": "Una tarea a la vez, una vez que las que espera estén hechas.",
+      "agentStarts": {
+        "soon": {
+          "name": "Tan pronto como sea posible",
+          "about": "En unos minutos, cuando no se esté haciendo nada más por ti"
+        },
+        "due": {
+          "name": "El día de vencimiento",
+          "about": "A su hora, o a las {$taskMorning}:00 si no tiene hora"
+        }
+      },
+      "agentNeedsDate": "Asigna una fecha de vencimiento a la tarea para elegir su día.",
       "agentAsk": "Pedírselo ahora",
       "agentAskHelp": "Prepara la solicitud en el chat. La lees y la envías.",
       "agentRequest": "Trabaja en mi tarea «{title}».",
@@ -3098,7 +3162,9 @@
         "link_added": "añadió un enlace",
         "link_removed": "quitó un enlace",
         "reminder_added": "puso un recordatorio",
-        "repeated": "añadió la siguiente"
+        "repeated": "añadió la siguiente",
+        "left": "se la dejó a Bragnan",
+        "stopped": "detuvo a Bragnan"
       },
       "fields": {
         "title": "título",
@@ -3688,7 +3754,9 @@
     "kinds": {
       "task": {
         "reminder": "Recordatorio",
-        "assigned": "Asignada a ti"
+        "assigned": "Asignada a ti",
+        "worked": "Resultado de una tarea",
+        "unfinished": "Tarea no terminada"
       },
       "models": {
         "ending": "Un modelo que finaliza"
@@ -4031,6 +4099,7 @@
       "promptHelp": "Se ejecuta como un mensaje tuyo, con tus permisos; las acciones delicadas siguen pidiendo confirmación.",
       "title": "Título",
       "titleHelp": "'{date}' se convierte en la fecha de la ejecución.",
+      "rowHelp": "El nombre de una columna entre llaves, como '{Empresa}', se convierte en lo que dice la fila allí, en el título y en el texto.",
       "notes": "Notas",
       "body": "Mensaje",
       "priority": "Prioridad",
@@ -4758,7 +4827,8 @@
       "mcp": "Otra app (MCP)",
       "import": "Importar",
       "learning": "Aprendiendo de una solicitud",
-      "teaching": "Escribiendo ejemplos"
+      "teaching": "Escribiendo ejemplos",
+      "task": "Tarea dejada a Bragnan"
     },
     "steps": "{count, plural, one {# paso} other {# pasos}}",
     "helpers": "{count, plural, one {# ayudante} other {# ayudantes}}",
@@ -10813,6 +10883,7 @@
       "wait_for_request": "Esperar otra solicitud",
       "hand_over": "Encargar un trabajo a una nueva solicitud",
       "delete_task": "Eliminar una tarea",
+      "take_task": "Tomar una tarea para hacerla solo",
       "drive_delete": "Eliminar del almacenamiento en línea",
       "drive_list": "Ver el contenido del almacenamiento en línea",
       "drive_read": "Leer un archivo del almacenamiento en línea",
@@ -10962,6 +11033,7 @@
       "wait_for_request": "Espera a que termine otra de tus solicitudes y luego usa su resultado.",
       "hand_over": "Inicia una nueva solicitud para un trabajo, con su propia tarjeta.",
       "delete_task": "Elimina para siempre una tarea y sus subtareas.",
+      "take_task": "Inicia una de tus tareas por sí mismo, después de que la apruebes.",
       "drive_delete": "Elimina un archivo o una carpeta de una unidad; te pregunta siempre.",
       "drive_list": "Muestra tus unidades conectadas y el contenido de sus carpetas.",
       "drive_read": "Lee el texto de un archivo guardado en una unidad.",
@@ -11111,6 +11183,7 @@
       "wait_for_request": "Pausa esta solicitud hasta que termine otra de las tuyas, una hora por defecto y un día como máximo, luego lee su respuesta. No cuesta nada mientras tanto, y «Continuar ahora» termina la espera. Dos solicitudes nunca se esperan mutuamente.",
       "hand_over": "Inicia otra de tus solicitudes para un trabajo independiente, con el modelo, la profundidad y la urgencia que elegiste para esta. Tiene su propia tarjeta: la sigues, la detienes o le respondes como cualquier otra, y te pide las mismas cosas. Una solicitud pasa 5 trabajos como máximo, una solicitud pasada no pasa nada, y una con su propio presupuesto conserva su trabajo.",
       "delete_task": "Elimina para siempre una tarea y sus subtareas: no se pueden recuperar. Marcar una tarea como cancelada, en cambio, la conserva.",
+      "take_task": "Toma una de tus tareas para hacerla por sí mismo, tan pronto como sea posible o el día de su vencimiento. Apruebas cada una antes de que sea tomada. Cada una es una solicitud a tu modelo y cuenta en tu presupuesto; lo que necesita tu acuerdo en el camino aún te lo pregunta. Nunca marca la tarea como completada: primero lees el resultado. Una automatización, o una tarea que se está haciendo sola, no puede tomar otra.",
       "drive_delete": "Elimina un archivo o una carpeta de una unidad conectada. Google Drive, OneDrive y Dropbox lo guardan en su papelera; WebDAV, Nextcloud y S3 lo eliminan para siempre. Te pregunta cada vez.",
       "drive_list": "Muestra las unidades que has conectado (Google Drive, OneDrive, Dropbox, WebDAV o Nextcloud, S3) y lo que contienen sus carpetas: nombres y tamaños, no el contenido de los archivos.",
       "drive_read": "Lee el texto de un archivo guardado en una unidad conectada, en varias partes si es largo. Solo archivos de texto (texto simple, Markdown, CSV, JSON, código), no imágenes, PDF ni documentos de oficina.",
@@ -12142,6 +12215,12 @@
         "about": "Las personas crean sus propias tablas (aplicaciones, inventario, contactos…), con las columnas que eligen. Su asistente y sus automatizaciones las llenan y cuentan lo que contienen. Desactivarlo no elimina nada.",
         "value_on": "Activado: todos tienen Tablas en el menú",
         "value_off": "Desactivado: las tablas se conservan y nadie las abre"
+      },
+      "feature_tasks_alone": {
+        "name": "Tareas realizadas solas",
+        "about": "El asistente inicia por sí mismo las tareas que las personas le dejan, una a la vez por persona, y les avisa cuando pueden leer el resultado.",
+        "value_on": "Activado: una tarea dejada a Bragnan se realiza sin preguntar de nuevo",
+        "value_off": "Desactivado: una tarea solo puede marcarse para Bragnan, y nada comienza por sí mismo"
       }
     },
     "amounts": {
@@ -13007,6 +13086,7 @@
       "server_backup_nightly": "Iniciar la copia de seguridad nocturna",
       "server_disk": "Midiendo qué llena el disco",
       "tables_import": "Importar un archivo en una tabla",
+      "tasks_alone": "Iniciando las tareas dejadas a Bragnan",
       "tasks_reminders": "Recordatorios de tareas",
       "teaching_follow": "Seguir un modelo pequeño que aprende",
       "teaching_write": "Escribir ejemplos para un modelo pequeño",

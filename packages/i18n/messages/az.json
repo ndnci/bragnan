@@ -1811,7 +1811,9 @@
       "too_many_pins": "Ana ekranda göstərilə biləcək qədər cədvəl var. Əvvəlcə birini çıxarın.",
       "not_a_table": "Bu faylda oxuna bilən cədvəl yoxdur. CSV, TSV, .xlsx və Notion ixracının .zip faylı ola bilər.",
       "old_excel": "Bu köhnə Excel faylıdır (.xls). Onu .xlsx olaraq yadda saxlayın, sonra yenidən cəhd edin.",
-      "too_many_rows": "Bu vərəqdə cədvəlin saxlaya biləcəyindən daha çox sətir var ({$tableRows})."
+      "too_many_rows": "Bu vərəqdə cədvəlin saxlaya biləcəyindən daha çox sətir var ({$tableRows}).",
+      "feature_off": "Burada söndürülmüşdür. Administrator onu İdarəetmə, Xüsusiyyətlər bölməsində yandıra bilər.",
+      "someone_else": "Bu tapşırıq başqa bir şəxsə məxsusdur."
     },
     "payload_too_large": "Bu icazə veriləndən daha böyükdür.",
     "demo": "Demonun bir hissəsi deyil: öz Bragnan-ınızda bu işləyir."
@@ -2937,6 +2939,13 @@
       "offHere": "Administrator bunu hamı üçün söndürdü."
     }
   },
+  "tasksAlone": {
+    "title": "Bragnana buraxılmış tapşırıqlar",
+    "about": "Bir tapşırığı Bragnana buraxdıqda, o, mümkün qədər tez və ya son tarixdə onu özü yerinə yetirir və nəticəni nə vaxt oxuya biləcəyinizi sizə bildirir. Tapşırığı özünüz tamamlanmış kimi qeyd edirsiniz.",
+    "label": "Bragnana buraxdığım tapşırıqları yerinə yetir",
+    "help": "Bir-bir, ən çoxu 24 saatda {$tasksAloneADay} dəfə. Hər biri modelinizə bir sorğudur və büdcənizdən hesablanır; razılığınızı tələb edənlər hələ də sizdən soruşur. Söndürüldükdə, yalnız “Bragnan üçün” olaraq qeyd olunur.",
+    "open": "Tapşırıqlarımı gör"
+  },
   "tasks": {
     "place": "Göstər",
     "search": "Axtar",
@@ -2980,6 +2989,47 @@
     "hasReminder": "Xatırlatmanız var",
     "byAgent": "Bragnan tərəfindən əlavə edildi",
     "assignedToAgent": "Bragnan üçün",
+    "alone": {
+      "label": "Bragnanın bu tapşırıqla nə etdiyi",
+      "states": {
+        "marked": "Bragnan üçün",
+        "waiting": "Bragnan edəcək",
+        "working": "Bragnan üzərində işləyir",
+        "asking": "Cavabınızı gözləyir",
+        "review": "Oxumaq üçün",
+        "failed": "Bitmədi",
+        "stopped": "Dayandırıldı"
+      },
+      "about": {
+        "marked": "Bu tapşırıq yalnız qeyd olunub: Bragnan özü başlamır.",
+        "soon": "Bragnan mümkün qədər tez başlayır.",
+        "due": "Bragnan son tarixdə başlayır.",
+        "blocked": "Bragnan gözlədiyi tapşırıqlar tamamlandıqda başlayır.",
+        "proposed": "Bragnan bu tapşırığı qəbul etdikdən sonra başlayır.",
+        "working": "Bragnan bu tapşırığı yerinə yetirir. Nəticəni nə vaxt oxuya biləcəyiniz sizə bildirilir.",
+        "asking": "Bragnanın davam etməzdən əvvəl bir sualı var və ya razılığınıza ehtiyacı var.",
+        "review": "Bragnan bitirdi. Nəticəni oxuyun, sonra tapşırığı tamamlanmış kimi qeyd edin.",
+        "failed": "Bir şey Bragnanı sona çatmazdan əvvəl dayandırdı.",
+        "stopped": "Bragnan artıq bu tapşırığı yerinə yetirmir.",
+        "other": "Bragnan bu tapşırığı {name} üçün yerinə yetirir."
+      },
+      "why": {
+        "day_limit": "Gözləyir: son 24 saatda sizin üçün artıq {$tasksAloneADay} tapşırıq başlanıb.",
+        "budget": "Gözləyir: büdcəniz tükənib. Yenidən olduqda başlayacaq.",
+        "busy": "Gözləyir: icazə verilən qədər sorğunuz artıq davam edir.",
+        "changed": "Siz Bragnana buraxdıqdan sonra başqası bu tapşırığı dəyişdi. Bragnan başlamazdan əvvəl yenidən oxuyun.",
+        "role": "Rolunuz artıq Bragnanın öz işini görməsinə icazə vermir."
+      },
+      "read": "Nəticəni oxu",
+      "open": "Sorğunu aç",
+      "answer": "Cavab ver",
+      "stop": "Dayandır",
+      "notNow": "İndi etmə",
+      "begin": "Bragnan etsin",
+      "again": "Yenidən et",
+      "retry": "Təkrar cəhd et",
+      "done": "Tamamlanmış kimi qeyd et"
+    },
     "proposals": {
       "title": "Bragnan tərəfindən təklif edildi",
       "intro": "Bragnan bunları soruşulmadan qeyd etdi. Siz qəbul edənə qədər burada qalırlar.",
@@ -3069,6 +3119,20 @@
       "addNamed": "“{name}” əlavə edin",
       "percent": "Faizlə irəliləyiş",
       "agentHelp": "Tapşırığı “Bragnan üçün” olaraq qeyd edir ki, siz ondan nə qaldığını soruşduqda tapa bilsin. Heç bir şey öz-özünə başlamır: istədiyiniz zaman soruşun.",
+      "agentAloneHelp": "Bragnan bu tapşırığı özü yerinə yetirir və nəticəni nə vaxt oxuya biləcəyinizi sizə bildirir. Siz onu özünüz tamamlanmış kimi qeyd edirsiniz.",
+      "agentStart": "Başlama vaxtı",
+      "agentStartInfo": "Bir-bir, gözlədiyi tapşırıqlar tamamlandıqdan sonra.",
+      "agentStarts": {
+        "soon": {
+          "name": "Mümkün qədər tez",
+          "about": "Bir neçə dəqiqə ərzində, sizin üçün başqa bir iş görülmürsə"
+        },
+        "due": {
+          "name": "Son tarixdə",
+          "about": "Vaxtında və ya vaxtı yoxdursa, {$taskMorning}:00-da"
+        }
+      },
+      "agentNeedsDate": "Gününü seçmək üçün tapşırığa son tarix verin.",
       "agentAsk": "İndi tapşır",
       "agentAskHelp": "Sorğunu söhbətdə hazırlayır. Siz oxuyub göndərirsiniz.",
       "agentRequest": "“{title}” tapşırığım üzərində işlə.",
@@ -3098,7 +3162,9 @@
         "link_added": "keçid əlavə etdi",
         "link_removed": "keçidi sildi",
         "reminder_added": "xatırlatma təyin etdi",
-        "repeated": "növbətini əlavə etdi"
+        "repeated": "növbətini əlavə etdi",
+        "left": "Bragnana buraxdı",
+        "stopped": "Bragnanı dayandırdı"
       },
       "fields": {
         "title": "başlıq",
@@ -3688,7 +3754,9 @@
     "kinds": {
       "task": {
         "reminder": "Xatırlatma",
-        "assigned": "Sizə təyin edildi"
+        "assigned": "Sizə təyin edildi",
+        "worked": "Tapşırığın nəticəsi",
+        "unfinished": "Tapşırıq bitmədi"
       },
       "models": {
         "ending": "Bitən bir model"
@@ -4031,6 +4099,7 @@
       "promptHelp": "Sizin mesajınız kimi, sizin icazələrinizlə işləyir; həssas əməliyyatlar hələ də əvvəlcə soruşur.",
       "title": "Başlıq",
       "titleHelp": "'{date}' icranın tarixinə çevrilir.",
+      "rowHelp": "Mötərizədə olan sütun adı, məsələn '{Şirkət}', sətirdə, başlıqda və mətndə deyilənə çevrilir.",
       "notes": "Qeydlər",
       "body": "Mesaj",
       "priority": "Prioritet",
@@ -4758,7 +4827,8 @@
       "mcp": "Başqa tətbiq (MCP)",
       "import": "İdxal",
       "learning": "Sorğudan öyrənmə",
-      "teaching": "Nümunələr yazılır"
+      "teaching": "Nümunələr yazılır",
+      "task": "Bragnana buraxılmış tapşırıq"
     },
     "steps": "{count, plural, one {# addım} other {# addım}}",
     "helpers": "{count, plural, one {# köməkçi} other {# köməkçi}}",
@@ -10813,6 +10883,7 @@
       "wait_for_request": "Başqa bir sorğunu gözləyin",
       "hand_over": "İşi yeni bir sorğuya təhvil verin",
       "delete_task": "Tapşırığı sil",
+      "take_task": "Tək yerinə yetirmək üçün tapşırıq götür",
       "drive_delete": "Diskdən sil",
       "drive_list": "Diskdəkiləri siyahıla",
       "drive_read": "Diskdə faylı oxu",
@@ -10962,6 +11033,7 @@
       "wait_for_request": "Digər sorğunuzun bitməsini gözləyir, sonra onun nəticəsini istifadə edir.",
       "hand_over": "Bir iş parçası üçün öz kartı ilə yeni bir sorğu başladır.",
       "delete_task": "Tapşırığı və onun alt tapşırıqlarını tamamilə silir.",
+      "take_task": "Siz təsdiq etdikdən sonra tapşırıqlarınızdan birini özü başlayır.",
       "drive_delete": "Bulud yaddaşındakı faylı və ya qovluğu silir; hər dəfə sizdən təsdiq istəyir.",
       "drive_list": "Qoşulmuş bulud yaddaşlarınızı və onların qovluqlarında nə olduğunu göstərir.",
       "drive_read": "Bulud yaddaşında saxlanılan faylın mətnini oxuyur.",
@@ -11111,6 +11183,7 @@
       "wait_for_request": "Bu sorğunu digər sorğunuz bitənə qədər dayandırır, standart olaraq bir saat və ən çox bir gün, sonra onun cavabını oxuyur. Bu vaxt heç bir xərc tələb etmir və “İndi davam et” gözləməni bitirir. İki sorğu heç vaxt bir-birini gözləmir.",
       "hand_over": "Bu sorğu üçün seçdiyiniz model, dərinlik və təciliyyə ilə özü işləyən bir iş üçün digər sorğunuzu başladır. Onun öz kartı var: onu izləyir, dayandırır və ya hər hansı digəri kimi cavablandırırsınız və o da sizdən eyni şeyləri soruşur. Bir sorğu ən çox 5 iş parçasını təhvil verir, təhvil verilmiş sorğu heç nə təhvil vermir və öz büdcəsi olan sorğu işini saxlayır.",
       "delete_task": "Tapşırığı və alt tapşırıqlarını birdəfəlik silir: geri qaytarıla bilməz. Tapşırığı ləğv edilmiş kimi qeyd etmək onu saxlamaqla nəticələnir.",
+      "take_task": "Tapşırıqlarınızdan birini mümkün qədər tez və ya vaxtı çatdıqda özü yerinə yetirmək üçün götürür. Hər birini götürməzdən əvvəl siz təsdiq edirsiniz. Hər biri modelinizə bir sorğudur və büdcənizdə hesablanır; yol boyu razılığınızı tələb edən şeylər hələ də sizdən soruşur. Tapşırığı heç vaxt tamamlanmış kimi qeyd etmir: əvvəlcə nəticəni oxuyursunuz. Bir avtomatlaşdırma və ya tək yerinə yetirilən tapşırıq başqa birini götürə bilməz.",
       "drive_delete": "Qoşulmuş diskdə fayl və ya qovluq silir. Google Drive, OneDrive və Dropbox onu zibil qutusunda saxlayır; WebDAV, Nextcloud və S3 birdəfəlik silir. Hər dəfə sizdən soruşur.",
       "drive_list": "Qoşduğunuz diskləri (Google Drive, OneDrive, Dropbox, WebDAV və ya Nextcloud, S3) və qovluqlarında nələrin olduğunu siyahıya alır: adlar və ölçülər, faylların məzmunu deyil.",
       "drive_read": "Qoşulmuş diskdə saxlanılan faylın mətnini oxuyur, uzun olduqda bir neçə hissədə. Yalnız mətn faylları (sadə mətn, Markdown, CSV, JSON, kod), şəkillər, PDF və ya ofis sənədləri deyil.",
@@ -12142,6 +12215,12 @@
         "about": "İnsanlar öz cədvəllərini yaradır (tətbiqlər, ehtiyat, əlaqələr…), seçdikləri sütunlarla. Onların köməkçisi və avtomatlaşdırmaları onları doldurur və içindəkiləri sayır. Söndürmək heç nəyi silmir.",
         "value_on": "Aktiv: hər kəsin menyuda Cədvəllər var",
         "value_off": "Deaktiv: cədvəllər saxlanılır və heç kim onları açmır"
+      },
+      "feature_tasks_alone": {
+        "name": "Tək yerinə yetirilən tapşırıqlar",
+        "about": "Köməkçi insanların ona buraxdığı tapşırıqları özü başlayır, hər bir şəxs üçün bir-bir, və onlara nəticəni nə vaxt oxuya biləcəklərini deyir.",
+        "value_on": "Aktiv: Bragnana buraxılmış tapşırıq təkrar soruşmadan yerinə yetirilir",
+        "value_off": "Deaktiv: tapşırıq yalnız Bragnan üçün qeyd edilə bilər və heç bir şey özü başlamır"
       }
     },
     "amounts": {
@@ -13007,6 +13086,7 @@
       "server_backup_nightly": "Gecə ehtiyat nüsxəsinin başladılması",
       "server_disk": "Diski nə doldurduğunu ölçmək",
       "tables_import": "Faylın cədvələ idxal edilməsi",
+      "tasks_alone": "Bragnana qalan tapşırıqlara başlanılır",
       "tasks_reminders": "Tapşırıq xatırlatmaları",
       "teaching_follow": "Öyrənən kiçik modelin izlənilməsi",
       "teaching_write": "Kiçik model üçün nümunələrin yazılması",

@@ -67,7 +67,8 @@ its Conventional Commits.
 - **Look at a table as cards in columns, a calendar or a chart**, and keep it on your home screen with its number.
 - **Import a file**: CSV, Excel, or what Notion, Airtable and Google Sheets export. What each column holds is guessed, you correct it before
   anything is made, and the lines that could not be kept are shown.
-- **A table can start an automation**: when a row is added, or when a column takes a value.
+- **A table can start an automation**: when a row is added, or when a column takes a value. The task it makes can say what the row
+  says: `Answer {Company}`.
 - In the terminal: `bragnan tables`, to see them, add and change rows, import a file and take one out.
 - In the phone app, under **More**: find rows by words or by their state, add one, change it.
 
@@ -86,6 +87,12 @@ its Conventional Commits.
 - **A link to YouTube, Vimeo, Dailymotion, SoundCloud or Spotify plays inside the answer**, on the web and on the phone, once you press
   **Play here**. The site is asked for nothing before that. PeerTube works too, on the servers an administrator names. It can be turned
   off for everyone in **Administration → Features**.
+
+### Tasks
+- **Leave a task to Bragnan and it does it by itself**, as soon as possible or on the day it is due, one at a time, once the tasks it
+  waits for are done. You are told when you can read the result, and you mark it done yourself. What needs your agreement still asks you,
+  and your budget applies. Tasks you had marked before do not start by surprise. Turn it off in **My Bragnan → Assistant**. In the
+  terminal: `bragnan tasks leave`. ([Tasks left to Bragnan](https://github.com/ndnci/bragnan/blob/main/docs/guide/tasks.md))
 
 ### Sharing an answer
 - **A link that shows an answer, or the whole conversation, to someone without an account**, with its charts and tables. **Share by link…** is

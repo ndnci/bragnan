@@ -953,6 +953,24 @@ async fn a_table_starts_what_follows_it_and_never_what_an_automation_wrote() {
     }
     assert_eq!(engine::events(pool, now).await.unwrap(), 0);
 
+    // What the row says is written where its columns are named.
+    let mut answer = follow(
+        "Answer",
+        "table.value_set",
+        json!({ "table_id": table, "field": "Stage", "value": "Sent" }),
+    );
+    answer.action = Action::CreateTask;
+    answer.action_config = json!({ "title": "Answer {Company}", "notes": "{stage}, {nothing}" });
+    create(&db, ada, &answer, now).await;
+    write(table, change(json!({ "Stage": "Sent" })), None).await;
+    engine::events(pool, now).await.unwrap();
+    engine::execute(&db, &Starter(db.clone()), now).await.unwrap();
+    let written: (String, String) = sqlx::query_as("SELECT title, notes FROM tasks")
+        .fetch_one(pool)
+        .await
+        .unwrap();
+    assert_eq!(written, ("Answer Acme Ltd".into(), "Sent, {nothing}".into()));
+
     // Paused, it waits for nothing.
     let mut tx = db.scoped(ada).await.unwrap();
     automations::set_paused(&mut tx, added.id, true, now)

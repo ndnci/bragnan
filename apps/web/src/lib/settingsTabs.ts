@@ -127,6 +127,7 @@ export const settingsTabs: SettingsTab[] = [
       "urgent.setting",
       "together.setting",
       "corrections",
+      "tasksAlone",
     ],
   },
   {
@@ -292,6 +293,7 @@ export const settingsTabs: SettingsTab[] = [
       "options.units.feature_outside_media",
       "options.units.feature_import_assistant",
       "options.units.feature_tables",
+      "options.units.feature_tasks_alone",
     ],
   },
   {

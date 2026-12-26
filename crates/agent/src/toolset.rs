@@ -24,6 +24,7 @@ use crate::tools::builtin::FIND_TOOLS;
 use crate::tools::computer::COMPUTER_LOOK;
 use crate::tools::features::REQUEST;
 use crate::tools::skills::{IMPROVE_SKILL, USE_SKILL};
+use crate::tools::tables;
 use crate::tools::{Registry, ToolDef};
 
 #[cfg(test)]
@@ -39,6 +40,8 @@ pub const FOUND_PER_SEARCH: usize = 4;
 const PAGE_TOOLS: &str = "browser_read, browser_act";
 /// What a screen that was looked at is used with: without it, a model takes the browser's own.
 const SCREEN_TOOLS: &str = "computer_act";
+/// What a table that was looked at or made is used with: it is then read, filled or changed.
+const TABLE_TOOLS: &str = "find_rows, save_rows, change_table";
 pub(crate) const FOUND_PREFIX: &str = "Tools now available: ";
 
 /// Tool description vectors per embedding model, computed once per process.
@@ -196,6 +199,11 @@ pub fn discovered(transcript: &[ChatMessage]) -> BTreeSet<String> {
                 is_error: false,
                 ..
             } if name == COMPUTER_LOOK => Some(SCREEN_TOOLS),
+            Part::ToolResult {
+                name,
+                is_error: false,
+                ..
+            } if name == tables::LIST || name == tables::CHANGE => Some(TABLE_TOOLS),
             _ => None,
         })
         .flat_map(|line| line.trim_end_matches('.').split(", "))
@@ -334,6 +342,11 @@ mod tests {
         assert!(after(browser::OPEN, true).is_empty());
         assert!(after(COMPUTER_LOOK, false).contains(COMPUTER_ACT));
         assert!(after(COMPUTER_LOOK, true).is_empty());
+        // A table that was looked at, or just made, is filled without looking for the tool.
+        for table in [tables::LIST, tables::CHANGE] {
+            assert!(after(table, false).contains(tables::SAVE) && after(table, false).contains(tables::FIND));
+            assert!(after(table, true).is_empty());
+        }
     }
 
     #[tokio::test]

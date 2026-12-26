@@ -408,6 +408,7 @@ pub async fn create(
             new_topic: req.new_topic,
             context_id: req.context_id,
             automation: None,
+            task: None,
             attachments: req.attachments,
             shows_guides: req.shows_guides,
             model: req.model.map(|m| (m.provider_id, m.model)),

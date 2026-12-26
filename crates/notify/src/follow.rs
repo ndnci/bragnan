@@ -59,6 +59,8 @@ pub const KINDS: &[(&str, Follow)] = &[
     ("skill.learned", Follow::Opened),
     ("task.assigned", Follow::Opened),
     ("task.reminder", Follow::Opened),
+    ("task.unfinished", Follow::Opened),
+    ("task.worked", Follow::Opened),
     ("training.finished", Follow::Opened),
 ];
 

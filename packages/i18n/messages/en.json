@@ -1811,7 +1811,9 @@
       "too_many_pins": "The home screen has as many tables as it can show. Take one off first.",
       "not_a_table": "This file holds no table that can be read. CSV, TSV, .xlsx and the .zip of a Notion export can.",
       "old_excel": "This is an old Excel file (.xls). Save it as .xlsx, then try again.",
-      "too_many_rows": "This sheet has more rows than a table can hold ({$tableRows})."
+      "too_many_rows": "This sheet has more rows than a table can hold ({$tableRows}).",
+      "feature_off": "This is turned off here. An administrator can turn it on in Administration, Features.",
+      "someone_else": "This task belongs to someone else."
     },
     "payload_too_large": "This is larger than allowed.",
     "demo": "Not part of the demo: on your own Bragnan, this works."
@@ -2937,6 +2939,13 @@
       "offHere": "An administrator turned this off for everyone."
     }
   },
+  "tasksAlone": {
+    "title": "Tasks left to Bragnan",
+    "about": "When you leave a task to Bragnan, it does it by itself, as soon as possible or on the day it is due, and tells you when you can read the result. You mark the task done yourself.",
+    "label": "Do the tasks I leave to Bragnan",
+    "help": "One at a time, and {$tasksAloneADay} in 24 hours at most. Each is a request to your model and counts in your budget; what needs your agreement still asks you. Turned off, they are only marked “For Bragnan”.",
+    "open": "See my tasks"
+  },
   "tasks": {
     "place": "Show",
     "search": "Search",
@@ -2980,6 +2989,47 @@
     "hasReminder": "You have a reminder",
     "byAgent": "Added by Bragnan",
     "assignedToAgent": "For Bragnan",
+    "alone": {
+      "label": "What Bragnan is doing with this task",
+      "states": {
+        "marked": "For Bragnan",
+        "waiting": "Bragnan will do it",
+        "working": "Bragnan is on it",
+        "asking": "Needs your answer",
+        "review": "To read",
+        "failed": "Not finished",
+        "stopped": "Stopped"
+      },
+      "about": {
+        "marked": "This task is only marked: Bragnan does not begin it by itself.",
+        "soon": "Bragnan begins as soon as it can.",
+        "due": "Bragnan begins on the day it is due.",
+        "blocked": "Bragnan begins when the tasks it waits for are done.",
+        "proposed": "Bragnan begins once you accept this task.",
+        "working": "Bragnan is doing this task. You are told when you can read the result.",
+        "asking": "Bragnan has a question, or needs your agreement, before it goes on.",
+        "review": "Bragnan has finished. Read the result, then mark the task done.",
+        "failed": "Something stopped Bragnan before the end.",
+        "stopped": "Bragnan no longer does this task.",
+        "other": "Bragnan does this task for {name}."
+      },
+      "why": {
+        "day_limit": "It waits: {$tasksAloneADay} tasks were already begun for you in the last 24 hours.",
+        "budget": "It waits: your budget is spent. It begins when there is some again.",
+        "busy": "It waits: as many of your requests as allowed are in progress.",
+        "changed": "Someone else changed this task after you left it to Bragnan. Read it again before Bragnan begins.",
+        "role": "Your role no longer lets Bragnan work by itself."
+      },
+      "read": "Read the result",
+      "open": "Open the request",
+      "answer": "Answer",
+      "stop": "Stop",
+      "notNow": "Do not do it",
+      "begin": "Let Bragnan do it",
+      "again": "Do it again",
+      "retry": "Try again",
+      "done": "Mark as done"
+    },
     "proposals": {
       "title": "Proposed by Bragnan",
       "intro": "Bragnan noticed these without being asked. They stay here until you accept them.",
@@ -3069,6 +3119,20 @@
       "addNamed": "Add “{name}”",
       "percent": "Progress in percent",
       "agentHelp": "Marks the task “For Bragnan”, so that it finds it when you ask what is left to it. Nothing starts by itself: ask it when you want it done.",
+      "agentAloneHelp": "Bragnan does this task by itself and tells you when you can read the result. You mark it done yourself.",
+      "agentStart": "When it begins",
+      "agentStartInfo": "One task at a time, once those it waits for are done.",
+      "agentStarts": {
+        "soon": {
+          "name": "As soon as possible",
+          "about": "Within a few minutes, when nothing else is being done for you"
+        },
+        "due": {
+          "name": "On the day it is due",
+          "about": "At its time, or at {$taskMorning}:00 when it has none"
+        }
+      },
+      "agentNeedsDate": "Give the task a due date to choose its day.",
       "agentAsk": "Ask it now",
       "agentAskHelp": "Prepares the request in the chat. You read it and send it.",
       "agentRequest": "Work on my task “{title}”.",
@@ -3098,7 +3162,9 @@
         "link_added": "added a link",
         "link_removed": "removed a link",
         "reminder_added": "set a reminder",
-        "repeated": "added the next one"
+        "repeated": "added the next one",
+        "left": "left it to Bragnan",
+        "stopped": "stopped Bragnan"
       },
       "fields": {
         "title": "title",
@@ -3688,7 +3754,9 @@
     "kinds": {
       "task": {
         "reminder": "Reminder",
-        "assigned": "Assigned to you"
+        "assigned": "Assigned to you",
+        "worked": "Result of a task",
+        "unfinished": "Task not finished"
       },
       "models": {
         "ending": "A model that ends"
@@ -4031,6 +4099,7 @@
       "promptHelp": "Runs like a message from you, with your permissions; sensitive actions still ask first.",
       "title": "Title",
       "titleHelp": "'{date}' becomes the date of the run.",
+      "rowHelp": "The name of a column in braces, such as '{Company}', becomes what the row says there, in the title and in the text.",
       "notes": "Notes",
       "body": "Message",
       "priority": "Priority",
@@ -4758,7 +4827,8 @@
       "mcp": "Another app (MCP)",
       "import": "Import",
       "learning": "Learning from a request",
-      "teaching": "Writing examples"
+      "teaching": "Writing examples",
+      "task": "Task left to Bragnan"
     },
     "steps": "{count, plural, one {# step} other {# steps}}",
     "helpers": "{count, plural, one {# helper} other {# helpers}}",
@@ -10813,6 +10883,7 @@
       "wait_for_request": "Wait for another request",
       "hand_over": "Hand work over to a new request",
       "delete_task": "Delete a task",
+      "take_task": "Take a task to do it alone",
       "drive_delete": "Delete from a drive",
       "drive_list": "List a drive",
       "drive_read": "Read a file in a drive",
@@ -10962,6 +11033,7 @@
       "wait_for_request": "Waits for another of your requests to end, then uses its result.",
       "hand_over": "Starts a new request for a piece of work, with its own card.",
       "delete_task": "Deletes a task and its subtasks for good.",
+      "take_task": "Begins one of your tasks by itself, after you approve it.",
       "drive_delete": "Deletes a file or folder of a drive; asks you every time.",
       "drive_list": "Shows your connected drives and what their folders hold.",
       "drive_read": "Reads the text of a file kept in a drive.",
@@ -11111,6 +11183,7 @@
       "wait_for_request": "Pauses this request until another of yours ends, one hour by default and one day at most, then reads its answer. It costs nothing meanwhile, and “Go on now” ends the wait. Two requests never wait for each other.",
       "hand_over": "Starts another of your requests for work that stands by itself, with the model, the depth and the urgency you chose for this one. It has its own card: you follow it, stop it or answer it like any other, and it asks you for the same things. A request hands over 5 pieces of work at most, a request handed over hands nothing over, and one with its own budget keeps its work.",
       "delete_task": "Deletes a task and its subtasks for good: they cannot be brought back. Marking a task cancelled keeps it instead.",
+      "take_task": "Takes one of your tasks to do it by itself, as soon as possible or on the day it is due. You approve each one before it is taken. Each is a request to your model and counts in your budget; what needs your agreement along the way still asks you. It never marks the task done: you read the result first. An automation, or a task being done alone, cannot take another one.",
       "drive_delete": "Deletes a file or a folder of a connected drive. Google Drive, OneDrive and Dropbox keep it in their trash; WebDAV, Nextcloud and S3 delete it for good. It asks you every time.",
       "drive_list": "Lists the drives you connected (Google Drive, OneDrive, Dropbox, WebDAV or Nextcloud, S3) and what their folders hold: names and sizes, not the content of the files.",
       "drive_read": "Reads the text of a file kept in a connected drive, in several parts when it is long. Text files only (plain text, Markdown, CSV, JSON, code), not images, PDF or office documents.",
@@ -12142,6 +12215,12 @@
         "about": "People make tables of their own (applications, stock, contacts…), with the columns they choose. Their assistant and their automations fill them, and count what is in them. Turning it off deletes nothing.",
         "value_on": "On: everyone has Tables in the menu",
         "value_off": "Off: the tables are kept, and nobody opens them"
+      },
+      "feature_tasks_alone": {
+        "name": "Tasks done alone",
+        "about": "The assistant begins by itself the tasks people leave to it, one at a time for each person, and tells them when they can read the result.",
+        "value_on": "On: a task left to Bragnan is done without asking again",
+        "value_off": "Off: a task can only be marked for Bragnan, and nothing begins by itself"
       }
     },
     "amounts": {
@@ -13007,6 +13086,7 @@
       "server_backup_nightly": "Starting the backup of the night",
       "server_disk": "Measuring what fills the disk",
       "tables_import": "Importing a file into a table",
+      "tasks_alone": "Starting the tasks left to Bragnan",
       "tasks_reminders": "Task reminders",
       "teaching_follow": "Following a small model that learns",
       "teaching_write": "Writing examples for a small model",

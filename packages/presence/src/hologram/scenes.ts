@@ -78,6 +78,7 @@ export const SCENE_OF_TOOL = {
   create_task: "tasks",
   update_task: "tasks",
   delete_task: "tasks",
+  take_task: "tasks",
   list_reminders: "reminder",
   create_reminder: "reminder",
   cancel_reminder: "reminder",

@@ -122,6 +122,11 @@ pub const TABLES: &[Table] = &[
     t("data_views", Row("table_id", "data_tables")),
     t("data_pins", Member),
     told("data_row_events", Row("row_id", "data_rows")),
+    // Going back starts nothing: a task the assistant was to do, or was doing, is only marked as left to it.
+    Table {
+        only: Some("state IN ('review', 'failed', 'stopped')"),
+        ..told("task_works", Row("task_id", "tasks"))
+    },
     // What was learned from what they corrected by hand, in their files, their tasks and their emails.
     t("habits", Member),
     t("skills", Member),

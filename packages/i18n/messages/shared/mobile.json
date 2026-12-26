@@ -47,6 +47,7 @@
       "wait_for_request": "Wait for another request",
       "hand_over": "Hand work over to a new request",
       "delete_task": "Delete a task",
+      "take_task": "Take a task to do it alone",
       "drive_delete": "Delete from a drive",
       "drive_list": "List a drive",
       "drive_read": "Read a file in a drive",
@@ -253,7 +254,9 @@
       "kinds": {
         "task": {
           "reminder": "Reminder",
-          "assigned": "Assigned to you"
+          "assigned": "Assigned to you",
+          "worked": "Result of a task",
+          "unfinished": "Task not finished"
         },
         "models": {
           "ending": "A model that ends"
@@ -1306,6 +1309,7 @@
       "wait_for_request": "Attendre une autre demande",
       "hand_over": "Confier un travail à une nouvelle demande",
       "delete_task": "Supprimer une tâche",
+      "take_task": "Prendre une tâche pour la réaliser seul",
       "drive_delete": "Supprimer d’un stockage en ligne",
       "drive_list": "Lister un stockage en ligne",
       "drive_read": "Lire un fichier d’un stockage en ligne",
@@ -1512,7 +1516,9 @@
       "kinds": {
         "task": {
           "reminder": "Rappel",
-          "assigned": "Assignée à vous"
+          "assigned": "Assignée à vous",
+          "worked": "Résultat d’une tâche",
+          "unfinished": "Tâche non terminée"
         },
         "models": {
           "ending": "Un modèle qui s’arrête"
@@ -2565,6 +2571,7 @@
       "wait_for_request": "Esperar otra solicitud",
       "hand_over": "Encargar un trabajo a una nueva solicitud",
       "delete_task": "Eliminar una tarea",
+      "take_task": "Tomar una tarea para hacerla solo",
       "drive_delete": "Eliminar del almacenamiento en línea",
       "drive_list": "Ver el contenido del almacenamiento en línea",
       "drive_read": "Leer un archivo del almacenamiento en línea",
@@ -2771,7 +2778,9 @@
       "kinds": {
         "task": {
           "reminder": "Recordatorio",
-          "assigned": "Asignada a ti"
+          "assigned": "Asignada a ti",
+          "worked": "Resultado de una tarea",
+          "unfinished": "Tarea no terminada"
         },
         "models": {
           "ending": "Un modelo que finaliza"
@@ -3824,6 +3833,7 @@
       "wait_for_request": "Aspetta un'altra richiesta",
       "hand_over": "Affida un lavoro a una nuova richiesta",
       "delete_task": "Eliminare un’attività",
+      "take_task": "Prendi un'attività per farla da solo",
       "drive_delete": "Eliminare da un archivio cloud",
       "drive_list": "Elencare un archivio cloud",
       "drive_read": "Leggere un file in un archivio cloud",
@@ -4030,7 +4040,9 @@
       "kinds": {
         "task": {
           "reminder": "Promemoria",
-          "assigned": "Assegnata a te"
+          "assigned": "Assegnata a te",
+          "worked": "Risultato di un'attività",
+          "unfinished": "Attività non completata"
         },
         "models": {
           "ending": "Un modello che termina"
@@ -5083,6 +5095,7 @@
       "wait_for_request": "Auf andere Anfrage warten",
       "hand_over": "Aufgabe an neue Anfrage übergeben",
       "delete_task": "Eine Aufgabe löschen",
+      "take_task": "Eine Aufgabe übernehmen, um sie allein zu erledigen",
       "drive_delete": "Aus einem Cloud-Speicher löschen",
       "drive_list": "Einen Cloud-Speicher auflisten",
       "drive_read": "Eine Datei in einem Cloud-Speicher lesen",
@@ -5289,7 +5302,9 @@
       "kinds": {
         "task": {
           "reminder": "Erinnerung",
-          "assigned": "Dir zugewiesen"
+          "assigned": "Dir zugewiesen",
+          "worked": "Ergebnis einer Aufgabe",
+          "unfinished": "Aufgabe nicht abgeschlossen"
         },
         "models": {
           "ending": "Ein Modell, das endet"
@@ -6342,6 +6357,7 @@
       "wait_for_request": "Wachten op een ander verzoek",
       "hand_over": "Werk overdragen aan een nieuw verzoek",
       "delete_task": "Verwijder een taak",
+      "take_task": "Een taak overnemen om deze alleen uit te voeren",
       "drive_delete": "Verwijder van een schijf",
       "drive_list": "Lijst een schijf",
       "drive_read": "Lees een bestand op een schijf",
@@ -6548,7 +6564,9 @@
       "kinds": {
         "task": {
           "reminder": "Herinnering",
-          "assigned": "Aan jou toegewezen"
+          "assigned": "Aan jou toegewezen",
+          "worked": "Resultaat van een taak",
+          "unfinished": "Taak niet voltooid"
         },
         "models": {
           "ending": "Een model dat eindigt"
@@ -7601,6 +7619,7 @@
       "wait_for_request": "Aguardar outro pedido",
       "hand_over": "Repassar trabalho para um novo pedido",
       "delete_task": "Eliminar uma tarefa",
+      "take_task": "Assumir uma tarefa para a fazer sozinho",
       "drive_delete": "Eliminar de um armazenamento online",
       "drive_list": "Listar um armazenamento online",
       "drive_read": "Ler um ficheiro num armazenamento online",
@@ -7807,7 +7826,9 @@
       "kinds": {
         "task": {
           "reminder": "Lembrete",
-          "assigned": "Atribuída a si"
+          "assigned": "Atribuída a si",
+          "worked": "Resultado de uma tarefa",
+          "unfinished": "Tarefa não concluída"
         },
         "models": {
           "ending": "Um modelo que termina"
@@ -8860,6 +8881,7 @@
       "wait_for_request": "Vänta på en annan förfrågan",
       "hand_over": "Lämna över arbete till en ny förfrågan",
       "delete_task": "Ta bort en uppgift",
+      "take_task": "Ta en uppgift för att göra den själv",
       "drive_delete": "Ta bort från onlinelagring",
       "drive_list": "Lista onlinelagring",
       "drive_read": "Läs en fil i onlinelagring",
@@ -9066,7 +9088,9 @@
       "kinds": {
         "task": {
           "reminder": "Påminnelse",
-          "assigned": "Tilldelad dig"
+          "assigned": "Tilldelad dig",
+          "worked": "Resultat av en uppgift",
+          "unfinished": "Uppgift inte klar"
         },
         "models": {
           "ending": "En modell som upphör"
@@ -10119,6 +10143,7 @@
       "wait_for_request": "Vent på en anden anmodning",
       "hand_over": "Overdrag arbejde til en ny anmodning",
       "delete_task": "Slet en opgave",
+      "take_task": "Tag en opgave for at udføre den alene",
       "drive_delete": "Slet fra et drev",
       "drive_list": "Vis indholdet af et drev",
       "drive_read": "Læs en fil på et drev",
@@ -10325,7 +10350,9 @@
       "kinds": {
         "task": {
           "reminder": "Påmindelse",
-          "assigned": "Tildelt til dig"
+          "assigned": "Tildelt til dig",
+          "worked": "Resultat af en opgave",
+          "unfinished": "Opgave ikke færdig"
         },
         "models": {
           "ending": "En model, der slutter"
@@ -11378,6 +11405,7 @@
       "wait_for_request": "Vent på en annen forespørsel",
       "hand_over": "Overlat arbeid til en ny forespørsel",
       "delete_task": "Slett en oppgave",
+      "take_task": "Ta en oppgave for å gjøre den alene",
       "drive_delete": "Slett fra lagring på nett",
       "drive_list": "List opp lagring på nett",
       "drive_read": "Les en fil i lagring på nett",
@@ -11584,7 +11612,9 @@
       "kinds": {
         "task": {
           "reminder": "Påminnelse",
-          "assigned": "Tildelt deg"
+          "assigned": "Tildelt deg",
+          "worked": "Resultat av en oppgave",
+          "unfinished": "Oppgave ikke fullført"
         },
         "models": {
           "ending": "En modell som avsluttes"
@@ -12637,6 +12667,7 @@
       "wait_for_request": "Odota toista pyyntöä",
       "hand_over": "Luovuta työ uudelle pyynnölle",
       "delete_task": "Poista tehtävä",
+      "take_task": "Ota tehtävä tehtäväksi yksin",
       "drive_delete": "Poista pilvitallennustilasta",
       "drive_list": "Listaa pilvitallennustila",
       "drive_read": "Lue tiedosto pilvitallennustilasta",
@@ -12843,7 +12874,9 @@
       "kinds": {
         "task": {
           "reminder": "Muistutus",
-          "assigned": "Sinulle määritetty"
+          "assigned": "Sinulle määritetty",
+          "worked": "Tehtävän tulos",
+          "unfinished": "Tehtävä ei valmis"
         },
         "models": {
           "ending": "Malli, joka päättyy"
@@ -13896,6 +13929,7 @@
       "wait_for_request": "等待另一个请求",
       "hand_over": "将工作移交给新请求",
       "delete_task": "删除任务",
+      "take_task": "独自领取任务",
       "drive_delete": "从云端删除",
       "drive_list": "列出云端内容",
       "drive_read": "读取云端文件",
@@ -14102,7 +14136,9 @@
       "kinds": {
         "task": {
           "reminder": "提醒",
-          "assigned": "已分配给您"
+          "assigned": "已分配给您",
+          "worked": "任务结果",
+          "unfinished": "未完成的任务"
         },
         "models": {
           "ending": "一个即将结束的模型"
@@ -15155,6 +15191,7 @@
       "wait_for_request": "別のリクエストを待機",
       "hand_over": "新しいリクエストに作業を引き継ぐ",
       "delete_task": "タスクを削除する",
+      "take_task": "タスクを単独で実行する",
       "drive_delete": "オンラインストレージから削除する",
       "drive_list": "オンラインストレージを一覧表示する",
       "drive_read": "オンラインストレージ内のファイルを読む",
@@ -15361,7 +15398,9 @@
       "kinds": {
         "task": {
           "reminder": "リマインダー",
-          "assigned": "あなたに割り当て"
+          "assigned": "あなたに割り当て",
+          "worked": "タスクの結果",
+          "unfinished": "未完了のタスク"
         },
         "models": {
           "ending": "終了するモデル"
@@ -16414,6 +16453,7 @@
       "wait_for_request": "다른 요청 기다리기",
       "hand_over": "작업을 새 요청에 전달",
       "delete_task": "작업 삭제",
+      "take_task": "작업을 혼자 수행하기 위해 가져오기",
       "drive_delete": "온라인 저장소에서 삭제",
       "drive_list": "온라인 저장소 목록",
       "drive_read": "온라인 저장소 파일 읽기",
@@ -16620,7 +16660,9 @@
       "kinds": {
         "task": {
           "reminder": "미리 알림",
-          "assigned": "할당됨"
+          "assigned": "할당됨",
+          "worked": "작업 결과",
+          "unfinished": "완료되지 않은 작업"
         },
         "models": {
           "ending": "종료 예정인 모델"
@@ -17673,6 +17715,7 @@
       "wait_for_request": "انتظار طلب آخر",
       "hand_over": "تسليم العمل إلى طلب جديد",
       "delete_task": "حذف مهمة",
+      "take_task": "تولّي مهمة للقيام بها بمفردك",
       "drive_delete": "حذف من التخزين السحابي",
       "drive_list": "سرد محتويات التخزين السحابي",
       "drive_read": "قراءة ملف في التخزين السحابي",
@@ -17879,7 +17922,9 @@
       "kinds": {
         "task": {
           "reminder": "تذكير",
-          "assigned": "مُسند إليك"
+          "assigned": "مُسند إليك",
+          "worked": "نتيجة مهمة",
+          "unfinished": "مهمة غير مكتملة"
         },
         "models": {
           "ending": "نموذج ينتهي"
@@ -18932,6 +18977,7 @@
       "wait_for_request": "किसी अन्य अनुरोध की प्रतीक्षा करें",
       "hand_over": "काम एक नए अनुरोध को सौंपें",
       "delete_task": "कार्य हटाएं",
+      "take_task": "अकेले करने के लिए कार्य लें",
       "drive_delete": "क्लाउड स्टोरेज से हटाएं",
       "drive_list": "ड्राइव सूचीबद्ध करें",
       "drive_read": "क्लाउड स्टोरेज में फ़ाइल पढ़ें",
@@ -19138,7 +19184,9 @@
       "kinds": {
         "task": {
           "reminder": "अनुस्मारक",
-          "assigned": "आपको सौंपा गया"
+          "assigned": "आपको सौंपा गया",
+          "worked": "एक कार्य का परिणाम",
+          "unfinished": "कार्य समाप्त नहीं हुआ"
         },
         "models": {
           "ending": "एक मॉडल जो समाप्त होता है"
@@ -20191,6 +20239,7 @@
       "wait_for_request": "Başqa bir sorğunu gözləyin",
       "hand_over": "İşi yeni bir sorğuya təhvil verin",
       "delete_task": "Tapşırığı sil",
+      "take_task": "Tək yerinə yetirmək üçün tapşırıq götür",
       "drive_delete": "Diskdən sil",
       "drive_list": "Diskdəkiləri siyahıla",
       "drive_read": "Diskdə faylı oxu",
@@ -20397,7 +20446,9 @@
       "kinds": {
         "task": {
           "reminder": "Xatırlatma",
-          "assigned": "Sizə təyin edildi"
+          "assigned": "Sizə təyin edildi",
+          "worked": "Tapşırığın nəticəsi",
+          "unfinished": "Tapşırıq bitmədi"
         },
         "models": {
           "ending": "Bitən bir model"
@@ -21450,6 +21501,7 @@
       "wait_for_request": "Սպասել մեկ այլ հարցման",
       "hand_over": "Աշխատանքը փոխանցել նոր հարցման",
       "delete_task": "Ջնջել առաջադրանք",
+      "take_task": "Վերցնել առաջադրանքը՝ ինքնուրույն կատարելու համար",
       "drive_delete": "Ջնջել առցանց պահեստից",
       "drive_list": "Ցանկել առցանց պահեստ",
       "drive_read": "Կարդալ ֆայլ առցանց պահեստում",
@@ -21656,7 +21708,9 @@
       "kinds": {
         "task": {
           "reminder": "Հիշեցում",
-          "assigned": "Ձեզ հանձնարարված"
+          "assigned": "Ձեզ հանձնարարված",
+          "worked": "Առաջադրանքի արդյունք",
+          "unfinished": "Առաջադրանքն ավարտված չէ"
         },
         "models": {
           "ending": "Մոդել, որը ավարտվում է"
@@ -22709,6 +22763,7 @@
       "wait_for_request": "სხვა მოთხოვნის ლოდინი",
       "hand_over": "სამუშაოს გადაცემა ახალ მოთხოვნაზე",
       "delete_task": "დავალების წაშლა",
+      "take_task": "მიიღეთ დავალება, რომ ის დამოუკიდებლად შეასრულოთ",
       "drive_delete": "დრაივიდან წაშლა",
       "drive_list": "დრაივის ჩამონათვალი",
       "drive_read": "დრაივში ფაილის წაკითხვა",
@@ -22915,7 +22970,9 @@
       "kinds": {
         "task": {
           "reminder": "შეხსენება",
-          "assigned": "თქვენთვის მინიჭებული"
+          "assigned": "თქვენთვის მინიჭებული",
+          "worked": "დავალების შედეგი",
+          "unfinished": "დავალება არ დასრულებულა"
         },
         "models": {
           "ending": "მოდელი, რომელიც მთავრდება"
@@ -23968,6 +24025,7 @@
       "wait_for_request": "Başka bir isteği bekleyin",
       "hand_over": "İşi yeni bir isteğe devredin",
       "delete_task": "Bir görevi sil",
+      "take_task": "Bir görevi tek başına yapmak için alın",
       "drive_delete": "Bir sürücüden sil",
       "drive_list": "Bir sürücüyü listele",
       "drive_read": "Bir sürücüdeki dosyayı oku",
@@ -24174,7 +24232,9 @@
       "kinds": {
         "task": {
           "reminder": "Hatırlatıcı",
-          "assigned": "Size atandı"
+          "assigned": "Size atandı",
+          "worked": "Bir görevin sonucu",
+          "unfinished": "Tamamlanmamış görev"
         },
         "models": {
           "ending": "Sona erecek bir model"
@@ -25227,6 +25287,7 @@
       "wait_for_request": "Ожидание другого запроса",
       "hand_over": "Поручить работу новому запросу",
       "delete_task": "Удалить задачу",
+      "take_task": "Взять задачу для самостоятельного выполнения",
       "drive_delete": "Удалить из облачного хранилища",
       "drive_list": "Показать содержимое облачного хранилища",
       "drive_read": "Прочитать файл в облачном хранилище",
@@ -25433,7 +25494,9 @@
       "kinds": {
         "task": {
           "reminder": "Напоминание",
-          "assigned": "Назначено вам"
+          "assigned": "Назначено вам",
+          "worked": "Результат задачи",
+          "unfinished": "Задача не завершена"
         },
         "models": {
           "ending": "Модель, которая завершается"
@@ -26486,6 +26549,7 @@
       "wait_for_request": "Чекати на інший запит",
       "hand_over": "Доручити роботу новому запиту",
       "delete_task": "Видалити завдання",
+      "take_task": "Взяти завдання для самостійного виконання",
       "drive_delete": "Видалити з хмарного сховища",
       "drive_list": "Перелічити вміст хмарного сховища",
       "drive_read": "Прочитати файл у хмарному сховищі",
@@ -26692,7 +26756,9 @@
       "kinds": {
         "task": {
           "reminder": "Нагадування",
-          "assigned": "Призначено вам"
+          "assigned": "Призначено вам",
+          "worked": "Результат завдання",
+          "unfinished": "Завдання не завершено"
         },
         "models": {
           "ending": "Модель, яка закінчується"

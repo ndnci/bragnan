@@ -2427,6 +2427,61 @@ test("tasks: proposals, quick add, editor, subtasks, board, lists and the inbox"
   await expect(page.getByRole("heading", { name: "Inbox" })).toHaveCount(0);
 });
 
+test("tasks left to Bragnan: done by itself, read, then marked done by the person", async () => {
+  // It begins at the worker's next minute tick, and its end is seen at the one after.
+  test.setTimeout(300_000);
+  await page.goto("/tasks");
+  const dialog = page.getByRole("dialog", { name: "Tasks" });
+  await dialog.getByRole("textbox", { name: "New task" }).fill("Compare two bikes");
+  await dialog.getByRole("button", { name: "Add", exact: true }).click();
+  await dialog.getByRole("button", { name: /^Compare two bikes/ }).click();
+  const editor = dialog.getByRole("region", { name: "Compare two bikes" });
+  await editor.getByRole("switch", { name: "Leave it to Bragnan" }).click();
+  const when = editor.getByLabel("When it begins");
+  await when.click();
+  await expect(page.getByRole("option", { name: /^On the day it is due/ })).toHaveAttribute(
+    "data-combobox-disabled",
+    "true",
+  );
+  await page.getByRole("option", { name: /^As soon as possible/ }).click();
+  await editor.getByRole("button", { name: "Save", exact: true }).click();
+  const work = editor.getByTestId("task-work");
+  await expect(work).toContainText("Bragnan will do it");
+  await expect(when).toBeVisible();
+  const found = await (await still()).include('[role="dialog"]').analyze();
+  expect(
+    found.violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => v.id),
+  ).toEqual([]);
+  await work.scrollIntoViewIfNeeded();
+  await page.screenshot({ path: "e2e/.results/task-left.png" });
+
+  await expect(work).toContainText("To read", { timeout: 200_000 });
+  // It is not done before the person says so.
+  await expect(dialog.getByRole("checkbox", { name: "Mark “Compare two bikes” as done" })).not.toBeChecked();
+  await work.scrollIntoViewIfNeeded();
+  await page.screenshot({ path: "e2e/.results/task-to-read.png" });
+  await work.getByRole("button", { name: "Read the result" }).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(page.getByText("Compare two bikes").first()).toBeVisible();
+
+  await page.goBack();
+  await work.getByRole("button", { name: "Mark as done" }).click();
+  await expect(work).toHaveCount(0);
+  await editor.getByRole("button", { name: "Delete", exact: true }).click();
+  await confirmWith("Delete");
+  await expect(editor).toHaveCount(0);
+  await page.keyboard.press("Escape");
+
+  // Each person can keep it a mark.
+  await page.goto("/account/agent");
+  const card = page.getByRole("region", { name: "Tasks left to Bragnan" });
+  await expect(card.getByRole("switch")).toBeChecked();
+  await card.scrollIntoViewIfNeeded();
+  await page.screenshot({ path: "e2e/.results/tasks-alone.png" });
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toBeHidden();
+});
+
 test("notifications: channels, outgoing email, a test that tells the truth and where it leads", async () => {
   await openAccount("My Bragnan");
   const dialog = page.getByRole("dialog");

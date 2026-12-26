@@ -440,7 +440,14 @@ export function AutomationEditor({
               <TextInput
                 size="xs"
                 label={t("fields.title")}
-                description={action === "create_task" ? t("fields.titleHelp") : undefined}
+                description={
+                  [
+                    action === "create_task" && t("fields.titleHelp"),
+                    trigger === "event" && inTable && t("fields.rowHelp"),
+                  ]
+                    .filter(Boolean)
+                    .join(" ") || undefined
+                }
                 maxLength={300}
                 value={title}
                 error={errs["action_config.title"]}

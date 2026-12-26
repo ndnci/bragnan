@@ -11,7 +11,7 @@
 //! Writing a program changes nothing that runs, so it does not ask; nothing is approved by a tool. When
 //! the person said that the next versions of an automation need no answer (ADR-0187), one that goes no
 //! further than what they approved runs once its test passed.
-//! A run started by an automation cannot write programs (no automation creates automations).
+//! What runs without the person cannot write programs: neither an automation nor a task left to the assistant.
 
 use std::sync::{Arc, LazyLock};
 use std::time::Duration;
@@ -26,6 +26,7 @@ use serde_json::{Value, json};
 use time::OffsetDateTime;
 use uuid::Uuid;
 
+use super::automations::asked_by_the_person;
 use super::{Effect, Risk, Subject, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
 use crate::feature_requests::Feature;
 use crate::missing::{Missing, What};
@@ -203,22 +204,6 @@ fn tool_error(e: Error) -> ToolError {
     }
 }
 
-/// A run started by an automation never writes programs.
-async fn refuse_in_automation(tx: &mut Tx, run_id: Uuid) -> Result<(), ToolError> {
-    let from_automation: Option<Uuid> = sqlx::query_scalar("SELECT automation_id FROM runs WHERE id = $1")
-        .bind(run_id)
-        .fetch_optional(&mut **tx)
-        .await
-        .map_err(db_err)?
-        .flatten();
-    if from_automation.is_some() {
-        return Err(ToolError::Failed(
-            "an automation's run cannot write automation programs; suggest it to the user instead".into(),
-        ));
-    }
-    Ok(())
-}
-
 /// Tells the person a version waits for them (ADR-0066), in their language.
 async fn notify_pending(tx: &mut Tx, ctx: &ToolCtx, name: &str, v: &Version) -> Result<(), Error> {
     let locale: String = sqlx::query_scalar("SELECT locale FROM users WHERE id = $1")
@@ -354,7 +339,7 @@ impl Tool for CreateScript {
             let d = definition(&args)?;
             let draft = draft_of(&args, None)?;
             let mut tx = ctx.db.scoped(ctx.scope).await?;
-            refuse_in_automation(&mut tx, ctx.run_id).await?;
+            asked_by_the_person(&mut tx, ctx.run_id).await?;
             let now = OffsetDateTime::now_utc();
             let alert = args.get("alert").and_then(Value::as_bool).unwrap_or(false);
             let (a, v) = scripts::create(&mut tx, &d, &draft, now, alert)
@@ -391,7 +376,7 @@ impl Tool for UpdateScript {
         Box::pin(async move {
             let id = automation_id(&args)?;
             let mut tx = ctx.db.scoped(ctx.scope).await?;
-            refuse_in_automation(&mut tx, ctx.run_id).await?;
+            asked_by_the_person(&mut tx, ctx.run_id).await?;
             let a = automations::get(&mut tx, id).await.map_err(tool_error)?;
             let base = scripts::version(&mut tx, id, None).await.ok();
             let draft = draft_of(&args, base.as_ref())?;
