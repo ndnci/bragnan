@@ -96,8 +96,8 @@ see [your computer](computers.md#without-a-window).
 | `bragnan topics` | your topics |
 | `bragnan files` | your files; `files get`, `put`, `edit`, `trash` |
 | `bragnan chats` | your chat apps, and the groups and topics where your assistant answers; `chats answer <group> all` or `mention`, `chats subject <topic> <subject>`, `chats leave <group>` |
-| `bragnan tasks` | your tasks; `tasks add`, `start`, `done`, `reopen` |
 | `bragnan tables` | your tables; `tables show applications --view "To follow up"`, `tables add applications company=Acme state=Waiting`, `tables set`, `tables import prospects.csv`, `tables export` |
+| `bragnan tasks` | your tasks; `tasks add`, `start`, `done`, `reopen`; `tasks leave <task>` leaves one to Bragnan (`--on-its-day`: on the day it is due), `tasks stop <task>` stops it |
 | `bragnan settings` | your settings; `settings set language fr`; `settings layouts` draws the arrangements of the home screen, `--phone` those of a phone, `--ask "like a messenger"` lets your assistant say which ones suit you |
 | `bragnan admin settings` | the settings of the instance, for its administrators; `admin set`, `admin reset` |
 | `bragnan features` | what the instance can do and whether it is on, for its administrators; `features on browser`, `features off browser` |

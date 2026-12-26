@@ -395,6 +395,9 @@ impl Process {
         .register(bragnan_worker::server_jobs::DomainsRecheck::from_config(cfg))
         .register(bragnan_worker::notify_jobs::Deliver { channels })
         .register(bragnan_worker::notify_jobs::Birthdays)
+        .register(bragnan_worker::task_jobs::Alone {
+            on: cfg.features.has(bragnan_tasks::alone::FEATURE),
+        })
         .register(bragnan_worker::model_jobs::Refresh {
             envelope: envelope.clone(),
             mode: cfg.mode,

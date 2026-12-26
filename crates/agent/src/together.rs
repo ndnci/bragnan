@@ -133,7 +133,7 @@ const OTHER: &str = "r.id, r.status::text AS status, coalesce(c.title, v.title) 
           LEFT JOIN contexts c ON c.id = r.context_id
      WHERE r.user_id = app_user() AND r.parent_run_id IS NULL AND NOT m.ephemeral AND v.private IS NULL
        AND v.archived_at IS NULL AND v.forget_at IS NULL AND r.purpose IS NULL
-       AND r.trigger IN ('user', 'channel', 'automation', 'request')";
+       AND r.trigger IN ('user', 'channel', 'automation', 'task', 'request')";
 
 impl Other {
     fn status(&self) -> RunStatus {

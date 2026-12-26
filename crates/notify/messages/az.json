@@ -287,5 +287,14 @@
     "mail": "dünəndən bəri gələn və məndən bir şey gözləyən e-poçtlar",
     "inbox": "Bragnanda hələ oxumadıqlarım, aşağıda verilmişdir",
     "rules": "Gözləyə bilməyənlə başla və nə vaxt olduğunu de. Yeni heç nə olmayanı burax. Bunlardan birinə baxa bilmirsənsə, sonda bir sətirdə de. Yalnız oxu və de: heç nəyi dəyişmə, heç nə göndərmə və heç kimə cavab vermə."
+  },
+  "task": {
+    "ask": "Bu tapşırığımı yerinə yetirin: {title}",
+    "notes": "Nə deyir:",
+    "steps": "Onun hələ ediləcək alt tapşırıqları:",
+    "links": "Nəyə bağlanır:",
+    "worked": "Oxumaq üçün: {title}",
+    "unfinished": "Bitməmiş: {title}",
+    "unfinished_body": "Bir şey məni sona çatmamış dayandırdı. Nə baş verdiyini görmək və ya yenidən cəhd etməyimi istəmək üçün tapşırığı açın."
   }
 }

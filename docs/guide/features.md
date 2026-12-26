@@ -227,8 +227,10 @@ The agent writes tasks with due dates and reminders, and you can too. A task can
 often under **Repeats** (every day, Monday to Friday, every week, every two weeks, every month, every
 year), or say it ("remind me to water the plants every Monday, as a task"). Once it is done, the next one is
 added with the same subtasks, labels, links and reminders, on the first date after today; reopen it by
-mistake and the next one goes away, as long as you did not touch it. **Leave it to Bragnan** marks a task
-for your assistant: it does not start by itself, **Ask it now** prepares the request.
+mistake and the next one goes away, as long as you did not touch it. **Leave it to Bragnan** and your assistant
+does the task by itself, as soon as possible or on the day it is due, then tells you when you can read the result: you
+mark it done yourself. Turned off, it is only marked, and **Ask it now** prepares the request.
+([Tasks left to Bragnan](tasks.md))
 
 Ask for something that repeats or needs watching ("tell me as soon as a PS5 can be bought", "apply to new Rust job
 offers in Lyon, 10 a day at most"), or press **New automation** for ideas to fill in: Bragnan

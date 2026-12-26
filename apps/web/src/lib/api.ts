@@ -2365,10 +2365,16 @@ export function useTasks(q: TaskQuery) {
   });
 }
 
+/** Between two looks at a task Bragnan is doing by itself. */
+const TASK_WORK_MS = 5_000;
+
 export function useTask(id: string | null) {
   return useQuery({
     queryKey: taskKeys.detail(id ?? ""),
     enabled: !!id,
+    // While Bragnan does it by itself, or is about to, where it stands is followed.
+    refetchInterval: (q) =>
+      ["waiting", "working"].includes(q.state.data?.alone?.state ?? "") ? TASK_WORK_MS : false,
     queryFn: () => unwrap(api.GET("/api/v1/tasks/{id}", { params: { path: { id: id ?? "" } } })),
   });
 }
@@ -2425,6 +2431,8 @@ export type TaskInput = {
   parent_id?: string | null;
   assignee_user_id?: string | null;
   assignee_agent?: boolean;
+  /** When Bragnan begins it by itself, once left to it. */
+  start?: Schemas["TaskStart"];
   position?: number;
   label_ids?: string[];
   needs_review?: boolean;
@@ -2443,6 +2451,19 @@ export function useUpdateTask() {
 export function useDeleteTask() {
   return useTaskMutation((id: string) =>
     unwrap(api.DELETE("/api/v1/tasks/{id}", { params: { path: { id } } })),
+  );
+}
+
+/** Bragnan does the task by itself, or does it again (ADR-0163). */
+export function useStartTaskWork() {
+  return useTaskMutation(({ id, start }: { id: string; start: Schemas["TaskStart"] }) =>
+    unwrap(api.POST("/api/v1/tasks/{id}/work", { params: { path: { id } }, body: { start } })),
+  );
+}
+
+export function useStopTaskWork() {
+  return useTaskMutation((id: string) =>
+    unwrap(api.DELETE("/api/v1/tasks/{id}/work", { params: { path: { id } } })),
   );
 }
 

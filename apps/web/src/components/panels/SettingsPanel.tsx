@@ -64,6 +64,7 @@ import { ImportSettings } from "./ImportSettings";
 import { BriefSettings } from "./BriefSettings";
 import { LearningSettings } from "./LearningSettings";
 import { CorrectionsSettings } from "./CorrectionsSettings";
+import { TasksAloneSettings } from "./TasksAloneSettings";
 import { TogetherSettings } from "./TogetherSettings";
 import { UrgentSettings } from "./UrgentSettings";
 import { TopicsFiling } from "./TopicsFiling";
@@ -434,6 +435,7 @@ function Agent() {
     <div className="flex flex-col gap-4">
       <GuideAndSetup />
       <TopicsFiling />
+      <TasksAloneSettings />
       <UrgentSettings />
       <TogetherSettings />
       <CorrectionsSettings />

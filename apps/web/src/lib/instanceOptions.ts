@@ -70,6 +70,7 @@ export const OPTION_CARDS = {
     "feature_outside_media",
     "feature_import_assistant",
     "feature_tables",
+    "feature_tasks_alone",
   ],
   // Shown by SandboxLimits and SandboxBrowsers, with what the server recommends.
   sandbox: [

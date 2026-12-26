@@ -9,13 +9,14 @@ use axum::{
     extract::{Path, Query, State},
     http::StatusCode,
 };
-use bragnan_core::Error;
+use bragnan_agent::alone;
+use bragnan_core::{Error, access::Capability};
 use bragnan_db::{Tx, db_err};
 use bragnan_notify::{self as notify, InboxFilter, Notification};
 use bragnan_tasks::{
     self as tasks, Actor, Assignable, AssigneeFilter, Due, Fields, Filter, Label, LabelFields, Link,
     LinkKind, ListFields, NewLink, NewTask, Place, Reminder, Repeat, Sort, Status, TaskDetail, TaskEvent,
-    TaskList, TaskRow, reminders,
+    TaskList, TaskRow, alone::Start, reminders,
 };
 use serde::{Deserialize, Serialize};
 use utoipa::{IntoParams, ToSchema};
@@ -168,6 +169,9 @@ pub struct TaskRequest {
     #[schema(value_type = Option<Uuid>)]
     pub assignee_user_id: Option<Option<Uuid>>,
     pub assignee_agent: Option<bool>,
+    /// With `assignee_agent`: when the assistant begins it by itself. Left out, a task that is left to it begins as
+    /// soon as it can, or on its day when it repeats.
+    pub start: Option<Start>,
     pub position: Option<f64>,
     pub label_ids: Option<Vec<Uuid>>,
     /// `false` accepts a task the agent proposed.
@@ -231,8 +235,82 @@ pub async fn create_task(
         },
     )
     .await?;
+    let task = left(&state, &mut tx, scope.user_id, &task, false, req.start)
+        .await?
+        .unwrap_or(task);
     commit(tx).await?;
     Ok((StatusCode::CREATED, Json(task)))
+}
+
+/// What leaving a task to the assistant starts. A mark, and nothing more, where it does not do such tasks by
+/// itself: unless the person said when, and is told why not.
+async fn left(
+    state: &AppState,
+    tx: &mut Tx,
+    user: Uuid,
+    task: &TaskRow,
+    was_left: bool,
+    start: Option<Start>,
+) -> Result<Option<TaskRow>, Error> {
+    if !task.assignee_agent || !task.status.open() || (was_left && start.is_none()) {
+        return Ok(None);
+    }
+    let on = state.cfg.features.has(tasks::alone::FEATURE);
+    if start.is_none()
+        && (!on
+            || !alone::wanted(tx).await?
+            || !bragnan_db::capabilities(tx).await?.has(Capability::Automations)
+            || task.assignee_user_id.is_some_and(|u| u != user))
+    {
+        return Ok(None);
+    }
+    let start = start.unwrap_or(if task.repeat.is_some() {
+        Start::Due
+    } else {
+        Start::Soon
+    });
+    alone::leave(tx, Actor::user(user), task.id, start, on).await?;
+    tasks::get(tx, task.id).await.map(Some)
+}
+
+#[derive(Deserialize, ToSchema)]
+#[schema(as = TaskWorkRequest)]
+pub struct WorkRequest {
+    pub start: Start,
+}
+
+#[utoipa::path(post, operation_id = "startTaskWork", path = "/api/v1/tasks/{id}/work", tag = "tasks",
+    params(("id" = Uuid, Path)), request_body = WorkRequest,
+    responses((status = 200, body = TaskRow), (status = 403, body = Problem), (status = 404, body = Problem),
+        (status = 409, body = Problem), (status = 422, body = Problem)))]
+pub async fn start_work(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Json(req): Json<WorkRequest>,
+) -> ApiResult<Json<TaskRow>> {
+    let scope = ctx.scope();
+    let on = state.cfg.features.has(tasks::alone::FEATURE);
+    let mut tx = state.db.scoped(scope).await?;
+    alone::leave(&mut tx, Actor::user(scope.user_id), id, req.start, on).await?;
+    let task = tasks::get(&mut tx, id).await?;
+    commit(tx).await?;
+    Ok(Json(task))
+}
+
+#[utoipa::path(delete, operation_id = "stopTaskWork", path = "/api/v1/tasks/{id}/work", tag = "tasks",
+    params(("id" = Uuid, Path)),
+    responses((status = 200, body = TaskRow), (status = 403, body = Problem), (status = 404, body = Problem)))]
+pub async fn stop_work(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<Json<TaskRow>> {
+    let scope = ctx.scope();
+    let mut tx = state.db.scoped(scope).await?;
+    let task = tasks::alone::stop(&mut tx, Actor::user(scope.user_id), id).await?;
+    commit(tx).await?;
+    Ok(Json(task))
 }
 
 #[utoipa::path(get, operation_id = "getTask", path = "/api/v1/tasks/{id}", tag = "tasks",
@@ -267,6 +345,16 @@ pub async fn update_task(
     let before = tasks::get(&mut tx, id).await?;
     let task = tasks::update(&mut tx, Actor::user(scope.user_id), id, fields).await?;
     bragnan_agent::habits::task_changed(&mut tx, scope, &before, &task).await?;
+    let task = left(
+        &state,
+        &mut tx,
+        scope.user_id,
+        &task,
+        before.assignee_agent,
+        req.start,
+    )
+    .await?
+    .unwrap_or(task);
     commit(tx).await?;
     Ok(Json(task))
 }

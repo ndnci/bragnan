@@ -287,5 +287,14 @@
     "mail": "les e-mails reçus depuis hier qui attendent quelque chose de ma part",
     "inbox": "ce que je n’ai pas encore lu dans Bragnan, donné ci-dessous",
     "rules": "Commencez par ce qui ne peut pas attendre, et dites quand. Laissez de côté ce qui n’a rien de nouveau. Si vous ne pouvez pas consulter l’un de ces éléments, dites-le en une ligne à la fin. Lisez et dites seulement : ne changez rien, n’envoyez rien et ne répondez à personne."
+  },
+  "task": {
+    "ask": "Faites cette tâche : {title}",
+    "notes": "Ce qu’elle dit :",
+    "steps": "Ses sous-tâches encore à faire :",
+    "links": "Ce à quoi elle renvoie :",
+    "worked": "À lire : {title}",
+    "unfinished": "Non terminé : {title}",
+    "unfinished_body": "Quelque chose m’a arrêté avant la fin. Ouvrez la tâche pour voir ce qui s’est passé, ou pour que j’essaie à nouveau."
   }
 }

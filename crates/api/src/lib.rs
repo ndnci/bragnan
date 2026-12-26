@@ -829,6 +829,10 @@ pub fn router(state: AppState) -> Router {
                 .delete(routes::tasks::delete_task),
         )
         .route("/tasks/{id}/events", get(routes::tasks::task_events))
+        .route(
+            "/tasks/{id}/work",
+            post(routes::tasks::start_work).delete(routes::tasks::stop_work),
+        )
         .route("/tasks/{id}/dependencies", post(routes::tasks::add_dependency))
         .route(
             "/tasks/{id}/dependencies/{depends_on}",
