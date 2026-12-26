@@ -17,6 +17,7 @@ interface Web {
     approval: { outsideContent: string; unknownAddress: string; named: string; fields: Texts };
     question: Texts & { problem: Texts };
     screen: Texts;
+    phone: { want: Texts };
     atLimit: Texts;
     stage: Texts;
     say: Texts;
@@ -163,10 +164,11 @@ function shared() {
               ...only(web.voice, "conversation conversationHint conversationNeeds provider"),
               ...only(web.voice.modes, "localHint providerHint providerMissing"),
             },
+            phoneWant: web.run.phone.want,
             computers: {
               ...only(
                 web.computers,
-                "title unnamed nothingAllowed allows allowsScreen chosenThere disconnect disconnectAsk",
+                "title unnamed nothingAllowed allows allowsScreen allowsSites chosenThere disconnect disconnectAsk",
               ),
               state: only(web.computers.state, "there paused away"),
             },

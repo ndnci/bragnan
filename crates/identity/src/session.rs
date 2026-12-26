@@ -473,7 +473,7 @@ pub async fn for_computer(
     let mut tx = db.system().begin().await.map_err(db_err)?;
     // Held until the end: a program signed out meanwhile leaves no computer behind.
     let program: Option<bool> = sqlx::query_scalar(
-        "SELECT kind::text IN ('desktop', 'cli') FROM sessions
+        "SELECT kind::text IN ('desktop', 'cli', 'extension') FROM sessions
           WHERE id = $1 AND user_id = $2 AND revoked_at IS NULL FOR UPDATE",
     )
     .bind(device)
@@ -484,7 +484,7 @@ pub async fn for_computer(
     if program != Some(true) {
         return Err(Error::new(
             bragnan_core::ErrorKind::Forbidden,
-            "Only the desktop app and the terminal connect their computer this way.",
+            "Only the desktop app, the terminal and the browser extension connect what they run on this way.",
         ));
     }
     // Connected again: the session it had is lost to it, and must not go on elsewhere.

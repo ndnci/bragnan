@@ -9,7 +9,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useFormatter, useTranslations } from "use-intl";
 import { approvalBatches } from "@bragnan/client";
 import { unwrap } from "@bragnan/sdk";
-import { useInboxCount } from "@/board";
+import { useInboxCount, useInFront } from "@/board";
 import { useApi, useApp } from "@/state";
 import { ApprovalCard } from "@/ui/ApprovalCard";
 import { ProposalCard } from "@/ui/Proposal";
@@ -27,9 +27,12 @@ export default function Inbox() {
   const api = useApi();
   const { instance } = useApp();
   const qc = useQueryClient();
+  // Asked from the computer, a question for this phone comes while the screen is already open.
+  const inFront = useInFront();
   const approvals = useQuery({
     queryKey: ["inbox", "approvals", instance?.id],
     queryFn: () => unwrap(api.GET("/api/v1/approvals")),
+    refetchInterval: inFront ? 10_000 : false,
   });
   // Settings people asked for, for who may decide (ADR-0140).
   const proposals = useQuery({

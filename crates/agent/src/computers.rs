@@ -9,6 +9,7 @@ use base64::Engine as _;
 use base64::engine::general_purpose::URL_SAFE_NO_PAD;
 use bragnan_computer::answer::{Answer, Done, Failed, Outcome, Screen};
 use bragnan_computer::order::{ACTS, LASTS, Move, Order, PROTOCOL, Signed, What};
+use bragnan_computer::pages::is_site;
 use bragnan_computer::rights::{Decision, HOLDS, Rights};
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_core::ids::new_id;
@@ -53,7 +54,16 @@ pub struct Computer {
     pub created_at: OffsetDateTime,
 }
 
+/// The system of a browser, which is a computer that has only sites (ADR-0169).
+pub const BROWSER: &str = "browser";
+/// Off until an administrator turns it on: what a person does on the web can then be done by a request.
+pub const BROWSER_FEATURE: &str = "your_browser";
+
 impl Computer {
+    pub fn is_browser(&self) -> bool {
+        self.system == BROWSER
+    }
+
     pub fn called(&self) -> &str {
         self.name.as_deref().unwrap_or("computer")
     }
@@ -96,7 +106,13 @@ impl Computer {
     fn compared(&self, what: &What) -> What {
         let mut what = what.clone();
         match &mut what {
-            What::Rights {} | What::Look {} | What::Act { .. } => {}
+            What::Rights {}
+            | What::Look {}
+            | What::Act { .. }
+            | What::Tabs {}
+            | What::Open { .. }
+            | What::Page { .. }
+            | What::Use { .. } => {}
             What::List { path }
             | What::Find { path, .. }
             | What::Read { path }
@@ -165,7 +181,7 @@ const MOST_RIGHTS: usize = 200;
 const LONGEST_PATH: usize = 1024;
 
 pub async fn tell(tx: &mut Tx, scope: Scope, id: Uuid, told: &Told) -> Result<(), Error> {
-    if !["linux", "macos", "windows"].contains(&told.system.as_str()) {
+    if !["linux", "macos", "windows", BROWSER].contains(&told.system.as_str()) {
         return Err(Error::field("system", "invalid"));
     }
     if told.version.chars().count() > 60 {
@@ -183,6 +199,22 @@ pub async fn tell(tx: &mut Tx, scope: Scope, id: Uuid, told: &Told) -> Result<()
         || paths.any(|p| p.as_os_str().len() > LONGEST_PATH)
     {
         return Err(Error::field("rights", "too_long"));
+    }
+    let browser = told.system == BROWSER;
+    let sites = &told.rights.sites;
+    if sites.len() > MOST_RIGHTS {
+        return Err(Error::field("rights", "too_long"));
+    }
+    // A browser has sites and nothing else, a computer everything else and no site.
+    let other = Rights {
+        sites: vec![],
+        ..told.rights.clone()
+    };
+    if browser && other != Rights::default()
+        || !browser && !sites.is_empty()
+        || !sites.iter().all(|s| is_site(&s.name))
+    {
+        return Err(Error::field("rights", "invalid"));
     }
     sqlx::query(
         "INSERT INTO computers (id, tenant_id, user_id, system, version, rights, paused)
@@ -337,8 +369,8 @@ pub async fn holds(tx: &mut Tx, computer: Uuid, run: Uuid, what: &What) -> Resul
     sqlx::query_scalar(
         "SELECT EXISTS (SELECT 1 FROM computer_orders
                          WHERE computer_id = $1 AND run_id = $2 AND approved
-                           AND (starts_with(line, $3) OR ($4 AND line = $5))
-                           AND outcome IN ('done', 'failed') AND taken_at > now() - make_interval(secs => $6)
+                           AND EXISTS (SELECT 1 FROM unnest($3::text[]) AS begins WHERE starts_with(line, begins))
+                           AND outcome IN ('done', 'failed') AND taken_at > now() - make_interval(secs => $4)
                            -- Its person took it back there.
                            AND NOT EXISTS (SELECT 1 FROM computer_orders later
                                             WHERE later.computer_id = $1 AND later.run_id = $2
@@ -347,9 +379,7 @@ pub async fn holds(tx: &mut Tx, computer: Uuid, run: Uuid, what: &What) -> Resul
     )
     .bind(computer)
     .bind(run)
-    .bind(ACTS)
-    .bind(matches!(what, What::Look {}))
-    .bind(What::Look {}.line())
+    .bind(what.accepted_by())
     .bind(HOLDS.as_secs_f64() - 60.0)
     .fetch_one(&mut **tx)
     .await
@@ -685,6 +715,7 @@ mod tests {
                 }],
                 screen: None,
                 hands: None,
+                sites: vec![],
             },
             paused: false,
             there: true,

@@ -106,6 +106,12 @@ pub async fn parts(
                      answer says how many parts there are.",
                     d.file_id
                 ));
+            } else if can_read && crate::recordings::has_sound(&d.mime) {
+                named.push_str(&format!(
+                    "\nIt is a recording, and what is said in it is NOT included here. When the request is about it, \
+                     {READ_FILE} with file_id {} writes it down.",
+                    d.file_id
+                ));
             }
             out.push(Part::Text { text: named });
             continue;

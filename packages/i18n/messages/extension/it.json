@@ -3,7 +3,8 @@
     "error": "Qualcosa è andato storto.",
     "role": "Il tuo ruolo su questa istanza non lo consente. Chiedi a qualcuno che gestisce le persone lì.",
     "cancel": "Annulla",
-    "close": "Chiudi"
+    "close": "Chiudi",
+    "back": "Indietro"
   },
   "pair": {
     "title": "Associa al tuo Bragnan",
@@ -62,5 +63,66 @@
     "moved": "{host} ora risponde a {url}. La sua chiave dimostra che è la stessa istanza. Usare il nuovo indirizzo?",
     "useAddress": "Usa il nuovo indirizzo",
     "untrusted": "Il server {host} non può dimostrare di essere la tua istanza. Non gli viene inviato nulla finché non può."
+  },
+  "hands": {
+    "title": "Agire in questo browser",
+    "intro": "Il tuo assistente può aprire, leggere e utilizzare le pagine qui, sui siti che scegli, dove hai effettuato l'accesso.",
+    "pointSites": "All'inizio non è permesso nulla. Scegli tu ogni sito, qui e da nessun'altra parte.",
+    "pointAsks": "Per premere, scrivere o scegliere qualcosa, ti chiede sempre prima, una volta per ogni richiesta.",
+    "pointPrivate": "Non legge né compila mai password, codici e carte bancarie, e non invia mai un modulo che ne contenga uno.",
+    "pointSeen": "Una cornice intorno alla pagina indica quando funziona lì, con un pulsante per fermarlo.",
+    "start": "Attiva in questo browser",
+    "off": "La persona che gestisce il tuo Bragnan non ha attivato questa funzione.",
+    "other": "Questo browser funziona già con {name}. Disconnettilo prima da lì.",
+    "using": "Bragnan sta usando questa pagina",
+    "stop": "Ferma",
+    "ready": "Bragnan può utilizzare i siti qui sotto.",
+    "noSite": "Connesso. Consenti un primo sito qui sotto.",
+    "paused": "In pausa. Bragnan non può fare nulla in questo browser.",
+    "pause": "Metti in pausa",
+    "resume": "Riprendi",
+    "disconnect": "Disconnetti",
+    "sites": "Siti consentiti",
+    "add": "Consenti un sito",
+    "addHelp": "Il tuo browser ti chiederà di confermare. Viene aperto solo questo sito: mail.example.com è un sito diverso da example.com.",
+    "allow": "Consenti questo sito",
+    "notASite": "Scrivi l'indirizzo di un sito, come example.com.",
+    "denied": "Il tuo browser non ha concesso l'accesso a questo sito.",
+    "remove": "Rimuovi",
+    "removeSite": "Rimuovi {site}",
+    "may": "Il tuo assistente può",
+    "level": {
+      "read": "Leggere le pagine",
+      "use": "Leggere le pagine e agire in esse"
+    },
+    "asks": "Ti chiede",
+    "ask": {
+      "here": "In questo browser, per ogni richiesta",
+      "app": "In Bragnan, anche sul tuo telefono, per ogni richiesta",
+      "never": "Mai per leggere"
+    },
+    "alwaysAsks": "Per agire in una pagina, ti chiede comunque in Bragnan, una volta per ogni richiesta.",
+    "journal": "Cosa è stato fatto qui",
+    "did": {
+      "tabs": "Guardare le schede aperte",
+      "open": "Aprire una pagina",
+      "page": "Leggere una pagina",
+      "press": "Premere",
+      "fill": "Scrivere in",
+      "choose": "Scegli in",
+      "scroll": "Scorri",
+      "back": "Torna indietro"
+    },
+    "howDone": "fatto",
+    "howNot": "non fatto",
+    "question": "Bragnan ti chiede",
+    "wantsRead": "Il tuo assistente vuole leggere le pagine di questo sito.",
+    "wantsUse": "Il tuo assistente vuole agire nelle pagine di questo sito.",
+    "first": "Primo:",
+    "holdsRead": "Il tuo sì vale per questa richiesta e questo sito, per al massimo {minutes} minuti.",
+    "holdsUse": "Il tuo sì vale per tutto ciò che fa su questo sito per questa richiesta, per al massimo {minutes} minuti. Ciò che puoi fare tu, può farlo anche lui: inviare, acquistare o eliminare. Puoi interromperlo in qualsiasi momento.",
+    "yes": "Consenti",
+    "no": "Rifiuta",
+    "nothingAsked": "Bragnan non chiede più nulla. Puoi chiudere questa finestra."
   }
 }

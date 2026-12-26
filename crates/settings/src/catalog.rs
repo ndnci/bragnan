@@ -876,6 +876,18 @@ pub const UNITS: &[Unit] = &[
         "feature_mcp_screens",
         &[switch("BRAGNAN_FEATURE_MCP_SCREENS", "on")],
     ),
+    feature(
+        "feature_recordings",
+        &[switch("BRAGNAN_FEATURE_RECORDINGS", "on")],
+    ),
+    feature(
+        "feature_your_browser",
+        &[switch("BRAGNAN_FEATURE_YOUR_BROWSER", "off")],
+    ),
+    feature(
+        "feature_your_phone",
+        &[switch("BRAGNAN_FEATURE_YOUR_PHONE", "on")],
+    ),
     // How long a private conversation stays after its last message (ADR-0118).
     alone(
         "private_hours",

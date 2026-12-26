@@ -63,6 +63,7 @@ pub const TABLES: &[Table] = &[
     t("model_routes", Member),
     t("media_routes", Member),
     t("voice_settings", Member),
+    t("transcripts", Member),
     // The phrase and how it sounds, written as the engine writes sounds: no recording.
     t("wake_phrases", Member),
     // The member's own; those of the instance name nobody.

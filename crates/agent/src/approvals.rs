@@ -23,11 +23,12 @@ use serde_json::{Value, json};
 use time::{Duration, OffsetDateTime};
 use uuid::Uuid;
 
+use crate::asks::{self, Asks};
 use crate::autonomy;
 use crate::grants::{self, Kind, Reach};
 use crate::policy::{self, Decision, Origin, Rule};
 use crate::protocol::{EventType, RunStatus};
-use bragnan_mcp::modern::{self, Answers, Asks};
+use bragnan_mcp::modern::{self, Answers};
 
 use crate::tools::{Risk, ServerAsks, Shown, Tool, ToolCtx, ToolDef};
 use crate::{RUN_QUEUE, events, runs};
@@ -556,7 +557,11 @@ pub async fn question(
             None => q.message.clone(),
         })
         .collect();
-    let summary = cut(format!("{}: {}", wants.asks.server, said.join("\n")), 1900);
+    let summary = match &wants.asks.phone {
+        Some(phone) => phone.why.clone(),
+        None => format!("{}: {}", wants.asks.server, said.join("\n")),
+    };
+    let summary = cut(summary, 1900);
     let id = new_id();
     let approval = sqlx::query_as::<_, Approval>(sqlx::AssertSqlSafe(format!(
         "INSERT INTO approvals (id, tenant_id, user_id, run_id, step_id, tool, tool_call_id, risk, summary, expires_at, batch_id, question, server_state)
@@ -602,8 +607,11 @@ pub async fn reply(db: &Db, scope: Scope, id: Uuid, given: &Value) -> Result<App
     let Some(asks) = &current.question else {
         return Err(Error::field("reply", "invalid"));
     };
-    let responses =
-        modern::accepted(&asks.0.questions, given).map_err(|(field, code)| Error::field(&field, code))?;
+    let responses = match &asks.0.phone {
+        Some(phone) => asks::given(&phone.want, given),
+        None => modern::accepted(&asks.0.questions, given),
+    }
+    .map_err(|(field, code)| Error::field(&field, code))?;
     let settled = sqlx::query_as::<_, Approval>(sqlx::AssertSqlSafe(format!(
         "UPDATE approvals SET status = 'approved', remember = 'once', decided_at = now(), reply = $2
           WHERE id = $1 RETURNING {COLUMNS}"
@@ -646,10 +654,14 @@ async fn notify_pending(tx: &mut Tx, scope: Scope, a: &Approval, action: &str) -
             user_id: scope.user_id,
             kind: "approval.requested",
             title: match &a.question {
+                Some(asks) if asks.0.phone.is_some() => t.phone_title.into(),
                 Some(asks) => bragnan_notify::text::fill(t.question_title, &[("name", &asks.0.server)]),
                 None => t.approval_title.into(),
             },
             body: Some(match &a.question {
+                Some(sqlx::types::Json(Asks {
+                    phone: Some(phone), ..
+                })) => phone.why.clone(),
                 Some(asks) => asks
                     .0
                     .questions

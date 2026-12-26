@@ -282,7 +282,10 @@ outside_media|on|||Videos and sounds of other sites|A YouTube, Vimeo, Dailymotio
 import_assistant|on|||Moving in with the help of the assistant|Over SSH, Bragnan looks at a person's old server, brings what it finds and compares
 tables|on|||Tables|Databases people make for what they follow, that Bragnan fills, finds and counts
 tasks_alone|on|||Tasks done alone|The assistant begins by itself the tasks people leave to it, and tells them when they can read the result
-mcp_screens|on|||Screens of connected services|A connected service may show its result in a page of its own under the answer, kept apart from the rest"
+mcp_screens|on|||Screens of connected services|A connected service may show its result in a page of its own under the answer, kept apart from the rest
+recordings|on|||Notes of recordings|What is said in a meeting, a memo or a video is written down, then summed up
+your_browser|off||sensitive|Acting in people's own browsers|With the browser extension, Bragnan reads and uses the sites each person allows, where they are signed in
+your_phone|on|||Asking people's phones|Bragnan asks the phone app for a place, a contact or calendar events, and the person sends it or not"
 # Those the helpers of a big request can have, the recommended one first (ADR-0161).
 HELPERS_BROWSERS="text light same"
 # How the home screen can be arranged (contracts/layouts.json).

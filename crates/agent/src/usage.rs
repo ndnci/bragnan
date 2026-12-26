@@ -101,7 +101,7 @@ impl Made {
         use bragnan_providers::ModelUse;
         match self.makes {
             ModelUse::Image => Unit::Image,
-            ModelUse::Video if self.seconds.is_some() => Unit::Second,
+            ModelUse::Video | ModelUse::Transcription if self.seconds.is_some() => Unit::Second,
             ModelUse::Speech => Unit::ThousandCharacters,
             _ => Unit::File,
         }

@@ -1950,7 +1950,14 @@
         "paused": "Satt på pause",
         "name_new": "Nytt navn",
         "title_new": "Ny tittel",
-        "text_new": "Ny tekst"
+        "text_new": "Ny tekst",
+        "browser": "Nettleser",
+        "site": "Nettsted",
+        "page_to_open": "Side som skal åpnes",
+        "page_press": "Trykk først på",
+        "page_fill": "Skriv først i",
+        "page_choose": "Velg først i",
+        "page_scroll": "Rull først"
       },
       "oneByOne": "Svar én etter én",
       "together": "Svar alle på én gang ({count})",
@@ -1989,6 +1996,19 @@
         "required": "Dette feltet er obligatorisk.",
         "out_of_range": "Dette er for kort, for langt eller utenfor rekkevidde.",
         "invalid": "Denne verdien er ikke gyldig."
+      }
+    },
+    "phone": {
+      "title": "Assistenten din spør telefonen din",
+      "hint": "Åpne Bragnan-appen på telefonen din: den spør deg der, viser hva som vil bli sendt, og sender ingenting før du sier ifra.",
+      "decline": "Ikke svar",
+      "want": {
+        "where": "Hvor telefonen din er, innenfor omtrent en kilometer",
+        "wherePrecise": "Nøyaktig hvor telefonen din er",
+        "contact": "En kontakt du velger",
+        "contactNamed": "En kontakt du velger: {name}",
+        "events": "Hva telefonens kalendere inneholder, fra {from} til {to}",
+        "add_event": "En hendelse å legge til i telefonens kalender"
       }
     },
     "screen": {
@@ -4573,6 +4593,10 @@
       "connect": "Koble til en lagring på nett",
       "manage": "Lagring på nett"
     },
+    "notes": {
+      "make": "Lag notater",
+      "request": "Lag notater av opptaket «{name}» i mine Filer: hva som ble sagt kort, hva som ble bestemt, og hvem som gjør hva."
+    },
     "versions": {
       "title": "Versjoner",
       "intro": "Å laste opp en fil på nytt beholder de tidligere versjonene. Gjenopprett en når som helst.",
@@ -5647,7 +5671,11 @@
       "delete": "Legg i søpla",
       "run": "Start et program",
       "look": "Se på skjermen",
-      "act": "Mus og tastatur"
+      "act": "Mus og tastatur",
+      "tabs": "Se på de åpne fanene",
+      "open": "Åpne en side",
+      "page": "Les en side",
+      "use": "Handle på en side"
     },
     "acts": {
       "press": "Trykk på «{name}»",
@@ -5656,7 +5684,9 @@
       "type": "Skriv en tekst",
       "keys": "Trykk på {keys}",
       "down": "Rull ned",
-      "up": "Rull opp"
+      "up": "Rull opp",
+      "choose": "Velg «{choice}» i «{name}»",
+      "back": "Gå tilbake til forrige side"
     },
     "outcomes": {
       "working": "Pågår",
@@ -5689,15 +5719,29 @@
     "way": "Hvordan koble den til",
     "ways": {
       "desktop": "Med appen",
-      "terminal": "Uten vindu"
+      "terminal": "Uten vindu",
+      "browser": "Nettleseren din"
     },
     "waysHelp": {
       "desktop": "Installer Bragnan-appen på den datamaskinen og koble den til din Bragnan. Åpne deretter «Denne datamaskinen» i appen og velg hva assistenten din kan gjøre der. Ingenting er tillatt før det.",
-      "terminal": "For en server, eller en datamaskin du bruker fra en terminal: programmet «bragnan» gjør det alene. Det åpner filer og starter programmer, og ser ikke skjermen eller bruker musen. Lag en kode, og kjør deretter kommandoen som vises."
+      "terminal": "For en server, eller en datamaskin du bruker fra en terminal: programmet «bragnan» gjør det alene. Det åpner filer og starter programmer, og ser ikke skjermen eller bruker musen. Lag en kode, og kjør deretter kommandoen som vises.",
+      "browser": "Assistenten din leser og bruker nettstedene du velger, der du er innlogget. I den nettleseren installerer du Bragnan-utvidelsen og kobler den til i Enheter. Åpne deretter «Handle i denne nettleseren» i utvidelsen: ingenting er tillatt før det."
     },
     "connected": "Datamaskinen er tilkoblet. Velg hva som er tillatt på den der.",
     "allowsHands": "Den kan bruke musen og tastaturet",
-    "hands": "Mus og tastatur"
+    "hands": "Mus og tastatur",
+    "allowsSites": "{count, plural, one {# nettsted} other {# nettsteder}}",
+    "siteRead": "Les sidene",
+    "siteWrite": "Les sidene og handle på dem",
+    "noSiteHelp": "Ingenting ennå. Velg nettstedene i Bragnan-utvidelsen for den nettleseren, under «Handle i denne nettleseren».",
+    "chosenInBrowser": "Dette er valgt i utvidelsen, i selve nettleseren. Bragnan viser det her og kan ikke endre det.",
+    "askSite": {
+      "here": "spør deg i nettleseren, én gang per forespørsel",
+      "app": "spør deg i Bragnan, én gang per forespørsel",
+      "never": "spør ikke om å lese; handling spør alltid"
+    },
+    "browser": "Nettleser",
+    "browserOff": "En administrator kan slå dette på i Administrasjon, Funksjoner."
   },
   "people": {
     "forMe": "Invitasjoner til deg",
@@ -11060,7 +11104,10 @@
       "delete_rows": "Slett rader i en tabell",
       "change_table": "Lag eller endre en tabell",
       "read_automation": "Les en automatisering",
-      "change_automation": "Endre en automatisering"
+      "change_automation": "Endre en automatisering",
+      "my_browser_read": "Les sider i nettleseren min",
+      "my_browser_act": "Handle i nettleseren min",
+      "my_phone": "Spør telefonen min"
     },
     "about": {
       "addresses_create": "Lager et alias eller en midlertidig adresse som leverer til deg.",
@@ -11211,7 +11258,10 @@
       "delete_rows": "Sletter rader i en tabell permanent.",
       "change_table": "Lager en tabell for deg, eller endrer navn og kolonner.",
       "read_automation": "Leser én av automatiseringene dine med de siste kjøringene, for å finne hvorfor den feiler eller hvordan den kan bli bedre.",
-      "change_automation": "Endrer én av automatiseringene dine, etter at du godkjenner det."
+      "change_automation": "Endrer én av automatiseringene dine, etter at du godkjenner det.",
+      "my_browser_read": "Åpner og leser sider i din egen nettleser, på nettstedene du har tillatt der.",
+      "my_browser_act": "Trykker, skriver og velger på sidene i din egen nettleser, på nettstedene der du har tillatt det.",
+      "my_phone": "Spør telefonen din om et sted, en kontakt eller hendelser, og du sender det eller ikke."
     },
     "details": {
       "addresses_create": "Oppretter en adresse på denne serverens domene som leverer til din hovedadresse: et alias med navnet du ønsker, eller en midlertidig adresse med et tilfeldig navn, for eksempel for en registrering. En midlertidig adresse slutter å motta etter den angitte tiden, fra én time til {$addressDays} dager. Du godkjenner hver adresse før den opprettes.",
@@ -11291,7 +11341,7 @@
       "mail_read": "Leser én e-post i postkassen din: avsender, mottakere, dato, emne, tekst og navnene på vedleggene. Den forblir ulest for deg.",
       "mail_search": "Søker i innboksen eller en annen mappe i postkassen din, etter avsender, ord eller datoer, nyeste først. Gir dato, avsender og emne for hver e-post; ingenting markeres som lest.",
       "mail_send": "Sender en ny e-post eller et svar fra en av e-postkontoene dine. Du ser hver melding og godkjenner den før den sendes.",
-      "read_file": "Leser teksten i en fil som er vedlagt meldingen din eller lagret i Filene dine, i flere deler når den er lang: tekstfiler, og teksten i PDF-, Word-, Excel- og PowerPoint-filer og e-poster, hentet ut på denne serveren i en egen prosess. Skannede sider og bilder av tekst (PNG, JPEG, WebP) har ingen tekst å hente ut: en modell som ser bilder, en av dine, skriver ned hva de sier, {$scanPages} sider på det meste, med mindre administratoren har slått det av.",
+      "read_file": "Leser teksten i en fil som er vedlagt meldingen din eller lagret i Filene dine, i flere deler når den er lang: tekstfiler, og teksten fra PDF-, Word-, Excel- og PowerPoint-filer og e-poster, hentet ut på denne serveren i en egen prosess. Skannede sider og bilder av tekst (PNG, JPEG, WebP) har ingen tekst å hente ut: en modell som ser bilder, en av dine, skriver ned hva de sier, {$scanPages} sider maksimalt, med mindre administratoren har slått det av. Det som sies i et opptak eller en video, {$recordingHours} timer maksimalt, skrives ned av det du bruker for stemmen din; teksten beholdes like lenge som filen, slik at ingenting gjøres to ganger.",
       "write_file": "Skriver en tekstfil i Filer (notater, Markdown, kode, CSV, innstillinger), eller endrer en som finnes, helt eller delvis. Hver endring er en ny versjon: den forrige beholdes, og du kan gå tilbake til den i Filer. Den endrer aldri en fil du har delt via en lenke, en i søpla, eller en som har endret seg siden den ble lest. Ikke for PDF, kontordokumenter eller bilder.",
       "write_office_file": "Skriver et Word-dokument, en Excel-arbeidsbok eller en PowerPoint-presentasjon i filene dine, på denne serveren: ingenting sendes noe sted. Diagrammer og formler kan endres i etterkant. Den bruker kun bilder fra filene dine, og avviser formler som vil nå et nettsted, en annen fil eller et program. Den skriver kun på nytt en fil den selv har skrevet, som en ny versjon: dine filer blir aldri overskrevet.",
       "recall": "Søker i det den husker om deg og dokumentene du har gitt den, for å svare med det du allerede har fortalt. Hvert resultat kommer med kilden.",
@@ -11362,7 +11412,10 @@
       "delete_rows": "Sletter rader i en tabell permanent, med deres historikk: de kan ikke gjenopprettes. Du ser radnavnene først. Kolonnene og selve tabellen slettes bare av deg, på deres skjerm.",
       "change_table": "Lager en ny tabell med kolonner som passer det du følger, eller endrer én: navnet, kolonnene, deres valg. Det tømmer aldri en celle, og sletter aldri en kolonne eller en tabell: du gjør det på deres skjerm.",
       "read_automation": "Leser en av automatiseringene dine: innstillingene, programmet, hvordan de siste kjøringene endte, og hva de svarte eller skrev ut. Det endrer ingenting.",
-      "change_automation": "Endrer navnet, forespørselen eller tidspunktet for en automatisering, eller setter den på pause og slår den på igjen. Du ser hva den var og hva den blir, og godkjenner hver endring før den utføres. Den godkjenner aldri et program."
+      "change_automation": "Endrer navnet, forespørselen eller tidspunktet for en automatisering, eller setter den på pause og slår den på igjen. Du ser hva den var og hva den blir, og godkjenner hver endring før den utføres. Den godkjenner aldri et program.",
+      "my_browser_read": "Lister opp fanene som viser et nettsted du har tillatt, åpner en side på et slikt nettsted i en ny fane, og leser teksten. Det er din egen nettleser: nettstedet kjenner deg som når du besøker det. Bare nettstedene du valgte i Bragnan-utvidelsen; den ser ikke dine andre faner, din historikk eller dine informasjonskapsler. Den spør deg slik du valgte for hvert nettsted, der eller i Bragnan, og ditt ja gjelder for den forespørselen, i maks {$computerLookMinutes} minutter. Den leser aldri det som står i et felt for passord, kode eller bankkort.",
+      "my_browser_act": "Trykker på en knapp, fyller ut et felt, velger i en liste, ruller eller går tilbake på en side i din egen nettleser, én ting om gangen, og leser siden etter hver handling. Bare på nettstedene der du har tillatt det, i Bragnan-utvidelsen. Den spør alltid: ditt ja, i nettleseren eller i Bragnan, gjelder for den forespørselen og det nettstedet, i maks {$computerLookMinutes} minutter, og dekker alt den gjør der for det. Det du kan gjøre på det nettstedet, kan den også gjøre: sende, kjøpe eller slette. En ramme rundt siden viser når den jobber, med en knapp for å stoppe den. Den fyller aldri ut et passord, en kode eller et bankkort, og sender aldri et skjema som inneholder ett: den delen gjør du.",
+      "my_phone": "Spør Bragnan-appen på telefonen din om én ting: hvor den er, en kontakt du velger, hva kalenderne inneholder for maks {$phoneDays} dager, eller en hendelse å legge til. Appen forklarer hvorfor, viser hva som vil bli sendt, og sender det først når du trykker på knappen: ingenting gis av seg selv, og det fungerer bare mens du bruker appen. Uten at din nøyaktige posisjon blir bedt om, avrundes den til omtrent en kilometer. Spørsmålet venter en dag, deretter fortsetter forespørselen uten det."
     }
   },
   "notFound": {
@@ -12275,6 +12328,12 @@
         "value_on": "På: personer kan be om dem",
         "value_off": "Av: Bragnan skriver kun tekstfiler"
       },
+      "feature_recordings": {
+        "name": "Notater av opptak",
+        "about": "Det som sies i et møte, en forelesning, en talemelding eller en video skrives ned, med tidspunkt for hvert avsnitt, deretter kan Bragnan oppsummere det, liste opp hva som ble bestemt og lage oppgaver av det. Lyden går til det hver person bruker for stemmen sin: denne serveren eller en leverandør, hvor det teller med i deres forbruksgrenser.",
+        "value_on": "På: opptak skrives ned",
+        "value_off": "Av: opptak blir bare lagret"
+      },
       "home_layout": {
         "name": "Oppstilling av startskjermen",
         "about": "Hvordan startskjermen er arrangert, for de som ikke valgte noe.",
@@ -12315,6 +12374,18 @@
         "about": "En tilkoblet tjeneste (MCP) kan vise resultatet på en egen side under svaret: et kart, en plan, en tavle. Denne siden får bare dette resultatet, og det den ønsker å endre, spør den personen først.",
         "value_on": "På: siden vises under svaret",
         "value_off": "Av: resultater vises som tekst, og tidligere skjermer er skjulte"
+      },
+      "feature_your_browser": {
+        "name": "Handle i folks egne nettlesere",
+        "about": "Med Bragnan-utvidelsen leser og bruker assistenten nettstedene som hver person tillater i sin egen nettleser, der de er innlogget. Hver person velger nettstedene der, ett etter ett, og handling spør alltid dem først. Det de kan gjøre på disse nettstedene, kan den også gjøre: slå bare på dette for personer du stoler på at velger godt.",
+        "value_on": "På: hver person kan koble til nettleseren sin",
+        "value_off": "Av: ingens nettleser kan nås"
+      },
+      "feature_your_phone": {
+        "name": "Spørre folks telefoner",
+        "about": "Assistenten kan spørre telefonappen om det bare telefonen har: hvor den er, en kontakt, hva kalenderne inneholder, eller en hendelse å legge til. Appen viser hva som blir spurt om og hvorfor, og hver person sender det eller ikke. Ingenting gis av seg selv, og ingens telefon blir fulgt.",
+        "value_on": "På: assistenten kan spørre, hver person bestemmer",
+        "value_off": "Av: telefoner blir aldri spurt"
       }
     },
     "amounts": {

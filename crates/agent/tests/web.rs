@@ -115,7 +115,7 @@ fn documents() -> Arc<Documents> {
             })
         })
     });
-    Documents::new(extract, None)
+    Documents::new(extract, None, None)
 }
 
 #[tokio::test]

@@ -219,6 +219,13 @@ pub fn provider_defaults(
     }
 }
 
+/// The model that writes down speech with these settings, when the provider has one.
+pub fn writes_down(kind: ProviderKind, s: &Settings) -> Option<String> {
+    s.stt_model
+        .clone()
+        .or_else(|| provider_defaults(kind).0.map(str::to_owned))
+}
+
 /// Where the caller's speech goes, for the server-side modes.
 pub enum Engine {
     /// The browser handles speech: nothing to do here.
@@ -321,16 +328,12 @@ pub async fn transcribe_with(
     mime: &str,
     language: Option<String>,
 ) -> Result<String, Error> {
-    let model = s
-        .stt_model
-        .clone()
-        .or_else(|| provider_defaults(kind).0.map(str::to_owned))
-        .ok_or_else(|| {
-            Error::new(
-                ErrorKind::Validation,
-                "Choose a transcription model in My Bragnan → Voice.",
-            )
-        })?;
+    let model = writes_down(kind, s).ok_or_else(|| {
+        Error::new(
+            ErrorKind::Validation,
+            "Choose a transcription model in My Bragnan → Voice.",
+        )
+    })?;
     let t = provider
         .transcribe(TranscribeRequest {
             model,

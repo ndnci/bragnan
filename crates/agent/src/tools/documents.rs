@@ -13,6 +13,7 @@ use bragnan_memory::extract::{ExtractError, Extracted, Kind};
 use bragnan_providers::BoxFuture;
 
 use super::{ToolCtx, ToolError};
+use crate::recordings::Ears;
 use crate::runs;
 use crate::scans::{self, Eyes, Reader};
 
@@ -38,14 +39,17 @@ pub struct Documents {
     extract: Extract,
     /// Reads scans and photos (ADR-0160), where the instance allows it.
     eyes: Option<Eyes>,
+    /// Writes down recordings (ADR-0167), where the instance allows it.
+    ears: Option<Ears>,
     kept: Mutex<VecDeque<(String, Instant, Arc<Extracted>)>>,
 }
 
 impl Documents {
-    pub fn new(extract: Extract, eyes: Option<Eyes>) -> Arc<Self> {
+    pub fn new(extract: Extract, eyes: Option<Eyes>, ears: Option<Ears>) -> Arc<Self> {
         Arc::new(Self {
             extract,
             eyes,
+            ears,
             kept: Mutex::new(VecDeque::new()),
         })
     }
@@ -59,7 +63,11 @@ impl Documents {
                 ))
             })
         });
-        Self::new(nothing, None)
+        Self::new(nothing, None, None)
+    }
+
+    pub fn ears(&self) -> Option<&Ears> {
+        self.ears.as_ref()
     }
 
     /// The text kept under `key`, if it is still fresh.
@@ -215,7 +223,7 @@ mod tests {
         let draw: scans::Draw = Arc::new(|_, _, _| Box::pin(async { Err(ExtractError::Empty) }));
         let eyes = Eyes::new(draw, bragnan_core::config::Mode::Production);
         let nothing: Extract = Arc::new(|_, _| Box::pin(async { Err(ExtractError::Empty) }));
-        let docs = Documents::new(nothing, Some(eyes));
+        let docs = Documents::new(nothing, Some(eyes), None);
         assert_eq!(docs.kind("image/png", "receipt.png"), Some(Kind::Picture));
     }
 }

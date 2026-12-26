@@ -228,14 +228,6 @@ pub struct Asked {
     pub state: Option<String>,
 }
 
-/// Questions, and the server that asks them: what the person is shown.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, utoipa::ToSchema)]
-#[schema(as = ServerAsks)]
-pub struct Asks {
-    pub server: String,
-    pub questions: Vec<Question>,
-}
-
 /// The answers a call is made again with.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Answers {

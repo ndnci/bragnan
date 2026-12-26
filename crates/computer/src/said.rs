@@ -70,6 +70,8 @@ pub struct Said {
     /// What is done first with the mouse or the keyboard, in one word, and on what. The text it writes is in `text`.
     pub act: Option<&'static str>,
     pub first: Option<String>,
+    /// The site of the page it is about.
+    pub site: Option<String>,
 }
 
 impl Said {
@@ -85,7 +87,18 @@ impl Said {
                 said.first = Some(on_a_line(act.on())).filter(|on| !on.trim().is_empty());
                 said.text = act.text().map(seen);
             }
-            What::Rights {} | What::Look {} => {}
+            What::Rights {} | What::Look {} | What::Tabs {} => {}
+            What::Open { address } => {
+                said.site = what.site();
+                said.words = Some(on_a_line(address));
+            }
+            What::Page { site, .. } => said.site = Some(on_a_line(site)),
+            What::Use { site, act, .. } => {
+                said.site = Some(on_a_line(site));
+                said.act = Some(act.word());
+                said.first = Some(on_a_line(act.on())).filter(|on| !on.trim().is_empty());
+                said.text = act.text().map(seen);
+            }
             What::List { path: p } | What::Read { path: p } | What::MakeFolder { path: p } => {
                 said.paths.push(path(p));
             }

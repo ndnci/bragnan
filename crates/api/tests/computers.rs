@@ -15,9 +15,10 @@ use bragnan_agent::sights;
 use bragnan_agent::tools::computer::{
     COMPUTER_ACT, COMPUTER_CHANGE, COMPUTER_FILES, COMPUTER_LIST, COMPUTER_LOOK, COMPUTER_RUN, ComputerAccess,
 };
+use bragnan_agent::tools::my_browser;
 use bragnan_agent::tools::{Registry, ToolCtx, ToolError};
 use bragnan_api::{AppState, router};
-use bragnan_computer::answer::{Answer, Done, Failed, Item, Outcome, Screen, Window};
+use bragnan_computer::answer::{Answer, Done, Failed, Item, Outcome, Page, Screen, Tab, Window};
 use bragnan_computer::follow::{Computer, Person};
 use bragnan_computer::link::{self, Ended};
 use bragnan_computer::order::{Act, Order, What};
@@ -116,6 +117,11 @@ impl Drop for There {
 }
 
 async fn lab() -> Lab {
+    lab_with("on").await
+}
+
+/// `browsers`: whether an administrator lets people connect their own browser (ADR-0169).
+async fn lab_with(browsers: &'static str) -> Lab {
     let db = fresh_db().await;
     let root = std::env::temp_dir().join(format!("bragnan-computers-{}", Uuid::now_v7()));
     std::fs::create_dir_all(root.join("files")).unwrap();
@@ -130,6 +136,7 @@ async fn lab() -> Lab {
         "BRAGNAN_STORAGE_DIR" => Some(root.join("storage").to_string_lossy().into_owned()),
         // One test asks every operation twice.
         "BRAGNAN_API_RATE_LIMIT" => Some("100000".into()),
+        "BRAGNAN_FEATURE_YOUR_BROWSER" => Some(browsers.into()),
         _ => None,
     })
     .unwrap();
@@ -230,6 +237,7 @@ impl Lab {
             programs: vec![Allowed { path: shell(), ask }],
             screen: Some(ask),
             hands: Some(ask),
+            sites: vec![],
         }
     }
 
@@ -501,6 +509,7 @@ async fn an_instance_that_widens_the_rights_gets_nothing_more() {
         programs: vec![],
         screen: None,
         hands: None,
+        sites: vec![],
     };
     sqlx::query("UPDATE computers SET rights = $1")
         .bind(sqlx::types::Json(&all))
@@ -1183,10 +1192,7 @@ async fn a_computer_connected_by_the_desktop_app_ends_with_it() {
         .call(Method::POST, "/api/v1/computers", json!({ "name": "Desk" }))
         .await;
     assert_eq!(s, StatusCode::FORBIDDEN);
-    assert!(
-        why.to_string().contains("the desktop app and the terminal"),
-        "{why}"
-    );
+    assert!(why.to_string().contains("the browser extension connect"), "{why}");
 
     static DESKTOP: Program = Program {
         agent: "bragnan-desktop/test",
@@ -1245,4 +1251,228 @@ async fn a_computer_connected_by_the_desktop_app_ends_with_it() {
         .unwrap();
     assert!(matches!(ended, Ended::Closed(_)), "{ended}");
     assert_eq!(lab.seen(there.id).await, Value::Null);
+}
+
+/// Says what a computer is, on a session of its own: the status of the answer, and its id.
+async fn says(lab: &Lab, system: &str, rights: Value) -> (StatusCode, Uuid) {
+    let session = lab
+        .paired(&format!("{system}-{}", Uuid::now_v7()))
+        .await
+        .load()
+        .unwrap();
+    let told = lab
+        .http
+        .put(format!("{}/api/v1/computer", lab.url))
+        .bearer_auth(session.token)
+        .json(&json!({ "system": system, "version": "Chrome 148", "rights": rights, "paused": false }))
+        .send()
+        .await
+        .unwrap();
+    (told.status(), session.id.unwrap().parse().unwrap())
+}
+
+fn sites() -> Value {
+    json!({ "folders": [], "programs": [], "sites": [
+        { "name": "read.test", "write": false, "ask": "never" },
+        { "name": "shop.test", "write": true, "ask": "never" },
+    ] })
+}
+
+/// A browser that follows what it is given, as its extension does.
+fn follows(lab: &Lab, id: Uuid) -> JoinHandle<()> {
+    let (db, envelope, me) = (lab.db.clone(), lab.envelope.clone(), lab.me);
+    tokio::spawn(async move {
+        let mut tx = db.scoped(me).await.unwrap();
+        computers::connect(&mut tx, id, Uuid::now_v7()).await.unwrap();
+        tx.commit().await.unwrap();
+        loop {
+            if let Some(taken) = computers::take(&db, &envelope, me, id, None).await.unwrap() {
+                let order: Order = serde_json::from_str(&taken.signed.document).unwrap();
+                let page = |tab, address: &str| {
+                    Done::Page(Page {
+                        tab,
+                        site: order.what.site().unwrap(),
+                        address: address.into(),
+                        title: "A page".into(),
+                        text: format!("approved: {}", order.approved),
+                        part: 1,
+                        parts: 1,
+                        ..Page::default()
+                    })
+                };
+                let result = match &order.what {
+                    What::Tabs {} => Done::Tabs {
+                        tabs: vec![Tab {
+                            tab: 7,
+                            site: "read.test".into(),
+                            title: Some("My orders".into()),
+                            address: None,
+                            front: true,
+                        }],
+                    },
+                    What::Open { address } => page(8, address),
+                    What::Page { tab, .. } | What::Use { tab, .. } => page(*tab, "https://shop.test/"),
+                    other => panic!("not for a browser: {other:?}"),
+                };
+                let answer = Answer {
+                    number: taken.number,
+                    outcome: Outcome::Done { result },
+                };
+                let mut tx = db.scoped(me).await.unwrap();
+                assert!(computers::answer(&mut tx, me, id, answer).await.unwrap());
+                tx.commit().await.unwrap();
+            }
+            tokio::time::sleep(Duration::from_millis(20)).await;
+        }
+    })
+}
+
+#[tokio::test]
+async fn a_browser_has_sites_and_nothing_else() {
+    let lab = lab().await;
+    let mixed = json!({ "folders": [], "programs": [], "screen": "app",
+                        "sites": [{ "name": "read.test", "write": false, "ask": "never" }] });
+    assert_eq!(
+        says(&lab, "browser", mixed).await.0,
+        StatusCode::UNPROCESSABLE_ENTITY
+    );
+    assert_eq!(
+        says(&lab, "linux", sites()).await.0,
+        StatusCode::UNPROCESSABLE_ENTITY
+    );
+    let wrong = json!({ "folders": [], "programs": [],
+                        "sites": [{ "name": "https://read.test/", "write": false, "ask": "never" }] });
+    assert_eq!(
+        says(&lab, "browser", wrong).await.0,
+        StatusCode::UNPROCESSABLE_ENTITY
+    );
+
+    let (told, id) = says(&lab, "browser", sites()).await;
+    assert_eq!(told, StatusCode::NO_CONTENT);
+    let seen = lab.seen(id).await;
+    assert_eq!(seen["system"], "browser");
+    assert_eq!(seen["rights"]["sites"][1]["name"], "shop.test", "{seen}");
+    // It is not one of the computers that have files, and the tools of these do not reach it.
+    let files = json!({ "action": "list", "path": "/home" });
+    let tool = lab.tools.get(COMPUTER_FILES).unwrap();
+    let none = tool.call(lab.ctx("c", false), files).await;
+    assert!(matches!(none, Err(ToolError::Missing(_))));
+}
+
+#[tokio::test]
+async fn the_extension_connects_its_browser_and_takes_it_away_with_it() {
+    static EXTENSION: Program = Program {
+        agent: "bragnan-extension/test",
+        kind: "extension",
+        other_kind: "another kind",
+        pair_first: "pair first",
+        pair_again: "pair again",
+    };
+    let lab = lab().await;
+    let http = bragnan_paired::http::plain_client(&EXTENSION).unwrap();
+    let who = pair::inspect(&http, &lab.url, None).await.unwrap();
+    let code = lab.code("extension").await;
+    let session = pair::redeem(&http, &lab.url, &code, None, "Chrome", &who, &EXTENSION)
+        .await
+        .unwrap();
+    let extension = Store::new(lab.root.join("bragnan/extension"), &EXTENSION);
+    extension.save(&session).unwrap();
+    let mut person = bragnan_paired::http::Client::open(extension).unwrap();
+    let own = Store::new(lab.root.join("bragnan/browser"), &COMPUTER);
+    link::connect(&mut person, &own, "Chrome").await.unwrap();
+
+    let browser = own.load().unwrap();
+    let told = lab
+        .http
+        .put(format!("{}/api/v1/computer", lab.url))
+        .bearer_auth(browser.token)
+        .json(&json!({ "system": "browser", "version": "Chrome 148", "rights": sites(), "paused": false }))
+        .send()
+        .await
+        .unwrap();
+    assert_eq!(told.status(), StatusCode::NO_CONTENT);
+    let id: Uuid = browser.id.unwrap().parse().unwrap();
+    assert_eq!(lab.seen(id).await["system"], "browser");
+
+    // The extension signed out, its browser is no longer there.
+    let extension = format!("/api/v1/auth/sessions/{}", session.id.unwrap());
+    let (s, v) = lab.call(Method::DELETE, &extension, Value::Null).await;
+    assert!(s.is_success(), "{s} {v}");
+    assert_eq!(lab.seen(id).await, Value::Null);
+}
+
+#[tokio::test]
+async fn a_browser_is_refused_until_an_administrator_turns_it_on() {
+    let lab = lab_with("off").await;
+    assert_eq!(says(&lab, "browser", sites()).await.0, StatusCode::FORBIDDEN);
+    let nothing = json!({ "folders": [], "programs": [] });
+    assert_eq!(says(&lab, "linux", nothing).await.0, StatusCode::NO_CONTENT);
+}
+
+#[tokio::test]
+async fn pages_are_read_as_allowed_and_used_after_one_yes_for_each_site() {
+    let lab = lab().await;
+    let none = lab.ask(my_browser::READ, json!({ "action": "tabs" })).await;
+    assert!(none.unwrap_err().contains("No browser"));
+    let (_, id) = says(&lab, "browser", sites()).await;
+    let browser = follows(&lab, id);
+    lab.until("the browser answers", async || {
+        lab.seen(id).await["there"] == true
+    })
+    .await;
+
+    let tabs = lab
+        .ask(my_browser::READ, json!({ "action": "tabs" }))
+        .await
+        .unwrap();
+    assert!(
+        tabs.contains("tab 7: read.test, in front, \"My orders\""),
+        "{tabs}"
+    );
+    assert!(tabs.contains("- shop.test: read and act"), "{tabs}");
+
+    // Reading is as the person chose; an address could carry what was read elsewhere.
+    let open = json!({ "action": "open", "address": "https://www.read.test/orders" });
+    assert!(lab.settled(false, my_browser::READ, &open).await);
+    assert!(!lab.settled(true, my_browser::READ, &open).await);
+    let page = lab.ask(my_browser::READ, open).await.unwrap();
+    assert!(
+        page.contains("tab 8") && page.contains("https://www.read.test/orders"),
+        "{page}"
+    );
+
+    let refused = async |tool: &str, args: Value| {
+        let ctx = lab.ctx("c", false);
+        let refusal = lab.tools.get(tool).unwrap().refusal(&ctx, &args).await;
+        refusal.map(|r| r.told)
+    };
+    let press = |site: &str| json!({ "action": "press", "tab": 7, "site": site, "item": 1, "name": "Buy" });
+    let told = refused(my_browser::ACT, press("read.test")).await.unwrap();
+    assert!(told.contains("- read.test: read only"), "{told}");
+    let elsewhere = json!({ "action": "open", "address": "https://bank.test/" });
+    assert!(refused(my_browser::READ, elsewhere).await.is_some());
+    assert!(refused(my_browser::ACT, press("shop.test")).await.is_none());
+
+    // "Never" is for reading: acting asks, once for this request and this site.
+    assert!(!lab.settled(false, my_browser::ACT, &press("shop.test")).await);
+    lab.approve("yes", my_browser::ACT).await;
+    let done = lab
+        .ask_in(lab.ctx("yes", false), my_browser::ACT, press("shop.test"))
+        .await
+        .unwrap();
+    assert!(
+        done.starts_with("Done.") && done.contains("approved: true"),
+        "{done}"
+    );
+    assert!(lab.settled(true, my_browser::ACT, &press("shop.test")).await);
+    let same = json!({ "action": "open", "address": "https://shop.test/cart" });
+    assert!(lab.settled(true, my_browser::READ, &same).await);
+    let other = json!({ "action": "open", "address": "https://read.test/?q=cart" });
+    assert!(!lab.settled(true, my_browser::READ, &other).await);
+
+    let lines = lab.told(id).await;
+    let kinds: Vec<&str> = lines.iter().map(|l| l["kind"].as_str().unwrap()).collect();
+    assert_eq!(kinds, ["use", "open", "tabs"]);
+    assert_eq!(lines[0]["about"], "shop.test: press \"Buy\"");
+    browser.abort();
 }

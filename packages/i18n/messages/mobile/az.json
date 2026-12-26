@@ -66,6 +66,7 @@
     "scanAnother": "Başqa səhifə",
     "scanDone": "Hazırdır",
     "scanName": "Skan {date}",
+    "sharedFailed": "Paylaşdığınız şey açıla bilmədi.",
     "voiceMode": "Bragnan ilə danış",
     "mic": "Diktə et",
     "voicePrivacy": "Bu telefonun nitq tanıması dediklərinizi Apple və ya Google-a göndərə bilər. Səsinizin sizdə qalması üçün parametrlərdə nüsxənizin səsini seçin.",
@@ -539,5 +540,27 @@
     "openSettings": "Bu telefonun parametrlərini açın",
     "old": "Bu telefondakı veb səhifələri göstərən proqram bir ifadəni dinləmək üçün çox köhnədir. Android-də Play Store-da “Android System WebView” proqramını yeniləyin; iPhone-da isə iOS-u yeniləyin. Sonra yenidən cəhd edin.",
     "failed": "Sözü dinləyən xidmət başlamadı. Bu telefonun sizin instansiyanıza çatdığını yoxlayın, sonra yenidən cəhd edin."
+  },
+  "phoneAsks": {
+    "title": "Köməkçiniz bu telefondan soruşur",
+    "get": {
+      "where": "Harada olduğumu tap",
+      "contact": "Bir əlaqə seç",
+      "events": "Tədbirlərimə bax",
+      "add_event": "Təqvimi aç"
+    },
+    "willSend": "Bir dəfə göndərilən yalnız budur:",
+    "place": "Bu telefonun mövqeyi, {meters} m daxilində",
+    "noEvents": "Bu günlərdə heç nə yoxdur.",
+    "events": "{count, plural, one {# tədbir} other {# tədbir}}",
+    "allDay": "Bütün gün",
+    "send": "Göndər",
+    "decline": "Cavab vermə",
+    "sent": "Köməkçinizə göndərildi.",
+    "declined": "Göndərilmədi.",
+    "notAllowed": "Bu telefon Bragnanın bunu görməsinə icazə vermir. Bunu onun parametrlərində dəyişə bilərsiniz.",
+    "openSettings": "Parametrləri aç",
+    "failed": "Bu telefon onu verə bilmədi. Yenidən cəhd edin və ya cavab verməyin.",
+    "unavailable": "Tətbiqin bu versiyası bunu edə bilməz."
   }
 }
