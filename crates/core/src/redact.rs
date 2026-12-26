@@ -251,6 +251,11 @@ pub fn mask_values(text: &str) -> String {
     lines.join("\n")
 }
 
+/// The rest of an address, up to what cannot be in one: a password may hold a `/` or a `@`.
+fn address(rest: &str) -> &str {
+    &rest[..rest.find([' ', '\t', '"', '\'', '<', '>']).unwrap_or(rest.len())]
+}
+
 fn mask_line(line: &str) -> String {
     let word = |c: char| c.is_alphanumeric() || matches!(c, '_' | '-' | '.');
     let mut out = String::with_capacity(line.len());
@@ -265,14 +270,17 @@ fn mask_line(line: &str) -> String {
         let name = &whole[whole
             .rfind(|c| !word(c))
             .map_or(0, |i| i + whole[i..].chars().next().map_or(1, char::len_utf8))..];
+        // What comes before the name may hold the start of an address: `https:` is written already.
+        let in_address = [out.as_str(), before].concat();
+        let in_address = in_address
+            .rsplit([' ', '\t', '"', '\''])
+            .next()
+            .is_some_and(|word| word.contains("://"));
         let secret = match mark {
             // A space gives a value to an option only.
             ' ' => name.starts_with('-') && names_a_secret(name),
             // `https://ada:password@example.com`
-            ':' if before.contains("://") => {
-                let end = after.find([' ', '/', '"', '\'']).unwrap_or(after.len());
-                after[..end].contains('@')
-            }
+            ':' if in_address => address(after).contains('@'),
             _ => !name.is_empty() && names_a_secret(name),
         };
         let lower = name.to_lowercase();
@@ -290,7 +298,7 @@ fn mask_line(line: &str) -> String {
             Some(q) => value[1..].find(q).map_or(value.len(), |i| i + 1),
             // Several words are the value of a header.
             None if lower.ends_with("authorization") || lower.ends_with("cookie") => value.len(),
-            None if before.contains("://") => value.rfind('@').unwrap_or(value.len()),
+            None if in_address && mark == ':' => address(value).rfind('@').unwrap_or(value.len()),
             None => value
                 .find(|c: char| c.is_whitespace() || matches!(c, ',' | ';' | '}' | '&'))
                 .unwrap_or(value.len()),
@@ -368,6 +376,15 @@ mod tests {
             (
                 "postgres://ada:hunter2@db/bot",
                 "postgres://ada:[REDACTED]@db/bot",
+            ),
+            (
+                "DATABASE_URL=postgres://ada:hun/t@er2@db/bot ok",
+                "DATABASE_URL=postgres://ada:[REDACTED]@db/bot ok",
+            ),
+            ("redis://:hunter2@cache:6379", "redis://:[REDACTED]@cache:6379"),
+            (
+                "see https://example.org:8080/a then b:c@d",
+                "see https://example.org:8080/a then b:c@d",
             ),
             // Nothing to hide.
             ("PUBLIC_KEY=abc", "PUBLIC_KEY=abc"),
