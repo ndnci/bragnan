@@ -106,6 +106,9 @@
   "skill_change_title": "Nəzərdən keçiriləcək bir təkmilləşdirmə: {skill}",
   "skill_merge_title": "Birləşdiriləcək iki bacarıq: {skill}",
   "skill_retire_title": "Artıq istifadə olunmayan bacarıq: {skill}",
+  "memory_tidy_title": "Yaddaşınız nəzərdən keçirildi",
+  "memory_tidy_asked": "Cavabınız gözlənilir: {count}",
+  "memory_tidy_done": "Eyni şeyi dedikləri üçün birləşdirildi: {count}",
   "training_ready_title": "Təlim tamamlandı: {name}",
   "training_better": "Model heç görmədiyi sətirlərdə təxmindən daha yaxşı nəticə göstərir. Onu açın, hesabatını oxuyun və istifadə edin.",
   "training_unsure": "Bu cədvəllə modelin təxmindən daha yaxşı olduğunu söyləmək olmaz. Onun hesabatı səbəbini izah edir.",
@@ -131,6 +134,9 @@
   "mcp_body": "Köməkçiniz onu bağlamağı təklif edir. Onun harada və niyə olduğunu oxuyun, sonra bağlayın və ya imtina edin.",
   "script_title": "{name}: bir proqram təsdiqinizi gözləyir",
   "script_body": "Onu Avtomatlaşdırmalar bölməsində, çata biləcəyi saytlarla birlikdə oxuyun, sonra təsdiqləyin və ya rədd edin.",
+  "automation_proposal_title": "{name}: dəyişiklik təklif olunur",
+  "automation_list_gone": "Tapşırıqlarını yerləşdirdiyi siyahı silindi, buna görə hər dəfə uğursuz olur. Onun tapşırıqları bunun əvəzinə gələnlər qutunuza gedə bilər.",
+  "nothing_new": "Yeni heç nə yoxdur.",
   "views": {
     "yes": "Bəli",
     "no": "Xeyr",
@@ -300,5 +306,15 @@
     "worked": "Oxumaq üçün: {title}",
     "unfinished": "Bitməmiş: {title}",
     "unfinished_body": "Bir şey məni sona çatmamış dayandırdı. Nə baş verdiyini görmək və ya yenidən cəhd etməyimi istəmək üçün tapşırığı açın."
+  },
+  "goal": {
+    "begin": "Bu məqsədə doğru işləyin: {goal}",
+    "go_on": "Bu məqsədə doğru davam edin (növbə {turn} / {turns}): {goal}",
+    "when": "O, nə vaxt əldə edilir: {when}",
+    "reached": "Məqsəd əldə edildi: {goal}",
+    "paused": "Məqsəd gözləmədədir: {goal}",
+    "turns": "Bütün növbələri istifadə olunub. Məqsədi açaraq ona daha çox növbə verin.",
+    "failed": "Bir şey səhv getdi, ona görə də orada dayandım. Nə baş verdiyini görmək və ya davam etməyimi istəmək üçün məqsədi açın.",
+    "see": "Nəticəni görmək üçün onun söhbətini açın."
   }
 }

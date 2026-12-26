@@ -329,6 +329,7 @@
       "outgoing": "Utgående e-post",
       "server": "Server",
       "calendars": "Kalendrar",
+      "contacts": "Kontakter",
       "drives": "Onlinelagring",
       "members": "Medlemmar",
       "subscription": "Prenumeration",
@@ -1576,6 +1577,8 @@
       "mismatch": "Detta stämmer inte överens.",
       "count": "Fel antal objekt.",
       "taken": "Det här namnet används redan.",
+      "folder_kept": "Denna mapp hålls redan uppdaterad.",
+      "folders_full": "Du håller redan {$keptFolders} mappar uppdaterade. Ta bort en först.",
       "not_member": "Den här personen är inte medlem i arbetsytan.",
       "cycle": "Det skulle få uppgifterna att vänta på varandra.",
       "loop": "En uppgift kan inte vara inuti sig själv.",
@@ -1682,6 +1685,7 @@
       "rejected": "E-postservern vägrade detta meddelande.",
       "not_image": "Välj en PNG-, JPEG- eller WebP-bild.",
       "not_calendar": "Ingen kalender hittades på denna adress.",
+      "not_contacts": "Ingen kontakt hittades där.",
       "not_found": "Inget hittades på denna adress.",
       "admin_only": "Endast en administratör kan göra detta.",
       "unsupported_folder": "Denna enhet kan inte göra det med en mapp.",
@@ -1951,6 +1955,12 @@
         "name_new": "Nytt namn",
         "title_new": "Ny titel",
         "text_new": "Ny text",
+        "words_now": "Ord som startar det nu",
+        "words_new": "Nya ord som startar det",
+        "only_new_on": "Berätta bara när något är nytt",
+        "only_new_off": "Berätta varje gång",
+        "once_a_day_on": "Högst en gång per dag",
+        "once_a_day_off": "Varje gång orden sägs",
         "browser": "Webbläsare",
         "site": "Webbplats",
         "page_to_open": "Sida att öppna",
@@ -2764,6 +2774,97 @@
         "internal": "Något gick fel här när detta dokument lästes. Försök igen."
       }
     },
+    "folders": {
+      "title": "Mappar som hålls uppdaterade",
+      "intro": "Välj en mapp från en av dina onlinelagringar: dess dokument, och dokumenten i undermapparna, finns i Bragnans minne för sökning och citering. Bragnan tittar på den igen var {$keptHours} timme: den läser vad som ändrats och glömmer vad som lämnade mappen en dag senare. Dina filer ändras aldrig.",
+      "add": "Välj en mapp",
+      "off": "En administratör har stängt av detta: mapparna granskas inte längre. Det som lästes finns kvar i minnet.",
+      "none": "Ingen mapp än.",
+      "states": {
+        "ready": "Uppdaterad",
+        "reading": "Läser…",
+        "trying": "Försökte igen senare",
+        "paused": "Väntar",
+        "stopped": "Avbruten"
+      },
+      "statesInfo": {
+        "ready": "Allt som kunde läsas finns i minnet.",
+        "reading": "Dokument läses några åt gången, med några minuters mellanrum.",
+        "trying": "Den senaste granskningen misslyckades. Bragnan försöker igen automatiskt, allt senare.",
+        "paused": "Inget nytt kommer in i ditt minne för tillfället, så mappen väntar.",
+        "stopped": "Det misslyckades för många gånger. Bragnan tittar på den igen bara när du trycker på 'Kontrollera nu'."
+      },
+      "documents": "{count, plural, =0 {inget dokument} one {# dokument} other {# dokument}}",
+      "skipped": "{count, plural, one {# inte läst} other {# inte lästa}}",
+      "waiting": "{count, plural, one {# återstår att läsa} other {# återstår att läsa}}",
+      "seen": "kontrollerad {date}",
+      "why": {
+        "needs_sign_in": "Onlinelagringen ber dig logga in igen.",
+        "not_found": "Denna mapp, eller dess onlinelagring, finns inte längre.",
+        "unreachable": "Onlinelagringen svarar inte.",
+        "forgetting": "”Kom ihåg inget för nu” är på i ditt minne.",
+        "failed": "Onlinelagringen vägrade, eller svarade med något Bragnan inte förstår."
+      },
+      "openDrives": "Öppna dina onlinelagringar",
+      "truncated": "Denna mapp innehåller mer än Bragnan behåller: {$keptDocuments} dokument och {$keptMb} MB som mest. Välj istället de undermappar som är viktiga för dig.",
+      "check": "Kontrollera nu",
+      "checking": "Bragnan tittar på det nu.",
+      "remove": "Ta bort",
+      "removeTitle": "Ta bort en mapp",
+      "removeIntro": "Bragnan tittar inte längre på ”{name}”. Ingenting ändras på din onlinelagring.",
+      "forget": "Glöm även dess dokument",
+      "forgetHint": "Annars stannar de i minnet som de är idag, och du kan fortfarande glömma dem en och en.",
+      "removed": "Mappen borttagen.",
+      "addTitle": "Välj en mapp",
+      "addIntro": "Öppna mappen du vill ha, och behåll den sedan. PDF, Word, Excel, PowerPoint, text, webbsidor och e-post läses; bilder, ljud och videor läses inte.",
+      "noDrive": "Anslut först en onlinelagring: Google Drive, OneDrive, Dropbox, WebDAV, Nextcloud eller S3-lagring.",
+      "drive": "Onlinelagring",
+      "noFolderInside": "Ingen mapp inuti denna.",
+      "filesHere": "{count, plural, =0 {Ingen fil direkt i denna mapp.} one {# fil direkt i denna mapp.} other {# filer direkt i denna mapp.}}",
+      "topic": "Ämne",
+      "topicHint": "Dess dokument arkiveras under detta ämne.",
+      "noTopic": "Inget",
+      "wholeDrive": "Du är högst upp på enheten: allt i den skulle läsas. En mapp är ofta ett bättre val.",
+      "already": "Denna mapp hålls redan uppdaterad.",
+      "keep": "Behåll ”{name}”",
+      "added": "Dess dokument kommer att finnas i minnet om några minuter."
+    },
+    "tidy": {
+      "title": "Städa upp",
+      "intro": "Bragnan såg över vad den minns om dig. Ingenting förändras förrän du svarar.",
+      "introDone": "Vad Bragnan nyligen satte ihop. Du kan ta isär det i {$tidyUndoDays} dagar.",
+      "look": "Titta nu",
+      "looking": "Bragnan ser över ditt minne. Det tar en minut.",
+      "nothing": "Inget att städa.",
+      "same": "Dessa säger samma sak",
+      "past": "Detta är över",
+      "unsure": "Bragnan var inte säker, och detta tjänade aldrig något syfte.",
+      "asOne": "Behålls som ett",
+      "merge": "Sätt ihop",
+      "apart": "Lämna dem isär",
+      "forget": "Glöm det",
+      "keep": "Behåll det",
+      "merged": "Ihopsatt.",
+      "forgotten": "Glömt.",
+      "kept": "Lämnat som det är.",
+      "done": "Ihopsatt",
+      "doneByItself": "Ihopsatt av Bragnan",
+      "doneInfo": "Dessa minnen blev ett. De tidigare finns kvar bakom det.",
+      "undo": "Ta isär",
+      "undone": "Varje minne är tillbaka som det var."
+    },
+    "tidySetting": {
+      "title": "Städa ditt minne",
+      "about": "En gång i veckan ser Bragnan över vad den minns om dig: vad som säger samma sak två gånger, vad som motsäger sig självt, vad som är över. Du hittar det högst upp i ditt minne. Ingenting glöms någonsin utan dig.",
+      "label": "När minnen säger samma sak",
+      "value_propose": "Fråga mig",
+      "value_apply": "Sätt ihop dem",
+      "value_off": "Titta aldrig",
+      "hint_propose": "Du svarar på varje förslag och kan ändra texten först.",
+      "hint_apply": "Bragnan gör det och berättar för dig. Du kan ta isär dem i {$tidyUndoDays} dagar. Det som kommer från ett dokument frågar dig fortfarande.",
+      "hint_off": "Ditt minne ses inte över.",
+      "open": "Se mitt minne"
+    },
     "notes": {
       "title": "Skriv en anteckning",
       "intro": "En anteckning är ett litet dokument: Bragnan kan söka i och citera det.",
@@ -3006,6 +3107,13 @@
     "help": "En i taget, och {$tasksAloneADay} på 24 timmar som mest. Varje är en förfrågan till din modell och räknas i din budget; det som kräver ditt godkännande frågar dig fortfarande. Avstängda markeras de bara som ”För Bragnan”.",
     "open": "Se mina uppgifter"
   },
+  "automationCare": {
+    "title": "Automatiseringar som förbättrar",
+    "about": "Bragnan ser vad dina automatiseringar har gett dig. Efter några körningar kan den föreslå att bara berätta vad som är nytt, att köra mindre ofta eller att fråga tydligare. När ett program fortsätter att misslyckas, skriver den en korrigerad version.",
+    "label": "Föreslå bättre automatiseringar och reparera de som misslyckas",
+    "help": "Efter {$automationAnswers} svar, eller {$automationFailures} misslyckanden i rad. Ingenting ändras förrän du accepterar det. Varje granskning är en kort förfrågan till din modell och räknas i din budget.",
+    "open": "Se mina automatiseringar"
+  },
   "tasks": {
     "place": "Visa",
     "search": "Sök",
@@ -3013,7 +3121,8 @@
     "views": {
       "list": "Lista",
       "board": "Tavla",
-      "calendar": "Kalender"
+      "calendar": "Kalender",
+      "goals": "Mål"
     },
     "places": {
       "all": "Alla uppgifter",
@@ -3802,6 +3911,71 @@
     "lastColumn": "En kolumn finns alltid kvar.",
     "linkedGone": "Tabellen som dessa rader fanns i finns inte längre."
   },
+  "goals": {
+    "title": "Mål",
+    "one": "Mål för detta svar",
+    "intro": "Säg vad du vill uppnå. Bragnan arbetar mot det själv, omgång efter omgång, och kontrollerar efter varje omgång om det är där. Du får veta när det är uppnått, eller när du behövs.",
+    "new": "Nytt mål",
+    "empty": "Inget mål än. Ange ett här, eller be Bragnan att fortsätta tills något är gjort.",
+    "off": "Mål är avstängda på denna instans: de som fanns finns kvar här, och inget fortsätter.",
+    "offShort": "Mål är avstängda på denna instans.",
+    "all": "Alla mål",
+    "last": "Dess senaste omgång",
+    "turn": "Omgång {turn} av {turns}",
+    "doneWhen": "Uppnått när: {when}",
+    "check": "Senaste kontroll:",
+    "begin": "Börja",
+    "begun": "Bragnan har börjat. Du får veta när det är uppnått.",
+    "open": "Öppna konversationen",
+    "answer": "Svara",
+    "pause": "Pausa",
+    "resume": "Fortsätt",
+    "more": "Ge det {$goalTurns} fler omgångar",
+    "stop": "Ge upp",
+    "stopConfirm": "Ge upp detta mål? Det Bragnan gör för det stoppas. Det som redan är gjort finns kvar i dess konversation.",
+    "delete": "Ta bort",
+    "deleteConfirm": "Ta bort detta mål från listan? Dess konversation finns kvar.",
+    "tooMany": "{$goalsOpen} mål pågår redan. Vänta på att ett avslutas, eller ge upp ett.",
+    "states": {
+      "waiting": "Pågår",
+      "working": "Arbetar",
+      "checking": "Kontrolleras",
+      "asking": "Behöver ditt svar",
+      "paused": "Pausad",
+      "reached": "Uppnått",
+      "stopped": "Uppgiven"
+    },
+    "about": {
+      "waiting": "Nästa omgång börjar om ett ögonblick, när inget annat pågår i denna konversation.",
+      "working": "Bragnan arbetar på det nu.",
+      "checking": "En omgång har avslutats. Bragnan kontrollerar om målet är uppnått.",
+      "asking": "Bragnan har en fråga, eller behöver ditt godkännande, innan det fortsätter.",
+      "paused": "Inget mer görs förrän du säger till att fortsätta.",
+      "reached": "Den senaste kontrollen fann att målet är uppnått. Titta på resultatet själv: en kontroll kan vara fel.",
+      "stopped": "Du gav upp detta mål."
+    },
+    "why": {
+      "day_limit": "Det väntar: {$goalTurnsADay} omgångar har redan gjorts för dina mål under de senaste 24 timmarna.",
+      "budget": "Det väntar: din budget är förbrukad. Det fortsätter när det finns mer igen.",
+      "you": "Du pausade det.",
+      "turns": "Alla dess omgångar är använda, och något återstår att göra.",
+      "needs_person": "Bara du kan hjälpa nu. Svara i dess konversation, låt det sedan fortsätta.",
+      "failed": "En omgång misslyckades. Öppna konversationen för att se varför, låt det sedan fortsätta.",
+      "unchecked": "Den senaste omgången kunde inte kontrolleras, så Bragnan stannade där istället för att fortsätta blint.",
+      "role": "Din roll tillåter inte Bragnan att arbeta själv."
+    },
+    "form": {
+      "goal": "Vad vill du uppnå?",
+      "goalHint": "Bragnan läser det igen vid varje omgång: säg allt som spelar roll.",
+      "goalExample": "Jämför de tio elcyklarna som passar för en 15 km pendling, och skriv en tabell över dem",
+      "when": "Hur kommer det att märkas att det är uppnått?",
+      "whenHint": "Något som kan kontrolleras fungerar bäst: en fil, en siffra, en komplett lista.",
+      "whenExample": "Tabellen finns i mina filer, med ett pris och en vikt för varje cykel",
+      "turns": "Högst antal omgångar",
+      "turnsHint": "Från 1 till {$goalTurnsMost}. Varje omgång kostar som en förfrågan.",
+      "needsGoal": "Säg vad du vill uppnå först."
+    }
+  },
   "inbox": {
     "label": "Aviseringar",
     "labelCount": "{count, plural, one {Aviseringar: # ny} other {Aviseringar: # nya}}",
@@ -3835,7 +4009,8 @@
         "approval": "Program att godkänna",
         "wake_limit": "Automatisering: väckningsgräns nådd",
         "result": "Automatiseringsresultat",
-        "paused": "Automatisering pausad"
+        "paused": "Automatisering pausad",
+        "proposal": "Ändring föreslagen för en automatisering"
       },
       "file": {
         "quarantined": "Fil i karantän"
@@ -3891,6 +4066,10 @@
       },
       "subject": {
         "digest": "Daglig sammanfattning"
+      },
+      "goal": {
+        "reached": "Mål uppnått",
+        "paused": "Mål pausat"
       }
     },
     "allRead": "Du har läst allt.",
@@ -4106,7 +4285,8 @@
       "github_comment": "När någon kommenterar på GitHub",
       "table_row_added": "När en rad läggs till i en tabell",
       "table_value_set": "När en kolumn i en tabell får ett värde",
-      "mcp_event": "När något händer i en kopplad tjänst"
+      "mcp_event": "När något händer i en kopplad tjänst",
+      "words_said": "När jag skriver vissa ord till Bragnan"
     },
     "when": {
       "hourly": "{interval, plural, one {Varje timme} other {Var #:e timme}} vid minut {minute}",
@@ -4119,7 +4299,8 @@
       "manual": "Manuellt",
       "minutes": "{count, plural, one {Varje minut} other {Var #:e minut}}",
       "service": "När ”{event}” händer i {service}",
-      "serviceGone": "När ”{event}” händer i en tjänst som inte längre är kopplad"
+      "serviceGone": "När ”{event}” händer i en tjänst som inte längre är kopplad",
+      "words": "När du skriver: {words}"
     },
     "concurrency": {
       "skip": "Hoppa över om fortfarande körs",
@@ -4157,9 +4338,15 @@
       "days": "Veckodagar",
       "timezone": "Tidszon",
       "event": "Händelse",
+      "words": "Ord",
+      "wordsHelp": "Upp till {$automationWords} ord eller korta fraser, varje följt av Retur. Ett av dem i ett meddelande du skriver till Bragnan är tillräckligt. Varje räknas som det skrivs: lägg till plural om du använder det. Ingen modell läser dem, så väntan kostar inget.",
+      "wordsPlaceholder": "visum, pass",
+      "onceADay": "Högst en gång om dagen, oavsett hur många gånger jag skriver dem",
       "eventPriority": "Endast för prioritet",
       "prompt": "Förfrågan till Bragnan",
       "promptHelp": "Körs som ett meddelande från dig, med dina behörigheter; känsliga åtgärder frågar fortfarande först.",
+      "onlyNew": "Berätta bara när något är nytt",
+      "onlyNewHelp": "Bragnan jämför med vad den berättade för dig förra gången. När inget ändrats, blir körningen kvar i historiken och du blir inte störd.",
       "title": "Titel",
       "titleHelp": "'{date}' blir datumet för körningen.",
       "rowHelp": "Namnet på en kolumn inom klamrar, som '{Företag}', blir vad raden säger där, i titeln och i texten.",
@@ -4326,6 +4513,7 @@
       "newVersionTitle": "”{name}”: godkänn version {version}?",
       "waiting": "Väntar på dig",
       "waitingInfo": "Inget nytt körs innan du godkänner. Fram till dess fortsätter den redan godkända versionen, om någon, att köras.",
+      "whyNew": "Varför det finns en ny version",
       "approveHint": "Godkännande låter detta program köras enligt sitt schema, nå endast dessa webbplatser och väcka Bragnan som skrivet ovan. Varje ändring frågar dig igen, om du inte väljer Alltid.",
       "approve": "Godkänn",
       "approvedAlways": "Godkänt. De nästa versionerna körs utan att fråga dig, inom dessa gränser.",
@@ -4345,6 +4533,31 @@
       "runs": "Körs",
       "runsInfo": "Detta är den version som körs. En ny version ersätter den när du godkänner den, eller av sig själv om du tillät det nedan.",
       "nothingApproved": "Inget program är godkänt: denna automatisering körs inte."
+    },
+    "proposal": {
+      "title": "En bättre ”{name}”?",
+      "badge": "Ändring föreslagen",
+      "waiting": "Väntar på dig",
+      "info": "Bragnan såg på de senaste körningarna av denna automatisering och föreslår att ändra den. Ingenting ändras förrän du accepterar.",
+      "tells": "Du hör om det",
+      "everyTime": "Varje gång",
+      "onlyNew": "Endast när något är nytt",
+      "now": "Nu:",
+      "proposed": "Föreslaget:",
+      "whyListGone": "Listan där den lägger sina uppgifter har tagits bort, så den misslyckas varje gång.",
+      "listGone": "En lista som har tagits bort",
+      "inbox": "Inkorg",
+      "accept": "Acceptera",
+      "decline": "Avböj",
+      "accepted": "Accepterad. Automatiseringen är ändrad.",
+      "declined": "Avböjd. Automatiseringen är som den var."
+    },
+    "trouble": {
+      "badge": "Pausad efter misslyckanden",
+      "paused": "Bragnan pausade denna automatisering",
+      "pausedAbout": "Den fortsatte misslyckas, så den körs inte längre. Sätt på den igen när det som stoppade den är reparerat.",
+      "failing": "Denna automatisering fortsätter misslyckas",
+      "failingAbout": "Dess senaste {$automationFailures} körningar misslyckades. Historiken nedan säger varför."
     },
     "templates": {
       "title": "Ny automatisering",
@@ -4922,7 +5135,9 @@
       "import": "Importera",
       "learning": "Lärande från en förfrågan",
       "teaching": "Skriver exempel",
-      "task": "Uppgift lämnad till Bragnan"
+      "task": "Uppgift lämnad till Bragnan",
+      "goal": "Omgång av ett mål",
+      "reading": "Läser ett dokument"
     },
     "steps": "{count, plural, one {# steg} other {# steg}}",
     "helpers": "{count, plural, one {# hjälpare} other {# hjälpare}}",
@@ -10031,6 +10246,103 @@
       "too_many": "Du har anslutit så många kalenderkonton som tillåts."
     }
   },
+  "contacts": {
+    "title": "Kontakter",
+    "intro": "Adressböckerna du ansluter. Din assistent hittar en adress, ett nummer eller en födelsedag där när du nämner någon. Den läser bara: ingenting ändras någonsin där.",
+    "off": "En administratör har stängt av adressböcker på denna instans. Ingenting läses, och din assistent ser inga av dem. Du kan fortfarande ta bort dina.",
+    "offShort": "Avstängd på denna instans.",
+    "notSetUp": "Inloggning med denna tjänst är inte inställd på denna instans än.",
+    "adminSetUp": "Google eller Outlook kan erbjudas här när denna Bragnan är registrerad hos dem, vilket du gör en gång, under Administration, Anslutna tjänster. CardDAV och filer fungerar nu.",
+    "askAdmin": "Google och Outlook behöver en administratör för att ställa in inloggning på denna instans. CardDAV och filer fungerar nu.",
+    "add": {
+      "carddav": "iCloud eller CardDAV",
+      "file": "vCard-fil"
+    },
+    "kinds": {
+      "google": "Google",
+      "microsoft": "Outlook",
+      "carddav": "CardDAV",
+      "file": "Fil"
+    },
+    "empty": "Ingen adressbok än. Anslut en ovan, eller ge filen som din telefon exporterar.",
+    "count": "{count, plural, =0 {ingen kontakt} one {# kontakt} other {# kontakter}}",
+    "synced": "läst {date}",
+    "given": "given {date}",
+    "imported": "{count, plural, =0 {Ingen kontakt där än.} one {# kontakt läst.} other {# kontakter lästa.}}",
+    "status": {
+      "ok": "Fungerar",
+      "error": "Problem",
+      "file": "Läst en gång"
+    },
+    "statusInfo": {
+      "ok": "Den senaste kontrollen fungerade. Bragnan läser denna adressbok igen med några timmars mellanrum.",
+      "error": "Den senaste kontrollen misslyckades. Bragnan väntar längre efter varje misslyckande och slutar efter några dagar tills du ber.",
+      "file": "En fil ändras inte av sig själv: ge den nya för att uppdatera den."
+    },
+    "problems": {
+      "auth_failed": "Tjänsten avvisade detta användarnamn och lösenord. Använd ett applösenord.",
+      "unreachable": "Tjänsten svarade inte.",
+      "needs_sign_in": "Inloggningen avslutades: logga in igen för att hålla dessa kontakter uppdaterade.",
+      "not_allowed": "Denna adress är inte tillåten från denna server.",
+      "not_contacts": "Ingen adressbok hittades på denna adress.",
+      "too_large": "Denna adressbok är för stor för att läsas.",
+      "protocol": "Tjänsten svarade på ett oväntat sätt.",
+      "refused": "Tjänsten vägrade att ge kontakterna. En administratör kan behöva slå på dess kontakter-API.",
+      "other": "Den senaste kontrollen misslyckades."
+    },
+    "givenUp": "Bragnan försöker inte längre själv: använd ”Läs igen” när det är reparerat.",
+    "signInAgain": "Logga in igen",
+    "syncNow": "Läs igen",
+    "syncedNow": "{count, plural, =0 {Läst igen: ingen kontakt.} one {Läst igen: # kontakt.} other {Läst igen: # kontakter.}}",
+    "replaceFile": "Ge en ny fil",
+    "edit": "Redigera",
+    "delete": "Ta bort",
+    "deleteConfirm": "Ta bort {name} från Bragnan? Kontakterna på tjänsten ändras inte.",
+    "deleteFileConfirm": "Ta bort {name} och dess kontakter från Bragnan? Din fil ändras inte.",
+    "label": "Namn i Bragnan",
+    "labelHint": "Visas bredvid varje kontakt, för att veta var den kommer ifrån.",
+    "checkAndAdd": "Kontrollera och lägg till",
+    "editTitle": "Redigera {name}",
+    "newPassword": "Nytt applösenord",
+    "newPasswordHint": "Lämna tomt för att behålla det nuvarande. Servern kontrollerar det nya först.",
+    "carddav": {
+      "title": "Anslut en adressbok",
+      "service": "Tjänst",
+      "presets": {
+        "icloud": "iCloud",
+        "fastmail": "Fastmail",
+        "nextcloud": "Nextcloud",
+        "other": "En annan CardDAV-server"
+      },
+      "help": {
+        "icloud": "Använd din Apple-kontos e-postadress och ett app-specifikt lösenord skapat på account.apple.com, under Inloggning och säkerhet.",
+        "fastmail": "Använd ditt Fastmail-inlogg och ett applösenord skapat i Inställningar, Integritet och säkerhet, med åtkomst till kontakter.",
+        "nextcloud": "Använd ditt Nextcloud-användarnamn och ett applösenord skapat i Personliga inställningar, Säkerhet.",
+        "other": "Ange serverns adress (eller en adressboks), ditt användarnamn och ett lösenord. Bragnan hittar adressböckerna."
+      },
+      "url": "Serveradress",
+      "urlHint": "Servern, din principal eller en adressbok.",
+      "nextcloudUrl": "Din Nextcloud-adress följt av /remote.php/dav",
+      "username": "Användarnamn",
+      "password": "Applösenord",
+      "passwordHint": "Förvaras krypterat, visas aldrig igen."
+    },
+    "look": {
+      "title": "Vad de innehåller",
+      "intro": "Vad din assistent hittar. Accenter och versaler räknas inte, och en siffra hittas oavsett hur den skrivs.",
+      "field": "Ett namn, en organisation, en adress eller ett nummer",
+      "nobody": "Ingen matchar.",
+      "none": "Dessa adressböcker är tomma.",
+      "more": "Det finns fler: sök för att hitta dem."
+    },
+    "outcome": {
+      "refused": "Inloggad, men tjänsten vägrade att lämna ut kontakterna. En administratör kan behöva slå på dess kontakter-API.",
+      "unreachable": "Inloggad, men kontakttjänsten svarade inte. Försök igen senare.",
+      "needs_sign_in": "Kontakttjänsten accepterade inte inloggningen. Försök igen.",
+      "protocol": "Inloggad, men kontakttjänsten svarade på ett oväntat sätt.",
+      "too_many": "Du har anslutit så många adressböcker som tillåts."
+    }
+  },
   "drives": {
     "title": "Onlinelagring",
     "intro": "Dina egna onlinelagringar, bredvid Bragnans filer. Varje enhet är bara din: ingen annan, inte heller deras assistent, ser den om inte en administratör delar sin egen. Bläddra bland dem i Filer; din assistent läser dem och frågar dig innan den ändrar något.",
@@ -10991,6 +11303,8 @@
       "change_setting": "Ändra en inställning",
       "confirm_credential": "Bekräfta en ny inloggning",
       "create_automation": "Skapa en automatisering",
+      "read_automation": "Läs en automatisering",
+      "change_automation": "Ändra en automatisering",
       "set_morning_brief": "Ställ in morgonbriefingen",
       "create_automation_script": "Skriv ett automatiseringsprogram",
       "create_credential": "Spara en ny inloggning",
@@ -11103,11 +11417,13 @@
       "save_rows": "Skriv rader i en tabell",
       "delete_rows": "Ta bort rader från en tabell",
       "change_table": "Skapa eller ändra en tabell",
-      "read_automation": "Läs en automatisering",
-      "change_automation": "Ändra en automatisering",
       "my_browser_read": "Läs sidor i min webbläsare",
       "my_browser_act": "Agera i min webbläsare",
-      "my_phone": "Fråga min telefon"
+      "my_phone": "Fråga min telefon",
+      "find_contact": "Hitta en kontakt",
+      "set_goal": "Håll fast vid ett mål",
+      "list_goals": "Lista mål",
+      "change_goal": "Ändra ett mål"
     },
     "about": {
       "addresses_create": "Skapar ett alias eller en tillfällig adress som levererar till dig.",
@@ -11145,6 +11461,8 @@
       "change_setting": "Ändrar en inställning som tema, språk eller tysta timmar; aldrig säkerhet eller behörigheter.",
       "confirm_credential": "Behåller den nya inloggningen om registreringen fungerade, annars tas den bort.",
       "create_automation": "Ställer in arbete som utförs enligt ett schema eller vid en händelse, efter att du godkänt det.",
+      "read_automation": "Läser en av dina automatiseringar med dess senaste körningar, för att hitta varför den misslyckas eller hur man kan göra den bättre.",
+      "change_automation": "Ändrar en av dina automatiseringar, efter att du godkänner det.",
       "set_morning_brief": "Ställer in, ändrar eller pausar din morgonbriefing, efter att du godkänt den.",
       "create_automation_script": "Skriver ett litet program för en automatisering; du godkänner det innan det körs.",
       "create_credential": "Skapar ett starkt lösenord för ett nytt konto och sparar det i ditt valv.",
@@ -11257,11 +11575,13 @@
       "save_rows": "Lägger till rader i en tabell eller ändrar dem, utan att lägga till en två gånger.",
       "delete_rows": "Tar bort rader från en tabell permanent.",
       "change_table": "Skapar en tabell åt dig, eller ändrar dess namn och dess kolumner.",
-      "read_automation": "Läser en av dina automatiseringar med dess senaste körningar, för att hitta varför den misslyckas eller hur man kan göra den bättre.",
-      "change_automation": "Ändrar en av dina automatiseringar, efter att du godkänner det.",
       "my_browser_read": "Öppnar och läser sidor i din egen webbläsare, på de webbplatser du tillåtit där.",
       "my_browser_act": "Trycker, skriver och väljer i sidorna i din egen webbläsare, på de webbplatser där du tillåtit det.",
-      "my_phone": "Frågar din telefon efter en plats, en kontakt eller händelser, och du skickar det eller inte."
+      "my_phone": "Frågar din telefon efter en plats, en kontakt eller händelser, och du skickar det eller inte.",
+      "find_contact": "Hittar en adress, ett nummer eller en födelsedag i de adressböcker du anslutit.",
+      "set_goal": "Håller fast vid något du vill uppnå, omgång efter omgång, utan att bli tillfrågad igen.",
+      "list_goals": "Visar de mål Bragnan håller fast vid för dig, och var varje mål står.",
+      "change_goal": "Pausar ett mål, fortsätter med det, ger upp det eller ändrar hur många omgångar det får ta."
     },
     "details": {
       "addresses_create": "Skapar en adress på denna servers domän som levererar till din huvudadress: ett alias med det namn du vill ha, eller en tillfällig adress med ett slumpmässigt namn, till exempel för en registrering. En tillfällig adress slutar ta emot efter angiven tid, från en timme till {$addressDays} dagar. Du godkänner varje adress innan den skapas.",
@@ -11298,7 +11618,9 @@
       "card_issue": "Skapar ett virtuellt kort hos den kortutgivare du anslutit, för ett enda köp på en enda webbplats, begränsat till dess belopp. Modellen ser aldrig numret, och kortet stängs av sig själv efter köpet. Du godkänner det om inte en av dina köpregler täcker webbplatsen och beloppet.",
       "change_setting": "Ändrar en av dina inställningar när du ber om det: tema, språk, tidszon, namn, röst, aviseringar, tysta timmar, bilder i webbläsaren. Det som skyddar ditt konto, ditt lösenord och dessa behörigheter kan aldrig ändras på detta sätt.",
       "confirm_credential": "Berättar hur en registrering gick: den nya inloggningen stannar i ditt valv om det fungerade, och tas bort om webbplatsen avvisade den.",
-      "create_automation": "Skapar något som händer utan dig: enligt ett schema, en gång vid ett datum, när en uppgift skapas, slutförs eller tilldelas, eller när något händer i en tjänst du har anslutit. Den kan sedan fråga Bragnan något, lägga till en uppgift eller meddela dig. Du godkänner varje automatisering innan den startar.",
+      "create_automation": "Skapar något som händer utan dig: enligt schema, en gång vid ett datum, när en uppgift skapas, slutförs eller tilldelas, när du skriver vissa ord till Bragnan, eller när något händer i en tjänst du kopplat. Den kan sedan fråga Bragnan något, lägga till en uppgift eller meddela dig. Du godkänner varje automatisering innan den startar.",
+      "read_automation": "Läser en av dina automatiseringar: dess inställningar, dess program, hur dess senaste körningar slutade, vad de svarade eller skrev ut, och ändringen som väntar på ditt svar. Den ändrar ingenting.",
+      "change_automation": "Ändrar namnet, förfrågan, tiden eller orden i en automatisering, oavsett om du bara hör om vad som är nytt, eller pausar den och slår på den igen. Du ser vad den var och vad den blir, och godkänner varje ändring innan den görs. Den godkänner aldrig ett program och accepterar aldrig för dig en ändring som Bragnan föreslår.",
       "set_morning_brief": "Ställer in tid och dagar för din morgonbriefing, vad den tittar på (kalender, uppgifter, påminnelser, e-post, Bragnans inkorg) och vad du vill ha mer, eller pausar den. Det finns en för varje person. Du godkänner varje ändring innan den tillämpas, och varje brief är en förfrågan till din modell. Den tar aldrig bort din brief eller dess historik: du gör det på dess skärm.",
       "create_automation_script": "Skriver ett litet program som övervakar något åt dig, till exempel ett pris, en aktie eller nya jobberbjudanden, och körs av sig själv enligt ett schema. Det körs isolerat och når endast de listade webbplatserna. Du läser programmet och godkänner det innan det någonsin körs.",
       "create_credential": "Förbereder ett nytt konto på en webbplats: skapar ett starkt lösenord på servern och sparar inloggningen i ditt valv. Modellen ser aldrig lösenordet; den kan bara få det ifyllt på den webbplatsen.",
@@ -11411,11 +11733,13 @@
       "save_rows": "Lägger till rader i en av dina tabeller, eller ändrar de som finns där: alla, eller ingen om en är fel. En rad som redan finns ändras istället för att läggas till igen. Varje ändring finns kvar i radens historik, med förfrågan som gjorde den. I ett delat utrymme ser andra den. Ett lösenord eller en nyckel avvisas.",
       "delete_rows": "Tar bort rader från en tabell permanent, med deras historik: de kan inte återställas. Du ser namnen på raderna först. Kolumnerna och själva tabellen tas bara bort av dig, på deras skärm.",
       "change_table": "Skapar en ny tabell med kolumner som passar det du följer, eller ändrar en: dess namn, dess kolumner, deras val. Den tömmer aldrig en cell och tar aldrig bort en kolumn eller en tabell: du gör det på deras skärm.",
-      "read_automation": "Läser en av dina automatiseringar: dess inställningar, dess program, hur dess senaste körningar slutade och vad de svarade eller skrev ut. Det ändrar ingenting.",
-      "change_automation": "Ändrar namnet, förfrågan eller tiden för en automatisering, eller pausar den och sätter på den igen. Du ser vad den var och vad den blir, och godkänner varje ändring innan den görs. Den godkänner aldrig ett program.",
       "my_browser_read": "Listar flikarna som visar en webbplats du tillåtit, öppnar en sida på en sådan webbplats i en ny flik och läser dess text. Det är din egen webbläsare: webbplatsen känner igen dig som när du besöker den. Endast de webbplatser du valt i Bragnan-tillägget; den ser inte dina andra flikar, din historik eller dina cookies. Den frågar dig som du valt för varje webbplats, där eller i Bragnan, och ditt ja gäller för den förfrågan, högst {$computerLookMinutes} minuter. Den läser aldrig vad som finns i ett fält för lösenord, kod eller bankkort.",
       "my_browser_act": "Trycker på en knapp, fyller i ett fält, väljer i en lista, scrollar eller går tillbaka på en sida i din egen webbläsare, en sak i taget, och läser sidan efter varje. Endast på de webbplatser där du tillåtit det, i Bragnan-tillägget. Den frågar alltid: ditt ja, i webbläsaren eller i Bragnan, gäller för den förfrågan och den webbplatsen, högst {$computerLookMinutes} minuter, och täcker allt den gör där för den. Vad du kan göra på den webbplatsen kan den också göra: skicka, köpa eller ta bort. En ram runt sidan visar när den arbetar, med en knapp för att stoppa den. Den fyller aldrig i ett lösenord, en kod eller ett bankkort, och skickar aldrig ett formulär som innehåller ett sådant: den delen gör du.",
-      "my_phone": "Frågar Bragnan-appen på din telefon efter en sak: var den är, en kontakt som du väljer, vad dess kalendrar innehåller för högst {$phoneDays} dagar, eller en händelse att lägga till. Appen förklarar varför, visar vad som skulle skickas och skickar det först när du trycker på knappen: inget ges av sig självt, och det fungerar bara medan du använder appen. Utan att din exakta position efterfrågas avrundas den till ungefär en kilometer. Frågan väntar en dag, sedan fortsätter förfrågan utan den."
+      "my_phone": "Frågar Bragnan-appen på din telefon efter en sak: var den är, en kontakt som du väljer, vad dess kalendrar innehåller för högst {$phoneDays} dagar, eller en händelse att lägga till. Appen förklarar varför, visar vad som skulle skickas och skickar det först när du trycker på knappen: inget ges av sig självt, och det fungerar bara medan du använder appen. Utan att din exakta position efterfrågas avrundas den till ungefär en kilometer. Frågan väntar en dag, sedan fortsätter förfrågan utan den.",
+      "find_contact": "Söker i de adressböcker du anslutit i Min Bragnan, Kontakter, efter namn, organisation, adress eller nummer: e-postadresser, telefonnummer, organisation, födelsedag, postadress. Den läser bara: inget ändras där, och inget skickas till någon. Det den hittar ges till modellen som svarar dig.",
+      "set_goal": "Bragnan håller fast vid ditt mål och fortsätter av sig själv i konversationen, en omgång i taget. Efter varje omgång görs en kort kontroll som säger om målet är uppnått. Det stoppar när det är uppnått, när bara du kan hjälpa, när en omgång misslyckas eller när dess omgångar är slut ({$goalTurns} som standard, {$goalTurnsMost} som mest). Varje omgång kostar som en förfrågan och räknas i din budget. Du tillfrågas innan det börjar, om du inte bestämt annat, och vad som kräver ditt godkännande frågar dig fortfarande i varje omgång. {$goalsOpen} mål kan vara igång samtidigt.",
+      "list_goals": "Läser dina mål, med hur många omgångar varje mål har använt och vad den senaste kontrollen sa. Det ändrar ingenting.",
+      "change_goal": "Endast när du ber om det. Att pausa låter den pågående omgången avslutas. Att fortsätta ger {$goalTurns} fler omgångar när de var slut. Att ge upp ett mål stoppar vad det gör, och det som gjorts finns kvar i dess konversation. Inget mål från någon annan kan ses eller ändras."
     }
   },
   "notFound": {
@@ -12322,6 +12646,24 @@
         "value_on": "På: skanningar och foton läses",
         "value_off": "Av: endast dokument som innehåller text läses"
       },
+      "feature_kept_folders": {
+        "name": "Mappar som hålls uppdaterade",
+        "about": "I Minnet kan varje person välja mappar från sina enheter. Deras dokument läses in i personens minne, läses sedan om när de ändras och glöms bort när de lämnar mappen. Ingenting läses förrän någon väljer en mapp.",
+        "value_on": "På: personer kan välja mappar från sina enheter",
+        "value_off": "Av: ingen mapp granskas, och det som lästes finns kvar"
+      },
+      "feature_memory_tidy": {
+        "name": "Städa minnet",
+        "about": "En gång i veckan ser Bragnan över varje persons minne: vad som säger samma sak två gånger, vad som motsäger sig självt, vad som är över. Den föreslår, och varje person svarar, eller låter den själv sätta ihop det som säger samma sak. En kort förfrågan till personens modell, som räknas i deras utgiftsgränser.",
+        "value_on": "På: varje persons minne ses över en gång i veckan",
+        "value_off": "Av: ingens minne ses över"
+      },
+      "feature_contacts": {
+        "name": "Kontakter",
+        "about": "Personer ansluter sina adressböcker (Google, Outlook, iCloud och andra CardDAV-servrar, eller en fil), och Bragnan hittar en adress eller ett nummer där när de frågar. Den läser bara. Varje person ansluter sina egna, och ingen annan ser dem.",
+        "value_on": "På: personer kan ansluta sina adressböcker",
+        "value_off": "Av: ingen adressbok läses eller ges till assistenten"
+      },
       "feature_office_files": {
         "name": "Word-, Excel- och PowerPoint-filer",
         "about": "Bragnan skriver Word-dokument, Excel-arbetsböcker och PowerPoint-presentationer i Filer för den som frågar, på den här servern och utan sandlådan. När den är avstängd, förblir de redan skrivna kvar och visas fortfarande i Filer.",
@@ -12368,6 +12710,18 @@
         "about": "Assistenten påbörjar på egen hand de uppgifter som människor lämnar till den, en i taget för varje person, och meddelar dem när de kan läsa resultatet.",
         "value_on": "På: en uppgift som lämnats till Bragnan utförs utan att fråga igen",
         "value_off": "Av: en uppgift kan endast markeras för Bragnan, och ingenting påbörjas på egen hand"
+      },
+      "feature_automation_care": {
+        "name": "Automatiseringar som förbättrar",
+        "about": "Assistenten ser vad människors automatiseringar gav dem: den föreslår en bättre förfrågan eller ett lugnare schema efter några körningar, och skriver en korrigerad version av ett program som fortsätter att misslyckas. Ingenting ändras förrän de accepterar.",
+        "value_on": "På: bättre automatiseringar föreslås och program som misslyckas repareras",
+        "value_off": "Av: en automatisering ändras endast när dess ägare ändrar den eller ber om det"
+      },
+      "feature_goals": {
+        "name": "Mål",
+        "about": "En person säger vad de vill uppnå, och assistenten håller fast vid det omgång efter omgång, inom ett antal omgångar och inom deras budget. Efter varje omgång säger en kort kontroll om det är uppnått.",
+        "value_on": "På: assistenten fortsätter av sig själv tills målet är uppnått",
+        "value_off": "Av: inget mål fortsätter, och varje förfrågan avslutas med sitt svar"
       },
       "feature_mcp_screens": {
         "name": "Skärmar för anslutna tjänster",
@@ -13209,6 +13563,8 @@
       "apps_new_versions": "Letar efter nya versioner av appar och färdigheter",
       "agent_import_run": "Importerar från en annan assistent",
       "agent_import_undo": "Tar bort det en import förde med sig",
+      "automations_care": "Letar efter automatiseringar att förbättra",
+      "automations_care_one": "Övervakar en automatisering",
       "backups_make": "Säkerhetskopierar en medlems data",
       "backups_restore": "Återställer en medlems säkerhetskopia",
       "apps_publications_check": "Frågar katalogen vad den beslutade",
@@ -13218,11 +13574,14 @@
       "browser": "Assistentens webbläsare",
       "calendar_sync": "Kalendersynkronisering",
       "chat_receive": "Filer skickade från en chattapp",
+      "contacts_sync": "Läser adressböcker",
       "domains_recheck": "Kontrollerar domäner",
       "files_migrate": "Flyttar filer till en annan lagring",
       "files_purge": "Tömmer papperskorgen",
       "files_scan": "Viruskontroll av en fil",
       "github_push_drafts": "Förbereder svar på GitHub",
+      "goals_check": "Kontrollerar ett mål",
+      "goals_tick": "Mål att fortsätta med",
       "habits_draft": "Jämföra ett e-postutkast med det som skickades",
       "installs_count": "Antal installationer",
       "learning_reflect": "Lär sig från en förfrågan",
@@ -13241,9 +13600,12 @@
       "manager_update": "Uppdatering av Bragnan",
       "mcp_events": "Frågar anslutna tjänster vad som är nytt",
       "memory_embed": "Förbereder minnessökning",
+      "memory_folders": "Mappar som behålls i minnet",
       "memory_ingest": "Läser en fil för minnet",
       "memory_install_model": "Installerar minnessökningsmodellen",
       "memory_sweep": "Städar minnet",
+      "memory_tidy": "Hitta vems minne som ska ses över",
+      "memory_tidy_one": "Ser över ett minne",
       "models_refresh": "Läser igen vilka modeller dina tjänster erbjuder",
       "notify_deliver": "Skickar aviseringar",
       "people_birthdays": "Letar efter födelsedagar",

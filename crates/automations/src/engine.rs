@@ -40,6 +40,9 @@ const TITLE: usize = 300;
 const NOTES: usize = 20_000;
 const BODY: usize = 2000;
 
+/// The pass of every minute, asked for at once when words start something.
+pub const TICK_KIND: &str = "automations.tick";
+
 pub type StartFuture<'a> = Pin<Box<dyn Future<Output = Result<Uuid, Error>> + Send + 'a>>;
 pub type ScriptFuture<'a> = Pin<Box<dyn Future<Output = Result<RunResult, Error>> + Send + 'a>>;
 
@@ -597,7 +600,11 @@ async fn run_one(
             };
             let asked = asked.unwrap_or_else(|| c.action_config["prompt"].as_str().unwrap_or("").to_owned());
             let row = its_row(db, c).await?;
-            start_agent(pool, starter, c, agent_text(c, asked, &row)).await
+            let mut text = agent_text(c, asked, &row);
+            if crate::care::only_new(&c.action_config) {
+                text.push_str(&crate::care::since(pool, c.automation_id).await?);
+            }
+            start_agent(pool, starter, c, text).await
         }
         Action::Script => run_script(db, starter, c, now).await,
     }
@@ -1057,7 +1064,7 @@ async fn pause_when_hopeless(
              WHERE r.automation_id = $1 AND r.status = 'failed' AND r.finished_at > a.updated_at
                AND r.finished_at > coalesce((SELECT max(o.finished_at) FROM automation_runs o
                      WHERE o.automation_id = $1 AND o.status = 'succeeded'), '-infinity'))
-         UPDATE automations a SET status = 'paused', next_run_at = NULL, updated_at = $5
+         UPDATE automations a SET status = 'paused', next_run_at = NULL, gave_up = true, updated_at = $5
          FROM failing f
          WHERE a.id = $1 AND a.status = 'active'
            AND (f.n >= $3 OR (f.n >= $2 AND f.since <= $4))
@@ -1123,9 +1130,10 @@ pub async fn stop_following(pool: &PgPool, id: Uuid, now: OffsetDateTime) -> Res
 // ── 4. Agent run outcomes ───────────────────────────────────────────────────
 
 pub async fn reconcile(pool: &PgPool, now: OffsetDateTime) -> Result<u64, Error> {
-    type Row = (Uuid, Uuid, Uuid, String, String, i64, Option<String>);
+    type Row = (Uuid, Uuid, Uuid, String, String, i64, Option<String>, bool);
     let done: Vec<Row> = sqlx::query_as(
-        "SELECT ar.id, ar.automation_id, ar.user_id, a.name, r.status::text, r.cost_micros, r.error_code
+        "SELECT ar.id, ar.automation_id, ar.user_id, a.name, r.status::text, r.cost_micros, r.error_code,
+                ar.ending IS NOT DISTINCT FROM 'nothing'
          FROM automation_runs ar JOIN runs r ON r.id = ar.run_id JOIN automations a ON a.id = ar.automation_id
          WHERE ar.status = 'running' AND r.status IN ('succeeded', 'failed', 'cancelled') LIMIT 200",
     )
@@ -1133,7 +1141,7 @@ pub async fn reconcile(pool: &PgPool, now: OffsetDateTime) -> Result<u64, Error>
     .await
     .map_err(db_err)?;
     let n = done.len() as u64;
-    for (id, automation, user, name, status, cost, err) in done {
+    for (id, automation, user, name, status, cost, err, nothing_new) in done {
         let status = match status.as_str() {
             "succeeded" => "succeeded",
             "cancelled" => "cancelled",
@@ -1157,7 +1165,8 @@ pub async fn reconcile(pool: &PgPool, now: OffsetDateTime) -> Result<u64, Error>
         .execute(pool)
         .await
         .map_err(db_err)?;
-        if status == "succeeded" {
+        // Nothing new: the history says so, and nobody is told (ADR-0194).
+        if status == "succeeded" && !nothing_new {
             // What the assistant answered is a message of the automation's subject (ADR-0068).
             let answer: Option<(Uuid, String, String)> = sqlx::query_as(
                 "SELECT ar.run_id, m.content, u.locale FROM messages m JOIN automation_runs ar ON ar.run_id = m.run_id

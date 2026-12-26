@@ -273,6 +273,7 @@ mod tests {
             "find_files",
             "mail_search",
             "calendar_list_events",
+            "find_contact",
             "find_credentials",
             "list_tasks",
             "use_skill",

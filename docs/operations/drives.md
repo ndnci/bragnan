@@ -117,6 +117,25 @@ rights. Sharing is taken back at once by unticking the workspace.
 
 People who are not administrators cannot share their drives.
 
+## Folders kept in the memory
+
+In **Memory → Documents**, **Choose a folder** keeps the documents of a folder of your drive in Bragnan's memory: it finds and quotes them
+as any other document, without being told where they are. The folders inside are included. In a terminal:
+`bragnan memory folders add "Nextcloud" "Work/Contracts"`.
+
+| | |
+|---|---|
+| What is read | PDF, Word, Excel, PowerPoint, Google Docs, Sheets and Slides, text, Markdown, web pages and emails, up to 25 MB each. Not pictures, sounds and videos, nor hidden files |
+| How often | As soon as you choose it, then every 6 hours, or at once with **Check now**. A new folder is read 25 documents at a time, every five minutes |
+| How much | 20 folders for each person; in each one, 500 documents, 500 MB, and 8 folders deep. A folder that holds more says so: choose the folders inside instead |
+| A file changes | It is read again, and takes the place of the version before |
+| A file leaves the folder | It is forgotten a day later, unless the folder holds more than is kept: nothing then says what is gone |
+| You make Bragnan forget a document | It does not come back, even when its file changes |
+| The drive fails | Bragnan tries again later and later for about three days, then stops. The card says why, and **Check now** starts over |
+
+Your files are never changed. An administrator turns it off for everyone in **Administration → Features → Folders kept up to date**, or with
+`BRAGNAN_FEATURE_KEPT_FOLDERS=off`: nothing is looked at any more, and what was read stays until its owner forgets it.
+
 ## Limits
 
 | | Largest upload | Delete goes to | Notes |
@@ -144,5 +163,5 @@ The drive's name, kind and non-secret settings (address and user name, bucket an
 the account), its state, and who it is shared with. WebDAV passwords and S3 secret keys are
 encrypted with the tenant key; tokens of signed-in drives are kept with the other connected
 accounts (docs/operations/oauth.md). Nothing a drive holds is stored unless a person copies it
-into Bragnan's files. Every change (connect, share, upload, rename, delete, copy) is audited
+into Bragnan's files or keeps its folder in their memory. Every change (connect, share, upload, rename, delete, copy) is audited
 without file contents.

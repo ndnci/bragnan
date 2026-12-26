@@ -247,3 +247,26 @@ async fn what_every_critical_tool_puts_at_stake_was_decided() {
         assert!(registry.get(name).is_some(), "no tool is called {name}");
     }
 }
+
+/// Activity says what started a request: whatever the database accepts has a name there.
+#[tokio::test]
+async fn whatever_starts_a_request_has_a_name_in_activity() {
+    let db = bragnan_db::testing::fresh_db().await;
+    let list: String = bragnan_db::sqlx::query_scalar(
+        "SELECT pg_get_constraintdef(oid) FROM pg_constraint WHERE conname = 'runs_trigger_check'",
+    )
+    .fetch_one(db.system())
+    .await
+    .unwrap();
+    let texts: serde_json::Value =
+        serde_json::from_str(include_str!("../../../packages/i18n/messages/en.json")).unwrap();
+    let names = &texts["activity"]["trigger"];
+    let known: Vec<&str> = list.split('\'').skip(1).step_by(2).collect();
+    assert!(known.contains(&"user") && known.contains(&"reading"), "{list}");
+    for trigger in known {
+        assert!(
+            names[trigger].is_string(),
+            "{trigger} has no name in activity.trigger"
+        );
+    }
+}

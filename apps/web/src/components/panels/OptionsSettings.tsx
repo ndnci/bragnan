@@ -444,7 +444,7 @@ export function OpenOption({
   section,
   allow,
 }: {
-  section: "services" | "chatApps" | "network";
+  section: "services" | "chatApps" | "network" | "features";
   allow?: boolean;
 }) {
   const t = useTranslations("options");

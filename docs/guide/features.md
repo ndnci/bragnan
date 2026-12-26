@@ -232,17 +232,25 @@ does the task by itself, as soon as possible or on the day it is due, then tells
 mark it done yourself. Turned off, it is only marked, and **Ask it now** prepares the request.
 ([Tasks left to Bragnan](tasks.md))
 
+For work that takes several answers, give it a goal ("keep going until the table has ten bikes"): Bragnan goes on by itself, turn
+after turn, checks after each one whether the goal is reached, and tells you when it is or when you are needed.
+([Goals](goals.md))
+
 Ask for something that repeats or needs watching ("tell me as soon as a PS5 can be bought", "apply to new Rust job
 offers in Lyon, 10 a day at most"), or press **New automation** for ideas to fill in: Bragnan
 writes a small program that checks by itself, without a model, and wakes the assistant only
 when something needs judgement. You approve each version of the program once, with the sites it
 reaches and what it may do without asking; nothing runs before that. The Automations panel
 shows each automation's program and history, pauses it, runs it now or changes how often it
-runs. A request sent to the assistant on a schedule can still be written by hand. On an
+runs. A request sent to the assistant on a schedule can still be written by hand. It can tell you
+only what is new, or wait for words you write ("when I speak of the visa, remind me of the photos").
+After a few runs, Bragnan proposes a better request or a calmer schedule, and it writes a corrected
+version of a program that keeps failing: nothing changes before you accept. On an
 automation's screen you can let it sign in to a site with a saved login without asking you each
 time; only there, and only you can give it.
 ([Automations](../operations/automations.md),
 [ADR-0066](../architecture/adr/0066-automation-programs.md),
+[ADR-0194](../architecture/adr/0194-automations-looked-after.md),
 [ADR-0043](../architecture/adr/0043-automation-sign-ins.md))
 
 ## Mail

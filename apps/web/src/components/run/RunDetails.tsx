@@ -243,6 +243,7 @@ function routingText(
 /** Kinds a step can link to (see `openSubject`). */
 const OPENABLE = new Set([
   "task",
+  "goal",
   "automation",
   "person",
   "file",

@@ -455,11 +455,12 @@ export function Presence({ opening }: { opening?: string }) {
     const outcome = params?.get("oauth");
     if (!params || !outcome) return;
     const { route } = useUi.getState();
-    const calendars = route.panel === "account" && route.section === "calendars";
+    const section = route.panel === "account" ? route.section : null;
     const connected = outcome === "connected";
-    // A calendar sign-in has words of its own for what the calendar service answered.
-    const own = `calendars.outcome.${outcome}`;
-    const key = calendars && t.has(own) ? own : `oauth.outcome.${outcome}`;
+    // Calendars and contacts have words of their own for what the service answered.
+    const own = `${section}.outcome.${outcome}`;
+    const mine = (section === "calendars" || section === "contacts") && t.has(own);
+    const key = mine ? own : `oauth.outcome.${outcome}`;
     notifications.show({
       message: connected ? t("oauth.outcome.connected") : t.has(key) ? t(key) : t("oauth.outcome.failed"),
       color: connected ? "accent" : "red",

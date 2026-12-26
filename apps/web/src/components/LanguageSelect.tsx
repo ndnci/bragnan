@@ -27,6 +27,7 @@ import {
 } from "country-flag-icons/react/3x2";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
+import { useState } from "react";
 import { setLocaleCookie } from "@/lib/locale";
 import { Select, type SelectProps } from "./Select";
 
@@ -94,13 +95,17 @@ export function LanguageSelect({
 export function GuestLanguage() {
   const t = useTranslations("settings");
   const router = useRouter();
+  // What was chosen last, not the language of the page, which follows a moment later: going back to the first one
+  // before the page has changed would otherwise be no change at all, and be lost.
+  const [chosen, choose] = useState<string>(useLocale());
   return (
     <LanguageSelect
       aria-label={t("language")}
       size="xs"
       w={160}
-      value={useLocale()}
+      value={chosen}
       onChange={(l) => {
+        choose(l);
         setLocaleCookie(l);
         router.refresh();
       }}

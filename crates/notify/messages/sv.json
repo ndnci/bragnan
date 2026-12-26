@@ -106,6 +106,9 @@
   "skill_change_title": "En förbättring att granska: {skill}",
   "skill_merge_title": "Två färdigheter att slå samman: {skill}",
   "skill_retire_title": "En färdighet som inte längre används: {skill}",
+  "memory_tidy_title": "Ditt minne har granskats",
+  "memory_tidy_asked": "Väntar på ditt svar: {count}",
+  "memory_tidy_done": "Sammanställda, eftersom de sa samma sak: {count}",
   "training_ready_title": "Träning klar: {name}",
   "training_better": "Modellen presterar bättre än en gissning på rader den aldrig sett. Öppna den för att läsa rapporten och använda den.",
   "training_unsure": "Med denna tabell kan man inte säga att modellen presterar bättre än en gissning. Dess rapport förklarar varför.",
@@ -131,6 +134,9 @@
   "mcp_body": "Din assistent föreslår att ansluta den. Läs var den är och varför, anslut den sedan eller avböj.",
   "script_title": "{name}: ett program väntar på ditt godkännande",
   "script_body": "Läs det i Automatiseringar, tillsammans med webbplatserna det kan nå, och godkänn det eller inte.",
+  "automation_proposal_title": "{name}: en förändring föreslås",
+  "automation_list_gone": "Listan där den lägger sina uppgifter togs bort, så den misslyckas varje gång. Dess uppgifter kan istället gå till din inkorg.",
+  "nothing_new": "Inget nytt.",
   "views": {
     "yes": "Ja",
     "no": "Nej",
@@ -300,5 +306,15 @@
     "worked": "Att läsa: {title}",
     "unfinished": "Inte färdig: {title}",
     "unfinished_body": "Något stoppade mig innan slutet. Öppna uppgiften för att se vad som hände, eller för att låta mig försöka igen."
+  },
+  "goal": {
+    "begin": "Arbeta mot detta mål: {goal}",
+    "go_on": "Fortsätt mot detta mål (omgång {turn} av {turns}): {goal}",
+    "when": "Det är uppnått när: {when}",
+    "reached": "Mål uppnått: {goal}",
+    "paused": "Mål pausat: {goal}",
+    "turns": "Alla dess omgångar är förbrukade. Öppna målet för att ge det fler.",
+    "failed": "Något gick fel, så jag stannade där. Öppna målet för att se vad som hände, eller för att låta mig fortsätta.",
+    "see": "Öppna dess konversation för att se resultatet."
   }
 }

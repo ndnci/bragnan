@@ -329,6 +329,7 @@
       "outgoing": "Uitgaande e-mail",
       "server": "Server",
       "calendars": "Kalenders",
+      "contacts": "Contacten",
       "drives": "Online opslag",
       "members": "Leden",
       "subscription": "Abonnement",
@@ -1576,6 +1577,8 @@
       "mismatch": "Dit komt niet overeen.",
       "count": "Verkeerd aantal items.",
       "taken": "Deze naam is al in gebruik.",
+      "folder_kept": "Deze map wordt al up-to-date gehouden.",
+      "folders_full": "Je houdt al {$keptFolders} mappen up-to-date. Verwijder er eerst een.",
       "not_member": "Deze persoon is geen lid van de werkruimte.",
       "cycle": "Dat zou ervoor zorgen dat de taken op elkaar wachten.",
       "loop": "Een taak kan niet in zichzelf zitten.",
@@ -1682,6 +1685,7 @@
       "rejected": "De mailserver heeft dit bericht geweigerd.",
       "not_image": "Kies een PNG-, JPEG- of WebP-afbeelding.",
       "not_calendar": "Er is geen agenda gevonden op dit adres.",
+      "not_contacts": "Er is daar geen contact gevonden.",
       "not_found": "Er is niets gevonden op dit adres.",
       "admin_only": "Alleen een beheerder kan dit doen.",
       "unsupported_folder": "Deze schijf kan dat niet met een map.",
@@ -1951,6 +1955,12 @@
         "name_new": "Nieuwe naam",
         "title_new": "Nieuwe titel",
         "text_new": "Nieuwe tekst",
+        "words_now": "Woorden die het nu starten",
+        "words_new": "Nieuwe woorden die het starten",
+        "only_new_on": "Alleen gemeld wanneer er iets nieuws is",
+        "only_new_off": "Elke keer gemeld",
+        "once_a_day_on": "Hoogstens één keer per dag",
+        "once_a_day_off": "Elke keer dat de woorden worden gezegd",
         "browser": "Browser",
         "site": "Site",
         "page_to_open": "Te openen pagina",
@@ -2764,6 +2774,97 @@
         "internal": "Er is iets misgegaan tijdens het lezen van dit document. Probeer het opnieuw."
       }
     },
+    "folders": {
+      "title": "Up-to-date gehouden mappen",
+      "intro": "Kies een map uit een van je schijven: de documenten erin, en die van de submappen, worden in het geheugen van Bragnan opgenomen om te doorzoeken en te citeren. Bragnan kijkt er elke {$keptHours} uur opnieuw naar: het leest wat er veranderd is en vergeet wat de map een dag later heeft verlaten. Je bestanden worden nooit gewijzigd.",
+      "add": "Kies een map",
+      "off": "Een beheerder heeft dit uitgeschakeld: de mappen worden niet meer bekeken. Wat al gelezen is, blijft in het geheugen.",
+      "none": "Nog geen map.",
+      "states": {
+        "ready": "Up-to-date",
+        "reading": "Bezig met lezen…",
+        "trying": "Later opnieuw geprobeerd",
+        "paused": "Wachten",
+        "stopped": "Opgegeven"
+      },
+      "statesInfo": {
+        "ready": "Alles wat gelezen kon worden, staat in het geheugen.",
+        "reading": "Documenten worden een paar per keer gelezen, om de paar minuten.",
+        "trying": "De laatste controle is mislukt. Bragnan probeert het later opnieuw, steeds met langere tussenpozen.",
+        "paused": "Er komt nu niets nieuws in je geheugen, dus de map wacht.",
+        "stopped": "Het is te vaak mislukt. Bragnan kijkt er pas weer naar als je op 'Nu controleren' drukt."
+      },
+      "documents": "{count, plural, =0 {geen document} one {# document} other {# documenten}}",
+      "skipped": "{count, plural, one {# niet gelezen} other {# niet gelezen}}",
+      "waiting": "{count, plural, one {# nog te lezen} other {# nog te lezen}}",
+      "seen": "gecontroleerd op {date}",
+      "why": {
+        "needs_sign_in": "De schijf vraagt je om opnieuw in te loggen.",
+        "not_found": "Deze map of de bijbehorende schijf bestaat niet meer.",
+        "unreachable": "De schijf reageert niet.",
+        "forgetting": "“Onthoud voorlopig niets” staat aan in je geheugen.",
+        "failed": "De schijf weigerde of gaf een antwoord dat Bragnan niet begrijpt."
+      },
+      "openDrives": "Open je schijven",
+      "truncated": "Deze map bevat meer dan Bragnan bewaart: maximaal {$keptDocuments} documenten en {$keptMb} MB. Kies in plaats daarvan de submappen die voor jou belangrijk zijn.",
+      "check": "Nu controleren",
+      "checking": "Bragnan kijkt er nu naar.",
+      "remove": "Verwijderen",
+      "removeTitle": "Een map verwijderen",
+      "removeIntro": "Bragnan kijkt niet meer naar “{name}”. Er verandert niets op je schijf.",
+      "forget": "Vergeet ook de documenten",
+      "forgetHint": "Anders blijven ze in het geheugen zoals ze nu zijn, en kun je ze nog een voor een vergeten.",
+      "removed": "Map verwijderd.",
+      "addTitle": "Kies een map",
+      "addIntro": "Open de gewenste map en houd deze vervolgens bij. PDF, Word, Excel, PowerPoint, tekst, webpagina's en e-mails worden gelezen; afbeeldingen, geluiden en video's niet.",
+      "noDrive": "Sluit eerst een schijf aan: Google Drive, OneDrive, Dropbox, WebDAV, Nextcloud of S3-opslag.",
+      "drive": "Schijf",
+      "noFolderInside": "Geen map in deze map.",
+      "filesHere": "{count, plural, =0 {Geen bestand direct in deze map.} one {# bestand direct in deze map.} other {# bestanden direct in deze map.}}",
+      "topic": "Onderwerp",
+      "topicHint": "De documenten worden onder dit onderwerp opgeslagen.",
+      "noTopic": "Geen",
+      "wholeDrive": "Je bevindt je bovenaan de online opslag: alles erin zou worden gelezen. Een map is vaak een betere keuze.",
+      "already": "Deze map wordt al up-to-date gehouden.",
+      "keep": "“{name}” bijhouden",
+      "added": "De documenten verschijnen over een paar minuten in het geheugen."
+    },
+    "tidy": {
+      "title": "Opruimen",
+      "intro": "Bragnan heeft gekeken naar wat het van je herinnert. Er verandert niets totdat je antwoordt.",
+      "introDone": "Wat Bragnan onlangs heeft samengevoegd. Je kunt het voor {$tidyUndoDays} dagen uit elkaar halen.",
+      "look": "Nu kijken",
+      "looking": "Bragnan bekijkt je herinnering. Dit duurt een minuut.",
+      "nothing": "Niets op te ruimen.",
+      "same": "Deze zeggen hetzelfde",
+      "past": "Dit is voorbij",
+      "unsure": "Bragnan was niet zeker, en dit heeft nooit gediend",
+      "asOne": "Als één bewaard",
+      "merge": "Samenvoegen",
+      "apart": "Apart laten",
+      "forget": "Vergeet het",
+      "keep": "Houd het",
+      "merged": "Samengevoegd.",
+      "forgotten": "Vergeten.",
+      "kept": "Zo gelaten.",
+      "done": "Samengevoegd",
+      "doneByItself": "Samengevoegd door Bragnan",
+      "doneInfo": "Deze herinneringen zijn één geworden. De vorige worden erachter bewaard.",
+      "undo": "Uit elkaar halen",
+      "undone": "Elke herinnering is terug zoals het was."
+    },
+    "tidySetting": {
+      "title": "Je herinnering opruimen",
+      "about": "Eén keer per week bekijkt Bragnan wat het van je herinnert: wat twee keer hetzelfde zegt, wat zichzelf tegenspreekt, wat voorbij is. Je vindt het bovenaan je herinnering. Er wordt nooit iets vergeten zonder jou.",
+      "label": "Wanneer herinneringen hetzelfde zeggen",
+      "value_propose": "Vraag mij",
+      "value_apply": "Voeg ze samen",
+      "value_off": "Nooit kijken",
+      "hint_propose": "Je beantwoordt elk voorstel en kunt eerst de tekst wijzigen.",
+      "hint_apply": "Bragnan doet het en vertelt het je. Je kunt ze voor {$tidyUndoDays} dagen uit elkaar halen. Wat uit een document komt, vraagt je nog steeds.",
+      "hint_off": "Je herinnering wordt niet bekeken.",
+      "open": "Mijn herinnering zien"
+    },
     "notes": {
       "title": "Een notitie schrijven",
       "intro": "Een notitie is een klein document: Bragnan kan het doorzoeken en citeren.",
@@ -3006,6 +3107,13 @@
     "help": "Eén voor één, en maximaal {$tasksAloneADay} in 24 uur. Elk is een verzoek aan je model en telt mee in je budget; wat je goedkeuring nodig heeft, vraagt het nog aan jou. Uitgeschakeld worden ze alleen gemarkeerd als “Voor Bragnan”.",
     "open": "Mijn taken bekijken"
   },
+  "automationCare": {
+    "title": "Automatiseringen die verbeteren",
+    "about": "Bragnan kijkt naar wat je automatiseringen je hebben gegeven. Na een paar uitvoeringen kan het voorstellen om je alleen te vertellen wat er nieuw is, minder vaak te draaien, of duidelijker te vragen. Wanneer een programma blijft falen, schrijft het een gecorrigeerde versie.",
+    "label": "Stel betere automatiseringen voor en herstel degenen die falen",
+    "help": "Na {$automationAnswers} antwoorden, of {$automationFailures} mislukkingen op rij. Er verandert niets voordat je het accepteert. Elke blik is één kort verzoek aan je model en telt mee in je budget.",
+    "open": "Mijn automatiseringen bekijken"
+  },
   "tasks": {
     "place": "Weergeven",
     "search": "Zoeken",
@@ -3013,7 +3121,8 @@
     "views": {
       "list": "Lijst",
       "board": "Bord",
-      "calendar": "Kalender"
+      "calendar": "Kalender",
+      "goals": "Doelen"
     },
     "places": {
       "all": "Alle taken",
@@ -3802,6 +3911,71 @@
     "lastColumn": "Er blijft altijd één kolom over.",
     "linkedGone": "De tabel waarin deze rijen stonden, bestaat niet meer."
   },
+  "goals": {
+    "title": "Doelen",
+    "one": "Doel van dit antwoord",
+    "intro": "Zeg wat je wilt bereiken. Bragnan werkt er zelfstandig naartoe, beurt na beurt, en controleert na elke beurt of het doel is bereikt. Je krijgt een melding wanneer het doel is bereikt, of wanneer jij nodig bent.",
+    "new": "Nieuw doel",
+    "empty": "Nog geen doel. Stel er hier een in, of vraag Bragnan om door te gaan totdat iets is gedaan.",
+    "off": "Doelen zijn uitgeschakeld op deze instantie: bestaande doelen blijven staan, maar er worden geen nieuwe gestart.",
+    "offShort": "Doelen zijn uitgeschakeld op deze instantie.",
+    "all": "Alle doelen",
+    "last": "Laatste beurt",
+    "turn": "Beurt {turn} van {turns}",
+    "doneWhen": "Bereikt wanneer: {when}",
+    "check": "Laatste controle:",
+    "begin": "Start",
+    "begun": "Bragnan is gestart. Je krijgt een melding wanneer het doel is bereikt.",
+    "open": "Open het gesprek",
+    "answer": "Antwoord",
+    "pause": "Pauzeer",
+    "resume": "Ga door",
+    "more": "Geef het {$goalTurns} extra beurten",
+    "stop": "Opgeven",
+    "stopConfirm": "Dit doel opgeven? Wat Bragnan ervoor doet, stopt. Wat al is gedaan, blijft in het gesprek staan.",
+    "delete": "Verwijderen",
+    "deleteConfirm": "Dit doel uit de lijst verwijderen? Het gesprek blijft behouden.",
+    "tooMany": "Er lopen al {$goalsOpen} doelen. Wacht tot er een eindigt, of geef er een op.",
+    "states": {
+      "waiting": "Gaat door",
+      "working": "Bezig",
+      "checking": "Wordt gecontroleerd",
+      "asking": "Heeft jouw antwoord nodig",
+      "paused": "In de wacht",
+      "reached": "Bereikt",
+      "stopped": "Opgegeven"
+    },
+    "about": {
+      "waiting": "De volgende beurt begint over een moment, zodra er niets anders meer gebeurt in dit gesprek.",
+      "working": "Bragnan werkt er nu aan.",
+      "checking": "Een beurt is afgelopen. Bragnan controleert of het doel is bereikt.",
+      "asking": "Bragnan heeft een vraag of heeft jouw goedkeuring nodig voordat het verdergaat.",
+      "paused": "Er gebeurt niets meer totdat je zegt dat het door moet gaan.",
+      "reached": "Uit de laatste controle bleek dat het doel is bereikt. Bekijk het resultaat zelf: een controle kan fout zijn.",
+      "stopped": "Je hebt dit doel opgegeven."
+    },
+    "why": {
+      "day_limit": "Het wacht: er zijn de afgelopen 24 uur al {$goalTurnsADay} beurten gemaakt voor jouw doelen.",
+      "budget": "Het wacht: je budget is op. Het gaat verder zodra er weer budget is.",
+      "you": "Je hebt het in de wacht gezet.",
+      "turns": "Alle beurten zijn opgebruikt en er is nog iets te doen.",
+      "needs_person": "Alleen jij kunt nu helpen. Antwoord in het gesprek en laat het daarna doorgaan.",
+      "failed": "Een beurt is mislukt. Open het gesprek om te zien waarom, en laat het daarna doorgaan.",
+      "unchecked": "De laatste beurt kon niet worden gecontroleerd, dus Bragnan is gestopt in plaats van blindelings door te gaan.",
+      "role": "Jouw rol staat niet toe dat Bragnan zelfstandig werkt."
+    },
+    "form": {
+      "goal": "Wat wil je bereiken?",
+      "goalHint": "Bragnan leest het elke beurt opnieuw: vermeld alles wat ertoe doet.",
+      "goalExample": "Vergelijk de tien elektrische fietsen die geschikt zijn voor een woon-werkverkeer van 15 km en maak er een tabel van",
+      "when": "Hoe wordt duidelijk dat het doel is bereikt?",
+      "whenHint": "Iets dat controleerbaar is, werkt het beste: een bestand, een getal, een volledige lijst.",
+      "whenExample": "De tabel staat in mijn bestanden, met een prijs en een gewicht voor elke fiets",
+      "turns": "Maximaal aantal beurten",
+      "turnsHint": "Van 1 tot {$goalTurnsMost}. Elke beurt kost evenveel als een verzoek.",
+      "needsGoal": "Geef eerst aan wat je wilt bereiken."
+    }
+  },
   "inbox": {
     "label": "Meldingen",
     "labelCount": "{count, plural, one {Meldingen: # nieuwe} other {Meldingen: # nieuwe}}",
@@ -3835,7 +4009,8 @@
         "approval": "Programma ter goedkeuring",
         "wake_limit": "Automatisering: weklimiet bereikt",
         "result": "Resultaat automatisering",
-        "paused": "Automatisering gepauzeerd"
+        "paused": "Automatisering gepauzeerd",
+        "proposal": "Wijziging voorgesteld voor een automatisering"
       },
       "file": {
         "quarantined": "Bestand in quarantaine"
@@ -3891,6 +4066,10 @@
       },
       "subject": {
         "digest": "Dagelijkse samenvatting"
+      },
+      "goal": {
+        "reached": "Doel bereikt",
+        "paused": "Doel in de wacht"
       }
     },
     "allRead": "Je hebt alles gelezen.",
@@ -4106,7 +4285,8 @@
       "github_comment": "Wanneer iemand reageert op GitHub",
       "table_row_added": "Wanneer een rij aan een tabel wordt toegevoegd",
       "table_value_set": "Wanneer een kolom van een tabel een waarde aanneemt",
-      "mcp_event": "Wanneer er iets gebeurt in een verbonden dienst"
+      "mcp_event": "Wanneer er iets gebeurt in een verbonden dienst",
+      "words_said": "Wanneer ik bepaalde woorden aan Bragnan schrijf"
     },
     "when": {
       "hourly": "{interval, plural, one {Elk uur} other {Elke # uur}} op minuut {minute}",
@@ -4119,7 +4299,8 @@
       "manual": "Handmatig",
       "minutes": "{count, plural, one {Elke minuut} other {Elke # minuten}}",
       "service": "Wanneer “{event}” gebeurt in {service}",
-      "serviceGone": "Wanneer “{event}” gebeurt in een dienst die niet meer verbonden is"
+      "serviceGone": "Wanneer “{event}” gebeurt in een dienst die niet meer verbonden is",
+      "words": "Wanneer je schrijft: {words}"
     },
     "concurrency": {
       "skip": "Overslaan als nog bezig",
@@ -4157,9 +4338,15 @@
       "days": "Dagen van de week",
       "timezone": "Tijdzone",
       "event": "Gebeurtenis",
+      "words": "Woorden",
+      "wordsHelp": "Tot {$automationWords} woorden of korte zinnen, elk gevolgd door Enter. Eén ervan in een bericht dat je aan Bragnan schrijft is voldoende. Elk telt zoals het wordt geschreven: voeg de meervoudsvorm toe als je het gebruikt. Geen model leest ze, dus wachten kost niets.",
+      "wordsPlaceholder": "visum, paspoort",
+      "onceADay": "Hoogstens één keer per dag, hoe vaak ik ze ook schrijf",
       "eventPriority": "Alleen voor prioriteit",
       "prompt": "Verzoek aan Bragnan",
       "promptHelp": "Wordt uitgevoerd als een bericht van jou, met jouw machtigingen; gevoelige acties vragen nog steeds eerst toestemming.",
+      "onlyNew": "Vertel me alleen wanneer er iets nieuws is",
+      "onlyNewHelp": "Bragnan vergelijkt met wat het je de vorige keer heeft verteld. Wanneer er niets is veranderd, blijft de uitvoering in de geschiedenis staan en word je niet gestoord.",
       "title": "Titel",
       "titleHelp": "'{date}' wordt de datum van de uitvoering.",
       "rowHelp": "De naam van een kolom tussen accolades, zoals '{Bedrijf}', wordt wat de rij daar zegt, in de titel en in de tekst.",
@@ -4326,6 +4513,7 @@
       "newVersionTitle": "“{name}”: versie {version} goedkeuren?",
       "waiting": "Wacht op jou",
       "waitingInfo": "Er wordt niets nieuws uitgevoerd voordat je goedkeurt. Tot die tijd blijft de reeds goedgekeurde versie, indien aanwezig, draaien.",
+      "whyNew": "Waarom er een nieuwe versie is",
       "approveHint": "Als je goedkeurt, kan dit programma volgens zijn schema draaien, alleen deze sites bereiken en Bragnan wekken zoals hierboven beschreven. Bij elke wijziging word je opnieuw gevraagd, tenzij je 'Altijd' kiest.",
       "approve": "Goedkeuren",
       "approvedAlways": "Goedgekeurd. De volgende versies worden zonder vragen uitgevoerd, binnen deze grenzen.",
@@ -4345,6 +4533,31 @@
       "runs": "Draait",
       "runsInfo": "Dit is de versie die draait. Een nieuwe versie vervangt deze zodra je goedkeurt, of vanzelf als je dat hieronder toestaat.",
       "nothingApproved": "Er is geen programma goedgekeurd: deze automatisering wordt niet uitgevoerd."
+    },
+    "proposal": {
+      "title": "Een betere “{name}”?",
+      "badge": "Wijziging voorgesteld",
+      "waiting": "Wacht op jou",
+      "info": "Bragnan heeft naar de laatste uitvoeringen van deze automatisering gekeken en stelt voor om deze te wijzigen. Er verandert niets voordat je accepteert.",
+      "tells": "Je hoort ervan",
+      "everyTime": "Elke keer",
+      "onlyNew": "Alleen wanneer er iets nieuws is",
+      "now": "Nu:",
+      "proposed": "Voorgesteld:",
+      "whyListGone": "De lijst waarin hij zijn taken plaatst is verwijderd, dus hij faalt elke keer.",
+      "listGone": "Een lijst die is verwijderd",
+      "inbox": "Postvak IN",
+      "accept": "Accepteren",
+      "decline": "Afwijzen",
+      "accepted": "Geaccepteerd. De automatisering is gewijzigd.",
+      "declined": "Afgewezen. De automatisering blijft zoals hij was."
+    },
+    "trouble": {
+      "badge": "Gepauzeerd na mislukkingen",
+      "paused": "Bragnan heeft deze automatisering gepauzeerd",
+      "pausedAbout": "Hij bleef falen, dus hij draait niet meer. Zet hem weer aan zodra wat hem stopte is hersteld.",
+      "failing": "Deze automatisering blijft falen",
+      "failingAbout": "Zijn laatste {$automationFailures} uitvoeringen zijn mislukt. De geschiedenis hieronder vertelt waarom."
     },
     "templates": {
       "title": "Nieuwe automatisering",
@@ -4922,7 +5135,9 @@
       "import": "Importeren",
       "learning": "Leren van een verzoek",
       "teaching": "Voorbeelden schrijven",
-      "task": "Taak overgelaten aan Bragnan"
+      "task": "Taak overgelaten aan Bragnan",
+      "goal": "Beurt van een doel",
+      "reading": "Een document lezen"
     },
     "steps": "{count, plural, one {# stap} other {# stappen}}",
     "helpers": "{count, plural, one {# helper} other {# helpers}}",
@@ -10031,6 +10246,103 @@
       "too_many": "Je hebt het maximaal aantal toegestane agenda-accounts verbonden."
     }
   },
+  "contacts": {
+    "title": "Contacten",
+    "intro": "De adresboeken die je verbindt. Je assistent vindt daar een adres, een nummer of een verjaardag wanneer je iemand noemt. Het leest alleen: er wordt nooit iets gewijzigd.",
+    "off": "Een beheerder heeft de adresboeken uitgeschakeld op deze instantie. Er wordt niets gelezen en je assistent ziet ze geen van alle. Je kunt de jouwe nog steeds verwijderen.",
+    "offShort": "Uitgeschakeld op deze instantie.",
+    "notSetUp": "Aanmelden met deze dienst is nog niet ingesteld op deze instantie.",
+    "adminSetUp": "Google of Outlook kunnen hier worden aangeboden zodra deze Bragnan bij hen is geregistreerd, wat je eenmalig doet in Beheer, Verbonden diensten. CardDAV en bestanden werken nu.",
+    "askAdmin": "Google en Outlook hebben een beheerder nodig om aanmelden op deze instantie in te stellen. CardDAV en bestanden werken nu.",
+    "add": {
+      "carddav": "iCloud of CardDAV",
+      "file": "vCard-bestand"
+    },
+    "kinds": {
+      "google": "Google",
+      "microsoft": "Outlook",
+      "carddav": "CardDAV",
+      "file": "Bestand"
+    },
+    "empty": "Nog geen adresboek. Verbind er hierboven een, of geef het bestand dat je telefoon exporteert.",
+    "count": "{count, plural, =0 {geen contact} one {# contact} other {# contacten}}",
+    "synced": "gelezen {date}",
+    "given": "gegeven {date}",
+    "imported": "{count, plural, =0 {Nog geen contact.} one {# contact gelezen.} other {# contacten gelezen.}}",
+    "status": {
+      "ok": "Werkt",
+      "error": "Probleem",
+      "file": "Eenmalig gelezen"
+    },
+    "statusInfo": {
+      "ok": "De laatste controle is gelukt. Bragnan leest dit adresboek om de paar uur opnieuw.",
+      "error": "De laatste controle is mislukt. Bragnan wacht langer na elke mislukking en stopt na een paar dagen totdat je het vraagt.",
+      "file": "Een bestand verandert niet vanzelf: geef het nieuwe om het bij te werken."
+    },
+    "problems": {
+      "auth_failed": "De dienst heeft deze gebruikersnaam en dit wachtwoord geweigerd. Gebruik een app-wachtwoord.",
+      "unreachable": "De dienst heeft niet geantwoord.",
+      "needs_sign_in": "De aanmelding is beëindigd: meld je opnieuw aan om deze contacten up-to-date te houden.",
+      "not_allowed": "Dit adres is niet toegestaan vanaf deze server.",
+      "not_contacts": "Er is geen adresboek gevonden op dit adres.",
+      "too_large": "Dit adresboek is te groot om te worden gelezen.",
+      "protocol": "De dienst heeft op een onverwachte manier geantwoord.",
+      "refused": "De dienst heeft geweigerd de contacten te geven. Een beheerder moet mogelijk de contacten-API inschakelen.",
+      "other": "De laatste controle is mislukt."
+    },
+    "givenUp": "Bragnan probeert het niet meer zelf: gebruik 'Opnieuw lezen' zodra het is gerepareerd.",
+    "signInAgain": "Opnieuw aanmelden",
+    "syncNow": "Opnieuw lezen",
+    "syncedNow": "{count, plural, =0 {Opnieuw gelezen: geen contact.} one {Opnieuw gelezen: # contact.} other {Opnieuw gelezen: # contacten.}}",
+    "replaceFile": "Geef een nieuw bestand",
+    "edit": "Bewerken",
+    "delete": "Verwijderen",
+    "deleteConfirm": "{name} verwijderen uit Bragnan? De contacten bij de dienst worden niet gewijzigd.",
+    "deleteFileConfirm": "{name} en de bijbehorende contacten verwijderen uit Bragnan? Je bestand wordt niet gewijzigd.",
+    "label": "Naam in Bragnan",
+    "labelHint": "Wordt naast elk contact getoond, om te weten waar het vandaan komt.",
+    "checkAndAdd": "Controleren en toevoegen",
+    "editTitle": "{name} bewerken",
+    "newPassword": "Nieuw app-wachtwoord",
+    "newPasswordHint": "Leeg laten om het huidige te behouden. De server controleert eerst het nieuwe.",
+    "carddav": {
+      "title": "Een adresboek verbinden",
+      "service": "Service",
+      "presets": {
+        "icloud": "iCloud",
+        "fastmail": "Fastmail",
+        "nextcloud": "Nextcloud",
+        "other": "Een andere CardDAV-server"
+      },
+      "help": {
+        "icloud": "Gebruik je Apple Account-e-mail en een app-specifiek wachtwoord dat je hebt gemaakt op account.apple.com, onder Aanmelden en Beveiliging.",
+        "fastmail": "Gebruik je Fastmail-gebruikersnaam en een app-wachtwoord dat je hebt gemaakt in Instellingen, Privacy & Beveiliging, met toegang tot contactpersonen.",
+        "nextcloud": "Gebruik je Nextcloud-gebruikersnaam en een app-wachtwoord dat je hebt gemaakt in Persoonlijke instellingen, Beveiliging.",
+        "other": "Geef het adres van de server (of van één adresboek), je gebruikersnaam en een wachtwoord. Bragnan vindt de adresboeken."
+      },
+      "url": "Serveradres",
+      "urlHint": "De server, je principal of één adresboek.",
+      "nextcloudUrl": "Je Nextcloud-adres gevolgd door /remote.php/dav",
+      "username": "Gebruikersnaam",
+      "password": "App-wachtwoord",
+      "passwordHint": "Wordt versleuteld bewaard, nooit meer weergegeven."
+    },
+    "look": {
+      "title": "Wat erin zit",
+      "intro": "Wat je assistent vindt. Accenten en hoofdletters doen er niet toe, en een nummer wordt gevonden hoe het ook is geschreven.",
+      "field": "Een naam, een organisatie, een adres of een nummer",
+      "nobody": "Niemand komt overeen.",
+      "none": "Deze adresboeken zijn leeg.",
+      "more": "Er zijn er meer: zoek om ze te vinden."
+    },
+    "outcome": {
+      "refused": "Aangemeld, maar de service weigerde de contactpersonen te geven. Een beheerder moet mogelijk de contactpersonen-API inschakelen.",
+      "unreachable": "Aangemeld, maar de contactpersonenservice reageerde niet. Probeer het later opnieuw.",
+      "needs_sign_in": "De contactpersonenservice accepteerde de aanmelding niet. Probeer het opnieuw.",
+      "protocol": "Aangemeld, maar de contactpersonenservice antwoordde op een onverwachte manier.",
+      "too_many": "Je hebt zoveel adresboeken verbonden als is toegestaan."
+    }
+  },
   "drives": {
     "title": "Online opslag",
     "intro": "Je eigen cloudschijven, naast de bestanden van Bragnan. Elke schijf is alleen van jou: niemand anders, noch hun assistent, ziet deze tenzij een beheerder zijn eigen schijf deelt. Blader ernaar in Bestanden; je assistent leest ze en vraagt je voordat er iets wordt gewijzigd.",
@@ -10991,6 +11303,8 @@
       "change_setting": "Wijzig een instelling",
       "confirm_credential": "Bevestig een nieuwe login",
       "create_automation": "Maak een automatisering",
+      "read_automation": "Een automatisering lezen",
+      "change_automation": "Een automatisering wijzigen",
       "set_morning_brief": "Ochtendbriefing instellen",
       "create_automation_script": "Schrijf een automatiseringsprogramma",
       "create_credential": "Bewaar een nieuwe login",
@@ -11103,11 +11417,13 @@
       "save_rows": "Schrijf rijen in een tabel",
       "delete_rows": "Verwijder rijen van een tabel",
       "change_table": "Maak of wijzig een tabel",
-      "read_automation": "Een automatisering lezen",
-      "change_automation": "Een automatisering wijzigen",
       "my_browser_read": "Lees pagina's in mijn browser",
       "my_browser_act": "Handel in mijn browser",
-      "my_phone": "Vraag mijn telefoon"
+      "my_phone": "Vraag mijn telefoon",
+      "find_contact": "Een contact vinden",
+      "set_goal": "Bij een doel blijven",
+      "list_goals": "Doelen weergeven",
+      "change_goal": "Een doel wijzigen"
     },
     "about": {
       "addresses_create": "Maakt een alias of een tijdelijk adres dat bij jou bezorgt.",
@@ -11145,6 +11461,8 @@
       "change_setting": "Wijzigt een voorkeur zoals thema, taal of stille uren; nooit beveiliging of machtigingen.",
       "confirm_credential": "Bewaart de nieuwe inloggegevens als de registratie is gelukt, verwijdert ze anders.",
       "create_automation": "Stelt werk in dat op een schema of bij een gebeurtenis wordt uitgevoerd, nadat je het goedkeurt.",
+      "read_automation": "Leest een van je automatiseringen met zijn laatste uitvoeringen, om te ontdekken waarom hij faalt of hoe hij beter kan.",
+      "change_automation": "Wijzigt een van je automatiseringen, nadat je hem goedkeurt.",
       "set_morning_brief": "Stelt uw ochtendbriefing in, wijzigt of pauzeert deze, nadat u deze goedkeurt.",
       "create_automation_script": "Schrijft een klein programma voor een automatisering; je keurt het goed voordat het wordt uitgevoerd.",
       "create_credential": "Maakt een sterk wachtwoord voor een nieuw account en bewaart het in je kluis.",
@@ -11257,11 +11575,13 @@
       "save_rows": "Voegt rijen toe aan een tabel of wijzigt ze, zonder een rij dubbel toe te voegen.",
       "delete_rows": "Verwijdert rijen van een tabel voorgoed.",
       "change_table": "Maakt een tabel voor je, of wijzigt de naam en de kolommen.",
-      "read_automation": "Leest een van je automatiseringen met zijn laatste uitvoeringen, om te ontdekken waarom hij faalt of hoe hij beter kan.",
-      "change_automation": "Wijzigt een van je automatiseringen, nadat je hem goedkeurt.",
       "my_browser_read": "Opent en leest pagina's in je eigen browser, op de sites die je daar hebt toegestaan.",
       "my_browser_act": "Drukt, schrijft en kiest in de pagina's van je eigen browser, op de sites waar je het hebt toegestaan.",
-      "my_phone": "Vraagt je telefoon om een locatie, een contact of evenementen, en je stuurt het wel of niet."
+      "my_phone": "Vraagt je telefoon om een locatie, een contact of evenementen, en je stuurt het wel of niet.",
+      "find_contact": "Vindt een adres, een nummer of een verjaardag in de adresboeken die je hebt verbonden.",
+      "set_goal": "Blijft bij iets dat je wilt bereiken, beurt na beurt, zonder dat je erom hoeft te vragen.",
+      "list_goals": "Toont de doelen die Bragnan voor je bijhoudt, en hoe ver elk ervan is.",
+      "change_goal": "Zet een doel in de wacht, gaat ermee verder, geeft het op of wijzigt het aantal beurten dat het mag duren."
     },
     "details": {
       "addresses_create": "Maakt een adres op het domein van deze server dat doorstuurt naar je hoofdadres: een alias met de gewenste naam, of een tijdelijk adres met een willekeurige naam, bijvoorbeeld voor een aanmelding. Een tijdelijk adres stopt met ontvangen na de opgegeven tijd, van een uur tot {$addressDays} dagen. Je keurt elk adres goed voordat het bestaat.",
@@ -11298,7 +11618,9 @@
       "card_issue": "Maakt een virtuele kaart aan bij de kaartuitgever die je hebt verbonden, voor een enkele aankoop op een enkele site, beperkt tot het bedrag ervan. Het model ziet het nummer nooit en de kaart sluit vanzelf na de aankoop. Jij keurt het goed tenzij een van jouw aankoopregels de site en het bedrag dekt.",
       "change_setting": "Wijzigt een van jouw voorkeuren wanneer je erom vraagt: thema, taal, tijdzone, naam, stem, meldingen, stille uren, afbeeldingen van de browser. Wat jouw account beschermt, jouw wachtwoord en deze machtigingen kunnen nooit op deze manier worden gewijzigd.",
       "confirm_credential": "Geeft aan hoe een registratie is verlopen: de nieuwe inloggegevens blijven in jouw kluis als het is gelukt en worden verwijderd als de site het heeft geweigerd.",
-      "create_automation": "Stelt iets in dat zonder jou gebeurt: op een schema, eenmalig op een datum, wanneer een taak wordt aangemaakt, voltooid of toegewezen, of wanneer er iets gebeurt in een service die je hebt verbonden. Het kan dan Bragnan iets vragen, een taak toevoegen of je een melding sturen. Je keurt elke automatisering goed voordat deze start.",
+      "create_automation": "Stelt iets in dat zonder jou gebeurt: op een schema, eenmalig op een datum, wanneer een taak wordt aangemaakt, voltooid of toegewezen, wanneer je bepaalde woorden aan Bragnan schrijft, of wanneer er iets gebeurt in een service die je hebt verbonden. Hij kan dan Bragnan iets vragen, een taak toevoegen of je op de hoogte stellen. Je keurt elke automatisering goed voordat deze start.",
+      "read_automation": "Leest een van je automatiseringen: zijn instellingen, zijn programma, hoe zijn laatste uitvoeringen zijn geëindigd, wat ze hebben geantwoord of afgedrukt, en de wijziging die wacht op je antwoord. Hij verandert niets.",
+      "change_automation": "Wijzigt de naam, het verzoek, de tijd of de woorden van een automatisering, of je nu alleen hoort over wat er nieuw is, of dat de automatisering wordt gepauzeerd en weer ingeschakeld. Je ziet wat het was en wat het wordt, en keurt elke wijziging goed voordat deze wordt doorgevoerd. Het keurt nooit een programma goed en accepteert nooit namens jou een wijziging die Bragnan voorstelt.",
       "set_morning_brief": "Stelt de tijd en de dagen van uw ochtendbriefing in, waar hij naar kijkt (agenda, taken, herinneringen, e-mail, de inbox van Bragnan) en wat u nog meer wilt, of pauzeert hem. Er is er één per persoon. U keurt elke wijziging goed voordat deze van toepassing is, en elke brief is een verzoek aan uw model. Het verwijdert nooit uw brief of de geschiedenis ervan: u doet dat op het scherm ervan.",
       "create_automation_script": "Schrijft een klein programma dat iets voor je in de gaten houdt, zoals een prijs, een voorraad of nieuwe vacatures, en dat automatisch volgens een schema draait. Het draait geïsoleerd en bereikt alleen de vermelde sites. Jij leest het programma en keurt het goed voordat het ooit draait.",
       "create_credential": "Bereidt een nieuw account op een site voor: maakt een sterk wachtwoord op de server en bewaart de inloggegevens in jouw kluis. Het model ziet het wachtwoord nooit; het kan het alleen op die site laten invullen.",
@@ -11411,11 +11733,13 @@
       "save_rows": "Voegt rijen toe aan een van je tabellen, of wijzigt de rijen die er zijn: allemaal, of geen als er een fout is. Een rij die er al is, wordt gewijzigd in plaats van opnieuw toegevoegd. Elke wijziging blijft in de geschiedenis van de rij, met het verzoek dat de wijziging heeft veroorzaakt. In een gedeelde ruimte zien de anderen het. Een wachtwoord of een sleutel wordt geweigerd.",
       "delete_rows": "Verwijdert rijen van een tabel voorgoed, met hun geschiedenis: ze kunnen niet worden teruggehaald. Je ziet eerst de namen van de rijen. De kolommen en de tabel zelf worden alleen door jou verwijderd, op hun scherm.",
       "change_table": "Maakt een nieuwe tabel met de kolommen die passen bij wat je bijhoudt, of wijzigt een tabel: de naam, de kolommen, hun keuzes. Het leegt nooit een cel, en verwijdert nooit een kolom of een tabel: jij doet dat op hun scherm.",
-      "read_automation": "Leest een van je automatiseringen: de instellingen, het programma, hoe de laatste uitvoeringen zijn geëindigd en wat ze hebben geantwoord of afgedrukt. Het verandert niets.",
-      "change_automation": "Wijzigt de naam, het verzoek of de tijd van een automatisering, of pauzeert het en schakelt het opnieuw in. Je ziet wat het was en wat het wordt, en keurt elke wijziging goed voordat deze wordt doorgevoerd. Het keurt nooit een programma goed.",
       "my_browser_read": "Toont de tabbladen die een door jou toegestane site weergeven, opent een pagina van zo'n site in een nieuw tabblad en leest de tekst ervan. Het is je eigen browser: de site kent jou zoals wanneer je deze bezoekt. Alleen de sites die je in de Bragnan-extensie hebt gekozen; het ziet je andere tabbladen, je geschiedenis of je cookies niet. Het vraagt je zoals je voor elke site hebt gekozen, daar of in Bragnan, en je ja geldt voor dat verzoek, maximaal {$computerLookMinutes} minuten. Het leest nooit wat er in een veld voor een wachtwoord, een code of een bankkaart staat.",
       "my_browser_act": "Drukt op een knop, vult een veld in, kiest in een lijst, scrollt of gaat terug in een pagina van je eigen browser, één ding tegelijk, en leest de pagina na elke handeling. Alleen op de sites waar je het hebt toegestaan, in de Bragnan-extensie. Het vraagt altijd: je ja, in de browser of in Bragnan, geldt voor dat verzoek en die site, maximaal {$computerLookMinutes} minuten, en dekt alles wat het daar voor doet. Wat jij op die site kunt doen, kan het ook: verzenden, kopen of verwijderen. Een kader rond de pagina geeft aan wanneer het werkt, met een knop om het te stoppen. Het vult nooit een wachtwoord, een code of een bankkaart in, en verzendt nooit een formulier dat er een bevat: dat doe jij zelf.",
-      "my_phone": "Vraagt de Bragnan-app op je telefoon om één ding: waar het is, een contact dat je kiest, wat de agenda's bevatten voor maximaal {$phoneDays} dagen, of een evenement om toe te voegen. De app geeft de reden aan, laat zien wat er verzonden zou worden, en verzendt het pas wanneer je op de knop drukt: niets wordt vanzelf gegeven, en het werkt alleen terwijl je de app gebruikt. Zonder dat je exacte locatie wordt gevraagd, wordt deze afgerond op ongeveer een kilometer. De vraag wacht een dag, waarna het verzoek zonder antwoord verdergaat."
+      "my_phone": "Vraagt de Bragnan-app op je telefoon om één ding: waar het is, een contact dat je kiest, wat de agenda's bevatten voor maximaal {$phoneDays} dagen, of een evenement om toe te voegen. De app geeft de reden aan, laat zien wat er verzonden zou worden, en verzendt het pas wanneer je op de knop drukt: niets wordt vanzelf gegeven, en het werkt alleen terwijl je de app gebruikt. Zonder dat je exacte locatie wordt gevraagd, wordt deze afgerond op ongeveer een kilometer. De vraag wacht een dag, waarna het verzoek zonder antwoord verdergaat.",
+      "find_contact": "Doorzoekt de adresboeken die je hebt verbonden in Mijn Bragnan, Contacten, op naam, organisatie, adres of nummer: e-mailadressen, telefoonnummers, organisatie, verjaardag, postadres. Het leest alleen: er wordt niets gewijzigd en er wordt niets naar iemand verzonden. Wat het vindt, wordt gegeven aan het model dat je antwoordt.",
+      "set_goal": "Bragnan houdt je doel bij en gaat zelfstandig verder in het gesprek, de ene beurt na de andere. Na elke beurt geeft een korte controle aan of het doel is bereikt. Het stopt wanneer dat het geval is, wanneer alleen jij kunt helpen, wanneer een beurt mislukt, of wanneer het aantal beurten is opgebruikt ({$goalTurns} standaard, maximaal {$goalTurnsMost}). Elke beurt kost evenveel als een verzoek en telt mee in je budget. Er wordt om toestemming gevraagd voordat het begint, tenzij je anders hebt besloten, en alles wat jouw goedkeuring vereist, wordt nog steeds in elke beurt aan je gevraagd. Er kunnen tegelijkertijd {$goalsOpen} doelen lopen.",
+      "list_goals": "Leest je doelen uit, met hoeveel beurten elk doel heeft gebruikt en wat de laatste controle aangaf. Het verandert niets.",
+      "change_goal": "Alleen wanneer je erom vraagt. Pauzeren laat de lopende beurt afmaken. Doorgaan geeft {$goalTurns} extra beurten wanneer deze op waren. Een doel opgeven stopt wat het doet, en wat er is gedaan blijft in het gesprek staan. Geen enkel doel van iemand anders kan worden ingezien of gewijzigd."
     }
   },
   "notFound": {
@@ -12322,6 +12646,24 @@
         "value_on": "Aan: scans en foto's worden gelezen",
         "value_off": "Uit: alleen documenten die tekst bevatten worden gelezen"
       },
+      "feature_kept_folders": {
+        "name": "Up-to-date gehouden mappen",
+        "about": "In Geheugen kan elke persoon mappen van hun online opslag kiezen. Hun documenten worden in het geheugen van die persoon gelezen, vervolgens opnieuw gelezen wanneer ze veranderen, en vergeten wanneer ze de map verlaten. Er wordt niets gelezen totdat iemand een map kiest.",
+        "value_on": "Aan: mensen kunnen mappen van hun online opslag kiezen",
+        "value_off": "Uit: er wordt naar geen enkele map gekeken, en wat gelezen is blijft behouden"
+      },
+      "feature_memory_tidy": {
+        "name": "Herinnering opruimen",
+        "about": "Eén keer per week bekijkt Bragnan de herinnering van elke persoon: wat twee keer hetzelfde zegt, wat zichzelf tegenspreekt, wat voorbij is. Het stelt voor, en elke persoon antwoordt, of laat het zelf samenvoegen wat hetzelfde zegt. Een kort verzoek aan het model van de persoon, dat meetelt in zijn uitgavenlimieten.",
+        "value_on": "Aan: de herinnering van elke persoon wordt één keer per week bekeken",
+        "value_off": "Uit: niemands herinnering wordt bekeken"
+      },
+      "feature_contacts": {
+        "name": "Contacten",
+        "about": "Mensen verbinden hun adresboeken (Google, Outlook, iCloud en andere CardDAV-servers, of een bestand), en Bragnan vindt daar een adres of nummer wanneer ze vragen. Het leest alleen. Iedereen verbindt zijn eigen adresboeken en niemand anders ziet ze.",
+        "value_on": "Aan: mensen kunnen hun adresboeken verbinden",
+        "value_off": "Uit: er wordt geen adresboek gelezen, noch aan de assistent gegeven"
+      },
       "feature_office_files": {
         "name": "Word-, Excel- en PowerPoint-bestanden",
         "about": "Bragnan schrijft Word-documenten, Excel-werkmappen en PowerPoint-presentaties in de Bestanden van de persoon die erom vraagt, op deze server en zonder de sandbox. Uitgeschakeld blijven reeds geschreven bestanden behouden en worden nog steeds getoond in Bestanden.",
@@ -12368,6 +12710,18 @@
         "about": "De assistent start zelfstandig de taken die mensen aan hem overlaten, één voor één per persoon, en vertelt hen wanneer ze het resultaat kunnen lezen.",
         "value_on": "Aan: een taak overgelaten aan Bragnan wordt uitgevoerd zonder opnieuw te vragen",
         "value_off": "Uit: een taak kan alleen worden gemarkeerd voor Bragnan, en er start niets vanzelf"
+      },
+      "feature_automation_care": {
+        "name": "Automatiseringen die verbeteren",
+        "about": "De assistent kijkt naar wat de automatiseringen van mensen hebben opgeleverd: het stelt een beter verzoek of een rustiger schema voor na een paar uitvoeringen, en schrijft een gecorrigeerde versie van een programma dat blijft falen. Er verandert niets voordat ze accepteren.",
+        "value_on": "Aan: betere automatiseringen worden voorgesteld en programma's die falen worden hersteld",
+        "value_off": "Uit: een automatisering verandert alleen wanneer de eigenaar deze wijzigt of erom vraagt"
+      },
+      "feature_goals": {
+        "name": "Doelen",
+        "about": "Een persoon geeft aan wat hij of zij wil bereiken, en de assistent blijft er beurt na beurt mee bezig, binnen een bepaald aantal beurten en binnen het budget. Na elke beurt geeft een korte controle aan of het doel is bereikt.",
+        "value_on": "Aan: de assistent gaat zelfstandig verder tot het doel is bereikt",
+        "value_off": "Uit: er loopt geen doel, en elk verzoek eindigt met het antwoord"
       },
       "feature_mcp_screens": {
         "name": "Schermen van gekoppelde diensten",
@@ -13209,6 +13563,8 @@
       "apps_new_versions": "Zoeken naar nieuwe versies van apps en vaardigheden",
       "agent_import_run": "Importeren vanuit een andere assistent",
       "agent_import_undo": "Weghalen wat een import heeft gebracht",
+      "automations_care": "Op zoek naar automatiseringen om te verbeteren",
+      "automations_care_one": "Toezicht houden op een automatisering",
       "backups_make": "Back-up maken van gegevens van een lid",
       "backups_restore": "Back-up van een lid terugzetten",
       "apps_publications_check": "De catalogus vragen wat deze heeft besloten",
@@ -13218,11 +13574,14 @@
       "browser": "Browser van de assistent",
       "calendar_sync": "Agenda synchronisatie",
       "chat_receive": "Bestanden verzonden vanuit een chat-app",
+      "contacts_sync": "Adresboeken lezen",
       "domains_recheck": "De domeinen controleren",
       "files_migrate": "Bestanden naar een andere opslag verplaatsen",
       "files_purge": "De prullenbak legen",
       "files_scan": "Viruscontrole van een bestand",
       "github_push_drafts": "Antwoorden op GitHub voorbereiden",
+      "goals_check": "Een doel controleren",
+      "goals_tick": "Doelen om mee verder te gaan",
       "habits_draft": "Een e-mailconcept vergelijken met wat is verzonden",
       "installs_count": "Aantal installaties",
       "learning_reflect": "Leren van een verzoek",
@@ -13241,9 +13600,12 @@
       "manager_update": "Update van Bragnan",
       "mcp_events": "Verbonden services vragen wat er nieuw is",
       "memory_embed": "Het geheugenzoeken voorbereiden",
+      "memory_folders": "Mappen bewaard in het geheugen",
       "memory_ingest": "Een bestand lezen voor het geheugen",
       "memory_install_model": "Het geheugenzoekmodel installeren",
       "memory_sweep": "Het geheugen opruimen",
+      "memory_tidy": "Zoeken wiens herinnering te bekijken",
+      "memory_tidy_one": "Een herinnering bekijken",
       "models_refresh": "Opnieuw lezen welke modellen uw diensten aanbieden",
       "notify_deliver": "Meldingen verzenden",
       "people_birthdays": "Verjaardagen zoeken",

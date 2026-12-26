@@ -329,6 +329,7 @@
       "outgoing": "Utgående e-post",
       "server": "Server",
       "calendars": "Kalendere",
+      "contacts": "Kontakter",
       "drives": "Lagring på nett",
       "members": "Medlemmer",
       "subscription": "Abonnement",
@@ -1576,6 +1577,8 @@
       "mismatch": "Dette stemmer ikke.",
       "count": "Feil antall elementer.",
       "taken": "Dette navnet er allerede i bruk.",
+      "folder_kept": "Denne mappen er allerede holdt oppdatert.",
+      "folders_full": "Du holder allerede {$keptFolders} mapper oppdatert. Fjern en først.",
       "not_member": "Denne personen er ikke medlem av arbeidsområdet.",
       "cycle": "Det ville få oppgavene til å vente på hverandre.",
       "loop": "En oppgave kan ikke være inne i seg selv.",
@@ -1682,6 +1685,7 @@
       "rejected": "E-postserveren avviste denne meldingen.",
       "not_image": "Velg et PNG-, JPEG- eller WebP-bilde.",
       "not_calendar": "Ingen kalender ble funnet på denne adressen.",
+      "not_contacts": "Ingen kontakt ble funnet der.",
       "not_found": "Ingenting ble funnet på denne adressen.",
       "admin_only": "Bare en administrator kan gjøre dette.",
       "unsupported_folder": "Denne stasjonen kan ikke gjøre det med en mappe.",
@@ -1951,6 +1955,12 @@
         "name_new": "Nytt navn",
         "title_new": "Ny tittel",
         "text_new": "Ny tekst",
+        "words_now": "Ord som starter det nå",
+        "words_new": "Nye ord som starter det",
+        "only_new_on": "Fortalt bare når noe er nytt",
+        "only_new_off": "Fortalt hver gang",
+        "once_a_day_on": "Maks én gang per dag",
+        "once_a_day_off": "Hver gang ordene blir sagt",
         "browser": "Nettleser",
         "site": "Nettsted",
         "page_to_open": "Side som skal åpnes",
@@ -2764,6 +2774,97 @@
         "internal": "Noe gikk galt her under lesing av dette dokumentet. Prøv igjen."
       }
     },
+    "folders": {
+      "title": "Mapper som holdes oppdatert",
+      "intro": "Velg en mappe fra en av lagringene dine: dokumentene i den, og i undermappene, er i Bragnans minne for søk og sitater. Bragnan ser på den igjen hver {$keptHours}. time: den leser det som er endret, og glemmer det som forlot mappen en dag senere. Filene dine blir aldri endret.",
+      "add": "Velg en mappe",
+      "off": "En administrator har slått dette av: mappene blir ikke lenger sett på. Det som ble lest, blir værende i minnet.",
+      "none": "Ingen mappe ennå.",
+      "states": {
+        "ready": "Oppdatert",
+        "reading": "Leser…",
+        "trying": "Prøvde igjen senere",
+        "paused": "Venter",
+        "stopped": "Gitt opp"
+      },
+      "statesInfo": {
+        "ready": "Alt som kunne leses, er i minnet.",
+        "reading": "Dokumenter leses noen om gangen, med noen minutters mellomrom.",
+        "trying": "Siste forsøk mislyktes. Bragnan prøver igjen av seg selv, senere og senere.",
+        "paused": "Ingenting nytt kommer inn i minnet ditt foreløpig, så mappen venter.",
+        "stopped": "Det mislyktes for mange ganger. Bragnan ser på den igjen bare når du trykker «Sjekk nå»."
+      },
+      "documents": "{count, plural, =0 {ingen dokumenter} one {# dokument} other {# dokumenter}}",
+      "skipped": "{count, plural, one {# ikke lest} other {# ikke lest}}",
+      "waiting": "{count, plural, one {# gjenstår å lese} other {# gjenstår å lese}}",
+      "seen": "sjekket {date}",
+      "why": {
+        "needs_sign_in": "Lagringen ber deg logge på igjen.",
+        "not_found": "Denne mappen, eller lagringen den er på, finnes ikke lenger.",
+        "unreachable": "Lagringen svarer ikke.",
+        "forgetting": "«Husk ingenting foreløpig» er på i minnet ditt.",
+        "failed": "Lagringen nektet, eller svarte noe Bragnan ikke forstår."
+      },
+      "openDrives": "Åpne lagringene dine",
+      "truncated": "Denne mappen inneholder mer enn Bragnan beholder: maksimalt {$keptDocuments} dokumenter og {$keptMb} MB. Velg i stedet undermappene som betyr noe for deg.",
+      "check": "Sjekk nå",
+      "checking": "Bragnan ser på det nå.",
+      "remove": "Fjern",
+      "removeTitle": "Fjern en mappe",
+      "removeIntro": "Bragnan ser ikke lenger på «{name}». Ingenting endres på lagringen din.",
+      "forget": "Glem også dokumentene",
+      "forgetHint": "Ellers blir de værende i minnet slik de er i dag, og du kan fortsatt glemme dem én etter én.",
+      "removed": "Mappen er fjernet.",
+      "addTitle": "Velg en mappe",
+      "addIntro": "Åpne mappen du vil, og behold den. PDF, Word, Excel, PowerPoint, tekst, nettsider og e-poster leses; bilder, lyder og videoer leses ikke.",
+      "noDrive": "Koble til en lagring først: Google Drive, OneDrive, Dropbox, WebDAV, Nextcloud eller S3-lagring.",
+      "drive": "Lagring",
+      "noFolderInside": "Ingen mappe inne i denne.",
+      "filesHere": "{count, plural, =0 {Ingen fil direkte i denne mappen.} one {# fil direkte i denne mappen.} other {# filer direkte i denne mappen.}}",
+      "topic": "Emne",
+      "topicHint": "Dokumentene arkiveres under dette emnet.",
+      "noTopic": "Ingen",
+      "wholeDrive": "Du er øverst på nettlagringen: alt i den ville bli lest. En mappe er ofte et bedre valg.",
+      "already": "Denne mappen er allerede holdt oppdatert.",
+      "keep": "Behold «{name}»",
+      "added": "Dokumentene vil være i minnet om noen minutter."
+    },
+    "tidy": {
+      "title": "Rydd opp",
+      "intro": "Bragnan så over det den husker om deg. Ingenting endres før du svarer.",
+      "introDone": "Det Bragnan nylig satte sammen. Du kan ta det fra hverandre i {$tidyUndoDays} dager.",
+      "look": "Se nå",
+      "looking": "Bragnan ser over minnet ditt. Dette tar et øyeblikk.",
+      "nothing": "Ingenting å rydde.",
+      "same": "Disse sier det samme",
+      "past": "Dette er over",
+      "unsure": "Bragnan var ikke sikker, og dette ble aldri brukt",
+      "asOne": "Beholdt som ett",
+      "merge": "Sett sammen",
+      "apart": "La dem være adskilt",
+      "forget": "Glem det",
+      "keep": "Behold det",
+      "merged": "Satt sammen.",
+      "forgotten": "Glemt.",
+      "kept": "Latt som det er.",
+      "done": "Satt sammen",
+      "doneByItself": "Satt sammen av Bragnan",
+      "doneInfo": "Disse minnene ble ett. De tidligere er bevart bak det.",
+      "undo": "Ta fra hverandre",
+      "undone": "Hvert minne er tilbake som det var."
+    },
+    "tidySetting": {
+      "title": "Rydde i minnet ditt",
+      "about": "En gang i uken ser Bragnan over det den husker om deg: hva som sier det samme to ganger, hva som motsier seg selv, hva som er over. Du finner det øverst i minnet ditt. Ingenting blir noensinne glemt uten deg.",
+      "label": "Når minner sier det samme",
+      "value_propose": "Spør meg",
+      "value_apply": "Sett dem sammen",
+      "value_off": "Se aldri",
+      "hint_propose": "Du svarer på hvert forslag, og kan endre teksten først.",
+      "hint_apply": "Bragnan gjør det og forteller deg. Du kan ta dem fra hverandre i {$tidyUndoDays} dager. Det som kommer fra et dokument spør deg fortsatt.",
+      "hint_off": "Minnet ditt blir ikke sett over.",
+      "open": "Se minnet mitt"
+    },
     "notes": {
       "title": "Skriv et notat",
       "intro": "Et notat er et lite dokument: Bragnan kan søke i og sitere det.",
@@ -3006,6 +3107,13 @@
     "help": "Én om gangen, og høyst {$tasksAloneADay} i løpet av 24 timer. Hver er en forespørsel til modellen din og teller i budsjettet ditt; hva som trenger din godkjenning spør deg fortsatt. Når den er av, blir de bare merket «For Bragnan».",
     "open": "Se oppgavene mine"
   },
+  "automationCare": {
+    "title": "Automatiseringer som forbedrer",
+    "about": "Bragnan ser på hva automatiseringene dine ga deg. Etter noen kjøringer kan den foreslå å fortelle deg bare det som er nytt, å kjøre sjeldnere, eller å spørre tydeligere. Når et program stadig feiler, skriver den en korrigert versjon.",
+    "label": "Foreslå bedre automatiseringer og reparer de som feiler",
+    "help": "Etter {$automationAnswers} svar, eller {$automationFailures} feil på rad. Ingenting endres før du godtar det. Hver titt er én kort forespørsel til modellen din og teller i budsjettet ditt.",
+    "open": "Se automatiseringene mine"
+  },
   "tasks": {
     "place": "Vis",
     "search": "Søk",
@@ -3013,7 +3121,8 @@
     "views": {
       "list": "Liste",
       "board": "Tavle",
-      "calendar": "Kalender"
+      "calendar": "Kalender",
+      "goals": "Mål"
     },
     "places": {
       "all": "Alle oppgaver",
@@ -3802,6 +3911,71 @@
     "lastColumn": "Én kolonne blir alltid værende.",
     "linkedGone": "Tabellen som disse radene var i, finnes ikke lenger."
   },
+  "goals": {
+    "title": "Mål",
+    "one": "Målet med dette svaret",
+    "intro": "Si hva du ønsker å oppnå. Bragnan jobber mot det av seg selv, runde etter runde, og sjekker etter hver om det er nådd. Du blir fortalt når det er nådd, eller når du trengs.",
+    "new": "Nytt mål",
+    "empty": "Ingen mål ennå. Angi ett her, eller be Bragnan fortsette til noe er gjort.",
+    "off": "Mål er slått av på denne instansen: de som var her blir værende, og ingen fortsetter.",
+    "offShort": "Mål er slått av på denne instansen.",
+    "all": "Alle mål",
+    "last": "Siste runde",
+    "turn": "Runde {turn} av {turns}",
+    "doneWhen": "Nådd når: {when}",
+    "check": "Siste sjekk:",
+    "begin": "Start",
+    "begun": "Bragnan har begynt. Du vil bli fortalt når det er nådd.",
+    "open": "Åpne samtalen",
+    "answer": "Svar",
+    "pause": "Sett på pause",
+    "resume": "Fortsett",
+    "more": "Gi den {$goalTurns} flere runder",
+    "stop": "Gi opp",
+    "stopConfirm": "Gi opp dette målet? Det Bragnan gjør for det stopper. Det som allerede er gjort blir værende i samtalen.",
+    "delete": "Slett",
+    "deleteConfirm": "Fjern dette målet fra listen? Samtalen blir værende.",
+    "tooMany": "{$goalsOpen} mål er allerede i gang. Vent til ett er ferdig, eller gi opp ett.",
+    "states": {
+      "waiting": "Fortsetter",
+      "working": "Arbeider",
+      "checking": "Blir sjekket",
+      "asking": "Trenger ditt svar",
+      "paused": "På vent",
+      "reached": "Nådd",
+      "stopped": "Gitt opp"
+    },
+    "about": {
+      "waiting": "Neste runde begynner om et øyeblikk, når ingenting annet skjer i denne samtalen.",
+      "working": "Bragnan jobber med det nå.",
+      "checking": "En runde er avsluttet. Bragnan sjekker om målet er nådd.",
+      "asking": "Bragnan har et spørsmål, eller trenger din godkjenning, før det fortsetter.",
+      "paused": "Ingenting mer gjøres før du sier fortsett.",
+      "reached": "Siste sjekk fant at målet er nådd. Se selv på resultatet: en sjekk kan ta feil.",
+      "stopped": "Du ga opp dette målet."
+    },
+    "why": {
+      "day_limit": "Det venter: {$goalTurnsADay} runder ble allerede gjort for dine mål de siste 24 timene.",
+      "budget": "Det venter: budsjettet ditt er brukt opp. Det fortsetter når det er mer igjen.",
+      "you": "Du satte det på vent.",
+      "turns": "Alle rundene er brukt opp, og det er fortsatt noe igjen å gjøre.",
+      "needs_person": "Bare du kan hjelpe nå. Svar i samtalen, og la det så fortsette.",
+      "failed": "En runde mislyktes. Åpne samtalen for å se hvorfor, og la det så fortsette.",
+      "unchecked": "Siste runde kunne ikke sjekkes, så Bragnan stoppet der heller enn å fortsette blindt.",
+      "role": "Rollen din lar ikke Bragnan jobbe av seg selv."
+    },
+    "form": {
+      "goal": "Hva ønsker du å oppnå?",
+      "goalHint": "Bragnan leser det på nytt ved hver runde: si alt som betyr noe.",
+      "goalExample": "Sammenlign de ti elsyklene som passer til en 15 km pendlerreise, og lag en tabell over dem",
+      "when": "Hvordan vil man vite at det er nådd?",
+      "whenHint": "Noe som kan sjekkes fungerer best: en fil, et tall, en fullstendig liste.",
+      "whenExample": "Tabellen ligger i filene mine, med pris og vekt for hver sykkel",
+      "turns": "Omganger maks",
+      "turnsHint": "Fra 1 til {$goalTurnsMost}. Hver koster som en forespørsel.",
+      "needsGoal": "Si hva du vil nå først."
+    }
+  },
   "inbox": {
     "label": "Varsler",
     "labelCount": "{count, plural, one {Varsler: # ny} other {Varsler: # nye}}",
@@ -3835,7 +4009,8 @@
         "approval": "Program som skal godkjennes",
         "wake_limit": "Automatisering: vekkgrense nådd",
         "result": "Automatiseringsresultat",
-        "paused": "Automatisering satt på pause"
+        "paused": "Automatisering satt på pause",
+        "proposal": "Endring foreslått for en automatisering"
       },
       "file": {
         "quarantined": "Fil satt i karantene"
@@ -3891,6 +4066,10 @@
       },
       "subject": {
         "digest": "Daglig oppsummering"
+      },
+      "goal": {
+        "reached": "Mål nådd",
+        "paused": "Mål satt på vent"
       }
     },
     "allRead": "Du har lest alt.",
@@ -4106,7 +4285,8 @@
       "github_comment": "Når noen kommenterer på GitHub",
       "table_row_added": "Når en rad legges til i en tabell",
       "table_value_set": "Når en kolonne i en tabell får en verdi",
-      "mcp_event": "Når noe skjer i en tilkoblet tjeneste"
+      "mcp_event": "Når noe skjer i en tilkoblet tjeneste",
+      "words_said": "Når jeg skriver bestemte ord til Bragnan"
     },
     "when": {
       "hourly": "{interval, plural, one {Hver time} other {Hver # timer}} på minutt {minute}",
@@ -4119,7 +4299,8 @@
       "manual": "Manuelt",
       "minutes": "{count, plural, one {Hvert minutt} other {Hvert #. minutt}}",
       "service": "Når «{event}» skjer i {service}",
-      "serviceGone": "Når «{event}» skjer i en tjeneste som ikke lenger er tilkoblet"
+      "serviceGone": "Når «{event}» skjer i en tjeneste som ikke lenger er tilkoblet",
+      "words": "Når du skriver: {words}"
     },
     "concurrency": {
       "skip": "Hopp over hvis fortsatt kjører",
@@ -4157,9 +4338,15 @@
       "days": "Ukedager",
       "timezone": "Tidssone",
       "event": "Hendelse",
+      "words": "Ord",
+      "wordsHelp": "Opptil {$automationWords} ord eller korte fraser, hver etterfulgt av Enter. Ett av dem i en melding du skriver til Bragnan er nok. Hvert teller som det er skrevet: legg til flertallsformen hvis du bruker den. Ingen modell leser dem, så venting koster ingenting.",
+      "wordsPlaceholder": "visum, pass",
+      "onceADay": "Maks én gang om dagen, uansett hvor mange ganger jeg skriver dem",
       "eventPriority": "Kun for prioritet",
       "prompt": "Forespørsel til Bragnan",
       "promptHelp": "Kjører som en melding fra deg, med dine tillatelser; sensitive handlinger spør fortsatt først.",
+      "onlyNew": "Fortell meg bare når noe er nytt",
+      "onlyNewHelp": "Bragnan sammenligner med hva den fortalte deg sist. Når ingenting er endret, forblir kjøringen i historikken og du blir ikke forstyrret.",
       "title": "Tittel",
       "titleHelp": "'{date}' blir datoen for kjøringen.",
       "rowHelp": "Navnet på en kolonne i klammeparenteser, for eksempel '{Bedrift}', blir det raden sier der, i tittelen og i teksten.",
@@ -4326,6 +4513,7 @@
       "newVersionTitle": "«{name}»: godkjenne versjon {version}?",
       "waiting": "Venter på deg",
       "waitingInfo": "Ingenting nytt kjører før du godkjenner. Inntil da fortsetter den allerede godkjente versjonen, hvis noen, å kjøre.",
+      "whyNew": "Hvorfor det er en ny versjon",
       "approveHint": "Godkjenning lar dette programmet kjøre etter sin tidsplan, nå kun disse nettstedene, og vekke Bragnan som skrevet ovenfor. Hver endring spør deg på nytt, med mindre du velger Alltid.",
       "approve": "Godkjenn",
       "approvedAlways": "Godkjent. De neste versjonene kjører uten å spørre deg, innenfor disse grensene.",
@@ -4345,6 +4533,31 @@
       "runs": "Kjører",
       "runsInfo": "Dette er versjonen som kjører. En ny versjon erstatter den når du godkjenner den, eller av seg selv hvis du tillot det nedenfor.",
       "nothingApproved": "Ingen program er godkjent: denne automatiseringen kjører ikke."
+    },
+    "proposal": {
+      "title": "En bedre «{name}»?",
+      "badge": "Endring foreslått",
+      "waiting": "Venter på deg",
+      "info": "Bragnan så på de siste kjøringene av denne automatiseringen og foreslår en endring. Ingenting endres før du godtar.",
+      "tells": "Du hører om det",
+      "everyTime": "Hver gang",
+      "onlyNew": "Bare når noe er nytt",
+      "now": "Nå:",
+      "proposed": "Foreslått:",
+      "whyListGone": "Listen den legger oppgavene sine i ble slettet, så den feiler hver gang.",
+      "listGone": "En liste som ble slettet",
+      "inbox": "Innboks",
+      "accept": "Godta",
+      "decline": "Avslå",
+      "accepted": "Godtatt. Automatiseringen er endret.",
+      "declined": "Avslått. Automatiseringen forblir som den var."
+    },
+    "trouble": {
+      "badge": "Pauset etter feil",
+      "paused": "Bragnan pauset denne automatiseringen",
+      "pausedAbout": "Den fortsatte å feile, så den kjører ikke lenger. Slå den på igjen når det som stoppet den er reparert.",
+      "failing": "Denne automatiseringen fortsetter å feile",
+      "failingAbout": "De siste {$automationFailures} kjøringene feilet. Historikken nedenfor sier hvorfor."
     },
     "templates": {
       "title": "Ny automatisering",
@@ -4922,7 +5135,9 @@
       "import": "Import",
       "learning": "Læring fra en forespørsel",
       "teaching": "Skriver eksempler",
-      "task": "Oppgave overlatt til Bragnan"
+      "task": "Oppgave overlatt til Bragnan",
+      "goal": "Omgang av et mål",
+      "reading": "Leser et dokument"
     },
     "steps": "{count, plural, one {# trinn} other {# trinn}}",
     "helpers": "{count, plural, one {# hjelper} other {# hjelpere}}",
@@ -10031,6 +10246,103 @@
       "too_many": "Du har koblet til så mange kalenderkontoer som tillatt."
     }
   },
+  "contacts": {
+    "title": "Kontakter",
+    "intro": "Adressebøkene du kobler til. Assistenten din finner en adresse, et nummer eller en bursdag der når du nevner noen. Den leser bare: ingenting blir noen gang endret der.",
+    "off": "En administrator har slått av adressebøker på denne instansen. Ingenting leses, og assistenten din ser ingen av dem. Du kan fortsatt fjerne dine.",
+    "offShort": "Slått av på denne instansen.",
+    "notSetUp": "Innlogging med denne tjenesten er ikke satt opp på denne instansen ennå.",
+    "adminSetUp": "Google eller Outlook kan tilbys her når denne Bragnan er registrert hos dem, noe du gjør én gang, i Administrasjon, tilkoblede tjenester. CardDAV og filer fungerer nå.",
+    "askAdmin": "Google og Outlook trenger en administrator for å sette opp innlogging på denne instansen. CardDAV og filer fungerer nå.",
+    "add": {
+      "carddav": "iCloud eller CardDAV",
+      "file": "vCard-fil"
+    },
+    "kinds": {
+      "google": "Google",
+      "microsoft": "Outlook",
+      "carddav": "CardDAV",
+      "file": "Fil"
+    },
+    "empty": "Ingen adressebok ennå. Koble til en over, eller gi filen som telefonen din eksporterer.",
+    "count": "{count, plural, =0 {ingen kontakt} one {# kontakt} other {# kontakter}}",
+    "synced": "lest {date}",
+    "given": "gitt {date}",
+    "imported": "{count, plural, =0 {Ingen kontakt der ennå.} one {# kontakt lest.} other {# kontakter lest.}}",
+    "status": {
+      "ok": "Fungerer",
+      "error": "Problem",
+      "file": "Lest én gang"
+    },
+    "statusInfo": {
+      "ok": "Det siste oppslaget fungerte. Bragnan leser denne adresseboken igjen med noen timers mellomrom.",
+      "error": "Det siste oppslaget mislyktes. Bragnan venter lenger etter hver feil, og stopper etter noen dager til du spør.",
+      "file": "En fil endrer seg ikke av seg selv: gi den nye for å oppdatere den."
+    },
+    "problems": {
+      "auth_failed": "Tjenesten avviste dette brukernavnet og passordet. Bruk et app-passord.",
+      "unreachable": "Tjenesten svarte ikke.",
+      "needs_sign_in": "Innloggingen ble avsluttet: logg inn igjen for å holde disse kontaktene oppdatert.",
+      "not_allowed": "Denne adressen er ikke tillatt fra denne serveren.",
+      "not_contacts": "Ingen adressebok ble funnet på denne adressen.",
+      "too_large": "Denne adresseboken er for stor til å leses.",
+      "protocol": "Tjenesten svarte på en uventet måte.",
+      "refused": "Tjenesten nektet å gi kontaktene. En administrator må kanskje slå på tjenestens API for kontakter.",
+      "other": "Det siste oppslaget mislyktes."
+    },
+    "givenUp": "Bragnan prøver ikke lenger av seg selv: bruk «Les igjen» når det er reparert.",
+    "signInAgain": "Logg inn igjen",
+    "syncNow": "Les igjen",
+    "syncedNow": "{count, plural, =0 {Lest igjen: ingen kontakt.} one {Lest igjen: # kontakt.} other {Lest igjen: # kontakter.}}",
+    "replaceFile": "Gi en ny fil",
+    "edit": "Rediger",
+    "delete": "Fjern",
+    "deleteConfirm": "Fjern {name} fra Bragnan? Kontaktene i tjenesten blir ikke endret.",
+    "deleteFileConfirm": "Fjern {name} og kontaktene fra Bragnan? Filen din blir ikke endret.",
+    "label": "Navn i Bragnan",
+    "labelHint": "Vises ved siden av hver kontakt, for å vite hvor den kommer fra.",
+    "checkAndAdd": "Sjekk og legg til",
+    "editTitle": "Rediger {name}",
+    "newPassword": "Nytt app-passord",
+    "newPasswordHint": "La stå tom for å beholde det gjeldende. Serveren sjekker det nye først.",
+    "carddav": {
+      "title": "Koble til en adressebok",
+      "service": "Tjeneste",
+      "presets": {
+        "icloud": "iCloud",
+        "fastmail": "Fastmail",
+        "nextcloud": "Nextcloud",
+        "other": "En annen CardDAV-server"
+      },
+      "help": {
+        "icloud": "Bruk Apple-konto-e-posten din og et app-spesifikt passord laget på account.apple.com, under Innlogging og sikkerhet.",
+        "fastmail": "Bruk Fastmail-påloggingen din og et app-passord laget i Innstillinger, Personvern og sikkerhet, med tilgang til kontakter.",
+        "nextcloud": "Bruk Nextcloud-brukernavnet ditt og et app-passord laget i Personlige innstillinger, Sikkerhet.",
+        "other": "Oppgi serveradressen (eller adressen til én adressebok), brukernavnet ditt og et passord. Bragnan finner adressebøkene."
+      },
+      "url": "Serveradresse",
+      "urlHint": "Serveren, din principal eller én adressebok.",
+      "nextcloudUrl": "Nextcloud-adressen din etterfulgt av /remote.php/dav",
+      "username": "Brukernavn",
+      "password": "App-passord",
+      "passwordHint": "Lagres kryptert, vises aldri igjen."
+    },
+    "look": {
+      "title": "Hva som er i dem",
+      "intro": "Hva assistenten din finner. Aksenter og store bokstaver teller ikke, og et tall blir funnet uansett hvordan det er skrevet.",
+      "field": "Et navn, en organisasjon, en adresse eller et nummer",
+      "nobody": "Ingen treff.",
+      "none": "Disse adressebøkene er tomme.",
+      "more": "Det er flere: søk for å finne dem."
+    },
+    "outcome": {
+      "refused": "Logget inn, men tjenesten nektet å gi kontaktene. En administrator må kanskje slå på kontaktenes API.",
+      "unreachable": "Logget inn, men kontakttjenesten svarte ikke. Prøv igjen senere.",
+      "needs_sign_in": "Kontakttjenesten godtok ikke innloggingen. Prøv igjen.",
+      "protocol": "Logget inn, men kontakttjenesten svarte på en uventet måte.",
+      "too_many": "Du har koblet til så mange adressebøker som tillatt."
+    }
+  },
   "drives": {
     "title": "Lagring på nett",
     "intro": "Dine egne lagring på nett, ved siden av Bragnans filer. Hver enkelt er bare din: ingen andre, heller ikke assistenten deres, ser den med mindre en administrator deler sin egen. Bla gjennom dem i Filer; assistenten din leser dem og spør deg før den endrer noe.",
@@ -10991,6 +11303,8 @@
       "change_setting": "Endre en innstilling",
       "confirm_credential": "Bekreft en ny pålogging",
       "create_automation": "Opprett en automatisering",
+      "read_automation": "Les en automatisering",
+      "change_automation": "Endre en automatisering",
       "set_morning_brief": "Sett morgenbriefingen",
       "create_automation_script": "Skriv et automatiseringsprogram",
       "create_credential": "Lagre en ny pålogging",
@@ -11103,11 +11417,13 @@
       "save_rows": "Skriv rader i en tabell",
       "delete_rows": "Slett rader i en tabell",
       "change_table": "Lag eller endre en tabell",
-      "read_automation": "Les en automatisering",
-      "change_automation": "Endre en automatisering",
       "my_browser_read": "Les sider i nettleseren min",
       "my_browser_act": "Handle i nettleseren min",
-      "my_phone": "Spør telefonen min"
+      "my_phone": "Spør telefonen min",
+      "find_contact": "Finn en kontakt",
+      "set_goal": "Forfølge et mål",
+      "list_goals": "Liste over mål",
+      "change_goal": "Endre et mål"
     },
     "about": {
       "addresses_create": "Lager et alias eller en midlertidig adresse som leverer til deg.",
@@ -11145,6 +11461,8 @@
       "change_setting": "Endrer en innstilling som tema, språk eller stille timer; aldri sikkerhet eller tillatelser.",
       "confirm_credential": "Beholder den nye innloggingen hvis registreringen fungerte, fjerner den ellers.",
       "create_automation": "Setter opp arbeid som gjøres etter en tidsplan eller ved en hendelse, etter at du har godkjent det.",
+      "read_automation": "Leser én av automatiseringene dine med de siste kjøringene, for å finne hvorfor den feiler eller hvordan den kan bli bedre.",
+      "change_automation": "Endrer én av automatiseringene dine, etter at du godkjenner det.",
       "set_morning_brief": "Setter opp, endrer eller setter morgenbriefingen på pause, etter at du godkjenner den.",
       "create_automation_script": "Skriver et lite program for en automasjon; du godkjenner det før det kjører.",
       "create_credential": "Lager et sterkt passord for en ny konto og lagrer det i hvelvet ditt.",
@@ -11257,11 +11575,13 @@
       "save_rows": "Legger til rader i en tabell eller endrer dem, uten å legge til samme rad to ganger.",
       "delete_rows": "Sletter rader i en tabell permanent.",
       "change_table": "Lager en tabell for deg, eller endrer navn og kolonner.",
-      "read_automation": "Leser én av automatiseringene dine med de siste kjøringene, for å finne hvorfor den feiler eller hvordan den kan bli bedre.",
-      "change_automation": "Endrer én av automatiseringene dine, etter at du godkjenner det.",
       "my_browser_read": "Åpner og leser sider i din egen nettleser, på nettstedene du har tillatt der.",
       "my_browser_act": "Trykker, skriver og velger på sidene i din egen nettleser, på nettstedene der du har tillatt det.",
-      "my_phone": "Spør telefonen din om et sted, en kontakt eller hendelser, og du sender det eller ikke."
+      "my_phone": "Spør telefonen din om et sted, en kontakt eller hendelser, og du sender det eller ikke.",
+      "find_contact": "Finner en adresse, et nummer eller en bursdag i adressebøkene du har koblet til.",
+      "set_goal": "Holder på med noe du vil oppnå, omgang etter omgang, uten å bli spurt igjen.",
+      "list_goals": "Viser målene Bragnan jobber med for deg, og hvor langt hvert enkelt har kommet.",
+      "change_goal": "Setter et mål på pause, fortsetter med det, gir det opp, eller endrer hvor mange omganger det kan ta."
     },
     "details": {
       "addresses_create": "Oppretter en adresse på denne serverens domene som leverer til din hovedadresse: et alias med navnet du ønsker, eller en midlertidig adresse med et tilfeldig navn, for eksempel for en registrering. En midlertidig adresse slutter å motta etter den angitte tiden, fra én time til {$addressDays} dager. Du godkjenner hver adresse før den opprettes.",
@@ -11298,7 +11618,9 @@
       "card_issue": "Lager et virtuelt kort hos kortutstederen du koblet til, for et enkelt kjøp på et enkelt nettsted, begrenset til beløpet. Modellen ser aldri nummeret, og kortet lukkes av seg selv etter kjøpet. Du godkjenner det med mindre en av dine kjøpsregler dekker nettstedet og beløpet.",
       "change_setting": "Endrer en av innstillingene dine når du ber om det: tema, språk, tidssone, navn, stemme, varsler, stille timer, bilder i nettleseren. Det som beskytter kontoen din, passordet ditt og disse tillatelsene kan aldri endres på denne måten.",
       "confirm_credential": "Sier hvordan en registrering gikk: den nye påloggingen blir i hvelvet ditt hvis det fungerte, og fjernes hvis nettstedet avviste den.",
-      "create_automation": "Setter opp noe som skjer uten deg: etter en tidsplan, én gang på en dato, når en oppgave opprettes, fullføres eller tildeles, eller når noe skjer i en tjeneste du har koblet til. Den kan deretter spørre Bragnan om noe, legge til en oppgave eller varsle deg. Du godkjenner hver automatisering før den starter.",
+      "create_automation": "Setter opp noe som skjer uten deg: på en tidsplan, én gang på en dato, når en oppgave opprettes, fullføres eller tildeles, når du skriver bestemte ord til Bragnan, eller når noe skjer i en tjeneste du har koblet til. Den kan deretter spørre Bragnan om noe, legge til en oppgave eller varsle deg. Du godkjenner hver automatisering før den starter.",
+      "read_automation": "Leser én av automatiseringene dine: innstillingene, programmet, hvordan de siste kjøringene endte, hva de svarte eller skrev ut, og endringen som venter på svaret ditt. Den endrer ingenting.",
+      "change_automation": "Endrer navnet, forespørselen, tiden eller ordene til en automasjon, enten du bare hører om det som er nytt, eller setter den på pause og slår den på igjen. Du ser hva den var og hva den blir, og godkjenner hver endring før den blir gjort. Den godkjenner aldri et program og godtar aldri en endring som Bragnan foreslår for deg.",
       "set_morning_brief": "Setter tid og dager for morgenbriefingen, hva den ser på (kalender, oppgaver, påminnelser, e-post, innboksen til Bragnan) og hva du ønsker mer, eller setter den på pause. Det er én per person. Du godkjenner hver endring før den trer i kraft, og hver brief er en forespørsel til modellen din. Den fjerner aldri briefen eller historikken: du gjør det på skjermen.",
       "create_automation_script": "Skriver et lite program som overvåker noe for deg, for eksempel en pris, en aksje eller nye jobbtilbud, og kjører av seg selv på en tidsplan. Det kjører isolert og når bare nettstedene som er oppført. Du leser programmet og godkjenner det før det noen gang kjører.",
       "create_credential": "Forbereder en ny konto på et nettsted: lager et sterkt passord på serveren og holder påloggingen i hvelvet ditt. Modellen ser aldri passordet; den kan bare få det fylt inn på det nettstedet.",
@@ -11411,11 +11733,13 @@
       "save_rows": "Legger til rader i én av dine tabeller, eller endrer de som allerede finnes: alle, eller ingen hvis én er feil. En rad som allerede finnes, endres i stedet for å legges til på nytt. Hver endring forblir i radens historikk, med forespørselen som forårsaket den. I et delt område ser de andre den. Et passord eller en nøkkel avvises.",
       "delete_rows": "Sletter rader i en tabell permanent, med deres historikk: de kan ikke gjenopprettes. Du ser radnavnene først. Kolonnene og selve tabellen slettes bare av deg, på deres skjerm.",
       "change_table": "Lager en ny tabell med kolonner som passer det du følger, eller endrer én: navnet, kolonnene, deres valg. Det tømmer aldri en celle, og sletter aldri en kolonne eller en tabell: du gjør det på deres skjerm.",
-      "read_automation": "Leser en av automatiseringene dine: innstillingene, programmet, hvordan de siste kjøringene endte, og hva de svarte eller skrev ut. Det endrer ingenting.",
-      "change_automation": "Endrer navnet, forespørselen eller tidspunktet for en automatisering, eller setter den på pause og slår den på igjen. Du ser hva den var og hva den blir, og godkjenner hver endring før den utføres. Den godkjenner aldri et program.",
       "my_browser_read": "Lister opp fanene som viser et nettsted du har tillatt, åpner en side på et slikt nettsted i en ny fane, og leser teksten. Det er din egen nettleser: nettstedet kjenner deg som når du besøker det. Bare nettstedene du valgte i Bragnan-utvidelsen; den ser ikke dine andre faner, din historikk eller dine informasjonskapsler. Den spør deg slik du valgte for hvert nettsted, der eller i Bragnan, og ditt ja gjelder for den forespørselen, i maks {$computerLookMinutes} minutter. Den leser aldri det som står i et felt for passord, kode eller bankkort.",
       "my_browser_act": "Trykker på en knapp, fyller ut et felt, velger i en liste, ruller eller går tilbake på en side i din egen nettleser, én ting om gangen, og leser siden etter hver handling. Bare på nettstedene der du har tillatt det, i Bragnan-utvidelsen. Den spør alltid: ditt ja, i nettleseren eller i Bragnan, gjelder for den forespørselen og det nettstedet, i maks {$computerLookMinutes} minutter, og dekker alt den gjør der for det. Det du kan gjøre på det nettstedet, kan den også gjøre: sende, kjøpe eller slette. En ramme rundt siden viser når den jobber, med en knapp for å stoppe den. Den fyller aldri ut et passord, en kode eller et bankkort, og sender aldri et skjema som inneholder ett: den delen gjør du.",
-      "my_phone": "Spør Bragnan-appen på telefonen din om én ting: hvor den er, en kontakt du velger, hva kalenderne inneholder for maks {$phoneDays} dager, eller en hendelse å legge til. Appen forklarer hvorfor, viser hva som vil bli sendt, og sender det først når du trykker på knappen: ingenting gis av seg selv, og det fungerer bare mens du bruker appen. Uten at din nøyaktige posisjon blir bedt om, avrundes den til omtrent en kilometer. Spørsmålet venter en dag, deretter fortsetter forespørselen uten det."
+      "my_phone": "Spør Bragnan-appen på telefonen din om én ting: hvor den er, en kontakt du velger, hva kalenderne inneholder for maks {$phoneDays} dager, eller en hendelse å legge til. Appen forklarer hvorfor, viser hva som vil bli sendt, og sender det først når du trykker på knappen: ingenting gis av seg selv, og det fungerer bare mens du bruker appen. Uten at din nøyaktige posisjon blir bedt om, avrundes den til omtrent en kilometer. Spørsmålet venter en dag, deretter fortsetter forespørselen uten det.",
+      "find_contact": "Søker i adressebøkene du har koblet til i Min Bragnan, Kontakter, etter navn, organisasjon, adresse eller nummer: e-postadresser, telefonnumre, organisasjon, bursdag, postadresse. Den leser bare: ingenting endres der, og ingenting sendes til noen. Det den finner, gis til modellen som svarer deg.",
+      "set_goal": "Bragnan holder på målet ditt og fortsetter på egenhånd i samtalen, omgang etter omgang. Etter hver omgang gir en kort sjekk beskjed om målet er nådd. Det stopper når det er nådd, når bare du kan hjelpe, når en omgang feiler, eller når omgangene er brukt opp ({$goalTurns} som standard, maks {$goalTurnsMost}). Hver omgang koster som en forespørsel og teller i budsjettet ditt. Du blir spurt før det starter, med mindre du har bestemt noe annet, og det som krever din godkjenning spør deg fortsatt i hver omgang. {$goalsOpen} mål kan være i gang samtidig.",
+      "list_goals": "Leser målene dine, med hvor mange omganger hvert enkelt har brukt og hva den siste sjekken sa. Det endrer ingenting.",
+      "change_goal": "Bare når du spør om det. Pause lar den pågående omgangen avsluttes. Fortsettelse gir {$goalTurns} flere omganger når de var oppbrukt. Å gi opp et mål stopper det det gjør, og det som er gjort blir værende i samtalen. Ingen andres mål kan sees eller endres."
     }
   },
   "notFound": {
@@ -12322,6 +12646,24 @@
         "value_on": "På: skanninger og bilder leses",
         "value_off": "Av: bare dokumenter som inneholder tekst leses"
       },
+      "feature_kept_folders": {
+        "name": "Mapper som holdes oppdatert",
+        "about": "I Minne kan hver person velge mapper fra sine nettlagringer. Dokumentene leses inn i personens minne, leses på nytt når de endres, og glemmes når de forlater mappen. Ingenting leses før noen velger en mappe.",
+        "value_on": "På: personer kan velge mapper fra sine nettlagringer",
+        "value_off": "Av: ingen mappe blir sett på, og det som ble lest forblir"
+      },
+      "feature_memory_tidy": {
+        "name": "Rydde i minnet",
+        "about": "En gang i uken ser Bragnan over minnet til hver person: hva som sier det samme to ganger, hva som motsier seg selv, hva som er over. Den foreslår, og hver person svarer, eller lar den sette sammen av seg selv det som sier det samme. En kort forespørsel til personens modell, som teller i deres forbruksgrenser.",
+        "value_on": "På: hver persons minne blir sett over en gang i uken",
+        "value_off": "Av: ingens minne blir sett over"
+      },
+      "feature_contacts": {
+        "name": "Kontakter",
+        "about": "Personer kobler til adressebøkene sine (Google, Outlook, iCloud og andre CardDAV-servere, eller en fil), og Bragnan finner en adresse eller et nummer der når de spør. Den leser bare. Hver person kobler til sine egne, og ingen andre ser dem.",
+        "value_on": "På: personer kan koble til adressebøkene sine",
+        "value_off": "Av: ingen adressebok leses eller gis til assistenten"
+      },
       "feature_office_files": {
         "name": "Word-, Excel- og PowerPoint-filer",
         "about": "Bragnan skriver Word-dokumenter, Excel-arbeidsbøker og PowerPoint-presentasjoner i filene til personen som spør, på denne serveren og uten sandkasse. Slått av, forblir de allerede skrevne filene, og vises fortsatt i filene.",
@@ -12368,6 +12710,18 @@
         "about": "Assistenten starter av seg selv oppgavene folk overlater til den, én om gangen for hver person, og forteller dem når de kan lese resultatet.",
         "value_on": "På: en oppgave overlatt til Bragnan blir gjort uten å spørre igjen",
         "value_off": "Av: en oppgave kan bare merkes for Bragnan, og ingenting starter av seg selv"
+      },
+      "feature_automation_care": {
+        "name": "Automatiseringer som forbedrer",
+        "about": "Assistenten ser på hva folks automatiseringer ga dem: den foreslår en bedre forespørsel eller en roligere tidsplan etter noen kjøringer, og skriver en korrigert versjon av et program som stadig feiler. Ingenting endres før de godtar.",
+        "value_on": "På: bedre automatiseringer foreslås, og programmer som feiler repareres",
+        "value_off": "Av: en automatisering endres bare når eieren endrer den eller ber om det"
+      },
+      "feature_goals": {
+        "name": "Mål",
+        "about": "En person sier hva de ønsker å nå, og assistenten holder på med det omgang etter omgang, innenfor et antall omganger og innenfor budsjettet. Etter hver omgang gir en kort sjekk beskjed om det er nådd.",
+        "value_on": "På: assistenten fortsetter på egenhånd til målet er nådd",
+        "value_off": "Av: ingen mål fortsetter, og hver forespørsel avsluttes med sitt svar"
       },
       "feature_mcp_screens": {
         "name": "Skjermer for tilkoblede tjenester",
@@ -13209,6 +13563,8 @@
       "apps_new_versions": "Leter etter nye versjoner av apper og ferdigheter",
       "agent_import_run": "Importerer fra en annen assistent",
       "agent_import_undo": "Tar bort det en import brakte",
+      "automations_care": "Ser etter automatiseringer å forbedre",
+      "automations_care_one": "Ser over en automatisering",
       "backups_make": "Sikkerhetskopierer et medlems data",
       "backups_restore": "Setter tilbake et medlems sikkerhetskopi",
       "apps_publications_check": "Forespørsel til katalogen om hva den bestemte",
@@ -13218,11 +13574,14 @@
       "browser": "Nettleser for assistenten",
       "calendar_sync": "Kalendersynkronisering",
       "chat_receive": "Filer sendt fra en chat-app",
+      "contacts_sync": "Leser adressebøker",
       "domains_recheck": "Sjekker domenene",
       "files_migrate": "Flytter filer til en annen lagring",
       "files_purge": "Tømmer papirkurven",
       "files_scan": "Viruskontroll av en fil",
       "github_push_drafts": "Forbereder svar på GitHub",
+      "goals_check": "Sjekker et mål",
+      "goals_tick": "Mål å fortsette med",
       "habits_draft": "Sammenligne et e-postutkast med det som ble sendt",
       "installs_count": "Antall installasjoner",
       "learning_reflect": "Lærer fra en forespørsel",
@@ -13241,9 +13600,12 @@
       "manager_update": "Oppdatering av Bragnan",
       "mcp_events": "Spør tilkoblede tjenester om hva som er nytt",
       "memory_embed": "Forbereder minnesøk",
+      "memory_folders": "Mapper som beholdes i minnet",
       "memory_ingest": "Leser en fil for minnet",
       "memory_install_model": "Installerer minnesøkmodellen",
       "memory_sweep": "Rydder i minnet",
+      "memory_tidy": "Finne hvem sitt minne som skal ses over",
+      "memory_tidy_one": "Ser over et minne",
       "models_refresh": "Leser på nytt hvilke modeller tjenestene dine tilbyr",
       "notify_deliver": "Sender varsler",
       "people_birthdays": "Ser etter bursdager",

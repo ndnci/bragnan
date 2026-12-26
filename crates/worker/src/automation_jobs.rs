@@ -16,7 +16,7 @@ use bragnan_vault::Envelope;
 use bragnan_ways_out::{Tunnels, Use};
 use uuid::Uuid;
 
-pub const TICK_KIND: &str = "automations.tick";
+pub use engine::TICK_KIND;
 
 /// Starts agent runs for automations: the same path as a message from the user, marked as coming
 /// from the automation (so its changes never trigger other automations).

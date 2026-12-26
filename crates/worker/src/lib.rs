@@ -5,6 +5,7 @@ pub mod auto_updates;
 pub mod automation_jobs;
 pub mod calendar_jobs;
 pub mod chat_jobs;
+pub mod contact_jobs;
 pub mod disk_jobs;
 pub mod file_jobs;
 pub mod github_jobs;
@@ -138,6 +139,28 @@ pub async fn run_maintenance_schedule(queue: Queue, shutdown: CancellationToken)
         if let Err(e) = queue.enqueue(learned).await {
             tracing::warn!(error = %e, "could not schedule the review of learned skills");
         }
+        // What people's memory holds twice, or that is over, once a week (ADR-0191).
+        let tidy = NewJob::new(
+            DEFAULT_QUEUE,
+            bragnan_agent::memory_tidy::WEEK_KIND,
+            serde_json::json!({}),
+        )
+        .idempotency_key(format!("memory.tidy:{year}-{week}"))
+        .max_attempts(3);
+        if let Err(e) = queue.enqueue(tidy).await {
+            tracing::warn!(error = %e, "could not schedule the tidying of memories");
+        }
+        // Automations that could be better, or that keep failing, every hour (ADR-0194).
+        let care = NewJob::new(
+            DEFAULT_QUEUE,
+            bragnan_agent::automation_care::FIND_KIND,
+            serde_json::json!({}),
+        )
+        .idempotency_key(format!("automations.care:{}", now.unix_timestamp() / 3600))
+        .max_attempts(1);
+        if let Err(e) = queue.enqueue(care).await {
+            tracing::warn!(error = %e, "could not schedule the look over the automations");
+        }
         // Embedding catch-up every two minutes.
         let sweep = NewJob::new(
             bragnan_agent::memory::MEMORY_QUEUE,
@@ -148,6 +171,17 @@ pub async fn run_maintenance_schedule(queue: Queue, shutdown: CancellationToken)
         .max_attempts(2);
         if let Err(e) = queue.enqueue(sweep).await {
             tracing::warn!(error = %e, "could not schedule the memory sweep");
+        }
+        // Folders kept in the memory, every five minutes (ADR-0190; only those whose time has come).
+        let folders = NewJob::new(
+            bragnan_agent::memory::MEMORY_QUEUE,
+            memory_jobs::FOLDERS_KIND,
+            serde_json::json!({}),
+        )
+        .idempotency_key(format!("memory.folders:{}", now.unix_timestamp() / 300))
+        .max_attempts(1);
+        if let Err(e) = queue.enqueue(folders).await {
+            tracing::warn!(error = %e, "could not schedule the folders kept in the memory");
         }
         // Due reminders, every minute.
         let reminders = NewJob::new(DEFAULT_QUEUE, task_jobs::REMINDERS_KIND, serde_json::json!({}))
@@ -163,6 +197,17 @@ pub async fn run_maintenance_schedule(queue: Queue, shutdown: CancellationToken)
             .max_attempts(1);
         if let Err(e) = queue.enqueue(alone).await {
             tracing::warn!(error = %e, "could not schedule the tasks left to the assistant");
+        }
+        // Goals the assistant keeps at, every minute (ADR-0193; a no-op when nobody gave one).
+        let goals = NewJob::new(
+            DEFAULT_QUEUE,
+            bragnan_agent::goals::TICK_KIND,
+            serde_json::json!({}),
+        )
+        .idempotency_key(format!("goals.tick:{}", now.unix_timestamp() / 60))
+        .max_attempts(1);
+        if let Err(e) = queue.enqueue(goals).await {
+            tracing::warn!(error = %e, "could not schedule the goals of the assistant");
         }
         // Email and Web Push deliveries, every minute.
         let deliver = NewJob::new(DEFAULT_QUEUE, notify_jobs::DELIVER_KIND, serde_json::json!({}))
@@ -200,6 +245,13 @@ pub async fn run_maintenance_schedule(queue: Queue, shutdown: CancellationToken)
             .max_attempts(1);
         if let Err(e) = queue.enqueue(calendars).await {
             tracing::warn!(error = %e, "could not schedule calendar sync");
+        }
+        // Address books, every five minutes (only those whose time has come).
+        let contacts = NewJob::new(DEFAULT_QUEUE, contact_jobs::SYNC_KIND, serde_json::json!({}))
+            .idempotency_key(format!("contacts.sync:{}", now.unix_timestamp() / 300))
+            .max_attempts(1);
+        if let Err(e) = queue.enqueue(contacts).await {
+            tracing::warn!(error = %e, "could not schedule the reading of address books");
         }
         // App drafts stored on GitHub, every minute (ADR-0078; a no-op without linked drafts).
         let drafts = NewJob::new(

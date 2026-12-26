@@ -36,6 +36,8 @@
       "change_setting": "Change a setting",
       "confirm_credential": "Confirm a new login",
       "create_automation": "Create an automation",
+      "read_automation": "Read an automation",
+      "change_automation": "Change an automation",
       "set_morning_brief": "Set the morning brief",
       "create_automation_script": "Write an automation program",
       "create_credential": "Save a new login",
@@ -148,11 +150,13 @@
       "save_rows": "Write rows in a table",
       "delete_rows": "Delete rows of a table",
       "change_table": "Make or change a table",
-      "read_automation": "Read an automation",
-      "change_automation": "Change an automation",
       "my_browser_read": "Read pages in my browser",
       "my_browser_act": "Act in my browser",
-      "my_phone": "Ask my phone"
+      "my_phone": "Ask my phone",
+      "find_contact": "Find a contact",
+      "set_goal": "Keep at a goal",
+      "list_goals": "List goals",
+      "change_goal": "Change a goal"
     },
     "subjects": {
       "memory": "Memory",
@@ -244,6 +248,12 @@
         "name_new": "New name",
         "title_new": "New title",
         "text_new": "New text",
+        "words_now": "Words that start it now",
+        "words_new": "New words that start it",
+        "only_new_on": "Told only when something is new",
+        "only_new_off": "Told each time",
+        "once_a_day_on": "At most once a day",
+        "once_a_day_off": "Each time the words are said",
         "browser": "Browser",
         "site": "Site",
         "page_to_open": "Page to open",
@@ -333,7 +343,8 @@
           "approval": "Program to approve",
           "wake_limit": "Automation: wake limit reached",
           "result": "Automation result",
-          "paused": "Automation paused"
+          "paused": "Automation paused",
+          "proposal": "Change proposed for an automation"
         },
         "file": {
           "quarantined": "File quarantined"
@@ -389,6 +400,10 @@
         },
         "subject": {
           "digest": "Daily summary"
+        },
+        "goal": {
+          "reached": "Goal reached",
+          "paused": "Goal on hold"
         }
       },
       "places": {
@@ -1365,6 +1380,8 @@
       "change_setting": "Changer un réglage",
       "confirm_credential": "Confirmer un nouvel identifiant",
       "create_automation": "Créer une automatisation",
+      "read_automation": "Lire une automatisation",
+      "change_automation": "Modifier une automatisation",
       "set_morning_brief": "Configurer le résumé matinal",
       "create_automation_script": "Écrire un programme d’automatisation",
       "create_credential": "Enregistrer un nouvel identifiant",
@@ -1477,11 +1494,13 @@
       "save_rows": "Écrire des lignes dans un tableau",
       "delete_rows": "Supprimer des lignes d’un tableau",
       "change_table": "Créer ou modifier un tableau",
-      "read_automation": "Lire une automatisation",
-      "change_automation": "Modifier une automatisation",
       "my_browser_read": "Lire des pages dans mon navigateur",
       "my_browser_act": "Agir dans mon navigateur",
-      "my_phone": "Interroger mon téléphone"
+      "my_phone": "Interroger mon téléphone",
+      "find_contact": "Trouver un contact",
+      "set_goal": "Maintenir un objectif",
+      "list_goals": "Lister les objectifs",
+      "change_goal": "Modifier un objectif"
     },
     "subjects": {
       "memory": "Mémoire",
@@ -1573,6 +1592,12 @@
         "name_new": "Nouveau nom",
         "title_new": "Nouveau titre",
         "text_new": "Nouveau texte",
+        "words_now": "Mots qui la déclenchent",
+        "words_new": "Nouveaux mots qui la déclenchent",
+        "only_new_on": "Prévenu seulement s’il y a du nouveau",
+        "only_new_off": "Prévenu à chaque fois",
+        "once_a_day_on": "Une fois par jour au plus",
+        "once_a_day_off": "Chaque fois que les mots sont dits",
         "browser": "Navigateur",
         "site": "Site",
         "page_to_open": "Page à ouvrir",
@@ -1662,7 +1687,8 @@
           "approval": "Programme à approuver",
           "wake_limit": "Automatisation : limite de réveils atteinte",
           "result": "Résultat d’automatisation",
-          "paused": "Automatisation en pause"
+          "paused": "Automatisation en pause",
+          "proposal": "Modification proposée pour une automatisation"
         },
         "file": {
           "quarantined": "Fichier en quarantaine"
@@ -1718,6 +1744,10 @@
         },
         "subject": {
           "digest": "Résumé quotidien"
+        },
+        "goal": {
+          "reached": "Objectif atteint",
+          "paused": "Objectif en pause"
         }
       },
       "places": {
@@ -2694,6 +2724,8 @@
       "change_setting": "Cambiar un ajuste",
       "confirm_credential": "Confirmar un nuevo acceso",
       "create_automation": "Crear una automatización",
+      "read_automation": "Leer una automatización",
+      "change_automation": "Cambiar una automatización",
       "set_morning_brief": "Configurar el resumen matutino",
       "create_automation_script": "Escribir un programa de automatización",
       "create_credential": "Guardar un nuevo acceso",
@@ -2806,11 +2838,13 @@
       "save_rows": "Escribir filas en una tabla",
       "delete_rows": "Eliminar filas de una tabla",
       "change_table": "Crear o modificar una tabla",
-      "read_automation": "Leer una automatización",
-      "change_automation": "Cambiar una automatización",
       "my_browser_read": "Leer páginas en mi navegador",
       "my_browser_act": "Actuar en mi navegador",
-      "my_phone": "Preguntar a mi teléfono"
+      "my_phone": "Preguntar a mi teléfono",
+      "find_contact": "Buscar un contacto",
+      "set_goal": "Mantener un objetivo",
+      "list_goals": "Listar objetivos",
+      "change_goal": "Cambiar un objetivo"
     },
     "subjects": {
       "memory": "Memoria",
@@ -2902,6 +2936,12 @@
         "name_new": "Nuevo nombre",
         "title_new": "Nuevo título",
         "text_new": "Nuevo texto",
+        "words_now": "Palabras que la inician ahora",
+        "words_new": "Nuevas palabras que la inician",
+        "only_new_on": "Avisar solo cuando hay algo nuevo",
+        "only_new_off": "Avisar cada vez",
+        "once_a_day_on": "Como máximo una vez al día",
+        "once_a_day_off": "Cada vez que se dicen las palabras",
         "browser": "Navegador",
         "site": "Sitio",
         "page_to_open": "Página a abrir",
@@ -2991,7 +3031,8 @@
           "approval": "Programa por aprobar",
           "wake_limit": "Automatización: límite de despertares alcanzado",
           "result": "Resultado de la automatización",
-          "paused": "Automatización pausada"
+          "paused": "Automatización pausada",
+          "proposal": "Cambio propuesto para una automatización"
         },
         "file": {
           "quarantined": "Archivo en cuarentena"
@@ -3047,6 +3088,10 @@
         },
         "subject": {
           "digest": "Resumen diario"
+        },
+        "goal": {
+          "reached": "Objetivo alcanzado",
+          "paused": "Objetivo en pausa"
         }
       },
       "places": {
@@ -4023,6 +4068,8 @@
       "change_setting": "Cambiare un’impostazione",
       "confirm_credential": "Confermare un nuovo accesso",
       "create_automation": "Creare un’automazione",
+      "read_automation": "Leggi un'automazione",
+      "change_automation": "Modifica un'automazione",
       "set_morning_brief": "Imposta il riepilogo mattutino",
       "create_automation_script": "Scrivere un programma di automazione",
       "create_credential": "Salvare un nuovo accesso",
@@ -4135,11 +4182,13 @@
       "save_rows": "Scrivi righe in una tabella",
       "delete_rows": "Elimina righe di una tabella",
       "change_table": "Crea o modifica una tabella",
-      "read_automation": "Leggi un'automazione",
-      "change_automation": "Modifica un'automazione",
       "my_browser_read": "Leggi pagine nel mio browser",
       "my_browser_act": "Agisci nel mio browser",
-      "my_phone": "Chiedi al mio telefono"
+      "my_phone": "Chiedi al mio telefono",
+      "find_contact": "Trova un contatto",
+      "set_goal": "Perseguire un obiettivo",
+      "list_goals": "Elencare obiettivi",
+      "change_goal": "Modificare un obiettivo"
     },
     "subjects": {
       "memory": "Memoria",
@@ -4231,6 +4280,12 @@
         "name_new": "Nuovo nome",
         "title_new": "Nuovo titolo",
         "text_new": "Nuovo testo",
+        "words_now": "Parole che la avviano ora",
+        "words_new": "Nuove parole che la avviano",
+        "only_new_on": "Avviso solo quando c’è qualcosa di nuovo",
+        "only_new_off": "Avviso ogni volta",
+        "once_a_day_on": "Al massimo una volta al giorno",
+        "once_a_day_off": "Ogni volta che le parole vengono pronunciate",
         "browser": "Browser",
         "site": "Sito",
         "page_to_open": "Pagina da aprire",
@@ -4320,7 +4375,8 @@
           "approval": "Programma da approvare",
           "wake_limit": "Automazione: limite di risvegli raggiunto",
           "result": "Risultato dell'automazione",
-          "paused": "Automazione in pausa"
+          "paused": "Automazione in pausa",
+          "proposal": "Modifica proposta per un'automazione"
         },
         "file": {
           "quarantined": "File in quarantena"
@@ -4376,6 +4432,10 @@
         },
         "subject": {
           "digest": "Riepilogo giornaliero"
+        },
+        "goal": {
+          "reached": "Obiettivo raggiunto",
+          "paused": "Obiettivo in pausa"
         }
       },
       "places": {
@@ -5352,6 +5412,8 @@
       "change_setting": "Eine Einstellung ändern",
       "confirm_credential": "Neue Zugangsdaten bestätigen",
       "create_automation": "Eine Automation anlegen",
+      "read_automation": "Eine Automatisierung lesen",
+      "change_automation": "Eine Automatisierung ändern",
       "set_morning_brief": "Morgenbriefing einrichten",
       "create_automation_script": "Ein Automationsprogramm schreiben",
       "create_credential": "Neue Zugangsdaten speichern",
@@ -5464,11 +5526,13 @@
       "save_rows": "Zeilen in eine Tabelle schreiben",
       "delete_rows": "Zeilen einer Tabelle löschen",
       "change_table": "Tabelle erstellen oder ändern",
-      "read_automation": "Eine Automatisierung lesen",
-      "change_automation": "Eine Automatisierung ändern",
       "my_browser_read": "Seiten in meinem Browser lesen",
       "my_browser_act": "In meinem Browser handeln",
-      "my_phone": "Mein Telefon fragen"
+      "my_phone": "Mein Telefon fragen",
+      "find_contact": "Kontakt suchen",
+      "set_goal": "An einem Ziel dranbleiben",
+      "list_goals": "Ziele auflisten",
+      "change_goal": "Ein Ziel ändern"
     },
     "subjects": {
       "memory": "Gedächtnis",
@@ -5560,6 +5624,12 @@
         "name_new": "Neuer Name",
         "title_new": "Neuer Titel",
         "text_new": "Neuer Text",
+        "words_now": "Wörter, die sie jetzt auslösen",
+        "words_new": "Neue Wörter, die sie auslösen",
+        "only_new_on": "Nur benachrichtigen, wenn etwas neu ist",
+        "only_new_off": "Jedes Mal benachrichtigen",
+        "once_a_day_on": "Höchstens einmal am Tag",
+        "once_a_day_off": "Jedes Mal, wenn die Wörter gesagt werden",
         "browser": "Browser",
         "site": "Seite",
         "page_to_open": "Zu öffnende Seite",
@@ -5649,7 +5719,8 @@
           "approval": "Programm zur Freigabe",
           "wake_limit": "Automatisierung: Weck-Limit erreicht",
           "result": "Ergebnis der Automatisierung",
-          "paused": "Automatisierung pausiert"
+          "paused": "Automatisierung pausiert",
+          "proposal": "Änderungsvorschlag für eine Automatisierung"
         },
         "file": {
           "quarantined": "Datei in Quarantäne"
@@ -5705,6 +5776,10 @@
         },
         "subject": {
           "digest": "Tägliche Zusammenfassung"
+        },
+        "goal": {
+          "reached": "Ziel erreicht",
+          "paused": "Ziel pausiert"
         }
       },
       "places": {
@@ -6681,6 +6756,8 @@
       "change_setting": "Wijzig een instelling",
       "confirm_credential": "Bevestig een nieuwe login",
       "create_automation": "Maak een automatisering",
+      "read_automation": "Een automatisering lezen",
+      "change_automation": "Een automatisering wijzigen",
       "set_morning_brief": "Ochtendbriefing instellen",
       "create_automation_script": "Schrijf een automatiseringsprogramma",
       "create_credential": "Bewaar een nieuwe login",
@@ -6793,11 +6870,13 @@
       "save_rows": "Schrijf rijen in een tabel",
       "delete_rows": "Verwijder rijen van een tabel",
       "change_table": "Maak of wijzig een tabel",
-      "read_automation": "Een automatisering lezen",
-      "change_automation": "Een automatisering wijzigen",
       "my_browser_read": "Lees pagina's in mijn browser",
       "my_browser_act": "Handel in mijn browser",
-      "my_phone": "Vraag mijn telefoon"
+      "my_phone": "Vraag mijn telefoon",
+      "find_contact": "Een contact vinden",
+      "set_goal": "Bij een doel blijven",
+      "list_goals": "Doelen weergeven",
+      "change_goal": "Een doel wijzigen"
     },
     "subjects": {
       "memory": "Geheugen",
@@ -6889,6 +6968,12 @@
         "name_new": "Nieuwe naam",
         "title_new": "Nieuwe titel",
         "text_new": "Nieuwe tekst",
+        "words_now": "Woorden die het nu starten",
+        "words_new": "Nieuwe woorden die het starten",
+        "only_new_on": "Alleen gemeld wanneer er iets nieuws is",
+        "only_new_off": "Elke keer gemeld",
+        "once_a_day_on": "Hoogstens één keer per dag",
+        "once_a_day_off": "Elke keer dat de woorden worden gezegd",
         "browser": "Browser",
         "site": "Site",
         "page_to_open": "Te openen pagina",
@@ -6978,7 +7063,8 @@
           "approval": "Programma ter goedkeuring",
           "wake_limit": "Automatisering: weklimiet bereikt",
           "result": "Resultaat automatisering",
-          "paused": "Automatisering gepauzeerd"
+          "paused": "Automatisering gepauzeerd",
+          "proposal": "Wijziging voorgesteld voor een automatisering"
         },
         "file": {
           "quarantined": "Bestand in quarantaine"
@@ -7034,6 +7120,10 @@
         },
         "subject": {
           "digest": "Dagelijkse samenvatting"
+        },
+        "goal": {
+          "reached": "Doel bereikt",
+          "paused": "Doel in de wacht"
         }
       },
       "places": {
@@ -8010,6 +8100,8 @@
       "change_setting": "Alterar uma definição",
       "confirm_credential": "Confirmar um novo início de sessão",
       "create_automation": "Criar uma automação",
+      "read_automation": "Ler uma automação",
+      "change_automation": "Alterar uma automação",
       "set_morning_brief": "Definir o resumo matinal",
       "create_automation_script": "Escrever um programa de automação",
       "create_credential": "Guardar um novo início de sessão",
@@ -8122,11 +8214,13 @@
       "save_rows": "Escrever linhas numa tabela",
       "delete_rows": "Eliminar linhas de uma tabela",
       "change_table": "Criar ou alterar uma tabela",
-      "read_automation": "Ler uma automação",
-      "change_automation": "Alterar uma automação",
       "my_browser_read": "Ler páginas no meu navegador",
       "my_browser_act": "Agir no meu navegador",
-      "my_phone": "Perguntar ao meu telefone"
+      "my_phone": "Perguntar ao meu telefone",
+      "find_contact": "Encontrar um contacto",
+      "set_goal": "Manter uma meta",
+      "list_goals": "Listar metas",
+      "change_goal": "Alterar uma meta"
     },
     "subjects": {
       "memory": "Memória",
@@ -8218,6 +8312,12 @@
         "name_new": "Novo nome",
         "title_new": "Novo título",
         "text_new": "Novo texto",
+        "words_now": "Palavras que a iniciam agora",
+        "words_new": "Novas palavras que a iniciam",
+        "only_new_on": "Avisado apenas quando algo é novo",
+        "only_new_off": "Avisado cada vez",
+        "once_a_day_on": "No máximo uma vez por dia",
+        "once_a_day_off": "Cada vez que as palavras são ditas",
         "browser": "Navegador",
         "site": "Site",
         "page_to_open": "Página a abrir",
@@ -8307,7 +8407,8 @@
           "approval": "Programa para aprovar",
           "wake_limit": "Automação: limite de ativação atingido",
           "result": "Resultado da automação",
-          "paused": "Automação pausada"
+          "paused": "Automação pausada",
+          "proposal": "Mudança proposta para uma automação"
         },
         "file": {
           "quarantined": "Ficheiro em quarentena"
@@ -8363,6 +8464,10 @@
         },
         "subject": {
           "digest": "Resumo diário"
+        },
+        "goal": {
+          "reached": "Meta alcançada",
+          "paused": "Meta em espera"
         }
       },
       "places": {
@@ -9339,6 +9444,8 @@
       "change_setting": "Ändra en inställning",
       "confirm_credential": "Bekräfta en ny inloggning",
       "create_automation": "Skapa en automatisering",
+      "read_automation": "Läs en automatisering",
+      "change_automation": "Ändra en automatisering",
       "set_morning_brief": "Ställ in morgonbriefingen",
       "create_automation_script": "Skriv ett automatiseringsprogram",
       "create_credential": "Spara en ny inloggning",
@@ -9451,11 +9558,13 @@
       "save_rows": "Skriv rader i en tabell",
       "delete_rows": "Ta bort rader från en tabell",
       "change_table": "Skapa eller ändra en tabell",
-      "read_automation": "Läs en automatisering",
-      "change_automation": "Ändra en automatisering",
       "my_browser_read": "Läs sidor i min webbläsare",
       "my_browser_act": "Agera i min webbläsare",
-      "my_phone": "Fråga min telefon"
+      "my_phone": "Fråga min telefon",
+      "find_contact": "Hitta en kontakt",
+      "set_goal": "Håll fast vid ett mål",
+      "list_goals": "Lista mål",
+      "change_goal": "Ändra ett mål"
     },
     "subjects": {
       "memory": "Minne",
@@ -9547,6 +9656,12 @@
         "name_new": "Nytt namn",
         "title_new": "Ny titel",
         "text_new": "Ny text",
+        "words_now": "Ord som startar det nu",
+        "words_new": "Nya ord som startar det",
+        "only_new_on": "Berätta bara när något är nytt",
+        "only_new_off": "Berätta varje gång",
+        "once_a_day_on": "Högst en gång per dag",
+        "once_a_day_off": "Varje gång orden sägs",
         "browser": "Webbläsare",
         "site": "Webbplats",
         "page_to_open": "Sida att öppna",
@@ -9636,7 +9751,8 @@
           "approval": "Program att godkänna",
           "wake_limit": "Automatisering: väckningsgräns nådd",
           "result": "Automatiseringsresultat",
-          "paused": "Automatisering pausad"
+          "paused": "Automatisering pausad",
+          "proposal": "Ändring föreslagen för en automatisering"
         },
         "file": {
           "quarantined": "Fil i karantän"
@@ -9692,6 +9808,10 @@
         },
         "subject": {
           "digest": "Daglig sammanfattning"
+        },
+        "goal": {
+          "reached": "Mål uppnått",
+          "paused": "Mål pausat"
         }
       },
       "places": {
@@ -10668,6 +10788,8 @@
       "change_setting": "Ændr en indstilling",
       "confirm_credential": "Bekræft et nyt login",
       "create_automation": "Opret en automatisering",
+      "read_automation": "Læs en automation",
+      "change_automation": "Ændr en automation",
       "set_morning_brief": "Indstil morgenbriefing",
       "create_automation_script": "Skriv et automatiseringsprogram",
       "create_credential": "Gem et nyt login",
@@ -10780,11 +10902,13 @@
       "save_rows": "Skriv rækker i en tabel",
       "delete_rows": "Slet rækker i en tabel",
       "change_table": "Opret eller rediger en tabel",
-      "read_automation": "Læs en automation",
-      "change_automation": "Ændr en automation",
       "my_browser_read": "Læs sider i min browser",
       "my_browser_act": "Udfør handling i min browser",
-      "my_phone": "Spørg min telefon"
+      "my_phone": "Spørg min telefon",
+      "find_contact": "Find en kontakt",
+      "set_goal": "Hold fast ved et mål",
+      "list_goals": "List mål",
+      "change_goal": "Ændr et mål"
     },
     "subjects": {
       "memory": "Hukommelse",
@@ -10876,6 +11000,12 @@
         "name_new": "Nyt navn",
         "title_new": "Ny titel",
         "text_new": "Ny tekst",
+        "words_now": "Ord der starter det nu",
+        "words_new": "Nye ord der starter det",
+        "only_new_on": "Kun fortalt når der er noget nyt",
+        "only_new_off": "Fortalt hver gang",
+        "once_a_day_on": "Højst én gang om dagen",
+        "once_a_day_off": "Hver gang ordene siges",
         "browser": "Browser",
         "site": "Websted",
         "page_to_open": "Side, der skal åbnes",
@@ -10965,7 +11095,8 @@
           "approval": "Program til godkendelse",
           "wake_limit": "Automatisering: vågegrænse nået",
           "result": "Automatiseringsresultat",
-          "paused": "Automatisering sat på pause"
+          "paused": "Automatisering sat på pause",
+          "proposal": "Ændring foreslået til en automation"
         },
         "file": {
           "quarantined": "Fil sat i karantæne"
@@ -11021,6 +11152,10 @@
         },
         "subject": {
           "digest": "Dagligt resumé"
+        },
+        "goal": {
+          "reached": "Mål nået",
+          "paused": "Mål sat på pause"
         }
       },
       "places": {
@@ -11997,6 +12132,8 @@
       "change_setting": "Endre en innstilling",
       "confirm_credential": "Bekreft en ny pålogging",
       "create_automation": "Opprett en automatisering",
+      "read_automation": "Les en automatisering",
+      "change_automation": "Endre en automatisering",
       "set_morning_brief": "Sett morgenbriefingen",
       "create_automation_script": "Skriv et automatiseringsprogram",
       "create_credential": "Lagre en ny pålogging",
@@ -12109,11 +12246,13 @@
       "save_rows": "Skriv rader i en tabell",
       "delete_rows": "Slett rader i en tabell",
       "change_table": "Lag eller endre en tabell",
-      "read_automation": "Les en automatisering",
-      "change_automation": "Endre en automatisering",
       "my_browser_read": "Les sider i nettleseren min",
       "my_browser_act": "Handle i nettleseren min",
-      "my_phone": "Spør telefonen min"
+      "my_phone": "Spør telefonen min",
+      "find_contact": "Finn en kontakt",
+      "set_goal": "Forfølge et mål",
+      "list_goals": "Liste over mål",
+      "change_goal": "Endre et mål"
     },
     "subjects": {
       "memory": "Minne",
@@ -12205,6 +12344,12 @@
         "name_new": "Nytt navn",
         "title_new": "Ny tittel",
         "text_new": "Ny tekst",
+        "words_now": "Ord som starter det nå",
+        "words_new": "Nye ord som starter det",
+        "only_new_on": "Fortalt bare når noe er nytt",
+        "only_new_off": "Fortalt hver gang",
+        "once_a_day_on": "Maks én gang per dag",
+        "once_a_day_off": "Hver gang ordene blir sagt",
         "browser": "Nettleser",
         "site": "Nettsted",
         "page_to_open": "Side som skal åpnes",
@@ -12294,7 +12439,8 @@
           "approval": "Program som skal godkjennes",
           "wake_limit": "Automatisering: vekkgrense nådd",
           "result": "Automatiseringsresultat",
-          "paused": "Automatisering satt på pause"
+          "paused": "Automatisering satt på pause",
+          "proposal": "Endring foreslått for en automatisering"
         },
         "file": {
           "quarantined": "Fil satt i karantene"
@@ -12350,6 +12496,10 @@
         },
         "subject": {
           "digest": "Daglig oppsummering"
+        },
+        "goal": {
+          "reached": "Mål nådd",
+          "paused": "Mål satt på vent"
         }
       },
       "places": {
@@ -13326,6 +13476,8 @@
       "change_setting": "Muuta asetusta",
       "confirm_credential": "Vahvista uusi kirjautuminen",
       "create_automation": "Luo automaatio",
+      "read_automation": "Lue automaatio",
+      "change_automation": "Muuta automaatiota",
       "set_morning_brief": "Aseta aamukatsaus",
       "create_automation_script": "Kirjoita automaatio-ohjelma",
       "create_credential": "Tallenna uusi kirjautuminen",
@@ -13438,11 +13590,13 @@
       "save_rows": "Kirjoita rivejä taulukkoon",
       "delete_rows": "Poista rivejä taulukosta",
       "change_table": "Tee tai muuta taulukkoa",
-      "read_automation": "Lue automaatio",
-      "change_automation": "Muuta automaatiota",
       "my_browser_read": "Lue sivuja omassa selaimessani",
       "my_browser_act": "Toimi omassa selaimessani",
-      "my_phone": "Kysy puhelimeltani"
+      "my_phone": "Kysy puhelimeltani",
+      "find_contact": "Etsi yhteystieto",
+      "set_goal": "Pysy tavoitteessa",
+      "list_goals": "Listaa tavoitteet",
+      "change_goal": "Muuta tavoitetta"
     },
     "subjects": {
       "memory": "Muisti",
@@ -13534,6 +13688,12 @@
         "name_new": "Uusi nimi",
         "title_new": "Uusi otsikko",
         "text_new": "Uusi teksti",
+        "words_now": "Sanat, jotka aloittavat sen nyt",
+        "words_new": "Uudet sanat, jotka aloittavat sen",
+        "only_new_on": "Kerrotaan vain, kun jotain uutta on",
+        "only_new_off": "Kerrotaan joka kerta",
+        "once_a_day_on": "Enintään kerran päivässä",
+        "once_a_day_off": "Joka kerta, kun sanat sanotaan",
         "browser": "Selain",
         "site": "Sivusto",
         "page_to_open": "Avattava sivu",
@@ -13623,7 +13783,8 @@
           "approval": "Ohjelma hyväksyttäväksi",
           "wake_limit": "Automaatio: herätysraja saavutettu",
           "result": "Automaation tulos",
-          "paused": "Automaatio keskeytetty"
+          "paused": "Automaatio keskeytetty",
+          "proposal": "Muutosehdotus automaatiolle"
         },
         "file": {
           "quarantined": "Tiedosto karanteenissa"
@@ -13679,6 +13840,10 @@
         },
         "subject": {
           "digest": "Päivittäinen yhteenveto"
+        },
+        "goal": {
+          "reached": "Tavoite saavutettu",
+          "paused": "Tavoite tauolla"
         }
       },
       "places": {
@@ -14655,6 +14820,8 @@
       "change_setting": "更改设置",
       "confirm_credential": "确认新登录",
       "create_automation": "创建自动化",
+      "read_automation": "读取自动化",
+      "change_automation": "更改自动化",
       "set_morning_brief": "设置晨间简报",
       "create_automation_script": "编写自动化程序",
       "create_credential": "保存新登录",
@@ -14767,11 +14934,13 @@
       "save_rows": "在表格中写入行",
       "delete_rows": "删除表格中的行",
       "change_table": "创建或修改表格",
-      "read_automation": "读取自动化",
-      "change_automation": "更改自动化",
       "my_browser_read": "在我的浏览器中阅读页面",
       "my_browser_act": "在我的浏览器中操作",
-      "my_phone": "询问我的手机"
+      "my_phone": "询问我的手机",
+      "find_contact": "查找联系人",
+      "set_goal": "坚持目标",
+      "list_goals": "列出目标",
+      "change_goal": "更改目标"
     },
     "subjects": {
       "memory": "记忆",
@@ -14863,6 +15032,12 @@
         "name_new": "新名称",
         "title_new": "新标题",
         "text_new": "新文本",
+        "words_now": "当前的触发词",
+        "words_new": "新的触发词",
+        "only_new_on": "仅在有新内容时通知",
+        "only_new_off": "每次均通知",
+        "once_a_day_on": "每天最多一次",
+        "once_a_day_off": "每次说到这些词时",
         "browser": "浏览器",
         "site": "站点",
         "page_to_open": "要打开的页面",
@@ -14952,7 +15127,8 @@
           "approval": "待审批的程序",
           "wake_limit": "自动化：唤醒次数已达上限",
           "result": "自动化结果",
-          "paused": "自动化已暂停"
+          "paused": "自动化已暂停",
+          "proposal": "为自动化提出的更改建议"
         },
         "file": {
           "quarantined": "文件被隔离"
@@ -15008,6 +15184,10 @@
         },
         "subject": {
           "digest": "每日摘要"
+        },
+        "goal": {
+          "reached": "目标已达成",
+          "paused": "目标暂停"
         }
       },
       "places": {
@@ -15984,6 +16164,8 @@
       "change_setting": "設定を変更する",
       "confirm_credential": "新しいログインを確認する",
       "create_automation": "自動化を作成する",
+      "read_automation": "自動化を読む",
+      "change_automation": "自動化を変更する",
       "set_morning_brief": "朝のブリーフを設定します",
       "create_automation_script": "自動化プログラムを書く",
       "create_credential": "新しいログインを保存する",
@@ -16096,11 +16278,13 @@
       "save_rows": "テーブルに行を書き込む",
       "delete_rows": "テーブルの行を削除",
       "change_table": "テーブルを作成または変更",
-      "read_automation": "自動化を読む",
-      "change_automation": "自動化を変更する",
       "my_browser_read": "自分のブラウザでページを読む",
       "my_browser_act": "自分のブラウザで操作する",
-      "my_phone": "電話に尋ねる"
+      "my_phone": "電話に尋ねる",
+      "find_contact": "連絡先を検索",
+      "set_goal": "目標を維持する",
+      "list_goals": "目標一覧",
+      "change_goal": "目標を変更する"
     },
     "subjects": {
       "memory": "記憶",
@@ -16192,6 +16376,12 @@
         "name_new": "新しい名前",
         "title_new": "新しいタイトル",
         "text_new": "新しいテキスト",
+        "words_now": "現在の開始の言葉",
+        "words_new": "新しい開始の言葉",
+        "only_new_on": "新しいものがあるときだけ通知する",
+        "only_new_off": "毎回通知する",
+        "once_a_day_on": "1日最大1回",
+        "once_a_day_off": "言葉が言われるたびに",
         "browser": "ブラウザ",
         "site": "サイト",
         "page_to_open": "開くページ",
@@ -16281,7 +16471,8 @@
           "approval": "承認待ちプログラム",
           "wake_limit": "自動化: 起動制限到達",
           "result": "自動化結果",
-          "paused": "自動化が一時停止しました"
+          "paused": "自動化が一時停止しました",
+          "proposal": "自動化の変更が提案されました"
         },
         "file": {
           "quarantined": "ファイル隔離"
@@ -16337,6 +16528,10 @@
         },
         "subject": {
           "digest": "デイリーサマリー"
+        },
+        "goal": {
+          "reached": "目標達成",
+          "paused": "目標保留中"
         }
       },
       "places": {
@@ -17313,6 +17508,8 @@
       "change_setting": "설정 변경",
       "confirm_credential": "새 로그인 확인",
       "create_automation": "자동화 만들기",
+      "read_automation": "자동화 읽기",
+      "change_automation": "자동화 변경",
       "set_morning_brief": "아침 브리핑 설정",
       "create_automation_script": "자동화 프로그램 작성",
       "create_credential": "새 로그인 저장",
@@ -17425,11 +17622,13 @@
       "save_rows": "테이블에 행 쓰기",
       "delete_rows": "테이블의 행 삭제",
       "change_table": "테이블 만들기 또는 변경",
-      "read_automation": "자동화 읽기",
-      "change_automation": "자동화 변경",
       "my_browser_read": "내 브라우저에서 페이지 읽기",
       "my_browser_act": "내 브라우저에서 작업",
-      "my_phone": "내 휴대폰에 요청"
+      "my_phone": "내 휴대폰에 요청",
+      "find_contact": "연락처 찾기",
+      "set_goal": "목표 유지",
+      "list_goals": "목표 목록",
+      "change_goal": "목표 변경"
     },
     "subjects": {
       "memory": "메모리",
@@ -17521,6 +17720,12 @@
         "name_new": "새 이름",
         "title_new": "새 제목",
         "text_new": "새 텍스트",
+        "words_now": "현재 시작하는 단어",
+        "words_new": "새로 시작하는 단어",
+        "only_new_on": "새로운 것이 있을 때만 알림",
+        "only_new_off": "매번 알림",
+        "once_a_day_on": "하루에 최대 한 번",
+        "once_a_day_off": "단어가 말해질 때마다",
         "browser": "브라우저",
         "site": "사이트",
         "page_to_open": "열 페이지",
@@ -17610,7 +17815,8 @@
           "approval": "승인할 프로그램",
           "wake_limit": "자동화: 웨이크 한계 도달",
           "result": "자동화 결과",
-          "paused": "자동화가 일시 중지되었습니다"
+          "paused": "자동화가 일시 중지되었습니다",
+          "proposal": "자동화에 대한 변경 제안"
         },
         "file": {
           "quarantined": "파일 격리됨"
@@ -17666,6 +17872,10 @@
         },
         "subject": {
           "digest": "일일 요약"
+        },
+        "goal": {
+          "reached": "목표 달성",
+          "paused": "목표 보류"
         }
       },
       "places": {
@@ -18642,6 +18852,8 @@
       "change_setting": "تغيير إعداد",
       "confirm_credential": "تأكيد تسجيل دخول جديد",
       "create_automation": "إنشاء أتمتة",
+      "read_automation": "قراءة أتمتة",
+      "change_automation": "تغيير أتمتة",
       "set_morning_brief": "ضبط موجز الصباح",
       "create_automation_script": "كتابة برنامج أتمتة",
       "create_credential": "حفظ تسجيل دخول جديد",
@@ -18754,11 +18966,13 @@
       "save_rows": "اكتب صفوفًا في جدول",
       "delete_rows": "احذف صفوف جدول",
       "change_table": "أنشئ جدولًا أو غيّره",
-      "read_automation": "قراءة أتمتة",
-      "change_automation": "تغيير أتمتة",
       "my_browser_read": "قراءة الصفحات في متصفحي",
       "my_browser_act": "التفاعل في متصفحي",
-      "my_phone": "اسأل هاتفي"
+      "my_phone": "اسأل هاتفي",
+      "find_contact": "البحث عن جهة اتصال",
+      "set_goal": "الاستمرار نحو هدف",
+      "list_goals": "عرض الأهداف",
+      "change_goal": "تغيير هدف"
     },
     "subjects": {
       "memory": "الذاكرة",
@@ -18850,6 +19064,12 @@
         "name_new": "اسم جديد",
         "title_new": "عنوان جديد",
         "text_new": "نص جديد",
+        "words_now": "الكلمات التي تبدؤها الآن",
+        "words_new": "كلمات جديدة تبدؤها",
+        "only_new_on": "يُخبر فقط عندما يكون هناك شيء جديد",
+        "only_new_off": "يُخبر في كل مرة",
+        "once_a_day_on": "على الأكثر مرة واحدة في اليوم",
+        "once_a_day_off": "في كل مرة تُقال فيها الكلمات",
         "browser": "المتصفح",
         "site": "الموقع",
         "page_to_open": "الصفحة المراد فتحها",
@@ -18939,7 +19159,8 @@
           "approval": "برنامج للموافقة",
           "wake_limit": "الأتمتة: تم الوصول إلى حد التنبيه",
           "result": "نتيجة الأتمتة",
-          "paused": "تم إيقاف الأتمتة مؤقتًا"
+          "paused": "تم إيقاف الأتمتة مؤقتًا",
+          "proposal": "تغيير مقترح لأتمتة"
         },
         "file": {
           "quarantined": "ملف في الحجر الصحي"
@@ -18995,6 +19216,10 @@
         },
         "subject": {
           "digest": "ملخص يومي"
+        },
+        "goal": {
+          "reached": "تم تحقيق الهدف",
+          "paused": "الهدف معلق"
         }
       },
       "places": {
@@ -19971,6 +20196,8 @@
       "change_setting": "सेटिंग बदलें",
       "confirm_credential": "नए लॉगिन की पुष्टि करें",
       "create_automation": "ऑटोमेशन बनाएं",
+      "read_automation": "एक ऑटोमेशन पढ़ें",
+      "change_automation": "एक ऑटोमेशन बदलें",
       "set_morning_brief": "सुबह का सारांश सेट करें",
       "create_automation_script": "ऑटोमेशन प्रोग्राम लिखें",
       "create_credential": "नया लॉगिन सहेजें",
@@ -20083,11 +20310,13 @@
       "save_rows": "तालिका में पंक्तियाँ लिखें",
       "delete_rows": "तालिका की पंक्तियाँ हटाएँ",
       "change_table": "तालिका बनाएँ या बदलें",
-      "read_automation": "एक ऑटोमेशन पढ़ें",
-      "change_automation": "एक ऑटोमेशन बदलें",
       "my_browser_read": "मेरे ब्राउज़र में पृष्ठ पढ़ें",
       "my_browser_act": "मेरे ब्राउज़र में कार्य करें",
-      "my_phone": "मेरे फ़ोन से पूछें"
+      "my_phone": "मेरे फ़ोन से पूछें",
+      "find_contact": "कोई संपर्क खोजें",
+      "set_goal": "एक लक्ष्य पर बने रहें",
+      "list_goals": "लक्ष्य सूचीबद्ध करें",
+      "change_goal": "एक लक्ष्य बदलें"
     },
     "subjects": {
       "memory": "मेमोरी",
@@ -20179,6 +20408,12 @@
         "name_new": "नया नाम",
         "title_new": "नया शीर्षक",
         "text_new": "नया पाठ",
+        "words_now": "अब इसे शुरू करने वाले शब्द",
+        "words_new": "नए शब्द जो इसे शुरू करते हैं",
+        "only_new_on": "केवल तब बताएं जब कुछ नया हो",
+        "only_new_off": "हर बार बताएं",
+        "once_a_day_on": "अधिकतम दिन में एक बार",
+        "once_a_day_off": "हर बार जब शब्द कहे जाएं",
         "browser": "ब्राउज़र",
         "site": "साइट",
         "page_to_open": "खोलने के लिए पृष्ठ",
@@ -20268,7 +20503,8 @@
           "approval": "अनुमोदन के लिए प्रोग्राम",
           "wake_limit": "ऑटोमेशन: जागरण सीमा पूरी",
           "result": "ऑटोमेशन परिणाम",
-          "paused": "ऑटोमेशन रोक दिया गया"
+          "paused": "ऑटोमेशन रोक दिया गया",
+          "proposal": "एक ऑटोमेशन के लिए प्रस्तावित परिवर्तन"
         },
         "file": {
           "quarantined": "फ़ाइल क्वारंटीन की गई"
@@ -20324,6 +20560,10 @@
         },
         "subject": {
           "digest": "दैनिक सारांश"
+        },
+        "goal": {
+          "reached": "लक्ष्य प्राप्त हुआ",
+          "paused": "लक्ष्य रोका गया"
         }
       },
       "places": {
@@ -21300,6 +21540,8 @@
       "change_setting": "Tənzimləməni dəyiş",
       "confirm_credential": "Yeni girişi təsdiqlə",
       "create_automation": "Avtomatlaşdırma yarat",
+      "read_automation": "Avtomatlaşdırmanı oxu",
+      "change_automation": "Avtomatlaşdırmanı dəyiş",
       "set_morning_brief": "Səhər brifinqini qurun",
       "create_automation_script": "Avtomatlaşdırma proqramı yaz",
       "create_credential": "Yeni girişi yadda saxla",
@@ -21412,11 +21654,13 @@
       "save_rows": "Cədvələ sətirlər yazın",
       "delete_rows": "Cədvəlin sətirlərini silin",
       "change_table": "Cədvəl yaradın və ya dəyişdirin",
-      "read_automation": "Avtomatlaşdırmanı oxu",
-      "change_automation": "Avtomatlaşdırmanı dəyiş",
       "my_browser_read": "Brauzerimdə səhifələri oxu",
       "my_browser_act": "Brauzerimdə hərəkət et",
-      "my_phone": "Telefonumdan soruş"
+      "my_phone": "Telefonumdan soruş",
+      "find_contact": "Kontakt tap",
+      "set_goal": "Məqsədi davam etdir",
+      "list_goals": "Məqsədləri siyahıya al",
+      "change_goal": "Məqsədi dəyiş"
     },
     "subjects": {
       "memory": "Yaddaş",
@@ -21508,6 +21752,12 @@
         "name_new": "Yeni ad",
         "title_new": "Yeni başlıq",
         "text_new": "Yeni mətn",
+        "words_now": "Onu indi başladan sözlər",
+        "words_new": "Onu başladan yeni sözlər",
+        "only_new_on": "Yalnız yeni bir şey olduqda xəbər verilir",
+        "only_new_off": "Hər dəfə xəbər verilir",
+        "once_a_day_on": "Gündə ən çox bir dəfə",
+        "once_a_day_off": "Hər dəfə sözlər deyildikdə",
         "browser": "Brauzer",
         "site": "Sayt",
         "page_to_open": "Açılacaq səhifə",
@@ -21597,7 +21847,8 @@
           "approval": "Təsdiqlənəcək proqram",
           "wake_limit": "Avtomatlaşdırma: oyanma limitinə çatıldı",
           "result": "Avtomatlaşdırma nəticəsi",
-          "paused": "Avtomatlaşdırma pauzalandı"
+          "paused": "Avtomatlaşdırma pauzalandı",
+          "proposal": "Avtomatlaşdırma üçün təklif edilən dəyişiklik"
         },
         "file": {
           "quarantined": "Fayl karantinə alındı"
@@ -21653,6 +21904,10 @@
         },
         "subject": {
           "digest": "Gündəlik xülasə"
+        },
+        "goal": {
+          "reached": "Məqsədə çatıldı",
+          "paused": "Məqsəd dayandırıldı"
         }
       },
       "places": {
@@ -22629,6 +22884,8 @@
       "change_setting": "Փոխել կարգավորում",
       "confirm_credential": "Հաստատել նոր մուտք",
       "create_automation": "Ստեղծել ավտոմատացում",
+      "read_automation": "Կարդալ ավտոմատացում",
+      "change_automation": "Փոխել ավտոմատացում",
       "set_morning_brief": "Սահմանել առավոտյան ամփոփումը",
       "create_automation_script": "Գրել ավտոմատացման ծրագիր",
       "create_credential": "Պահպանել նոր մուտք",
@@ -22741,11 +22998,13 @@
       "save_rows": "Գրել տողեր աղյուսակում",
       "delete_rows": "Ջնջել աղյուսակի տողերը",
       "change_table": "Ստեղծել կամ փոխել աղյուսակը",
-      "read_automation": "Կարդալ ավտոմատացում",
-      "change_automation": "Փոխել ավտոմատացում",
       "my_browser_read": "Կարդալ էջեր իմ դիտարկչում",
       "my_browser_act": "Գործել իմ դիտարկչում",
-      "my_phone": "Հարցնել իմ հեռախոսին"
+      "my_phone": "Հարցնել իմ հեռախոսին",
+      "find_contact": "Գտնել կոնտակտ",
+      "set_goal": "Պահել նպատակի վրա",
+      "list_goals": "Ցուցակել նպատակները",
+      "change_goal": "Փոխել նպատակը"
     },
     "subjects": {
       "memory": "Հիշողություն",
@@ -22837,6 +23096,12 @@
         "name_new": "Նոր անուն",
         "title_new": "Նոր վերնագիր",
         "text_new": "Նոր տեքստ",
+        "words_now": "Հիմա այն սկսող բառեր",
+        "words_new": "Նոր բառեր, որոնք սկսում են այն",
+        "only_new_on": "Ասվում է միայն երբ ինչ-որ նոր բան կա",
+        "only_new_off": "Ասվում է ամեն անգամ",
+        "once_a_day_on": "Առավելագույնը օրը մեկ անգամ",
+        "once_a_day_off": "Ամեն անգամ, երբ բառերն ասվում են",
         "browser": "Դիտարկիչ",
         "site": "Կայք",
         "page_to_open": "Բացելու էջ",
@@ -22926,7 +23191,8 @@
           "approval": "Հաստատման հավելված",
           "wake_limit": "Ավտոմատացում. արթնացման սահմանաչափը լրացել է",
           "result": "Ավտոմատացման արդյունք",
-          "paused": "Ավտոմատացումը դադարեցված է"
+          "paused": "Ավտոմատացումը դադարեցված է",
+          "proposal": "Ավտոմատացման համար առաջարկված փոփոխություն"
         },
         "file": {
           "quarantined": "Ֆայլը կարանտինում է"
@@ -22982,6 +23248,10 @@
         },
         "subject": {
           "digest": "Օրական ամփոփում"
+        },
+        "goal": {
+          "reached": "Նպատակը հասել է",
+          "paused": "Նպատակը սպասման մեջ է"
         }
       },
       "places": {
@@ -23958,6 +24228,8 @@
       "change_setting": "პარამეტრის შეცვლა",
       "confirm_credential": "ახალი შესვლის დადასტურება",
       "create_automation": "ავტომატიზაციის შექმნა",
+      "read_automation": "ავტომატიზაციის წაკითხვა",
+      "change_automation": "ავტომატიზაციის შეცვლა",
       "set_morning_brief": "დილის მოკლე ინფორმაციის დაყენება",
       "create_automation_script": "ავტომატიზაციის პროგრამის დაწერა",
       "create_credential": "ახალი შესვლის შენახვა",
@@ -24070,11 +24342,13 @@
       "save_rows": "ცხრილში სტრიქონების ჩაწერა",
       "delete_rows": "ცხრილის სტრიქონების წაშლა",
       "change_table": "ცხრილის შექმნა ან შეცვლა",
-      "read_automation": "ავტომატიზაციის წაკითხვა",
-      "change_automation": "ავტომატიზაციის შეცვლა",
       "my_browser_read": "წაიკითხეთ გვერდები ჩემს ბრაუზერში",
       "my_browser_act": "იმოქმედეთ ჩემს ბრაუზერში",
-      "my_phone": "ჰკითხეთ ჩემს ტელეფონს"
+      "my_phone": "ჰკითხეთ ჩემს ტელეფონს",
+      "find_contact": "კონტაქტის პოვნა",
+      "set_goal": "მიზნის შენარჩუნება",
+      "list_goals": "მიზნების ჩამონათვალი",
+      "change_goal": "მიზნის შეცვლა"
     },
     "subjects": {
       "memory": "მეხსიერება",
@@ -24166,6 +24440,12 @@
         "name_new": "ახალი სახელი",
         "title_new": "ახალი სათაური",
         "text_new": "ახალი ტექსტი",
+        "words_now": "სიტყვები, რომლებიც ახლა იწყებენ მას",
+        "words_new": "ახალი სიტყვები, რომლებიც იწყებენ მას",
+        "only_new_on": "შეტყობინება მხოლოდ მაშინ, როცა რაღაც ახალია",
+        "only_new_off": "შეტყობინება ყოველ ჯერზე",
+        "once_a_day_on": "დღეში მაქსიმუმ ერთხელ",
+        "once_a_day_off": "ყოველ ჯერზე, როცა სიტყვები ითქმის",
         "browser": "ბრაუზერი",
         "site": "საიტი",
         "page_to_open": "გასახსნელი გვერდი",
@@ -24255,7 +24535,8 @@
           "approval": "დასამტკიცებელი ავტომატიზაცია",
           "wake_limit": "ავტომატიზაცია: გაღვიძების ლიმიტი ამოწურულია",
           "result": "ავტომატიზაციის შედეგი",
-          "paused": "ავტომატიზაცია შეჩერებულია"
+          "paused": "ავტომატიზაცია შეჩერებულია",
+          "proposal": "შემოთავაზებული ცვლილება ავტომატიზაციისთვის"
         },
         "file": {
           "quarantined": "ფაილი კარანტინშია"
@@ -24311,6 +24592,10 @@
         },
         "subject": {
           "digest": "დღიური შეჯამება"
+        },
+        "goal": {
+          "reached": "მიზანი მიღწეულია",
+          "paused": "მიზანი შეჩერებულია"
         }
       },
       "places": {
@@ -25287,6 +25572,8 @@
       "change_setting": "Bir ayarı değiştir",
       "confirm_credential": "Yeni bir girişi onayla",
       "create_automation": "Bir otomasyon oluştur",
+      "read_automation": "Bir otomasyonu okuyun",
+      "change_automation": "Bir otomasyonu değiştirin",
       "set_morning_brief": "Sabah özetini ayarlayın",
       "create_automation_script": "Bir otomasyon programı yaz",
       "create_credential": "Yeni bir giriş kaydet",
@@ -25399,11 +25686,13 @@
       "save_rows": "Bir tabloya satır yazın",
       "delete_rows": "Bir tablonun satırlarını silin",
       "change_table": "Tablo oluşturun veya değiştirin",
-      "read_automation": "Bir otomasyonu okuyun",
-      "change_automation": "Bir otomasyonu değiştirin",
       "my_browser_read": "Tarayıcımda sayfaları oku",
       "my_browser_act": "Tarayıcımda işlem yap",
-      "my_phone": "Telefonuma sor"
+      "my_phone": "Telefonuma sor",
+      "find_contact": "Bir kişi bulun",
+      "set_goal": "Bir hedefe bağlı kal",
+      "list_goals": "Hedefleri listele",
+      "change_goal": "Bir hedefi değiştir"
     },
     "subjects": {
       "memory": "Bellek",
@@ -25495,6 +25784,12 @@
         "name_new": "Yeni ad",
         "title_new": "Yeni başlık",
         "text_new": "Yeni metin",
+        "words_now": "Şimdi başlatan kelimeler",
+        "words_new": "Başlatan yeni kelimeler",
+        "only_new_on": "Yalnızca yeni bir şey olduğunda söylenir",
+        "only_new_off": "Her seferinde söylenir",
+        "once_a_day_on": "Günde en fazla bir kez",
+        "once_a_day_off": "Kelimeler her söylendiğinde",
         "browser": "Tarayıcı",
         "site": "Site",
         "page_to_open": "Açılacak sayfa",
@@ -25584,7 +25879,8 @@
           "approval": "Onaylanacak program",
           "wake_limit": "Otomasyon: uyandırma limitine ulaşıldı",
           "result": "Otomasyon sonucu",
-          "paused": "Otomasyon duraklatıldı"
+          "paused": "Otomasyon duraklatıldı",
+          "proposal": "Bir otomasyon için değişiklik önerildi"
         },
         "file": {
           "quarantined": "Dosya karantinaya alındı"
@@ -25640,6 +25936,10 @@
         },
         "subject": {
           "digest": "Günlük özet"
+        },
+        "goal": {
+          "reached": "Hedefe ulaşıldı",
+          "paused": "Hedef beklemede"
         }
       },
       "places": {
@@ -26616,6 +26916,8 @@
       "change_setting": "Изменить настройку",
       "confirm_credential": "Подтвердить новый логин",
       "create_automation": "Создать автоматизацию",
+      "read_automation": "Прочитать автоматизацию",
+      "change_automation": "Изменить автоматизацию",
       "set_morning_brief": "Настроить утреннюю сводку",
       "create_automation_script": "Написать программу автоматизации",
       "create_credential": "Сохранить новый логин",
@@ -26728,11 +27030,13 @@
       "save_rows": "Записать строки в таблицу",
       "delete_rows": "Удалить строки из таблицы",
       "change_table": "Создать или изменить таблицу",
-      "read_automation": "Прочитать автоматизацию",
-      "change_automation": "Изменить автоматизацию",
       "my_browser_read": "Читать страницы в моем браузере",
       "my_browser_act": "Действовать в моем браузере",
-      "my_phone": "Спросить мой телефон"
+      "my_phone": "Спросить мой телефон",
+      "find_contact": "Найти контакт",
+      "set_goal": "Стремиться к цели",
+      "list_goals": "Список целей",
+      "change_goal": "Изменить цель"
     },
     "subjects": {
       "memory": "Память",
@@ -26824,6 +27128,12 @@
         "name_new": "Новое имя",
         "title_new": "Новое название",
         "text_new": "Новый текст",
+        "words_now": "Слова, которые запускают её сейчас",
+        "words_new": "Новые слова, которые запускают её",
+        "only_new_on": "Сообщать, только когда есть новое",
+        "only_new_off": "Сообщать каждый раз",
+        "once_a_day_on": "Не чаще одного раза в день",
+        "once_a_day_off": "Каждый раз, когда произносятся слова",
         "browser": "Браузер",
         "site": "Сайт",
         "page_to_open": "Страница для открытия",
@@ -26913,7 +27223,8 @@
           "approval": "Программа на утверждение",
           "wake_limit": "Автоматизация: достигнут лимит пробуждений",
           "result": "Результат автоматизации",
-          "paused": "Автоматизация приостановлена"
+          "paused": "Автоматизация приостановлена",
+          "proposal": "Предложено изменение для автоматизации"
         },
         "file": {
           "quarantined": "Файл помещен в карантин"
@@ -26969,6 +27280,10 @@
         },
         "subject": {
           "digest": "Ежедневная сводка"
+        },
+        "goal": {
+          "reached": "Цель достигнута",
+          "paused": "Цель приостановлена"
         }
       },
       "places": {
@@ -27945,6 +28260,8 @@
       "change_setting": "Змінити налаштування",
       "confirm_credential": "Підтвердити новий вхід",
       "create_automation": "Створити автоматизацію",
+      "read_automation": "Читати автоматизацію",
+      "change_automation": "Змінити автоматизацію",
       "set_morning_brief": "Налаштувати ранкове зведення",
       "create_automation_script": "Написати програму автоматизації",
       "create_credential": "Зберегти новий вхід",
@@ -28057,11 +28374,13 @@
       "save_rows": "Записати рядки в таблицю",
       "delete_rows": "Видалити рядки з таблиці",
       "change_table": "Створити або змінити таблицю",
-      "read_automation": "Читати автоматизацію",
-      "change_automation": "Змінити автоматизацію",
       "my_browser_read": "Читати сторінки в моєму браузері",
       "my_browser_act": "Діяти в моєму браузері",
-      "my_phone": "Запитати мій телефон"
+      "my_phone": "Запитати мій телефон",
+      "find_contact": "Знайти контакт",
+      "set_goal": "Працювати над метою",
+      "list_goals": "Список цілей",
+      "change_goal": "Змінити мету"
     },
     "subjects": {
       "memory": "Пам’ять",
@@ -28153,6 +28472,12 @@
         "name_new": "Нове ім’я",
         "title_new": "Новий заголовок",
         "text_new": "Новий текст",
+        "words_now": "Слова, які запускають її зараз",
+        "words_new": "Нові слова, які запускають її",
+        "only_new_on": "Повідомляти лише коли щось нове",
+        "only_new_off": "Повідомляти щоразу",
+        "once_a_day_on": "Не частіше одного разу на день",
+        "once_a_day_off": "Щоразу, коли слова вимовляються",
         "browser": "Браузер",
         "site": "Сайт",
         "page_to_open": "Сторінка для відкриття",
@@ -28242,7 +28567,8 @@
           "approval": "Програма для затвердження",
           "wake_limit": "Автоматизація: досягнуто ліміту пробуджень",
           "result": "Результат автоматизації",
-          "paused": "Автоматизацію призупинено"
+          "paused": "Автоматизацію призупинено",
+          "proposal": "Запропонована зміна для автоматизації"
         },
         "file": {
           "quarantined": "Файл у карантині"
@@ -28298,6 +28624,10 @@
         },
         "subject": {
           "digest": "Щоденне зведення"
+        },
+        "goal": {
+          "reached": "Мету досягнуто",
+          "paused": "Мета призупинена"
         }
       },
       "places": {

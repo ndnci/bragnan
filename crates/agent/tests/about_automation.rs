@@ -258,7 +258,7 @@ async fn under_always_the_test_of_a_version_within_the_limits_is_not_asked_about
     let test = tools.get("test_automation_script").unwrap();
     let write = async |sites: &[&str]| {
         let mut tx = db.scoped(me).await.unwrap();
-        let v = script::propose(&mut tx, a.id, &draft(sites)).await.unwrap();
+        let v = script::propose(&mut tx, a.id, &draft(sites), None).await.unwrap();
         tx.commit().await.unwrap();
         json!({ "automation_id": a.id, "version": v.version })
     };
@@ -296,4 +296,26 @@ async fn under_always_the_test_of_a_version_within_the_limits_is_not_asked_about
         "a version that was replaced is not tested freely"
     );
     assert!(!free(&json!({ "automation_id": Uuid::now_v7() })).await);
+
+    // A repair that Bragnan wrote by itself (ADR-0194): nobody asked for it, so the person reads it before its test
+    // and before it runs, however little it changes.
+    let mut tx = db.scoped(me).await.unwrap();
+    let why = Some("The page changed.");
+    let repair = script::propose(&mut tx, a.id, &draft(&["shop.example"]), why)
+        .await
+        .unwrap();
+    assert!(!script::needs_only_its_test(&mut tx, &repair).await.unwrap());
+    tx.commit().await.unwrap();
+    assert!(!free(&json!({ "automation_id": a.id, "version": repair.version })).await);
+    assert_eq!(asks(&json!({ "automation_id": a.id })).await, 1);
+    sqlx::query("UPDATE automation_scripts SET test = '{\"ok\": true}' WHERE id = $1")
+        .bind(repair.id)
+        .execute(db.system())
+        .await
+        .unwrap();
+    let mut tx = db.scoped(me).await.unwrap();
+    let alone = script::run_once_tested(&mut tx, me, a.id, repair.id, now)
+        .await
+        .unwrap();
+    assert!(alone.is_none(), "even once its test passed");
 }

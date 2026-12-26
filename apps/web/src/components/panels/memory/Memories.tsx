@@ -43,6 +43,7 @@ import { InfoBadge, SubmitButton } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, useNotify, ListSkeleton } from "../ui";
 import { Select } from "../../Select";
+import { Tidying } from "./Tidying";
 
 type Item = Schemas["MemoryItem"];
 const LAYERS = ["profile", "episodic", "semantic", "procedural"] as const;
@@ -73,6 +74,7 @@ export function Memories() {
 
   return (
     <div className="flex flex-col gap-4">
+      <Tidying />
       <Card
         id="memories-title"
         title={t("memories.title")}

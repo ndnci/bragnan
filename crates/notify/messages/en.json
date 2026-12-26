@@ -106,6 +106,9 @@
   "skill_change_title": "An improvement to review: {skill}",
   "skill_merge_title": "Two skills to merge: {skill}",
   "skill_retire_title": "A skill no longer used: {skill}",
+  "memory_tidy_title": "Your memory was looked over",
+  "memory_tidy_asked": "Waiting for your answer: {count}",
+  "memory_tidy_done": "Put together, because they said the same: {count}",
   "training_ready_title": "Training finished: {name}",
   "training_better": "The model does better than a guess on rows it never saw. Open it to read its report and use it.",
   "training_unsure": "With this table, it cannot be said that the model does better than a guess. Its report says why.",
@@ -131,6 +134,9 @@
   "mcp_body": "Your assistant proposes to connect it. Read where it is and why, then connect it or decline.",
   "script_title": "{name}: a program waits for your approval",
   "script_body": "Read it in Automations, with the sites it may reach, then approve it or not.",
+  "automation_proposal_title": "{name}: a change is proposed",
+  "automation_list_gone": "The list where it puts its tasks was deleted, so it fails each time. Its tasks can go to your inbox instead.",
+  "nothing_new": "Nothing new.",
   "views": {
     "yes": "Yes",
     "no": "No",
@@ -300,5 +306,15 @@
     "worked": "To read: {title}",
     "unfinished": "Not finished: {title}",
     "unfinished_body": "Something stopped me before the end. Open the task to see what happened, or to have me try again."
+  },
+  "goal": {
+    "begin": "Work towards this goal: {goal}",
+    "go_on": "Go on towards this goal (turn {turn} of {turns}): {goal}",
+    "when": "It is reached when: {when}",
+    "reached": "Goal reached: {goal}",
+    "paused": "Goal on hold: {goal}",
+    "turns": "All its turns are used up. Open the goal to give it more.",
+    "failed": "Something went wrong, so I stopped there. Open the goal to see what happened, or to have me go on.",
+    "see": "Open its conversation to see the result."
   }
 }

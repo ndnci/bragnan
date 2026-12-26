@@ -11,12 +11,14 @@
 //! - [`sync`]: one account brought up to date, and when the worker should try again (backoff).
 //! - [`write`]: events created, changed and deleted, at the service first, then here.
 //! - [`free`]: free time between events.
+//! - [`contacts`]: address books, read only, through the same connections (ADR-0192).
 //!
 //! Passwords and ICS addresses (which often carry a private token) are sealed in the account's
 //! row; OAuth tokens stay in `bragnan_oauth`. Every request goes through the egress guard. What a
 //! calendar says is data, never an instruction: the agent tools frame it as such.
 
 pub mod caldav;
+pub mod contacts;
 pub mod free;
 pub mod google;
 pub mod graph;
@@ -202,6 +204,8 @@ pub struct Settings {
     pub google_api: String,
     /// `https://graph.microsoft.com` (overridable for tests).
     pub graph_api: String,
+    /// `https://people.googleapis.com`, for contacts (overridable for tests).
+    pub google_people_api: String,
     /// Origins on private networks that CalDAV and ICS addresses may use
     /// (`BRAGNAN_CALENDAR_PRIVATE`), and the loopback stand-ins of the configured APIs.
     pub private_origins: Arc<Vec<String>>,
@@ -213,6 +217,7 @@ impl Default for Settings {
             oauth: bragnan_oauth::Clients::default(),
             google_api: "https://www.googleapis.com".into(),
             graph_api: "https://graph.microsoft.com".into(),
+            google_people_api: "https://people.googleapis.com".into(),
             private_origins: Arc::new(Vec::new()),
         }
     }
@@ -223,7 +228,8 @@ impl Settings {
         let mut private = cfg.calendar_private.clone();
         let google_api = cfg.calendar_google_api.trim_end_matches('/').to_owned();
         let graph_api = cfg.calendar_graph_api.trim_end_matches('/').to_owned();
-        for u in [&google_api, &graph_api] {
+        let google_people_api = cfg.contacts_google_api.trim_end_matches('/').to_owned();
+        for u in [&google_api, &graph_api, &google_people_api] {
             if let Ok(url) = url::Url::parse(u)
                 && url.scheme() == "http"
             {
@@ -237,6 +243,7 @@ impl Settings {
             oauth: bragnan_oauth::Clients::from_config(cfg),
             google_api,
             graph_api,
+            google_people_api,
             private_origins: Arc::new(private),
         }
     }
@@ -252,6 +259,8 @@ pub enum Failure {
     AuthFailed,
     /// The service answered something that is not a calendar.
     NotCalendar,
+    /// The service answered something that is not an address book.
+    NotContacts,
     /// The service refused this change (read only, conflict, gone).
     Refused,
     TooLarge,
@@ -268,6 +277,7 @@ impl Failure {
             Failure::Unreachable => "unreachable",
             Failure::AuthFailed => "auth_failed",
             Failure::NotCalendar => "not_calendar",
+            Failure::NotContacts => "not_contacts",
             Failure::Refused => "refused",
             Failure::TooLarge => "too_large",
             Failure::NeedsSignIn => "needs_sign_in",

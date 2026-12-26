@@ -10,6 +10,7 @@ import {
   useQuery,
   useQueryClient,
 } from "@tanstack/react-query";
+import { useEffect, useRef } from "react";
 import { unsubscribe as unsubscribePush } from "./push";
 import { notifications } from "@mantine/notifications";
 import { HOME } from "./routes";
@@ -1852,6 +1853,8 @@ export const memoryKeys = {
   contexts: (archived: boolean) => ["memory", "contexts", archived] as const,
   contextMessages: (id: string) => ["memory", "context-messages", id] as const,
   sources: ["memory", "sources"] as const,
+  folders: ["memory", "folders"] as const,
+  tidy: ["memory", "tidy"] as const,
   chunks: (id: string) => ["memory", "chunks", id] as const,
   graph: (center: string | null, kinds: string, depth = 2) =>
     ["memory", "graph", center, kinds, depth] as const,
@@ -2041,6 +2044,82 @@ export function useForgetSource() {
 export function useReadSourceAgain() {
   return useMemoryMutation((id: string) =>
     unwrap(api.POST("/api/v1/memory/sources/{id}/again", { params: { path: { id } } })),
+  );
+}
+
+/** What Bragnan proposes to put together or to forget (ADR-0191). */
+export function useTidying() {
+  return useQuery({
+    queryKey: memoryKeys.tidy,
+    queryFn: () => unwrap(api.GET("/api/v1/memory/tidy")),
+    refetchInterval: (q) => (q.state.data?.looking ? 3000 : false),
+  });
+}
+
+export function useLookOverMemory() {
+  return useMemoryMutation(() => unwrap(api.POST("/api/v1/memory/tidy")));
+}
+
+export function useAnswerTidying() {
+  return useMemoryMutation(({ id, ...body }: { id: string; accept: boolean; content?: string }) =>
+    unwrap(api.POST("/api/v1/memory/tidy/{id}", { params: { path: { id } }, body })),
+  );
+}
+
+export function useUndoTidying() {
+  return useMemoryMutation((id: string) =>
+    unwrap(api.POST("/api/v1/memory/tidy/{id}/undo", { params: { path: { id } } })),
+  );
+}
+
+/** Folders of the person's drives kept in their memory (ADR-0190). */
+export function useKeptFolders() {
+  const qc = useQueryClient();
+  const folders = useQuery({
+    queryKey: memoryKeys.folders,
+    queryFn: () => unwrap(api.GET("/api/v1/memory/folders")),
+    // They are read in the background, a few documents at a time: one just chosen at once, the rest of a large one
+    // every few minutes.
+    refetchInterval: (q) => {
+      const reading = q.state.data?.folders.filter((f) => !f.stopped && !f.error) ?? [];
+      if (reading.some((f) => !f.seen_at)) return 2_000;
+      return reading.some((f) => f.waiting > 0) ? 15_000 : false;
+    },
+  });
+  // What a folder brought or took away is in the lists beside it too.
+  const documents = folders.data?.folders.reduce((n, f) => n + f.documents, 0);
+  const shown = useRef(documents);
+  useEffect(() => {
+    if (shown.current !== undefined && documents !== shown.current)
+      void qc.invalidateQueries({
+        queryKey: memoryKeys.all,
+        predicate: (q) => q.queryKey[1] !== memoryKeys.folders[1],
+      });
+    shown.current = documents;
+  }, [documents, qc]);
+  return folders;
+}
+
+export function useAddKeptFolder() {
+  return useMemoryMutation((body: Schemas["AddMemoryFolder"]) =>
+    unwrap(api.POST("/api/v1/memory/folders", { body })),
+  );
+}
+
+/** Looks at a folder now, also one that failed too many times. */
+export function useCheckKeptFolder() {
+  const qc = useQueryClient();
+  return useMemoryMutation(async (id: string) => {
+    const folder = await unwrap(api.POST("/api/v1/memory/folders/{id}/check", { params: { path: { id } } }));
+    // It is looked at in the background: what was found is there a moment later.
+    window.setTimeout(() => void qc.invalidateQueries({ queryKey: memoryKeys.folders }), 4_000);
+    return folder;
+  });
+}
+
+export function useRemoveKeptFolder() {
+  return useMemoryMutation(({ id, forget }: { id: string; forget: boolean }) =>
+    unwrap(api.DELETE("/api/v1/memory/folders/{id}", { params: { path: { id }, query: { forget } } })),
   );
 }
 
@@ -3099,6 +3178,22 @@ export function useDecideAutomationScript() {
       }
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: automationKeys.all }),
+  });
+}
+
+/** The answer to a change Bragnan proposes for an automation (ADR-0194). */
+export function useAnswerAutomationProposal() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, proposalId, accept }: { id: string; proposalId: string; accept: boolean }) =>
+      unwrap(
+        api.POST("/api/v1/automations/{id}/proposals/{proposal_id}", {
+          params: { path: { id, proposal_id: proposalId } },
+          body: { accept },
+        }),
+      ),
+    // Refused because it no longer applies: the list shows how it is now.
+    onSettled: () => qc.invalidateQueries({ queryKey: automationKeys.all }),
   });
 }
 
@@ -5704,6 +5799,134 @@ export function useStartCalendarOAuth() {
   return useMutation({
     mutationFn: (body: { provider: "google" | "microsoft"; label?: string; account_id?: string | null }) =>
       unwrap(api.POST("/api/v1/calendar/accounts/oauth", { body: { label: "", ...body } })),
+  });
+}
+
+// Goals the assistant keeps at (ADR-0193).
+
+const goalsKey = ["goals"] as const;
+
+/** The person's goals; followed while one of them goes on by itself. */
+export function useGoals() {
+  return useQuery({
+    queryKey: goalsKey,
+    queryFn: () => unwrap(api.GET("/api/v1/goals")),
+    refetchInterval: (q) =>
+      q.state.data?.goals.some((g) => ["waiting", "working", "checking"].includes(g.state)) ? 5_000 : false,
+  });
+}
+
+function useGoalMutation<T, R>(fn: (v: T) => Promise<R>) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: fn,
+    onSuccess: () => void qc.invalidateQueries({ queryKey: goalsKey }),
+  });
+}
+
+export function useCreateGoal() {
+  return useGoalMutation((body: Schemas["NewGoal"]) => unwrap(api.POST("/api/v1/goals", { body })));
+}
+
+export function useChangeGoal() {
+  return useGoalMutation(({ id, ...body }: { id: string } & Schemas["GoalChange"]) =>
+    unwrap(api.PATCH("/api/v1/goals/{id}", { params: { path: { id } }, body })),
+  );
+}
+
+/** Forgets a goal that is over. */
+export function useDeleteGoal() {
+  return useGoalMutation((id: string) =>
+    unwrap(api.DELETE("/api/v1/goals/{id}", { params: { path: { id } } })),
+  );
+}
+
+// Contacts (ADR-0192): the address books of a person, read only.
+
+export type ContactAccount = Schemas["ContactAccount"];
+export type ContactCard = Schemas["ContactCard"];
+
+const contactKeys = {
+  all: ["contacts"] as const,
+  accounts: ["contacts", "accounts"] as const,
+  found: (q: string) => ["contacts", "found", q] as const,
+};
+
+export function useContactAccounts() {
+  return useQuery({
+    queryKey: contactKeys.accounts,
+    queryFn: () => unwrap(api.GET("/api/v1/contacts/accounts")),
+  });
+}
+
+/** The contacts that match, or the first ones by name. */
+export function useContacts(q: string) {
+  return useQuery({
+    queryKey: contactKeys.found(q),
+    queryFn: () => unwrap(api.GET("/api/v1/contacts", { params: { query: { q } } })),
+    placeholderData: (previous) => previous,
+  });
+}
+
+function useContactMutation<T, R>(fn: (v: T) => Promise<R>) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: fn,
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: contactKeys.all });
+      void qc.invalidateQueries({ queryKey: ["oauth"] });
+    },
+  });
+}
+
+export function useCreateContactAccount() {
+  return useContactMutation((body: Schemas["NewContactAccount"]) =>
+    unwrap(api.POST("/api/v1/contacts/accounts", { body })),
+  );
+}
+
+/** A vCard file, as a new address book or in the place of an earlier file. */
+export function useImportContacts() {
+  return useContactMutation(({ file, account_id }: { file: File; account_id?: string }) =>
+    unwrap(
+      api.POST("/api/v1/contacts/file", {
+        params: { query: { label: file.name.replace(/\.(vcf|vcard)$/i, ""), account_id } },
+        body: file as unknown as number[],
+        bodySerializer: (b: unknown) => b as BodyInit,
+        headers: { "content-type": "text/vcard" },
+      }),
+    ),
+  );
+}
+
+export function useUpdateContactAccount() {
+  return useContactMutation((b: { id: string; label?: string; password?: string }) =>
+    unwrap(
+      api.PATCH("/api/v1/contacts/accounts/{id}", {
+        params: { path: { id: b.id } },
+        body: { label: b.label ?? null, password: b.password ?? null },
+      }),
+    ),
+  );
+}
+
+export function useSyncContactAccount() {
+  return useContactMutation((id: string) =>
+    unwrap(api.POST("/api/v1/contacts/accounts/{id}/sync", { params: { path: { id } } })),
+  );
+}
+
+export function useDeleteContactAccount() {
+  return useContactMutation((id: string) =>
+    unwrap(api.DELETE("/api/v1/contacts/accounts/{id}", { params: { path: { id } } })),
+  );
+}
+
+/** Starts a sign-in at Google or Microsoft for their contacts; the browser then goes there. */
+export function useStartContactsOAuth() {
+  return useMutation({
+    mutationFn: (body: { provider: "google" | "microsoft"; label?: string; account_id?: string | null }) =>
+      unwrap(api.POST("/api/v1/contacts/accounts/oauth", { body: { label: "", ...body } })),
   });
 }
 

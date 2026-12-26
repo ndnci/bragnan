@@ -25,12 +25,14 @@ pub mod builtin;
 pub mod calendar;
 pub mod code;
 pub mod computer;
+pub mod contacts;
 pub mod credentials;
 pub mod documents;
 pub mod drives;
 pub mod features;
 pub mod files;
 pub mod github;
+pub mod goals;
 pub mod instance_settings;
 pub mod mail;
 pub mod mcp;
@@ -992,6 +994,7 @@ impl Registry {
             .chain(memory::all())
             .chain(tables::all())
             .chain(tasks::all())
+            .chain(goals::all())
             .chain(automations::all())
             .chain(automation_changes::all())
             .chain(reminders::all())
@@ -1077,6 +1080,7 @@ mod tests {
                 + memory::all().len()
                 + tables::all().len()
                 + tasks::all().len()
+                + goals::all().len()
                 + automations::all().len()
                 + automation_changes::all().len()
                 + reminders::all().len()
@@ -1121,7 +1125,7 @@ mod tests {
         assert!(outside.contains(&calendar::LIST.to_owned()), "{outside:?}");
         assert_eq!(
             outside.len(),
-            Registry::builtin().outside_content_tools().len() + 1
+            Registry::builtin().outside_content_tools().len() + 2
         );
     }
 

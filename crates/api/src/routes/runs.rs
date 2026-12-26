@@ -409,6 +409,7 @@ pub async fn create(
             context_id: req.context_id,
             automation: None,
             task: None,
+            goal: None,
             attachments: req.attachments,
             shows_guides: req.shows_guides,
             model: req.model.map(|m| (m.provider_id, m.model)),

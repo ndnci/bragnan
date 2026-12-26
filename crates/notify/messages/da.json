@@ -106,6 +106,9 @@
   "skill_change_title": "En forbedring at gennemgå: {skill}",
   "skill_merge_title": "To færdigheder at flette: {skill}",
   "skill_retire_title": "En færdighed, der ikke længere bruges: {skill}",
+  "memory_tidy_title": "Din hukommelse blev gennemgået",
+  "memory_tidy_asked": "Venter på dit svar: {count}",
+  "memory_tidy_done": "Sat sammen, fordi de sagde det samme: {count}",
   "training_ready_title": "Træning afsluttet: {name}",
   "training_better": "Modellen klarer sig bedre end et gæt på rækker, den aldrig har set. Åbn den for at læse dens rapport og bruge den.",
   "training_unsure": "Med denne tabel kan det ikke siges, at modellen klarer sig bedre end et gæt. Dens rapport forklarer hvorfor.",
@@ -131,6 +134,9 @@
   "mcp_body": "Din assistent foreslår at oprette forbindelse. Læs hvor det er og hvorfor, og opret derefter forbindelse eller afvis.",
   "script_title": "{name}: et program venter på din godkendelse",
   "script_body": "Læs det i Automatiseringer, med de sider, det kan nå, og godkend det derefter eller ej.",
+  "automation_proposal_title": "{name}: en ændring er foreslået",
+  "automation_list_gone": "Listen, hvor den placerer sine opgaver, blev slettet, så den fejler hver gang. Dens opgaver kan i stedet gå til din indbakke.",
+  "nothing_new": "Intet nyt.",
   "views": {
     "yes": "Ja",
     "no": "Nej",
@@ -300,5 +306,15 @@
     "worked": "At læse: {title}",
     "unfinished": "Ikke færdig: {title}",
     "unfinished_body": "Noget stoppede mig før slutningen. Åbn opgaven for at se, hvad der skete, eller for at få mig til at prøve igen."
+  },
+  "goal": {
+    "begin": "Arbejd mod dette mål: {goal}",
+    "go_on": "Fortsæt mod dette mål (tur {turn} af {turns}): {goal}",
+    "when": "Det er nået når: {when}",
+    "reached": "Mål nået: {goal}",
+    "paused": "Mål sat på pause: {goal}",
+    "turns": "Alle dets ture er brugt op. Åbn målet for at give det flere.",
+    "failed": "Noget gik galt, så jeg stoppede der. Åbn målet for at se hvad der skete, eller for at få mig til at fortsætte.",
+    "see": "Åbn dets samtale for at se resultatet."
   }
 }

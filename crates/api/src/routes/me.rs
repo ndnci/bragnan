@@ -110,6 +110,10 @@ pub struct PreferencesDto {
     pub corrections_drafts: bool,
     /// The tasks left to the assistant are begun by it (ADR-0163).
     pub tasks_alone: bool,
+    /// The assistant proposes better automations and repairs programs that fail (ADR-0194).
+    pub automation_care: bool,
+    /// What the assistant does when it tidies their memory (ADR-0191): `propose`, `apply` or `off`.
+    pub memory_tidy: String,
     /// The rows of the avatar's menu that also have a button in the bar at the top: a place of the menu
     /// (`files`, `tasks`…), `theme`, `logout`, or `workspace:<id>`.
     pub header: Vec<String>,
@@ -206,6 +210,8 @@ impl From<Me> for MeDto {
                     corrections_notifications: m.user.preferences.corrections_notifications,
                     corrections_drafts: m.user.preferences.corrections_drafts,
                     tasks_alone: m.user.preferences.tasks_alone,
+                    automation_care: m.user.preferences.automation_care,
+                    memory_tidy: m.user.preferences.memory_tidy,
                     header: m.user.preferences.header,
                 },
                 avatar,
@@ -318,6 +324,8 @@ pub struct UpdatePreferencesRequest {
     pub corrections_notifications: Option<bool>,
     pub corrections_drafts: Option<bool>,
     pub tasks_alone: Option<bool>,
+    pub automation_care: Option<bool>,
+    pub memory_tidy: Option<String>,
     /// The whole list, empty for none.
     pub header: Option<Vec<String>>,
 }
@@ -361,6 +369,8 @@ pub async fn update_me(
                 corrections_notifications: p.corrections_notifications,
                 corrections_drafts: p.corrections_drafts,
                 tasks_alone: p.tasks_alone,
+                automation_care: p.automation_care,
+                memory_tidy: p.memory_tidy,
                 header: p.header,
             }),
         },

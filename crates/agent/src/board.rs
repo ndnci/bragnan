@@ -28,8 +28,10 @@ const MAX_REQUESTS: i64 = 200;
 
 /// The topic of a request, or its conversation until it is filed (always, in private mode).
 pub(crate) const CARD: &str = "coalesce(r.context_id, r.conversation_id)";
-/// What the person asked themselves: not helpers, automations or other apps.
-pub(crate) const ASKED: &str = "r.parent_run_id IS NULL AND r.trigger IN ('user', 'channel', 'request')";
+/// What the person asked themselves, and what went on from there towards their goal: not helpers, automations or
+/// other apps.
+pub(crate) const ASKED: &str =
+    "r.parent_run_id IS NULL AND r.trigger IN ('user', 'channel', 'request', 'goal')";
 pub(crate) const LIVE: &str = "r.status IN ('queued', 'running', 'waiting_user', 'paused')";
 
 /// Where a card is at.

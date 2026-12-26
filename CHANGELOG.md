@@ -10,6 +10,41 @@ its Conventional Commits.
 - **Every message box has a mark**: a triangle for what needs care or went wrong, a tick for what went well, an "i" for the rest. Until now, about 150 of
   them had only their colour, which says nothing to people who do not tell colours apart.
 
+### Your documents, always up to date
+- **Choose a folder of your drive, and Bragnan keeps its documents in its memory.** Google Drive, OneDrive, Dropbox, Nextcloud, WebDAV or S3: ask
+  about a contract without saying where it is. What changes is read again, what you delete is forgotten a day later, and your files are never
+  touched. In **Memory → Documents**. An administrator turns it off in **Administration → Features**.
+  ([Folders kept in the memory](https://github.com/ndnci/bragnan/blob/main/docs/operations/drives.md#folders-kept-in-the-memory))
+
+### A memory that stays tidy
+- **Once a week, Bragnan looks over what it remembers of you.** Memories that say the same are proposed as one, two that contradict each other are
+  put to you, and what is over is proposed to be forgotten. You answer at the top of **Memory**, and can take apart what was put together for 30
+  days. In **My Bragnan → Assistant**, let it put together by itself what says the same, or turn it off. Nothing is ever forgotten without you.
+  ([Tidying the memory](https://github.com/ndnci/bragnan/blob/main/docs/guide/memory-tidying.md))
+
+### Your address book
+- **Bragnan finds the address or the number of the people you name.** Connect your contacts in **My Bragnan → Contacts**: Google, Outlook,
+  iCloud, Fastmail, Nextcloud or another CardDAV server, or the file that your phone exports. "Write to Zoé that I will be late" is then
+  enough. It only reads, for you alone, and an email still waits for your approval. In the terminal: `bragnan contacts <name>`. An
+  administrator turns it off in **Administration → Features**. ([Contacts](https://github.com/ndnci/bragnan/blob/main/docs/guide/contacts.md))
+
+### Goals it keeps at
+- **Give Bragnan a goal, and it goes on by itself until it is reached.** "Keep going until the table has ten bikes": it works turn after turn
+  in the conversation, and a short check after each one says whether the goal is reached. You are told when it is, or when you are needed.
+  It has 10 turns unless you say otherwise, stays within your budget, and still asks for your agreement when it should. See and hold your
+  goals in **Tasks → Goals**, under their answers, or with `bragnan goals` in the terminal. An administrator turns it off in **Administration →
+  Features**. ([Goals](https://github.com/ndnci/bragnan/blob/main/docs/guide/goals.md))
+
+### Automations that improve
+- **Tell me only when something is new.** An automation can compare with what it told you last time and leave you alone when nothing
+  changed. Turn it on under its request, or say "only tell me when it changes".
+- **When I write certain words.** "When I speak of the visa, remind me of the photos": an automation can wait for words you write to
+  Bragnan. Nothing is spent until you write one.
+- **Bragnan proposes better automations, and repairs those that fail.** After a few runs it may propose to run less often or to ask more clearly;
+  when a program keeps failing, it writes a corrected version that reaches the same sites. Nothing changes before you accept, in
+  **Automations** or with `bragnan automations` in the terminal. Turn it off in **My Bragnan → Assistant**, or for everyone in
+  **Administration → Features**. ([Automations](https://github.com/ndnci/bragnan/blob/main/docs/operations/automations.md#automations-that-improve))
+
 ## 0.15.0 — 2026-12-26
 
 ### On your phone

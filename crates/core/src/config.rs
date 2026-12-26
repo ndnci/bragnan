@@ -441,6 +441,9 @@ pub struct Config {
     /// outside production.
     pub calendar_google_api: String,
     pub calendar_graph_api: String,
+    /// The Google People API, for contacts (`BRAGNAN_CONTACTS_GOOGLE_API_URL`, default
+    /// `https://people.googleapis.com`), under the same rule.
+    pub contacts_google_api: String,
     /// The instance's Telegram bot; off when `BRAGNAN_TELEGRAM_BOT_TOKEN` is unset.
     pub telegram: Option<TelegramConfig>,
     /// WhatsApp through the Cloud API; off when `BRAGNAN_WHATSAPP_PHONE_NUMBER_ID` is unset.
@@ -1700,6 +1703,12 @@ impl Config {
             "https://graph.microsoft.com",
             mode,
         )?;
+        let contacts_google_api = api_url_from(
+            &get,
+            "BRAGNAN_CONTACTS_GOOGLE_API_URL",
+            "https://people.googleapis.com",
+            mode,
+        )?;
         let telegram = telegram_from(&get, mode)?;
         let whatsapp = whatsapp_from(&get, mode)?;
         let discord = discord_from(&get, mode)?;
@@ -1944,6 +1953,7 @@ impl Config {
             calendar_private,
             calendar_google_api,
             calendar_graph_api,
+            contacts_google_api,
             oauth_google,
             oauth_microsoft,
             oauth_dropbox,
@@ -4378,6 +4388,7 @@ mod tests {
         let c = cfg(&base).unwrap_or_else(|e| panic!("{e}"));
         assert_eq!(c.calendar_google_api, "https://www.googleapis.com");
         assert_eq!(c.calendar_graph_api, "https://graph.microsoft.com");
+        assert_eq!(c.contacts_google_api, "https://people.googleapis.com");
         assert!(c.calendar_private.is_empty());
         let with = |k: &'static str, v: &'static str| {
             let mut pairs = base.to_vec();

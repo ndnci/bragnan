@@ -856,6 +856,15 @@ pub const UNITS: &[Unit] = &[
         &[switch("BRAGNAN_FEATURE_READ_SCANS", "on")],
     ),
     feature(
+        "feature_kept_folders",
+        &[switch("BRAGNAN_FEATURE_KEPT_FOLDERS", "on")],
+    ),
+    feature(
+        "feature_memory_tidy",
+        &[switch("BRAGNAN_FEATURE_MEMORY_TIDY", "on")],
+    ),
+    feature("feature_contacts", &[switch("BRAGNAN_FEATURE_CONTACTS", "on")]),
+    feature(
         "feature_office_files",
         &[switch("BRAGNAN_FEATURE_OFFICE_FILES", "on")],
     ),
@@ -872,6 +881,11 @@ pub const UNITS: &[Unit] = &[
         "feature_tasks_alone",
         &[switch("BRAGNAN_FEATURE_TASKS_ALONE", "on")],
     ),
+    feature(
+        "feature_automation_care",
+        &[switch("BRAGNAN_FEATURE_AUTOMATION_CARE", "on")],
+    ),
+    feature("feature_goals", &[switch("BRAGNAN_FEATURE_GOALS", "on")]),
     feature(
         "feature_mcp_screens",
         &[switch("BRAGNAN_FEATURE_MCP_SCREENS", "on")],

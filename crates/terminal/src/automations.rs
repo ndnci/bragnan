@@ -1,5 +1,5 @@
-//! The automations, from a terminal: what they do, their last runs, their pause, the programs that wait for an answer, and
-//! asking Bragnan to repair or change one (ADR-0187).
+//! The automations, from a terminal: what they do, their last runs, their pause, what waits for the person (a change
+//! Bragnan proposes, ADR-0194, or a program to approve, ADR-0066), and asking Bragnan to repair or change one (ADR-0187).
 
 use anyhow::{Context, Result, ensure};
 use serde_json::{Value, json};
@@ -15,9 +15,14 @@ const PATH: &str = "/api/v1/automations";
 /// What is asked when nothing is said.
 const REPAIR: &str = "Repair this automation: find out why its last run failed, and correct it.";
 
+/// What waits for the person, or how it is.
 fn state(a: &Value) -> &'static str {
-    if a["script_pending"] == true {
+    if a["proposal"].is_object() {
+        "proposes a change"
+    } else if a["script_pending"] == true {
         "program to approve"
+    } else if a["gave_up"] == true && text(a, "status") != "active" {
+        "paused: it kept failing"
     } else if text(a, "status") == "active" {
         "on"
     } else {
@@ -28,9 +33,50 @@ fn state(a: &Value) -> &'static str {
 fn when(a: &Value) -> String {
     match text(a, "trigger") {
         "schedule" => format!("{} ({})", text(a, "schedule"), text(a, "timezone")),
-        "event" => format!("on {}", text(a, "event_kind")),
+        "event" => match text(a, "event_kind") {
+            "words.said" => {
+                let words = rows(&a["event_filter"]["words"]);
+                let words: Vec<&str> = words.iter().filter_map(Value::as_str).collect();
+                format!("when you write: {}", words.join(", "))
+            }
+            kind => format!("on {kind}"),
+        },
         "once" => text(a, "run_at").to_owned(),
         other => other.to_owned(),
+    }
+}
+
+/// One line for each part that changes.
+fn changes(p: &Value) -> Vec<String> {
+    let shown = |v: &Value| match v {
+        Value::Bool(true) => "yes".to_owned(),
+        Value::Bool(false) => "no".to_owned(),
+        Value::Null => "not set".to_owned(),
+        v => clean(v.as_str().unwrap_or_default()),
+    };
+    [
+        ("prompt", "Request"),
+        ("only_new", "Only when something is new"),
+        ("schedule", "When"),
+        ("inbox", "Its tasks go to your inbox"),
+    ]
+    .iter()
+    .filter(|(key, _)| !p["after"][*key].is_null())
+    .map(|(key, name)| {
+        let (before, after) = (shown(&p["before"][*key]), shown(&p["after"][*key]));
+        match *key {
+            "prompt" => format!("{name}, now:\n  {before}\n{name}, proposed:\n  {after}"),
+            _ => format!("{name}: {before} → {after}"),
+        }
+    })
+    .collect()
+}
+
+fn why(p: &Value) -> String {
+    match (p["reason"].as_str(), text(p, "why")) {
+        (Some(said), _) => clean(said),
+        (None, "list_gone") => "The list where it puts its tasks was deleted, so it fails each time.".into(),
+        _ => String::new(),
     }
 }
 
@@ -106,11 +152,22 @@ pub async fn show(client: &mut Client, said: &str, out: Out) -> Result<()> {
     if a["script_always"] == true {
         lines.push("New versions of its program run without asking, within the one that runs.".to_owned());
     }
+    if a["action_config"]["only_new"] == true {
+        lines.push("You hear of it only when something is new.".to_owned());
+    }
     let runs = client.get(&path_of(&a, "/runs?limit=5")).await?;
     lines.extend(rows(&runs).iter().map(|r| format!("  {}", ran(r))));
     if rows(&runs).first().is_some_and(|r| text(r, "status") == "failed") {
         lines.push(format!(
             "\nThe last run failed. bragnan automations ask {} asks Bragnan to repair it.",
+            tail(text(&a, "id"))
+        ));
+    }
+    if a["proposal"].is_object() {
+        lines.push(format!("\nBragnan proposes a change. {}", why(&a["proposal"])));
+        lines.extend(changes(&a["proposal"]));
+        lines.push(format!(
+            "\nbragnan automations approve {0}, or decline {0}",
             tail(text(&a, "id"))
         ));
     }
@@ -170,14 +227,37 @@ fn may(v: &Value) -> Vec<String> {
     lines.iter().map(|l| clean(l)).collect()
 }
 
-/// Answers the version of the program that waits, once it was shown whole.
+/// Answers the change Bragnan proposes, once each part of it was shown.
+async fn answer_change(client: &mut Client, a: &Value, accept: bool, yes: bool, out: Out) -> Result<()> {
+    let p = &a["proposal"];
+    if accept && !yes {
+        eprintln!("{}\n\n{}\n", why(p), changes(p).join("\n"));
+        if !ask::sure("Accept this change?")? {
+            return Ok(());
+        }
+    }
+    let path = path_of(a, &format!("/proposals/{}", part(text(p, "id"))));
+    let now = client.post(&path, &json!({ "accept": accept })).await?;
+    let said = if accept {
+        "Accepted."
+    } else {
+        "Declined: it stays as it was."
+    };
+    out.done(&now, said);
+    Ok(())
+}
+
+/// Answers what waits: the change Bragnan proposes, or the version of the program, once it was shown whole.
 pub async fn answer(client: &mut Client, said: &str, how: Answer, yes: bool, out: Out) -> Result<()> {
     let a = one(client, said).await?;
+    if a["proposal"].is_object() && how != Answer::Always {
+        return answer_change(client, &a, how == Answer::Once, yes, out).await;
+    }
     let versions = client.get(&path_of(&a, "/script")).await?;
     let v = rows(&versions)
         .iter()
         .find(|v| text(v, "status") == "pending")
-        .with_context(|| format!("no program of “{}” waits for you", clean(text(&a, "name"))))?;
+        .with_context(|| format!("nothing waits for you in “{}”", clean(text(&a, "name"))))?;
     let path = path_of(&a, &format!("/script/{}", part(text(v, "id"))));
     if how == Answer::No {
         let now = client.post(&format!("{path}/reject"), &json!({})).await?;
@@ -186,6 +266,9 @@ pub async fn answer(client: &mut Client, said: &str, how: Answer, yes: bool, out
     }
     if !yes {
         let shown: Vec<String> = text(v, "code").lines().map(clean).collect();
+        if let Some(why) = v["reason"].as_str() {
+            eprintln!("{}\n", clean(why));
+        }
         eprintln!("{}\n\n{}\n", clean(text(v, "summary")), may(v).join("\n"));
         eprintln!("{}\n", shown.join("\n"));
         let question = match how {
@@ -259,6 +342,29 @@ mod tests {
         assert_eq!((state(&a), when(&a).as_str()), ("paused", "on table.row_added"));
         let r = json!({ "scheduled_for": "2027-01-04T07:00:00Z", "status": "failed", "error_code": "no_provider" });
         assert_eq!(ran(&r), "2027-01-04T07:00:00Z failed (no_provider)");
+    }
+
+    #[test]
+    fn an_automation_says_what_waits_for_the_person() {
+        let p = json!({
+            "why": "better", "reason": "It says the same each day.",
+            "before": { "only_new": false, "schedule": "0 * * * *" },
+            "after": { "only_new": true, "schedule": "0 8 * * *" }
+        });
+        assert_eq!(
+            changes(&p),
+            [
+                "Only when something is new: no → yes",
+                "When: 0 * * * * → 0 8 * * *"
+            ]
+        );
+        assert_eq!(why(&p), "It says the same each day.");
+        let a = json!({ "status": "active", "proposal": p, "trigger": "event", "event_kind": "words.said",
+                        "event_filter": { "words": ["visa", "passport"] } });
+        assert_eq!(state(&a), "proposes a change");
+        assert_eq!(when(&a), "when you write: visa, passport");
+        let a = json!({ "status": "paused", "proposal": null, "gave_up": true });
+        assert_eq!(state(&a), "paused: it kept failing");
     }
 
     #[test]

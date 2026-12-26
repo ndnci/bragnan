@@ -224,6 +224,8 @@ pub struct StartRun {
     pub automation: Option<(Uuid, Uuid)>,
     /// A task left to the assistant, which it does by itself (ADR-0163).
     pub task: Option<Uuid>,
+    /// A turn of a goal the assistant keeps at (ADR-0193).
+    pub goal: Option<Uuid>,
     /// Files (from Files) attached to the message, in order. At most [`MAX_ATTACHMENTS`].
     pub attachments: Vec<Uuid>,
     /// The screen it was written on can show a guide (`show_in_app`).
@@ -529,11 +531,12 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
     .bind(conversation_id)
     .bind(message_id)
     .bind(topic)
-    .bind(match (&input.handed, input.automation, &input.task) {
+    .bind(match (&input.handed, input.automation, &input.task, &input.goal) {
         (Some(_), ..) => crate::together::TRIGGER,
-        (None, Some(_), _) => "automation",
-        (None, None, Some(_)) => crate::alone::TRIGGER,
-        (None, None, None) => "user",
+        (None, Some(_), ..) => "automation",
+        (None, None, Some(_), _) => crate::alone::TRIGGER,
+        (None, None, None, Some(_)) => crate::goals::TRIGGER,
+        (None, None, None, None) => "user",
     })
     .bind(input.automation.map(|a| a.0))
     .bind(input.automation.map(|a| a.1))
@@ -587,6 +590,14 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
     }
     if let Some(task) = input.task {
         crate::alone::begun(&mut tx, scope, task, run_id).await?;
+    }
+    if let Some(goal) = input.goal {
+        crate::goals::begun(&mut tx, scope, goal, run_id).await?;
+    }
+    // Their own words may start an automation (ADR-0194).
+    let theirs = input.automation.is_none() && input.task.is_none() && input.goal.is_none();
+    if theirs && private.is_none() {
+        crate::automation_care::said(&mut tx, scope, run_id, text).await?;
     }
     let message = sqlx::query_as::<_, Message>(sqlx::AssertSqlSafe(format!(
         "UPDATE messages SET run_id = $2 WHERE id = $1 RETURNING {MESSAGE_COLUMNS}"
@@ -649,7 +660,8 @@ enum Chosen {
 /// refused; a kept choice refused by the space only does not apply there; a kept choice that can
 /// no longer be used at all is cleared, and the message is refused saying so.
 async fn choose(tx: &mut Tx, input: &StartRun, own_workspace: Uuid) -> Result<Chosen, Error> {
-    let kept = if input.model.is_none() && input.automation.is_none() && input.task.is_none() {
+    let theirs = input.automation.is_none() && input.task.is_none() && input.goal.is_none();
+    let kept = if input.model.is_none() && theirs {
         model_choice::kept(tx).await?
     } else {
         None
@@ -1866,11 +1878,12 @@ pub async fn cancel(db: &Db, scope: Scope, id: Uuid) -> Result<Run, Error> {
 }
 
 /// The requests that `agent.run` jobs work on; the others end with the job or the call that made them.
-pub(crate) const RUN_BY_JOB: [&str; 5] = [
+pub(crate) const RUN_BY_JOB: [&str; 6] = [
     "user",
     "channel",
     "automation",
     crate::alone::TRIGGER,
+    crate::goals::TRIGGER,
     crate::together::TRIGGER,
 ];
 
@@ -2146,6 +2159,10 @@ pub async fn last_answer(db: &Db, scope: Scope, id: Uuid) -> Result<Option<Strin
 /// Worker: stores the agent's reply and emits `message.created`.
 pub async fn add_agent_message(db: &Db, scope: Scope, run: &Run, content: &str) -> Result<Message, Error> {
     let mut tx = db.scoped(scope).await?;
+    let content = match run.trigger == "automation" {
+        true => crate::automation_care::answered(&mut tx, run.id, content).await?,
+        false => content.to_owned(),
+    };
     let message = sqlx::query_as::<_, Message>(sqlx::AssertSqlSafe(format!(
         "INSERT INTO messages (id, tenant_id, conversation_id, user_id, role, content, run_id, context_id, ephemeral)
          SELECT $1, $2, $3, $4, 'agent', $5, $6, r.context_id,
@@ -2157,7 +2174,7 @@ pub async fn add_agent_message(db: &Db, scope: Scope, run: &Run, content: &str) 
     .bind(scope.tenant_id)
     .bind(run.conversation_id)
     .bind(scope.user_id)
-    .bind(content)
+    .bind(&content)
     .bind(run.id)
     .fetch_one(&mut *tx)
     .await

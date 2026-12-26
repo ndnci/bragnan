@@ -174,6 +174,8 @@ async fn team() -> Team {
         "BRAGNAN_PUBLIC_URL" => Some("http://localhost:3000".into()),
         "DATABASE_URL" => Some("postgres://unused".into()),
         "BRAGNAN_STORAGE_DIR" => Some(storage.to_string_lossy().into_owned()),
+        // One story calls every route, many times.
+        "BRAGNAN_API_RATE_LIMIT" => Some("0".into()),
         _ => None,
     })
     .expect("config");
@@ -1026,7 +1028,8 @@ async fn sweep(who: &Person, ids: &[String], mark: &str) -> (usize, Vec<String>)
                 who.send("GET", &uri, Value::Null),
             )
             .await;
-            let Ok((_, body)) = res else { continue };
+            let Ok((status, body)) = res else { continue };
+            assert_ne!(status, StatusCode::TOO_MANY_REQUESTS, "{uri} was not read");
             tried += 1;
             if body.to_string().contains(mark) {
                 shown.push(uri);

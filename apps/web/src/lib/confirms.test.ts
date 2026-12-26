@@ -36,6 +36,10 @@ const AT_ONCE: Record<string, [number, string]> = {
   "components/panels/files/Rows.tsx": [2, "takes a file or a folder out of the trash"],
   "components/panels/localModels/Download.tsx": [1, "asked by the button; puts a failed download away"],
   "components/panels/localModels/Installed.tsx": [1, "its own window asks first"],
+  "components/panels/memory/KeptFolders.tsx": [
+    1,
+    "its own window asks first, with what to do with its documents",
+  ],
   "components/panels/memory/Knowledge.tsx": [1, "its own window asks first"],
   "components/panels/memory/Memories.tsx": [1, "its own window asks first, with words to type"],
   "components/panels/options/OptionForm.tsx": [1, "its own window asks first, with the password"],

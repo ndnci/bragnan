@@ -117,5 +117,12 @@ export const CORRECTION_KINDS = ["topics", "files", "tasks", "drafts", "approval
 export type CorrectionKind = (typeof CORRECTION_KINDS)[number];
 export const useLearnsFrom = (kind: CorrectionKind) => usePreference(`corrections_${kind}`, true);
 
+/** What Bragnan does when it looks over the memory (ADR-0191). */
+export const MEMORY_TIDY = ["propose", "apply", "off"] as const;
+export const useMemoryTidy = () => usePreference("memory_tidy", "propose");
+
+/** Whether Bragnan proposes better automations and repairs their programs (ADR-0194). */
+export const useAutomationCare = () => usePreference("automation_care", true);
+
 /** Whether Bragnan begins by itself the tasks the person leaves to it (ADR-0163). */
 export const useTasksAlone = () => usePreference("tasks_alone", true);

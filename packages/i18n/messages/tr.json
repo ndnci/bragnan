@@ -329,6 +329,7 @@
       "outgoing": "Giden e-posta",
       "server": "Sunucu",
       "calendars": "Takvimler",
+      "contacts": "Kişiler",
       "drives": "Çevrimiçi depolama",
       "members": "Üyeler",
       "subscription": "Abonelik",
@@ -1576,6 +1577,8 @@
       "mismatch": "Bu eşleşmiyor.",
       "count": "Yanlış öğe sayısı.",
       "taken": "Bu ad zaten kullanılıyor.",
+      "folder_kept": "Bu klasör zaten güncel tutuluyor.",
+      "folders_full": "Zaten {$keptFolders} klasörü güncel tutuyorsunuz. Önce birini kaldırın.",
       "not_member": "Bu kişi çalışma alanının bir üyesi değil.",
       "cycle": "Bu, görevlerin birbirini beklemesine neden olur.",
       "loop": "Bir görev kendi içinde olamaz.",
@@ -1682,6 +1685,7 @@
       "rejected": "Posta sunucusu bu mesajı reddetti.",
       "not_image": "Bir PNG, JPEG veya WebP resmi seçin.",
       "not_calendar": "Bu adreste takvim bulunamadı.",
+      "not_contacts": "Orada hiçbir kişi bulunamadı.",
       "not_found": "Bu adreste hiçbir şey bulunamadı.",
       "admin_only": "Bunu yalnızca bir yönetici yapabilir.",
       "unsupported_folder": "Bu sürücü bunu bir klasörle yapamaz.",
@@ -1951,6 +1955,12 @@
         "name_new": "Yeni ad",
         "title_new": "Yeni başlık",
         "text_new": "Yeni metin",
+        "words_now": "Şimdi başlatan kelimeler",
+        "words_new": "Başlatan yeni kelimeler",
+        "only_new_on": "Yalnızca yeni bir şey olduğunda söylenir",
+        "only_new_off": "Her seferinde söylenir",
+        "once_a_day_on": "Günde en fazla bir kez",
+        "once_a_day_off": "Kelimeler her söylendiğinde",
         "browser": "Tarayıcı",
         "site": "Site",
         "page_to_open": "Açılacak sayfa",
@@ -2764,6 +2774,97 @@
         "internal": "Bu belge okunurken bir şeyler ters gitti. Tekrar deneyin."
       }
     },
+    "folders": {
+      "title": "Güncel tutulan klasörler",
+      "intro": "Çevrimiçi depolamalarınızdan bir klasör seçin: belgeleri ve içindeki alt klasörlerin belgeleri, arama ve alıntı yapmak için Bragnan'ın belleğine alınır. Bragnan her {$keptHours} saatte bir tekrar bakar: değişenleri okur ve bir gün sonra klasörden çıkanları unutur. Dosyalarınız asla değiştirilmez.",
+      "add": "Bir klasör seçin",
+      "off": "Bir yönetici bunu kapattı: klasörlere artık bakılmıyor. Okunanlar bellekte kalır.",
+      "none": "Henüz klasör yok.",
+      "states": {
+        "ready": "Güncel",
+        "reading": "Okunuyor…",
+        "trying": "Daha sonra tekrar denendi",
+        "paused": "Bekliyor",
+        "stopped": "Vazgeçildi"
+      },
+      "statesInfo": {
+        "ready": "Okunabilecek her şey bellekte.",
+        "reading": "Belgeler birkaç dakikada bir, birkaç tane olacak şekilde okunuyor.",
+        "trying": "Son bakış başarısız oldu. Bragnan kendi kendine, giderek daha geç saatlerde tekrar dener.",
+        "paused": "Şimdilik belleğinize yeni bir şey girmediği için klasör bekliyor.",
+        "stopped": "Çok fazla başarısız oldu. Bragnan yalnızca “Şimdi kontrol et”e bastığınızda tekrar bakar."
+      },
+      "documents": "{count, plural, =0 {belge yok} one {# belge} other {# belge}}",
+      "skipped": "{count, plural, one {# okunmadı} other {# okunmadı}}",
+      "waiting": "{count, plural, one {# okunacak} other {# okunacak}}",
+      "seen": "{date} kontrol edildi",
+      "why": {
+        "needs_sign_in": "Çevrimiçi depolama sizden tekrar oturum açmanızı istiyor.",
+        "not_found": "Bu klasör veya çevrimiçi depolaması artık mevcut değil.",
+        "unreachable": "Çevrimiçi depolama yanıt vermiyor.",
+        "forgetting": "Belleğinizde “Şimdilik hiçbir şey hatırlama” açık.",
+        "failed": "Çevrimiçi depolama reddetti veya Bragnan'ın anlamadığı bir şey yanıtladı."
+      },
+      "openDrives": "Çevrimiçi depolamalarınızı açın",
+      "truncated": "Bu klasör, Bragnan'ın tuttuğundan daha fazlasını içeriyor: en fazla {$keptDocuments} belge ve {$keptMb} MB. Bunun yerine sizin için önemli olan içindeki klasörleri seçin.",
+      "check": "Şimdi kontrol et",
+      "checking": "Bragnan şu anda ona bakıyor.",
+      "remove": "Kaldır",
+      "removeTitle": "Bir klasörü kaldır",
+      "removeIntro": "Bragnan artık “{name}” klasörüne bakmıyor. Çevrimiçi depolamanızda hiçbir şey değişmez.",
+      "forget": "Belgelerini de unut",
+      "forgetHint": "Aksi takdirde, bugün olduğu gibi bellekte kalırlar ve yine de tek tek unutabilirsiniz.",
+      "removed": "Klasör kaldırıldı.",
+      "addTitle": "Bir klasör seçin",
+      "addIntro": "İstediğiniz klasörü açın, ardından güncel tutun. PDF, Word, Excel, PowerPoint, metin, web sayfaları ve e-postalar okunur; resimler, sesler ve videolar okunmaz.",
+      "noDrive": "Önce bir çevrimiçi depolama bağlayın: Google Drive, OneDrive, Dropbox, WebDAV, Nextcloud veya S3 depolama.",
+      "drive": "Çevrimiçi depolama",
+      "noFolderInside": "Bu klasörün içinde klasör yok.",
+      "filesHere": "{count, plural, =0 {Bu klasörde doğrudan dosya yok.} one {Bu klasörde doğrudan # dosya var.} other {Bu klasörde doğrudan # dosya var.}}",
+      "topic": "Konu",
+      "topicHint": "Belgeleri bu konu altında dosyalanır.",
+      "noTopic": "Yok",
+      "wholeDrive": "Çevrimiçi depolamanın en üstündesiniz: içindeki her şey okunur. Genellikle bir klasör daha iyi bir seçimdir.",
+      "already": "Bu klasör zaten güncel tutuluyor.",
+      "keep": "“{name}” klasörünü güncel tut",
+      "added": "Belgeleri birkaç dakika içinde bellekte olacak."
+    },
+    "tidy": {
+      "title": "Düzenleyin",
+      "intro": "Bragnan sizinle ilgili hatırladıklarına baktı. Siz cevap verene kadar hiçbir şey değişmez.",
+      "introDone": "Bragnan'ın son zamanlarda bir araya getirdikleri. {$tidyUndoDays} gün boyunca ayırabilirsiniz.",
+      "look": "Şimdi bakın",
+      "looking": "Bragnan belleğinize bakıyor. Bu bir dakika sürer.",
+      "nothing": "Düzenlenecek bir şey yok.",
+      "same": "Bunlar aynı şeyi söylüyor",
+      "past": "Bu bitti",
+      "unsure": "Bragnan emin değildi ve bu hiçbir işe yaramadı",
+      "asOne": "Tek olarak tutuldu",
+      "merge": "Birleştirin",
+      "apart": "Ayrı bırakın",
+      "forget": "Unutun",
+      "keep": "Tutun",
+      "merged": "Birleştirildi.",
+      "forgotten": "Unutuldu.",
+      "kept": "Olduğu gibi bırakıldı.",
+      "done": "Birleştirildi",
+      "doneByItself": "Bragnan tarafından birleştirildi",
+      "doneInfo": "Bu anılar bir oldu. Öncekiler onun arkasında tutuluyor.",
+      "undo": "Ayırın",
+      "undone": "Her anı eski haline döndü."
+    },
+    "tidySetting": {
+      "title": "Belleğinizi düzenleme",
+      "about": "Haftada bir, Bragnan sizinle ilgili hatırladıklarına bakar: iki kez aynı şeyi söyleyenler, kendisiyle çelişenler, bitmiş olanlar. Bunu belleğinizin en üstünde bulursunuz. Siz olmadan hiçbir şey asla unutulmaz.",
+      "label": "Anılar aynı şeyi söylediğinde",
+      "value_propose": "Bana sorun",
+      "value_apply": "Onları birleştirin",
+      "value_off": "Asla bakmayın",
+      "hint_propose": "Her öneriyi yanıtlarsınız ve önce metni değiştirebilirsiniz.",
+      "hint_apply": "Bragnan yapar ve size söyler. {$tidyUndoDays} gün boyunca onları ayırabilirsiniz. Bir belgeden gelenler yine size sorar.",
+      "hint_off": "Belleğinize bakılmaz.",
+      "open": "Belleğimi gör"
+    },
     "notes": {
       "title": "Not yaz",
       "intro": "Not küçük bir belgedir: Bragnan arayıp alıntı yapabilir.",
@@ -3006,6 +3107,13 @@
     "help": "Bir seferde bir tane ve en fazla 24 saatte {$tasksAloneADay} tane. Her biri modelinize bir istektir ve bütçenizden sayılır; onayınızı gerektirenler size sorar. Kapalıyken, yalnızca “Bragnan İçin” olarak işaretlenirler.",
     "open": "Görevlerimi görün"
   },
+  "automationCare": {
+    "title": "Gelişen Otomasyonlar",
+    "about": "Bragnan, otomasyonlarınızın size ne kazandırdığına bakar. Birkaç çalıştırmadan sonra size yalnızca yeni olanı söylemeyi, daha seyrek çalıştırmayı veya daha net sormayı önerebilir. Bir program başarısız olmaya devam ederse, düzeltilmiş bir sürümünü yazar.",
+    "label": "Daha iyi otomasyonlar öner ve başarısız olanları onar",
+    "help": "{$automationAnswers} yanıttan veya art arda {$automationFailures} başarısızlıktan sonra. Siz kabul edene kadar hiçbir şey değişmez. Her bakış, modelinize yapılan kısa bir istektir ve bütçenizden sayılır.",
+    "open": "Otomasyonlarımı gör"
+  },
   "tasks": {
     "place": "Göster",
     "search": "Ara",
@@ -3013,7 +3121,8 @@
     "views": {
       "list": "Liste",
       "board": "Pano",
-      "calendar": "Takvim"
+      "calendar": "Takvim",
+      "goals": "Hedefler"
     },
     "places": {
       "all": "Tüm görevler",
@@ -3802,6 +3911,71 @@
     "lastColumn": "Bir sütun her zaman kalır.",
     "linkedGone": "Bu satırların bulunduğu tablo artık mevcut değil."
   },
+  "goals": {
+    "title": "Hedefler",
+    "one": "Bu yanıtın hedefi",
+    "intro": "Ulaşmak istediğinizi söyleyin. Bragnan, adım adım kendi kendine çalışır ve her adımdan sonra hedefe ulaşılıp ulaşılmadığını kontrol eder. Hedefe ulaşıldığında veya size ihtiyaç duyulduğunda bilgilendirilirsiniz.",
+    "new": "Yeni hedef",
+    "empty": "Henüz hedef yok. Buraya bir hedef ekleyin veya Bragnan'dan bir şey tamamlanana kadar devam etmesini isteyin.",
+    "off": "Bu örnekte hedefler kapatılmıştır: mevcut olanlar burada kalır, hiçbiri devam etmez.",
+    "offShort": "Bu örnekte hedefler kapatılmıştır.",
+    "all": "Tüm hedefler",
+    "last": "Son adımı",
+    "turn": "{turns} adımdan {turn}. adım",
+    "doneWhen": "Ulaşılma koşulu: {when}",
+    "check": "Son kontrol:",
+    "begin": "Başlat",
+    "begun": "Bragnan başladı. Hedefe ulaşıldığında bilgilendirileceksiniz.",
+    "open": "Konuşmayı aç",
+    "answer": "Yanıtla",
+    "pause": "Duraklat",
+    "resume": "Devam et",
+    "more": "{$goalTurns} adım daha ver",
+    "stop": "Vazgeç",
+    "stopConfirm": "Bu hedeften vazgeçilsin mi? Bragnan'ın bu hedef için yaptığı çalışma durur. Şu ana kadar yapılanlar konuşmada kalır.",
+    "delete": "Sil",
+    "deleteConfirm": "Bu hedef listeden kaldırılsın mı? Konuşması kalır.",
+    "tooMany": "Zaten {$goalsOpen} hedef devam ediyor. Birinin bitmesini bekleyin veya birinden vazgeçin.",
+    "states": {
+      "waiting": "Devam ediyor",
+      "working": "Çalışıyor",
+      "checking": "Kontrol ediliyor",
+      "asking": "Yanıtınızı bekliyor",
+      "paused": "Beklemede",
+      "reached": "Ulaşıldı",
+      "stopped": "Vazgeçildi"
+    },
+    "about": {
+      "waiting": "Bu konuşmada başka bir işlem olmadığında bir sonraki adım hemen başlayacak.",
+      "working": "Bragnan şu anda bunun üzerinde çalışıyor.",
+      "checking": "Bir adım sona erdi. Bragnan hedefe ulaşılıp ulaşılmadığını kontrol ediyor.",
+      "asking": "Bragnan'ın devam etmeden önce bir sorusu var veya onayınıza ihtiyacı var.",
+      "paused": "Siz devam edene kadar başka bir işlem yapılmaz.",
+      "reached": "Son kontrolde hedefe ulaşıldığı tespit edildi. Sonucu kendiniz de kontrol edin: bir kontrol yanlış olabilir.",
+      "stopped": "Bu hedeften vazgeçtiniz."
+    },
+    "why": {
+      "day_limit": "Bekliyor: Son 24 saatte hedefleriniz için {$goalTurnsADay} adım zaten yapıldı.",
+      "budget": "Bekliyor: Bütçeniz tükendi. Tekrar bütçe olduğunda devam eder.",
+      "you": "Siz beklemeye aldınız.",
+      "turns": "Tüm adımları kullanıldı ve yapılacak bir şey kaldı.",
+      "needs_person": "Şimdi yalnızca siz yardımcı olabilirsiniz. Konuşmasında yanıtlayın ve devam etmesine izin verin.",
+      "failed": "Bir adım başarısız oldu. Nedenini görmek için konuşmayı açın ve devam etmesine izin verin.",
+      "unchecked": "Son adım kontrol edilemedi, bu nedenle Bragnan körü körüne devam etmek yerine orada durdu.",
+      "role": "Rolünüz, Bragnan'ın kendi kendine çalışmasına izin vermiyor."
+    },
+    "form": {
+      "goal": "Neye ulaşmak istiyorsunuz?",
+      "goalHint": "Bragnan her adımda bunu yeniden okur: önemli olan her şeyi belirtin.",
+      "goalExample": "15 km'lik bir işe gidiş gelişe uygun on elektrikli bisikleti karşılaştırın ve bunların bir tablosunu yazın",
+      "when": "Ulaşıldığı nasıl anlaşılacak?",
+      "whenHint": "Kontrol edilebilir bir şey en iyisidir: bir dosya, bir sayı, tam bir liste.",
+      "whenExample": "Tablo dosyalarımda, her bisiklet için bir fiyat ve bir ağırlıkla birlikte",
+      "turns": "En fazla tur",
+      "turnsHint": "1 ile {$goalTurnsMost} arası. Her biri bir istek gibi maliyetlidir.",
+      "needsGoal": "Önce neye ulaşmak istediğinizi söyleyin."
+    }
+  },
   "inbox": {
     "label": "Bildirimler",
     "labelCount": "{count, plural, one {Bildirimler: # yeni} other {Bildirimler: # yeni}}",
@@ -3835,7 +4009,8 @@
         "approval": "Onaylanacak program",
         "wake_limit": "Otomasyon: uyandırma limitine ulaşıldı",
         "result": "Otomasyon sonucu",
-        "paused": "Otomasyon duraklatıldı"
+        "paused": "Otomasyon duraklatıldı",
+        "proposal": "Bir otomasyon için değişiklik önerildi"
       },
       "file": {
         "quarantined": "Dosya karantinaya alındı"
@@ -3891,6 +4066,10 @@
       },
       "subject": {
         "digest": "Günlük özet"
+      },
+      "goal": {
+        "reached": "Hedefe ulaşıldı",
+        "paused": "Hedef beklemede"
       }
     },
     "allRead": "Her şeyi okudunuz.",
@@ -4106,7 +4285,8 @@
       "github_comment": "Birisi GitHub'da yorum yaptığında",
       "table_row_added": "Tabloya bir satır eklendiğinde",
       "table_value_set": "Bir tablonun sütunu bir değer aldığında",
-      "mcp_event": "Bağlı bir hizmette bir şey olduğunda"
+      "mcp_event": "Bağlı bir hizmette bir şey olduğunda",
+      "words_said": "Bragnan'a belirli kelimeler yazdığınızda"
     },
     "when": {
       "hourly": "{interval, plural, one {Her saat} other {Her # saat}} {minute}. dakikada",
@@ -4119,7 +4299,8 @@
       "manual": "Elle",
       "minutes": "{count, plural, one {Her dakika} other {Her # dakika}}",
       "service": "{service} hizmetinde “{event}” olduğunda",
-      "serviceGone": "Artık bağlı olmayan bir hizmette “{event}” olduğunda"
+      "serviceGone": "Artık bağlı olmayan bir hizmette “{event}” olduğunda",
+      "words": "Şunu yazdığınızda: {words}"
     },
     "concurrency": {
       "skip": "Hala çalışıyorsa atla",
@@ -4157,9 +4338,15 @@
       "days": "Haftanın günleri",
       "timezone": "Saat dilimi",
       "event": "Olay",
+      "words": "Kelimeler",
+      "wordsHelp": "En fazla {$automationWords} kelime veya kısa ifade, her biri Enter ile takip edilir. Bragnan'a yazdığınız bir mesajda bunlardan birinin olması yeterlidir. Her biri yazıldığı gibi sayılır: kullanıyorsanız çoğul halini ekleyin. Hiçbir model bunları okumaz, bu nedenle beklemek hiçbir şeye mal olmaz.",
+      "wordsPlaceholder": "vize, pasaport",
+      "onceADay": "Günde en fazla bir kez, kaç kez yazarsanız yazın",
       "eventPriority": "Yalnızca öncelik için",
       "prompt": "Bragnan'a istek",
       "promptHelp": "Sizden bir mesaj gibi, izinlerinizle çalışır; hassas işlemler yine de önce sorar.",
+      "onlyNew": "Sadece yeni bir şey olduğunda bana söyleyin",
+      "onlyNewHelp": "Bragnan, size en son söylediğiyle karşılaştırır. Hiçbir şey değişmediğinde, çalıştırma geçmişte kalır ve rahatsız edilmezsiniz.",
       "title": "Başlık",
       "titleHelp": "'{date}' çalıştırma tarihi olur.",
       "rowHelp": "Parantez içindeki bir sütun adı, örneğin '{Şirket}', satırın orada söylediği şey haline gelir, başlıkta ve metinde.",
@@ -4326,6 +4513,7 @@
       "newVersionTitle": "“{name}”: {version} sürümünü onaylıyor musunuz?",
       "waiting": "Sizi bekliyor",
       "waitingInfo": "Siz onaylayana kadar yeni bir şey çalışmaz. O zamana kadar, varsa onaylanmış sürüm çalışmaya devam eder.",
+      "whyNew": "Neden yeni bir sürüm var",
       "approveHint": "Onaylama, bu programın kendi programında çalışmasına, yalnızca bu sitelere erişmesine ve yukarıda yazıldığı gibi Bragnan'ı uyandırmasına izin verir. Her değişiklikte size tekrar sorar, Her Zaman'ı seçmediğiniz sürece.",
       "approve": "Onayla",
       "approvedAlways": "Onaylandı. Sonraki sürümler size sormadan, bu sınırlar içinde çalışır.",
@@ -4345,6 +4533,31 @@
       "runs": "Çalışıyor",
       "runsInfo": "Bu, çalışan sürümdür. Yeni bir sürüm, onayladığınızda veya aşağıda izin verdiyseniz kendi kendine onu değiştirir.",
       "nothingApproved": "Hiçbir program onaylanmadı: bu otomasyon çalışmıyor."
+    },
+    "proposal": {
+      "title": "Daha iyi bir “{name}”?",
+      "badge": "Değişiklik önerildi",
+      "waiting": "Sizi bekliyor",
+      "info": "Bragnan bu otomasyonun son çalıştırmalarına baktı ve değiştirmeyi öneriyor. Siz kabul edene kadar hiçbir şey değişmez.",
+      "tells": "Bundan haberdar olursunuz",
+      "everyTime": "Her seferinde",
+      "onlyNew": "Yalnızca yeni bir şey olduğunda",
+      "now": "Şimdi:",
+      "proposed": "Önerilen:",
+      "whyListGone": "Görevlerini koyduğu liste silindi, bu yüzden her seferinde başarısız oluyor.",
+      "listGone": "Silinmiş bir liste",
+      "inbox": "Gelen Kutusu",
+      "accept": "Kabul Et",
+      "decline": "Reddet",
+      "accepted": "Kabul edildi. Otomasyon değiştirildi.",
+      "declined": "Reddedildi. Otomasyon olduğu gibi kaldı."
+    },
+    "trouble": {
+      "badge": "Başarısızlıklardan sonra duraklatıldı",
+      "paused": "Bragnan bu otomasyonu duraklattı",
+      "pausedAbout": "Başarısız olmaya devam etti, bu yüzden artık çalışmıyor. Onu durduran şey onarıldığında tekrar açın.",
+      "failing": "Bu otomasyon başarısız olmaya devam ediyor",
+      "failingAbout": "Son {$automationFailures} çalıştırması başarısız oldu. Aşağıdaki geçmiş nedenini söylüyor."
     },
     "templates": {
       "title": "Yeni otomasyon",
@@ -4922,7 +5135,9 @@
       "import": "İçe Aktar",
       "learning": "Bir istekten öğrenme",
       "teaching": "Örnek yazma",
-      "task": "Bragnan'a bırakılan görev"
+      "task": "Bragnan'a bırakılan görev",
+      "goal": "Bir hedefin turu",
+      "reading": "Bir belge okuma"
     },
     "steps": "{count, plural, one {# adım} other {# adım}}",
     "helpers": "{count, plural, one {# yardımcı} other {# yardımcı}}",
@@ -10031,6 +10246,103 @@
       "too_many": "İzin verilen kadar takvim hesabı bağladınız."
     }
   },
+  "contacts": {
+    "title": "Kişiler",
+    "intro": "Bağladığınız adres defterleri. Asistanınız, birini adlandırdığınızda orada bir adres, numara veya doğum günü bulur. Sadece okur: orada hiçbir şey değiştirilmez.",
+    "off": "Bir yönetici bu örnekte adres defterlerini kapattı. Hiçbir şey okunmaz ve asistanınız hiçbirini görmez. Yine de kendinizinkini kaldırabilirsiniz.",
+    "offShort": "Bu örnekte kapatıldı.",
+    "notSetUp": "Bu hizmetle oturum açma henüz bu örnekte ayarlanmamış.",
+    "adminSetUp": "Google veya Outlook, bu Bragnan onlara kaydedildikten sonra burada sunulabilir; bunu bir kez, Yönetim, Bağlı hizmetler bölümünde yaparsınız. CardDAV ve dosyalar şimdi çalışır.",
+    "askAdmin": "Google ve Outlook, bu örnekte oturum açmayı ayarlamak için bir yöneticiye ihtiyaç duyar. CardDAV ve dosyalar şimdi çalışır.",
+    "add": {
+      "carddav": "iCloud veya CardDAV",
+      "file": "vCard dosyası"
+    },
+    "kinds": {
+      "google": "Google",
+      "microsoft": "Outlook",
+      "carddav": "CardDAV",
+      "file": "Dosya"
+    },
+    "empty": "Henüz adres defteri yok. Yukarıdan bir tane bağlayın veya telefonunuzun dışa aktardığı dosyayı verin.",
+    "count": "{count, plural, =0 {kişi yok} one {# kişi} other {# kişi}}",
+    "synced": "{date} okundu",
+    "given": "{date} verildi",
+    "imported": "{count, plural, =0 {Henüz orada kişi yok.} one {# kişi okundu.} other {# kişi okundu.}}",
+    "status": {
+      "ok": "Çalışıyor",
+      "error": "Sorun",
+      "file": "Bir kez okundu"
+    },
+    "statusInfo": {
+      "ok": "Son bakış çalıştı. Bragnan bu adres defterini her birkaç saatte bir tekrar okur.",
+      "error": "Son bakış başarısız oldu. Bragnan her başarısızlıktan sonra daha uzun bekler ve birkaç gün sonra siz sorana kadar durur.",
+      "file": "Bir dosya kendi kendine değişmez: güncellemek için yenisini verin."
+    },
+    "problems": {
+      "auth_failed": "Hizmet bu kullanıcı adını ve parolayı reddetti. Bir uygulama parolası kullanın.",
+      "unreachable": "Hizmet yanıt vermedi.",
+      "needs_sign_in": "Oturum açma sona erdi: bu kişileri güncel tutmak için tekrar oturum açın.",
+      "not_allowed": "Bu adrese bu sunucudan izin verilmiyor.",
+      "not_contacts": "Bu adreste adres defteri bulunamadı.",
+      "too_large": "Bu adres defteri okunamayacak kadar büyük.",
+      "protocol": "Hizmet beklenmedik bir şekilde yanıt verdi.",
+      "refused": "Hizmet kişileri vermeyi reddetti. Bir yöneticinin kişiler API'sini açması gerekebilir.",
+      "other": "Son bakış başarısız oldu."
+    },
+    "givenUp": "Bragnan artık kendi kendine denemez: düzeltildiğinde “Tekrar okuyun” kullanın.",
+    "signInAgain": "Tekrar oturum açın",
+    "syncNow": "Tekrar okuyun",
+    "syncedNow": "{count, plural, =0 {Yeniden okundu: kişi yok.} one {Yeniden okundu: # kişi.} other {Yeniden okundu: # kişi.}}",
+    "replaceFile": "Yeni bir dosya verin",
+    "edit": "Düzenleyin",
+    "delete": "Kaldırın",
+    "deleteConfirm": "{name} Bragnan'dan kaldırılsın mı? Hizmetteki kişiler değiştirilmez.",
+    "deleteFileConfirm": "{name} ve kişileri Bragnan'dan kaldırılsın mı? Dosyanız değiştirilmez.",
+    "label": "Bragnan'daki adı",
+    "labelHint": "Her kişinin yanında, nereden geldiğini bilmek için gösterilir.",
+    "checkAndAdd": "Kontrol edin ve ekleyin",
+    "editTitle": "{name}'i düzenleyin",
+    "newPassword": "Yeni uygulama parolası",
+    "newPasswordHint": "Mevcut olanı korumak için boş bırakın. Sunucu önce yenisini kontrol eder.",
+    "carddav": {
+      "title": "Bir adres defterine bağlanın",
+      "service": "Hizmet",
+      "presets": {
+        "icloud": "iCloud",
+        "fastmail": "Fastmail",
+        "nextcloud": "Nextcloud",
+        "other": "Başka bir CardDAV sunucusu"
+      },
+      "help": {
+        "icloud": "Apple Hesabı e-postanızı ve account.apple.com adresinde, Oturum Açma ve Güvenlik altında oluşturulmuş bir uygulamaya özel parola kullanın.",
+        "fastmail": "Fastmail giriş bilgilerinizi ve Ayarlar, Gizlilik ve Güvenlik bölümünde, kişilere erişim izniyle oluşturulmuş bir uygulama parolası kullanın.",
+        "nextcloud": "Nextcloud kullanıcı adınızı ve Kişisel ayarlar, Güvenlik bölümünde oluşturulmuş bir uygulama parolası kullanın.",
+        "other": "Sunucunun adresini (veya bir adres defterinin adresini), kullanıcı adınızı ve bir parola verin. Bragnan adres defterlerini bulur."
+      },
+      "url": "Sunucu adresi",
+      "urlHint": "Sunucu, ana hesabınız veya bir adres defteri.",
+      "nextcloudUrl": "Nextcloud adresinizin ardından /remote.php/dav",
+      "username": "Kullanıcı adı",
+      "password": "Uygulama parolası",
+      "passwordHint": "Şifrelenmiş olarak saklanır, bir daha asla gösterilmez."
+    },
+    "look": {
+      "title": "İçlerinde ne var",
+      "intro": "Asistanınızın buldukları. Aksanlar ve büyük harfler önemli değildir ve bir sayı nasıl yazılırsa yazılsın bulunur.",
+      "field": "Bir ad, bir kuruluş, bir adres veya bir numara",
+      "nobody": "Eşleşen yok.",
+      "none": "Bu adres defterleri boş.",
+      "more": "Daha fazlası var: bulmak için arama yapın."
+    },
+    "outcome": {
+      "refused": "Oturum açıldı, ancak hizmet kişileri vermeyi reddetti. Bir yöneticinin kişiler API'sini açması gerekebilir.",
+      "unreachable": "Oturum açıldı, ancak kişi hizmeti yanıt vermedi. Daha sonra tekrar deneyin.",
+      "needs_sign_in": "Kişi hizmeti oturum açmayı kabul etmedi. Tekrar deneyin.",
+      "protocol": "Oturum açıldı, ancak kişi hizmeti beklenmedik bir şekilde yanıt verdi.",
+      "too_many": "İzin verilen kadar adres defterlerine bağlandınız."
+    }
+  },
   "drives": {
     "title": "Çevrimiçi Depolama",
     "intro": "Bragnan dosyalarının yanında kendi bulut sürücüleriniz. Her biri yalnızca size aittir: bir yönetici kendi sürücüsünü paylaşmadıkça başka hiç kimse, hatta asistanı bile görmez. Dosyalar'da göz atın; asistanınız onları okur ve bir şeyi değiştirmeden önce size sorar.",
@@ -10991,6 +11303,8 @@
       "change_setting": "Bir ayarı değiştir",
       "confirm_credential": "Yeni bir girişi onayla",
       "create_automation": "Bir otomasyon oluştur",
+      "read_automation": "Bir otomasyonu okuyun",
+      "change_automation": "Bir otomasyonu değiştirin",
       "set_morning_brief": "Sabah özetini ayarlayın",
       "create_automation_script": "Bir otomasyon programı yaz",
       "create_credential": "Yeni bir giriş kaydet",
@@ -11103,11 +11417,13 @@
       "save_rows": "Bir tabloya satır yazın",
       "delete_rows": "Bir tablonun satırlarını silin",
       "change_table": "Tablo oluşturun veya değiştirin",
-      "read_automation": "Bir otomasyonu okuyun",
-      "change_automation": "Bir otomasyonu değiştirin",
       "my_browser_read": "Tarayıcımda sayfaları oku",
       "my_browser_act": "Tarayıcımda işlem yap",
-      "my_phone": "Telefonuma sor"
+      "my_phone": "Telefonuma sor",
+      "find_contact": "Bir kişi bulun",
+      "set_goal": "Bir hedefe bağlı kal",
+      "list_goals": "Hedefleri listele",
+      "change_goal": "Bir hedefi değiştir"
     },
     "about": {
       "addresses_create": "Size ulaşan bir takma ad veya geçici adres oluşturur.",
@@ -11145,6 +11461,8 @@
       "change_setting": "Tema, dil veya sessiz saatler gibi bir tercihi değiştirir; asla güvenlik veya izinleri değiştirmez.",
       "confirm_credential": "Kayıt başarılı olursa yeni giriş bilgilerini saklar, aksi halde kaldırır.",
       "create_automation": "Bir zamanlamaya veya olaya göre yapılan işi ayarlar, siz onayladıktan sonra.",
+      "read_automation": "Son çalıştırmalarıyla birlikte otomasyonlarınızdan birini okur, neden başarısız olduğunu veya nasıl daha iyi hale getirileceğini bulur.",
+      "change_automation": "Onayınızdan sonra otomasyonlarınızdan birini değiştirir.",
       "set_morning_brief": "Onayınızdan sonra sabah özetinizi kurar, değiştirir veya duraklatır.",
       "create_automation_script": "Bir otomasyon için küçük bir program yazar; çalıştırmadan önce siz onaylarsınız.",
       "create_credential": "Yeni bir hesap için güçlü bir parola oluşturur ve kasanızda saklar.",
@@ -11257,11 +11575,13 @@
       "save_rows": "Bir tabloya satır ekler veya onları değiştirir, aynı satırı iki kez eklemez.",
       "delete_rows": "Bir tablonun satırlarını kalıcı olarak siler.",
       "change_table": "Sizin için bir tablo oluşturur veya adını ve sütunlarını değiştirir.",
-      "read_automation": "Son çalıştırmalarıyla birlikte otomasyonlarınızdan birini okur, neden başarısız olduğunu veya nasıl daha iyi hale getirileceğini bulur.",
-      "change_automation": "Onayınızdan sonra otomasyonlarınızdan birini değiştirir.",
       "my_browser_read": "Kendi tarayıcınızda, izin verdiğiniz sitelerde sayfaları açar ve okur.",
       "my_browser_act": "Kendi tarayıcınızda, izin verdiğiniz sitelerde sayfalara basar, yazar ve seçim yapar.",
-      "my_phone": "Telefonunuzdan bir yer, bir kişi veya etkinlik ister ve siz gönderip göndermemeye karar verirsiniz."
+      "my_phone": "Telefonunuzdan bir yer, bir kişi veya etkinlik ister ve siz gönderip göndermemeye karar verirsiniz.",
+      "find_contact": "Bağladığınız adres defterlerinde bir adres, numara veya doğum günü bulur.",
+      "set_goal": "Ulaşmak istediğiniz bir şeye, tekrar tekrar sorulmadan, turdan tura bağlı kalır.",
+      "list_goals": "Bragnan'ın sizin için bağlı kaldığı hedefleri ve her birinin durumunu gösterir.",
+      "change_goal": "Bir hedefi duraklatır, devam ettirir, vazgeçer veya kaç tur sürebileceğini değiştirir."
     },
     "details": {
       "addresses_create": "Bu sunucunun alan adında, ana adresinize ileten bir adres oluşturur: istediğiniz isimde bir takma ad veya örneğin bir kayıt için rastgele isimli geçici bir adres. Geçici olan, verilen süreden sonra (bir saatten {$addressDays} güne kadar) almayı durdurur. Her adresi var olmadan önce onaylarsınız.",
@@ -11298,7 +11618,9 @@
       "card_issue": "Bağladığınız kart çıkarıcıda, tek bir sitede tek bir satın alma için, tutarıyla sınırlı sanal bir kart oluşturur. Model numarayı asla görmez ve kart satın almadan sonra kendi kendine kapanır. Satın alma kurallarınızdan biri siteyi ve tutarı kapsamadığı sürece onaylarsınız.",
       "change_setting": "İstediğinizde tercihlerinizden birini değiştirir: tema, dil, saat dilimi, ad, ses, bildirimler, sessiz saatler, tarayıcı resimleri. Hesabınızı, parolanızı ve bu izinleri koruyan şeyler asla bu şekilde değiştirilemez.",
       "confirm_credential": "Bir kaydın nasıl gittiğini söyler: yeni giriş başarılıysa kasanızda kalır, site reddettiyse kaldırılır.",
-      "create_automation": "Siz olmadan gerçekleşen bir şey ayarlar: bir zamanlamayla, bir tarihte bir kez, bir görev oluşturulduğunda, tamamlandığında veya atandığında ya da bağladığınız bir hizmette bir şey olduğunda. Ardından Bragnan'a bir şey sorabilir, bir görev ekleyebilir veya sizi bilgilendirebilir. Başlamadan önce her otomasyonu onaylarsınız.",
+      "create_automation": "Siz olmadan gerçekleşen bir şey kurar: bir programa göre, bir tarihte bir kez, bir görev oluşturulduğunda, tamamlandığında veya atandığında, Bragnan'a belirli kelimeler yazdığınızda veya bağladığınız bir hizmette bir şey olduğunda. Daha sonra Bragnan'a bir şey sorabilir, bir görev ekleyebilir veya sizi bilgilendirebilir. Başlamadan önce her otomasyonu onaylarsınız.",
+      "read_automation": "Otomasyonlarınızdan birini okur: ayarları, programı, son çalıştırmalarının nasıl bittiği, ne yanıtladıkları veya yazdırdıkları ve yanıtınızı bekleyen değişiklik. Hiçbir şeyi değiştirmez.",
+      "change_automation": "Bir otomasyonun adını, isteğini, zamanını veya sözcüklerini değiştirir; ister yalnızca yeni olanı duysanız, ister onu duraklatıp tekrar açsanız. Ne olduğunu ve ne hale geldiğini görürsünüz ve her değişikliği yapılmadan önce onaylarsınız. Hiçbir zaman bir programı onaylamaz ve Bragnan'ın önerdiği bir değişikliği sizin için kabul etmez.",
       "set_morning_brief": "Sabah özetinizin zamanını ve günlerini, nelere baktığını (takvim, görevler, hatırlatıcılar, e-posta, Bragnan gelen kutusu) ve daha fazla ne istediğinizi ayarlar veya duraklatır. Her kişi için bir tane vardır. Her değişikliği uygulamadan önce onaylarsınız ve her özet, modelinize bir istektir. Özetinizi veya geçmişini asla kaldırmaz: bunu kendi ekranında siz yaparsınız.",
       "create_automation_script": "Sizin için bir fiyat, bir hisse senedi veya yeni iş ilanları gibi bir şeyi izleyen ve bir programa göre kendi kendine çalışan küçük bir program yazar. Yalıtılmış olarak çalışır ve yalnızca listelenen sitelere erişir. Programı okur ve hiç çalıştırmadan önce onaylarsınız.",
       "create_credential": "Bir sitede yeni bir hesap hazırlar: sunucuda güçlü bir parola oluşturur ve giriş bilgilerini kasanızda tutar. Model parolayı asla görmez; yalnızca o sitede doldurulmasını sağlayabilir.",
@@ -11411,11 +11733,13 @@
       "save_rows": "Tablolarınızdan birine satır ekler veya orada olanları değiştirir: tümü veya biri yanlışsa hiçbiri. Zaten orada olan bir satır tekrar eklenmek yerine değiştirilir. Her değişiklik, onu yapan istekle birlikte satırın geçmişinde kalır. Paylaşılan bir alanda, diğerleri onu görür. Bir parola veya anahtar reddedilir.",
       "delete_rows": "Bir tablonun satırlarını geçmişleriyle birlikte kalıcı olarak siler: geri getirilemezler. Önce satırların adlarını görürsünüz. Sütunlar ve tablonun kendisi yalnızca sizin tarafınızdan, onların ekranında silinir.",
       "change_table": "Takip ettiğiniz şeye uygun sütunlarla yeni bir tablo oluşturur veya birini değiştirir: adını, sütunlarını, seçeneklerini. Asla bir hücreyi boşaltmaz ve asla bir sütunu veya tabloyu silmez: bunu siz onların ekranında yaparsınız.",
-      "read_automation": "Otomasyonlarınızdan birini okur: ayarları, programı, son çalıştırmalarının nasıl bittiği ve ne yanıtladıkları veya yazdırdıkları. Hiçbir şeyi değiştirmez.",
-      "change_automation": "Bir otomasyonun adını, isteğini veya zamanını değiştirir, ya da duraklatır ve tekrar açar. Ne olduğunu ve ne olacağını görürsünüz ve her değişikliği yapılmadan önce onaylarsınız. Asla bir programı onaylamaz.",
       "my_browser_read": "İzin verdiğiniz bir siteyi gösteren sekmeleri listeler, böyle bir sitenin sayfasını yeni bir sekmede açar ve metnini okur. Bu sizin kendi tarayıcınızdır: site sizi ziyaret ettiğinizdeki gibi tanır. Yalnızca Bragnan uzantısında seçtiğiniz siteler; diğer sekmelerinizi, geçmişinizi veya çerezlerinizi görmez. Her site için seçtiğiniz şekilde, orada veya Bragnan'da size sorar ve onayınız o istek için geçerlidir, en fazla {$computerLookMinutes} dakika. Parola, kod veya banka kartı alanındaki hiçbir şeyi asla okumaz.",
       "my_browser_act": "Kendi tarayıcınızda bir sayfada bir düğmeye basar, bir alanı doldurur, bir listeden seçim yapar, kaydırır veya geri gider, her seferinde bir işlem yapar ve her işlemden sonra sayfayı okur. Yalnızca Bragnan uzantısında izin verdiğiniz sitelerde. Her zaman sorar: tarayıcıda veya Bragnan'da verdiğiniz onay, o istek ve o site için geçerlidir, en fazla {$computerLookMinutes} dakika ve bu süre içinde yaptığı her şeyi kapsar. O sitede yapabildiğiniz her şeyi o da yapabilir: gönderme, satın alma veya silme. Sayfanın etrafındaki bir çerçeve, çalıştığında bunu belirtir ve durdurma düğmesi bulunur. Parola, kod veya banka kartı alanını asla doldurmaz ve bunları içeren bir formu asla göndermez: o kısmı siz yaparsınız.",
-      "my_phone": "Telefonunuzdaki Bragnan uygulamasından bir şey ister: nerede olduğu, seçtiğiniz bir kişi, takvimlerinde en fazla {$phoneDays} günlük dönemdeki etkinlikler veya eklenecek bir etkinlik. Uygulama nedenini söyler, ne gönderileceğini gösterir ve yalnızca siz düğmeye bastığınızda gönderir: hiçbir şey kendiliğinden verilmez ve yalnızca uygulamayı kullanırken çalışır. Tam konumunuz istenmezse, yaklaşık bir kilometreye yuvarlanır. Soru bir gün bekler, ardından istek onsuz devam eder."
+      "my_phone": "Telefonunuzdaki Bragnan uygulamasından bir şey ister: nerede olduğu, seçtiğiniz bir kişi, takvimlerinde en fazla {$phoneDays} günlük dönemdeki etkinlikler veya eklenecek bir etkinlik. Uygulama nedenini söyler, ne gönderileceğini gösterir ve yalnızca siz düğmeye bastığınızda gönderir: hiçbir şey kendiliğinden verilmez ve yalnızca uygulamayı kullanırken çalışır. Tam konumunuz istenmezse, yaklaşık bir kilometreye yuvarlanır. Soru bir gün bekler, ardından istek onsuz devam eder.",
+      "find_contact": "Bragnan'ım, Kişiler bölümünde bağladığınız adres defterlerini ad, kuruluş, adres veya numaraya göre arar: e-posta adresleri, telefon numaraları, kuruluş, doğum günü, posta adresi. Yalnızca okur: orada hiçbir şey değiştirilmez ve kimseye hiçbir şey gönderilmez. Buldukları, size yanıt veren modele verilir.",
+      "set_goal": "Bragnan hedefinizi korur ve konuşmada kendi kendine, bir turdan diğerine devam eder. Her turdan sonra kısa bir kontrol, hedefe ulaşılıp ulaşılmadığını söyler. Hedefe ulaşıldığında, yalnızca siz yardım edebildiğinizde, bir tur başarısız olduğunda veya turlar tükendiğinde (varsayılan olarak {$goalTurns}, en fazla {$goalTurnsMost}) durur. Her tur bir istek gibi maliyetlidir ve bütçenizden sayılır. Aksi karar vermediyseniz başlamadan önce size sorulur ve sizin onayınızı gerektiren her şey yine de her turda size sorar. Aynı anda {$goalsOpen} hedef devam edebilir.",
+      "list_goals": "Hedeflerinizi, her birinin kaç tur kullandığını ve son kontrolün ne söylediğini okur. Hiçbir şeyi değiştirmez.",
+      "change_goal": "Yalnızca siz istediğinizde. Duraklatma, devam eden turun bitmesine izin verir. Devam ettirme, turlar tükendiğinde {$goalTurns} daha fazla tur verir. Bir hedeften vazgeçme, yaptığı şeyi durdurur ve yapılanlar konuşmasında kalır. Başka birinin hedefi görülemez veya değiştirilemez."
     }
   },
   "notFound": {
@@ -12322,6 +12646,24 @@
         "value_on": "Açık: taramalar ve fotoğraflar okunur",
         "value_off": "Kapalı: yalnızca metin içeren belgeler okunur"
       },
+      "feature_kept_folders": {
+        "name": "Güncel tutulan klasörler",
+        "about": "Bellekte, her kişi çevrimiçi depolamalarından klasörler seçebilir. Belgeleri o kişinin belleğine okunur, değiştiklerinde tekrar okunur ve klasörden ayrıldıklarında unutulur. Birisi bir klasör seçene kadar hiçbir şey okunmaz.",
+        "value_on": "Açık: kişiler çevrimiçi depolamalarından klasörler seçebilir",
+        "value_off": "Kapalı: hiçbir klasöre bakılmaz ve okunanlar kalır"
+      },
+      "feature_memory_tidy": {
+        "name": "Belleği düzenleme",
+        "about": "Haftada bir, Bragnan her kişinin belleğine bakar: iki kez aynı şeyi söyleyenler, kendisiyle çelişenler, bitmiş olanlar. Önerir ve her kişi yanıtlar veya aynı şeyi söyleyenleri kendi kendine birleştirmesine izin verir. Kişinin modeline kısa bir istek, harcama limitlerine dahil edilir.",
+        "value_on": "Açık: her kişinin belleği haftada bir kontrol edilir",
+        "value_off": "Kapalı: kimsenin belleği kontrol edilmez"
+      },
+      "feature_contacts": {
+        "name": "Kişiler",
+        "about": "Kişiler adres defterlerini (Google, Outlook, iCloud ve diğer CardDAV sunucuları veya bir dosya) bağlar ve Bragnan sorduklarında orada bir adres veya numara bulur. Yalnızca okur. Herkes kendi adres defterini bağlar ve başka hiç kimse onları görmez.",
+        "value_on": "Açık: kişiler adres defterlerini bağlayabilir",
+        "value_off": "Kapalı: hiçbir adres defteri okunmaz veya asistana verilmez"
+      },
       "feature_office_files": {
         "name": "Word, Excel ve PowerPoint dosyaları",
         "about": "Bragnan, soran kişinin Dosyalarına, bu sunucuda ve korumalı alan olmadan Word belgeleri, Excel çalışma kitapları ve PowerPoint sunumları yazar. Kapalıyken, daha önce yazılmış olanlar kalır ve Dosyalar'da gösterilmeye devam eder.",
@@ -12368,6 +12710,18 @@
         "about": "Asistan, insanların kendisine bıraktığı görevleri, her kişi için birer birer kendi kendine başlatır ve sonucu ne zaman okuyabileceklerini onlara söyler.",
         "value_on": "Açık: Bragnan'a bırakılan bir görev, tekrar sormadan yapılır",
         "value_off": "Kapalı: bir görev yalnızca Bragnan için işaretlenebilir ve hiçbir şey kendi kendine başlamaz"
+      },
+      "feature_automation_care": {
+        "name": "Gelişen Otomasyonlar",
+        "about": "Asistan, insanların otomasyonlarının onlara ne kazandırdığına bakar: birkaç çalıştırmadan sonra daha iyi bir istek veya daha sakin bir program önerir ve başarısız olmaya devam eden bir programın düzeltilmiş bir sürümünü yazar. Kabul etmeden önce hiçbir şey değişmez.",
+        "value_on": "Açık: daha iyi otomasyonlar önerilir ve başarısız olan programlar onarılır",
+        "value_off": "Kapalı: bir otomasyon yalnızca sahibi değiştirdiğinde veya istediğinde değişir"
+      },
+      "feature_goals": {
+        "name": "Hedefler",
+        "about": "Bir kişi neye ulaşmak istediğini söyler ve asistan, belirli sayıda tur ve bütçe dahilinde, turdan tura bağlı kalır. Her turdan sonra kısa bir kontrol, ulaşılıp ulaşılmadığını söyler.",
+        "value_on": "Açık: asistan, hedefe ulaşılana kadar kendi kendine devam eder",
+        "value_off": "Kapalı: hiçbir hedef devam etmez ve her istek yanıtıyla biter"
       },
       "feature_mcp_screens": {
         "name": "Bağlı hizmetlerin ekranları",
@@ -13209,6 +13563,8 @@
       "apps_new_versions": "Uygulama ve becerilerin yeni sürümleri aranıyor",
       "agent_import_run": "Başka bir asistandan içe aktarma",
       "agent_import_undo": "Bir içe aktarmanın getirdikleri geri alınıyor",
+      "automations_care": "İyileştirilecek otomasyonlar aranıyor",
+      "automations_care_one": "Bir otomasyonu gözden geçirme",
       "backups_make": "Bir üyenin verileri yedekleniyor",
       "backups_restore": "Bir üyenin yedeği geri yükleniyor",
       "apps_publications_check": "Kataloğa ne karar verdiğini sorma",
@@ -13218,11 +13574,14 @@
       "browser": "Asistanın tarayıcısı",
       "calendar_sync": "Takvim senkronizasyonu",
       "chat_receive": "Bir sohbet uygulamasından gönderilen dosyalar",
+      "contacts_sync": "Adres defterleri okunuyor",
       "domains_recheck": "Alan adlarını kontrol etme",
       "files_migrate": "Dosyaları başka bir depolama alanına taşıma",
       "files_purge": "Çöpü boşaltma",
       "files_scan": "Bir dosyanın virüs taraması",
       "github_push_drafts": "GitHub'da yanıtlar hazırlama",
+      "goals_check": "Bir hedefi kontrol etme",
+      "goals_tick": "Devam edecek hedefler",
       "habits_draft": "Bir e-posta taslağını gönderilenle karşılaştırma",
       "installs_count": "Kurulum sayısı",
       "learning_reflect": "Bir istekten öğrenme",
@@ -13241,9 +13600,12 @@
       "manager_update": "Bragnan güncellemesi",
       "mcp_events": "Bağlı hizmetlere neyin yeni olduğunu sorma",
       "memory_embed": "Bellek aramasını hazırlama",
+      "memory_folders": "Bellekte tutulan klasörler",
       "memory_ingest": "Bellek için bir dosyayı okuma",
       "memory_install_model": "Bellek arama modelini yükleme",
       "memory_sweep": "Belleği düzenleme",
+      "memory_tidy": "Kimin belleğine bakılacağını bulma",
+      "memory_tidy_one": "Bir belleğe bakma",
       "models_refresh": "Hizmetlerinizin hangi modelleri sunduğunu tekrar okuma",
       "notify_deliver": "Bildirim gönderme",
       "people_birthdays": "Doğum günlerini arama",

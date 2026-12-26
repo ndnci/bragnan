@@ -7,6 +7,7 @@ import {
   NumberInput,
   SegmentedControl,
   Switch,
+  TagsInput,
   Textarea,
   TextInput,
 } from "@mantine/core";
@@ -54,9 +55,12 @@ const EVENTS = [
   "github.issue",
   "github.comment",
   "mcp.event",
+  "words.said",
   ROW_ADDED,
   VALUE_SET,
 ] as const;
+/** Words of one rule (`MAX_WORDS` and `MAX_CHARS` of `crates/automations/src/words.rs`). */
+const MAX_WORDS = 20;
 /** What GitHub says happened, per event (the `action` of its delivery); a push has none. */
 const GITHUB_ACTIONS: Record<string, readonly string[]> = {
   "github.pull_request": [
@@ -114,6 +118,9 @@ export function AutomationEditor({
   );
   const [eventRepository, setEventRepository] = useState<string>(str(filter.repository) || "any");
   const [eventAction, setEventAction] = useState<string>(str(filter.action) || "any");
+  const [words, setWords] = useState<string[]>(Array.isArray(filter.words) ? (filter.words as string[]) : []);
+  const [onceADay, setOnceADay] = useState(filter.once_a_day !== false);
+  const onWords = eventKind === "words.said";
   const github = eventKind.startsWith("github.");
   const inService = trigger === "event" && eventKind === "mcp.event";
   const service = useServiceEvent(a, inService);
@@ -127,6 +134,7 @@ export function AutomationEditor({
   const tables = useOffered("tables");
   const [action, setAction] = useState<Action>(a?.action ?? "create_task");
   const [prompt, setPrompt] = useState(str(cfg.prompt));
+  const [onlyNew, setOnlyNew] = useState(cfg.only_new === true);
   const [title, setTitle] = useState(str(cfg.title));
   const [body, setBody] = useState(str(cfg.body) || str(cfg.notes));
   const [priority, setPriority] = useState(String(num(cfg.priority, action === "notify" ? 0 : 0)));
@@ -149,7 +157,7 @@ export function AutomationEditor({
   const definition = (): AutomationDefinition => {
     const config: Record<string, unknown> =
       action === "agent_run"
-        ? { prompt }
+        ? { prompt, ...(onlyNew ? { only_new: true } : {}) }
         : action === "create_task"
           ? {
               title,
@@ -179,9 +187,11 @@ export function AutomationEditor({
                   ...(eventRepository !== "any" ? { repository: eventRepository } : {}),
                   ...(eventAction !== "any" && GITHUB_ACTIONS[eventKind] ? { action: eventAction } : {}),
                 }
-              : eventPriority !== "any"
-                ? { priority: Number(eventPriority) }
-                : {}) as AutomationDefinition["event_filter"],
+              : onWords
+                ? { words, once_a_day: onceADay }
+                : eventPriority !== "any"
+                  ? { priority: Number(eventPriority) }
+                  : {}) as AutomationDefinition["event_filter"],
       action,
       action_config: config as AutomationDefinition["action_config"],
       concurrency: concurrency as AutomationDefinition["concurrency"],
@@ -359,7 +369,7 @@ export function AutomationEditor({
                   setEventAction("any");
                 }}
               />
-              {inService ? null : inTable ? (
+              {inService || onWords ? null : inTable ? (
                 <TableTrigger kind={eventKind} followed={followed} errors={errs} onChange={setFollowed} />
               ) : !github ? (
                 <Select
@@ -413,6 +423,30 @@ export function AutomationEditor({
             </div>
           )}
 
+          {trigger === "event" && onWords && (
+            <div className="flex flex-col gap-3">
+              <TagsInput
+                size="xs"
+                label={t("fields.words")}
+                description={t("fields.wordsHelp")}
+                placeholder={words.length === 0 ? t("fields.wordsPlaceholder") : undefined}
+                maxTags={MAX_WORDS}
+                acceptValueOnBlur
+                splitChars={[",", ";"]}
+                value={words}
+                error={errs["event_filter.words"]}
+                onChange={setWords}
+              />
+              <Switch
+                size="xs"
+                color="accent"
+                label={t("fields.onceADay")}
+                checked={onceADay}
+                onChange={(e) => setOnceADay(e.currentTarget.checked)}
+              />
+            </div>
+          )}
+
           {inService && <ServiceEvent of={service} follows={a?.follows} />}
 
           {trigger === "webhook" && <p className="m-0 text-xs text-muted">{t("webhook.intro")}</p>}
@@ -441,18 +475,28 @@ export function AutomationEditor({
             data={ACTIONS.map((v) => ({ value: v, label: t(`actions.${v}`) }))}
           />
           {action === "agent_run" ? (
-            <Textarea
-              size="xs"
-              autosize
-              minRows={3}
-              maxRows={10}
-              label={t("fields.prompt")}
-              description={t("fields.promptHelp")}
-              maxLength={20000}
-              value={prompt}
-              error={errs["action_config.prompt"]}
-              onChange={(e) => setPrompt(e.currentTarget.value)}
-            />
+            <>
+              <Textarea
+                size="xs"
+                autosize
+                minRows={3}
+                maxRows={10}
+                label={t("fields.prompt")}
+                description={t("fields.promptHelp")}
+                maxLength={20000}
+                value={prompt}
+                error={errs["action_config.prompt"]}
+                onChange={(e) => setPrompt(e.currentTarget.value)}
+              />
+              <Switch
+                size="xs"
+                color="accent"
+                label={t("fields.onlyNew")}
+                description={t("fields.onlyNewHelp")}
+                checked={onlyNew}
+                onChange={(e) => setOnlyNew(e.currentTarget.checked)}
+              />
+            </>
           ) : (
             <>
               <TextInput

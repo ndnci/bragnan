@@ -426,6 +426,11 @@ impl Process {
             envelope: envelope.clone(),
             settings: calendar_settings.clone(),
         })
+        .register(bragnan_worker::contact_jobs::Sync {
+            on: cfg.features.has(bragnan_calendar::contacts::FEATURE),
+            envelope: envelope.clone(),
+            settings: calendar_settings.clone(),
+        })
         .register(bragnan_worker::github_jobs::PushDrafts {
             envelope: envelope.clone(),
             settings: bragnan_github::Settings::from_config(cfg),
@@ -457,6 +462,10 @@ impl Process {
         })
         .register(memory_jobs::Embed {
             embedders: embedders.clone(),
+        })
+        .register(memory_jobs::Folders {
+            on: cfg.features.has(bragnan_agent::kept_folders::FEATURE),
+            drives: drives.clone(),
         })
         .register(memory_jobs::Sweep {
             embedders: embedders.clone(),
@@ -518,6 +527,27 @@ impl Process {
                 config: cfg.teaching.clone(),
             },
         ))
+        .register(bragnan_agent::memory_tidy::Week {
+            on: cfg.features.has(bragnan_agent::memory_tidy::FEATURE),
+        })
+        .register(bragnan_agent::memory_tidy::One {
+            on: cfg.features.has(bragnan_agent::memory_tidy::FEATURE),
+            learner: learner.clone(),
+        })
+        .register(bragnan_agent::automation_care::Find {
+            on: cfg.features.has(bragnan_agent::automation_care::FEATURE),
+        })
+        .register(bragnan_agent::automation_care::One {
+            on: cfg.features.has(bragnan_agent::automation_care::FEATURE),
+            learner: learner.clone(),
+        })
+        .register(bragnan_agent::goals::Tick {
+            on: cfg.features.has(bragnan_agent::goals::FEATURE),
+        })
+        .register(bragnan_agent::goals::Check {
+            on: cfg.features.has(bragnan_agent::goals::FEATURE),
+            learner: learner.clone(),
+        })
         .register(bragnan_agent::learning::ReviewOne(learner))
         // The security review of an app draft before it is published (ADR-0115).
         .register(bragnan_agent::app_review::ReviewDraft(

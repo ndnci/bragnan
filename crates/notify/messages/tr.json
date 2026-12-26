@@ -106,6 +106,9 @@
   "skill_change_title": "Gözden geçirilecek bir iyileştirme: {skill}",
   "skill_merge_title": "Birleştirilecek iki beceri: {skill}",
   "skill_retire_title": "Artık kullanılmayan bir beceri: {skill}",
+  "memory_tidy_title": "Belleğiniz gözden geçirildi",
+  "memory_tidy_asked": "Cevabınız bekleniyor: {count}",
+  "memory_tidy_done": "Aynı şeyi söyledikleri için bir araya getirildi: {count}",
   "training_ready_title": "Eğitim tamamlandı: {name}",
   "training_better": "Model, daha önce görmediği satırlarda tahminden daha iyi performans gösteriyor. Raporunu okumak ve kullanmak için açın.",
   "training_unsure": "Bu tabloyla, modelin tahminden daha iyi olduğu söylenemez. Raporu nedenini açıklıyor.",
@@ -131,6 +134,9 @@
   "mcp_body": "Asistanınız onu bağlamanızı öneriyor. Nerede ve neden olduğunu okuyun, ardından bağlayın veya reddedin.",
   "script_title": "{name}: bir program onayınızı bekliyor",
   "script_body": "Otomasyonlar bölümünde, ulaşabileceği sitelerle birlikte okuyun, ardından onaylayın veya reddedin.",
+  "automation_proposal_title": "{name}: bir değişiklik önerildi",
+  "automation_list_gone": "Görevlerini koyduğu liste silindi, bu yüzden her seferinde başarısız oluyor. Görevleri bunun yerine gelen kutunuza gidebilir.",
+  "nothing_new": "Yeni bir şey yok.",
   "views": {
     "yes": "Evet",
     "no": "Hayır",
@@ -300,5 +306,15 @@
     "worked": "Okunacak: {title}",
     "unfinished": "Tamamlanmadı: {title}",
     "unfinished_body": "Bir şey beni sona ulaşmadan durdurdu. Ne olduğunu görmek veya tekrar denememi sağlamak için görevi açın."
+  },
+  "goal": {
+    "begin": "Bu hedefe doğru çalışın: {goal}",
+    "go_on": "Bu hedefe doğru devam edin (adım {turn} / {turns}): {goal}",
+    "when": "Şu durumda ulaşılır: {when}",
+    "reached": "Hedefe ulaşıldı: {goal}",
+    "paused": "Hedef beklemede: {goal}",
+    "turns": "Tüm adımları tükendi. Hedefe daha fazla adım eklemek için açın.",
+    "failed": "Bir şeyler ters gitti, bu yüzden orada durdum. Ne olduğunu görmek veya devam etmemi sağlamak için hedefi açın.",
+    "see": "Sonucu görmek için konuşmasını açın."
   }
 }
