@@ -4139,6 +4139,7 @@
       "promptHelp": "S’exécute comme un message de votre part, avec vos permissions ; les actions sensibles demandent toujours d’abord.",
       "title": "Titre",
       "titleHelp": "'{date}' devient la date de l’exécution.",
+      "rowHelp": "Le nom d’une colonne entre accolades, comme '{Company}', devient ce que la ligne indique à cet endroit, dans le titre et dans le texte.",
       "notes": "Notes",
       "body": "Message",
       "priority": "Priorité",

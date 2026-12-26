@@ -279,3 +279,23 @@ async fn a_request_finds_its_tool_in_every_language() {
         "languages in which words find too little: {poor:?}"
     );
 }
+
+#[tokio::test]
+async fn a_table_to_keep_is_made_with_the_tool_that_makes_it() {
+    let r = Registry::builtin();
+    for (locale, request) in [
+        ("en", "Make me a table to follow my job applications"),
+        ("fr", "Crée-moi un tableau pour suivre mes candidatures"),
+        (
+            "de",
+            "Erstelle mir eine Tabelle, um meine Bewerbungen zu verfolgen",
+        ),
+        ("es", "Hazme una tabla para seguir mis candidaturas"),
+    ] {
+        let offered = select(&r, request, locale, None, &VectorCache::default(), MAX_OFFERED).await;
+        assert!(
+            offered.contains(crate::tools::tables::CHANGE),
+            "{locale}: {offered:?}"
+        );
+    }
+}

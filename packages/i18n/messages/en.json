@@ -4139,6 +4139,7 @@
       "promptHelp": "Runs like a message from you, with your permissions; sensitive actions still ask first.",
       "title": "Title",
       "titleHelp": "'{date}' becomes the date of the run.",
+      "rowHelp": "The name of a column in braces, such as '{Company}', becomes what the row says there, in the title and in the text.",
       "notes": "Notes",
       "body": "Message",
       "priority": "Priority",
