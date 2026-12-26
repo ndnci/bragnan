@@ -150,7 +150,8 @@ export function PhoneQuestion({ id, asks, status }: { id: string; asks: PhoneAsk
               kind="danger"
               label={t("decline")}
               busy={busy === "decline"}
-              disabled={!!busy}
+              // Looking for a position takes a while: nobody has to wait for it to say no.
+              disabled={!!busy && busy !== "get"}
               onPress={() => void decide(null)}
             />
           </View>

@@ -1,5 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { contactGiven, eventLines, eventsGiven, momentOf, placeGiven, span, wantOf, whenOf } from "./phone";
+import {
+  contactGiven,
+  eventLines,
+  eventsGiven,
+  firstPlace,
+  momentOf,
+  placeGiven,
+  span,
+  wantOf,
+  whenOf,
+} from "./phone";
 
 describe("what a phone gives", () => {
   it("is no closer than what was asked", () => {
@@ -8,6 +18,14 @@ describe("what a phone gives", () => {
     expect(placeGiven(at, false)).toEqual({ latitude: 48.86, longitude: 2.35, accuracy: 1000 });
     expect(placeGiven({ ...at, accuracy: 5000 }, false).accuracy).toBe(5000);
     expect(placeGiven({ ...at, accuracy: null }, false).accuracy).toBe(1000);
+  });
+
+  it("stops looking for a position that does not come", async () => {
+    const never = () => new Promise<null>(() => {});
+    const nothing = async () => null;
+    const broken = () => Promise.reject(new Error("no provider"));
+    expect(await firstPlace([nothing, broken, never, async () => "here"], 5)).toBe("here");
+    await expect(firstPlace([never, never], 5)).rejects.toThrow();
   });
 
   it("covers whole days, on the clock of the phone", () => {

@@ -76,6 +76,26 @@ export function placeGiven(
   };
 }
 
+/** How long each way of finding a position may take, in milliseconds. */
+const PLACE_WAIT = 15_000;
+
+/**
+ * The position, by the first way that finds it. Without a satellite nor a network that knows where it is, a phone may
+ * never answer: each way then has its time, and the last one ends with an error.
+ */
+export async function firstPlace<T>(ways: (() => Promise<T | null>)[], wait = PLACE_WAIT): Promise<T> {
+  for (const way of ways) {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const late = new Promise<null>((done) => {
+      timer = setTimeout(() => done(null), wait);
+    });
+    const found = await Promise.race([way().catch(() => null), late]);
+    clearTimeout(timer);
+    if (found) return found;
+  }
+  throw new Error("This phone does not find where it is.");
+}
+
 /** An event as the calendars of a phone give it. */
 export interface PhoneEvent {
   title?: string | null;

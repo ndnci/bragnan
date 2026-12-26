@@ -5,10 +5,11 @@
  * Expo Go does not have these parts: an app that is built does.
  */
 import { isRunningInExpoGo, requireOptionalNativeModule } from "expo";
-import { Platform } from "react-native";
+import { PermissionsAndroid, Platform } from "react-native";
 import {
   contactGiven,
   eventsGiven,
+  firstPlace,
   here,
   placeGiven,
   span,
@@ -34,13 +35,25 @@ type CalendarWindow = typeof import("expo-calendar/legacy");
 type Location = typeof import("expo-location");
 type Permission = { granted: boolean };
 
+/** How old a position may be when only the area is asked, in milliseconds. */
+const RECENT = 10 * 60_000;
+
 async function where(precise: boolean): Promise<Given | Without> {
   if (!requireOptionalNativeModule("ExpoLocation")) return "unavailable";
   const location = require("expo-location") as Location;
   if (!(await location.requestForegroundPermissionsAsync()).granted) return "denied";
-  const { coords } = await location.getCurrentPositionAsync({
-    accuracy: precise ? location.Accuracy.High : location.Accuracy.Low,
-  });
+  const now = (accuracy: import("expo-location").Accuracy) => () =>
+    location.getCurrentPositionAsync({ accuracy });
+  // The area is found without the satellites when the phone can: many cannot, with Google's own location turned off.
+  const { coords } = await firstPlace(
+    precise
+      ? [now(location.Accuracy.High)]
+      : [
+          () => location.getLastKnownPositionAsync({ maxAge: RECENT }),
+          now(location.Accuracy.Low),
+          now(location.Accuracy.High),
+        ],
+  );
   return { what: "where", phone: placeGiven(coords, precise) };
 }
 
@@ -58,10 +71,17 @@ async function contact(): Promise<Given | Without> {
   return { what: "contact", phone: contactGiven(details) };
 }
 
+/** On Android the package wants to write as well, which this app never asks for: the phone is asked to read, alone. */
+async function mayReadCalendars(calendar: Calendar): Promise<boolean> {
+  if (Platform.OS !== "android") return (await calendar.requestCalendarPermissions()).granted;
+  const { READ_CALENDAR } = PermissionsAndroid.PERMISSIONS;
+  return (await PermissionsAndroid.request(READ_CALENDAR)) === PermissionsAndroid.RESULTS.GRANTED;
+}
+
 async function events(from: string, to: string): Promise<Given | Without> {
   if (isRunningInExpoGo() || !requireOptionalNativeModule("CalendarNext")) return "unavailable";
   const calendar = require("expo-calendar") as Calendar;
-  if (!(await calendar.requestCalendarPermissions()).granted) return "denied";
+  if (!(await mayReadCalendars(calendar))) return "denied";
   const all = await calendar.getCalendars(calendar.EntityTypes.EVENT);
   const found = all.length > 0 ? await calendar.listEvents(all, ...span(from, to)) : [];
   return { what: "events", phone: { events: eventsGiven(found, Platform.OS === "android") } };
