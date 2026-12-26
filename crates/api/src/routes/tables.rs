@@ -5,6 +5,7 @@
 
 use axum::{
     Json,
+    body::Bytes,
     extract::{Path, Query as UrlQuery, State},
     http::{StatusCode, header},
     response::IntoResponse,
@@ -13,6 +14,7 @@ use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{Tx, db_err};
 use bragnan_tables::{
     self as tables, Actor, Changed, Detail, FEATURE, Field, FieldRequest, Table, TableRequest,
+    import::{self, Import, Plan, Received},
     pins::{self, Pin, PinRequest},
     query::{self, Filter, Found, Page, Query, Sort, Summary, SummaryRequest},
     rows::{self, Saved, Saving},
@@ -416,4 +418,93 @@ pub async fn pin(
     let all = pins::list(&mut tx).await?;
     commit(tx).await?;
     Ok(Json(all))
+}
+
+// ── Files ──────────────────────────────────────────────────────────────────
+
+#[derive(Deserialize, IntoParams)]
+#[into_params(parameter_in = Query)]
+pub struct TableFileQuery {
+    pub file_name: String,
+}
+
+/// Reads a file (CSV, TSV, Excel, or the archive Notion gives; at most 20 MB, as the raw request body) and guesses what each
+/// of its columns holds. Nothing is made yet: `startTableImport` does it, within a day.
+#[utoipa::path(post, operation_id = "readTableFile", path = "/api/v1/tables/imports", tag = "tables", params(TableFileQuery),
+    request_body(content = Vec<u8>, content_type = "application/octet-stream"),
+    responses((status = 201, body = Received), (status = 403, body = Problem), (status = 413, body = Problem),
+        (status = 422, body = Problem)))]
+pub async fn receive_file(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    UrlQuery(q): UrlQuery<TableFileQuery>,
+    body: Bytes,
+) -> ApiResult<(StatusCode, Json<Received>)> {
+    on(&state)?;
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let found = import::receive(&mut tx, &q.file_name, body.to_vec()).await?;
+    commit(tx).await?;
+    Ok((StatusCode::CREATED, Json(found)))
+}
+
+/// Makes the table, or the columns it lacks, as the person decided; its rows are then written in the background.
+#[utoipa::path(post, operation_id = "startTableImport", path = "/api/v1/tables/imports/{id}/start", tag = "tables",
+    params(("id" = Uuid, Path)), request_body = Plan,
+    responses((status = 202, body = Import), (status = 403, body = Problem), (status = 404, body = Problem),
+        (status = 409, body = Problem), (status = 422, body = Problem)))]
+pub async fn start_import(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Json(plan): Json<Plan>,
+) -> ApiResult<(StatusCode, Json<Import>)> {
+    on(&state)?;
+    let scope = ctx.scope();
+    let mut tx = state.db.scoped(scope).await?;
+    let started = import::start(&mut tx, scope, id, plan).await?;
+    commit(tx).await?;
+    Ok((StatusCode::ACCEPTED, Json(started)))
+}
+
+/// The caller's imports of the last day, the newest first.
+#[utoipa::path(get, operation_id = "listTableImports", path = "/api/v1/tables/imports", tag = "tables",
+    responses((status = 200, body = Vec<Import>), (status = 403, body = Problem)))]
+pub async fn imports(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResult<Json<Vec<Import>>> {
+    on(&state)?;
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let all = import::list(&mut tx).await?;
+    commit(tx).await?;
+    Ok(Json(all))
+}
+
+/// How far an import is, and what could not be kept.
+#[utoipa::path(get, operation_id = "getTableImport", path = "/api/v1/tables/imports/{id}", tag = "tables",
+    params(("id" = Uuid, Path)),
+    responses((status = 200, body = Import), (status = 403, body = Problem), (status = 404, body = Problem)))]
+pub async fn get_import(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<Json<Import>> {
+    on(&state)?;
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let one = import::one(&mut tx, id).await?;
+    commit(tx).await?;
+    Ok(Json(one))
+}
+
+/// Stops an import: the rows already written stay. A file that waits for a decision is forgotten.
+#[utoipa::path(delete, operation_id = "stopTableImport", path = "/api/v1/tables/imports/{id}", tag = "tables",
+    params(("id" = Uuid, Path)),
+    responses((status = 204), (status = 403, body = Problem), (status = 404, body = Problem)))]
+pub async fn stop_import(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<StatusCode> {
+    on(&state)?;
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    import::cancel(&mut tx, id).await?;
+    commit(tx).await?;
+    Ok(StatusCode::NO_CONTENT)
 }

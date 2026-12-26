@@ -210,5 +210,12 @@
     "value": 45,
     "file": "crates/agent/src/robots.rs",
     "find": "MINUTES: [i32; 3] = [5, 15, "
-  }
+  },
+  "tableFileMb": {
+    "value": 20,
+    "per": 1048576,
+    "file": "crates/tables/src/sheet.rs",
+    "find": "MAX_FILE: usize = "
+  },
+  "tableRows": { "value": 50000, "file": "crates/tables/src/lib.rs", "find": "MAX_ROWS: i64 = " }
 }
