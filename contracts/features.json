@@ -143,6 +143,16 @@
       "tools": ["old_server_look", "old_server_change", "old_server_fetch", "old_server_leave"]
     },
     {
+      "id": "tables",
+      "name": "Tables",
+      "about": "Databases people make for what they follow, that Bragnan fills, finds and counts",
+      "group": "work",
+      "switch": "own",
+      "default": true,
+      "section": "features",
+      "tools": ["list_tables", "find_rows", "save_rows", "delete_rows", "change_table"]
+    },
+    {
       "id": "tasks_alone",
       "name": "Tasks done alone",
       "about": "The assistant begins by itself the tasks people leave to it, and tells them when they can read the result",

@@ -786,6 +786,30 @@ pub fn router(state: AppState) -> Router {
             axum::routing::delete(routes::runs::delete_private_request),
         )
         .route("/conversations/{id}/messages", get(routes::runs::messages))
+        .route("/tables", get(routes::tables::list).post(routes::tables::create))
+        .route("/tables/search", get(routes::tables::search))
+        .route(
+            "/tables/{id}",
+            get(routes::tables::get)
+                .patch(routes::tables::update)
+                .delete(routes::tables::delete),
+        )
+        .route("/tables/{id}/fields", post(routes::tables::add_field))
+        .route(
+            "/tables/{id}/fields/{field_id}",
+            axum::routing::patch(routes::tables::update_field).delete(routes::tables::delete_field),
+        )
+        .route("/tables/{id}/rows", post(routes::tables::save_rows))
+        .route("/tables/{id}/rows/find", post(routes::tables::find_rows))
+        .route("/tables/{id}/rows/delete", post(routes::tables::delete_rows))
+        .route("/tables/{id}/rows/{row_id}", get(routes::tables::get_row))
+        .route("/tables/{id}/summary", post(routes::tables::summary))
+        .route("/tables/{id}/export", post(routes::tables::export))
+        .route("/tables/{id}/views", post(routes::tables::create_view))
+        .route(
+            "/tables/{id}/views/{view_id}",
+            axum::routing::patch(routes::tables::update_view).delete(routes::tables::delete_view),
+        )
         .route(
             "/tasks",
             get(routes::tasks::list_tasks).post(routes::tasks::create_task),

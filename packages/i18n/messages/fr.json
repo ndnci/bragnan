@@ -106,6 +106,10 @@
         "label": "Tâches",
         "description": "Votre liste d’actions partagée"
       },
+      "tables": {
+        "label": "Tableaux",
+        "description": "Vos listes avec des colonnes : candidatures, stocks, contacts…"
+      },
       "automations": {
         "label": "Automatisations",
         "description": "Travail récurrent et déclenché par événement"
@@ -1795,6 +1799,19 @@
       "no_answer": "Il n’y a pas encore de réponse à partager.",
       "too_many_links": "Vous avez déjà de nombreux liens. Arrêtez d’abord celui dont vous n’avez plus besoin.",
       "already_connected": "Ce serveur est déjà connecté.",
+      "computed": "Cette colonne est calculée : on ne peut pas y écrire.",
+      "not_there": "N’existe plus, ou vous ne pouvez pas le voir.",
+      "unknown_choice": "Ce n’est pas un des choix de la colonne.",
+      "unknown_field": "Ce tableau n’a pas cette colonne.",
+      "too_many_tables": "Cet espace a autant de tableaux qu’il peut en contenir.",
+      "too_many_fields": "Ce tableau a autant de colonnes qu’il peut en contenir.",
+      "too_many_views": "Ce tableau a autant de vues qu’il peut en contenir.",
+      "table_full": "Ce tableau a autant de lignes qu’il peut en contenir.",
+      "would_empty": "Certaines valeurs ne peuvent pas suivre ce changement.",
+      "already_twice": "Plusieurs lignes ont la même valeur dans cette colonne.",
+      "already_there": "Une autre ligne a déjà cette valeur, et la colonne ne l’accepte qu’une fois.",
+      "last_field": "Un tableau garde au moins une colonne.",
+      "used_by_formula": "Une colonne calculée utilise celle-ci : changez d’abord sa formule.",
       "feature_off": "C’est désactivé ici. Un administrateur peut l’activer dans Administration, Fonctionnalités.",
       "someone_else": "Cette tâche appartient à quelqu’un d’autre."
     },
@@ -3175,6 +3192,417 @@
       "yearly": "Tous les ans"
     }
   },
+  "tables": {
+    "intro": "Vos propres listes, avec les colonnes de votre choix. Votre assistant et vos automatisations peuvent les remplir, et y chercher leurs réponses.",
+    "none": {
+      "title": "Votre premier tableau",
+      "about": "Candidatures envoyées, prospects, stocks à surveiller, dépenses… Vous choisissez les colonnes ; votre assistant et vos automatisations les remplissent avec vous."
+    },
+    "all": "Tous les tableaux",
+    "rows": "{count, plural, one {# ligne} other {# lignes}}",
+    "archived": "Rangé",
+    "archivedInfo": "Rangé : il est gardé, et n’apparaît plus parmi vos tableaux",
+    "showArchived": "Afficher les tableaux rangés",
+    "search": "Rechercher",
+    "groupBy": "Regrouper par",
+    "noGroup": "Aucun groupe",
+    "columns": "Colonnes",
+    "hiddenColumns": "{count, plural, one {# colonne masquée} other {# colonnes masquées}}",
+    "empty": "Aucune ligne pour l’instant.",
+    "page": "Page {page}",
+    "ask": "Demander à Bragnan",
+    "askRequest": "À propos de mon tableau « {name} » : ",
+    "more": "Tout ce que ce tableau permet",
+    "edit": "Nom et icône",
+    "export": "Exporter en CSV",
+    "archive": "Ranger",
+    "unarchive": "Ressortir",
+    "name": "Nom",
+    "about": "À quoi il sert",
+    "aboutHelp": "Votre assistant le lit aussi : dites ici ce qui va dans ce tableau, et comment.",
+    "icon": "Icône",
+    "iconTable": "Tableau",
+    "yes": "Oui",
+    "no": "Non",
+    "gone": "N’existe plus",
+    "nothing": "rien",
+    "without": "Sans",
+    "untitled": "Sans nom",
+    "computed": "Calculé à partir des autres colonnes",
+    "nobody": "Personne à choisir dans cet espace",
+    "noFile": "Aucun fichier trouvé",
+    "noTask": "Aucune tâche trouvée",
+    "noRow": "Aucune ligne ne correspond.",
+    "open": "Ouvrir",
+    "openRow": "Ouvrir {name}",
+    "choose": "Sélectionner {name}",
+    "chooseAll": "Sélectionner toutes les lignes de cette page",
+    "sum": "Somme : {value}",
+    "sortUp": "Trier du plus petit au plus grand",
+    "sortDown": "Trier du plus grand au plus petit",
+    "filterBy": "Filtrer par cette colonne",
+    "hide": "Masquer",
+    "editCell": "Modifier {field} de {row} : {value}",
+    "add": "Ajouter",
+    "addRow": "Ajouter une ligne",
+    "addWithAll": "Avec toutes ses colonnes",
+    "rowAdded": "La ligne est ajoutée.",
+    "missing": "Encore à remplir : {fields}",
+    "allEmpty": "Remplissez au moins une colonne",
+    "namedBy": "Citée par",
+    "namedIn": "{table}, {field}",
+    "deleteRow": {
+      "action": "Supprimer cette ligne",
+      "confirm": "Supprimer « {name} » et son historique ? C’est définitif."
+    },
+    "deleteTable": {
+      "action": "Supprimer ce tableau",
+      "confirm": "Supprimer « {name} » avec {count, plural, =0 {ses colonnes} one {sa ligne} other {ses # lignes}}, ses vues et son historique ? C’est définitif. Pour simplement ne plus le voir, rangez-le."
+    },
+    "task": {
+      "make": "Créer une tâche",
+      "made": "La tâche est créée, et reliée à cette ligne.",
+      "column": "Tâches",
+      "needsColumn": "Une colonne « Tâches » va être ajoutée à ce tableau, pour relier la tâche à sa ligne."
+    },
+    "history": {
+      "title": "Ce qui s’est passé",
+      "none": "Rien pour l’instant.",
+      "someone": "Quelqu’un",
+      "created": {
+        "person": "{who} a ajouté cette ligne",
+        "agent": "L’assistant de {who} a ajouté cette ligne"
+      },
+      "changed": {
+        "person": "{who} a modifié cette ligne",
+        "agent": "L’assistant de {who} a modifié cette ligne"
+      },
+      "change": "{field} : {before}, puis {after}",
+      "request": "Voir la demande"
+    },
+    "fields": {
+      "add": "Ajouter une colonne",
+      "edit": "Modifier cette colonne",
+      "delete": "Supprimer cette colonne",
+      "deleteConfirm": "Supprimer la colonne « {name} », avec ce qu’elle contient dans chaque ligne ? C’est définitif.",
+      "more": "Tout ce que la colonne {name} permet",
+      "before": "Déplacer avant",
+      "after": "Déplacer après",
+      "name": "Nom",
+      "kind": "Ce qu’elle contient",
+      "wouldEmpty": "Certaines valeurs de « {name} » ne peuvent pas suivre ce changement, et seront vidées. Continuer ?",
+      "emptyThem": "Modifier, et les vider",
+      "currency": "Devise",
+      "decimals": "Chiffres après la virgule",
+      "decimalsAuto": "Autant qu’il y en a",
+      "unit": "Unité",
+      "unitExample": "km, %, h…",
+      "required": "Obligatoire",
+      "requiredAbout": "Aucune ligne n’est gardée sans elle.",
+      "unique": "Une seule fois",
+      "uniqueAbout": "Deux lignes n’ont jamais la même valeur : rien n’est ajouté deux fois, ni par vous ni par une automatisation.",
+      "uniqueNot": "Seulement pour un texte, un lien, une adresse e-mail, un numéro de téléphone, un nombre ou une date",
+      "table": "Tableau",
+      "tableAbout": "Les lignes de ce tableau pourront être choisies ici.",
+      "formula": "Formule",
+      "formulaAbout": "Par exemple prix * quantite. Aussi : round, min, max, avg, if.",
+      "formulaPut": "Insérer :",
+      "formulaNothing": "Ajoutez d’abord une colonne avec un nombre ou un montant : une formule calcule à partir d’eux."
+    },
+    "kindGroups": {
+      "words": "Mots",
+      "numbers": "Nombres",
+      "states": "Choix",
+      "moments": "Dates",
+      "links": "Liens"
+    },
+    "kinds": {
+      "text": {
+        "name": "Texte",
+        "about": "Un nom, quelques mots"
+      },
+      "long_text": {
+        "name": "Texte long",
+        "about": "Des notes, sur plusieurs lignes"
+      },
+      "url": {
+        "name": "Adresse web",
+        "about": "Un lien qui s’ouvre"
+      },
+      "email": {
+        "name": "Adresse e-mail",
+        "about": "Ouvre un nouveau message"
+      },
+      "phone": {
+        "name": "Numéro de téléphone",
+        "about": "Appelle depuis un téléphone"
+      },
+      "number": {
+        "name": "Nombre",
+        "about": "Avec une unité si vous voulez, et sa somme"
+      },
+      "money": {
+        "name": "Montant",
+        "about": "Dans la devise de votre choix, et sa somme"
+      },
+      "formula": {
+        "name": "Calculé",
+        "about": "Obtenu à partir des autres colonnes"
+      },
+      "choice": {
+        "name": "Choix",
+        "about": "Un état parmi plusieurs, chacun avec sa couleur"
+      },
+      "tags": {
+        "name": "Étiquettes",
+        "about": "Plusieurs choix dans une même ligne"
+      },
+      "checkbox": {
+        "name": "Case à cocher",
+        "about": "Oui ou non"
+      },
+      "date": {
+        "name": "Date",
+        "about": "Un jour"
+      },
+      "date_time": {
+        "name": "Date et heure",
+        "about": "Un moment précis"
+      },
+      "person": {
+        "name": "Personne",
+        "about": "Quelqu’un de cet espace"
+      },
+      "file": {
+        "name": "Fichier",
+        "about": "Parmi vos fichiers"
+      },
+      "row": {
+        "name": "Ligne d’un tableau",
+        "about": "Relie deux tableaux : un contact et son entreprise"
+      },
+      "task": {
+        "name": "Tâche",
+        "about": "Parmi vos tâches"
+      }
+    },
+    "choices": {
+      "title": "Choix",
+      "name": "Nom",
+      "add": "Ajouter un choix",
+      "remove": "Retirer ce choix",
+      "removeOne": "Retirer le choix {name}",
+      "typeFirst": "Écrivez d’abord son nom dans la recherche."
+    },
+    "filter": {
+      "title": "Quelles lignes sont affichées",
+      "button": "Filtrer",
+      "count": "{count, plural, one {# filtre} other {# filtres}}",
+      "which": "Comment les conditions vont ensemble",
+      "all": "Toutes à la fois",
+      "any": "Une seule suffit",
+      "none": "Aucune condition : toutes les lignes sont affichées.",
+      "add": "Ajouter une condition",
+      "remove": "Retirer cette condition",
+      "removeOne": "Retirer la condition sur {field}",
+      "done": "Terminé",
+      "field": "Colonne",
+      "op": "Condition",
+      "value": "Valeur",
+      "me": "Moi",
+      "these": "Ces personnes"
+    },
+    "ops": {
+      "values": {
+        "is": "est",
+        "is_not": "n’est pas",
+        "contains": "contient",
+        "does_not_contain": "ne contient pas",
+        "less": "est inférieur à",
+        "at_most": "est au plus",
+        "more": "est supérieur à",
+        "at_least": "est au moins",
+        "empty": "est vide",
+        "not_empty": "n’est pas vide"
+      },
+      "days": {
+        "is": "est le",
+        "is_not": "n’est pas le",
+        "contains": "contient",
+        "does_not_contain": "ne contient pas",
+        "less": "est avant",
+        "at_most": "est jusqu’au",
+        "more": "est après",
+        "at_least": "est à partir du",
+        "empty": "est vide",
+        "not_empty": "n’est pas vide"
+      }
+    },
+    "days": {
+      "today": "Aujourd’hui",
+      "today-7": "Il y a 7 jours",
+      "today-30": "Il y a 30 jours",
+      "today+7": "Dans 7 jours",
+      "today+30": "Dans 30 jours",
+      "day": "Une date"
+    },
+    "views": {
+      "title": "Vues",
+      "all": "Toutes les lignes",
+      "more": "Tout ce que la vue {name} permet",
+      "rename": "Renommer",
+      "delete": "Supprimer cette vue",
+      "deleteConfirm": "Supprimer la vue « {name} » ? Les lignes restent.",
+      "reset": "Annuler les changements",
+      "save": "Enregistrer dans « {name} »",
+      "keep": "Garder comme vue",
+      "keepAbout": "Ses filtres, son ordre et ses colonnes, retrouvés en un clic.",
+      "name": "Nom de la vue",
+      "nameExample": "À relancer cette semaine"
+    },
+    "several": {
+      "count": "{count, plural, one {# ligne sélectionnée} other {# lignes sélectionnées}}",
+      "change": "Modifier",
+      "changeTitle": "{count, plural, one {Modifier # ligne} other {Modifier # lignes}}",
+      "value": "Nouvelle valeur",
+      "emptyInfo": "Laissée vide, elle vide cette colonne dans ces lignes.",
+      "deleteConfirm": "{count, plural, one {Supprimer # ligne et son historique ?} other {Supprimer # lignes et leur historique ?}} C’est définitif.",
+      "none": "Ne rien sélectionner"
+    },
+    "new": {
+      "button": "Nouveau tableau",
+      "title": "Nouveau tableau",
+      "ask": "Demander à Bragnan de le créer",
+      "askAbout": "Dites ce que vous voulez suivre : votre assistant choisit les colonnes, et peut le remplir.",
+      "askExample": "Les offres d’emploi auxquelles je réponds, avec l’entreprise, la date, où ça en est et le lien",
+      "askSend": "Préparer la demande",
+      "request": "Crée-moi un tableau : {wish}",
+      "from": "Ou partir de",
+      "empty": "Un tableau vide",
+      "emptyAbout": "Une colonne, et vous ajoutez les autres",
+      "firstColumn": "Nom",
+      "space": "Espace",
+      "spaceAbout": "Les personnes d’un espace partagé voient ses tableaux.",
+      "make": "Créer le tableau"
+    },
+    "templates": {
+      "applications": {
+        "name": "Candidatures",
+        "columns": {
+          "job": "Poste",
+          "company": "Entreprise",
+          "state": "État",
+          "sentOn": "Envoyée le",
+          "link": "Offre",
+          "pay": "Salaire",
+          "notes": "Notes"
+        },
+        "choices": {
+          "state": {
+            "toSend": "À envoyer",
+            "sent": "Envoyée",
+            "interview": "Entretien",
+            "offer": "Offre reçue",
+            "refused": "Refusée"
+          }
+        }
+      },
+      "prospects": {
+        "name": "Prospects",
+        "columns": {
+          "name": "Nom",
+          "email": "E-mail",
+          "phone": "Téléphone",
+          "state": "État",
+          "amount": "Montant",
+          "followUp": "À relancer le",
+          "notes": "Notes"
+        },
+        "choices": {
+          "state": {
+            "toContact": "À contacter",
+            "contacted": "Contacté",
+            "interested": "Intéressé",
+            "won": "Gagné",
+            "lost": "Perdu"
+          }
+        }
+      },
+      "stock": {
+        "name": "Stocks à surveiller",
+        "columns": {
+          "product": "Produit",
+          "shop": "Page",
+          "price": "Prix",
+          "state": "Stock",
+          "seenAt": "Vu le"
+        },
+        "choices": {
+          "state": {
+            "inStock": "En stock",
+            "few": "Bientôt épuisé",
+            "soldOut": "Épuisé"
+          }
+        }
+      },
+      "expenses": {
+        "name": "Dépenses",
+        "columns": {
+          "what": "Quoi",
+          "amount": "Montant",
+          "day": "Date",
+          "category": "Catégorie",
+          "receipt": "Reçu"
+        },
+        "choices": {
+          "category": {
+            "home": "Maison",
+            "food": "Alimentation",
+            "transport": "Transport",
+            "leisure": "Loisirs",
+            "other": "Autre"
+          }
+        }
+      },
+      "contacts": {
+        "name": "Contacts",
+        "columns": {
+          "name": "Nom",
+          "email": "E-mail",
+          "phone": "Téléphone",
+          "birthday": "Anniversaire",
+          "groups": "Groupes"
+        },
+        "choices": {
+          "groups": {
+            "family": "Famille",
+            "friends": "Amis",
+            "work": "Travail"
+          }
+        }
+      },
+      "reading": {
+        "name": "Livres et films",
+        "columns": {
+          "title": "Titre",
+          "by": "De",
+          "state": "État",
+          "score": "Note",
+          "link": "Lien"
+        },
+        "choices": {
+          "state": {
+            "later": "Pour plus tard",
+            "now": "En cours",
+            "done": "Terminé"
+          }
+        }
+      }
+    },
+    "readOnly": "Vous pouvez consulter ce tableau, pas le modifier.",
+    "lastColumn": "Il reste toujours une colonne.",
+    "linkedGone": "Le tableau où étaient ces lignes n’existe plus."
+  },
   "inbox": {
     "label": "Notifications",
     "labelCount": "{count, plural, one {Notifications : # nouvelle} other {Notifications : # nouvelles}}",
@@ -4144,6 +4572,7 @@
       "memories": "Souvenirs",
       "files": "Fichiers",
       "tasks": "Tâches",
+      "tables": "Tableaux",
       "people": "Personnes"
     },
     "in": {
@@ -10182,6 +10611,7 @@
     "groups": {
       "memory": "Mémoire",
       "tasks": "Tâches et rappels",
+      "tables": "Tableaux",
       "automations": "Automatisations",
       "calendar": "Agenda",
       "mail": "E-mail",
@@ -10339,7 +10769,12 @@
       "old_server_look": "Regarder l’ancien serveur",
       "old_server_change": "Changer quelque chose sur l’ancien serveur",
       "old_server_fetch": "Rapporter un dossier de l’ancien serveur",
-      "old_server_leave": "Quitter l’ancien serveur"
+      "old_server_leave": "Quitter l’ancien serveur",
+      "list_tables": "Regarder les tableaux",
+      "find_rows": "Trouver des lignes dans un tableau",
+      "save_rows": "Écrire des lignes dans un tableau",
+      "delete_rows": "Supprimer des lignes d’un tableau",
+      "change_table": "Créer ou modifier un tableau"
     },
     "about": {
       "addresses_create": "Crée un alias ou une adresse temporaire qui arrive chez vous.",
@@ -10482,7 +10917,12 @@
       "old_server_look": "Lance une commande qui ne fait que lire sur le serveur d’où vous venez.",
       "old_server_change": "Lance toute autre commande sur le serveur d’où vous venez, après votre réponse.",
       "old_server_fetch": "Rapporte le dossier de votre ancien assistant et l’importe, sauf ses clés.",
-      "old_server_leave": "Supprime la clé du serveur d’où vous venez."
+      "old_server_leave": "Supprime la clé du serveur d’où vous venez.",
+      "list_tables": "Lit la liste de vos tableaux et leurs colonnes.",
+      "find_rows": "Trouve des lignes d’un tableau, les compte et fait les totaux.",
+      "save_rows": "Ajoute ou modifie des lignes d’un tableau, sans ajouter deux fois la même.",
+      "delete_rows": "Supprime pour de bon des lignes d’un tableau.",
+      "change_table": "Crée un tableau pour vous, ou change son nom et ses colonnes."
     },
     "details": {
       "addresses_create": "Crée une adresse sur le domaine de ce serveur, qui arrive dans votre adresse principale : un alias au nom de votre choix, ou une adresse temporaire au nom aléatoire, pour une inscription par exemple. Une adresse temporaire cesse de recevoir après la durée donnée, d’une heure à {$addressDays} jours. Vous approuvez chaque adresse avant sa création.",
@@ -10625,7 +11065,12 @@
       "old_server_look": "Liste des dossiers, lit des fichiers et des journaux, et demande aux services et à l’ancien assistant comment ils vont, sur le serveur dont vous avez donné la clé dans Import. Seulement des commandes d’une liste fermée, qui lisent et ne changent rien. Les fichiers de clés et de mots de passe ne sont jamais lus, et ce qui y ressemble dans une réponse est masqué. Il n’existe que dans la conversation lancée depuis Import, jusqu’à la suppression de sa clé, après un jour au plus.",
       "old_server_change": "Lance une commande qui n’est pas dans la liste de celles qui ne font que lire : mettre l’ancien assistant en pause, le relancer, son export, ou autre chose. Vous lisez d’abord la commande entière, et chacune attend votre réponse, sauf si vous avez laissé Bragnan mettre en pause, relancer, exporter et copier seul en créant la clé. Ce qu’elle fait là-bas ne se défait pas depuis Bragnan. Au plus {$oldServerCommands} commandes sont lancées sur un serveur.",
       "old_server_fetch": "Archive un dossier de l’ancien serveur, le rapporte ici par SSH et l’importe : souvenirs, conversations, compétences, fichiers, tâches, et automatisations, qui restent en pause. Les clés et mots de passe trouvés vous attendent sur l’écran de l’import. Tout ce qu’il a rapporté peut être retiré, en entier, depuis cet écran.",
-      "old_server_leave": "Termine le travail sur l’ancien serveur et supprime sa clé de Bragnan. Plus rien n’y est accessible, sauf si vous créez une autre clé dans Import."
+      "old_server_leave": "Termine le travail sur l’ancien serveur et supprime sa clé de Bragnan. Plus rien n’y est accessible, sauf si vous créez une autre clé dans Import.",
+      "list_tables": "Lit les noms de vos tableaux et de ceux partagés dans vos espaces, leur nombre de lignes et les colonnes de l’un d’eux. Ne change rien.",
+      "find_rows": "Trouve des lignes d’un de vos tableaux par conditions, par mots et dans un ordre, ou les compte et additionne leurs nombres. Lit vos tableaux et ceux partagés dans vos espaces, et ne change rien.",
+      "save_rows": "Ajoute des lignes à un de vos tableaux ou modifie celles qui y sont : toutes, ou aucune si l’une est fausse. Une ligne déjà présente est modifiée au lieu d’être ajoutée une seconde fois. Chaque changement reste dans l’historique de la ligne, avec la demande qui l’a fait. Dans un espace partagé, les autres le voient. Un mot de passe ou une clé est refusé.",
+      "delete_rows": "Supprime pour de bon des lignes d’un tableau, avec leur historique : impossible de les retrouver. Vous voyez d’abord le nom des lignes. Les colonnes et le tableau lui-même ne sont supprimés que par vous, sur leur écran.",
+      "change_table": "Crée un tableau avec les colonnes qui conviennent à ce que vous suivez, ou en modifie un : son nom, ses colonnes, leurs choix. Ne vide jamais une case, et ne supprime jamais une colonne ni un tableau : c’est vous qui le faites, sur leur écran."
     }
   },
   "notFound": {
@@ -11560,6 +12005,12 @@
         "about": "Dans Import, une personne peut laisser Bragnan s’occuper du serveur de son ancien assistant, par SSH, avec une clé qui dure un jour. Il lui demande avant d’y changer quoi que ce soit, sauf si elle le laisse faire seul ce qui est simple. Récupérer un dossier par SSH reste possible dans tous les cas.",
         "value_on": "Activé : proposé dans Import",
         "value_off": "Désactivé : un dossier peut toujours être récupéré"
+      },
+      "feature_tables": {
+        "name": "Tableaux",
+        "about": "Chacun crée ses propres tableaux (candidatures, stocks, contacts…), avec les colonnes de son choix. Son assistant et ses automatisations les remplissent et comptent ce qu’il y a dedans. Les désactiver ne supprime rien.",
+        "value_on": "Activé : chacun a Tableaux dans le menu",
+        "value_off": "Désactivé : les tableaux sont gardés, et personne ne les ouvre"
       },
       "feature_tasks_alone": {
         "name": "Tâches réalisées seules",

@@ -12,6 +12,7 @@ import {
   IconLock,
   IconMessages,
   IconServerCog,
+  IconTable,
   IconUserCircle,
   type Icon,
 } from "@tabler/icons-react";
@@ -25,6 +26,8 @@ export interface MenuItem {
   admin?: true;
   /** What adding something there asks of the role; what is there is shown. */
   uses?: Capability;
+  /** Shown while the instance offers this (`contracts/features.json`). */
+  offered?: string;
 }
 
 /**
@@ -37,6 +40,7 @@ export const menuItems: MenuItem[] = [
   { id: "memory", uses: "write", icon: IconBrain },
   { id: "vault", uses: "write", icon: IconLock },
   { id: "tasks", uses: "write", icon: IconChecklist },
+  { id: "tables", uses: "write", offered: "tables", icon: IconTable },
   { id: "calendar", uses: "write", icon: IconCalendar },
   { id: "automations", uses: "automations", icon: IconClockPlay },
   { id: "stats", icon: IconChartBar },
@@ -54,9 +58,15 @@ export const placesApart: MenuItem[] = [{ id: "requests", icon: IconMessages }];
 export const placeOf = (panel: PanelId | null | undefined): MenuItem | undefined =>
   [...menuItems, ...placesApart].find((m) => m.id === panel);
 
-/** The places this person can open. */
-export function menuFor(role: Parameters<typeof administers>[0]): MenuItem[] {
-  return menuItems.filter((m) => !m.admin || administers(role));
+/** The places this person can open, on this instance. */
+export function menuFor(
+  me: { role: Parameters<typeof administers>[0]; features?: readonly string[] } | null | undefined,
+): MenuItem[] {
+  return menuItems.filter(
+    (m) =>
+      (!m.admin || administers(me?.role ?? null)) &&
+      (!m.offered || (me?.features?.includes(m.offered) ?? false)),
+  );
 }
 
 /**

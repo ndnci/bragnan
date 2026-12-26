@@ -106,6 +106,10 @@
         "label": "작업",
         "description": "공유 작업 목록"
       },
+      "tables": {
+        "label": "테이블",
+        "description": "열이 있는 목록: 애플리케이션, 재고, 연락처…"
+      },
       "automations": {
         "label": "자동화",
         "description": "반복 및 이벤트 기반 작업"
@@ -1795,6 +1799,19 @@
       "no_answer": "아직 공유할 답변이 없습니다.",
       "too_many_links": "이미 많은 링크가 있습니다. 먼저 더 이상 필요하지 않은 링크를 중지하세요.",
       "already_connected": "이 서버는 이미 연결되어 있습니다.",
+      "computed": "이 열은 계산된 열입니다: 쓸 수 없습니다.",
+      "not_there": "더 이상 존재하지 않거나 볼 수 없습니다.",
+      "unknown_choice": "이것은 열의 선택 항목 중 하나가 아닙니다.",
+      "unknown_field": "이 테이블에는 해당 열이 없습니다.",
+      "too_many_tables": "이 공간은 테이블을 최대한 많이 보유하고 있습니다.",
+      "too_many_fields": "이 테이블은 열을 최대한 많이 보유하고 있습니다.",
+      "too_many_views": "이 테이블은 보기를 최대한 많이 보유하고 있습니다.",
+      "table_full": "이 테이블은 행을 최대한 많이 보유하고 있습니다.",
+      "would_empty": "일부 값이 이 변경을 따를 수 없습니다.",
+      "already_twice": "여러 행이 이 열에서 동일한 값을 가지고 있습니다.",
+      "already_there": "다른 행이 이미 이 값을 가지고 있으며, 열은 한 번만 허용합니다.",
+      "last_field": "테이블은 최소한 하나의 열을 유지합니다.",
+      "used_by_formula": "계산된 열이 이 열을 사용합니다: 먼저 수식을 변경하세요.",
       "feature_off": "이 기능은 여기서 꺼져 있습니다. 관리자가 관리, 기능에서 켤 수 있습니다.",
       "someone_else": "이 작업은 다른 사람의 것입니다."
     },
@@ -3175,6 +3192,417 @@
       "yearly": "매년"
     }
   },
+  "tables": {
+    "intro": "직접 선택한 열이 있는 나만의 목록입니다. 어시스턴트와 자동화 기능이 목록을 채우고 답변할 수 있습니다.",
+    "none": {
+      "title": "첫 번째 테이블",
+      "about": "보낸 애플리케이션, 잠재 고객, 주시할 재고, 지출… 열을 선택하면 어시스턴트와 자동화 기능이 함께 채워줍니다."
+    },
+    "all": "모든 테이블",
+    "rows": "{count, plural, one {#행} other {#행}}",
+    "archived": "보관됨",
+    "archivedInfo": "보관됨: 유지되며 더 이상 테이블 목록에 표시되지 않습니다.",
+    "showArchived": "보관된 테이블 표시하세요",
+    "search": "검색",
+    "groupBy": "그룹화 기준",
+    "noGroup": "그룹 없음",
+    "columns": "열",
+    "hiddenColumns": "{count, plural, one {#개 숨겨진 열} other {#개 숨겨진 열}}",
+    "empty": "아직 행이 없습니다.",
+    "page": "페이지 {page}",
+    "ask": "Bragnan에게 물어보세요",
+    "askRequest": "내 테이블 “{name}”에 대해: ",
+    "more": "이 테이블이 할 수 있는 모든 것",
+    "edit": "이름 및 아이콘",
+    "export": "CSV로 내보내세요",
+    "archive": "보관하세요",
+    "unarchive": "보관 해제하세요",
+    "name": "이름",
+    "about": "용도",
+    "aboutHelp": "어시스턴트도 읽습니다: 이 테이블에 무엇이 어떻게 들어가는지 여기에 적어주세요.",
+    "icon": "아이콘",
+    "iconTable": "테이블",
+    "yes": "예",
+    "no": "아니요",
+    "gone": "더 이상 없습니다",
+    "nothing": "없음",
+    "without": "없이",
+    "untitled": "이름 없음",
+    "computed": "다른 열에서 계산됩니다",
+    "nobody": "이 공간에서 선택할 사람이 없습니다",
+    "noFile": "파일을 찾을 수 없습니다",
+    "noTask": "작업을 찾을 수 없습니다",
+    "noRow": "일치하는 행이 없습니다.",
+    "open": "여세요",
+    "openRow": "{name} 여세요",
+    "choose": "{name} 선택하세요",
+    "chooseAll": "이 페이지의 모든 행 선택하세요",
+    "sum": "합계: {value}",
+    "sortUp": "정렬, 작은 순",
+    "sortDown": "정렬, 큰 순",
+    "filterBy": "이 열로 필터",
+    "hide": "숨기기",
+    "editCell": "{row}의 {field} 변경: {value}",
+    "add": "추가",
+    "addRow": "행 추가",
+    "addWithAll": "모든 열과 함께",
+    "rowAdded": "행이 추가되었습니다.",
+    "missing": "아직 입력해야 할 항목: {fields}",
+    "allEmpty": "하나 이상의 열을 입력하세요",
+    "namedBy": "이름 지정자",
+    "namedIn": "{table}, {field}",
+    "deleteRow": {
+      "action": "이 행 삭제",
+      "confirm": "“{name}” 및 해당 기록을 삭제하시겠습니까? 이 작업은 취소할 수 없습니다."
+    },
+    "deleteTable": {
+      "action": "이 테이블 삭제",
+      "confirm": "“{name}” 및 {count, plural, =0 {해당 열} one {해당 #개 행} other {해당 #개 행}}, 해당 보기 및 기록을 삭제하시겠습니까? 이 작업은 취소할 수 없습니다. 보이지 않게 하려면 대신 보관하세요."
+    },
+    "task": {
+      "make": "작업 만들기",
+      "made": "작업이 생성되었으며 이 행에 연결되었습니다.",
+      "column": "작업",
+      "needsColumn": "이 테이블에 “작업” 열이 추가되어 작업을 해당 행에 연결합니다."
+    },
+    "history": {
+      "title": "변경 내역",
+      "none": "아직 없습니다.",
+      "someone": "누군가",
+      "created": {
+        "person": "{who}님이 이 행을 추가했습니다",
+        "agent": "{who}님의 어시스턴트가 이 행을 추가했습니다"
+      },
+      "changed": {
+        "person": "{who}님이 이 행을 변경했습니다",
+        "agent": "{who}님의 어시스턴트가 이 행을 변경했습니다"
+      },
+      "change": "{field}: {before}, 그 다음 {after}",
+      "request": "요청 보기"
+    },
+    "fields": {
+      "add": "열 추가",
+      "edit": "이 열 변경",
+      "delete": "이 열 삭제",
+      "deleteConfirm": "“{name}” 열과 모든 행에 포함된 내용을 삭제하시겠습니까? 이 작업은 취소할 수 없습니다.",
+      "more": "열 {name}이(가) 할 수 있는 모든 것",
+      "before": "앞으로 이동",
+      "after": "뒤로 이동",
+      "name": "이름",
+      "kind": "데이터 유형",
+      "wouldEmpty": "“{name}”의 일부 값이 이 변경을 따를 수 없어 비워집니다. 계속하시겠습니까?",
+      "emptyThem": "변경하고 비우기",
+      "currency": "통화",
+      "decimals": "소수점 이하 자릿수",
+      "decimalsAuto": "있는 만큼",
+      "unit": "단위",
+      "unitExample": "km, %, 시간…",
+      "required": "필수",
+      "requiredAbout": "이 값이 없으면 행이 저장되지 않습니다.",
+      "unique": "고유",
+      "uniqueAbout": "두 행이 같은 값을 가지지 않습니다. 사용자나 자동화에 의해 중복으로 추가되지 않습니다.",
+      "uniqueNot": "텍스트, 링크, 이메일 주소, 전화번호, 숫자 또는 날짜에만 해당됩니다.",
+      "table": "테이블",
+      "tableAbout": "해당 테이블의 행을 여기서 선택할 수 있습니다.",
+      "formula": "수식",
+      "formulaAbout": "예: 가격 * 수량. 또한: round, min, max, avg, if.",
+      "formulaPut": "입력:",
+      "formulaNothing": "먼저 숫자나 금액 열을 추가하세요. 수식이 이를 기반으로 계산합니다."
+    },
+    "kindGroups": {
+      "words": "텍스트",
+      "numbers": "숫자",
+      "states": "선택",
+      "moments": "날짜",
+      "links": "링크"
+    },
+    "kinds": {
+      "text": {
+        "name": "텍스트",
+        "about": "이름, 몇 단어"
+      },
+      "long_text": {
+        "name": "긴 텍스트",
+        "about": "여러 줄의 메모"
+      },
+      "url": {
+        "name": "웹 주소",
+        "about": "열리는 링크"
+      },
+      "email": {
+        "name": "이메일 주소",
+        "about": "새 메시지를 엽니다"
+      },
+      "phone": {
+        "name": "전화번호",
+        "about": "전화로 통화"
+      },
+      "number": {
+        "name": "숫자",
+        "about": "원하는 경우 단위를 추가할 수 있으며 합계를 표시합니다"
+      },
+      "money": {
+        "name": "금액",
+        "about": "선택한 통화로 표시되며 합계를 표시합니다"
+      },
+      "formula": {
+        "name": "계산됨",
+        "about": "다른 열에서 계산됩니다"
+      },
+      "choice": {
+        "name": "선택",
+        "about": "여러 상태 중 하나이며 각각 색상이 있습니다"
+      },
+      "tags": {
+        "name": "태그",
+        "about": "하나의 행에 여러 선택"
+      },
+      "checkbox": {
+        "name": "체크박스",
+        "about": "예 또는 아니요"
+      },
+      "date": {
+        "name": "날짜",
+        "about": "하루"
+      },
+      "date_time": {
+        "name": "날짜 및 시간",
+        "about": "정확한 시점"
+      },
+      "person": {
+        "name": "사람",
+        "about": "이 공간의 사용자"
+      },
+      "file": {
+        "name": "파일",
+        "about": "내 파일에서"
+      },
+      "row": {
+        "name": "테이블의 행",
+        "about": "두 테이블(연락처와 회사)을 연결합니다"
+      },
+      "task": {
+        "name": "작업",
+        "about": "작업 목록에서"
+      }
+    },
+    "choices": {
+      "title": "선택 항목",
+      "name": "이름",
+      "add": "선택 항목을 추가하세요",
+      "remove": "이 선택 항목을 제거하세요",
+      "removeOne": "선택 항목 {name}을 제거하세요",
+      "typeFirst": "먼저 검색에 이름을 입력하세요."
+    },
+    "filter": {
+      "title": "표시할 행",
+      "button": "필터",
+      "count": "{count, plural, one {#개 필터} other {#개 필터}}",
+      "which": "조건 결합 방식",
+      "all": "모든 조건",
+      "any": "하나만 충족",
+      "none": "조건 없음: 모든 행이 표시됩니다.",
+      "add": "조건을 추가하세요",
+      "remove": "이 조건을 제거하세요",
+      "removeOne": "{field} 조건을 제거하세요",
+      "done": "완료",
+      "field": "열",
+      "op": "조건",
+      "value": "값",
+      "me": "저",
+      "these": "이 사람들"
+    },
+    "ops": {
+      "values": {
+        "is": "같음",
+        "is_not": "같지 않음",
+        "contains": "포함",
+        "does_not_contain": "포함하지 않습니다",
+        "less": "미만입니다",
+        "at_most": "이하입니다",
+        "more": "초과입니다",
+        "at_least": "이상입니다",
+        "empty": "비어 있습니다",
+        "not_empty": "비어 있지 않습니다"
+      },
+      "days": {
+        "is": "같습니다",
+        "is_not": "같지 않습니다",
+        "contains": "포함합니다",
+        "does_not_contain": "포함하지 않습니다",
+        "less": "이전입니다",
+        "at_most": "까지입니다",
+        "more": "이후입니다",
+        "at_least": "부터입니다",
+        "empty": "비어 있습니다",
+        "not_empty": "비어 있지 않습니다"
+      }
+    },
+    "days": {
+      "today": "오늘",
+      "today-7": "7일 전",
+      "today-30": "30일 전",
+      "today+7": "7일 후",
+      "today+30": "30일 후",
+      "day": "날짜"
+    },
+    "views": {
+      "title": "보기",
+      "all": "모든 행",
+      "more": "보기 {name}이(가) 할 수 있는 모든 것",
+      "rename": "이름 바꾸기",
+      "delete": "이 보기 삭제",
+      "deleteConfirm": "보기 “{name}”을(를) 삭제할까요? 행은 유지됩니다.",
+      "reset": "변경 사항 취소",
+      "save": "“{name}”에 저장",
+      "keep": "보기로 유지",
+      "keepAbout": "필터, 정렬 순서, 열을 한 번의 클릭으로 다시 찾을 수 있습니다.",
+      "name": "보기 이름",
+      "nameExample": "이번 주 후속 작업"
+    },
+    "several": {
+      "count": "{count, plural, one {#개 행 선택되었습니다} other {#개 행 선택되었습니다}}",
+      "change": "변경",
+      "changeTitle": "{count, plural, one {#개 행 변경} other {#개 행 변경}}",
+      "value": "새 값",
+      "emptyInfo": "비워두면 이 열이 해당 행에서 비워집니다.",
+      "deleteConfirm": "{count, plural, one {#개 행과 그 기록을 삭제할까요?} other {#개 행들과 그 기록들을 삭제할까요?}} 이 작업은 되돌릴 수 없습니다.",
+      "none": "선택 안 함"
+    },
+    "new": {
+      "button": "새 테이블",
+      "title": "새 테이블",
+      "ask": "Bragnan에게 만들도록 요청하세요",
+      "askAbout": "추적하려는 내용을 말씀하세요. 어시스턴트가 열을 선택하고 채울 수 있습니다.",
+      "askExample": "내가 응답하는 채용 제안, 회사, 날짜, 진행 상황, 링크",
+      "askSend": "요청을 준비하세요",
+      "request": "테이블을 만들어 주세요: {wish}",
+      "from": "또는 다음에서 시작하세요",
+      "empty": "빈 테이블",
+      "emptyAbout": "하나의 열로 시작하고 나머지는 추가하세요.",
+      "firstColumn": "이름",
+      "space": "공간",
+      "spaceAbout": "공유 공간의 구성원은 해당 테이블을 볼 수 있습니다.",
+      "make": "테이블 만들기"
+    },
+    "templates": {
+      "applications": {
+        "name": "채용 지원",
+        "columns": {
+          "job": "직무",
+          "company": "회사",
+          "state": "상태",
+          "sentOn": "발송일",
+          "link": "공고",
+          "pay": "급여",
+          "notes": "메모"
+        },
+        "choices": {
+          "state": {
+            "toSend": "발송 예정",
+            "sent": "발송 완료",
+            "interview": "면접",
+            "offer": "제안 수신",
+            "refused": "거절됨"
+          }
+        }
+      },
+      "prospects": {
+        "name": "잠재 고객",
+        "columns": {
+          "name": "이름",
+          "email": "이메일",
+          "phone": "전화번호",
+          "state": "상태",
+          "amount": "금액",
+          "followUp": "후속 조치일",
+          "notes": "메모"
+        },
+        "choices": {
+          "state": {
+            "toContact": "연락 예정",
+            "contacted": "연락 완료",
+            "interested": "관심 있음",
+            "won": "성사",
+            "lost": "실패"
+          }
+        }
+      },
+      "stock": {
+        "name": "관심 재고",
+        "columns": {
+          "product": "제품",
+          "shop": "페이지",
+          "price": "가격",
+          "state": "재고",
+          "seenAt": "확인일"
+        },
+        "choices": {
+          "state": {
+            "inStock": "재고 있음",
+            "few": "소량 남음",
+            "soldOut": "품절"
+          }
+        }
+      },
+      "expenses": {
+        "name": "지출",
+        "columns": {
+          "what": "항목",
+          "amount": "금액",
+          "day": "날짜",
+          "category": "카테고리",
+          "receipt": "영수증"
+        },
+        "choices": {
+          "category": {
+            "home": "주거",
+            "food": "식비",
+            "transport": "교통",
+            "leisure": "여가",
+            "other": "기타"
+          }
+        }
+      },
+      "contacts": {
+        "name": "연락처",
+        "columns": {
+          "name": "이름",
+          "email": "이메일",
+          "phone": "전화번호",
+          "birthday": "생일",
+          "groups": "그룹"
+        },
+        "choices": {
+          "groups": {
+            "family": "가족",
+            "friends": "친구",
+            "work": "직장"
+          }
+        }
+      },
+      "reading": {
+        "name": "도서 및 영화",
+        "columns": {
+          "title": "제목",
+          "by": "저자/감독",
+          "state": "상태",
+          "score": "평점",
+          "link": "링크"
+        },
+        "choices": {
+          "state": {
+            "later": "나중에",
+            "now": "진행 중",
+            "done": "완료"
+          }
+        }
+      }
+    },
+    "readOnly": "이 테이블을 볼 수는 있지만, 변경할 수는 없습니다.",
+    "lastColumn": "하나의 열은 항상 남아 있습니다.",
+    "linkedGone": "이 행들이 있던 테이블이 더 이상 존재하지 않습니다."
+  },
   "inbox": {
     "label": "알림",
     "labelCount": "{count, plural, one {알림: #개 새로움} other {알림: #개 새로움}}",
@@ -4144,6 +4572,7 @@
       "memories": "기억",
       "files": "파일",
       "tasks": "작업",
+      "tables": "테이블",
       "people": "사람"
     },
     "in": {
@@ -10182,6 +10611,7 @@
     "groups": {
       "memory": "메모리",
       "tasks": "작업 및 알림",
+      "tables": "테이블",
       "automations": "자동화",
       "calendar": "달력",
       "mail": "이메일",
@@ -10339,7 +10769,12 @@
       "old_server_look": "이전 서버 조회",
       "old_server_change": "이전 서버에서 변경",
       "old_server_fetch": "이전 서버에서 폴더 가져오기",
-      "old_server_leave": "이전 서버 나가기"
+      "old_server_leave": "이전 서버 나가기",
+      "list_tables": "테이블 보기",
+      "find_rows": "테이블에서 행 찾기",
+      "save_rows": "테이블에 행 쓰기",
+      "delete_rows": "테이블의 행 삭제",
+      "change_table": "테이블 만들기 또는 변경"
     },
     "about": {
       "addresses_create": "별칭 또는 임시 주소를 만들어 메일을 전달합니다.",
@@ -10482,7 +10917,12 @@
       "old_server_look": "이전 서버에서 읽기 전용 명령을 실행합니다.",
       "old_server_change": "응답 후 이전 서버에서 다른 명령을 실행합니다.",
       "old_server_fetch": "이전 도우미의 폴더를 가져와서 키를 제외하고 가져옵니다.",
-      "old_server_leave": "이전 서버의 키를 삭제합니다."
+      "old_server_leave": "이전 서버의 키를 삭제합니다.",
+      "list_tables": "사용자의 테이블 목록과 해당 열을 읽습니다.",
+      "find_rows": "테이블의 행을 찾고, 개수를 세고 합산합니다.",
+      "save_rows": "테이블에 행을 추가하거나 변경하며, 중복 추가하지 않습니다.",
+      "delete_rows": "테이블의 행을 영구 삭제합니다.",
+      "change_table": "사용자를 위해 테이블을 만들거나 이름과 열을 변경합니다."
     },
     "details": {
       "addresses_create": "이 서버의 도메인에 주소를 만들어 기본 주소로 전달합니다: 원하는 이름의 별칭, 또는 가입 시 사용할 임시 주소(랜덤 이름). 임시 주소는 지정된 시간(1시간~{$addressDays}일) 후에 수신을 중단합니다. 각 주소는 생성 전에 승인해야 합니다.",
@@ -10625,7 +11065,12 @@
       "old_server_look": "가져오기에서 키를 제공한 서버에서 폴더 목록, 파일 및 로그 읽기, 서비스 및 이전 도우미 상태 확인 등을 수행합니다. 읽기 전용이며 변경하지 않는 명령만 허용됩니다. 키와 비밀번호가 포함된 파일은 읽히지 않으며, 응답에 포함된 것으로 보이는 내용은 숨겨집니다. 이 작업은 가져오기에서 시작한 대화에서만 가능하며, 최대 하루 후 키가 삭제됩니다.",
       "old_server_change": "읽기 전용 목록에 없는 명령을 실행합니다: 이전 도우미 일시 중지, 다시 시작, 내보내기 등. 전체 명령을 먼저 읽고, 각 명령은 응답을 기다립니다. 단, 키를 생성할 때 Bragnan이 스스로 일시 중지, 다시 시작, 내보내기 및 복사하도록 허용한 경우는 예외입니다. 해당 서버에서 수행한 작업은 Bragnan에서 되돌릴 수 없습니다. 한 서버에서 최대 {$oldServerCommands}개의 명령이 실행됩니다.",
       "old_server_fetch": "이전 서버의 폴더를 아카이브하고 SSH를 통해 여기로 가져와서 가져옵니다: 메모리, 대화, 스킬, 파일, 작업 및 자동화(일시 중지된 상태). 발견된 키와 비밀번호는 가져오기 화면에서 사용자를 기다립니다. 가져온 모든 것은 해당 화면에서 전체적으로 다시 제거할 수 있습니다.",
-      "old_server_leave": "이전 서버에서의 작업을 종료하고 Bragnan에서 키를 삭제합니다. 더 이상 해당 서버에 접근할 수 없습니다. 단, 가져오기에서 다른 키를 생성한 경우는 예외입니다."
+      "old_server_leave": "이전 서버에서의 작업을 종료하고 Bragnan에서 키를 삭제합니다. 더 이상 해당 서버에 접근할 수 없습니다. 단, 가져오기에서 다른 키를 생성한 경우는 예외입니다.",
+      "list_tables": "사용자의 테이블과 공유 공간의 테이블의 이름, 행 개수, 그리고 한 테이블의 열을 읽습니다. 아무것도 변경하지 않습니다.",
+      "find_rows": "사용자의 테이블 중 하나에서 조건, 단어, 순서로 행을 찾거나 개수를 세고 숫자를 합산합니다. 사용자의 테이블과 공유 공간의 테이블을 읽으며 아무것도 변경하지 않습니다.",
+      "save_rows": "사용자의 테이블 중 하나에 행을 추가하거나 기존 행을 변경합니다. 모두 적용되거나 하나라도 잘못되면 적용되지 않습니다. 이미 있는 행은 다시 추가되지 않고 변경됩니다. 각 변경 사항은 요청과 함께 행 기록에 남습니다. 공유 공간에서는 다른 사람이 볼 수 있습니다. 비밀번호나 키는 거부됩니다.",
+      "delete_rows": "테이블의 행을 기록과 함께 영구 삭제합니다. 복구할 수 없습니다. 먼저 행 이름이 표시됩니다. 열과 테이블 자체는 사용자가 해당 화면에서만 삭제합니다.",
+      "change_table": "추적하는 내용에 맞는 열로 새 테이블을 만들거나 기존 테이블의 이름, 열, 선택 항목을 변경합니다. 셀을 비우지 않으며 열이나 테이블을 삭제하지 않습니다. 사용자가 해당 화면에서 직접 수행합니다."
     }
   },
   "notFound": {
@@ -11560,6 +12005,12 @@
         "about": "Import에서 사용자는 자신의 이전 도우미의 서버를 Bragnan이 SSH를 통해 하루 동안 유효한 키로 관리하도록 할 수 있습니다. Bragnan이 그곳에서 무언가를 변경하기 전에 사용자에게 물어보지만, 사용자가 간단한 작업을 혼자 수행하도록 허용한 경우에는 묻지 않습니다. 어느 쪽이든 SSH를 통해 폴더를 가져오는 것은 여전히 가능합니다.",
         "value_on": "켜짐: Import에서 제공됨",
         "value_off": "꺼짐: 폴더를 여전히 가져올 수 있음"
+      },
+      "feature_tables": {
+        "name": "테이블",
+        "about": "사용자가 직접 열을 선택하여 테이블(애플리케이션, 재고, 연락처 등)을 만듭니다. 어시스턴트와 자동화가 이를 채우고 내용을 계산합니다. 비활성화해도 아무것도 삭제되지 않습니다.",
+        "value_on": "켜짐: 모든 사용자가 메뉴에서 테이블을 사용할 수 있습니다",
+        "value_off": "꺼짐: 테이블은 유지되며 아무도 열지 않습니다"
       },
       "feature_tasks_alone": {
         "name": "혼자 수행하는 작업",

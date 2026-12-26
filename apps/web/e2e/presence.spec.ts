@@ -311,7 +311,7 @@ test("orbital menu: every place, first at 6 o'clock, keyboard, Escape, and where
   await expect(orb).toHaveAttribute("aria-expanded", "false");
   await orb.click();
   const items = page.getByRole("menuitem");
-  await expect(items).toHaveCount(13);
+  await expect(items).toHaveCount(14);
   const places = await items.evaluateAll((els) => els.map((e) => e.getAttribute("aria-label")));
   const orbBox = (await orb.boundingBox())!;
   const first = (await items.first().boundingBox())!;
@@ -321,7 +321,7 @@ test("orbital menu: every place, first at 6 o'clock, keyboard, Escape, and where
   await page.keyboard.press("ArrowRight");
   await expect(items.nth(1)).toBeFocused();
   await page.keyboard.press("End");
-  await expect(items.nth(12)).toBeFocused();
+  await expect(items.nth(13)).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(orb).toHaveAttribute("aria-expanded", "false");
   await expect(orb).toBeFocused();
@@ -2471,6 +2471,7 @@ test("tasks left to Bragnan: done by itself, read, then marked done by the perso
   await card.scrollIntoViewIfNeeded();
   await page.screenshot({ path: "e2e/.results/tasks-alone.png" });
   await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toBeHidden();
 });
 
 test("notifications: channels, outgoing email, a test that tells the truth and where it leads", async () => {

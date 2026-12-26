@@ -17,6 +17,7 @@ import {
   IconToggleRight,
   IconServerBolt,
   IconSunrise,
+  IconTable,
   IconTool,
   IconWorld,
   IconWorldSearch,
@@ -50,6 +51,7 @@ const ICONS: Record<string, Icon> = {
   office_files: IconFileTypePpt,
   outside_media: IconPlayerPlay,
   import_assistant: IconServerBolt,
+  tables: IconTable,
   tasks_alone: IconChecklist,
 };
 

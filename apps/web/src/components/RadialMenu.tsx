@@ -9,8 +9,8 @@ import { useUi } from "@/lib/store";
 
 /** One turn of the hand, opening or closing (milliseconds). */
 const TURN_MS = 380;
-/** Room one item needs on the circle, with its label (pixels; below 640 px wide, smaller items). */
-const ITEM = 80;
+/** Room one item needs on the circle: its 72 pixels and a gap (below 640 px wide, smaller items). */
+const ITEM = 74;
 const ITEM_SMALL = 58;
 
 /**
@@ -30,7 +30,7 @@ export function RadialMenu({
 }) {
   const t = useTranslations("menu");
   const { data: me } = useMe();
-  const items = menuFor(me?.role);
+  const items = menuFor(me);
   const open = useUi((s) => s.menuOpen);
   const setMenuOpen = useUi((s) => s.setMenuOpen);
   const openPanel = useUi((s) => s.openPanel);
@@ -155,7 +155,7 @@ export function RadialMenu({
             aria-hidden={!open}
             onClick={() => openPanel(id)}
             onFocus={() => setFocusIndex(i)}
-            className="orbit-item group absolute left-1/2 top-1/2 z-[3] flex min-w-[76px] flex-col items-center gap-1.5 whitespace-nowrap text-muted hover:text-accent focus-visible:text-accent focus-visible:outline-none max-sm:min-w-[55px] max-sm:gap-0.5"
+            className="orbit-item group absolute left-1/2 top-1/2 z-[3] flex min-w-[72px] flex-col items-center gap-1.5 whitespace-nowrap text-muted hover:text-accent focus-visible:text-accent focus-visible:outline-none max-sm:min-w-[55px] max-sm:gap-0.5"
             style={
               {
                 "--end": `${orbitalAngle(i, items.length)}deg`,

@@ -18,6 +18,8 @@ const sample = (path: string) =>
   path
     .replace("{id}", ID)
     .replace("{helper}", ID)
+    .replace("{view}", ID)
+    .replace("{row}", ID)
     .replace("{app}", "org.example.weather")
     .replace("{date}", "2026-12-19")
     .replace("{trail...}", "Photos/2026");
@@ -60,6 +62,8 @@ describe("the addresses of the app", () => {
       "/account/members",
       "/admin/githubApp",
       "/apps/weather",
+      `/tables/${ID}/rows/1`,
+      `/tables/${ID}/views/board`,
       "/calendar/week/2026-13-01",
       "/files/drives/x",
       "//evil.example/tasks",

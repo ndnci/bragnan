@@ -97,7 +97,10 @@ fn part(p: &Part) -> Value {
                 call["id"] = json!(id);
             }
             let mut v = json!({ "functionCall": call });
-            if let Some(sig) = signature {
+            if let Some(sig) = signature
+                .as_ref()
+                .filter(|s| !s.starts_with(crate::responses::MARK))
+            {
                 v["thoughtSignature"] = json!(sig);
             }
             v
