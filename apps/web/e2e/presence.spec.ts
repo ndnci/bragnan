@@ -1280,6 +1280,8 @@ test("personal data hidden: chosen with a word of one's own, and whole again in 
     found.violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => v.id),
   ).toEqual([]);
   await page.screenshot({ path: "e2e/.results/hide-personal.png" });
+  // In the field, the first Escape is for its list.
+  await words.blur();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toBeHidden();
 
@@ -1296,7 +1298,6 @@ test("personal data hidden: chosen with a word of one's own, and whole again in 
   await words.focus();
   await words.press("Backspace");
   await expect(card).not.toContainText("Harbour Street");
-  // In the field, the first Escape is for its list.
   await words.blur();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toBeHidden();
