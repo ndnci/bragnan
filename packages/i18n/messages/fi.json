@@ -1812,6 +1812,10 @@
       "already_there": "Toisella rivillä on jo tämä arvo, ja sarake hyväksyy sen vain kerran.",
       "last_field": "Taulukossa on oltava vähintään yksi sarake.",
       "used_by_formula": "Laskennallinen sarake käyttää tätä: muuta sen kaava ensin.",
+      "too_many_pins": "Kotisivulla on jo niin monta taulukkoa kuin se voi näyttää. Poista ensin yksi.",
+      "not_a_table": "Tämä tiedosto ei sisällä luettavaa taulukkoa. CSV, TSV, .xlsx ja Notion-viennin .zip voivat.",
+      "old_excel": "Tämä on vanha Excel-tiedosto (.xls). Tallenna se .xlsx-muodossa ja yritä uudelleen.",
+      "too_many_rows": "Tällä arkilla on enemmän rivejä kuin taulukkoon mahtuu ({$tableRows}).",
       "feature_off": "Tämä on poistettu käytöstä täällä. Ylläpitäjä voi ottaa sen käyttöön hallinnassa, ominaisuuksissa.",
       "someone_else": "Tämä tehtävä kuuluu jollekin toiselle.",
       "asks_too_much": "Tämä palvelu pyytää jotain, mitä Bragnan ei anna."
@@ -3632,6 +3636,126 @@
         }
       }
     },
+    "looks": {
+      "title": "Miten rivit näytetään",
+      "grid": "Rivit",
+      "columns": "Kortit",
+      "calendar": "Kalenteri",
+      "chart": "Kaavio",
+      "lacks": {
+        "choice": "Lisää sarake, jossa on valintoja, tai valintaruutu: kortit lajitellaan sen mukaan.",
+        "date": "Lisää sarake, jossa on päivämäärä: se kertoo kunkin rivin päivän.",
+        "part": "Lisää sarake, jossa on valintoja, päivämäärä tai teksti: rivit lasketaan sen mukaan."
+      },
+      "laneBy": "Yksi sarake kutakin kohti",
+      "dayBy": "Kunkin rivin päivä",
+      "by": "Kutakin kohti",
+      "measure": "Mitä mitataan",
+      "count": "Rivien määrä",
+      "measureOf": {
+        "sum": "{field}: yhteensä",
+        "average": "{field}: keskiarvo",
+        "least": "{field}: pienin",
+        "most": "{field}: suurin"
+      },
+      "chartOf": "{what}, {by}:n mukaan",
+      "shape": "Piirrettynä",
+      "shapes": {
+        "bars": "Pylväät",
+        "line": "Viiva",
+        "pie": "Osuudet"
+      },
+      "period": "Ajanjakso",
+      "periods": {
+        "day": "Päivä",
+        "week": "Viikko",
+        "month": "Kuukausi",
+        "year": "Vuosi"
+      },
+      "nothingToDraw": "Ei vielä mitään piirrettävää: millään rivillä ei ole mitattavaa.",
+      "noRowThatDay": "Ei rivejä tänä päivänä.",
+      "noCard": "Ei korttia täällä.",
+      "addIn": "Lisää rivi kohteeseen {name}",
+      "someOnly": "Ensimmäiset {count, number} riviä {total, number}:stä näytetään täällä: suodatin tai haku näyttää muut."
+    },
+    "pins": {
+      "title": "Taulukkosi kotisivulla",
+      "add": "Pidä kotisivulla",
+      "addView": "Pidä ”{name}” kotisivulla",
+      "remove": "Poista kotisivulta",
+      "added": "Se on nyt kotisivusi tervehdyksen alla.",
+      "removed": "Se ei ole enää kotisivullasi.",
+      "open": "{name}, {table}: {count}"
+    },
+    "import": {
+      "button": "Tuo tiedosto",
+      "into": "Tuo rivejä tiedostosta",
+      "title": "Tuo taulukko",
+      "intoTitle": "Tuo rivejä kohteeseen ”{name}”",
+      "drop": "Pudota tiedosto tähän tai valitse se.",
+      "choose": "Valitse tiedosto",
+      "formats": "CSV, TSV tai Excel (.xlsx), tai Notion-viennin .zip. Enintään {$tableFileMb} Mt ja {$tableRows} riviä.",
+      "whereTitle": "Mistä tiedosto löytyy",
+      "where": {
+        "notion": "<b>Notion</b>: tietokannan sivulla, ••• sitten Vie, muodossa ”Markdown & CSV”. Anna .zip sellaisenaan.",
+        "airtable": "<b>Airtable</b>: nuoli näkymän nimen vieressä, sitten Lataa CSV.",
+        "sheets": "<b>Google Sheets</b>: Tiedosto, Lataa, sitten Microsoft Excel tai CSV.",
+        "excel": "<b>Excel</b>: itse .xlsx-tiedosto. Vanha .xls on tallennettava ensin .xlsx-muotoon."
+      },
+      "other": "Toinen tiedosto",
+      "sheet": "Taulukko",
+      "sheetNumber": "Taulukko {number}",
+      "twice": "Rivit jo olemassa",
+      "addAll": "Lisää kaikki rivit",
+      "compare": "Vertaa sarakkeen ”{column}” mukaan",
+      "twiceAll": "Saman tiedoston tuominen uudelleen lisää sen rivit toistamiseen.",
+      "twiceBy": "Rivi, jolla on sama arvo siellä, päivitetään sen sijaan, että se lisättäisiin uudelleen.",
+      "columns": "Sarakkeet",
+      "columnsAbout": "Mitä kukin sisältää, arvattiin sen arvoista. Muuta väärät ja poista valinta niistä, joita et tarvitse.",
+      "samples": "Esimerkiksi: {values}",
+      "noValue": "Ei arvoa tässä tiedostossa",
+      "newColumn": "Uusi sarake",
+      "dayOrder": "Miten sen päivämäärät kirjoitetaan",
+      "dayOrderAbout": "03/04 voidaan lukea kahdella tavalla.",
+      "orders": {
+        "day_first": "Päivä ensin (31/12)",
+        "month_first": "Kuukausi ensin (12/31)"
+      },
+      "tooManyColumns": "Se on liian monta saraketta: tämä taulukko voi ottaa {count, plural, =0 {ei yhtään muuta} one {# lisää} other {# lisää}}. Poista valinta joistakin.",
+      "start": "Tuo {count, plural, one {# rivi} other {# riviä}}",
+      "running": "Tuodaan ”{name}”",
+      "progress": "{done, number} / {total, number} riviä",
+      "stop": "Pysäytä",
+      "stopConfirm": "Pysäytetäänkö tuonti ”{name}”? Jo kirjoitetut {count, plural, =0 {rivit} one {# rivi} other {# riviä}} jäävät taulukkoon.",
+      "done": "”{name}” tuotiin",
+      "failed": "”{name}” ei tuotu loppuun",
+      "forget": "Älä näytä tätä enää",
+      "reasons": {
+        "table_full": "Taulukossa on niin monta riviä kuin se voi sisältää ({$tableRows}).",
+        "table_gone": "Taulukko poistettiin tai et voi enää kirjoittaa siihen.",
+        "stopped": "Palvelin pysähtyi ennen loppua. Kirjoitettu on taulukossa. Tuo tiedosto uudelleen ja vertaa sarakkeen mukaan, jotta mitään ei lisätä kahdesti."
+      },
+      "created": "{count, plural, one {# rivi lisätty} other {# riviä lisätty}}",
+      "updated": "{count, plural, one {# rivi päivitetty} other {# riviä päivitetty}}",
+      "skipped": "{count, plural, one {# rivi jätetty pois} other {# riviä jätetty pois}}",
+      "emptied": "{count, plural, one {# solu jätetty tyhjäksi} other {# solua jätetty tyhjäksi}}",
+      "showNotes": "Katso, mitä ei voitu säilyttää",
+      "hideNotes": "Piilota yksityiskohdat",
+      "noteCell": "Rivi {row}, {column}: ”{value}”.",
+      "noteRow": "Rivi {row}, jätetty pois.",
+      "moreNotes": "{count, plural, one {Ja # muu} other {Ja # muuta}}"
+    },
+    "phone": {
+      "all": "Kaikki",
+      "more": "Näytä lisää",
+      "clear": "Tyhjennä",
+      "elsewhere": "Ihmiset, tiedostot, tehtävät ja muiden taulukoiden rivit valitaan sovelluksessa tietokoneella.",
+      "wider": "Taulukon luomiseen, sen sarakkeiden muuttamiseen tai tiedoston tuomiseen käytä sovellusta tietokoneella.",
+      "hour": "Aika",
+      "notNumber": "Tämä ei ole numero.",
+      "notHour": "Tämä ei ole aika, kuten 09:30.",
+      "twice": "Toisella rivillä on jo tämä arvo, sarakkeessa, joka ottaa jokaisen arvon vain kerran."
+    },
     "readOnly": "Voit katsella tätä taulukkoa, mutta et voi muokata sitä.",
     "lastColumn": "Yksi sarake pysyy aina.",
     "linkedGone": "Taulukkoa, jossa nämä rivit olivat, ei enää ole."
@@ -3937,6 +4061,8 @@
       "github_pull_request": "Kun GitHub-pull request muuttuu",
       "github_issue": "Kun GitHub-issue muuttuu",
       "github_comment": "Kun joku kommentoi GitHubissa",
+      "table_row_added": "Kun rivi lisätään taulukkoon",
+      "table_value_set": "Kun taulukon sarake saa arvon",
       "mcp_event": "Kun jotain tapahtuu yhdistetyssä palvelussa"
     },
     "when": {
@@ -4004,7 +4130,10 @@
       "budget": "Kuukausibudjetti ({currency})",
       "budgetHelp": "Suoritukset pysähtyvät kuukaudeksi, kun budjetti saavutetaan. Tyhjä: ei rajaa.",
       "repository": "Repository",
-      "githubAction": "Vain kun"
+      "githubAction": "Vain kun",
+      "table": "Taulukko",
+      "column": "Sarake",
+      "takes": "Ottaa arvon"
     },
     "preview": {
       "button": "Esikatselu",
@@ -4205,6 +4334,16 @@
       "labeled": "Merkitty",
       "created": "Lähetetty",
       "edited": "Muokattu"
+    },
+    "table": {
+      "choose": "Valitse taulukko",
+      "none": "Sinulla ei ole vielä taulukkoa, jota voit muuttaa.",
+      "make": "Avaa taulukot",
+      "columnHelp": "Valinta, tunnisteet tai valintaruutu.",
+      "noColumn": "Tässä taulukossa ei ole valintaa, tunnisteita eikä valintaruutua.",
+      "ticked": "Valittu",
+      "unticked": "Valitsematon",
+      "quiet": "Automaation kirjoittamat tai tiedostosta tuodut rivit eivät käynnistä mitään."
     },
     "service": {
       "service": "Palvelu",
@@ -12958,6 +13097,7 @@
       "sandbox_build_image": "Valmistellaan työkalupakkia",
       "server_backup_nightly": "Käynnistetään yön varmuuskopiointi",
       "server_disk": "Mittaus, mikä täyttää levyn",
+      "tables_import": "Tuodaan tiedosto taulukkoon",
       "tasks_alone": "Aloitetaan Bragnanille jääneet tehtävät",
       "tasks_reminders": "Tehtävämuistutukset",
       "teaching_follow": "Seurataan pientä oppivaa mallia",
@@ -13546,5 +13686,10 @@
     "history": "Katso aiempia",
     "remove": "Poista",
     "removeConfirm": "Poistetaanko aamukatsauksesi ja sen historia? Voit asettaa uuden milloin tahansa."
+  },
+  "lanes": {
+    "move": "Siirrä",
+    "moveOne": "Siirrä ”{name}”",
+    "to": "Siirrä kohteeseen"
   }
 }

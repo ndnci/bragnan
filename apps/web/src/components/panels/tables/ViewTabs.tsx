@@ -1,7 +1,7 @@
 "use client";
 
 import { ActionIcon, Button, Menu, TextInput, Tooltip } from "@mantine/core";
-import { IconDeviceFloppy, IconDots, IconPencil, IconTable, IconTrash } from "@tabler/icons-react";
+import { IconDeviceFloppy, IconDots, IconPencil, IconTrash } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { confirmAction } from "@/lib/confirm";
@@ -11,6 +11,7 @@ import { useCreateView, useDeleteView, useUpdateView, type TableDetail, type Vie
 import { SubmitButton } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { useNotify } from "../ui";
+import { LOOK_ICONS } from "./kinds";
 import type { Viewing } from "./useView";
 
 /** The views of a table, and what keeps the one on screen: its filters, its order, its columns. */
@@ -55,6 +56,7 @@ export function ViewTabs({
         >
           {[undefined, ...table.views].map((v) => {
             const on = v?.id === view?.id;
+            const Icon = LOOK_ICONS[v?.kind ?? "grid"];
             return (
               <Button
                 key={v?.id ?? "all"}
@@ -62,7 +64,7 @@ export function ViewTabs({
                 variant={on ? "light" : "subtle"}
                 color={on ? "accent" : "gray"}
                 aria-pressed={on}
-                leftSection={<IconTable size={14} aria-hidden="true" />}
+                leftSection={<Icon size={14} aria-hidden="true" />}
                 onClick={() => go({ panel: "tables", table: table.id, view: v?.id })}
               >
                 <span dir="auto">{v?.name ?? t("views.all")}</span>
@@ -115,7 +117,7 @@ export function ViewTabs({
               leftSection={<IconDeviceFloppy size={14} aria-hidden="true" />}
               onClick={() =>
                 update.mutate(
-                  { view: view.id, config: viewing.config },
+                  { view: view.id, kind: viewing.kind, config: viewing.config },
                   {
                     onError: notify.error,
                     onSuccess: () => {
@@ -187,7 +189,7 @@ function NameView({
             );
           else
             create.mutate(
-              { name: name.trim(), kind: "grid", config: viewing.config },
+              { name: name.trim(), kind: viewing.kind, config: viewing.config },
               {
                 onError: notify.error,
                 onSuccess: (made) => {

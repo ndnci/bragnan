@@ -4,8 +4,8 @@
 //!   see [`script`]), ask the user's agent (`agent_run`), create a task (`create_task`), or send a
 //!   notification (`notify`).
 //! - **When** (`trigger`): a cron or RRULE schedule in an IANA time zone, once at a given time, on
-//!   an internal event (`task.created`, `task.completed`, `task.assigned`), on a signed webhook,
-//!   or only by hand.
+//!   an internal event (`task.created`, `task.completed`, `task.assigned`, a row added to a table,
+//!   a column that takes a value), on a signed webhook, or only by hand.
 //! - **How**: concurrency (`skip`, `queue`, `parallel`), catch-up after downtime (`skip`,
 //!   `latest`, `all`), retries with backoff, and a monthly budget for agent runs.
 //!
@@ -39,15 +39,29 @@ pub const EVENT_KINDS: &[&str] = &[
     "github.pull_request",
     "github.issue",
     "github.comment",
+    // In a table the person can change (ADR-0182): both name their table, the second a column and its value.
+    ROW_ADDED,
+    VALUE_SET,
     SERVICE_EVENT,
 ];
+pub const ROW_ADDED: &str = "table.row_added";
+pub const VALUE_SET: &str = "table.value_set";
 /// Something happens in a service the person connected (ADR-0166). Its filter is not a test but which service, which
 /// event and what the event wants to know: `{server_id, event, arguments}`.
 pub const SERVICE_EVENT: &str = "mcp.event";
 /// Largest arguments of such an event.
 const MAX_ARGUMENTS: usize = 8 * 1024;
-/// Subject fields an event filter may test (equality).
-pub const EVENT_FILTER_KEYS: &[&str] = &["list_id", "priority", "assignee_user_id", "repository", "action"];
+/// Subject fields an event filter may test (equality; `field` and `value`: the column has just taken this value).
+pub const EVENT_FILTER_KEYS: &[&str] = &[
+    "list_id",
+    "priority",
+    "assignee_user_id",
+    "repository",
+    "action",
+    "table_id",
+    "field",
+    "value",
+];
 /// Agent runs started per automation and hour, at most (a runaway webhook or event storm).
 pub const MAX_RUNS_PER_HOUR: i64 = 60;
 
@@ -496,6 +510,20 @@ pub fn validate(d: &Definition, default_tz: &str, now: OffsetDateTime) -> Result
             if !ok {
                 errors.push(fe("event_filter", "invalid"));
             }
+            let needed: &[&str] = match kind.as_deref() {
+                Some(ROW_ADDED) => &["table_id"],
+                Some(VALUE_SET) => &["table_id", "field", "value"],
+                _ => &[],
+            };
+            for key in needed {
+                match str_field(&filter, key) {
+                    None => errors.push(fe(&format!("event_filter.{key}"), "required")),
+                    Some(id) if *key == "table_id" && Uuid::parse_str(&id).is_err() => {
+                        errors.push(fe("event_filter.table_id", "invalid"));
+                    }
+                    Some(_) => {}
+                }
+            }
             event_kind = kind;
             event_filter = filter;
         }
@@ -572,7 +600,8 @@ pub struct Preview {
 /// Dry run: validates, checks references in the caller's scope, lists the next occurrences.
 pub async fn preview(tx: &mut Tx, d: &Definition, now: OffsetDateTime) -> Result<Preview, Error> {
     let tz = user_timezone(tx).await?;
-    let v = validate(d, &tz, now)?;
+    let mut v = validate(d, &tz, now)?;
+    follow_table(tx, &mut v).await?;
     let ws = resolve_workspace(tx, v.workspace_id).await?;
     check_references(tx, ws, &v).await?;
     let zone = schedule::zone(&v.timezone).map_err(|_| Error::field("timezone", "invalid"))?;
@@ -629,6 +658,29 @@ pub(crate) async fn user_timezone(tx: &mut Tx) -> Result<String, Error> {
         .fetch_one(&mut **tx)
         .await
         .map_err(db_err)
+}
+
+/// An automation that follows a table works in the workspace of this table, and keeps the column and the value as the
+/// table writes them.
+async fn follow_table(tx: &mut Tx, v: &mut Valid) -> Result<(), Error> {
+    let value_set = match v.event_kind.as_deref() {
+        Some(ROW_ADDED) => false,
+        Some(VALUE_SET) => true,
+        _ => return Ok(()),
+    };
+    let table = str_field(&v.event_filter, "table_id")
+        .and_then(|id| Uuid::parse_str(&id).ok())
+        .ok_or_else(|| Error::field("event_filter.table_id", "invalid"))?;
+    let field = str_field(&v.event_filter, "field").unwrap_or_default();
+    let value = str_field(&v.event_filter, "value").unwrap_or_default();
+    let watched =
+        bragnan_tables::watch::read(tx, table, value_set.then_some((field.as_str(), value.as_str()))).await?;
+    v.workspace_id = Some(watched.workspace_id);
+    v.event_filter = match watched.value {
+        Some((field, value)) => json!({ "table_id": table, "field": field, "value": value }),
+        None => json!({ "table_id": table }),
+    };
+    Ok(())
 }
 
 async fn resolve_workspace(tx: &mut Tx, ws: Option<Uuid>) -> Result<Uuid, Error> {
@@ -866,7 +918,8 @@ pub async fn create_for(
     purpose: Purpose,
 ) -> Result<Automation, Error> {
     let tz = user_timezone(tx).await?;
-    let v = validate(d, &tz, now)?;
+    let mut v = validate(d, &tz, now)?;
+    follow_table(tx, &mut v).await?;
     let ws = resolve_workspace(tx, v.workspace_id).await?;
     check_references(tx, ws, &v).await?;
     let count: i64 = sqlx::query_scalar("SELECT count(*) FROM automations WHERE user_id = app_user()")
@@ -940,7 +993,8 @@ async fn replace(
         return Err(Error::field("action", "invalid"));
     }
     let tz = user_timezone(tx).await?;
-    let v = validate(d, &tz, now)?;
+    let mut v = validate(d, &tz, now)?;
+    follow_table(tx, &mut v).await?;
     let ws = resolve_workspace(tx, v.workspace_id.or(Some(current.workspace_id))).await?;
     check_references(tx, ws, &v).await?;
     sqlx::query(

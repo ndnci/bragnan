@@ -61,13 +61,14 @@ export function shouldRetry(failures: number, err: unknown): boolean {
   return !(err.status >= 400 && err.status < 500 && err.status !== 408 && err.status !== 429);
 }
 
+/** What the code of a refusal says; a newer server may send one this page does not know yet. */
+export const codeMessage = (code: string, t: Translator) =>
+  t(`errors.fields.${t.has?.(`errors.fields.${code}`) === false ? "invalid" : code}`);
+
 /** Maps field-level validation errors to translated messages keyed by field name. */
 export function fieldErrors(err: unknown, t: Translator): Record<string, string> {
   if (!(err instanceof ApiError)) return {};
   const role = refusedByRole(err, t);
   if (role) return { role };
-  // A newer server may send a code this page does not know yet.
-  const message = (code: string) =>
-    t(`errors.fields.${t.has?.(`errors.fields.${code}`) === false ? "invalid" : code}`);
-  return Object.fromEntries(err.fields.map((f) => [f.field, message(f.code)]));
+  return Object.fromEntries(err.fields.map((f) => [f.field, codeMessage(f.code, t)]));
 }
