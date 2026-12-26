@@ -1929,6 +1929,28 @@
         "folder_to_bring": "Map om te brengen",
         "command": "Commando",
         "command_input": "Wat het commando ontvangt",
+        "automation": "Automatisering",
+        "name_now": "Huidige naam",
+        "goal_now": "Huidig doel",
+        "goal_new": "Nieuw doel",
+        "prompt_now": "Huidig verzoek",
+        "prompt_new": "Nieuw verzoek",
+        "title_now": "Huidige titel",
+        "notes_now": "Huidige notities",
+        "notes_new": "Nieuwe notities",
+        "text_now": "Huidige tekst",
+        "schedule_now": "Huidig schema",
+        "schedule_new": "Nieuw schema",
+        "run_at_now": "Huidige datum",
+        "run_at_new": "Nieuwe datum",
+        "timezone_now": "Huidige tijdzone",
+        "timezone_new": "Nieuwe tijdzone",
+        "next_runs": "Volgende uitvoeringen",
+        "turned_on": "Opnieuw ingeschakeld",
+        "paused": "Gepauzeerd",
+        "name_new": "Nieuwe naam",
+        "title_new": "Nieuwe titel",
+        "text_new": "Nieuwe tekst",
         "browser": "Browser",
         "site": "Site",
         "page_to_open": "Te openen pagina",
@@ -3903,7 +3925,8 @@
         "digestInfo": "Eén bericht per dag om {hour} met al het nieuwe, in plaats van één per gebeurtenis.",
         "silentInfo": "Alleen hier bewaard: geen melding op je telefoon, in chats of via e-mail.",
         "hour": "Tijd van de samenvatting"
-      }
+      },
+      "askAutomation": "Vraag om een wijziging"
     },
     "reminders": {
       "new": "Nieuwe herinnering",
@@ -4139,7 +4162,7 @@
       "promptHelp": "Wordt uitgevoerd als een bericht van jou, met jouw machtigingen; gevoelige acties vragen nog steeds eerst toestemming.",
       "title": "Titel",
       "titleHelp": "'{date}' wordt de datum van de uitvoering.",
-      "rowHelp": "De naam van een kolom tussen accolades, zoals '{Company}', wordt wat de rij daar zegt, in de titel en in de tekst.",
+      "rowHelp": "De naam van een kolom tussen accolades, zoals '{Bedrijf}', wordt wat de rij daar zegt, in de titel en in de tekst.",
       "notes": "Notities",
       "body": "Bericht",
       "priority": "Prioriteit",
@@ -4303,13 +4326,24 @@
       "newVersionTitle": "“{name}”: versie {version} goedkeuren?",
       "waiting": "Wacht op jou",
       "waitingInfo": "Er wordt niets nieuws uitgevoerd voordat je goedkeurt. Tot die tijd blijft de reeds goedgekeurde versie, indien aanwezig, draaien.",
-      "approveHint": "Goedkeuren zorgt ervoor dat dit programma volgens zijn schema wordt uitgevoerd, alleen deze sites bereikt en Bragnan wekt zoals hierboven beschreven. Elke wijziging vraagt je opnieuw.",
+      "approveHint": "Als je goedkeurt, kan dit programma volgens zijn schema draaien, alleen deze sites bereiken en Bragnan wekken zoals hierboven beschreven. Bij elke wijziging word je opnieuw gevraagd, tenzij je 'Altijd' kiest.",
       "approve": "Goedkeuren",
+      "approvedAlways": "Goedgekeurd. De volgende versies worden zonder vragen uitgevoerd, binnen deze grenzen.",
+      "alwaysStillAsks": "Je laat nieuwe versies zonder vragen draaien. Deze versie vraagt nog wel: hij gaat verder dan de goedgekeurde versie, of de test is niet geslaagd.",
+      "longer": {
+        "label": "Ook voor de volgende versies",
+        "once": "Deze versie",
+        "onceAbout": "De volgende versie vraagt je opnieuw.",
+        "always": "Altijd, voor deze automatisering",
+        "alwaysAbout": "De volgende versies worden uitgevoerd zodra de test slaagt, zolang ze geen andere site bereiken, Bragnan niet vaker wekken en niets anders mogen. Anders word je gevraagd. Je kunt dit terugdraaien op de pagina van de automatisering."
+      },
+      "always": "Nieuwe versies worden zonder vragen uitgevoerd",
+      "alwaysAbout": "Alleen zodra de test slaagt, zonder andere site, niet vaker wekken en geen andere toestemming dan de versie die draait. Anders word je gevraagd.",
       "decline": "Afwijzen",
       "runNotApproved": "Keur eerst het programma goed.",
       "version": "Programma, versie {version}",
       "runs": "Draait",
-      "runsInfo": "Dit is de versie die draait. Een nieuwe versie vervangt deze alleen nadat je deze goedkeurt.",
+      "runsInfo": "Dit is de versie die draait. Een nieuwe versie vervangt deze zodra je goedkeurt, of vanzelf als je dat hieronder toestaat.",
       "nothingApproved": "Er is geen programma goedgekeurd: deze automatisering wordt niet uitgevoerd."
     },
     "templates": {
@@ -4365,6 +4399,48 @@
       "ticked": "Aangevinkt",
       "unticked": "Niet aangevinkt",
       "quiet": "Rijen die door een automatisering worden geschreven of uit een bestand worden geïmporteerd, starten niets."
+    },
+    "ask": {
+      "button": "Vragen om een wijziging",
+      "named": "Vragen om een wijziging aan {name}",
+      "title": "Wat moet er veranderen in “{name}”?",
+      "bar": "Iets mis, of een idee om het beter te maken? Bragnan kent deze automatisering en de laatste uitvoeringen al.",
+      "about": "Kies, of zeg het in je eigen woorden. Bragnan kent deze automatisering, de instellingen en de laatste uitvoeringen al, en laat elke wijziging zien voordat deze wordt doorgevoerd.",
+      "failed": "De laatste uitvoering is mislukt",
+      "failedAbout": "Bragnan kan uitzoeken waarom en een reparatie voorstellen. Het laat elke wijziging zien voordat deze wordt doorgevoerd.",
+      "repair": "Vragen om een reparatie",
+      "repairAbout": "Bragnan zoekt uit waarom deze uitvoering is mislukt en stelt een reparatie voor. Je keurt elke wijziging goed.",
+      "other": "Vragen om iets anders",
+      "ideasLabel": "Wat wordt het vaakst gevraagd",
+      "ideas": {
+        "repair": {
+          "name": "Repareren",
+          "about": "Ontdek waarom de laatste uitvoering is mislukt en corrigeer het."
+        },
+        "clearer": {
+          "name": "Kortere berichten",
+          "about": "Alleen wat ertoe doet, in een paar regels."
+        },
+        "calmer": {
+          "name": "Minder vaak",
+          "about": "Stel een rustiger schema voor, op basis van wat de laatste uitvoeringen hebben opgeleverd."
+        },
+        "better": {
+          "name": "Verbeteren",
+          "about": "Bekijk de laatste uitvoeringen en stel voor wat het nuttiger zou maken."
+        }
+      },
+      "requests": {
+        "repair": "Repareer mijn automatisering “{name}”: ontdek waarom de laatste uitvoering is mislukt en corrigeer het.",
+        "repairRun": "Repareer mijn automatisering “{name}”: de uitvoering van {when} is mislukt. Ontdek waarom en corrigeer het.",
+        "clearer": "De berichten van mijn automatisering “{name}” zijn te lang: maak ze korter, met alleen wat ertoe doet.",
+        "calmer": "Mijn automatisering “{name}” wordt te vaak uitgevoerd: stel een rustiger schema voor, op basis van wat de laatste uitvoeringen hebben opgeleverd.",
+        "better": "Bekijk de laatste uitvoeringen van mijn automatisering “{name}” en stel voor wat het nuttiger zou maken."
+      },
+      "words": "In je eigen woorden",
+      "example": "Bijvoorbeeld: schrijf me alleen op weekdagen, en voeg de prijs van vorige week toe.",
+      "send": "Vraag het aan Bragnan",
+      "noModel": "Sluit eerst een model aan: Bragnan heeft er een nodig om te antwoorden."
     },
     "service": {
       "service": "Dienst",
@@ -11027,6 +11103,8 @@
       "save_rows": "Schrijf rijen in een tabel",
       "delete_rows": "Verwijder rijen van een tabel",
       "change_table": "Maak of wijzig een tabel",
+      "read_automation": "Een automatisering lezen",
+      "change_automation": "Een automatisering wijzigen",
       "my_browser_read": "Lees pagina's in mijn browser",
       "my_browser_act": "Handel in mijn browser",
       "my_phone": "Vraag mijn telefoon"
@@ -11179,6 +11257,8 @@
       "save_rows": "Voegt rijen toe aan een tabel of wijzigt ze, zonder een rij dubbel toe te voegen.",
       "delete_rows": "Verwijdert rijen van een tabel voorgoed.",
       "change_table": "Maakt een tabel voor je, of wijzigt de naam en de kolommen.",
+      "read_automation": "Leest een van je automatiseringen met zijn laatste uitvoeringen, om te ontdekken waarom hij faalt of hoe hij beter kan.",
+      "change_automation": "Wijzigt een van je automatiseringen, nadat je hem goedkeurt.",
       "my_browser_read": "Opent en leest pagina's in je eigen browser, op de sites die je daar hebt toegestaan.",
       "my_browser_act": "Drukt, schrijft en kiest in de pagina's van je eigen browser, op de sites waar je het hebt toegestaan.",
       "my_phone": "Vraagt je telefoon om een locatie, een contact of evenementen, en je stuurt het wel of niet."
@@ -11331,6 +11411,8 @@
       "save_rows": "Voegt rijen toe aan een van je tabellen, of wijzigt de rijen die er zijn: allemaal, of geen als er een fout is. Een rij die er al is, wordt gewijzigd in plaats van opnieuw toegevoegd. Elke wijziging blijft in de geschiedenis van de rij, met het verzoek dat de wijziging heeft veroorzaakt. In een gedeelde ruimte zien de anderen het. Een wachtwoord of een sleutel wordt geweigerd.",
       "delete_rows": "Verwijdert rijen van een tabel voorgoed, met hun geschiedenis: ze kunnen niet worden teruggehaald. Je ziet eerst de namen van de rijen. De kolommen en de tabel zelf worden alleen door jou verwijderd, op hun scherm.",
       "change_table": "Maakt een nieuwe tabel met de kolommen die passen bij wat je bijhoudt, of wijzigt een tabel: de naam, de kolommen, hun keuzes. Het leegt nooit een cel, en verwijdert nooit een kolom of een tabel: jij doet dat op hun scherm.",
+      "read_automation": "Leest een van je automatiseringen: de instellingen, het programma, hoe de laatste uitvoeringen zijn geëindigd en wat ze hebben geantwoord of afgedrukt. Het verandert niets.",
+      "change_automation": "Wijzigt de naam, het verzoek of de tijd van een automatisering, of pauzeert het en schakelt het opnieuw in. Je ziet wat het was en wat het wordt, en keurt elke wijziging goed voordat deze wordt doorgevoerd. Het keurt nooit een programma goed.",
       "my_browser_read": "Toont de tabbladen die een door jou toegestane site weergeven, opent een pagina van zo'n site in een nieuw tabblad en leest de tekst ervan. Het is je eigen browser: de site kent jou zoals wanneer je deze bezoekt. Alleen de sites die je in de Bragnan-extensie hebt gekozen; het ziet je andere tabbladen, je geschiedenis of je cookies niet. Het vraagt je zoals je voor elke site hebt gekozen, daar of in Bragnan, en je ja geldt voor dat verzoek, maximaal {$computerLookMinutes} minuten. Het leest nooit wat er in een veld voor een wachtwoord, een code of een bankkaart staat.",
       "my_browser_act": "Drukt op een knop, vult een veld in, kiest in een lijst, scrollt of gaat terug in een pagina van je eigen browser, één ding tegelijk, en leest de pagina na elke handeling. Alleen op de sites waar je het hebt toegestaan, in de Bragnan-extensie. Het vraagt altijd: je ja, in de browser of in Bragnan, geldt voor dat verzoek en die site, maximaal {$computerLookMinutes} minuten, en dekt alles wat het daar voor doet. Wat jij op die site kunt doen, kan het ook: verzenden, kopen of verwijderen. Een kader rond de pagina geeft aan wanneer het werkt, met een knop om het te stoppen. Het vult nooit een wachtwoord, een code of een bankkaart in, en verzendt nooit een formulier dat er een bevat: dat doe jij zelf.",
       "my_phone": "Vraagt de Bragnan-app op je telefoon om één ding: waar het is, een contact dat je kiest, wat de agenda's bevatten voor maximaal {$phoneDays} dagen, of een evenement om toe te voegen. De app geeft de reden aan, laat zien wat er verzonden zou worden, en verzendt het pas wanneer je op de knop drukt: niets wordt vanzelf gegeven, en het werkt alleen terwijl je de app gebruikt. Zonder dat je exacte locatie wordt gevraagd, wordt deze afgerond op ongeveer een kilometer. De vraag wacht een dag, waarna het verzoek zonder antwoord verdergaat."

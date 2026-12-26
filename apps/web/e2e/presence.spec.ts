@@ -2730,6 +2730,30 @@ test("automations: a scheduled request by hand, with its preview, a manual run a
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+test("automations: a change is asked for from its page, in a request that knows which one it is", async () => {
+  await openMenuItem("Automations");
+  const dialog = page.getByRole("dialog", { name: "Automations" });
+  await dialog
+    .getByRole("list", { name: "Your automations" })
+    .getByRole("button", { name: /^Weekly review/ })
+    .click();
+  await dialog.getByTestId("automation-ask").getByRole("button", { name: "Ask for a change" }).click();
+  await expect(page).toHaveURL(/\/automations\/[0-9a-f-]{36}\/ask$/);
+  const ask = page.getByRole("dialog", { name: "What should change in “Weekly review”?" });
+  await expect(ask.getByRole("list", { name: "What is asked most often" })).toContainText("Less often");
+  await expect(ask.getByRole("list", { name: "What is asked most often" })).not.toContainText("Repair it");
+  await page.mouse.move(0, 0);
+  await page.screenshot({ path: "e2e/.results/automations-ask.png" });
+  const asked = page.waitForRequest((r) => r.method() === "POST" && r.url().endsWith("/ask"));
+  await ask.getByRole("button", { name: /^Less often/ }).click();
+  expect((await asked).postDataJSON()).toMatchObject({
+    text: expect.stringContaining("My automation “Weekly review” runs too often"),
+  });
+  // An ordinary request, on the main screen.
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(page.getByText("My automation “Weekly review” runs too often").first()).toBeVisible();
+});
+
 test("morning brief: set up, sent by hand, found among the automations, then removed", async () => {
   // The brief waits for the worker's next minute tick.
   test.setTimeout(180_000);
@@ -2812,14 +2836,26 @@ test("automations: Bragnan writes a program; the person approves it, runs it and
   await expect(review.locator("pre")).toContainText("the soil is dry");
   await page.mouse.move(0, 0);
   await page.screenshot({ path: "e2e/.results/automations-approval.png" });
-  await review.getByRole("button", { name: "Approve" }).click();
-  await expect(page.getByText("Approved. It runs from its next time.")).toBeVisible();
+  // The arrow of Approve: the next versions too, within this one.
+  await review.getByRole("button", { name: "For the next versions too" }).click();
+  const longer = page.getByTestId("script-longer");
+  await expect(longer).toContainText("The next one asks you again.");
+  await page.screenshot({ path: "e2e/.results/automations-approval-longer.png" });
+  await longer.getByRole("menuitem", { name: /^Always, for this automation/ }).click();
+  await expect(
+    page.getByText("Approved. The next versions run without asking you", { exact: false }),
+  ).toBeVisible();
   await expect(page.getByText("“Plants watch”: version 1 is approved and runs.")).toBeVisible();
 
   // The panel shows the approved program; run now, the worker runs it in the sandbox.
   await page.getByRole("button", { name: "Open", exact: true }).click();
   const dialog = page.getByRole("dialog");
   await expect(dialog.getByText("Program, version 1")).toBeVisible();
+  // Taken back on its page.
+  const always = dialog.getByRole("switch", { name: "New versions run without asking" });
+  await expect(always).toBeChecked();
+  await always.click({ force: true });
+  await expect(always).not.toBeChecked();
   await dialog.getByRole("button", { name: "Run now" }).click();
   const history = dialog.getByRole("region", { name: "Run history" });
   await expect(history.getByText("Done")).toBeVisible({ timeout: 180_000 });

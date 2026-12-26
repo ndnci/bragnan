@@ -8300,6 +8300,83 @@
         }
       }
     },
+    "/api/v1/automations/{id}/ask": {
+      "post": {
+        "tags": [
+          "automations"
+        ],
+        "summary": "Asks the assistant to repair or to change this automation (ADR-0187): a request in a conversation of its own, about it.\nEach change is approved by the person before it is made.",
+        "operationId": "askAboutAutomation",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AskAboutAutomation"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreatedRun"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/automations/{id}/paused": {
       "put": {
         "tags": [
@@ -8552,6 +8629,65 @@
         }
       }
     },
+    "/api/v1/automations/{id}/script/always": {
+      "put": {
+        "tags": [
+          "automations"
+        ],
+        "summary": "The person lets the next versions of the program run without asking them, or takes it back. A\nversion whose test failed, or that goes further than the one approved, still waits for them.",
+        "operationId": "setAutomationScriptAlways",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AutomationScriptAlways"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Automation"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/automations/{id}/script/{version_id}/approve": {
       "post": {
         "tags": [
@@ -8576,6 +8712,15 @@
             "schema": {
               "type": "string",
               "format": "uuid"
+            }
+          },
+          {
+            "name": "always",
+            "in": "query",
+            "description": "The next versions run without asking, within what is approved here.",
+            "required": false,
+            "schema": {
+              "type": "boolean"
             }
           }
         ],
@@ -38325,6 +38470,20 @@
           }
         }
       },
+      "AskAboutAutomation": {
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "What to repair or to change, in the person's words. Which automation it is, its settings and its last runs are\nalready known to the assistant.",
+            "maxLength": 4000,
+            "minLength": 1
+          }
+        }
+      },
       "Assessment": {
         "type": "object",
         "required": [
@@ -38531,6 +38690,7 @@
           "spent_micros",
           "has_webhook_secret",
           "script_pending",
+          "script_always",
           "purpose",
           "created_at",
           "updated_at"
@@ -38652,6 +38812,10 @@
               "string",
               "null"
             ]
+          },
+          "script_always": {
+            "type": "boolean",
+            "description": "The person lets the next versions run without asking, once their test passed and as long as\nthey go no further than what was approved."
           },
           "script_pending": {
             "type": "boolean",
@@ -39193,6 +39357,17 @@
               "string",
               "null"
             ]
+          }
+        }
+      },
+      "AutomationScriptAlways": {
+        "type": "object",
+        "required": [
+          "always"
+        ],
+        "properties": {
+          "always": {
+            "type": "boolean"
           }
         }
       },

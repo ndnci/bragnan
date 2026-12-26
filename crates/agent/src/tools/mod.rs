@@ -17,6 +17,7 @@ pub mod app_catalog;
 pub mod app_drafts;
 pub mod app_pages;
 pub mod apps;
+pub mod automation_changes;
 pub mod automation_scripts;
 pub mod automations;
 pub mod browser;
@@ -992,6 +993,7 @@ impl Registry {
             .chain(tables::all())
             .chain(tasks::all())
             .chain(automations::all())
+            .chain(automation_changes::all())
             .chain(reminders::all())
             .chain(credentials::all())
             .chain(virtual_cards::all())
@@ -1076,6 +1078,7 @@ mod tests {
                 + tables::all().len()
                 + tasks::all().len()
                 + automations::all().len()
+                + automation_changes::all().len()
                 + reminders::all().len()
                 + credentials::all().len()
                 + virtual_cards::all().len()
@@ -1227,6 +1230,7 @@ mod tests {
             "mail_search",
             // What a person sends from their phone: a contact or an event somebody else may have written.
             "my_phone",
+            "read_automation",
             "run_code_online",
             "test_automation_script",
         ];
@@ -1238,6 +1242,10 @@ mod tests {
         );
         assert!(has(credentials::CALL_API) && has(code::RUN_ONLINE), "{tools:?}");
         assert!(has(mail::READ) && has(mail::SEARCH), "{tools:?}");
+        assert!(
+            has(automation_changes::READ_AUTOMATION),
+            "what a run answered or printed may come from a website: {tools:?}"
+        );
     }
 
     /// Without an embedder only shared words count: asking for an email must offer the email tools.

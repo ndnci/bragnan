@@ -2995,6 +2995,14 @@ export function useRunAutomation() {
   });
 }
 
+/** Asks the assistant to repair or change an automation (ADR-0187): a request of its own, shown like any other. */
+export function useAskAboutAutomation() {
+  return useMutation({
+    mutationFn: ({ id, text }: { id: string; text: string }) =>
+      unwrap(api.POST("/api/v1/automations/{id}/ask", { params: { path: { id } }, body: { text } })),
+  });
+}
+
 export type AutomationSignIn = Schemas["AutomationSignIn"];
 
 const signInKeys = (id: string) => [...automationKeys.all, id, "sign-ins"] as const;
@@ -3067,14 +3075,41 @@ export function useAutomationScripts(id: string | null) {
 export function useDecideAutomationScript() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: async ({ id, versionId, approve }: { id: string; versionId: string; approve: boolean }) => {
+    mutationFn: async ({
+      id,
+      versionId,
+      approve,
+      always = false,
+    }: {
+      id: string;
+      versionId: string;
+      approve: boolean;
+      /** The next versions run without asking, within what is approved. */
+      always?: boolean;
+    }) => {
       const path = { id, version_id: versionId };
       if (approve) {
-        await unwrap(api.POST("/api/v1/automations/{id}/script/{version_id}/approve", { params: { path } }));
+        await unwrap(
+          api.POST("/api/v1/automations/{id}/script/{version_id}/approve", {
+            params: { path, query: { always } },
+          }),
+        );
       } else {
         await unwrap(api.POST("/api/v1/automations/{id}/script/{version_id}/reject", { params: { path } }));
       }
     },
+    onSuccess: () => qc.invalidateQueries({ queryKey: automationKeys.all }),
+  });
+}
+
+/** The next versions of its program run without asking, or ask again. */
+export function useSetAutomationScriptAlways() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, always }: { id: string; always: boolean }) =>
+      unwrap(
+        api.PUT("/api/v1/automations/{id}/script/always", { params: { path: { id } }, body: { always } }),
+      ),
     onSuccess: () => qc.invalidateQueries({ queryKey: automationKeys.all }),
   });
 }

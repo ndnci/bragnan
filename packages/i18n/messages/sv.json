@@ -1929,6 +1929,28 @@
         "folder_to_bring": "Mapp att hämta",
         "command": "Kommando",
         "command_input": "Vad kommandot tar emot",
+        "automation": "Automatisering",
+        "name_now": "Namn nu",
+        "goal_now": "Mål nu",
+        "goal_new": "Nytt mål",
+        "prompt_now": "Förfrågan nu",
+        "prompt_new": "Ny förfrågan",
+        "title_now": "Titel nu",
+        "notes_now": "Anteckningar nu",
+        "notes_new": "Nya anteckningar",
+        "text_now": "Text nu",
+        "schedule_now": "Schema nu",
+        "schedule_new": "Nytt schema",
+        "run_at_now": "Datum nu",
+        "run_at_new": "Nytt datum",
+        "timezone_now": "Tidszon nu",
+        "timezone_new": "Ny tidszon",
+        "next_runs": "Nästa körningar",
+        "turned_on": "Påslagen igen",
+        "paused": "Pausad",
+        "name_new": "Nytt namn",
+        "title_new": "Ny titel",
+        "text_new": "Ny text",
         "browser": "Webbläsare",
         "site": "Webbplats",
         "page_to_open": "Sida att öppna",
@@ -3903,7 +3925,8 @@
         "digestInfo": "Ett meddelande om dagen klockan {hour} med allt nytt, istället för ett per händelse.",
         "silentInfo": "Endast här: ingen notifikation på din telefon, chattar eller e-post.",
         "hour": "Tid för sammanfattningen"
-      }
+      },
+      "askAutomation": "Be om en ändring"
     },
     "reminders": {
       "new": "Ny påminnelse",
@@ -4139,7 +4162,7 @@
       "promptHelp": "Körs som ett meddelande från dig, med dina behörigheter; känsliga åtgärder frågar fortfarande först.",
       "title": "Titel",
       "titleHelp": "'{date}' blir datumet för körningen.",
-      "rowHelp": "Namnet på en kolumn inom klamrar, som '{Company}', blir vad raden säger där, i titeln och i texten.",
+      "rowHelp": "Namnet på en kolumn inom klamrar, som '{Företag}', blir vad raden säger där, i titeln och i texten.",
       "notes": "Anteckningar",
       "body": "Meddelande",
       "priority": "Prioritet",
@@ -4303,13 +4326,24 @@
       "newVersionTitle": "”{name}”: godkänn version {version}?",
       "waiting": "Väntar på dig",
       "waitingInfo": "Inget nytt körs innan du godkänner. Fram till dess fortsätter den redan godkända versionen, om någon, att köras.",
-      "approveHint": "Godkännande låter detta program köras enligt sitt schema, nå endast dessa webbplatser och väcka Bragnan enligt ovan. Varje ändring frågar dig igen.",
+      "approveHint": "Godkännande låter detta program köras enligt sitt schema, nå endast dessa webbplatser och väcka Bragnan som skrivet ovan. Varje ändring frågar dig igen, om du inte väljer Alltid.",
       "approve": "Godkänn",
+      "approvedAlways": "Godkänt. De nästa versionerna körs utan att fråga dig, inom dessa gränser.",
+      "alwaysStillAsks": "Du låter nya versioner köras utan att fråga. Den här frågar fortfarande: den går längre än den version du godkände, eller så har dess test inte godkänts.",
+      "longer": {
+        "label": "För nästa versioner också",
+        "once": "Den här versionen",
+        "onceAbout": "Nästa frågar dig igen.",
+        "always": "Alltid, för denna automatisering",
+        "alwaysAbout": "De nästa versionerna körs när deras test godkänns, så länge de inte når någon annan webbplats, väcker Bragnan inte oftare och inte tillåts något mer. Annars blir du tillfrågad. Du kan återkalla det på automatiseringens sida."
+      },
+      "always": "Nya versioner körs utan att fråga",
+      "alwaysAbout": "Endast när deras test godkänns, utan annan webbplats, inga fler väckningar och inget annat tillstånd än den version som körs. Annars blir du tillfrågad.",
       "decline": "Avvisa",
       "runNotApproved": "Godkänn dess program först.",
       "version": "Program, version {version}",
       "runs": "Körs",
-      "runsInfo": "Detta är versionen som körs. En ny version ersätter den först när du godkänner den.",
+      "runsInfo": "Detta är den version som körs. En ny version ersätter den när du godkänner den, eller av sig själv om du tillät det nedan.",
       "nothingApproved": "Inget program är godkänt: denna automatisering körs inte."
     },
     "templates": {
@@ -4365,6 +4399,48 @@
       "ticked": "Kryssad",
       "unticked": "Avkryssad",
       "quiet": "Rader som skrivs av en automatisering, eller importeras från en fil, startar ingenting."
+    },
+    "ask": {
+      "button": "Be om en ändring",
+      "named": "Be om en ändring av {name}",
+      "title": "Vad ska ändras i ”{name}”?",
+      "bar": "Något fel, eller en idé för att göra det bättre? Bragnan känner redan till denna automatisering och dess senaste körningar.",
+      "about": "Välj, eller säg det med egna ord. Bragnan känner redan till denna automatisering, dess inställningar och dess senaste körningar, och visar dig varje ändring innan den görs.",
+      "failed": "Den senaste körningen misslyckades",
+      "failedAbout": "Bragnan kan ta reda på varför och föreslå en reparation. Den visar dig varje ändring innan den görs.",
+      "repair": "Be om en reparation",
+      "repairAbout": "Bragnan tar reda på varför denna körning misslyckades och föreslår en reparation. Du godkänner varje ändring.",
+      "other": "Be om något annat",
+      "ideasLabel": "Vad som efterfrågas oftast",
+      "ideas": {
+        "repair": {
+          "name": "Reparera den",
+          "about": "Ta reda på varför den senaste körningen misslyckades och åtgärda det."
+        },
+        "clearer": {
+          "name": "Kortare meddelanden",
+          "about": "Bara det viktiga, på några rader."
+        },
+        "calmer": {
+          "name": "Mindre ofta",
+          "about": "Föreslå ett lugnare schema, utifrån vad de senaste körningarna gav."
+        },
+        "better": {
+          "name": "Gör det bättre",
+          "about": "Titta på de senaste körningarna och föreslå vad som skulle göra det mer användbart."
+        }
+      },
+      "requests": {
+        "repair": "Reparera min automatisering ”{name}”: ta reda på varför dess senaste körning misslyckades och åtgärda det.",
+        "repairRun": "Reparera min automatisering ”{name}”: dess körning från {when} misslyckades. Ta reda på varför och åtgärda det.",
+        "clearer": "Meddelandena från min automatisering ”{name}” är för långa: gör dem kortare, med bara det viktiga.",
+        "calmer": "Min automatisering ”{name}” körs för ofta: föreslå ett lugnare schema, utifrån vad dess senaste körningar gav.",
+        "better": "Titta på de senaste körningarna av min automatisering ”{name}” och föreslå vad som skulle göra den mer användbar."
+      },
+      "words": "Med egna ord",
+      "example": "Till exempel: skriv till mig bara på vardagar och lägg till priset från förra veckan.",
+      "send": "Fråga Bragnan",
+      "noModel": "Anslut en modell först: Bragnan behöver en för att kunna svara."
     },
     "service": {
       "service": "Tjänst",
@@ -11027,6 +11103,8 @@
       "save_rows": "Skriv rader i en tabell",
       "delete_rows": "Ta bort rader från en tabell",
       "change_table": "Skapa eller ändra en tabell",
+      "read_automation": "Läs en automatisering",
+      "change_automation": "Ändra en automatisering",
       "my_browser_read": "Läs sidor i min webbläsare",
       "my_browser_act": "Agera i min webbläsare",
       "my_phone": "Fråga min telefon"
@@ -11179,6 +11257,8 @@
       "save_rows": "Lägger till rader i en tabell eller ändrar dem, utan att lägga till en två gånger.",
       "delete_rows": "Tar bort rader från en tabell permanent.",
       "change_table": "Skapar en tabell åt dig, eller ändrar dess namn och dess kolumner.",
+      "read_automation": "Läser en av dina automatiseringar med dess senaste körningar, för att hitta varför den misslyckas eller hur man kan göra den bättre.",
+      "change_automation": "Ändrar en av dina automatiseringar, efter att du godkänner det.",
       "my_browser_read": "Öppnar och läser sidor i din egen webbläsare, på de webbplatser du tillåtit där.",
       "my_browser_act": "Trycker, skriver och väljer i sidorna i din egen webbläsare, på de webbplatser där du tillåtit det.",
       "my_phone": "Frågar din telefon efter en plats, en kontakt eller händelser, och du skickar det eller inte."
@@ -11331,6 +11411,8 @@
       "save_rows": "Lägger till rader i en av dina tabeller, eller ändrar de som finns där: alla, eller ingen om en är fel. En rad som redan finns ändras istället för att läggas till igen. Varje ändring finns kvar i radens historik, med förfrågan som gjorde den. I ett delat utrymme ser andra den. Ett lösenord eller en nyckel avvisas.",
       "delete_rows": "Tar bort rader från en tabell permanent, med deras historik: de kan inte återställas. Du ser namnen på raderna först. Kolumnerna och själva tabellen tas bara bort av dig, på deras skärm.",
       "change_table": "Skapar en ny tabell med kolumner som passar det du följer, eller ändrar en: dess namn, dess kolumner, deras val. Den tömmer aldrig en cell och tar aldrig bort en kolumn eller en tabell: du gör det på deras skärm.",
+      "read_automation": "Läser en av dina automatiseringar: dess inställningar, dess program, hur dess senaste körningar slutade och vad de svarade eller skrev ut. Det ändrar ingenting.",
+      "change_automation": "Ändrar namnet, förfrågan eller tiden för en automatisering, eller pausar den och sätter på den igen. Du ser vad den var och vad den blir, och godkänner varje ändring innan den görs. Den godkänner aldrig ett program.",
       "my_browser_read": "Listar flikarna som visar en webbplats du tillåtit, öppnar en sida på en sådan webbplats i en ny flik och läser dess text. Det är din egen webbläsare: webbplatsen känner igen dig som när du besöker den. Endast de webbplatser du valt i Bragnan-tillägget; den ser inte dina andra flikar, din historik eller dina cookies. Den frågar dig som du valt för varje webbplats, där eller i Bragnan, och ditt ja gäller för den förfrågan, högst {$computerLookMinutes} minuter. Den läser aldrig vad som finns i ett fält för lösenord, kod eller bankkort.",
       "my_browser_act": "Trycker på en knapp, fyller i ett fält, väljer i en lista, scrollar eller går tillbaka på en sida i din egen webbläsare, en sak i taget, och läser sidan efter varje. Endast på de webbplatser där du tillåtit det, i Bragnan-tillägget. Den frågar alltid: ditt ja, i webbläsaren eller i Bragnan, gäller för den förfrågan och den webbplatsen, högst {$computerLookMinutes} minuter, och täcker allt den gör där för den. Vad du kan göra på den webbplatsen kan den också göra: skicka, köpa eller ta bort. En ram runt sidan visar när den arbetar, med en knapp för att stoppa den. Den fyller aldrig i ett lösenord, en kod eller ett bankkort, och skickar aldrig ett formulär som innehåller ett sådant: den delen gör du.",
       "my_phone": "Frågar Bragnan-appen på din telefon efter en sak: var den är, en kontakt som du väljer, vad dess kalendrar innehåller för högst {$phoneDays} dagar, eller en händelse att lägga till. Appen förklarar varför, visar vad som skulle skickas och skickar det först när du trycker på knappen: inget ges av sig självt, och det fungerar bara medan du använder appen. Utan att din exakta position efterfrågas avrundas den till ungefär en kilometer. Frågan väntar en dag, sedan fortsätter förfrågan utan den."
