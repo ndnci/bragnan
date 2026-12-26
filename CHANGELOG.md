@@ -24,6 +24,12 @@ its Conventional Commits.
 - **Matrix: a room that somebody else joined is no longer read.** After a third person joined a room linked to your Bragnan, what they wrote
   there could be taken for yours. Bragnan now asks who is in the room each time a message arrives.
 
+### Moving in
+- **Bragnan can move you in by itself from the server of your old assistant.** In **My Bragnan → Import → From a server (SSH)**, choose **Ask
+  Bragnan to take care of it**: it finds the assistant, brings what it has, checks that nothing is missing, says what is left to do, and offers to
+  pause the old one. It asks before it changes anything there, unless you let it do the simple things alone. An administrator can turn it off.
+- An assistant that Bragnan does not know is no longer refused: its documents and its files are imported.
+
 ### Models that end
 - **Bragnan sees by itself that a model is about to stop.** It reads the list of each of your services again every day. The lists where
   you choose a model say “Its service stops it on…”, and Bragnan no longer picks such a model by itself.

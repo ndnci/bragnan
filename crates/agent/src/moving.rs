@@ -67,7 +67,8 @@ fn guide(server: &Remote) -> String {
         }
         Freedom::Alone => {
             "The user lets you pause, start again and export the old assistant, and make folders and copies there \
-             without asking. Everything else still waits for their answer."
+             without asking. A copy goes without asking with `cp -a -n` to a folder such as ~/before-bragnan. \
+             Everything else still waits for their answer."
         }
     };
     let brought = if server.import_id.is_some() {

@@ -310,7 +310,8 @@ fn all_about_it<'a>(words: impl Iterator<Item = &'a str>, names: &[String]) -> b
     let mut any = false;
     for w in words {
         any = true;
-        if !about_it(w, names) {
+        // A name, never a file: a service can also be started from one.
+        if w.contains('/') || !about_it(w, names) {
             return false;
         }
     }
@@ -323,12 +324,14 @@ fn light(name: &str, args: &[&str], names: &[String]) -> bool {
     ];
     match name {
         "mkdir" => only(args, &["-p", "--parents"]) && plain(args).next().is_some(),
-        // A copy that replaces nothing.
+        // A copy that replaces nothing, put where nothing would start it.
         "cp" => {
             only(
                 args,
                 &["-n", "--no-clobber", "-r", "-R", "-a", "--recursive", "--archive"],
             ) && args.iter().any(|a| matches!(*a, "-n" | "--no-clobber"))
+                && plain(args).count() == 2
+                && plain(args).last().is_some_and(put_aside)
         }
         "systemctl" => {
             let mut words = plain(args);
@@ -353,36 +356,45 @@ fn light(name: &str, args: &[&str], names: &[String]) -> bool {
         },
         "pm2" => match args {
             ["stop" | "start" | "restart", rest @ ..] => {
-                only(rest, &[]) && all_about_it(rest.iter().copied(), names)
+                only(rest, &[])
+                    // `pm2 start` takes a file as well as a name.
+                    && !rest.iter().any(|w| w.contains('.'))
+                    && all_about_it(rest.iter().copied(), names)
             }
             _ => false,
         },
-        assistant if ASSISTANTS.contains(&assistant) => {
-            const DOES: [&str; 11] = [
-                "stop", "start", "restart", "pause", "resume", "enable", "disable", "export", "backup",
-                "dump", "gateway",
-            ];
-            const NEVER: [&str; 12] = [
-                "delete",
-                "remove",
-                "rm",
-                "reset",
-                "uninstall",
-                "purge",
-                "clear",
-                "wipe",
-                "prune",
-                "force",
-                "logout",
-                "send",
-            ];
-            args.iter().any(|a| DOES.contains(a))
-                && !args
-                    .iter()
-                    .any(|a| NEVER.contains(&a.trim_start_matches('-').to_ascii_lowercase().as_str()))
-        }
+        assistant if ASSISTANTS.contains(&assistant) => own(args),
         _ => false,
     }
+}
+
+/// The old assistant's own program: on, off, or its export, in the few words this takes. Everything else it can be
+/// told asks, an option that names a file included: its program can also write, send and call.
+fn own(args: &[&str]) -> bool {
+    const PARTS: [&str; 5] = ["gateway", "daemon", "service", "cron", "channels"];
+    const ON_AND_OFF: [&str; 7] = ["stop", "start", "restart", "pause", "resume", "enable", "disable"];
+    match args {
+        ["export" | "backup" | "dump"] | ["backup", "create"] => true,
+        [verb] | [_, verb] if !ON_AND_OFF.contains(verb) => false,
+        [_] => true,
+        [part, _] => PARTS.contains(part),
+        // One automation, by its number or its name.
+        ["cron", "pause" | "resume" | "enable" | "disable", which] => !which.starts_with('-'),
+        _ => false,
+    }
+}
+
+/// A place for a copy: a folder named as one, in the home directory or among the temporary files, and nothing hidden
+/// on the way, where a file could be started by itself.
+fn put_aside(to: &str) -> bool {
+    let to = to
+        .strip_prefix("~/")
+        .or_else(|| to.strip_prefix("/tmp/"))
+        .unwrap_or(to);
+    let first = to.split('/').next().unwrap_or("");
+    !to.starts_with('/')
+        && !to.split('/').any(|part| part.starts_with('.'))
+        && ["backup", "bragnan"].iter().any(|n| first.contains(n))
 }
 
 /// A file that holds keys or passwords, among what a command names: it is never read here. It travels in the
@@ -587,6 +599,7 @@ mod tests {
             "openclaw gateway stop",
             "openclaw cron disable 3",
             "hermes export",
+            "openclaw backup create",
             "mkdir -p ~/before-bragnan",
             "cp -a -n ~/.openclaw ~/before-bragnan",
         ] {
@@ -605,6 +618,18 @@ mod tests {
             "openclaw reset --backup",
             "openclaw export --force",
             "openclaw message send export",
+            "openclaw gateway call config.apply stop",
+            "openclaw gateway install",
+            "openclaw backup create --output /etc/x",
+            "hermes send stop",
+            "systemctl --user enable /tmp/openclaw.service",
+            "pm2 start openclaw.js",
+            "pm2 start /tmp/openclaw",
+            "cp -n x ~/.config/autostart/openclaw.desktop",
+            "cp -n x .",
+            "cp -n x ~/backup/../.bashrc",
+            "cp -n x /etc/cron.d/backup",
+            "cp -n x y ~/backup",
             "cp -a ~/.openclaw /etc",
             "mv a b",
             "tee x",

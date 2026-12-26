@@ -193,6 +193,13 @@ A user, a webhook URL or the model makes the server call `169.254.169.254` or a 
   the import's key is offered; the key is made for one import, sealed, limited on the server to
   one archiving command for a day, and deleted once the folder is fetched (ADR-0057). Attempts
   are rate limited per person.
+- A person may instead ask the assistant to take care of it (ADR-0181). Their key then runs more than one command, for a
+  day at most, as the account they named. What was written on that server could try to give orders, so the code, not the
+  model, says what a command does: a closed list only reads, pausing and exporting the old assistant go without a
+  question only when the person chose it, and everything else, anything that deletes included, is shown whole and asked
+  each time. No shell reads the command, a character that cannot be seen refuses it, files of keys are not read, what looks
+  like a key is taken out of the answers, 200 commands are the most, and the tools exist in that conversation alone, which
+  has none that writes to somebody.
 
 - Chat apps' API base URLs are set by the administrator only; they must be HTTPS in production,
   except a server the administrator runs (Mattermost, Matrix, Nextcloud, Gotify…), which may be on
