@@ -23,6 +23,8 @@ export interface RequestOptions {
   research: boolean;
   /** How much it thinks before it answers; null: as its model usually does (ADR-0170). */
   thinking: Thinking | null;
+  /** It cannot wait: the person's other requests let it go first (ADR-0172). */
+  urgent: boolean;
   budgetMicros: number | null;
   minutes: number | null;
   /** What it may use of the person: what Bragnan knows of them, or nothing (ADR-0118). */
@@ -32,6 +34,7 @@ export interface RequestOptions {
 export const NO_OPTIONS: RequestOptions = {
   research: false,
   thinking: null,
+  urgent: false,
   budgetMicros: null,
   minutes: null,
   private: null,

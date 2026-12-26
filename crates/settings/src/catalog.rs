@@ -361,6 +361,7 @@ pub const UNITS: &[Unit] = &[
                 "BRAGNAN_TELEGRAM_WEBHOOK_SECRET",
                 "BRAGNAN_TELEGRAM_WEBHOOK_SECRET_FILE",
             ),
+            field("topics", "BRAGNAN_TELEGRAM_TOPICS", Kind::Toggle),
         ],
     },
     Unit {
@@ -834,6 +835,10 @@ pub const UNITS: &[Unit] = &[
         &[field("value", "BRAGNAN_HOME_LAYOUT", Kind::Choice(layouts::LAYOUTS)).or(layouts::FIRST)],
     ),
     // The features with a switch of their own, in the order of the contract.
+    feature(
+        "feature_requests_together",
+        &[switch("BRAGNAN_FEATURE_REQUESTS_TOGETHER", "on")],
+    ),
     feature(
         "feature_openai_api",
         &[switch("BRAGNAN_FEATURE_OPENAI_API", "off")],

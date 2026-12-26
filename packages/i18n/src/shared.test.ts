@@ -44,6 +44,8 @@ interface Web {
     layout: Texts & { phone: Texts; sphere: { label: string }; preview: { label: string } };
   };
   thinking: Texts;
+  urgent: Texts;
+  together: Texts;
   thread: Texts;
   message: Texts;
   confirms: { importing: Texts };
@@ -110,7 +112,10 @@ function shared() {
             },
             demo: { ...only(web.demo, "notice tryAsking"), refused: web.errors.demo },
             run: {
-              ...only(web.run, "pause resume paused pauseRequested stopping thinking success"),
+              ...only(
+                web.run,
+                "pause resume resumeNow paused pauseRequested givesWay givesWayUnnamed waitsFor waitsForUnnamed stopping thinking success",
+              ),
               ...only(web.run.say, "queued held doing answering concluding done"),
               stage: only(web.run.stage, "label understand understandAbout answer answerAbout helper state"),
             },
@@ -132,6 +137,8 @@ function shared() {
               "title help amount amountIn amountHelp noBudget invalidAmount time timeHelp noTime save chip",
             ),
             thinking: web.thinking,
+            urgent: only(web.urgent, "title hint remove mark unmark"),
+            together: only(web.together, "handedBy handedByUnnamed"),
             blocks: only(web.blocks, "kinds buttons wait waited raise room noRoom ask"),
             proposals: { ...web.proposals, ...only(web.options, "password passwordWhy signInAgain") },
             models: only(

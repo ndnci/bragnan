@@ -13,7 +13,7 @@ use bragnan_core::access::Capability;
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_core::layouts;
 use bragnan_db::{Db, Scope, db_err};
-use bragnan_identity::preferences::{HEADER_ITEMS, HEADER_WORKSPACE, PreferencesUpdate, header_item};
+use bragnan_identity::preferences::{HEADER_ITEMS, HEADER_WORKSPACE, PreferencesUpdate, URGENT, header_item};
 use bragnan_identity::profile::{self, ProfileUpdate};
 use bragnan_identity::validate;
 use serde::Serialize;
@@ -96,6 +96,8 @@ pub const CATALOG: &[Setting] = &[
     setting("corrections_notifications", "agent", "corrections.notifications.label", "When the person removes the messages of a kind without opening them, Bragnan proposes once to stop sending them by push, email and chat; it never stops by itself (needs corrections).", TOGGLE),
     setting("corrections_drafts", "agent", "corrections.drafts.label", "How the person rewrites an email draft before sending it teaches Bragnan how to write the next ones: it compares the draft with the sent email (needs corrections).", TOGGLE),
     setting("tasks_alone", "agent", "tasksAlone.label", "Bragnan begins by itself the tasks the person leaves to it, one at a time. Off: they are only marked “For Bragnan”, and it does one when they ask.", TOGGLE),
+    setting("urgent", "agent", "urgent.setting.label", "Which of the person's other requests stop while one they marked as urgent works; they go on by themselves after it. all: every one of them. needed: as few as it takes for the urgent one to start at once. off: no request can be marked as urgent.", Kind::Choice { values: &URGENT }),
+    setting("requests_together", "agent", "together.setting.label", "The person's requests work together: you see the others, tell one what it needs, wait for the result of another and hand work over to a new one. Off, each request works alone.", TOGGLE),
     setting("shortcuts", "general", "header.shortcuts", "Buttons in the bar at the top, between the search and the notifications, for rows of the avatar's menu. The person adds or removes one with the eye of its row in that menu, not on the Profile screen.", Kind::Shortcuts),
     setting("timezone", "general", "settings.timezone", "Time zone for dates, reminders and quiet hours.", Kind::TimeZone),
     // Voice.
@@ -130,7 +132,7 @@ pub const CATALOG: &[Setting] = &[
     setting("email_accounts", "email", "settings.tabs.email", "Email accounts Bragnan reads and writes.", SCREEN),
     setting("calendar_accounts", "calendars", "settings.tabs.calendars", "Calendars connected to Bragnan, and which ones are shown.", SCREEN),
     setting("own_addresses", "addresses", "settings.tabs.addresses", "The person's own addresses on this server's domain: main address, aliases, temporary addresses.", SCREEN),
-    setting("chat_apps", "chats", "settings.tabs.chats", "Telegram and WhatsApp chats linked to Bragnan.", SCREEN),
+    setting("chat_apps", "chats", "settings.tabs.chats", "Chats linked to Bragnan (Telegram, WhatsApp, Discord…), and the groups and topics where it answers: every message or only when mentioned, and which topic of the memory each one is about.", SCREEN),
     setting("workshop", "workshop", "settings.tabs.workshop", "The software Bragnan installed for the person, the space it takes, its snapshots, starting over.", SCREEN),
     setting("mcp_servers", "mcp", "settings.tabs.mcp", "Other apps connected through MCP. You propose one with connect_mcp_server, and can rename, turn off, check or remove one.", SCREEN),
     setting("api_connections", "apis", "settings.tabs.apis", "APIs Bragnan can call for the person (Notion, Linear, Stripe, any REST or GraphQL API), with their keys in the vault.", SCREEN),
@@ -264,6 +266,8 @@ impl Snapshot {
             "corrections_notifications" => json!(u.preferences.corrections_notifications),
             "corrections_drafts" => json!(u.preferences.corrections_drafts),
             "tasks_alone" => json!(u.preferences.tasks_alone),
+            "urgent" => json!(u.preferences.urgent),
+            "requests_together" => json!(u.preferences.together),
             "shortcuts" if u.preferences.header.is_empty() => json!("none"),
             "shortcuts" => json!(u.preferences.header.join(", ")),
             "timezone" => json!(u.timezone),
@@ -443,6 +447,8 @@ pub async fn change(db: &Db, scope: Scope, id: &str, value: &Value) -> Result<Ch
         | "corrections_notifications"
         | "corrections_drafts"
         | "tasks_alone"
+        | "urgent"
+        | "requests_together"
         | "shortcuts"
         | "timezone" => {
             let mut u = ProfileUpdate::default();
@@ -472,6 +478,18 @@ pub async fn change(db: &Db, scope: Scope, id: &str, value: &Value) -> Result<Ch
                 "sphere" => {
                     u.preferences = Some(PreferencesUpdate {
                         sphere: Some(text),
+                        ..PreferencesUpdate::default()
+                    });
+                }
+                "urgent" => {
+                    u.preferences = Some(PreferencesUpdate {
+                        urgent: Some(text),
+                        ..PreferencesUpdate::default()
+                    });
+                }
+                "requests_together" => {
+                    u.preferences = Some(PreferencesUpdate {
+                        together: Some(on),
                         ..PreferencesUpdate::default()
                     });
                 }

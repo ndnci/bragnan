@@ -27,6 +27,8 @@ pub static ABOUT: About = About {
     stop: "unlink",
     slash: "",
     files: true,
+    groups: false,
+    topics: "",
     window_hours: None,
     // Messages a person did not answer recently are paid for.
     batches: true,
@@ -126,6 +128,7 @@ impl Viber {
             _ => Kind::Other,
         };
         Some(Inbound {
+            at: crate::At::default(),
             update_id: token,
             from: from.to_owned(),
             lang: sender["language"].as_str().map(str::to_owned),
@@ -307,6 +310,7 @@ mod tests {
         assert_eq!(
             Viber::parse(&text),
             Some(Inbound {
+                at: crate::At::default(),
                 update_id: "4912661846655238145".into(),
                 from: "01234567890A=".into(),
                 lang: Some("fr".into()),

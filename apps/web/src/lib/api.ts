@@ -303,6 +303,8 @@ export function useStartRun() {
       research?: boolean;
       /** How much it thinks before it answers (ADR-0170). */
       thinking?: Thinking;
+      /** The person's other requests let it go first (ADR-0172). */
+      urgent?: boolean;
       /** What this request may spend, in micro-units of the instance's currency. */
       budget_micros?: number;
       /** The minutes it may work. */
@@ -420,6 +422,16 @@ export function usePauseRun() {
 export function useResumeRun() {
   return useMutation({
     mutationFn: (id: string) => unwrap(api.POST("/api/v1/runs/{id}/resume", { params: { path: { id } } })),
+  });
+}
+
+/** Marks a request in progress as urgent, or not any more (ADR-0172). */
+export function useSetUrgent() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, urgent }: { id: string; urgent: boolean }) =>
+      unwrap(api.PUT("/api/v1/runs/{id}/urgent", { params: { path: { id } }, body: { urgent } })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["runs"] }),
   });
 }
 
@@ -4856,6 +4868,8 @@ export type Chats = Schemas["Chats"];
 export type ChatLink = Schemas["ChatLink"];
 export type ChatCode = Schemas["ChatCode"];
 export type ChatApp = Schemas["ChatChannel"];
+export type ChatGroup = Schemas["ChatGroup"];
+export type ChatPlace = Schemas["ChatPlace"];
 
 /** Every chat app Bragnan knows, and whether this server has it. */
 export function useChatApps() {
@@ -4909,6 +4923,25 @@ export function useUpdateChatLink() {
 export function useDeleteChatLink() {
   return useChatsMutation((id: string) =>
     unwrap(api.DELETE("/api/v1/chats/{id}", { params: { path: { id } } })),
+  );
+}
+
+export function useUpdateChatGroup() {
+  return useChatsMutation(({ id, ...body }: { id: string; every_message: boolean }) =>
+    unwrap(api.PATCH("/api/v1/chats/groups/{id}", { params: { path: { id } }, body })),
+  );
+}
+
+export function useDeleteChatGroup() {
+  return useChatsMutation((id: string) =>
+    unwrap(api.DELETE("/api/v1/chats/groups/{id}", { params: { path: { id } } })),
+  );
+}
+
+/** Which topic of the memory a topic of a chat is about; `null` lets the assistant find it each time. */
+export function useUpdateChatPlace() {
+  return useChatsMutation(({ id, ...body }: { id: string; context_id: string | null }) =>
+    unwrap(api.PATCH("/api/v1/chats/places/{id}", { params: { path: { id } }, body })),
   );
 }
 

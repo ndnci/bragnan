@@ -1723,6 +1723,7 @@
       "not_automatic": "O Bragnan não pode fazer isto sozinho aqui: siga os passos apresentados.",
       "model_choice_off": "A escolha de um modelo está desativada aqui.",
       "thinking_off": "A opção de escolher quanto o Bragnan pensa está desativada aqui.",
+      "urgent_off": "Os pedidos urgentes estão desativados (O meu Bragnan, Assistente).",
       "model_not_allowed": "Este modelo não pode ser escolhido aqui.",
       "model_unavailable": "O fornecedor deste modelo já não pode ser utilizado.",
       "model_unknown": "Este fornecedor não oferece este modelo.",
@@ -1812,6 +1813,11 @@
     "pausing": "A pausar…",
     "resume": "Retomar",
     "paused": "Pausado. Retome quando estiver pronto.",
+    "resumeNow": "Continuar agora",
+    "givesWay": "Um pedido urgente vai primeiro: “{request}”. Este continua sozinho depois dele.",
+    "givesWayUnnamed": "Um pedido urgente vai primeiro. Este continua sozinho depois dele.",
+    "waitsFor": "Aguarda o resultado de “{request}” e prossegue sozinho.",
+    "waitsForUnnamed": "Aguarda o resultado de outro pedido e prossegue sozinho.",
     "plan": "Plano",
     "planStatus": {
       "pending": "a fazer",
@@ -1990,7 +1996,11 @@
       "file": "Abrir o ficheiro",
       "app": "Abrir a aplicação",
       "api": "Abrir as APIs",
-      "workshop": "Abrir a oficina"
+      "workshop": "Abrir a oficina",
+      "training": "Abrir o treino",
+      "teaching": "Abrir o que aprendeu",
+      "robot": "Abrir o robô",
+      "run": "Abrir o pedido"
     },
     "created": {
       "title": "O que foi criado",
@@ -2852,6 +2862,45 @@
       "forgetAll": "Esquecer tudo",
       "forgetAllConfirm": "{count, plural, one {O Bragnan esquece esta correção. O que corrigiu fica como está.} other {O Bragnan esquece estas {count} correções. O que corrigiu fica como está.}}",
       "more": "Mostrar tudo ({count})"
+    }
+  },
+  "urgent": {
+    "title": "Urgente",
+    "hint": {
+      "all": "Os seus outros pedidos param onde estão e continuam sozinhos depois deste.",
+      "needed": "Alguns dos seus outros pedidos param se este não tiver lugar, e continuam sozinhos depois dele.",
+      "off": "Desativou os pedidos urgentes (O meu Bragnan, Assistente)."
+    },
+    "remove": "Não urgente",
+    "mark": "Marcar como urgente",
+    "unmark": "Já não urgente",
+    "setting": {
+      "title": "Pedidos urgentes",
+      "about": "Quando marca um pedido como urgente, os seus outros pedidos deixam-no ir primeiro: param entre dois passos, mantêm o que fizeram e continuam sozinhos depois de ele estar concluído ou enquanto espera por si.",
+      "label": "Quais param",
+      "all": {
+        "name": "Todos os meus outros pedidos",
+        "about": "O Bragnan trabalha apenas no pedido urgente."
+      },
+      "needed": {
+        "name": "Apenas os necessários",
+        "about": "Param apenas quando não há lugar para o pedido urgente. As automatizações param primeiro."
+      },
+      "off": {
+        "name": "Nenhum: sem pedidos urgentes",
+        "about": "Nenhum pedido pode ser marcado como urgente."
+      }
+    }
+  },
+  "together": {
+    "handedBy": "Repassado por <link>“{request}”</link>",
+    "handedByUnnamed": "Repassado por outro dos seus pedidos",
+    "setting": {
+      "title": "Pedidos que trabalham juntos",
+      "about": "Os seus pedidos podem ver-se, contar uns aos outros o que encontraram, esperar uns pelos outros e repassar um trabalho para um novo pedido. Vê tudo isso nas etapas deles. Pedidos privados permanecem separados.",
+      "label": "Os meus pedidos trabalham juntos",
+      "help": "Desligado: cada pedido trabalha sozinho.",
+      "offHere": "Um administrador desativou isso para todos."
     }
   },
   "tasksAlone": {
@@ -4133,6 +4182,7 @@
     },
     "trigger": {
       "user": "Perguntado por si",
+      "request": "Repassado por outro pedido",
       "automation": "Automação",
       "system": "Sistema",
       "channel": "Aplicação de chat",
@@ -6690,6 +6740,38 @@
         "placeholder": "Como {channel} o dá",
         "invalid": "{channel} não aceita este destino."
       }
+    },
+    "places": {
+      "title": "Grupos e tópicos",
+      "intro": "Cada grupo, e cada tópico dentro dele, é uma conversa própria, com o mesmo assistente e a mesma memória.",
+      "connect": "Ligar um grupo",
+      "add": "Adicione {address} ao seu grupo no {channel}.",
+      "addAccount": "Adicione a conta deste servidor ao seu grupo no {channel}.",
+      "write": "Escreva {command} no grupo.",
+      "shows": "O grupo aparece aqui em alguns segundos.",
+      "hears": {
+        "telegram": "Para ser respondido lá sem mencionar o seu assistente, torne o bot dele administrador do grupo.",
+        "discord": "Para ser respondido lá sem mencionar o seu assistente, um administrador deste servidor ativa “Message Content Intent” no Portal do Desenvolvedor do Discord."
+      },
+      "everybody": "Num grupo, o seu assistente responde apenas a si, mas todos lá podem ler as suas respostas: as suas tarefas, a sua agenda ou os seus ficheiros também, se os solicitar lá.",
+      "unnamed": "Grupo sem nome",
+      "unnamedTopic": "Tópico sem nome",
+      "outside": "Fora de qualquer tópico",
+      "private": "No seu chat privado",
+      "since": "Ligado {date}",
+      "used": "Última mensagem {date}",
+      "answers": "O que o seu assistente responde",
+      "all": "Toda a mensagem",
+      "allHint": "Tudo o que escreve lá.",
+      "mention": "Apenas quando mencionado",
+      "mentionHint": "O que o menciona, lhe responde ou é um comando.",
+      "disconnect": "Desligar do grupo",
+      "disconnectConfirm": "Desligar {group} do Bragnan? O seu assistente para de responder lá. O que foi dito permanece na aplicação.",
+      "disconnected": "Grupo desligado.",
+      "subjects": "Sobre qual tópico da sua memória cada um é:",
+      "subjectOf": "Tópico da sua memória para {topic}",
+      "found": "Encontrado para cada pedido",
+      "foundHint": "O seu assistente encontra o tópico por conta própria."
     }
   },
   "apis": {
@@ -10158,6 +10240,10 @@
       "create_reminder": "Definir um lembrete",
       "create_task": "Criar uma tarefa",
       "delegate": "Delegar uma subtarefa",
+      "other_requests": "Ver os seus outros pedidos",
+      "tell_request": "Mensagem entre pedidos",
+      "wait_for_request": "Aguardar outro pedido",
+      "hand_over": "Repassar trabalho para um novo pedido",
       "delete_task": "Eliminar uma tarefa",
       "take_task": "Assumir uma tarefa para a fazer sozinho",
       "drive_delete": "Eliminar de um armazenamento online",
@@ -10297,6 +10383,10 @@
       "create_reminder": "Lembra-o de algo num determinado horário, uma vez ou regularmente.",
       "create_task": "Adiciona uma tarefa, com data, prioridade, lista ou lembrete.",
       "delegate": "Atribui uma parte do trabalho a um ajudante, com as mesmas permissões.",
+      "other_requests": "Observa o que os seus outros pedidos estão a fazer ou o que encontraram.",
+      "tell_request": "Diz a outro dos seus pedidos algo que ele precisa.",
+      "wait_for_request": "Aguarda outro dos seus pedidos terminar e então usa o resultado.",
+      "hand_over": "Inicia um novo pedido para um trabalho, com o seu próprio cartão.",
       "delete_task": "Elimina uma tarefa e suas subtarefas permanentemente.",
       "take_task": "Inicia uma das suas tarefas automaticamente, após a sua aprovação.",
       "drive_delete": "Elimina um ficheiro ou pasta de um armazenamento online; pergunta sempre antes.",
@@ -10436,6 +10526,10 @@
       "create_reminder": "Lembra-o de algo na hora que fornecer, uma vez ou todos os dias, dias úteis, semanas ou meses. Chega em Lembretes, e no seu telemóvel e chats quando estiverem ligados.",
       "create_task": "Adiciona uma tarefa para si, com notas, uma data, uma prioridade, uma lista, etiquetas, um lembrete ou uma tarefa pai. Uma tarefa que não solicitou é apenas proposta: aguarda na sua caixa de entrada até a aceitar.",
       "delegate": "Atribui uma parte independente de uma tarefa maior a um auxiliar, para trabalhar nela separadamente. O auxiliar tem as mesmas permissões, nunca mais, e não pode pedir que aprove nada.",
+      "other_requests": "Fornece a lista dos seus pedidos em andamento ou concluídos no último dia: título, o que pediu e onde estão. Lê apenas os seus próprios pedidos, nunca os privados, e não altera nada.",
+      "tell_request": "Adiciona algumas palavras a outro dos seus pedidos em andamento, que as lê antes do próximo passo: algo encontrado, um ficheiro criado, uma decisão que tomou. Vê a mensagem nas etapas de ambos. É apenas informação: não ordena nada, não permite nada que não tenha permitido, e uma palavra-passe ou chave é recusada. Um pedido envia no máximo 10 mensagens.",
+      "wait_for_request": "Pausa este pedido até que outro seu termine, uma hora por padrão e no máximo um dia, e então lê a resposta. Não custa nada enquanto isso, e “Continuar agora” encerra a espera. Dois pedidos nunca esperam um pelo outro.",
+      "hand_over": "Inicia outro dos seus pedidos para um trabalho independente, com o modelo, a profundidade e a urgência que escolheu para este. Tem o seu próprio cartão: acompanha-o, interrompe-o ou responde como qualquer outro, e ele pede as mesmas coisas. Um pedido repassa no máximo 5 trabalhos, um pedido repassado não repassa nada, e um com orçamento próprio mantém o seu trabalho.",
       "delete_task": "Elimina uma tarefa e as suas subtarefas para sempre: não podem ser recuperadas. Marcar uma tarefa como cancelada mantém-na.",
       "take_task": "Assume uma das suas tarefas para a realizar sozinho, o mais rápido possível ou no dia de vencimento. Aprova cada uma antes de ser assumida. Cada uma é um pedido ao seu modelo e conta no seu orçamento; o que precisa da sua concordância ao longo do caminho ainda lhe pergunta. Nunca marca a tarefa como concluída: lê o resultado primeiro. Uma automação, ou uma tarefa a ser realizada sozinha, não pode assumir outra.",
       "drive_delete": "Elimina um ficheiro ou uma pasta de uma unidade ligada. Google Drive, OneDrive e Dropbox mantêm-no no lixo; WebDAV, Nextcloud e S3 eliminam-no para sempre. Pergunta-lhe sempre.",
@@ -10685,7 +10779,7 @@
       },
       "telegram": {
         "name": "Telegram",
-        "about": "Um bot para o qual as pessoas escrevem, em privado.",
+        "about": "Um bot com o qual as pessoas escrevem, em privado, nos seus grupos e em tópicos.",
         "open": "BotFather",
         "steps": [
           "No Telegram, escreva para @BotFather e envie /newbot.",
@@ -10693,7 +10787,9 @@
         ],
         "bot_token": "Token do bot",
         "webhook_secret": "Segredo do webhook",
-        "webhook_secretHint": "Apenas para um servidor acessível pela internet: o Telegram então entrega mensagens a ele, assinadas com este segredo (16 a 256 letras, dígitos, - ou _). Quando vazio, o Bragnan solicita novas mensagens ao Telegram por conta própria, o que funciona em qualquer lugar."
+        "webhook_secretHint": "Apenas para um servidor acessível pela internet: o Telegram então entrega mensagens a ele, assinadas com este segredo (16 a 256 letras, dígitos, - ou _). Quando vazio, o Bragnan solicita novas mensagens ao Telegram por conta própria, o que funciona em qualquer lugar.",
+        "topics": "Tópicos em chats privados",
+        "topicsHint": "No chat privado com o bot, as pessoas podem abrir tópicos, cada um uma conversa própria, e as notificações chegam no tópico a que se referem. Intocado, permanece como definido com o BotFather."
       },
       "whatsapp": {
         "name": "WhatsApp",
@@ -10723,8 +10819,9 @@
         "open": "Portal do Desenvolvedor",
         "steps": [
           "No Portal do Desenvolvedor do Discord, crie uma aplicação, abra Bot e copie o token dele aqui.",
-          "Em Instalação, adicione o bot a um servidor onde as pessoas que o usarão estejam: o Discord só permite que elas enviem mensagens para um bot com o qual partilham um servidor.",
-          "O Bragnan mantém uma conexão aberta com o Discord: nada precisa alcançar este servidor pela internet."
+          "Em Instalação, adicione o bot a um servidor onde as pessoas que o usarão estejam: o Discord só permite que elas escrevam para um bot com o qual partilham um servidor.",
+          "O Bragnan mantém uma ligação com o Discord aberta por conta própria: nada precisa alcançar este servidor pela internet.",
+          "Para permitir que ele responda nos canais de um servidor sem ser mencionado, ative Message Content Intent em Bot. Sem isso, ele só lê o que o menciona lá."
         ],
         "bot_token": "Token do bot"
       },
@@ -10734,8 +10831,8 @@
         "open": "Aplicações Slack",
         "steps": [
           "Crie uma aplicação no Slack e ative o Modo Socket: copie o token de nível de aplicação que ele gera, com connections:write, aqui.",
-          "Em OAuth e Permissões, adicione os escopos do bot chat:write, im:history, files:write e users:read, instale a aplicação e copie o token do bot aqui.",
-          "Em Página Inicial do App, ative a aba Mensagens. Em Assinaturas de Eventos, inscreva o bot em message.im. Ative a Interatividade."
+          "Em OAuth & Permissões, adicione os escopos do bot chat:write, im:history, files:read, files:write e users:read, e para canais app_mentions:read, channels:history, groups:history, channels:read e groups:read. Instale a aplicação e copie o token do bot aqui.",
+          "Em Página Inicial da Aplicação, ative o separador Mensagens. Em Subscrições de Eventos, inscreva o bot em message.im, e para canais em app_mention, message.channels e message.groups. Ative Interatividade."
         ],
         "bot_token": "Token do bot",
         "bot_tokenHint": "Começa com xoxb-.",
@@ -11404,6 +11501,12 @@
         "build_cpusHint": "A que velocidade uma aplicação é compilada.",
         "build_work_mb": "Espaço em disco de uma compilação",
         "build_work_mbHint": "Esvaziado quando a compilação termina."
+      },
+      "feature_requests_together": {
+        "name": "Pedidos que trabalham juntos",
+        "about": "Os pedidos de uma pessoa veem-se, contam uns aos outros o que encontraram, esperam uns pelos outros e repassam trabalho para um novo pedido. Nunca de uma pessoa para outra, e nunca com pedidos privados.",
+        "value_on": "Ativado: cada pessoa pode desativar para os seus próprios pedidos",
+        "value_off": "Desativado: cada pedido trabalha sozinho"
       },
       "feature_openai_api": {
         "name": "Outros programas falam com o Bragnan como se fosse um modelo",

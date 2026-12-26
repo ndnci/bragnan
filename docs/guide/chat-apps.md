@@ -2,7 +2,8 @@
 
 Your assistant can be in the chat apps you already use. You ask it something there, approve
 what it asks, and get your notifications, in your language. It has the same permissions there as
-in the web app, and never reads a group: only your own chat with it.
+in the web app. It answers you in your own chat with it, and in the
+[groups you connect](#groups-and-topics).
 
 Which apps you can use depends on your instance: an administrator sets each one up
 ([Setting up chat apps](../operations/chat-apps.md)). Bragnan knows 22 of them: Telegram, WhatsApp,
@@ -56,6 +57,36 @@ This works in Telegram, WhatsApp, Discord, Slack, Mattermost, Rocket.Chat, Zulip
 LINE, Viber, text messages (pictures only, where the operator carries them), Signal, Zalo, Feishu or Lark, WeCom and DingTalk. In Microsoft
 Teams, Nextcloud Talk, IRC and XMPP, only text is read.
 
+## Groups and topics
+
+On Telegram, Discord, Slack, Mattermost, Rocket.Chat, Zulip and Matrix, your assistant can also answer you in a group,
+so that you keep a conversation for work, one for the house, one for a trip. Each group is a conversation of its own, and
+so is each topic in it: what the app calls a topic (Telegram, Zulip), a thread (Slack, Mattermost, Rocket.Chat, Matrix), or
+a channel and its threads (Discord). The assistant and its memory are the same everywhere.
+
+1. Link your own chat with the assistant first ([above](#linking-your-chat)).
+2. Add the assistant to the group. It can be a group with only you and it.
+3. In the group, write `/here` on Telegram and Discord, `!here` elsewhere. It says that the group is connected.
+
+Alone with it, everything you write there is for it. With other people, it answers when you mention it, answer one of its
+messages or write a command. Change that with `/here all` or `/here mention`, in **My Bragnan → Chats**, or with
+`bragnan chats answer <group> all`.
+
+- **It answers only you**, whoever is in the group: the others get no answer at all. **But they can read what it answers
+  you**: do not ask there for what they should not see. Its questions before something sensitive appear there too, and only
+  you can answer them.
+- **On Telegram**, a bot only receives what mentions it, unless it is an administrator of the group. To get topics, turn on
+  **Topics** in the settings of the group. Your private chat with the bot can have topics too, if your administrator turned
+  them on.
+- **On Discord**, it only receives what mentions it, unless your administrator turned on *Message Content Intent*.
+- `/new` starts again only the topic you write it in. The others go on.
+
+In **My Bragnan → Chats**, under the app, you see your groups and topics, and choose for each which topic of your memory it is
+about: everything you write there is then filed under it. Left alone, your assistant finds it for each request. In the
+terminal: `bragnan chats`, then `bragnan chats subject <topic> <topic of your memory>`.
+
+Disconnect a group there, or write `/unlink` in it. Your own chat stays linked, and what was said stays in the app.
+
 ## Commands
 
 Some things need no sentence: Bragnan answers these by itself, at once, without using a model.
@@ -73,6 +104,7 @@ Some things need no sentence: Bragnan answers these by itself, at once, without 
 | ⚙️ `/automations` | What runs by itself, and when next. |
 | 💰 `/usage` | What you spent this month. |
 | 🌐 `/app` | The address of your Bragnan. |
+| 💬 `/here` | In a group: connects it, or changes what is answered there (`/here all`, `/here mention`). |
 | ❓ `/help` | This list, in your language. |
 | 🔌 `/unlink` | Unlinks this chat. |
 

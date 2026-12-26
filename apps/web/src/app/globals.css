@@ -1166,6 +1166,24 @@ body:has(.speech-line) .bar-shortcuts {
   flex-direction: column;
   gap: inherit;
 }
+/* Who wrote the words under it, when it is another request and not the person. */
+.handed-by {
+  display: flex;
+  align-self: flex-end;
+  align-items: flex-start;
+  gap: 5px;
+  max-width: 100%;
+  margin: 0;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+.handed-by svg {
+  margin-top: 1px;
+}
+.run-page > .handed-by {
+  align-self: center;
+}
 /* What was asked, as a message of the person, above its answer. */
 .asked {
   display: flex;

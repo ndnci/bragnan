@@ -62,7 +62,7 @@ worker**, then restart them. Secrets also have a `_FILE` form: the path of a fil
 | Microsoft | `BRAGNAN_OAUTH_MICROSOFT_CLIENT_ID`, `BRAGNAN_OAUTH_MICROSOFT_CLIENT_SECRET_FILE`, `BRAGNAN_OAUTH_MICROSOFT_TENANT` |
 | Dropbox | `BRAGNAN_OAUTH_DROPBOX_CLIENT_ID`, `BRAGNAN_OAUTH_DROPBOX_CLIENT_SECRET_FILE` |
 | Single sign-on | `BRAGNAN_OIDC_ISSUER`, `BRAGNAN_OIDC_CLIENT_ID`, `BRAGNAN_OIDC_CLIENT_SECRET_FILE`, `BRAGNAN_OIDC_NAME`, `BRAGNAN_OIDC_SCOPES`, `BRAGNAN_OIDC_LINK_BY_EMAIL`, `BRAGNAN_OIDC_CREATE_ACCOUNTS` |
-| Telegram | `BRAGNAN_TELEGRAM_BOT_TOKEN_FILE`, `BRAGNAN_TELEGRAM_WEBHOOK_SECRET_FILE` |
+| Telegram | `BRAGNAN_TELEGRAM_BOT_TOKEN_FILE`, `BRAGNAN_TELEGRAM_WEBHOOK_SECRET_FILE`, `BRAGNAN_TELEGRAM_TOPICS` |
 | WhatsApp | `BRAGNAN_WHATSAPP_PHONE_NUMBER_ID`, `BRAGNAN_WHATSAPP_ACCESS_TOKEN_FILE`, `BRAGNAN_WHATSAPP_APP_SECRET_FILE`, `BRAGNAN_WHATSAPP_VERIFY_TOKEN_FILE`, `BRAGNAN_WHATSAPP_NUMBER`, `BRAGNAN_WHATSAPP_TEMPLATE` |
 | Discord | `BRAGNAN_DISCORD_BOT_TOKEN_FILE` |
 | Slack | `BRAGNAN_SLACK_BOT_TOKEN_FILE`, `BRAGNAN_SLACK_APP_TOKEN_FILE` |
@@ -106,6 +106,7 @@ worker**, then restart them. Secrets also have a `_FILE` form: the path of a fil
 | Hours a private conversation stays after its last message (`1`, `24`, `168` or `720`; `24` by default) | `BRAGNAN_PRIVATE_HOURS` |
 | Private conversations in the list beside the sphere until they are deleted (`on` or `off`; `on` by default) | `BRAGNAN_PRIVATE_LISTED` |
 | Whether people may have their devices listen for a phrase that wakes Bragnan (`on` or `off`; `on` by default) | `BRAGNAN_WAKE_PHRASE` |
+| Requests of the same person tell each other what they find, wait for one another and hand work over (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_REQUESTS_TOGETHER` |
 | Programs made for a model talk to Bragnan ([Bragnan in other programs](openai-address.md)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_OPENAI_API` |
 | Links that show a copy of an answer ([Answers](../guide/answers.md#share-an-answer)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_ANSWER_LINKS` |
 | The morning brief each person can turn on ([Inbox](../guide/inbox-subjects.md#the-morning-brief)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_MORNING_BRIEF` |
