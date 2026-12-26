@@ -1790,7 +1790,8 @@
       "backup_no_room": "磁盘剩余空间不足，无法安全恢复此备份。",
       "private": "私人对话不共享：其中的内容不应保留。",
       "no_answer": "尚无要分享的回答。",
-      "too_many_links": "您已有太多链接。请先停止一个不再需要的链接。"
+      "too_many_links": "您已有太多链接。请先停止一个不再需要的链接。",
+      "already_connected": "此服务器已连接。"
     },
     "payload_too_large": "此内容超出允许大小。",
     "demo": "演示版不包含此功能：在您自己的 Bragnan 上，此功能可用。"

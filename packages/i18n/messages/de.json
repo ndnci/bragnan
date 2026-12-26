@@ -1790,7 +1790,8 @@
       "backup_no_room": "Die Festplatte hat zu wenig freien Speicherplatz, um dieses Backup sicher wiederherzustellen.",
       "private": "Eine private Unterhaltung wird nicht geteilt: nichts davon soll erhalten bleiben.",
       "no_answer": "Es gibt noch keine Antwort zum Teilen.",
-      "too_many_links": "Du hast bereits viele Links. Beende zuerst einen, den du nicht mehr benötigst."
+      "too_many_links": "Du hast bereits viele Links. Beende zuerst einen, den du nicht mehr benötigst.",
+      "already_connected": "Dieser Server ist bereits verbunden."
     },
     "payload_too_large": "Das ist größer als erlaubt.",
     "demo": "In der Demo nicht dabei: auf deinem eigenen Bragnan funktioniert es."

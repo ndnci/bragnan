@@ -1790,7 +1790,8 @@
       "backup_no_room": "Diskdə bu ehtiyat nüsxəni təhlükəsiz şəkildə bərpa etmək üçün çox az yer qalıb.",
       "private": "Şəxsi söhbət paylaşılmır: ondan heç nə qalmaq üçün nəzərdə tutulmur.",
       "no_answer": "Hələ paylaşmaq üçün cavab yoxdur.",
-      "too_many_links": "Artıq çoxlu bağlantınız var. Əvvəlcə ehtiyacınız olmayan birini dayandırın."
+      "too_many_links": "Artıq çoxlu bağlantınız var. Əvvəlcə ehtiyacınız olmayan birini dayandırın.",
+      "already_connected": "Bu server artıq qoşulub."
     },
     "payload_too_large": "Bu icazə veriləndən daha böyükdür.",
     "demo": "Demonun bir hissəsi deyil: öz Bragnan-ınızda bu işləyir."

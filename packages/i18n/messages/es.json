@@ -1790,7 +1790,8 @@
       "backup_no_room": "El disco tiene muy poco espacio libre para restaurar esta copia de seguridad de forma segura.",
       "private": "Una conversación privada no se comparte: nada de ella debe permanecer.",
       "no_answer": "Aún no hay respuesta para compartir.",
-      "too_many_links": "Ya tienes muchos enlaces. Detén primero uno que ya no necesites."
+      "too_many_links": "Ya tienes muchos enlaces. Detén primero uno que ya no necesites.",
+      "already_connected": "Este servidor ya está conectado."
     },
     "payload_too_large": "Supera el tamaño permitido.",
     "demo": "No forma parte de la demo: en tu propio Bragnan, funciona."

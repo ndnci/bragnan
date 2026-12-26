@@ -1790,7 +1790,8 @@
       "backup_no_room": "Le disque a trop peu d’espace libre pour restaurer cette sauvegarde en toute sécurité.",
       "private": "Une conversation privée n’est pas partagée : rien de ce qu’elle contient n’est destiné à rester.",
       "no_answer": "Il n’y a pas encore de réponse à partager.",
-      "too_many_links": "Vous avez déjà de nombreux liens. Arrêtez d’abord celui dont vous n’avez plus besoin."
+      "too_many_links": "Vous avez déjà de nombreux liens. Arrêtez d’abord celui dont vous n’avez plus besoin.",
+      "already_connected": "Ce serveur est déjà connecté."
     },
     "payload_too_large": "C’est plus volumineux que la limite autorisée.",
     "demo": "Pas disponible dans la démo : sur votre propre Bragnan, ça marche."
