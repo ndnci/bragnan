@@ -1,6 +1,6 @@
 /** Bringing what another assistant knows: an archive of the phone, what comes of it, and how far it is. */
 import { useEffect, useRef, useState, type ComponentRef } from "react";
-import { Linking, ScrollView, View } from "react-native";
+import { Alert, Linking, ScrollView, View } from "react-native";
 import { Stack } from "expo-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useFormatter, useTranslations } from "use-intl";
@@ -23,6 +23,7 @@ const NOT_READ = { documents: false, files: false, conversations: 0 };
 export default function Import() {
   const t = useTranslations("shared.imports");
   const tm = useTranslations("imports");
+  const tc = useTranslations("common");
   const format = useFormatter();
   const failure = useFailure();
   const api = useApi();
@@ -153,7 +154,12 @@ export default function Import() {
               starting={run.isPending}
               cancelling={cancel.isPending}
               onStart={(asked) => run.mutate({ id: now.id, asked })}
-              onCancel={() => cancel.mutate(now.id)}
+              onCancel={() =>
+                Alert.alert(t("cancelling.title"), t("cancelling.what"), [
+                  { text: tc("back"), style: "cancel" },
+                  { text: t("cancelling.do"), style: "destructive", onPress: () => cancel.mutate(now.id) },
+                ])
+              }
             />
           )}
           {now && ["running", "failed", "done"].includes(now.status) && (

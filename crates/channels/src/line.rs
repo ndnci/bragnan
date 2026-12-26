@@ -17,7 +17,7 @@ use serde_json::{Value, json};
 use tokio::sync::OnceCell;
 
 use crate::channel::{About, Channel, ChatChannel, Fut, Hook, HookReply};
-use crate::{Api, Inbound, Kind, Outgoing, short_label, unavailable, with_long_labels};
+use crate::{Api, Attached, Inbound, Kind, Outgoing, short_label, unavailable, with_long_labels};
 
 pub static ABOUT: About = About {
     id: "line",
@@ -29,6 +29,7 @@ pub static ABOUT: About = About {
     link: "link {code}",
     stop: "unlink",
     slash: "",
+    files: true,
     window_hours: None,
     // Every pushed message counts against the monthly allowance.
     batches: true,
@@ -102,6 +103,21 @@ impl Line {
                     name: String::new(),
                     text: e["message"]["text"].as_str().unwrap_or_default().to_owned(),
                 },
+                (Some("message"), Some(t @ ("image" | "audio" | "video" | "file")))
+                    if matches!(
+                        e["message"]["contentProvider"]["type"].as_str(),
+                        None | Some("line")
+                    ) =>
+                {
+                    let m = &e["message"];
+                    let file = Attached::new(m["id"].as_str()).map(|f| {
+                        // What is recorded there is an audio message.
+                        f.named(m["fileName"].as_str())
+                            .sized(m["fileSize"].as_u64())
+                            .spoken(t == "audio")
+                    });
+                    Kind::said("", "", file.into_iter().collect())
+                }
                 (Some("message"), _) => Kind::Other,
                 (Some("postback"), _) => match e["postback"]["data"].as_str() {
                     Some(data) => Kind::Button {
@@ -209,6 +225,31 @@ impl ChatChannel for Line {
         let payload: Value =
             serde_json::from_slice(hook.body).map_err(|_| Error::field("body", "invalid"))?;
         Ok(HookReply::Updates(Self::parse(&payload)))
+    }
+
+    fn fetch<'a>(
+        &'a self,
+        _from: &'a str,
+        file: &'a Attached,
+        max: usize,
+    ) -> Fut<'a, Result<Vec<u8>, Error>> {
+        Box::pin(async move {
+            // Files are on a server of their own.
+            let policy = self.api.policy();
+            let base = match policy {
+                bragnan_net::Policy::AllowPrivate => self.api.url(""),
+                _ => "https://api-data.line.me".to_owned(),
+            };
+            let at = format!("{base}/v2/bot/message/{}/content", crate::segment(&file.id));
+            let (client, at) = crate::media::client_at(&at, &["line.me"], policy, "LINE").await?;
+            let res = client
+                .get(at)
+                .bearer_auth(&self.token)
+                .send()
+                .await
+                .map_err(|_| unavailable("LINE"))?;
+            crate::media::read(res, "LINE", max).await
+        })
     }
 
     fn check(&self) -> Fut<'_, Result<(), Error>> {

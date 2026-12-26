@@ -13,6 +13,7 @@ import { InfoBadge } from "../Explain";
 import { Select } from "../Select";
 import { PanelSkeleton } from "./ui";
 import { bySubject, useToolText, useToolTitle } from "@/lib/tools";
+import { useSure } from "@/lib/useSure";
 
 type Tool = NonNullable<ReturnType<typeof useTools>["data"]>["tools"][number];
 
@@ -282,6 +283,7 @@ function Grants({ grants, onError }: { grants: readonly ToolGrant[]; onError: (e
   const t = useTranslations("settings.permissions.grants");
   const format = useFormatter();
   const title = useToolTitle();
+  const sure = useSure();
   const revoke = useRevokeToolGrant();
   return (
     <section className="rounded-2xl border border-line bg-bg p-4" data-testid="tool-grants">
@@ -310,7 +312,9 @@ function Grants({ grants, onError }: { grants: readonly ToolGrant[]; onError: (e
                 variant="default"
                 aria-label={t("takeBackOf", { action: name })}
                 loading={revoke.isPending && revoke.variables === g.id}
-                onClick={() => revoke.mutate(g.id, { onError })}
+                onClick={() =>
+                  void sure("permission", { action: name }, () => revoke.mutate(g.id, { onError }))
+                }
               >
                 {t("takeBack")}
               </Button>

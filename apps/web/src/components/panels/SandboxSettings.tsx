@@ -16,6 +16,7 @@ import {
   useSetSandboxSites,
 } from "@/lib/api";
 import { useUi } from "@/lib/store";
+import { useSure } from "@/lib/useSure";
 import { DisabledReason, GuideLink, InfoBadge } from "../Explain";
 import { useSizes } from "./localModels/Rating";
 import { OwnBrowserImage, SandboxBrowsers } from "./SandboxBrowsers";
@@ -39,6 +40,7 @@ export function SandboxSettings() {
   const ts = useTranslations("server");
   const settings = useSandboxSettings();
   const save = useSetSandboxFeatures();
+  const sure = useSure();
   const openSettings = useUi((x) => x.openSettings);
   const notify = useNotify();
   if (!settings.data) return <PanelSkeleton />;
@@ -91,7 +93,12 @@ export function SandboxSettings() {
                 checked={s.features[f.id]}
                 data-reason-shown
                 disabled={save.isPending || (missing && !s.features[f.id])}
-                onChange={(e) => change(f.id, e.currentTarget.checked)}
+                onChange={(e) => {
+                  const on = e.currentTarget.checked;
+                  void sure(on ? "sandboxOn" : "sandboxOff", { name: t(`${f.id}.label`) }, () =>
+                    change(f.id, on),
+                  );
+                }}
               />
               {f.id !== "internet" && s.features[f.id] && image && (
                 <FeatureImage feature={f.id} state={image.state} error={image.error} />

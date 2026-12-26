@@ -22,7 +22,7 @@ use bragnan_core::error::{Error, ErrorKind};
 use serde_json::{Value, json};
 
 use crate::channel::{About, Channel, ChatChannel, Fut};
-use crate::{Api, Inbound, Kind, Outgoing, unavailable};
+use crate::{Api, Attached, Inbound, Kind, Outgoing, unavailable};
 
 pub static ABOUT: About = About {
     id: "signal",
@@ -34,6 +34,7 @@ pub static ABOUT: About = About {
     link: "link {code}",
     stop: "unlink",
     slash: "",
+    files: true,
     window_hours: None,
     batches: false,
     buttons: false,
@@ -214,6 +215,16 @@ pub fn parse(v: &Value, account: &str) -> Option<Inbound> {
     let from = envelope["sourceUuid"].as_str().filter(|u| !u.is_empty())?;
     let timestamp = envelope["timestamp"].as_i64()?;
     let text = message["message"].as_str().unwrap_or_default().trim();
+    let files = message["attachments"].as_array().into_iter().flatten();
+    let files = files.filter_map(|a| {
+        Some(
+            Attached::new(a["id"].as_str())?
+                .named(a["filename"].as_str())
+                .typed(a["contentType"].as_str())
+                .sized(a["size"].as_u64())
+                .spoken(a["isVoiceNote"].as_bool() == Some(true)),
+        )
+    });
     let name = envelope["sourceName"]
         .as_str()
         .filter(|n| !n.is_empty())
@@ -223,14 +234,7 @@ pub fn parse(v: &Value, account: &str) -> Option<Inbound> {
         update_id: format!("{from}:{timestamp}"),
         from: from.to_owned(),
         lang: None,
-        kind: if text.is_empty() {
-            Kind::Other
-        } else {
-            Kind::Text {
-                name: name.chars().take(120).collect(),
-                text: text.to_owned(),
-            }
-        },
+        kind: Kind::said(name, text, files.collect()),
     })
 }
 
@@ -308,6 +312,21 @@ impl ChatChannel for Signal {
 
     /// Whether the daemon answers. The number may not be linked yet: that is done once the
     /// setting is saved ([`start_link`]).
+    fn fetch<'a>(&'a self, from: &'a str, file: &'a Attached, max: usize) -> Fut<'a, Result<Vec<u8>, Error>> {
+        Box::pin(async move {
+            if file.size.is_some_and(|n| n > max as u64) {
+                return Err(crate::media::too_large());
+            }
+            let v = self
+                .rpc("getAttachment", json!({ "id": file.id, "recipient": from }))
+                .await?;
+            let data = v["data"].as_str().or(v.as_str());
+            data.and_then(|d| BASE64.decode(d.trim()).ok())
+                .filter(|b| b.len() <= max)
+                .ok_or_else(|| unavailable("The Signal service"))
+        })
+    }
+
     fn check(&self) -> Fut<'_, Result<(), Error>> {
         Box::pin(async move {
             let id = self.ids.fetch_add(1, Ordering::Relaxed);

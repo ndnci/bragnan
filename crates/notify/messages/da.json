@@ -181,6 +181,13 @@
     "failed_because": "Jeg kunne ikke fuldføre dette: {error}",
     "reply_number": "Svar med nummeret på dit svar.",
     "encrypted": "Jeg kan ikke læse krypterede beskeder. Start en ny samtale med mig med kryptering slået fra.",
+    "not_read": "Jeg læser tekstbeskeder, talebeskeder, billeder og filer her, ikke denne.",
+    "too_many_files": "Jeg tager {max} filer ad gangen. Udeladt: {count}. Send dem igen efter mit svar.",
+    "file_too_big": "En fil sendt her kan højst have {max} MB. Tilføj en større i Bragnan: {url}",
+    "file_failed": "Jeg kunne ikke modtage denne fil: {name}. Send den igen, eller tilføj den i Bragnan: {url}",
+    "no_voice": "Jeg kan ikke lytte til talebeskeder endnu. Vælg hvad der lytter til dem her: {url}",
+    "voice_failed": "Jeg kunne ikke lytte til din talebesked. {error}",
+    "heard_nothing": "Jeg hørte intet i din talebesked.",
     "commands": {
       "new": "Start en ny samtale",
       "stop": "Stop det, der foregår her",

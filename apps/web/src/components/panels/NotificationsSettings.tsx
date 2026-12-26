@@ -39,6 +39,7 @@ import {
 import { useUi } from "@/lib/store";
 import { finished, testLines, type TestLine } from "@/lib/testDelivery";
 import { useRelativeTime } from "@/lib/time";
+import { useSure } from "@/lib/useSure";
 import { DeviceIcon } from "../DeviceIcon";
 import { OutgoingForm } from "./OutgoingSettings";
 import { Card, Empty, PanelSkeleton, useNotify } from "./ui";
@@ -200,6 +201,7 @@ function ThisBrowser({
   const notify = useNotify();
   const devices = usePushDevices();
   const add = useAddPushDevice();
+  const sure = useSure();
   const remove = useDeletePushDevice();
   const forget = useForgetPushDevice();
   const save = useSaveNotificationSettings();
@@ -315,7 +317,11 @@ function ThisBrowser({
                     color="red"
                     aria-label={t("devices.remove", { name: d.label ?? d.service })}
                     loading={remove.isPending && remove.variables === d.id}
-                    onClick={() => remove.mutate(d.id, { onError: notify.error })}
+                    onClick={() =>
+                      void sure("pushDevice", { name: d.label ?? d.service }, () =>
+                        remove.mutate(d.id, { onError: notify.error }),
+                      )
+                    }
                   >
                     <IconTrash size={14} aria-hidden="true" />
                   </Button>

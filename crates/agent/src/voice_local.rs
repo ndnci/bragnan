@@ -142,11 +142,13 @@ fn unavailable() -> Error {
 impl LocalVoice {
     pub fn from_config(cfg: &bragnan_core::config::Config) -> Option<Self> {
         let v = cfg.voice.as_ref()?;
-        match bragnan_net::validate_url(&v.url) {
-            Ok(url) => Some(Self {
-                url,
-                token: v.token.clone(),
-            }),
+        Self::at(&v.url, v.token.clone())
+    }
+
+    /// The voice service at an address.
+    pub fn at(url: &str, token: Secret<String>) -> Option<Self> {
+        match bragnan_net::validate_url(url) {
+            Ok(url) => Some(Self { url, token }),
             Err(_) => {
                 tracing::error!("BRAGNAN_VOICE_URL is not a valid URL; the voice service is off");
                 None

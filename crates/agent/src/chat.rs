@@ -21,6 +21,7 @@ use uuid::Uuid;
 
 use crate::approvals::{self, Answer, Remember};
 use crate::chat_commands::{self as commands, Asked, Command, Done};
+use crate::chat_files;
 use crate::runs::{self, StartRun};
 
 fn words(locale: &str) -> &'static ChatTexts {
@@ -126,6 +127,10 @@ pub async fn handle(db: &Db, clients: &Clients, channel: Channel, inbound: Inbou
                     }
                 }
             };
+            // Words sent right after files are about them.
+            if channel.about().files && chat_files::joins(db, &link, &text).await? {
+                return Ok(());
+            }
             // Where there are no buttons, a number answers the last question.
             if !channel.about().buttons
                 && let Some((data, message_ref)) = bragnan_channels::choices::take(db, &link, &text).await?
@@ -157,10 +162,18 @@ pub async fn handle(db: &Db, clients: &Clients, channel: Channel, inbound: Inbou
             };
             press(db, clients, channel, &from, link, w, pressed).await
         }
+        Kind::Files { text, files, .. } => match links::find(db, channel, &from).await? {
+            Some(link) => chat_files::keep(db, &link, &text, &files).await,
+            None => {
+                reply(clients, channel, &from, Outgoing::text(words(guess).not_linked)).await;
+                Ok(())
+            }
+        },
         Kind::Other | Kind::Encrypted => {
             let encrypted = inbound.kind == Kind::Encrypted;
             let answer = match links::find(db, channel, &from).await? {
                 Some(link) if encrypted => words(&own(&link).await?).encrypted,
+                Some(link) if channel.about().files => words(&own(&link).await?).not_read,
                 Some(link) => words(&own(&link).await?).text_only,
                 None if encrypted => words(guess).encrypted,
                 None => words(guess).not_linked,
@@ -250,6 +263,28 @@ async fn start(
     text: String,
     follows: Option<Place>,
 ) -> Result<(), Error> {
+    begin(db, clients, link, text, Vec::new(), follows).await
+}
+
+/// [`start`], with files the person sent.
+pub(crate) async fn start_with(
+    db: &Db,
+    clients: &Clients,
+    link: &Link,
+    text: String,
+    files: Vec<Uuid>,
+) -> Result<(), Error> {
+    begin(db, clients, link, text, files, None).await
+}
+
+async fn begin(
+    db: &Db,
+    clients: &Clients,
+    link: &Link,
+    text: String,
+    attachments: Vec<Uuid>,
+    follows: Option<Place>,
+) -> Result<(), Error> {
     let scope = link.scope();
     let (conversation_id, context_id) = match follows {
         Some((conversation, topic)) => (Some(conversation), topic),
@@ -275,6 +310,7 @@ async fn start(
         scope,
         StartRun {
             text,
+            attachments,
             conversation_id,
             context_id,
             ..Default::default()

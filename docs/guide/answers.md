@@ -49,6 +49,7 @@ quiz".
 | **Diagram** | Boxes and arrows: a process, a decision, a system |
 | **Map** | Places on the world, or countries coloured by a value |
 | **Gallery** | Pictures of your Files, larger with a press; a video plays there |
+| **Video or sound** | One of YouTube, Vimeo, Dailymotion, SoundCloud or Spotify, played there [after a click](#videos-and-sounds-of-other-sites) |
 | **3D scene** | A part, a robot or a simulation to turn around, bring closer and play back |
 | **Colours** | A palette; a press copies a colour |
 | **Changes** | What changed between two texts |
@@ -62,6 +63,17 @@ quiz".
 | **Form** | Questions; your answers leave as your next message, or go to an API you connected |
 | **Choices** | One question, with answers to press |
 | **Quiz** | Questions to learn with, checked at once |
+
+## Videos and sounds of other sites
+
+A link to YouTube, Vimeo, Dailymotion, SoundCloud or Spotify, alone on its line in an answer, has a **Play here** button. PeerTube has it
+too, on the servers an administrator names in **Administration → Network and trust**.
+
+- **Nothing is asked of the site before you press.** It then receives your internet address and the address of your Bragnan, as if you
+  had opened its page. **Close the player** removes it.
+- Any other link stays a link, and so does a sound or video file on another site: ask Bragnan to save it in Files to play it there.
+- In a chat app, in an email and in an answer you share, it is a link.
+- An administrator turns this off for everyone in **Administration → Features**.
 
 ## Play with the numbers
 
@@ -555,6 +567,21 @@ anything. Any other address shows nothing. `link` is the page it comes from.
     { "file": "0190b5a0-0000-7000-8000-000000000001", "caption": "The station" },
     { "image": "https://example.org/tram.jpg", "caption": "Tram 28", "link": "https://example.org/lisbon" }
   ]
+}
+```
+````
+
+### `view:media`
+
+A video or a sound of another site ([where it plays](#videos-and-sounds-of-other-sites)). `url` is its page: a video, a short, a track, an
+album, a playlist or an episode; with a moment (`t=90`) on YouTube, it starts there. `image` is as in the gallery.
+
+````text
+```view:media
+{
+  "title": "How the tram climbs",
+  "url": "https://www.youtube.com/watch?v=M7lc1UVf-VE&t=90",
+  "text": "From 1:30, the steepest street."
 }
 ```
 ````
