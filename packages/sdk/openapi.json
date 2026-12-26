@@ -51857,8 +51857,8 @@
           "corrections_approvals",
           "corrections_notifications",
           "corrections_drafts",
-          "header",
-          "tasks_alone"
+          "tasks_alone",
+          "header"
         ],
         "properties": {
           "cards_hours": {
@@ -51933,13 +51933,13 @@
             "type": "boolean",
             "description": "The steps of a finished request are shown at the top of its answer."
           },
-          "together": {
-            "type": "boolean",
-            "description": "Their requests see each other, tell each other what they found, wait for one another and hand work over."
-          },
           "tasks_alone": {
             "type": "boolean",
             "description": "The tasks left to the assistant are begun by it (ADR-0163)."
+          },
+          "together": {
+            "type": "boolean",
+            "description": "Their requests see each other, tell each other what they found, wait for one another and hand work over."
           },
           "topics": {
             "type": "string",
@@ -60947,13 +60947,13 @@
               "null"
             ]
           },
-          "together": {
+          "tasks_alone": {
             "type": [
               "boolean",
               "null"
             ]
           },
-          "tasks_alone": {
+          "together": {
             "type": [
               "boolean",
               "null"

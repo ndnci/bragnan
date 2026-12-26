@@ -16616,10 +16616,10 @@ export interface components {
             sphere: string;
             /** @description The steps of a finished request are shown at the top of its answer. */
             steps_open: boolean;
-            /** @description Their requests see each other, tell each other what they found, wait for one another and hand work over. */
-            together: boolean;
             /** @description The tasks left to the assistant are begun by it (ADR-0163). */
             tasks_alone: boolean;
+            /** @description Their requests see each other, tell each other what they found, wait for one another and hand work over. */
+            together: boolean;
             /**
              * @description Whether requests are filed under topics by themselves: `instance` (as the instance does), `auto`,
              *     `propose` or `off`.
@@ -19704,8 +19704,8 @@ export interface components {
             /** @description `layout`, `on` or `off`. */
             sphere?: string | null;
             steps_open?: boolean | null;
-            together?: boolean | null;
             tasks_alone?: boolean | null;
+            together?: boolean | null;
             topics?: string | null;
             /** @description `all`, `needed` or `off`. */
             urgent?: string | null;
