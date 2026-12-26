@@ -47,6 +47,8 @@ its Conventional Commits.
 - The eye that hides a row of the menu no longer stays there after a click.
 
 ### Your requests
+- **A past request opens at once, with its answer.** It no longer goes through its steps again as if it were being done, and going back to
+  one you have just read is immediate.
 - On a phone, the “…” menu of a message is under it, and the message has the whole width.
 - Sentences dictated with Safari are no longer stuck together (“two adultsAnd for lunch”).
 - In an answer, the name of a fact is no longer cut into pieces of a few letters on a narrow screen.

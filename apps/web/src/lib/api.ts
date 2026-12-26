@@ -336,7 +336,11 @@ export function useDeletePrivate() {
               params: { path: { conversation_id: id } },
             }),
           ),
-    onSuccess: () => qc.invalidateQueries({ queryKey: ["runs"] }),
+    onSuccess: () => {
+      // Nothing of them stays on this page either.
+      forgetOver();
+      return qc.invalidateQueries({ queryKey: ["runs"] });
+    },
   });
 }
 

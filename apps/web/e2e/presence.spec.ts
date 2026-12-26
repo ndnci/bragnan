@@ -1967,6 +1967,37 @@ test("history: reopen a past request from the composer and move it to another to
   await expect(page.getByRole("dialog", { name: "Recent requests" })).toHaveCount(0);
 });
 
+test("history: a request that is over is shown whole, and not read again when one comes back to it", async () => {
+  // Nothing is known of them on this page yet.
+  await page.reload();
+  const read: string[] = [];
+  const count = (r: { url: () => string }) => {
+    const path = new URL(r.url()).pathname;
+    if (path.endsWith("/events/stream")) read.push(path);
+  };
+  page.on("request", count);
+  const open = async (words: string) => {
+    await page.getByRole("button", { name: "Recent requests" }).click();
+    const recent = page.getByRole("dialog", { name: "Recent requests" });
+    await recent.getByRole("textbox", { name: "Search your requests" }).fill(words);
+    await recent
+      .getByRole("button", { name: new RegExp(words) })
+      .first()
+      .click();
+    await expect(recent).toHaveCount(0);
+    await expect(page.getByRole("region", { name: "Your request" })).toContainText(words);
+    await expect(page.getByTestId("agent-reply")).toBeVisible();
+  };
+  await open("picnic");
+  await open("Tokyo");
+  expect(new Set(read).size).toBeGreaterThan(1);
+  const known = read.length;
+  await open("picnic");
+  await open("Tokyo");
+  expect(read.slice(known)).toEqual([]);
+  page.off("request", count);
+});
+
 test("topics: a request about something else leaves what is on screen, and goes back in one click", async () => {
   const idle = page.getByRole("button", { name: "Send", exact: true });
   // Without a model to tell them apart, a message goes on with the topic on screen: a new one here.
