@@ -87,8 +87,10 @@ pub(crate) fn unnamed(text: &str, names: &[&str]) -> (String, bool) {
 }
 
 /// What an app can say of a group.
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct GroupFacts {
+    /// Its name, from an app that does not write it in each message.
+    pub title: Option<String>,
     /// How many are in it, the assistant included.
     pub members: Option<u32>,
     /// The app gives the assistant every message, not only those that mention it. Absent when it cannot say.
@@ -290,18 +292,36 @@ pub async fn renamed(db: &Db, group: &Group, from: &str, to: &Topic) -> Result<(
     Ok(())
 }
 
+/// The first words of a message, short enough for a list.
+fn beginning(said: &str) -> String {
+    let line = said.trim().lines().next().unwrap_or_default().trim();
+    let mut short: String = line.chars().take(60).collect();
+    if short.len() < line.len() {
+        short.truncate(short.trim_end().len());
+        short.push('…');
+    }
+    short
+}
+
 /// The link of a person, at the place where they just wrote (system path): what is sent with it goes there. The private
-/// chat outside of any topic is the link as it is.
-pub async fn at(db: &Db, link: Link, group: Option<&Group>, topic: Option<&Topic>) -> Result<Link, Error> {
+/// chat outside of any topic is the link as it is. `said` names a new topic the app gives no name to (a thread of
+/// Slack or Matrix): people know it by how it began.
+pub async fn at(
+    db: &Db,
+    link: Link,
+    group: Option<&Group>,
+    topic: Option<&Topic>,
+    said: &str,
+) -> Result<Link, Error> {
     if group.is_none() && topic.is_none() {
         return Ok(link);
     }
     let (id, context_id): (Uuid, Option<Uuid>) = sqlx::query_as(
         "INSERT INTO chat_places (id, tenant_id, user_id, link_id, group_id, topic, title)
-         VALUES ($1, $2, $3, $4, $5, $6, $7)
+         VALUES ($1, $2, $3, $4, $5, $6, CASE WHEN $7 = '' THEN $8 ELSE $7 END)
          ON CONFLICT (link_id, group_id, topic) DO UPDATE
             SET last_used_at = now(),
-                title = CASE WHEN EXCLUDED.title = '' THEN chat_places.title ELSE EXCLUDED.title END
+                title = CASE WHEN $7 = '' THEN chat_places.title ELSE $7 END
          RETURNING id, context_id",
     )
     .bind(Uuid::now_v7())
@@ -311,6 +331,7 @@ pub async fn at(db: &Db, link: Link, group: Option<&Group>, topic: Option<&Topic
     .bind(group.map(|g| g.id))
     .bind(topic.map(|t| &t.id))
     .bind(short(topic.and_then(|t| t.title.as_deref()).unwrap_or_default()))
+    .bind(topic.map(|_| beginning(said)).unwrap_or_default())
     .fetch_one(db.system())
     .await
     .map_err(db_err)?;
@@ -452,6 +473,14 @@ pub async fn set_subject(tx: &mut Tx, id: Uuid, context_id: Option<Uuid>) -> Res
 #[cfg(test)]
 mod tests {
     use super::unnamed;
+
+    #[test]
+    fn a_topic_without_a_name_is_known_by_how_it_began() {
+        assert_eq!(beginning("  The trip to Rome\nin May"), "The trip to Rome");
+        assert_eq!(beginning(""), "");
+        let long = beginning(&"é".repeat(80));
+        assert_eq!((long.chars().count(), long.ends_with('…')), (61, true));
+    }
 
     #[test]
     fn the_name_of_the_assistant_is_taken_out_and_no_other() {

@@ -336,6 +336,7 @@ impl Telegram {
                 (Some(false), Some(false)) => Some(false),
                 _ => None,
             },
+            ..GroupFacts::default()
         }
     }
 

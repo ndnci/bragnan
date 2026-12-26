@@ -168,7 +168,7 @@ async fn in_private(db: &Db, room: &Room<'_>, inbound: Inbound) -> Result<(), Er
         return Ok(());
     };
     places::learn(db, &link, &sender).await?;
-    let link = places::at(db, link, None, inbound.at.topic.as_ref()).await?;
+    let link = places::at(db, link, None, inbound.at.topic.as_ref(), sentence(&inbound.kind)).await?;
     act(db, room, link, None, inbound.kind).await
 }
 
@@ -193,7 +193,7 @@ async fn in_group(db: &Db, room: &Room<'_>, inbound: Inbound) -> Result<(), Erro
         if let Some(group) = &group
             && let Some(link) = links::by_id(db, group.link_id).await?
         {
-            places::at(db, link, Some(group), at.topic.as_ref()).await?;
+            places::at(db, link, Some(group), at.topic.as_ref(), "").await?;
         }
         return Ok(());
     }
@@ -240,8 +240,16 @@ async fn in_group(db: &Db, room: &Room<'_>, inbound: Inbound) -> Result<(), Erro
     if !meant {
         return Ok(());
     }
-    let link = places::at(db, link, Some(&group), at.topic.as_ref()).await?;
+    let link = places::at(db, link, Some(&group), at.topic.as_ref(), sentence(&kind)).await?;
     act(db, room, link, Some(&group), kind).await
+}
+
+/// What a message says, when it is not a command.
+fn sentence(kind: &Kind) -> &str {
+    match kind {
+        Kind::Text { text, .. } if !commands::is_marked(text) => text,
+        _ => "",
+    }
 }
 
 /// Someone the assistant does not answer: only the button they pressed is told that it was seen.

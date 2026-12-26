@@ -718,6 +718,7 @@ impl ChatChannel for Discord {
             GroupFacts {
                 members,
                 hears_all: Some(!self.deaf.load(Ordering::Relaxed)),
+                ..GroupFacts::default()
             }
         })
     }

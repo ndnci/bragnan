@@ -275,6 +275,7 @@ impl ChatChannel for Mattermost {
             GroupFacts {
                 members: stats.and_then(|s| u32::try_from(s["member_count"].as_u64()?).ok()),
                 hears_all: Some(true),
+                ..GroupFacts::default()
             }
         })
     }

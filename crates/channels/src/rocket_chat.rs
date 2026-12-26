@@ -314,6 +314,7 @@ impl ChatChannel for RocketChat {
             GroupFacts {
                 members: about.and_then(|a| u32::try_from(a["room"]["usersCount"].as_u64()?).ok()),
                 hears_all: Some(true),
+                ..GroupFacts::default()
             }
         })
     }

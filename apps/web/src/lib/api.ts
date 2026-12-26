@@ -4800,6 +4800,8 @@ export type Chats = Schemas["Chats"];
 export type ChatLink = Schemas["ChatLink"];
 export type ChatCode = Schemas["ChatCode"];
 export type ChatApp = Schemas["ChatChannel"];
+export type ChatGroup = Schemas["ChatGroup"];
+export type ChatPlace = Schemas["ChatPlace"];
 
 /** Every chat app Bragnan knows, and whether this server has it. */
 export function useChatApps() {
@@ -4853,6 +4855,25 @@ export function useUpdateChatLink() {
 export function useDeleteChatLink() {
   return useChatsMutation((id: string) =>
     unwrap(api.DELETE("/api/v1/chats/{id}", { params: { path: { id } } })),
+  );
+}
+
+export function useUpdateChatGroup() {
+  return useChatsMutation(({ id, ...body }: { id: string; every_message: boolean }) =>
+    unwrap(api.PATCH("/api/v1/chats/groups/{id}", { params: { path: { id } }, body })),
+  );
+}
+
+export function useDeleteChatGroup() {
+  return useChatsMutation((id: string) =>
+    unwrap(api.DELETE("/api/v1/chats/groups/{id}", { params: { path: { id } } })),
+  );
+}
+
+/** Which topic of the memory a topic of a chat is about; `null` lets the assistant find it each time. */
+export function useUpdateChatPlace() {
+  return useChatsMutation(({ id, ...body }: { id: string; context_id: string | null }) =>
+    unwrap(api.PATCH("/api/v1/chats/places/{id}", { params: { path: { id } }, body })),
   );
 }
 

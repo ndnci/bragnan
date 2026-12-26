@@ -363,6 +363,7 @@ impl ChatChannel for Matrix {
             GroupFacts {
                 members: members.and_then(|n| u32::try_from(n).ok()),
                 hears_all: Some(true),
+                ..GroupFacts::default()
             }
         })
     }

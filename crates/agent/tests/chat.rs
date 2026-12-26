@@ -1087,6 +1087,13 @@ async fn a_group_answers_who_connected_it_and_each_topic_is_a_conversation() {
     let mut tx = db.scoped(ada).await.unwrap();
     let mine = places::groups(&mut tx).await.unwrap();
     assert_eq!((mine.len(), mine[0].title.as_str()), (1, "Family"));
+    let names: Vec<String> = places::places(&mut tx)
+        .await
+        .unwrap()
+        .into_iter()
+        .map(|p| p.title)
+        .collect();
+    assert!(names.contains(&"The trip".to_owned()), "{names:?}");
     drop(tx);
     let off = hears(in_group(50, "777", None, false, "/unlink")).await;
     assert!(said(&off).contains("no longer connected"), "{off:?}");

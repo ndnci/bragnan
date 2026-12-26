@@ -246,6 +246,10 @@ pub async fn connect(
         // Alone with the assistant, everything is for it.
         (_, None) => facts.members.is_some_and(|m| m <= 2),
     };
+    let title = match &facts.title {
+        Some(given) if title.is_empty() => given,
+        _ => title,
+    };
     match places::connect(db, link, &link.external_id, title, every).await {
         Ok(_) => {}
         Err(e) if e.kind == ErrorKind::Conflict => return Ok(Outgoing::text(w.group_taken)),

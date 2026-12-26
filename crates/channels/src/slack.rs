@@ -20,7 +20,7 @@ use tokio::sync::{Mutex, OnceCell};
 use crate::channel::{About, Channel, ChatChannel, Fut, Hook, HookReply};
 use crate::places::{Named, unnamed};
 use crate::socket::{self, Read};
-use crate::{Api, At, Attached, FormBody, Inbound, Kind, Outgoing, unavailable};
+use crate::{Api, At, Attached, FormBody, GroupFacts, Inbound, Kind, Outgoing, unavailable};
 
 pub static ABOUT: About = About {
     id: "slack",
@@ -392,6 +392,25 @@ impl ChatChannel for Slack {
             self.call_with(&self.app_token, "apps.connections.open", |r| r)
                 .await
                 .map(|_| ())
+        })
+    }
+
+    /// Its name and how many are in it need `channels:read` and `groups:read`; without them, neither is known.
+    fn group<'a>(&'a self, id: &'a str) -> Fut<'a, GroupFacts> {
+        Box::pin(async move {
+            let asked = [("channel", id), ("include_num_members", "true")];
+            let about = self
+                .call_with(&self.bot_token, "conversations.info", |r| r.form_body(&asked))
+                .await
+                .unwrap_or_default();
+            let channel = &about["channel"];
+            GroupFacts {
+                title: channel["name"].as_str().map(|n| format!("#{n}")),
+                members: channel["num_members"]
+                    .as_u64()
+                    .and_then(|n| u32::try_from(n).ok()),
+                hears_all: None,
+            }
         })
     }
 

@@ -343,6 +343,7 @@ impl ChatChannel for Zulip {
             GroupFacts {
                 members: there.and_then(|v| u32::try_from(v["subscribers"].as_array()?.len()).ok()),
                 hears_all: Some(true),
+                ..GroupFacts::default()
             }
         })
     }
