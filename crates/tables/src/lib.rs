@@ -9,10 +9,15 @@
 //! All functions run in the caller's scoped transaction.
 
 pub mod export;
+pub mod guess;
+pub mod import;
+pub mod pins;
 pub mod query;
 pub mod rows;
+pub mod sheet;
 pub mod value;
 pub mod views;
+pub mod watch;
 
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{Tx, db_err, sqlx};

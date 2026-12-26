@@ -27,6 +27,7 @@ import {
   type AutomationDefinition,
   type AutomationPreview,
 } from "@/lib/api";
+import { useOffered } from "@/lib/access";
 import { fieldErrors } from "@/lib/errors";
 import { MICROS, toMicros } from "@bragnan/client/money";
 import { DEFAULT_SIMPLE, fromRrule, toRrule, WEEKDAYS, type Simple, type Weekday } from "@/lib/schedule";
@@ -37,6 +38,7 @@ import { DateTimeField, TimeField } from "../../DateField";
 import { Select } from "../../Select";
 import { PriorityIcon } from "../tasks/meta";
 import { TimeZoneSelect } from "../../TimeZoneSelect";
+import { followedFilter, ROW_ADDED, TableTrigger, VALUE_SET, type Followed } from "./TableTrigger";
 
 type Trigger = AutomationDefinition["trigger"];
 type Action = AutomationDefinition["action"];
@@ -50,6 +52,8 @@ const EVENTS = [
   "github.pull_request",
   "github.issue",
   "github.comment",
+  ROW_ADDED,
+  VALUE_SET,
 ] as const;
 /** What GitHub says happened, per event (the `action` of its delivery); a push has none. */
 const GITHUB_ACTIONS: Record<string, readonly string[]> = {
@@ -110,6 +114,13 @@ export function AutomationEditor({
   const [eventAction, setEventAction] = useState<string>(str(filter.action) || "any");
   const github = eventKind.startsWith("github.");
   const repositories = useGithubRepositories(trigger === "event" && github);
+  const [followed, setFollowed] = useState<Followed>({
+    table_id: str(filter.table_id),
+    field: str(filter.field),
+    value: str(filter.value),
+  });
+  const inTable = eventKind.startsWith("table.");
+  const tables = useOffered("tables");
   const [action, setAction] = useState<Action>(a?.action ?? "create_task");
   const [prompt, setPrompt] = useState(str(cfg.prompt));
   const [title, setTitle] = useState(str(cfg.title));
@@ -155,14 +166,16 @@ export function AutomationEditor({
       event_kind: trigger === "event" ? eventKind : null,
       event_filter: (trigger !== "event"
         ? {}
-        : github
-          ? {
-              ...(eventRepository !== "any" ? { repository: eventRepository } : {}),
-              ...(eventAction !== "any" && GITHUB_ACTIONS[eventKind] ? { action: eventAction } : {}),
-            }
-          : eventPriority !== "any"
-            ? { priority: Number(eventPriority) }
-            : {}) as AutomationDefinition["event_filter"],
+        : inTable
+          ? followedFilter(eventKind, followed)
+          : github
+            ? {
+                ...(eventRepository !== "any" ? { repository: eventRepository } : {}),
+                ...(eventAction !== "any" && GITHUB_ACTIONS[eventKind] ? { action: eventAction } : {}),
+              }
+            : eventPriority !== "any"
+              ? { priority: Number(eventPriority) }
+              : {}) as AutomationDefinition["event_filter"],
       action,
       action_config: config as AutomationDefinition["action_config"],
       concurrency: concurrency as AutomationDefinition["concurrency"],
@@ -222,7 +235,7 @@ export function AutomationEditor({
       }
     >
       <form className="flex flex-col gap-4" onSubmit={submit}>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <TextInput
             size="xs"
             label={t("fields.name")}
@@ -243,7 +256,7 @@ export function AutomationEditor({
           />
         </div>
 
-        <fieldset className="m-0 flex flex-col gap-3 border-0 p-0">
+        <fieldset className="m-0 flex min-w-0 flex-col gap-3 border-0 p-0">
           <legend className="mb-2 p-0 text-xs font-semibold">{t("fields.when")}</legend>
           <SegmentedControl
             size="xs"
@@ -269,7 +282,7 @@ export function AutomationEditor({
               {mode === "simple" ? (
                 <SimpleBuilder simple={simple} onChange={setSimple} onFreq={setSimpleFreq} />
               ) : (
-                <div className="grid gap-3 sm:grid-cols-[160px_1fr]">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-[160px_1fr]">
                   <Select
                     size="xs"
                     label={t("fields.syntax")}
@@ -314,11 +327,14 @@ export function AutomationEditor({
           )}
 
           {trigger === "event" && (
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <Select
                 size="xs"
                 label={t("fields.event")}
-                data={EVENTS.map((v) => ({ value: v, label: t(`events.${v.replace(".", "_")}`) }))}
+                data={EVENTS.filter((v) => tables || v === eventKind || !v.startsWith("table.")).map((v) => ({
+                  value: v,
+                  label: t(`events.${v.replace(".", "_")}`),
+                }))}
                 value={eventKind}
                 allowDeselect={false}
                 error={errs.event_kind}
@@ -327,7 +343,9 @@ export function AutomationEditor({
                   setEventAction("any");
                 }}
               />
-              {!github ? (
+              {inTable ? (
+                <TableTrigger kind={eventKind} followed={followed} errors={errs} onChange={setFollowed} />
+              ) : !github ? (
                 <Select
                   size="xs"
                   label={t("fields.eventPriority")}
@@ -394,7 +412,7 @@ export function AutomationEditor({
           )}
         </fieldset>
 
-        <fieldset className="m-0 flex flex-col gap-3 border-0 p-0">
+        <fieldset className="m-0 flex min-w-0 flex-col gap-3 border-0 p-0">
           <legend className="mb-2 p-0 text-xs font-semibold">{t("fields.what")}</legend>
           <SegmentedControl
             size="xs"
@@ -503,7 +521,7 @@ export function AutomationEditor({
           onChange={(e) => setOptions(e.currentTarget.checked)}
         />
         {options && (
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <Select
               size="xs"
               label={t("fields.concurrency")}

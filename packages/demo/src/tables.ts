@@ -38,6 +38,8 @@ type Column = [key: string, name: string, kind: string, options?: Item, rules?: 
 
 export class DemoTables {
   private readonly kept: Kept[] = [];
+  /** What is on the home screen: a table, or one of its views. */
+  private readonly pinned: { table: string; view: string | null }[] = [];
 
   constructor(private readonly state: State) {
     // A recording made before the tables says nothing of them.
@@ -403,6 +405,9 @@ export class DemoTables {
         })),
       );
     }
+    // A file is read by the server, and nothing was ever imported here.
+    if (first === "imports") return method === "GET" && !second ? [] : NOT_HERE;
+    if (first === "pins") return this.pins();
     if (!first) {
       if (method === "POST") return this.create(input);
       const put = url.searchParams.get("archived") === "true";
@@ -424,6 +429,7 @@ export class DemoTables {
     }
     if (second === "summary") return this.summary(k, input);
     if (second === "export") return NOT_HERE;
+    if (second === "pin") return this.pin(first, input);
     if (second === "rows") return this.rows(k, method, third, input);
     if (second === "fields") return this.columns(k, method, third, input);
     if (second === "views") {
@@ -445,6 +451,37 @@ export class DemoTables {
       return Object.assign(k.views[i]!, given(input));
     }
     return undefined;
+  }
+
+  private pin(table: string, input: Item): null {
+    const view = text(input.view_id) || null;
+    const i = this.pinned.findIndex((p) => p.table === table && p.view === view);
+    if (i >= 0) this.pinned.splice(i, 1);
+    if (input.pinned === true) this.pinned.push({ table, view });
+    return null;
+  }
+
+  private pins(): Item[] {
+    return this.pinned.flatMap((p) => {
+      const k = this.kept.find((x) => x.table.id === p.table);
+      const view = k?.views.find((v) => v.id === p.view);
+      // What was deleted since is no longer there.
+      if (!k || (p.view && !view)) return [];
+      const config = isItem(view?.config) ? view.config : {};
+      const count = this.found(k, isItem(config.filter) ? config.filter : {}).length;
+      const { name, icon, color } = k.table;
+      return [
+        {
+          table_id: p.table,
+          view_id: p.view,
+          name: view?.name ?? name,
+          table_name: name,
+          icon,
+          color,
+          count,
+        },
+      ];
+    });
   }
 
   private create(input: Item): Item {

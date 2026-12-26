@@ -51,6 +51,7 @@
     "sandbox.build_image": 3600,
     "server.backup.nightly": 60,
     "server.disk": 180,
+    "tables.import": 900,
     "tasks.alone": 60,
     "tasks.reminders": 60,
     "teaching.follow": 120,

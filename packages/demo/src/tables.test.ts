@@ -43,6 +43,19 @@ describe("the tables of the demo", () => {
     await said(api, "GET", `/${quotes!.id}/rows/${page.rows[0]!.id}`);
   });
 
+  it("keeps a table on the home screen", async () => {
+    const api = make();
+    const [quotes] = await said<Table[]>(api, "GET", "");
+    expect(await said(api, "GET", "/pins")).toEqual([]);
+    const pin = (pinned: boolean) =>
+      api.handle("PUT", at(`/${quotes!.id}/pin`), JSON.stringify({ view_id: null, pinned }));
+    expect(pin(true).ok).toBe(true);
+    expect(await said(api, "GET", "/pins")).toMatchObject([{ table_id: quotes!.id, count: 6 }]);
+    expect(pin(false).ok).toBe(true);
+    expect(await said(api, "GET", "/pins")).toEqual([]);
+    expect(await said(api, "GET", "/imports")).toEqual([]);
+  });
+
   it("finds, sorts and adds up", async () => {
     const api = make();
     const [quotes] = await said<Table[]>(api, "GET", "");

@@ -1812,6 +1812,10 @@
       "already_there": "Outra linha já possui este valor, e a coluna aceita apenas um.",
       "last_field": "Uma tabela mantém pelo menos uma coluna.",
       "used_by_formula": "Uma coluna calculada usa esta: altere a sua fórmula primeiro.",
+      "too_many_pins": "O ecrã inicial já tem o número máximo de tabelas que pode exibir. Remova uma primeiro.",
+      "not_a_table": "Este ficheiro não contém uma tabela que possa ser lida. CSV, TSV, .xlsx e o .zip de uma exportação do Notion podem.",
+      "old_excel": "Este é um ficheiro Excel antigo (.xls). Salve-o como .xlsx e tente novamente.",
+      "too_many_rows": "Esta folha tem mais linhas do que uma tabela pode conter ({$tableRows}).",
       "feature_off": "Isso está desativado aqui. Um administrador pode ativá-lo em Administração, Recursos.",
       "someone_else": "Esta tarefa pertence a outra pessoa."
     },
@@ -3599,6 +3603,126 @@
         }
       }
     },
+    "looks": {
+      "title": "Como as linhas são exibidas",
+      "grid": "Linhas",
+      "columns": "Cartões",
+      "calendar": "Calendário",
+      "chart": "Gráfico",
+      "lacks": {
+        "choice": "Adicione uma coluna com opções ou uma caixa de seleção: os cartões são ordenados por ela.",
+        "date": "Adicione uma coluna com uma data: ela indica o dia de cada linha.",
+        "part": "Adicione uma coluna com opções, uma data ou um texto: as linhas são contadas por ela."
+      },
+      "laneBy": "Uma coluna para cada",
+      "dayBy": "Dia de cada linha",
+      "by": "Para cada",
+      "measure": "O que é medido",
+      "count": "Número de linhas",
+      "measureOf": {
+        "sum": "{field}: total",
+        "average": "{field}: média",
+        "least": "{field}: menor",
+        "most": "{field}: maior"
+      },
+      "chartOf": "{what}, por {by}",
+      "shape": "Desenhado como",
+      "shapes": {
+        "bars": "Barras",
+        "line": "Linha",
+        "pie": "Fatias"
+      },
+      "period": "Período",
+      "periods": {
+        "day": "Dia",
+        "week": "Semana",
+        "month": "Mês",
+        "year": "Ano"
+      },
+      "nothingToDraw": "Nada para desenhar ainda: nenhuma linha tem o que é medido.",
+      "noRowThatDay": "Nenhuma linha neste dia.",
+      "noCard": "Nenhum cartão aqui.",
+      "addIn": "Adicionar uma linha em {name}",
+      "someOnly": "As primeiras {count, number} linhas de {total, number} são exibidas aqui: um filtro ou uma pesquisa mostra as outras."
+    },
+    "pins": {
+      "title": "As suas tabelas no ecrã inicial",
+      "add": "Manter no ecrã inicial",
+      "addView": "Manter “{name}” no ecrã inicial",
+      "remove": "Remover do ecrã inicial",
+      "added": "Agora está sob a saudação do seu ecrã inicial.",
+      "removed": "Não está mais no seu ecrã inicial.",
+      "open": "{name}, {table}: {count}"
+    },
+    "import": {
+      "button": "Importar um ficheiro",
+      "into": "Importar linhas de um ficheiro",
+      "title": "Importar uma tabela",
+      "intoTitle": "Importar linhas para “{name}”",
+      "drop": "Solte um ficheiro aqui ou escolha-o.",
+      "choose": "Escolher um ficheiro",
+      "formats": "CSV, TSV ou Excel (.xlsx), ou o .zip de uma exportação do Notion. No máximo {$tableFileMb} MB e {$tableRows} linhas.",
+      "whereTitle": "Onde encontrar o ficheiro",
+      "where": {
+        "notion": "<b>Notion</b>: na página do banco de dados, ••• depois Exportar, no formato “Markdown & CSV”. Dê o .zip como está.",
+        "airtable": "<b>Airtable</b>: a seta ao lado do nome da visualização, depois Transferir CSV.",
+        "sheets": "<b>Google Sheets</b>: Ficheiro, Transferir, depois Microsoft Excel ou CSV.",
+        "excel": "<b>Excel</b>: o próprio ficheiro .xlsx. Um .xls antigo precisa ser salvo como .xlsx primeiro."
+      },
+      "other": "Outro ficheiro",
+      "sheet": "Folha",
+      "sheetNumber": "Folha {number}",
+      "twice": "Linhas já existentes",
+      "addAll": "Adicionar todas as linhas",
+      "compare": "Comparar por “{column}”",
+      "twiceAll": "Importar o mesmo ficheiro novamente adiciona as suas linhas uma segunda vez.",
+      "twiceBy": "Uma linha que tem o mesmo valor ali é atualizada em vez de ser adicionada novamente.",
+      "columns": "Colunas",
+      "columnsAbout": "O que cada uma contém foi adivinhado a partir dos seus valores. Altere o que estiver errado e desmarque o que não precisar.",
+      "samples": "Por exemplo: {values}",
+      "noValue": "Nenhum valor neste ficheiro",
+      "newColumn": "Uma nova coluna",
+      "dayOrder": "Como as suas datas são escritas",
+      "dayOrderAbout": "03/04 pode ser lido de duas maneiras.",
+      "orders": {
+        "day_first": "Dia primeiro (31/12)",
+        "month_first": "Mês primeiro (12/31)"
+      },
+      "tooManyColumns": "Isso é muitas colunas: esta tabela pode aceitar {count, plural, =0 {nenhuma outra} one {# a mais} other {# a mais}}. Desmarque algumas delas.",
+      "start": "Importar {count, plural, one {# linha} other {# linhas}}",
+      "running": "A importar “{name}”",
+      "progress": "{done, number} de {total, number} linhas",
+      "stop": "Parar",
+      "stopConfirm": "Parar a importação de “{name}”? As {count, plural, =0 {linhas} one {# linha} other {# linhas}} já escritas permanecem na tabela.",
+      "done": "“{name}” foi importado",
+      "failed": "“{name}” não foi importado até ao fim.",
+      "forget": "Não mostrar mais isto",
+      "reasons": {
+        "table_full": "A tabela tem tantas linhas quantas pode conter ({$tableRows}).",
+        "table_gone": "A tabela foi eliminada, ou já não pode escrever nela.",
+        "stopped": "O servidor parou antes do fim. O que foi escrito está na tabela. Importe o ficheiro novamente e compare por uma coluna para que nada seja adicionado duas vezes."
+      },
+      "created": "{count, plural, one {# linha adicionada} other {# linhas adicionadas}}",
+      "updated": "{count, plural, one {# linha atualizada} other {# linhas atualizadas}}",
+      "skipped": "{count, plural, one {# linha deixada de fora} other {# linhas deixadas de fora}}",
+      "emptied": "{count, plural, one {# célula deixada vazia} other {# células deixadas vazias}}",
+      "showNotes": "Ver o que não pôde ser mantido",
+      "hideNotes": "Ocultar os detalhes",
+      "noteCell": "Linha {row}, {column}: “{value}”.",
+      "noteRow": "Linha {row}, deixada de fora.",
+      "moreNotes": "{count, plural, one {E # outra} other {E # outras}}"
+    },
+    "phone": {
+      "all": "Todos",
+      "more": "Mostrar mais",
+      "clear": "Esvaziar",
+      "elsewhere": "Pessoas, ficheiros, tarefas e linhas de outras tabelas são escolhidos na aplicação num computador.",
+      "wider": "Para criar uma tabela, alterar as suas colunas ou importar um ficheiro, use a aplicação num computador.",
+      "hour": "Hora",
+      "notNumber": "Isto não é um número.",
+      "notHour": "Isto não é uma hora, como 09:30.",
+      "twice": "Outra linha já tem este valor, numa coluna que aceita cada valor apenas uma vez."
+    },
     "readOnly": "Pode ver esta tabela, mas não pode alterá-la.",
     "lastColumn": "Uma coluna sempre permanece.",
     "linkedGone": "A tabela na qual essas linhas estavam já não existe mais."
@@ -3903,7 +4027,9 @@
       "github_push": "Quando o código é enviado para o GitHub",
       "github_pull_request": "Quando uma pull request do GitHub muda",
       "github_issue": "Quando uma issue do GitHub muda",
-      "github_comment": "Quando alguém comenta no GitHub"
+      "github_comment": "Quando alguém comenta no GitHub",
+      "table_row_added": "Quando uma linha é adicionada a uma tabela",
+      "table_value_set": "Quando uma coluna de uma tabela assume um valor"
     },
     "when": {
       "hourly": "{interval, plural, one {A cada hora} other {A cada # horas}} no minuto {minute}",
@@ -3968,7 +4094,10 @@
       "budget": "Orçamento mensal ({currency})",
       "budgetHelp": "As execuções param no mês quando atingido. Vazio: sem limite.",
       "repository": "Repositório",
-      "githubAction": "Apenas quando"
+      "githubAction": "Apenas quando",
+      "table": "Tabela",
+      "column": "Coluna",
+      "takes": "Assume o valor"
     },
     "preview": {
       "button": "Visualizar",
@@ -4169,6 +4298,16 @@
       "labeled": "Rotulado",
       "created": "Publicado",
       "edited": "Editado"
+    },
+    "table": {
+      "choose": "Escolha uma tabela",
+      "none": "Ainda não tem nenhuma tabela que possa alterar.",
+      "make": "Abrir as tabelas",
+      "columnHelp": "Uma escolha, etiquetas ou uma caixa de seleção.",
+      "noColumn": "Esta tabela não tem escolha, nem etiquetas, nem caixa de seleção.",
+      "ticked": "Marcado",
+      "unticked": "Desmarcado",
+      "quiet": "Linhas escritas por uma automação, ou importadas de um ficheiro, não iniciam nada."
     }
   },
   "files": {
@@ -12881,6 +13020,7 @@
       "sandbox_build_image": "A preparar um kit",
       "server_backup_nightly": "A iniciar a cópia de segurança da noite",
       "server_disk": "A medir o que ocupa o disco",
+      "tables_import": "Importar um ficheiro para uma tabela",
       "tasks_alone": "Iniciando as tarefas deixadas para Bragnan",
       "tasks_reminders": "Lembretes de tarefas",
       "teaching_follow": "A seguir um modelo pequeno que aprende",
@@ -13469,5 +13609,10 @@
     "history": "Ver os anteriores",
     "remove": "Remover",
     "removeConfirm": "Remover o seu resumo matinal e o seu histórico? Pode configurar outro a qualquer momento."
+  },
+  "lanes": {
+    "move": "Mover",
+    "moveOne": "Mover “{name}”",
+    "to": "Mover para"
   }
 }

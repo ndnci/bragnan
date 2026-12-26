@@ -1812,6 +1812,10 @@
       "already_there": "Eine andere Zeile hat diesen Wert bereits, und die Spalte akzeptiert ihn nur einmal.",
       "last_field": "Eine Tabelle behält mindestens eine Spalte.",
       "used_by_formula": "Eine berechnete Spalte verwendet diese: Ändere zuerst ihre Formel.",
+      "too_many_pins": "Der Startbildschirm hat so viele Tabellen, wie er anzeigen kann. Entferne zuerst eine.",
+      "not_a_table": "Diese Datei enthält keine lesbare Tabelle. CSV, TSV, .xlsx und die .zip-Datei eines Notion-Exports können das.",
+      "old_excel": "Dies ist eine alte Excel-Datei (.xls). Speichere sie als .xlsx und versuche es erneut.",
+      "too_many_rows": "Dieses Blatt hat mehr Zeilen, als eine Tabelle aufnehmen kann ({$tableRows}).",
       "feature_off": "Dies ist hier ausgeschaltet. Ein Administrator kann es in Administration, Funktionen einschalten.",
       "someone_else": "Diese Aufgabe gehört jemand anderem."
     },
@@ -3599,6 +3603,126 @@
         }
       }
     },
+    "looks": {
+      "title": "Wie die Zeilen angezeigt werden",
+      "grid": "Zeilen",
+      "columns": "Karten",
+      "calendar": "Kalender",
+      "chart": "Diagramm",
+      "lacks": {
+        "choice": "Füge eine Spalte mit Auswahlmöglichkeiten oder ein Kontrollkästchen hinzu: Die Karten werden danach sortiert.",
+        "date": "Füge eine Spalte mit einem Datum hinzu: sie gibt den Tag jeder Zeile an.",
+        "part": "Füge eine Spalte mit Auswahlmöglichkeiten, einem Datum oder einem Text hinzu: Die Zeilen werden danach gezählt."
+      },
+      "laneBy": "Eine Spalte für jede",
+      "dayBy": "Tag jeder Zeile",
+      "by": "Für jede",
+      "measure": "Was gemessen wird",
+      "count": "Anzahl der Zeilen",
+      "measureOf": {
+        "sum": "{field}: Gesamtsumme",
+        "average": "{field}: Durchschnitt",
+        "least": "{field}: niedrigster",
+        "most": "{field}: höchster"
+      },
+      "chartOf": "{what}, nach {by}",
+      "shape": "Dargestellt als",
+      "shapes": {
+        "bars": "Balken",
+        "line": "Linie",
+        "pie": "Anteile"
+      },
+      "period": "Zeitraum",
+      "periods": {
+        "day": "Tag",
+        "week": "Woche",
+        "month": "Monat",
+        "year": "Jahr"
+      },
+      "nothingToDraw": "Noch nichts darzustellen: Keine Zeile enthält das Gemessene.",
+      "noRowThatDay": "Keine Zeile an diesem Tag.",
+      "noCard": "Keine Karte hier.",
+      "addIn": "Zeile in {name} hinzufügen",
+      "someOnly": "Die ersten {count, number} Zeilen von {total, number} werden hier angezeigt: Ein Filter oder eine Suche zeigt die anderen."
+    },
+    "pins": {
+      "title": "Deine Tabellen auf dem Startbildschirm",
+      "add": "Auf dem Startbildschirm behalten",
+      "addView": "„{name}“ auf dem Startbildschirm behalten",
+      "remove": "Vom Startbildschirm entfernen",
+      "added": "Es befindet sich jetzt unter der Begrüßung deines Startbildschirms.",
+      "removed": "Es befindet sich nicht mehr auf deinem Startbildschirm.",
+      "open": "{name}, {table}: {count}"
+    },
+    "import": {
+      "button": "Datei importieren",
+      "into": "Zeilen aus einer Datei importieren",
+      "title": "Tabelle importieren",
+      "intoTitle": "Zeilen in „{name}“ importieren",
+      "drop": "Datei hier ablegen oder auswählen.",
+      "choose": "Datei auswählen",
+      "formats": "CSV, TSV oder Excel (.xlsx) oder die .zip-Datei eines Notion-Exports. Maximal {$tableFileMb} MB und {$tableRows} Zeilen.",
+      "whereTitle": "Wo die Datei zu finden ist",
+      "where": {
+        "notion": "<b>Notion</b>: auf der Seite der Datenbank, ••• dann Export, im Format „Markdown & CSV“. Gib die .zip-Datei unverändert an.",
+        "airtable": "<b>Airtable</b>: der Pfeil neben dem Namen der Ansicht, dann CSV herunterladen.",
+        "sheets": "<b>Google Sheets</b>: Datei, Herunterladen, dann Microsoft Excel oder CSV.",
+        "excel": "<b>Excel</b>: die .xlsx-Datei selbst. Eine alte .xls-Datei muss zuerst als .xlsx gespeichert werden."
+      },
+      "other": "Eine andere Datei",
+      "sheet": "Blatt",
+      "sheetNumber": "Blatt {number}",
+      "twice": "Bereits vorhandene Zeilen",
+      "addAll": "Jede Zeile hinzufügen",
+      "compare": "Vergleichen nach „{column}“",
+      "twiceAll": "Das erneute Importieren derselben Datei fügt ihre Zeilen ein zweites Mal hinzu.",
+      "twiceBy": "Eine Zeile mit demselben Wert wird aktualisiert, anstatt erneut hinzugefügt zu werden.",
+      "columns": "Spalten",
+      "columnsAbout": "Was jede enthält, wurde anhand ihrer Werte erraten. Korrigiere, was falsch ist, und deaktiviere, was du nicht benötigst.",
+      "samples": "Zum Beispiel: {values}",
+      "noValue": "Kein Wert in dieser Datei",
+      "newColumn": "Eine neue Spalte",
+      "dayOrder": "Wie die Daten geschrieben sind",
+      "dayOrderAbout": "03/04 kann auf zwei Arten gelesen werden.",
+      "orders": {
+        "day_first": "Tag zuerst (31.12.)",
+        "month_first": "Monat zuerst (12/31)"
+      },
+      "tooManyColumns": "Das sind zu viele Spalten: Diese Tabelle kann {count, plural, =0 {keine weiteren} one {# weitere} other {# weitere}} aufnehmen. Deaktiviere einige davon.",
+      "start": "{count, plural, one {# Zeile} other {# Zeilen}} importieren",
+      "running": "Importiere „{name}“",
+      "progress": "{done, number} von {total, number} Zeilen",
+      "stop": "Stopp",
+      "stopConfirm": "Import von „{name}“ stoppen? Die {count, plural, =0 {Zeilen} one {# Zeile} other {# Zeilen}} wurden bereits geschrieben und bleiben in der Tabelle.",
+      "done": "„{name}“ wurde importiert",
+      "failed": "„{name}“ wurde nicht vollständig importiert",
+      "forget": "Nicht mehr anzeigen",
+      "reasons": {
+        "table_full": "Die Tabelle hat so viele Zeilen, wie sie aufnehmen kann ({$tableRows}).",
+        "table_gone": "Die Tabelle wurde gelöscht oder du kannst nicht mehr darin schreiben.",
+        "stopped": "Der Server wurde vor dem Ende gestoppt. Was geschrieben wurde, befindet sich in der Tabelle. Importiere die Datei erneut und vergleiche sie nach einer Spalte, damit nichts doppelt hinzugefügt wird."
+      },
+      "created": "{count, plural, one {# Zeile hinzugefügt} other {# Zeilen hinzugefügt}}",
+      "updated": "{count, plural, one {# Zeile aktualisiert} other {# Zeilen aktualisiert}}",
+      "skipped": "{count, plural, one {# Zeile ausgelassen} other {# Zeilen ausgelassen}}",
+      "emptied": "{count, plural, one {# Zelle leer gelassen} other {# Zellen leer gelassen}}",
+      "showNotes": "Anzeigen, was nicht behalten werden konnte",
+      "hideNotes": "Details ausblenden",
+      "noteCell": "Zeile {row}, {column}: „{value}“.",
+      "noteRow": "Zeile {row}, ausgelassen.",
+      "moreNotes": "{count, plural, one {Und # weiterer} other {Und # weitere}}"
+    },
+    "phone": {
+      "all": "Alle",
+      "more": "Mehr anzeigen",
+      "clear": "Leeren",
+      "elsewhere": "Personen, Dateien, Aufgaben und Zeilen anderer Tabellen werden in der App auf einem Computer ausgewählt.",
+      "wider": "Um eine Tabelle zu erstellen, ihre Spalten zu ändern oder eine Datei zu importieren, verwende die App auf einem Computer.",
+      "hour": "Uhrzeit",
+      "notNumber": "Dies ist keine Zahl.",
+      "notHour": "Dies ist keine Uhrzeit, wie z.B. 09:30.",
+      "twice": "Eine andere Zeile hat diesen Wert bereits, in einer Spalte, die jeden Wert nur einmal annimmt."
+    },
     "readOnly": "Du kannst diese Tabelle ansehen, aber nicht ändern.",
     "lastColumn": "Eine Spalte bleibt immer erhalten.",
     "linkedGone": "Die Tabelle, in der sich diese Zeilen befanden, existiert nicht mehr."
@@ -3903,7 +4027,9 @@
       "github_push": "Wenn Code auf GitHub gepusht wird",
       "github_pull_request": "Wenn sich ein GitHub-Pull-Request ändert",
       "github_issue": "Wenn sich ein GitHub-Issue ändert",
-      "github_comment": "Wenn jemand auf GitHub kommentiert"
+      "github_comment": "Wenn jemand auf GitHub kommentiert",
+      "table_row_added": "Wenn eine Zeile zu einer Tabelle hinzugefügt wird",
+      "table_value_set": "Wenn eine Spalte einer Tabelle einen Wert annimmt"
     },
     "when": {
       "hourly": "{interval, plural, one {Jede Stunde} other {Alle # Stunden}} zur Minute {minute}",
@@ -3968,7 +4094,10 @@
       "budget": "Monatsbudget ({currency})",
       "budgetHelp": "Ausführungen stoppen für den Monat, sobald es erreicht ist. Leer: keine Grenze.",
       "repository": "Repository",
-      "githubAction": "Nur wenn"
+      "githubAction": "Nur wenn",
+      "table": "Tabelle",
+      "column": "Spalte",
+      "takes": "Nimmt den Wert an"
     },
     "preview": {
       "button": "Vorschau",
@@ -4169,6 +4298,16 @@
       "labeled": "Mit Label versehen",
       "created": "Verfasst",
       "edited": "Bearbeitet"
+    },
+    "table": {
+      "choose": "Wähle eine Tabelle",
+      "none": "Du hast noch keine Tabelle, die du ändern kannst.",
+      "make": "Öffne die Tabellen",
+      "columnHelp": "Eine Auswahl, Tags oder ein Kontrollkästchen.",
+      "noColumn": "Diese Tabelle hat keine Auswahl, keine Tags und kein Kontrollkästchen.",
+      "ticked": "Markiert",
+      "unticked": "Nicht markiert",
+      "quiet": "Zeilen, die von einer Automatisierung geschrieben oder aus einer Datei importiert werden, starten nichts."
     }
   },
   "files": {
@@ -12881,6 +13020,7 @@
       "sandbox_build_image": "Vorbereiten eines Kits",
       "server_backup_nightly": "Starten des nächtlichen Backups",
       "server_disk": "Messen, was die Festplatte füllt",
+      "tables_import": "Importieren einer Datei in eine Tabelle",
       "tasks_alone": "Starte die Aufgaben, die Bragnan überlassen wurden",
       "tasks_reminders": "Aufgabenerinnerungen",
       "teaching_follow": "Verfolgen eines kleinen Modells, das lernt",
@@ -13469,5 +13609,10 @@
     "history": "Vergangene ansehen",
     "remove": "Entfernen",
     "removeConfirm": "Dein Morgenbriefing und dessen Verlauf entfernen? Du kannst jederzeit ein neues einrichten."
+  },
+  "lanes": {
+    "move": "Verschieben",
+    "moveOne": "Verschieben „{name}“",
+    "to": "Verschieben nach"
   }
 }

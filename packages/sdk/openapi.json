@@ -26953,6 +26953,305 @@
         }
       }
     },
+    "/api/v1/tables/imports": {
+      "get": {
+        "tags": [
+          "tables"
+        ],
+        "summary": "The caller's imports of the last day, the newest first.",
+        "operationId": "listTableImports",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TableImport"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "tables"
+        ],
+        "summary": "Reads a file (CSV, TSV, Excel, or the archive Notion gives; at most 20 MB, as the raw request body) and guesses what each\nof its columns holds. Nothing is made yet: `startTableImport` does it, within a day.",
+        "operationId": "readTableFile",
+        "parameters": [
+          {
+            "name": "file_name",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/octet-stream": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "format": "int32",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TableFile"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tables/imports/{id}": {
+      "get": {
+        "tags": [
+          "tables"
+        ],
+        "summary": "How far an import is, and what could not be kept.",
+        "operationId": "getTableImport",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TableImport"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "tables"
+        ],
+        "summary": "Stops an import: the rows already written stay. A file that waits for a decision, and an import that is over, are\nforgotten.",
+        "operationId": "stopTableImport",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tables/imports/{id}/start": {
+      "post": {
+        "tags": [
+          "tables"
+        ],
+        "summary": "Makes the table, or the columns it lacks, as the person decided; its rows are then written in the background.",
+        "operationId": "startTableImport",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TableImportRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TableImport"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tables/pins": {
+      "get": {
+        "tags": [
+          "tables"
+        ],
+        "summary": "The tables and views the caller keeps on their home screen, with how many rows each has.",
+        "operationId": "listTablePins",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TablePin"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/tables/search": {
       "get": {
         "tags": [
@@ -27429,6 +27728,77 @@
             }
           },
           "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tables/{id}/pin": {
+      "put": {
+        "tags": [
+          "tables"
+        ],
+        "summary": "Puts a table, or one of its views, on the caller's home screen, or takes it off.",
+        "operationId": "pinTable",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TablePinRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TablePin"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
             "content": {
               "application/json": {
                 "schema": {
@@ -45124,6 +45494,50 @@
           }
         }
       },
+      "GuessedColumn": {
+        "type": "object",
+        "required": [
+          "name",
+          "kind",
+          "options",
+          "samples",
+          "filled"
+        ],
+        "properties": {
+          "day_order": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/TableDayOrder",
+                "description": "Only for days that can be read in two ways: the person says which one is right."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "filled": {
+            "type": "integer",
+            "description": "Values that are not empty.",
+            "minimum": 0
+          },
+          "kind": {
+            "$ref": "#/components/schemas/TableFieldKind"
+          },
+          "name": {
+            "type": "string"
+          },
+          "options": {
+            "$ref": "#/components/schemas/TableFieldOptions"
+          },
+          "samples": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Some of its values, as the file has them."
+          }
+        }
+      },
       "Habit": {
         "type": "object",
         "description": "One thing learned, as its owner sees it.",
@@ -60157,6 +60571,36 @@
           "not_empty"
         ]
       },
+      "TableDayOrder": {
+        "type": "string",
+        "description": "How the days of a column are written, when the file does not say it: `03/04/2026`.",
+        "enum": [
+          "day_first",
+          "month_first"
+        ]
+      },
+      "TableDays": {
+        "type": "object",
+        "required": [
+          "field",
+          "from",
+          "to"
+        ],
+        "properties": {
+          "field": {
+            "type": "string",
+            "description": "A date, or a date and time: the day it was for whoever asks."
+          },
+          "from": {
+            "type": "string",
+            "description": "The first day, `2026-12-01`."
+          },
+          "to": {
+            "type": "string",
+            "description": "The last one."
+          }
+        }
+      },
       "TableField": {
         "type": "object",
         "description": "A column.",
@@ -60353,6 +60797,54 @@
           }
         }
       },
+      "TableFile": {
+        "type": "object",
+        "description": "A file that was read, before anything is made of it.",
+        "required": [
+          "id",
+          "file_name",
+          "sheets"
+        ],
+        "properties": {
+          "file_name": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "sheets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TableFileSheet"
+            },
+            "description": "Those that have too many rows for a table are here too, with their number."
+          }
+        }
+      },
+      "TableFileSheet": {
+        "type": "object",
+        "required": [
+          "name",
+          "rows",
+          "columns"
+        ],
+        "properties": {
+          "columns": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GuessedColumn"
+            }
+          },
+          "name": {
+            "type": "string"
+          },
+          "rows": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
       "TableFilter": {
         "type": "object",
         "description": "Which rows.",
@@ -60366,6 +60858,17 @@
             "items": {
               "$ref": "#/components/schemas/TableCondition"
             }
+          },
+          "days": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/TableDays",
+                "description": "Only what happens in these days, besides the conditions: a month of a calendar."
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "search": {
             "type": [
@@ -60404,6 +60907,227 @@
               "null"
             ],
             "description": "The value, the id of the choice, or the first day of the period; absent for the rows without any."
+          }
+        }
+      },
+      "TableImport": {
+        "type": "object",
+        "required": [
+          "id",
+          "file_name",
+          "status",
+          "made_table",
+          "total",
+          "done",
+          "created",
+          "updated",
+          "skipped",
+          "emptied",
+          "notes",
+          "created_at"
+        ],
+        "properties": {
+          "created": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "done": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "emptied": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Cells left empty because the column cannot hold what the file says."
+          },
+          "error_code": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why it failed: `table_full`, `table_gone`, `stopped`."
+          },
+          "file_name": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "made_table": {
+            "type": "boolean"
+          },
+          "notes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TableImportNote"
+            }
+          },
+          "skipped": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Rows left out."
+          },
+          "status": {
+            "type": "string",
+            "description": "`running`, `done`, `failed` or `cancelled`."
+          },
+          "table_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "total": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "updated": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "TableImportColumn": {
+        "type": "object",
+        "description": "Where a column of the file goes. A column that is not named is left out.",
+        "required": [
+          "from"
+        ],
+        "properties": {
+          "day_order": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/TableDayOrder"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "from": {
+            "type": "integer",
+            "description": "Its place in the file, from 0.",
+            "minimum": 0
+          },
+          "into": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The key of a column the table has; without it, the column is made."
+          },
+          "kind": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/TableFieldKind"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Of a column to make."
+          },
+          "options": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/TableFieldOptions"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "TableImportNote": {
+        "type": "object",
+        "description": "Something that could not be kept.",
+        "required": [
+          "row",
+          "code"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "column": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Its column, for a cell; without it, the whole row was left out."
+          },
+          "row": {
+            "type": "integer",
+            "description": "Its line in the file.",
+            "minimum": 0
+          },
+          "value": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "TableImportRequest": {
+        "type": "object",
+        "required": [
+          "columns"
+        ],
+        "properties": {
+          "columns": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TableImportColumn"
+            }
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Of the table to make; its sheet names it otherwise."
+          },
+          "sheet": {
+            "type": "integer",
+            "description": "Its place among the sheets of the file.",
+            "minimum": 0
+          },
+          "table_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The table to add rows to; without it, one is made."
+          },
+          "unique_by": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The column of the file that tells rows apart: a row that is there already is changed instead of being added again.",
+            "minimum": 0
+          },
+          "workspace_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
           }
         }
       },
@@ -60472,6 +61196,108 @@
           "month",
           "year"
         ]
+      },
+      "TablePin": {
+        "type": "object",
+        "required": [
+          "table_id",
+          "name",
+          "table_name",
+          "color",
+          "count"
+        ],
+        "properties": {
+          "color": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "format": "int64",
+            "description": "How many rows it shows."
+          },
+          "icon": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "measured": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/TablePinMeasure",
+                "description": "For a chart that measures something: what it comes to for all its rows."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "name": {
+            "type": "string",
+            "description": "Of the view, or of the table."
+          },
+          "table_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "table_name": {
+            "type": "string"
+          },
+          "view_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          }
+        }
+      },
+      "TablePinMeasure": {
+        "type": "object",
+        "required": [
+          "measure",
+          "kind",
+          "options"
+        ],
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/TableFieldKind",
+            "description": "Of the column, to write the number as it does."
+          },
+          "measure": {
+            "$ref": "#/components/schemas/TableMeasure"
+          },
+          "options": {
+            "$ref": "#/components/schemas/TableFieldOptions"
+          },
+          "value": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "Absent when no row has a number there."
+          }
+        }
+      },
+      "TablePinRequest": {
+        "type": "object",
+        "required": [
+          "pinned"
+        ],
+        "properties": {
+          "pinned": {
+            "type": "boolean"
+          },
+          "view_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "One of the views of the table; without it, every row."
+          }
+        }
       },
       "TableQuery": {
         "allOf": [

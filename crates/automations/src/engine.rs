@@ -202,6 +202,11 @@ pub async fn schedule_due(pool: &PgPool, now: OffsetDateTime) -> Result<u64, Err
 fn filter_matches(filter: &Value, subject: &Value) -> bool {
     filter.as_object().is_none_or(|f| {
         f.iter().all(|(k, v)| match (v, &subject[k]) {
+            // The column has just taken this value: `set` has what each column has now and did not have.
+            (Value::String(field), _) if k == "field" => subject["set"][field]
+                .as_array()
+                .is_some_and(|now| filter["value"].is_string() && now.contains(&filter["value"])),
+            _ if k == "value" => filter["field"].is_string(),
             (Value::String(a), Value::String(b)) => a == b,
             (Value::Number(a), Value::Number(b)) => a == b,
             _ => false,
@@ -1160,6 +1165,21 @@ mod tests {
         assert!(filter_matches(&json!({"list_id": "a", "priority": 3}), &subject));
         assert!(!filter_matches(&json!({"list_id": "b"}), &subject));
         assert!(!filter_matches(&json!({"priority": "3"}), &subject));
+        let row = json!({"kind": "table_row", "table_id": "t", "set": {"status": ["done"], "ok": ["true"]}});
+        assert!(filter_matches(&json!({"table_id": "t"}), &row));
+        assert!(filter_matches(
+            &json!({"table_id": "t", "field": "status", "value": "done"}),
+            &row
+        ));
+        for other in [
+            json!({"table_id": "u", "field": "status", "value": "done"}),
+            json!({"table_id": "t", "field": "status", "value": "new"}),
+            json!({"table_id": "t", "field": "city", "value": "done"}),
+            json!({"table_id": "t", "field": "status"}),
+            json!({"table_id": "t", "value": "done"}),
+        ] {
+            assert!(!filter_matches(&other, &row), "{other}");
+        }
         assert_eq!(backoff(1), Duration::minutes(1));
         assert_eq!(backoff(2), Duration::minutes(5));
         assert_eq!(backoff(3), Duration::minutes(25));
