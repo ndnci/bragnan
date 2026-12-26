@@ -85,10 +85,12 @@ pub fn pick<'a>(among: &'a [Value], said: &str, id: &str, name: &str) -> Result<
     let said = said.trim();
     ensure!(!said.is_empty(), "say which one");
     let low = said.to_lowercase();
-    let tests: [&dyn Fn(&Value) -> bool; 4] = [
+    let tests: [&dyn Fn(&Value) -> bool; 5] = [
         &|v| text(v, id) == low,
         &|v| low.len() == 8 && text(v, id).ends_with(&low),
         &|v| text(v, name) == said,
+        // The whole name before a part of another one, however its capitals are typed.
+        &|v| text(v, name).to_lowercase() == low,
         &|v| text(v, name).to_lowercase().contains(&low),
     ];
     for test in tests {
