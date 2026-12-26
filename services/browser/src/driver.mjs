@@ -36,6 +36,7 @@ import {
   keptFrom,
   KEY_TEXT,
   maskKeys,
+  pastTheErrorPage,
   personCheck,
   PREVIEW_ORIGIN,
   previewHost,
@@ -571,7 +572,8 @@ const methods = {
     }
     const remembers = await giveBack(params.kept);
     const p = params.new_tab === true ? await context.newPage() : await page();
-    const response = await p.goto(url, { waitUntil: "domcontentloaded" }).catch((e) => {
+    const opened = pastTheErrorPage(() => p.goto(url, { waitUntil: "domcontentloaded" }));
+    const response = await opened.catch((e) => {
       if (kept) sayKept();
       if (engine.remote && refusedInClear(url, String(e)))
         throw refusal(
