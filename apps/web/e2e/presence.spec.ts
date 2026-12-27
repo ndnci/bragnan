@@ -1855,15 +1855,8 @@ async function send(text: string) {
  * details, opened from its answer, then closed.
  */
 async function inDetails(check: (details: Locator) => Promise<void>) {
+  await page.getByRole("button", { name: "See everything about this request" }).click();
   const details = page.getByRole("dialog", { name: "This request" });
-  // The answer may still be opening: its buttons move, and a click can fall beside them.
-  await expect(async () => {
-    if (!(await details.isVisible()))
-      await page
-        .getByRole("button", { name: "See everything about this request" })
-        .click({ timeout: 30_000 });
-    await expect(details).toBeVisible({ timeout: 2_000 });
-  }).toPass({ timeout: 60_000 });
   await check(details);
   await page.keyboard.press("Escape");
   await expect(details).toHaveCount(0);
@@ -7311,7 +7304,6 @@ test("mcp question: a server asks something, the person answers in a form, then 
 
 test("mcp screen: a server shows its result in a page of its own, kept apart, that acts with a yes", async () => {
   await send('Show me the room [[tool:mcp_tables_show_room {"place":"the Old Mill"}]]');
-  await did("Tables: Show the room answered.");
   const screen = page.getByTestId("server-screen").last();
   await expect(screen).toContainText("Screen of Tables", { timeout: 30_000 });
   const inside = screen.frameLocator("iframe");
@@ -7320,6 +7312,8 @@ test("mcp screen: a server shows its result in a page of its own, kept apart, th
   await expect(inside.getByText("Kept apart")).toBeVisible();
   await expect(inside.getByRole("button", { name: "Table 1" })).toBeDisabled();
   await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
+  // Not before: the screen comes under the pointer while the answer opens, and takes the click.
+  await did("Tables: Show the room answered.");
   await screen.scrollIntoViewIfNeeded();
   await page.mouse.move(0, 0);
   await page.waitForTimeout(400);
