@@ -6,6 +6,10 @@ its Conventional Commits.
 
 ## Unreleased
 
+Nothing yet.
+
+## 0.19.0 — 2026-12-27
+
 ### Work that does not wait for you
 - **When the same limit keeps stopping your requests, Bragnan says so and proposes better values**, made from what those requests used: in your
   inbox, and under the request that waits. Accept them, choose others, or keep the limit. If you do not manage the instance, one press sends
