@@ -1859,7 +1859,9 @@ async function inDetails(check: (details: Locator) => Promise<void>) {
   // The answer may still be opening: its buttons move, and a click can fall beside them.
   await expect(async () => {
     if (!(await details.isVisible()))
-      await page.getByRole("button", { name: "See everything about this request" }).click({ timeout: 30_000 });
+      await page
+        .getByRole("button", { name: "See everything about this request" })
+        .click({ timeout: 30_000 });
     await expect(details).toBeVisible({ timeout: 2_000 });
   }).toPass({ timeout: 60_000 });
   await check(details);
