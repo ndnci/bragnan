@@ -27,6 +27,7 @@ const AT_ONCE: Record<string, [number, string]> = {
   "components/panels/McpProposal.tsx": [1, "says no to a proposal: nothing changes"],
   "components/panels/MyAddresses.tsx": [1, "its own window asks first"],
   "components/panels/NotificationsSettings.tsx": [1, "a switch: one click turns it on again"],
+  "components/panels/SandboxMachines.tsx": [1, "its own window asks first, with the password"],
   "components/panels/SecuritySettings.tsx": [2, "its own window asks first, with the password"],
   "components/panels/SettingsPanel.tsx": [1, "signs out of this device"],
   "components/panels/apps/AppSettings.tsx": [1, "its own window asks first"],

@@ -83,6 +83,7 @@ url = "2.5"
 tokio-tungstenite = { version = "0.30.0", default-features = false, features = ["handshake"] }
 tokio-rustls = { version = "0.26.6", default-features = false, features = ["aws_lc_rs", "tls12", "logging"] }
 rustls-platform-verifier = "0.7.1"
+rcgen = { version = "0.14.12", default-features = false, features = ["crypto", "aws_lc_rs"] }
 # Charts as pictures, for chat apps: our own SVG, with our own fonts.
 resvg = { version = "0.51.0", default-features = false, features = ["fontdb"] }
 pulldown-cmark = { version = "0.13.6", default-features = false }

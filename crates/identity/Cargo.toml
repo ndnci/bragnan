@@ -30,4 +30,6 @@ time.workspace = true
 tracing.workspace = true
 tokio.workspace = true
 utoipa.workspace = true
+samael = { version = "0.1.0", default-features = false, features = ["sp"] }
+ldap3 = { version = "0.12.1", default-features = false, features = ["tls-rustls-aws-lc-rs"] }
 

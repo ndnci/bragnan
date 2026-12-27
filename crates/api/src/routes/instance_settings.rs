@@ -86,6 +86,10 @@ pub struct InstanceSettings {
     pub oauth_callback: String,
     /// The same, for the single sign-on provider.
     pub oidc_callback: String,
+    /// What a SAML provider asks for: the name of this instance, which is also where its description is, and
+    /// where answers go.
+    pub saml_metadata: String,
+    pub saml_answers: String,
     /// Where each chat app that is given an address calls this instance, by the setting that
     /// configures it (`whatsapp`, `teams`…).
     pub chat_webhooks: BTreeMap<String, String>,
@@ -120,6 +124,7 @@ fn field(state: &AppState, stored: &Stored, unit: &Unit, source: Source, f: &Fie
         Kind::Secret => "secret",
         Kind::Toggle => "toggle",
         Kind::List => "list",
+        Kind::Long => "long",
         Kind::Choice(of) => {
             choices = of.iter().map(|c| (*c).to_owned()).collect();
             "choice"
@@ -208,6 +213,8 @@ async fn view(state: &AppState, ctx: &AuthContext) -> Result<InstanceSettings, E
             .collect(),
         oauth_callback: state.oauth.redirect_uri.clone(),
         oidc_callback: format!("{base}/api/v1/auth/oidc/callback"),
+        saml_metadata: format!("{base}{}", bragnan_identity::saml::METADATA_PATH),
+        saml_answers: format!("{base}{}", bragnan_identity::saml::ANSWER_PATH),
         chat_webhooks: bragnan_channels::ALL
             .iter()
             .map(|c| c.about())
@@ -240,7 +247,7 @@ pub(super) fn editable(state: &AppState, ctx: &AuthContext, id: &str) -> Result<
 fn has_service(unit: &Unit) -> bool {
     matches!(
         unit.id,
-        "google" | "microsoft" | "dropbox" | "oidc" | "own_browser"
+        "google" | "microsoft" | "dropbox" | "oidc" | "saml" | "ldap" | "own_browser"
     ) || bragnan_channels::Channel::of_setting(unit.id).is_some()
 }
 
@@ -306,6 +313,20 @@ async fn answers(cfg: &Config, unit: &Unit) -> Result<(), Error> {
             }
             None => Ok(()),
         },
+        "saml" => match &cfg.saml {
+            Some(s) => {
+                let production = cfg.mode == bragnan_core::config::Mode::Production;
+                bragnan_identity::saml::Provider::new(s.clone(), &cfg.public_url, production)
+                    .check()
+                    .await
+            }
+            // Its other fields say nothing without it.
+            None => Err(Error::field("metadata_url", "required")),
+        },
+        "ldap" => match &cfg.ldap {
+            Some(l) => bragnan_identity::ldap::Directory::new(l.clone()).check().await,
+            None => Ok(()),
+        },
         id => match bragnan_channels::Channel::of_setting(id) {
             Some(channel) => match (channel.about().build)(cfg)? {
                 Some(app) => chat(app.check().await, channel.about().secret_field),
@@ -317,7 +338,7 @@ async fn answers(cfg: &Config, unit: &Unit) -> Result<(), Error> {
 }
 
 /// Saves the change (`None`: forgets the setting), takes it up, and returns what is now in use.
-async fn change(
+pub(super) async fn change(
     state: &AppState,
     ctx: &AuthContext,
     unit: &'static Unit,
@@ -341,7 +362,7 @@ async fn change(
     if unit.id == "update_channel" {
         super::updates::check_soon(&now).await?;
     }
-    if matches!(unit.id, "browser_engine" | "helpers_browser") {
+    if matches!(unit.id, "browser_engine" | "helpers_browser" | "sandbox_machines") {
         super::sandbox::follow_browser(&now, ctx.scope()).await?;
     }
     // At once for the screen; the worker brings them again every minute.
@@ -411,6 +432,10 @@ pub(super) async fn save(
     if !values.is_empty() && has_service(unit) {
         limit(state, ctx)?;
         answers(&cfg, unit).await?;
+    }
+    if unit.id == super::sandbox_machines::SETTING {
+        limit(state, ctx)?;
+        super::sandbox_machines::new_ones_answer(&state.cfg, &cfg).await?;
     }
     let now = change(state, ctx, unit, Some(values)).await?;
     // Whoever had asked for it hears about it, wherever it was saved.

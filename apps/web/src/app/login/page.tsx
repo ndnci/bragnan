@@ -48,6 +48,8 @@ export default function LoginPage() {
   const qc = useQueryClient();
   const status = useSetupStatus();
   const oidc = useOidcStatus();
+  /** The company directory whose names and passwords also open an account here. */
+  const directory = oidc.data?.directory ?? null;
   const passkeys = useSyncExternalStore(noopSubscribe, passkeysSupported, () => false);
   const fragment = useSyncExternalStore(noopSubscribe, readFragment, () => EMPTY);
   // What came back from the provider counts until the person does something else.
@@ -148,8 +150,14 @@ export default function LoginPage() {
       }
       await signedIn();
     } catch (err) {
+      const refused = err instanceof ApiError && err.status === 401;
+      const stranger = err instanceof ApiError && err.fields.some((f) => f.code === "no_account");
       setMessage(
-        err instanceof ApiError && err.status === 401 ? t("errors.invalidCredentials") : errorMessage(err, t),
+        refused
+          ? t(directory ? "login.directoryRefused" : "errors.invalidCredentials")
+          : stranger
+            ? t("login.directoryNoAccount", { name: directory ?? "" })
+            : errorMessage(err, t),
       );
     } finally {
       setPending(false);
@@ -219,18 +227,20 @@ export default function LoginPage() {
 
   // The account of who hosts this instance comes first: most people here have no password of their own.
   const hosted = oidc.data?.first ?? false;
-  const provider = oidc.data?.enabled ? (
-    // A full navigation: the provider's page, then back through the API.
+  // A full navigation: the provider's page, then back through the API.
+  const continueWith = (way: "oidc" | "saml", name: string) => (
     <Button
       component="a"
-      href="/api/v1/auth/oidc/start"
-      variant={hosted ? "filled" : "default"}
+      href={`/api/v1/auth/${way}/start`}
+      variant={hosted && way === "oidc" ? "filled" : "default"}
       fullWidth
       onClick={() => keepNext(asked())}
     >
-      {t("login.continueWith", { name: oidc.data.name ?? "" })}
+      {t("login.continueWith", { name })}
     </Button>
-  ) : null;
+  );
+  const provider = oidc.data?.enabled ? continueWith("oidc", oidc.data.name ?? "") : null;
+  const company = oidc.data?.saml ? continueWith("saml", oidc.data.saml) : null;
 
   return (
     <AuthShell title={t("login.title")} subtitle={t("login.subtitle")}>
@@ -247,8 +257,11 @@ export default function LoginPage() {
           </Alert>
         )}
         <TextInput
-          label={t("login.email")}
-          type="email"
+          label={t(directory ? "login.emailOrName" : "login.email")}
+          description={directory ? t("login.directoryHelp", { name: directory }) : undefined}
+          type={directory ? "text" : "email"}
+          autoCapitalize="none"
+          spellCheck={false}
           value={email}
           onChange={(e) => setEmail(e.currentTarget.value)}
           required
@@ -265,7 +278,7 @@ export default function LoginPage() {
           {t("login.submit")}
         </Button>
       </form>
-      {(passkeys || (provider && !hosted)) && (
+      {(passkeys || company || (provider && !hosted)) && (
         <>
           <Divider my="md" label={t("login.or")} labelPosition="center" />
           <div className="flex flex-col gap-2">
@@ -281,6 +294,7 @@ export default function LoginPage() {
               </Button>
             )}
             {!hosted && provider}
+            {company}
           </div>
         </>
       )}

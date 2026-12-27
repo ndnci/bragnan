@@ -169,6 +169,17 @@ pub async fn resolve_checked(url: &Url, policy: Policy) -> Result<Vec<SocketAddr
 /// Builds an HTTP client bound to the checked addresses of `url`'s host. Use one client per
 /// destination host; it refuses redirects and has connect/total timeouts.
 pub async fn client_for(url: &Url, policy: Policy, timeout: Duration) -> Result<reqwest::Client, NetError> {
+    client_believing(url, policy, timeout, None).await
+}
+
+/// [`client_for`] a server that shows a certificate of its own making: only that one (DER) is believed, whoever
+/// else vouches for another.
+pub async fn client_believing(
+    url: &Url,
+    policy: Policy,
+    timeout: Duration,
+    certificate: Option<&[u8]>,
+) -> Result<reqwest::Client, NetError> {
     let addrs = resolve_checked(url, policy).await?;
     let host = url.host_str().ok_or(NetError::InvalidUrl)?;
     let mut builder = reqwest::Client::builder()
@@ -181,6 +192,10 @@ pub async fn client_for(url: &Url, policy: Policy, timeout: Duration) -> Result<
     }
     if policy == Policy::PublicOnly {
         builder = builder.https_only(true);
+    }
+    if let Some(der) = certificate {
+        let certificate = reqwest::Certificate::from_der(der).map_err(|_| NetError::Client)?;
+        builder = builder.https_only(true).tls_certs_only([certificate]);
     }
     builder.build().map_err(|_| NetError::Client)
 }

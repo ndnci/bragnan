@@ -2,8 +2,13 @@
 
 Bragnan answers at one address, its **main domain**. You can add others: an old domain you are
 leaving, a short one, the one your email will use. Each one sends its visitors to the main domain,
-on the same page. You need to be an administrator, and to manage the domain's DNS (where you
-bought it, or a service such as Cloudflare).
+on the same page.
+
+Bragnan runs at home and you have no domain? It can be opened
+[without one, and without opening a port](../operations/way-in.md).
+
+To add a domain, you need to be an administrator, and to manage the domain's DNS (where you
+bought it, or a service such as Cloudflare):
 
 1. Open **Administration → Domains** and choose **Add a domain**.
 2. Type the domain, for example `ai.mydomain.com`, then **Continue**.

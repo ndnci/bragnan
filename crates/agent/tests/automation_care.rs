@@ -625,3 +625,52 @@ async fn the_assistant_reads_and_changes_an_automation() {
     let args = json!({ "automation_id": a.id, "on": true });
     assert!(change.call(alone, args).await.is_err());
 }
+
+#[tokio::test]
+async fn the_assistant_changes_when_a_program_runs() {
+    let db = fresh_db().await;
+    let me = ada(&db).await;
+    let d: Definition = serde_json::from_value(json!({
+        "name": "PS5 in stock", "trigger": "schedule", "schedule_kind": "cron", "schedule": "*/15 * * * *",
+        "action": "script", "action_config": {}
+    }))
+    .unwrap();
+    let draft = Draft {
+        language: "python".into(),
+        code: "print('seen')\n".into(),
+        sites: vec![],
+        summary: "Tells when the PS5 can be bought.".into(),
+        wake_prompt: None,
+        max_wakes_per_day: Some(0),
+        permissions: vec![],
+    };
+    let mut tx = db.scoped(me).await.unwrap();
+    let (a, v1) = scripts::create(&mut tx, &d, &draft, now(), false).await.unwrap();
+    scripts::approve(&mut tx, me, a.id, v1.id, now()).await.unwrap();
+    tx.commit().await.unwrap();
+
+    let tools = Registry::builtin();
+    let change = tools.get(automation_changes::CHANGE_AUTOMATION).unwrap();
+    let c = ctx(&db, me, "user").await;
+    let args = json!({ "automation_id": a.id, "name": "PS5, once a day", "schedule": "0 8 * * *" });
+    let shown = change.approval_shown(&c, &args).await.unwrap();
+    assert!(shown.iter().any(|s| s.name == "schedule_new"));
+    change.call(c.clone(), args).await.unwrap();
+    let is = get(&db, me, a.id).await;
+    assert_eq!(
+        (is.name.as_str(), is.schedule.as_deref()),
+        ("PS5, once a day", Some("0 8 * * *"))
+    );
+    // Its program is the one that was approved, and it goes on.
+    assert_eq!((is.status, is.script_version), (Status::Active, Some(1)));
+
+    // Not more often than a program may run, and its code is changed elsewhere.
+    for wrong in [
+        json!({ "automation_id": a.id, "schedule": "* * * * *" }),
+        json!({ "automation_id": a.id, "prompt": "Look at the shop" }),
+        json!({ "automation_id": a.id, "text": "It is there" }),
+    ] {
+        assert!(change.call(c.clone(), wrong.clone()).await.is_err(), "{wrong}");
+    }
+    assert_eq!(get(&db, me, a.id).await.schedule.as_deref(), Some("0 8 * * *"));
+}

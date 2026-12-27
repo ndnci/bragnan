@@ -1151,7 +1151,61 @@ export function useLinkedIdentities(enabled: boolean) {
 /** Starts linking: returns the provider URL to send the browser to. */
 export function useLinkIdentity() {
   return useMutation({
-    mutationFn: (password: string) => unwrap(api.POST("/api/v1/me/identities/oidc", { body: { password } })),
+    mutationFn: ({ way, password }: { way: "oidc" | "saml"; password: string }) =>
+      way === "saml"
+        ? unwrap(api.POST("/api/v1/me/identities/saml", { body: { password } }))
+        : unwrap(api.POST("/api/v1/me/identities/oidc", { body: { password } })),
+  });
+}
+
+/** Links the account of a company directory: its password is asked for here. */
+export function useLinkDirectory() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: Schemas["DirectoryLinkRequest"]) =>
+      unwrap(api.POST("/api/v1/me/identities/directory", { body })),
+    onSuccess: () => void qc.invalidateQueries({ queryKey: oidcKeys.identities }),
+  });
+}
+
+// ── A company directory (ADR-0208) ───────────────────────────────────────────
+
+const directoryKey = ["admin", "directory"] as const;
+
+export function useCompanyDirectory() {
+  return useQuery({
+    queryKey: directoryKey,
+    queryFn: () => unwrap(api.GET("/api/v1/admin/directory")),
+  });
+}
+
+export function useSaveGroupRoles() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (groups: Schemas["GroupRole"][]) =>
+      unwrap(api.PUT("/api/v1/admin/directory/groups", { body: { groups } })),
+    onSuccess: (d) => {
+      qc.setQueryData(directoryKey, d);
+      // People the directory already put in these groups have their role at once.
+      rolesChanged(qc);
+    },
+  });
+}
+
+export function useMakeDirectoryKey() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (password: string | null) =>
+      unwrap(api.POST("/api/v1/admin/directory/key", { body: { password } })),
+    onSuccess: () => void qc.invalidateQueries({ queryKey: directoryKey }),
+  });
+}
+
+export function useRevokeDirectoryKey() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => unwrap(api.DELETE("/api/v1/admin/directory/key")),
+    onSuccess: () => void qc.invalidateQueries({ queryKey: directoryKey }),
   });
 }
 
@@ -1364,6 +1418,50 @@ export function useSandboxSettings(enabled = true) {
         moving(d?.controller?.workshop_image?.state, d?.features.workshop);
       return busy ? 3000 : false;
     },
+  });
+}
+
+const sandboxMachinesKey = ["admin", "sandbox-machines"] as const;
+
+/** The other machines where programs run (ADR-0209), and whether each one answers. */
+export function useSandboxMachines() {
+  return useQuery({
+    queryKey: sandboxMachinesKey,
+    queryFn: () => unwrap(api.GET("/api/v1/admin/sandbox/machines")),
+    // While a browser is being downloaded there.
+    refetchInterval: (q) =>
+      q.state.data?.machines.some((m) => m.browser_image?.state === "downloading") ? 3000 : false,
+  });
+}
+
+function machinesChanged(qc: ReturnType<typeof useQueryClient>, now: Schemas["SandboxMachines"]) {
+  qc.setQueryData(sandboxMachinesKey, now);
+  // The first one may have given this instance its sandbox, the last one may have taken it away.
+  for (const queryKey of [sandboxKeys.settings, instanceSettingsKey, toolKeys.list, ["admin", "audit"]]) {
+    void qc.invalidateQueries({ queryKey });
+  }
+}
+
+export function useAddSandboxMachine() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: Schemas["NewSandboxMachine"]) =>
+      unwrap(api.POST("/api/v1/admin/sandbox/machines", { body })),
+    onSuccess: (now) => machinesChanged(qc, now),
+  });
+}
+
+export function useRemoveSandboxMachine() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ name, password }: { name: string; password: string | null }) =>
+      unwrap(
+        api.DELETE("/api/v1/admin/sandbox/machines/{name}", {
+          params: { path: { name } },
+          body: { password },
+        }),
+      ),
+    onSuccess: (now) => machinesChanged(qc, now),
   });
 }
 

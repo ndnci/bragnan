@@ -6,7 +6,8 @@ MCP servers that run as a program. Every run gets a
 fresh container without network, with only the data the assistant passes it, removed once the
 run ends. Design: ADR-0025.
 
-The sandbox is optional. Without it, the assistant simply has no tool to run code.
+The sandbox is optional. Without it, the assistant simply has no tool to run code. It can also run
+[on other machines](sandbox-machines.md), to spare this server.
 
 ## How it fits together
 
@@ -157,6 +158,7 @@ The worker and the API:
 | `BRAGNAN_SANDBOX_BROWSER_ENGINE` | chosen in the app, `auto` | Which browser: `auto`, `full`, `light`, `chrome`, `text` or `own` (see [Which browser](#which-browser)). Set here, the app cannot change it. |
 | `BRAGNAN_SANDBOX_HELPERS_BROWSER` | chosen in the app, `text` | The browser of [helpers](#the-browser-of-helpers): `text`, `light` or `same`. Set here, the app cannot change it. |
 | `BRAGNAN_SANDBOX_OWN_BROWSER` / `_FILE` | set in the app | With `own`, the address of [your own browser](#your-own-browser). |
+| `BRAGNAN_SANDBOX_MACHINES` / `_FILE` | set in the app | The codes of [other machines](sandbox-machines.md) that run programs and browsers. Set here, the app cannot change them. |
 | `BRAGNAN_SANDBOX_APP_BUILDS` | `false` | Initially let the assistant build apps in Rust (see [App builds](#app-builds)); needs the controller's `BRAGNAN_SANDBOX_BUILD_IMAGE`. |
 | `BRAGNAN_SANDBOX_WORKSHOP` | `false` | Initially give each person a workshop (see [Workshops](#workshops)); needs gVisor and the controller's `BRAGNAN_SANDBOX_WORKSHOP_IMAGE`. |
 
@@ -167,6 +169,8 @@ The controller (`bragnan-sandbox`):
 | `BRAGNAN_SANDBOX_TOKEN` / `_FILE` | — | The same token. |
 | `BRAGNAN_SANDBOX_IMAGE` | — (compose: the published runtime image) | Image programs run in. |
 | `BRAGNAN_SANDBOX_BIND` | `127.0.0.1:8095` | Address it listens on (compose: `0.0.0.0:8095`). |
+| `BRAGNAN_SANDBOX_MACHINE_DIR` | — | On [another machine](sandbox-machines.md): the folder of its token and certificate. It then also listens encrypted, and `BRAGNAN_SANDBOX_TOKEN` is not read. |
+| `BRAGNAN_SANDBOX_MACHINE_BIND` | `0.0.0.0:8443` | With it, the address it listens on, encrypted. |
 | `BRAGNAN_SANDBOX_DOCKER_SOCKET` | `/var/run/docker.sock` | The engine socket. |
 | `BRAGNAN_SANDBOX_RUNTIME` | `runsc` | `runsc` (gVisor, required), `runc` (standard containers: an explicit choice) or `auto` (gVisor when available; for development). |
 | `BRAGNAN_SANDBOX_MEMORY_MB` | set in the app, 512 | Memory per run, no swap. |

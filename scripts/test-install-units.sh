@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# cspell:ignore Ijoi
 # Tests what the installer (deploy/install/install.sh) says and does when a server is not as expected:
 # gVisor that cannot be had the usual way, a domain that does not point here yet, a copy piped from
 # curl. Also that the Caddyfile passes the visitor's address on. Everything runs in throwaway containers without network, where docker, apt-get, curl and the DNS
@@ -40,6 +41,12 @@ case "$*" in
   "context inspect "*) echo "unix://${FAKE_ROOTLESS:-/var/run/docker.sock}" ;;
   "compose version --short") echo 2.40.0 ;;
   "version "*) echo 29.0.0 ;;
+  # The sandbox of a machine: nothing there until it is started, and it is well at once.
+  "container inspect "*) [ -e /run/machine ] ;;
+  *" bragnan-sandbox code "*) echo "docker $*" >>/tmp/calls; echo bgm_the-code-of-this-machine ;;
+  *" --name bragnan-sandbox-machine "*) echo "docker $*" >>/tmp/calls; touch /run/machine ;;
+  "stop "* | "rm bragnan-sandbox-machine") echo "docker $*" >>/tmp/calls; [ "$1" = stop ] || rm /run/machine ;;
+  "inspect --format {{.State"*) echo "${FAKE_MACHINE:-running healthy}" ;;
   "run "*"--runtime runsc"*)
     echo "docker run runsc: $(cat /run/runsc-registered)" >>/tmp/calls
     if [ -n "${FAKE_STARTS_NOTHING:-}" ] || grep -q distribution "$(cat /run/runsc-registered)"; then
@@ -193,6 +200,34 @@ in_container -- "echo 20261222.0 >/run/runsc-package; cp /fake/bin/runsc-program
 check "one that works is proved and left alone" quiet_about "apt-get"
 check "and said to work" says "a container really started with it"
 
+echo "The sandbox of another machine"
+machine="/fake/install.sh machine --install-deps"
+calls='echo "exit=$?"; cat /tmp/calls; cat /opt/bragnan-machine/.machine'
+in_container -- "$machine --name Workshop --address 203.0.113.7 </dev/null; $calls"
+check "it starts" says "exit=0"
+check "gives its code" says "bgm_the-code-of-this-machine"
+check "made for its name and its address" says "bragnan-sandbox code Workshop 203.0.113.7"
+check "listens where the address says" says "-p 8443:8443"
+check "under gVisor" says "BRAGNAN_SANDBOX_RUNTIME=runsc"
+check "with the images of this release" says "bragnan-sandbox-runtime:9.9.9"
+check "and says which server to let in" says "The server of Bragnan has to reach 203.0.113.7 on port 8443"
+in_container -- "$machine --name Workshop --address big.example.org:9443 --bind 10.0.0.5 </dev/null >/dev/null; $machine </dev/null; $calls"
+check "run again, it keeps its name and its address" test "$(grep -c "bragnan-sandbox code Workshop big.example.org:9443" "$log")" = 2
+check "and where it listens" test "$(grep -c -- "-p 10.0.0.5:9443:8443" "$log")" = 2
+check "the one before is stopped first" says "docker stop --time 30 bragnan-sandbox-machine"
+check "the code before still opens it" quiet_about "big.example.org:9443 new"
+in_container -- "$machine --name Workshop --address 203.0.113.7 --new-code </dev/null; $calls"
+check "unless another one is asked for" says "bragnan-sandbox code Workshop 203.0.113.7 new"
+in_container -- "$machine </dev/null; echo exit=\$?"
+check "without an address and without a terminal, it asks for one" says "Give --address"
+check "and does nothing" says "exit=1"
+in_container "FAKE_MACHINE=restarting" -- "$machine --address 203.0.113.7 </dev/null; echo exit=\$?"
+check "one that does not start is said" says "the sandbox does not start (restarting)"
+check "with no code to paste" quiet_about "bgm_"
+in_container -- "touch /run/machine; /fake/install.sh machine remove --yes </dev/null; echo exit=\$?; cat /tmp/calls"
+check "removed, its container goes" says "docker rm bragnan-sandbox-machine"
+check "and what stays is said" says "rm -rf /opt/bragnan-machine"
+
 echo "Docker without root"
 tar -C deploy/compose -czf "$tmp/www/bragnan-deploy-9.9.9.tar.gz" compose.yml Caddyfile initdb
 (cd "$tmp/www" && sha256sum bragnan-deploy-9.9.9.tar.gz >SHA256SUMS)
@@ -236,6 +271,82 @@ check "Cloudflare's proxy is recognised" says "goes through Cloudflare's proxy"
 check "a name alone is never sent to a public resolver" quiet_about "dns-query"
 
 # On a terminal: the first answer looks again (public resolvers know the new record), the second goes on.
+echo "A way in without an open port"
+# An install that runs, whose docker answers like one where the tunnel never connects.
+mkdir -p "$tmp/way"
+cat >"$tmp/way/docker" <<'EOF'
+#!/bin/bash
+case "$*" in
+  "compose config --images") echo pgvector/pgvector:test ;;
+  "compose ps "*) echo c1 c2 ;;
+  "inspect --format {{.Name}}"*) printf '%s\n' "/bragnan-web-1 running ${FAKE_WEB:-healthy}" "/bragnan-way-in-cloudflare-1 restarting none" ;;
+  "run --rm -i --read-only"*tailscaled*)
+    key="$(cat)"
+    echo "docker $*" | grep -vE '^( |$)' >>/tmp/calls
+    echo "signed in with: ${key:-a link}" >>/tmp/calls
+    [ -z "${FAKE_REFUSED:-}" ] || { echo "backend error: invalid key" >&2; exit 1; }
+    printf 'name bragnan.tail1234.ts.net\n%s' "${FAKE_EXPIRES:+expires $FAKE_EXPIRES}" ;;
+  "run --rm --network none --user 0 -i "*) echo "kept: $(cat)" >>/tmp/calls ;;
+  "run "* | "compose "*) echo "docker $*" >>/tmp/calls ;;
+esac
+EOF
+cat >"$tmp/way/curl" <<'EOF'
+#!/bin/bash
+[ -n "${FAKE_ANSWERS:-}" ]
+EOF
+printf '#!/bin/bash\n' >"$tmp/way/sleep"
+chmod 755 "$tmp/way"/*
+cp deploy/compose/compose.yml "$tmp/way/compose.yml"
+printf 'tskey-auth-one-use\n' >"$tmp/way/key"
+printf 'cloudflared service install eyJhIjoiMTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIiLCJ0IjoiYWJjIn0=\n' >"$tmp/way/token"
+# shellcheck disable=SC2016 # expanded by the shell that runs it
+way='export PATH=/fake/way:$PATH; mkdir -p /opt/bragnan; cp /fake/way/compose.yml /opt/bragnan/; touch /tmp/calls
+printf "%s\n" COMPOSE_PROJECT_NAME=bragnan BRAGNAN_PUBLIC_URL=http://127.0.0.1:3000 BRAGNAN_HTTP_PORT=3000 COMPOSE_PROFILES=manager,tls >/opt/bragnan/.env
+go() { /fake/install.sh way-in "$@" --yes </dev/null; echo "exit=$?"; }; '
+seen='; cat /opt/bragnan/.env /tmp/calls; ls /opt/bragnan'
+
+in_container FAKE_EXPIRES=2027-06-24 -- "$way go tailscale --key-file /fake/way/key $seen"
+check "Tailscale gives the address of Bragnan" says "BRAGNAN_PUBLIC_URL=https://bragnan.tail1234.ts.net"
+check "its service is on, and Caddy off" says "COMPOSE_PROFILES=manager,way-in-tailscale"
+check "the key signs in once" says "signed in with: tskey-auth-one-use"
+check "and is not on a command line, nor kept" test "$(grep -c tskey- "$log")" = 1
+check "only the person's devices reach it" says "HOW=serve"
+check "the day the sign-in ends is said" says "signs this machine out on 2027-06-24"
+check "a way in that does not connect stops nothing" says "exit=0"
+
+in_container FAKE_ANSWERS=1 -- "$way go tailscale --public --key-file /fake/way/key $seen"
+check "opened to anyone, it is Funnel" says "HOW=funnel"
+check "and Bragnan knows it" says "BRAGNAN_WAY_IN=tailscale-public"
+
+in_container FAKE_REFUSED=1 -- "$way go tailscale --key-file /fake/way/key $seen"
+check "a refused key stops there" says "exit=1"
+check "with what Tailscale said" says "backend error: invalid key"
+check "and nothing changed" says "BRAGNAN_PUBLIC_URL=http://127.0.0.1:3000"
+
+in_container -- "$way go cloudflare --domain Home.example.org --key-file /fake/way/token $seen"
+check "the token is taken out of the command Cloudflare shows" says "kept: eyJhIjoi"
+check "the address is the one asked for" says "BRAGNAN_PUBLIC_URL=https://home.example.org"
+check "a route that is missing is said" says "home.example.org has to go to http://web:3000"
+
+in_container FAKE_WEB=unhealthy -- "$way go cloudflare --domain home.example.org --key-file /fake/way/token $seen"
+check "when Bragnan does not start this way, it goes back" says "BRAGNAN_PUBLIC_URL=http://127.0.0.1:3000"
+check "and says so" says "exit=1"
+
+in_container FAKE_ANSWERS=1 -- "$way go cloudflare --domain home.example.org --key-file /fake/way/token; go tailscale --key-file /fake/way/key; go off $seen"
+check "from one way in to another, the token of the first goes" says "-rf /w/cloudflare"
+check "off, the address is the one there was before both" says "Bragnan answers at http://127.0.0.1:3000"
+check "with no service left" says "COMPOSE_PROFILES=manager"
+check "and the machine signed out" says "way-in-tailscale tailscale --socket=/tmp/tailscaled.sock logout"
+check "no copy of the settings stays" quiet_about ".env.before-"
+
+in_container FAKE_ANSWERS=1 -- "$way sed -i 's#http://127.0.0.1:3000#https://ai.example.org#' /opt/bragnan/.env; echo BRAGNAN_DOMAIN=ai.example.org >>/opt/bragnan/.env; go cloudflare --domain ai.example.org --key-file /fake/way/token; go off $seen"
+check "Caddy comes back with its own domain" says "COMPOSE_PROFILES=manager,tls"
+
+for bad in "ngrok" "tailscale --domain ai.example.org" "cloudflare --public" "off --key-file /fake/way/key" "tailscale --url https://ai.example.org" "cloudflare --key-file /fake/way/token"; do
+  in_container -- "$way go $bad"
+  check "way-in $bad is refused" says "exit=1"
+done
+
 on_terminal='printf "1\n" | script -qec "/fake/install.sh install --domain ai.example.org" /dev/null; cat /tmp/calls; true'
 in_container FAKE_LOCAL=203.0.114.7 FAKE_DOH=203.0.114.7 -- "$on_terminal"
 check "a terminal is asked whether to look again" says "1. Look again"

@@ -394,7 +394,8 @@ proxy. You can watch the browser live and take it over. It can fill in forms for
 a file from your Files (a CV, a scan) after you approve that file for that site, each time
 ([ADR-0052](../architecture/adr/0052-browser-file-upload.md)). Activity shows the code of each program
 it ran; **Make it an app** turns one you want to keep into an app.
-([Code sandbox and browser](../operations/sandbox.md))
+([Code sandbox and browser](../operations/sandbox.md)) All of it can run
+[on other machines](../operations/sandbox-machines.md) of yours, to spare the server.
 
 In the **workshop**, the assistant installs software and keeps it for next time: ffmpeg, pandoc, Python and
 Node.js packages, whole projects. Each person has their own, apart from the server, from their files and from
@@ -472,8 +473,10 @@ calendars hold, or an event to add. You see why, and what would be sent, before 
 
 - [Health center](../operations/health.md) and diagnostics
 - [Statistics](../operations/statistics.md) and budgets
+- [Traces](../operations/traces.md) of what each request did, for Langfuse or an OpenTelemetry tool
 - [Updates](../operations/updates.md): notices from a signed release list, never automatic
-- People, [roles](roles.md), invitations, [single sign-on](../operations/single-sign-on.md) (OIDC) and API tokens
+- People, [roles](roles.md), invitations, [single sign-on](../operations/single-sign-on.md) (OpenID Connect, SAML, LDAP) and API tokens
+- A [company directory](../operations/company-directory.md) that gives roles by group, and makes and closes accounts (SCIM)
 - [Settings](../operations/settings.md) of the server in the app: connected services, chat apps,
   limits, network, with nothing to restart
 - The [command line](../operations/cli.md)

@@ -60,6 +60,7 @@ use On::{All, Delete, Post, Write};
 const LINES: &[(On, &str, Needs)] = &[
     // ── To run the instance ──
     (All, "/admin/users", One(C::People)),
+    (All, "/admin/directory", One(C::People)),
     (Write, "/admin/roles", One(C::Roles)),
     (All, "/admin/roles", Any(&[C::Roles, C::People])),
     (All, "/admin/audit", One(C::Audit)),
@@ -69,6 +70,9 @@ const LINES: &[(On, &str, Needs)] = &[
     (Write, "/voice/local", One(C::Models)),
     (All, "/admin/currency", One(C::Limits)),
     (All, "/admin/agents/halt", One(C::Features)),
+    // Whoever adds a machine has programs and what they read go there.
+    (Write, "/admin/sandbox/machines", One(C::Server)),
+    (All, "/admin/sandbox/machines", Any(&[C::Server, C::Features])),
     (All, "/admin/sandbox", One(C::Features)),
     (All, "/admin/features", One(C::Features)),
     (All, "/admin/kits", One(C::Features)),

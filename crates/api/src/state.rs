@@ -44,6 +44,9 @@ pub struct AppState {
     pub url_signer: Arc<tokio::sync::OnceCell<bragnan_files::links::UrlSigner>>,
     /// Sign-in with an OpenID Connect provider, when configured.
     pub oidc: Option<Arc<bragnan_identity::oidc::Provider>>,
+    /// Sign-in with a SAML provider, and with the passwords of an LDAP directory (ADR-0208), when configured.
+    pub saml: Option<Arc<bragnan_identity::saml::Provider>>,
+    pub ldap: Option<Arc<bragnan_identity::ldap::Directory>>,
     /// HTTP counters for Prometheus (filled only when metrics are on).
     pub metrics: Arc<crate::metrics::HttpMetrics>,
     /// The app sandbox, started on first use (checking packages administrators add).
@@ -113,6 +116,8 @@ impl AppState {
             calendar: set.calendar,
             drives: set.drives,
             oidc: set.oidc,
+            saml: set.saml,
+            ldap: set.ldap,
             api_limiter: set.api_limiter,
             github: bragnan_github::Settings::from_config(&cfg),
             sandbox: bragnan_sandbox::client::SandboxClient::from_config(&cfg),
@@ -157,6 +162,8 @@ impl AppState {
             calendar: set.calendar,
             drives: set.drives,
             oidc: set.oidc,
+            saml: set.saml,
+            ldap: set.ldap,
             // The browser that was chosen, the limits: it holds them.
             sandbox: bragnan_sandbox::client::SandboxClient::from_config(&cfg),
             api_limiter: if same_rate {
@@ -179,6 +186,8 @@ struct Configured {
     calendar: bragnan_calendar::Settings,
     drives: Arc<bragnan_drives::Service>,
     oidc: Option<Arc<bragnan_identity::oidc::Provider>>,
+    saml: Option<Arc<bragnan_identity::saml::Provider>>,
+    ldap: Option<Arc<bragnan_identity::ldap::Directory>>,
     api_limiter: Option<Arc<RateLimiter>>,
 }
 
@@ -273,6 +282,17 @@ impl Configured {
                     cfg.mode == bragnan_core::config::Mode::Production,
                 ))
             }),
+            saml: cfg.saml.clone().map(|s| {
+                Arc::new(bragnan_identity::saml::Provider::new(
+                    s,
+                    &cfg.public_url,
+                    cfg.mode == bragnan_core::config::Mode::Production,
+                ))
+            }),
+            ldap: cfg
+                .ldap
+                .clone()
+                .map(|l| Arc::new(bragnan_identity::ldap::Directory::new(l))),
             api_limiter: (cfg.api_rate_limit > 0)
                 .then(|| Arc::new(RateLimiter::new(cfg.api_rate_limit, Duration::from_secs(60)))),
         }

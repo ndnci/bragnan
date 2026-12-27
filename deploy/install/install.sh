@@ -18,6 +18,8 @@
 #   ./install.sh uninstall             stop and remove the containers; the data stays
 #   ./install.sh host --sandbox        prepare this server for the code sandbox of a platform
 #                                      template (Coolify, Dokploy): gVisor, and the values to set
+#   ./install.sh machine               make this server run programs and browsers for a Bragnan that
+#                                      is on another one: the sandbox alone, and a code to paste there
 #
 # What it never does: delete a database, a file or a backup, format or wipe anything, stop or
 # reconfigure a service that is not Bragnan's, or print a password. The only thing it ever deletes is
@@ -102,8 +104,9 @@ usage() {
 Usage: install.sh [command] [options]
 
 Commands: check, install (the default), update, restart, backup, restore FILE,
-component add|remove NAME, memory NAME MB|default, main-domain NAME, work pause|resume, status, setup-link, uninstall,
-host --sandbox, help.
+component add|remove NAME, memory NAME MB|default, main-domain NAME, way-in [NAME|off], work pause|resume, status,
+setup-link, uninstall,
+host --sandbox, machine, machine remove, help.
 
 work pause, before you restart this server yourself: what is under way finishes and nothing else
 starts, for half an hour at most or until work resume. What people ask meanwhile waits its turn.
@@ -115,6 +118,16 @@ host --sandbox prepares this server for the code sandbox when Bragnan runs from 
 template (Coolify, Dokploy) instead of this installer: it installs gVisor and prints the values
 to set on the platform (docs/operations/platforms.md). It installs nothing else.
 
+machine makes this server run programs and browsers for a Bragnan that is on another server
+(docs/operations/sandbox-machines.md). It installs the sandbox alone, in /opt/bragnan-machine,
+listens on one port, encrypted, and prints the code to paste in Administration, Instance. Run it
+again to bring it to another release: it keeps its name, its address and its code. machine remove
+stops it.
+  --name NAME           what administrators call this machine (default: its host name)
+  --address HOST[:PORT] where the other server reaches it (port 8443 when none is given)
+  --new-code            make another code: the one before opens nothing any more
+  --bind ADDR           address of this machine to listen on (default: all of them)
+
 memory NAME MB gives a service that many megabytes at most, and memory NAME default what Bragnan
 gives by itself. Only that service starts again. The services: api, worker, web, voice, models,
 antivirus, search, signal. The same is in Administration, Server.
@@ -122,6 +135,19 @@ antivirus, search, signal. The same is in Administration, Server.
 main-domain NAME makes NAME the address of Bragnan (https://NAME, and Caddy's certificate when
 Caddy is in front). The previous domain keeps working: Bragnan redirects it to the new one once
 it is verified in Administration, Domains (docs/operations/domains.md).
+
+way-in opens Bragnan to people's devices without opening a port: for a server at home, behind a
+router (docs/operations/way-in.md). Nothing is needed in the router, nor an address that stays.
+Without a name it says how people reach Bragnan now; way-in off goes back.
+  way-in tailscale      the devices signed in to your Tailscale reach it, and nobody else
+    --public            anyone who has the address reaches the sign-in page (Tailscale Funnel)
+    --name NAME         the first word of its address (default bragnan)
+  way-in cloudflare --domain NAME
+                        anyone who has the address, through a tunnel of your Cloudflare account,
+                        where NAME is a domain you have there. Cloudflare can see what goes through
+  --key-file FILE       the key Tailscale gives, or the token of the Cloudflare tunnel, in a file.
+                        With a terminal it is asked for; Tailscale also signs in with a link
+A first install asks too, or takes --way-in tailscale (or cloudflare) with the same options.
 
 Where and how it runs
   --dir DIR             install directory (default /opt/bragnan as root, ~/bragnan otherwise;
@@ -153,7 +179,7 @@ What is missing on this machine
 The code sandbox (where Bragnan runs the programs it writes)
   --sandbox             turn it on: installs gVisor, which gives each program its own kernel
                         (a first install does it by default; with a terminal it asks)
-  --no-gvisor           with --sandbox: standard containers instead of gVisor, which share this
+  --no-gvisor           with --sandbox or machine: standard containers instead of gVisor, which share this
                         server's kernel (weaker; only where gVisor cannot run)
   --no-sandbox          leave it out; a sandbox already on stays on
 
@@ -259,6 +285,8 @@ DIR="" URL="" DOMAIN="" TLS="" HTTP_PORT="" BIND="" PROJECT="" VERSION=""
 IMAGE_PREFIX="" SERVER_IMAGE="" WEB_IMAGE="" BUNDLE="" BUNDLE_SHA="" RELEASE_BASE="" PULL=""
 AGE_RECIPIENT="" IDENTITY="" KEEP="" KEEP_DAYS="" KEEP_GB="" SAVE_KEEP=0 PRUNE=0 NO_BACKUP=0 TIDY=0 YES=0 DRY=0 RESTORE_FILE=""
 SANDBOX=0 SANDBOX_ON=0 NO_GVISOR=0 MANAGER=0 COMPONENT_ACTION="" COMPONENT="" MEMORY_OF="" MEMORY_MB="" MAIN_DOMAIN="" WORK_ACTION=""
+MACHINE_ACTION="" MACHINE_NAME="" MACHINE_ADDRESS="" NEW_CODE=0
+WAY_IN="" WAY_PUBLIC=0 WAY_KEY_FILE="" WAY_DOMAIN=""
 LOCAL_MODELS=0 SEARCH=0 MEMORY_SEARCH=0 COUNT=0 DELETE_MODELS=0 INSTALL_MODE="" INSTALL_KITS="-" INSTALL_BROWSER="" INSTALL_HELPERS="" INSTALL_LAYOUT="" INSTALL_FEATURES="" INSTALL_NO_FEATURES=""
 # The science kits of kits/kits.json, in its order (ADR-0100; a test of the agent checks the list).
 KITS="data maths r ml cad simulation cfd chemistry biology medicine maps finance optimisation astronomy signal writing"
@@ -274,6 +302,7 @@ thinking|on|||Choosing how much Bragnan thinks|People may ask for a quick answer
 requests_together|on|||Requests that work together|A person's requests tell each other what they find, wait for one another and hand work over
 wake_phrase|on|||Waking Bragnan by voice|Devices may listen for a phrase, if their owner turns it on
 openai_api|off||sensitive|Other programs talk to Bragnan like to a model|An address that speaks like OpenAI, for editors, chat apps and scripts
+scim|off||sensitive|Accounts kept by a company directory|Microsoft Entra, Okta or another directory makes the accounts here, closes them and says who is in which group
 answer_links|on|||Sharing an answer by link|A link shows a copy of an answer, or of a conversation, to anyone who has it
 public_apps|off||sensitive|Putting an app on the web|The page of an app gets an address anyone can open without an account, with a password if wanted
 morning_brief|on|||Morning brief|A summary of the day, at the time each person chooses, for those who turn it on
@@ -529,6 +558,11 @@ while [ $# -gt 0 ]; do
       case "$WORK_ACTION" in pause | resume) ;; *) die "work pause, or work resume" ;; esac
       shift
       ;;
+    machine)
+      [ -z "$CMD" ] || die "one command at a time"
+      CMD=machine
+      case "${2:-}" in remove) MACHINE_ACTION=remove; shift ;; "" | -*) ;; *) die "machine, or machine remove" ;; esac
+      ;;
     memory)
       [ -z "$CMD" ] || die "one command at a time"
       CMD=memory
@@ -543,6 +577,14 @@ while [ $# -gt 0 ]; do
       MAIN_DOMAIN="$2"
       shift
       ;;
+    way-in)
+      [ -z "$CMD" ] || die "one command at a time"
+      CMD=way-in
+      case "${2:-}" in "" | -*) ;; *) WAY_IN="$2"; shift ;; esac
+      ;;
+    --way-in) need_value "$@"; WAY_IN="$2"; shift ;;
+    --public) WAY_PUBLIC=1 ;;
+    --key-file) need_value "$@"; WAY_KEY_FILE="$2"; shift ;;
     --dir) need_value "$@"; DIR="$2"; shift ;;
     --url) need_value "$@"; URL="$2"; shift ;;
     --domain) need_value "$@"; DOMAIN="$2"; shift ;;
@@ -569,6 +611,9 @@ while [ $# -gt 0 ]; do
     --sandbox) SANDBOX=1 ;;
     --no-sandbox) SANDBOX=-1 ;;
     --no-gvisor) NO_GVISOR=1 ;;
+    --name) need_value "$@"; MACHINE_NAME="$2"; shift ;;
+    --address) need_value "$@"; MACHINE_ADDRESS="$2"; shift ;;
+    --new-code) NEW_CODE=1 ;;
     --local-models) LOCAL_MODELS=1 ;;
     --no-local-models) LOCAL_MODELS=-1 ;;
     --search) SEARCH=1 ;;
@@ -604,7 +649,25 @@ CMD="${CMD:-install}"
 [ "$CMD" = help ] && { usage; exit 0; }
 
 case "$TLS" in "" | caddy | none) ;; *) die "--tls is caddy or none" ;; esac
-[ "$NO_GVISOR" = 0 ] || [ "$SANDBOX" = 1 ] || [ "$COMPONENT" = sandbox ] || die "--no-gvisor goes with --sandbox"
+[ "$NO_GVISOR" = 0 ] || [ "$SANDBOX" = 1 ] || [ "$COMPONENT" = sandbox ] || [ "$CMD" = machine ] || die "--no-gvisor goes with --sandbox"
+[ "$CMD$MACHINE_ACTION" = machine ] || [ "$MACHINE_ADDRESS$NEW_CODE" = 0 ] || die "--address and --new-code go with machine"
+[ "$CMD$MACHINE_ACTION" = machine ] || [ "$WAY_IN" = tailscale ] || [ -z "$MACHINE_NAME" ] ||
+  die "--name goes with machine, or with way-in tailscale"
+case "$CMD $WAY_IN" in
+  "install " | "way-in " | "install tailscale" | "install cloudflare" | "way-in tailscale" | "way-in cloudflare" | "way-in off") ;;
+  "way-in "* | "install "*) die "the ways in are: tailscale, cloudflare$([ "$CMD" = install ] || echo ", or off")" ;;
+  *) [ -z "$WAY_IN" ] || die "--way-in goes with install; on an install that runs: install.sh way-in $WAY_IN" ;;
+esac
+[ "$WAY_PUBLIC" = 0 ] || [ "$WAY_IN" = tailscale ] || die "--public goes with way-in tailscale"
+[ -z "$WAY_KEY_FILE" ] || case "$WAY_IN" in tailscale | cloudflare) ;; *) die "--key-file goes with way-in tailscale or way-in cloudflare" ;; esac
+[ -z "$WAY_IN" ] || [ -z "$TLS$URL" ] || die "--way-in gives the address and its certificate: leave out --tls and --url"
+if [ "$WAY_IN" = cloudflare ]; then
+  # Its domain is the tunnel's: not one for Caddy's certificate.
+  WAY_DOMAIN="${DOMAIN,,}"
+  DOMAIN=""
+elif [ -n "$WAY_IN" ] && [ -n "$DOMAIN" ]; then
+  die "--domain goes with way-in cloudflare: Tailscale gives the address by itself"
+fi
 [ "$CMD" != host ] || [ "$SANDBOX" = 1 ] || die "host prepares this server for the code sandbox: install.sh host --sandbox"
 [ "$DELETE_MODELS" = 0 ] || [ "$COMPONENT_ACTION $COMPONENT" = "remove models" ] ||
   die "--delete-models goes with component remove models"
@@ -682,7 +745,16 @@ run() { # a command that changes something
 SCRIPT_PATH="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/$(basename "${BASH_SOURCE[0]}")"
 SCRIPT_DIR="$(dirname "$SCRIPT_PATH")"
 
-if [ -z "$DIR" ]; then
+if [ -z "$DIR" ] && [ "$CMD" = machine ]; then
+  # Beside a Bragnan of this server, when it has one, and never in it.
+  if [ -f "$SCRIPT_DIR/.machine" ]; then
+    DIR="$SCRIPT_DIR"
+  elif [ "$(id -u)" = 0 ]; then
+    DIR=/opt/bragnan-machine
+  else
+    DIR="$HOME/bragnan-machine"
+  fi
+elif [ -z "$DIR" ]; then
   if [ -f "$SCRIPT_DIR/.env" ] && [ -f "$SCRIPT_DIR/compose.yml" ]; then
     DIR="$SCRIPT_DIR"
   elif [ "$(id -u)" = 0 ]; then
@@ -694,6 +766,7 @@ fi
 case "$DIR" in /*) ;; *) DIR="$PWD/$DIR" ;; esac
 DIR="${DIR%/}"
 ENV_FILE="$DIR/.env"
+[ "$CMD" != machine ] || ENV_FILE="$DIR/.machine"
 TMP=""
 BACKING_UP=0
 LAST_BACKUP=""
@@ -2146,6 +2219,9 @@ cmd_main_domain() {
   local before url tls=0
   before="$(env_get BRAGNAN_PUBLIC_URL)"
   url="https://$MAIN_DOMAIN"
+  case "$(env_get BRAGNAN_WAY_IN)" in
+    tailscale*) die "people reach Bragnan through Tailscale, which gives the address by itself. Another domain needs another way: install.sh way-in off, or way-in cloudflare --domain $MAIN_DOMAIN" ;;
+  esac
   if [ "$before" = "$url" ]; then
     ok "$MAIN_DOMAIN is already the main domain"
     return
@@ -2168,7 +2244,297 @@ cmd_main_domain() {
   fi
   rm -f "$ENV_FILE.before-$STAMP"
   ok "Bragnan answers at $url"
-  [ "$tls" = 1 ] || info "your reverse proxy must send $MAIN_DOMAIN to 127.0.0.1:$(env_get BRAGNAN_HTTP_PORT)"
+  if [ "$(env_get BRAGNAN_WAY_IN)" = cloudflare ]; then
+    info "your Cloudflare tunnel needs a route for $MAIN_DOMAIN to $WAY_TARGET"
+  elif [ "$tls" = 0 ]; then
+    info "your reverse proxy must send $MAIN_DOMAIN to 127.0.0.1:$(env_get BRAGNAN_HTTP_PORT)"
+  fi
+}
+
+# ---------------------------------------------------------------------------------------------
+# A way in without an open port (docs/operations/way-in.md, ADR-0210): Tailscale or a Cloudflare tunnel. A small
+# service calls out and people come back through that call, so a router lets them in with nothing to change there.
+
+WAY_TARGET=http://web:3000 # the web app, as the other services of the install reach it
+WAY_NAME="" WAY_EXPIRES="" # what Tailscale gave
+
+# Runs once in Tailscale's own image: signs this machine in and says what it serves. Both are then kept in its folder,
+# the key is not. What people read goes to their screen; the last lines are its name, and the day its sign-in ends.
+# shellcheck disable=SC2016 # expanded in the container
+TAILSCALE_SIGN_IN='
+set -eu
+tailscaled --tun=userspace-networking --statedir=/state --socket=/tmp/t.sock >/tmp/log 2>&1 &
+i=0
+until [ -S /tmp/t.sock ] || [ "$i" -ge 50 ]; do sleep 0.2; i=$((i + 1)); done
+t() { tailscale --socket=/tmp/t.sock "$@"; }
+umask 077
+IFS= read -r key || key=""
+if [ -n "$key" ]; then
+  printf %s "$key" >/tmp/key
+  t up --timeout=60s --hostname="$NAME" --auth-key=file:/tmp/key >&2
+  rm -f /tmp/key
+else
+  t up --timeout=600s --hostname="$NAME" >&2
+fi
+t serve reset >&2
+timeout 600 tailscale --socket=/tmp/t.sock "$HOW" --bg --yes "$TARGET" >&2
+t status --json --peers=false | sed -n "s/^ *\"DNSName\": \"\(.*\)\.\",*$/name \1/p; s/^ *\"KeyExpiry\": \"\([0-9-]*\)T.*/expires \1/p"
+'
+
+# shellcheck disable=SC2329 # called by the name of the way in
+way_in_image() { # service -> its image
+  sed -n "/^  $1:\$/,/^\$/s/^    image: //p" "$DIR/compose.yml" | head -n 1
+}
+
+# The key or the token, from a file or typed: never on the command line, where other programs of the machine see it.
+WAY_KEY=""
+# shellcheck disable=SC2329 # called by the name of the way in
+way_in_key() { # question
+  WAY_KEY=""
+  if [ -n "$WAY_KEY_FILE" ]; then
+    [ -r "$WAY_KEY_FILE" ] || die "cannot read $WAY_KEY_FILE"
+    WAY_KEY="$(cat "$WAY_KEY_FILE")"
+  elif can_ask; then
+    printf '%s' "$1" >/dev/tty
+    IFS= read -r -s WAY_KEY </dev/tty || WAY_KEY=""
+    printf '\n' >/dev/tty
+  fi
+}
+
+# shellcheck disable=SC2329 # called by the name of the way in
+way_in_tailscale() { # signs in, sets WAY_NAME and WAY_EXPIRES; 1 when it could not
+  local image said how=serve
+  [ "$WAY_PUBLIC" = 0 ] || how=funnel
+  [[ "${MACHINE_NAME:=bragnan}" =~ ^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$ ]] || die "--name is one word: lowercase letters, digits and dashes"
+  if [ "$DRY" = 1 ]; then
+    info "would sign this machine in to Tailscale as $MACHINE_NAME, and serve Bragnan there"
+    WAY_NAME="$MACHINE_NAME.example.ts.net"
+    return 0
+  fi
+  say "  Bragnan becomes a machine of your Tailscale, with an address of its own. Its name can be seen by"
+  say "  anyone, in the public list of certificates; what it serves cannot."
+  say "  A key signs it in at once: https://login.tailscale.com/admin/settings/keys (one use is enough;"
+  say "  it is not kept). Without one, a link comes here to open in a browser."
+  way_in_key "  Key (hidden while you type), or Enter for a link: "
+  WAY_KEY="${WAY_KEY//[[:space:]]/}"
+  [ -n "$WAY_KEY" ] || can_ask || die "no terminal to show the sign-in link: give --key-file"
+  [ -z "$WAY_KEY" ] || [[ "$WAY_KEY" =~ ^tskey-[A-Za-z0-9_-]+$ ]] || { warn "that is not a key of Tailscale: they begin with tskey-"; return 1; }
+  image="$(way_in_image way-in-tailscale)"
+  docker image inspect "$image" >/dev/null 2>&1 || docker pull -q "$image" >/dev/null || { warn "Tailscale's image could not be downloaded"; return 1; }
+  # Two programs never write in its folder at once.
+  dc --profile way-in-tailscale stop way-in-tailscale >/dev/null 2>&1 || true
+  mkdir -p "$DIR/way-in/tailscale"
+  helper -v "$DIR/way-in/tailscale:/s" --entrypoint sh "$PG_IMAGE" -c "chown $MASTER_KEY_UID:$MASTER_KEY_UID /s && chmod 700 /s"
+  if ! said="$(printf '%s\n' "$WAY_KEY" | docker run --rm -i --read-only --tmpfs /tmp --cap-drop ALL \
+    --security-opt no-new-privileges --memory 256m --user "$MASTER_KEY_UID:$MASTER_KEY_UID" \
+    -v "$DIR/way-in/tailscale:/state" -e "NAME=$MACHINE_NAME" -e "HOW=$how" -e "TARGET=$WAY_TARGET" \
+    -e TS_NO_LOGS_NO_SUPPORT=true --entrypoint sh "$image" -c "$TAILSCALE_SIGN_IN")"; then
+    WAY_KEY=""
+    warn "Tailscale did not sign this machine in, or did not let it serve an https address (what it said is above)"
+    return 1
+  fi
+  WAY_KEY=""
+  WAY_NAME="$(sed -n 's/^name //p' <<<"$said" | head -n 1)"
+  WAY_EXPIRES="$(sed -n 's/^expires //p' <<<"$said" | head -n 1)"
+  valid_host "$WAY_NAME" || { warn "Tailscale gave this machine no name: turn MagicDNS on at https://login.tailscale.com/admin/dns"; return 1; }
+  ok "signed in to Tailscale as $WAY_NAME"
+}
+
+# shellcheck disable=SC2329 # called by the name of the way in
+way_in_cloudflare() { # keeps the token of the tunnel; 1 when there is none that fits
+  if [ -z "$WAY_DOMAIN" ]; then
+    can_ask || die "which address? Give --domain NAME, a domain of your Cloudflare account"
+    ask "  Address for Bragnan, on a domain you have at Cloudflare (e.g. bragnan.example.org)" ""
+    WAY_DOMAIN="${REPLY,,}"
+  fi
+  WAY_DOMAIN="${WAY_DOMAIN#https://}"
+  WAY_DOMAIN="${WAY_DOMAIN%/}"
+  valid_host "$WAY_DOMAIN" || { warn "that is not a domain name: ${WAY_DOMAIN:-nothing was given}"; return 1; }
+  WAY_NAME="$WAY_DOMAIN" WAY_EXPIRES=""
+  if [ "$DRY" = 1 ]; then
+    info "would keep the token of the tunnel in way-in/cloudflare, readable by its service only"
+    return 0
+  fi
+  say "  At https://dash.cloudflare.com, in Networking, Tunnels:"
+  say "    1. create a tunnel. The command it shows holds its token: paste it below, whole or not;"
+  say "    2. in its routes, add a published application: $WAY_DOMAIN, to the service $WAY_TARGET"
+  say "  Cloudflare opens what goes through, to serve it: it could read it."
+  way_in_key "  Token of the tunnel (hidden while you type): "
+  # The dashboard shows it at the end of a command.
+  WAY_KEY="$(grep -oE 'eyJ[A-Za-z0-9+/=_-]{40,}' <<<"$WAY_KEY" | tail -n 1 || true)"
+  [ -n "$WAY_KEY" ] || { warn "there is no token of a tunnel there: it begins with eyJ"; return 1; }
+  mkdir -p "$DIR/way-in"
+  printf '%s\n' "$WAY_KEY" | helper -i -v "$DIR/way-in:/w" --entrypoint sh "$PG_IMAGE" -c \
+    "umask 077 && mkdir -p /w/cloudflare && cat >/w/cloudflare/token && chown -R $MASTER_KEY_UID:$MASTER_KEY_UID /w/cloudflare" ||
+    { warn "the token could not be written in $DIR/way-in"; return 1; }
+  WAY_KEY=""
+}
+
+# In .env: the service, and the address it gives.
+way_in_set() {
+  local kind="$WAY_IN" now
+  [ "$WAY_PUBLIC" = 0 ] || kind=tailscale-public
+  now="$(env_get BRAGNAN_PUBLIC_URL)"
+  # Where way-in off goes back to: not from one way in to another.
+  [ -n "$(env_get BRAGNAN_WAY_IN)" ] || env_put BRAGNAN_WAY_IN_BEFORE "$now"
+  drop_profile way-in-tailscale
+  drop_profile way-in-cloudflare
+  # Caddy's certificate and its two open ports are not needed any more.
+  drop_profile tls
+  add_profile "way-in-$WAY_IN"
+  env_put BRAGNAN_WAY_IN "$kind"
+  env_put BRAGNAN_PUBLIC_URL "https://$WAY_NAME"
+}
+
+way_in_answers() { # does its address answer, seen from here
+  local i
+  for i in $(seq 1 "$1"); do
+    [ "$i" = 1 ] || sleep 3
+    ! curl -fsS --max-time 10 "https://$WAY_NAME/healthz" >/dev/null 2>&1 || return 0
+  done
+  return 1
+}
+
+way_in_done() { # what is left to do, once it runs
+  local kind
+  kind="$(env_get BRAGNAN_WAY_IN)"
+  case "$kind" in
+    tailscale)
+      ok "https://$WAY_NAME opens Bragnan on the devices signed in to your Tailscale, and only there"
+      info "the Tailscale app has to be on: https://tailscale.com/download"
+      ;;
+    *)
+      if way_in_answers 20; then
+        ok "https://$WAY_NAME opens Bragnan, from anywhere"
+      elif [ "$kind" = cloudflare ]; then
+        warn "https://$WAY_NAME does not answer yet: in the tunnel's routes at Cloudflare, $WAY_NAME has to go to $WAY_TARGET (cd $DIR && docker compose logs way-in-cloudflare says what the tunnel does)"
+      else
+        warn "https://$WAY_NAME does not answer yet: a new address can take ten minutes to be known everywhere"
+      fi
+      ;;
+  esac
+  if [ -n "$WAY_EXPIRES" ]; then
+    warn "Tailscale signs this machine out on $WAY_EXPIRES: to keep it in, open https://login.tailscale.com/admin/machines, then Disable key expiry in its menu"
+  fi
+}
+
+way_in_says() { # how people reach Bragnan now
+  local url
+  url="$(env_get BRAGNAN_PUBLIC_URL)"
+  case "$(env_get BRAGNAN_WAY_IN)" in
+    tailscale) say "  Way in: Tailscale, for the devices signed in to it: $url" ;;
+    tailscale-public) say "  Way in: Tailscale, for anyone who has the address: $url" ;;
+    cloudflare) say "  Way in: a tunnel of Cloudflare, for anyone who has the address: $url" ;;
+    *)
+      say "  Way in: none, people reach this server at $url"
+      return 0
+      ;;
+  esac
+  case "$(env_get BRAGNAN_WAY_IN)" in
+    tailscale*)
+      grep -q '"BackendState": "Running"' <<<"$(dc exec -T way-in-tailscale tailscale --socket=/tmp/tailscaled.sock status --json --peers=false 2>/dev/null || true)" ||
+        warn "Tailscale does not let this machine in, or does not answer: sign in again with $DIR/install.sh way-in $(env_get BRAGNAN_WAY_IN | sed 's/-/ --/')"
+      ;;
+    cloudflare)
+      dc exec -T way-in-cloudflare cloudflared tunnel --metrics 127.0.0.1:20241 ready >/dev/null 2>&1 ||
+        warn "the tunnel is not connected to Cloudflare: cd $DIR && docker compose logs way-in-cloudflare"
+      ;;
+  esac
+}
+
+# Nothing of a way in that is not used any more stays on this machine.
+way_in_forget() { # tailscale or cloudflare
+  if [ "$1" = tailscale ]; then
+    dc --profile way-in-tailscale exec -T way-in-tailscale tailscale --socket=/tmp/tailscaled.sock logout >/dev/null 2>&1 || true
+  fi
+  dc --profile "way-in-$1" rm -sf "way-in-$1" >/dev/null 2>&1 || true
+  [ ! -d "$DIR/way-in" ] || helper -v "$DIR/way-in:/w" --entrypoint rm "$PG_IMAGE" -rf "/w/$1"
+}
+
+cmd_way_in() {
+  need_installed
+  if [ -z "$WAY_IN" ]; then
+    way_in_says
+    return
+  fi
+  local before was back
+  before="$(env_get BRAGNAN_PUBLIC_URL)"
+  was="$(env_get BRAGNAN_WAY_IN)"
+  was="${was%-public}"
+  STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
+  [ "$DRY" = 1 ] || ensure_db_image
+  if [ "$WAY_IN" = off ]; then
+    [ -n "$was" ] || { ok "there is no way in to turn off: people reach Bragnan at $before"; return; }
+    back="$(env_get BRAGNAN_WAY_IN_BEFORE)"
+    back="${back:-http://127.0.0.1:$(env_get BRAGNAN_HTTP_PORT)}"
+    step "Closing the way in: Bragnan goes back to $back"
+    confirm "People who use $before cannot reach it any more. Continue?" || [ "$DRY" = 1 ] || die "nothing was changed"
+  else
+    step "A way in without an open port: $WAY_IN"
+    if ! "way_in_$WAY_IN"; then
+      # The one there was before was stopped to sign in again.
+      [ "$was" != tailscale ] || dc up -d way-in-tailscale >/dev/null 2>&1 || true
+      die "Bragnan runs at $before as before"
+    fi
+    if [ "$before" != "https://$WAY_NAME" ]; then
+      say "  The address of Bragnan becomes https://$WAY_NAME. People sign in again there, and passkeys and"
+      say "  sign-in with other accounts (Google, Microsoft…) have to be set up again for it."
+      if ! confirm "Continue?" && [ "$DRY" = 0 ]; then
+        [ -n "$was" ] || way_in_forget "$WAY_IN"
+        die "Bragnan runs at $before as before"
+      fi
+    fi
+  fi
+
+  [ "$DRY" = 1 ] || cp -p "$ENV_FILE" "$ENV_FILE.before-$STAMP"
+  if [ "$WAY_IN" = off ]; then
+    drop_profile "way-in-$was"
+    env_put BRAGNAN_WAY_IN ""
+    env_put BRAGNAN_WAY_IN_BEFORE ""
+    env_put BRAGNAN_PUBLIC_URL "$back"
+    if [ -n "$(env_get BRAGNAN_DOMAIN)" ] && [ "$back" = "https://$(env_get BRAGNAN_DOMAIN)" ]; then add_profile tls; fi
+  else
+    way_in_set
+  fi
+  [ "$DRY" = 0 ] || return 0
+  if ! bring_up "$(pull_policy missing)" 300; then
+    warn "Bragnan does not start this way; going back to $before"
+    cp -p "$ENV_FILE.before-$STAMP" "$ENV_FILE"
+    bring_up missing 300 || true
+    rm -f "$ENV_FILE.before-$STAMP"
+    die "nothing was changed: Bragnan runs at $before as before"
+  fi
+  rm -f "$ENV_FILE.before-$STAMP"
+  if [ -n "$was" ] && [ "$was" != "$WAY_IN" ]; then way_in_forget "$was"; fi
+  if [ "$WAY_IN" = off ]; then
+    ok "Bragnan answers at $back"
+    case "$was" in
+      tailscale) info "it can be removed for good at https://login.tailscale.com/admin/machines" ;;
+      cloudflare) info "the tunnel can be deleted for good at https://dash.cloudflare.com, in Networking, Tunnels" ;;
+    esac
+  else
+    way_in_done
+  fi
+}
+
+# Before a first install writes anything: what nobody could be asked for later.
+way_in_ready() {
+  [ -n "$WAY_IN" ] || return 0
+  can_ask || [ -n "$WAY_KEY_FILE" ] || die "--way-in $WAY_IN needs --key-file without a terminal"
+  [ "$WAY_IN" != cloudflare ] || can_ask || [ -n "$WAY_DOMAIN" ] || die "--way-in cloudflare needs --domain without a terminal"
+}
+
+# On a first install, once its settings are written: a way in that cannot be had leaves a Bragnan that works here.
+way_in() {
+  [ -n "$WAY_IN" ] || return 0
+  step "A way in without an open port: $WAY_IN"
+  [ "$DRY" = 1 ] || ensure_db_image
+  if "way_in_$WAY_IN"; then
+    way_in_set
+  else
+    warn "Bragnan answers on this machine only for now. Afterwards: $DIR/install.sh way-in $WAY_IN"
+    WAY_IN=""
+  fi
 }
 
 # Every container running, and healthy when it has a health check (the worker has none, which
@@ -2180,7 +2546,8 @@ wait_healthy() { # seconds [service...]
     ids="$(dc ps -aq "$@")"
     if [ -n "$ids" ]; then
       # shellcheck disable=SC2086
-      states="$(docker inspect --format '{{.Name}} {{.State.Status}} {{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}}' $ids)"
+      # The way in waits for Tailscale or Cloudflare: when they do not answer, Bragnan runs all the same.
+      states="$(docker inspect --format '{{.Name}} {{.State.Status}} {{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}}' $ids | grep -v -- '-way-in-' || true)"
       bad="$(awk '$2 == "exited" || $2 == "dead" || $3 == "unhealthy" { print substr($1, 2) }' <<<"$states")"
       if [ -n "$bad" ] && [ "$SECONDS" -gt $((deadline - 240)) ]; then
         warn "not starting: $bad"
@@ -2612,12 +2979,26 @@ do_restore() {
 wizard() {
   can_ask || return 0
   installed && return 0
+  # Its own questions come later; it needs no address of this machine.
+  if [ -n "$WAY_IN" ]; then
+    LOCAL_ONLY=1
+    return 0
+  fi
   [ -z "$DOMAIN$URL$TLS" ] || return 0
   step "How people will reach Bragnan"
   say "  With a domain name that points at this server, Bragnan gets an https address and its"
   say "  certificate (Let's Encrypt). Without one, it answers on this machine only: fine to try it."
-  ask "  Domain name (e.g. bragnan.example.org), or Enter for this machine only" ""
+  say "  A server at home, behind a router? Type tailscale (your own devices reach it) or cloudflare"
+  say "  (anyone with its address, on a domain you have there): no port to open."
+  ask "  Domain name (e.g. bragnan.example.org), tailscale, cloudflare, or Enter for this machine only" ""
   local d="${REPLY,,}"
+  case "$d" in
+    tailscale | cloudflare)
+      WAY_IN="$d"
+      LOCAL_ONLY=1
+      return 0
+      ;;
+  esac
   d="${d#https://}"
   d="${d#http://}"
   d="${d%%/*}"
@@ -3070,6 +3451,10 @@ cmd_install() {
   choose_version
   ensure_docker
   if [ "$PROBLEMS" -gt 0 ]; then die "$PROBLEMS problem(s) above: nothing was changed"; fi
+  if [ "$fresh" = 0 ] && [ -n "$DOMAIN$URL$TLS" ] && [ -n "$(env_get BRAGNAN_WAY_IN)" ]; then
+    die "people reach this Bragnan through $(env_get BRAGNAN_WAY_IN): $DIR/install.sh way-in off first"
+  fi
+  way_in_ready
   wizard
   preflight
   preflight_result
@@ -3083,6 +3468,12 @@ cmd_install() {
   place_files
   write_env
   master_key
+  if [ "$fresh" = 1 ]; then
+    way_in
+  elif [ -n "$WAY_IN" ]; then
+    warn "--way-in is for a first install; now: $DIR/install.sh way-in $WAY_IN"
+    WAY_IN=""
+  fi
   manager
   sandbox "$fresh"
   search "$fresh"
@@ -3102,6 +3493,7 @@ cmd_install() {
     return
   fi
   start "$(pull_policy missing)"
+  [ -z "$WAY_IN" ] || way_in_done
   first_admin
   summary
 }
@@ -3241,6 +3633,7 @@ cmd_status() {
   else
     warn "the API is not running: ./install.sh install starts it"
   fi
+  [ -z "$(env_get BRAGNAN_WAY_IN)" ] || way_in_says
 }
 
 cmd_uninstall() {
@@ -3294,8 +3687,177 @@ cmd_host() {
   say "  then deploy again. Bragnan shows the Code sandbox in Administration, Health."
 }
 
+# ---------------------------------------------------------------------------------------------
+# This server runs programs for a Bragnan on another one (docs/operations/sandbox-machines.md, ADR-0209)
+
+MACHINE_CONTAINER=bragnan-sandbox-machine
+MACHINE_PORT=8443
+# Where the container has the token, the certificate and its key.
+MACHINE_INSIDE=/var/lib/bragnan-machine
+
+machine_is_there() { docker container inspect "$MACHINE_CONTAINER" >/dev/null 2>&1; }
+
+machine_remove() {
+  step "Removing the sandbox of this machine"
+  machine_is_there || die "no such container here: $MACHINE_CONTAINER"
+  confirm "Stop it? What runs in it stops too." || [ "$DRY" = 1 ] || die "nothing was changed"
+  # It stops its programs, browsers and workshops first.
+  run docker stop --time 30 "$MACHINE_CONTAINER" >/dev/null
+  run docker rm "$MACHINE_CONTAINER" >/dev/null
+  [ "$DRY" = 1 ] && return
+  ok "stopped, and its container is removed"
+  say ""
+  say "  Remove it in Bragnan too: Administration, Instance, Other machines."
+  say "  What stays here, and how to delete it:"
+  say "    its code             rm -rf $DIR"
+  say "    the images it used   docker image ls | grep bragnan-"
+  local v
+  for v in $(docker volume ls -q --filter "label=bragnan.sandbox=workshop"); do say "    a workshop           docker volume rm $v"; done
+}
+
+machine_address() { # one the other server may reach, as a first answer
+  ask_outside_v4
+  local a
+  a="$(public_v4)"
+  [ -n "$a" ] || a="$(local_addresses | head -n 1)"
+  printf '%s' "$a"
+}
+
+machine_run() { # what every run of its image has
+  docker run --log-driver json-file --log-opt max-size=10m --log-opt max-file=5 --read-only --tmpfs /tmp \
+    --cap-drop ALL --security-opt no-new-privileges:true --memory 256m --pids-limit 128 \
+    -v "$DIR/identity:$MACHINE_INSIDE" -e "BRAGNAN_SANDBOX_MACHINE_DIR=$MACHINE_INSIDE" "$@"
+}
+
+cmd_machine() {
+  [ "$(uname -s)" = Linux ] || die "the sandbox needs Linux"
+  if [ "$MACHINE_ACTION" = remove ]; then
+    docker info >/dev/null 2>&1 || die "Docker does not answer this user: run this as root (sudo)"
+    machine_remove
+    return
+  fi
+  ensure_docker
+  [ "$PROBLEMS" = 0 ] || exit 1
+  [ "$DRY" = 1 ] || docker info >/dev/null 2>&1 || die "Docker does not answer this user: run this as root (sudo)"
+
+  step "The sandbox of this machine"
+  local name="${MACHINE_NAME:-$(env_get NAME)}" address="${MACHINE_ADDRESS:-$(env_get ADDRESS)}" port runtime prefix image code
+  if [ -z "$name" ]; then
+    name="$(hostname 2>/dev/null || echo machine)"
+    ! can_ask || { ask "  What administrators call this machine" "$name"; name="$REPLY"; }
+  fi
+  if [ -z "$address" ]; then
+    can_ask || die "where does the other server reach this machine? Give --address HOST[:PORT]"
+    say "  The server where Bragnan runs has to reach this machine: a public address, or one of a"
+    say "  private network they share, which is better."
+    ask "  Address of this machine" "$(machine_address)"
+    address="$REPLY"
+  fi
+  [[ "$address" =~ ^(\[[0-9A-Fa-f:.]+\]|[A-Za-z0-9.-]+)(:[0-9]{1,5})?$ ]] ||
+    die "--address is a host name or an address, with a port or not: 203.0.113.7, big.example.com:9443, [2001:db8::7]"
+  case "$address" in *]) port="$MACHINE_PORT" ;; *:*) port="${address##*:}" ;; *) port="$MACHINE_PORT" ;; esac
+  machine_is_there || ! port_busy "$port" || die "something else already listens on port $port: give another one, --address HOST:PORT"
+
+  if [ "$NO_GVISOR" = 1 ]; then
+    runtime=runc
+    warn "without gVisor (--no-gvisor), programs share this server's kernel"
+  elif [ "$(env_get RUNTIME)" = runc ] && ! gvisor_ready; then
+    runtime=runc
+    warn "gVisor is not installed: programs share this server's kernel, as chosen before"
+  elif install_gvisor; then
+    runtime=runsc
+    ok "gVisor (runsc) is installed, and a container really started with it"
+  elif [ "$DRY" = 1 ]; then
+    runtime=runsc
+  else
+    warn "gVisor does not work here: $GVISOR_WHY"
+    gvisor_by_hand "$SCRIPT_PATH machine --install-deps"
+    die "the sandbox needs gVisor (or --no-gvisor, which is weaker)"
+  fi
+
+  VERSION_CHOSEN="$VERSION"
+  if [ -z "$VERSION_CHOSEN" ] && ! placeholder "$INSTALLER_VERSION"; then VERSION_CHOSEN="$INSTALLER_VERSION"; fi
+  VERSION_CHOSEN="${VERSION_CHOSEN:-$(env_get VERSION)}"
+  VERSION_CHOSEN="${VERSION_CHOSEN:-latest}"
+  prefix="$IMAGE_PREFIX"
+  [ -n "$prefix" ] || prefix="$(env_get IMAGES)"
+  if [ -z "$prefix" ] && ! placeholder "$IMAGE_PREFIX_DEFAULT"; then prefix="$IMAGE_PREFIX_DEFAULT"; fi
+  image="${SERVER_IMAGE:-$(env_get SERVER_IMAGE)}"
+  [ -n "$prefix$image" ] || die "where are the images? Give --image-prefix ghcr.io/<owner>"
+  prefix="${prefix%/}"
+  image="${image:-$prefix/bragnan-server}"
+
+  run mkdir -p "$DIR" "$DIR/identity"
+  if [ "$DRY" = 0 ]; then
+    chmod 700 "$DIR"
+    [ -f "$ENV_FILE" ] || : >"$ENV_FILE"
+    [ "$SCRIPT_PATH" = "$DIR/install.sh" ] || install -m 700 "$SCRIPT_PATH" "$DIR/install.sh"
+  fi
+  local kept
+  for kept in "NAME=$name" "ADDRESS=$address" "RUNTIME=$runtime" "VERSION=$VERSION_CHOSEN" "IMAGES=$prefix"; do
+    env_put "${kept%%=*}" "${kept#*=}"
+  done
+  [ -z "$SERVER_IMAGE" ] || env_put SERVER_IMAGE "$SERVER_IMAGE"
+  [ -z "$BIND" ] || env_put BIND "$BIND"
+  local at="${BIND:-$(env_get BIND)}"
+  case "$at" in *:*) at="[${at//[\[\]]/}]" ;; esac
+
+  if [ "$(pull_policy always)" = always ]; then
+    run docker pull -q "$image:$VERSION_CHOSEN" >/dev/null || die "the image could not be downloaded; nothing was changed on this machine"
+  fi
+  if [ "$DRY" = 1 ]; then
+    info "would make its code, then start $MACHINE_CONTAINER on port $port, and print the code"
+    return
+  fi
+  helper -v "$DIR/identity:/s" --entrypoint chown "$image:$VERSION_CHOSEN" "$MASTER_KEY_UID:$MASTER_KEY_UID" /s
+  local -a again=()
+  [ "$NEW_CODE" = 0 ] || again=(new)
+  code="$(machine_run --rm --network none "$image:$VERSION_CHOSEN" bragnan-sandbox code "$name" "$address" "${again[@]}")" ||
+    die "its code could not be made"
+
+  if machine_is_there; then
+    # What runs on it ends first: the other server then sends its programs elsewhere.
+    docker stop --time 30 "$MACHINE_CONTAINER" >/dev/null 2>&1 || true
+    docker rm "$MACHINE_CONTAINER" >/dev/null
+  fi
+  machine_run -d --name "$MACHINE_CONTAINER" --restart unless-stopped \
+    -p "${at:+$at:}$port:$MACHINE_PORT" --group-add "$(docker_gid)" \
+    -v "$(docker_socket):/var/run/docker.sock" \
+    -e "BRAGNAN_SANDBOX_RUNTIME=$runtime" \
+    -e "BRAGNAN_SANDBOX_IMAGE=$prefix/bragnan-sandbox-runtime:$VERSION_CHOSEN" \
+    -e "BRAGNAN_SANDBOX_BUILD_IMAGE=$prefix/bragnan-sandbox-build:$VERSION_CHOSEN" \
+    -e "BRAGNAN_SANDBOX_BROWSER_IMAGE=$prefix/bragnan-sandbox-browser:$VERSION_CHOSEN" \
+    -e "BRAGNAN_SANDBOX_WORKSHOP_IMAGE=$prefix/bragnan-sandbox-workshop:$VERSION_CHOSEN" \
+    -e "BRAGNAN_SANDBOX_EGRESS_ALLOW=*" -e BRAGNAN_LOG_FORMAT=json \
+    --health-cmd "bragnan-sandbox check" --health-interval 15s --health-timeout 5s \
+    --health-start-period 120s --health-retries 5 \
+    "$image:$VERSION_CHOSEN" bragnan-sandbox >/dev/null || die "its container did not start"
+
+  local state="" _
+  info "it starts, and downloads its image the first time"
+  for _ in $(seq 1 120); do
+    state="$(docker inspect --format '{{.State.Status}} {{.State.Health.Status}}' "$MACHINE_CONTAINER" 2>/dev/null || true)"
+    case "$state" in "running healthy" | exited* | restarting*) break ;; esac
+    sleep 2
+  done
+  if [ "$state" != "running healthy" ]; then
+    docker logs --tail 5 "$MACHINE_CONTAINER" 2>&1 | sed 's/^/    /' >&2 || true
+    die "the sandbox does not start (${state:-no container}); its log: docker logs $MACHINE_CONTAINER"
+  fi
+  ok "it runs, and starts again with this machine"
+  say ""
+  say "  In Bragnan: Administration, Instance, Other machines, Add a machine. Paste this code, whole:"
+  say ""
+  say "$code"
+  say ""
+  say "  Whoever has it can run programs here: give it to nobody else. This command shows it again."
+  say "  The server of Bragnan has to reach $address on port $port (TCP). Let only that server in:"
+  say "  docs/operations/sandbox-machines.md, The firewall."
+}
+
 case "$CMD" in
   check) cmd_check ;;
+  machine) cmd_machine ;;
   host) cmd_host ;;
   install) cmd_install ;;
   update) cmd_update ;;
@@ -3306,6 +3868,7 @@ case "$CMD" in
   component) cmd_component ;;
   memory) cmd_memory ;;
   main-domain) cmd_main_domain ;;
+  way-in) cmd_way_in ;;
   status) cmd_status ;;
   setup-link) need_installed; setup_link ;;
   uninstall) cmd_uninstall ;;
