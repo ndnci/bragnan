@@ -108,6 +108,7 @@
     "crates/memory/src/lang.rs",
     "examples/apps/*/app/manifest.json",
     "examples/apps/*/manifest.json",
-    "runtimes/python/vendor/**"
+    "runtimes/python/vendor/**",
+    "apps/desktop/src-tauri/vendor/**"
   ]
 }

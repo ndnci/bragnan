@@ -7,7 +7,6 @@ use serde::Serialize;
 use serde_json::Value;
 use tauri::{AppHandle, Manager as _, Url};
 use tauri_plugin_autostart::ManagerExt as _;
-use tauri_plugin_opener::OpenerExt as _;
 
 use crate::desk::{Asked, DESKTOP, Desk, Options, ShortcutState, held, host};
 use crate::leave::{self, Way};
@@ -176,7 +175,7 @@ pub async fn connect(app: AppHandle, address: String) -> Result<(), Trouble> {
     *held(&desk.offered) = None;
     *held(&desk.asked) = Some(asked);
     window::changed(&app);
-    app.opener().open_url(page, None::<&str>).map_err(|_| "browser")
+    open::that_detached(page).map_err(|_| "browser")
 }
 
 /// The code typed by hand, from the page the browser shows.
@@ -277,11 +276,9 @@ pub async fn open(app: AppHandle, id: String) -> Result<(), Trouble> {
 
 /// Opens the page of the guide with the files of the latest version, for whom `update_now` does not work.
 #[tauri::command]
-pub fn update(app: AppHandle) -> Result<(), Trouble> {
+pub fn update() -> Result<(), Trouble> {
     let docs = option_env!("BRAGNAN_DOCS_URL").unwrap_or("https://docs.bragnan.com");
-    app.opener()
-        .open_url(format!("{docs}/guide/desktop#install-it"), None::<&str>)
-        .map_err(|_| "unknown")
+    open::that_detached(format!("{docs}/guide/desktop#install-it")).map_err(|_| "unknown")
 }
 
 /// Disconnects this computer: its session ends on the instance too, when it answers.
