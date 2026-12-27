@@ -19,6 +19,15 @@ its Conventional Commits.
 - **The screens of a service no longer fill the answer.** Only the last one is shown, folded to one line on a phone; those before it are behind
   **Earlier screens**.
 
+### Screens
+- **The search finds your files in every space you can open**, by their words in any order, and one you just sent at once. Until now it looked in
+  your own space only.
+- Sizes of files are written as your language writes them.
+- When something failed, the message beside the sphere no longer goes under the bar at the top.
+- On the phone, once you delete the last request of a conversation, the one before it comes back at the top.
+- The account menu is read correctly by screen readers.
+- A request that nobody wrote any words for, files sent alone for example, no longer shows an empty message.
+
 ## 0.17.0 — 2026-12-27
 
 ### Your requests
@@ -50,15 +59,6 @@ its Conventional Commits.
   its page, with its sliders, tables and charts; nothing they press sends anything, and what the page reads from your own services stays out
   of it unless you choose otherwise. Off until an administrator turns it on in **Administration → Features**.
   ([Apps](https://github.com/ndnci/bragnan/blob/main/docs/guide/features.md#apps-skills-apis-and-mcp))
-
-### Screens
-- **The search finds your files in every space you can open**, by their words in any order, and one you just sent at once. Until now it looked in
-  your own space only.
-- Sizes of files are written as your language writes them.
-- When something failed, the message beside the sphere no longer goes under the bar at the top.
-- On the phone, once you delete the last request of a conversation, the one before it comes back at the top.
-- The account menu is read correctly by screen readers.
-- A request that nobody wrote any words for, files sent alone for example, no longer shows an empty message.
 
 ## 0.16.0 — 2026-12-26
 
