@@ -124,7 +124,7 @@ Chatbox. O que tem é copiado para segurança antes, uma importação pode ser d
 é mantido, encriptado, até o eliminar. O [guia](docs/guide/import-from-another-assistant.md) diz como obter o ficheiro
 de cada um, e o que alguns deles deixam de fora.
 
-<!-- from e51644b03035 -->
+<!-- from b994173df60e -->
 ## O que faz
 
 - **Memória que se vê.** O que aprende é arquivado em tópicos e projetos, com a origem.  
@@ -137,6 +137,7 @@ de cada um, e o que alguns deles deixam de fora.
 - **As notas de uma videochamada.** Dê o link de uma chamada Google Meet, Zoom, Teams ou Jitsi e aprove: um convidado que diz ser uma IA entra, ouve e faz as notas. Nenhum som é guardado. Experimental, e desligado de início.
 - **Vozes distinguidas.** As notas de uma gravação ou chamada podem dizer que voz fala, calculado no seu próprio servidor.
 - **Notas e ficheiros juntos.** As notas nomeiam-se umas às outras e têm comentários, e várias pessoas escrevem no mesmo ficheiro de um espaço partilhado ao mesmo tempo.
+- **Ficheiros que se arrumam sozinhos.** O que o Bragnan faz e o que lhe envia vão cada um para a sua pasta, segundo as suas regras e os seus hábitos. Antes de um ficheiro ser eliminado para sempre, vê onde é usado.
 - **O seu banco e a sua saúde, só de leitura.** Pergunte o que gastou ou como dormiu. O Bragnan não pode pagar nem mover dinheiro, e os dados de saúde não vão para nenhum modelo online a menos que o permita. Experimental, e desligado de início.
 - **Pergunte outra vez, e compare.** Altere uma mensagem que enviou e o Bragnan responde a partir daí, com a primeira versão guardada ao lado. Dê a mesma pergunta a vários modelos e leia as suas respostas lado a lado, com o custo de cada um.
 - **Um intérprete.** Duas pessoas que não partilham uma língua falam cada uma a sua: o Bragnan escreve-o e di-lo na outra, e não se lembra de nada.

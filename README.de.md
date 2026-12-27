@@ -126,7 +126,7 @@ Es liest 24 davon: **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, Gemin
 OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan und  
 Chatbox. Was du hast, wird kurz zuvor gesichert, ein Import kann rückgängig gemacht werden, und Automatisierungen kommen pausiert an. Das ursprüngliche Archiv wird verschlüsselt aufbewahrt, bis du es löschst. Der [Leitfaden](docs/guide/import-from-another-assistant.md) erklärt, wie du die Datei von jedem einzelnen bekommst und was einige davon nicht enthalten.
 
-<!-- from e51644b03035 -->
+<!-- from b994173df60e -->
 ## Was es macht
 
 - **Gedächtnis, das du sehen kannst.** Was es lernt, wird unter Themen und Projekten abgelegt, mit Herkunftsangabe. Du korrigierst es, exportierst es oder lässt es vergessen; der Privatmodus verhindert, dass es lernt.
@@ -138,6 +138,7 @@ Chatbox. Was du hast, wird kurz zuvor gesichert, ein Import kann rückgängig ge
 - **Die Notizen eines Videoanrufs.** Gib den Link eines Google Meet-, Zoom-, Teams- oder Jitsi-Anrufs und gib ihn frei: ein Gast, der sagt, dass er eine KI ist, kommt herein, hört zu und macht die Notizen. Kein Ton wird gespeichert. Experimentell und standardmäßig ausgeschaltet.
 - **Stimmen unterscheiden.** Die Notizen einer Aufnahme oder eines Anrufs können sagen, welche Stimme spricht, berechnet auf deinem eigenen Server.
 - **Notizen und Dateien zusammen.** Notizen nennen sich gegenseitig und tragen Kommentare, und mehrere Personen schreiben gleichzeitig in derselben Datei eines gemeinsamen Arbeitsbereichs.
+- **Dateien, die sich selbst wegräumen.** Was Bragnan erstellt und was du ihm sendest, landet jeweils in einem eigenen Ordner, nach deinen Regeln und Gewohnheiten. Bevor eine Datei endgültig gelöscht wird, siehst du, wo sie verwendet wird.
 - **Deine Bank und deine Gesundheit, nur lesend.** Frage, was du ausgegeben hast oder wie du geschlafen hast. Bragnan kann nicht bezahlen oder Geld bewegen, und Gesundheitsdaten gelangen in kein Online-Modell, es sei denn, du erlaubst es. Experimentell und standardmäßig ausgeschaltet.
 - **Nochmal fragen und vergleichen.** Ändere eine gesendete Nachricht und Bragnan antwortet von dort aus, die erste Version bleibt daneben erhalten. Gib dieselbe Frage mehreren Modellen und lies ihre Antworten nebeneinander, mit den Kosten jedes einzelnen.
 - **Ein Dolmetscher.** Zwei Personen, die keine gemeinsame Sprache teilen, sprechen jeweils ihre eigene: Bragnan schreibt und spricht es in der anderen und behält nichts davon.

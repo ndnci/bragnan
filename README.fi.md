@@ -123,7 +123,7 @@ OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat,
 Chatbox. Nykyinen sisältösi varmuuskopioidaan juuri ennen tuontia, tuonnin voi peruuttaa, ja automaatiot saapuvat pysäytettyinä. Alkuperäinen arkisto säilytetään salattuna, kunnes poistat sen. [Oppaassa](docs/guide/import-from-another-assistant.md) kerrotaan, miten tiedoston saa
 kustakin avustajasta ja mitä jotkut niistä jättävät siitä pois.
 
-<!-- from e51644b03035 -->
+<!-- from b994173df60e -->
 ## Mitä se tekee
 
 - **Muisti, jonka voit nähdä.** Se, mitä se oppii, arkistoidaan aiheiden ja projektien alle, ja siinä näkyy, mistä se tuli. Sinä korjaat sitä, viet sen tai saat sen unohtamaan; yksityinen tila estää sitä oppimasta.
@@ -135,6 +135,7 @@ kustakin avustajasta ja mitä jotkut niistä jättävät siitä pois.
 - **Videopuhelun muistiinpanot.** Anna Google Meet-, Zoom-, Teams- tai Jitsi-puhelun linkki ja hyväksy se: vieras, joka sanoo olevansa tekoäly, tulee sisään, kuuntelee ja tekee muistiinpanot. Ääntä ei tallenneta. Kokeellinen ja oletuksena pois käytöstä.
 - **Äänet eroteltuina.** Tallenteen tai puhelun muistiinpanot voivat kertoa, mikä ääni puhuu, selvitettynä omalla palvelimellasi.
 - **Muistiinpanot ja tiedostot yhdessä.** Muistiinpanot nimeävät toisensa ja kantavat kommentteja, ja useat ihmiset kirjoittavat samaan jaetun tilan tiedostoon samanaikaisesti.
+- **Tiedostot, jotka järjestyvät itsekseen.** Mitä Bragnan tekee ja mitä lähetät sille, menee omiin kansioihinsa sääntöjesi ja tapojesi mukaan. Ennen kuin tiedosto poistetaan pysyvästi, näet, missä sitä käytetään.
 - **Pankkisi ja terveytesi, vain luku.** Kysy, mitä käytit tai miten nukuit. Bragnan ei voi maksaa tai siirtää rahaa, eivätkä terveystiedot mene mihinkään verkossa toimivaan malliin, ellet salli sitä. Kokeellinen ja oletuksena pois käytöstä.
 - **Kysy uudelleen ja vertaa.** Muuta lähettämääsi viestiä, ja Bragnan vastaa siitä eteenpäin, ensimmäinen versio säilytettynä sen rinnalla. Anna sama kysymys useille malleille ja lue niiden vastaukset rinnakkain, kunkin kustannuksineen.
 - **Tulkki.** Kaksi ihmistä, joilla ei ole yhteistä kieltä, puhuvat kumpikin omaansa: Bragnan kirjoittaa ja sanoo sen toisella, eikä muista siitä mitään.

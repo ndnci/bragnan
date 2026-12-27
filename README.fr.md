@@ -124,7 +124,7 @@ Chatbox. Ce que vous avez est sauvegardé juste avant, une importation peut êtr
 est conservée, chiffrée, jusqu’à ce que vous la supprimiez. Le [guide](docs/guide/import-from-another-assistant.md) explique comment obtenir le fichier
 depuis chacun d’eux, et ce que certains omettent.
 
-<!-- from e51644b03035 -->
+<!-- from b994173df60e -->
 ## Ce qu’il fait
 
 - **Une mémoire que vous voyez.** Ce qu’il apprend est classé par sujets et projets, avec la source. Vous le corrigez, l’exportez ou le faites oublier ; le mode privé l’empêche d’apprendre.
@@ -138,6 +138,7 @@ depuis chacun d’eux, et ce que certains omettent.
 - **Des voix distinguées.** Les notes d’un enregistrement ou d’un appel peuvent indiquer quelle voix parle, calculé sur votre propre serveur.
 - **Notes et fichiers ensemble.** Les notes se nomment entre elles et portent des commentaires, et plusieurs personnes écrivent dans le même fichier d’un espace
   partagé en même temps.
+- **Des fichiers qui se rangent tout seuls.** Ce que Bragnan produit et ce que vous lui envoyez vont chacun dans un dossier dédié, selon vos règles et vos habitudes. Avant qu’un fichier ne soit supprimé définitivement, vous voyez où il est utilisé.
 - **Votre banque et votre santé, en lecture seule.** Demandez ce que vous avez dépensé ou comment vous avez dormi. Bragnan ne peut pas payer ni déplacer d’argent, et les données
   de santé ne vont vers aucun modèle en ligne sauf si vous l’autorisez. Expérimental, et désactivé par défaut.
 - **Redemander, et comparer.** Modifiez un message que vous avez envoyé et Bragnan répond à partir de là, la première version conservée à côté. Posez la même question à plusieurs modèles et lisez leurs réponses côte à côte, avec le coût de chacun.

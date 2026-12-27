@@ -134,7 +134,7 @@ OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat,
 Chatbox. Lo que tienes se respalda justo antes, una importación se puede deshacer y las automatizaciones llegan pausadas. El archivo original se conserva cifrado hasta que lo elimines. La [guía](docs/guide/import-from-another-assistant.md) explica cómo obtener el archivo
 de cada uno y qué omiten algunos de ellos.
 
-<!-- from e51644b03035 -->
+<!-- from b994173df60e -->
 ## Lo que hace
 
 - **Recuerdos que puedes ver.** Lo que aprende se archiva bajo temas y proyectos, con su origen.
@@ -152,6 +152,7 @@ de cada uno y qué omiten algunos de ellos.
 - **Las notas de una videollamada.** Dale el enlace de una llamada de Google Meet, Zoom, Teams o Jitsi y apruébala: entra un invitado que dice ser una IA, escucha y toma notas. No se guarda ningún sonido. Experimental, y desactivado al principio.
 - **Voces diferenciadas.** Las notas de una grabación o una llamada pueden decir qué voz habla, calculado en tu propio servidor.
 - **Notas y archivos juntos.** Las notas se nombran entre sí y llevan comentarios, y varias personas escriben en el mismo archivo de un espacio compartido a la vez.
+- **Archivos que se guardan solos.** Lo que Bragnan crea y lo que le envías van cada uno a su propia carpeta, según tus reglas y tus hábitos. Antes de que un archivo se elimine definitivamente, ves dónde se usa.
 - **Tu banco y tu salud, solo lectura.** Pregunta cuánto gastaste o cómo dormiste. Bragnan no puede pagar ni mover dinero, y los datos de salud no van a ningún modelo en línea a menos que lo permitas. Experimental, y desactivado al principio.
 - **Pregunta de nuevo y compara.** Cambia un mensaje que enviaste y Bragnan responde desde ahí, la primera versión guardada al lado. Dale la misma pregunta a varios modelos y lee sus respuestas lado a lado, con lo que costó cada una.
 - **Un intérprete.** Dos personas que no comparten un idioma hablan cada una el suyo: Bragnan lo escribe y lo dice en el otro, y no recuerda nada de ello.
