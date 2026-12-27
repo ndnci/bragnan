@@ -322,5 +322,9 @@
     "turns": "Alle omgangene er brukt opp. Åpne målet for å gi det flere.",
     "failed": "Noe gikk galt, så jeg stoppet der. Åpne målet for å se hva som skjedde, eller for at jeg skal fortsette.",
     "see": "Åpne samtalen for å se resultatet."
+  },
+  "files": {
+    "made_folder": "Laget av Bragnan",
+    "sent_folder": "Sendt i samtaler"
   }
 }

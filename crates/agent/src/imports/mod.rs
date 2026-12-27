@@ -1090,14 +1090,12 @@ async fn attach(
         tokio::fs::write(&path, data).await.map_err(Error::internal)?;
         let staged = staged_of(path).await?;
         let up = Upload {
-            workspace_id: None,
             folder_id: Some(into),
             name: bragnan_files::names::clean(&a.name).unwrap_or_else(|| "image".into()),
-            replace: None,
-            base: None,
             provenance: Some(
                 json!({ "source": "import", "platform": platform.as_str(), "conversation": c.key }),
             ),
+            ..Upload::default()
         };
         match bragnan_files::store_upload(&x.db, &x.stores, scope, &up, &staged, x.limits).await {
             Ok(f) => {
@@ -1522,12 +1520,10 @@ async fn copy_files(
         };
         let staged = staged_of(dir.join(path)).await?;
         let up = Upload {
-            workspace_id: None,
             folder_id: Some(folder),
             name: bragnan_files::names::clean(name).unwrap_or_else(|| "file".into()),
-            replace: None,
-            base: None,
             provenance: Some(json!({ "source": "import", "platform": platform.as_str(), "path": path })),
+            ..Upload::default()
         };
         match bragnan_files::store_upload(&x.db, &x.stores, scope, &up, &staged, x.limits).await {
             Ok(f) => {

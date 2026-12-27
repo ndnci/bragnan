@@ -2209,7 +2209,6 @@
     },
     "created": {
       "title": "Det som skapades",
-      "gone": "Den här filen finns inte längre i Filer.",
       "video": "Video"
     },
     "live": {
@@ -5023,6 +5022,24 @@
     },
     "modifiedOn": "Ändrad {date}",
     "deletedOn": "Raderad {date}",
+    "gone": "Borttagen",
+    "uses": {
+      "in": "Används i: {places}.",
+      "conversations": "{count, plural, one {# konversation} other {# konversationer}}",
+      "rows": "{count, plural, one {# tabellrad} other {# tabellrader}}",
+      "robots": "{count, plural, one {# robot} other {# robotar}}",
+      "left": "I konversationer blir bara namnet och datumet kvar."
+    },
+    "tidy": {
+      "title": "Filer sorteras automatiskt",
+      "about": "Det Bragnan skapar hamnar i en mapp, och det du skickar i konversationer i en annan, i stället för att samlas högst upp i Filer.",
+      "label": "Sortera nya filer",
+      "help": "Dina sorteringsregler gäller först, liksom de mappar du vanligtvis väljer. Du kan byta namn på båda mapparna.",
+      "now": "{count, plural, one {Sortera # tidigare fil} other {Sortera # tidigare filer}}",
+      "confirm": "{count, plural, one {# fil som skapats eller skickats tidigare ligger inte i någon mapp. Sortera in den i de här två mapparna?} other {# filer som skapats eller skickats tidigare ligger inte i någon mapp. Sortera in dem i de här två mapparna?}}",
+      "move": "Sortera",
+      "moved": "{count, plural, one {# fil sorterad} other {# filer sorterade}}"
+    },
     "versionsCount": "{count, plural, one {# version} other {# versioner}}",
     "restore": "Återställ",
     "restoreNamed": "Återställ {name}",
@@ -5121,7 +5138,7 @@
       "intro": "Valfritt. Regler sorterar nya filer som anländer utanför en mapp: uppladdningar och filer från Bragnan, automatiseringar och kopplingar. Den första matchande regeln tillämpas.",
       "newRule": "Ny regel",
       "editRule": "Redigera regel",
-      "empty": "Inga regler än. Filer blir kvar där de anländer.",
+      "empty": "Inga regler än.",
       "needFolder": "Skapa en mapp först: regler sorterar filer in i mappar.",
       "enabled": "Regel ”{name}” på",
       "run": "Sortera befintliga filer",

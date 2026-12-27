@@ -14,6 +14,7 @@ pub mod migrate;
 pub mod names;
 pub mod organize;
 pub mod picture;
+pub mod places;
 pub mod scan;
 pub mod sniff;
 
@@ -455,7 +456,7 @@ pub async fn trash_folder(tx: &mut Tx, id: Uuid) -> Result<(), Error> {
                                  UNION ALL SELECT c.id FROM folders c JOIN tree t ON c.parent_id = t.id WHERE c.deleted_at IS NULL),
               f AS (UPDATE files SET deleted_at = now(), deleted_by = app_user()
                     WHERE folder_id IN (SELECT id FROM tree) AND deleted_at IS NULL)
-         UPDATE folders SET deleted_at = now() WHERE id IN (SELECT id FROM tree)",
+         UPDATE folders SET deleted_at = now(), role = NULL WHERE id IN (SELECT id FROM tree)",
     )
     .bind(id)
     .execute(&mut **tx)
@@ -568,6 +569,9 @@ pub struct Upload {
     pub base: Option<i32>,
     /// `{"source": "upload"}` by default.
     pub provenance: Option<Value>,
+    /// It is sent with a message: without a folder of its own nor a rule, it goes with the others that were
+    /// ([`places`]).
+    pub for_message: bool,
 }
 
 /// The largest text people and the assistant change in place, in bytes; past it, a file is changed
@@ -758,6 +762,9 @@ async fn record(
             if up.folder_id.is_none() {
                 // Opt-in sorting rules of the workspace (S-005): a suggestion, or a move to undo.
                 organize::on_new_file(&mut tx, id).await?;
+                if up.for_message {
+                    places::put(&mut tx, id, places::Place::Sent).await?;
+                }
             }
             id
         }
@@ -938,7 +945,7 @@ pub async fn trash_many(tx: &mut Tx, ids: &[Uuid]) -> Result<u64, Error> {
         folders.sort_unstable();
         folders.dedup();
         let above: Vec<Option<Uuid>> = sqlx::query_scalar(
-            "UPDATE folders d SET deleted_at = now() WHERE d.id = ANY ($1) AND d.deleted_at IS NULL
+            "UPDATE folders d SET deleted_at = now(), role = NULL WHERE d.id = ANY ($1) AND d.deleted_at IS NULL
                AND NOT EXISTS (SELECT 1 FROM files f WHERE f.folder_id = d.id AND f.deleted_at IS NULL)
                AND NOT EXISTS (SELECT 1 FROM folders c WHERE c.parent_id = d.id AND c.deleted_at IS NULL)
              RETURNING d.parent_id",

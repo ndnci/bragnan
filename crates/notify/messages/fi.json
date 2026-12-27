@@ -322,5 +322,9 @@
     "turns": "Kaikki sen vuorot on käytetty. Avaa tavoite antaaksesi sille lisää.",
     "failed": "Jokin meni pieleen, joten pysähdyin siihen. Avaa tavoite nähdäksesi mitä tapahtui tai jatkaakseni.",
     "see": "Avaa sen keskustelu nähdäksesi tuloksen."
+  },
+  "files": {
+    "made_folder": "Bragnanin tekemät",
+    "sent_folder": "Keskusteluissa lähetetyt"
   }
 }

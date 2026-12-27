@@ -215,7 +215,7 @@ pub struct RunDto {
     /// The files sent with it (ids in Files), in the same answer only: what asking again needs.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub attachments: Option<Vec<Uuid>>,
-    /// Those of them the person can still open, as they are shown with what was asked.
+    /// What came with what was asked, as it is shown there: files that were deleted since are told as such.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub files: Option<Vec<SentFileDto>>,
 }
@@ -237,6 +237,12 @@ pub struct SentFileDto {
     /// Read from its bytes: a picture (`image/…`) has a small copy at `/files/{id}/picture`.
     pub mime: String,
     pub size: i64,
+    /// Since when it is in the trash, or was deleted for good.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[schema(format = DateTime)]
+    pub deleted_at: Option<String>,
+    /// It was deleted for good: nothing of it can be opened any more.
+    pub gone: bool,
 }
 
 impl From<runs::SentFile> for SentFileDto {
@@ -246,6 +252,8 @@ impl From<runs::SentFile> for SentFileDto {
             name: f.name,
             mime: f.mime,
             size: f.size,
+            deleted_at: f.deleted_at.map(rfc3339),
+            gone: f.gone,
         }
     }
 }
@@ -489,14 +497,15 @@ pub async fn get(
     let mut tx = state.db.scoped(ctx.scope()).await?;
     let run = runs::get(&mut tx, id).await?;
     let asked = runs::question(&mut tx, &run).await?;
-    let (question, attachments) = asked.map(|m| (m.content, m.attachments)).unzip();
-    let files = match &attachments {
-        Some(ids) if !ids.is_empty() => {
-            let sent = runs::sent_files(&mut tx, ids).await?;
-            Some(sent.into_iter().map(Into::into).collect())
+    let files: Vec<SentFileDto> = match &asked {
+        Some(m) => {
+            let sent = runs::sent_files(&mut tx, m.id).await?;
+            sent.into_iter().map(Into::into).collect()
         }
-        _ => None,
+        None => Vec::new(),
     };
+    let files = (!files.is_empty()).then_some(files);
+    let (question, attachments) = asked.map(|m| (m.content, m.attachments)).unzip();
     tx.commit().await.map_err(bragnan_db::db_err)?;
     let waits = runs::waits(&state.db, ctx.scope(), &run).await?.map(Into::into);
     Ok(Json(RunDto {

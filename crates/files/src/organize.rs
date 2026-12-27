@@ -334,10 +334,12 @@ pub struct Preview {
     pub files: Vec<Match>,
 }
 
-/// Top-level files of a workspace that rules may sort.
+/// Files of a workspace that rules may sort: those at the top level, and those that are in the folders of what
+/// Bragnan makes and is sent only because nothing said better ([`crate::places`]).
 async fn candidates(tx: &mut Tx, ws: Uuid) -> Result<Vec<File>, Error> {
     sqlx::query_as(sqlx::AssertSqlSafe(format!(
-        "SELECT {} FROM files f WHERE f.workspace_id = $1 AND f.folder_id IS NULL AND f.deleted_at IS NULL
+        "SELECT {} FROM files f WHERE f.workspace_id = $1 AND f.deleted_at IS NULL
+           AND (f.folder_id IS NULL OR EXISTS (SELECT 1 FROM folders d WHERE d.id = f.folder_id AND d.role IS NOT NULL))
            AND f.scan_status <> 'infected'
          ORDER BY f.created_at LIMIT 2000",
         crate::FILE_COLUMNS
@@ -461,7 +463,7 @@ pub async fn get_action(tx: &mut Tx, id: Uuid) -> Result<Action, Error> {
 
 /// Moves a file into a folder (numbering its name on a clash) and adds tags. Returns the new name
 /// when it changed, and the tags actually added.
-async fn move_file(
+pub(crate) async fn move_file(
     tx: &mut Tx,
     f: &File,
     target: Option<Uuid>,

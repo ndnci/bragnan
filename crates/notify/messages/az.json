@@ -322,5 +322,9 @@
     "turns": "Bütün növbələri istifadə olunub. Məqsədi açaraq ona daha çox növbə verin.",
     "failed": "Bir şey səhv getdi, ona görə də orada dayandım. Nə baş verdiyini görmək və ya davam etməyimi istəmək üçün məqsədi açın.",
     "see": "Nəticəni görmək üçün onun söhbətini açın."
+  },
+  "files": {
+    "made_folder": "Bragnan yaradıb",
+    "sent_folder": "Söhbətlərdə göndərilib"
   }
 }

@@ -2209,7 +2209,6 @@
     },
     "created": {
       "title": "Lo que se creó",
-      "gone": "Este archivo ya no está en Archivos.",
       "video": "Vídeo"
     },
     "live": {
@@ -5023,6 +5022,24 @@
     },
     "modifiedOn": "Modificado el {date}",
     "deletedOn": "Eliminado el {date}",
+    "gone": "Eliminado",
+    "uses": {
+      "in": "Usado en: {places}.",
+      "conversations": "{count, plural, one {# conversación} other {# conversaciones}}",
+      "rows": "{count, plural, one {# fila de tabla} other {# filas de tabla}}",
+      "robots": "{count, plural, one {# robot} other {# robots}}",
+      "left": "En las conversaciones, solo quedarán el nombre y la fecha."
+    },
+    "tidy": {
+      "title": "Archivos ordenados automáticamente",
+      "about": "Lo que crea Bragnan va a una carpeta, y lo que le envías en las conversaciones, a otra, en lugar de amontonarse en la parte superior de Archivos.",
+      "label": "Ordenar los archivos nuevos",
+      "help": "Tus reglas de orden tienen prioridad, al igual que las carpetas que sueles elegir. Puedes cambiar el nombre de ambas carpetas.",
+      "now": "{count, plural, one {Ordenar # archivo anterior} other {Ordenar # archivos anteriores}}",
+      "confirm": "{count, plural, one {# archivo creado o enviado anteriormente no está en ninguna carpeta. ¿Colocarlo en estas dos carpetas?} other {# archivos creados o enviados anteriormente no están en ninguna carpeta. ¿Colocarlos en estas dos carpetas?}}",
+      "move": "Ordenar",
+      "moved": "{count, plural, one {# archivo ordenado} other {# archivos ordenados}}"
+    },
     "versionsCount": "{count, plural, one {# versión} other {# versiones}}",
     "restore": "Restaurar",
     "restoreNamed": "Restaurar {name}",
@@ -5121,7 +5138,7 @@
       "intro": "Opcional. Las reglas ordenan los archivos nuevos que llegan fuera de cualquier carpeta: tus subidas y los archivos de Bragnan, automatizaciones y conectores. Se aplica la primera regla que coincide.",
       "newRule": "Nueva regla",
       "editRule": "Editar regla",
-      "empty": "Aún no hay reglas. Los archivos se quedan donde llegan.",
+      "empty": "Aún no hay reglas.",
       "needFolder": "Crea primero una carpeta: las reglas mueven archivos a carpetas.",
       "enabled": "Regla «{name}» activa",
       "run": "Ordenar archivos existentes",

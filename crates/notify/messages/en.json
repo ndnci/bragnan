@@ -322,5 +322,9 @@
     "turns": "All its turns are used up. Open the goal to give it more.",
     "failed": "Something went wrong, so I stopped there. Open the goal to see what happened, or to have me go on.",
     "see": "Open its conversation to see the result."
+  },
+  "files": {
+    "made_folder": "Made by Bragnan",
+    "sent_folder": "Sent in conversations"
   }
 }

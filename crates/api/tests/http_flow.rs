@@ -157,7 +157,7 @@ async fn full_web_and_mobile_flow() {
     assert_eq!(b["user"]["theme"], "dark");
     assert_eq!(
         b["user"]["preferences"],
-        json!({ "steps_open": false, "cards_open": true, "cards_hours": 0, "cards_private": true, "hologram": true, "layout": "instance", "layout_phone": "same", "sphere": "layout", "learning": "instance", "topics": "instance", "corrections": true, "corrections_topics": true, "corrections_files": true, "corrections_tasks": true, "corrections_approvals": true, "corrections_notifications": true, "corrections_drafts": true, "corrections_limits": true, "go_on_alone": 0, "tasks_alone": true, "urgent": "all", "together": true, "memory_tidy": "propose", "automation_care": true, "second_opinion": "free", "hide_personal": false, "hidden_words": [], "header": [] })
+        json!({ "steps_open": false, "cards_open": true, "cards_hours": 0, "cards_private": true, "hologram": true, "layout": "instance", "layout_phone": "same", "sphere": "layout", "learning": "instance", "topics": "instance", "corrections": true, "corrections_topics": true, "corrections_files": true, "corrections_tasks": true, "corrections_approvals": true, "corrections_notifications": true, "corrections_drafts": true, "corrections_limits": true, "go_on_alone": 0, "tasks_alone": true, "urgent": "all", "together": true, "memory_tidy": "propose", "automation_care": true, "sort_files": true, "second_opinion": "free", "hide_personal": false, "hidden_words": [], "header": [] })
     );
 
     // The two names, and the whole one from a client that does not know them (ADR-0120).
@@ -275,7 +275,7 @@ async fn full_web_and_mobile_flow() {
         if status == StatusCode::OK {
             assert_eq!(
                 b["user"]["preferences"],
-                json!({ "steps_open": false, "cards_open": false, "cards_hours": 72, "cards_private": true, "hologram": true, "layout": "instance", "layout_phone": "same", "sphere": "layout", "learning": "instance", "topics": "instance", "corrections": true, "corrections_topics": true, "corrections_files": true, "corrections_tasks": true, "corrections_approvals": true, "corrections_notifications": true, "corrections_drafts": true, "corrections_limits": true, "go_on_alone": 0, "tasks_alone": true, "urgent": "all", "together": true, "memory_tidy": "propose", "automation_care": true, "second_opinion": "free", "hide_personal": false, "hidden_words": [], "header": [] })
+                json!({ "steps_open": false, "cards_open": false, "cards_hours": 72, "cards_private": true, "hologram": true, "layout": "instance", "layout_phone": "same", "sphere": "layout", "learning": "instance", "topics": "instance", "corrections": true, "corrections_topics": true, "corrections_files": true, "corrections_tasks": true, "corrections_approvals": true, "corrections_notifications": true, "corrections_drafts": true, "corrections_limits": true, "go_on_alone": 0, "tasks_alone": true, "urgent": "all", "together": true, "memory_tidy": "propose", "automation_care": true, "sort_files": true, "second_opinion": "free", "hide_personal": false, "hidden_words": [], "header": [] })
             );
         } else {
             assert_eq!(b["fields"][0]["field"], "cards_hours", "{b}");
@@ -2179,12 +2179,36 @@ async fn files_upload_download_share_and_storage_admin() {
     let (_, _, u) = call(&app, get("/api/v1/files/usage")).await;
     assert_eq!(u["in_trash"], 37);
     assert_eq!(u["quota"], 10240_i64 * 1024 * 1024);
+    // Before it goes for good: where it is used, alone and with the trash.
+    let nowhere = json!({ "conversations": 0, "rows": 0, "robots": 0 });
+    for uses in [
+        format!("/api/v1/files/{id}/uses"),
+        "/api/v1/files/trash/uses".into(),
+    ] {
+        let (s, _, u) = call(&app, get(&uses)).await;
+        assert_eq!((s, &u), (StatusCode::OK, &nowhere), "{uses}");
+    }
     let (s, _, _) = call(
         &app,
         send("DELETE", &format!("/api/v1/files/{id}/forever"), json!({})),
     )
     .await;
     assert_eq!(s, StatusCode::NO_CONTENT);
+    let (s, _, _) = call(&app, get(&format!("/api/v1/files/{id}/gone"))).await;
+    assert_eq!(s, StatusCode::NOT_FOUND, "no conversation had it");
+
+    // What comes with a message goes to its own folder, and there is nothing older to put away.
+    let (s, _, f) = call(
+        &app,
+        put_bytes("/api/v1/files/upload?name=note.txt&for_message=true", b"note"),
+    )
+    .await;
+    assert_eq!(s, StatusCode::CREATED, "{f}");
+    let (_, _, places) = call(&app, get("/api/v1/files/places")).await;
+    assert_eq!(places["sent"]["id"], f["folder_id"]);
+    assert_eq!((&places["made"], &places["loose"]), (&json!(null), &json!(0)));
+    let (s, _, tidied) = call(&app, send("POST", "/api/v1/files/tidy", json!({}))).await;
+    assert_eq!((s, tidied), (StatusCode::OK, json!({ "files": 0 })));
 
     // Storage backends: the local disk by default; an S3 store must pass a test before use.
     let (s, _, b) = call(&app, get("/api/v1/admin/storage")).await;

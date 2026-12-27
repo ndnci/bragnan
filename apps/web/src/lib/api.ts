@@ -3470,16 +3470,51 @@ export function useRestoreFile() {
   );
 }
 
+/** Files that are no more: the requests that were read say what came with them, and are read again. */
+function useFilesGone<A, R>(fn: (a: A) => Promise<R>) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: fn,
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: ["runs", "request"] });
+      return qc.invalidateQueries({ queryKey: fileKeys.all });
+    },
+  });
+}
+
 export function useDeleteFileForever() {
-  return useFilesMutation((id: string) =>
+  return useFilesGone((id: string) =>
     unwrap(api.DELETE("/api/v1/files/{id}/forever", { params: { path: { id } } })),
   );
 }
 
 export function useEmptyTrash() {
-  return useFilesMutation((workspace_id?: string) =>
+  return useFilesGone((workspace_id?: string) =>
     unwrap(api.POST("/api/v1/files/trash/empty", { params: { query: { workspace_id } } })),
   );
+}
+
+/** What is remembered of a file that was deleted for good (ADR-0228). */
+export function useGoneFile(id: string | undefined) {
+  return useQuery({
+    queryKey: [...fileKeys.all, "gone", id ?? ""] as const,
+    enabled: !!id,
+    retry: false,
+    staleTime: Infinity,
+    queryFn: () => unwrap(api.GET("/api/v1/files/{id}/gone", { params: { path: { id: id ?? "" } } })),
+  });
+}
+
+/** The folders of what Bragnan makes and of what is sent to it, and how many files are in neither. */
+export function useFilePlaces() {
+  return useQuery({
+    queryKey: [...fileKeys.all, "places"] as const,
+    queryFn: () => unwrap(api.GET("/api/v1/files/places")),
+  });
+}
+
+export function useTidyFiles() {
+  return useFilesMutation(() => unwrap(api.POST("/api/v1/files/tidy")));
 }
 
 export function useFileVersions(id: string | null) {

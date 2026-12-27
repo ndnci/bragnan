@@ -322,5 +322,9 @@
     "turns": "Al zijn beurten zijn opgebruikt. Open het doel om er meer aan te geven.",
     "failed": "Er is iets misgegaan, dus ik ben daar gestopt. Open het doel om te zien wat er is gebeurd, of om mij verder te laten gaan.",
     "see": "Open het gesprek om het resultaat te zien."
+  },
+  "files": {
+    "made_folder": "Gemaakt door Bragnan",
+    "sent_folder": "Verzonden in gesprekken"
   }
 }

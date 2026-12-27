@@ -41,6 +41,7 @@ import {
   type FileQuery,
 } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
+import { useBeforeDeleting } from "@/lib/fileUses";
 import { usePanelPage } from "@/lib/scrollMemory";
 import { useUi, usePanelRoute } from "@/lib/store";
 import { type RouteOf } from "@/lib/routes";
@@ -616,6 +617,7 @@ function EmptyTrash({ empty: nothing, workspace }: { empty: boolean; workspace?:
   const t = useTranslations("files");
   const notify = useNotify();
   const empty = useEmptyTrash();
+  const before = useBeforeDeleting();
   return (
     <DisabledReason reason={nothing ? t("trashIsEmpty") : null}>
       <Button
@@ -626,7 +628,8 @@ function EmptyTrash({ empty: nothing, workspace }: { empty: boolean; workspace?:
         disabled={nothing}
         loading={empty.isPending}
         onClick={async () => {
-          if (await confirmAction({ message: t("emptyTrashConfirm"), confirmLabel: t("emptyTrashAction") })) {
+          const message = await before(t("emptyTrashConfirm"), { trash: workspace });
+          if (await confirmAction({ message, confirmLabel: t("emptyTrashAction") })) {
             empty.mutate(workspace, {
               onError: notify.error,
               onSuccess: () => notify.saved(t("trashEmptied")),

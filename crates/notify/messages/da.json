@@ -322,5 +322,9 @@
     "turns": "Alle dets ture er brugt op. Åbn målet for at give det flere.",
     "failed": "Noget gik galt, så jeg stoppede der. Åbn målet for at se hvad der skete, eller for at få mig til at fortsætte.",
     "see": "Åbn dets samtale for at se resultatet."
+  },
+  "files": {
+    "made_folder": "Lavet af Bragnan",
+    "sent_folder": "Sendt i samtaler"
   }
 }

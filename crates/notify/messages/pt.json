@@ -322,5 +322,9 @@
     "turns": "Todos os seus turnos se esgotaram. Abra o objetivo para dar mais.",
     "failed": "Algo deu errado, então parei por aí. Abra o objetivo para ver o que aconteceu, ou para que eu continue.",
     "see": "Abra a sua conversa para ver o resultado."
+  },
+  "files": {
+    "made_folder": "Criados pelo Bragnan",
+    "sent_folder": "Enviados nas conversas"
   }
 }

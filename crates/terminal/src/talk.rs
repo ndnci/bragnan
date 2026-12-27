@@ -180,7 +180,7 @@ pub async fn say(
 ) -> Result<(String, String)> {
     let mut attachments = Vec::new();
     for path in &with.files {
-        let kept = things::send(client, path, None, "").await?;
+        let kept = things::send(client, path, None, "&for_message=true").await?;
         attachments.push(kept["id"].clone());
     }
     let mut body = json!({

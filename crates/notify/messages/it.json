@@ -322,5 +322,9 @@
     "turns": "Tutti i suoi turni sono esauriti. Apri l'obiettivo per dargliene altri.",
     "failed": "Qualcosa è andato storto, quindi mi sono fermato lì. Apri l'obiettivo per vedere cosa è successo, o per farmi continuare.",
     "see": "Apri la sua conversazione per vedere il risultato."
+  },
+  "files": {
+    "made_folder": "Creati da Bragnan",
+    "sent_folder": "Inviati nelle conversazioni"
   }
 }

@@ -3644,6 +3644,29 @@ test("composer: attached files go to Files and the agent receives them", async (
   await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible();
   await page.mouse.move(0, 0);
   await page.screenshot({ path: "e2e/.results/composer-attachment.png" });
+
+  // It went with what is sent. Deleted for good, where it is used is said first, and the message keeps its name.
+  await openMenuItem("Files");
+  const dialog = page.getByRole("dialog");
+  const list = dialog.getByRole("list", { name: "Files" });
+  await list.getByRole("button", { name: "Sent in conversations", exact: true }).click();
+  await list.getByRole("button", { name: "Move brief.txt to the trash" }).click();
+  await dialog
+    .locator("label")
+    .filter({ hasText: /^Trash$/ })
+    .click();
+  await list.getByRole("button", { name: "Delete brief.txt for good" }).click();
+  const sure = page.getByRole("dialog").filter({ hasText: "This cannot be undone." });
+  await expect(sure).toContainText("Used in: 1 conversation.");
+  await sure.getByRole("button", { name: "Delete for good" }).click();
+  await expect(list.getByRole("button", { name: "Delete brief.txt for good" })).toHaveCount(0);
+  await dialog
+    .locator("label")
+    .filter({ hasText: /^All files$/ })
+    .click();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(page.getByLabel("Attached files").getByTestId("gone-file")).toContainText(/brief\.txt\s*Deleted/);
 });
 
 /** A paste event carrying what the clipboard holds, as the browser makes one. */

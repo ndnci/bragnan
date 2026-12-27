@@ -2209,7 +2209,6 @@
     },
     "created": {
       "title": "Cosa è stato creato",
-      "gone": "Questo file non è più in File.",
       "video": "Video"
     },
     "live": {
@@ -5023,6 +5022,24 @@
     },
     "modifiedOn": "Modificato il {date}",
     "deletedOn": "Eliminato il {date}",
+    "gone": "Eliminato",
+    "uses": {
+      "in": "Usato in: {places}.",
+      "conversations": "{count, plural, one {# conversazione} other {# conversazioni}}",
+      "rows": "{count, plural, one {# riga di tabella} other {# righe di tabella}}",
+      "robots": "{count, plural, one {# robot} other {# robot}}",
+      "left": "Nelle conversazioni rimarranno solo il nome e la data."
+    },
+    "tidy": {
+      "title": "File riordinati automaticamente",
+      "about": "Quello che Bragnan crea va in una cartella e quello che gli invii nelle conversazioni in un’altra, invece di accumularsi in cima a File.",
+      "label": "Riordina i nuovi file",
+      "help": "Le tue regole di riordino hanno la precedenza, così come le cartelle che scegli di solito. Puoi rinominare entrambe le cartelle.",
+      "now": "{count, plural, one {Riordina # file precedente} other {Riordina # file precedenti}}",
+      "confirm": "{count, plural, one {# file creato o inviato in precedenza non è in nessuna cartella. Metterlo in queste due cartelle?} other {# file creati o inviati in precedenza non sono in nessuna cartella. Metterli in queste due cartelle?}}",
+      "move": "Riordina",
+      "moved": "{count, plural, one {# file riordinato} other {# file riordinati}}"
+    },
     "versionsCount": "{count, plural, one {# versione} other {# versioni}}",
     "restore": "Ripristina",
     "restoreNamed": "Ripristina {name}",
@@ -5121,7 +5138,7 @@
       "intro": "Facoltativo. Le regole riordinano i nuovi file che arrivano fuori da ogni cartella: i tuoi caricamenti e i file di Bragnan, delle automazioni e dei connettori. Si applica la prima regola che corrisponde.",
       "newRule": "Nuova regola",
       "editRule": "Modifica regola",
-      "empty": "Nessuna regola. I file restano dove arrivano.",
+      "empty": "Ancora nessuna regola.",
       "needFolder": "Crea prima una cartella: le regole spostano i file nelle cartelle.",
       "enabled": "Regola «{name}» attiva",
       "run": "Riordina i file esistenti",

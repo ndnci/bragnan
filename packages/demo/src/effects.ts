@@ -775,7 +775,15 @@ export const EFFECTS: Record<string, Effect> = {
     return before ? saveText(s, params.id!, text(before.body)) : REFUSED;
   },
   "DELETE /api/v1/files/{id}/forever": (s, w) => {
-    if (!s.drop(w.params.id!)) return REFUSED;
+    const id = w.params.id!;
+    const was = s.drop(id);
+    if (!was) return REFUSED;
+    // What a conversation says in its place.
+    s.entries.set(`GET ${V1}/files/${id}/gone`, {
+      status: 200,
+      type: "application/json",
+      body: { id, name: was.name, mime: was.mime, deleted_at: was.deleted_at ?? s.now() },
+    });
     countStorage(s);
     return undefined;
   },
@@ -783,6 +791,12 @@ export const EFFECTS: Record<string, Effect> = {
   // A rule sorts what is at the top: the files of the demo are in folders already.
   "POST /api/v1/files/rules/preview": () => ({ files: [], total: 0 }),
   "POST /api/v1/files/rules/{id}/run": () => ({ moved: 0, suggested: 0 }),
+  "POST /api/v1/files/tidy": (s) => {
+    const places = s.object(`${V1}/files/places`);
+    const files = Number(places?.loose ?? 0);
+    if (places) places.loose = 0;
+    return { files };
+  },
   "POST /api/v1/files/trash/empty": (s) => {
     let files = 0;
     for (const k of s.keysOf(`${V1}/files`)) {

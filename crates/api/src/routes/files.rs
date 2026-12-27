@@ -25,6 +25,7 @@ use bragnan_files::{
     organize::{
         self, Action as OrganizeAction, ActionQuery, Preview as RulePreview, Rule, RuleInput, Run as RuleRun,
     },
+    places::{self, Gone, Places, Uses},
     sniff,
 };
 use serde::{Deserialize, Serialize};
@@ -212,6 +213,74 @@ pub async fn empty_trash(
     Ok(Json(EmptiedTrash { files: n }))
 }
 
+/// Where a file is used: what to say before it is deleted for good.
+#[utoipa::path(get, operation_id = "getFileUses", path = "/api/v1/files/{id}/uses", tag = "files",
+    params(("id" = Uuid, Path)), responses((status = 200, body = Uses), (status = 404, body = Problem)))]
+pub async fn uses(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<Json<Uses>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let u = places::uses(&mut tx, id).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(u))
+}
+
+/// The same for everything in the trash.
+#[utoipa::path(get, operation_id = "getTrashUses", path = "/api/v1/files/trash/uses", tag = "files",
+    params(WorkspaceParam), responses((status = 200, body = Uses)))]
+pub async fn trash_uses(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Query(q): Query<WorkspaceParam>,
+) -> ApiResult<Json<Uses>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let u = places::trash_uses(&mut tx, q.workspace_id).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(u))
+}
+
+/// What the caller's conversations remember of a file that was deleted for good.
+#[utoipa::path(get, operation_id = "getGoneFile", path = "/api/v1/files/{id}/gone", tag = "files",
+    params(("id" = Uuid, Path)), responses((status = 200, body = Gone), (status = 404, body = Problem)))]
+pub async fn gone(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<Json<Gone>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let g = places::gone(&mut tx, id).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(g))
+}
+
+/// The folders of what the assistant makes and of what is sent to it, in the caller's own space.
+#[utoipa::path(get, operation_id = "getFilePlaces", path = "/api/v1/files/places", tag = "files",
+    responses((status = 200, body = Places)))]
+pub async fn file_places(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResult<Json<Places>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let p = places::places(&mut tx).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(p))
+}
+
+#[derive(Serialize, ToSchema)]
+pub struct TidiedFiles {
+    /// Files that moved.
+    pub files: u64,
+}
+
+/// Puts away the files made or sent earlier that are in no folder (2,000 at a time).
+#[utoipa::path(post, operation_id = "tidyFiles", path = "/api/v1/files/tidy", tag = "files",
+    responses((status = 200, body = TidiedFiles)))]
+pub async fn tidy(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResult<Json<TidiedFiles>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let files = places::tidy(&mut tx).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(TidiedFiles { files }))
+}
+
 #[utoipa::path(get, operation_id = "listFileVersions", path = "/api/v1/files/{id}/versions", tag = "files",
     params(("id" = Uuid, Path)), responses((status = 200, body = [Version])))]
 pub async fn versions(
@@ -354,6 +423,10 @@ pub struct UploadParams {
     /// With `replace`: the version the new one was written from. When the file has another one by
     /// now, nothing is saved and the answer is 409, with the code `changed`.
     pub base: Option<i32>,
+    /// It is sent with a message: with no folder, it goes with the others that were, unless the person's rules or
+    /// their choice say otherwise.
+    #[serde(default)]
+    pub for_message: bool,
 }
 
 /// Uploads a file as the raw request body (at most `BRAGNAN_MAX_UPLOAD_MB`).
@@ -388,6 +461,7 @@ pub async fn upload(
         replace: q.replace,
         base: q.base,
         provenance: None,
+        for_message: q.for_message,
     };
     let r = files::store_upload(&state.db, &state.files, ctx.scope(), &up, &staged, limits(&state)).await;
     staged.discard().await;

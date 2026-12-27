@@ -821,18 +821,29 @@ pub struct SentFile {
     pub name: String,
     pub mime: String,
     pub size: i64,
+    /// Since when it is in the trash, or was deleted for good.
+    pub deleted_at: Option<OffsetDateTime>,
+    /// It was deleted for good: only its name is left (ADR-0228).
+    pub gone: bool,
 }
 
-/// These files, in this order: those the person can still open.
-pub async fn sent_files(tx: &mut Tx, ids: &[Uuid]) -> Result<Vec<SentFile>, Error> {
+/// The files that came with a message, in its order: those the person can open, and what is remembered of those that
+/// are no more.
+pub async fn sent_files(tx: &mut Tx, message: Uuid) -> Result<Vec<SentFile>, Error> {
     sqlx::query_as(
-        "SELECT f.id, f.name, v.mime, v.size
-         FROM unnest($1::uuid[]) WITH ORDINALITY AS asked (id, place)
-         JOIN files f ON f.id = asked.id AND f.deleted_at IS NULL AND f.scan_status <> 'infected'
-         JOIN file_versions v ON v.file_id = f.id AND v.version = f.current_version
-         ORDER BY asked.place",
+        "SELECT id, name, mime, size, deleted_at, gone FROM (
+             SELECT f.id, f.name, v.mime, v.size, f.deleted_at, false AS gone, a.position
+             FROM message_attachments a
+             JOIN files f ON f.id = a.file_id AND f.scan_status <> 'infected'
+             JOIN file_versions v ON v.file_id = f.id AND v.version = f.current_version
+             WHERE a.message_id = $1
+             UNION ALL
+             SELECT g.file_id, g.name, g.mime, 0, g.deleted_at, true, g.position
+             FROM run_files_gone g JOIN messages m ON m.run_id = g.run_id
+             WHERE m.id = $1 AND g.position IS NOT NULL AND NOT EXISTS (SELECT 1 FROM files f WHERE f.id = g.file_id)
+         ) x ORDER BY position",
     )
-    .bind(ids)
+    .bind(message)
     .fetch_all(&mut **tx)
     .await
     .map_err(db_err)

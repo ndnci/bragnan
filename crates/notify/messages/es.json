@@ -322,5 +322,9 @@
     "turns": "Todos sus turnos se han agotado. Abre el objetivo para darle más.",
     "failed": "Algo salió mal, así que me detuve allí. Abre el objetivo para ver qué pasó, o para que continúe.",
     "see": "Abre su conversación para ver el resultado."
+  },
+  "files": {
+    "made_folder": "Creados por Bragnan",
+    "sent_folder": "Enviados en las conversaciones"
   }
 }

@@ -93,6 +93,30 @@
 }
 
 /* What was sent with a request, under its words. */
+/* What is left of a file that was deleted, where it was. */
+.gone-file {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 6px;
+  max-width: 100%;
+  padding: 4px 8px;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: start;
+}
+.gone-file svg {
+  flex-shrink: 0;
+}
+.gone-file-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.gone-file-day {
+  font-size: 11px;
+}
 .sent-files {
   display: flex;
   flex-wrap: wrap;

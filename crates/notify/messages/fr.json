@@ -322,5 +322,9 @@
     "turns": "Tous ses tours sont épuisés. Ouvrez l’objectif pour lui en donner plus.",
     "failed": "Quelque chose s’est mal passé, donc je me suis arrêté là. Ouvrez l’objectif pour voir ce qui s’est passé, ou pour que je continue.",
     "see": "Ouvrez sa conversation pour voir le résultat."
+  },
+  "files": {
+    "made_folder": "Créés par Bragnan",
+    "sent_folder": "Envoyés dans les conversations"
   }
 }

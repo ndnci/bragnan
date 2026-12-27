@@ -322,5 +322,9 @@
     "turns": "Alle Runden sind aufgebraucht. Öffne das Ziel, um ihm mehr zu geben.",
     "failed": "Etwas ist schiefgelaufen, also habe ich dort angehalten. Öffne das Ziel, um zu sehen, was passiert ist, oder um mich fortfahren zu lassen.",
     "see": "Öffne die Unterhaltung, um das Ergebnis zu sehen."
+  },
+  "files": {
+    "made_folder": "Von Bragnan erstellt",
+    "sent_folder": "In Unterhaltungen gesendet"
   }
 }

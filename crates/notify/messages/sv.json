@@ -322,5 +322,9 @@
     "turns": "Alla dess omgångar är förbrukade. Öppna målet för att ge det fler.",
     "failed": "Något gick fel, så jag stannade där. Öppna målet för att se vad som hände, eller för att låta mig fortsätta.",
     "see": "Öppna dess konversation för att se resultatet."
+  },
+  "files": {
+    "made_folder": "Skapade av Bragnan",
+    "sent_folder": "Skickade i samtal"
   }
 }

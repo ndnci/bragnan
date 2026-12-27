@@ -2209,7 +2209,6 @@
     },
     "created": {
       "title": "Wat er is gemaakt",
-      "gone": "Dit bestand staat niet meer in Bestanden.",
       "video": "Video"
     },
     "live": {
@@ -5023,6 +5022,24 @@
     },
     "modifiedOn": "Gewijzigd op {date}",
     "deletedOn": "Verwijderd op {date}",
+    "gone": "Verwijderd",
+    "uses": {
+      "in": "Gebruikt in: {places}.",
+      "conversations": "{count, plural, one {# gesprek} other {# gesprekken}}",
+      "rows": "{count, plural, one {# tabelrij} other {# tabelrijen}}",
+      "robots": "{count, plural, one {# robot} other {# robots}}",
+      "left": "In gesprekken blijven alleen de naam en de datum over."
+    },
+    "tidy": {
+      "title": "Bestanden automatisch opbergen",
+      "about": "Wat Bragnan maakt, gaat naar de ene map, en wat je in gesprekken verstuurt naar de andere, in plaats van zich bovenaan Bestanden op te stapelen.",
+      "label": "Nieuwe bestanden opbergen",
+      "help": "Je sorteerregels gaan voor, net als de mappen die je gewoonlijk kiest. Je kunt beide mappen hernoemen.",
+      "now": "{count, plural, one {# eerder bestand opbergen} other {# eerdere bestanden opbergen}}",
+      "confirm": "{count, plural, one {# eerder gemaakt of verstuurd bestand zit in geen enkele map. In deze twee mappen opbergen?} other {# eerder gemaakte of verstuurde bestanden zitten in geen enkele map. In deze twee mappen opbergen?}}",
+      "move": "Opbergen",
+      "moved": "{count, plural, one {# bestand opgeborgen} other {# bestanden opgeborgen}}"
+    },
     "versionsCount": "{count, plural, one {# versie} other {# versies}}",
     "restore": "Herstellen",
     "restoreNamed": "Herstel {name}",
@@ -5121,7 +5138,7 @@
       "intro": "Optioneel. Regels sorteren nieuwe bestanden die buiten een map aankomen: uploads, en bestanden van Bragnan, automatiseringen en connectoren. De eerste overeenkomende regel wordt toegepast.",
       "newRule": "Nieuwe regel",
       "editRule": "Regel bewerken",
-      "empty": "Nog geen regels. Bestanden blijven waar ze aankomen.",
+      "empty": "Nog geen regels.",
       "needFolder": "Maak eerst een map: regels sorteren bestanden in mappen.",
       "enabled": "Regel “{name}” aan",
       "run": "Bestaande bestanden sorteren",

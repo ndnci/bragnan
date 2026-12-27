@@ -322,5 +322,9 @@
     "turns": "Tüm adımları tükendi. Hedefe daha fazla adım eklemek için açın.",
     "failed": "Bir şeyler ters gitti, bu yüzden orada durdum. Ne olduğunu görmek veya devam etmemi sağlamak için hedefi açın.",
     "see": "Sonucu görmek için konuşmasını açın."
+  },
+  "files": {
+    "made_folder": "Bragnan’ın oluşturdukları",
+    "sent_folder": "Sohbetlerde gönderilenler"
   }
 }

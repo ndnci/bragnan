@@ -1123,7 +1123,10 @@ pub fn router(state: AppState) -> Router {
         .route("/files/rules/{id}/run", post(routes::files::run_rule))
         .route("/files/sorting", get(routes::files::list_sorting))
         .route("/files/sorting/{id}", post(routes::files::decide_sorting))
+        .route("/files/places", get(routes::files::file_places))
+        .route("/files/tidy", post(routes::files::tidy))
         .route("/files/trash/empty", post(routes::files::empty_trash))
+        .route("/files/trash/uses", get(routes::files::trash_uses))
         .route("/files/links/{id}", delete(routes::files::revoke_link))
         .route("/files/signed/{id}", get(routes::files::signed))
         .route(
@@ -1140,6 +1143,8 @@ pub fn router(state: AppState) -> Router {
             axum::routing::put(routes::files::set_favorite),
         )
         .route("/files/{id}/restore", post(routes::files::restore))
+        .route("/files/{id}/uses", get(routes::files::uses))
+        .route("/files/{id}/gone", get(routes::files::gone))
         .route("/files/{id}/forever", delete(routes::files::delete_forever))
         .route("/files/{id}/versions", get(routes::files::versions))
         .route(

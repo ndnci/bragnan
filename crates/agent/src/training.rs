@@ -1051,7 +1051,12 @@ impl Desk<'_> {
         let stored = files::store_upload(self.db, self.stores, self.scope, &up, &staged, self.limits).await;
         staged.discard().await;
         match stored {
-            Ok(f) => Ok(Ok(f.id)),
+            Ok(f) => {
+                let mut tx = self.tx().await?;
+                files::places::put(&mut tx, f.id, files::places::Place::Made).await?;
+                tx.commit().await.map_err(db_err)?;
+                Ok(Ok(f.id))
+            }
             // The person's quota.
             Err(e)
                 if matches!(

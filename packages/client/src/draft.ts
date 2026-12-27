@@ -124,6 +124,11 @@ export function addFiles<F extends FileLike>(
   return next;
 }
 
+/** Those of a message already sent that can be sent again: what is in the trash or deleted cannot. */
+export const stillThere = <F extends SentFile & { deleted_at?: string | null }>(
+  files: readonly F[] | null | undefined,
+): F[] => (files ?? []).filter((f) => !f.deleted_at);
+
 /** The files of a message that is being changed: they are in Files, only what they are is known here. */
 export function sentDraft<F extends FileLike>(
   files: readonly SentFile[],

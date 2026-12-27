@@ -2209,7 +2209,6 @@
     },
     "created": {
       "title": "Oluşturulanlar",
-      "gone": "Bu dosya artık Dosyalar'da değil.",
       "video": "Video"
     },
     "live": {
@@ -5023,6 +5022,24 @@
     },
     "modifiedOn": "{date} tarihinde değiştirildi",
     "deletedOn": "{date} tarihinde silindi",
+    "gone": "Silindi",
+    "uses": {
+      "in": "Kullanıldığı yerler: {places}.",
+      "conversations": "{count, plural, one {# konuşma} other {# konuşma}}",
+      "rows": "{count, plural, one {# tablo satırı} other {# tablo satırı}}",
+      "robots": "{count, plural, one {# robot} other {# robot}}",
+      "left": "Konuşmalarda yalnızca ad ve tarih kalacak."
+    },
+    "tidy": {
+      "title": "Dosyaların otomatik düzenlenmesi",
+      "about": "Bragnan’ın oluşturdukları bir klasöre, konuşmalarda ona gönderdikleriniz başka bir klasöre gider; böylece Dosyalar’ın en üstünde birikmezler.",
+      "label": "Yeni dosyaları düzenle",
+      "help": "Sıralama kurallarınız ve genellikle seçtiğiniz klasörler önceliklidir. Her iki klasörü de yeniden adlandırabilirsiniz.",
+      "now": "{count, plural, one {# önceki dosyayı düzenle} other {# önceki dosyayı düzenle}}",
+      "confirm": "{count, plural, one {Daha önce oluşturulan veya gönderilen # dosya hiçbir klasörde değil. Bu iki klasöre yerleştirilsin mi?} other {Daha önce oluşturulan veya gönderilen # dosya hiçbir klasörde değil. Bu iki klasöre yerleştirilsin mi?}}",
+      "move": "Düzenle",
+      "moved": "{count, plural, one {# dosya düzenlendi} other {# dosya düzenlendi}}"
+    },
     "versionsCount": "{count, plural, one {# sürüm} other {# sürüm}}",
     "restore": "Geri yükle",
     "restoreNamed": "{name} dosyasını geri yükle",
@@ -5121,7 +5138,7 @@
       "intro": "İsteğe bağlı. Kurallar, herhangi bir klasörün dışına gelen yeni dosyaları sıralar: yüklemeler, Bragnan'dan gelen dosyalar, otomasyonlar ve bağlayıcılar. Eşleşen ilk kural uygulanır.",
       "newRule": "Yeni kural",
       "editRule": "Kuralı düzenle",
-      "empty": "Henüz kural yok. Dosyalar geldikleri yerde kalır.",
+      "empty": "Henüz kural yok.",
       "needFolder": "Önce bir klasör oluşturun: kurallar dosyaları klasörlere sıralar.",
       "enabled": "“{name}” kuralı açık",
       "run": "Mevcut dosyaları sırala",

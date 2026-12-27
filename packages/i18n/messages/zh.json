@@ -2209,7 +2209,6 @@
     },
     "created": {
       "title": "已创建的内容",
-      "gone": "此文件已不在“文件”中。",
       "video": "视频"
     },
     "live": {
@@ -5023,6 +5022,24 @@
     },
     "modifiedOn": "修改于 {date}",
     "deletedOn": "删除于 {date}",
+    "gone": "已删除",
+    "uses": {
+      "in": "用于：{places}。",
+      "conversations": "{count, plural, one {# 个对话} other {# 个对话}}",
+      "rows": "{count, plural, one {# 个表格行} other {# 个表格行}}",
+      "robots": "{count, plural, one {# 个机器人} other {# 个机器人}}",
+      "left": "对话中将只保留名称和日期。"
+    },
+    "tidy": {
+      "title": "自动整理文件",
+      "about": "Bragnan 创建的内容会放入一个文件夹，您在对话中发送的内容会放入另一个文件夹，不会堆积在“文件”的顶层。",
+      "label": "整理新文件",
+      "help": "您的排序规则和您通常选择的文件夹优先。这两个文件夹都可以重命名。",
+      "now": "{count, plural, one {整理 # 个以前的文件} other {整理 # 个以前的文件}}",
+      "confirm": "{count, plural, one {有 # 个以前创建或发送的文件不在任何文件夹中。要整理到这两个文件夹吗？} other {有 # 个以前创建或发送的文件不在任何文件夹中。要整理到这两个文件夹吗？}}",
+      "move": "整理",
+      "moved": "{count, plural, one {已整理 # 个文件} other {已整理 # 个文件}}"
+    },
     "versionsCount": "{count, plural, one {# 个版本} other {# 个版本}}",
     "restore": "恢复",
     "restoreNamed": "恢复 {name}",
@@ -5121,7 +5138,7 @@
       "intro": "可选。规则用于归类到达文件夹外的新文件：上传的文件，以及来自 Bragnan、自动化和连接器的文件。第一个匹配的规则生效。",
       "newRule": "新建规则",
       "editRule": "编辑规则",
-      "empty": "暂无规则。文件将保留在它们到达的位置。",
+      "empty": "暂无规则。",
       "needFolder": "请先创建一个文件夹：规则将文件归类到文件夹中。",
       "enabled": "规则“{name}”已启用",
       "run": "归类现有文件",
