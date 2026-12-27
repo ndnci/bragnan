@@ -83,10 +83,13 @@ api() { # method path [body] [type]
     ${3:+--data-binary "$3"} "$url/api/v1$2"
 }
 says() { grep -qF "$1" <<<"$2"; } # words, text
-# How many rows each table has, but for those that empty themselves.
+# Emptied by the server itself, at any moment: work that is over, sign-ins that ended (a used setup token), what was held for
+# a request, the marks of a server that suffered. None holds anything of a person.
+own="'jobs', 'maintenance', 'bootstrap_tokens', 'budget_reservations', 'oauth_attempts', 'host_strain', 'tries', 'trace_cursor'"
+# How many rows each table has, but for those.
 rows() {
   psql "SELECT format('SELECT %L, count(*) FROM %I;', tablename, tablename) FROM pg_tables
-        WHERE schemaname = 'public' AND tablename NOT IN ('jobs', 'maintenance') ORDER BY 1" |
+        WHERE schemaname = 'public' AND tablename NOT IN ($own) ORDER BY 1" |
     compose exec -T postgres psql -U postgres -d bragnan -tAq -F ' '
 }
 version_running() { api GET /instance/state | field version; }
@@ -133,6 +136,8 @@ update_to() { # version
   local folder="$tmp/release/bragnan-deploy-$1"
   mkdir -p "$folder"
   cp -R deploy/compose/compose.yml deploy/compose/Caddyfile deploy/compose/initdb deploy/install/install.sh "$folder/"
+  # The one that fails also has a service that the version before does not know.
+  [ "$1" != "$broken" ] || sed -i "s|^services:\$|&\n  added:\n    image: $SERVER_IMAGE:$TAG\n    command: [\"sleep\", \"infinity\"]\n    restart: unless-stopped\n    healthcheck: { disable: true }|" "$folder/compose.yml"
   tar -C "$tmp/release" -czf "$folder.tar.gz" "bragnan-deploy-$1"
   "$dir/install.sh" update --bundle "$folder.tar.gz" --sha256 "$(sha256sum "$folder.tar.gz" | cut -d' ' -f1)" --version "$1" \
     --server-image "$SERVER_IMAGE" --web-image "$WEB_IMAGE" --pull missing --yes >"$log" 2>&1
@@ -146,6 +151,7 @@ docker tag "$manager_image:$TAG" "$manager_here:$broken"
 if update_to "$broken"; then die "FAILED: an update to a version that does not start is said to have worked"; fi
 check "it says that $FROM runs again" grep -q "$broken did not start here, so $FROM runs again with your data" "$log"
 check "the database had changed, and was put back" grep -q "the database as the new version left it is kept as" "$log"
+check "the service that only the newer version had is gone" test -z "$(docker ps -aq --filter "label=com.docker.compose.project=$project" --filter label=com.docker.compose.service=added)"
 check "the settings are those of before" test "$(sha256sum <"$dir/.env")" = "$env_before"
 check "the database is the one of $FROM" test "$(psql "SELECT count(*) FROM _sqlx_migrations")" = "$migrations"
 is_all_there

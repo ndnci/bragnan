@@ -2805,6 +2805,15 @@ abort_restore() { # new-database reason: undo, restart, stop
   die "$2; the current data was not touched and Bragnan is restarted"
 }
 
+# Everything but the database, whatever its state: a service that fails and is started again is "restarting", not
+# "running", and it would change the database that was just put back. By container, as a version that adds a service
+# leaves one that the files of the version before do not name, and Compose refuses to stop it.
+stop_all_but_postgres() {
+  local -a ids=()
+  mapfile -t ids < <(dc ps -aq | grep -vxF "$(dc ps -aq postgres)" || true)
+  [ "${#ids[@]}" -eq 0 ] || docker stop "${ids[@]}" >/dev/null
+}
+
 # Puts a dump in place of the database, which is kept under another name. Sets ts and aside.
 restore_database() { # dump file
   local dump="$1" dbname
@@ -2813,9 +2822,7 @@ restore_database() { # dump file
   aside="bragnan_before_restore_${ts,,}"
 
   step "Restoring the database"
-  local -a services=()
-  mapfile -t services < <(dc ps --services --status running | grep -vx postgres || true)
-  [ "${#services[@]}" -eq 0 ] || dc stop "${services[@]}" >/dev/null
+  stop_all_but_postgres
   dc up -d postgres >/dev/null
   wait_healthy 300 postgres || die "the database does not start"
   local psql=(dc exec -T postgres psql -v ON_ERROR_STOP=1 -U postgres -d postgres -q)
@@ -2850,9 +2857,7 @@ undo_restore() { # files-volume copy-of-it
   dc logs --no-color --tail 300 >"$DIR/restore-failed-$ts.log" 2>&1 || true
   chmod 600 "$DIR/restore-failed-$ts.log"
   info "what Bragnan said is kept in restore-failed-$ts.log"
-  local -a services=()
-  mapfile -t services < <(dc ps --services --all | grep -vx postgres || true)
-  [ "${#services[@]}" -eq 0 ] || dc stop "${services[@]}" >/dev/null
+  stop_all_but_postgres
   dc exec -T postgres psql -v ON_ERROR_STOP=1 -U postgres -d postgres -q <<SQL
 SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname IN ('bragnan', '$aside') AND pid <> pg_backend_pid();
 ALTER DATABASE bragnan RENAME TO $refused;
@@ -3531,6 +3536,8 @@ go_back() { # from-version schema-before
   dc logs --no-color --tail 300 >"$DIR/update-failed-$STAMP.log" 2>&1 || true
   chmod 600 "$DIR/update-failed-$STAMP.log"
   info "what the new version said is kept in update-failed-$STAMP.log"
+  # Before the database is looked at: the new version may still be changing it.
+  stop_all_but_postgres
   after="$(schema_version)"
   put_files_back
   if [ "$before" != "$after" ]; then
