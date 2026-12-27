@@ -61,12 +61,39 @@ pub struct Ways {
 }
 
 impl Ways {
+    fn open(self, way: &str) -> bool {
+        match way {
+            "think" => self.think,
+            "compare" => self.compare,
+            "research" => self.research,
+            _ => false,
+        }
+    }
+
+    /// `answer` without an advice that is not open: a model may write one that nobody asked it for, and the person or
+    /// the instance may want none.
+    pub fn only(self, answer: &str) -> String {
+        const START: &str = "```view:advice";
+        if !answer.contains(START) || bragnan_views::advised(answer).is_some_and(|way| self.open(way)) {
+            return answer.to_owned();
+        }
+        let mut kept = String::with_capacity(answer.len());
+        let mut rest = answer;
+        while let Some((before, view)) = rest.split_once(START) {
+            kept.push_str(before.trim_end());
+            rest = view.split_once("\n```").map_or("", |(_, after)| after);
+        }
+        kept.push_str(rest);
+        kept.trim_end().to_owned()
+    }
+
     /// What the instructions of the request say of it; nothing when no way is open.
     pub fn guide(self) -> Option<String> {
         let open: Vec<&str> = [
             (
                 self.think,
-                "think (you take longer over it): the question is hard and part of your answer is unsure, or they doubt your answer",
+                "think (you take longer over it): the question is hard and part of your answer is unsure, or they doubt your answer, even when \
+                 you are sure of it",
             ),
             (
                 self.compare,

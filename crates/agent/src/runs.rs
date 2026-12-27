@@ -2304,12 +2304,24 @@ pub async fn last_answer(db: &Db, scope: Scope, id: Uuid) -> Result<Option<Strin
     Ok(answer)
 }
 
-/// Worker: stores the agent's reply and emits `message.created`.
+/// Worker: stores the agent's reply and emits `message.created`. It proposes nothing: see [`add_answer`].
 pub async fn add_agent_message(db: &Db, scope: Scope, run: &Run, content: &str) -> Result<Message, Error> {
+    add_answer(db, scope, run, content, crate::advice::Ways::default()).await
+}
+
+/// Worker: the same, for an answer that may propose one of `open` (ADR-0230).
+pub async fn add_answer(
+    db: &Db,
+    scope: Scope,
+    run: &Run,
+    content: &str,
+    open: crate::advice::Ways,
+) -> Result<Message, Error> {
+    let content = open.only(content);
     let mut tx = db.scoped(scope).await?;
     let content = match run.trigger == "automation" {
-        true => crate::automation_care::answered(&mut tx, run.id, content).await?,
-        false => content.to_owned(),
+        true => crate::automation_care::answered(&mut tx, run.id, &content).await?,
+        false => content,
     };
     let message = sqlx::query_as::<_, Message>(sqlx::AssertSqlSafe(format!(
         "INSERT INTO messages (id, tenant_id, conversation_id, user_id, role, content, run_id, context_id, ephemeral)

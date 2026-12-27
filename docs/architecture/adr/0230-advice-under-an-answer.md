@@ -25,6 +25,10 @@ everything urgent. Both reasons still hold. What was missing is somebody who say
 The model that answers is the one that knows what it was unsure of: no other call to a model is made, before or after. Its instructions name only the
 ways that are open to this person now, for this request; when none is, they say nothing of it.
 
+**The server decides what is shown, not the model.** In a trial, the model wrote an advice that its instructions had not named: it knows the view
+from the list of all of them. An advice whose way was not open is taken out of the answer before it is kept (`Ways::only`), so that somebody who
+turned advice off never sees one.
+
 **Pressing sends a new message in the same conversation**, with deep thinking or as a deep research. The same request is never made again:
 an email it sent would be sent twice. Asking other models opens the window of ADR-0200, where the person chooses them.
 
@@ -50,4 +54,7 @@ private conversations without anything about the person.
 
 - A new way to help is a value of `way` in `contracts/answer-views.json`, a line in `Ways::guide` and its texts.
 - The advice is as good as the judgement of the model: a small one proposes less well. The limits above keep it from becoming a nuisance.
+- Measured on 2026-12-27 with a small model (DeepSeek V4.1 Flash) on 20 short conversations, 6 where an advice helps and 14 where it does not
+  (`node scripts/live-check.mjs advice`): 20, 20 and 19 of 20 right, and none in the 14. With a first wording that did not say "even when you are sure",
+  two people in doubt got nothing (18 of 20). A deep research is not in this measure: the same script refuses the pages it would read.
 - Where the button is not known (a connected chat app, a copy of the answer), the sentence is written as text.

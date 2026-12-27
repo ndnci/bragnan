@@ -287,7 +287,7 @@ struct PromptContext {
     /// The names of the tables they keep (ADR-0182).
     tables: Vec<String>,
     /// What may be proposed under the answer (ADR-0230).
-    advice: Option<String>,
+    advice: advice::Ways,
 }
 
 /// Connected APIs named to the model; it finds the others with `api_list`.
@@ -487,7 +487,7 @@ async fn load_context(
         introducing,
         apis,
         tables,
-        advice: None,
+        advice: advice::Ways::default(),
     })
 }
 
@@ -510,7 +510,7 @@ async fn open_ways(
     main: &Candidate,
     on: &bragnan_core::features::On,
     limits: bragnan_core::config::RequestLimits,
-) -> Result<Option<String>, Error> {
+) -> Result<advice::Ways, Error> {
     let deeper = match main.provider_id {
         Some(id) if limits.thinking_choice => sight::thinking(db, env, mode, scope, id)
             .await
@@ -528,7 +528,7 @@ async fn open_ways(
     };
     let ways = advice::ways(&mut tx, on, run, can).await?;
     tx.commit().await.map_err(db_err)?;
-    Ok(ways.guide())
+    Ok(ways)
 }
 
 /// The instructions in two parts: `stable` stays the same across this user's calls (cacheable by
@@ -764,8 +764,8 @@ fn system_prompt(c: &PromptContext, tools: bool, can: Can, bragnan: &str) -> Pro
             named.join(", ")
         ));
     }
-    if let Some(advice) = &c.advice {
-        context.push_str(advice);
+    if let Some(advice) = c.advice.guide() {
+        context.push_str(&advice);
     }
     if let Some(answers) = c.introducing {
         context.push_str(&crate::introduction::guide(answers));
@@ -1459,7 +1459,7 @@ async fn work(
         .await
         .unwrap_or_else(|e| {
             tracing::warn!(error = %e.message, "what to propose under an answer could not be read");
-            None
+            advice::Ways::default()
         });
     }
     let embedder = embedders.for_search(db, scope).await;
@@ -1585,6 +1585,7 @@ async fn work(
         }
         None => String::new(),
     };
+    let open = ctx.advice;
     let prompt = system_prompt(
         &ctx,
         !offered.is_empty(),
@@ -1645,7 +1646,7 @@ async fn work(
                 return Ok(true);
             }
             LoopEnd::Answered(text) => {
-                runs::add_agent_message(db, scope, &run, &text)
+                runs::add_answer(db, scope, &run, &text, open)
                     .await
                     .map_err(retry)?;
                 runs::finish(db, scope, run.id, Outcome::Succeeded)
@@ -5481,7 +5482,7 @@ mod tests {
                     about_automation: false,
                     introducing: None,
                     apis: Vec::new(),
-                    advice: None,
+                    advice: advice::Ways::default(),
                     tables: vec!["Applications".into()],
                 },
                 true,

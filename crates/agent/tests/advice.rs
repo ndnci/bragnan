@@ -52,7 +52,7 @@ impl World {
 
     /// Answers with an advice, and ends.
     async fn answered(&self, run: &Run) {
-        runs::add_agent_message(&self.db, self.me, run, ANSWER)
+        runs::add_answer(&self.db, self.me, run, ANSWER, ALL)
             .await
             .unwrap();
         sqlx::query("UPDATE runs SET status = 'succeeded' WHERE id = $1")
@@ -178,4 +178,31 @@ async fn a_message_in_a_hurry_could_go_first_when_others_work() {
     // It is only proposed: the other one goes on.
     let mut tx = w.db.scoped(w.me).await.unwrap();
     assert_eq!(runs::get(&mut tx, alone.id).await.unwrap().gives_way_to, None);
+}
+
+#[tokio::test]
+async fn an_advice_that_nobody_opened_is_not_shown() {
+    let w = World::new().await;
+    let run = w.say("Is it 42?").await;
+    // The model wrote one all the same: advice is off, stopped for a month, or another way than those it was given.
+    let think = false;
+    for open in [Ways::default(), Ways { think, ..ALL }] {
+        let kept = runs::add_answer(&w.db, w.me, &run, ANSWER, open).await.unwrap();
+        assert_eq!(kept.content, "It may be 42.");
+        assert_eq!(w.kept(&run).await.0, None);
+    }
+    // Cut short, it is not shown as the code it is, and the rest of the answer stays.
+    for (wrote, shown) in [
+        (
+            "It may be 42.\n\n```view:advice\n{\"way\": \"thi",
+            "It may be 42.",
+        ),
+        ("One.\n\n```view:advice\n{}\n```\n\nTwo.", "One.\n\nTwo."),
+        (
+            "Code:\n\n```rust\nfn main() {}\n```\n",
+            "Code:\n\n```rust\nfn main() {}\n```\n",
+        ),
+    ] {
+        assert_eq!(ALL.only(wrote), shown);
+    }
 }
