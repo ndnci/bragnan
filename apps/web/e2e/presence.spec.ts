@@ -2939,7 +2939,8 @@ test("notifications: channels, outgoing email, a test that tells the truth and w
   // These settings are personal, and email goes to the address of the account.
   await expect(channels).toContainText(`yours alone. The inbox keeps every notification`);
   await expect(channels).toContainText(email);
-  await channels.getByRole("switch", { name: "Assigned to you · Push" }).click();
+  // By the keyboard: a switch without words beside it is drawn over its own box.
+  await channels.getByRole("switch", { name: "Assigned to you · Push" }).press("Space");
   const quiet = dialog.getByRole("region", { name: "Quiet hours" });
   await quiet.getByRole("switch", { name: "Use quiet hours" }).click();
   await typeTime(quiet.getByRole("group", { name: "From" }), "21:30");

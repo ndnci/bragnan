@@ -16,7 +16,8 @@ function told(part: number, source = story): string[] {
 
 /**
  * A forced click goes where the element was a moment ago: on a window that is still filling in, it lands beside, and
- * nothing says so. Named here with the reason, and nowhere else.
+ * nothing says so. Named here with the reason, and nowhere else. A switch without words beside it is pressed by the
+ * keyboard: `press("Space")`.
  */
 const FORCED = ['getByRole("combobox", { name: "Models to ask" })']; // the chosen models lie over the field
 
