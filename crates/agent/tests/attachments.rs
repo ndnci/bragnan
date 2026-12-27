@@ -10,7 +10,7 @@ use std::sync::Arc;
 use bragnan_agent::attachments::{self, Inline};
 use bragnan_agent::executor::execute_with_files;
 use bragnan_agent::memory::Embedders;
-use bragnan_agent::runs::{self, RunJob, StartRun};
+use bragnan_agent::runs::{self, Outcome, RunJob, StartRun};
 use bragnan_agent::tools::files::{PART_BYTES, READ_FILE, part_count};
 use bragnan_agent::tools::{Registry, ToolCtx, ToolError};
 use bragnan_core::config::Mode;
@@ -104,6 +104,25 @@ async fn messages_carry_readable_files_and_the_model_sees_them() {
     let asked = runs::question(&mut tx, &run).await.unwrap().unwrap();
     assert_eq!(asked.attachments, [notes.id, photo.id]);
     drop(tx);
+
+    // In other words, it keeps its files; a client that showed them says what is left of them.
+    runs::finish(&db, me, run.id, Outcome::Succeeded).await.unwrap();
+    let again = |as_sent: bool, attachments: Vec<Uuid>| StartRun {
+        text: "and this?".into(),
+        edits: Some(run.id),
+        research: false,
+        as_sent,
+        attachments,
+        ..Default::default()
+    };
+    for (input, left) in [
+        (again(false, vec![]), vec![notes.id, photo.id]),
+        (again(true, vec![photo.id]), vec![photo.id]),
+        (again(true, vec![]), vec![]),
+    ] {
+        let (_, sent) = runs::start(&db, me, input).await.unwrap();
+        assert_eq!(sent.attachments, left);
+    }
 
     let parts = attachments::parts(
         &db,

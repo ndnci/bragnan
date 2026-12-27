@@ -20,6 +20,7 @@ use crate::events;
 use crate::model_choice::{self, ChosenBy, Refusal};
 use crate::private::Private;
 use crate::protocol::{EventType, RunStatus};
+use crate::versions;
 use crate::{RUN_JOB_KIND, RUN_PLACES, RUN_PLACES_PER_PERSON, RUN_QUEUE};
 
 pub const MAX_INPUT_CHARS: usize = 32_000;
@@ -87,6 +88,12 @@ pub struct Run {
     pub parent_step_id: Option<Uuid>,
     /// How its conversation is private (`with_memory`, `blank`), if it is.
     pub private: Option<String>,
+    /// The version of the conversation it was asked in (ADR-0199); none for the first one.
+    pub branch_id: Option<Uuid>,
+    /// Its answer is compared with those of other models to the same message (ADR-0200).
+    pub compared: bool,
+    /// The two languages of what is interpreted, as `fr-en` (ADR-0201).
+    pub interprets: Option<String>,
     /// `find`: it looks for past requests of the person (ADR-0119). `introduction`: the first conversation.
     /// `moving`: it takes care of their old server (ADR-0181).
     pub purpose: Option<String>,
@@ -158,7 +165,7 @@ const RUN_COLUMNS: &str = "id, workspace_id, agent_id, conversation_id, input_me
          AS spent_micros,
      time_limit_min, research, research_reason, thinking, thinking_unheard, rounds, worked_ms, conclude, parent_step_id,
      (SELECT v.private FROM conversations v WHERE v.id = runs.conversation_id) AS private,
-     purpose, urgent, gives_way_to,
+     purpose, branch_id, compared, interprets, urgent, gives_way_to,
      (SELECT left(m.content, 120) FROM runs u JOIN messages m ON m.id = u.input_message_id
       WHERE u.id = runs.gives_way_to AND NOT m.ephemeral) AS gives_way_to_request,
      handed_by,
@@ -247,6 +254,14 @@ pub struct StartRun {
     pub time_limit_min: Option<i32>,
     /// A private request (ADR-0118). What follows in its conversation is private too.
     pub private: Option<Private>,
+    /// An earlier message asked again in other words: it opens another version of the conversation (ADR-0199).
+    pub edits: Option<Uuid>,
+    /// With `edits`: this request is whole. No file, deep research, thinking, budget or time of that message is added.
+    pub as_sent: bool,
+    /// Of `edits`, the same words asked to another model, to compare its answer: it only reads (ADR-0200).
+    pub compared: bool,
+    /// What one of two people said, to be said in the language of the other (ADR-0201).
+    pub interprets: Option<crate::interpreting::Languages>,
     /// It only looks for the person's past requests, with [`crate::requests::FINDING_TOOLS`] (ADR-0119).
     pub finding: bool,
     /// It only says which arrangements of the home screen suit what is described, for this screen (ADR-0156).
@@ -340,6 +355,10 @@ async fn room_for(tx: &mut Tx, scope: Scope, id: Uuid) -> Result<(), Error> {
 /// Records the user's message and queues a run for it. Everything commits atomically, including
 /// the job, so a run is never created without being scheduled (and vice versa).
 pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Message), Error> {
+    let input = match input.edits {
+        Some(edits) => versions::asked_again(db, scope, edits, input).await?,
+        None => input,
+    };
     let text = input.text.trim();
     if text.is_empty() && input.attachments.is_empty() {
         return Err(Error::field("text", "required"));
@@ -518,9 +537,10 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
         "INSERT INTO runs (id, tenant_id, workspace_id, user_id, agent_id, conversation_id, input_message_id, context_id,
                            trigger, automation_id, automation_run_id, shows_guides,
                            chosen_provider_id, chosen_model, model_chosen_by, choice_workspace_id,
-                           research, budget_micros, time_limit_min, near_context_id, new_topic, purpose, thinking, urgent, handed_by)
+                           research, budget_micros, time_limit_min, near_context_id, new_topic, purpose, compared,
+                           interprets, thinking, urgent, handed_by)
          VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23,
-                 $24, $25)
+                 $24, $25, $26, $27)
          RETURNING {RUN_COLUMNS}"
     )))
     .bind(run_id)
@@ -551,6 +571,8 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
     .bind(near)
     .bind(input.new_topic)
     .bind(purpose)
+    .bind(input.compared)
+    .bind(input.interprets.map(crate::interpreting::Languages::kept))
     .bind(input.thinking.map(Thinking::as_str))
     .bind(input.urgent)
     .bind(input.handed.as_ref().map(|h| h.by))
@@ -587,6 +609,10 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
         .execute(&mut *tx)
         .await
         .map_err(db_err)?;
+    }
+    match input.edits {
+        Some(edits) => versions::open(&mut tx, scope, edits, run_id).await?,
+        None => versions::place(&mut tx, run_id).await?,
     }
     if let Some(task) = input.task {
         crate::alone::begun(&mut tx, scope, task, run_id).await?;
@@ -860,13 +886,23 @@ pub async fn conversations(tx: &mut Tx, limit: i64) -> Result<Vec<Conversation>,
     .map_err(db_err)
 }
 
-/// Messages of a conversation, oldest first, optionally only those before a message (paging back).
+/// Messages of a conversation, oldest first, in the version it is at (ADR-0199).
 pub async fn messages(tx: &mut Tx, conversation_id: Uuid, limit: i64) -> Result<Vec<Message>, Error> {
+    let at = versions::at(tx, versions::Among::Conversation(conversation_id), None).await?;
+    let path = versions::path(tx, at.flatten()).await?;
     let mut rows = sqlx::query_as::<_, Message>(sqlx::AssertSqlSafe(format!(
-        "SELECT {MESSAGE_COLUMNS} FROM messages WHERE conversation_id = $1 ORDER BY created_at DESC LIMIT $2"
+        "SELECT {MESSAGE_COLUMNS} FROM messages WHERE conversation_id = $1
+           AND (run_id IS NULL OR EXISTS (
+                  SELECT 1 FROM runs x JOIN unnest($3::uuid[], $4::timestamptz[]) AS p(branch, until)
+                    ON p.branch = coalesce(x.branch_id, '00000000-0000-0000-0000-000000000000')
+                   AND (p.until IS NULL OR x.created_at < p.until)
+                  WHERE x.id = messages.run_id))
+         ORDER BY created_at DESC LIMIT $2"
     )))
     .bind(conversation_id)
     .bind(limit.clamp(1, 500))
+    .bind(path.branches)
+    .bind(path.until)
     .fetch_all(&mut **tx)
     .await
     .map_err(db_err)?;
@@ -877,14 +913,33 @@ pub async fn messages(tx: &mut Tx, conversation_id: Uuid, limit: i64) -> Result<
 /// What was said in a run's conversation up to its own request, oldest first. Later messages are other
 /// requests', even when this run starts or goes on after them; instructions given while it works reach
 /// the model through its transcript. A request that failed and was then sent again word for word is
-/// there once.
+/// there once. Of a message asked again in other words, only the version this run goes on from (ADR-0199).
 pub async fn history(tx: &mut Tx, run: &Run, topic: Option<Uuid>, limit: i64) -> Result<Vec<Message>, Error> {
+    let own = versions::branch_of(tx, run.id).await?;
+    let mut path = versions::path(tx, own).await?;
+    let mut filed = vec![true; path.branches.len()];
+    // What was said about something else in the same conversation is in the version that one is at.
+    let others = versions::Among::Conversation(run.conversation_id);
+    let aside = match topic {
+        Some(_) => versions::at(tx, others, Some(run.id)).await?.flatten(),
+        None => own,
+    };
+    let aside = versions::path(tx, aside).await?;
+    filed.resize(path.branches.len() + aside.branches.len(), false);
+    path.branches.extend(aside.branches);
+    path.until.extend(aside.until);
     let mut rows = sqlx::query_as::<_, Message>(sqlx::AssertSqlSafe(format!(
         "SELECT {MESSAGE_COLUMNS} FROM messages
          WHERE (conversation_id = $1 OR (context_id = $5 AND NOT EXISTS (
                   SELECT 1 FROM conversations v WHERE v.id = messages.conversation_id AND v.imported_from IS NOT NULL)))
            AND (run_id IS DISTINCT FROM $2 OR id = $3)
            AND created_at <= coalesce((SELECT i.created_at FROM messages i WHERE i.id = $3), 'infinity')
+           AND (run_id IS NULL OR id = $3 OR EXISTS (
+                  SELECT 1 FROM runs x JOIN unnest($6::boolean[], $7::uuid[], $8::timestamptz[]) AS p(filed, branch, until)
+                    ON p.branch = coalesce(x.branch_id, '00000000-0000-0000-0000-000000000000')
+                   AND (p.until IS NULL OR x.created_at < p.until)
+                  WHERE x.id = messages.run_id
+                    AND p.filed = (messages.context_id IS NOT DISTINCT FROM $5::uuid)))
            AND NOT (role = 'user' AND EXISTS (
                   SELECT 1 FROM runs f JOIN messages n ON n.conversation_id = f.conversation_id
                   WHERE f.id = messages.run_id AND f.status = 'failed' AND f.input_message_id = messages.id
@@ -898,6 +953,9 @@ pub async fn history(tx: &mut Tx, run: &Run, topic: Option<Uuid>, limit: i64) ->
     .bind(run.input_message_id)
     .bind(limit)
     .bind(topic)
+    .bind(filed)
+    .bind(path.branches)
+    .bind(path.until)
     .fetch_all(&mut **tx)
     .await
     .map_err(db_err)?;
@@ -1519,9 +1577,11 @@ pub async fn create_child(
     let run = sqlx::query_as::<_, Run>(sqlx::AssertSqlSafe(format!(
         "INSERT INTO runs (id, tenant_id, workspace_id, user_id, agent_id, conversation_id, trigger, status,
                            parent_run_id, depth, started_at, parent_step_id,
-                           chosen_provider_id, chosen_model, model_chosen_by, choice_workspace_id, goal, created_at)
+                           chosen_provider_id, chosen_model, model_chosen_by, choice_workspace_id, goal, created_at,
+                           branch_id)
          SELECT $1, tenant_id, workspace_id, user_id, agent_id, conversation_id, 'system', 'running', id, depth + 1, now(),
-                $3, chosen_provider_id, chosen_model, model_chosen_by, choice_workspace_id, $4, $5
+                $3, chosen_provider_id, chosen_model, model_chosen_by, choice_workspace_id, $4, $5,
+                branch_id
          FROM runs WHERE id = $2 RETURNING {RUN_COLUMNS}"
     )))
     .bind(id)

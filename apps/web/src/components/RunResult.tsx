@@ -24,6 +24,8 @@ import { RunSteps } from "./run/RunSteps";
 import { TopicNote } from "./run/TopicNote";
 import { AnswerBody, isAnswered } from "./answer/AnswerBody";
 import { Asked } from "./thread/Asked";
+import { MessageVersions } from "./thread/MessageVersions";
+import { useEditMessage, useIsEdited } from "@/lib/versions";
 import { HandedBy } from "./thread/HandedBy";
 import { MessageTools, useMessageMenu } from "./thread/MessageMenu";
 import { useCut } from "./thread/WholeMessage";
@@ -37,6 +39,7 @@ import type { Projection } from "@bragnan/presence/projection";
 
 const SeenScreen = dynamic(() => import("./SeenScreen").then((m) => m.SeenScreen));
 const LiveBrowser = dynamic(() => import("./LiveBrowser").then((m) => m.LiveBrowser));
+const CompareWindow = dynamic(() => import("./compare/CompareWindow").then((m) => m.CompareWindow));
 const HelpersWindow = dynamic(() => import("./helpers/HelpersWindow").then((m) => m.HelpersWindow));
 const RunDetails = dynamic(() => import("./run/RunDetails").then((m) => m.RunDetails));
 
@@ -116,6 +119,8 @@ export function RunResult({
   const qc = useQueryClient();
   const done = isTerminal(view.phase);
   const { press, ...menu } = useMessageMenu();
+  const edit = useEditMessage(runId);
+  const edited = useIsEdited(runId);
   const [folded, words] = useCut();
   const { phase, reading, steps, plan, approvals, text } = view;
   const stages = useMemo(
@@ -200,6 +205,7 @@ export function RunResult({
   // Beside the sphere there is room on a wide screen; on a narrow one it is in the page, under it.
   const narrow = useMediaQuery("(max-width: 899px)", false, { getInitialValueInEffect: false }) || low;
   const quiet = useUi((s) => s.menuOpen || s.onboardingOpen);
+  const comparing = useUi((s) => s.route.panel === null && s.route.request === runId && !!s.route.compare);
   // Its helpers, around the sphere and in their window (ADR-0123).
   const helpers = useUi((s) =>
     s.route.panel === null && s.route.request === runId ? s.route.helpers : undefined,
@@ -282,6 +288,7 @@ export function RunResult({
             <p
               className="run-question m-0 max-w-[560px] shrink-0 text-center text-xs text-muted [overflow-wrap:anywhere]"
               data-held
+              data-edited={edited || undefined}
               {...press}
             >
               <span className="sr-only">{t(view.handedBy ? "agent" : "you")}: </span>
@@ -305,10 +312,12 @@ export function RunResult({
                 busy={!done && !reading}
                 cut={cut}
                 menu={menu}
+                onEdit={view.handedBy ? undefined : edit}
               />
             </p>
           </>
         )}
+        {!thread && <MessageVersions runId={runId} />}
         <Attached runId={runId} names={files} />
         {aside && view.context && (
           <div className="speech-low">
@@ -349,6 +358,7 @@ export function RunResult({
       {live && <LiveBrowser runId={runId} opened onClose={() => setLive(null)} reason={live.reason} />}
       {seen && <SeenScreen runId={runId} opened onClose={() => setSeen(false)} />}
       {helpers && <HelpersWindow runId={runId} helper={helpers === true ? null : helpers} busy={!done} />}
+      {comparing && <CompareWindow runId={runId} question={question} />}
       {details && (
         <RunDetails
           opened

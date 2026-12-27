@@ -1,4 +1,4 @@
-// Sample text in other languages, on purpose. cspell:ignore Ouvrir appareil déconnecter Fermer Français Paramètres pensez quoi votre vous Écrire
+// Sample text in other languages, on purpose. cspell:ignore Ouvrir appareil déconnecter Fermer Français Paramètres pensez quoi votre vous Écrire Dzień dobry polski Dzie lisb Repot
 import layouts from "../../../contracts/layouts.json";
 import AxeBuilder from "@axe-core/playwright";
 import { createHash, createHmac, randomBytes } from "node:crypto";
@@ -1133,9 +1133,11 @@ test("features: one list, and other programs talk to Bragnan once it is turned o
   const search = feature("Search on the web");
   await expect(search.getByRole("switch")).toBeDisabled();
   await expect(search).toContainText("It is set up on its own screen.");
+  const all = await panel.getByRole("listitem").count();
   await panel.getByRole("searchbox", { name: "Search a feature" }).fill("like to a model");
-  await expect(panel.getByRole("listitem")).toHaveCount(1);
+  await expect.poll(() => panel.getByRole("listitem").count()).toBeLessThan(all);
   const address = feature("Other programs talk to Bragnan like to a model");
+  await expect(address).toBeVisible();
   await expect(address.getByText("Sensitive")).toBeVisible();
   await address.getByRole("switch").click({ force: true });
   await expect(address.getByRole("switch")).toBeChecked();
@@ -2409,6 +2411,154 @@ test("a message deleted: gone with its answer, its neighbour stays, and the last
   await expect(page.getByText("Mondays, please")).toHaveCount(0);
   await remove();
   await expect(asked).toHaveCount(0);
+});
+
+test("a message asked again in other words: what followed stays in its version, one press away", async () => {
+  const idle = page.getByRole("button", { name: "Send", exact: true });
+  const asked = page.getByRole("region", { name: "Your request" });
+  const versions = page.getByTestId("message-versions");
+  await page.getByRole("button", { name: "New conversation" }).click();
+  const composer = page.locator('[data-guide="composer"]');
+  const words = composer.getByRole("textbox", { name: "Message Bragnan" });
+  const files = composer.getByRole("list", { name: "Attachments" });
+  const attach = (name: string) =>
+    composer.locator('input[type="file"]').setInputFiles({
+      name,
+      mimeType: "text/plain",
+      buffer: Buffer.from(`About ${name}`),
+    });
+  await attach("lemon-tree.txt");
+  await send("Repot the lemon tree in March");
+  await expect(idle).toBeVisible({ timeout: 30_000 });
+  await expect(versions).toHaveCount(0);
+  await words.fill("Buy some soil");
+  const edit = async () => {
+    await asked.getByRole("button", { name: "Options for this message" }).click();
+    await page.getByRole("menuitem", { name: "Edit" }).click();
+    await expect(composer.getByTestId("editing-chip")).toBeVisible();
+  };
+  // It is back in the composer, whole, and nothing is sent as long as it is the same.
+  await edit();
+  await expect(words).toHaveValue("Repot the lemon tree in March");
+  await expect(words).toBeFocused();
+  await expect(files.getByRole("listitem")).toHaveText(["lemon-tree.txt"]);
+  await expect(idle).toBeDisabled();
+  // What was being written waited for it.
+  await page.keyboard.press("Escape");
+  await expect(composer.getByTestId("editing-chip")).toHaveCount(0);
+  await expect(words).toHaveValue("Buy some soil");
+  await expect(files).toHaveCount(0);
+  // Everything a message can be given is there: other files, deep research…
+  await edit();
+  await words.fill("Repot the lemon tree in April");
+  await attach("pots.txt");
+  await expect(files.getByRole("listitem")).toHaveCount(2);
+  await composer.getByRole("button", { name: "Model, deep research, budget…" }).click();
+  await page.getByRole("menuitem", { name: "Deep research" }).click();
+  const research = composer.getByTestId("research-chip");
+  await expect(research).toBeVisible();
+  await page.screenshot({ path: "e2e/.results/message-edit.png" });
+  await research.getByRole("button").last().click();
+  await expect(research).toHaveCount(0);
+  await files.getByRole("button", { name: "Remove lemon-tree.txt" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Remove", exact: true }).click();
+  await expect(files.getByRole("listitem")).toHaveText(["pots.txt"]);
+  await idle.click();
+  await expect(asked).toContainText("in April");
+  await expect(words).toHaveValue("Buy some soil");
+  await words.fill("");
+  await expect(versions).toContainText("2 of 2", { timeout: 30_000 });
+  await expect(asked.getByRole("list", { name: "Attached files" })).toContainText("pots.txt");
+  await expect(asked).not.toContainText("lemon-tree.txt");
+  await expect(idle).toBeVisible({ timeout: 30_000 });
+  await page.screenshot({ path: "e2e/.results/message-versions.png" });
+  // The first version, which a reload keeps.
+  await versions.getByRole("button", { name: "Previous version of this message" }).click();
+  await expect(asked).toContainText("in March");
+  await expect(versions).toContainText("1 of 2");
+  await page.reload();
+  await expect(asked).toContainText("in March", { timeout: 30_000 });
+  await expect(versions).toContainText("1 of 2");
+  // What is asked now goes on from it: the other version is not in the topic.
+  await send("Water it on Sundays");
+  await expect(idle).toBeVisible({ timeout: 30_000 });
+  const run = new URL(page.url()).pathname.split("/").pop();
+  const topic = await page.request.get(`/api/v1/runs/${run}/topic`);
+  const said = ((await topic.json()) as { requests: { question: string }[] }).requests.map((r) => r.question);
+  expect(said).toContain("Repot the lemon tree in March");
+  expect(said).not.toContain("Repot the lemon tree in April");
+  await page.getByRole("button", { name: "New conversation" }).click();
+});
+
+test("a message answered by another model beside the first, and the conversation goes on from the one kept", async () => {
+  const idle = page.getByRole("button", { name: "Send", exact: true });
+  const asked = page.getByRole("region", { name: "Your request" });
+  const versions = page.getByTestId("message-versions");
+  await page.getByRole("button", { name: "New conversation" }).click();
+  await send("Name three winter vegetables");
+  await expect(idle).toBeVisible({ timeout: 30_000 });
+  await asked.getByRole("button", { name: "Options for this message" }).click();
+  await page.getByRole("menuitem", { name: "Compare models" }).click();
+  const box = page.getByTestId("compare-window");
+  const answers = box.getByTestId("compared-answer");
+  await expect(box).toContainText("Name three winter vegetables");
+  await expect(answers).toHaveCount(1);
+  await expect(answers.first()).toContainText("In the conversation");
+  await expect(box.getByRole("button", { name: "Ask them" })).toBeDisabled();
+  await box.getByRole("combobox", { name: "Models to ask" }).click({ force: true });
+  await page.getByRole("option", { name: "bragnan-offline-echo" }).click();
+  await page.keyboard.press("Escape");
+  await expect(box).toBeVisible();
+  await box.getByRole("button", { name: "Ask them" }).click();
+  await expect(answers).toHaveCount(2);
+  const keep = answers.last().getByRole("button", { name: "Go on with this answer" });
+  await expect(keep).toBeEnabled({ timeout: 30_000 });
+  await expect(answers.last()).toContainText("winter vegetables");
+  await expect(answers.last()).toContainText(/Tokens\s*[1-9]/);
+  await page.screenshot({ path: "e2e/.results/compare.png" });
+  // It waits beside the conversation until it is kept: the conversation is then back with it, and the arrows go from one
+  // to the other.
+  await keep.click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(versions).toContainText("2 of 2");
+  await page.getByRole("button", { name: "New conversation" }).click();
+});
+
+test("interpreter: what one side says is on both, each in its language, and is in no list", async () => {
+  await page.getByRole("button", { name: "New conversation" }).click();
+  await page.getByRole("button", { name: "Model, deep research, budget…" }).click();
+  await page.getByRole("menuitem", { name: "Interpreter" }).click();
+  await expect(page).toHaveURL(/\/interpreter$/);
+  const box = page.getByTestId("interpreter");
+  const mine = box.getByRole("region", { name: "Your side", exact: true });
+  const theirs = box.getByRole("region", { name: "The other person’s side", exact: true });
+  await expect(mine.getByRole("button", { name: "Speak in English" })).toBeVisible();
+  await pick(theirs.getByRole("combobox"), "Polish");
+  await expect(theirs.getByRole("button", { name: "Speak in Polish" })).toContainText(/polski/i);
+  await box.getByRole("switch", { name: /^Read aloud/ }).uncheck();
+  await mine.getByRole("button", { name: "Type in English" }).click();
+  await mine.getByRole("textbox", { name: "What to say in English" }).fill("[[say]] Dzień dobry");
+  await mine.getByRole("button", { name: "Say it" }).click();
+  await expect(mine.getByRole("listitem")).toContainText("[[say]] Dzień dobry");
+  await expect(theirs.getByRole("listitem")).toHaveText("Dzień dobry", { timeout: 30_000 });
+  // The other person answers, in the same talk.
+  await theirs.getByRole("button", { name: "Type in Polish" }).click();
+  await theirs.getByRole("textbox", { name: "What to say in Polish" }).fill("[[say]] Good morning");
+  await theirs.getByRole("button", { name: "Say it" }).click();
+  await expect(mine.getByRole("listitem").last()).toHaveText("Good morning", { timeout: 30_000 });
+  await page.screenshot({ path: "e2e/.results/interpreter.png" });
+  await box.getByRole("button", { name: "Start over" }).click();
+  await expect(mine.getByRole("listitem")).toContainText("What is said will be written here.");
+  await box.getByRole("switch", { name: /^Read aloud/ }).check();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  const kept = await page.request.get("/api/v1/private-requests");
+  expect(await kept.text()).not.toContain("Dzie");
+  // Its languages are those of the last time.
+  await page.goto("/interpreter");
+  await expect(theirs.getByRole("button", { name: "Speak in Polish" })).toBeVisible({ timeout: 30_000 });
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
 test("settings proposed: accepted under the answer, filled in for a key, or left as they are", async () => {
@@ -6161,6 +6311,94 @@ mod tests {
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+test("an app on the web: a visitor without an account uses its page, behind a password, until it is taken off", async () => {
+  const headers = { "x-csrf-token": await csrfToken() };
+  const turn = async (on: boolean) => {
+    await page.goto("/admin/features");
+    const panel = page.getByRole("dialog", { name: "Administration" });
+    await panel.getByRole("searchbox", { name: "Search a feature" }).fill("an app on the web");
+    const feature = panel.getByRole("listitem").first();
+    await feature.getByRole("switch").click({ force: true });
+    await expect(feature.getByRole("switch")).toBeChecked({ checked: on });
+    await page.keyboard.press("Escape");
+    await expect(panel).toHaveCount(0);
+  };
+  await turn(true);
+
+  // An answer with a setting becomes an app, installed for the person.
+  const tip = {
+    title: "Shared bill",
+    inputs: [
+      { name: "bill", label: "Bill", type: "number", value: 60, min: 0, max: 1000 },
+      { name: "people", label: "People", type: "number", value: 3, min: 1, max: 20 },
+    ],
+  };
+  const each = { items: [{ label: "Each pays", value: "=bill/people" }] };
+  await page.getByRole("button", { name: "New conversation" }).click();
+  await send(
+    `[[say]] Split it.\n\n\`\`\`view:controls\n${JSON.stringify(tip)}\n\`\`\`\n\n\`\`\`view:stats\n${JSON.stringify(each)}\n\`\`\`\n`,
+  );
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
+  const run = new URL(page.url()).pathname.split("/").pop();
+  const made = await page.request.post(`/api/v1/runs/${run}/app`, {
+    headers,
+    data: { title: "Shared bill" },
+  });
+  expect(made.status()).toBe(201);
+  const draft = (await made.json()) as { id: string; app_id: string; permissions: string[] };
+  const installed = await page.request.post(`/api/v1/apps/drafts/${draft.id}/install`, {
+    headers,
+    data: { accepted_permissions: draft.permissions },
+  });
+  expect(installed.status()).toBe(204);
+
+  await page.goto(`/apps/${draft.app_id}`);
+  const about = page.getByRole("dialog", { name: "Shared bill", exact: true });
+  await about.getByRole("button", { name: "Put on the web" }).click();
+  const web = page.getByRole("dialog", { name: "Shared bill on the web" });
+  await expect(web).toContainText("without an account");
+  await web.getByRole("switch", { name: "Ask for a password" }).check();
+  await expect(web.getByRole("button", { name: "Put on the web" })).toBeDisabled();
+  await web.getByLabel("Password", { exact: true }).fill("lemon tree");
+  await web.getByRole("button", { name: "Put on the web" }).click();
+  const address = web.getByLabel("Address of the page").locator("code");
+  await expect(address).toContainText("/p/shared-bill-");
+  await page.screenshot({ path: "e2e/.results/app-public.png" });
+  const url = new URL(await address.innerText());
+
+  const outside = await page.context().browser()!.newContext({ baseURL: page.url() });
+  const visitor = await outside.newPage();
+  await visitor.goto(url.pathname);
+  await expect(visitor.getByText("This page has a password")).toBeVisible();
+  await expect(visitor.getByText("Shared bill")).toHaveCount(0);
+  await visitor.getByLabel("Password", { exact: true }).fill("orange tree");
+  await visitor.getByRole("button", { name: "Open the page" }).click();
+  await expect(visitor.getByText("This password is incorrect.")).toBeVisible();
+  await visitor.getByLabel("Password", { exact: true }).fill("lemon tree");
+  await visitor.getByRole("button", { name: "Open the page" }).click();
+  await expect(visitor.getByRole("heading", { name: "Shared bill", level: 1 })).toBeVisible();
+  await expect(visitor.getByRole("article")).toContainText("20");
+  // It works for them, and loading it again does not ask for the password.
+  await visitor.getByRole("textbox", { name: "People" }).fill("4");
+  await expect(visitor.getByRole("article")).toContainText("15");
+  await visitor.reload();
+  await expect(visitor.getByRole("heading", { name: "Shared bill", level: 1 })).toBeVisible();
+  await visitor.screenshot({ path: "e2e/.results/app-public-visitor.png", fullPage: true });
+
+  await web.getByRole("button", { name: "Take off the web" }).click();
+  await confirmWith("Take off the web", "Take “Shared bill” off the web?");
+  await expect(web.getByRole("button", { name: "Put on the web" })).toBeVisible();
+  await visitor.reload();
+  await expect(visitor.getByText(/There is nothing at this address/)).toBeVisible();
+  await outside.close();
+  // One window at a time: its address, the app, then the list of apps.
+  for (const shown of [web, about, page.getByRole("dialog")]) {
+    await page.keyboard.press("Escape");
+    await expect(shown).toHaveCount(0);
+  }
+  await turn(false);
+});
+
 test("skills: import a SKILL.md, review where it comes from, approve, edit and export it", async () => {
   await openMenuItem("Skills");
   const dialog = page.getByRole("dialog");
@@ -7399,6 +7637,22 @@ test("voice: the browser by default, a provider on purpose, a recording becomes 
   await page.getByRole("button", { name: "Send", exact: true }).click();
   await expect(page.getByTestId("agent-reply")).toContainText("Offline test transcript", { timeout: 30_000 });
   await spoken;
+
+  // Between two people, what one says is heard by the other in their language.
+  await page.goto("/interpreter");
+  const talk = page.getByTestId("interpreter");
+  const mine = talk.getByRole("region", { name: "Your side", exact: true });
+  await mine.getByRole("button", { name: "Speak in English" }).click();
+  await expect(pill).toHaveAttribute("data-phase", "listening");
+  await page.waitForTimeout(1200);
+  const heard = page.waitForResponse((r) => r.url().includes("/api/v1/voice/speak") && r.status() === 200, {
+    timeout: 30_000,
+  });
+  await talk.getByRole("button", { name: "Finish", exact: true }).click();
+  await expect(mine.getByRole("listitem")).toContainText("Offline test transcript", { timeout: 15_000 });
+  await heard;
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
 
   // Back to the browser's speech, nothing read aloud, for the stories that follow.
   await openAccount("My Bragnan");

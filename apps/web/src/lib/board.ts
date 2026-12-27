@@ -111,14 +111,15 @@ export function useLiveCards(enabled: boolean): RequestCard[] {
   return told;
 }
 
+export const topicQuery = (runId: string | undefined) => ({
+  queryKey: [...TOPIC, runId],
+  retry: false,
+  queryFn: () => unwrap(api.GET("/api/v1/runs/{id}/topic", { params: { path: { id: runId! } } })),
+});
+
 /** The topic of a request and what was asked in it, oldest first. */
 export function useTopic(runId: string | undefined) {
-  return useQuery({
-    queryKey: [...TOPIC, runId],
-    enabled: !!runId,
-    retry: false,
-    queryFn: () => unwrap(api.GET("/api/v1/runs/{id}/topic", { params: { path: { id: runId! } } })),
-  });
+  return useQuery({ ...topicQuery(runId), enabled: !!runId });
 }
 
 /** Takes a card away at once; it comes back if the server refuses. */

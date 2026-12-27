@@ -46,6 +46,7 @@ import { MyRole, RolesSettings } from "./RolesSettings";
 import { AnswerLinks } from "./AnswerLinks";
 import { ApiTokens } from "./ApiTokens";
 import { AvatarSettings } from "./AvatarSettings";
+import { PublicApps } from "./apps/PublicApp";
 import { AuditLog } from "./AuditLog";
 import { AppsSettings } from "./AppsSettings";
 import { Passkeys } from "./Passkeys";
@@ -543,6 +544,7 @@ function Sessions() {
       </Button>
       <ApiTokens />
       <AnswerLinks />
+      <PublicApps />
     </div>
   );
 }

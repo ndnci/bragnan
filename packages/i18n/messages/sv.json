@@ -1822,7 +1822,9 @@
       "too_many_rows": "Det här bladet har fler rader än en tabell kan innehålla ({$tableRows}).",
       "feature_off": "Detta är avstängt här. En administratör kan slå på det under Administration, Funktioner.",
       "someone_else": "Denna uppgift tillhör någon annan.",
-      "asks_too_much": "Denna tjänst ber om något som Bragnan inte ger."
+      "asks_too_much": "Denna tjänst ber om något som Bragnan inte ger.",
+      "no_voice_speaks": "Ingen röst på denna server talar detta språk: visa texten istället.",
+      "same_language": "Välj två olika språk."
     },
     "payload_too_large": "Detta är större än tillåtet.",
     "demo": "Ingår inte i demon: på din egen Bragnan fungerar detta."
@@ -6093,6 +6095,17 @@
     "when": "Delat {created}. Länken fungerar tills {expires}.",
     "note": "Detta är en kopia av ett svar skrivet av en AI-assistent. Kontrollera vad som är viktigt innan du litar på det."
   },
+  "publicApp": {
+    "title": "En sida gjord med Bragnan",
+    "gone": "Det finns inget på den här adressen: sidan har tagits bort från webben, eller så är adressen inte fullständig.",
+    "lockedTitle": "Den här sidan har ett lösenord",
+    "lockedIntro": "Personen som gav dig adressen kan ge dig den.",
+    "password": "Lösenord",
+    "open": "Öppna sidan",
+    "read": "Värden lästa den {at}.",
+    "updated": "Sida från {at}.",
+    "note": "Den lades upp på webben av en person som använder Bragnan. Skriv aldrig ett av dina lösenord i den."
+  },
   "sso": {
     "title": "Logga in med {name}",
     "intro": "Länka ditt {name}-konto för att logga in utan ditt lösenord. Ditt lösenord och tvåstegsinloggning fortsätter att fungera.",
@@ -6966,6 +6979,36 @@
         "waiting": "”{connection}” väntar på ditt godkännande.",
         "read_only": "”{connection}” får läsas, inte ändras: knapparna i den här appen kan inte skicka något."
       }
+    },
+    "public": {
+      "put": "Lägg upp på webben",
+      "there": "På webben",
+      "title": "{name} på webben",
+      "intro": "Appens sida får en adress. Den som har den öppnar sidan, utan konto.",
+      "copy": "Besökare ser sidan som den är idag. När du ändrar appen väljer du när de ser den nya.",
+      "sends": "Dess knappar som skickar något är avstängda för besökare.",
+      "stop": "Du kan ta bort den från webben när som helst, här eller i Mitt Bragnan, Enheter.",
+      "address": "Sidans adress",
+      "qr": "QR-kod för adressen",
+      "facts": "På webben sedan {since} · öppnad {opened, plural, one {# gång} other {# gånger}}",
+      "see": "Se den som besökare",
+      "outdated": "Besökare ser en äldre version",
+      "outdatedBody": "Du har ändrat appen sedan dess. Dess sida på webben är fortfarande den från {day}.",
+      "live": "Visa vad den läser från dina tjänster",
+      "liveHint": "Besökare ser de värden som sidan läser via dina anslutningar, läses igen med några minuters mellanrum som mest. Avstängda utelämnas de.",
+      "locked": "Be om ett lösenord",
+      "lockedHint": "Ge det till dina besökare tillsammans med adressen.",
+      "password": "Lösenord",
+      "passwordHint": "Minst 6 tecken. Använd inte ett av dina egna.",
+      "newPassword": "Nytt lösenord",
+      "newPasswordHint": "Lämna tomt för att behålla det den har.",
+      "same": "Inget har ändrats.",
+      "needsPassword": "Skriv ett lösenord först.",
+      "update": "Visa den nya versionen",
+      "remove": "Ta bort från webben",
+      "mine": "Mina appar på webben",
+      "mineIntro": "Den som har adressen till en av dessa sidor kan öppna den. Ta bort de du inte längre behöver.",
+      "withPassword": "med ett lösenord"
     }
   },
   "skills": {
@@ -12740,6 +12783,12 @@
         "value_on": "På: en sådan länk har en ”Spela här”-knapp",
         "value_off": "Av: en sådan länk förblir en länk"
       },
+      "feature_public_apps": {
+        "name": "Lägga upp en app på webben",
+        "about": "En app som skapats från ett svar får en adress som vem som helst kan öppna utan konto, bakom ett lösenord om ägaren vill. Besökare ser en kopia av dess sida: inget de gör skickar något. Det som sidan läser från ägarens egna tjänster visas bara om de säger till. Det kräver en roll som kan dela via länk.",
+        "value_on": "På: personer vars roll tillåter det kan lägga upp sina appar på webben",
+        "value_off": "Av: ingen app läggs upp på webben, och de adresser som redan givits öppnar ingenting"
+      },
       "feature_read_scans": {
         "name": "Läsa skanningar och foton",
         "about": "Skannade sidor och foton av text har ingen text i filen: en modell som ser bilder skriver ner vad de säger, sida för sida. Det är en modell som varje person redan har, på denna server eller hos en leverantör, och den räknas mot deras utgiftsgränser.",
@@ -12764,11 +12813,29 @@
         "value_on": "På: personer kan ansluta sina adressböcker",
         "value_off": "Av: ingen adressbok läses eller ges till assistenten"
       },
+      "feature_edit_messages": {
+        "name": "Ändra ett meddelande",
+        "about": "Personer ändrar ett meddelande de har skickat, och Bragnan svarar igen från det. Den första versionen av konversationen finns kvar, och pilar under meddelandet går från en till den andra. Stängs av, inget meddelande kan ändras längre; de versioner som redan finns kan fortfarande läsas.",
+        "value_on": "På: personer ändrar meddelanden de har skickat",
+        "value_off": "Av: ett meddelande förblir som det skickades"
+      },
+      "feature_compare_models": {
+        "name": "Jämför modeller",
+        "about": "Från ett meddelande de skickade frågar folk samma sak till upp till {$comparedModels} andra modeller, bland dem de kan välja, och ser svaren sida vid sida med deras kostnad och tid. Dessa svar läser och söker bara. Konversationen fortsätter från det de behåller. Varje svar betalas som ett meddelande.",
+        "value_on": "På: folk jämför modellerna de kan välja",
+        "value_off": "Av: en modell svarar på ett meddelande"
+      },
       "feature_office_files": {
         "name": "Word-, Excel- och PowerPoint-filer",
         "about": "Bragnan skriver Word-dokument, Excel-arbetsböcker och PowerPoint-presentationer i Filer för den som frågar, på den här servern och utan sandlådan. När den är avstängd, förblir de redan skrivna kvar och visas fortfarande i Filer.",
         "value_on": "På: personer kan be om dem",
         "value_off": "Av: Bragnan skriver endast textfiler"
+      },
+      "feature_interpreter": {
+        "name": "Tolk",
+        "about": "Två personer som talar två olika språk pratar med en dator eller en telefon: var och en talar på sin sida, och Bragnan skriver det och säger det högt på den andres språk. Dessa samtal är privata: ingenting av dem sparas. Det som sägs räknas som meddelanden.",
+        "value_on": "På: personer öppnar tolken bredvid meddelandefältet",
+        "value_off": "Av: ingen ser den"
       },
       "feature_recordings": {
         "name": "Anteckningar från inspelningar",
@@ -14026,10 +14093,77 @@
       "open": "Stöd på GitHub"
     }
   },
+  "interpreter": {
+    "title": "Tolk",
+    "hint": "Två personer, två språk: var och en talar, den andre hör det på sitt eget språk.",
+    "about": "Varje person trycker på mikrofonen på sin sida och talar. Bragnan säger det på den andres språk.",
+    "private": "Detta samtal är privat: Bragnan vet ingenting om dig här och kommer inte ihåg något av det. Det raderas som andra privata förfrågningar.",
+    "mine": "Din sida",
+    "theirs": "Den andra personens sida",
+    "language": "Språk",
+    "speak": "Tala på {language}",
+    "type": "Skriv på {language}",
+    "write": "Vad du vill säga på {language}",
+    "say": "Säg det",
+    "read": "Läs det högt igen",
+    "stopReading": "Sluta läsa högt",
+    "working": "Tolkar…",
+    "wait": "Vänta tills det som just sades har tolkats.",
+    "empty": "Det som sägs kommer att skrivas här.",
+    "aloud": "Läs högt",
+    "aloudHint": "Av: den andre läser det på skärmen.",
+    "turns": "Turas om utan att röra något",
+    "turnsHint": "När det har lästs högt, lyssnas det på den andre.",
+    "across": "Ansikte mot ansikte",
+    "acrossHint": "Den andres sida är vänd, för en telefon som ligger mellan er.",
+    "again": "Börja om",
+    "failed": "Detta kunde inte tolkas",
+    "retry": "Försök igen",
+    "stopped": "Stoppad.",
+    "noVoice": "Ingen röst talar {language} här: visa skärmen istället.",
+    "off": "En administratör stängde av tolken.",
+    "ways": "Hur det fungerar",
+    "listening": "Vänta tills det som sägs är över."
+  },
   "message": {
     "options": "Alternativ för detta meddelande",
     "whole": "Se hela meddelandet",
     "yours": "Din förfrågan",
+    "edit": "Redigera",
+    "editing": "Du ändrar ett meddelande",
+    "editLeave": "Låt det vara som det var",
+    "editAbout": "Jag svarar igen härifrån. Det som följde finns kvar i den andra versionen av konversationen, och det jag redan gjort görs inte ogjort.",
+    "editWorking": "Stoppa det innan du ändrar det.",
+    "send": "Skicka",
+    "notYours": "Endast ett meddelande du skrev, när dess svar är över, kan ändras.",
+    "versions": "Versioner av detta meddelande",
+    "version": "{at} av {count}",
+    "previousVersion": "Föregående version av detta meddelande",
+    "nextVersion": "Nästa version av detta meddelande",
+    "compare": {
+      "menu": "Jämför modeller",
+      "title": "Svar från flera modeller",
+      "about": "Andra modeller svarar på samma meddelande, bredvid detta svar. De läser och söker, och gör inget annat: inget skrivs, skickas eller sparas. Varje svar betalas som ett meddelande.",
+      "models": "Modeller att fråga",
+      "pick": "Upp till {$comparedModels} modeller samtidigt",
+      "ask": "Fråga dem",
+      "working": "Stoppa det innan du jämför dess svar.",
+      "waiting": "Vänta på svaren som skrivs.",
+      "notRead": "Svaren kunde inte läsas. Stäng detta fönster och öppna det igen.",
+      "usual": "Din vanliga modell",
+      "here": "I konversationen",
+      "writing": "Svarar…",
+      "failed": "Denna modell svarade inte.",
+      "stopped": "Stoppad innan den svarade.",
+      "keep": "Fortsätt med detta svar",
+      "notYet": "Detta svar är inte klart än.",
+      "nothingToKeep": "Det finns inget svar att fortsätta med.",
+      "cost": "Kostnad",
+      "tokens": "Token",
+      "time": "Tid",
+      "started": "{count, plural, one {# modell svarar} other {# modeller svarar}} på detta meddelande också. Gå från ett svar till ett annat med pilarna under ditt meddelande.",
+      "hereInfo": "Konversationen fortsätter från detta svar."
+    },
     "delete": "Radera",
     "sure": "Radera denna förfrågan?",
     "about": "Ditt meddelande, dess svar och dess steg raderas permanent. Vad det skapade, såsom filer eller uppgifter, och vad jag minns från det finns kvar.",
@@ -14281,6 +14415,11 @@
       "title": "Stäng dessa enheter och token?",
       "what": "De öppnar inte längre ditt konto. Ett program som fortfarande använder en av token slutar fungera, och en av dina enheter måste logga in igen.",
       "do": "Stäng alla"
+    },
+    "publicApp": {
+      "title": "Ta bort ”{name}” från webben?",
+      "what": "Dess adress slutar fungera för alla. Om du lägger appen på webben igen får den en annan adress.",
+      "do": "Ta bort från webben"
     }
   },
   "brief": {

@@ -116,6 +116,12 @@ pub fn router(state: AppState) -> Router {
         .route("/apps/{app_id}/rollback", post(routes::apps::rollback))
         .route("/apps/{app_id}/call", post(routes::apps::call))
         .route("/apps/{app_id}/page", get(routes::app_page::get))
+        .route(
+            "/apps/{app_id}/public",
+            put(routes::public_apps::put).delete(routes::public_apps::remove),
+        )
+        .route("/me/public-apps", get(routes::public_apps::list))
+        .route("/shared/app", post(routes::public_apps::open))
         .route("/apps/{app_id}/connections/{name}", put(routes::app_page::choose))
         .route(
             "/apps/{app_id}/live",
@@ -572,6 +578,11 @@ pub fn router(state: AppState) -> Router {
             post(routes::runs::refile).get(routes::board::topic),
         )
         .route("/runs/{id}/seen", post(routes::board::seen))
+        .route("/runs/{id}/version", post(routes::runs::choose_version))
+        .route(
+            "/runs/{id}/compare",
+            get(routes::runs::compared).post(routes::runs::compare_models),
+        )
         .route("/runs/{id}/cancel", post(routes::runs::cancel))
         .route("/runs/{id}/slow", post(routes::work::report_slow))
         .route("/runs/{id}/pause", post(routes::runs::pause))
@@ -749,6 +760,7 @@ pub fn router(state: AppState) -> Router {
                 .delete(routes::voice::forget_wake),
         )
         .route("/voice/speak", post(routes::voice::speak))
+        .route("/voice/interpret", post(routes::voice::interpret))
         .route("/voice/local", get(routes::voice::local))
         .route(
             "/voice/local/models/{id}",

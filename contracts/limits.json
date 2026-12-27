@@ -15,6 +15,7 @@
     "file": "crates/memory/src/extract.rs",
     "find": "MAX_INPUT_BYTES: usize = "
   },
+  "comparedModels": { "value": 3, "file": "crates/agent/src/compare.rs", "find": "MAX_MODELS: usize = " },
   "keptFolders": { "value": 20, "file": "crates/agent/src/kept_folders.rs", "find": "MAX_FOLDERS: i64 = " },
   "keptDocuments": {
     "value": 500,

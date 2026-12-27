@@ -1,11 +1,11 @@
-// cspell:ignore Allemagne
+// cspell:ignore Allemagne Allemand
 import licenses from "@bragnan/reference/licenses.json";
 import { locales } from "@bragnan/i18n";
 import { describe, expect, it } from "vitest";
 import { cleanExtension, EXTENSIONS } from "./extensions";
 import { COMMON_LICENSES, LICENSE_KINDS, licenseUrl } from "./licenses";
 import { optionsOf } from "./options";
-import { countryOptions, currencyOptions, regionOptions } from "./reference";
+import { countryOptions, currencyOptions, languageOptions, regionOptions } from "./reference";
 
 const groups = { common: "Most used", others: "All the others" };
 
@@ -27,6 +27,17 @@ describe("lists of known values", () => {
     const all = countryOptions(null, "fr");
     expect(all.length).toBe(249);
     expect(all.find((o) => o.value === "DE")).toMatchObject({ label: "Allemagne", keywords: "Germany" });
+  });
+
+  it("names languages in the one being read, found by their own name too", () => {
+    const all = languageOptions("fr");
+    expect(all.length).toBe(183);
+    expect(all.find((o) => o.value === "de")).toMatchObject({ label: "Allemand", hint: "Deutsch" });
+    for (const l of locales)
+      expect(
+        languageOptions(l).every((o) => o.label && o.label !== o.value),
+        l,
+      ).toBe(true);
   });
 
   it("never throws in any language of the app", () => {

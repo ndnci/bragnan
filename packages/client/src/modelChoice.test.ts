@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
+import limits from "../../../contracts/limits.json";
 import {
   activeChoice,
   currentKey,
   groupModels,
   modelKey,
+  MOST_COMPARED,
   stillChoosable,
   type ChoosableModel,
 } from "./modelChoice";
@@ -19,6 +21,10 @@ const m = (provider_id: string, provider_label: string, model: string): Choosabl
 const models = [m("a", "Team", "gpt-big"), m("b", "Mine", "small-one"), m("a", "Team", "gpt-mini")];
 
 describe("model choice", () => {
+  it("compares as many models as the server takes", () => {
+    expect(MOST_COMPARED).toBe(limits.comparedModels.value);
+  });
+
   it("groups by provider, in order", () => {
     const all = groupModels(models);
     expect(all.map((g) => [g.label, g.models.map((x) => x.model)])).toEqual([

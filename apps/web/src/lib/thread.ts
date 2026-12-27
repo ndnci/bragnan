@@ -61,7 +61,8 @@ export function threadOf(
   if (topic?.requests.some((r) => r.run_id === run.id)) {
     const id = topic.context_id ?? run.conversationId;
     const kept = was?.id === id ? was : null;
-    const requests = kept ? joined(kept.requests, topic.requests) : topic.requests;
+    // All of it was given: what is missing is gone, or in another version of the conversation.
+    const requests = kept && topic.more ? joined(kept.requests, topic.requests) : topic.requests;
     const further = !!kept && requests.length > topic.requests.length;
     const now = { id, title: topic.title, requests, more: further ? kept.more : topic.more, asOf: readAt };
     return was && same(was, now) ? was : now;
@@ -73,9 +74,14 @@ export function threadOf(
     question: run.question,
     status: run.fresh ? "queued" : "",
     created_at: new Date().toISOString(),
+    versions: [],
   };
-  if (was && run.fresh && was.requests.some((r) => r.conversation_id === run.conversationId))
-    return { ...was, requests: [...was.requests, own], asOf: Date.now() };
+  if (was && run.fresh && was.requests.some((r) => r.conversation_id === run.conversationId)) {
+    // A message asked again takes the place of the first one, and of what followed it.
+    const instead = was.requests.findIndex((r) => r.run_id === run.edits);
+    const before = instead < 0 ? was.requests : was.requests.slice(0, instead);
+    return { ...was, requests: [...before, own], asOf: Date.now() };
+  }
   return { id: run.conversationId, title: "", requests: [own], more: false, asOf: 0 };
 }
 

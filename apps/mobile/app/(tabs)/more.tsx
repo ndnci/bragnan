@@ -15,6 +15,7 @@ export default function More() {
   const ti = useTranslations("shared.imports");
   const tw = useTranslations("shared.waysOut");
   const tb = useTranslations("shared.backups");
+  const tn = useTranslations("shared.interpreter");
   const tt = useTranslations("shared.tables");
   const theme = useTheme();
   const router = useRouter();
@@ -27,6 +28,9 @@ export default function More() {
       ? [{ icon: "table" as const, label: tt("title"), go: () => router.push("/tables") }]
       : []),
     { icon: "memory", label: tm("title"), go: () => router.push("/memory") },
+    ...(me.data?.features?.includes("interpreter")
+      ? [{ icon: "language" as const, label: tn("title"), go: () => router.push("/interpreter") }]
+      : []),
     { icon: "download", label: ti("title"), go: () => router.push("/import") },
     { icon: "wayOut", label: tw("title"), go: () => router.push("/ways-out") },
     { icon: "history", label: tb("title"), go: () => router.push("/backups") },

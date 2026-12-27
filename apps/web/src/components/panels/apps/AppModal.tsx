@@ -24,6 +24,7 @@ import { AppVersions } from "./AppAdmin";
 import { AppSettings, AppTools } from "./AppSettings";
 import { AppSetup } from "./AppPageView";
 import { DraftDetails } from "./DraftDetails";
+import { PublicAppButton } from "./PublicApp";
 import { StoreActions, StoreBadges, StoreIcon, type StoreAction } from "./StoreCard";
 import { PageFailure, StorePicture } from "./StorePicture";
 import { describePermission, localized, toolsOf } from "./text";
@@ -176,6 +177,9 @@ function Page({
           )}
           {on && !!current?.apis.length && (
             <AppSetup appId={item.app_id} name={localized(item.name, locale)} />
+          )}
+          {on && current?.has_page && (
+            <PublicAppButton appId={item.app_id} name={localized(item.name, locale)} />
           )}
           <StoreActions item={item} onAction={onAction} size="sm" limit={4} />
         </div>

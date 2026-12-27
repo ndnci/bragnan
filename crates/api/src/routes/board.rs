@@ -84,7 +84,7 @@ pub struct CardDto {
     pub plan: Option<serde_json::Value>,
     /// Its actions, the last 40.
     pub steps: Vec<CardStepDto>,
-    /// How many requests the topic holds.
+    /// How many requests the topic holds. The versions of one message count once.
     pub requests: i64,
     #[schema(format = DateTime)]
     pub created_at: String,
@@ -368,6 +368,9 @@ pub struct TopicRequest {
     pub status: String,
     #[schema(format = DateTime)]
     pub created_at: String,
+    /// When its message was asked in several wordings (ADR-0199), the request of each, this one among them, the first
+    /// one first. Empty otherwise. The other requests listed are those of the version the topic is at.
+    pub versions: Vec<Uuid>,
 }
 
 #[derive(Serialize, ToSchema)]
@@ -413,6 +416,7 @@ pub async fn topic(
                 question: r.question,
                 status: r.status,
                 created_at: rfc3339(r.created_at),
+                versions: r.versions,
             })
             .collect(),
     }))

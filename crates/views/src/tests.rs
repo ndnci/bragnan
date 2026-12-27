@@ -349,3 +349,32 @@ fn a_copy_for_others_reads_no_api() {
     let broken = "```view:table\n{\"source\": {\"api\": \"shop\"\n```";
     assert_eq!(still(broken, &words(), "en"), "Open it in the app.");
 }
+
+#[test]
+fn a_visitor_reads_the_values_that_are_given_and_nothing_of_where_they_come_from() {
+    let live = serde_json::json!({ "source": { "api": "shop", "path": "/orders?key=1" }, "columns": [{ "label": "Order" }],
+                       "rows": { "each": "/orders", "give": ["{{/number}}"] } });
+    let form = serde_json::json!({ "fields": [{ "name": "text", "label": "Note", "type": "text" }],
+                       "actions": [{ "label": "Add", "call": { "api": "shop", "path": "/notes", "body": { "text": "{{text}}" } } }] });
+    let inside =
+        serde_json::json!({ "items": [{ "title": "One", "text": format!("```view:form\n{form}\n```") }] });
+    let page = format!(
+        "# Orders\n\n```view:table\n{live}\n```\n\n```view:form\n{form}\n```\n\n```view:tabs\n{inside}\n```\n"
+    );
+    let given = serde_json::json!({ "columns": [{ "label": "Order" }], "rows": [["12"]] });
+    let shown = for_visitors(&page, |_| Some(given.clone()), &words(), "en");
+    assert!(shown.contains(r#"[["12"]]"#), "{shown}");
+    assert!(
+        shown.contains("Add") && !shown.contains("shop") && !shown.contains("/notes"),
+        "{shown}"
+    );
+    assert!(problems(&shown).is_empty(), "{:?}", problems(&shown));
+    let closed = for_visitors(&page, |_| None, &words(), "en");
+    assert!(
+        !closed.contains("shop") && !closed.contains("/orders"),
+        "{closed}"
+    );
+    // What asks nothing stays word for word.
+    let quiet = "Two plus two.\n\n```view:stats\n{\"items\":[{\"label\":\"Sum\",\"value\":4}]}\n```\n";
+    assert_eq!(for_visitors(quiet, |_| None, &words(), "en"), quiet);
+}
