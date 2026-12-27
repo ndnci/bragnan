@@ -14,6 +14,18 @@ function told(part: number, source = story): string[] {
   return titles(source).filter((title) => !out.some((pattern) => pattern.test(full(title))));
 }
 
+/**
+ * A forced click goes where the element was a moment ago: on a window that is still filling in, it lands beside, and
+ * nothing says so. Named here with the reason, and nowhere else.
+ */
+const FORCED = ['getByRole("combobox", { name: "Models to ask" })']; // the chosen models lie over the field
+
+it("clicks as people do: a click waits for what moves, and is never forced (#257)", () => {
+  const forced = story.split("\n").filter((line) => line.includes("force: true"));
+  expect(forced.filter((line) => !FORCED.some((named) => line.includes(named)))).toEqual([]);
+  expect(forced).toHaveLength(FORCED.length);
+});
+
 describe("the end-to-end story in parts", () => {
   it("tells every story, and each one once unless it is named", () => {
     const parts = partsOf(story);

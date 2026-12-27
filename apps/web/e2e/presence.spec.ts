@@ -565,7 +565,7 @@ test("home: the sphere projects what it is doing, which opens the real place, an
   const kept = () =>
     page.waitForResponse((r) => r.url().endsWith("/api/v1/me") && r.request().method() === "PATCH" && r.ok());
   const off = kept();
-  await wanted.click({ force: true });
+  await wanted.click();
   await expect(wanted).not.toBeChecked();
   await off;
   await page.goto(`/requests/${id}`);
@@ -573,7 +573,7 @@ test("home: the sphere projects what it is doing, which opens the real place, an
   await expect(hologram).toHaveCount(0);
   await page.goto("/account/general");
   const on = kept();
-  await wanted.click({ force: true });
+  await wanted.click();
   await expect(wanted).toBeChecked();
   await on;
   await page.unrouteAll({ behavior: "ignoreErrors" });
@@ -1139,14 +1139,14 @@ test("features: one list, and other programs talk to Bragnan once it is turned o
   const address = feature("Other programs talk to Bragnan like to a model");
   await expect(address).toBeVisible();
   await expect(address.getByText("Sensitive")).toBeVisible();
-  await address.getByRole("switch").click({ force: true });
+  await address.getByRole("switch").click();
   await expect(address.getByRole("switch")).toBeChecked();
   await expect(address).toContainText("/api/v1/openai");
   expect(await models()).toBe(200);
   const results = await (await still()).include('[role="dialog"]').analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
-  await address.getByRole("switch").click({ force: true });
+  await address.getByRole("switch").click();
   await expect(address.getByRole("switch")).not.toBeChecked();
   expect(await models()).toBe(404);
   await page.keyboard.press("Escape");
@@ -1205,10 +1205,10 @@ test("tools: a sensitive action waits for approval, then runs; rules live in Per
   // The kill switch.
   const kill = page.getByRole("switch", { name: "Stop Bragnan" });
   // Controlled by the server state: click, then wait for the answer.
-  await kill.click({ force: true });
+  await kill.click();
   await expect(kill).toBeChecked();
   await expect(page.getByText("Stopped", { exact: true })).toBeVisible();
-  await kill.click({ force: true });
+  await kill.click();
   await expect(kill).not.toBeChecked();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
@@ -1270,7 +1270,7 @@ test("personal data hidden: chosen with a word of one's own, and whole again in 
   await page.goto("/account/models");
   const card = page.getByRole("region", { name: "Your personal data" });
   const hide = card.getByRole("switch", { name: "Hide my personal data from every service" });
-  await hide.click({ force: true });
+  await hide.click();
   await expect(hide).toBeChecked();
   const words = card.getByRole("combobox", { name: "Also hide these words" });
   await words.fill("Harbour Street");
@@ -1295,7 +1295,7 @@ test("personal data hidden: chosen with a word of one's own, and whole again in 
   await expect(answer).not.toContainText("masked.invalid");
 
   await page.goto("/account/models");
-  await hide.click({ force: true });
+  await hide.click();
   await expect(hide).not.toBeChecked();
   await words.focus();
   await words.press("Backspace");
@@ -2005,7 +2005,7 @@ test("memory: remember, recall, documents, topics, graph, people and private mod
 
   // Private mode: nothing new is remembered.
   const privateMode = dialog.getByRole("switch", { name: "Remember nothing for now" });
-  await privateMode.click({ force: true });
+  await privateMode.click();
   await expect(privateMode).toBeChecked();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
@@ -2018,7 +2018,7 @@ test("memory: remember, recall, documents, topics, graph, people and private mod
   await expect(privateAgain).toBeChecked();
   await expect(privateAgain).toBeEnabled();
   await page.waitForTimeout(300); // let the panel finish opening
-  await privateAgain.click({ force: true });
+  await privateAgain.click();
   await expect(privateAgain).not.toBeChecked();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
@@ -2355,10 +2355,10 @@ test("topics: a request about something else leaves what is on screen, and goes 
   const switchAll = page.getByTestId("corrections-switch");
   await expect(page.getByTestId("corrections-topics")).toBeChecked();
   // The switch moves once the server has kept the choice.
-  await switchAll.click({ force: true });
+  await switchAll.click();
   await expect(switchAll).not.toBeChecked();
   await expect(page.getByTestId("corrections-topics")).toBeHidden();
-  await switchAll.click({ force: true });
+  await switchAll.click();
   await expect(switchAll).toBeChecked();
   await expect(page.getByTestId("corrections-topics")).toBeVisible();
   // Whether requests move is a choice.
@@ -2577,7 +2577,7 @@ test("talking in real time: Bragnan answers aloud, takes a request on the way, a
     for (const name of ["Talking in real time", "Showing the camera or the screen while talking"]) {
       await panel.getByRole("searchbox", { name: "Search a feature" }).fill(name);
       const feature = panel.getByRole("listitem").filter({ hasText: name }).first();
-      await feature.getByRole("switch").click({ force: true });
+      await feature.getByRole("switch").click();
       await expect(feature.getByRole("switch")).toBeChecked({ checked: on });
     }
     await page.keyboard.press("Escape");
@@ -2939,9 +2939,9 @@ test("notifications: channels, outgoing email, a test that tells the truth and w
   // These settings are personal, and email goes to the address of the account.
   await expect(channels).toContainText(`yours alone. The inbox keeps every notification`);
   await expect(channels).toContainText(email);
-  await channels.getByRole("switch", { name: "Assigned to you · Push" }).click({ force: true });
+  await channels.getByRole("switch", { name: "Assigned to you · Push" }).click();
   const quiet = dialog.getByRole("region", { name: "Quiet hours" });
-  await quiet.getByRole("switch", { name: "Use quiet hours" }).click({ force: true });
+  await quiet.getByRole("switch", { name: "Use quiet hours" }).click();
   await typeTime(quiet.getByRole("group", { name: "From" }), "21:30");
   await dialog.getByRole("button", { name: "Save", exact: true }).click();
   await expect(page.getByText("Saved", { exact: true }).first()).toBeVisible();
@@ -4003,8 +4003,8 @@ test("storage: add a bucket, then move every file there with checks, a switch an
   await settings.getByRole("textbox", { name: "Bucket", exact: true }).fill("bragnan");
   await settings.getByLabel("Access key ID").fill("e2e-access");
   await settings.getByLabel("Secret access key").fill("e2e-secret-value");
-  await settings.getByRole("switch", { name: /^Path-style addressing/ }).click({ force: true });
-  await settings.getByRole("switch", { name: /^Allow a private network address/ }).click({ force: true });
+  await settings.getByRole("switch", { name: /^Path-style addressing/ }).click();
+  await settings.getByRole("switch", { name: /^Allow a private network address/ }).click();
   await settings.getByRole("button", { name: "Add and test" }).click();
   const backends = settings.getByRole("list", { name: "Where files are stored" });
   await expect(backends.getByRole("listitem").filter({ hasText: "Office bucket" })).toContainText(
@@ -4061,7 +4061,7 @@ test("drives: a WebDAV drive is connected, browsed in Files, searched and copied
   await form.getByRole("textbox", { name: "Address" }).fill(address);
   await form.getByRole("textbox", { name: "User name" }).fill("ada");
   await form.getByLabel("Password", { exact: true }).fill("not-the-password");
-  await form.getByRole("switch", { name: /^On a private network/ }).click({ force: true });
+  await form.getByRole("switch", { name: /^On a private network/ }).click();
   await form.getByRole("button", { name: "Connect" }).click();
   // Tried before it is saved.
   await expect(form).toContainText("The server refused this user name and password");
@@ -4694,7 +4694,7 @@ test("my browser: a site allowed in the extension is read and used after an appr
     const panel = page.getByRole("dialog", { name: "Administration" });
     await panel.getByRole("searchbox", { name: "Search a feature" }).fill("people's own browsers");
     const feature = panel.getByRole("listitem").first();
-    await feature.getByRole("switch").click({ force: true });
+    await feature.getByRole("switch").click();
     await expect(feature.getByRole("switch")).toBeChecked({ checked: on });
     await page.keyboard.press("Escape");
     await expect(panel).toHaveCount(0);
@@ -4905,7 +4905,7 @@ test("company directory: it makes an account here, its group gives the role, and
   await panel
     .getByRole("searchbox", { name: "Search a feature" })
     .fill("Accounts kept by a company directory");
-  await feature.getByRole("switch").click({ force: true });
+  await feature.getByRole("switch").click();
   await expect(feature.getByRole("switch")).toBeChecked();
 
   // The key that the administrator copies to the directory.
@@ -4988,7 +4988,7 @@ test("company directory: it makes an account here, its group gives the role, and
   await panel
     .getByRole("searchbox", { name: "Search a feature" })
     .fill("Accounts kept by a company directory");
-  await feature.getByRole("switch").click({ force: true });
+  await feature.getByRole("switch").click();
   await expect(feature.getByRole("switch")).not.toBeChecked();
   await page.keyboard.press("Escape");
 });
@@ -5459,7 +5459,7 @@ test("roles: one written from a provided one, given to somebody, who sees what i
   const form = page.getByRole("form", { name: "New role" });
   await form.getByRole("textbox", { name: "Name", exact: true }).fill("Trainee");
   await form.getByRole("textbox", { name: "Description" }).fill("People here for a few weeks.");
-  await form.getByRole("switch", { name: "Add and change things" }).click({ force: true });
+  await form.getByRole("switch", { name: "Add and change things" }).click();
   await form.getByRole("textbox", { name: "Requests at once" }).fill("2");
   await page.screenshot({ path: "e2e/.results/role-form.png" });
   await form.getByRole("button", { name: "Create the role" }).click();
@@ -5576,7 +5576,7 @@ test("chats: a group for the members of a shared space, answered with its things
     const panel = page.getByRole("dialog", { name: "Administration" });
     await panel.getByRole("searchbox", { name: "Search a feature" }).fill("Shared spaces in groups");
     const feature = panel.getByRole("listitem").first();
-    await feature.getByRole("switch").click({ force: true });
+    await feature.getByRole("switch").click();
     await expect(feature.getByRole("switch")).toBeChecked({ checked: on });
     await page.keyboard.press("Escape");
     await expect(panel).toHaveCount(0);
@@ -5737,14 +5737,14 @@ test("autonomy: a mode says what it changes, then applies; what always asks is t
 
   // Taking something off the list asks first, and the warning stays.
   const erase = panel.getByRole("switch", { name: "Deleting for good" });
-  await erase.click({ force: true });
+  await erase.click();
   const sure = page.getByRole("dialog", { name: "Are you sure?" });
   await expect(sure).toContainText("Nothing brings them back.");
   // Escape answers no, and closes the question alone.
   await page.keyboard.press("Escape");
   await expect(sure).toHaveCount(0);
   await expect(erase).toBeChecked();
-  await erase.click({ force: true });
+  await erase.click();
   await sure.getByRole("button", { name: "Stop asking" }).click();
   await expect(erase).not.toBeChecked();
   await expect(panel.getByRole("alert").filter({ hasText: "Nothing brings them back." })).toBeVisible();
@@ -5948,7 +5948,7 @@ test("stats: totals, day by day with a table view, breakdowns, everyone and a CS
     .locator("label")
     .filter({ hasText: /^7 days$/ })
     .click();
-  await dialog.getByRole("switch", { name: "Everyone on this instance" }).click({ force: true });
+  await dialog.getByRole("switch", { name: "Everyone on this instance" }).click();
   await expect(dialog.getByRole("switch", { name: "Everyone on this instance" })).toBeChecked();
   await dialog
     .locator("label")
@@ -6804,7 +6804,7 @@ test("an app on the web: a visitor without an account uses its page, behind a pa
     const panel = page.getByRole("dialog", { name: "Administration" });
     await panel.getByRole("searchbox", { name: "Search a feature" }).fill("an app on the web");
     const feature = panel.getByRole("listitem").first();
-    await feature.getByRole("switch").click({ force: true });
+    await feature.getByRole("switch").click();
     await expect(feature.getByRole("switch")).toBeChecked({ checked: on });
     await page.keyboard.press("Escape");
     await expect(panel).toHaveCount(0);
@@ -6964,7 +6964,7 @@ test("skills: show once on the screen how something is done, and hand it over", 
     const panel = page.getByRole("dialog", { name: "Administration" });
     await panel.getByRole("searchbox", { name: "Search a feature" }).fill("Learning from a demonstration");
     const feature = panel.getByRole("listitem").first();
-    await feature.getByRole("switch").click({ force: true });
+    await feature.getByRole("switch").click();
     await expect(feature.getByRole("switch")).toBeChecked({ checked: on });
     await page.keyboard.press("Escape");
     await expect(panel).toHaveCount(0);
@@ -7043,7 +7043,7 @@ test("health data: the days a phone sent are drawn, kept from online models, and
     const panel = page.getByRole("dialog", { name: "Administration" });
     await panel.getByRole("searchbox", { name: "Search a feature" }).fill("Health data");
     const feature = panel.getByRole("listitem").first();
-    await feature.getByRole("switch").click({ force: true });
+    await feature.getByRole("switch").click();
     await expect(feature.getByRole("switch")).toBeChecked({ checked: on });
     await page.keyboard.press("Escape");
     await expect(panel).toHaveCount(0);
@@ -7094,7 +7094,7 @@ test("health data: the days a phone sent are drawn, kept from online models, and
 
   // Letting online models read it is asked first.
   const online = mine.getByRole("switch", { name: "Online models may read it" });
-  await online.click({ force: true });
+  await online.click();
   await confirmWith("Cancel", "Let online models read your health data?");
   await expect(online).not.toBeChecked();
 
@@ -7112,7 +7112,7 @@ test("bank accounts: a statement is shown, corrected, kept, and answers a questi
     const panel = page.getByRole("dialog", { name: "Administration" });
     await panel.getByRole("searchbox", { name: "Search a feature" }).fill("Bank accounts");
     const feature = panel.getByRole("listitem").first();
-    await feature.getByRole("switch").click({ force: true });
+    await feature.getByRole("switch").click();
     await expect(feature.getByRole("switch")).toBeChecked({ checked: on });
     await page.keyboard.press("Escape");
     await expect(panel).toHaveCount(0);
@@ -7315,7 +7315,7 @@ test("your own checks: start from a ready one, try it, see it refuse an action, 
     const panel = page.getByRole("dialog", { name: "Administration" });
     await panel.getByRole("searchbox", { name: "Search a feature" }).fill("your own checks");
     const feature = panel.getByRole("listitem").first();
-    await feature.getByRole("switch").click({ force: true });
+    await feature.getByRole("switch").click();
     await expect(feature.getByRole("switch")).toBeChecked({ checked: on });
     await page.keyboard.press("Escape");
     await expect(panel).toHaveCount(0);
@@ -7357,7 +7357,7 @@ test("your own checks: start from a ready one, try it, see it refuse an action, 
 
   await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "Permissions" }).click();
-  await row.getByRole("switch").click({ force: true });
+  await row.getByRole("switch").click();
   await expect(row).toContainText("Off");
   await row.getByRole("button", { name: /^Remove the check/ }).click();
   await page
@@ -7438,7 +7438,7 @@ test("email: add an account checked against its servers, a draft, a send after a
   // Commands by email need allowed senders and the mail server's name.
   await row.getByRole("button", { name: "Edit" }).click();
   const edit = page.getByRole("dialog", { name: address });
-  await edit.getByRole("switch", { name: "Accept commands by email" }).click({ force: true });
+  await edit.getByRole("switch", { name: "Accept commands by email" }).click();
   await edit.getByRole("button", { name: "Save" }).click();
   await expect(edit.getByText("This field is required.").first()).toBeVisible();
   await edit.getByRole("combobox", { name: "Allowed senders" }).fill("me@example.org");
@@ -7479,7 +7479,7 @@ test("calls: what Bragnan joined is listed with its notes, left after a question
     const panel = page.getByRole("dialog", { name: "Administration" });
     await panel.getByRole("searchbox", { name: "Search a feature" }).fill("Notes of video calls");
     const feature = panel.getByRole("listitem").first();
-    await feature.getByRole("switch").click({ force: true });
+    await feature.getByRole("switch").click();
     await expect(feature.getByRole("switch")).toBeChecked({ checked: on });
     await page.keyboard.press("Escape");
     await expect(panel).toHaveCount(0);
@@ -7794,7 +7794,7 @@ test("chats: link Telegram with a code, talk to the assistant and approve from t
   await expect(dialog.getByRole("switch", { name: /^Chat apps/ })).toBeChecked();
   await dialog.getByRole("tab", { name: "Chats" }).click();
   const approvals = row.getByRole("switch", { name: /^Answer approval requests here/ });
-  await approvals.click({ force: true });
+  await approvals.click();
   await expect(approvals).not.toBeChecked();
   await row.getByRole("button", { name: "Unlink" }).click();
   await confirmWith("Unlink");
@@ -8313,7 +8313,7 @@ test("agents outside: one is added by its card, and is asked something after a y
     .getByRole("dialog", { name: "Administration" })
     .getByRole("listitem", { name: "Agents outside Bragnan" });
   await page.getByRole("searchbox", { name: "Search a feature" }).fill("Agents outside Bragnan");
-  await feature.getByRole("switch").click({ force: true });
+  await feature.getByRole("switch").click();
   await expect(feature.getByRole("switch")).toBeChecked();
   await page.keyboard.press("Escape");
 
