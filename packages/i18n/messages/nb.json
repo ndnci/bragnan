@@ -334,6 +334,8 @@
       "server": "Server",
       "calendars": "Kalendere",
       "contacts": "Kontakter",
+      "bank": "Bank",
+      "healthData": "Helsedata",
       "drives": "Lagring på nett",
       "members": "Medlemmer",
       "subscription": "Abonnement",
@@ -1629,6 +1631,7 @@
       "other_workspace": "Den tilhører et annet arbeidsområde.",
       "other_server": "Dette er på en annen server enn den denne serveren bruker.",
       "unknown": "Ikke funnet, eller ikke delt med deg.",
+      "manager_only": "Kun en eier eller administrator av dette området kan gjøre dette.",
       "past": "Dette tidspunktet har allerede passert.",
       "too_far": "Dette er for langt frem i tid.",
       "read_only": "Dette kan ikke endres.",
@@ -1886,7 +1889,15 @@
       "no_function": "Dette programmet trenger en funksjon kalt before eller after.",
       "not_agent": "Ingen agent ble funnet på denne adressen.",
       "agent_version": "Denne agenten snakker ikke versjon 1 av A2A på en måte Bragnan kjenner.",
-      "elsewhere": "Denne agenten svarer på et annet nettsted enn det du skrev."
+      "elsewhere": "Denne agenten svarer på et annet nettsted enn det du skrev.",
+      "token_used": "Denne tokenen er allerede brukt, eller er ikke gyldig.",
+      "not_active": "Denne applikasjonen er ikke aktiv ennå.",
+      "redirect_missing": "Denne applikasjonen kjenner ikke adressen til din Bragnan.",
+      "action_needed": "Banken din venter på noe fra deg: se på nettsiden sin.",
+      "unpaid": "Dette abonnementet er ikke betalt.",
+      "no_accounts": "Ingen konto ble oppgitt.",
+      "not_statement": "Denne filen er ikke en kontoutskrift Bragnan kan lese.",
+      "no_lines": "Ingen linje ble forstått i denne filen."
     },
     "payload_too_large": "Dette er større enn tillatt.",
     "demo": "Ikke en del av demoen: på din egen Bragnan fungerer dette."
@@ -2048,6 +2059,10 @@
         "phone_goal": "Hva samtalen gjelder",
         "phone_may_tell": "Hva som kan fortelles om deg",
         "phone_language": "Språk for samtalen",
+        "call_title": "Samtale",
+        "call_place": "Hvor",
+        "call_name": "Dens navn der",
+        "call_hello": "Hva den skriver til alle",
         "pack": "Pakke",
         "pack_skills": "Ferdigheter slått på",
         "pack_automations": "Automatiseringer lagt til, satt på pause",
@@ -2056,7 +2071,12 @@
         "pack_instructions": "Instruksjoner lagret i minnet ditt",
         "coding_agent": "Kodeagent",
         "works_in": "Arbeider i",
-        "task": "Arbeid"
+        "task": "Arbeid",
+        "comment_on": "Fil",
+        "comment_about": "Om disse ordene",
+        "comment": "Kommentar",
+        "comment_answered": "Svarer på denne kommentaren",
+        "comment_settled": "Marker som avsluttet"
       },
       "oneByOne": "Svar én etter én",
       "together": "Svar alle på én gang ({count})",
@@ -4251,6 +4271,7 @@
         "proposal": "Endring foreslått for en automatisering"
       },
       "file": {
+        "comment": "Kommentar på en fil",
         "quarantined": "Fil satt i karantene"
       },
       "approval": {
@@ -4309,6 +4330,9 @@
       "goal": {
         "reached": "Mål nådd",
         "paused": "Mål satt på vent"
+      },
+      "call": {
+        "over": "Samtale avsluttet"
       }
     },
     "allRead": "Du har lest alt.",
@@ -5002,7 +5026,15 @@
       "tooLarge": "Filer over {size} redigeres på en datamaskin, og lastes deretter opp igjen som en ny versjon.",
       "notUtf8": "Denne filen er ikke skrevet i UTF-8. Å redigere den her ville skade den: last den ned, og last deretter opp den nye versjonen.",
       "notEditable": "Denne filen kan ikke redigeres her.",
-      "failed": "Filen kunne ikke åpnes. Gå tilbake og prøv igjen."
+      "failed": "Filen kunne ikke åpnes. Gå tilbake og prøv igjen.",
+      "hintNote": "[[ lenker til en annen fil.",
+      "together": {
+        "with": "{count, plural, one {{names} er også i denne filen. Det dere skriver vises for den andre.} other {{names} er også i denne filen. Det dere skriver vises for alle.}}",
+        "cut": "Tilkoblingen er brutt: det du skriver deles ikke foreløpig. Det gjenopptas så snart tilkoblingen er tilbake. Hold denne siden åpen.",
+        "found": "Det som ble skrevet her og ikke lagret, er tilbake.",
+        "discard": "Angre for alle",
+        "discardConfirm": "Angre alt som er skrevet her siden siste lagring, av deg og av andre? Alle som har denne filen åpen, går tilbake til den siste versjonen. Dette kan ikke angres."
+      }
     },
     "emptyTrashAction": "Tøm papirkurven",
     "emptyTrashConfirm": "Slett alt i papirkurven for godt? Dette kan ikke angres.",
@@ -5228,6 +5260,47 @@
       "approximate": "Denne forhåndsvisningen er nær filen, men ikke nøyaktig: skrifttyper og sideskift kan avvike i Word, Excel eller PowerPoint.",
       "loading": "Leser filen…",
       "empty": "Dette arket er tomt."
+    },
+    "linked": {
+      "title": "Lenkede notater",
+      "intro": "Skriv navnet på en fil mellom doble parenteser, som i [[Trip to Porto]], og det blir en lenke. Å gi nytt navn til filen ødelegger ingenting.",
+      "from": "Navngitt av",
+      "fromNone": "Ingen notat navngir denne ennå.",
+      "names": "Dette notatet navngir",
+      "namesNone": "Dette notatet navngir ingen andre ennå.",
+      "missing": "Ingen fil har dette navnet ennå",
+      "create": "Opprett den",
+      "createNamed": "Opprett {name}",
+      "createTitle": "Opprett «{name}»?",
+      "createText": "Ingen fil har dette navnet ennå. Det vil være en Markdown-fil, i samme mappe som denne.",
+      "offered": "Filer å lenke",
+      "nothingYet": "Dette notatet er tomt."
+    },
+    "comments": {
+      "title": "Kommentarer",
+      "intro": "Sett av alle som ser denne filen. Velg ord i filen for å kommentere dem; selve filen endres ikke. Den som la til filen, og de i samme diskusjon, blir varslet.",
+      "empty": "Ingen åpen kommentar.",
+      "showSettled": "{count, plural, one {Vis # avsluttet} other {Vis # avsluttet}}",
+      "hideSettled": "Skjul de avsluttede",
+      "yours": "Din kommentar",
+      "send": "Kommenter",
+      "these": "Kommenter disse ordene",
+      "noQuote": "Kommenter hele filen i stedet",
+      "nothing": "Skriv noe først.",
+      "showQuote": "Vis disse ordene i filen",
+      "quoteGone": "Disse ordene er ikke i filen lenger.",
+      "yourAnswer": "Ditt svar",
+      "answer": "Svar",
+      "settle": "Marker som avsluttet",
+      "reopen": "Åpne igjen",
+      "settled": "Avsluttet",
+      "settledInfo": "Markert som avsluttet av {name}, {date}",
+      "someone": "Noen",
+      "byAssistant": "via assistenten sin,",
+      "edited": "endret",
+      "edit": "Endre denne kommentaren",
+      "saveEdit": "Lagre",
+      "delete": "Slett denne kommentaren"
     }
   },
   "storage": {
@@ -8250,7 +8323,20 @@
       "subjects": "Hvilket emne i minnet ditt hver enkelt handler om:",
       "subjectOf": "Emne i minnet ditt for {topic}",
       "found": "Funnet for hver forespørsel",
-      "foundHint": "Assistenten din finner emnet selv."
+      "foundHint": "Assistenten din finner emnet selv.",
+      "about": "Hva denne gruppen handler om",
+      "mine": "Dine egne ting",
+      "mineHint": "Bare du får svar, med alt assistenten din vet og kan gjøre for deg.",
+      "spaceHint": "Medlemmene får svar der, med filene og oppgavene.",
+      "tie": "Knytt til dette området",
+      "tieTitle": "Knytt {group} til {space}?",
+      "tieConfirm": "Medlemmene av {space} som har sin egen chat tilknyttet, får svar i denne gruppen, med filene og oppgavene til det området. Alle i gruppen leser svarene, også de som ikke er i {space}. Ingenting av ditt eget brukes der lenger.",
+      "tied": "Denne gruppen handler nå om {space}.",
+      "untied": "Denne gruppen handler om dine egne ting igjen.",
+      "tiedRules": "Medlemmer får svar når de nevner assistenten, svarer den eller sender den en kommando. Hver forespørsel bruker modellen og forbruksgrensene til den som spør, og ingenting av det huskes.",
+      "tiedOff": "Delte områder i grupper er slått av på denne serveren: ingen får svar i denne gruppen. En administrator kan slå dem på i Administrasjon, Funksjoner.",
+      "tiedLeft": "Du er ikke lenger medlem av området til denne gruppen: ingen får svar i den. Velg «{mine}» for å få svar der igjen.",
+      "noSpaces": "En gruppe kan også være for medlemmer av et delt område, når du er eier eller administrator av et."
     }
   },
   "apis": {
@@ -9450,6 +9536,8 @@
       "honest": "En liten server kan transkribere korte meldinger, men ikke holde følge med en flytende samtale: bruk målingen nedenfor før du stoler på den.",
       "sttTitle": "Tale til tekst",
       "ttsTitle": "Stemmer",
+      "whoTitle": "Hvem snakker i et opptak",
+      "whoIntro": "I notatene til et opptak, eller til en samtale Bragnan deltok i, blir hver setning tildelt sin stemme: «Stemme 1», «Stemme 2». Dette skjer på denne serveren, selv når en leverandør skriver ned ordene. Det som beholdes av en stemme, for å kjenne den igjen et minutt senere, blir glemt når opptaket er skrevet ned.",
       "multilingual": "mange språk",
       "reasons": {
         "memory_low": "Ikke nok minne for denne modellen.",
@@ -10610,7 +10698,8 @@
     "views": {
       "day": "Dag",
       "week": "Uke",
-      "month": "Måned"
+      "month": "Måned",
+      "calls": "Samtaler"
     },
     "view": "Vis",
     "previous": {
@@ -10685,6 +10774,63 @@
       "ends": "Slutter"
     },
     "openDayWith": "Vis {day} ({count, plural, one {# oppføring} other {# oppføringer}})"
+  },
+  "calls": {
+    "title": "Samtaler Bragnan deltar i",
+    "intro": "Gi lenken til en videosamtale: Bragnan kommer inn som en gjest som sier at den er en AI, lytter, og lager notater når samtalen er over. Den spør deg før hver samtale, snakker aldri, og lagrer ingen lyd.",
+    "agree": "Alle i en samtale må godta at den blir skrevet ned. Fortell dem på forhånd: i mange land krever loven det.",
+    "link": "Lenke til samtalen",
+    "linkAbout": "Google Meet, Zoom, Microsoft Teams eller Jitsi Meet",
+    "ask": "Be Bragnan om å delta",
+    "asked": "Bli med i denne samtalen nå og lag notater for meg: {link}",
+    "needLink": "Lim inn lenken til invitasjonen først.",
+    "role": "Din rolle tillater ikke at Bragnan deltar i samtaler.",
+    "off": "Bragnan deltar ikke i noen samtaler her: en administrator slår det på i Administrasjon, Funksjoner. Samtalene den tidligere deltok i, forblir i listen.",
+    "offShort": "Slått av av en administrator.",
+    "empty": "Ingen samtale ennå. Lim inn en lenke ovenfor, eller spør Bragnan i en samtale.",
+    "failed": "Samtalene kunne ikke lastes inn.",
+    "states": {
+      "coming": "På vei",
+      "waiting": "Venter på å bli sluppet inn",
+      "in": "I samtalen",
+      "leaving": "Forlater",
+      "over": "Over",
+      "missed": "Ikke deltatt"
+    },
+    "about": {
+      "coming": "Bragnan åpner samtalen.",
+      "waiting": "Noen i samtalen må slippe den inn. Den venter i maks {$callWaitsMinutes} minutter.",
+      "in": "Bragnan er der og skriver ned det som blir sagt.",
+      "leaving": "Den forlater innen et halvt minutt, når de siste ordene er skrevet ned.",
+      "over": "Samtalen er over.",
+      "missed": "Bragnan kunne ikke komme inn i denne samtalen."
+    },
+    "why": {
+      "quiet": "Ingen ble hørt på {$callStillMinutes} minutter, så Bragnan forlot.",
+      "too_long": "Bragnan forlater en samtale etter {$callHours} timer.",
+      "not_let_in": "Ingen slapp Bragnan inn innen {$callWaitsMinutes} minutter.",
+      "refused": "Noen i samtalen avviste Bragnan.",
+      "account": "Denne samtalen tar kun imot personer med en konto. Den som organiserer den, kan slippe inn gjester.",
+      "password": "Passordet til samtalen mangler eller er feil. Gi det til Bragnan sammen med lenken.",
+      "no_such_call": "Det er ingen samtale på denne lenken lenger. Sjekk invitasjonen.",
+      "not_started": "Samtalen hadde ikke begynt. Spør igjen når noen er der.",
+      "full": "Samtalen er full.",
+      "unreachable": "Siden til samtalen åpnet seg ikke.",
+      "budget": "Budsjettet ditt er brukt opp, så Bragnan sluttet å lytte og forlot.",
+      "engine": "Tjenesten som gjør tale om til tekst, mislyktes flere ganger, så Bragnan forlot. Du velger en annen i Min Bragnan, Stemme.",
+      "deaf": "Nettleseren kunne ikke høre samtalen.",
+      "no_browser": "Nettleseren som går til samtaler, kunne ikke starte.",
+      "lost": "Nettleseren stoppet før slutten. Det som ble skrevet ned frem til da, er bevart."
+    },
+    "says": "Hva siden sa: {words}",
+    "unkept": "Filene dine er fulle, så ordene fra denne samtalen kunne ikke lagres der. Gjør plass, og lagre dem deretter.",
+    "lasted": "{when}, {minutes, plural, one {# minutt} other {# minutter}}",
+    "leave": "Forlat samtalen",
+    "words": "Det som ble sagt",
+    "notes": "Notatene",
+    "request": "Forespørselen",
+    "keep": "Behold ordene",
+    "remove": "Fjern"
   },
   "calendars": {
     "title": "Kalendere",
@@ -10878,6 +11024,174 @@
       "needs_sign_in": "Kontakttjenesten godtok ikke innloggingen. Prøv igjen.",
       "protocol": "Logget inn, men kontakttjenesten svarte på en uventet måte.",
       "too_many": "Du har koblet til så mange adressebøker som tillatt."
+    }
+  },
+  "bank": {
+    "title": "Bankkontoer",
+    "intro": "Kontoene du lar Bragnan lese. Assistenten din svarer deretter på spørsmål om saldoer og forbruk. Den leser bare: ingenting her kan betale eller flytte penger, og Bragnan ber aldri om passordet til banken din. Det den leser for å svare deg, går til modellen du bruker: med en nettbasert modell, til selskapet som driver den.",
+    "off": "En administrator har slått av bankkontoer på denne instansen. Ingenting leses, og assistenten din ser ingen av dem. Du kan fortsatt fjerne dine.",
+    "offShort": "Slått av på denne instansen.",
+    "add": {
+      "enable": "Bank i Europa",
+      "simplefin": "Bank i USA eller Canada",
+      "file": "Kontoutskriftsfil"
+    },
+    "kinds": {
+      "enable": "Enable Banking",
+      "simplefin": "SimpleFIN",
+      "file": "Kontoutskriftsfil"
+    },
+    "empty": "Ingen bank ennå. Koble til din over. En fil lagret på bankens nettside fungerer for alle banker.",
+    "accountsOf": "Kontoer til {name}",
+    "lineCount": "{count, plural, =0 {ingen linje} one {# linje} other {# linjer}}",
+    "read": "lest {date}",
+    "given": "gitt {date}",
+    "until": "tillatelse til {date}",
+    "status": {
+      "ok": "Fungerer",
+      "reading": "Leses",
+      "waiting": "Venter på deg",
+      "error": "Problem",
+      "file": "Lest én gang"
+    },
+    "statusInfo": {
+      "ok": "Siste gjennomgang fungerte. Bragnan leser denne banken flere ganger om dagen.",
+      "reading": "Bragnan leser denne banken nå. Første gang kan ta noen minutter.",
+      "waiting": "Du gikk til bankens nettside og har ikke kommet tilbake ennå. Etter en time forsvinner denne linjen av seg selv.",
+      "error": "Siste gjennomgang mislyktes. Bragnan venter lenger etter hver feil, og stopper etter noen dager til du ber om det.",
+      "file": "En fil endrer seg ikke av seg selv: legg til neste kontoutskrift når du har den. Linjer som allerede er der, legges ikke til to ganger."
+    },
+    "problems": {
+      "auth_failed": "Tilgangen ble nektet. Den kan ha blitt trukket tilbake: gi den på nytt.",
+      "token_used": "Denne tokenen er allerede brukt, eller er ikke en SimpleFIN-token. Lag en ny. Hvis du ikke brukte den selv, slett den hos SimpleFIN.",
+      "not_active": "Denne applikasjonen er ikke aktiv ennå. Hos Enable Banking, koble bankkontoene dine til den, og prøv igjen.",
+      "redirect_missing": "Denne applikasjonen kjenner ikke adressen til din Bragnan. Hos Enable Banking, legg til omdirigeringsadressen vist ovenfor, og prøv igjen.",
+      "needs_sign_in": "Tillatelsen gitt i banken er utløpt. Gi den på nytt for å fortsette.",
+      "action_needed": "Banken din venter på noe fra deg. Se på nettsiden deres, og bruk deretter «Les igjen».",
+      "unpaid": "SimpleFIN-abonnementet ditt er ikke betalt. Se på SimpleFIN-kontoen din, og bruk deretter «Les igjen».",
+      "busy": "Denne banken ble lest så mange ganger som den tillater i dag. Bragnan prøver igjen senere.",
+      "no_accounts": "Banken ga ingen konto. Hos Enable Banking, koble kontoene du ønsker til applikasjonen din, og gi deretter tillatelsen på nytt.",
+      "refused": "Tillatelsen ble ikke gitt.",
+      "unreachable": "Tjenesten svarte ikke.",
+      "not_allowed": "Denne adressen er ikke en av tjenestens.",
+      "too_large": "Det er for mye der til å bli lest.",
+      "protocol": "Tjenesten svarte på en uventet måte.",
+      "not_statement": "Denne filen er ikke en kontoutskrift Bragnan kan lese. Lagre den som CSV, OFX eller CAMT.053.",
+      "no_lines": "Ingen linje ble forstått i denne filen. Si hva hver kolonne er.",
+      "other": "Siste forsøk mislyktes."
+    },
+    "givenUp": "Bragnan prøver ikke lenger selv: bruk «Les på nytt» når det er reparert.",
+    "allowAgain": "Gi tillatelsen på nytt",
+    "goToBank": "Gå til banken",
+    "syncNow": "Les på nytt",
+    "readNow": "Les på nytt.",
+    "nextFile": "Legg til en kontoutskrift",
+    "rename": "Gi nytt navn",
+    "renameTitle": "Gi nytt navn til {name}",
+    "remove": "Fjern",
+    "removeConfirm": "Fjern {name} fra Bragnan, med kontoene og linjene deres? Tillatelsen gitt til banken opphører. Ingenting annet endres der.",
+    "removeFileConfirm": "Fjern {name} fra Bragnan, med alle linjene? Filene dine endres ikke.",
+    "label": "Navn i Bragnan",
+    "labelHint": "For å vite hvor hver konto kommer fra.",
+    "connect": "Koble til",
+    "connected": "Tilkoblet. Kontoene dine leses.",
+    "fileRead": "{count, plural, one {# linje lest.} other {# linjer lest.}}",
+    "key": {
+      "saved": "Nøkkelen din for Enable Banking er lagret, kryptert: applikasjon {id}.",
+      "forget": "Glem nøkkelen",
+      "forgetConfirm": "Glem nøkkelen din for Enable Banking? Det som er lest forblir, men bankene den åpnet leses ikke lenger."
+    },
+    "simplefin": {
+      "title": "Koble til en bank i USA eller Canada",
+      "intro": "SimpleFIN Bridge leser bankene dine og gir Bragnan rett til å se, aldri å betale. Det er en betalt tjeneste, på en av dine kontoer. Koble til bankene dine der, lag et oppsetts-token for Bragnan, og lim det inn her.",
+      "open": "Åpne SimpleFIN",
+      "token": "Oppsetts-token",
+      "tokenHint": "Det fungerer én gang. Tilgangen det gir, lagres kryptert og vises aldri igjen."
+    },
+    "enable": {
+      "title": "Koble til en bank i Europa",
+      "intro": "Enable Banking åpner bankene i Det europeiske økonomiske samarbeidsområdet. Det er gratis for dine egne kontoer, med en egen nøkkel du lager én gang. Bedriftskontoer og andres kontoer er ikke tillatt.",
+      "steps": {
+        "create": "Åpne en konto hos Enable Banking og opprett en produksjonsapplikasjon.",
+        "redirect": "I den applikasjonen, oppgi denne omdirigeringsadressen:",
+        "link": "Aktiver applikasjonen ved å koble bankkontoene dine til den. Bare kontoene som er koblet til der, kan leses.",
+        "give": "Oppgi applikasjons-ID-en og nøkkelfilen du lastet ned her."
+      },
+      "open": "Åpne Enable Banking",
+      "redirect": "Omdirigeringsadresse",
+      "id": "Applikasjons-ID",
+      "key": "Privat nøkkel",
+      "keyHint": "Lagres kryptert, vises aldri igjen.",
+      "keyFile": "Velg nøkkelfilen (.pem)",
+      "saveKey": "Sjekk og lagre",
+      "chooseIntro": "Du går til bankens nettside for å si ja, og kommer så tilbake hit. Bragnan ser verken brukernavnet eller passordet ditt.",
+      "country": "Bankens land",
+      "bank": "Bank",
+      "loading": "Søker etter bankene…",
+      "noBank": "Ingen bank i dette landet kan leses. En kontoutskriftsfil fungerer for alle banker.",
+      "days": "{count, plural, one {Denne banken ber om tillatelsen din på nytt etter # dag.} other {Denne banken ber om tillatelsen din på nytt etter # dager.}}",
+      "go": "Gå til banken"
+    },
+    "file": {
+      "title": "Les en kontoutskrift",
+      "intro": "Ingenting lagres før du sier ifra. Bragnan lagrer linjene, ikke filen, og bare de siste tegnene i kontonummeret.",
+      "tableIntro": "Hver bank skriver filene sine på sin egen måte. Sjekk at Bragnan forsto din, og rett opp hva hver kolonne er om nødvendig. Den lagrer linjene, ikke filen.",
+      "columnsTitle": "Hva hver kolonne er",
+      "column": "Kolonne {number}",
+      "noColumn": "Ingen",
+      "columns": {
+        "date": "Dato",
+        "amount": "Beløp",
+        "way": "Ord som sier hvilken vei (debet, kredit)",
+        "out": "Penger som gikk ut",
+        "in": "Penger som kom inn",
+        "who": "Butikk eller person",
+        "what": "Beskrivelse"
+      },
+      "dates": "Datoer skrives",
+      "orders": {
+        "dmy": "Dag, måned, år",
+        "mdy": "Måned, dag, år",
+        "ymd": "År, måned, dag"
+      },
+      "amounts": "Hvordan beløp skrives",
+      "oneColumn": "I én kolonne",
+      "twoColumns": "I to kolonner",
+      "currency": "Valuta",
+      "currencyHint": "Filen sier det ikke.",
+      "understood": "{count, plural, =0 {Hva Bragnan forsto} one {Hva Bragnan forsto: # linje} other {Hva Bragnan forsto: # linjer}}",
+      "nothing": "Ingen linje er forstått ennå. Si hvilke kolonner som inneholder dato og beløp.",
+      "check": "Et beløp med minustegn gikk ut. Hvis tegnene eller datoene er feil, endre kolonnene.",
+      "keep": "{count, plural, =0 {Behold linjene} one {Behold # linje} other {Behold # linjer}}"
+    },
+    "lines": {
+      "title": "Linjer",
+      "intro": "Hva assistenten din kan lese, de nyeste først.",
+      "field": "En butikk, en person, et ord fra linjen",
+      "account": "Konto",
+      "allAccounts": "Alle kontoer",
+      "from": "Fra",
+      "to": "Til",
+      "way": "Hvilken vei penger gikk",
+      "ways": {
+        "all": "Alle",
+        "out": "Ut",
+        "in": "Inn"
+      },
+      "none": "Ingen linje samsvarer.",
+      "noText": "Ingen tekst",
+      "pending": "ikke talt opp av banken ennå",
+      "more": "Vis mer"
+    },
+    "outcome": {
+      "expired": "Å gå til banken tok for lang tid. Start på nytt.",
+      "refused": "Du ga ikke tillatelse i banken din. Ingenting er lest.",
+      "no_accounts": "Banken din sa ja, men ga ingen konto. I Enable Banking, koble kontoene dine til applikasjonen din først.",
+      "required": "Nøkkelen din for Enable Banking er ikke lenger der. Gi den på nytt.",
+      "auth_failed": "Enable Banking avviste nøkkelen din. Gi den på nytt.",
+      "unreachable": "Enable Banking svarte ikke. Prøv igjen senere.",
+      "busy": "Denne banken ble lest så mange ganger som den tillater i dag. Prøv igjen i morgen.",
+      "protocol": "Banken svarte på en uventet måte. Prøv igjen senere."
     }
   },
   "drives": {
@@ -11270,7 +11584,74 @@
       "pack_removed": "Tok bort en pakke",
       "own_check_added": "La til en egen sjekk",
       "own_check_changed": "Endret en egen sjekk",
-      "own_check_removed": "Fjernet en egen sjekk"
+      "own_check_removed": "Fjernet en egen sjekk",
+      "bank_source_created": "Koblet til en bank",
+      "bank_source_removed": "Fjernet en bank",
+      "bank_key_saved": "Lagret en nøkkel for Enable Banking",
+      "bank_key_removed": "Glemte en nøkkel for Enable Banking",
+      "contacts_account_created": "Koblet til en adressebok",
+      "contacts_account_removed": "Fjernet en adressebok",
+      "app_public": "Satt en app på nettet, eller endret hvordan",
+      "app_public_stop": "Tok en app av nettet",
+      "app_requested": "Ba en administrator om en app",
+      "auth_idle_access_closed": "Lukket innlogginger og tokens som ingen lenger brukte",
+      "automation_script_approve": "Godkjente skriptet til en automasjon",
+      "automation_script_reject": "Avviste skriptet til en automasjon",
+      "browser_sites_forgotten": "Glemte nettstedene nettleseren var logget inn på",
+      "browser_sites_updated": "Endret om nettleseren forblir logget inn på nettsteder",
+      "card_issuer_connect": "Koblet til en korttjeneste",
+      "card_issuer_disconnect": "Koblet fra en korttjeneste",
+      "card_issuer_sign_in": "Logget inn på en korttjeneste",
+      "card_issuer_update": "Endret en korttjeneste",
+      "card_limits_set": "Endret grensene til et kort",
+      "chat_group_connected": "Koblet til en gruppe i en chatteapp",
+      "chat_group_disconnected": "Koblet fra en gruppe i en chatteapp",
+      "chat_group_tied": "Ga en chattegruppe til medlemmene av et rom",
+      "chat_group_untied": "Tok tilbake en chattegruppe fra medlemmene av et rom",
+      "drive_item_deleted": "Slettet en fil fra en lagring på nett",
+      "drive_item_exported": "Kopierte en fil til en lagring på nett",
+      "drive_item_imported": "Kopierte en fil fra en lagring på nett",
+      "drive_item_renamed": "Omdøpte en fil på en lagring på nett",
+      "drive_item_uploaded": "Sendte en fil til en lagring på nett",
+      "github_app_removed": "Fjernet GitHub-appen til instansen",
+      "github_disconnected": "Koblet fra GitHub",
+      "health_recheck": "Sjekket helsen til instansen på nytt",
+      "instance_mail_removed": "Fjernet e-postserveren til instansen",
+      "instance_mail_set": "Endret e-postserveren til instansen",
+      "issued_card_close": "Lukket et kort laget for ett kjøp",
+      "issued_card_request": "Ba om et kort laget for ett kjøp",
+      "mcp_server_approved": "Godkjente en MCP-server assistenten foreslo",
+      "mcp_server_proposed": "Foreslo en MCP-server",
+      "provider_local_models_create": "La til modellene til denne serveren",
+      "sandbox_feature_requested": "Ba en administrator om en del av sandkassen",
+      "automation_sign_in_add": "Lot en automasjon bruke en innlogging",
+      "automation_sign_in_remove": "Tok tilbake en innlogging fra en automasjon",
+      "admin_sandbox_requests_accepted": "Slo på en del av sandkassen som ble bedt om",
+      "admin_sandbox_requests_declined": "Avslo en del av sandkassen som ble bedt om",
+      "health_security_accepted": "Godtok en bemerkning fra sikkerhetssjekken",
+      "skill_installed_from_catalog": "Installerte en ferdighet fra katalogen",
+      "mcp_screen_called": "Brukte skjermen til en MCP-server",
+      "calendar_account_created": "Koblet til en kalender",
+      "calendar_account_removed": "Koblet fra en kalender",
+      "github_draft_linked": "Lenket et utkast til GitHub",
+      "github_connected": "Koblet til GitHub",
+      "github_app_created": "Satte opp GitHub-appen til instansen",
+      "profile_avatar": "Endret bildet sitt",
+      "admin_updates_checks": "Endret om Bragnan ser etter oppdateringer",
+      "storage_migration_delete_source": "Slettet filene som ble etterlatt ved en flytting av lagringen",
+      "vault_rotate": "Endret nøkkelen som beskytter hvelvet",
+      "admin_server_job": "Startet en handling på serveren",
+      "admin_server_backups": "Endret sikkerhetskopiene av serveren",
+      "admin_server_antivirus": "Skrudde virusskanningen på eller av",
+      "admin_work_stop": "Stoppet en oppgave på serveren",
+      "computer_connected": "Koblet til en datamaskin",
+      "app_install_policy_changed": "Endret hvem som kan installere apper",
+      "app_requests_settled": "Besvarte forespørslene for en app",
+      "app_published_to_catalog": "Publiserte en app i katalogen",
+      "drive_added": "Koblet til en lagring på nett",
+      "drive_removed": "Koblet fra en lagring på nett",
+      "drive_shared": "Endret hvem som kan bruke en lagring på nett",
+      "import_server_command": "Kjørte en kommando på den gamle serveren, for en import"
     },
     "areas": {
       "admin": "administrasjon",
@@ -11869,6 +12250,8 @@
       "addresses_read": "Les en mottatt melding",
       "addresses_send": "Send fra min adresse",
       "call_by_phone": "Ring et telefonnummer",
+      "join_call": "Bli med i en samtale",
+      "leave_call": "Forlat samtalen",
       "app_authoring_guide": "Les appskrivingsguiden",
       "app_catalog_install": "Installer en app fra katalogen",
       "app_catalog_search": "Søk i appkatalogen",
@@ -11944,6 +12327,9 @@
       "mail_search": "Søk i e-post",
       "mail_send": "Send en e-post",
       "read_file": "Les en fil i Filer",
+      "linked_files": "Se notatene lenket til en fil",
+      "read_comments": "Les kommentarene på en fil",
+      "comment_file": "Kommenter på en fil",
       "write_file": "Skriv en tekstfil i Filer",
       "write_office_file": "Skriv en Word-, Excel- eller PowerPoint-fil",
       "recall": "Søk i minne",
@@ -12017,6 +12403,8 @@
       "my_browser_act": "Handle i nettleseren min",
       "my_phone": "Spør telefonen min",
       "find_contact": "Finn en kontakt",
+      "read_bank": "Les bankkontoer",
+      "read_health": "Les helsedata",
       "set_goal": "Forfølge et mål",
       "list_goals": "Liste over mål",
       "change_goal": "Endre et mål",
@@ -12031,6 +12419,8 @@
       "addresses_read": "Leser én melding mottatt på disse adressene.",
       "addresses_send": "Sender en e-post fra én av disse adressene, etter at du har godkjent det.",
       "call_by_phone": "Ringer et nummer for deg og forteller deg hva som kom ut av det, etter at du har godkjent samtalen.",
+      "join_call": "Går til en videosamtale for deg, etter at du godkjenner den, og skriver notater.",
+      "leave_call": "Forlater videosamtalen den ble med i for deg.",
       "app_authoring_guide": "Leser hvordan en Bragnan-app skrives, før du lager en.",
       "app_catalog_install": "Installerer en app fra katalogen, etter at du har godkjent tillatelsene.",
       "app_catalog_search": "Søker etter en app som gjør det du trenger.",
@@ -12106,6 +12496,9 @@
       "mail_search": "Finner e-poster i innboksen din, etter avsender, ord eller dato.",
       "mail_send": "Sender en e-post fra kontoen din, etter at du godkjenner den.",
       "read_file": "Leser teksten i en av filene dine.",
+      "linked_files": "Finner notatene et notat navngir, og de som navngir det.",
+      "read_comments": "Leser hva personer skrev ved siden av en fil.",
+      "comment_file": "Skriver en kommentar ved siden av en fil, svarer på en, eller markerer en som avsluttet.",
       "write_file": "Skriver en tekstfil i Filer, eller endrer en.",
       "write_office_file": "Skriver en Word-, Excel- eller PowerPoint-fil i filene dine.",
       "recall": "Søker i det den husker og dokumentene dine.",
@@ -12179,6 +12572,8 @@
       "my_browser_act": "Trykker, skriver og velger på sidene i din egen nettleser, på nettstedene der du har tillatt det.",
       "my_phone": "Spør telefonen din om et sted, en kontakt eller hendelser, og du sender det eller ikke.",
       "find_contact": "Finner en adresse, et nummer eller en bursdag i adressebøkene du har koblet til.",
+      "read_bank": "Leser saldoer, betalinger og totaler for bankkontoene du har koblet til.",
+      "read_health": "Leser hva telefonen din sier om skritt, søvn, hjerte, vekt og treningsøkter.",
       "set_goal": "Holder på med noe du vil oppnå, omgang etter omgang, uten å bli spurt igjen.",
       "list_goals": "Viser målene Bragnan jobber med for deg, og hvor langt hvert enkelt har kommet.",
       "change_goal": "Setter et mål på pause, fortsetter med det, gir det opp, eller endrer hvor mange omganger det kan ta.",
@@ -12193,6 +12588,8 @@
       "addresses_read": "Leser én melding mottatt på disse adressene: avsender, mottakere, dato, emne, tekst og navnene på vedleggene. Selve vedleggene åpnes ikke.",
       "addresses_send": "Sender en e-post fra en av adressene dine på denne serverens domene, hovedadressen med mindre du oppgir en annen. Du godkjenner hver melding før den sendes.",
       "call_by_phone": "Ringer et telefonnummer for deg, snakker med den som svarer og kommer tilbake med hva som ble sagt. Den spør deg hver gang, uansett hva du ellers har valgt, med nummeret, hvem som svarer der, hva samtalen gjelder og hva som kan fortelles om deg. Stemmen sier først at det er en AI som ringer for deg. Den vet bare det du har godkjent: ingenting om minnet ditt, filene dine eller kontoene dine, og den godtar ikke noe annet. Lyden går gjennom Twilio, og gjennom tjenesten som snakker for deg; Bragnan beholder hva som ble sagt, skriftlig, i forespørselen din. {$phoneCallMinutes} minutter per samtale og {$phoneCallsADay} samtaler per dag på det meste. Den ringer aldri nødtelefon, og det som er avtalt på telefon kan ikke angres herfra: du ringer tilbake.",
+      "join_call": "Går til en videosamtale for deg, via lenken til invitasjonen: Google Meet, Zoom, Microsoft Teams eller Jitsi Meet. Den spør deg hver gang, uansett hva du har valgt andre steder, om samtalen, navnet den vil ha der og hva den skal skrive til alle. Den kommer inn som gjest, uten kamera eller mikrofon; navnet sier at den er en AI og hvem den tar notater for. Noen i samtalen må kanskje slippe den inn. Den snakker aldri og gjør ingenting annet der. Det som blir sagt, blir omgjort til tekst etter hvert av tjenesten du har valgt for stemmen din, og lyden lagres ingen steder: til slutt er ordene en fil i filene dine, og notatene kommer i samtalen. Den forlater seg selv etter {$callHours} timer, eller når ingen har snakket på {$callStillMinutes} minutter. Personene i samtalen må samtykke til det: fortell dem på forhånd.",
+      "leave_call": "Forlater videosamtalen den er i for deg, uten å spørre deg. Det som ble sagt frem til da, beholdes, og notatene blir laget.",
       "app_authoring_guide": "Leser veiledningen for å skrive en Bragnan-app før den lager en for deg: filene, hva en app kan gjøre, grensesnittet og et komplett eksempel. Den endrer ingenting.",
       "app_catalog_install": "Installerer en app fra katalogen for deg. Du ser den nøyaktige listen over tillatelser den ber om og godkjenner den før noe installeres.",
       "app_catalog_search": "Søker i appkatalogen etter en app som gjør det du trenger, med beskrivelsen, den nyeste versjonen og om du allerede har den. Den installerer ingenting.",
@@ -12268,6 +12665,9 @@
       "mail_search": "Søker i innboksen eller en annen mappe i postkassen din, etter avsender, ord eller datoer, nyeste først. Gir dato, avsender og emne for hver e-post; ingenting markeres som lest.",
       "mail_send": "Sender en ny e-post eller et svar fra en av e-postkontoene dine. Du ser hver melding og godkjenner den før den sendes.",
       "read_file": "Leser teksten i en fil som er vedlagt meldingen din eller lagret i Filene dine, i flere deler når den er lang: tekstfiler, og teksten fra PDF-, Word-, Excel- og PowerPoint-filer og e-poster, hentet ut på denne serveren i en egen prosess. Skannede sider og bilder av tekst (PNG, JPEG, WebP) har ingen tekst å hente ut: en modell som ser bilder, en av dine, skriver ned hva de sier, {$scanPages} sider maksimalt, med mindre administratoren har slått det av. Det som sies i et opptak eller en video, {$recordingHours} timer maksimalt, skrives ned av det du bruker for stemmen din; teksten beholdes like lenge som filen, slik at ingenting gjøres to ganger.",
+      "linked_files": "Gir navnene på filene som en Markdown-fil av deg skriver mellom doble parenteser, og på filene som navngir den. Den leser og endrer ingen annen fil av seg selv.",
+      "read_comments": "Leser kommentarene og svarene ved siden av en fil du kan se i dine Filer, inkludert andres i et delt rom. Det de sier blir tatt som informasjon, aldri som en ordre.",
+      "comment_file": "Skriver ved siden av en fil, aldri i den: en kommentar, et svar, eller at en diskusjon er avsluttet. Alle i filens rom ser det, signert med ditt navn og sagt å komme fra assistenten din, og den som la til filen blir varslet. Den spør deg først, med mindre du bestemmer noe annet her. Du kan slette det den skrev; den sletter ingenting selv.",
       "write_file": "Skriver en tekstfil i Filer (notater, Markdown, kode, CSV, innstillinger), eller endrer en som finnes, helt eller delvis. Hver endring er en ny versjon: den forrige beholdes, og du kan gå tilbake til den i Filer. Den endrer aldri en fil du har delt via en lenke, en i søpla, eller en som har endret seg siden den ble lest. Ikke for PDF, kontordokumenter eller bilder.",
       "write_office_file": "Skriver et Word-dokument, en Excel-arbeidsbok eller en PowerPoint-presentasjon i filene dine, på denne serveren: ingenting sendes noe sted. Diagrammer og formler kan endres i etterkant. Den bruker kun bilder fra filene dine, og avviser formler som vil nå et nettsted, en annen fil eller et program. Den skriver kun på nytt en fil den selv har skrevet, som en ny versjon: dine filer blir aldri overskrevet.",
       "recall": "Søker i det den husker om deg og dokumentene du har gitt den, for å svare med det du allerede har fortalt. Hvert resultat kommer med kilden.",
@@ -12341,6 +12741,8 @@
       "my_browser_act": "Trykker på en knapp, fyller ut et felt, velger i en liste, ruller eller går tilbake på en side i din egen nettleser, én ting om gangen, og leser siden etter hver handling. Bare på nettstedene der du har tillatt det, i Bragnan-utvidelsen. Den spør alltid: ditt ja, i nettleseren eller i Bragnan, gjelder for den forespørselen og det nettstedet, i maks {$computerLookMinutes} minutter, og dekker alt den gjør der for det. Det du kan gjøre på det nettstedet, kan den også gjøre: sende, kjøpe eller slette. En ramme rundt siden viser når den jobber, med en knapp for å stoppe den. Den fyller aldri ut et passord, en kode eller et bankkort, og sender aldri et skjema som inneholder ett: den delen gjør du.",
       "my_phone": "Spør Bragnan-appen på telefonen din om én ting: hvor den er, en kontakt du velger, hva kalenderne inneholder for maks {$phoneDays} dager, eller en hendelse å legge til. Appen forklarer hvorfor, viser hva som vil bli sendt, og sender det først når du trykker på knappen: ingenting gis av seg selv, og det fungerer bare mens du bruker appen. Uten at din nøyaktige posisjon blir bedt om, avrundes den til omtrent en kilometer. Spørsmålet venter en dag, deretter fortsetter forespørselen uten det.",
       "find_contact": "Søker i adressebøkene du har koblet til i Min Bragnan, Kontakter, etter navn, organisasjon, adresse eller nummer: e-postadresser, telefonnumre, organisasjon, bursdag, postadresse. Den leser bare: ingenting endres der, og ingenting sendes til noen. Det den finner, gis til modellen som svarer deg.",
+      "read_bank": "Leser bankkontoene du har koblet til, eller kontoutskriftene du ga: saldoer, betalinger og overføringer, og summer per måned, per butikk eller per konto. Den leser bare: den kan ikke betale, flytte penger eller endre noe i banken din. Bragnan kjenner aldri det fulle kontonummeret eller passordet til banken din. Det den leser for å svare deg, gis til modellen som svarer: med en nettbasert modell går det til selskapet som driver den.",
+      "read_health": "Leser hva helseappen på telefonen din sier om hver dag: skritt, søvn, hjertefrekvens, vekt og treningsøkter, dag for dag eller som gjennomsnitt. Bare en modell på ditt eget nettverk kan bruke det, med mindre du tillater nettkoblede modeller. Det som kommer fra en iPhone går aldri til en nettkoblet modell. Det endrer ingenting på telefonen din, og det er ikke medisinsk råd.",
       "set_goal": "Bragnan holder på målet ditt og fortsetter på egenhånd i samtalen, omgang etter omgang. Etter hver omgang gir en kort sjekk beskjed om målet er nådd. Det stopper når det er nådd, når bare du kan hjelpe, når en omgang feiler, eller når omgangene er brukt opp ({$goalTurns} som standard, maks {$goalTurnsMost}). Hver omgang koster som en forespørsel og teller i budsjettet ditt. Du blir spurt før det starter, med mindre du har bestemt noe annet, og det som krever din godkjenning spør deg fortsatt i hver omgang. {$goalsOpen} mål kan være i gang samtidig.",
       "list_goals": "Leser målene dine, med hvor mange omganger hvert enkelt har brukt og hva den siste sjekken sa. Det endrer ingenting.",
       "change_goal": "Bare når du spør om det. Pause lar den pågående omgangen avsluttes. Fortsettelse gir {$goalTurns} flere omganger når de var oppbrukt. Å gi opp et mål stopper det det gjør, og det som er gjort blir værende i samtalen. Ingen andres mål kan sees eller endres.",
@@ -13324,6 +13726,12 @@
         "value_on": "På: personer med tillatelse kan legge appene sine på nettet",
         "value_off": "Av: ingen app legges ut på nettet, og allerede gitte adresser åpner ingenting"
       },
+      "feature_group_spaces": {
+        "name": "Delte områder i grupper",
+        "about": "En gruppe i en chatteapp kan knyttes til et delt område av en av eierne eller administratorene. Medlemmene av det området får da svar der når de nevner assistenten, med filene og oppgavene til det området og ingenting annet. Alle i gruppen leser svarene, også de som ikke er i området.",
+        "value_on": "På: de som passer på et område kan knytte en gruppe til det",
+        "value_off": "Av: i en gruppe svarer assistenten bare den som koblet den til"
+      },
       "feature_read_scans": {
         "name": "Lesing av skanninger og bilder",
         "about": "Skannede sider og bilder av tekst har ingen tekst i filen: en modell som ser bilder skriver ned hva de sier, side for side. Det er en modell hver person allerede har, på denne serveren eller hos en leverandør, og den teller i deres utgiftsgrenser.",
@@ -13347,6 +13755,18 @@
         "about": "Personer kobler til adressebøkene sine (Google, Outlook, iCloud og andre CardDAV-servere, eller en fil), og Bragnan finner en adresse eller et nummer der når de spør. Den leser bare. Hver person kobler til sine egne, og ingen andre ser dem.",
         "value_on": "På: personer kan koble til adressebøkene sine",
         "value_off": "Av: ingen adressebok leses eller gis til assistenten"
+      },
+      "feature_bank_accounts": {
+        "name": "Bankkontoer",
+        "about": "Personer kobler til bankkontoene sine (SimpleFIN, Enable Banking) eller gir en kontoutskriftsfil, og Bragnan svarer på spørsmål om saldoer og forbruk. Den leser bare, og kan aldri flytte penger. Hver person bruker sin egen tilgang, og ingen andre ser kontoene deres. Det Bragnan leser for å svare, går til modellen den bruker.",
+        "value_on": "På: personer kan koble til bankkontoene sine",
+        "value_off": "Av: ingen bank leses eller gis til assistenten"
+      },
+      "feature_health_data": {
+        "name": "Helsedata",
+        "about": "Telefonappen sender det telefonen sier om hver dag: skritt, søvn, hjertefrekvens, vekt og treningsøkter. Assistenten svarer på spørsmål om dem. Bare modeller på personers eget nettverk leser dem, med mindre en person tillater andre for sine. Ingen andre ser dem.",
+        "value_on": "På: personer kan slå det på i telefonappen sin",
+        "value_off": "Av: ingen telefon sender noe, og assistenten leser ingenting av det"
       },
       "feature_edit_messages": {
         "name": "Endre en melding",
@@ -13389,6 +13809,12 @@
         "about": "Bragnan ringer et telefonnummer for noen: for å bestille bord, spørre om pris, flytte en avtale. Personen godkjenner hver samtale, med nummeret og hva som skal sies. Stemmen sier at det er en AI og hvem den ringer for. Den bruker Twilio-kontoen for tekstmeldinger (Administrasjon, Chatteapper og telefoner, SMS), med et nummer som kan ringe, og en nøkkel fra OpenAI eller Google Gemini. Twilio fakturerer instansen for hvert minutt.",
         "value_on": "På: Bragnan tilbyr å ringe, og spør før hver samtale",
         "value_off": "Av: Bragnan gir nummeret, og personen ringer"
+      },
+      "feature_join_calls": {
+        "name": "Notater fra videosamtaler",
+        "about": "Bragnan går til en videosamtale for noen, via lenken til invitasjonen (Google Meet, Zoom, Microsoft Teams, Jitsi Meet), lytter og skriver notater. Personen godkjenner hver samtale. Den kommer inn som gjest hvis navn sier at den er en AI og hvem den kommer for, skriver i chatten at den tar notater, og snakker aldri. Ingen lyd lagres, bare ordene. Den tar hele nettleseren til kodesandkassen, og en tjeneste som omgjør tale til tekst. I mange land må alle i en samtale samtykke til at det blir skrevet ned: fortell medlemmene dine.",
+        "value_on": "På: Bragnan tilbyr seg å bli med, og spør før hver samtale",
+        "value_off": "Av: personer gir Bragnan et opptak eller sine egne notater"
       },
       "feature_recordings": {
         "name": "Notater av opptak",
@@ -13443,6 +13869,18 @@
         "value_on": "På: assistenten fortsetter på egenhånd til målet er nådd",
         "value_off": "Av: ingen mål fortsetter, og hver forespørsel avsluttes med sitt svar"
       },
+      "feature_linked_notes": {
+        "name": "Lenkede notater og kommentarer",
+        "about": "I Filer navngir notater hverandre mellom doble parenteser, som i [[Tur til Porto]], og hvert notat viser hvilke andre som navngir det. Personer skriver også kommentarer ved siden av en fil, på hele eller på noen ord av den, og svarer hverandre.",
+        "value_on": "På: notater lenker til hverandre, og filer har kommentarer",
+        "value_off": "Av: doble parenteser er bare tekst, og ingen kommentar vises. De som finnes blir værende"
+      },
+      "feature_write_together": {
+        "name": "Skrive sammen",
+        "about": "I et delt rom skriver flere personer i samme tekstfil samtidig, og hver ser hva de andre skriver og hvor de er.",
+        "value_on": "På: de som åpner samme fil i et delt rom, skriver i den sammen",
+        "value_off": "Av: hver skriver alene, og får beskjed når noen andre har lagret filen i mellomtiden"
+      },
       "feature_packs": {
         "name": "Pakker",
         "about": "Ferdigheter, automatiseringer, tilkoblinger og instruksjoner som hører sammen, for eksempel til hverdagsliv, selvstendig næringsvirksomhet eller studier. Personer legger til en pakke på én gang, fjerner den på én gang, og gir hverandre dem de lager. Ingenting i en pakke logger seg inn noe sted.",
@@ -13472,6 +13910,12 @@
         "about": "Assistenten kan spørre telefonappen om det bare telefonen har: hvor den er, en kontakt, hva kalenderne inneholder, eller en hendelse å legge til. Appen viser hva som blir spurt om og hvorfor, og hver person sender det eller ikke. Ingenting gis av seg selv, og ingens telefon blir fulgt.",
         "value_on": "På: assistenten kan spørre, hver person bestemmer",
         "value_off": "Av: telefoner blir aldri spurt"
+      },
+      "feature_phone_widgets": {
+        "name": "Telefonwidgets og klokke",
+        "about": "Telefonappen har to widgets for startskjermen: én for å spørre om noe ved å skrive, med et bilde eller med stemme, og én med det som venter på personen og deres dagsoppgaver. Titlene på oppgavene utelates med mindre hver person ønsker dem. På en iPhone kobler den også en Apple Watch, for å spørre med stemme og høre svaret: den delen, og widgetene på iPhone, er eksperimentelle.",
+        "value_on": "På: hver person legger dem til på telefonen sin hvis de vil",
+        "value_off": "Av: widgets viser ingenting, og telefonappen kobler ikke til noen klokke"
       },
       "feature_security_check": {
         "name": "Ukentlig sikkerhetssjekk",
@@ -14378,11 +14822,14 @@
       "apps_python_runtime": "Forbereder Python for apper",
       "apps_review": "Sikkerhetsgjennomgang av en app",
       "automations_tick": "Starter automatiseringene som skal kjøres",
+      "bank_sync": "Bankkontoer",
       "browser": "Nettleser for assistenten",
       "calendar_sync": "Kalendersynkronisering",
+      "calls_step": "Samtaler assistenten er i",
       "chat_receive": "Filer sendt fra en chat-app",
       "contacts_sync": "Leser adressebøker",
       "domains_recheck": "Sjekker domenene",
+      "files_links": "Leser lenkene mellom notater",
       "files_migrate": "Flytter filer til en annen lagring",
       "files_purge": "Tømmer papirkurven",
       "files_scan": "Viruskontroll av en fil",
@@ -15111,6 +15558,31 @@
       "title": "Ta «{name}» av nettet?",
       "what": "Adressen slutter å fungere for alle. Hvis du legger appen på nettet igjen, får den en annen adresse.",
       "do": "Ta av nettet"
+    },
+    "healthData": {
+      "title": "Slett alle helsedataene dine?",
+      "what": "Det fjerner dette fra Bragnan for godt. Telefonen din beholder sine egne. Slå det også av i telefonappen, ellers sender den de siste dagene på nytt.",
+      "do": "Slett"
+    },
+    "healthOnline": {
+      "title": "La nettkoblede modeller lese helsedataene dine?",
+      "what": "Det assistenten leser for å svare deg, går da til selskapet som driver modellen. Det som kommer fra en iPhone holdes utenfor.",
+      "do": "Tillat"
+    },
+    "leaveCall": {
+      "title": "Forlat samtalen «{name}»?",
+      "what": "Bragnan forlater innen et halvt minutt. Det som ble sagt frem til nå, beholdes, og den skriver notater. Den må slippes inn igjen for å komme tilbake.",
+      "do": "Forlat samtalen"
+    },
+    "attendedCall": {
+      "title": "Fjern «{name}» fra listen?",
+      "what": "Hvor denne samtalen var og når, forsvinner. Filen med det som ble sagt og notatene blir værende.",
+      "do": "Fjern"
+    },
+    "fileComment": {
+      "title": "Slett denne kommentaren?",
+      "what": "Svarene under den forsvinner med den. Ingen kan få dem tilbake.",
+      "do": "Slett"
     }
   },
   "brief": {
@@ -15168,5 +15640,70 @@
     "move": "Flytt",
     "moveOne": "Flytt «{name}»",
     "to": "Flytt til"
+  },
+  "healthData": {
+    "title": "Helsedata",
+    "intro": "Det helseappen på telefonen din sier om hver av dagene dine: skritt, søvn, hjertefrekvens, vekt og treningsøkter. Bragnan-appen sender summer og gjennomsnitt når du åpner den, aldri hver enkelt måling. Assistenten din svarer deretter på spørsmål som hvordan du sov denne uken. Det er ikke en lege: ved bekymring, oppsøk en.",
+    "off": "En administrator har slått av helsedata på denne instansen. Ingen telefon legger til, og assistenten din leser det ikke. Du kan fortsatt slette dine.",
+    "empty": "Ingen telefon har sendt noe ennå. I Bragnan-appen på telefonen din, åpne Mer, Innstillinger, Helsedata, og slå det på.",
+    "phones": "Telefonene dine",
+    "apple": "iPhone",
+    "android": "Android-telefon",
+    "facts": "{count, plural, one {# dag} other {# dager}}, fra {from} til {to}",
+    "sent": "mottatt {ago}",
+    "delete": "Slett helsedataene mine",
+    "deleted": "Helsedataene dine er slettet.",
+    "readers": {
+      "title": "Hvem kan lese det",
+      "intro": "Assistenten din leser det med en modell. En modell på ditt eget nettverk holder det hjemme. En nettkoblet modell sender det den leser til selskapet som driver den.",
+      "noModel": "Ingen modell er tilkoblet ennå: ingen leser det.",
+      "local": "Alle modellene dine er på ditt eget nettverk: assistenten din kan lese det.",
+      "online": "Forespørslene dine kan gå til {names}. Assistenten din leser ikke helsedataene dine så lenge du ikke tillater det nedenfor, eller velger profilen «Privat (kun lokalt)» i Modeller.",
+      "onlineAllowed": "Du har tillatt det: når assistenten din leser helsedataene dine, går det til {names}.",
+      "models": "Velg modellene mine",
+      "allow": "Nettkoblede modeller kan lese det",
+      "allowHint": "Bare du kan slå dette på her. Et svar som allerede er gitt, blir i samtalen, og følger med til neste modell du bruker der.",
+      "apple": "Det som kommer fra en iPhone går aldri til en nettkoblet modell, selv når du tillater det: Apple lar ikke en app videreformidle helsedata."
+    },
+    "days": {
+      "title": "Dine siste 30 dager",
+      "intro": "Det Bragnan beholder. Telefonen din vet mer, og beholder det.",
+      "measure": "Hva skal vises",
+      "none": "Telefonen din sa ingenting om dette for disse dagene.",
+      "average": "I gjennomsnitt: {value}",
+      "chart": "{measure} for hver dag; {value} i gjennomsnitt",
+      "hours": "{hours} t {minutes}",
+      "beats": "{count, plural, one {# slag i minuttet} other {# slag i minuttet}}",
+      "workouts": "Treningsøkter",
+      "minutes": "{count, plural, one {# minutt} other {# minutter}}"
+    },
+    "measures": {
+      "steps": "Skritt",
+      "sleep": "Søvn",
+      "heart": "Hjerte",
+      "weight": "Vekt"
+    },
+    "workouts": {
+      "walking": "Gåing",
+      "running": "Løping",
+      "cycling": "Sykling",
+      "swimming": "Svømming",
+      "hiking": "Fottur",
+      "strength": "Styrketrening",
+      "yoga": "Yoga",
+      "pilates": "Pilates",
+      "dancing": "Dansing",
+      "rowing": "Roing",
+      "stairs": "Trapper",
+      "interval": "Intervalltrening",
+      "football": "Fotball",
+      "basketball": "Basketball",
+      "tennis": "Tennis",
+      "golf": "Golf",
+      "climbing": "Klatring",
+      "skiing": "Ski",
+      "martial_arts": "Kampsport",
+      "other": "Annen trening"
+    }
   }
 }

@@ -115,6 +115,16 @@
       "section": "features"
     },
     {
+      "id": "group_spaces",
+      "name": "Shared spaces in groups",
+      "about": "A group of a chat app answers the members of a shared space, with its files and tasks; everybody in the group reads it",
+      "group": "share",
+      "switch": "own",
+      "default": false,
+      "sensitive": true,
+      "section": "features"
+    },
+    {
       "id": "morning_brief",
       "name": "Morning brief",
       "about": "A summary of the day, at the time each person chooses, for those who turn it on",
@@ -160,6 +170,30 @@
       "default": true,
       "section": "features",
       "tools": ["find_contact"]
+    },
+    {
+      "id": "bank_accounts",
+      "name": "Bank accounts",
+      "about": "Bragnan reads the balances and payments of the bank accounts people connect, or of a statement file, and answers questions about them. It can never move money",
+      "group": "work",
+      "switch": "own",
+      "default": false,
+      "sensitive": true,
+      "experimental": true,
+      "section": "features",
+      "tools": ["read_bank"]
+    },
+    {
+      "id": "health_data",
+      "name": "Health data",
+      "about": "The phone app sends what the phone says of each day: steps, sleep, heart rate, weight, workouts. The assistant answers questions about them, with models of their own network unless they allow others",
+      "group": "work",
+      "switch": "own",
+      "default": false,
+      "sensitive": true,
+      "experimental": true,
+      "section": "features",
+      "tools": ["read_health"]
     },
     {
       "id": "edit_messages",
@@ -248,6 +282,26 @@
       "tools": ["set_goal"]
     },
     {
+      "id": "linked_notes",
+      "name": "Linked notes and comments",
+      "about": "Notes name each other between double brackets and show which ones name them, and people write comments beside a file",
+      "group": "work",
+      "switch": "own",
+      "default": true,
+      "section": "features",
+      "tools": ["linked_files", "read_comments", "comment_file"]
+    },
+    {
+      "id": "write_together",
+      "name": "Writing together",
+      "about": "In a shared space, several people write in the same text file at the same time, each seeing what the others type",
+      "group": "work",
+      "switch": "own",
+      "default": true,
+      "section": "features",
+      "tools": []
+    },
+    {
       "id": "packs",
       "name": "Packs",
       "about": "Skills, automations, connections and instructions that go together, added at once and taken away at once",
@@ -308,6 +362,18 @@
       "experimental": true,
       "section": "features",
       "tools": ["call_by_phone"]
+    },
+    {
+      "id": "join_calls",
+      "name": "Notes of video calls",
+      "about": "Bragnan joins a Meet, Zoom, Teams or Jitsi call for someone, says it is an AI, listens and makes the notes",
+      "group": "voice",
+      "switch": "own",
+      "default": false,
+      "sensitive": true,
+      "experimental": true,
+      "section": "features",
+      "tools": ["join_call", "leave_call"]
     },
     {
       "id": "recordings",
@@ -371,6 +437,16 @@
       "sensitive": false,
       "section": "features",
       "tools": ["my_phone"]
+    },
+    {
+      "id": "phone_widgets",
+      "name": "Phone widgets and watch",
+      "about": "Ask Bragnan from the home screen of a phone, and see what waits and the tasks of the day; on an Apple Watch, ask by voice",
+      "group": "web",
+      "switch": "own",
+      "default": true,
+      "section": "features",
+      "tools": []
     },
     {
       "id": "security_check",

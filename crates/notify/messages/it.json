@@ -224,6 +224,8 @@
       "group_off": "Questo gruppo non è più connesso: smetto di rispondere qui.",
       "group_unknown": "Questo gruppo non è connesso al tuo assistente. Per connetterlo, invia {here}",
       "group_taken": "Questo gruppo è connesso all'assistente di qualcun altro.",
+      "group_space": "Questo gruppo è legato allo spazio condiviso «{space}»: rispondo qui ai suoi membri quando mi menzionano o mi inviano un comando, con i file e le attività di quello spazio e nient'altro. Tutti in questo gruppo possono leggere le mie risposte.",
+      "group_own": "Questo riguarda le tue cose personali: chiedimi nella nostra chat privata.",
       "help": "Cosa posso inviare qui",
       "unlink": "Scollega questa chat",
       "can": "Cosa puoi inviare qui:",
@@ -322,5 +324,18 @@
     "turns": "Tutti i suoi turni sono esauriti. Apri l'obiettivo per dargliene altri.",
     "failed": "Qualcosa è andato storto, quindi mi sono fermato lì. Apri l'obiettivo per vedere cosa è successo, o per farmi continuare.",
     "see": "Apri la sua conversazione per vedere il risultato."
+  },
+  "call": {
+    "guest": "Note AI per {name}",
+    "hello": "Salve. Sono un'intelligenza artificiale che prende appunti per {name}. Ascolto e non parlo mai, e nessun suono viene conservato. Se qualcuno qui non lo desidera, lo dica a {name} o mi rimuova dalla chiamata.",
+    "voice": "Voce",
+    "written": "Trascritto da una macchina da ciò che è stato ascoltato: le parole possono essere errate e nessuno viene nominato. Il numero indica il tempo trascorso dall'ingresso nella chiamata.",
+    "notes": "La chiamata «{title}» è terminata e ciò che è stato detto si trova nel file allegato. Prepara gli appunti: i punti principali, le decisioni prese, ciò che resta da fare e da chi e quando è stato detto, e le domande rimaste in sospeso. Di' ciò che non è chiaro piuttosto che indovinare, e offriti di aggiungere ai miei compiti ciò che resta a me.",
+    "over": "La chiamata è terminata, gli appunti sono in preparazione: {title}",
+    "silent": "Non è stato ascoltato nulla nella chiamata: {title}",
+    "not_joined": "Non è stato possibile partecipare alla chiamata: {title}",
+    "see": "Apri le chiamate per vedere il motivo.",
+    "no_room": "Spazio insufficiente per le parole della chiamata: {title}",
+    "no_room_body": "I tuoi file sono pieni. Libera un po' di spazio, poi conserva le parole delle chiamate."
   }
 }

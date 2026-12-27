@@ -157,7 +157,7 @@ async fn full_web_and_mobile_flow() {
     assert_eq!(b["user"]["theme"], "dark");
     assert_eq!(
         b["user"]["preferences"],
-        json!({ "steps_open": false, "cards_open": true, "cards_hours": 0, "cards_private": true, "hologram": true, "layout": "instance", "layout_phone": "same", "sphere": "layout", "learning": "instance", "topics": "instance", "corrections": true, "corrections_topics": true, "corrections_files": true, "corrections_tasks": true, "corrections_approvals": true, "corrections_notifications": true, "corrections_drafts": true, "corrections_limits": true, "go_on_alone": 0, "tasks_alone": true, "urgent": "all", "together": true, "memory_tidy": "propose", "automation_care": true, "second_opinion": "free", "hide_personal": false, "hidden_words": [], "header": [] })
+        json!({ "steps_open": false, "cards_open": true, "cards_hours": 0, "cards_private": true, "hologram": true, "layout": "instance", "layout_phone": "same", "sphere": "layout", "learning": "instance", "topics": "instance", "corrections": true, "corrections_topics": true, "corrections_files": true, "corrections_tasks": true, "corrections_approvals": true, "corrections_notifications": true, "corrections_drafts": true, "corrections_limits": true, "go_on_alone": 0, "tasks_alone": true, "urgent": "all", "together": true, "memory_tidy": "propose", "automation_care": true, "second_opinion": "free", "hide_personal": false, "hidden_words": [], "health_online": false, "header": [] })
     );
 
     // The two names, and the whole one from a client that does not know them (ADR-0120).
@@ -275,7 +275,7 @@ async fn full_web_and_mobile_flow() {
         if status == StatusCode::OK {
             assert_eq!(
                 b["user"]["preferences"],
-                json!({ "steps_open": false, "cards_open": false, "cards_hours": 72, "cards_private": true, "hologram": true, "layout": "instance", "layout_phone": "same", "sphere": "layout", "learning": "instance", "topics": "instance", "corrections": true, "corrections_topics": true, "corrections_files": true, "corrections_tasks": true, "corrections_approvals": true, "corrections_notifications": true, "corrections_drafts": true, "corrections_limits": true, "go_on_alone": 0, "tasks_alone": true, "urgent": "all", "together": true, "memory_tidy": "propose", "automation_care": true, "second_opinion": "free", "hide_personal": false, "hidden_words": [], "header": [] })
+                json!({ "steps_open": false, "cards_open": false, "cards_hours": 72, "cards_private": true, "hologram": true, "layout": "instance", "layout_phone": "same", "sphere": "layout", "learning": "instance", "topics": "instance", "corrections": true, "corrections_topics": true, "corrections_files": true, "corrections_tasks": true, "corrections_approvals": true, "corrections_notifications": true, "corrections_drafts": true, "corrections_limits": true, "go_on_alone": 0, "tasks_alone": true, "urgent": "all", "together": true, "memory_tidy": "propose", "automation_care": true, "second_opinion": "free", "hide_personal": false, "hidden_words": [], "health_online": false, "header": [] })
             );
         } else {
             assert_eq!(b["fields"][0]["field"], "cards_hours", "{b}");
@@ -3428,6 +3428,12 @@ async fn what_changed_is_told_to_whom_it_concerns_and_to_nobody_else() {
                 "tables" => {
                     "INSERT INTO data_tables (id, tenant_id, workspace_id, name, created_by) VALUES ($1, $2, $4, 'Plants', $3)"
                 }
+                "comments" => {
+                    "WITH f AS (INSERT INTO files (id, tenant_id, workspace_id, name, mime, size, sha256)
+                       VALUES ($1, $2, $4, 'Trip.md', 'text/markdown', 1, repeat('0', 64)) RETURNING id)
+                     INSERT INTO file_comments (id, tenant_id, file_id, author_id, body)
+                       SELECT gen_random_uuid(), $2, id, $3, 'Which day?' FROM f"
+                }
                 _ => {
                     "INSERT INTO notifications (id, tenant_id, user_id, kind, title) SELECT $1, $2, $3, 'task.reminder', 'Water them' WHERE $4::uuid IS NOT NULL"
                 }
@@ -3450,13 +3456,20 @@ async fn what_changed_is_told_to_whom_it_concerns_and_to_nobody_else() {
         .unwrap();
     told("inbox").await;
     let table = told("tables").await;
+    let file = told("comments").await;
     let mut seen = serde_json::Map::new();
-    while !(seen.contains_key("inbox") && seen.contains_key("tables")) {
+    while !["inbox", "tables", "comments"]
+        .iter()
+        .all(|k| seen.contains_key(*k))
+    {
         seen.extend(next_event::<serde_json::Map<String, Value>>(&mut stream, "changed").await);
     }
     // The stream says `all` once when the server has just begun to listen.
     seen.remove("all");
-    assert_eq!(json!(seen), json!({ "inbox": [], "tables": [table] }));
+    assert_eq!(
+        json!(seen),
+        json!({ "inbox": [], "tables": [table], "comments": [file] })
+    );
 }
 
 #[tokio::test]

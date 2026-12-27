@@ -224,6 +224,8 @@
       "group_off": "Bu qrup artıq bağlı deyil: Mən burada cavab verməyi dayandırıram.",
       "group_unknown": "Bu qrup sizin köməkçinizə bağlı deyil. Onu bağlamaq üçün {here} göndərin.",
       "group_taken": "Bu qrup başqasının köməkçisinə bağlıdır.",
+      "group_space": "Bu qrup paylaşılan məkana “{space}” bağlıdır: məni qeyd etdikdə və ya mənə əmr göndərdikdə, burada üzvlərinə cavab verirəm, yalnız həmin məkanın faylları və tapşırıqları ilə, başqa heç nə. Bu qrupdakı hər kəs cavablarımı oxuya bilər.",
+      "group_own": "Bu sizin öz şeylərinizlə bağlıdır: mənə şəxsi söhbətimizdə soruşun.",
       "help": "Buraya nə göndərə bilərəm",
       "unlink": "Bu söhbəti ayır",
       "can": "Buraya göndərə biləcəkləriniz:",
@@ -322,5 +324,18 @@
     "turns": "Bütün növbələri istifadə olunub. Məqsədi açaraq ona daha çox növbə verin.",
     "failed": "Bir şey səhv getdi, ona görə də orada dayandım. Nə baş verdiyini görmək və ya davam etməyimi istəmək üçün məqsədi açın.",
     "see": "Nəticəni görmək üçün onun söhbətini açın."
+  },
+  "call": {
+    "guest": "{name} üçün AI qeydləri",
+    "hello": "Salam. Mən {name} üçün qeydlər aparan bir AI-yəm. Dinləyirəm və heç vaxt danışmıram, heç bir səs saxlanılmır. Əgər burada kimsə bunu istəmirsə, {name}-ə deyin və ya məni zəngdən çıxarın.",
+    "voice": "Səs",
+    "written": "Eşidilənlərdən maşın tərəfindən yazılıb: sözlər səhv ola bilər və heç kim adlandırılmır. Rəqəm zəngə qoşulduqdan sonra keçən vaxtdır.",
+    "notes": "“{title}” adlı zəng bitdi və deyilənlər əlavə edilmiş fayldadır. Mənə qeydləri hazırlayın: əsas məqamlar, nə qərara alındı, nə edilməli qalıb və kim tərəfindən, nə vaxt deyilib, və açıq qalan suallar. Təxmin etməkdənsə, nəyin aydın olmadığını deyin və mənə qalan işləri tapşırıqlarıma əlavə etməyi təklif edin.",
+    "over": "Zəng bitdi, qeydlər hazırlanır: {title}",
+    "silent": "Zəngdə heç nə eşidilmədi: {title}",
+    "not_joined": "Zəngə qoşulmadı: {title}",
+    "see": "Səbəbini görmək üçün zəngləri açın.",
+    "no_room": "Zəngin sözləri üçün yer yoxdur: {title}",
+    "no_room_body": "Fayllarınız doludur. Bir az yer açın, sonra zənglərdən sözləri saxlayın."
   }
 }

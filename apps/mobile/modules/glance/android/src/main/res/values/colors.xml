@@ -1,0 +1,8 @@
+<!-- The colours of src/ui/theme.ts. -->
+<resources>
+  <color name="glance_surface">#FFFFFF</color>
+  <color name="glance_text">#25223A</color>
+  <color name="glance_muted">#585470</color>
+  <color name="glance_accent">#5B4BBD</color>
+  <color name="glance_on_accent">#FFFFFF</color>
+</resources>

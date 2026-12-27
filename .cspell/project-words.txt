@@ -46,10 +46,15 @@ Aoede
 apikey
 appdb
 appendonly
+appex
+appwidget
 appleid
 aresample
 asimd
 aspf
+ASPSP
+aspsp
+aspsps
 assignables
 atrim
 attgenerated
@@ -114,7 +119,11 @@ Callirrhoe
 calname
 cals
 Camoufox
+CAMT
+Camt
+camt
 cand
+Cardless
 Carddav
 carddav
 cardnumber
@@ -193,6 +202,7 @@ descr
 Despina
 DGGML
 Dgreenmail
+dimen
 discordapp
 displayfd
 dmarc
@@ -218,6 +228,7 @@ Efmt
 EICAR
 emailaddress
 Emby
+enablebanking
 Enceladus
 endfacet
 endloop
@@ -232,6 +243,7 @@ evilexample
 evilpypi
 evilshop
 examplebucket
+exclamationmark
 exdate
 exdates
 exposable
@@ -315,6 +327,8 @@ hashtextextended
 hayro
 hcaptcha
 Headscale
+healthdata
+healthkit
 healthz
 heix
 hexdigit
@@ -386,6 +400,7 @@ kdevelop
 keepclassmembers
 khoj
 killpg
+kingstinct
 Kiritimati
 klass
 KLMNOP
@@ -423,6 +438,7 @@ lldap
 LocalAI
 localapi
 logcat
+lproj
 mailboxorg
 mailcom
 mailru
@@ -554,6 +570,7 @@ Orus
 otpauth
 pacman
 pannable
+parec
 parsererror
 Patchright
 peertube
@@ -572,9 +589,12 @@ pipedrive
 pivpn
 plainto
 plpgsql
+plutil
 posteo
 Posteo
+Powens
 PPMT
+prejoin
 preopened
 presentationml
 presharedkey
@@ -588,6 +608,7 @@ protonmail
 protonpass
 prst
 Pulcherrima
+pulseaudio
 pyfunction
 pymodule
 PYTHONDONTWRITEBYTECODE
@@ -687,6 +708,8 @@ shmem
 sidechain
 Sigstore
 silencedetect
+Simplefin
+simplefin
 siwc
 siwis
 skiptoken
@@ -712,6 +735,7 @@ stix
 strerror
 strs
 stty
+subheadline
 subsec
 Sulafat
 SUMIF
@@ -743,6 +767,7 @@ threeds
 timedatectl
 timelike
 tini
+Tink
 tmpfs
 tolist
 tolower
@@ -802,17 +827,20 @@ vtimezone
 wamid
 wasip
 Wasmtime
+watchkitapp
 webauthn
 webcal
 webdav
 webde
 webmock
 webpush
+webrtc
 WEBSERVICE
 Webshare
 webui
 WEEKNUM
 whsec
+widgetkit
 Windscribe
 wireproxy
 wizardback
@@ -826,6 +854,8 @@ wordmark
 wordmarks
 wordprocessingml
 xact
+xcassets
+xcconfig
 xcdn
 xclippy
 xcworkspace
@@ -1155,3 +1185,4 @@ untopped
 conname
 constraintdef
 chromewebdata
+pyannote

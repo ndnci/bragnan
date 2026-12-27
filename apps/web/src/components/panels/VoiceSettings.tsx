@@ -360,10 +360,10 @@ function VoiceForm({ initial }: { initial: VoiceSettingsDto }) {
 
 /** Administration → Voice models: the instance's voice service, its machine and what is installed. */
 export const VoiceModelsSettings = () => (
-  <>
+  <div className="flex flex-col gap-4">
     <InstanceVoice />
     <OptionCard id="wake" />
-  </>
+  </div>
 );
 
 function InstanceVoice() {
@@ -402,13 +402,16 @@ function InstanceVoice() {
             {hw.gpu ? ` ${t("gpuUnused")}` : ""}
           </p>
           <p className="m-0 text-xs text-muted">{t("honest")}</p>
-          {(["stt", "tts"] as const).map((kind) => (
-            <div key={kind} className="flex flex-col gap-2">
-              <h4 className="m-0 text-sm font-semibold">{t(kind === "stt" ? "sttTitle" : "ttsTitle")}</h4>
-              <ul className="m-0 flex list-none flex-col gap-2 p-0">
-                {data
-                  .status!.models.filter((m) => m.kind === kind)
-                  .map((m) => (
+          {(["stt", "who", "tts"] as const)
+            .map((kind) => ({ kind, models: data.status!.models.filter((m) => m.kind === kind) }))
+            // A voice service older than this app has no model of the last kind.
+            .filter(({ models }) => models.length > 0)
+            .map(({ kind, models }) => (
+              <div key={kind} className="flex flex-col gap-2">
+                <h4 className="m-0 text-sm font-semibold">{t(`${kind}Title`)}</h4>
+                {kind === "who" && <p className="m-0 text-xs text-muted">{t("whoIntro")}</p>}
+                <ul className="m-0 flex list-none flex-col gap-2 p-0">
+                  {models.map((m) => (
                     <ModelRow
                       key={m.id}
                       model={m}
@@ -417,9 +420,9 @@ function InstanceVoice() {
                       failed={data.failed.find((f) => f.model === m.id)?.error}
                     />
                   ))}
-              </ul>
-            </div>
-          ))}
+                </ul>
+              </div>
+            ))}
         </>
       )}
     </Card>
@@ -505,14 +508,16 @@ function ModelRow({
       {canManage &&
         (model.installed ? (
           <>
-            <Button
-              size="compact-sm"
-              variant="default"
-              loading={bench.isPending}
-              onClick={() => bench.mutate(model.id, { onError: notify.error })}
-            >
-              {t("measure")}
-            </Button>
+            {model.kind !== "who" && (
+              <Button
+                size="compact-sm"
+                variant="default"
+                loading={bench.isPending}
+                onClick={() => bench.mutate(model.id, { onError: notify.error })}
+              >
+                {t("measure")}
+              </Button>
+            )}
             <Button
               size="compact-sm"
               variant="subtle"

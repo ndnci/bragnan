@@ -11,6 +11,7 @@ use time::OffsetDateTime;
 pub const SCAN_KIND: &str = "files.scan";
 pub const PURGE_KIND: &str = "files.purge";
 pub const MIGRATE_KIND: &str = "files.migrate";
+pub const LINKS_KIND: &str = "files.links";
 
 pub struct Scan {
     pub stores: Arc<Stores>,
@@ -35,6 +36,34 @@ impl Handler for Scan {
                 .map_err(|e| JobError::Retryable(e.to_string()))?;
             if n > 0 {
                 tracing::info!(scanned = n, "files scanned");
+            }
+            Ok(())
+        })
+    }
+}
+
+/// Reads the names that notes saved before ADR-0218 write between double brackets, a few at a time, until none is left.
+pub struct Links {
+    pub stores: Arc<Stores>,
+    pub on: bool,
+}
+
+impl Handler for Links {
+    fn kind(&self) -> &'static str {
+        LINKS_KIND
+    }
+
+    fn handle(&self, _job: ClaimedJob, ctx: JobContext) -> HandlerFuture {
+        let (stores, on) = (self.stores.clone(), self.on);
+        Box::pin(async move {
+            if !on {
+                return Ok(());
+            }
+            let n = bragnan_files::notes::read_old(ctx.db().system(), &stores)
+                .await
+                .map_err(|e| JobError::Retryable(e.to_string()))?;
+            if n > 0 {
+                tracing::info!(read = n, "names of notes read");
             }
             Ok(())
         })
@@ -100,6 +129,12 @@ impl Handler for Purge {
                 .map_err(|e| JobError::Retryable(e.to_string()))?;
             if sites > 0 {
                 tracing::info!(sites, "sites unused for long forgotten by the browser");
+            }
+            let rooms = bragnan_files::together::clean(ctx.db().system())
+                .await
+                .map_err(|e| JobError::Retryable(e.to_string()))?;
+            if rooms > 0 {
+                tracing::info!(rooms, "rooms of files nobody writes in any more forgotten");
             }
             // Files given to make a table, that nobody decided about.
             bragnan_tables::import::sweep(ctx.db(), OffsetDateTime::now_utc())

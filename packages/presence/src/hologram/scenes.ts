@@ -106,6 +106,8 @@ export const SCENE_OF_TOOL = {
   mail_draft: "write",
   mail_send: "send",
   call_by_phone: "send",
+  join_call: "send",
+  leave_call: "send",
   addresses_list: "mail",
   addresses_create: "mail",
   addresses_inbox: "mail",
@@ -114,6 +116,9 @@ export const SCENE_OF_TOOL = {
 
   find_files: "find",
   read_file: "read",
+  linked_files: "find",
+  read_comments: "read",
+  comment_file: "write",
   write_file: "write",
   write_office_file: "write",
   drive_list: "find",
@@ -166,6 +171,8 @@ export const SCENE_OF_TOOL = {
   create_credential: "vault",
   confirm_credential: "vault",
   card_issue: "card",
+  read_bank: "card",
+  read_health: "find",
 
   run_code: "code",
   run_code_online: "code",

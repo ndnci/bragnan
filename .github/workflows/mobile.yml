@@ -114,10 +114,16 @@ jobs:
           pnpm exec expo prebuild --platform ios --no-install
           cd ios && pod install
       - name: Build
-        # For the simulator: a build for a phone needs an Apple account to be signed.
+        # For the simulator: a build for a phone needs an Apple account to be signed. No -sdk: the watch has its own.
         working-directory: apps/mobile/ios
         run: |
           set -o pipefail
           xcodebuild -workspace Bragnan.xcworkspace -scheme Bragnan -configuration Release \
-            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
             ARCHS=arm64 CODE_SIGNING_ALLOWED=NO -quiet build
+      - name: Its widgets and its watch are in it, with their texts
+        working-directory: apps/mobile/ios/build/Build/Products/Release-iphonesimulator/Bragnan.app
+        run: |
+          plutil -p PlugIns/BragnanWidgets.appex/fr.lproj/Localizable.strings | grep '"ask"'
+          plutil -p Watch/BragnanWatch.app/fr.lproj/Localizable.strings | grep '"working"'
+          plutil -p Watch/BragnanWatch.app/Info.plist | grep -E 'WKApplication|WKCompanionAppBundleIdentifier'

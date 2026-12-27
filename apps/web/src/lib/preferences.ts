@@ -140,6 +140,8 @@ export const useSecondOpinion = () => usePreference("second_opinion", "free");
 /** Whether personal data is taken out of what is sent to models, and which words besides (ADR-0197). */
 export const useHidePersonal = () => usePreference("hide_personal", false);
 export const useHiddenWords = () => usePreference("hidden_words", NONE);
+/** Whether online models may read what the person's phone says of their health (ADR-0217). */
+export const useHealthOnline = () => usePreference("health_online", false);
 /** What the server takes (`crates/core/src/personal.rs`). */
 export const HIDDEN_WORDS = { most: 100, shortest: 2, longest: 80 } as const;
 

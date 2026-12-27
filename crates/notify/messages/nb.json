@@ -224,6 +224,8 @@
       "group_off": "Denne gruppen er ikke lenger tilkoblet: Jeg slutter å svare her.",
       "group_unknown": "Denne gruppen er ikke tilkoblet assistenten din. For å koble den til, send {here}",
       "group_taken": "Denne gruppen er tilkoblet en annens assistent.",
+      "group_space": "Denne gruppen er knyttet til det delte området «{space}»: Jeg svarer medlemmene her når de nevner meg eller sender meg en kommando, med filene og oppgavene til det området og ingenting annet. Alle i denne gruppen kan lese svarene mine.",
+      "group_own": "Dette handler om dine egne ting: spør meg i vår private chat.",
       "help": "Hva jeg kan sende her",
       "unlink": "Koble fra denne chatten",
       "can": "Hva du kan sende her:",
@@ -322,5 +324,18 @@
     "turns": "Alle omgangene er brukt opp. Åpne målet for å gi det flere.",
     "failed": "Noe gikk galt, så jeg stoppet der. Åpne målet for å se hva som skjedde, eller for at jeg skal fortsette.",
     "see": "Åpne samtalen for å se resultatet."
+  },
+  "call": {
+    "guest": "AI-notater for {name}",
+    "hello": "Hei. Jeg er en AI som tar notater for {name}. Jeg lytter og snakker aldri, og ingen lyd blir lagret. Hvis noen her ikke ønsker det, si ifra til {name} eller fjern meg fra samtalen.",
+    "voice": "Stemme",
+    "written": "Nedskrevet av en maskin fra det som ble hørt: ord kan være feil, og ingen er navngitt. Tallet er tiden siden samtalen ble deltatt.",
+    "notes": "Samtalen «{title}» er over, og det som ble sagt er i den vedlagte filen. Lag notater til meg: hovedpunktene, hva som ble bestemt, hva som gjenstår å gjøre og av hvem når det ble sagt, og spørsmålene som står åpne. Si hva som er uklart i stedet for å gjette, og tilby å legge til i oppgavene mine det som er overlatt til meg.",
+    "over": "Samtalen er over, notatene blir laget: {title}",
+    "silent": "Ingenting ble hørt i samtalen: {title}",
+    "not_joined": "Samtalen ble ikke deltatt: {title}",
+    "see": "Åpne samtalene for å se hvorfor.",
+    "no_room": "Ikke plass til ordene fra samtalen: {title}",
+    "no_room_body": "Filene dine er fulle. Lag plass, og behold ordene fra samtalene."
   }
 }

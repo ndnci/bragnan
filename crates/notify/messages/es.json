@@ -224,6 +224,8 @@
       "group_off": "Este grupo ya no está conectado: dejo de responder aquí.",
       "group_unknown": "Este grupo no está conectado a tu asistente. Para conectarlo, envía {here}",
       "group_taken": "Este grupo está conectado al asistente de otra persona.",
+      "group_space": "Este grupo está vinculado al espacio compartido «{space}»: respondo aquí a sus miembros cuando me mencionan o me envían un comando, con los archivos y las tareas de ese espacio y nada más. Todos en este grupo pueden leer mis respuestas.",
+      "group_own": "Esto es sobre tus propias cosas: pregúntame en nuestro chat privado.",
       "help": "Lo que puedo enviar aquí",
       "unlink": "Desvincular este chat",
       "can": "Lo que puedes enviar aquí:",
@@ -322,5 +324,18 @@
     "turns": "Todos sus turnos se han agotado. Abre el objetivo para darle más.",
     "failed": "Algo salió mal, así que me detuve allí. Abre el objetivo para ver qué pasó, o para que continúe.",
     "see": "Abre su conversación para ver el resultado."
+  },
+  "call": {
+    "guest": "Notas de IA para {name}",
+    "hello": "Hola. Soy una IA que toma notas para {name}. Escucho y nunca hablo, y no se guarda ningún sonido. Si alguien aquí no lo desea, díselo a {name} o elimíname de la llamada.",
+    "voice": "Voz",
+    "written": "Escrito por una máquina a partir de lo escuchado: las palabras pueden ser incorrectas y no se nombra a nadie. El número es el tiempo desde que se unió a la llamada.",
+    "notes": "La llamada «{title}» ha terminado, y lo que se dijo está en el archivo adjunto. Hazme las notas: los puntos principales, lo que se decidió, lo que queda por hacer, por quién y cuándo se dijo, y las preguntas que quedan abiertas. Di lo que no está claro en lugar de adivinar, y ofrece añadir a mis tareas lo que me queda.",
+    "over": "La llamada ha terminado, se están haciendo las notas: {title}",
+    "silent": "No se escuchó nada en la llamada: {title}",
+    "not_joined": "No se unió a la llamada: {title}",
+    "see": "Abre las llamadas para ver por qué.",
+    "no_room": "No hay espacio para las palabras de la llamada: {title}",
+    "no_room_body": "Tus archivos están llenos. Haz algo de espacio, luego guarda las palabras de las llamadas."
   }
 }

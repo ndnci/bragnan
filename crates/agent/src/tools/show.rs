@@ -71,6 +71,8 @@ pub const PLACES: &[(&str, &str)] = &[
     ("section.email", "email accounts"),
     ("section.calendars", "calendar accounts (Google, Outlook, CalDAV, ICS links), calendars shown"),
     ("section.contacts", "address books (Google, Outlook, iCloud and other CardDAV servers, a vCard file), read only"),
+    ("section.bank", "bank accounts, read only: connecting one, giving a statement file, their lines"),
+    ("section.healthData", "health data of the person's phone: steps, sleep, heart, weight, workouts, and which models may read it"),
     ("section.addresses", "the person's own addresses on this server's domain"),
     ("section.chats", "Telegram, WhatsApp and other chats"),
     ("section.connections", "accounts of other services"),

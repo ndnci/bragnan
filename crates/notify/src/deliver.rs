@@ -472,6 +472,7 @@ pub fn link(public_url: &str, subject: &Value) -> String {
     let path = match subject["kind"].as_str() {
         Some("task") => uuid.map(app_links::task),
         Some("goal") => Some(app_links::GOALS.to_owned()),
+        Some("call") => Some(app_links::CALLS.to_owned()),
         Some("automation") => uuid.map(app_links::automation),
         Some("file") => uuid.map(app_links::file),
         Some("person") => uuid.map(app_links::person),

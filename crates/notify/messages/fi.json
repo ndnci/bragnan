@@ -224,6 +224,8 @@
       "group_off": "Tämä ryhmä ei ole enää yhdistetty: lopetan vastaamisen täällä.",
       "group_unknown": "Tämä ryhmä ei ole yhdistetty avustajaasi. Yhdistä se lähettämällä {here}",
       "group_taken": "Tämä ryhmä on yhdistetty jonkun toisen avustajaan.",
+      "group_space": "Tämä ryhmä on sidottu jaettuun tilaan ”{space}”: Vastaan sen jäsenille täällä, kun he mainitsevat minut tai lähettävät minulle komennon, käyttäen kyseisen tilan tiedostoja ja tehtäviä, eikä mitään muuta. Kaikki tässä ryhmässä voivat lukea vastauksiani.",
+      "group_own": "Tämä koskee omia asioitasi: kysy minulta yksityisessä keskustelussamme.",
       "help": "Mitä voin lähettää tänne",
       "unlink": "Poista tämän keskustelun linkitys",
       "can": "Mitä voit lähettää tänne:",
@@ -322,5 +324,18 @@
     "turns": "Kaikki sen vuorot on käytetty. Avaa tavoite antaaksesi sille lisää.",
     "failed": "Jokin meni pieleen, joten pysähdyin siihen. Avaa tavoite nähdäksesi mitä tapahtui tai jatkaakseni.",
     "see": "Avaa sen keskustelu nähdäksesi tuloksen."
+  },
+  "call": {
+    "guest": "AI-muistiinpanot käyttäjälle {name}",
+    "hello": "Hei. Olen tekoäly, joka tekee muistiinpanoja käyttäjälle {name}. Kuuntelen enkä koskaan puhu, eikä ääntä tallenneta. Jos joku täällä ei halua tätä, kerro {name}:lle tai poista minut puhelusta.",
+    "voice": "Ääni",
+    "written": "Koneen kirjaamaa kuullusta: sanat voivat olla vääriä, eikä ketään nimetä. Numero on aika siitä, kun puheluun liityttiin.",
+    "notes": "Puhelu ”{title}” on päättynyt, ja sanottu on liitetiedostossa. Tee minulle muistiinpanot: pääkohdat, mitä päätettiin, mitä on vielä tehtävä ja kenen toimesta ja milloin se sanottiin, sekä avoimet kysymykset. Sano, mikä on epäselvää, äläkä arvaa, ja tarjoudu lisäämään tehtäviini, mitä minulle jää.",
+    "over": "Puhelu on päättynyt, muistiinpanoja tehdään: {title}",
+    "silent": "Puhelussa ei kuultu mitään: {title}",
+    "not_joined": "Puheluun ei liitytty: {title}",
+    "see": "Avaa puhelut nähdäksesi miksi.",
+    "no_room": "Ei tilaa puhelun sanoille: {title}",
+    "no_room_body": "Tiedostosi ovat täynnä. Vapauta tilaa ja säilytä sitten puheluiden sanat."
   }
 }

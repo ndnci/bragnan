@@ -80,7 +80,7 @@ export type PanelRoute =
   /** A table, in one of its views; `row`: the row that is open. */
   | { panel: "tables"; table?: string; view?: string; row?: string }
   /** Without a view, the one that fits the screen; without a date, today. */
-  | { panel: "calendar"; view?: CalendarView; date?: string }
+  | { panel: "calendar"; view?: CalendarView | "calls"; date?: string }
   /** `ask`: the window that asks Bragnan to repair or change it (ADR-0187). */
   | { panel: "automations"; automation?: string; ask?: true }
   | { panel: "stats" }
@@ -225,6 +225,7 @@ const ENTRIES: Entry[] = [
   { path: "/tables/{id}/rows/{row}", read: ({ id, row }) => ({ panel: "tables", table: id, row }) },
 
   { path: "/calendar", read: () => ({ panel: "calendar" }) },
+  { path: "/calendar/calls", read: () => ({ panel: "calendar", view: "calls" }) },
   ...(["day", "week", "month"] as const).flatMap((view): Entry[] => [
     { path: `/calendar/${view}`, read: () => ({ panel: "calendar", view }) },
     { path: `/calendar/${view}/{date}`, read: ({ date }) => ({ panel: "calendar", view, date }) },

@@ -168,6 +168,7 @@ pub fn looks_like_secret(text: &str) -> bool {
         word.split_once('@')
             .is_some_and(|(name, host)| !name.is_empty() && host.contains('.'))
     };
+    let text = without_ids(text);
     let words = text.split_inclusive(char::is_whitespace);
     for c in words.flat_map(|w| if address(w) { "@" } else { w }.chars()) {
         if let Some(d) = c.to_digit(10) {
@@ -179,6 +180,44 @@ pub fn looks_like_secret(text: &str) -> bool {
         }
     }
     check(&mut digits)
+}
+
+/// `text` with a mark in the place of each identifier (UUID). One in six hundred of ours has the digits of a payment card.
+fn without_ids(text: &str) -> std::borrow::Cow<'_, str> {
+    const LEN: usize = 36;
+    let bytes = text.as_bytes();
+    let joined = |at: Option<usize>| {
+        at.and_then(|i| bytes.get(i))
+            .is_some_and(u8::is_ascii_alphanumeric)
+    };
+    let is_id = |at: usize| {
+        let form = |(i, b): (usize, &u8)| match i {
+            8 | 13 | 18 | 23 => *b == b'-',
+            _ => b.is_ascii_hexdigit(),
+        };
+        bytes
+            .get(at..at + LEN)
+            .is_some_and(|w| w.iter().enumerate().all(form))
+            && !joined(at.checked_sub(1))
+            && !joined(Some(at + LEN))
+    };
+    let mut out = String::new();
+    let (mut from, mut at) = (0, 0);
+    while at < bytes.len() {
+        if is_id(at) {
+            out.push_str(&text[from..at]);
+            out.push('|');
+            at += LEN;
+            from = at;
+        } else {
+            at += 1;
+        }
+    }
+    if from == 0 {
+        return text.into();
+    }
+    out.push_str(&text[from..]);
+    out.into()
 }
 
 /// A secret that must not leave without the person's word (ADR-0196).
@@ -596,5 +635,15 @@ mod tests {
         assert!(!looks_like_secret("I forgot my password again"));
         assert!(!looks_like_secret("Call me at 06 12 34 56 78"));
         assert!(!looks_like_secret("order 2026-12-05 #4412"));
+        // An identifier is no card, even when its digits would be one; what stands beside it still counts.
+        let id = "01a2b66a-1bcb-7038-9135-4113724bf80b";
+        assert!(luhn(&[7, 0, 3, 8, 9, 1, 3, 5, 4, 1, 1, 3, 7, 2, 4]));
+        assert!(!looks_like_secret(id));
+        assert!(!looks_like_secret(&format!(
+            r#"{{"automation_id":"{id}","schedule":"0 8 * * *"}}"#
+        )));
+        assert!(looks_like_secret(&format!("é {id} 4111 1111 1111 1111")));
+        assert!(looks_like_secret(&format!("4111 1111 1111 1111 {id}")));
+        assert!(looks_like_secret(&format!("4111111111111111-{id}.example")));
     }
 }

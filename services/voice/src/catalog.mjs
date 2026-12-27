@@ -8,7 +8,7 @@ import os from "node:os";
 
 /**
  * @typedef {{ name: string, url: string, sha256: string, size: number }} ModelFile
- * @typedef {{ id: string, kind: "stt" | "tts", name: string, languages: string[], gender?: string,
+ * @typedef {{ id: string, kind: "stt" | "tts" | "who", name: string, languages: string[], gender?: string,
  *   license: string, source: string, ram_mb: number, cores: number, files: ModelFile[] }} Model
  * @typedef {{ arch: string, cores: number, memory_mb: number, disk_free_mb: number | null,
  *   gpu: boolean }} Hardware
@@ -32,7 +32,7 @@ export function parseCatalog(text) {
     if (typeof m.id !== "string" || !ID.test(m.id) || seen.has(m.id))
       throw new Error(`catalog: bad id ${m.id}`);
     seen.add(m.id);
-    if (m.kind !== "stt" && m.kind !== "tts") throw new Error(`catalog: bad kind for ${m.id}`);
+    if (!["stt", "tts", "who"].includes(m.kind)) throw new Error(`catalog: bad kind for ${m.id}`);
     if (!Array.isArray(m.files) || m.files.length === 0) throw new Error(`catalog: no files for ${m.id}`);
     for (const f of m.files) {
       if (!FILE.test(f.name) || !HEX.test(f.sha256) || !Number.isSafeInteger(f.size) || f.size <= 0) {

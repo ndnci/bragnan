@@ -305,11 +305,14 @@ openai_api|off||sensitive|Other programs talk to Bragnan like to a model|An addr
 scim|off||sensitive|Accounts kept by a company directory|Microsoft Entra, Okta or another directory makes the accounts here, closes them and says who is in which group
 answer_links|on|||Sharing an answer by link|A link shows a copy of an answer, or of a conversation, to anyone who has it
 public_apps|off||sensitive|Putting an app on the web|The page of an app gets an address anyone can open without an account, with a password if wanted
+group_spaces|off||sensitive|Shared spaces in groups|A group of a chat app answers the members of a shared space, with its files and tasks; everybody in the group reads it
 morning_brief|on|||Morning brief|A summary of the day, at the time each person chooses, for those who turn it on
 read_scans|on|||Reading scans and photos|Scanned pages and photos of text are read by a model that sees pictures
 kept_folders|on|||Folders kept up to date|The documents of a folder people choose in their drives are kept in their memory, and up to date
 memory_tidy|on|||Tidying the memory|Once a week, Bragnan proposes to put together memories that say the same, and to forget what no longer holds
 contacts|on|||Contacts|Bragnan finds an address or a number in the address books people connect: Google, Outlook, iCloud, a file
+bank_accounts|off||sensitive, experimental|Bank accounts|Bragnan reads the balances and payments of the bank accounts people connect, or of a statement file, and answers questions about them. It can never move money
+health_data|off||sensitive, experimental|Health data|The phone app sends what the phone says of each day: steps, sleep, heart rate, weight, workouts. The assistant answers questions about them, with models of their own network unless they allow others
 edit_messages|on|||Changing a message|People ask an earlier message again in other words, and go from one version of the conversation to the other
 compare_models|on|||Comparing models|Several models answer the same message side by side, with what each one cost, and the person keeps one answer
 office_files|on|||Word, Excel and PowerPoint files|Bragnan writes them in Files, without the sandbox
@@ -319,18 +322,22 @@ tables|on|||Tables|Databases people make for what they follow, that Bragnan fill
 tasks_alone|on|||Tasks done alone|The assistant begins by itself the tasks people leave to it, and tells them when they can read the result
 automation_care|on|||Automations that improve|The assistant proposes better automations after a few runs, and repairs their programs when they fail
 goals|on|||Goals|The assistant keeps at what a person wants to reach, turn after turn, until it is done or they are needed
+linked_notes|on|||Linked notes and comments|Notes name each other between double brackets and show which ones name them, and people write comments beside a file
+write_together|on|||Writing together|In a shared space, several people write in the same text file at the same time, each seeing what the others type
 packs|on|||Packs|Skills, automations, connections and instructions that go together, added at once and taken away at once
 mcp_screens|on|||Screens of connected services|A connected service may show its result in a page of its own under the answer, kept apart from the rest
 interpreter|on|||Interpreter|Two people who speak two languages talk through one screen, which says aloud in one what was said in the other
 live_talk|off||sensitive, experimental|Talking in real time|Bragnan is talked with as on the telephone, through a service that hears and speaks, paid by its use
 talk_sight|off||sensitive, experimental|Showing the camera or the screen while talking|During a talk in real time, people show their camera or their screen to the service that talks with them
 phone_calls|off||sensitive, experimental|Phone calls|Bragnan calls a number for someone, who approves each call, through the Twilio account of the instance
+join_calls|off||sensitive, experimental|Notes of video calls|Bragnan joins a Meet, Zoom, Teams or Jitsi call for someone, says it is an AI, listens and makes the notes
 recordings|on|||Notes of recordings|What is said in a meeting, a memo or a video is written down, then summed up
 your_browser|off||sensitive|Acting in people's own browsers|With the browser extension, Bragnan reads and uses the sites each person allows, where they are signed in
 coding_agents|off||sensitive|Coding agents on people's computers|Bragnan gives work to Claude Code, Codex and others that people installed on their own computer
 demonstrations|off||sensitive, experimental|Learning from a demonstration|People show on their screen how they do something, and Bragnan writes a skill from the pictures they keep and from what they said
 outside_agents|off||sensitive|Agents outside Bragnan|People add agents that run elsewhere and speak A2A, and Bragnan asks them things or gives them work
 your_phone|on|||Asking people's phones|Bragnan asks the phone app for a place, a contact or calendar events, and the person sends it or not
+phone_widgets|on|||Phone widgets and watch|Ask Bragnan from the home screen of a phone, and see what waits and the tasks of the day; on an Apple Watch, ask by voice
 security_check|on|||Weekly security check|Once a week, administrators are told of what is new in how the instance is set up and could let somebody in; Health has the checks at any time
 second_opinion|on|||A second opinion|Before a weighty action that nobody is asked about, the model checks that it fits what was asked, and asks if not
 own_checks|off|||Your own checks|People write a few lines of JavaScript that run before or after an action, and can have Bragnan ask, refuse, or hide part of a result

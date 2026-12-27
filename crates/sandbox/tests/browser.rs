@@ -121,6 +121,7 @@ async fn reads_acts_and_downloads(camouflage: bool) {
         browser: true,
         engine: None,
         own: None,
+        call: false,
     };
     assert_eq!(
         c.open_session(&bad).await.err().unwrap().kind,
@@ -139,6 +140,7 @@ async fn reads_acts_and_downloads(camouflage: bool) {
             browser: true,
             engine: None,
             own: None,
+            call: false,
         })
         .await
         .unwrap();
@@ -234,6 +236,7 @@ async fn reads_acts_and_downloads(camouflage: bool) {
             browser: true,
             engine: None,
             own: None,
+            call: false,
         })
         .await
         .unwrap();
@@ -297,6 +300,7 @@ async fn a_site_that_refuses_is_not_hurried() {
             browser: true,
             engine: None,
             own: None,
+            call: false,
         })
         .await
         .unwrap();
@@ -348,6 +352,7 @@ async fn the_browser_that_only_reads_fills_in_pages_and_has_no_picture() {
             browser: true,
             engine: None,
             own: None,
+            call: false,
         })
         .await
         .unwrap();
@@ -446,6 +451,7 @@ async fn ones_own_browser_is_driven_from_here_and_stays_out_of_its_private_netwo
         browser: true,
         engine: None,
         own: None,
+        call: false,
     };
     let e = c.open_session(&ask).await.err().unwrap();
     assert_eq!(e.kind, ErrorKind::Validation, "{e:?}");

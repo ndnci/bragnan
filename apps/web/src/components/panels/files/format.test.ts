@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { MAX_EDIT_BYTES } from "@bragnan/client/edit";
+import { MAX_TOGETHER_BYTES } from "@bragnan/client/together";
 import { describe, expect, it } from "vitest";
 import { folderPaths, formatBytes, previewKind } from "./format";
 
@@ -45,6 +46,12 @@ describe("a file edited here", () => {
     const server = readFileSync(join(__dirname, "../../../../../../crates/files/src/lib.rs"), "utf8");
     const written = /MAX_EDIT_BYTES: i64 = ([\d* ]+);/.exec(server)?.[1] ?? "";
     expect(written.split("*").reduce((n, part) => n * Number(part), 1)).toBe(MAX_EDIT_BYTES);
+  });
+
+  it("is written together up to the limit of the server", () => {
+    const server = readFileSync(join(__dirname, "../../../../../../crates/files/src/together.rs"), "utf8");
+    const written = /MAX_FILE: i64 = ([\d* ]+);/.exec(server)?.[1] ?? "";
+    expect(written.split("*").reduce((n, part) => n * Number(part), 1)).toBe(MAX_TOGETHER_BYTES);
   });
 });
 

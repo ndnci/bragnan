@@ -334,6 +334,8 @@
       "server": "Server",
       "calendars": "Təqvimlər",
       "contacts": "Kontaktlar",
+      "bank": "Bank",
+      "healthData": "Sağlamlıq məlumatları",
       "drives": "Bulud yaddaşları",
       "members": "Üzvlər",
       "subscription": "Abunəlik",
@@ -1629,6 +1631,7 @@
       "other_workspace": "Başqa bir iş məkanına aiddir.",
       "other_server": "Bu, bu serverin istifadə etdiyi serverdən fərqli bir serverdə yerləşir.",
       "unknown": "Tapılmadı və ya sizinlə paylaşılmadı.",
+      "manager_only": "Yalnız bu məkanın sahibi və ya administratoru bunu edə bilər.",
       "past": "Bu vaxt artıq keçib.",
       "too_far": "Bu, gələcəkdə çox uzaqdır.",
       "read_only": "Bu dəyişdirilə bilməz.",
@@ -1886,7 +1889,15 @@
       "no_function": "Bu tətbiqin 'before' və ya 'after' adlı funksiyaya ehtiyacı var.",
       "not_agent": "Bu ünvanda heç bir agent tapılmadı.",
       "agent_version": "Bu agent A2A-nın 1-ci versiyasını Bragnanın bildiyi şəkildə danışmır.",
-      "elsewhere": "Bu agent yazdığınız saytdan başqa bir saytda cavab verir."
+      "elsewhere": "Bu agent yazdığınız saytdan başqa bir saytda cavab verir.",
+      "token_used": "Bu token artıq istifadə edilib və ya etibarlı deyil.",
+      "not_active": "Bu tətbiq hələ aktiv deyil.",
+      "redirect_missing": "Bu tətbiq Bragnanınızın ünvanını bilmir.",
+      "action_needed": "Bankınız sizdən bir şey gözləyir: onun saytına baxın.",
+      "unpaid": "Bu abunə ödənilməyib.",
+      "no_accounts": "Heç bir hesab verilməyib.",
+      "not_statement": "Bu fayl Bragnanın oxuya biləcəyi bank çıxarışı deyil.",
+      "no_lines": "Bu faylda heç bir sətir başa düşülmədi."
     },
     "payload_too_large": "Bu icazə veriləndən daha böyükdür.",
     "demo": "Demonun bir hissəsi deyil: öz Bragnan-ınızda bu işləyir."
@@ -2048,6 +2059,10 @@
         "phone_goal": "Zəngin məqsədi",
         "phone_may_tell": "Sizin haqqınızda nə deyilə bilər",
         "phone_language": "Zəngin dili",
+        "call_title": "Zəng",
+        "call_place": "Harada",
+        "call_name": "Onun adı orada",
+        "call_hello": "Hər kəsə nə yazır",
         "pack": "Paket",
         "pack_skills": "Aktivləşdirilmiş bacarıqlar",
         "pack_automations": "Əlavə edilmiş, dayandırılmış avtomatlaşdırmalar",
@@ -2056,7 +2071,12 @@
         "pack_instructions": "Yaddaşınızda saxlanılan təlimatlar",
         "coding_agent": "Kodlaşdırma agenti",
         "works_in": "İş mühiti",
-        "task": "İş"
+        "task": "İş",
+        "comment_on": "Fayl",
+        "comment_about": "Bu sözlər haqqında",
+        "comment": "Şərh",
+        "comment_answered": "Bu şərhə cavab verir",
+        "comment_settled": "Həll olunmuş kimi qeyd edir"
       },
       "oneByOne": "Bir-bir cavablandır",
       "together": "Hamısını bir dəfəyə cavablandır ({count})",
@@ -4251,6 +4271,7 @@
         "proposal": "Avtomatlaşdırma üçün təklif edilən dəyişiklik"
       },
       "file": {
+        "comment": "Fayla şərh",
         "quarantined": "Fayl karantinə alındı"
       },
       "approval": {
@@ -4309,6 +4330,9 @@
       "goal": {
         "reached": "Məqsədə çatıldı",
         "paused": "Məqsəd dayandırıldı"
+      },
+      "call": {
+        "over": "Zəng bitdi"
       }
     },
     "allRead": "Hər şeyi oxumusunuz.",
@@ -5002,7 +5026,15 @@
       "tooLarge": "{size}-dən böyük fayllar kompüterdə redaktə edilir, sonra yeni versiya olaraq yenidən yüklənir.",
       "notUtf8": "Bu fayl UTF-8 ilə yazılmayıb. Onu burada redaktə etmək zərər verər: endirin, sonra yeni versiyanı yükləyin.",
       "notEditable": "Bu fayl burada redaktə edilə bilməz.",
-      "failed": "Fayl açıla bilmədi. Geri qayıdın və yenidən cəhd edin."
+      "failed": "Fayl açıla bilmədi. Geri qayıdın və yenidən cəhd edin.",
+      "hintNote": "[[ başqa fayla keçid edir.",
+      "together": {
+        "with": "{count, plural, one {{names} bu faylda da var. Hər birinizin yazdıqları digərinə görünür.} other {{names} bu faylda da var. Hər birinizin yazdıqları hər kəsə görünür.}}",
+        "cut": "Bağlantı kəsildi: yazdıqlarınız hələlik paylaşılmır. Bağlantı qayıdan kimi yenidən paylaşılacaq. Bu səhifəni açıq saxlayın.",
+        "found": "Burada yazılmış və saxlanmamış mətn geri qayıtdı.",
+        "discard": "Hamı üçün geri al",
+        "discardConfirm": "Son saxlanmadan bəri burada sizin və başqaları tərəfindən yazılan hər şeyi geri alırsınız? Bu faylı açıq olan hər kəs onun son versiyasına qayıdacaq. Bu əməliyyat geri alına bilməz."
+      }
     },
     "emptyTrashAction": "Zibil qutusunu boşalt",
     "emptyTrashConfirm": "Zibil qutusundakı hər şeyi birdəfəlik silmək istəyirsiniz? Bu geri qaytarıla bilməz.",
@@ -5228,6 +5260,47 @@
       "approximate": "Bu ön izləmə fayla yaxındır, dəqiq deyil: şriftlər və səhifə sonları Word, Excel və ya PowerPoint-də fərqlənə bilər.",
       "loading": "Fayl oxunur…",
       "empty": "Bu vərəq boşdur."
+    },
+    "linked": {
+      "title": "Əlaqəli qeydlər",
+      "intro": "İkiqat mötərizə arasında faylın adını yazın, məsələn [[Porto səfəri]], və o, keçidə çevrilir. Faylın adını dəyişmək heç nəyi pozmur.",
+      "from": "Adlandıran",
+      "fromNone": "Hələ heç bir qeyd bunu adlandırmayıb.",
+      "names": "Bu qeyd adlandırır",
+      "namesNone": "Bu qeyd hələ başqa heç nəyi adlandırmır.",
+      "missing": "Hələ bu ada malik fayl yoxdur",
+      "create": "Yarat",
+      "createNamed": "{name} yarat",
+      "createTitle": "“{name}” yaradılsın?",
+      "createText": "Hələ bu ada malik fayl yoxdur. Bu, bu faylla eyni qovluqda Markdown faylı olacaq.",
+      "offered": "Keçid ediləcək fayllar",
+      "nothingYet": "Bu qeyd boşdur."
+    },
+    "comments": {
+      "title": "Şərhlər",
+      "intro": "Bu faylı görən hər kəs tərəfindən görülür. Şərh etmək üçün fayldakı sözləri seçin; faylın özü dəyişmir. Faylı əlavə edən və eyni müzakirədə olanlar xəbərdar edilir.",
+      "empty": "Açıq şərh yoxdur.",
+      "showSettled": "{count, plural, one {# həll olunmuş göstər} other {# həll olunmuş göstər}}",
+      "hideSettled": "Həll olunmuşları gizlət",
+      "yours": "Sizin şərhiniz",
+      "send": "Şərh et",
+      "these": "Bu sözləri şərh et",
+      "noQuote": "Bunun əvəzinə bütün faylı şərh et",
+      "nothing": "Əvvəlcə bir şey yazın.",
+      "showQuote": "Bu sözləri faylda göstər",
+      "quoteGone": "Bu sözlər artıq faylda deyil.",
+      "yourAnswer": "Sizin cavabınız",
+      "answer": "Cavab",
+      "settle": "Həll olunmuş kimi qeyd et",
+      "reopen": "Yenidən aç",
+      "settled": "Həll olunmuş",
+      "settledInfo": "{name} tərəfindən {date} həll olunmuş kimi qeyd edildi",
+      "someone": "Kimsə",
+      "byAssistant": "köməkçisi vasitəsilə,",
+      "edited": "dəyişdirildi",
+      "edit": "Bu şərhi dəyiş",
+      "saveEdit": "Saxla",
+      "delete": "Bu şərhi sil"
     }
   },
   "storage": {
@@ -8250,7 +8323,20 @@
       "subjects": "Yaddaşınızın hər birinin hansı mövzusu haqqında olduğu:",
       "subjectOf": "{topic} üçün yaddaşınızın mövzusu",
       "found": "Hər sorğu üçün tapıldı",
-      "foundHint": "Köməkçiniz mövzunu özü tapır."
+      "foundHint": "Köməkçiniz mövzunu özü tapır.",
+      "about": "Bu qrup nə haqqındadır",
+      "mine": "Öz şəxsi şeyləriniz",
+      "mineHint": "Yalnız sizə cavab verilir, köməkçinizin bildiyi və sizin üçün edə biləcəyi hər şeylə.",
+      "spaceHint": "Onun üzvlərinə orada cavab verilir, faylları və tapşırıqları ilə birlikdə.",
+      "tie": "Bu məkana bağla",
+      "tieTitle": "{group} {space}-a bağlansın?",
+      "tieConfirm": "{space} məkanının öz söhbəti bağlı olan üzvlərinə bu qrupda, həmin məkanın faylları və tapşırıqları ilə cavab verilir. Qrupdakı hər kəs cavabları oxuyur, hətta {space}-da olmayanlar da. Artıq sizin öz şəxsi məlumatlarınız orada istifadə edilmir.",
+      "tied": "Bu qrup indi {space} haqqındadır.",
+      "untied": "Bu qrup yenidən öz şəxsi şeyləriniz haqqındadır.",
+      "tiedRules": "Üzvlərə köməkçini qeyd etdikdə, ona cavab verdikdə və ya əmr göndərdikdə cavab verilir. Hər sorğu soruşan şəxsin modelindən və xərc limitlərindən istifadə edir və heç nə yadda qalmır.",
+      "tiedOff": "Qruplarda paylaşılan məkanlar bu serverdə söndürülüb: bu qrupda heç kimə cavab verilmir. Administrator onları İdarəetmə, Xüsusiyyətlər bölməsində yandıra bilər.",
+      "tiedLeft": "Siz artıq bu qrupun məkanının üzvü deyilsiniz: orada heç kimə cavab verilmir. Yenidən orada cavab almaq üçün “{mine}” seçin.",
+      "noSpaces": "Bir qrup həmçinin paylaşılan məkanın üzvləri üçün də ola bilər, bir dəfə onun sahibi və ya administratoru olduqdan sonra."
     }
   },
   "apis": {
@@ -9450,6 +9536,8 @@
       "honest": "Kiçik server qısa mesajları yazıya çevirə bilər, lakin səlis söhbəti davam etdirə bilməz: ona güvənməzdən əvvəl aşağıdakı ölçüdən istifadə edin.",
       "sttTitle": "Nitqdən mətnə",
       "ttsTitle": "Səslər",
+      "whoTitle": "Səsyazmada kim danışır",
+      "whoIntro": "Səsyazmanın və ya Bragnanın qoşulduğu zəngin qeydlərində hər bir cümlə öz səsinə aid edilir: “Səs 1”, “Səs 2”. Bu, provayder sözləri yazsa belə, bu serverdə baş verir. Səsin nəyi saxlanılır ki, bir dəqiqə sonra yenidən tanınsın, səsyazma yazıldıqdan sonra unudulur.",
       "multilingual": "çox dillər",
       "reasons": {
         "memory_low": "Bu model üçün kifayət qədər yaddaş yoxdur.",
@@ -10610,7 +10698,8 @@
     "views": {
       "day": "Gün",
       "week": "Həftə",
-      "month": "Ay"
+      "month": "Ay",
+      "calls": "Zənglər"
     },
     "view": "Görünüş",
     "previous": {
@@ -10685,6 +10774,63 @@
       "ends": "Bitir"
     },
     "openDayWith": "Göstər {day} ({count, plural, one {# qeyd} other {# qeyd}})"
+  },
+  "calls": {
+    "title": "Bragnanın qoşulduğu zənglər",
+    "intro": "Video zəngin linkini verin: Bragnan qonaq kimi gəlir, özünü AI kimi təqdim edir, dinləyir və zəng bitdikdə qeydlər aparır. Hər zəngdən əvvəl sizdən icazə istəyir, heç vaxt danışmır və səsi saxlamır.",
+    "agree": "Zəngdəki hər kəs yazılmasına razı olmalıdır. Onlara əvvəlcədən deyin: bir çox ölkədə qanun bunu tələb edir.",
+    "link": "Zəngin linki",
+    "linkAbout": "Google Meet, Zoom, Microsoft Teams və ya Jitsi Meet",
+    "ask": "Bragnandan qoşulmasını istəyin",
+    "asked": "İndi bu zəngə qoşul və mənə qeydlər apar: {link}",
+    "needLink": "Əvvəlcə dəvətin linkini yapışdırın.",
+    "role": "Rolunuz Bragnanın zənglərə qoşulmasına icazə vermir.",
+    "off": "Bragnan burada heç bir zəngə qoşulmur: administrator bunu İdarəetmə, Xüsusiyyətlər bölməsində aktivləşdirir. Əvvəllər qoşulduğu zənglər siyahıda qalır.",
+    "offShort": "Administrator tərəfindən söndürülüb.",
+    "empty": "Hələ zəng yoxdur. Yuxarıdakı linki yapışdırın və ya söhbətdə Bragnandan soruşun.",
+    "failed": "Zənglər yüklənə bilmədi.",
+    "states": {
+      "coming": "Yolda",
+      "waiting": "İcazə gözləyir",
+      "in": "Zəngdə",
+      "leaving": "Çıxır",
+      "over": "Bitdi",
+      "missed": "Qoşulmadı"
+    },
+    "about": {
+      "coming": "Bragnan zəngi açır.",
+      "waiting": "Zəngdəki kimsə onu buraxmalıdır. Ən çoxu {$callWaitsMinutes} dəqiqə gözləyir.",
+      "in": "Bragnan oradadır və deyilənləri yazır.",
+      "leaving": "Son sözlər yazıldıqdan sonra yarım dəqiqə ərzində çıxır.",
+      "over": "Zəng bitdi.",
+      "missed": "Bragnan bu zəngə girə bilmədi."
+    },
+    "why": {
+      "quiet": "{$callStillMinutes} dəqiqə heç kim eşidilmədi, ona görə Bragnan çıxdı.",
+      "too_long": "Bragnan {$callHours} saatdan sonra zəngdən çıxır.",
+      "not_let_in": "{$callWaitsMinutes} dəqiqə ərzində heç kim Bragnanı buraxmadı.",
+      "refused": "Zəngdəki kimsə Bragnanı rədd etdi.",
+      "account": "Bu zəng yalnız hesabı olanları qəbul edir. Təşkilatçı qonaqları buraxa bilər.",
+      "password": "Zəngin şifrəsi yoxdur və ya səhvdir. Bragnana linklə birlikdə verin.",
+      "no_such_call": "Bu linkdə artıq zəng yoxdur. Dəvəti yoxlayın.",
+      "not_started": "Zəng hələ başlamamışdı. Kimsə gələndə yenidən soruşun.",
+      "full": "Zəng doludur.",
+      "unreachable": "Zəng səhifəsi açılmadı.",
+      "budget": "Büdcəniz tükəndi, ona görə Bragnan dinləməyi dayandırdı və çıxdı.",
+      "engine": "Nitqi mətnə çevirən xidmət bir neçə dəfə uğursuz oldu, ona görə Bragnan çıxdı. Mənim Bragnanım, Səs bölməsində başqa birini seçin.",
+      "deaf": "Brauzer zəngi eşidə bilmədi.",
+      "no_browser": "Zənglərə gedən brauzer işə düşə bilmədi.",
+      "lost": "Brauzer sondan əvvəl dayandı. O ana qədər yazılanlar saxlanılır."
+    },
+    "says": "Səhifənin dediyi: {words}",
+    "unkept": "Fayllarınız doludur, ona görə bu zəngin sözləri orada saxlanıla bilmədi. Bir az yer açın, sonra saxlayın.",
+    "lasted": "{when}, {minutes, plural, one {# dəqiqə} other {# dəqiqə}}",
+    "leave": "Zəngi tərk et",
+    "words": "Deyilənlər",
+    "notes": "Qeydlər",
+    "request": "Sorğu",
+    "keep": "Sözləri saxla",
+    "remove": "Sil"
   },
   "calendars": {
     "title": "Təqvimlər",
@@ -10878,6 +11024,174 @@
       "needs_sign_in": "Kontakt xidməti girişi qəbul etmədi. Yenidən cəhd edin.",
       "protocol": "Daxil olundu, lakin kontakt xidməti gözlənilməz şəkildə cavab verdi.",
       "too_many": "İcazə verilən qədər ünvan kitabı birləşdirdiniz."
+    }
+  },
+  "bank": {
+    "title": "Bank hesabları",
+    "intro": "Bragnanın oxumasına icazə verdiyiniz hesablar. Köməkçiniz daha sonra balanslarınız və xərcləriniz haqqında suallara cavab verir. O, yalnız oxuyur: burada heç nə ödəyə və ya pul köçürə bilməz və Bragnan heç vaxt bankınızın şifrəsini soruşmur. Sizə cavab vermək üçün oxuduqları istifadə etdiyiniz modelə gedir: onlayn modeldə, onu idarə edən şirkətə.",
+    "off": "Administrator bu nümunədə bank hesablarını söndürdü. Heç nə oxunmur və köməkçiniz onlardan heç birini görmür. Siz hələ də öz hesablarınızı silə bilərsiniz.",
+    "offShort": "Bu nümunədə söndürülüb.",
+    "add": {
+      "enable": "Avropada bank",
+      "simplefin": "ABŞ və ya Kanadada bank",
+      "file": "Çıxarış faylı"
+    },
+    "kinds": {
+      "enable": "Enable Banking",
+      "simplefin": "SimpleFIN",
+      "file": "Çıxarış faylı"
+    },
+    "empty": "Hələ bank yoxdur. Yuxarıda öz bankınızı qoşun. Bankınızın saytında saxlanılan fayl hər bank üçün işləyir.",
+    "accountsOf": "{name} hesabları",
+    "lineCount": "{count, plural, =0 {heç bir sətir} one {# sətir} other {# sətir}}",
+    "read": "{date} oxunub",
+    "given": "{date} verilib",
+    "until": "{date} qədər icazə",
+    "status": {
+      "ok": "İşləyir",
+      "reading": "Oxunur",
+      "waiting": "Sizi gözləyir",
+      "error": "Problem",
+      "file": "Bir dəfə oxunub"
+    },
+    "statusInfo": {
+      "ok": "Son baxış işlədi. Bragnan bu bankı gündə bir neçə dəfə yenidən oxuyur.",
+      "reading": "Bragnan indi bu bankı oxuyur. İlk dəfə bir neçə dəqiqə çəkə bilər.",
+      "waiting": "Bankınızın saytına getdiniz və hələ qayıtmadınız. Bir saatdan sonra bu sətir öz-özünə yox olur.",
+      "error": "Son baxış uğursuz oldu. Bragnan hər uğursuzluqdan sonra daha uzun gözləyir və bir neçə gündən sonra siz soruşana qədər dayanır.",
+      "file": "Fayl öz-özünə dəyişmir: növbəti çıxarışı əldə etdikdə əlavə edin. Artıq mövcud olan sətirlər iki dəfə əlavə edilmir."
+    },
+    "problems": {
+      "auth_failed": "Giriş rədd edildi. Geri alınmış ola bilər: yenidən verin.",
+      "token_used": "Bu token artıq istifadə edilib və ya SimpleFIN tokeni deyil. Yenisini yaradın. Özünüz istifadə etməmisinizsə, onu SimpleFIN-də silin.",
+      "not_active": "Bu tətbiq hələ aktiv deyil. Enable Banking-də bank hesablarınızı ona bağlayın, sonra yenidən cəhd edin.",
+      "redirect_missing": "Bu tətbiq Bragnanınızın ünvanını bilmir. Enable Banking-də yuxarıda göstərilən yönləndirmə ünvanını əlavə edin, sonra yenidən cəhd edin.",
+      "needs_sign_in": "Bankda verilən icazə bitdi. Davam etmək üçün yenidən verin.",
+      "action_needed": "Bankınız sizdən bir şey gözləyir. Onun saytına baxın, sonra “Yenidən oxu” düyməsini istifadə edin.",
+      "unpaid": "SimpleFIN abunəliyiniz ödənilməyib. SimpleFIN hesabınıza baxın, sonra “Yenidən oxu” düyməsini istifadə edin.",
+      "busy": "Bu bank bu gün üçün icazə verilən qədər oxundu. Bragnan daha sonra yenidən cəhd edir.",
+      "no_accounts": "Bank heç bir hesab vermədi. Enable Banking-də istədiyiniz hesabları tətbiqinizə bağlayın, sonra icazəni yenidən verin.",
+      "refused": "İcazə verilmədi.",
+      "unreachable": "Xidmət cavab vermədi.",
+      "not_allowed": "Bu ünvan xidmətin ünvanlarından biri deyil.",
+      "too_large": "Oxunması üçün çox məlumat var.",
+      "protocol": "Xidmət gözlənilməz şəkildə cavab verdi.",
+      "not_statement": "Bu fayl Bragnanın oxuya biləcəyi çıxarış deyil. Onu CSV, OFX və ya CAMT.053 formatında saxlayın.",
+      "no_lines": "Bu faylda heç bir sətir başa düşülmədi. Hər sütunun nə olduğunu deyin.",
+      "other": "Son oxuma uğursuz oldu."
+    },
+    "givenUp": "Bragnan artıq öz-özünə cəhd etmir: təmir edildikdən sonra “Yenidən oxu” düyməsini istifadə edin.",
+    "allowAgain": "İcazəni yenidən ver",
+    "goToBank": "Bankaya get",
+    "syncNow": "Yenidən oxu",
+    "readNow": "Yenidən oxu.",
+    "nextFile": "Çıxarış əlavə et",
+    "rename": "Adını dəyiş",
+    "renameTitle": "{name} adını dəyiş",
+    "remove": "Sil",
+    "removeConfirm": "{name} hesabları və sətirləri ilə birlikdə Bragnandan silinsin? Banka verilən icazə ləğv edilir. Orada başqa heç nə dəyişmir.",
+    "removeFileConfirm": "{name} bütün sətirləri ilə birlikdə Bragnandan silinsin? Fayllarınız dəyişdirilmir.",
+    "label": "Bragnandakı ad",
+    "labelHint": "Hər hesabın haradan gəldiyini bilmək üçün.",
+    "connect": "Qoşul",
+    "connected": "Qoşuldu. Hesablarınız oxunur.",
+    "fileRead": "{count, plural, one {# sətir oxundu.} other {# sətir oxundu.}}",
+    "key": {
+      "saved": "Enable Banking açarınız şifrələnmiş şəkildə saxlanıldı: tətbiq {id}.",
+      "forget": "Açarı unut",
+      "forgetConfirm": "Enable Banking açarınızı unutsun? Oxunanlar qalır, lakin açdığı banklar artıq oxunmur."
+    },
+    "simplefin": {
+      "title": "ABŞ və ya Kanadada bir banka qoşulun",
+      "intro": "SimpleFIN Bridge banklarınızı oxuyur və Bragnana yalnız baxmaq hüququ verir, heç vaxt ödəniş etmək hüququ vermir. Bu, sizin hesabınızda olan pullu xidmətdir. Banklarınızı orada qoşun, Bragnan üçün quraşdırma tokeni yaradın və bura yapışdırın.",
+      "open": "SimpleFIN-i aç",
+      "token": "Quraşdırma tokeni",
+      "tokenHint": "Bir dəfə işləyir. Verdiyi giriş şifrələnmiş şəkildə saxlanılır və bir daha göstərilmir."
+    },
+    "enable": {
+      "title": "Avropada bir banka qoşulun",
+      "intro": "Enable Banking Avropa İqtisadi Zonasının banklarını açır. Öz hesablarınız üçün pulsuzdur, bir dəfə yaratdığınız öz açarınızla. Biznes hesabları və başqa şəxslərin hesablarına icazə verilmir.",
+      "steps": {
+        "create": "Enable Banking-də hesab açın və istehsal tətbiqi yaradın.",
+        "redirect": "Həmin tətbiqdə bu yönləndirmə ünvanını verin:",
+        "link": "Bank hesablarınızı tətbiqə bağlayaraq onu aktivləşdirin. Yalnız orada bağlanmış hesablar oxuna bilər.",
+        "give": "Buraya tətbiq ID-sini və yüklədiyiniz açar faylını verin."
+      },
+      "open": "Enable Banking-i aç",
+      "redirect": "Yönləndirmə ünvanı",
+      "id": "Tətbiq ID-si",
+      "key": "Şəxsi açar",
+      "keyHint": "Şifrələnmiş saxlanılır, bir daha göstərilmir.",
+      "keyFile": "Açar faylını seçin (.pem)",
+      "saveKey": "Yoxla və saxla",
+      "chooseIntro": "Bəli demək üçün bankınızın saytına gedirsiniz, sonra bura qayıdırsınız. Bragnan nə istifadəçi adınızı, nə də şifrənizi görür.",
+      "country": "Bankın ölkəsi",
+      "bank": "Bank",
+      "loading": "Banklar axtarılır...",
+      "noBank": "Bu ölkənin heç bir bankı oxuna bilmir. Çıxarış faylı hər bank üçün işləyir.",
+      "days": "{count, plural, one {Bu bank # gündən sonra yenidən icazənizi istəyir.} other {Bu bank # gündən sonra yenidən icazənizi istəyir.}}",
+      "go": "Bankaya get"
+    },
+    "file": {
+      "title": "Çıxarışı oxu",
+      "intro": "Siz deməyincə heç nə saxlanılmır. Bragnan sətirləri saxlayır, faylı yox, və hesab nömrəsinin yalnız son simvollarını saxlayır.",
+      "tableIntro": "Hər bank fayllarını özünəməxsus şəkildə yazır. Bragnanın sizinkini düzgün başa düşdüyünü yoxlayın və lazım olduqda hər sütunun nə olduğunu düzəldin. Sətirləri saxlayır, faylı yox.",
+      "columnsTitle": "Hər sütunun nə olduğu",
+      "column": "Sütun {number}",
+      "noColumn": "Heç biri",
+      "columns": {
+        "date": "Tarix",
+        "amount": "Məbləğ",
+        "way": "Hansı istiqaməti göstərən söz (debet, kredit)",
+        "out": "Çıxan pul",
+        "in": "Daxil olan pul",
+        "who": "Mağaza və ya şəxs",
+        "what": "Təsvir"
+      },
+      "dates": "Tarixlər yazılır",
+      "orders": {
+        "dmy": "Gün, ay, il",
+        "mdy": "Ay, gün, il",
+        "ymd": "İl, ay, gün"
+      },
+      "amounts": "Məbləğlərin necə yazıldığı",
+      "oneColumn": "Bir sütunda",
+      "twoColumns": "İki sütunda",
+      "currency": "Valyuta",
+      "currencyHint": "Fayl bunu demir.",
+      "understood": "{count, plural, =0 {Bragnanın anladığı} one {Bragnanın anladığı: # sətir} other {Bragnanın anladığı: # sətir}}",
+      "nothing": "Hələ heç bir sətir anlaşılmır. Hansı sütunların tarix və məbləği ehtiva etdiyini deyin.",
+      "check": "Mənfi işarəli məbləğ çıxdı. İşarələr və ya tarixlər səhvdirsə, sütunları dəyişdirin.",
+      "keep": "{count, plural, =0 {Sətirləri saxla} one {Saxla # sətir} other {Saxla # sətir}}"
+    },
+    "lines": {
+      "title": "Sətirlər",
+      "intro": "Köməkçinizin oxuya bildiyi, ən sonuncu birinci.",
+      "field": "Mağaza, şəxs, sətirdən bir söz",
+      "account": "Hesab",
+      "allAccounts": "Bütün hesablar",
+      "from": "Başlanğıc",
+      "to": "Son",
+      "way": "Pulun hansı istiqamətdə getdiyi",
+      "ways": {
+        "all": "Hamısı",
+        "out": "Çıxan",
+        "in": "Daxil olan"
+      },
+      "none": "Heç bir sətir uyğun gəlmir.",
+      "noText": "Mətn yoxdur",
+      "pending": "hələ bank tərəfindən sayılmayıb",
+      "more": "Daha çox göstər"
+    },
+    "outcome": {
+      "expired": "Banka getmək çox uzun çəkdi. Yenidən başlayın.",
+      "refused": "Bankınızda icazə vermədiniz. Heç nə oxunmur.",
+      "no_accounts": "Bankınız bəli dedi, amma hesab vermədi. Enable Banking-də əvvəlcə hesablarınızı tətbiqinizə bağlayın.",
+      "required": "Enable Banking açarınız artıq yoxdur. Onu yenidən verin.",
+      "auth_failed": "Enable Banking açarınızı rədd etdi. Onu yenidən verin.",
+      "unreachable": "Enable Banking cavab vermədi. Daha sonra yenidən cəhd edin.",
+      "busy": "Bu bank bu gün üçün icazə verdiyi qədər oxundu. Sabah yenidən cəhd edin.",
+      "protocol": "Bank gözlənilməz şəkildə cavab verdi. Daha sonra yenidən cəhd edin."
     }
   },
   "drives": {
@@ -11270,7 +11584,74 @@
       "pack_removed": "Paket götürüldü",
       "own_check_added": "Öz yoxlamasını əlavə etdi",
       "own_check_changed": "Öz yoxlamasını dəyişdi",
-      "own_check_removed": "Öz yoxlamasını sildi"
+      "own_check_removed": "Öz yoxlamasını sildi",
+      "bank_source_created": "Bank bağlandı",
+      "bank_source_removed": "Bank silindi",
+      "bank_key_saved": "Enable Banking açarı saxlanıldı",
+      "bank_key_removed": "Enable Banking açarı unuduldu",
+      "contacts_account_created": "Ünvan kitabı bağlandı",
+      "contacts_account_removed": "Ünvan kitabçası silindi",
+      "app_public": "Tətbiqi internetə yerləşdirdi və ya onun yerləşdirilmə üsulunu dəyişdirdi",
+      "app_public_stop": "Tətbiqi internetdən çıxardı",
+      "app_requested": "Administratordan tətbiq istədi",
+      "auth_idle_access_closed": "Heç kimin artıq istifadə etmədiyi girişləri və tokenləri bağladı",
+      "automation_script_approve": "Avtomatlaşdırmanın skriptini təsdiqlədi",
+      "automation_script_reject": "Avtomatlaşdırmanın skriptini rədd etdi",
+      "browser_sites_forgotten": "Brauzerin daxil olduğu saytları unutdu",
+      "browser_sites_updated": "Brauzerin saytlarda daxil qalıb-qalmamasını dəyişdirdi",
+      "card_issuer_connect": "Kart xidmətini qoşdu",
+      "card_issuer_disconnect": "Kart xidmətini ayırdı",
+      "card_issuer_sign_in": "Kart xidmətinə daxil oldu",
+      "card_issuer_update": "Kart xidmətini dəyişdirdi",
+      "card_limits_set": "Kartın limitlərini dəyişdirdi",
+      "chat_group_connected": "Söhbət tətbiqinin qrupunu qoşdu",
+      "chat_group_disconnected": "Söhbət tətbiqinin qrupunu ayırdı",
+      "chat_group_tied": "Söhbət qrupunu məkan üzvlərinə verdi",
+      "chat_group_untied": "Söhbət qrupunu məkan üzvlərindən geri aldı",
+      "drive_item_deleted": "Onlayn diskin faylını sildi",
+      "drive_item_exported": "Faylı onlayn diskə kopyaladı",
+      "drive_item_imported": "Faylı onlayn diskdən kopyaladı",
+      "drive_item_renamed": "Onlayn diskin faylının adını dəyişdirdi",
+      "drive_item_uploaded": "Faylı onlayn diskə göndərdi",
+      "github_app_removed": "İnstansiyanın GitHub tətbiqini sildi",
+      "github_disconnected": "GitHub-u ayırdı",
+      "health_recheck": "İnstansiyanın sağlamlığını yenidən yoxladı",
+      "instance_mail_removed": "İnstansiyanın poçt serverini sildi",
+      "instance_mail_set": "İnstansiyanın poçt serverini dəyişdirdi",
+      "issued_card_close": "Bir alış üçün hazırlanmış kartı bağladı",
+      "issued_card_request": "Bir alış üçün hazırlanmış kart istədi",
+      "mcp_server_approved": "Köməkçinin təklif etdiyi MCP serverini təsdiqlədi",
+      "mcp_server_proposed": "MCP serverini təklif etdi",
+      "provider_local_models_create": "Bu serverin modellərini əlavə etdi",
+      "sandbox_feature_requested": "Administratordan sandboxun bir hissəsini istədi",
+      "automation_sign_in_add": "Avtomatlaşdırmaya girişdən istifadə etməyə icazə verdi",
+      "automation_sign_in_remove": "Avtomatlaşdırmadan girişi geri aldı",
+      "admin_sandbox_requests_accepted": "İstənilən sandbox hissəsini aktivləşdirdi",
+      "admin_sandbox_requests_declined": "İstənilən sandbox hissəsini rədd etdi",
+      "health_security_accepted": "Təhlükəsizlik yoxlamasının qeydini qəbul etdi",
+      "skill_installed_from_catalog": "Kataloqdan bir bacarıq quraşdırdı",
+      "mcp_screen_called": "MCP serverinin ekranından istifadə etdi",
+      "calendar_account_created": "Təqvim qoşdu",
+      "calendar_account_removed": "Təqvimi ayırdı",
+      "github_draft_linked": "Qaralamanı GitHub-a bağladı",
+      "github_connected": "GitHub-u qoşdu",
+      "github_app_created": "İnstansiyanın GitHub tətbiqini qurdu",
+      "profile_avatar": "Şəklini dəyişdirdi",
+      "admin_updates_checks": "Bragnanın yeniləmələri axtarıb-axtarmamasını dəyişdirdi",
+      "storage_migration_delete_source": "Yaddaşın köçürülməsi nəticəsində qalan faylları sildi",
+      "vault_rotate": "Seyfi qoruyan açarı dəyişdirdi",
+      "admin_server_job": "Serverdə bir əməliyyat başlatdı",
+      "admin_server_backups": "Serverin ehtiyat nüsxələrini dəyişdi",
+      "admin_server_antivirus": "Virus yoxlamasını açdı və ya bağladı",
+      "admin_work_stop": "Serverin tapşırığını dayandırdı",
+      "computer_connected": "Kompüteri qoşdu",
+      "app_install_policy_changed": "Tətbiqləri kimin qura biləcəyini dəyişdi",
+      "app_requests_settled": "Tətbiq üçün sorğuları cavablandırdı",
+      "app_published_to_catalog": "Kataloqa tətbiq dərc etdi",
+      "drive_added": "Onlayn diski qoşdu",
+      "drive_removed": "Onlayn diski ayırdı",
+      "drive_shared": "Onlayn diskdən kimin istifadə edə biləcəyini dəyişdi",
+      "import_server_command": "Köhnə serverdə idxal üçün bir əmr icra etdi"
     },
     "areas": {
       "admin": "administrasiya",
@@ -11869,6 +12250,8 @@
       "addresses_read": "Qəbul edilmiş mesajı oxu",
       "addresses_send": "Ünvanımdan göndər",
       "call_by_phone": "Telefon nömrəsinə zəng et",
+      "join_call": "Zəngə qoşul",
+      "leave_call": "Zəngi tərk et",
       "app_authoring_guide": "Tətbiq yazma təlimatını oxu",
       "app_catalog_install": "Kataloqdan tətbiq quraşdır",
       "app_catalog_search": "Tətbiq kataloqunu axtar",
@@ -11944,6 +12327,9 @@
       "mail_search": "E-poçt axtar",
       "mail_send": "E-poçt göndər",
       "read_file": "Fayllarda faylı oxu",
+      "linked_files": "Fayla keçid edilmiş qeydlərə baxın",
+      "read_comments": "Fayldakı şərhləri oxuyun",
+      "comment_file": "Fayla şərh edin",
       "write_file": "Fayllarda mətn faylı yaz",
       "write_office_file": "Word, Excel və ya PowerPoint faylı yazın",
       "recall": "Yaddaşda axtar",
@@ -12017,6 +12403,8 @@
       "my_browser_act": "Brauzerimdə hərəkət et",
       "my_phone": "Telefonumdan soruş",
       "find_contact": "Kontakt tap",
+      "read_bank": "Bank hesablarını oxu",
+      "read_health": "Sağlamlıq məlumatlarını oxu",
       "set_goal": "Məqsədi davam etdir",
       "list_goals": "Məqsədləri siyahıya al",
       "change_goal": "Məqsədi dəyiş",
@@ -12031,6 +12419,8 @@
       "addresses_read": "Həmin ünvanlara gələn bir mesajı oxuyur.",
       "addresses_send": "Siz təsdiq etdikdən sonra həmin ünvanlardan birindən e-poçt göndərir.",
       "call_by_phone": "Sizin üçün bir nömrəyə zəng edir və zəngi təsdiqlədikdən sonra nəticəni sizə bildirir.",
+      "join_call": "Sizin üçün video zəngə qoşulur, siz təsdiq etdikdən sonra qeydləri aparır.",
+      "leave_call": "Sizin üçün qoşulduğu video zəngi tərk edir.",
       "app_authoring_guide": "Bragnan tətbiqinin necə yazıldığını oxuyur, birini yaratmazdan əvvəl.",
       "app_catalog_install": "Siz icazələrini təsdiq etdikdən sonra kataloqdan tətbiq quraşdırır.",
       "app_catalog_search": "Ehtiyacınızı ödəyən tətbiq axtarır.",
@@ -12106,6 +12496,9 @@
       "mail_search": "Poçt qutunuzda e-poçtları göndərən, sözlər və ya tarixə görə tapır.",
       "mail_send": "Hesabınızdan e-poçt göndərir, siz təsdiq etdikdən sonra.",
       "read_file": "Fayllarınızdan birinin mətnini oxuyur.",
+      "linked_files": "Bir qeydin adlandırdığı qeydləri və onu adlandıranları tapır.",
+      "read_comments": "İnsanların faylın yanında yazdıqlarını oxuyur.",
+      "comment_file": "Faylın yanında şərh yazır, birinə cavab verir və ya birini həll olunmuş kimi qeyd edir.",
       "write_file": "Fayllarınızda mətn faylı yazır və ya birini dəyişir.",
       "write_office_file": "Fayllarınızda Word, Excel və ya PowerPoint faylı yazır.",
       "recall": "Xatırladıqlarını və sənədlərinizi axtarır.",
@@ -12179,6 +12572,8 @@
       "my_browser_act": "Öz brauzerinizin səhifələrində, icazə verdiyiniz saytlarda basır, yazır və seçir.",
       "my_phone": "Telefonunuzdan bir yer, əlaqə və ya hadisələr soruşur və siz onu göndərirsiniz və ya yox.",
       "find_contact": "Birləşdirdiyiniz ünvan kitablarında ünvan, nömrə və ya doğum günü tapır.",
+      "read_bank": "Bağladığınız bank hesablarının balanslarını, ödənişlərini və cəmlərini oxuyur.",
+      "read_health": "Telefonunuzun addımlar, yuxu, ürək, çəki və məşqlər haqqında dediklərini oxuyur.",
       "set_goal": "Hər dövrədə sizdən soruşmadan, çatmaq istədiyiniz bir məqsəd üzərində işləməyə davam edir.",
       "list_goals": "Bragnanın sizin üçün izlədiyi məqsədləri və hər birinin vəziyyətini göstərir.",
       "change_goal": "Məqsədi dayandırır, davam edir, ondan imtina edir və ya neçə dönüş çəkə biləcəyini dəyişir.",
@@ -12193,6 +12588,8 @@
       "addresses_read": "Həmin ünvanlara gələn bir mesajı oxuyur: göndərən, alıcılar, tarix, mövzu, mətn və əlavələrinin adları. Əlavələrin özləri açılmır.",
       "addresses_send": "Bu serverin domenindəki ünvanlarınızdan birindən e-poçt göndərir, başqa birini adlandırmasanız, əsas ünvan. Hər mesaj göndərilməzdən əvvəl təsdiq edirsiniz.",
       "call_by_phone": "Sizin üçün bir telefon nömrəsinə zəng edir, kim cavab verirsə onunla danışır və deyilənlərlə geri qayıdır. Hər dəfə sizdən soruşur, başqa yerdə nə seçmisinizsə, nömrəni, orada kimin cavab verdiyini, zəngin məqsədini və sizin haqqınızda nə deyilə biləcəyini. Səs əvvəlcə sizin üçün zəng edən bir AI olduğunu deyir. O, yalnız sizin təsdiqlədiyinizi bilir: yaddaşınız, fayllarınız və ya hesablarınız haqqında heç nə bilmir və başqa heç nəyə razı olmur. Səs Twilio və sizin üçün danışan xidmət vasitəsilə keçir; Bragnan deyilənləri yazılı şəkildə sorğunuzda saxlayır. Hər zəng {$phoneCallMinutes} dəqiqə və gündə ən çox {$phoneCallsADay} zəng. Heç vaxt təcili yardım xidmətinə zəng etmir və telefonla razılaşdırılan şey buradan ləğv edilə bilməz: geri zəng edirsiniz.",
+      "join_call": "Sizin üçün video zəngə dəvət linki ilə qoşulur: Google Meet, Zoom, Microsoft Teams və ya Jitsi Meet. Hər dəfə sizdən soruşur, başqa yerdə nə seçmisinizsə, zəng, orada olacaq adı və hər kəsə nə yazacağı barədə. Qonaq olaraq daxil olur, kamera və mikrofon olmadan; adı onun süni intellekt olduğunu və kimin üçün qeyd aldığını göstərir. Zəngdəki kimsə onu daxil etməli ola bilər. Heç vaxt danışmır və orada başqa heç nə etmir. Deyilənlər səsiniz üçün seçdiyiniz xidmət tərəfindən mətnə çevrilir və səs heç yerdə saxlanmır: sonda sözlər fayllarınızda bir fayl olur və qeydlər söhbətə gəlir. Öz-özünə {$callHours} saatdan sonra və ya heç kim {$callStillMinutes} dəqiqə danışmadıqda çıxır. Zəngdəki insanlar buna razı olmalıdır: onlara əvvəlcədən deyin.",
+      "leave_call": "Sizin üçün olduğu video zəngi sizdən soruşmadan tərk edir. O ana qədər deyilənlər saxlanılır və qeydlər aparılır.",
       "app_authoring_guide": "Sizin üçün Bragnan tətbiqi yazmazdan əvvəl onu yazmaq üçün bələdçini oxuyur: fayllar, tətbiqin nə edə biləcəyi, interfeysi və tam bir nümunə. Heç nəyi dəyişmir.",
       "app_catalog_install": "Sizin üçün kataloqdan tətbiq quraşdırır. İstədiyi icazələrin dəqiq siyahısını görür və heç nə quraşdırılmamışdan əvvəl təsdiq edirsiniz.",
       "app_catalog_search": "Ehtiyacınız olanı edən tətbiq üçün tətbiq kataloqunda axtarır, təsviri, ən son versiyası və artıq sizdə olub-olmaması ilə. Heç nə quraşdırmır.",
@@ -12268,6 +12665,9 @@
       "mail_search": "Gələn qutusunda və ya poçt qutusunun başqa bir qovluğunda göndərən, söz və ya tarixlərə görə, ən yenisi ilk olmaqla axtarış aparır. Hər e-poçtun tarixini, göndərənini və mövzusunu göstərir; heç nə oxunmuş kimi qeyd olunmur.",
       "mail_send": "E-poçt hesablarınızdan birindən yeni e-poçt göndərir və ya cavab verir. Hər mesajı görür və göndərilməzdən əvvəl təsdiq edirsiniz.",
       "read_file": "Mesajınıza əlavə edilmiş və ya Fayllarınızda saxlanılan faylın mətnini, uzun olduqda bir neçə hissədə oxuyur: mətn faylları, həmçinin PDF, Word, Excel və PowerPoint fayllarının və e-poçtların mətni, bu serverdə öz prosesində çıxarılır. Skan edilmiş səhifələr və mətn fotoşəkilləri (PNG, JPEG, WebP) çıxarılacaq mətnə malik deyil: şəkilləri görən bir model, sizin modellərinizdən biri, onların dediklərini yazır, ən çox {$scanPages} səhifə, administrator onu söndürməyibsə. Bir yazı və ya videoda deyilənlər, ən çox {$recordingHours} saat, səsiniz üçün istifadə etdiyiniz şey tərəfindən yazılır; mətn faylın özü qədər saxlanılır ki, heç nə iki dəfə edilməsin.",
+      "linked_files": "Markdown faylınızın ikiqat mötərizə arasında yazdığı faylların adlarını və onu adlandıran faylların adlarını verir. Özbaşına başqa heç bir faylı oxumur və dəyişdirmir.",
+      "read_comments": "Fayllarınızda gördüyünüz bir faylın yanındakı şərhləri və cavabları oxuyur, paylaşılan məkanda olan digər insanların şərhləri də daxil olmaqla. Dedikləri məlumat kimi qəbul edilir, heç vaxt əmr kimi deyil.",
+      "comment_file": "Bir faylın yanında, heç vaxt içərisində yazmır: şərh, cavab və ya müzakirənin həll olunduğunu bildirir. Faylın məkanındakı hər kəs onu görür, adınızla imzalanmış və köməkçinizdən gəldiyi deyilir və faylı əlavə edən şəxsə xəbər verilir. Burada başqa cür qərar verməsəniz, əvvəlcə sizdən soruşur. Yazdığını silə bilər; özü heç nə silmir.",
       "write_file": "Fayllarınızda mətn faylı yazır (qeydlər, Markdown, kod, CSV, parametrlər) və ya mövcud olan birini tamamilə və ya bir neçə hissəni dəyişir. Hər dəyişiklik yeni bir versiyadır: əvvəlki saxlanılır və siz Fayllarda ona qayıda bilərsiniz. Heç vaxt link ilə paylaşdığınız, zibil qutusundakı və ya oxunduqdan sonra dəyişən faylı dəyişmir. PDF, ofis sənədləri və ya şəkillər üçün deyil.",
       "write_office_file": "Fayllarınızda, bu serverdə Word sənədi, Excel iş kitabı və ya PowerPoint təqdimatı yazır: heç bir yerə heç nə göndərilmir. Onun diaqramları və düsturları sonradan dəyişdirilə bilər. Yalnız Fayllarınızdakı şəkillərdən istifadə edir və vebsayta, başqa fayla və ya proqrama çatan düsturları rədd edir. O, yalnız özünün yazdığı faylı yeni versiya kimi yenidən yazır: sizin fayllarınızdan heç biri üzərinə yazılmır.",
       "recall": "Sizin haqqınızda və ona verdiyiniz sənədlər haqqında xatırladıqlarını axtarır, artıq söylədiklərinizlə cavab vermək üçün. Hər nəticə mənbəyi ilə gəlir.",
@@ -12341,6 +12741,8 @@
       "my_browser_act": "Öz brauzerinizin səhifəsində bir düyməni basır, bir sahəni doldurur, siyahıdan seçir, sürüşdürür və ya geri qayıdır, hər dəfə bir şey edir və hər birindən sonra səhifəni oxuyur. Yalnız Bragnan genişləndirməsində icazə verdiyiniz saytlarda. Həmişə soruşur: brauzerdə və ya Bragnanda bəli cavabınız ən çox {$computerLookMinutes} dəqiqə ərzində həmin sorğu və həmin sayt üçün keçərlidir və orada etdiyi hər şeyi əhatə edir. Həmin saytda nə edə bilirsinizsə, o da edə bilər: göndərmək, almaq və ya silmək. Səhifənin ətrafında bir çərçivə işlədiyi zamanı göstərir, onu dayandırmaq üçün bir düymə ilə. Şifrə, kod və ya bank kartını heç vaxt doldurmur və belə bir şeyi saxlayan formanı heç vaxt göndərmir: o hissəni siz edirsiniz.",
       "my_phone": "Telefonunuzdakı Bragnan tətbiqindən bir şey soruşur: harada olduğu, seçdiyiniz bir əlaqə, təqvimlərində {$phoneDays} günə qədər olan hadisələr və ya əlavə ediləcək bir hadisə. Tətbiq səbəbi izah edir, nəyin göndəriləcəyini göstərir və yalnız düyməni basdığınız zaman göndərir: heç nə öz-özünə verilmir və yalnız tətbiqdən istifadə etdiyiniz müddətdə işləyir. Dəqiq yeriniz soruşulmazsa, təxminən bir kilometrə yuvarlaqlaşdırılır. Sual bir gün gözləyir, sonra sorğu onsuz davam edir.",
       "find_contact": "Mənim Bragnan, Kontaktlar bölməsində birləşdirdiyiniz ünvan kitablarını ad, təşkilat, ünvan və ya nömrə ilə axtarır: e-poçt ünvanları, telefon nömrələri, təşkilat, doğum günü, poçt ünvanı. Yalnız oxuyur: heç nə dəyişdirilmir və heç kimə göndərilmir. Tapdıqları sizə cavab verən modelə verilir.",
+      "read_bank": "Qoşduğunuz bank hesablarını və ya verdiyiniz çıxarışları oxuyur: balanslar, ödənişlər və köçürmələr, həmçinin aylar, mağazalar və ya hesablar üzrə məbləğlər. Yalnız oxuyur: bankınızda ödəniş edə, pul köçürə və ya heç nəyi dəyişə bilməz. Bragnan heç vaxt hesabın tam nömrəsini və ya bankınızın şifrəsini bilmir. Sizə cavab vermək üçün oxuduqları cavab verən modelə verilir: onlayn model ilə onu idarə edən şirkətə gedir.",
+      "read_health": "Telefonunuzun sağlamlıq tətbiqinin hər gün haqqında dediklərini oxuyur: addımlar, yuxu, ürək döyüntüsü, çəki və məşqlər, günbəgün və ya orta hesabla. Yalnız öz şəbəkənizdəki bir model ondan istifadə edə bilər, onlayn modellərə icazə verməyincə. iPhone-dan gələn heç vaxt onlayn modelə getmir. Telefonunuzda heç nəyi dəyişmir və tibbi məsləhət deyil.",
       "set_goal": "Bragnan məqsədinizi saxlayır və söhbətdə öz-özünə, dönüş-dönüş davam edir. Hər dönüşdən sonra qısa bir yoxlama məqsədə çatılıb-çatılmadığını bildirir. Məqsədə çatıldıqda, yalnız siz kömək edə bildiyinizdə, dönüş uğursuz olduqda və ya dönüşlər bitdikdə ({$goalTurns} standart olaraq, maksimum {$goalTurnsMost}) dayanır. Hər dönüş bir sorğu kimi xərclənir və büdcənizdə hesablanır. Başlamazdan əvvəl sizdən soruşulur, əksinə qərar vermədiyiniz halda və razılığınızı tələb edən hər şey hər dönüşdə sizə soruşur. Bir anda {$goalsOpen} məqsəd davam edə bilər.",
       "list_goals": "Məqsədlərinizi oxuyur, hər birinin neçə dönüş istifadə etdiyini və son yoxlamanın nə dediyini göstərir. Heç nəyi dəyişmir.",
       "change_goal": "Yalnız siz istədikdə. Dayandırmaq davam edən dönüşün bitməsinə imkan verir. Davam etmək, dönüşlər bitdikdə daha {$goalTurns} dönüş verir. Məqsəddən imtina etmək onun etdiyini dayandırır və edilənlər onun söhbətində qalır. Başqasının heç bir məqsədi görünə və dəyişdirilə bilməz.",
@@ -13324,6 +13726,12 @@
         "value_on": "Açıq: rolu buna icazə verən insanlar tətbiqlərini internetə qoya bilər",
         "value_off": "Bağlı: heç bir tətbiq internetə qoyulmur və artıq verilmiş ünvanlar heç nə açmır"
       },
+      "feature_group_spaces": {
+        "name": "Qruplarda paylaşılan məkanlar",
+        "about": "Söhbət tətbiqinin qrupu, sahiblərindən və ya administratorlarından biri tərəfindən paylaşılan məkana bağlana bilər. Həmin məkanın üzvlərinə daha sonra köməkçini qeyd etdikdə, həmin məkanın faylları və tapşırıqları ilə, başqa heç nə olmadan cavab verilir. Qrupdakı hər kəs cavabları oxuyur, hətta məkanda olmayanlar da.",
+        "value_on": "Aktiv: məkana nəzarət edənlər bir qrupu ona bağlaya bilər",
+        "value_off": "Deaktiv: qrupda köməkçi yalnız onu bağlayan şəxsə cavab verir"
+      },
       "feature_read_scans": {
         "name": "Skan və fotoşəkillərin oxunması",
         "about": "Skan edilmiş səhifələr və mətn fotoşəkilləri faylda mətn yoxdur: şəkilləri görən bir model onların dediklərini səhifə-səhifə yazır. Bu, hər bir şəxsin artıq sahib olduğu, bu serverdə və ya provayderdə olan bir modeldir və onların xərc limitlərinə daxildir.",
@@ -13347,6 +13755,18 @@
         "about": "İnsanlar ünvan kitablarını (Google, Outlook, iCloud və digər CardDAV serverləri və ya fayl) birləşdirir və Bragnan soruşduqda orada ünvan və ya nömrə tapır. Yalnız oxuyur. Hər kəs özününkünü birləşdirir və başqaları görmür.",
         "value_on": "Aktiv: insanlar ünvan kitablarını birləşdirə bilər",
         "value_off": "Deaktiv: heç bir ünvan kitabı oxunmur və köməkçiyə verilmir"
+      },
+      "feature_bank_accounts": {
+        "name": "Bank hesabları",
+        "about": "İnsanlar bank hesablarını (SimpleFIN, Enable Banking) bağlayır və ya çıxarış faylı verir, Bragnan isə onların balansları və xərcləri haqqında suallara cavab verir. Yalnız oxuyur, heç vaxt pul köçürə bilməz. Hər bir şəxs öz girişindən istifadə edir və başqa heç kim onların hesablarını görmür. Bragnanın cavab vermək üçün oxuduqları istifadə etdiyi modelə gedir.",
+        "value_on": "Açıq: insanlar bank hesablarını bağlaya bilər",
+        "value_off": "Qapalı: heç bir bank oxunmur, köməkçiyə verilmir"
+      },
+      "feature_health_data": {
+        "name": "Sağlamlıq məlumatları",
+        "about": "Telefon tətbiqi telefonun hər gün haqqında dediklərini göndərir: addımlar, yuxu, ürək döyüntüsü, çəki və məşqlər. Köməkçi onlar haqqında sualları cavablandırır. Yalnız insanların öz şəbəkəsindəki modellər onları oxuyur, əgər bir şəxs başqalarına öz məlumatları üçün icazə verməyibsə. Başqa heç kim onları görmür.",
+        "value_on": "Aktiv: insanlar telefon tətbiqində onu aktivləşdirə bilər",
+        "value_off": "Deaktiv: heç bir telefon heç nə göndərmir və köməkçi onu oxumur"
       },
       "feature_edit_messages": {
         "name": "Mesajı dəyişmək",
@@ -13389,6 +13809,12 @@
         "about": "Bragnan kimsə üçün telefon nömrəsinə zəng edir: masa rezerv etmək, qiymət soruşmaq, görüşü dəyişmək üçün. Şəxs hər zəngi nömrə və deyiləcək şeylərlə təsdiqləyir. Səs onun bir AI olduğunu və kimin üçün zəng etdiyini deyir. O, mətn mesajlarının (İdarəetmə, Söhbət tətbiqləri və telefonlar, SMS) Twilio hesabını, zəng edə bilən nömrəni və OpenAI ya da Google Gemini açarını götürür. Twilio hər dəqiqə üçün instansiyaya hesab yazır.",
         "value_on": "Aktiv: Bragnan zəng etməyi təklif edir və hər zəngdən əvvəl soruşur",
         "value_off": "Deaktiv: Bragnan nömrəni verir və şəxs özü zəng edir"
+      },
+      "feature_join_calls": {
+        "name": "Video zənglərin qeydləri",
+        "about": "Bragnan kimsə üçün video zəngə dəvət linki ilə qoşulur (Google Meet, Zoom, Microsoft Teams, Jitsi Meet), dinləyir və qeydləri aparır. Şəxs hər zəngi təsdiq edir. Adı onun süni intellekt olduğunu və kimin üçün gəldiyini göstərən qonaq olaraq daxil olur, söhbətdə qeyd aldığını yazır və heç vaxt danışmır. Heç bir səs saxlanmır, yalnız sözlər. Code sandbox-un tam brauzerini və nitqi mətnə çevirən bir xidməti istifadə edir. Bir çox ölkələrdə, zəngdəki hər kəs onun yazılmasına razı olmalıdır: üzvlərinizə deyin.",
+        "value_on": "Aktiv: Bragnan qoşulmağı təklif edir və hər zəngdən əvvəl soruşur",
+        "value_off": "Deaktiv: insanlar Bragnana bir səs yazısı və ya öz qeydlərini verir"
       },
       "feature_recordings": {
         "name": "Yazıların qeydləri",
@@ -13443,6 +13869,18 @@
         "value_on": "Aktiv: köməkçi məqsədə çatılana qədər öz-özünə davam edir",
         "value_off": "Deaktiv: heç bir məqsəd davam etmir və hər sorğu cavabı ilə bitir"
       },
+      "feature_linked_notes": {
+        "name": "Əlaqəli qeydlər və şərhlər",
+        "about": "Fayllarda qeydlər bir-birini ikiqat mötərizə arasında adlandırır, məsələn [[Porto səfəri]] kimi və hər biri onu adlandıran digərlərini göstərir. İnsanlar həmçinin bir faylın yanında, bütün fayl və ya onun bəzi sözləri haqqında şərhlər yazır və bir-birinə cavab verir.",
+        "value_on": "Aktiv: qeydlər bir-birinə bağlanır və fayllarda şərhlər var",
+        "value_off": "Deaktiv: ikiqat mötərizələr yalnız mətndir və heç bir şərh göstərilmir. Olanlar qalır"
+      },
+      "feature_write_together": {
+        "name": "Birlikdə yazma",
+        "about": "Paylaşılan məkanda bir neçə nəfər eyni vaxtda eyni mətn faylında yazır, hər biri digərinin nə yazdığını və harada olduğunu görür.",
+        "value_on": "Aktiv: paylaşılan məkanın eyni faylını açanlar birlikdə yazır",
+        "value_off": "Deaktiv: hər kəs tək yazır və kimsə faylı saxladıqda xəbərdar edilir"
+      },
       "feature_packs": {
         "name": "Paketlər",
         "about": "Birlikdə işləyən bacarıqlar, avtomatlaşdırmalar, əlaqələr və təlimatlar, məsələn, gündəlik həyat, fərdi iş və ya təhsil üçün. İnsanlar bir dəfəyə paket əlavə edir, bir dəfəyə çıxarır və hazırladıqlarını bir-birinə verirlər. Paketdə heç bir şey heç bir yerə daxil olmur.",
@@ -13472,6 +13910,12 @@
         "about": "Köməkçi yalnız telefonda olan məlumatları soruşa bilər: harada olduğu, bir əlaqə, təqvimlərindəki hadisələr və ya əlavə ediləcək bir hadisə. Tətbiq nəyin soruşulduğunu və səbəbini göstərir və hər kəs onu göndərir və ya yox. Heç nə öz-özünə verilmir və heç kimin telefonu izlənmir.",
         "value_on": "Aktiv: köməkçi soruşa bilər, hər kəs qərar verir",
         "value_off": "Deaktiv: telefonlardan heç vaxt soruşulmur"
+      },
+      "feature_phone_widgets": {
+        "name": "Telefon vidjetləri və saat",
+        "about": "Telefon tətbiqində ana ekran üçün iki vidjet var: biri yazı, şəkil və ya səslə bir şey soruşmaq üçün, digəri isə şəxsi gözləyənlər və günün tapşırıqları üçün. Tapşırıqların başlıqları, hər kəs istəmədikcə, göstərilmir. iPhone-da o, həmçinin Apple Watch ilə əlaqə qurur, səslə soruşmaq və cavabı eşitmək üçün: bu hissə və iPhone vidjetləri eksperimentaldır.",
+        "value_on": "Aktiv: hər kəs istəsə, onları öz telefonuna əlavə edir",
+        "value_off": "Deaktiv: vidjetlər heç nə göstərmir və telefon tətbiqi heç bir saatla əlaqə qurmur"
       },
       "feature_security_check": {
         "name": "Həftəlik təhlükəsizlik yoxlaması",
@@ -14378,11 +14822,14 @@
       "apps_python_runtime": "Tətbiqlər üçün Python-un hazırlanması",
       "apps_review": "Tətbiqin təhlükəsizlik yoxlaması",
       "automations_tick": "Vaxtı çatan avtomatlaşdırmaların başladılması",
+      "bank_sync": "Bank hesabları",
       "browser": "Köməkçinin brauzeri",
       "calendar_sync": "Təqvim sinxronizasiyası",
+      "calls_step": "Köməkçinin olduğu zənglər",
       "chat_receive": "Söhbət tətbiqindən göndərilən fayllar",
       "contacts_sync": "Ünvan kitablarının oxunması",
       "domains_recheck": "Domenlərin yoxlanılması",
+      "files_links": "Qeydlər arasındakı bağlantıları oxumaq",
       "files_migrate": "Faylların başqa yaddaşa köçürülməsi",
       "files_purge": "Zibil qutusunun boşaldılması",
       "files_scan": "Faylın virus yoxlaması",
@@ -15111,6 +15558,31 @@
       "title": "“{name}” vebdən çıxarılsın?",
       "what": "Onun ünvanı hər kəs üçün işləməyi dayandırır. Tətbiqi yenidən vebə yerləşdirsəniz, o, başqa bir ünvan alır.",
       "do": "Vebdən çıxar"
+    },
+    "healthData": {
+      "title": "Bütün sağlamlıq məlumatlarınızı silmək?",
+      "what": "Bu Bragnan'ı birdəfəlik tərk edir. Telefonunuz öz məlumatlarını saxlayır. Telefon tətbiqində də onu söndürün, yoxsa son günləri yenidən göndərər.",
+      "do": "Sil"
+    },
+    "healthOnline": {
+      "title": "Onlayn modellərin sağlamlıq məlumatlarınızı oxumasına icazə verilsin?",
+      "what": "Köməkçinizin sizə cavab vermək üçün oxuduqları daha sonra modeli idarə edən şirkətə gedir. iPhone-dan gələnlər kənarda qalır.",
+      "do": "İcazə ver"
+    },
+    "leaveCall": {
+      "title": "“{name}” zəngini tərk et?",
+      "what": "Bragnan yarım dəqiqə ərzində çıxır. İndiyə qədər deyilənlər saxlanılır və qeydləri aparır. Geri qayıtmaq üçün yenidən daxil edilməlidir.",
+      "do": "Zəngi tərk et"
+    },
+    "attendedCall": {
+      "title": "“{name}” siyahıdan silinsin?",
+      "what": "Bu zəngin harada və nə vaxt olduğu silinir. Deyilənlər və qeydlər olan fayl qalır.",
+      "do": "Sil"
+    },
+    "fileComment": {
+      "title": "Bu şərhi silək?",
+      "what": "Altındakı cavablar da onunla birlikdə gedir. Heç kim onları geri gətirə bilməz.",
+      "do": "Sil"
     }
   },
   "brief": {
@@ -15168,5 +15640,70 @@
     "move": "Köçür",
     "moveOne": "“{name}” köçür",
     "to": "Köçürüləcək yer"
+  },
+  "healthData": {
+    "title": "Sağlamlıq məlumatları",
+    "intro": "Telefonunuzun sağlamlıq tətbiqinin hər gününüz haqqında dedikləri: addımlar, yuxu, ürək döyüntüsü, çəki və məşqlər. Bragnan tətbiqi onu açdığınızda cəmlər və ortalamalar göndərir, heç vaxt hər bir ölçümü. Köməkçiniz daha sonra bu həftə necə yatdığınız kimi sualları cavablandırır. Bu həkim deyil: narahatlıq üçün bir həkimə müraciət edin.",
+    "off": "Administrator bu nümunədə sağlamlıq məlumatlarını söndürdü. Heç bir telefon ona əlavə etmir və köməkçiniz onu oxumur. Siz hələ də öz məlumatlarınızı silə bilərsiniz.",
+    "empty": "Hələ heç bir telefon heç nə göndərməyib. Telefonunuzdakı Bragnan tətbiqində Daha çox, Parametrlər, Sağlamlıq məlumatları bölməsini açın və onu aktivləşdirin.",
+    "phones": "Telefonlarınız",
+    "apple": "iPhone",
+    "android": "Android telefon",
+    "facts": "{count, plural, one {# gün} other {# gün}}, {from}-dən {to}-ə qədər",
+    "sent": "{ago} əvvəl alındı",
+    "delete": "Sağlamlıq məlumatlarımı sil",
+    "deleted": "Sağlamlıq məlumatlarınız silindi.",
+    "readers": {
+      "title": "Kim oxuya bilər",
+      "intro": "Köməkçiniz onu bir model ilə oxuyur. Öz şəbəkənizdəki bir model onu evdə saxlayır. Onlayn model oxuduqlarını onu idarə edən şirkətə göndərir.",
+      "noModel": "Hələ heç bir model qoşulmayıb: heç kim onu oxumur.",
+      "local": "Bütün modelləriniz öz şəbəkənizdədir: köməkçiniz onu oxuya bilər.",
+      "online": "Sorğularınız {names}-ə gedə bilər. Köməkçiniz aşağıda icazə verməyincə və ya Modellərdə “Şəxsi (yalnız yerli)” profilini seçməyincə sağlamlıq məlumatlarınızı oxumur.",
+      "onlineAllowed": "Siz icazə verdiniz: köməkçiniz sağlamlıq məlumatlarınızı oxuduqda, {names}-ə gedir.",
+      "models": "Modellərimi seç",
+      "allow": "Onlayn modellər onu oxuya bilər",
+      "allowHint": "Bunu yalnız siz burada aktivləşdirə bilərsiniz. Artıq verilmiş cavab söhbətində qalır və onunla birlikdə orada istifadə etdiyiniz növbəti modelə gedir.",
+      "apple": "iPhone-dan gələn heç vaxt onlayn modelə getmir, hətta icazə versəniz belə: Apple tətbiqin sağlamlıq məlumatlarını ötürməsinə icazə vermir."
+    },
+    "days": {
+      "title": "Son 30 gününüz",
+      "intro": "Bragnan'ın saxladıqları. Telefonunuz daha çox bilir və onu saxlayır.",
+      "measure": "Nə göstərilsin",
+      "none": "Telefonunuz bu günlər üçün bu barədə heç nə deməyib.",
+      "average": "Orta hesabla: {value}",
+      "chart": "Hər günün {measure}; orta hesabla {value}",
+      "hours": "{hours} saat {minutes} dəqiqə",
+      "beats": "{count, plural, one {dəqiqədə # vuruş} other {dəqiqədə # vuruş}}",
+      "workouts": "Məşqlər",
+      "minutes": "{count, plural, one {# dəqiqə} other {# dəqiqə}}"
+    },
+    "measures": {
+      "steps": "Addımlar",
+      "sleep": "Yuxu",
+      "heart": "Ürək",
+      "weight": "Çəki"
+    },
+    "workouts": {
+      "walking": "Gəzinti",
+      "running": "Qaçış",
+      "cycling": "Velosiped sürmə",
+      "swimming": "Üzgüçülük",
+      "hiking": "Piyada gəzinti",
+      "strength": "Güc məşqləri",
+      "yoga": "Yoqa",
+      "pilates": "Pilates",
+      "dancing": "Rəqs",
+      "rowing": "Avarçəkmə",
+      "stairs": "Pilləkən",
+      "interval": "İnterval məşqləri",
+      "football": "Futbol",
+      "basketball": "Basketbol",
+      "tennis": "Tennis",
+      "golf": "Qolf",
+      "climbing": "Dırmanma",
+      "skiing": "Xizək sürmə",
+      "martial_arts": "Döyüş sənətləri",
+      "other": "Digər məşq"
+    }
   }
 }

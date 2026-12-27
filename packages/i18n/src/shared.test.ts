@@ -41,6 +41,8 @@ interface Web {
   memberBackups: Texts;
   blocks: Texts;
   waysOut: Texts;
+  healthData: Texts & { days: Texts };
+  files: { linked: Texts; comments: Texts };
   menu: { items: { tables: { label: string } } };
   tables: Texts & { phone: Texts; empty: string; none: { about: string } };
   corrections: { proposals: Texts };
@@ -55,7 +57,7 @@ interface Web {
   thread: Texts;
   message: Texts;
   interpreter: Texts;
-  confirms: { importing: Texts };
+  confirms: { importing: Texts; healthData: { title: string; do: string }; fileComment: Texts };
   agentImports: Texts &
     Record<"preview" | "report" | "digest" | "steps", Texts> & { report: { left: Texts } };
   guide: Record<"next" | "back" | "done" | "leave" | "progress", string> & {
@@ -196,6 +198,22 @@ function shared() {
                 web.agentImports.steps,
                 "title titleFailed names checkHint nothing of stoppedHere closable failed progress",
               ),
+            },
+            health: {
+              ...only(web.healthData, "title off delete measures workouts"),
+              ...only(web.healthData.days, "hours beats minutes"),
+              sureTitle: web.confirms.healthData.title,
+              sureDo: web.confirms.healthData.do,
+            },
+            fileNotes: {
+              linked: only(web.files.linked, "title from fromNone names namesNone missing"),
+              comments: only(
+                web.files.comments,
+                "title empty showSettled hideSettled yours send yourAnswer answer settle reopen settled someone byAssistant edited delete",
+              ),
+              sureTitle: web.confirms.fileComment.title,
+              sureWhat: web.confirms.fileComment.what,
+              sureDo: web.confirms.fileComment.do,
             },
             waysOut: {
               // The empty screen, the notes for administrators and the marks explained by a pointer are the web's.

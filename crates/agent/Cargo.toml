@@ -20,6 +20,7 @@ bragnan-apis.workspace = true
 bragnan-apps.workspace = true
 bragnan-backups.workspace = true
 bragnan-mail.workspace = true
+bragnan-bank.workspace = true
 bragnan-calendar.workspace = true
 bragnan-github.workspace = true
 bragnan-addresses.workspace = true

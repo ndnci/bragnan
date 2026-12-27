@@ -92,6 +92,8 @@ const SECTIONS: &[(&str, &str)] = &[
     ("email", "/account/email"),
     ("calendars", "/account/calendars"),
     ("contacts", "/account/contacts"),
+    ("bank", "/account/bank"),
+    ("healthData", "/account/health-data"),
     ("addresses", "/account/addresses"),
     ("chats", "/account/chats"),
     ("computers", "/account/computers"),
@@ -148,6 +150,8 @@ pub fn sections() -> impl Iterator<Item = (&'static str, &'static str)> {
 
 /// The goals the assistant keeps at (ADR-0193).
 pub const GOALS: &str = "/tasks/goals";
+/// The calls the assistant joins (ADR-0222).
+pub const CALLS: &str = "/calendar/calls";
 
 /// The payments of the vault (ADR-0079).
 pub const PAYMENTS: &str = "/vault/payments";

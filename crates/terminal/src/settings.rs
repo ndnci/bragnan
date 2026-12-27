@@ -103,6 +103,11 @@ const MINE: &[(&str, &str, &str)] = &[
         "what is hidden besides addresses and numbers: a street,the name of a relative… or none",
     ),
     (
+        "health-online",
+        "preferences.health_online",
+        "online models may read what your phone says of your health: true or false",
+    ),
+    (
         "cards-hours",
         "preferences.cards_hours",
         "hours the card of a finished request stays; 0: for good",
