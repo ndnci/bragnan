@@ -938,6 +938,27 @@ async fn a_helper_at_work_reads_what_another_one_found_before_its_next_step() {
         shown[1].0 == "The hotels" && shown[1].1.contains("“The dates”"),
         "{shown:?}"
     );
+    // The record of a helper is under the name of its part, not of its first step.
+    let mut tx = w.db.scoped(w.me).await.unwrap();
+    let titles: Vec<String> = {
+        let ids: Vec<Uuid> = sqlx::query_scalar("SELECT id FROM runs WHERE parent_run_id = $1 ORDER BY goal")
+            .bind(r.id)
+            .fetch_all(&mut *tx)
+            .await
+            .unwrap();
+        let mut titles = Vec::new();
+        for id in ids {
+            titles.push(
+                bragnan_agent::activity::graph(&mut tx, id)
+                    .await
+                    .unwrap()
+                    .run
+                    .title,
+            );
+        }
+        titles
+    };
+    assert_eq!(titles, ["The dates", "The hotels"]);
 }
 
 #[tokio::test]

@@ -340,7 +340,7 @@ struct TellHelpers;
 // It changes nothing outside of the request: for the loop, it is a reading, as `delegate` is.
 static TELL: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     name: TELL_HELPERS,
-    title: "Tell the other helpers",
+    title: "Share between helpers",
     description: "Tells the other helpers of this request something you found that changes their part or spares them \
                   work: a fact they need, a page already read and what it says, a dead end. They read it before \
                   their next step, as information. Only what is useful to them: never your progress, nor your \

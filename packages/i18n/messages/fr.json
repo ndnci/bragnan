@@ -3117,9 +3117,9 @@
     "handedByUnnamed": "Confiée par une autre de vos demandes",
     "setting": {
       "title": "Demandes qui travaillent ensemble",
-      "about": "Vos demandes peuvent se voir mutuellement, se dire ce qu’elles ont trouvé, s’attendre les unes les autres et confier une partie du travail à une nouvelle demande. Les assistants d’une demande se disent aussi ce qu’ils trouvent. Vous voyez tout cela dans leurs étapes. Les demandes privées restent séparées des autres.",
+      "about": "Vos demandes peuvent se voir mutuellement, se dire ce qu’elles ont trouvé, s’attendre les unes les autres et confier une partie du travail à une nouvelle demande. Les aides d’une demande se disent aussi ce qu’ils trouvent. Vous voyez tout cela dans leurs étapes. Les demandes privées restent séparées des autres.",
       "label": "Mes demandes travaillent ensemble",
-      "help": "Désactivé : chaque demande et chaque assistant travaille seul.",
+      "help": "Désactivé : chaque demande et chaque aide travaille seul.",
       "offHere": "Un administrateur a désactivé cela pour tout le monde."
     }
   },
@@ -11463,7 +11463,7 @@
       "create_reminder": "Créer un rappel",
       "create_task": "Créer une tâche",
       "delegate": "Déléguer une sous-tâche",
-      "tell_helpers": "Dire aux autres assistants",
+      "tell_helpers": "Échanger entre aides",
       "other_requests": "Voir vos autres demandes",
       "tell_request": "Message entre demandes",
       "wait_for_request": "Attendre une autre demande",
@@ -11622,7 +11622,7 @@
       "create_reminder": "Vous rappelle quelque chose à l’heure voulue, une fois ou régulièrement.",
       "create_task": "Ajoute une tâche, avec une date, une priorité, une liste ou un rappel.",
       "delegate": "Confie une partie du travail à un assistant, avec les mêmes permissions.",
-      "tell_helpers": "Permet à un assistant de dire aux autres de la même demande ce qu’il a trouvé.",
+      "tell_helpers": "Permet à un aide de dire aux autres de la même demande ce qu’il a trouvé.",
       "other_requests": "Regarde où en sont vos autres demandes, ou ce qu’elles ont trouvé.",
       "tell_request": "Dit à une autre de vos demandes ce dont elle a besoin.",
       "wait_for_request": "Attend la fin d’une autre de vos demandes, puis se sert de son résultat.",
@@ -11781,7 +11781,7 @@
       "create_reminder": "Vous rappelle quelque chose à l’heure donnée, une fois ou chaque jour, jour ouvré, semaine ou mois. Le rappel arrive dans Rappels, et sur votre téléphone et vos messageries s’ils sont connectés.",
       "create_task": "Ajoute une tâche pour vous, avec des notes, une date, une priorité, une liste, des étiquettes, un rappel ou une tâche parente. Une tâche que vous n’avez pas demandée est seulement proposée : elle attend votre accord dans la boîte de réception.",
       "delegate": "Confie une partie indépendante d’un travail plus long à un assistant, qui la traite à part. Il a les mêmes permissions, jamais plus, et ne peut pas vous demander d’approuver quoi que ce soit.",
-      "tell_helpers": "Les assistants d’une demande travaillent côte à côte. Avec cela, l’un dit aux autres quelque chose qui modifie leur partie ou leur évite du travail : un fait, une page déjà lue, une impasse. Ils le lisent avant leur prochaine étape. Vous le voyez dans les étapes de chacun. Ce n’est que de l’information : cela n’ordonne rien, n’autorise rien que vous n’ayez pas autorisé, ne quitte jamais la demande, et un mot de passe ou une clé est refusé. Un assistant n’en envoie que quelques-uns, et ils sont courts.",
+      "tell_helpers": "Les aides d’une demande travaillent côte à côte. Avec cela, l’un dit aux autres quelque chose qui modifie leur partie ou leur évite du travail : un fait, une page déjà lue, une impasse. Ils le lisent avant leur prochaine étape. Vous le voyez dans les étapes de chacun. Ce n’est que de l’information : cela n’ordonne rien, n’autorise rien que vous n’ayez pas autorisé, ne quitte jamais la demande, et un mot de passe ou une clé est refusé. Un aide n’en envoie que quelques-uns, et ils sont courts.",
       "other_requests": "Donne la liste de vos demandes en cours ou terminées depuis moins d’un jour : leur titre, ce que vous avez demandé et où elles en sont. Il ne lit que vos propres demandes, jamais les privées, et ne change rien.",
       "tell_request": "Ajoute quelques mots à une autre de vos demandes en cours, qui les lit avant sa prochaine étape : une chose trouvée, un fichier créé, une décision que vous avez prise. Vous voyez le message dans les étapes des deux. Ce n’est qu’une information : elle n’ordonne rien, n’autorise rien que vous n’avez pas autorisé, et un mot de passe ou une clé est refusé. Une demande envoie 10 messages au plus.",
       "wait_for_request": "Met cette demande en pause jusqu’à la fin d’une autre, une heure par défaut et un jour au plus, puis lit sa réponse. Cela ne coûte rien entre-temps, et « Reprendre maintenant » met fin à l’attente. Deux demandes ne s’attendent jamais l’une l’autre.",
@@ -12773,9 +12773,9 @@
       },
       "feature_requests_together": {
         "name": "Demandes qui travaillent ensemble",
-        "about": "Les demandes d’une personne se voient mutuellement, se disent ce qu’elles ont trouvé, s’attendent les unes les autres et confient du travail à une nouvelle demande, et les assistants d’une demande se disent ce qu’ils trouvent. Jamais d’une personne à une autre, et jamais entre une demande privée et une autre.",
+        "about": "Les demandes d’une personne se voient mutuellement, se disent ce qu’elles ont trouvé, s’attendent les unes les autres et confient du travail à une nouvelle demande, et les aides d’une demande se disent ce qu’ils trouvent. Jamais d’une personne à une autre, et jamais entre une demande privée et une autre.",
         "value_on": "Activé : chacun peut le désactiver pour ses propres demandes",
-        "value_off": "Désactivé : chaque demande et chaque assistant travaille seul"
+        "value_off": "Désactivé : chaque demande et chaque aide travaille seul"
       },
       "feature_openai_api": {
         "name": "D’autres programmes parlent à Bragnan comme à un modèle",

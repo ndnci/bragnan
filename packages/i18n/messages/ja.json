@@ -11463,7 +11463,7 @@
       "create_reminder": "リマインダーを設定する",
       "create_task": "タスクを作成する",
       "delegate": "サブタスクを委任する",
-      "tell_helpers": "他のヘルパーに伝える",
+      "tell_helpers": "ヘルパー間で共有する",
       "other_requests": "他のリクエストを表示",
       "tell_request": "リクエスト間のメッセージ",
       "wait_for_request": "別のリクエストを待機",
