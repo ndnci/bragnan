@@ -149,6 +149,10 @@ from each one, and what some of them leave out of it.
   CSV and Excel files, and exports of Notion and Airtable, come in.
 - **From a recording to its notes.** Attach a meeting or a voice memo: what is said is written down with its times, then
   summed up, with what was decided and the tasks to do.
+- **Ask again, and compare.** Change a message you sent and Bragnan answers from there, the first version kept beside it.
+  Give the same question to several models and read their answers side by side, with what each one cost.
+- **An interpreter.** Two people who do not share a language each speak their own: Bragnan writes and says it in the other,
+  and remembers nothing of it.
 - **Any model, real budgets.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, gateways such as
   OpenRouter and Vercel AI Gateway, a dozen hosts of open models, any OpenAI-compatible server, or
   Ollama. Fallbacks between models, prices you set, and spending

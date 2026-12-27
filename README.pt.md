@@ -124,7 +124,7 @@ Chatbox. O que tem é copiado para segurança antes, uma importação pode ser d
 é mantido, encriptado, até o eliminar. O [guia](docs/guide/import-from-another-assistant.md) diz como obter o ficheiro
 de cada um, e o que alguns deles deixam de fora.
 
-<!-- from 7792b6f347be -->
+<!-- from 13216164cee4 -->
 ## O que faz
 
 - **Memória que se vê.** O que aprende é arquivado em tópicos e projetos, com a origem.  
@@ -134,6 +134,8 @@ de cada um, e o que alguns deles deixam de fora.
 - **Objetivos que cumpre.** Diga o que tem de ser alcançado: trabalha turno após turno, verifica depois de cada um e avisa quando está feito ou quando precisa de si, dentro do seu orçamento.
 - **Tabelas próprias.** Candidaturas, potenciais clientes, stock, despesas: as colunas que escolhe, apresentadas como tabela, cartões, calendário ou gráfico. O assistente e as suas automações preenchem‑nas, contam nelas e nunca adicionam a mesma coisa duas vezes. Ficheiros CSV e Excel, e exportações do Notion e Airtable, entram.
 - **De uma gravação às suas notas.** Anexe uma reunião ou uma nota de voz: o que é dito é escrito com os seus momentos, depois resumido, com o que foi decidido e as tarefas a fazer.
+- **Pergunte outra vez, e compare.** Altere uma mensagem que enviou e o Bragnan responde a partir daí, com a primeira versão guardada ao lado. Dê a mesma pergunta a vários modelos e leia as suas respostas lado a lado, com o custo de cada um.
+- **Um intérprete.** Duas pessoas que não partilham uma língua falam cada uma a sua: o Bragnan escreve-o e di-lo na outra, e não se lembra de nada.
 - **Qualquer modelo, orçamentos reais.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, gateways como OpenRouter e Vercel AI Gateway, uma dúzia de servidores de modelos abertos, qualquer servidor compatível com OpenAI, ou Ollama. Fallbacks entre modelos, preços que define e limites de gastos verificados na base de dados antes de cada chamada.
 - **Modelos que treina por si próprio.** Um modelo pequeno numa das suas tabelas, que diz primeiro se é melhor que uma suposição; um modelo de linguagem ensinado a realizar uma tarefa a partir de exemplos que corrigiu; um robô que aprende a andar numa simulação. Todos os três a partir de um ecrã, ou através de um pedido.
 - **Ou modelos no seu próprio hardware.** Com um botão, um administrador transfere modelos que correm no servidor: texto, imagens, vídeo, música, voz. Cada um diz se a sua máquina o pode executar. Opcional, e ausente até pedir.

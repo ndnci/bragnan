@@ -122,7 +122,7 @@ Legge 24 di questi: **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, Gemi
 OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan e
 Chatbox. Di quello che hai viene eseguito un backup subito prima, un'importazione può essere annullata e le automazioni arrivano sospese. L'archivio originale viene conservato, crittografato, finché non lo elimini. La [guida](docs/guide/import-from-another-assistant.md) spiega come ottenere il file da ciascuno e cosa alcuni di essi ne escludono.
 
-<!-- from 7792b6f347be -->
+<!-- from 13216164cee4 -->
 ## Cosa fa
 
 - **Un ricordo che puoi vedere.** Ciò che impara viene archiviato per argomenti e progetti, con l’origine. Lo correggi, lo esporti o glielo fai dimenticare; la modalità privata gli impedisce di imparare.
@@ -131,6 +131,8 @@ Chatbox. Di quello che hai viene eseguito un backup subito prima, un'importazion
 - **Obiettivi che porta avanti.** Di’ cosa deve essere raggiunto: lavora turno dopo turno, controlla dopo ciascuno e ti dice quando è fatto o quando ha bisogno di te, entro il tuo budget.
 - **Tabelle tue.** Candidature, prospect, scorte, spese: le colonne che scegli, mostrate come tabella, carte, calendario o grafico. L’assistente e le tue automazioni le riempiono, ci contano e non aggiungono mai la stessa cosa due volte. File CSV ed Excel, ed esportazioni di Notion e Airtable, entrano.
 - **Da una registrazione ai suoi appunti.** Allega una riunione o un memo vocale: ciò che viene detto viene trascritto con i relativi orari, poi riassunto, con le decisioni prese e le attività da fare.
+- **Chiedi di nuovo, e confronta.** Modifica un messaggio che hai inviato e Bragnan risponde da lì, la prima versione tenuta accanto. Fai la stessa domanda a più modelli e leggi le loro risposte fianco a fianco, con quanto è costato ciascuno.
+- **Un interprete.** Due persone che non condividono una lingua parlano ciascuna la propria: Bragnan lo scrive e lo dice nell'altra, e non ne ricorda nulla.
 - **Qualsiasi modello, budget reali.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, gateway come OpenRouter e Vercel AI Gateway, una dozzina di host di modelli aperti, qualsiasi server compatibile con OpenAI, o Ollama. Fallback tra modelli, prezzi che imposti e limiti di spesa controllati nel database prima di ogni chiamata.
 - **Modelli che alleni tu stesso.** Un piccolo modello su una delle tue tabelle, che dice prima se fa meglio di un’ipotesi; un modello linguistico addestrato su un’attività da esempi che hai corretto; un robot che impara a camminare in una simulazione. Tutti e tre da uno schermo, o chiedendo.
 - **O modelli sul tuo hardware.** Con un pulsante, un amministratore scarica modelli che girano sul server: testo, immagini, video, musica, parlato. Ognuno dice se la tua macchina può eseguirlo. Opzionale, e assente finché non lo chiedi.
