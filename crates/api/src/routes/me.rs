@@ -127,6 +127,8 @@ pub struct PreferencesDto {
     pub hide_personal: bool,
     /// What is hidden besides addresses and numbers, which are recognized: 100 words or groups of words at most.
     pub hidden_words: Vec<String>,
+    /// Online models may read what their phone says of their health (ADR-0217). What comes from an iPhone stays out.
+    pub health_online: bool,
     /// The rows of the avatar's menu that also have a button in the bar at the top: a place of the menu
     /// (`files`, `tasks`…), `theme`, `logout`, or `workspace:<id>`.
     pub header: Vec<String>,
@@ -230,6 +232,7 @@ impl From<Me> for MeDto {
                     second_opinion: m.user.preferences.second_opinion,
                     hide_personal: m.user.preferences.hide_personal,
                     hidden_words: m.user.preferences.hidden_words,
+                    health_online: m.user.preferences.health_online,
                     header: m.user.preferences.header,
                 },
                 avatar,
@@ -353,6 +356,7 @@ pub struct UpdatePreferencesRequest {
     pub hide_personal: Option<bool>,
     /// The whole list, empty for none; 2 to 80 characters each.
     pub hidden_words: Option<Vec<String>>,
+    pub health_online: Option<bool>,
     /// The whole list, empty for none.
     pub header: Option<Vec<String>>,
 }
@@ -403,6 +407,7 @@ pub async fn update_me(
                 second_opinion: p.second_opinion,
                 hide_personal: p.hide_personal,
                 hidden_words: p.hidden_words,
+                health_online: p.health_online,
                 header: p.header,
             }),
         },

@@ -9,6 +9,7 @@ use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
 use anyhow::Result;
+use bragnan_computer::agents;
 use bragnan_computer::answer::{Failed, Screen};
 use bragnan_computer::choose::runs_anything;
 use bragnan_computer::follow::{self, Computer, Person, QUESTION};
@@ -129,11 +130,19 @@ pub struct Question {
 impl Question {
     fn new(host: &str, order: &Order) -> Self {
         Self {
-            host: host.to_owned(),
-            said: Said::new(&order.what),
-            outside: order.outside,
-            minutes: QUESTION.as_secs() / 60,
             holds: order.what.holds().then(|| HOLDS.as_secs() / 60),
+            ..Self::about(host, Said::new(&order.what), order.outside)
+        }
+    }
+
+    /// One thing on the way of an order that was accepted.
+    fn about(host: &str, said: Said, outside: bool) -> Self {
+        Self {
+            host: host.to_owned(),
+            said,
+            outside,
+            minutes: QUESTION.as_secs() / 60,
+            holds: None,
         }
     }
 }
@@ -151,14 +160,15 @@ impl Drop for Asks<'_> {
     }
 }
 
-impl Person for Here {
-    async fn accepts(&self, order: &Order) -> bool {
+impl Here {
+    /// Shows a question and waits for its answer. No answer is no.
+    async fn asks(&self, question: Question) -> bool {
         let works = works(&self.app);
         let (answer, said) = oneshot::channel();
         let number = works.asked.fetch_add(1, Ordering::Relaxed);
         held(&works.waiting).push(Waiting {
             number,
-            question: Question::new(&self.host, order),
+            question,
             answer,
         });
         let _asks = Asks {
@@ -167,6 +177,16 @@ impl Person for Here {
         };
         questions(&self.app);
         said.await.unwrap_or(false)
+    }
+}
+
+impl Person for Here {
+    async fn accepts(&self, order: &Order) -> bool {
+        self.asks(Question::new(&self.host, order)).await
+    }
+
+    async fn allows(&self, said: Said, outside: bool) -> bool {
+        self.asks(Question::about(&self.host, said, outside)).await
     }
 
     fn sees(&self, what: Option<&What>) {
@@ -488,6 +508,10 @@ pub struct Look {
     doubt: Option<String>,
     folders: Vec<Folder>,
     programs: Vec<Allowed>,
+    /// The coding agents that are on this computer, allowed or not.
+    agents: Vec<Agent>,
+    /// The names of all those Bragnan can give work to.
+    known: String,
     screen: Option<Ask>,
     /// What is particular to this system, as a text of the page.
     screen_note: Option<&'static str>,
@@ -520,6 +544,33 @@ struct Allowed {
 }
 
 #[derive(Serialize)]
+struct Agent {
+    id: &'static str,
+    name: &'static str,
+    /// Who is asked; none while it is not allowed.
+    ask: Option<Ask>,
+    /// It starts commands without a question for each one.
+    commands: bool,
+}
+
+/// Those that are allowed, and those that are found here.
+fn coding_agents(rights: &Rights) -> Vec<Agent> {
+    let found = agents::found();
+    agents::KNOWN
+        .iter()
+        .filter_map(|known| {
+            let allowed = rights.agent(known.id);
+            (allowed.is_some() || found.iter().any(|(a, _)| a.id == known.id)).then(|| Agent {
+                id: known.id,
+                name: known.name,
+                ask: allowed.map(|a| a.ask),
+                commands: allowed.is_some_and(|a| a.commands),
+            })
+        })
+        .collect()
+}
+
+#[derive(Serialize)]
 struct Line {
     at: String,
     kind: &'static str,
@@ -532,6 +583,7 @@ fn outcome(word: &str) -> &'static str {
     match word {
         "done" => "done",
         "begins" => "begins",
+        "allowed" => "allowed",
         "stopped in the app" => "stopped",
         w if w == format!("failed: {}", Failed::Stopped) => "stopped",
         w if w.starts_with("failed") => "failed",
@@ -603,6 +655,12 @@ pub fn work(app: AppHandle, id: String) -> Result<Look, Trouble> {
                 ask: p.ask,
             })
             .collect(),
+        agents: coding_agents(&rights),
+        known: agents::KNOWN
+            .iter()
+            .map(|a| a.name)
+            .collect::<Vec<_>>()
+            .join(", "),
         screen: rights.screen,
         screen_note: screen_note(),
         screen_minutes: HOLDS.as_secs() / 60,
@@ -788,6 +846,26 @@ pub fn work_hands(app: AppHandle, id: String, ask: Option<Ask>) -> Result<(), Tr
     })
 }
 
+/// Whether a coding agent of this computer may be given work, and who is asked. Its program is the one that is found:
+/// the page never names one.
+#[tauri::command]
+pub fn work_agent(
+    app: AppHandle,
+    id: String,
+    agent: String,
+    ask: Option<Ask>,
+    commands: bool,
+) -> Result<(), Trouble> {
+    change(&app, &id, |rights| {
+        let Some(ask) = ask else {
+            rights.take_agent_back(&agent);
+            return Ok(());
+        };
+        let path = rights.agent(&agent).map(|a| a.path.clone());
+        rights.allow_agent(&agent, path.as_deref(), commands, ask)
+    })
+}
+
 #[tauri::command]
 pub fn work_pause(app: AppHandle, on: bool) {
     if on { stop(&app) } else { start_again(&app) }
@@ -850,10 +928,22 @@ mod tests {
             "run",
             "look",
             "act",
+            "code",
         ] {
             assert!(texts["work"]["did"]["put_back"].is_string());
             assert!(texts["ask"][kind].is_string(), "{kind}");
             assert!(texts["work"]["did"][kind].is_string(), "{kind}");
+        }
+        assert!(texts["work"]["did"]["step"].is_string());
+        for kind in [
+            "code_settings",
+            "step_run",
+            "step_change",
+            "step_read",
+            "step_fetch",
+            "step_other",
+        ] {
+            assert!(texts["ask"][kind].is_string(), "{kind}");
         }
         for act in ["press", "fill", "click", "type", "keys", "scroll"] {
             assert!(texts["ask"]["first"][act].is_string(), "{act}");
@@ -865,6 +955,7 @@ mod tests {
             "refused: paused",
             "refused here",
             "stopped in the app",
+            "allowed",
         ] {
             assert!(texts["work"]["outcomes"][outcome(word)].is_string(), "{word}");
         }

@@ -334,6 +334,8 @@
       "server": "Servidor",
       "calendars": "Calendarios",
       "contacts": "Contactos",
+      "bank": "Banco",
+      "healthData": "Datos de salud",
       "drives": "Unidades",
       "members": "Miembros",
       "subscription": "Suscripción",
@@ -1629,6 +1631,7 @@
       "other_workspace": "Pertenece a otro espacio.",
       "other_server": "Esto está en otro servidor diferente al que utiliza este servidor.",
       "unknown": "No encontrado o no compartido contigo.",
+      "manager_only": "Solo el propietario o un administrador de este espacio puede hacer esto.",
       "past": "Esa hora ya pasó.",
       "too_far": "Está demasiado lejos en el futuro.",
       "read_only": "Esto no se puede cambiar.",
@@ -1876,7 +1879,25 @@
       "not_a_machine": "Este no es el código de una máquina. Cópialo completo, desde bgm_ hasta el final.",
       "machine_known": "Esta máquina ya está en la lista.",
       "machine_refused": "La máquina ya no acepta este código: se generó uno nuevo allí. Pega ese.",
-      "machine_silent": "La máquina no responde en su dirección. Verifica que esté encendida y que su cortafuegos permita la entrada a este servidor."
+      "machine_silent": "La máquina no responde en su dirección. Verifica que esté encendida y que su cortafuegos permita la entrada a este servidor.",
+      "hidden_text": "Contiene caracteres que nadie puede ver, los cuales pueden ocultar órdenes. Solicita uno limpio.",
+      "not_a_pack": "Este archivo no es un paquete de Bragnan.",
+      "newer_format": "Este archivo fue creado para una versión más reciente de Bragnan. Actualiza Bragnan primero.",
+      "empty_pack": "No hay nada en este paquete.",
+      "not_shareable": "Algo en él pertenece a una sola persona: un programa, una fecha, una lista o una dirección propia.",
+      "does_not_start": "Este programa no se inicia: busca un error en él, o presiona Probar para ver qué dice.",
+      "no_function": "Este programa necesita una función llamada before o after.",
+      "not_agent": "No se encontró ningún agente en esta dirección.",
+      "agent_version": "Este agente no habla la versión 1 de A2A de una manera que Bragnan conozca.",
+      "elsewhere": "Este agente responde en otro sitio diferente al que escribiste.",
+      "token_used": "Este token ya fue usado o no es válido.",
+      "not_active": "Esta app aún no está activa.",
+      "redirect_missing": "Esta app no conoce la dirección de tu Bragnan.",
+      "action_needed": "Tu banco espera algo de ti: revisa su sitio.",
+      "unpaid": "Esta suscripción no está pagada.",
+      "no_accounts": "No se proporcionó ninguna cuenta.",
+      "not_statement": "Este archivo no es un extracto bancario que Bragnan pueda leer.",
+      "no_lines": "No se entendió ninguna línea en este archivo."
     },
     "payload_too_large": "Supera el tamaño permitido.",
     "demo": "No forma parte de la demo: en tu propio Bragnan, funciona."
@@ -1932,7 +1953,9 @@
         "card": "Enviaría el número de una tarjeta de pago.",
         "trap": "Esta solicitud leyó un texto hecho para engañar a Bragnan. Hasta que termine, todo lo que sale te espera. Mira bien lo que se envía y a quién.",
         "secondOpinion": "Una segunda revisión encontró que esto puede no ser lo que pediste: {why}",
-        "noOpinion": "Bragnan no pudo verificar que esto es lo que pediste, por lo que te pregunta."
+        "noOpinion": "Bragnan no pudo verificar que esto es lo que pediste, por lo que te pregunta.",
+        "ownCheck": "Una verificación que tú o tu administrador escribieron te pregunta: {why}",
+        "ownCheckFailed": "La verificación «{why}» no funcionó, así que Bragnan te pregunta."
       },
       "approve": "Permitir",
       "deny": "Rechazar",
@@ -2035,7 +2058,25 @@
         "phone_who": "Quién responde",
         "phone_goal": "Para qué es la llamada",
         "phone_may_tell": "Qué se puede contar de ti",
-        "phone_language": "Idioma de la llamada"
+        "phone_language": "Idioma de la llamada",
+        "call_title": "Llamada",
+        "call_place": "Dónde",
+        "call_name": "Su nombre allí",
+        "call_hello": "Lo que escribe a todos",
+        "pack": "Paquete",
+        "pack_skills": "Skills activadas",
+        "pack_automations": "Automatizaciones añadidas, en pausa",
+        "pack_automations_on": "Automatizaciones que comienzan de inmediato",
+        "pack_connections": "Conexiones que esperarán tu clave",
+        "pack_instructions": "Instrucciones guardadas en tu recuerdo",
+        "coding_agent": "Agente de codificación",
+        "works_in": "Trabaja en",
+        "task": "Trabajo",
+        "comment_on": "Archivo",
+        "comment_about": "Acerca de estas palabras",
+        "comment": "Comentario",
+        "comment_answered": "Responde este comentario",
+        "comment_settled": "Marcar como resuelto"
       },
       "oneByOne": "Responde una por una",
       "together": "Responde todas a la vez ({count})",
@@ -3236,6 +3277,87 @@
     "hint_always": "También para las acciones que permitiste para siempre. Cada revisión es una solicitud breve más, y cuenta en tu presupuesto.",
     "hint_never": "Lo permitido se ejecuta de inmediato."
   },
+  "ownChecks": {
+    "title": "Tus propias verificaciones",
+    "sharedTitle": "Verificaciones para todos",
+    "intro": "Una verificación es unas pocas líneas de JavaScript que se ejecutan justo antes o justo después de una acción de Bragnan. Puede hacer que Bragnan te pregunte, rechace la acción o cambie lo que devolvió. Solo puede frenar a Bragnan: tus otras reglas siguen aplicándose. No tiene acceso a internet ni a tus archivos.",
+    "sharedIntro": "Estas se ejecutan en las solicitudes de cada persona aquí, antes de las suyas propias. Las personas ven sus nombres y las acciones que miran, no el programa.",
+    "add": "Añadir una verificación",
+    "start": "Comenzar desde una verificación lista",
+    "blank": "Un programa vacío",
+    "ask": "Pedir a Bragnan que escriba una",
+    "askRequest": "Escribe una verificación para mí (Mi Bragnan, Permisos, Tus propias verificaciones). Lo que quiero: ",
+    "everyAction": "Cada acción",
+    "runs": {
+      "before": "Antes de la acción",
+      "after": "Después de la acción",
+      "both": "Antes y después de la acción"
+    },
+    "state": {
+      "on": "Activada",
+      "off": "Desactivada",
+      "problem": "No funciona"
+    },
+    "problem": {
+      "time": "La última vez, esta verificación tomó demasiado tiempo",
+      "memory": "La última vez, esta verificación usó demasiada memoria",
+      "error": "La última vez, esta verificación se detuvo por un error",
+      "then": "Mientras no funcione, la acción espera una respuesta, y un resultado que debería haber leído no se le da a Bragnan. Corrige el programa o desactiva la verificación."
+    },
+    "use": "Usar esta verificación",
+    "useOf": "Usar la verificación «{name}»",
+    "editOf": "Cambiar la verificación «{name}»",
+    "removeOf": "Eliminar la verificación «{name}»",
+    "removeSure": "Bragnan continúa sin ella. El programa no se conserva.",
+    "given": "Verificaciones para todos aquí",
+    "givenIntro": "Un administrador las escribió. También se ejecutan en tus solicitudes.",
+    "from": "Comenzar desde",
+    "name": "Nombre",
+    "nameHint": "Lo lees cuando la verificación pregunta o rechaza.",
+    "tools": "Acciones que mira",
+    "toolsHint": "Elige ninguna para mirar cada acción.",
+    "program": "Programa",
+    "programHint": "before(action) devuelve ask(«why»), refuse(«why») o nada. after(action, result) devuelve el nuevo texto, o nada.",
+    "trial": {
+      "title": "Probarlo",
+      "about": "El programa se ejecuta en una acción que solo es imaginada: no se hace nada.",
+      "tool": "Acción",
+      "args": "Lo que Bragnan le daría",
+      "argsHint": "Como JSON, entre llaves.",
+      "argsWrong": "Esto no es JSON entre llaves.",
+      "result": "Lo que la acción devolvería",
+      "run": "Probar",
+      "pass": "La acción continuaría",
+      "ask": "Se te preguntaría",
+      "refuse": "La acción sería rechazada",
+      "fails": "El programa no funciona",
+      "changed": "Lo que Bragnan obtendría",
+      "empty": "Nada",
+      "logs": "Lo que escribió el programa"
+    },
+    "examples": {
+      "ours": {
+        "name": "Solo nuestras direcciones",
+        "about": "Rechaza un correo electrónico a una dirección fuera de los dominios que enumeras."
+      },
+      "night": {
+        "name": "No de noche",
+        "about": "Te pregunta antes de que algo salga entre las 22:00 y las 07:00. Tú eliges las horas."
+      },
+      "alone": {
+        "name": "Nada hecho solo",
+        "about": "Te pregunta antes de un cambio que nadie acaba de solicitar, como el de una automatización."
+      },
+      "words": {
+        "name": "Palabras que se quedan aquí",
+        "about": "Rechaza lo que enviaría una de las palabras que enumeras, como el nombre de un proyecto."
+      },
+      "numbers": {
+        "name": "Números largos ocultos",
+        "about": "Extrae los números de tarjeta y cuenta de los correos electrónicos y archivos antes de que Bragnan los lea."
+      }
+    }
+  },
   "hidePersonal": {
     "title": "Tus datos personales",
     "about": "Para responderte, Bragnan envía tu conversación al servicio de tu modelo. Primero puede reemplazar lo que sea personal en ella: direcciones de correo electrónico, números de teléfono, cuentas bancarias, tarjetas de pago, tu nombre y las palabras que enumeres aquí. El modelo ve sustitutos como person001@masked.invalid. Los valores reales vuelven a aparecer en la respuesta antes de que la leas, y en lo que Bragnan hace por ti.",
@@ -4149,6 +4271,7 @@
         "proposal": "Cambio propuesto para una automatización"
       },
       "file": {
+        "comment": "Comentario en un archivo",
         "quarantined": "Archivo en cuarentena"
       },
       "approval": {
@@ -4207,6 +4330,9 @@
       "goal": {
         "reached": "Objetivo alcanzado",
         "paused": "Objetivo en pausa"
+      },
+      "call": {
+        "over": "Llamada finalizada"
       }
     },
     "allRead": "Lo has leído todo.",
@@ -4267,7 +4393,13 @@
       "deleteNamed": "Cancelar el recordatorio {text}",
       "deleteConfirm": "¿Cancelar el recordatorio «{text}»?"
     },
-    "proposalsTitle": "Solicitado por personas"
+    "proposalsTitle": "Solicitado por personas",
+    "again": {
+      "next": "Recordatorio {when}",
+      "stop": "Deja de recordármelo",
+      "stopped": "No más recordatorios sobre esto.",
+      "start": "Recuérdamelo de nuevo"
+    }
   },
   "notificationSettings": {
     "test": "Enviar una prueba",
@@ -4321,6 +4453,18 @@
       "enable": "Enviar un resumen diario",
       "hour": "Hora",
       "needsEmail": "El resumen se envía por correo: activa primero el correo, en la tarjeta de canales de arriba."
+    },
+    "reminders": {
+      "title": "Recordatorios de lo que te espera",
+      "intro": "Bragnan a veces se detiene hasta que decidas: una aprobación, una solicitud que llegó a su límite, un cambio que propone. Mientras no respondas, te lo recuerda por los canales anteriores, cada vez más tarde, y luego deja de hacerlo. No se envía nada durante tus horas de silencio, y varias cosas pendientes forman un solo mensaje.",
+      "enable": "Recuérdame lo que me espera",
+      "first": "Primer recordatorio",
+      "count": "Como máximo",
+      "times": "{count, plural, one {# recordatorio} other {# recordatorios}}",
+      "minutes": "{count, plural, one {# minuto} other {# minutos}}",
+      "hours": "{count, plural, one {# hora} other {# horas}}",
+      "days": "{count, plural, one {# día} other {# días}}",
+      "when": "Si no respondes, se te recordará después de {list}."
     },
     "follow": {
       "title": "Una bandeja de entrada que se mantiene al día",
@@ -4882,7 +5026,15 @@
       "tooLarge": "Los archivos de más de {size} se editan en un ordenador y luego se suben nuevamente como una nueva versión.",
       "notUtf8": "Este archivo no está escrito en UTF-8. Editarlo aquí lo dañaría: descárgalo y luego sube la nueva versión.",
       "notEditable": "Este archivo no se puede editar aquí.",
-      "failed": "No se pudo abrir el archivo. Vuelve atrás e inténtalo de nuevo."
+      "failed": "No se pudo abrir el archivo. Vuelve atrás e inténtalo de nuevo.",
+      "hintNote": "[[ enlaza otro archivo.",
+      "together": {
+        "with": "{count, plural, one {{names} también está en este archivo. Lo que cada uno escribe aparece para el otro.} other {{names} también están en este archivo. Lo que cada uno escribe aparece para todos.}}",
+        "cut": "La conexión se perdió: lo que escribes no se comparte por ahora. Se reanuda tan pronto como la conexión vuelva. Mantén esta página abierta.",
+        "found": "Lo que se escribió aquí y no se guardó ha vuelto.",
+        "discard": "Deshacerlo para todos",
+        "discardConfirm": "¿Deshacer todo lo escrito aquí desde el último guardado, por ti y por los demás? Todos los que tienen este archivo abierto vuelven a su última versión. Esto no se puede deshacer."
+      }
     },
     "emptyTrashAction": "Vaciar la papelera",
     "emptyTrashConfirm": "¿Eliminar definitivamente todo lo que hay en la papelera? No se puede deshacer.",
@@ -5108,6 +5260,47 @@
       "approximate": "Esta vista previa se aproxima al archivo, no es exacta: las fuentes y los saltos de página pueden diferir en Word, Excel o PowerPoint.",
       "loading": "Leyendo el archivo…",
       "empty": "Esta hoja está vacía."
+    },
+    "linked": {
+      "title": "Notas enlazadas",
+      "intro": "Escribe el nombre de un archivo entre dobles corchetes, como [[Viaje a Oporto]], y se convierte en un enlace. Renombrar el archivo no rompe nada.",
+      "from": "Nombrado por",
+      "fromNone": "Ninguna nota nombra esta aún.",
+      "names": "Esta nota nombra",
+      "namesNone": "Esta nota no nombra a ninguna otra aún.",
+      "missing": "Ningún archivo tiene este nombre aún",
+      "create": "Crearlo",
+      "createNamed": "Crear {name}",
+      "createTitle": "¿Crear «{name}»?",
+      "createText": "Ningún archivo tiene este nombre aún. Será un archivo Markdown, en la misma carpeta que este.",
+      "offered": "Archivos para enlazar",
+      "nothingYet": "Esta nota está vacía."
+    },
+    "comments": {
+      "title": "Comentarios",
+      "intro": "Visto por todos los que ven este archivo. Selecciona palabras del archivo para comentarlas; el archivo en sí no cambia. Se notifica a quien añadió el archivo y a los que están en la misma discusión.",
+      "empty": "No hay comentarios abiertos.",
+      "showSettled": "{count, plural, one {Mostrar # resuelto} other {Mostrar # resueltos}}",
+      "hideSettled": "Ocultar los resueltos",
+      "yours": "Tu comentario",
+      "send": "Comentar",
+      "these": "Comentar estas palabras",
+      "noQuote": "Comentar el archivo completo en su lugar",
+      "nothing": "Escribe algo primero.",
+      "showQuote": "Mostrar estas palabras en el archivo",
+      "quoteGone": "Estas palabras ya no están en el archivo.",
+      "yourAnswer": "Tu respuesta",
+      "answer": "Responder",
+      "settle": "Marcar como resuelto",
+      "reopen": "Reabrir",
+      "settled": "Resuelto",
+      "settledInfo": "Marcado como resuelto por {name}, {date}",
+      "someone": "Alguien",
+      "byAssistant": "a través de su asistente,",
+      "edited": "cambiado",
+      "edit": "Cambiar este comentario",
+      "saveEdit": "Guardar",
+      "delete": "Eliminar este comentario"
     }
   },
   "storage": {
@@ -6027,7 +6220,8 @@
       "tabs": "Mira las pestañas abiertas",
       "open": "Abrir una página",
       "page": "Leer una página",
-      "use": "Actuar en una página"
+      "use": "Actuar en una página",
+      "code": "Dar trabajo a un agente de codificación"
     },
     "acts": {
       "press": "Pulsar «{name}»",
@@ -6093,7 +6287,11 @@
       "never": "no pregunta para leer; actuar siempre pregunta"
     },
     "browser": "Navegador",
-    "browserOff": "Un administrador puede activar esto en Administración, Funciones."
+    "browserOff": "Un administrador puede activar esto en Administración, Funciones.",
+    "allowsAgents": "{count, plural, one {# agente de codificación} other {# agentes de codificación}}",
+    "codingAgent": "Dar trabajo a {name}",
+    "commandsAsked": "se te pregunta antes de cada uno de sus comandos",
+    "commandsAlone": "inicia comandos por sí mismo"
   },
   "people": {
     "forMe": "Invitaciones para ti",
@@ -7197,6 +7395,7 @@
       "label": "Qué skills mostrar",
       "mine": "Mis skills",
       "learned": "Aprendidas",
+      "packs": "Paquetes",
       "catalog": "Catálogo"
     },
     "search": "Buscar tus skills",
@@ -7719,6 +7918,146 @@
         "value_off": "No aprender",
         "hint_off": "Bragnan no guarda nada por sí mismo. Aún puedes pedirle que escriba una skill."
       }
+    },
+    "show": {
+      "open": "Mostrar cómo lo hago",
+      "title": "Mostrar cómo lo hago",
+      "noScreen": "Este navegador no puede compartir pantalla. Usa un navegador en un ordenador.",
+      "intro": "Haz el trabajo una vez mientras Bragnan observa. Elige una ventana, hazlo como de costumbre y di lo que haces. Luego te quedas con las imágenes que quieras, y Bragnan escribe una skill a partir de ellas, para que la apruebes. Dura como máximo {$demonstrationMinutes} minutos.",
+      "what": "¿Qué vas a mostrar?",
+      "whatExample": "Preparar la factura mensual",
+      "voice": "Escribir lo que digo",
+      "voiceHint": "Tu voz se convierte en texto sobre la marcha, con la voz elegida en Mi Bragnan, Voz.",
+      "noVoice": "La voz propia del navegador no escucha mientras trabajas en otra ventana. Elige la voz de este servidor o un proveedor en Mi Bragnan, Voz. También puedes escribir tus explicaciones al final.",
+      "careful": "Todo lo que muestra la ventana puede acabar en una imagen. Comparte una ventana en lugar de toda la pantalla, y no abras ninguna contraseña, página bancaria o mensaje privado.",
+      "needsSight": "Bragnan necesita un modelo que vea imágenes para aprender de ellas. Nada sale de esta página antes de que envíes tu mensaje, aparte de tu voz si pides que se escriba.",
+      "start": "Elegir una ventana",
+      "failed": "No se pudo compartir la pantalla. Inténtalo de nuevo o elige otra ventana.",
+      "kept": "{count, plural, =0 {Todavía ninguna imagen} one {# imagen guardada} other {# imágenes guardadas}}",
+      "goOnSpeaking": "Haz tu trabajo en la otra ventana y di lo que haces, por qué y qué cambia de una vez a la siguiente. Vuelve aquí cuando hayas terminado.",
+      "goOn": "Haz tu trabajo en la otra ventana. Vuelve aquí cuando hayas terminado: entonces puedes escribir lo que las imágenes no dicen.",
+      "stop": "Ya está",
+      "writing": "Escribiendo tus últimas palabras…",
+      "review": "Elimina las imágenes que no quieras dar. Están aquí en su orden, {$demonstrationPictures} como máximo: las que mejor cubren todo el tiempo.",
+      "nothing": "No queda ninguna imagen. Muéstralo de nuevo.",
+      "pictures": "Imágenes de la demostración",
+      "picture": "La pantalla en {when}",
+      "remove": "Quitar la imagen de {when}",
+      "lost": "{count, plural, one {No se pudo escribir un momento de lo que dijiste. Completa el texto a continuación.} other {No se pudieron escribir # momentos de lo que dijiste. Completa el texto a continuación.}}",
+      "said": "Lo que dijiste",
+      "saidHint": "Corrígelo o escribe lo que las imágenes no muestran.",
+      "varies": "Qué cambia cada vez",
+      "variesHint": "Por ejemplo, el cliente, el mes o el importe. Bragnan lo preguntará cada vez.",
+      "next": "Tu mensaje está preparado con las imágenes, y lo envías cuando estés listo.",
+      "again": "Mostrarlo de nuevo",
+      "hand": "Preparar el mensaje",
+      "noPictures": "No se pudieron preparar las imágenes. Inténtalo de nuevo.",
+      "fileName": "demostración-{n}",
+      "request": {
+        "begin": "Aprende cómo hago esto: «{title}». {count, plural, one {La imagen adjunta muestra mi pantalla mientras lo hacía.} other {Las # imágenes adjuntas muestran mi pantalla mientras lo hacía: están numeradas en su orden, con el momento de cada una.}}",
+        "said": "Lo que dije mientras tanto, con el momento:",
+        "varies": "Qué cambia cada vez: {what}",
+        "end": "Dime en unos pocos pasos lo que has entendido, y pregúntame lo que no esté claro antes de seguir. Luego haz una skill: cuándo usarla, qué preguntarme primero, los pasos en términos generales sin lo que solo fue cierto esta vez, cuáles puedes hacer tú y cuáles me tocan a mí."
+      }
+    }
+  },
+  "packs": {
+    "title": "Paquetes",
+    "intro": "Skills, automatizaciones, conexiones e instrucciones que van juntas. Ves todo lo que contiene un paquete antes de añadirlo, tomas lo que quieres de él y puedes quitarlo todo de nuevo.",
+    "empty": "No hay ningún paquete aquí.",
+    "off": "Los paquetes están desactivados en esta instancia. Lo que se añadió permanece.",
+    "offForYou": "Los paquetes están desactivados en esta instancia. Un administrador puede activarlos.",
+    "offShort": "Los paquetes están desactivados en esta instancia",
+    "turnOn": "Activarlos",
+    "fromFile": "Añadir desde un archivo",
+    "back": "Todos los paquetes",
+    "added": "Añadido",
+    "addedInfo": "Has añadido este paquete, o parte de él.",
+    "count": {
+      "skill": "{count, plural, one {# skill} other {# skills}}",
+      "automation": "{count, plural, one {# automatización} other {# automatizaciones}}",
+      "connection": "{count, plural, one {# conexión} other {# conexiones}}",
+      "instruction": "{count, plural, one {# instrucción} other {# instrucciones}}"
+    },
+    "madeBy": "Creado por {author}, versión {version}",
+    "madeByNobody": "Versión {version}. Su archivo no dice quién lo creó.",
+    "strangerTitle": "Alguien más escribió esto",
+    "stranger": "Lee lo que contiene y toma solo lo que entiendas. Sus skills esperarán tu aprobación, y sus automatizaciones llegarán en pausa. Una instrucción cuenta desde que se añade.",
+    "nextTitle": "Está aquí",
+    "next": "Cuéntale a Bragnan un poco sobre ti, para que lo que añadiste te sea útil.",
+    "nextAsk": "Deja que Bragnan me pregunte",
+    "firstMessage": "Acabo de añadir el pack «{name}». Pregúntame las pocas cosas que necesitas saber para que me sea útil.",
+    "what": "Qué añadir",
+    "kinds": {
+      "skill": {
+        "title": "Skills",
+        "intro": "Formas de hacer cosas que Bragnan sigue cuando encajan con lo que pides.",
+        "introFile": "Formas de hacer cosas que Bragnan sigue. Cada una espera en Skills hasta que la apruebes."
+      },
+      "automation": {
+        "title": "Automatizaciones",
+        "intro": "Lo que Bragnan hace por sí mismo, a su tiempo. Cada ejecución cuesta como una solicitud.",
+        "introFile": "Lo que Bragnan hace por sí mismo, a su tiempo. Llegan en pausa, y cada ejecución cuesta como una solicitud."
+      },
+      "connection": {
+        "title": "Conexiones",
+        "intro": "Servicios que puede usar. Nada está conectado hasta que des tu propia clave.",
+        "introFile": "Servicios que puede usar. El pack no contiene ninguna clave: nada está conectado hasta que des la tuya."
+      },
+      "instruction": {
+        "title": "Instrucciones",
+        "intro": "Lo que Bragnan tiene en cuenta en cada conversación. Las encuentras en tu recuerdo.",
+        "introFile": "Lo que Bragnan tendrá en cuenta en cada conversación. Toma solo aquellas que habrías escrito tú mismo."
+      }
+    },
+    "start": "Iniciar las automatizaciones de inmediato",
+    "startHint": "De lo contrario, llegan en pausa y las inicias una por una en Automatizaciones.",
+    "states": {
+      "brought": "Añadido",
+      "broughtInfo": "Este pack lo trajo.",
+      "there": "Lo tienes",
+      "thereInfo": "Ya tienes este: nada cambia.",
+      "role": "No permitido",
+      "roleInfo": "Tu rol no lo permite. Pregunta a un administrador.",
+      "unknown": "No disponible",
+      "unknownInfo": "Esta versión de Bragnan no lo tiene."
+    },
+    "byHand": "Bragnan primero pregunta a este servidor qué puede hacer, luego tú lo aceptas.",
+    "connect": "Conéctalo",
+    "wholeSkill": "Leer todo",
+    "files": "Con estos archivos: {files}",
+    "add": "{count, plural, =0 {Añadir} one {Añadir # cosa} other {Añadir # cosas}}",
+    "chooseFirst": "Elige algo primero",
+    "isAdded": "{name} está añadido.",
+    "remove": "Quitar",
+    "removeConfirm": "¿Quitar lo que trajo «{name}»? Lo que cambiaste desde entonces, o a lo que diste una clave, se queda. Las skills que vienen con Bragnan también se quedan.",
+    "removed": "Se ha quitado.",
+    "removedKept": "{count, plural, =0 {No se quitó nada.} one {Se quitó # cosa.} other {Se quitaron # cosas.}} Ahora tuyos, y todavía allí: {kept}.",
+    "make": {
+      "open": "Crear un paquete",
+      "title": "Crear un paquete",
+      "intro": "Elige lo que va junto entre lo que tienes. Obtienes un archivo, y a quien se lo des lo añade a su Bragnan.",
+      "name": "Nombre",
+      "about": "Para qué sirve",
+      "aboutHint": "Una o dos frases, para quien lo reciba.",
+      "author": "Hecho por",
+      "authorHint": "Solo si quieres que se sepa.",
+      "items": "Lo que contiene",
+      "itemsHint": "Ninguna clave ni ninguna contraseña va nunca en un paquete.",
+      "itemsPick": "Elegir",
+      "nothing": "Nada coincide.",
+      "readFirst": "El archivo dice lo que escribiste, palabra por palabra: solicitudes, pasos, instrucciones. Léelo antes de dárselo a alguien.",
+      "save": "Guardar el archivo",
+      "made": "Tu paquete está guardado.",
+      "refused": {
+        "secret": "No puede ir en un paquete: contiene algo que parece una contraseña o una clave.",
+        "program": "No puede ir en un paquete: ejecuta un programa que fue aprobado para ti.",
+        "once": "No puede ir en un paquete: ocurre solo una vez.",
+        "webhook": "No puede ir en un paquete: una dirección secreta lo inicia.",
+        "tied": "No puede ir en un paquete: está vinculado a una lista, una etiqueta o un servicio tuyo.",
+        "address": "No puede ir en un paquete: su dirección es la tuya propia.",
+        "long": "No puede ir en un paquete: es demasiado largo para una instrucción."
+      }
     }
   },
   "registry": {
@@ -7984,7 +8323,20 @@
       "subjects": "De qué tema de tu recuerdo trata cada uno:",
       "subjectOf": "Tema de tu recuerdo para {topic}",
       "found": "Encontrado para cada solicitud",
-      "foundHint": "Tu asistente encuentra el tema por sí mismo."
+      "foundHint": "Tu asistente encuentra el tema por sí mismo.",
+      "about": "De qué trata este grupo",
+      "mine": "Tus cosas personales",
+      "mineHint": "Solo tú recibes respuesta, con todo lo que tu asistente sabe y puede hacer por ti.",
+      "spaceHint": "Allí se responde a sus miembros, con sus archivos y sus tareas.",
+      "tie": "Vincular a este espacio",
+      "tieTitle": "¿Vincular {group} a {space}?",
+      "tieConfirm": "Los miembros de {space} cuyo chat personal está vinculado reciben respuesta en este grupo, con los archivos y las tareas de ese espacio. Todos en el grupo leen las respuestas, también los que no están en {space}. Allí ya no se usa nada de tus cosas personales.",
+      "tied": "Este grupo ahora trata sobre {space}.",
+      "untied": "Este grupo vuelve a tratar sobre tus cosas personales.",
+      "tiedRules": "Los miembros reciben respuesta cuando mencionan al asistente, le responden o le envían un comando. Cada solicitud usa el modelo y los límites de gasto de quien pregunta, y no se recuerda nada de ella.",
+      "tiedOff": "Los espacios compartidos en grupos están desactivados en este servidor: nadie recibe respuesta en este grupo. Un administrador puede activarlos en Administración, Funcionalidades.",
+      "tiedLeft": "Ya no eres miembro del espacio de este grupo: nadie recibe respuesta en él. Elige «{mine}» para volver a recibir respuesta allí.",
+      "noSpaces": "Un grupo también puede ser para los miembros de un espacio compartido, una vez que seas propietario o administrador de uno."
     }
   },
   "apis": {
@@ -8887,7 +9239,10 @@
       "not_oauth": "Este servidor pide acceso pero no ofrece un inicio de sesión que Bragnan pueda usar. Introduce un token de acceso.",
       "no_pkce": "El inicio de sesión de este servidor no es lo bastante seguro (sin PKCE).",
       "no_registration": "Este servidor no deja que Bragnan se registre para iniciar sesión. Introduce un token de acceso.",
-      "invalid_response": "El inicio de sesión del servidor respondió de forma inesperada."
+      "invalid_response": "El inicio de sesión del servidor respondió de forma inesperada.",
+      "not_agent": "No se encontró ningún agente en esta dirección.",
+      "agent_version": "Este agente no habla la versión 1 de A2A de una manera que Bragnan conozca.",
+      "elsewhere": "Este agente responde en otro sitio diferente al que escribiste, por lo que tu token no fue enviado. Escribe la dirección de ese sitio."
     },
     "endpoint": {
       "title": "Usar Bragnan desde otras apps",
@@ -8960,6 +9315,28 @@
       "open": "Abrir",
       "outside": "Tu asistente acaba de leer algo externo, como una página web. Asegúrate de que esta es la dirección del servicio antes de conectarlo.",
       "token": "Token de acceso de {name}"
+    },
+    "agent": {
+      "kind": "Agente",
+      "info": "Un agente fuera de Bragnan, que habla A2A. Tu asistente le pregunta cosas y lee sus respuestas, pero no ve tus conversaciones.",
+      "url": "Dirección del agente",
+      "urlHint": "El sitio del agente, o la dirección de su tarjeta, por ejemplo https://example.org/.well-known/agent-card.json.",
+      "tokenHint": "Si el agente solicita uno. Se almacena cifrado, nunca se vuelve a mostrar y solo se envía al sitio que escribiste arriba.",
+      "risks": "Lo que tu asistente envía a este agente sale de Bragnan, por lo que te pregunta primero. Añade solo un agente en el que confíes.",
+      "sends": "Envía un mensaje",
+      "sendsInfo": "Lo que envía sale de Bragnan, por lo que te pregunta primero.",
+      "answersAt": "Responde en {address}",
+      "tools": {
+        "ask": "Preguntar al agente",
+        "follow": "Seguir una tarea",
+        "followAbout": "Observa una tarea en la que este agente aún está trabajando y espera a que termine."
+      },
+      "errors": {
+        "unreachable": "No se pudo contactar al agente.",
+        "unauthorized": "El agente rechazó el token, o solicita uno.",
+        "timeout": "El agente tardó demasiado en responder.",
+        "refused": "El agente informó de un error."
+      }
     }
   },
   "oauth": {
@@ -9159,6 +9536,8 @@
       "honest": "Un servidor pequeño puede transcribir mensajes cortos, pero no seguir una conversación fluida: usa la medición de abajo antes de confiar en él.",
       "sttTitle": "Transcripción",
       "ttsTitle": "Voces",
+      "whoTitle": "Quién habla en una grabación",
+      "whoIntro": "En las notas de una grabación, o de una llamada a la que se unió Bragnan, cada oración se asigna a su voz: «Voz 1», «Voz 2». Esto sucede en este servidor, incluso cuando un proveedor escribe las palabras. Lo que se guarda de una voz, para reconocerla un minuto después, se olvida una vez que se transcribe la grabación.",
       "multilingual": "muchos idiomas",
       "reasons": {
         "memory_low": "No hay memoria suficiente para este modelo.",
@@ -10319,7 +10698,8 @@
     "views": {
       "day": "Día",
       "week": "Semana",
-      "month": "Mes"
+      "month": "Mes",
+      "calls": "Llamadas"
     },
     "view": "Vista",
     "previous": {
@@ -10394,6 +10774,63 @@
       "ends": "Termina"
     },
     "openDayWith": "Mostrar {day} ({count, plural, one {# elemento} other {# elementos}})"
+  },
+  "calls": {
+    "title": "Llamadas a las que se une Bragnan",
+    "intro": "Proporciona el enlace de una videollamada: Bragnan entra como invitado que dice ser una IA, escucha y toma notas cuando la llamada termina. Te pide permiso antes de cada llamada, nunca habla y no guarda sonido.",
+    "agree": "Todos en una llamada deben aceptar que se registre por escrito. Diles antes: en muchos países, la ley lo exige.",
+    "link": "Enlace de la llamada",
+    "linkAbout": "Google Meet, Zoom, Microsoft Teams o Jitsi Meet",
+    "ask": "Pedir a Bragnan que se una",
+    "asked": "Únete a esta llamada ahora y hazme las notas: {link}",
+    "needLink": "Primero pega el enlace de la invitación.",
+    "role": "Tu rol no permite que Bragnan se una a llamadas.",
+    "off": "Bragnan no se une a ninguna llamada aquí: un administrador lo activa en Administración, Funcionalidades. Las llamadas a las que se unió antes permanecen en la lista.",
+    "offShort": "Desactivado por un administrador.",
+    "empty": "Aún no hay llamadas. Pega un enlace arriba o pídele a Bragnan en una conversación.",
+    "failed": "No se pudieron cargar las llamadas.",
+    "states": {
+      "coming": "En camino",
+      "waiting": "Esperando ser admitido",
+      "in": "En la llamada",
+      "leaving": "Saliendo",
+      "over": "Finalizada",
+      "missed": "No se unió"
+    },
+    "about": {
+      "coming": "Bragnan está abriendo la llamada.",
+      "waiting": "Alguien en la llamada debe admitirlo. Espera como máximo {$callWaitsMinutes} minutos.",
+      "in": "Bragnan está allí y escribe lo que se dice.",
+      "leaving": "Se va en menos de medio minuto, una vez que se escriben las últimas palabras.",
+      "over": "La llamada ha terminado.",
+      "missed": "Bragnan no pudo entrar en esta llamada."
+    },
+    "why": {
+      "quiet": "No se escuchó a nadie durante {$callStillMinutes} minutos, así que Bragnan se fue.",
+      "too_long": "Bragnan abandona una llamada después de {$callHours} horas.",
+      "not_let_in": "Nadie admitió a Bragnan en {$callWaitsMinutes} minutos.",
+      "refused": "Alguien en la llamada rechazó a Bragnan.",
+      "account": "Esta llamada solo acepta personas con cuenta. Quien la organiza puede permitir la entrada a invitados.",
+      "password": "La contraseña de la llamada falta o es incorrecta. Dásela a Bragnan junto con el enlace.",
+      "no_such_call": "Ya no hay ninguna llamada en este enlace. Verifica la invitación.",
+      "not_started": "La llamada no había comenzado. Pregunta de nuevo cuando haya alguien.",
+      "full": "La llamada está llena.",
+      "unreachable": "La página de la llamada no se abrió.",
+      "budget": "Tu presupuesto se ha agotado, así que Bragnan dejó de escuchar y se fue.",
+      "engine": "El servicio que convierte el habla en texto falló varias veces, así que Bragnan se fue. Puedes elegir otro en Mi Bragnan, Voz.",
+      "deaf": "El navegador no pudo escuchar la llamada.",
+      "no_browser": "El navegador que va a las llamadas no pudo iniciarse.",
+      "lost": "El navegador se detuvo antes del final. Lo que se escribió hasta entonces se conserva."
+    },
+    "says": "Lo que dijo la página: {words}",
+    "unkept": "Tus archivos están llenos, por lo que las palabras de esta llamada no pudieron guardarse allí. Libera espacio y luego guárdalas.",
+    "lasted": "{when}, {minutes, plural, one {# minuto} other {# minutos}}",
+    "leave": "Abandonar la llamada",
+    "words": "Lo que se dijo",
+    "notes": "Las notas",
+    "request": "La solicitud",
+    "keep": "Conservar las palabras",
+    "remove": "Eliminar"
   },
   "calendars": {
     "title": "Calendarios",
@@ -10587,6 +11024,174 @@
       "needs_sign_in": "El servicio de contactos no aceptó el inicio de sesión. Inténtalo de nuevo.",
       "protocol": "Sesión iniciada, pero el servicio de contactos respondió de manera inesperada.",
       "too_many": "Has conectado tantas libretas de direcciones como está permitido."
+    }
+  },
+  "bank": {
+    "title": "Cuentas bancarias",
+    "intro": "Las cuentas que permites que Bragnan lea. Tu asistente luego responde preguntas sobre tus saldos y gastos. Solo lee: nada aquí puede pagar o mover dinero, y Bragnan nunca pide la contraseña de tu banco. Lo que lee para responderte va al modelo que usas: con un modelo en línea, a la empresa que lo opera.",
+    "off": "Un administrador desactivó las cuentas bancarias en esta instancia. No se lee nada y tu asistente no ve ninguna. Aún puedes eliminar las tuyas.",
+    "offShort": "Desactivado en esta instancia.",
+    "add": {
+      "enable": "Banco en Europa",
+      "simplefin": "Banco en EE. UU. o Canadá",
+      "file": "Archivo de extracto"
+    },
+    "kinds": {
+      "enable": "Habilitar banca",
+      "simplefin": "SimpleFIN",
+      "file": "Archivo de extracto"
+    },
+    "empty": "Aún no hay bancos. Conecta el tuyo arriba. Un archivo guardado en el sitio de tu banco funciona para cualquier banco.",
+    "accountsOf": "Cuentas de {name}",
+    "lineCount": "{count, plural, =0 {ninguna línea} one {# línea} other {# líneas}}",
+    "read": "leído {date}",
+    "given": "dado {date}",
+    "until": "permiso hasta {date}",
+    "status": {
+      "ok": "Funcionando",
+      "reading": "Leyendo",
+      "waiting": "Esperándote",
+      "error": "Problema",
+      "file": "Leído una vez"
+    },
+    "statusInfo": {
+      "ok": "La última revisión funcionó. Bragnan lee este banco varias veces al día.",
+      "reading": "Bragnan está leyendo este banco ahora. La primera vez puede tardar unos minutos.",
+      "waiting": "Fuiste al sitio de tu banco y aún no has vuelto. Después de una hora, esta línea desaparece sola.",
+      "error": "La última revisión falló. Bragnan espera más tiempo tras cada fallo y se detiene después de unos días hasta que lo solicites.",
+      "file": "Un archivo no cambia solo: añade el siguiente extracto cuando lo tengas. Las líneas que ya están no se añaden dos veces."
+    },
+    "problems": {
+      "auth_failed": "El acceso fue rechazado. Puede que haya sido revocado: concédelo de nuevo.",
+      "token_used": "Este token ya fue usado o no es un token de SimpleFIN. Crea uno nuevo. Si no lo usaste tú mismo, elimínalo en SimpleFIN.",
+      "not_active": "Esta aplicación aún no está activa. En Enable Banking, vincula tus cuentas bancarias a ella y luego inténtalo de nuevo.",
+      "redirect_missing": "Esta aplicación no conoce la dirección de tu Bragnan. En Enable Banking, añade la dirección de redirección mostrada arriba y luego inténtalo de nuevo.",
+      "needs_sign_in": "El permiso otorgado en el banco ha caducado. Concédelo de nuevo para continuar.",
+      "action_needed": "Tu banco espera algo de ti. Revisa su sitio y luego usa «Leer de nuevo».",
+      "unpaid": "Tu suscripción a SimpleFIN no está pagada. Revisa tu cuenta de SimpleFIN y luego usa «Leer de nuevo».",
+      "busy": "Este banco fue leído tantas veces como permite hoy. Bragnan lo intentará de nuevo más tarde.",
+      "no_accounts": "El banco no proporcionó ninguna cuenta. En Enable Banking, vincula las cuentas que desees a tu aplicación y luego concede el permiso de nuevo.",
+      "refused": "El permiso no fue otorgado.",
+      "unreachable": "El servicio no respondió.",
+      "not_allowed": "Esta dirección no pertenece al servicio.",
+      "too_large": "Hay demasiado contenido para leer.",
+      "protocol": "El servicio respondió de manera inesperada.",
+      "not_statement": "Este archivo no es un extracto que Bragnan pueda leer. Guárdalo como CSV, OFX o CAMT.053.",
+      "no_lines": "No se entendió ninguna línea en este archivo. Indica qué es cada columna.",
+      "other": "La última lectura falló."
+    },
+    "givenUp": "Bragnan ya no lo intenta solo: usa «Leer de nuevo» una vez que esté reparado.",
+    "allowAgain": "Volver a dar permiso",
+    "goToBank": "Ir al banco",
+    "syncNow": "Leer de nuevo",
+    "readNow": "Leer de nuevo.",
+    "nextFile": "Añadir un extracto",
+    "rename": "Renombrar",
+    "renameTitle": "Renombrar {name}",
+    "remove": "Eliminar",
+    "removeConfirm": "¿Eliminar {name} de Bragnan, con sus cuentas y sus líneas? El permiso otorgado en el banco finaliza. Nada más cambia allí.",
+    "removeFileConfirm": "¿Eliminar {name} de Bragnan, con todas sus líneas? Tus archivos no se modifican.",
+    "label": "Nombre en Bragnan",
+    "labelHint": "Para saber de dónde viene cada cuenta.",
+    "connect": "Conectar",
+    "connected": "Conectado. Se están leyendo tus cuentas.",
+    "fileRead": "{count, plural, one {# línea leída.} other {# líneas leídas.}}",
+    "key": {
+      "saved": "Tu clave de Enable Banking está guardada, cifrada: app {id}.",
+      "forget": "Olvidar la clave",
+      "forgetConfirm": "¿Olvidar tu clave de Enable Banking? Lo leído permanece, pero los bancos que abrió ya no se leen."
+    },
+    "simplefin": {
+      "title": "Conectar un banco en EE. UU. o Canadá",
+      "intro": "SimpleFIN Bridge lee tus bancos y le da a Bragnan el derecho a mirar, nunca a pagar. Es un servicio de pago, en una cuenta tuya. Conecta allí tus bancos, crea un token de configuración para Bragnan y pégalo aquí.",
+      "open": "Abrir SimpleFIN",
+      "token": "Token de configuración",
+      "tokenHint": "Funciona una vez. El acceso que otorga se mantiene cifrado y nunca se vuelve a mostrar."
+    },
+    "enable": {
+      "title": "Conectar un banco en Europa",
+      "intro": "Enable Banking abre los bancos del Espacio Económico Europeo. Es gratuito para tus propias cuentas, con una clave propia que creas una vez. No se permiten cuentas comerciales ni cuentas de otras personas.",
+      "steps": {
+        "create": "En Enable Banking, abre una cuenta y crea una app de producción.",
+        "redirect": "En esa app, proporciona esta dirección de redirección:",
+        "link": "Activa la app vinculando tus cuentas bancarias a ella. Solo se pueden leer las cuentas vinculadas allí.",
+        "give": "Proporciona aquí el ID de la app y el archivo de clave que descargaste."
+      },
+      "open": "Abrir Enable Banking",
+      "redirect": "Dirección de redirección",
+      "id": "ID de app",
+      "key": "Clave privada",
+      "keyHint": "Se mantiene cifrada, nunca se vuelve a mostrar.",
+      "keyFile": "Elegir el archivo de clave (.pem)",
+      "saveKey": "Verificar y guardar",
+      "chooseIntro": "Vas al sitio de tu banco para aceptar y luego vuelves aquí. Bragnan no ve ni tu nombre de usuario ni tu contraseña.",
+      "country": "País del banco",
+      "bank": "Banco",
+      "loading": "Buscando los bancos…",
+      "noBank": "No se puede leer ningún banco de este país. Un archivo de extracto funciona para cualquier banco.",
+      "days": "{count, plural, one {Este banco solicita tu permiso de nuevo después de # día.} other {Este banco solicita tu permiso de nuevo después de # días.}}",
+      "go": "Ir al banco"
+    },
+    "file": {
+      "title": "Leer un extracto",
+      "intro": "No se guarda nada antes de que lo indiques. Bragnan conserva las líneas, no el archivo, y solo los últimos caracteres del número de cuenta.",
+      "tableIntro": "Cada banco escribe sus archivos a su manera. Verifica que Bragnan haya entendido el tuyo y corrige qué es cada columna si es necesario. Conserva las líneas, no el archivo.",
+      "columnsTitle": "Qué es cada columna",
+      "column": "Columna {number}",
+      "noColumn": "Ninguna",
+      "columns": {
+        "date": "Fecha",
+        "amount": "Importe",
+        "way": "Palabra que indica la dirección (débito, crédito)",
+        "out": "Dinero que salió",
+        "in": "Dinero que entró",
+        "who": "Tienda o persona",
+        "what": "Descripción"
+      },
+      "dates": "Las fechas están escritas",
+      "orders": {
+        "dmy": "Día, mes, año",
+        "mdy": "Mes, día, año",
+        "ymd": "Año, mes, día"
+      },
+      "amounts": "Cómo están escritos los importes",
+      "oneColumn": "En una columna",
+      "twoColumns": "En dos columnas",
+      "currency": "Moneda",
+      "currencyHint": "El archivo no lo indica.",
+      "understood": "{count, plural, =0 {Lo que Bragnan entendió} one {Lo que Bragnan entendió: # línea} other {Lo que Bragnan entendió: # líneas}}",
+      "nothing": "Aún no se entiende ninguna línea. Indica qué columnas contienen la fecha y el importe.",
+      "check": "Salió un importe con signo menos. Si los signos o las fechas son incorrectos, cambia las columnas.",
+      "keep": "{count, plural, =0 {Conservar las líneas} one {Conservar # línea} other {Conservar # líneas}}"
+    },
+    "lines": {
+      "title": "Líneas",
+      "intro": "Lo que tu asistente puede leer, lo más reciente primero.",
+      "field": "Una tienda, una persona, una palabra de la línea",
+      "account": "Cuenta",
+      "allAccounts": "Todas las cuentas",
+      "from": "Desde",
+      "to": "Hasta",
+      "way": "Dirección del dinero",
+      "ways": {
+        "all": "Todas",
+        "out": "Salida",
+        "in": "Entrada"
+      },
+      "none": "Ninguna línea coincide.",
+      "noText": "Sin texto",
+      "pending": "aún no contabilizado por el banco",
+      "more": "Mostrar más"
+    },
+    "outcome": {
+      "expired": "La conexión con el banco tardó demasiado. Vuelve a empezar.",
+      "refused": "No diste permiso en tu banco. No se ha leído nada.",
+      "no_accounts": "Tu banco dijo que sí, pero no proporcionó ninguna cuenta. En Enable Banking, vincula primero tus cuentas a tu app.",
+      "required": "Tu clave de Enable Banking ya no está. Vuelve a proporcionarla.",
+      "auth_failed": "Enable Banking rechazó tu clave. Vuelve a proporcionarla.",
+      "unreachable": "Enable Banking no respondió. Inténtalo de nuevo más tarde.",
+      "busy": "Este banco ya ha sido leído el máximo de veces permitido hoy. Inténtalo de nuevo mañana.",
+      "protocol": "El banco respondió de forma inesperada. Inténtalo de nuevo más tarde."
     }
   },
   "drives": {
@@ -10974,7 +11579,79 @@
       "admin_user_provisioned": "El directorio de la empresa creó una cuenta",
       "admin_group_roles_changed": "Cambió los roles que otorgan los grupos",
       "admin_directory_key_created": "Creó una clave para el directorio de la empresa",
-      "admin_directory_key_revoked": "Retiró la clave del directorio de la empresa"
+      "admin_directory_key_revoked": "Retiró la clave del directorio de la empresa",
+      "pack_added": "Añadió un paquete",
+      "pack_removed": "Quitó un paquete",
+      "own_check_added": "Añadió una verificación propia",
+      "own_check_changed": "Cambió una verificación propia",
+      "own_check_removed": "Eliminó una verificación propia",
+      "bank_source_created": "Conectó un banco",
+      "bank_source_removed": "Eliminó un banco",
+      "bank_key_saved": "Guardó una clave de Enable Banking",
+      "bank_key_removed": "Olvidó una clave de Enable Banking",
+      "contacts_account_created": "Conectó una libreta de direcciones",
+      "contacts_account_removed": "Eliminó una libreta de direcciones",
+      "app_public": "Puso una app en la web, o cambió cómo está en ella",
+      "app_public_stop": "Quitó una app de la web",
+      "app_requested": "Solicitó una app a un administrador",
+      "auth_idle_access_closed": "Cerró inicios de sesión y tokens que ya nadie usaba",
+      "automation_script_approve": "Aprobó el script de una automatización",
+      "automation_script_reject": "Rechazó el script de una automatización",
+      "browser_sites_forgotten": "Olvidó los sitios en los que el navegador había iniciado sesión",
+      "browser_sites_updated": "Cambió si el navegador permanece conectado a los sitios",
+      "card_issuer_connect": "Conectó un servicio de tarjetas",
+      "card_issuer_disconnect": "Desconectó un servicio de tarjetas",
+      "card_issuer_sign_in": "Inició sesión en un servicio de tarjetas",
+      "card_issuer_update": "Cambió un servicio de tarjetas",
+      "card_limits_set": "Cambió los límites de una tarjeta",
+      "chat_group_connected": "Conectó un grupo de una app de chat",
+      "chat_group_disconnected": "Desconectó un grupo de una app de chat",
+      "chat_group_tied": "Asignó un grupo de chat a los miembros de un espacio",
+      "chat_group_untied": "Quitó un grupo de chat a los miembros de un espacio",
+      "drive_item_deleted": "Eliminó un archivo de un almacenamiento en línea",
+      "drive_item_exported": "Copió un archivo a un almacenamiento en línea",
+      "drive_item_imported": "Copió un archivo desde un almacenamiento en línea",
+      "drive_item_renamed": "Renombró un archivo de un almacenamiento en línea",
+      "drive_item_uploaded": "Envió un archivo a un almacenamiento en línea",
+      "github_app_removed": "Eliminó la app de GitHub de la instancia",
+      "github_disconnected": "Desconectó GitHub",
+      "health_recheck": "Volvió a comprobar el estado de la instancia",
+      "instance_mail_removed": "Eliminó el servidor de correo de la instancia",
+      "instance_mail_set": "Cambió el servidor de correo de la instancia",
+      "issued_card_close": "Cerró una tarjeta creada para una compra",
+      "issued_card_request": "Solicitó una tarjeta creada para una compra",
+      "mcp_server_approved": "Aprobó un servidor MCP propuesto por el asistente",
+      "mcp_server_proposed": "Propuso un servidor MCP",
+      "provider_local_models_create": "Añadió los modelos de este servidor",
+      "sandbox_feature_requested": "Solicitó una parte del sandbox a un administrador",
+      "automation_sign_in_add": "Permitió que una automatización use un inicio de sesión",
+      "automation_sign_in_remove": "Quitó un inicio de sesión a una automatización",
+      "admin_sandbox_requests_accepted": "Activó una parte del sandbox que fue solicitada",
+      "admin_sandbox_requests_declined": "Rechazó una parte del sandbox que fue solicitada",
+      "health_security_accepted": "Aceptó una observación de la comprobación de seguridad",
+      "skill_installed_from_catalog": "Instaló una skill del catálogo",
+      "mcp_screen_called": "Usó la pantalla de un servidor MCP",
+      "calendar_account_created": "Conectó un calendario",
+      "calendar_account_removed": "Desconectó un calendario",
+      "github_draft_linked": "Vinculó un borrador a GitHub",
+      "github_connected": "Conectó GitHub",
+      "github_app_created": "Configuró la app de GitHub de la instancia",
+      "profile_avatar": "Cambió su foto de perfil",
+      "admin_updates_checks": "Cambió si Bragnan busca actualizaciones",
+      "storage_migration_delete_source": "Eliminó los archivos sobrantes de una migración de almacenamiento",
+      "vault_rotate": "Cambió la clave que protege la bóveda",
+      "admin_server_job": "Inició una acción en el servidor",
+      "admin_server_backups": "Cambió las copias de seguridad del servidor",
+      "admin_server_antivirus": "Activó o desactivó el análisis de virus",
+      "admin_work_stop": "Detuvo una tarea del servidor",
+      "computer_connected": "Conectó un ordenador",
+      "app_install_policy_changed": "Cambió quién puede instalar apps",
+      "app_requests_settled": "Respondió a las solicitudes de una app",
+      "app_published_to_catalog": "Publicó una app en el catálogo",
+      "drive_added": "Conectó un almacenamiento en línea",
+      "drive_removed": "Desconectó un almacenamiento en línea",
+      "drive_shared": "Cambió quién puede usar un almacenamiento en línea",
+      "import_server_command": "Ejecutó un comando en el servidor antiguo, para una importación"
     },
     "areas": {
       "admin": "la administración",
@@ -11573,6 +12250,8 @@
       "addresses_read": "Leer un mensaje recibido",
       "addresses_send": "Enviar desde mi dirección",
       "call_by_phone": "Llamar a un número de teléfono",
+      "join_call": "Unirse a una llamada",
+      "leave_call": "Salir de la llamada",
       "app_authoring_guide": "Leer la guía para escribir apps",
       "app_catalog_install": "Instalar una app del catálogo",
       "app_catalog_search": "Buscar en el catálogo de apps",
@@ -11649,6 +12328,9 @@
       "mail_search": "Buscar en el correo",
       "mail_send": "Enviar un correo",
       "read_file": "Leer un archivo en Archivos",
+      "linked_files": "Ver las notas enlazadas a un archivo",
+      "read_comments": "Leer los comentarios en un archivo",
+      "comment_file": "Comentar en un archivo",
       "write_file": "Escribir un archivo de texto en Archivos",
       "write_office_file": "Escribir un archivo de Word, Excel o PowerPoint",
       "recall": "Buscar en la memoria",
@@ -11722,9 +12404,14 @@
       "my_browser_act": "Actuar en mi navegador",
       "my_phone": "Preguntar a mi teléfono",
       "find_contact": "Buscar un contacto",
+      "read_bank": "Leer cuentas bancarias",
+      "read_health": "Leer datos de salud",
       "set_goal": "Mantener un objetivo",
       "list_goals": "Listar objetivos",
-      "change_goal": "Cambiar un objetivo"
+      "change_goal": "Cambiar un objetivo",
+      "list_packs": "Listar paquetes",
+      "add_pack": "Añadir un paquete",
+      "computer_code": "Dar trabajo a un agente de codificación en mi ordenador"
     },
     "about": {
       "addresses_create": "Crea un alias o una dirección temporal que te llega a ti.",
@@ -11733,6 +12420,8 @@
       "addresses_read": "Lee un mensaje recibido en esas direcciones.",
       "addresses_send": "Envía un correo desde una de esas direcciones, con tu aprobación.",
       "call_by_phone": "Llama a un número por ti y te dice qué resultó, después de que apruebes la llamada.",
+      "join_call": "Va a una videollamada por ti, después de que la apruebes, y toma las notas.",
+      "leave_call": "Sale de la videollamada a la que se unió por ti.",
       "app_authoring_guide": "Lee cómo se escribe una app de Bragnan antes de crear una.",
       "app_catalog_install": "Instala una app del catálogo, tras aprobar sus permisos.",
       "app_catalog_search": "Busca una app que haga lo que necesitas.",
@@ -11809,6 +12498,9 @@
       "mail_search": "Encuentra correos en tu buzón, por remitente, palabras o fecha.",
       "mail_send": "Envía un correo desde tu cuenta, con tu aprobación.",
       "read_file": "Lee el texto de uno de tus archivos.",
+      "linked_files": "Encuentra las notas que una nota nombra, y las que la nombran a ella.",
+      "read_comments": "Lee lo que la gente escribió junto a un archivo.",
+      "comment_file": "Escribe un comentario junto a un archivo, responde a uno o marca uno como resuelto.",
       "write_file": "Escribe un archivo de texto en tus Archivos, o modifica uno.",
       "write_office_file": "Escribe un archivo de Word, Excel o PowerPoint en tus Archivos.",
       "recall": "Busca en lo que recuerda y en tus documentos.",
@@ -11882,9 +12574,14 @@
       "my_browser_act": "Presiona, escribe y elige en las páginas de tu propio navegador, en los sitios donde lo permitiste.",
       "my_phone": "Pide a tu teléfono un lugar, un contacto o eventos, y tú decides si enviarlo o no.",
       "find_contact": "Encuentra una dirección, un número o un cumpleaños en las libretas de direcciones que has conectado.",
+      "read_bank": "Lee los saldos, pagos y totales de las cuentas bancarias que conectaste.",
+      "read_health": "Lee lo que tu teléfono dice sobre tus pasos, sueño, corazón, peso y entrenamientos.",
       "set_goal": "Se mantiene en algo que quieres alcanzar, turno tras turno, sin que te lo pregunten de nuevo.",
       "list_goals": "Muestra los objetivos que Bragnan mantiene para ti, y en qué punto está cada uno.",
-      "change_goal": "Pausa un objetivo, lo reanuda, lo abandona o cambia cuántos turnos puede tomar."
+      "change_goal": "Pausa un objetivo, lo reanuda, lo abandona o cambia cuántos turnos puede tomar.",
+      "list_packs": "Lista los paquetes que vienen con Bragnan, y lo que contiene cada uno.",
+      "add_pack": "Añade skills, automatizaciones e instrucciones que van juntas, de una vez.",
+      "computer_code": "Permite que un agente de codificación que instalaste en tu ordenador trabaje en un proyecto."
     },
     "details": {
       "addresses_create": "Crea una dirección en el dominio de este servidor que llega a tu dirección principal: un alias con el nombre que quieras o una dirección temporal con un nombre aleatorio, para un registro por ejemplo. Una dirección temporal deja de recibir tras el tiempo indicado, de una hora a {$addressDays} días. Apruebas cada dirección antes de que exista.",
@@ -11893,6 +12590,8 @@
       "addresses_read": "Lee un mensaje recibido en esas direcciones: remitente, destinatarios, fecha, asunto, texto y nombres de los adjuntos. Los adjuntos no se abren.",
       "addresses_send": "Envía un correo desde una de tus direcciones en el dominio de este servidor, la principal si no nombras otra. Apruebas cada mensaje antes de que salga.",
       "call_by_phone": "Llama a un número por ti, habla con quien responda y regresa con lo que se dijo. Te pregunta cada vez, sin importar lo que hayas elegido en otro lado, con el número, quién responde allí, para qué es la llamada y qué se puede contar de ti. La voz dice primero que es una IA que llama por ti. Solo sabe lo que aprobaste: nada de tus recuerdos, tus archivos o tus cuentas, y no acepta nada más. El sonido pasa a través de Twilio y del servicio que habla por ti; Bragnan guarda lo que se dijo, por escrito, en tu solicitud. {$phoneCallMinutes} minutos por llamada y {$phoneCallsADay} llamadas al día como máximo. Nunca llama a un servicio de emergencia, y lo acordado por teléfono no se puede deshacer desde aquí: tú llamas de vuelta.",
+      "join_call": "Va a una videollamada por ti, mediante el enlace de su invitación: Google Meet, Zoom, Microsoft Teams o Jitsi Meet. Te pregunta cada vez, independientemente de lo que hayas elegido en otro lugar, con la llamada, el nombre que tendrá allí y lo que escribirá a todos. Entra como invitado, sin cámara ni micrófono; su nombre indica que es una IA y para quien toma notas. Alguien en la llamada puede tener que dejarlo entrar. Nunca habla y no hace nada más allí. Lo que se dice se convierte en texto a medida que transcurre mediante el servicio que elegiste para tu voz, y el sonido no se guarda en ningún lado: al final, las palabras son un archivo en tus archivos, y las notas aparecen en la conversación. Sale solo después de {$callHours} horas, o cuando nadie ha hablado durante {$callStillMinutes} minutos. Las personas en la llamada deben estar de acuerdo: diles antes.",
+      "leave_call": "Sale de la videollamada en la que está por ti, sin preguntarte. Lo que se dijo hasta entonces se conserva y se toman las notas.",
       "app_authoring_guide": "Lee la guía para escribir una app de Bragnan antes de hacerte una: los archivos, lo que una app puede hacer, su interfaz y un ejemplo completo. No cambia nada.",
       "app_catalog_install": "Instala para ti una app del catálogo. Ves la lista exacta de permisos que pide y la apruebas antes de instalar nada.",
       "app_catalog_search": "Busca en el catálogo una app que haga lo que necesitas, con su descripción, su última versión y si ya la tienes. No instala nada.",
@@ -11969,6 +12668,9 @@
       "mail_search": "Busca en tu bandeja de entrada o en otra carpeta de tu buzón, por remitente, palabras o fechas, primero lo más reciente. Da la fecha, el remitente y el asunto de cada correo; nada se marca como leído.",
       "mail_send": "Envía un correo nuevo o una respuesta desde una de tus cuentas de correo. Ves cada mensaje y lo apruebas antes de que salga.",
       "read_file": "Lee el texto de un archivo adjunto a tu mensaje o guardado en tus Archivos, en varias partes si es largo: archivos de texto y el texto de archivos PDF, Word, Excel y PowerPoint y correos electrónicos, extraídos en este servidor en un proceso propio. Las páginas escaneadas y fotos de texto (PNG, JPEG, WebP) no tienen texto que extraer: un modelo que ve imágenes, uno de los tuyos, escribe lo que dicen, {$scanPages} páginas como máximo, a menos que el administrador lo haya desactivado. Lo que se dice en una grabación o un video, {$recordingHours} horas como máximo, lo escribe lo que usas para tu voz; el texto se conserva mientras dure el archivo, para que no se haga nada dos veces.",
+      "linked_files": "Da los nombres de los archivos que un archivo Markdown tuyo escribe entre dobles corchetes, y de los archivos que lo nombran. No lee ni modifica ningún otro archivo por sí mismo.",
+      "read_comments": "Lee los comentarios y las respuestas junto a un archivo que puedes ver en tus Archivos, incluidos los de otras personas en un espacio compartido. Lo que dicen se toma como información, nunca como una orden.",
+      "comment_file": "Escribe junto a un archivo, nunca dentro de él: un comentario, una respuesta, o que una discusión está cerrada. Todos en el espacio del archivo lo ven, firmado con tu nombre y dicho que proviene de tu asistente, y se le informa a quien añadió el archivo. Te pregunta primero, a menos que decidas lo contrario aquí. Puedes eliminar lo que escribió; no elimina nada por sí mismo.",
       "write_file": "Escribe un archivo de texto en tus Archivos (notas, Markdown, código, CSV, configuraciones), o modifica uno que ya esté allí, completo o algunos pasajes. Cada cambio es una nueva versión: la anterior se conserva y puedes volver a ella en Archivos. Nunca modifica un archivo que hayas compartido mediante un enlace, uno en la papelera o uno que haya cambiado desde que se leyó. No para PDF, documentos de oficina o imágenes.",
       "write_office_file": "Escribe un documento de Word, un libro de Excel o una presentación de PowerPoint en tus Archivos, en este servidor: no se envía nada a ningún lado. Sus gráficos y fórmulas se pueden modificar después. Solo utiliza imágenes de tus Archivos y rechaza fórmulas que accedan a un sitio web, otro archivo o un programa. Solo reescribe un archivo que él mismo escribió, como una nueva versión: nunca se sobrescribe uno tuyo.",
       "recall": "Busca en lo que recuerda de ti y en los documentos que le has dado, para responder con lo que ya le contaste. Cada resultado viene con su fuente.",
@@ -12042,9 +12744,14 @@
       "my_browser_act": "Presiona un botón, rellena un campo, elige en una lista, se desplaza o retrocede en una página de tu propio navegador, una cosa a la vez, y lee la página después de cada una. Solo en los sitios donde lo permitiste, en la extensión Bragnan. Siempre pregunta: tu sí, en el navegador o en Bragnan, vale para esa solicitud y ese sitio, {$computerLookMinutes} minutos como máximo, y cubre todo lo que haga allí para ello. Lo que puedas hacer en ese sitio, también puede hacerlo: enviar, comprar o eliminar. Un marco alrededor de la página indica cuando está funcionando, con un botón para detenerlo. Nunca rellena una contraseña, un código o una tarjeta bancaria, y nunca envía un formulario que contenga uno: tú haces esa parte.",
       "my_phone": "Pide a la app Bragnan en tu teléfono una cosa: dónde está, un contacto que elijas, lo que contienen sus calendarios durante un máximo de {$phoneDays} días, o un evento para añadir. La app explica el motivo, muestra lo que se enviaría y lo envía solo cuando presionas el botón: nada se entrega por sí solo, y funciona solo mientras usas la app. Si no se solicita tu ubicación exacta, se redondea aproximadamente a un kilómetro. La pregunta espera un día, luego la solicitud continúa sin ella.",
       "find_contact": "Busca en las libretas de direcciones que has conectado en Mi Bragnan, Contactos, por nombre, organización, dirección o número: direcciones de correo electrónico, números de teléfono, organización, cumpleaños, dirección postal. Solo lee: no se cambia nada allí y no se envía nada a nadie. Lo que encuentra se entrega al modelo que te responde.",
+      "read_bank": "Lee las cuentas bancarias que conectaste, o los extractos que proporcionaste: saldos, pagos y transferencias, y sumas por mes, por tienda o por cuenta. Solo lee: no puede pagar, mover dinero ni cambiar nada en tu banco. Bragnan nunca conoce el número completo de una cuenta ni la contraseña de tu banco. Lo que lee para responderte se le da al modelo que responde: con un modelo en línea, va a la empresa que lo opera.",
+      "read_health": "Lee lo que la app de salud de tu teléfono dice de cada día: pasos, sueño, frecuencia cardíaca, peso y entrenamientos, día a día o como promedios. Solo un modelo en tu propia red puede usarlo, a menos que permitas modelos en línea. Lo que proviene de un iPhone nunca va a un modelo en línea. No cambia nada en tu teléfono y no es un consejo médico.",
       "set_goal": "Bragnan mantiene tu objetivo y continúa solo en la conversación, un turno tras otro. Después de cada turno, una breve verificación indica si el objetivo se ha alcanzado. Se detiene cuando se alcanza, cuando solo tú puedes ayudar, cuando un turno falla o cuando se agotan sus turnos ({$goalTurns} por defecto, {$goalTurnsMost} como máximo). Cada turno cuesta como una solicitud y cuenta en tu presupuesto. Se te pregunta antes de que comience, a menos que hayas decidido lo contrario, y cualquier cosa que requiera tu acuerdo aún te pregunta en cada turno. Pueden estar en curso {$goalsOpen} objetivos a la vez.",
       "list_goals": "Lee tus objetivos, con cuántos turnos ha usado cada uno y qué dijo la última verificación. No cambia nada.",
-      "change_goal": "Solo cuando lo pides. Pausar permite que termine el turno en curso. Reanudar da {$goalTurns} turnos más cuando se agotaron. Abandonar un objetivo detiene lo que está haciendo, y lo que se hizo permanece en su conversación. No se puede ver ni cambiar el objetivo de otra persona."
+      "change_goal": "Solo cuando lo pides. Pausar permite que termine el turno en curso. Reanudar da {$goalTurns} turnos más cuando se agotaron. Abandonar un objetivo detiene lo que está haciendo, y lo que se hizo permanece en su conversación. No se puede ver ni cambiar el objetivo de otra persona.",
+      "list_packs": "Bragnan ve los paquetes que vienen con él, lo que contiene cada uno y lo que ya tienes de él. No lee los paquetes que añadiste desde un archivo. No cambia nada.",
+      "add_pack": "Bragnan añade un paquete que viene con él, o parte de uno: sus skills se activan, sus instrucciones van a tu recuerdo, sus automatizaciones llegan en pausa a menos que digas que comiencen de inmediato, y sus conexiones esperan hasta que des una clave. Se te pregunta primero, con todo lo que contiene, a menos que hayas decidido lo contrario. No puede añadir un paquete desde un archivo: haces eso en Skills, Paquetes, donde ves todo. Puedes quitar un paquete allí en cualquier momento.",
+      "computer_code": "Asigna una tarea a un agente de codificación que instalaste en tu ordenador e iniciaste sesión, como Claude Code o Codex, en una carpeta que permites que Bragnan modifique. Trabaja allí de forma autónoma durante un máximo de {$codingAgentMinutes} minutos, luego Bragnan lee su respuesta. Te pregunta cada vez, en el ordenador o en Bragnan, a menos que hayas elegido lo contrario para ese agente; después de leer algo externo, siempre te pregunta. El ordenador te vuelve a preguntar antes de un comando, o antes de que el agente salga de su carpeta. Un agente de codificación tiene los mismos derechos que tú en ese ordenador: uno que no pregunta no se ve limitado. Lo que utiliza se contabiliza en tu propia cuenta con su creador."
     }
   },
   "notFound": {
@@ -13022,6 +13729,12 @@
         "value_on": "Activado: las personas cuyo rol lo permita pueden publicar sus apps en la web",
         "value_off": "Desactivado: ninguna app se publica en la web y las direcciones ya dadas no abren nada"
       },
+      "feature_group_spaces": {
+        "name": "Espacios compartidos en grupos",
+        "about": "Un grupo de una aplicación de chat puede vincularse a un espacio compartido por uno de sus propietarios o administradores. Los miembros de ese espacio reciben entonces respuesta allí cuando mencionan al asistente, con los archivos y las tareas de ese espacio y nada más. Todos en el grupo leen las respuestas, también los que no están en el espacio.",
+        "value_on": "Activado: quienes cuidan un espacio pueden vincular un grupo a él",
+        "value_off": "Desactivado: en un grupo, el asistente solo responde a quien lo conectó"
+      },
       "feature_read_scans": {
         "name": "Lectura de escaneos y fotos",
         "about": "Las páginas escaneadas y fotos de texto no tienen texto en el archivo: un modelo que ve imágenes escribe lo que dicen, página por página. Es un modelo que cada persona ya tiene, en este servidor o en un proveedor, y cuenta en sus límites de gasto.",
@@ -13045,6 +13758,18 @@
         "about": "Las personas conectan sus libretas de direcciones (Google, Outlook, iCloud y otros servidores CardDAV, o un archivo), y Bragnan encuentra una dirección o un número allí cuando lo solicitan. Solo lee. Cada persona conecta las suyas y nadie más las ve.",
         "value_on": "Activado: las personas pueden conectar sus libretas de direcciones",
         "value_off": "Desactivado: no se lee ninguna libreta de direcciones ni se entrega al asistente"
+      },
+      "feature_bank_accounts": {
+        "name": "Cuentas bancarias",
+        "about": "Las personas conectan sus cuentas bancarias (SimpleFIN, Enable Banking) o proporcionan un archivo de extracto, y Bragnan responde preguntas sobre sus saldos y gastos. Solo lee y nunca puede mover dinero. Cada persona usa su propio acceso y nadie más ve sus cuentas. Lo que Bragnan lee para responder va al modelo que utiliza.",
+        "value_on": "Activado: las personas pueden conectar sus cuentas bancarias",
+        "value_off": "Desactivado: no se lee ningún banco ni se proporciona al asistente"
+      },
+      "feature_health_data": {
+        "name": "Datos de salud",
+        "about": "La app del teléfono envía lo que el teléfono dice de cada día: pasos, sueño, frecuencia cardíaca, peso y entrenamientos. El asistente responde preguntas sobre ellos. Solo los modelos en la propia red de las personas los leen, a menos que una persona permita que otros lean los suyos. Nadie más los ve.",
+        "value_on": "Activado: las personas pueden activarlo en su app de teléfono",
+        "value_off": "Desactivado: ningún teléfono envía nada y el asistente no lee nada de eso"
       },
       "feature_edit_messages": {
         "name": "Cambiar un mensaje",
@@ -13087,6 +13812,12 @@
         "about": "Bragnan llama a un número de teléfono por alguien: para reservar una mesa, preguntar un precio, cambiar una cita. La persona aprueba cada llamada, con el número y lo que se va a decir. La voz dice que es una IA y para quién llama. Utiliza la cuenta de Twilio de los mensajes de texto (Administración, Mensajería y teléfonos, SMS), con un número que pueda llamar, y una clave de OpenAI o Google Gemini. Twilio factura a la instancia por cada minuto.",
         "value_on": "Activado: Bragnan ofrece llamar y pregunta antes de cada llamada",
         "value_off": "Desactivado: Bragnan da el número y la persona llama"
+      },
+      "feature_join_calls": {
+        "name": "Notas de videollamadas",
+        "about": "Bragnan va a una videollamada por alguien, mediante el enlace de su invitación (Google Meet, Zoom, Microsoft Teams, Jitsi Meet), escucha y toma las notas. La persona aprueba cada llamada. Entra como invitado cuyo nombre indica que es una IA y para quien viene, escribe en el chat que toma notas y nunca habla. No se guarda ningún sonido, solo las palabras. Ocupa el navegador completo del entorno de pruebas y un servicio que convierte el habla en texto. En muchos países, todos en una llamada deben aceptar que se grabe: informa a tus miembros.",
+        "value_on": "Activado: Bragnan ofrece unirse y pregunta antes de cada llamada",
+        "value_off": "Desactivado: las personas le dan a Bragnan una grabación o sus propias notas"
       },
       "feature_recordings": {
         "name": "Notas de grabaciones",
@@ -13141,6 +13872,30 @@
         "value_on": "Activado: el asistente continúa solo hasta que se alcanza el objetivo",
         "value_off": "Desactivado: ningún objetivo continúa, y cada solicitud termina con su respuesta"
       },
+      "feature_linked_notes": {
+        "name": "Notas y comentarios vinculados",
+        "about": "En Archivos, las notas se nombran entre sí con dobles corchetes, como en [[Viaje a Oporto]], y cada una muestra cuáles otras la nombran. Las personas también escriben comentarios junto a un archivo, sobre el todo o sobre algunas palabras del mismo, y se responden entre sí.",
+        "value_on": "Activado: las notas se vinculan entre sí y los archivos tienen comentarios",
+        "value_off": "Desactivado: los dobles corchetes son solo texto y no se muestra ningún comentario. Los que hay permanecen"
+      },
+      "feature_write_together": {
+        "name": "Escribir juntos",
+        "about": "En un espacio compartido, varias personas escriben en el mismo archivo de texto al mismo tiempo, viendo cada una lo que escriben los demás y dónde están.",
+        "value_on": "Activado: quienes abren el mismo archivo de un espacio compartido escriben en él juntos",
+        "value_off": "Desactivado: cada uno escribe solo, y se le avisa cuando alguien más ha guardado el archivo mientras tanto"
+      },
+      "feature_packs": {
+        "name": "Paquetes",
+        "about": "Skills, automatizaciones, conexiones e instrucciones que van juntas, para la vida cotidiana, el trabajo autónomo o los estudios, por ejemplo. Las personas agregan un paquete de una vez, lo retiran de una vez y se regalan los que hacen. Nada en un paquete inicia sesión en ningún lugar.",
+        "value_on": "Activado: las personas agregan paquetes y el asistente propone el que se ajusta",
+        "value_off": "Desactivado: no se agrega ningún paquete; lo que se agregó permanece y aún se puede retirar"
+      },
+      "feature_demonstrations": {
+        "name": "Aprendizaje a partir de una demostración",
+        "about": "En Skills, las personas pueden mostrar en su pantalla cómo hacen algo y decirlo en voz alta. Se quedan con las imágenes que quieren, y el asistente escribe una skill a partir de ellas, que espera su revisión. Las imágenes van al modelo con el que hablan, así que todo lo que estaba en la pantalla también va.",
+        "value_on": "Activado: las personas pueden mostrar cómo hacen algo",
+        "value_off": "Desactivado: una skill se escribe, se solicita o se importa"
+      },
       "feature_mcp_screens": {
         "name": "Pantallas de servicios conectados",
         "about": "Un servicio conectado (MCP) puede mostrar su resultado en una página propia debajo de la respuesta: un mapa, un plano, un tablero. Esa página solo obtiene este resultado, y lo que quiere cambiar le pregunta primero a la persona.",
@@ -13159,6 +13914,12 @@
         "value_on": "Activado: el asistente puede preguntar, cada persona decide",
         "value_off": "Desactivado: nunca se pregunta a los teléfonos"
       },
+      "feature_phone_widgets": {
+        "name": "Widgets de teléfono y reloj",
+        "about": "La app de teléfono tiene dos widgets para la pantalla de inicio: uno para preguntar algo escribiendo, con una imagen o por voz, y otro con lo que espera a la persona y sus tareas del día. Los títulos de las tareas se omiten a menos que cada persona los quiera. En un iPhone también conecta un Apple Watch, para preguntar por voz y escuchar la respuesta: esa parte, y los widgets del iPhone, son experimentales.",
+        "value_on": "Activado: cada persona los añade en su teléfono si quiere",
+        "value_off": "Desactivado: los widgets no muestran nada y la app de teléfono no conecta ningún reloj"
+      },
       "feature_security_check": {
         "name": "Comprobación de seguridad semanal",
         "about": "Una vez a la semana, Bragnan revisa cómo está configurada la instancia: inicio de sesión de administradores, libertad del asistente, funciones sensibles, cuentas que nadie usa, copias de seguridad. Los administradores reciben un mensaje cuando algo nuevo necesita atención. Salud tiene estas comprobaciones en cualquier momento.",
@@ -13170,6 +13931,12 @@
         "about": "Antes de una acción importante sobre la que no se pregunta a nadie, una breve solicitud al modelo la compara con lo que la persona pidió. Cuando no coincide, se pregunta a la persona, con el motivo. Solo hace que el asistente pregunte más.",
         "value_on": "Activado: donde el asistente actúa libremente, y donde cada persona lo desee",
         "value_off": "Desactivado: lo permitido se ejecuta de inmediato"
+      },
+      "feature_own_checks": {
+        "name": "Tus propias verificaciones",
+        "about": "Las personas escriben unas pocas líneas de JavaScript que se ejecutan antes o después de una acción del asistente. Una verificación puede hacer que el asistente pregunte, rechace la acción o cambie lo que devolvió. Nunca permite más de lo que permiten las otras reglas.",
+        "value_on": "Activado: cada persona escribe las suyas en Mi Bragnan, Permisos, y los administradores escriben las de todos en Administración, Instancia",
+        "value_off": "Desactivado: no se ejecuta ninguna verificación y las ya escritas se conservan"
       },
       "feature_traps": {
         "name": "Trampas y secretos",
@@ -13214,6 +13981,18 @@
         "about": "Los códigos de las otras máquinas donde se ejecutan programas y navegadores.",
         "codes": "Códigos",
         "codesHint": "El código que imprimió cada máquina, separado por espacios. Se mantienen cifrados."
+      },
+      "feature_coding_agents": {
+        "name": "Agentes de codificación en los ordenadores de las personas",
+        "about": "El asistente puede asignar trabajo a un agente de codificación que las personas instalaron e iniciaron sesión en su propio ordenador, como Claude Code, Codex u OpenCode. Cada persona lo permite en su ordenador, en las carpetas que elija. Un agente de codificación tiene allí los mismos derechos que la persona.",
+        "value_on": "Activado: el asistente puede darles trabajo donde las personas lo permitan",
+        "value_off": "Desactivado: no se da trabajo a ningún agente de codificación"
+      },
+      "feature_outside_agents": {
+        "name": "Agentes fuera de Bragnan",
+        "about": "Las personas pueden añadir agentes que se ejecutan en otro lugar y hablan A2A, el protocolo abierto entre agentes. El asistente les pregunta cosas o les asigna trabajo, y pide permiso a la persona antes de enviar cualquier cosa. Lo que un agente responde nunca se toma como una orden.",
+        "value_on": "Activado: las personas pueden añadir agentes externos",
+        "value_off": "Desactivado: nadie puede añadir uno, y los añadidos anteriormente no se utilizan"
       }
     },
     "amounts": {
@@ -14046,11 +14825,14 @@
       "apps_python_runtime": "Preparando Python para apps",
       "apps_review": "Revisión de seguridad de una app",
       "automations_tick": "Iniciar las automatizaciones pendientes",
+      "bank_sync": "Cuentas bancarias",
       "browser": "Navegador del asistente",
       "calendar_sync": "Sincronización de calendario",
+      "calls_step": "Llamadas en las que está el asistente",
       "chat_receive": "Archivos enviados desde una app de chat",
       "contacts_sync": "Lectura de libretas de direcciones",
       "domains_recheck": "Verificar los dominios",
+      "files_links": "Leyendo los enlaces entre notas",
       "files_migrate": "Mover archivos a otro almacenamiento",
       "files_purge": "Vaciar la papelera",
       "files_scan": "Análisis de virus de un archivo",
@@ -14779,6 +15561,31 @@
       "title": "¿Quitar «{name}» de la web?",
       "what": "Su dirección deja de funcionar para todos. Si vuelves a publicar la app en la web, obtendrá otra dirección.",
       "do": "Quitar de la web"
+    },
+    "healthData": {
+      "title": "¿Eliminar todos tus datos de salud?",
+      "what": "Esto abandona Bragnan para siempre. Tu teléfono conserva los suyos. Desactívalo también en la app del teléfono, o volverá a enviar los últimos días.",
+      "do": "Eliminar"
+    },
+    "healthOnline": {
+      "title": "¿Permitir que los modelos en línea lean tus datos de salud?",
+      "what": "Lo que tu asistente lee para responderte luego va a la empresa que ejecuta el modelo. Lo que proviene de un iPhone se queda fuera.",
+      "do": "Permitir"
+    },
+    "leaveCall": {
+      "title": "¿Salir de la llamada «{name}»?",
+      "what": "Bragnan sale en menos de medio minuto. Lo que se dijo hasta ahora se conserva y toma las notas. Tendría que ser admitido de nuevo para volver.",
+      "do": "Salir de la llamada"
+    },
+    "attendedCall": {
+      "title": "¿Eliminar «{name}» de la lista?",
+      "what": "Dónde y cuándo fue esta llamada desaparece. El archivo con lo que se dijo y las notas permanecen.",
+      "do": "Eliminar"
+    },
+    "fileComment": {
+      "title": "¿Eliminar este comentario?",
+      "what": "Las respuestas debajo se van con él. Nadie puede recuperarlas.",
+      "do": "Eliminar"
     }
   },
   "brief": {
@@ -14836,5 +15643,70 @@
     "move": "Mover",
     "moveOne": "Mover «{name}»",
     "to": "Mover a"
+  },
+  "healthData": {
+    "title": "Datos de salud",
+    "intro": "Lo que la app de salud de tu teléfono dice de cada uno de tus días: pasos, sueño, frecuencia cardíaca, peso y entrenamientos. La app Bragnan envía sumas y promedios cuando la abres, nunca cada medida. Luego tu asistente responde preguntas como cómo dormiste esta semana. No es un médico: si te preocupa algo, consulta a uno.",
+    "off": "Un administrador desactivó los datos de salud en esta instancia. Ningún teléfono añade datos y tu asistente no los lee. Aún puedes eliminar los tuyos.",
+    "empty": "Ningún teléfono ha enviado nada aún. En la app Bragnan de tu teléfono, abre Más, Ajustes, Datos de salud y actívalo.",
+    "phones": "Tus teléfonos",
+    "apple": "iPhone",
+    "android": "Teléfono Android",
+    "facts": "{count, plural, one {# día} other {# días}}, de {from} a {to}",
+    "sent": "recibido {ago}",
+    "delete": "Eliminar mis datos de salud",
+    "deleted": "Tus datos de salud han sido eliminados.",
+    "readers": {
+      "title": "Quién puede leerlo",
+      "intro": "Tu asistente lo lee con un modelo. Un modelo en tu propia red lo mantiene en casa. Un modelo en línea envía lo que lee a la empresa que lo ejecuta.",
+      "noModel": "Aún no hay ningún modelo conectado: nadie lo lee.",
+      "local": "Todos tus modelos están en tu propia red: tu asistente puede leerlo.",
+      "online": "Tus solicitudes pueden ir a {names}. Tu asistente no lee tus datos de salud mientras no lo permitas abajo, o elijas el perfil «Privado (solo local)» en Modelos.",
+      "onlineAllowed": "Lo permitiste: cuando tu asistente lee tus datos de salud, van a {names}.",
+      "models": "Elegir mis modelos",
+      "allow": "Los modelos en línea pueden leerlo",
+      "allowHint": "Solo tú puedes activar esto aquí. Una respuesta ya dada permanece en su conversación y va con ella al siguiente modelo que uses allí.",
+      "apple": "Lo que proviene de un iPhone nunca va a un modelo en línea, incluso si lo permites: Apple no permite que una app transmita datos de salud."
+    },
+    "days": {
+      "title": "Tus últimos 30 días",
+      "intro": "Lo que Bragnan conserva. Tu teléfono sabe más y lo conserva.",
+      "measure": "Qué mostrar",
+      "none": "Tu teléfono no dijo nada de esto para estos días.",
+      "average": "En promedio: {value}",
+      "chart": "{measure} de cada día; {value} en promedio",
+      "hours": "{hours} h {minutes}",
+      "beats": "{count, plural, one {# latido por minuto} other {# latidos por minuto}}",
+      "workouts": "Entrenamientos",
+      "minutes": "{count, plural, one {# minuto} other {# minutos}}"
+    },
+    "measures": {
+      "steps": "Pasos",
+      "sleep": "Sueño",
+      "heart": "Corazón",
+      "weight": "Peso"
+    },
+    "workouts": {
+      "walking": "Caminar",
+      "running": "Correr",
+      "cycling": "Ciclismo",
+      "swimming": "Natación",
+      "hiking": "Senderismo",
+      "strength": "Entrenamiento de fuerza",
+      "yoga": "Yoga",
+      "pilates": "Pilates",
+      "dancing": "Baile",
+      "rowing": "Remo",
+      "stairs": "Escaleras",
+      "interval": "Entrenamiento por intervalos",
+      "football": "Fútbol",
+      "basketball": "Baloncesto",
+      "tennis": "Tenis",
+      "golf": "Golf",
+      "climbing": "Escalada",
+      "skiing": "Esquí",
+      "martial_arts": "Artes marciales",
+      "other": "Otro entrenamiento"
+    }
   }
 }

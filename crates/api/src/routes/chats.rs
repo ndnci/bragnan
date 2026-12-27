@@ -18,6 +18,7 @@ use time::OffsetDateTime;
 use utoipa::ToSchema;
 use uuid::Uuid;
 
+use crate::routes::memory::present;
 use crate::{
     auth::Authed,
     error::{ApiResult, Problem},
@@ -72,6 +73,9 @@ pub struct ChatGroupDto {
     pub title: String,
     /// Everything the person writes there is answered; otherwise only what mentions the assistant.
     pub every_message: bool,
+    /// The shared space it is tied to: the members of that space are answered there when they call the assistant, with the
+    /// files and the tasks of that space only (ADR-0221).
+    pub space_id: Option<Uuid>,
     #[serde(with = "time::serde::rfc3339")]
     #[schema(value_type = String, format = DateTime)]
     pub created_at: OffsetDateTime,
@@ -84,6 +88,7 @@ fn group_dto(g: places::Group) -> ChatGroupDto {
         channel: g.channel.as_str().into(),
         title: g.title,
         every_message: g.every_message,
+        space_id: g.space_id,
         created_at: g.created_at,
     }
 }
@@ -368,23 +373,37 @@ pub async fn delete(
 #[derive(Deserialize, ToSchema)]
 #[schema(as = ChatGroupUpdate)]
 pub struct ChatGroupPatch {
-    /// Everything the person writes there is answered; otherwise only what mentions the assistant.
-    pub every_message: bool,
+    /// Everything the person writes there is answered; otherwise only what mentions the assistant. A group tied to a shared
+    /// space is always answered only when the assistant is mentioned.
+    pub every_message: Option<bool>,
+    /// The shared space to tie it to, of which the person is an owner or administrator; `null` unties it.
+    #[serde(default, deserialize_with = "present")]
+    #[schema(value_type = Option<Uuid>)]
+    pub space_id: Option<Option<Uuid>>,
 }
 
 /// Changes what the assistant answers in a group. A group is connected from itself, with the command of
 /// `GET /chats/channels`.
 #[utoipa::path(patch, operation_id = "updateChatGroup", path = "/api/v1/chats/groups/{id}", tag = "chats",
     params(("id" = Uuid, Path)), request_body = ChatGroupPatch,
-    responses((status = 200, body = ChatGroupDto), (status = 404, body = Problem)))]
+    responses((status = 200, body = ChatGroupDto), (status = 404, body = Problem), (status = 422, body = Problem)))]
 pub async fn update_group(
     State(state): State<AppState>,
     Authed(ctx): Authed,
     Path(id): Path<Uuid>,
     Json(body): Json<ChatGroupPatch>,
 ) -> ApiResult<Json<ChatGroupDto>> {
+    if matches!(body.space_id, Some(Some(_))) && !state.cfg.features.has(places::SPACES) {
+        return Err(Error::field("space_id", "feature_off").into());
+    }
     let mut tx = state.db.scoped(ctx.scope()).await?;
-    let group = places::set_group(&mut tx, id, body.every_message).await?;
+    let mut group = places::group_of(&mut tx, id).await?;
+    if let Some(space) = body.space_id.filter(|s| *s != group.space_id) {
+        group = places::set_space(&mut tx, ctx.scope(), id, space).await?;
+    }
+    if let Some(every) = body.every_message {
+        group = places::set_group(&mut tx, id, every).await?;
+    }
     tx.commit().await.map_err(db_err)?;
     Ok(Json(group_dto(group)))
 }

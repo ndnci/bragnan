@@ -24,6 +24,7 @@ pub mod items;
 pub mod keyring;
 pub mod live;
 pub mod rewrap;
+pub mod rs256;
 pub mod sources;
 pub mod store;
 pub mod totp;

@@ -1,4 +1,4 @@
-// Sample text in other languages, on purpose. cspell:ignore Ouvrir appareil déconnecter Fermer Français Paramètres pensez quoi votre vous Écrire Dzień dobry polski Dzie lisb Repot
+// Sample text in other languages, on purpose. cspell:ignore Ouvrir appareil déconnecter Fermer Français Paramètres pensez quoi votre vous Écrire Dzień dobry polski Dzie lisb Repot Nordlys
 import layouts from "../../../contracts/layouts.json";
 import AxeBuilder from "@axe-core/playwright";
 import { createHash, createHmac, randomBytes } from "node:crypto";
@@ -3486,6 +3486,99 @@ test("files: a text file is written, edited as code, and never covers a newer ve
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+test("files: notes name each other, and people comment beside them", async () => {
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  const csrf = (await page.context().cookies()).find((c) => c.name === "bragnan_csrf")?.value ?? "";
+  const headers = { "x-csrf-token": csrf };
+  const upload = async (name: string, text: string) => {
+    const res = await page.request.post(`/api/v1/files/upload?name=${encodeURIComponent(name)}`, {
+      headers: { ...headers, "content-type": "application/octet-stream" },
+      data: Buffer.from(text),
+    });
+    expect(res.status()).toBe(201);
+    return ((await res.json()) as { id: string }).id;
+  };
+  const budget = await upload("Lisbon budget.md", "# Lisbon budget\n\n300 euros for two, meals included.\n");
+  const trip = await upload(
+    "Trip to Lisbon.md",
+    "# Trip to Lisbon\n\nWe leave on **Friday the 4th**, back on Sunday evening.\n\n- [[Places to see]]\n",
+  );
+
+  // Names are offered after two brackets, and the one chosen is written.
+  await page.goto(`/files/${trip}/edit`);
+  const dialog = page.getByRole("dialog");
+  const text = dialog.getByRole("textbox", { name: "Text of Trip to Lisbon.md" });
+  await expect(text).toHaveValue(/Places to see/);
+  await text.press("ControlOrMeta+End");
+  await page.keyboard.type("- What it costs: [[lisb");
+  const offered = page.getByRole("listbox", { name: "Files to link" });
+  await expect(offered.getByRole("option", { name: "Lisbon budget" })).toBeVisible();
+  await page.screenshot({ path: "e2e/.results/notes-offered.png" });
+  await page.keyboard.press("Enter");
+  await expect(text).toHaveValue(/- What it costs: \[\[Lisbon budget\]\]$/);
+  await expect(offered).toHaveCount(0);
+  await text.press("ControlOrMeta+s");
+  await expect(page.getByText("Saved as version 2")).toBeVisible();
+  await dialog.getByRole("button", { name: "Back to the file" }).click();
+
+  // The name is a link, and the file it leads to knows who names it.
+  const preview = dialog.getByRole("region", { name: "Preview" });
+  await preview.getByText("Lisbon budget", { exact: true }).click();
+  await expect(page).toHaveURL(new RegExp(`/files/${budget}`));
+  const from = dialog.getByRole("region", { name: "Named by" });
+  await from.getByRole("button", { name: /Trip to Lisbon/ }).click();
+  await expect(page).toHaveURL(new RegExp(`/files/${trip}`));
+
+  // A name without a file is asked about, then made.
+  await dialog.getByRole("button", { name: "Create Places to see" }).click();
+  await confirmWith("Create it", "Create “Places to see”?");
+  await expect(page).toHaveURL(/\/files\/[0-9a-f-]{36}\/edit$/);
+  const places = /files\/([0-9a-f-]{36})/.exec(page.url())?.[1] ?? "";
+  expect(places).not.toBe(trip);
+  await page.goto(`/files/${trip}`);
+  await expect(
+    dialog.getByRole("region", { name: "This note names" }).getByRole("button", { name: /^Places to see/ }),
+  ).toBeVisible();
+
+  // The words selected in the file are those the comment is about.
+  await preview.getByText("Friday the 4th").dblclick();
+  await dialog.getByRole("button", { name: "Comment these words" }).click();
+  const yours = dialog.getByRole("textbox", { name: "Your comment" });
+  await expect(yours).toBeFocused();
+  await page.keyboard.type("The train of Thursday evening is cheaper.");
+  await dialog.getByRole("button", { name: "Comment", exact: true }).click();
+  const comments = dialog.getByRole("list", { name: "Comments", exact: true });
+  await expect(comments).toContainText("The train of Thursday evening is cheaper.");
+  await expect(comments.getByTitle("Show these words in the file")).toBeVisible();
+  await expect(yours).toHaveValue("");
+  await comments.getByRole("button", { name: "Answer", exact: true }).click();
+  await comments.getByRole("textbox", { name: "Your answer" }).fill("Then Thursday it is.");
+  await comments
+    .getByRole("form", { name: "Your answer" })
+    .getByRole("button", { name: "Answer", exact: true })
+    .click();
+  await expect(comments).toContainText("Then Thursday it is.");
+  await comments.scrollIntoViewIfNeeded();
+  await page.screenshot({ path: "e2e/.results/notes-comments.png" });
+
+  // Settled, it leaves the list and can be seen again; deleted, it takes its answers with it.
+  await comments.getByRole("button", { name: "Mark as settled" }).click();
+  await expect(dialog.getByText("No open comment.")).toBeVisible();
+  await dialog.getByRole("button", { name: "Show 1 settled" }).click();
+  await expect(comments).toContainText("Settled");
+  await comments.getByRole("button", { name: "Delete this comment" }).first().click();
+  await confirmWith("Delete", "Delete this comment?");
+  await expect(dialog.getByText("No open comment.")).toBeVisible();
+
+  // The next stories count the files: this one leaves none.
+  await page.goto("/");
+  for (const id of [trip, budget, places]) {
+    expect((await page.request.delete(`/api/v1/files/${id}`, { headers })).ok()).toBe(true);
+    expect((await page.request.delete(`/api/v1/files/${id}/forever`, { headers })).status()).toBe(204);
+  }
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
 /**
  * A minimal S3-compatible bucket in memory (signatures are verified by the storage crate's own
  * tests). The API reaches it on 127.0.0.1: the test browser shares the host network.
@@ -5423,6 +5516,166 @@ test("settings asked for: a member sends one to the administrators, who accept i
   await page.goto("/");
 });
 
+test("chats: a group for the members of a shared space, answered with its things alone", async () => {
+  const telegram = `http://127.0.0.1:${process.env.TELEGRAM_PORT ?? "18091"}`;
+  const ada = "4242002";
+  const group = "-1004242002";
+  const write = (chat_id: string, text: string, more: object = {}) =>
+    fetch(`${telegram}/control/message`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ chat_id, text, ...more }),
+    });
+  const inGroup = (text: string, from = ada) => write(group, text, { from, title: "Family dinner" });
+  type Sent = { method: string; body: { text?: string } };
+  const said = async (chat_id: string): Promise<string[]> => {
+    const sent: Sent[] = await (await fetch(`${telegram}/control/sent?chat_id=${chat_id}`)).json();
+    return sent.map((m) => m.body.text ?? "");
+  };
+  const turn = async (on: boolean) => {
+    await page.goto("/admin/features");
+    const panel = page.getByRole("dialog", { name: "Administration" });
+    await panel.getByRole("searchbox", { name: "Search a feature" }).fill("Shared spaces in groups");
+    const feature = panel.getByRole("listitem").first();
+    await feature.getByRole("switch").click({ force: true });
+    await expect(feature.getByRole("switch")).toBeChecked({ checked: on });
+    await page.keyboard.press("Escape");
+    await expect(panel).toHaveCount(0);
+  };
+  await turn(true);
+
+  // Their own chat first, then a group they write in.
+  await openAccount("My Bragnan");
+  const mine = page.getByRole("dialog", { name: "My Bragnan" });
+  await mine.getByRole("tab", { name: "Chats" }).click();
+  const row = mine
+    .getByRole("region", { name: "Chat apps" })
+    .getByRole("listitem")
+    .filter({ hasText: "Telegram" })
+    .first();
+  await row.getByRole("button", { name: "Link" }).click();
+  const code = (await row.getByLabel("Link code").textContent())?.trim() ?? "";
+  await write(ada, `/start ${code}`);
+  await expect(row).toContainText("Linked to @ada_e2e", { timeout: 20_000 });
+  await row.getByRole("button", { name: "Connect a group" }).click();
+  const step = row.getByText(/^Write \/\S+ in the group\.$/);
+  const command = /\/\S+/.exec((await step.textContent()) ?? "")?.[0] ?? "";
+  await inGroup(command);
+  await expect(row.getByText("Family dinner", { exact: true })).toBeVisible({ timeout: 20_000 });
+  await row.getByRole("button", { name: "Connect a group" }).click();
+
+  // Tied to a space: who is answered, and who reads, is said before.
+  await row.getByRole("combobox", { name: "What this group is about" }).click();
+  await page.getByRole("option", { name: /^Lovelace family/ }).click();
+  await confirmWith("Tie to this space", "Tie Family dinner to Lovelace family?");
+  await expect(page.getByText("This group is now about Lovelace family.")).toBeVisible();
+  const about = row.getByText("Members are answered when they mention the assistant", { exact: false });
+  await expect(about).toBeVisible();
+  await expect(row.getByRole("combobox", { name: "What your assistant answers" })).toHaveCount(0);
+  await about.scrollIntoViewIfNeeded();
+  await page.mouse.move(0, 0);
+  await page.screenshot({ path: "e2e/.results/group-of-a-space.png" });
+
+  // Somebody without an account gets silence; a member who mentions the assistant is answered.
+  await inGroup("@bragnan_e2e_bot [[say]] Not for a stranger.", "999");
+  await inGroup("[[say]] Not called.");
+  await inGroup("@bragnan_e2e_bot What is left to do? [[say]] The cake and the candles.");
+  await expect
+    .poll(async () => (await said(group)).join("\n"), { timeout: 40_000 })
+    .toContain("The cake and the candles.");
+  expect((await said(group)).join("\n")).not.toMatch(/Not for a stranger|Not called/);
+
+  // Back to their own things, then nothing is left of it.
+  await row.getByRole("combobox", { name: "What this group is about" }).click();
+  await page.getByRole("option", { name: /^Your own things/ }).click();
+  await expect(page.getByText("This group is about your own things again.")).toBeVisible();
+  await row.getByRole("button", { name: "Unlink" }).click();
+  await confirmWith("Unlink");
+  await expect(row).toContainText("Not linked");
+  await page.keyboard.press("Escape");
+  await expect(mine).toHaveCount(0);
+  await turn(false);
+});
+
+test("writing together: two people in the same note, their cursors, undoing one's own and saving", async ({
+  browser,
+}) => {
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  const csrf = (await page.context().cookies()).find((c) => c.name === "bragnan_csrf")?.value ?? "";
+  const headers = { "x-csrf-token": csrf };
+  const me = (await (await page.request.get("/api/v1/me")).json()) as {
+    workspaces: { id: string; kind: string }[];
+  };
+  const family = me.workspaces.find((w) => w.kind === "family")!.id;
+  const made = await page.request.post(`/api/v1/files/upload?name=Holidays.md&workspace_id=${family}`, {
+    headers: { ...headers, "content-type": "application/octet-stream" },
+    data: Buffer.from("# Holidays\n\nWhere do we go this summer?\n"),
+  });
+  expect(made.status()).toBe(201);
+  const { id } = (await made.json()) as { id: string };
+
+  const byron = await (await browser.newContext()).newPage();
+  await byron.goto("/login");
+  await byron.getByRole("textbox", { name: "Email", exact: true }).fill("byron@example.test");
+  await byron.getByRole("textbox", { name: "Password", exact: true }).fill("a long passphrase for the poet");
+  await byron.getByRole("button", { name: "Sign in", exact: true }).click();
+  await expect(byron.getByRole("textbox", { name: "Message Bragnan" })).toBeVisible();
+
+  const field = { name: "Text of Holidays.md" };
+  const mine = page.getByRole("textbox", field);
+  const his = byron.getByRole("textbox", field);
+  await page.goto(`/files/${id}/edit`);
+  await expect(mine).toBeEditable();
+  await byron.goto(`/files/${id}/edit`);
+  await expect(his).toBeEditable();
+  await expect(page.getByText("Lord Byron is in this file too.", { exact: false })).toBeVisible();
+  await expect(byron.getByText("Ada Lovelace is in this file too.", { exact: false })).toBeVisible();
+
+  // Both type at the same time, at two places: nothing of either is lost, and each keeps their place.
+  await mine.press("ControlOrMeta+End");
+  await his.press("ControlOrMeta+Home");
+  await Promise.all([
+    mine.pressSequentially("- The coast of Brittany\n- A week in the mountains\n", { delay: 15 }),
+    his.pressSequentially("To decide before Sunday\n\n", { delay: 20 }),
+  ]);
+  const both =
+    "To decide before Sunday\n\n# Holidays\n\nWhere do we go this summer?\n- The coast of Brittany\n- A week in the mountains\n";
+  await expect(mine).toHaveValue(both);
+  await expect(his).toHaveValue(both);
+  await expect(page.locator(".edit-mark-name")).toHaveText("Lord Byron");
+  await page.screenshot({ path: "e2e/.results/together.png" });
+
+  // Taking back takes back one's own words.
+  await his.press("ControlOrMeta+z");
+  await expect(his).not.toHaveValue(/To decide before Sunday/);
+  await expect(his).toHaveValue(/A week in the mountains/);
+  await expect(mine).not.toHaveValue(/To decide before Sunday/);
+
+  // One saves for both.
+  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(page.getByText("Saved as version 2")).toBeVisible();
+  await expect(byron.getByRole("status").filter({ hasText: "Everything is saved" })).toBeVisible();
+
+  // What was typed and not saved is there for whoever opens the file later.
+  await his.press("ControlOrMeta+End");
+  await his.pressSequentially("- Greece\n");
+  await expect(mine).toHaveValue(/- Greece\n$/);
+  await byron.context().close();
+  await page.reload();
+  await expect(mine).toHaveValue(/- Greece\n$/);
+  const back = page.getByText("What was written here and not saved is back.");
+  // The other one is only gone after a silence, when their browser closed without a word.
+  await expect(back).toBeVisible({ timeout: 60_000 });
+  await page.getByRole("button", { name: "Undo it for everyone" }).click();
+  await confirmWith("Undo it for everyone");
+  await expect(mine).toHaveValue(/A week in the mountains\n$/);
+
+  await page.goto("/");
+  expect((await page.request.delete(`/api/v1/files/${id}`, { headers })).ok()).toBe(true);
+  expect((await page.request.delete(`/api/v1/files/${id}/forever`, { headers })).status()).toBe(204);
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
 test("autonomy: a mode says what it changes, then applies; what always asks is taken off with its warning", async () => {
   await openAccount("Administration");
   await page.getByRole("tab", { name: "Autonomy" }).click();
@@ -6666,6 +6919,220 @@ test("skills: import a SKILL.md, review where it comes from, approve, edit and e
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+test("skills: show once on the screen how something is done, and hand it over", async () => {
+  const turn = async (on: boolean) => {
+    await page.goto("/admin/features");
+    const panel = page.getByRole("dialog", { name: "Administration" });
+    await panel.getByRole("searchbox", { name: "Search a feature" }).fill("Learning from a demonstration");
+    const feature = panel.getByRole("listitem").first();
+    await feature.getByRole("switch").click({ force: true });
+    await expect(feature.getByRole("switch")).toBeChecked({ checked: on });
+    await page.keyboard.press("Escape");
+    await expect(panel).toHaveCount(0);
+  };
+  await turn(true);
+  await page.goto("/skills");
+  // A window that changes every two seconds, in place of the one a person would choose.
+  await page.evaluate(() => {
+    navigator.mediaDevices.getDisplayMedia = async () => {
+      const canvas = document.createElement("canvas");
+      canvas.width = 1280;
+      canvas.height = 720;
+      const on = canvas.getContext("2d")!;
+      let n = 0;
+      const draw = () => {
+        on.fillStyle = "#ffffff";
+        on.fillRect(0, 0, 1280, 720);
+        on.fillStyle = "#1b1b2f";
+        on.font = "600 64px sans-serif";
+        on.fillText(`Invoice, step ${Math.floor(n / 10) + 1}`, 80, 140);
+        on.fillRect(80, 200 + Math.floor(n / 10) * 90, 700, 60);
+        n += 1;
+      };
+      draw();
+      setInterval(draw, 200);
+      return canvas.captureStream(5);
+    };
+  });
+  const skills = page.getByRole("dialog", { name: "Skills" });
+  await skills.getByRole("button", { name: "Show how you do it" }).click();
+  const show = page.getByRole("dialog", { name: "Show how you do it" });
+  await show
+    .getByRole("textbox", { name: "What are you going to show?" })
+    .fill("Prepare the monthly invoice");
+  await page.screenshot({ path: "e2e/.results/show-how-before.png" });
+  await show.getByRole("button", { name: "Choose a window" }).click();
+  await expect(show.getByText("3 pictures kept")).toBeVisible({ timeout: 20_000 });
+  await page.screenshot({ path: "e2e/.results/show-how-watching.png" });
+  await show.getByRole("button", { name: "It is done" }).click();
+
+  const pictures = show.getByRole("list", { name: "Pictures of the demonstration" }).getByRole("listitem");
+  await expect(pictures.first()).toBeVisible();
+  const kept = await pictures.count();
+  await pictures.first().getByRole("button").click();
+  await expect(pictures).toHaveCount(kept - 1);
+  await show.getByRole("textbox", { name: "What you said" }).fill("I copy the invoice of the month before.");
+  await show.getByRole("textbox", { name: "What changes each time" }).fill("the client");
+  await page.screenshot({ path: "e2e/.results/show-how-after.png" });
+  await show.getByRole("button", { name: "Prepare the message" }).click();
+
+  // Everything is in the message box, and nothing was sent.
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  const message = page.getByRole("textbox", { name: "Message Bragnan" });
+  await expect(message).toHaveValue(/Learn how I do this: “Prepare the monthly invoice”/);
+  await expect(message).toHaveValue(
+    /I copy the invoice of the month before\.[\s\S]*What changes each time: the client/,
+  );
+  const files = page.getByRole("list", { name: "Attachments" }).getByRole("listitem");
+  await expect(files.first()).toBeVisible();
+  await page.screenshot({ path: "e2e/.results/show-how-message.png" });
+  for (let left = await files.count(); left > 0; left--) {
+    await files
+      .first()
+      .getByRole("button", { name: /^Remove/ })
+      .click();
+    await confirmWith("Remove", "Remove this attachment?");
+    await expect(files).toHaveCount(left - 1);
+  }
+  await message.fill("");
+  await turn(false);
+});
+
+test("health data: the days a phone sent are drawn, kept from online models, and deleted", async () => {
+  const turn = async (on: boolean) => {
+    await page.goto("/admin/features");
+    const panel = page.getByRole("dialog", { name: "Administration" });
+    await panel.getByRole("searchbox", { name: "Search a feature" }).fill("Health data");
+    const feature = panel.getByRole("listitem").first();
+    await feature.getByRole("switch").click({ force: true });
+    await expect(feature.getByRole("switch")).toBeChecked({ checked: on });
+    await page.keyboard.press("Escape");
+    await expect(panel).toHaveCount(0);
+  };
+  await turn(true);
+  await page.goto("/account/health-data");
+  const mine = page.getByRole("dialog", { name: "My Bragnan" });
+  await expect(mine.getByText("No phone sent anything yet", { exact: false })).toBeVisible();
+
+  // What the phone app sends, from the session of the page.
+  const status = await page.evaluate(async () => {
+    const csrf = /(?:^|; )(?:__Host-)?bragnan_csrf=([^;]+)/.exec(document.cookie)?.[1] ?? "";
+    const days = Array.from({ length: 30 }, (_, ago) => {
+      const at = new Date(Date.now() - ago * 86_400_000);
+      const day = [at.getFullYear(), at.getMonth() + 1, at.getDate()]
+        .map((n) => String(n).padStart(2, "0"))
+        .join("-");
+      return {
+        day,
+        steps: 5200 + ((ago * 1733) % 6100),
+        sleep_minutes: 395 + ((ago * 37) % 95),
+        heart_low: 47,
+        heart_high: 139,
+        heart_average: 70,
+        heart_resting: 53 + (ago % 4),
+        weight: 68.2 + (ago % 5) / 10,
+        workouts: ago % 6 === 1 ? [{ kind: "running", minutes: 32 }] : [],
+      };
+    });
+    const res = await fetch("/api/v1/health-data/days", {
+      method: "PUT",
+      headers: { "content-type": "application/json", "x-csrf-token": decodeURIComponent(csrf) },
+      body: JSON.stringify({ source: "android", days }),
+    });
+    return res.status;
+  });
+  expect(status).toBeLessThan(300);
+  await page.reload();
+  await expect(mine.getByRole("list", { name: "Your phones" })).toContainText("Android phone");
+  await page.screenshot({ path: "e2e/.results/health-phones.png" });
+  const days = mine.getByRole("region", { name: "Your last 30 days" });
+  await days.scrollIntoViewIfNeeded();
+  await expect(days.getByRole("img", { name: /^Steps of each day/ })).toBeVisible();
+  await page.screenshot({ path: "e2e/.results/health-steps.png" });
+  await days.getByText("Sleep", { exact: true }).click();
+  await expect(days.getByRole("img", { name: /^Sleep of each day/ })).toBeVisible();
+  await page.screenshot({ path: "e2e/.results/health-sleep.png" });
+
+  // Letting online models read it is asked first.
+  const online = mine.getByRole("switch", { name: "Online models may read it" });
+  await online.click({ force: true });
+  await confirmWith("Cancel", "Let online models read your health data?");
+  await expect(online).not.toBeChecked();
+
+  await mine.getByRole("button", { name: "Delete my health data" }).click();
+  await confirmWith("Delete", "Delete all your health data?");
+  await expect(mine.getByText("No phone sent anything yet", { exact: false })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(mine).toHaveCount(0);
+  await turn(false);
+});
+
+test("bank accounts: a statement is shown, corrected, kept, and answers a question", async () => {
+  const turn = async (on: boolean) => {
+    await page.goto("/admin/features");
+    const panel = page.getByRole("dialog", { name: "Administration" });
+    await panel.getByRole("searchbox", { name: "Search a feature" }).fill("Bank accounts");
+    const feature = panel.getByRole("listitem").first();
+    await feature.getByRole("switch").click({ force: true });
+    await expect(feature.getByRole("switch")).toBeChecked({ checked: on });
+    await page.keyboard.press("Escape");
+    await expect(panel).toHaveCount(0);
+  };
+  await turn(true);
+  await page.goto("/account/bank");
+  const mine = page.getByRole("dialog", { name: "My Bragnan" });
+  await expect(mine.getByText("No bank yet", { exact: false })).toBeVisible();
+  // Each way to connect says what it needs, and the address to give is this instance's.
+  await mine.getByRole("button", { name: "Bank in Europe" }).click();
+  const europe = page.getByRole("dialog", { name: "Connect a bank in Europe" });
+  await expect(europe.getByLabel("Redirect address")).toContainText("/api/v1/bank/back");
+  await page.screenshot({ path: "e2e/.results/bank-europe.png" });
+  await europe.getByRole("button", { name: "Cancel" }).click();
+  await mine.getByRole("button", { name: "Bank in the US or Canada" }).click();
+  const america = page.getByRole("dialog", { name: "Connect a bank in the US or Canada" });
+  await page.screenshot({ path: "e2e/.results/bank-simplefin.png" });
+  await america.getByRole("button", { name: "Cancel" }).click();
+
+  const csv = [
+    "Date,Payee,Details,Amount",
+    "2026-05-04,Harbour Market,Card 1234,-42.10",
+    "2026-05-12,Caf\u00e9 du Port,Card 1234,-9.90",
+    "2026-05-28,Nordlys,Salary of May,2100.00",
+  ].join("\n");
+  const choose = page.waitForEvent("filechooser");
+  await mine.getByRole("button", { name: "Statement file" }).click();
+  await (
+    await choose
+  ).setFiles({ name: "Everyday.csv", mimeType: "text/csv", buffer: Buffer.from(csv, "utf8") });
+  const file = page.getByRole("dialog", { name: "Read a statement" });
+  await expect(file.getByRole("heading", { name: "What Bragnan understood: 3 lines" })).toBeVisible();
+  await page.screenshot({ path: "e2e/.results/bank-file.png" });
+  await file.getByRole("button", { name: "Keep 3 lines" }).click();
+  await expect(file).toHaveCount(0);
+
+  await expect(mine.getByText("Everyday", { exact: true }).first()).toBeVisible();
+  const lines = mine.getByRole("list", { name: "Lines" }).getByRole("listitem");
+  await expect(lines).toHaveCount(3);
+  await page.screenshot({ path: "e2e/.results/bank-lines.png" });
+  await mine.getByRole("searchbox", { name: "A shop, a person, a word of the line" }).fill("cafe");
+  await expect(lines).toHaveCount(1);
+  await expect(lines).toContainText("Caf\u00e9 du Port");
+  await page.keyboard.press("Escape");
+  await expect(mine).toHaveCount(0);
+
+  await send(
+    'What went out in May? [[tool:read_bank {"what":"totals","from":"2026-05-01","to":"2026-05-31"}]]',
+  );
+  await did("Added up");
+  await page.goto("/account/bank");
+  await mine.getByRole("button", { name: "Remove", exact: true }).click();
+  await confirmWith("Remove");
+  await expect(mine.getByText("No bank yet", { exact: false })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(mine).toHaveCount(0);
+  await turn(false);
+});
+
 test("skills catalog: read one, install it, approve it, then publish one's own", async () => {
   test.skip(!process.env.REGISTRY_PACKAGE, "example apps were not built (no wasm32 toolchain)");
   await openMenuItem("Skills");
@@ -6719,6 +7186,149 @@ test("skills catalog: read one, install it, approve it, then publish one's own",
   await expect(dialog.getByRole("list", { name: "Versions sent to the catalog" })).toContainText("In review");
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("packs: see all that one holds, add it, take it away, make one and read one from a file", async () => {
+  await openMenuItem("Skills");
+  const dialog = page.getByRole("dialog").first();
+  await dialog.getByRole("radiogroup", { name: "Which skills to show" }).getByText("Packs").click();
+  const cards = dialog.getByTestId("pack");
+  await expect(cards).toHaveCount(6);
+  await page.screenshot({ path: "e2e/.results/packs-list.png" });
+  await cards.filter({ hasText: "Self-employed" }).getByRole("button").click();
+
+  // Everything it holds is there to read, and nothing is connected without being asked for.
+  await expect(dialog.getByRole("list", { name: "Instructions" })).toContainText("whether tax is included");
+  await expect(dialog.getByRole("checkbox", { name: /^Clockify/ })).not.toBeChecked();
+  const unanswered = dialog.getByRole("checkbox", { name: /^Clients who have not answered/ });
+  await expect(unanswered).toBeChecked();
+  await page.screenshot({ path: "e2e/.results/packs-page.png" });
+  const results = await (await still()).include('[role="dialog"]').analyze();
+  const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+  expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
+  await unanswered.uncheck();
+  await dialog.getByRole("button", { name: "Add 3 things" }).click();
+  await expect(page.getByText("Self-employed is added.")).toBeVisible();
+  await expect(dialog.getByRole("button", { name: "Let Bragnan ask me" })).toBeVisible();
+  // What was left out can still be added.
+  await expect(unanswered).not.toBeChecked();
+  await expect(dialog.getByRole("button", { name: "Add", exact: true })).toBeDisabled();
+
+  await dialog.getByRole("button", { name: "Take it away" }).click();
+  await page
+    .getByRole("dialog", { name: "Are you sure?" })
+    .getByRole("button", { name: "Take it away" })
+    .click();
+  await expect(page.getByText("It is taken away.")).toBeVisible();
+  await expect(cards).toHaveCount(6);
+
+  // One made from what the person has is a file, which says only what they chose.
+  await dialog.getByRole("button", { name: "Make a pack" }).click();
+  const form = page.getByRole("dialog", { name: "Make a pack" });
+  await form.getByRole("textbox", { name: "Name" }).fill("Friday");
+  await form.getByText("Choose", { exact: true }).click();
+  await page.getByRole("textbox", { name: "Search this list" }).fill("friday-review");
+  await page.getByRole("option", { name: /friday-review/ }).click();
+  await page.keyboard.press("Escape");
+  await page.screenshot({ path: "e2e/.results/packs-make.png" });
+  const download = page.waitForEvent("download");
+  await form.getByRole("button", { name: "Save the file" }).click();
+  const made = JSON.parse(await readFile((await (await download).path())!, "utf8")) as {
+    id: string;
+    skills: { skill: string }[];
+  };
+  expect(made.id).toBe("friday");
+  expect(made.skills[0]!.skill).toContain("name: friday-review");
+  await expect(form).toHaveCount(0);
+
+  // One of somebody else is shown whole, with what to be careful about, before anything is added.
+  const chooser = page.waitForEvent("filechooser");
+  await dialog.getByRole("button", { name: "Add from a file" }).click();
+  await (
+    await chooser
+  ).setFiles({
+    name: "garden.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(
+      JSON.stringify({
+        bragnan_pack: 1,
+        id: "garden",
+        name: "Garden",
+        author: "Zoé",
+        instructions: ["Give quantities of seeds in grams."],
+      }),
+    ),
+  });
+  await expect(dialog.getByText("Somebody else wrote this")).toBeVisible();
+  await expect(
+    dialog.getByRole("checkbox", { name: "Give quantities of seeds in grams." }),
+  ).not.toBeChecked();
+  await page.screenshot({ path: "e2e/.results/packs-file.png" });
+  await dialog.getByRole("button", { name: "All packs" }).click();
+  await expect(cards).toHaveCount(6);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("your own checks: start from a ready one, try it, see it refuse an action, turn it off and remove it", async () => {
+  const turn = async (on: boolean) => {
+    await page.goto("/admin/features");
+    const panel = page.getByRole("dialog", { name: "Administration" });
+    await panel.getByRole("searchbox", { name: "Search a feature" }).fill("your own checks");
+    const feature = panel.getByRole("listitem").first();
+    await feature.getByRole("switch").click({ force: true });
+    await expect(feature.getByRole("switch")).toBeChecked({ checked: on });
+    await page.keyboard.press("Escape");
+    await expect(panel).toHaveCount(0);
+  };
+  await turn(true);
+
+  await openAccount("My Bragnan");
+  await page.getByRole("tab", { name: "Permissions" }).click();
+  const card = page.getByRole("region", { name: "Your own checks" });
+  await card.scrollIntoViewIfNeeded();
+  await page.screenshot({ path: "e2e/.results/checks-start.png" });
+  await card.getByRole("button", { name: /^Words that stay here/ }).click();
+
+  // The program is there to change, and is tried before it counts.
+  const form = page.getByRole("dialog", { name: "Add a check" });
+  const program = form.getByRole("textbox", { name: "Program" });
+  await program.fill((await program.inputValue()).replace('!== "external"', '=== "read"'));
+  await form.getByRole("button", { name: "Try", exact: true }).click();
+  const tried = form.getByTestId("check-tried");
+  await expect(tried).toContainText("The action would be refused");
+  await expect(tried).toContainText("Project Falcon");
+  await tried.scrollIntoViewIfNeeded();
+  await page.screenshot({ path: "e2e/.results/checks-form.png" });
+  const results = await (await still()).include('[role="dialog"]').analyze();
+  const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+  expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
+  await form.getByRole("button", { name: "Save" }).click();
+  await expect(form).toHaveCount(0);
+  const row = card.getByTestId("own-check");
+  await expect(row).toContainText("Before the action · Every action");
+  await page.screenshot({ path: "e2e/.results/checks-list.png" });
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  // It holds an action that runs on its own otherwise.
+  await page.getByRole("button", { name: "New conversation" }).click();
+  await send('Note it. [[tool:create_task {"title":"Call about Project Falcon","user_requested":true}]]');
+  await did("Blocked: Words that stay here: Project Falcon");
+
+  await openAccount("My Bragnan");
+  await page.getByRole("tab", { name: "Permissions" }).click();
+  await row.getByRole("switch").click({ force: true });
+  await expect(row).toContainText("Off");
+  await row.getByRole("button", { name: /^Remove the check/ }).click();
+  await page
+    .getByRole("dialog", { name: /^Remove the check/ })
+    .getByRole("button", { name: "Delete" })
+    .click();
+  await expect(row).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await turn(false);
 });
 
 test("email: add an account checked against its servers, a draft, a send after approval, commands", async () => {
@@ -6822,6 +7432,107 @@ test("email: add an account checked against its servers, a draft, a send after a
     'Did I get an email saying hello? [[tool:mail_search {"account":"Work","subject":"Hello from e2e"}]]',
   );
   await did("1 message(s)");
+});
+
+test("calls: what Bragnan joined is listed with its notes, left after a question, and asked for by a link", async () => {
+  const turn = async (on: boolean) => {
+    await page.goto("/admin/features");
+    const panel = page.getByRole("dialog", { name: "Administration" });
+    await panel.getByRole("searchbox", { name: "Search a feature" }).fill("Notes of video calls");
+    const feature = panel.getByRole("listitem").first();
+    await feature.getByRole("switch").click({ force: true });
+    await expect(feature.getByRole("switch")).toBeChecked({ checked: on });
+    await page.keyboard.press("Escape");
+    await expect(panel).toHaveCount(0);
+  };
+  await turn(true);
+  // No browser goes to a call here: the list is stood in for, as the server would send it.
+  const at = (minutes: number) => new Date(Date.now() - minutes * 60_000).toISOString();
+  const call = (id: number, more: object) => ({
+    id: `00000000-0000-4000-8000-00000000000${id}`,
+    service: "meet",
+    host: "meet.google.com",
+    state: "over",
+    leaving: false,
+    why: "ended",
+    says: null,
+    seconds: 0,
+    unkept: false,
+    file_id: null,
+    run_id: "00000000-0000-4000-8000-0000000000aa",
+    notes_run_id: null,
+    began_at: null,
+    ended_at: null,
+    ...more,
+  });
+  const now = call(1, {
+    title: "Weekly of the garden team",
+    state: "in",
+    why: null,
+    created_at: at(14),
+    began_at: at(12),
+    seconds: 700,
+  });
+  let left = false;
+  await page.route("**/api/v1/attended-calls", (route) =>
+    route.fulfill({
+      json: {
+        on: true,
+        calls: [
+          { ...now, leaving: left },
+          call(2, {
+            title: "Budget of the spring fair",
+            service: "jitsi",
+            host: "meet.jit.si",
+            created_at: at(1500),
+            began_at: at(1498),
+            ended_at: at(1455),
+            seconds: 2580,
+            file_id: "00000000-0000-4000-8000-0000000000bb",
+            notes_run_id: "00000000-0000-4000-8000-0000000000cc",
+          }),
+          call(3, {
+            title: "Talk with the supplier",
+            service: "teams",
+            host: "teams.microsoft.com",
+            why: "not_let_in",
+            created_at: at(3000),
+            ended_at: at(2980),
+          }),
+        ],
+      },
+    }),
+  );
+  await page.route("**/api/v1/attended-calls/*/leave", (route) => {
+    left = true;
+    return route.fulfill({ status: 204 });
+  });
+  await page.goto("/calendar/calls");
+  const calendar = page.getByRole("dialog", { name: "Calendar" });
+  const calls = calendar.getByTestId("attended-call");
+  await expect(calls).toHaveCount(3);
+  await expect(calls.nth(0)).toContainText("In the call");
+  await expect(calls.nth(1).getByRole("button", { name: "The notes" })).toBeVisible();
+  await expect(calls.nth(2)).toContainText("Nobody let Bragnan in");
+  await page.screenshot({ path: "e2e/.results/calls.png" });
+
+  await calls.nth(0).getByRole("button", { name: "Leave the call" }).click();
+  await confirmWith("Leave the call", /^Leave the call/);
+  await expect(calls.nth(0)).toContainText("Leaving");
+  await expect(calls.nth(0).getByRole("button", { name: "Leave the call" })).toHaveCount(0);
+
+  // A link is asked for in the person's own words: they read them before they send them.
+  const ask = calendar.getByRole("button", { name: "Ask Bragnan to join" });
+  await expect(ask).toBeDisabled();
+  await calendar.getByLabel("Link of the call").fill("https://meet.jit.si/SpringFair");
+  await ask.click();
+  await expect(calendar).toHaveCount(0);
+  const words = page.getByRole("textbox", { name: "Message Bragnan" });
+  await expect(words).toHaveValue(/https:\/\/meet\.jit\.si\/SpringFair/);
+  await words.fill("");
+  await page.unroute("**/api/v1/attended-calls");
+  await page.unroute("**/api/v1/attended-calls/*/leave");
+  await turn(false);
 });
 
 test("calendars: an ICS link and a CalDAV account, their events in the calendar, an event written back", async () => {
@@ -7557,6 +8268,59 @@ test("mcp screen: a server shows its result in a page of its own, kept apart, th
   pageErrors.splice(0, pageErrors.length, ...pageErrors.filter((m) => !stopped.includes(m)));
 });
 
+test("agents outside: one is added by its card, and is asked something after a yes", async () => {
+  await page.goto("/admin/features");
+  const feature = page
+    .getByRole("dialog", { name: "Administration" })
+    .getByRole("listitem", { name: "Agents outside Bragnan" });
+  await page.getByRole("searchbox", { name: "Search a feature" }).fill("Agents outside Bragnan");
+  await feature.getByRole("switch").click({ force: true });
+  await expect(feature.getByRole("switch")).toBeChecked();
+  await page.keyboard.press("Escape");
+
+  await openAccount("My Bragnan");
+  await page.getByRole("tab", { name: "Other apps (MCP)" }).click();
+  const servers = page.getByRole("dialog").getByRole("region", { name: "MCP servers" });
+  await servers.getByRole("button", { name: "Add a server" }).click();
+  const add = page.getByRole("dialog", { name: "Add a server" });
+  await add.getByRole("radiogroup").getByText("Agent", { exact: true }).click();
+  await expect(add).toContainText("What your assistant sends to this agent leaves Bragnan");
+  await add.getByRole("textbox", { name: "Name" }).fill("Trips");
+  const base = `http://127.0.0.1:${process.env.MCP_OAUTH_PORT ?? "18092"}`;
+  await add.getByRole("textbox", { name: "Address of the agent" }).fill(`${base}/planner/agent-card.json`);
+  await page.screenshot({ path: "e2e/.results/outside-agent-add.png" });
+  await add.getByRole("button", { name: "Check and add" }).click();
+  const row = servers.getByRole("listitem").filter({ hasText: "Trips" }).first();
+  await expect(row).toContainText("Working");
+  await expect(row.getByText("Agent", { exact: true })).toBeVisible();
+  await row.scrollIntoViewIfNeeded();
+  await page.mouse.move(0, 0);
+  await page.screenshot({ path: "e2e/.results/outside-agent.png" });
+  const results = await (await still()).include('[role="dialog"]').analyze();
+  const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+  expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  // What it is told leaves Bragnan: it waits for a yes.
+  await send('How do I get to Lille? [[tool:mcp_trips_ask {"message":"From Lyon to Lille on Monday"}]]');
+  const ask = page.getByRole("button", { name: "Allow", exact: true });
+  await expect(ask).toBeVisible({ timeout: 30_000 });
+  await page.screenshot({ path: "e2e/.results/outside-agent-asks.png" });
+  await ask.click();
+  await did("Trips");
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
+
+  // The stories that follow do not find it.
+  await openAccount("My Bragnan");
+  await page.getByRole("tab", { name: "Other apps (MCP)" }).click();
+  await servers.getByRole("button", { name: "Remove Trips" }).click();
+  await confirmWith("Remove Trips");
+  await expect(servers.getByRole("button", { name: "Remove Trips" })).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
 test("mcp events: an automation starts from what happens in a connected service", async () => {
   await openMenuItem("Automations");
   const dialog = page.getByRole("dialog");
@@ -8285,6 +9049,8 @@ test("settings: sections, theme and language", async () => {
     "Email",
     "Calendars",
     "Contacts",
+    "Bank",
+    "Health data",
     "My addresses",
     "Chats",
     "My computers",

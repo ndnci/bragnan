@@ -200,6 +200,8 @@ export function Words({ content }: { content: Inline[] }) {
             <Words content={c.content} />
           </Text>
         );
+      case "note":
+        return c.label;
       default:
         return (
           <Text key={i} style={styles[c.kind]}>

@@ -124,7 +124,7 @@ Chatbox. O que tem é copiado para segurança antes, uma importação pode ser d
 é mantido, encriptado, até o eliminar. O [guia](docs/guide/import-from-another-assistant.md) diz como obter o ficheiro
 de cada um, e o que alguns deles deixam de fora.
 
-<!-- from aa566601c961 -->
+<!-- from e51644b03035 -->
 ## O que faz
 
 - **Memória que se vê.** O que aprende é arquivado em tópicos e projetos, com a origem.  
@@ -134,6 +134,10 @@ de cada um, e o que alguns deles deixam de fora.
 - **Objetivos que cumpre.** Diga o que tem de ser alcançado: trabalha turno após turno, verifica depois de cada um e avisa quando está feito ou quando precisa de si, dentro do seu orçamento.
 - **Tabelas próprias.** Candidaturas, potenciais clientes, stock, despesas: as colunas que escolhe, apresentadas como tabela, cartões, calendário ou gráfico. O assistente e as suas automações preenchem‑nas, contam nelas e nunca adicionam a mesma coisa duas vezes. Ficheiros CSV e Excel, e exportações do Notion e Airtable, entram.
 - **De uma gravação às suas notas.** Anexe uma reunião ou uma nota de voz: o que é dito é escrito com os seus momentos, depois resumido, com o que foi decidido e as tarefas a fazer.
+- **As notas de uma videochamada.** Dê o link de uma chamada Google Meet, Zoom, Teams ou Jitsi e aprove: um convidado que diz ser uma IA entra, ouve e faz as notas. Nenhum som é guardado. Experimental, e desligado de início.
+- **Vozes distinguidas.** As notas de uma gravação ou chamada podem dizer que voz fala, calculado no seu próprio servidor.
+- **Notas e ficheiros juntos.** As notas nomeiam-se umas às outras e têm comentários, e várias pessoas escrevem no mesmo ficheiro de um espaço partilhado ao mesmo tempo.
+- **O seu banco e a sua saúde, só de leitura.** Pergunte o que gastou ou como dormiu. O Bragnan não pode pagar nem mover dinheiro, e os dados de saúde não vão para nenhum modelo online a menos que o permita. Experimental, e desligado de início.
 - **Pergunte outra vez, e compare.** Altere uma mensagem que enviou e o Bragnan responde a partir daí, com a primeira versão guardada ao lado. Dê a mesma pergunta a vários modelos e leia as suas respostas lado a lado, com o custo de cada um.
 - **Um intérprete.** Duas pessoas que não partilham uma língua falam cada uma a sua: o Bragnan escreve-o e di-lo na outra, e não se lembra de nada.
 - **Fale como ao telefone.** Com um modelo em tempo real próprio, responde de imediato e para quando fala, e pode
@@ -145,17 +149,22 @@ de cada um, e o que alguns deles deixam de fora.
 - **Um cofre.** Logins, chaves de API, notas e códigos de uso único, encriptados com a chave da instância, usados pelo assistente através de um intermediário que nunca lhe mostra o segredo.
 - **Uma sandbox e um browser.** O código corre em contentores isolados; o browser também corre lá, e pode assumir o controlo a partir de uma vista em direto para iniciar sessão.
 - **Aplicações e MCP.** Aplicações WebAssembly assinadas com permissões e registos revistos, um SDK Rust, aplicações que o assistente escreve e testa para si, e servidores MCP sobre HTTP ou stdio.
+- **Packs.** Competências, automatizações e ligações para um propósito, adicionadas de uma vez: trabalho independente, estudos, procura de emprego. Escolha só o que quer, ou faça o seu próprio pack e dê-o a outros.
+- **Agentes que trabalham com os seus.** O seu assistente dá trabalho ao agente de programação do seu próprio computador, como Claude Code ou Codex, e pergunta aos agentes de outros que falam A2A. No seu editor de código, o Bragnan é um dos agentes. Desligado de início.
 - **Respostas que pode ver e usar.** Dispostas num cartão, com gráficos, tabelas, mapas e diagramas, e controlos deslizantes, formulários e opções que respondem com um toque. Uma peça, um robô ou um movimento simulado é mostrado em 3D, para rodar e reproduzir. Pergunte várias coisas ao mesmo tempo: cada tópico tem o seu cartão ao lado da esfera.
 - **Conhece‑se a si próprio.** Pergunte o que o Bragnan pode fazer: ele diz o que está pronto, o que está desligado e como obtê‑lo, e as suas respostas ligam para os ecrãs da aplicação. Os administradores mudam as definições perguntando.
 - **Aprende com o seu trabalho.** Após um pedido difícil, guarda o que funcionou como competência e corrige a competência que o levou ao erro. As alterações aplicam‑se por si ou aguardam por si, como escolhe, e qualquer texto anterior pode ser reposto.
+- **Mostre uma vez.** Partilhe uma janela, faça o trabalho e diga o que faz: o Bragnan cria uma competência disso. Experimental e desligado de início.
 - **Investigação aprofundada, dentro de um orçamento.** Procura na web e em artigos científicos, lê PDF e documentos de office, envia ajudantes em paralelo e reporta durante o processo; cada pedido pode ter o seu próprio orçamento e tempo, alterados enquanto decorre. Kits de ciência (dados, R, CAD, química, biologia…) fornecem à sua oficina as ferramentas de uma área.
 - **Funções e autonomia.** As funções dizem o que cada pessoa pode fazer e gastar; três modos, de cuidadoso a livre, definem o quanto o assistente pode fazer sem perguntar, e tudo permanece ajustável.
 - **Vigiado por uma segunda vista.** Onde age sem perguntar, cada ação importante é primeiro comparada com o seu pedido. Ordens escondidas em páginas e emails são retiradas, chaves e números de cartão nunca saem sem si, e os seus dados pessoais podem ser ocultados do serviço do seu modelo.
+- **As suas próprias verificações.** Pequenos programas seus correm antes ou depois de uma ação. Podem fazer com que o assistente pergunte, recuse ou oculte uma parte do que leu; nunca permitem mais.
 - **Em todo o lado onde está.** A aplicação web, uma aplicação para telemóvel, uma extensão de navegador e um comando para o seu
   terminal, emparelhados diretamente com a sua instância; o que partilha com ela de qualquer aplicação do seu telemóvel; 22 aplicações de chat, desde Telegram, WhatsApp, Signal, Slack, Teams e Matrix a IRC,
   XMPP, LINE, Zalo, Feishu e DingTalk; notificações em ntfy, Gotify, Pushover ou um webhook
   seu assinado; voz no navegador ou no servidor e ditado em qualquer programa do seu computador. Em 22 línguas, do inglês ao árabe,
   chinês e ucraniano.
+- **Nos seus grupos e no seu ecrã inicial.** Um grupo de uma aplicação de chat pode ser sobre um espaço partilhado, e os seus membros perguntam lá sobre os seus ficheiros e as suas tarefas. Widgets do telemóvel perguntam algo ao Bragnan e mostram o que espera.
 - **Construído para ser executado.** Um centro de saúde, estatísticas, métricas Prometheus, notificações de atualização assinadas, cópias de segurança encriptadas e restauros seguros.
 - **Em casa ou numa empresa.** Um servidor em casa é alcançado sem abrir uma porta. Uma equipa inicia sessão com OpenID Connect, SAML ou LDAP, e o seu diretório cria e fecha as contas. Programas e navegadores podem correr noutras máquinas suas, e o tempo e custo de cada pedido podem ir para Langfuse ou qualquer ferramenta OpenTelemetry.
 

@@ -903,6 +903,10 @@ pub const UNITS: &[Unit] = &[
         &[switch("BRAGNAN_FEATURE_PUBLIC_APPS", "off")],
     ),
     feature(
+        "feature_group_spaces",
+        &[switch("BRAGNAN_FEATURE_GROUP_SPACES", "off")],
+    ),
+    feature(
         "feature_morning_brief",
         &[switch("BRAGNAN_FEATURE_MORNING_BRIEF", "on")],
     ),
@@ -919,6 +923,14 @@ pub const UNITS: &[Unit] = &[
         &[switch("BRAGNAN_FEATURE_MEMORY_TIDY", "on")],
     ),
     feature("feature_contacts", &[switch("BRAGNAN_FEATURE_CONTACTS", "on")]),
+    feature(
+        "feature_bank_accounts",
+        &[switch("BRAGNAN_FEATURE_BANK_ACCOUNTS", "off")],
+    ),
+    feature(
+        "feature_health_data",
+        &[switch("BRAGNAN_FEATURE_HEALTH_DATA", "off")],
+    ),
     feature(
         "feature_edit_messages",
         &[switch("BRAGNAN_FEATURE_EDIT_MESSAGES", "on")],
@@ -950,6 +962,15 @@ pub const UNITS: &[Unit] = &[
     ),
     feature("feature_goals", &[switch("BRAGNAN_FEATURE_GOALS", "on")]),
     feature(
+        "feature_linked_notes",
+        &[switch("BRAGNAN_FEATURE_LINKED_NOTES", "on")],
+    ),
+    feature(
+        "feature_write_together",
+        &[switch("BRAGNAN_FEATURE_WRITE_TOGETHER", "on")],
+    ),
+    feature("feature_packs", &[switch("BRAGNAN_FEATURE_PACKS", "on")]),
+    feature(
         "feature_mcp_screens",
         &[switch("BRAGNAN_FEATURE_MCP_SCREENS", "on")],
     ),
@@ -967,6 +988,10 @@ pub const UNITS: &[Unit] = &[
         &[switch("BRAGNAN_FEATURE_PHONE_CALLS", "off")],
     ),
     feature(
+        "feature_join_calls",
+        &[switch("BRAGNAN_FEATURE_JOIN_CALLS", "off")],
+    ),
+    feature(
         "feature_recordings",
         &[switch("BRAGNAN_FEATURE_RECORDINGS", "on")],
     ),
@@ -975,8 +1000,24 @@ pub const UNITS: &[Unit] = &[
         &[switch("BRAGNAN_FEATURE_YOUR_BROWSER", "off")],
     ),
     feature(
+        "feature_coding_agents",
+        &[switch("BRAGNAN_FEATURE_CODING_AGENTS", "off")],
+    ),
+    feature(
+        "feature_demonstrations",
+        &[switch("BRAGNAN_FEATURE_DEMONSTRATIONS", "off")],
+    ),
+    feature(
+        "feature_outside_agents",
+        &[switch("BRAGNAN_FEATURE_OUTSIDE_AGENTS", "off")],
+    ),
+    feature(
         "feature_your_phone",
         &[switch("BRAGNAN_FEATURE_YOUR_PHONE", "on")],
+    ),
+    feature(
+        "feature_phone_widgets",
+        &[switch("BRAGNAN_FEATURE_PHONE_WIDGETS", "on")],
     ),
     feature(
         "feature_security_check",
@@ -985,6 +1026,10 @@ pub const UNITS: &[Unit] = &[
     feature(
         "feature_second_opinion",
         &[switch("BRAGNAN_FEATURE_SECOND_OPINION", "on")],
+    ),
+    feature(
+        "feature_own_checks",
+        &[switch("BRAGNAN_FEATURE_OWN_CHECKS", "off")],
     ),
     feature("feature_traps", &[switch("BRAGNAN_FEATURE_TRAPS", "on")]),
     feature(

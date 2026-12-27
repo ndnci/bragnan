@@ -48,6 +48,20 @@ pub struct Program {
     pub ask: Ask,
 }
 
+/// A coding agent that the person installed and signed in to by themselves (ADR-0213).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct CodingAgent {
+    /// As [`crate::agents::KNOWN`] calls it.
+    pub id: String,
+    /// The whole path of its program.
+    pub path: PathBuf,
+    /// It starts commands without a question for each one, while it works.
+    #[serde(default)]
+    pub commands: bool,
+    #[serde(default)]
+    pub ask: Ask,
+}
+
 /// A site of the web, for a browser (ADR-0169).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Site {
@@ -73,6 +87,9 @@ pub struct Rights {
     /// without a question ([`Ask::Never`] counts as the app).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub hands: Option<Ask>,
+    /// Coding agents that may be given work, in the folders that may be changed.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub agents: Vec<CodingAgent>,
     /// Sites of the web: only a browser has some, and it has nothing else.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub sites: Vec<Site>,
@@ -111,6 +128,10 @@ impl Rights {
         })
     }
 
+    pub fn agent(&self, id: &str) -> Option<&CodingAgent> {
+        self.agents.iter().find(|a| a.id == id)
+    }
+
     /// What the rights say of an order, before anything is touched.
     pub fn decide(&self, order: &Order) -> Decision {
         let mut asks = Vec::new();
@@ -123,6 +144,12 @@ impl Rights {
         if let What::Run { program, .. } = &order.what {
             match self.programs.iter().find(|p| p.path == *program) {
                 Some(p) => asks.push(p.ask),
+                None => return Decision::Refused,
+            }
+        }
+        if let What::Code { agent, .. } = &order.what {
+            match self.agent(agent) {
+                Some(a) => asks.push(a.ask),
                 None => return Decision::Refused,
             }
         }
@@ -190,6 +217,12 @@ mod tests {
             }],
             screen: Some(ask),
             hands: Some(ask),
+            agents: vec![CodingAgent {
+                id: "claude".into(),
+                path: "/usr/bin/claude-agent-acp".into(),
+                commands: false,
+                ask,
+            }],
             sites: vec![],
         }
     }
@@ -221,6 +254,31 @@ mod tests {
                 name: "Send".into(),
             },
         }
+    }
+
+    #[test]
+    fn a_coding_agent_needs_its_own_right_and_a_folder_to_change() {
+        let code = |agent: &str, folder: &str| {
+            order(What::Code {
+                agent: agent.into(),
+                folder: folder.into(),
+                task: "Add a page.".into(),
+            })
+        };
+        let r = rights(Ask::Never);
+        assert_eq!(r.decide(&code("claude", "/home/ada/work/site")), Decision::Go);
+        assert_eq!(r.decide(&code("codex", "/home/ada/work/site")), Decision::Refused);
+        assert_eq!(
+            r.decide(&code("claude", "/home/ada")),
+            Decision::Refused,
+            "only read"
+        );
+        let mut outside = code("claude", "/home/ada/work/site");
+        outside.outside = true;
+        assert_eq!(r.decide(&outside), Decision::Unapproved);
+        let work = code("claude", "/home/ada/work");
+        assert_eq!(rights(Ask::App).decide(&work), Decision::Unapproved);
+        assert_eq!(rights(Ask::Here).decide(&work), Decision::AskHere);
     }
 
     #[test]

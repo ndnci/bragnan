@@ -48,6 +48,10 @@ fn why(a: &Value) -> Option<String> {
             format!("A second look found that it may not be what you asked: {why}")
         }
         ("second_opinion", None) => "Nothing could check that this is what you asked.".into(),
+        ("own_check", Some(why)) => format!("A check asks you: {why}"),
+        ("own_check_failed", Some(name)) => {
+            format!("The check “{name}” did not work, so you decide.")
+        }
         _ => return None,
     })
 }
@@ -328,11 +332,11 @@ pub fn whole_blocks(text: &str) -> usize {
 
 /// The answer, printed block by block.
 #[derive(Default)]
-struct Printed(String);
+pub struct Printed(String);
 
 impl Printed {
     /// What of `text` is not printed yet; all of it when what was printed changed since.
-    fn rest<'a>(&mut self, text: &'a str, done: bool) -> (&'a str, bool) {
+    pub fn rest<'a>(&mut self, text: &'a str, done: bool) -> (&'a str, bool) {
         let upto = if done { text.len() } else { whole_blocks(text) };
         let (from, again) = if text.starts_with(&self.0) {
             (self.0.len(), false)
@@ -350,13 +354,13 @@ impl Printed {
 }
 
 /// What comes before the first view that reads an API: it has its data once the answer is whole.
-fn before_live(text: &str) -> &str {
+pub fn before_live(text: &str) -> &str {
     live::all(text).first().map_or(text, |l| &text[..l.range.start])
 }
 
 /// What the live views of an answer show now (ADR-0138), each asked once. One the person has to allow, or
 /// whose API does not answer, is left for the app, which says why.
-async fn readings(client: &mut Client, id: &str, text: &str) -> Vec<(live::Live, Value)> {
+pub async fn readings(client: &mut Client, id: &str, text: &str) -> Vec<(live::Live, Value)> {
     let mut read = Vec::new();
     for view in live::all(text) {
         let asked = json!({ "name": view.name, "body": view.body.to_string(), "why": "opened" });
@@ -627,7 +631,7 @@ pub async fn decide_all(client: &mut Client, mut waiting: Vec<Approval>, ink: In
 }
 
 /// What it is about, without the name of the action, which is above it already.
-fn what(a: &Approval) -> &str {
+pub fn what(a: &Approval) -> &str {
     match a.summary.strip_prefix(a.title.as_str()) {
         Some("") => "",
         Some(rest) => rest.strip_prefix(':').map_or(a.summary.as_str(), str::trim),

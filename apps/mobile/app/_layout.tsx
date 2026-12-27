@@ -15,6 +15,8 @@ import { I18n } from "@/i18n";
 import { LeaveDemo } from "@/ui/Demo";
 import { INTER } from "@/ui/fonts";
 import { useTheme } from "@/ui/theme";
+import { GlanceKeeper } from "@/glance/GlanceKeeper";
+import { HealthSender } from "@/health/HealthSender";
 import { WakeWatcher } from "@/ui/wake/WakeWatcher";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -111,14 +113,19 @@ function Navigation() {
           <Stack.Screen name="layouts" options={{ title: t("shared.layout.label") }} />
           <Stack.Screen name="interpreter" options={{ title: t("shared.interpreter.title") }} />
           <Stack.Screen name="import" options={{ title: t("shared.imports.tab") }} />
+          <Stack.Screen name="health" options={{ title: t("shared.health.title") }} />
+          <Stack.Screen name="outside" options={{ title: t("outside.title") }} />
           <Stack.Screen name="ways-out" options={{ title: t("shared.waysOut.title") }} />
           <Stack.Screen name="file/[id]" options={{ title: "" }} />
+          <Stack.Screen name="file/notes/[id]" options={{ title: "" }} />
           <Stack.Screen name="answer/[id]" options={{ title: "" }} />
           <Stack.Screen name="subject/[id]" options={{ title: t("inbox.notifications") }} />
         </Stack.Protected>
       </Stack>
       {instance && <Live />}
       {instance && !demo && <WakeWatcher />}
+      {instance && !demo && <HealthSender />}
+      {instance && !demo && <GlanceKeeper />}
     </>
   );
 }

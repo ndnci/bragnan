@@ -8,6 +8,8 @@ import { useTranslations } from "use-intl";
 import { SUPPORT } from "@bragnan/client/support";
 import { unwrap } from "@bragnan/sdk";
 import { disablePush, enablePush, type PushState } from "@/native";
+import { glance } from "@/glance";
+import { useGlanceOffered } from "@/glance/GlanceKeeper";
 import { useLayout } from "@/layout";
 import { choose, useChoices } from "@/phone";
 import { useApi, useApp } from "@/state";
@@ -32,6 +34,9 @@ export default function Settings() {
   const choices = useChoices();
   const home = useLayout();
   const tl = useTranslations("shared.layout");
+  const th = useTranslations("shared.health");
+  const to = useTranslations("outside");
+  const offered = useGlanceOffered();
   const { instance, instances, session, demo } = app;
   const leaveDemo = useLeaveDemo();
   const [push, setPush] = useState<PushState>();
@@ -39,6 +44,11 @@ export default function Settings() {
   const channels = useQuery({
     queryKey: ["settings", instance?.id, "notifications"],
     queryFn: () => unwrap(api.GET("/api/v1/notifications/settings")),
+  });
+  const health = useQuery({
+    queryKey: ["health", instance?.id, "overview"],
+    queryFn: () => unwrap(api.GET("/api/v1/health-data")),
+    enabled: !demo,
   });
   const togglePush = useMutation({
     mutationFn: async (on: boolean): Promise<PushState> => {
@@ -147,6 +157,22 @@ export default function Settings() {
 
       <VoiceSettings />
       <WakeSettings />
+
+      {!demo && health.data?.on && (
+        <>
+          <Title>{th("title")}</Title>
+          <Note>{t("health")}</Note>
+          <Button kind="plain" label={t("healthOpen")} onPress={() => router.push("/health")} />
+        </>
+      )}
+
+      {!demo && glance && offered && (
+        <>
+          <Title>{to("title")}</Title>
+          <Note>{to("about")}</Note>
+          <Button kind="plain" label={to("open")} onPress={() => router.push("/outside")} />
+        </>
+      )}
 
       {!demo && <Computers />}
 

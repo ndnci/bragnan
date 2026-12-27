@@ -2786,6 +2786,16 @@ export function useDeleteNotification() {
   });
 }
 
+/** Whether one thing that waits for the person is said again (ADR-0224). */
+export function useRemindNotification() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, on }: { id: string; on: boolean }) =>
+      unwrap(api.POST("/api/v1/notifications/{id}/reminders", { params: { path: { id } }, body: { on } })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: inboxKeys.all }),
+  });
+}
+
 // ── Subjects and reminders (ADR-0068) ─────────────────────────────────────────
 
 export type Subject = Schemas["Subject"];
@@ -3363,6 +3373,9 @@ export const fileKeys = {
   usage: ["files", "usage"] as const,
   versions: (id: string) => ["files", "versions", id] as const,
   links: (id: string) => ["files", "links", id] as const,
+  notes: (id: string) => ["files", "notes", id] as const,
+  everyComment: ["files", "comments"] as const,
+  comments: (id: string) => ["files", "comments", id] as const,
   backends: ["storage-backends"] as const,
   rules: (ws?: string) => ["files", "rules", ws ?? ""] as const,
   sorting: (ws?: string) => ["files", "sorting", ws ?? ""] as const,
@@ -3377,11 +3390,13 @@ export function fileContentUrl(id: string, opts: { version?: number; download?: 
   return `/api/v1/files/${id}/content${s ? `?${s}` : ""}`;
 }
 
+export const filesQuery = (q: FileQuery) => ({
+  queryKey: fileKeys.list(q),
+  queryFn: () => unwrap(api.GET("/api/v1/files", { params: { query: q } })),
+});
+
 export function useFiles(q: FileQuery) {
-  return useQuery({
-    queryKey: fileKeys.list(q),
-    queryFn: () => unwrap(api.GET("/api/v1/files", { params: { query: q } })),
-  });
+  return useQuery(filesQuery(q));
 }
 
 export function useFile(id: string | null) {
@@ -3523,6 +3538,60 @@ export function useCreateFileLink() {
 export function useRevokeFileLink() {
   return useFilesMutation((id: string) =>
     unwrap(api.DELETE("/api/v1/files/links/{id}", { params: { path: { id } } })),
+  );
+}
+
+/** What a note names, and what names it (ADR-0218). */
+export function useNoteLinks(id: string, enabled: boolean) {
+  return useQuery({
+    queryKey: fileKeys.notes(id),
+    enabled,
+    queryFn: () => unwrap(api.GET("/api/v1/files/{id}/notes", { params: { path: { id } } })),
+  });
+}
+
+/** Where a name written in a file leads: null when no file has it. */
+export async function followNote(id: string, name: string) {
+  const to = await unwrap(
+    api.GET("/api/v1/files/{id}/notes/follow", { params: { path: { id }, query: { name } } }),
+  );
+  return to.file ?? null;
+}
+
+export type FileComment = Schemas["FileComment"];
+
+export function useFileComments(id: string, enabled: boolean) {
+  return useQuery({
+    queryKey: fileKeys.comments(id),
+    enabled,
+    refetchInterval: LIVE_REREAD_MS,
+    queryFn: () => unwrap(api.GET("/api/v1/files/{id}/comments", { params: { path: { id } } })),
+  });
+}
+
+function useCommentMutation<A, R>(file: string, fn: (a: A) => Promise<R>) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: fn,
+    onSettled: () => qc.invalidateQueries({ queryKey: fileKeys.comments(file) }),
+  });
+}
+
+export function useAddComment(file: string) {
+  return useCommentMutation(file, (body: Schemas["NewFileComment"]) =>
+    unwrap(api.POST("/api/v1/files/{id}/comments", { params: { path: { id: file } }, body })),
+  );
+}
+
+export function useChangeComment(file: string) {
+  return useCommentMutation(file, ({ id, ...body }: { id: string } & Schemas["FileCommentPatch"]) =>
+    unwrap(api.PATCH("/api/v1/files/comments/{id}", { params: { path: { id } }, body })),
+  );
+}
+
+export function useDeleteComment(file: string) {
+  return useCommentMutation(file, (id: string) =>
+    unwrap(api.DELETE("/api/v1/files/comments/{id}", { params: { path: { id } } })),
   );
 }
 
@@ -5222,7 +5291,7 @@ export function useDeleteChatLink() {
 }
 
 export function useUpdateChatGroup() {
-  return useChatsMutation(({ id, ...body }: { id: string; every_message: boolean }) =>
+  return useChatsMutation(({ id, ...body }: { id: string } & Schemas["ChatGroupUpdate"]) =>
     unwrap(api.PATCH("/api/v1/chats/groups/{id}", { params: { path: { id } }, body })),
   );
 }
@@ -5363,6 +5432,58 @@ export function useCheckWayOut() {
   return useWaysOutMutation((id: string) =>
     unwrap(api.POST("/api/v1/ways-out/{id}/check", { params: { path: { id } } })),
   );
+}
+
+// The checks people write (ADR-0212)
+
+export type OwnCheck = Schemas["OwnCheck"];
+export type OwnCheckInput = Schemas["OwnCheckInput"];
+export type OwnCheckTrial = Schemas["OwnCheckTrial"];
+
+const checksKey = ["checks"] as const;
+
+/** The person's own, then those of the instance; `on` says whether they run here. */
+export function useOwnChecks() {
+  return useQuery({ queryKey: checksKey, queryFn: () => unwrap(api.GET("/api/v1/checks")) });
+}
+
+function useChecksMutation<T, R>(fn: (v: T) => Promise<R>) {
+  const qc = useQueryClient();
+  return useMutation({ mutationFn: fn, onSuccess: () => qc.invalidateQueries({ queryKey: checksKey }) });
+}
+
+export function useAddOwnCheck() {
+  return useChecksMutation((body: OwnCheckInput) => unwrap(api.POST("/api/v1/checks", { body })));
+}
+
+export function useChangeOwnCheck() {
+  return useChecksMutation((c: { id: string; body: OwnCheckInput }) =>
+    unwrap(api.PUT("/api/v1/checks/{id}", { params: { path: { id: c.id } }, body: c.body })),
+  );
+}
+
+export function useEnableOwnCheck() {
+  return useChecksMutation((c: { id: string; enabled: boolean }) =>
+    unwrap(
+      api.PUT("/api/v1/checks/{id}/enabled", {
+        params: { path: { id: c.id } },
+        body: { enabled: c.enabled },
+      }),
+    ),
+  );
+}
+
+export function useDeleteOwnCheck() {
+  return useChecksMutation((id: string) =>
+    unwrap(api.DELETE("/api/v1/checks/{id}", { params: { path: { id } } })),
+  );
+}
+
+/** Runs a program on an action that is only imagined. */
+export function useTryOwnCheck() {
+  return useMutation({
+    mutationFn: (body: OwnCheckTrial) => unwrap(api.POST("/api/v1/checks/try", { body })),
+  });
 }
 
 // The workshop (ADR-0090)
@@ -6003,6 +6124,105 @@ export function useDeleteGoal() {
   );
 }
 
+// Calls the assistant joins (ADR-0222).
+
+export type AttendedCall = Schemas["AttendedCall"];
+
+const attendedKey = ["attended-calls"] as const;
+
+/** The calls the assistant joined; followed while it is in one. */
+export function useAttendedCalls() {
+  return useQuery({
+    queryKey: attendedKey,
+    queryFn: () => unwrap(api.GET("/api/v1/attended-calls")),
+    refetchInterval: (q) => (q.state.data?.calls.some((c) => c.state !== "over") ? 4_000 : false),
+  });
+}
+
+function useAttendedMutation(fn: (id: string) => Promise<unknown>) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: fn,
+    onSuccess: () => void qc.invalidateQueries({ queryKey: attendedKey }),
+  });
+}
+
+export function useLeaveCall() {
+  return useAttendedMutation((id) =>
+    unwrap(api.POST("/api/v1/attended-calls/{id}/leave", { params: { path: { id } } })),
+  );
+}
+
+/** Its words go to Files once more: there was no room for them. */
+export function useKeepCall() {
+  return useAttendedMutation((id) =>
+    unwrap(api.POST("/api/v1/attended-calls/{id}/keep", { params: { path: { id } } })),
+  );
+}
+
+export function useForgetCall() {
+  return useAttendedMutation((id) =>
+    unwrap(api.DELETE("/api/v1/attended-calls/{id}", { params: { path: { id } } })),
+  );
+}
+
+// Packs (ADR-0211): skills, automations, connections and instructions that go together.
+
+export type PackView = Schemas["PackView"];
+export type PackItem = Schemas["PackItem"];
+export type PackPart = Schemas["PackPart"];
+/** The file of a pack, as it was read: the server says whether it is one. */
+export type PackFile = Schemas["Pack"];
+
+const packsKey = ["packs"] as const;
+
+export function usePacks() {
+  return useQuery({ queryKey: packsKey, queryFn: () => unwrap(api.GET("/api/v1/packs")) });
+}
+
+/** What a file holds: nothing is added yet. */
+export function useReadPack() {
+  return useMutation({
+    mutationFn: (body: PackFile) => unwrap(api.POST("/api/v1/packs/read", { body })),
+  });
+}
+
+/** What a pack brought shows at once where it now is. */
+function usePackMutation<T, R>(fn: (v: T) => Promise<R>) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: fn,
+    onSuccess: () => {
+      for (const key of ["packs", "skills", "automations", "apis", "memory"])
+        void qc.invalidateQueries({ queryKey: [key] });
+    },
+  });
+}
+
+export function useAddPack() {
+  return usePackMutation((body: Schemas["PackChoice"]) => unwrap(api.POST("/api/v1/packs", { body })));
+}
+
+export function useRemovePack() {
+  return usePackMutation((id: string) =>
+    unwrap(api.DELETE("/api/v1/packs/{id}", { params: { path: { id } } })),
+  );
+}
+
+/** What the person has that could go in a pack; asked when they make one. */
+export function usePackParts() {
+  return useQuery({
+    queryKey: [...packsKey, "parts"],
+    queryFn: () => unwrap(api.GET("/api/v1/packs/parts")),
+  });
+}
+
+export function useMakePack() {
+  return useMutation({
+    mutationFn: (body: Schemas["NewPack"]) => unwrap(api.POST("/api/v1/packs/make", { body })),
+  });
+}
+
 // Contacts (ADR-0192): the address books of a person, read only.
 
 export type ContactAccount = Schemas["ContactAccount"];
@@ -6090,6 +6310,198 @@ export function useStartContactsOAuth() {
     mutationFn: (body: { provider: "google" | "microsoft"; label?: string; account_id?: string | null }) =>
       unwrap(api.POST("/api/v1/contacts/accounts/oauth", { body: { label: "", ...body } })),
   });
+}
+
+// Bank accounts (ADR-0216): what people's banks say of their accounts, read only.
+
+export type BankSource = Schemas["BankSource"];
+export type BankAccount = Schemas["BankAccount"];
+export type BankLine = Schemas["BankLine"];
+export type Statement = Schemas["Statement"];
+export type StatementColumns = Schemas["StatementColumns"];
+
+/** Which lines: words, an account, a way, days. */
+export interface BankFilter {
+  q: string;
+  account: string | null;
+  way: "out" | "in" | null;
+  from: string;
+  to: string;
+}
+
+const bankKeys = {
+  all: ["bank"] as const,
+  overview: ["bank", "overview"] as const,
+  lines: (f: BankFilter) => ["bank", "lines", f] as const,
+  banks: (country: string) => ["bank-choices", country] as const,
+};
+
+/** The banks and their accounts, looked at again while one of them is being read. */
+export function useBank() {
+  return useQuery({
+    queryKey: bankKeys.overview,
+    queryFn: () => unwrap(api.GET("/api/v1/bank")),
+    refetchInterval: (q) => (q.state.data?.sources.some((s) => s.reading) ? 3000 : false),
+  });
+}
+
+const healthKeys = { all: ["health-data"] as const };
+
+/** What the person's phones sent, and who may read it (ADR-0217). */
+export function useHealthData() {
+  return useQuery({
+    queryKey: [...healthKeys.all, "overview"],
+    queryFn: () => unwrap(api.GET("/api/v1/health-data")),
+  });
+}
+
+export function useHealthDays(from: string, to: string) {
+  return useQuery({
+    queryKey: [...healthKeys.all, "days", from, to],
+    queryFn: () => unwrap(api.GET("/api/v1/health-data/days", { params: { query: { from, to } } })),
+  });
+}
+
+export function useDeleteHealthData() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => unwrap(api.DELETE("/api/v1/health-data")),
+    onSuccess: () => void qc.invalidateQueries({ queryKey: healthKeys.all }),
+  });
+}
+
+export function useBankLines(f: BankFilter) {
+  return useInfiniteQuery({
+    queryKey: bankKeys.lines(f),
+    initialPageParam: 0,
+    queryFn: ({ pageParam }) =>
+      unwrap(
+        api.GET("/api/v1/bank/lines", {
+          params: {
+            query: {
+              q: f.q,
+              account: f.account ?? undefined,
+              way: f.way ?? undefined,
+              from: f.from || undefined,
+              to: f.to || undefined,
+              skip: pageParam,
+            },
+          },
+        }),
+      ),
+    getNextPageParam: (last, pages) =>
+      last.more ? pages.reduce((n, p) => n + p.lines.length, 0) : undefined,
+    placeholderData: (previous) => previous,
+  });
+}
+
+/** The banks of a country, asked for once a country is chosen. */
+export function useBankChoices(country: string) {
+  return useQuery({
+    queryKey: bankKeys.banks(country),
+    queryFn: () => unwrap(api.GET("/api/v1/bank/banks", { params: { query: { country } } })),
+    enabled: country !== "",
+    staleTime: 60 * 60 * 1000,
+    retry: false,
+  });
+}
+
+function useBankMutation<T, R>(fn: (v: T) => Promise<R>) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: fn,
+    onSuccess: () => void qc.invalidateQueries({ queryKey: bankKeys.all }),
+  });
+}
+
+export function useConnectSimplefin() {
+  return useBankMutation((b: { token: string; label: string; source_id?: string }) =>
+    unwrap(api.POST("/api/v1/bank/simplefin", { body: { ...b, source_id: b.source_id ?? null } })),
+  );
+}
+
+export function useSaveBankKey() {
+  return useBankMutation((body: Schemas["NewBankKey"]) => unwrap(api.PUT("/api/v1/bank/key", { body })));
+}
+
+export function useForgetBankKey() {
+  return useBankMutation(() => unwrap(api.DELETE("/api/v1/bank/key")));
+}
+
+/** Asks a bank for its permission; the browser then goes there. */
+export function useConnectBank() {
+  return useMutation({
+    mutationFn: (b: { bank?: string; country?: string; source_id?: string; language: string }) =>
+      unwrap(
+        api.POST("/api/v1/bank/connect", {
+          body: {
+            bank: b.bank ?? "",
+            country: b.country ?? "",
+            label: "",
+            source_id: b.source_id ?? null,
+            language: b.language,
+          },
+        }),
+      ),
+  });
+}
+
+const statement = (file: File) => ({
+  body: file as unknown as number[],
+  bodySerializer: (b: unknown) => b as BodyInit,
+  headers: { "content-type": "application/octet-stream" },
+});
+
+/** What a statement says, without keeping it. */
+export function useLookAtStatement() {
+  return useMutation({
+    mutationFn: ({ file, columns }: { file: File; columns?: StatementColumns }) =>
+      unwrap(
+        api.POST("/api/v1/bank/file/look", {
+          params: { query: { columns: columns ? JSON.stringify(columns) : undefined } },
+          ...statement(file),
+        }),
+      ),
+  });
+}
+
+export function useImportStatement() {
+  return useBankMutation(
+    (b: { file: File; label: string; source_id?: string; columns?: StatementColumns; currency?: string }) =>
+      unwrap(
+        api.POST("/api/v1/bank/file", {
+          params: {
+            query: {
+              label: b.label,
+              source_id: b.source_id,
+              columns: b.columns ? JSON.stringify(b.columns) : undefined,
+              currency: b.currency,
+            },
+          },
+          ...statement(b.file),
+        }),
+      ),
+  );
+}
+
+export function useRenameBankSource() {
+  return useBankMutation((b: { id: string; label: string }) =>
+    unwrap(
+      api.PATCH("/api/v1/bank/sources/{id}", { params: { path: { id: b.id } }, body: { label: b.label } }),
+    ),
+  );
+}
+
+export function useSyncBankSource() {
+  return useBankMutation((id: string) =>
+    unwrap(api.POST("/api/v1/bank/sources/{id}/sync", { params: { path: { id } } })),
+  );
+}
+
+export function useRemoveBankSource() {
+  return useBankMutation((id: string) =>
+    unwrap(api.DELETE("/api/v1/bank/sources/{id}", { params: { path: { id } } })),
+  );
 }
 
 /** Leaves for a service's sign-in page (same tab: it comes back to the app). */

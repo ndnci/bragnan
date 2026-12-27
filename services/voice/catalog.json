@@ -56,6 +56,30 @@
       ]
     },
     {
+      "id": "voices-apart",
+      "kind": "who",
+      "name": "pyannote 3.0, WeSpeaker CAM++",
+      "languages": ["multi"],
+      "license": "MIT, CC BY 4.0",
+      "source": "https://huggingface.co/csukuangfj/sherpa-onnx-pyannote-segmentation-3-0",
+      "ram_mb": 400,
+      "cores": 1,
+      "files": [
+        {
+          "name": "segments.onnx",
+          "url": "https://huggingface.co/csukuangfj/sherpa-onnx-pyannote-segmentation-3-0/resolve/9403a6902bb58e3d5ae8c7e77c3422de279db2e0/model.onnx",
+          "sha256": "220ad67ca923bef2fa91f2390c786097bf305bceb5e261d4af67b38e938e1079",
+          "size": 5992913
+        },
+        {
+          "name": "voices.onnx",
+          "url": "https://huggingface.co/csukuangfj/speaker-embedding-models/resolve/7829dca2f727a909e19d85983779c16db91a8f98/wespeaker_en_voxceleb_CAM%2B%2B_LM.onnx",
+          "sha256": "0be5daa2973ccf935ff75016ac908e78a2b8bba6b0d92a4d51474a6f4e767704",
+          "size": 29281678
+        }
+      ]
+    },
+    {
       "id": "piper-en_US-kristin-medium",
       "kind": "tts",
       "name": "Kristin",

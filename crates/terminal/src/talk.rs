@@ -172,7 +172,7 @@ async fn model(client: &mut Client, said: &str) -> Result<Value> {
 }
 
 /// Sends a message; the ids of its request and of its conversation.
-async fn say(
+pub async fn say(
     client: &mut Client,
     message: &str,
     with: &With,

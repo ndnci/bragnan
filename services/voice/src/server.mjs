@@ -54,10 +54,10 @@ function sameToken(a, b) {
 
 /**
  * The request handler.
- * @param {{ token: string, store: Store, engines: Pick<Engines, "transcribe" | "speak" | "benchmark" | "unload" | "loadedModel" | "busy"> }} deps
+ * @param {{ token: string, store: Store, engines: Pick<Engines, "transcribe" | "whoSaid" | "voices" | "speak" | "benchmark" | "unload" | "loadedModel" | "busy"> }} deps
  */
 export function handler({ token, store, engines }) {
-  /** @param {string} id @param {"stt" | "tts"} kind */
+  /** @param {string} id @param {"stt" | "tts" | "who"} kind */
   async function installedModel(id, kind) {
     const m = store.model(id);
     if (!m || m.kind !== kind) throw new HttpError(404, "This model is not in the catalog.");
@@ -112,6 +112,8 @@ export function handler({ token, store, engines }) {
       if (req.method === "POST" && parts[3] === "benchmark" && parts.length === 4) {
         const m = store.model(id);
         if (!m) throw new HttpError(404, "This model is not in the catalog.");
+        // How long it takes depends on how many people speak: a sound made for the measure says nothing of it.
+        if (m.kind === "who") throw new HttpError(422, "This model is not measured.");
         await installedModel(id, m.kind);
         return json(res, 200, await engines.benchmark(id, m.kind));
       }
@@ -123,7 +125,19 @@ export function handler({ token, store, engines }) {
       if (language !== null && !/^[a-z]{2}$/.test(language)) throw new HttpError(422, "Unknown language.");
       const audio = await readBody(req, MAX_AUDIO);
       if (audio.length === 0) throw new HttpError(422, "The recording is empty.");
+      const voices = url.searchParams.get("voices");
+      if (voices !== null) {
+        await installedModel(voices, "who");
+        return json(res, 200, await engines.whoSaid(model, voices, audio, language));
+      }
       return json(res, 200, { text: await engines.transcribe(model, audio, language) });
+    }
+    if (req.method === "POST" && url.pathname === "/v1/voices") {
+      const model = url.searchParams.get("model") ?? "";
+      await installedModel(model, "who");
+      const audio = await readBody(req, MAX_AUDIO);
+      if (audio.length === 0) throw new HttpError(422, "The recording is empty.");
+      return json(res, 200, await engines.voices(model, audio));
     }
     if (req.method === "POST" && url.pathname === "/v1/speak") {
       let body;
@@ -187,6 +201,7 @@ async function main() {
     ffmpeg: process.env.VOICE_FFMPEG,
     whisper: process.env.VOICE_WHISPER,
     piper: process.env.VOICE_PIPER,
+    sherpa: process.env.VOICE_SHERPA,
     idleMs: Number(process.env.VOICE_IDLE_SECONDS ?? 300) * 1000,
     threads: process.env.VOICE_THREADS ? Number(process.env.VOICE_THREADS) : undefined,
     running: Number(process.env.VOICE_MAX_JOBS ?? 1),

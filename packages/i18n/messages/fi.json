@@ -334,6 +334,8 @@
       "server": "Palvelin",
       "calendars": "Kalenterit",
       "contacts": "Yhteystiedot",
+      "bank": "Pankki",
+      "healthData": "Terveystiedot",
       "drives": "Pilvitallennustilat",
       "members": "Jäsenet",
       "subscription": "Tilaus",
@@ -1629,6 +1631,7 @@
       "other_workspace": "Se kuuluu toiseen työtilaan.",
       "other_server": "Tämä on toisella palvelimella kuin se, jota tämä palvelin käyttää.",
       "unknown": "Ei löydy tai ei ole jaettu kanssasi.",
+      "manager_only": "Vain tämän tilan omistaja tai ylläpitäjä voi tehdä tämän.",
       "past": "Tämä aika on jo mennyt.",
       "too_far": "Tämä on liian kaukana tulevaisuudessa.",
       "read_only": "Tätä ei voi muuttaa.",
@@ -1876,7 +1879,25 @@
       "not_a_machine": "Tämä ei ole koneen koodi. Kopioi se kokonaisuudessaan bgm_-merkistä loppuun.",
       "machine_known": "Tämä kone on jo listassa.",
       "machine_refused": "Kone ei enää hyväksy tätä koodia: sinne on luotu uusi. Liitä se.",
-      "machine_silent": "Kone ei vastaa osoitteessaan. Tarkista, että se on päällä ja että sen palomuuri päästää tämän palvelimen läpi."
+      "machine_silent": "Kone ei vastaa osoitteessaan. Tarkista, että se on päällä ja että sen palomuuri päästää tämän palvelimen läpi.",
+      "hidden_text": "Se sisältää merkkejä, joita kukaan ei näe, ja ne voivat piilottaa käskyjä. Pyydä puhdas versio.",
+      "not_a_pack": "Tämä tiedosto ei ole Bragnan-paketti.",
+      "newer_format": "Tämä tiedosto on tehty uudemmalle Bragnan-versiolle. Päivitä Bragnan ensin.",
+      "empty_pack": "Tässä paketissa ei ole mitään.",
+      "not_shareable": "Siinä on jotain, joka kuuluu vain yhdelle henkilölle: ohjelma, päivämäärä, lista tai oma osoite.",
+      "does_not_start": "Tämä ohjelma ei käynnisty: etsi siitä virhettä tai paina Yritä nähdäksesi, mitä se sanoo.",
+      "no_function": "Tämä ohjelma tarvitsee funktion nimeltä before tai after.",
+      "not_agent": "Tästä osoitteesta ei löytynyt agenttia.",
+      "agent_version": "Tämä agentti ei puhu A2A:n versiota 1 tavalla, jonka Bragnan tuntee.",
+      "elsewhere": "Tämä agentti vastaa toisella sivustolla kuin kirjoittamallasi.",
+      "token_used": "Tämä tunnus on jo käytetty tai se ei ole kelvollinen.",
+      "not_active": "Tämä sovellus ei ole vielä aktiivinen.",
+      "redirect_missing": "Tämä sovellus ei tiedä Bragnanisi osoitetta.",
+      "action_needed": "Pankkisi odottaa sinulta jotain: katso sen sivustoa.",
+      "unpaid": "Tätä tilausta ei ole maksettu.",
+      "no_accounts": "Yhtään tiliä ei annettu.",
+      "not_statement": "Tämä tiedosto ei ole pankkitiliote, jota Bragnan osaa lukea.",
+      "no_lines": "Tästä tiedostosta ei ymmärretty yhtään riviä."
     },
     "payload_too_large": "Tämä on suurempi kuin sallittu.",
     "demo": "Ei kuulu demoon: omassa Bragnanissasi tämä toimii."
@@ -1932,7 +1953,9 @@
         "card": "Se lähettäisi maksukortin numeron.",
         "trap": "Tämä pyyntö luki tekstin, joka on tehty ohjaamaan Bragnania. Kunnes se päättyy, kaikki, mikä lähtee, odottaa sinua. Katso tarkasti, mitä lähetetään ja kenelle.",
         "secondOpinion": "Toinen tarkastus havaitsi, että tämä ei ehkä ole sitä, mitä pyysit: {why}",
-        "noOpinion": "Bragnan ei voinut tarkistaa, että tämä on sitä, mitä pyysit, joten se kysyy sinulta."
+        "noOpinion": "Bragnan ei voinut tarkistaa, että tämä on sitä, mitä pyysit, joten se kysyy sinulta.",
+        "ownCheck": "Sinun tai ylläpitäjäsi kirjoittama tarkistus kysyy sinulta: {why}",
+        "ownCheckFailed": "Tarkistus ”{why}” ei toiminut, joten Bragnan kysyy sinulta."
       },
       "approve": "Salli",
       "deny": "Kieltäydy",
@@ -2035,7 +2058,25 @@
         "phone_who": "Kuka vastaa",
         "phone_goal": "Miksi soitetaan",
         "phone_may_tell": "Mitä sinusta saa kertoa",
-        "phone_language": "Puhelun kieli"
+        "phone_language": "Puhelun kieli",
+        "call_title": "Puhelu",
+        "call_place": "Missä",
+        "call_name": "Sen nimi siellä",
+        "call_hello": "Mitä se kirjoittaa kaikille",
+        "pack": "Paketti",
+        "pack_skills": "Taidot käytössä",
+        "pack_automations": "Automaatiot lisätty, tauolla",
+        "pack_automations_on": "Automaatiot, jotka alkavat heti",
+        "pack_connections": "Yhteydet, jotka odottavat avaintasi",
+        "pack_instructions": "Ohjeet, jotka säilytetään muistissasi",
+        "coding_agent": "Koodausagentti",
+        "works_in": "Työskentelee",
+        "task": "Työ",
+        "comment_on": "Tiedosto",
+        "comment_about": "Näistä sanoista",
+        "comment": "Kommentti",
+        "comment_answered": "Vastaa tähän kommenttiin",
+        "comment_settled": "Merkitse käsitellyksi"
       },
       "oneByOne": "Vastaa yksi kerrallaan",
       "together": "Vastaa kaikki kerralla ({count})",
@@ -3236,6 +3277,87 @@
     "hint_always": "Myös toiminnoille, jotka olet sallinut pysyvästi. Jokainen tarkastus on yksi lyhyt pyyntö lisää ja lasketaan budjettiisi.",
     "hint_never": "Mikä on sallittu, suoritetaan heti."
   },
+  "ownChecks": {
+    "title": "Omat tarkistukset",
+    "sharedTitle": "Tarkistukset kaikille",
+    "intro": "Tarkistus on muutama rivi JavaScriptiä, joka suoritetaan juuri ennen Bragnanin toimintoa tai heti sen jälkeen. Se voi saada Bragnanin kysymään sinulta, kieltäytymään toiminnosta tai muuttamaan palauttamaansa tulosta. Se voi vain hidastaa Bragnania: muut sääntösi ovat edelleen voimassa. Sillä ei ole pääsyä internetiin eikä tiedostoihisi.",
+    "sharedIntro": "Nämä suoritetaan jokaisen henkilön pyynnöissä täällä, ennen heidän omiaan. Ihmiset näkevät nimensä ja toiminnot, joita he tarkastelevat, eivät ohjelmaa.",
+    "add": "Lisää tarkistus",
+    "start": "Aloita valmiista tarkistuksesta",
+    "blank": "Tyhjä ohjelma",
+    "ask": "Pyydä Bragnania kirjoittamaan yksi",
+    "askRequest": "Kirjoita minulle tarkistus (Oma Bragnan, Käyttöoikeudet, Omat tarkistukset). Haluan: ",
+    "everyAction": "Jokainen toiminto",
+    "runs": {
+      "before": "Ennen toimintoa",
+      "after": "Toiminnon jälkeen",
+      "both": "Ennen ja jälkeen toiminnon"
+    },
+    "state": {
+      "on": "Päällä",
+      "off": "Pois päältä",
+      "problem": "Ei toimi"
+    },
+    "problem": {
+      "time": "Viime kerralla tämä tarkistus kesti liian kauan",
+      "memory": "Viime kerralla tämä tarkistus käytti liikaa muistia",
+      "error": "Viime kerralla tämä tarkistus pysähtyi virheeseen",
+      "then": "Niin kauan kuin se ei toimi, toiminto odottaa vastausta, eikä sen lukemaa tulosta anneta Bragnanille. Korjaa ohjelma tai poista tarkistus käytöstä."
+    },
+    "use": "Käytä tätä tarkistusta",
+    "useOf": "Käytä tarkistusta ”{name}”",
+    "editOf": "Muuta tarkistusta ”{name}”",
+    "removeOf": "Poista tarkistus ”{name}”",
+    "removeSure": "Bragnan jatkaa ilman sitä. Ohjelmaa ei säilytetä.",
+    "given": "Tarkistukset kaikille täällä",
+    "givenIntro": "Ylläpitäjä on kirjoittanut ne. Ne suoritetaan myös sinun pyynnöissäsi.",
+    "from": "Aloita",
+    "name": "Nimi",
+    "nameHint": "Luethan sen, kun tarkistus kysyy tai kieltäytyy.",
+    "tools": "Toiminnot, joita se tarkastelee",
+    "toolsHint": "Valitse ei mitään tarkastellaksesi jokaista toimintoa.",
+    "program": "Ohjelma",
+    "programHint": "before(action) palauttaa ask(”why”), refuse(”why”) tai ei mitään. after(action, result) palauttaa uuden tekstin tai ei mitään.",
+    "trial": {
+      "title": "Kokeile",
+      "about": "Ohjelma suoritetaan kuvitteellisella toiminnolla: mitään ei tehdä.",
+      "tool": "Toiminto",
+      "args": "Mitä Bragnan antaisi sille",
+      "argsHint": "JSON-muodossa, aaltosulkeiden välissä.",
+      "argsWrong": "Tämä ei ole JSON aaltosulkeiden välissä.",
+      "result": "Mitä toiminto palauttaisi",
+      "run": "Kokeile",
+      "pass": "Toiminto jatkuisi",
+      "ask": "Sinulta kysyttäisiin",
+      "refuse": "Toiminto hylättäisiin",
+      "fails": "Ohjelma ei toimi",
+      "changed": "Mitä Bragnan saisi",
+      "empty": "Ei mitään",
+      "logs": "Mitä ohjelma kirjoitti"
+    },
+    "examples": {
+      "ours": {
+        "name": "Vain meidän osoitteemme",
+        "about": "Estää sähköpostin osoitteeseen, joka on luetteloimiesi verkkotunnusten ulkopuolella."
+      },
+      "night": {
+        "name": "Ei yöllä",
+        "about": "Kysyy sinulta ennen kuin jotain lähtee kello 22:00 ja 07:00 välillä. Valitset tunnit."
+      },
+      "alone": {
+        "name": "Ei mitään yksin tehtyä",
+        "about": "Kysyy sinulta ennen muutosta, jota kukaan ei juuri pyytänyt, kuten automaation tekemää muutosta."
+      },
+      "words": {
+        "name": "Sanat, jotka pysyvät täällä",
+        "about": "Estää sen, mikä lähettäisi yhden luetteloimistasi sanoista, kuten projektin nimen."
+      },
+      "numbers": {
+        "name": "Pitkät numerot piilotettu",
+        "about": "Poistaa kortti- ja tilinumerot sähköposteista ja tiedostoista ennen kuin Bragnan lukee ne."
+      }
+    }
+  },
   "hidePersonal": {
     "title": "Henkilötietosi",
     "about": "Vastatakseen sinulle Bragnan lähettää keskustelusi mallisi palveluun. Se voi ensin korvata siinä olevat henkilötiedot: sähköpostiosoitteet, puhelinnumerot, pankkitilit, maksukortit, nimesi ja tässä luettelemasi sanat. Malli näkee korvaavia merkintöjä, kuten person001@masked.invalid. Todelliset arvot palautetaan vastaukseen ennen kuin luet sen, ja siihen, mitä Bragnan tekee puolestasi.",
@@ -4149,6 +4271,7 @@
         "proposal": "Muutosehdotus automaatiolle"
       },
       "file": {
+        "comment": "Kommentti tiedostoon",
         "quarantined": "Tiedosto karanteenissa"
       },
       "approval": {
@@ -4207,6 +4330,9 @@
       "goal": {
         "reached": "Tavoite saavutettu",
         "paused": "Tavoite tauolla"
+      },
+      "call": {
+        "over": "Puhelu päättyi"
       }
     },
     "allRead": "Olet lukenut kaiken.",
@@ -4267,7 +4393,13 @@
       "deleteNamed": "Peruuta muistutus {text}",
       "deleteConfirm": "Peruuta muistutus ”{text}”?"
     },
-    "proposalsTitle": "Ihmisten pyytämät"
+    "proposalsTitle": "Ihmisten pyytämät",
+    "again": {
+      "next": "Muistutus {when}",
+      "stop": "Lopeta muistuttaminen",
+      "stopped": "Ei enää muistutuksia tästä.",
+      "start": "Muistuta minua uudelleen"
+    }
   },
   "notificationSettings": {
     "test": "Lähetä testi",
@@ -4321,6 +4453,18 @@
       "enable": "Lähetä päivittäinen kooste",
       "hour": "Aika",
       "needsEmail": "Kooste lähetetään sähköpostitse: ota sähköposti ensin käyttöön kohdasta Minne ilmoitukset menevät."
+    },
+    "reminders": {
+      "title": "Muistutukset siitä, mikä sinua odottaa",
+      "intro": "Bragnan pysähtyy joskus odottamaan päätöstäsi: hyväksyntä, rajansa saavuttanut pyyntö, sen ehdottama muutos. Kunnes vastaat, se muistuttaa sinua yllä olevien kanavien kautta, joka kerta myöhemmin, eikä sitten enää. Hiljaisina tunteina ei lähetetä mitään, ja useat odottavat asiat yhdistetään yhdeksi viestiksi.",
+      "enable": "Muistuta minua siitä, mikä minua odottaa",
+      "first": "Ensimmäinen muistutus",
+      "count": "Enintään",
+      "times": "{count, plural, one {# muistutus} other {# muistutusta}}",
+      "minutes": "{count, plural, one {# minuutti} other {# minuuttia}}",
+      "hours": "{count, plural, one {# tunti} other {# tuntia}}",
+      "days": "{count, plural, one {# päivä} other {# päivää}}",
+      "when": "Jos et vastaa, sinua muistutetaan, kun on kulunut {list}."
     },
     "follow": {
       "title": "Saapuneet, jotka pysyvät mukana",
@@ -4882,7 +5026,15 @@
       "tooLarge": "Yli {size} tiedostot muokataan tietokoneella ja ladataan sitten uudelleen uutena versiona.",
       "notUtf8": "Tämä tiedosto ei ole UTF-8-muodossa. Sen muokkaaminen täällä vahingoittaisi sitä: lataa se, ja lähetä sitten uusi versio.",
       "notEditable": "Tätä tiedostoa ei voi muokata täällä.",
-      "failed": "Tiedostoa ei voitu avata. Palaa takaisin ja yritä uudelleen."
+      "failed": "Tiedostoa ei voitu avata. Palaa takaisin ja yritä uudelleen.",
+      "hintNote": "[[ linkittää toisen tiedoston.",
+      "together": {
+        "with": "{count, plural, one {{names} on myös tässä tiedostossa. Kummankin kirjoittama näkyy toiselle.} other {{names} ovat myös tässä tiedostossa. Kunkin kirjoittama näkyy kaikille.}}",
+        "cut": "Yhteys on katkennut: kirjoittamaasi ei jaeta toistaiseksi. Se lähtee heti, kun yhteys palaa. Pidä tämä sivu auki.",
+        "found": "Tänne kirjoitettu ja tallentamaton teksti on palannut.",
+        "discard": "Kumoa se kaikille",
+        "discardConfirm": "Kumotaanko kaikki tänne viimeisimmän tallennuksen jälkeen kirjoitettu, sinun ja muiden kirjoittama? Kaikki, joilla tämä tiedosto on auki, palaavat sen viimeisimpään versioon. Tätä ei voi peruuttaa."
+      }
     },
     "emptyTrashAction": "Tyhjennä roskakori",
     "emptyTrashConfirm": "Poistetaanko kaikki roskakorissa olevat tiedostot pysyvästi? Tätä ei voi peruuttaa.",
@@ -5108,6 +5260,47 @@
       "approximate": "Tämä esikatselu on lähellä tiedostoa, mutta ei tarkka: fontit ja sivunvaihdot voivat erota Wordissa, Excelissä tai PowerPointissa.",
       "loading": "Luetaan tiedostoa…",
       "empty": "Tämä taulukko on tyhjä."
+    },
+    "linked": {
+      "title": "Linkitetyt muistiinpanot",
+      "intro": "Kirjoita tiedoston nimi kaksoissulkeiden väliin, kuten [[Matka Portoon]], ja siitä tulee linkki. Tiedoston uudelleennimeäminen ei riko mitään.",
+      "from": "Nimeämä",
+      "fromNone": "Mikään muistiinpano ei vielä nimeä tätä.",
+      "names": "Tämä muistiinpano nimeää",
+      "namesNone": "Tämä muistiinpano ei vielä nimeä muita.",
+      "missing": "Millään tiedostolla ei ole vielä tätä nimeä",
+      "create": "Luo se",
+      "createNamed": "Luo {name}",
+      "createTitle": "Luodaanko ”{name}”?",
+      "createText": "Millään tiedostolla ei ole vielä tätä nimeä. Se tulee olemaan Markdown-tiedosto samassa kansiossa kuin tämä.",
+      "offered": "Linkitettävät tiedostot",
+      "nothingYet": "Tämä muistiinpano on tyhjä."
+    },
+    "comments": {
+      "title": "Kommentit",
+      "intro": "Näkyy kaikille, jotka näkevät tämän tiedoston. Valitse tiedoston sanoja kommentoidaksesi niitä; itse tiedosto ei muutu. Tiedoston lisääjälle ja samassa keskustelussa oleville ilmoitetaan.",
+      "empty": "Ei avointa kommenttia.",
+      "showSettled": "{count, plural, one {Näytä # käsitelty} other {Näytä # käsitellyt}}",
+      "hideSettled": "Piilota käsitellyt",
+      "yours": "Sinun kommenttisi",
+      "send": "Kommentoi",
+      "these": "Kommentoi näitä sanoja",
+      "noQuote": "Kommentoi sen sijaan koko tiedostoa",
+      "nothing": "Kirjoita ensin jotain.",
+      "showQuote": "Näytä nämä sanat tiedostossa",
+      "quoteGone": "Nämä sanat eivät ole enää tiedostossa.",
+      "yourAnswer": "Sinun vastauksesi",
+      "answer": "Vastaa",
+      "settle": "Merkitse käsitellyksi",
+      "reopen": "Avaa uudelleen",
+      "settled": "Käsitelty",
+      "settledInfo": "Merkitty käsitellyksi käyttäjältä {name}, {date}",
+      "someone": "Joku",
+      "byAssistant": "avustajansa kautta,",
+      "edited": "muutettu",
+      "edit": "Muuta tätä kommenttia",
+      "saveEdit": "Tallenna",
+      "delete": "Poista tämä kommentti"
     }
   },
   "storage": {
@@ -6027,7 +6220,8 @@
       "tabs": "Katso avoimia välilehtiä",
       "open": "Avaa sivu",
       "page": "Lue sivu",
-      "use": "Toimi sivulla"
+      "use": "Toimi sivulla",
+      "code": "Anna työtä koodausagentille"
     },
     "acts": {
       "press": "Paina ”{name}”",
@@ -6093,7 +6287,11 @@
       "never": "ei kysy lukeakseen; toimiminen kysyy aina"
     },
     "browser": "Selain",
-    "browserOff": "Ylläpitäjä voi ottaa tämän käyttöön kohdassa Hallinta, Ominaisuudet."
+    "browserOff": "Ylläpitäjä voi ottaa tämän käyttöön kohdassa Hallinta, Ominaisuudet.",
+    "allowsAgents": "{count, plural, one {# koodausagentti} other {# koodausagenttia}}",
+    "codingAgent": "Anna työtä {name}:lle",
+    "commandsAsked": "sinulta kysytään ennen jokaista sen komentoa",
+    "commandsAlone": "se aloittaa komentoja itsekseen"
   },
   "people": {
     "forMe": "Kutsut sinulle",
@@ -7197,6 +7395,7 @@
       "label": "Mitkä taidot näytetään",
       "mine": "Omat taitoni",
       "learned": "Opitut",
+      "packs": "Paketit",
       "catalog": "Luettelo"
     },
     "search": "Hae taitojasi",
@@ -7719,6 +7918,146 @@
         "value_off": "Älä opi",
         "hint_off": "Bragnan ei säilytä mitään itsestään. Voit silti pyytää sitä kirjoittamaan taidon."
       }
+    },
+    "show": {
+      "open": "Näytä, miten teet sen",
+      "title": "Näytä, miten teet sen",
+      "noScreen": "Tämä selain ei voi jakaa näyttöä. Käytä selainta tietokoneella.",
+      "intro": "Tee työ kerran, kun Bragnan katsoo. Valitse ikkuna, tee se tavalliseen tapaan ja kerro mitä teet. Sitten pidät haluamasi kuvat, ja Bragnan kirjoittaa niistä taidon hyväksyttäväksesi. Se kestää enintään {$demonstrationMinutes} minuuttia.",
+      "what": "Mitä aiot näyttää?",
+      "whatExample": "Valmistele kuukausilasku",
+      "voice": "Kirjoita ylös mitä sanon",
+      "voiceHint": "Äänesi muutetaan tekstiksi työn edetessä, käyttäen ääntä, joka on valittu kohdassa Oma Bragnan, Ääni.",
+      "noVoice": "Selaimen oma ääni ei kuuntele, kun työskentelet toisessa ikkunassa. Valitse tämän palvelimen ääni tai palveluntarjoaja kohdassa Oma Bragnan, Ääni. Voit myös kirjoittaa selityksesi lopuksi.",
+      "careful": "Kaikki, mitä ikkuna näyttää, voi päätyä kuvaan. Jaa yksi ikkuna koko näytön sijaan, äläkä avaa salasanaa, pankkisivua tai yksityisviestiä.",
+      "needsSight": "Bragnan tarvitsee mallin, joka näkee kuvia oppiakseen niistä. Mikään ei poistu tältä sivulta ennen kuin lähetät viestisi, paitsi äänesi, jos olet kirjoittanut sen ylös.",
+      "start": "Valitse ikkuna",
+      "failed": "Näyttöä ei voitu jakaa. Yritä uudelleen tai valitse toinen ikkuna.",
+      "kept": "{count, plural, =0 {Ei vielä kuvaa} one {# kuva pidetty} other {# kuvaa pidetty}}",
+      "goOnSpeaking": "Tee työsi toisessa ikkunassa ja kerro mitä teet, miksi ja mikä muuttuu kerrasta toiseen. Palaa tänne, kun se on valmis.",
+      "goOn": "Tee työsi toisessa ikkunassa. Palaa tänne, kun se on valmis: voit sitten kirjoittaa, mitä kuvat eivät kerro.",
+      "stop": "Se on valmis",
+      "writing": "Kirjoitetaan viimeisiä sanojasi...",
+      "review": "Poista kuvat, joita et halua antaa. Ne ovat täällä järjestyksessään, enintään {$demonstrationPictures}: ne, jotka kattavat parhaiten koko ajan.",
+      "nothing": "Yhtään kuvaa ei ole jäljellä. Näytä se uudelleen.",
+      "pictures": "Demonstraation kuvat",
+      "picture": "Näyttö hetkellä {when}",
+      "remove": "Poista kuva hetkellä {when}",
+      "lost": "{count, plural, one {Hetki siitä, mitä sanoit, ei voitu kirjoittaa ylös. Täydennä alla oleva teksti.} other {# hetkeä siitä, mitä sanoit, ei voitu kirjoittaa ylös. Täydennä alla oleva teksti.}}",
+      "said": "Mitä sanoit",
+      "saidHint": "Korjaa se tai kirjoita, mitä kuvat eivät näytä.",
+      "varies": "Mikä muuttuu joka kerta",
+      "variesHint": "Esimerkiksi asiakas, kuukausi tai summa. Bragnan kysyy sitä joka kerta.",
+      "next": "Viestisi on valmisteltu kuvien kanssa, ja lähetät sen, kun olet valmis.",
+      "again": "Näytä se uudelleen",
+      "hand": "Valmistele viesti",
+      "noPictures": "Kuvia ei voitu valmistella. Yritä uudelleen.",
+      "fileName": "demonstration-{n}",
+      "request": {
+        "begin": "Opi, miten teen tämän: ”{title}”. {count, plural, one {Liitetty kuva näyttää näyttöni, kun tein sen.} other {# liitettyä kuvaa näyttää näyttöni, kun tein sen: ne on numeroitu järjestyksessään, kunkin ajankohdan kanssa.}}",
+        "said": "Mitä sanoin sillä välin, ajan kanssa:",
+        "varies": "Mikä muuttuu joka kerta: {what}",
+        "end": "Kerro minulle muutamassa vaiheessa, mitä ymmärsit, ja kysy minulta, mikä on epäselvää ennen kuin jatkat. Tee sitten siitä taito: milloin sitä käytetään, mitä minulta ensin kysytään, vaiheet yleisillä sanoilla ilman sitä, mikä oli totta vain tällä kertaa, mitkä voit tehdä itse ja mitkä ovat minun."
+      }
+    }
+  },
+  "packs": {
+    "title": "Paketit",
+    "intro": "Taidot, automaatiot, yhteydet ja ohjeet, jotka kulkevat yhdessä. Näet kaiken, mitä paketti sisältää ennen lisäämistä, otat mitä haluat, ja voit poistaa kaiken uudelleen.",
+    "empty": "Täällä ei ole pakettia.",
+    "off": "Paketit on poistettu käytöstä tässä instanssissa. Lisätty pysyy.",
+    "offForYou": "Paketit on poistettu käytöstä tässä instanssissa. Ylläpitäjä voi ottaa ne käyttöön.",
+    "offShort": "Paketit on poistettu käytöstä tässä instanssissa",
+    "turnOn": "Ota ne käyttöön",
+    "fromFile": "Lisää tiedostosta",
+    "back": "Kaikki paketit",
+    "added": "Lisätty",
+    "addedInfo": "Olet lisännyt tämän paketin tai osan siitä.",
+    "count": {
+      "skill": "{count, plural, one {# taito} other {# taitoa}}",
+      "automation": "{count, plural, one {# automaatio} other {# automaatiota}}",
+      "connection": "{count, plural, one {# yhteys} other {# yhteyttä}}",
+      "instruction": "{count, plural, one {# ohje} other {# ohjetta}}"
+    },
+    "madeBy": "Tekijä {author}, versio {version}",
+    "madeByNobody": "Versio {version}. Sen tiedosto ei kerro, kuka sen teki.",
+    "strangerTitle": "Joku muu kirjoitti tämän",
+    "stranger": "Lue, mitä se sisältää, ja ota vain se, minkä ymmärrät. Sen taidot odottavat hyväksyntääsi, ja sen automaatiot saapuvat tauolla. Ohje otetaan käyttöön heti, kun se on lisätty.",
+    "nextTitle": "Se on täällä",
+    "next": "Kerro Bragnanille hieman itsestäsi, jotta lisäämäsi on hyödyllistä sinulle.",
+    "nextAsk": "Anna Bragnanin kysyä minulta",
+    "firstMessage": "Olen juuri lisännyt paketin ”{name}”. Kysy minulta muutamia asioita, jotka sinun täytyy tietää, jotta se olisi hyödyllinen minulle.",
+    "what": "Mitä lisätä",
+    "kinds": {
+      "skill": {
+        "title": "Taidot",
+        "intro": "Tapoja tehdä asioita, joita Bragnan noudattaa, kun ne sopivat siihen, mitä kysyt.",
+        "introFile": "Tapoja tehdä asioita, joita Bragnan noudattaa. Jokainen odottaa taidoissa, kunnes hyväksyt sen."
+      },
+      "automation": {
+        "title": "Automaatiot",
+        "intro": "Mitä Bragnan tekee itsestään, omana aikanaan. Jokainen suoritus maksaa kuten pyyntö.",
+        "introFile": "Mitä Bragnan tekee itsestään, omana aikanaan. Ne saapuvat tauolla, ja jokainen suoritus maksaa kuten pyyntö."
+      },
+      "connection": {
+        "title": "Yhteydet",
+        "intro": "Palveluita, joita se voi käyttää. Mitään ei ole yhdistetty, ennen kuin annat oman avaimesi.",
+        "introFile": "Palveluita, joita se voi käyttää. Paketti ei sisällä avainta: mitään ei ole yhdistetty, ennen kuin annat omasi."
+      },
+      "instruction": {
+        "title": "Ohjeet",
+        "intro": "Mitä Bragnan pitää mielessään jokaisessa keskustelussa. Löydät ne muististasi.",
+        "introFile": "Mitä Bragnan pitää mielessään jokaisessa keskustelussa. Ota vain ne, jotka olisit itse kirjoittanut."
+      }
+    },
+    "start": "Aloita automaatiot heti",
+    "startHint": "Muuten ne saapuvat tauolla, ja aloitat jokaisen automaatioissa.",
+    "states": {
+      "brought": "Lisätty",
+      "broughtInfo": "Tämä paketti toi sen.",
+      "there": "Sinulla on se",
+      "thereInfo": "Sinulla on tämä jo: mikään ei muutu.",
+      "role": "Ei sallittu",
+      "roleInfo": "Roolisi ei salli sitä. Kysy ylläpitäjältä.",
+      "unknown": "Ei saatavilla",
+      "unknownInfo": "Tässä Bragnanin versiossa ei ole sitä."
+    },
+    "byHand": "Bragnan kysyy ensin, mitä tämä palvelin osaa, sitten hyväksyt sen.",
+    "connect": "Yhdistä se",
+    "wholeSkill": "Lue se kokonaan",
+    "files": "Näiden tiedostojen kanssa: {files}",
+    "add": "{count, plural, =0 {Lisää} one {Lisää # asia} other {Lisää # asiaa}}",
+    "chooseFirst": "Valitse ensin jotain",
+    "isAdded": "{name} on lisätty.",
+    "remove": "Poista se",
+    "removeConfirm": "Poistetaanko se, minkä ”{name}” toi? Se, mitä olet sen jälkeen muuttanut tai antanut avaimen, jää. Bragnanin mukana tulevat taidot jäävät myös.",
+    "removed": "Se on poistettu.",
+    "removedKept": "{count, plural, =0 {Mitään ei poistettu.} one {# asia poistettiin.} other {# asiaa poistettiin.}} Omat nyt, ja edelleen siellä: {kept}.",
+    "make": {
+      "open": "Tee paketti",
+      "title": "Tee paketti",
+      "intro": "Valitse, mitkä asiat kuuluvat yhteen niistä, mitä sinulla on. Saat tiedoston, ja kenelle sen annat, lisää sen omaan Bragnaniinsa.",
+      "name": "Nimi",
+      "about": "Käyttötarkoitus",
+      "aboutHint": "Yksi tai kaksi lausetta vastaanottajalle.",
+      "author": "Tekijä",
+      "authorHint": "Vain jos haluat, että se tiedetään.",
+      "items": "Sisältö",
+      "itemsHint": "Pakettiin ei koskaan laiteta avainta tai salasanaa.",
+      "itemsPick": "Valitse",
+      "nothing": "Mikään ei täsmää.",
+      "readFirst": "Tiedosto sisältää kirjoittamasi sanatarkasti: pyynnöt, vaiheet, ohjeet. Lue se ennen kuin annat sen jollekin.",
+      "save": "Tallenna tiedosto",
+      "made": "Pakettisi on tallennettu.",
+      "refused": {
+        "secret": "Ei voi laittaa pakettiin: se sisältää jotain, mikä näyttää salasanalta tai avaimelta.",
+        "program": "Ei voi laittaa pakettiin: se suorittaa ohjelmaa, joka on hyväksytty sinulle.",
+        "once": "Ei voi laittaa pakettiin: se tapahtuu vain kerran.",
+        "webhook": "Ei voi laittaa pakettiin: salainen osoite käynnistää sen.",
+        "tied": "Ei voi laittaa pakettiin: se on sidottu listaan, tunnisteeseen tai palveluusi.",
+        "address": "Ei voi laittaa pakettiin: sen osoite on oma osoitteesi.",
+        "long": "Ei voi laittaa pakettiin: se on liian pitkä ohjeeksi."
+      }
     }
   },
   "registry": {
@@ -7984,7 +8323,20 @@
       "subjects": "Mikä muistisi aihe kukin on",
       "subjectOf": "Muistisi aihe kohteelle {topic}",
       "found": "Löydetty jokaiselle pyynnölle",
-      "foundHint": "Avustajasi löytää aiheen itse."
+      "foundHint": "Avustajasi löytää aiheen itse.",
+      "about": "Mitä tämä ryhmä käsittelee",
+      "mine": "Omat asiasi",
+      "mineHint": "Vain sinulle vastataan, kaikella mitä avustajasi tietää ja voi tehdä puolestasi.",
+      "spaceHint": "Sen jäsenille vastataan siellä, sen tiedostojen ja tehtävien kanssa.",
+      "tie": "Yhdistä tähän tilaan",
+      "tieTitle": "Yhdistetäänkö {group} tilaan {space}?",
+      "tieConfirm": "Tilan {space} jäsenille, joiden oma keskustelu on yhdistetty, vastataan tässä ryhmässä kyseisen tilan tiedostojen ja tehtävien avulla. Kaikki ryhmässä lukevat vastaukset, myös ne, jotka eivät ole tilassa {space}. Mitään omistasi ei enää käytetä siellä.",
+      "tied": "Tämä ryhmä käsittelee nyt tilaa {space}.",
+      "untied": "Tämä ryhmä käsittelee taas omia asioitasi.",
+      "tiedRules": "Jäsenille vastataan, kun he mainitsevat avustajan, vastaavat sille tai lähettävät sille komennon. Jokainen pyyntö käyttää kysyjän mallia ja kulutusrajoja, eikä siitä muisteta mitään.",
+      "tiedOff": "Jaetut tilat ryhmissä on poistettu käytöstä tällä palvelimella: kenellekään ei vastata tässä ryhmässä. Ylläpitäjä voi ottaa ne käyttöön kohdassa Ylläpito, Ominaisuudet.",
+      "tiedLeft": "Et ole enää tämän ryhmän tilan jäsen: kenellekään ei vastata siinä. Valitse ”{mine}” saadaksesi vastauksia siellä uudelleen.",
+      "noSpaces": "Ryhmä voi olla myös jaetun tilan jäsenille, kun olet sellaisen omistaja tai ylläpitäjä."
     }
   },
   "apis": {
@@ -8887,7 +9239,10 @@
       "not_oauth": "Tämä palvelin pyytää pääsyä, mutta ei tarjoa Bragnanin käytettävissä olevaa sisäänkirjautumista. Anna sen sijaan käyttöoikeustunnus.",
       "no_pkce": "Tämän palvelimen sisäänkirjautuminen ei ole tarpeeksi turvallinen (ei PKCE).",
       "no_registration": "Tämä palvelin ei salli Bragnanin rekisteröityä sisäänkirjautumista varten. Anna sen sijaan käyttöoikeustunnus.",
-      "invalid_response": "Palvelimen sisäänkirjautuminen vastasi odottamattomalla tavalla."
+      "invalid_response": "Palvelimen sisäänkirjautuminen vastasi odottamattomalla tavalla.",
+      "not_agent": "Tästä osoitteesta ei löytynyt agenttia.",
+      "agent_version": "Tämä agentti ei puhu A2A:n versiota 1 tavalla, jonka Bragnan tuntee.",
+      "elsewhere": "Tämä agentti vastaa toisella sivustolla kuin kirjoittamallasi, joten tunnustasi ei lähetetty. Kirjoita sen sivuston osoite."
     },
     "endpoint": {
       "title": "Käytä Bragnania muista sovelluksista",
@@ -8960,6 +9315,28 @@
       "open": "Avaa",
       "outside": "Avustajasi luki juuri jotain ulkopuolelta, kuten verkkosivulta. Varmista, että tämä on palvelun oma osoite ennen kuin yhdistät sen.",
       "token": "{name}:n käyttöoikeustunnus"
+    },
+    "agent": {
+      "kind": "Agentti",
+      "info": "Bragnanin ulkopuolinen agentti, joka puhuu A2A:ta. Avustajasi kysyy siltä asioita ja lukee sen vastauksia, mutta se ei näe keskustelujasi.",
+      "url": "Agentin osoite",
+      "urlHint": "Agenttia isännöivä sivusto tai sen kortin osoite, esimerkiksi https://example.org/.well-known/agent-card.json.",
+      "tokenHint": "Jos agentti pyytää tunnusta. Se tallennetaan salattuna, sitä ei koskaan näytetä uudelleen, ja se lähetetään vain yllä kirjoittamallesi sivustolle.",
+      "risks": "Mitä avustajasi lähettää tälle agentille, poistuu Bragnanista, joten se kysyy sinulta ensin. Lisää vain agentti, johon luotat.",
+      "sends": "Lähettää viestin",
+      "sendsInfo": "Mitä se lähettää, poistuu Bragnanista, joten se kysyy sinulta ensin.",
+      "answersAt": "Vastaa osoitteessa {address}",
+      "tools": {
+        "ask": "Kysy agentilta",
+        "follow": "Seuraa tehtävää",
+        "followAbout": "Tarkastelee tehtävää, jota tämä agentti vielä työstää, ja odottaa sen päättymistä."
+      },
+      "errors": {
+        "unreachable": "Agenttia ei tavoitettu.",
+        "unauthorized": "Agentti hylkäsi tunnuksen tai pyytää sellaista.",
+        "timeout": "Agentti vastasi liian hitaasti.",
+        "refused": "Agentti ilmoitti virheestä."
+      }
     }
   },
   "oauth": {
@@ -9159,6 +9536,8 @@
       "honest": "Pieni palvelin voi transkriboida lyhyitä viestejä, mutta ei pysy sujuvan keskustelun tahdissa: käytä alla olevaa mittaria ennen kuin luotat siihen.",
       "sttTitle": "Puheesta tekstiksi",
       "ttsTitle": "Äänet",
+      "whoTitle": "Kuka puhuu tallenteessa",
+      "whoIntro": "Tallenteen tai puhelun, johon Bragnan osallistui, muistiinpanoissa jokainen lause annetaan sen äänelle: ”Ääni 1”, ”Ääni 2”. Tämä tapahtuu tällä palvelimella, vaikka palveluntarjoaja kirjoittaisi sanat. Se, mitä äänestä säilytetään, jotta se tunnistetaan minuuttia myöhemmin, unohdetaan, kun tallenne on kirjoitettu.",
       "multilingual": "monia kieliä",
       "reasons": {
         "memory_low": "Ei tarpeeksi muistia tälle mallille.",
@@ -10319,7 +10698,8 @@
     "views": {
       "day": "Päivä",
       "week": "Viikko",
-      "month": "Kuukausi"
+      "month": "Kuukausi",
+      "calls": "Puhelut"
     },
     "view": "Näkymä",
     "previous": {
@@ -10394,6 +10774,63 @@
       "ends": "Päättyy"
     },
     "openDayWith": "Näytä {day} ({count, plural, one {# merkintä} other {# merkintää}})"
+  },
+  "calls": {
+    "title": "Puhelut, joihin Bragnan liittyy",
+    "intro": "Anna videopuhelun linkki: Bragnan tulee vieraana, joka sanoo olevansa tekoäly, kuuntelee ja tekee muistiinpanot puhelun päätyttyä. Se kysyy sinulta ennen jokaista puhelua, ei koskaan puhu eikä tallenna ääntä.",
+    "agree": "Kaikkien puhelussa olevien on hyväksyttävä, että se kirjoitetaan muistiin. Kerro heille etukäteen: monissa maissa laki vaatii sitä.",
+    "link": "Puhelun linkki",
+    "linkAbout": "Google Meet, Zoom, Microsoft Teams tai Jitsi Meet",
+    "ask": "Pyydä Bragnania liittymään",
+    "asked": "Liity tähän puheluun nyt ja tee minulle muistiinpanot: {link}",
+    "needLink": "Liitä ensin kutsun linkki.",
+    "role": "Roolisi ei salli Bragnanin liittyä puheluihin.",
+    "off": "Bragnan ei liity täällä mihinkään puheluun: ylläpitäjä kytkee sen päälle Hallinnassa, Ominaisuuksissa. Puhelut, joihin se on aiemmin liittynyt, pysyvät listalla.",
+    "offShort": "Ylläpitäjä on kytkenyt pois päältä.",
+    "empty": "Ei vielä puheluita. Liitä linkki yllä tai pyydä Bragnania keskustelussa.",
+    "failed": "Puheluita ei voitu ladata.",
+    "states": {
+      "coming": "Matkalla",
+      "waiting": "Odottaa pääsyä",
+      "in": "Puhelussa",
+      "leaving": "Poistumassa",
+      "over": "Päättynyt",
+      "missed": "Ei liittynyt"
+    },
+    "about": {
+      "coming": "Bragnan avaa puhelua.",
+      "waiting": "Jonkun puhelussa olevan on päästettävä se sisään. Se odottaa enintään {$callWaitsMinutes} minuuttia.",
+      "in": "Bragnan on paikalla ja kirjoittaa ylös, mitä sanotaan.",
+      "leaving": "Se poistuu puolen minuutin kuluessa, kun viimeiset sanat on kirjoitettu.",
+      "over": "Puhelu on päättynyt.",
+      "missed": "Bragnan ei päässyt tähän puheluun."
+    },
+    "why": {
+      "quiet": "Ketään ei kuulunut {$callStillMinutes} minuuttiin, joten Bragnan poistui.",
+      "too_long": "Bragnan poistuu puhelusta {$callHours} tunnin jälkeen.",
+      "not_let_in": "Kukaan ei päästänyt Bragnania sisään {$callWaitsMinutes} minuutin kuluessa.",
+      "refused": "Joku puhelussa oleva kieltäytyi Bragnanista.",
+      "account": "Tämä puhelu hyväksyy vain henkilöt, joilla on tili. Järjestäjä voi päästää vieraita sisään.",
+      "password": "Puhelun salasana puuttuu tai on väärä. Anna se Bragnanille linkin kanssa.",
+      "no_such_call": "Tässä linkissä ei ole enää puhelua. Tarkista kutsu.",
+      "not_started": "Puhelu ei ollut alkanut. Kysy uudelleen, kun joku on paikalla.",
+      "full": "Puhelu on täynnä.",
+      "unreachable": "Puhelun sivu ei avautunut.",
+      "budget": "Budjettisi on käytetty, joten Bragnan lopetti kuuntelun ja poistui.",
+      "engine": "Puhetta tekstiksi muuttava palvelu epäonnistui useita kertoja, joten Bragnan poistui. Voit valita toisen kohdassa Oma Bragnan, Ääni.",
+      "deaf": "Selain ei kuullut puhelua.",
+      "no_browser": "Puheluihin menevä selain ei käynnistynyt.",
+      "lost": "Selain pysähtyi ennen loppua. Siihen asti kirjoitettu säilytetään."
+    },
+    "says": "Mitä sivu sanoi: {words}",
+    "unkept": "Tiedostosi ovat täynnä, joten tämän puhelun sanoja ei voitu tallentaa sinne. Vapauta tilaa ja tallenna ne sitten.",
+    "lasted": "{when}, {minutes, plural, one {# minuutti} other {# minuuttia}}",
+    "leave": "Poistu puhelusta",
+    "words": "Mitä sanottiin",
+    "notes": "Muistiinpanot",
+    "request": "Pyyntö",
+    "keep": "Säilytä sanat",
+    "remove": "Poista"
   },
   "calendars": {
     "title": "Kalenterit",
@@ -10587,6 +11024,174 @@
       "needs_sign_in": "Yhteystietopalvelu ei hyväksynyt kirjautumista. Yritä uudelleen.",
       "protocol": "Kirjauduttu sisään, mutta yhteystietopalvelu vastasi odottamattomalla tavalla.",
       "too_many": "Olet yhdistänyt niin monta osoitekirjaa kuin on sallittu."
+    }
+  },
+  "bank": {
+    "title": "Pankkitilit",
+    "intro": "Tilit, jotka annat Bragnanin luettavaksi. Avustajasi vastaa sitten kysymyksiin saldoistasi ja menoistasi. Se vain lukee: mikään täällä ei voi maksaa tai siirtää rahaa, eikä Bragnan koskaan kysy pankkisi salasanaa. Se, mitä se lukee vastatakseen sinulle, menee käyttämällesi mallille: verkkopohjaisella mallilla sitä ylläpitävälle yritykselle.",
+    "off": "Ylläpitäjä on poistanut pankkitilit käytöstä tässä instanssissa. Mitään ei lueta, eikä avustajasi näe niitä. Voit silti poistaa omasi.",
+    "offShort": "Poistettu käytöstä tässä instanssissa.",
+    "add": {
+      "enable": "Pankki Euroopassa",
+      "simplefin": "Pankki Yhdysvalloissa tai Kanadassa",
+      "file": "Tiliotetiedosto"
+    },
+    "kinds": {
+      "enable": "Enable Banking",
+      "simplefin": "SimpleFIN",
+      "file": "Tiliotetiedosto"
+    },
+    "empty": "Ei vielä pankkia. Yhdistä omasi yllä. Pankkisi sivustolle tallennettu tiedosto toimii kaikille pankeille.",
+    "accountsOf": "Tilit: {name}",
+    "lineCount": "{count, plural, =0 {ei riviä} one {# rivi} other {# riviä}}",
+    "read": "luettu {date}",
+    "given": "annettu {date}",
+    "until": "lupa voimassa {date} asti",
+    "status": {
+      "ok": "Toimii",
+      "reading": "Luetaan",
+      "waiting": "Odottaa sinua",
+      "error": "Ongelma",
+      "file": "Luettu kerran"
+    },
+    "statusInfo": {
+      "ok": "Viimeisin tarkistus onnistui. Bragnan lukee tätä pankkia uudelleen muutaman kerran päivässä.",
+      "reading": "Bragnan lukee tätä pankkia nyt. Ensimmäinen kerta voi kestää muutaman minuutin.",
+      "waiting": "Menit pankkisi sivustolle etkä ole vielä palannut. Tunnin kuluttua tämä rivi katoaa itsestään.",
+      "error": "Viimeisin tarkistus epäonnistui. Bragnan odottaa pidempään jokaisen epäonnistumisen jälkeen ja lopettaa muutaman päivän kuluttua, ellet pyydä uudelleen.",
+      "file": "Tiedosto ei muutu itsestään: lisää seuraava tiliote, kun sinulla on sellainen. Jo olemassa olevia rivejä ei lisätä kahdesti."
+    },
+    "problems": {
+      "auth_failed": "Pääsy evättiin. Se on saatettu peruuttaa: anna se uudelleen.",
+      "token_used": "Tämä tunnus on jo käytetty tai se ei ole SimpleFIN-tunnus. Luo uusi. Jos et käyttänyt sitä itse, poista se SimpleFINissä.",
+      "not_active": "Tämä sovellus ei ole vielä aktiivinen. Yhdistä pankkitilisi siihen Enable Bankingissa ja yritä sitten uudelleen.",
+      "redirect_missing": "Tämä sovellus ei tiedä Bragnanisi osoitetta. Lisää yllä näkyvä uudelleenohjausosoite Enable Bankingissa ja yritä sitten uudelleen.",
+      "needs_sign_in": "Pankissa annettu lupa on päättynyt. Anna se uudelleen jatkaaksesi.",
+      "action_needed": "Pankkisi odottaa sinulta jotain. Katso sen sivustoa ja käytä sitten ”Lue uudelleen”.",
+      "unpaid": "SimpleFIN-tilauksesi on maksamatta. Katso SimpleFIN-tiliäsi ja käytä sitten ”Lue uudelleen”.",
+      "busy": "Tätä pankkia on luettu niin monta kertaa kuin se sallii tänään. Bragnan yrittää uudelleen myöhemmin.",
+      "no_accounts": "Pankki ei antanut yhtään tiliä. Yhdistä haluamasi tilit sovellukseesi Enable Bankingissa ja anna sitten lupa uudelleen.",
+      "refused": "Lupaa ei annettu.",
+      "unreachable": "Palvelu ei vastannut.",
+      "not_allowed": "Tämä osoite ei ole palvelun osoite.",
+      "too_large": "Siellä on liikaa luettavaa.",
+      "protocol": "Palvelu vastasi odottamattomalla tavalla.",
+      "not_statement": "Tämä tiedosto ei ole tiliote, jota Bragnan osaa lukea. Tallenna se CSV-, OFX- tai CAMT.053-muodossa.",
+      "no_lines": "Tiedostosta ei ymmärretty yhtään riviä. Kerro, mitä kukin sarake tarkoittaa.",
+      "other": "Viimeisin luku epäonnistui."
+    },
+    "givenUp": "Bragnan ei enää yritä itsekseen: käytä ”Lue uudelleen”, kun se on korjattu.",
+    "allowAgain": "Anna lupa uudelleen",
+    "goToBank": "Siirry pankkiin",
+    "syncNow": "Lue uudelleen",
+    "readNow": "Lue uudelleen.",
+    "nextFile": "Lisää tiliote",
+    "rename": "Nimeä uudelleen",
+    "renameTitle": "Nimeä uudelleen {name}",
+    "remove": "Poista",
+    "removeConfirm": "Poista {name} Bragnanista tileineen ja riveineen? Pankille annettu lupa päättyy. Mikään muu ei muutu siellä.",
+    "removeFileConfirm": "Poista {name} Bragnanista kaikkine riveineen? Tiedostosi eivät muutu.",
+    "label": "Nimi Bragnanissa",
+    "labelHint": "Jotta tiedät, mistä kukin tili on peräisin.",
+    "connect": "Yhdistä",
+    "connected": "Yhdistetty. Tilejäsi luetaan.",
+    "fileRead": "{count, plural, one {# rivi luettu.} other {# riviä luettu.}}",
+    "key": {
+      "saved": "Enable Banking -avaimesi on tallennettu salattuna: sovellus {id}.",
+      "forget": "Unohda avain",
+      "forgetConfirm": "Unohda Enable Banking -avaimesi? Luetut tiedot säilyvät, mutta pankkeja, joihin se avasi pääsyn, ei enää lueta."
+    },
+    "simplefin": {
+      "title": "Yhdistä pankki Yhdysvalloissa tai Kanadassa",
+      "intro": "SimpleFIN Bridge lukee pankkisi ja antaa Bragnanille oikeuden katsella, ei koskaan maksaa. Se on maksullinen palvelu omalla tililläsi. Yhdistä pankkisi siellä, luo Bragnanille asetustunnus ja liitä se tähän.",
+      "open": "Avaa SimpleFIN",
+      "token": "Asetustunnus",
+      "tokenHint": "Se toimii kerran. Sen antama pääsy säilytetään salattuna eikä sitä näytetä koskaan uudelleen."
+    },
+    "enable": {
+      "title": "Yhdistä pankki Euroopassa",
+      "intro": "Enable Banking avaa Euroopan talousalueen pankit. Se on ilmainen omille tileillesi, ja teet oman avaimen kerran. Yritystilit ja muiden ihmisten tilit eivät ole sallittuja.",
+      "steps": {
+        "create": "Avaa tili Enable Bankingissa ja luo tuotantosovellus.",
+        "redirect": "Anna tässä sovelluksessa tämä uudelleenohjausosoite:",
+        "link": "Aktivoi sovellus linkittämällä pankkitilisi siihen. Vain sinne linkitetyt tilit voidaan lukea.",
+        "give": "Anna tähän sovelluksen tunnus ja lataamasi avaintiedosto."
+      },
+      "open": "Avaa Enable Banking",
+      "redirect": "Uudelleenohjausosoite",
+      "id": "Sovelluksen tunnus",
+      "key": "Yksityinen avain",
+      "keyHint": "Säilytetään salattuna, ei näytetä koskaan uudelleen.",
+      "keyFile": "Valitse avaintiedosto (.pem)",
+      "saveKey": "Tarkista ja tallenna",
+      "chooseIntro": "Siirryt pankkisi sivustolle hyväksymään, ja palaat sitten tänne. Bragnan ei näe käyttäjätunnustasi eikä salasanaasi.",
+      "country": "Pankin maa",
+      "bank": "Pankki",
+      "loading": "Etsitään pankkeja…",
+      "noBank": "Tämän maan pankkia ei voida lukea. Tiliote toimii jokaiselle pankille.",
+      "days": "{count, plural, one {Tämä pankki pyytää lupaasi uudelleen # päivän kuluttua.} other {Tämä pankki pyytää lupaasi uudelleen # päivän kuluttua.}}",
+      "go": "Siirry pankkiin"
+    },
+    "file": {
+      "title": "Lue tiliote",
+      "intro": "Mitään ei säilytetä ennen kuin sanot niin. Bragnan säilyttää rivit, ei tiedostoa, ja vain tilinumeron viimeiset merkit.",
+      "tableIntro": "Jokainen pankki kirjoittaa tiedostonsa omalla tavallaan. Tarkista, että Bragnan ymmärsi sinun tiedostosi, ja korjaa tarvittaessa, mitä kukin sarake tarkoittaa. Se säilyttää rivit, ei tiedostoa.",
+      "columnsTitle": "Mitä kukin sarake tarkoittaa",
+      "column": "Sarake {number}",
+      "noColumn": "Ei mikään",
+      "columns": {
+        "date": "Päivämäärä",
+        "amount": "Summa",
+        "way": "Sana, joka kertoo suunnan (veloitus, hyvitys)",
+        "out": "Rahat, jotka menivät ulos",
+        "in": "Rahat, jotka tulivat sisään",
+        "who": "Kauppa tai henkilö",
+        "what": "Kuvaus"
+      },
+      "dates": "Päivämäärät kirjoitetaan",
+      "orders": {
+        "dmy": "Päivä, kuukausi, vuosi",
+        "mdy": "Kuukausi, päivä, vuosi",
+        "ymd": "Vuosi, kuukausi, päivä"
+      },
+      "amounts": "Miten summat kirjoitetaan",
+      "oneColumn": "Yhdessä sarakkeessa",
+      "twoColumns": "Kahdessa sarakkeessa",
+      "currency": "Valuutta",
+      "currencyHint": "Tiedosto ei kerro sitä.",
+      "understood": "{count, plural, =0 {Mitä Bragnan ymmärsi} one {Mitä Bragnan ymmärsi: # rivi} other {Mitä Bragnan ymmärsi: # riviä}}",
+      "nothing": "Yhtään riviä ei ole vielä ymmärretty. Kerro, mitkä sarakkeet sisältävät päivämäärän ja summan.",
+      "check": "Summa, jossa on miinusmerkki, meni ulos. Jos merkit tai päivämäärät ovat väärin, vaihda sarakkeita.",
+      "keep": "{count, plural, =0 {Säilytä rivit} one {Säilytä # rivi} other {Säilytä # riviä}}"
+    },
+    "lines": {
+      "title": "Rivit",
+      "intro": "Mitä avustajasi voi lukea, uusin ensin.",
+      "field": "Kauppa, henkilö tai sana riviltä",
+      "account": "Tili",
+      "allAccounts": "Kaikki tilit",
+      "from": "Alkaen",
+      "to": "Päättyen",
+      "way": "Mihin suuntaan rahat menivät",
+      "ways": {
+        "all": "Kaikki",
+        "out": "Ulos",
+        "in": "Sisään"
+      },
+      "none": "Yksikään rivi ei täsmää.",
+      "noText": "Ei tekstiä",
+      "pending": "pankki ei ole vielä laskenut",
+      "more": "Näytä lisää"
+    },
+    "outcome": {
+      "expired": "Pankkiin meneminen kesti liian kauan. Aloita uudelleen.",
+      "refused": "Et antanut lupaa pankissasi. Mitään ei lueta.",
+      "no_accounts": "Pankkisi sanoi kyllä, mutta ei antanut tilejä. Yhdistä tilisi sovellukseesi ensin Enable Bankingissa.",
+      "required": "Enable Banking -avaintasi ei ole enää olemassa. Anna se uudelleen.",
+      "auth_failed": "Enable Banking kieltäytyi avaimestasi. Anna se uudelleen.",
+      "unreachable": "Enable Banking ei vastannut. Yritä myöhemmin uudelleen.",
+      "busy": "Tätä pankkia on luettu niin monta kertaa kuin se sallii tänään. Yritä huomenna uudelleen.",
+      "protocol": "Pankki vastasi odottamattomalla tavalla. Yritä myöhemmin uudelleen."
     }
   },
   "drives": {
@@ -10974,7 +11579,79 @@
       "admin_user_provisioned": "Yrityshakemisto loi tilin",
       "admin_group_roles_changed": "Muutti ryhmien antamia rooleja",
       "admin_directory_key_created": "Loi avaimen yrityshakemistolle",
-      "admin_directory_key_revoked": "Poisti yrityshakemiston avaimen"
+      "admin_directory_key_revoked": "Poisti yrityshakemiston avaimen",
+      "pack_added": "Lisäsi paketin",
+      "pack_removed": "Poisti paketin",
+      "own_check_added": "Lisäsi oman tarkistuksen",
+      "own_check_changed": "Muutti omaa tarkistustaan",
+      "own_check_removed": "Poisti oman tarkistuksen",
+      "bank_source_created": "Yhdistetty pankki",
+      "bank_source_removed": "Poistettu pankki",
+      "bank_key_saved": "Tallennettu Enable Banking -avain",
+      "bank_key_removed": "Unohdettu Enable Banking -avain",
+      "contacts_account_created": "Yhdistetty osoitekirja",
+      "contacts_account_removed": "Poistettu osoitekirja",
+      "app_public": "Asetti sovelluksen verkkoon tai muutti sen tapaa",
+      "app_public_stop": "Poisti sovelluksen verkosta",
+      "app_requested": "Pyysi ylläpitäjältä sovellusta",
+      "auth_idle_access_closed": "Sulki kirjautumiset ja tunnukset, joita kukaan ei enää käyttänyt",
+      "automation_script_approve": "Hyväksyi automaation skriptin",
+      "automation_script_reject": "Hylkäsi automaation skriptin",
+      "browser_sites_forgotten": "Unohti sivustot, joihin selain oli kirjautunut",
+      "browser_sites_updated": "Muutti, pysyykö selain kirjautuneena sivustoille",
+      "card_issuer_connect": "Yhdisti korttipalvelun",
+      "card_issuer_disconnect": "Katkaisi korttipalvelun yhteyden",
+      "card_issuer_sign_in": "Kirjautui korttipalveluun",
+      "card_issuer_update": "Muutti korttipalvelua",
+      "card_limits_set": "Muutti kortin rajoja",
+      "chat_group_connected": "Yhdisti chattisovelluksen ryhmän",
+      "chat_group_disconnected": "Katkaisi chattisovelluksen ryhmän yhteyden",
+      "chat_group_tied": "Antoi chattiryhmän tilan jäsenille",
+      "chat_group_untied": "Otti chattiryhmän takaisin tilan jäseniltä",
+      "drive_item_deleted": "Poisti tiedoston pilvitallennustilasta",
+      "drive_item_exported": "Kopioi tiedoston pilvitallennustilaan",
+      "drive_item_imported": "Kopioi tiedoston pilvitallennustilasta",
+      "drive_item_renamed": "Nimesi tiedoston uudelleen pilvitallennustilassa",
+      "drive_item_uploaded": "Lähetti tiedoston pilvitallennustilaan",
+      "github_app_removed": "Poisti instanssin GitHub-sovelluksen",
+      "github_disconnected": "Katkaisi GitHub-yhteyden",
+      "health_recheck": "Tarkisti instanssin kunnon uudelleen",
+      "instance_mail_removed": "Poisti instanssin sähköpostipalvelimen",
+      "instance_mail_set": "Muutti instanssin sähköpostipalvelinta",
+      "issued_card_close": "Sulki yhdelle ostokselle tehdyn kortin",
+      "issued_card_request": "Pyysi yhdelle ostokselle tehtyä korttia",
+      "mcp_server_approved": "Hyväksyi assistentin ehdottaman MCP-palvelimen",
+      "mcp_server_proposed": "Ehdotti MCP-palvelinta",
+      "provider_local_models_create": "Lisäsi tämän palvelimen mallit",
+      "sandbox_feature_requested": "Pyysi ylläpitäjältä osaa hiekkalaatikosta",
+      "automation_sign_in_add": "Salli automaation käyttää kirjautumista",
+      "automation_sign_in_remove": "Otti kirjautumisen takaisin automaatiolta",
+      "admin_sandbox_requests_accepted": "Otti käyttöön pyydetyn osan hiekkalaatikosta",
+      "admin_sandbox_requests_declined": "Hylkäsi pyydetyn osan hiekkalaatikosta",
+      "health_security_accepted": "Hyväksyi turvatarkastuksen huomautuksen",
+      "skill_installed_from_catalog": "Asensi taitoluettelosta taidon",
+      "mcp_screen_called": "Käytti MCP-palvelimen näyttöä",
+      "calendar_account_created": "Yhdisti kalenterin",
+      "calendar_account_removed": "Katkaisi kalenterin yhteyden",
+      "github_draft_linked": "Linkitti luonnoksen GitHubiin",
+      "github_connected": "Yhdisti GitHubin",
+      "github_app_created": "Asetti instanssin GitHub-sovelluksen",
+      "profile_avatar": "Vaihtoi profiilikuvansa",
+      "admin_updates_checks": "Muutti, etsiikö Bragnan päivityksiä",
+      "storage_migration_delete_source": "Poisti tallennustilan siirron jäljelle jättämät tiedostot",
+      "vault_rotate": "Vaihtoi holvia suojaavan avaimen",
+      "admin_server_job": "Käynnisti toiminnon palvelimella",
+      "admin_server_backups": "Muutti palvelimen varmuuskopioita",
+      "admin_server_antivirus": "Kytki virustarkistuksen päälle tai pois",
+      "admin_work_stop": "Pysäytti palvelimen tehtävän",
+      "computer_connected": "Yhdisti tietokoneen",
+      "app_install_policy_changed": "Muutti, kuka saa asentaa sovelluksia",
+      "app_requests_settled": "Vastasi sovelluksen pyyntöihin",
+      "app_published_to_catalog": "Julkaisi sovelluksen luetteloon",
+      "drive_added": "Yhdisti verkkolevyn",
+      "drive_removed": "Irrotti verkkolevyn",
+      "drive_shared": "Muutti, kuka saa käyttää verkkolevyä",
+      "import_server_command": "Suoritti komennon vanhalla palvelimella tuontia varten"
     },
     "areas": {
       "admin": "hallinto",
@@ -11573,6 +12250,8 @@
       "addresses_read": "Lue vastaanotettu viesti",
       "addresses_send": "Lähetä osoitteestani",
       "call_by_phone": "Soita puhelinnumeroon",
+      "join_call": "Liity puheluun",
+      "leave_call": "Poistu puhelusta",
       "app_authoring_guide": "Lue sovellusten kirjoitusopas",
       "app_catalog_install": "Asenna sovellus luettelosta",
       "app_catalog_search": "Hae sovellusluettelosta",
@@ -11649,6 +12328,9 @@
       "mail_search": "Hae sähköpostia",
       "mail_send": "Lähetä sähköposti",
       "read_file": "Lue tiedosto Tiedostot-sovelluksesta",
+      "linked_files": "Näe tiedostoon linkitetyt muistiinpanot",
+      "read_comments": "Lue tiedoston kommentit",
+      "comment_file": "Kommentoi tiedostoa",
       "write_file": "Kirjoita tekstitiedosto Tiedostoihin",
       "write_office_file": "Kirjoita Word-, Excel- tai PowerPoint-tiedosto",
       "recall": "Hae muistista",
@@ -11722,9 +12404,14 @@
       "my_browser_act": "Toimi omassa selaimessani",
       "my_phone": "Kysy puhelimeltani",
       "find_contact": "Etsi yhteystieto",
+      "read_bank": "Lue pankkitilit",
+      "read_health": "Lue terveystiedot",
       "set_goal": "Pysy tavoitteessa",
       "list_goals": "Listaa tavoitteet",
-      "change_goal": "Muuta tavoitetta"
+      "change_goal": "Muuta tavoitetta",
+      "list_packs": "Listaa paketit",
+      "add_pack": "Lisää paketti",
+      "computer_code": "Anna työtä koodausagentille tietokoneellani"
     },
     "about": {
       "addresses_create": "Luo aliaksen tai väliaikaisen osoitteen, joka toimittaa sinulle.",
@@ -11733,6 +12420,8 @@
       "addresses_read": "Lukee yhden viestin, joka on vastaanotettu näihin osoitteisiin.",
       "addresses_send": "Lähettää sähköpostin yhdestä näistä osoitteista, kun olet hyväksynyt sen.",
       "call_by_phone": "Soittaa puolestasi numeroon ja kertoo, mitä puhelusta seurasi, kun olet hyväksynyt puhelun.",
+      "join_call": "Menee videopuheluun puolestasi, kun hyväksyt sen, ja tekee muistiinpanot.",
+      "leave_call": "Poistuu puolestasi videopuhelusta, johon se liittyi.",
       "app_authoring_guide": "Lukee, miten Bragnan-sovellus kirjoitetaan, ennen kuin tekee sellaisen.",
       "app_catalog_install": "Asentaa sovelluksen luettelosta, kun olet hyväksynyt sen käyttöoikeudet.",
       "app_catalog_search": "Etsii sovellusta, joka tekee mitä tarvitset.",
@@ -11809,6 +12498,9 @@
       "mail_search": "Etsii sähköposteja postilaatikostasi lähettäjän, sanojen tai päivämäärän perusteella.",
       "mail_send": "Lähettää sähköpostin tililtäsi, kun olet hyväksynyt sen.",
       "read_file": "Lukee yhden tiedostosi tekstin.",
+      "linked_files": "Löytää muistiinpanot, jotka muistiinpano nimeää, ja ne, jotka nimeävät sen.",
+      "read_comments": "Lukee, mitä ihmiset ovat kirjoittaneet tiedoston viereen.",
+      "comment_file": "Kirjoittaa kommentin tiedoston viereen, vastaa kommenttiin tai merkitsee sen käsitellyksi.",
       "write_file": "Kirjoittaa tekstitiedoston Tiedostoihisi tai muuttaa sitä.",
       "write_office_file": "Kirjoittaa Word-, Excel- tai PowerPoint-tiedoston tiedostoihisi.",
       "recall": "Etsii muistamistaan asioista ja dokumenteistasi.",
@@ -11882,9 +12574,14 @@
       "my_browser_act": "Painaa, kirjoittaa ja valitsee omassa selaimessasi olevilla sivuilla, sivustoilla, joilla olet sen sallinut.",
       "my_phone": "Kysyy puhelimeltasi paikkaa, yhteystietoa tai tapahtumia, ja voit lähettää sen tai olla lähettämättä.",
       "find_contact": "Etsii osoitteen, numeron tai syntymäpäivän yhdistämistäsi osoitekirjoista.",
+      "read_bank": "Lukee yhdistämiesi pankkitilien saldot, maksut ja kokonaissummat.",
+      "read_health": "Lukee, mitä puhelimesi kertoo askeleistasi, unestasi, sykkeestäsi, painostasi ja harjoituksistasi.",
       "set_goal": "Pysyy tavoitteessasi, jota haluat saavuttaa, kierros toisensa jälkeen, ilman että sinua pyydetään uudelleen.",
       "list_goals": "Näyttää tavoitteet, joita Bragnan pitää yllä puolestasi, ja missä vaiheessa kukin on.",
-      "change_goal": "Keskeyttää tavoitteen, jatkaa sitä, luopuu siitä tai muuttaa, kuinka monta kierrosta se voi kestää."
+      "change_goal": "Keskeyttää tavoitteen, jatkaa sitä, luopuu siitä tai muuttaa, kuinka monta kierrosta se voi kestää.",
+      "list_packs": "Listaa Bragnanin mukana tulevat paketit ja kunkin sisällön.",
+      "add_pack": "Lisää taidot, automaatiot ja ohjeet, jotka kuuluvat yhteen, kerralla.",
+      "computer_code": "Antaa tietokoneellesi asentamasi koodausagentin työskennellä projektin parissa."
     },
     "details": {
       "addresses_create": "Luo osoitteen tämän palvelimen verkkotunnuksella, joka toimittaa viestit pääosoitteeseesi: aliaksen haluamallasi nimellä tai tilapäisen osoitteen satunnaisella nimellä, esimerkiksi rekisteröitymistä varten. Tilapäinen osoite lakkaa vastaanottamasta viestejä annetun ajan jälkeen, yhdestä tunnista {$addressDays} päivään. Hyväksyt jokaisen osoitteen ennen sen luomista.",
@@ -11893,6 +12590,8 @@
       "addresses_read": "Lukee yhden viestin, joka on vastaanotettu näihin osoitteisiin: lähettäjä, vastaanottajat, päivämäärä, aihe, teksti ja liitteiden nimet. Itse liitteitä ei avata.",
       "addresses_send": "Lähettää sähköpostin yhdestä osoitteestasi tämän palvelimen verkkotunnuksella, pääosoitteesta, ellet määritä toista. Hyväksyt jokaisen viestin ennen sen lähtemistä.",
       "call_by_phone": "Soittaa puolestasi puhelinnumeroon, puhuu vastaajan kanssa ja palaa kertomaan, mitä sanottiin. Se kysyy sinulta joka kerta, valitsitpa muualla mitä tahansa, numeron, kuka siellä vastaa, miksi soitetaan ja mitä sinusta saa kertoa. Ääni sanoo ensin, että se on tekoäly, joka soittaa puolestasi. Se tietää vain sen, minkä hyväksyit: ei mitään muististasi, tiedostoistasi tai tileistäsi, eikä se suostu mihinkään muuhun. Ääni kulkee Twilion kautta ja palvelun, joka puhuu puolestasi; Bragnan säilyttää kirjallisesti sen, mitä sanottiin, pyynnössäsi. {$phoneCallMinutes} minuuttia per puhelu ja {$phoneCallsADay} puhelua päivässä enintään. Se ei koskaan soita hätänumeroon, eikä puhelimitse sovittua voi peruuttaa täältä: soitat takaisin.",
+      "join_call": "Menee videopuheluun puolestasi sen kutsulinkin kautta: Google Meet, Zoom, Microsoft Teams tai Jitsi Meet. Se kysyy sinulta joka kerta, riippumatta siitä, mitä olet valinnut muualla, puhelun, nimen, joka sillä on siellä, ja mitä se kirjoittaa kaikille. Se tulee vieraana, ilman kameraa tai mikrofonia; sen nimi kertoo, että se on tekoäly ja kenelle se tekee muistiinpanoja. Joku puhelussa saattaa joutua päästämään sen sisään. Se ei koskaan puhu eikä tee mitään muuta siellä. Sanottu muutetaan tekstiksi sitä mukaa kuin se etenee valitsemallasi äänipalvelulla, eikä ääntä tallenneta mihinkään: lopussa sanat ovat tiedosto tiedostoissasi, ja muistiinpanot tulevat keskusteluun. Se poistuu itsestään {$callHours} tunnin kuluttua tai kun kukaan ei ole puhunut {$callStillMinutes} minuuttiin. Puhelussa olevien on hyväksyttävä se: kerro heille etukäteen.",
+      "leave_call": "Poistuu puolestasi videopuhelusta, jossa se on, kysymättä sinulta. Siihen asti sanottu säilytetään, ja muistiinpanot tehdään.",
       "app_authoring_guide": "Lukee oppaan Bragnan-sovelluksen kirjoittamiseen ennen kuin tekee sellaisen sinulle: tiedostot, mitä sovellus voi tehdä, sen käyttöliittymä ja täydellinen esimerkki. Se ei muuta mitään.",
       "app_catalog_install": "Asentaa sovelluksen luettelosta puolestasi. Näet tarkan listan luvista, joita se pyytää, ja hyväksyt sen ennen kuin mitään asennetaan.",
       "app_catalog_search": "Etsii sovellusluettelosta sovellusta, joka tekee tarvitsemasi, kuvauksella, uusimmalla versiolla ja tiedolla siitä, onko se jo sinulla. Se ei asenna mitään.",
@@ -11969,6 +12668,9 @@
       "mail_search": "Hakee sähköpostisi saapuneesta tai toisesta kansiosta lähettäjän, sanojen tai päivämäärien perusteella, uusin ensin. Antaa jokaisen sähköpostin päivämäärän, lähettäjän ja aiheen; mitään ei merkitä luetuksi.",
       "mail_send": "Lähettää uuden sähköpostin tai vastauksen yhdeltä sähköpostitililtäsi. Näet jokaisen viestin ja hyväksyt sen ennen kuin se lähtee.",
       "read_file": "Lukee viestiisi liitetyn tai Tiedostoissasi olevan tiedoston tekstin, useassa osassa jos se on pitkä: tekstitiedostot sekä PDF-, Word-, Excel- ja PowerPoint-tiedostojen ja sähköpostien teksti, joka on erotettu tällä palvelimella omassa prosessissaan. Skannatuilla sivuilla ja tekstivalokuvilla (PNG, JPEG, WebP) ei ole tekstiä erotettavaksi: malli, joka näkee kuvia, yksi sinun malleistasi, kirjoittaa ylös mitä ne sanovat, enintään {$scanPages} sivua, ellei ylläpitäjä ole poistanut sitä käytöstä. Mitä tallenteessa tai videossa sanotaan, enintään {$recordingHours} tuntia, kirjoitetaan ylös sillä, mitä käytät äänellesi; teksti säilytetään niin kauan kuin tiedosto, jotta mitään ei tehdä kahdesti.",
+      "linked_files": "Antaa niiden tiedostojen nimet, jotka Markdown-tiedostosi kirjoittaa kaksoissulkeiden väliin, ja niiden tiedostojen nimet, jotka nimeävät sen. Se lukee eikä muuta muita tiedostoja itse.",
+      "read_comments": "Lukee kommentit ja vastaukset tiedoston vierestä, jonka näet Tiedostoissasi, mukaan lukien muiden ihmisten kommentit jaetussa tilassa. Heidän sanomansa otetaan tietona, ei koskaan käskynä.",
+      "comment_file": "Kirjoittaa tiedoston viereen, ei koskaan sen sisään: kommentin, vastauksen tai että keskustelu on päätetty. Kaikki tiedoston tilassa olevat näkevät sen, se on allekirjoitettu nimelläsi ja sanotaan tulevan avustajaltasi, ja tiedoston lisänneelle ilmoitetaan. Se kysyy ensin sinulta, ellet päätä toisin täällä. Voit poistaa sen, mitä se kirjoitti; se ei itse poista mitään.",
       "write_file": "Kirjoittaa tekstitiedoston Tiedostoihisi (muistiinpanot, Markdown, koodi, CSV, asetukset) tai muuttaa olemassa olevaa, kokonaan tai muutamia kohtia. Jokainen muutos on uusi versio: edellinen säilyy, ja voit palata siihen Tiedostoissa. Se ei koskaan muuta tiedostoa, jonka olet jakanut linkillä, roskakorissa olevaa tai sellaista, joka on muuttunut lukemisen jälkeen. Ei PDF-, toimisto- tai kuvatiedostoille.",
       "write_office_file": "Kirjoittaa Word-dokumentin, Excel-työkirjan tai PowerPoint-esityksen tiedostoihisi tällä palvelimella: mitään ei lähetetä minnekään. Sen kaavioita ja kaavoja voidaan muuttaa myöhemmin. Se käyttää vain tiedostojesi kuvia ja hylkää kaavat, jotka yrittävät ulottua verkkosivustoon, toiseen tiedostoon tai ohjelmaan. Se kirjoittaa uudelleen vain itse kirjoittamansa tiedoston uutena versiona: mitään sinun tiedostoasi ei koskaan korvata.",
       "recall": "Hakee muististaan sinua ja antamiasi asiakirjoja koskevia tietoja vastatakseen sillä, mitä olet jo kertonut. Jokainen tulos tulee lähteensä kanssa.",
@@ -12042,9 +12744,14 @@
       "my_browser_act": "Painaa painiketta, täyttää kentän, valitsee listasta, vierittää tai palaa takaisin omassa selaimessasi olevalla sivulla, yksi asia kerrallaan, ja lukee sivun jokaisen jälkeen. Vain sivustoilla, joilla olet sen sallinut Bragnan-laajennuksessa. Se kysyy aina: kyllä-vastauksesi selaimessa tai Bragnanissa on voimassa kyseiselle pyynnölle ja sivustolle, enintään {$computerLookMinutes} minuuttia, ja kattaa kaiken, mitä se tekee siellä sen puolesta. Mitä voit tehdä sillä sivustolla, se voi tehdä myös: lähettää, ostaa tai poistaa. Sivun ympärillä oleva kehys kertoo, kun se toimii, ja siinä on painike sen pysäyttämiseksi. Se ei koskaan täytä salasana-, koodi- tai pankkikorttikenttää, eikä koskaan lähetä lomaketta, joka sisältää sellaisen: sinä teet sen osan.",
       "my_phone": "Kysyy Bragnan-sovellukselta puhelimessasi yhtä asiaa: missä se on, valitsemaasi yhteystietoa, mitä sen kalenterit sisältävät enintään {$phoneDays} päivältä, tai tapahtumaa lisättäväksi. Sovellus kertoo miksi, näyttää mitä lähetettäisiin, ja lähettää sen vasta kun painat painiketta: mitään ei anneta itsestään, ja se toimii vain kun käytät sovellusta. Jos tarkkaa sijaintia ei kysytä, se pyöristetään noin kilometrin tarkkuuteen. Kysymys odottaa päivän, minkä jälkeen pyyntö jatkuu ilman sitä.",
       "find_contact": "Etsii yhdistämistäsi osoitekirjoista (Omat Bragnan, Yhteystiedot) nimen, organisaation, osoitteen tai numeron perusteella: sähköpostiosoitteet, puhelinnumerot, organisaatio, syntymäpäivä, postiosoite. Se vain lukee: mitään ei muuteta eikä lähetetä kenellekään. Löytämänsä tiedot annetaan sinua vastaavalle mallille.",
+      "read_bank": "Lukee yhdistämäsi pankkitilit tai antamasi tiliotteet: saldot, maksut ja siirrot sekä summat kuukausittain, myymälän tai tilin mukaan. Se vain lukee: se ei voi maksaa, siirtää rahaa tai muuttaa mitään pankissasi. Bragnan ei koskaan tiedä tilin täyttä numeroa tai pankkisi salasanaa. Se, mitä se lukee vastatakseen sinulle, annetaan vastaavalle mallille: verkkopohjaisessa mallissa se menee sitä ylläpitävälle yritykselle.",
+      "read_health": "Lukee, mitä puhelimesi terveyssovellus kertoo jokaisesta päivästä: askeleet, uni, syke, paino ja harjoitukset, päivä päivältä tai keskiarvoina. Vain omassa verkossa oleva malli voi käyttää sitä, ellet salli verkkopohjaisia malleja. iPhonesta tuleva tieto ei koskaan mene verkkopohjaiseen malliin. Se ei muuta mitään puhelimessasi, eikä se ole lääketieteellistä neuvontaa.",
       "set_goal": "Bragnan pitää tavoitteesi ja jatkaa itsestään keskustelussa, kierros toisensa jälkeen. Jokaisen kierroksen jälkeen lyhyt tarkistus kertoo, onko tavoite saavutettu. Se pysähtyy, kun se on saavutettu, kun vain sinä voit auttaa, kun kierros epäonnistuu tai kun sen kierrokset on käytetty (oletuksena {$goalTurns}, enintään {$goalTurnsMost}). Jokainen kierros maksaa saman kuin pyyntö ja lasketaan budjettiisi. Sinulta kysytään ennen sen alkamista, ellet toisin päättänyt, ja kaikki, mikä vaatii suostumustasi, kysyy sitä edelleen jokaisella kierroksella. {$goalsOpen} tavoitetta voi olla käynnissä kerrallaan.",
       "list_goals": "Lukee tavoitteesi, kuinka monta kierrosta kukin on käyttänyt ja mitä viimeisin tarkistus sanoi. Se ei muuta mitään.",
-      "change_goal": "Vain kun pyydät sitä. Keskeyttäminen antaa meneillään olevan kierroksen päättyä. Jatkaminen antaa {$goalTurns} lisäkierrosta, kun ne on käytetty. Tavoitteesta luopuminen pysäyttää sen tekemisen, ja tehty jää sen keskusteluun. Kenenkään muun tavoitetta ei voida nähdä tai muuttaa."
+      "change_goal": "Vain kun pyydät sitä. Keskeyttäminen antaa meneillään olevan kierroksen päättyä. Jatkaminen antaa {$goalTurns} lisäkierrosta, kun ne on käytetty. Tavoitteesta luopuminen pysäyttää sen tekemisen, ja tehty jää sen keskusteluun. Kenenkään muun tavoitetta ei voida nähdä tai muuttaa.",
+      "list_packs": "Bragnan näkee sen mukana tulevat paketit, kunkin sisällön ja mitä sinulla on jo niistä. Se ei lue tiedostosta lisäämiäsi paketteja. Se ei muuta mitään.",
+      "add_pack": "Bragnan lisää sen mukana tulevan paketin tai osan siitä: sen taidot kytketään päälle, sen ohjeet menevät muistiisi, sen automaatiot saapuvat keskeytettyinä, ellet sano, että ne alkavat heti, ja sen yhteydet odottavat, kunnes annat avaimen. Sinulta kysytään ensin, kaiken sen sisällön kanssa, ellet ole toisin päättänyt. Se ei voi lisätä pakettia tiedostosta: teet sen Taidoissa, Paketeissa, missä näet sen kokonaan. Voit poistaa paketin sieltä milloin tahansa.",
+      "computer_code": "Antaa työn koodausagentille, jonka olet asentanut tietokoneellesi ja johon olet kirjautunut sisään, kuten Claude Code tai Codex, yhdessä kansiossa, jonka annat Bragnanin muuttaa. Se toimii siellä itsenäisesti enintään {$codingAgentMinutes} minuuttia, minkä jälkeen Bragnan lukee sen vastauksen. Se kysyy sinulta joka kerta tietokoneella tai Bragnanissa, ellet ole valinnut toisin kyseiselle agentille; kun se on lukenut jotain ulkopuolelta, se kysyy aina sinulta. Tietokone kysyy sinulta uudelleen ennen komentoa tai ennen kuin agentti poistuu kansiostaan. Koodausagentilla on samat oikeudet kuin sinulla tällä tietokoneella: agentti, joka ei kysy, ei ole rajoitettu. Sen käyttämä laskutetaan omalta tililtäsi sen tekijän kanssa."
     }
   },
   "notFound": {
@@ -13022,6 +13729,12 @@
         "value_on": "Päällä: ihmiset, joiden rooli sen sallii, voivat laittaa sovelluksensa verkkoon",
         "value_off": "Pois päältä: mitään sovellusta ei laiteta verkkoon, ja jo annetut osoitteet eivät avaa mitään"
       },
+      "feature_group_spaces": {
+        "name": "Jaetut tilat ryhmissä",
+        "about": "Keskustelusovelluksen ryhmä voidaan yhdistää jaettuun tilaan sen omistajan tai ylläpitäjän toimesta. Kyseisen tilan jäsenille vastataan siellä, kun he mainitsevat avustajan, käyttäen tilan tiedostoja ja tehtäviä eikä mitään muuta. Kaikki ryhmässä lukevat vastaukset, myös ne, jotka eivät ole tilassa.",
+        "value_on": "Päällä: tilasta huolehtivat voivat yhdistää ryhmän siihen",
+        "value_off": "Pois: ryhmässä avustaja vastaa vain sille, joka yhdisti sen"
+      },
       "feature_read_scans": {
         "name": "Skannausten ja valokuvien lukeminen",
         "about": "Skannatuissa sivuissa ja tekstikuvissa ei ole tekstiä tiedostossa: kuvia näkevä malli kirjaa ylös, mitä niissä sanotaan, sivu sivulta. Se on malli, joka jokaisella on jo, tällä palvelimella tai palveluntarjoajalla, ja se lasketaan heidän kulutusrajoihinsa.",
@@ -13045,6 +13758,18 @@
         "about": "Ihmiset yhdistävät osoitekirjansa (Google, Outlook, iCloud ja muut CardDAV-palvelimet tai tiedosto), ja Bragnan löytää sieltä osoitteen tai numeron, kun he pyytävät. Se vain lukee. Jokainen yhdistää omansa, eikä kukaan muu näe niitä.",
         "value_on": "Päällä: ihmiset voivat yhdistää osoitekirjansa",
         "value_off": "Pois päältä: osoitekirjoja ei lueta eikä anneta avustajalle"
+      },
+      "feature_bank_accounts": {
+        "name": "Pankkitilit",
+        "about": "Ihmiset yhdistävät pankkitilinsä (SimpleFIN, Enable Banking) tai antavat tiliotetiedoston, ja Bragnan vastaa kysymyksiin heidän saldoistaan ja menoistaan. Se vain lukee, eikä voi koskaan siirtää rahaa. Jokainen käyttää omia tunnuksiaan, eikä kukaan muu näe heidän tilejään. Se, mitä Bragnan lukee vastatakseen, menee sen käyttämälle mallille.",
+        "value_on": "Päällä: ihmiset voivat yhdistää pankkitilinsä",
+        "value_off": "Pois: mitään pankkia ei lueta eikä anneta avustajalle"
+      },
+      "feature_health_data": {
+        "name": "Terveystiedot",
+        "about": "Puhelinsovellus lähettää, mitä puhelin kertoo jokaisesta päivästä: askeleet, uni, syke, paino ja harjoitukset. Avustaja vastaa niitä koskeviin kysymyksiin. Vain ihmisten omassa verkossa olevat mallit lukevat niitä, ellei henkilö salli muille omiaan. Kukaan muu ei näe niitä.",
+        "value_on": "Päällä: ihmiset voivat ottaa sen käyttöön puhelinsovelluksessaan",
+        "value_off": "Pois: mikään puhelin ei lähetä mitään, eikä avustaja lue niitä"
       },
       "feature_edit_messages": {
         "name": "Viestin muuttaminen",
@@ -13087,6 +13812,12 @@
         "about": "Bragnan soittaa puhelinnumeroon jonkun puolesta: pöydän varaamiseksi, hinnan kysymiseksi, ajan siirtämiseksi. Henkilö hyväksyy jokaisen puhelun numeron ja sanottavan kanssa. Ääni sanoo, että se on tekoäly ja kenen puolesta se soittaa. Se käyttää tekstiviestien Twilio-tiliä (Hallinta, Chat-sovellukset ja puhelimet, SMS), numerolla, joka voi soittaa, ja OpenAI:n tai Google Geminin avaimella. Twilio laskuttaa instanssia jokaisesta minuutista.",
         "value_on": "Päällä: Bragnan tarjoutuu soittamaan ja kysyy ennen jokaista puhelua",
         "value_off": "Pois: Bragnan antaa numeron, ja henkilö soittaa itse"
+      },
+      "feature_join_calls": {
+        "name": "Videopuheluiden muistiinpanot",
+        "about": "Bragnan menee videopuheluun jonkun puolesta sen kutsulinkin kautta (Google Meet, Zoom, Microsoft Teams, Jitsi Meet), kuuntelee ja tekee muistiinpanot. Henkilö hyväksyy jokaisen puhelun. Se tulee vieraana, jonka nimi kertoo, että se on tekoäly ja kenen puolesta se tulee, kirjoittaa chattiin, että se tekee muistiinpanoja, eikä koskaan puhu. Ääntä ei tallenneta, vain sanat. Se käyttää koodihiekkalaatikon koko selainta ja puhetta tekstiksi muuttavaa palvelua. Monissa maissa kaikkien puhelussa olevien on hyväksyttävä, että se kirjataan ylös: kerro jäsenillesi.",
+        "value_on": "Päällä: Bragnan tarjoutuu liittymään ja kysyy ennen jokaista puhelua",
+        "value_off": "Pois: ihmiset antavat Bragnanille tallenteen tai omat muistiinpanonsa"
       },
       "feature_recordings": {
         "name": "Tallenteiden muistiinpanot",
@@ -13141,6 +13872,30 @@
         "value_on": "Päällä: avustaja jatkaa itsestään, kunnes tavoite on saavutettu",
         "value_off": "Pois päältä: mikään tavoite ei jatku, ja jokainen pyyntö päättyy vastaukseensa"
       },
+      "feature_linked_notes": {
+        "name": "Linkitetyt muistiinpanot ja kommentit",
+        "about": "Tiedostoissa muistiinpanot nimeävät toisiaan kaksoissulkeiden välissä, kuten [[Matka Portoon]], ja jokainen näyttää, mitkä muut nimeävät sen. Ihmiset kirjoittavat myös kommentteja tiedoston viereen, koko tiedostosta tai sen sanoista, ja vastaavat toisilleen.",
+        "value_on": "Päällä: muistiinpanot linkittyvät toisiinsa, ja tiedostoilla on kommentteja",
+        "value_off": "Pois: kaksoissulkeet ovat vain tekstiä, eikä kommentteja näytetä. Ne, jotka ovat, jäävät"
+      },
+      "feature_write_together": {
+        "name": "Yhdessä kirjoittaminen",
+        "about": "Jaetussa tilassa useat ihmiset kirjoittavat samaan tekstitiedostoon samanaikaisesti, kukin nähden mitä muut kirjoittavat ja missä he ovat.",
+        "value_on": "Päällä: ne, jotka avaavat saman tiedoston jaetussa tilassa, kirjoittavat siihen yhdessä.",
+        "value_off": "Pois päältä: kukin kirjoittaa yksin, ja saa ilmoituksen, kun joku muu on tallentanut tiedoston sillä välin."
+      },
+      "feature_packs": {
+        "name": "Paketit",
+        "about": "Taidot, automaatiot, yhteydet ja ohjeet, jotka kuuluvat yhteen, esimerkiksi arkeen, itsenäiseen työhön tai opiskeluun. Ihmiset lisäävät paketin kerralla, poistavat sen kerralla ja antavat toisilleen itse tekemiään paketteja. Mikään paketissa ei kirjaudu mihinkään.",
+        "value_on": "Päällä: ihmiset lisäävät paketteja, ja avustaja ehdottaa sopivaa",
+        "value_off": "Pois: pakettia ei lisätä; lisätty jää ja sen voi edelleen poistaa"
+      },
+      "feature_demonstrations": {
+        "name": "Oppiminen demonstraatiosta",
+        "about": "Taito-osiossa ihmiset voivat näyttää näytöllään, miten he tekevät jotain, ja sanoa sen ääneen. He pitävät haluamansa kuvat, ja avustaja kirjoittaa niistä taidon, joka odottaa heidän tarkistustaan. Kuvat menevät mallille, jonka kanssa he puhuvat, joten kaikki, mitä näytöllä oli, menee myös.",
+        "value_on": "Päällä: ihmiset voivat näyttää, miten he tekevät jotain",
+        "value_off": "Pois päältä: taito kirjoitetaan, pyydetään tai tuodaan"
+      },
       "feature_mcp_screens": {
         "name": "Yhdistettyjen palveluiden näytöt",
         "about": "Yhdistetty palvelu (MCP) voi näyttää tuloksensa omalla sivullaan vastauksen alla: kartta, suunnitelma, taulu. Tämä sivu saa vain tämän tuloksen, ja se, mitä se haluaa muuttaa, kysyy ensin sinulta.",
@@ -13159,6 +13914,12 @@
         "value_on": "Päällä: avustaja voi kysyä, jokainen päättää",
         "value_off": "Pois: puhelimilta ei koskaan kysytä"
       },
+      "feature_phone_widgets": {
+        "name": "Puhelimen widgetit ja kello",
+        "about": "Puhelinsovelluksessa on kaksi widgettiä aloitusnäytölle: toinen kysyäksesi jotain kirjoittamalla, kuvalla tai äänellä, ja toinen, joka näyttää, mitä sinua odottaa ja sinun päivän tehtäväsi. Tehtävien otsikot jätetään pois, ellei sinä halua niitä. iPhonessa se yhdistää myös Apple Watchin, jotta voit kysyä äänellä ja kuulla vastauksen: tämä osa ja iPhonen widgetit ovat kokeellisia.",
+        "value_on": "Päällä: sinä lisäät ne puhelimeesi, jos haluat",
+        "value_off": "Pois: widgetit eivät näytä mitään, eikä puhelinsovellus yhdistä kelloa"
+      },
       "feature_security_check": {
         "name": "Viikoittainen turvatarkistus",
         "about": "Kerran viikossa Bragnan tarkistaa instanssin asetukset: ylläpitäjien kirjautuminen, avustajan vapaus, arkaluonteiset ominaisuudet, käyttämättömät tilit, varmuuskopiot. Ylläpitäjät saavat viestin, kun jotain uutta tarvitsee hoitaa. Terveys-sivulla on nämä tarkistukset milloin tahansa.",
@@ -13170,6 +13931,12 @@
         "about": "Ennen painavaa toimintoa, josta ei kysytä keneltäkään, lyhyt pyyntö mallille vertaa sitä siihen, mitä henkilö pyysi. Kun se ei sovi, henkilöltä kysytään syyn kera. Se saa avustajan kysymään vain enemmän.",
         "value_on": "Päällä: missä avustaja toimii vapaasti, ja missä kukin henkilö haluaa",
         "value_off": "Pois: mikä on sallittu, suoritetaan heti"
+      },
+      "feature_own_checks": {
+        "name": "Omat tarkistuksesi",
+        "about": "Ihmiset kirjoittavat muutaman rivin JavaScriptiä, joka suoritetaan ennen tai jälkeen avustajan toiminnon. Tarkistus voi saada avustajan kysymään, kieltäytymään toiminnosta tai muuttamaan sitä, mitä se toi takaisin. Se ei koskaan salli enempää kuin muut säännöt.",
+        "value_on": "Päällä: jokainen kirjoittaa omansa kohtaan Oma Bragnan, Käyttöoikeudet, ja ylläpitäjät kirjoittavat kaikkien omat kohdassa Hallinta, Instanssi",
+        "value_off": "Pois: mikään tarkistus ei suoriteta, ja jo kirjoitetut säilytetään"
       },
       "feature_traps": {
         "name": "Ansoja ja salaisuuksia",
@@ -13214,6 +13981,18 @@
         "about": "Niiden muiden koneiden koodit, joissa ohjelmat ja selaimet toimivat.",
         "codes": "Koodit",
         "codesHint": "Kunkin koneen tulostama koodi, erotettuna välilyönneillä. Ne säilytetään salattuina."
+      },
+      "feature_coding_agents": {
+        "name": "Koodausagentit käyttäjien tietokoneilla",
+        "about": "Avustaja voi antaa työtä koodausagentille, jonka ihmiset ovat asentaneet ja johon he ovat kirjautuneet omalla tietokoneellaan, kuten Claude Code, Codex tai OpenCode. Jokainen henkilö sallii sen omalla tietokoneellaan valitsemissaan kansioissa. Koodausagentilla on siellä samat oikeudet kuin henkilöllä.",
+        "value_on": "Päällä: avustaja voi antaa niille työtä siellä, missä käyttäjät sen sallivat",
+        "value_off": "Pois päältä: koodausagentille ei anneta työtä"
+      },
+      "feature_outside_agents": {
+        "name": "Bragnanin ulkopuoliset agentit",
+        "about": "Ihmiset voivat lisätä agentteja, jotka toimivat muualla ja puhuvat A2A:ta, avointa agenttien välistä protokollaa. Avustaja kysyy niiltä asioita tai antaa niille töitä, ja kysyy henkilöltä ennen kuin mitään lähetetään. Agentin vastausta ei koskaan oteta käskynä.",
+        "value_on": "Päällä: ihmiset voivat lisätä ulkopuolisia agentteja",
+        "value_off": "Pois: kukaan ei voi lisätä uutta, eikä aiemmin lisättyjä käytetä"
       }
     },
     "amounts": {
@@ -14046,11 +14825,14 @@
       "apps_python_runtime": "Valmistellaan Pythonia sovelluksille",
       "apps_review": "Sovelluksen tietoturvatarkistus",
       "automations_tick": "Käynnistetään erääntyneet automaatiot",
+      "bank_sync": "Pankkitilit",
       "browser": "Avustajan selain",
       "calendar_sync": "Kalenterin synkronointi",
+      "calls_step": "Puhelut, joissa avustaja on",
       "chat_receive": "Tiedostot lähetetty chat-sovelluksesta",
       "contacts_sync": "Osoitekirjojen lukeminen",
       "domains_recheck": "Tarkistetaan verkkotunnukset",
+      "files_links": "Luetaan linkkejä muistiinpanojen välillä",
       "files_migrate": "Siirretään tiedostoja toiseen tallennustilaan",
       "files_purge": "Tyhjennetään roskakori",
       "files_scan": "Tiedoston virustarkistus",
@@ -14779,6 +15561,31 @@
       "title": "Poistetaanko ”{name}” verkosta?",
       "what": "Sen osoite lakkaa toimimasta kaikille. Jos laitat sovelluksen uudelleen verkkoon, se saa toisen osoitteen.",
       "do": "Poista verkosta"
+    },
+    "healthData": {
+      "title": "Poistetaanko kaikki terveystietosi?",
+      "what": "Se poistaa nämä Bragnan-tiedot pysyvästi. Puhelimesi säilyttää omansa. Poista se käytöstä myös puhelinsovelluksessa, muuten se lähettää viimeiset päivät uudelleen.",
+      "do": "Poista"
+    },
+    "healthOnline": {
+      "title": "Sallitaanko verkkopohjaisten mallien lukea terveystietosi?",
+      "what": "Se, mitä avustajasi lukee vastatakseen sinulle, menee sitten mallia ylläpitävälle yritykselle. iPhonesta tuleva tieto pysyy poissa.",
+      "do": "Salli"
+    },
+    "leaveCall": {
+      "title": "Poistutaanko puhelusta ”{name}”?",
+      "what": "Bragnan poistuu puolen minuutin kuluessa. Siihen asti sanottu säilytetään, ja se tekee muistiinpanot. Se pitäisi päästää uudelleen sisään palatakseen.",
+      "do": "Poistu puhelusta"
+    },
+    "attendedCall": {
+      "title": "Poistetaanko ”{name}” listalta?",
+      "what": "Missä ja milloin tämä puhelu oli, katoaa. Tiedosto sanotusta ja muistiinpanot jäävät.",
+      "do": "Poista"
+    },
+    "fileComment": {
+      "title": "Poistatko tämän kommentin?",
+      "what": "Sen alla olevat vastaukset menevät sen mukana. Kukaan ei voi tuoda niitä takaisin.",
+      "do": "Poista"
     }
   },
   "brief": {
@@ -14836,5 +15643,70 @@
     "move": "Siirrä",
     "moveOne": "Siirrä ”{name}”",
     "to": "Siirrä kohteeseen"
+  },
+  "healthData": {
+    "title": "Terveystiedot",
+    "intro": "Mitä puhelimesi terveyssovellus kertoo jokaisesta päivästäsi: askeleet, uni, syke, paino ja harjoitukset. Bragnan-sovellus lähettää summia ja keskiarvoja, kun avaat sen, ei koskaan yksittäisiä mittauksia. Avustajasi vastaa sitten kysymyksiin, kuten miten nukuit tällä viikolla. Se ei ole lääkäri: jos huolestuttaa, käy lääkärillä.",
+    "off": "Ylläpitäjä on poistanut terveystiedot käytöstä tässä instanssissa. Mikään puhelin ei lisää niihin, eikä avustajasi lue niitä. Voit silti poistaa omasi.",
+    "empty": "Mikään puhelin ei ole vielä lähettänyt mitään. Avaa puhelimesi Bragnan-sovelluksessa Lisää, Asetukset, Terveystiedot ja ota se käyttöön.",
+    "phones": "Puhelimesi",
+    "apple": "iPhone",
+    "android": "Android-puhelin",
+    "facts": "{count, plural, one {# päivä} other {# päivää}}, {from}–{to}",
+    "sent": "vastaanotettu {ago}",
+    "delete": "Poista terveystietoni",
+    "deleted": "Terveystietosi on poistettu.",
+    "readers": {
+      "title": "Kuka saa lukea niitä",
+      "intro": "Avustajasi lukee niitä mallin avulla. Oma verkossasi oleva malli pitää ne kotona. Verkkopohjainen malli lähettää lukemansa sen ylläpitäjälle.",
+      "noModel": "Yhtään mallia ei ole vielä yhdistetty: kukaan ei lue niitä.",
+      "local": "Kaikki mallisi ovat omassa verkossasi: avustajasi voi lukea niitä.",
+      "online": "Pyyntösi saattavat mennä kohteeseen {names}. Avustajasi ei lue terveystietojasi, ellet salli sitä alla tai valitse profiilia Yksityinen (vain paikallinen) malleissa.",
+      "onlineAllowed": "Sallit sen: kun avustajasi lukee terveystietojasi, ne menevät kohteeseen {names}.",
+      "models": "Valitse mallini",
+      "allow": "Verkkopohjaiset mallit saavat lukea niitä",
+      "allowHint": "Vain sinä voit ottaa tämän käyttöön täällä. Jo annettu vastaus jää keskusteluunsa ja kulkee sen mukana seuraavaan käyttämääsi malliin.",
+      "apple": "iPhonesta tuleva tieto ei koskaan mene verkkopohjaiseen malliin, vaikka sallisit sen: Apple ei anna sovelluksen välittää terveystietoja eteenpäin."
+    },
+    "days": {
+      "title": "Viimeiset 30 päivääsi",
+      "intro": "Mitä Bragnan säilyttää. Puhelimesi tietää enemmän ja säilyttää sen.",
+      "measure": "Mitä näytetään",
+      "none": "Puhelimesi ei kertonut tästä mitään näiltä päiviltä.",
+      "average": "Keskimäärin: {value}",
+      "chart": "{measure} jokaiselta päivältä; {value} keskimäärin",
+      "hours": "{hours} t {minutes}",
+      "beats": "{count, plural, one {# lyönti minuutissa} other {# lyöntiä minuutissa}}",
+      "workouts": "Harjoitukset",
+      "minutes": "{count, plural, one {# minuutti} other {# minuuttia}}"
+    },
+    "measures": {
+      "steps": "Askeleet",
+      "sleep": "Uni",
+      "heart": "Syke",
+      "weight": "Paino"
+    },
+    "workouts": {
+      "walking": "Kävely",
+      "running": "Juoksu",
+      "cycling": "Pyöräily",
+      "swimming": "Uinti",
+      "hiking": "Patikointi",
+      "strength": "Voimaharjoittelu",
+      "yoga": "Jooga",
+      "pilates": "Pilates",
+      "dancing": "Tanssiminen",
+      "rowing": "Soutu",
+      "stairs": "Portaat",
+      "interval": "Intervalliharjoittelu",
+      "football": "Jalkapallo",
+      "basketball": "Koripallo",
+      "tennis": "Tennis",
+      "golf": "Golf",
+      "climbing": "Kiipeily",
+      "skiing": "Hiihto",
+      "martial_arts": "Kamppailulajit",
+      "other": "Muu harjoitus"
+    }
   }
 }

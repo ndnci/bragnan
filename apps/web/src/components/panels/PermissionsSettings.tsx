@@ -13,6 +13,7 @@ import { InfoBadge } from "../Explain";
 import { Select } from "../Select";
 import { PanelSkeleton } from "./ui";
 import { bySubject, useToolText, useToolTitle } from "@/lib/tools";
+import { MyChecks } from "./OwnChecks";
 import { SecondOpinionSettings } from "./SecondOpinionSettings";
 import { useSure } from "@/lib/useSure";
 
@@ -59,6 +60,8 @@ export function PermissionsSettings() {
       {tools.data.grants.length > 0 && <Grants grants={tools.data.grants} onError={onError} />}
 
       <SecondOpinionSettings />
+
+      <MyChecks />
 
       <ToolRules tools={tools.data.tools} free={tools.data.free} onError={onError} />
     </div>

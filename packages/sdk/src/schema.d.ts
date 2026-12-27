@@ -2433,6 +2433,73 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/attended-calls": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listAttendedCalls"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/attended-calls/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Takes a call that is over out of the list. The file of its words and its notes stay. */
+        delete: operations["forgetAttendedCall"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/attended-calls/{id}/keep": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Puts the words of a call in Files once more, when there was no room for them. */
+        post: operations["keepAttendedCall"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/attended-calls/{id}/leave": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** The assistant leaves within half a minute; what was said until then is kept. */
+        post: operations["leaveAttendedCall"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/auth/login": {
         parameters: {
             query?: never;
@@ -3098,6 +3165,193 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/bank": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The banks the person connected and their accounts. */
+        get: operations["getBank"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/bank/back": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The person comes back from their bank. Only the one who left can finish: their session finds the source. */
+        get: operations["bankBack"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/bank/banks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The banks of a country that Enable Banking reads. */
+        get: operations["listBanks"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/bank/connect": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Asks a bank for the permission to read: gives the address where the person says yes. */
+        post: operations["connectBank"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/bank/file": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Keeps the lines of a statement (CSV, OFX, CAMT.053). Those that are already there are not added again. */
+        post: operations["importStatement"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/bank/file/look": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Looks at a statement without keeping anything: what it is, and how its lines are understood. */
+        post: operations["lookAtStatement"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/bank/key": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Keeps the person's own key of Enable Banking, once it works. */
+        put: operations["saveBankKey"];
+        post?: never;
+        /** Forgets the key. What was read stays; the banks it opened are not read any more. */
+        delete: operations["forgetBankKey"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/bank/lines": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The lines of the accounts, the latest first. */
+        get: operations["listBankLines"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/bank/simplefin": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["connectSimplefin"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/bank/sources/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Takes a bank out of Bragnan with its accounts and their lines, and ends the permission given there. */
+        delete: operations["removeBankSource"];
+        options?: never;
+        head?: never;
+        patch: operations["renameBankSource"];
+        trace?: never;
+    };
+    "/api/v1/bank/sources/{id}/sync": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reads a bank now, also one that failed too many times. */
+        post: operations["syncBankSource"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/browser/recordings": {
         parameters: {
             query?: never;
@@ -3617,6 +3871,73 @@ export interface paths {
         options?: never;
         head?: never;
         patch: operations["updateChatLink"];
+        trace?: never;
+    };
+    "/api/v1/checks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listOwnChecks"];
+        put?: never;
+        /** Its program is started once, to see which of its two functions it has. */
+        post: operations["addOwnCheck"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/checks/try": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Runs a program on an action that is only imagined: nothing is done, and nothing is kept. */
+        post: operations["tryOwnCheck"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/checks/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** `instance` is not looked at: whose it is stays. */
+        put: operations["changeOwnCheck"];
+        post?: never;
+        delete: operations["deleteOwnCheck"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/checks/{id}/enabled": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["enableOwnCheck"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/clips": {
@@ -4141,6 +4462,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/files/comments/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Deletes one's own comment, with the answers under it. Possible when the feature is off too. */
+        delete: operations["deleteFileComment"];
+        options?: never;
+        head?: never;
+        /** Changes one's own comment, or says that one is settled. */
+        patch: operations["updateFileComment"];
+        trace?: never;
+    };
     "/api/v1/files/links/{id}": {
         parameters: {
             query?: never;
@@ -4272,6 +4611,76 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/files/together/{room}/changes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["changeFileRoom"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/files/together/{room}/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Server-Sent Events of a room: `change` (`id` = its number, `data` in base64; resumable with `Last-Event-ID` or `?after=`),
+         *     `saved`, `here`, and `over` when the room gave its place to another or is closed to this person.
+         */
+        get: operations["streamFileRoom"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/files/together/{room}/here": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Tells the others where one is in the text, or that one leaves. Nothing of it is kept. */
+        post: operations["hereInFileRoom"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/files/together/{room}/saved": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Says that what the room held is now a version of the file. */
+        post: operations["fileRoomSaved"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/files/trash/empty": {
         parameters: {
             query?: never;
@@ -4335,6 +4744,23 @@ export interface paths {
         options?: never;
         head?: never;
         patch: operations["updateFile"];
+        trace?: never;
+    };
+    "/api/v1/files/{id}/comments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listFileComments"];
+        put?: never;
+        /** Writes a comment on a file, or an answer to one. */
+        post: operations["createFileComment"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/files/{id}/content": {
@@ -4403,6 +4829,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/files/{id}/notes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The names a Markdown file writes between double brackets, and the files that name this one. */
+        get: operations["getNoteLinks"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/files/{id}/notes/follow": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Where a name written in this file leads. */
+        get: operations["followNoteLink"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/files/{id}/picture": {
         parameters: {
             query?: never;
@@ -4433,6 +4893,23 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["restoreFile"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/files/{id}/together": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Enters the room where a file is being written; the first one there makes it. */
+        post: operations["enterFileRoom"];
         delete?: never;
         options?: never;
         head?: never;
@@ -4808,6 +5285,38 @@ export interface paths {
         };
         get: operations["healthReport"];
         put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/health-data": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getHealthData"];
+        put?: never;
+        post?: never;
+        delete: operations["deleteHealthData"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/health-data/days": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listHealthDays"];
+        put: operations["sendHealthDays"];
         post?: never;
         delete?: never;
         options?: never;
@@ -7103,6 +7612,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/notifications/{id}/reminders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Whether one thing that waits for a decision is said again (ADR-0224). */
+        post: operations["remindNotification"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/oauth/callback": {
         parameters: {
             query?: never;
@@ -7238,6 +7764,91 @@ export interface paths {
         put?: never;
         post?: never;
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/packs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listPacks"];
+        put?: never;
+        /** Adds what was chosen of a pack, all of it or nothing. */
+        post: operations["addPack"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/packs/make": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** The file of a pack made from what the caller has. Nothing is kept here, and nothing is sent. */
+        post: operations["makePack"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/packs/parts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What the caller has that could go in a pack, and why the rest cannot. */
+        get: operations["packParts"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/packs/read": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** What a file holds, whole, and what the caller has of it already. Nothing is kept nor added. */
+        post: operations["readPack"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/packs/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Takes away what a pack brought; what the caller changed since is theirs, and stays. */
+        delete: operations["removePack"];
         options?: never;
         head?: never;
         patch?: never;
@@ -12331,12 +12942,15 @@ export interface components {
              *     would have let it run; `unknown_address` when, after such content, it wants to open an address
              *     that nobody gave it; `secret` when it would send a private key, the key of a service or the number of
              *     a card; `trap` when the request met a text made to steer the assistant; `second_opinion` when another look
-             *     found that it does not fit what was asked; absent when the tool's own rule asked.
+             *     found that it does not fit what was asked; `own_check` when a check that the person or their
+             *     administrator wrote asks; `own_check_failed` when such a check did not work; absent when the tool's own
+             *     rule asked.
              */
             reason?: string | null;
             /**
              * @description For `secret`, what it would send: `private_key`, `key` or `card`. For `second_opinion`, what does not fit,
-             *     in the person's language; absent when no opinion could be given.
+             *     in the person's language; absent when no opinion could be given. For `own_check`, its name and what it says;
+             *     for `own_check_failed`, its name.
              */
             reason_detail?: string | null;
             /** @description `once`, `site`, `request`, `hour`, `day` or `always` once answered. */
@@ -12409,6 +13023,54 @@ export interface components {
             user_id: string;
             /** Format: uuid */
             workspace_id: string;
+        };
+        /** @description A call, as its person sees it. */
+        AttendedCall: {
+            /** Format: date-time */
+            began_at?: string | null;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            ended_at?: string | null;
+            /** Format: uuid */
+            file_id?: string | null;
+            host: string;
+            /** Format: uuid */
+            id: string;
+            /** @description It was told to leave, and is leaving. */
+            leaving: boolean;
+            /** Format: uuid */
+            notes_run_id?: string | null;
+            /**
+             * Format: uuid
+             * @description The request that asked for it, and the one that makes the notes.
+             */
+            run_id?: string | null;
+            /** @description What the page said when it was not joined. */
+            says?: string | null;
+            /**
+             * Format: int32
+             * @description How long it listened.
+             */
+            seconds: number;
+            /** @description `jitsi`, `meet`, `zoom` or `teams`. */
+            service: string;
+            /** @description `coming`, `waiting` (to be let in), `in` or `over`. */
+            state: string;
+            title: string;
+            /** @description The words are still here: they could not be put in Files. */
+            unkept: boolean;
+            /**
+             * @description How it ended, in one word: `ended`, `left`, `quiet`, `too_long`, `not_let_in`, `refused`, `account`, `password`,
+             *     `no_such_call`, `not_started`, `full`, `unreachable`, `budget`, `engine`, `lost`…
+             */
+            why?: string | null;
+        };
+        AttendedCalls: {
+            /** @description The newest first. */
+            calls: components["schemas"]["AttendedCall"][];
+            /** @description Off: those there were stay, and no other is joined. */
+            on: boolean;
         };
         AuditPage: {
             entries: components["schemas"]["AuditRecord"][];
@@ -12826,6 +13488,106 @@ export interface components {
             /** @description Back up every night (needs the manager). */
             nightly: boolean;
         };
+        /** @description An account as the person and their assistant read it. */
+        BankAccount: {
+            /** @description Exact, such as `-1234.5`. */
+            balance?: string | null;
+            /** @description Days are `2026-05-04`. */
+            balance_on?: string | null;
+            /** @description The bank, when the source has several. */
+            bank?: string | null;
+            currency: string;
+            /** @description The last characters of its number. */
+            ending?: string | null;
+            first_day?: string | null;
+            /** Format: uuid */
+            id: string;
+            last_day?: string | null;
+            /** Format: int64 */
+            lines: number;
+            name: string;
+            /** Format: uuid */
+            source_id: string;
+        };
+        BankChoice: {
+            /**
+             * Format: int64
+             * @description Days the permission lasts there.
+             */
+            days: number;
+            name: string;
+        };
+        /** @description What is shown of the key of Enable Banking. */
+        BankKey: {
+            application_id: string;
+            /** @description The countries of its banks. */
+            countries: string[];
+        };
+        /** @description A line as the person and their assistant read it. */
+        BankLine: {
+            /** Format: uuid */
+            account_id: string;
+            /** @description Exact; less than zero when money went out. */
+            amount: string;
+            currency: string;
+            /** @description `2026-05-04`. */
+            day: string;
+            /** Format: uuid */
+            id: string;
+            pending: boolean;
+            what?: string | null;
+            who?: string | null;
+        };
+        BankLines: {
+            lines: components["schemas"]["BankLine"][];
+            /** @description There are more than those given. */
+            more: boolean;
+        };
+        BankOverview: {
+            accounts: components["schemas"]["BankAccount"][];
+            /** @description Where they make that key, and where they make a token of SimpleFIN. */
+            enable_site: string;
+            key?: components["schemas"]["BankKey"] | null;
+            /** @description Off: what is there stays, and is neither read again nor given to the assistant. */
+            on: boolean;
+            /** @description The address to give to their application there. */
+            redirect_url: string;
+            simplefin_site: string;
+            sources: components["schemas"]["BankSource"][];
+        };
+        BankSource: {
+            /** @description Enable Banking: the bank and its country. */
+            bank?: string | null;
+            country?: string | null;
+            /** Format: date-time */
+            created_at: string;
+            /** @description It failed too many times in a row, or the person must act: nothing more is tried until they ask. */
+            given_up: boolean;
+            /** Format: uuid */
+            id: string;
+            /** @description `simplefin`, `enable` or `file`. */
+            kind: string;
+            label: string;
+            /** @description It is being read now. */
+            reading: boolean;
+            /** @description `ok`, `waiting` (the person is at their bank), or the last problem: a code of `bragnan_bank::Failure`. */
+            status: string;
+            /** Format: date-time */
+            synced_at?: string | null;
+            /**
+             * Format: date-time
+             * @description When the permission given at the bank ends.
+             */
+            valid_until?: string | null;
+        };
+        BankSourceUpdate: {
+            label: string;
+        };
+        /**
+         * @description Which way money went.
+         * @enum {string}
+         */
+        BankWay: "out" | "in";
         Benchmark: {
             /**
              * Format: double
@@ -13521,12 +14283,26 @@ export interface components {
              * @description The chat it was connected from: unlinking that one disconnects it too.
              */
             link_id: string;
+            /**
+             * Format: uuid
+             * @description The shared space it is tied to: the members of that space are answered there when they call the assistant, with the
+             *     files and the tasks of that space only (ADR-0221).
+             */
+            space_id?: string | null;
             /** @description Its name in the app; empty when the app does not give it. */
             title: string;
         };
         ChatGroupUpdate: {
-            /** @description Everything the person writes there is answered; otherwise only what mentions the assistant. */
-            every_message: boolean;
+            /**
+             * @description Everything the person writes there is answered; otherwise only what mentions the assistant. A group tied to a shared
+             *     space is always answered only when the assistant is mentioned.
+             */
+            every_message?: boolean | null;
+            /**
+             * Format: uuid
+             * @description The shared space to tie it to, of which the person is an owner or administrator; `null` unties it.
+             */
+            space_id?: string | null;
         };
         ChatLink: {
             /** @description Approval requests of runs started there come with Allow / Deny buttons. */
@@ -13798,6 +14574,18 @@ export interface components {
          * @enum {string}
          */
         ComputerAsk: "here" | "app" | "never";
+        /** @description A coding agent that may be given work, in the folders that may be changed (ADR-0213). */
+        ComputerCodingAgent: {
+            ask: components["schemas"]["ComputerAsk"];
+            /** @description It starts commands without a question for each one, while it works. */
+            commands: boolean;
+            /** @description `claude`, `codex`… */
+            id: string;
+            /** @description What people call it. Only told by Bragnan: a computer says `id`. */
+            name?: string;
+            /** @description The whole path of its program. */
+            path: string;
+        };
         ComputerFolder: {
             ask: components["schemas"]["ComputerAsk"];
             /** @description The whole path. */
@@ -13862,6 +14650,7 @@ export interface components {
         };
         /** @description What was chosen on the computer. Everything else is refused there. */
         ComputerRights: {
+            agents?: components["schemas"]["ComputerCodingAgent"][];
             folders: components["schemas"]["ComputerFolder"][];
             hands?: components["schemas"]["ComputerAsk"] | null;
             programs: components["schemas"]["ComputerProgram"][];
@@ -14699,6 +15488,20 @@ export interface components {
          * @enum {string}
          */
         Ended: "you" | "too_long" | "quiet" | "budget" | "elsewhere" | "service";
+        EnterRoom: {
+            /**
+             * Format: uuid
+             * @description The room to leave for a new one, with all that was not saved there.
+             */
+            replaces?: string | null;
+            /** @description The text of this version as a first change of the editor, in base64. Used when nobody was writing. */
+            seed: string;
+            /**
+             * Format: int32
+             * @description The version of the file that was opened: its present one.
+             */
+            version: number;
+        };
         Entity: {
             aliases: string[];
             author: string;
@@ -14861,6 +15664,38 @@ export interface components {
             /** @description The host key fingerprint the person confirmed (`SHA256:…`). */
             host_key: string;
         };
+        FileComment: {
+            /** @description `null` once the account is gone. */
+            author?: string | null;
+            body: string;
+            by_assistant: boolean;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            edited_at?: string | null;
+            /** Format: uuid */
+            file_id: string;
+            /** Format: uuid */
+            id: string;
+            /** @description The caller wrote it, or their assistant did. */
+            mine: boolean;
+            /**
+             * Format: uuid
+             * @description The comment this one answers.
+             */
+            parent_id?: string | null;
+            /** @description The words of the file it is about, as they were. */
+            quote?: string | null;
+            /** Format: date-time */
+            resolved_at?: string | null;
+            resolved_by?: string | null;
+        };
+        FileCommentPatch: {
+            /** @description Only its author changes it. */
+            body?: string | null;
+            /** @description Settled, or open again: a comment that answers none. */
+            resolved?: boolean | null;
+        };
         FileEntry: {
             can_edit: boolean;
             /** Format: date-time */
@@ -14949,6 +15784,54 @@ export interface components {
             folder_id?: string | null;
             name?: string | null;
             tags?: string[] | null;
+        };
+        FileRoom: {
+            /** Format: uuid */
+            id: string;
+            /**
+             * Format: int64
+             * @description The last change that is in this version: something is not saved when `seq` is past it.
+             */
+            saved_seq: number;
+            /**
+             * Format: int64
+             * @description The last change.
+             */
+            seq: number;
+            /**
+             * Format: int32
+             * @description The version it was written from, or last saved as.
+             */
+            version: number;
+        };
+        FileRoomChange: {
+            /** @description What the editor changed, in base64. */
+            data: string;
+            /**
+             * Format: int64
+             * @description It holds everything up to this change: those are forgotten.
+             */
+            whole?: number | null;
+        };
+        FileRoomHere: {
+            /** @description Their cursor, as the editors understand it. */
+            at?: string | null;
+            /** @description One open editor: a person may have two. */
+            client: string;
+            gone?: boolean;
+        };
+        FileRoomSaved: {
+            /**
+             * Format: int64
+             * @description The last change that is in this version.
+             */
+            seq: number;
+            /** Format: int32 */
+            version: number;
+        };
+        FileRoomSeq: {
+            /** Format: int64 */
+            seq: number;
         };
         FileRule: {
             add_tags: string[];
@@ -15394,6 +16277,57 @@ export interface components {
             security: boolean;
             status: components["schemas"]["HealthStatus"];
         };
+        HealthDataOverview: {
+            /** @description Off: what is there stays, no phone adds to it and the assistant does not read it. */
+            on: boolean;
+            /** @description The person lets online models read it. */
+            online_allowed: boolean;
+            /**
+             * @description The online services that may answer their requests; empty when all their models are on their own network, `null` without
+             *     any model.
+             */
+            online_services?: string[] | null;
+            phones: components["schemas"]["HealthPhone"][];
+        };
+        /** @description One day. What the phone does not know is left out. */
+        HealthDay: {
+            /** @description YYYY-MM-DD, where the phone is. */
+            day: string;
+            /** Format: int32 */
+            heart_average?: number | null;
+            /** Format: int32 */
+            heart_high?: number | null;
+            /**
+             * Format: int32
+             * @description Beats a minute.
+             */
+            heart_low?: number | null;
+            /** Format: int32 */
+            heart_resting?: number | null;
+            /**
+             * Format: int32
+             * @description The night that ended this day.
+             */
+            sleep_minutes?: number | null;
+            /** Format: int32 */
+            steps?: number | null;
+            /**
+             * Format: double
+             * @description Kilograms.
+             */
+            weight?: number | null;
+            workouts?: components["schemas"]["HealthWorkout"][];
+        };
+        /** @description What there is of one kind of phone. */
+        HealthPhone: {
+            /** Format: int64 */
+            days: number;
+            first_day: string;
+            last_day: string;
+            /** Format: date-time */
+            sent_at: string;
+            source: string;
+        };
         HealthRecheckDto: {
             /**
              * @description Whether programs start in the code sandbox now; absent without a sandbox, or when its
@@ -15409,8 +16343,19 @@ export interface components {
             instance: boolean;
             version: string;
         };
+        /**
+         * @description The phone a day comes from.
+         * @enum {string}
+         */
+        HealthSource: "apple" | "android";
         /** @enum {string} */
         HealthStatus: "critical" | "warning" | "unknown" | "off" | "accepted" | "ok";
+        HealthWorkout: {
+            /** @description What it was, in one word of the phone: `running`, `swimming_pool`. */
+            kind: string;
+            /** Format: int32 */
+            minutes: number;
+        };
         /**
          * @description Where a helper stands, as people group them.
          * @enum {string}
@@ -16318,7 +17263,7 @@ export interface components {
             gender?: string | null;
             id: string;
             installed: boolean;
-            /** @description `stt` (speech to text) or `tts` (text to speech). */
+            /** @description `stt` (speech to text), `tts` (text to speech) or `who` (tells voices apart). */
             kind: string;
             languages: string[];
             license: string;
@@ -16863,7 +17808,7 @@ export interface components {
             status: string;
             /** @description The tools accepted, with what the agent sees. */
             tools: components["schemas"]["McpToolEntry"][];
-            /** @description `http` (an address) or `stdio` (a program in the code sandbox). */
+            /** @description `http` (an address), `stdio` (a program in the code sandbox) or `a2a` (an agent outside Bragnan). */
             transport: string;
             url?: string | null;
         };
@@ -16872,6 +17817,8 @@ export interface components {
             token?: string | null;
         };
         McpServerInput: {
+            /** @description The address is the one of an agent (A2A) instead of an MCP server: its site, or its card. */
+            agent?: boolean;
             /** @description Instead of an address: a program and its arguments, started in the code sandbox (stdio). */
             command?: string[] | null;
             /** @description The program's environment variables (credentials it needs); sealed, never returned. */
@@ -16904,6 +17851,8 @@ export interface components {
             token?: string | null;
         };
         McpServers: {
+            /** @description Agents outside Bragnan can be added (the feature `outside_agents` is on). */
+            agents: boolean;
             /** @description Bragnan's own MCP endpoint, for other programs. */
             endpoint: string;
             /** @description Servers that run as a program can be added (the code sandbox is set up). */
@@ -16928,6 +17877,8 @@ export interface components {
          */
         McpToolAudience: "both" | "assistant" | "screens";
         McpToolEntry: {
+            /** @description Where an agent outside answers, as its card says. */
+            address?: string | null;
             /** @description The agent's name for it. */
             agent_name: string;
             audience: components["schemas"]["McpToolAudience"];
@@ -17488,6 +18439,24 @@ export interface components {
             /** @description The host where it may be used: the login's own site or a subdomain of it. */
             site: string;
         };
+        NewBankConnection: {
+            /** @description The bank and its country, as `listBanks` gives them; not needed with `source_id`. */
+            bank?: string;
+            country?: string;
+            label?: string;
+            /** @description The language of the pages of the bank (`fr`). */
+            language?: string;
+            /**
+             * Format: uuid
+             * @description A bank whose permission is over: the person gives it again.
+             */
+            source_id?: string | null;
+        };
+        NewBankKey: {
+            application_id: string;
+            /** @description The private key of the application (`.pem`). Never returned. */
+            key: string;
+        };
         NewBudgetRequest: {
             /** Format: int32 */
             alert_percent?: number | null;
@@ -17559,6 +18528,17 @@ export interface components {
             /** @description What it is for, at most 500 characters. */
             note?: string;
         };
+        NewFileComment: {
+            /** @description 1 to 4,000 characters. */
+            body: string;
+            /**
+             * Format: uuid
+             * @description The comment this one answers.
+             */
+            parent_id?: string | null;
+            /** @description The words of the file it is about, 500 characters at most. */
+            quote?: string | null;
+        };
         NewFileLink: {
             /**
              * Format: int64
@@ -17588,6 +18568,11 @@ export interface components {
              * @description Turns at most (10 by default).
              */
             turns?: number | null;
+        };
+        NewHealthDays: {
+            /** @description 100 at most. */
+            days: components["schemas"]["HealthDay"][];
+            source: components["schemas"]["HealthSource"];
         };
         NewInstanceDomain: {
             /**
@@ -17623,6 +18608,16 @@ export interface components {
             local_part?: string | null;
             /** @description A word to remember what it is for. */
             note?: string | null;
+        };
+        /** @description What a pack is made from. */
+        NewPack: {
+            about?: string;
+            /** @description Who made it, when they want it to be known. */
+            author?: string;
+            /** @description Keys of [`Candidate`]. */
+            items: string[];
+            name: string;
+            version?: string;
         };
         NewPersonalReminder: {
             /** @description RFC 3339 with an offset: the first (or only) time. */
@@ -17739,6 +18734,16 @@ export interface components {
             name?: string | null;
             password?: string | null;
         };
+        NewSimplefinSource: {
+            label?: string;
+            /**
+             * Format: uuid
+             * @description A source whose access was taken back: this one takes its place.
+             */
+            source_id?: string | null;
+            /** @description The setup token made at SimpleFIN. It works once, and is never returned. */
+            token: string;
+        };
         /** @description What is asked of a new one. */
         NewTeaching: {
             /**
@@ -17806,6 +18811,30 @@ export interface components {
              */
             weight: number;
         };
+        /** @description What a file names, and what names it. */
+        NoteLinks: {
+            /** @description The last changed first, 200 at most. */
+            from: components["schemas"]["NoteRef"][];
+            names: components["schemas"]["NoteName"][];
+        };
+        /** @description A name a file writes, and where it leads: nowhere while no file has it. */
+        NoteName: {
+            file?: components["schemas"]["NoteRef"] | null;
+            /** @description The name as it is compared: in lower case, without `.md`. */
+            key: string;
+            /** @description As the file writes it. */
+            name: string;
+        };
+        /** @description A file, as a link to it needs it. */
+        NoteRef: {
+            /** Format: uuid */
+            folder_id?: string | null;
+            /** Format: uuid */
+            id: string;
+            name: string;
+            /** Format: date-time */
+            updated_at: string;
+        };
         NoteRequest: {
             /** Format: uuid */
             context_id?: string | null;
@@ -17819,6 +18848,9 @@ export interface components {
              */
             workspace_id?: string | null;
         };
+        NoteTarget: {
+            file?: components["schemas"]["NoteRef"] | null;
+        };
         Notification: {
             body?: string | null;
             /** Format: date-time */
@@ -17827,9 +18859,21 @@ export interface components {
             /** Format: uuid */
             id: string;
             kind: string;
+            /**
+             * Format: date-time
+             * @description When it is said again, while it waits for a decision (ADR-0224).
+             */
+            next_reminder_at?: string | null;
             priority: components["schemas"]["Priority"];
             /** Format: date-time */
             read_at?: string | null;
+            /**
+             * Format: int32
+             * @description How many times it was said again.
+             */
+            reminders: number;
+            /** @description What it waited for was decided: nothing more is said about it. */
+            settled: boolean;
             subject: Record<string, never>;
             /**
              * Format: uuid
@@ -17890,6 +18934,18 @@ export interface components {
              * @description Quiet hours, minutes after local midnight in the profile time zone (both or neither).
              */
             quiet_start?: number | null;
+            /**
+             * Format: int32
+             * @description How many times one thing is said again, 1 to 4.
+             */
+            reminder_count?: number;
+            /**
+             * Format: int32
+             * @description Minutes before the first reminder: 15, 30, 60, 120 or 240. The following ones wait longer.
+             */
+            reminder_first_min?: number;
+            /** @description What waits for a decision of the person is said again until they decide it (`crate::reminders`). */
+            reminders?: boolean;
         };
         NotificationSettingsView: {
             available: components["schemas"]["ChannelAvailability"];
@@ -18109,6 +19165,80 @@ export interface components {
          * @enum {string}
          */
         OwnAddressesUnavailable: "not_installed" | "no_domain";
+        /** @description A check, as its author sees it. */
+        OwnCheck: {
+            /** @description Left out of one of the instance for those who may not change it. */
+            code?: string | null;
+            enabled: boolean;
+            has_after: boolean;
+            has_before: boolean;
+            /** Format: uuid */
+            id: string;
+            /** @description For everyone on the instance. */
+            instance: boolean;
+            name: string;
+            /** @description Why it last did not work: `time`, `memory` or `error`. Gone once it is saved again. */
+            problem?: string | null;
+            /** Format: date-time */
+            problem_at?: string | null;
+            problem_said?: string | null;
+            /** @description The tools it looks at; none: all of them. */
+            tools: string[];
+            /** Format: date-time */
+            updated_at: string;
+        };
+        OwnCheckEnabled: {
+            enabled: boolean;
+        };
+        /** @description What somebody writes. */
+        OwnCheckInput: {
+            code: string;
+            enabled?: boolean;
+            /** @description For everyone on the instance. Only when it is made. */
+            instance?: boolean;
+            name: string;
+            /** @description None: all of them. */
+            tools?: string[];
+        };
+        OwnCheckList: {
+            /** @description The caller's own first, then those of the instance, without their program for those who may not change them. */
+            checks: components["schemas"]["OwnCheck"][];
+            /** @description Whether they run on this instance. */
+            on: boolean;
+        };
+        /** @description Why a program did not work. */
+        OwnCheckProblem: {
+            /** @description `time`, `memory` or `error`. */
+            kind: string;
+            /** @description The words of the program or of its engine, for who wrote it. */
+            said: string;
+        };
+        /** @description A program and an action to try it on. Nothing is done, nothing is kept. */
+        OwnCheckTrial: {
+            args?: Record<string, never>;
+            code: string;
+            /** @description What the action would bring back, to try `after`. */
+            result?: string;
+            tool: string;
+        };
+        /** @description What it did. */
+        OwnCheckTried: {
+            has_after: boolean;
+            has_before: boolean;
+            /** @description What it wrote with `console.log`. */
+            logs: string[];
+            problem?: components["schemas"]["OwnCheckProblem"] | null;
+            /** @description What the assistant would get, when it has an `after`. */
+            result?: string | null;
+            /**
+             * Format: int64
+             * @description How long it took, in milliseconds.
+             */
+            took_ms: number;
+            /** @description `pass`, `ask` or `refuse`; none when it has no `before`, or did not work. */
+            verdict?: string | null;
+            why: string;
+        };
         /** @description A message, as a person sees it in their list. */
         OwnMessage: {
             /** @description When it arrived or left, RFC 3339. */
@@ -18153,6 +19283,153 @@ export interface components {
             pages: number;
             /** Format: int64 */
             total: number;
+        };
+        /** @description A pack as its file says it. */
+        Pack: {
+            about?: string;
+            author?: string;
+            automations?: components["schemas"]["PackAutomation"][];
+            /**
+             * Format: int32
+             * @description The format of the file: 1.
+             */
+            bragnan_pack: number;
+            connections?: components["schemas"]["PackConnection"][];
+            /** @description Lowercase letters, digits and hyphens: the same pack again has the same one. */
+            id: string;
+            /** @description What the assistant is to keep in mind, one sentence or two each. */
+            instructions?: string[];
+            name: string;
+            skills?: components["schemas"]["PackSkill"][];
+            version?: string;
+        };
+        /** @description An automation of a pack: neither a program, nor a date that is over, nor what waits for a secret address. */
+        PackAutomation: {
+            action: components["schemas"]["AutomationAction"];
+            action_config: Record<string, never>;
+            description?: string | null;
+            event_filter?: Record<string, never> | null;
+            event_kind?: string | null;
+            goal?: string | null;
+            name: string;
+            /** @description In the time zone of the person who adds it. */
+            schedule?: string | null;
+            /** @description `cron` or `rrule`. */
+            schedule_kind?: string | null;
+            trigger: components["schemas"]["AutomationTrigger"];
+        };
+        PackChoice: {
+            file?: components["schemas"]["Pack"] | null;
+            /** @description The keys of what is added; without it, what is usually added. */
+            items?: string[] | null;
+            /** @description One of the list, by its `id`. */
+            pack?: string | null;
+            /** @description The automations of a pack of Bragnan begin at once. Those of a file always arrive paused. */
+            start?: boolean;
+        };
+        /** @description A service of a pack: one it calls by its API, or one that gives tools (MCP). Never its key. */
+        PackConnection: {
+            api?: Record<string, never> | null;
+            /** @description It also asks to change things there. */
+            changes?: boolean;
+            /** @description The address of an MCP server. */
+            mcp?: string | null;
+            name: string;
+            /** @description What it is good for in this pack. */
+            why?: string;
+        };
+        /** @description One thing of a pack. */
+        PackItem: {
+            /** @description The description of a skill, the request of an automation, what a connection is good for; the instruction itself. */
+            about: string;
+            /** @description Where a connection goes. */
+            address?: string | null;
+            automation?: components["schemas"]["PackAutomation"] | null;
+            /** @description This pack brought it, and it is still there. */
+            brought: boolean;
+            /** @description The other files of that skill. */
+            files?: string[];
+            /** @description Its place in the pack: what is chosen is named by it. */
+            key: string;
+            kind: components["schemas"]["PackItemKind"];
+            name: string;
+            /** @description A skill that comes with Bragnan. */
+            shipped: boolean;
+            state: components["schemas"]["PackItemState"];
+            /**
+             * Format: uuid
+             * @description What it is here, once it is there.
+             */
+            target_id?: string | null;
+            /** @description Everything a skill that came in a file says. */
+            text?: string | null;
+            /** @description Chosen unless the person says otherwise: neither a connection, nor the instructions of a file. */
+            usual: boolean;
+        };
+        /** @enum {string} */
+        PackItemKind: "skill" | "automation" | "connection" | "instruction";
+        /** @enum {string} */
+        PackItemState: "new" | "there" | "role" | "by_hand" | "unknown";
+        /** @description Something the person has and could put in a pack. */
+        PackPart: {
+            about: string;
+            /** @description `automation:<id>`: what is chosen is named by it. */
+            key: string;
+            kind: components["schemas"]["PackItemKind"];
+            name: string;
+            refused?: components["schemas"]["PackRefusal"] | null;
+            /** @description The name of a skill that comes with Bragnan and was not changed: the pack only names it. */
+            shipped?: string | null;
+        };
+        /**
+         * @description Why something cannot be put in a pack.
+         * @enum {string}
+         */
+        PackRefusal: "secret" | "program" | "once" | "webhook" | "tied" | "address" | "long";
+        /** @description What became of what a pack brought. */
+        PackRemoved: {
+            /** @description Names of what the person made theirs, which stays. */
+            kept: string[];
+            removed: number;
+        };
+        /** @description A skill of a pack: one that comes with Bragnan, by its name, or a whole one. */
+        PackSkill: {
+            /** @description Its other text files, by path (`references/…`, `scripts/…`). */
+            files?: {
+                [key: string]: string;
+            };
+            shipped?: string | null;
+            /** @description Its `SKILL.md`. */
+            skill?: string | null;
+        };
+        /** @enum {string} */
+        PackSource: "bragnan" | "file";
+        /** @description A pack and where it stands for the person. */
+        PackView: {
+            about: string;
+            /** Format: date-time */
+            added_at?: string | null;
+            /**
+             * Format: uuid
+             * @description Set once something of it was added.
+             */
+            added_id?: string | null;
+            author: string;
+            /**
+             * @description What names it: its own word when it comes with Bragnan, the id it got here when it came in a file; none for a
+             *     file that was only read.
+             */
+            id?: string | null;
+            items: components["schemas"]["PackItem"][];
+            name: string;
+            source: components["schemas"]["PackSource"];
+            version: string;
+        };
+        Packs: {
+            /** @description Off: what was added stays, and can still be taken away. */
+            on: boolean;
+            /** @description Those that come with Bragnan, then those that came in a file. */
+            packs: components["schemas"]["PackView"][];
         };
         PairedDevice: {
             /** Format: date-time */
@@ -18450,6 +19727,8 @@ export interface components {
              *     (`files`, `tasks`…), `theme`, `logout`, or `workspace:<id>`.
              */
             header: string[];
+            /** @description Online models may read what their phone says of their health (ADR-0217). What comes from an iPhone stays out. */
+            health_online: boolean;
             /** @description What is hidden besides addresses and numbers, which are recognized: 100 words or groups of words at most. */
             hidden_words: string[];
             /** @description Personal data is taken out of what is sent to every model that is not on their own network (ADR-0197). */
@@ -19210,6 +20489,10 @@ export interface components {
         } | {
             /** @enum {string} */
             outcome: "private";
+        };
+        RemindRequest: {
+            /** @description False: nothing more is said about it, though it still waits. True: the reminders start again. */
+            on: boolean;
         };
         Reminder: {
             /** Format: uuid */
@@ -20830,6 +22113,45 @@ export interface components {
             /** @description What the person asks, in their language: the first message of the conversation. */
             text: string;
         };
+        Statement: {
+            accounts: number;
+            columns?: components["schemas"]["StatementColumns"] | null;
+            count: number;
+            format: components["schemas"]["StatementFormat"];
+            /** @description The first lines as they are understood, and how many there are. */
+            lines: components["schemas"]["StatementLine"][];
+            /** @description Its first rows, as they are written. */
+            rows: string[][];
+            /** @description The titles of the columns of a table; empty ones have none. */
+            titles: string[];
+        };
+        /** @description What each column is, from 0. */
+        StatementColumns: {
+            /** @description The amount with its sign, or none when what goes out and what comes in have a column each. */
+            amount?: number | null;
+            date: number;
+            dates: components["schemas"]["StatementDates"];
+            /** @description The other of the two. */
+            in?: number | null;
+            out?: number | null;
+            /** @description The column that says which way an amount without a sign went, in a word (`Debit`, `Credit`). */
+            way?: number | null;
+            what?: number | null;
+            who?: number | null;
+        };
+        /**
+         * @description The order of a date.
+         * @enum {string}
+         */
+        StatementDates: "ymd" | "dmy" | "mdy";
+        /** @enum {string} */
+        StatementFormat: "table" | "ofx" | "camt";
+        StatementLine: {
+            amount: string;
+            day: string;
+            what?: string | null;
+            who?: string | null;
+        };
         StatsDayDto: {
             /** Format: int64 */
             calls: number;
@@ -22239,6 +23561,7 @@ export interface components {
             go_on_alone?: number | null;
             /** @description The whole list, empty for none. */
             header?: string[] | null;
+            health_online?: boolean | null;
             /** @description The whole list, empty for none; 2 to 80 characters each. */
             hidden_words?: string[] | null;
             hide_personal?: boolean | null;
@@ -29348,6 +30671,116 @@ export interface operations {
             };
         };
     };
+    listAttendedCalls: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AttendedCalls"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    forgetAttendedCall: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    keepAttendedCall: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    leaveAttendedCall: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AttendedCall"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     login: {
         parameters: {
             query?: never;
@@ -30790,6 +32223,540 @@ export interface operations {
             };
         };
     };
+    getBank: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BankOverview"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    bankBack: {
+        parameters: {
+            query?: {
+                code?: string | null;
+                state?: string | null;
+                error?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description To the section of the banks, with the outcome in the fragment */
+            303: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    listBanks: {
+        parameters: {
+            query: {
+                /** @description Two letters (ISO 3166). */
+                country: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BankChoice"][];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    connectBank: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewBankConnection"];
+            };
+        };
+        responses: {
+            /** @description Where to send the browser */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OAuthStart"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    importStatement: {
+        parameters: {
+            query?: {
+                /** @description What the person calls this account: the name of the file by default. */
+                label?: string;
+                /** @description The source of an earlier file: the lines of this one are added to it. */
+                source_id?: string | null;
+                /** @description For a table: what each column is, as JSON (`StatementColumns`). Guessed when absent. */
+                columns?: string | null;
+                /** @description For a table, which does not say it: the currency (`EUR`). */
+                currency?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/octet-stream": number[];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BankSource"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    lookAtStatement: {
+        parameters: {
+            query?: {
+                /** @description What the person calls this account: the name of the file by default. */
+                label?: string;
+                /** @description The source of an earlier file: the lines of this one are added to it. */
+                source_id?: string | null;
+                /** @description For a table: what each column is, as JSON (`StatementColumns`). Guessed when absent. */
+                columns?: string | null;
+                /** @description For a table, which does not say it: the currency (`EUR`). */
+                currency?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/octet-stream": number[];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Statement"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    saveBankKey: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewBankKey"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BankKey"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    forgetBankKey: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listBankLines: {
+        parameters: {
+            query?: {
+                /** @description Words of the other side or of the text of a line. */
+                q?: string;
+                account?: string | null;
+                /** @description `out` or `in`; both when absent. */
+                way?: components["schemas"]["BankWay"] | null;
+                /** @description The first and the last day (`2026-05-04`). */
+                from?: string | null;
+                to?: string | null;
+                /** @description Lines already read. */
+                skip?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BankLines"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    connectSimplefin: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewSimplefinSource"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BankSource"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    removeBankSource: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    renameBankSource: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BankSourceUpdate"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BankSource"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    syncBankSource: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The source, with the outcome in `status` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BankSource"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     deleteBrowserRecordings: {
         parameters: {
             query?: never;
@@ -32185,6 +34152,14 @@ export interface operations {
                     "application/json": components["schemas"]["Problem"];
                 };
             };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
         };
     };
     updateChatPlace: {
@@ -32274,6 +34249,252 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ChatLink"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listOwnChecks: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OwnCheckList"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    addOwnCheck: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OwnCheckInput"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OwnCheck"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    tryOwnCheck: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OwnCheckTrial"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OwnCheckTried"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    changeOwnCheck: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OwnCheckInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OwnCheck"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteOwnCheck: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    enableOwnCheck: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OwnCheckEnabled"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OwnCheck"];
                 };
             };
             404: {
@@ -33773,6 +35994,90 @@ export interface operations {
             };
         };
     };
+    deleteFileComment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    updateFileComment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FileCommentPatch"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FileComment"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     revokeFileLink: {
         parameters: {
             query?: never;
@@ -34076,6 +36381,183 @@ export interface operations {
             };
         };
     };
+    changeFileRoom: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                room: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FileRoomChange"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FileRoomSeq"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The room gave its place to another */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    streamFileRoom: {
+        parameters: {
+            query?: {
+                /** @description The last change one has. */
+                after?: number | null;
+            };
+            header?: never;
+            path: {
+                room: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description text/event-stream of the room */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/event-stream": unknown;
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    hereInFileRoom: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                room: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FileRoomHere"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    fileRoomSaved: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                room: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FileRoomSaved"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     emptyTrash: {
         parameters: {
             query?: {
@@ -34274,6 +36756,93 @@ export interface operations {
             };
         };
     };
+    listFileComments: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The first written first, answers included */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FileComment"][];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    createFileComment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewFileComment"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FileComment"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     downloadFile: {
         parameters: {
             query?: {
@@ -34444,6 +37013,83 @@ export interface operations {
             };
         };
     };
+    getNoteLinks: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NoteLinks"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    followNoteLink: {
+        parameters: {
+            query: {
+                /** @description What is written between the brackets. */
+                name: string;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NoteTarget"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     getFilePicture: {
         parameters: {
             query?: never;
@@ -34498,6 +37144,64 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["FileEntry"];
+                };
+            };
+        };
+    };
+    enterFileRoom: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EnterRoom"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FileRoom"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The file has a newer version */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
                 };
             };
         };
@@ -35362,6 +38066,146 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HealthReport"];
+                };
+            };
+        };
+    };
+    getHealthData: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HealthDataOverview"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteHealthData: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description All of it is gone from the instance; the phone keeps its own */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listHealthDays: {
+        parameters: {
+            query?: {
+                /** @description YYYY-MM-DD: 30 days before the last one by default. */
+                from?: string | null;
+                /** @description YYYY-MM-DD: today by default. */
+                to?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The latest first, 400 at most */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HealthDay"][];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    sendHealthDays: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewHealthDays"];
+            };
+        };
+        responses: {
+            /** @description Kept; a day sent again is brought up to date */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
                 };
             };
         };
@@ -40893,6 +43737,37 @@ export interface operations {
             };
         };
     };
+    remindNotification: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RemindRequest"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     oauthCallback: {
         parameters: {
             query?: {
@@ -41126,6 +44001,230 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    listPacks: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Packs"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    addPack: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PackChoice"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PackView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    makePack: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewPack"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Pack"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    packParts: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PackPart"][];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    readPack: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Pack"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PackView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    removePack: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PackRemoved"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
             };
         };
     };

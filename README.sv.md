@@ -122,7 +122,7 @@ Den läser 24 av dem: **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, Ge
 OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan och
 Chatbox. Det du har säkerhetskopieras precis innan, en import kan ångras och automatiseringar anländer pausade. Det ursprungliga arkivet behålls, krypterat, tills du tar bort det. [Guide](docs/guide/import-from-another-assistant.md) berättar hur du får filen från var och en, och vad några av dem utelämnar.
 
-<!-- from aa566601c961 -->
+<!-- from e51644b03035 -->
 ## Vad den gör
 
 - **Ett minne du kan se.** Det den lär sig arkiveras under ämnen och projekt, med källan angiven. Du rättar det, exporterar det eller får det att glömma; privatläge hindrar den från att lära sig.
@@ -131,6 +131,10 @@ Chatbox. Det du har säkerhetskopieras precis innan, en import kan ångras och a
 - **Mål den håller fast vid.** Säg vad som ska uppnås: den arbetar steg för steg, kontrollerar efter varje, och berättar när det är klart eller när den behöver dig, inom din budget.
 - **Dina egna tabeller.** Jobbansökningar, leads, lager, utgifter: de kolumner du väljer, visade som en tabell, kort, en kalender eller ett diagram. Assistenten och dina automatiseringar fyller dem, räknar i dem och lägger aldrig till samma sak två gånger. CSV- och Excel-filer, samt exporter från Notion och Airtable, kan importeras.
 - **Från en inspelning till anteckningar.** Bifoga ett möte eller ett röstmeddelande: det som sägs skrivs ner med tidsangivelser, sammanfattas sedan, med vad som beslutades och vilka uppgifter som ska göras.
+- **Anteckningarna från ett videosamtal.** Ge länken till ett Google Meet-, Zoom-, Teams- eller Jitsi-samtal och godkänn det: en gäst som säger att den är en AI kommer in, lyssnar och gör anteckningar. Inget ljud sparas. Experimentellt, och avstängt från början.
+- **Röster som särskiljs.** Anteckningarna från en inspelning eller ett samtal kan säga vilken röst som talar, beräknat på din egen server.
+- **Anteckningar och filer tillsammans.** Anteckningar namnger varandra och bär kommentarer, och flera personer skriver i samma fil i ett delat utrymme samtidigt.
+- **Din bank och din hälsa, endast läsning.** Fråga vad du spenderade eller hur du sov. Bragnan kan inte betala eller flytta pengar, och hälsoinformation går inte till någon onlinemodell om du inte tillåter det. Experimentellt, och avstängt från början.
 - **Fråga igen, och jämför.** Ändra ett meddelande du skickat och Bragnan svarar utifrån det, med den första versionen kvar bredvid. Ställ samma fråga till flera modeller och läs deras svar sida vid sida, med vad var och en kostade.
 - **En tolk.** Två personer som inte delar ett språk talar var sitt: Bragnan skriver och säger det på det andra, och kommer inte ihåg något av det.
 - **Tala som i telefon.** Med en egen realtidsmodell svarar den genast och stannar när du talar, och du kan visa den din kamera eller skärm. Den kan också ringa ett nummer för dig, när du har godkänt samtalet. Båda är experimentella, och avstängda från början.
@@ -141,13 +145,18 @@ Chatbox. Det du har säkerhetskopieras precis innan, en import kan ångras och a
 - **Ett valv.** Inloggningar, API-nycklar, anteckningar och engångskoder, krypterade med instansens nyckel, använda av assistenten via en mellanhand som aldrig visar den hemligheten.
 - **En sandlåda och en webbläsare.** Kod körs i låsta containrar; webbläsaren körs också där, och du kan ta över från en livevy för att logga in.
 - **Appar och MCP.** Signerade WebAssembly-appar med granskade behörigheter och register, ett Rust SDK, appar som assistenten skriver och testar åt dig, och MCP-servrar över HTTP eller stdio.
+- **Paket.** Färdigheter, automatiseringar och anslutningar för ett ändamål, tillagda på en gång: egenföretagande, studier, jobbsökande. Ta bara det du vill ha, eller gör ditt eget paket och ge det till andra.
+- **Agenter som arbetar med dina.** Din assistent ger arbete till kodningsagenten på din egen dator, som Claude Code eller Codex, och frågar andras agenter som talar A2A. I din kodredigerare är Bragnan en av agenterna. Avstängt från början.
 - **Svar du kan se och använda.** Upplagda i ett kort, med diagram, tabeller, kartor och ritningar, samt reglage, formulär och val som svarar med ett tryck. En del, en robot eller en simulerad rörelse visas i 3D, att vrida på och spela upp. Fråga flera saker samtidigt: varje ämne har sitt kort bredvid sfären.
 - **Den känner sig själv.** Fråga vad Bragnan kan göra: den säger vad som är redo, vad som är avstängt och hur man får det, och dess svar länkar till appens skärmar. Administratörer ändrar inställningar genom att fråga.
 - **Den lär sig av sitt arbete.** Efter en svår förfrågan sparar den det som fungerade som en färdighet och rättar den färdighet som ledde den fel. Ändringar tillämpas automatiskt eller väntar på dig, som du väljer, och vilken tidigare text som helst kan återställas.
+- **Visa den en gång.** Dela ett fönster, gör arbetet och säg vad du gör: Bragnan gör en färdighet av det. Experimentellt, och avstängt från början.
 - **Djup research, inom en budget.** Den söker på webben och i vetenskapliga artiklar, läser PDF- och kontorsdokument, skickar hjälpare sida vid sida och rapporterar under vägen; varje förfrågan kan ha sin egen budget och tid, som ändras medan den körs. Vetenskapspaket (data, R, CAD, kemi, biologi…) ger dess verkstad en fälts verktyg.
 - **Roller och autonomi.** Roller anger vad varje person får göra och spendera; tre lägen, från försiktig till fri, bestämmer hur mycket assistenten får göra utan att fråga, och allt förblir justerbart.
 - **Övervakad av en andra blick.** Där den agerar utan att fråga, jämförs varje viktig handling först med din förfrågan. Order gömda i sidor och e-post tas bort, nycklar och kortnummer skickas aldrig utan dig, och dina personuppgifter kan döljas för din modells tjänst.
+- **Dina egna kontroller.** Korta program av dig körs före eller efter en handling. De kan få assistenten att fråga, vägra eller dölja en del av det den läste; de tillåter aldrig mer.
 - **Överallt där du är.** Webbappen, en mobilapp, ett webbläsartillägg och ett kommando för din terminal, kopplat direkt till din instans; vad du delar med den från valfri app på din telefon; 22 chattappar, från Telegram, WhatsApp, Signal, Slack, Teams och Matrix till IRC, XMPP, LINE, Zalo, Feishu och DingTalk; notifikationer i ntfy, Gotify, Pushover eller en signerad webhook du har; röst i webbläsaren eller på servern, och diktering i valfritt program på din dator. På 22 språk, från engelska till arabiska, kinesiska och ukrainska.
+- **I dina grupper och på din hemskärm.** En grupp i en chattapp kan handla om ett delat utrymme, och dess medlemmar frågar där om dess filer och dess uppgifter. Widgetar på telefonen frågar Bragnan något och visar vad som väntar.
 - **Byggd för att köras.** En hälsocentral, statistik, Prometheus-metrik, signerade uppdateringsmeddelanden, krypterade säkerhetskopior och säkra återställningar.
 - **Hemma eller i ett företag.** En server hemma nås utan att öppna en port. Ett team loggar in med OpenID Connect, SAML eller LDAP, och dess katalog skapar och stänger kontona. Program och webbläsare kan köras på dina andra maskiner, och tiden och kostnaden för varje förfrågan kan gå till Langfuse eller något OpenTelemetry‑verktyg.
 

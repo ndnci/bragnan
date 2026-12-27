@@ -54,7 +54,7 @@ export interface Approval {
   /** Why it asks although it may be allowed for good: what the request read could be steering it
    *  (`outside_content`), or it is about an address nobody gave (`unknown_address`). */
   reason: string | null;
-  /** What it would send, or what does not fit (`secret`, `second_opinion`). */
+  /** What it would send, what does not fit, or what a check says (`secret`, `second_opinion`, `own_check`). */
   reasonDetail: string | null;
   /** Those asked at the same time share it: one answer settles them. */
   batchId: string;

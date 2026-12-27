@@ -224,6 +224,8 @@
       "group_off": "Este grupo já não está ligado: paro de responder aqui.",
       "group_unknown": "Este grupo não está ligado ao seu assistente. Para ligá-lo, envie {here}",
       "group_taken": "Este grupo está ligado ao assistente de outra pessoa.",
+      "group_space": "Este grupo está vinculado ao espaço partilhado “{space}”: respondo aqui aos seus membros quando eles me mencionam ou me enviam um comando, com os ficheiros e as tarefas desse espaço e nada mais. Todos neste grupo podem ler as minhas respostas.",
+      "group_own": "Isso é sobre as suas próprias coisas: pergunte-me no nosso chat privado.",
       "help": "O que posso enviar aqui",
       "unlink": "Desvincular este chat",
       "can": "O que pode enviar aqui:",
@@ -281,6 +283,9 @@
   ],
   "one_new": "1 nova mensagem",
   "many_new": "{n} novas mensagens",
+  "reminder_one": "Ainda à espera: {title}",
+  "reminder_many": "{n} coisas à sua espera",
+  "reminder_last": "Este é o último lembrete sobre isto.",
   "subject_digest_intro": "O que há de novo em {subject}:",
   "github_page_title": "Criar a aplicação GitHub",
   "github_page_body": "O GitHub abre para mostrar o nome e as permissões da aplicação. Nada é criado até que confirme lá.",
@@ -319,5 +324,18 @@
     "turns": "Todos os seus turnos se esgotaram. Abra o objetivo para dar mais.",
     "failed": "Algo deu errado, então parei por aí. Abra o objetivo para ver o que aconteceu, ou para que eu continue.",
     "see": "Abra a sua conversa para ver o resultado."
+  },
+  "call": {
+    "guest": "Notas de IA para {name}",
+    "hello": "Olá. Sou uma IA que faz anotações para {name}. Escuto e nunca falo, e nenhum som é guardado. Se alguém aqui não quiser isso, diga a {name} ou remova-me da chamada.",
+    "voice": "Voz",
+    "written": "Escrito por uma máquina a partir do que foi ouvido: as palavras podem estar erradas, e ninguém é nomeado. O número é o tempo desde que a chamada foi iniciada.",
+    "notes": "A chamada “{title}” terminou, e o que foi dito está no ficheiro anexado. Faça-me as anotações: os pontos principais, o que foi decidido, o que falta fazer e por quem e quando foi dito, e as perguntas em aberto. Diga o que não está claro em vez de adivinhar, e ofereça-se para adicionar às minhas tarefas o que ficou para mim.",
+    "over": "A chamada terminou, as anotações estão a ser feitas: {title}",
+    "silent": "Nada foi ouvido na chamada: {title}",
+    "not_joined": "A chamada não foi iniciada: {title}",
+    "see": "Abra as chamadas para ver porquê.",
+    "no_room": "Sem espaço para as palavras da chamada: {title}",
+    "no_room_body": "Os seus ficheiros estão cheios. Liberte espaço e depois guarde as palavras das chamadas."
   }
 }

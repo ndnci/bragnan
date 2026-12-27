@@ -21,6 +21,74 @@ its Conventional Commits.
 - The account menu is read correctly by screen readers, and what deletes or signs out is easier to read in every menu of the light theme.
 - A request that nobody wrote any words for, files sent alone for example, no longer shows an empty message.
 
+## 0.21.0 — 2026-12-27
+
+### Notes and files together
+- **Notes name each other** between double brackets, and each one shows which others name it. **Comments** stay beside a file, on the whole or on some of its
+  words. ([Notes and comments](https://github.com/ndnci/bragnan/blob/main/docs/guide/notes.md))
+- **Several people write in the same file of a shared space at the same time**, each seeing where the others are.
+
+### Your bank and your health
+- **Bank accounts**: ask what you spent, what arrived or what is left. Bragnan reads your accounts through Enable Banking (Europe) or SimpleFIN (US and
+  Canada), with a key of yours, or a statement file. It cannot pay or move money. ([Bank accounts](https://github.com/ndnci/bragnan/blob/main/docs/guide/bank.md))
+- **Health data**: your phone tells how you slept, walked and trained, one line a day. Only models on your own network read it, unless you allow online ones.
+  ([Health data](https://github.com/ndnci/bragnan/blob/main/docs/guide/health-data.md))
+
+### Video calls
+- **Have the notes of a call made for you**: give the link of a Google Meet, Zoom, Microsoft Teams or Jitsi Meet call. A guest that says it is an AI comes in,
+  listens and makes the notes. You approve each call, and no sound is kept. Experimental and off at first. ([Notes of video calls](https://github.com/ndnci/bragnan/blob/main/docs/guide/calls.md))
+
+### Recordings
+- **The notes say which voice speaks**, "Voice 1", "Voice 2", in a recording and in a call Bragnan joined. An administrator adds the model for it in
+  **Administration → Voice models**; it runs on your server, whoever writes the words down. Tell Bragnan who is who, and the names are in your notes.
+  ([Notes of a recording](https://github.com/ndnci/bragnan/blob/main/docs/guide/recordings.md))
+
+### In your groups and on your phone
+- **A group of a chat app can be about a shared space**: its members ask the assistant there about the files and the tasks of that space, and nothing else. Off
+  at first. ([Chat apps](https://github.com/ndnci/bragnan/blob/main/docs/guide/chat-apps.md))
+- **Widgets** ask Bragnan something from the home screen and show what waits. Those of the iPhone, and the Apple Watch app, are experimental.
+
+### Screens
+- **The search finds your files in every space you can open**, by their words in any order, and one you just sent at once. Until now it looked in
+  your own space only.
+- Sizes of files are written as your language writes them.
+- When something failed, the message beside the sphere no longer goes under the bar at the top.
+- On the phone, once you delete the last request of a conversation, the one before it comes back at the top.
+- The account menu is read correctly by screen readers, and what deletes or signs out is easier to read in every menu of the light theme.
+- A request that nobody wrote any words for, files sent alone for example, no longer shows an empty message.
+- **When the search engines do not answer, Bragnan says so** and goes on without them. Until now it tried other words again and again, for nothing.
+
+### Fixes
+- **An automation that the assistant always refused to change**, saying that it held a secret: about one in 600 had an identifier that looks like the number
+  of a payment card.
+
+## 0.20.0 — 2026-12-27
+
+### Packs
+- **Skills, automations, connections and instructions for one purpose, added at once** in **Skills → Packs**: everyday life, self-employed work, looking
+  for a job, studies, content creation, software development. You see all that a pack holds first, take only what you want, and take it away
+  again. Make one from what you have and give the file to others. ([Packs](https://github.com/ndnci/bragnan/blob/main/docs/guide/packs.md))
+
+### Agents that work with yours
+- **Give work on a project to the coding agent of your computer**, such as Claude Code or Codex, in a folder you allow and with your own account. The
+  other way round, Bragnan can be one of the agents of your code editor. Off at first. ([Coding agents](https://github.com/ndnci/bragnan/blob/main/docs/guide/coding-agents.md))
+- **Agents outside Bragnan**, those of a service or a company that speak A2A: your assistant asks them something, with your yes. Off at first.
+  ([Agents outside Bragnan](https://github.com/ndnci/bragnan/blob/main/docs/operations/mcp.md#agents-outside-bragnan-a2a))
+
+### Your own rules
+- **Checks of your own**: short programs that run before or after an action and can have your assistant ask, refuse, or hide part of what it read. They
+  never allow more. Start from a ready one. Off at first. ([Your own checks](https://github.com/ndnci/bragnan/blob/main/docs/guide/checks.md))
+
+### Show it once
+- **Bragnan learns a skill by watching you work**: share a window, do the work, say what you do, and choose the pictures you give. Experimental, and off at
+  first. ([Showing how you do it](https://github.com/ndnci/bragnan/blob/main/docs/guide/demonstrations.md))
+
+### What waits for you
+- **What waits for your decision is said again until you answer**: an approval, a request at its limit, a change Bragnan proposes. After 1 hour,
+  4 hours, 1 day and 3 days, then no more, all of it in one message, on the devices and in the chats you chose, never during your quiet hours.
+  Choose when and how many times in **My Bragnan → Notifications**, or turn it off; one thing can be left out from the inbox.
+  ([What waits for you](https://github.com/ndnci/bragnan/blob/main/docs/guide/inbox-subjects.md#what-waits-for-you-is-said-again))
+
 ## 0.19.0 — 2026-12-27
 
 ### Work that does not wait for you

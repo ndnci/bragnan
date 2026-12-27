@@ -21,6 +21,7 @@ const sample = (path: string) =>
     .replace("{view}", ID)
     .replace("{row}", ID)
     .replace("{app}", "org.example.weather")
+    .replace("{word}", "everyday")
     .replace("{date}", "2026-12-19")
     .replace("{trail...}", "Photos/2026");
 

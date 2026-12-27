@@ -177,6 +177,7 @@ pub async fn try_browser(State(state): State<AppState>, Authed(ctx): Authed) -> 
             browser: true,
             engine: None,
             own: None,
+            call: false,
         })
         .await?;
     let wait = std::time::Duration::from_secs(60);

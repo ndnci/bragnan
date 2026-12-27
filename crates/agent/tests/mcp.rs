@@ -40,6 +40,7 @@ async fn add(db: &Db, scope: Scope, fake: &testing::FakeServer, private: &[Strin
             name: "Notes",
             url: &fake.url,
             token: Some(TOKEN),
+            agent: false,
         },
         &info,
         &tools,
@@ -496,6 +497,9 @@ async fn a_server_asks_the_person_and_goes_on_with_the_answer() {
     assert_eq!(asks.questions[0].message, "When, and for how many?");
     assert_eq!(asks.questions[0].fields.len(), 3);
     assert!(!q.can_remember());
+    // It is told by the name the action had, not by the one the model uses.
+    assert!(q.tool_title.is_some());
+    assert_eq!(q.tool_title, action.tool_title);
     // Nothing of what the server keeps for itself leaves the database.
     assert!(!serde_json::to_string(&q).unwrap().contains("table-1"));
     let title: String =
@@ -843,6 +847,7 @@ async fn a_call_refused_for_want_of_an_account_offers_the_sign_in() {
         name: "Notes",
         url: &fake.url,
         token: None,
+        agent: false,
     };
     let s = servers::create(&mut tx, &env(), ada, new, &info, &tools)
         .await

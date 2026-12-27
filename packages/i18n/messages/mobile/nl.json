@@ -377,6 +377,12 @@
       "silentInfo": "Alleen in deze inbox bewaard: geen melding op deze telefoon, je chats of e-mail.",
       "earlier": "Eén uur eerder",
       "later": "Eén uur later"
+    },
+    "again": {
+      "next": "Herinnering {when}",
+      "stop": "Stoppen met herinneren",
+      "stopped": "Geen herinneringen meer hierover.",
+      "start": "Me opnieuw herinneren"
     }
   },
   "tasks": {
@@ -406,6 +412,7 @@
     "size": "{size} · {date}",
     "edit": "Bewerken",
     "editNamed": "Bewerk {name}",
+    "notesNamed": "Opmerkingen en links van {name}",
     "textOf": "Tekst van {name}",
     "saved": "Opgeslagen als versie {version}.",
     "notUtf8": "Dit bestand is niet in UTF-8 geschreven: het hier bewerken zou het beschadigen.",
@@ -467,7 +474,9 @@
       "sphereHelp": "De bol is er wel of niet, afhankelijk van de indeling. Je kunt hem weghalen, of een kleine hebben waar er geen is.",
       "previewHelp": "Terwijl Bragnan werkt, zie je wat het doet: zoeken, schrijven, verzenden… Je telefoon tekent het, niet de server.",
       "enlarge": "Groter bekijken"
-    }
+    },
+    "health": "Jouw stappen, jouw slaap, jouw hartslag, jouw gewicht en jouw trainingen, zodat jouw assistent er vragen over kan beantwoorden.",
+    "healthOpen": "Gezondheidsgegevens openen"
   },
   "filed": {
     "moved": "Dit gaat over iets anders, dus Bragnan heeft het onder jouw onderwerp “{title}” geplaatst.",
@@ -565,5 +574,76 @@
     "openSettings": "Open de instellingen",
     "failed": "Deze telefoon kon het niet geven. Probeer opnieuw, of beantwoord niet.",
     "unavailable": "Deze versie van de app kan dit niet doen."
+  },
+  "health": {
+    "intro": "Deze telefoon kan naar jouw Bragnan sturen wat de gezondheidsapp van elke dag zegt: stappen, slaap, hartslag, gewicht en trainingen. Jouw assistent beantwoordt dan vragen zoals hoe je deze week hebt geslapen. Het is geen dokter: bij een zorg, raadpleeg er een.",
+    "send": "Mijn gezondheidsgegevens verzenden",
+    "sendHint": "Naar {host}, elke keer dat je de app opent, maximaal één keer per uur.",
+    "noBuild": "De app die je nu gebruikt, kan geen gezondheidsgegevens lezen. De app uit een winkel, of een die je zelf bouwt, wel.",
+    "missing": "Deze telefoon heeft geen gezondheidsapp die Bragnan kan lezen.",
+    "update": "Health Connect ontbreekt op deze telefoon, of is te oud.",
+    "getIt": "Health Connect downloaden",
+    "refused": "Er kan nog niets worden gelezen. Zet het opnieuw aan en kies wat Bragnan mag lezen.",
+    "nothing": "Er was niets te verzenden. Controleer of jouw horloge of jouw fitnessapp naar Health Connect schrijft.",
+    "nothingIos": "Geen gegevens ontvangen. Open in de Gezondheid-app Delen, vervolgens Apps, en controleer wat Bragnan mag lezen.",
+    "sent": "Verzonden {time}.",
+    "now": "Nu verzenden",
+    "choose": "Kiezen wat Bragnan mag lezen",
+    "privacyTitle": "Wat deze telefoon verlaat",
+    "privacy": "Eén regel per dag, met totalen en gemiddelden: nooit elke meting, waar je liep, of iets anders. Het gaat naar jouw eigen Bragnan en nergens anders. De eerste keer, de laatste 30 dagen.",
+    "readers": "Daar leest alleen een model op jouw eigen netwerk het. Je kunt online modellen op het web toestaan, in Mijn Bragnan. Wat van een iPhone komt, gaat nooit naar hen.",
+    "there": "Wat jouw Bragnan heeft",
+    "none": "Nog niets.",
+    "deleteBody": "Het verdwijnt definitief uit jouw Bragnan en deze telefoon stopt met verzenden. Jouw telefoon houdt zijn eigen gegevens."
+  },
+  "glance": {
+    "ask": "Vraag Bragnan",
+    "askAbout": "Schrijf, maak een foto of praat: de app opent daar.",
+    "talk": "Praat",
+    "picture": "Foto",
+    "today": "Vandaag",
+    "todayAbout": "Wat je te wachten staat en de taken van de dag, zoals de app ze voor het laatst zag.",
+    "waiting": "Wacht op jou",
+    "tasks": "Taken voor vandaag",
+    "seen": "Bijgewerkt: {time}",
+    "empty": "Open Bragnan een keer om dit in te vullen."
+  },
+  "watch": {
+    "ask": "Vraag Bragnan",
+    "askNext": "Ga door",
+    "newSubject": "Nieuw onderwerp",
+    "working": "Bezig",
+    "onPhone": "Het heeft je nodig: antwoord op je telefoon.",
+    "later": "Het duurt even. Kijk hier later nog eens, of op je telefoon.",
+    "listen": "Voorlezen",
+    "stop": "Stop",
+    "offline": "Je Bragnan is niet bereikbaar.",
+    "failed": "Dat werkte niet. Vraag opnieuw.",
+    "connect": "Open Bragnan op je iPhone, ga naar de instellingen en verbind je horloge.",
+    "connecting": "Verbinden",
+    "connectFailed": "Dat werkte niet. Begin opnieuw op je iPhone."
+  },
+  "outside": {
+    "title": "Widgets en horloge",
+    "about": "Vraag Bragnan vanaf je beginscherm en zie wat je te wachten staat zonder de app te openen.",
+    "open": "Open Widgets en horloge",
+    "off": "Je beheerder heeft dit uitgeschakeld.",
+    "noBuild": "De app die je nu gebruikt heeft geen widgets. De app uit een winkel, of een die je zelf bouwt, wel.",
+    "add": "Voeg een widget toe",
+    "addAndroid": "Houd een vinger op een lege plek van je beginscherm, tik op Widgets en zoek naar Bragnan.",
+    "addIos": "Houd een vinger op een lege plek van je beginscherm, tik op Bewerk, dan op Voeg widget toe en zoek naar Bragnan. Het vergrendelscherm accepteert ze ook.",
+    "names": "Toon de titels van mijn taken",
+    "namesHint": "Iedereen die je beginscherm ziet, kan ze lezen. Zonder dit tonen widgets alleen cijfers. Het vergrendelscherm toont nooit een titel.",
+    "privacy": "Widgets vragen niets aan je Bragnan: ze tonen wat de app zag de laatste keer dat hij open was, en zeggen wanneer.",
+    "watch": "Apple Watch",
+    "watchAbout": "Vraag met je stem vanaf je pols, lees dan het antwoord of luister ernaar. Het horloge praat zelf met je Bragnan, zelfs zonder je telefoon.",
+    "experimental": "Experimenteel",
+    "watchNone": "Er is geen horloge gekoppeld aan deze iPhone.",
+    "watchNoApp": "Bragnan staat nog niet op je horloge. Voeg het toe vanuit de Watch-app van je iPhone.",
+    "connect": "Verbind mijn horloge",
+    "connecting": "Open Bragnan op je horloge en houd het voor je.",
+    "connected": "Je horloge is verbonden.",
+    "late": "Je horloge reageerde niet op tijd. Open Bragnan erop en probeer het opnieuw.",
+    "devices": "Het staat in je lijst met apparaten, op het web, waar je het kunt afmelden."
   }
 }

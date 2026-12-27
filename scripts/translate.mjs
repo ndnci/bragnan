@@ -25,6 +25,7 @@ const CATALOGS = {
   desktop: "packages/i18n/messages/desktop",
   demo: "packages/i18n/messages/demo",
   server: "crates/notify/messages",
+  packs: "crates/agent/packs/messages",
 };
 const KEY = "OPENROUTER_TRANSLATION_API_KEY";
 const MODEL = "deepseek/deepseek-v4-flash";

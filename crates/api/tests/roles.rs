@@ -205,6 +205,7 @@ const OPEN: &[&str] = &[
     "GET /auth/saml/finish",
     "GET /auth/saml/metadata",
     "GET /auth/saml/start",
+    "GET /bank/back",
     "GET /calls/{id}",
     "GET /card-issuers/callback",
     "GET /channels/{channel}/webhook",

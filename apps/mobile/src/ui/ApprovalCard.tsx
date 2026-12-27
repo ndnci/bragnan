@@ -33,7 +33,7 @@ export interface ApprovalLike {
   question: ServerAsks | null;
   /** `outside_content` or `unknown_address`: what the request read could be steering it. */
   reason: string | null;
-  /** What it would send, or what does not fit (`secret`, `second_opinion`). */
+  /** What it would send, what does not fit, or what a check says (`secret`, `second_opinion`, `own_check`). */
   reasonDetail: string | null;
   status: string;
 }

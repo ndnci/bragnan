@@ -2,11 +2,21 @@ import { parseMarkdown, type Block, type Inline } from "@bragnan/client";
 import { linkAlone, mayPlay } from "@bragnan/client/media";
 import { useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
-import { createContext, Fragment, memo, useContext, useMemo, useState, type ReactNode } from "react";
+import {
+  createContext,
+  Fragment,
+  memo,
+  useContext,
+  useMemo,
+  useState,
+  type MouseEvent,
+  type ReactNode,
+} from "react";
 import { CodeBlock } from "./answer/CodeBlock";
 import { Filled } from "./answer/context";
 import { FilePicture } from "./answer/FilePicture";
 import { Formula } from "./answer/Formula";
+import { Notes } from "./answer/notes";
 import { Outside } from "./answer/outside";
 import { Viewer } from "./pictures/Viewer";
 import { routeOf } from "@/lib/routes";
@@ -41,9 +51,10 @@ export function Markdown({
   writing?: boolean;
 }) {
   const inside = useContext(Views);
+  const notes = useContext(Notes) !== null;
   const blocks = useMemo(
-    () => parseMarkdown(source, { breaks: !wrapped, app: views, whole: !writing }),
-    [source, wrapped, views, writing],
+    () => parseMarkdown(source, { breaks: !wrapped, app: views, whole: !writing, notes }),
+    [source, wrapped, views, writing, notes],
   );
   return (
     <Views.Provider value={views ? (inside ?? -1) + 1 : null}>
@@ -210,6 +221,8 @@ function words(content: Inline[]): ReactNode {
         return <s key={i}>{words(token.content)}</s>;
       case "image":
         return <Enlargeable key={i} file={token.file} alt={token.alt} />;
+      case "note":
+        return <NoteLink key={i} name={token.name} label={token.label} />;
       case "link":
         if (token.href.startsWith("/"))
           return (
@@ -234,6 +247,36 @@ function Enlargeable({ file, alt }: { file: string; alt: string }) {
       <FilePicture id={file} alt={alt} onOpen={() => setAt(0)} />
       <Viewer pictures={[{ file, caption: alt || undefined }]} at={at} onAt={setAt} />
     </>
+  );
+}
+
+/** Another file named in a note. One that is not written yet looks like it, and pressing it offers to write it. */
+function NoteLink({ name, label }: { name: string; label: string }) {
+  const notes = useContext(Notes);
+  const t = useTranslations("files.linked");
+  if (!notes) return label;
+  const id = notes.at(name);
+  const follow = (e: MouseEvent) => {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    notes.follow(name);
+  };
+  if (id)
+    return (
+      <a href={`/files/${id}`} onClick={follow}>
+        {label}
+      </a>
+    );
+  return (
+    <button
+      type="button"
+      className="markdown-note"
+      data-missing={id === null || undefined}
+      title={id === null ? t("missing") : undefined}
+      onClick={follow}
+    >
+      {label}
+    </button>
   );
 }
 

@@ -1,0 +1,120 @@
+{
+  "everyday": {
+    "name": "Everyday life",
+    "about": "Plan the day and the meals, keep the shopping list, and never miss a birthday or a passport that expires.",
+    "automations": {
+      "birthdays": {
+        "name": "Birthdays of the month",
+        "request": "Look at the people I know and at my calendar for the birthdays of the next five weeks. For each one, give the date, the age when it is known, and two gift ideas that fit what you know of the person. If there is none, say that there is nothing new."
+      },
+      "papers": {
+        "name": "Papers that expire",
+        "request": "Look in my memory, my tasks and my files for papers, contracts and cards that expire in the next six months: identity papers, insurance, subscriptions, vehicle checks. List them by date with what to do for each and how long before. If there is none, say that there is nothing new."
+      },
+      "week-ahead": {
+        "name": "The week ahead",
+        "request": "Prepare my week: read my calendar, my tasks and my reminders for the next seven days. Say what each day holds, what is in conflict and what to prepare, then propose simple dinners for the week with one shopping list. Change nothing: propose, and I will answer."
+      }
+    },
+    "instructions": {
+      "before-shops": "When I ask what to cook, start from what I said I have at home and from what the people at my table do not eat.",
+      "short-lists": "For the things of everyday life, answer with a short list that I can follow on my phone."
+    }
+  },
+  "freelancer": {
+    "name": "Self-employed",
+    "about": "Follow clients and unanswered emails, read contracts, prepare meetings and gather the expenses of the month.",
+    "automations": {
+      "month-end": {
+        "name": "The month that ends",
+        "request": "Prepare the accounts of last month: find the invoices and receipts in my files and my emails, and make a table with the date, the supplier or the client, the amount, the tax and the document. Say what is missing or unclear. Send nothing to anyone."
+      },
+      "unanswered": {
+        "name": "Clients who have not answered",
+        "request": "Look through my emails and my tasks for clients who owe me an answer, a document or a payment for more than a week. For each one, say what is awaited and since when, and write a short and polite reminder that I can read. Send nothing by yourself."
+      }
+    },
+    "connections": {
+      "clockify": "To know the time spent on each client."
+    },
+    "instructions": {
+      "amounts": "In my work for clients, always write amounts with their currency, and say whether tax is included.",
+      "never-promise": "When you write to a client for me, never promise a price, a date or a discount that I have not given you."
+    }
+  },
+  "job-search": {
+    "name": "Looking for a job",
+    "about": "Find offers, write applications that fit each one, prepare interviews and follow up on those that stay silent.",
+    "automations": {
+      "new-offers": {
+        "name": "New offers",
+        "request": "Search the web for job offers published in the last days that fit what you know of my search: trade, place, contract, salary. For each one, give the title, the company, the place, the link and why it fits. Leave out those you already showed me. If there is none, say that there is nothing new."
+      },
+      "silent-ones": {
+        "name": "Applications without an answer",
+        "request": "Look through my tasks and my emails for applications sent more than a week ago that have no answer. For each one, propose a short follow-up message that I can read. Send nothing by yourself. If there is none, say that there is nothing new."
+      }
+    },
+    "instructions": {
+      "keep-track": "When I apply somewhere, propose a task with the company, the position, the date and the day to follow up.",
+      "true-facts": "In my applications, never invent a degree, an experience or a figure: ask me when something is missing."
+    }
+  },
+  "student": {
+    "name": "Studies",
+    "about": "Understand a lesson, revise a little every day, check a source and hand in clean documents.",
+    "automations": {
+      "deadlines": {
+        "name": "Homework and exams to come",
+        "request": "Look at my calendar and my tasks for homework, exams and deadlines of the next two weeks. Give them by date and propose how to share out the work, day by day. If there is none, say that there is nothing new."
+      },
+      "short-quiz": {
+        "name": "Five questions to revise",
+        "request": "Prepare a quiz of five short questions on what I studied lately, with one question on something older. Do not give the answers: wait for mine, then correct them. If you do not know what I study, ask me."
+      }
+    },
+    "instructions": {
+      "sources": "For my studies, give the source of each fact, and say when you are not sure.",
+      "steps-first": "When I ask for help with an exercise, explain the steps and let me try before you give the answer."
+    }
+  },
+  "creator": {
+    "name": "Content creation",
+    "about": "Find ideas, write posts in your own voice, follow your subjects and make the pictures.",
+    "automations": {
+      "three-ideas": {
+        "name": "Three ideas for the week",
+        "request": "Propose three ideas of posts for this week, from my subjects and from what happened lately on the web. For each one, give the angle, a first sentence, the best day to publish and the sources. Publish nothing."
+      },
+      "week-review": {
+        "name": "The week in review",
+        "request": "Look at what I prepared or published this week in my files, my tasks and our conversations. Say in a few lines what was done, what was left aside, and one thing to try next week."
+      }
+    },
+    "instructions": {
+      "my-voice": "When you write a post for me, take the tone of the texts I wrote, and avoid words that sound like an advertisement.",
+      "pictures-rights": "When a picture or a quotation is not mine, say whose it is and whether I may use it."
+    }
+  },
+  "developer": {
+    "name": "Software development",
+    "about": "Review code, write clear bug reports and release notes, and find where a problem comes from.",
+    "automations": {
+      "since-yesterday": {
+        "name": "Since yesterday in my repositories",
+        "request": "Look at my GitHub repositories for what changed since yesterday: pull requests that wait for me, reviews, new issues and checks that fail. Start with what blocks someone. If nothing changed, say that there is nothing new."
+      },
+      "week-notes": {
+        "name": "Notes of the week",
+        "request": "From the pull requests merged this week in my repositories, write notes that a user can understand: what is new, what is repaired, and what they have to do. Publish nothing."
+      }
+    },
+    "connections": {
+      "linear": "To find the tickets, and what each one is waiting for."
+    },
+    "instructions": {
+      "say-untested": "When you give me code that you have not run, say so.",
+      "small-changes": "For code, propose the smallest change that solves the problem, and say what it could break."
+    }
+  }
+}

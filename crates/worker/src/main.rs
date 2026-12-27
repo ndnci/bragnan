@@ -389,6 +389,11 @@ impl Process {
         .register(bragnan_worker::workshop_jobs::WorkOn {
             sandbox: bragnan_sandbox::client::SandboxClient::from_config(cfg),
         })
+        .register(bragnan_worker::call_jobs::Step::from_config(
+            cfg,
+            envelope.clone(),
+            stores.clone(),
+        ))
         .register(bragnan_worker::training_jobs::Step(training.clone()))
         .register(bragnan_worker::training_jobs::Predict(training.clone()))
         .register(bragnan_worker::training_jobs::Robot(training))
@@ -438,6 +443,11 @@ impl Process {
             envelope: envelope.clone(),
             settings: calendar_settings.clone(),
         })
+        .register(bragnan_worker::bank_jobs::Sync {
+            on: cfg.features.has(bragnan_bank::FEATURE),
+            envelope: envelope.clone(),
+            settings: bragnan_bank::Settings::from_config(cfg),
+        })
         .register(bragnan_worker::contact_jobs::Sync {
             on: cfg.features.has(bragnan_calendar::contacts::FEATURE),
             envelope: envelope.clone(),
@@ -450,6 +460,10 @@ impl Process {
         .register(bragnan_worker::file_jobs::Scan {
             stores: stores.clone(),
             clamd: cfg.files.clamav_addr.clone(),
+        })
+        .register(bragnan_worker::file_jobs::Links {
+            stores: stores.clone(),
+            on: cfg.features.has(bragnan_files::notes::FEATURE),
         })
         .register(bragnan_worker::file_jobs::Migrate {
             stores: stores.clone(),
@@ -602,6 +616,7 @@ impl Process {
                     cfg.sms.as_ref(),
                     &cfg.public_url,
                 ))
+                .with_calls(bragnan_worker::sound::of_calls(cfg))
                 .with_old_server(&bragnan_agent::imports::remote::Access::from_config(
                     cfg,
                     envelope.clone(),
@@ -618,6 +633,7 @@ impl Process {
                 .with_mcp_servers(bragnan_agent::tools::mcp::McpAccess {
                     private_origins: std::sync::Arc::new(cfg.mcp_private.clone()),
                     oauth: oauth.clone(),
+                    agents: cfg.features.has(bragnan_mcp::a2a::FEATURE),
                     ..Default::default()
                 })
                 .with_github(bragnan_github::Settings::from_config(cfg))
@@ -636,7 +652,8 @@ impl Process {
                 .with_filing(cfg.topics)
                 .with_instance_settings(bragnan_settings::Environment::default())
                 .with_feature_requests()
-                .with_setup(bragnan_agent::feature_requests::Setup::new(cfg, &chats)),
+                .with_setup(bragnan_agent::feature_requests::Setup::new(cfg, &chats))
+                .with_own_checks(app_runtime.clone()),
             embedders: embedders.clone(),
             files: Some(stores.clone()),
             apps: Some(std::sync::Arc::new(bragnan_agent::tools::apps::AppHost {
@@ -648,6 +665,7 @@ impl Process {
                 oauth: oauth.clone(),
                 sandbox: bragnan_sandbox::client::SandboxClient::from_config(cfg),
                 no_screens: !cfg.features.has(bragnan_mcp::screens::FEATURE),
+                agents: cfg.features.has(bragnan_mcp::a2a::FEATURE),
             }),
         })
         .register(bragnan_agent::approvals::ExpireApprovals)

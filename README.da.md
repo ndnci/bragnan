@@ -118,7 +118,7 @@ Chatbox. Det, du har, bliver sikkerhedskopieret lige før, en import kan fortryd
 bevares, krypteret, indtil du sletter det. [Guiden](docs/guide/import-from-another-assistant.md) forklarer, hvordan du får filen
 fra hver enkelt, og hvad nogle af dem udelader fra den.
 
-<!-- from aa566601c961 -->
+<!-- from e51644b03035 -->
 ## Hvad den gør
 
 - **Hukommelse du kan se.** Det, den lærer, arkiveres under emner og projekter, med hvor det kom fra. Du retter det, eksporterer det eller får den til at glemme; privat tilstand forhindrer den i at lære.
@@ -130,6 +130,10 @@ fra hver enkelt, og hvad nogle af dem udelader fra den.
 - **Dine egne tabeller.** Ansøgninger, kundeemner, lager, udgifter: de kolonner du vælger, vist som en tabel, kort, en kalender eller et diagram. Assistenten og dine automatiseringer udfylder dem, tæller i dem og tilføjer aldrig det samme to gange. CSV- og Excel-filer, og eksporter fra Notion og Airtable, kan importeres.
 - **Fra en optagelse til dens noter.** Vedhæft et møde eller en talebesked: hvad der bliver sagt, skrives ned med tidsangivelser, opsummeres
   derefter med beslutninger og opgaver.
+- **Noterne fra et videoopkald.** Giv linket til et Google Meet-, Zoom-, Teams- eller Jitsi-opkald og godkend det: en gæst der siger den er en AI, kommer ind, lytter og laver noterne. Ingen lyd gemmes. Eksperimentel, og slået fra som standard.
+- **Stemmer der skelnes.** Noterne fra en optagelse eller et opkald kan sige hvilken stemme der taler, beregnet på din egen server.
+- **Noter og filer sammen.** Noter nævner hinanden og bærer kommentarer, og flere personer skriver i den samme fil i et delt rum på samme tid.
+- **Din bank og dit helbred, kun læsning.** Spørg hvad du brugte, eller hvordan du sov. Bragnan kan ikke betale eller flytte penge, og helbredsdata går ikke til nogen onlinemodel medmindre du tillader det. Eksperimentel, og slået fra som standard.
 - **Spørg igen, og sammenlign.** Ændr en besked du sendte, og Bragnan svarer derfra, den første version gemt ved siden af. Giv det samme spørgsmål til flere modeller og læs deres svar side om side, med hvad hver enkelt kostede.
 - **En tolk.** To personer der ikke deler et sprog, taler hver deres: Bragnan skriver og siger det på det andet, og husker intet af det.
 - **Tal som i telefonen.** Med en realtidsmodel af din egen, svarer den med det samme og stopper når du taler, og du kan vise den dit kamera eller din skærm. Den kan også ringe til et nummer for dig, når du har godkendt opkaldet. Begge er eksperimentelle, og slået fra i starten.
@@ -140,14 +144,19 @@ fra hver enkelt, og hvad nogle af dem udelader fra den.
 - **En boks.** Logins, API-nøgler, noter og engangskoder, krypteret med instansens nøgle, brugt af assistenten gennem en mægler, der aldrig viser den hemmeligheden.
 - **En sandkasse og en browser.** Kode kører i låste containere; browseren kører også der, og du kan overtage fra en live-visning for at logge ind.
 - **Apps og MCP.** Signerede WebAssembly-apps med gennemgåede tilladelser og registre, et Rust SDK, apps som assistenten skriver og tester for dig, og MCP-servere over HTTP eller stdio.
+- **Pakker.** Færdigheder, automatiseringer og forbindelser til ét formål, tilføjet på én gang: selvstændigt arbejde, studier, jobsøgning. Tag kun det, du vil have, eller lav din egen pakke og giv den til andre.
+- **Agenter, der arbejder med dine.** Din assistent giver arbejde til kodningsagenten på din egen computer, såsom Claude Code eller Codex, og spørger andres agenter, der taler A2A. I din kodeeditor er Bragnan en af agenterne. Slået fra som standard.
 - **Svar du kan se og bruge.** Præsenteret i et kort, med diagrammer, tabeller, kort og grafer, og skyder, formularer og valg, der svarer med et tryk. En del, en robot eller en simuleret bevægelse vises i 3D, til at dreje rundt og afspille igen. Spørg om flere ting på én gang: hvert emne har sit kort ved siden af kuglen.
 - **Den kender sig selv.** Spørg hvad Bragnan kan: den siger, hvad der er klar, hvad der er slået fra, og hvordan man får det, og dens svar linker til appens skærme. Administratorer ændrer indstillinger ved at spørge.
 - **Den lærer af sit arbejde.** Efter en svær anmodning gemmer den, hvad der virkede som en færdighed, og retter den færdighed, der førte den forkert. Ændringer anvender sig selv eller venter på dig, som du vælger, og enhver tidligere tekst kan sættes tilbage.
+- **Vis det én gang.** Del et vindue, udfør arbejdet og sig, hvad du gør: Bragnan laver en færdighed af det. Eksperimentelt og slået fra som standard.
 - **Dybdegående research, inden for et budget.** Den søger på nettet og i videnskabelige artikler, læser PDF- og kontordokumenter, sender hjælpere sideløbende og rapporterer undervejs; hver anmodning kan have sit eget budget og tid, ændret mens den kører. Videnskabssæt (data, R, CAD, kemi, biologi…) giver dens værksted værktøjerne fra et felt.
 - **Roller og autonomi.** Roller siger, hvad hver person må gøre og bruge; tre tilstande, fra forsigtig til fri, bestemmer, hvor meget assistenten må gøre uden at spørge, og alt forbliver justerbart.
 - **Overvåget af et ekstra blik.** Hvor den handler uden at spørge, bliver hver væsentlig handling først sammenlignet med din anmodning. Ordrer gemt i sider og e-mails fjernes, nøgler og kortnumre sendes aldrig uden dig, og dine personlige data kan
   skjules for din models tjeneste.
+- **Dine egne kontroller.** Korte programmer af dine kører før eller efter en handling. De kan få assistenten til at spørge, afvise eller skjule en del af, hvad den læste; de tillader aldrig mere.
 - **Overalt hvor du er.** Webappen, en telefonapp, en browserudvidelse og en kommando til din terminal, parret direkte til din instans; hvad du deler med den fra enhver app på din telefon; 22 chat-apps, fra Telegram, WhatsApp, Signal, Slack, Teams og Matrix til IRC, XMPP, LINE, Zalo, Feishu og DingTalk; notifikationer i ntfy, Gotify, Pushover eller en signeret webhook af din; stemme i browseren eller på serveren, og diktat i ethvert program på din computer. På 22 sprog, fra engelsk til arabisk, kinesisk og ukrainsk.
+- **I dine grupper og på din startskærm.** En gruppe i en chat-app kan handle om et delt rum, og dens medlemmer spørger der om dets filer og dets opgaver. Widgets på telefonen spørger Bragnan om noget og viser hvad der venter.
 - **Bygget til at køre.** Et sundhedscenter, statistik, Prometheus-metrikker, signerede opdateringsmeddelelser, krypterede sikkerhedskopier og sikre gendannelser.
 - **Hjemme eller i en virksomhed.** En server derhjemme nås uden at åbne en port. Et team logger ind med OpenID Connect, SAML eller LDAP, og dets katalog opretter og lukker konti. Programmer og browsere kan køre på dine andre maskiner, og tiden og omkostningen for hver anmodning kan sendes til Langfuse eller ethvert OpenTelemetry-værktøj.
 

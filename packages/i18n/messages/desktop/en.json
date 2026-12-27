@@ -129,7 +129,7 @@
     "open": "This computer",
     "title": "What Bragnan may do on this computer",
     "back": "Back",
-    "intro": "Your assistant at {host} can open files, start programs, see your screen and use your mouse and keyboard here, only what you choose below. Nobody can change this choice from your Bragnan.",
+    "intro": "Your assistant at {host} can open files, start programs, give work to a coding agent, see your screen and use your mouse and keyboard here, only what you choose below. Nobody can change this choice from your Bragnan.",
     "careful": "Whoever takes control of that Bragnan could do here what you allow without being asked. Allow only what you need.",
     "on": "Let it work on this computer",
     "off": "Turn off",
@@ -188,7 +188,9 @@
       "stop": "You stopped everything",
       "start": "You let Bragnan work again",
       "other": "An order",
-      "act": "Mouse and keyboard"
+      "act": "Mouse and keyboard",
+      "code": "Give work to a coding agent",
+      "step": "What a coding agent asked for"
     },
     "acts": {
       "press": "Press “{name}”",
@@ -204,14 +206,21 @@
       "begins": "started",
       "failed": "did not work",
       "refused": "refused",
-      "stopped": "stopped"
+      "stopped": "stopped",
+      "allowed": "allowed"
     },
     "hands": "Mouse and keyboard",
     "handsHelp": "It presses buttons, fills in fields and scrolls in the window in front, for what you ask. You are always asked: your yes holds for one request, {minutes} minutes at most. It stops when you move the mouse. It never writes in a password field, and stays out of password managers, terminals, the questions of your system and Bragnan itself.",
     "handsFirst": "Allow the screen first: it only uses what it sees.",
     "handsHere": "For the screen, you are asked on this computer. So you are for this: each step shows the screen.",
     "handsMac": "Not on macOS yet: macOS forgets this permission at each update of an app that is not signed.",
-    "handsWayland": "On trial on this system: it only presses and fills in what programs offer to screen readers. It can neither move the mouse nor type freely. Other windows may be over the band that says Bragnan is using your computer: the icon by the clock always stops it."
+    "handsWayland": "On trial on this system: it only presses and fills in what programs offer to screen readers. It can neither move the mouse nor type freely. Other windows may be over the band that says Bragnan is using your computer: the icon by the clock always stops it.",
+    "agents": "Coding agents",
+    "agentsHelp": "Your assistant can give work to a coding agent that you installed and signed in to on this computer. It works in the folders above where Bragnan may read and change, on your own account with its maker, which counts what it uses.",
+    "noAgent": "None was found here. Bragnan can give work to: {known}.",
+    "agentsHeld": "A coding agent has the same rights as you on this computer: Bragnan passes on the questions it asks, and cannot hold back one that does not ask.",
+    "commandsAsked": "Ask before each command",
+    "commandsAlone": "Start commands by itself"
   },
   "ask": {
     "title": "{host} asks to do something on this computer",
@@ -247,7 +256,18 @@
       "type": "First, it writes this",
       "keys": "First, it presses these keys",
       "scroll": "First, it scrolls"
-    }
+    },
+    "code": "Give this work to {agent}",
+    "codeHelp": "{agent} works in this folder by itself. You are asked again before what leaves it.",
+    "code_settings": "Trust the settings of this project: {agent} follows them, and they can start commands by themselves. Look at them first",
+    "step_run": "{agent} wants to start a command",
+    "step_change": "{agent} wants to change files outside of its folder",
+    "step_read": "{agent} wants to read outside of its folder",
+    "step_fetch": "{agent} wants to open an address",
+    "step_other": "{agent} wants to go on with this",
+    "task": "The work",
+    "command": "The command",
+    "itsWords": "What it says of it"
   },
   "hands": {
     "using": "Bragnan is using your mouse and keyboard",

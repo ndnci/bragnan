@@ -70,6 +70,23 @@ pub struct ProgramDto {
     pub ask: AskDto,
 }
 
+/// A coding agent that may be given work, in the folders that may be changed (ADR-0213).
+#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
+#[serde(deny_unknown_fields)]
+#[schema(as = ComputerCodingAgent)]
+pub struct CodingAgentDto {
+    /// `claude`, `codex`…
+    pub id: String,
+    /// What people call it. Only told by Bragnan: a computer says `id`.
+    #[serde(default)]
+    pub name: String,
+    /// The whole path of its program.
+    pub path: String,
+    /// It starts commands without a question for each one, while it works.
+    pub commands: bool,
+    pub ask: AskDto,
+}
+
 /// A site that a browser allows (ADR-0169).
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(deny_unknown_fields)]
@@ -95,6 +112,8 @@ pub struct RightsDto {
     /// Using the mouse and the keyboard; absent when it is not allowed.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub hands: Option<AskDto>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub agents: Vec<CodingAgentDto>,
     /// The sites of a browser, which has nothing else.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub sites: Vec<SiteDto>,
@@ -143,6 +162,18 @@ impl From<rights::Rights> for RightsDto {
                 .collect(),
             screen: r.screen.map(Into::into),
             hands,
+            agents: r
+                .agents
+                .into_iter()
+                .map(|a| CodingAgentDto {
+                    name: bragnan_computer::agents::known(&a.id)
+                        .map_or_else(|| a.id.clone(), |known| known.name.to_owned()),
+                    id: a.id,
+                    path: a.path.display().to_string(),
+                    commands: a.commands,
+                    ask: a.ask.into(),
+                })
+                .collect(),
             sites: r
                 .sites
                 .into_iter()
@@ -178,6 +209,16 @@ impl From<RightsDto> for rights::Rights {
                 .collect(),
             screen: r.screen.map(Into::into),
             hands: r.hands.map(Into::into),
+            agents: r
+                .agents
+                .into_iter()
+                .map(|a| rights::CodingAgent {
+                    id: a.id,
+                    path: PathBuf::from(a.path),
+                    commands: a.commands,
+                    ask: a.ask.into(),
+                })
+                .collect(),
             sites: r
                 .sites
                 .into_iter()

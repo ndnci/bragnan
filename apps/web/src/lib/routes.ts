@@ -80,15 +80,15 @@ export type PanelRoute =
   /** A table, in one of its views; `row`: the row that is open. */
   | { panel: "tables"; table?: string; view?: string; row?: string }
   /** Without a view, the one that fits the screen; without a date, today. */
-  | { panel: "calendar"; view?: CalendarView; date?: string }
+  | { panel: "calendar"; view?: CalendarView | "calls"; date?: string }
   /** `ask`: the window that asks Bragnan to repair or change it (ADR-0187). */
   | { panel: "automations"; automation?: string; ask?: true }
   | { panel: "stats" }
   | { panel: "health" }
   /** `open`: the app's own page, not its card. */
   | { panel: "apps"; filter?: AppsFilter; app?: string; open?: true; draft?: string }
-  /** `view`: what Bragnan learned, or the catalog, where `entry` is the skill whose page is open. */
-  | { panel: "skills"; skill?: string; view?: "learned" | "catalog"; entry?: string }
+  /** `view`: what Bragnan learned, the packs or the catalog, where `entry` is the one whose page is open. */
+  | { panel: "skills"; skill?: string; view?: "learned" | "packs" | "catalog"; entry?: string }
   | SectionRoute;
 /**
  * `entry`: what is open in a view of a section (a small model taught a task, ADR-0114). `list`: the space
@@ -119,6 +119,7 @@ const PARAMS: Record<string, (value: string) => boolean> = {
   view: (v) => ID.test(v),
   row: (v) => ID.test(v),
   app: (v) => v.length <= 200 && APP_ID.test(v),
+  word: (v) => /^[a-z0-9-]{1,64}$/.test(v),
   date: (v) => DATE.test(v) && !Number.isNaN(Date.parse(`${v}T00:00:00Z`)),
 };
 
@@ -128,6 +129,7 @@ type Params = {
   view: string;
   row: string;
   app: string;
+  word: string;
   date: string;
   trail: string[];
 };
@@ -223,6 +225,7 @@ const ENTRIES: Entry[] = [
   { path: "/tables/{id}/rows/{row}", read: ({ id, row }) => ({ panel: "tables", table: id, row }) },
 
   { path: "/calendar", read: () => ({ panel: "calendar" }) },
+  { path: "/calendar/calls", read: () => ({ panel: "calendar", view: "calls" }) },
   ...(["day", "week", "month"] as const).flatMap((view): Entry[] => [
     { path: `/calendar/${view}`, read: () => ({ panel: "calendar", view }) },
     { path: `/calendar/${view}/{date}`, read: ({ date }) => ({ panel: "calendar", view, date }) },
@@ -244,6 +247,8 @@ const ENTRIES: Entry[] = [
 
   { path: "/skills", read: () => ({ panel: "skills" }) },
   { path: "/skills/learned", read: () => ({ panel: "skills", view: "learned" }) },
+  { path: "/skills/packs", read: () => ({ panel: "skills", view: "packs" }) },
+  { path: "/skills/packs/{word}", read: ({ word }) => ({ panel: "skills", view: "packs", entry: word }) },
   { path: "/skills/catalog", read: () => ({ panel: "skills", view: "catalog" }) },
   { path: "/skills/catalog/{app}", read: ({ app }) => ({ panel: "skills", view: "catalog", entry: app }) },
   { path: "/skills/{id}", read: ({ id }) => ({ panel: "skills", skill: id }) },
@@ -315,7 +320,7 @@ function decodePart(part: string): string | null {
 
 function match(pattern: string, parts: readonly string[]): Params | null {
   const wanted = pattern.split("/").filter(Boolean);
-  const params: Params = { id: "", helper: "", view: "", row: "", app: "", date: "", trail: [] };
+  const params: Params = { id: "", helper: "", view: "", row: "", app: "", word: "", date: "", trail: [] };
   for (const [i, want] of wanted.entries()) {
     if (want === "{trail...}") {
       const rest = parts.slice(i).map(decodePart);
@@ -325,7 +330,7 @@ function match(pattern: string, parts: readonly string[]): Params | null {
     }
     const part = parts[i];
     if (part === undefined) return null;
-    const name = /^\{(id|helper|view|row|app|date)\}$/.exec(want)?.[1] as
+    const name = /^\{(id|helper|view|row|app|word|date)\}$/.exec(want)?.[1] as
       Exclude<keyof Params, "trail"> | undefined;
     if (!name) {
       if (part !== want) return null;

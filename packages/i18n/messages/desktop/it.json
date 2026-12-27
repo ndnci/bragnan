@@ -129,7 +129,7 @@
     "open": "Questo computer",
     "title": "Cosa può fare Bragnan su questo computer",
     "back": "Indietro",
-    "intro": "Il tuo assistente su {host} può aprire file, avviare programmi, vedere il tuo schermo e usare il tuo mouse e la tua tastiera qui, solo ciò che scegli qui sotto. Nessuno può cambiare questa scelta dal tuo Bragnan.",
+    "intro": "Il tuo assistente su {host} può aprire file, avviare programmi, affidare lavoro a un agente di codifica, vedere il tuo schermo e usare il tuo mouse e la tua tastiera qui, solo ciò che scegli qui sotto. Nessuno può modificare questa scelta dal tuo Bragnan.",
     "careful": "Chiunque prenda il controllo di quel Bragnan potrebbe fare qui ciò che permetti senza essere chiesto. Permetti solo ciò di cui hai bisogno.",
     "on": "Lascialo lavorare su questo computer",
     "off": "Spegni",
@@ -188,7 +188,9 @@
       "stop": "Hai fermato tutto",
       "start": "Hai fatto riprendere Bragnan",
       "other": "Un comando",
-      "act": "Mouse e tastiera"
+      "act": "Mouse e tastiera",
+      "code": "Affida lavoro a un agente di codifica",
+      "step": "Cosa ha chiesto un agente di codifica"
     },
     "acts": {
       "press": "Premi «{name}»",
@@ -204,14 +206,21 @@
       "begins": "iniziato",
       "failed": "non ha funzionato",
       "refused": "rifiutato",
-      "stopped": "fermato"
+      "stopped": "fermato",
+      "allowed": "consentito"
     },
     "hands": "Mouse e tastiera",
     "handsHelp": "Preme pulsanti, compila campi e scorre nella finestra davanti, per ciò che chiedi. Ti viene sempre chiesto: il tuo sì vale per una richiesta, al massimo {minutes} minuti. Si ferma quando muovi il mouse. Non scrive mai in un campo password e si tiene lontano da gestori di password, terminali, le domande del tuo sistema e di Bragnan stesso.",
     "handsFirst": "Prima concedi lo schermo: usa solo ciò che vede.",
     "handsHere": "Per lo schermo, la domanda viene fatta su questo computer. Anche per questo: ogni passo mostra lo schermo.",
     "handsMac": "Non ancora su macOS: macOS dimentica questa autorizzazione a ogni aggiornamento di un'app non firmata.",
-    "handsWayland": "In prova su questo sistema: preme e compila solo ciò che i programmi offrono agli screen reader. Non può né muovere il mouse né digitare liberamente. Altre finestre potrebbero sovrapporsi alla barra che dice che Bragnan sta usando il tuo computer: l'icona vicino all'orologio lo ferma sempre."
+    "handsWayland": "In prova su questo sistema: preme e compila solo ciò che i programmi offrono agli screen reader. Non può né muovere il mouse né digitare liberamente. Altre finestre potrebbero sovrapporsi alla barra che dice che Bragnan sta usando il tuo computer: l'icona vicino all'orologio lo ferma sempre.",
+    "agents": "Agenti di codifica",
+    "agentsHelp": "Il tuo assistente può affidare lavoro a un agente di codifica che hai installato e a cui hai effettuato l'accesso su questo computer. Funziona nelle cartelle al di sopra di dove Bragnan può leggere e modificare, sul tuo account personale con il suo creatore, che conta ciò che utilizza.",
+    "noAgent": "Non è stato trovato nessun agente qui. Bragnan può affidare lavoro a: {known}.",
+    "agentsHeld": "Un agente di codifica ha gli stessi diritti che hai tu su questo computer: Bragnan trasmette le domande che pone e non può trattenere una che non chiede.",
+    "commandsAsked": "Chiedi prima di ogni comando",
+    "commandsAlone": "Avvia comandi da solo"
   },
   "ask": {
     "title": "{host} chiede di fare qualcosa su questo computer",
@@ -247,7 +256,18 @@
       "type": "Prima scrive questo",
       "keys": "Prima preme questi tasti",
       "scroll": "Prima scorre"
-    }
+    },
+    "code": "Affida questo lavoro a {agent}",
+    "codeHelp": "{agent} lavora in questa cartella da solo. Ti viene chiesto di nuovo prima che qualcosa la lasci.",
+    "code_settings": "Fidati delle impostazioni di questo progetto: {agent} le segue e possono avviare comandi da sole. Guardale prima",
+    "step_run": "{agent} vuole avviare un comando",
+    "step_change": "{agent} vuole modificare file al di fuori della sua cartella",
+    "step_read": "{agent} vuole leggere al di fuori della sua cartella",
+    "step_fetch": "{agent} vuole aprire un indirizzo",
+    "step_other": "{agent} vuole procedere con questo",
+    "task": "Il lavoro",
+    "command": "Il comando",
+    "itsWords": "Cosa dice di esso"
   },
   "hands": {
     "using": "Bragnan sta usando il tuo mouse e la tua tastiera",

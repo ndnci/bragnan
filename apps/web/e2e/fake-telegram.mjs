@@ -2,6 +2,7 @@
 // 127.0.0.1:$PORT and points the worker at it with BRAGNAN_TELEGRAM_API_URL). It implements the
 // few methods Bragnan calls, with long polling, and a control API for the tests:
 //   POST /control/message {chat_id, text}        a person writes to the bot
+//   POST /control/message {chat_id, text, title, from}  a person (`from`) writes in a group, whose id is below zero
 //   POST /control/press {chat_id, data, message_id}  a person presses an inline button
 //   GET  /control/sent?chat_id=…                  what the bot sent to that chat (oldest first)
 // Never use it outside tests.
@@ -34,7 +35,10 @@ function push(update) {
   waiting = [];
 }
 
-const chat = (id) => ({ id: Number(id), type: "private" });
+const chat = (id, title) =>
+  Number(id) < 0
+    ? { id: Number(id), type: "supergroup", title: title ?? "A group" }
+    : { id: Number(id), type: "private" };
 const person = (id) => ({ id: Number(id), is_bot: false, first_name: "Ada", username: "ada_e2e" });
 
 createServer(async (req, res) => {
@@ -45,8 +49,8 @@ createServer(async (req, res) => {
     push({
       message: {
         message_id: nextMessage++,
-        chat: chat(body.chat_id),
-        from: person(body.chat_id),
+        chat: chat(body.chat_id, body.title),
+        from: person(body.from ?? body.chat_id),
         text: body.text,
       },
     });
@@ -78,6 +82,10 @@ createServer(async (req, res) => {
   switch (method) {
     case "getMe":
       return ok(res, { id: 4242, is_bot: true, first_name: "Bragnan", username: "bragnan_e2e_bot" });
+    case "getChatMemberCount":
+      return ok(res, 4);
+    case "getChatMember":
+      return ok(res, { status: "administrator" });
     case "deleteWebhook":
     case "setWebhook":
     case "sendChatAction":

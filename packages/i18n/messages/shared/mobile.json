@@ -7,6 +7,8 @@
       "addresses_read": "Read a received message",
       "addresses_send": "Send from my address",
       "call_by_phone": "Call a phone number",
+      "join_call": "Join a call",
+      "leave_call": "Leave the call",
       "app_authoring_guide": "Read the app writing guide",
       "app_catalog_install": "Install an app from the catalog",
       "app_catalog_search": "Search the app catalog",
@@ -83,6 +85,9 @@
       "mail_search": "Search email",
       "mail_send": "Send an email",
       "read_file": "Read a file in Files",
+      "linked_files": "See the notes linked to a file",
+      "read_comments": "Read the comments on a file",
+      "comment_file": "Comment on a file",
       "write_file": "Write a text file in Files",
       "write_office_file": "Write a Word, Excel or PowerPoint file",
       "recall": "Search memory",
@@ -156,9 +161,14 @@
       "my_browser_act": "Act in my browser",
       "my_phone": "Ask my phone",
       "find_contact": "Find a contact",
+      "read_bank": "Read bank accounts",
+      "read_health": "Read health data",
       "set_goal": "Keep at a goal",
       "list_goals": "List goals",
-      "change_goal": "Change a goal"
+      "change_goal": "Change a goal",
+      "list_packs": "List packs",
+      "add_pack": "Add a pack",
+      "computer_code": "Give work to a coding agent on my computer"
     },
     "subjects": {
       "memory": "Memory",
@@ -189,7 +199,9 @@
         "card": "It would send the number of a payment card.",
         "trap": "This request read a text made to steer Bragnan. Until it ends, everything that leaves waits for you. Look closely at what is sent, and to whom.",
         "secondOpinion": "A second look found that this may not be what you asked: {why}",
-        "noOpinion": "Bragnan could not check that this is what you asked, so it asks you."
+        "noOpinion": "Bragnan could not check that this is what you asked, so it asks you.",
+        "ownCheck": "A check that you or your administrator wrote asks you: {why}",
+        "ownCheckFailed": "The check “{why}” did not work, so Bragnan asks you."
       },
       "named": "{name}:",
       "fields": {
@@ -275,7 +287,25 @@
         "phone_who": "Who answers",
         "phone_goal": "What the call is for",
         "phone_may_tell": "What may be told of you",
-        "phone_language": "Language of the call"
+        "phone_language": "Language of the call",
+        "call_title": "Call",
+        "call_place": "Where",
+        "call_name": "Its name there",
+        "call_hello": "What it writes to everybody",
+        "pack": "Pack",
+        "pack_skills": "Skills turned on",
+        "pack_automations": "Automations added, paused",
+        "pack_automations_on": "Automations that begin at once",
+        "pack_connections": "Connections that will wait for your key",
+        "pack_instructions": "Instructions kept in your memory",
+        "coding_agent": "Coding agent",
+        "works_in": "Works in",
+        "task": "Work",
+        "comment_on": "File",
+        "comment_about": "About these words",
+        "comment": "Comment",
+        "comment_answered": "Answers this comment",
+        "comment_settled": "Marks as settled"
       }
     },
     "question": {
@@ -378,6 +408,7 @@
           "proposal": "Change proposed for an automation"
         },
         "file": {
+          "comment": "Comment on a file",
           "quarantined": "File quarantined"
         },
         "approval": {
@@ -436,6 +467,9 @@
         "goal": {
           "reached": "Goal reached",
           "paused": "Goal on hold"
+        },
+        "call": {
+          "over": "Call over"
         }
       },
       "places": {
@@ -1167,6 +1201,74 @@
         "progress": "Import progress"
       }
     },
+    "health": {
+      "title": "Health data",
+      "off": "An administrator turned health data off on this instance. No phone adds to it, and your assistant does not read it. You can still delete yours.",
+      "delete": "Delete my health data",
+      "measures": {
+        "steps": "Steps",
+        "sleep": "Sleep",
+        "heart": "Heart",
+        "weight": "Weight"
+      },
+      "workouts": {
+        "walking": "Walking",
+        "running": "Running",
+        "cycling": "Cycling",
+        "swimming": "Swimming",
+        "hiking": "Hiking",
+        "strength": "Strength training",
+        "yoga": "Yoga",
+        "pilates": "Pilates",
+        "dancing": "Dancing",
+        "rowing": "Rowing",
+        "stairs": "Stairs",
+        "interval": "Interval training",
+        "football": "Football",
+        "basketball": "Basketball",
+        "tennis": "Tennis",
+        "golf": "Golf",
+        "climbing": "Climbing",
+        "skiing": "Skiing",
+        "martial_arts": "Martial arts",
+        "other": "Other workout"
+      },
+      "hours": "{hours} h {minutes}",
+      "beats": "{count, plural, one {# beat a minute} other {# beats a minute}}",
+      "minutes": "{count, plural, one {# minute} other {# minutes}}",
+      "sureTitle": "Delete all your health data?",
+      "sureDo": "Delete"
+    },
+    "fileNotes": {
+      "linked": {
+        "title": "Linked notes",
+        "from": "Named by",
+        "fromNone": "No note names this one yet.",
+        "names": "This note names",
+        "namesNone": "This note names no other yet.",
+        "missing": "No file has this name yet"
+      },
+      "comments": {
+        "title": "Comments",
+        "empty": "No open comment.",
+        "showSettled": "{count, plural, one {Show # settled} other {Show # settled}}",
+        "hideSettled": "Hide those settled",
+        "yours": "Your comment",
+        "send": "Comment",
+        "yourAnswer": "Your answer",
+        "answer": "Answer",
+        "settle": "Mark as settled",
+        "reopen": "Open again",
+        "settled": "Settled",
+        "someone": "Someone",
+        "byAssistant": "through their assistant,",
+        "edited": "changed",
+        "delete": "Delete this comment"
+      },
+      "sureTitle": "Delete this comment?",
+      "sureWhat": "The answers under it go with it. Nobody can bring them back.",
+      "sureDo": "Delete"
+    },
     "waysOut": {
       "title": "Ways out",
       "intro": "Some sites refuse everything that comes from a server. With a way out, they see another address: your home’s, for example.",
@@ -1455,6 +1557,8 @@
       "addresses_read": "Lire un message reçu",
       "addresses_send": "Envoyer depuis mon adresse",
       "call_by_phone": "Appeler un numéro de téléphone",
+      "join_call": "Rejoindre un appel",
+      "leave_call": "Quitter l’appel",
       "app_authoring_guide": "Lire le guide d’écriture d’apps",
       "app_catalog_install": "Installer une app du catalogue",
       "app_catalog_search": "Chercher dans le catalogue d’apps",
@@ -1531,6 +1635,9 @@
       "mail_search": "Chercher dans les e-mails",
       "mail_send": "Envoyer un e-mail",
       "read_file": "Lire un fichier dans Fichiers",
+      "linked_files": "Voir les notes liées à un fichier",
+      "read_comments": "Lire les commentaires sur un fichier",
+      "comment_file": "Commenter un fichier",
       "write_file": "Écrire un fichier texte dans Fichiers",
       "write_office_file": "Écrire un fichier Word, Excel ou PowerPoint",
       "recall": "Chercher dans la mémoire",
@@ -1604,9 +1711,14 @@
       "my_browser_act": "Agir dans mon navigateur",
       "my_phone": "Interroger mon téléphone",
       "find_contact": "Trouver un contact",
+      "read_bank": "Lire les comptes bancaires",
+      "read_health": "Lire les données de santé",
       "set_goal": "Maintenir un objectif",
       "list_goals": "Lister les objectifs",
-      "change_goal": "Modifier un objectif"
+      "change_goal": "Modifier un objectif",
+      "list_packs": "Lister les packs",
+      "add_pack": "Ajouter un pack",
+      "computer_code": "Confier un travail à un agent de code sur mon ordinateur"
     },
     "subjects": {
       "memory": "Mémoire",
@@ -1637,7 +1749,9 @@
         "card": "Cela enverrait le numéro d’une carte de paiement.",
         "trap": "Cette demande a lu un texte conçu pour manipuler Bragnan. Jusqu’à ce qu’elle se termine, tout ce qui en sort vous attend. Regardez attentivement ce qui est envoyé, et à qui.",
         "secondOpinion": "D’après un deuxième avis, cela pourrait ne pas correspondre à votre demande : {why}",
-        "noOpinion": "Bragnan n’a pas pu vérifier que c’est bien ce que vous avez demandé : la question vous est donc posée."
+        "noOpinion": "Bragnan n’a pas pu vérifier que c’est bien ce que vous avez demandé : la question vous est donc posée.",
+        "ownCheck": "Un contrôle que vous ou votre administrateur avez écrit vous demande : {why}",
+        "ownCheckFailed": "Le contrôle « {why} » n’a pas fonctionné, donc Bragnan vous demande."
       },
       "named": "{name} :",
       "fields": {
@@ -1723,7 +1837,25 @@
         "phone_who": "Qui répond",
         "phone_goal": "Objet de l’appel",
         "phone_may_tell": "Ce qui peut être dit de vous",
-        "phone_language": "Langue de l’appel"
+        "phone_language": "Langue de l’appel",
+        "call_title": "Appel",
+        "call_place": "Où",
+        "call_name": "Son nom là-bas",
+        "call_hello": "Ce qu’il écrit à tout le monde",
+        "pack": "Pack",
+        "pack_skills": "Skills activés",
+        "pack_automations": "Automatisations ajoutées, en pause",
+        "pack_automations_on": "Automatisations qui démarrent immédiatement",
+        "pack_connections": "Connexions qui attendront votre clé",
+        "pack_instructions": "Instructions conservées dans votre mémoire",
+        "coding_agent": "Agent de code",
+        "works_in": "Travaille dans",
+        "task": "Travail",
+        "comment_on": "Fichier",
+        "comment_about": "À propos de ces mots",
+        "comment": "Commentaire",
+        "comment_answered": "Répond à ce commentaire",
+        "comment_settled": "Marque comme résolu"
       }
     },
     "question": {
@@ -1826,6 +1958,7 @@
           "proposal": "Modification proposée pour une automatisation"
         },
         "file": {
+          "comment": "Commentaire sur un fichier",
           "quarantined": "Fichier en quarantaine"
         },
         "approval": {
@@ -1884,6 +2017,9 @@
         "goal": {
           "reached": "Objectif atteint",
           "paused": "Objectif en pause"
+        },
+        "call": {
+          "over": "Appel terminé"
         }
       },
       "places": {
@@ -2615,6 +2751,74 @@
         "progress": "Progression de l’import"
       }
     },
+    "health": {
+      "title": "Données de santé",
+      "off": "Un administrateur a désactivé les données de santé sur cette instance. Aucun téléphone n’y ajoute rien, et votre assistant ne les lit pas. Vous pouvez toujours supprimer les vôtres.",
+      "delete": "Supprimer mes données de santé",
+      "measures": {
+        "steps": "Pas",
+        "sleep": "Sommeil",
+        "heart": "Cœur",
+        "weight": "Poids"
+      },
+      "workouts": {
+        "walking": "Marche",
+        "running": "Course à pied",
+        "cycling": "Cyclisme",
+        "swimming": "Natation",
+        "hiking": "Randonnée",
+        "strength": "Musculation",
+        "yoga": "Yoga",
+        "pilates": "Pilates",
+        "dancing": "Danse",
+        "rowing": "Aviron",
+        "stairs": "Escaliers",
+        "interval": "Entraînement fractionné",
+        "football": "Football",
+        "basketball": "Basket-ball",
+        "tennis": "Tennis",
+        "golf": "Golf",
+        "climbing": "Escalade",
+        "skiing": "Ski",
+        "martial_arts": "Arts martiaux",
+        "other": "Autre séance"
+      },
+      "hours": "{hours} h {minutes}",
+      "beats": "{count, plural, one {# battement par minute} other {# battements par minute}}",
+      "minutes": "{count, plural, one {# minute} other {# minutes}}",
+      "sureTitle": "Supprimer toutes vos données de santé ?",
+      "sureDo": "Supprimer"
+    },
+    "fileNotes": {
+      "linked": {
+        "title": "Notes liées",
+        "from": "Notes qui nomment celle-ci",
+        "fromNone": "Aucune note ne nomme encore celle-ci.",
+        "names": "Notes que celle-ci nomme",
+        "namesNone": "Cette note ne nomme encore aucune autre.",
+        "missing": "Aucun fichier n’a encore ce nom"
+      },
+      "comments": {
+        "title": "Commentaires",
+        "empty": "Aucun commentaire ouvert.",
+        "showSettled": "{count, plural, one {Afficher # résolu} other {Afficher # résolus}}",
+        "hideSettled": "Masquer les résolus",
+        "yours": "Votre commentaire",
+        "send": "Commenter",
+        "yourAnswer": "Votre réponse",
+        "answer": "Répondre",
+        "settle": "Marquer comme résolu",
+        "reopen": "Rouvrir",
+        "settled": "Résolu",
+        "someone": "Quelqu’un",
+        "byAssistant": "par son assistant,",
+        "edited": "modifié",
+        "delete": "Supprimer ce commentaire"
+      },
+      "sureTitle": "Supprimer ce commentaire ?",
+      "sureWhat": "Les réponses en dessous sont supprimées avec lui. Personne ne peut les récupérer.",
+      "sureDo": "Supprimer"
+    },
     "waysOut": {
       "title": "Voies de sortie",
       "intro": "Certains sites refusent tout ce qui vient d’un serveur. Avec une voie de sortie, ils voient une autre adresse : celle de chez vous, par exemple.",
@@ -2903,6 +3107,8 @@
       "addresses_read": "Leer un mensaje recibido",
       "addresses_send": "Enviar desde mi dirección",
       "call_by_phone": "Llamar a un número de teléfono",
+      "join_call": "Unirse a una llamada",
+      "leave_call": "Salir de la llamada",
       "app_authoring_guide": "Leer la guía para escribir apps",
       "app_catalog_install": "Instalar una app del catálogo",
       "app_catalog_search": "Buscar en el catálogo de apps",
@@ -2979,6 +3185,9 @@
       "mail_search": "Buscar en el correo",
       "mail_send": "Enviar un correo",
       "read_file": "Leer un archivo en Archivos",
+      "linked_files": "Ver las notas enlazadas a un archivo",
+      "read_comments": "Leer los comentarios en un archivo",
+      "comment_file": "Comentar en un archivo",
       "write_file": "Escribir un archivo de texto en Archivos",
       "write_office_file": "Escribir un archivo de Word, Excel o PowerPoint",
       "recall": "Buscar en la memoria",
@@ -3052,9 +3261,14 @@
       "my_browser_act": "Actuar en mi navegador",
       "my_phone": "Preguntar a mi teléfono",
       "find_contact": "Buscar un contacto",
+      "read_bank": "Leer cuentas bancarias",
+      "read_health": "Leer datos de salud",
       "set_goal": "Mantener un objetivo",
       "list_goals": "Listar objetivos",
-      "change_goal": "Cambiar un objetivo"
+      "change_goal": "Cambiar un objetivo",
+      "list_packs": "Listar paquetes",
+      "add_pack": "Añadir un paquete",
+      "computer_code": "Dar trabajo a un agente de codificación en mi ordenador"
     },
     "subjects": {
       "memory": "Memoria",
@@ -3085,7 +3299,9 @@
         "card": "Enviaría el número de una tarjeta de pago.",
         "trap": "Esta solicitud leyó un texto hecho para engañar a Bragnan. Hasta que termine, todo lo que sale te espera. Mira bien lo que se envía y a quién.",
         "secondOpinion": "Una segunda revisión encontró que esto puede no ser lo que pediste: {why}",
-        "noOpinion": "Bragnan no pudo verificar que esto es lo que pediste, por lo que te pregunta."
+        "noOpinion": "Bragnan no pudo verificar que esto es lo que pediste, por lo que te pregunta.",
+        "ownCheck": "Una verificación que tú o tu administrador escribieron te pregunta: {why}",
+        "ownCheckFailed": "La verificación «{why}» no funcionó, así que Bragnan te pregunta."
       },
       "named": "{name}:",
       "fields": {
@@ -3171,7 +3387,25 @@
         "phone_who": "Quién responde",
         "phone_goal": "Para qué es la llamada",
         "phone_may_tell": "Qué se puede contar de ti",
-        "phone_language": "Idioma de la llamada"
+        "phone_language": "Idioma de la llamada",
+        "call_title": "Llamada",
+        "call_place": "Dónde",
+        "call_name": "Su nombre allí",
+        "call_hello": "Lo que escribe a todos",
+        "pack": "Paquete",
+        "pack_skills": "Skills activadas",
+        "pack_automations": "Automatizaciones añadidas, en pausa",
+        "pack_automations_on": "Automatizaciones que comienzan de inmediato",
+        "pack_connections": "Conexiones que esperarán tu clave",
+        "pack_instructions": "Instrucciones guardadas en tu recuerdo",
+        "coding_agent": "Agente de codificación",
+        "works_in": "Trabaja en",
+        "task": "Trabajo",
+        "comment_on": "Archivo",
+        "comment_about": "Acerca de estas palabras",
+        "comment": "Comentario",
+        "comment_answered": "Responde este comentario",
+        "comment_settled": "Marcar como resuelto"
       }
     },
     "question": {
@@ -3274,6 +3508,7 @@
           "proposal": "Cambio propuesto para una automatización"
         },
         "file": {
+          "comment": "Comentario en un archivo",
           "quarantined": "Archivo en cuarentena"
         },
         "approval": {
@@ -3332,6 +3567,9 @@
         "goal": {
           "reached": "Objetivo alcanzado",
           "paused": "Objetivo en pausa"
+        },
+        "call": {
+          "over": "Llamada finalizada"
         }
       },
       "places": {
@@ -4063,6 +4301,74 @@
         "progress": "Progreso de la importación"
       }
     },
+    "health": {
+      "title": "Datos de salud",
+      "off": "Un administrador desactivó los datos de salud en esta instancia. Ningún teléfono añade datos y tu asistente no los lee. Aún puedes eliminar los tuyos.",
+      "delete": "Eliminar mis datos de salud",
+      "measures": {
+        "steps": "Pasos",
+        "sleep": "Sueño",
+        "heart": "Corazón",
+        "weight": "Peso"
+      },
+      "workouts": {
+        "walking": "Caminar",
+        "running": "Correr",
+        "cycling": "Ciclismo",
+        "swimming": "Natación",
+        "hiking": "Senderismo",
+        "strength": "Entrenamiento de fuerza",
+        "yoga": "Yoga",
+        "pilates": "Pilates",
+        "dancing": "Baile",
+        "rowing": "Remo",
+        "stairs": "Escaleras",
+        "interval": "Entrenamiento por intervalos",
+        "football": "Fútbol",
+        "basketball": "Baloncesto",
+        "tennis": "Tenis",
+        "golf": "Golf",
+        "climbing": "Escalada",
+        "skiing": "Esquí",
+        "martial_arts": "Artes marciales",
+        "other": "Otro entrenamiento"
+      },
+      "hours": "{hours} h {minutes}",
+      "beats": "{count, plural, one {# latido por minuto} other {# latidos por minuto}}",
+      "minutes": "{count, plural, one {# minuto} other {# minutos}}",
+      "sureTitle": "¿Eliminar todos tus datos de salud?",
+      "sureDo": "Eliminar"
+    },
+    "fileNotes": {
+      "linked": {
+        "title": "Notas enlazadas",
+        "from": "Nombrado por",
+        "fromNone": "Ninguna nota nombra esta aún.",
+        "names": "Esta nota nombra",
+        "namesNone": "Esta nota no nombra a ninguna otra aún.",
+        "missing": "Ningún archivo tiene este nombre aún"
+      },
+      "comments": {
+        "title": "Comentarios",
+        "empty": "No hay comentarios abiertos.",
+        "showSettled": "{count, plural, one {Mostrar # resuelto} other {Mostrar # resueltos}}",
+        "hideSettled": "Ocultar los resueltos",
+        "yours": "Tu comentario",
+        "send": "Comentar",
+        "yourAnswer": "Tu respuesta",
+        "answer": "Responder",
+        "settle": "Marcar como resuelto",
+        "reopen": "Reabrir",
+        "settled": "Resuelto",
+        "someone": "Alguien",
+        "byAssistant": "a través de su asistente,",
+        "edited": "cambiado",
+        "delete": "Eliminar este comentario"
+      },
+      "sureTitle": "¿Eliminar este comentario?",
+      "sureWhat": "Las respuestas debajo se van con él. Nadie puede recuperarlas.",
+      "sureDo": "Eliminar"
+    },
     "waysOut": {
       "title": "Vías de salida",
       "intro": "Algunos sitios rechazan todo lo que viene de un servidor. Con una vía de salida, ven otra dirección: la de tu casa, por ejemplo.",
@@ -4351,6 +4657,8 @@
       "addresses_read": "Leggi un messaggio ricevuto",
       "addresses_send": "Invia dal mio indirizzo",
       "call_by_phone": "Chiama un numero di telefono",
+      "join_call": "Partecipa a una chiamata",
+      "leave_call": "Lascia la chiamata",
       "app_authoring_guide": "Leggi la guida per scrivere app",
       "app_catalog_install": "Installa un’app dal catalogo",
       "app_catalog_search": "Cerca nel catalogo delle app",
@@ -4427,6 +4735,9 @@
       "mail_search": "Cercare nelle email",
       "mail_send": "Inviare un’email",
       "read_file": "Leggere un file in File",
+      "linked_files": "Vedi le note collegate a un file",
+      "read_comments": "Leggi i commenti su un file",
+      "comment_file": "Commenta un file",
       "write_file": "Scrivi un file di testo in Files",
       "write_office_file": "Scrivi un file Word, Excel o PowerPoint",
       "recall": "Cercare nella memoria",
@@ -4500,9 +4811,14 @@
       "my_browser_act": "Agisci nel mio browser",
       "my_phone": "Chiedi al mio telefono",
       "find_contact": "Trova un contatto",
+      "read_bank": "Leggi conti bancari",
+      "read_health": "Leggi dati sulla salute",
       "set_goal": "Perseguire un obiettivo",
       "list_goals": "Elencare obiettivi",
-      "change_goal": "Modificare un obiettivo"
+      "change_goal": "Modificare un obiettivo",
+      "list_packs": "Elenca pacchetti",
+      "add_pack": "Aggiungi un pacchetto",
+      "computer_code": "Dare lavoro a un agente di codifica sul mio computer"
     },
     "subjects": {
       "memory": "Memoria",
@@ -4533,7 +4849,9 @@
         "card": "Invierebbe il numero di una carta di pagamento.",
         "trap": "Questa richiesta ha letto un testo fatto per manipolare Bragnan. Fino a quando non termina, tutto ciò che esce ti aspetta. Guarda attentamente cosa viene inviato e a chi.",
         "secondOpinion": "Un secondo esame ha rilevato che potrebbe non essere ciò che hai chiesto: {why}",
-        "noOpinion": "Bragnan non ha potuto verificare che sia ciò che hai chiesto, quindi ti chiede."
+        "noOpinion": "Bragnan non ha potuto verificare che sia ciò che hai chiesto, quindi ti chiede.",
+        "ownCheck": "Un controllo scritto da te o dal tuo amministratore ti chiede: {why}",
+        "ownCheckFailed": "Il controllo «{why}» non ha funzionato, quindi Bragnan chiede a te."
       },
       "named": "{name}:",
       "fields": {
@@ -4619,7 +4937,25 @@
         "phone_who": "Chi risponde",
         "phone_goal": "Scopo della chiamata",
         "phone_may_tell": "Cosa può essere detto di te",
-        "phone_language": "Lingua della chiamata"
+        "phone_language": "Lingua della chiamata",
+        "call_title": "Chiamata",
+        "call_place": "Dove",
+        "call_name": "Il suo nome lì",
+        "call_hello": "Cosa scrive a tutti",
+        "pack": "Pacchetto",
+        "pack_skills": "Skill attivate",
+        "pack_automations": "Automazioni aggiunte, in pausa",
+        "pack_automations_on": "Automazioni che iniziano subito",
+        "pack_connections": "Connessioni che attendono la tua chiave",
+        "pack_instructions": "Istruzioni conservate nella tua memoria",
+        "coding_agent": "Agente di codifica",
+        "works_in": "Lavora in",
+        "task": "Lavoro",
+        "comment_on": "File",
+        "comment_about": "Riguardo a queste parole",
+        "comment": "Commento",
+        "comment_answered": "Risponde a questo commento",
+        "comment_settled": "Segna come risolto"
       }
     },
     "question": {
@@ -4722,6 +5058,7 @@
           "proposal": "Modifica proposta per un'automazione"
         },
         "file": {
+          "comment": "Commento su un file",
           "quarantined": "File in quarantena"
         },
         "approval": {
@@ -4780,6 +5117,9 @@
         "goal": {
           "reached": "Obiettivo raggiunto",
           "paused": "Obiettivo in pausa"
+        },
+        "call": {
+          "over": "Chiamata terminata"
         }
       },
       "places": {
@@ -5511,6 +5851,74 @@
         "progress": "Avanzamento importazione"
       }
     },
+    "health": {
+      "title": "Dati sulla salute",
+      "off": "Un amministratore ha disattivato i dati sulla salute su questa istanza. Nessun telefono vi aggiunge e il tuo assistente non li legge. Puoi comunque eliminare i tuoi.",
+      "delete": "Elimina i miei dati sulla salute",
+      "measures": {
+        "steps": "Passi",
+        "sleep": "Sonno",
+        "heart": "Cuore",
+        "weight": "Peso"
+      },
+      "workouts": {
+        "walking": "Camminata",
+        "running": "Corsa",
+        "cycling": "Ciclismo",
+        "swimming": "Nuoto",
+        "hiking": "Escursionismo",
+        "strength": "Allenamento di forza",
+        "yoga": "Yoga",
+        "pilates": "Pilates",
+        "dancing": "Ballo",
+        "rowing": "Canottaggio",
+        "stairs": "Scale",
+        "interval": "Allenamento a intervalli",
+        "football": "Calcio",
+        "basketball": "Pallacanestro",
+        "tennis": "Tennis",
+        "golf": "Golf",
+        "climbing": "Arrampicata",
+        "skiing": "Sci",
+        "martial_arts": "Arti marziali",
+        "other": "Altro allenamento"
+      },
+      "hours": "{hours} h {minutes}",
+      "beats": "{count, plural, one {# battito al minuto} other {# battiti al minuto}}",
+      "minutes": "{count, plural, one {# minuto} other {# minuti}}",
+      "sureTitle": "Eliminare tutti i tuoi dati sulla salute?",
+      "sureDo": "Elimina"
+    },
+    "fileNotes": {
+      "linked": {
+        "title": "Note collegate",
+        "from": "Nominato da",
+        "fromNone": "Nessuna nota nomina ancora questo.",
+        "names": "Questa nota nomina",
+        "namesNone": "Questa nota non nomina ancora nessun altro.",
+        "missing": "Nessun file ha ancora questo nome"
+      },
+      "comments": {
+        "title": "Commenti",
+        "empty": "Nessun commento aperto.",
+        "showSettled": "{count, plural, one {Mostra # risolto} other {Mostra # risolti}}",
+        "hideSettled": "Nascondi quelli risolti",
+        "yours": "Il tuo commento",
+        "send": "Commenta",
+        "yourAnswer": "La tua risposta",
+        "answer": "Rispondi",
+        "settle": "Segna come risolto",
+        "reopen": "Riapri",
+        "settled": "Risolto",
+        "someone": "Qualcuno",
+        "byAssistant": "tramite il suo assistente,",
+        "edited": "modificato",
+        "delete": "Elimina questo commento"
+      },
+      "sureTitle": "Eliminare questo commento?",
+      "sureWhat": "Le risposte sottostanti vengono eliminate con esso. Nessuno può recuperarle.",
+      "sureDo": "Elimina"
+    },
     "waysOut": {
       "title": "Vie d'uscita",
       "intro": "Alcuni siti rifiutano tutto ciò che proviene da un server. Con una via d'uscita, vedono un altro indirizzo: quello di casa tua, per esempio.",
@@ -5799,6 +6207,8 @@
       "addresses_read": "Eine empfangene Nachricht lesen",
       "addresses_send": "Von meiner Adresse senden",
       "call_by_phone": "Telefonnummer anrufen",
+      "join_call": "Einem Anruf beitreten",
+      "leave_call": "Den Anruf verlassen",
       "app_authoring_guide": "Die Anleitung zum Schreiben von Apps lesen",
       "app_catalog_install": "Eine App aus dem Katalog installieren",
       "app_catalog_search": "Den App-Katalog durchsuchen",
@@ -5875,6 +6285,9 @@
       "mail_search": "E-Mails durchsuchen",
       "mail_send": "Eine E-Mail senden",
       "read_file": "Eine Datei in „Dateien“ lesen",
+      "linked_files": "Sieh die mit einer Datei verknüpften Notizen",
+      "read_comments": "Lies die Kommentare zu einer Datei",
+      "comment_file": "Kommentiere eine Datei",
       "write_file": "Eine Textdatei in Dateien schreiben",
       "write_office_file": "Word-, Excel- oder PowerPoint-Datei schreiben",
       "recall": "Das Gedächtnis durchsuchen",
@@ -5948,9 +6361,14 @@
       "my_browser_act": "In meinem Browser handeln",
       "my_phone": "Mein Telefon fragen",
       "find_contact": "Kontakt suchen",
+      "read_bank": "Bankkonten lesen",
+      "read_health": "Gesundheitsdaten lesen",
       "set_goal": "An einem Ziel dranbleiben",
       "list_goals": "Ziele auflisten",
-      "change_goal": "Ein Ziel ändern"
+      "change_goal": "Ein Ziel ändern",
+      "list_packs": "Pakete auflisten",
+      "add_pack": "Ein Paket hinzufügen",
+      "computer_code": "Arbeit an einen Coding-Agenten auf meinem Computer vergeben"
     },
     "subjects": {
       "memory": "Gedächtnis",
@@ -5981,7 +6399,9 @@
         "card": "Es würde die Nummer einer Zahlungskarte senden.",
         "trap": "Diese Anfrage hat einen Text gelesen, der gemacht wurde, um Bragnan zu lenken. Bis sie endet, wartet alles, was sie verlässt, auf dich. Schau genau hin, was gesendet wird und an wen.",
         "secondOpinion": "Eine zweite Prüfung hat ergeben, dass dies möglicherweise nicht das ist, was du verlangt hast: {why}",
-        "noOpinion": "Bragnan konnte nicht überprüfen, ob dies das ist, was du verlangt hast, und fragt dich daher."
+        "noOpinion": "Bragnan konnte nicht überprüfen, ob dies das ist, was du verlangt hast, und fragt dich daher.",
+        "ownCheck": "Eine Prüfung, die du oder dein Administrator geschrieben hat, fragt dich: {why}",
+        "ownCheckFailed": "Die Prüfung „{why}“ hat nicht funktioniert, daher fragt Bragnan dich."
       },
       "named": "{name}:",
       "fields": {
@@ -6067,7 +6487,25 @@
         "phone_who": "Wer antwortet",
         "phone_goal": "Worum es bei dem Anruf geht",
         "phone_may_tell": "Was von dir erzählt werden darf",
-        "phone_language": "Sprache des Anrufs"
+        "phone_language": "Sprache des Anrufs",
+        "call_title": "Anruf",
+        "call_place": "Wo",
+        "call_name": "Name des Anrufs",
+        "call_hello": "Was es an alle schreibt",
+        "pack": "Paket",
+        "pack_skills": "Eingeschaltete Skills",
+        "pack_automations": "Hinzugefügte, pausierte Automatisierungen",
+        "pack_automations_on": "Automatisierungen, die sofort beginnen",
+        "pack_connections": "Verbindungen, die auf deinen Schlüssel warten",
+        "pack_instructions": "In deinem Gedächtnis gespeicherte Anweisungen",
+        "coding_agent": "Coding-Agent",
+        "works_in": "Arbeitet in",
+        "task": "Aufgabe",
+        "comment_on": "Datei",
+        "comment_about": "Über diese Wörter",
+        "comment": "Kommentar",
+        "comment_answered": "Beantwortet diesen Kommentar",
+        "comment_settled": "Markiert als erledigt"
       }
     },
     "question": {
@@ -6170,6 +6608,7 @@
           "proposal": "Änderungsvorschlag für eine Automatisierung"
         },
         "file": {
+          "comment": "Kommentar zu einer Datei",
           "quarantined": "Datei in Quarantäne"
         },
         "approval": {
@@ -6228,6 +6667,9 @@
         "goal": {
           "reached": "Ziel erreicht",
           "paused": "Ziel pausiert"
+        },
+        "call": {
+          "over": "Anruf beendet"
         }
       },
       "places": {
@@ -6959,6 +7401,74 @@
         "progress": "Importfortschritt"
       }
     },
+    "health": {
+      "title": "Gesundheitsdaten",
+      "off": "Ein Administrator hat die Gesundheitsdaten auf dieser Instanz deaktiviert. Kein Telefon fügt etwas hinzu, und dein Assistent liest sie nicht. Du kannst deine dennoch löschen.",
+      "delete": "Meine Gesundheitsdaten löschen",
+      "measures": {
+        "steps": "Schritte",
+        "sleep": "Schlaf",
+        "heart": "Herz",
+        "weight": "Gewicht"
+      },
+      "workouts": {
+        "walking": "Gehen",
+        "running": "Laufen",
+        "cycling": "Radfahren",
+        "swimming": "Schwimmen",
+        "hiking": "Wandern",
+        "strength": "Krafttraining",
+        "yoga": "Yoga",
+        "pilates": "Pilates",
+        "dancing": "Tanzen",
+        "rowing": "Rudern",
+        "stairs": "Treppensteigen",
+        "interval": "Intervalltraining",
+        "football": "Fußball",
+        "basketball": "Basketball",
+        "tennis": "Tennis",
+        "golf": "Golf",
+        "climbing": "Klettern",
+        "skiing": "Skifahren",
+        "martial_arts": "Kampfsport",
+        "other": "Sonstiges Training"
+      },
+      "hours": "{hours} h {minutes}",
+      "beats": "{count, plural, one {# Schlag pro Minute} other {# Schläge pro Minute}}",
+      "minutes": "{count, plural, one {# Minute} other {# Minuten}}",
+      "sureTitle": "Alle deine Gesundheitsdaten löschen?",
+      "sureDo": "Löschen"
+    },
+    "fileNotes": {
+      "linked": {
+        "title": "Verknüpfte Notizen",
+        "from": "Benannt von",
+        "fromNone": "Noch keine Notiz benennt diese.",
+        "names": "Diese Notiz benennt",
+        "namesNone": "Diese Notiz benennt noch keine andere.",
+        "missing": "Noch keine Datei hat diesen Namen"
+      },
+      "comments": {
+        "title": "Kommentare",
+        "empty": "Kein offener Kommentar.",
+        "showSettled": "{count, plural, one {Zeige # erledigten} other {Zeige # erledigte}}",
+        "hideSettled": "Verstecke die erledigten",
+        "yours": "Dein Kommentar",
+        "send": "Kommentier",
+        "yourAnswer": "Deine Antwort",
+        "answer": "Antworte",
+        "settle": "Markier als erledigt",
+        "reopen": "Öffne wieder",
+        "settled": "Erledigt",
+        "someone": "Jemand",
+        "byAssistant": "durch ihren Assistenten,",
+        "edited": "geändert",
+        "delete": "Diesen Kommentar löschen"
+      },
+      "sureTitle": "Diesen Kommentar löschen?",
+      "sureWhat": "Die Antworten darunter werden mitgelöscht. Niemand kann sie wiederherstellen.",
+      "sureDo": "Löschen"
+    },
     "waysOut": {
       "title": "Internet-Ausgänge",
       "intro": "Manche Websites lehnen alles ab, was von einem Server kommt. Mit einem anderen Internet-Ausgang sehen sie eine andere Adresse: zum Beispiel die deines Zuhauses.",
@@ -7247,6 +7757,8 @@
       "addresses_read": "Een ontvangen bericht lezen",
       "addresses_send": "Verzenden vanaf mijn adres",
       "call_by_phone": "Bel een telefoonnummer",
+      "join_call": "Deelnemen aan een oproep",
+      "leave_call": "De oproep verlaten",
       "app_authoring_guide": "Lees de handleiding voor het schrijven van apps",
       "app_catalog_install": "Een app installeren uit de catalogus",
       "app_catalog_search": "Doorzoek de app-catalogus",
@@ -7323,6 +7835,9 @@
       "mail_search": "Zoek e-mail",
       "mail_send": "Verstuur een e-mail",
       "read_file": "Lees een bestand in Bestanden",
+      "linked_files": "De notities bekijken die aan een bestand zijn gekoppeld",
+      "read_comments": "De opmerkingen bij een bestand lezen",
+      "comment_file": "Opmerking plaatsen bij een bestand",
       "write_file": "Een tekstbestand schrijven in Bestanden",
       "write_office_file": "Een Word-, Excel- of PowerPoint-bestand schrijven",
       "recall": "Doorzoek geheugen",
@@ -7396,9 +7911,14 @@
       "my_browser_act": "Handel in mijn browser",
       "my_phone": "Vraag mijn telefoon",
       "find_contact": "Een contact vinden",
+      "read_bank": "Bankrekeningen uitlezen",
+      "read_health": "Gezondheidsgegevens lezen",
       "set_goal": "Bij een doel blijven",
       "list_goals": "Doelen weergeven",
-      "change_goal": "Een doel wijzigen"
+      "change_goal": "Een doel wijzigen",
+      "list_packs": "Pakketten weergeven",
+      "add_pack": "Een pakket toevoegen",
+      "computer_code": "Werk geven aan een codeeragent op mijn computer"
     },
     "subjects": {
       "memory": "Geheugen",
@@ -7429,7 +7949,9 @@
         "card": "Het zou het nummer van een betaalkaart versturen.",
         "trap": "Dit verzoek las een tekst die bedoeld was om Bragnan te sturen. Tot het eindigt, wacht alles wat vertrekt op jou. Kijk goed naar wat er wordt verstuurd en naar wie.",
         "secondOpinion": "Een tweede blik vond dat dit misschien niet is wat je vroeg: {why}",
-        "noOpinion": "Bragnan kon niet controleren of dit is wat je vroeg, dus vraagt het aan jou."
+        "noOpinion": "Bragnan kon niet controleren of dit is wat je vroeg, dus vraagt het aan jou.",
+        "ownCheck": "Een controle die jij of je beheerder heeft geschreven vraagt je: {why}",
+        "ownCheckFailed": "De controle “{why}” werkte niet, dus Bragnan vraagt het je."
       },
       "named": "{name}:",
       "fields": {
@@ -7515,7 +8037,25 @@
         "phone_who": "Wie neemt op",
         "phone_goal": "Doel van het gesprek",
         "phone_may_tell": "Wat er over jou verteld mag worden",
-        "phone_language": "Taal van het gesprek"
+        "phone_language": "Taal van het gesprek",
+        "call_title": "Oproep",
+        "call_place": "Waar",
+        "call_name": "Zijn naam daar",
+        "call_hello": "Wat het aan iedereen schrijft",
+        "pack": "Pack",
+        "pack_skills": "Ingeschakelde vaardigheden",
+        "pack_automations": "Toegevoegde, gepauzeerde automatiseringen",
+        "pack_automations_on": "Automatiseringen die meteen beginnen",
+        "pack_connections": "Verbindingen die wachten op jouw sleutel",
+        "pack_instructions": "Instructies bewaard in jouw geheugen",
+        "coding_agent": "Codeeragent",
+        "works_in": "Werkt in",
+        "task": "Werk",
+        "comment_on": "Bestand",
+        "comment_about": "Over deze woorden",
+        "comment": "Opmerking",
+        "comment_answered": "Beantwoorden deze opmerking",
+        "comment_settled": "Markeren als afgehandeld"
       }
     },
     "question": {
@@ -7618,6 +8158,7 @@
           "proposal": "Wijziging voorgesteld voor een automatisering"
         },
         "file": {
+          "comment": "Opmerking bij een bestand",
           "quarantined": "Bestand in quarantaine"
         },
         "approval": {
@@ -7676,6 +8217,9 @@
         "goal": {
           "reached": "Doel bereikt",
           "paused": "Doel in de wacht"
+        },
+        "call": {
+          "over": "Oproep voorbij"
         }
       },
       "places": {
@@ -8407,6 +8951,74 @@
         "progress": "Importvoortgang"
       }
     },
+    "health": {
+      "title": "Gezondheidsgegevens",
+      "off": "Een beheerder heeft gezondheidsgegevens uitgeschakeld op deze instantie. Geen telefoon voegt eraan toe en je assistent leest het niet. Je kunt de jouwe nog steeds verwijderen.",
+      "delete": "Mijn gezondheidsgegevens verwijderen",
+      "measures": {
+        "steps": "Stappen",
+        "sleep": "Slaap",
+        "heart": "Hart",
+        "weight": "Gewicht"
+      },
+      "workouts": {
+        "walking": "Wandelen",
+        "running": "Hardlopen",
+        "cycling": "Fietsen",
+        "swimming": "Zwemmen",
+        "hiking": "Wandelen",
+        "strength": "Krachttraining",
+        "yoga": "Yoga",
+        "pilates": "Pilates",
+        "dancing": "Dansen",
+        "rowing": "Roeien",
+        "stairs": "Traplopen",
+        "interval": "Intervaltraining",
+        "football": "Voetbal",
+        "basketball": "Basketbal",
+        "tennis": "Tennis",
+        "golf": "Golf",
+        "climbing": "Klimmen",
+        "skiing": "Skiën",
+        "martial_arts": "Vechtsport",
+        "other": "Andere training"
+      },
+      "hours": "{hours} u {minutes}",
+      "beats": "{count, plural, one {# slag per minuut} other {# slagen per minuut}}",
+      "minutes": "{count, plural, one {# minuut} other {# minuten}}",
+      "sureTitle": "Al je gezondheidsgegevens verwijderen?",
+      "sureDo": "Verwijderen"
+    },
+    "fileNotes": {
+      "linked": {
+        "title": "Gekoppelde notities",
+        "from": "Genoemd door",
+        "fromNone": "Nog geen notitie noemt deze.",
+        "names": "Deze notitie noemt",
+        "namesNone": "Deze notitie noemt nog geen andere.",
+        "missing": "Nog geen bestand met deze naam"
+      },
+      "comments": {
+        "title": "Opmerkingen",
+        "empty": "Geen openstaande opmerking.",
+        "showSettled": "{count, plural, one {Toon # afgehandelde} other {Toon # afgehandelde}}",
+        "hideSettled": "Verbergen afgehandelde",
+        "yours": "Jouw opmerking",
+        "send": "Reageren",
+        "yourAnswer": "Jouw antwoord",
+        "answer": "Antwoorden",
+        "settle": "Markeren als afgehandeld",
+        "reopen": "Opnieuw openen",
+        "settled": "Afgehandeld",
+        "someone": "Iemand",
+        "byAssistant": "via hun assistent,",
+        "edited": "gewijzigd",
+        "delete": "Deze opmerking verwijderen"
+      },
+      "sureTitle": "Deze opmerking verwijderen?",
+      "sureWhat": "De antwoorden eronder verdwijnen ermee. Niemand kan ze terughalen.",
+      "sureDo": "Verwijderen"
+    },
     "waysOut": {
       "title": "Internetuitgangen",
       "intro": "Sommige sites weigeren alles wat van een server komt. Met een andere internetuitgang zien ze een ander adres: dat van je huis, bijvoorbeeld.",
@@ -8695,6 +9307,8 @@
       "addresses_read": "Ler uma mensagem recebida",
       "addresses_send": "Enviar do meu endereço",
       "call_by_phone": "Ligar para um número de telefone",
+      "join_call": "Entrar numa chamada",
+      "leave_call": "Sair da chamada",
       "app_authoring_guide": "Ler o guia de criação de aplicações",
       "app_catalog_install": "Instalar uma aplicação do catálogo",
       "app_catalog_search": "Pesquisar no catálogo de aplicações",
@@ -8771,6 +9385,9 @@
       "mail_search": "Pesquisar e-mail",
       "mail_send": "Enviar um e-mail",
       "read_file": "Ler um ficheiro em Ficheiros",
+      "linked_files": "Ver as notas vinculadas a um ficheiro",
+      "read_comments": "Ler os comentários num ficheiro",
+      "comment_file": "Comentar num ficheiro",
       "write_file": "Escrever um ficheiro de texto em Ficheiros",
       "write_office_file": "Escrever um ficheiro Word, Excel ou PowerPoint",
       "recall": "Pesquisar memória",
@@ -8844,9 +9461,14 @@
       "my_browser_act": "Agir no meu navegador",
       "my_phone": "Perguntar ao meu telefone",
       "find_contact": "Encontrar um contacto",
+      "read_bank": "Ler contas bancárias",
+      "read_health": "Ler dados de saúde",
       "set_goal": "Manter uma meta",
       "list_goals": "Listar metas",
-      "change_goal": "Alterar uma meta"
+      "change_goal": "Alterar uma meta",
+      "list_packs": "Listar pacotes",
+      "add_pack": "Adicionar um pacote",
+      "computer_code": "Dar trabalho a um agente de codificação no meu computador"
     },
     "subjects": {
       "memory": "Memória",
@@ -8877,7 +9499,9 @@
         "card": "Iria enviar o número de um cartão de pagamento.",
         "trap": "Este pedido leu um texto feito para enganar o Bragnan. Até que termine, tudo o que sai aguarda pela pessoa. Observe atentamente o que é enviado e para quem.",
         "secondOpinion": "Uma segunda verificação descobriu que isto pode não ser o que pediu: {why}",
-        "noOpinion": "Bragnan não pôde verificar que é isto que pediu, por isso pergunta à pessoa."
+        "noOpinion": "Bragnan não pôde verificar que é isto que pediu, por isso pergunta à pessoa.",
+        "ownCheck": "Uma verificação que o seu administrador ou o utilizador escreveu pergunta-lhe: {why}",
+        "ownCheckFailed": "A verificação “{why}” não funcionou, então Bragnan pergunta-lhe."
       },
       "named": "{name}:",
       "fields": {
@@ -8963,7 +9587,25 @@
         "phone_who": "Quem atende",
         "phone_goal": "Objetivo da chamada",
         "phone_may_tell": "O que pode ser dito sobre si",
-        "phone_language": "Idioma da chamada"
+        "phone_language": "Idioma da chamada",
+        "call_title": "Chamada",
+        "call_place": "Onde",
+        "call_name": "O seu nome lá",
+        "call_hello": "O que escreve para todos",
+        "pack": "Pacote",
+        "pack_skills": "Competências ativadas",
+        "pack_automations": "Automações adicionadas, pausadas",
+        "pack_automations_on": "Automações que começam de imediato",
+        "pack_connections": "Ligações que aguardarão pela sua chave",
+        "pack_instructions": "Instruções guardadas na sua memória",
+        "coding_agent": "Agente de codificação",
+        "works_in": "Trabalha em",
+        "task": "Trabalho",
+        "comment_on": "Ficheiro",
+        "comment_about": "Sobre estas palavras",
+        "comment": "Comentário",
+        "comment_answered": "Responde a este comentário",
+        "comment_settled": "Marca como resolvido"
       }
     },
     "question": {
@@ -9066,6 +9708,7 @@
           "proposal": "Mudança proposta para uma automação"
         },
         "file": {
+          "comment": "Comentário num ficheiro",
           "quarantined": "Ficheiro em quarentena"
         },
         "approval": {
@@ -9124,6 +9767,9 @@
         "goal": {
           "reached": "Meta alcançada",
           "paused": "Meta em espera"
+        },
+        "call": {
+          "over": "Chamada encerrada"
         }
       },
       "places": {
@@ -9855,6 +10501,74 @@
         "progress": "Progresso da importação"
       }
     },
+    "health": {
+      "title": "Dados de saúde",
+      "off": "Um administrador desativou os dados de saúde nesta instância. Nenhum telefone adiciona a eles e o seu assistente não os lê. Ainda pode eliminar os seus.",
+      "delete": "Eliminar os meus dados de saúde",
+      "measures": {
+        "steps": "Passos",
+        "sleep": "Sono",
+        "heart": "Coração",
+        "weight": "Peso"
+      },
+      "workouts": {
+        "walking": "Caminhada",
+        "running": "Corrida",
+        "cycling": "Ciclismo",
+        "swimming": "Natação",
+        "hiking": "Caminhada em trilho",
+        "strength": "Treino de força",
+        "yoga": "Yoga",
+        "pilates": "Pilates",
+        "dancing": "Dança",
+        "rowing": "Remo",
+        "stairs": "Escadas",
+        "interval": "Treino intervalado",
+        "football": "Futebol",
+        "basketball": "Basquetebol",
+        "tennis": "Ténis",
+        "golf": "Golfe",
+        "climbing": "Escalada",
+        "skiing": "Esqui",
+        "martial_arts": "Artes marciais",
+        "other": "Outro treino"
+      },
+      "hours": "{hours} h {minutes}",
+      "beats": "{count, plural, one {# batimento por minuto} other {# batimentos por minuto}}",
+      "minutes": "{count, plural, one {# minuto} other {# minutos}}",
+      "sureTitle": "Eliminar todos os seus dados de saúde?",
+      "sureDo": "Eliminar"
+    },
+    "fileNotes": {
+      "linked": {
+        "title": "Notas vinculadas",
+        "from": "Nomeado por",
+        "fromNone": "Nenhuma nota nomeia este ainda.",
+        "names": "Esta nota nomeia",
+        "namesNone": "Esta nota ainda não nomeia nenhuma outra.",
+        "missing": "Nenhum ficheiro tem este nome ainda"
+      },
+      "comments": {
+        "title": "Comentários",
+        "empty": "Nenhum comentário aberto.",
+        "showSettled": "{count, plural, one {Mostrar # resolvido} other {Mostrar # resolvidos}}",
+        "hideSettled": "Ocultar os resolvidos",
+        "yours": "O seu comentário",
+        "send": "Comentar",
+        "yourAnswer": "A sua resposta",
+        "answer": "Responder",
+        "settle": "Marcar como resolvido",
+        "reopen": "Reabrir",
+        "settled": "Resolvido",
+        "someone": "Alguém",
+        "byAssistant": "através do seu assistente,",
+        "edited": "alterado",
+        "delete": "Eliminar este comentário"
+      },
+      "sureTitle": "Eliminar este comentário?",
+      "sureWhat": "As respostas abaixo dele vão com ele. Ninguém as pode trazer de volta.",
+      "sureDo": "Eliminar"
+    },
     "waysOut": {
       "title": "Vias de saída",
       "intro": "Alguns sites recusam tudo o que vem de um servidor. Com uma via de saída, veem outro endereço: o da sua casa, por exemplo.",
@@ -10143,6 +10857,8 @@
       "addresses_read": "Läsa ett mottaget meddelande",
       "addresses_send": "Skicka från min adress",
       "call_by_phone": "Ring ett telefonnummer",
+      "join_call": "Gå med i ett samtal",
+      "leave_call": "Lämna samtalet",
       "app_authoring_guide": "Läs guiden för att skriva appar",
       "app_catalog_install": "Installera en app från katalogen",
       "app_catalog_search": "Sök i appkatalogen",
@@ -10219,6 +10935,9 @@
       "mail_search": "Sök e-post",
       "mail_send": "Skicka ett e-postmeddelande",
       "read_file": "Läs en fil i Filer",
+      "linked_files": "Se anteckningarna som är länkade till en fil",
+      "read_comments": "Läs kommentarerna på en fil",
+      "comment_file": "Kommentera en fil",
       "write_file": "Skriv en textfil i Filer",
       "write_office_file": "Skriv en Word-, Excel- eller PowerPoint-fil",
       "recall": "Sök i minnet",
@@ -10292,9 +11011,14 @@
       "my_browser_act": "Agera i min webbläsare",
       "my_phone": "Fråga min telefon",
       "find_contact": "Hitta en kontakt",
+      "read_bank": "Läs bankkonton",
+      "read_health": "Läs hälsodata",
       "set_goal": "Håll fast vid ett mål",
       "list_goals": "Lista mål",
-      "change_goal": "Ändra ett mål"
+      "change_goal": "Ändra ett mål",
+      "list_packs": "Lista paket",
+      "add_pack": "Lägg till ett paket",
+      "computer_code": "Ge arbete till en kodningsagent på min dator"
     },
     "subjects": {
       "memory": "Minne",
@@ -10325,7 +11049,9 @@
         "card": "Det skulle skicka numret på ett betalkort.",
         "trap": "Denna förfrågan läste en text som gjorts för att styra Bragnan. Tills den avslutas väntar allt som lämnar på dig. Titta noga på vad som skickas och till vem.",
         "secondOpinion": "En andra titt fann att detta kanske inte är vad du bad om: {why}",
-        "noOpinion": "Bragnan kunde inte kontrollera att detta är vad du bad om, så den frågar dig."
+        "noOpinion": "Bragnan kunde inte kontrollera att detta är vad du bad om, så den frågar dig.",
+        "ownCheck": "En kontroll som du eller din administratör skrev frågar dig: {why}",
+        "ownCheckFailed": "Kontrollen ”{why}” fungerade inte, så Bragnan frågar dig."
       },
       "named": "{name}:",
       "fields": {
@@ -10411,7 +11137,25 @@
         "phone_who": "Vem svarar",
         "phone_goal": "Vad samtalet gäller",
         "phone_may_tell": "Vad som får berättas om dig",
-        "phone_language": "Samtalets språk"
+        "phone_language": "Samtalets språk",
+        "call_title": "Samtal",
+        "call_place": "Var",
+        "call_name": "Dess namn där",
+        "call_hello": "Vad det skriver till alla",
+        "pack": "Paket",
+        "pack_skills": "Påslagna färdigheter",
+        "pack_automations": "Tillagda automatiseringar, pausade",
+        "pack_automations_on": "Automatiseringar som startar omedelbart",
+        "pack_connections": "Anslutningar som väntar på din nyckel",
+        "pack_instructions": "Instruktioner som sparas i ditt minne",
+        "coding_agent": "Kodningsagent",
+        "works_in": "Arbetar i",
+        "task": "Arbete",
+        "comment_on": "Fil",
+        "comment_about": "Om dessa ord",
+        "comment": "Kommentar",
+        "comment_answered": "Besvarar denna kommentar",
+        "comment_settled": "Markera som avklarad"
       }
     },
     "question": {
@@ -10514,6 +11258,7 @@
           "proposal": "Ändring föreslagen för en automatisering"
         },
         "file": {
+          "comment": "Kommentar på en fil",
           "quarantined": "Fil i karantän"
         },
         "approval": {
@@ -10572,6 +11317,9 @@
         "goal": {
           "reached": "Mål uppnått",
           "paused": "Mål pausat"
+        },
+        "call": {
+          "over": "Samtal avslutat"
         }
       },
       "places": {
@@ -11303,6 +12051,74 @@
         "progress": "Importförlopp"
       }
     },
+    "health": {
+      "title": "Hälsodata",
+      "off": "En administratör stängde av hälsodata på denna instans. Ingen telefon lägger till det, och din assistent läser det inte. Du kan fortfarande ta bort din.",
+      "delete": "Ta bort min hälsodata",
+      "measures": {
+        "steps": "Steg",
+        "sleep": "Sömn",
+        "heart": "Hjärta",
+        "weight": "Vikt"
+      },
+      "workouts": {
+        "walking": "Promenad",
+        "running": "Löpning",
+        "cycling": "Cykling",
+        "swimming": "Simning",
+        "hiking": "Vandring",
+        "strength": "Styrketräning",
+        "yoga": "Yoga",
+        "pilates": "Pilates",
+        "dancing": "Dans",
+        "rowing": "Rodd",
+        "stairs": "Trappor",
+        "interval": "Intervallträning",
+        "football": "Fotboll",
+        "basketball": "Basket",
+        "tennis": "Tennis",
+        "golf": "Golf",
+        "climbing": "Klättring",
+        "skiing": "Skidåkning",
+        "martial_arts": "Kampsport",
+        "other": "Annan träning"
+      },
+      "hours": "{hours} h {minutes}",
+      "beats": "{count, plural, one {# slag per minut} other {# slag per minut}}",
+      "minutes": "{count, plural, one {# minut} other {# minuter}}",
+      "sureTitle": "Ta bort all din hälsodata?",
+      "sureDo": "Ta bort"
+    },
+    "fileNotes": {
+      "linked": {
+        "title": "Länkade anteckningar",
+        "from": "Namngiven av",
+        "fromNone": "Ingen anteckning namnger denna ännu.",
+        "names": "Denna anteckning namnger",
+        "namesNone": "Denna anteckning namnger ingen annan ännu.",
+        "missing": "Ingen fil har detta namn ännu"
+      },
+      "comments": {
+        "title": "Kommentarer",
+        "empty": "Ingen öppen kommentar.",
+        "showSettled": "{count, plural, one {Visa # avklarad} other {Visa # avklarade}}",
+        "hideSettled": "Dölj de avklarade",
+        "yours": "Din kommentar",
+        "send": "Kommentera",
+        "yourAnswer": "Ditt svar",
+        "answer": "Svara",
+        "settle": "Markera som avklarad",
+        "reopen": "Öppna igen",
+        "settled": "Avklarad",
+        "someone": "Någon",
+        "byAssistant": "via sin assistent,",
+        "edited": "ändrad",
+        "delete": "Ta bort denna kommentar"
+      },
+      "sureTitle": "Ta bort den här kommentaren?",
+      "sureWhat": "Svaren under den följer med. Ingen kan få tillbaka dem.",
+      "sureDo": "Ta bort"
+    },
     "waysOut": {
       "title": "Internetutgångar",
       "intro": "Vissa webbplatser nekar allt som kommer från en server. Med en annan internetutgång ser de en annan adress: den hemma hos dig, till exempel.",
@@ -11591,6 +12407,8 @@
       "addresses_read": "Læs en modtaget besked",
       "addresses_send": "Send fra min adresse",
       "call_by_phone": "Ring til et telefonnummer",
+      "join_call": "Deltag i et opkald",
+      "leave_call": "Forlad opkaldet",
       "app_authoring_guide": "Læs guiden til at skrive apps",
       "app_catalog_install": "Installer en app fra kataloget",
       "app_catalog_search": "Søg i app-kataloget",
@@ -11667,6 +12485,9 @@
       "mail_search": "Søg i e-mail",
       "mail_send": "Send en e-mail",
       "read_file": "Læs en fil i Filer",
+      "linked_files": "Se noterne linket til en fil",
+      "read_comments": "Læs kommentarerne på en fil",
+      "comment_file": "Kommenter på en fil",
       "write_file": "Skriv en tekstfil i Filer",
       "write_office_file": "Skriv en Word-, Excel- eller PowerPoint-fil",
       "recall": "Søg i hukommelsen",
@@ -11740,9 +12561,14 @@
       "my_browser_act": "Udfør handling i min browser",
       "my_phone": "Spørg min telefon",
       "find_contact": "Find en kontakt",
+      "read_bank": "Læs bankkonti",
+      "read_health": "Læs sundhedsdata",
       "set_goal": "Hold fast ved et mål",
       "list_goals": "List mål",
-      "change_goal": "Ændr et mål"
+      "change_goal": "Ændr et mål",
+      "list_packs": "List pakker",
+      "add_pack": "Tilføj en pakke",
+      "computer_code": "Giv arbejde til en kodningsagent på min computer"
     },
     "subjects": {
       "memory": "Hukommelse",
@@ -11773,7 +12599,9 @@
         "card": "Det ville sende nummeret på et betalingskort.",
         "trap": "Denne anmodning læste en tekst, der var lavet til at styre Bragnan. Indtil den er slut, venter alt, der forlader den, på dig. Se nøje på, hvad der sendes, og til hvem.",
         "secondOpinion": "En anden gennemgang fandt, at dette måske ikke er, hvad du bad om: {why}",
-        "noOpinion": "Bragnan kunne ikke kontrollere, at dette er, hvad du bad om, så den spørger dig."
+        "noOpinion": "Bragnan kunne ikke kontrollere, at dette er, hvad du bad om, så den spørger dig.",
+        "ownCheck": "En kontrol, som du eller din administrator skrev, spørger dig: {why}",
+        "ownCheckFailed": "Kontrollen “{why}” virkede ikke, så Bragnan spørger dig."
       },
       "named": "{name}:",
       "fields": {
@@ -11859,7 +12687,25 @@
         "phone_who": "Hvem svarer",
         "phone_goal": "Hvad opkaldet handler om",
         "phone_may_tell": "Hvad der må fortælles om dig",
-        "phone_language": "Opkaldets sprog"
+        "phone_language": "Opkaldets sprog",
+        "call_title": "Opkald",
+        "call_place": "Hvor",
+        "call_name": "Dets navn der",
+        "call_hello": "Hvad det skriver til alle",
+        "pack": "Pakke",
+        "pack_skills": "Aktiverede færdigheder",
+        "pack_automations": "Tilføjede automatiseringer, sat på pause",
+        "pack_automations_on": "Automatiseringer, der starter med det samme",
+        "pack_connections": "Forbindelser, der venter på din nøgle",
+        "pack_instructions": "Instruktioner gemt i din hukommelse",
+        "coding_agent": "Kodningsagent",
+        "works_in": "Arbejder i",
+        "task": "Arbejde",
+        "comment_on": "Fil",
+        "comment_about": "Om disse ord",
+        "comment": "Kommentar",
+        "comment_answered": "Besvarer denne kommentar",
+        "comment_settled": "Marker som afsluttet"
       }
     },
     "question": {
@@ -11962,6 +12808,7 @@
           "proposal": "Ændring foreslået til en automation"
         },
         "file": {
+          "comment": "Kommentar til en fil",
           "quarantined": "Fil sat i karantæne"
         },
         "approval": {
@@ -12020,6 +12867,9 @@
         "goal": {
           "reached": "Mål nået",
           "paused": "Mål sat på pause"
+        },
+        "call": {
+          "over": "Opkald slut"
         }
       },
       "places": {
@@ -12751,6 +13601,74 @@
         "progress": "Importfremskridt"
       }
     },
+    "health": {
+      "title": "Sundhedsdata",
+      "off": "En administrator har slået sundhedsdata fra på denne instans. Ingen telefon tilføjer til det, og din assistent læser det ikke. Du kan stadig slette dine.",
+      "delete": "Slet mine sundhedsdata",
+      "measures": {
+        "steps": "Skridt",
+        "sleep": "Søvn",
+        "heart": "Puls",
+        "weight": "Vægt"
+      },
+      "workouts": {
+        "walking": "Gåtur",
+        "running": "Løb",
+        "cycling": "Cykling",
+        "swimming": "Svømning",
+        "hiking": "Vandring",
+        "strength": "Styrketræning",
+        "yoga": "Yoga",
+        "pilates": "Pilates",
+        "dancing": "Dans",
+        "rowing": "Roning",
+        "stairs": "Trapper",
+        "interval": "Intervaltræning",
+        "football": "Fodbold",
+        "basketball": "Basketball",
+        "tennis": "Tennis",
+        "golf": "Golf",
+        "climbing": "Klatring",
+        "skiing": "Skiløb",
+        "martial_arts": "Kampsport",
+        "other": "Anden træning"
+      },
+      "hours": "{hours} t {minutes} min",
+      "beats": "{count, plural, one {# slag i minuttet} other {# slag i minuttet}}",
+      "minutes": "{count, plural, one {# minut} other {# minutter}}",
+      "sureTitle": "Slet alle dine sundhedsdata?",
+      "sureDo": "Slet"
+    },
+    "fileNotes": {
+      "linked": {
+        "title": "Linkede noter",
+        "from": "Navngivet af",
+        "fromNone": "Ingen note navngiver denne endnu.",
+        "names": "Denne note navngiver",
+        "namesNone": "Denne note navngiver ingen andre endnu.",
+        "missing": "Ingen fil har dette navn endnu"
+      },
+      "comments": {
+        "title": "Kommentarer",
+        "empty": "Ingen åben kommentar.",
+        "showSettled": "{count, plural, one {Vis # afsluttet} other {Vis # afsluttede}}",
+        "hideSettled": "Skjul de afsluttede",
+        "yours": "Din kommentar",
+        "send": "Kommenter",
+        "yourAnswer": "Dit svar",
+        "answer": "Svar",
+        "settle": "Marker som afsluttet",
+        "reopen": "Åbn igen",
+        "settled": "Afsluttet",
+        "someone": "Nogen",
+        "byAssistant": "gennem deres assistent,",
+        "edited": "ændret",
+        "delete": "Slet denne kommentar"
+      },
+      "sureTitle": "Slet denne kommentar?",
+      "sureWhat": "Svarene under den følger med. Ingen kan bringe dem tilbage.",
+      "sureDo": "Slet"
+    },
     "waysOut": {
       "title": "Internetudgange",
       "intro": "Nogle websteder afviser alt, der kommer fra en server. Med en anden internetudgang ser de en anden adresse: den hjemme hos dig, for eksempel.",
@@ -13039,6 +13957,8 @@
       "addresses_read": "Les en mottatt melding",
       "addresses_send": "Send fra min adresse",
       "call_by_phone": "Ring et telefonnummer",
+      "join_call": "Bli med i en samtale",
+      "leave_call": "Forlat samtalen",
       "app_authoring_guide": "Les appskrivingsguiden",
       "app_catalog_install": "Installer en app fra katalogen",
       "app_catalog_search": "Søk i appkatalogen",
@@ -13115,6 +14035,9 @@
       "mail_search": "Søk i e-post",
       "mail_send": "Send en e-post",
       "read_file": "Les en fil i Filer",
+      "linked_files": "Se notatene lenket til en fil",
+      "read_comments": "Les kommentarene på en fil",
+      "comment_file": "Kommenter på en fil",
       "write_file": "Skriv en tekstfil i Filer",
       "write_office_file": "Skriv en Word-, Excel- eller PowerPoint-fil",
       "recall": "Søk i minne",
@@ -13188,9 +14111,14 @@
       "my_browser_act": "Handle i nettleseren min",
       "my_phone": "Spør telefonen min",
       "find_contact": "Finn en kontakt",
+      "read_bank": "Les bankkontoer",
+      "read_health": "Les helsedata",
       "set_goal": "Forfølge et mål",
       "list_goals": "Liste over mål",
-      "change_goal": "Endre et mål"
+      "change_goal": "Endre et mål",
+      "list_packs": "List opp pakker",
+      "add_pack": "Legg til en pakke",
+      "computer_code": "Gi arbeid til en kodeagent på min datamaskin"
     },
     "subjects": {
       "memory": "Minne",
@@ -13221,7 +14149,9 @@
         "card": "Det ville sende nummeret til et betalingskort.",
         "trap": "Denne forespørselen leste en tekst laget for å styre Bragnan. Inntil den avsluttes, venter alt som forlater den på deg. Se nøye på hva som sendes, og til hvem.",
         "secondOpinion": "En ny gjennomgang fant at dette kanskje ikke er det du ba om: {why}",
-        "noOpinion": "Bragnan kunne ikke kontrollere at dette er det du ba om, så den spør deg."
+        "noOpinion": "Bragnan kunne ikke kontrollere at dette er det du ba om, så den spør deg.",
+        "ownCheck": "En sjekk som du eller administratoren din skrev spør deg: {why}",
+        "ownCheckFailed": "Sjekken «{why}» fungerte ikke, så Bragnan spør deg."
       },
       "named": "{name}:",
       "fields": {
@@ -13307,7 +14237,25 @@
         "phone_who": "Hvem svarer",
         "phone_goal": "Hva samtalen gjelder",
         "phone_may_tell": "Hva som kan fortelles om deg",
-        "phone_language": "Språk for samtalen"
+        "phone_language": "Språk for samtalen",
+        "call_title": "Samtale",
+        "call_place": "Hvor",
+        "call_name": "Dens navn der",
+        "call_hello": "Hva den skriver til alle",
+        "pack": "Pakke",
+        "pack_skills": "Ferdigheter slått på",
+        "pack_automations": "Automatiseringer lagt til, satt på pause",
+        "pack_automations_on": "Automatiseringer som starter med en gang",
+        "pack_connections": "Tilkoblinger som venter på nøkkelen din",
+        "pack_instructions": "Instruksjoner lagret i minnet ditt",
+        "coding_agent": "Kodeagent",
+        "works_in": "Arbeider i",
+        "task": "Arbeid",
+        "comment_on": "Fil",
+        "comment_about": "Om disse ordene",
+        "comment": "Kommentar",
+        "comment_answered": "Svarer på denne kommentaren",
+        "comment_settled": "Marker som avsluttet"
       }
     },
     "question": {
@@ -13410,6 +14358,7 @@
           "proposal": "Endring foreslått for en automatisering"
         },
         "file": {
+          "comment": "Kommentar på en fil",
           "quarantined": "Fil satt i karantene"
         },
         "approval": {
@@ -13468,6 +14417,9 @@
         "goal": {
           "reached": "Mål nådd",
           "paused": "Mål satt på vent"
+        },
+        "call": {
+          "over": "Samtale avsluttet"
         }
       },
       "places": {
@@ -14199,6 +15151,74 @@
         "progress": "Importfremdrift"
       }
     },
+    "health": {
+      "title": "Helsedata",
+      "off": "En administrator har slått av helsedata på denne instansen. Ingen telefon legger til, og assistenten din leser det ikke. Du kan fortsatt slette dine.",
+      "delete": "Slett helsedataene mine",
+      "measures": {
+        "steps": "Skritt",
+        "sleep": "Søvn",
+        "heart": "Hjerte",
+        "weight": "Vekt"
+      },
+      "workouts": {
+        "walking": "Gåing",
+        "running": "Løping",
+        "cycling": "Sykling",
+        "swimming": "Svømming",
+        "hiking": "Fottur",
+        "strength": "Styrketrening",
+        "yoga": "Yoga",
+        "pilates": "Pilates",
+        "dancing": "Dansing",
+        "rowing": "Roing",
+        "stairs": "Trapper",
+        "interval": "Intervalltrening",
+        "football": "Fotball",
+        "basketball": "Basketball",
+        "tennis": "Tennis",
+        "golf": "Golf",
+        "climbing": "Klatring",
+        "skiing": "Ski",
+        "martial_arts": "Kampsport",
+        "other": "Annen trening"
+      },
+      "hours": "{hours} t {minutes}",
+      "beats": "{count, plural, one {# slag i minuttet} other {# slag i minuttet}}",
+      "minutes": "{count, plural, one {# minutt} other {# minutter}}",
+      "sureTitle": "Slett alle helsedataene dine?",
+      "sureDo": "Slett"
+    },
+    "fileNotes": {
+      "linked": {
+        "title": "Lenkede notater",
+        "from": "Navngitt av",
+        "fromNone": "Ingen notat navngir denne ennå.",
+        "names": "Dette notatet navngir",
+        "namesNone": "Dette notatet navngir ingen andre ennå.",
+        "missing": "Ingen fil har dette navnet ennå"
+      },
+      "comments": {
+        "title": "Kommentarer",
+        "empty": "Ingen åpen kommentar.",
+        "showSettled": "{count, plural, one {Vis # avsluttet} other {Vis # avsluttet}}",
+        "hideSettled": "Skjul de avsluttede",
+        "yours": "Din kommentar",
+        "send": "Kommenter",
+        "yourAnswer": "Ditt svar",
+        "answer": "Svar",
+        "settle": "Marker som avsluttet",
+        "reopen": "Åpne igjen",
+        "settled": "Avsluttet",
+        "someone": "Noen",
+        "byAssistant": "via assistenten sin,",
+        "edited": "endret",
+        "delete": "Slett denne kommentaren"
+      },
+      "sureTitle": "Slett denne kommentaren?",
+      "sureWhat": "Svarene under den forsvinner med den. Ingen kan få dem tilbake.",
+      "sureDo": "Slett"
+    },
     "waysOut": {
       "title": "Internettutganger",
       "intro": "Noen nettsteder avviser alt som kommer fra en server. Med en annen internettutgang ser de en annen adresse: den hjemme hos deg, for eksempel.",
@@ -14487,6 +15507,8 @@
       "addresses_read": "Lue vastaanotettu viesti",
       "addresses_send": "Lähetä osoitteestani",
       "call_by_phone": "Soita puhelinnumeroon",
+      "join_call": "Liity puheluun",
+      "leave_call": "Poistu puhelusta",
       "app_authoring_guide": "Lue sovellusten kirjoitusopas",
       "app_catalog_install": "Asenna sovellus luettelosta",
       "app_catalog_search": "Hae sovellusluettelosta",
@@ -14563,6 +15585,9 @@
       "mail_search": "Hae sähköpostia",
       "mail_send": "Lähetä sähköposti",
       "read_file": "Lue tiedosto Tiedostot-sovelluksesta",
+      "linked_files": "Näe tiedostoon linkitetyt muistiinpanot",
+      "read_comments": "Lue tiedoston kommentit",
+      "comment_file": "Kommentoi tiedostoa",
       "write_file": "Kirjoita tekstitiedosto Tiedostoihin",
       "write_office_file": "Kirjoita Word-, Excel- tai PowerPoint-tiedosto",
       "recall": "Hae muistista",
@@ -14636,9 +15661,14 @@
       "my_browser_act": "Toimi omassa selaimessani",
       "my_phone": "Kysy puhelimeltani",
       "find_contact": "Etsi yhteystieto",
+      "read_bank": "Lue pankkitilit",
+      "read_health": "Lue terveystiedot",
       "set_goal": "Pysy tavoitteessa",
       "list_goals": "Listaa tavoitteet",
-      "change_goal": "Muuta tavoitetta"
+      "change_goal": "Muuta tavoitetta",
+      "list_packs": "Listaa paketit",
+      "add_pack": "Lisää paketti",
+      "computer_code": "Anna työtä koodausagentille tietokoneellani"
     },
     "subjects": {
       "memory": "Muisti",
@@ -14669,7 +15699,9 @@
         "card": "Se lähettäisi maksukortin numeron.",
         "trap": "Tämä pyyntö luki tekstin, joka on tehty ohjaamaan Bragnania. Kunnes se päättyy, kaikki, mikä lähtee, odottaa sinua. Katso tarkasti, mitä lähetetään ja kenelle.",
         "secondOpinion": "Toinen tarkastus havaitsi, että tämä ei ehkä ole sitä, mitä pyysit: {why}",
-        "noOpinion": "Bragnan ei voinut tarkistaa, että tämä on sitä, mitä pyysit, joten se kysyy sinulta."
+        "noOpinion": "Bragnan ei voinut tarkistaa, että tämä on sitä, mitä pyysit, joten se kysyy sinulta.",
+        "ownCheck": "Sinun tai ylläpitäjäsi kirjoittama tarkistus kysyy sinulta: {why}",
+        "ownCheckFailed": "Tarkistus ”{why}” ei toiminut, joten Bragnan kysyy sinulta."
       },
       "named": "{name}:",
       "fields": {
@@ -14755,7 +15787,25 @@
         "phone_who": "Kuka vastaa",
         "phone_goal": "Miksi soitetaan",
         "phone_may_tell": "Mitä sinusta saa kertoa",
-        "phone_language": "Puhelun kieli"
+        "phone_language": "Puhelun kieli",
+        "call_title": "Puhelu",
+        "call_place": "Missä",
+        "call_name": "Sen nimi siellä",
+        "call_hello": "Mitä se kirjoittaa kaikille",
+        "pack": "Paketti",
+        "pack_skills": "Taidot käytössä",
+        "pack_automations": "Automaatiot lisätty, tauolla",
+        "pack_automations_on": "Automaatiot, jotka alkavat heti",
+        "pack_connections": "Yhteydet, jotka odottavat avaintasi",
+        "pack_instructions": "Ohjeet, jotka säilytetään muistissasi",
+        "coding_agent": "Koodausagentti",
+        "works_in": "Työskentelee",
+        "task": "Työ",
+        "comment_on": "Tiedosto",
+        "comment_about": "Näistä sanoista",
+        "comment": "Kommentti",
+        "comment_answered": "Vastaa tähän kommenttiin",
+        "comment_settled": "Merkitse käsitellyksi"
       }
     },
     "question": {
@@ -14858,6 +15908,7 @@
           "proposal": "Muutosehdotus automaatiolle"
         },
         "file": {
+          "comment": "Kommentti tiedostoon",
           "quarantined": "Tiedosto karanteenissa"
         },
         "approval": {
@@ -14916,6 +15967,9 @@
         "goal": {
           "reached": "Tavoite saavutettu",
           "paused": "Tavoite tauolla"
+        },
+        "call": {
+          "over": "Puhelu päättyi"
         }
       },
       "places": {
@@ -15647,6 +16701,74 @@
         "progress": "Tuonnin edistyminen"
       }
     },
+    "health": {
+      "title": "Terveystiedot",
+      "off": "Ylläpitäjä on poistanut terveystiedot käytöstä tässä instanssissa. Mikään puhelin ei lisää niihin, eikä avustajasi lue niitä. Voit silti poistaa omasi.",
+      "delete": "Poista terveystietoni",
+      "measures": {
+        "steps": "Askeleet",
+        "sleep": "Uni",
+        "heart": "Syke",
+        "weight": "Paino"
+      },
+      "workouts": {
+        "walking": "Kävely",
+        "running": "Juoksu",
+        "cycling": "Pyöräily",
+        "swimming": "Uinti",
+        "hiking": "Patikointi",
+        "strength": "Voimaharjoittelu",
+        "yoga": "Jooga",
+        "pilates": "Pilates",
+        "dancing": "Tanssiminen",
+        "rowing": "Soutu",
+        "stairs": "Portaat",
+        "interval": "Intervalliharjoittelu",
+        "football": "Jalkapallo",
+        "basketball": "Koripallo",
+        "tennis": "Tennis",
+        "golf": "Golf",
+        "climbing": "Kiipeily",
+        "skiing": "Hiihto",
+        "martial_arts": "Kamppailulajit",
+        "other": "Muu harjoitus"
+      },
+      "hours": "{hours} t {minutes}",
+      "beats": "{count, plural, one {# lyönti minuutissa} other {# lyöntiä minuutissa}}",
+      "minutes": "{count, plural, one {# minuutti} other {# minuuttia}}",
+      "sureTitle": "Poistetaanko kaikki terveystietosi?",
+      "sureDo": "Poista"
+    },
+    "fileNotes": {
+      "linked": {
+        "title": "Linkitetyt muistiinpanot",
+        "from": "Nimeämä",
+        "fromNone": "Mikään muistiinpano ei vielä nimeä tätä.",
+        "names": "Tämä muistiinpano nimeää",
+        "namesNone": "Tämä muistiinpano ei vielä nimeä muita.",
+        "missing": "Millään tiedostolla ei ole vielä tätä nimeä"
+      },
+      "comments": {
+        "title": "Kommentit",
+        "empty": "Ei avointa kommenttia.",
+        "showSettled": "{count, plural, one {Näytä # käsitelty} other {Näytä # käsitellyt}}",
+        "hideSettled": "Piilota käsitellyt",
+        "yours": "Sinun kommenttisi",
+        "send": "Kommentoi",
+        "yourAnswer": "Sinun vastauksesi",
+        "answer": "Vastaa",
+        "settle": "Merkitse käsitellyksi",
+        "reopen": "Avaa uudelleen",
+        "settled": "Käsitelty",
+        "someone": "Joku",
+        "byAssistant": "avustajansa kautta,",
+        "edited": "muutettu",
+        "delete": "Poista tämä kommentti"
+      },
+      "sureTitle": "Poistatko tämän kommentin?",
+      "sureWhat": "Sen alla olevat vastaukset menevät sen mukana. Kukaan ei voi tuoda niitä takaisin.",
+      "sureDo": "Poista"
+    },
     "waysOut": {
       "title": "Internet-reitit",
       "intro": "Jotkin sivustot torjuvat kaiken, mikä tulee palvelimelta. Toisen internet-reitin kautta ne näkevät toisen osoitteen, esimerkiksi kotisi osoitteen.",
@@ -15935,6 +17057,8 @@
       "addresses_read": "阅读收到的消息",
       "addresses_send": "从我的地址发送",
       "call_by_phone": "拨打电话",
+      "join_call": "加入通话",
+      "leave_call": "离开通话",
       "app_authoring_guide": "阅读应用编写指南",
       "app_catalog_install": "从目录安装应用",
       "app_catalog_search": "搜索应用目录",
@@ -16011,6 +17135,9 @@
       "mail_search": "搜索邮件",
       "mail_send": "发送邮件",
       "read_file": "在文件应用中读取文件",
+      "linked_files": "查看链接到文件的笔记",
+      "read_comments": "阅读文件上的评论",
+      "comment_file": "评论文件",
       "write_file": "在文件中写入文本文件",
       "write_office_file": "编写 Word、Excel 或 PowerPoint 文件",
       "recall": "搜索记忆",
@@ -16084,9 +17211,14 @@
       "my_browser_act": "在我的浏览器中操作",
       "my_phone": "询问我的手机",
       "find_contact": "查找联系人",
+      "read_bank": "读取银行账户",
+      "read_health": "读取健康数据",
       "set_goal": "坚持目标",
       "list_goals": "列出目标",
-      "change_goal": "更改目标"
+      "change_goal": "更改目标",
+      "list_packs": "列出包",
+      "add_pack": "添加包",
+      "computer_code": "在我电脑上给编码代理分配任务"
     },
     "subjects": {
       "memory": "记忆",
@@ -16117,7 +17249,9 @@
         "card": "这将发送一个支付卡号。",
         "trap": "此请求读取了一段旨在引导Bragnan的文本。在它结束之前，所有发出的内容都在等待您。请仔细查看发送了什么以及发送给了谁。",
         "secondOpinion": "再次检查发现这可能不是您要求的内容：{why}",
-        "noOpinion": "Bragnan无法确认这是否是您要求的内容，因此它来询问您。"
+        "noOpinion": "Bragnan无法确认这是否是您要求的内容，因此它来询问您。",
+        "ownCheck": "您或管理员编写的检查要求您：{why}",
+        "ownCheckFailed": "检查“{why}”未生效，因此 Bragnan 向您询问。"
       },
       "named": "{name}：",
       "fields": {
@@ -16203,7 +17337,25 @@
         "phone_who": "接听者",
         "phone_goal": "通话目的",
         "phone_may_tell": "可透露的关于您的信息",
-        "phone_language": "通话语言"
+        "phone_language": "通话语言",
+        "call_title": "通话",
+        "call_place": "地点",
+        "call_name": "其名称",
+        "call_hello": "它对所有人写的内容",
+        "pack": "包",
+        "pack_skills": "已启用的技能",
+        "pack_automations": "已添加、暂停的自动化",
+        "pack_automations_on": "立即开始的自动化",
+        "pack_connections": "等待您的密钥的连接",
+        "pack_instructions": "保存在您记忆中的指令",
+        "coding_agent": "编码代理",
+        "works_in": "工作目录",
+        "task": "工作",
+        "comment_on": "文件",
+        "comment_about": "关于这些词",
+        "comment": "评论",
+        "comment_answered": "回答此评论",
+        "comment_settled": "标记为已解决"
       }
     },
     "question": {
@@ -16306,6 +17458,7 @@
           "proposal": "为自动化提出的更改建议"
         },
         "file": {
+          "comment": "对文件的评论",
           "quarantined": "文件被隔离"
         },
         "approval": {
@@ -16364,6 +17517,9 @@
         "goal": {
           "reached": "目标已达成",
           "paused": "目标暂停"
+        },
+        "call": {
+          "over": "通话结束"
         }
       },
       "places": {
@@ -17095,6 +18251,74 @@
         "progress": "导入进度"
       }
     },
+    "health": {
+      "title": "健康数据",
+      "off": "管理员已在此实例上关闭健康数据。手机不会添加数据，您的助手也不读取。您仍可以删除您的数据。",
+      "delete": "删除我的健康数据",
+      "measures": {
+        "steps": "步数",
+        "sleep": "睡眠",
+        "heart": "心率",
+        "weight": "体重"
+      },
+      "workouts": {
+        "walking": "步行",
+        "running": "跑步",
+        "cycling": "骑行",
+        "swimming": "游泳",
+        "hiking": "徒步",
+        "strength": "力量训练",
+        "yoga": "瑜伽",
+        "pilates": "普拉提",
+        "dancing": "舞蹈",
+        "rowing": "划船",
+        "stairs": "爬楼梯",
+        "interval": "间歇训练",
+        "football": "足球",
+        "basketball": "篮球",
+        "tennis": "网球",
+        "golf": "高尔夫",
+        "climbing": "攀岩",
+        "skiing": "滑雪",
+        "martial_arts": "武术",
+        "other": "其他锻炼"
+      },
+      "hours": "{hours}小时{minutes}分钟",
+      "beats": "{count, plural, one {每分钟 # 次} other {每分钟 # 次}}",
+      "minutes": "{count, plural, one {# 分钟} other {# 分钟}}",
+      "sureTitle": "删除所有健康数据？",
+      "sureDo": "删除"
+    },
+    "fileNotes": {
+      "linked": {
+        "title": "链接的笔记",
+        "from": "被引用",
+        "fromNone": "尚无笔记引用此文件。",
+        "names": "此笔记引用",
+        "namesNone": "此笔记尚未引用其他文件。",
+        "missing": "尚无文件使用此名称"
+      },
+      "comments": {
+        "title": "评论",
+        "empty": "没有未解决的评论。",
+        "showSettled": "{count, plural, one {显示 # 个已解决} other {显示 # 个已解决}}",
+        "hideSettled": "隐藏已解决的",
+        "yours": "您的评论",
+        "send": "评论",
+        "yourAnswer": "您的回答",
+        "answer": "回答",
+        "settle": "标记为已解决",
+        "reopen": "重新打开",
+        "settled": "已解决",
+        "someone": "某人",
+        "byAssistant": "通过其助手，",
+        "edited": "已修改",
+        "delete": "删除此评论"
+      },
+      "sureTitle": "删除此评论？",
+      "sureWhat": "其下的回复也将一并删除。无法恢复。",
+      "sureDo": "删除"
+    },
     "waysOut": {
       "title": "上网出口",
       "intro": "有些网站拒绝来自服务器的一切访问。换一个出口后，它们看到的是另一个地址：例如您家里的地址。",
@@ -17383,6 +18607,8 @@
       "addresses_read": "受信メッセージを読む",
       "addresses_send": "自分のアドレスから送信",
       "call_by_phone": "電話をかける",
+      "join_call": "通話に参加",
+      "leave_call": "通話を退出",
       "app_authoring_guide": "アプリ作成ガイドを読む",
       "app_catalog_install": "カタログからアプリをインストール",
       "app_catalog_search": "アプリカタログを検索",
@@ -17459,6 +18685,9 @@
       "mail_search": "メールを検索する",
       "mail_send": "メールを送信する",
       "read_file": "ファイルアプリでファイルを読む",
+      "linked_files": "ファイルにリンクされたノートを表示",
+      "read_comments": "ファイルのコメントを読む",
+      "comment_file": "ファイルにコメントする",
       "write_file": "ファイルにテキストファイルを書き込む",
       "write_office_file": "Word、Excel、PowerPointファイルを作成",
       "recall": "記憶を検索する",
@@ -17532,9 +18761,14 @@
       "my_browser_act": "自分のブラウザで操作する",
       "my_phone": "電話に尋ねる",
       "find_contact": "連絡先を検索",
+      "read_bank": "銀行口座を読み取る",
+      "read_health": "ヘルスデータを読み取る",
       "set_goal": "目標を維持する",
       "list_goals": "目標一覧",
-      "change_goal": "目標を変更する"
+      "change_goal": "目標を変更する",
+      "list_packs": "パック一覧",
+      "add_pack": "パックを追加",
+      "computer_code": "自分のコンピュータ上のコーディングエージェントに作業をリクエストする"
     },
     "subjects": {
       "memory": "記憶",
@@ -17565,7 +18799,9 @@
         "card": "支払いカードの番号を送信することになります。",
         "trap": "このリクエストは、Bragnanを誘導するために作られたテキストを読み取りました。それが終わるまで、送信されるものはすべてあなたの承認を待ちます。何が誰に送信されるかをよく確認してください。",
         "secondOpinion": "再確認の結果、これはあなたがリクエストした内容ではない可能性があります: {why}",
-        "noOpinion": "Bragnanはこれがあなたのリクエストした内容であることを確認できなかったため、あなたに確認しています。"
+        "noOpinion": "Bragnanはこれがあなたのリクエストした内容であることを確認できなかったため、あなたに確認しています。",
+        "ownCheck": "あなたまたは管理者が作成したチェックが尋ねています: {why}",
+        "ownCheckFailed": "チェック「{why}」が機能しなかったため、Bragnan があなたに尋ねています。"
       },
       "named": "{name}:",
       "fields": {
@@ -17651,7 +18887,25 @@
         "phone_who": "応答者",
         "phone_goal": "通話の目的",
         "phone_may_tell": "あなたについて伝えてもよいこと",
-        "phone_language": "通話の言語"
+        "phone_language": "通話の言語",
+        "call_title": "通話",
+        "call_place": "場所",
+        "call_name": "その場での名前",
+        "call_hello": "全員に表示される内容",
+        "pack": "パック",
+        "pack_skills": "有効化されたスキル",
+        "pack_automations": "追加・一時停止された自動化",
+        "pack_automations_on": "すぐに開始する自動化",
+        "pack_connections": "キーを待つ接続",
+        "pack_instructions": "記憶に保存された指示",
+        "coding_agent": "コーディングエージェント",
+        "works_in": "作業場所",
+        "task": "作業",
+        "comment_on": "ファイル",
+        "comment_about": "これらの言葉について",
+        "comment": "コメント",
+        "comment_answered": "このコメントに回答",
+        "comment_settled": "解決済みにする"
       }
     },
     "question": {
@@ -17754,6 +19008,7 @@
           "proposal": "自動化の変更が提案されました"
         },
         "file": {
+          "comment": "ファイルへのコメント",
           "quarantined": "ファイル隔離"
         },
         "approval": {
@@ -17812,6 +19067,9 @@
         "goal": {
           "reached": "目標達成",
           "paused": "目標保留中"
+        },
+        "call": {
+          "over": "通話終了"
         }
       },
       "places": {
@@ -18543,6 +19801,74 @@
         "progress": "インポートの進行状況"
       }
     },
+    "health": {
+      "title": "ヘルスデータ",
+      "off": "管理者がこのインスタンスでヘルスデータを無効にしました。スマートフォンからのデータ追加は行われず、アシスタントもデータを読み取りません。自分のデータは削除できます。",
+      "delete": "ヘルスデータを削除",
+      "measures": {
+        "steps": "歩数",
+        "sleep": "睡眠",
+        "heart": "心拍数",
+        "weight": "体重"
+      },
+      "workouts": {
+        "walking": "ウォーキング",
+        "running": "ランニング",
+        "cycling": "サイクリング",
+        "swimming": "水泳",
+        "hiking": "ハイキング",
+        "strength": "筋力トレーニング",
+        "yoga": "ヨガ",
+        "pilates": "ピラティス",
+        "dancing": "ダンス",
+        "rowing": "ローイング",
+        "stairs": "階段昇降",
+        "interval": "インターバルトレーニング",
+        "football": "フットボール",
+        "basketball": "バスケットボール",
+        "tennis": "テニス",
+        "golf": "ゴルフ",
+        "climbing": "クライミング",
+        "skiing": "スキー",
+        "martial_arts": "格闘技",
+        "other": "その他のワークアウト"
+      },
+      "hours": "{hours}時間{minutes}分",
+      "beats": "{count}拍/分",
+      "minutes": "{count}分",
+      "sureTitle": "すべてのヘルスデータを削除しますか？",
+      "sureDo": "削除"
+    },
+    "fileNotes": {
+      "linked": {
+        "title": "リンクされたノート",
+        "from": "参照元",
+        "fromNone": "まだこのノートを参照しているノートはありません。",
+        "names": "参照先",
+        "namesNone": "このノートはまだ他のノートを参照していません。",
+        "missing": "この名前のファイルはまだありません。"
+      },
+      "comments": {
+        "title": "コメント",
+        "empty": "未解決のコメントはありません。",
+        "showSettled": "{count, plural, one {# 件の解決済みを表示} other {# 件の解決済みを表示}}",
+        "hideSettled": "解決済みを非表示",
+        "yours": "あなたのコメント",
+        "send": "コメントする",
+        "yourAnswer": "あなたの回答",
+        "answer": "回答",
+        "settle": "解決済みにする",
+        "reopen": "再開する",
+        "settled": "解決済み",
+        "someone": "誰か",
+        "byAssistant": "アシスタントを通じて、",
+        "edited": "編集済み",
+        "delete": "このコメントを削除"
+      },
+      "sureTitle": "このコメントを削除しますか？",
+      "sureWhat": "その下の回答も一緒に削除されます。元に戻すことはできません。",
+      "sureDo": "削除"
+    },
     "waysOut": {
       "title": "ネットへの出口",
       "intro": "サーバーからのアクセスをすべて拒否するサイトがあります。別の出口を使うと、サイトには別のアドレス(たとえば自宅のアドレス)が見えます。",
@@ -18831,6 +20157,8 @@
       "addresses_read": "받은 메시지 읽기",
       "addresses_send": "내 주소로 보내기",
       "call_by_phone": "전화 걸기",
+      "join_call": "통화 참여",
+      "leave_call": "통화 나가기",
       "app_authoring_guide": "앱 작성 가이드 읽기",
       "app_catalog_install": "카탈로그에서 앱 설치",
       "app_catalog_search": "앱 카탈로그 검색",
@@ -18907,6 +20235,9 @@
       "mail_search": "이메일 검색",
       "mail_send": "이메일 보내기",
       "read_file": "파일에서 파일 읽기",
+      "linked_files": "파일에 연결된 노트 보기",
+      "read_comments": "파일의 댓글 읽기",
+      "comment_file": "파일에 댓글 달기",
       "write_file": "파일에 텍스트 파일 쓰기",
       "write_office_file": "Word, Excel 또는 PowerPoint 파일 쓰기",
       "recall": "메모리 검색",
@@ -18980,9 +20311,14 @@
       "my_browser_act": "내 브라우저에서 작업",
       "my_phone": "내 휴대폰에 요청",
       "find_contact": "연락처 찾기",
+      "read_bank": "은행 계좌 읽기",
+      "read_health": "건강 데이터 읽기",
       "set_goal": "목표 유지",
       "list_goals": "목표 목록",
-      "change_goal": "목표 변경"
+      "change_goal": "목표 변경",
+      "list_packs": "팩 목록",
+      "add_pack": "팩 추가",
+      "computer_code": "내 컴퓨터의 코딩 에이전트에 작업 할당"
     },
     "subjects": {
       "memory": "메모리",
@@ -19013,7 +20349,9 @@
         "card": "결제 카드 번호를 전송합니다.",
         "trap": "이 요청은 Bragnan을 조종하기 위해 만들어진 텍스트를 읽었습니다. 끝날 때까지 나가는 모든 것이 당신을 기다립니다. 무엇이 누구에게 전송되는지 자세히 살펴보세요.",
         "secondOpinion": "다시 확인한 결과, 이것이 당신이 요청한 것이 아닐 수 있습니다: {why}",
-        "noOpinion": "Bragnan이 이것이 당신이 요청한 것인지 확인할 수 없어서 당신에게 묻습니다."
+        "noOpinion": "Bragnan이 이것이 당신이 요청한 것인지 확인할 수 없어서 당신에게 묻습니다.",
+        "ownCheck": "사용자 또는 관리자가 작성한 검사가 묻습니다: {why}",
+        "ownCheckFailed": "검사 “{why}”가 작동하지 않아 Bragnan이 묻습니다."
       },
       "named": "{name}:",
       "fields": {
@@ -19099,7 +20437,25 @@
         "phone_who": "응답자",
         "phone_goal": "통화 목적",
         "phone_may_tell": "당신에 대해 알릴 수 있는 내용",
-        "phone_language": "통화 언어"
+        "phone_language": "통화 언어",
+        "call_title": "통화",
+        "call_place": "장소",
+        "call_name": "그곳에서의 이름",
+        "call_hello": "모두에게 쓰는 내용",
+        "pack": "팩",
+        "pack_skills": "켜진 스킬",
+        "pack_automations": "추가된 자동화(일시 중지됨)",
+        "pack_automations_on": "즉시 시작되는 자동화",
+        "pack_connections": "키를 기다리는 연결",
+        "pack_instructions": "메모리에 저장된 지침",
+        "coding_agent": "코딩 에이전트",
+        "works_in": "작업 위치",
+        "task": "작업",
+        "comment_on": "파일",
+        "comment_about": "이 단어들에 대하여",
+        "comment": "댓글",
+        "comment_answered": "이 댓글에 답변",
+        "comment_settled": "해결로 표시"
       }
     },
     "question": {
@@ -19202,6 +20558,7 @@
           "proposal": "자동화에 대한 변경 제안"
         },
         "file": {
+          "comment": "파일에 대한 댓글",
           "quarantined": "파일 격리됨"
         },
         "approval": {
@@ -19260,6 +20617,9 @@
         "goal": {
           "reached": "목표 달성",
           "paused": "목표 보류"
+        },
+        "call": {
+          "over": "통화 종료"
         }
       },
       "places": {
@@ -19991,6 +21351,74 @@
         "progress": "가져오기 진행 상황"
       }
     },
+    "health": {
+      "title": "건강 데이터",
+      "off": "관리자가 이 인스턴스에서 건강 데이터를 비활성화했습니다. 어떤 휴대전화도 데이터를 추가하지 않으며, 어시스턴트가 읽지 않습니다. 자신의 데이터는 여전히 삭제할 수 있습니다.",
+      "delete": "내 건강 데이터 삭제",
+      "measures": {
+        "steps": "걸음 수",
+        "sleep": "수면",
+        "heart": "심박수",
+        "weight": "체중"
+      },
+      "workouts": {
+        "walking": "걷기",
+        "running": "달리기",
+        "cycling": "사이클링",
+        "swimming": "수영",
+        "hiking": "하이킹",
+        "strength": "근력 운동",
+        "yoga": "요가",
+        "pilates": "필라테스",
+        "dancing": "댄스",
+        "rowing": "조정",
+        "stairs": "계단 오르기",
+        "interval": "인터벌 트레이닝",
+        "football": "축구",
+        "basketball": "농구",
+        "tennis": "테니스",
+        "golf": "골프",
+        "climbing": "클라이밍",
+        "skiing": "스키",
+        "martial_arts": "무술",
+        "other": "기타 운동"
+      },
+      "hours": "{hours}시간 {minutes}분",
+      "beats": "{count, plural, one {#회/분} other {#회/분}}",
+      "minutes": "{count, plural, one {#분} other {#분}}",
+      "sureTitle": "모든 건강 데이터를 삭제하시겠습니까?",
+      "sureDo": "삭제"
+    },
+    "fileNotes": {
+      "linked": {
+        "title": "링크된 노트",
+        "from": "이 파일을 이름으로 참조한 노트",
+        "fromNone": "아직 이 파일을 이름으로 참조한 노트가 없습니다.",
+        "names": "이 노트가 이름으로 참조한 파일",
+        "namesNone": "이 노트는 아직 다른 파일을 참조하지 않았습니다.",
+        "missing": "해당 이름의 파일이 아직 없습니다."
+      },
+      "comments": {
+        "title": "댓글",
+        "empty": "열린 댓글이 없습니다.",
+        "showSettled": "{count, plural, one {해결된 #개 보기} other {해결된 #개 보기}}",
+        "hideSettled": "해결된 댓글 숨기기",
+        "yours": "내 댓글",
+        "send": "댓글",
+        "yourAnswer": "내 답변",
+        "answer": "답변",
+        "settle": "해결로 표시",
+        "reopen": "다시 열기",
+        "settled": "해결됨",
+        "someone": "누군가",
+        "byAssistant": "어시스턴트를 통해,",
+        "edited": "수정됨",
+        "delete": "이 댓글 삭제"
+      },
+      "sureTitle": "이 댓글을 삭제하시겠습니까?",
+      "sureWhat": "해당 댓글 아래의 답변도 함께 삭제됩니다. 복구할 수 없습니다.",
+      "sureDo": "삭제"
+    },
     "waysOut": {
       "title": "인터넷 경로",
       "intro": "일부 사이트는 서버에서 오는 모든 접속을 거부합니다. 다른 경로를 쓰면 사이트에 다른 주소(예: 집 주소)가 보입니다.",
@@ -20279,6 +21707,8 @@
       "addresses_read": "قراءة رسالة واردة",
       "addresses_send": "إرسال من عنواني",
       "call_by_phone": "الاتصال برقم هاتف",
+      "join_call": "الانضمام إلى مكالمة",
+      "leave_call": "مغادرة المكالمة",
       "app_authoring_guide": "قراءة دليل كتابة التطبيقات",
       "app_catalog_install": "تثبيت تطبيق من الكتالوج",
       "app_catalog_search": "البحث في كتالوج التطبيقات",
@@ -20355,6 +21785,9 @@
       "mail_search": "البحث في البريد الإلكتروني",
       "mail_send": "إرسال بريد إلكتروني",
       "read_file": "قراءة ملف في الملفات",
+      "linked_files": "رؤية الملاحظات المرتبطة بملف",
+      "read_comments": "قراءة التعليقات على ملف",
+      "comment_file": "التعليق على ملف",
       "write_file": "كتابة ملف نصي في الملفات",
       "write_office_file": "كتابة ملف Word أو Excel أو PowerPoint",
       "recall": "البحث في الذاكرة",
@@ -20428,9 +21861,14 @@
       "my_browser_act": "التفاعل في متصفحي",
       "my_phone": "اسأل هاتفي",
       "find_contact": "البحث عن جهة اتصال",
+      "read_bank": "قراءة الحسابات المصرفية",
+      "read_health": "قراءة بيانات الصحة",
       "set_goal": "الاستمرار نحو هدف",
       "list_goals": "عرض الأهداف",
-      "change_goal": "تغيير هدف"
+      "change_goal": "تغيير هدف",
+      "list_packs": "عرض الحزم",
+      "add_pack": "إضافة حزمة",
+      "computer_code": "أعطِ مهمة لوكيل برمجة على جهاز الكمبيوتر الخاص بي"
     },
     "subjects": {
       "memory": "الذاكرة",
@@ -20461,7 +21899,9 @@
         "card": "سيؤدي ذلك إلى إرسال رقم بطاقة دفع.",
         "trap": "قرأ هذا الطلب نصًا مصممًا لتوجيه Bragnan. حتى ينتهي، كل ما يخرج ينتظرك. انظر جيدًا إلى ما يتم إرساله، وإلى من.",
         "secondOpinion": "وجد فحص ثانٍ أن هذا قد لا يكون ما طلبته: {why}",
-        "noOpinion": "لم يتمكن Bragnan من التحقق من أن هذا هو ما طلبته، لذا فهو يسألك."
+        "noOpinion": "لم يتمكن Bragnan من التحقق من أن هذا هو ما طلبته، لذا فهو يسألك.",
+        "ownCheck": "فحص كتبته أنت أو مسؤولك يسألك: {why}",
+        "ownCheckFailed": "الفحص \\“{why}\\” لم يعمل، لذلك يسألك Bragnan."
       },
       "named": "{name}:",
       "fields": {
@@ -20547,7 +21987,25 @@
         "phone_who": "من يجيب",
         "phone_goal": "الغرض من المكالمة",
         "phone_may_tell": "ما يمكن إخباره عنك",
-        "phone_language": "لغة المكالمة"
+        "phone_language": "لغة المكالمة",
+        "call_title": "مكالمة",
+        "call_place": "أين",
+        "call_name": "اسمها هناك",
+        "call_hello": "ما تكتبه للجميع",
+        "pack": "الحزمة",
+        "pack_skills": "المهارات المفعلة",
+        "pack_automations": "الأتمتة المضافة، المتوقفة",
+        "pack_automations_on": "الأتمتة التي تبدأ فورًا",
+        "pack_connections": "الاتصالات التي ستنتظر مفتاحك",
+        "pack_instructions": "التعليمات المحفوظة في ذاكرتك",
+        "coding_agent": "وكيل البرمجة",
+        "works_in": "يعمل في",
+        "task": "المهمة",
+        "comment_on": "ملف",
+        "comment_about": "حول هذه الكلمات",
+        "comment": "تعليق",
+        "comment_answered": "إجابة على هذا التعليق",
+        "comment_settled": "وضع علامة كمُسوّى"
       }
     },
     "question": {
@@ -20650,6 +22108,7 @@
           "proposal": "تغيير مقترح لأتمتة"
         },
         "file": {
+          "comment": "تعليق على ملف",
           "quarantined": "ملف في الحجر الصحي"
         },
         "approval": {
@@ -20708,6 +22167,9 @@
         "goal": {
           "reached": "تم تحقيق الهدف",
           "paused": "الهدف معلق"
+        },
+        "call": {
+          "over": "انتهت المكالمة"
         }
       },
       "places": {
@@ -21439,6 +22901,74 @@
         "progress": "تقدم الاستيراد"
       }
     },
+    "health": {
+      "title": "بيانات الصحة",
+      "off": "قام مسؤول بإيقاف بيانات الصحة في هذه النسخة. لا يضيف أي هاتف إليها، ولا يقرأها مساعدك. لا يزال بإمكانك حذف بياناتك.",
+      "delete": "حذف بيانات صحتي",
+      "measures": {
+        "steps": "الخطوات",
+        "sleep": "النوم",
+        "heart": "القلب",
+        "weight": "الوزن"
+      },
+      "workouts": {
+        "walking": "المشي",
+        "running": "جري",
+        "cycling": "ركوب الدراجات",
+        "swimming": "سباحة",
+        "hiking": "تنزه",
+        "strength": "تدريب القوة",
+        "yoga": "يوغا",
+        "pilates": "بيلاتس",
+        "dancing": "رقص",
+        "rowing": "تجديف",
+        "stairs": "صعود السلالم",
+        "interval": "تدريب متقطع",
+        "football": "كرة القدم",
+        "basketball": "كرة السلة",
+        "tennis": "تنس",
+        "golf": "غولف",
+        "climbing": "تسلق",
+        "skiing": "تزلج",
+        "martial_arts": "فنون قتالية",
+        "other": "تمرين آخر"
+      },
+      "hours": "{hours} س {minutes} د",
+      "beats": "{count, plural, zero {# نبضة} one {نبضة واحدة} two {نبضتان} few {# نبضات} many {# نبضة} other {# نبضة}} في الدقيقة",
+      "minutes": "{count, plural, zero {# دقيقة} one {دقيقة واحدة} two {دقيقتان} few {# دقائق} many {# دقيقة} other {# دقيقة}}",
+      "sureTitle": "حذف جميع بيانات صحتك؟",
+      "sureDo": "حذف"
+    },
+    "fileNotes": {
+      "linked": {
+        "title": "الملاحظات المرتبطة",
+        "from": "مسمى بواسطة",
+        "fromNone": "لا توجد ملاحظة تسمي هذا بعد.",
+        "names": "هذه الملاحظة تسمي",
+        "namesNone": "هذه الملاحظة لا تسمي غيرها بعد.",
+        "missing": "لا يوجد ملف بهذا الاسم بعد"
+      },
+      "comments": {
+        "title": "التعليقات",
+        "empty": "لا يوجد تعليق مفتوح.",
+        "showSettled": "{count, plural, zero {إظهار # مُسوّى} one {إظهار # مُسوّى} two {إظهار # مُسوّيين} few {إظهار # مُسوّاة} many {إظهار # مُسوّى} other {إظهار # مُسوّى}}",
+        "hideSettled": "إخفاء المُسوّيات",
+        "yours": "تعليقك",
+        "send": "تعليق",
+        "yourAnswer": "إجابتك",
+        "answer": "إجابة",
+        "settle": "وضع علامة كمُسوّى",
+        "reopen": "إعادة الفتح",
+        "settled": "مُسوّى",
+        "someone": "شخص ما",
+        "byAssistant": "من خلال مساعدهم،",
+        "edited": "مُعدّل",
+        "delete": "حذف هذا التعليق"
+      },
+      "sureTitle": "حذف هذا التعليق؟",
+      "sureWhat": "الإجابات تحته تذهب معه. لا يمكن لأحد إعادتها.",
+      "sureDo": "حذف"
+    },
     "waysOut": {
       "title": "مخارج الإنترنت",
       "intro": "ترفض بعض المواقع كل ما يأتي من خادم. مع مخرج آخر، ترى عنوانًا آخر: عنوان منزلك مثلاً.",
@@ -21727,6 +23257,8 @@
       "addresses_read": "प्राप्त संदेश पढ़ें",
       "addresses_send": "मेरे पते से भेजें",
       "call_by_phone": "फ़ोन नंबर पर कॉल करें",
+      "join_call": "कॉल में शामिल हों",
+      "leave_call": "कॉल छोड़ें",
       "app_authoring_guide": "ऐप लेखन गाइड पढ़ें",
       "app_catalog_install": "कैटलॉग से ऐप इंस्टॉल करें",
       "app_catalog_search": "ऐप कैटलॉग खोजें",
@@ -21803,6 +23335,9 @@
       "mail_search": "ईमेल खोजें",
       "mail_send": "ईमेल भेजें",
       "read_file": "फ़ाइलों में फ़ाइल पढ़ें",
+      "linked_files": "किसी फ़ाइल से लिंक किए गए नोट्स देखें",
+      "read_comments": "किसी फ़ाइल पर टिप्पणियाँ पढ़ें",
+      "comment_file": "किसी फ़ाइल पर टिप्पणी करें",
       "write_file": "फ़ाइलों में एक टेक्स्ट फ़ाइल लिखें",
       "write_office_file": "Word, Excel या PowerPoint फ़ाइल लिखें",
       "recall": "मेमोरी खोजें",
@@ -21876,9 +23411,14 @@
       "my_browser_act": "मेरे ब्राउज़र में कार्य करें",
       "my_phone": "मेरे फ़ोन से पूछें",
       "find_contact": "कोई संपर्क खोजें",
+      "read_bank": "बैंक खाते पढ़ें",
+      "read_health": "स्वास्थ्य डेटा पढ़ें",
       "set_goal": "एक लक्ष्य पर बने रहें",
       "list_goals": "लक्ष्य सूचीबद्ध करें",
-      "change_goal": "एक लक्ष्य बदलें"
+      "change_goal": "एक लक्ष्य बदलें",
+      "list_packs": "पैक सूचीबद्ध करें",
+      "add_pack": "एक पैक जोड़ें",
+      "computer_code": "मेरे कंप्यूटर पर कोडिंग एजेंट को काम दें"
     },
     "subjects": {
       "memory": "मेमोरी",
@@ -21909,7 +23449,9 @@
         "card": "यह भुगतान कार्ड का नंबर भेजेगा।",
         "trap": "इस अनुरोध ने Bragnan को गुमराह करने के लिए बनाए गए एक पाठ को पढ़ा। जब तक यह समाप्त नहीं होता, जो कुछ भी निकलता है वह आपकी प्रतीक्षा करता है। ध्यान से देखें कि क्या भेजा जा रहा है, और किसे।",
         "secondOpinion": "दूसरी बार देखने पर पता चला कि यह वह नहीं हो सकता जो आपने मांगा था: {why}",
-        "noOpinion": "Bragnan यह जांच नहीं सका कि यह वही है जो आपने मांगा था, इसलिए वह आपसे पूछ रहा है।"
+        "noOpinion": "Bragnan यह जांच नहीं सका कि यह वही है जो आपने मांगा था, इसलिए वह आपसे पूछ रहा है।",
+        "ownCheck": "आपके या आपके व्यवस्थापक द्वारा लिखी गई एक जाँच आपसे पूछती है: {why}",
+        "ownCheckFailed": "जाँच “{why}” काम नहीं की, इसलिए Bragnan आपसे पूछता है।"
       },
       "named": "{name}:",
       "fields": {
@@ -21995,7 +23537,25 @@
         "phone_who": "कौन उत्तर देता है",
         "phone_goal": "कॉल का उद्देश्य",
         "phone_may_tell": "आपके बारे में क्या बताया जा सकता है",
-        "phone_language": "कॉल की भाषा"
+        "phone_language": "कॉल की भाषा",
+        "call_title": "कॉल",
+        "call_place": "कहाँ",
+        "call_name": "वहाँ इसका नाम",
+        "call_hello": "यह सबको क्या लिखता है",
+        "pack": "पैक",
+        "pack_skills": "कौशल चालू हैं",
+        "pack_automations": "ऑटोमेशन जोड़े गए, रोके गए",
+        "pack_automations_on": "ऑटोमेशन जो तुरंत शुरू होते हैं",
+        "pack_connections": "कनेक्शन जो आपकी कुंजी की प्रतीक्षा करेंगे",
+        "pack_instructions": "आपकी मेमोरी में रखे गए निर्देश",
+        "coding_agent": "कोडिंग एजेंट",
+        "works_in": "में काम करता है",
+        "task": "कार्य",
+        "comment_on": "फ़ाइल",
+        "comment_about": "इन शब्दों के बारे में",
+        "comment": "टिप्पणी",
+        "comment_answered": "इस टिप्पणी का उत्तर देता है",
+        "comment_settled": "निपटाए गए के रूप में चिह्नित करें"
       }
     },
     "question": {
@@ -22098,6 +23658,7 @@
           "proposal": "एक ऑटोमेशन के लिए प्रस्तावित परिवर्तन"
         },
         "file": {
+          "comment": "फ़ाइल पर टिप्पणी",
           "quarantined": "फ़ाइल क्वारंटीन की गई"
         },
         "approval": {
@@ -22156,6 +23717,9 @@
         "goal": {
           "reached": "लक्ष्य प्राप्त हुआ",
           "paused": "लक्ष्य रोका गया"
+        },
+        "call": {
+          "over": "कॉल समाप्त"
         }
       },
       "places": {
@@ -22887,6 +24451,74 @@
         "progress": "आयात प्रगति"
       }
     },
+    "health": {
+      "title": "स्वास्थ्य डेटा",
+      "off": "एक प्रशासक ने इस इंस्टेंस पर स्वास्थ्य डेटा बंद कर दिया है। कोई फ़ोन इसमें जोड़ नहीं रहा है, और आपका सहायक इसे नहीं पढ़ता है। आप अभी भी अपना डेटा हटा सकते हैं।",
+      "delete": "मेरा स्वास्थ्य डेटा हटाएं",
+      "measures": {
+        "steps": "कदम",
+        "sleep": "नींद",
+        "heart": "हृदय",
+        "weight": "वज़न"
+      },
+      "workouts": {
+        "walking": "चलना",
+        "running": "दौड़ना",
+        "cycling": "साइकिल चलाना",
+        "swimming": "तैराकी",
+        "hiking": "लंबी पैदल यात्रा",
+        "strength": "शक्ति प्रशिक्षण",
+        "yoga": "योग",
+        "pilates": "पिलेट्स",
+        "dancing": "नृत्य",
+        "rowing": "रोइंग",
+        "stairs": "सीढ़ियाँ",
+        "interval": "अंतराल प्रशिक्षण",
+        "football": "फुटबॉल",
+        "basketball": "बास्केटबॉल",
+        "tennis": "टेनिस",
+        "golf": "गोल्फ",
+        "climbing": "चढ़ाई",
+        "skiing": "स्कीइंग",
+        "martial_arts": "मार्शल आर्ट",
+        "other": "अन्य कसरत"
+      },
+      "hours": "{hours} घंटे {minutes} मिनट",
+      "beats": "{count, plural, one {# बीट प्रति मिनट} other {# बीट प्रति मिनट}}",
+      "minutes": "{count, plural, one {# मिनट} other {# मिनट}}",
+      "sureTitle": "अपना सारा स्वास्थ्य डेटा हटाएं?",
+      "sureDo": "हटाएं"
+    },
+    "fileNotes": {
+      "linked": {
+        "title": "लिंक किए गए नोट्स",
+        "from": "द्वारा नामित",
+        "fromNone": "अभी तक कोई नोट इसका नाम नहीं लेता।",
+        "names": "यह नोट नाम देता है",
+        "namesNone": "यह नोट अभी तक किसी अन्य का नाम नहीं लेता।",
+        "missing": "अभी तक इस नाम की कोई फ़ाइल नहीं है"
+      },
+      "comments": {
+        "title": "टिप्पणियाँ",
+        "empty": "कोई खुली टिप्पणी नहीं।",
+        "showSettled": "{count, plural, one {# निपटाया दिखाएँ} other {# निपटाए दिखाएँ}}",
+        "hideSettled": "निपटाए गए को छिपाएँ",
+        "yours": "आपकी टिप्पणी",
+        "send": "टिप्पणी करें",
+        "yourAnswer": "आपका उत्तर",
+        "answer": "उत्तर दें",
+        "settle": "निपटाए गए के रूप में चिह्नित करें",
+        "reopen": "फिर से खोलें",
+        "settled": "निपटाया गया",
+        "someone": "कोई",
+        "byAssistant": "उनके सहायक के माध्यम से,",
+        "edited": "बदला गया",
+        "delete": "इस टिप्पणी को हटाएँ"
+      },
+      "sureTitle": "यह टिप्पणी हटाएँ?",
+      "sureWhat": "इसके नीचे के उत्तर इसके साथ जाते हैं। कोई उन्हें वापस नहीं ला सकता।",
+      "sureDo": "हटाएँ"
+    },
     "waysOut": {
       "title": "इंटरनेट के रास्ते",
       "intro": "कुछ साइटें सर्वर से आने वाली हर चीज़ को अस्वीकार करती हैं। दूसरे रास्ते से उन्हें दूसरा पता दिखता है: जैसे, आपके घर का।",
@@ -23175,6 +24807,8 @@
       "addresses_read": "Qəbul edilmiş mesajı oxu",
       "addresses_send": "Ünvanımdan göndər",
       "call_by_phone": "Telefon nömrəsinə zəng et",
+      "join_call": "Zəngə qoşul",
+      "leave_call": "Zəngi tərk et",
       "app_authoring_guide": "Tətbiq yazma təlimatını oxu",
       "app_catalog_install": "Kataloqdan tətbiq quraşdır",
       "app_catalog_search": "Tətbiq kataloqunu axtar",
@@ -23251,6 +24885,9 @@
       "mail_search": "E-poçt axtar",
       "mail_send": "E-poçt göndər",
       "read_file": "Fayllarda faylı oxu",
+      "linked_files": "Fayla keçid edilmiş qeydlərə baxın",
+      "read_comments": "Fayldakı şərhləri oxuyun",
+      "comment_file": "Fayla şərh edin",
       "write_file": "Fayllarda mətn faylı yaz",
       "write_office_file": "Word, Excel və ya PowerPoint faylı yazın",
       "recall": "Yaddaşda axtar",
@@ -23324,9 +24961,14 @@
       "my_browser_act": "Brauzerimdə hərəkət et",
       "my_phone": "Telefonumdan soruş",
       "find_contact": "Kontakt tap",
+      "read_bank": "Bank hesablarını oxu",
+      "read_health": "Sağlamlıq məlumatlarını oxu",
       "set_goal": "Məqsədi davam etdir",
       "list_goals": "Məqsədləri siyahıya al",
-      "change_goal": "Məqsədi dəyiş"
+      "change_goal": "Məqsədi dəyiş",
+      "list_packs": "Paketləri siyahıla",
+      "add_pack": "Paket əlavə et",
+      "computer_code": "Kompüterimdə kodlaşdırma agentinə iş ver"
     },
     "subjects": {
       "memory": "Yaddaş",
@@ -23357,7 +24999,9 @@
         "card": "Bu, ödəniş kartının nömrəsini göndərəcək.",
         "trap": "Bu sorğu Bragnan'ı yönləndirmək üçün hazırlanmış mətni oxudu. O bitənə qədər, çıxan hər şey sizi gözləyir. Nəyin göndərildiyinə və kimə göndərildiyinə diqqətlə baxın.",
         "secondOpinion": "İkinci baxış göstərdi ki, bu, sizin istədiyiniz olmaya bilər: {why}",
-        "noOpinion": "Bragnan bunun sizin istədiyiniz olduğunu yoxlaya bilmədi, ona görə sizdən soruşur."
+        "noOpinion": "Bragnan bunun sizin istədiyiniz olduğunu yoxlaya bilmədi, ona görə sizdən soruşur.",
+        "ownCheck": "Sizin və ya administratorunuzun yazdığı yoxlama sizdən soruşur: {why}",
+        "ownCheckFailed": "“{why}” yoxlaması işləmədi, ona görə də Bragnan sizdən soruşur."
       },
       "named": "{name}:",
       "fields": {
@@ -23443,7 +25087,25 @@
         "phone_who": "Kim cavab verir",
         "phone_goal": "Zəngin məqsədi",
         "phone_may_tell": "Sizin haqqınızda nə deyilə bilər",
-        "phone_language": "Zəngin dili"
+        "phone_language": "Zəngin dili",
+        "call_title": "Zəng",
+        "call_place": "Harada",
+        "call_name": "Onun adı orada",
+        "call_hello": "Hər kəsə nə yazır",
+        "pack": "Paket",
+        "pack_skills": "Aktivləşdirilmiş bacarıqlar",
+        "pack_automations": "Əlavə edilmiş, dayandırılmış avtomatlaşdırmalar",
+        "pack_automations_on": "Dərhal başlayan avtomatlaşdırmalar",
+        "pack_connections": "Açarınızı gözləyəcək əlaqələr",
+        "pack_instructions": "Yaddaşınızda saxlanılan təlimatlar",
+        "coding_agent": "Kodlaşdırma agenti",
+        "works_in": "İş mühiti",
+        "task": "İş",
+        "comment_on": "Fayl",
+        "comment_about": "Bu sözlər haqqında",
+        "comment": "Şərh",
+        "comment_answered": "Bu şərhə cavab verir",
+        "comment_settled": "Həll olunmuş kimi qeyd edir"
       }
     },
     "question": {
@@ -23546,6 +25208,7 @@
           "proposal": "Avtomatlaşdırma üçün təklif edilən dəyişiklik"
         },
         "file": {
+          "comment": "Fayla şərh",
           "quarantined": "Fayl karantinə alındı"
         },
         "approval": {
@@ -23604,6 +25267,9 @@
         "goal": {
           "reached": "Məqsədə çatıldı",
           "paused": "Məqsəd dayandırıldı"
+        },
+        "call": {
+          "over": "Zəng bitdi"
         }
       },
       "places": {
@@ -24335,6 +26001,74 @@
         "progress": "İdxalın gedişi"
       }
     },
+    "health": {
+      "title": "Sağlamlıq məlumatları",
+      "off": "Administrator bu nümunədə sağlamlıq məlumatlarını söndürdü. Heç bir telefon ona əlavə etmir və köməkçiniz onu oxumur. Siz hələ də öz məlumatlarınızı silə bilərsiniz.",
+      "delete": "Sağlamlıq məlumatlarımı sil",
+      "measures": {
+        "steps": "Addımlar",
+        "sleep": "Yuxu",
+        "heart": "Ürək",
+        "weight": "Çəki"
+      },
+      "workouts": {
+        "walking": "Gəzinti",
+        "running": "Qaçış",
+        "cycling": "Velosiped sürmə",
+        "swimming": "Üzgüçülük",
+        "hiking": "Piyada gəzinti",
+        "strength": "Güc məşqləri",
+        "yoga": "Yoqa",
+        "pilates": "Pilates",
+        "dancing": "Rəqs",
+        "rowing": "Avarçəkmə",
+        "stairs": "Pilləkən",
+        "interval": "İnterval məşqləri",
+        "football": "Futbol",
+        "basketball": "Basketbol",
+        "tennis": "Tennis",
+        "golf": "Qolf",
+        "climbing": "Dırmanma",
+        "skiing": "Xizək sürmə",
+        "martial_arts": "Döyüş sənətləri",
+        "other": "Digər məşq"
+      },
+      "hours": "{hours} saat {minutes} dəqiqə",
+      "beats": "{count, plural, one {dəqiqədə # vuruş} other {dəqiqədə # vuruş}}",
+      "minutes": "{count, plural, one {# dəqiqə} other {# dəqiqə}}",
+      "sureTitle": "Bütün sağlamlıq məlumatlarınızı silmək?",
+      "sureDo": "Sil"
+    },
+    "fileNotes": {
+      "linked": {
+        "title": "Əlaqəli qeydlər",
+        "from": "Adlandıran",
+        "fromNone": "Hələ heç bir qeyd bunu adlandırmayıb.",
+        "names": "Bu qeyd adlandırır",
+        "namesNone": "Bu qeyd hələ başqa heç nəyi adlandırmır.",
+        "missing": "Hələ bu ada malik fayl yoxdur"
+      },
+      "comments": {
+        "title": "Şərhlər",
+        "empty": "Açıq şərh yoxdur.",
+        "showSettled": "{count, plural, one {# həll olunmuş göstər} other {# həll olunmuş göstər}}",
+        "hideSettled": "Həll olunmuşları gizlət",
+        "yours": "Sizin şərhiniz",
+        "send": "Şərh et",
+        "yourAnswer": "Sizin cavabınız",
+        "answer": "Cavab",
+        "settle": "Həll olunmuş kimi qeyd et",
+        "reopen": "Yenidən aç",
+        "settled": "Həll olunmuş",
+        "someone": "Kimsə",
+        "byAssistant": "köməkçisi vasitəsilə,",
+        "edited": "dəyişdirildi",
+        "delete": "Bu şərhi sil"
+      },
+      "sureTitle": "Bu şərhi silək?",
+      "sureWhat": "Altındakı cavablar da onunla birlikdə gedir. Heç kim onları geri gətirə bilməz.",
+      "sureDo": "Sil"
+    },
     "waysOut": {
       "title": "İnternet çıxışları",
       "intro": "Bəzi saytlar serverdən gələn hər şeyi rədd edir. İnternet çıxışı ilə onlar başqa ünvan görür: məsələn, evinizin ünvanını.",
@@ -24623,6 +26357,8 @@
       "addresses_read": "Կարդալ ստացված հաղորդագրությունը",
       "addresses_send": "Ուղարկել իմ հասցեից",
       "call_by_phone": "Զանգահարել հեռախոսահամարին",
+      "join_call": "Միանալ զանգին",
+      "leave_call": "Դուրս գալ զանգից",
       "app_authoring_guide": "Կարդալ հավելված գրելու ուղեցույցը",
       "app_catalog_install": "Տեղադրել հավելված կատալոգից",
       "app_catalog_search": "Որոնել հավելվածների կատալոգում",
@@ -24699,6 +26435,9 @@
       "mail_search": "Որոնել էլ. նամակ",
       "mail_send": "Ուղարկել էլ. նամակ",
       "read_file": "Կարդալ ֆայլ Ֆայլերում",
+      "linked_files": "Տեսնել ֆայլին կապակցված նշումները",
+      "read_comments": "Կարդալ ֆայլի մեկնաբանությունները",
+      "comment_file": "Մեկնաբանել ֆայլը",
       "write_file": "Գրել տեքստային ֆայլ Ֆայլերում",
       "write_office_file": "Գրել Word, Excel կամ PowerPoint ֆայլ",
       "recall": "Որոնել հիշողություն",
@@ -24772,9 +26511,14 @@
       "my_browser_act": "Գործել իմ դիտարկչում",
       "my_phone": "Հարցնել իմ հեռախոսին",
       "find_contact": "Գտնել կոնտակտ",
+      "read_bank": "Կարդալ բանկային հաշիվները",
+      "read_health": "Կարդալ առողջության տվյալները",
       "set_goal": "Պահել նպատակի վրա",
       "list_goals": "Ցուցակել նպատակները",
-      "change_goal": "Փոխել նպատակը"
+      "change_goal": "Փոխել նպատակը",
+      "list_packs": "Ցուցակել փաթեթները",
+      "add_pack": "Ավելացնել փաթեթ",
+      "computer_code": "Աշխատանք տալ կոդավորման գործակալին իմ համակարգչում։"
     },
     "subjects": {
       "memory": "Հիշողություն",
@@ -24805,7 +26549,9 @@
         "card": "Այն կուղարկի վճարային քարտի համարը։",
         "trap": "Այս հարցումը կարդաց մի տեքստ, որը ստեղծվել էր Bragnan-ին ուղղորդելու համար։ Մինչև այն ավարտվի, ամեն ինչ, ինչ դուրս է գալիս, սպասում է ձեզ։ Ուշադիր նայեք, թե ինչ է ուղարկվում և ում։",
         "secondOpinion": "Երկրորդ հայացքը ցույց տվեց, որ սա կարող է չլինել այն, ինչ դուք խնդրել եք: {why}",
-        "noOpinion": "Bragnan-ը չկարողացավ ստուգել, որ սա այն է, ինչ դուք խնդրել եք, ուստի այն հարցնում է ձեզ։"
+        "noOpinion": "Bragnan-ը չկարողացավ ստուգել, որ սա այն է, ինչ դուք խնդրել եք, ուստի այն հարցնում է ձեզ։",
+        "ownCheck": "Ձեր կամ ձեր ադմինիստրատորի գրած ստուգումը հարցնում է ձեզ. {why}",
+        "ownCheckFailed": "«{why}» ստուգումը չաշխատեց, ուստի Bragnan-ը հարցնում է ձեզ։"
       },
       "named": "{name}:",
       "fields": {
@@ -24891,7 +26637,25 @@
         "phone_who": "Ով է պատասխանում",
         "phone_goal": "Ինչի համար է զանգը",
         "phone_may_tell": "Ինչ կարելի է ասել ձեր մասին",
-        "phone_language": "Զանգի լեզուն"
+        "phone_language": "Զանգի լեզուն",
+        "call_title": "Զանգ",
+        "call_place": "Որտեղ",
+        "call_name": "Դրա անունը այնտեղ",
+        "call_hello": "Ինչ է գրում բոլորին",
+        "pack": "Փաթեթ",
+        "pack_skills": "Միացված հմտություններ",
+        "pack_automations": "Ավելացված ավտոմատիզացիաներ, դադարեցված",
+        "pack_automations_on": "Ավտոմատիզացիաներ, որոնք սկսվում են միանգամից",
+        "pack_connections": "Կապեր, որոնք կսպասեն ձեր բանալուն",
+        "pack_instructions": "Հրահանգներ, պահված ձեր հիշողությունում",
+        "coding_agent": "Կոդավորման գործակալ",
+        "works_in": "Աշխատում է",
+        "task": "Աշխատանք",
+        "comment_on": "Ֆայլ",
+        "comment_about": "Այս բառերի մասին",
+        "comment": "Մեկնաբանություն",
+        "comment_answered": "Պատասխանում է այս մեկնաբանությանը",
+        "comment_settled": "Նշում է որպես լուծված"
       }
     },
     "question": {
@@ -24994,6 +26758,7 @@
           "proposal": "Ավտոմատացման համար առաջարկված փոփոխություն"
         },
         "file": {
+          "comment": "Մեկնաբանություն ֆայլի վերաբերյալ",
           "quarantined": "Ֆայլը կարանտինում է"
         },
         "approval": {
@@ -25052,6 +26817,9 @@
         "goal": {
           "reached": "Նպատակը հասել է",
           "paused": "Նպատակը սպասման մեջ է"
+        },
+        "call": {
+          "over": "Զանգն ավարտված է"
         }
       },
       "places": {
@@ -25783,6 +27551,74 @@
         "progress": "Ներմուծման առաջընթաց"
       }
     },
+    "health": {
+      "title": "Առողջության տվյալներ",
+      "off": "Ադմինիստրատորն անջատել է առողջության տվյալները այս օրինակում։ Ոչ մի հեռախոս չի ավելացնում դրան, և ձեր օգնականը չի կարդում այն։ Դուք դեռ կարող եք ջնջել ձերը։",
+      "delete": "Ջնջել իմ առողջության տվյալները",
+      "measures": {
+        "steps": "Քայլեր",
+        "sleep": "Քուն",
+        "heart": "Սիրտ",
+        "weight": "Քաշ"
+      },
+      "workouts": {
+        "walking": "Քայլել",
+        "running": "Վազք",
+        "cycling": "Հեծանվավազք",
+        "swimming": "Լող",
+        "hiking": "Արշավ",
+        "strength": "Ուժային մարզում",
+        "yoga": "Յոգա",
+        "pilates": "Պիլատես",
+        "dancing": "Պար",
+        "rowing": "Թիավարություն",
+        "stairs": "Աստիճաններ",
+        "interval": "Ինտերվալային մարզում",
+        "football": "Ֆուտբոլ",
+        "basketball": "Բասկետբոլ",
+        "tennis": "Թենիս",
+        "golf": "Գոլֆ",
+        "climbing": "Մագլցում",
+        "skiing": "Դահուկավազք",
+        "martial_arts": "Մարտարվեստ",
+        "other": "Այլ մարզում"
+      },
+      "hours": "{hours} ժ {minutes}",
+      "beats": "{count, plural, one {# զարկ րոպեում} other {# զարկ րոպեում}}",
+      "minutes": "{count, plural, one {# րոպե} other {# րոպե}}",
+      "sureTitle": "Ջնջե՞լ ձեր բոլոր առողջության տվյալները։",
+      "sureDo": "Ջնջել"
+    },
+    "fileNotes": {
+      "linked": {
+        "title": "Կապակցված նշումներ",
+        "from": "Անվանված է",
+        "fromNone": "Դեռ ոչ մի նշում չի անվանում սա։",
+        "names": "Այս նշումը անվանում է",
+        "namesNone": "Այս նշումը դեռ չի անվանում ուրիշին։",
+        "missing": "Դեռ ոչ մի ֆայլ չունի այս անունը"
+      },
+      "comments": {
+        "title": "Մեկնաբանություններ",
+        "empty": "Բաց մեկնաբանություն չկա։",
+        "showSettled": "{count, plural, one {Ցույց տալ # լուծված} other {Ցույց տալ # լուծված}}",
+        "hideSettled": "Թաքցնել լուծվածները",
+        "yours": "Ձեր մեկնաբանությունը",
+        "send": "Մեկնաբանել",
+        "yourAnswer": "Ձեր պատասխանը",
+        "answer": "Պատասխանել",
+        "settle": "Նշել որպես լուծված",
+        "reopen": "Կրկին բացել",
+        "settled": "Լուծված",
+        "someone": "Ինչ-որ մեկը",
+        "byAssistant": "իրենց օգնականի միջոցով,",
+        "edited": "փոփոխված",
+        "delete": "Ջնջել այս մեկնաբանությունը"
+      },
+      "sureTitle": "Ջնջե՞լ այս մեկնաբանությունը։",
+      "sureWhat": "Դրա տակ գտնվող պատասխանները նույնպես կջնջվեն։ Ոչ ոք չի կարող դրանք վերադարձնել։",
+      "sureDo": "Ջնջել"
+    },
     "waysOut": {
       "title": "Ելքեր դեպի ինտերնետ",
       "intro": "Որոշ կայքեր մերժում են այն ամենը, ինչ գալիս է սերվերից։ Ելքի միջոցով նրանք տեսնում են մեկ այլ հասցե՝ օրինակ ձեր տան հասցեն։",
@@ -26071,6 +27907,8 @@
       "addresses_read": "მიღებული შეტყობინების წაკითხვა",
       "addresses_send": "გაგზავნა ჩემი მისამართიდან",
       "call_by_phone": "დარეკეთ ტელეფონის ნომერზე",
+      "join_call": "ზარში შეერთება",
+      "leave_call": "ზარის დატოვება",
       "app_authoring_guide": "აპის წერის სახელმძღვანელოს წაკითხვა",
       "app_catalog_install": "აპის დაყენება კატალოგიდან",
       "app_catalog_search": "აპის კატალოგის ძებნა",
@@ -26147,6 +27985,9 @@
       "mail_search": "ელ. ფოსტის ძებნა",
       "mail_send": "ელ. ფოსტის გაგზავნა",
       "read_file": "ფაილის წაკითხვა",
+      "linked_files": "ფაილთან დაკავშირებული ჩანაწერების ნახვა",
+      "read_comments": "ფაილზე კომენტარების წაკითხვა",
+      "comment_file": "ფაილზე კომენტირება",
       "write_file": "ტექსტური ფაილის დაწერა ფაილებში",
       "write_office_file": "Word, Excel ან PowerPoint ფაილის შექმნა",
       "recall": "მეხსიერების ძებნა",
@@ -26220,9 +28061,14 @@
       "my_browser_act": "იმოქმედეთ ჩემს ბრაუზერში",
       "my_phone": "ჰკითხეთ ჩემს ტელეფონს",
       "find_contact": "კონტაქტის პოვნა",
+      "read_bank": "საბანკო ანგარიშების წაკითხვა",
+      "read_health": "ჯანმრთელობის მონაცემების წაკითხვა",
       "set_goal": "მიზნის შენარჩუნება",
       "list_goals": "მიზნების ჩამონათვალი",
-      "change_goal": "მიზნის შეცვლა"
+      "change_goal": "მიზნის შეცვლა",
+      "list_packs": "პაკეტების ჩამოთვლა",
+      "add_pack": "პაკეტის დამატება",
+      "computer_code": "სამუშაოს მიცემა კოდირების აგენტისთვის ჩემს კომპიუტერზე"
     },
     "subjects": {
       "memory": "მეხსიერება",
@@ -26253,7 +28099,9 @@
         "card": "ის გაგზავნის გადახდის ბარათის ნომერს.",
         "trap": "ამ მოთხოვნამ წაიკითხა ტექსტი, რომელიც შექმნილია Bragnan-ის მართვისთვის. სანამ ის დასრულდება, ყველაფერი, რაც გამოდის, გელოდებათ. ყურადღებით დააკვირდით რა იგზავნება და ვის.",
         "secondOpinion": "მეორე შეხედვით აღმოჩნდა, რომ ეს შეიძლება არ იყოს ის, რაც თქვენ მოითხოვეთ: {why}",
-        "noOpinion": "Bragnan-მა ვერ შეამოწმა, რომ ეს არის ის, რაც თქვენ მოითხოვეთ, ამიტომ ის გეკითხებათ."
+        "noOpinion": "Bragnan-მა ვერ შეამოწმა, რომ ეს არის ის, რაც თქვენ მოითხოვეთ, ამიტომ ის გეკითხებათ.",
+        "ownCheck": "შემოწმება, რომელიც თქვენ ან თქვენმა ადმინისტრატორმა დაწერა, გეკითხებათ: {why}",
+        "ownCheckFailed": "შემოწმება „{why}“ არ მუშაობდა, ამიტომ Bragnan გეკითხებათ."
       },
       "named": "{name}:",
       "fields": {
@@ -26339,7 +28187,25 @@
         "phone_who": "ვინ პასუხობს",
         "phone_goal": "რისთვის არის ზარი",
         "phone_may_tell": "რისი თქმა შეიძლება თქვენზე",
-        "phone_language": "ზარის ენა"
+        "phone_language": "ზარის ენა",
+        "call_title": "ზარი",
+        "call_place": "სად",
+        "call_name": "მისი სახელი იქ",
+        "call_hello": "რას წერს ყველას",
+        "pack": "პაკეტი",
+        "pack_skills": "ჩართული უნარები",
+        "pack_automations": "დამატებული, შეჩერებული ავტომატიზაციები",
+        "pack_automations_on": "ავტომატიზაციები, რომლებიც იწყება დაუყოვნებლივ",
+        "pack_connections": "კავშირები, რომლებიც დაელოდებიან თქვენს გასაღებს",
+        "pack_instructions": "ინსტრუქციები, რომლებიც ინახება თქვენს მეხსიერებაში",
+        "coding_agent": "კოდირების აგენტი",
+        "works_in": "მუშაობს",
+        "task": "სამუშაო",
+        "comment_on": "ფაილი",
+        "comment_about": "ამ სიტყვების შესახებ",
+        "comment": "კომენტარი",
+        "comment_answered": "პასუხობს ამ კომენტარს",
+        "comment_settled": "მონიშნავს როგორც მოგვარებულს"
       }
     },
     "question": {
@@ -26442,6 +28308,7 @@
           "proposal": "შემოთავაზებული ცვლილება ავტომატიზაციისთვის"
         },
         "file": {
+          "comment": "კომენტარი ფაილზე",
           "quarantined": "ფაილი კარანტინშია"
         },
         "approval": {
@@ -26500,6 +28367,9 @@
         "goal": {
           "reached": "მიზანი მიღწეულია",
           "paused": "მიზანი შეჩერებულია"
+        },
+        "call": {
+          "over": "ზარი დასრულდა"
         }
       },
       "places": {
@@ -27231,6 +29101,74 @@
         "progress": "იმპორტის პროგრესი"
       }
     },
+    "health": {
+      "title": "ჯანმრთელობის მონაცემები",
+      "off": "ადმინისტრატორმა გამორთო ჯანმრთელობის მონაცემები ამ ინსტანციაზე. არცერთი ტელეფონი არ ამატებს მას, და თქვენი ასისტენტი არ კითხულობს მას. თქვენ მაინც შეგიძლიათ წაშალოთ თქვენი.",
+      "delete": "ჩემი ჯანმრთელობის მონაცემების წაშლა",
+      "measures": {
+        "steps": "ნაბიჯები",
+        "sleep": "ძილი",
+        "heart": "გულისცემა",
+        "weight": "წონა"
+      },
+      "workouts": {
+        "walking": "სიარული",
+        "running": "სირბილი",
+        "cycling": "ველოსპორტი",
+        "swimming": "ცურვა",
+        "hiking": "ლაშქრობა",
+        "strength": "ძალისმიერი ვარჯიში",
+        "yoga": "იოგა",
+        "pilates": "პილატესი",
+        "dancing": "ცეკვა",
+        "rowing": "ნიჩბოსნობა",
+        "stairs": "კიბეები",
+        "interval": "ინტერვალური ვარჯიში",
+        "football": "ფეხბურთი",
+        "basketball": "კალათბურთი",
+        "tennis": "ჩოგბურთი",
+        "golf": "გოლფი",
+        "climbing": "ცოცვა",
+        "skiing": "თხილამურებით სრიალი",
+        "martial_arts": "საბრძოლო ხელოვნება",
+        "other": "სხვა ვარჯიში"
+      },
+      "hours": "{hours} სთ {minutes}",
+      "beats": "{count, plural, one {# დარტყმა წუთში} other {# დარტყმა წუთში}}",
+      "minutes": "{count, plural, one {# წუთი} other {# წუთი}}",
+      "sureTitle": "წავშალოთ თქვენი ყველა ჯანმრთელობის მონაცემი?",
+      "sureDo": "წაშლა"
+    },
+    "fileNotes": {
+      "linked": {
+        "title": "დაკავშირებული ჩანაწერები",
+        "from": "სახელდება",
+        "fromNone": "ჯერ არცერთი ჩანაწერი არ ასახელებს ამას.",
+        "names": "ეს ჩანაწერი ასახელებს",
+        "namesNone": "ეს ჩანაწერი ჯერ სხვას არ ასახელებს.",
+        "missing": "ჯერ არცერთ ფაილს არ აქვს ეს სახელი"
+      },
+      "comments": {
+        "title": "კომენტარები",
+        "empty": "ღია კომენტარი არ არის.",
+        "showSettled": "{count, plural, one {ჩვენება # მოგვარებული} other {ჩვენება # მოგვარებულები}}",
+        "hideSettled": "დამალეთ მოგვარებულები",
+        "yours": "თქვენი კომენტარი",
+        "send": "კომენტარი",
+        "yourAnswer": "თქვენი პასუხი",
+        "answer": "პასუხი",
+        "settle": "მონიშნეთ როგორც მოგვარებული",
+        "reopen": "ხელახლა გახსნა",
+        "settled": "მოგვარებული",
+        "someone": "ვიღაც",
+        "byAssistant": "მათი ასისტენტის მეშვეობით,",
+        "edited": "შეცვლილია",
+        "delete": "ამ კომენტარის წაშლა"
+      },
+      "sureTitle": "წავშალოთ ეს კომენტარი?",
+      "sureWhat": "მის ქვეშ არსებული პასუხები მასთან ერთად წაიშლება. ვერავინ დააბრუნებს მათ.",
+      "sureDo": "წაშლა"
+    },
     "waysOut": {
       "title": "ინტერნეტ-გასასვლელები",
       "intro": "ზოგიერთი საიტი უარყოფს ყველაფერს, რაც სერვერიდან მოდის. გასასვლელით ისინი ხედავენ სხვა მისამართს: მაგალითად, თქვენი სახლისას.",
@@ -27519,6 +29457,8 @@
       "addresses_read": "Alınan bir mesajı oku",
       "addresses_send": "Adresimden gönder",
       "call_by_phone": "Bir telefon numarasını ara",
+      "join_call": "Bir aramaya katıl",
+      "leave_call": "Aramadan ayrıl",
       "app_authoring_guide": "Uygulama yazma kılavuzunu oku",
       "app_catalog_install": "Katalogdan bir uygulama yükle",
       "app_catalog_search": "Uygulama kataloğunu ara",
@@ -27595,6 +29535,9 @@
       "mail_search": "E-posta ara",
       "mail_send": "Bir e-posta gönder",
       "read_file": "Dosyalar'da bir dosya oku",
+      "linked_files": "Bir dosyaya bağlantılı notları görün",
+      "read_comments": "Bir dosyadaki yorumları okuyun",
+      "comment_file": "Bir dosyaya yorum yapın",
       "write_file": "Dosyalar'da bir metin dosyası yaz",
       "write_office_file": "Word, Excel veya PowerPoint dosyası yaz",
       "recall": "Bellekte ara",
@@ -27668,9 +29611,14 @@
       "my_browser_act": "Tarayıcımda işlem yap",
       "my_phone": "Telefonuma sor",
       "find_contact": "Bir kişi bulun",
+      "read_bank": "Banka hesaplarını oku",
+      "read_health": "Sağlık verilerini oku",
       "set_goal": "Bir hedefe bağlı kal",
       "list_goals": "Hedefleri listele",
-      "change_goal": "Bir hedefi değiştir"
+      "change_goal": "Bir hedefi değiştir",
+      "list_packs": "Paketleri listele",
+      "add_pack": "Paket ekle",
+      "computer_code": "Bilgisayarımdaki bir kodlama aracısına iş verin"
     },
     "subjects": {
       "memory": "Bellek",
@@ -27701,7 +29649,9 @@
         "card": "Bir ödeme kartının numarasını gönderecektir.",
         "trap": "Bu istek, Bragnan'ı yönlendirmek için yapılmış bir metni okudu. Sonlanana kadar, çıkan her şey sizi bekler. Neyin gönderildiğine ve kime gönderildiğine dikkatlice bakın.",
         "secondOpinion": "İkinci bir inceleme, bunun istediğiniz şey olmayabileceğini buldu: {why}",
-        "noOpinion": "Bragnan, bunun istediğiniz şey olduğunu kontrol edemedi, bu yüzden size soruyor."
+        "noOpinion": "Bragnan, bunun istediğiniz şey olduğunu kontrol edemedi, bu yüzden size soruyor.",
+        "ownCheck": "Sizin veya yöneticinizin yazdığı bir kontrol size soruyor: {why}",
+        "ownCheckFailed": "“{why}” kontrolü çalışmadı, bu yüzden Bragnan size soruyor."
       },
       "named": "{name}:",
       "fields": {
@@ -27787,7 +29737,25 @@
         "phone_who": "Kim cevaplıyor",
         "phone_goal": "Aramanın amacı",
         "phone_may_tell": "Sizinle ilgili ne söylenebilir",
-        "phone_language": "Aramanın dili"
+        "phone_language": "Aramanın dili",
+        "call_title": "Arama",
+        "call_place": "Nerede",
+        "call_name": "Oradaki adı",
+        "call_hello": "Herkes için yazdığı şey",
+        "pack": "Paket",
+        "pack_skills": "Açık beceriler",
+        "pack_automations": "Eklenen, duraklatılan otomasyonlar",
+        "pack_automations_on": "Hemen başlayan otomasyonlar",
+        "pack_connections": "Anahtarınızı bekleyecek bağlantılar",
+        "pack_instructions": "Belleğinizde tutulan talimatlar",
+        "coding_agent": "Kodlama aracısı",
+        "works_in": "Çalıştığı yer",
+        "task": "İş",
+        "comment_on": "Dosya",
+        "comment_about": "Bu kelimeler hakkında",
+        "comment": "Yorum",
+        "comment_answered": "Bu yorumu yanıtlar",
+        "comment_settled": "Çözüldü olarak işaretler"
       }
     },
     "question": {
@@ -27890,6 +29858,7 @@
           "proposal": "Bir otomasyon için değişiklik önerildi"
         },
         "file": {
+          "comment": "Bir dosyaya yorum",
           "quarantined": "Dosya karantinaya alındı"
         },
         "approval": {
@@ -27948,6 +29917,9 @@
         "goal": {
           "reached": "Hedefe ulaşıldı",
           "paused": "Hedef beklemede"
+        },
+        "call": {
+          "over": "Arama bitti"
         }
       },
       "places": {
@@ -28679,6 +30651,74 @@
         "progress": "İçe aktarma ilerlemesi"
       }
     },
+    "health": {
+      "title": "Sağlık verileri",
+      "off": "Bir yönetici bu sunucuda sağlık verilerini kapattı. Hiçbir telefon eklemez ve asistanınız okumaz. Yine de kendinizinkini silebilirsiniz.",
+      "delete": "Sağlık verilerimi sil",
+      "measures": {
+        "steps": "Adımlar",
+        "sleep": "Uyku",
+        "heart": "Kalp",
+        "weight": "Kilo"
+      },
+      "workouts": {
+        "walking": "Yürüyüş",
+        "running": "Koşu",
+        "cycling": "Bisiklet",
+        "swimming": "Yüzme",
+        "hiking": "Doğa yürüyüşü",
+        "strength": "Kuvvet antrenmanı",
+        "yoga": "Yoga",
+        "pilates": "Pilates",
+        "dancing": "Dans",
+        "rowing": "Kürek çekme",
+        "stairs": "Merdiven",
+        "interval": "Aralıklı antrenman",
+        "football": "Futbol",
+        "basketball": "Basketbol",
+        "tennis": "Tenis",
+        "golf": "Golf",
+        "climbing": "Tırmanma",
+        "skiing": "Kayak",
+        "martial_arts": "Dövüş sanatları",
+        "other": "Diğer egzersiz"
+      },
+      "hours": "{hours} s {minutes} dk",
+      "beats": "{count, plural, one {# atım/dakika} other {# atım/dakika}}",
+      "minutes": "{count, plural, one {# dakika} other {# dakika}}",
+      "sureTitle": "Tüm sağlık verilerinizi silmek istiyor musunuz?",
+      "sureDo": "Sil"
+    },
+    "fileNotes": {
+      "linked": {
+        "title": "Bağlantılı notlar",
+        "from": "Tarafından adlandırılmış",
+        "fromNone": "Henüz bu notu adlandıran bir not yok.",
+        "names": "Bu not şunları adlandırıyor",
+        "namesNone": "Bu not henüz başka birini adlandırmıyor.",
+        "missing": "Henüz bu ada sahip bir dosya yok"
+      },
+      "comments": {
+        "title": "Yorumlar",
+        "empty": "Açık yorum yok.",
+        "showSettled": "{count, plural, one {# çözülmüş göster} other {# çözülmüş göster}}",
+        "hideSettled": "Çözülmüş olanları gizle",
+        "yours": "Yorumunuz",
+        "send": "Yorum yap",
+        "yourAnswer": "Yanıtınız",
+        "answer": "Yanıtla",
+        "settle": "Çözüldü olarak işaretle",
+        "reopen": "Tekrar aç",
+        "settled": "Çözüldü",
+        "someone": "Birisi",
+        "byAssistant": "asistanı aracılığıyla,",
+        "edited": "değiştirildi",
+        "delete": "Bu yorumu silin"
+      },
+      "sureTitle": "Bu yorum silinsin mi?",
+      "sureWhat": "Altındaki yanıtlar da onunla birlikte gider. Kimse onları geri getiremez.",
+      "sureDo": "Sil"
+    },
     "waysOut": {
       "title": "İnternet çıkışları",
       "intro": "Bazı siteler bir sunucudan gelen her şeyi reddeder. Bir internet çıkışı ile başka bir adres görürler: örneğin evinizin adresi.",
@@ -28967,6 +31007,8 @@
       "addresses_read": "Прочитать полученное сообщение",
       "addresses_send": "Отправить с моего адреса",
       "call_by_phone": "Позвонить по номеру телефона",
+      "join_call": "Присоединиться к звонку",
+      "leave_call": "Покинуть звонок",
       "app_authoring_guide": "Прочитать руководство по написанию приложений",
       "app_catalog_install": "Установить приложение из каталога",
       "app_catalog_search": "Поиск в каталоге приложений",
@@ -29043,6 +31085,9 @@
       "mail_search": "Поиск писем",
       "mail_send": "Отправить письмо",
       "read_file": "Прочитать файл в Файлах",
+      "linked_files": "Просмотреть заметки, связанные с файлом",
+      "read_comments": "Прочитать комментарии к файлу",
+      "comment_file": "Прокомментировать файл",
       "write_file": "Написать текстовый файл в Файлах",
       "write_office_file": "Создать файл Word, Excel или PowerPoint",
       "recall": "Поиск в памяти",
@@ -29116,9 +31161,14 @@
       "my_browser_act": "Действовать в моем браузере",
       "my_phone": "Спросить мой телефон",
       "find_contact": "Найти контакт",
+      "read_bank": "Чтение банковских счетов",
+      "read_health": "Чтение данных о здоровье",
       "set_goal": "Стремиться к цели",
       "list_goals": "Список целей",
-      "change_goal": "Изменить цель"
+      "change_goal": "Изменить цель",
+      "list_packs": "Список наборов",
+      "add_pack": "Добавить набор",
+      "computer_code": "Дать задачу агенту кодирования на моем компьютере"
     },
     "subjects": {
       "memory": "Память",
@@ -29149,7 +31199,9 @@
         "card": "Это отправит номер платежной карты.",
         "trap": "Этот запрос прочитал текст, созданный для управления Bragnan. Пока он не завершится, всё, что выходит, ожидает вас. Внимательно посмотрите, что отправляется и кому.",
         "secondOpinion": "Повторная проверка показала, что это может быть не то, что вы просили: {why}",
-        "noOpinion": "Bragnan не смог проверить, что это то, что вы просили, поэтому он спрашивает вас."
+        "noOpinion": "Bragnan не смог проверить, что это то, что вы просили, поэтому он спрашивает вас.",
+        "ownCheck": "Проверка, написанная вами или вашим администратором, спрашивает: {why}",
+        "ownCheckFailed": "Проверка «{why}» не сработала, поэтому Bragnan спрашивает вас."
       },
       "named": "{name}:",
       "fields": {
@@ -29235,7 +31287,25 @@
         "phone_who": "Кто отвечает",
         "phone_goal": "Цель звонка",
         "phone_may_tell": "Что можно сказать о вас",
-        "phone_language": "Язык звонка"
+        "phone_language": "Язык звонка",
+        "call_title": "Звонок",
+        "call_place": "Где",
+        "call_name": "Его имя там",
+        "call_hello": "Что он пишет всем",
+        "pack": "Набор",
+        "pack_skills": "Включённые навыки",
+        "pack_automations": "Добавленные автоматизации, приостановлены",
+        "pack_automations_on": "Автоматизации, которые запускаются сразу",
+        "pack_connections": "Подключения, которые будут ждать ваш ключ",
+        "pack_instructions": "Инструкции, сохранённые в вашей памяти",
+        "coding_agent": "Агент кодирования",
+        "works_in": "Работает в",
+        "task": "Задача",
+        "comment_on": "Файл",
+        "comment_about": "Об этих словах",
+        "comment": "Комментарий",
+        "comment_answered": "Ответить на этот комментарий",
+        "comment_settled": "Отметить как решённый"
       }
     },
     "question": {
@@ -29338,6 +31408,7 @@
           "proposal": "Предложено изменение для автоматизации"
         },
         "file": {
+          "comment": "Комментарий к файлу",
           "quarantined": "Файл помещен в карантин"
         },
         "approval": {
@@ -29396,6 +31467,9 @@
         "goal": {
           "reached": "Цель достигнута",
           "paused": "Цель приостановлена"
+        },
+        "call": {
+          "over": "Звонок завершен"
         }
       },
       "places": {
@@ -30127,6 +32201,74 @@
         "progress": "Ход импорта"
       }
     },
+    "health": {
+      "title": "Данные о здоровье",
+      "off": "Администратор отключил данные о здоровье на этом экземпляре. Ни один телефон не добавляет данные, и ваш ассистент их не читает. Вы все еще можете удалить свои данные.",
+      "delete": "Удалить мои данные о здоровье",
+      "measures": {
+        "steps": "Шаги",
+        "sleep": "Сон",
+        "heart": "Пульс",
+        "weight": "Вес"
+      },
+      "workouts": {
+        "walking": "Ходьба",
+        "running": "Бег",
+        "cycling": "Велосипед",
+        "swimming": "Плавание",
+        "hiking": "Поход",
+        "strength": "Силовая тренировка",
+        "yoga": "Йога",
+        "pilates": "Пилатес",
+        "dancing": "Танцы",
+        "rowing": "Гребля",
+        "stairs": "Ступеньки",
+        "interval": "Интервальная тренировка",
+        "football": "Футбол",
+        "basketball": "Баскетбол",
+        "tennis": "Теннис",
+        "golf": "Гольф",
+        "climbing": "Скалолазание",
+        "skiing": "Лыжи",
+        "martial_arts": "Боевые искусства",
+        "other": "Другая тренировка"
+      },
+      "hours": "{hours} ч {minutes} мин",
+      "beats": "{count, plural, one {# удар в минуту} few {# удара в минуту} many {# ударов в минуту} other {# ударов в минуту}}",
+      "minutes": "{count, plural, one {# минута} few {# минуты} many {# минут} other {# минут}}",
+      "sureTitle": "Удалить все ваши данные о здоровье?",
+      "sureDo": "Удалить"
+    },
+    "fileNotes": {
+      "linked": {
+        "title": "Связанные заметки",
+        "from": "Упоминается в",
+        "fromNone": "Ни одна заметка пока не упоминает этот файл.",
+        "names": "Эта заметка упоминает",
+        "namesNone": "Эта заметка пока не упоминает другие файлы.",
+        "missing": "Файла с таким именем пока нет"
+      },
+      "comments": {
+        "title": "Комментарии",
+        "empty": "Нет открытых комментариев.",
+        "showSettled": "{count, plural, one {Показать # решённый} few {Показать # решённых} many {Показать # решённых} other {Показать # решённых}}",
+        "hideSettled": "Скрыть решённые",
+        "yours": "Ваш комментарий",
+        "send": "Комментировать",
+        "yourAnswer": "Ваш ответ",
+        "answer": "Ответить",
+        "settle": "Отметить как решённый",
+        "reopen": "Открыть снова",
+        "settled": "Решён",
+        "someone": "Кто-то",
+        "byAssistant": "через своего ассистента,",
+        "edited": "изменён",
+        "delete": "Удалить этот комментарий"
+      },
+      "sureTitle": "Удалить этот комментарий?",
+      "sureWhat": "Ответы под ним будут удалены вместе с ним. Никто не сможет их восстановить.",
+      "sureDo": "Удалить"
+    },
     "waysOut": {
       "title": "Выходы в интернет",
       "intro": "Некоторые сайты отклоняют всё, что приходит с сервера. С другим выходом в интернет они видят другой адрес: например, адрес вашего дома.",
@@ -30415,6 +32557,8 @@
       "addresses_read": "Прочитати отримане повідомлення",
       "addresses_send": "Надіслати з моєї адреси",
       "call_by_phone": "Зателефонувати на номер",
+      "join_call": "Приєднатися до дзвінка",
+      "leave_call": "Вийти з дзвінка",
       "app_authoring_guide": "Прочитати посібник з написання застосунків",
       "app_catalog_install": "Встановити застосунок з каталогу",
       "app_catalog_search": "Пошук у каталозі застосунків",
@@ -30491,6 +32635,9 @@
       "mail_search": "Пошук електронної пошти",
       "mail_send": "Надіслати електронний лист",
       "read_file": "Прочитати файл у Файлах",
+      "linked_files": "Переглянути нотатки, пов’язані з файлом",
+      "read_comments": "Читати коментарі до файлу",
+      "comment_file": "Прокоментувати файл",
       "write_file": "Записати текстовий файл у Файлах",
       "write_office_file": "Створити файл Word, Excel або PowerPoint",
       "recall": "Пошук у пам’яті",
@@ -30564,9 +32711,14 @@
       "my_browser_act": "Діяти в моєму браузері",
       "my_phone": "Запитати мій телефон",
       "find_contact": "Знайти контакт",
+      "read_bank": "Читання банківських рахунків",
+      "read_health": "Читати дані про здоров’я",
       "set_goal": "Працювати над метою",
       "list_goals": "Список цілей",
-      "change_goal": "Змінити мету"
+      "change_goal": "Змінити мету",
+      "list_packs": "Список наборів",
+      "add_pack": "Додати набір",
+      "computer_code": "Доручити роботу агенту кодування на моєму комп’ютері"
     },
     "subjects": {
       "memory": "Пам’ять",
@@ -30597,7 +32749,9 @@
         "card": "Це надішле номер платіжної картки.",
         "trap": "Цей запит прочитав текст, створений, щоб обдурити Bragnan. Поки він не завершиться, все, що виходить, чекає на вас. Уважно подивіться, що надсилається і кому.",
         "secondOpinion": "Повторний перегляд показав, що це може не відповідати вашому запиту: {why}",
-        "noOpinion": "Bragnan не зміг перевірити, чи це те, що ви просили, тому він запитує вас."
+        "noOpinion": "Bragnan не зміг перевірити, чи це те, що ви просили, тому він запитує вас.",
+        "ownCheck": "Перевірка, яку написали ви або ваш адміністратор, запитує вас: {why}",
+        "ownCheckFailed": "Перевірка «{why}» не спрацювала, тому Bragnan запитує вас."
       },
       "named": "{name}:",
       "fields": {
@@ -30683,7 +32837,25 @@
         "phone_who": "Хто відповідає",
         "phone_goal": "Мета дзвінка",
         "phone_may_tell": "Що можна сказати про вас",
-        "phone_language": "Мова дзвінка"
+        "phone_language": "Мова дзвінка",
+        "call_title": "Дзвінок",
+        "call_place": "Де",
+        "call_name": "Його назва там",
+        "call_hello": "Що він пише всім",
+        "pack": "Набір",
+        "pack_skills": "Увімкнені навички",
+        "pack_automations": "Додані автоматизації, призупинені",
+        "pack_automations_on": "Автоматизації, які починаються одразу",
+        "pack_connections": "Підключення, які чекатимуть на ваш ключ",
+        "pack_instructions": "Інструкції, збережені у вашій пам’яті",
+        "coding_agent": "Агент кодування",
+        "works_in": "Працює в",
+        "task": "Завдання",
+        "comment_on": "Файл",
+        "comment_about": "Про ці слова",
+        "comment": "Коментар",
+        "comment_answered": "Відповідає на цей коментар",
+        "comment_settled": "Позначити як вирішене"
       }
     },
     "question": {
@@ -30786,6 +32958,7 @@
           "proposal": "Запропонована зміна для автоматизації"
         },
         "file": {
+          "comment": "Коментар до файлу",
           "quarantined": "Файл у карантині"
         },
         "approval": {
@@ -30844,6 +33017,9 @@
         "goal": {
           "reached": "Мету досягнуто",
           "paused": "Мета призупинена"
+        },
+        "call": {
+          "over": "Дзвінок завершено"
         }
       },
       "places": {
@@ -31574,6 +33750,74 @@
         "failed": "Те, що вже імпортовано, залишається, а архів зберігається. Спробуйте ще раз: імпорт продовжується з місця зупинки, і нічого не додається двічі.",
         "progress": "Прогрес імпорту"
       }
+    },
+    "health": {
+      "title": "Дані про здоров’я",
+      "off": "Адміністратор вимкнув дані про здоров’я на цьому екземплярі. Жоден телефон не додає до них, і ваш помічник не читає їх. Ви все ще можете видалити свої.",
+      "delete": "Видалити мої дані про здоров’я",
+      "measures": {
+        "steps": "Кроки",
+        "sleep": "Сон",
+        "heart": "Серце",
+        "weight": "Вага"
+      },
+      "workouts": {
+        "walking": "Ходьба",
+        "running": "Біг",
+        "cycling": "Велосипед",
+        "swimming": "Плавання",
+        "hiking": "Піший туризм",
+        "strength": "Силові тренування",
+        "yoga": "Йога",
+        "pilates": "Пілатес",
+        "dancing": "Танці",
+        "rowing": "Веслування",
+        "stairs": "Сходи",
+        "interval": "Інтервальні тренування",
+        "football": "Футбол",
+        "basketball": "Баскетбол",
+        "tennis": "Теніс",
+        "golf": "Гольф",
+        "climbing": "Скелелазіння",
+        "skiing": "Лижі",
+        "martial_arts": "Бойові мистецтва",
+        "other": "Інше тренування"
+      },
+      "hours": "{hours} год {minutes}",
+      "beats": "{count, plural, one {# удар на хвилину} few {# удари на хвилину} many {# ударів на хвилину} other {# удару на хвилину}}",
+      "minutes": "{count, plural, one {# хвилина} few {# хвилини} many {# хвилин} other {# хвилини}}",
+      "sureTitle": "Видалити всі ваші дані про здоров’я?",
+      "sureDo": "Видалити"
+    },
+    "fileNotes": {
+      "linked": {
+        "title": "Пов’язані нотатки",
+        "from": "Названий у",
+        "fromNone": "Жодна нотатка ще не називає цю.",
+        "names": "Ця нотатка називає",
+        "namesNone": "Ця нотатка ще не називає інших.",
+        "missing": "Файлу з такою назвою ще немає"
+      },
+      "comments": {
+        "title": "Коментарі",
+        "empty": "Немає відкритих коментарів.",
+        "showSettled": "{count, plural, one {Показати # вирішений} few {Показати # вирішені} many {Показати # вирішених} other {Показати # вирішеного}}",
+        "hideSettled": "Приховати вирішені",
+        "yours": "Ваш коментар",
+        "send": "Коментувати",
+        "yourAnswer": "Ваша відповідь",
+        "answer": "Відповісти",
+        "settle": "Позначити як вирішений",
+        "reopen": "Відкрити знову",
+        "settled": "Вирішено",
+        "someone": "Хтось",
+        "byAssistant": "через свого помічника,",
+        "edited": "змінено",
+        "delete": "Видалити цей коментар"
+      },
+      "sureTitle": "Видалити цей коментар?",
+      "sureWhat": "Відповіді під ним зникнуть разом із ним. Ніхто не зможе їх повернути.",
+      "sureDo": "Видалити"
     },
     "waysOut": {
       "title": "Виходи в інтернет",

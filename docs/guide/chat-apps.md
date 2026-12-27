@@ -87,6 +87,27 @@ terminal: `bragnan chats`, then `bragnan chats subject <topic> <topic of your me
 
 Disconnect a group there, or write `/unlink` in it. Your own chat stays linked, and what was said stays in the app.
 
+### A group for a shared space
+
+A family or a team that shares a space in Bragnan can ask your assistant together, in a group of its own. An administrator of your Bragnan first
+turns on **Shared spaces in groups** in **Administration → Features**. Then, if you are an owner or an administrator of the space:
+
+1. Connect the group as above.
+2. In **My Bragnan → Chats**, on the line of the group, choose the space in **What this group is about**. In the terminal:
+   `bragnan chats space <group> <space>`; without a space, the group is about your own things again.
+
+- **Every member of the space whose own chat is linked is answered**, when they mention the assistant, answer it or send it a command. The
+  others get no answer.
+- **It uses the files and the tasks of that space, and the web.** Nothing of your own nor of anybody else: no memory, mail, calendar or
+  private file. What it creates goes into the space.
+- **Everybody in the group reads the answers**, also those who are not in the space. Tie only a group whose people may read what the space
+  holds.
+- Each request uses the model and the spending limits of whoever asks, and they alone can allow what it asks before something sensitive.
+- Nothing said there is remembered. Bragnan deletes its copy like that of any [private request](private-requests.md); the chat app keeps its own.
+- `/new`, `/stop`, `/retry`, `/here` and `/help` work there. The other commands are about your own things: send them in your private chat.
+
+If you leave the space, nobody is answered in the group any more until you choose something else for it.
+
 ## Commands
 
 Some things need no sentence: Bragnan answers these by itself, at once, without using a model.

@@ -311,10 +311,13 @@ pub struct ApprovalDto {
     /// would have let it run; `unknown_address` when, after such content, it wants to open an address
     /// that nobody gave it; `secret` when it would send a private key, the key of a service or the number of
     /// a card; `trap` when the request met a text made to steer the assistant; `second_opinion` when another look
-    /// found that it does not fit what was asked; absent when the tool's own rule asked.
+    /// found that it does not fit what was asked; `own_check` when a check that the person or their
+    /// administrator wrote asks; `own_check_failed` when such a check did not work; absent when the tool's own
+    /// rule asked.
     pub reason: Option<String>,
     /// For `secret`, what it would send: `private_key`, `key` or `card`. For `second_opinion`, what does not fit,
-    /// in the person's language; absent when no opinion could be given.
+    /// in the person's language; absent when no opinion could be given. For `own_check`, its name and what it says;
+    /// for `own_check_failed`, its name.
     pub reason_detail: Option<String>,
     /// The site of that address, for `unknown_address`: `remember: "site"` accepts it for the rest of the
     /// request.

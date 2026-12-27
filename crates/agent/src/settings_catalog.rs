@@ -119,6 +119,9 @@ pub const CATALOG: &[Setting] = &[
     setting("notifications.digest", "notifications", "notificationSettings.digest.enable", "One email a day instead of one per notification.", TOGGLE),
     setting("notifications.digest_hour", "notifications", "notificationSettings.digest.hour", "Local hour of the daily digest email.", Kind::Number { min: 0.0, max: 23.0, whole: true }),
     setting("notifications.follow", "notifications", "notificationSettings.follow.enable", "Notifications are marked read by themselves once what they are about was decided or opened elsewhere.", TOGGLE),
+    setting("notifications.reminders", "notifications", "notificationSettings.reminders.enable", "What waits for a decision of the person (an approval, a request at its limit, a change you propose) is said again until they decide it, a few times, each one later than the one before.", TOGGLE),
+    setting("notifications.reminder_first", "notifications", "notificationSettings.reminders.first", "Minutes before the first of these reminders.", Kind::Choice { values: &["15", "30", "60", "120", "240"] }),
+    setting("notifications.reminder_count", "notifications", "notificationSettings.reminders.count", "How many times one thing that waits is said again, at most.", Kind::Number { min: 1.0, max: 4.0, whole: true }),
     // Browser.
     setting("browser.recording", "agent", "browserSettings.recording", "Keep a picture of each step Bragnan takes in its browser.", Kind::Choice { values: &["off", "captures"] }),
     setting("browser.retention_days", "agent", "browserSettings.days", "Days browser pictures are kept.", Kind::Number { min: 1.0, max: 365.0, whole: true }),
@@ -139,8 +142,10 @@ pub const CATALOG: &[Setting] = &[
     setting("email_accounts", "email", "settings.tabs.email", "Email accounts Bragnan reads and writes.", SCREEN),
     setting("calendar_accounts", "calendars", "settings.tabs.calendars", "Calendars connected to Bragnan, and which ones are shown.", SCREEN),
     setting("contact_accounts", "contacts", "settings.tabs.contacts", "Address books connected to Bragnan (Google, Outlook, iCloud and other CardDAV servers, a vCard file), read only, and what is in them.", SCREEN),
+    setting("bank_accounts", "bank", "settings.tabs.bank", "Bank accounts connected to Bragnan (SimpleFIN, Enable Banking, a statement file), read only, and their lines.", SCREEN),
+    setting("health_data", "healthData", "settings.tabs.healthData", "What the person's phone says of their steps, sleep, heart, weight and workouts: seeing it, deleting it, and whether online models may read it.", SCREEN),
     setting("own_addresses", "addresses", "settings.tabs.addresses", "The person's own addresses on this server's domain: main address, aliases, temporary addresses.", SCREEN),
-    setting("chat_apps", "chats", "settings.tabs.chats", "Chats linked to Bragnan (Telegram, WhatsApp, Discord…), and the groups and topics where it answers: every message or only when mentioned, and which topic of the memory each one is about.", SCREEN),
+    setting("chat_apps", "chats", "settings.tabs.chats", "Chats linked to Bragnan (Telegram, WhatsApp, Discord…), and the groups and topics where it answers: every message or only when mentioned, for the person alone or for the members of a shared space, and which topic of the memory each one is about.", SCREEN),
     setting("workshop", "workshop", "settings.tabs.workshop", "The software Bragnan installed for the person, the space it takes, its snapshots, starting over.", SCREEN),
     setting("mcp_servers", "mcp", "settings.tabs.mcp", "Other apps connected through MCP. You propose one with connect_mcp_server, and can rename, turn off, check or remove one.", SCREEN),
     setting("api_connections", "apis", "settings.tabs.apis", "APIs Bragnan can call for the person (Notion, Linear, Stripe, any REST or GraphQL API), with their keys in the vault.", SCREEN),
@@ -300,6 +305,9 @@ impl Snapshot {
             "notifications.digest" => json!(n.digest_enabled),
             "notifications.digest_hour" => json!(n.digest_hour),
             "notifications.follow" => json!(n.follow),
+            "notifications.reminders" => json!(n.reminders),
+            "notifications.reminder_first" => json!(n.reminder_first_min.to_string()),
+            "notifications.reminder_count" => json!(n.reminder_count),
             "browser.recording" => json!(match self.browser.recording {
                 Recording::Off => "off",
                 Recording::Captures => "captures",
@@ -636,6 +644,11 @@ pub async fn change(db: &Db, scope: Scope, id: &str, value: &Value) -> Result<Ch
                 "notifications.digest" => s.digest_enabled = on,
                 "notifications.digest_hour" => s.digest_hour = number as i16,
                 "notifications.follow" => s.follow = on,
+                "notifications.reminders" => s.reminders = on,
+                "notifications.reminder_first" => {
+                    s.reminder_first_min = text.parse().map_err(|_| Error::field("value", "invalid"))?;
+                }
+                "notifications.reminder_count" => s.reminder_count = number as i16,
                 _ => {
                     let span = text.split_once('-').map(|(a, b)| (minutes(a), minutes(b)));
                     (s.quiet_start, s.quiet_end) = match span {

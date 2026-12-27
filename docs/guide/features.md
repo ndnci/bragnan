@@ -341,7 +341,8 @@ Zulip, Matrix, Microsoft Teams, Google Chat, Messenger, LINE, Viber, text messag
 XMPP, Nextcloud Talk, Zalo, Feishu / Lark, WeCom and DingTalk, once an administrator has set them
 up. Link yours with a one-time code in **My Bragnan → Chats**, then ask, approve and get your
 notifications there, in your language. ntfy, Gotify, Pushover and a signed webhook of yours only
-receive notifications: you say where they go.
+receive notifications: you say where they go. In seven of them your assistant also answers you in a group, and, once an administrator
+allows it, the members of a shared space about its files and tasks.
 ([Chat apps](chat-apps.md), [setting them up](../operations/chat-apps.md))
 
 ## Notifications
@@ -350,8 +351,25 @@ Reminders, approvals and results reach you in the web app, by email, as Web Push
 phone, in your [chat apps](chat-apps.md), or in ntfy, Gotify, Pushover or a signed webhook. Each automation and each theme is a subject of its own, with its unread count, and you
 choose per subject: at once, one daily digest, or silent. Set a reminder by asking ("remind me
 Thursday at 9 to call the bank") or from the inbox. Phone notifications say only that something
-is waiting, never what.
+is waiting, never what. What waits for your decision is said again a few times, later each time, until you answer.
 ([Messages that never mix](inbox-subjects.md), [Notifications](../operations/notifications.md))
+
+## Linked notes and comments
+
+Notes in Files name each other between double brackets, and each one shows which others name it. Beside any file, people write comments, on the whole
+or on some words of it, answer them and mark them as settled. In a shared space, several people write in the same file at the same time.
+([Notes and comments](notes.md))
+
+## Bank accounts
+
+Let Bragnan read your accounts, and ask what you spent, what arrived or what is left. It only reads: it cannot pay or move money. Connect a bank in
+Europe or in the US and Canada, or give a statement file. Experimental, and off until an administrator turns it on.
+([Bank accounts](bank.md))
+
+## Health data
+
+Let your phone tell Bragnan how you sleep, walk and train, and ask about it. The phone app sends one line for each day, never each measure. Only models on
+your own network read it, unless you allow online ones. Off at first, and experimental. ([Health data](health-data.md))
 
 ## The vault
 
@@ -434,6 +452,13 @@ administrators a request and is told of their answer.
 - **Bragnan learns from its requests**: after a hard one, it keeps what worked as a skill and corrects
   a skill that led it wrong. You approve each change, or let it apply them at once; every earlier text
   can be put back. ([What it learns](../apps/skills.md#the-ones-bragnan-learns))
+- **Show it once**: share a window, do the work and say what you do. Bragnan writes a skill from the pictures you keep. Experimental, and off at first.
+  ([Showing how you do it](demonstrations.md))
+- **Packs** put skills, automations, connections and instructions together for one purpose: everyday life, self-employed work, looking for a
+  job, studies, content creation, software development. Add one at once in **Skills → Packs**, take only what you want of it, take it away
+  again. Make one from what you have and give the file to others. ([Packs](packs.md))
+- **Your own checks** are short programs that run before or after an action, and can have your assistant ask, refuse, or hide part of what it
+  read. Off by default. ([Your own checks](checks.md))
 - **APIs** of the services you use, REST or GraphQL: 51 are ready (Notion, Linear, Jira, Stripe, Home
   Assistant…), any other is connected by its address and its document. The key stays in your vault, the
   assistant never sees it, and it changes nothing there until you allow it. It can also read an API's
@@ -441,6 +466,8 @@ administrators a request and is told of their answer.
 - **MCP servers** add tools from outside, over HTTP or as programs run in the sandbox. Ask for one in the
   conversation, then connect it from the card under the answer.
   ([MCP servers](../operations/mcp.md))
+- **Agents outside Bragnan**, those of a service or a company that speak A2A: your assistant asks them something or gives them work,
+  with your yes. ([Agents outside Bragnan](../operations/mcp.md#agents-outside-bragnan-a2a))
 
 ## Voice
 
@@ -458,16 +485,24 @@ language. ([Interpreter](interpreter.md))
 **Have a number called for you**, to book a table or ask for a price: you approve each call, and read what was said. Experimental, through Twilio, and off
 until an administrator turns it on. ([Phone calls](phone-calls.md))
 
+**Have the notes of a video call made for you**: give the link of a Google Meet, Zoom, Microsoft Teams or Jitsi Meet call, and a guest that says it is an AI
+comes in, listens and makes the notes. You approve each call, and no sound is kept. Experimental, and off until an administrator turns it on.
+([Notes of video calls](calls.md))
+
 ## Phone and browser extension
 
 The phone app has the assistant, inbox, tasks, files, memory and settings. The extension shares
 the page you are on, a selection or a screenshot with Bragnan. Both pair directly with your
 instance with a one-time code and check its signed key; no third-party account is involved.
+Widgets ask it something from the home screen and show what waits; on an iPhone, its Apple Watch app answers too (experimental).
 ([Phone app](../operations/mobile.md), [Browser extension](../operations/extension.md))
 
 Once an administrator turns it on, the assistant can also read and use pages in **your own browser**, on the sites
 you allow one by one in the extension, where you are signed in. Acting always asks you first.
 ([Your own browser](browser.md))
+
+It can give work on a project to the **coding agent** you installed on your computer, such as Claude Code or Codex, in the folder you allow; and
+Bragnan can be one of the agents of your code editor. ([Coding agents](coding-agents.md))
 
 When something is only on your phone, the assistant asks the app for it: where you are, a contact, what your
 calendars hold, or an event to add. You see why, and what would be sent, before you send it.

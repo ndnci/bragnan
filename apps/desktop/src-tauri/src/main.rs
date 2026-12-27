@@ -175,6 +175,7 @@ fn main() {
             work::work_pause,
             work::work_screen,
             work::work_hands,
+            work::work_agent,
             work::question,
             work::answer,
             band::hands,

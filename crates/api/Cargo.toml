@@ -43,6 +43,7 @@ bragnan-mail.workspace = true
 bragnan-channels.workspace = true
 bragnan-mcp.workspace = true
 bragnan-oauth.workspace = true
+bragnan-bank.workspace = true
 bragnan-calendar.workspace = true
 bragnan-github.workspace = true
 jiff.workspace = true
@@ -96,6 +97,7 @@ bragnan-apps = { workspace = true, features = ["fake-registry"] }
 bragnan-sandbox = { workspace = true, features = ["testing"] }
 bragnan-oauth = { workspace = true, features = ["testing"] }
 bragnan-platforms = { workspace = true, features = ["testing"] }
+bragnan-bank = { workspace = true, features = ["testing"] }
 bragnan-calendar = { workspace = true, features = ["testing"] }
 bragnan-github = { workspace = true, features = ["testing"] }
 bragnan-providers = { workspace = true, features = ["testing"] }

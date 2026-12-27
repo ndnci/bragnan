@@ -306,7 +306,7 @@ pub async fn stream(State(state): State<AppState>, Authed(ctx): Authed) -> ApiRe
                         tell.get_or_insert(quiet.max(Instant::now() + TOGETHER));
                     }
                     Ok(Err(RecvError::Closed)) => break 'outer,
-                    Ok(Ok(HubMessage::Delta { .. } | HubMessage::Computer(_))) => {}
+                    Ok(Ok(HubMessage::Delta { .. } | HubMessage::Computer(_) | HubMessage::Room { .. })) => {}
                     Err(_) => break,
                 }
             }

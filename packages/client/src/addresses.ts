@@ -7,6 +7,7 @@ import contract from "../../../contracts/app-routes.json";
 
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 const APP = /^[a-z0-9-]{1,63}(\.[a-z0-9-]{1,63}){1,7}$/;
+const WORD = /^[a-z0-9-]{1,64}$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 const PATTERNS = contract.paths.map((path) => path.split("/"));
@@ -22,6 +23,7 @@ export function isAppAddress(path: string): boolean {
       const part = parts[i]!;
       if (want === "{id}") return UUID.test(part);
       if (want === "{app}") return APP.test(part);
+      if (want === "{word}") return WORD.test(part);
       if (want === "{date}") return DATE.test(part);
       if (want === "{trail...}") return part !== "";
       return want === part;

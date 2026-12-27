@@ -1,15 +1,22 @@
 //! `bragnan` on a person's computer (ADR-0113): their assistant in a terminal, over the HTTP API.
 
+mod acp;
 mod api;
 mod apps;
 mod ask;
 mod automations;
+mod bank;
 mod brief;
+mod calls;
+mod checks;
 mod computer;
 mod contacts;
 mod features;
 mod goals;
+mod health_data;
 mod layouts;
+mod notes;
+mod packs;
 mod places;
 mod proposals;
 mod run;
@@ -155,6 +162,23 @@ enum Cmd {
         /// A name, an organization, an address or a number
         words: Vec<String>,
     },
+    /// Your bank accounts, read only: their balances, their lines, a statement file
+    Bank {
+        #[command(subcommand)]
+        action: Option<BankCmd>,
+    },
+    /// What your phone says of your steps, sleep, heart, weight and workouts
+    #[command(args_conflicts_with_subcommands = true)]
+    HealthData {
+        /// The first day (2026-05-04); the last 30 days by default
+        #[arg(long)]
+        from: Option<String>,
+        /// The last day
+        #[arg(long)]
+        to: Option<String>,
+        #[command(subcommand)]
+        action: Option<HealthDataCmd>,
+    },
     /// What waits for your answer, and what you did not read
     Inbox {
         /// Answer what waits, one by one
@@ -204,10 +228,25 @@ enum Cmd {
         /// Only those with these words
         search: Option<String>,
     },
+    /// Programs of yours that run before or after an action, and can ask you or refuse it
+    Checks {
+        #[command(subcommand)]
+        action: Option<CheckCmd>,
+    },
+    /// The video calls your assistant joins for you, to make the notes
+    Calls {
+        #[command(subcommand)]
+        action: Option<CallCmd>,
+    },
     /// What your assistant keeps at by itself, turn after turn
     Goals {
         #[command(subcommand)]
         action: Option<GoalCmd>,
+    },
+    /// Skills, automations, connections and instructions that go together
+    Packs {
+        #[command(subcommand)]
+        action: Option<PackCmd>,
     },
     /// Your apps, and their pages on the web
     Apps {
@@ -267,6 +306,12 @@ enum Cmd {
     Computer {
         #[command(subcommand)]
         action: Option<computer::ComputerCmd>,
+    },
+    /// Bragnan in a code editor that speaks the Agent Client Protocol: the editor starts this by itself
+    Acp {
+        /// Pair this computer first, as an editor asks it in a terminal of its own
+        #[arg(long)]
+        pair: bool,
     },
     /// Each screen of the app, and what does the same here
     Places,
@@ -393,6 +438,62 @@ enum ContactsCmd {
 }
 
 #[derive(Subcommand)]
+enum BankCmd {
+    /// Payments and transfers, the latest first
+    Lines {
+        /// Words of the other side or of the text of a line
+        words: Vec<String>,
+        /// The first day (2026-05-04)
+        #[arg(long)]
+        from: Option<String>,
+        /// The last day
+        #[arg(long)]
+        to: Option<String>,
+        /// One account, by its name or its id
+        #[arg(long)]
+        account: Option<String>,
+        /// Only what went out
+        #[arg(long, conflicts_with = "came_in")]
+        out: bool,
+        /// Only what came in
+        #[arg(long = "in")]
+        came_in: bool,
+    },
+    /// Read a statement saved on the site of your bank (CSV, OFX, CAMT.053)
+    Import {
+        file: PathBuf,
+        /// The statement read before, whose lines these ones join
+        #[arg(long)]
+        into: Option<String>,
+        /// The currency of a CSV file, such as EUR
+        #[arg(long)]
+        currency: Option<String>,
+        /// Without asking whether its lines are well understood
+        #[arg(long)]
+        yes: bool,
+    },
+    /// Read a bank again now
+    Sync { bank: String },
+    /// Take a bank out of Bragnan, with its lines
+    Remove {
+        bank: String,
+        /// Without asking
+        #[arg(long)]
+        yes: bool,
+    },
+}
+
+#[derive(Subcommand)]
+enum HealthDataCmd {
+    /// Delete all of it from Bragnan; your phone keeps its own
+    Remove {
+        /// Without asking
+        #[arg(long)]
+        yes: bool,
+    },
+}
+
+#[derive(Subcommand)]
 enum BriefCmd {
     /// Set it up or change it; what you leave out stays as it is
     Set {
@@ -512,6 +613,29 @@ enum FileCmd {
     Edit { file: String },
     /// Put one in the trash
     Trash { file: String },
+    /// The notes a note names between double brackets, and those that name it
+    Linked { file: String },
+    /// What people wrote beside one
+    Comments { file: String },
+    /// Write a comment beside one
+    Comment {
+        file: String,
+        #[arg(required = true)]
+        text: Vec<String>,
+        /// The words of the file it is about
+        #[arg(long, value_name = "WORDS", conflicts_with = "answers")]
+        about: Option<String>,
+        /// The comment it answers
+        #[arg(long, value_name = "ID")]
+        answers: Option<String>,
+    },
+    /// Mark a comment as settled
+    Settle {
+        comment: String,
+        /// Open it again
+        #[arg(long)]
+        open: bool,
+    },
 }
 
 #[derive(Subcommand)]
@@ -664,6 +788,67 @@ enum AppCmd {
 }
 
 #[derive(Subcommand)]
+enum CheckCmd {
+    /// One with its program, and what it said when it did not work
+    Show { check: String },
+    /// Add one from a file of JavaScript with a function `before`, `after` or both
+    Add {
+        name: String,
+        file: PathBuf,
+        /// The actions it looks at, such as mail_send; without any, all of them
+        #[arg(long = "action", value_name = "TOOL")]
+        tools: Vec<String>,
+        /// For everyone on the instance (administrators)
+        #[arg(long)]
+        everyone: bool,
+    },
+    /// Give it another program or other actions
+    Change {
+        check: String,
+        file: Option<PathBuf>,
+        #[arg(long = "action", value_name = "TOOL")]
+        tools: Vec<String>,
+        /// It looks at every action
+        #[arg(long, conflicts_with = "tools")]
+        every_action: bool,
+    },
+    /// Turn one on
+    On { check: String },
+    /// Turn one off
+    Off { check: String },
+    /// Run a program on an action that is only imagined: nothing is done
+    Try {
+        file: PathBuf,
+        /// The action, such as mail_send
+        #[arg(long = "action", value_name = "TOOL")]
+        tool: String,
+        /// What it would be given, as JSON
+        #[arg(long)]
+        args: Option<String>,
+        /// What it would bring back, to try `after`
+        #[arg(long)]
+        result: Option<String>,
+    },
+    /// Remove one
+    Remove {
+        check: String,
+        /// Without asking
+        #[arg(long)]
+        yes: bool,
+    },
+}
+
+#[derive(Subcommand)]
+enum CallCmd {
+    /// Leave the one it is in; what was said until then is kept
+    Leave {
+        /// Do not ask first
+        #[arg(long)]
+        yes: bool,
+    },
+}
+
+#[derive(Subcommand)]
 enum GoalCmd {
     /// Give one: its first turn begins at once
     Add {
@@ -696,9 +881,67 @@ enum GoalCmd {
 }
 
 #[derive(Subcommand)]
+enum PackCmd {
+    /// What one holds: a pack of the list, or a file of this computer
+    Show { pack: String },
+    /// Add one of the list, or a file of this computer
+    Add {
+        pack: String,
+        /// Only these things of it, by their key (can be repeated)
+        #[arg(long, value_name = "KEY")]
+        only: Vec<String>,
+        /// All that is usual but these (can be repeated)
+        #[arg(long, value_name = "KEY", conflicts_with = "only")]
+        without: Vec<String>,
+        /// Its automations begin at once (never those of a file)
+        #[arg(long)]
+        start: bool,
+        /// Without asking
+        #[arg(long)]
+        yes: bool,
+    },
+    /// Take away what one brought; what you changed since stays
+    Remove {
+        pack: String,
+        /// Without asking
+        #[arg(long)]
+        yes: bool,
+    },
+    /// What you have that could go in a pack
+    Parts,
+    /// Make one, as a file to give to others
+    Make {
+        name: String,
+        /// Something it holds, by its key in `bragnan packs parts` (can be repeated)
+        #[arg(long = "with", value_name = "KEY", required = true)]
+        with: Vec<String>,
+        /// What it is for
+        #[arg(long)]
+        about: Option<String>,
+        /// Who made it, when it is to be known
+        #[arg(long)]
+        author: Option<String>,
+        /// Where to write it
+        #[arg(long, short = 'o', value_name = "PATH")]
+        out: Option<PathBuf>,
+        /// Even over a file that is there
+        #[arg(long)]
+        force: bool,
+    },
+}
+
+#[derive(Subcommand)]
 enum ChatsCmd {
     /// What is answered in a group: everything you write there, or only what mentions your assistant
     Answer { group: String, what: things::Heard },
+    /// Tie a group to a shared space: its members are answered there, about that space. Without one: about your own things
+    Space {
+        group: String,
+        /// Its name or its ID: a shared space you are an owner or administrator of
+        space: Option<String>,
+        #[arg(long)]
+        yes: bool,
+    },
     /// Disconnect a group: nothing is answered there any more
     Leave {
         group: String,
@@ -826,6 +1069,9 @@ async fn run(cli: Cli) -> Result<u8> {
     // What needs no pairing.
     let command = match command {
         Cmd::Computer { action } => return computer::run(&store, action, out).await,
+        // The editor says itself that this computer is not paired.
+        Cmd::Acp { pair: false } => return acp::serve(&store).await.map(|()| 0),
+        Cmd::Acp { pair: true } => return pair_here(&store, None, None, out).await.map(|()| 0),
         other => other,
     };
     match &command {
@@ -843,7 +1089,7 @@ async fn run(cli: Cli) -> Result<u8> {
     }
     let c = &mut Client::open(store.clone())?;
     match command {
-        Cmd::Pair { .. } | Cmd::Places | Cmd::Computer { .. } => {}
+        Cmd::Pair { .. } | Cmd::Places | Cmd::Computer { .. } | Cmd::Acp { .. } => {}
         Cmd::Logout => {
             // Signed out here whatever the server says; it is told when it answers.
             let told = c.call(reqwest::Method::POST, "/api/v1/auth/logout", None).await;
@@ -959,6 +1205,38 @@ async fn run(cli: Cli) -> Result<u8> {
             Some(BriefCmd::Now) => brief::now(c, out).await?,
             Some(BriefCmd::Remove) => brief::remove(c, out).await?,
         },
+        Cmd::Bank { action } => match action {
+            None => bank::accounts(c, out).await?,
+            Some(BankCmd::Lines {
+                words,
+                from,
+                to,
+                account,
+                out: went_out,
+                came_in,
+            }) => {
+                let which = bank::Which {
+                    words: words.join(" "),
+                    from,
+                    to,
+                    account,
+                    way: went_out.then_some("out").or(came_in.then_some("in")),
+                };
+                bank::lines(c, which, out).await?
+            }
+            Some(BankCmd::Import {
+                file,
+                into,
+                currency,
+                yes,
+            }) => bank::import(c, &file, into.as_deref(), currency.as_deref(), yes, out).await?,
+            Some(BankCmd::Sync { bank }) => bank::sync(c, &bank, out).await?,
+            Some(BankCmd::Remove { bank, yes }) => bank::remove(c, &bank, yes, out).await?,
+        },
+        Cmd::HealthData { from, to, action } => match action {
+            None => health_data::days(c, from.as_deref(), to.as_deref(), out).await?,
+            Some(HealthDataCmd::Remove { yes }) => health_data::remove(c, yes, out).await?,
+        },
         Cmd::Contacts { action, words } => match action {
             None => contacts::find(c, &words.join(" "), out).await?,
             Some(ContactsCmd::Books) => contacts::books(c, out).await?,
@@ -1007,6 +1285,18 @@ async fn run(cli: Cli) -> Result<u8> {
             Some(FileCmd::Put { files, folder }) => things::put(c, &files, folder.as_deref(), out).await?,
             Some(FileCmd::Edit { file }) => things::edit(c, &file, out).await?,
             Some(FileCmd::Trash { file }) => things::trash(c, &file, out).await?,
+            Some(FileCmd::Linked { file }) => notes::linked(c, &file, out).await?,
+            Some(FileCmd::Comments { file }) => notes::comments(c, &file, out).await?,
+            Some(FileCmd::Comment {
+                file,
+                text,
+                about,
+                answers,
+            }) => {
+                let text = text.join(" ");
+                notes::comment(c, &file, &text, about.as_deref(), answers.as_deref(), out).await?
+            }
+            Some(FileCmd::Settle { comment, open }) => notes::settle(c, &comment, open, out).await?,
         },
         Cmd::Tasks { action, search, all } => match action {
             None => things::tasks(c, search.as_deref(), all, out).await?,
@@ -1120,6 +1410,35 @@ async fn run(cli: Cli) -> Result<u8> {
                 apps::web(c, &app, how, out).await?
             }
         },
+        Cmd::Checks { action } => match action {
+            None => checks::list(c, out).await?,
+            Some(CheckCmd::Show { check }) => checks::show(c, &check, out).await?,
+            Some(CheckCmd::Add {
+                name,
+                file,
+                tools,
+                everyone,
+            }) => checks::add(c, &name, &file, &tools, everyone, out).await?,
+            Some(CheckCmd::Change {
+                check,
+                file,
+                tools,
+                every_action,
+            }) => checks::change(c, &check, file.as_deref(), &tools, every_action, out).await?,
+            Some(CheckCmd::On { check }) => checks::turn(c, &check, true, out).await?,
+            Some(CheckCmd::Off { check }) => checks::turn(c, &check, false, out).await?,
+            Some(CheckCmd::Try {
+                file,
+                tool,
+                args,
+                result,
+            }) => checks::attempt(c, &file, &tool, args.as_deref(), result.as_deref(), out).await?,
+            Some(CheckCmd::Remove { check, yes }) => checks::remove(c, &check, yes, out).await?,
+        },
+        Cmd::Calls { action } => match action {
+            None => calls::list(c, out).await?,
+            Some(CallCmd::Leave { yes }) => calls::leave(c, yes, out).await?,
+        },
         Cmd::Goals { action } => match action {
             None => goals::list(c, out).await?,
             Some(GoalCmd::Add { goal, when, turns }) => {
@@ -1132,9 +1451,49 @@ async fn run(cli: Cli) -> Result<u8> {
             Some(GoalCmd::Stop { goal, yes }) => goals::stop(c, &goal, yes, out).await?,
             Some(GoalCmd::Remove { goal }) => goals::remove(c, &goal, out).await?,
         },
+        Cmd::Packs { action } => match action {
+            None => packs::list(c, out).await?,
+            Some(PackCmd::Show { pack }) => packs::show(c, &pack, out).await?,
+            Some(PackCmd::Add {
+                pack,
+                only,
+                without,
+                start,
+                yes,
+            }) => {
+                let chosen = packs::Chosen {
+                    only,
+                    without,
+                    start,
+                    yes,
+                };
+                packs::add(c, &pack, chosen, out).await?
+            }
+            Some(PackCmd::Remove { pack, yes }) => packs::remove(c, &pack, yes, out).await?,
+            Some(PackCmd::Parts) => packs::parts(c, out).await?,
+            Some(PackCmd::Make {
+                name,
+                with,
+                about,
+                author,
+                out: to,
+                force,
+            }) => {
+                let new = packs::New {
+                    name,
+                    about,
+                    author,
+                    with,
+                };
+                packs::make(c, new, to.as_deref(), force, out).await?
+            }
+        },
         Cmd::Chats { action } => match action {
             None => things::chats(c, out).await?,
             Some(ChatsCmd::Answer { group, what }) => things::chat_answer(c, &group, what, out).await?,
+            Some(ChatsCmd::Space { group, space, yes }) => {
+                things::chat_space(c, &group, space.as_deref(), yes, out).await?;
+            }
             Some(ChatsCmd::Leave { group, yes }) => things::chat_leave(c, &group, yes, out).await?,
             Some(ChatsCmd::Subject { place, topic }) => {
                 things::chat_subject(c, &place, topic.as_deref(), out).await?;

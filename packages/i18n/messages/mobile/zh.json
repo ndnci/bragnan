@@ -377,6 +377,12 @@
       "silentInfo": "仅保留在此收件箱：此手机、聊天或电子邮件均无通知。",
       "earlier": "提前一小时",
       "later": "推迟一小时"
+    },
+    "again": {
+      "next": "提醒 {when}",
+      "stop": "停止提醒我",
+      "stopped": "不再提醒此事。",
+      "start": "再次提醒我"
     }
   },
   "tasks": {
@@ -406,6 +412,7 @@
     "size": "{size} · {date}",
     "edit": "编辑",
     "editNamed": "编辑 {name}",
+    "notesNamed": "{name}的评论和链接",
     "textOf": "{name} 的文本",
     "saved": "已保存为版本 {version}。",
     "notUtf8": "此文件不是 UTF-8 编码：在此编辑会损坏它。",
@@ -467,7 +474,9 @@
       "sphereHelp": "球体是否出现取决于布局。您可以移除它，也可以在没有球体的布局中放一个小球体。",
       "previewHelp": "当Bragnan工作时，您会看到它在做什么：搜索、写作、发送……是您的手机在绘制，而不是服务器。",
       "enlarge": "查看大图"
-    }
+    },
+    "health": "您的步数、睡眠、心率、体重和锻炼，供您的助手回答相关问题。",
+    "healthOpen": "打开健康数据"
   },
   "filed": {
     "moved": "这涉及其他内容，因此 Bragnan 将其归入您的主题“{title}”下。",
@@ -565,5 +574,76 @@
     "openSettings": "打开设置",
     "failed": "这部手机无法提供。请重试，或选择不回答。",
     "unavailable": "此版本的应用无法执行此操作。"
+  },
+  "health": {
+    "intro": "此手机可向您的 Bragnan 发送其健康应用每天的数据：步数、睡眠、心率、体重和锻炼。然后您的助手可以回答诸如您本周睡眠如何等问题。它不是医生：如有担忧，请咨询医生。",
+    "send": "发送我的健康数据",
+    "sendHint": "发送至 {host}，每次您打开应用时，最多每小时一次。",
+    "noBuild": "您当前使用的应用无法读取健康数据。从商店获取的应用或您自行构建的应用可以。",
+    "missing": "此手机没有 Bragnan 可读取的健康应用。",
+    "update": "此手机上缺少 Health Connect，或版本过旧。",
+    "getIt": "获取 Health Connect",
+    "refused": "尚未读取任何内容。请重新开启，并选择 Bragnan 可以读取的内容。",
+    "nothing": "没有可发送的内容。请检查您的手表或健身应用是否写入 Health Connect。",
+    "nothingIos": "未收到数据。在健康应用中，打开“共享”，然后“应用”，并检查 Bragnan 可以读取的内容。",
+    "sent": "已发送 {time}。",
+    "now": "立即发送",
+    "choose": "选择 Bragnan 可以读取的内容",
+    "privacyTitle": "从此手机离开的内容",
+    "privacy": "每天一行，包含总和和平均值：从不包含每次测量、您跑步的地点或任何其他信息。数据仅发送至您自己的 Bragnan，不会发送到其他地方。首次发送时，包含最近 30 天的数据。",
+    "readers": "在那里，只有您自己网络上的模型可以读取。您可以在“我的 Bragnan”中允许网络上的在线模型。来自 iPhone 的数据绝不会发送给它们。",
+    "there": "您的 Bragnan 拥有的内容",
+    "none": "尚无内容。",
+    "deleteBody": "它将从您的 Bragnan 中永久删除，并且此手机将停止发送。您的手机保留其自身数据。"
+  },
+  "glance": {
+    "ask": "向Bragnan提问",
+    "askAbout": "写、拍照或说话：应用会在那里打开。",
+    "talk": "说话",
+    "picture": "拍照",
+    "today": "今天",
+    "todayAbout": "应用上次看到的，等待您的事情和今天的任务。",
+    "waiting": "等待您",
+    "tasks": "今天的任务",
+    "seen": "截至 {time}",
+    "empty": "打开一次Bragnan来填充此处。"
+  },
+  "watch": {
+    "ask": "向Bragnan提问",
+    "askNext": "继续",
+    "newSubject": "新主题",
+    "working": "正在处理",
+    "onPhone": "需要您：在您的手机上回答。",
+    "later": "需要一些时间。稍后再来这里查看，或在手机上查看。",
+    "listen": "朗读",
+    "stop": "停止",
+    "offline": "无法连接到您的Bragnan。",
+    "failed": "没有成功。再问一次。",
+    "connect": "在您的iPhone上打开Bragnan，进入其设置，然后连接您的手表。",
+    "connecting": "正在连接",
+    "connectFailed": "没有成功。在您的iPhone上重新开始。"
+  },
+  "outside": {
+    "title": "小组件和手表",
+    "about": "从主屏幕向Bragnan提问，无需打开应用就能看到等待您的事情。",
+    "open": "打开小组件和手表",
+    "off": "您的管理员已关闭此功能。",
+    "noBuild": "您当前使用的应用没有小组件。从商店下载的应用或您自己构建的应用则有。",
+    "add": "添加小组件",
+    "addAndroid": "长按主屏幕的空白处，点击小组件，然后找到Bragnan。",
+    "addIos": "长按主屏幕的空白处，点击编辑，然后添加小组件，并找到Bragnan。锁屏也可以添加小组件。",
+    "names": "显示我的任务标题",
+    "namesHint": "任何能看到您主屏幕的人都可以看到这些标题。如果不启用，小组件只显示数字。锁屏从不显示标题。",
+    "privacy": "小组件不会向您的Bragnan询问任何信息：它们显示应用上次打开时看到的内容，并显示时间。",
+    "watch": "Apple Watch",
+    "watchAbout": "从手腕上用语音提问，然后阅读或收听答案。手表会自动与您的Bragnan通信，即使没有手机也能。",
+    "experimental": "实验性",
+    "watchNone": "没有手表与此iPhone配对。",
+    "watchNoApp": "Bragnan尚未在您的手表上。从您iPhone的Watch应用中添加。",
+    "connect": "连接我的手表",
+    "connecting": "在您的手表上打开Bragnan并将其放在您面前。",
+    "connected": "您的手表已连接。",
+    "late": "您的手表没有及时回应。在上面打开Bragnan，然后重试。",
+    "devices": "它位于您的设备列表中，在网页上，您可以将其注销。"
   }
 }

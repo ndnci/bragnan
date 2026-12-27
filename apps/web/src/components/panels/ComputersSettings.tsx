@@ -5,6 +5,7 @@ import { Button, SegmentedControl, TextInput } from "@mantine/core";
 import { Alert } from "@/components/Alert";
 import {
   IconArrowLeft,
+  IconCode,
   IconChevronRight,
   IconDeviceDesktop,
   IconEye,
@@ -45,6 +46,7 @@ function onALine(rights: Computer["rights"], t: ReturnType<typeof useTranslation
   const [folders, programs] = [rights.folders.length, rights.programs.length];
   const said = [
     folders + programs > 0 && t("allows", { folders, programs }),
+    rights.agents?.length && t("allowsAgents", { count: rights.agents.length }),
     rights.screen && t("allowsScreen"),
     rights.hands && t("allowsHands"),
   ];
@@ -240,12 +242,12 @@ function One({ computer: c, onGone }: { computer: Computer; onGone: () => void }
 
 function Rights({ computer: c }: { computer: Computer }) {
   const t = useTranslations("computers");
-  const { folders, programs, screen, hands, sites = [] } = c.rights;
+  const { folders, programs, screen, hands, agents = [], sites = [] } = c.rights;
   const browser = isBrowser(c);
   return (
     <div className="flex flex-col gap-3">
       <h4 className="m-0 text-[13px] font-semibold">{t("allowed")}</h4>
-      {folders.length + programs.length + sites.length === 0 && !screen ? (
+      {folders.length + programs.length + agents.length + sites.length === 0 && !screen ? (
         <Empty>{t(browser ? "noSiteHelp" : "nothingAllowedHelp")}</Empty>
       ) : (
         <ul className="m-0 flex list-none flex-col gap-2 p-0" aria-label={t("allowed")}>
@@ -265,6 +267,14 @@ function Rights({ computer: c }: { computer: Computer }) {
               path={p.path}
               what={t("program")}
               ask={t(`ask.${p.ask}`)}
+            />
+          ))}
+          {agents.map((a) => (
+            <Right
+              key={`a:${a.id}`}
+              icon={IconCode}
+              what={t("codingAgent", { name: a.name ?? a.id })}
+              ask={`${t(`ask.${a.ask}`)} · ${t(a.commands ? "commandsAlone" : "commandsAsked")}`}
             />
           ))}
           {sites.map((s) => (

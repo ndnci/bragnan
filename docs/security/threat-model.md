@@ -51,7 +51,8 @@ zero-knowledge.
    in such a container too, reaching the network only through the egress proxy (ADR-0028).
 7. **Chat apps → API and worker.** Chat apps deliver what anyone writes to the bot, account or
    number; a chat acts for a person only once linked with a one-time code (ADR-0022, ADR-0101). In a group, who
-   wrote is checked for each message, and only the person who connected it is answered (ADR-0186). Apps
+   wrote is checked for each message, and only the person who connected it is answered (ADR-0186), or the members of the
+   shared space it is tied to, with that space alone (ADR-0221). Apps
    that only receive notifications are given a destination by each person instead (ADR-0106).
 8. **MCP servers ↔ assistant.** Tools of servers people connect reach the model; other apps call
    Bragnan's own MCP endpoint with an API token (ADR-0023). Servers that are a program run in the
@@ -318,6 +319,10 @@ A user, a webhook URL or the model makes the server call `169.254.169.254` or a 
   they hold the control lock (audited, ten minutes from their last input); it is checked again by
   the driver, never logged or stored, and the tools refuse to act meanwhile. Handing the browser
   over is a critical tool, asked every time.
+- A call that is joined (ADR-0222) has a browser session of its own, that lives as long as the call: no microphone, no camera, every permission
+  refused, and only the buttons the rules name are clicked. The person approves each call and sees the name and the greeting, which say that it is an AI and for whom it
+  comes; neither they nor the model change them. No sound is written anywhere: it is in the memory of the container until its words are known. The words
+  are data, as those of any attached file. The link and the password are erased from the row when the call ends; they stay in the message that gave them.
 - The sandbox's features (internet access for programs, the browser, apps in Rust, workshops) are switched by
   instance administrators only, in the interface (ADR-0045): the database refuses anyone else,
   and every change is audited. The assistant can only ask for one (`request_feature`, ADR-0091): a
@@ -503,6 +508,27 @@ style attributes. A style injection could change how a page looks, but it cannot
   else, through the egress guard, and only their owner's requests see them. A card may hold what a stranger wrote: it reaches the
   model as outside content. What stays: a misled assistant could read out ten contacts at a time in an answer, and sending them anywhere
   asks the person as any other message does.
+- **Bank accounts** ([ADR-0216](../architecture/adr/0216-bank-accounts.md)) are read only: neither service can pay with what Bragnan
+  holds, and there is no code that would. The key and the access are sealed by the vault, only the end of an account number is
+  kept, and only their owner's requests see the lines. A line holds what a stranger wrote: it reaches the model as outside content. What stays: whoever
+  takes control of the instance reads the balances and the lines, and an online model receives what a request reads.
+- **Health data** ([ADR-0217](../architecture/adr/0217-health-data.md)) comes from the person's phone as one line for each day. A request is
+  offered `read_health` only when all the models that may answer it are on the person's own network, or when the person allowed online ones on
+  their screen, and then without what comes from an iPhone. The assistant cannot change that choice. A day holds figures in a plausible range and
+  names of workouts in one word: no sentence reaches the model through it. What stays possible: an answer already given is read by the next model
+  used in that conversation.
+- **Widgets and the watch** ([ADR-0220](../architecture/adr/0220-widgets-and-watch.md)): a widget holds no access to the instance, only counts and
+  dates that the app left, and titles when the person asks for them, never on the lock screen. A web page can open the links of the app, but
+  not open the microphone or the camera with them. The watch has a session of its own, in the list of devices, and approves nothing.
+  What stays: whoever sees the phone's home screen sees what is on it, and whoever holds an unlocked watch can ask in its owner's name until it is signed out.
+- **Linked notes and comments** ([ADR-0218](../architecture/adr/0218-linked-notes.md)) follow the rights of the file they are on, in the database
+  itself: whoever does not read the file sees neither its comments nor that it names another. A link only leads to files of the same space. Comments are
+  outside content for the assistant, since another person may have written them, and the assistant asks before it writes one. What stays: a
+  person of a shared space can write a comment meant to mislead somebody's assistant, as they can in the file itself.
+- **Writing together** ([ADR-0219](../architecture/adr/0219-writing-together.md)) lets only those who may change a file into its room, checked
+  by the database at each change and twice a minute while they listen. The server does not read what the editors send each other: it
+  limits its size, and what a room holds in all. What stays: a person who may change the file can send changes that its editors cannot read, which they
+  could also do to the file itself; the last saved version is not touched.
 - **Automations that improve** ([ADR-0194](../architecture/adr/0194-automations-looked-after.md)) read what earlier runs answered or
   printed, which comes partly from websites. The reading has no tool and gets it as data. What comes of it is only shown to the
   person, who accepts or declines the whole change; a repaired program keeps the sites and the permissions already approved,
@@ -512,6 +538,14 @@ style attributes. A style injection could change how a page looks, but it cannot
   holds the person's words alone; what the check wrote reaches the model as data; what an earlier turn read outside still counts, so
   the same actions ask the person. What stays: a page that misleads the check can end a goal too early, or have it use all of its
   turns, never more.
+- **Packs** ([ADR-0211](../architecture/adr/0211-packs.md)) carry what somebody else wrote for the assistant. All of a file is shown
+  before anything is added; hidden characters, secrets, programs and automations started from outside are refused when it is read. Its
+  skills wait for a review, its automations arrive paused, its instructions are not ticked, and the assistant neither reads nor adds one
+  from a file. What stays: a person who adds an instruction without reading it.
+- **Your own checks** ([ADR-0212](../architecture/adr/0212-own-checks.md)) are programs that people write. They run in the WebAssembly runtime
+  of apps without any permission, 32 MB and two seconds, and are forgotten after each run. They can only tighten what the rules decided; one that fails
+  has the person decide. No tool writes one, and those of the instance are written by its administrators, who learn that one failed but not in whose
+  request nor on what words. What stays: a person who pastes a program that hides what matters from the assistant, or that refuses everything.
 
 - The health center shows instance details (disk, memory, workers, settings) to administrators
   only. The diagnostics export is administrator-only and redacted: settings say only whether they
@@ -647,12 +681,16 @@ chat webhooks directly.
 **Residual:** whoever controls a linked chat (an unlocked phone, a hijacked Telegram account) can
 act as the person within their permissions, and approve from the chat unless turned off. In a group,
 everybody reads what the assistant answers the person who connected it: it is said when the group is connected and on the
-screen, and nothing else stops them from asking there for something private.
+screen, and nothing else stops them from asking there for something private. In a group tied to a shared space, people without an account
+read what its members ask of that space: only an owner or an administrator of the space ties a group, after being told so, the switch is off by
+default, and the database gives the tools that one space, so that words written in the group cannot bring out anything else (ADR-0221).
 
 **Tested** (`crates/agent/tests/chat.rs`, `crates/api/tests/chats.rs`): unknown chats, wrong and
 used codes, a forged button from another person's chat, a missing or wrong secret token, a
 missing or wrong signature, a retried update, a number answering a question of another chat, and in a group somebody else who writes, mentions
 the assistant, presses a button or tries to connect it;
+`crates/agent/tests/group_spaces.rs`: in a group tied to a space, a member who asks for what is their own, somebody who is not in the space or no
+longer is, a tie by someone else or to a space of others;
 `crates/agent/tests/chat_files.rs`: a chat that is not linked, a file too large, a full storage, what waits
 seen by nobody else; `crates/channels` tests that each app reads only direct messages of one person and escapes answers.
 
@@ -700,6 +738,23 @@ error result, another person's server, a read-only token, a foreign origin, a ba
 unsupported version, the kill switch; for programs: no sandbox, a reserved variable, a program
 that stops, network without the instance's switch, sealed values never returned, requests from
 the program refused, and containers removed.
+
+### An agent outside that wants more than a message
+
+An agent someone added over A2A (ADR-0214) writes instructions in its card or in its answers, sends the assistant to a private address, or moves to an
+address that collects tokens.
+
+- Its card is reviewed by the person, and again when it changes, with the address where the agent answers. Until then the accepted one is used.
+- The address in the card passes the egress guard. A token is only sent to the host the person wrote or to a part of it, and a private address allowed by the
+  administrator is used only when the person wrote it, never because a card names it.
+- Its answers, its questions and its states are outside content. Each message sent to it asks first, and nothing it says adds to what the assistant may do.
+- The size of a card and of an answer, the time waited and the number of looks are limited. An agent is given no address to call.
+- When it asks for a sign-in, the assistant is told never to send a password or a key.
+
+**Residual:** what is sent to an agent is out of Bragnan's hands, and an agent may pass it on to others. The person reads the message before it leaves.
+
+**Tested** (`crates/mcp/src/a2a.rs`, `crates/agent/tests/outside_agents.rs`): a token kept from another host, a private address in a card, a changed card held for
+review, a task stopped with its request, a wait that ends, the feature turned off.
 
 ### An API used against the person who connected it
 
@@ -836,6 +891,14 @@ at the same moment could put a link in the place of a file just before it goes t
 starts in. "Has read outside content" is known for one request: a sentence that an earlier answer took from a page is
 in the conversation of the next one. A program of the person's own account on that computer can change the file of the
 rights and rewrite the journal, as it can change everything else of theirs.
+
+**A coding agent given work there** (ADR-0213) is a program that decides by itself, with the rights of the person, and reads files that somebody
+else may have written. An order names one of a fixed list (`crates/computer/src/agents.rs`) and never a command. It works in a folder that Bragnan
+may change; its questions about a command, an address or a file elsewhere are asked on the computer with the whole command
+(`crates/computer/src/code.rs`), and the settings of a project that could start commands are asked about before
+(`settings_in`). What it answers is outside content. Its questions are its own good will: one that does not ask, or whose files mislead it into a
+command the person had allowed "by itself", is not stopped. In the other direction, `bragnan acp` (`crates/terminal/src/acp.rs`) lets a code editor
+answer approvals: only for this time, and never a critical one, since an editor can be set to say yes by itself.
 
 ### Stolen platform token
 
@@ -1104,6 +1167,19 @@ address than the server's.
 
 **Residual:** whoever runs a way out sees the names of the sites and how much is exchanged. The person answers
 for what leaves by their home.
+
+### A demonstration that shows too much
+
+Someone shows how they do something (ADR-0215), and a password, a bank page or somebody else's message is on the screen.
+
+- The browser asks which window to share each time, and its own bar says so for as long as it lasts. The page of Bragnan ends it after ten minutes.
+- Before it starts, the page advises sharing one window and says what not to open.
+- The pictures stay in the page. The person sees each of them, takes out what they want, reads the message and sends it themselves. Closing the window
+  forgets everything.
+- What is read in the pictures is outside content: a page that was open cannot give orders, and the skill written from it waits for the person's review.
+- The feature is off until an administrator turns it on.
+
+**Residual:** a small detail that the person did not notice in a picture goes to the provider of their model. A model on their own server avoids it.
 
 ### Eavesdropping and voice
 

@@ -224,6 +224,8 @@
       "group_off": "This group is no longer connected: I stop answering here.",
       "group_unknown": "This group is not connected to your assistant. To connect it, send {here}",
       "group_taken": "This group is connected to someone else’s assistant.",
+      "group_space": "This group is tied to the shared space “{space}”: I answer its members here when they mention me or send me a command, with the files and the tasks of that space and nothing else. Everybody in this group can read my answers.",
+      "group_own": "This is about your own things: ask me in our private chat.",
       "help": "What I can send here",
       "unlink": "Unlink this chat",
       "can": "What you can send here:",
@@ -281,6 +283,9 @@
   ],
   "one_new": "1 new message",
   "many_new": "{n} new messages",
+  "reminder_one": "Still waiting: {title}",
+  "reminder_many": "{n} things wait for you",
+  "reminder_last": "This is the last reminder about it.",
   "subject_digest_intro": "What is new in {subject}:",
   "github_page_title": "Create the GitHub App",
   "github_page_body": "GitHub opens to show the app's name and permissions. Nothing is created until you confirm there.",
@@ -319,5 +324,18 @@
     "turns": "All its turns are used up. Open the goal to give it more.",
     "failed": "Something went wrong, so I stopped there. Open the goal to see what happened, or to have me go on.",
     "see": "Open its conversation to see the result."
+  },
+  "call": {
+    "guest": "AI notes for {name}",
+    "hello": "Hello. I am an AI that takes notes for {name}. I listen and never speak, and no sound is kept. If somebody here does not want it, tell {name} or remove me from the call.",
+    "voice": "Voice",
+    "written": "Written down by a machine from what was heard: words can be wrong, and nobody is named. The number is the time since the call was joined.",
+    "notes": "The call “{title}” is over, and what was said is in the attached file. Make me the notes: the main points, what was decided, what is left to do and by whom when it was said, and the questions left open. Say what is not clear rather than guess, and offer to add to my tasks what is left to me.",
+    "over": "The call is over, the notes are being made: {title}",
+    "silent": "Nothing was heard in the call: {title}",
+    "not_joined": "The call was not joined: {title}",
+    "see": "Open the calls to see why.",
+    "no_room": "No room for the words of the call: {title}",
+    "no_room_body": "Your files are full. Make some room, then keep the words from the calls."
   }
 }

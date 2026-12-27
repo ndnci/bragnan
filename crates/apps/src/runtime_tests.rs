@@ -610,7 +610,7 @@ async fn a_script_must_register_the_tools_its_manifest_declares() {
         .err()
         .unwrap()
         .to_string();
-    assert!(err.contains("no requests while the app is checked"), "{err}");
+    assert!(err.contains("no requests from here"), "{err}");
     let err = js_rt()
         .verify(&js_package("bragnan.tools(", &["forecast"]))
         .await

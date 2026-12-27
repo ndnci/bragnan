@@ -1,6 +1,6 @@
 {
   "name": "@bragnan/web",
-  "version": "0.19.0",
+  "version": "0.21.0",
   "private": true,
   "license": "Apache-2.0",
   "scripts": {
@@ -53,6 +53,7 @@
     "sigma": "^4.1.0",
     "temml": "0.14.1",
     "three": "0.187.0",
+    "yjs": "13.6.33",
     "zustand": "5.1.0"
   },
   "devDependencies": {

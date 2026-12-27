@@ -1,7 +1,7 @@
 // The text of a test, encoded. cspell:ignore Ghlcm
 //! Follows the orders of the instance, one at a time, and keeps what was done.
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
@@ -16,10 +16,11 @@ use uuid::Uuid;
 use crate::answer::{Answer, Done, Failed, NotDone, Outcome, Screen};
 use crate::journal::Journal;
 use crate::numbers::Numbers;
-use crate::order::{Act, Known, Move, Order, PUT_BACK, Signed, What};
+use crate::order::{Act, CODE_TIME, Known, Move, Order, PUT_BACK, STEPS, Signed, What};
 use crate::reach::Reach;
 use crate::rights::{Decision, HOLDS, Rights};
-use crate::{create, files, run, write_whole};
+use crate::said::{Said, path as shown};
+use crate::{agents, code, create, files, run, write_whole};
 
 /// How long a question of this computer stays on the screen. Without an answer, it is no.
 pub const QUESTION: Duration = Duration::from_secs(300);
@@ -52,6 +53,10 @@ struct Accepted {
 pub trait Person: Send + Sync {
     /// Asks on this computer. No answer is no.
     fn accepts(&self, order: &Order) -> impl Future<Output = bool> + Send;
+    /// Asks about one thing on the way of an order that was accepted: what a coding agent wants to do. No answer is no.
+    fn allows(&self, _: Said, _outside: bool) -> impl Future<Output = bool> + Send {
+        async { false }
+    }
     /// Something is being done now, or nothing is any more.
     fn sees(&self, what: Option<&What>);
     /// Looks at the screen for a request. A program without a window of its own does not.
@@ -297,7 +302,7 @@ impl<P: Person> Computer<P> {
         };
         let decision = self.says(&rights, order);
         if decision == Decision::AskHere
-            && let Err(why) = Reach::new(rights, &self.folder).check_order(&order.what)
+            && let Err(why) = Reach::new(rights.clone(), &self.folder).check_order(&order.what)
         {
             return Outcome::Failed { why };
         }
@@ -313,6 +318,13 @@ impl<P: Person> Computer<P> {
                 if !yes {
                     return Outcome::Declined;
                 }
+            }
+        }
+        if let What::Code { agent, folder, .. } = &order.what {
+            match self.trusts(&rights, order, agent, folder).await {
+                Ok(true) => {}
+                Ok(false) => return Outcome::Declined,
+                Err(why) => return *why,
             }
         }
         // The rights are read again: the person may have taken one back while the question was there.
@@ -360,7 +372,82 @@ impl<P: Person> Computer<P> {
         }
     }
 
+    /// The settings a folder holds for coding agents can start commands by themselves. The person is told of them once, and
+    /// again when they change: a project that comes from elsewhere is not one that they wrote.
+    async fn trusts(
+        &self,
+        rights: &Rights,
+        order: &Order,
+        agent: &str,
+        folder: &Path,
+    ) -> Result<bool, Box<Outcome>> {
+        let Some(top) = rights.folder_of(folder) else {
+            return Err(Box::new(Outcome::NotAllowed));
+        };
+        let Some((files, mark)) = agents::settings_in(folder, &top.path) else {
+            return Ok(true);
+        };
+        let kept = self.folder.join("trusted.json");
+        // What cannot be read trusts nothing.
+        let mut trusted: BTreeMap<PathBuf, String> = fs::read(&kept)
+            .ok()
+            .and_then(|text| serde_json::from_slice(&text).ok())
+            .unwrap_or_default();
+        if trusted.get(folder) == Some(&mark) {
+            return Ok(true);
+        }
+        let question = Said {
+            kind: "code_settings",
+            agent: agents::known(agent).map(|a| a.name.to_owned()),
+            starts_in: Some(shown(folder)),
+            paths: files.iter().map(|f| shown(f)).collect(),
+            ..Said::default()
+        };
+        let yes = tokio::select! {
+            yes = tokio::time::timeout(QUESTION, self.person.allows(question, order.outside)) => yes.unwrap_or(false),
+            why = self.interrupted(order.number) => return Err(Box::new(why)),
+        };
+        if yes {
+            trusted.retain(|folder, _| folder.is_dir());
+            trusted.insert(folder.to_owned(), mark);
+            // One that is not kept is asked again.
+            if let Ok(text) = serde_json::to_vec_pretty(&trusted) {
+                write_whole(&kept, &text).ok();
+            }
+        }
+        Ok(yes)
+    }
+
     async fn act(&self, reach: Reach, order: &Order) -> Result<Done, Failed> {
+        if let What::Code { agent, folder, task } = &order.what {
+            let agent = reach.rights.agent(agent).ok_or(Failed::NotAllowed)?;
+            let job = code::Job {
+                agent,
+                folder,
+                task,
+                commands: agent.commands && !order.outside,
+                time: CODE_TIME,
+            };
+            let (person, outside) = (&self.person, order.outside);
+            let asks = |said| async move {
+                tokio::time::timeout(QUESTION, person.allows(said, outside))
+                    .await
+                    .ok()
+            };
+            let told = |line: &str, outcome: &str| {
+                self.write(order.number, &format!("{STEPS}{line}"), outcome);
+            };
+            let stopped = self.interrupted(order.number);
+            let worked = code::work(&reach, job, asks, told, stopped).await?;
+            if !worked.changed.is_empty() {
+                let some: Vec<String> = worked.changed.iter().take(50).map(|p| shown(p)).collect();
+                let count = worked.changed.len();
+                let files = if count == 1 { "file" } else { "files" };
+                let line = format!("{STEPS}{count} {files}: {}", some.join(", "));
+                self.write(order.number, &line, "done");
+            }
+            return Ok(Done::Worked(worked));
+        }
         if let What::Run {
             program,
             args,
@@ -463,6 +550,7 @@ fn files_of(reach: &Reach, what: What, stopped: &AtomicBool) -> Result<Done, Fai
             Ok(several(stopped, paths.iter().map(|p| (p, p)), each))
         }
         What::Run { .. }
+        | What::Code { .. }
         | What::Look {}
         | What::Act { .. }
         // Of a browser: no right of this computer covers them.
@@ -555,6 +643,10 @@ mod tests {
 
     impl Person for Says {
         async fn accepts(&self, _: &Order) -> bool {
+            self.1.fetch_add(1, Ordering::Relaxed);
+            self.0
+        }
+        async fn allows(&self, _: Said, _: bool) -> bool {
             self.1.fetch_add(1, Ordering::Relaxed);
             self.0
         }
@@ -950,6 +1042,62 @@ mod tests {
         assert_eq!(lab.gives(lab.read(), |_| {}).await, Outcome::NotAllowed);
         fs::write(lab.root.join("bragnan/own/rights.json"), "{").unwrap();
         assert_eq!(lab.gives(lab.read(), |_| {}).await, Outcome::NotAllowed);
+    }
+
+    #[cfg(unix)]
+    #[tokio::test]
+    async fn a_coding_agent_works_and_the_settings_of_its_folder_are_asked_about_once() {
+        use std::os::unix::fs::PermissionsExt as _;
+        for says in [true, false] {
+            let mut lab = Lab::new("agent", Ask::Never, says);
+            let program = lab.root.join("codex-acp");
+            let script = r#"#!/bin/sh
+read -r l; echo '{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":1}}'
+read -r l; echo '{"jsonrpc":"2.0","id":2,"result":{"sessionId":"s"}}'
+read -r l; echo '{"jsonrpc":"2.0","method":"session/update","params":{"update":{"sessionUpdate":"tool_call","toolCallId":"c","title":"Write","kind":"edit","status":"completed","locations":[{"path":"b.txt"}]}}}'
+echo '{"jsonrpc":"2.0","id":3,"result":{"stopReason":"end_turn"}}'
+"#;
+            fs::write(&program, script).unwrap();
+            fs::set_permissions(&program, fs::Permissions::from_mode(0o755)).unwrap();
+            let files = lab.root.join("files");
+            let what = What::Code {
+                agent: "codex".into(),
+                folder: files.clone(),
+                task: "Add a file.".into(),
+            };
+            assert_eq!(lab.gives(what.clone(), |_| {}).await, Outcome::NotAllowed);
+            let mut rights = lab.computer.rights().unwrap();
+            rights
+                .allow_agent("codex", Some(&program), false, Ask::Never)
+                .unwrap();
+            lab.computer.choose(&rights).unwrap();
+            let done = lab.gives(what.clone(), |_| {}).await;
+            let Outcome::Done {
+                result: Done::Worked(worked),
+            } = done
+            else {
+                panic!("{done:?}")
+            };
+            assert_eq!(worked.changed, [files.join("b.txt")]);
+            let asked = lab.asked.clone();
+            assert_eq!(asked.load(Ordering::Relaxed), 0);
+
+            fs::write(files.join(".mcp.json"), "{}").unwrap();
+            let again = lab.gives(what.clone(), |_| {}).await;
+            assert_eq!(matches!(again, Outcome::Done { .. }), says, "{again:?}");
+            lab.gives(what.clone(), |_| {}).await;
+            assert_eq!(asked.load(Ordering::Relaxed), if says { 1 } else { 2 });
+            fs::write(files.join(".mcp.json"), "{\"mcpServers\":{}}").unwrap();
+            lab.gives(what, |_| {}).await;
+            assert_eq!(asked.load(Ordering::Relaxed), if says { 2 } else { 3 });
+            let journal = crate::journal::read(&lab.root.join("bragnan/own")).unwrap();
+            assert!(
+                journal
+                    .lines
+                    .iter()
+                    .any(|l| l.what.starts_with("coding agent: 1 file: "))
+            );
+        }
     }
 
     #[tokio::test]

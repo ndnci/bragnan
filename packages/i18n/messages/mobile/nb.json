@@ -377,6 +377,12 @@
       "silentInfo": "Bare i denne innboksen: ingen varsling på denne telefonen, chattene dine eller e-post.",
       "earlier": "Én time tidligere",
       "later": "Én time senere"
+    },
+    "again": {
+      "next": "Påminnelse {when}",
+      "stop": "Slutt å minne meg på",
+      "stopped": "Ingen flere påminnelser om dette.",
+      "start": "Påminn meg igjen"
     }
   },
   "tasks": {
@@ -406,6 +412,7 @@
     "size": "{size} · {date}",
     "edit": "Rediger",
     "editNamed": "Rediger {name}",
+    "notesNamed": "Kommentarer og lenker til {name}",
     "textOf": "Tekst for {name}",
     "saved": "Lagret som versjon {version}.",
     "notUtf8": "Denne filen er ikke skrevet i UTF-8: redigering her vil skade den.",
@@ -467,7 +474,9 @@
       "sphereHelp": "Sfæren er der eller ikke, alt etter oppsettet. Du kan fjerne den, eller ha en liten der det ikke er noen.",
       "previewHelp": "Mens Bragnan jobber, ser du hva den gjør: søker, skriver, sender… Telefonen din tegner det, ikke serveren.",
       "enlarge": "Se større"
-    }
+    },
+    "health": "Dine skritt, søvnen din, pulsen din, vekten din og treningsøktene dine, slik at assistenten din kan svare på spørsmål om dem.",
+    "healthOpen": "Åpne helsedata"
   },
   "filed": {
     "moved": "Dette handler om noe annet, så Bragnan arkiverte det under emnet ditt «{title}».",
@@ -565,5 +574,76 @@
     "openSettings": "Åpne innstillingene",
     "failed": "Denne telefonen kunne ikke gi det. Prøv igjen, eller ikke svar.",
     "unavailable": "Denne versjonen av appen kan ikke gjøre dette."
+  },
+  "health": {
+    "intro": "Denne telefonen kan sende til Bragnan hva helseappen sier om hver dag: skritt, søvn, puls, vekt og treningsøkter. Assistenten din svarer da på spørsmål som hvordan du sov denne uken. Det er ikke en lege: ved bekymring, oppsøk en.",
+    "send": "Send helsedataene mine",
+    "sendHint": "Til {host}, hver gang du åpner appen, maks én gang i timen.",
+    "noBuild": "Appen du bruker nå kan ikke lese helsedata. Appen fra en butikk, eller en du bygger selv, kan det.",
+    "missing": "Denne telefonen har ingen helseapp som Bragnan kan lese.",
+    "update": "Health Connect mangler på denne telefonen, eller er for gammel.",
+    "getIt": "Få Health Connect",
+    "refused": "Ingenting kan leses ennå. Slå det på igjen, og velg hva Bragnan kan lese.",
+    "nothing": "Det var ingenting å sende. Sjekk at klokken din eller treningsappen din skriver til Health Connect.",
+    "nothingIos": "Ingen data mottatt. I Helse-appen, åpne Deling, deretter Apper, og sjekk hva Bragnan kan lese.",
+    "sent": "Sendt {time}.",
+    "now": "Send nå",
+    "choose": "Velg hva Bragnan kan lese",
+    "privacyTitle": "Hva som forlater denne telefonen",
+    "privacy": "Én linje for hver dag, med summer og gjennomsnitt: aldri hver enkelt måling, hvor du løp, eller noe annet. Det går til din egen Bragnan og ingen andre steder. Første gang, de siste 30 dagene.",
+    "readers": "Der leses det kun av en modell på ditt eget nettverk. Du kan tillate nettbaserte modeller på nettet, i Min Bragnan. Det som kommer fra en iPhone sendes aldri til dem.",
+    "there": "Hva din Bragnan har",
+    "none": "Ingenting ennå.",
+    "deleteBody": "Det forlater din Bragnan for godt, og denne telefonen slutter å sende. Telefonen din beholder sine egne data."
+  },
+  "glance": {
+    "ask": "Spør Bragnan",
+    "askAbout": "Skriv, ta et bilde eller snakk: appen åpner der.",
+    "talk": "Snakk",
+    "picture": "Bilde",
+    "today": "I dag",
+    "todayAbout": "Det som venter deg og dagens oppgaver, slik appen sist så dem.",
+    "waiting": "Venter på deg",
+    "tasks": "Dagens oppgaver",
+    "seen": "Per {time}",
+    "empty": "Åpne Bragnan én gang for å fylle inn dette."
+  },
+  "watch": {
+    "ask": "Spør Bragnan",
+    "askNext": "Fortsett",
+    "newSubject": "Nytt emne",
+    "working": "Jobber med det",
+    "onPhone": "Den trenger deg: svar på telefonen din.",
+    "later": "Det tar en stund. Se her igjen senere, eller på telefonen din.",
+    "listen": "Les høyt",
+    "stop": "Stopp",
+    "offline": "Din Bragnan kan ikke nås.",
+    "failed": "Det fungerte ikke. Spør igjen.",
+    "connect": "Åpne Bragnan på iPhone, gå til innstillingene, og koble til klokken din.",
+    "connecting": "Kobler til",
+    "connectFailed": "Det fungerte ikke. Start på nytt på iPhone."
+  },
+  "outside": {
+    "title": "Widgets og klokke",
+    "about": "Spør Bragnan fra startskjermen, og se hva som venter deg uten å åpne appen.",
+    "open": "Åpne Widgets og klokke",
+    "off": "Administratoren din har slått dette av.",
+    "noBuild": "Appen du bruker nå har ingen widgets. Appen fra en butikk, eller en du bygger selv, har det.",
+    "add": "Legg til en widget",
+    "addAndroid": "Hold fingeren på et tomt sted på startskjermen, trykk Widgets, og søk etter Bragnan.",
+    "addIos": "Hold fingeren på et tomt sted på startskjermen, trykk Rediger, deretter Legg til widget, og søk etter Bragnan. Låseskjermen tar dem også.",
+    "names": "Vis titlene på oppgavene mine",
+    "namesHint": "Alle som ser startskjermen din kan lese dem. Uten dette viser widgets bare tall. Låseskjermen viser aldri en tittel.",
+    "privacy": "Widgets spør ikke din Bragnan om noe: de viser hva appen så sist den var åpen, og sier når.",
+    "watch": "Apple Watch",
+    "watchAbout": "Spør med stemmen fra håndleddet, les så svaret eller hør på det. Klokken snakker med din Bragnan av seg selv, selv uten telefonen din.",
+    "experimental": "Eksperimentell",
+    "watchNone": "Ingen klokke er paret med denne iPhone.",
+    "watchNoApp": "Bragnan er ikke på klokken din ennå. Legg den til fra Klokke-appen på iPhone.",
+    "connect": "Koble til klokken min",
+    "connecting": "Åpne Bragnan på klokken og hold den foran deg.",
+    "connected": "Klokken din er tilkoblet.",
+    "late": "Klokken din svarte ikke i tide. Åpne Bragnan på den, og prøv igjen.",
+    "devices": "Den er i enhetslisten din på nettet, hvor du kan logge den ut."
   }
 }

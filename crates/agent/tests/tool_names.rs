@@ -2,16 +2,30 @@
 //! English one must say what the tool's own title says, for every tool an agent can have.
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 
-use std::{collections::BTreeMap, sync::Arc};
+use std::{collections::BTreeMap, path::Path, sync::Arc};
 
 use bragnan_agent::{
     app_build::Builder,
+    recordings::{Measured, Sound, Unheard},
     tools::{Registry, app_drafts::AppAuthoring, browser::BrowserAccess},
 };
 use bragnan_core::redact::Secret;
+use bragnan_providers::BoxFuture;
 
 mod common;
 use common::env;
+
+/// Nothing is listened to here.
+struct Silence;
+
+impl Sound for Silence {
+    fn measure<'a>(&'a self, _: &'a Path) -> BoxFuture<'a, Result<Measured, Unheard>> {
+        Box::pin(async { Err(Unheard::Silent) })
+    }
+    fn cut<'a>(&'a self, _: &'a Path, _: f64, _: f64) -> BoxFuture<'a, Result<Vec<u8>, Unheard>> {
+        Box::pin(async { Err(Unheard::Silent) })
+    }
+}
 
 /// Every tool there is, whatever an instance has installed.
 fn every_tool() -> Registry {
@@ -82,6 +96,14 @@ fn every_tool() -> Registry {
             }),
             "https://bragnan.example",
         ))
+        .with_calls(Some(bragnan_agent::tools::meetings::Access {
+            client: sandbox.clone(),
+            ears: bragnan_agent::recordings::Ears::new(
+                Arc::new(Silence),
+                None,
+                bragnan_core::config::Mode::Production,
+            ),
+        }))
         .with_mail(Default::default())
         .with_old_server(&bragnan_agent::imports::remote::Access {
             stores: stores.clone(),
@@ -209,12 +231,13 @@ async fn every_tool_that_acts_needs_a_capability() {
 }
 
 /// Their own settings (those of the instance are checked one by one), asking for a feature, proposing a
-/// setting (nothing changes before a click, which is checked), the steps and progress of the request, and
+/// setting (nothing changes before a click, which is checked), the steps and progress of the request, leaving a call, and
 /// speaking to the person's other requests, which may do nothing that this one may not (ADR-0173).
 const NEEDS_NOTHING: &[&str] = &[
     "change_instance_setting",
     "change_setting",
     "hand_over",
+    "leave_call",
     "propose_setting",
     "request_feature",
     "share_progress",
@@ -235,10 +258,12 @@ async fn what_every_critical_tool_puts_at_stake_was_decided() {
         ("change_instance_setting", Stake::Person),
         ("computer_act", Stake::Person),
         ("computer_change", Stake::Person),
+        ("computer_code", Stake::Person),
         ("computer_files", Stake::Person),
         ("computer_look", Stake::Person),
         ("computer_run", Stake::Person),
         ("drive_delete", Stake::Erase),
+        ("join_call", Stake::Person),
         ("my_browser_act", Stake::Person),
         ("my_browser_read", Stake::Person),
         ("old_server_change", Stake::Person),

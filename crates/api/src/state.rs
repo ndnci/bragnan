@@ -59,6 +59,8 @@ pub struct AppState {
     pub oauth: bragnan_oauth::Clients,
     /// Calendar services (ADR-0071): where Google and Graph are, and private CalDAV origins.
     pub calendar: bragnan_calendar::Settings,
+    /// Bank accounts (ADR-0216): where their services are.
+    pub bank: bragnan_bank::Settings,
     /// GitHub (ADR-0078): where it is, and this instance's public address.
     pub github: bragnan_github::Settings,
     /// The code sandbox, when configured (MCP servers that run as a program are checked there).
@@ -114,6 +116,7 @@ impl AppState {
             outgoing: set.outgoing,
             oauth: set.oauth,
             calendar: set.calendar,
+            bank: bragnan_bank::Settings::from_config(&cfg),
             drives: set.drives,
             oidc: set.oidc,
             saml: set.saml,
@@ -160,6 +163,7 @@ impl AppState {
             outgoing: set.outgoing,
             oauth: set.oauth,
             calendar: set.calendar,
+            bank: bragnan_bank::Settings::from_config(&cfg),
             drives: set.drives,
             oidc: set.oidc,
             saml: set.saml,
@@ -251,6 +255,7 @@ impl Configured {
                 .with_mcp_servers(bragnan_agent::tools::mcp::McpAccess {
                     private_origins: std::sync::Arc::new(cfg.mcp_private.clone()),
                     oauth: oauth.clone(),
+                    agents: cfg.features.has(bragnan_mcp::a2a::FEATURE),
                     ..Default::default()
                 })
                 .with_github(bragnan_github::Settings::from_config(cfg))

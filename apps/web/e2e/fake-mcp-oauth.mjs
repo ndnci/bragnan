@@ -6,7 +6,8 @@
 // consent page asks for nothing but a click. The MCP side answers initialize, tools/list and one
 // read-only tool. At /tables it is another server, of the revision without a handshake and without a
 // sign-in, which asks the person something before it books (ADR-0164) and shows the plan of the room in a
-// page of its own, fake-mcp-plan.html (ADR-0165). Never use it outside tests.
+// page of its own, fake-mcp-plan.html (ADR-0165). At /planner it is an agent that speaks A2A 1.0 (ADR-0214). Never use
+// it outside tests.
 import { createHash, randomBytes } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { createServer } from "node:http";
@@ -248,8 +249,36 @@ function tables(req, res, msg) {
   });
 }
 
+/** An agent outside Bragnan: it answers each message at once. */
+function planner(res, msg) {
+  const text = msg.params?.message?.parts?.[0]?.text ?? "";
+  const task = {
+    id: "task-1",
+    contextId: "trip-1",
+    status: { state: "TASK_STATE_COMPLETED" },
+    artifacts: [{ artifactId: "a1", parts: [{ text: `By train, 2 h 04. You asked: ${text}` }] }],
+  };
+  return msg.method === "SendMessage"
+    ? json(res, 200, { jsonrpc: "2.0", id: msg.id, result: { task } })
+    : json(res, 200, { jsonrpc: "2.0", id: msg.id, error: { code: -32601, message: "Method not found" } });
+}
+
+const CARD = {
+  name: "Route planner",
+  description: "Plans trips by train and by road.",
+  version: "2.1",
+  supportedInterfaces: [{ url: `${base}/planner`, protocolBinding: "JSONRPC", protocolVersion: "1.0" }],
+  capabilities: { streaming: false },
+  defaultInputModes: ["text/plain"],
+  defaultOutputModes: ["text/plain"],
+  skills: [{ id: "routes", name: "Routes", description: "By train or by road", tags: ["travel"] }],
+};
+
 createServer(async (req, res) => {
   const url = new URL(req.url ?? "/", base);
+  if (url.pathname === "/planner/agent-card.json") return json(res, 200, CARD);
+  if (url.pathname === "/planner" && req.method === "POST")
+    return planner(res, JSON.parse(await readText(req)));
   if (url.pathname === "/tables" && req.method === "POST")
     return tables(req, res, JSON.parse(await readText(req)));
   if (url.pathname === "/mcp") {

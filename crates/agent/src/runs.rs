@@ -17,6 +17,7 @@ use time::OffsetDateTime;
 use uuid::Uuid;
 
 use crate::events;
+use crate::group_space::InSpace;
 use crate::model_choice::{self, ChosenBy, Refusal};
 use crate::private::Private;
 use crate::protocol::{EventType, RunStatus};
@@ -90,6 +91,8 @@ pub struct Run {
     pub parent_step_id: Option<Uuid>,
     /// How its conversation is private (`with_memory`, `blank`), if it is.
     pub private: Option<String>,
+    /// The shared space its conversation is about, in a group of a chat app (ADR-0221).
+    pub space_id: Option<Uuid>,
     /// The version of the conversation it was asked in (ADR-0199); none for the first one.
     pub branch_id: Option<Uuid>,
     /// Its answer is compared with those of other models to the same message (ADR-0200).
@@ -167,6 +170,7 @@ const RUN_COLUMNS: &str = "id, workspace_id, agent_id, conversation_id, input_me
          AS spent_micros,
      time_limit_min, research, research_reason, thinking, thinking_unheard, rounds, went_on, worked_ms, conclude, parent_step_id,
      (SELECT v.private FROM conversations v WHERE v.id = runs.conversation_id) AS private,
+     (SELECT v.space_id FROM conversations v WHERE v.id = runs.conversation_id) AS space_id,
      purpose, branch_id, compared, interprets, urgent, gives_way_to,
      (SELECT left(m.content, 120) FROM runs u JOIN messages m ON m.id = u.input_message_id
       WHERE u.id = runs.gives_way_to AND NOT m.ephemeral) AS gives_way_to_request,
@@ -256,6 +260,9 @@ pub struct StartRun {
     pub time_limit_min: Option<i32>,
     /// A private request (ADR-0118). What follows in its conversation is private too.
     pub private: Option<Private>,
+    /// Written in a group tied to a shared space (ADR-0221): private without memory, with the files and tasks of that
+    /// space. What follows in its conversation is about it too.
+    pub space: Option<InSpace>,
     /// An earlier message asked again in other words: it opens another version of the conversation (ADR-0199).
     pub edits: Option<Uuid>,
     /// With `edits`: this request is whole. No file, deep research, thinking, budget or time of that message is added.
@@ -416,8 +423,8 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
     let existing = match (input.conversation_id, input.new_topic) {
         (_, true) => None,
         (Some(id), false) => {
-            let (id, imported, private): (Uuid, bool, Option<String>) = sqlx::query_as(
-                "SELECT id, imported_from IS NOT NULL, private FROM conversations
+            let (id, imported, private, space): (Uuid, bool, Option<String>, Option<Uuid>) = sqlx::query_as(
+                "SELECT id, imported_from IS NOT NULL, private, space_id FROM conversations
                  WHERE id = $1 AND archived_at IS NULL AND forget_at IS NULL",
             )
             .bind(id)
@@ -434,11 +441,17 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
             }
             let private = private.as_deref().and_then(Private::parse);
             // Private in another way than the conversation on screen: one of its own.
-            (input.private.is_none() || input.private == private).then_some((id, private))
+            let same = input.private.is_none() || input.private == private;
+            // A group tied to a space since, or to another one: what was said before stays apart.
+            let same_space = input.space.is_none_or(|s| space == Some(s.space));
+            (same && same_space).then_some((id, private))
         }
         (None, false) => None,
     };
-    let private = existing.map_or(input.private, |(_, private)| private);
+    let private = existing.map_or(
+        input.space.map_or(input.private, |_| Some(Private::Blank)),
+        |(_, p)| p,
+    );
     let moving = match existing {
         _ if input.moving.is_some() => true,
         Some((id, None)) => crate::moving::goes_on(&mut tx, id).await?,
@@ -479,8 +492,9 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
         None => {
             let id = new_id();
             sqlx::query(
-                "INSERT INTO conversations (id, tenant_id, workspace_id, user_id, agent_id, title, private, automation_id)
-                 VALUES ($1, $2, $3, $4, $5, $6, $7, $8)",
+                "INSERT INTO conversations (id, tenant_id, workspace_id, user_id, agent_id, title, private, automation_id,
+                                            space_id, place_id)
+                 VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)",
             )
             .bind(id)
             .bind(scope.tenant_id)
@@ -490,6 +504,8 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
             .bind(input.handed.as_ref().map_or_else(|| title_from(text), |h| title_from(&h.title)))
             .bind(private.map(Private::as_str))
             .bind(input.about_automation)
+            .bind(input.space.map(|s| s.space))
+            .bind(input.space.map(|s| s.place))
             .execute(&mut *tx)
             .await
             .map_err(db_err)?;

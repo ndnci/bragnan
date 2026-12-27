@@ -129,7 +129,7 @@
     "open": "Bu bilgisayar",
     "title": "Bragnan'ın bu bilgisayarda yapabilecekleri",
     "back": "Geri",
-    "intro": "{host} adresindeki asistanınız, yalnızca aşağıda seçtiklerinizi yapmak üzere dosyaları açabilir, programları başlatabilir, ekranınızı görebilir ve farenizle klavyenizi kullanabilir. Bu seçimi Bragnan'ınızdan hiç kimse değiştiremez.",
+    "intro": "Asistanınız {host} üzerinde dosyaları açabilir, programları başlatabilir, bir kodlama ajanına iş verebilir, ekranınızı görebilir ve farenizi ve klavyenizi burada kullanabilir, yalnızca aşağıda seçtikleriniz. Hiç kimse bu seçimi Bragnan'ınızdan değiştiremez.",
     "careful": "O Bragnan'ın kontrolünü ele geçiren, izin verdiğiniz şeyleri sorulmadan burada yapabilir. Yalnızca ihtiyacınız olana izin verin.",
     "on": "Bu bilgisayarda çalışmasına izin verin",
     "off": "Kapatın",
@@ -188,7 +188,9 @@
       "stop": "Her şeyi durdurdunuz",
       "start": "Bragnan'ın tekrar çalışmasına izin verdiniz",
       "other": "Bir emir",
-      "act": "Fare ve klavye"
+      "act": "Fare ve klavye",
+      "code": "Bir kodlama aracısına iş ver",
+      "step": "Bir kodlama aracısının istediği"
     },
     "acts": {
       "press": "“{name}” öğesine basma",
@@ -204,14 +206,21 @@
       "begins": "başlatıldı",
       "failed": "çalışmadı",
       "refused": "reddedildi",
-      "stopped": "durduruldu"
+      "stopped": "durduruldu",
+      "allowed": "izin verildi"
     },
     "hands": "Fare ve klavye",
     "handsHelp": "Önünüzdeki pencerede düğmelere basar, alanları doldurur ve kaydırma yapar, sizin istediğiniz için. Her zaman sorulur: evetiniz bir istek için geçerlidir, en fazla {minutes} dakika. Fareyi hareket ettirdiğinizde durur. Asla bir parola alanına yazmaz ve parola yöneticilerinden, terminallerden, sisteminizin sorularından ve Bragnan'ın kendisinden uzak durur.",
     "handsFirst": "Önce ekrana izin verin: yalnızca gördüklerini kullanır.",
     "handsHere": "Ekran için soru bu bilgisayarda sorulur. Bunun için de öyle: her adım ekranı gösterir.",
     "handsMac": "Henüz macOS'ta değil: macOS, imzalanmamış bir uygulamanın her güncellemesinde bu izni unutur.",
-    "handsWayland": "Bu sistemde deneme aşamasında: yalnızca programların ekran okuyuculara sunduğu şeylere basar ve doldurur. Fareyi hareket ettiremez veya serbestçe yazamaz. Diğer pencereler, Bragnan'ın bilgisayarınızı kullandığını söyleyen bandın üzerinde olabilir: saatin yanındaki simge onu her zaman durdurur."
+    "handsWayland": "Bu sistemde deneme aşamasında: yalnızca programların ekran okuyuculara sunduğu şeylere basar ve doldurur. Fareyi hareket ettiremez veya serbestçe yazamaz. Diğer pencereler, Bragnan'ın bilgisayarınızı kullandığını söyleyen bandın üzerinde olabilir: saatin yanındaki simge onu her zaman durdurur.",
+    "agents": "Kodlama aracıları",
+    "agentsHelp": "Asistanınız, bu bilgisayara kurduğunuz ve oturum açtığınız bir kodlama aracısına iş verebilir. Bragnan'ın okuyup değiştirebileceği klasörlerin üzerinde, yapımcısındaki kendi hesabınızda çalışır ve yapımcı kullandıklarını sayar.",
+    "noAgent": "Burada hiçbiri bulunamadı. Bragnan şunlara iş verebilir: {known}.",
+    "agentsHeld": "Bir kodlama ajanı bu bilgisayarda sizinle aynı haklara sahiptir: Bragnan, sorduğu soruları iletir ve sormayan bir soruyu alıkoyamaz.",
+    "commandsAsked": "Her komuttan önce sor",
+    "commandsAlone": "Komutları kendi başına başlat"
   },
   "ask": {
     "title": "{host} bu bilgisayarda bir şey yapmak istiyor",
@@ -247,7 +256,18 @@
       "type": "Önce, bunu yazar",
       "keys": "Önce, bu tuşlara basar",
       "scroll": "Önce, kaydırma yapar"
-    }
+    },
+    "code": "Bu işi {agent}'a ver",
+    "codeHelp": "{agent} bu klasörde kendi başına çalışır. Ondan çıkan her şeyden önce size tekrar sorulur.",
+    "code_settings": "Bu projenin ayarlarına güven: {agent} onları takip eder ve bu ayarlar kendi başlarına komut başlatabilir. Önce onlara bak.",
+    "step_run": "{agent} bir komut başlatmak istiyor",
+    "step_change": "{agent} klasörünün dışındaki dosyaları değiştirmek istiyor",
+    "step_read": "{agent} klasörünün dışını okumak istiyor",
+    "step_fetch": "{agent} bir adres açmak istiyor",
+    "step_other": "{agent} bununla devam etmek istiyor",
+    "task": "İş",
+    "command": "Komut",
+    "itsWords": "Onun hakkında söyledikleri"
   },
   "hands": {
     "using": "Bragnan farenizi ve klavyenizi kullanıyor",
