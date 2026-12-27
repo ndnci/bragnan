@@ -323,6 +323,24 @@ test("stopped before its end: the answers it offers, or going on from there", as
   await expect(ways.getByRole("button")).toHaveText(["Continue"]);
 });
 
+test("at a limit it says so beside the small sphere, and leads to the ways on", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 740 });
+  const long = Array.from({ length: 40 }, (_, i) => `Paragraph ${i + 1} of what I found.`).join("\n\n");
+  await ask(page, [
+    ...started,
+    answer(long),
+    ["run.choices", { reason: "max_steps", choices: [], limit: true }],
+    ["run.status", { status: "paused", limit: "max_steps" }],
+  ]);
+  await expect(says(page)).toContainText("A limit was reached");
+  await expect(says(page)).toHaveAttribute("data-tone", "warn");
+  await says(page).getByRole("button", { name: "See" }).click();
+  const ways = page.getByRole("group", { name: "A limit was reached" });
+  await expect(ways).toBeFocused();
+  await expect(ways.getByRole("button", { name: "Give it more" })).toBeInViewport({ ratio: 1 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+});
+
 test("on a phone the sphere speaks in the page while it works, and three steps fit", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 740 });
   await ask(page, [...started, plan(many(5), 2), action("1", "web_search", "Search the web")]);
@@ -622,4 +640,140 @@ test("an answer takes the whole window, at its own address", async ({ page }) =>
   await expect(full).toHaveCount(0);
   await expect(page).toHaveURL(/\/requests\/[0-9a-f-]{36}\/?$/);
   await expect(page.getByTestId("answer-card")).toBeVisible();
+});
+
+test("a long message is read in full from its bubble, and from its menu", async ({ page }) => {
+  const request = Array.from({ length: 12 }, () => "Rename the channels, keep what is pinned.").join(" ");
+  await ask(page, [...started, answer("Done."), succeeded], undefined, request);
+  const asked = page.getByRole("region", { name: "Your request" });
+  await expect(asked.getByTestId("agent-reply")).toBeVisible();
+  await asked.getByRole("button", { name: request }).click();
+  const whole = page.getByRole("dialog", { name: "Your request" });
+  await expect(whole.getByText(request)).toBeVisible();
+  await expect(whole.getByRole("button", { name: "Copy your request" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(whole).toHaveCount(0);
+  await asked.getByRole("button", { name: "Options for this message" }).click();
+  await page.getByRole("menuitem", { name: "See the whole message" }).click();
+  await expect(whole.getByText(request)).toBeVisible();
+});
+
+test("a short message has no window of its own", async ({ page }) => {
+  await ask(page, [...started, answer("Done."), succeeded]);
+  const asked = page.getByRole("region", { name: "Your request" });
+  await expect(asked.getByTestId("agent-reply")).toBeVisible();
+  await asked.getByRole("button", { name: "Options for this message" }).click();
+  await expect(page.getByRole("menuitem", { name: "Delete" })).toBeVisible();
+  await expect(page.getByRole("menuitem", { name: "See the whole message" })).toHaveCount(0);
+});
+
+for (const [way, size] of [
+  ["from left to right", { width: 1280, height: 800 }],
+  ["from top to bottom on a phone", { width: 390, height: 844 }],
+] as const)
+  test(`the map of a request goes ${way}, on steps one can read`, async ({ page }) => {
+    await page.setViewportSize(size);
+    await open(page);
+    await page.goto("./activity/");
+    const map = page.getByRole("group", { name: "Map of the run's steps" });
+    if (size.width < 500) await page.getByRole("list", { name: "Runs" }).getByRole("button").first().click();
+    const steps = map.locator(".react-flow__node");
+    await expect(steps.nth(1)).toBeVisible();
+    const [first, second] = [(await steps.nth(0).boundingBox())!, (await steps.nth(1).boundingBox())!];
+    // Its real size, or nearly: a map that shrinks to show everything cannot be read.
+    expect(first.width).toBeGreaterThan(160);
+    if (size.width < 500) expect(second.y).toBeGreaterThan(first.y + first.height - 1);
+    else expect(second.x).toBeGreaterThan(first.x + first.width - 1);
+  });
+
+/** An action of a service the person connected, which says nothing of what it does: critical, and allowed for longer all the same. */
+const ofService = (always: boolean): Event => [
+  "approval.requested",
+  {
+    approval_id: "a2",
+    tool: "mcp_launches_change",
+    title: "Product Hunt: Change a launch",
+    risk: "critical",
+    summary: "Product Hunt: Change a launch",
+    shown: [{ name: "tagline", text: "A personal AI that runs on your own machine" }],
+    can_remember: true,
+    service: { name: "Product Hunt", always },
+    reason: null,
+    expires_at: 4_000_000_000,
+  },
+];
+
+test("an action of a connected service can be allowed for longer, by itself or with all of that service", async ({
+  page,
+}) => {
+  await ask(page, [...started, ofService(true), ["run.status", { status: "waiting_user" }]]);
+  const card = page.getByTestId("approval-card");
+  await expect(card).toContainText("Allow: Product Hunt: Change a launch?");
+  await expect(card).not.toContainText("every time");
+  await card.getByRole("button", { name: "For longer" }).click();
+  const longer = page.getByTestId("approval-longer");
+  const action = longer.getByRole("group", { name: /^Every time it wants to do this: Product Hunt: Change/ });
+  await expect(action.getByRole("menuitem")).toHaveText([/^Until this request/, /^For an hour/, /^Always/]);
+  const all = longer.getByRole("group", { name: "Everything with Product Hunt" });
+  await expect(all).toContainText("Every action of Product Hunt, even one that cannot be undone.");
+  await expect(all.getByRole("menuitem")).toHaveText([
+    /^Until this request ends/,
+    /^For an hour/,
+    /^Always.*except those it says destroy something/,
+  ]);
+  // None of it is past the edge of the window.
+  const box = (await longer.boundingBox())!;
+  expect(box.y + box.height).toBeLessThanOrEqual(page.viewportSize()!.height);
+});
+
+test("everything of a service is not allowed for good from an action that destroys something", async ({
+  page,
+}) => {
+  await ask(page, [...started, ofService(false), ["run.status", { status: "waiting_user" }]]);
+  await page.getByTestId("approval-card").getByRole("button", { name: "For longer" }).click();
+  const always = page.getByTestId("approval-longer").getByRole("menuitem", { name: /^Always/ });
+  await expect(always.first()).toBeEnabled();
+  await expect(always.last()).toBeDisabled();
+  await expect(always.last()).toContainText("the service says that this action destroys something");
+});
+
+/** Three changes at one service, each with a screen of its own (ADR-0165). */
+const withScreens: Event[] = [
+  ...started,
+  ...["Read a launch", "Change a launch", "Change a launch"].flatMap((name, i): Event[] => [
+    action(`s${i}`, "mcp_launches_change", `Product Hunt: ${name}`),
+    [
+      "step.updated",
+      { step_id: `s${i}`, status: "succeeded", subject: { kind: "mcp_screen", id: `screen-${i}` } },
+    ],
+  ]),
+  answer("The page is ready for January 6."),
+  succeeded,
+];
+
+test.describe("on a phone", () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+  test("the screens of a service are one folded line, those before it put away", async ({ page }) => {
+    await ask(page, withScreens);
+    const screens = page.getByTestId("server-screens");
+    const line = screens.getByRole("button", { name: /^Product Hunt: / });
+    await expect(line).toHaveCount(1);
+    await expect(line).toHaveAttribute("aria-expanded", "false");
+    await expect(line).toContainText("This service also shows its result in a screen of its own.");
+    await expect(screens.locator("iframe")).toHaveCount(0);
+    await screens.getByRole("button", { name: "Earlier screens (2)" }).click();
+    await expect(line).toHaveCount(3);
+    await line.last().click();
+    await expect(line.last()).toHaveAttribute("aria-expanded", "true");
+  });
+});
+
+test("on a wide screen, only the last screen of a service is open", async ({ page }) => {
+  await ask(page, withScreens);
+  const line = page.getByTestId("server-screens").getByRole("button", { name: /^Product Hunt: / });
+  await expect(line).toHaveCount(1);
+  await expect(line).toHaveAttribute("aria-expanded", "true");
+  // The page under the answer does not push its words out of sight.
+  await page.waitForTimeout(1200);
+  await expect(page.getByTestId("agent-reply")).toBeInViewport({ ratio: 1 });
 });

@@ -1,6 +1,6 @@
 "use client";
 
-import { Alert } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import { IconLock } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { can, type Capability, useRoleName } from "@/lib/access";

@@ -784,3 +784,31 @@ export function keepable(v) {
 export function versionOf(agent) {
   return (/(?:Lightpanda|HeadlessChrome|Chrome)\/([\d.]+)/.exec(agent)?.[1] ?? "").replace(/(\.0)+$/, "");
 }
+
+/** How many times an address is asked again because of the page that failed before it. */
+const PAST_ERRORS = 2;
+/** Milliseconds before the first of those, four times as many before the next. */
+const PAST_ERRORS_PAUSE = 250;
+
+/** What Playwright says when an error page, or the same address once more, takes the place of what is opened. */
+const OVERTAKEN = /Navigation to "([^"]*)" is interrupted by another navigation to "(?:chrome-error:|\1")/;
+
+/**
+ * Opens an address, also right after one that failed: the error page the browser shows for the first may still be on its
+ * way, and takes the place of the second. So does the browser's own second try at the same address. Only that is tried
+ * again, a few times, once what took its place had time to end: asked at once, it would be overtaken again.
+ * @template T
+ * @param {() => Promise<T>} open
+ * @param {number} [pause]
+ * @returns {Promise<T>}
+ */
+export async function pastTheErrorPage(open, pause = PAST_ERRORS_PAUSE) {
+  for (let left = PAST_ERRORS; ; left--, pause *= 4) {
+    try {
+      return await open();
+    } catch (e) {
+      if (left === 0 || !OVERTAKEN.test(String(e))) throw e;
+      await new Promise((r) => setTimeout(r, pause));
+    }
+  }
+}

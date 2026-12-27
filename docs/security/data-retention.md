@@ -17,6 +17,11 @@ deletes rows older than a fixed age. The retention periods are constants in
 | API tokens, once revoked or expired | 30 days after revocation or expiry | Only a hash of the token is stored. |
 | Bootstrap tokens | Until used, or 1 day after expiry | Single use. |
 | What fills the disk of the server (`server_disk_readings`) | 90 days, one reading a day; deleted by the reading itself | Sizes only: no name of a file nor of a person. |
+| Documents from a folder kept in the memory (`memory_folders`, `memory_folder_files`) | Until a day after their file left the folder, or until the person forgets them | When the person removes the folder, they say whether its documents stay. The list of its files goes with it, and with the drive. |
+| What the weekly look over the memory proposes (`memory_tidy`, `memory_tidy_seen`) | Until 180 days after the answer | Deleted with any of the memories it is about. The memories put together stay behind the one that took their place, and are forgotten with it. |
+| Address books (`contact_accounts`, `contacts`) | Until the person removes the address book, or until a contact leaves it at the service | A copy for the person alone, without photos nor notes. App passwords are encrypted. |
+| Changes proposed for automations (`automation_proposals`) | Until their automation is deleted | What would change, before and after, why, and the person's answer. |
+| Goals (`goals`, `goal_turns`) | Until the person deletes them, or deletes their conversation | What is to be reached, how many turns were used, and what each check said. The turns themselves are requests of the conversation. |
 | Finished background jobs (`succeeded`, `cancelled`) | 14 days | Failed and dead jobs stay until an administrator retries or removes them, so errors stay visible. |
 | Budget holds left by interrupted runs | Until they expire | A hold never blocks spending for longer than its expiry. |
 | Requests, with their messages, steps, events, approvals and notifications | Until the person deletes them (ADR-0119): at once, for good | From the menu of a message, the terminal or the assistant, which shows the list and asks. Files and tasks made, memories and what it cost stay. A backup made before holds them until it is removed. |
@@ -29,6 +34,7 @@ deletes rows older than a fixed age. The retention periods are constants in
 | Linked chats (every chat app) | Until the person unlinks (in the app or with `/unlink`) or is deleted | The chat ID, the name the app shows and the time of the last message; no message content. Linking and unlinking are audited. |
 | Notification destinations (ntfy, Gotify, Pushover, webhooks) | Until the person stops them or is deleted | The topic, token, key or address (with its signing secret) the person gave, sealed with the instance's key, and the few characters shown to them. |
 | Chat link codes | One day after they expire | Only a hash of the code. |
+| Files sent in a chat, before their request starts | A few seconds; one day when the worker could not finish | The words, and where the app has each file; never its content. Pictures and files are then in Files, until the person deletes them; the recording of a voice message is not kept, only its words, like a typed message. |
 | Chat updates already handled | 7 days | App and update ID only, to handle retries once. |
 | MCP servers | Until the person removes them or is deleted | Name, address or program and arguments, the accepted and pending tool definitions, the last check's status; the token or the program's variables are sealed (only the variables' names in clear). Adding, changes and removal are audited. A program's sandbox container is removed after each call. |
 | OAuth connections | Until the person disconnects them, removes what uses them or is deleted | Service, account name, endpoints, scopes asked and granted, status and times; access and refresh tokens are sealed. Adding, renewal and removal are audited; tokens are revoked at the service on removal when it offers revocation. |
@@ -56,6 +62,7 @@ deletes rows older than a fixed age. The retention periods are constants in
 | Voice models on the voice service | Until an administrator removes them | Catalog files only (speech-to-text models and voices), checked against their SHA-256; installing and removing are audited. |
 | Share links | Until their file is deleted | Expired and revoked links stop working at once; only a hash of the token is stored. |
 | Links to answers, each with its copy of what it shows (`answer_links`) | Until they are stopped or expire (90 days at most), the request is deleted, or the account is deactivated | A request that is deleted leaves the copy of its whole conversation too. One that expired opens nothing at once and is deleted by the daily purge. Only a hash of the token is stored, and how many times it was opened, never by whom. |
+| Pages of apps on the web, each with its copy (`public_apps`) | Until they are taken off, or the app is uninstalled | Nothing opens while the feature is off, the account is deactivated or its role may not share by link. The password is stored as an Argon2id hash. How many times a page was opened is counted, never by whom. |
 | Instance keys (URL signing) | For the life of the instance | Sealed by the vault, re-wrapped on key rotation. |
 
 ## Kept until you delete them
@@ -91,6 +98,9 @@ other material. If you add the statement back yourself, the tombstone is cleared
   action names, never secrets or message content.
 - **Backups.** Your backups follow your own backup policy. Data you forget in Bragnan stays in older
   backups until those backups expire.
+
+- **Traces**, when an administrator [sends them to a tracking tool](../operations/traces.md). That tool keeps them for as long as it is set to: no words, but
+  when each request ran, with which tools and models. Deleting a request here does not delete its trace there.
 
 ## Secrets
 

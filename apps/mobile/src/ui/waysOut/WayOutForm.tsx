@@ -97,7 +97,7 @@ export function WayOutForm({
     const f = fields.find((x) => x.field === field);
     if (!f) return null;
     const code = WRONG.find((w) => w === f.code) ?? "invalid";
-    return <Note tone="danger">{t(`fields.${code}`)}</Note>;
+    return <Notice tone="danger">{t(`fields.${code}`)}</Notice>;
   };
 
   /** A whole address is taken apart into the fields. */

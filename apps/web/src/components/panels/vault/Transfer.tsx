@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  Alert,
   Button,
   Checkbox,
   FileInput,
@@ -10,13 +9,8 @@ import {
   Table,
   TextInput,
 } from "@mantine/core";
-import {
-  IconAlertTriangle,
-  IconDownload,
-  IconFileImport,
-  IconFileTypeCsv,
-  IconPlugConnected,
-} from "@tabler/icons-react";
+import { Alert } from "@/components/Alert";
+import { IconDownload, IconFileImport, IconFileTypeCsv, IconPlugConnected } from "@tabler/icons-react";
 import { ApiError } from "@bragnan/sdk";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
@@ -193,7 +187,7 @@ export function ImportFile({
         error={error}
         leftSection={<IconFileImport size={14} aria-hidden="true" />}
       />
-      <Alert variant="light" color="yellow" icon={<IconAlertTriangle size={16} aria-hidden="true" />}>
+      <Alert variant="light" color="yellow">
         {t("plainWarning")}
       </Alert>
       {preview.isPending && <p className="m-0 text-sm text-muted">{t("reading")}</p>}
@@ -542,7 +536,7 @@ function ExportForm({ onDone }: { onDone: () => void }) {
   return (
     <form className="flex flex-col gap-3" onSubmit={submit}>
       <p className="m-0 text-sm text-muted">{t("exportHelp")}</p>
-      <Alert variant="light" color="yellow" icon={<IconAlertTriangle size={16} aria-hidden="true" />}>
+      <Alert variant="light" color="yellow">
         {t("exportWarning")}
       </Alert>
       <Select

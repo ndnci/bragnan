@@ -3,7 +3,8 @@
     "error": "Une erreur s’est produite.",
     "role": "Votre rôle sur cette instance ne le permet pas. Demandez à une personne qui y gère les comptes.",
     "cancel": "Annuler",
-    "close": "Fermer"
+    "close": "Fermer",
+    "back": "Retour"
   },
   "pair": {
     "title": "Appairer avec votre Bragnan",
@@ -62,5 +63,66 @@
     "moved": "{host} répond maintenant à {url}. Sa clé prouve qu’il s’agit de la même instance. Utiliser la nouvelle adresse ?",
     "useAddress": "Utiliser la nouvelle adresse",
     "untrusted": "Le serveur {host} ne peut pas prouver qu’il est votre instance. Rien ne lui est envoyé tant qu’il ne le peut pas."
+  },
+  "hands": {
+    "title": "Agir dans ce navigateur",
+    "intro": "Votre assistant peut ouvrir, lire et utiliser des pages ici, sur les sites que vous choisissez, où vous êtes connecté.",
+    "pointSites": "Rien n’est autorisé au début. Vous choisissez chaque site, ici et nulle part ailleurs.",
+    "pointAsks": "Pour appuyer, écrire ou choisir quelque chose, il vous demande toujours d’abord, une fois pour chaque demande.",
+    "pointPrivate": "Il ne lit ni ne remplit jamais les mots de passe, codes et cartes bancaires, et n’envoie jamais un formulaire qui en contient un.",
+    "pointSeen": "Un cadre autour de la page indique quand il y travaille, avec un bouton pour l’arrêter.",
+    "start": "Activer dans ce navigateur",
+    "off": "La personne qui gère votre Bragnan n’a pas activé cela.",
+    "other": "Ce navigateur fonctionne déjà avec {name}. Déconnectez-le d’abord là-bas.",
+    "using": "Bragnan utilise cette page",
+    "stop": "Arrêter",
+    "ready": "Bragnan peut utiliser les sites ci-dessous.",
+    "noSite": "Connecté. Autorisez un premier site ci-dessous.",
+    "paused": "En pause. Bragnan ne peut rien faire dans ce navigateur.",
+    "pause": "Pause",
+    "resume": "Recommencer",
+    "disconnect": "Déconnecter",
+    "sites": "Sites autorisés",
+    "add": "Autoriser un site",
+    "addHelp": "Votre navigateur vous demandera de confirmer. Seul ce site précis est ouvert : mail.example.com est un autre site que example.com.",
+    "allow": "Autoriser ce site",
+    "notASite": "Écrivez l’adresse d’un site, comme example.com.",
+    "denied": "Votre navigateur n’a pas donné accès à ce site.",
+    "remove": "Supprimer",
+    "removeSite": "Supprimer {site}",
+    "may": "Votre assistant peut",
+    "level": {
+      "read": "Lire les pages",
+      "use": "Lire les pages et agir dedans"
+    },
+    "asks": "Il vous demande",
+    "ask": {
+      "here": "Dans ce navigateur, pour chaque demande",
+      "app": "Dans Bragnan, sur votre téléphone aussi, pour chaque demande",
+      "never": "Jamais pour lire"
+    },
+    "alwaysAsks": "Pour agir dans une page, il vous demande toujours dans Bragnan, une fois pour chaque demande.",
+    "journal": "Ce qui a été fait ici",
+    "did": {
+      "tabs": "Regarder les onglets ouverts",
+      "open": "Ouvrir une page",
+      "page": "Lire une page",
+      "press": "Appuyer",
+      "fill": "Écrire dans",
+      "choose": "Choisir dans",
+      "scroll": "Défiler",
+      "back": "Revenir en arrière"
+    },
+    "howDone": "fait",
+    "howNot": "pas fait",
+    "question": "Bragnan vous demande",
+    "wantsRead": "Votre assistant veut lire les pages de ce site.",
+    "wantsUse": "Votre assistant veut agir dans les pages de ce site.",
+    "first": "Premièrement :",
+    "holdsRead": "Votre oui vaut pour cette requête et ce site, pour {minutes} minutes au maximum.",
+    "holdsUse": "Votre oui vaut pour tout ce qu’il fait sur ce site pour cette demande, pendant {minutes} minutes au maximum. Ce que vous pouvez y faire, il peut le faire aussi : envoyer, acheter ou supprimer. Vous pouvez l’arrêter à tout moment.",
+    "yes": "Autoriser",
+    "no": "Refuser",
+    "nothingAsked": "Bragnan ne demande plus rien. Vous pouvez fermer cette fenêtre."
   }
 }

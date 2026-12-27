@@ -55,6 +55,8 @@ pub struct Texts {
     pub strain_memory: &'static str,
     pub strain_worker: &'static str,
     /// To administrators, once: the code sandbox turned itself off. `{reason}`: the engine's words.
+    pub security_check_title: &'static str,
+    pub security_check_body: &'static str,
     pub sandbox_off_title: &'static str,
     pub sandbox_off_body: &'static str,
     pub sandbox_limits_title: &'static str,
@@ -110,6 +112,8 @@ pub struct Texts {
     pub setting_request_title: &'static str,
     /// After either, and after what it is for.
     pub setting_request_body: &'static str,
+    /// What someone who may not change the limits writes to those who may (ADR-0223). `{count}`: their requests.
+    pub limit_ask_note: &'static str,
     /// `{setting}`: to who asked, an administrator accepted it.
     pub setting_on_title: &'static str,
     pub setting_on_body: &'static str,
@@ -163,6 +167,10 @@ pub struct Texts {
     pub skill_change_title: &'static str,
     pub skill_merge_title: &'static str,
     pub skill_retire_title: &'static str,
+    /// The weekly look over the memory (ADR-0191). `{count}`: proposals that wait, memories put together.
+    pub memory_tidy_title: &'static str,
+    pub memory_tidy_asked: &'static str,
+    pub memory_tidy_done: &'static str,
     /// `{name}`: a model the person trains is ready (ADR-0114), and what it is worth.
     pub training_ready_title: &'static str,
     pub training_better: &'static str,
@@ -183,12 +191,24 @@ pub struct Texts {
     pub approval_title: &'static str,
     /// `{action}`: the tool's title.
     pub approval_body: &'static str,
+    /// `{name}`: a connected service that asks the person something in the middle of an action.
+    pub question_title: &'static str,
+    /// The assistant asks the person's phone for something (ADR-0171).
+    pub phone_title: &'static str,
     /// `{name}`: a web API the assistant proposes to connect waits for the person's decision (ADR-0089).
     pub api_title: &'static str,
     pub api_body: &'static str,
+    /// The same of an MCP server, with `api_title` (ADR-0185).
+    pub mcp_body: &'static str,
     /// `{name}`: a program the assistant wrote for an automation waits for approval (ADR-0066).
     pub script_title: &'static str,
     pub script_body: &'static str,
+    /// `{name}`: a change the assistant proposes for an automation (ADR-0194).
+    pub automation_proposal_title: &'static str,
+    /// Its list of tasks was deleted.
+    pub automation_list_gone: &'static str,
+    /// The whole answer of an automation that has nothing new to say.
+    pub nothing_new: &'static str,
     /// A request reached one of its limits and waits for the person to give it more (ADR-0098).
     pub limit_title: &'static str,
     /// `{request}`: the start of what was asked.
@@ -206,6 +226,11 @@ pub struct Texts {
     pub one_new: &'static str,
     /// `{n}`: a subject's digest has several new messages.
     pub many_new: &'static str,
+    /// `{title}`: one thing that waits for the person is said again (ADR-0224).
+    pub reminder_one: &'static str,
+    /// `{n}`: the same for several at once.
+    pub reminder_many: &'static str,
+    pub reminder_last: &'static str,
     /// `{subject}`: the first line of a subject's digest.
     pub subject_digest_intro: &'static str,
     /// The page that hands the GitHub App's manifest to GitHub (ADR-0078).
@@ -223,6 +248,49 @@ pub struct Texts {
     pub github_removed_title: &'static str,
     pub github_removed_body: &'static str,
     pub brief: BriefTexts,
+    pub task: TaskTexts,
+    pub goal: GoalTexts,
+}
+
+/// What the assistant is asked when it does a task by itself (ADR-0163): the request of the person, in their
+/// language.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct TaskTexts {
+    /// `{title}`
+    pub ask: &'static str,
+    /// Before what the task says.
+    pub notes: &'static str,
+    /// Before its subtasks that are not done.
+    pub steps: &'static str,
+    /// Before its links.
+    pub links: &'static str,
+    /// The title of what is told when it can be read: `{title}`
+    pub worked: &'static str,
+    /// The same when it did not end: `{title}`
+    pub unfinished: &'static str,
+    pub unfinished_body: &'static str,
+}
+
+/// The turns of a goal (ADR-0193), as they are written in the conversation, and what is told of it.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct GoalTexts {
+    /// The request of the first turn: `{goal}`
+    pub begin: &'static str,
+    /// The request of the turns after it: `{turn}`, `{turns}`, `{goal}`
+    pub go_on: &'static str,
+    /// How it is known to be reached: `{when}`
+    pub when: &'static str,
+    /// The titles of what is told: `{goal}`
+    pub reached: &'static str,
+    pub paused: &'static str,
+    /// Its turns are used up.
+    pub turns: &'static str,
+    /// A turn failed, or could not be checked.
+    pub failed: &'static str,
+    /// When there is nothing else to say of a goal that is reached.
+    pub see: &'static str,
 }
 
 /// What the morning brief asks (ADR-0159): the request of the person, in their language.
@@ -258,6 +326,10 @@ pub struct ChatTexts {
     pub approvals_off: &'static str,
     /// It uses the mouse and the keyboard of the person's computer: it could press the button itself.
     pub approvals_hands: &'static str,
+    /// Before what a connected service asks. Answered in the app only.
+    pub question: &'static str,
+    /// The assistant asks the person's phone: only its app can answer.
+    pub phone: &'static str,
     /// `{summary}`: what the assistant wants to do.
     pub asks: &'static str,
     /// `{summary}`
@@ -282,6 +354,19 @@ pub struct ChatTexts {
     pub reply_number: &'static str,
     /// The chat is encrypted and the assistant cannot read it (Matrix).
     pub encrypted: &'static str,
+    /// A sticker, a place…: what is read where files are.
+    pub not_read: &'static str,
+    /// `{max}` files at a time, `{count}` left out.
+    pub too_many_files: &'static str,
+    /// `{max}`: megabytes; `{url}`: the instance.
+    pub file_too_big: &'static str,
+    /// `{name}`: the file, or the chat app when it has none; `{url}`: the instance.
+    pub file_failed: &'static str,
+    /// `{url}`: where the voice is chosen.
+    pub no_voice: &'static str,
+    /// `{error}`
+    pub voice_failed: &'static str,
+    pub heard_nothing: &'static str,
     pub commands: CommandTexts,
 }
 
@@ -301,6 +386,25 @@ pub struct CommandTexts {
     pub automations: &'static str,
     pub usage: &'static str,
     pub app: &'static str,
+    /// `/here`, which connects a group.
+    pub here: &'static str,
+    pub here_private: &'static str,
+    /// What `/here` answers in a group: what is answered there, then who reads it.
+    pub group_all: &'static str,
+    pub group_mention: &'static str,
+    pub group_note: &'static str,
+    pub group_topics: &'static str,
+    /// `{all}`: the command.
+    pub group_more: &'static str,
+    /// `{mention}`: the command.
+    pub group_less: &'static str,
+    /// Everything is wanted, but the app only gives what mentions the assistant.
+    pub group_deaf: &'static str,
+    pub group_deaf_discord: &'static str,
+    pub group_off: &'static str,
+    /// `{here}`: the command that connects it.
+    pub group_unknown: &'static str,
+    pub group_taken: &'static str,
     pub help: &'static str,
     pub unlink: &'static str,
     /// The first line of the list of commands.
@@ -441,6 +545,7 @@ mod tests {
                     v["views"].clone(),
                     v["chat"].clone(),
                     v["brief"].clone(),
+                    v["task"].clone(),
                     v["chat"]["commands"].clone(),
                 ]
             };

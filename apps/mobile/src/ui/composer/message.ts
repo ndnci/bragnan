@@ -1,10 +1,18 @@
 /** The message being written: its words, its files, and what its request is given. */
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { emptyDraft, uploadName, type Draft } from "@bragnan/client/draft";
+import {
+  emptyDraft,
+  sameFiles,
+  sentDraft,
+  uploadName,
+  type Draft,
+  type SentFile,
+} from "@bragnan/client/draft";
 import { activeChoice, type NextModel } from "@bragnan/client/modelChoice";
-import { NO_OPTIONS, type RequestOptions } from "@bragnan/client/requestLimits";
+import { NO_OPTIONS, optionsOf, sameOptions, type RequestOptions } from "@bragnan/client/requestLimits";
+import { urgentRule, type Urgent } from "@bragnan/client/urgent";
 import type { Session } from "@bragnan/client";
-import { unwrap } from "@bragnan/sdk";
+import { unwrap, type Schemas } from "@bragnan/sdk";
 import { uploadFile, type PhoneFile } from "@/attach";
 import { useApi, useApp } from "@/state";
 
@@ -14,9 +22,43 @@ export interface Message {
   options: RequestOptions;
   /** The model chosen for this message only (ADR-0076). */
   model: NextModel | null;
+  /** It was sent before, and is being changed (ADR-0199). */
+  edits?: Edited;
+}
+
+/** A message being changed, as it was sent, and what was being written, which comes back after it. */
+export interface Edited {
+  id: string;
+  text: string;
+  files: SentFile[];
+  options: RequestOptions;
+  before: Message;
 }
 
 export const emptyMessage: Message = { text: "", draft: emptyDraft, options: NO_OPTIONS, model: null };
+
+/** The message of a request, back where it is written. */
+export function edited(run: Schemas["RunDto"], now: Message): Message {
+  const [text, files, options] = [run.question ?? "", run.files ?? [], optionsOf(run)];
+  return {
+    text,
+    draft: sentDraft(files, (f) => ({ uri: "", name: f.name, type: f.mime, size: f.size, lastModified: 0 })),
+    options,
+    model: null,
+    edits: { id: run.id, text, files, options, before: now.edits?.before ?? now },
+  };
+}
+
+/** What was being written before a message was changed; the same message when none is. */
+export const asBefore = (m: Message): Message => m.edits?.before ?? m;
+
+/** Nothing was changed in it: the same request would be asked twice. */
+export const unchanged = ({ text, draft, options, model, edits }: Message): boolean =>
+  !!edits &&
+  !model &&
+  text.trim() === edits.text.trim() &&
+  sameFiles(draft.items, edits.files) &&
+  sameOptions(options, edits.options);
 
 export type Change = (change: (m: Message) => Message) => void;
 
@@ -26,12 +68,17 @@ export async function uploadAll(
   { items }: Draft<PhoneFile>,
   onProgress: (share: number | null) => void,
 ): Promise<string[]> {
-  if (items.length === 0) return [];
+  // Those of a message that is changed are there already.
+  if (items.every((i) => i.sent)) return items.flatMap((i) => i.sent ?? []);
   const now = new Date();
   const ids: string[] = [];
   onProgress(0);
   try {
     for (const [i, item] of items.entries()) {
+      if (item.sent) {
+        ids.push(item.sent);
+        continue;
+      }
       const file = { uri: item.file.uri, name: uploadName(item, now) };
       const kept = await uploadFile(session, file, null, (p) => onProgress((i + p) / items.length));
       ids.push(kept.id);
@@ -74,6 +121,15 @@ export function useCurrency(): string | null {
     queryFn: () => unwrap(api.GET("/api/v1/budgets")),
   });
   return budgets.data?.currency ?? null;
+}
+
+/** Which of their requests let an urgent one go first (ADR-0172); null on an instance that does not know it. */
+export function useUrgentRule(): Urgent | null {
+  const api = useApi();
+  const { instance } = useApp();
+  const me = useQuery({ queryKey: ["me", instance?.id], queryFn: () => unwrap(api.GET("/api/v1/me")) });
+  const said: string | undefined = me.data?.user.preferences?.urgent;
+  return said === undefined ? null : urgentRule(said);
 }
 
 /** Whether the role of the person has deep research; the instance decides, this only shows it. */

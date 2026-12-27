@@ -85,10 +85,12 @@ pub fn pick<'a>(among: &'a [Value], said: &str, id: &str, name: &str) -> Result<
     let said = said.trim();
     ensure!(!said.is_empty(), "say which one");
     let low = said.to_lowercase();
-    let tests: [&dyn Fn(&Value) -> bool; 4] = [
+    let tests: [&dyn Fn(&Value) -> bool; 5] = [
         &|v| text(v, id) == low,
         &|v| low.len() == 8 && text(v, id).ends_with(&low),
         &|v| text(v, name) == said,
+        // The whole name before a part of another one, however its capitals are typed.
+        &|v| text(v, name).to_lowercase() == low,
         &|v| text(v, name).to_lowercase().contains(&low),
     ];
     for test in tests {
@@ -386,6 +388,25 @@ pub async fn act(client: &mut Client, id: &str, what: &str, out: Out) -> Result<
     Ok(())
 }
 
+/// Marks a request in progress as urgent, or not any more.
+pub async fn urgent(client: &mut Client, said: &str, urgent: bool, out: Out) -> Result<()> {
+    let id = request(client, Some(said)).await?;
+    let run = client
+        .call(
+            Method::PUT,
+            &format!("/api/v1/runs/{}/urgent", part(&id)),
+            Some(&json!({ "urgent": urgent })),
+        )
+        .await?;
+    let words = if urgent {
+        "goes first. Your other requests go on by themselves after it"
+    } else {
+        "is not urgent any more. The others go on"
+    };
+    out.done(&run, &format!("Request {} {words}.", tail(&id)));
+    Ok(())
+}
+
 /// Takes a request that failed up again: the same one, with what it had found.
 pub async fn retry(client: &mut Client, id: &str) -> Result<()> {
     client
@@ -582,6 +603,178 @@ pub async fn forget(client: &mut Client, said: &str, yes: bool, out: Out) -> Res
         )
         .await?;
     out.done(&gone, "Forgotten.");
+    Ok(())
+}
+
+/// What is proposed for the memory: each proposal with its memories under it.
+pub async fn tidy(client: &mut Client, out: Out) -> Result<()> {
+    let all = client.get("/api/v1/memory/tidy").await?;
+    let mut table = Vec::new();
+    for p in rows(&all["proposals"]) {
+        let what = match (text(p, "kind"), text(p, "status")) {
+            ("merge", "done") => "put together",
+            ("merge", _) => "say the same",
+            (_, _) if text(p, "why") == "past" => "is over",
+            _ => "never served",
+        };
+        for (n, m) in rows(&p["memories"]).iter().enumerate() {
+            let first = n == 0;
+            table.push(vec![
+                if first { tail(text(p, "id")) } else { String::new() },
+                if first { what.to_owned() } else { String::new() },
+                short(text(m, "content"), 100),
+            ]);
+        }
+        if let Some(one) = p["content"].as_str() {
+            table.push(vec![String::new(), "as one".to_owned(), short(one, 100)]);
+        }
+    }
+    let none = "Nothing to tidy. `bragnan memory tidy now` looks again.";
+    out.list(&all, &["ID", "WHY", "MEMORIES"], table, none);
+    Ok(())
+}
+
+pub async fn tidy_now(client: &mut Client, out: Out) -> Result<()> {
+    let asked = client.post("/api/v1/memory/tidy", &json!({})).await?;
+    out.done(
+        &asked,
+        "It looks over your memory now. What it finds will be here, and in your inbox.",
+    );
+    Ok(())
+}
+
+async fn tidied(client: &mut Client, said: &str) -> Result<String> {
+    let all = client.get("/api/v1/memory/tidy").await?;
+    Ok(text(pick(rows(&all["proposals"]), said, "id", "content")?, "id").to_owned())
+}
+
+pub async fn tidy_answer(
+    client: &mut Client,
+    said: &str,
+    accept: bool,
+    words: Option<&str>,
+    out: Out,
+) -> Result<()> {
+    let id = tidied(client, said).await?;
+    let done = client
+        .post(
+            &format!("/api/v1/memory/tidy/{}", part(&id)),
+            &json!({ "accept": accept, "content": words }),
+        )
+        .await?;
+    out.done(&done, if accept { "Done." } else { "Left as they are." });
+    Ok(())
+}
+
+pub async fn tidy_undo(client: &mut Client, said: &str, out: Out) -> Result<()> {
+    let id = tidied(client, said).await?;
+    let done = client
+        .post(&format!("/api/v1/memory/tidy/{}/undo", part(&id)), &json!({}))
+        .await?;
+    out.done(&done, "Taken apart again.");
+    Ok(())
+}
+
+/// How a folder kept in the memory is, in a few words.
+fn folder_state(f: &Value) -> &'static str {
+    match (f["stopped"] == true, f["error"].as_str()) {
+        (true, _) => "given up",
+        (_, Some("needs_sign_in")) => "sign in to its drive again",
+        (_, Some("not_found")) => "not found",
+        (_, Some("forgetting")) => "waits: nothing is remembered for now",
+        (_, Some(_)) => "tried again later",
+        (_, None) if f["seen_at"].is_null() || f["waiting"].as_i64().unwrap_or(0) > 0 => "being read",
+        _ => "up to date",
+    }
+}
+
+pub async fn kept_folders(client: &mut Client, out: Out) -> Result<()> {
+    let all = client.get("/api/v1/memory/folders").await?;
+    let table = rows(&all["folders"])
+        .iter()
+        .map(|f| {
+            vec![
+                tail(text(f, "id")),
+                short(text(f, "name"), 60),
+                short(text(f, "drive"), 40),
+                f["documents"].as_i64().unwrap_or(0).to_string(),
+                folder_state(f).to_owned(),
+            ]
+        })
+        .collect();
+    let none = "No folder is kept. `bragnan memory folders add <drive> <folder>` keeps one.";
+    out.list(
+        &all,
+        &["ID", "FOLDER", "DRIVE", "DOCUMENTS", "STATE"],
+        table,
+        none,
+    );
+    Ok(())
+}
+
+pub async fn keep_folder(client: &mut Client, drive: &str, path: Option<&str>, out: Out) -> Result<()> {
+    let all = client.get("/api/v1/drives").await?;
+    let drive = text(pick(rows(&all["drives"]), drive, "id", "label")?, "id").to_owned();
+    let mut at = String::new();
+    for name in path
+        .unwrap_or_default()
+        .split('/')
+        .map(str::trim)
+        .filter(|n| !n.is_empty())
+    {
+        let here = client
+            .get(&format!(
+                "/api/v1/drives/{}/items?folder={}",
+                part(&drive),
+                part(&at)
+            ))
+            .await?;
+        at = rows(&here["entries"])
+            .iter()
+            .find(|e| e["folder"] == true && text(e, "name").eq_ignore_ascii_case(name))
+            .map(|e| text(e, "id").to_owned())
+            .with_context(|| format!("no folder is called “{name}” there"))?;
+    }
+    let kept = client
+        .post(
+            "/api/v1/memory/folders",
+            &json!({ "drive_id": drive, "folder": at }),
+        )
+        .await?;
+    out.done(&kept, "Its documents will be in the memory in a few minutes.");
+    Ok(())
+}
+
+pub async fn check_folder(client: &mut Client, said: &str, out: Out) -> Result<()> {
+    let all = client.get("/api/v1/memory/folders").await?;
+    let id = text(pick(rows(&all["folders"]), said, "id", "name")?, "id").to_owned();
+    let folder = client
+        .post(&format!("/api/v1/memory/folders/{}/check", part(&id)), &json!({}))
+        .await?;
+    out.done(&folder, "Bragnan is looking at it now.");
+    Ok(())
+}
+
+pub async fn remove_folder(client: &mut Client, said: &str, forget: bool, yes: bool, out: Out) -> Result<()> {
+    let all = client.get("/api/v1/memory/folders").await?;
+    let one = pick(rows(&all["folders"]), said, "id", "name")?;
+    let name = short(text(one, "name"), 100);
+    let what = if forget {
+        format!("No longer keep “{name}”, and forget its documents for good?")
+    } else {
+        format!("No longer keep “{name}” up to date? Its documents stay.")
+    };
+    if !yes && !ask::sure(&what)? {
+        return Ok(());
+    }
+    let gone = client
+        .call(
+            Method::DELETE,
+            &format!("/api/v1/memory/folders/{}?forget={forget}", part(text(one, "id"))),
+            None,
+        )
+        .await?;
+    out.done(&gone, "No longer kept.");
     Ok(())
 }
 
@@ -866,7 +1059,13 @@ pub async fn tasks(client: &mut Client, search: Option<&str>, all: bool, out: Ou
             };
             vec![
                 tail(text(t, "id")),
-                clean(text(t, "status")).replace('_', " "),
+                match text(t, "work") {
+                    "" | "stopped" => clean(text(t, "status")).replace('_', " "),
+                    "waiting" => "left to it".into(),
+                    "working" => "it works on it".into(),
+                    "review" => "to read".into(),
+                    other => clean(other),
+                },
                 due,
                 short(text(t, "title"), 90),
             ]
@@ -903,6 +1102,197 @@ pub async fn task_state(client: &mut Client, said: &str, state: &str, out: Out) 
     out.done(
         &task,
         &format!("{}: {}", short(text(&task, "title"), 80), state.replace('_', " ")),
+    );
+    Ok(())
+}
+
+/// The task `said` names, among the latest.
+async fn a_task(client: &mut Client, said: &str) -> Result<(String, String)> {
+    let all = client.get("/api/v1/tasks?limit=200&sort=updated").await?;
+    let one = pick(rows(&all), said, "id", "title")?;
+    let path = format!("/api/v1/tasks/{}/work", part(text(one, "id")));
+    Ok((path, short(text(one, "title"), 80)))
+}
+
+pub async fn task_leave(client: &mut Client, said: &str, on_its_day: bool, out: Out) -> Result<()> {
+    let (path, title) = a_task(client, said).await?;
+    let start = if on_its_day { "due" } else { "soon" };
+    let task = client.post(&path, &json!({ "start": start })).await?;
+    let when = if on_its_day {
+        "it begins on the day it is due"
+    } else {
+        "it begins within a few minutes, once the tasks it waits for are done"
+    };
+    out.done(
+        &task,
+        &format!("Left to your assistant: {title}\n{when}. You are told when it is finished: read it, then `bragnan tasks done`."),
+    );
+    Ok(())
+}
+
+pub async fn task_stop(client: &mut Client, said: &str, out: Out) -> Result<()> {
+    let (path, title) = a_task(client, said).await?;
+    let task = client.call(Method::DELETE, &path, None).await?;
+    out.done(&task, &format!("Your assistant no longer does it: {title}"));
+    Ok(())
+}
+
+// ── Chat apps ───────────────────────────────────────────────────────────────
+
+/// What the assistant answers in a group.
+#[derive(Clone, Copy, clap::ValueEnum)]
+pub enum Heard {
+    /// Everything you write there
+    All,
+    /// Only what mentions it
+    Mention,
+}
+
+/// The names people know a chat's groups and topics by: a list of its own, since a topic says in which
+/// group it is.
+fn named_places(chats: &Value) -> Vec<Value> {
+    let named = |id: &str, among: &str, name: &str| -> String {
+        rows(&chats[among])
+            .iter()
+            .find(|v| text(v, "id") == id)
+            .map(|v| clean(text(v, name)))
+            .unwrap_or_default()
+    };
+    rows(&chats["places"])
+        .iter()
+        .map(|p| {
+            let group = named(text(p, "group_id"), "groups", "title");
+            let title = clean(text(p, "title"));
+            let topic = match (p["topic"] == true, title.is_empty()) {
+                (true, true) => "(a topic without a name)".to_owned(),
+                (true, false) => title,
+                (false, _) => String::new(),
+            };
+            let name = [group, topic]
+                .into_iter()
+                .filter(|part| !part.is_empty())
+                .collect::<Vec<_>>()
+                .join(" / ");
+            json!({
+                "id": p["id"],
+                "name": name,
+                "channel": named(text(p, "link_id"), "links", "channel"),
+                "context_id": p["context_id"],
+            })
+        })
+        .collect()
+}
+
+pub async fn chats(client: &mut Client, out: Out) -> Result<()> {
+    let all = client.get("/api/v1/chats").await?;
+    let subjects = client.get("/api/v1/memory/contexts?limit=200").await?;
+    let subject = |id: &str| -> String {
+        rows(&subjects)
+            .iter()
+            .find(|c| text(c, "id") == id)
+            .map(|c| short(text(c, "title"), 40))
+            .unwrap_or_default()
+    };
+    let mut table: Vec<Vec<String>> = rows(&all["links"])
+        .iter()
+        .map(|l| {
+            let name = short(text(l, "display_name"), 60);
+            let what = "you, in private".to_owned();
+            vec![
+                tail(text(l, "id")),
+                clean(text(l, "channel")),
+                name,
+                what,
+                String::new(),
+            ]
+        })
+        .collect();
+    table.extend(rows(&all["groups"]).iter().map(|g| {
+        let what = if g["every_message"] == true {
+            "group, every message"
+        } else {
+            "group, when mentioned"
+        };
+        vec![
+            tail(text(g, "id")),
+            clean(text(g, "channel")),
+            short(text(g, "title"), 60),
+            what.to_owned(),
+            String::new(),
+        ]
+    }));
+    table.extend(named_places(&all).iter().map(|p| {
+        vec![
+            tail(text(p, "id")),
+            clean(text(p, "channel")),
+            short(text(p, "name"), 60),
+            "conversation".to_owned(),
+            subject(text(p, "context_id")),
+        ]
+    }));
+    out.list(
+        &all,
+        &["ID", "APP", "NAME", "WHAT", "TOPIC"],
+        table,
+        "No chat app yet: link one in the app, My Bragnan, Chats.",
+    );
+    Ok(())
+}
+
+pub async fn chat_answer(client: &mut Client, said: &str, what: Heard, out: Out) -> Result<()> {
+    let all = client.get("/api/v1/chats").await?;
+    let one = pick(rows(&all["groups"]), said, "id", "title")?;
+    let path = format!("/api/v1/chats/groups/{}", part(text(one, "id")));
+    let every = matches!(what, Heard::All);
+    let group = client
+        .call(Method::PATCH, &path, Some(&json!({ "every_message": every })))
+        .await?;
+    let now = if every {
+        "everything you write there is answered"
+    } else {
+        "only what mentions your assistant is answered"
+    };
+    out.done(&group, &format!("{}: {now}", short(text(&group, "title"), 60)));
+    Ok(())
+}
+
+pub async fn chat_leave(client: &mut Client, said: &str, yes: bool, out: Out) -> Result<()> {
+    let all = client.get("/api/v1/chats").await?;
+    let one = pick(rows(&all["groups"]), said, "id", "title")?;
+    let name = short(text(one, "title"), 60);
+    if !yes
+        && !ask::sure(&format!(
+            "Disconnect “{name}”? Nothing is answered there any more."
+        ))?
+    {
+        return Ok(());
+    }
+    let path = format!("/api/v1/chats/groups/{}", part(text(one, "id")));
+    client.call(Method::DELETE, &path, None).await?;
+    out.done(one, &format!("Disconnected: {name}"));
+    Ok(())
+}
+
+pub async fn chat_subject(client: &mut Client, said: &str, topic: Option<&str>, out: Out) -> Result<()> {
+    let all = client.get("/api/v1/chats").await?;
+    let places = named_places(&all);
+    let one = pick(&places, said, "id", "name")?;
+    let subjects = client.get("/api/v1/memory/contexts?limit=200").await?;
+    let chosen = topic
+        .map(|t| pick(rows(&subjects), t, "id", "title"))
+        .transpose()?;
+    let id = chosen.map_or(Value::Null, |c| c["id"].clone());
+    let path = format!("/api/v1/chats/places/{}", part(text(one, "id")));
+    client
+        .call(Method::PATCH, &path, Some(&json!({ "context_id": id })))
+        .await?;
+    let now = chosen.map_or_else(
+        || "your assistant finds the topic for each request".to_owned(),
+        |c| short(text(c, "title"), 60),
+    );
+    out.done(
+        &json!({ "id": one["id"], "context_id": id }),
+        &format!("{}: {now}", short(text(one, "name"), 60)),
     );
     Ok(())
 }
@@ -956,5 +1346,22 @@ mod tests {
             "{out}"
         );
         assert_eq!(serde_json::from_str::<Value>(&out).unwrap(), value);
+    }
+
+    #[test]
+    fn a_topic_says_in_which_group_it_is() {
+        let chats = json!({
+            "links": [{ "id": "l", "channel": "telegram" }],
+            "groups": [{ "id": "g", "title": "Family" }],
+            "places": [
+                { "id": "a", "link_id": "l", "group_id": "g", "topic": false, "title": "" },
+                { "id": "b", "link_id": "l", "group_id": "g", "topic": true, "title": "Trips" },
+                { "id": "c", "link_id": "l", "topic": true, "title": "" },
+            ],
+        });
+        let places = named_places(&chats);
+        let names: Vec<&str> = places.iter().map(|p| text(p, "name")).collect();
+        assert_eq!(names, ["Family", "Family / Trips", "(a topic without a name)"]);
+        assert_eq!(text(pick(&places, "family", "id", "name").unwrap(), "id"), "a");
     }
 }

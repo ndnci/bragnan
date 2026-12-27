@@ -21,7 +21,7 @@ pub struct Connection {
     pub id: Uuid,
     /// `google`, `microsoft`, `dropbox`, `mcp`, `chatgpt` or `openrouter`.
     pub provider: String,
-    /// `mail`, `mcp`, `model`, `calendar` or `drive`.
+    /// `mail`, `mcp`, `model`, `calendar`, `contacts` or `drive`.
     pub purpose: String,
     /// Who the person is at the service (an email address, or the MCP server's name).
     pub account: String,
@@ -40,7 +40,7 @@ pub struct Connection {
     pub last_used_at: Option<OffsetDateTime>,
     #[serde(with = "time::serde::rfc3339")]
     pub created_at: OffsetDateTime,
-    /// The email account, MCP server, model provider, calendar account or drive that uses it.
+    /// The email account, MCP server, model provider, calendar account, address book or drive that uses it.
     pub used_by: Option<String>,
 }
 
@@ -51,6 +51,7 @@ const SELECT: &str =
                  (SELECT s.name FROM mcp_servers s WHERE s.oauth_connection_id = c.id LIMIT 1),
                  (SELECT p.label FROM model_providers p WHERE p.oauth_connection_id = c.id LIMIT 1),
                  (SELECT a.label FROM calendar_accounts a WHERE a.oauth_connection_id = c.id LIMIT 1),
+                 (SELECT b.label FROM contact_accounts b WHERE b.oauth_connection_id = c.id LIMIT 1),
                  (SELECT d.label FROM drives d WHERE d.oauth_connection_id = c.id LIMIT 1)) AS used_by
      FROM oauth_connections c";
 
@@ -335,6 +336,15 @@ pub async fn remove(
     .map_err(db_err)?;
     sqlx::query(
         "UPDATE calendar_accounts SET status = 'needs_sign_in', updated_at = now() WHERE oauth_connection_id = $1",
+    )
+    .bind(id)
+    .execute(&mut *tx)
+    .await
+    .map_err(db_err)?;
+    // Nothing is tried again without a sign-in.
+    sqlx::query(
+        "UPDATE contact_accounts SET status = 'needs_sign_in', next_sync_at = 'infinity', updated_at = now()
+         WHERE oauth_connection_id = $1",
     )
     .bind(id)
     .execute(&mut *tx)

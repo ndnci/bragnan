@@ -2,6 +2,7 @@
  * One subject of the inbox (ADR-0068): its messages, read or not, and how they reach this person
  * (at once, one daily digest, or silently). A push for this subject opens this screen.
  */
+import { useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import { Stack, useLocalSearchParams } from "expo-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -50,6 +51,17 @@ export default function SubjectScreen() {
     mutationFn: (n: string) => unwrap(api.POST("/api/v1/notifications/read", { body: { ids: [n] } })),
     onSuccess: refresh,
   });
+
+  const remind = useMutation({
+    mutationFn: ({ n, on }: { n: string; on: boolean }) =>
+      unwrap(api.POST("/api/v1/notifications/{id}/reminders", { params: { path: { id: n } }, body: { on } })),
+    onSuccess: (_, { n, on }) => {
+      setStopped((all) => (on ? all.filter((i) => i !== n) : [...all, n]));
+      refresh();
+    },
+  });
+  // Stopped here: the way back stays on screen until it is left.
+  const [stopped, setStopped] = useState<string[]>([]);
 
   const s = subject.data;
   const name = s ? subjectName(s, t) : "";
@@ -126,20 +138,41 @@ export default function SubjectScreen() {
           )}
           {(messages.data?.items ?? []).length === 0 && !messages.isLoading && <Note>{t("empty")}</Note>}
           {(messages.data?.items ?? []).map((n) => (
-            <Pressable
-              key={n.id}
-              accessibilityRole="button"
-              accessibilityLabel={n.read_at ? n.title : t("unreadItem", { title: n.title })}
-              accessibilityHint={n.read_at ? undefined : t("markOneHint")}
-              disabled={!!n.read_at || markOne.isPending}
-              onPress={() => markOne.mutate(n.id)}
-            >
-              <Card style={n.read_at ? undefined : { borderColor: theme.accent }}>
-                <Label>{n.title}</Label>
-                {n.body ? <Note>{n.body}</Note> : null}
-                <Note>{format.relativeTime(new Date(n.created_at), Date.now())}</Note>
-              </Card>
-            </Pressable>
+            <View key={n.id} style={styles.message}>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={n.read_at ? n.title : t("unreadItem", { title: n.title })}
+                accessibilityHint={n.read_at ? undefined : t("markOneHint")}
+                disabled={!!n.read_at || markOne.isPending}
+                onPress={() => markOne.mutate(n.id)}
+              >
+                <Card style={n.read_at ? undefined : { borderColor: theme.accent }}>
+                  <Label>{n.title}</Label>
+                  {n.body ? <Note>{n.body}</Note> : null}
+                  <Note>{format.relativeTime(new Date(n.created_at), Date.now())}</Note>
+                </Card>
+              </Pressable>
+              {!n.settled && (n.next_reminder_at || stopped.includes(n.id)) && (
+                <View style={styles.again}>
+                  <View style={{ flex: 1 }}>
+                    <Note>
+                      {n.next_reminder_at
+                        ? t("again.next", {
+                            when: format.relativeTime(new Date(n.next_reminder_at), Date.now()),
+                          })
+                        : t("again.stopped")}
+                    </Note>
+                  </View>
+                  <Button
+                    small
+                    kind="plain"
+                    label={t(n.next_reminder_at ? "again.stop" : "again.start")}
+                    busy={remind.isPending && remind.variables?.n === n.id}
+                    onPress={() => remind.mutate({ n: n.id, on: !n.next_reminder_at })}
+                  />
+                </View>
+              )}
+            </View>
           ))}
         </>
       )}
@@ -148,6 +181,8 @@ export default function SubjectScreen() {
 }
 
 const styles = StyleSheet.create({
+  message: { gap: 6 },
+  again: { flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 4 },
   choices: { flexDirection: "row", gap: 8 },
   choice: {
     flex: 1,

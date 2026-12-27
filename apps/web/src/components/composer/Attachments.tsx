@@ -5,6 +5,8 @@ import { IconEye, IconTextPlus, IconX } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { characters, viewOf, type DraftItem } from "@bragnan/client/draft";
+import { fileContentUrl } from "@/lib/api";
+import { useUi } from "@/lib/store";
 import { DisabledReason } from "../Explain";
 import { FormModal } from "../FormModal";
 import { FileIcon } from "../panels/files/Rows";
@@ -24,6 +26,16 @@ function useBlob(blob: Blob) {
     [blob],
   );
 }
+
+/** The same for a file of a draft: one that was sent already is read from Files, a picture there in small. */
+function useShown({ file, sent }: DraftItem, small: boolean) {
+  const blob = useBlob(file);
+  return sent ? { src: small ? `/api/v1/files/${sent}/picture` : fileContentUrl(sent, {}) } : { ref: blob };
+}
+
+/** A picture to be drawn: what is in Files has a small copy, whatever its kind. */
+const isPicture = ({ file, sent }: DraftItem) =>
+  sent ? file.type.startsWith("image/") : viewOf(file) === "image";
 
 /** The files of the message being written, as small squares above the text. */
 export function Attachments({
@@ -81,11 +93,7 @@ export function Attachments({
           title={viewed.item.label}
           size="xl"
         >
-          {viewOf(viewed.item.file) === "image" ? (
-            <LargeImage item={viewed.item} />
-          ) : (
-            <LargeText item={viewed.item} />
-          )}
+          {isPicture(viewed.item) ? <LargeImage item={viewed.item} /> : <LargeText item={viewed.item} />}
         </FormModal>
       )}
       {removing && (
@@ -130,19 +138,26 @@ function Tile({
   insertProblem: string | null;
 }) {
   const t = useTranslations("composer");
+  const tv = useTranslations("views");
+  const openFile = useUi((s) => s.openFile);
   const [broken, setBroken] = useState(false);
   const kind = viewOf(item.file);
-  const image = kind === "image" && !broken;
-  const show = useBlob(item.file);
-  const reason = broken
-    ? t("attachments.broken")
-    : kind === null
-      ? t("attachments.noView")
-      : kind === "pdf" && !navigator.pdfViewerEnabled
-        ? t("attachments.noPdf")
-        : null;
+  const image = isPicture(item) && !broken;
+  const shown = useShown(item, true);
+  // Files shows it, whatever it is.
+  const inFiles = image ? undefined : item.sent;
+  const reason = inFiles
+    ? null
+    : broken
+      ? t("attachments.broken")
+      : kind === null && !image
+        ? t("attachments.noView")
+        : kind === "pdf" && !navigator.pdfViewerEnabled
+          ? t("attachments.noPdf")
+          : null;
 
   const view = () => {
+    if (inFiles) return openFile(inFiles);
     if (kind !== "pdf") return onView();
     // In its own tab: our pages may not frame anything but this origin (proxy.ts), apps rely on it.
     const url = URL.createObjectURL(item.file);
@@ -159,9 +174,9 @@ function Tile({
       }`}
     >
       {image && (
-        // eslint-disable-next-line @next/next/no-img-element -- a file of this computer, not yet sent
+        // eslint-disable-next-line @next/next/no-img-element -- a file of this computer, or served by the API
         <img
-          ref={show}
+          {...shown}
           alt={item.label}
           title={item.label}
           onError={() => setBroken(true)}
@@ -175,7 +190,13 @@ function Tile({
           </span>
         )}
         <Tooltip
-          label={kind === "pdf" ? t("attachments.viewTab") : t("attachments.view")}
+          label={
+            inFiles
+              ? tv("openTitle", { title: item.label })
+              : kind === "pdf"
+                ? t("attachments.viewTab")
+                : t("attachments.view")
+          }
           disabled={reason !== null}
         >
           <span className="inline-flex">
@@ -250,11 +271,11 @@ function Tile({
 }
 
 function LargeImage({ item }: { item: DraftItem }) {
-  const show = useBlob(item.file);
+  const shown = useShown(item, false);
   return (
-    // eslint-disable-next-line @next/next/no-img-element -- a file of this computer, not yet sent
+    // eslint-disable-next-line @next/next/no-img-element -- a file of this computer, or served by the API
     <img
-      ref={show}
+      {...shown}
       alt={item.label}
       className="mx-auto block max-h-[72dvh] max-w-full rounded-xl object-contain"
     />

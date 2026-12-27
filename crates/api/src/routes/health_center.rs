@@ -1,9 +1,15 @@
 //! Health center (H-001) and the redacted diagnostics export.
 
-use axum::{Json, extract::State, http::header, response::IntoResponse};
+use axum::{
+    Json,
+    extract::{Path, State},
+    http::header,
+    response::IntoResponse,
+};
+use bragnan_agent::security_check;
 use bragnan_core::Error;
 use bragnan_core::access::Capability;
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use utoipa::ToSchema;
 
@@ -84,6 +90,8 @@ pub async fn diagnostics(State(state): State<AppState>, Authed(ctx): Authed) -> 
             "metrics": cfg.metrics_enabled,
             "smtp": set(smtp),
             "oidc": set(cfg.oidc.is_some()),
+            "saml": set(cfg.saml.is_some()),
+            "ldap": set(cfg.ldap.is_some()),
             "clamav": set(cfg.files.clamav_addr.is_some()),
             "max_upload_bytes": cfg.files.max_upload_bytes,
             "trash_days": cfg.files.trash_days,
@@ -179,4 +187,45 @@ pub async fn rotate_vault_keys(
             queued: queued.created,
         }),
     ))
+}
+
+/// What a check that needs care becomes.
+#[derive(Deserialize, ToSchema)]
+pub struct AcceptCheckRequest {
+    /// Left as it is, on purpose; false takes it back.
+    pub accepted: bool,
+}
+
+/// Leaves a security check of the instance as it is, or takes that back (ADR-0198; administrators). It is shown again
+/// when what it finds changes. `409` when there is nothing to accept.
+#[utoipa::path(put, operation_id = "acceptHealthCheck", path = "/api/v1/admin/health/checks/{id}", tag = "health",
+    params(("id" = String, Path, description = "The check, one that has `can_accept`")),
+    request_body = AcceptCheckRequest,
+    responses((status = 204), (status = 403, body = Problem), (status = 404, body = Problem), (status = 409, body = Problem)))]
+pub async fn accept(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<String>,
+    Json(req): Json<AcceptCheckRequest>,
+) -> ApiResult<axum::http::StatusCode> {
+    security_check::accept(&state.db, &state.cfg, ctx.scope(), &id, req.accepted).await?;
+    Ok(axum::http::StatusCode::NO_CONTENT)
+}
+
+/// How many were closed.
+#[derive(Serialize, ToSchema)]
+pub struct ClosedAccessDto {
+    pub tokens: u64,
+    pub devices: u64,
+}
+
+/// Closes the caller's own API tokens and devices that nothing used for 90 days: what the check `own_access` counts.
+#[utoipa::path(post, operation_id = "closeIdleAccess", path = "/api/v1/health/own-access/close", tag = "health",
+    responses((status = 200, body = ClosedAccessDto)))]
+pub async fn close_idle_access(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+) -> ApiResult<Json<ClosedAccessDto>> {
+    let (tokens, devices) = security_check::close_idle_access(&state.db, ctx.scope()).await?;
+    Ok(Json(ClosedAccessDto { tokens, devices }))
 }

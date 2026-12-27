@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  Alert,
   Anchor,
   Button,
   Checkbox,
@@ -11,7 +10,8 @@ import {
   Textarea,
   TextInput,
 } from "@mantine/core";
-import { IconAlertTriangle, IconExternalLink, IconFileImport } from "@tabler/icons-react";
+import { Alert } from "@/components/Alert";
+import { IconExternalLink, IconFileImport } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { FormActions } from "@/components/FormModal";
@@ -334,13 +334,7 @@ function Steps({ service: s, proxy }: { service: WayOutService; proxy: boolean }
         </p>
       )}
       {!s.own && (
-        <Alert
-          color="yellow"
-          variant="light"
-          role="note"
-          p="xs"
-          icon={<IconAlertTriangle size={16} aria-hidden="true" />}
-        >
+        <Alert color="yellow" variant="light" role="note" p="xs">
           {t("vpnWarning")}
         </Alert>
       )}

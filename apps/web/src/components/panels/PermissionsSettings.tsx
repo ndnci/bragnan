@@ -5,6 +5,7 @@ import { notifications } from "@mantine/notifications";
 import { IconAlertOctagon, IconSearch } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
+import { Notice } from "@/components/Notice";
 import { useRevokeToolGrant, useSetHalted, useSetToolPolicy, useTools, type ToolGrant } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
 import { fold } from "@bragnan/client/table";
@@ -12,6 +13,9 @@ import { InfoBadge } from "../Explain";
 import { Select } from "../Select";
 import { PanelSkeleton } from "./ui";
 import { bySubject, useToolText, useToolTitle } from "@/lib/tools";
+import { MyChecks } from "./OwnChecks";
+import { SecondOpinionSettings } from "./SecondOpinionSettings";
+import { useSure } from "@/lib/useSure";
 
 type Tool = NonNullable<ReturnType<typeof useTools>["data"]>["tools"][number];
 
@@ -54,6 +58,10 @@ export function PermissionsSettings() {
       />
 
       {tools.data.grants.length > 0 && <Grants grants={tools.data.grants} onError={onError} />}
+
+      <SecondOpinionSettings />
+
+      <MyChecks />
 
       <ToolRules tools={tools.data.tools} free={tools.data.free} onError={onError} />
     </div>
@@ -281,6 +289,7 @@ function Grants({ grants, onError }: { grants: readonly ToolGrant[]; onError: (e
   const t = useTranslations("settings.permissions.grants");
   const format = useFormatter();
   const title = useToolTitle();
+  const sure = useSure();
   const revoke = useRevokeToolGrant();
   return (
     <section className="rounded-2xl border border-line bg-bg p-4" data-testid="tool-grants">
@@ -288,7 +297,12 @@ function Grants({ grants, onError }: { grants: readonly ToolGrant[]; onError: (e
       <p className="m-0 mt-1 text-xs text-muted">{t("help")}</p>
       <ul className="m-0 mt-3 list-none divide-y divide-line p-0">
         {grants.map((g) => {
-          const name = g.kind === "addresses" ? t("addresses") : title(g.tool ?? "", g.title ?? "");
+          const name =
+            g.kind === "addresses"
+              ? t("addresses")
+              : g.kind === "service"
+                ? t("service", { service: g.title ?? "" })
+                : title(g.tool ?? "", g.title ?? "");
           return (
             <li key={g.id} className="flex flex-wrap items-center gap-2 py-2.5">
               <div className="words">
@@ -309,7 +323,9 @@ function Grants({ grants, onError }: { grants: readonly ToolGrant[]; onError: (e
                 variant="default"
                 aria-label={t("takeBackOf", { action: name })}
                 loading={revoke.isPending && revoke.variables === g.id}
-                onClick={() => revoke.mutate(g.id, { onError })}
+                onClick={() =>
+                  void sure("permission", { action: name }, () => revoke.mutate(g.id, { onError }))
+                }
               >
                 {t("takeBack")}
               </Button>
@@ -341,9 +357,9 @@ export function KillSwitch(props: {
         <h3 className="m-0 text-[15px] font-semibold">{props.title}</h3>
         <p className="m-0 mt-1 text-xs text-muted">{props.help}</p>
         {props.notice && (
-          <p role="status" className="m-0 mt-2 text-xs text-danger">
+          <Notice role="status" className="mt-2">
             {props.notice}
-          </p>
+          </Notice>
         )}
       </div>
       <Switch

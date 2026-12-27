@@ -66,6 +66,7 @@
     "scanAnother": "Outra página",
     "scanDone": "Concluído",
     "scanName": "Digitalização {date}",
+    "sharedFailed": "O que partilhou não pôde ser aberto.",
     "voiceMode": "Falar com o Bragnan",
     "mic": "Ditar",
     "voicePrivacy": "O reconhecimento de voz deste telefone pode enviar o que diz à Apple ou à Google. Para manter a sua voz em casa, escolha a voz da sua instância nas definições.",
@@ -270,6 +271,15 @@
         "way_out": "A via de saída escolhida para as APIs não deixou passar nada. Verifique-a, ou desligue-a, em Vias de saída.",
         "address_refused": "Esta API recusa o endereço do servidor. Uma via de saída pode ajudar: escolha uma para as APIs em Vias de saída."
       }
+    },
+    "media": {
+      "video": "Vídeo em {name}",
+      "sound": "Para ouvir em {name}",
+      "link": "Em {name}",
+      "play": "Reproduzir aqui",
+      "stop": "Fechar o reprodutor",
+      "open": "Abrir em {name}",
+      "before": "Nada é pedido a {name} até que pressione “{play}”. Ele então recebe o seu endereço e o deste Bragnan."
     }
   },
   "pick": {
@@ -297,6 +307,21 @@
     "refusedKey": "A API recusou esta chave.",
     "notReached": "Não foi possível ligar. O site informa o motivo e permite que o corrija."
   },
+  "mcp": {
+    "title": "Ligar as ferramentas de {name}?",
+    "address": "Endereço: {url}",
+    "outside": "O seu assistente acabou de ler algo de fora, como uma página da web. Certifique-se de que este é o endereço do próprio serviço antes de o ligar.",
+    "token": "Token de acesso",
+    "tokenKept": "Ele é testado e mantido encriptado. O assistente nunca o vê.",
+    "connect": "Ligar",
+    "decline": "Recusar",
+    "onSite": "Abrir no site",
+    "connected": "{name} está ligado",
+    "declined": "Este servidor foi recusado ou removido desde então.",
+    "signIn": "Este servidor pede que faça login: ligue-o no site, que acabou de abrir.",
+    "refusedToken": "O servidor recusou este token.",
+    "notReached": "Não foi possível ligar. O site informa o motivo."
+  },
   "approval": {
     "title": "Permitir: {title}?",
     "allow": "Permitir",
@@ -316,7 +341,10 @@
     "anyAddress": "As outras opções são sobre qualquer endereço, independentemente do site.",
     "sameAction": "As outras opções são sobre toda a vez que ele quiser fazer isto.",
     "oneByOne": "Um por um",
-    "denyAll": "Recusar estes"
+    "denyAll": "Recusar estes",
+    "everything": "Tudo com {service}",
+    "everythingAbout": "Toda a ação de {service}, mesmo aquela que não pode ser desfeita. “Sempre” exclui aquelas que o serviço diz que destroem algo.",
+    "everythingDestroys": "Toda a ação de {service}. Não “sempre”: o serviço diz que esta destrói algo. Permita-a por si só, acima."
   },
   "inbox": {
     "approvals": "A aguardar a sua resposta",
@@ -349,6 +377,12 @@
       "silentInfo": "Mantido apenas nesta caixa de entrada: nenhuma notificação neste telemóvel, nos seus chats ou por e-mail.",
       "earlier": "Uma hora antes",
       "later": "Uma hora depois"
+    },
+    "again": {
+      "next": "Lembrete {when}",
+      "stop": "Deixar de me lembrar",
+      "stopped": "Sem mais lembretes sobre isso.",
+      "start": "Lembrar-me novamente"
     }
   },
   "tasks": {
@@ -515,5 +549,27 @@
     "openSettings": "Abrir as definições deste telefone",
     "old": "O componente que exibe páginas da web neste telefone é muito antigo para reconhecer uma frase. No Android, atualize o “Android System WebView” na Play Store; no iPhone, atualize o iOS. Depois tente novamente.",
     "failed": "O que escuta a frase não iniciou. Verifique se este telefone alcança a sua instância e tente novamente."
+  },
+  "phoneAsks": {
+    "title": "O seu assistente pergunta a este telefone",
+    "get": {
+      "where": "Descubra onde estou",
+      "contact": "Escolha um contacto",
+      "events": "Veja os meus eventos",
+      "add_event": "Abra o calendário"
+    },
+    "willSend": "Isto é tudo o que é enviado, de uma vez:",
+    "place": "A posição deste telefone, a menos de {meters} m",
+    "noEvents": "Nada nestes dias.",
+    "events": "{count, plural, one {# evento} other {# eventos}}",
+    "allDay": "Todo o dia",
+    "send": "Enviar",
+    "decline": "Não responder",
+    "sent": "Enviado para o seu assistente.",
+    "declined": "Não enviado.",
+    "notAllowed": "Este telefone não permite que o Bragnan veja isto. Pode alterar isso nas suas definições.",
+    "openSettings": "Abra as definições",
+    "failed": "Este telefone não conseguiu dar. Tente novamente ou não responda.",
+    "unavailable": "Esta versão da aplicação não pode fazer isto."
   }
 }

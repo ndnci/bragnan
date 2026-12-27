@@ -12,6 +12,10 @@ import { I18n } from "./i18n";
 import { Pair } from "./Pair";
 import { Share } from "./Share";
 import { InstanceList } from "./InstanceList";
+import { AskHere } from "./AskHere";
+import { HandsScreen } from "./Hands";
+import { hands } from "../lib/hands";
+import { target } from "../lib/page";
 import { allowHttp, openPairing, params, store } from "./shared";
 
 type Notice =
@@ -24,7 +28,7 @@ export function App() {
   const [instances, setInstances] = useState<Instance[]>([]);
   const [instance, setInstance] = useState<Instance>();
   const [notice, setNotice] = useState<Notice | null>(null);
-  const [view, setView] = useState<"main" | "instances">("main");
+  const [view, setView] = useState<"main" | "instances" | "hands">("main");
 
   const reload = useCallback(async () => {
     setInstances(await store.list());
@@ -48,10 +52,24 @@ export function App() {
     [session],
   );
   const [locale, setLocale] = useState<string | null>(null);
+  const [offered, setOffered] = useState(false);
+  const [connected, setConnected] = useState(false);
+  const [tabAddress, setTabAddress] = useState<string>();
+  useEffect(() => {
+    void hands().then((h) => setConnected(h !== null));
+    // The click on the button of the extension lets it see the address of this one tab.
+    void target(params)
+      .then((t) => t && browser.tabs.get(t.tabId))
+      .then((tab) => setTabAddress(tab?.url))
+      .catch(() => undefined);
+  }, [view]);
   useEffect(() => {
     if (!api) return;
     void api.GET("/api/v1/me").then(
-      (r) => setLocale(r.data?.user.locale ?? null),
+      (r) => {
+        setLocale(r.data?.user.locale ?? null);
+        setOffered(r.data?.features.includes("your_browser") ?? false);
+      },
       () => undefined,
     );
   }, [api]);
@@ -67,6 +85,14 @@ export function App() {
   }, [instance]);
 
   if (!ready) return null;
+  if (params.has("ask")) {
+    return (
+      <I18n locale={locale}>
+        <Header />
+        <AskHere />
+      </I18n>
+    );
+  }
   const pairing = params.has("pair") || !instance;
   return (
     <I18n locale={locale}>
@@ -80,6 +106,14 @@ export function App() {
           onChange={reload}
           onBack={() => setView("main")}
         />
+      ) : view === "hands" && api ? (
+        <HandsScreen
+          instance={instance}
+          api={api}
+          offered={offered}
+          tabAddress={tabAddress}
+          onBack={() => setView("main")}
+        />
       ) : (
         <>
           {notice && <NoticeBar notice={notice} instance={instance} onDone={() => void reload()} />}
@@ -89,6 +123,8 @@ export function App() {
               api={api}
               blocked={notice?.kind === "untrusted" || notice?.kind === "signedOut"}
               onInstances={() => setView("instances")}
+              // Where nobody turned it on, there is nothing to choose; who connected it can still disconnect it.
+              onHands={offered || connected ? () => setView("hands") : undefined}
             />
           )}
         </>

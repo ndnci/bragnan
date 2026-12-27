@@ -66,6 +66,7 @@
     "scanAnother": "Başqa səhifə",
     "scanDone": "Hazırdır",
     "scanName": "Skan {date}",
+    "sharedFailed": "Paylaşdığınız şey açıla bilmədi.",
     "voiceMode": "Bragnan ilə danış",
     "mic": "Diktə et",
     "voicePrivacy": "Bu telefonun nitq tanıması dediklərinizi Apple və ya Google-a göndərə bilər. Səsinizin sizdə qalması üçün parametrlərdə nüsxənizin səsini seçin.",
@@ -270,6 +271,15 @@
         "way_out": "API-lər üçün seçilmiş internet çıxışı heç nəyi buraxmadı. Onu “İnternet çıxışları” bölməsində yoxlayın və ya söndürün.",
         "address_refused": "Bu API serverin ünvanını rədd edir. İnternet çıxışı kömək edə bilər: “İnternet çıxışları” bölməsində API-lər üçün birini seçin."
       }
+    },
+    "media": {
+      "video": "{name} üzərində video",
+      "sound": "{name} üzərində dinləmək",
+      "link": "{name} üzərində",
+      "play": "Burada çal",
+      "stop": "Pleyeri bağla",
+      "open": "{name} üzərində aç",
+      "before": "{name} siz “{play}” düyməsini basana qədər heç nə tələb olunmur. O, daha sonra sizin ünvanınızı və bu Bragnanın ünvanını alır."
     }
   },
   "pick": {
@@ -297,6 +307,21 @@
     "refusedKey": "API bu açarı rədd etdi.",
     "notReached": "Qoşulmaq mümkün olmadı. Sayt səbəbini göstərir və düzəltməyə imkan verir."
   },
+  "mcp": {
+    "title": "{name} alətlərini birləşdirsin?",
+    "address": "Ünvan: {url}",
+    "outside": "Köməkçiniz xaricdən, məsələn, veb səhifədən bir şey oxudu. Birləşdirməzdən əvvəl bunun xidmətin öz ünvanı olduğundan əmin olun.",
+    "token": "Giriş tokeni",
+    "tokenKept": "Sınanır, sonra şifrələnmiş şəkildə saxlanılır. Köməkçi onu heç vaxt görmür.",
+    "connect": "Birləşdir",
+    "decline": "Rədd et",
+    "onSite": "Saytda aç",
+    "connected": "{name} birləşdirildi",
+    "declined": "Bu server rədd edildi və ya sonradan silindi.",
+    "signIn": "Bu server sizdən daxil olmağı xahiş edir: onu yeni açılmış saytda birləşdirin.",
+    "refusedToken": "Server bu tokeni rədd etdi.",
+    "notReached": "Birləşdirilə bilmədi. Sayt səbəbini izah edir."
+  },
   "approval": {
     "title": "İcazə ver: {title}?",
     "allow": "İcazə ver",
@@ -316,7 +341,10 @@
     "anyAddress": "Digər seçimlər istənilən ünvana aiddir, saytdan asılı olmayaraq.",
     "sameAction": "Digər seçimlər bunu etmək istədiyi hər dəfəyə aiddir.",
     "oneByOne": "Bir-bir",
-    "denyAll": "Bunları rədd et"
+    "denyAll": "Bunları rədd et",
+    "everything": "{service} ilə hər şey",
+    "everythingAbout": "{service}-in hər bir hərəkəti, hətta geri qaytarıla bilməyən. “Həmişə” bir şeyi məhv etdiyini söyləyənləri kənarda qoyur.",
+    "everythingDestroys": "{service}-in hər bir hərəkəti. “Həmişə” deyil: xidmət bunun bir şeyi məhv etdiyini söyləyir. Yuxarıda, təkbaşına icazə verin."
   },
   "inbox": {
     "approvals": "Cavabınızı gözləyir",
@@ -349,6 +377,12 @@
       "silentInfo": "Yalnız bu gələn qutusunda saxlanılır: bu telefonda, söhbətlərinizdə və ya e-poçtda bildiriş yoxdur.",
       "earlier": "Bir saat əvvəl",
       "later": "Bir saat sonra"
+    },
+    "again": {
+      "next": "Xatırlatma {when}",
+      "stop": "Mənə xatırlatmağı dayandır",
+      "stopped": "Bu barədə daha xatırlatma yoxdur.",
+      "start": "Mənə yenidən xatırlat"
     }
   },
   "tasks": {
@@ -515,5 +549,27 @@
     "openSettings": "Bu telefonun parametrlərini açın",
     "old": "Bu telefondakı veb səhifələri göstərən proqram bir ifadəni dinləmək üçün çox köhnədir. Android-də Play Store-da “Android System WebView” proqramını yeniləyin; iPhone-da isə iOS-u yeniləyin. Sonra yenidən cəhd edin.",
     "failed": "Sözü dinləyən xidmət başlamadı. Bu telefonun sizin instansiyanıza çatdığını yoxlayın, sonra yenidən cəhd edin."
+  },
+  "phoneAsks": {
+    "title": "Köməkçiniz bu telefondan soruşur",
+    "get": {
+      "where": "Harada olduğumu tap",
+      "contact": "Bir əlaqə seç",
+      "events": "Tədbirlərimə bax",
+      "add_event": "Təqvimi aç"
+    },
+    "willSend": "Bir dəfə göndərilən yalnız budur:",
+    "place": "Bu telefonun mövqeyi, {meters} m daxilində",
+    "noEvents": "Bu günlərdə heç nə yoxdur.",
+    "events": "{count, plural, one {# tədbir} other {# tədbir}}",
+    "allDay": "Bütün gün",
+    "send": "Göndər",
+    "decline": "Cavab vermə",
+    "sent": "Köməkçinizə göndərildi.",
+    "declined": "Göndərilmədi.",
+    "notAllowed": "Bu telefon Bragnanın bunu görməsinə icazə vermir. Bunu onun parametrlərində dəyişə bilərsiniz.",
+    "openSettings": "Parametrləri aç",
+    "failed": "Bu telefon onu verə bilmədi. Yenidən cəhd edin və ya cavab verməyin.",
+    "unavailable": "Tətbiqin bu versiyası bunu edə bilməz."
   }
 }

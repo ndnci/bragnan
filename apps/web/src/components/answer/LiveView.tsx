@@ -9,9 +9,10 @@ import {
   type Followed,
 } from "@bragnan/client/live";
 import { viewOf, type ViewName } from "@bragnan/client/views";
-import { ActionIcon, Alert, Button, Popover, Tooltip, useDirection } from "@mantine/core";
+import { ActionIcon, Button, Popover, Tooltip, useDirection } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import { useIntersection } from "@mantine/hooks";
-import { IconAlertTriangle, IconPlugConnected, IconRefresh, IconSettings } from "@tabler/icons-react";
+import { IconPlugConnected, IconRefresh, IconSettings } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useMemo, useState, type ReactNode } from "react";
 import { useLiveView } from "@/lib/live";
@@ -124,15 +125,7 @@ export function LiveView({
 function Problem({ fix, children }: { fix: ReactNode; children: ReactNode }) {
   const { dir } = useDirection();
   return (
-    <Alert
-      dir={dir}
-      color="yellow"
-      variant="light"
-      role="status"
-      p="xs"
-      className="w-full"
-      icon={<IconAlertTriangle size={16} aria-hidden="true" />}
-    >
+    <Alert dir={dir} color="yellow" variant="light" role="status" p="xs" className="w-full">
       <div className="flex flex-col items-start gap-2 [overflow-wrap:anywhere]">
         {children}
         {fix}

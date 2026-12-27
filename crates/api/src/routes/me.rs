@@ -2,7 +2,7 @@
 
 use axum::{Json, extract::State, http::StatusCode};
 use bragnan_agent::policy;
-use bragnan_core::{Error, ErrorKind};
+use bragnan_core::{Error, ErrorKind, players};
 use bragnan_identity::preferences::PreferencesUpdate;
 use bragnan_identity::profile::{self, Me, ProfileUpdate};
 use bragnan_identity::roles::MyRole;
@@ -29,6 +29,10 @@ pub struct MeDto {
     pub home_layout: String,
     /// What this instance offers, among the features with a switch of their own (ADR-0157).
     pub features: Vec<String>,
+    /// The most times it lets one request go on by itself at a limit; 0: never (ADR-0223).
+    pub go_on_alone_most: u16,
+    /// The PeerTube servers whose videos play in an answer, while `outside_media` is on (ADR-0180).
+    pub video_sites: Vec<String>,
     /// Where the owner of an instance that a service hosts finds their subscription (ADR-0148). Nobody
     /// else is told, and an instance people host themselves has none.
     pub hosting_account_url: Option<String>,
@@ -87,6 +91,11 @@ pub struct PreferencesDto {
     /// Whether requests are filed under topics by themselves: `instance` (as the instance does), `auto`,
     /// `propose` or `off`.
     pub topics: String,
+    /// Which of their requests give way to one they mark as urgent: `all`, `needed` (as few as it takes for it
+    /// to start at once) or `off` (no request is urgent).
+    pub urgent: String,
+    /// Their requests see each other, tell each other what they found, wait for one another and hand work over.
+    pub together: bool,
     /// What they correct by hand teaches their assistant; `false` turns off all the ones below.
     pub corrections: bool,
     /// The requests they file under a topic themselves teach it.
@@ -101,6 +110,23 @@ pub struct PreferencesDto {
     pub corrections_notifications: bool,
     /// The email drafts they rewrite before sending them.
     pub corrections_drafts: bool,
+    /// The limits that stop their requests again and again: better ones are proposed (ADR-0223).
+    pub corrections_limits: bool,
+    /// How many times one request goes on by itself at a limit of the instance: 1, 2, 3, 5 or 10; 0 never.
+    pub go_on_alone: i32,
+    /// The tasks left to the assistant are begun by it (ADR-0163).
+    pub tasks_alone: bool,
+    /// The assistant proposes better automations and repairs programs that fail (ADR-0194).
+    pub automation_care: bool,
+    /// What the assistant does when it tidies their memory (ADR-0191): `propose`, `apply` or `off`.
+    pub memory_tidy: String,
+    /// Where a weighty action that nobody is asked about is looked at once more (ADR-0195): `free` (where the
+    /// assistant acts without asking), `always` or `never`.
+    pub second_opinion: String,
+    /// Personal data is taken out of what is sent to every model that is not on their own network (ADR-0197).
+    pub hide_personal: bool,
+    /// What is hidden besides addresses and numbers, which are recognized: 100 words or groups of words at most.
+    pub hidden_words: Vec<String>,
     /// The rows of the avatar's menu that also have a button in the bar at the top: a place of the menu
     /// (`files`, `tasks`…), `theme`, `logout`, or `workspace:<id>`.
     pub header: Vec<String>,
@@ -187,6 +213,8 @@ impl From<Me> for MeDto {
                     sphere: m.user.preferences.sphere,
                     learning: m.user.preferences.learning,
                     topics: m.user.preferences.topics,
+                    urgent: m.user.preferences.urgent,
+                    together: m.user.preferences.together,
                     corrections: m.user.preferences.corrections,
                     corrections_topics: m.user.preferences.corrections_topics,
                     corrections_files: m.user.preferences.corrections_files,
@@ -194,6 +222,14 @@ impl From<Me> for MeDto {
                     corrections_approvals: m.user.preferences.corrections_approvals,
                     corrections_notifications: m.user.preferences.corrections_notifications,
                     corrections_drafts: m.user.preferences.corrections_drafts,
+                    corrections_limits: m.user.preferences.corrections_limits,
+                    go_on_alone: m.user.preferences.go_on_alone,
+                    tasks_alone: m.user.preferences.tasks_alone,
+                    automation_care: m.user.preferences.automation_care,
+                    memory_tidy: m.user.preferences.memory_tidy,
+                    second_opinion: m.user.preferences.second_opinion,
+                    hide_personal: m.user.preferences.hide_personal,
+                    hidden_words: m.user.preferences.hidden_words,
                     header: m.user.preferences.header,
                 },
                 avatar,
@@ -224,6 +260,8 @@ impl From<Me> for MeDto {
             instance_halted: false,
             home_layout: bragnan_core::layouts::FIRST.into(),
             features: Vec::new(),
+            go_on_alone_most: 0,
+            video_sites: Vec::new(),
             hosting_account_url: None,
             hosting_subscription: false,
         }
@@ -240,7 +278,11 @@ pub(crate) async fn with_halt_state(
     let mut tx = state.db.scoped(scope).await?;
     dto.instance_halted = policy::instance_halted(&mut tx).await?;
     dto.home_layout = state.cfg.home_layout.into();
+    dto.go_on_alone_most = state.cfg.requests.go_on_alone;
     dto.features = state.cfg.features.ids().map(str::to_owned).collect();
+    if state.cfg.features.has(players::FEATURE) {
+        dto.video_sites.clone_from(&state.cfg.video_sites);
+    }
     if dto.role.key.as_deref() == Some("owner") {
         dto.hosting_account_url = state.cfg.cloud_account_url.clone();
         dto.hosting_subscription = state.cfg.cloud_subscription.is_some();
@@ -291,6 +333,9 @@ pub struct UpdatePreferencesRequest {
     /// `instance`, `propose` or `off`.
     pub learning: Option<String>,
     pub topics: Option<String>,
+    /// `all`, `needed` or `off`.
+    pub urgent: Option<String>,
+    pub together: Option<bool>,
     pub corrections: Option<bool>,
     pub corrections_topics: Option<bool>,
     pub corrections_files: Option<bool>,
@@ -298,6 +343,16 @@ pub struct UpdatePreferencesRequest {
     pub corrections_approvals: Option<bool>,
     pub corrections_notifications: Option<bool>,
     pub corrections_drafts: Option<bool>,
+    pub corrections_limits: Option<bool>,
+    /// 0, 1, 2, 3, 5 or 10.
+    pub go_on_alone: Option<i32>,
+    pub tasks_alone: Option<bool>,
+    pub automation_care: Option<bool>,
+    pub memory_tidy: Option<String>,
+    pub second_opinion: Option<String>,
+    pub hide_personal: Option<bool>,
+    /// The whole list, empty for none; 2 to 80 characters each.
+    pub hidden_words: Option<Vec<String>>,
     /// The whole list, empty for none.
     pub header: Option<Vec<String>>,
 }
@@ -331,6 +386,8 @@ pub async fn update_me(
                 sphere: p.sphere,
                 learning: p.learning,
                 topics: p.topics,
+                urgent: p.urgent,
+                together: p.together,
                 corrections: p.corrections,
                 corrections_topics: p.corrections_topics,
                 corrections_files: p.corrections_files,
@@ -338,6 +395,14 @@ pub async fn update_me(
                 corrections_approvals: p.corrections_approvals,
                 corrections_notifications: p.corrections_notifications,
                 corrections_drafts: p.corrections_drafts,
+                corrections_limits: p.corrections_limits,
+                go_on_alone: p.go_on_alone,
+                tasks_alone: p.tasks_alone,
+                automation_care: p.automation_care,
+                memory_tidy: p.memory_tidy,
+                second_opinion: p.second_opinion,
+                hide_personal: p.hide_personal,
+                hidden_words: p.hidden_words,
                 header: p.header,
             }),
         },

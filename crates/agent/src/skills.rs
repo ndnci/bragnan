@@ -17,6 +17,7 @@ use time::OffsetDateTime;
 use uuid::Uuid;
 
 pub const MAX_FILE_BYTES: usize = 64 * 1024;
+pub const MAX_NAME: usize = 64;
 const MAX_INSTRUCTIONS: usize = 20_000;
 const MAX_DESCRIPTION: usize = 500;
 const MAX_TOOLS: usize = 20;
@@ -91,7 +92,7 @@ fn invalid(field: &str, code: &str) -> Error {
 
 pub fn valid_name(name: &str) -> bool {
     !name.is_empty()
-        && name.len() <= 64
+        && name.len() <= MAX_NAME
         && !name.starts_with('-')
         && !name.ends_with('-')
         && !name.contains("--")

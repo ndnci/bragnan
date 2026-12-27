@@ -11,6 +11,7 @@ rust-version.workspace = true
 workspace = true
 
 [dependencies]
+base64.workspace = true
 bragnan-core.workspace = true
 bragnan-sandbox.workspace = true
 bragnan-db.workspace = true

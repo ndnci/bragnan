@@ -1,6 +1,7 @@
 "use client";
 
-import { Alert, Anchor, Button, Switch, TextInput } from "@mantine/core";
+import { Anchor, Button, Switch, TextInput } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import { useDebouncedValue } from "@mantine/hooks";
 import { IconExternalLink, IconPlus, IconSearch } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
@@ -179,7 +180,11 @@ function CatalogRow({ model: m, status }: { model: LocalCatalogModel; status: Lo
             </InfoBadge>
           ) : (
             here.state === "available" && (
-              <DownloadButton id={m.id} reason={stops.map(say).filter(Boolean).join(" ") || null} />
+              <DownloadButton
+                id={m.id}
+                size={bytes(m.size)}
+                reason={stops.map(say).filter(Boolean).join(" ") || null}
+              />
             )
           )}
           {m.page && (

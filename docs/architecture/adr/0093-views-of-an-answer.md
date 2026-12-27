@@ -1,6 +1,6 @@
 # ADR-0093: An answer shows more than text, in a format that belongs to no component library
 
-Status: Accepted · Date: 2026-12-20 · Follows [ADR-0092](0092-answer-card.md) · Amended by [ADR-0122](0122-cards-to-use.md)
+Status: Accepted · Date: 2026-12-20 · Follows [ADR-0092](0092-answer-card.md) · Amended by [ADR-0122](0122-cards-to-use.md) and [ADR-0180](0180-players-of-other-sites.md)
 
 ## Context
 An answer laid out is still text. Costs over a year, three hotels to compare, a route, a decision to

@@ -105,5 +105,33 @@
   "reminders": {
     "library": "Kitapları kütüphaneye geri götür",
     "cake": "Sam'e pastayı sor"
+  },
+  "tables": {
+    "quotes": "Ev için teklifler",
+    "quotesAbout": "Kim ne teklif etti ve ben neye karar verdim.",
+    "company": "Şirket",
+    "state": "Nerede olduğu",
+    "asked": "İstenen",
+    "received": "Alınan",
+    "accepted": "Kabul edilen",
+    "declined": "Reddedilen",
+    "work": "İş",
+    "roof": "Çatı",
+    "gutters": "Oluklar",
+    "terrace": "Teras",
+    "price": "Fiyat",
+    "deposit": "% 30 depozito",
+    "visit": "Ziyaret",
+    "insured": "Sigortalı",
+    "email": "E-posta",
+    "waiting": "Cevap bekleniyor",
+    "books": "Okunacak kitaplar",
+    "title": "Başlık",
+    "pages": "Sayfalar",
+    "read": "Okundu",
+    "before": "Önce okunacak",
+    "novel": "Deniz kenarında kısa bir roman",
+    "essay": "Yürüyüş üzerine bir deneme",
+    "letters": "Nora'nın önerdiği mektuplar"
   }
 }

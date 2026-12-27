@@ -8,7 +8,9 @@ import * as Clipboard from "expo-clipboard";
 import { useTranslations } from "use-intl";
 import { inlineText, parseMarkdown, readableMath, type Block, type Inline } from "@bragnan/client";
 import { highlight } from "@bragnan/client/highlight";
+import { linkAlone, mayPlay } from "@bragnan/client/media";
 import { Filled } from "./answer/context";
+import { MediaLink } from "./answer/Media";
 import { ViewBlock } from "./answer/ViewBlock";
 import { Enlargeable } from "./pictures";
 import { useApp } from "../state";
@@ -67,7 +69,7 @@ function OneBlock({ block }: { block: Block }) {
         </Text>
       );
     case "paragraph":
-      return <Paragraph content={block.content} />;
+      return <PlayedOrWritten block={block} />;
     case "quote":
       return (
         <View style={[styles.quote, { borderColor: theme.accent }]}>
@@ -122,6 +124,14 @@ function CodeOrView({ block }: { block: Extract<Block, { kind: "code" }> }) {
   const code = <Code text={block.text} lang={block.lang} closed={block.closed} />;
   if (depth >= MAX_VIEWS || !block.lang.startsWith("view:")) return code;
   return <ViewBlock block={block} instead={code} />;
+}
+
+/** A link to a video or a sound alone on its line plays there (ADR-0180). */
+function PlayedOrWritten({ block }: { block: Extract<Block, { kind: "paragraph" }> }) {
+  const plays = useContext(Inside) < MAX_VIEWS;
+  const alone = useMemo(() => (plays ? linkAlone(block) : null), [plays, block]);
+  const written = <Paragraph content={block.content} />;
+  return alone && mayPlay(alone.url) ? <MediaLink {...alone} instead={written} /> : written;
 }
 
 /** Words, and the pictures among them: a picture cannot be inside a text, it goes under it. */

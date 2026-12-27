@@ -136,8 +136,12 @@ moment, see [Your backups](backups.md).
 
 ## From a server over SSH
 
-In **My Bragnan → Import**, choose **From a server (SSH)**, then give the server, its SSH port, the
-account the other assistant runs as and the folder (`~/.openclaw`, `~/.hermes`, `~/.claude`,
+In **My Bragnan → Import**, choose **From a server (SSH)**. There are two ways: **I know where it is**, where the server
+sends one folder and nothing else, and **Ask Bragnan to take care of it**, [further down](#ask-bragnan-to-take-care-of-it).
+
+### You know where it is
+
+Give the server, its SSH port, the account the other assistant runs as and the folder (`~/.openclaw`, `~/.hermes`, `~/.claude`,
 `~/.nanobot`, `~/.zeroclaw`, or another folder). ([ADR-0057](../architecture/adr/0057-imports-over-ssh.md))
 
 1. **Allow the key.** Bragnan makes a key for this import only and shows one line. Add it, as one
@@ -156,6 +160,33 @@ account the other assistant runs as and the folder (`~/.openclaw`, `~/.hermes`, 
 A server on your own network (a `192.168.…` address, for example) is refused unless the
 administrator lists it in **Administration → Network and trust**. A
 key you do not use is deleted after a day; **Delete this key** does it at once.
+
+### Ask Bragnan to take care of it
+
+You do not know where the folder is, the first way failed, or you would rather not do the rest by hand: choose **Ask Bragnan
+to take care of it**. You allow a key and check the server's fingerprint in the same way, then press **Start**. A
+conversation opens, where Bragnan ([ADR-0181](../architecture/adr/0181-the-assistant-moves-a-person-in.md)):
+
+1. looks at the server: which assistant it is, where its data is, how it runs, what it does by itself;
+2. reads its current documentation if it needs to;
+3. brings its folder here and imports it, except the keys and passwords: you tick those yourself on the screen of the
+   import;
+4. compares what was there with what arrived;
+5. tells you what did not come and how to have it here, then asks whether to pause the old assistant, and with which command
+   it starts again.
+
+**What it may change there** is your choice. With **Ask me before changing anything**, looking and bringing go on
+without you, and every other command is shown to you whole and waits for your answer. With **Do the simple things alone**, it
+also pauses, starts again and exports the old assistant without asking; the rest still waits for you. It has no reason to delete
+anything there: say no if it asks.
+
+Know what you allow: until it is done, or for a day at most, **this key lets Bragnan run commands on that server** as the
+account you name. Do it only on a server of yours. Bragnan deletes the key when it is done; **Stop and delete the
+key** does it at once. Remove the line from `authorized_keys` too.
+
+It uses your model, so it costs what a long request costs, and it runs 200 commands at most on one server. An assistant that is
+not in the table above can be brought this way too: its documents and its files are imported, not its conversations. An
+administrator can turn this way off in **Administration → Features**.
 
 ## Good to know
 

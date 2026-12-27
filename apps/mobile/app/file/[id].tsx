@@ -15,7 +15,7 @@ import { useSeen } from "@/board";
 import { useApi, useApp } from "@/state";
 import { useFailure } from "@/ui/failure";
 import { MONO } from "@/ui/fonts";
-import { AboveKeyboard, Button, Note } from "@/ui/kit";
+import { AboveKeyboard, Button, Notice } from "@/ui/kit";
 import { SkeletonText } from "@/ui/Skeleton";
 import { useTheme } from "@/ui/theme";
 import { TextInput } from "@/ui/Text";
@@ -56,9 +56,9 @@ export default function FileScreen() {
       ) : (
         <View style={styles.body}>
           {opened.isError ? (
-            <Note tone="danger">{tc("error")}</Note>
+            <Notice tone="danger">{tc("error")}</Notice>
           ) : content === null ? (
-            <Note tone="warn">{t("notUtf8")}</Note>
+            <Notice tone="warn">{t("notUtf8")}</Notice>
           ) : (
             <SkeletonText />
           )}
@@ -169,7 +169,7 @@ function Editor({
         ]}
       />
       <View style={[styles.bar, { borderColor: theme.line, paddingBottom: 12 + bottom }]}>
-        <View style={styles.fill}>{note && <Note tone={note.tone}>{note.text}</Note>}</View>
+        <View style={styles.fill}>{note && <Notice tone={note.tone}>{note.text}</Notice>}</View>
         <Button
           label={tc("save")}
           busy={save.isPending}

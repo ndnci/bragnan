@@ -105,5 +105,33 @@
   "reminders": {
     "library": "図書館に本を返す",
     "cake": "サムにケーキのことを聞く"
+  },
+  "tables": {
+    "quotes": "家の見積もり",
+    "quotesAbout": "誰が何を提案したか、そして私が決めたこと。",
+    "company": "会社",
+    "state": "所在地",
+    "asked": "リクエスト済み",
+    "received": "受領済み",
+    "accepted": "承認済み",
+    "declined": "辞退済み",
+    "work": "作業",
+    "roof": "屋根",
+    "gutters": "雨樋",
+    "terrace": "テラス",
+    "price": "価格",
+    "deposit": "頭金30%",
+    "visit": "訪問",
+    "insured": "保険加入",
+    "email": "メール",
+    "waiting": "回答待ち",
+    "books": "読むべき本",
+    "title": "タイトル",
+    "pages": "ページ数",
+    "read": "読了",
+    "before": "読む順番",
+    "novel": "海辺の短編小説",
+    "essay": "散歩についてのエッセイ",
+    "letters": "ノーラが勧めた手紙"
   }
 }

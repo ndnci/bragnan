@@ -14,12 +14,15 @@ use axum::{
 use bragnan_agent::imports::reading::{self, Conversations, Messages};
 use bragnan_agent::imports::remote::{self, HostKey, NewRemote, Remote};
 use bragnan_agent::imports::{self, AgentImport, Choice, Imports, Part, digest, job};
+use bragnan_agent::runs::{self, StartRun};
+use bragnan_core::access::Capability;
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_files::Limits;
 use serde::Deserialize;
 use utoipa::{IntoParams, ToSchema};
 use uuid::Uuid;
 
+use super::runs::CreatedRun;
 use crate::{
     auth::Authed,
     error::{ApiResult, Problem},
@@ -335,6 +338,9 @@ pub async fn create_remote(
     Authed(ctx): Authed,
     Json(req): Json<NewRemote>,
 ) -> ApiResult<(StatusCode, Json<Remote>)> {
+    if req.mode == remote::Mode::Assistant {
+        assistant_on(&state)?;
+    }
     let out = remote::create(&state.db, &state.envelope, ctx.scope(), &req).await?;
     Ok((StatusCode::CREATED, Json(out)))
 }
@@ -398,6 +404,79 @@ pub async fn fetch_remote(
     )
     .await?;
     Ok((StatusCode::CREATED, Json(out)))
+}
+
+#[derive(Deserialize, ToSchema)]
+#[schema(as = StartAgentImportRemote)]
+pub struct StartRequest {
+    /// The host key fingerprint the person confirmed (`SHA256:…`).
+    pub host_key: String,
+    /// What the person asks, in their language: the first message of the conversation.
+    pub text: String,
+}
+
+/// The longest first message.
+const ASKED: usize = 2_000;
+
+/// Lets the assistant take care of the old server (ADR-0181): checks that it is the one the person confirmed and
+/// that it lets the key in, then starts the conversation that moves them in. The key is deleted when the assistant is
+/// done, when the person stops it, or after a day.
+#[utoipa::path(post, operation_id = "startAgentImportRemote", path = "/api/v1/imports/remote/{id}/start", tag = "imports",
+    params(("id" = Uuid, Path)), request_body = StartRequest,
+    responses((status = 201, body = CreatedRun), (status = 403, body = Problem), (status = 404, body = Problem),
+        (status = 409, body = Problem), (status = 422, body = Problem), (status = 429, body = Problem)))]
+pub async fn start_remote(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Json(req): Json<StartRequest>,
+) -> ApiResult<(StatusCode, Json<CreatedRun>)> {
+    assistant_on(&state)?;
+    ctx.capabilities.require(Capability::Connect)?;
+    if req.text.trim().is_empty() || req.text.chars().count() > ASKED {
+        return Err(Error::field("text", "invalid").into());
+    }
+    limit(&state, &ctx)?;
+    let settings = remote_settings(&state);
+    remote::begin(
+        &state.db,
+        &state.envelope,
+        &settings,
+        ctx.scope(),
+        id,
+        &req.host_key,
+    )
+    .await?;
+    let (run, message) = runs::start(
+        &state.db,
+        ctx.scope(),
+        StartRun {
+            text: req.text,
+            new_topic: true,
+            moving: Some(id),
+            ..StartRun::default()
+        },
+    )
+    .await?;
+    Ok((
+        StatusCode::CREATED,
+        Json(CreatedRun {
+            run: run.into(),
+            message: message.into(),
+        }),
+    ))
+}
+
+/// Whether the instance lets the assistant take care of an old server.
+fn assistant_on(state: &AppState) -> Result<(), Error> {
+    if state.cfg.features.has(bragnan_agent::moving::FEATURE) {
+        Ok(())
+    } else {
+        Err(Error::new(
+            ErrorKind::Forbidden,
+            "Moving in with the help of the assistant is turned off on this instance.",
+        ))
+    }
 }
 
 /// Stops waiting for the folder and deletes the import's key.

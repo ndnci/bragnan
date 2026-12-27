@@ -41,6 +41,10 @@ pub struct Options {
     pub pkce: bool,
     /// Offer dynamic client registration.
     pub registration: bool,
+    /// Announce that it says who it is when the person comes back.
+    pub names_itself: bool,
+    /// Read the document at a client's own address: any `https` client ID is known.
+    pub client_documents: bool,
     /// The person refuses at the consent screen.
     pub deny: bool,
 }
@@ -54,6 +58,8 @@ impl Default for Options {
             granted: None,
             pkce: true,
             registration: true,
+            names_itself: false,
+            client_documents: false,
             deny: false,
         }
     }
@@ -206,6 +212,10 @@ async fn metadata(State(s): State<Arc<Mutex<Shared>>>) -> Response {
     if o.registration {
         m["registration_endpoint"] = json!(format!("{i}/register"));
     }
+    m["authorization_response_iss_parameter_supported"] = json!(o.names_itself);
+    if o.client_documents {
+        m["client_id_metadata_document_supported"] = json!(true);
+    }
     Json(m).into_response()
 }
 
@@ -248,6 +258,9 @@ async fn authorize(
     s.log.push("authorize".into());
     let o = options(&s);
     let client = q.get("client_id").cloned().unwrap_or_default();
+    if o.client_documents && client.starts_with("https://") {
+        s.clients.entry(client.clone()).or_insert(None);
+    }
     let known = client == CLIENT_ID || s.clients.contains_key(&client);
     let (Some(redirect), Some(state), Some(challenge)) =
         (q.get("redirect_uri"), q.get("state"), q.get("code_challenge"))

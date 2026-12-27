@@ -15,6 +15,33 @@
     "file": "crates/memory/src/extract.rs",
     "find": "MAX_INPUT_BYTES: usize = "
   },
+  "comparedModels": { "value": 3, "file": "crates/agent/src/compare.rs", "find": "MAX_MODELS: usize = " },
+  "keptFolders": { "value": 20, "file": "crates/agent/src/kept_folders.rs", "find": "MAX_FOLDERS: i64 = " },
+  "keptDocuments": {
+    "value": 500,
+    "file": "crates/agent/src/kept_folders.rs",
+    "find": "MAX_FILES: usize = "
+  },
+  "keptMb": {
+    "value": 500,
+    "per": 1048576,
+    "file": "crates/agent/src/kept_folders.rs",
+    "find": "MAX_BYTES: i64 = "
+  },
+  "keptHours": { "value": 6, "file": "crates/agent/src/kept_folders.rs", "find": "EVERY_HOURS: i64 = " },
+  "tidyUndoDays": { "value": 30, "file": "crates/memory/src/tidy.rs", "find": "UNDO_DAYS: i32 = " },
+  "hiddenWords": { "value": 100, "file": "crates/core/src/personal.rs", "find": "MOST_WORDS: usize = " },
+  "recordingHours": { "value": 4, "file": "crates/agent/src/recordings.rs", "find": "MAX_HOURS: u16 = " },
+  "demonstrationMinutes": {
+    "value": 10,
+    "file": "apps/web/src/lib/demonstration.ts",
+    "find": "MAX_MINUTES = "
+  },
+  "demonstrationPictures": {
+    "value": 20,
+    "file": "apps/web/src/lib/demonstration.ts",
+    "find": "MAX_MOMENTS = "
+  },
   "scanPages": { "value": 60, "file": "crates/memory/src/pages.rs", "find": "MAX_PAGES: usize = " },
   "pictureMb": {
     "value": 10,
@@ -87,6 +114,26 @@
     "file": "crates/automations/src/script.rs",
     "find": "MAX_STATE: usize = "
   },
+  "taskMorning": { "value": 8, "file": "crates/agent/src/alone.rs", "find": "MORNING: i32 = " },
+  "tasksAloneADay": { "value": 20, "file": "crates/agent/src/alone.rs", "find": "PER_DAY: i64 = " },
+  "phoneCallMinutes": {
+    "value": 10,
+    "file": "crates/agent/src/calls.rs",
+    "find": "LONGEST: Duration = Duration::from_secs(",
+    "per": 60
+  },
+  "phoneCallsADay": { "value": 10, "file": "crates/agent/src/calls.rs", "find": "A_DAY: i64 = " },
+  "goalTurns": { "value": 10, "file": "crates/agent/src/goals.rs", "find": "const TURNS: i16 = " },
+  "goalTurnsMost": { "value": 50, "file": "crates/agent/src/goals.rs", "find": "MOST_TURNS: i16 = " },
+  "goalsOpen": { "value": 5, "file": "crates/agent/src/goals.rs", "find": "MAX_OPEN: i64 = " },
+  "goalTurnsADay": { "value": 100, "file": "crates/agent/src/goals.rs", "find": "PER_DAY: i64 = " },
+  "automationWords": {
+    "value": 20,
+    "file": "crates/automations/src/words.rs",
+    "find": "MAX_WORDS: usize = "
+  },
+  "automationAnswers": { "value": 5, "file": "crates/automations/src/care.rs", "find": "ANSWERS: i64 = " },
+  "automationFailures": { "value": 3, "file": "crates/automations/src/care.rs", "find": "FAILURES: i64 = " },
   "runsInParallel": {
     "value": 3,
     "file": "crates/automations/src/engine.rs",
@@ -159,11 +206,22 @@
     "file": "crates/db/migrations/20270103000001_mcp_stdio.sql",
     "find": "CHECK (cardinality(env_names) <= "
   },
+  "oldServerCommands": {
+    "value": 200,
+    "file": "crates/agent/src/imports/remote.rs",
+    "find": "MAX_COMMANDS: i32 = "
+  },
   "computerRunMinutes": {
     "value": 5,
     "per": 60,
     "file": "crates/computer/src/run.rs",
     "find": "TIME: Duration = Duration::from_secs("
+  },
+  "codingAgentMinutes": {
+    "value": 40,
+    "per": 60,
+    "file": "crates/computer/src/order.rs",
+    "find": "CODE_TIME: std::time::Duration = std::time::Duration::from_secs("
   },
   "computerLookMinutes": {
     "value": 15,
@@ -175,6 +233,11 @@
     "value": 90,
     "file": "crates/agent/src/computers.rs",
     "find": "KEPT_DAYS: i32 = "
+  },
+  "phoneDays": {
+    "value": 62,
+    "file": "crates/agent/src/asks.rs",
+    "find": "pub const DAYS: i64 = "
   },
   "calendarDays": {
     "value": 7,
@@ -210,5 +273,12 @@
     "value": 45,
     "file": "crates/agent/src/robots.rs",
     "find": "MINUTES: [i32; 3] = [5, 15, "
-  }
+  },
+  "tableFileMb": {
+    "value": 20,
+    "per": 1048576,
+    "file": "crates/tables/src/sheet.rs",
+    "find": "MAX_FILE: usize = "
+  },
+  "tableRows": { "value": 50000, "file": "crates/tables/src/lib.rs", "find": "MAX_ROWS: i64 = " }
 }

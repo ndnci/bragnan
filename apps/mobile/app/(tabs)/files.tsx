@@ -12,7 +12,7 @@ import { openFile } from "@/native";
 import { useApi, useApp } from "@/state";
 import { useFailure } from "@/ui/failure";
 import { Icon } from "@/ui/icons";
-import { Button, Note, Row } from "@/ui/kit";
+import { Button, Note, Notice, Row } from "@/ui/kit";
 import { SkeletonRows } from "@/ui/Skeleton";
 import { useTheme } from "@/ui/theme";
 import { Text } from "@/ui/Text";
@@ -33,7 +33,7 @@ export default function Files() {
   const qc = useQueryClient();
   const router = useRouter();
   const [trail, setTrail] = useState<Place[]>([]);
-  const [note, setNote] = useState<{ text: string; tone?: "danger" | "ok" }>();
+  const [note, setNote] = useState<{ text: string; tone: "danger" | "ok" }>();
   const here = trail.at(-1)?.id ?? null;
   const listing = useQuery({
     queryKey: ["files", instance?.id, here],
@@ -77,7 +77,7 @@ export default function Files() {
         </Text>
         <Button label={t("upload")} busy={send.isPending} onPress={() => send.mutate()} />
       </View>
-      {note && <Note tone={note.tone}>{note.text}</Note>}
+      {note && <Notice tone={note.tone}>{note.text}</Notice>}
       {trail.length > 0 && (
         <Row onPress={() => setTrail((p) => p.slice(0, -1))} accessibilityLabel={tc("back")}>
           <Text style={[styles.name, { color: theme.accent }]}>← {tc("back")}</Text>

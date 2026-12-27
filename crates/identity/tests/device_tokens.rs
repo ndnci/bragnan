@@ -48,6 +48,7 @@ async fn login(db: &bragnan_db::Db, kind: SessionKind) -> session::IssuedSession
     {
         LoginOutcome::Success(s) => s,
         LoginOutcome::SecondFactorRequired { .. } => panic!("no second factor here"),
+        LoginOutcome::NoAccount => panic!("this account is there"),
     }
 }
 

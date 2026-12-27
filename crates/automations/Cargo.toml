@@ -14,6 +14,7 @@ workspace = true
 bragnan-core.workspace = true
 bragnan-db.workspace = true
 bragnan-notify.workspace = true
+bragnan-tables.workspace = true
 bragnan-tasks.workspace = true
 bragnan-vault.workspace = true
 bragnan-views.workspace = true

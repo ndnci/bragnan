@@ -4,7 +4,7 @@ import { Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { useFormatter, useTranslations } from "use-intl";
 import { MICROS, toMicros } from "@bragnan/client/money";
 import { DURATIONS, formatMinutes, type RequestOptions } from "@bragnan/client/requestLimits";
-import { Button, Field, Label, Note } from "../kit";
+import { Button, Field, Label, Note, Notice } from "../kit";
 import { useTheme } from "../theme";
 import { useCurrency } from "./message";
 import { Text } from "@/ui/Text";
@@ -52,7 +52,7 @@ export function LimitsForm({
           }}
           inputMode="decimal"
         />
-        <Note tone={wrong ? "danger" : undefined}>{t(wrong ? "invalidAmount" : "amountHelp")}</Note>
+        {wrong ? <Notice tone="danger">{t("invalidAmount")}</Notice> : <Note>{t("amountHelp")}</Note>}
         <Label>{t("time")}</Label>
         <View accessibilityRole="radiogroup" accessibilityLabel={t("time")} style={styles.times}>
           {[null, ...times].map((m) => {

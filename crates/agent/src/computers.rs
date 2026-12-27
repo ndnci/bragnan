@@ -9,6 +9,7 @@ use base64::Engine as _;
 use base64::engine::general_purpose::URL_SAFE_NO_PAD;
 use bragnan_computer::answer::{Answer, Done, Failed, Outcome, Screen};
 use bragnan_computer::order::{ACTS, LASTS, Move, Order, PROTOCOL, Signed, What};
+use bragnan_computer::pages::is_site;
 use bragnan_computer::rights::{Decision, HOLDS, Rights};
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_core::ids::new_id;
@@ -28,7 +29,8 @@ pub const BEATS: Duration = Duration::from_secs(15);
 /// Without a sign for this long, a computer is away.
 const AWAY: f64 = 45.0;
 /// An order still open after this long lost whoever waited for it.
-const FORGOTTEN: f64 = 20.0 * 60.0;
+/// The work of a coding agent is the longest.
+const FORGOTTEN: f64 = 65.0 * 60.0;
 /// Whoever waits for an order says so this often. Without a word for longer, nobody does: a worker that was
 /// cut off leaves nothing to be done on somebody's computer.
 const WANTED: f64 = 5.0;
@@ -53,7 +55,18 @@ pub struct Computer {
     pub created_at: OffsetDateTime,
 }
 
+/// The system of a browser, which is a computer that has only sites (ADR-0169).
+pub const BROWSER: &str = "browser";
+/// Off until an administrator turns it on: what a person does on the web can then be done by a request.
+pub const BROWSER_FEATURE: &str = "your_browser";
+/// The switch of `computer_code`, off as well (ADR-0213): a coding agent runs as its person does.
+pub const CODING_FEATURE: &str = "coding_agents";
+
 impl Computer {
+    pub fn is_browser(&self) -> bool {
+        self.system == BROWSER
+    }
+
     pub fn called(&self) -> &str {
         self.name.as_deref().unwrap_or("computer")
     }
@@ -96,7 +109,13 @@ impl Computer {
     fn compared(&self, what: &What) -> What {
         let mut what = what.clone();
         match &mut what {
-            What::Rights {} | What::Look {} | What::Act { .. } => {}
+            What::Rights {}
+            | What::Look {}
+            | What::Act { .. }
+            | What::Tabs {}
+            | What::Open { .. }
+            | What::Page { .. }
+            | What::Use { .. } => {}
             What::List { path }
             | What::Find { path, .. }
             | What::Read { path }
@@ -120,6 +139,7 @@ impl Computer {
             What::Run { program, folder, .. } => {
                 (*program, *folder) = (self.path(program), self.path(folder))
             }
+            What::Code { folder, .. } => *folder = self.path(folder),
         }
         what
     }
@@ -163,26 +183,55 @@ pub struct Told {
 /// The most folders and programs a computer may tell.
 const MOST_RIGHTS: usize = 200;
 const LONGEST_PATH: usize = 1024;
+/// The longest name of a coding agent: a computer may know one that this server does not yet.
+const LONGEST_ID: usize = 30;
 
 pub async fn tell(tx: &mut Tx, scope: Scope, id: Uuid, told: &Told) -> Result<(), Error> {
-    if !["linux", "macos", "windows"].contains(&told.system.as_str()) {
+    if !["linux", "macos", "windows", BROWSER].contains(&told.system.as_str()) {
         return Err(Error::field("system", "invalid"));
     }
     if told.version.chars().count() > 60 {
         return Err(Error::field("version", "too_long"));
     }
     let Rights {
-        folders, programs, ..
+        folders,
+        programs,
+        agents,
+        ..
     } = &told.rights;
     let mut paths = folders
         .iter()
         .map(|f| &f.path)
-        .chain(programs.iter().map(|p| &p.path));
+        .chain(programs.iter().map(|p| &p.path))
+        .chain(agents.iter().map(|a| &a.path));
     if folders.len() > MOST_RIGHTS
         || programs.len() > MOST_RIGHTS
+        || agents.len() > MOST_RIGHTS
         || paths.any(|p| p.as_os_str().len() > LONGEST_PATH)
     {
         return Err(Error::field("rights", "too_long"));
+    }
+    let plain = |id: &str| {
+        (1..=LONGEST_ID).contains(&id.len()) && id.bytes().all(|b| b.is_ascii_lowercase() || b == b'-')
+    };
+    if !agents.iter().all(|a| plain(&a.id)) {
+        return Err(Error::field("rights", "invalid"));
+    }
+    let browser = told.system == BROWSER;
+    let sites = &told.rights.sites;
+    if sites.len() > MOST_RIGHTS {
+        return Err(Error::field("rights", "too_long"));
+    }
+    // A browser has sites and nothing else, a computer everything else and no site.
+    let other = Rights {
+        sites: vec![],
+        ..told.rights.clone()
+    };
+    if browser && other != Rights::default()
+        || !browser && !sites.is_empty()
+        || !sites.iter().all(|s| is_site(&s.name))
+    {
+        return Err(Error::field("rights", "invalid"));
     }
     sqlx::query(
         "INSERT INTO computers (id, tenant_id, user_id, system, version, rights, paused)
@@ -337,8 +386,8 @@ pub async fn holds(tx: &mut Tx, computer: Uuid, run: Uuid, what: &What) -> Resul
     sqlx::query_scalar(
         "SELECT EXISTS (SELECT 1 FROM computer_orders
                          WHERE computer_id = $1 AND run_id = $2 AND approved
-                           AND (starts_with(line, $3) OR ($4 AND line = $5))
-                           AND outcome IN ('done', 'failed') AND taken_at > now() - make_interval(secs => $6)
+                           AND EXISTS (SELECT 1 FROM unnest($3::text[]) AS begins WHERE starts_with(line, begins))
+                           AND outcome IN ('done', 'failed') AND taken_at > now() - make_interval(secs => $4)
                            -- Its person took it back there.
                            AND NOT EXISTS (SELECT 1 FROM computer_orders later
                                             WHERE later.computer_id = $1 AND later.run_id = $2
@@ -347,9 +396,7 @@ pub async fn holds(tx: &mut Tx, computer: Uuid, run: Uuid, what: &What) -> Resul
     )
     .bind(computer)
     .bind(run)
-    .bind(ACTS)
-    .bind(matches!(what, What::Look {}))
-    .bind(What::Look {}.line())
+    .bind(what.accepted_by())
     .bind(HOLDS.as_secs_f64() - 60.0)
     .fetch_one(&mut **tx)
     .await
@@ -654,7 +701,7 @@ pub fn word(outcome: &Outcome) -> &'static str {
 #[cfg(test)]
 #[allow(clippy::unwrap_used)]
 mod tests {
-    use bragnan_computer::rights::{Ask, Folder, Program};
+    use bragnan_computer::rights::{Ask, CodingAgent, Folder, Program};
 
     use super::*;
 
@@ -685,6 +732,8 @@ mod tests {
                 }],
                 screen: None,
                 hands: None,
+                agents: vec![],
+                sites: vec![],
             },
             paused: false,
             there: true,
@@ -707,6 +756,36 @@ mod tests {
             replace: false,
         };
         assert_eq!(c.would(&write, false), Decision::Refused);
+    }
+
+    #[test]
+    fn a_coding_agent_works_where_files_may_be_changed() {
+        let mut c = computer("windows", r"C:\Users\Ada\Site", r"C:\Tools\git.exe", Ask::Never);
+        let work = |c: &Computer, agent: &str, folder: &str| {
+            let what = What::Code {
+                agent: agent.into(),
+                folder: folder.into(),
+                task: "Add a page.".into(),
+            };
+            c.would(&what, false)
+        };
+        let folder = r"c:\users\ada\site\web";
+        assert_eq!(work(&c, "codex", folder), Decision::Refused);
+        c.rights.agents = vec![CodingAgent {
+            id: "codex".into(),
+            path: r"C:\Tools\codex-acp.exe".into(),
+            commands: true,
+            ask: Ask::App,
+        }];
+        assert_eq!(
+            work(&c, "codex", folder),
+            Decision::Refused,
+            "it only reads there"
+        );
+        c.rights.folders[0].write = true;
+        assert_eq!(work(&c, "codex", folder), Decision::Unapproved);
+        assert_eq!(work(&c, "claude", folder), Decision::Refused);
+        assert_eq!(work(&c, "codex", r"C:\Users\Ada"), Decision::Refused);
     }
 
     #[test]

@@ -10,6 +10,7 @@ import { Chart } from "./Chart";
 import { Colors, Diagram, Gallery, MapOf } from "./drawn";
 import { Facts, ProgressOf, Stats } from "./figures";
 import { LiveView, WrittenAs } from "./live";
+import { Media } from "./Media";
 import { Frame } from "./parts";
 import { Scene } from "./Scene";
 import { Table } from "./Table";
@@ -50,6 +51,7 @@ const components: { [N in ViewName]: ComponentType<Views[N]> } = {
   map: MapOf,
   diff: Diff,
   gallery: Gallery,
+  media: Media,
   scene: Scene,
   sources: Sources,
   colors: Colors,

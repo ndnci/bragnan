@@ -8,10 +8,12 @@
 //! a person's agent and the run that acted. A task the agent created without being asked waits in
 //! the inbox (`needs_review`) until someone accepts it.
 //!
-//! A task with a due date can come back ([`repeat`]).
+//! A task with a due date can come back ([`repeat`]). One left to the assistant can be done by it alone
+//! ([`alone`]).
 //!
 //! All functions run in the caller's scoped transaction.
 
+pub mod alone;
 pub mod due;
 pub mod reminders;
 pub mod repeat;
@@ -475,6 +477,8 @@ pub struct TaskRow {
     pub links: i64,
     /// The caller has a pending reminder on it.
     pub has_reminder: bool,
+    /// Where the assistant stands with it, when it does it by itself.
+    pub work: Option<alone::State>,
     pub can_edit: bool,
 }
 
@@ -488,6 +492,7 @@ const TASK_COLUMNS: &str = "t.id, t.workspace_id, t.list_id, t.parent_id, t.titl
             WHERE d.task_id = t.id AND o.status IN ('todo', 'in_progress')) AS blocked,
     (SELECT count(*) FROM task_links l WHERE l.task_id = t.id) AS links,
     EXISTS (SELECT 1 FROM task_reminders r WHERE r.task_id = t.id AND r.user_id = app_user() AND r.sent_at IS NULL) AS has_reminder,
+    (SELECT w.state FROM task_works w WHERE w.task_id = t.id) AS work,
     app_can_write(t.workspace_id) AS can_edit
     FROM tasks t";
 
@@ -649,6 +654,8 @@ pub struct TaskDetail {
     /// The caller's reminders.
     pub reminders: Vec<Reminder>,
     pub parent: Option<TaskRef>,
+    /// The assistant does it by itself, or did.
+    pub alone: Option<alone::Work>,
 }
 
 pub async fn detail(tx: &mut Tx, id: Uuid) -> Result<TaskDetail, Error> {
@@ -699,6 +706,7 @@ pub async fn detail(tx: &mut Tx, id: Uuid) -> Result<TaskDetail, Error> {
             .map_err(db_err)?,
         None => None,
     };
+    let alone = alone::of(tx, id).await?;
     Ok(TaskDetail {
         task,
         subtasks,
@@ -707,6 +715,7 @@ pub async fn detail(tx: &mut Tx, id: Uuid) -> Result<TaskDetail, Error> {
         link_list,
         reminders,
         parent,
+        alone,
     })
 }
 
@@ -988,6 +997,12 @@ pub async fn update(tx: &mut Tx, actor: Actor, id: Uuid, f: Fields) -> Result<Ta
     };
     let status = f.status.unwrap_or(before.status);
     if status == Status::Done && before.status != Status::Done {
+        if alone::is_its_own(tx, actor, id).await? {
+            return Err(Error::new(
+                ErrorKind::Conflict,
+                "You do this task by yourself: the user reads what you did and marks it done.",
+            ));
+        }
         let waiting = unfinished_dependencies(tx, id).await?;
         if !waiting.is_empty() {
             return Err(Error::new(
@@ -1171,6 +1186,7 @@ pub async fn update(tx: &mut Tx, actor: Actor, id: Uuid, f: Fields) -> Result<Ta
             };
         event(tx, &task, actor, kind, Value::Object(changes)).await?;
     }
+    alone::changed(tx, actor, &before, &task).await?;
     if task.assignee_user_id != before.assignee_user_id {
         notify_assignee(tx, &task, actor, Uuid::now_v7()).await?;
     }
@@ -1179,6 +1195,10 @@ pub async fn update(tx: &mut Tx, actor: Actor, id: Uuid, f: Fields) -> Result<Ta
         task = get(tx, id).await?;
     } else if before.status == Status::Done && task.status.open() {
         repeat::take_back(tx, actor, id).await?;
+        task = get(tx, id).await?;
+    }
+    // Its work may have been stopped since it was read.
+    if task.work.is_some() {
         task = get(tx, id).await?;
     }
     Ok(task)

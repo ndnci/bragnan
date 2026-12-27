@@ -66,6 +66,7 @@
     "scanAnother": "Autre page",
     "scanDone": "Terminer",
     "scanName": "Scan du {date}",
+    "sharedFailed": "Ce que vous avez partagé n’a pas pu être ouvert.",
     "voiceMode": "Parler avec Bragnan",
     "mic": "Dicter",
     "voicePrivacy": "La reconnaissance vocale de ce téléphone peut envoyer ce que vous dites à Apple ou à Google. Pour que votre voix reste chez vous, choisissez la voix de votre instance dans les Réglages.",
@@ -270,6 +271,15 @@
         "way_out": "La voie de sortie choisie pour les API n’a rien laissé passer. Vérifiez-la, ou désactivez-la, dans Voies de sortie.",
         "address_refused": "Cette API refuse l’adresse du serveur. Une voie de sortie peut aider : choisissez-en une pour les API dans Voies de sortie."
       }
+    },
+    "media": {
+      "video": "Vidéo sur {name}",
+      "sound": "À écouter sur {name}",
+      "link": "Sur {name}",
+      "play": "Lire ici",
+      "stop": "Fermer le lecteur",
+      "open": "Ouvrir sur {name}",
+      "before": "Rien n’est demandé à {name} tant que vous n’appuyez pas sur « {play} ». Il reçoit alors votre adresse et celle de ce Bragnan."
     }
   },
   "pick": {
@@ -297,6 +307,21 @@
     "refusedKey": "L’API a refusé cette clé.",
     "notReached": "La connexion n’a pas pu être établie. Le site en explique la raison et vous permet de la corriger."
   },
+  "mcp": {
+    "title": "Connecter les outils de {name} ?",
+    "address": "Adresse : {url}",
+    "outside": "Votre assistant vient de lire quelque chose provenant de l’extérieur, comme une page web. Assurez-vous qu’il s’agit bien de l’adresse du service avant de le connecter.",
+    "token": "Jeton d’accès",
+    "tokenKept": "Il est essayé, puis conservé chiffré. L’assistant ne le voit jamais.",
+    "connect": "Connecter",
+    "decline": "Refuser",
+    "onSite": "Ouvrir sur le site",
+    "connected": "{name} est connecté",
+    "declined": "Ce serveur a été refusé, ou supprimé depuis.",
+    "signIn": "Ce serveur vous demande de vous connecter : connectez-le sur le site, qui vient de s’ouvrir.",
+    "refusedToken": "Le serveur a refusé ce jeton.",
+    "notReached": "Impossible de le connecter. Le site en donne la raison."
+  },
   "approval": {
     "title": "Autoriser : {title} ?",
     "allow": "Autoriser",
@@ -316,7 +341,10 @@
     "anyAddress": "Les autres choix concernent n’importe quelle adresse, quel que soit le site.",
     "sameAction": "Les autres choix concernent chaque fois qu’il veut faire cela.",
     "oneByOne": "Un par un",
-    "denyAll": "Refuser tout"
+    "denyAll": "Refuser tout",
+    "everything": "Tout avec {service}",
+    "everythingAbout": "Toutes les actions de {service}, même celles qu’on ne peut pas annuler. « Toujours » laisse de côté celles qu’il déclare destructrices.",
+    "everythingDestroys": "Toutes les actions de {service}. Pas « toujours » : le service déclare que celle-ci détruit quelque chose. Autorisez-la seule, ci-dessus."
   },
   "inbox": {
     "approvals": "En attente de votre réponse",
@@ -349,6 +377,12 @@
       "silentInfo": "Gardés dans cette boîte seulement : aucune notification sur ce téléphone, vos messageries ou par e-mail.",
       "earlier": "Une heure plus tôt",
       "later": "Une heure plus tard"
+    },
+    "again": {
+      "next": "Rappel {when}",
+      "stop": "Ne plus me le rappeler",
+      "stopped": "Plus de rappels à ce sujet.",
+      "start": "Me le rappeler à nouveau"
     }
   },
   "tasks": {
@@ -515,5 +549,27 @@
     "openSettings": "Ouvrir les paramètres de ce téléphone",
     "old": "L’app qui affiche les pages web sur ce téléphone est trop ancienne pour écouter une phrase. Sur Android, mettez à jour « Android System WebView » dans le Play Store ; sur un iPhone, mettez à jour iOS. Réessayez ensuite.",
     "failed": "Ce qui écoute la phrase n’a pas démarré. Vérifiez que ce téléphone atteint votre instance, puis réessayez."
+  },
+  "phoneAsks": {
+    "title": "Votre assistant demande à ce téléphone",
+    "get": {
+      "where": "Trouver où je suis",
+      "contact": "Choisir un contact",
+      "events": "Consulter mes événements",
+      "add_event": "Ouvrir le calendrier"
+    },
+    "willSend": "Voici tout ce qui est envoyé, une fois :",
+    "place": "La position de ce téléphone, à moins de {meters} m",
+    "noEvents": "Rien ces jours-ci.",
+    "events": "{count, plural, one {# événement} other {# événements}}",
+    "allDay": "Toute la journée",
+    "send": "Envoyer",
+    "decline": "Ne pas répondre",
+    "sent": "Envoyé à votre assistant.",
+    "declined": "Non envoyé.",
+    "notAllowed": "Ce téléphone ne permet pas à Bragnan de voir cela. Vous pouvez le modifier dans ses réglages.",
+    "openSettings": "Ouvrir les réglages",
+    "failed": "Ce téléphone n’a pas pu fournir l’information. Réessayez ou ne répondez pas.",
+    "unavailable": "Cette version de l’app ne peut pas faire cela."
   }
 }

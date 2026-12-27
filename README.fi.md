@@ -108,79 +108,51 @@ Asennusohjelma kysyy verkkotunnusta, tarkistaa koneen, tarjoaa Dockerin asennust
 
 Levossa neljä palvelua käyttävät yhteensä noin 150 MiB muistia; katso [Resurssien käyttö](docs/operations/resources.md) mittauksista levossa ja kuormituksen alla.
 
-<!-- from 404e9eb7a8f8 -->
+<!-- from a79f434873e9 -->
 ## Siirtyminen toisesta avustajasta
 
-Muualla rakentamasi tulee mukanasi: keskustelut, muisti, ohjeet, taidot, automaatiot, tehtävät, tiedostot ja avaimet.
+Kaikki mitä olet rakentanut muualla tulee mukanasi: keskustelut, muisti, ohjeet, taidot, automaatiot, tehtävät, tiedostot ja avaimet.
 
-1. Anna Bragnanille tiedosto, jonka toinen avustaja vie, tai anna sen hakea kansio palvelimeltasi SSH:n yli.
-2. Se tunnistaa itse, mistä avustajasta tiedot ovat peräisin, ja näyttää, mitä löytyi ja minne mikäkin asia sijoitetaan.
+1. Anna Bragnanille toisen avustajan viemä tiedosto tai anna sen hakea kansio palvelimeltasi SSH:n yli.
+   Se voi myös tehdä kaiken itse siellä: etsiä vanhan avustajan, tuoda sen sisällön, tarkistaa sen ja tarjota sen pysäyttämistä.
+2. Se tunnistaa itse, mistä avustajasta on kyse, ja näyttää, mitä löysi ja mihin kukin asia menee.
 3. Poista valinta niistä, joita et halua, ja paina **Tuo**.
 
-Se lukee 24 avustajan tietoja: **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, Gemini**, Grok, DeepSeek, Mistral, Perplexity,
+Se lukee 24 niistä: **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, Gemini**, Grok, DeepSeek, Mistral, Perplexity,
 OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan ja
-Chatbox. Nykyiset tietosi varmuuskopioidaan juuri ennen tuontia, tuonnin voi perua, ja automaatiot tulevat pysäytettyinä.
-Alkuperäinen arkisto säilytetään salattuna, kunnes poistat sen. [Oppaassa](docs/guide/import-from-another-assistant.md) kerrotaan, miten tiedosto saadaan jokaisesta
-ja mitä jotkut niistä jättävät pois siitä.
+Chatbox. Nykyinen sisältösi varmuuskopioidaan juuri ennen tuontia, tuonnin voi peruuttaa, ja automaatiot saapuvat pysäytettyinä. Alkuperäinen arkisto säilytetään salattuna, kunnes poistat sen. [Oppaassa](docs/guide/import-from-another-assistant.md) kerrotaan, miten tiedoston saa
+kustakin avustajasta ja mitä jotkut niistä jättävät siitä pois.
 
-<!-- from 1f497189a5c1 -->
+<!-- from aa566601c961 -->
 ## Mitä se tekee
 
-- **Muisti, jonka näet.** Oppimansa se tallentaa aiheiden ja projektien alle, alkuperän kanssa.
-  Korjaat sitä, viet sen ulos tai saat sen unohtamaan; yksityistila estää oppimisen.
-- **Työtä hyväksynnällä.** Tehtävät taululla ja kalenterilla, automaatiot aikataululla,
-  tapahtumilla tai allekirjoitetuilla verkkokutsuilla, sähköpostitilit, tiedostot versioilla,
-  jakolinkit ja teksti- ja koodieditori. Kaikki, millä on vaikutus ulkopuolelle (lähettäminen,
-  poistaminen, kuluttaminen), odottaa päätöstäsi.
-- **Mikä tahansa malli, oikeat budjetit.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok,
-  yhdyskäytävät kuten OpenRouter ja Vercel AI Gateway, tusina avoimien mallien isäntää, mikä
-  tahansa OpenAI-yhteensopiva palvelin tai Ollama. Varajärjestelmät mallien välillä, itse
-  asettamasi hinnat ja kulutusrajat, jotka tarkistetaan tietokannasta ennen jokaista kutsua.
-- **Malleja, jotka koulutat itse.** Pieni malli yhdellä taulukollasi, joka kertoo ensin,
-  toimiiko se paremmin kuin arvaus; kielimalli, jolle on opetettu yksi tehtävä korjaamiesi
-  esimerkkien perusteella; robotti, joka oppii kävelemään simulaatiossa. Kaikki kolme ruudulta tai
-  kysymällä.
-- **Tai malleja omalla laitteistollasi.** Painikkeella ylläpitäjä lataa malleja, jotka toimivat
-  palvelimella: tekstiä, kuvia, videota, musiikkia, puhetta. Jokainen kertoo, pystyykö
-  koneesi ajamaan sen. Valinnainen ja poissa, kunnes pyydät.
-- **Jokainen askel näkyvissä.** Jokainen pyyntö on ajo, jonka askeleet virtaavat livenä ja
-  pysyvät Toiminnassa, karttana tai aikajanana, mallin, tokenien ja kustannusten kanssa.
-- **Holvi.** Kirjautumiset, API-avaimet, muistiinpanot ja kertakäyttökoodit, salattu
-  instanssin avaimella, joita assistentti käyttää välittäjän kautta, joka ei koskaan näytä
-  sille salaisuutta.
-- **Hiekkalaatikko ja selain.** Koodi toimii lukituissa säiliöissä; selain toimii siellä myös,
-  ja voit ottaa ohjat livenäkymästä kirjautuaksesi sisään.
-- **Sovellukset ja MCP.** Allekirjoitetut WebAssembly-sovellukset tarkistetuilla
-  käyttöoikeuksilla ja rekistereillä, Rust SDK, sovellukset, jotka assistentti kirjoittaa ja
-  testaa puolestasi, ja MCP-palvelimet HTTP:n tai stdio:n yli.
-- **Vastaukset, jotka näet ja joita käytät.** Aseteltu korttiin, kaavioilla, taulukoilla,
-  kartoilla ja diagrammeilla, ja liukusäätimillä, lomakkeilla ja valinnoilla, jotka vastaavat
-  painalluksella. Osa, robotti tai simuloitu liike näkyy 3D:ssä, kääntääksesi ja
-  toistaaksesi. Kysy useita asioita kerralla: jokaisella aiheella on oma korttinsa pallon
-  vieressä.
-- **Se tuntee itsensä.** Kysy, mitä Bragnan osaa: se kertoo, mikä on valmis, mikä on pois päältä
-  ja miten se saadaan, ja sen vastaukset linkittävät sovelluksen ruutuihin. Ylläpitäjät
-  muuttavat asetuksia kysymällä.
-- **Se oppii työstään.** Vaikean pyynnön jälkeen se säilyttää toimineen taitona ja korjaa
-  taidon, joka johti sen harhaan. Muutokset tulevat voimaan itsestään tai odottavat sinua,
-  kuten valitset, ja mikä tahansa aiempi teksti voidaan palauttaa.
-- **Syvätutkimus budjetin puitteissa.** Se etsii verkkoa ja tieteellisiä papereita, lukee PDF-
-  ja toimistoasiakirjoja, lähettää avustajia rinnakkain ja raportoi matkan varrella; jokaisella
-  pyynnöllä voi olla oma budjetti ja aika, muutettavissa sen ajon aikana. Tiedesetit (data, R,
-  CAD, kemia, biologia…) antavat sen verstaalle alan työkalut.
-- **Roolit ja autonomia.** Roolit kertovat, mitä kukin saa tehdä ja kuluttaa; kolme tilaa,
-  varovaisesta vapaaseen, asettavat, kuinka paljon assistentti saa tehdä kysymättä, ja kaikki
-  pysyy säädettävänä.
-- **Kaikkialla missä olet.** Verkkosovellus, puhelinsovellus, selainlaajennus ja komento
-  päätteellesi, yhdistetty suoraan instanssiisi; 22 chattisovellusta Telegramista, WhatsAppista,
-  Signalista, Slackista, Teamsista ja Matrixista IRC:hen, XMPP:hen, LINEen, Zaloon, Feishuun ja
-  DingTalkiin; ilmoitukset ntfy:ssä, Gotifyssa, Pushoverissa tai omassa allekirjoitetussa
-  verkkokutsussasi; ääni selaimessa tai palvelimella. 22 kielellä, englannista arabiaan,
-  kiinaan ja ukrainaan.
-- **Rakennettu ajettavaksi.** Terveyskeskus, tilastot, Prometheus-mittarit, allekirjoitetut
-  päivitysilmoitukset, salatut varmuuskopiot ja turvalliset palautukset.
+- **Muisti, jonka voit nähdä.** Se, mitä se oppii, arkistoidaan aiheiden ja projektien alle, ja siinä näkyy, mistä se tuli. Sinä korjaat sitä, viet sen tai saat sen unohtamaan; yksityinen tila estää sitä oppimasta.
+- **Muisti, joka pysyy ajan tasalla.** Se lukee uudelleen, mitä muuttuu valitsemissasi kansioissa pilvitallennustilassasi, löytää yhteystiedoistasi nimeämäsi ihmiset ja ehdottaa kerran viikossa, mitkä muistot yhdistää tai unohtaa.
+- **Työ, hyväksynnällä.** Tehtävät taulun ja kalenterin kanssa, automaatiot aikataulun mukaan, tapahtumien perusteella tai allekirjoitettujen webhookien kautta, sähköpostitilit, versioidut tiedostot, jakolinkit ja tekstin ja koodin editori. Kaikki, millä on ulkoinen vaikutus (lähettäminen, poistaminen, kuluttaminen), odottaa sinun päätöstäsi.
+- **Tavoitteet, joista se pitää kiinni.** Sano, mikä on saavutettava: se työskentelee vuoro vuorolta, tarkistaa jokaisen jälkeen ja kertoo, kun se on valmis tai kun se tarvitsee sinua, budjettisi puitteissa.
+- **Omat taulukot.** Työhakemukset, potentiaaliset asiakkaat, varasto, kulut: valitsemasi sarakkeet, näytettynä taulukkona, kortteina, kalenterina tai kaaviona. Avustaja ja automaatiosi täyttävät niitä, laskevat niissä eivätkä koskaan lisää samaa asiaa kahdesti. CSV- ja Excel-tiedostot sekä Notionin ja Airtablen viennit tuodaan sisään.
+- **Tallenteesta muistiinpanoiksi.** Liitä kokous tai äänimuistio: sanottu kirjoitetaan ylös aikaleimoineen, sitten tiivistetään päätöksineen ja tehtävineen.
+- **Kysy uudelleen ja vertaa.** Muuta lähettämääsi viestiä, ja Bragnan vastaa siitä eteenpäin, ensimmäinen versio säilytettynä sen rinnalla. Anna sama kysymys useille malleille ja lue niiden vastaukset rinnakkain, kunkin kustannuksineen.
+- **Tulkki.** Kaksi ihmistä, joilla ei ole yhteistä kieltä, puhuvat kumpikin omaansa: Bragnan kirjoittaa ja sanoo sen toisella, eikä muista siitä mitään.
+- **Puhu kuin puhelimessa.** Oman reaaliaikaisen mallin kanssa se vastaa heti ja pysähtyy, kun puhut, ja voit näyttää sille kamerasi tai näyttösi. Se voi myös soittaa puhelun puolestasi, kun olet hyväksynyt puhelun. Molemmat ovat kokeellisia ja poistettu käytöstä aluksi.
+- **Mikä tahansa malli, todelliset budjetit.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, yhdyskäytävät kuten OpenRouter ja Vercel AI Gateway, tusina avoimien mallien isäntiä, mikä tahansa OpenAI-yhteensopiva palvelin tai Ollama. Varajärjestelmät mallien välillä, sinun asettamasi hinnat ja kulutusrajat tarkistettuna tietokannasta ennen jokaista kutsua.
+- **Mallit, jotka koulutat itse.** Pieni malli yhdessä taulukossasi, joka kertoo ensin, onko se parempi kuin arvaus; kielimalli, joka on opetettu yksi tehtävä korjaamistasi esimerkeistä; robotti, joka oppii kävelemään simulaatiossa. Kaikki kolme näytöltä tai pyytämällä.
+- **Tai malleja omalla laitteistollasi.** Painikkeella ylläpitäjä lataa malleja, jotka toimivat palvelimella: teksti, kuvat, video, musiikki, puhe. Jokainen kertoo, pystyykö koneesi suorittamaan sen. Valinnainen, ja poissa, kunnes pyydät.
+- **Jokainen vaihe näkyvissä.** Jokainen pyyntö on ajo, jonka vaiheet striimataan livenä ja pysyvät Aktiviteetissa, karttana tai aikajanana, kunkin mallin, tokenien ja kustannusten kanssa.
+- **Holvi.** Kirjautumiset, API-avaimet, muistiinpanot ja kertakäyttökoodit, salattu instanssin avaimella, avustajan käyttämä välittäjän kautta, joka ei koskaan näytä sille salaisuutta.
+- **Hiekkalaatikko ja selain.** Koodi toimii lukituissa säiliöissä; selain toimii myös siellä, ja voit ottaa hallinnan live-näkymästä kirjautuaksesi sisään.
+- **Sovellukset ja MCP.** Allekirjoitetut WebAssembly-sovellukset tarkistetuilla käyttöoikeuksilla ja rekistereillä, Rust SDK, sovellukset, jotka avustaja kirjoittaa ja testaa sinulle, ja MCP-palvelimet HTTP:n tai stdio:n yli.
+- **Vastaukset, jotka voit nähdä ja käyttää.** Aseteltu korttiin, kaavioineen, taulukoineen, karttoineen ja diagrammeineen, sekä liukusäätimineen, lomakkeineen ja valintoineen, jotka vastaavat painalluksella. Osa, robotti tai simuloitu liike näkyy 3D:nä, jota voi kääntää ja toistaa. Kysy useita asioita kerralla: jokaisella aiheella on oma korttinsa pallon vieressä.
+- **Se tuntee itsensä.** Kysy, mitä Bragnan osaa: se kertoo, mikä on valmis, mikä on pois päältä ja miten sen saa, ja sen vastaukset linkittävät sovelluksen näyttöihin. Ylläpitäjät muuttavat asetuksia kysymällä.
+- **Se oppii työstään.** Vaikean pyynnön jälkeen se säilyttää toimineen taitona ja korjaa taidon, joka johti sen harhaan. Muutokset tulevat voimaan itsestään tai odottavat sinua, kuten valitset, ja mikä tahansa aiempi teksti voidaan palauttaa.
+- **Syvätutkimus, budjetin puitteissa.** Se etsii verkosta ja tieteellisistä artikkeleista, lukee PDF- ja toimistoasiakirjoja, lähettää avustajia rinnakkain ja raportoi matkan varrella; jokaisella pyynnöllä voi olla oma budjetti ja aika, joita voidaan muuttaa sen suorituksen aikana. Tiedepaketit (data, R, CAD, kemia, biologia…) antavat sen verstaalle alan työkalut.
+- **Roolit ja autonomia.** Roolit kertovat, mitä kukin henkilö saa tehdä ja kuluttaa; kolme tilaa, varovaisesta vapaaseen, asettavat, kuinka paljon avustaja saa tehdä kysymättä, ja kaikki pysyy säädettävänä.
+- **Valvottuna toisella silmäyksellä.** Missä se toimii kysymättä, jokaista merkittävää toimenpidettä verrataan ensin pyyntöösi. Sivuihin ja sähköposteihin piilotetut käskyt poistetaan, avaimet ja korttinumerot eivät koskaan lähde ilman sinua, ja henkilötietosi voidaan piilottaa mallisi palvelulta.
+- **Kaikkialla missä olet.** Verkkosovellus, puhelinsovellus, selainlaajennus ja komento päätteellesi, yhdistetty suoraan instanssiisi; mitä jaat sen kanssa mistä tahansa puhelimesi sovelluksesta; 22 chattisovellusta Telegramista, WhatsAppista, Signalista, Slackista, Teamsista ja Matrixista IRC:hen, XMPP:hen, LINEen, Zaloon, Feishuun ja DingTalkiin; ilmoitukset ntfy:ssä, Gotifyssa, Pushoverissa tai omassa allekirjoitetussa webhookissasi; ääni selaimessa tai palvelimella, ja sanelu missä tahansa tietokoneesi ohjelmassa. 22 kielellä, englannista arabiaan, kiinaan ja ukrainaan.
+- **Rakennettu ajettavaksi.** Terveyskeskus, tilastot, Prometheus-mittarit, allekirjoitetut päivitysilmoitukset, salatut varmuuskopiot ja turvalliset palautukset.
+- **Kotona tai yrityksessä.** Kotipalvelimeen pääsee avaamatta porttia. Tiimi kirjautuu sisään OpenID Connectilla, SAML:lla tai LDAP:lla, ja sen hakemisto luo ja sulkee tilit. Ohjelmat ja selaimet voivat toimia muilla koneillasi, ja kunkin pyynnön aika ja kustannus voidaan lähettää Langfuseen tai mihin tahansa OpenTelemetry-työkaluun.
 
-<!-- from 7837a3e6d809 -->
+<!-- from c2e7f31b28db -->
 ## Kuvakaappaukset
 
 Todellisia kuvakaappauksia tuoreesta demo-instanssista, jossa on fiktiivistä dataa, otettu uudelleen jokaisen julkaisun yhteydessä
@@ -215,6 +187,10 @@ Todellisia kuvakaappauksia tuoreesta demo-instanssista, jossa on fiktiivistä da
     <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png" alt="Tiedostoa muokataan"></picture></a><p align="center"><sub><b>Muokattavat tiedostot</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png">vaalea</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-dark.png">tumma</a></sub></p></td>
     <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png" alt="Kolme autonomian tilaa"></picture></a><p align="center"><sub><b>Niin vapaasti kuin päätät</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png">vaalea</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-dark.png">tumma</a></sub></p></td>
   </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-light.png" alt="Taulukko työhakemuksista"></picture></a><p align="center"><sub><b>Taulukot</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-light.png">vaalea</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-dark.png">tumma</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-light.png" alt="Chat-sovellukset, joista sille kirjoitetaan"></picture></a><p align="center"><sub><b>Chat-sovelluksistasi</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-light.png">vaalea</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-dark.png">tumma</a></sub></p></td>
+  </tr>
 </table>
 
 <!-- from f75a4fbba842 -->
@@ -247,31 +223,26 @@ Yksi Rust-koodipohja rakennettuna muutamaksi prosessiksi PostgreSQL:n, ainoan ti
 Asennusohjelma kirjoittaa `.env`-tiedoston `compose.yml`:n viereen, sisältäen satunnaiset salaisuudet ja antamasi osoitteen.
 Kaikki muu on valinnaista ja voidaan lisätä sinne myöhemmin: OpenID Connect kertakirjautumiseen, koodin eristysympäristö, ääni, ClamAV, Telegram. Jokainen asetus on kuvattu tiedostossa [`.env.example`](.env.example); salaisuudet voidaan antaa myös tiedostoina (`*_FILE`). Mallintarjoajat, lähtevä sähköposti, budjetit, tallennustila, henkilöt ja käyttöoikeudet asetetaan sovelluksessa ylläpitäjän toimesta.
 
-<!-- from 5fc3ab3cda36 -->
+<!-- from d6f550361e9b -->
 ## API ja komentorivi
 
-Kaikki mitä sovellus tekee, tapahtuu dokumentoidun HTTP API:n kautta osoitteessa `/api/v1`; jokainen instanssi tarjoilee
-OpenAPI-dokumenttinsa osoitteessa `/api/openapi.json`. Henkilökohtaiset API-tokenit antavat skriptien toimia sinuna:
+Kaikki, mitä sovellus tekee, tapahtuu dokumentoidun HTTP API:n kautta osoitteessa `/api/v1`; jokainen instanssi tarjoilee OpenAPI-dokumenttinsa osoitteessa `/api/openapi.json`. Henkilökohtaiset API-tokenit antavat skriptien toimia sinuna:
 
 ```sh
 curl -fsS -H "Authorization: Bearer $BRAGNAN_TOKEN" https://bragnan.example.org/api/v1/me
 ```
 
-Tietokoneellasi [sovellus](docs/guide/desktop.md) Linuxille, Windowsille ja macOS:lle avaa Bragnanisi omassa ikkunassaan, ilmoituksineen
-ja pikakuvakkeineen mistä tahansa ohjelmasta.
+Tietokoneellasi [sovellus](docs/guide/desktop.md) Linuxille, Windowsille ja macOS:lle avaa Bragnanisi omassa ikkunassaan, omilla ilmoituksillaan ja pikakuvakkeella mistä tahansa ohjelmasta. Avustajasi voi myös [työskennellä omalla tietokoneellasi](docs/guide/computers.md), valitsemissasi kansioissa ja valitsemillasi ohjelmilla, eikä missään muualla, ja [omassa selaimessasi](docs/guide/browser.md), sivuilla, jotka sallit yksi kerrallaan.
 
-Tietokoneesi terminaalista `bragnan` keskustelee avustajasi kanssa, lähettää sille mitä putki antaa, vastaa sen
-kysymyksiin ja pääsee käsiksi tiedostoihisi, tehtäviisi ja asetuksiisi:
+Tietokoneesi päätteestä `bragnan` keskustelee avustajasi kanssa, lähettää sille mitä putki antaa, vastaa sen kysymyksiin ja pääsee käsiksi tiedostoihisi, tehtäviisi ja asetuksiisi:
 
 ```sh
 journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
 ```
 
-Katso [Bragnan terminaalissa](docs/guide/terminal.md).
+Katso [Bragnan päätteessä](docs/guide/terminal.md).
 
-Tyypitetty TypeScript-asiakasohjelma on [`packages/sdk`](packages/sdk):ssä. `bragnan`-komento API-verstaan sisällä on toinen,
-ja se kattaa mitä operaattori tarvitsee: `doctor`, migraatiot, asennuslinkit, tilit, taustatyöt, avainten vaihto.
-Katso [API](docs/reference/api.md) ja [bragnan-komento](docs/operations/cli.md).
+Tyypitetty TypeScript-asiakasohjelma on [`packages/sdk`](packages/sdk). `bragnan`-komento API-säiliön sisällä on toinen, ja kattaa mitä operaattori tarvitsee: `doctor`, migraatiot, asennuslinkit, tilit, taustatyöt, avainten kierrätys. Katso [API](docs/reference/api.md) ja [bragnan-komento](docs/operations/cli.md).
 
 <!-- from a399e0c7781b -->
 ## Vianmääritys

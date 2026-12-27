@@ -2,6 +2,7 @@
 
 import { Switch } from "@mantine/core";
 import { useTranslations } from "next-intl";
+import { Notice } from "@/components/Notice";
 import { usePythonApps, useSetPythonApps } from "@/lib/api";
 import { InfoBadge } from "../../Explain";
 import { Card, ListSkeleton, useNotify } from "../ui";
@@ -49,9 +50,9 @@ export function PythonAppsCard() {
             }
           />
           {s.enabled && s.state === "failed" && (
-            <p className="m-0 text-xs text-red-600 dark:text-red-400" role="alert">
+            <Notice>
               {t("failedWhy")} {s.error && <code className="break-all">{s.error}</code>}
-            </p>
+            </Notice>
           )}
           {s.enabled && s.state === "failed" && (
             <p className="m-0 text-xs text-muted">{t("byHand", { file: s.file })}</p>

@@ -101,40 +101,51 @@ get.bragnan.com はそのファイルへのリダイレクトのみを行い、�
 
 アイドル時には4つのサービスで合計約150 MiBのメモリを使用します。アイドル時と負荷時の測定値については[リソース使用量](docs/operations/resources.md)をご覧ください。
 
-<!-- from 404e9eb7a8f8 -->
+<!-- from a79f434873e9 -->
 ## 他のアシスタントからの移行
 
-他のアシスタントで構築したもの（会話、メモリー、指示、スキル、自動化、タスク、ファイル、キー）はそのまま持ち込めます。
+他の場所で構築したものは、会話、記憶、指示、スキル、自動化、タスク、ファイル、キーとともにそのまま移行できます。
 
-1. 他のアシスタントがエクスポートしたファイルをBragnanに渡すか、SSH経由でサーバー上のフォルダを取得させます。
-2. Bragnanはどのアシスタントのデータかを自動で判別し、見つけたものと各項目の移行先を表示します。
-3. 不要なもののチェックを外し、**インポート**を押します。
+1. 他のアシスタントがエクスポートしたファイルをBragnanに渡すか、SSH経由でサーバーからフォルダを取得させます。
+   また、Bragnanがすべてを自分で行うこともできます。古いアシスタントを見つけ、その内容を取得し、確認し、一時停止を提案します。
+2. Bragnanは自動的にどのアシスタントからのものかを認識し、見つけた内容と各項目の移行先を表示します。
+3. 不要な項目のチェックを外し、**インポート**を押します。
 
-対応しているアシスタントは24種類です：**OpenClaw、Hermes Agent、Claude Code、ChatGPT、Claude、Gemini**、Grok、DeepSeek、Mistral、Perplexity、
-OpenBot、nanobot、ZeroClaw、NullClaw、PicoClaw、NanoClaw、Open WebUI、LibreChat、LobeHub、AnythingLLM、Khoj、Goose、Jan、
-Chatbox。インポート前に現在のデータは自動でバックアップされ、インポートは取り消し可能で、自動化は一時停止状態で取り込まれます。元のアーカイブは暗号化して保管され、削除するまで残ります。[ガイド](docs/guide/import-from-another-assistant.md)では、各アシスタントからファイルを取得する方法と、一部のアシスタントでエクスポートに含まれない項目について説明しています。
+対応しているアシスタントは24種類です：**OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, Gemini**、Grok、DeepSeek、Mistral、Perplexity、
+OpenBot、nanobot、ZeroClaw、NullClaw、PicoClaw、NanoClaw、Open WebUI、LibreChat、LobeHub、AnythingLLM、Khoj、Goose、Jan、Chatbox。
+インポートの直前に現在のデータがバックアップされ、インポートは元に戻すことができ、自動化は一時停止された状態でインポートされます。元のアーカイブは暗号化された状態で保持され、ユーザーが削除するまで残ります。
+[ガイド](docs/guide/import-from-another-assistant.md)には、各アシスタントからファイルを取得する方法と、一部のアシスタントでエクスポートされない項目について記載されています。
 
-<!-- from 1f497189a5c1 -->
+<!-- from aa566601c961 -->
 ## できること
 
-- **見える記憶。** 学習した内容はトピックやプロジェクトごとに整理され、出典も記録されます。修正、エクスポート、忘却が可能で、プライベートモードでは学習を停止します。
-- **承認を伴う作業。** ボードとカレンダーによるタスク管理、スケジュール・イベント・署名付きウェブフックによる自動化、メールアカウント、バージョン管理されたファイル、共有リンク、テキスト・コードエディタを備えています。外部に影響を及ぼす操作（送信、削除、支出など）は、あなたの決定を待ちます。
-- **あらゆるモデル、現実的な予算。** OpenAI、Anthropic、Gemini、Mistral、DeepSeek、Grok、OpenRouterやVercel AI Gatewayなどのゲートウェイ、12のオープンモデルホスト、OpenAI互換のサーバー、Ollamaに対応。モデル間のフォールバック、自由に設定できる価格、各呼び出し前にデータベースでチェックされる支出制限。
-- **自分でトレーニングするモデル。** テーブルの1つにある小さなモデルで、まず推測より優れているかどうかを判断します。あなたが修正した例から1つのタスクを学習する言語モデル。シミュレーションで歩行を学習するロボット。これら3つすべてを画面から、または質問によって実行できます。
-- **または、自分のハードウェア上のモデル。** ボタン一つで、管理者がサーバー上で動作するモデル（テキスト、画像、動画、音楽、音声）をダウンロードします。各モデルは、あなたのマシンで実行可能かどうかを表示します。オプションであり、要求するまでは表示されません。
-- **すべてのステップが可視化。** 各リクエストは実行として扱われ、そのステップはライブでストリーミングされ、アクティビティにマップまたはタイムラインとして残ります。各ステップのモデル、トークン、コストも表示されます。
-- **金庫。** ログイン情報、APIキー、メモ、ワンタイムコードをインスタンスのキーで暗号化し、アシスタントは秘密を決して見せないブローカーを通じて使用します。
-- **サンドボックスとブラウザ。** コードはロックダウンされたコンテナ内で実行され、ブラウザもそこで動作します。ライブビューから操作を引き継いでログインすることもできます。
-- **アプリとMCP。** レビュー済みの権限とレジストリを持つ署名付きWebAssemblyアプリ、Rust SDK、アシスタントが作成・テストするアプリ、HTTPまたはstdio上のMCPサーバー。
-- **見て使える回答。** カード形式で表示され、チャート、テーブル、マップ、ダイアグラム、スライダー、フォーム、選択肢が含まれ、ワンプレスで回答できます。部品、ロボット、シミュレーション動作は3Dで表示され、回転や再生が可能です。複数の質問を同時に行うと、各トピックが球体の横にカードとして表示されます。
-- **自己認識。** Bragnanに何ができるか尋ねると、準備ができている機能、オフになっている機能、その有効化方法を回答し、その回答はアプリの該当画面にリンクされます。管理者は指示によって設定を変更できます。
-- **作業から学習。** 難しいリクエストの後、うまくいった部分をスキルとして保持し、誤った原因となったスキルを修正します。変更は自動的に適用されるか、あなたの承認を待つかを選択でき、以前のテキストはいつでも復元できます。
-- **予算内での深い調査。** ウェブや科学論文を検索し、PDFやオフィス文書を読み、ヘルパーを並行して送り、途中経過を報告します。各リクエストには独自の予算と時間を設定でき、実行中に変更も可能です。サイエンスキット（データ、R、CAD、化学、生物学など）は、工房にその分野のツールを提供します。
-- **ロールと自律性。** ロールは各ユーザーが実行・支出できる内容を定義します。慎重から自由までの3つのモードで、アシスタントが承認なしで実行できる範囲を設定でき、すべて後から調整可能です。
-- **どこでも使える。** ウェブアプリ、スマホアプリ、ブラウザ拡張機能、ターミナル用コマンドがインスタンスに直接ペアリングされます。Telegram、WhatsApp、Signal、Slack、Teams、MatrixからIRC、XMPP、LINE、Zalo、Feishu、DingTalkまでの22のチャットアプリに対応。ntfy、Gotify、Pushover、またはあなたの署名付きウェブフックへの通知。ブラウザまたはサーバー上での音声対応。英語からアラビア語、中国語、ウクライナ語までの22言語に対応。
-- **運用のために設計。** ヘルスセンター、統計、Prometheusメトリクス、署名付き更新通知、暗号化バックアップ、安全な復元。
+- **見える記憶。** 学習した内容は、トピックやプロジェクトごとに整理され、出典も記録されます。修正、エクスポート、忘れさせることができます。プライベートモードにすると学習を停止します。
+- **常に最新の記憶。** 選択したオンラインストレージ内のフォルダで変更があったものを再読し、連絡先からあなたが名前を挙げた人物を見つけ出し、週に一度、どの記憶を統合または忘却するかを提案します。
+- **承認が必要な作業。** ボードとカレンダー付きのタスク、スケジュール、イベント、署名付きウェブフックによる自動化、メールアカウント、バージョン管理されたファイル、共有リンク、テキストとコードのエディタがあります。外部に影響を及ぼす操作（送信、削除、支出）は、あなたの判断を待ちます。
+- **目標を達成し続ける。** 達成すべき目標を伝えてください。アシスタントはターンごとに作業を進め、各ターン後に確認し、予算内で完了したか、またはあなたの助けが必要かを知らせます。
+- **自分だけのテーブル。** 求人への応募、見込み客、在庫、経費など、自由に選んだカラムをテーブル、カード、カレンダー、チャートで表示します。アシスタントと自動化がデータを入力し、集計し、同じものを二度追加することはありません。CSVやExcelファイル、NotionやAirtableのエクスポートを取り込めます。
+- **録音からノートへ。** 会議やボイスメモを添付すると、発言内容がタイムスタンプ付きで書き起こされ、その後、決定事項とタスクを含めて要約されます。
+- **再質問と比較。** 送信したメッセージを変更すると、Bragnanはその変更後の内容を元に回答し、最初のバージョンは横に保持されます。同じ質問を複数のモデルに与え、それぞれのコストとともに回答を並べて読めます。
+- **通訳者。** 共通言語を持たない二人がそれぞれの母語で話すと、Bragnanが相手の言語で書き、あるいは発話し、その内容は一切記憶しません。
+- **電話のように話す。** あなた自身のリアルタイムモデルを使用し、即座に応答し、あなたが話すと停止します。カメラや画面を見せることもできます。また、あなたが承認すれば、電話番号に発信することもできます。どちらも実験的機能で、初期状態ではオフになっています。
+- **あらゆるモデル、実際の予算。** OpenAI、Anthropic、Gemini、Mistral、DeepSeek、Grok、OpenRouterやVercel AI Gatewayなどのゲートウェイ、多数のオープンモデルホスト、OpenAI互換のサーバー、またはOllamaに対応しています。モデル間のフォールバック、設定した価格、各呼び出し前にデータベースでチェックされる支出制限があります。
+- **自分でトレーニングするモデル。** テーブルの1つに基づく小さなモデルで、まず推測より優れているかどうかを示します。あなたが修正した例から1つのタスクを学習する言語モデルがあります。シミュレーション内で歩行を学習するロボットもあります。これら3つすべてを画面から、または質問によって実行できます。
+- **または、自分のハードウェア上のモデル。** ボタン一つで、管理者がサーバー上で動作するモデル（テキスト、画像、動画、音楽、音声）をダウンロードします。各モデルは、あなたのマシンで実行可能かどうかを表示します。オプションであり、リクエストするまでは表示されません。
+- **すべてのステップが可視化。** 各リクエストは実行として記録され、そのステップはライブでストリーミングされ、アクティビティにマップまたはタイムラインとして残ります。各ステップのモデル、トークン、コストも表示されます。
+- **保管庫。** ログイン情報、APIキー、メモ、ワンタイムコードをインスタンスのキーで暗号化します。アシスタントはブローカーを介して使用し、ブローカーは秘密をアシスタントに決して見せません。
+- **サンドボックスとブラウザ。** コードはロックダウンされたコンテナ内で実行されます。ブラウザもそこで動作し、ライブビューから操作を引き継いでログインすることもできます。
+- **アプリとMCP。** レビュー済みの権限とレジストリを持つ署名済みWebAssemblyアプリ、Rust SDK、アシスタントが作成・テストするアプリ、HTTPまたはstdio上のMCPサーバーがあります。
+- **見て使える回答。** カードに配置され、チャート、テーブル、マップ、図、スライダー、フォーム、選択肢が含まれ、ワンプレスで回答できます。部品、ロボット、シミュレーションされた動きを3Dで表示し、回転や再生が可能です。複数のことを同時に質問できます。各トピックは球体の横にカードを持ちます。
+- **自己認識。** Bragnanに何ができるか尋ねると、準備ができているもの、オフになっているもの、その入手方法を答え、その回答はアプリの画面にリンクします。管理者は質問によって設定を変更できます。
+- **作業から学習。** 難しいリクエストの後、うまくいった部分をスキルとして保持し、間違った原因となったスキルを修正します。変更は自動的に適用されるか、あなたの選択を待ちます。以前のテキストはいつでも復元できます。
+- **予算内での深い調査。** ウェブや科学論文を検索し、PDFやオフィス文書を読み、ヘルパーを並行して送り、途中経過を報告します。各リクエストは独自の予算と時間を持ち、実行中に変更可能です。サイエンスキット（データ、R、CAD、化学、生物学…）は、工房にその分野のツールを提供します。
+- **ロールと自律性。** ロールは各人物が何を実行し、いくら使えるかを定義します。慎重から自由までの3つのモードで、アシスタントが許可なく実行できる範囲を設定し、すべて調整可能です。
+- **第二の目による監視。** アシスタントが許可なく行動する場合、重要な行動は事前にあなたのリクエストと照合されます。ページやメールに隠された指示は取り除かれ、キーやカード番号はあなたの許可なしに外部に出ることはなく、個人データはモデル提供サービスから隠すことができます。
+- **どこにいても。** Webアプリ、電話アプリ、ブラウザ拡張機能、ターミナル用コマンドは、あなたのインスタンスに直接ペアリングされます。電話の任意のアプリから共有した内容。Telegram、WhatsApp、Signal、Slack、Teams、MatrixからIRC、XMPP、LINE、Zalo、Feishu、DingTalkまでの22のチャットアプリ。ntfy、Gotify、Pushover、またはあなたの署名付きWebhookへの通知。ブラウザまたはサーバー上の音声、およびコンピュータ上の任意のプログラムでのディクテーション。英語からアラビア語、中国語、ウクライナ語までの22言語に対応。
+- **運用のために設計。** ヘルスセンター、統計、Prometheusメトリクス、署名付き更新通知、暗号化バックアップ、安全な復元を備えています。
+- **自宅でも会社でも。** 自宅のサーバーにはポートを開けずにアクセス可能。チームはOpenID Connect、SAML、LDAPでサインインし、そのディレクトリがアカウントの作成と削除を行います。プログラムやブラウザはあなたの他のマシンで実行でき、各リクエストの時間とコストはLangfuseや任意のOpenTelemetryツールに送信できます。
 
-<!-- from 7837a3e6d809 -->
+<!-- from c2e7f31b28db -->
 ## スクリーンショット
 
 実際のスクリーンショットは、新しいデモインスタンスの架空のデータを使用したもので、リリースごとに再取得されています（ローカルで `make screenshots` を実行）。これらはあなたの GitHub テーマに従います。クリックするとフルサイズで表示されます。
@@ -167,6 +178,10 @@ Chatbox。インポート前に現在のデータは自動でバックアップ�
   <tr>
     <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png" alt="編集中のファイル"></picture></a><p align="center"><sub><b>編集するファイル</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png">ライト</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-dark.png">ダーク</a></sub></p></td>
     <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png" alt="3つの自律モード"></picture></a><p align="center"><sub><b>自由に決められる</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png">ライト</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-dark.png">ダーク</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-light.png" alt="求人応募の表"></picture></a><p align="center"><sub><b>表</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-light.png">ライト</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-dark.png">ダーク</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-light.png" alt="メッセージを送信するチャットアプリ"></picture></a><p align="center"><sub><b>チャットアプリから</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-light.png">ライト</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-dark.png">ダーク</a></sub></p></td>
   </tr>
 </table>
 
@@ -202,26 +217,26 @@ flowchart LR
 [`.env.example`](.env.example) に記載されています。シークレットはファイル（`*_FILE`）として指定することもできます。モデル
 プロバイダー、送信メール、予算、ストレージ、ユーザーと権限は、アプリ内で管理者が設定します。
 
-<!-- from 5fc3ab3cda36 -->
+<!-- from d6f550361e9b -->
 ## API とコマンドライン
 
-アプリのすべての機能は、`/api/v1` 配下の文書化された HTTP API を通じて行われます。すべてのインスタンスは、`/api/openapi.json` で OpenAPI ドキュメントを提供します。個人用 API トークンを使用すると、スクリプトがあなたの代わりに動作できます。
+アプリのすべての機能は、`/api/v1` 配下の文書化された HTTP API を通じて行われます。各インスタンスは `/api/openapi.json` で OpenAPI ドキュメントを提供しています。パーソナル API トークンを使用すると、スクリプトがあなたの代わりに動作できます：
 
 ```sh
 curl -fsS -H "Authorization: Bearer $BRAGNAN_TOKEN" https://bragnan.example.org/api/v1/me
 ```
 
-お使いのコンピュータでは、Linux、Windows、macOS 向けの[アプリ](docs/guide/desktop.md)が、Bragnan を専用のウィンドウで開き、通知と任意のプログラムからのショートカットを提供します。
+お使いのコンピューターでは、Linux、Windows、macOS 向けの[アプリ](docs/guide/desktop.md)が、専用ウィンドウで Bragnan を開き、通知や任意のプログラムからのショートカットを提供します。アシスタントは[あなた自身のコンピューター上で](docs/guide/computers.md)、あなたが選択したフォルダーやプログラムでのみ動作し、[あなた自身のブラウザー上で](docs/guide/browser.md)、あなたが一つずつ許可したサイトでのみ作業することもできます。
 
-お使いのコンピュータのターミナルから、`bragnan` がアシスタントと対話し、パイプで渡された内容を送信し、質問に答え、ファイル、タスク、設定にアクセスします。
+コンピューターのターミナルから、`bragnan` はアシスタントと対話し、パイプから渡された内容を送信し、質問に答え、ファイル、タスク、設定にアクセスします：
 
 ```sh
 journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
 ```
 
-[Bragnan のターミナル利用](docs/guide/terminal.md) をご覧ください。
+[ターミナルでの Bragnan](docs/guide/terminal.md) をご覧ください。
 
-型付けされた TypeScript クライアントは [`packages/sdk`](packages/sdk) にあります。API コンテナ内の `bragnan` コマンドは別のもので、オペレーターが必要とする機能（`doctor`、マイグレーション、セットアップリンク、アカウント、バックグラウンドジョブ、キーローテーション）をカバーしています。[API](docs/reference/api.md) と [bragnan コマンド](docs/operations/cli.md) をご覧ください。
+型付けされた TypeScript クライアントは [`packages/sdk`](packages/sdk) にあります。API コンテナ内の `bragnan` コマンドは別のもので、オペレーターに必要な機能（`doctor`、マイグレーション、セットアップリンク、アカウント、バックグラウンドジョブ、キーローテーション）をカバーしています。[API](docs/reference/api.md) と [bragnan コマンド](docs/operations/cli.md) をご覧ください。
 
 <!-- from a399e0c7781b -->
 ## トラブルシューティング

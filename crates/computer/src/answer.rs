@@ -63,7 +63,12 @@ pub enum Done {
         not_done: Vec<NotDone>,
     },
     Output(Output),
+    Worked(Worked),
     Screen(Screen),
+    Tabs {
+        tabs: Vec<Tab>,
+    },
+    Page(Page),
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -131,6 +136,18 @@ pub enum Failed {
     Unsure,
     #[error("this system lets Bragnan reach only what has a number and a name")]
     OnlyItems,
+    #[error("this tab is closed")]
+    Gone,
+    #[error("this tab shows another site now")]
+    Away,
+    #[error("it is a field for a password, a code or a bank card: only the person fills it")]
+    Private,
+    #[error("the browser does not let this page be read")]
+    Unreadable,
+    #[error("this coding agent is not signed in: its person signs in to it, in a terminal of that computer")]
+    SignedOut,
+    #[error("this coding agent speaks another version of its protocol: it has to be updated, or Bragnan has")]
+    Protocol,
     #[error("{said}")]
     System { said: String },
 }
@@ -202,6 +219,48 @@ pub struct Item {
     pub at: Option<(i32, i32)>,
 }
 
+/// A tab of a browser that shows an allowed site.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Tab {
+    pub tab: i64,
+    pub site: String,
+    /// Not told of a site that asks each time.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub title: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub address: Option<String>,
+    /// The one the person looks at.
+    #[serde(default)]
+    pub front: bool,
+}
+
+/// A page of a browser, in words.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Page {
+    pub tab: i64,
+    pub site: String,
+    #[serde(default)]
+    pub address: String,
+    #[serde(default)]
+    pub title: String,
+    /// The part that was asked of what it says.
+    #[serde(default)]
+    pub text: String,
+    #[serde(default)]
+    pub part: u32,
+    #[serde(default)]
+    pub parts: u32,
+    /// What can be pressed, filled or chosen.
+    #[serde(default)]
+    pub items: Vec<Item>,
+    /// There are more of them than those given.
+    #[serde(default)]
+    pub more: bool,
+    /// What was done led to a site that is not allowed: nothing of it is told.
+    #[serde(default)]
+    pub left: bool,
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Output {
     /// None when it was stopped.
@@ -213,12 +272,45 @@ pub struct Output {
     pub ended: Ended,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Ended {
+    #[default]
     ByItself,
     /// It took too long.
     Time,
     /// The person stopped everything.
     Stopped,
+}
+
+/// What a coding agent did, as far as it said it (ADR-0213).
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Worked {
+    /// Its own name and version, as it gave them.
+    pub agent: String,
+    /// What it wrote, its end when it wrote too much.
+    pub said: String,
+    pub cut: bool,
+    /// What it had planned, and where each part is: `pending`, `in_progress` or `completed`.
+    pub plan: Vec<Planned>,
+    /// The files it says it changed.
+    pub changed: Vec<PathBuf>,
+    /// The commands it started, and what else it did besides reading and changing files.
+    pub did: Vec<String>,
+    /// What it asked for and did not get.
+    pub refused: Vec<String>,
+    /// What it says it cost, such as `0.045 USD`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cost: Option<String>,
+    /// Why it ended, in a word of its protocol: `end_turn` when it was done. Without one, `ended` says it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stop: Option<String>,
+    pub ended: Ended,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Planned {
+    pub what: String,
+    pub state: String,
 }

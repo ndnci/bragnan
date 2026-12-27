@@ -1,10 +1,13 @@
 "use client";
 
+import { givesWay, handedBy, type GivesWay, type OtherRequest } from "@bragnan/client/urgent";
 import { blockedOf, type Blocked } from "@bragnan/client/blocks";
-import type { Shown } from "@bragnan/client/asked";
+import { trapOf, type Trap } from "@bragnan/client/run";
+import { type Shown, readService, type AskedService } from "@bragnan/client/asked";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { picturesUnseen, type PicturesUnseen } from "@bragnan/client/modelTrouble";
+import { readAsks, type ServerAsks } from "@bragnan/client/question";
 import type { PlanStep } from "@bragnan/client/stages";
 import { findPlace, type GuideStep } from "./guide";
 import { LiveSource } from "./liveSource";
@@ -32,6 +35,8 @@ export interface RunStep {
   blocked?: Blocked | null;
   /** Since when it waits. */
   since?: string | null;
+  /** What it brought back was made to steer Bragnan (ADR-0196). */
+  trap?: Trap | null;
 }
 
 export interface PendingApproval {
@@ -41,8 +46,14 @@ export interface PendingApproval {
   risk: "low" | "sensitive" | "critical";
   summary: string;
   canRemember: boolean;
+  /** The connected service it goes to: everything of it can be allowed for longer. */
+  service: AskedService | null;
+  /** What a connected service asks, instead of an approval (ADR-0164). */
+  question: ServerAsks | null;
   /** `outside_content` or `unknown_address` when asked because of what the request read (ADR-0039). */
   reason: string | null;
+  /** What it would send, what does not fit, or what a check says (`secret`, `second_opinion`, `own_check`). */
+  reasonDetail: string | null;
   /** The site it wants to open, for `unknown_address`. */
   site: string | null;
   /** Those asked at the same time share it. */
@@ -116,6 +127,9 @@ export interface RunLimits {
   reason: string | null;
   /** How many times the instance's limits were given again. */
   rounds: number;
+  /** How many of them it went on by itself, and how often it may (ADR-0223). */
+  wentOn: number;
+  wentOnMost: number;
 }
 
 /** What a request in deep research said of its progress (`share_progress`). */
@@ -177,7 +191,10 @@ export interface ModelRouting {
   chosenBy: string | null;
 }
 
-/** Images, videos or sounds a model created in this request, kept in Files (ADR-0086). */
+/**
+ * Images, videos or sounds a model created in this request, kept in Files (ADR-0086); Office files the
+ * assistant wrote (ADR-0162), which name no model.
+ */
 export interface CreatedMedia {
   model: string;
   service: string;
@@ -202,6 +219,10 @@ export interface RunView {
   /** What happened before this page came is being read: it is shown whole, in a moment. */
   reading: boolean;
   pauseRequested: boolean;
+  /** The request it waits for (ADR-0172, ADR-0173): it goes on by itself after it. */
+  givesWay: GivesWay | null;
+  /** The request that handed it over. */
+  handedBy: OtherRequest | null;
   cancelRequested: boolean;
   /** Tool calls and helper work, in order (model steps are not listed). */
   steps: RunStep[];
@@ -241,10 +262,12 @@ export interface RunView {
 
 const terminal = new Set<RunPhase>(["succeeded", "failed", "cancelled"]);
 
-const NOTHING_YET: RunView = {
+export const NOTHING_YET: RunView = {
   phase: "queued",
   reading: true,
   pauseRequested: false,
+  givesWay: null,
+  handedBy: null,
   cancelRequested: false,
   steps: [],
   plan: [],
@@ -272,6 +295,19 @@ const NOTHING_YET: RunView = {
   unseen: null,
   guide: null,
 };
+
+/** It waits, for an answer or to be taken up: it writes nothing. */
+export const isWaiting = (v: Pick<RunView, "phase" | "approvals">): boolean =>
+  v.phase === "waiting_user" || v.phase === "paused" || v.approvals.some((a) => a.status === "pending");
+
+/**
+ * With a piece of its answer, or all of it so far (`whole`). What it had written before it waited is sent after that to
+ * a page that comes, or comes back after a cut: it does not say that it writes again.
+ */
+export function withWritten(v: RunView, text: string, whole: boolean): RunView {
+  const said = { ...v, text: whole ? text : v.text + text };
+  return isWaiting(v) ? said : { ...said, phase: "running", trouble: null, writing: true };
+}
 
 /**
  * Follows a run over Server-Sent Events. The browser resumes automatically with `Last-Event-ID`
@@ -317,8 +353,6 @@ export function useRunStream(runId: string, { fresh = false, quiet = false } = {
     };
     const source = new LiveSource(`/api/v1/runs/${runId}/events/stream`, true);
     let streamed = false;
-    /** It waits for an answer: the words before the question, sent again to a page that comes, change nothing. */
-    let waits = false;
     let settle: ReturnType<typeof setTimeout> | undefined;
     setPresence("thinking");
 
@@ -338,22 +372,14 @@ export function useRunStream(runId: string, { fresh = false, quiet = false } = {
       };
       if (!text) return;
       // Written now: all that came before was read.
-      if (!waits) past.end();
-      if (whole && waits) {
-        setView((v) => ({ ...v, text }));
-        return;
-      }
+      const waits = isWaiting(now);
+      setView((v) => withWritten(v, text, whole));
+      if (waits) return;
+      past.end();
       if (!streamed) {
         streamed = true;
         setPresence("speaking");
       }
-      setView((v) => ({
-        ...v,
-        phase: "running",
-        trouble: null,
-        writing: true,
-        text: whole ? text : v.text + text,
-      }));
     });
     source.addEventListener("message.created", (e) => {
       const payload = (parse(e as MessageEvent<string>).payload ?? {}) as { content?: string; role?: string };
@@ -395,6 +421,7 @@ export function useRunStream(runId: string, { fresh = false, quiet = false } = {
         subject?: { kind?: string; id?: string } | null;
         blocked?: unknown;
         since?: string | null;
+        trap?: unknown;
       };
       if (!p.step_id) return;
       const subject = p.subject?.kind && p.subject.id ? { kind: p.subject.kind, id: p.subject.id } : null;
@@ -412,6 +439,7 @@ export function useRunStream(runId: string, { fresh = false, quiet = false } = {
                 subject: subject ?? s.subject,
                 blocked: blockedOf(p.blocked),
                 since: p.since ?? null,
+                trap: trapOf(p.trap),
               }
             : s,
         ),
@@ -429,7 +457,10 @@ export function useRunStream(runId: string, { fresh = false, quiet = false } = {
         risk?: PendingApproval["risk"];
         summary?: string;
         can_remember?: boolean;
+        service?: unknown;
+        question?: unknown;
         reason?: string | null;
+        reason_detail?: string | null;
         site?: string | null;
         batch_id?: string;
         search_missing?: boolean;
@@ -445,14 +476,16 @@ export function useRunStream(runId: string, { fresh = false, quiet = false } = {
         summary: p.summary ?? "",
         shown: p.shown ?? [],
         canRemember: p.can_remember ?? false,
+        service: readService(p.service),
+        question: readAsks(p.question),
         reason: p.reason ?? null,
+        reasonDetail: p.reason_detail ?? null,
         site: p.site ?? null,
         batchId: p.batch_id ?? p.approval_id,
         searchMissing: p.search_missing ?? false,
         expiresAt: p.expires_at ?? 0,
         status: "pending",
       };
-      waits = true;
       setPresence("waitingConfirmation");
       // The sphere's badge and the inbox count pending approvals.
       if (!quiet) void qc.invalidateQueries({ queryKey: inboxKeys.count });
@@ -563,6 +596,8 @@ export function useRunStream(runId: string, { fresh = false, quiet = false } = {
         research?: string | null;
         research_reason?: string | null;
         rounds?: number;
+        went_on?: number;
+        went_on_most?: number;
       };
       const research = (["person", "agent", "never"] as const).find((r) => r === p.research) ?? null;
       setView((v) => ({
@@ -573,6 +608,8 @@ export function useRunStream(runId: string, { fresh = false, quiet = false } = {
           research,
           reason: p.research_reason ?? null,
           rounds: p.rounds ?? 0,
+          wentOn: p.went_on ?? 0,
+          wentOnMost: p.went_on_most ?? v.limits?.wentOnMost ?? 0,
         },
       }));
       void qc.invalidateQueries({ queryKey: ["runs", "limits", runId] });
@@ -673,15 +710,19 @@ export function useRunStream(runId: string, { fresh = false, quiet = false } = {
         status?: RunPhase;
         error?: { code: string; message: string };
         pause_requested?: boolean;
+        gives_way_to?: unknown;
+        waits_for?: unknown;
+        handed_by?: unknown;
         cancel_requested?: boolean;
         conclude?: boolean;
       };
       const phase = p.status;
       if (!phase) return;
-      waits = phase === "waiting_user";
+      if (phase !== "running") streamed = false;
       setView((v) => ({
         ...v,
         phase,
+        writing: phase === "running" && v.writing,
         // Going on again: what stopped it is over.
         stopped: phase === "queued" || phase === "running" ? null : v.stopped,
         concluding: p.conclude ?? (phase === "queued" || phase === "running" ? v.concluding : false),
@@ -689,9 +730,11 @@ export function useRunStream(runId: string, { fresh = false, quiet = false } = {
         // Taken up again: why it had failed is over too.
         error: phase === "queued" || phase === "running" ? null : (p.error ?? v.error),
         pauseRequested: phase === "running" ? (p.pause_requested ?? v.pauseRequested) : false,
+        givesWay: givesWay(p),
+        handedBy: handedBy(p) ?? v.handedBy,
         cancelRequested: p.cancel_requested ?? v.cancelRequested,
       }));
-      if (phase === "paused") setPresence("idle");
+      if (phase === "paused") setPresence(now.stopped?.limit ? "waitingConfirmation" : "idle");
       if (phase === "waiting_user") setPresence("waitingConfirmation");
       if (terminal.has(phase)) {
         source.close();

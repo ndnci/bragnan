@@ -1,20 +1,22 @@
 "use client";
 
 import {
-  Alert,
   Button,
   Chip,
   CopyButton,
   NumberInput,
   SegmentedControl,
   Switch,
+  TagsInput,
   Textarea,
   TextInput,
 } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import { IconCheck, IconCopy, IconEye, IconKey } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 import { confirmAction } from "@/components/Confirm";
+import { Notice } from "@/components/Notice";
 import {
   useBudgets,
   useGithubRepositories,
@@ -26,6 +28,7 @@ import {
   type AutomationDefinition,
   type AutomationPreview,
 } from "@/lib/api";
+import { useOffered } from "@/lib/access";
 import { fieldErrors } from "@/lib/errors";
 import { MICROS, toMicros } from "@bragnan/client/money";
 import { DEFAULT_SIMPLE, fromRrule, toRrule, WEEKDAYS, type Simple, type Weekday } from "@/lib/schedule";
@@ -36,6 +39,8 @@ import { DateTimeField, TimeField } from "../../DateField";
 import { Select } from "../../Select";
 import { PriorityIcon } from "../tasks/meta";
 import { TimeZoneSelect } from "../../TimeZoneSelect";
+import { ServiceEvent, useServiceEvent } from "./ServiceEvent";
+import { followedFilter, ROW_ADDED, TableTrigger, VALUE_SET, type Followed } from "./TableTrigger";
 
 type Trigger = AutomationDefinition["trigger"];
 type Action = AutomationDefinition["action"];
@@ -49,7 +54,13 @@ const EVENTS = [
   "github.pull_request",
   "github.issue",
   "github.comment",
+  "mcp.event",
+  "words.said",
+  ROW_ADDED,
+  VALUE_SET,
 ] as const;
+/** Words of one rule (`MAX_WORDS` and `MAX_CHARS` of `crates/automations/src/words.rs`). */
+const MAX_WORDS = 20;
 /** What GitHub says happened, per event (the `action` of its delivery); a push has none. */
 const GITHUB_ACTIONS: Record<string, readonly string[]> = {
   "github.pull_request": [
@@ -107,10 +118,23 @@ export function AutomationEditor({
   );
   const [eventRepository, setEventRepository] = useState<string>(str(filter.repository) || "any");
   const [eventAction, setEventAction] = useState<string>(str(filter.action) || "any");
+  const [words, setWords] = useState<string[]>(Array.isArray(filter.words) ? (filter.words as string[]) : []);
+  const [onceADay, setOnceADay] = useState(filter.once_a_day !== false);
+  const onWords = eventKind === "words.said";
   const github = eventKind.startsWith("github.");
+  const inService = trigger === "event" && eventKind === "mcp.event";
+  const service = useServiceEvent(a, inService);
   const repositories = useGithubRepositories(trigger === "event" && github);
+  const [followed, setFollowed] = useState<Followed>({
+    table_id: str(filter.table_id),
+    field: str(filter.field),
+    value: str(filter.value),
+  });
+  const inTable = eventKind.startsWith("table.");
+  const tables = useOffered("tables");
   const [action, setAction] = useState<Action>(a?.action ?? "create_task");
   const [prompt, setPrompt] = useState(str(cfg.prompt));
+  const [onlyNew, setOnlyNew] = useState(cfg.only_new === true);
   const [title, setTitle] = useState(str(cfg.title));
   const [body, setBody] = useState(str(cfg.body) || str(cfg.notes));
   const [priority, setPriority] = useState(String(num(cfg.priority, action === "notify" ? 0 : 0)));
@@ -133,7 +157,7 @@ export function AutomationEditor({
   const definition = (): AutomationDefinition => {
     const config: Record<string, unknown> =
       action === "agent_run"
-        ? { prompt }
+        ? { prompt, ...(onlyNew ? { only_new: true } : {}) }
         : action === "create_task"
           ? {
               title,
@@ -154,14 +178,20 @@ export function AutomationEditor({
       event_kind: trigger === "event" ? eventKind : null,
       event_filter: (trigger !== "event"
         ? {}
-        : github
-          ? {
-              ...(eventRepository !== "any" ? { repository: eventRepository } : {}),
-              ...(eventAction !== "any" && GITHUB_ACTIONS[eventKind] ? { action: eventAction } : {}),
-            }
-          : eventPriority !== "any"
-            ? { priority: Number(eventPriority) }
-            : {}) as AutomationDefinition["event_filter"],
+        : inService
+          ? service.filter
+          : inTable
+            ? followedFilter(eventKind, followed)
+            : github
+              ? {
+                  ...(eventRepository !== "any" ? { repository: eventRepository } : {}),
+                  ...(eventAction !== "any" && GITHUB_ACTIONS[eventKind] ? { action: eventAction } : {}),
+                }
+              : onWords
+                ? { words, once_a_day: onceADay }
+                : eventPriority !== "any"
+                  ? { priority: Number(eventPriority) }
+                  : {}) as AutomationDefinition["event_filter"],
       action,
       action_config: config as AutomationDefinition["action_config"],
       concurrency: concurrency as AutomationDefinition["concurrency"],
@@ -171,8 +201,16 @@ export function AutomationEditor({
     };
   };
 
+  /** Whether the service and what happens in it are chosen; says what is missing otherwise. */
+  const isChosen = () => {
+    if (!inService || service.ready) return true;
+    service.check();
+    return false;
+  };
+
   const runPreview = () => {
     setError(null);
+    if (!isChosen()) return;
     preview.mutate(definition(), {
       onSuccess: setShown,
       onError: (e) => {
@@ -186,6 +224,7 @@ export function AutomationEditor({
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
+    if (!isChosen()) return;
     save.mutate(
       { id: a?.id ?? null, body: definition() },
       {
@@ -220,8 +259,9 @@ export function AutomationEditor({
         </Button>
       }
     >
-      <form className="flex flex-col gap-4" onSubmit={submit}>
-        <div className="grid gap-3 sm:grid-cols-2">
+      {/* What is missing is said beside its field, in the language of the app: not by the browser. */}
+      <form noValidate className="flex flex-col gap-4" onSubmit={submit}>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <TextInput
             size="xs"
             label={t("fields.name")}
@@ -242,7 +282,7 @@ export function AutomationEditor({
           />
         </div>
 
-        <fieldset className="m-0 flex flex-col gap-3 border-0 p-0">
+        <fieldset className="m-0 flex min-w-0 flex-col gap-3 border-0 p-0">
           <legend className="mb-2 p-0 text-xs font-semibold">{t("fields.when")}</legend>
           <SegmentedControl
             size="xs"
@@ -268,7 +308,7 @@ export function AutomationEditor({
               {mode === "simple" ? (
                 <SimpleBuilder simple={simple} onChange={setSimple} onFreq={setSimpleFreq} />
               ) : (
-                <div className="grid gap-3 sm:grid-cols-[160px_1fr]">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-[160px_1fr]">
                   <Select
                     size="xs"
                     label={t("fields.syntax")}
@@ -292,9 +332,7 @@ export function AutomationEditor({
                   />
                 </div>
               )}
-              {mode === "simple" && errs.schedule && (
-                <p className="m-0 text-xs text-red-500">{errs.schedule}</p>
-              )}
+              {mode === "simple" && errs.schedule && <Notice role="alert">{errs.schedule}</Notice>}
             </div>
           )}
 
@@ -315,11 +353,14 @@ export function AutomationEditor({
           )}
 
           {trigger === "event" && (
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <Select
                 size="xs"
                 label={t("fields.event")}
-                data={EVENTS.map((v) => ({ value: v, label: t(`events.${v.replace(".", "_")}`) }))}
+                data={EVENTS.filter((v) => tables || v === eventKind || !v.startsWith("table.")).map((v) => ({
+                  value: v,
+                  label: t(`events.${v.replace(".", "_")}`),
+                }))}
                 value={eventKind}
                 allowDeselect={false}
                 error={errs.event_kind}
@@ -328,7 +369,9 @@ export function AutomationEditor({
                   setEventAction("any");
                 }}
               />
-              {!github ? (
+              {inService || onWords ? null : inTable ? (
+                <TableTrigger kind={eventKind} followed={followed} errors={errs} onChange={setFollowed} />
+              ) : !github ? (
                 <Select
                   size="xs"
                   label={t("fields.eventPriority")}
@@ -380,6 +423,32 @@ export function AutomationEditor({
             </div>
           )}
 
+          {trigger === "event" && onWords && (
+            <div className="flex flex-col gap-3">
+              <TagsInput
+                size="xs"
+                label={t("fields.words")}
+                description={t("fields.wordsHelp")}
+                placeholder={words.length === 0 ? t("fields.wordsPlaceholder") : undefined}
+                maxTags={MAX_WORDS}
+                acceptValueOnBlur
+                splitChars={[",", ";"]}
+                value={words}
+                error={errs["event_filter.words"]}
+                onChange={setWords}
+              />
+              <Switch
+                size="xs"
+                color="accent"
+                label={t("fields.onceADay")}
+                checked={onceADay}
+                onChange={(e) => setOnceADay(e.currentTarget.checked)}
+              />
+            </div>
+          )}
+
+          {inService && <ServiceEvent of={service} follows={a?.follows} />}
+
           {trigger === "webhook" && <p className="m-0 text-xs text-muted">{t("webhook.intro")}</p>}
           {trigger === "manual" && <p className="m-0 text-xs text-muted">{t("manualIntro")}</p>}
 
@@ -395,7 +464,7 @@ export function AutomationEditor({
           )}
         </fieldset>
 
-        <fieldset className="m-0 flex flex-col gap-3 border-0 p-0">
+        <fieldset className="m-0 flex min-w-0 flex-col gap-3 border-0 p-0">
           <legend className="mb-2 p-0 text-xs font-semibold">{t("fields.what")}</legend>
           <SegmentedControl
             size="xs"
@@ -406,24 +475,41 @@ export function AutomationEditor({
             data={ACTIONS.map((v) => ({ value: v, label: t(`actions.${v}`) }))}
           />
           {action === "agent_run" ? (
-            <Textarea
-              size="xs"
-              autosize
-              minRows={3}
-              maxRows={10}
-              label={t("fields.prompt")}
-              description={t("fields.promptHelp")}
-              maxLength={20000}
-              value={prompt}
-              error={errs["action_config.prompt"]}
-              onChange={(e) => setPrompt(e.currentTarget.value)}
-            />
+            <>
+              <Textarea
+                size="xs"
+                autosize
+                minRows={3}
+                maxRows={10}
+                label={t("fields.prompt")}
+                description={t("fields.promptHelp")}
+                maxLength={20000}
+                value={prompt}
+                error={errs["action_config.prompt"]}
+                onChange={(e) => setPrompt(e.currentTarget.value)}
+              />
+              <Switch
+                size="xs"
+                color="accent"
+                label={t("fields.onlyNew")}
+                description={t("fields.onlyNewHelp")}
+                checked={onlyNew}
+                onChange={(e) => setOnlyNew(e.currentTarget.checked)}
+              />
+            </>
           ) : (
             <>
               <TextInput
                 size="xs"
                 label={t("fields.title")}
-                description={action === "create_task" ? t("fields.titleHelp") : undefined}
+                description={
+                  [
+                    action === "create_task" && t("fields.titleHelp"),
+                    trigger === "event" && inTable && t("fields.rowHelp"),
+                  ]
+                    .filter(Boolean)
+                    .join(" ") || undefined
+                }
                 maxLength={300}
                 value={title}
                 error={errs["action_config.title"]}
@@ -504,7 +590,7 @@ export function AutomationEditor({
           onChange={(e) => setOptions(e.currentTarget.checked)}
         />
         {options && (
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <Select
               size="xs"
               label={t("fields.concurrency")}

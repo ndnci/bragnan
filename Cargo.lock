@@ -228,6 +228,45 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "47a64a0fd06e123e9e3cf3ad01432af17dcab8185e8023edcf184fe696f9675d"
 
 [[package]]
+name = "asn1-rs"
+version = "0.7.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b7f43a50ac4fdca5df8e885c21b835997f0a1cdee65494a6847694a98652d9d8"
+dependencies = [
+ "asn1-rs-derive",
+ "asn1-rs-impl",
+ "displaydoc",
+ "nom 7.1.3",
+ "num-traits",
+ "rusticata-macros",
+ "thiserror 2.0.21",
+ "time",
+]
+
+[[package]]
+name = "asn1-rs-derive"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3109e49b1e4909e9db6515a30c633684d68cdeaa252f215214cb4fa1a5bfee2c"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 2.0.119",
+ "synstructure 0.13.2",
+]
+
+[[package]]
+name = "asn1-rs-impl"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7b18050c2cd6fe86c3a76584ef5e0baf286d038cda203eb6223df2cc413565f7"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 2.0.119",
+]
+
+[[package]]
 name = "async-stream"
 version = "0.3.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -267,6 +306,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f28d99ec8bfea296261ca1af174f24225171fea9664ba9003cbebee704810528"
 dependencies = [
  "num-traits",
+]
+
+[[package]]
+name = "atoi_simd"
+version = "0.18.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f3cdb3708a128e559a30fb830e8a77a5022ee6902806925c216658652b452a44"
+dependencies = [
+ "debug_unsafe",
+ "rustversion",
 ]
 
 [[package]]
@@ -312,6 +361,7 @@ checksum = "31b698c5f9a010f6573133b09e0de5408834d0c82f8d7475a89fc1867a71cd90"
 dependencies = [
  "axum-core",
  "axum-macros",
+ "base64 0.22.1",
  "bytes",
  "form_urlencoded",
  "futures-util",
@@ -330,8 +380,10 @@ dependencies = [
  "serde_json",
  "serde_path_to_error",
  "serde_urlencoded",
+ "sha1 0.10.7",
  "sync_wrapper",
  "tokio",
+ "tokio-tungstenite 0.29.0",
  "tower",
  "tower-layer",
  "tower-service",
@@ -427,7 +479,7 @@ version = "0.8.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "08807e080ed7f9d5433fa9b275196cfc35414f66a0c79d864dc51a0d825231a3"
 dependencies = [
- "bit-vec",
+ "bit-vec 0.8.0",
 ]
 
 [[package]]
@@ -435,6 +487,15 @@ name = "bit-vec"
 version = "0.8.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5e764a1d40d510daf35e07be9eb06e75770908c27d411ee6c92109c9840eaaf7"
+
+[[package]]
+name = "bit-vec"
+version = "0.9.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b71798fca2c1fe1086445a7258a4bc81e6e49dcd24c8d0dd9a1e57395b603f51"
+dependencies = [
+ "serde",
+]
 
 [[package]]
 name = "bitflags"
@@ -483,6 +544,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "block-padding"
+version = "0.4.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "710f1dd022ef4e93f8a438b4ba958de7f64308434fa6a87104481645cc30068b"
+dependencies = [
+ "hybrid-array",
+]
+
+[[package]]
 name = "borrow-or-share"
 version = "0.2.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -490,7 +560,7 @@ checksum = "dc0b364ead1874514c8c2855ab558056ebfeb775653e7ae45ff72f28f8f3166c"
 
 [[package]]
 name = "bragnan-addresses"
-version = "0.13.0"
+version = "0.19.0"
 dependencies = [
  "axum",
  "bragnan-core",
@@ -508,7 +578,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-agent"
-version = "0.13.0"
+version = "0.19.0"
 dependencies = [
  "axum",
  "base64 0.23.1",
@@ -534,11 +604,13 @@ dependencies = [
  "bragnan-net",
  "bragnan-notify",
  "bragnan-oauth",
+ "bragnan-office",
  "bragnan-providers",
  "bragnan-queue",
  "bragnan-sandbox",
  "bragnan-settings",
  "bragnan-storage",
+ "bragnan-tables",
  "bragnan-tasks",
  "bragnan-vault",
  "bragnan-views",
@@ -548,10 +620,12 @@ dependencies = [
  "flate2",
  "futures-util",
  "getrandom 0.4.4",
+ "image",
  "jiff",
  "jsonschema",
  "psl",
- "quick-xml",
+ "pulldown-cmark",
+ "quick-xml 0.42.0",
  "reqwest",
  "rusqlite",
  "russh",
@@ -575,7 +649,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-api"
-version = "0.13.0"
+version = "0.19.0"
 dependencies = [
  "anyhow",
  "async-stream",
@@ -616,10 +690,12 @@ dependencies = [
  "bragnan-sandbox",
  "bragnan-settings",
  "bragnan-storage",
+ "bragnan-tables",
  "bragnan-tasks",
  "bragnan-vault",
  "bragnan-views",
  "bragnan-ways-out",
+ "bytes",
  "ciborium",
  "csv",
  "dotenvy",
@@ -630,8 +706,10 @@ dependencies = [
  "image",
  "jiff",
  "jsonschema",
+ "lber",
  "reqwest",
  "rusqlite",
+ "samael",
  "semver",
  "serde",
  "serde_json",
@@ -640,6 +718,7 @@ dependencies = [
  "sysinfo",
  "time",
  "tokio",
+ "tokio-tungstenite 0.30.0",
  "tokio-util",
  "tower",
  "tower-http 0.7.1",
@@ -654,7 +733,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-apis"
-version = "0.13.0"
+version = "0.19.0"
 dependencies = [
  "axum",
  "base64 0.23.1",
@@ -677,7 +756,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-apps"
-version = "0.13.0"
+version = "0.19.0"
 dependencies = [
  "anyhow",
  "aws-lc-rs",
@@ -716,7 +795,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-automations"
-version = "0.13.0"
+version = "0.19.0"
 dependencies = [
  "aws-lc-rs",
  "base64 0.23.1",
@@ -726,6 +805,7 @@ dependencies = [
  "bragnan-net",
  "bragnan-notify",
  "bragnan-sandbox",
+ "bragnan-tables",
  "bragnan-tasks",
  "bragnan-vault",
  "bragnan-views",
@@ -744,7 +824,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-backups"
-version = "0.13.0"
+version = "0.19.0"
 dependencies = [
  "base64 0.23.1",
  "bragnan-automations",
@@ -771,7 +851,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-calendar"
-version = "0.13.0"
+version = "0.19.0"
 dependencies = [
  "axum",
  "base64 0.23.1",
@@ -798,7 +878,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-cards"
-version = "0.13.0"
+version = "0.19.0"
 dependencies = [
  "aws-lc-rs",
  "axum",
@@ -818,7 +898,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-channels"
-version = "0.13.0"
+version = "0.19.0"
 dependencies = [
  "aws-lc-rs",
  "axum",
@@ -828,14 +908,14 @@ dependencies = [
  "bragnan-net",
  "futures-util",
  "pulldown-cmark",
- "quick-xml",
+ "quick-xml 0.42.0",
  "serde",
  "serde_json",
  "sha2 0.11.3",
  "sqlx",
  "time",
  "tokio",
- "tokio-tungstenite",
+ "tokio-tungstenite 0.30.0",
  "tracing",
  "url",
  "uuid",
@@ -844,7 +924,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-cli"
-version = "0.13.0"
+version = "0.19.0"
 dependencies = [
  "anyhow",
  "aws-lc-rs",
@@ -876,7 +956,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-computer"
-version = "0.13.0"
+version = "0.19.0"
 dependencies = [
  "anyhow",
  "aws-lc-rs",
@@ -896,7 +976,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-core"
-version = "0.13.0"
+version = "0.19.0"
 dependencies = [
  "base64 0.23.1",
  "getrandom 0.4.4",
@@ -915,7 +995,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-db"
-version = "0.13.0"
+version = "0.19.0"
 dependencies = [
  "bragnan-core",
  "serde_json",
@@ -928,7 +1008,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-domains"
-version = "0.13.0"
+version = "0.19.0"
 dependencies = [
  "bragnan-addresses",
  "bragnan-core",
@@ -945,7 +1025,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-drives"
-version = "0.13.0"
+version = "0.19.0"
 dependencies = [
  "axum",
  "base64 0.23.1",
@@ -978,7 +1058,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-evals"
-version = "0.13.0"
+version = "0.19.0"
 dependencies = [
  "anyhow",
  "bragnan-agent",
@@ -996,7 +1076,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-files"
-version = "0.13.0"
+version = "0.19.0"
 dependencies = [
  "aws-lc-rs",
  "axum",
@@ -1024,7 +1104,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-github"
-version = "0.13.0"
+version = "0.19.0"
 dependencies = [
  "aws-lc-rs",
  "axum",
@@ -1052,7 +1132,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-identity"
-version = "0.13.0"
+version = "0.19.0"
 dependencies = [
  "argon2",
  "aws-lc-rs",
@@ -1062,6 +1142,8 @@ dependencies = [
  "bragnan-net",
  "bragnan-vault",
  "ciborium",
+ "ldap3",
+ "samael",
  "serde",
  "serde_json",
  "sha2 0.11.3",
@@ -1077,7 +1159,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-local-models"
-version = "0.13.0"
+version = "0.19.0"
 dependencies = [
  "axum",
  "bragnan-core",
@@ -1094,7 +1176,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-mail"
-version = "0.13.0"
+version = "0.19.0"
 dependencies = [
  "base64 0.23.1",
  "bragnan-core",
@@ -1121,7 +1203,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-manager"
-version = "0.13.0"
+version = "0.19.0"
 dependencies = [
  "aws-lc-rs",
  "axum",
@@ -1146,9 +1228,10 @@ dependencies = [
 
 [[package]]
 name = "bragnan-mcp"
-version = "0.13.0"
+version = "0.19.0"
 dependencies = [
  "axum",
+ "base64 0.23.1",
  "bragnan-core",
  "bragnan-db",
  "bragnan-net",
@@ -1170,7 +1253,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-memory"
-version = "0.13.0"
+version = "0.19.0"
 dependencies = [
  "axum",
  "base64 0.23.1",
@@ -1185,7 +1268,7 @@ dependencies = [
  "mail-parser",
  "ort",
  "pdf-extract",
- "quick-xml",
+ "quick-xml 0.42.0",
  "serde",
  "serde_json",
  "sha2 0.11.3",
@@ -1204,7 +1287,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-net"
-version = "0.13.0"
+version = "0.19.0"
 dependencies = [
  "base64 0.23.1",
  "reqwest",
@@ -1213,14 +1296,14 @@ dependencies = [
  "thiserror 2.0.21",
  "tokio",
  "tokio-rustls",
- "tokio-tungstenite",
+ "tokio-tungstenite 0.30.0",
  "url",
  "uuid",
 ]
 
 [[package]]
 name = "bragnan-notify"
-version = "0.13.0"
+version = "0.19.0"
 dependencies = [
  "aws-lc-rs",
  "axum",
@@ -1248,7 +1331,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-oauth"
-version = "0.13.0"
+version = "0.19.0"
 dependencies = [
  "aws-lc-rs",
  "axum",
@@ -1273,8 +1356,23 @@ dependencies = [
 ]
 
 [[package]]
+name = "bragnan-office"
+version = "0.19.0"
+dependencies = [
+ "bragnan-memory",
+ "pulldown-cmark",
+ "quick-xml 0.42.0",
+ "rust_xlsxwriter",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+ "time",
+ "zip",
+]
+
+[[package]]
 name = "bragnan-paired"
-version = "0.13.0"
+version = "0.19.0"
 dependencies = [
  "anyhow",
  "aws-lc-rs",
@@ -1291,7 +1389,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-platforms"
-version = "0.13.0"
+version = "0.19.0"
 dependencies = [
  "axum",
  "bragnan-core",
@@ -1314,7 +1412,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-providers"
-version = "0.13.0"
+version = "0.19.0"
 dependencies = [
  "async-stream",
  "axum",
@@ -1335,7 +1433,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-queue"
-version = "0.13.0"
+version = "0.19.0"
 dependencies = [
  "bragnan-core",
  "bragnan-db",
@@ -1352,7 +1450,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-releases"
-version = "0.13.0"
+version = "0.19.0"
 dependencies = [
  "aws-lc-rs",
  "base64 0.23.1",
@@ -1367,7 +1465,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-sandbox"
-version = "0.13.0"
+version = "0.19.0"
 dependencies = [
  "axum",
  "base64 0.23.1",
@@ -1378,6 +1476,7 @@ dependencies = [
  "http-body-util",
  "hyper",
  "hyper-util",
+ "rcgen",
  "rustix",
  "serde",
  "serde_json",
@@ -1385,6 +1484,7 @@ dependencies = [
  "thiserror 2.0.21",
  "time",
  "tokio",
+ "tokio-rustls",
  "tracing",
  "tracing-subscriber",
  "uuid",
@@ -1393,7 +1493,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-settings"
-version = "0.13.0"
+version = "0.19.0"
 dependencies = [
  "base64 0.23.1",
  "bragnan-core",
@@ -1413,7 +1513,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-storage"
-version = "0.13.0"
+version = "0.19.0"
 dependencies = [
  "aws-lc-rs",
  "axum",
@@ -1433,8 +1533,30 @@ dependencies = [
 ]
 
 [[package]]
+name = "bragnan-tables"
+version = "0.19.0"
+dependencies = [
+ "bragnan-core",
+ "bragnan-db",
+ "bragnan-queue",
+ "bragnan-views",
+ "calamine",
+ "csv",
+ "encoding_rs",
+ "jiff",
+ "serde",
+ "serde_json",
+ "sqlx",
+ "time",
+ "tokio",
+ "utoipa",
+ "uuid",
+ "zip",
+]
+
+[[package]]
 name = "bragnan-tasks"
-version = "0.13.0"
+version = "0.19.0"
 dependencies = [
  "bragnan-core",
  "bragnan-db",
@@ -1451,7 +1573,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-terminal"
-version = "0.13.0"
+version = "0.19.0"
 dependencies = [
  "anyhow",
  "aws-lc-rs",
@@ -1475,7 +1597,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-tunnels"
-version = "0.13.0"
+version = "0.19.0"
 dependencies = [
  "axum",
  "base64 0.23.1",
@@ -1493,7 +1615,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-vault"
-version = "0.13.0"
+version = "0.19.0"
 dependencies = [
  "aws-lc-rs",
  "base64 0.23.1",
@@ -1522,7 +1644,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-views"
-version = "0.13.0"
+version = "0.19.0"
 dependencies = [
  "pulldown-cmark",
  "resvg",
@@ -1533,7 +1655,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-ways-out"
-version = "0.13.0"
+version = "0.19.0"
 dependencies = [
  "bragnan-core",
  "bragnan-db",
@@ -1553,7 +1675,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-worker"
-version = "0.13.0"
+version = "0.19.0"
 dependencies = [
  "anyhow",
  "aws-lc-rs",
@@ -1575,6 +1697,7 @@ dependencies = [
  "bragnan-identity",
  "bragnan-mail",
  "bragnan-manager",
+ "bragnan-mcp",
  "bragnan-memory",
  "bragnan-net",
  "bragnan-notify",
@@ -1585,6 +1708,7 @@ dependencies = [
  "bragnan-releases",
  "bragnan-sandbox",
  "bragnan-settings",
+ "bragnan-tables",
  "bragnan-tasks",
  "bragnan-vault",
  "bragnan-ways-out",
@@ -1594,6 +1718,7 @@ dependencies = [
  "rlimit",
  "serde",
  "serde_json",
+ "sha2 0.11.3",
  "sqlx",
  "time",
  "tokio",
@@ -1677,6 +1802,24 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "776dfebd015e2d8732c684a2c71003674ccb49457b539b9e82151ba38e96dd7c"
 
 [[package]]
+name = "calamine"
+version = "0.41.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a863fe11fe52c6219fa87ebd17ed30b212fd8a2d5275ab20762595417a94bfc6"
+dependencies = [
+ "atoi_simd",
+ "byteorder",
+ "cfb",
+ "codepage",
+ "encoding_rs",
+ "fast-float2",
+ "log",
+ "quick-xml 0.42.0",
+ "serde",
+ "zip",
+]
+
+[[package]]
 name = "cap-primitives"
 version = "4.0.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1725,6 +1868,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "cbc"
+version = "0.2.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ce2dc9ee5f88d11e0beb842c88b33c8a5cf0d1329c4b19494af42b07dbfe8896"
+dependencies = [
+ "cipher 0.5.2",
+]
+
+[[package]]
 name = "cc"
 version = "1.13.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1734,6 +1886,17 @@ dependencies = [
  "jobserver",
  "libc",
  "shlex",
+]
+
+[[package]]
+name = "cfb"
+version = "0.17.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e248fafff4fe4ec504973c4f6789f29f1b5d5131f2999949abba8e661275d197"
+dependencies = [
+ "fnv",
+ "uuid",
+ "web-time",
 ]
 
 [[package]]
@@ -1899,6 +2062,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0fa961b519f0b462e3a3b4a34b64d119eeaca1d59af726fe450bbba07a9fc0a1"
 dependencies = [
  "thiserror 2.0.21",
+]
+
+[[package]]
+name = "codepage"
+version = "0.1.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "bdff162541cd8b79de82e2edcc7eff3a8c2a6dc3d75152636028f96d93de3b26"
+dependencies = [
+ "encoding_rs",
 ]
 
 [[package]]
@@ -2281,6 +2453,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "crypto-primes"
+version = "0.7.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3633a51a39c69ebbaa4feaa694bd83d241e4093901c84a0963b19d9bb3f0cf8f"
+dependencies = [
+ "crypto-bigint",
+ "rand_core 0.10.1",
+]
+
+[[package]]
 name = "csv"
 version = "1.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2411,6 +2593,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "be1e0bca6c3637f992fc1cc7cbc52a78c1ef6db076dbf1059c4323d6a2048376"
 
 [[package]]
+name = "debug_unsafe"
+version = "0.1.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7eed2c4702fa172d1ce21078faa7c5203e69f5394d48cc436d25928394a867a2"
+
+[[package]]
 name = "delegate"
 version = "0.13.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2428,8 +2616,35 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6a996a108feb8b427a6e12fcf6af4aa83409b79d72c15337d7741368131ee004"
 dependencies = [
  "const-oid",
+ "der_derive",
+ "flagset",
  "pem-rfc7468",
  "zeroize",
+]
+
+[[package]]
+name = "der-parser"
+version = "10.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "07da5016415d5a3c4dd39b11ed26f915f52fc4e0dc197d87908bc916e51bc1a6"
+dependencies = [
+ "asn1-rs",
+ "displaydoc",
+ "nom 7.1.3",
+ "num-bigint",
+ "num-traits",
+ "rusticata-macros",
+]
+
+[[package]]
+name = "der_derive"
+version = "0.8.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "59600e2c2d636fde9b65e99cc6445ac770c63d3628195ff39932b8d6d7409903"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 2.0.119",
 ]
 
 [[package]]
@@ -2791,6 +3006,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "fast-float2"
+version = "0.2.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c6e8948ce679d00a02a94739ea185595dca7118ed04feb991127e443bd3d761f"
+
+[[package]]
 name = "fastembed"
 version = "7.8.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2905,6 +3126,12 @@ name = "find-msvc-tools"
 version = "0.1.17"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f35b0b9b788e7109a8eb0607f5c8a13495edee3ef8e246f60f0664a7cd25b277"
+
+[[package]]
+name = "flagset"
+version = "0.4.7"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b7ac824320a75a52197e8f2d787f6a38b6718bb6897a35142d749af3c0e8f4fe"
 
 [[package]]
 name = "flate2"
@@ -3816,7 +4043,7 @@ version = "0.1.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "879f10e63c20629ecabbb64a8010319738c66a5cd0c29b02d63d272b03751d01"
 dependencies = [
- "block-padding",
+ "block-padding 0.3.3",
  "generic-array",
 ]
 
@@ -3826,6 +4053,7 @@ version = "0.2.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3a580c13f0ffc335ef42dd3f6b1a41b726051c5e1656d9a3aa6fddb3c5dfbbf9"
 dependencies = [
+ "block-padding 0.4.2",
  "hybrid-array",
 ]
 
@@ -4093,6 +4321,41 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "20870f649af7073d53e38067b2a84312175d56ea15217e1b15bc83506ec50afb"
 
 [[package]]
+name = "lber"
+version = "0.5.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "cbcf559624bfd9fe8d488329a8959766335a43a9b8b2cdd6a2c379fca02909a5"
+dependencies = [
+ "bytes",
+ "nom 7.1.3",
+]
+
+[[package]]
+name = "ldap3"
+version = "0.12.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "01fe89f5e7cfb7e4701e3a38ff9f00358e026a9aee940355d88ee9d81e5c7503"
+dependencies = [
+ "async-trait",
+ "bytes",
+ "futures",
+ "futures-util",
+ "lber",
+ "log",
+ "nom 7.1.3",
+ "percent-encoding",
+ "rustls",
+ "rustls-native-certs",
+ "thiserror 2.0.21",
+ "tokio",
+ "tokio-rustls",
+ "tokio-stream",
+ "tokio-util",
+ "url",
+ "x509-parser",
+]
+
+[[package]]
 name = "leb128"
 version = "0.2.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4215,7 +4478,7 @@ checksum = "25aab26d99567469098e64a02f42679f8965c6401263eefa31d8f2dcc37a221c"
 dependencies = [
  "aes 0.8.4",
  "bitflags",
- "cbc",
+ "cbc 0.1.2",
  "ecb",
  "encoding_rs",
  "flate2",
@@ -4664,6 +4927,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "oid-registry"
+version = "0.8.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "12f40cff3dde1b6087cc5d5f5d4d65712f34016a03ed60e9c08dcc392736b5b7"
+dependencies = [
+ "asn1-rs",
+]
+
+[[package]]
 name = "once_cell"
 version = "1.21.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4978,6 +5250,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
 
 [[package]]
+name = "pkcs1"
+version = "0.8.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6250dd7321adbe93d12b750aee0ced159fd13e77f625edcdf1cb6f83cd99f650"
+dependencies = [
+ "der",
+ "spki",
+]
+
+[[package]]
 name = "pkcs8"
 version = "0.11.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -5217,6 +5499,16 @@ version = "0.42.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "41b1177fdf999d2321d3fb46ff47159d9c1fb9ad66a4879f8c50a0b504615e9b"
 dependencies = [
+ "encoding_rs",
+ "memchr",
+]
+
+[[package]]
+name = "quick-xml"
+version = "0.43.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d2163a4eb88ec81db00536d33b0a98bc395555c95c6df9da1e5e12b9733b40d7"
+dependencies = [
  "memchr",
 ]
 
@@ -5410,6 +5702,19 @@ checksum = "22e18b0f0062d30d4230b2e85ff77fdfe4326feb054b9783a3460d8435c8ab91"
 dependencies = [
  "crossbeam-deque",
  "crossbeam-utils",
+]
+
+[[package]]
+name = "rcgen"
+version = "0.14.12"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "583c44c2a24fa99b42f798a62fb22a13ec819d1d381d58a424453ebfda8e724e"
+dependencies = [
+ "aws-lc-rs",
+ "rustls-pki-types",
+ "time",
+ "x509-parser",
+ "yasna",
 ]
 
 [[package]]
@@ -5640,6 +5945,27 @@ dependencies = [
 ]
 
 [[package]]
+name = "rsa"
+version = "0.10.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "23e77fd77e0dea28b3011fd62d15445b7de7959333b0276d930e03be0f755699"
+dependencies = [
+ "const-oid",
+ "crypto-bigint",
+ "crypto-common 0.2.2",
+ "crypto-primes",
+ "digest 0.11.3",
+ "hmac",
+ "pkcs1",
+ "pkcs8",
+ "rand_core 0.10.1",
+ "sha2 0.11.3",
+ "signature",
+ "spki",
+ "zeroize",
+]
+
+[[package]]
 name = "rsqlite-vfs"
 version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -5734,6 +6060,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "rust_xlsxwriter"
+version = "0.107.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "aa9eb129d2e27b0ae98885cabe9e6389acfd98c31181294552828b0c6907a248"
+dependencies = [
+ "zip",
+]
+
+[[package]]
 name = "rustc-demangle"
 version = "0.1.28"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -5752,6 +6087,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cfcb3a22ef46e85b45de6ee7e79d063319ebb6594faafcf1c225ea92ab6e9b92"
 dependencies = [
  "semver",
+]
+
+[[package]]
+name = "rusticata-macros"
+version = "4.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "faf0c4a6ece9950b9abdb62b1cfcf2a68b3b67a10ba445b3bb85be2a293d0632"
+dependencies = [
+ "nom 7.1.3",
 ]
 
 [[package]]
@@ -5905,6 +6249,89 @@ dependencies = [
  "serde",
  "serde_json",
  "tempfile",
+]
+
+[[package]]
+name = "samael"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d7baff148c2d6d56fea45ddea000bf97d9221e39a3b087b88db90e8936f87636"
+dependencies = [
+ "flate2",
+ "jiff",
+ "samael-core",
+ "samael-crypto",
+ "samael-metadata",
+ "samael-schema",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "samael-core"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "596e3a5264731c5ff9e3c34568e23fc1fe52ff626f02e5747770b43a0d72ccde"
+dependencies = [
+ "base64 0.23.1",
+ "jiff",
+ "quick-xml 0.43.0",
+ "serde",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "samael-crypto"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7bf2a342dbd2d1e64b4562ce09ef794aa1c14a08c7182ccb5013dd57df214ad9"
+dependencies = [
+ "aes 0.9.4",
+ "aes-gcm",
+ "base64 0.23.1",
+ "cbc 0.2.1",
+ "der",
+ "getrandom 0.4.4",
+ "jiff",
+ "p256",
+ "p384",
+ "p521",
+ "pkcs1",
+ "pkcs8",
+ "quick-xml 0.43.0",
+ "rsa",
+ "samael-core",
+ "sec1",
+ "sha2 0.11.3",
+ "signature",
+ "spki",
+ "subtle",
+ "thiserror 2.0.21",
+ "x509-cert",
+ "zeroize",
+]
+
+[[package]]
+name = "samael-metadata"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "59069427d4fb854ad1ee276bbcf6f97d95253283a04008e7540e22bbbdcef4c4"
+dependencies = [
+ "jiff",
+ "quick-xml 0.43.0",
+ "samael-core",
+ "serde",
+]
+
+[[package]]
+name = "samael-schema"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "34893b7dbf118a42ebb2cd7b94d1f56c41520ad21329ba2041a854551a6a10ae"
+dependencies = [
+ "jiff",
+ "quick-xml 0.43.0",
+ "samael-core",
+ "serde",
 ]
 
 [[package]]
@@ -6685,6 +7112,17 @@ dependencies = [
 
 [[package]]
 name = "synstructure"
+version = "0.13.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "728a70f3dbaf5bab7f0c4b1ac8d7ae5ea60a4b5549c8a5914361c99147a709d2"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 2.0.119",
+]
+
+[[package]]
+name = "synstructure"
 version = "0.14.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "901704edd0dfe137f1987838ee4f259e4e063c31371bdb423f7ae38ec6f77f02"
@@ -6877,6 +7315,27 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "fd3ca314f692efd6c868f8408f53fe444634a845f96c028b97d35f6a1f79f0ee"
 
 [[package]]
+name = "tls_codec"
+version = "0.4.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0de2e01245e2bb89d6f05801c564fa27624dbd7b1846859876c7dad82e90bf6b"
+dependencies = [
+ "tls_codec_derive",
+ "zeroize",
+]
+
+[[package]]
+name = "tls_codec_derive"
+version = "0.4.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2d2e76690929402faae40aebdda620a2c0e25dd6d3b9afe48867dfd95991f4bd"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 2.0.119",
+]
+
+[[package]]
 name = "tokenizers"
 version = "0.23.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -6959,6 +7418,18 @@ dependencies = [
 
 [[package]]
 name = "tokio-tungstenite"
+version = "0.29.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8f72a05e828585856dacd553fba484c242c46e391fb0e58917c942ee9202915c"
+dependencies = [
+ "futures-util",
+ "log",
+ "tokio",
+ "tungstenite 0.29.0",
+]
+
+[[package]]
+name = "tokio-tungstenite"
 version = "0.30.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "17a073bfed563fa236697a068031408a93cd9522e08abf9933ead3e73411bd71"
@@ -6966,7 +7437,7 @@ dependencies = [
  "futures-util",
  "log",
  "tokio",
- "tungstenite",
+ "tungstenite 0.30.0",
 ]
 
 [[package]]
@@ -7164,6 +7635,22 @@ name = "ttf-parser"
 version = "0.25.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d2df906b07856748fa3f6e0ad0cbaa047052d4a7dd609e231c4f72cee8c36f31"
+
+[[package]]
+name = "tungstenite"
+version = "0.29.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6c01152af293afb9c7c2a57e4b559c5620b421f6d133261c60dd2d0cdb38e6b8"
+dependencies = [
+ "bytes",
+ "data-encoding",
+ "http",
+ "httparse",
+ "log",
+ "rand 0.9.5",
+ "sha1 0.10.7",
+ "thiserror 2.0.21",
+]
 
 [[package]]
 name = "tungstenite"
@@ -8361,10 +8848,50 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3ad82d2a33cdc9674dc7465672f271e096168fcdbe0f799d9e6db8c5892679dc"
 
 [[package]]
+name = "x509-cert"
+version = "0.3.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f475459b263c01a885f4bae7ebff1d4a936bc24a82e0e96188e4c4c70b92704d"
+dependencies = [
+ "const-oid",
+ "der",
+ "spki",
+ "tls_codec",
+]
+
+[[package]]
+name = "x509-parser"
+version = "0.18.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d43b0f71ce057da06bc0851b23ee24f3f86190b07203dd8f567d0b706a185202"
+dependencies = [
+ "asn1-rs",
+ "aws-lc-rs",
+ "data-encoding",
+ "der-parser",
+ "lazy_static",
+ "nom 7.1.3",
+ "oid-registry",
+ "rusticata-macros",
+ "thiserror 2.0.21",
+ "time",
+]
+
+[[package]]
 name = "xmlwriter"
 version = "0.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ec7a2a501ed189703dba8b08142f057e887dfc4b2cc4db2d343ac6376ba3e0b9"
+
+[[package]]
+name = "yasna"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b5f6765e852b9b4dc8e2a76843e4d64d1cea8e79bcde0b6901aea8e7c7f08282"
+dependencies = [
+ "bit-vec 0.9.1",
+ "time",
+]
 
 [[package]]
 name = "yoke"
@@ -8386,7 +8913,7 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn 3.0.10",
- "synstructure",
+ "synstructure 0.14.0",
 ]
 
 [[package]]
@@ -8427,7 +8954,7 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn 3.0.10",
- "synstructure",
+ "synstructure 0.14.0",
 ]
 
 [[package]]

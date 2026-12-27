@@ -74,6 +74,21 @@
   min-height: 28px;
   margin-bottom: 10px;
 }
+.view-media-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.view-media-frame {
+  display: block;
+  width: 100%;
+  max-width: 760px;
+  min-height: 80px;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--surface-2);
+}
 .view-tag {
   display: inline-block;
   flex-shrink: 0;

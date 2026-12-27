@@ -66,6 +66,7 @@
     "scanAnother": "En sida till",
     "scanDone": "Klar",
     "scanName": "Skanna {date}",
+    "sharedFailed": "Det du delade kunde inte öppnas.",
     "voiceMode": "Prata med Bragnan",
     "mic": "Diktera",
     "voicePrivacy": "Telefonens taligenkänning kan skicka det du säger till Apple eller Google. Vill du att din röst stannar hemma, välj din instans röst i inställningarna.",
@@ -270,6 +271,15 @@
         "way_out": "Internetutgången som valts för API:er släppte inte igenom något. Kontrollera den, eller stäng av den, under Internetutgångar.",
         "address_refused": "Detta API nekar serverns adress. En internetutgång kan hjälpa: välj en för API:er under Internetutgångar."
       }
+    },
+    "media": {
+      "video": "Video på {name}",
+      "sound": "Att lyssna på på {name}",
+      "link": "På {name}",
+      "play": "Spela här",
+      "stop": "Stäng spelaren",
+      "open": "Öppna på {name}",
+      "before": "Inget förfrågas av {name} förrän du trycker på ”{play}”. Den tar då emot din adress och denna Bragnans adress."
     }
   },
   "pick": {
@@ -297,6 +307,21 @@
     "refusedKey": "API:et vägrade denna nyckel.",
     "notReached": "Det gick inte att ansluta. Webbplatsen anger varför och låter dig korrigera det."
   },
+  "mcp": {
+    "title": "Anslut verktygen för {name}?",
+    "address": "Adress: {url}",
+    "outside": "Din assistent har precis läst något utifrån, till exempel en webbsida. Se till att detta är tjänstens egen adress innan du ansluter den.",
+    "token": "Åtkomsttoken",
+    "tokenKept": "Den testas och förvaras sedan krypterad. Assistenten ser den aldrig.",
+    "connect": "Anslut",
+    "decline": "Avböj",
+    "onSite": "Öppna på webbplatsen",
+    "connected": "{name} är ansluten",
+    "declined": "Denna server avböjdes eller har tagits bort sedan dess.",
+    "signIn": "Denna server ber dig logga in: anslut den på webbplatsen, som precis har öppnats.",
+    "refusedToken": "Servern avvisade denna token.",
+    "notReached": "Den kunde inte anslutas. Webbplatsen anger varför."
+  },
   "approval": {
     "title": "Tillåt: {title}?",
     "allow": "Tillåt",
@@ -316,7 +341,10 @@
     "anyAddress": "De andra alternativen gäller alla adresser, oavsett webbplats.",
     "sameAction": "De andra alternativen gäller varje gång den vill göra detta.",
     "oneByOne": "En i taget",
-    "denyAll": "Neka dessa"
+    "denyAll": "Neka dessa",
+    "everything": "Allt med {service}",
+    "everythingAbout": "Varje handling av {service}, även en som inte kan ångras. ”Alltid” utelämnar dem som enligt tjänsten förstör något.",
+    "everythingDestroys": "Varje handling av {service}. Inte ”alltid”: tjänsten säger att denna förstör något. Tillåt den för sig själv, ovan."
   },
   "inbox": {
     "approvals": "Väntar på ditt svar",
@@ -349,6 +377,12 @@
       "silentInfo": "Endast i den här inkorgen: ingen notis på den här telefonen, dina chattar eller e-post.",
       "earlier": "En timme tidigare",
       "later": "En timme senare"
+    },
+    "again": {
+      "next": "Påminnelse {when}",
+      "stop": "Sluta påminna mig",
+      "stopped": "Inga fler påminnelser om detta.",
+      "start": "Påminn mig igen"
     }
   },
   "tasks": {
@@ -515,5 +549,27 @@
     "openSettings": "Öppna den här telefonens inställningar",
     "old": "Det som visar webbsidor på den här telefonen är för gammalt för att kunna lyssna efter en fras. På Android, uppdatera ”Android System WebView” i Play Store; på en iPhone, uppdatera iOS. Försök sedan igen.",
     "failed": "Det som lyssnar efter frasen startade inte. Kontrollera att den här telefonen når din instans och försök sedan igen."
+  },
+  "phoneAsks": {
+    "title": "Din assistent frågar denna telefon",
+    "get": {
+      "where": "Hitta var jag är",
+      "contact": "Välj en kontakt",
+      "events": "Titta på mina händelser",
+      "add_event": "Öppna kalendern"
+    },
+    "willSend": "Detta är allt som skickas, en gång:",
+    "place": "Positionen för denna telefon, inom {meters} m",
+    "noEvents": "Inget under dessa dagar.",
+    "events": "{count, plural, one {# händelse} other {# händelser}}",
+    "allDay": "Hela dagen",
+    "send": "Skicka",
+    "decline": "Svara inte",
+    "sent": "Skickat till din assistent.",
+    "declined": "Inte skickat.",
+    "notAllowed": "Denna telefon låter inte Bragnan se detta. Du kan ändra det i dess inställningar.",
+    "openSettings": "Öppna inställningarna",
+    "failed": "Denna telefon kunde inte ge det. Försök igen, eller svara inte.",
+    "unavailable": "Denna version av appen kan inte göra detta."
   }
 }

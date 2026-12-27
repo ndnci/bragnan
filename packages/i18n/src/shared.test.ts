@@ -14,10 +14,14 @@ interface Web {
   common: { copy: string };
   tools: { names: Record<string, string>; groups: Record<string, string> };
   run: Texts & {
-    approval: { outsideContent: string; unknownAddress: string; named: string; fields: Texts };
+    approval: { outsideContent: string; unknownAddress: string; why: Texts; named: string; fields: Texts };
+    question: Texts & { problem: Texts };
+    screen: Texts;
+    phone: { want: Texts };
     atLimit: Texts;
     stage: Texts;
     say: Texts;
+    trap: Texts;
   };
   composer: Texts & { attachments: Texts; voice: Texts; recent: Texts };
   requestLimits: Texts;
@@ -37,6 +41,8 @@ interface Web {
   memberBackups: Texts;
   blocks: Texts;
   waysOut: Texts;
+  menu: { items: { tables: { label: string } } };
+  tables: Texts & { phone: Texts; empty: string; none: { about: string } };
   corrections: { proposals: Texts };
   inbox: { kinds: Texts };
   settings: {
@@ -44,8 +50,12 @@ interface Web {
     layout: Texts & { phone: Texts; sphere: { label: string }; preview: { label: string } };
   };
   thinking: Texts;
+  urgent: Texts;
+  together: Texts;
   thread: Texts;
   message: Texts;
+  interpreter: Texts;
+  confirms: { importing: Texts };
   agentImports: Texts &
     Record<"preview" | "report" | "digest" | "steps", Texts> & { report: { left: Texts } };
   guide: Record<"next" | "back" | "done" | "leave" | "progress", string> & {
@@ -67,7 +77,7 @@ function shared() {
   return Object.fromEntries(
     locales.map((locale) => {
       const web = JSON.parse(readFileSync(join(messages, `${locale}.json`), "utf8")) as Web;
-      const { outsideContent, unknownAddress, named, fields } = web.run.approval;
+      const { outsideContent, unknownAddress, why, named, fields } = web.run.approval;
       const { next, back, done, leave, progress, tour } = web.guide;
       return [
         locale,
@@ -75,7 +85,9 @@ function shared() {
           {
             tools: web.tools.names,
             subjects: web.tools.groups,
-            approval: { outsideContent, unknownAddress, named, fields },
+            approval: { outsideContent, unknownAddress, why, named, fields },
+            question: web.run.question,
+            screen: only(web.run.screen, "elsewhere openElsewhere"),
             presence: {
               ...only(web.presence, "greeting start startAsk fromAnother"),
               state: web.presence.state,
@@ -96,6 +108,7 @@ function shared() {
             },
             thread: only(web.thread, "reading notRead again"),
             message: web.message,
+            interpreter: web.interpreter,
             layout: {
               ...only(web.settings.layout, "label current choose change looks"),
               ...only(web.settings.layout.phone, "names hints sameAs follow"),
@@ -109,11 +122,15 @@ function shared() {
             },
             demo: { ...only(web.demo, "notice tryAsking"), refused: web.errors.demo },
             run: {
-              ...only(web.run, "pause resume paused pauseRequested stopping thinking success"),
+              ...only(
+                web.run,
+                "pause resume resumeNow paused pauseRequested givesWay givesWayUnnamed waitsFor waitsForUnnamed stopping thinking success",
+              ),
               ...only(web.run.say, "queued held doing answering concluding done"),
+              trap: web.run.trap,
               stage: only(web.run.stage, "label understand understandAbout answer answerAbout helper state"),
             },
-            atLimit: only(web.run.atLimit, "why more change conclude hint hintOwn hintCost"),
+            atLimit: only(web.run.atLimit, "why more change conclude hint hintOwn hintCost wentOn"),
             composer: {
               ...only(
                 web.composer,
@@ -131,6 +148,8 @@ function shared() {
               "title help amount amountIn amountHelp noBudget invalidAmount time timeHelp noTime save chip",
             ),
             thinking: web.thinking,
+            urgent: only(web.urgent, "title hint remove mark unmark"),
+            together: only(web.together, "handedBy handedByUnnamed"),
             blocks: only(web.blocks, "kinds buttons wait waited raise room noRoom ask"),
             proposals: { ...web.proposals, ...only(web.options, "password passwordWhy signInAgain") },
             models: only(
@@ -149,10 +168,11 @@ function shared() {
               ...only(web.voice, "conversation conversationHint conversationNeeds provider"),
               ...only(web.voice.modes, "localHint providerHint providerMissing"),
             },
+            phoneWant: web.run.phone.want,
             computers: {
               ...only(
                 web.computers,
-                "title unnamed nothingAllowed allows allowsScreen chosenThere disconnect disconnectAsk",
+                "title unnamed nothingAllowed allows allowsScreen allowsSites chosenThere disconnect disconnectAsk",
               ),
               state: only(web.computers.state, "there paused away"),
             },
@@ -166,6 +186,7 @@ function shared() {
                 web.agentImports.preview,
                 "title intro choose all none nothing secrets secretsIntro asProvider kept run cancel",
               ),
+              cancelling: web.confirms.importing,
               report: only(web.agentImports.report, "title failed paused byHand left"),
               digest: only(
                 web.agentImports.digest,
@@ -190,6 +211,13 @@ function shared() {
                 web.errors.fields,
                 "required invalid length too_many wireguard_file wireguard_route wireguard_endpoint again",
               ),
+            },
+            tables: {
+              title: web.menu.items.tables.label,
+              none: web.tables.none.about,
+              noRowYet: web.tables.empty,
+              ...only(web.tables, "rows search yes no gone without untitled addRow noRow missing deleteRow"),
+              ...web.tables.phone,
             },
             guide: {
               next,

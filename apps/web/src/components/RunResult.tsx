@@ -8,7 +8,7 @@ import dynamic from "next/dynamic";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { Schemas } from "@bragnan/sdk";
 import { createPortal } from "react-dom";
-import { useVoiceSettings, useWholeQuestion } from "@/lib/api";
+import { isCut, useVoiceSettings, useWholeQuestion } from "@/lib/api";
 import { useSeen } from "@/lib/board";
 import { useGuide } from "@/lib/guide";
 import { stagesOf } from "@/lib/runSteps";
@@ -18,13 +18,17 @@ import { useUi } from "@/lib/store";
 import { speechText } from "@/lib/voice";
 import { useNotify } from "./panels/ui";
 import { Attached } from "./run/Attached";
-import { AtLimit, Reports } from "./run/RequestLimits";
+import { AtLimit, Reports, WentOn } from "./run/RequestLimits";
 import { RunSpeech } from "./run/RunSpeech";
 import { RunSteps } from "./run/RunSteps";
 import { TopicNote } from "./run/TopicNote";
 import { AnswerBody, isAnswered } from "./answer/AnswerBody";
 import { Asked } from "./thread/Asked";
+import { MessageVersions } from "./thread/MessageVersions";
+import { useEditMessage, useIsEdited } from "@/lib/versions";
+import { HandedBy } from "./thread/HandedBy";
 import { MessageTools, useMessageMenu } from "./thread/MessageMenu";
+import { useCut } from "./thread/WholeMessage";
 import { Waiting } from "./thread/PastExchange";
 import { AnswerCard } from "./answer/AnswerCard";
 import { TopicNav } from "./requests/TopicNav";
@@ -35,6 +39,7 @@ import type { Projection } from "@bragnan/presence/projection";
 
 const SeenScreen = dynamic(() => import("./SeenScreen").then((m) => m.SeenScreen));
 const LiveBrowser = dynamic(() => import("./LiveBrowser").then((m) => m.LiveBrowser));
+const CompareWindow = dynamic(() => import("./compare/CompareWindow").then((m) => m.CompareWindow));
 const HelpersWindow = dynamic(() => import("./helpers/HelpersWindow").then((m) => m.HelpersWindow));
 const RunDetails = dynamic(() => import("./run/RunDetails").then((m) => m.RunDetails));
 
@@ -108,11 +113,15 @@ export function RunResult({
   bare?: boolean;
 }) {
   const t = useTranslations("run");
+  const tm = useTranslations("message");
   const notify = useNotify();
   const view = useRunStream(runId, { fresh: speak });
   const qc = useQueryClient();
   const done = isTerminal(view.phase);
   const { press, ...menu } = useMessageMenu();
+  const edit = useEditMessage(runId);
+  const edited = useIsEdited(runId);
+  const [folded, words] = useCut();
   const { phase, reading, steps, plan, approvals, text } = view;
   const stages = useMemo(
     () => stagesOf({ phase, steps, plan, approvals, text }),
@@ -196,6 +205,7 @@ export function RunResult({
   // Beside the sphere there is room on a wide screen; on a narrow one it is in the page, under it.
   const narrow = useMediaQuery("(max-width: 899px)", false, { getInitialValueInEffect: false }) || low;
   const quiet = useUi((s) => s.menuOpen || s.onboardingOpen);
+  const comparing = useUi((s) => s.route.panel === null && s.route.request === runId && !!s.route.compare);
   // Its helpers, around the sphere and in their window (ADR-0123).
   const helpers = useUi((s) =>
     s.route.panel === null && s.route.request === runId ? s.route.helpers : undefined,
@@ -238,7 +248,13 @@ export function RunResult({
       <RunSteps stages={stages} onOpen={() => showDetails(true)} />
     </div>
   );
-  const whole = useWholeQuestion(runId, question, full || thread);
+  const whole = useWholeQuestion(runId, question, full || thread || details);
+  const cut = folded || isCut(question);
+  const asked = (
+    <span ref={words} className="line-clamp-2" dir="auto">
+      {question}
+    </span>
+  );
 
   return (
     <>
@@ -265,21 +281,43 @@ export function RunResult({
         )}
         {(aside || low) && helped && <HelperCount runId={runId} busy={!done} />}
         {thread ? (
-          <Asked runId={runId} question={whole} busy={!done && !reading} />
+          <Asked runId={runId} question={whole} busy={!done && !reading} handedBy={view.handedBy} />
         ) : (
-          <p
-            className="run-question m-0 max-w-[560px] shrink-0 text-center text-xs text-muted [overflow-wrap:anywhere]"
-            data-held
-            {...press}
-          >
-            <span className="sr-only">{t("you")}: </span>
-            {/* Its own first letter says its direction, not the word before it. */}
-            <span className="line-clamp-2" dir="auto">
-              {question}
-            </span>
-            <MessageTools runId={runId} question={question} busy={!done && !reading} menu={menu} />
-          </p>
+          <>
+            <HandedBy by={view.handedBy} />
+            <p
+              className="run-question m-0 max-w-[560px] shrink-0 text-center text-xs text-muted [overflow-wrap:anywhere]"
+              data-held
+              data-edited={edited || undefined}
+              {...press}
+            >
+              <span className="sr-only">{t(view.handedBy ? "agent" : "you")}: </span>
+              {/* Its own first letter says its direction, not the word before it. */}
+              {cut ? (
+                <button
+                  type="button"
+                  data-words
+                  title={tm("whole")}
+                  className="block w-full cursor-pointer border-0 bg-transparent p-0 text-inherit [font:inherit] [text-align:inherit]"
+                  onClick={() => menu.showWhole(true)}
+                >
+                  {asked}
+                </button>
+              ) : (
+                asked
+              )}
+              <MessageTools
+                runId={runId}
+                question={question}
+                busy={!done && !reading}
+                cut={cut}
+                menu={menu}
+                onEdit={view.handedBy ? undefined : edit}
+              />
+            </p>
+          </>
         )}
+        {!thread && <MessageVersions runId={runId} />}
         <Attached runId={runId} names={files} />
         {aside && view.context && (
           <div className="speech-low">
@@ -289,7 +327,8 @@ export function RunResult({
         {flat && projected}
         {reading && !full && <Waiting />}
         {!reading && !(done && answered) && (stepsAt ? createPortal(ongoing, stepsAt) : ongoing)}
-        <AtLimit runId={runId} view={view} />
+        {!thread && <AtLimit runId={runId} view={view} />}
+        <WentOn view={view} />
         <Reports view={view} />
         {(answered || full) && (
           <AnswerCard
@@ -303,6 +342,7 @@ export function RunResult({
             onDetails={() => showDetails(true)}
             onApp={canMakeApp ? () => setMaking(true) : undefined}
             question={whole}
+            handedBy={view.handedBy}
             answered={answered}
             text={text}
             topic={topic}
@@ -312,17 +352,20 @@ export function RunResult({
             <AnswerBody runId={runId} view={view} done={done} onAsk={onAsk} onRetry={again} asking={asking} />
           </AnswerCard>
         )}
+        {/* A thread is read from its end: the ways on come after what was written. */}
+        {thread && <AtLimit runId={runId} view={view} />}
       </section>
       {making && <MakeApp runId={runId} onClose={() => setMaking(false)} />}
       {live && <LiveBrowser runId={runId} opened onClose={() => setLive(null)} reason={live.reason} />}
       {seen && <SeenScreen runId={runId} opened onClose={() => setSeen(false)} />}
       {helpers && <HelpersWindow runId={runId} helper={helpers === true ? null : helpers} busy={!done} />}
+      {comparing && <CompareWindow runId={runId} question={question} />}
       {details && (
         <RunDetails
           opened
           onClose={() => showDetails(false)}
           runId={runId}
-          question={question}
+          question={whole}
           files={files}
           view={view}
           onLive={() => setLive({})}

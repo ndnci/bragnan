@@ -22,10 +22,12 @@ import { usePhone } from "@/lib/screen";
 import { usePanelPage, usePanelPlace, useScrollMemoryAround } from "@/lib/scrollMemory";
 import { useUi, usePanelRoute } from "@/lib/store";
 import { useRelativeTime } from "@/lib/time";
+import { useSure } from "@/lib/useSure";
 import { NameFields, type PersonName } from "../NameFields";
 import { DeviceIcon } from "../DeviceIcon";
 import { InfoBadge } from "../Explain";
 import { RoleNotice } from "../RoleNotice";
+import { AutomationCareSettings } from "./AutomationCareSettings";
 import { BackupsSettings } from "./BackupsSettings";
 import { BrowserSettings } from "./BrowserSettings";
 import { BrowserSites } from "./BrowserSites";
@@ -44,6 +46,7 @@ import { MyRole, RolesSettings } from "./RolesSettings";
 import { AnswerLinks } from "./AnswerLinks";
 import { ApiTokens } from "./ApiTokens";
 import { AvatarSettings } from "./AvatarSettings";
+import { PublicApps } from "./apps/PublicApp";
 import { AuditLog } from "./AuditLog";
 import { AppsSettings } from "./AppsSettings";
 import { Passkeys } from "./Passkeys";
@@ -52,6 +55,7 @@ import { InstallCountAsk } from "./InstallCount";
 import { InstanceSettings } from "./InstanceSettings";
 import { MailSettings } from "./MailSettings";
 import { CalendarSettings } from "./CalendarSettings";
+import { ContactSettings } from "./ContactSettings";
 import { AddressesAdmin } from "./AddressesAdmin";
 import { DomainsSettings } from "./DomainsSettings";
 import { MyAddresses } from "./MyAddresses";
@@ -63,6 +67,11 @@ import { ImportSettings } from "./ImportSettings";
 import { BriefSettings } from "./BriefSettings";
 import { LearningSettings } from "./LearningSettings";
 import { CorrectionsSettings } from "./CorrectionsSettings";
+import { GoOnAloneSettings } from "./GoOnAloneSettings";
+import { TasksAloneSettings } from "./TasksAloneSettings";
+import { TogetherSettings } from "./TogetherSettings";
+import { UrgentSettings } from "./UrgentSettings";
+import { MemoryTidySettings } from "./MemoryTidySettings";
 import { TopicsFiling } from "./TopicsFiling";
 import { LocalModelsSettings } from "./LocalModelsSettings";
 import { ApisSettings } from "./ApisSettings";
@@ -129,6 +138,7 @@ export const sections: Record<string, React.ComponentType> = {
   github: GithubSettings,
   email: MailSettings,
   calendars: CalendarSettings,
+  contacts: ContactSettings,
   addresses: MyAddresses,
   instance: InstanceSettings,
   providers: SharedModelsSettings,
@@ -431,6 +441,12 @@ function Agent() {
     <div className="flex flex-col gap-4">
       <GuideAndSetup />
       <TopicsFiling />
+      <TasksAloneSettings />
+      <GoOnAloneSettings />
+      <UrgentSettings />
+      <TogetherSettings />
+      <AutomationCareSettings />
+      <MemoryTidySettings />
       <CorrectionsSettings />
       <LearningSettings />
       <BrowserSites />
@@ -469,6 +485,7 @@ function Sessions() {
   const t = useTranslations();
   const ago = useRelativeTime();
   const { data, isLoading, error, refetch } = useSessions();
+  const sure = useSure();
   const revoke = useRevokeSession();
   const logout = useLogout();
   if (isLoading) return <PanelSkeleton />;
@@ -509,7 +526,7 @@ function Sessions() {
                 size="xs"
                 variant="default"
                 loading={revoke.isPending && revoke.variables === s.id}
-                onClick={() => revoke.mutate(s.id)}
+                onClick={() => void sure("session", {}, () => revoke.mutate(s.id))}
               >
                 {t("settings.revoke")}
               </Button>
@@ -529,6 +546,7 @@ function Sessions() {
       </Button>
       <ApiTokens />
       <AnswerLinks />
+      <PublicApps />
     </div>
   );
 }

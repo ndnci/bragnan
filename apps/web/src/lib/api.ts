@@ -1,7 +1,9 @@
 "use client";
 
+import { LIVE_REREAD_MS } from "@bragnan/client/changes";
 import { ApiError, createBragnanClient, createPasskey, unwrap, type Schemas } from "@bragnan/sdk";
 import {
+  keepPreviousData,
   type QueryClient,
   useInfiniteQuery,
   useMutation,
@@ -9,6 +11,7 @@ import {
   useQuery,
   useQueryClient,
 } from "@tanstack/react-query";
+import { useEffect, useRef } from "react";
 import { unsubscribe as unsubscribePush } from "./push";
 import { notifications } from "@mantine/notifications";
 import { HOME } from "./routes";
@@ -182,6 +185,7 @@ export type ProviderPatch = {
   enabled?: boolean;
   is_default?: boolean;
   shared?: boolean;
+  mask_personal?: boolean;
 };
 
 /** Who else uses a provider, as counts, and why it must stay shared if so (administrators only). */
@@ -302,6 +306,8 @@ export function useStartRun() {
       research?: boolean;
       /** How much it thinks before it answers (ADR-0170). */
       thinking?: Thinking;
+      /** The person's other requests let it go first (ADR-0172). */
+      urgent?: boolean;
       /** What this request may spend, in micro-units of the instance's currency. */
       budget_micros?: number;
       /** The minutes it may work. */
@@ -310,6 +316,8 @@ export function useStartRun() {
       private?: Private;
       /** The first conversation: the assistant gets to know the person. */
       introduction?: boolean;
+      /** The request whose message this one asks again in other words (ADR-0199). */
+      edits?: string;
       // The agent may show where things are, over these screens (`show_in_app`).
     }) => unwrap(api.POST("/api/v1/runs", { body: { ...body, shows_guides: true } })),
   });
@@ -375,15 +383,17 @@ export function useRequest(id: string | undefined) {
 /** A list of requests cuts the longest questions there. */
 const QUESTION_CUT = 300;
 
+/** Whether a list may have kept only the start of what was asked. */
+export const isCut = (question: string) => [...question].length >= QUESTION_CUT;
+
 /** What was asked, whole: a request opened from a list only came with the start of it. */
 export function useWholeQuestion(id: string, question: string, needed: boolean): string {
-  const cut = [...question].length >= QUESTION_CUT;
-  return useRequest(needed && cut ? id : undefined).data?.question ?? question;
+  return useRequest(needed && isCut(question) ? id : undefined).data?.question ?? question;
 }
 
 /** The same, to copy it: read at once, and only when it is cut. */
 export async function wholeQuestion(id: string, question: string): Promise<string> {
-  if ([...question].length < QUESTION_CUT) return question;
+  if (!isCut(question)) return question;
   const whole = await unwrap(api.GET("/api/v1/runs/{id}", { params: { path: { id } } }));
   return whole.question ?? question;
 }
@@ -417,6 +427,16 @@ export function usePauseRun() {
 export function useResumeRun() {
   return useMutation({
     mutationFn: (id: string) => unwrap(api.POST("/api/v1/runs/{id}/resume", { params: { path: { id } } })),
+  });
+}
+
+/** Marks a request in progress as urgent, or not any more (ADR-0172). */
+export function useSetUrgent() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, urgent }: { id: string; urgent: boolean }) =>
+      unwrap(api.PUT("/api/v1/runs/{id}/urgent", { params: { path: { id } }, body: { urgent } })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["runs"] }),
   });
 }
 
@@ -897,7 +917,7 @@ export function useCancelPairing() {
 export type Computer = Schemas["Computer"];
 export type ComputerOrder = Schemas["ComputerOrder"];
 
-const computerKeys = {
+export const computerKeys = {
   all: ["computers"] as const,
   list: ["computers", "list"] as const,
   orders: (id: string) => ["computers", "orders", id] as const,
@@ -908,7 +928,8 @@ export function useComputers() {
   return useQuery({
     queryKey: computerKeys.list,
     queryFn: () => unwrap(api.GET("/api/v1/computers")),
-    refetchInterval: 5000,
+    // One that falls asleep says nothing: that it is not there any more is only seen by asking.
+    refetchInterval: (q) => (q.state.data?.some((c) => c.there) ? 30_000 : LIVE_REREAD_MS),
   });
 }
 
@@ -917,7 +938,7 @@ export function useComputerOrders(id: string) {
   return useQuery({
     queryKey: computerKeys.orders(id),
     queryFn: () => unwrap(api.GET("/api/v1/computers/{id}/orders", { params: { path: { id } } })),
-    refetchInterval: 5000,
+    refetchInterval: LIVE_REREAD_MS,
   });
 }
 
@@ -939,6 +960,7 @@ export function useDisconnectComputer() {
 export const peopleKeys = {
   sent: ["invitations", "sent"] as const,
   mine: ["invitations", "mine"] as const,
+  everyMember: ["workspace-members"] as const,
   members: (workspace: string) => ["workspace-members", workspace] as const,
 };
 
@@ -1013,7 +1035,7 @@ export function useWorkspaceMembers(workspace: string) {
     queryKey: peopleKeys.members(workspace),
     enabled: !!workspace,
     // People join from their own browsers: keep the list current while it is open.
-    refetchInterval: 15_000,
+    refetchInterval: LIVE_REREAD_MS,
     staleTime: 0,
     queryFn: () =>
       unwrap(api.GET("/api/v1/workspaces/{id}/members", { params: { path: { id: workspace } } })),
@@ -1054,7 +1076,7 @@ export function useRemoveMember(workspace: string) {
 export function useSentInvitations() {
   return useQuery({
     queryKey: peopleKeys.sent,
-    refetchInterval: 15_000,
+    refetchInterval: LIVE_REREAD_MS,
     staleTime: 0,
     queryFn: () => unwrap(api.GET("/api/v1/invitations")),
   });
@@ -1129,7 +1151,61 @@ export function useLinkedIdentities(enabled: boolean) {
 /** Starts linking: returns the provider URL to send the browser to. */
 export function useLinkIdentity() {
   return useMutation({
-    mutationFn: (password: string) => unwrap(api.POST("/api/v1/me/identities/oidc", { body: { password } })),
+    mutationFn: ({ way, password }: { way: "oidc" | "saml"; password: string }) =>
+      way === "saml"
+        ? unwrap(api.POST("/api/v1/me/identities/saml", { body: { password } }))
+        : unwrap(api.POST("/api/v1/me/identities/oidc", { body: { password } })),
+  });
+}
+
+/** Links the account of a company directory: its password is asked for here. */
+export function useLinkDirectory() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: Schemas["DirectoryLinkRequest"]) =>
+      unwrap(api.POST("/api/v1/me/identities/directory", { body })),
+    onSuccess: () => void qc.invalidateQueries({ queryKey: oidcKeys.identities }),
+  });
+}
+
+// ── A company directory (ADR-0208) ───────────────────────────────────────────
+
+const directoryKey = ["admin", "directory"] as const;
+
+export function useCompanyDirectory() {
+  return useQuery({
+    queryKey: directoryKey,
+    queryFn: () => unwrap(api.GET("/api/v1/admin/directory")),
+  });
+}
+
+export function useSaveGroupRoles() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (groups: Schemas["GroupRole"][]) =>
+      unwrap(api.PUT("/api/v1/admin/directory/groups", { body: { groups } })),
+    onSuccess: (d) => {
+      qc.setQueryData(directoryKey, d);
+      // People the directory already put in these groups have their role at once.
+      rolesChanged(qc);
+    },
+  });
+}
+
+export function useMakeDirectoryKey() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (password: string | null) =>
+      unwrap(api.POST("/api/v1/admin/directory/key", { body: { password } })),
+    onSuccess: () => void qc.invalidateQueries({ queryKey: directoryKey }),
+  });
+}
+
+export function useRevokeDirectoryKey() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => unwrap(api.DELETE("/api/v1/admin/directory/key")),
+    onSuccess: () => void qc.invalidateQueries({ queryKey: directoryKey }),
   });
 }
 
@@ -1324,8 +1400,9 @@ export const sandboxKeys = { settings: ["admin", "sandbox"] as const };
 export type SandboxFeatures = Schemas["SandboxFeatures"];
 export type SandboxLimits = Schemas["SandboxLimits"];
 
-export function useSandboxSettings() {
+export function useSandboxSettings(enabled = true) {
   return useQuery({
+    enabled,
     queryKey: sandboxKeys.settings,
     queryFn: () => unwrap(api.GET("/api/v1/admin/sandbox")),
     // While the image of a feature comes or goes (ADR-0045), its state is asked again.
@@ -1335,10 +1412,56 @@ export function useSandboxSettings() {
         image === "downloading" || image === (on ? "absent" : "ready");
       const busy =
         moving(d?.controller?.browser_image?.state, d?.features.browser || d?.features.app_builds) ||
+        (d?.features.browser &&
+          d.controller?.browsers.some((b) => b.helpers && moving(b.image.state, true))) ||
         moving(d?.controller?.build_image?.state, d?.features.app_builds) ||
         moving(d?.controller?.workshop_image?.state, d?.features.workshop);
       return busy ? 3000 : false;
     },
+  });
+}
+
+const sandboxMachinesKey = ["admin", "sandbox-machines"] as const;
+
+/** The other machines where programs run (ADR-0209), and whether each one answers. */
+export function useSandboxMachines() {
+  return useQuery({
+    queryKey: sandboxMachinesKey,
+    queryFn: () => unwrap(api.GET("/api/v1/admin/sandbox/machines")),
+    // While a browser is being downloaded there.
+    refetchInterval: (q) =>
+      q.state.data?.machines.some((m) => m.browser_image?.state === "downloading") ? 3000 : false,
+  });
+}
+
+function machinesChanged(qc: ReturnType<typeof useQueryClient>, now: Schemas["SandboxMachines"]) {
+  qc.setQueryData(sandboxMachinesKey, now);
+  // The first one may have given this instance its sandbox, the last one may have taken it away.
+  for (const queryKey of [sandboxKeys.settings, instanceSettingsKey, toolKeys.list, ["admin", "audit"]]) {
+    void qc.invalidateQueries({ queryKey });
+  }
+}
+
+export function useAddSandboxMachine() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: Schemas["NewSandboxMachine"]) =>
+      unwrap(api.POST("/api/v1/admin/sandbox/machines", { body })),
+    onSuccess: (now) => machinesChanged(qc, now),
+  });
+}
+
+export function useRemoveSandboxMachine() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ name, password }: { name: string; password: string | null }) =>
+      unwrap(
+        api.DELETE("/api/v1/admin/sandbox/machines/{name}", {
+          params: { path: { name } },
+          body: { password },
+        }),
+      ),
+    onSuccess: (now) => machinesChanged(qc, now),
   });
 }
 
@@ -1491,17 +1614,23 @@ export function useDecideApproval() {
       approve,
       remember,
       all,
+      service,
+      reply,
     }: {
       id: string;
       approve: boolean;
       remember?: Remember;
       /** The same answer for those asked at the same time. */
       all?: boolean;
+      /** Beyond this call, for everything of the connected service (ADR-0225). */
+      service?: boolean;
+      /** What was answered to a service that asked something. */
+      reply?: Record<string, Record<string, unknown>>;
     }) =>
       unwrap(
         api.POST("/api/v1/approvals/{id}/decide", {
           params: { path: { id } },
-          body: { approve, remember, all: all ?? false },
+          body: { approve, remember, all: all ?? false, service: service ?? false, reply: reply as never },
         }),
       ),
     onSuccess: () => {
@@ -1831,6 +1960,8 @@ export const memoryKeys = {
   contexts: (archived: boolean) => ["memory", "contexts", archived] as const,
   contextMessages: (id: string) => ["memory", "context-messages", id] as const,
   sources: ["memory", "sources"] as const,
+  folders: ["memory", "folders"] as const,
+  tidy: ["memory", "tidy"] as const,
   chunks: (id: string) => ["memory", "chunks", id] as const,
   graph: (center: string | null, kinds: string, depth = 2) =>
     ["memory", "graph", center, kinds, depth] as const,
@@ -2020,6 +2151,82 @@ export function useForgetSource() {
 export function useReadSourceAgain() {
   return useMemoryMutation((id: string) =>
     unwrap(api.POST("/api/v1/memory/sources/{id}/again", { params: { path: { id } } })),
+  );
+}
+
+/** What Bragnan proposes to put together or to forget (ADR-0191). */
+export function useTidying() {
+  return useQuery({
+    queryKey: memoryKeys.tidy,
+    queryFn: () => unwrap(api.GET("/api/v1/memory/tidy")),
+    refetchInterval: (q) => (q.state.data?.looking ? 3000 : false),
+  });
+}
+
+export function useLookOverMemory() {
+  return useMemoryMutation(() => unwrap(api.POST("/api/v1/memory/tidy")));
+}
+
+export function useAnswerTidying() {
+  return useMemoryMutation(({ id, ...body }: { id: string; accept: boolean; content?: string }) =>
+    unwrap(api.POST("/api/v1/memory/tidy/{id}", { params: { path: { id } }, body })),
+  );
+}
+
+export function useUndoTidying() {
+  return useMemoryMutation((id: string) =>
+    unwrap(api.POST("/api/v1/memory/tidy/{id}/undo", { params: { path: { id } } })),
+  );
+}
+
+/** Folders of the person's drives kept in their memory (ADR-0190). */
+export function useKeptFolders() {
+  const qc = useQueryClient();
+  const folders = useQuery({
+    queryKey: memoryKeys.folders,
+    queryFn: () => unwrap(api.GET("/api/v1/memory/folders")),
+    // They are read in the background, a few documents at a time: one just chosen at once, the rest of a large one
+    // every few minutes.
+    refetchInterval: (q) => {
+      const reading = q.state.data?.folders.filter((f) => !f.stopped && !f.error) ?? [];
+      if (reading.some((f) => !f.seen_at)) return 2_000;
+      return reading.some((f) => f.waiting > 0) ? 15_000 : false;
+    },
+  });
+  // What a folder brought or took away is in the lists beside it too.
+  const documents = folders.data?.folders.reduce((n, f) => n + f.documents, 0);
+  const shown = useRef(documents);
+  useEffect(() => {
+    if (shown.current !== undefined && documents !== shown.current)
+      void qc.invalidateQueries({
+        queryKey: memoryKeys.all,
+        predicate: (q) => q.queryKey[1] !== memoryKeys.folders[1],
+      });
+    shown.current = documents;
+  }, [documents, qc]);
+  return folders;
+}
+
+export function useAddKeptFolder() {
+  return useMemoryMutation((body: Schemas["AddMemoryFolder"]) =>
+    unwrap(api.POST("/api/v1/memory/folders", { body })),
+  );
+}
+
+/** Looks at a folder now, also one that failed too many times. */
+export function useCheckKeptFolder() {
+  const qc = useQueryClient();
+  return useMemoryMutation(async (id: string) => {
+    const folder = await unwrap(api.POST("/api/v1/memory/folders/{id}/check", { params: { path: { id } } }));
+    // It is looked at in the background: what was found is there a moment later.
+    window.setTimeout(() => void qc.invalidateQueries({ queryKey: memoryKeys.folders }), 4_000);
+    return folder;
+  });
+}
+
+export function useRemoveKeptFolder() {
+  return useMemoryMutation(({ id, forget }: { id: string; forget: boolean }) =>
+    unwrap(api.DELETE("/api/v1/memory/folders/{id}", { params: { path: { id }, query: { forget } } })),
   );
 }
 
@@ -2350,10 +2557,16 @@ export function useTasks(q: TaskQuery) {
   });
 }
 
+/** Between two looks at a task Bragnan is doing by itself. */
+const TASK_WORK_MS = 5_000;
+
 export function useTask(id: string | null) {
   return useQuery({
     queryKey: taskKeys.detail(id ?? ""),
     enabled: !!id,
+    // While Bragnan does it by itself, or is about to, where it stands is followed.
+    refetchInterval: (q) =>
+      ["waiting", "working"].includes(q.state.data?.alone?.state ?? "") ? TASK_WORK_MS : false,
     queryFn: () => unwrap(api.GET("/api/v1/tasks/{id}", { params: { path: { id: id ?? "" } } })),
   });
 }
@@ -2410,6 +2623,8 @@ export type TaskInput = {
   parent_id?: string | null;
   assignee_user_id?: string | null;
   assignee_agent?: boolean;
+  /** When Bragnan begins it by itself, once left to it. */
+  start?: Schemas["TaskStart"];
   position?: number;
   label_ids?: string[];
   needs_review?: boolean;
@@ -2428,6 +2643,19 @@ export function useUpdateTask() {
 export function useDeleteTask() {
   return useTaskMutation((id: string) =>
     unwrap(api.DELETE("/api/v1/tasks/{id}", { params: { path: { id } } })),
+  );
+}
+
+/** Bragnan does the task by itself, or does it again (ADR-0163). */
+export function useStartTaskWork() {
+  return useTaskMutation(({ id, start }: { id: string; start: Schemas["TaskStart"] }) =>
+    unwrap(api.POST("/api/v1/tasks/{id}/work", { params: { path: { id } }, body: { start } })),
+  );
+}
+
+export function useStopTaskWork() {
+  return useTaskMutation((id: string) =>
+    unwrap(api.DELETE("/api/v1/tasks/{id}/work", { params: { path: { id } } })),
   );
 }
 
@@ -2528,7 +2756,7 @@ export function useInboxCount() {
   return useQuery({
     queryKey: inboxKeys.count,
     queryFn: () => unwrap(api.GET("/api/v1/notifications/count")),
-    refetchInterval: 30_000,
+    refetchInterval: LIVE_REREAD_MS,
     refetchIntervalInBackground: false,
   });
 }
@@ -2558,6 +2786,16 @@ export function useDeleteNotification() {
   });
 }
 
+/** Whether one thing that waits for the person is said again (ADR-0224). */
+export function useRemindNotification() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, on }: { id: string; on: boolean }) =>
+      unwrap(api.POST("/api/v1/notifications/{id}/reminders", { params: { path: { id } }, body: { on } })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: inboxKeys.all }),
+  });
+}
+
 // ── Subjects and reminders (ADR-0068) ─────────────────────────────────────────
 
 export type Subject = Schemas["Subject"];
@@ -2572,7 +2810,7 @@ export function useSubjects(enabled: boolean) {
     queryKey: inboxKeys.subjects,
     enabled,
     queryFn: () => unwrap(api.GET("/api/v1/subjects")),
-    refetchInterval: enabled ? 30_000 : false,
+    refetchInterval: LIVE_REREAD_MS,
     refetchIntervalInBackground: false,
   });
 }
@@ -2859,7 +3097,7 @@ export function useAutomations() {
   return useQuery({
     queryKey: automationKeys.all,
     queryFn: () => unwrap(api.GET("/api/v1/automations")),
-    refetchInterval: 30_000,
+    refetchInterval: LIVE_REREAD_MS,
   });
 }
 
@@ -2900,7 +3138,7 @@ export function useAutomationRuns(id: string | null) {
   return useQuery({
     queryKey: automationKeys.runs(id ?? ""),
     enabled: !!id,
-    refetchInterval: 10_000,
+    refetchInterval: LIVE_REREAD_MS,
     queryFn: () =>
       unwrap(
         api.GET("/api/v1/automations/{id}/runs", {
@@ -2950,6 +3188,14 @@ export function useRunAutomation() {
     mutationFn: (id: string) =>
       unwrap(api.POST("/api/v1/automations/{id}/run", { params: { path: { id } } })),
     onSuccess: (_r, id) => qc.invalidateQueries({ queryKey: automationKeys.runs(id) }),
+  });
+}
+
+/** Asks the assistant to repair or change an automation (ADR-0187): a request of its own, shown like any other. */
+export function useAskAboutAutomation() {
+  return useMutation({
+    mutationFn: ({ id, text }: { id: string; text: string }) =>
+      unwrap(api.POST("/api/v1/automations/{id}/ask", { params: { path: { id } }, body: { text } })),
   });
 }
 
@@ -3025,14 +3271,57 @@ export function useAutomationScripts(id: string | null) {
 export function useDecideAutomationScript() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: async ({ id, versionId, approve }: { id: string; versionId: string; approve: boolean }) => {
+    mutationFn: async ({
+      id,
+      versionId,
+      approve,
+      always = false,
+    }: {
+      id: string;
+      versionId: string;
+      approve: boolean;
+      /** The next versions run without asking, within what is approved. */
+      always?: boolean;
+    }) => {
       const path = { id, version_id: versionId };
       if (approve) {
-        await unwrap(api.POST("/api/v1/automations/{id}/script/{version_id}/approve", { params: { path } }));
+        await unwrap(
+          api.POST("/api/v1/automations/{id}/script/{version_id}/approve", {
+            params: { path, query: { always } },
+          }),
+        );
       } else {
         await unwrap(api.POST("/api/v1/automations/{id}/script/{version_id}/reject", { params: { path } }));
       }
     },
+    onSuccess: () => qc.invalidateQueries({ queryKey: automationKeys.all }),
+  });
+}
+
+/** The answer to a change Bragnan proposes for an automation (ADR-0194). */
+export function useAnswerAutomationProposal() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, proposalId, accept }: { id: string; proposalId: string; accept: boolean }) =>
+      unwrap(
+        api.POST("/api/v1/automations/{id}/proposals/{proposal_id}", {
+          params: { path: { id, proposal_id: proposalId } },
+          body: { accept },
+        }),
+      ),
+    // Refused because it no longer applies: the list shows how it is now.
+    onSettled: () => qc.invalidateQueries({ queryKey: automationKeys.all }),
+  });
+}
+
+/** The next versions of its program run without asking, or ask again. */
+export function useSetAutomationScriptAlways() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, always }: { id: string; always: boolean }) =>
+      unwrap(
+        api.PUT("/api/v1/automations/{id}/script/always", { params: { path: { id } }, body: { always } }),
+      ),
     onSuccess: () => qc.invalidateQueries({ queryKey: automationKeys.all }),
   });
 }
@@ -3482,6 +3771,25 @@ export function useRecheckHealth() {
   });
 }
 
+/** Leaves a security check of the instance as it is, or takes that back (ADR-0198). */
+export function useAcceptCheck() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, accepted }: { id: string; accepted: boolean }) =>
+      unwrap(api.PUT("/api/v1/admin/health/checks/{id}", { params: { path: { id } }, body: { accepted } })),
+    onSettled: () => qc.invalidateQueries({ queryKey: ["health"] }),
+  });
+}
+
+/** Closes one's own tokens and devices that nothing used for months. */
+export function useCloseIdleAccess() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => unwrap(api.POST("/api/v1/health/own-access/close")),
+    onSettled: () => qc.invalidateQueries(),
+  });
+}
+
 /** The redacted diagnostics document (administrators only), as text ready to save. */
 export function useDiagnostics() {
   return useMutation({
@@ -3531,6 +3839,17 @@ export function useUpdates() {
     queryFn: () => unwrap(api.GET("/api/v1/admin/updates")),
     // Followed until the check under way is over.
     refetchInterval: (q) => (q.state.data?.checking ? 1_000 : false),
+  });
+}
+
+export type PublishedVersion = Schemas["PublishedVersion"];
+
+/** Every version published, ten at a time; the page before stays until the next one is there. */
+export function useVersions(page: number) {
+  return useQuery({
+    queryKey: ["updates", "versions", page],
+    queryFn: () => unwrap(api.GET("/api/v1/admin/updates/history", { params: { query: { page } } })),
+    placeholderData: keepPreviousData,
   });
 }
 
@@ -4138,6 +4457,36 @@ export function useAppPage(app_id: string) {
   });
 }
 
+export type PublicApp = Schemas["PublicApp"];
+const publicAppsKey = ["public-apps"] as const;
+
+/** The pages of the person on the web (ADR-0202). */
+export function usePublicApps(enabled: boolean) {
+  return useQuery({
+    queryKey: publicAppsKey,
+    enabled,
+    queryFn: () => unwrap(api.GET("/api/v1/me/public-apps")),
+  });
+}
+
+export function usePutPublicApp(app_id: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: Schemas["PutPublicApp"]) =>
+      unwrap(api.PUT("/api/v1/apps/{app_id}/public", { params: { path: { app_id } }, body })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: publicAppsKey }),
+  });
+}
+
+export function useRemovePublicApp() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (app_id: string) =>
+      unwrap(api.DELETE("/api/v1/apps/{app_id}/public", { params: { path: { app_id } } })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: publicAppsKey }),
+  });
+}
+
 export function useChooseAppConnection(app_id: string) {
   const qc = useQueryClient();
   return useAppsMutation(async (b: { name: string; connection_id: string | null }) => {
@@ -4430,13 +4779,19 @@ export function useForgetHabits() {
   });
 }
 
+/** `values`: for a limit, other ones than those proposed, by field. */
+type HabitAnswer = Pick<HabitProposal, "kind" | "key"> & {
+  accept: boolean;
+  values?: Record<string, number>;
+};
+
 /** Yes or no to a proposal: no is for good. */
 export function useAnswerProposal() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: ({ kind, key, accept }: Pick<HabitProposal, "kind" | "key"> & { accept: boolean }) =>
-      unwrap(api.POST("/api/v1/habits/proposals", { body: { kind, key, accept } })),
-    // What it changed shows in Permissions or in Notifications.
+    mutationFn: ({ kind, key, accept, values }: HabitAnswer) =>
+      unwrap(api.POST("/api/v1/habits/proposals", { body: { kind, key, accept, values } })),
+    // What it changed shows in Permissions, in Notifications or in Shared models.
     onSettled: () => qc.invalidateQueries(),
   });
 }
@@ -4658,7 +5013,12 @@ const remotesKey = ["agent-import-remotes"] as const;
 
 /** Imports over SSH waiting for their folder (ADR-0057). */
 export function useAgentImportRemotes() {
-  return useQuery({ queryKey: remotesKey, queryFn: () => unwrap(api.GET("/api/v1/imports/remote")) });
+  return useQuery({
+    queryKey: remotesKey,
+    queryFn: () => unwrap(api.GET("/api/v1/imports/remote")),
+    // While the assistant works there, it ends without this screen.
+    refetchInterval: (q) => (q.state.data?.some((r) => r.status === "working") ? 10_000 : false),
+  });
 }
 
 /** Makes the key pair of an import over SSH and returns the line to allow it. */
@@ -4693,6 +5053,21 @@ export function useFetchAgentImportRemote() {
       void qc.invalidateQueries({ queryKey: remotesKey });
       void qc.invalidateQueries({ queryKey: importsKey });
     },
+  });
+}
+
+/** Lets the assistant take care of the confirmed server (ADR-0181): the request that does it. */
+export function useStartAgentImportRemote() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (b: { id: string; hostKey: string; text: string }) =>
+      unwrap(
+        api.POST("/api/v1/imports/remote/{id}/start", {
+          params: { path: { id: b.id } },
+          body: { host_key: b.hostKey, text: b.text },
+        }),
+      ),
+    onSettled: () => qc.invalidateQueries({ queryKey: remotesKey }),
   });
 }
 
@@ -4798,6 +5173,8 @@ export type Chats = Schemas["Chats"];
 export type ChatLink = Schemas["ChatLink"];
 export type ChatCode = Schemas["ChatCode"];
 export type ChatApp = Schemas["ChatChannel"];
+export type ChatGroup = Schemas["ChatGroup"];
+export type ChatPlace = Schemas["ChatPlace"];
 
 /** Every chat app Bragnan knows, and whether this server has it. */
 export function useChatApps() {
@@ -4851,6 +5228,25 @@ export function useUpdateChatLink() {
 export function useDeleteChatLink() {
   return useChatsMutation((id: string) =>
     unwrap(api.DELETE("/api/v1/chats/{id}", { params: { path: { id } } })),
+  );
+}
+
+export function useUpdateChatGroup() {
+  return useChatsMutation(({ id, ...body }: { id: string; every_message: boolean }) =>
+    unwrap(api.PATCH("/api/v1/chats/groups/{id}", { params: { path: { id } }, body })),
+  );
+}
+
+export function useDeleteChatGroup() {
+  return useChatsMutation((id: string) =>
+    unwrap(api.DELETE("/api/v1/chats/groups/{id}", { params: { path: { id } } })),
+  );
+}
+
+/** Which topic of the memory a topic of a chat is about; `null` lets the assistant find it each time. */
+export function useUpdateChatPlace() {
+  return useChatsMutation(({ id, ...body }: { id: string; context_id: string | null }) =>
+    unwrap(api.PATCH("/api/v1/chats/places/{id}", { params: { path: { id } }, body })),
   );
 }
 
@@ -4977,6 +5373,58 @@ export function useCheckWayOut() {
   return useWaysOutMutation((id: string) =>
     unwrap(api.POST("/api/v1/ways-out/{id}/check", { params: { path: { id } } })),
   );
+}
+
+// The checks people write (ADR-0212)
+
+export type OwnCheck = Schemas["OwnCheck"];
+export type OwnCheckInput = Schemas["OwnCheckInput"];
+export type OwnCheckTrial = Schemas["OwnCheckTrial"];
+
+const checksKey = ["checks"] as const;
+
+/** The person's own, then those of the instance; `on` says whether they run here. */
+export function useOwnChecks() {
+  return useQuery({ queryKey: checksKey, queryFn: () => unwrap(api.GET("/api/v1/checks")) });
+}
+
+function useChecksMutation<T, R>(fn: (v: T) => Promise<R>) {
+  const qc = useQueryClient();
+  return useMutation({ mutationFn: fn, onSuccess: () => qc.invalidateQueries({ queryKey: checksKey }) });
+}
+
+export function useAddOwnCheck() {
+  return useChecksMutation((body: OwnCheckInput) => unwrap(api.POST("/api/v1/checks", { body })));
+}
+
+export function useChangeOwnCheck() {
+  return useChecksMutation((c: { id: string; body: OwnCheckInput }) =>
+    unwrap(api.PUT("/api/v1/checks/{id}", { params: { path: { id: c.id } }, body: c.body })),
+  );
+}
+
+export function useEnableOwnCheck() {
+  return useChecksMutation((c: { id: string; enabled: boolean }) =>
+    unwrap(
+      api.PUT("/api/v1/checks/{id}/enabled", {
+        params: { path: { id: c.id } },
+        body: { enabled: c.enabled },
+      }),
+    ),
+  );
+}
+
+export function useDeleteOwnCheck() {
+  return useChecksMutation((id: string) =>
+    unwrap(api.DELETE("/api/v1/checks/{id}", { params: { path: { id } } })),
+  );
+}
+
+/** Runs a program on an action that is only imagined. */
+export function useTryOwnCheck() {
+  return useMutation({
+    mutationFn: (body: OwnCheckTrial) => unwrap(api.POST("/api/v1/checks/try", { body })),
+  });
 }
 
 // The workshop (ADR-0090)
@@ -5324,6 +5772,18 @@ export function useUpdateMcpServer() {
   );
 }
 
+/** What can happen in a connected service, asked now. */
+export function useMcpEvents(id: string | null) {
+  return useQuery({
+    queryKey: [...mcpKey, id, "events"],
+    enabled: id !== null,
+    retry: false,
+    // The service is asked each time: not again for a field that takes the focus back.
+    staleTime: 60_000,
+    queryFn: () => unwrap(api.GET("/api/v1/mcp/servers/{id}/events", { params: { path: { id: id ?? "" } } })),
+  });
+}
+
 export function useCheckMcpServer() {
   return useMcpMutation((id: string) =>
     unwrap(api.POST("/api/v1/mcp/servers/{id}/check", { params: { path: { id } } })),
@@ -5333,6 +5793,13 @@ export function useCheckMcpServer() {
 export function useAcceptMcpTools() {
   return useMcpMutation((id: string) =>
     unwrap(api.POST("/api/v1/mcp/servers/{id}/accept", { params: { path: { id } } })),
+  );
+}
+
+/** Connects a server the assistant proposed; one with a sign-in answers `sign_in_required`. */
+export function useApproveMcpServer() {
+  return useMcpMutation((b: { id: string; body: { token: string | null } }) =>
+    unwrap(api.POST("/api/v1/mcp/servers/{id}/approve", { params: { path: { id: b.id } }, body: b.body })),
   );
 }
 
@@ -5352,6 +5819,38 @@ export function useMcpSignIn() {
 export function useMcpSignInAgain() {
   return useMcpMutation((id: string) =>
     unwrap(api.POST("/api/v1/mcp/servers/{id}/sign-in", { params: { path: { id } } })),
+  );
+}
+
+// The screens of connected servers in answers (ADR-0165).
+
+export type McpScreen = Schemas["McpScreen"];
+
+export function useMcpScreen(id: string) {
+  return useQuery({
+    queryKey: ["mcp", "screens", id],
+    queryFn: () => unwrap(api.GET("/api/v1/mcp/screens/{id}", { params: { path: { id } } })),
+    // What a call gave does not change.
+    staleTime: Infinity,
+    retry: (n, e) => n < 2 && !(e instanceof ApiError && e.status === 404),
+  });
+}
+
+/** The page of a screen, for a frame of its own. */
+export const mcpScreenPage = (id: string) => `/api/v1/mcp/screens/${id}/page`;
+
+/** Calls a tool of the same server for a screen. */
+export function callFromMcpScreen(
+  id: string,
+  tool: string,
+  args: Record<string, unknown>,
+  confirmed: boolean,
+) {
+  return unwrap(
+    api.POST("/api/v1/mcp/screens/{id}/call", {
+      params: { path: { id } },
+      body: { tool, args: args as never, confirmed },
+    }),
   );
 }
 
@@ -5527,6 +6026,191 @@ export function useStartCalendarOAuth() {
   });
 }
 
+// Goals the assistant keeps at (ADR-0193).
+
+const goalsKey = ["goals"] as const;
+
+/** The person's goals; followed while one of them goes on by itself. */
+export function useGoals() {
+  return useQuery({
+    queryKey: goalsKey,
+    queryFn: () => unwrap(api.GET("/api/v1/goals")),
+    refetchInterval: (q) =>
+      q.state.data?.goals.some((g) => ["waiting", "working", "checking"].includes(g.state)) ? 5_000 : false,
+  });
+}
+
+function useGoalMutation<T, R>(fn: (v: T) => Promise<R>) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: fn,
+    onSuccess: () => void qc.invalidateQueries({ queryKey: goalsKey }),
+  });
+}
+
+export function useCreateGoal() {
+  return useGoalMutation((body: Schemas["NewGoal"]) => unwrap(api.POST("/api/v1/goals", { body })));
+}
+
+export function useChangeGoal() {
+  return useGoalMutation(({ id, ...body }: { id: string } & Schemas["GoalChange"]) =>
+    unwrap(api.PATCH("/api/v1/goals/{id}", { params: { path: { id } }, body })),
+  );
+}
+
+/** Forgets a goal that is over. */
+export function useDeleteGoal() {
+  return useGoalMutation((id: string) =>
+    unwrap(api.DELETE("/api/v1/goals/{id}", { params: { path: { id } } })),
+  );
+}
+
+// Packs (ADR-0211): skills, automations, connections and instructions that go together.
+
+export type PackView = Schemas["PackView"];
+export type PackItem = Schemas["PackItem"];
+export type PackPart = Schemas["PackPart"];
+/** The file of a pack, as it was read: the server says whether it is one. */
+export type PackFile = Schemas["Pack"];
+
+const packsKey = ["packs"] as const;
+
+export function usePacks() {
+  return useQuery({ queryKey: packsKey, queryFn: () => unwrap(api.GET("/api/v1/packs")) });
+}
+
+/** What a file holds: nothing is added yet. */
+export function useReadPack() {
+  return useMutation({
+    mutationFn: (body: PackFile) => unwrap(api.POST("/api/v1/packs/read", { body })),
+  });
+}
+
+/** What a pack brought shows at once where it now is. */
+function usePackMutation<T, R>(fn: (v: T) => Promise<R>) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: fn,
+    onSuccess: () => {
+      for (const key of ["packs", "skills", "automations", "apis", "memory"])
+        void qc.invalidateQueries({ queryKey: [key] });
+    },
+  });
+}
+
+export function useAddPack() {
+  return usePackMutation((body: Schemas["PackChoice"]) => unwrap(api.POST("/api/v1/packs", { body })));
+}
+
+export function useRemovePack() {
+  return usePackMutation((id: string) =>
+    unwrap(api.DELETE("/api/v1/packs/{id}", { params: { path: { id } } })),
+  );
+}
+
+/** What the person has that could go in a pack; asked when they make one. */
+export function usePackParts() {
+  return useQuery({
+    queryKey: [...packsKey, "parts"],
+    queryFn: () => unwrap(api.GET("/api/v1/packs/parts")),
+  });
+}
+
+export function useMakePack() {
+  return useMutation({
+    mutationFn: (body: Schemas["NewPack"]) => unwrap(api.POST("/api/v1/packs/make", { body })),
+  });
+}
+
+// Contacts (ADR-0192): the address books of a person, read only.
+
+export type ContactAccount = Schemas["ContactAccount"];
+export type ContactCard = Schemas["ContactCard"];
+
+const contactKeys = {
+  all: ["contacts"] as const,
+  accounts: ["contacts", "accounts"] as const,
+  found: (q: string) => ["contacts", "found", q] as const,
+};
+
+export function useContactAccounts() {
+  return useQuery({
+    queryKey: contactKeys.accounts,
+    queryFn: () => unwrap(api.GET("/api/v1/contacts/accounts")),
+  });
+}
+
+/** The contacts that match, or the first ones by name. */
+export function useContacts(q: string) {
+  return useQuery({
+    queryKey: contactKeys.found(q),
+    queryFn: () => unwrap(api.GET("/api/v1/contacts", { params: { query: { q } } })),
+    placeholderData: (previous) => previous,
+  });
+}
+
+function useContactMutation<T, R>(fn: (v: T) => Promise<R>) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: fn,
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: contactKeys.all });
+      void qc.invalidateQueries({ queryKey: ["oauth"] });
+    },
+  });
+}
+
+export function useCreateContactAccount() {
+  return useContactMutation((body: Schemas["NewContactAccount"]) =>
+    unwrap(api.POST("/api/v1/contacts/accounts", { body })),
+  );
+}
+
+/** A vCard file, as a new address book or in the place of an earlier file. */
+export function useImportContacts() {
+  return useContactMutation(({ file, account_id }: { file: File; account_id?: string }) =>
+    unwrap(
+      api.POST("/api/v1/contacts/file", {
+        params: { query: { label: file.name.replace(/\.(vcf|vcard)$/i, ""), account_id } },
+        body: file as unknown as number[],
+        bodySerializer: (b: unknown) => b as BodyInit,
+        headers: { "content-type": "text/vcard" },
+      }),
+    ),
+  );
+}
+
+export function useUpdateContactAccount() {
+  return useContactMutation((b: { id: string; label?: string; password?: string }) =>
+    unwrap(
+      api.PATCH("/api/v1/contacts/accounts/{id}", {
+        params: { path: { id: b.id } },
+        body: { label: b.label ?? null, password: b.password ?? null },
+      }),
+    ),
+  );
+}
+
+export function useSyncContactAccount() {
+  return useContactMutation((id: string) =>
+    unwrap(api.POST("/api/v1/contacts/accounts/{id}/sync", { params: { path: { id } } })),
+  );
+}
+
+export function useDeleteContactAccount() {
+  return useContactMutation((id: string) =>
+    unwrap(api.DELETE("/api/v1/contacts/accounts/{id}", { params: { path: { id } } })),
+  );
+}
+
+/** Starts a sign-in at Google or Microsoft for their contacts; the browser then goes there. */
+export function useStartContactsOAuth() {
+  return useMutation({
+    mutationFn: (body: { provider: "google" | "microsoft"; label?: string; account_id?: string | null }) =>
+      unwrap(api.POST("/api/v1/contacts/accounts/oauth", { body: { label: "", ...body } })),
+  });
+}
+
 /** Leaves for a service's sign-in page (same tab: it comes back to the app). */
 export function goToSignIn(url: string) {
   window.location.assign(url);
@@ -5653,6 +6337,7 @@ export const voiceKeys = {
   settings: ["voice", "settings"] as const,
   local: ["voice", "local"] as const,
   wake: ["voice", "wake"] as const,
+  talk: ["voice", "talk"] as const,
 };
 
 export type VoiceSettings = Schemas["VoiceSettingsDto"];
@@ -5672,6 +6357,23 @@ export function useSetVoiceSettings() {
   return useMutation({
     mutationFn: (body: Schemas["VoiceSettings"]) => unwrap(api.PUT("/api/v1/voice/settings", { body })),
     onSuccess: (s) => qc.setQueryData(voiceKeys.settings, s),
+  });
+}
+
+/** What the person talks with in real time, and what they could (ADR-0203). */
+export function useTalk(enabled = true) {
+  return useQuery({
+    queryKey: voiceKeys.talk,
+    queryFn: () => unwrap(api.GET("/api/v1/voice/talk")),
+    enabled,
+  });
+}
+
+export function useSetTalk() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: Schemas["TalkChoice"]) => unwrap(api.PUT("/api/v1/voice/talk", { body })),
+    onSuccess: (talk) => qc.setQueryData(voiceKeys.talk, talk),
   });
 }
 
@@ -5761,10 +6463,13 @@ export async function transcribeAudio(audio: Blob, language?: string): Promise<s
 }
 
 /** Speech for a piece of text with the caller's voice settings. */
-export async function speakText(text: string, language?: string, signal?: AbortSignal): Promise<Blob> {
+export async function speakText(
+  text: string,
+  { language, onlyLanguage, signal }: { language?: string; onlyLanguage?: boolean; signal?: AbortSignal },
+): Promise<Blob> {
   return (await unwrap(
     api.POST("/api/v1/voice/speak", {
-      body: { text, language: language ?? null },
+      body: { text, language: language ?? null, only_language: onlyLanguage ?? false },
       parseAs: "blob",
       signal,
     }),

@@ -22,6 +22,7 @@ import type { Schemas } from "@bragnan/sdk";
 import { useCan } from "@/lib/access";
 import { fieldErrors } from "@/lib/errors";
 import { openRequestLimits } from "@/lib/showCard";
+import { useSure } from "@/lib/useSure";
 import { formatMoney, formatPrice, toMicros } from "@bragnan/client/money";
 import { ProviderMark } from "../ProviderMark";
 import { DisabledReason, InfoBadge, SubmitButton } from "../Explain";
@@ -130,6 +131,7 @@ function Budgets({ everyone = false }: { everyone?: boolean }) {
   const format = useFormatter();
   const budgets = useBudgets();
   const me = useMe();
+  const sure = useSure();
   const del = useDeleteBudget();
   const update = useUpdateBudget();
   const notify = useNotify();
@@ -209,7 +211,9 @@ function Budgets({ everyone = false }: { everyone?: boolean }) {
                           color="gray"
                           aria-label={t("delete")}
                           loading={del.isPending && del.variables === b.id}
-                          onClick={() => del.mutate(b.id, { onError: notify.error })}
+                          onClick={() =>
+                            void sure("budget", {}, () => del.mutate(b.id, { onError: notify.error }))
+                          }
                         >
                           <IconTrash size={16} />
                         </ActionIcon>
@@ -484,6 +488,7 @@ function Prices({ everyone = false }: { everyone?: boolean }) {
   const providers = useProviders();
   const providerName = useProviderName();
   const budgets = useBudgets();
+  const sure = useSure();
   const del = useDeletePrice();
   const notify = useNotify();
   const [adding, setAdding] = useState(false);
@@ -556,7 +561,11 @@ function Prices({ everyone = false }: { everyone?: boolean }) {
                     color="gray"
                     aria-label={t("delete", { model: p.model })}
                     loading={del.isPending && del.variables === p.id}
-                    onClick={() => del.mutate(p.id, { onError: notify.error })}
+                    onClick={() =>
+                      void sure("price", { model: p.model }, () =>
+                        del.mutate(p.id, { onError: notify.error }),
+                      )
+                    }
                   >
                     <IconTrash size={16} />
                   </ActionIcon>

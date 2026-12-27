@@ -1,7 +1,8 @@
 "use client";
 
-import { Alert, Button } from "@mantine/core";
-import { IconAlertTriangle, IconApi, IconArrowDown, IconArrowUp, IconPlus } from "@tabler/icons-react";
+import { Button } from "@mantine/core";
+import { Alert } from "@/components/Alert";
+import { IconApi, IconArrowDown, IconArrowUp, IconPlus } from "@tabler/icons-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
@@ -145,13 +146,7 @@ function Needed({
         </Button>
       </div>
       {problem && n.chosen && (
-        <Alert
-          color="yellow"
-          variant="light"
-          role="status"
-          p="xs"
-          icon={<IconAlertTriangle size={16} aria-hidden="true" />}
-        >
+        <Alert color="yellow" variant="light" role="status" p="xs">
           <div className="flex flex-wrap items-center gap-2">
             <span className="min-w-0 flex-[1_1_200px]">
               {t(`problems.${problem}`, { connection: n.chosen.name })}

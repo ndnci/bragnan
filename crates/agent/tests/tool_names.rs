@@ -73,9 +73,31 @@ fn every_tool() -> Registry {
                 scanning: false,
             },
         })
+        .with_phone(bragnan_agent::calls::Twilio::from_config(
+            Some(&bragnan_core::config::SmsConfig {
+                account_sid: String::new(),
+                auth_token: bragnan_core::redact::Secret::new(String::new()),
+                from: "+15550100".into(),
+                api_url: "https://api.twilio.com".into(),
+            }),
+            "https://bragnan.example",
+        ))
         .with_mail(Default::default())
+        .with_old_server(&bragnan_agent::imports::remote::Access {
+            stores: stores.clone(),
+            env: env(),
+            mode: bragnan_core::config::Mode::Production,
+            limits: bragnan_files::Limits {
+                default_quota: None,
+                scanning: false,
+            },
+            private_hosts: vec![],
+            max_upload: 1,
+        })
         .with_calendar(Default::default())
         .with_apis(Arc::default())
+        .with_service_events(Default::default())
+        .with_mcp_servers(Default::default())
         .with_github(bragnan_github::Settings {
             web_url: String::new(),
             api_url: String::new(),
@@ -187,13 +209,16 @@ async fn every_tool_that_acts_needs_a_capability() {
 }
 
 /// Their own settings (those of the instance are checked one by one), asking for a feature, proposing a
-/// setting (nothing changes before a click, which is checked), and the steps and progress of the request.
+/// setting (nothing changes before a click, which is checked), the steps and progress of the request, and
+/// speaking to the person's other requests, which may do nothing that this one may not (ADR-0173).
 const NEEDS_NOTHING: &[&str] = &[
     "change_instance_setting",
     "change_setting",
+    "hand_over",
     "propose_setting",
     "request_feature",
     "share_progress",
+    "tell_request",
     "update_plan",
 ];
 
@@ -205,14 +230,19 @@ async fn what_every_critical_tool_puts_at_stake_was_decided() {
     let sorted = [
         ("browser_handover", Stake::Person),
         ("calendar_delete_event", Stake::Erase),
+        ("call_by_phone", Stake::Person),
         ("card_issue", Stake::Pay),
         ("change_instance_setting", Stake::Person),
         ("computer_act", Stake::Person),
         ("computer_change", Stake::Person),
+        ("computer_code", Stake::Person),
         ("computer_files", Stake::Person),
         ("computer_look", Stake::Person),
         ("computer_run", Stake::Person),
         ("drive_delete", Stake::Erase),
+        ("my_browser_act", Stake::Person),
+        ("my_browser_read", Stake::Person),
+        ("old_server_change", Stake::Person),
         ("request_feature", Stake::Person),
     ];
     use bragnan_agent::tools::Risk;
@@ -226,5 +256,28 @@ async fn what_every_critical_tool_puts_at_stake_was_decided() {
     assert_eq!(at_stake, sorted);
     for name in ASKED_ELSEWHERE {
         assert!(registry.get(name).is_some(), "no tool is called {name}");
+    }
+}
+
+/// Activity says what started a request: whatever the database accepts has a name there.
+#[tokio::test]
+async fn whatever_starts_a_request_has_a_name_in_activity() {
+    let db = bragnan_db::testing::fresh_db().await;
+    let list: String = bragnan_db::sqlx::query_scalar(
+        "SELECT pg_get_constraintdef(oid) FROM pg_constraint WHERE conname = 'runs_trigger_check'",
+    )
+    .fetch_one(db.system())
+    .await
+    .unwrap();
+    let texts: serde_json::Value =
+        serde_json::from_str(include_str!("../../../packages/i18n/messages/en.json")).unwrap();
+    let names = &texts["activity"]["trigger"];
+    let known: Vec<&str> = list.split('\'').skip(1).step_by(2).collect();
+    assert!(known.contains(&"user") && known.contains(&"reading"), "{list}");
+    for trigger in known {
+        assert!(
+            names[trigger].is_string(),
+            "{trigger} has no name in activity.trigger"
+        );
     }
 }

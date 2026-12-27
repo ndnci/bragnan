@@ -15,11 +15,14 @@ import {
 import { usePanelPage } from "@/lib/scrollMemory";
 import { useUi, usePanelRoute } from "@/lib/store";
 import { DisabledReason, InfoBadge } from "../Explain";
+import { AskBar, AskWindow } from "./automations/Ask";
+import { AutomationCare } from "./automations/Care";
 import { AutomationEditor } from "./automations/Editor";
 import { RunHistory } from "./automations/History";
 import { ScriptAutomation } from "./automations/Script";
 import { SignIns } from "./automations/SignIns";
 import { describeTrigger } from "./automations/describe";
+import { useServiceProblem } from "./automations/ServiceEvent";
 import { BriefSettings } from "./BriefSettings";
 import { Card, Empty, PanelSkeleton, useNotify } from "./ui";
 
@@ -32,7 +35,7 @@ import { Card, Empty, PanelSkeleton, useNotify } from "./ui";
 export default function AutomationsPanel() {
   const t = useTranslations("automations");
   const list = useAutomations();
-  const { automation: selected } = usePanelRoute("automations");
+  const { automation: selected, ask } = usePanelRoute("automations");
   const go = useUi((s) => s.go);
   const setSelected = (automation?: string) => go({ panel: "automations", automation });
   const openTemplates = useUi((s) => s.openAutomationTemplates);
@@ -45,9 +48,13 @@ export default function AutomationsPanel() {
 
   if (!list.data) return <PanelSkeleton />;
 
+  const asking = <AskWindow automation={ask ? current : null} onClose={() => setSelected(selected)} />;
+
   if (current?.purpose === "brief") {
     return (
       <div className="flex flex-col gap-4">
+        {asking}
+        <AskBar automation={current} />
         <BriefSettings onClose={() => setSelected()} />
         <RunHistory automation={current} />
       </div>
@@ -57,6 +64,8 @@ export default function AutomationsPanel() {
   if (current?.action === "script") {
     return (
       <div className="flex flex-col gap-4">
+        {asking}
+        <AutomationCare automation={current} />
         <ScriptAutomation key={current.id} automation={current} onClose={() => setSelected()} />
         <RunHistory automation={current} />
       </div>
@@ -66,6 +75,8 @@ export default function AutomationsPanel() {
   if (creating || current) {
     return (
       <div className="flex flex-col gap-4">
+        {asking}
+        {current && <AutomationCare automation={current} />}
         <AutomationEditor
           key={current ? current.id + current.updated_at : "new"}
           automation={current}
@@ -118,7 +129,12 @@ export default function AutomationsPanel() {
         ) : (
           <ul className="m-0 flex list-none flex-col gap-2 p-0" aria-label={t("title")}>
             {shown.map((a) => (
-              <Row key={a.id} automation={a} onOpen={() => setSelected(a.id)} />
+              <Row
+                key={a.id}
+                automation={a}
+                onOpen={() => setSelected(a.id)}
+                onAsk={() => go({ panel: "automations", automation: a.id, ask: true })}
+              />
             ))}
           </ul>
         )}
@@ -127,7 +143,45 @@ export default function AutomationsPanel() {
   );
 }
 
-function Row({ automation: a, onOpen }: { automation: Automation; onOpen: () => void }) {
+/** What stops the service an automation follows from starting it. */
+function ServiceState({ automation: a }: { automation: Automation }) {
+  const t = useTranslations("automations.service");
+  const problem = useServiceProblem();
+  const f = a.follows;
+  if (!f)
+    return (
+      <InfoBadge info={t("goneInfo")} size="xs" variant="light" color="red">
+        {t("gone")}
+      </InfoBadge>
+    );
+  if (!f.enabled)
+    return (
+      <InfoBadge info={t("offInfo", { service: f.service })} size="xs" variant="light" color="gray">
+        {t("off")}
+      </InfoBadge>
+    );
+  if (!f.error) return null;
+  return (
+    <InfoBadge
+      info={`${problem(f.error, f.said)} ${t("againInfo")}`}
+      size="xs"
+      variant="light"
+      color="orange"
+    >
+      {t("noAnswer")}
+    </InfoBadge>
+  );
+}
+
+function Row({
+  automation: a,
+  onOpen,
+  onAsk,
+}: {
+  automation: Automation;
+  onOpen: () => void;
+  onAsk: () => void;
+}) {
   const t = useTranslations("automations");
   const format = useFormatter();
   const notify = useNotify();
@@ -166,14 +220,25 @@ function Row({ automation: a, onOpen }: { automation: Automation; onOpen: () => 
               {t("approval")}
             </InfoBadge>
           )}
+          {a.proposal && (
+            <InfoBadge info={t("proposal.info")} size="xs" variant="light" color="yellow">
+              {t("proposal.badge")}
+            </InfoBadge>
+          )}
           {a.created_by_agent && (
             <InfoBadge info={t("byAgentInfo")} size="xs" variant="light" color="accent">
               {t("byAgent")}
             </InfoBadge>
           )}
+          {a.event_kind === "mcp.event" && <ServiceState automation={a} />}
           {!active && (
-            <InfoBadge info={t("pausedInfo")} size="xs" variant="light" color="gray">
-              {t("paused")}
+            <InfoBadge
+              info={a.gave_up ? t("trouble.pausedAbout") : t("pausedInfo")}
+              size="xs"
+              variant="light"
+              color={a.gave_up ? "orange" : "gray"}
+            >
+              {a.gave_up ? t("trouble.badge") : t("paused")}
             </InfoBadge>
           )}
           {active && a.next_run_at && (
@@ -190,6 +255,16 @@ function Row({ automation: a, onOpen }: { automation: Automation; onOpen: () => 
         </span>
       </button>
       <div className="flex items-center gap-1">
+        <Tooltip label={t("ask.button")}>
+          <ActionIcon
+            variant="subtle"
+            color="gray"
+            aria-label={t("ask.named", { name: a.name })}
+            onClick={onAsk}
+          >
+            <IconSparkles size={16} aria-hidden="true" />
+          </ActionIcon>
+        </Tooltip>
         <DisabledReason reason={runReason}>
           <Tooltip label={t("runNow")} disabled={runReason !== null}>
             <ActionIcon

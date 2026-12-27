@@ -9,7 +9,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "use-intl";
 import { ApiError, unwrap } from "@bragnan/sdk";
 import { useApi, useApp } from "@/state";
-import { Button, Card, Field, Label, Note, Toggle } from "./kit";
+import { Button, Card, Field, Label, Note, Notice, Toggle } from "./kit";
 
 export function ApiProposal({ id }: { id: string }) {
   const t = useTranslations("api");
@@ -92,7 +92,7 @@ export function ApiProposal({ id }: { id: string }) {
         </View>
         <Toggle label={t("changes")} value={changes} onChange={setChanges} />
       </View>
-      {error && <Note tone="danger">{error}</Note>}
+      {error && <Notice tone="danger">{error}</Notice>}
       <View style={styles.row}>
         <Button
           label={t("approve")}

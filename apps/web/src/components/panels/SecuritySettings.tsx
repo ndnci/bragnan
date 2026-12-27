@@ -1,9 +1,11 @@
 "use client";
 
-import { Alert, Button, PasswordInput, TextInput } from "@mantine/core";
-import { IconAlertTriangle, IconCopy, IconDownload, IconShieldCheck } from "@tabler/icons-react";
+import { Button, PasswordInput, TextInput } from "@mantine/core";
+import { Alert } from "@/components/Alert";
+import { IconCopy, IconDownload, IconShieldCheck } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
+import { Notice } from "@/components/Notice";
 import {
   useDisableTwoFactor,
   useRecoveryCodes,
@@ -68,9 +70,11 @@ export function SecuritySettings() {
               {t("since", { date: format.dateTime(new Date(s.enabled_at), { dateStyle: "medium" }) })}
             </p>
           )}
-          <p className={`m-0 text-sm ${s.recovery_codes_left <= 3 ? "text-warn" : "text-muted"}`}>
-            {t("codesLeft", { count: s.recovery_codes_left })}
-          </p>
+          {s.recovery_codes_left <= 3 ? (
+            <Notice tone="warn">{t("codesLeft", { count: s.recovery_codes_left })}</Notice>
+          ) : (
+            <p className="m-0 text-sm text-muted">{t("codesLeft", { count: s.recovery_codes_left })}</p>
+          )}
           <div className="flex flex-wrap gap-2">
             <Button size="xs" variant="default" onClick={() => start("regenerate")}>
               {t("newCodes")}
@@ -239,7 +243,7 @@ function Proof({
   return (
     <form className="flex flex-col gap-3" onSubmit={submit} aria-label={title}>
       {action === "disable" && (
-        <Alert variant="light" color="yellow" icon={<IconAlertTriangle size={16} aria-hidden="true" />}>
+        <Alert variant="light" color="yellow">
           {t("offWarning")}
         </Alert>
       )}
@@ -299,7 +303,7 @@ function RecoveryCodes({ codes, onDone }: { codes: string[]; onDone: () => void 
 
   return (
     <div className="flex flex-col gap-3">
-      <Alert variant="light" color="yellow" icon={<IconAlertTriangle size={16} aria-hidden="true" />}>
+      <Alert variant="light" color="yellow">
         {t("codesWarning")}
       </Alert>
       <ul

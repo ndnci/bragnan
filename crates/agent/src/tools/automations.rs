@@ -21,7 +21,7 @@ use serde_json::{Value, json};
 use time::OffsetDateTime;
 use uuid::Uuid;
 
-use super::{Effect, Risk, Subject, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
+use super::{Effect, Refusal, Risk, Subject, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
 
 pub const LIST_AUTOMATIONS: &str = "list_automations";
 pub const CREATE_AUTOMATION: &str = "create_automation";
@@ -35,7 +35,7 @@ pub fn all() -> Vec<Arc<dyn Tool>> {
     ]
 }
 
-fn tool_error(e: Error) -> ToolError {
+pub(super) fn tool_error(e: Error) -> ToolError {
     if e.kind == ErrorKind::Validation && !e.fields.is_empty() {
         let fields: Vec<String> = e
             .fields
@@ -48,7 +48,7 @@ fn tool_error(e: Error) -> ToolError {
     }
 }
 
-fn describe(a: &automations::Automation) -> String {
+pub(super) fn describe(a: &automations::Automation) -> String {
     let when = match a.trigger {
         Trigger::Schedule => format!(
             "{} “{}” in {}",
@@ -57,6 +57,19 @@ fn describe(a: &automations::Automation) -> String {
             a.timezone
         ),
         Trigger::Once => format!("once at {}", a.run_at.map(|t| t.to_string()).unwrap_or_default()),
+        Trigger::Event if a.event_kind.as_deref() == Some(automations::SERVICE_EVENT) => {
+            let event = a.event_filter["event"].as_str().unwrap_or_default();
+            match &a.follows {
+                Some(f) if f.error.is_some() => {
+                    format!("on “{event}” in {}, which did not answer last time", f.service)
+                }
+                Some(f) => format!("on “{event}” in {}", f.service),
+                None => format!("on “{event}” in a service that is no longer connected"),
+            }
+        }
+        Trigger::Event if a.event_kind.as_deref() == Some(automations::words::EVENT) => {
+            format!("when the user writes one of {}", a.event_filter["words"])
+        }
         Trigger::Event => format!("on {}", a.event_kind.as_deref().unwrap_or_default()),
         Trigger::Webhook => "on a signed webhook".into(),
         Trigger::Manual => "by hand".into(),
@@ -77,7 +90,15 @@ fn describe(a: &automations::Automation) -> String {
             parts.push("a new version waits for approval".into());
         }
     }
-    if a.status == Status::Paused {
+    if automations::care::only_new(&a.action_config) {
+        parts.push("only when something is new".into());
+    }
+    if a.proposal.is_some() {
+        parts.push("a change you proposed waits for the user".into());
+    }
+    if a.gave_up {
+        parts.push("paused because it kept failing (read_automation says why)".into());
+    } else if a.status == Status::Paused {
         parts.push("paused".into());
     } else if let Some(n) = a.next_run_at {
         parts.push(format!("next {n}"));
@@ -137,10 +158,19 @@ static CREATE: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     title: "Create an automation",
     description: "Sets up a routine for the user, after their approval: on a schedule (5-field cron, or an \
                   RRULE such as FREQ=WEEKLY;BYDAY=MO;BYHOUR=9;BYMINUTE=0), once at a date and time, or when \
-                  a task is created, completed or assigned. It then asks you something (action agent_run, \
-                  config {prompt}), creates a task (create_task, config {title, notes?, priority?, \
+                  a task is created, completed or assigned, or when a table gets a row (table.row_added, with \
+                  event_filter.table_id) or a choice, a tag or a checkbox of a row takes a value \
+                  (table.value_set, with table_id, field and value), or when something happens in a service the user \
+                  connected (event_kind mcp.event, event_filter {server_id, event, arguments}: read them with \
+                  list_service_events first), or when the user writes certain words to you (event_kind \
+                  words.said, event_filter {words, once_a_day}: whole words, so give their other forms too; no \
+                  model is needed to notice them; for “when I speak of X, remind me of Y”, with notify). It \
+                  then asks you something (action agent_run, config {prompt, only_new?}; only_new: they are \
+                  told only when something is new since last time, right for anything that is watched), creates a task (create_task, config {title, notes?, priority?, \
                   due_in_days?}; {date} in the title becomes the run's date) or sends a notification \
-                  (notify, config {title, body?}). Times are in the user's time zone unless timezone is set.",
+                  (notify, config {title, body?}). For a row of a table, {the name of a column} in the title, \
+                  the notes or the body becomes what the row has there. Never change the user's own data to try \
+                  an automation. Times are in the user's time zone unless timezone is set.",
     parameters: json!({
         "type": "object",
         "properties": {
@@ -154,7 +184,17 @@ static CREATE: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
             "event_kind": { "type": "string", "enum": automations::EVENT_KINDS },
             "event_filter": {
                 "type": "object",
-                "properties": { "priority": { "type": "integer", "minimum": 0, "maximum": 4 } },
+                "properties": {
+                    "priority": { "type": "integer", "minimum": 0, "maximum": 4 },
+                    "table_id": { "type": "string", "maxLength": 36 },
+                    "field": { "type": "string", "maxLength": 80, "description": "The column, by its key or name" },
+                    "value": { "type": "string", "maxLength": 80, "description": "A choice by its name; true or false for a checkbox" },
+                    "server_id": { "type": "string", "format": "uuid", "description": "mcp.event only" },
+                    "event": { "type": "string", "maxLength": 200, "description": "mcp.event only" },
+                    "arguments": { "type": "object", "description": "mcp.event only" },
+                    "words": { "type": "array", "maxItems": automations::words::MAX_WORDS, "items": { "type": "string", "maxLength": automations::words::MAX_CHARS }, "description": "words.said only" },
+                    "once_a_day": { "type": "boolean", "description": "words.said only; true unless said otherwise" }
+                },
                 "additionalProperties": false
             },
             "action": { "type": "string", "enum": ["agent_run", "create_task", "notify"] },
@@ -171,17 +211,23 @@ static CREATE: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     core: false,
 });
 
-/// An automation never sets another one up.
-async fn asked_by_the_person(tx: &mut Tx, run: Uuid) -> Result<(), ToolError> {
-    let from_automation: Option<Uuid> = sqlx::query_scalar("SELECT automation_id FROM runs WHERE id = $1")
-        .bind(run)
-        .fetch_optional(&mut **tx)
-        .await
-        .map_err(db_err)?
-        .flatten();
-    if from_automation.is_some() {
+/// What runs without the person never sets up more work of the kind, nor takes a task for itself.
+pub(super) async fn asked_by_the_person(tx: &mut Tx, run: Uuid) -> Result<(), ToolError> {
+    let by_itself: bool = sqlx::query_scalar(
+        "SELECT EXISTS (SELECT 1 FROM runs r LEFT JOIN runs p ON p.id = r.parent_run_id
+                        WHERE r.id = $1 AND (coalesce(p.automation_id, r.automation_id) IS NOT NULL
+                                             OR coalesce(p.trigger, r.trigger) = ANY ($2)))",
+    )
+    .bind(run)
+    .bind([crate::alone::TRIGGER, crate::goals::TRIGGER])
+    .fetch_one(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    if by_itself {
         return Err(ToolError::Failed(
-            "an automation's run cannot create automations; suggest it to the user instead".into(),
+            "what runs without the user cannot give itself more to do without them: suggest it to the user \
+             instead"
+                .into(),
         ));
     }
     Ok(())
@@ -204,6 +250,26 @@ fn definition(args: &Value) -> Result<Definition, ToolError> {
 impl Tool for CreateAutomation {
     fn def(&self) -> &ToolDef {
         &CREATE
+    }
+
+    /// What is wrong with it is said to the model, never put to the person first.
+    fn refusal<'a>(&'a self, ctx: &'a ToolCtx, args: &'a Value) -> BoxFuture<'a, Option<Refusal>> {
+        Box::pin(async move {
+            let mut tx = ctx.db.scoped(ctx.scope).await.ok()?;
+            let checked = async {
+                let d = definition(args)?;
+                automations::preview(&mut tx, &d, OffsetDateTime::now_utc())
+                    .await
+                    .map_err(tool_error)
+            };
+            match checked.await {
+                Err(ToolError::Invalid(told) | ToolError::Failed(told)) => Some(Refusal {
+                    summary: "This automation is not complete.",
+                    told,
+                }),
+                _ => None,
+            }
+        })
     }
 
     fn call(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {

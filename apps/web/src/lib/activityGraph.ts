@@ -4,10 +4,12 @@ export type ActivityGraph = Schemas["ActivityGraph"];
 export type ActivityStep = Schemas["ActivityStep"];
 export type ActivityRun = Schemas["ActivityRun"];
 
-/** One box of the map: a step, or several consecutive calls of the same tool. */
+/** One box of the map: what was asked, a step, or several consecutive calls of the same tool. */
 export interface MapNode {
   id: string;
   runId: string;
+  /** The kind of its steps; `request` for what was asked, which has none, and `respond` for the answer. */
+  kind: string;
   /** 0 for the run itself, then one column per helper in creation order. */
   column: number;
   /** Row in the column; a helper starts on the row of the step that delegated to it. */
@@ -42,7 +44,8 @@ export function groupStatus(steps: ActivityStep[]): string {
     "succeeded",
   ];
   for (const s of order) if (steps.some((x) => x.status === s)) return s;
-  return steps[0]?.status ?? "pending";
+  // What was asked has no step: it is there from the start.
+  return steps[0]?.status ?? "succeeded";
 }
 
 /** Consecutive tool steps of one run calling the same tool become one node. */
@@ -61,9 +64,10 @@ export function groupSteps(steps: ActivityStep[]): ActivityStep[][] {
 }
 
 /**
- * Lays a run out deterministically: its steps go down column 0, each helper gets the next column
- * and starts level with the delegate step that started it. Model steps are left out of the map
- * (they are the agent thinking between actions); the timeline still lists them.
+ * Lays a run out deterministically: what was asked, then its steps, go down column 0, each helper gets the next
+ * column and starts level with the delegate step that started it. Model steps are left out of the map (they are
+ * the agent thinking between actions; the timeline still lists them), but for the last step of a run: the answer
+ * once it is given, or what it is doing now.
  */
 export function layoutRun(graph: ActivityGraph): RunMap {
   const runs = [graph.run.id, ...graph.helpers.map((h) => h.run.id)];
@@ -76,13 +80,22 @@ export function layoutRun(graph: ActivityGraph): RunMap {
     const helper = graph.helpers.find((h) => h.run.id === runId);
     const from = helper?.from_step_id ? nodeOfStep.get(helper.from_step_id) : undefined;
     let row = from !== undefined ? (rowOfNode.get(from) ?? 0) : 0;
-    const steps = graph.steps.filter((s) => s.run_id === runId && s.kind !== "model");
+    const own = graph.steps.filter((s) => s.run_id === runId);
+    const last = own.at(-1);
+    const steps = own.filter((s) => s.kind !== "model" || s === last);
+    const status = (helper?.run ?? graph.run).status;
     let previous: string | undefined;
+    if (!helper) {
+      previous = `${runId}:asked`;
+      nodes.push({ id: previous, runId, kind: "request", column, row, steps: [] });
+      row += 1;
+    }
     for (const group of groupSteps(steps)) {
       const first = group[0];
       if (!first) continue;
       const id = first.id;
-      nodes.push({ id, runId, column, row, steps: group });
+      const kind = first.kind === "model" && status === "succeeded" ? "respond" : first.kind;
+      nodes.push({ id, runId, kind, column, row, steps: group });
       rowOfNode.set(id, row);
       for (const s of group) nodeOfStep.set(s.id, id);
       if (previous) edges.push({ id: `${previous}-${id}`, source: previous, target: id, delegation: false });

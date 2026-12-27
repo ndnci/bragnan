@@ -98,7 +98,7 @@ impl Browser {
 }
 
 /// The browser whose image the sandbox is given.
-const GIVEN: &str = "full";
+pub(crate) const GIVEN: &str = "full";
 
 /// Processes and threads Chromium starts, open files it keeps, and its shared memory.
 const BROWSER_PIDS: i64 = 512;

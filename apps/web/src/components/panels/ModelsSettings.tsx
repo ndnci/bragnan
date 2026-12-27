@@ -1,9 +1,9 @@
 "use client";
 
-import { Alert, Anchor, Button, Checkbox, PasswordInput, Switch, TextInput } from "@mantine/core";
+import { Anchor, Button, Checkbox, PasswordInput, Switch, TextInput, Tooltip } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import { notifications } from "@mantine/notifications";
 import {
-  IconAlertTriangle,
   IconExternalLink,
   IconFeather,
   IconKey,
@@ -14,6 +14,7 @@ import {
 import { ApiError, type Schemas } from "@bragnan/sdk";
 import { useTranslations } from "next-intl";
 import { useId, useState, type FormEvent, type ReactNode } from "react";
+import { Notice } from "@/components/Notice";
 import { can } from "@/lib/access";
 import {
   useCreateProvider,
@@ -32,11 +33,13 @@ import { useModelEnds } from "@/lib/modelEnds";
 import { modelsFor, thinks } from "@/lib/modelUses";
 import { providerKind } from "@bragnan/client/providers";
 import { useUi } from "@/lib/store";
+import { useSure } from "@/lib/useSure";
 import { ProfileIcon } from "../ProfileSelect";
 import { ProviderMark } from "../ProviderMark";
 import { DisabledReason, InfoBadge, SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { Uses } from "./localModels/Rating";
+import { HidePersonalSettings } from "./HidePersonalSettings";
 import { ModelChoiceAdmin } from "./ModelChoiceSettings";
 import { OptionCard } from "./OptionsSettings";
 import { ProfileSettings } from "./ProfileSettings";
@@ -98,6 +101,7 @@ export function ModelsSettings() {
       )}
       <Subscriptions />
       {all.length > 0 && <ProfileSettings />}
+      {all.length > 0 && <HidePersonalSettings />}
     </div>
   );
 }
@@ -250,7 +254,11 @@ function ServiceNotice({ entry, shared }: { entry: CatalogEntry; shared: boolean
   return (
     <div role="note" className="rounded-xl border border-line bg-surface-2/60 px-3 py-2.5 text-[13px]">
       <p className="m-0">{t(notice)}</p>
-      {shared && notice !== "opencode_zen" && <p className="m-0 mt-1.5 text-warn">{t(`${notice}_shared`)}</p>}
+      {shared && notice !== "opencode_zen" && (
+        <Notice tone="warn" className="mt-2">
+          {t(`${notice}_shared`)}
+        </Notice>
+      )}
     </div>
   );
 }
@@ -335,7 +343,7 @@ function ProviderCard({
   const remove = useDeleteProvider();
   const me = useMe();
   const isAdmin = can(me.data?.role, "models");
-  const [confirm, setConfirm] = useState(false);
+  const sure = useSure();
   const [replacing, setReplacing] = useState(false);
   const name = p.built_in ? tAll("settings.localModels.provider") : p.label;
   const kind = p.built_in ? null : providerKind(p, entry && [entry]);
@@ -376,6 +384,11 @@ function ProviderCard({
         {entry?.local && (
           <InfoBadge info={t("localInfo")} variant="outline" color="teal">
             {t("local")}
+          </InfoBadge>
+        )}
+        {p.mask_personal && (
+          <InfoBadge info={tAll("hidePersonal.serviceHint")} variant="outline" color="teal">
+            {tAll("hidePersonal.badge")}
           </InfoBadge>
         )}
         {!p.managed && !p.built_in && manage && (
@@ -432,6 +445,9 @@ function ProviderCard({
               {t("makeDefault")}
             </Button>
           )}
+          {isAdmin && manage && (
+            <HidesPersonal provider={p} onChange={(on) => patch({ mask_personal: on })} />
+          )}
         </div>
       ) : !p.editable || !manage ? (
         (!p.editable || p.default_model) && (
@@ -442,11 +458,7 @@ function ProviderCard({
       ) : (
         <div className="mt-3 flex flex-col gap-3">
           {ending && ending.when !== "later" && (
-            <Alert
-              color="yellow"
-              icon={<IconAlertTriangle size={18} />}
-              title={t(ending.when === "over" ? "overTitle" : "endingTitle")}
-            >
+            <Alert color="yellow" title={t(ending.when === "over" ? "overTitle" : "endingTitle")}>
               {t(ending.when === "over" ? "over" : "ending", {
                 model: p.default_model ?? "",
                 date: ending.date,
@@ -500,6 +512,7 @@ function ProviderCard({
               checked={p.enabled}
               onChange={(e) => patch({ enabled: e.currentTarget.checked })}
             />
+            <HidesPersonal provider={p} onChange={(on) => patch({ mask_personal: on })} />
             {isAdmin && !p.connection && <ProviderSharing provider={p} notice={entry?.notice} />}
             {answers && !p.is_default && (
               <Button size="compact-sm" variant="subtle" onClick={() => patch({ is_default: true })}>
@@ -519,23 +532,17 @@ function ProviderCard({
             <Button
               ml="auto"
               size="compact-sm"
-              variant={confirm ? "filled" : "subtle"}
+              variant="subtle"
               color="red"
               leftSection={<IconTrash size={14} />}
               loading={remove.isPending}
-              onBlur={() => setConfirm(false)}
-              onClick={() => {
-                if (!confirm) return setConfirm(true);
-                remove.mutate(p.id, { onError: (e) => notifyError(e, tAll) });
-              }}
+              onClick={() =>
+                void sure(p.connection ? "planSignIn" : "modelService", { name: p.label }, () =>
+                  remove.mutate(p.id, { onError: (e) => notifyError(e, tAll) }),
+                )
+              }
             >
-              {p.connection
-                ? confirm
-                  ? t("subs.card.confirmDisconnect")
-                  : t("subs.card.disconnect")
-                : confirm
-                  ? t("confirmDelete")
-                  : t("delete")}
+              {t(p.connection ? "subs.card.disconnect" : "delete")}
             </Button>
           </div>
           <FormModal
@@ -549,6 +556,20 @@ function ProviderCard({
         </div>
       )}
     </li>
+  );
+}
+
+/** Whether personal data is taken out of what this service receives (ADR-0197). */
+function HidesPersonal({ provider: p, onChange }: { provider: Provider; onChange: (on: boolean) => void }) {
+  const t = useTranslations("hidePersonal");
+  return (
+    <Tooltip label={t("serviceHint")} multiline w={300} events={{ hover: true, focus: true, touch: true }}>
+      <Switch
+        label={t("service")}
+        checked={p.mask_personal}
+        onChange={(e) => onChange(e.currentTarget.checked)}
+      />
+    </Tooltip>
   );
 }
 
@@ -566,9 +587,9 @@ function PlanStatus({ provider: p }: { provider: Provider }) {
   return (
     <div className="-mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
       {lost ? (
-        <p role="status" className="m-0 flex-1 basis-64 text-danger">
+        <Notice role="status" className="flex-1 basis-64">
           {t("card.signInAgainWhy")}
-        </p>
+        </Notice>
       ) : (
         <p className="m-0 text-muted">{t("card.using")}</p>
       )}
@@ -791,9 +812,7 @@ function AddProvider({
             <p className="m-0 text-xs text-muted">{t("sharedHelp")}</p>
           )}
           {create.error && !Object.keys(errors).length && (
-            <p role="alert" className="m-0 text-sm text-danger">
-              {errorMessage(create.error, tAll)}
-            </p>
+            <Notice role="alert">{errorMessage(create.error, tAll)}</Notice>
           )}
           {offerAnyway && <p className="m-0 text-xs text-muted">{t("guide.anywayHelp")}</p>}
         </>

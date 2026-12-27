@@ -66,6 +66,7 @@
     "scanAnother": "Another page",
     "scanDone": "Done",
     "scanName": "Scan {date}",
+    "sharedFailed": "What you shared could not be opened.",
     "voiceMode": "Talk with Bragnan",
     "mic": "Dictate",
     "voicePrivacy": "This phone’s speech recognition may send what you say to Apple or Google. To keep your voice at home, choose your instance’s voice in Settings.",
@@ -270,6 +271,15 @@
         "way_out": "The way out chosen for APIs let nothing through. Check it, or turn it off, in Ways out.",
         "address_refused": "This API refuses the address of the server. A way out can help: choose one for APIs in Ways out."
       }
+    },
+    "media": {
+      "video": "Video on {name}",
+      "sound": "To listen to on {name}",
+      "link": "On {name}",
+      "play": "Play here",
+      "stop": "Close the player",
+      "open": "Open on {name}",
+      "before": "Nothing is asked of {name} until you press “{play}”. It then receives your address and the one of this Bragnan."
     }
   },
   "pick": {
@@ -297,6 +307,21 @@
     "refusedKey": "The API refused this key.",
     "notReached": "It could not be connected. The site says why, and lets you correct it."
   },
+  "mcp": {
+    "title": "Connect the tools of {name}?",
+    "address": "Address: {url}",
+    "outside": "Your assistant had just read something from outside, such as a web page. Make sure this is the service's own address before you connect it.",
+    "token": "Access token",
+    "tokenKept": "It is tried, then kept encrypted. The assistant never sees it.",
+    "connect": "Connect",
+    "decline": "Decline",
+    "onSite": "Open on the site",
+    "connected": "{name} is connected",
+    "declined": "This server was declined, or removed since.",
+    "signIn": "This server asks you to sign in: connect it on the site, which has just opened.",
+    "refusedToken": "The server refused this token.",
+    "notReached": "It could not be connected. The site says why."
+  },
   "approval": {
     "title": "Allow: {title}?",
     "allow": "Allow",
@@ -316,7 +341,10 @@
     "anyAddress": "The other choices are about any address, whatever the site.",
     "sameAction": "The other choices are about every time it wants to do this.",
     "oneByOne": "One by one",
-    "denyAll": "Refuse these"
+    "denyAll": "Refuse these",
+    "everything": "Everything with {service}",
+    "everythingAbout": "Every action of {service}, even one that cannot be undone. “Always” leaves out those it says destroy something.",
+    "everythingDestroys": "Every action of {service}. Not “always”: the service says that this one destroys something. Allow it by itself, above."
   },
   "inbox": {
     "approvals": "Waiting for your answer",
@@ -349,6 +377,12 @@
       "silentInfo": "Kept in this inbox only: no notification on this phone, your chats or email.",
       "earlier": "One hour earlier",
       "later": "One hour later"
+    },
+    "again": {
+      "next": "Reminder {when}",
+      "stop": "Stop reminding me",
+      "stopped": "No more reminders about this.",
+      "start": "Remind me again"
     }
   },
   "tasks": {
@@ -515,5 +549,27 @@
     "openSettings": "Open this phone’s settings",
     "old": "What shows web pages on this phone is too old to listen for a phrase. On Android, update “Android System WebView” in the Play Store; on an iPhone, update iOS. Then try again.",
     "failed": "What listens for the phrase did not start. Check that this phone reaches your instance, then try again."
+  },
+  "phoneAsks": {
+    "title": "Your assistant asks this phone",
+    "get": {
+      "where": "Find where I am",
+      "contact": "Choose a contact",
+      "events": "Look at my events",
+      "add_event": "Open the calendar"
+    },
+    "willSend": "This is all that is sent, once:",
+    "place": "The position of this phone, within {meters} m",
+    "noEvents": "Nothing in these days.",
+    "events": "{count, plural, one {# event} other {# events}}",
+    "allDay": "All day",
+    "send": "Send",
+    "decline": "Do not answer",
+    "sent": "Sent to your assistant.",
+    "declined": "Not sent.",
+    "notAllowed": "This phone does not let Bragnan see this. You can change it in its settings.",
+    "openSettings": "Open the settings",
+    "failed": "This phone could not give it. Try again, or do not answer.",
+    "unavailable": "This version of the app cannot do this."
   }
 }

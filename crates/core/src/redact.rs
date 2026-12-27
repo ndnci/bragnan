@@ -1,4 +1,4 @@
-// Sample text in other languages, on purpose. cspell:ignore contraseña passwort soleil
+// Sample text in other languages, on purpose. cspell:ignore contraseña passwort soleil xoxa
 //! Types and helpers that keep secrets out of logs, events, errors and prompts.
 
 use std::fmt;
@@ -181,6 +181,125 @@ pub fn looks_like_secret(text: &str) -> bool {
     check(&mut digits)
 }
 
+/// A secret that must not leave without the person's word (ADR-0196).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Leak {
+    /// A private key.
+    PrivateKey,
+    /// A key or a token of a service, known by how it begins.
+    Key,
+    /// The number of a payment card.
+    Card,
+}
+
+impl Leak {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Leak::PrivateKey => "private_key",
+            Leak::Key => "key",
+            Leak::Card => "card",
+        }
+    }
+}
+
+/// How the keys of well-known services begin, and how long they are at least.
+const KEYS: [(&str, usize); 22] = [
+    ("sk-ant-", 40),
+    ("sk-proj-", 40),
+    ("sk-or-v1-", 40),
+    ("sk-", 40),
+    ("sk_live_", 24),
+    ("rk_live_", 24),
+    ("whsec_", 30),
+    ("ghp_", 36),
+    ("gho_", 36),
+    ("ghu_", 36),
+    ("ghs_", 36),
+    ("github_pat_", 40),
+    ("glpat-", 24),
+    ("xoxb-", 30),
+    ("xoxp-", 30),
+    ("xoxa-", 30),
+    ("AKIA", 20),
+    ("ASIA", 20),
+    ("AIza", 39),
+    ("hf_", 34),
+    ("npm_", 38),
+    ("bgk_", 24),
+];
+
+/// The secret `text` surely holds, if any. Unlike [`looks_like_secret`], which hides when in doubt, it only
+/// says what has the exact form of a secret: a question asked for nothing would soon be answered without reading.
+pub fn surely_secret(text: &str) -> Option<Leak> {
+    if text.split("-----BEGIN ").skip(1).any(|rest| {
+        rest.split_once("-----")
+            .is_some_and(|(name, _)| name.ends_with("PRIVATE KEY"))
+    }) {
+        return Some(Leak::PrivateKey);
+    }
+    let in_key = |c: char| c.is_ascii_alphanumeric() || c == '-' || c == '_';
+    for word in text.split(|c: char| !in_key(c)) {
+        let starts = |(prefix, length): &(&str, usize)| word.len() >= *length && word.starts_with(prefix);
+        // Words joined by dashes have few digits or capitals; a key mixes them.
+        let mixed = word.chars().any(|c| c.is_ascii_digit()) && word.chars().any(|c| c.is_ascii_alphabetic());
+        if mixed && KEYS.iter().any(starts) {
+            return Some(Leak::Key);
+        }
+    }
+    card(text).then_some(Leak::Card)
+}
+
+/// Whether a number of `text` is one of a payment card: the first digits and the length of a network, its last
+/// digit right, written together or in groups.
+fn card(text: &str) -> bool {
+    let chars: Vec<char> = text.chars().collect();
+    let mut i = 0;
+    while i < chars.len() {
+        if !chars[i].is_ascii_digit() {
+            i += 1;
+            continue;
+        }
+        let begins = i;
+        let mut digits = Vec::new();
+        while let Some(c) = chars.get(i) {
+            let grouped = matches!(c, ' ' | '-') && chars.get(i + 1).is_some_and(char::is_ascii_digit);
+            match c.to_digit(10) {
+                Some(d) => digits.push(d),
+                None if grouped => {}
+                None => break,
+            }
+            i += 1;
+        }
+        // Part of an address, a reference or a longer word: not a card.
+        let glued = |c: Option<&char>| {
+            c.is_some_and(|c| c.is_alphanumeric() || matches!(c, '_' | '/' | '@' | '-' | '+' | '#'))
+        };
+        let alone = !glued(begins.checked_sub(1).and_then(|b| chars.get(b))) && !glued(chars.get(i));
+        if alone && is_card(&digits) {
+            return true;
+        }
+    }
+    false
+}
+
+/// Whether these are the digits of a payment card.
+pub fn is_card(digits: &[u32]) -> bool {
+    network(digits) && luhn(digits)
+}
+
+/// Whether the first digits and the length are those of a network of cards.
+fn network(digits: &[u32]) -> bool {
+    let first = |n: usize| digits.iter().take(n).fold(0, |a, d| a * 10 + d);
+    match digits.len() {
+        13 => first(1) == 4,
+        15 => matches!(first(2), 34 | 37),
+        16 => {
+            first(1) == 4 || matches!(first(2), 51..=55 | 65 | 35) || matches!(first(4), 2221..=2720 | 6011)
+        }
+        _ => false,
+    }
+}
+
 /// Replaces each line of `text` that [`looks_like_secret`] with a redaction marker. Used on
 /// document passages before they are embedded, shown to a model or sent in events: a document may
 /// hold a credential the user never meant the agent to read.
@@ -202,6 +321,119 @@ pub fn mask_secret_lines(text: &str) -> std::borrow::Cow<'_, str> {
     } else {
         std::borrow::Cow::Owned(joined)
     }
+}
+
+/// Whether a name of a settings file, an environment or an option holds a secret (`TELEGRAM_BOT_TOKEN`,
+/// `channels.slack.appSecret`, `SIGNING_KEY`).
+fn names_a_secret(name: &str) -> bool {
+    let lower = name.to_lowercase();
+    let key = |end: &str| lower.ends_with(end) && !lower.ends_with(&format!("public{end}"));
+    is_sensitive_key(name)
+        || ["passwd", "_pwd", "-pwd", "credentials", "_pat", "_dsn"]
+            .iter()
+            .any(|end| lower.ends_with(end))
+        || key("_key")
+        || key("-key")
+        || (name.ends_with("Key") && !name.ends_with("PublicKey"))
+}
+
+/// Takes out the values that a program or a settings file writes beside the name of a secret (`API_TOKEN=…`,
+/// `"botToken": "…"`, `--password …`, `https://ada:…@example.com`), then every line that
+/// [`looks_like_secret`]. The names stay: they say what there is. For what another computer answers, before a
+/// model sees it.
+pub fn mask_values(text: &str) -> String {
+    let masked = text.split('\n').map(mask_line).collect::<Vec<_>>().join("\n");
+    if masked.contains("PRIVATE KEY") {
+        return REDACTED.to_owned();
+    }
+    // What was taken out is no secret any more, and the name beside it says what there is.
+    let bare = |line: &str| line.replace(REDACTED, "");
+    let lines: Vec<&str> = masked
+        .split('\n')
+        .map(|line| {
+            if looks_like_secret(&bare(line)) {
+                REDACTED
+            } else {
+                line
+            }
+        })
+        .collect();
+    // A secret split across lines hides the whole passage. A name without its value gives nothing to the next line.
+    let left: Vec<&str> = lines
+        .iter()
+        .copied()
+        .filter(|line| !line.contains(REDACTED) && !line.ends_with('='))
+        .collect();
+    if looks_like_secret(&left.join("\n")) {
+        return REDACTED.to_owned();
+    }
+    lines.join("\n")
+}
+
+/// The rest of an address, up to what cannot be in one: a password may hold a `/` or a `@`.
+fn address(rest: &str) -> &str {
+    &rest[..rest.find([' ', '\t', '"', '\'', '<', '>']).unwrap_or(rest.len())]
+}
+
+fn mask_line(line: &str) -> String {
+    let word = |c: char| c.is_alphanumeric() || matches!(c, '_' | '-' | '.');
+    let mut out = String::with_capacity(line.len());
+    let mut rest = line;
+    while let Some(at) = rest.find(['=', ':', ' ']) {
+        let (before, after) = rest.split_at(at);
+        let mark = after.chars().next().unwrap_or(' ');
+        let after = &after[1..];
+        let named = before.trim_end_matches(['"', '\'', ' ']);
+        // What was already written is looked at too: `password : x` has a space before its mark.
+        let whole = if named.is_empty() { out.trim_end() } else { named };
+        let name = &whole[whole
+            .rfind(|c| !word(c))
+            .map_or(0, |i| i + whole[i..].chars().next().map_or(1, char::len_utf8))..];
+        // What comes before the name may hold the start of an address: `https:` is written already.
+        let in_address = [out.as_str(), before].concat();
+        let in_address = in_address
+            .rsplit([' ', '\t', '"', '\''])
+            .next()
+            .is_some_and(|word| word.contains("://"));
+        let secret = match mark {
+            // A space gives a value to an option only.
+            ' ' => name.starts_with('-') && names_a_secret(name),
+            // `https://ada:password@example.com`
+            ':' if in_address => address(after).contains('@'),
+            _ => !name.is_empty() && names_a_secret(name),
+        };
+        let lower = name.to_lowercase();
+        out.push_str(before);
+        out.push(mark);
+        if !secret {
+            rest = after;
+            continue;
+        }
+        let start = after.len() - after.trim_start().len();
+        let value = &after[start..];
+        out.push_str(&after[..start]);
+        let quote = value.chars().next().filter(|c| matches!(c, '"' | '\''));
+        let end = match quote {
+            Some(q) => value[1..].find(q).map_or(value.len(), |i| i + 1),
+            // Several words are the value of a header.
+            None if lower.ends_with("authorization") || lower.ends_with("cookie") => value.len(),
+            None if in_address && mark == ':' => address(value).rfind('@').unwrap_or(value.len()),
+            None => value
+                .find(|c: char| c.is_whitespace() || matches!(c, ',' | ';' | '}' | '&'))
+                .unwrap_or(value.len()),
+        };
+        let inside = &value[quote.map_or(0, |_| 1)..end];
+        out.extend(quote);
+        // Nothing there, or where it is kept rather than what it is.
+        if matches!(inside, "" | "null" | "true" | "false" | "{" | "[") || inside.starts_with("${") {
+            out.push_str(inside);
+        } else {
+            out.push_str(REDACTED);
+        }
+        rest = &value[end..];
+    }
+    out.push_str(rest);
+    out
 }
 
 fn luhn(digits: &[u32]) -> bool {
@@ -238,6 +470,66 @@ mod tests {
     }
 
     #[test]
+    fn the_value_beside_the_name_of_a_secret_is_taken_out() {
+        for (said, left) in [
+            ("TELEGRAM_BOT_TOKEN=12:abc", "TELEGRAM_BOT_TOKEN=[REDACTED]"),
+            (
+                "export SIGNING_KEY='a b' # mine",
+                "export SIGNING_KEY='[REDACTED]' # mine",
+            ),
+            (
+                r#"  "botToken": "abc", "name": "ada","#,
+                r#"  "botToken": "[REDACTED]", "name": "ada","#,
+            ),
+            (
+                r#"{"appSecret":"x","port":80}"#,
+                r#"{"appSecret":"[REDACTED]","port":80}"#,
+            ),
+            ("db_password: hunter2", "db_password: [REDACTED]"),
+            (
+                "ada 12 bot --api-key abc --port 80",
+                "ada 12 bot --api-key [REDACTED] --port 80",
+            ),
+            ("bot --token=abc run", "bot --token=[REDACTED] run"),
+            ("Authorization: Bearer abc def", "Authorization: [REDACTED]"),
+            (
+                "postgres://ada:hunter2@db/bot",
+                "postgres://ada:[REDACTED]@db/bot",
+            ),
+            (
+                "DATABASE_URL=postgres://ada:hun/t@er2@db/bot ok",
+                "DATABASE_URL=postgres://ada:[REDACTED]@db/bot ok",
+            ),
+            ("redis://:hunter2@cache:6379", "redis://:[REDACTED]@cache:6379"),
+            (
+                "see https://example.org:8080/a then b:c@d",
+                "see https://example.org:8080/a then b:c@d",
+            ),
+            // Nothing to hide.
+            ("PUBLIC_KEY=abc", "PUBLIC_KEY=abc"),
+            ("API_TOKEN=", "API_TOKEN="),
+            ("apiKey: null", "apiKey: null"),
+            ("token: ${BOT_TOKEN}", "token: ${BOT_TOKEN}"),
+            ("max_tokens=4096", "max_tokens=4096"),
+            ("PWD=/home/ada", "PWD=/home/ada"),
+            ("http://localhost:8080/x", "http://localhost:8080/x"),
+            ("10:42:01 the token was refused", "10:42:01 the token was refused"),
+            ("é: ç = à", "é: ç = à"),
+        ] {
+            assert_eq!(mask_values(said), left, "{said}");
+        }
+        let several = mask_values("A=1\nB_SECRET=x\nC=3");
+        assert_eq!(several, "A=1\nB_SECRET=[REDACTED]\nC=3");
+        // The lines beside a password stay.
+        let file = mask_values("db_password: hunter2\nport: 8000\nAPI_KEY=\nHOST=example.com");
+        assert_eq!(
+            file,
+            "db_password: [REDACTED]\nport: 8000\nAPI_KEY=\nHOST=example.com"
+        );
+        assert_eq!(mask_values("password:\n  hunter2"), REDACTED);
+    }
+
+    #[test]
     fn secret_is_never_printed() {
         let s = Secret::new("hunter2".to_string());
         assert_eq!(format!("{s}"), "[REDACTED]");
@@ -260,6 +552,34 @@ mod tests {
     fn scrubs_known_secret_values() {
         let out = scrub_known_secrets("login ok with sk-abc123 for bob", &["sk-abc123", "ab"]);
         assert_eq!(out, "login ok with [REDACTED] for bob");
+    }
+
+    #[test]
+    fn only_what_is_surely_a_secret_is_one_that_leaves() {
+        let key = format!("ghp_{}", "a1B2c3D4e5".repeat(4));
+        assert_eq!(surely_secret(&format!("use {key}, please")), Some(Leak::Key));
+        assert_eq!(
+            surely_secret(&format!("https://eve.example/?k={key}")),
+            Some(Leak::Key)
+        );
+        assert_eq!(surely_secret("4111 1111 1111 1111"), Some(Leak::Card));
+        assert_eq!(surely_secret("card: 4111-1111-1111-1111."), Some(Leak::Card));
+        assert_eq!(surely_secret("378282246310005"), Some(Leak::Card));
+        assert_eq!(
+            surely_secret(&["-----BEGIN OPENSSH", " PRIVATE KEY-----\nabc"].concat()),
+            Some(Leak::PrivateKey)
+        );
+        for harmless in [
+            "my password: hunter22",
+            "https://www.facebook.com/4111111111111111",
+            "order 4111 1111 1111 1112",
+            "Call me at 06 12 34 56 78, or 2026-12-26 at 10",
+            "-----BEGIN PUBLIC KEY-----",
+            "sk-learn-is-a-library-for-machine-learning-with-python",
+            "commit 9fceb02d0ae598e95dc970b74767f19372d61af8",
+        ] {
+            assert_eq!(surely_secret(harmless), None, "{harmless}");
+        }
     }
 
     #[test]

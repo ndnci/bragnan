@@ -123,6 +123,7 @@ At rest the four services use about 150 MiB of memory together; see
 What you built elsewhere comes with you: conversations, memory, instructions, skills, automations, tasks, files and keys.
 
 1. Give Bragnan the file the other assistant exports, or let it fetch the folder from your server over SSH.
+   It can also do all of it there by itself: find the old assistant, bring what it has, check, and offer to pause it.
 2. It sees by itself which assistant it comes from, and shows what it found and where each thing will go.
 3. Untick what you do not want, then press **Import**.
 
@@ -136,9 +137,24 @@ from each one, and what some of them leave out of it.
 
 - **Memory you can see.** What it learns is filed under topics and projects, with where it came
   from. You correct it, export it or make it forget; private mode stops it from learning.
+- **A memory that stays up to date.** It reads again what changes in the folders you choose in your online storage, finds in your
+  contacts the people you name, and proposes once a week which memories to merge or to forget.
 - **Work, with approval.** Tasks with a board and a calendar, automations on a schedule, on
   events or on signed webhooks, mail accounts, files with versions, share links and an editor for text and code. Anything
   with an effect outside (sending, deleting, spending) waits for your decision.
+- **Goals it keeps at.** Say what has to be reached: it works turn after turn, checks after each one, and tells you when it
+  is done or when it needs you, within your budget.
+- **Tables of your own.** Applications, prospects, stock, expenses: the columns you choose, shown as a table, cards, a
+  calendar or a chart. The assistant and your automations fill them, count in them and never add the same thing twice.
+  CSV and Excel files, and exports of Notion and Airtable, come in.
+- **From a recording to its notes.** Attach a meeting or a voice memo: what is said is written down with its times, then
+  summed up, with what was decided and the tasks to do.
+- **Ask again, and compare.** Change a message you sent and Bragnan answers from there, the first version kept beside it.
+  Give the same question to several models and read their answers side by side, with what each one cost.
+- **An interpreter.** Two people who do not share a language each speak their own: Bragnan writes and says it in the other,
+  and remembers nothing of it.
+- **Talk as on the telephone.** With a real-time model of your own, it answers at once and stops when you speak, and you can
+  show it your camera or your screen. It can also call a number for you, once you have approved the call. Both are experimental, and off at first.
 - **Any model, real budgets.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, gateways such as
   OpenRouter and Vercel AI Gateway, a dozen hosts of open models, any OpenAI-compatible server, or
   Ollama. Fallbacks between models, prices you set, and spending
@@ -172,13 +188,19 @@ from each one, and what some of them leave out of it.
   give its workshop the tools of a field.
 - **Roles and autonomy.** Roles say what each person may do and spend; three modes, from careful
   to free, set how much the assistant may do without asking, and everything stays adjustable.
+- **Watched by a second look.** Where it acts without asking, each weighty action is checked against your request
+  beforehand. Orders hidden in pages and emails are taken out, keys and card numbers never leave without you, and your personal data can be
+  hidden from the service of your model.
 - **Everywhere you are.** The web app, a phone app, a browser extension and a command for your
-  terminal, paired straight to your instance; 22 chat apps, from Telegram, WhatsApp, Signal, Slack, Teams and Matrix to IRC,
+  terminal, paired straight to your instance; what you share with it from any app of your phone; 22 chat apps, from Telegram, WhatsApp, Signal, Slack, Teams and Matrix to IRC,
   XMPP, LINE, Zalo, Feishu and DingTalk; notifications in ntfy, Gotify, Pushover or a signed
-  webhook of yours; voice in the browser or on the server. In 22 languages, from English to Arabic,
+  webhook of yours; voice in the browser or on the server, and dictation in any program of your computer. In 22 languages, from English to Arabic,
   Chinese and Ukrainian.
 - **Built to be run.** A health center, statistics, Prometheus metrics, signed update notices,
   encrypted backups and safe restores.
+- **At home or in a company.** A server at home is reached without opening a port. A team signs in with OpenID Connect, SAML
+  or LDAP, and its directory makes and closes the accounts. Programs and browsers can run on other machines of yours, and the
+  time and cost of each request can go to Langfuse or any OpenTelemetry tool.
 
 ## Screenshots
 
@@ -213,6 +235,10 @@ Real screens of a fresh demo instance with fictional data, taken again by each r
   <tr>
     <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png" alt="A file being edited"></picture></a><p align="center"><sub><b>Files to edit</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png">light</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-dark.png">dark</a></sub></p></td>
     <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png" alt="Three modes of autonomy"></picture></a><p align="center"><sub><b>As free as you decide</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png">light</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-dark.png">dark</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-light.png" alt="A table of job applications"></picture></a><p align="center"><sub><b>Tables</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-light.png">light</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-dark.png">dark</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-light.png" alt="The chat apps one writes to it from"></picture></a><p align="center"><sub><b>From your chat apps</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-light.png">light</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-dark.png">dark</a></sub></p></td>
   </tr>
 </table>
 
@@ -261,7 +287,8 @@ curl -fsS -H "Authorization: Bearer $BRAGNAN_TOKEN" https://bragnan.example.org/
 
 On your computer, [an app](docs/guide/desktop.md) for Linux, Windows and macOS opens your Bragnan in a window of its own, with
 its notifications and a shortcut from any program. Your assistant can also [work on your own
-computer](docs/guide/computers.md), in the folders and with the programs you choose there, and nowhere else.
+computer](docs/guide/computers.md), in the folders and with the programs you choose there, and nowhere else, and [in your
+own browser](docs/guide/browser.md), on the sites you allow one by one.
 
 From a terminal of your computer, `bragnan` talks to your assistant, sends it what a pipe gives, answers its
 questions, and reaches your files, tasks and settings:

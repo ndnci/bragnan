@@ -4,7 +4,9 @@ use anyhow::Context;
 use bragnan_core::config::Config;
 use bragnan_db::Db;
 use bragnan_queue::{Lane, Queue, Worker, WorkerConfig};
-use bragnan_worker::{DEFAULT_QUEUE, MAINTENANCE_QUEUE, maintenance, memory_jobs, run_maintenance_schedule};
+use bragnan_worker::{
+    DEFAULT_QUEUE, MAINTENANCE_QUEUE, maintenance, memory_jobs, run_maintenance_schedule, sound,
+};
 use tokio_util::sync::CancellationToken;
 
 fn main() -> anyhow::Result<std::process::ExitCode> {
@@ -20,6 +22,9 @@ fn main() -> anyhow::Result<std::process::ExitCode> {
             args.get(2).map(String::as_str).unwrap_or(""),
             args.get(3).map(String::as_str).unwrap_or(""),
         ));
+    }
+    if args.get(1).map(String::as_str) == Some("sound") {
+        return Ok(sound::sound_main(&args[2..]));
     }
     tokio::runtime::Builder::new_multi_thread()
         .enable_all()
@@ -160,6 +165,13 @@ async fn serve() -> anyhow::Result<()> {
             current.sandbox,
             chats_stop.clone(),
         ));
+        // Not waited for when the settings change: a tool that is slow to answer holds up nothing, and one worker
+        // sends at a time whatever happens.
+        tokio::spawn(bragnan_worker::traces::run(
+            db.clone(),
+            current.traces,
+            chats_stop.clone(),
+        ));
         workers.spawn(
             current
                 .worker
@@ -252,6 +264,7 @@ struct Configured {
     worker: Worker,
     chats: bragnan_channels::Clients,
     sandbox: Option<bragnan_sandbox::client::SandboxClient>,
+    traces: Option<bragnan_core::config::TracesConfig>,
 }
 
 impl Process {
@@ -296,6 +309,7 @@ impl Process {
                 Box::pin(async move { memory_jobs::extract_isolated(kind, &bytes).await })
             }),
             memory_jobs::eyes(cfg),
+            sound::ears(cfg),
         );
         let oauth = bragnan_oauth::Clients::from_config(cfg);
         // Models that answer through a sign-in (a ChatGPT plan) renew their tokens with these rules.
@@ -353,6 +367,20 @@ impl Process {
             usage_detail_days: cfg.usage_detail_days,
         })
         .register(bragnan_worker::task_jobs::Reminders)
+        .register(bragnan_worker::chat_jobs::Receive(
+            bragnan_agent::chat_files::Receiver {
+                db: self.queue.db().clone(),
+                clients: chats.clone(),
+                stores: stores.clone(),
+                limits: bragnan_files::Limits {
+                    default_quota: cfg.files.default_quota_bytes,
+                    scanning: cfg.files.clamav_addr.is_some(),
+                },
+                envelope: envelope.clone(),
+                mode: cfg.mode,
+                voice: bragnan_agent::voice_local::LocalVoice::from_config(cfg),
+            },
+        ))
         .register(bragnan_worker::sandbox_jobs::BuildImage {
             sandbox: bragnan_sandbox::client::SandboxClient::from_config(cfg),
             initial: bragnan_agent::sandbox_features::Features::from_config(cfg),
@@ -381,6 +409,13 @@ impl Process {
         .register(bragnan_worker::server_jobs::DomainsRecheck::from_config(cfg))
         .register(bragnan_worker::notify_jobs::Deliver { channels })
         .register(bragnan_worker::notify_jobs::Birthdays)
+        .register(bragnan_worker::task_jobs::Alone {
+            on: cfg.features.has(bragnan_tasks::alone::FEATURE),
+        })
+        .register(bragnan_agent::security_check::Week {
+            on: cfg.features.has(bragnan_agent::security_check::FEATURE),
+            config: std::sync::Arc::new(cfg.clone()),
+        })
         .register(bragnan_worker::model_jobs::Refresh {
             envelope: envelope.clone(),
             mode: cfg.mode,
@@ -392,11 +427,19 @@ impl Process {
             tunnels: bragnan_ways_out::Tunnels::from_config(cfg),
             briefs: cfg.features.has(bragnan_automations::brief::FEATURE),
         })
+        .register(bragnan_worker::service_jobs::Events::from_config(
+            cfg, envelope, &oauth,
+        ))
         .register(bragnan_worker::mail_jobs::Commands {
             envelope: envelope.clone(),
             settings: mail_settings.clone(),
         })
         .register(bragnan_worker::calendar_jobs::Sync {
+            envelope: envelope.clone(),
+            settings: calendar_settings.clone(),
+        })
+        .register(bragnan_worker::contact_jobs::Sync {
+            on: cfg.features.has(bragnan_calendar::contacts::FEATURE),
             envelope: envelope.clone(),
             settings: calendar_settings.clone(),
         })
@@ -411,6 +454,7 @@ impl Process {
         .register(bragnan_worker::file_jobs::Migrate {
             stores: stores.clone(),
         })
+        .register(bragnan_worker::table_jobs::Import)
         .register(bragnan_worker::file_jobs::Purge {
             stores: stores.clone(),
             trash_days: cfg.files.trash_days,
@@ -430,6 +474,10 @@ impl Process {
         })
         .register(memory_jobs::Embed {
             embedders: embedders.clone(),
+        })
+        .register(memory_jobs::Folders {
+            on: cfg.features.has(bragnan_agent::kept_folders::FEATURE),
+            drives: drives.clone(),
         })
         .register(memory_jobs::Sweep {
             embedders: embedders.clone(),
@@ -491,6 +539,27 @@ impl Process {
                 config: cfg.teaching.clone(),
             },
         ))
+        .register(bragnan_agent::memory_tidy::Week {
+            on: cfg.features.has(bragnan_agent::memory_tidy::FEATURE),
+        })
+        .register(bragnan_agent::memory_tidy::One {
+            on: cfg.features.has(bragnan_agent::memory_tidy::FEATURE),
+            learner: learner.clone(),
+        })
+        .register(bragnan_agent::automation_care::Find {
+            on: cfg.features.has(bragnan_agent::automation_care::FEATURE),
+        })
+        .register(bragnan_agent::automation_care::One {
+            on: cfg.features.has(bragnan_agent::automation_care::FEATURE),
+            learner: learner.clone(),
+        })
+        .register(bragnan_agent::goals::Tick {
+            on: cfg.features.has(bragnan_agent::goals::FEATURE),
+        })
+        .register(bragnan_agent::goals::Check {
+            on: cfg.features.has(bragnan_agent::goals::FEATURE),
+            learner: learner.clone(),
+        })
         .register(bragnan_agent::learning::ReviewOne(learner))
         // The security review of an app draft before it is published (ADR-0115).
         .register(bragnan_agent::app_review::ReviewDraft(
@@ -529,9 +598,29 @@ impl Process {
                         scanning: cfg.files.clamav_addr.is_some(),
                     },
                 })
+                .with_phone(bragnan_agent::calls::Twilio::from_config(
+                    cfg.sms.as_ref(),
+                    &cfg.public_url,
+                ))
+                .with_old_server(&bragnan_agent::imports::remote::Access::from_config(
+                    cfg,
+                    envelope.clone(),
+                    stores.clone(),
+                ))
                 .with_mail(mail_settings.clone())
                 .with_calendar(calendar_settings.clone())
                 .with_apis(std::sync::Arc::new(cfg.api_private.clone()))
+                .with_service_events(bragnan_agent::tools::mcp::McpAccess {
+                    private_origins: std::sync::Arc::new(cfg.mcp_private.clone()),
+                    oauth: oauth.clone(),
+                    ..Default::default()
+                })
+                .with_mcp_servers(bragnan_agent::tools::mcp::McpAccess {
+                    private_origins: std::sync::Arc::new(cfg.mcp_private.clone()),
+                    oauth: oauth.clone(),
+                    agents: cfg.features.has(bragnan_mcp::a2a::FEATURE),
+                    ..Default::default()
+                })
                 .with_github(bragnan_github::Settings::from_config(cfg))
                 .with_addresses(bragnan_addresses::Addresses::from_config(cfg))
                 .with_sandbox(bragnan_sandbox::client::SandboxClient::from_config(cfg))
@@ -548,7 +637,8 @@ impl Process {
                 .with_filing(cfg.topics)
                 .with_instance_settings(bragnan_settings::Environment::default())
                 .with_feature_requests()
-                .with_setup(bragnan_agent::feature_requests::Setup::new(cfg, &chats)),
+                .with_setup(bragnan_agent::feature_requests::Setup::new(cfg, &chats))
+                .with_own_checks(app_runtime.clone()),
             embedders: embedders.clone(),
             files: Some(stores.clone()),
             apps: Some(std::sync::Arc::new(bragnan_agent::tools::apps::AppHost {
@@ -559,6 +649,8 @@ impl Process {
                 private_origins: std::sync::Arc::new(cfg.mcp_private.clone()),
                 oauth: oauth.clone(),
                 sandbox: bragnan_sandbox::client::SandboxClient::from_config(cfg),
+                no_screens: !cfg.features.has(bragnan_mcp::screens::FEATURE),
+                agents: cfg.features.has(bragnan_mcp::a2a::FEATURE),
             }),
         })
         .register(bragnan_agent::approvals::ExpireApprovals)
@@ -569,6 +661,7 @@ impl Process {
             worker,
             chats,
             sandbox: bragnan_sandbox::client::SandboxClient::from_config(cfg),
+            traces: cfg.traces.clone(),
         })
     }
 }

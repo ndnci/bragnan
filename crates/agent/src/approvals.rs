@@ -10,6 +10,9 @@
 //! Similar calls of one turn ask together (ADR-0117): they share a batch, that one answer settles, and
 //! the run goes on once none of them waits any more. An answer can cover the same kind of request for
 //! longer ([`Remember`], [`grants`]).
+//!
+//! A service may also ask the person something in the middle of a call (ADR-0164). The question waits here
+//! like an approval, and [`reply`] answers it; the call is then made again with the answer.
 
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_core::ids::new_id;
@@ -20,11 +23,14 @@ use serde_json::{Value, json};
 use time::{Duration, OffsetDateTime};
 use uuid::Uuid;
 
+use crate::asks::{self, Asks};
 use crate::autonomy;
 use crate::grants::{self, Kind, Reach};
 use crate::policy::{self, Decision, Origin, Rule};
 use crate::protocol::{EventType, RunStatus};
-use crate::tools::{Risk, Shown, Tool, ToolCtx, ToolDef};
+use bragnan_mcp::modern::{self, Answers};
+
+use crate::tools::{Risk, ServerAsks, Service, Shown, Tool, ToolCtx, ToolDef};
 use crate::{RUN_QUEUE, events, runs};
 
 pub const APPROVAL_TTL: Duration = Duration::hours(24);
@@ -34,6 +40,17 @@ pub const EXPIRE_JOB_KIND: &str = "agent.approval_expire";
 pub const OUTSIDE_CONTENT: &str = "outside_content";
 /// The same, before opening an address that neither the person nor what was read gave (ADR-0109).
 pub const UNKNOWN_ADDRESS: &str = "unknown_address";
+/// It would send a private key, the key of a service or the number of a card (ADR-0196).
+pub const SECRET: &str = "secret";
+/// The request met a text made to steer the assistant (ADR-0196).
+pub const TRAP: &str = "trap";
+/// The second opinion found that it does not fit what was asked (ADR-0195).
+pub const SECOND_OPINION: &str = "second_opinion";
+
+/// A check that the person or their administrator wrote asks (ADR-0212).
+pub const OWN_CHECK: &str = "own_check";
+/// Such a check did not work: nobody knows what it would have said.
+pub const OWN_CHECK_FAILED: &str = "own_check_failed";
 
 /// Why an approval is asked beyond the tool's own rule.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -41,15 +58,50 @@ pub enum Reason {
     OutsideContent,
     /// Opening an address of this site.
     UnknownAddress(String),
+    Secret(bragnan_core::redact::Leak),
+    Trap,
+    /// With the words of who looked at it; empty when nobody could.
+    SecondOpinion(String),
+    /// Its name, and the reason it gives.
+    OwnCheck(String),
+    /// Its name.
+    OwnCheckFailed(String),
 }
 
 impl Reason {
+    /// Whether the answer is for this very action, whatever its risk: the next one may be another matter.
+    pub fn stands_alone(&self) -> bool {
+        alone(self.as_str())
+    }
+
     fn as_str(&self) -> &'static str {
         match self {
             Reason::OutsideContent => OUTSIDE_CONTENT,
             Reason::UnknownAddress(_) => UNKNOWN_ADDRESS,
+            Reason::Secret(_) => SECRET,
+            Reason::Trap => TRAP,
+            Reason::SecondOpinion(_) => SECOND_OPINION,
+            Reason::OwnCheck(_) => OWN_CHECK,
+            Reason::OwnCheckFailed(_) => OWN_CHECK_FAILED,
         }
     }
+
+    /// What goes with it on the card.
+    fn detail(&self) -> Option<&str> {
+        match self {
+            Reason::Secret(leak) => Some(leak.as_str()),
+            Reason::SecondOpinion(why) => Some(why.as_str()).filter(|w| !w.is_empty()),
+            Reason::OwnCheck(said) | Reason::OwnCheckFailed(said) => Some(said),
+            Reason::OutsideContent | Reason::UnknownAddress(_) | Reason::Trap => None,
+        }
+    }
+}
+
+fn alone(reason: &str) -> bool {
+    matches!(
+        reason,
+        SECRET | TRAP | SECOND_OPINION | OWN_CHECK | OWN_CHECK_FAILED
+    )
 }
 
 #[derive(Debug, Clone, Serialize, sqlx::FromRow)]
@@ -66,15 +118,27 @@ pub struct Approval {
     pub arguments: Value,
     pub status: String,
     pub remember: Option<String>,
-    /// [`OUTSIDE_CONTENT`] or [`UNKNOWN_ADDRESS`] when asked because of outside content; `None` for the
-    /// tool's own rule.
+    /// [`OUTSIDE_CONTENT`] or [`UNKNOWN_ADDRESS`] when asked because of outside content; [`SECRET`], [`TRAP`]
+    /// or [`SECOND_OPINION`]; [`OWN_CHECK`] or [`OWN_CHECK_FAILED`]; `None` for the tool's own rule.
     pub reason: Option<String>,
+    /// For [`SECRET`], what it would send (`private_key`, `key` or `card`); for [`SECOND_OPINION`], why, in
+    /// the person's language; for a check that somebody wrote, its name and what it says.
+    pub reason_detail: Option<String>,
     /// The site of the address to open, for [`UNKNOWN_ADDRESS`].
     pub site: Option<String>,
     /// The first of those asked at the same time; its own id when it is alone.
     pub batch_id: Uuid,
     /// The request keeps asking for addresses, and cannot search the web here.
     pub search_missing: bool,
+    /// What a service asks, instead of an approval: answered by [`reply`].
+    pub question: Option<sqlx::types::Json<Asks>>,
+    /// The title of the tool when it was asked; absent for older ones.
+    pub tool_title: Option<String>,
+    /// The connected service the call goes to (ADR-0225).
+    pub service_id: Option<Uuid>,
+    pub service_name: Option<String>,
+    /// Whether "always, everything of this service" covers this call.
+    pub service_always: bool,
     #[serde(with = "time::serde::rfc3339")]
     pub expires_at: OffsetDateTime,
     #[serde(with = "time::serde::rfc3339::option")]
@@ -84,9 +148,12 @@ pub struct Approval {
 }
 
 impl Approval {
-    /// Whether the answer may count for longer than this call. A critical one asks every time.
+    /// Whether the answer may count for longer than this call. A critical one asks every time, unless it goes to a
+    /// service the person connected (ADR-0225).
     pub fn can_remember(&self) -> bool {
-        self.risk != Risk::Critical.as_str()
+        (self.risk != Risk::Critical.as_str() || self.service_id.is_some())
+            && self.question.is_none()
+            && !self.reason.as_deref().is_some_and(alone)
     }
 
     /// What it has in common with others.
@@ -100,8 +167,8 @@ impl Approval {
 
 const COLUMNS: &str =
     "id, run_id, step_id, tool, tool_call_id, risk, summary, shown, arguments, status::text AS status,
-     remember, reason, site, coalesce(batch_id, id) AS batch_id, search_missing, expires_at, decided_at,
-     created_at";
+     remember, reason, reason_detail, site, coalesce(batch_id, id) AS batch_id, search_missing, question,
+     tool_title, service_id, service_name, service_always, expires_at, decided_at, created_at";
 
 /// How long an approval answer counts for.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -166,6 +233,8 @@ pub struct Answer {
     pub remember: Remember,
     /// The same answer for those asked at the same time.
     pub all: bool,
+    /// Beyond this call, it is about everything of the connected service (ADR-0225).
+    pub service: bool,
 }
 
 #[derive(Debug, Serialize, Deserialize)]
@@ -197,6 +266,8 @@ pub struct Said {
     pub note: Option<String>,
     /// Shown instead of the arguments.
     pub shown: Option<Vec<Shown>>,
+    /// The connected service it goes to.
+    pub service: Option<Service>,
 }
 
 impl Said {
@@ -208,9 +279,11 @@ impl Said {
                 .opens(&bragnan_core::redact::redact_json(args))
                 .map(str::to_owned),
         };
+        let service = tool.service();
         if words.is_some() {
             return Self {
                 words,
+                service,
                 ..Self::default()
             };
         }
@@ -231,6 +304,7 @@ impl Said {
             about,
             note,
             shown,
+            service,
         }
     }
 }
@@ -238,7 +312,8 @@ impl Said {
 /// Longest text of the arguments on a card.
 const SHOWN: usize = 600;
 
-/// The arguments as a person reads them: one on each line with its name, a single one alone.
+/// The arguments as a person reads them: one on each line with its name, a single one alone. A key among them
+/// stays hidden: this text is also in the notification.
 fn readable(args: &Value) -> String {
     fn value(v: &Value) -> String {
         match v {
@@ -254,7 +329,12 @@ fn readable(args: &Value) -> String {
         .into_iter()
         .flatten()
         .filter(|(_, v)| !v.is_null())
-        .map(|(name, v)| (name, value(v)))
+        .map(|(name, v)| {
+            (
+                name,
+                bragnan_core::redact::mask_secret_lines(&value(v)).into_owned(),
+            )
+        })
         .collect();
     // A long text comes last: what is cut is never whom it goes to.
     given.sort_by_key(|(_, v)| v.chars().count() > 120);
@@ -422,8 +502,10 @@ async fn request(
     let expires_at = OffsetDateTime::now_utc() + APPROVAL_TTL;
     let id = new_id();
     let approval = sqlx::query_as::<_, Approval>(sqlx::AssertSqlSafe(format!(
-        "INSERT INTO approvals (id, tenant_id, user_id, run_id, step_id, tool, tool_call_id, risk, summary, arguments, expires_at, reason, site, batch_id, search_missing, shown)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16) RETURNING {COLUMNS}"
+        "INSERT INTO approvals (id, tenant_id, user_id, run_id, step_id, tool, tool_call_id, risk, summary, arguments, expires_at, reason, site, batch_id, search_missing, shown, reason_detail,
+                                service_id, service_name, service_always, tool_title)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, left($19, 200), $20, left($21, 300))
+         RETURNING {COLUMNS}"
     )))
     .bind(id)
     .bind(scope.tenant_id)
@@ -441,24 +523,40 @@ async fn request(
     .bind(batch.unwrap_or(id))
     .bind(search_missing)
     .bind(sqlx::types::Json(&shown))
+    .bind(reason.and_then(Reason::detail))
+    .bind(said.service.as_ref().map(|s| s.id))
+    .bind(said.service.as_ref().map(|s| &s.name))
+    .bind(said.service.as_ref().is_some_and(|s| !s.destroys))
+    .bind(def.title)
     .fetch_one(&mut **tx)
     .await
     .map_err(db_err)?;
+    let service = said
+        .service
+        .as_ref()
+        .map(|s| json!({ "name": s.name, "always": !s.destroys }));
     events::append(
         tx,
         scope.tenant_id,
         run_id,
         Some(step_id),
         EventType::ApprovalRequested,
-        json!({ "approval_id": approval.id, "tool": def.name, "title": def.title, "risk": def.risk.as_str(),
+        json!({ "approval_id": approval.id, "tool": def.name, "service": service, "title": def.title, "risk": def.risk.as_str(),
                 "summary": summary, "expires_at": expires_at.unix_timestamp(),
-                "can_remember": approval.can_remember(), "reason": approval.reason, "site": site,
+                "can_remember": approval.can_remember(), "reason": approval.reason,
+                "reason_detail": approval.reason_detail, "site": site,
                 "batch_id": approval.batch_id, "search_missing": search_missing, "shown": shown }),
     )
     .await?;
     if batch.is_none() {
         notify_pending(tx, scope, &approval, def.title).await?;
     }
+    expire_later(tx, scope, &approval).await?;
+    Ok(approval)
+}
+
+/// Lets the run finish by itself if nobody answers.
+async fn expire_later(tx: &mut Tx, scope: Scope, approval: &Approval) -> Result<(), Error> {
     let job = NewJob::new(
         RUN_QUEUE,
         EXPIRE_JOB_KIND,
@@ -470,10 +568,160 @@ async fn request(
         .map_err(Error::internal)?,
     )
     .tenant(scope.tenant_id)
-    .run_at(expires_at)
+    .run_at(approval.expires_at)
     .idempotency_key(format!("approval-expire:{}", approval.id));
     Queue::enqueue_in(tx, job).await?;
+    Ok(())
+}
+
+// ── Questions of a service ─────────────────────────────────────────────────────────────────────
+
+/// Times a service may ask something during one call.
+pub const MAX_ROUNDS: usize = 5;
+
+/// What a service asked during a call so far.
+#[derive(Debug, PartialEq)]
+pub enum Asked {
+    Nothing,
+    Waiting,
+    /// The last answer, and how many times it asked.
+    Answered(Answers, usize),
+    Declined,
+    Expired,
+}
+
+fn question_id(call_id: &str, round: usize) -> String {
+    format!("{call_id}#q{round}")
+}
+
+type LastQuestion = (String, Option<Value>, Option<String>);
+
+/// Where the questions of a call are.
+pub async fn asked(tx: &mut Tx, run_id: Uuid, call_id: &str) -> Result<Asked, Error> {
+    let rows: Vec<LastQuestion> = sqlx::query_as(
+        "SELECT status::text, reply, server_state FROM approvals
+          WHERE run_id = $1 AND question IS NOT NULL AND starts_with(tool_call_id, $2)
+          ORDER BY created_at DESC, id DESC",
+    )
+    .bind(run_id)
+    .bind(format!("{call_id}#q"))
+    .fetch_all(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    let rounds = rows.len();
+    let Some((status, reply, state)) = rows.into_iter().next() else {
+        return Ok(Asked::Nothing);
+    };
+    Ok(match (status.as_str(), reply) {
+        ("pending", _) => Asked::Waiting,
+        ("approved", Some(Value::Object(responses))) => Asked::Answered(Answers { responses, state }, rounds),
+        // Its answer was used and forgotten already: the call starts over.
+        ("approved", _) => Asked::Nothing,
+        ("denied", _) => Asked::Declined,
+        _ => Asked::Expired,
+    })
+}
+
+/// Asks the person what a service wants to know during a call. `round`: from 1.
+pub async fn question(
+    tx: &mut Tx,
+    scope: Scope,
+    run_id: Uuid,
+    step_id: Uuid,
+    def: &ToolDef,
+    (call_id, round): (&str, usize),
+    wants: &ServerAsks,
+) -> Result<Approval, Error> {
+    let said: Vec<String> = wants
+        .asks
+        .questions
+        .iter()
+        .map(|q| match &q.url {
+            Some(url) => format!("{} ({url})", q.message),
+            None => q.message.clone(),
+        })
+        .collect();
+    let summary = match &wants.asks.phone {
+        Some(phone) => phone.why.clone(),
+        None => format!("{}: {}", wants.asks.server, said.join("\n")),
+    };
+    let summary = cut(summary, 1900);
+    let id = new_id();
+    let approval = sqlx::query_as::<_, Approval>(sqlx::AssertSqlSafe(format!(
+        "INSERT INTO approvals (id, tenant_id, user_id, run_id, step_id, tool, tool_call_id, risk, summary, expires_at, batch_id, question, server_state)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $1, $11, $12) RETURNING {COLUMNS}"
+    )))
+    .bind(id)
+    .bind(scope.tenant_id)
+    .bind(scope.user_id)
+    .bind(run_id)
+    .bind(step_id)
+    .bind(def.name)
+    .bind(question_id(call_id, round))
+    .bind(def.risk.as_str())
+    .bind(&summary)
+    .bind(OffsetDateTime::now_utc() + APPROVAL_TTL)
+    .bind(sqlx::types::Json(&wants.asks))
+    .bind(&wants.state)
+    .fetch_one(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    events::append(
+        tx,
+        scope.tenant_id,
+        run_id,
+        Some(step_id),
+        EventType::ApprovalRequested,
+        json!({ "approval_id": approval.id, "tool": def.name, "title": def.title, "risk": def.risk.as_str(),
+                "summary": summary, "expires_at": approval.expires_at.unix_timestamp(), "can_remember": false,
+                "reason": null, "site": null, "batch_id": approval.batch_id, "search_missing": false,
+                "shown": [], "question": wants.asks }),
+    )
+    .await?;
+    notify_pending(tx, scope, &approval, def.title).await?;
+    expire_later(tx, scope, &approval).await?;
     Ok(approval)
+}
+
+/// The person's answer to what a service asked: for each question, by its key, the values of its fields.
+/// Saying no is [`answer`], as for an approval.
+pub async fn reply(db: &Db, scope: Scope, id: Uuid, given: &Value) -> Result<Approval, Error> {
+    let mut tx = db.scoped(scope).await?;
+    let current = waiting(&mut tx, id).await?;
+    let Some(asks) = &current.question else {
+        return Err(Error::field("reply", "invalid"));
+    };
+    let responses = match &asks.0.phone {
+        Some(phone) => asks::given(&phone.want, given),
+        None => modern::accepted(&asks.0.questions, given),
+    }
+    .map_err(|(field, code)| Error::field(&field, code))?;
+    let settled = sqlx::query_as::<_, Approval>(sqlx::AssertSqlSafe(format!(
+        "UPDATE approvals SET status = 'approved', remember = 'once', decided_at = now(), reply = $2
+          WHERE id = $1 RETURNING {COLUMNS}"
+    )))
+    .bind(id)
+    .bind(Value::Object(responses))
+    .fetch_one(&mut *tx)
+    .await
+    .map_err(db_err)?;
+    requeue(&mut tx, scope, &settled, "approved").await?;
+    settle_notification(&mut tx, &settled).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(settled)
+}
+
+/// Forgets what was answered during a call that ended.
+pub async fn forget_replies(tx: &mut Tx, step_id: Uuid) -> Result<(), Error> {
+    sqlx::query(
+        "UPDATE approvals SET reply = NULL, server_state = NULL
+          WHERE step_id = $1 AND question IS NOT NULL AND status <> 'pending'",
+    )
+    .bind(step_id)
+    .execute(&mut **tx)
+    .await
+    .map(|_| ())
+    .map_err(db_err)
 }
 
 /// Tells the person that a request waits for them, in their language.
@@ -489,8 +737,22 @@ async fn notify_pending(tx: &mut Tx, scope: Scope, a: &Approval, action: &str) -
         bragnan_notify::New {
             user_id: scope.user_id,
             kind: "approval.requested",
-            title: t.approval_title.into(),
-            body: Some(bragnan_notify::text::fill(t.approval_body, &[("action", action)])),
+            title: match &a.question {
+                Some(asks) if asks.0.phone.is_some() => t.phone_title.into(),
+                Some(asks) => bragnan_notify::text::fill(t.question_title, &[("name", &asks.0.server)]),
+                None => t.approval_title.into(),
+            },
+            body: Some(match &a.question {
+                Some(sqlx::types::Json(Asks {
+                    phone: Some(phone), ..
+                })) => phone.why.clone(),
+                Some(asks) => asks
+                    .0
+                    .questions
+                    .first()
+                    .map_or_else(String::new, |q| q.message.clone()),
+                None => bragnan_notify::text::fill(t.approval_body, &[("action", action)]),
+            }),
             subject: json!({ "kind": "approval", "id": a.id, "run_id": a.run_id }),
             priority: bragnan_notify::Priority::High,
             group_key: Some("approval.requested".into()),
@@ -585,20 +847,7 @@ async fn requeue(tx: &mut Tx, scope: Scope, a: &Approval, status: &str) -> Resul
         .map_err(db_err)?;
     let others = pending(tx, a.run_id).await?;
     if !others && run_status == RunStatus::WaitingUser.as_str() {
-        sqlx::query("UPDATE runs SET status = 'queued' WHERE id = $1")
-            .bind(a.run_id)
-            .execute(&mut **tx)
-            .await
-            .map_err(db_err)?;
-        events::append(
-            tx,
-            scope.tenant_id,
-            a.run_id,
-            None,
-            EventType::RunStatus,
-            json!({ "status": "queued" }),
-        )
-        .await?;
+        runs::set_status(tx, scope, a.run_id, RunStatus::Queued, json!({})).await?;
         runs::enqueue(
             tx,
             scope,
@@ -623,8 +872,31 @@ pub async fn decide(
         approve,
         remember,
         all: false,
+        service: false,
     };
     answer(db, scope, id, said, def).await
+}
+
+/// The one to answer, locked. Refused when it was answered already, or too late.
+async fn waiting(tx: &mut Tx, id: Uuid) -> Result<Approval, Error> {
+    let current = sqlx::query_as::<_, Approval>(sqlx::AssertSqlSafe(format!(
+        "SELECT {COLUMNS} FROM approvals WHERE id = $1 FOR UPDATE"
+    )))
+    .bind(id)
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(db_err)?
+    .ok_or_else(Error::not_found)?;
+    if current.status != "pending" {
+        return Err(Error::new(
+            ErrorKind::Conflict,
+            "This request was already answered.",
+        ));
+    }
+    if current.expires_at <= OffsetDateTime::now_utc() {
+        return Err(Error::new(ErrorKind::Conflict, "This request has expired."));
+    }
+    Ok(current)
 }
 
 /// The user's answer. Only the user can call this (API, user session); never a tool. It also settles
@@ -638,22 +910,10 @@ pub async fn answer(
     def: Option<&ToolDef>,
 ) -> Result<Approval, Error> {
     let mut tx = db.scoped(scope).await?;
-    let current = sqlx::query_as::<_, Approval>(sqlx::AssertSqlSafe(format!(
-        "SELECT {COLUMNS} FROM approvals WHERE id = $1 FOR UPDATE"
-    )))
-    .bind(id)
-    .fetch_optional(&mut *tx)
-    .await
-    .map_err(db_err)?
-    .ok_or_else(Error::not_found)?;
-    if current.status != "pending" {
-        return Err(Error::new(
-            ErrorKind::Conflict,
-            "This request was already answered.",
-        ));
-    }
-    if current.expires_at <= OffsetDateTime::now_utc() {
-        return Err(Error::new(ErrorKind::Conflict, "This request has expired."));
+    let current = waiting(&mut tx, id).await?;
+    // A question is not answered by a yes.
+    if said.approve && current.question.is_some() {
+        return Err(Error::field("reply", "required"));
     }
     let remember = if said.approve {
         said.remember
@@ -666,23 +926,45 @@ pub async fn answer(
     if remember == Remember::Site && current.site.is_none() {
         return Err(Error::field("remember", "invalid"));
     }
+    // Everything of its service, for longer than this call.
+    let whole = current.service_id.filter(|_| said.service);
+    if said.service && remember != Remember::Once {
+        if whole.is_none() || remember == Remember::Site {
+            return Err(Error::field("service", "invalid"));
+        }
+        // What the service says destroys something is allowed by itself.
+        if remember == Remember::Always && !current.service_always {
+            return Err(Error::field("service", "destroys"));
+        }
+    }
     let root: Uuid = sqlx::query_scalar("SELECT coalesce(parent_run_id, id) FROM runs WHERE id = $1")
         .bind(current.run_id)
         .fetch_one(&mut *tx)
         .await
         .map_err(db_err)?;
     let reach = remember.reach(root);
-    if let Some(reach) = reach {
-        allow(&mut tx, scope, &current, reach, def).await?;
+    match (reach, whole) {
+        (Some(reach), Some(service)) => {
+            grants::give(&mut tx, scope, &Kind::Service(service), None, reach).await?;
+        }
+        (Some(reach), None) => allow(&mut tx, scope, &current, reach, def).await?,
+        (None, _) => {}
     }
     let others: Vec<Approval> = sqlx::query_as(sqlx::AssertSqlSafe(format!(
         "SELECT {COLUMNS} FROM approvals a
-          WHERE status = 'pending' AND expires_at > now() AND id <> $1 AND risk <> 'critical'
+          WHERE status = 'pending' AND expires_at > now() AND id <> $1 AND question IS NULL
+            AND (risk <> 'critical' OR service_id IS NOT NULL)
             AND (($2 AND batch_id = $3)
                  OR ($4 AND reason IS NOT DISTINCT FROM $5 AND ($5 IS NOT DISTINCT FROM $6 OR tool = $7)
                      AND ($8 OR EXISTS (SELECT 1 FROM runs r
                                          WHERE r.id = a.run_id AND $9 IN (r.id, r.parent_run_id))))
-                 OR (run_id = $10 AND site = $11))
+                 OR (run_id = $10 AND site = $11)
+                 OR ($4 AND service_id = $12 AND coalesce(reason, 'outside_content') = 'outside_content'
+                     AND (service_always OR NOT $13)
+                     AND ($8 OR EXISTS (SELECT 1 FROM runs r
+                                         WHERE r.id = a.run_id AND $9 IN (r.id, r.parent_run_id)))
+                     AND NOT EXISTS (SELECT 1 FROM tool_policies p
+                                      WHERE p.tool = a.tool AND p.decision = 'ask' AND p.revoked_at IS NULL)))
           ORDER BY created_at, id FOR UPDATE"
     )))
     .bind(id)
@@ -696,6 +978,8 @@ pub async fn answer(
     .bind(root)
     .bind(current.run_id)
     .bind(current.site.as_deref().filter(|_| remember == Remember::Site))
+    .bind(whole)
+    .bind(remember == Remember::Always)
     .fetch_all(&mut *tx)
     .await
     .map_err(db_err)?;
@@ -745,18 +1029,31 @@ async fn allow(
         None => false,
     };
     // For good, the rule is on the tool itself, where Permissions shows it. A removed tool gets none.
-    if let (Some(def), true, Reach::Everywhere(None)) = (def, by_rule, reach) {
+    // Nor does what asks every time (ADR-0225): the grant alone says it.
+    if let (Some(def), true, Reach::Everywhere(None)) =
+        (def.filter(|_| a.risk != Risk::Critical.as_str()), by_rule, reach)
+    {
         policy::set(tx, scope, def, Rule::Allow, Origin::Approval, None).await?;
         if a.reason.is_none() {
             return Ok(());
         }
     } else if by_rule && a.kind() == Kind::Addresses {
-        grants::give(tx, scope, &Kind::Tool(a.tool.clone()), reach).await?;
+        grants::give(
+            tx,
+            scope,
+            &Kind::Tool(a.tool.clone()),
+            a.tool_title.as_deref(),
+            reach,
+        )
+        .await?;
     }
-    if def.is_none() && a.reason.is_none() && matches!(reach, Reach::Everywhere(_)) {
+    // A tool of a service is not among those `def` is looked for in, and is there all the same.
+    if def.is_none() && a.service_id.is_none() && a.reason.is_none() && matches!(reach, Reach::Everywhere(_))
+    {
         return Ok(());
     }
-    grants::give(tx, scope, &a.kind(), reach).await
+    let title = a.tool_title.as_deref().filter(|_| a.kind() != Kind::Addresses);
+    grants::give(tx, scope, &a.kind(), title, reach).await
 }
 
 /// Expires an unanswered approval and lets its run finish (`agent.approval_expire`).

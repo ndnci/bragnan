@@ -81,3 +81,43 @@ export function fromRrule(rule: string): Simple | null {
   }
   return null;
 }
+
+/** Days of the week of a cron rule (`1-5`, `mon,wed`, 0 and 7 are Sunday), in the order of the week. */
+function cronDays(field: string): Weekday[] | null {
+  const names = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
+  const day = (word: string) => {
+    const named = names.indexOf(word);
+    return named >= 0 ? named : /^[0-7]$/.test(word) ? Number(word) : null;
+  };
+  const found = new Set<Weekday>();
+  for (const part of field.toUpperCase().split(",")) {
+    const [first, last, ...more] = part.split("-").map(day);
+    if (first == null || last === null || more.length || (last !== undefined && last < first)) return null;
+    for (let d = first; d <= (last ?? first); d++) found.add(WEEKDAYS[(d + 6) % 7]!);
+  }
+  return WEEKDAYS.filter((d) => found.has(d));
+}
+
+/** What a cron rule says, when the simple builder has words for it; `null` for anything else. */
+export function fromCron(rule: string): Simple | null {
+  const [m, h, dom, month, dow, ...more] = rule.trim().split(/\s+/);
+  if (!m || !h || !dom || !month || !dow || more.length || month !== "*") return null;
+  if (!/^\d{1,2}$/.test(m) || Number(m) > 59) return null;
+  const minute = Number(m);
+  if (dom === "*" && dow === "*") {
+    // Every five hours starts again at midnight: only what divides a day is "every N hours".
+    const step = h === "*" ? 1 : Number(/^\*\/(\d{1,2})$/.exec(h)?.[1] ?? 0);
+    if (step >= 1 && step < 24 && 24 % step === 0) return { freq: "hourly", interval: step, minute };
+  }
+  if (!/^\d{1,2}$/.test(h) || Number(h) > 23) return null;
+  const time = `${pad(Number(h))}:${pad(minute)}`;
+  if (dom === "*") {
+    const days = dow === "*" ? WEEKDAYS : cronDays(dow);
+    if (!days) return null;
+    return days.length === 7
+      ? { freq: "daily", interval: 1, time }
+      : { freq: "weekly", interval: 1, time, days: [...days] };
+  }
+  if (dow !== "*" || !/^\d{1,2}$/.test(dom) || Number(dom) < 1 || Number(dom) > 31) return null;
+  return { freq: "monthly", interval: 1, time, day: Number(dom) };
+}

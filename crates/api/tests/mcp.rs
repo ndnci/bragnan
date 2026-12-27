@@ -102,6 +102,11 @@ async fn instance(private: String) -> Instance {
 
 /// With a code sandbox controller at `sandbox`, when given.
 async fn instance_with(private: String, sandbox: Option<String>) -> Instance {
+    instance_of(private, sandbox, false).await
+}
+
+/// `agents`: those outside Bragnan are on (ADR-0214).
+async fn instance_of(private: String, sandbox: Option<String>, agents: bool) -> Instance {
     let db = fresh_db().await;
     let storage = std::env::temp_dir().join(format!("bragnan-mcp-{}", uuid::Uuid::now_v7()));
     let cfg = Config::from_lookup(move |k| match k {
@@ -114,6 +119,7 @@ async fn instance_with(private: String, sandbox: Option<String>) -> Instance {
         "BRAGNAN_SANDBOX_TOKEN" => sandbox
             .as_ref()
             .map(|_| bragnan_sandbox::testing::TOKEN.to_owned()),
+        "BRAGNAN_FEATURE_OUTSIDE_AGENTS" => agents.then(|| "on".into()),
         _ => None,
     })
     .expect("config");
@@ -391,6 +397,101 @@ async fn bragnan_serves_its_tools_over_mcp() {
             .0,
         StatusCode::FORBIDDEN
     );
+}
+
+/// A request of the revision without a handshake, with the headers it must have.
+fn modern(token: &str, method: &str, mut params: Value, headers: &[(&'static str, &str)]) -> Request<Body> {
+    params["_meta"] = json!({
+        "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+        "io.modelcontextprotocol/clientInfo": { "name": "editor", "version": "1" },
+        "io.modelcontextprotocol/clientCapabilities": {}
+    });
+    let mut req = rpc(token, 1, method, params);
+    for (name, value) in headers {
+        req.headers_mut().insert(*name, value.parse().unwrap());
+    }
+    req
+}
+
+#[tokio::test]
+async fn bragnan_answers_programs_of_the_newer_revision_without_a_handshake() {
+    let i = instance(String::new()).await;
+    let full = i.token("full").await;
+    const V: (&str, &str) = ("mcp-protocol-version", "2026-07-28");
+
+    let (s, _, v) = call(
+        &i.app,
+        modern(
+            &full,
+            "server/discover",
+            json!({}),
+            &[V, ("mcp-method", "server/discover")],
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK, "{v}");
+    let r = &v["result"];
+    assert_eq!(r["supportedVersions"][0], "2026-07-28");
+    assert_eq!(r["resultType"], "complete");
+    assert!(r["capabilities"]["tools"].is_object() && r["ttlMs"].is_number());
+    assert_eq!(
+        r["_meta"]["io.modelcontextprotocol/serverInfo"]["name"],
+        "Bragnan"
+    );
+
+    let (_, _, v) = call(
+        &i.app,
+        modern(&full, "tools/list", json!({}), &[V, ("mcp-method", "tools/list")]),
+    )
+    .await;
+    assert!(names(&v).contains(&"get_current_time".to_owned()));
+    assert_eq!(v["result"]["cacheScope"], "private");
+
+    let time = json!({ "name": "get_current_time", "arguments": {} });
+    let named = [V, ("mcp-method", "tools/call"), ("mcp-name", "get_current_time")];
+    let (s, _, v) = call(&i.app, modern(&full, "tools/call", time.clone(), &named)).await;
+    assert_eq!(
+        (s, &v["result"]["isError"]),
+        (StatusCode::OK, &json!(false)),
+        "{v}"
+    );
+
+    // What the headers say is what the request says.
+    for headers in [
+        vec![V, ("mcp-method", "tools/call")],
+        vec![V, ("mcp-method", "tools/call"), ("mcp-name", "create_task")],
+        vec![V, ("mcp-method", "tools/list"), ("mcp-name", "get_current_time")],
+        vec![("mcp-method", "tools/call"), ("mcp-name", "get_current_time")],
+    ] {
+        let (s, _, v) = call(&i.app, modern(&full, "tools/call", time.clone(), &headers)).await;
+        assert_eq!(
+            (s, &v["error"]["code"]),
+            (StatusCode::BAD_REQUEST, &json!(-32020)),
+            "{headers:?}"
+        );
+    }
+    // An unknown revision is told which ones there are; what is gone is not found.
+    let mut later = modern(&full, "tools/list", json!({}), &[("mcp-method", "tools/list")]);
+    later
+        .headers_mut()
+        .insert("mcp-protocol-version", "2030-01-01".parse().unwrap());
+    let body = json!({ "jsonrpc": "2.0", "id": 1, "method": "tools/list", "params": {
+        "_meta": { "io.modelcontextprotocol/protocolVersion": "2030-01-01" } } });
+    *later.body_mut() = Body::from(body.to_string());
+    let (s, _, v) = call(&i.app, later).await;
+    assert_eq!(
+        (s, &v["error"]["code"]),
+        (StatusCode::BAD_REQUEST, &json!(-32022))
+    );
+    assert_eq!(v["error"]["data"]["supported"][0], "2026-07-28");
+    for gone in ["initialize", "ping", "subscriptions/listen"] {
+        let (s, _, v) = call(&i.app, modern(&full, gone, json!({}), &[V, ("mcp-method", gone)])).await;
+        assert_eq!(
+            (s, &v["error"]["code"]),
+            (StatusCode::NOT_FOUND, &json!(-32601)),
+            "{gone}"
+        );
+    }
 }
 
 #[tokio::test]
@@ -675,4 +776,164 @@ async fn programs_are_added_checked_and_reconfigured() {
         .await
         .unwrap();
     assert_eq!(raw, None);
+}
+
+#[tokio::test]
+async fn the_page_of_a_screen_is_served_alone() {
+    use bragnan_mcp::screens::{self, Page, Shown, Sites};
+    let fake = testing::start_modern(TOKEN).await;
+    let i = instance(fake.origin.clone()).await;
+    let (s, _, server) = call(
+        &i.app,
+        i.web(
+            "POST",
+            "/api/v1/mcp/servers",
+            json!({ "name": "Tables", "url": fake.url, "token": TOKEN }),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::CREATED, "{server}");
+    let tool = |name: &str| {
+        let all = server["tools"].as_array().unwrap();
+        all.iter().find(|t| t["name"] == name).unwrap().clone()
+    };
+    assert_eq!(tool("show_plan")["has_screen"], true);
+    assert_eq!(tool("refresh_plan")["audience"], "screens");
+    assert_eq!(
+        (&tool("add_note")["has_screen"], &tool("add_note")["audience"]),
+        (&json!(false), &json!("both"))
+    );
+
+    // An answer with a screen, as a run leaves it.
+    let (s, _, run) = call(
+        &i.app,
+        i.web("POST", "/api/v1/runs", json!({ "text": "Tables?" })),
+    )
+    .await;
+    assert_eq!(s, StatusCode::CREATED, "{run}");
+    let (tenant_id, user_id): (uuid::Uuid, uuid::Uuid) =
+        sqlx::query_as("SELECT tenant_id, user_id FROM runs LIMIT 1")
+            .fetch_one(i.db.system())
+            .await
+            .unwrap();
+    let scope = bragnan_db::Scope { tenant_id, user_id };
+    let mut tx = i.db.scoped(scope).await.unwrap();
+    let page = Page {
+        uri: testing::PLAN.into(),
+        html: "<!doctype html><script>1</script>".into(),
+        sites: Sites {
+            connect: vec!["https://api.example.org".into()],
+            ..Sites::default()
+        },
+        border: None,
+    };
+    let run_id: uuid::Uuid = sqlx::query_scalar("SELECT id FROM runs LIMIT 1")
+        .fetch_one(&mut *tx)
+        .await
+        .unwrap();
+    let id = screens::keep(
+        &mut tx,
+        scope,
+        &page,
+        &Shown {
+            server_id: server["id"].as_str().unwrap().parse().unwrap(),
+            run_id,
+            tool: "show_plan",
+            arguments: &json!({ "day": "today" }),
+            result: &json!({ "content": [{ "type": "text", "text": "Two." }] }),
+        },
+    )
+    .await
+    .unwrap()
+    .unwrap();
+    tx.commit().await.unwrap();
+
+    let at = |rest: &str| format!("/api/v1/mcp/screens/{id}{rest}");
+    let (s, _, v) = call(&i.app, i.web("GET", &at(""), Value::Null)).await;
+    assert_eq!(s, StatusCode::OK, "{v}");
+    assert_eq!(
+        (v["server"].as_str(), v["arguments"]["day"].as_str()),
+        (Some("Tables"), Some("today"))
+    );
+    assert_eq!(v["sites"], json!(["api.example.org"]));
+
+    // The page has no origin of its own, whoever opens it, and only a page of Bragnan may show it.
+    let (s, h, _) = call(&i.app, i.web("GET", &at("/page"), Value::Null)).await;
+    assert_eq!(s, StatusCode::OK);
+    let policy = h[header::CONTENT_SECURITY_POLICY].to_str().unwrap();
+    assert!(
+        policy.contains("sandbox allow-scripts allow-forms") && !policy.contains("same-origin"),
+        "{policy}"
+    );
+    assert!(
+        policy.contains("connect-src https://api.example.org;"),
+        "{policy}"
+    );
+    assert_eq!(h[header::X_FRAME_OPTIONS], "SAMEORIGIN");
+    // Nobody reads it without a session.
+    let (s, _, _) = call(&i.app, Request::get(at("/page")).body(Body::empty()).unwrap()).await;
+    assert_eq!(s, StatusCode::UNAUTHORIZED);
+
+    // Its calls: what reads is done, what changes something asks first.
+    let ask = |tool: &str, args: Value, confirmed: bool| {
+        i.web(
+            "POST",
+            &at("/call"),
+            json!({ "tool": tool, "args": args, "confirmed": confirmed }),
+        )
+    };
+    let (s, _, v) = call(&i.app, ask("refresh_plan", Value::Null, false)).await;
+    assert_eq!(s, StatusCode::OK, "{v}");
+    assert_eq!(v["result"]["structuredContent"]["free"], json!([2, 5]));
+    let (_, _, v) = call(&i.app, ask("add_note", json!({ "text": "a" }), false)).await;
+    assert_eq!(v["status"], "confirm");
+    assert!(v["title"].as_str().unwrap().contains("add_note"), "{v}");
+    let (s, _, _) = call(&i.app, ask("close_restaurant", Value::Null, true)).await;
+    assert_eq!(s, StatusCode::NOT_FOUND);
+}
+
+#[tokio::test]
+async fn an_agent_outside_is_kept_among_the_servers() {
+    let fake = bragnan_mcp::testing_agent::start(TOKEN).await;
+    let add = json!({ "name": "Trips", "url": fake.url, "token": TOKEN, "agent": true });
+
+    // Off until an administrator turns it on.
+    let off = instance(fake.url.clone()).await;
+    let (s, _, _) = call(&off.app, off.web("POST", "/api/v1/mcp/servers", add.clone())).await;
+    assert_eq!(s, StatusCode::FORBIDDEN);
+    let (_, _, v) = call(&off.app, off.web("GET", "/api/v1/mcp/servers", Value::Null)).await;
+    assert_eq!(v["agents"], false);
+
+    let i = instance_of(fake.url.clone(), None, true).await;
+    let (s, _, v) = call(&i.app, i.web("POST", "/api/v1/mcp/servers", add)).await;
+    assert_eq!(s, StatusCode::CREATED, "{v}");
+    assert_eq!((&v["transport"], &v["has_token"]), (&json!("a2a"), &json!(true)));
+    assert_eq!(v["server_name"], "Route planner");
+    assert_eq!(v["tools"][0]["address"], format!("{}/a2a", fake.url));
+    assert!(!v.to_string().contains(TOKEN));
+    let id = v["id"].as_str().unwrap().to_owned();
+
+    // Checked like the others, and its changes wait for the person.
+    fake.is_about("Sells trips.");
+    let (s, _, v) = call(
+        &i.app,
+        i.web("POST", &format!("/api/v1/mcp/servers/{id}/check"), Value::Null),
+    )
+    .await;
+    assert_eq!((s, &v["status"]), (StatusCode::OK, &json!("review")));
+
+    // The card moves to a host the person did not write: their token stays.
+    fake.answers_at("https://elsewhere.example.net/a2a");
+    let other = json!({ "name": "Other", "url": fake.url, "token": TOKEN, "agent": true });
+    let (s, _, v) = call(&i.app, i.web("POST", "/api/v1/mcp/servers", other)).await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY);
+    assert_eq!(v["fields"][0]["code"], "elsewhere");
+
+    // It has no sign-in to go through, and is no MCP server.
+    let (s, _, _) = call(
+        &i.app,
+        i.web("POST", &format!("/api/v1/mcp/servers/{id}/sign-in"), Value::Null),
+    )
+    .await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY);
 }

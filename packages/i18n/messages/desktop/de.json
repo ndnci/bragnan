@@ -41,6 +41,12 @@
     "shortcutOff": "Keine",
     "shortcutTaken": "Ein anderes Programm verwendet diese Tasten bereits. Wähle andere.",
     "shortcutMissing": "Dein System erlaubt keine Tastenkombinationen für Programme. In den eigenen Einstellungen kann eine für Bragnan vergeben werden.",
+    "dictation": "Tastenkürzel zum Diktieren in jedem Programm",
+    "dictationHelp": "Halte die Tasten gedrückt und sprich, oder drücke sie einmal zum Starten und einmal zum Beenden. Das Gesagte wird an der Cursorposition geschrieben. Der in Mein Bragnan, Sprache, gewählte Sprachdienst schreibt es.",
+    "dictationCopies": "Halte die Tasten gedrückt und sprich, oder drücke sie einmal zum Starten und einmal zum Beenden. Dieses System erlaubt es einer App nicht, in eine andere zu schreiben: Das Gesagte wird angezeigt, mit einer Schaltfläche zum Kopieren. Der in Mein Bragnan, Sprache, gewählte Sprachdienst schreibt es.",
+    "ask": "Tastenkürzel zum Fragen nach dem Ausgewählten",
+    "askHelp": "Wähle einen Text in einem beliebigen Programm aus, drücke dann die Tasten: Dein Bragnan öffnet sich mit dem Text im Nachrichtenfeld. Es wird nichts gesendet, bevor du auf Senden drückst.",
+    "askMissing": "Dieses System erlaubt es einer App nicht, das in einer anderen App Ausgewählte zu lesen. Kopiere den Text und füge ihn in das Nachrichtenfeld ein.",
     "version": "Version {version}",
     "newer": "Version {version} dieser App ist verfügbar.",
     "updateNow": "Jetzt aktualisieren",
@@ -123,7 +129,7 @@
     "open": "Dieser Computer",
     "title": "Was Bragnan auf diesem Computer tun darf",
     "back": "Zurück",
-    "intro": "Dein Assistent auf {host} kann Dateien öffnen, Programme starten, deinen Bildschirm sehen und deine Maus und Tastatur hier verwenden, aber nur das, was du unten auswählst. Niemand kann diese Auswahl von deinem Bragnan aus ändern.",
+    "intro": "Dein Assistent bei {host} kann Dateien öffnen, Programme starten, einem Coding-Agenten Arbeit geben, deinen Bildschirm sehen und deine Maus und Tastatur hier verwenden, nur das, was du unten auswählst. Niemand kann diese Auswahl von deinem Bragnan aus ändern.",
     "careful": "Wer die Kontrolle über diesen Bragnan übernimmt, könnte hier das tun, was du erlaubst, ohne gefragt zu werden. Erlaube nur, was du brauchst.",
     "on": "Lass es auf diesem Computer arbeiten",
     "off": "Ausschalten",
@@ -182,7 +188,9 @@
       "stop": "Du hast alles gestoppt",
       "start": "Du hast Bragnan wieder arbeiten lassen",
       "other": "Ein Befehl",
-      "act": "Maus und Tastatur"
+      "act": "Maus und Tastatur",
+      "code": "Arbeit an einen Coding-Agenten vergeben",
+      "step": "Was ein Coding-Agent angefragt hat"
     },
     "acts": {
       "press": "„{name}“ drücken",
@@ -198,14 +206,21 @@
       "begins": "gestartet",
       "failed": "hat nicht funktioniert",
       "refused": "verweigert",
-      "stopped": "gestoppt"
+      "stopped": "gestoppt",
+      "allowed": "erlaubt"
     },
     "hands": "Maus und Tastatur",
     "handsHelp": "Es drückt Tasten, füllt Felder aus und scrollt im Fenster vor dir, für das, worum du bittest. Du wirst stets gefragt: deine Zustimmung gilt für eine Anfrage, höchstens {minutes} Minuten. Es stoppt, wenn du die Maus bewegst. Es schreibt nie in ein Passwortfeld und hält sich von Passwort-Managern, Terminals, den Fragen deines Systems und Bragnan selbst fern.",
     "handsFirst": "Erlaube zuerst den Bildschirm: Es nutzt nur, was es sieht.",
     "handsHere": "Für den Bildschirm wirst du auf diesem Computer gefragt. Dafür auch: Jeder Schritt zeigt den Bildschirm.",
     "handsMac": "Noch nicht auf macOS: macOS vergisst diese Berechtigung bei jedem Update einer nicht signierten App.",
-    "handsWayland": "Im Test auf diesem System: Es drückt und füllt nur das aus, was Programme Bildschirmleseprogrammen anbieten. Es kann weder die Maus bewegen noch frei tippen. Andere Fenster können über der Leiste liegen, die sagt, dass Bragnan deinen Computer verwendet: Das Symbol neben der Uhr stoppt es immer."
+    "handsWayland": "Im Test auf diesem System: Es drückt und füllt nur das aus, was Programme Bildschirmleseprogrammen anbieten. Es kann weder die Maus bewegen noch frei tippen. Andere Fenster können über der Leiste liegen, die sagt, dass Bragnan deinen Computer verwendet: Das Symbol neben der Uhr stoppt es immer.",
+    "agents": "Coding-Agenten",
+    "agentsHelp": "Dein Assistent kann einem Coding-Agenten Arbeit geben, den du auf diesem Computer installiert und angemeldet hast. Er arbeitet in den Ordnern, in denen Bragnan lesen und ändern darf, auf deinem eigenen Konto bei dessen Hersteller, der die Nutzung zählt.",
+    "noAgent": "Hier wurde keiner gefunden. Bragnan kann Arbeit geben an: {known}.",
+    "agentsHeld": "Ein Coding-Agent hat die gleichen Rechte wie du auf diesem Computer: Bragnan gibt die Fragen weiter, die er stellt, und kann keinen zurückhalten, der nicht fragt.",
+    "commandsAsked": "Vor jedem Befehl fragen",
+    "commandsAlone": "Befehle selbstständig starten"
   },
   "ask": {
     "title": "{host} möchte etwas auf diesem Computer tun",
@@ -241,11 +256,43 @@
       "type": "Zuerst schreibt es dies",
       "keys": "Zuerst drückt es diese Tasten",
       "scroll": "Zuerst scrollt es"
-    }
+    },
+    "code": "Diese Arbeit an {agent} vergeben",
+    "codeHelp": "{agent} arbeitet selbstständig in diesem Ordner. Du wirst erneut gefragt, bevor etwas den Ordner verlässt.",
+    "code_settings": "Vertraue den Einstellungen dieses Projekts: {agent} befolgt sie, und sie können Befehle selbstständig starten. Überprüfe sie zuerst.",
+    "step_run": "{agent} möchte einen Befehl starten",
+    "step_change": "{agent} möchte Dateien außerhalb seines Ordners ändern",
+    "step_read": "{agent} möchte außerhalb seines Ordners lesen",
+    "step_fetch": "{agent} möchte eine Adresse öffnen",
+    "step_other": "{agent} möchte damit fortfahren",
+    "task": "Die Arbeit",
+    "command": "Der Befehl",
+    "itsWords": "Was es dazu sagt"
   },
   "hands": {
     "using": "Bragnan verwendet deine Maus und Tastatur",
     "keys": "{host} · {keys} stoppt es ebenfalls",
     "stop": "Stopp"
+  },
+  "dictation": {
+    "opens": "Mikrofon wird geöffnet…",
+    "listens": "Sprich jetzt",
+    "writes": "Schreibe, was du gesagt hast…",
+    "to": "Geschrieben von {host}",
+    "done": "Schreiben",
+    "cancel": "Abbrechen",
+    "close": "Schließen",
+    "copy": "Kopieren",
+    "copied": "Kopiert. Füge es dort ein, wo du es möchtest.",
+    "words": "Was du gesagt hast",
+    "settings": "Wähle einen Sprachdienst",
+    "troubles": {
+      "denied": "Dein System erlaubt Bragnan nicht, das Mikrofon zu verwenden. Erlaube es in den Einstellungen und versuche es erneut.",
+      "no_microphone": "Das Mikrofon konnte nicht geöffnet werden. Möglicherweise wird es von einem anderen Programm verwendet.",
+      "nothing": "Es wurde nichts gehört.",
+      "no_voice": "Deine Spracheinstellungen überlassen die Diktierfunktion einem Browser. Wähle einen Dienst, der schreibt, was du sagst.",
+      "refused": "Dein Bragnan hat die Aufnahme nicht akzeptiert. Versuche es erneut.",
+      "unreachable": "Dein Bragnan antwortet nicht. Überprüfe deine Verbindung und versuche es erneut."
+    }
   }
 }

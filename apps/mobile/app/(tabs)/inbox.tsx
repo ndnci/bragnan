@@ -8,6 +8,7 @@ import { useFocusEffect, useRouter } from "expo-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useFormatter, useTranslations } from "use-intl";
 import { approvalBatches } from "@bragnan/client";
+import { LIVE_REREAD_MS } from "@bragnan/client/changes";
 import { unwrap } from "@bragnan/sdk";
 import { useInboxCount } from "@/board";
 import { useApi, useApp } from "@/state";
@@ -27,9 +28,11 @@ export default function Inbox() {
   const api = useApi();
   const { instance } = useApp();
   const qc = useQueryClient();
+  // Asked from the computer, a question for this phone comes while the screen is already open (`useLive`).
   const approvals = useQuery({
     queryKey: ["inbox", "approvals", instance?.id],
     queryFn: () => unwrap(api.GET("/api/v1/approvals")),
+    refetchInterval: LIVE_REREAD_MS,
   });
   // Settings people asked for, for who may decide (ADR-0140).
   const proposals = useQuery({
@@ -58,7 +61,10 @@ export default function Inbox() {
       shown: a.shown,
       risk: a.risk,
       canRemember: a.can_remember,
+      service: a.service ?? null,
+      question: a.question ?? null,
       reason: a.reason ?? null,
+      reasonDetail: a.reason_detail ?? null,
       batchId: a.batch_id,
       status: a.status,
     }));

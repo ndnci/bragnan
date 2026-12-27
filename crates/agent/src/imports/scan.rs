@@ -54,9 +54,11 @@ pub enum Platform {
     Goose,
     Jan,
     Chatbox,
+    /// One that is not known: its files, its documents and what it calls as the others do.
+    Other,
 }
 
-/// Every one of them.
+/// Every one that is recognised.
 pub const PLATFORMS: [Platform; 24] = [
     Platform::Openclaw,
     Platform::Hermes,
@@ -111,11 +113,15 @@ impl Platform {
             Platform::Goose => "goose",
             Platform::Jan => "jan",
             Platform::Chatbox => "chatbox",
+            Platform::Other => "other",
         }
     }
 
     pub fn parse(s: &str) -> Option<Self> {
-        PLATFORMS.into_iter().find(|p| p.as_str() == s)
+        PLATFORMS
+            .into_iter()
+            .chain([Platform::Other])
+            .find(|p| p.as_str() == s)
     }
 
     /// The folder name under `Imports/` in Files.
@@ -145,6 +151,7 @@ impl Platform {
             Platform::Goose => "Goose",
             Platform::Jan => "Jan",
             Platform::Chatbox => "Chatbox",
+            Platform::Other => "Other assistant",
         }
     }
 }
@@ -513,7 +520,8 @@ fn role(platform: Platform, rel: &str, has_workspace: bool) -> Role {
         | Platform::Zeroclaw
         | Platform::Nullclaw
         | Platform::Picoclaw
-        | Platform::Nanoclaw => {
+        | Platform::Nanoclaw
+        | Platform::Other => {
             let inside = rel.strip_prefix("workspace/").unwrap_or(rel);
             match (rel, inside, name) {
                 ("config.json", ..) => return Role::Secrets(SecretsFormat::Json),
@@ -833,13 +841,28 @@ fn count(format: Format, full: &Path, path: &str) -> Result<ConvFile, String> {
     Ok(out)
 }
 
-/// Reads the unpacked archive in `dir`. `files` are its files' paths, relative to `dir`.
-pub fn scan(dir: &Path, files: &[String]) -> Option<Scan> {
+/// The folder an archive of one folder holds.
+fn unknown(files: &[String]) -> Known {
+    let top = files
+        .first()
+        .and_then(|f| f.split_once('/'))
+        .map(|(d, _)| format!("{d}/"))
+        .filter(|d| files.iter().all(|f| f.starts_with(d.as_str())));
+    Known {
+        platform: Platform::Other,
+        root: top.unwrap_or_default(),
+        formats: BTreeMap::new(),
+    }
+}
+
+/// Reads the unpacked archive in `dir`. `files` are its files' paths, relative to `dir`. `any`: it is of an
+/// assistant even when it is of none that is known.
+pub fn scan(dir: &Path, files: &[String], any: bool) -> Option<Scan> {
     let Known {
         platform,
         root,
         formats,
-    } = detect(dir, files)?;
+    } = detect(dir, files).or_else(|| (any && !files.is_empty()).then(|| unknown(files)))?;
     let has_workspace = files.iter().any(|f| f.starts_with(&format!("{root}workspace/")));
     let mut s = Scan {
         platform,

@@ -105,5 +105,33 @@
   "reminders": {
     "library": "Lever bøkene tilbake på biblioteket",
     "cake": "Spør Sam om kaken"
+  },
+  "tables": {
+    "quotes": "Tilbud for huset",
+    "quotesAbout": "Hvem tilbød hva, og hva jeg bestemte.",
+    "company": "Firma",
+    "state": "Hvor det er",
+    "asked": "Spurt",
+    "received": "Mottatt",
+    "accepted": "Akseptert",
+    "declined": "Avslått",
+    "work": "Arbeid",
+    "roof": "Tak",
+    "gutters": "Takrenner",
+    "terrace": "Terrasse",
+    "price": "Pris",
+    "deposit": "Forskudd på 30 %",
+    "visit": "Besøk",
+    "insured": "Forsikret",
+    "email": "E-post",
+    "waiting": "Venter på svar",
+    "books": "Bøker å lese",
+    "title": "Tittel",
+    "pages": "Sider",
+    "read": "Lest",
+    "before": "Å lese før",
+    "novel": "En kort roman ved havet",
+    "essay": "Et essay om å gå",
+    "letters": "Brevene Nora foreslo"
   }
 }

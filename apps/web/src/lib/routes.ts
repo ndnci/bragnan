@@ -14,6 +14,7 @@ export const PANELS = [
   "memory",
   "vault",
   "tasks",
+  "tables",
   "calendar",
   "automations",
   "stats",
@@ -32,7 +33,7 @@ export type MemoryTab = "memories" | "topics" | "documents" | "knowledge" | "gra
  * the assistant. */
 export type RequestsPage = "table" | "cards" | "canvas" | "search" | "find";
 export type FilesView = "all" | "favorites" | "trash" | "sorting";
-export type TasksView = "list" | "board" | "calendar";
+export type TasksView = "list" | "board" | "calendar" | "goals";
 export type CalendarView = "day" | "week" | "month";
 export type AppsFilter = "all" | "installed" | "updates";
 export type VaultView = "transfer" | "sources" | "payments";
@@ -48,6 +49,12 @@ export interface HomeRoute {
   answer?: true;
   /** The window of its helpers is open: on all of them (true) or on one (its id). */
   helpers?: true | string;
+  /** The answers of several models to its message are side by side. */
+  compare?: true;
+  /** Two people talk, each in their language (ADR-0201). */
+  interpreter?: true;
+  /** Bragnan is talked with in real time (ADR-0203). */
+  talk?: true;
   /** The inbox is open: on its list (true) or on a subject (its id). */
   inbox?: true | string;
 }
@@ -70,15 +77,18 @@ export type PanelRoute =
   | { panel: "vault"; view?: VaultView; item?: string }
   /** `list`: one of the person's lists (its id), or `inbox` for the tasks in no list. */
   | { panel: "tasks"; view?: TasksView; list?: string; task?: string }
+  /** A table, in one of its views; `row`: the row that is open. */
+  | { panel: "tables"; table?: string; view?: string; row?: string }
   /** Without a view, the one that fits the screen; without a date, today. */
   | { panel: "calendar"; view?: CalendarView; date?: string }
-  | { panel: "automations"; automation?: string }
+  /** `ask`: the window that asks Bragnan to repair or change it (ADR-0187). */
+  | { panel: "automations"; automation?: string; ask?: true }
   | { panel: "stats" }
   | { panel: "health" }
   /** `open`: the app's own page, not its card. */
   | { panel: "apps"; filter?: AppsFilter; app?: string; open?: true; draft?: string }
-  /** `view`: what Bragnan learned, or the catalog, where `entry` is the skill whose page is open. */
-  | { panel: "skills"; skill?: string; view?: "learned" | "catalog"; entry?: string }
+  /** `view`: what Bragnan learned, the packs or the catalog, where `entry` is the one whose page is open. */
+  | { panel: "skills"; skill?: string; view?: "learned" | "packs" | "catalog"; entry?: string }
   | SectionRoute;
 /**
  * `entry`: what is open in a view of a section (a small model taught a task, ADR-0114). `list`: the space
@@ -106,11 +116,23 @@ const DATE = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
 const PARAMS: Record<string, (value: string) => boolean> = {
   id: (v) => ID.test(v),
   helper: (v) => ID.test(v),
+  view: (v) => ID.test(v),
+  row: (v) => ID.test(v),
   app: (v) => v.length <= 200 && APP_ID.test(v),
+  word: (v) => /^[a-z0-9-]{1,64}$/.test(v),
   date: (v) => DATE.test(v) && !Number.isNaN(Date.parse(`${v}T00:00:00Z`)),
 };
 
-type Params = { id: string; helper: string; app: string; date: string; trail: string[] };
+type Params = {
+  id: string;
+  helper: string;
+  view: string;
+  row: string;
+  app: string;
+  word: string;
+  date: string;
+  trail: string[];
+};
 type Entry = { path: string; read: (p: Params, query: URLSearchParams) => Route };
 
 /** A section's name in an address: `githubApp` → `github-app`. */
@@ -127,6 +149,7 @@ export function firstSection(panel: SectionsPanelId): string {
 const SECTION_VIEWS: Record<string, readonly string[]> = {
   general: ["layouts", "layouts-phone"],
   import: ["ssh", "conversations"],
+  updates: ["versions"],
 };
 
 function tasksList(query: URLSearchParams): { list?: string } {
@@ -139,11 +162,14 @@ const ENTRIES: Entry[] = [
   { path: "/requests/{id}", read: ({ id }) => ({ panel: null, request: id }) },
   { path: "/requests/{id}/details", read: ({ id }) => ({ panel: null, request: id, details: true }) },
   { path: "/requests/{id}/answer", read: ({ id }) => ({ panel: null, request: id, answer: true }) },
+  { path: "/requests/{id}/compare", read: ({ id }) => ({ panel: null, request: id, compare: true }) },
   { path: "/requests/{id}/helpers", read: ({ id }) => ({ panel: null, request: id, helpers: true }) },
   {
     path: "/requests/{id}/helpers/{helper}",
     read: ({ id, helper }) => ({ panel: null, request: id, helpers: helper }),
   },
+  { path: "/interpreter", read: () => ({ panel: null, interpreter: true }) },
+  { path: "/talk", read: () => ({ panel: null, talk: true }) },
   { path: "/requests", read: () => ({ panel: "requests" }) },
   ...(["table", "cards", "canvas", "search", "find"] as const).map((view): Entry => ({
     path: `/requests/${view}`,
@@ -191,7 +217,12 @@ const ENTRIES: Entry[] = [
     path: `/tasks/${view}`,
     read: (_, q) => ({ panel: "tasks", view, ...tasksList(q) }),
   })),
+  { path: "/tasks/goals", read: () => ({ panel: "tasks", view: "goals" }) },
   { path: "/tasks/{id}", read: ({ id }) => ({ panel: "tasks", task: id }) },
+  { path: "/tables", read: () => ({ panel: "tables" }) },
+  { path: "/tables/{id}", read: ({ id }) => ({ panel: "tables", table: id }) },
+  { path: "/tables/{id}/views/{view}", read: ({ id, view }) => ({ panel: "tables", table: id, view }) },
+  { path: "/tables/{id}/rows/{row}", read: ({ id, row }) => ({ panel: "tables", table: id, row }) },
 
   { path: "/calendar", read: () => ({ panel: "calendar" }) },
   ...(["day", "week", "month"] as const).flatMap((view): Entry[] => [
@@ -201,6 +232,7 @@ const ENTRIES: Entry[] = [
 
   { path: "/automations", read: () => ({ panel: "automations" }) },
   { path: "/automations/{id}", read: ({ id }) => ({ panel: "automations", automation: id }) },
+  { path: "/automations/{id}/ask", read: ({ id }) => ({ panel: "automations", automation: id, ask: true }) },
   { path: "/stats", read: () => ({ panel: "stats" }) },
 
   { path: "/apps", read: () => ({ panel: "apps" }) },
@@ -214,6 +246,8 @@ const ENTRIES: Entry[] = [
 
   { path: "/skills", read: () => ({ panel: "skills" }) },
   { path: "/skills/learned", read: () => ({ panel: "skills", view: "learned" }) },
+  { path: "/skills/packs", read: () => ({ panel: "skills", view: "packs" }) },
+  { path: "/skills/packs/{word}", read: ({ word }) => ({ panel: "skills", view: "packs", entry: word }) },
   { path: "/skills/catalog", read: () => ({ panel: "skills", view: "catalog" }) },
   { path: "/skills/catalog/{app}", read: ({ app }) => ({ panel: "skills", view: "catalog", entry: app }) },
   { path: "/skills/{id}", read: ({ id }) => ({ panel: "skills", skill: id }) },
@@ -253,8 +287,16 @@ const ENTRIES: Entry[] = [
 ];
 
 /** The pages outside the presence screen: signing in, a new instance, an invitation, importing, a desktop app, an
- *  answer somebody shared. */
-export const PAGES = ["/login", "/setup", "/invite", "/import", "/connect", "/shared"] as const;
+ *  answer somebody shared, an app somebody put on the web. */
+export const PAGES = [
+  "/login",
+  "/setup",
+  "/invite",
+  "/import",
+  "/connect",
+  "/shared",
+  "/p/{address}",
+] as const;
 
 /** Every path of the app, as `contracts/app-routes.json` lists them. */
 export const PATHS: readonly string[] = ENTRIES.map((e) => e.path);
@@ -277,7 +319,7 @@ function decodePart(part: string): string | null {
 
 function match(pattern: string, parts: readonly string[]): Params | null {
   const wanted = pattern.split("/").filter(Boolean);
-  const params: Params = { id: "", helper: "", app: "", date: "", trail: [] };
+  const params: Params = { id: "", helper: "", view: "", row: "", app: "", word: "", date: "", trail: [] };
   for (const [i, want] of wanted.entries()) {
     if (want === "{trail...}") {
       const rest = parts.slice(i).map(decodePart);
@@ -287,7 +329,8 @@ function match(pattern: string, parts: readonly string[]): Params | null {
     }
     const part = parts[i];
     if (part === undefined) return null;
-    const name = /^\{(id|helper|app|date)\}$/.exec(want)?.[1] as Exclude<keyof Params, "trail"> | undefined;
+    const name = /^\{(id|helper|view|row|app|word|date)\}$/.exec(want)?.[1] as
+      Exclude<keyof Params, "trail"> | undefined;
     if (!name) {
       if (part !== want) return null;
     } else {
@@ -325,9 +368,12 @@ export function pathOf(route: Route): string {
   switch (route.panel) {
     case null:
       if (route.inbox) return join("inbox", route.inbox === true ? undefined : route.inbox);
+      if (route.interpreter) return "/interpreter";
+      if (route.talk) return "/talk";
       if (!route.request) return "/";
       if (route.helpers)
         return join("requests", route.request, "helpers", route.helpers !== true && route.helpers);
+      if (route.compare) return join("requests", route.request, "compare");
       return join("requests", route.request, route.details ? "details" : route.answer && "answer");
     case "requests":
       return join("requests", route.view);
@@ -347,10 +393,14 @@ export function pathOf(route: Route): string {
       const path = join("tasks", route.view === "list" ? undefined : route.view);
       return route.list ? `${path}?list=${route.list}` : path;
     }
+    case "tables":
+      if (!route.table) return "/tables";
+      if (route.row) return join("tables", route.table, "rows", route.row);
+      return join("tables", route.table, route.view && "views", route.view);
     case "calendar":
       return route.view ? join("calendar", route.view, route.date) : "/calendar";
     case "automations":
-      return join("automations", route.automation);
+      return join("automations", route.automation, route.automation && route.ask && "ask");
     case "apps":
       if (route.draft) return join("apps", "drafts", route.draft);
       if (route.app) return join("apps", route.app, route.open && "open");

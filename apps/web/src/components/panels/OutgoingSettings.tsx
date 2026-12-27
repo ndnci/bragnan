@@ -6,6 +6,7 @@ import { ApiError } from "@bragnan/sdk";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { confirmAction } from "@/components/Confirm";
+import { Notice } from "@/components/Notice";
 import { findProvider } from "@/lib/mailProviders";
 import {
   useOutgoingEmail,
@@ -116,11 +117,11 @@ function Account({ account: a, onEdit }: { account: OutgoingEmailAccount; onEdit
         </div>
       </div>
       {result && !test.isPending && (
-        <p role="status" className={`m-0 text-[13px] ${result.sent ? "text-ok" : "text-danger"}`}>
+        <Notice role="status" tone={result.sent ? "ok" : "danger"}>
           {result.sent
             ? t("sent", { address: result.address })
             : t("notSent", { reason: why(result.reason ?? "") })}
-        </p>
+        </Notice>
       )}
     </div>
   );
@@ -275,11 +276,7 @@ function Fields({ account, onClose }: { account: OutgoingEmailAccount | null; on
           onChange={(e) => setPassword(e.currentTarget.value)}
         />
       </div>
-      {errs.server && (
-        <p role="alert" className="m-0 text-[13px] text-danger">
-          {errs.server}
-        </p>
-      )}
+      {errs.server && <Notice role="alert">{errs.server}</Notice>}
       <FormActions onCancel={onClose}>
         <SubmitButton disabled={missing} loading={save.isPending}>
           {t("save")}

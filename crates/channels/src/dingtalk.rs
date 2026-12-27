@@ -20,7 +20,7 @@ use tokio::time::Instant;
 
 use crate::channel::{About, Channel, ChatChannel, Fut};
 use crate::socket::{self, Read};
-use crate::{Api, Inbound, Kind, Outgoing, unavailable};
+use crate::{Api, Attached, Inbound, Kind, Outgoing, unavailable};
 
 pub static ABOUT: About = About {
     id: "dingtalk",
@@ -32,6 +32,9 @@ pub static ABOUT: About = About {
     link: "link {code}",
     stop: "unlink",
     slash: "",
+    files: true,
+    groups: false,
+    topics: "",
     window_hours: None,
     // Each message sent counts against the organization's monthly calls.
     batches: true,
@@ -115,9 +118,19 @@ pub fn parse(frame: &Value) -> Option<Inbound> {
                 .collect(),
             text: text.trim().to_owned(),
         },
+        // DingTalk writes down by itself what is said in a voice message.
+        (Some(t @ ("picture" | "audio" | "video" | "file")), _) => {
+            let written = m["content"]["recognition"].as_str().unwrap_or_default();
+            let file = Attached::new(m["content"]["downloadCode"].as_str())
+                .filter(|_| written.is_empty())
+                .map(|f| f.named(m["content"]["fileName"].as_str()).spoken(t == "audio"));
+            let name = m["senderNick"].as_str().unwrap_or_default();
+            Kind::said(name, written, file.into_iter().collect())
+        }
         _ => Kind::Other,
     };
     Some(Inbound {
+        at: crate::At::default(),
         update_id: id.to_owned(),
         from: from.to_owned(),
         lang: None,
@@ -306,6 +319,23 @@ impl ChatChannel for Dingtalk {
         })
     }
 
+    fn fetch<'a>(
+        &'a self,
+        _from: &'a str,
+        file: &'a Attached,
+        max: usize,
+    ) -> Fut<'a, Result<Vec<u8>, Error>> {
+        Box::pin(async move {
+            let body = json!({ "downloadCode": file.id, "robotCode": self.robot_code });
+            let token = self.token(false).await?;
+            let v = self
+                .post("/v1.0/robot/messageFiles/download", Some(&token), &body)
+                .await?;
+            let url = v["downloadUrl"].as_str().ok_or_else(|| unavailable("DingTalk"))?;
+            crate::media::at_address(url, self.api.policy(), "DingTalk", max).await
+        })
+    }
+
     fn check(&self) -> Fut<'_, Result<(), Error>> {
         Box::pin(async { self.token(true).await.map(|_| ()) })
     }
@@ -342,6 +372,7 @@ mod tests {
         assert_eq!(
             parse(&robot("1")),
             Some(Inbound {
+                at: crate::At::default(),
                 update_id: "msgL1".into(),
                 from: "manager4321".into(),
                 lang: None,

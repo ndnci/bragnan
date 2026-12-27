@@ -1,7 +1,11 @@
 //! The board (ADR-0094): one card per topic for the requests worth keeping in sight, kept up to
 //! date as they go on.
 
-use std::{collections::HashMap, convert::Infallible, time::Duration};
+use std::{
+    collections::{BTreeMap, BTreeSet, HashMap, HashSet},
+    convert::Infallible,
+    time::Duration,
+};
 
 use axum::{
     Json,
@@ -14,7 +18,7 @@ use axum::{
 };
 use bragnan_agent::{
     board::{self, Card, Part},
-    hub::HubMessage,
+    hub::{Change, HubMessage, Whose},
     runs,
 };
 use bragnan_core::error::{Error, ErrorKind};
@@ -36,6 +40,8 @@ use crate::{
 
 /// Changes that follow each other within this time are told at once.
 const TOGETHER: Duration = Duration::from_millis(250);
+/// Between two `changed` events: a table filled row after row is not read again for each of them.
+const APART: Duration = Duration::from_secs(1);
 /// Cards also change with time alone (one that ended leaves): read again this often.
 const REREAD: Duration = Duration::from_secs(30);
 /// The stream ends after this long; the browser asks for another one, signed in or not.
@@ -78,7 +84,7 @@ pub struct CardDto {
     pub plan: Option<serde_json::Value>,
     /// Its actions, the last 40.
     pub steps: Vec<CardStepDto>,
-    /// How many requests the topic holds.
+    /// How many requests the topic holds. The versions of one message count once.
     pub requests: i64,
     #[schema(format = DateTime)]
     pub created_at: String,
@@ -190,37 +196,70 @@ async fn is_mine(state: &AppState, scope: Scope, run: Uuid) -> Result<bool, Erro
     }
 }
 
-/// Server-Sent Events: a `board` event with every card, at first and each time one changes. The
-/// stream ends after ten minutes: connect again to go on.
+/// What changed for the person since the last time it was told, one name for each thing.
+#[derive(Default)]
+struct Changes(BTreeMap<String, BTreeSet<Uuid>>);
+
+impl Changes {
+    fn add(&mut self, c: Change) {
+        self.0.entry(c.kind).or_default().extend(c.id);
+    }
+
+    fn all(&mut self) {
+        self.0.insert("all".into(), BTreeSet::new());
+    }
+
+    /// `{"inbox": [], "tables": ["<id>"]}`: no id when it is about all of its kind.
+    fn told(&mut self) -> String {
+        serde_json::to_string(&std::mem::take(&mut self.0)).unwrap_or_default()
+    }
+}
+
+/// The spaces whose changes the person hears of.
+async fn spaces(state: &AppState, scope: Scope) -> Result<HashSet<Uuid>, Error> {
+    let mut tx = state.db.scoped(scope).await?;
+    board::spaces(&mut tx).await
+}
+
+/// Server-Sent Events: a `board` event with every card, at first and each time one changes, and a
+/// `changed` event that names what else changed for the person, without its content: `inbox`, `automations`,
+/// `computers`, `people`, `tables` with the ids of the tables, or `all` when some may have been missed.
+/// The stream ends after ten minutes: connect again to go on, and read again what is on screen.
 #[utoipa::path(get, operation_id = "streamRequestCards", path = "/api/v1/runs/board/stream", tag = "runs",
-    responses((status = 200, description = "text/event-stream of the cards", content_type = "text/event-stream")))]
+    responses((status = 200, description = "text/event-stream of the cards and of what changed", content_type = "text/event-stream")))]
 pub async fn stream(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResult<impl IntoResponse> {
     let scope = ctx.scope();
     // Subscribe before the first read so nothing committed in between is missed.
     let mut rx = state.hub.subscribe();
+    let mut inside = spaces(&state, scope).await?;
     let end = Instant::now() + LASTS;
     let stream = async_stream::stream! {
         let mut told = String::new();
         let mut known: HashMap<Uuid, bool> = HashMap::new();
+        let mut changes = Changes::default();
+        // When what changed is told, and the soonest it can be.
+        let mut tell: Option<Instant> = None;
+        let mut quiet = Instant::now();
+        let mut reread = Instant::now();
         'outer: while Instant::now() < end {
-            let cards = match read(&state, scope, Part::FIRST).await {
-                Ok(cards) => cards,
-                Err(e) => {
-                    tracing::warn!(error = %e.message, "reading the request cards failed; ending stream");
-                    break;
+            if Instant::now() >= reread {
+                let cards = match read(&state, scope, Part::FIRST).await {
+                    Ok(cards) => cards,
+                    Err(e) => {
+                        tracing::warn!(error = %e.message, "reading the request cards failed; ending stream");
+                        break;
+                    }
+                };
+                let now = serde_json::to_string(&cards).unwrap_or_default();
+                if now != told {
+                    yield Ok::<Event, Infallible>(Event::default().event("board").data(&now));
+                    told = now;
                 }
-            };
-            let now = serde_json::to_string(&cards).unwrap_or_default();
-            if now != told {
-                yield Ok::<Event, Infallible>(Event::default().event("board").data(&now));
-                told = now;
+                reread = Instant::now() + REREAD;
             }
-            let mut until = (Instant::now() + REREAD).min(end);
-            let mut changed = false;
             loop {
+                let until = tell.map_or(reread, |at| reread.min(at)).min(end);
                 match tokio::time::timeout_at(until, rx.recv()).await {
-                    // Already about to read again: the rest of the burst is waited for, not looked at.
-                    Ok(Ok(_)) if changed => {}
                     Ok(Ok(HubMessage::Event { run_id, .. })) => {
                         let mine = match known.get(&run_id) {
                             Some(mine) => *mine,
@@ -236,18 +275,45 @@ pub async fn stream(State(state): State<AppState>, Authed(ctx): Authed) -> ApiRe
                             },
                         };
                         if mine {
-                            changed = true;
-                            until = (Instant::now() + TOGETHER).min(end);
+                            reread = reread.min(Instant::now() + TOGETHER);
                         }
                     }
-                    Ok(Ok(HubMessage::Resync)) | Ok(Err(RecvError::Lagged(_))) => {
-                        changed = true;
-                        until = (Instant::now() + TOGETHER).min(end);
+                    Ok(Ok(HubMessage::Changed(change))) => {
+                        let mine = match change.whose {
+                            Whose::Person(person) => person == scope.user_id,
+                            Whose::Space(space) => inside.contains(&space),
+                        };
+                        if !mine {
+                            continue;
+                        }
+                        if change.kind == "people" {
+                            match spaces(&state, scope).await {
+                                Ok(now) => inside = now,
+                                Err(_) => break 'outer,
+                            }
+                        }
+                        changes.add(change);
+                        tell.get_or_insert(quiet.max(Instant::now() + TOGETHER));
                     }
-                    Ok(Ok(HubMessage::Delta { .. } | HubMessage::Computer(_))) => {}
+                    // Something may have been missed: all of it is read again.
+                    Ok(Ok(HubMessage::Resync)) | Ok(Err(RecvError::Lagged(_))) => {
+                        match spaces(&state, scope).await {
+                            Ok(now) => inside = now,
+                            Err(_) => break 'outer,
+                        }
+                        changes.all();
+                        reread = reread.min(Instant::now() + TOGETHER);
+                        tell.get_or_insert(quiet.max(Instant::now() + TOGETHER));
+                    }
                     Ok(Err(RecvError::Closed)) => break 'outer,
+                    Ok(Ok(HubMessage::Delta { .. } | HubMessage::Computer(_))) => {}
                     Err(_) => break,
                 }
+            }
+            if tell.is_some_and(|at| Instant::now() >= at) {
+                yield Ok::<Event, Infallible>(Event::default().event("changed").data(changes.told()));
+                quiet = Instant::now() + APART;
+                tell = None;
             }
         }
     };
@@ -302,6 +368,9 @@ pub struct TopicRequest {
     pub status: String,
     #[schema(format = DateTime)]
     pub created_at: String,
+    /// When its message was asked in several wordings (ADR-0199), the request of each, this one among them, the first
+    /// one first. Empty otherwise. The other requests listed are those of the version the topic is at.
+    pub versions: Vec<Uuid>,
 }
 
 #[derive(Serialize, ToSchema)]
@@ -347,6 +416,7 @@ pub async fn topic(
                 question: r.question,
                 status: r.status,
                 created_at: rfc3339(r.created_at),
+                versions: r.versions,
             })
             .collect(),
     }))

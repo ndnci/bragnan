@@ -4,6 +4,7 @@ import { Anchor, Button, Progress, SegmentedControl, Switch } from "@mantine/cor
 import type { Schemas } from "@bragnan/sdk";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
+import { Notice } from "@/components/Notice";
 import { useCan } from "@/lib/access";
 import {
   useCancelEmbeddingModel,
@@ -27,6 +28,7 @@ import {
   removeBlocked,
 } from "@/lib/embeddingModels";
 import { fieldErrors } from "@/lib/errors";
+import { useSure } from "@/lib/useSure";
 import { ProviderMark } from "../ProviderMark";
 import { DisabledReason, InfoBadge, SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
@@ -149,9 +151,9 @@ function SearchState({ s }: { s: Settings }) {
         )}
       </div>
       {!model && problem && problem !== "off" && (
-        <p className="m-0 text-xs text-warn" role="status">
+        <Notice tone="warn" role="status">
           {t.has(`problems.${problem}`) ? t(`problems.${problem}`) : s.state.reason}
-        </p>
+        </Notice>
       )}
       {model && reindexing(s) && (
         <div className="flex flex-col gap-1">
@@ -178,9 +180,9 @@ function LocalModels({ s }: { s: Settings }) {
     <div className="flex flex-col gap-3">
       <p className="m-0 text-xs text-muted">{t("localIntro")}</p>
       {engine !== "ready" && (
-        <p className="m-0 text-xs text-warn" role="status" data-testid="embeddings-engine">
+        <Notice tone="warn" role="status" data-testid="embeddings-engine">
           {t(`engine.${engine === "build" || engine === "library" ? engine : "worker"}`)}
-        </p>
+        </Notice>
       )}
       {machine && (
         <p className="m-0 text-xs text-muted" data-testid="embeddings-machine">
@@ -208,6 +210,7 @@ function ModelRow({ s, model }: { s: Settings; model: Model }) {
   const fail = useFail();
   const notify = useNotify();
   const install = useInstallEmbeddingModel();
+  const sure = useSure();
   const cancel = useCancelEmbeddingModel();
   const remove = useRemoveEmbeddingModel();
   const save = useSetEmbeddingSettings();
@@ -311,7 +314,9 @@ function ModelRow({ s, model }: { s: Settings; model: Model }) {
               size="compact-sm"
               variant="default"
               loading={cancel.isPending}
-              onClick={() => cancel.mutate(model.id, { onError: fail })}
+              onClick={() =>
+                void sure("download", { name: model.name }, () => cancel.mutate(model.id, { onError: fail }))
+              }
             >
               {t("cancel")}
             </Button>
@@ -336,9 +341,9 @@ function ModelRow({ s, model }: { s: Settings; model: Model }) {
         </div>
       )}
       {model.state === "failed" && (
-        <p className="m-0 text-xs text-red-500" role="alert">
+        <Notice role="alert">
           {t(`failed.${model.error && t.has(`failed.${model.error}`) ? model.error : "other"}`)}
-        </p>
+        </Notice>
       )}
       {!installed && model.assessment && model.assessment.reasons.length > 0 && (
         <p className="m-0 text-xs text-muted">
@@ -377,9 +382,9 @@ function ModelRow({ s, model }: { s: Settings; model: Model }) {
             {s.local.takes_next ? t("installThenUsed") : t("installThenChoose")}
           </p>
           {rating === "not_recommended" && (
-            <p className="m-0 text-xs text-warn" role="alert">
+            <Notice tone="warn" role="alert">
               {t("notRecommendedWarning")}
-            </p>
+            </Notice>
           )}
           <FormActions onCancel={close}>
             <Button

@@ -65,6 +65,28 @@ In **Connections and options**:
 | Start with the computer | Without a window |
 | Stay by the clock when the window is closed | Turned off, closing the window stops the app |
 | Shortcut to talk to Bragnan | The window comes to the front, ready to write or to talk. On Linux with Wayland, your system asks you to accept the keys and lets you change them in its settings |
+| Shortcut to dictate in any program | See below. None until you choose one |
+| Shortcut to ask about what is selected | See below. None until you choose one |
+
+## Dictate in any program
+
+Choose a **Shortcut to dictate in any program** in **Connections and options**. Then, wherever your cursor is:
+
+- **hold the keys, speak, and let go**; or
+- **press them once, speak, and press them again**, for something longer.
+
+A band at the bottom of the screen says **Speak now** once the microphone is open, and shows how loud it hears you. **Cancel** throws everything away.
+
+What you said is written by the voice service of **My Bragnan → Voice**, on the Bragnan you opened last. If you left dictation to your browser there, choose a service
+first: an app has no browser to ask. The sound is not kept.
+
+On Windows, and on Linux with X11, the words are typed where your cursor is, on one line: Bragnan never presses Enter for you. On macOS and on Linux with Wayland,
+the system lets no app type in another one: the band shows the words, with a button to copy them.
+
+## Ask about what is selected
+
+Choose a **Shortcut to ask about what is selected**. Select a text in any program, press the keys: your Bragnan opens with it in the message box. Write your question under it, or remove it. Nothing is
+sent before you send it. This works on Windows, and on Linux with X11; elsewhere, copy the text and paste it in the message box.
 
 ## Update it
 
@@ -103,8 +125,9 @@ Without the app, `sudo apt remove bragnan` (or `sudo dnf remove bragnan`) remove
 ## What it can do on your computer
 
 The page of your Bragnan has no access to your computer: it can open no file, start no program and read no
-setting, exactly as in a browser. Your assistant works on it only if you turn that on in the app, under **This
-computer**, in the folders and with the programs you choose there: see [your computer](computers.md).
+setting, exactly as in a browser. What you select in another program is given to it only when you press the keys you chose for that. Your assistant works on it only if you turn that on in the app, under **This
+computer**, in the folders and with the programs you choose there: see [your computer](computers.md). It can also give work to a
+[coding agent](coding-agents.md) that you installed.
 
 The app itself keeps its keys in a folder only you can read, talks to the Bragnan you connected and to no other
 server, except GitHub when you press **Update now**.

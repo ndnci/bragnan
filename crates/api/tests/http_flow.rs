@@ -157,7 +157,7 @@ async fn full_web_and_mobile_flow() {
     assert_eq!(b["user"]["theme"], "dark");
     assert_eq!(
         b["user"]["preferences"],
-        json!({ "steps_open": false, "cards_open": true, "cards_hours": 0, "cards_private": true, "hologram": true, "layout": "instance", "layout_phone": "same", "sphere": "layout", "learning": "instance", "topics": "instance", "corrections": true, "corrections_topics": true, "corrections_files": true, "corrections_tasks": true, "corrections_approvals": true, "corrections_notifications": true, "corrections_drafts": true, "header": [] })
+        json!({ "steps_open": false, "cards_open": true, "cards_hours": 0, "cards_private": true, "hologram": true, "layout": "instance", "layout_phone": "same", "sphere": "layout", "learning": "instance", "topics": "instance", "corrections": true, "corrections_topics": true, "corrections_files": true, "corrections_tasks": true, "corrections_approvals": true, "corrections_notifications": true, "corrections_drafts": true, "corrections_limits": true, "go_on_alone": 0, "tasks_alone": true, "urgent": "all", "together": true, "memory_tidy": "propose", "automation_care": true, "second_opinion": "free", "hide_personal": false, "hidden_words": [], "header": [] })
     );
 
     // The two names, and the whole one from a client that does not know them (ADR-0120).
@@ -275,7 +275,7 @@ async fn full_web_and_mobile_flow() {
         if status == StatusCode::OK {
             assert_eq!(
                 b["user"]["preferences"],
-                json!({ "steps_open": false, "cards_open": false, "cards_hours": 72, "cards_private": true, "hologram": true, "layout": "instance", "layout_phone": "same", "sphere": "layout", "learning": "instance", "topics": "instance", "corrections": true, "corrections_topics": true, "corrections_files": true, "corrections_tasks": true, "corrections_approvals": true, "corrections_notifications": true, "corrections_drafts": true, "header": [] })
+                json!({ "steps_open": false, "cards_open": false, "cards_hours": 72, "cards_private": true, "hologram": true, "layout": "instance", "layout_phone": "same", "sphere": "layout", "learning": "instance", "topics": "instance", "corrections": true, "corrections_topics": true, "corrections_files": true, "corrections_tasks": true, "corrections_approvals": true, "corrections_notifications": true, "corrections_drafts": true, "corrections_limits": true, "go_on_alone": 0, "tasks_alone": true, "urgent": "all", "together": true, "memory_tidy": "propose", "automation_care": true, "second_opinion": "free", "hide_personal": false, "hidden_words": [], "header": [] })
             );
         } else {
             assert_eq!(b["fields"][0]["field"], "cards_hours", "{b}");
@@ -1541,6 +1541,27 @@ async fn automations_crud_preview_and_signed_webhooks() {
     let (_, _, all) = call(&app, get("/api/v1/automations")).await;
     assert_eq!(all.as_array().unwrap().len(), 1);
 
+    // A change asked for from its screen is a request like any other (ADR-0187).
+    let ask = |id: &str, text: &str| {
+        send(
+            "POST",
+            &format!("/api/v1/automations/{id}/ask"),
+            json!({ "text": text }),
+        )
+    };
+    let (s, _, asked) = call(&app, ask(&id, "On Tuesdays rather")).await;
+    assert_eq!(s, StatusCode::CREATED, "{asked}");
+    assert_eq!(asked["message"]["content"], "On Tuesdays rather");
+    assert_eq!(asked["run"]["status"], "queued");
+    let (s, _, _) = call(&app, ask(&id, "  ")).await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY);
+    let (s, _, _) = call(&app, ask("01a2b1dc-0000-7000-8000-000000000000", "Repair it")).await;
+    assert_eq!(s, StatusCode::NOT_FOUND);
+    // There is no program to compare the next ones with.
+    let path = format!("/api/v1/automations/{id}/script/always");
+    let (s, _, _) = call(&app, send("PUT", &path, json!({ "always": true }))).await;
+    assert_eq!(s, StatusCode::CONFLICT);
+
     let mut renamed = weekly.clone();
     renamed["name"] = json!("Monday review");
     let (s, _, a) = call(&app, send("PUT", &format!("/api/v1/automations/{id}"), renamed)).await;
@@ -1783,6 +1804,62 @@ async fn automation_programs_wait_for_approval_and_change_schedule() {
     let unknown = uuid::Uuid::now_v7();
     let (s, _, _) = call(&app, get(&format!("/api/v1/automations/{unknown}/script"))).await;
     assert_eq!(s, StatusCode::NOT_FOUND);
+}
+
+#[tokio::test]
+async fn a_proposed_change_of_an_automation_waits_for_an_answer() {
+    let (app, db) = app().await;
+    let (cookie, csrf) = signed_in(&app, &db).await;
+    let send = |uri: &str, body: Value| {
+        json_req("POST", uri, body.clone())
+            .header(header::COOKIE, &cookie)
+            .header("x-csrf-token", &csrf)
+            .body(Body::from(body.to_string()))
+            .unwrap()
+    };
+    let new = json!({
+        "name": "Price of the bike", "trigger": "schedule", "schedule_kind": "cron", "schedule": "0 * * * *",
+        "action": "agent_run", "action_config": { "prompt": "What does the bike cost?" }
+    });
+    let (s, _, a) = call(&app, send("/api/v1/automations", new)).await;
+    assert_eq!(s, StatusCode::CREATED, "{a}");
+    assert_eq!((&a["proposal"], &a["gave_up"]), (&Value::Null, &json!(false)));
+    let (tenant_id, user_id): (uuid::Uuid, uuid::Uuid) =
+        bragnan_db::sqlx::query_as("SELECT tenant_id, id FROM users WHERE email = 'ada@example.test'")
+            .fetch_one(db.system())
+            .await
+            .unwrap();
+    let mut tx = db.scoped(bragnan_db::Scope { tenant_id, user_id }).await.unwrap();
+    let id = uuid::Uuid::parse_str(a["id"].as_str().unwrap()).unwrap();
+    let now = time::OffsetDateTime::now_utc();
+    let kept = bragnan_automations::get(&mut tx, id).await.unwrap();
+    let change = bragnan_automations::care::Change {
+        only_new: Some(true),
+        ..Default::default()
+    };
+    let why = Some("It says the same each day.");
+    let made = bragnan_automations::care::propose(&mut tx, &kept, "better", why, &change, now).await;
+    assert!(made.unwrap());
+    tx.commit().await.unwrap();
+
+    let list = Request::get("/api/v1/automations")
+        .header(header::COOKIE, &cookie)
+        .body(Body::empty())
+        .unwrap();
+    let (_, _, all) = call(&app, list).await;
+    let p = &all[0]["proposal"];
+    assert_eq!((&p["why"], &p["reason"]), (&json!("better"), &json!(why)));
+    assert_eq!(
+        (&p["before"], &p["after"]),
+        (&json!({ "only_new": false }), &json!({ "only_new": true }))
+    );
+    let answer = format!("/api/v1/automations/{id}/proposals/{}", p["id"].as_str().unwrap());
+    let (s, _, a) = call(&app, send(&answer, json!({ "accept": true }))).await;
+    assert_eq!(s, StatusCode::OK, "{a}");
+    assert_eq!(a["action_config"]["only_new"], json!(true));
+    assert_eq!(a["proposal"], Value::Null);
+    let (s, _, _) = call(&app, send(&answer, json!({ "accept": true }))).await;
+    assert_eq!(s, StatusCode::CONFLICT, "answered once");
 }
 
 #[tokio::test]
@@ -3289,6 +3366,11 @@ async fn subjects_and_reminders_belong_to_their_person() {
 
 /// The cards told by the next event of their stream.
 async fn next_board(body: &mut Body) -> Vec<Value> {
+    next_event(body, "board").await
+}
+
+/// The next event of this kind of the stream of the cards.
+async fn next_event<T: serde::de::DeserializeOwned>(body: &mut Body, kind: &str) -> T {
     let read = async {
         let mut text = String::new();
         while let Some(frame) = body.frame().await {
@@ -3300,7 +3382,11 @@ async fn next_board(body: &mut Body) -> Vec<Value> {
                 .find_map(|l| l.strip_prefix("data:"))
                 .filter(|_| text.ends_with("\n\n"))
             {
-                assert!(text.contains("event: board"), "{text}");
+                // Another kind, or a line that only keeps the connection open.
+                if !text.contains(&format!("event: {kind}\n")) {
+                    text.clear();
+                    continue;
+                }
                 return serde_json::from_str(data.trim()).unwrap();
             }
         }
@@ -3309,6 +3395,68 @@ async fn next_board(body: &mut Body) -> Vec<Value> {
     tokio::time::timeout(std::time::Duration::from_secs(10), read)
         .await
         .expect("the cards in time")
+}
+
+#[tokio::test]
+async fn what_changed_is_told_to_whom_it_concerns_and_to_nobody_else() {
+    let (app, db) = app().await;
+    let (cookie, _) = signed_in(&app, &db).await;
+    let mut stream = app
+        .clone()
+        .oneshot(
+            Request::get("/api/v1/runs/board/stream")
+                .header(header::COOKIE, &cookie)
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await
+        .unwrap()
+        .into_body();
+    assert_eq!(next_board(&mut stream).await, Vec::<Value>::new());
+
+    let (tenant, me, space): (uuid::Uuid, uuid::Uuid, uuid::Uuid) = sqlx::query_as(
+        "SELECT u.tenant_id, u.id, m.workspace_id FROM users u JOIN memberships m ON m.user_id = u.id LIMIT 1",
+    )
+    .fetch_one(db.system())
+    .await
+    .unwrap();
+    let told = |kind: &'static str| {
+        let pool = db.system().clone();
+        async move {
+            let table = uuid::Uuid::new_v4();
+            let sql = match kind {
+                "tables" => {
+                    "INSERT INTO data_tables (id, tenant_id, workspace_id, name, created_by) VALUES ($1, $2, $4, 'Plants', $3)"
+                }
+                _ => {
+                    "INSERT INTO notifications (id, tenant_id, user_id, kind, title) SELECT $1, $2, $3, 'task.reminder', 'Water them' WHERE $4::uuid IS NOT NULL"
+                }
+            };
+            sqlx::query(sql)
+                .bind(table)
+                .bind(tenant)
+                .bind(me)
+                .bind(space)
+                .execute(&pool)
+                .await
+                .unwrap();
+            table
+        }
+    };
+    // Somebody else's, and a space the person is not in: not a word.
+    sqlx::query("SELECT pg_notify('bragnan_changes', 'computers:p:' || gen_random_uuid()), pg_notify('bragnan_changes', 'people:s:' || gen_random_uuid())")
+        .execute(db.system())
+        .await
+        .unwrap();
+    told("inbox").await;
+    let table = told("tables").await;
+    let mut seen = serde_json::Map::new();
+    while !(seen.contains_key("inbox") && seen.contains_key("tables")) {
+        seen.extend(next_event::<serde_json::Map<String, Value>>(&mut stream, "changed").await);
+    }
+    // The stream says `all` once when the server has just begun to listen.
+    seen.remove("all");
+    assert_eq!(json!(seen), json!({ "inbox": [], "tables": [table] }));
 }
 
 #[tokio::test]

@@ -1,6 +1,7 @@
 "use client";
 
-import { Alert, Button, Progress } from "@mantine/core";
+import { Button, Progress } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import { IconArrowLeft, IconDownload, IconFile, IconPlayerStop } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import {
@@ -16,6 +17,7 @@ import { errorMessage } from "@/lib/errors";
 import { drawnCurve } from "@/lib/robots";
 import { useUi } from "@/lib/store";
 import { isWorking } from "@/lib/training";
+import { useSure } from "@/lib/useSure";
 import { SceneView } from "../../scene/SceneView";
 import { Card, Empty, PanelSkeleton, useNotify } from "../ui";
 import { DeleteCard, RenameCard } from "./OneCards";
@@ -54,6 +56,7 @@ export function RobotDetails({ id, onBack }: { id: string; onBack: () => void })
 function Details({ robot: x, onDeleted }: { robot: Robot; onDeleted: () => void }) {
   const t = useTranslations("robots");
   const notify = useNotify();
+  const sure = useSure();
   const stop = useStopRobot();
   const rename = useRenameRobot();
   const remove = useDeleteRobot();
@@ -73,7 +76,9 @@ function Details({ robot: x, onDeleted }: { robot: Robot; onDeleted: () => void 
                 variant="default"
                 loading={stop.isPending}
                 leftSection={<IconPlayerStop size={14} aria-hidden="true" />}
-                onClick={() => stop.mutate(x.id, { onError: notify.error })}
+                onClick={() =>
+                  void sure("training", { name: x.name }, () => stop.mutate(x.id, { onError: notify.error }))
+                }
               >
                 {t("stop")}
               </Button>

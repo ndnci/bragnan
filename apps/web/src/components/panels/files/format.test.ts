@@ -21,6 +21,10 @@ describe("previewKind", () => {
     expect(previewKind("image/svg+xml")).toBe("text");
     expect(previewKind("text/html")).toBe("text");
     expect(previewKind("application/pdf")).toBe("pdf");
+    expect(previewKind("application/vnd.openxmlformats-officedocument.wordprocessingml.document")).toBe(
+      "office",
+    );
+    expect(previewKind("application/vnd.ms-excel")).toBeNull();
     expect(previewKind("text/plain")).toBe("text");
     expect(previewKind("video/mp4")).toBe("video");
     expect(previewKind("model/stl", "part.stl")).toBe("scene");

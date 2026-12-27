@@ -1,6 +1,7 @@
 "use client";
 
-import { Alert, Button, SegmentedControl, Switch } from "@mantine/core";
+import { Button, SegmentedControl, Switch } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import { useMediaQuery } from "@mantine/hooks";
 import { SENSITIVITIES, USUAL_PHRASE, type Sensitivity } from "@bragnan/wake";
 import { useTranslations } from "next-intl";

@@ -1,6 +1,7 @@
 "use client";
 
-import { Alert, Button, Modal, Progress, TextInput } from "@mantine/core";
+import { Button, Modal, Progress, TextInput } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import { IconCheck, IconMicrophone } from "@tabler/icons-react";
 import {
   advance,

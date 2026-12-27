@@ -1,13 +1,30 @@
 "use client";
 
 import { ActionIcon, Menu, Tooltip } from "@mantine/core";
-import { IconCheck, IconCopy, IconDots, IconTrash, type Icon } from "@tabler/icons-react";
+import {
+  IconBolt,
+  IconBoltOff,
+  IconCheck,
+  IconColumns3,
+  IconCopy,
+  IconDots,
+  IconFileText,
+  IconPencil,
+  IconTrash,
+  type Icon,
+} from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef, useState, type MouseEvent, type PointerEvent } from "react";
-import { wholeQuestion } from "@/lib/api";
+import { isCut, useRunLimits, useSetUrgent, wholeQuestion } from "@/lib/api";
 import { asWritten, copyText } from "@/lib/copyAnswer";
 import { useDeleteRequest } from "@/lib/deleteRequest";
+import { useOffered } from "@/lib/access";
+import { useUi } from "@/lib/store";
+import { useCanEdit } from "@/lib/versions";
+import { useUrgentRule } from "@/lib/preferences";
 import { useCopying } from "../answer/useCopying";
+import { useNotify } from "../panels/ui";
+import { WholeMessage } from "./WholeMessage";
 
 /** A finger that stays this long on a message asks what can be done with it. */
 const LONG_MS = 450;
@@ -28,6 +45,8 @@ interface Action {
 /** The menu of a message, and what its bubble needs so that a long press opens it on a touch screen. */
 export function useMessageMenu() {
   const [opened, setOpened] = useState(false);
+  /** All of the message is in its window. */
+  const [whole, setWhole] = useState(false);
   const wait = useRef(0);
   const from = useRef<{ x: number; y: number } | null>(null);
   /** Lifting the finger that opened it does not close it. */
@@ -41,7 +60,7 @@ export function useMessageMenu() {
     return {
       onPointerDown: (e: PointerEvent<HTMLElement>) => {
         stop();
-        if (e.pointerType !== "touch" || (e.target as Element).closest("button, a")) return;
+        if (e.pointerType !== "touch" || (e.target as Element).closest("button:not([data-words]), a")) return;
         from.current = { x: e.clientX, y: e.clientY };
         wait.current = window.setTimeout(() => {
           since.current = performance.now();
@@ -64,7 +83,11 @@ export function useMessageMenu() {
   const change = (open: boolean) => {
     if (open || performance.now() - since.current > LONG_MS * 2) setOpened(open);
   };
-  return { opened, change, press };
+  const showWhole = (show: boolean) => {
+    // Lifting the finger that opened the menu is not a press on the message.
+    if (!show || performance.now() - since.current > LONG_MS * 2) setWhole(show);
+  };
+  return { opened, change, whole, showWhole, press };
 }
 
 /** Beside what the person asked: the menu of what can be done with it, which shows for a moment that it is copied. */
@@ -72,19 +95,36 @@ export function MessageTools({
   runId,
   question,
   busy,
+  cut = isCut(question),
   menu,
+  onEdit,
 }: {
   runId: string;
   question: string;
   /** It is not over. */
   busy: boolean;
-  menu: Pick<ReturnType<typeof useMessageMenu>, "opened" | "change">;
+  /** The bubble does not show all of it. */
+  cut?: boolean;
+  menu: Omit<ReturnType<typeof useMessageMenu>, "press">;
+  /** Opens the message to change it; none for words that the person did not write. */
+  onEdit?: () => void;
 }) {
   const t = useTranslations("message");
   const tc = useTranslations("answer.copy");
+  const tu = useTranslations("urgent");
+  const notify = useNotify();
   const copying = useCopying();
   const remove = useDeleteRequest(runId);
+  const canEdit = useCanEdit();
+  const canCompare = useOffered("compare_models");
+  const openCompare = useUi((s) => s.openCompare);
+  // Whether it is urgent is asked once its menu is open.
+  const now = useRunLimits(runId, false, busy && menu.opened).data;
+  const [rule] = useUrgentRule();
+  const setUrgent = useSetUrgent();
+  const urgent = now?.urgent ?? false;
   const actions: Action[] = [
+    ...(cut ? [{ id: "whole", label: t("whole"), icon: IconFileText, run: () => menu.showWhole(true) }] : []),
     {
       id: "copy",
       label: tc("asked"),
@@ -95,6 +135,39 @@ export function MessageTools({
           return "copied";
         }),
     },
+    ...(canEdit && onEdit
+      ? [
+          {
+            id: "edit",
+            label: t("edit"),
+            icon: IconPencil,
+            off: busy ? t("editWorking") : undefined,
+            run: onEdit,
+          },
+        ]
+      : []),
+    ...(canCompare
+      ? [
+          {
+            id: "compare",
+            label: t("compare.menu"),
+            icon: IconColumns3,
+            off: busy ? t("compare.working") : undefined,
+            run: () => openCompare(runId),
+          },
+        ]
+      : []),
+    ...(busy
+      ? [
+          {
+            id: "urgent",
+            label: tu(urgent ? "unmark" : "mark"),
+            icon: urgent ? IconBoltOff : IconBolt,
+            off: !urgent && rule === "off" ? tu("hint.off") : undefined,
+            run: () => setUrgent.mutate({ id: runId, urgent: !urgent }, { onError: notify.error }),
+          },
+        ]
+      : []),
     {
       id: "delete",
       label: t("delete"),
@@ -138,6 +211,7 @@ export function MessageTools({
           ))}
         </Menu.Dropdown>
       </Menu>
+      {menu.whole && <WholeMessage runId={runId} question={question} onClose={() => menu.showWhole(false)} />}
     </span>
   );
 }

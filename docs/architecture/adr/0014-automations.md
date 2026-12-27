@@ -73,7 +73,8 @@ workspaces, and are limited to 200 per person.
 - A disabled account's automations stop.
 
 ### No loops, no self-extension
-- Internal events come from an outbox (`app_events`), filled by triggers on task changes.
+- Internal events come from an outbox (`app_events`), filled by triggers on task changes and, for a
+  table an automation follows, on its rows (ADR-0182).
 - Changes made by an automation never emit events: neither the changes of its task action, which
   run with the GUC `bragnan.automation` set, nor those of its agent runs (`runs.automation_id`).
   An automation therefore cannot trigger another automation, or itself.

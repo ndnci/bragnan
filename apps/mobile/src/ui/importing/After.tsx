@@ -194,7 +194,7 @@ function Counted({ check, some }: { check: Schemas["AgentImportCheck"]; some: bo
       {check.lines
         .filter((l) => l.expected > 0)
         .map((l) => (
-          <Note key={l.what} tone={l.there < l.expected ? "warn" : undefined}>
+          <Note key={l.what} strong={l.there < l.expected}>
             {t("line", {
               what: t(`what.${l.what}`),
               there: format.number(l.there),

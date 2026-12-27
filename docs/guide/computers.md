@@ -18,6 +18,8 @@ There are two ways. Both can be used on the same computer.
 | [The app for computers](desktop.md) | A computer you sit at |
 | `bragnan computer`, in [the terminal program](terminal.md#install-it) | A server, or a computer you use from a terminal |
 
+For the sites you use in your browser, and nothing else of the computer, see [Your own browser](browser.md).
+
 ### With the app
 
 1. [Install the app and connect it](desktop.md#install-it) to your Bragnan.
@@ -45,7 +47,7 @@ A computer that is paired already (`bragnan pair`) needs no code: `bragnan compu
 
 ## Who asks you, and when
 
-For each folder, each program and the screen, you choose:
+For each folder, each program, each coding agent and the screen, you choose:
 
 | Choice | What happens |
 |---|---|
@@ -67,6 +69,8 @@ screen is asked for on the computer, so are they: each step shows the screen.
   file, copy one of your Files there, make a folder, move, rename. What it deletes goes to the bin of the computer.
 - **Programs**: start one you allowed, with its arguments, and read what it answers. There is no command line. When it
   ends, what it left running ends too.
+- **Coding agents**: give work on a project to Claude Code, Codex or another one that you installed there.
+  [Coding agents](coding-agents.md) says how.
 - **Screen**: see what it shows, when you ask for help with it. [Your screen](#your-screen) says how.
 - **Mouse and keyboard**: press, fill in, write and scroll on what the screen shows.
   [The mouse and the keyboard](#the-mouse-and-the-keyboard) says how.

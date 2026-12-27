@@ -1,11 +1,11 @@
 "use client";
 
 import { changesOf, underWay } from "@bragnan/client/backups";
-import { Alert, Button, Loader, Modal, PasswordInput, Stepper } from "@mantine/core";
+import { Button, Loader, Modal, PasswordInput, Stepper } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import { useMediaQuery } from "@mantine/hooks";
 import {
   IconAlertTriangle,
-  IconCircleCheck,
   IconDeviceFloppy,
   IconHistory,
   IconMinus,
@@ -184,7 +184,7 @@ export function GoingBack({
         {running && <p className="m-0 text-xs text-muted">{t("closable")}</p>}
         {failed && <WhyNot last={last} />}
         {done && (
-          <Alert color="green" icon={<IconCircleCheck size={18} />}>
+          <Alert color="green">
             <Changes last={last} />
             {last.finished_at && (
               <p className="m-0 mt-2 text-xs">
@@ -208,11 +208,7 @@ function WhyNot({ last }: { last: MemberRestore }) {
   const all = useTranslations();
   const why =
     last.error && all.has(`errors.fields.${last.error}`) ? all(`errors.fields.${last.error}`) : null;
-  return (
-    <Alert color="red" icon={<IconAlertTriangle size={16} />}>
-      {[why, t("nothingChanged")].filter(Boolean).join(" ")}
-    </Alert>
-  );
+  return <Alert color="red">{[why, t("nothingChanged")].filter(Boolean).join(" ")}</Alert>;
 }
 
 function Changes({ last }: { last: MemberRestore }) {

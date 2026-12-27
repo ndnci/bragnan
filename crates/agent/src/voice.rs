@@ -219,6 +219,13 @@ pub fn provider_defaults(
     }
 }
 
+/// The model that writes down speech with these settings, when the provider has one.
+pub fn writes_down(kind: ProviderKind, s: &Settings) -> Option<String> {
+    s.stt_model
+        .clone()
+        .or_else(|| provider_defaults(kind).0.map(str::to_owned))
+}
+
 /// Where the caller's speech goes, for the server-side modes.
 pub enum Engine {
     /// The browser handles speech: nothing to do here.
@@ -321,16 +328,12 @@ pub async fn transcribe_with(
     mime: &str,
     language: Option<String>,
 ) -> Result<String, Error> {
-    let model = s
-        .stt_model
-        .clone()
-        .or_else(|| provider_defaults(kind).0.map(str::to_owned))
-        .ok_or_else(|| {
-            Error::new(
-                ErrorKind::Validation,
-                "Choose a transcription model in My Bragnan → Voice.",
-            )
-        })?;
+    let model = writes_down(kind, s).ok_or_else(|| {
+        Error::new(
+            ErrorKind::Validation,
+            "Choose a transcription model in My Bragnan → Voice.",
+        )
+    })?;
     let t = provider
         .transcribe(TranscribeRequest {
             model,
@@ -341,6 +344,50 @@ pub async fn transcribe_with(
         .await
         .map_err(provider_error)?;
     Ok(t.text)
+}
+
+/// Writes down a voice message received outside the app, where no browser can listen: with what the person
+/// chose, or with the voice models of the instance when they left it to their browser. `None` when nothing
+/// can listen: a provider that costs money is never picked for them.
+pub async fn listen(
+    db: &bragnan_db::Db,
+    env: &Envelope,
+    mode: InstanceMode,
+    scope: Scope,
+    local: Option<&crate::voice_local::LocalVoice>,
+    audio: Vec<u8>,
+    mime: &str,
+) -> Result<Option<String>, Error> {
+    let mut tx = db.scoped(scope).await?;
+    let (settings, engine) = engine(&mut tx, env, mode, scope, local).await?;
+    tx.commit().await.map_err(db_err)?;
+    match (engine, local) {
+        (
+            Engine::Provider {
+                provider,
+                kind,
+                settings,
+            },
+            _,
+        ) => transcribe_with(provider.as_ref(), kind, &settings, audio, mime, None)
+            .await
+            .map(Some),
+        (Engine::Local { service, settings }, _) => {
+            transcribe_local(&service, &settings, audio, None).await.map(Some)
+        }
+        (Engine::Browser, Some(service)) => {
+            let status = service.status().await?;
+            if crate::voice_local::pick_stt(&status, None).is_none() {
+                return Ok(None);
+            }
+            let settings = Settings {
+                stt_model: None,
+                ..settings
+            };
+            transcribe_local(service, &settings, audio, None).await.map(Some)
+        }
+        (Engine::Browser | Engine::NoLocal, _) => Ok(None),
+    }
 }
 
 /// Turns a recording into text with the instance's voice service.
@@ -366,8 +413,14 @@ pub async fn speak_local(
     s: &Settings,
     text: &str,
     language: Option<&str>,
+    only_language: bool,
 ) -> Result<Vec<u8>, Error> {
     let status = service.status().await?;
+    if let Some(l) = language.filter(|_| only_language) {
+        let voice = crate::voice_local::voice_of(&status, s.voice.as_deref(), l)
+            .ok_or_else(|| Error::field("language", "no_voice_speaks"))?;
+        return service.speak(&voice, text, s.rate).await;
+    }
     let voice = crate::voice_local::pick_voice(&status, s.voice.as_deref(), language).ok_or_else(|| {
         Error::new(
             ErrorKind::Unavailable,

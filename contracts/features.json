@@ -50,6 +50,16 @@
       "section": "providers"
     },
     {
+      "id": "requests_together",
+      "name": "Requests that work together",
+      "about": "A person's requests tell each other what they find, wait for one another and hand work over",
+      "group": "work",
+      "switch": "own",
+      "default": true,
+      "section": "features",
+      "tools": ["other_requests", "tell_request", "wait_for_request", "hand_over"]
+    },
+    {
       "id": "voice",
       "name": "Speech on this server",
       "about": "What is said and read aloud stays on this server",
@@ -76,12 +86,32 @@
       "section": "features"
     },
     {
+      "id": "scim",
+      "name": "Accounts kept by a company directory",
+      "about": "Microsoft Entra, Okta or another directory makes the accounts here, closes them and says who is in which group",
+      "group": "access",
+      "switch": "own",
+      "default": false,
+      "sensitive": true,
+      "section": "members"
+    },
+    {
       "id": "answer_links",
       "name": "Sharing an answer by link",
       "about": "A link shows a copy of an answer, or of a conversation, to anyone who has it",
       "group": "share",
       "switch": "own",
       "default": true,
+      "section": "features"
+    },
+    {
+      "id": "public_apps",
+      "name": "Putting an app on the web",
+      "about": "The page of an app gets an address anyone can open without an account, with a password if wanted",
+      "group": "share",
+      "switch": "own",
+      "default": false,
+      "sensitive": true,
       "section": "features"
     },
     {
@@ -102,6 +132,299 @@
       "switch": "own",
       "default": true,
       "section": "features"
+    },
+    {
+      "id": "kept_folders",
+      "name": "Folders kept up to date",
+      "about": "The documents of a folder people choose in their drives are kept in their memory, and up to date",
+      "group": "work",
+      "switch": "own",
+      "default": true,
+      "section": "features"
+    },
+    {
+      "id": "memory_tidy",
+      "name": "Tidying the memory",
+      "about": "Once a week, Bragnan proposes to put together memories that say the same, and to forget what no longer holds",
+      "group": "work",
+      "switch": "own",
+      "default": true,
+      "section": "features"
+    },
+    {
+      "id": "contacts",
+      "name": "Contacts",
+      "about": "Bragnan finds an address or a number in the address books people connect: Google, Outlook, iCloud, a file",
+      "group": "work",
+      "switch": "own",
+      "default": true,
+      "section": "features",
+      "tools": ["find_contact"]
+    },
+    {
+      "id": "edit_messages",
+      "name": "Changing a message",
+      "about": "People ask an earlier message again in other words, and go from one version of the conversation to the other",
+      "group": "work",
+      "switch": "own",
+      "default": true,
+      "section": "features"
+    },
+    {
+      "id": "compare_models",
+      "name": "Comparing models",
+      "about": "Several models answer the same message side by side, with what each one cost, and the person keeps one answer",
+      "group": "work",
+      "switch": "own",
+      "default": true,
+      "section": "features"
+    },
+    {
+      "id": "office_files",
+      "name": "Word, Excel and PowerPoint files",
+      "about": "Bragnan writes them in Files, without the sandbox",
+      "group": "work",
+      "switch": "own",
+      "default": true,
+      "section": "features",
+      "tools": ["write_office_file"]
+    },
+    {
+      "id": "outside_media",
+      "name": "Videos and sounds of other sites",
+      "about": "A YouTube, Vimeo, Dailymotion, SoundCloud or Spotify link plays inside the answer, after a click",
+      "group": "share",
+      "switch": "own",
+      "default": true,
+      "section": "features"
+    },
+    {
+      "id": "import_assistant",
+      "name": "Moving in with the help of the assistant",
+      "about": "Over SSH, Bragnan looks at a person's old server, brings what it finds and compares",
+      "group": "work",
+      "switch": "own",
+      "default": true,
+      "section": "features",
+      "tools": ["old_server_look", "old_server_change", "old_server_fetch", "old_server_leave"]
+    },
+    {
+      "id": "tables",
+      "name": "Tables",
+      "about": "Databases people make for what they follow, that Bragnan fills, finds and counts",
+      "group": "work",
+      "switch": "own",
+      "default": true,
+      "section": "features",
+      "tools": ["list_tables", "find_rows", "save_rows", "delete_rows", "change_table"]
+    },
+    {
+      "id": "tasks_alone",
+      "name": "Tasks done alone",
+      "about": "The assistant begins by itself the tasks people leave to it, and tells them when they can read the result",
+      "group": "work",
+      "switch": "own",
+      "default": true,
+      "section": "features",
+      "tools": ["take_task"]
+    },
+    {
+      "id": "automation_care",
+      "name": "Automations that improve",
+      "about": "The assistant proposes better automations after a few runs, and repairs their programs when they fail",
+      "group": "work",
+      "switch": "own",
+      "default": true,
+      "section": "features"
+    },
+    {
+      "id": "goals",
+      "name": "Goals",
+      "about": "The assistant keeps at what a person wants to reach, turn after turn, until it is done or they are needed",
+      "group": "work",
+      "switch": "own",
+      "default": true,
+      "section": "features",
+      "tools": ["set_goal"]
+    },
+    {
+      "id": "packs",
+      "name": "Packs",
+      "about": "Skills, automations, connections and instructions that go together, added at once and taken away at once",
+      "group": "work",
+      "switch": "own",
+      "default": true,
+      "section": "features",
+      "tools": ["list_packs", "add_pack"]
+    },
+    {
+      "id": "mcp_screens",
+      "name": "Screens of connected services",
+      "about": "A connected service may show its result in a page of its own under the answer, kept apart from the rest",
+      "group": "access",
+      "switch": "own",
+      "default": true,
+      "section": "features"
+    },
+    {
+      "id": "interpreter",
+      "name": "Interpreter",
+      "about": "Two people who speak two languages talk through one screen, which says aloud in one what was said in the other",
+      "group": "voice",
+      "switch": "own",
+      "default": true,
+      "section": "features"
+    },
+    {
+      "id": "live_talk",
+      "name": "Talking in real time",
+      "about": "Bragnan is talked with as on the telephone, through a service that hears and speaks, paid by its use",
+      "group": "voice",
+      "switch": "own",
+      "default": false,
+      "sensitive": true,
+      "experimental": true,
+      "section": "features"
+    },
+    {
+      "id": "talk_sight",
+      "name": "Showing the camera or the screen while talking",
+      "about": "During a talk in real time, people show their camera or their screen to the service that talks with them",
+      "group": "voice",
+      "switch": "own",
+      "default": false,
+      "sensitive": true,
+      "experimental": true,
+      "section": "features"
+    },
+    {
+      "id": "phone_calls",
+      "name": "Phone calls",
+      "about": "Bragnan calls a number for someone, who approves each call, through the Twilio account of the instance",
+      "group": "voice",
+      "switch": "own",
+      "default": false,
+      "sensitive": true,
+      "experimental": true,
+      "section": "features",
+      "tools": ["call_by_phone"]
+    },
+    {
+      "id": "recordings",
+      "name": "Notes of recordings",
+      "about": "What is said in a meeting, a memo or a video is written down, then summed up",
+      "group": "work",
+      "switch": "own",
+      "default": true,
+      "section": "features"
+    },
+    {
+      "id": "your_browser",
+      "name": "Acting in people's own browsers",
+      "about": "With the browser extension, Bragnan reads and uses the sites each person allows, where they are signed in",
+      "group": "web",
+      "switch": "own",
+      "default": false,
+      "sensitive": true,
+      "section": "features",
+      "tools": ["my_browser_read", "my_browser_act"]
+    },
+    {
+      "id": "coding_agents",
+      "name": "Coding agents on people's computers",
+      "about": "Bragnan gives work to Claude Code, Codex and others that people installed on their own computer",
+      "group": "web",
+      "switch": "own",
+      "default": false,
+      "sensitive": true,
+      "section": "features",
+      "tools": ["computer_code"]
+    },
+    {
+      "id": "demonstrations",
+      "name": "Learning from a demonstration",
+      "about": "People show on their screen how they do something, and Bragnan writes a skill from the pictures they keep and from what they said",
+      "group": "work",
+      "switch": "own",
+      "default": false,
+      "sensitive": true,
+      "experimental": true,
+      "section": "features"
+    },
+    {
+      "id": "outside_agents",
+      "name": "Agents outside Bragnan",
+      "about": "People add agents that run elsewhere and speak A2A, and Bragnan asks them things or gives them work",
+      "group": "access",
+      "switch": "own",
+      "default": false,
+      "sensitive": true,
+      "section": "features"
+    },
+    {
+      "id": "your_phone",
+      "name": "Asking people's phones",
+      "about": "Bragnan asks the phone app for a place, a contact or calendar events, and the person sends it or not",
+      "group": "web",
+      "switch": "own",
+      "default": true,
+      "sensitive": false,
+      "section": "features",
+      "tools": ["my_phone"]
+    },
+    {
+      "id": "security_check",
+      "name": "Weekly security check",
+      "about": "Once a week, administrators are told of what is new in how the instance is set up and could let somebody in; Health has the checks at any time",
+      "group": "guard",
+      "switch": "own",
+      "default": true,
+      "section": "features"
+    },
+    {
+      "id": "second_opinion",
+      "name": "A second opinion",
+      "about": "Before a weighty action that nobody is asked about, the model checks that it fits what was asked, and asks if not",
+      "group": "guard",
+      "switch": "own",
+      "default": true,
+      "section": "features"
+    },
+    {
+      "id": "own_checks",
+      "name": "Your own checks",
+      "about": "People write a few lines of JavaScript that run before or after an action, and can have Bragnan ask, refuse, or hide part of a result",
+      "group": "guard",
+      "switch": "own",
+      "default": false,
+      "section": "features"
+    },
+    {
+      "id": "traps",
+      "name": "Traps and secrets",
+      "about": "Characters nobody sees are taken out of what is read, and Bragnan asks before a key or a card number leaves",
+      "group": "guard",
+      "switch": "own",
+      "default": true,
+      "section": "features"
+    },
+    {
+      "id": "trap_reader",
+      "name": "Texts read twice for traps",
+      "about": "Before Bragnan uses a page or an email, the model says whether it gives orders to an assistant: one more short request for each",
+      "group": "guard",
+      "switch": "own",
+      "default": false,
+      "section": "features"
+    },
+    {
+      "id": "traces",
+      "name": "Traces for a tracking tool",
+      "about": "What each request did goes to Langfuse or an OpenTelemetry tool of yours: durations, tools, models and costs, never anyone's words",
+      "group": "guard",
+      "switch": "elsewhere",
+      "sensitive": true,
+      "section": "services"
     }
   ]
 }

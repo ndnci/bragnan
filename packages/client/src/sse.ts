@@ -70,6 +70,8 @@ export async function follow(
     f: StreamingFetch;
     signal: AbortSignal;
     stop: () => boolean;
+    /** Connected, the first time and after each cut. */
+    opened?: () => void;
     sleep?: (ms: number) => Promise<void>;
   },
 ): Promise<void> {
@@ -86,6 +88,7 @@ export async function follow(
       const reader = r.body.getReader();
       const decoder = new TextDecoder();
       pause = 500;
+      opts.opened?.();
       for (;;) {
         const { value, done } = await reader.read();
         if (done) break;

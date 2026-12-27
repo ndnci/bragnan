@@ -1,10 +1,10 @@
 "use client";
 
-import { ActionIcon, Alert, Button, Tooltip, UnstyledButton } from "@mantine/core";
+import { ActionIcon, Button, Tooltip, UnstyledButton } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import { notifications } from "@mantine/notifications";
 import { modelFailure, providerSaid } from "@bragnan/client/modelTrouble";
 import {
-  IconAlertTriangle,
   IconBrowser,
   IconDeviceDesktop,
   IconPlayerPause,
@@ -12,6 +12,7 @@ import {
   IconRefresh,
   IconRoute,
 } from "@tabler/icons-react";
+import { waitsWords } from "@bragnan/client/urgent";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -25,6 +26,7 @@ import {
 import { useGuide } from "@/lib/guide";
 import { CHOICE_RUN_ERRORS } from "@/lib/modelChoice";
 import { currentStage, doing, lookedAtScreen, type Stage } from "@/lib/runSteps";
+import { useRoomAbove } from "@/lib/roomAbove";
 import { isTerminal, type ModelTrouble, type RunView } from "@/lib/runStream";
 import { useUi } from "@/lib/store";
 import { useToolTitle } from "@/lib/tools";
@@ -35,6 +37,7 @@ import { SlowNote } from "./SlowNote";
 import { useNotify } from "../panels/ui";
 import { useCurrentWorkspace } from "../WorkspaceIcon";
 import { ApprovalCard } from "./ApprovalCard";
+import { seeAtLimit } from "./RequestLimits";
 import { TopicNote } from "./TopicNote";
 
 /** The bubble is narrow, and some languages are long: a button shows its whole text, on two lines if it must. */
@@ -91,6 +94,8 @@ export function RunSpeech({
       : approval || view.phase === "paused" || view.phase === "waiting_user" || view.trouble
         ? "warn"
         : "accent";
+  // A question grows upwards beside the sphere: a long one stops under the header, and scrolls.
+  const room = useRoomAbove<HTMLDivElement>(!!approval && !inline && !aside && !bare);
   if (aside && !approval)
     return (
       <div
@@ -122,6 +127,7 @@ export function RunSpeech({
         </p>
       )}
       <div
+        ref={room}
         role="status"
         aria-live="polite"
         aria-label={label}
@@ -205,6 +211,7 @@ function Now({
   line?: string;
 }) {
   const t = useTranslations("run");
+  const see = useTranslations("presence.speech");
   const title = useToolTitle();
   const notify = useNotify();
   const pause = usePauseRun();
@@ -221,11 +228,17 @@ function Now({
   const spent = view.budgets.at(-1);
   const actions = view.steps.filter((s) => s.tool !== "update_plan").length;
 
+  const atLimit = phase === "paused" && !!view.stopped?.limit;
+
   let text: string;
   if (phase === "failed") text = t("failed");
   else if (phase === "cancelled") text = t("stopped");
-  else if (phase === "paused" && view.stopped?.limit) text = t("atLimit.paused");
-  else if (phase === "paused") text = t("paused");
+  // Beside the small sphere there is room for a few words.
+  else if (atLimit) text = t(line ? "atLimit.label" : "atLimit.paused");
+  else if (view.givesWay) {
+    const { key, request } = waitsWords(view.givesWay);
+    text = t(key, { request });
+  } else if (phase === "paused") text = t("paused");
   else if (spent)
     text = t(spent.level === "exceeded" ? "budgetExceeded" : "budgetAlert", {
       scope: t(`budgetScope.${spent.scope}`),
@@ -254,7 +267,7 @@ function Now({
   const buttons = (
     <>
       {/* At a limit, the panel under the steps says how to go on. */}
-      {phase === "paused" && !view.stopped?.limit && (
+      {phase === "paused" && !atLimit && (
         <Button
           size="compact-sm"
           radius="xl"
@@ -264,7 +277,7 @@ function Now({
           loading={resume.isPending}
           onClick={() => resume.mutate(runId, { onError: notify.error })}
         >
-          {t("resume")}
+          {t(view.givesWay ? "resumeNow" : "resume")}
         </Button>
       )}
       {browsing && (
@@ -305,8 +318,7 @@ function Now({
       )}
     </>
   );
-  const hasButtons =
-    (phase === "paused" && !view.stopped?.limit) || browsing || looked || (done && guide !== null);
+  const hasButtons = (phase === "paused" && !atLimit) || browsing || looked || (done && guide !== null);
   return (
     <>
       <div className={`flex items-center gap-2 ${line}`}>
@@ -314,11 +326,25 @@ function Now({
           <Words text={text} />
         ) : (
           <p
-            className="m-0 line-clamp-3 min-w-0 flex-1 text-start text-[13.5px] leading-snug"
+            // Why it waits is read to its end: the name of the other request takes the first lines.
+            className={`m-0 min-w-0 flex-1 text-start text-[13.5px] leading-snug ${view.givesWay ? "" : "line-clamp-3"}`}
             data-testid="run-now"
           >
             {text}
           </p>
+        )}
+        {/* The ways on are in the page, which may be anywhere. */}
+        {atLimit && line && (
+          <Button
+            size="compact-sm"
+            radius="xl"
+            variant="light"
+            color="yellow"
+            className="shrink-0"
+            onClick={() => seeAtLimit(runId)}
+          >
+            {see("see")}
+          </Button>
         )}
         {canPause && (
           <Tooltip label={t("pause")}>
@@ -416,13 +442,7 @@ function Failure({
   const tm = useTranslations("modelTrouble");
   if (!error) return null;
   return (
-    <Alert
-      color="red"
-      variant="transparent"
-      p={0}
-      className="mt-1.5 text-start"
-      icon={<IconAlertTriangle size={18} aria-hidden="true" />}
-    >
+    <Alert color="red" variant="transparent" p={0} className="mt-1.5 text-start">
       <p className="m-0 text-xs [overflow-wrap:anywhere]">
         {failure
           ? tm(`failed.${failure}`)

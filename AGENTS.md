@@ -152,10 +152,22 @@ Toolchain: Rust stable pinned by `rust-toolchain.toml`; Node 24 LTS + pnpm 10 (s
     `crates/agent/src/settings_catalog.rs`, a new instance setting is found by `find_settings` by itself, and
     what asks for a password or a key on its screen is never changed from a conversation. A new screen says
     how the terminal does the same in `crates/terminal/src/places.rs`. Tests compare the lists; do not add an exception to them, add the missing side.
-14. **Alerts**: what went wrong, or needs care, is said in the `Alert` of Mantine, with its colour and its mark, never in a
-    paragraph in red or orange nor beside a warning icon drawn by hand (`apps/web/src/lib/alerts.test.ts` checks; the
-    list of what was there before only gets shorter). The phone app has `Notice` (`apps/mobile/src/ui/kit.tsx`). The
+14. **Alerts**: what went wrong, or needs care, is said in the `Alert` of `apps/web/src/components/Alert.tsx`, which is
+    Mantine's with the mark of its colour, never in Mantine's own, in a paragraph in red or orange, nor beside a warning icon
+    drawn by hand (`apps/web/src/lib/alerts.test.ts` checks). One sentence is a `Notice`
+    (`apps/web/src/components/Notice.tsx`, which is that `Alert`); the phone app has its own (`apps/mobile/src/ui/kit.tsx`). The
     state of something in a list is a badge at the top of its card, at the end of the line, above its buttons.
+15. **Confirmations**: what one click does not undo is asked first, with what will happen: `useSure`
+    (`apps/web/src/lib/useSure.ts`, its words in `confirms`) or `confirmAction`, never a second click on the same
+    button nor the browser's own window. What is done at once is in the list of `apps/web/src/lib/confirms.test.ts`, with its
+    reason. The phone app asks with `Alert.alert` (`apps/mobile/tests/confirms.test.mjs`).
+16. **Live**: what changes comes by itself (ADR-0189). No screen asks the server again and again whether something changed: the
+    change says so in the database (a trigger on `bragnan_changes`), it comes over the stream of the cards, and what is on screen is
+    read again. A new kind of thing has its trigger in a migration, its name in `packages/client/src/changes.ts`, and what is read again for it in
+    `apps/web/src/lib/changes.ts` and `apps/mobile/src/board.ts`; its query has `refetchInterval: LIVE_REREAD_MS`, only in case a
+    word was lost. A shorter interval follows some work and ends with it, decided from what was read (`q.state.data`).
+    `apps/web/src/lib/rereads.test.ts` refuses every other one, on the web and on the phone: an exception is written there with why nothing can tell of
+    it, never to go faster.
 
 ## Disk space
 

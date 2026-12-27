@@ -15,6 +15,7 @@ use bragnan_vault::Envelope;
 use serde_json::Value;
 use tokio_util::sync::CancellationToken;
 
+use crate::own_checks::{self, Verdict};
 use crate::policy::{self, Decision};
 use crate::protocol::StepStatus;
 use crate::runs::{self, Outcome};
@@ -112,6 +113,39 @@ pub async fn call(
         }
     }
 
+    // The checks people wrote: what one of them asks cannot be asked from here either (ADR-0212).
+    let checks = registry.own_checks().filter(|_| !def.internal);
+    if let Some(runtime) = checks {
+        let action = own_checks::Action {
+            def: &def,
+            args: &args,
+            run: None,
+        };
+        match own_checks::before(db, scope, runtime, &action).await? {
+            Verdict::Pass => {}
+            Verdict::Refuse(why) => return Ok(CallResult::refused(format!("Not allowed: {why}"))),
+            Verdict::Ask(why) | Verdict::Failed(why) => {
+                return Ok(CallResult::refused(format!(
+                    "“{}” needs the person's approval, which cannot be given from here: a check that they or \
+                     their administrator wrote asks for it ({why}).",
+                    def.title
+                )));
+            }
+        }
+    }
+    let checked = checks.map(|runtime| (runtime, args.clone()));
+    let changed = async |content: String| match &checked {
+        Some((runtime, args)) => {
+            let action = own_checks::Action {
+                def: &def,
+                args,
+                run: None,
+            };
+            own_checks::after(db, scope, runtime, &action, content).await
+        }
+        None => Ok(content),
+    };
+
     let run = runs::start_mcp(db, scope).await?;
     let call_id = "mcp";
     let step = steps::tool_step(db, scope, run.id, call_id, def.title, def.name).await?;
@@ -133,8 +167,8 @@ pub async fn call(
             let mut tx = db.scoped(scope).await?;
             policy::consume(&mut tx, def.name).await?;
             tx.commit().await.map_err(db_err)?;
-            let text: String = out
-                .content
+            let text: String = changed(out.content)
+                .await?
                 .chars()
                 .take(crate::executor::MAX_TOOL_OUTPUT_CHARS)
                 .collect();
@@ -146,6 +180,7 @@ pub async fn call(
                     is_error: false,
                     subject: None,
                     blocked: None,
+                    trap: None,
                 },
             )
         }
@@ -153,9 +188,10 @@ pub async fn call(
             StepStatus::Failed,
             e.shown().to_owned(),
             ToolResultRecord {
-                content: e.told(),
+                content: changed(e.told()).await?,
                 is_error: true,
                 blocked: None,
+                trap: None,
                 subject: e.into_subject(),
             },
         ),
@@ -167,6 +203,7 @@ pub async fn call(
                 is_error: true,
                 subject: None,
                 blocked: None,
+                trap: None,
             },
         ),
         Err(_) => (
@@ -178,6 +215,7 @@ pub async fn call(
                 is_error: true,
                 subject: None,
                 blocked: None,
+                trap: None,
             },
         ),
     };

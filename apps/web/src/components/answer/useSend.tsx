@@ -3,8 +3,9 @@
 import { liveProblem, repairedBy, type LiveProblem } from "@bragnan/client/live";
 import type { FormValue } from "@bragnan/client/views";
 import { ApiError, type Schemas } from "@bragnan/sdk";
-import { Alert, Button, useDirection } from "@mantine/core";
-import { IconAlertTriangle, IconCheck } from "@tabler/icons-react";
+import { Button, useDirection } from "@mantine/core";
+import { Alert } from "@/components/Alert";
+import { IconCheck } from "@tabler/icons-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useContext, useState } from "react";
@@ -126,13 +127,7 @@ export function Came({ outcome }: { outcome: Outcome | null }) {
       </Alert>
     );
   return (
-    <Alert
-      dir={dir}
-      color="yellow"
-      variant="light"
-      p="xs"
-      icon={<IconAlertTriangle size={16} aria-hidden="true" />}
-    >
+    <Alert dir={dir} color="yellow" variant="light" p="xs">
       <div className="flex flex-col items-start gap-2 [overflow-wrap:anywhere]">
         <span>
           {t(`problems.${outcome.problem}`, { api: outcome.api })}

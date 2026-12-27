@@ -10,6 +10,7 @@ use std::time::Duration;
 
 use bragnan_agent::feature_requests::Setup;
 use bragnan_agent::memory::DEFAULT_LOCAL_MODEL;
+use bragnan_agent::security_check::{self, State};
 use bragnan_core::config::SearchService;
 use bragnan_db::{Scope, sqlx};
 use bragnan_local_models::machine::Rating;
@@ -36,6 +37,8 @@ pub enum Status {
     Warning,
     Unknown,
     Off,
+    /// It needs care, and an administrator left it as it is on purpose (ADR-0198).
+    Accepted,
     Ok,
 }
 
@@ -49,7 +52,22 @@ pub struct Check {
     /// Values for the explanation (counts, sizes, dates). Never secrets.
     #[schema(value_type = Object)]
     pub facts: Value,
+    /// It is about what somebody could do here, rather than about what works.
+    pub security: bool,
+    /// An administrator may leave it as it is: it comes back when what is found changes.
+    pub can_accept: bool,
 }
+
+/// The checks about security, besides those of [`security_check`].
+const SECURITY: [&str; 7] = [
+    "own_sign_in",
+    "own_access",
+    "https",
+    "vault_keys",
+    "code_sandbox",
+    "malware_scan",
+    "updates",
+];
 
 fn check(id: &'static str, category: Category, status: Status, facts: Value) -> Check {
     Check {
@@ -57,6 +75,8 @@ fn check(id: &'static str, category: Category, status: Status, facts: Value) -> 
         category,
         status,
         facts,
+        security: SECURITY.contains(&id) || security_check::CHOICES.contains(&id),
+        can_accept: false,
     }
 }
 
@@ -65,7 +85,7 @@ const WORKER_SILENCE: Duration = Duration::from_secs(120);
 
 /// Runs every check the caller may see, sorted worst first.
 pub async fn run(state: &AppState, scope: Scope, admin: bool) -> Vec<Check> {
-    let mut out = vec![own_sign_in(state, scope).await];
+    let mut out = vec![own_sign_in(state, scope).await, own_access(state, scope).await];
     if admin {
         out.extend(instance(state).await);
     }
@@ -86,7 +106,6 @@ pub async fn instance(state: &AppState) -> Vec<Check> {
         limits(state).await,
         https(state),
         vault_keys(state).await,
-        admins_sign_in(state).await,
         models(state).await,
         budgets(state).await,
         backups(state).await,
@@ -101,6 +120,7 @@ pub async fn instance(state: &AppState) -> Vec<Check> {
         single_sign_on(state),
         updates(state).await,
     ];
+    out.extend(security(state).await);
     out.sort_by_key(|c| (c.status, c.category as u8));
     out
 }
@@ -285,29 +305,53 @@ async fn vault_keys(state: &AppState) -> Check {
     }
 }
 
-async fn admins_sign_in(state: &AppState) -> Check {
-    let n = scalar_i64(
-        state,
-        "SELECT count(*) FROM users u JOIN roles r ON r.id = u.role_id
-         WHERE u.disabled_at IS NULL
-           AND r.capabilities && ARRAY['owners','people','roles','models','features','apps','connections','server']
-           AND NOT EXISTS (SELECT 1 FROM user_totp t WHERE t.id = u.id AND t.confirmed_at IS NOT NULL)
-           AND NOT EXISTS (SELECT 1 FROM user_passkeys p WHERE p.user_id = u.id)",
-    )
-    .await;
-    match n {
-        Some(n) => check(
-            "admins_sign_in",
+/// How the instance is set up, seen from what it lets happen (ADR-0198).
+async fn security(state: &AppState) -> Vec<Check> {
+    let found = security_check::instance(&state.db, &state.cfg).await;
+    let accepted = security_check::accepted(&state.db, &found)
+        .await
+        .unwrap_or_default();
+    found
+        .into_iter()
+        .map(|f| {
+            let left = accepted.get(f.id).filter(|_| f.state == State::Care);
+            let status = match f.state {
+                State::Care if left.is_some() => Status::Accepted,
+                State::Care => Status::Warning,
+                State::Well => Status::Ok,
+                State::Off => Status::Off,
+                State::Unknown => Status::Unknown,
+            };
+            let mut facts = f.facts;
+            if let Some(at) = left {
+                facts["accepted_at"] = at.unix_timestamp().into();
+            }
+            let mut check = check(f.id, Category::Recommended, status, facts);
+            check.can_accept = f.state == State::Care;
+            check
+        })
+        .collect()
+}
+
+/// The person's own tokens and devices that nothing used for months.
+async fn own_access(state: &AppState, scope: Scope) -> Check {
+    const ID: &str = "own_access";
+    let read = async {
+        let mut tx = state.db.scoped(scope).await?;
+        security_check::idle_access(&mut tx).await
+    };
+    match read.await {
+        Ok((tokens, devices)) => check(
+            ID,
             Category::Recommended,
-            if n > 0 { Status::Warning } else { Status::Ok },
-            json!({ "without": n }),
+            if tokens + devices > 0 {
+                Status::Warning
+            } else {
+                Status::Ok
+            },
+            json!({ "tokens": tokens, "devices": devices, "days": security_check::IDLE_ACCESS_DAYS }),
         ),
-        None => check(
-            "admins_sign_in",
-            Category::Recommended,
-            Status::Unknown,
-            json!({}),
-        ),
+        Err(_) => check(ID, Category::Recommended, Status::Unknown, json!({})),
     }
 }
 
@@ -632,7 +676,8 @@ async fn code_sandbox(state: &AppState) -> Check {
     let initial = bragnan_agent::sandbox_features::Features::from_config(&state.cfg);
     let on = bragnan_agent::sandbox_features::for_instance(state.db.system(), initial).await;
     let browser_on = on.unwrap_or(initial).browser;
-    match client.health().await {
+    let (health, silent) = tokio::join!(client.health(), super::routes::sandbox_machines::silent(&client));
+    let mut found = match health {
         // It turned itself off: nothing starts in it, and it says why (ADR-0127).
         Ok(h) if h.off.is_some() || h.engine && h.starts == Some(false) => check(
             ID,
@@ -672,7 +717,15 @@ async fn code_sandbox(state: &AppState) -> Check {
             Status::Warning,
             json!({ "reachable": false }),
         ),
+    };
+    // The others and this server still do the work of a machine that takes none (ADR-0209).
+    if !silent.is_empty()
+        && let Some(facts) = found.facts.as_object_mut()
+    {
+        facts.insert("machines".into(), silent.join(", ").into());
+        found.status = Status::Warning;
     }
+    found
 }
 
 /// The instance's voice service (VO-001): reachable, with models installed, and the machine fit
@@ -748,15 +801,23 @@ async fn local_models(state: &AppState) -> Check {
 }
 
 fn single_sign_on(state: &AppState) -> Check {
-    match &state.cfg.oidc {
-        Some(o) => check(
-            "single_sign_on",
-            Category::Optional,
-            Status::Ok,
-            json!({ "name": o.name }),
-        ),
-        None => check("single_sign_on", Category::Optional, Status::Off, json!({})),
+    let names: Vec<&str> = [
+        state.cfg.oidc.as_ref().map(|o| o.name.as_str()),
+        state.cfg.saml.as_ref().map(|s| s.name.as_str()),
+        state.cfg.ldap.as_ref().map(|l| l.name.as_str()),
+    ]
+    .into_iter()
+    .flatten()
+    .collect();
+    if names.is_empty() {
+        return check("single_sign_on", Category::Optional, Status::Off, json!({}));
     }
+    check(
+        "single_sign_on",
+        Category::Optional,
+        Status::Ok,
+        json!({ "name": names.join(", ") }),
+    )
 }
 
 /// Whether a newer release is offered (H-003); off until update checks are set up.

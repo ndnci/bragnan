@@ -66,6 +66,7 @@
     "scanAnother": "En anden side",
     "scanDone": "Færdig",
     "scanName": "Scan {date}",
+    "sharedFailed": "Det, du delte, kunne ikke åbnes.",
     "voiceMode": "Tal med Bragnan",
     "mic": "Dikter",
     "voicePrivacy": "Telefonens talegenkendelse kan sende det, du siger, til Apple eller Google. Vil du beholde din stemme derhjemme, så vælg din instans’ stemme i indstillingerne.",
@@ -270,6 +271,15 @@
         "way_out": "Den internetudgang, der er valgt til API'er, lod intet slippe igennem. Kontrollér den, eller slå den fra, under Internetudgange.",
         "address_refused": "Denne API afviser serverens adresse. En internetudgang kan hjælpe: vælg en til API'er under Internetudgange."
       }
+    },
+    "media": {
+      "video": "Video på {name}",
+      "sound": "At lytte til på {name}",
+      "link": "På {name}",
+      "play": "Afspil her",
+      "stop": "Luk afspilleren",
+      "open": "Åbn på {name}",
+      "before": "Der kræves ikke noget af {name}, før du trykker på “{play}”. Derefter modtager den din adresse og adressen på denne Bragnan."
     }
   },
   "pick": {
@@ -297,6 +307,21 @@
     "refusedKey": "API'en nægtede denne nøgle.",
     "notReached": "Det kunne ikke forbindes. Siden forklarer hvorfor og lader dig rette det."
   },
+  "mcp": {
+    "title": "Forbind værktøjerne fra {name}?",
+    "address": "Adresse: {url}",
+    "outside": "Din assistent har lige læst noget udefra, f.eks. en webside. Sørg for, at dette er tjenestens egen adresse, før du forbinder den.",
+    "token": "Adgangstoken",
+    "tokenKept": "Det afprøves og opbevares derefter krypteret. Assistenten ser det aldrig.",
+    "connect": "Forbind",
+    "decline": "Afvis",
+    "onSite": "Åbn på siden",
+    "connected": "{name} er forbundet",
+    "declined": "Denne server blev afvist eller er siden blevet fjernet.",
+    "signIn": "Denne server beder dig om at logge ind: forbind den på siden, som lige er åbnet.",
+    "refusedToken": "Serveren nægtede dette token.",
+    "notReached": "Det kunne ikke forbindes. Siden forklarer hvorfor."
+  },
   "approval": {
     "title": "Tillad: {title}?",
     "allow": "Tillad",
@@ -316,7 +341,10 @@
     "anyAddress": "De andre valg handler om enhver adresse, uanset webstedet.",
     "sameAction": "De andre valg handler om hver gang den vil gøre dette.",
     "oneByOne": "Én ad gangen",
-    "denyAll": "Afvis disse"
+    "denyAll": "Afvis disse",
+    "everything": "Alt med {service}",
+    "everythingAbout": "Enhver handling af {service}, selv en der ikke kan fortrydes. “Altid” udelader dem, som tjenesten siger ødelægger noget.",
+    "everythingDestroys": "Enhver handling af {service}. Ikke “altid”: tjenesten siger, at denne ødelægger noget. Tillad den for sig selv, ovenfor."
   },
   "inbox": {
     "approvals": "Venter på dit svar",
@@ -349,6 +377,12 @@
       "silentInfo": "Kun i denne indbakke: ingen notifikation på denne telefon, dine chats eller e-mail.",
       "earlier": "En time tidligere",
       "later": "En time senere"
+    },
+    "again": {
+      "next": "Påmindelse {when}",
+      "stop": "Stop med at minde mig",
+      "stopped": "Ingen flere påmindelser om dette.",
+      "start": "Påmind mig igen"
     }
   },
   "tasks": {
@@ -515,5 +549,27 @@
     "openSettings": "Åbn denne telefons indstillinger",
     "old": "Det, der viser websider på denne telefon, er for gammelt til at lytte efter en sætning. På Android skal du opdatere “Android System WebView” i Play Butik; på en iPhone skal du opdatere iOS. Prøv derefter igen.",
     "failed": "Det, der lytter efter sætningen, startede ikke. Kontrollér, at denne telefon når din instans, og prøv igen."
+  },
+  "phoneAsks": {
+    "title": "Din assistent spørger denne telefon",
+    "get": {
+      "where": "Find, hvor jeg er",
+      "contact": "Vælg en kontakt",
+      "events": "Se mine begivenheder",
+      "add_event": "Åbn kalenderen"
+    },
+    "willSend": "Dette er alt, der sendes, én gang:",
+    "place": "Positionen af denne telefon, inden for {meters} m",
+    "noEvents": "Intet i disse dage.",
+    "events": "{count, plural, one {# begivenhed} other {# begivenheder}}",
+    "allDay": "Hele dagen",
+    "send": "Send",
+    "decline": "Svar ikke",
+    "sent": "Sendt til din assistent.",
+    "declined": "Ikke sendt.",
+    "notAllowed": "Denne telefon tillader ikke Bragnan at se dette. Du kan ændre det i dens indstillinger.",
+    "openSettings": "Åbn indstillingerne",
+    "failed": "Denne telefon kunne ikke give det. Prøv igen, eller svar ikke.",
+    "unavailable": "Denne version af appen kan ikke gøre dette."
   }
 }

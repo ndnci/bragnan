@@ -105,5 +105,33 @@
   "reminders": {
     "library": "Palauta kirjat kirjastoon",
     "cake": "Kysy Samilta kakusta"
+  },
+  "tables": {
+    "quotes": "Tarjoukset talolle",
+    "quotesAbout": "Kuka tarjosi mitä ja mitä päätin.",
+    "company": "Yritys",
+    "state": "Sijainti",
+    "asked": "Kysytty",
+    "received": "Saatu",
+    "accepted": "Hyväksytty",
+    "declined": "Hylätty",
+    "work": "Työ",
+    "roof": "Katto",
+    "gutters": "Sadevesikourut",
+    "terrace": "Terassi",
+    "price": "Hinta",
+    "deposit": "Käsiraha 30 %",
+    "visit": "Käynti",
+    "insured": "Vakuutettu",
+    "email": "Sähköposti",
+    "waiting": "Odottaa vastausta",
+    "books": "Kirjoja luettavaksi",
+    "title": "Otsikko",
+    "pages": "Sivut",
+    "read": "Luettu",
+    "before": "Luettava ennen",
+    "novel": "Lyhyt romaani meren rannalla",
+    "essay": "Essee kävelemisestä",
+    "letters": "Kirjeet, joita Nora ehdotti"
   }
 }

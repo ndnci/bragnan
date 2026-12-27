@@ -10,9 +10,11 @@ import {
   progressOf,
   type RequestCard,
 } from "@bragnan/client/cards";
+import { changesOf } from "@bragnan/client/changes";
 import { unwrap } from "@bragnan/sdk";
 import { useEffect, useState } from "react";
 import { api } from "./api";
+import { readAgain } from "./changes";
 import { LiveSource } from "./liveSource";
 import { forgetOne } from "./runsOver";
 import { stagesOf, type Stage } from "./runSteps";
@@ -65,6 +67,8 @@ export function useLiveCards(enabled: boolean): RequestCard[] {
   useEffect(() => {
     if (!enabled) return;
     let source: LiveSource | null = null;
+    /** It was connected before: what changed meanwhile was not heard. */
+    let before = false;
     const follow = () => {
       if (document.visibilityState === "hidden") {
         source?.close();
@@ -73,6 +77,11 @@ export function useLiveCards(enabled: boolean): RequestCard[] {
       }
       if (source) return;
       source = new LiveSource("/api/v1/runs/board/stream");
+      source.addEventListener("open", () => {
+        if (before) readAgain(qc);
+        before = true;
+      });
+      source.addEventListener("changed", (e) => readAgain(qc, changesOf((e as MessageEvent<string>).data)));
       source.addEventListener("board", (e) => {
         let now: RequestCard[];
         try {
@@ -80,15 +89,15 @@ export function useLiveCards(enabled: boolean): RequestCard[] {
         } catch {
           return;
         }
-        const before = qc.getQueryData<RequestCard[]>(CARDS) ?? [];
+        const were = qc.getQueryData<RequestCard[]>(CARDS) ?? [];
         qc.setQueryData(CARDS, now);
         // Taken up again, here or on another device: what was read of it is not its end any more.
         for (const c of now) if (!OVER.has(c.status)) forgetOne(c.run_id);
-        const fresh = news(before, now);
+        const fresh = news(were, now);
         if (fresh.length > 0) setTold(fresh);
         // A request was filed, or asked: what its topic holds changed.
         const filed = (cards: RequestCard[]) => cards.map((c) => [c.id, c.title, c.requests]).join();
-        if (filed(before) !== filed(now)) void qc.invalidateQueries({ queryKey: TOPIC });
+        if (filed(were) !== filed(now)) void qc.invalidateQueries({ queryKey: TOPIC });
         void qc.invalidateQueries({ queryKey: ["runs", "topics"] });
       });
     };
@@ -102,14 +111,15 @@ export function useLiveCards(enabled: boolean): RequestCard[] {
   return told;
 }
 
+export const topicQuery = (runId: string | undefined) => ({
+  queryKey: [...TOPIC, runId],
+  retry: false,
+  queryFn: () => unwrap(api.GET("/api/v1/runs/{id}/topic", { params: { path: { id: runId! } } })),
+});
+
 /** The topic of a request and what was asked in it, oldest first. */
 export function useTopic(runId: string | undefined) {
-  return useQuery({
-    queryKey: [...TOPIC, runId],
-    enabled: !!runId,
-    retry: false,
-    queryFn: () => unwrap(api.GET("/api/v1/runs/{id}/topic", { params: { path: { id: runId! } } })),
-  });
+  return useQuery({ ...topicQuery(runId), enabled: !!runId });
 }
 
 /** Takes a card away at once; it comes back if the server refuses. */

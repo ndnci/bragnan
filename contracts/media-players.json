@@ -1,0 +1,100 @@
+{
+  "$comment": "The players an answer can open where it is read (ADR-0180), and no other. `link`: a page of the platform, the parts it keeps in brackets; only what these patterns accept ever reaches `frame`, where {1} and {2} stand for them. `origin`: all the page may show in a frame, given to the browser as `frame-src`. `app_origin`: what the phone app opens in its place, where the platform asks for it. `height` in pixels, for sound; a video is 16:9. `start`: what the moment in the link (`t=90`, `t=1m30s`) is called there. A platform with `sites` runs on many servers: only those an administrator named (the setting `video_sites`) have a player, {site} is theirs, and `link` is read after the name of the server. Read by crates/core/src/players.rs and packages/client/src/media.ts.",
+  "players": [
+    {
+      "id": "youtube",
+      "name": "YouTube",
+      "kind": "video",
+      "origin": "https://www.youtube-nocookie.com",
+      "app_origin": "https://www.youtube.com",
+      "start": "start",
+      "rules": [
+        {
+          "link": "^https?://(?:www\\.|m\\.|music\\.)?youtube\\.com/(?:watch\\?(?:[^#]*&)?v=|shorts/|live/|embed/)([A-Za-z0-9_-]{11})(?![A-Za-z0-9_-])",
+          "frame": "/embed/{1}?autoplay=1"
+        },
+        {
+          "link": "^https?://youtu\\.be/([A-Za-z0-9_-]{11})(?![A-Za-z0-9_-])",
+          "frame": "/embed/{1}?autoplay=1"
+        },
+        {
+          "link": "^https?://(?:www\\.|m\\.|music\\.)?youtube\\.com/playlist\\?(?:[^#]*&)?list=([A-Za-z0-9_-]{10,64})(?![A-Za-z0-9_-])",
+          "frame": "/embed?listType=playlist&list={1}&autoplay=1"
+        }
+      ]
+    },
+    {
+      "id": "vimeo",
+      "name": "Vimeo",
+      "kind": "video",
+      "origin": "https://player.vimeo.com",
+      "rules": [
+        {
+          "link": "^https?://(?:www\\.)?(?:vimeo\\.com|player\\.vimeo\\.com/video)/([0-9]{4,12})/?(?:[?#].*)?$",
+          "frame": "/video/{1}?dnt=1&autoplay=1"
+        }
+      ]
+    },
+    {
+      "id": "dailymotion",
+      "name": "Dailymotion",
+      "kind": "video",
+      "origin": "https://geo.dailymotion.com",
+      "rules": [
+        {
+          "link": "^https?://(?:www\\.)?(?:dailymotion\\.com/(?:embed/)?video|dai\\.ly)/([a-z0-9]{5,12})(?![A-Za-z0-9])",
+          "frame": "/player.html?video={1}"
+        }
+      ]
+    },
+    {
+      "id": "peertube",
+      "name": "PeerTube",
+      "kind": "video",
+      "sites": true,
+      "origin": "https://{site}",
+      "rules": [
+        {
+          "link": "^/(?:w|videos/watch|videos/embed)/([A-Za-z0-9]{20,24}|[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})(?![A-Za-z0-9-])",
+          "frame": "/videos/embed/{1}?autoplay=1"
+        }
+      ]
+    },
+    {
+      "id": "soundcloud",
+      "name": "SoundCloud",
+      "kind": "sound",
+      "origin": "https://w.soundcloud.com",
+      "rules": [
+        {
+          "link": "^https?://(?:www\\.|m\\.)?soundcloud\\.com/([a-z0-9_-]{2,60})/sets/([a-z0-9_-]{1,200})/?(?:[?#].*)?$",
+          "frame": "/player/?url=https%3A%2F%2Fsoundcloud.com%2F{1}%2Fsets%2F{2}&auto_play=true",
+          "height": 352
+        },
+        {
+          "link": "^https?://(?:www\\.|m\\.)?soundcloud\\.com/(?!(?:discover|search|you|stations|charts|upload|settings)/)([a-z0-9_-]{2,60})/(?!(?:sets|tracks|albums|popular-tracks|reposts|likes|followers|following)(?:[/?#]|$))([a-z0-9_-]{1,200})/?(?:[?#].*)?$",
+          "frame": "/player/?url=https%3A%2F%2Fsoundcloud.com%2F{1}%2F{2}&auto_play=true",
+          "height": 166
+        }
+      ]
+    },
+    {
+      "id": "spotify",
+      "name": "Spotify",
+      "kind": "sound",
+      "origin": "https://open.spotify.com",
+      "rules": [
+        {
+          "link": "^https?://open\\.spotify\\.com/(?:intl-[a-z]{2,3}/)?(track|episode|show)/([A-Za-z0-9]{22})(?![A-Za-z0-9])",
+          "frame": "/embed/{1}/{2}",
+          "height": 152
+        },
+        {
+          "link": "^https?://open\\.spotify\\.com/(?:intl-[a-z]{2,3}/)?(album|playlist|artist)/([A-Za-z0-9]{22})(?![A-Za-z0-9])",
+          "frame": "/embed/{1}/{2}",
+          "height": 352
+        }
+      ]
+    }
+  ]
+}

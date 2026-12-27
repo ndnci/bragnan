@@ -26,10 +26,16 @@ const SECRET = /\bbg[a-z]_[A-Za-z0-9_-]{8,}|-----BEGIN [A-Z ]*PRIVATE KEY-----/;
 const SKIPPED = [/^\/api\/v1\/auth\/(?!sessions$|oidc$)/, /\/stream$/, /\/frames$/, /\/content$/];
 /**
  * Reads the server makes for the first page (lib/server.ts `loadHome`): a static page cannot, so
- * the browser reads them once while recording. Without them the demo's list of model providers
- * was empty.
+ * the browser reads them once while recording. The app does not ask again for what came with the page:
+ * without these, the demo had no list of model providers, and no count of the inbox.
  */
-const PRELOADED = ["/api/v1/providers/catalog", "/api/v1/setup/status"];
+export const PRELOADED = [
+  "/api/v1/setup/status",
+  "/api/v1/me",
+  "/api/v1/providers",
+  "/api/v1/providers/catalog",
+  "/api/v1/notifications/count",
+];
 
 function ours(page: Page, r: Response): URL | null {
   const url = new URL(r.url());

@@ -18,6 +18,8 @@ pub struct AppState {
     pub auth_limiter: Arc<RateLimiter>,
     /// Every API request, per client address (`BRAGNAN_API_RATE_LIMIT`); `None` when off.
     pub api_limiter: Option<Arc<RateLimiter>>,
+    /// Checks of the connected services of a person: each one reaches another server.
+    pub mcp_limiter: Arc<RateLimiter>,
     /// Tool calls from app interfaces, per user and app.
     pub app_call_limiter: Arc<RateLimiter>,
     /// The question "is this a verified domain?" (ADR-0075), per name and as a whole: Caddy asks it
@@ -42,6 +44,9 @@ pub struct AppState {
     pub url_signer: Arc<tokio::sync::OnceCell<bragnan_files::links::UrlSigner>>,
     /// Sign-in with an OpenID Connect provider, when configured.
     pub oidc: Option<Arc<bragnan_identity::oidc::Provider>>,
+    /// Sign-in with a SAML provider, and with the passwords of an LDAP directory (ADR-0208), when configured.
+    pub saml: Option<Arc<bragnan_identity::saml::Provider>>,
+    pub ldap: Option<Arc<bragnan_identity::ldap::Directory>>,
     /// HTTP counters for Prometheus (filled only when metrics are on).
     pub metrics: Arc<crate::metrics::HttpMetrics>,
     /// The app sandbox, started on first use (checking packages administrators add).
@@ -111,6 +116,8 @@ impl AppState {
             calendar: set.calendar,
             drives: set.drives,
             oidc: set.oidc,
+            saml: set.saml,
+            ldap: set.ldap,
             api_limiter: set.api_limiter,
             github: bragnan_github::Settings::from_config(&cfg),
             sandbox: bragnan_sandbox::client::SandboxClient::from_config(&cfg),
@@ -129,6 +136,8 @@ impl AppState {
             db,
             // 10 attempts per 5 minutes per (ip, route) — generous for humans, slow for brute force.
             auth_limiter: Arc::new(RateLimiter::new(10, Duration::from_secs(300))),
+            // Enough to connect a few services and mend their addresses in one go.
+            mcp_limiter: Arc::new(RateLimiter::new(30, Duration::from_secs(300))),
             app_call_limiter: Arc::new(RateLimiter::new(60, Duration::from_secs(60))),
             domain_name_limiter: Arc::new(RateLimiter::new(20, Duration::from_secs(60))),
             domains_limiter: Arc::new(RateLimiter::new(600, Duration::from_secs(60))),
@@ -153,6 +162,10 @@ impl AppState {
             calendar: set.calendar,
             drives: set.drives,
             oidc: set.oidc,
+            saml: set.saml,
+            ldap: set.ldap,
+            // The browser that was chosen, the limits: it holds them.
+            sandbox: bragnan_sandbox::client::SandboxClient::from_config(&cfg),
             api_limiter: if same_rate {
                 self.api_limiter.clone()
             } else {
@@ -173,6 +186,8 @@ struct Configured {
     calendar: bragnan_calendar::Settings,
     drives: Arc<bragnan_drives::Service>,
     oidc: Option<Arc<bragnan_identity::oidc::Provider>>,
+    saml: Option<Arc<bragnan_identity::saml::Provider>>,
+    ldap: Option<Arc<bragnan_identity::ldap::Directory>>,
     api_limiter: Option<Arc<RateLimiter>>,
 }
 
@@ -217,12 +232,28 @@ impl Configured {
                         scanning: cfg.files.clamav_addr.is_some(),
                     },
                 })
+                .with_old_server(&bragnan_agent::imports::remote::Access::from_config(
+                    cfg,
+                    envelope.clone(),
+                    files.clone(),
+                ))
                 .with_mail(bragnan_mail::Settings {
                     private_hosts: cfg.mail_private_hosts.clone(),
                     oauth: oauth.clone(),
                 })
                 .with_calendar(calendar.clone())
                 .with_apis(std::sync::Arc::new(cfg.api_private.clone()))
+                .with_service_events(bragnan_agent::tools::mcp::McpAccess {
+                    private_origins: std::sync::Arc::new(cfg.mcp_private.clone()),
+                    oauth: oauth.clone(),
+                    ..Default::default()
+                })
+                .with_mcp_servers(bragnan_agent::tools::mcp::McpAccess {
+                    private_origins: std::sync::Arc::new(cfg.mcp_private.clone()),
+                    oauth: oauth.clone(),
+                    agents: cfg.features.has(bragnan_mcp::a2a::FEATURE),
+                    ..Default::default()
+                })
                 .with_github(bragnan_github::Settings::from_config(cfg))
                 .with_addresses(bragnan_addresses::Addresses::from_config(cfg))
                 .with_sandbox(bragnan_sandbox::client::SandboxClient::from_config(cfg))
@@ -252,6 +283,17 @@ impl Configured {
                     cfg.mode == bragnan_core::config::Mode::Production,
                 ))
             }),
+            saml: cfg.saml.clone().map(|s| {
+                Arc::new(bragnan_identity::saml::Provider::new(
+                    s,
+                    &cfg.public_url,
+                    cfg.mode == bragnan_core::config::Mode::Production,
+                ))
+            }),
+            ldap: cfg
+                .ldap
+                .clone()
+                .map(|l| Arc::new(bragnan_identity::ldap::Directory::new(l))),
             api_limiter: (cfg.api_rate_limit > 0)
                 .then(|| Arc::new(RateLimiter::new(cfg.api_rate_limit, Duration::from_secs(60)))),
         }

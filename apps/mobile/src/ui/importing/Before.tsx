@@ -4,7 +4,7 @@ import { StyleSheet, View } from "react-native";
 import { useFormatter, useTranslations } from "use-intl";
 import { cardsOfPreview, costOf, IMPORT_PARTS, isPart, priceOf } from "@bragnan/client/imports";
 import type { Schemas } from "@bragnan/sdk";
-import { Button, Card, Label, Note, Row, Title, Toggle } from "../kit";
+import { Button, Card, Label, Note, Notice, Row, Title, Toggle } from "../kit";
 import { Pick } from "../Pick";
 import { useTheme } from "../theme";
 import { ImportCards, Tick } from "./Cards";
@@ -177,7 +177,7 @@ export function Before({
       </Card>
 
       <Note>{t("preview.kept")}</Note>
-      {nothing && <Note tone="warn">{t("preview.nothing")}</Note>}
+      {nothing && <Notice tone="warn">{t("preview.nothing")}</Notice>}
       <Button
         label={t("preview.run")}
         busy={starting}

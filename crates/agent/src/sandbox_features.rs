@@ -154,6 +154,26 @@ pub async fn reconcile_images(
         return Ok(());
     };
     let on = for_instance(pool, initial).await?;
+    // The other machines (ADR-0209) have the same, but for the workshops: those stay on this one. One that does not
+    // answer keeps nobody waiting: it is asked again in an hour, or when it is added.
+    for m in sandbox.others() {
+        let on = Features {
+            workshop: false,
+            ..on
+        };
+        if let Err(e) = images_of(m, on, again).await {
+            let name = m.machine().map(|m| m.name.as_str()).unwrap_or_default();
+            tracing::warn!(machine = name, error = %e.message, "a sandbox machine did not get its images");
+        }
+    }
+    images_of(sandbox, on, again).await
+}
+
+async fn images_of(
+    sandbox: &bragnan_sandbox::client::SandboxClient,
+    on: Features,
+    again: bool,
+) -> Result<(), Error> {
     let health = sandbox.health().await?;
     let one_browser = health.browsers.is_empty();
     if !one_browser {
@@ -178,7 +198,8 @@ pub async fn reconcile_images(
     Ok(())
 }
 
-/// The browser that was chosen (ADR-0153), and one that draws to photograph apps when that one does not. The others
+/// The browser that was chosen (ADR-0153), the one of helpers (ADR-0161), and one that draws to photograph apps when
+/// the first one does not. The others
 /// go once those are there: a download that fails does not leave the instance without a browser.
 async fn reconcile_browsers(
     sandbox: &bragnan_sandbox::client::SandboxClient,
@@ -191,7 +212,8 @@ async fn reconcile_browsers(
         .app_builds
         .then(|| health.engine_that_draws(sandbox.engine()))
         .flatten();
-    let kept: Vec<_> = [used, draws].into_iter().flatten().collect();
+    let helpers = on.browser.then(|| sandbox.engine_of_helpers(health)).flatten();
+    let kept: Vec<_> = [used, draws, helpers].into_iter().flatten().collect();
     // One's own browser is driven from the image of another one: that image stays for both.
     let stays = |id: &str| {
         bragnan_core::browser_engines::get(id).is_some_and(|e| kept.iter().any(|k| k.image == e.image))

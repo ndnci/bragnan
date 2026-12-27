@@ -431,6 +431,38 @@ async fn an_openclaw_folder_is_previewed_then_imported_where_each_part_belongs()
 }
 
 #[tokio::test]
+async fn a_skill_whose_name_is_taken_comes_under_another_one() {
+    let w = world().await;
+    let mut tx = w.db.scoped(w.me).await.unwrap();
+    let draft = bragnan_agent::skills::Draft {
+        name: "weekly-review".into(),
+        description: "Mine".into(),
+        instructions: "Do it my way.".into(),
+        tools: Vec::new(),
+    };
+    bragnan_agent::skills::create(&mut tx, w.me, draft, "user", serde_json::json!({}))
+        .await
+        .unwrap();
+    tx.commit().await.unwrap();
+
+    let p = upload(&w, "openclaw").await;
+    let done = run_import(&w.x, w.me, p.id, &[], &Read::default()).await.unwrap();
+    let skill = &done.report.unwrap().skills[0];
+    assert_eq!(skill.name.as_deref(), Some("weekly-review-openclaw"));
+    assert!(
+        skill.skill_id.is_some() && skill.error.is_none(),
+        "{:?}",
+        skill.error
+    );
+    let mut tx = w.db.scoped(w.me).await.unwrap();
+    let names: Vec<String> = sqlx::query_scalar("SELECT name FROM skills ORDER BY name")
+        .fetch_all(&mut *tx)
+        .await
+        .unwrap();
+    assert_eq!(names, ["weekly-review", "weekly-review-openclaw"]);
+}
+
+#[tokio::test]
 async fn hermes_claude_code_and_chatgpt_archives_are_imported_too() {
     let w = world().await;
 
@@ -818,6 +850,20 @@ async fn what_is_left_aside_comes_later_from_the_same_archive() {
         .unwrap();
     assert_eq!(all.total, 2);
     tx.commit().await.unwrap();
+
+    // Only a key that was left aside, once it is ticked. What is there already is not made twice.
+    let ticked = [Choice {
+        id: "s3".into(),
+        as_provider: false,
+    }];
+    let before = count(&w, "SELECT count(*) FROM conversations").await;
+    let automations = automations_of(&w).await.len();
+    let keys = run_import(&w.x, w.me, p.id, &ticked, &read).await.unwrap();
+    let r = keys.report.unwrap();
+    assert_eq!(r.secrets[2].outcome, "vault");
+    assert!(r.check.unwrap().whole);
+    assert_eq!(count(&w, "SELECT count(*) FROM conversations").await, before);
+    assert_eq!(automations_of(&w).await.len(), automations);
 
     // Each time had its own backup before it, and undoing takes away what all of them brought.
     let saved = [first.backup_id, second.backup_id, third.backup_id];

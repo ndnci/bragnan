@@ -15,6 +15,7 @@ use uuid::Uuid;
 use crate::board::{ASKED, CARD, CardState, LIVE};
 use crate::tools::builtin::like_pattern;
 use crate::tools::{Effect, Risk, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
+use crate::versions::AGAIN;
 
 /// What a request that looks for others is for (`runs.purpose`).
 pub const FIND: &str = "find";
@@ -40,7 +41,8 @@ const SEARCHED: i32 = 50_000;
 /// Where a request is at, in SQL, as [`CardState`] says it (a test compares both).
 const STATE: &str = "CASE r.status::text
       WHEN 'queued' THEN 'queued' WHEN 'running' THEN 'running' WHEN 'waiting_user' THEN 'waiting'
-      WHEN 'paused' THEN CASE WHEN r.stop_reason IS NULL THEN 'paused' ELSE 'waiting' END
+      WHEN 'paused' THEN CASE WHEN r.gives_way_to IS NOT NULL OR r.waits_for IS NOT NULL THEN 'queued'
+                              WHEN r.stop_reason IS NULL THEN 'paused' ELSE 'waiting' END
       WHEN 'cancelled' THEN 'stopped' WHEN 'failed' THEN 'blocked'
       ELSE CASE WHEN r.stop_reason IS NOT NULL THEN 'blocked'
                 WHEN r.seen_at IS NULL AND r.trigger <> 'channel' THEN 'unread' ELSE 'done' END END";
@@ -132,6 +134,7 @@ pub async fn topics(tx: &mut Tx, q: &TopicsQuery) -> Result<Topics, Error> {
             "WITH mine AS (
                SELECT {CARD} AS id, r.context_id, r.id AS run_id, r.conversation_id, r.created_at, m.content,
                       {LIVE} AS live, r.status = 'waiting_user' AS waits, {STATE} AS state,
+                      {AGAIN} AS again,
                       r.tokens_in + r.tokens_out + coalesce(h.tokens, 0) AS tokens,
                       r.cost_micros + coalesce(h.cost, 0) AS cost
                FROM runs r JOIN conversations v ON v.id = r.conversation_id
@@ -142,7 +145,7 @@ pub async fn topics(tx: &mut Tx, q: &TopicsQuery) -> Result<Topics, Error> {
                                GROUP BY parent_run_id) h ON h.parent_run_id = r.id
                WHERE r.user_id = app_user() AND {ASKED} AND {LISTED}
              ), told AS (
-               SELECT id, count(*) AS requests, min(created_at) AS first_at, max(created_at) AS asked_at,
+               SELECT id, count(*) FILTER (WHERE NOT again) AS requests, min(created_at) AS first_at, max(created_at) AS asked_at,
                       sum(tokens)::bigint AS tokens, sum(cost)::bigint AS cost_micros
                FROM mine GROUP BY id
              ), lead AS (

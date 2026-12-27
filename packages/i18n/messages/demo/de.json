@@ -105,5 +105,33 @@
   "reminders": {
     "library": "Die Bücher in die Bibliothek zurückbringen",
     "cake": "Sam nach dem Kuchen fragen"
+  },
+  "tables": {
+    "quotes": "Angebote für das Haus",
+    "quotesAbout": "Wer was angeboten hat und was ich entschieden habe.",
+    "company": "Unternehmen",
+    "state": "Wo es ist",
+    "asked": "Angefragt",
+    "received": "Erhalten",
+    "accepted": "Angenommen",
+    "declined": "Abgelehnt",
+    "work": "Arbeit",
+    "roof": "Dach",
+    "gutters": "Dachrinnen",
+    "terrace": "Terrasse",
+    "price": "Preis",
+    "deposit": "Anzahlung bei 30 %",
+    "visit": "Besuch",
+    "insured": "Versichert",
+    "email": "E-Mail",
+    "waiting": "Warte auf Antwort",
+    "books": "Bücher zum Lesen",
+    "title": "Titel",
+    "pages": "Seiten",
+    "read": "Gelesen",
+    "before": "Vorher zu lesen",
+    "novel": "Ein kurzer Roman am Meer",
+    "essay": "Ein Essay über das Gehen",
+    "letters": "Die Briefe, die Nora vorgeschlagen hat"
   }
 }

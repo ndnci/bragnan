@@ -3,6 +3,8 @@
 //! works is always there; one that ended leaves some time after it was read, or when it is put
 //! away. Nothing is deleted: the requests stay in the history and in Activity.
 
+use std::collections::HashSet;
+
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{Tx, db_err, sqlx};
 use serde::Serialize;
@@ -12,6 +14,7 @@ use uuid::Uuid;
 
 use crate::events;
 use crate::private::Private;
+use crate::versions::{self, AGAIN, Among};
 
 /// Cards given at once: those at work first, then the latest.
 pub const PAGE: i64 = 40;
@@ -28,8 +31,11 @@ const MAX_REQUESTS: i64 = 200;
 
 /// The topic of a request, or its conversation until it is filed (always, in private mode).
 pub(crate) const CARD: &str = "coalesce(r.context_id, r.conversation_id)";
-/// What the person asked themselves: not helpers, automations or other apps.
-pub(crate) const ASKED: &str = "r.parent_run_id IS NULL AND r.trigger IN ('user', 'channel')";
+/// What the person asked themselves, and what went on from there towards their goal: not helpers, automations or
+/// other apps.
+pub(crate) const ASKED: &str =
+    "r.parent_run_id IS NULL AND r.trigger IN ('user', 'channel', 'request', 'goal')
+    AND (NOT r.compared OR r.chosen_at IS NOT NULL)";
 pub(crate) const LIVE: &str = "r.status IN ('queued', 'running', 'waiting_user', 'paused')";
 
 /// Where a card is at.
@@ -79,8 +85,10 @@ impl CardState {
         }
     }
 
-    fn of(status: &str, stopped_early: bool, seen: bool) -> Self {
+    fn of(status: &str, stopped_early: bool, gives_way: bool, seen: bool) -> Self {
         match status {
+            // It lets an urgent request go first (ADR-0172): its turn comes by itself.
+            "paused" if gives_way => CardState::Queued,
             "queued" => CardState::Queued,
             "running" => CardState::Running,
             "waiting_user" => CardState::Waiting,
@@ -119,7 +127,7 @@ pub struct Card {
     pub state: CardState,
     pub plan: Option<Value>,
     pub steps: Vec<CardStep>,
-    /// How many requests the topic holds.
+    /// How many requests the topic holds. The versions of one message count once.
     pub requests: i64,
     pub created_at: OffsetDateTime,
     pub finished_at: Option<OffsetDateTime>,
@@ -139,6 +147,7 @@ struct Row {
     question: String,
     status: String,
     stop_reason: Option<String>,
+    gives_way: bool,
     seen: bool,
     plan: Option<Value>,
     requests: i64,
@@ -167,19 +176,29 @@ impl Part {
     };
 }
 
+/// The spaces the person is in.
+pub async fn spaces(tx: &mut Tx) -> Result<HashSet<Uuid>, Error> {
+    let ids: Vec<Uuid> = sqlx::query_scalar("SELECT unnest(app_workspaces())")
+        .fetch_all(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    Ok(ids.into_iter().collect())
+}
+
 /// The cards of the signed-in person, the topic asked about last first. A card shows the request of
 /// its topic that matters now: the one that waits for them, else the one at work, else the last.
 /// `keep_hours`: how long one that ended stays once read, [`FOREVER`] until it is put away.
 pub async fn cards(tx: &mut Tx, keep_hours: i32, part: Part) -> Result<Vec<Card>, Error> {
     let rows = sqlx::query_as::<_, Row>(sqlx::AssertSqlSafe(format!(
         "WITH mine AS (
-           SELECT {CARD} AS card, r.id, r.created_at, {LIVE} AS live, r.put_away_at, r.finished_at,
+           SELECT {CARD} AS card, r.id, r.created_at, r.chosen_at, {LIVE} AS live, r.put_away_at, r.finished_at,
                   r.status::text AS status,
                   -- What came by a messaging app was read there.
                   coalesce(r.seen_at, CASE WHEN r.trigger = 'channel' THEN r.finished_at END) AS seen_at
            FROM runs r JOIN conversations v ON v.id = r.conversation_id AND v.archived_at IS NULL
                   -- Looking for a request leaves nothing to come back to (ADR-0119).
-                  AND (v.private IS NULL OR ($5 AND v.forget_at IS NULL AND r.purpose IS NULL))
+                  AND (v.private IS NULL OR ($5 AND v.forget_at IS NULL AND r.purpose IS NULL
+                       AND r.interprets IS NULL))
            WHERE r.user_id = app_user() AND {ASKED} AND r.input_message_id IS NOT NULL
              AND ({LIVE} OR $2 = {FOREVER}
                   OR r.created_at > now() - greatest(make_interval(days => $1), make_interval(hours => $2)))
@@ -192,14 +211,16 @@ pub async fn cards(tx: &mut Tx, keep_hours: i32, part: Part) -> Result<Vec<Card>
          ), lead AS (
            SELECT DISTINCT ON (card) card, id, asked_at, seen_at IS NOT NULL AS seen
            FROM shown JOIN mine USING (card)
-           ORDER BY card, live DESC, status = 'waiting_user' DESC, created_at DESC
+           -- The last one, or the version of a message the person went back to since (ADR-0199).
+           ORDER BY card, live DESC, status = 'waiting_user' DESC, greatest(created_at, chosen_at) DESC
          )
          SELECT l.card, r.context_id, c.title, r.id AS run_id, r.conversation_id,
-                left(m.content, 300) AS question, r.status::text AS status, r.stop_reason, l.seen, r.plan,
+                left(m.content, 300) AS question, r.status::text AS status, r.stop_reason,
+                (r.gives_way_to IS NOT NULL OR r.waits_for IS NOT NULL) AS gives_way, l.seen, r.plan,
                 CASE WHEN r.context_id IS NULL
                   THEN (SELECT count(*) FROM runs r WHERE r.conversation_id = l.card
-                          AND r.context_id IS NULL AND {ASKED})
-                  ELSE (SELECT count(*) FROM runs r WHERE r.context_id = l.card AND {ASKED})
+                          AND r.context_id IS NULL AND {ASKED} AND NOT {AGAIN})
+                  ELSE (SELECT count(*) FROM runs r WHERE r.context_id = l.card AND {ASKED} AND NOT {AGAIN})
                 END AS requests,
                 r.created_at, r.finished_at, l.asked_at, v.private, v.updated_at AS last_at
          FROM lead l JOIN runs r ON r.id = l.id JOIN conversations v ON v.id = r.conversation_id
@@ -237,7 +258,7 @@ pub async fn cards(tx: &mut Tx, keep_hours: i32, part: Part) -> Result<Vec<Card>
                     .unwrap_or_else(|| bragnan_memory::contexts::title_from(&r.question)),
                 run_id: r.run_id,
                 conversation_id: r.conversation_id,
-                state: CardState::of(&r.status, r.stop_reason.is_some(), r.seen),
+                state: CardState::of(&r.status, r.stop_reason.is_some(), r.gives_way, r.seen),
                 question: r.question,
                 status: r.status,
                 plan: r.plan,
@@ -312,6 +333,10 @@ pub async fn put_away(tx: &mut Tx, card: Uuid) -> Result<(), Error> {
 /// A request of a topic, to go from one to the next.
 #[derive(Debug, Clone, Serialize, sqlx::FromRow)]
 pub struct TopicRequest {
+    /// When its message was asked in several wordings: the request of each version, itself among them, the first one
+    /// first. Empty otherwise.
+    #[sqlx(skip)]
+    pub versions: Vec<Uuid>,
     pub run_id: Uuid,
     pub conversation_id: Uuid,
     pub question: String,
@@ -329,23 +354,39 @@ pub struct Topic {
 }
 
 /// The topic of a request and what was asked in it, oldest first: the latest ones, or those asked before the
-/// request `before`.
+/// request `before`. Of a message asked again in other words, the version the topic is at (ADR-0199), unless the request
+/// is in another one: then that one.
 pub async fn topic(tx: &mut Tx, run_id: Uuid, before: Option<Uuid>) -> Result<Topic, Error> {
     let run = crate::runs::get(tx, run_id).await?;
+    let among = match run.context_id {
+        Some(topic) => Among::Topic(topic),
+        None => Among::Conversation(run.conversation_id),
+    };
+    let at = versions::at(tx, among, None).await?.flatten();
+    let mut path = versions::path(tx, at).await?;
+    if !path.holds(run.branch_id, run.created_at) {
+        path = versions::path(tx, run.branch_id).await?;
+    }
     let mut requests = sqlx::query_as::<_, TopicRequest>(sqlx::AssertSqlSafe(format!(
         "SELECT r.id AS run_id, r.conversation_id, left(m.content, 300) AS question, r.status::text AS status,
                 r.created_at
          FROM runs r JOIN messages m ON m.id = r.input_message_id
          WHERE CASE WHEN $1::uuid IS NULL THEN r.conversation_id = $2 AND r.context_id IS NULL
                     ELSE r.context_id = $1 END
-           AND r.user_id = app_user() AND {ASKED}
+           AND r.user_id = app_user() AND ({ASKED} OR r.id = $7)
            AND ($4::uuid IS NULL OR (r.created_at, r.id) < (SELECT b.created_at, b.id FROM runs b WHERE b.id = $4))
+           AND EXISTS (SELECT 1 FROM unnest($5::uuid[], $6::timestamptz[]) AS p(branch, until)
+                       WHERE p.branch = coalesce(r.branch_id, '00000000-0000-0000-0000-000000000000')
+                         AND (p.until IS NULL OR r.created_at < p.until))
          ORDER BY r.created_at DESC, r.id DESC LIMIT $3"
     )))
     .bind(run.context_id)
     .bind(run.conversation_id)
     .bind(MAX_REQUESTS + 1)
     .bind(before)
+    .bind(path.branches)
+    .bind(path.until)
+    .bind(run_id)
     .fetch_all(&mut **tx)
     .await
     .map_err(db_err)?;
@@ -353,6 +394,11 @@ pub async fn topic(tx: &mut Tx, run_id: Uuid, before: Option<Uuid>) -> Result<To
     let more = requests.len() > most;
     requests.truncate(most);
     requests.reverse();
+    let ids: Vec<Uuid> = requests.iter().map(|r| r.run_id).collect();
+    let mut several = versions::of(tx, &ids).await?;
+    for r in &mut requests {
+        r.versions = several.remove(&r.run_id).unwrap_or_default();
+    }
     let title: Option<String> = sqlx::query_scalar("SELECT title FROM contexts WHERE id = $1")
         .bind(run.context_id)
         .fetch_optional(&mut **tx)
@@ -376,12 +422,13 @@ mod tests {
 
     #[test]
     fn where_a_card_is_at() {
-        let at = |status, early, seen| CardState::of(status, early, seen).as_str();
+        let at = |status, early, seen| CardState::of(status, early, false, seen).as_str();
         assert_eq!(at("queued", false, false), "queued");
         assert_eq!(at("running", false, false), "running");
         assert_eq!(at("waiting_user", false, false), "waiting");
         assert_eq!(at("paused", false, false), "paused");
         assert_eq!(at("paused", true, false), "waiting");
+        assert_eq!(CardState::of("paused", false, true, false), CardState::Queued);
         assert_eq!(at("succeeded", false, false), "unread");
         assert_eq!(at("succeeded", false, true), "done");
         // Stopped before its end or failed: read or not, something is left to decide.

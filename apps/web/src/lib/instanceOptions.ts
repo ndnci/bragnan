@@ -2,8 +2,17 @@ import type { InstanceSetting, InstanceSettingField } from "./api";
 
 /** The units each card shows; a unit the server knows and the app does not is left out. */
 export const OPTION_CARDS = {
-  services: ["google", "microsoft", "dropbox", "web_search", "papers", "together", "tuning_localai"],
-  signOn: ["oidc"],
+  services: [
+    "google",
+    "microsoft",
+    "dropbox",
+    "web_search",
+    "papers",
+    "together",
+    "tuning_localai",
+    "traces",
+  ],
+  signOn: ["oidc", "saml", "ldap"],
   chatApps: [
     "telegram",
     "whatsapp",
@@ -52,6 +61,7 @@ export const OPTION_CARDS = {
     "private_ssh",
   ],
   trusted: ["app_registries", "app_publishers"],
+  videos: ["video_sites"],
   proxies: ["trusted_proxies"],
   updates: ["update_channel", "auto_updates"],
   installCount: ["install_count"],
@@ -59,18 +69,57 @@ export const OPTION_CARDS = {
   home: ["home_layout"],
   wake: ["wake_phrase"],
   // Shown by FeaturesSettings, with every other feature that is on or off.
-  features: ["feature_openai_api", "feature_answer_links", "feature_morning_brief", "feature_read_scans"],
-  // Shown by SandboxLimits and SandboxBrowsers, with what the server recommends.
+  features: [
+    "feature_requests_together",
+    "feature_openai_api",
+    "feature_scim",
+    "feature_answer_links",
+    "feature_public_apps",
+    "feature_morning_brief",
+    "feature_read_scans",
+    "feature_kept_folders",
+    "feature_memory_tidy",
+    "feature_contacts",
+    "feature_edit_messages",
+    "feature_compare_models",
+    "feature_office_files",
+    "feature_outside_media",
+    "feature_import_assistant",
+    "feature_tables",
+    "feature_tasks_alone",
+    "feature_automation_care",
+    "feature_goals",
+    "feature_packs",
+    "feature_demonstrations",
+    "feature_mcp_screens",
+    "feature_interpreter",
+    "feature_live_talk",
+    "feature_talk_sight",
+    "feature_phone_calls",
+    "feature_recordings",
+    "feature_your_browser",
+    "feature_coding_agents",
+    "feature_outside_agents",
+    "feature_your_phone",
+    "feature_security_check",
+    "feature_second_opinion",
+    "feature_own_checks",
+    "feature_traps",
+    "feature_trap_reader",
+  ],
+  // Shown by SandboxLimits, SandboxBrowsers and SandboxMachines, with what the server recommends.
   sandbox: [
     "browser_engine",
+    "helpers_browser",
     "own_browser",
+    "sandbox_machines",
     "browser_camouflage",
     "sandbox_programs",
     "sandbox_workshops",
     "sandbox_builds",
   ],
   models: ["model_retries", "model_failover", "topics", "private_hours", "private_listed", "learning"],
-  requests: ["request_limits", "research", "thinking"],
+  requests: ["request_limits", "research", "go_on_alone", "thinking"],
 } as const;
 
 export type OptionCardId = keyof typeof OPTION_CARDS;
@@ -110,7 +159,10 @@ export const SERVICES: Record<
   },
   dropbox: { console: "https://www.dropbox.com/developers/apps", guide: "docs/operations/drives#dropbox" },
   oidc: { guide: "docs/operations/single-sign-on" },
+  saml: { guide: "docs/operations/company-directory#saml" },
+  ldap: { guide: "docs/operations/company-directory#ldap" },
   own_browser: { guide: "docs/operations/sandbox#your-own-browser" },
+  sandbox_machines: { guide: "docs/operations/sandbox-machines" },
   telegram: {
     console: "https://t.me/BotFather",
     guide: "docs/operations/chat-apps#telegram",
@@ -170,6 +222,7 @@ export const SERVICES: Record<
     guide: "docs/operations/training#together-ai",
   },
   tuning_localai: { guide: "docs/operations/training#a-localai-of-yours" },
+  traces: { guide: "docs/operations/traces" },
 };
 
 /** A service is set up or not; anything else has a value. */

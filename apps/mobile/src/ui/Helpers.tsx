@@ -5,7 +5,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "use-intl";
 import { unwrap } from "@bragnan/sdk";
 import { useApi } from "@/state";
-import { Button, Note } from "./kit";
+import { Button, Note, Notice } from "./kit";
 import { Sheet } from "./Sheet";
 import { useTheme } from "./theme";
 import { Text } from "@/ui/Text";
@@ -49,7 +49,7 @@ export function Helpers({ runId, busy }: { runId: string; busy: boolean }) {
         onPress={() => setOpen(true)}
       />
       <Sheet open={open} title={t("title")} close={tp("close")} onClose={() => setOpen(false)}>
-        {failed && <Note tone="danger">{tc("error")}</Note>}
+        {failed && <Notice tone="danger">{tc("error")}</Notice>}
         <ScrollView>
           {data.helpers.map((h) => (
             <View key={h.id} style={[styles.row, { borderColor: theme.line }]}>

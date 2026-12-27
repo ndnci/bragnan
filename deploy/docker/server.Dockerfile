@@ -39,6 +39,25 @@ RUN set -eu; \
     cp "/tmp/$name/lib/libonnxruntime.so.$ORT_VERSION" /out/lib/libonnxruntime.so; \
     cp "/tmp/$name/LICENSE" "/tmp/$name/ThirdPartyNotices.txt" /out/doc/
 
+# What reads the sound of recordings and videos (ADR-0167): ffmpeg with the decoders of sound alone, no network, no
+# playlist, no picture and nothing under the GPL. Its source is the official release, checked against its checksum,
+# itself taken from the archive whose signature was verified (FCF986EA15E6E293A5644F10B4322F04D67658D8).
+FROM ${RUST_IMAGE} AS ffmpeg
+ARG FFMPEG_VERSION=9.1
+ARG FFMPEG_SHA256=1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433
+COPY deploy/docker/ffmpeg-sound.sh /tmp/
+RUN set -eu; \
+    curl -fsSL "https://ffmpeg.org/releases/ffmpeg-$FFMPEG_VERSION.tar.xz" -o /tmp/ffmpeg.tar.xz; \
+    echo "$FFMPEG_SHA256  /tmp/ffmpeg.tar.xz" | sha256sum -c -; \
+    mkdir /tmp/ffmpeg; \
+    tar -C /tmp/ffmpeg --strip-components=1 -xJf /tmp/ffmpeg.tar.xz; \
+    cd /tmp/ffmpeg; \
+    sh /tmp/ffmpeg-sound.sh; \
+    mkdir -p /out/lib /out/doc; \
+    install -m 0755 ffmpeg /out/lib/ffmpeg; \
+    cp LICENSE.md COPYING.LGPLv2.1 /tmp/ffmpeg-sound.sh /out/doc/; \
+    echo "https://ffmpeg.org/releases/ffmpeg-$FFMPEG_VERSION.tar.xz" >/out/doc/SOURCE
+
 # The dependencies are compiled in a layer of their own (cargo-chef), which changes only with the
 # manifests, the lock file or the toolchain: with a build cache, only Bragnan's own crates are left
 # to compile. cargo-chef is the official release, checked against its checksum.
@@ -136,6 +155,8 @@ RUN apt-get update \
 COPY --from=build /out/ /usr/local/bin/
 COPY --from=onnxruntime /out/lib/ /usr/local/lib/onnxruntime/
 COPY --from=onnxruntime /out/doc/ /usr/share/doc/onnxruntime/
+COPY --from=ffmpeg /out/lib/ /usr/local/lib/bragnan/
+COPY --from=ffmpeg /out/doc/ /usr/share/doc/ffmpeg/
 ENV ORT_DYLIB_PATH=/usr/local/lib/onnxruntime/libonnxruntime.so \
     BRAGNAN_STORAGE_DIR=/var/lib/bragnan \
     BRAGNAN_BIND_ADDR=0.0.0.0:8080 \

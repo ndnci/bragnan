@@ -4,7 +4,7 @@ import { StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useTranslations } from "use-intl";
 import { useApp } from "@/state";
-import { Button, Note } from "./kit";
+import { Button, Notice } from "./kit";
 import { useTheme } from "./theme";
 
 export function NoticeBanner() {
@@ -16,23 +16,25 @@ export function NoticeBanner() {
   if (!notice) return null;
   return (
     <SafeAreaView edges={["top"]} style={{ backgroundColor: theme.surface }}>
-      <View accessibilityRole="alert" style={[styles.box, { borderColor: theme.line }]}>
+      <View style={[styles.box, { borderColor: theme.line }]}>
         {notice.kind === "signedOut" && (
           <>
-            <Note tone="danger">{t("signedOut", { host: notice.host })}</Note>
+            <Notice tone="danger">{t("signedOut", { host: notice.host })}</Notice>
             <Button label={t("add")} onPress={() => router.push("/connect")} />
           </>
         )}
         {notice.kind === "moved" && (
           <>
-            <Note tone="warn">{t("moved", { host: notice.host, url: notice.url })}</Note>
+            <Notice tone="warn">{t("moved", { host: notice.host, url: notice.url })}</Notice>
             <View style={styles.row}>
               <Button label={t("useAddress")} onPress={() => void acceptMove()} />
               <Button kind="plain" label={tc("cancel")} onPress={dismiss} />
             </View>
           </>
         )}
-        {notice.kind === "untrusted" && <Note tone="danger">{t("untrusted", { host: notice.host })}</Note>}
+        {notice.kind === "untrusted" && (
+          <Notice tone="danger">{t("untrusted", { host: notice.host })}</Notice>
+        )}
       </View>
     </SafeAreaView>
   );

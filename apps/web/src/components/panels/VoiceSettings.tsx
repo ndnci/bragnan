@@ -6,6 +6,7 @@ import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { hasVoice } from "@bragnan/client/providers";
 import { useEffect, useMemo, useState } from "react";
 import { confirmAction } from "@/components/Confirm";
+import { Notice } from "@/components/Notice";
 import { DisabledReason } from "@/components/Explain";
 import { can } from "@/lib/access";
 import {
@@ -31,6 +32,7 @@ import { GuideLink, InfoBadge } from "../Explain";
 import { Card, ListSkeleton, useNotify } from "./ui";
 import { Select } from "../Select";
 import { ModelSelect } from "../ModelSelect";
+import { TalkSettings } from "../talk/TalkSettings";
 import { WakeSettings } from "../wake/WakeSettings";
 import { OptionCard } from "./OptionsSettings";
 
@@ -51,6 +53,7 @@ export function VoiceSettings() {
         key={`${data.mode}-${data.provider_id}-${data.voice}-${data.rate}-${data.speak_replies}-${data.conversation}`}
         initial={data}
       />
+      <TalkSettings />
       <WakeSettings />
     </div>
   );
@@ -386,9 +389,7 @@ function InstanceVoice() {
   return (
     <Card id="voice-local" title={t("title")} intro={t("intro")}>
       {!data.reachable || !data.status || !hw ? (
-        <p className="m-0 text-sm text-warn" role="alert">
-          {t("unreachable")}
-        </p>
+        <Notice tone="warn">{t("unreachable")}</Notice>
       ) : (
         <>
           <p className="m-0 text-xs text-muted" data-testid="voice-hardware">
@@ -480,11 +481,7 @@ function ModelRow({
             {model.assessment.reasons.map((r) => t(`reasons.${r}`)).join(" ")}
           </p>
         )}
-        {failed && !model.installed && (
-          <p className="m-0 text-xs text-red-500" role="alert">
-            {t("failed", { error: failed })}
-          </p>
-        )}
+        {failed && !model.installed && <Notice role="alert">{t("failed", { error: failed })}</Notice>}
         {bench.data && (
           <p className="m-0 text-xs text-muted" role="status">
             {t(bench.data.factor < 1 ? "benchFast" : "benchSlow", {

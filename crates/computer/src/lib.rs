@@ -3,14 +3,23 @@
 //!
 //! The instance only needs to write orders and read answers. What acts on a computer is behind the feature
 //! `here`, for the desktop app and `bragnan computer`: the server never has it.
+//!
+//! A coding agent that the person has (Claude Code, Codex…) can be given a piece of work there (ADR-0213): [`code`] speaks
+//! with it.
+//!
+//! The person's own browser is a computer too (ADR-0169): its extension follows the orders of [`pages`], and no other.
 
+pub mod agents;
 pub mod answer;
 pub mod order;
+pub mod pages;
 pub mod rights;
 pub mod said;
 
 #[cfg(feature = "here")]
 pub mod choose;
+#[cfg(feature = "here")]
+pub mod code;
 #[cfg(feature = "here")]
 pub mod files;
 #[cfg(feature = "here")]

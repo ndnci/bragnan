@@ -105,5 +105,33 @@
   "reminders": {
     "library": "Take the books back to the library",
     "cake": "Ask Sam about the cake"
+  },
+  "tables": {
+    "quotes": "Quotes for the house",
+    "quotesAbout": "Who offered what, and what I decided.",
+    "company": "Company",
+    "state": "Where it is",
+    "asked": "Asked",
+    "received": "Received",
+    "accepted": "Accepted",
+    "declined": "Declined",
+    "work": "Work",
+    "roof": "Roof",
+    "gutters": "Gutters",
+    "terrace": "Terrace",
+    "price": "Price",
+    "deposit": "Deposit at 30 %",
+    "visit": "Visit",
+    "insured": "Insured",
+    "email": "Email",
+    "waiting": "Waiting for an answer",
+    "books": "Books to read",
+    "title": "Title",
+    "pages": "Pages",
+    "read": "Read",
+    "before": "To read before",
+    "novel": "A short novel by the sea",
+    "essay": "An essay on walking",
+    "letters": "The letters Nora suggested"
   }
 }

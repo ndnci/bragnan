@@ -8,6 +8,7 @@ use base64::Engine as _;
 use base64::engine::general_purpose::STANDARD;
 use serde::Serialize;
 
+use crate::agents;
 use crate::order::What;
 
 /// The text of a file to write is given up to here: beyond, how much there is.
@@ -70,6 +71,10 @@ pub struct Said {
     /// What is done first with the mouse or the keyboard, in one word, and on what. The text it writes is in `text`.
     pub act: Option<&'static str>,
     pub first: Option<String>,
+    /// The site of the page it is about.
+    pub site: Option<String>,
+    /// The coding agent it is about, by its name.
+    pub agent: Option<String>,
 }
 
 impl Said {
@@ -85,7 +90,18 @@ impl Said {
                 said.first = Some(on_a_line(act.on())).filter(|on| !on.trim().is_empty());
                 said.text = act.text().map(seen);
             }
-            What::Rights {} | What::Look {} => {}
+            What::Rights {} | What::Look {} | What::Tabs {} => {}
+            What::Open { address } => {
+                said.site = what.site();
+                said.words = Some(on_a_line(address));
+            }
+            What::Page { site, .. } => said.site = Some(on_a_line(site)),
+            What::Use { site, act, .. } => {
+                said.site = Some(on_a_line(site));
+                said.act = Some(act.word());
+                said.first = Some(on_a_line(act.on())).filter(|on| !on.trim().is_empty());
+                said.text = act.text().map(seen);
+            }
             What::List { path: p } | What::Read { path: p } | What::MakeFolder { path: p } => {
                 said.paths.push(path(p));
             }
@@ -119,6 +135,12 @@ impl Said {
                 said.paths.push(path(program));
                 said.args = args.iter().map(|a| on_a_line(a)).collect();
                 said.starts_in = Some(path(folder));
+            }
+            What::Code { agent, folder, task } => {
+                said.agent = agents::known(agent).map(|a| a.name.to_owned());
+                said.starts_in = Some(path(folder));
+                said.lines = Some(task.lines().count());
+                said.text = Some(seen(task));
             }
         }
         said

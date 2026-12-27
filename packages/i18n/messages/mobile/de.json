@@ -66,6 +66,7 @@
     "scanAnother": "Weitere Seite",
     "scanDone": "Fertig",
     "scanName": "Scan {date}",
+    "sharedFailed": "Das von dir Geteilte konnte nicht geöffnet werden.",
     "voiceMode": "Mit Bragnan sprechen",
     "mic": "Diktieren",
     "voicePrivacy": "Die Spracherkennung dieses Telefons kann das Gesagte an Apple oder Google senden. Damit deine Stimme bei dir bleibt, wähle in den Einstellungen die Stimme deiner Instanz.",
@@ -270,6 +271,15 @@
         "way_out": "Der für APIs gewählte Internet-Ausgang hat nichts durchgelassen. Prüfe ihn oder schalte ihn unter „Internet-Ausgänge“ aus.",
         "address_refused": "Diese API lehnt die Adresse des Servers ab. Ein Internet-Ausgang kann helfen: Wähle unter „Internet-Ausgänge“ einen für APIs."
       }
+    },
+    "media": {
+      "video": "Video auf {name}",
+      "sound": "Zum Anhören auf {name}",
+      "link": "Auf {name}",
+      "play": "Hier abspielen",
+      "stop": "Player schließen",
+      "open": "Auf {name} öffnen",
+      "before": "Von {name} wird nichts verlangt, bis du „{play}“ drückst. Es erhält dann deine Adresse und die dieses Bragnan."
     }
   },
   "pick": {
@@ -297,6 +307,21 @@
     "refusedKey": "Die API hat diesen Schlüssel abgelehnt.",
     "notReached": "Es konnte keine Verbindung hergestellt werden. Die Website erklärt warum und ermöglicht dir die Korrektur."
   },
+  "mcp": {
+    "title": "Die Tools von {name} verbinden?",
+    "address": "Adresse: {url}",
+    "outside": "Dein Assistent hat gerade etwas von außen gelesen, z. B. eine Webseite. Stelle sicher, dass dies die eigene Adresse des Dienstes ist, bevor du ihn verbindest.",
+    "token": "Zugriffstoken",
+    "tokenKept": "Es wird versucht, dann verschlüsselt aufbewahrt. Der Assistent sieht es nie.",
+    "connect": "Verbinden",
+    "decline": "Ablehnen",
+    "onSite": "Auf der Website öffnen",
+    "connected": "{name} ist verbunden",
+    "declined": "Dieser Server wurde abgelehnt oder inzwischen entfernt.",
+    "signIn": "Dieser Server bittet dich, dich anzumelden: Verbinde ihn auf der Website, die gerade geöffnet wurde.",
+    "refusedToken": "Der Server hat dieses Token abgelehnt.",
+    "notReached": "Es konnte nicht verbunden werden. Die Website sagt warum."
+  },
   "approval": {
     "title": "Erlauben: {title}?",
     "allow": "Erlauben",
@@ -316,7 +341,10 @@
     "anyAddress": "Die anderen Optionen beziehen sich auf jede Adresse, unabhängig von der Website.",
     "sameAction": "Die anderen Optionen beziehen sich auf jedes Mal, wenn dies ausgeführt werden soll.",
     "oneByOne": "Eins nach dem anderen",
-    "denyAll": "Diese ablehnen"
+    "denyAll": "Diese ablehnen",
+    "everything": "Alles mit {service}",
+    "everythingAbout": "Jede Aktion von {service}, selbst eine, die nicht rückgängig gemacht werden kann. „Immer“ lässt diejenigen aus, von denen der Dienst sagt, dass sie etwas zerstören.",
+    "everythingDestroys": "Jede Aktion von {service}. Nicht „immer“: der Dienst sagt, dass diese eine etwas zerstört. Erlaube es einzeln, wie oben."
   },
   "inbox": {
     "approvals": "Wartet auf deine Antwort",
@@ -349,6 +377,12 @@
       "silentInfo": "Nur in diesem Posteingang: keine Benachrichtigung auf diesem Telefon, in Chats oder per E-Mail.",
       "earlier": "Eine Stunde früher",
       "later": "Eine Stunde später"
+    },
+    "again": {
+      "next": "Erinnerung {when}",
+      "stop": "Nicht mehr erinnern",
+      "stopped": "Keine weiteren Erinnerungen hierzu.",
+      "start": "Erinnere mich erneut"
     }
   },
   "tasks": {
@@ -515,5 +549,27 @@
     "openSettings": "Öffne die Einstellungen dieses Telefons",
     "old": "Die Komponente, die auf diesem Telefon Webseiten anzeigt, ist zu alt, um auf einen Satz zu hören. Aktualisiere auf Android „Android System WebView“ im Play Store; auf einem iPhone aktualisiere iOS. Versuche es dann erneut.",
     "failed": "Die Erkennung des Ausdrucks wurde nicht gestartet. Überprüfe, ob dieses Telefon deine Instanz erreicht, und versuche es erneut."
+  },
+  "phoneAsks": {
+    "title": "Dein Assistent fragt dieses Telefon",
+    "get": {
+      "where": "Finde heraus, wo ich bin",
+      "contact": "Wähle einen Kontakt",
+      "events": "Sieh dir meine Termine an",
+      "add_event": "Öffne den Kalender"
+    },
+    "willSend": "Dies ist alles, was gesendet wird, einmal:",
+    "place": "Die Position dieses Telefons, innerhalb von {meters} m",
+    "noEvents": "Nichts in diesen Tagen.",
+    "events": "{count, plural, one {# Termin} other {# Termine}}",
+    "allDay": "Ganztägig",
+    "send": "Senden",
+    "decline": "Nicht antworten",
+    "sent": "An deinen Assistenten gesendet.",
+    "declined": "Nicht gesendet.",
+    "notAllowed": "Dieses Telefon erlaubt Bragnan nicht, dies zu sehen. Du kannst es in den Einstellungen ändern.",
+    "openSettings": "Einstellungen öffnen",
+    "failed": "Dieses Telefon konnte es nicht geben. Versuche es erneut oder antworte nicht.",
+    "unavailable": "Diese Version der App kann dies nicht tun."
   }
 }

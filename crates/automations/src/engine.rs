@@ -15,7 +15,7 @@ use std::future::Future;
 use std::pin::Pin;
 
 use bragnan_core::error::{Error, ErrorKind};
-use bragnan_db::{Db, Scope, db_err, sqlx};
+use bragnan_db::{Db, Scope, Tx, db_err, sqlx};
 use bragnan_notify::{New, Priority};
 use bragnan_views::Shows;
 use serde_json::{Value, json};
@@ -35,6 +35,13 @@ const GRACE: Duration = Duration::minutes(5);
 const MAX_CATCH_UP: usize = 10;
 const PARALLEL_LIMIT: i64 = 3;
 const LEASE: Duration = Duration::minutes(5);
+/// Characters a title, the notes of a task and the text of a notice hold.
+const TITLE: usize = 300;
+const NOTES: usize = 20_000;
+const BODY: usize = 2000;
+
+/// The pass of every minute, asked for at once when words start something.
+pub const TICK_KIND: &str = "automations.tick";
 
 pub type StartFuture<'a> = Pin<Box<dyn Future<Output = Result<Uuid, Error>> + Send + 'a>>;
 pub type ScriptFuture<'a> = Pin<Box<dyn Future<Output = Result<RunResult, Error>> + Send + 'a>>;
@@ -202,6 +209,11 @@ pub async fn schedule_due(pool: &PgPool, now: OffsetDateTime) -> Result<u64, Err
 fn filter_matches(filter: &Value, subject: &Value) -> bool {
     filter.as_object().is_none_or(|f| {
         f.iter().all(|(k, v)| match (v, &subject[k]) {
+            // The column has just taken this value: `set` has what each column has now and did not have.
+            (Value::String(field), _) if k == "field" => subject["set"][field]
+                .as_array()
+                .is_some_and(|now| filter["value"].is_string() && now.contains(&filter["value"])),
+            _ if k == "value" => filter["field"].is_string(),
             (Value::String(a), Value::String(b)) => a == b,
             (Value::Number(a), Value::Number(b)) => a == b,
             _ => false,
@@ -331,7 +343,7 @@ fn error_code(e: &Error) -> String {
         .collect()
 }
 
-fn agent_text(c: &Claimed, mut text: String) -> String {
+fn agent_text(c: &Claimed, mut text: String, row: &[(String, String, String)]) -> String {
     text.push_str(&format!("\n\n— Automation “{}” ({}", c.name, c.trigger));
     if let Ok(when) = c
         .scheduled_for
@@ -344,6 +356,11 @@ fn agent_text(c: &Claimed, mut text: String) -> String {
         text.push_str(&format!("\nGoal: {goal}"));
     }
     if let Some(input) = &c.input {
+        let mut input = input.clone();
+        if let (false, Some(all)) = (row.is_empty(), input.as_object_mut()) {
+            let says = row.iter().map(|(_, name, words)| (name.clone(), json!(words)));
+            all.insert("row".into(), Value::Object(says.collect()));
+        }
         let mut data = input.to_string();
         if data.chars().count() > 4000 {
             data = data.chars().take(4000).collect::<String>() + "…";
@@ -354,6 +371,46 @@ fn agent_text(c: &Claimed, mut text: String) -> String {
         text.push_str("\n```");
     }
     text
+}
+
+/// What the row that started the automation says, by column; nothing for anything else, or once it is gone.
+async fn row_of(tx: &mut Tx, c: &Claimed) -> Result<Vec<(String, String, String)>, Error> {
+    let subject = c.input.as_ref().map(|i| &i["subject"]);
+    let Some(subject) = subject.filter(|s| s["kind"] == "table_row") else {
+        return Ok(Vec::new());
+    };
+    let id = |v: &Value| v.as_str().and_then(|s| Uuid::parse_str(s).ok());
+    match (id(&subject["table_id"]), id(&subject["id"])) {
+        (Some(table), Some(row)) => bragnan_tables::watch::said(tx, table, row).await,
+        _ => Ok(Vec::new()),
+    }
+}
+
+/// [`row_of`], in a transaction of its own, as the person of the automation.
+async fn its_row(db: &Db, c: &Claimed) -> Result<Vec<(String, String, String)>, Error> {
+    if c.input.is_none() {
+        return Ok(Vec::new());
+    }
+    let mut tx = db
+        .scoped(Scope {
+            tenant_id: c.tenant_id,
+            user_id: c.user_id,
+        })
+        .await?;
+    let row = row_of(&mut tx, c).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(row)
+}
+
+/// `text` with what the row says, cut to what its place holds.
+fn written(text: &str, row: &[(String, String, String)], most: usize) -> String {
+    if row.is_empty() {
+        return text.to_owned();
+    }
+    bragnan_tables::watch::filled(text, row)
+        .chars()
+        .take(most)
+        .collect()
 }
 
 async fn create_task(db: &Db, c: &Claimed) -> Result<Uuid, Error> {
@@ -375,14 +432,20 @@ async fn create_task(db: &Db, c: &Claimed) -> Result<Uuid, Error> {
         .execute(&mut *tx)
         .await
         .map_err(db_err)?;
+    let row = row_of(&mut tx, c).await?;
     let task = bragnan_tasks::create(
         &mut tx,
         bragnan_tasks::Actor::user(c.user_id),
         bragnan_tasks::NewTask {
             workspace_id: Some(c.workspace_id),
-            title: render_title(cfg["title"].as_str().unwrap_or(""), &date.to_string()),
+            // The date first: a cell that holds `{date}` is only words.
+            title: written(
+                &render_title(cfg["title"].as_str().unwrap_or(""), &date.to_string()),
+                &row,
+                TITLE,
+            ),
             fields: bragnan_tasks::Fields {
-                notes: cfg["notes"].as_str().map(|n| Some(n.to_owned())),
+                notes: cfg["notes"].as_str().map(|n| Some(written(n, &row, NOTES))),
                 priority: cfg["priority"].as_i64().map(|p| p as i16),
                 due: due.map(Some),
                 list_id: uuid(&cfg["list_id"]).map(Some),
@@ -489,12 +552,13 @@ async fn run_one(
             } else {
                 "automation.notice"
             };
+            let row = its_row(db, c).await?;
             let id = notify_owner(
                 pool,
                 c,
                 kind,
-                cfg["title"].as_str().unwrap_or("").to_owned(),
-                cfg["body"].as_str().map(str::to_owned),
+                written(cfg["title"].as_str().unwrap_or(""), &row, TITLE),
+                cfg["body"].as_str().map(|b| written(b, &row, BODY)),
                 priority,
                 format!("automation:{}", c.id),
             )
@@ -535,7 +599,12 @@ async fn run_one(
                 None
             };
             let asked = asked.unwrap_or_else(|| c.action_config["prompt"].as_str().unwrap_or("").to_owned());
-            start_agent(pool, starter, c, agent_text(c, asked)).await
+            let row = its_row(db, c).await?;
+            let mut text = agent_text(c, asked, &row);
+            if crate::care::only_new(&c.action_config) {
+                text.push_str(&crate::care::since(pool, c.automation_id).await?);
+            }
+            start_agent(pool, starter, c, text).await
         }
         Action::Script => run_script(db, starter, c, now).await,
     }
@@ -658,7 +727,7 @@ async fn record_script(
     outside: bool,
 ) -> Result<(), Error> {
     sqlx::query(
-        "UPDATE automation_runs SET script_version = $2, ending = $3, log = NULLIF($4, ''), outside_content = $5
+        "UPDATE automation_runs SET script_version = $2, ending = $3, log = NULLIF($4, ''), outside_content = outside_content OR $5
          WHERE id = $1",
     )
     .bind(run)
@@ -995,7 +1064,7 @@ async fn pause_when_hopeless(
              WHERE r.automation_id = $1 AND r.status = 'failed' AND r.finished_at > a.updated_at
                AND r.finished_at > coalesce((SELECT max(o.finished_at) FROM automation_runs o
                      WHERE o.automation_id = $1 AND o.status = 'succeeded'), '-infinity'))
-         UPDATE automations a SET status = 'paused', next_run_at = NULL, updated_at = $5
+         UPDATE automations a SET status = 'paused', next_run_at = NULL, gave_up = true, updated_at = $5
          FROM failing f
          WHERE a.id = $1 AND a.status = 'active'
            AND (f.n >= $3 OR (f.n >= $2 AND f.since <= $4))
@@ -1011,6 +1080,17 @@ async fn pause_when_hopeless(
     .map_err(db_err)?;
     let Some(n) = paused else { return Ok(false) };
     tracing::warn!(automation = %id, failures = n, "an automation that keeps failing was paused");
+    tell_paused(pool, id, owner, name, now).await?;
+    Ok(true)
+}
+
+async fn tell_paused(
+    pool: &PgPool,
+    id: Uuid,
+    owner: Uuid,
+    name: &str,
+    now: OffsetDateTime,
+) -> Result<(), Error> {
     bragnan_notify::notify_system(
         pool,
         New {
@@ -1024,16 +1104,36 @@ async fn pause_when_hopeless(
             dedup_key: Some(format!("automation.paused:{id}:{}", now.unix_timestamp())),
         },
     )
-    .await?;
+    .await
+    .map(|_| ())
+}
+
+/// The service an automation follows did not answer, too many times in a row (ADR-0166): it is paused and its owner
+/// is told, once. Resuming it asks again.
+pub async fn stop_following(pool: &PgPool, id: Uuid, now: OffsetDateTime) -> Result<bool, Error> {
+    let paused: Option<(Uuid, String)> = sqlx::query_as(
+        "UPDATE automations SET status = 'paused', next_run_at = NULL, updated_at = $2
+         WHERE id = $1 AND status = 'active' RETURNING user_id, name",
+    )
+    .bind(id)
+    .bind(now)
+    .fetch_optional(pool)
+    .await
+    .map_err(db_err)?;
+    let Some((owner, name)) = paused else {
+        return Ok(false);
+    };
+    tell_paused(pool, id, owner, &name, now).await?;
     Ok(true)
 }
 
 // ── 4. Agent run outcomes ───────────────────────────────────────────────────
 
 pub async fn reconcile(pool: &PgPool, now: OffsetDateTime) -> Result<u64, Error> {
-    type Row = (Uuid, Uuid, Uuid, String, String, i64, Option<String>);
+    type Row = (Uuid, Uuid, Uuid, String, String, i64, Option<String>, bool);
     let done: Vec<Row> = sqlx::query_as(
-        "SELECT ar.id, ar.automation_id, ar.user_id, a.name, r.status::text, r.cost_micros, r.error_code
+        "SELECT ar.id, ar.automation_id, ar.user_id, a.name, r.status::text, r.cost_micros, r.error_code,
+                ar.ending IS NOT DISTINCT FROM 'nothing'
          FROM automation_runs ar JOIN runs r ON r.id = ar.run_id JOIN automations a ON a.id = ar.automation_id
          WHERE ar.status = 'running' AND r.status IN ('succeeded', 'failed', 'cancelled') LIMIT 200",
     )
@@ -1041,7 +1141,7 @@ pub async fn reconcile(pool: &PgPool, now: OffsetDateTime) -> Result<u64, Error>
     .await
     .map_err(db_err)?;
     let n = done.len() as u64;
-    for (id, automation, user, name, status, cost, err) in done {
+    for (id, automation, user, name, status, cost, err, nothing_new) in done {
         let status = match status.as_str() {
             "succeeded" => "succeeded",
             "cancelled" => "cancelled",
@@ -1065,7 +1165,8 @@ pub async fn reconcile(pool: &PgPool, now: OffsetDateTime) -> Result<u64, Error>
         .execute(pool)
         .await
         .map_err(db_err)?;
-        if status == "succeeded" {
+        // Nothing new: the history says so, and nobody is told (ADR-0194).
+        if status == "succeeded" && !nothing_new {
             // What the assistant answered is a message of the automation's subject (ADR-0068).
             let answer: Option<(Uuid, String, String)> = sqlx::query_as(
                 "SELECT ar.run_id, m.content, u.locale FROM messages m JOIN automation_runs ar ON ar.run_id = m.run_id
@@ -1160,6 +1261,21 @@ mod tests {
         assert!(filter_matches(&json!({"list_id": "a", "priority": 3}), &subject));
         assert!(!filter_matches(&json!({"list_id": "b"}), &subject));
         assert!(!filter_matches(&json!({"priority": "3"}), &subject));
+        let row = json!({"kind": "table_row", "table_id": "t", "set": {"status": ["done"], "ok": ["true"]}});
+        assert!(filter_matches(&json!({"table_id": "t"}), &row));
+        assert!(filter_matches(
+            &json!({"table_id": "t", "field": "status", "value": "done"}),
+            &row
+        ));
+        for other in [
+            json!({"table_id": "u", "field": "status", "value": "done"}),
+            json!({"table_id": "t", "field": "status", "value": "new"}),
+            json!({"table_id": "t", "field": "city", "value": "done"}),
+            json!({"table_id": "t", "field": "status"}),
+            json!({"table_id": "t", "value": "done"}),
+        ] {
+            assert!(!filter_matches(&other, &row), "{other}");
+        }
         assert_eq!(backoff(1), Duration::minutes(1));
         assert_eq!(backoff(2), Duration::minutes(5));
         assert_eq!(backoff(3), Duration::minutes(25));

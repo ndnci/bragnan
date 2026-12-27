@@ -1,6 +1,7 @@
 "use client";
 
-import { Alert, Button, Switch, Table, Tooltip } from "@mantine/core";
+import { Button, Switch, Table, Tooltip } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import {
   IconAlertTriangle,
   IconBell,
@@ -11,7 +12,7 @@ import {
   IconSend,
   IconTrash,
 } from "@tabler/icons-react";
-import { useTranslations } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
 import { useCallback, useEffect, useState } from "react";
 import { DisabledReason } from "@/components/Explain";
 import { useCan } from "@/lib/access";
@@ -36,9 +37,11 @@ import {
   unsubscribe,
   type PushSupport,
 } from "@/lib/push";
+import { FIRST_REMINDER, REMINDER_COUNTS, reminderTimes } from "@/lib/reminderTimes";
 import { useUi } from "@/lib/store";
 import { finished, testLines, type TestLine } from "@/lib/testDelivery";
 import { useRelativeTime } from "@/lib/time";
+import { useSure } from "@/lib/useSure";
 import { DeviceIcon } from "../DeviceIcon";
 import { OutgoingForm } from "./OutgoingSettings";
 import { Card, Empty, PanelSkeleton, useNotify } from "./ui";
@@ -46,7 +49,16 @@ import { TimeField } from "../DateField";
 import { Select } from "../Select";
 
 /** The kinds people can tune per channel, in the order shown. */
-const KINDS = ["task.assigned", "task.reminder", "person.birthday", "person.birthday_soon"] as const;
+const KINDS = [
+  "task.assigned",
+  "task.reminder",
+  "task.worked",
+  "task.unfinished",
+  "goal.reached",
+  "goal.paused",
+  "person.birthday",
+  "person.birthday_soon",
+] as const;
 
 const toTime = (m: number | null | undefined) =>
   m == null ? "" : `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
@@ -193,6 +205,7 @@ function ThisBrowser({
   const notify = useNotify();
   const devices = usePushDevices();
   const add = useAddPushDevice();
+  const sure = useSure();
   const remove = useDeletePushDevice();
   const forget = useForgetPushDevice();
   const save = useSaveNotificationSettings();
@@ -308,7 +321,11 @@ function ThisBrowser({
                     color="red"
                     aria-label={t("devices.remove", { name: d.label ?? d.service })}
                     loading={remove.isPending && remove.variables === d.id}
-                    onClick={() => remove.mutate(d.id, { onError: notify.error })}
+                    onClick={() =>
+                      void sure("pushDevice", { name: d.label ?? d.service }, () =>
+                        remove.mutate(d.id, { onError: notify.error }),
+                      )
+                    }
                   >
                     <IconTrash size={14} aria-hidden="true" />
                   </Button>
@@ -349,6 +366,15 @@ function ChannelsForm({
   const others = Object.keys(initial.kinds ?? {}).filter((k) => !(KINDS as readonly string[]).includes(k));
   const kinds = [...KINDS, ...others] as Parameters<typeof tk>[0][];
   const nameOf = (k: (typeof kinds)[number]) => (tk.has(k) ? tk(k) : k);
+  const format = useFormatter();
+  const first = s.reminder_first_min ?? 60;
+  const count = s.reminder_count ?? REMINDER_COUNTS.length;
+  const wait = (minutes: number) =>
+    minutes < 60
+      ? t("reminders.minutes", { count: minutes })
+      : minutes < 24 * 60
+        ? t("reminders.hours", { count: minutes / 60 })
+        : t("reminders.days", { count: minutes / (24 * 60) });
   const quiet = s.quiet_start != null && s.quiet_end != null;
   const set = (patch: Partial<NotificationSettings>) => setS((v) => ({ ...v, ...patch }));
   const columns: ChannelKey[] = chatAvailable ? ["push", "email", "chat"] : ["push", "email"];
@@ -498,6 +524,48 @@ function ChannelsForm({
           )}
         </Card>
       </div>
+
+      <Card id="notif-reminders" title={t("reminders.title")} intro={t("reminders.intro")}>
+        <Switch
+          color="accent"
+          label={t("reminders.enable")}
+          checked={s.reminders ?? true}
+          onChange={(e) => set({ reminders: e.currentTarget.checked })}
+        />
+        {(s.reminders ?? true) && (
+          <>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <Select
+                size="xs"
+                label={t("reminders.first")}
+                data={FIRST_REMINDER.map((m) => ({ value: String(m), label: wait(m) }))}
+                value={String(first)}
+                allowDeselect={false}
+                onChange={(v) => v && set({ reminder_first_min: Number(v) })}
+              />
+              <Select
+                size="xs"
+                label={t("reminders.count")}
+                data={REMINDER_COUNTS.map((n) => ({
+                  value: String(n),
+                  label: t("reminders.times", { count: n }),
+                }))}
+                value={String(count)}
+                allowDeselect={false}
+                onChange={(v) => v && set({ reminder_count: Number(v) })}
+              />
+            </div>
+            <p className="m-0 text-xs text-muted">
+              {t("reminders.when", {
+                list: format.list(
+                  reminderTimes(first, count).map((m) => wait(m)),
+                  { type: "conjunction" },
+                ),
+              })}
+            </p>
+          </>
+        )}
+      </Card>
 
       <Card id="notif-follow" title={t("follow.title")} intro={t("follow.intro")}>
         <Switch

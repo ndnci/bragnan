@@ -36,9 +36,8 @@ error.
 
 ## What is left out
 
-- **OpenAI with a key.** Its newest models take tools through the interface Bragnan uses for it (Chat Completions) only without any
-  thinking, and ask for another one (Responses) for both. Until Bragnan speaks it with a key, nothing is offered there. The
-  same models through OpenRouter or a ChatGPT plan follow the choice.
+- **OpenAI with a key**, at first: its newest models take tools and thinking together through its Responses API only, which Bragnan
+  speaks since ADR-0174.
 - **The other services** and the models of this server: their lists do not say what each model takes.
 
 ## Considered

@@ -635,7 +635,7 @@ fn clip(text: &str) -> String {
 type Head = (String, Option<String>, Option<Uuid>, Option<String>);
 
 /// The request as its look back reads it.
-async fn told(tx: &mut Tx, run_id: Uuid) -> Result<Option<(String, Option<Uuid>)>, Error> {
+pub(crate) async fn told(tx: &mut Tx, run_id: Uuid) -> Result<Option<(String, Option<Uuid>)>, Error> {
     let head: Option<Head> = sqlx::query_as(
         "SELECT r.status::text, r.stop_reason, r.context_id, i.content
          FROM runs r LEFT JOIN messages i ON i.id = r.input_message_id WHERE r.id = $1",
@@ -809,6 +809,42 @@ impl Learner {
             tools,
             max_turns: TURNS,
         };
+        self.ended(db, scope, run, reading, cancel).await
+    }
+
+    /// Asks a question about what the person has, without any tool. `None`: it could not be answered. `trigger`: what
+    /// it is counted as (`runs.trigger`).
+    pub async fn ask(
+        &self,
+        db: &Db,
+        scope: Scope,
+        trigger: &str,
+        system: &str,
+        input: String,
+        cancel: &CancellationToken,
+    ) -> Result<Option<String>, Error> {
+        let mut tx = db.scoped(scope).await?;
+        let conversation_id = conversation(&mut tx, scope).await?;
+        tx.commit().await.map_err(db_err)?;
+        let run = runs::start_reading(db, scope, conversation_id, None, trigger).await?;
+        let reading = Reading {
+            system: system.to_owned(),
+            context: String::new(),
+            input,
+            tools: &Registry::default(),
+            max_turns: 1,
+        };
+        self.ended(db, scope, run, reading, cancel).await
+    }
+
+    async fn ended(
+        &self,
+        db: &Db,
+        scope: Scope,
+        run: runs::Run,
+        reading: Reading<'_>,
+        cancel: &CancellationToken,
+    ) -> Result<Option<String>, Error> {
         let end = executor::read(
             db,
             &self.envelope,

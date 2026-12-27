@@ -1,7 +1,8 @@
 "use client";
 
-import { Alert, Button, Stepper } from "@mantine/core";
-import { IconAlertTriangle, IconArrowBackUp, IconDeviceFloppy, IconFileImport } from "@tabler/icons-react";
+import { Button, Stepper } from "@mantine/core";
+import { Alert } from "@/components/Alert";
+import { IconArrowBackUp, IconDeviceFloppy, IconFileImport } from "@tabler/icons-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef } from "react";
@@ -44,11 +45,7 @@ export function UndoButton({ item }: { item: AgentImport }) {
 export function NotUndone({ item }: { item: AgentImport }) {
   const t = useTranslations("agentImports.undo");
   if (!item.undo_error) return null;
-  return (
-    <Alert color="red" icon={<IconAlertTriangle size={16} />}>
-      {t("failed")}
-    </Alert>
-  );
+  return <Alert color="red">{t("failed")}</Alert>;
 }
 
 /** An import being undone, then undone: its archive can be imported again. */

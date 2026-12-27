@@ -44,7 +44,7 @@ impl Conn<'_> {
         ))
     }
 
-    async fn request(
+    pub(crate) async fn request(
         &self,
         verb: &str,
         url: &str,
@@ -73,7 +73,12 @@ impl Conn<'_> {
 
     /// PROPFIND, following up to four redirects; returns the multistatus and the address that
     /// answered.
-    async fn propfind(&self, url: &str, depth: &str, props: &str) -> Result<(Vec<Resp>, String), Failure> {
+    pub(crate) async fn propfind(
+        &self,
+        url: &str,
+        depth: &str,
+        props: &str,
+    ) -> Result<(Vec<Resp>, String), Failure> {
         let body = format!(
             r#"<?xml version="1.0" encoding="utf-8"?><d:propfind xmlns:d="DAV:" xmlns:c="{CALDAV}" xmlns:cs="{CS}" xmlns:a="{APPLE}"><d:prop>{props}</d:prop></d:propfind>"#
         );
@@ -97,6 +102,8 @@ impl Conn<'_> {
                 return Err(match res.status {
                     403 => Failure::AuthFailed,
                     404 | 405 => Failure::NotCalendar,
+                    // It is there, and cannot answer for now.
+                    429 | 500..=599 => Failure::Unreachable,
                     _ => Failure::Protocol,
                 });
             }
@@ -108,7 +115,7 @@ impl Conn<'_> {
 
 /// `href` (absolute, or a path) against `base`. The password goes with every request, so an
 /// address on another origin (iCloud moves people to their own server) must use HTTPS.
-fn join(base: &str, href: &str) -> Option<String> {
+pub(crate) fn join(base: &str, href: &str) -> Option<String> {
     let b = Url::parse(base).ok()?;
     let u = b.join(href.trim()).ok()?;
     if u.origin() != b.origin() && u.scheme() != "https" {
@@ -443,7 +450,7 @@ pub async fn changes(conn: &Conn<'_>, calendar: &str, token: &str) -> Result<Opt
     Ok(Some(c))
 }
 
-fn xml_escape(s: &str) -> String {
+pub(crate) fn xml_escape(s: &str) -> String {
     s.replace('&', "&amp;")
         .replace('<', "&lt;")
         .replace('>', "&gt;")

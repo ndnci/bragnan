@@ -201,6 +201,11 @@ const OPEN: &[&str] = &[
     "POST /auth/passkey",
     "POST /auth/passkey/options",
     "POST /auth/refresh",
+    "POST /auth/saml/acs",
+    "GET /auth/saml/finish",
+    "GET /auth/saml/metadata",
+    "GET /auth/saml/start",
+    "GET /calls/{id}",
     "GET /card-issuers/callback",
     "GET /channels/{channel}/webhook",
     "POST /channels/{channel}/webhook",
@@ -214,6 +219,8 @@ const OPEN: &[&str] = &[
     "POST /invitations/accept",
     "POST /invitations/preview",
     "GET /oauth/callback",
+    "GET /oauth/client.json",
+    "GET /players",
     "GET /providers/chatgpt/callback",
     "GET /providers/chatgpt/finish",
     "GET /providers/openrouter/callback",
@@ -224,6 +231,7 @@ const OPEN: &[&str] = &[
     "GET /setup/status",
     "GET /share/{token}",
     "POST /shared/answer",
+    "POST /shared/app",
 ];
 /// Refuses a wrong signature as it would refuse a stranger.
 const SIGNED: &str = "POST /hooks/{id}";

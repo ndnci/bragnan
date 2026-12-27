@@ -35,6 +35,10 @@ axum = { workspace = true, optional = true }
 # A stand-in for every chat app's API, for other crates' tests.
 testing = ["dep:axum"]
 
+[[test]]
+name = "files"
+required-features = ["testing"]
+
 [dev-dependencies]
 axum.workspace = true
 tokio-tungstenite.workspace = true

@@ -202,7 +202,7 @@ async fn set_active(
     active: bool,
 ) -> ApiResult<Json<Account>> {
     let mut tx = state.db.scoped(ctx.scope()).await?;
-    let account = accounts::set_active(&mut tx, ctx.scope(), id, active).await?;
+    let account = accounts::set_active(&mut tx, ctx.scope(), id, active, None).await?;
     commit(tx).await?;
     Ok(Json(account))
 }

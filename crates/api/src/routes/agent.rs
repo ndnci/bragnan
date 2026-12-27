@@ -57,9 +57,9 @@ pub struct ToolDto {
 #[derive(Serialize, ToSchema)]
 pub struct ToolGrantDto {
     pub id: Uuid,
-    /// `addresses` (opening an address nobody gave) or `tool`.
+    /// `addresses` (opening an address nobody gave), `tool`, or `service` (everything of a connected service).
     pub kind: String,
-    /// The tool, and its title, for `tool`.
+    /// The tool, and its title, for `tool`. For `service`, the title is the name of the service.
     pub tool: Option<String>,
     pub title: Option<String>,
     /// Absent: until it is taken back.
@@ -71,17 +71,20 @@ fn grant_dto(g: Lasting, tools: &[ToolDto]) -> ToolGrantDto {
     let (kind, tool) = match g.kind {
         Kind::Addresses => ("addresses", None),
         Kind::Tool(name) => ("tool", Some(name)),
+        Kind::Service(_) => ("service", None),
     };
     ToolGrantDto {
         id: g.id,
         kind: kind.into(),
-        title: tool.as_ref().map(|n| {
-            tools
+        title: match &tool {
+            Some(n) => tools
                 .iter()
                 .find(|t| t.name == *n)
-                .map_or(n, |t| &t.title)
-                .clone()
-        }),
+                .map(|t| t.title.clone())
+                .or(g.title)
+                .or_else(|| Some(n.clone())),
+            None => g.title,
+        },
         tool,
         expires_at: g.expires_at.map(rfc3339),
     }
@@ -299,13 +302,23 @@ pub struct ApprovalDto {
     pub status: String,
     /// `once`, `site`, `request`, `hour`, `day` or `always` once answered.
     pub remember: Option<String>,
-    /// False when the answer counts for this call only: critical tools.
+    /// False when the answer counts for this call only: critical tools, except those of a connected service.
     pub can_remember: bool,
+    /// The connected service it goes to: with `service`, a longer answer covers everything of it.
+    pub service: Option<ApprovalServiceDto>,
     /// `outside_content` when asked because the request had read outside content (a web page, an
     /// email, another service's answer) before this outgoing action, though the person's rules
     /// would have let it run; `unknown_address` when, after such content, it wants to open an address
-    /// that nobody gave it; absent when the tool's own rule asked.
+    /// that nobody gave it; `secret` when it would send a private key, the key of a service or the number of
+    /// a card; `trap` when the request met a text made to steer the assistant; `second_opinion` when another look
+    /// found that it does not fit what was asked; `own_check` when a check that the person or their
+    /// administrator wrote asks; `own_check_failed` when such a check did not work; absent when the tool's own
+    /// rule asked.
     pub reason: Option<String>,
+    /// For `secret`, what it would send: `private_key`, `key` or `card`. For `second_opinion`, what does not fit,
+    /// in the person's language; absent when no opinion could be given. For `own_check`, its name and what it says;
+    /// for `own_check_failed`, its name.
+    pub reason_detail: Option<String>,
     /// The site of that address, for `unknown_address`: `remember: "site"` accepts it for the rest of the
     /// request.
     pub site: Option<String>,
@@ -313,6 +326,9 @@ pub struct ApprovalDto {
     pub batch_id: Uuid,
     /// The request keeps asking for addresses, and nothing lets it search the web here.
     pub search_missing: bool,
+    /// A connected service asks the person something, instead of an approval: answered with `reply`, or
+    /// declined with `approve: false`. With `phone`, the assistant asks the person's phone.
+    pub question: Option<bragnan_agent::asks::Asks>,
     #[schema(format = DateTime)]
     pub expires_at: String,
     #[schema(format = DateTime)]
@@ -321,17 +337,31 @@ pub struct ApprovalDto {
     pub created_at: String,
 }
 
+#[derive(Serialize, ToSchema)]
+#[schema(as = ApprovalService)]
+pub struct ApprovalServiceDto {
+    pub name: String,
+    /// Whether everything of it can be allowed for good from here: not when the service says that this action destroys
+    /// something, which is allowed by itself.
+    pub always: bool,
+}
+
 fn approval_dto(state: &AppState, a: Approval) -> ApprovalDto {
     let title = state
         .tools
         .get(&a.tool)
         .map(|t| t.def().title.to_string())
+        .or_else(|| a.tool_title.clone())
         .unwrap_or_else(|| a.tool.clone());
     ApprovalDto {
         id: a.id,
         run_id: a.run_id,
         title,
         can_remember: a.can_remember(),
+        service: a.service_name.map(|name| ApprovalServiceDto {
+            name,
+            always: a.service_always,
+        }),
         tool: a.tool,
         risk: a.risk,
         summary: a.summary,
@@ -349,9 +379,11 @@ fn approval_dto(state: &AppState, a: Approval) -> ApprovalDto {
         status: a.status,
         remember: a.remember,
         reason: a.reason,
+        reason_detail: a.reason_detail,
         site: a.site,
         batch_id: a.batch_id,
         search_missing: a.search_missing,
+        question: a.question.map(|q| q.0),
         expires_at: rfc3339(a.expires_at),
         decided_at: a.decided_at.map(rfc3339),
         created_at: rfc3339(a.created_at),
@@ -376,11 +408,19 @@ pub struct DecideApprovalRequest {
     /// How far it counts, for everything of the same kind (the tool; or, for `unknown_address`, any
     /// address): `once` (default), `request` (until this request ends), `hour`, `day` or `always`.
     /// `site`, for an approval with a site: that site, until this request ends. Only `once` is accepted
-    /// for critical tools.
+    /// for critical tools, except those of a connected service.
     pub remember: Option<String>,
+    /// For an approval with a `service`: `remember` counts for everything of that service. `always` leaves out what
+    /// the service says destroys something.
+    #[serde(default)]
+    pub service: bool,
     /// The same answer for those asked at the same time (`batch_id`).
     #[serde(default)]
     pub all: bool,
+    /// The answers to a `question`: for each one, by its `key`, an object with the value of each field, by its
+    /// `name`. A question with a `url` needs none.
+    #[schema(value_type = Option<Object>)]
+    pub reply: Option<serde_json::Value>,
 }
 
 #[utoipa::path(post, operation_id = "decideApproval", path = "/api/v1/approvals/{id}/decide", tag = "agent",
@@ -392,6 +432,10 @@ pub async fn decide_approval(
     Path(id): Path<Uuid>,
     Json(req): Json<DecideApprovalRequest>,
 ) -> ApiResult<Json<ApprovalDto>> {
+    if let Some(reply) = req.reply.as_ref().filter(|_| req.approve) {
+        let a = approvals::reply(&state.db, ctx.scope(), id, reply).await?;
+        return Ok(Json(approval_dto(&state, a)));
+    }
     let remember = Remember::parse(req.remember.as_deref().unwrap_or("once"))
         .ok_or_else(|| Error::field("remember", "invalid"))?;
     // The tool definition is looked up from the approval itself, never from the request.
@@ -414,6 +458,7 @@ pub async fn decide_approval(
         approve: req.approve,
         remember,
         all: req.all,
+        service: req.service,
     };
     let a = approvals::answer(&state.db, ctx.scope(), id, answer, def.as_ref()).await?;
     Ok(Json(approval_dto(&state, a)))

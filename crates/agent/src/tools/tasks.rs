@@ -1,13 +1,14 @@
 //! Task tools (T-001): the agent lists, creates, updates and deletes tasks through the same
 //! functions as the API, in the user's scope, and every change is recorded with the run that made
 //! it. A task the user did not ask for is only *proposed*: it waits in the inbox until the user
-//! accepts it. Deleting asks the user first.
+//! accepts it. Deleting asks the user first, and so does taking a task to do it by itself (ADR-0163).
 
 use std::sync::{Arc, LazyLock};
 use std::time::Duration;
 
 use bragnan_db::{Tx, db_err};
 use bragnan_providers::BoxFuture;
+use bragnan_tasks::alone::Start;
 use bragnan_tasks::{
     self as tasks, Actor, AssigneeFilter, Due, Fields, Filter, NewTask, Place, Repeat, Sort, Status,
     reminders, repeat,
@@ -24,6 +25,7 @@ pub const LIST_TASKS: &str = "list_tasks";
 pub const CREATE_TASK: &str = "create_task";
 pub const UPDATE_TASK: &str = "update_task";
 pub const DELETE_TASK: &str = "delete_task";
+pub const TAKE_TASK: &str = "take_task";
 
 pub fn all() -> Vec<Arc<dyn Tool>> {
     vec![
@@ -31,6 +33,7 @@ pub fn all() -> Vec<Arc<dyn Tool>> {
         Arc::new(CreateTask),
         Arc::new(UpdateTask),
         Arc::new(DeleteTask),
+        Arc::new(TakeTask),
     ]
 }
 
@@ -252,7 +255,7 @@ static CREATE: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
             "notes": { "type": "string", "maxLength": 5000 },
             "due": { "type": "string", "maxLength": 40 },
             "repeat": { "type": "string", "enum": ["never", "daily", "weekdays", "weekly", "biweekly", "monthly", "yearly"], "description": "The task comes back this often once done; needs a due date" },
-            "left_to_you": { "type": "boolean", "description": "The user leaves this task to you, their assistant. It is a mark: nothing starts by itself" },
+            "left_to_you": { "type": "boolean", "description": "The user leaves this task to you, their assistant. It is a mark: take_task begins it" },
             "priority": { "type": "integer", "minimum": 0, "maximum": 4, "description": "0 none, 1 low, 2 medium, 3 high, 4 urgent" },
             "list": { "type": "string", "maxLength": 120 },
             "labels": { "type": "array", "maxItems": 10, "items": { "type": "string", "maxLength": 60 } },
@@ -427,7 +430,7 @@ static UPDATE: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
             "priority": { "type": "integer", "minimum": 0, "maximum": 4 },
             "due": { "type": ["string", "null"], "maxLength": 40 },
             "repeat": { "type": "string", "enum": ["never", "daily", "weekdays", "weekly", "biweekly", "monthly", "yearly"], "description": "The task comes back this often once done; needs a due date" },
-            "left_to_you": { "type": "boolean", "description": "The user leaves this task to you, their assistant. It is a mark: nothing starts by itself" },
+            "left_to_you": { "type": "boolean", "description": "The user leaves this task to you, their assistant. It is a mark: take_task begins it" },
             "progress": { "type": "integer", "minimum": 0, "maximum": 100 },
             "list": { "type": "string", "maxLength": 120, "description": "A list name, or \"inbox\"." }
         },
@@ -497,6 +500,94 @@ impl Tool for UpdateTask {
                     task.status.as_str()
                 ),
                 summary: format!("Updated the task “{}”.", task.title),
+                subject: Subject::new("task", task.id),
+            })
+        })
+    }
+}
+
+// ── take_task ───────────────────────────────────────────────────────────────
+
+struct TakeTask;
+
+static TAKE: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
+    name: TAKE_TASK,
+    title: "Take a task to do it alone",
+    description: "Begins one of the user's tasks on your own, later and without them, in a request of its own: soon, \
+                  or on the day it is due. Use it when the user wants a task done while they do something else, or \
+                  each time it comes back; to do it now, in this conversation, just do it. Write in its notes \
+                  (create_task, update_task) all that is needed to do it well: only the task is read then. They are \
+                  told when it is finished, read it, and mark it done. It waits for the tasks it depends on, and \
+                  one task is done at a time.",
+    parameters: json!({
+        "type": "object",
+        "properties": {
+            "id": { "type": "string", "format": "uuid" },
+            "start": { "type": "string", "enum": ["soon", "due"], "description": "due: on its due date, at its time or in the morning" }
+        },
+        "required": ["id", "start"],
+        "additionalProperties": false
+    }),
+    effect: Effect::Write,
+    risk: Risk::Sensitive,
+    timeout: Duration::from_secs(15),
+    internal: false,
+    core: false,
+});
+
+impl Tool for TakeTask {
+    fn def(&self) -> &ToolDef {
+        &TAKE
+    }
+
+    fn approval_about<'a>(&'a self, ctx: &'a ToolCtx, args: &'a Value) -> BoxFuture<'a, Option<String>> {
+        Box::pin(async move {
+            let mut tx = ctx.db.scoped(ctx.scope).await.ok()?;
+            let task = tasks::get(&mut tx, id_arg(args).ok()?).await.ok()?;
+            tx.commit().await.ok()?;
+            Some(task.title)
+        })
+    }
+
+    fn call(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {
+        Box::pin(async move {
+            let id = id_arg(&args)?;
+            let start = str_arg(&args, "start")
+                .and_then(Start::parse)
+                .ok_or_else(|| ToolError::Invalid("start must be soon or due".into()))?;
+            let mut tx = ctx.db.scoped(ctx.scope).await?;
+            // Work begun by itself never gives itself more of it: only what the person asks for here.
+            super::automations::asked_by_the_person(&mut tx, ctx.run_id).await?;
+            let task = tasks::get(&mut tx, id)
+                .await
+                .map_err(|_| ToolError::Invalid("no such task".into()))?;
+            if task.needs_review {
+                return Err(ToolError::Invalid(
+                    "you proposed this task: the user accepts it first".into(),
+                ));
+            }
+            // The tool is not offered where the instance turned this off.
+            crate::alone::leave(&mut tx, actor(&ctx), id, start, true)
+                .await
+                .map_err(|e| ToolError::Invalid(field_message(&e)))?;
+            let wanted = crate::alone::wanted(&mut tx).await?;
+            tx.commit().await.map_err(db_err)?;
+            let when = match (start, wanted) {
+                (_, false) => {
+                    "It begins once the user lets you begin tasks by yourself, in \
+                     [My Bragnan, Assistant](/account/agent): propose it with change_settings."
+                }
+                (Start::Soon, _) => {
+                    "You begin it within a few minutes, once the tasks it waits for are done."
+                }
+                (Start::Due, _) => "You begin it on the day it is due.",
+            };
+            Ok(ToolOutput {
+                content: format!(
+                    "Taken: [{}] {}. {when} The user is told when it is finished, and marks it done.",
+                    task.id, task.title
+                ),
+                summary: format!("Took the task “{}” to do it alone.", task.title),
                 subject: Subject::new("task", task.id),
             })
         })

@@ -195,3 +195,46 @@ test("a scene turns with the keys and plays when asked, never by itself", async 
   await expect(card(page).getByRole("button", { name: "Play", exact: true })).toBeVisible();
   await card(page).getByRole("button", { name: "Back to the first view" }).click();
 });
+
+test("a video of another site plays in the answer once asked for, and nothing is asked of it before", async ({
+  page,
+}) => {
+  const asked: string[] = [];
+  await page.route(/youtube|vimeo|spotify|video\.example/, (route) => {
+    asked.push(route.request().url());
+    return route.fulfill({ contentType: "text/html", body: "<p>The player</p>" });
+  });
+  const text = [
+    "[How the tram climbs](https://www.youtube.com/watch?v=M7lc1UVf-VE&t=1m30s)",
+    "Read https://vimeo.com/76979871 too.",
+    "https://video.example.org/w/kkGMgK9ZtnKfYAgnEtQxbv",
+    "https://other.example/w/kkGMgK9ZtnKfYAgnEtQxbv",
+  ];
+  await ask(page, [...started, answer(text.join("\n\n")), succeeded], undefined, undefined, {
+    features: ["outside_media"],
+    video_sites: ["video.example.org"],
+  });
+  // Alone on its line, on a platform this instance plays: the others stay links.
+  await expect(card(page).getByRole("button", { name: "Play here" })).toHaveCount(2);
+  await expect(card(page).locator("iframe")).toHaveCount(0);
+  expect(asked).toEqual([]);
+
+  await card(page).getByRole("button", { name: "Play here" }).first().click();
+  const player = card(page).locator('iframe[title="How the tram climbs"]');
+  await expect(player).toHaveAttribute(
+    "src",
+    "https://www.youtube-nocookie.com/embed/M7lc1UVf-VE?autoplay=1&start=90",
+  );
+  await expect.poll(() => asked.length).toBe(1);
+  await card(page).getByRole("button", { name: "Close the player" }).click();
+  await expect(player).toHaveCount(0);
+});
+
+test("where the players of other sites are off, their links stay links", async ({ page }) => {
+  await ask(page, [...started, answer("https://youtu.be/M7lc1UVf-VE"), succeeded], undefined, undefined, {
+    features: [],
+    video_sites: [],
+  });
+  await expect(card(page).getByRole("link", { name: /youtu\.be/ })).toBeVisible();
+  await expect(card(page).getByRole("button", { name: "Play here" })).toHaveCount(0);
+});

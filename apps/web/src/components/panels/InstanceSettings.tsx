@@ -7,6 +7,8 @@ import { useSetHalted, useTools } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
 import { KillSwitch } from "./PermissionsSettings";
 import { OptionCard } from "./OptionsSettings";
+import { SharedChecks } from "./OwnChecks";
+import { SandboxMachines } from "./SandboxMachines";
 import { SandboxSettings } from "./SandboxSettings";
 import { PanelSkeleton } from "./ui";
 
@@ -40,7 +42,9 @@ export function InstanceSettings() {
         notice={null}
       />
       <OptionCard id="home" />
+      <SharedChecks />
       <SandboxSettings />
+      <SandboxMachines />
     </div>
   );
 }

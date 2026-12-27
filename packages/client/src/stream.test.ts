@@ -114,6 +114,7 @@ describe("run view", () => {
         summary: "Added “Milk”",
         blocked: null,
         since: null,
+        trap: null,
       },
     ]);
     // What the step made, when it says so: its card is shown under the answer
@@ -133,6 +134,7 @@ describe("run view", () => {
         summary: "To Bob",
         can_remember: false,
         reason: "outside_content",
+        reasonDetail: null,
       }),
     );
     for (const id of ["a2", "a3"])
@@ -222,5 +224,16 @@ describe("what the sphere shows of a request", () => {
     expect(after(["run.status", { status: "failed" }])).toBe("error");
     expect(after([...step], ["run.status", { status: "cancelled" }])).toBe("idle");
     expect(after(["run.status", { status: "paused" }])).toBe("idle");
+  });
+
+  it("waits for the person at a limit, whatever comes of its text after that", () => {
+    expect(
+      after(
+        ["run.status", { status: "running" }],
+        ["run.choices", { reason: "max_steps", choices: [], limit: true }],
+        ["run.status", { status: "paused", limit: "max_steps" }],
+        ["message.delta", { text: "So far", whole: true }],
+      ),
+    ).toBe("waitingConfirmation");
   });
 });

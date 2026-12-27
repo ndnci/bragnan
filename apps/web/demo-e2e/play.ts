@@ -20,14 +20,25 @@ export async function open(page: Page) {
   await expect(page.locator('[data-guide="sphere"]')).toBeVisible();
 }
 
-/** Opens the demo, where every request goes as `events` say, and sends one. */
-export async function ask(page: Page, events: Event[], theme?: "dark" | "light", request = REQUEST) {
+/** Opens the demo, where every request goes as `events` say, and sends one. `me` is added to what it knows of the account. */
+export async function ask(
+  page: Page,
+  events: Event[],
+  theme?: "dark" | "light",
+  request = REQUEST,
+  me?: Record<string, unknown>,
+) {
   await page.route("**/demo-data.json", async (route) => {
     const response = await route.fetch();
     const body = await response.text();
     const data = JSON.parse(theme ? body.replaceAll(/(theme\\?":\\?")\w+/g, `$1${theme}`) : body) as {
+      accounts: Record<string, { responses: Record<string, { body: string }> }>;
       runs: { request: string; events: string }[];
     };
+    for (const { responses } of Object.values(data.accounts)) {
+      const known = responses["GET /api/v1/me"];
+      if (me && known) known.body = JSON.stringify({ ...JSON.parse(known.body), ...me });
+    }
     const stream = events
       .map(([type, payload], i) => `id: ${i + 1}\nevent: ${type}\ndata: ${JSON.stringify({ payload })}\n\n`)
       .join("");

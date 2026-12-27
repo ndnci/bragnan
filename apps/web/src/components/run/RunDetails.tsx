@@ -1,6 +1,7 @@
 "use client";
 
 import { Button, Loader, Popover, Spoiler, TextInput } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import {
   IconArrowsExchange,
   IconBrain,
@@ -18,6 +19,7 @@ import {
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState, type ReactNode } from "react";
+import { Notice } from "@/components/Notice";
 import type { ActivityStep } from "@/lib/activityGraph";
 import { useContexts, useMoveRunToTopic, useRunBrowser } from "@/lib/api";
 import { useTopic } from "@/lib/board";
@@ -162,12 +164,18 @@ function Notices({ view }: { view: RunView }) {
     <li
       key={key}
       data-testid={testId}
-      className={`flex items-start gap-2 text-xs ${alert ? "text-danger" : "text-muted"}`}
+      className={alert ? undefined : "flex items-start gap-2 text-xs text-muted"}
     >
-      <span className="mt-px shrink-0" aria-hidden="true">
-        {icon}
-      </span>
-      {text}
+      {alert ? (
+        <Notice>{text}</Notice>
+      ) : (
+        <>
+          <span className="mt-px shrink-0" aria-hidden="true">
+            {icon}
+          </span>
+          {text}
+        </>
+      )}
     </li>
   );
   return (
@@ -236,6 +244,8 @@ function routingText(
 /** Kinds a step can link to (see `openSubject`). */
 const OPENABLE = new Set([
   "task",
+  "goal",
+  "pack",
   "automation",
   "person",
   "file",
@@ -245,6 +255,7 @@ const OPENABLE = new Set([
   "training",
   "teaching",
   "robot",
+  "run",
 ]);
 
 /** Each action in order, with what came out of it and a way to open what it made. */
@@ -261,12 +272,14 @@ function StepList({
   const title = useToolTitle();
   const subjects = new Map(view.steps.map((s) => [s.id, s.subject]));
   const blocked = new Map(view.steps.map((s) => [s.id, s.blocked]));
+  const traps = new Map(view.steps.map((s) => [s.id, s.trap]));
   return (
     <ul className="m-0 flex list-none flex-col gap-0.5 p-0" aria-label={t("actions")} data-testid="run-steps">
       {steps.map((step) => {
         const name = title(step.tool, step.title);
         const subject = subjects.get(step.id);
         // It waited for a place, and there was none in the end.
+        const trap = traps.get(step.id);
         const full = step.status === "failed" ? blocked.get(step.id) : null;
         return (
           <li key={step.id} className="flex flex-wrap items-start gap-x-2 text-[13px]">
@@ -294,6 +307,17 @@ function StepList({
               >
                 {t(`openKind.${subject.kind}`)}
               </Button>
+            )}
+            {trap && (
+              <Alert
+                color="orange"
+                variant="light"
+                p="xs"
+                className="mb-2 ms-7.5 basis-full"
+                data-testid="step-trap"
+              >
+                {t(`trap.${trap}`)}
+              </Alert>
             )}
             {full && <BlockedNote blocked={full} className="basis-full ps-7.5 pe-2 pb-2" />}
           </li>

@@ -1,15 +1,7 @@
 "use client";
 
-import {
-  Accordion,
-  Alert,
-  Button,
-  FileButton,
-  SegmentedControl,
-  Switch,
-  TextInput,
-  Textarea,
-} from "@mantine/core";
+import { Accordion, Button, FileButton, SegmentedControl, Switch, TextInput, Textarea } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import { IconArrowLeft, IconDownload, IconPlus, IconSearch, IconUpload } from "@tabler/icons-react";
 import { useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
@@ -33,11 +25,14 @@ import { useToolOptions } from "@/lib/tools";
 import { usePanelRoute, useUi } from "@/lib/store";
 import { confirmAction } from "@/lib/confirm";
 import { categoryOf, matches, useSkillText } from "@/lib/skills";
+import { useSure } from "@/lib/useSure";
 import { MultiSelect } from "../../Select";
 import { LicenseBadge } from "../../LicenseSelect";
+import { Packs } from "./Packs";
 import { PublishSkill } from "./PublishSkill";
 import { SkillCatalog } from "./SkillCatalog";
 import { LearnedSkills, SkillHistory, SkillProposal, SkillUse, toDecide } from "./SkillLearning";
+import { ShowHow } from "./ShowHow";
 import { SkillList } from "./SkillList";
 
 /**
@@ -48,7 +43,7 @@ import { SkillList } from "./SkillList";
  */
 export function SkillsView() {
   const t = useTranslations("skills.views");
-  const { skill, view } = usePanelRoute("skills");
+  const { skill, view, entry } = usePanelRoute("skills");
   const go = useUi((s) => s.go);
   const views = (
     <SegmentedControl
@@ -56,15 +51,19 @@ export function SkillsView() {
       className="self-start"
       aria-label={t("label")}
       value={view ?? "mine"}
-      onChange={(v) => go({ panel: "skills", view: v === "catalog" || v === "learned" ? v : undefined })}
+      onChange={(v) =>
+        go({ panel: "skills", view: v === "catalog" || v === "learned" || v === "packs" ? v : undefined })
+      }
       data={[
         { value: "mine", label: t("mine") },
         { value: "learned", label: t("learned") },
+        { value: "packs", label: t("packs") },
         { value: "catalog", label: t("catalog") },
       ]}
     />
   );
-  usePanelPage(1, view ?? skill ?? "list");
+  usePanelPage(1, view === "packs" ? `packs/${entry ?? ""}` : (view ?? skill ?? "list"));
+  if (view === "packs") return <Packs views={views} />;
   if (view === "catalog")
     return (
       <div className="flex flex-col gap-4">
@@ -137,6 +136,7 @@ function MySkills({ views }: { views: ReactNode }) {
         intro={t("intro")}
         actions={
           <>
+            <ShowHow />
             <FileButton
               accept=".md,.zip,text/markdown,text/plain,application/zip"
               onChange={(file) =>
@@ -304,6 +304,7 @@ function SkillEditor({ skill, onClose }: { skill: Skill | null; onClose: () => v
   const create = useCreateSkill();
   const update = useUpdateSkill();
   const setStatus = useSetSkillStatus();
+  const sure = useSure();
   const remove = useDeleteSkill();
   const [name, setName] = useState(skill?.name ?? "");
   const [description, setDescription] = useState(skill?.description ?? "");
@@ -363,7 +364,11 @@ function SkillEditor({ skill, onClose }: { skill: Skill | null; onClose: () => v
               <Button
                 size="compact-sm"
                 variant="default"
-                onClick={() => remove.mutate(skill.id, { onSuccess: onClose, onError: notify.error })}
+                onClick={() =>
+                  void sure("skill", { name: text(skill).title }, () =>
+                    remove.mutate(skill.id, { onSuccess: onClose, onError: notify.error }),
+                  )
+                }
               >
                 {t("reject")}
               </Button>
@@ -450,7 +455,11 @@ function SkillEditor({ skill, onClose }: { skill: Skill | null; onClose: () => v
               <Button
                 variant="light"
                 color="red"
-                onClick={() => remove.mutate(skill.id, { onSuccess: onClose, onError: notify.error })}
+                onClick={() =>
+                  void sure("skill", { name: text(skill).title }, () =>
+                    remove.mutate(skill.id, { onSuccess: onClose, onError: notify.error }),
+                  )
+                }
               >
                 {t("delete")}
               </Button>

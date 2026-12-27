@@ -110,9 +110,10 @@
     linear-gradient(180deg, #dfdffc 0%, #ece4fa 45%, var(--sky-foot) 100%);
   /* Black over the morning turns brown. */
   --veil: #2a2350cc;
-  /* Mantine's light yellow and teal text are too pale on white; use our status inks instead. */
+  /* Mantine's light yellow, teal and green text are too pale on white; use our status inks instead. */
   --mantine-color-yellow-light-color: var(--warn);
   --mantine-color-teal-light-color: var(--ok);
+  --mantine-color-green-light-color: var(--ok);
   /* Outlined badges: Mantine's own shades are too pale for small words on white. */
   --mantine-color-gray-outline: var(--muted);
   --mantine-color-teal-outline: var(--ok);
@@ -780,6 +781,13 @@ main:has(.answer-card) .hologram {
 /* Its middle may be far above the sphere: the arrow stays at the height of the sphere. */
 .speech[data-tall]:not([data-inline]) {
   --at: calc(100% - min(100% - 40px, 110px) - 9px);
+  /* As high as the header lets it (lib/roomAbove.ts): then what is asked scrolls, and the buttons stay. */
+  display: flex;
+  flex-direction: column;
+  max-height: var(--room, none);
+}
+.speech[data-tall]:not([data-inline]) > * {
+  min-height: 0;
 }
 /*
  * What went wrong, with what to do about it: wide enough for its buttons side by side, and a little higher
@@ -1118,6 +1126,16 @@ body:has(.speech-line) .bar-shortcuts {
 .run-answer .view-cards-foot {
   bottom: calc(18px - var(--under));
 }
+/* Under an answer that was a turn of a goal (ADR-0193). */
+.goal-line {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  gap: 8px;
+  margin: 0 12px;
+  padding: 10px 6px 12px;
+  border-top: 1px solid var(--line);
+}
 .answer-ends {
   position: relative;
   z-index: 1;
@@ -1166,6 +1184,24 @@ body:has(.speech-line) .bar-shortcuts {
   flex-direction: column;
   gap: inherit;
 }
+/* Who wrote the words under it, when it is another request and not the person. */
+.handed-by {
+  display: flex;
+  align-self: flex-end;
+  align-items: flex-start;
+  gap: 5px;
+  max-width: 100%;
+  margin: 0;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+.handed-by svg {
+  margin-top: 1px;
+}
+.run-page > .handed-by {
+  align-self: center;
+}
 /* What was asked, as a message of the person, above its answer. */
 .asked {
   display: flex;
@@ -1187,6 +1223,31 @@ body:has(.speech-line) .bar-shortcuts {
   line-height: 1.5;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+/* Its menu, and which version of it this is. */
+.asked-side {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 2px;
+}
+.asked-versions {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+/* The message being changed in the composer. */
+.asked[data-edited] > .answer-asked,
+.run-question[data-edited] {
+  outline: 1.5px solid var(--accent);
+  outline-offset: 2px;
+}
+.run-question[data-edited] {
+  border-radius: 8px;
 }
 /* On a phone its menu is under it: beside it, it would take the width of the words. */
 @media (max-width: 639px), (max-height: 480px) {
@@ -1476,7 +1537,18 @@ li[data-state="waiting"] .run-step-icon {
   font-size: 12.5px;
   font-weight: 500;
   line-height: 1.25;
+  hyphens: auto;
   -webkit-line-clamp: 2;
+}
+/* On a phone, three steps share the line: a long name keeps in one piece, or is cut with its hyphen. */
+@container (max-width: 439px) {
+  .run-steps button {
+    padding-inline: 1px;
+  }
+  .run-step-title {
+    font-size: 11.5px;
+    letter-spacing: -0.01em;
+  }
 }
 li[data-state="todo"] .run-step-title {
   color: var(--muted);
@@ -1710,4 +1782,18 @@ li[data-state="todo"] .run-step-title {
 }
 .mantine-Menu-item:has([data-explained]) .mantine-Menu-itemSection {
   height: 1lh;
+}
+
+/* The sphere without WebGL, while it waits for the person: the light around it beats as the real one does
+   (BEAT_SECONDS of @bragnan/presence/stage). */
+@media (prefers-reduced-motion: no-preference) {
+  [data-beats] {
+    animation: orb-beat 1.8s ease-in-out infinite;
+  }
+}
+@keyframes orb-beat {
+  50% {
+    box-shadow: none;
+    filter: saturate(0.35);
+  }
 }

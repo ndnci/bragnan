@@ -226,6 +226,28 @@ pub async fn open(app: &AppHandle, id: &str, path: Option<&str>) -> Result<()> {
     Ok(())
 }
 
+/// Opens an instance with words in its message box, not sent, for the person to ask about them (ADR-0206).
+pub async fn about(app: &AppHandle, id: &str, text: String) -> Result<()> {
+    let desk = app.state::<Desk>();
+    let there = of_instance(app, id).is_some();
+    *held(&desk.about) = Some((id.to_owned(), text));
+    open(app, id, None).await?;
+    if there && let Some(window) = of_instance(app, id) {
+        tell_about(&window, id);
+    }
+    Ok(())
+}
+
+/// The page takes the words when it is ready: they also wait for it under a name of their own.
+fn tell_about(window: &WebviewWindow, id: &str) {
+    let words = held(&window.app_handle().state::<Desk>().about).take_if(|(whose, _)| whose == id);
+    if let Some((_, words)) = words {
+        let words = serde_json::Value::from(words);
+        window.eval(format!("window.bragnanAbout = {words}")).ok();
+        tell(window, &serde_json::json!({ "about": true }));
+    }
+}
+
 /// Opens it without showing it: its page listens for the person's phrase.
 pub async fn hidden(app: &AppHandle, id: &str) -> Result<()> {
     let base = Url::parse(&app.state::<Desk>().store(id)?.load()?.url).context("not an address")?;
@@ -312,6 +334,8 @@ fn build(app: &AppHandle, id: &str, base: &Url, shown: bool) -> Result<WebviewWi
             move |window, page| {
                 if page.event() == PageLoadEvent::Finished && page.url().path() == "/login" {
                     again(&window, &id, &base, page.url());
+                } else if page.event() == PageLoadEvent::Finished && page.url().origin() == base.origin() {
+                    tell_about(&window, &id);
                 }
             }
         });

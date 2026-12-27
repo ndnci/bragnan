@@ -391,6 +391,60 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/directory": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What a company directory may do here. */
+        get: operations["getCompanyDirectory"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/directory/groups": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Replaces the list of the roles that groups give. Nobody gives a role that allows more than theirs, nor the one
+         *     of owner.
+         */
+        put: operations["putGroupRoles"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/directory/key": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Makes the key of the directory, in place of the one there was. */
+        post: operations["createDirectoryKey"];
+        delete: operations["revokeDirectoryKey"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/domains": {
         parameters: {
             query?: never;
@@ -628,6 +682,26 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["testGithubApp"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/health/checks/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Leaves a security check of the instance as it is, or takes that back (ADR-0198; administrators). It is shown again
+         *     when what it finds changes. `409` when there is nothing to accept.
+         */
+        put: operations["acceptHealthCheck"];
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -1077,6 +1151,45 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/sandbox/machines": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The other machines that run programs and browsers, and whether each one answers. */
+        get: operations["listSandboxMachines"];
+        put?: never;
+        /**
+         * Adds a machine by the code it made, once it answered with it. Errors name the field: `code` (`not_a_machine`,
+         *     `machine_known`, `machine_refused`, `machine_silent`, `too_many`), `name` (`invalid`, `taken`), or `setting`
+         *     when the list is not the administrator's to change (`managed`, `by_host`).
+         */
+        post: operations["addSandboxMachine"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/sandbox/machines/{name}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Forgets a machine. Browsers that are open there close by themselves a little later. */
+        delete: operations["removeSandboxMachine"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/sandbox/requests/{feature}": {
         parameters: {
             query?: never;
@@ -1471,6 +1584,44 @@ export interface paths {
         get?: never;
         put: operations["setUpdateChecks"];
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/updates/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Every version published, with what each changed and whether it ran here, ten at a time. */
+        get: operations["listVersions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/updates/notes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Has the assistant translate the notes of a version, or sum them up: a request of its own, private, without a tool,
+         *     that knows nothing of the person. The notes are those of the signed list. Follow it, stop it and pay for it as for
+         *     any other; it is in no list, and deleted like private requests are.
+         */
+        post: operations["readReleaseNotes"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2213,6 +2364,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/apps/{app_id}/public": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Puts the page of an installed app on the web, where anyone who has its address opens it without an account; or puts
+         *     there what the app is now. Its address stays the same. Its buttons send nothing.
+         */
+        put: operations["putPublicApp"];
+        post?: never;
+        /** Takes the page of an app off the web: its address opens nothing any more, and what it showed is deleted. */
+        delete: operations["removePublicApp"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/apps/{app_id}/rollback": {
         parameters: {
             query?: never;
@@ -2431,6 +2603,77 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/auth/saml/acs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Where the provider has the browser send its answer. It comes from another site, so without any cookie: the
+         *     browser is sent back once more to prove that it is the one that started.
+         */
+        post: operations["samlAnswer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/saml/finish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Finishes the sign-in in the browser that started it. */
+        get: operations["samlFinish"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/saml/metadata": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The description of this instance, for the provider: who it is and where answers go. */
+        get: operations["samlMetadata"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/saml/start": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Sends the browser to the SAML provider to sign in. */
+        get: operations["samlStart"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/auth/sessions": {
         parameters: {
             query?: never;
@@ -2576,6 +2819,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/automations/{id}/ask": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Asks the assistant to repair or to change this automation (ADR-0187): a request in a conversation of its own, about it.
+         *     Each change is approved by the person before it is made.
+         */
+        post: operations["askAboutAutomation"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/automations/{id}/paused": {
         parameters: {
             query?: never;
@@ -2586,6 +2849,26 @@ export interface paths {
         get?: never;
         put: operations["setAutomationPaused"];
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/automations/{id}/proposals/{proposal_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * The person accepts the change Bragnan proposes for an automation, or refuses it. Only from a person's session; no
+         *     tool can do it.
+         */
+        post: operations["answerAutomationProposal"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2649,6 +2932,26 @@ export interface paths {
         };
         get: operations["listAutomationScripts"];
         put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/automations/{id}/script/always": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * The person lets the next versions of the program run without asking them, or takes it back. A
+         *     version whose test failed, or that goes further than the one approved, still waits for them.
+         */
+        put: operations["setAutomationScriptAlways"];
         post?: never;
         delete?: never;
         options?: never;
@@ -3007,6 +3310,23 @@ export interface paths {
         patch: operations["updateCalendarEvent"];
         trace?: never;
     };
+    "/api/v1/calls/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The sound of a call, brought by the telephone service. For it alone: it says the word that the call was placed with. */
+        get: operations["holdCall"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/card-issuers": {
         parameters: {
             query?: never;
@@ -3245,6 +3565,44 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/chats/groups/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Disconnects a group: nothing is answered there any more. Its conversations stay in the app. */
+        delete: operations["deleteChatGroup"];
+        options?: never;
+        head?: never;
+        /**
+         * Changes what the assistant answers in a group. A group is connected from itself, with the command of
+         *     `GET /chats/channels`.
+         */
+        patch: operations["updateChatGroup"];
+        trace?: never;
+    };
+    "/api/v1/chats/places/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Chooses the subject of the memory a group or a topic is about. */
+        patch: operations["updateChatPlace"];
+        trace?: never;
+    };
     "/api/v1/chats/{id}": {
         parameters: {
             query?: never;
@@ -3259,6 +3617,73 @@ export interface paths {
         options?: never;
         head?: never;
         patch: operations["updateChatLink"];
+        trace?: never;
+    };
+    "/api/v1/checks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listOwnChecks"];
+        put?: never;
+        /** Its program is started once, to see which of its two functions it has. */
+        post: operations["addOwnCheck"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/checks/try": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Runs a program on an action that is only imagined: nothing is done, and nothing is kept. */
+        post: operations["tryOwnCheck"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/checks/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** `instance` is not looked at: whose it is stays. */
+        put: operations["changeOwnCheck"];
+        post?: never;
+        delete: operations["deleteOwnCheck"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/checks/{id}/enabled": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["enableOwnCheck"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/clips": {
@@ -3345,7 +3770,7 @@ export interface paths {
         put?: never;
         /**
          * Connects the computer that this program runs on, for a program that is signed in already (the desktop app,
-         *     the terminal): it is disconnected with that program. Nothing is allowed there until its person chooses it on
+         *     the terminal), or the browser of the extension: it is disconnected with that program. Nothing is allowed there until its person chooses it on
          *     that computer. Another program uses a pairing code of the kind `computer`.
          */
         post: operations["connectComputer"];
@@ -3366,6 +3791,105 @@ export interface paths {
         get: operations["listComputerOrders"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/contacts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["findContacts"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/contacts/accounts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listContactAccounts"];
+        put?: never;
+        post: operations["createContactAccount"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/contacts/accounts/oauth": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["startContactsOAuth"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/contacts/accounts/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Takes an account and its contacts out of Bragnan; nothing changes at the service. */
+        delete: operations["deleteContactAccount"];
+        options?: never;
+        head?: never;
+        patch: operations["updateContactAccount"];
+        trace?: never;
+    };
+    "/api/v1/contacts/accounts/{id}/sync": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reads the address book now, also one that failed too many times. */
+        post: operations["syncContactAccount"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/contacts/file": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** The contacts of a vCard file (`.vcf`), as phones and address books export them. */
+        post: operations["importContacts"];
         delete?: never;
         options?: never;
         head?: never;
@@ -4256,6 +4780,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/goals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listGoals"];
+        put?: never;
+        /** Gives the assistant a goal: its first turn begins at once, in a conversation of its own. */
+        post: operations["createGoal"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/goals/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Forgets a goal that is over; what was done stays in its conversation. */
+        delete: operations["deleteGoal"];
+        options?: never;
+        head?: never;
+        patch: operations["changeGoal"];
+        trace?: never;
+    };
     "/api/v1/habits": {
         parameters: {
             query?: never;
@@ -4283,7 +4841,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Yes or no to what is proposed: a tool that stops asking, messages that stay in the app. */
+        /** Yes or no to what is proposed: a tool that stops asking, messages that stay in the app, better limits. */
         post: operations["answerHabitProposal"];
         delete?: never;
         options?: never;
@@ -4318,6 +4876,23 @@ export interface paths {
         get: operations["healthReport"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/health/own-access/close": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Closes the caller's own API tokens and devices that nothing used for 90 days: what the check `own_access` counts. */
+        post: operations["closeIdleAccess"];
         delete?: never;
         options?: never;
         head?: never;
@@ -4471,6 +5046,27 @@ export interface paths {
          *     with the server's own (`ssh-keygen -lf`). Nothing else is sent.
          */
         post: operations["getAgentImportHostKey"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/imports/remote/{id}/start": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Lets the assistant take care of the old server (ADR-0181): checks that it is the one the person confirmed and
+         *     that it lets the key in, then starts the conversation that moves them in. The key is deleted when the assistant is
+         *     done, when the person stops it, or after a day.
+         */
+        post: operations["startAgentImportRemote"];
         delete?: never;
         options?: never;
         head?: never;
@@ -4828,8 +5424,67 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Bragnan's MCP endpoint (JSON-RPC over Streamable HTTP; JSON responses, no sessions). */
+        /**
+         * Bragnan's MCP endpoint (JSON-RPC over Streamable HTTP; JSON responses, no sessions). A client of the
+         *     revision 2026-07-28 says its version with each request; an older one starts with `initialize`.
+         */
         post: operations["mcpEndpoint"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/mcp/screens/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getMcpScreen"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/mcp/screens/{id}/call": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Calls a tool of the same server for a screen. The person's rules apply: what would ask them first answers
+         *     `confirm` until it is called again with `confirmed`.
+         */
+        post: operations["callFromMcpScreen"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/mcp/screens/{id}/page": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The page itself, for a frame: it has no origin of its own, no cookie, and reaches only the sites its server
+         *     declared.
+         */
+        get: operations["getMcpScreenPage"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -4900,6 +5555,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/mcp/servers/{id}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Connects a server the assistant proposed: reached now for the first time, then kept with its tools. One
+         *     that asks to sign in answers `sign_in_required` (field `url`): the sign-in approves it.
+         */
+        post: operations["approveMcpServer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/mcp/servers/{id}/check": {
         parameters: {
             query?: never;
@@ -4910,6 +5585,23 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["checkMcpServer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/mcp/servers/{id}/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What can happen in a connected service, for an automation to start from (ADR-0166). The service is asked now. */
+        get: operations["listMcpEvents"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -5096,6 +5788,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/me/identities/directory": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Links the account of the person to theirs in the company directory. */
+        post: operations["directoryLink"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/me/identities/oidc": {
         parameters: {
             query?: never;
@@ -5106,6 +5815,23 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["oidcLink"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/identities/saml": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Links the account of the person to the SAML provider. */
+        post: operations["samlLink"];
         delete?: never;
         options?: never;
         head?: never;
@@ -5292,6 +6018,23 @@ export interface paths {
          *     It is cropped to a square, scaled down and encoded again; SVG is refused.
          */
         put: operations["setMyPicture"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/public-apps": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The person's pages on the web. */
+        get: operations["listPublicApps"];
+        put?: never;
         post?: never;
         delete?: never;
         options?: never;
@@ -5600,6 +6343,55 @@ export interface paths {
         get: operations["topicFiling"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/folders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listMemoryFolders"];
+        put?: never;
+        post: operations["addMemoryFolder"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/folders/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["removeMemoryFolder"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/folders/{id}/check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Looks at a folder now, also one that failed too many times. */
+        post: operations["checkMemoryFolder"];
         delete?: never;
         options?: never;
         head?: never;
@@ -5967,6 +6759,56 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/memory/tidy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listMemoryTidying"];
+        put?: never;
+        /** Looks over the memory now: once a minute at most. */
+        post: operations["lookOverMemory"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/tidy/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["answerMemoryTidying"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/tidy/{id}/undo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Takes apart what was put together. */
+        post: operations["undoMemoryTidying"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/models/choice": {
         parameters: {
             query?: never;
@@ -6328,6 +7170,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/notifications/{id}/reminders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Whether one thing that waits for a decision is said again (ADR-0224). */
+        post: operations["remindNotification"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/oauth/callback": {
         parameters: {
             query?: never;
@@ -6340,6 +7199,26 @@ export interface paths {
          *     outcome travels in the URL fragment (`/account/<section>#oauth=<outcome>`).
          */
         get: operations["oauthCallback"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/oauth/client.json": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The document that describes this instance to the services that read it instead of registering it (MCP
+         *     authorization, client ID metadata documents). Public, and it holds no secret.
+         */
+        get: operations["oauthClientDocument"];
         put?: never;
         post?: never;
         delete?: never;
@@ -6448,6 +7327,91 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/packs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listPacks"];
+        put?: never;
+        /** Adds what was chosen of a pack, all of it or nothing. */
+        post: operations["addPack"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/packs/make": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** The file of a pack made from what the caller has. Nothing is kept here, and nothing is sent. */
+        post: operations["makePack"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/packs/parts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What the caller has that could go in a pack, and why the rest cannot. */
+        get: operations["packParts"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/packs/read": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** What a file holds, whole, and what the caller has of it already. Nothing is kept nor added. */
+        post: operations["readPack"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/packs/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Takes away what a pack brought; what the caller changed since is theirs, and stays. */
+        delete: operations["removePack"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/people": {
         parameters: {
             query?: never;
@@ -6522,6 +7486,23 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["mergePerson"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/players": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The addresses the pages of this instance may show in a frame: the players of videos and sounds of other platforms. Public: the policy of every page says the same. */
+        get: operations["listPlayers"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -7174,8 +8155,10 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Server-Sent Events: a `board` event with every card, at first and each time one changes. The
-         *     stream ends after ten minutes: connect again to go on.
+         * Server-Sent Events: a `board` event with every card, at first and each time one changes, and a
+         *     `changed` event that names what else changed for the person, without its content: `inbox`, `automations`,
+         *     `computers`, `people`, `tables` with the ids of the tables, or `all` when some may have been missed.
+         *     The stream ends after ten minutes: connect again to go on, and read again what is on screen.
          */
         get: operations["streamRequestCards"];
         put?: never;
@@ -7421,6 +8404,30 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["cancelRun"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/runs/{id}/compare": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The answers of several models to the message of this request, in the same words, the first one first (ADR-0200).
+         *     `POST /runs/{id}/version` keeps one.
+         */
+        get: operations["listComparedAnswers"];
+        put?: never;
+        /**
+         * Asks the message of this request to other models (ADR-0200). Their answers only read and search. `409` while the
+         *     request is not over, or while others answer already.
+         */
+        post: operations["compareModels"];
         delete?: never;
         options?: never;
         head?: never;
@@ -7742,6 +8749,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/runs/{id}/urgent": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Marks a request in progress as urgent, or not any more: the person's other requests let it go first, or go
+         *     on at once.
+         */
+        put: operations["setRunUrgent"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/runs/{id}/version": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * The conversation goes on from this version of a message that was asked in several wordings (ADR-0199). `404` when it
+         *     has only one.
+         */
+        post: operations["chooseRunVersion"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/setup/bootstrap": {
         parameters: {
             query?: never;
@@ -7819,6 +8866,23 @@ export interface paths {
         put?: never;
         /** Public: what the link of this token shows. */
         post: operations["openSharedAnswer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/shared/app": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Public: the page of an app at this address. */
+        post: operations["openPublicApp"];
         delete?: never;
         options?: never;
         head?: never;
@@ -8195,6 +9259,317 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/tables": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listTables"];
+        put?: never;
+        post: operations["createTable"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tables/imports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The caller's imports of the last day, the newest first. */
+        get: operations["listTableImports"];
+        put?: never;
+        /**
+         * Reads a file (CSV, TSV, Excel, or the archive Notion gives; at most 20 MB, as the raw request body) and guesses what each
+         *     of its columns holds. Nothing is made yet: `startTableImport` does it, within a day.
+         */
+        post: operations["readTableFile"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tables/imports/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** How far an import is, and what could not be kept. */
+        get: operations["getTableImport"];
+        put?: never;
+        post?: never;
+        /**
+         * Stops an import: the rows already written stay. A file that waits for a decision, and an import that is over, are
+         *     forgotten.
+         */
+        delete: operations["stopTableImport"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tables/imports/{id}/start": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Makes the table, or the columns it lacks, as the person decided; its rows are then written in the background. */
+        post: operations["startTableImport"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tables/pins": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The tables and views the caller keeps on their home screen, with how many rows each has. */
+        get: operations["listTablePins"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tables/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Rows of any table that have these words. */
+        get: operations["searchTables"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tables/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getTable"];
+        put?: never;
+        post?: never;
+        /** Deletes a table with its columns, its rows and their history, for good. */
+        delete: operations["deleteTable"];
+        options?: never;
+        head?: never;
+        patch: operations["updateTable"];
+        trace?: never;
+    };
+    "/api/v1/tables/{id}/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** The rows that match, as a CSV file. */
+        post: operations["exportTable"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tables/{id}/fields": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["addTableField"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tables/{id}/fields/{field_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Deletes a column and what it held in every row. */
+        delete: operations["deleteTableField"];
+        options?: never;
+        head?: never;
+        /** Changes a column. A new kind keeps the values that can follow it; the others are only emptied with `accept_loss`. */
+        patch: operations["updateTableField"];
+        trace?: never;
+    };
+    "/api/v1/tables/{id}/pin": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Puts a table, or one of its views, on the caller's home screen, or takes it off. */
+        put: operations["pinTable"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tables/{id}/rows": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Adds and changes rows, all of them or none. */
+        post: operations["saveTableRows"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tables/{id}/rows/delete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Deletes rows with their history, for good. */
+        post: operations["deleteTableRows"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tables/{id}/rows/find": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** The rows that match conditions and words, in an order. */
+        post: operations["findTableRows"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tables/{id}/rows/{row_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A row with what it names, the rows that name it and what happened to it. */
+        get: operations["getTableRow"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tables/{id}/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** How many rows match, in all and for each value of a column, with sums, averages and extremes. */
+        post: operations["summarizeTable"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tables/{id}/views": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["createTableView"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tables/{id}/views/{view_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["deleteTableView"];
+        options?: never;
+        head?: never;
+        patch: operations["updateTableView"];
+        trace?: never;
+    };
     "/api/v1/task-labels": {
         parameters: {
             query?: never;
@@ -8414,6 +9789,22 @@ export interface paths {
         put?: never;
         post?: never;
         delete: operations["removeTaskReminder"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tasks/{id}/work": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["startTaskWork"];
+        delete: operations["stopTaskWork"];
         options?: never;
         head?: never;
         patch?: never;
@@ -9044,6 +10435,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/voice/interpret": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Interprets between two people, in two languages (ADR-0201): a request of its own, private, without a tool, that
+         *     knows nothing of the person. Its answer is the same thing in the other language, and nothing else. Follow it,
+         *     stop it and pay for it as for any other; it is in no list, and deleted like private requests are.
+         */
+        post: operations["interpretSpeech"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/voice/local": {
         parameters: {
             query?: never;
@@ -9154,6 +10566,62 @@ export interface paths {
          *     any device.
          */
         post: operations["tellSystemVoice"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/voice/talk": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What the person talks with in real time, and what they could. */
+        get: operations["getTalk"];
+        /** Chooses the service, the model and the voice of the talks; what is left empty is the usual one. */
+        put: operations["setTalk"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/voice/talks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Begins a talk in real time. Its connection carries sound as binary messages, both ways, and as text what happens
+         *     (`TalkEvent`) one way, `{"type":"unplayed","ms":…}`, `{"type":"shown","jpeg":…}` (base64) or `{"type":"stop"}` the
+         *     other.
+         */
+        post: operations["beginTalk"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/voice/talks/{ticket}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The connection of a talk that was just begun. */
+        get: operations["holdTalk"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -9528,6 +10996,11 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** @description What a check that needs care becomes. */
+        AcceptCheckRequest: {
+            /** @description Left as it is, on purpose; false takes it back. */
+            accepted: boolean;
+        };
         AcceptInvitation: {
             /** @description The whole name, from a client that does not know the two others: its first word is the first name. */
             display_name?: string | null;
@@ -9622,6 +11095,13 @@ export interface components {
             error_message?: string | null;
             /** Format: date-time */
             finished_at?: string | null;
+            /** @description It stops to let an urgent request go first, and goes on by itself after it. */
+            gives_way: boolean;
+            /**
+             * Format: uuid
+             * @description The request that handed it over (ADR-0173).
+             */
+            handed_by?: string | null;
             /** Format: int64 */
             helpers: number;
             /** Format: uuid */
@@ -9661,6 +11141,8 @@ export interface components {
              *     (helpers).
              */
             trigger: string;
+            /** @description The person's other requests give way to it (ADR-0172). */
+            urgent: boolean;
         };
         /** @description One step of a run, as public as the run log. */
         ActivityStep: {
@@ -9696,6 +11178,17 @@ export interface components {
         AddFromRegistryBody: {
             checksum: string;
             url: string;
+        };
+        AddMemoryFolder: {
+            /**
+             * Format: uuid
+             * @description The topic its documents are filed under.
+             */
+            context_id?: string | null;
+            /** Format: uuid */
+            drive_id: string;
+            /** @description As the drive names it; empty for the whole drive. */
+            folder?: string;
         };
         AddPasskeyRequest: {
             credential: components["schemas"]["PasskeyRegistration"];
@@ -9977,7 +11470,12 @@ export interface components {
          * @description The folder read on the old server.
          * @enum {string}
          */
-        AgentImportFolder: "openclaw" | "hermes" | "claude_code" | "nanobot" | "zeroclaw" | "nullclaw" | "picoclaw" | "path";
+        AgentImportFolder: "openclaw" | "hermes" | "claude_code" | "nanobot" | "zeroclaw" | "nullclaw" | "picoclaw" | "path" | "unknown";
+        /**
+         * @description What the assistant changes on the server without asking.
+         * @enum {string}
+         */
+        AgentImportFreedom: "ask" | "alone";
         /** @description The key the server presents, for the person to compare with the old server's. */
         AgentImportHostKey: {
             /** @description `ssh-ed25519`, `ecdsa-sha2-nistp256`, … */
@@ -9999,6 +11497,11 @@ export interface components {
             count: number;
             part: components["schemas"]["AgentImportPart"];
         };
+        /**
+         * @description Who does the work there.
+         * @enum {string}
+         */
+        AgentImportMode: "simple" | "assistant";
         /** @description A file (or part of one) that is not imported, and why. */
         AgentImportNote: {
             path: string;
@@ -10054,7 +11557,7 @@ export interface components {
         AgentImportRemote: {
             /** @description The ready line for `~/.ssh/authorized_keys`: restricted, expiring, one command. */
             authorized_key: string;
-            /** @description The only command the key can run. */
+            /** @description The only command the key can run; empty when the assistant takes care of it. */
             command: string;
             /** Format: date-time */
             created_at: string;
@@ -10063,6 +11566,7 @@ export interface components {
             /** Format: date-time */
             expires_at: string;
             folder: components["schemas"]["AgentImportFolder"];
+            freedom: components["schemas"]["AgentImportFreedom"];
             host: string;
             /** @description The host key fingerprint the person confirmed. */
             host_key?: string | null;
@@ -10073,13 +11577,19 @@ export interface components {
              * @description The import made from the fetched folder.
              */
             import_id?: string | null;
+            mode: components["schemas"]["AgentImportMode"];
             /** @description The folder read, as shown to the person (`~/.openclaw`). */
             path: string;
             /** Format: int32 */
             port: number;
             /** @description The public key to allow on the old server (OpenSSH format). */
             public_key: string;
-            /** @description `waiting`, `fetched`, `failed`, `cancelled` or `expired`. */
+            /**
+             * Format: uuid
+             * @description The last request of the conversation where the assistant takes care of it.
+             */
+            run_id?: string | null;
+            /** @description `waiting`, `working`, `fetched`, `failed`, `cancelled`, `expired` or, once the assistant is done, `finished`. */
             status: string;
             user: string;
         };
@@ -10232,11 +11742,20 @@ export interface components {
             run_id: string;
             title: string;
         };
+        AnswerMemoryTidying: {
+            accept: boolean;
+            /** @description The text of the memory that stays, as the person changed it. */
+            content?: string | null;
+        };
         AnswerProposal: {
             /** @description `false`: it goes on as before, and is never proposed again. */
             accept: boolean;
             key: string;
             kind: components["schemas"]["HabitProposalKind"];
+            /** @description For a limit, by field: other values than those proposed. */
+            values?: {
+                [key: string]: number;
+            };
         };
         /** @description A view of an answer, as it is written there. */
         AnswerView: {
@@ -10964,7 +12483,7 @@ export interface components {
              * @description Those asked at the same time share it: one answer with `all` settles them.
              */
             batch_id: string;
-            /** @description False when the answer counts for this call only: critical tools. */
+            /** @description False when the answer counts for this call only: critical tools, except those of a connected service. */
             can_remember: boolean;
             /** Format: date-time */
             created_at: string;
@@ -10974,13 +12493,24 @@ export interface components {
             expires_at: string;
             /** Format: uuid */
             id: string;
+            question?: components["schemas"]["ServerAsks"] | null;
             /**
              * @description `outside_content` when asked because the request had read outside content (a web page, an
              *     email, another service's answer) before this outgoing action, though the person's rules
              *     would have let it run; `unknown_address` when, after such content, it wants to open an address
-             *     that nobody gave it; absent when the tool's own rule asked.
+             *     that nobody gave it; `secret` when it would send a private key, the key of a service or the number of
+             *     a card; `trap` when the request met a text made to steer the assistant; `second_opinion` when another look
+             *     found that it does not fit what was asked; `own_check` when a check that the person or their
+             *     administrator wrote asks; `own_check_failed` when such a check did not work; absent when the tool's own
+             *     rule asked.
              */
             reason?: string | null;
+            /**
+             * @description For `secret`, what it would send: `private_key`, `key` or `card`. For `second_opinion`, what does not fit,
+             *     in the person's language; absent when no opinion could be given. For `own_check`, its name and what it says;
+             *     for `own_check_failed`, its name.
+             */
+            reason_detail?: string | null;
             /** @description `once`, `site`, `request`, `hour`, `day` or `always` once answered. */
             remember?: string | null;
             /** @description `low`, `sensitive` or `critical`. */
@@ -10989,6 +12519,7 @@ export interface components {
             run_id: string;
             /** @description The request keeps asking for addresses, and nothing lets it search the web here. */
             search_missing: boolean;
+            service?: components["schemas"]["ApprovalService"] | null;
             /**
              * @description What it shows, one thing after the other, for a client that lays it out; empty when `summary` says
              *     everything.
@@ -11006,6 +12537,14 @@ export interface components {
             title: string;
             tool: string;
         };
+        ApprovalService: {
+            /**
+             * @description Whether everything of it can be allowed for good from here: not when the service says that this action destroys
+             *     something, which is allowed by itself.
+             */
+            always: boolean;
+            name: string;
+        };
         ApprovalShown: {
             /** @description The language of a text that is code (`json`). */
             code?: string | null;
@@ -11021,6 +12560,13 @@ export interface components {
             apps: components["schemas"]["App"][];
             /** @description Blocked apps, versions and publishers (administrators only). */
             blocks: components["schemas"]["AppBlock"][];
+        };
+        AskAboutAutomation: {
+            /**
+             * @description What to repair or to change, in the person's words. Which automation it is, its settings and its last runs are
+             *     already known to the assistant.
+             */
+            text: string;
         };
         Assessment: {
             /** @description `suited`, `limited` or `not_recommended`. */
@@ -11096,6 +12642,9 @@ export interface components {
             ends_at?: string | null;
             event_filter: Record<string, never>;
             event_kind?: string | null;
+            follows?: components["schemas"]["AutomationFollows"] | null;
+            /** @description Bragnan paused it, because it kept failing. */
+            gave_up: boolean;
             goal?: string | null;
             /** @description The webhook secret is set (only for webhook triggers; never returned). */
             has_webhook_secret: boolean;
@@ -11110,6 +12659,7 @@ export interface components {
             name: string;
             /** Format: date-time */
             next_run_at?: string | null;
+            proposal?: components["schemas"]["AutomationProposal"] | null;
             /**
              * @description `automation`; `reminder` (sends its text at its time) or `alert` (a program that watches
              *     something), each with its messages in a subject of its own (ADR-0068); `brief`: what matters
@@ -11120,6 +12670,11 @@ export interface components {
             run_at?: string | null;
             schedule?: string | null;
             schedule_kind?: string | null;
+            /**
+             * @description The person lets the next versions run without asking, once their test passed and as long as
+             *     they go no further than what was approved.
+             */
+            script_always: boolean;
             /** @description A version of the program waits for the person's approval. */
             script_pending: boolean;
             /**
@@ -11152,13 +12707,24 @@ export interface components {
         };
         /** @enum {string} */
         AutomationCatchUp: "skip" | "latest" | "all";
+        /** @description The parts of an automation that a proposal changes; the others stay as they are. */
+        AutomationChange: {
+            /** @description Its tasks go to the inbox, not to a list. */
+            inbox?: boolean | null;
+            /** @description It speaks only when something is new. */
+            only_new?: boolean | null;
+            /** @description What the assistant is asked. */
+            prompt?: string | null;
+            schedule?: string | null;
+            schedule_kind?: string | null;
+        };
         /** @enum {string} */
         AutomationConcurrency: "skip" | "queue" | "parallel";
         /** @description What the user (or the agent, after approval) defines. */
         AutomationDefinition: {
             action: components["schemas"]["AutomationAction"];
             /**
-             * @description `agent_run`: `{prompt}`; `create_task`: `{title, notes?, list_id?, priority?,
+             * @description `agent_run`: `{prompt, only_new?}` (`only_new`: nobody is told when nothing is new); `create_task`: `{title, notes?, list_id?, priority?,
              *     due_in_days?, label_ids?}` (`{date}` in the title becomes the run's local date);
              *     `notify`: `{title, body?, priority?}`.
              */
@@ -11192,6 +12758,21 @@ export interface components {
              */
             workspace_id?: string | null;
         };
+        /** @description The connected service an automation follows, and how that goes. */
+        AutomationFollows: {
+            /** @description The person turned the service on. */
+            enabled: boolean;
+            /**
+             * @description Why it did not, the last time: `no_events` (it does not say what happens in it), `no_event` (not this one),
+             *     `arguments` (it wants other details), or the code of a service that does not answer.
+             */
+            error?: string | null;
+            /** @description What the service itself said then. */
+            said?: string | null;
+            /** @description The last time it answered (RFC 3339). */
+            seen_at?: string | null;
+            service: string;
+        };
         /** @description A planned run, for the calendar. */
         AutomationOccurrence: {
             /** Format: date-time */
@@ -11221,6 +12802,21 @@ export interface components {
             /** @description The same, as wall-clock times in the automation's time zone (`YYYY-MM-DDTHH:MM`). */
             next_runs_local: string[];
             timezone: string;
+        };
+        /** @description A change Bragnan proposes, which waits for the person. */
+        AutomationProposal: {
+            after: components["schemas"]["AutomationChange"];
+            before: components["schemas"]["AutomationChange"];
+            /** Format: uuid */
+            id: string;
+            /** @description In the assistant's own words. */
+            reason?: string | null;
+            /** @description `better`: a better request or schedule; `list_gone`: its list of tasks was deleted. */
+            why: string;
+        };
+        /** @description The person's answer to a change Bragnan proposes (ADR-0194). */
+        AutomationProposalAnswer: {
+            accept: boolean;
         };
         AutomationRun: {
             /** Format: int32 */
@@ -11282,6 +12878,8 @@ export interface components {
             /** Format: int32 */
             max_wakes_per_day: number;
             permissions: components["schemas"]["AutomationPermission"][];
+            /** @description Why Bragnan wrote it, when nobody asked: the program failed (ADR-0194). */
+            reason?: string | null;
             sites: string[];
             /** @description `pending` (waits for the person), `approved` (runs), `rejected` or `superseded`. */
             status: string;
@@ -11291,6 +12889,9 @@ export interface components {
             /** Format: int32 */
             version: number;
             wake_prompt?: string | null;
+        };
+        AutomationScriptAlways: {
+            always: boolean;
         };
         /** @description A saved login an automation may use on a site. */
         AutomationSignIn: {
@@ -11533,6 +13134,14 @@ export interface components {
             recording: components["schemas"]["Recording"];
             /** Format: int32 */
             retention_days: number;
+        };
+        /** @description A site that a browser allows (ADR-0169). */
+        BrowserSite: {
+            ask: components["schemas"]["ComputerAsk"];
+            /** @description `example.com`: neither `www.` nor the sites inside it. */
+            name: string;
+            /** @description Also press, write and choose in its pages. */
+            write: boolean;
         };
         BrowserSiteDto: {
             /** Format: uuid */
@@ -12024,6 +13633,10 @@ export interface components {
             configured: boolean;
             /** @description Tried against the real service. When not, it may still need changes. */
             confirmed: boolean;
+            /** @description What to send in a group to connect it; empty where groups are not read. */
+            connect: string;
+            /** @description The assistant can be added to a group there, and answers in it. */
+            groups: boolean;
             /** @description Its name in addresses and links (`telegram`). */
             id: string;
             /**
@@ -12037,6 +13650,11 @@ export interface components {
             stop: string;
             /** @description Its own name, never translated. */
             title: string;
+            /**
+             * @description How the app calls what has a conversation of its own inside a chat (`topic`, `thread`, `channel`);
+             *     empty when it has none.
+             */
+            topics: string;
             /** @description People talk to their assistant there; otherwise it only receives notifications. */
             two_way: boolean;
             /**
@@ -12062,6 +13680,26 @@ export interface components {
              */
             secret?: string | null;
         };
+        ChatGroup: {
+            channel: string;
+            /** Format: date-time */
+            created_at: string;
+            /** @description Everything the person writes there is answered; otherwise only what mentions the assistant. */
+            every_message: boolean;
+            /** Format: uuid */
+            id: string;
+            /**
+             * Format: uuid
+             * @description The chat it was connected from: unlinking that one disconnects it too.
+             */
+            link_id: string;
+            /** @description Its name in the app; empty when the app does not give it. */
+            title: string;
+        };
+        ChatGroupUpdate: {
+            /** @description Everything the person writes there is answered; otherwise only what mentions the assistant. */
+            every_message: boolean;
+        };
         ChatLink: {
             /** @description Approval requests of runs started there come with Allow / Deny buttons. */
             approvals: boolean;
@@ -12079,6 +13717,35 @@ export interface components {
         };
         ChatLinkUpdate: {
             approvals: boolean;
+        };
+        ChatPlace: {
+            /**
+             * Format: uuid
+             * @description The subject of the memory everything written there is about, when the person chose one.
+             */
+            context_id?: string | null;
+            /**
+             * Format: uuid
+             * @description The group it is in; absent for a topic of the private chat.
+             */
+            group_id?: string | null;
+            /** Format: uuid */
+            id: string;
+            /** Format: date-time */
+            last_used_at: string;
+            /** Format: uuid */
+            link_id: string;
+            /** @description The name of the topic; empty when the app does not give it. */
+            title: string;
+            /** @description A topic or thread, not the group outside of any. */
+            topic: boolean;
+        };
+        ChatPlaceUpdate: {
+            /**
+             * Format: uuid
+             * @description A subject of `GET /memory/contexts`; `null` lets the assistant find it for each request.
+             */
+            context_id: string | null;
         };
         /** @description A saved ChatGPT registration of the signed-in person. */
         ChatgptAccount: {
@@ -12110,8 +13777,12 @@ export interface components {
             account_id?: string | null;
         };
         Chats: {
+            /** @description The groups where their assistant answers them. */
+            groups: components["schemas"]["ChatGroup"][];
             /** @description The person's linked chats. */
             links: components["schemas"]["ChatLink"][];
+            /** @description The groups and topics they wrote in, each a conversation of its own, the last used first. */
+            places: components["schemas"]["ChatPlace"][];
         };
         ChoosableModelDto: {
             /**
@@ -12210,8 +13881,62 @@ export interface components {
              */
             workspace_id?: string | null;
         };
+        /** @description How many were closed. */
+        ClosedAccessDto: {
+            /** Format: int64 */
+            devices: number;
+            /** Format: int64 */
+            tokens: number;
+        };
         CodeOnPerformanceRequest: {
             enabled: boolean;
+        };
+        CompanyDirectory: {
+            /** @description The address to give the directory. */
+            address: string;
+            /** @description The role that a group gives, the first one a person is in. */
+            groups: components["schemas"]["GroupRole"][];
+            has_password: boolean;
+            key?: components["schemas"]["DirectoryKey"] | null;
+            /** @description The groups a directory keeps here, to pick from. */
+            known_groups: string[];
+            /** @description Making a key needs the password: the sign-in is not recent. */
+            needs_password: boolean;
+            /** @description A directory may keep accounts here: the feature `scim` is on. */
+            on: boolean;
+        };
+        /** @description Models to ask the same message to, at most three at once. */
+        CompareRequest: {
+            models: components["schemas"]["ChosenModelRequest"][];
+            /**
+             * Format: uuid
+             * @description The space the person works in, whose setting says which models may be chosen.
+             */
+            workspace_id?: string | null;
+        };
+        /** @description One answer to a message, among those of several models. */
+        ComparedAnswer: {
+            /** @description The model that answered, or that was asked. */
+            model?: string | null;
+            /** @description Where it was asked; none when the profile of the person chose. */
+            provider_kind?: string | null;
+            provider_label?: string | null;
+            /** Format: uuid */
+            run_id: string;
+            /**
+             * Format: int64
+             * @description In millionths of the instance currency unit.
+             */
+            spent_micros: number;
+            status: string;
+            /** Format: int64 */
+            tokens_in: number;
+            /** Format: int64 */
+            tokens_out: number;
+            /** @description Asked only to be compared, and not kept so far: the conversation does not go on from it. */
+            waits: boolean;
+            /** Format: int64 */
+            worked_ms: number;
         };
         Computer: {
             /** Format: date-time */
@@ -12232,7 +13957,7 @@ export interface components {
             rights: components["schemas"]["ComputerRights"];
             /** Format: date-time */
             seen_at: string;
-            /** @description `linux`, `macos` or `windows`. */
+            /** @description `linux`, `macos`, `windows`, or `browser` for a browser with the extension. */
             system: string;
             /** @description It answers now. */
             there: boolean;
@@ -12245,6 +13970,18 @@ export interface components {
          * @enum {string}
          */
         ComputerAsk: "here" | "app" | "never";
+        /** @description A coding agent that may be given work, in the folders that may be changed (ADR-0213). */
+        ComputerCodingAgent: {
+            ask: components["schemas"]["ComputerAsk"];
+            /** @description It starts commands without a question for each one, while it works. */
+            commands: boolean;
+            /** @description `claude`, `codex`… */
+            id: string;
+            /** @description What people call it. Only told by Bragnan: a computer says `id`. */
+            name?: string;
+            /** @description The whole path of its program. */
+            path: string;
+        };
         ComputerFolder: {
             ask: components["schemas"]["ComputerAsk"];
             /** @description The whole path. */
@@ -12286,7 +14023,10 @@ export interface components {
             created_at: string;
             /** Format: uuid */
             id: string;
-            /** @description What was asked: `list`, `find`, `read`, `write`, `replace`, `make_folder`, `move`, `delete`, `run` or `look`. */
+            /**
+             * @description What was asked: `list`, `find`, `read`, `write`, `replace`, `make_folder`, `move`, `delete`, `run`, `look` or
+             *     `act`; of a browser, `tabs`, `open`, `page` or `use`.
+             */
             kind: string;
             /**
              * @description `done`, `failed`, `not_allowed`, `unapproved`, `declined`, `paused`, `stopped`, `no_answer`, `invalid`,
@@ -12306,10 +14046,13 @@ export interface components {
         };
         /** @description What was chosen on the computer. Everything else is refused there. */
         ComputerRights: {
+            agents?: components["schemas"]["ComputerCodingAgent"][];
             folders: components["schemas"]["ComputerFolder"][];
             hands?: components["schemas"]["ComputerAsk"] | null;
             programs: components["schemas"]["ComputerProgram"][];
             screen?: components["schemas"]["ComputerAsk"] | null;
+            /** @description The sites of a browser, which has nothing else. */
+            sites?: components["schemas"]["BrowserSite"][];
         };
         /** @description The last picture of a screen that a request looked at. */
         ComputerSight: {
@@ -12331,7 +14074,7 @@ export interface components {
             rights: components["schemas"]["ComputerRights"];
             /** @description Its program has just started: it will never answer the orders that were taken before. */
             starts?: boolean;
-            /** @description `linux`, `macos` or `windows`. */
+            /** @description `linux`, `macos`, `windows`, or `browser` for a browser with the extension. */
             system: string;
             version: string;
         };
@@ -12395,6 +14138,86 @@ export interface components {
             refresh_token: string;
             /** @description Access token (15 minutes). It opens the routes under `/computer` and no other. */
             token: string;
+        };
+        ContactAccount: {
+            /** Format: int64 */
+            contacts: number;
+            /** Format: date-time */
+            created_at: string;
+            /** @description It failed too many times in a row: nothing more is tried until the person asks. */
+            given_up: boolean;
+            /** Format: uuid */
+            id: string;
+            /** @description `google`, `microsoft`, `carddav` or `file`. */
+            kind: string;
+            label: string;
+            /** @description Who the person is at Google or Microsoft, while the sign-in exists. */
+            oauth_account?: string | null;
+            /**
+             * @description `ok`, or the last problem (`auth_failed`, `unreachable`, `needs_sign_in`, `not_allowed`, `not_contacts`, `refused`,
+             *     `too_large`, `protocol`).
+             */
+            status: string;
+            /** Format: date-time */
+            synced_at?: string | null;
+            url?: string | null;
+            username?: string | null;
+        };
+        ContactAccountUpdate: {
+            label?: string | null;
+            /** @description CardDAV: a new password, checked before it is kept. */
+            password?: string | null;
+        };
+        ContactAccounts: {
+            accounts: components["schemas"]["ContactAccount"][];
+            /** @description Sign-in with Google is set up by the administrator. */
+            google: boolean;
+            /** @description Sign-in with Microsoft is set up by the administrator. */
+            microsoft: boolean;
+            /** @description Off: what is there stays, and is neither read again nor given to the assistant. */
+            on: boolean;
+        };
+        /** @description A contact as the person and their assistant read it. */
+        ContactCard: {
+            /** @description The account it comes from, as the person named it. */
+            account: string;
+            address?: string | null;
+            /** Format: int32 */
+            birth_day?: number | null;
+            /** Format: int32 */
+            birth_month?: number | null;
+            /** Format: int32 */
+            birth_year?: number | null;
+            emails: components["schemas"]["ContactWay"][];
+            /** Format: uuid */
+            id: string;
+            job?: string | null;
+            name: string;
+            nickname?: string | null;
+            organization?: string | null;
+            phones: components["schemas"]["ContactWay"][];
+        };
+        /** @description An email address or a phone number, and what it is for. */
+        ContactWay: {
+            /** @description `home`, `work`, `mobile`, or the person's own word. */
+            label?: string | null;
+            value: string;
+        };
+        ContactsFound: {
+            contacts: components["schemas"]["ContactCard"][];
+            /** @description There are more than those given. */
+            more: boolean;
+        };
+        ContactsOAuthStart: {
+            /**
+             * Format: uuid
+             * @description Sign an existing account in again.
+             */
+            account_id?: string | null;
+            /** @description A name for a new account (the address signed in by default). */
+            label?: string;
+            /** @description `google` or `microsoft`. */
+            provider: string;
         };
         Context: {
             /** Format: date-time */
@@ -12538,6 +14361,11 @@ export interface components {
             skip_test?: boolean;
         };
         CreateRunRequest: {
+            /**
+             * @description With `edits`: only what is said here goes with the message. Its earlier files, its deep research, its thinking,
+             *     its budget and its time are not taken again, for a client that showed them and let the person change them.
+             */
+            as_sent?: boolean;
             /** @description Files to attach (upload them to Files first). At most 10. */
             attachments?: string[];
             /**
@@ -12557,6 +14385,14 @@ export interface components {
              *     is about.
              */
             conversation_id?: string | null;
+            /**
+             * Format: uuid
+             * @description An earlier message of the person, by its request, asked again with this text (ADR-0199). It opens another version
+             *     of the conversation: what was said before that message is known, what followed it is not, and the first version
+             *     stays. Its conversation, its topic and its limits are kept, and its files unless others are attached. `409`
+             *     while that request is not over.
+             */
+            edits?: string | null;
             /**
              * @description The first conversation, for a person who does not know where to begin: the assistant asks a few short
              *     questions, says what it understood, and saves it once they agree. What follows in the conversation is
@@ -12594,6 +14430,12 @@ export interface components {
              * @description How long it may work, in minutes (1 to 10080), time paused or waiting not counted.
              */
             time_limit_min?: number | null;
+            /**
+             * @description It cannot wait (ADR-0172): the person's other requests stop where they are, between two steps, and go
+             *     on by themselves once it is done. Which ones is the preference `urgent` of the person; refused with
+             *     `urgent_off` (field `urgent`) when they turned it off.
+             */
+            urgent?: boolean;
             /**
              * Format: uuid
              * @description The space the person is working in (the one open in the app), whose setting says whether
@@ -12660,6 +14502,49 @@ export interface components {
             /** Format: uuid */
             provider_id: string;
         };
+        DataTable: {
+            /** Format: date-time */
+            archived_at?: string | null;
+            /** @description The caller may change it. */
+            can_edit: boolean;
+            color: string;
+            created_by_agent: boolean;
+            description?: string | null;
+            icon?: string | null;
+            /** Format: uuid */
+            id: string;
+            name: string;
+            /** Format: double */
+            position: number;
+            /** Format: int64 */
+            rows: number;
+            /** Format: date-time */
+            updated_at: string;
+            /** Format: uuid */
+            workspace_id: string;
+        };
+        DataTableDetail: components["schemas"]["DataTable"] & {
+            /** @description In their order; the first text names a row. */
+            fields: components["schemas"]["TableField"][];
+            views: components["schemas"]["TableView"][];
+        };
+        DataTableRequest: {
+            archived?: boolean | null;
+            color?: string | null;
+            description?: string | null;
+            /** @description When creating: its columns, in order. Without any, it has one text, `Name`. */
+            fields?: components["schemas"]["TableFieldRequest"][];
+            icon?: string | null;
+            /** @description Required when creating. */
+            name?: string | null;
+            /** Format: double */
+            position?: number | null;
+            /**
+             * Format: uuid
+             * @description When creating (default: the personal one).
+             */
+            workspace_id?: string | null;
+        };
         DecideApprovalRequest: {
             /** @description The same answer for those asked at the same time (`batch_id`). */
             all?: boolean;
@@ -12668,11 +14553,28 @@ export interface components {
              * @description How far it counts, for everything of the same kind (the tool; or, for `unknown_address`, any
              *     address): `once` (default), `request` (until this request ends), `hour`, `day` or `always`.
              *     `site`, for an approval with a site: that site, until this request ends. Only `once` is accepted
-             *     for critical tools.
+             *     for critical tools, except those of a connected service.
              */
             remember?: string | null;
+            /**
+             * @description The answers to a `question`: for each one, by its `key`, an object with the value of each field, by its
+             *     `name`. A question with a `url` needs none.
+             */
+            reply?: Record<string, never> | null;
+            /**
+             * @description For an approval with a `service`: `remember` counts for everything of that service. `always` leaves out what
+             *     the service says destroys something.
+             */
+            service?: boolean;
+        };
+        DeleteRowsRequest: {
+            rows: string[];
         };
         DeletedRecordings: {
+            /** Format: int64 */
+            deleted: number;
+        };
+        DeletedRows: {
             /** Format: int64 */
             deleted: number;
         };
@@ -12715,6 +14617,29 @@ export interface components {
             kind: string;
             label?: string | null;
         };
+        DirectoryKey: {
+            /** Format: date-time */
+            created_at: string;
+            /** @description Who made it: it acts with their rights. */
+            created_by: string;
+            /** @description How it starts, to recognize it. */
+            hint: string;
+            /** Format: date-time */
+            last_used_at?: string | null;
+            /** @description It opens nothing any more: who made it may no longer change the accounts of others. */
+            stopped: boolean;
+        };
+        DirectoryKeyRequest: {
+            /** @description Asked for when the sign-in is not recent: this key makes accounts and closes them. */
+            password?: string | null;
+        };
+        DirectoryLinkRequest: {
+            directory_password: string;
+            /** @description What they sign in with at the directory. */
+            login: string;
+            /** @description The account password: linking adds a way to sign in. */
+            password: string;
+        };
         /** @description A record to create at the domain's DNS host. */
         DomainRecord: {
             name: string;
@@ -12745,6 +14670,11 @@ export interface components {
          * @enum {string}
          */
         DomainServing: "caddy" | "platform" | "manual" | "cloud";
+        /**
+         * @description How people reach a server without an open port: `install.sh way-in` (ADR-0210).
+         * @enum {string}
+         */
+        DomainWayIn: "tailscale" | "tailscale_public" | "cloudflare";
         /** @description A drive as its owner, or a member it is shared with, sees it: never its credentials. */
         Drive: {
             /** @description `owner`, `write` (shared, may change it) or `read` (shared, read only). */
@@ -12949,6 +14879,11 @@ export interface components {
             /** Format: int64 */
             files: number;
         };
+        /**
+         * @description Why a talk ended.
+         * @enum {string}
+         */
+        Ended: "you" | "too_long" | "quiet" | "budget" | "elsewhere" | "service";
         Entity: {
             aliases: string[];
             author: string;
@@ -13070,6 +15005,9 @@ export interface components {
             origin?: string | null;
             text?: string | null;
             title: string;
+        };
+        ExportTableRequest: components["schemas"]["TableFilter"] & {
+            sort?: components["schemas"]["TableSort"][];
         };
         FailedInstall: {
             error: string;
@@ -13465,6 +15403,66 @@ export interface components {
             error?: string | null;
             ok: boolean;
         };
+        Goal: {
+            /** Format: uuid */
+            conversation_id?: string | null;
+            /** Format: date-time */
+            created_at: string;
+            done: components["schemas"]["GoalTurn"][];
+            /** @description How it is known to be reached, in the words of the person. */
+            done_when?: string | null;
+            /** Format: date-time */
+            finished_at?: string | null;
+            goal: string;
+            /** Format: uuid */
+            id: string;
+            /** Format: int32 */
+            max_turns: number;
+            /** @description What the last check said. */
+            note?: string | null;
+            /**
+             * @description Why it still waits (`day_limit`, `budget`), or why it is paused: `you`, `turns` (they are used up),
+             *     `needs_person`, `failed`, `unchecked`, `role`.
+             */
+            reason?: string | null;
+            /** @description How the request of its last turn stands: it may wait for an answer. */
+            run_status?: string | null;
+            state: components["schemas"]["GoalState"];
+            /** Format: int32 */
+            turns: number;
+        };
+        /** @enum {string} */
+        GoalAction: "pause" | "resume" | "stop";
+        GoalChange: {
+            action?: components["schemas"]["GoalAction"] | null;
+            /**
+             * Format: int32
+             * @description How many turns it may take at most, those already used included.
+             */
+            turns?: number | null;
+        };
+        /** @enum {string} */
+        GoalState: "waiting" | "working" | "checking" | "paused" | "reached" | "stopped";
+        /** @description A request made for a goal, and what the check said of it. */
+        GoalTurn: {
+            note?: string | null;
+            /**
+             * Format: uuid
+             * @description None once the request was deleted.
+             */
+            run_id?: string | null;
+            /** Format: int32 */
+            turn: number;
+            verdict?: components["schemas"]["GoalVerdict"] | null;
+        };
+        /** @enum {string} */
+        GoalVerdict: "reached" | "go_on" | "needs_person";
+        Goals: {
+            /** @description Those that are not over first, then the latest ones. */
+            goals: components["schemas"]["Goal"][];
+            /** @description Off: those there were stay, and none goes on. */
+            on: boolean;
+        };
         Graph: {
             edges: components["schemas"]["Edge"][];
             /** @description Nodes left out because of the limit, by kind. */
@@ -13472,6 +15470,28 @@ export interface components {
                 [key: string]: number;
             };
             nodes: components["schemas"]["Node"][];
+        };
+        GroupRole: {
+            /** @description The group, as the directory writes it. */
+            name: string;
+            /**
+             * Format: uuid
+             * @description One of `listRoles`, never the one of owner.
+             */
+            role_id: string;
+        };
+        GroupRolesInput: {
+            groups: components["schemas"]["GroupRole"][];
+        };
+        GuessedColumn: {
+            day_order?: components["schemas"]["TableDayOrder"] | null;
+            /** @description Values that are not empty. */
+            filled: number;
+            kind: components["schemas"]["TableFieldKind"];
+            name: string;
+            options: components["schemas"]["TableFieldOptions"];
+            /** @description Some of its values, as the file has them. */
+            samples: string[];
         };
         /** @description One thing learned, as its owner sees it. */
         Habit: {
@@ -13495,19 +15515,20 @@ export interface components {
         };
         /** @description Something the person does each time, that could be done once. */
         HabitProposal: {
-            /** @description The name of the tool, or the kind of message. */
+            /** @description The name of the tool, the kind of message, or the limit and what it is now. */
             key: string;
             kind: components["schemas"]["HabitProposalKind"];
+            limit?: components["schemas"]["LimitAdvice"] | null;
             /**
              * Format: int64
-             * @description How many times they did it.
+             * @description How many times they did it, or how many of their requests were stopped.
              */
             times: number;
             /** @description The tool in English, for one that the apps have no name for. */
             title?: string | null;
         };
         /** @enum {string} */
-        HabitProposalKind: "approval" | "notification";
+        HabitProposalKind: "approval" | "notification" | "limit";
         Habits: {
             /** @description What was learned, the latest first. */
             learned: components["schemas"]["Habit"][];
@@ -13547,11 +15568,15 @@ export interface components {
         /** @enum {string} */
         HealthCategory: "required" | "recommended" | "optional";
         HealthCheck: {
+            /** @description An administrator may leave it as it is: it comes back when what is found changes. */
+            can_accept: boolean;
             category: components["schemas"]["HealthCategory"];
             /** @description Values for the explanation (counts, sizes, dates). Never secrets. */
             facts: Record<string, never>;
             /** @description Stable id; also the translation key of its title, explanation and action. */
             id: string;
+            /** @description It is about what somebody could do here, rather than about what works. */
+            security: boolean;
             status: components["schemas"]["HealthStatus"];
         };
         HealthRecheckDto: {
@@ -13570,7 +15595,7 @@ export interface components {
             version: string;
         };
         /** @enum {string} */
-        HealthStatus: "critical" | "warning" | "unknown" | "off" | "ok";
+        HealthStatus: "critical" | "warning" | "unknown" | "off" | "accepted" | "ok";
         /**
          * @description Where a helper stands, as people group them.
          * @enum {string}
@@ -13669,6 +15694,11 @@ export interface components {
             price: components["schemas"]["HostedPrice"];
             url: string;
         };
+        /**
+         * @description Where a linked account is from.
+         * @enum {string}
+         */
+        IdentityWay: "oidc" | "saml" | "ldap";
         ImportReport: {
             contexts: number;
             duplicates: number;
@@ -13957,6 +15987,7 @@ export interface components {
              *     sign-on provider: they move with the main domain.
              */
             sign_in_paths: string[];
+            way_in?: components["schemas"]["DomainWayIn"] | null;
         };
         InstanceFeature: {
             /** @description It could not be tried for real by those who made it. */
@@ -14008,6 +16039,11 @@ export interface components {
              */
             min?: number | null;
             name: string;
+            /**
+             * Format: double
+             * @description The number that suits this server, where its size matters: more is accepted.
+             */
+            recommended?: number | null;
             required: boolean;
             /** @description For a secret: one is set. */
             set: boolean;
@@ -14055,6 +16091,12 @@ export interface components {
             oauth_callback: string;
             /** @description The same, for the single sign-on provider. */
             oidc_callback: string;
+            saml_answers: string;
+            /**
+             * @description What a SAML provider asks for: the name of this instance, which is also where its description is, and
+             *     where answers go.
+             */
+            saml_metadata: string;
         };
         InstanceSettingsGroup: {
             /** @description These settings belong to the hosting service that runs this instance. */
@@ -14083,6 +16125,18 @@ export interface components {
              */
             people: number;
             subscription?: components["schemas"]["HostedSubscription"] | null;
+        };
+        InterpretRequest: {
+            /**
+             * Format: uuid
+             * @description The conversation of what was said before, given back by the first call: a name or a "she" is understood.
+             */
+            conversation_id?: string | null;
+            /** @description The language it was said in, and that of the other person (ISO 639-1, such as `fr`). */
+            from: string;
+            /** @description What was just said, in the language `from`. */
+            text: string;
+            to: string;
         };
         Invitation: {
             /**
@@ -14278,6 +16332,38 @@ export interface components {
          * @enum {string}
          */
         LayoutScreen: "wide" | "phone";
+        /** @description Better limits, made from what the stopped requests used. */
+        LimitAdvice: {
+            /** @description This person's role does not cover the setting: accepting asks the administrators. */
+            asks: boolean;
+            /** @description The one that stopped them first, then those they would have met next. */
+            changes: components["schemas"]["LimitRaise"][];
+            /** @description Why the requests stopped, as `stop_reason` says it. */
+            reason: string;
+            /**
+             * Format: uuid
+             * @description The latest request it stopped.
+             */
+            run_id: string;
+            /** @description The setting of the instance: `request_limits`, or `research` for deep research. */
+            unit: string;
+        };
+        /** @description One field of the setting, what it is and what it would become. */
+        LimitRaise: {
+            /** @description `turns`, `actions`, `ktokens` (thousands of tokens) or `minutes`. */
+            field: string;
+            /** Format: int32 */
+            max: number;
+            /**
+             * Format: int32
+             * @description What the instance accepts.
+             */
+            min: number;
+            /** Format: int32 */
+            now: number;
+            /** Format: int32 */
+            then: number;
+        };
         /** @description What changes in what a request may use; what is left out stays. */
         LimitsRequest: {
             /**
@@ -14329,6 +16415,7 @@ export interface components {
             id: string;
             /** Format: date-time */
             last_used_at?: string | null;
+            way: components["schemas"]["IdentityWay"];
         };
         ListFields: {
             archived?: boolean | null;
@@ -14870,6 +16957,62 @@ export interface components {
             /** Format: int64 */
             updated: number;
         };
+        /** @description Something that can happen at a server. */
+        McpEvent: {
+            description: string;
+            /** @description What it wants to know, such as which project. */
+            fields: components["schemas"]["ServerQuestionField"][];
+            /** @description As the server names it, such as `incident.created`. */
+            name: string;
+            obstacle?: components["schemas"]["McpEventObstacle"] | null;
+        };
+        /**
+         * @description Why an event cannot be followed from Bragnan.
+         * @enum {string}
+         */
+        McpEventObstacle: "only_sent" | "arguments";
+        McpEvents: {
+            events: components["schemas"]["McpEvent"][];
+            /** @description Whether the service says what happens in it. A program never does: it only runs while it is used. */
+            tells: boolean;
+        };
+        McpProposal: {
+            /** @description The request had read a page, a message or a file from outside before it proposed this server. */
+            outside: boolean;
+            /** @description What the assistant says it is for. */
+            reason: string;
+        };
+        McpScreen: {
+            /** @description What the tool was given. */
+            arguments: Record<string, never>;
+            /** @description Whether the page wants a frame around it, when it says so. */
+            border?: boolean | null;
+            /** Format: uuid */
+            id: string;
+            /** @description What it gave: `content`, `structuredContent` and `_meta`. */
+            result: Record<string, never>;
+            /** @description The name the person gave to the server. */
+            server: string;
+            /** @description The other sites the page may use, as its server declared them. */
+            sites: string[];
+            /** @description The tool whose result it shows, as the server names it. */
+            tool: string;
+        };
+        McpScreenCall: {
+            args?: Record<string, never>;
+            /** @description The person confirmed this call in Bragnan (needed when the answer asked for it). */
+            confirmed?: boolean;
+            /** @description The tool, as the server names it. */
+            tool: string;
+        };
+        McpScreenCallResult: {
+            /** @description What the tool gave, when done. */
+            result?: Record<string, never> | null;
+            /** @description `done`, or `confirm` when the person must confirm before the tool runs. */
+            status: string;
+            /** @description What to show in the confirmation, when asked. */
+            title?: string | null;
+        };
         McpServer: {
             /** Format: date-time */
             checked_at?: string | null;
@@ -14890,23 +17033,32 @@ export interface components {
             oauth: boolean;
             /** @description Different tools found by the last check, waiting for review. */
             pending_tools?: components["schemas"]["McpToolEntry"][] | null;
+            proposal?: components["schemas"]["McpProposal"] | null;
             protocol_version?: string | null;
             server_name?: string | null;
             server_version?: string | null;
+            /** @description It works without an account and offers a sign-in, which more of its tools need. */
+            sign_in_offered: boolean;
             /** @description Prefix of its tools for the agent: `mcp_<slug>_…`. */
             slug: string;
             /**
-             * @description `ok`, `review`, `sign_in` (waiting for the first sign-in) or the code of the last failure
+             * @description `ok`, `review`, `sign_in` (waiting for the first sign-in), `proposed` or the code of the last failure
              *     (`unauthorized`: a new sign-in or token is needed).
              */
             status: string;
             /** @description The tools accepted, with what the agent sees. */
             tools: components["schemas"]["McpToolEntry"][];
-            /** @description `http` (an address) or `stdio` (a program in the code sandbox). */
+            /** @description `http` (an address), `stdio` (a program in the code sandbox) or `a2a` (an agent outside Bragnan). */
             transport: string;
             url?: string | null;
         };
+        McpServerApproval: {
+            /** @description Sent to the server as `Authorization: Bearer …`, for one that asks for a token. */
+            token?: string | null;
+        };
         McpServerInput: {
+            /** @description The address is the one of an agent (A2A) instead of an MCP server: its site, or its card. */
+            agent?: boolean;
             /** @description Instead of an address: a program and its arguments, started in the code sandbox (stdio). */
             command?: string[] | null;
             /** @description The program's environment variables (credentials it needs); sealed, never returned. */
@@ -14939,6 +17091,8 @@ export interface components {
             token?: string | null;
         };
         McpServers: {
+            /** @description Agents outside Bragnan can be added (the feature `outside_agents` is on). */
+            agents: boolean;
             /** @description Bragnan's own MCP endpoint, for other programs. */
             endpoint: string;
             /** @description Servers that run as a program can be added (the code sandbox is set up). */
@@ -14957,12 +17111,22 @@ export interface components {
             /** @description The server's Streamable HTTP endpoint. */
             url: string;
         };
+        /**
+         * @description Who may call a tool of a server that has screens.
+         * @enum {string}
+         */
+        McpToolAudience: "both" | "assistant" | "screens";
         McpToolEntry: {
+            /** @description Where an agent outside answers, as its card says. */
+            address?: string | null;
             /** @description The agent's name for it. */
             agent_name: string;
+            audience: components["schemas"]["McpToolAudience"];
             description: string;
             destructive: boolean;
             enabled: boolean;
+            /** @description Its result is shown in a page of the server, in the answer. */
+            has_screen: boolean;
             name: string;
             read_only: boolean;
             title?: string | null;
@@ -14971,6 +17135,11 @@ export interface components {
             agent?: components["schemas"]["AgentDto"] | null;
             /** @description What this instance offers, among the features with a switch of their own (ADR-0157). */
             features: string[];
+            /**
+             * Format: int32
+             * @description The most times it lets one request go on by itself at a limit; 0: never (ADR-0223).
+             */
+            go_on_alone_most: number;
             /** @description The arrangement of the home screen of who chose nothing: one of `contracts/layouts.json`. */
             home_layout: string;
             /**
@@ -14988,6 +17157,8 @@ export interface components {
             /** @description What their role lets them do on this instance, and spend (ADR-0096). */
             role: components["schemas"]["MyRole"];
             user: components["schemas"]["UserDto"];
+            /** @description The PeerTube servers whose videos play in an answer, while `outside_media` is on (ADR-0180). */
+            video_sites: string[];
             workspaces: components["schemas"]["WorkspaceDto"][];
         };
         MemberBackup: {
@@ -15139,6 +17310,51 @@ export interface components {
              */
             removed: number;
         };
+        MemoryFolder: {
+            /** Format: uuid */
+            context_id?: string | null;
+            /** Format: date-time */
+            created_at: string;
+            /**
+             * Format: int64
+             * @description Documents of it that are in the memory.
+             */
+            documents: number;
+            /** @description The name its owner gave to the drive; empty when it is no longer shared with the person. */
+            drive: string;
+            /** Format: uuid */
+            drive_id: string;
+            /**
+             * @description Why the last look failed: `needs_sign_in`, `not_found`, `unreachable`, `forgetting` (“Remember nothing for now” is
+             *     on), or `failed`.
+             */
+            error?: string | null;
+            folder: string;
+            /** Format: uuid */
+            id: string;
+            name: string;
+            /** Format: date-time */
+            seen_at?: string | null;
+            /**
+             * Format: int64
+             * @description Those that are too large, or that the drive does not give.
+             */
+            skipped: number;
+            /** @description It failed too many times: it is looked at again when somebody asks for it. */
+            stopped: boolean;
+            /** @description It holds more than is kept. */
+            truncated: boolean;
+            /**
+             * Format: int32
+             * @description Those that wait to be read.
+             */
+            waiting: number;
+        };
+        MemoryFolders: {
+            folders: components["schemas"]["MemoryFolder"][];
+            /** @description Off: what is there stays, and nothing is looked at. */
+            on: boolean;
+        };
         MemoryItem: {
             /** @description `user`, `agent`, `document` or `import`. */
             author: string;
@@ -15214,6 +17430,41 @@ export interface components {
              * @description Contradictions and hypotheses waiting for the user.
              */
             to_review: number;
+        };
+        MemoryTidy: {
+            by_itself: boolean;
+            content?: string | null;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            decided_at?: string | null;
+            /** Format: uuid */
+            id: string;
+            /** @description `merge`: one text for all of them. `forget`: it goes. */
+            kind: string;
+            memories: components["schemas"]["MemoryTidyItem"][];
+            /** @description `proposed` or `done`. */
+            status: string;
+            /** @description `same`, `past` (its date is over) or `unsure` (a guess that never served). */
+            why: string;
+        };
+        /** @description A memory in a proposal. */
+        MemoryTidyItem: {
+            /** @description `user`, `agent`, `document` or `import`. */
+            author: string;
+            content: string;
+            /** Format: uuid */
+            id: string;
+            /** Format: date-time */
+            observed_at: string;
+        };
+        MemoryTidying: {
+            /** @description A look asked from here is under way. */
+            looking: boolean;
+            /** @description The memory can be looked over: the instance allows it, and the person did not turn it off. */
+            on: boolean;
+            /** @description What waits for an answer first, then what was put together in the last 30 days. */
+            proposals: components["schemas"]["MemoryTidy"][];
         };
         MergeContextRequest: {
             /**
@@ -15398,7 +17649,10 @@ export interface components {
         /** @description Where to read from. */
         NewAgentImportRemote: {
             folder: components["schemas"]["AgentImportFolder"];
+            /** @description With `mode: assistant`. */
+            freedom?: components["schemas"]["AgentImportFreedom"];
             host: string;
+            mode?: components["schemas"]["AgentImportMode"];
             /** @description With `folder: path`: the folder, absolute or from the home directory (`~/…`). */
             path?: string | null;
             /** Format: int32 */
@@ -15467,6 +17721,14 @@ export interface components {
              */
             destination: string;
         };
+        NewContactAccount: {
+            label?: string;
+            /** @description An app password at iCloud and Fastmail. Never returned. */
+            password: string;
+            /** @description The CardDAV server, the principal or an address book. */
+            url: string;
+            username: string;
+        };
         NewDevicePairing: {
             /** @description One-time code (10 minutes), for typing by hand. */
             code: string;
@@ -15477,6 +17739,10 @@ export interface components {
             pairing: components["schemas"]["DevicePairing"];
             /** @description This instance's public URL. */
             url: string;
+        };
+        NewDirectoryKey: {
+            /** @description Shown once. */
+            key: string;
         };
         /** @description Asking the administrators for a feature that is off. */
         NewFeatureRequest: {
@@ -15502,6 +17768,17 @@ export interface components {
             parent_id?: string | null;
             /** Format: uuid */
             workspace_id?: string | null;
+        };
+        NewGoal: {
+            /** @description How it is known to be reached. */
+            done_when?: string | null;
+            /** @description What is to be reached. */
+            goal: string;
+            /**
+             * Format: int32
+             * @description Turns at most (10 by default).
+             */
+            turns?: number | null;
         };
         NewInstanceDomain: {
             /**
@@ -15537,6 +17814,16 @@ export interface components {
             local_part?: string | null;
             /** @description A word to remember what it is for. */
             note?: string | null;
+        };
+        /** @description What a pack is made from. */
+        NewPack: {
+            about?: string;
+            /** @description Who made it, when they want it to be known. */
+            author?: string;
+            /** @description Keys of [`Candidate`]. */
+            items: string[];
+            name: string;
+            version?: string;
         };
         NewPersonalReminder: {
             /** @description RFC 3339 with an offset: the first (or only) time. */
@@ -15643,6 +17930,16 @@ export interface components {
             region: string;
             secret_key: string;
         };
+        NewSandboxMachine: {
+            /**
+             * Format: password
+             * @description The code the machine printed.
+             */
+            code: string;
+            /** @description Another name than the one in the code. */
+            name?: string | null;
+            password?: string | null;
+        };
         /** @description What is asked of a new one. */
         NewTeaching: {
             /**
@@ -15731,9 +18028,21 @@ export interface components {
             /** Format: uuid */
             id: string;
             kind: string;
+            /**
+             * Format: date-time
+             * @description When it is said again, while it waits for a decision (ADR-0224).
+             */
+            next_reminder_at?: string | null;
             priority: components["schemas"]["Priority"];
             /** Format: date-time */
             read_at?: string | null;
+            /**
+             * Format: int32
+             * @description How many times it was said again.
+             */
+            reminders: number;
+            /** @description What it waited for was decided: nothing more is said about it. */
+            settled: boolean;
             subject: Record<string, never>;
             /**
              * Format: uuid
@@ -15794,6 +18103,18 @@ export interface components {
              * @description Quiet hours, minutes after local midnight in the profile time zone (both or neither).
              */
             quiet_start?: number | null;
+            /**
+             * Format: int32
+             * @description How many times one thing is said again, 1 to 4.
+             */
+            reminder_count?: number;
+            /**
+             * Format: int32
+             * @description Minutes before the first reminder: 15, 30, 60, 120 or 240. The following ones wait longer.
+             */
+            reminder_first_min?: number;
+            /** @description What waits for a decision of the person is said again until they decide it (`crate::reminders`). */
+            reminders?: boolean;
         };
         NotificationSettingsView: {
             available: components["schemas"]["ChannelAvailability"];
@@ -15822,7 +18143,7 @@ export interface components {
             last_used_at?: string | null;
             /** @description `google`, `microsoft`, `dropbox`, `mcp`, `chatgpt` or `openrouter`. */
             provider: string;
-            /** @description `mail`, `mcp`, `model`, `calendar` or `drive`. */
+            /** @description `mail`, `mcp`, `model`, `calendar`, `contacts` or `drive`. */
             purpose: string;
             /** Format: date-time */
             refreshed_at?: string | null;
@@ -15830,7 +18151,7 @@ export interface components {
             scopes_requested: string[];
             /** @description `active`, `needs_reconnect`, `missing_scopes` or `unreachable`. */
             status: string;
-            /** @description The email account, MCP server, model provider, calendar account or drive that uses it. */
+            /** @description The email account, MCP server, model provider, calendar account, address book or drive that uses it. */
             used_by?: string | null;
         };
         OAuthProviders: {
@@ -15859,6 +18180,11 @@ export interface components {
             url: string;
         };
         OidcStatus: {
+            /**
+             * @description The company directory whose passwords also open an account: people type the name of their account
+             *     there, which may not be an address.
+             */
+            directory?: string | null;
             enabled: boolean;
             /**
              * @description The provider is the account of who hosts this instance (ADR-0148): most people here have no
@@ -15872,6 +18198,15 @@ export interface components {
              *     the setup page offers the button instead of asking for a setup link.
              */
             owner_sign_in: boolean;
+            /** @description The same, of the SAML provider (ADR-0208), when there is one. */
+            saml?: string | null;
+        };
+        OpenPublicApp: {
+            /** @description What an opening with the password gave: it opens the page again without it. */
+            pass?: string | null;
+            password?: string | null;
+            /** @description What its address ends with. */
+            slug: string;
         };
         OpenRouterConnect: {
             label?: string | null;
@@ -15906,6 +18241,22 @@ export interface components {
             state?: string | null;
             /** @description Where to send the person. */
             url: string;
+        };
+        /** @description What a visitor sees. */
+        OpenedPublicApp: {
+            /** @description It asks for its password, and says nothing else. */
+            locked: boolean;
+            page?: components["schemas"]["PublicAppPage"] | null;
+        };
+        /**
+         * @description Another request of the person: the urgent one it lets go first, the one it waits for, or the one that
+         *     handed it over.
+         */
+        OtherRequestDto: {
+            /** Format: uuid */
+            id: string;
+            /** @description Its title or what it was asked, shortened; nothing when it is private or deleted. */
+            request?: string | null;
         };
         OutgoingEmail: {
             account?: components["schemas"]["OutgoingEmailAccount"] | null;
@@ -15983,6 +18334,80 @@ export interface components {
          * @enum {string}
          */
         OwnAddressesUnavailable: "not_installed" | "no_domain";
+        /** @description A check, as its author sees it. */
+        OwnCheck: {
+            /** @description Left out of one of the instance for those who may not change it. */
+            code?: string | null;
+            enabled: boolean;
+            has_after: boolean;
+            has_before: boolean;
+            /** Format: uuid */
+            id: string;
+            /** @description For everyone on the instance. */
+            instance: boolean;
+            name: string;
+            /** @description Why it last did not work: `time`, `memory` or `error`. Gone once it is saved again. */
+            problem?: string | null;
+            /** Format: date-time */
+            problem_at?: string | null;
+            problem_said?: string | null;
+            /** @description The tools it looks at; none: all of them. */
+            tools: string[];
+            /** Format: date-time */
+            updated_at: string;
+        };
+        OwnCheckEnabled: {
+            enabled: boolean;
+        };
+        /** @description What somebody writes. */
+        OwnCheckInput: {
+            code: string;
+            enabled?: boolean;
+            /** @description For everyone on the instance. Only when it is made. */
+            instance?: boolean;
+            name: string;
+            /** @description None: all of them. */
+            tools?: string[];
+        };
+        OwnCheckList: {
+            /** @description The caller's own first, then those of the instance, without their program for those who may not change them. */
+            checks: components["schemas"]["OwnCheck"][];
+            /** @description Whether they run on this instance. */
+            on: boolean;
+        };
+        /** @description Why a program did not work. */
+        OwnCheckProblem: {
+            /** @description `time`, `memory` or `error`. */
+            kind: string;
+            /** @description The words of the program or of its engine, for who wrote it. */
+            said: string;
+        };
+        /** @description A program and an action to try it on. Nothing is done, nothing is kept. */
+        OwnCheckTrial: {
+            args?: Record<string, never>;
+            code: string;
+            /** @description What the action would bring back, to try `after`. */
+            result?: string;
+            tool: string;
+        };
+        /** @description What it did. */
+        OwnCheckTried: {
+            has_after: boolean;
+            has_before: boolean;
+            /** @description What it wrote with `console.log`. */
+            logs: string[];
+            problem?: components["schemas"]["OwnCheckProblem"] | null;
+            /** @description What the assistant would get, when it has an `after`. */
+            result?: string | null;
+            /**
+             * Format: int64
+             * @description How long it took, in milliseconds.
+             */
+            took_ms: number;
+            /** @description `pass`, `ask` or `refuse`; none when it has no `before`, or did not work. */
+            verdict?: string | null;
+            why: string;
+        };
         /** @description A message, as a person sees it in their list. */
         OwnMessage: {
             /** @description When it arrived or left, RFC 3339. */
@@ -16027,6 +18452,153 @@ export interface components {
             pages: number;
             /** Format: int64 */
             total: number;
+        };
+        /** @description A pack as its file says it. */
+        Pack: {
+            about?: string;
+            author?: string;
+            automations?: components["schemas"]["PackAutomation"][];
+            /**
+             * Format: int32
+             * @description The format of the file: 1.
+             */
+            bragnan_pack: number;
+            connections?: components["schemas"]["PackConnection"][];
+            /** @description Lowercase letters, digits and hyphens: the same pack again has the same one. */
+            id: string;
+            /** @description What the assistant is to keep in mind, one sentence or two each. */
+            instructions?: string[];
+            name: string;
+            skills?: components["schemas"]["PackSkill"][];
+            version?: string;
+        };
+        /** @description An automation of a pack: neither a program, nor a date that is over, nor what waits for a secret address. */
+        PackAutomation: {
+            action: components["schemas"]["AutomationAction"];
+            action_config: Record<string, never>;
+            description?: string | null;
+            event_filter?: Record<string, never> | null;
+            event_kind?: string | null;
+            goal?: string | null;
+            name: string;
+            /** @description In the time zone of the person who adds it. */
+            schedule?: string | null;
+            /** @description `cron` or `rrule`. */
+            schedule_kind?: string | null;
+            trigger: components["schemas"]["AutomationTrigger"];
+        };
+        PackChoice: {
+            file?: components["schemas"]["Pack"] | null;
+            /** @description The keys of what is added; without it, what is usually added. */
+            items?: string[] | null;
+            /** @description One of the list, by its `id`. */
+            pack?: string | null;
+            /** @description The automations of a pack of Bragnan begin at once. Those of a file always arrive paused. */
+            start?: boolean;
+        };
+        /** @description A service of a pack: one it calls by its API, or one that gives tools (MCP). Never its key. */
+        PackConnection: {
+            api?: Record<string, never> | null;
+            /** @description It also asks to change things there. */
+            changes?: boolean;
+            /** @description The address of an MCP server. */
+            mcp?: string | null;
+            name: string;
+            /** @description What it is good for in this pack. */
+            why?: string;
+        };
+        /** @description One thing of a pack. */
+        PackItem: {
+            /** @description The description of a skill, the request of an automation, what a connection is good for; the instruction itself. */
+            about: string;
+            /** @description Where a connection goes. */
+            address?: string | null;
+            automation?: components["schemas"]["PackAutomation"] | null;
+            /** @description This pack brought it, and it is still there. */
+            brought: boolean;
+            /** @description The other files of that skill. */
+            files?: string[];
+            /** @description Its place in the pack: what is chosen is named by it. */
+            key: string;
+            kind: components["schemas"]["PackItemKind"];
+            name: string;
+            /** @description A skill that comes with Bragnan. */
+            shipped: boolean;
+            state: components["schemas"]["PackItemState"];
+            /**
+             * Format: uuid
+             * @description What it is here, once it is there.
+             */
+            target_id?: string | null;
+            /** @description Everything a skill that came in a file says. */
+            text?: string | null;
+            /** @description Chosen unless the person says otherwise: neither a connection, nor the instructions of a file. */
+            usual: boolean;
+        };
+        /** @enum {string} */
+        PackItemKind: "skill" | "automation" | "connection" | "instruction";
+        /** @enum {string} */
+        PackItemState: "new" | "there" | "role" | "by_hand" | "unknown";
+        /** @description Something the person has and could put in a pack. */
+        PackPart: {
+            about: string;
+            /** @description `automation:<id>`: what is chosen is named by it. */
+            key: string;
+            kind: components["schemas"]["PackItemKind"];
+            name: string;
+            refused?: components["schemas"]["PackRefusal"] | null;
+            /** @description The name of a skill that comes with Bragnan and was not changed: the pack only names it. */
+            shipped?: string | null;
+        };
+        /**
+         * @description Why something cannot be put in a pack.
+         * @enum {string}
+         */
+        PackRefusal: "secret" | "program" | "once" | "webhook" | "tied" | "address" | "long";
+        /** @description What became of what a pack brought. */
+        PackRemoved: {
+            /** @description Names of what the person made theirs, which stays. */
+            kept: string[];
+            removed: number;
+        };
+        /** @description A skill of a pack: one that comes with Bragnan, by its name, or a whole one. */
+        PackSkill: {
+            /** @description Its other text files, by path (`references/…`, `scripts/…`). */
+            files?: {
+                [key: string]: string;
+            };
+            shipped?: string | null;
+            /** @description Its `SKILL.md`. */
+            skill?: string | null;
+        };
+        /** @enum {string} */
+        PackSource: "bragnan" | "file";
+        /** @description A pack and where it stands for the person. */
+        PackView: {
+            about: string;
+            /** Format: date-time */
+            added_at?: string | null;
+            /**
+             * Format: uuid
+             * @description Set once something of it was added.
+             */
+            added_id?: string | null;
+            author: string;
+            /**
+             * @description What names it: its own word when it comes with Bragnan, the id it got here when it came in a file; none for a
+             *     file that was only read.
+             */
+            id?: string | null;
+            items: components["schemas"]["PackItem"][];
+            name: string;
+            source: components["schemas"]["PackSource"];
+            version: string;
+        };
+        Packs: {
+            /** @description Off: what was added stays, and can still be taken away. */
+            on: boolean;
+            /** @description Those that come with Bragnan, then those that came in a file. */
+            packs: components["schemas"]["PackView"][];
         };
         PairedDevice: {
             /** Format: date-time */
@@ -16153,6 +18725,11 @@ export interface components {
             text: string;
             timezone: string;
         };
+        PhoneAsks: {
+            want: components["schemas"]["PhoneWant"];
+            /** @description Why, in the words of the assistant. */
+            why: string;
+        };
         PhoneRegister: {
             /** @description A name for this phone, e.g. "Ada's phone". */
             label?: string | null;
@@ -16161,8 +18738,32 @@ export interface components {
             /** @description The Expo push token, `ExponentPushToken[…]`. */
             token: string;
         };
+        /** @description What a phone is asked. Days and times are on its own clock. */
+        PhoneWant: {
+            precise: boolean;
+            /** @enum {string} */
+            what: "where";
+        } | {
+            name?: string | null;
+            /** @enum {string} */
+            what: "contact";
+        } | {
+            from: string;
+            to: string;
+            /** @enum {string} */
+            what: "events";
+        } | {
+            all_day: boolean;
+            from: string;
+            notes?: string | null;
+            place?: string | null;
+            title: string;
+            to: string;
+            /** @enum {string} */
+            what: "add_event";
+        };
         /** @enum {string} */
-        Platform: "openclaw" | "hermes" | "claude_code" | "chatgpt" | "claude" | "gemini" | "grok" | "deepseek" | "mistral" | "perplexity" | "openbot" | "nanobot" | "zeroclaw" | "nullclaw" | "picoclaw" | "nanoclaw" | "open_webui" | "librechat" | "lobehub" | "anythingllm" | "khoj" | "goose" | "jan" | "chatbox";
+        Platform: "openclaw" | "hermes" | "claude_code" | "chatgpt" | "claude" | "gemini" | "grok" | "deepseek" | "mistral" | "perplexity" | "openbot" | "nanobot" | "zeroclaw" | "nullclaw" | "picoclaw" | "nanoclaw" | "open_webui" | "librechat" | "lobehub" | "anythingllm" | "khoj" | "goose" | "jan" | "chatbox" | "other";
         /** @description The last change Bragnan asked the platform for. */
         PlatformChange: {
             /**
@@ -16246,10 +18847,16 @@ export interface components {
             /** @description One of the releases of `getUpdates`. */
             version: string;
         };
+        Players: {
+            /** @description The addresses of the players an answer can open; none while `outside_media` is off. */
+            origins: string[];
+        };
         /** @enum {string} */
         PredictionStatus: "queued" | "ready" | "failed";
         /** @description How the person likes the app to show things, on every device. */
         Preferences: {
+            /** @description The assistant proposes better automations and repairs programs that fail (ADR-0194). */
+            automation_care: boolean;
             /**
              * Format: int32
              * @description How many hours the card of a request that ended stays once its answer was read: 1, 6, 24,
@@ -16271,6 +18878,8 @@ export interface components {
             corrections_drafts: boolean;
             /** @description The files the assistant made that they put in another folder. */
             corrections_files: boolean;
+            /** @description The limits that stop their requests again and again: better ones are proposed (ADR-0223). */
+            corrections_limits: boolean;
             /** @description The messages they remove without opening them: it is proposed to stop sending them. */
             corrections_notifications: boolean;
             /** @description The tasks it created that they change. */
@@ -16278,10 +18887,19 @@ export interface components {
             /** @description The requests they file under a topic themselves teach it. */
             corrections_topics: boolean;
             /**
+             * Format: int32
+             * @description How many times one request goes on by itself at a limit of the instance: 1, 2, 3, 5 or 10; 0 never.
+             */
+            go_on_alone: number;
+            /**
              * @description The rows of the avatar's menu that also have a button in the bar at the top: a place of the menu
              *     (`files`, `tasks`…), `theme`, `logout`, or `workspace:<id>`.
              */
             header: string[];
+            /** @description What is hidden besides addresses and numbers, which are recognized: 100 words or groups of words at most. */
+            hidden_words: string[];
+            /** @description Personal data is taken out of what is sent to every model that is not on their own network (ADR-0197). */
+            hide_personal: boolean;
             /** @description The sphere projects what the assistant is doing, above it. */
             hologram: boolean;
             /**
@@ -16296,15 +18914,31 @@ export interface components {
              *     does), `propose` or `off`.
              */
             learning: string;
+            /** @description What the assistant does when it tidies their memory (ADR-0191): `propose`, `apply` or `off`. */
+            memory_tidy: string;
+            /**
+             * @description Where a weighty action that nobody is asked about is looked at once more (ADR-0195): `free` (where the
+             *     assistant acts without asking), `always` or `never`.
+             */
+            second_opinion: string;
             /** @description Whether the sphere is on it: `layout` (as the arrangement has it), `on` or `off`. */
             sphere: string;
             /** @description The steps of a finished request are shown at the top of its answer. */
             steps_open: boolean;
+            /** @description The tasks left to the assistant are begun by it (ADR-0163). */
+            tasks_alone: boolean;
+            /** @description Their requests see each other, tell each other what they found, wait for one another and hand work over. */
+            together: boolean;
             /**
              * @description Whether requests are filed under topics by themselves: `instance` (as the instance does), `auto`,
              *     `propose` or `off`.
              */
             topics: string;
+            /**
+             * @description Which of their requests give way to one they mark as urgent: `all`, `needed` (as few as it takes for it
+             *     to start at once) or `off` (no request is urgent).
+             */
+            urgent: string;
         };
         PressAnswerButton: components["schemas"]["AnswerView"] & {
             action: number;
@@ -16536,6 +19170,8 @@ export interface components {
             label: string;
             /** @description Supplied by the host of the instance: it can be chosen as the default, never edited or removed. */
             managed: boolean;
+            /** @description Personal data is taken out of what is sent to it, for everyone who uses it (ADR-0197). */
+            mask_personal: boolean;
             /** @description Models from the last successful connection test. */
             models: components["schemas"]["ModelDto"][];
             /** Format: date-time */
@@ -16586,6 +19222,54 @@ export interface components {
             /** @description What the voice settings keep. */
             id: string;
             name: string;
+        };
+        /** @description The page of an app on the web, for the person who put it there. */
+        PublicApp: {
+            app_id: string;
+            /** Format: date-time */
+            created_at: string;
+            /** @description Visitors see what its views read from the APIs of the person. */
+            live: boolean;
+            /** @description It asks for a password. */
+            locked: boolean;
+            /**
+             * Format: int64
+             * @description How many times it was opened.
+             */
+            opened: number;
+            /** @description The app was changed since: visitors still see what it was. */
+            outdated: boolean;
+            title: string;
+            /** Format: date-time */
+            updated_at: string;
+            /** @description The address to give. */
+            url: string;
+        };
+        PublicAppPage: {
+            /** @description The language of whoever put it there. */
+            locale: string;
+            /** @description Markdown, with its views. */
+            markdown: string;
+            pass?: string | null;
+            /**
+             * Format: date-time
+             * @description When the oldest of the values it reads was read.
+             */
+            read_at?: string | null;
+            title: string;
+            /** Format: date-time */
+            updated_at: string;
+        };
+        /** @description One version of the signed list, and what it is here. */
+        PublishedVersion: {
+            /**
+             * Format: date-time
+             * @description The first time it ran here, when Bragnan was already writing it down.
+             */
+            first_ran_at?: string | null;
+            release: components["schemas"]["Release"];
+            /** @description `current` runs here, `newer` comes after it, `older` came before. */
+            state: string;
         };
         /** @description One purchase attempt as the person sees it. */
         PurchaseAttempt: {
@@ -16665,6 +19349,17 @@ export interface components {
         PushSubscribed: {
             /** Format: uuid */
             id: string;
+        };
+        PutPublicApp: {
+            /**
+             * @description Shows visitors what its views read from the person's own APIs, read again every few minutes at most. Without it,
+             *     those views say that they are only for the person.
+             */
+            live?: boolean;
+            /** @description Asks visitors for a password. */
+            locked?: boolean;
+            /** @description A new password, 6 characters at least; without it, the page keeps the one it has. */
+            password?: string | null;
         };
         PythonApps: {
             /** Format: date-time */
@@ -16925,6 +19620,16 @@ export interface components {
             sha256: string;
             url: string;
         };
+        /**
+         * @description What is wanted of the notes.
+         * @enum {string}
+         */
+        ReleaseNotesAs: "translation" | "summary";
+        ReleaseNotesRequest: {
+            version: string;
+            /** @description What is wanted of its notes, in the language of the person's app. */
+            wanted: components["schemas"]["ReleaseNotesAs"];
+        };
         Remembered: {
             item: components["schemas"]["MemoryItem"];
             /** @enum {string} */
@@ -16951,6 +19656,10 @@ export interface components {
         } | {
             /** @enum {string} */
             outcome: "private";
+        };
+        RemindRequest: {
+            /** @description False: nothing more is said about it, though it still waits. True: the reminders start again. */
+            on: boolean;
         };
         Reminder: {
             /** Format: uuid */
@@ -17006,7 +19715,7 @@ export interface components {
             question: string;
             /**
              * Format: int64
-             * @description How many requests the topic holds.
+             * @description How many requests the topic holds. The versions of one message count once.
              */
             requests: number;
             /**
@@ -17116,7 +19825,7 @@ export interface components {
             question: string;
             /**
              * Format: int64
-             * @description How many requests the topic holds.
+             * @description How many requests the topic holds. The versions of one message count once.
              */
             requests: number;
             /** Format: uuid */
@@ -17403,6 +20112,8 @@ export interface components {
             files?: components["schemas"]["SentFileDto"][] | null;
             /** Format: date-time */
             finished_at?: string | null;
+            gives_way_to?: components["schemas"]["OtherRequestDto"] | null;
+            handed_by?: components["schemas"]["OtherRequestDto"] | null;
             /** Format: uuid */
             id: string;
             /**
@@ -17440,7 +20151,7 @@ export interface components {
             research_reason?: string | null;
             /**
              * Format: int32
-             * @description How many times the person gave it the limits of the instance again.
+             * @description How many times it was given the limits of the instance again.
              */
             rounds: number;
             /**
@@ -17474,7 +20185,15 @@ export interface components {
             tokens_in: number;
             /** Format: int64 */
             tokens_out: number;
+            /** @description The person's other requests give way to it. */
+            urgent: boolean;
             waits?: components["schemas"]["Blocked"] | null;
+            waits_for?: components["schemas"]["OtherRequestDto"] | null;
+            /**
+             * Format: int32
+             * @description How many of those it went on by itself, as its person lets it (ADR-0223).
+             */
+            went_on: number;
             /**
              * Format: int64
              * @description Minutes it worked so far, pauses and waits not counted.
@@ -17520,6 +20239,10 @@ export interface components {
             created: boolean;
             title: string;
         };
+        SamlAnswer: {
+            RelayState?: string;
+            SAMLResponse: string;
+        };
         /** @description One of the browsers the assistant can have (ADR-0153). Chosen with the setting `browser_engine`. */
         SandboxBrowserEngine: {
             /** @description The program, by its own name. */
@@ -17533,6 +20256,8 @@ export interface components {
             disk_mb: number;
             /** @description Pages can be watched, photographed and taken over. */
             draws: boolean;
+            /** @description The one the helpers of a request have, when it is not that of their request (ADR-0161). */
+            helpers: boolean;
             /** @description `full`, `light`, `chrome`, `text` or `own`. */
             id: string;
             image: components["schemas"]["SandboxBuildImage"];
@@ -17681,6 +20406,44 @@ export interface components {
              */
             memory_mb: number;
         };
+        /** @description Another machine that runs programs and browsers. */
+        SandboxMachine: {
+            /** @description The host and the port of its address. */
+            address: string;
+            browser_image?: components["schemas"]["SandboxBuildImage"] | null;
+            /**
+             * Format: int64
+             * @description Programs it can start now.
+             */
+            free_places?: number | null;
+            /** @description `gvisor` or `container`; absent when it does not answer. */
+            isolation?: string | null;
+            /** @description It does everything, workshops included: this server has no sandbox of its own. */
+            main: boolean;
+            name: string;
+            state: components["schemas"]["SandboxMachineState"];
+        };
+        SandboxMachineRemoval: {
+            password?: string | null;
+        };
+        /**
+         * @description Whether a machine takes programs now.
+         * @enum {string}
+         */
+        SandboxMachineState: "ready" | "off" | "unreachable" | "refused";
+        SandboxMachines: {
+            /** @description The account has one; without it, one signs in again. */
+            has_password: boolean;
+            /** @description This server has a sandbox of its own, used when no other machine can take a program. */
+            here: boolean;
+            /** @description Why the list cannot be changed here: `managed` (the server's environment sets it) or `by_host`. */
+            locked?: string | null;
+            machines: components["schemas"]["SandboxMachine"][];
+            /** @description Machines there may be. */
+            most: number;
+            /** @description Changing the list asks for the password: the sign-in is not recent. */
+            needs_password: boolean;
+        };
         /**
          * @description The code sandbox for administrators: whether it is set up, what its controller can do (absent
          *     when it does not answer) and which features are on.
@@ -17707,6 +20470,22 @@ export interface components {
              *     100. `null`: everything the sandbox's controller allows.
              */
             sites?: string[] | null;
+        };
+        SaveRowsRequest: {
+            /** @description Adds to a column the choices it does not have yet, instead of refusing them. */
+            add_choices?: boolean;
+            rows: components["schemas"]["TableRowRequest"][];
+            /**
+             * @description A column that tells rows apart: a row that is already there with the same value is changed instead of being added
+             *     a second time.
+             */
+            unique_by?: string | null;
+        };
+        SavedRows: {
+            created: string[];
+            /** @description They were already like this. */
+            unchanged: string[];
+            updated: string[];
         };
         /** @description A kit of the catalog, and where it stands here. */
         ScienceKit: components["schemas"]["KitRecipe"] & {
@@ -17843,6 +20622,13 @@ export interface components {
             /** @enum {string} */
             kind: "reboot";
         };
+        /** @description What the person is shown. */
+        ServerAsks: {
+            phone?: components["schemas"]["PhoneAsks"] | null;
+            questions: components["schemas"]["ServerQuestion"][];
+            /** @description The service that asks. Empty when it is the assistant, of the phone. */
+            server: string;
+        };
         /**
          * @description Optional parts of an install, turned on and off with a click.
          * @enum {string}
@@ -17951,6 +20737,36 @@ export interface components {
             /** @description `bragnan`, `sandbox` (a program or a browser of the assistant) or `other` (not Bragnan's). */
             of: components["schemas"]["ServerPartOf"];
         };
+        /** @description What a server asks the person before it goes on. */
+        ServerQuestion: {
+            fields: components["schemas"]["ServerQuestionField"][];
+            /** @description The name the server gave it: its answer goes back under it. */
+            key: string;
+            /** @description In the words of the server. */
+            message: string;
+            /** @description A page to open, for what must not go through here (a sign-in, a payment). No field then. */
+            url?: string | null;
+        };
+        ServerQuestionChoice: {
+            title: string;
+            value: string;
+        };
+        ServerQuestionField: {
+            /** @description What can be picked, for `choice` and `choices`. */
+            choices: components["schemas"]["ServerQuestionChoice"][];
+            default?: Record<string, never> | null;
+            description?: string | null;
+            kind: components["schemas"]["ServerQuestionFieldKind"];
+            /** Format: double */
+            max?: number | null;
+            /** Format: double */
+            min?: number | null;
+            name: string;
+            required: boolean;
+            title: string;
+        };
+        /** @enum {string} */
+        ServerQuestionFieldKind: "text" | "email" | "url" | "date" | "date_time" | "number" | "integer" | "switch" | "choice" | "choices";
         /**
          * @description A service whose memory can be chosen.
          * @enum {string}
@@ -18445,6 +21261,11 @@ export interface components {
         SpeakRequest: {
             /** @description Its language (ISO 639-1), to choose a voice when none is set. */
             language?: string | null;
+            /**
+             * @description Refuse (`no_voice_speaks`) rather than read it with a voice of another language: the person who listens
+             *     understands no other.
+             */
+            only_language?: boolean;
             /** @description What to read aloud (at most 4,000 characters; longer text is cut). */
             text: string;
         };
@@ -18452,6 +21273,12 @@ export interface components {
             /** @description Messages moved to the new context. */
             message_ids: string[];
             title: string;
+        };
+        StartAgentImportRemote: {
+            /** @description The host key fingerprint the person confirmed (`SHA256:…`). */
+            host_key: string;
+            /** @description What the person asks, in their language: the first message of the conversation. */
+            text: string;
         };
         StatsDayDto: {
             /** Format: int64 */
@@ -18653,6 +21480,13 @@ export interface components {
             /** @description The screen it is for. */
             screen?: components["schemas"]["LayoutScreen"];
         };
+        TableChoice: {
+            /** @description One of the interface's named colours. */
+            color?: string;
+            /** @description Given by the server when it is empty; what the rows hold. */
+            id?: string;
+            name: string;
+        };
         /** @description A column of a table, from its first rows. */
         TableColumn: {
             /** @description Those are all dates. */
@@ -18667,7 +21501,514 @@ export interface components {
             columns: components["schemas"]["TableColumn"][];
             separator: string;
         };
+        TableCondition: {
+            /** @description The key or the name of a column. */
+            field: string;
+            op: components["schemas"]["TableConditionOp"];
+            /**
+             * @description What it is compared with, or a list of which one is enough. A date may be said from today: `today`, `today-7`,
+             *     `today+30`. A person may be `me`.
+             */
+            value?: Record<string, never>;
+        };
+        /** @enum {string} */
+        TableConditionOp: "is" | "is_not" | "contains" | "does_not_contain" | "less" | "at_most" | "more" | "at_least" | "empty" | "not_empty";
+        /**
+         * @description How the days of a column are written, when the file does not say it: `03/04/2026`.
+         * @enum {string}
+         */
+        TableDayOrder: "day_first" | "month_first";
+        TableDays: {
+            /** @description A date, or a date and time: the day it was for whoever asks. */
+            field: string;
+            /** @description The first day, `2026-12-01`. */
+            from: string;
+            /** @description The last one. */
+            to: string;
+        };
+        /** @description A column. */
+        TableField: {
+            /** Format: uuid */
+            id: string;
+            /** @description What rows, formulas and filters call it. It never changes. */
+            key: string;
+            kind: components["schemas"]["TableFieldKind"];
+            name: string;
+            options: components["schemas"]["TableFieldOptions"];
+            /** Format: double */
+            position: number;
+            required: boolean;
+            /** Format: uuid */
+            table_id: string;
+            /** @description Two rows cannot have the same value. */
+            unique: boolean;
+        };
+        /** @description A column after it changed, and how many cells were emptied by it. */
+        TableFieldChanged: {
+            /** Format: int64 */
+            emptied: number;
+            field: components["schemas"]["TableField"];
+        };
+        /** @enum {string} */
+        TableFieldKind: "text" | "long_text" | "number" | "money" | "checkbox" | "date" | "date_time" | "choice" | "tags" | "url" | "email" | "phone" | "person" | "file" | "row" | "task" | "formula";
+        /** @description What a column needs besides its kind; each kind uses its own. */
+        TableFieldOptions: {
+            /** @description Of a choice and of tags. */
+            choices?: components["schemas"]["TableChoice"][];
+            /** @description Of an amount: ISO 4217. */
+            currency?: string | null;
+            /**
+             * Format: int32
+             * @description Digits shown after the point, for a number, an amount and a formula.
+             */
+            decimals?: number | null;
+            /** @description Of `formula`: arithmetic on the keys of the other columns (`price * quantity`). */
+            formula?: string | null;
+            /**
+             * Format: uuid
+             * @description Of `row`: the table its rows are in. Empty once that table is deleted.
+             */
+            table_id?: string | null;
+            /** @description Written after a number or a formula: `km`, `%`. */
+            unit?: string | null;
+        };
+        /** @description A column to make or to change. What is absent stays. */
+        TableFieldRequest: {
+            /**
+             * @description Changing the kind of a column empties the cells whose value cannot follow: `true` accepts it. Without it, the
+             *     change is refused and says how many.
+             */
+            accept_loss?: boolean;
+            kind?: components["schemas"]["TableFieldKind"] | null;
+            /** @description Required when creating. */
+            name?: string | null;
+            options?: components["schemas"]["TableFieldOptions"] | null;
+            /** Format: double */
+            position?: number | null;
+            required?: boolean | null;
+            unique?: boolean | null;
+        };
+        /** @description A file that was read, before anything is made of it. */
+        TableFile: {
+            file_name: string;
+            /** Format: uuid */
+            id: string;
+            /** @description Those that have too many rows for a table are here too, with their number. */
+            sheets: components["schemas"]["TableFileSheet"][];
+        };
+        TableFileSheet: {
+            columns: components["schemas"]["GuessedColumn"][];
+            name: string;
+            rows: number;
+        };
+        /** @description Which rows. */
+        TableFilter: {
+            /** @description One condition is enough, instead of all of them. */
+            any?: boolean;
+            conditions?: components["schemas"]["TableCondition"][];
+            days?: components["schemas"]["TableDays"] | null;
+            /** @description Words that the row has, in any of its texts and choices. */
+            search?: string | null;
+        };
+        TableGroup: {
+            /** Format: int64 */
+            count: number;
+            /** @description In the order they were asked; absent when no row has a number there. */
+            measures: (number | null)[];
+            /** @description The value, the id of the choice, or the first day of the period; absent for the rows without any. */
+            value?: string | null;
+        };
+        TableImport: {
+            /** Format: int32 */
+            created: number;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: int32 */
+            done: number;
+            /**
+             * Format: int32
+             * @description Cells left empty because the column cannot hold what the file says.
+             */
+            emptied: number;
+            /** @description Why it failed: `table_full`, `table_gone`, `stopped`. */
+            error_code?: string | null;
+            file_name: string;
+            /** Format: uuid */
+            id: string;
+            made_table: boolean;
+            notes: components["schemas"]["TableImportNote"][];
+            /**
+             * Format: int32
+             * @description Rows left out.
+             */
+            skipped: number;
+            /** @description `running`, `done`, `failed` or `cancelled`. */
+            status: string;
+            /** Format: uuid */
+            table_id?: string | null;
+            /** Format: int32 */
+            total: number;
+            /** Format: int32 */
+            updated: number;
+        };
+        /** @description Where a column of the file goes. A column that is not named is left out. */
+        TableImportColumn: {
+            day_order?: components["schemas"]["TableDayOrder"] | null;
+            /** @description Its place in the file, from 0. */
+            from: number;
+            /** @description The key of a column the table has; without it, the column is made. */
+            into?: string | null;
+            kind?: components["schemas"]["TableFieldKind"] | null;
+            /** @description Of a column to make. */
+            name?: string | null;
+            options?: components["schemas"]["TableFieldOptions"] | null;
+        };
+        /** @description Something that could not be kept. */
+        TableImportNote: {
+            code: string;
+            /** @description Its column, for a cell; without it, the whole row was left out. */
+            column?: string | null;
+            /** @description Its line in the file. */
+            row: number;
+            value?: string | null;
+        };
+        TableImportRequest: {
+            columns: components["schemas"]["TableImportColumn"][];
+            /** @description Of the table to make; its sheet names it otherwise. */
+            name?: string | null;
+            /** @description Its place among the sheets of the file. */
+            sheet?: number;
+            /**
+             * Format: uuid
+             * @description The table to add rows to; without it, one is made.
+             */
+            table_id?: string | null;
+            /** @description The column of the file that tells rows apart: a row that is there already is changed instead of being added again. */
+            unique_by?: number | null;
+            /** Format: uuid */
+            workspace_id?: string | null;
+        };
+        /** @enum {string} */
+        TableMeasure: "sum" | "average" | "least" | "most";
+        TableMeasureOf: {
+            /** @description A number, an amount or a formula. */
+            field: string;
+            measure: components["schemas"]["TableMeasure"];
+        };
+        TablePage: {
+            /** @description The names of the people, files, rows and tasks they name, by their id. What the caller cannot see is absent. */
+            labels: {
+                [key: string]: string;
+            };
+            rows: components["schemas"]["TableRow"][];
+            /**
+             * Format: int64
+             * @description How many there are in all.
+             */
+            total: number;
+        };
+        /** @enum {string} */
+        TablePeriod: "day" | "week" | "month" | "year";
+        TablePin: {
+            color: string;
+            /**
+             * Format: int64
+             * @description How many rows it shows.
+             */
+            count: number;
+            icon?: string | null;
+            measured?: components["schemas"]["TablePinMeasure"] | null;
+            /** @description Of the view, or of the table. */
+            name: string;
+            /** Format: uuid */
+            table_id: string;
+            table_name: string;
+            /** Format: uuid */
+            view_id?: string | null;
+        };
+        TablePinMeasure: {
+            /** @description Of the column, to write the number as it does. */
+            kind: components["schemas"]["TableFieldKind"];
+            measure: components["schemas"]["TableMeasure"];
+            options: components["schemas"]["TableFieldOptions"];
+            /**
+             * Format: double
+             * @description Absent when no row has a number there.
+             */
+            value?: number | null;
+        };
+        TablePinRequest: {
+            pinned: boolean;
+            /**
+             * Format: uuid
+             * @description One of the views of the table; without it, every row.
+             */
+            view_id?: string | null;
+        };
+        TableQuery: components["schemas"]["TableFilter"] & {
+            /** Format: int64 */
+            limit?: number | null;
+            /** Format: int64 */
+            offset?: number;
+            /** @description Without any, the order people gave the rows. */
+            sort?: components["schemas"]["TableSort"][];
+        };
+        TableRow: {
+            /** @description By the key of their column; an empty cell is absent. */
+            cells: Record<string, never>;
+            /** Format: date-time */
+            created_at: string;
+            created_by_agent: boolean;
+            /** Format: uuid */
+            id: string;
+            /** Format: double */
+            position: number;
+            /** Format: date-time */
+            updated_at: string;
+        };
+        TableRowDetail: {
+            /** @description What happened to it, newest first. */
+            events: components["schemas"]["TableRowEvent"][];
+            /** @description The names of the people, files, rows and tasks this row names, by their id. What the caller cannot see is absent. */
+            labels: {
+                [key: string]: string;
+            };
+            /** @description The rows that name this one. */
+            named_by: components["schemas"]["TableRowReference"][];
+            row: components["schemas"]["TableRow"];
+        };
+        TableRowEvent: {
+            actor_name?: string | null;
+            /** Format: uuid */
+            actor_user_id?: string | null;
+            by_agent: boolean;
+            /** Format: date-time */
+            created_at: string;
+            /** @description `{"<key of the column>": [before, after]}` */
+            data: Record<string, never>;
+            /** Format: uuid */
+            id: string;
+            /** @description `created` or `changed`. */
+            kind: string;
+            /** Format: uuid */
+            run_id?: string | null;
+        };
+        /** @description Rows of any table that have these words, for the search of the whole app: the newest first. */
+        TableRowFound: {
+            /** Format: uuid */
+            row_id: string;
+            /** Format: uuid */
+            table_id: string;
+            table_name: string;
+            title: string;
+        };
+        /** @description Something a row names, or that names it. */
+        TableRowReference: {
+            /** @description The column of that table that names this row. */
+            field_name: string;
+            /** Format: uuid */
+            row_id: string;
+            /** Format: uuid */
+            table_id: string;
+            table_name: string;
+            title: string;
+        };
+        /** @description A row to add or to change. */
+        TableRowRequest: {
+            /** @description By the key or the name of their column. What is absent stays, and `null` empties a cell. */
+            cells?: Record<string, never>;
+            /**
+             * Format: uuid
+             * @description The row to change; absent, it is a new one, or the one `unique_by` finds.
+             */
+            id?: string | null;
+            /** Format: double */
+            position?: number | null;
+        };
+        TableSort: {
+            descending?: boolean;
+            field: string;
+        };
+        TableSummary: {
+            groups: components["schemas"]["TableGroup"][];
+            /** @description The names of what the groups are about, as in a page of rows. */
+            labels: {
+                [key: string]: string;
+            };
+            /** @description All the rows found. */
+            total: components["schemas"]["TableGroup"];
+        };
+        TableSummaryRequest: components["schemas"]["TableFilter"] & {
+            /** @description One group per value of this column; a row with several values counts in each. */
+            group_by?: string | null;
+            measures?: components["schemas"]["TableMeasureOf"][];
+            period?: components["schemas"]["TablePeriod"] | null;
+        };
+        TableView: {
+            config: components["schemas"]["TableViewConfig"];
+            /** Format: uuid */
+            id: string;
+            kind: components["schemas"]["TableViewKind"];
+            name: string;
+            /** Format: double */
+            position: number;
+        };
+        /** @description What a view shows. The columns are named by their key; the app leaves out those that are gone. */
+        TableViewConfig: {
+            /**
+             * @description `bars`, `line` or `pie`.
+             * @default null
+             */
+            chart: string | null;
+            /**
+             * @description The day of a row in `calendar`.
+             * @default null
+             */
+            date: string | null;
+            /**
+             * @default {
+             *       "any": false,
+             *       "conditions": [],
+             *       "search": null
+             *     }
+             */
+            filter: components["schemas"]["TableFilter"];
+            /**
+             * @description The columns of `columns` and the bars of `chart`; the groups of `grid`.
+             * @default null
+             */
+            group_by: string | null;
+            /**
+             * @description Columns that are not shown.
+             * @default []
+             */
+            hidden: string[];
+            /** @default null */
+            measure: components["schemas"]["TableMeasureOf"] | null;
+            /** @default null */
+            period: components["schemas"]["TablePeriod"] | null;
+            /** @default [] */
+            sort: components["schemas"]["TableSort"][];
+            /**
+             * @description Widths of the columns, in pixels.
+             * @default {}
+             */
+            widths: {
+                [key: string]: number;
+            };
+        };
+        /** @enum {string} */
+        TableViewKind: "grid" | "columns" | "calendar" | "chart";
+        TableViewRequest: {
+            config?: components["schemas"]["TableViewConfig"] | null;
+            kind?: components["schemas"]["TableViewKind"] | null;
+            /** @description Required when creating. */
+            name?: string | null;
+            /** Format: double */
+            position?: number | null;
+        };
+        /** @description With which service, and which of its models and voices; what is empty is the usual one. */
+        TalkChoice: {
+            model?: string | null;
+            /** Format: uuid */
+            provider_id?: string | null;
+            voice?: string | null;
+        };
+        TalkDto: {
+            choice: components["schemas"]["TalkChoice"];
+            /**
+             * Format: int64
+             * @description A talk ends by itself after this many minutes.
+             */
+            longest_minutes: number;
+            /** @description Whether an administrator lets people talk in real time. */
+            offered: boolean;
+            /** @description The services of the person that can, theirs first. Empty: a provider that can is to be added. */
+            services: components["schemas"]["TalkService"][];
+        };
+        /** @description What the screen is told, beside the sound. */
+        TalkEvent: {
+            /** Format: int64 */
+            seconds: number;
+            /** @enum {string} */
+            type: "ready";
+        } | {
+            /** @enum {string} */
+            type: "heard";
+        } | {
+            text: string;
+            /** Format: int32 */
+            turn: number;
+            /** @enum {string} */
+            type: "said";
+            whole: boolean;
+        } | {
+            text: string;
+            /** Format: int32 */
+            turn: number;
+            /** @enum {string} */
+            type: "saying";
+        } | {
+            request: string;
+            /** Format: uuid */
+            run_id: string;
+            /** Format: int32 */
+            turn: number;
+            /** @enum {string} */
+            type: "asked";
+        } | {
+            /** Format: uuid */
+            run_id: string;
+            /** @enum {string} */
+            type: "waits";
+            waits: boolean;
+        } | {
+            /** Format: uuid */
+            run_id: string;
+            succeeded: boolean;
+            /** @enum {string} */
+            type: "done";
+        } | {
+            currency: string;
+            /** Format: int64 */
+            micros: number;
+            /** @enum {string} */
+            type: "cost";
+        } | {
+            /** @description What the service said. */
+            detail?: string | null;
+            /** @enum {string} */
+            type: "ended";
+            why: components["schemas"]["Ended"];
+        };
+        TalkModel: {
+            id: string;
+            name: string;
+        };
+        /** @description A provider of the person that can hold a talk. */
+        TalkService: {
+            /** @description Personal data is taken out of what it receives (ADR-0197): it cannot be talked with. */
+            masked: boolean;
+            /** @description The usual one first. */
+            models: components["schemas"]["TalkModel"][];
+            /** Format: uuid */
+            provider_id: string;
+            voices: string[];
+        };
+        TalkTicket: {
+            /**
+             * Format: int32
+             * @description Samples a second of the sound, both ways: 16 bits, one channel.
+             */
+            rate: number;
+            /**
+             * Format: uuid
+             * @description Opens the talk, once, within a minute: a WebSocket to `/api/v1/voice/talks/{ticket}`.
+             */
+            ticket: string;
+        };
         TaskDetail: components["schemas"]["TaskRow"] & {
+            alone?: components["schemas"]["TaskWork"] | null;
             /** @description Tasks waiting for this one. */
             blocking: components["schemas"]["TaskRef"][];
             /** @description Tasks this one waits for. */
@@ -18746,6 +22087,7 @@ export interface components {
             /** Format: int32 */
             progress?: number | null;
             repeat?: components["schemas"]["TaskRepeat"] | null;
+            start?: components["schemas"]["TaskStart"] | null;
             status?: components["schemas"]["Status"] | null;
             /** @description Required when creating. */
             title?: string | null;
@@ -18805,9 +22147,45 @@ export interface components {
             title: string;
             /** Format: date-time */
             updated_at: string;
+            work?: components["schemas"]["TaskWorkState"] | null;
             /** Format: uuid */
             workspace_id: string;
         };
+        /**
+         * @description When it starts.
+         * @enum {string}
+         */
+        TaskStart: "soon" | "due";
+        /** @description Where the work of the assistant on a task stands. */
+        TaskWork: {
+            /** Format: uuid */
+            conversation_id?: string | null;
+            /** Format: date-time */
+            finished_at?: string | null;
+            /** @description Why it still waits (`day_limit`, `budget`, `busy`), was stopped (`changed`), or the code of its error. */
+            reason?: string | null;
+            /**
+             * Format: uuid
+             * @description Its request, and the conversation that has it: only for the person it works for.
+             */
+            run_id?: string | null;
+            /** @description How the request stands, when it is theirs: it may wait for an answer. */
+            run_status?: string | null;
+            start_on: components["schemas"]["TaskStart"];
+            /** Format: date-time */
+            started_at?: string | null;
+            state: components["schemas"]["TaskWorkState"];
+            /**
+             * Format: uuid
+             * @description Who left it to their assistant.
+             */
+            user_id: string;
+        };
+        TaskWorkRequest: {
+            start: components["schemas"]["TaskStart"];
+        };
+        /** @enum {string} */
+        TaskWorkState: "waiting" | "working" | "review" | "failed" | "stopped";
         Teaching: {
             base_model?: string | null;
             /** Format: date-time */
@@ -18946,10 +22324,10 @@ export interface components {
             expires_at?: string | null;
             /** Format: uuid */
             id: string;
-            /** @description `addresses` (opening an address nobody gave) or `tool`. */
+            /** @description `addresses` (opening an address nobody gave), `tool`, or `service` (everything of a connected service). */
             kind: string;
             title?: string | null;
-            /** @description The tool, and its title, for `tool`. */
+            /** @description The tool, and its title, for `tool`. For `service`, the title is the name of the service. */
             tool?: string | null;
         };
         ToolsDto: {
@@ -19004,6 +22382,11 @@ export interface components {
             /** Format: uuid */
             run_id: string;
             status: string;
+            /**
+             * @description When its message was asked in several wordings (ADR-0199), the request of each, this one among them, the first
+             *     one first. Empty otherwise. The other requests listed are those of the version the topic is at.
+             */
+            versions: string[];
         };
         TopicRequests: {
             /**
@@ -19283,6 +22666,7 @@ export interface components {
         };
         /** @description The choices to change; those left out stay as they are. */
         UpdatePreferencesRequest: {
+            automation_care?: boolean | null;
             /**
              * Format: int32
              * @description 1, 6, 24, 72 or 168.
@@ -19294,11 +22678,20 @@ export interface components {
             corrections_approvals?: boolean | null;
             corrections_drafts?: boolean | null;
             corrections_files?: boolean | null;
+            corrections_limits?: boolean | null;
             corrections_notifications?: boolean | null;
             corrections_tasks?: boolean | null;
             corrections_topics?: boolean | null;
+            /**
+             * Format: int32
+             * @description 0, 1, 2, 3, 5 or 10.
+             */
+            go_on_alone?: number | null;
             /** @description The whole list, empty for none. */
             header?: string[] | null;
+            /** @description The whole list, empty for none; 2 to 80 characters each. */
+            hidden_words?: string[] | null;
+            hide_personal?: boolean | null;
             hologram?: boolean | null;
             /** @description `instance`, or one of `contracts/layouts.json`. */
             layout?: string | null;
@@ -19306,10 +22699,16 @@ export interface components {
             layout_phone?: string | null;
             /** @description `instance`, `propose` or `off`. */
             learning?: string | null;
+            memory_tidy?: string | null;
+            second_opinion?: string | null;
             /** @description `layout`, `on` or `off`. */
             sphere?: string | null;
             steps_open?: boolean | null;
+            tasks_alone?: boolean | null;
+            together?: boolean | null;
             topics?: string | null;
+            /** @description `all`, `needed` or `off`. */
+            urgent?: string | null;
         };
         UpdateProviderRequest: {
             /** @description Write-only; replaces the stored key. */
@@ -19319,6 +22718,8 @@ export interface components {
             enabled?: boolean | null;
             is_default?: boolean | null;
             label?: string | null;
+            /** @description Take personal data out of what is sent to it. The host's provider takes it too, not the models of this server. */
+            mask_personal?: boolean | null;
             /**
              * @description Share with every user of the instance, or take it back as your own (administrators only).
              *     Taking it back is refused with a code on `shared`: `managed`, `memory_search` or
@@ -19369,6 +22770,9 @@ export interface components {
             manager: boolean;
             /** @description Releases newer than this one, newest first, from the last verified manifest. */
             releases: components["schemas"]["Release"][];
+        };
+        UrgentRequest: {
+            urgent: boolean;
         };
         UsageDayDto: {
             /** Format: int64 */
@@ -19714,6 +23118,13 @@ export interface components {
              */
             kind: string;
             name: string;
+        };
+        VersionsPage: {
+            page: number;
+            pages: number;
+            total: number;
+            /** @description Newest first. */
+            versions: components["schemas"]["PublishedVersion"][];
         };
         /** @enum {string} */
         VoiceMode: "system" | "local" | "provider";
@@ -20883,6 +24294,152 @@ export interface operations {
             };
         };
     };
+    getCompanyDirectory: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CompanyDirectory"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    putGroupRoles: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GroupRolesInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CompanyDirectory"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    createDirectoryKey: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DirectoryKeyRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NewDirectoryKey"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    revokeDirectoryKey: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     listInstanceDomains: {
         parameters: {
             query?: never;
@@ -21581,6 +25138,54 @@ export interface operations {
                 };
             };
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    acceptHealthCheck: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The check, one that has `can_accept` */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AcceptCheckRequest"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -22876,6 +26481,137 @@ export interface operations {
             };
         };
     };
+    listSandboxMachines: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SandboxMachines"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    addSandboxMachine: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewSandboxMachine"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SandboxMachines"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    removeSandboxMachine: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SandboxMachineRemoval"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SandboxMachines"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     answerFeatureRequests: {
         parameters: {
             query?: never;
@@ -23880,6 +27616,75 @@ export interface operations {
                 };
             };
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listVersions: {
+        parameters: {
+            query?: {
+                /** @description From 1. */
+                page?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VersionsPage"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    readReleaseNotes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReleaseNotesRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CreatedRun"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -25763,6 +29568,90 @@ export interface operations {
             };
         };
     };
+    putPublicApp: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                app_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PutPublicApp"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicApp"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    removePublicApp: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                app_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     rollbackApp: {
         parameters: {
             query?: never;
@@ -25931,6 +29820,14 @@ export interface operations {
                 };
             };
             401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -26212,6 +30109,101 @@ export interface operations {
                 };
             };
             401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    samlAnswer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/x-www-form-urlencoded": components["schemas"]["SamlAnswer"];
+            };
+        };
+        responses: {
+            /** @description Back into the web app */
+            303: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    samlFinish: {
+        parameters: {
+            query?: {
+                ticket?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Back into the web app */
+            303: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    samlMetadata: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/samlmetadata+xml": string;
+                };
+            };
+        };
+    };
+    samlStart: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description To the provider */
+            303: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -26584,6 +30576,63 @@ export interface operations {
             };
         };
     };
+    askAboutAutomation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AskAboutAutomation"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CreatedRun"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     setAutomationPaused: {
         parameters: {
             query?: never;
@@ -26608,6 +30657,48 @@ export interface operations {
                 };
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    answerAutomationProposal: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                proposal_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AutomationProposalAnswer"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Automation"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -26756,9 +30847,53 @@ export interface operations {
             };
         };
     };
-    approveAutomationScript: {
+    setAutomationScriptAlways: {
         parameters: {
             query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AutomationScriptAlways"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Automation"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    approveAutomationScript: {
+        parameters: {
+            query?: {
+                /** @description The next versions run without asking, within what is approved here. */
+                always?: boolean;
+            };
             header?: never;
             path: {
                 id: string;
@@ -27869,6 +32004,34 @@ export interface operations {
             };
         };
     };
+    holdCall: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The call, as a WebSocket */
+            101: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     listCardIssuers: {
         parameters: {
             query?: never;
@@ -28414,6 +32577,105 @@ export interface operations {
             };
         };
     };
+    deleteChatGroup: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    updateChatGroup: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChatGroupUpdate"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChatGroup"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    updateChatPlace: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChatPlaceUpdate"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     deleteChatLink: {
         parameters: {
             query?: never;
@@ -28462,6 +32724,252 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ChatLink"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listOwnChecks: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OwnCheckList"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    addOwnCheck: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OwnCheckInput"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OwnCheck"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    tryOwnCheck: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OwnCheckTrial"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OwnCheckTried"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    changeOwnCheck: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OwnCheckInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OwnCheck"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteOwnCheck: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    enableOwnCheck: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OwnCheckEnabled"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OwnCheck"];
                 };
             };
             404: {
@@ -28727,6 +33235,340 @@ export interface operations {
                 };
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    findContacts: {
+        parameters: {
+            query?: {
+                /** @description A name, an organization, an address or a number; everyone by name when absent. */
+                q?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContactsFound"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listContactAccounts: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContactAccounts"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    createContactAccount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewContactAccount"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContactAccount"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    startContactsOAuth: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ContactsOAuthStart"];
+            };
+        };
+        responses: {
+            /** @description Where to send the browser */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OAuthStart"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteContactAccount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    updateContactAccount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ContactAccountUpdate"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContactAccount"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    syncContactAccount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The account, with the outcome in `status` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContactAccount"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    importContacts: {
+        parameters: {
+            query?: {
+                /** @description What the person calls these contacts: the name of the file by default. */
+                label?: string;
+                /** @description The account of an earlier file: this one takes its place. */
+                account_id?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "text/vcard": number[];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContactAccount"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -30909,6 +35751,164 @@ export interface operations {
             };
         };
     };
+    listGoals: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Goals"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    createGoal: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewGoal"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Goal"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteGoal: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    changeGoal: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GoalChange"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Goal"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     listHabits: {
         parameters: {
             query?: never;
@@ -30996,6 +35996,14 @@ export interface operations {
                     "application/json": components["schemas"]["Problem"];
                 };
             };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
         };
     };
     forgetHabit: {
@@ -31048,6 +36056,25 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HealthReport"];
+                };
+            };
+        };
+    };
+    closeIdleAccess: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClosedAccessDto"];
                 };
             };
         };
@@ -31399,6 +36426,71 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AgentImportHostKey"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    startAgentImportRemote: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StartAgentImportRemote"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CreatedRun"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
                 };
             };
             404: {
@@ -32374,6 +37466,130 @@ export interface operations {
             };
         };
     };
+    getMcpScreen: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["McpScreen"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    callFromMcpScreen: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["McpScreenCall"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["McpScreenCallResult"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getMcpScreenPage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The page */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/html": unknown;
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     listMcpServers: {
         parameters: {
             query?: never;
@@ -32585,6 +37801,63 @@ export interface operations {
             };
         };
     };
+    approveMcpServer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["McpServerApproval"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["McpServer"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     checkMcpServer: {
         parameters: {
             query?: never;
@@ -32613,6 +37886,43 @@ export interface operations {
                 };
             };
             429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listMcpEvents: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["McpEvents"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            503: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -33130,7 +38440,107 @@ export interface operations {
             };
         };
     };
+    directoryLink: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DirectoryLinkRequest"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     oidcLink: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OidcLinkRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OidcLinkStart"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    samlLink: {
         parameters: {
             query?: never;
             header?: never;
@@ -33626,6 +39036,25 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listPublicApps: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicApp"][];
                 };
             };
         };
@@ -34354,6 +39783,131 @@ export interface operations {
                 };
             };
             401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listMemoryFolders: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MemoryFolders"];
+                };
+            };
+        };
+    };
+    addMemoryFolder: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AddMemoryFolder"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MemoryFolder"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    removeMemoryFolder: {
+        parameters: {
+            query?: {
+                /** @description What came from the folder leaves the memory too. Otherwise it stays, and is no longer kept up to date. */
+                forget?: boolean;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    checkMemoryFolder: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MemoryFolder"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -35150,6 +40704,132 @@ export interface operations {
             };
         };
     };
+    listMemoryTidying: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MemoryTidying"];
+                };
+            };
+        };
+    };
+    lookOverMemory: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    answerMemoryTidying: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AnswerMemoryTidying"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    undoMemoryTidying: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     getModelChoice: {
         parameters: {
             query?: {
@@ -35907,6 +41587,37 @@ export interface operations {
             };
         };
     };
+    remindNotification: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RemindRequest"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     oauthCallback: {
         parameters: {
             query?: {
@@ -35914,6 +41625,8 @@ export interface operations {
                 code?: string | null;
                 /** @description Set by the service when the person cancelled or it refused. */
                 error?: string | null;
+                /** @description Who the service says it is (RFC 9207). */
+                iss?: string | null;
             };
             header?: never;
             path?: never;
@@ -35927,6 +41640,34 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    oauthClientDocument: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+            /** @description The instance has no https address */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
             };
         };
     };
@@ -36110,6 +41851,230 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    listPacks: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Packs"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    addPack: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PackChoice"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PackView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    makePack: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewPack"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Pack"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    packParts: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PackPart"][];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    readPack: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Pack"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PackView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    removePack: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PackRemoved"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
             };
         };
     };
@@ -36322,6 +42287,25 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listPlayers: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Players"];
                 };
             };
         };
@@ -37878,7 +43862,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description text/event-stream of the cards */
+            /** @description text/event-stream of the cards and of what changed */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -38381,6 +44365,84 @@ export interface operations {
                 };
             };
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listComparedAnswers: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ComparedAnswer"][];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    compareModels: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CompareRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunDto"][];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -39163,6 +45225,82 @@ export interface operations {
             };
         };
     };
+    setRunUrgent: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UrgentRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunDto"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    chooseRunVersion: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     bootstrap: {
         parameters: {
             query?: never;
@@ -39315,6 +45453,53 @@ export interface operations {
                 };
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    openPublicApp: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OpenPublicApp"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpenedPublicApp"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -40140,6 +46325,1109 @@ export interface operations {
             };
         };
     };
+    listTables: {
+        parameters: {
+            query?: {
+                /** @description Also those put away. */
+                archived?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DataTable"][];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    createTable: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DataTableRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DataTableDetail"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listTableImports: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TableImport"][];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    readTableFile: {
+        parameters: {
+            query: {
+                file_name: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/octet-stream": number[];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TableFile"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getTableImport: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TableImport"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    stopTableImport: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    startTableImport: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TableImportRequest"];
+            };
+        };
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TableImport"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listTablePins: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TablePin"][];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    searchTables: {
+        parameters: {
+            query: {
+                q: string;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TableRowFound"][];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getTable: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DataTableDetail"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteTable: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    updateTable: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DataTableRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DataTableDetail"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    exportTable: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ExportTableRequest"];
+            };
+        };
+        responses: {
+            /** @description The rows, with the names of the columns first */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/csv": unknown;
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    addTableField: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TableFieldRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TableField"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteTableField: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                field_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    updateTableField: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                field_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TableFieldRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TableFieldChanged"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    pinTable: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TablePinRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TablePin"][];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    saveTableRows: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveRowsRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SavedRows"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteTableRows: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeleteRowsRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeletedRows"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    findTableRows: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TableQuery"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TablePage"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getTableRow: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                row_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TableRowDetail"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    summarizeTable: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TableSummaryRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TableSummary"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    createTableView: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TableViewRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TableView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteTableView: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                view_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    updateTableView: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                view_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TableViewRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TableView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     listTaskLabels: {
         parameters: {
             query?: never;
@@ -40900,6 +48188,100 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    startTaskWork: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TaskWorkRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaskRow"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    stopTaskWork: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaskRow"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
             };
             404: {
                 headers: {
@@ -42661,6 +50043,53 @@ export interface operations {
             };
         };
     };
+    interpretSpeech: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InterpretRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CreatedRun"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     getLocalVoice: {
         parameters: {
             query?: never;
@@ -42910,6 +50339,121 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["VoiceSettingsDto"];
+                };
+            };
+        };
+    };
+    getTalk: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TalkDto"];
+                };
+            };
+        };
+    };
+    setTalk: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TalkChoice"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TalkDto"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    beginTalk: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TalkTicket"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    holdTalk: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ticket: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The talk, as a WebSocket */
+            101: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TalkEvent"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
                 };
             };
         };

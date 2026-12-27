@@ -4,19 +4,22 @@
 //! A server is reached at an address (`http`) or is a program started in the code sandbox
 //! (`stdio`, ADR-0027). A program's environment is sealed where an address's token would be; only
 //! the variables' names stay in clear.
+//!
+//! An agent outside Bragnan (`a2a`, ADR-0214) is one of them too: an address, a token, and tools to review.
 
 use std::collections::BTreeMap;
 
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{AuditEntry, Db, Scope, Tx, audit, db_err, sqlx};
 use bragnan_vault::{Envelope, Sealed};
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 use sqlx::types::Json;
 use time::OffsetDateTime;
 use uuid::Uuid;
 use zeroize::Zeroizing;
 
-use crate::client::{Failure, ServerInfo};
+use crate::a2a;
+use crate::client::{self, Failure, ServerInfo, Target};
 use crate::{ToolInfo, slug_of, tools_hash};
 
 /// AAD purpose of the sealed token (also listed for key rotation).
@@ -24,14 +27,23 @@ pub const PURPOSE: &str = "mcp.token";
 /// Servers one person can connect.
 pub const MAX_SERVERS: i64 = 20;
 
+/// Why the assistant proposes a server the person has not approved yet (ADR-0185).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Proposal {
+    /// Its own words, for the person.
+    pub reason: String,
+    /// The request had read content from outside before it proposed the server.
+    pub outside: bool,
+}
+
 #[derive(Debug, Clone, Serialize, sqlx::FromRow)]
 pub struct Server {
     pub id: Uuid,
     pub name: String,
     pub slug: String,
-    /// `http` or `stdio`.
+    /// `http`, `stdio` or `a2a`.
     pub transport: String,
-    /// The address (`http`).
+    /// The address (`http`, `a2a`).
     pub url: Option<String>,
     /// The program and its arguments (`stdio`).
     pub command: Option<Vec<String>>,
@@ -52,9 +64,18 @@ pub struct Server {
     pub created_at: OffsetDateTime,
     /// Signs in with this OAuth connection instead of a fixed token (C-005).
     pub oauth_connection_id: Option<Uuid>,
+    /// It works without an account, and offers a sign-in that opens more of its tools.
+    pub sign_in_offered: bool,
+    /// The assistant proposes it, and the person has not decided: it is off, without tools.
+    pub proposal: Option<Json<Proposal>>,
 }
 
 impl Server {
+    /// An agent outside Bragnan, spoken to over A2A.
+    pub fn is_agent(&self) -> bool {
+        self.transport == a2a::TRANSPORT
+    }
+
     /// The accepted tools the person did not turn off.
     pub fn usable_tools(&self) -> impl Iterator<Item = &ToolInfo> {
         self.tools
@@ -62,12 +83,23 @@ impl Server {
             .iter()
             .filter(|t| !self.disabled_tools.contains(&t.name))
     }
+
+    /// Whether this server is the one at `url`, however the address was written.
+    fn is_at(&self, url: &bragnan_net::Url) -> bool {
+        self.url
+            .as_deref()
+            .and_then(|u| bragnan_net::Url::parse(u).ok())
+            .is_some_and(|mine| {
+                mine.origin() == url.origin()
+                    && mine.path().trim_end_matches('/') == url.path().trim_end_matches('/')
+            })
+    }
 }
 
 const COLUMNS: &str = "id, name, slug, transport, url, command, env_names, network, \
-     (transport = 'http' AND ciphertext IS NOT NULL) AS has_token, enabled, server_name, server_version, \
+     (transport <> 'stdio' AND ciphertext IS NOT NULL) AS has_token, enabled, server_name, server_version, \
      protocol_version, tools, disabled_tools, pending_tools, status, checked_at, created_at, \
-     oauth_connection_id";
+     oauth_connection_id, sign_in_offered, proposal";
 
 fn clean_name(name: &str) -> Result<String, Error> {
     let name = name.trim();
@@ -90,9 +122,20 @@ fn audit_entry(
     id: Uuid,
     metadata: serde_json::Value,
 ) -> AuditEntry<'static> {
+    audit_by(scope, "user", action, id, metadata)
+}
+
+/// `actor`: `user`, or `agent` for what the assistant did.
+fn audit_by(
+    scope: Scope,
+    actor: &'static str,
+    action: &'static str,
+    id: Uuid,
+    metadata: serde_json::Value,
+) -> AuditEntry<'static> {
     AuditEntry {
         tenant_id: Some(scope.tenant_id),
-        actor_type: "user",
+        actor_type: actor,
         actor_id: Some(scope.user_id),
         target_type: Some("mcp_server"),
         target_id: Some(id.to_string()),
@@ -105,6 +148,8 @@ pub struct New<'a> {
     pub name: &'a str,
     pub url: &'a str,
     pub token: Option<&'a str>,
+    /// An agent (A2A) instead of an MCP server.
+    pub agent: bool,
 }
 
 /// Validates what a person typed before the server is contacted.
@@ -137,8 +182,8 @@ pub async fn create(
     };
     let row: Server = sqlx::query_as(sqlx::AssertSqlSafe(format!(
         "INSERT INTO mcp_servers (id, tenant_id, user_id, name, slug, url, key_version, wrapped_dek, ciphertext,
-             server_name, server_version, protocol_version, tools, tools_hash, status, checked_at)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, 'ok', now())
+             server_name, server_version, protocol_version, tools, tools_hash, transport, status, checked_at)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, 'ok', now())
          RETURNING {COLUMNS}"
     )))
     .bind(id)
@@ -155,6 +200,7 @@ pub async fn create(
     .bind(&info.protocol_version)
     .bind(Json(tools))
     .bind(tools_hash(tools))
+    .bind(if new.agent { a2a::TRANSPORT } else { "http" })
     .fetch_one(&mut **tx)
     .await
     .map_err(db_err)?;
@@ -169,7 +215,7 @@ pub async fn create(
             scope,
             "mcp.server.added",
             id,
-            serde_json::json!({ "host": host, "tools": tools.len() }),
+            serde_json::json!({ "host": host, "agent": new.agent, "tools": tools.len() }),
         ),
     )
     .await?;
@@ -476,11 +522,133 @@ pub async fn create_for_sign_in(tx: &mut Tx, scope: Scope, name: &str, url: &str
     Ok(row)
 }
 
-/// Signs the server in with an OAuth connection from now on; a fixed token is dropped.
+/// Keeps a server the assistant proposes (ADR-0185): off, without tools, and not contacted. The same
+/// address proposed again is the proposal already waiting: `true` when it is a new one.
+pub async fn propose(
+    tx: &mut Tx,
+    scope: Scope,
+    name: &str,
+    url: &str,
+    proposal: &Proposal,
+    private_origins: &[String],
+) -> Result<(Server, bool), Error> {
+    let name = clean_name(name)?;
+    let (url, _) = client::endpoint(url, private_origins).map_err(|_| Error::field("url", "invalid"))?;
+    let all = list(tx).await?;
+    if let Some(there) = all.into_iter().find(|s| s.is_at(&url)) {
+        return if there.proposal.is_some() {
+            Ok((there, false))
+        } else {
+            Err(Error::field("url", "already_connected"))
+        };
+    }
+    let slug = next_slug(tx, &name).await?;
+    let id = Uuid::now_v7();
+    let row: Server = sqlx::query_as(sqlx::AssertSqlSafe(format!(
+        "INSERT INTO mcp_servers (id, tenant_id, user_id, name, slug, url, enabled, status, proposal)
+         VALUES ($1, $2, $3, $4, $5, $6, false, 'proposed', $7)
+         RETURNING {COLUMNS}"
+    )))
+    .bind(id)
+    .bind(scope.tenant_id)
+    .bind(scope.user_id)
+    .bind(&name)
+    .bind(&slug)
+    .bind(url.as_str())
+    .bind(Json(proposal))
+    .fetch_one(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    audit(
+        tx,
+        audit_by(
+            scope,
+            "agent",
+            "mcp.server.proposed",
+            id,
+            serde_json::json!({ "host": url.host_str(), "outside": proposal.outside }),
+        ),
+    )
+    .await?;
+    Ok((row, true))
+}
+
+/// What the notifications about a proposed server begin their key with (`bragnan_notify::follow::settled`).
+pub fn told(id: Uuid) -> String {
+    format!("approval.mcp:{id}")
+}
+
+/// The person approved a server that was just checked: its tools are accepted, as when they add one.
+pub async fn approve(
+    tx: &mut Tx,
+    env: &Envelope,
+    scope: Scope,
+    id: Uuid,
+    token: Option<&str>,
+    info: &ServerInfo,
+    tools: &[ToolInfo],
+) -> Result<Server, Error> {
+    let sealed = match token {
+        Some(t) => {
+            check_token(t)?;
+            Some(env.seal(scope.tenant_id, id, PURPOSE, t.as_bytes())?)
+        }
+        None => None,
+    };
+    let row: Option<Server> = sqlx::query_as(sqlx::AssertSqlSafe(format!(
+        "UPDATE mcp_servers SET proposal = NULL, enabled = true, key_version = $2, wrapped_dek = $3,
+             ciphertext = $4, server_name = $5, server_version = $6, protocol_version = $7, tools = $8,
+             tools_hash = $9, status = 'ok', checked_at = now(), updated_at = now()
+         WHERE id = $1 AND proposal IS NOT NULL
+         RETURNING {COLUMNS}"
+    )))
+    .bind(id)
+    .bind(sealed.as_ref().map(|s| s.key_version as i32))
+    .bind(sealed.as_ref().map(|s| s.wrapped_dek.clone()))
+    .bind(sealed.as_ref().map(|s| s.ciphertext.clone()))
+    .bind(&info.name)
+    .bind(&info.version)
+    .bind(&info.protocol_version)
+    .bind(Json(tools))
+    .bind(tools_hash(tools))
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    let Some(row) = row else {
+        return Err(decided());
+    };
+    audit(
+        tx,
+        audit_entry(
+            scope,
+            "mcp.server.approved",
+            id,
+            serde_json::json!({ "tools": tools.len() }),
+        ),
+    )
+    .await?;
+    Ok(row)
+}
+
+/// There is no proposal to decide on any more.
+pub fn decided() -> Error {
+    Error::new(ErrorKind::Conflict, "There is nothing to decide on this server.")
+}
+
+/// A server the person has not approved is neither contacted nor changed.
+pub fn not_approved() -> Error {
+    Error::new(
+        ErrorKind::Conflict,
+        "This server waits for your approval: connect it first.",
+    )
+}
+
+/// Signs the server in with an OAuth connection from now on; a fixed token is dropped. Signing in at a
+/// server the assistant proposed approves it.
 pub async fn use_oauth(tx: &mut Tx, scope: Scope, id: Uuid, connection: Uuid) -> Result<(), Error> {
     let n = sqlx::query(
         "UPDATE mcp_servers SET oauth_connection_id = $2, key_version = NULL, wrapped_dek = NULL, ciphertext = NULL,
-             updated_at = now() WHERE id = $1",
+             sign_in_offered = false, enabled = enabled OR proposal IS NOT NULL, proposal = NULL, updated_at = now() WHERE id = $1",
     )
     .bind(id)
     .bind(connection)
@@ -518,8 +686,19 @@ pub struct Update {
     pub disabled_tools: Option<Vec<String>>,
 }
 
-pub async fn update(tx: &mut Tx, env: &Envelope, scope: Scope, id: Uuid, u: Update) -> Result<Server, Error> {
+/// `actor`: `user`, or `agent` for what the assistant does when it is asked.
+pub async fn update(
+    tx: &mut Tx,
+    env: &Envelope,
+    scope: Scope,
+    actor: &'static str,
+    id: Uuid,
+    u: Update,
+) -> Result<Server, Error> {
     let current = get(tx, id).await?;
+    if current.proposal.is_some() {
+        return Err(not_approved());
+    }
     let name = match &u.name {
         Some(n) => clean_name(n)?,
         None => current.name.clone(),
@@ -571,7 +750,8 @@ pub async fn update(tx: &mut Tx, env: &Envelope, scope: Scope, id: Uuid, u: Upda
             None => None,
         };
         sqlx::query(
-            "UPDATE mcp_servers SET key_version = $2, wrapped_dek = $3, ciphertext = $4 WHERE id = $1",
+            "UPDATE mcp_servers SET key_version = $2, wrapped_dek = $3, ciphertext = $4, sign_in_offered = false
+             WHERE id = $1",
         )
         .bind(id)
         .bind(sealed.as_ref().map(|s| s.key_version as i32))
@@ -584,8 +764,9 @@ pub async fn update(tx: &mut Tx, env: &Envelope, scope: Scope, id: Uuid, u: Upda
     if u.token.is_some() || u.enabled.is_some() || u.env.is_some() || u.network.is_some() {
         audit(
             tx,
-            audit_entry(
+            audit_by(
                 scope,
+                actor,
                 "mcp.server.updated",
                 id,
                 serde_json::json!({
@@ -599,6 +780,67 @@ pub async fn update(tx: &mut Tx, env: &Envelope, scope: Scope, id: Uuid, u: Upda
         .await?;
     }
     get(tx, id).await
+}
+
+/// What a server said when it was checked.
+pub type Checked = Result<(ServerInfo, Vec<ToolInfo>), Failure>;
+
+/// Reaches what is at an address for the first time, or again: an MCP server, or an agent.
+pub async fn reach(agent: bool, target: Target<'_>) -> Checked {
+    if agent {
+        a2a::check(target).await
+    } else {
+        client::check(target).await
+    }
+}
+
+/// Reaches a server that has an address, with its current sign-in. Also: whether it works without an
+/// account and offers a sign-in (see [`offer_sign_in`]).
+pub async fn check_address(
+    db: &Db,
+    env: &Envelope,
+    oauth: &bragnan_oauth::Clients,
+    scope: Scope,
+    server: &Server,
+    private_origins: &[String],
+) -> Result<(Checked, bool), Error> {
+    let url = server.url.as_deref().unwrap_or_default();
+    match bearer(db, env, oauth, scope, server.id).await {
+        Ok(token) => {
+            let target = Target {
+                url,
+                token: token.as_ref().map(|t| t.as_str()),
+                private_origins,
+                known: None,
+            };
+            let checked = reach(server.is_agent(), target).await;
+            let offered = !server.is_agent()
+                && token.is_none()
+                && checked.is_ok()
+                && bragnan_oauth::discovery::offered(oauth, url).await;
+            Ok((checked, offered))
+        }
+        // The OAuth connection was refused or removed: a new sign-in is needed.
+        Err(e) if e.kind == ErrorKind::Conflict || e.kind == ErrorKind::Unavailable => {
+            Ok((Err(Failure::Unauthorized), false))
+        }
+        Err(e) => Err(e),
+    }
+}
+
+/// Keeps whether a server used without an account offers a sign-in. One that has a token or a sign-in
+/// already offers none.
+pub async fn offer_sign_in(tx: &mut Tx, id: Uuid, offered: bool) -> Result<(), Error> {
+    sqlx::query(
+        "UPDATE mcp_servers SET sign_in_offered = $2 AND ciphertext IS NULL AND oauth_connection_id IS NULL
+         WHERE id = $1",
+    )
+    .bind(id)
+    .bind(offered)
+    .execute(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    Ok(())
 }
 
 /// Records a check. Tools that differ from the accepted ones wait for the person's review; until
@@ -637,7 +879,8 @@ pub async fn record_check(
             let changed = tools_hash(tools) != current;
             sqlx::query(
                 "UPDATE mcp_servers SET server_name = $2, server_version = $3, protocol_version = $4,
-                     pending_tools = $5, status = $6, checked_at = now(), updated_at = now() WHERE id = $1",
+                     pending_tools = $5, status = $6, checked_at = now(), updated_at = now(),
+                     tools = coalesce($7, tools) WHERE id = $1",
             )
             .bind(id)
             .bind(&info.name)
@@ -645,6 +888,8 @@ pub async fn record_check(
             .bind(&info.protocol_version)
             .bind(changed.then_some(Json(tools)))
             .bind(if changed { "review" } else { "ok" })
+            // The same ones, with what is kept of them besides (`says_destructive`).
+            .bind((!changed).then_some(Json(tools)))
             .execute(&mut **tx)
             .await
             .map_err(db_err)?;
@@ -690,7 +935,18 @@ pub async fn accept(tx: &mut Tx, scope: Scope, id: Uuid) -> Result<Server, Error
     get(tx, id).await
 }
 
-pub async fn delete(tx: &mut Tx, scope: Scope, id: Uuid) -> Result<(), Error> {
+/// Removes a server, or declines one the assistant proposed.
+pub async fn delete(tx: &mut Tx, scope: Scope, actor: &'static str, id: Uuid) -> Result<(), Error> {
+    // What was allowed for longer was about this server: another one may take its name (ADR-0225).
+    sqlx::query(
+        "UPDATE approval_grants g SET revoked_at = now() FROM mcp_servers s
+          WHERE s.id = $1 AND g.revoked_at IS NULL
+            AND (g.kind = 'service:' || s.id::text OR starts_with(g.kind, 'tool:mcp_' || s.slug || '_'))",
+    )
+    .bind(id)
+    .execute(&mut **tx)
+    .await
+    .map_err(db_err)?;
     let n = sqlx::query("DELETE FROM mcp_servers WHERE id = $1")
         .bind(id)
         .execute(&mut **tx)
@@ -702,7 +958,7 @@ pub async fn delete(tx: &mut Tx, scope: Scope, id: Uuid) -> Result<(), Error> {
     }
     audit(
         tx,
-        audit_entry(scope, "mcp.server.deleted", id, serde_json::json!({})),
+        audit_by(scope, actor, "mcp.server.deleted", id, serde_json::json!({})),
     )
     .await
 }

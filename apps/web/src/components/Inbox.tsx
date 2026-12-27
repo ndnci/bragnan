@@ -21,6 +21,7 @@ import {
   IconTrash,
   IconUsers,
   IconX,
+  IconSparkles,
 } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState, type ComponentType } from "react";
@@ -62,6 +63,7 @@ import { useRelativeTime } from "@/lib/time";
 import { useTimeZone, zonedParts, zonedToIso } from "@/lib/zoned";
 import { DateTimeField } from "./DateField";
 import { Select } from "./Select";
+import { WaitingReminder } from "./WaitingReminder";
 
 const THEME_ICONS: Record<Theme, ComponentType<{ size?: number; stroke?: number }>> = {
   approvals: IconShieldQuestion,
@@ -282,6 +284,7 @@ function SubjectView({ id, onBack, onLeave }: { id: string; onBack: () => void; 
   const markRead = useMarkRead();
   const remove = useDeleteNotification();
   const openAutomation = useUi((s) => s.openAutomation);
+  const go = useUi((s) => s.go);
   const subject = subjects.data?.find((s) => s.id === id);
   const name = subject ? subjectName(subject, (k) => t(`subjects.${k}`)) : "";
 
@@ -315,17 +318,29 @@ function SubjectView({ id, onBack, onLeave }: { id: string; onBack: () => void; 
       <div className="flex max-h-[460px] flex-col gap-3 overflow-y-auto p-3">
         {subject && <DeliveryChoice subject={subject} />}
         {subject?.automation_id && (
-          <Button
-            size="compact-xs"
-            variant="default"
-            className="self-start"
-            onClick={() => {
-              openAutomation(subject.automation_id!);
-              onLeave();
-            }}
-          >
-            {t("subjects.openAutomation")}
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            <Button
+              size="compact-xs"
+              variant="default"
+              onClick={() => {
+                openAutomation(subject.automation_id!);
+                onLeave();
+              }}
+            >
+              {t("subjects.openAutomation")}
+            </Button>
+            <Button
+              size="compact-xs"
+              variant="light"
+              leftSection={<IconSparkles size={14} aria-hidden="true" />}
+              onClick={() => {
+                go({ panel: "automations", automation: subject.automation_id!, ask: true });
+                onLeave();
+              }}
+            >
+              {t("subjects.askAutomation")}
+            </Button>
+          </div>
         )}
         {subject?.key === "reminders" && <ComingReminders />}
         {!inbox.data ? (
@@ -348,24 +363,27 @@ function SubjectView({ id, onBack, onLeave }: { id: string; onBack: () => void; 
                       aria-label={t("unread")}
                     />
                   )}
-                  <button
-                    type="button"
-                    className="min-w-0 flex-1 cursor-pointer text-start"
-                    onClick={() => {
-                      if (!n.read_at) markRead.mutate([n.id]);
-                      if (openSubject(about)) onLeave();
-                    }}
-                  >
-                    <span className="block text-[11px] text-muted">
-                      {kind} · {ago(n.created_at)}
-                    </span>
-                    <span className="block text-sm">{n.title}</span>
-                    {n.body && (
-                      <span className="block whitespace-pre-wrap break-words text-xs text-muted">
-                        {n.body}
+                  <div className="min-w-0 flex-1">
+                    <button
+                      type="button"
+                      className="w-full cursor-pointer text-start"
+                      onClick={() => {
+                        if (!n.read_at) markRead.mutate([n.id]);
+                        if (openSubject(about)) onLeave();
+                      }}
+                    >
+                      <span className="block text-[11px] text-muted">
+                        {kind} · {ago(n.created_at)}
                       </span>
-                    )}
-                  </button>
+                      <span className="block text-sm">{n.title}</span>
+                      {n.body && (
+                        <span className="block whitespace-pre-wrap break-words text-xs text-muted">
+                          {n.body}
+                        </span>
+                      )}
+                    </button>
+                    <WaitingReminder id={n.id} next={n.next_reminder_at} settled={n.settled} />
+                  </div>
                   <Tooltip label={t("delete")}>
                     <ActionIcon
                       size="sm"
@@ -586,7 +604,10 @@ function Approvals({ enabled }: { enabled: boolean }) {
       summary: a.summary,
       shown: a.shown,
       canRemember: a.can_remember,
+      service: a.service ?? null,
+      question: a.question ?? null,
       reason: a.reason ?? null,
+      reasonDetail: a.reason_detail ?? null,
       searchMissing: a.search_missing,
     };
     const batch = batches.get(a.batch_id);

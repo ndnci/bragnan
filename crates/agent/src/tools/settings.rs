@@ -106,12 +106,18 @@ impl Tool for FindSettings {
                 .map(|(fits, s)| (*fits, describe(s, now.value(s.id).as_ref())))
                 .collect();
             let mut names: Vec<&str> = catalog::CATALOG.iter().map(|s| s.id).collect();
+            let mut switches = false;
             if let Some(environment) = &self.instance {
                 let mut tx = ctx.db.scoped(ctx.scope).await?;
                 let has = bragnan_db::capabilities(&mut tx).await?;
                 tx.commit().await.map_err(db_err)?;
                 found.extend(instance_settings::describe(environment, &ctx, has, query).await?);
-                names.extend(instance_settings::names(has));
+                // One switch for each feature: a long list of its own, that `about_bragnan` tells better.
+                let (features, others): (Vec<_>, Vec<_>) = instance_settings::names(has)
+                    .into_iter()
+                    .partition(|id| id.starts_with("feature_"));
+                names.extend(others);
+                switches = !features.is_empty();
             }
             // The best first, whosever setting it is.
             found.sort_by_key(|(fits, _)| std::cmp::Reverse(*fits));
@@ -121,7 +127,10 @@ impl Tool for FindSettings {
             };
             let lines: Vec<&str> = found.iter().map(|(_, line)| line.as_str()).collect();
             let content = if lines.is_empty() {
-                let names = names.join(", ");
+                let mut names = names.join(", ");
+                if switches {
+                    names.push_str(", and the switch of each feature that about_bragnan lists");
+                }
                 if lookup::names_something(query) {
                     format!("No setting fits these words. {ENOUGH} All there are: {names}.")
                 } else {

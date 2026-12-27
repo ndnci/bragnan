@@ -68,6 +68,11 @@ pub fn router(state: AppState) -> Router {
         .route("/health", get(routes::health_center::report))
         .route("/admin/diagnostics", get(routes::health_center::diagnostics))
         .route("/admin/health/recheck", post(routes::health_center::recheck))
+        .route("/admin/health/checks/{id}", put(routes::health_center::accept))
+        .route(
+            "/health/own-access/close",
+            post(routes::health_center::close_idle_access),
+        )
         .route(
             "/admin/vault/rotate",
             post(routes::health_center::rotate_vault_keys),
@@ -111,6 +116,12 @@ pub fn router(state: AppState) -> Router {
         .route("/apps/{app_id}/rollback", post(routes::apps::rollback))
         .route("/apps/{app_id}/call", post(routes::apps::call))
         .route("/apps/{app_id}/page", get(routes::app_page::get))
+        .route(
+            "/apps/{app_id}/public",
+            put(routes::public_apps::put).delete(routes::public_apps::remove),
+        )
+        .route("/me/public-apps", get(routes::public_apps::list))
+        .route("/shared/app", post(routes::public_apps::open))
         .route("/apps/{app_id}/connections/{name}", put(routes::app_page::choose))
         .route(
             "/apps/{app_id}/live",
@@ -170,6 +181,17 @@ pub fn router(state: AppState) -> Router {
             axum::routing::patch(routes::calendar::update).delete(routes::calendar::delete),
         )
         .route("/calendar/accounts/{id}/sync", post(routes::calendar::sync_now))
+        .route("/contacts", get(routes::contacts::search))
+        .route(
+            "/contacts/accounts",
+            get(routes::contacts::accounts).post(routes::contacts::create),
+        )
+        .route("/contacts/accounts/oauth", post(routes::contacts::start_oauth))
+        .route(
+            "/contacts/accounts/{id}",
+            axum::routing::patch(routes::contacts::update).delete(routes::contacts::delete),
+        )
+        .route("/contacts/accounts/{id}/sync", post(routes::contacts::sync_now))
         .route(
             "/calendar/calendars/{id}",
             axum::routing::patch(routes::calendar::update_calendar),
@@ -189,6 +211,14 @@ pub fn router(state: AppState) -> Router {
         .route("/chats/codes", post(routes::chats::create_code))
         .route("/chats/destinations", post(routes::chats::create_destination))
         .route(
+            "/chats/groups/{id}",
+            axum::routing::patch(routes::chats::update_group).delete(routes::chats::delete_group),
+        )
+        .route(
+            "/chats/places/{id}",
+            axum::routing::patch(routes::chats::update_place),
+        )
+        .route(
             "/chats/{id}",
             axum::routing::patch(routes::chats::update).delete(routes::chats::delete),
         )
@@ -204,6 +234,7 @@ pub fn router(state: AppState) -> Router {
         )
         .route("/oauth/connections/{id}/check", post(routes::oauth::check))
         .route("/oauth/callback", get(routes::oauth::callback))
+        .route("/oauth/client.json", get(routes::oauth::client_document))
         // GitHub (ADR-0078).
         .route(
             "/admin/github",
@@ -246,6 +277,11 @@ pub fn router(state: AppState) -> Router {
         .route("/mcp/servers/{id}/sign-in", post(routes::mcp::sign_in_again))
         .route("/mcp/servers/{id}/check", post(routes::mcp::check))
         .route("/mcp/servers/{id}/accept", post(routes::mcp::accept))
+        .route("/mcp/servers/{id}/events", get(routes::mcp::events))
+        .route("/mcp/screens/{id}", get(routes::mcp_screens::get))
+        .route("/mcp/screens/{id}/page", get(routes::mcp_screens::page))
+        .route("/mcp/screens/{id}/call", post(routes::mcp_screens::call))
+        .route("/mcp/servers/{id}/approve", post(routes::mcp::approve))
         .route(
             "/mcp",
             post(routes::mcp::endpoint)
@@ -304,6 +340,8 @@ pub fn router(state: AppState) -> Router {
             get(routes::python_apps::status).put(routes::python_apps::set),
         )
         .route("/admin/updates/check", post(routes::updates::check_now))
+        .route("/admin/updates/history", get(routes::updates::history))
+        .route("/admin/updates/notes", post(routes::updates::notes))
         .route(
             "/admin/updates/checks",
             axum::routing::put(routes::updates::set_checks),
@@ -334,6 +372,7 @@ pub fn router(state: AppState) -> Router {
             post(routes::domains::serve_on_platform),
         )
         .route("/domains/allowed", get(routes::domains::allowed))
+        .route("/players", get(routes::players::list))
         .route("/admin/subscription", get(routes::hosting::get))
         .route("/admin/server", get(routes::server::get_server))
         .route("/admin/server/use", get(routes::work::get_use))
@@ -370,8 +409,13 @@ pub fn router(state: AppState) -> Router {
         .route("/auth/oidc", get(routes::oidc::status))
         .route("/auth/oidc/start", get(routes::oidc::start))
         .route("/auth/oidc/callback", get(routes::oidc::callback))
+        .route("/auth/saml/start", get(routes::company::start))
+        .route("/auth/saml/metadata", get(routes::company::metadata))
+        .route("/auth/saml/finish", get(routes::company::finish))
         .route("/me/identities", get(routes::oidc::list))
         .route("/me/identities/oidc", post(routes::oidc::link))
+        .route("/me/identities/saml", post(routes::company::link_saml))
+        .route("/me/identities/directory", post(routes::company::link_directory))
         .route("/me/identities/{id}", delete(routes::oidc::unlink))
         .route(
             "/me/pairings",
@@ -420,6 +464,12 @@ pub fn router(state: AppState) -> Router {
         .route(
             "/workspaces/{id}/knowledge/{source_id}",
             delete(routes::team::remove),
+        )
+        .route("/admin/directory", get(routes::company::get_directory))
+        .route("/admin/directory/groups", put(routes::company::put_groups))
+        .route(
+            "/admin/directory/key",
+            post(routes::company::create_key).delete(routes::company::revoke_key),
         )
         .route("/admin/users", get(routes::team::accounts))
         .route("/admin/users/{id}/deactivate", post(routes::team::deactivate))
@@ -539,10 +589,16 @@ pub fn router(state: AppState) -> Router {
             post(routes::runs::refile).get(routes::board::topic),
         )
         .route("/runs/{id}/seen", post(routes::board::seen))
+        .route("/runs/{id}/version", post(routes::runs::choose_version))
+        .route(
+            "/runs/{id}/compare",
+            get(routes::runs::compared).post(routes::runs::compare_models),
+        )
         .route("/runs/{id}/cancel", post(routes::runs::cancel))
         .route("/runs/{id}/slow", post(routes::work::report_slow))
         .route("/runs/{id}/pause", post(routes::runs::pause))
         .route("/runs/{id}/resume", post(routes::runs::resume))
+        .route("/runs/{id}/urgent", axum::routing::put(routes::runs::set_urgent))
         .route("/runs/{id}/retry", post(routes::runs::retry))
         .route("/runs/{id}/conclude", post(routes::runs::conclude))
         .route(
@@ -577,6 +633,14 @@ pub fn router(state: AppState) -> Router {
         .route("/admin/autonomy/mode", put(routes::autonomy::set_mode))
         .route("/admin/sandbox/sites", put(routes::sandbox::set_sites))
         .route("/admin/sandbox/browser/try", post(routes::sandbox::try_browser))
+        .route(
+            "/admin/sandbox/machines",
+            get(routes::sandbox_machines::list).post(routes::sandbox_machines::add),
+        )
+        .route(
+            "/admin/sandbox/machines/{name}",
+            delete(routes::sandbox_machines::remove),
+        )
         .route("/admin/kits", get(routes::kits::get_kits))
         .route(
             "/admin/kits/{id}",
@@ -715,6 +779,11 @@ pub fn router(state: AppState) -> Router {
                 .delete(routes::voice::forget_wake),
         )
         .route("/voice/speak", post(routes::voice::speak))
+        .route("/voice/interpret", post(routes::voice::interpret))
+        .route("/voice/talk", get(routes::talks::get).put(routes::talks::set))
+        .route("/voice/talks", post(routes::talks::begin))
+        .route("/voice/talks/{ticket}", get(routes::talks::hold))
+        .route("/calls/{id}", get(routes::calls::hold))
         .route("/voice/local", get(routes::voice::local))
         .route(
             "/voice/local/models/{id}",
@@ -772,6 +841,54 @@ pub fn router(state: AppState) -> Router {
             axum::routing::delete(routes::runs::delete_private_request),
         )
         .route("/conversations/{id}/messages", get(routes::runs::messages))
+        .route("/tables", get(routes::tables::list).post(routes::tables::create))
+        .route("/tables/search", get(routes::tables::search))
+        .route("/tables/pins", get(routes::tables::pins))
+        .route(
+            "/tables/imports/{id}",
+            get(routes::tables::get_import).delete(routes::tables::stop_import),
+        )
+        .route("/tables/imports/{id}/start", post(routes::tables::start_import))
+        .route("/tables/{id}/pin", axum::routing::put(routes::tables::pin))
+        .route(
+            "/tables/{id}",
+            get(routes::tables::get)
+                .patch(routes::tables::update)
+                .delete(routes::tables::delete),
+        )
+        .route("/tables/{id}/fields", post(routes::tables::add_field))
+        .route(
+            "/tables/{id}/fields/{field_id}",
+            axum::routing::patch(routes::tables::update_field).delete(routes::tables::delete_field),
+        )
+        .route("/tables/{id}/rows", post(routes::tables::save_rows))
+        .route("/tables/{id}/rows/find", post(routes::tables::find_rows))
+        .route("/tables/{id}/rows/delete", post(routes::tables::delete_rows))
+        .route("/tables/{id}/rows/{row_id}", get(routes::tables::get_row))
+        .route("/tables/{id}/summary", post(routes::tables::summary))
+        .route("/tables/{id}/export", post(routes::tables::export))
+        .route("/tables/{id}/views", post(routes::tables::create_view))
+        .route(
+            "/tables/{id}/views/{view_id}",
+            axum::routing::patch(routes::tables::update_view).delete(routes::tables::delete_view),
+        )
+        .route("/packs", get(routes::packs::list).post(routes::packs::add))
+        .route("/packs/read", post(routes::packs::read))
+        .route("/packs/parts", get(routes::packs::parts))
+        .route("/packs/make", post(routes::packs::make))
+        .route("/packs/{id}", axum::routing::delete(routes::packs::remove))
+        .route("/checks", get(routes::checks::list).post(routes::checks::add))
+        .route("/checks/try", post(routes::checks::attempt))
+        .route(
+            "/checks/{id}",
+            axum::routing::put(routes::checks::change).delete(routes::checks::delete),
+        )
+        .route("/checks/{id}/enabled", axum::routing::put(routes::checks::enable))
+        .route("/goals", get(routes::goals::list).post(routes::goals::create))
+        .route(
+            "/goals/{id}",
+            axum::routing::patch(routes::goals::change).delete(routes::goals::delete),
+        )
         .route(
             "/tasks",
             get(routes::tasks::list_tasks).post(routes::tasks::create_task),
@@ -784,6 +901,10 @@ pub fn router(state: AppState) -> Router {
                 .delete(routes::tasks::delete_task),
         )
         .route("/tasks/{id}/events", get(routes::tasks::task_events))
+        .route(
+            "/tasks/{id}/work",
+            post(routes::tasks::start_work).delete(routes::tasks::stop_work),
+        )
         .route("/tasks/{id}/dependencies", post(routes::tasks::add_dependency))
         .route(
             "/tasks/{id}/dependencies/{depends_on}",
@@ -839,6 +960,10 @@ pub fn router(state: AppState) -> Router {
         )
         .route("/notifications/test", post(routes::notifications::send_test))
         .route("/notifications/{id}", delete(routes::tasks::delete_notification))
+        .route(
+            "/notifications/{id}/reminders",
+            post(routes::tasks::remind_notification),
+        )
         .route("/subjects", get(routes::subjects::list))
         .route(
             "/subjects/{id}",
@@ -900,6 +1025,7 @@ pub fn router(state: AppState) -> Router {
             axum::routing::put(routes::automations::set_paused),
         )
         .route("/automations/{id}/run", post(routes::automations::run_now))
+        .route("/automations/{id}/ask", post(routes::automations::ask))
         .route(
             "/automations/{id}/script",
             get(routes::automations::script_versions),
@@ -911,6 +1037,14 @@ pub fn router(state: AppState) -> Router {
         .route(
             "/automations/{id}/script/{version_id}/reject",
             post(routes::automations::reject_script),
+        )
+        .route(
+            "/automations/{id}/proposals/{proposal_id}",
+            post(routes::automations::answer_proposal),
+        )
+        .route(
+            "/automations/{id}/script/always",
+            put(routes::automations::set_script_always),
         )
         .route(
             "/automations/{id}/schedule",
@@ -1101,6 +1235,18 @@ pub fn router(state: AppState) -> Router {
             "/memory/contexts/{id}/messages",
             get(routes::memory::context_messages),
         )
+        .route(
+            "/memory/folders",
+            get(routes::kept_folders::list).post(routes::kept_folders::add),
+        )
+        .route("/memory/folders/{id}", delete(routes::kept_folders::remove))
+        .route("/memory/folders/{id}/check", post(routes::kept_folders::check))
+        .route(
+            "/memory/tidy",
+            get(routes::memory_tidy::list).post(routes::memory_tidy::look),
+        )
+        .route("/memory/tidy/{id}", post(routes::memory_tidy::answer))
+        .route("/memory/tidy/{id}/undo", post(routes::memory_tidy::undo))
         .route("/memory/sources", get(routes::memory::list_sources))
         .route("/memory/sources/note", post(routes::memory::add_note))
         .route(
@@ -1181,6 +1327,12 @@ pub fn router(state: AppState) -> Router {
         .route("/memory/sources/upload", post(routes::memory::upload_source))
         .route("/workspaces/{id}/knowledge/upload", post(routes::team::upload))
         .route("/memory/import", post(routes::memory::import_memory))
+        .route("/contacts/file", post(routes::contacts::import))
+        // A file to make a table of.
+        .route(
+            "/tables/imports",
+            get(routes::tables::imports).post(routes::tables::receive_file),
+        )
         // An OpenAPI document given as a file can come with these.
         .route("/apis", get(routes::apis::list).post(routes::apis::create))
         .route(
@@ -1206,7 +1358,39 @@ pub fn router(state: AppState) -> Router {
             bragnan_github::webhook::MAX_BODY,
         ))
         .layer(RequestBodyLimitLayer::new(bragnan_github::webhook::MAX_BODY));
-    let large = large.merge(github_hooks);
+    // A company directory (ADR-0208): a group with all its people, and the signed answer of a sign-in.
+    let company = Router::new()
+        .route("/auth/saml/acs", post(routes::company::answer))
+        .route(
+            "/scim/v2/Users",
+            get(routes::scim::list_users).post(routes::scim::add_user),
+        )
+        .route(
+            "/scim/v2/Users/{id}",
+            get(routes::scim::get_user)
+                .put(routes::scim::replace_user)
+                .patch(routes::scim::patch_user)
+                .delete(routes::scim::remove_user),
+        )
+        .route(
+            "/scim/v2/Groups",
+            get(routes::scim::list_groups).post(routes::scim::add_group),
+        )
+        .route(
+            "/scim/v2/Groups/{id}",
+            get(routes::scim::get_group)
+                .put(routes::scim::replace_group)
+                .patch(routes::scim::patch_group)
+                .delete(routes::scim::remove_group),
+        )
+        .route(
+            "/scim/v2/ServiceProviderConfig",
+            get(routes::scim::service_provider),
+        )
+        .route("/scim/v2/ResourceTypes", get(routes::scim::resource_types))
+        .layer(axum::extract::DefaultBodyLimit::max(routes::company::MAX_BODY))
+        .layer(RequestBodyLimitLayer::new(routes::company::MAX_BODY));
+    let large = large.merge(github_hooks).merge(company);
     let api = api.merge(large).layer(TimeoutLayer::with_status_code(
         http::StatusCode::REQUEST_TIMEOUT,
         Duration::from_secs(60),
@@ -1275,6 +1459,7 @@ pub fn router(state: AppState) -> Router {
             post(routes::imports::remote_host_key),
         )
         .route("/imports/remote/{id}/fetch", post(routes::imports::fetch_remote))
+        .route("/imports/remote/{id}/start", post(routes::imports::start_remote))
         .route("/imports/{id}/digest/pause", post(routes::imports::pause_digest))
         .route(
             "/imports/{id}/digest/resume",

@@ -19,6 +19,7 @@ import { SectionTitle } from "./SectionsList";
 // Heavy modules are loaded only when their panel opens.
 const MemoryPanel = dynamic(() => import("./MemoryPanel"));
 const TasksPanel = dynamic(() => import("./TasksPanel"));
+const TablesPanel = dynamic(() => import("./TablesPanel"));
 const CalendarPanel = dynamic(() => import("./CalendarPanel"));
 const AutomationsPanel = dynamic(() => import("./AutomationsPanel"));
 const FilesPanel = dynamic(() => import("./FilesPanel"));
@@ -35,6 +36,7 @@ const SkillsPanel = dynamic(() => import("./SkillsPanel"));
 const implemented: Partial<Record<PanelId, React.ComponentType>> = {
   memory: MemoryPanel,
   tasks: TasksPanel,
+  tables: TablesPanel,
   calendar: CalendarPanel,
   automations: AutomationsPanel,
   files: FilesPanel,

@@ -53,8 +53,9 @@ pub fn pages_main(kind: &str, look: &str) -> ExitCode {
         Kind::Picture => match look {
             Look::Texts => Ok(Looked::Texts(vec![String::new()])),
             Look::Pages(_) => {
-                let made = bragnan_files::picture::fitted_from(&bytes, pages::SIDE, extract::MAX_INPUT_BYTES)
-                    .map_err(|e| ExtractError::Unreadable(e.message))?;
+                let (made, _) =
+                    bragnan_files::picture::fitted_from(&bytes, pages::SIDE, extract::MAX_INPUT_BYTES)
+                        .map_err(|e| ExtractError::Unreadable(e.message))?;
                 Ok(Looked::Pages(vec![Some(Drawn::new(
                     made.content_type,
                     &made.bytes,
@@ -99,6 +100,34 @@ fn confined<T: Serialize>(
     match serde_json::to_writer(std::io::stdout(), &work(kind, bytes)) {
         Ok(()) => ExitCode::SUCCESS,
         Err(_) => ExitCode::from(2),
+    }
+}
+
+pub use bragnan_agent::kept_folders::FOLDERS_KIND;
+
+/// Folders of drives kept in the memory (ADR-0190). `on`: the switch of the instance.
+pub struct Folders {
+    pub on: bool,
+    pub drives: std::sync::Arc<bragnan_drives::Service>,
+}
+
+impl Handler for Folders {
+    fn kind(&self) -> &'static str {
+        FOLDERS_KIND
+    }
+
+    fn handle(&self, _job: ClaimedJob, ctx: JobContext) -> HandlerFuture {
+        let drives = self.on.then(|| self.drives.clone());
+        Box::pin(async move {
+            let Some(drives) = drives else { return Ok(()) };
+            let read = bragnan_agent::kept_folders::sweep(ctx.db(), &drives)
+                .await
+                .map_err(|e| JobError::Retryable(e.to_string()))?;
+            if read > 0 {
+                tracing::info!(documents = read, "folders kept in the memory");
+            }
+            Ok(())
+        })
     }
 }
 

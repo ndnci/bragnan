@@ -13,7 +13,7 @@ use bragnan_core::access::Capability;
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_core::layouts;
 use bragnan_db::{Db, Scope, db_err};
-use bragnan_identity::preferences::{HEADER_ITEMS, HEADER_WORKSPACE, PreferencesUpdate, header_item};
+use bragnan_identity::preferences::{HEADER_ITEMS, HEADER_WORKSPACE, PreferencesUpdate, URGENT, header_item};
 use bragnan_identity::profile::{self, ProfileUpdate};
 use bragnan_identity::validate;
 use serde::Serialize;
@@ -95,6 +95,13 @@ pub const CATALOG: &[Setting] = &[
     setting("corrections_approvals", "agent", "corrections.approvals.label", "When the person approves the same tool each time, Bragnan proposes once to stop asking for it; it never stops by itself (needs corrections).", SCREEN),
     setting("corrections_notifications", "agent", "corrections.notifications.label", "When the person removes the messages of a kind without opening them, Bragnan proposes once to stop sending them by push, email and chat; it never stops by itself (needs corrections).", TOGGLE),
     setting("corrections_drafts", "agent", "corrections.drafts.label", "How the person rewrites an email draft before sending it teaches Bragnan how to write the next ones: it compares the draft with the sent email (needs corrections).", TOGGLE),
+    setting("corrections_limits", "agent", "corrections.limits.label", "When the same limit of the instance keeps stopping the person's requests, Bragnan proposes a better value once, or to ask an administrator for it; it never changes it by itself (needs corrections).", TOGGLE),
+    setting("requests_go_on", "agent", "goOnAlone.label", "How many times one request goes on by itself when it reaches a limit of the instance (steps, actions, tokens, time), instead of waiting for the person. Each time it may use as much again, so it can cost more; the budgets and the time the person gave still stop it. off: it waits for them each time.", Kind::Choice { values: &["off", "1", "2", "3", "5", "10"] }),
+    setting("tasks_alone", "agent", "tasksAlone.label", "Bragnan begins by itself the tasks the person leaves to it, one at a time. Off: they are only marked “For Bragnan”, and it does one when they ask.", TOGGLE),
+    setting("urgent", "agent", "urgent.setting.label", "Which of the person's other requests stop while one they marked as urgent works; they go on by themselves after it. all: every one of them. needed: as few as it takes for the urgent one to start at once. off: no request can be marked as urgent.", Kind::Choice { values: &URGENT }),
+    setting("requests_together", "agent", "together.setting.label", "The person's requests work together: you see the others, tell one what it needs, wait for the result of another and hand work over to a new one. Off, each request works alone.", TOGGLE),
+    setting("automation_care", "agent", "automationCare.label", "Bragnan looks after the person's automations: after a few runs it proposes a better request or a calmer schedule, and it writes a corrected version of a program that keeps failing. Nothing changes before they accept.", TOGGLE),
+    setting("memory_tidy", "agent", "memory.tidySetting.label", "What Bragnan does when it looks over the memory once a week: `propose`: the person answers each proposal; `apply`: memories that say the same are put together at once, and this can be undone; `off`: nothing. Nothing is ever forgotten without the person.", Kind::Choice { values: &bragnan_identity::preferences::MEMORY_TIDY }),
     setting("shortcuts", "general", "header.shortcuts", "Buttons in the bar at the top, between the search and the notifications, for rows of the avatar's menu. The person adds or removes one with the eye of its row in that menu, not on the Profile screen.", Kind::Shortcuts),
     setting("timezone", "general", "settings.timezone", "Time zone for dates, reminders and quiet hours.", Kind::TimeZone),
     // Voice.
@@ -102,6 +109,7 @@ pub const CATALOG: &[Setting] = &[
     setting("voice.conversation", "voice", "voice.conversation", "After an answer is read aloud, listen again (needs read_aloud).", TOGGLE),
     setting("voice.rate", "voice", "voice.rate", "Speaking rate of the voice.", Kind::Number { min: 0.5, max: 2.0, whole: false }),
     setting("voice.wake_phrase", "voice", "wake.title", "The phrase that wakes Bragnan by voice, without touching anything: the person chooses it by saying it, then turns listening on for each of their devices.", SCREEN),
+    setting("voice.talk", "voice", "talk.settings.title", "Talking in real time: the service, the model and the voice that hold the talk.", SCREEN),
     // Notifications.
     setting("notifications.push", "notifications", "notificationSettings.channels.push", "Push notifications on the person's browsers and phones.", TOGGLE),
     setting("notifications.email", "notifications", "notificationSettings.channels.email", "Notifications by email.", TOGGLE),
@@ -111,6 +119,9 @@ pub const CATALOG: &[Setting] = &[
     setting("notifications.digest", "notifications", "notificationSettings.digest.enable", "One email a day instead of one per notification.", TOGGLE),
     setting("notifications.digest_hour", "notifications", "notificationSettings.digest.hour", "Local hour of the daily digest email.", Kind::Number { min: 0.0, max: 23.0, whole: true }),
     setting("notifications.follow", "notifications", "notificationSettings.follow.enable", "Notifications are marked read by themselves once what they are about was decided or opened elsewhere.", TOGGLE),
+    setting("notifications.reminders", "notifications", "notificationSettings.reminders.enable", "What waits for a decision of the person (an approval, a request at its limit, a change you propose) is said again until they decide it, a few times, each one later than the one before.", TOGGLE),
+    setting("notifications.reminder_first", "notifications", "notificationSettings.reminders.first", "Minutes before the first of these reminders.", Kind::Choice { values: &["15", "30", "60", "120", "240"] }),
+    setting("notifications.reminder_count", "notifications", "notificationSettings.reminders.count", "How many times one thing that waits is said again, at most.", Kind::Number { min: 1.0, max: 4.0, whole: true }),
     // Browser.
     setting("browser.recording", "agent", "browserSettings.recording", "Keep a picture of each step Bragnan takes in its browser.", Kind::Choice { values: &["off", "captures"] }),
     setting("browser.retention_days", "agent", "browserSettings.days", "Days browser pictures are kept.", Kind::Number { min: 1.0, max: 365.0, whole: true }),
@@ -119,6 +130,8 @@ pub const CATALOG: &[Setting] = &[
     setting("avatar", "general", "avatar.title", "The person's photo, drawn avatar or initials.", SCREEN),
     setting("permissions", "permissions", "settings.tabs.permissions", "What Bragnan may do on its own, ask first or never do.", SCREEN),
     setting("kill_switch", "permissions", "settings.permissions.killTitle", "Stop Bragnan at once.", SCREEN),
+    setting("second_opinion", "permissions", "secondOpinion.label", "Before a weighty action that nobody is asked about, you check once more, apart from the conversation, that it fits what the person asked, and ask them if it does not. `free`: where you act without asking; `always`: also for what they allowed for good; `never`: no second look. What it finds is never overruled by you.", SCREEN),
+    setting("hide_personal", "models", "hidePersonal.label", "Take the person's data out of what is sent to every model that is not on their own network: email addresses, phone numbers, bank accounts, payment cards, their name and the words they list there. Each gets a stand-in, and the real value is back before anybody reads the answer. Pictures, recordings and what is searched by meaning are sent as they are. A service can also be set to it for everyone, on its card.", SCREEN),
     setting("two_step_sign_in", "security", "security.title", "A code after the password at sign-in.", SCREEN),
     setting("passkeys", "security", "passkeys.title", "Sign in with a fingerprint, face or device PIN.", SCREEN),
     setting("api_tokens", "security", "apiTokens.title", "Tokens that let a program use Bragnan as the person.", SCREEN),
@@ -128,10 +141,11 @@ pub const CATALOG: &[Setting] = &[
     setting("budgets", "budgets", "settings.budgets.title", "Spending limits and usage.", SCREEN),
     setting("email_accounts", "email", "settings.tabs.email", "Email accounts Bragnan reads and writes.", SCREEN),
     setting("calendar_accounts", "calendars", "settings.tabs.calendars", "Calendars connected to Bragnan, and which ones are shown.", SCREEN),
+    setting("contact_accounts", "contacts", "settings.tabs.contacts", "Address books connected to Bragnan (Google, Outlook, iCloud and other CardDAV servers, a vCard file), read only, and what is in them.", SCREEN),
     setting("own_addresses", "addresses", "settings.tabs.addresses", "The person's own addresses on this server's domain: main address, aliases, temporary addresses.", SCREEN),
-    setting("chat_apps", "chats", "settings.tabs.chats", "Telegram and WhatsApp chats linked to Bragnan.", SCREEN),
+    setting("chat_apps", "chats", "settings.tabs.chats", "Chats linked to Bragnan (Telegram, WhatsApp, Discord…), and the groups and topics where it answers: every message or only when mentioned, and which topic of the memory each one is about.", SCREEN),
     setting("workshop", "workshop", "settings.tabs.workshop", "The software Bragnan installed for the person, the space it takes, its snapshots, starting over.", SCREEN),
-    setting("mcp_servers", "mcp", "settings.tabs.mcp", "Other apps connected through MCP.", SCREEN),
+    setting("mcp_servers", "mcp", "settings.tabs.mcp", "Other apps connected through MCP. You propose one with connect_mcp_server, and can rename, turn off, check or remove one.", SCREEN),
     setting("api_connections", "apis", "settings.tabs.apis", "APIs Bragnan can call for the person (Notion, Linear, Stripe, any REST or GraphQL API), with their keys in the vault.", SCREEN),
     setting("ways_out", "waysOut", "settings.tabs.waysOut", "The address sites see instead of the server's, for sites that refuse it: the person's home connection, a VPN or a proxy; what goes through it and when.", SCREEN),
     setting("connected_accounts", "connections", "settings.tabs.connections", "Accounts connected with OAuth.", SCREEN),
@@ -262,6 +276,16 @@ impl Snapshot {
             "corrections_approvals" => json!(u.preferences.corrections_approvals),
             "corrections_notifications" => json!(u.preferences.corrections_notifications),
             "corrections_drafts" => json!(u.preferences.corrections_drafts),
+            "corrections_limits" => json!(u.preferences.corrections_limits),
+            "requests_go_on" => match u.preferences.go_on_alone {
+                0 => json!("off"),
+                n => json!(n.to_string()),
+            },
+            "tasks_alone" => json!(u.preferences.tasks_alone),
+            "urgent" => json!(u.preferences.urgent),
+            "requests_together" => json!(u.preferences.together),
+            "automation_care" => json!(u.preferences.automation_care),
+            "memory_tidy" => json!(u.preferences.memory_tidy),
             "shortcuts" if u.preferences.header.is_empty() => json!("none"),
             "shortcuts" => json!(u.preferences.header.join(", ")),
             "timezone" => json!(u.timezone),
@@ -279,6 +303,9 @@ impl Snapshot {
             "notifications.digest" => json!(n.digest_enabled),
             "notifications.digest_hour" => json!(n.digest_hour),
             "notifications.follow" => json!(n.follow),
+            "notifications.reminders" => json!(n.reminders),
+            "notifications.reminder_first" => json!(n.reminder_first_min.to_string()),
+            "notifications.reminder_count" => json!(n.reminder_count),
             "browser.recording" => json!(match self.browser.recording {
                 Recording::Off => "off",
                 Recording::Captures => "captures",
@@ -440,6 +467,13 @@ pub async fn change(db: &Db, scope: Scope, id: &str, value: &Value) -> Result<Ch
         | "corrections_tasks"
         | "corrections_notifications"
         | "corrections_drafts"
+        | "corrections_limits"
+        | "requests_go_on"
+        | "tasks_alone"
+        | "urgent"
+        | "requests_together"
+        | "automation_care"
+        | "memory_tidy"
         | "shortcuts"
         | "timezone" => {
             let mut u = ProfileUpdate::default();
@@ -469,6 +503,18 @@ pub async fn change(db: &Db, scope: Scope, id: &str, value: &Value) -> Result<Ch
                 "sphere" => {
                     u.preferences = Some(PreferencesUpdate {
                         sphere: Some(text),
+                        ..PreferencesUpdate::default()
+                    });
+                }
+                "urgent" => {
+                    u.preferences = Some(PreferencesUpdate {
+                        urgent: Some(text),
+                        ..PreferencesUpdate::default()
+                    });
+                }
+                "requests_together" => {
+                    u.preferences = Some(PreferencesUpdate {
+                        together: Some(on),
                         ..PreferencesUpdate::default()
                     });
                 }
@@ -505,6 +551,36 @@ pub async fn change(db: &Db, scope: Scope, id: &str, value: &Value) -> Result<Ch
                 "corrections_drafts" => {
                     u.preferences = Some(PreferencesUpdate {
                         corrections_drafts: Some(on),
+                        ..PreferencesUpdate::default()
+                    });
+                }
+                "corrections_limits" => {
+                    u.preferences = Some(PreferencesUpdate {
+                        corrections_limits: Some(on),
+                        ..PreferencesUpdate::default()
+                    });
+                }
+                "requests_go_on" => {
+                    u.preferences = Some(PreferencesUpdate {
+                        go_on_alone: Some(text.parse().unwrap_or(0)),
+                        ..PreferencesUpdate::default()
+                    });
+                }
+                "tasks_alone" => {
+                    u.preferences = Some(PreferencesUpdate {
+                        tasks_alone: Some(on),
+                        ..PreferencesUpdate::default()
+                    });
+                }
+                "automation_care" => {
+                    u.preferences = Some(PreferencesUpdate {
+                        automation_care: Some(on),
+                        ..PreferencesUpdate::default()
+                    });
+                }
+                "memory_tidy" => {
+                    u.preferences = Some(PreferencesUpdate {
+                        memory_tidy: Some(text),
                         ..PreferencesUpdate::default()
                     });
                 }
@@ -566,6 +642,11 @@ pub async fn change(db: &Db, scope: Scope, id: &str, value: &Value) -> Result<Ch
                 "notifications.digest" => s.digest_enabled = on,
                 "notifications.digest_hour" => s.digest_hour = number as i16,
                 "notifications.follow" => s.follow = on,
+                "notifications.reminders" => s.reminders = on,
+                "notifications.reminder_first" => {
+                    s.reminder_first_min = text.parse().map_err(|_| Error::field("value", "invalid"))?;
+                }
+                "notifications.reminder_count" => s.reminder_count = number as i16,
                 _ => {
                     let span = text.split_once('-').map(|(a, b)| (minutes(a), minutes(b)));
                     (s.quiet_start, s.quiet_end) = match span {

@@ -97,6 +97,7 @@ export function Select({
   onSearchChange,
   ...field
 }: SelectProps) {
+  const tf = useTranslations("errors.fields");
   const list = useList({ data, filter, creatable, actions, searchValue, onSearchChange });
   // The chosen option may leave the list, when the server answers another search.
   const [kept, setKept] = useState<Option | null>(null);
@@ -128,7 +129,8 @@ export function Select({
           type="button"
           pointer
           withAsterisk={required}
-          aria-required={required}
+          // A button has no `aria-required`: it is said in words.
+          aria-description={required ? tf("required") : undefined}
           leftSection={icon}
           leftSectionPointerEvents="none"
           rightSection={

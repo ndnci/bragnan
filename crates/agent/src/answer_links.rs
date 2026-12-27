@@ -15,7 +15,7 @@ use sqlx::{PgPool, types::Json};
 use time::{Duration, OffsetDateTime};
 use uuid::Uuid;
 
-use crate::{board::ASKED, runs};
+use crate::{board::ASKED, runs, versions};
 
 const TOKEN_PREFIX: &str = "bal_";
 /// The longest a link opens.
@@ -108,6 +108,8 @@ pub async fn create(
     if open >= MAX_LINKS {
         return Err(refused("too_many_links", "Stop a link you no longer need first."));
     }
+    // Of a message asked again in other words, the version this answer is in (ADR-0199).
+    let path = versions::path(tx, run.branch_id).await?;
     let mut exchanges: Vec<(Uuid, String, String)> = sqlx::query_as(sqlx::AssertSqlSafe(format!(
         "SELECT r.id, q.content, a.content
          FROM runs r
@@ -118,7 +120,10 @@ pub async fn create(
          WHERE r.user_id = app_user() AND r.status = 'succeeded' AND a.content <> ''
            AND (r.id = $1 OR ($2 AND {ASKED} AND c.private IS NULL AND NOT q.ephemeral
                 AND CASE WHEN $3::uuid IS NULL THEN r.conversation_id = $4 AND r.context_id IS NULL
-                         ELSE r.context_id = $3 END))
+                         ELSE r.context_id = $3 END
+                AND EXISTS (SELECT 1 FROM unnest($6::uuid[], $7::timestamptz[]) AS p(branch, until)
+                            WHERE p.branch = coalesce(r.branch_id, '00000000-0000-0000-0000-000000000000')
+                              AND (p.until IS NULL OR r.created_at < p.until))))
          ORDER BY r.created_at DESC, r.id DESC LIMIT $5"
     )))
     .bind(run.id)
@@ -126,6 +131,8 @@ pub async fn create(
     .bind(run.context_id)
     .bind(run.conversation_id)
     .bind(if new.whole { MAX_EXCHANGES } else { 1 })
+    .bind(path.branches)
+    .bind(path.until)
     .fetch_all(&mut **tx)
     .await
     .map_err(db_err)?;

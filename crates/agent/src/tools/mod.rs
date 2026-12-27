@@ -17,6 +17,7 @@ pub mod app_catalog;
 pub mod app_drafts;
 pub mod app_pages;
 pub mod apps;
+pub mod automation_changes;
 pub mod automation_scripts;
 pub mod automations;
 pub mod browser;
@@ -24,28 +25,39 @@ pub mod builtin;
 pub mod calendar;
 pub mod code;
 pub mod computer;
+pub mod contacts;
 pub mod credentials;
 pub mod documents;
 pub mod drives;
 pub mod features;
 pub mod files;
 pub mod github;
+pub mod goals;
 pub mod instance_settings;
 pub mod mail;
 pub mod mcp;
+pub mod mcp_servers;
 pub mod media;
 pub mod memory;
+pub mod my_browser;
+pub mod my_phone;
 pub mod needs;
+pub mod office;
+pub mod old_server;
+pub mod packs;
 pub mod papers;
+pub mod phone;
 pub mod propose;
 pub mod reminders;
 pub mod research;
 pub mod robots;
+pub mod service_events;
 pub mod settings;
 pub mod show;
 pub mod skill_catalog;
 pub mod skill_scripts;
 pub mod skills;
+pub mod tables;
 pub mod tasks;
 pub mod teaching;
 pub mod training;
@@ -250,6 +262,16 @@ pub enum ToolError {
     Missing(Missing),
     /// Something is full: the model is told what can be done, and the step shows it (ADR-0142).
     Full(String, Blocked),
+    /// The service asks the person something first: the call is made again with the answer (ADR-0164).
+    Asks(Box<ServerAsks>),
+}
+
+/// What a service asks during a call.
+#[derive(Debug, Clone, PartialEq)]
+pub struct ServerAsks {
+    pub asks: crate::asks::Asks,
+    /// The service's own, given back with the answer.
+    pub state: Option<String>,
 }
 
 impl ToolError {
@@ -258,6 +280,8 @@ impl ToolError {
         match self {
             Self::Invalid(m) | Self::Failed(m) | Self::Blocked(m, _) | Self::Full(m, _) => m,
             Self::Missing(m) => m.why(),
+            Self::Asks(a) if a.asks.phone.is_some() => "It asks you on your phone first.",
+            Self::Asks(_) => "The service asks you something first.",
         }
     }
 
@@ -274,6 +298,14 @@ impl ToolError {
         match self {
             Self::Invalid(m) | Self::Failed(m) | Self::Blocked(m, _) => m.clone(),
             Self::Missing(m) => m.told(),
+            Self::Asks(a) if a.asks.phone.is_some() => {
+                "Only the person can answer this, on their phone, and nobody can be asked from here.".into()
+            }
+            Self::Asks(_) => {
+                "The service asks the user something first, which cannot be answered from here. \
+                              Nothing was done."
+                    .into()
+            }
             Self::Full(m, b) => format!("{m} {}", b.told()),
         }
     }
@@ -296,10 +328,36 @@ impl From<Error> for ToolError {
     }
 }
 
+/// A service the person connected, for the card that asks about one of its tools (ADR-0225).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Service {
+    pub id: Uuid,
+    pub name: String,
+    /// The service itself says that this tool destroys something, or it is not known whether it does: "always,
+    /// everything of this service" does not cover it.
+    pub destroys: bool,
+}
+
 pub trait Tool: Send + Sync {
     fn def(&self) -> &ToolDef;
 
+    /// The service the person connected that this tool belongs to: they may allow its calls for longer, even those
+    /// that ask every time (ADR-0225). Default: none, a tool of Bragnan.
+    fn service(&self) -> Option<Service> {
+        None
+    }
+
     fn call(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>>;
+
+    /// The same call once the person answered what the service asked ([`ToolError::Asks`]).
+    fn call_answered(
+        &self,
+        ctx: ToolCtx,
+        args: Value,
+        _answers: bragnan_mcp::modern::Answers,
+    ) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {
+        self.call(ctx, args)
+    }
 
     /// After a crash during an External call: `Some(output)` if the effect is known to have
     /// happened (e.g. found by idempotency key), `None` if unknown. Default: unknown.
@@ -453,6 +511,8 @@ pub struct Registry {
     setup: crate::feature_requests::Setup,
     /// The addresses on private networks allowed for the APIs people connect (ADR-0089).
     apis_private: Arc<Vec<String>>,
+    /// What runs the checks people write (ADR-0212).
+    checks: Option<Arc<bragnan_apps::runtime::Runtime>>,
 }
 
 impl Registry {
@@ -461,7 +521,7 @@ impl Registry {
         if !valid_name(def.name) {
             return Err(format!("invalid tool name: {}", def.name));
         }
-        if ["policy", "permission", "approval", "grant", "halt"]
+        if ["policy", "permission", "approval", "grant", "halt", "own_check"]
             .iter()
             .any(|w| def.name.contains(w))
         {
@@ -513,10 +573,39 @@ impl Registry {
         r
     }
 
+    /// With what runs the checks people write (ADR-0212).
+    pub fn with_own_checks(mut self, runtime: Arc<bragnan_apps::runtime::Runtime>) -> Self {
+        self.checks = Some(runtime);
+        self
+    }
+
+    /// What runs them, unless the instance turned them off.
+    pub(crate) fn own_checks(&self) -> Option<&bragnan_apps::runtime::Runtime> {
+        self.checks
+            .as_deref()
+            .filter(|_| self.setup.switches.has(crate::own_checks::FEATURE))
+    }
+
+    /// What the switches of the instance say (ADR-0157).
+    pub(crate) fn switches(&self) -> &bragnan_core::features::On {
+        &self.setup.switches
+    }
+
     /// These tools alone: those of a request made for one thing, such as finding a past one (ADR-0119).
     pub fn only(&self, names: &[&str]) -> Self {
         let mut r = self.clone();
         r.tools.retain(|name, _| names.contains(name));
+        r
+    }
+
+    /// The tools that look at something without asking the person: those of an answer that is compared with others
+    /// (ADR-0200).
+    pub fn only_reading(&self) -> Self {
+        let mut r = self.clone();
+        r.tools.retain(|_, t| {
+            let def = t.def();
+            def.effect == Effect::Read && def.risk == Risk::Low
+        });
         r
     }
 
@@ -595,6 +684,16 @@ impl Registry {
         self
     }
 
+    /// Adds the tools for a person's old server (ADR-0181), offered in the conversation that moves them in only.
+    pub fn with_old_server(mut self, access: &crate::imports::remote::Access) -> Self {
+        for t in old_server::all(access) {
+            if let Err(e) = self.register(t) {
+                tracing::error!(error = %e, "tool of an old server rejected");
+            }
+        }
+        self
+    }
+
     /// Adds the calendar tools (ADR-0071), which need the instance's calendar settings.
     pub fn with_calendar(mut self, settings: bragnan_calendar::Settings) -> Self {
         for t in calendar::all(settings) {
@@ -617,12 +716,43 @@ impl Registry {
         self
     }
 
+    /// Adds the tool that says what can happen in the connected services (ADR-0166).
+    pub fn with_service_events(mut self, access: mcp::McpAccess) -> Self {
+        for t in service_events::all(access) {
+            if let Err(e) = self.register(t) {
+                tracing::error!(error = %e, "event tool rejected");
+            }
+        }
+        self
+    }
+
+    /// Adds the tools about the MCP servers people connect (ADR-0185). The tools of those servers are
+    /// added to each request by [`mcp::registry_for`].
+    pub fn with_mcp_servers(mut self, access: mcp::McpAccess) -> Self {
+        for t in mcp_servers::all(access) {
+            if let Err(e) = self.register(t) {
+                tracing::error!(error = %e, "MCP server tool rejected");
+            }
+        }
+        self
+    }
+
     pub(crate) fn apis_private(&self) -> &[String] {
         &self.apis_private
     }
 
     pub(crate) fn tunnels(&self) -> Option<&bragnan_ways_out::Tunnels> {
         self.tunnels.as_ref()
+    }
+
+    /// Adds the phone calls (ADR-0205), when the instance has a number that can call.
+    pub fn with_phone(mut self, twilio: Option<crate::calls::Twilio>) -> Self {
+        for t in twilio.into_iter().flat_map(phone::all) {
+            if let Err(e) = self.register(t) {
+                tracing::error!(error = %e, "phone tool rejected");
+            }
+        }
+        self
     }
 
     /// Adds the GitHub tools (ADR-0078). They work once an administrator set up the GitHub App and
@@ -823,14 +953,21 @@ impl Registry {
         self
     }
 
-    /// Adds the tool that writes text files in Files (ADR-0110).
+    /// Adds the tools that write in Files: text files (ADR-0110), and those of Office (ADR-0162).
     pub fn with_file_writing(
         mut self,
         stores: Arc<bragnan_files::Stores>,
         limits: bragnan_files::Limits,
     ) -> Self {
-        if let Err(e) = self.register(Arc::new(write_file::WriteFile { stores, limits })) {
-            tracing::error!(error = %e, "file tool rejected");
+        let text = write_file::WriteFile {
+            stores: stores.clone(),
+            limits,
+        };
+        let office = office::WriteOffice { stores, limits };
+        for t in [Arc::new(text) as Arc<dyn Tool>, Arc::new(office)] {
+            if let Err(e) = self.register(t) {
+                tracing::error!(error = %e, "file tool rejected");
+            }
         }
         self
     }
@@ -911,10 +1048,15 @@ impl Registry {
         for t in builtin::all()
             .into_iter()
             .chain(crate::requests::all())
+            .chain(crate::together::all())
             .chain(crate::erase::all())
             .chain(memory::all())
+            .chain(tables::all())
             .chain(tasks::all())
+            .chain(goals::all())
+            .chain(packs::all())
             .chain(automations::all())
+            .chain(automation_changes::all())
             .chain(reminders::all())
             .chain(credentials::all())
             .chain(virtual_cards::all())
@@ -922,6 +1064,7 @@ impl Registry {
             .chain(skills::all(Learning::Propose.into()))
             .chain(settings::all())
             .chain(show::all())
+            .chain(my_phone::all())
             .chain(views::all())
             .chain(research::all())
         {
@@ -992,10 +1135,15 @@ mod tests {
             r.defs().count(),
             builtin::all().len()
                 + crate::requests::all().len()
+                + crate::together::all().len()
                 + crate::erase::all().len()
                 + memory::all().len()
+                + tables::all().len()
                 + tasks::all().len()
+                + goals::all().len()
+                + packs::all().len()
                 + automations::all().len()
+                + automation_changes::all().len()
                 + reminders::all().len()
                 + credentials::all().len()
                 + virtual_cards::all().len()
@@ -1003,6 +1151,7 @@ mod tests {
                 + skills::all(Learning::Propose.into()).len()
                 + settings::all().len()
                 + show::all().len()
+                + my_phone::all().len()
                 + views::all().len()
                 + research::all().len()
         );
@@ -1037,7 +1186,7 @@ mod tests {
         assert!(outside.contains(&calendar::LIST.to_owned()), "{outside:?}");
         assert_eq!(
             outside.len(),
-            Registry::builtin().outside_content_tools().len() + 1
+            Registry::builtin().outside_content_tools().len() + 2
         );
     }
 
@@ -1140,7 +1289,17 @@ mod tests {
             .with_mail(bragnan_mail::Settings::default())
             .with_sandbox(Some(client.with_internet(true)));
         let tools = r.outside_content_tools();
-        assert_eq!(tools.len(), 5, "{tools:?}");
+        let expected = [
+            "call_api",
+            "mail_read",
+            "mail_search",
+            // What a person sends from their phone: a contact or an event somebody else may have written.
+            "my_phone",
+            "read_automation",
+            "run_code_online",
+            "test_automation_script",
+        ];
+        assert_eq!(tools, expected);
         let has = |name: &str| tools.iter().any(|t| t == name);
         assert!(
             has(automation_scripts::TEST),
@@ -1148,6 +1307,10 @@ mod tests {
         );
         assert!(has(credentials::CALL_API) && has(code::RUN_ONLINE), "{tools:?}");
         assert!(has(mail::READ) && has(mail::SEARCH), "{tools:?}");
+        assert!(
+            has(automation_changes::READ_AUTOMATION),
+            "what a run answered or printed may come from a website: {tools:?}"
+        );
     }
 
     /// Without an embedder only shared words count: asking for an email must offer the email tools.

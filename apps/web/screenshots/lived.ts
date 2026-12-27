@@ -130,7 +130,9 @@ export function withInbox(
     arguments: { id: task(title) },
     status: "pending",
     can_remember: true,
+    service: null,
     batch_id: id(1),
+    reason_detail: null,
     search_missing: false,
     reason: null,
     site: null,
@@ -158,6 +160,8 @@ export function withInbox(
     group_key: null,
     priority: "normal",
     read_at: read ? ago(hours - 1) : null,
+    reminders: 0,
+    settled: false,
     created_at: ago(hours),
   });
   const [ofReminders, ofTasks] = [id(40), id(41)];

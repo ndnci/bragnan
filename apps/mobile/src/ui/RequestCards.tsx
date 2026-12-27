@@ -19,7 +19,7 @@ import type { Schemas } from "@bragnan/sdk";
 import { stagesOf, type StageState } from "@bragnan/client/stages";
 import { subjectOf } from "@bragnan/client/tools";
 import { useCardsDown, useFoundRequests, usePutAway, type Opened } from "@/board";
-import { Button, Field, Note } from "./kit";
+import { Button, Field, Note, Notice } from "./kit";
 import { useForgetPrivate, type Private } from "./PrivateTalk";
 import { useStageWords } from "./run/stageWords";
 import { Sheet } from "./Sheet";
@@ -95,9 +95,9 @@ export function RequestPill({
           returnKeyType="search"
           onSubmitEditing={() => setAsked(words.trim())}
         />
-        {asked && found.isError && <Note tone="danger">{found.error.message}</Note>}
+        {asked && found.isError && <Notice tone="danger">{found.error.message}</Notice>}
         {asked && found.data?.length === 0 && <Note>{t("noneFound")}</Note>}
-        {away.isError && <Note tone="danger">{away.error.message}</Note>}
+        {away.isError && <Notice tone="danger">{away.error.message}</Notice>}
         <ScrollView style={styles.list} contentContainerStyle={styles.cards}>
           {asked
             ? found.data?.map((r) => (

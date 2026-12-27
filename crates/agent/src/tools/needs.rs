@@ -13,6 +13,7 @@ pub fn needs(tool: &str) -> &'static [Capability] {
     match tool {
         "remember"
         | "write_file"
+        | "write_office_file"
         | "forget_memory"
         | crate::erase::DELETE_REQUESTS
         | "rename_topic"
@@ -20,9 +21,13 @@ pub fn needs(tool: &str) -> &'static [Capability] {
         | "create_task"
         | "update_task"
         | "delete_task"
+        | "save_rows"
+        | "delete_rows"
+        | "change_table"
         | "create_reminder"
         | "cancel_reminder"
         | "save_skill"
+        | "add_pack"
         | "improve_skill"
         | "skill_catalog_install"
         | "app_catalog_install"
@@ -35,7 +40,9 @@ pub fn needs(tool: &str) -> &'static [Capability] {
         "app_from_answer" => &[Write],
         "app_page_connect" => &[Connect],
         "app_draft_publish" | "skill_publish" => &[Publish],
-        "create_automation" | "set_morning_brief" => &[Automations],
+        "create_automation" | "change_automation" | "set_morning_brief" | "take_task" | "set_goal"
+        | "change_goal" => &[Automations],
+        "list_service_events" => &[Automations, Connect],
         "research_mode" => &[DeepResearch],
         "create_automation_script" | "update_automation_script" | "test_automation_script" => {
             &[Automations, Code]
@@ -47,14 +54,19 @@ pub fn needs(tool: &str) -> &'static [Capability] {
         // A model of one's own, on the account of the instance.
         "teach_model" => &[OwnModels],
         "card_issue" => &[Cards, Payments],
-        "call_api" => &[Connect],
+        "call_api" | super::phone::CALL => &[Connect],
+        // The person's old server, and what comes from it (ADR-0181).
+        "old_server_look" | "old_server_change" | "old_server_leave" => &[Connect],
+        "old_server_fetch" => &[Connect, Write],
+        "list_mcp_servers" | "connect_mcp_server" | "update_mcp_server" | "check_mcp_server"
+        | "remove_mcp_server" => &[Connect],
         // Reading a page without the browser is still reaching websites.
         "web_read" => &[Browser],
         "create_image" | "create_video" | "create_audio" => &[Media],
         _ => match tool.split_once('_').map(|(family, _)| family) {
             Some("browser") => &[Browser],
             Some("workshop") => &[Workshop],
-            Some("mail" | "drive" | "api" | "github" | "addresses" | "computer") => &[Connect],
+            Some("mail" | "drive" | "api" | "github" | "addresses" | "computer" | "my") => &[Connect],
             _ => &[],
         },
     }

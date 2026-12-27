@@ -1,0 +1,120 @@
+{
+  "everyday": {
+    "name": "Dagelijks leven",
+    "about": "Plan de dag en de maaltijden, houd de boodschappenlijst bij en mis nooit een verjaardag of een paspoort dat verloopt.",
+    "automations": {
+      "birthdays": {
+        "name": "Verjaardagen van de maand",
+        "request": "Kijk naar de mensen die ik ken en naar mijn agenda voor de verjaardagen van de komende vijf weken. Geef voor elke verjaardag de datum, de leeftijd als die bekend is, en twee cadeau-ideeën die passen bij wat je van de persoon weet. Als er geen zijn, zeg dan dat er niets nieuws is."
+      },
+      "papers": {
+        "name": "Papieren die verlopen",
+        "request": "Zoek in mijn herinneringen, mijn taken en mijn bestanden naar papieren, contracten en kaarten die in de komende zes maanden verlopen: identiteitspapieren, verzekeringen, abonnementen, voertuigkeuringen. Lijst ze op per datum met wat er voor elk moet gebeuren en hoe lang van tevoren. Als er geen zijn, zeg dan dat er niets nieuws is."
+      },
+      "week-ahead": {
+        "name": "De komende week",
+        "request": "Bereid mijn week voor: lees mijn agenda, mijn taken en mijn herinneringen voor de komende zeven dagen. Vertel wat elke dag brengt, wat conflicteert en wat ik moet voorbereiden, stel dan eenvoudige diners voor de week voor met één boodschappenlijst. Verander niets: stel voor, en ik zal antwoorden."
+      }
+    },
+    "instructions": {
+      "before-shops": "Als ik vraag wat ik moet koken, begin dan met wat ik zei dat ik thuis heb en wat de mensen aan mijn tafel niet eten.",
+      "short-lists": "Voor de dingen van het dagelijks leven, antwoord met een korte lijst die ik op mijn telefoon kan volgen."
+    }
+  },
+  "freelancer": {
+    "name": "Zelfstandige",
+    "about": "Volg klanten en onbeantwoorde e-mails, lees contracten, bereid vergaderingen voor en verzamel de uitgaven van de maand.",
+    "automations": {
+      "month-end": {
+        "name": "De maand die eindigt",
+        "request": "Bereid de rekeningen van vorige maand voor: vind de facturen en bonnen in mijn bestanden en e-mails, en maak een tabel met de datum, de leverancier of de klant, het bedrag, de belasting en het document. Zeg wat er ontbreekt of onduidelijk is. Stuur niets naar iemand."
+      },
+      "unanswered": {
+        "name": "Klanten die niet hebben geantwoord",
+        "request": "Doorzoek mijn e-mails en taken op klanten die mij langer dan een week een antwoord, een document of een betaling schuldig zijn. Zeg voor elke klant wat er wordt verwacht en sinds wanneer, en schrijf een korte en beleefde herinnering die ik kan lezen. Stuur zelf niets."
+      }
+    },
+    "connections": {
+      "clockify": "Om de tijd te weten die aan elke klant is besteed."
+    },
+    "instructions": {
+      "amounts": "Schrijf in mijn werk voor klanten altijd bedragen met hun valuta, en vermeld of de belasting is inbegrepen.",
+      "never-promise": "Als je namens mij een e-mail naar een klant schrijft, beloof dan nooit een prijs, een datum of een korting die ik je niet heb gegeven."
+    }
+  },
+  "job-search": {
+    "name": "Werk zoeken",
+    "about": "Vind vacatures, schrijf sollicitaties die bij elke vacature passen, bereid gesprekken voor en volg de stille sollicitaties op.",
+    "automations": {
+      "new-offers": {
+        "name": "Nieuwe vacatures",
+        "request": "Zoek op het web naar vacatures die de afgelopen dagen zijn gepubliceerd en die passen bij wat je weet van mijn zoektocht: beroep, plaats, contract, salaris. Geef voor elke vacature de titel, het bedrijf, de plaats, de link en waarom deze past. Laat de vacatures die je me al hebt laten zien weg. Als er geen zijn, zeg dan dat er niets nieuws is."
+      },
+      "silent-ones": {
+        "name": "Sollicitaties zonder antwoord",
+        "request": "Doorzoek mijn taken en e-mails op sollicitaties die meer dan een week geleden zijn verstuurd en geen antwoord hebben. Stel voor elke sollicitatie een kort vervolgbericht voor dat ik kan lezen. Stuur zelf niets. Als er geen zijn, zeg dan dat er niets nieuws is."
+      }
+    },
+    "instructions": {
+      "keep-track": "Als ik ergens solliciteer, stel dan een taak voor met het bedrijf, de functie, de datum en de dag om op te volgen.",
+      "true-facts": "Verzin in mijn sollicitaties nooit een diploma, ervaring of cijfer: vraag het me als er iets ontbreekt."
+    }
+  },
+  "student": {
+    "name": "Studie",
+    "about": "Begrijp een les, herhaal elke dag een beetje, controleer een bron en lever schone documenten in.",
+    "automations": {
+      "deadlines": {
+        "name": "Huiswerk en examens die komen",
+        "request": "Kijk in mijn agenda en taken naar huiswerk, examens en deadlines van de komende twee weken. Geef ze per datum en stel voor hoe het werk dag per dag kan worden verdeeld. Als er geen zijn, zeg dan dat er niets nieuws is."
+      },
+      "short-quiz": {
+        "name": "Vijf vragen om te herhalen",
+        "request": "Bereid een quiz voor van vijf korte vragen over wat ik de laatste tijd heb gestudeerd, met één vraag over iets ouder. Geef de antwoorden niet: wacht op de mijne, en verbeter ze dan. Als je niet weet wat ik studeer, vraag het me dan."
+      }
+    },
+    "instructions": {
+      "sources": "Geef voor mijn studie de bron van elk feit, en zeg het als je niet zeker bent.",
+      "steps-first": "Als ik om hulp vraag bij een oefening, leg dan de stappen uit en laat me het proberen voordat je het antwoord geeft."
+    }
+  },
+  "creator": {
+    "name": "Contentcreatie",
+    "about": "Vind ideeën, schrijf berichten in je eigen stem, volg je onderwerpen en maak de afbeeldingen.",
+    "automations": {
+      "three-ideas": {
+        "name": "Drie ideeën voor de week",
+        "request": "Stel drie ideeën voor berichten voor deze week voor, gebaseerd op mijn onderwerpen en wat er de laatste tijd op het web is gebeurd. Geef voor elk idee de invalshoek, een eerste zin, de beste dag om te publiceren en de bronnen. Publiceer niets."
+      },
+      "week-review": {
+        "name": "De week in terugblik",
+        "request": "Kijk naar wat ik deze week heb voorbereid of gepubliceerd in mijn bestanden, taken en onze gesprekken. Zeg in een paar regels wat er is gedaan, wat er is blijven liggen, en één ding om volgende week te proberen."
+      }
+    },
+    "instructions": {
+      "my-voice": "Als je een bericht voor mij schrijft, neem dan de toon aan van de teksten die ik heb geschreven, en vermijd woorden die klinken als een advertentie.",
+      "pictures-rights": "Als een afbeelding of citaat niet van mij is, zeg dan van wie het is en of ik het mag gebruiken."
+    }
+  },
+  "developer": {
+    "name": "Softwareontwikkeling",
+    "about": "Beoordeel code, schrijf duidelijke bugrapporten en release notes, en vind waar een probleem vandaan komt.",
+    "automations": {
+      "since-yesterday": {
+        "name": "Sinds gisteren in mijn repositories",
+        "request": "Kijk in mijn GitHub-repositories naar wat er sinds gisteren is veranderd: pull requests die op mij wachten, beoordelingen, nieuwe issues en controles die mislukken. Begin met wat iemand blokkeert. Als er niets is veranderd, zeg dan dat er niets nieuws is."
+      },
+      "week-notes": {
+        "name": "Notities van de week",
+        "request": "Schrijf op basis van de pull requests die deze week in mijn repositories zijn samengevoegd notities die een gebruiker kan begrijpen: wat is er nieuw, wat is er gerepareerd en wat ze moeten doen. Publiceer niets."
+      }
+    },
+    "connections": {
+      "linear": "Om de tickets te vinden en waar elk ticket op wacht."
+    },
+    "instructions": {
+      "say-untested": "Als je me code geeft die je niet hebt uitgevoerd, zeg dat dan.",
+      "small-changes": "Stel voor code de kleinste wijziging voor die het probleem oplost, en zeg wat het zou kunnen breken."
+    }
+  }
+}

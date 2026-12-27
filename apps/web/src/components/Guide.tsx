@@ -4,6 +4,7 @@ import { Button, CloseButton } from "@mantine/core";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { Notice } from "@/components/Notice";
 import { findPlace, follow, placeElement, useGuide, type GuideStep } from "@/lib/guide";
 
 /**
@@ -106,7 +107,11 @@ function Spotlight({ step, at, count }: { step: GuideStep; at: number; count: nu
         <p id="guide-text" className="m-0 mt-1.5 whitespace-pre-wrap text-[13px] leading-relaxed text-muted">
           {step.words ? t(`tour.${step.words}.body`) : step.text}
         </p>
-        {missing === place && <p className="m-0 mt-2 text-xs text-warn">{t("missing")}</p>}
+        {missing === place && (
+          <Notice tone="warn" role="status" className="mt-2">
+            {t("missing")}
+          </Notice>
+        )}
         <div className="mt-3.5 flex items-center justify-between gap-3">
           <span className="text-xs text-muted">
             {count > 1 ? t("progress", { at: at + 1, count }) : null}

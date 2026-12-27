@@ -4,93 +4,23 @@ import { ActionIcon, Tooltip } from "@mantine/core";
 import { useReducedMotion } from "@mantine/hooks";
 import {
   IconAlertTriangle,
-  IconApi,
-  IconApps,
   IconBrain,
-  IconBulb,
-  IconCalculator,
-  IconCalendar,
   IconCheck,
   IconChevronLeft,
   IconChevronRight,
   IconChevronsLeft,
   IconChevronsRight,
-  IconCode,
-  IconCoin,
-  IconDatabase,
-  IconDeviceDesktop,
-  IconFile,
-  IconFileText,
-  IconBrandGithub,
-  IconKey,
-  IconListCheck,
-  IconMail,
-  IconMapPin,
   IconMessage,
-  IconPencil,
-  IconPhoto,
-  IconPhotoSpark,
   IconPlayerPause,
   IconPlayerStop,
-  IconPuzzle,
-  IconRepeat,
-  IconScale,
-  IconSearch,
   IconSparkles,
-  IconTool,
-  IconUser,
-  IconUsers,
-  IconWorld,
   type Icon,
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { currentStage, type PlanIcon, type Stage, type StageState } from "@/lib/runSteps";
-import { useToolTitle, type ToolGroup } from "@/lib/tools";
-
-const PLAN: Record<PlanIcon, Icon> = {
-  search: IconSearch,
-  read: IconFileText,
-  write: IconPencil,
-  think: IconBulb,
-  compare: IconScale,
-  calculate: IconCalculator,
-  calendar: IconCalendar,
-  task: IconListCheck,
-  mail: IconMail,
-  message: IconMessage,
-  file: IconFile,
-  web: IconWorld,
-  code: IconCode,
-  person: IconUser,
-  place: IconMapPin,
-  money: IconCoin,
-  image: IconPhoto,
-  data: IconDatabase,
-  app: IconApps,
-  check: IconCheck,
-};
-
-const ACTIONS: Record<ToolGroup | "installed" | "helper", Icon> = {
-  general: IconSparkles,
-  memory: IconBrain,
-  tasks: IconListCheck,
-  calendar: IconCalendar,
-  mail: IconMail,
-  files: IconFile,
-  web: IconWorld,
-  creation: IconPhotoSpark,
-  automations: IconRepeat,
-  vault: IconKey,
-  code: IconCode,
-  github: IconBrandGithub,
-  computers: IconDeviceDesktop,
-  apps: IconApps,
-  apis: IconApi,
-  workshop: IconTool,
-  installed: IconPuzzle,
-  helper: IconUsers,
-};
+import { currentStage, type Stage, type StageState } from "@/lib/runSteps";
+import { useToolTitle } from "@/lib/tools";
+import { PLAN_ICONS, SUBJECT_ICONS } from "./stepIcons";
 
 const MARK: Partial<Record<StageState, Icon>> = {
   done: IconCheck,
@@ -114,7 +44,7 @@ export function useStageWords(): (stage: Stage) => { title: string; about: strin
         return {
           title: from.title,
           about: from.about,
-          icon: from.icon ? PLAN[from.icon] : IconSparkles,
+          icon: from.icon ? PLAN_ICONS[from.icon] : IconSparkles,
         };
       case "actions": {
         const { group, steps } = from;
@@ -122,7 +52,7 @@ export function useStageWords(): (stage: Stage) => { title: string; about: strin
         return {
           title: group === "helper" ? t("helper") : names.length === 1 ? names[0]! : groups(group),
           about: names.length > 1 ? names.join(", ") : null,
-          icon: ACTIONS[group],
+          icon: SUBJECT_ICONS[group],
         };
       }
     }

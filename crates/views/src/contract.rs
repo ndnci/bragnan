@@ -477,7 +477,7 @@ mod tests {
 
     #[test]
     fn every_example_fits_its_own_view() {
-        assert_eq!(names().count(), 28);
+        assert_eq!(names().count(), 29);
         for (name, about) in names() {
             assert!(!about.is_empty(), "{name}");
             let example = CONTRACT.views[name]["example"].to_string();
@@ -486,7 +486,7 @@ mod tests {
         }
         assert_eq!(help("teleport"), None);
         let index = index();
-        assert_eq!(index.lines().count(), 28);
+        assert_eq!(index.lines().count(), 29);
         assert!(
             index.contains("facts {items: [{label, value}], title?}: "),
             "{index}"

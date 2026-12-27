@@ -458,6 +458,11 @@ export const EFFECTS: Record<string, Effect> = {
     return kind === input.kind && (id ?? url ?? null) === (input.id ?? null);
   }),
   "POST /api/v1/subjects/{id}/read": read((n, { params }) => n.subject_id === params.id),
+  "POST /api/v1/notifications/{id}/reminders": (s, { params, input }) => {
+    const soon = new Date(Date.parse(s.now()) + 3_600_000).toISOString();
+    s.change(params.id!, { next_reminder_at: input.on === true ? soon : null });
+    return undefined;
+  },
   "DELETE /api/v1/notifications/{id}": (s, w) => {
     if (!s.drop(w.params.id!)) return REFUSED;
     countInbox(s);
@@ -526,6 +531,8 @@ export const EFFECTS: Record<string, Effect> = {
   "PUT /api/v1/admin/server/backups": settings("/admin/server", (b, { input }) => {
     b.backups = { ...(isItem(b.backups) ? b.backups : {}), ...input };
   }),
+  // It would be the work of a model.
+  "POST /api/v1/admin/updates/notes": () => REFUSED,
   "PUT /api/v1/admin/updates/checks": settings("/admin/updates", (b, { input }) => {
     b.checks_on = input.on === true;
   }),
@@ -707,6 +714,8 @@ export const EFFECTS: Record<string, Effect> = {
   })),
   "PUT /api/v1/automations/{id}/paused": (s, w) =>
     s.change(w.params.id!, { status: w.input.paused === true ? "paused" : "active" })[0] ?? REFUSED,
+  "PUT /api/v1/automations/{id}/script/always": (s, w) =>
+    s.change(w.params.id!, { script_always: w.input.always === true })[0] ?? REFUSED,
 
   // ── Calendar ───────────────────────────────────────────────────────────────
   "POST /api/v1/calendar/events": (s, w) => {

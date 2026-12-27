@@ -207,7 +207,7 @@ async fn telegram_codes_links_and_the_webhook_secret() {
 
     let (st, _, body) = call(&app, req("GET", "/api/v1/chats", &who, Value::Null)).await;
     assert_eq!(st, StatusCode::OK);
-    assert_eq!(json_of(&body), json!({ "links": [] }));
+    assert_eq!(json_of(&body), json!({ "links": [], "groups": [], "places": [] }));
     let (st, _, body) = call(&app, req("GET", "/api/v1/chats/channels", &who, Value::Null)).await;
     assert_eq!(st, StatusCode::OK);
     let channels = json_of(&body);
@@ -215,7 +215,8 @@ async fn telegram_codes_links_and_the_webhook_secret() {
         channels[0],
         json!({ "id": "telegram", "title": "Telegram", "configured": true, "two_way": true,
                 "confirmed": true, "address": "@nova_test_bot", "link": "/start {code}",
-                "stop": "/unlink", "window_hours": null, "setting": "telegram" })
+                "stop": "/unlink", "window_hours": null, "setting": "telegram",
+                "groups": true, "topics": channels[0]["topics"], "connect": "/here" })
     );
     assert_eq!(
         (
@@ -465,7 +466,7 @@ async fn text_messages_are_signed_by_twilio_and_answered_with_twiml() {
 async fn without_chat_apps_there_is_nothing_to_link() {
     let (app, who, _) = instance(false).await;
     let (_, _, body) = call(&app, req("GET", "/api/v1/chats", &who, Value::Null)).await;
-    assert_eq!(json_of(&body), json!({ "links": [] }));
+    assert_eq!(json_of(&body), json!({ "links": [], "groups": [], "places": [] }));
     let (_, _, body) = call(&app, req("GET", "/api/v1/chats/channels", &who, Value::Null)).await;
     let channels = json_of(&body);
     assert!(
@@ -591,4 +592,69 @@ async fn a_one_way_app_keeps_the_destination_people_give_sealed() {
     )
     .await;
     assert_eq!(st, StatusCode::NO_CONTENT);
+}
+
+/// What somebody writes in a topic of a Telegram group.
+fn in_topic(update_id: i64, words: &str) -> Value {
+    json!({ "update_id": update_id, "message": {
+        "message_id": update_id, "text": words, "message_thread_id": 7, "is_topic_message": true,
+        "chat": { "id": -1001, "type": "supergroup", "title": "Family", "is_forum": true },
+        "from": { "id": 777, "first_name": "Ada", "username": "ada" } } })
+}
+
+#[tokio::test]
+async fn a_group_is_connected_from_itself_and_set_from_the_app() {
+    let (app, who, _calls) = instance(true).await;
+    let c = code(&app, &who, "telegram").await;
+    let start = telegram_text(1, 777, &format!("/start {}", c["code"].as_str().unwrap()));
+    for update in [start, in_topic(2, "/here"), in_topic(3, "The trip to Rome")] {
+        let (st, _, _) = call(&app, telegram(update, Some(SECRET))).await;
+        assert_eq!(st, StatusCode::OK);
+    }
+    let chats = async || {
+        let (st, _, body) = call(&app, req("GET", "/api/v1/chats", &who, Value::Null)).await;
+        assert_eq!(st, StatusCode::OK);
+        json_of(&body)
+    };
+    let all = chats().await;
+    let group = &all["groups"][0];
+    assert_eq!(
+        (group["title"].as_str(), group["every_message"].as_bool()),
+        (Some("Family"), Some(true))
+    );
+    let topic = &all["places"][0];
+    assert_eq!(
+        (&topic["group_id"], &topic["topic"]),
+        (&group["id"], &json!(true))
+    );
+
+    // Only what mentions the assistant; the subject its topic is about.
+    let path = format!("/api/v1/chats/groups/{}", group["id"].as_str().unwrap());
+    let patch = req("PATCH", &path, &who, json!({ "every_message": false }));
+    let (st, _, body) = call(&app, patch).await;
+    assert_eq!(
+        (st, &json_of(&body)["every_message"]),
+        (StatusCode::OK, &json!(false))
+    );
+    let body = json!({ "title": "Rome" });
+    let (st, _, body) = call(&app, req("POST", "/api/v1/memory/contexts", &who, body)).await;
+    assert_eq!(st, StatusCode::CREATED, "{}", String::from_utf8_lossy(&body));
+    let subject = json_of(&body)["id"].clone();
+    let place = format!("/api/v1/chats/places/{}", topic["id"].as_str().unwrap());
+    let body = json!({ "context_id": subject });
+    let (st, _, _) = call(&app, req("PATCH", &place, &who, body)).await;
+    assert_eq!(st, StatusCode::NO_CONTENT);
+    assert_eq!(chats().await["places"][0]["context_id"], subject);
+    // A subject that is nobody's is refused, and so is the group of nobody.
+    let body = json!({ "context_id": uuid::Uuid::now_v7() });
+    let (st, _, _) = call(&app, req("PATCH", &place, &who, body)).await;
+    assert!(st.is_client_error(), "{st}");
+
+    let (st, _, _) = call(&app, req("DELETE", &path, &who, Value::Null)).await;
+    assert_eq!(st, StatusCode::NO_CONTENT);
+    let (st, _, _) = call(&app, req("DELETE", &path, &who, Value::Null)).await;
+    assert_eq!(st, StatusCode::NOT_FOUND);
+    let left = chats().await;
+    assert_eq!((&left["groups"], &left["places"]), (&json!([]), &json!([])));
+    assert_eq!(left["links"].as_array().unwrap().len(), 1);
 }

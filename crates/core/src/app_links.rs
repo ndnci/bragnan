@@ -12,6 +12,11 @@ pub fn task(id: Uuid) -> String {
     format!("/tasks/{id}")
 }
 
+/// A table.
+pub fn table(id: Uuid) -> String {
+    format!("/tables/{id}")
+}
+
 /// An automation.
 pub fn automation(id: Uuid) -> String {
     format!("/automations/{id}")
@@ -46,6 +51,9 @@ pub fn robot(id: Uuid) -> String {
 pub fn person(id: Uuid) -> String {
     format!("/memory/people/{id}")
 }
+
+/// The inbox.
+pub const INBOX: &str = "/inbox";
 
 /// A subject of the inbox (ADR-0068).
 pub fn inbox_subject(id: Uuid) -> String {
@@ -83,6 +91,7 @@ const SECTIONS: &[(&str, &str)] = &[
     ("notifications", "/account/notifications"),
     ("email", "/account/email"),
     ("calendars", "/account/calendars"),
+    ("contacts", "/account/contacts"),
     ("addresses", "/account/addresses"),
     ("chats", "/account/chats"),
     ("computers", "/account/computers"),
@@ -137,6 +146,9 @@ pub fn sections() -> impl Iterator<Item = (&'static str, &'static str)> {
     SECTIONS.iter().copied()
 }
 
+/// The goals the assistant keeps at (ADR-0193).
+pub const GOALS: &str = "/tasks/goals";
+
 /// The payments of the vault (ADR-0079).
 pub const PAYMENTS: &str = "/vault/payments";
 
@@ -168,6 +180,12 @@ pub fn known(link: &str) -> bool {
         same && pattern.iter().zip(&parts).all(|(want, part)| match *want {
             "{id}" => Uuid::parse_str(part).is_ok(),
             "{app}" => valid_app_id(part),
+            "{word}" => {
+                (1..=64).contains(&part.len())
+                    && part
+                        .bytes()
+                        .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-')
+            }
             "{date}" => part.len() == 10 && part.bytes().all(|b| b.is_ascii_digit() || b == b'-'),
             "{trail...}" => !part.is_empty(),
             want => want == *part,

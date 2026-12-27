@@ -8,6 +8,7 @@ import {
   IconPlus,
   IconSearch,
   IconSettings,
+  IconTargetArrow,
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
@@ -18,6 +19,7 @@ import { type RouteOf } from "@/lib/routes";
 import { SubmitButton } from "../Explain";
 import { Board } from "./tasks/Board";
 import { Calendar } from "./tasks/Calendar";
+import { Goals } from "./tasks/Goals";
 import { ListsManager } from "./tasks/ListsManager";
 import { Proposals } from "./tasks/Proposals";
 import { TaskEditor } from "./tasks/TaskEditor";
@@ -25,7 +27,7 @@ import { TaskRows } from "./tasks/TaskRows";
 import { useNotify, ListSkeleton } from "./ui";
 import { Select } from "../Select";
 
-type View = "list" | "board" | "calendar";
+type View = "list" | "board" | "calendar" | "goals";
 
 /** Tasks (T-001): inbox, lists and projects, list, board and calendar views, agent proposals. */
 export default function TasksPanel() {
@@ -39,7 +41,15 @@ export default function TasksPanel() {
   if (!selected && from !== at) setFrom(at);
   const { list, view = "list" } = selected ? from : at;
   const place = list ?? "all";
-  const show = (to: { list?: string; view?: View }) => go({ panel: "tasks", list, view, ...to });
+  const goals = view === "goals" && !selected;
+  // The goals are in no list.
+  const show = (to: { list?: string; view?: View }) =>
+    go({
+      panel: "tasks",
+      view,
+      ...to,
+      list: to.view === "goals" ? undefined : "list" in to ? to.list : list,
+    });
   const setSelected = (task: string | null) => go(task ? { panel: "tasks", task } : from);
   const [q, setQ] = useState("");
   const [showDone, setShowDone] = useState(false);
@@ -72,30 +82,34 @@ export default function TasksPanel() {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-end gap-3">
-        <Select
-          className="min-w-[180px]"
-          size="xs"
-          label={t("place")}
-          data={listOptions}
-          value={place}
-          allowDeselect={false}
-          actions={[
-            {
-              label: t("lists.manage"),
-              icon: <IconSettings size={14} aria-hidden="true" />,
-              run: () => setManaging(true),
-            },
-          ]}
-          onChange={(v) => show({ list: v && v !== "all" ? v : undefined })}
-        />
-        <TextInput
-          className="words"
-          size="xs"
-          label={t("search")}
-          leftSection={<IconSearch size={14} aria-hidden="true" />}
-          value={q}
-          onChange={(e) => setQ(e.currentTarget.value)}
-        />
+        {!goals && (
+          <>
+            <Select
+              className="min-w-[180px]"
+              size="xs"
+              label={t("place")}
+              data={listOptions}
+              value={place}
+              allowDeselect={false}
+              actions={[
+                {
+                  label: t("lists.manage"),
+                  icon: <IconSettings size={14} aria-hidden="true" />,
+                  run: () => setManaging(true),
+                },
+              ]}
+              onChange={(v) => show({ list: v && v !== "all" ? v : undefined })}
+            />
+            <TextInput
+              className="words"
+              size="xs"
+              label={t("search")}
+              leftSection={<IconSearch size={14} aria-hidden="true" />}
+              value={q}
+              onChange={(e) => setQ(e.currentTarget.value)}
+            />
+          </>
+        )}
         <SegmentedControl
           data-views
           size="xs"
@@ -130,31 +144,46 @@ export default function TasksPanel() {
                 </span>
               ),
             },
+            {
+              value: "goals",
+              label: (
+                <span className="inline-flex items-center gap-1">
+                  <IconTargetArrow size={14} aria-hidden="true" />
+                  {t("views.goals")}
+                </span>
+              ),
+            },
           ]}
         />
       </div>
 
-      <ListsManager opened={managing} onClose={() => setManaging(false)} />
-      <Proposals onOpen={setSelected} />
-      {selected && <TaskEditor id={selected} onClose={() => setSelected(null)} onOpen={setSelected} />}
-      <QuickAdd listId={currentList} />
-
-      {view === "calendar" ? (
-        <Calendar base={{ ...base, q: q.trim() || undefined }} onOpen={setSelected} />
-      ) : !tasks.data ? (
-        <ListSkeleton />
-      ) : view === "board" ? (
-        <Board tasks={tasks.data} onOpen={setSelected} />
+      {goals ? (
+        <Goals />
       ) : (
         <>
-          <TaskRows tasks={tasks.data} onOpen={setSelected} empty={q ? t("noResults") : t("empty")} />
-          <Switch
-            size="xs"
-            color="accent"
-            label={t("showDone")}
-            checked={showDone}
-            onChange={(e) => setShowDone(e.currentTarget.checked)}
-          />
+          <ListsManager opened={managing} onClose={() => setManaging(false)} />
+          <Proposals onOpen={setSelected} />
+          {selected && <TaskEditor id={selected} onClose={() => setSelected(null)} onOpen={setSelected} />}
+          <QuickAdd listId={currentList} />
+
+          {view === "calendar" ? (
+            <Calendar base={{ ...base, q: q.trim() || undefined }} onOpen={setSelected} />
+          ) : !tasks.data ? (
+            <ListSkeleton />
+          ) : view === "board" ? (
+            <Board tasks={tasks.data} onOpen={setSelected} />
+          ) : (
+            <>
+              <TaskRows tasks={tasks.data} onOpen={setSelected} empty={q ? t("noResults") : t("empty")} />
+              <Switch
+                size="xs"
+                color="accent"
+                label={t("showDone")}
+                checked={showDone}
+                onChange={(e) => setShowDone(e.currentTarget.checked)}
+              />
+            </>
+          )}
         </>
       )}
     </div>

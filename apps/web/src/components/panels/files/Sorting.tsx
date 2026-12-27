@@ -5,6 +5,7 @@ import { IconArrowBackUp, IconCheck, IconPlayerPlay, IconPlus, IconX } from "@ta
 import { useFormatter, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 import { confirmAction } from "@/components/Confirm";
+import { Notice } from "@/components/Notice";
 import {
   useDecideFileSorting,
   useDeleteFileRule,
@@ -296,7 +297,7 @@ function RuleForm({
       />
       <fieldset className="m-0 flex flex-col gap-3 border-0 p-0">
         <legend className="mb-1 p-0 text-sm font-medium">{t("fields.when")}</legend>
-        {errors.conditions && <p className="m-0 text-xs text-red-600">{errors.conditions}</p>}
+        {errors.conditions && <Notice role="alert">{errors.conditions}</Notice>}
         <div className="grid gap-3 sm:grid-cols-2">
           <TextInput
             label={t("fields.contains")}

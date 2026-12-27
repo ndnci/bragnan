@@ -105,5 +105,33 @@
   "reminders": {
     "library": "Kitabları kitabxanaya qaytar",
     "cake": "Samdan tortu soruş"
+  },
+  "tables": {
+    "quotes": "Ev üçün təkliflər",
+    "quotesAbout": "Kim nə təklif etdi və mən nə qərar verdim.",
+    "company": "Şirkət",
+    "state": "Haradadır",
+    "asked": "Soruldu",
+    "received": "Alındı",
+    "accepted": "Qəbul edildi",
+    "declined": "Rədd edildi",
+    "work": "İş",
+    "roof": "Dam",
+    "gutters": "Oluklar",
+    "terrace": "Teras",
+    "price": "Qiymət",
+    "deposit": "30% depozit",
+    "visit": "Ziyarət",
+    "insured": "Sığortalanmış",
+    "email": "E-poçt",
+    "waiting": "Cavab gözləyir",
+    "books": "Oxunacaq kitablar",
+    "title": "Başlıq",
+    "pages": "Səhifələr",
+    "read": "Oxundu",
+    "before": "Əvvəl oxunmalı",
+    "novel": "Dəniz kənarında qısa bir roman",
+    "essay": "Gəzinti haqqında esse",
+    "letters": "Noranın təklif etdiyi məktublar"
   }
 }

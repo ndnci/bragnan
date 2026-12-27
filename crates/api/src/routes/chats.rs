@@ -9,7 +9,8 @@ use axum::{
     http::{HeaderMap, Method, StatusCode, header},
     response::{IntoResponse, Response},
 };
-use bragnan_channels::{ALL, Channel, Hook, HookReply, Inbound, links};
+use bragnan_agent::chat_commands;
+use bragnan_channels::{ALL, Channel, Hook, HookReply, Inbound, links, places};
 use bragnan_core::{Error, ErrorKind};
 use bragnan_db::db_err;
 use serde::{Deserialize, Serialize};
@@ -54,6 +55,67 @@ fn dto(l: links::Link) -> ChatLinkDto {
 pub struct ChatsDto {
     /// The person's linked chats.
     pub links: Vec<ChatLinkDto>,
+    /// The groups where their assistant answers them.
+    pub groups: Vec<ChatGroupDto>,
+    /// The groups and topics they wrote in, each a conversation of its own, the last used first.
+    pub places: Vec<ChatPlaceDto>,
+}
+
+#[derive(Serialize, ToSchema)]
+#[schema(as = ChatGroup)]
+pub struct ChatGroupDto {
+    pub id: Uuid,
+    /// The chat it was connected from: unlinking that one disconnects it too.
+    pub link_id: Uuid,
+    pub channel: String,
+    /// Its name in the app; empty when the app does not give it.
+    pub title: String,
+    /// Everything the person writes there is answered; otherwise only what mentions the assistant.
+    pub every_message: bool,
+    #[serde(with = "time::serde::rfc3339")]
+    #[schema(value_type = String, format = DateTime)]
+    pub created_at: OffsetDateTime,
+}
+
+fn group_dto(g: places::Group) -> ChatGroupDto {
+    ChatGroupDto {
+        id: g.id,
+        link_id: g.link_id,
+        channel: g.channel.as_str().into(),
+        title: g.title,
+        every_message: g.every_message,
+        created_at: g.created_at,
+    }
+}
+
+#[derive(Serialize, ToSchema)]
+#[schema(as = ChatPlace)]
+pub struct ChatPlaceDto {
+    pub id: Uuid,
+    pub link_id: Uuid,
+    /// The group it is in; absent for a topic of the private chat.
+    pub group_id: Option<Uuid>,
+    /// A topic or thread, not the group outside of any.
+    pub topic: bool,
+    /// The name of the topic; empty when the app does not give it.
+    pub title: String,
+    /// The subject of the memory everything written there is about, when the person chose one.
+    pub context_id: Option<Uuid>,
+    #[serde(with = "time::serde::rfc3339")]
+    #[schema(value_type = String, format = DateTime)]
+    pub last_used_at: OffsetDateTime,
+}
+
+fn place_dto(p: places::Listed) -> ChatPlaceDto {
+    ChatPlaceDto {
+        id: p.id,
+        link_id: p.link_id,
+        group_id: p.group_id,
+        topic: p.topic.is_some(),
+        title: p.title,
+        context_id: p.context_id,
+        last_used_at: p.last_used_at,
+    }
 }
 
 #[utoipa::path(get, operation_id = "listChats", path = "/api/v1/chats", tag = "chats",
@@ -61,9 +123,13 @@ pub struct ChatsDto {
 pub async fn list(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResult<Json<ChatsDto>> {
     let mut tx = state.db.scoped(ctx.scope()).await?;
     let all = links::list(&mut tx).await?;
+    let groups = places::groups(&mut tx).await?;
+    let places = places::places(&mut tx).await?;
     tx.commit().await.map_err(db_err)?;
     Ok(Json(ChatsDto {
         links: all.into_iter().map(dto).collect(),
+        groups: groups.into_iter().map(group_dto).collect(),
+        places: places.into_iter().map(place_dto).collect(),
     }))
 }
 
@@ -90,6 +156,13 @@ pub struct ChatChannelDto {
     /// The service only lets the assistant answer within so many hours of the person's last
     /// message.
     pub window_hours: Option<i64>,
+    /// The assistant can be added to a group there, and answers in it.
+    pub groups: bool,
+    /// How the app calls what has a conversation of its own inside a chat (`topic`, `thread`, `channel`);
+    /// empty when it has none.
+    pub topics: String,
+    /// What to send in a group to connect it; empty where groups are not read.
+    pub connect: String,
     /// The setting of the instance that sets it up.
     pub setting: String,
 }
@@ -119,6 +192,13 @@ pub async fn channels(
             link: a.link.into(),
             stop: a.stop.into(),
             window_hours: a.window_hours,
+            groups: a.groups,
+            topics: a.topics.into(),
+            connect: if a.groups {
+                chat_commands::written_in_group(*c, chat_commands::Command::Here)
+            } else {
+                String::new()
+            },
             setting: a.setting.into(),
         });
     }
@@ -282,6 +362,68 @@ pub async fn delete(
     let link = links::delete(&mut tx, ctx.scope(), id).await?;
     tx.commit().await.map_err(db_err)?;
     bragnan_agent::chat::say_unlinked(&state.db, &state.chats, &link).await;
+    Ok(StatusCode::NO_CONTENT)
+}
+
+#[derive(Deserialize, ToSchema)]
+#[schema(as = ChatGroupUpdate)]
+pub struct ChatGroupPatch {
+    /// Everything the person writes there is answered; otherwise only what mentions the assistant.
+    pub every_message: bool,
+}
+
+/// Changes what the assistant answers in a group. A group is connected from itself, with the command of
+/// `GET /chats/channels`.
+#[utoipa::path(patch, operation_id = "updateChatGroup", path = "/api/v1/chats/groups/{id}", tag = "chats",
+    params(("id" = Uuid, Path)), request_body = ChatGroupPatch,
+    responses((status = 200, body = ChatGroupDto), (status = 404, body = Problem)))]
+pub async fn update_group(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Json(body): Json<ChatGroupPatch>,
+) -> ApiResult<Json<ChatGroupDto>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let group = places::set_group(&mut tx, id, body.every_message).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(group_dto(group)))
+}
+
+/// Disconnects a group: nothing is answered there any more. Its conversations stay in the app.
+#[utoipa::path(delete, operation_id = "deleteChatGroup", path = "/api/v1/chats/groups/{id}", tag = "chats",
+    params(("id" = Uuid, Path)), responses((status = 204), (status = 404, body = Problem)))]
+pub async fn delete_group(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<StatusCode> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    places::remove_group(&mut tx, ctx.scope(), id).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(StatusCode::NO_CONTENT)
+}
+
+#[derive(Deserialize, ToSchema)]
+#[schema(as = ChatPlaceUpdate)]
+pub struct ChatPlacePatch {
+    /// A subject of `GET /memory/contexts`; `null` lets the assistant find it for each request.
+    #[schema(required)]
+    pub context_id: Option<Uuid>,
+}
+
+/// Chooses the subject of the memory a group or a topic is about.
+#[utoipa::path(patch, operation_id = "updateChatPlace", path = "/api/v1/chats/places/{id}", tag = "chats",
+    params(("id" = Uuid, Path)), request_body = ChatPlacePatch,
+    responses((status = 204), (status = 404, body = Problem), (status = 422, body = Problem)))]
+pub async fn update_place(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Json(body): Json<ChatPlacePatch>,
+) -> ApiResult<StatusCode> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    places::set_subject(&mut tx, id, body.context_id).await?;
+    tx.commit().await.map_err(db_err)?;
     Ok(StatusCode::NO_CONTENT)
 }
 

@@ -13,11 +13,13 @@ use axum::{
     },
 };
 use bragnan_agent::{
+    compare,
     events::{self, RunEvent},
     hub::HubMessage,
     private::{self, Private},
     protocol::DELTA_EVENT,
     runs::{self, Conversation, Message, Run, StartRun},
+    versions,
 };
 use bragnan_core::Error;
 use bragnan_db::{Scope, db_err, sqlx};
@@ -92,6 +94,11 @@ pub struct CreateRunRequest {
     /// instance keeps people from choosing; a model that cannot follow answers all the same, and
     /// `thinking_unheard` names it.
     pub thinking: Option<ThinkingRequest>,
+    /// It cannot wait (ADR-0172): the person's other requests stop where they are, between two steps, and go
+    /// on by themselves once it is done. Which ones is the preference `urgent` of the person; refused with
+    /// `urgent_off` (field `urgent`) when they turned it off.
+    #[serde(default)]
+    pub urgent: bool,
     /// The most it may cost, its helpers included, in millionths of the instance currency unit
     /// (1 to 10^12). Reached, the request waits for the person (`stop_reason` `request_budget`).
     pub budget_micros: Option<i64>,
@@ -107,6 +114,15 @@ pub struct CreateRunRequest {
     /// part of it. Without effect on a private request or a deep research.
     #[serde(default)]
     pub introduction: bool,
+    /// An earlier message of the person, by its request, asked again with this text (ADR-0199). It opens another version
+    /// of the conversation: what was said before that message is known, what followed it is not, and the first version
+    /// stays. Its conversation, its topic and its limits are kept, and its files unless others are attached. `409`
+    /// while that request is not over.
+    pub edits: Option<Uuid>,
+    /// With `edits`: only what is said here goes with the message. Its earlier files, its deep research, its thinking,
+    /// its budget and its time are not taken again, for a client that showed them and let the person change them.
+    #[serde(default)]
+    pub as_sent: bool,
 }
 
 #[derive(Deserialize, ToSchema)]
@@ -164,8 +180,18 @@ pub struct RunDto {
     pub thinking: Option<String>,
     /// The model that could not be asked to.
     pub thinking_unheard: Option<String>,
-    /// How many times the person gave it the limits of the instance again.
+    /// The person's other requests give way to it.
+    pub urgent: bool,
+    /// It is paused, or about to be, to let an urgent request go first, and goes on by itself after it.
+    pub gives_way_to: Option<OtherRequestDto>,
+    /// It is paused until this request ends, whose result it needs, and goes on by itself then.
+    pub waits_for: Option<OtherRequestDto>,
+    /// The request that handed this one over: its words are the assistant's.
+    pub handed_by: Option<OtherRequestDto>,
+    /// How many times it was given the limits of the instance again.
     pub rounds: i16,
+    /// How many of those it went on by itself, as its person lets it (ADR-0223).
+    pub went_on: i16,
     /// The person asked for what it found so far: it writes its conclusion.
     pub conclude: bool,
     pub error_code: Option<String>,
@@ -192,6 +218,15 @@ pub struct RunDto {
     /// Those of them the person can still open, as they are shown with what was asked.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub files: Option<Vec<SentFileDto>>,
+}
+
+/// Another request of the person: the urgent one it lets go first, the one it waits for, or the one that
+/// handed it over.
+#[derive(Serialize, ToSchema)]
+pub struct OtherRequestDto {
+    pub id: Uuid,
+    /// Its title or what it was asked, shortened; nothing when it is private or deleted.
+    pub request: Option<String>,
 }
 
 /// A file sent with a request.
@@ -246,7 +281,21 @@ impl From<Run> for RunDto {
             research_reason: r.research_reason,
             thinking: r.thinking,
             thinking_unheard: r.thinking_unheard,
+            urgent: r.urgent,
+            gives_way_to: r.gives_way_to.map(|id| OtherRequestDto {
+                id,
+                request: r.gives_way_to_request,
+            }),
+            waits_for: r.waits_for.map(|id| OtherRequestDto {
+                id,
+                request: r.waits_for_request,
+            }),
+            handed_by: r.handed_by.map(|id| OtherRequestDto {
+                id,
+                request: r.handed_by_request,
+            }),
             rounds: r.rounds,
+            went_on: r.went_on,
             conclude: r.conclude,
             error_code: r.error_code,
             error_message: r.error_message,
@@ -360,6 +409,9 @@ pub async fn create(
     Authed(ctx): Authed,
     Json(req): Json<CreateRunRequest>,
 ) -> ApiResult<(StatusCode, Json<CreatedRun>)> {
+    if req.edits.is_some() && !state.cfg.features.has(versions::FEATURE) {
+        return Err(Error::field("edits", "feature_off").into());
+    }
     if req.thinking.is_some() && !state.cfg.thinking_choice {
         return Err(Error::field("thinking", "thinking_off").into());
     }
@@ -373,18 +425,29 @@ pub async fn create(
             new_topic: req.new_topic,
             context_id: req.context_id,
             automation: None,
+            task: None,
+            goal: None,
             attachments: req.attachments,
             shows_guides: req.shows_guides,
             model: req.model.map(|m| (m.provider_id, m.model)),
             workspace_id: req.workspace_id,
             research: req.research,
             thinking: req.thinking.map(Into::into),
+            urgent: req.urgent,
+            handed: None,
             budget_micros: req.budget_micros,
             time_limit_min: req.time_limit_min,
             private: req.private,
             finding: false,
             arranging: None,
+            notes: None,
             introduction: req.introduction,
+            edits: req.edits,
+            as_sent: req.as_sent,
+            compared: false,
+            interprets: None,
+            moving: None,
+            about_automation: None,
         },
     )
     .await?;
@@ -515,6 +578,27 @@ pub async fn resume(
     Path(id): Path<Uuid>,
 ) -> ApiResult<Json<RunDto>> {
     Ok(Json(runs::resume(&state.db, ctx.scope(), id).await?.into()))
+}
+
+#[derive(Deserialize, ToSchema)]
+pub struct UrgentRequest {
+    pub urgent: bool,
+}
+
+/// Marks a request in progress as urgent, or not any more: the person's other requests let it go first, or go
+/// on at once.
+#[utoipa::path(put, operation_id = "setRunUrgent", path = "/api/v1/runs/{id}/urgent", tag = "runs", params(("id" = Uuid, Path)),
+    request_body = UrgentRequest,
+    responses((status = 200, body = RunDto), (status = 404, body = Problem), (status = 409, body = Problem),
+              (status = 422, body = Problem)))]
+pub async fn set_urgent(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Json(req): Json<UrgentRequest>,
+) -> ApiResult<Json<RunDto>> {
+    let run = bragnan_agent::urgent::set(&state.db, ctx.scope(), id, req.urgent).await?;
+    Ok(Json(run.into()))
 }
 
 /// How a request that failed is tried again.
@@ -853,6 +937,101 @@ pub async fn recent(
                 created_at: rfc3339(r.created_at),
             })
             .collect(),
+    ))
+}
+
+/// The conversation goes on from this version of a message that was asked in several wordings (ADR-0199). `404` when it
+/// has only one.
+#[utoipa::path(post, operation_id = "chooseRunVersion", path = "/api/v1/runs/{id}/version", tag = "runs", params(("id" = Uuid, Path)),
+    responses((status = 204), (status = 404, body = Problem)))]
+pub async fn choose_version(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<StatusCode> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    versions::choose(&mut tx, id).await?;
+    tx.commit().await.map_err(bragnan_db::db_err)?;
+    Ok(StatusCode::NO_CONTENT)
+}
+
+/// Models to ask the same message to, at most three at once.
+#[derive(Deserialize, ToSchema)]
+pub struct CompareRequest {
+    pub models: Vec<ChosenModelRequest>,
+    /// The space the person works in, whose setting says which models may be chosen.
+    pub workspace_id: Option<Uuid>,
+}
+
+/// One answer to a message, among those of several models.
+#[derive(Serialize, ToSchema)]
+pub struct ComparedAnswer {
+    pub run_id: Uuid,
+    /// The model that answered, or that was asked.
+    pub model: Option<String>,
+    /// Where it was asked; none when the profile of the person chose.
+    pub provider_kind: Option<String>,
+    pub provider_label: Option<String>,
+    pub status: String,
+    pub tokens_in: i64,
+    pub tokens_out: i64,
+    /// In millionths of the instance currency unit.
+    pub spent_micros: i64,
+    pub worked_ms: i64,
+    /// Asked only to be compared, and not kept so far: the conversation does not go on from it.
+    pub waits: bool,
+}
+
+/// The answers of several models to the message of this request, in the same words, the first one first (ADR-0200).
+/// `POST /runs/{id}/version` keeps one.
+#[utoipa::path(get, operation_id = "listComparedAnswers", path = "/api/v1/runs/{id}/compare", tag = "runs", params(("id" = Uuid, Path)),
+    responses((status = 200, body = [ComparedAnswer]), (status = 404, body = Problem)))]
+pub async fn compared(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<Json<Vec<ComparedAnswer>>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let answers = compare::answers(&mut tx, id).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(
+        answers
+            .into_iter()
+            .map(|a| ComparedAnswer {
+                run_id: a.run_id,
+                model: a.model,
+                provider_kind: a.provider_kind,
+                provider_label: a.provider_label,
+                status: a.status,
+                tokens_in: a.tokens_in,
+                tokens_out: a.tokens_out,
+                spent_micros: a.spent_micros,
+                worked_ms: a.worked_ms,
+                waits: a.waits,
+            })
+            .collect(),
+    ))
+}
+
+/// Asks the message of this request to other models (ADR-0200). Their answers only read and search. `409` while the
+/// request is not over, or while others answer already.
+#[utoipa::path(post, operation_id = "compareModels", path = "/api/v1/runs/{id}/compare", tag = "runs", params(("id" = Uuid, Path)),
+    request_body = CompareRequest,
+    responses((status = 201, body = [RunDto]), (status = 404, body = Problem), (status = 409, body = Problem), (status = 422, body = Problem)))]
+pub async fn compare_models(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Json(req): Json<CompareRequest>,
+) -> ApiResult<(StatusCode, Json<Vec<RunDto>>)> {
+    if !state.cfg.features.has(compare::FEATURE) {
+        return Err(Error::field("models", "feature_off").into());
+    }
+    let models = req.models.into_iter().map(|m| (m.provider_id, m.model)).collect();
+    let started = compare::ask(&state.db, ctx.scope(), id, models, req.workspace_id).await?;
+    Ok((
+        StatusCode::CREATED,
+        Json(started.into_iter().map(Into::into).collect()),
     ))
 }
 

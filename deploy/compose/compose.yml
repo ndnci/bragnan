@@ -4,7 +4,8 @@
 # (`voice`, docs/operations/voice.md), the tunnels of the ways out (`tunnels`,
 # docs/guide/ways-out.md), the models that run on this server (`models`,
 # docs/operations/local-models.md), the antivirus (`antivirus`), Relaynest for addresses on the
-# instance's domain (`relaynest`, docs/operations/own-addresses.md) and the manager, which updates,
+# instance's domain (`relaynest`, docs/operations/own-addresses.md), a way in without an open port
+# (`way-in-tailscale`, `way-in-cloudflare`, docs/operations/way-in.md) and the manager, which updates,
 # backs up and turns these parts on from the interface (`manager`, docs/operations/manager.md).
 #
 # Layout of the deployment directory (the installer creates it):
@@ -13,6 +14,7 @@
 #   secrets/master.key                   32 random bytes, base64; owned by 10001:10001, mode 600
 #   manager/                             the manager's token, and what its last jobs said
 #   relaynest/                           Relaynest's own secrets and API token (owned by 1000)
+#   way-in/                              the sign-in to Tailscale, or the token of a Cloudflare tunnel
 #   secrets/*                            optional *_FILE secrets (SMTP password, OIDC client secret,
 #                                        Telegram and WhatsApp tokens, OAuth client secrets, the
 #                                        sandbox, voice, tunnels, models and manager tokens)
@@ -26,6 +28,8 @@ name: ${COMPOSE_PROJECT_NAME:-bragnan}
 x-server-env: &server-env
   BRAGNAN_MODE: production
   BRAGNAN_PUBLIC_URL: ${BRAGNAN_PUBLIC_URL:?set BRAGNAN_PUBLIC_URL in .env}
+  # Written by install.sh way-in (ADR-0210): tailscale, tailscale-public or cloudflare. Administration, Domains says it.
+  BRAGNAN_WAY_IN: ${BRAGNAN_WAY_IN:-}
   DATABASE_URL: postgres://bragnan_owner:${BRAGNAN_DB_OWNER_PASSWORD:?set in .env}@postgres:5432/bragnan
   BRAGNAN_MASTER_KEY_FILE: /run/secrets/bragnan/master.key
   BRAGNAN_STORAGE_DIR: /var/lib/bragnan
@@ -41,9 +45,41 @@ x-server-env: &server-env
   BRAGNAN_TOPICS: ${BRAGNAN_TOPICS:-}
   BRAGNAN_HOME_LAYOUT: ${BRAGNAN_HOME_LAYOUT:-}
   BRAGNAN_FEATURE_OPENAI_API: ${BRAGNAN_FEATURE_OPENAI_API:-}
+  BRAGNAN_FEATURE_SCIM: ${BRAGNAN_FEATURE_SCIM:-}
   BRAGNAN_FEATURE_ANSWER_LINKS: ${BRAGNAN_FEATURE_ANSWER_LINKS:-}
+  BRAGNAN_FEATURE_PUBLIC_APPS: ${BRAGNAN_FEATURE_PUBLIC_APPS:-}
   BRAGNAN_FEATURE_MORNING_BRIEF: ${BRAGNAN_FEATURE_MORNING_BRIEF:-}
   BRAGNAN_FEATURE_READ_SCANS: ${BRAGNAN_FEATURE_READ_SCANS:-}
+  BRAGNAN_FEATURE_KEPT_FOLDERS: ${BRAGNAN_FEATURE_KEPT_FOLDERS:-}
+  BRAGNAN_FEATURE_MEMORY_TIDY: ${BRAGNAN_FEATURE_MEMORY_TIDY:-}
+  BRAGNAN_FEATURE_CONTACTS: ${BRAGNAN_FEATURE_CONTACTS:-}
+  BRAGNAN_FEATURE_EDIT_MESSAGES: ${BRAGNAN_FEATURE_EDIT_MESSAGES:-}
+  BRAGNAN_FEATURE_COMPARE_MODELS: ${BRAGNAN_FEATURE_COMPARE_MODELS:-}
+  BRAGNAN_FEATURE_OFFICE_FILES: ${BRAGNAN_FEATURE_OFFICE_FILES:-}
+  BRAGNAN_FEATURE_OUTSIDE_MEDIA: ${BRAGNAN_FEATURE_OUTSIDE_MEDIA:-}
+  BRAGNAN_VIDEO_SITES: ${BRAGNAN_VIDEO_SITES:-}
+  BRAGNAN_FEATURE_IMPORT_ASSISTANT: ${BRAGNAN_FEATURE_IMPORT_ASSISTANT:-}
+  BRAGNAN_FEATURE_TABLES: ${BRAGNAN_FEATURE_TABLES:-}
+  BRAGNAN_FEATURE_TASKS_ALONE: ${BRAGNAN_FEATURE_TASKS_ALONE:-}
+  BRAGNAN_FEATURE_AUTOMATION_CARE: ${BRAGNAN_FEATURE_AUTOMATION_CARE:-}
+  BRAGNAN_FEATURE_GOALS: ${BRAGNAN_FEATURE_GOALS:-}
+  BRAGNAN_FEATURE_PACKS: ${BRAGNAN_FEATURE_PACKS:-}
+  BRAGNAN_FEATURE_DEMONSTRATIONS: ${BRAGNAN_FEATURE_DEMONSTRATIONS:-}
+  BRAGNAN_FEATURE_MCP_SCREENS: ${BRAGNAN_FEATURE_MCP_SCREENS:-}
+  BRAGNAN_FEATURE_INTERPRETER: ${BRAGNAN_FEATURE_INTERPRETER:-}
+  BRAGNAN_FEATURE_LIVE_TALK: ${BRAGNAN_FEATURE_LIVE_TALK:-}
+  BRAGNAN_FEATURE_TALK_SIGHT: ${BRAGNAN_FEATURE_TALK_SIGHT:-}
+  BRAGNAN_FEATURE_PHONE_CALLS: ${BRAGNAN_FEATURE_PHONE_CALLS:-}
+  BRAGNAN_FEATURE_RECORDINGS: ${BRAGNAN_FEATURE_RECORDINGS:-}
+  BRAGNAN_FEATURE_YOUR_BROWSER: ${BRAGNAN_FEATURE_YOUR_BROWSER:-}
+  BRAGNAN_FEATURE_CODING_AGENTS: ${BRAGNAN_FEATURE_CODING_AGENTS:-}
+  BRAGNAN_FEATURE_OUTSIDE_AGENTS: ${BRAGNAN_FEATURE_OUTSIDE_AGENTS:-}
+  BRAGNAN_FEATURE_YOUR_PHONE: ${BRAGNAN_FEATURE_YOUR_PHONE:-}
+  BRAGNAN_FEATURE_SECURITY_CHECK: ${BRAGNAN_FEATURE_SECURITY_CHECK:-}
+  BRAGNAN_FEATURE_SECOND_OPINION: ${BRAGNAN_FEATURE_SECOND_OPINION:-}
+  BRAGNAN_FEATURE_OWN_CHECKS: ${BRAGNAN_FEATURE_OWN_CHECKS:-}
+  BRAGNAN_FEATURE_TRAPS: ${BRAGNAN_FEATURE_TRAPS:-}
+  BRAGNAN_FEATURE_TRAP_READER: ${BRAGNAN_FEATURE_TRAP_READER:-}
   BRAGNAN_PRIVATE_HOURS: ${BRAGNAN_PRIVATE_HOURS:-}
   BRAGNAN_PRIVATE_LISTED: ${BRAGNAN_PRIVATE_LISTED:-}
   BRAGNAN_REQUEST_TURNS: ${BRAGNAN_REQUEST_TURNS:-}
@@ -51,6 +87,7 @@ x-server-env: &server-env
   BRAGNAN_REQUEST_KTOKENS: ${BRAGNAN_REQUEST_KTOKENS:-}
   BRAGNAN_REQUEST_HELPERS: ${BRAGNAN_REQUEST_HELPERS:-}
   BRAGNAN_THINKING_CHOICE: ${BRAGNAN_THINKING_CHOICE:-}
+  BRAGNAN_GO_ON_ALONE: ${BRAGNAN_GO_ON_ALONE:-}
   BRAGNAN_RESEARCH_BY_AGENT: ${BRAGNAN_RESEARCH_BY_AGENT:-}
   BRAGNAN_RESEARCH_TURNS: ${BRAGNAN_RESEARCH_TURNS:-}
   BRAGNAN_RESEARCH_ACTIONS: ${BRAGNAN_RESEARCH_ACTIONS:-}
@@ -70,11 +107,19 @@ x-server-env: &server-env
   BRAGNAN_TOGETHER_MONTHLY_USD: ${BRAGNAN_TOGETHER_MONTHLY_USD:-}
   BRAGNAN_TUNING_LOCALAI_URL: ${BRAGNAN_TUNING_LOCALAI_URL:-}
   BRAGNAN_TUNING_LOCALAI_KEY_FILE: ${BRAGNAN_TUNING_LOCALAI_KEY_FILE:-}
+  # Where what each request did is sent (ADR-0207); set in the app, Administration → Connected services.
+  BRAGNAN_TRACES: ${BRAGNAN_TRACES:-}
+  BRAGNAN_TRACES_URL: ${BRAGNAN_TRACES_URL:-}
+  BRAGNAN_TRACES_LANGFUSE_PROJECT: ${BRAGNAN_TRACES_LANGFUSE_PROJECT:-}
+  BRAGNAN_TRACES_LANGFUSE_KEY_FILE: ${BRAGNAN_TRACES_LANGFUSE_KEY_FILE:-}
+  BRAGNAN_TRACES_HEADER: ${BRAGNAN_TRACES_HEADER:-}
+  BRAGNAN_TRACES_HEADER_VALUE_FILE: ${BRAGNAN_TRACES_HEADER_VALUE_FILE:-}
   BRAGNAN_SEMANTIC_SCHOLAR_API_KEY_FILE: ${BRAGNAN_SEMANTIC_SCHOLAR_API_KEY_FILE:-}
   BRAGNAN_INSTALL_MODE: ${BRAGNAN_INSTALL_MODE:-}
   BRAGNAN_INSTALL_KITS: ${BRAGNAN_INSTALL_KITS:-}
   BRAGNAN_INSTALL_MEMORY_SEARCH: ${BRAGNAN_INSTALL_MEMORY_SEARCH:-}
   BRAGNAN_INSTALL_BROWSER: ${BRAGNAN_INSTALL_BROWSER:-}
+  BRAGNAN_INSTALL_HELPERS_BROWSER: ${BRAGNAN_INSTALL_HELPERS_BROWSER:-}
   BRAGNAN_INSTALL_LAYOUT: ${BRAGNAN_INSTALL_LAYOUT:-}
   BRAGNAN_INSTALL_FEATURES: ${BRAGNAN_INSTALL_FEATURES:-}
   # Update checks read the signed release list of whoever built these images. Another list needs
@@ -127,6 +172,7 @@ x-server-env: &server-env
   # Chat apps (docs/operations/chat-apps.md); file paths under /run/secrets/bragnan.
   BRAGNAN_TELEGRAM_BOT_TOKEN_FILE: ${BRAGNAN_TELEGRAM_BOT_TOKEN_FILE:-}
   BRAGNAN_TELEGRAM_WEBHOOK_SECRET_FILE: ${BRAGNAN_TELEGRAM_WEBHOOK_SECRET_FILE:-}
+  BRAGNAN_TELEGRAM_TOPICS: ${BRAGNAN_TELEGRAM_TOPICS:-}
   BRAGNAN_WHATSAPP_PHONE_NUMBER_ID: ${BRAGNAN_WHATSAPP_PHONE_NUMBER_ID:-}
   BRAGNAN_WHATSAPP_ACCESS_TOKEN_FILE: ${BRAGNAN_WHATSAPP_ACCESS_TOKEN_FILE:-}
   BRAGNAN_WHATSAPP_APP_SECRET_FILE: ${BRAGNAN_WHATSAPP_APP_SECRET_FILE:-}
@@ -198,6 +244,23 @@ x-server-env: &server-env
   BRAGNAN_OIDC_CLIENT_SECRET_FILE: ${BRAGNAN_OIDC_CLIENT_SECRET_FILE:-}
   BRAGNAN_OIDC_NAME: ${BRAGNAN_OIDC_NAME:-}
   BRAGNAN_OIDC_SCOPES: ${BRAGNAN_OIDC_SCOPES:-}
+  BRAGNAN_OIDC_GROUPS_CLAIM: ${BRAGNAN_OIDC_GROUPS_CLAIM:-}
+  # A company directory (docs/operations/company-directory.md); off without an address.
+  BRAGNAN_SAML_METADATA_URL: ${BRAGNAN_SAML_METADATA_URL:-}
+  BRAGNAN_SAML_METADATA_FILE: ${BRAGNAN_SAML_METADATA_FILE:-}
+  BRAGNAN_SAML_NAME: ${BRAGNAN_SAML_NAME:-}
+  BRAGNAN_SAML_LINK_BY_EMAIL: ${BRAGNAN_SAML_LINK_BY_EMAIL:-}
+  BRAGNAN_SAML_CREATE_ACCOUNTS: ${BRAGNAN_SAML_CREATE_ACCOUNTS:-}
+  BRAGNAN_LDAP_URL: ${BRAGNAN_LDAP_URL:-}
+  BRAGNAN_LDAP_ENCRYPTION: ${BRAGNAN_LDAP_ENCRYPTION:-}
+  BRAGNAN_LDAP_BASE_DN: ${BRAGNAN_LDAP_BASE_DN:-}
+  BRAGNAN_LDAP_BIND_DN: ${BRAGNAN_LDAP_BIND_DN:-}
+  BRAGNAN_LDAP_BIND_PASSWORD_FILE: ${BRAGNAN_LDAP_BIND_PASSWORD_FILE:-}
+  BRAGNAN_LDAP_FILTER: ${BRAGNAN_LDAP_FILTER:-}
+  BRAGNAN_LDAP_CA_CERTIFICATE_FILE: ${BRAGNAN_LDAP_CA_CERTIFICATE_FILE:-}
+  BRAGNAN_LDAP_NAME: ${BRAGNAN_LDAP_NAME:-}
+  BRAGNAN_LDAP_LINK_BY_EMAIL: ${BRAGNAN_LDAP_LINK_BY_EMAIL:-}
+  BRAGNAN_LDAP_CREATE_ACCOUNTS: ${BRAGNAN_LDAP_CREATE_ACCOUNTS:-}
   # Email sign-in with Google and Microsoft (docs/operations/oauth.md); off without a client ID.
   BRAGNAN_OAUTH_GOOGLE_CLIENT_ID: ${BRAGNAN_OAUTH_GOOGLE_CLIENT_ID:-}
   BRAGNAN_OAUTH_GOOGLE_CLIENT_SECRET_FILE: ${BRAGNAN_OAUTH_GOOGLE_CLIENT_SECRET_FILE:-}
@@ -239,9 +302,14 @@ x-server-env: &server-env
   BRAGNAN_SANDBOX_BROWSER: ${BRAGNAN_SANDBOX_BROWSER:-false}
   # Which browser (ADR-0153): auto, full, light, chrome, text or own. Set here, the app cannot change it.
   BRAGNAN_SANDBOX_BROWSER_ENGINE: ${BRAGNAN_SANDBOX_BROWSER_ENGINE:-}
+  # The one of the helpers of a big request (ADR-0161): text, light or same. Set here, the app cannot change it.
+  BRAGNAN_SANDBOX_HELPERS_BROWSER: ${BRAGNAN_SANDBOX_HELPERS_BROWSER:-}
   # With own, where that browser is (ADR-0154).
   BRAGNAN_SANDBOX_OWN_BROWSER: ${BRAGNAN_SANDBOX_OWN_BROWSER:-}
   BRAGNAN_SANDBOX_OWN_BROWSER_FILE: ${BRAGNAN_SANDBOX_OWN_BROWSER_FILE:-}
+  # Other machines that run programs and browsers (ADR-0209), by their codes. Set here, the app cannot change them.
+  BRAGNAN_SANDBOX_MACHINES: ${BRAGNAN_SANDBOX_MACHINES:-}
+  BRAGNAN_SANDBOX_MACHINES_FILE: ${BRAGNAN_SANDBOX_MACHINES_FILE:-}
   # Hide from sites that a program drives the browser (ADR-0155). Set here, the app cannot change it.
   BRAGNAN_SANDBOX_BROWSER_CAMOUFLAGE: ${BRAGNAN_SANDBOX_BROWSER_CAMOUFLAGE:-}
   # Let the assistant build apps in Rust (ADR-0032) until an administrator chooses; needs the
@@ -748,6 +816,55 @@ services:
       relaynest-api: { condition: service_healthy }
     networks: [relaynest, egress]
     mem_limit: 384m
+    pids_limit: 256
+
+  # A way in without an open port (ADR-0210), for a server behind a router: install.sh way-in turns one of these on.
+  # They call out, and people come back through that call, to the web app and nothing else: neither is on the internal
+  # network. Both stay up while Tailscale or Cloudflare do not answer; nothing else waits for them.
+  #
+  # Tailscale, in user space: no capability, no network device. install.sh signed it in and told it what to serve; its
+  # folder holds both, not the key. Signed out, it waits instead of leaving.
+  way-in-tailscale:
+    profiles: [way-in-tailscale]
+    image: tailscale/tailscale:v1.106.6@sha256:b6f00ab1c0a8423591e587847c58ac21f64c043fc644a161a7f85791dbd94f45
+    restart: unless-stopped
+    logging: *logging
+    <<: *hardening
+    user: "10001:10001"
+    entrypoint: ["tailscaled"]
+    command: ["--tun=userspace-networking", "--statedir=/state", "--socket=/tmp/tailscaled.sock"]
+    environment:
+      # Its logs stay here instead of going to Tailscale.
+      TS_NO_LOGS_NO_SUPPORT: "true"
+    volumes:
+      - ./way-in/tailscale:/state
+    depends_on: [web]
+    networks: [edge]
+    mem_limit: 256m
+    pids_limit: 256
+
+  # A tunnel of Cloudflare, with the token its dashboard gives; which address goes to http://web:3000 is set there. When
+  # Cloudflare does not take it, it tries again by itself, later and later. A token it cannot read makes it leave, and
+  # Docker starts it again at most once a minute: one light call, nothing left behind, and people at a distance have no
+  # other way to start it.
+  way-in-cloudflare:
+    profiles: [way-in-cloudflare]
+    image: cloudflare/cloudflared:2026.12.2@sha256:1984c699f48667554b8249e4f4953bf3d217ec20a9f6974a3770fb79712087e4
+    restart: unless-stopped
+    logging: *logging
+    <<: *hardening
+    user: "10001:10001"
+    command: ["tunnel", "run"]
+    environment:
+      TUNNEL_TOKEN_FILE: /run/way-in/token
+      TUNNEL_METRICS: 127.0.0.1:20241
+      TUNNEL_MANAGEMENT_DIAGNOSTICS: "false"
+      NO_AUTOUPDATE: "true"
+    volumes:
+      - ./way-in/cloudflare:/run/way-in:ro
+    depends_on: [web]
+    networks: [edge]
+    mem_limit: 256m
     pids_limit: 256
 
   caddy:

@@ -1,0 +1,120 @@
+{
+  "everyday": {
+    "name": "Gündəlik həyat",
+    "about": "Günü və yeməkləri planlaşdırın, alış-veriş siyahısını saxlayın, heç vaxt ad gününü və ya bitmə müddəti olan pasportu qaçırmayın.",
+    "automations": {
+      "birthdays": {
+        "name": "Ayın ad günləri",
+        "request": "Tanıdığım insanlara və təqvimimə baxaraq növbəti beş həftənin ad günlərini tapın. Hər biri üçün tarixi, məlum olduqda yaşını və şəxs haqqında bildiklərinizə uyğun iki hədiyyə ideyası verin. Heç biri yoxdursa, yeni bir şey olmadığını söyləyin."
+      },
+      "papers": {
+        "name": "Bitmə müddəti olan sənədlər",
+        "request": "Yaddaşımda, tapşırıqlarımda və fayllarımda növbəti altı ay ərzində bitəcək sənədləri, müqavilələri və kartları axtarın: şəxsiyyət vəsiqələri, sığorta, abunəliklər, nəqliyyat vasitəsi yoxlamaları. Onları tarixə görə sıralayın, hər biri üçün nə edilməli və nə qədər əvvəl olduğunu göstərin. Heç biri yoxdursa, yeni bir şey olmadığını söyləyin."
+      },
+      "week-ahead": {
+        "name": "Qarşıdakı həftə",
+        "request": "Həftəmi hazırlayın: növbəti yeddi gün üçün təqvimimə, tapşırıqlarıma və xatırlatmalarıma baxın. Hər günün nə olduğunu, nəyin ziddiyyət təşkil etdiyini və nəyi hazırlamaq lazım olduğunu söyləyin, sonra bir alış-veriş siyahısı ilə həftə üçün sadə şam yeməkləri təklif edin. Heç nəyi dəyişməyin: təklif edin, mən cavab verəcəm."
+      }
+    },
+    "instructions": {
+      "before-shops": "Nə bişirəcəyimi soruşduqda, evdə nə olduğunu dediklərimdən və süfrəmdəki insanların nə yemədiyindən başlayın.",
+      "short-lists": "Gündəlik işlər üçün telefonumda izləyə biləcəyim qısa siyahı ilə cavab verin."
+    }
+  },
+  "freelancer": {
+    "name": "Frilanser",
+    "about": "Müştəriləri və cavablandırılmamış e-poçtları izləyin, müqavilələri oxuyun, görüşləri hazırlayın və ayın xərclərini toplayın.",
+    "automations": {
+      "month-end": {
+        "name": "Bitən ay",
+        "request": "Keçən ayın hesablarını hazırlayın: fayllarımda və e-poçtlarımda faktura və qəbzləri tapın və tarix, təchizatçı və ya müştəri, məbləğ, vergi və sənədlə bir cədvəl hazırlayın. Nəyin çatışmadığını və ya aydın olmadığını söyləyin. Heç kimə heç nə göndərməyin."
+      },
+      "unanswered": {
+        "name": "Cavab verməyən müştərilər",
+        "request": "E-poçtlarımda və tapşırıqlarımda bir həftədən çoxdur mənə cavab, sənəd və ya ödəniş borcu olan müştəriləri axtarın. Hər biri üçün nə gözlənildiyini və nə vaxtdan bəri olduğunu söyləyin, oxuya biləcəyim qısa və nəzakətli bir xatırlatma yazın. Özünüz heç nə göndərməyin."
+      }
+    },
+    "connections": {
+      "clockify": "Hər müştəriyə sərf olunan vaxtı bilmək üçün."
+    },
+    "instructions": {
+      "amounts": "Müştərilər üçün işimdə həmişə məbləğləri valyutası ilə yazın və verginin daxil olub-olmadığını söyləyin.",
+      "never-promise": "Mənim üçün bir müştəriyə yazdıqda, mənim vermədiyim bir qiymət, tarix və ya endirim vəd etməyin."
+    }
+  },
+  "job-search": {
+    "name": "İş axtarışı",
+    "about": "Elanları tapın, hər birinə uyğun müraciətlər yazın, müsahibələrə hazırlaşın və cavab verməyənləri təqib edin.",
+    "automations": {
+      "new-offers": {
+        "name": "Yeni elanlar",
+        "request": "Son günlərdə dərc olunmuş, axtarışım haqqında bildiklərinizə uyğun iş elanlarını internetdə axtarın: peşə, yer, müqavilə növü, maaş. Hər biri üçün başlıq, şirkət, yer, link və niyə uyğun olduğunu verin. Artıq göstərdiklərinizi buraxın. Heç biri yoxdursa, yeni bir şey olmadığını söyləyin."
+      },
+      "silent-ones": {
+        "name": "Cavabsız müraciətlər",
+        "request": "Tapşırıqlarımda və e-poçtlarımda bir həftədən çox əvvəl göndərilmiş və cavabı olmayan müraciətləri axtarın. Hər biri üçün oxuya biləcəyim qısa bir təqib mesajı təklif edin. Özünüz heç nə göndərməyin. Heç biri yoxdursa, yeni bir şey olmadığını söyləyin."
+      }
+    },
+    "instructions": {
+      "keep-track": "Bir yerə müraciət etdikdə, şirkət, vəzifə, tarix və təqib günü ilə bir tapşırıq təklif edin.",
+      "true-facts": "Müraciətlərimdə heç vaxt dərəcə, təcrübə və ya rəqəm uydurmayın: nə isə çatışmırsa, məndən soruşun."
+    }
+  },
+  "student": {
+    "name": "Təhsil",
+    "about": "Dərsi anlayın, hər gün bir az təkrar edin, mənbəyi yoxlayın və təmiz sənədlər təqdim edin.",
+    "automations": {
+      "deadlines": {
+        "name": "Qarşıdakı ev tapşırıqları və imtahanlar",
+        "request": "Növbəti iki həftənin ev tapşırıqları, imtahanları və son tarixləri üçün təqvimimə və tapşırıqlarıma baxın. Onları tarixə görə verin və işi günbəgün necə bölüşdürməyi təklif edin. Heç biri yoxdursa, yeni bir şey olmadığını söyləyin."
+      },
+      "short-quiz": {
+        "name": "Təkrar üçün beş sual",
+        "request": "Son vaxtlar öyrəndiklərim haqqında beş qısa sualdan ibarət viktorina hazırlayın, bir sual köhnə mövzudan olsun. Cavabları verməyin: mənim cavablarımı gözləyin, sonra onları düzəldin. Nə öyrəndiyimi bilmirsinizsə, məndən soruşun."
+      }
+    },
+    "instructions": {
+      "sources": "Təhsilim üçün hər bir faktın mənbəyini verin və əmin olmadıqda deyin.",
+      "steps-first": "Bir tapşırıqda kömək istədikdə, addımları izah edin və cavabı verməzdən əvvəl mənim cəhd etməyimə icazə verin."
+    }
+  },
+  "creator": {
+    "name": "Məzmun yaradılması",
+    "about": "Fikirlər tapın, öz səsinizlə yazılar yazın, mövzularınızı izləyin və şəkillər çəkin.",
+    "automations": {
+      "three-ideas": {
+        "name": "Həftə üçün üç fikir",
+        "request": "Mövzularımdan və son vaxtlar internetdə baş verənlərdən bu həftə üçün üç yazı ideyası təklif edin. Hər biri üçün baxış bucağını, ilk cümləni, dərc etmək üçün ən yaxşı günü və mənbələri verin. Heç nə dərc etməyin."
+      },
+      "week-review": {
+        "name": "Həftənin icmalı",
+        "request": "Bu həftə fayllarımda, tapşırıqlarımda və söhbətlərimdə nə hazırladığıma və ya dərc etdiyimə bax. Bir neçə sətirdə nə edildiyini, nəyin kənara qoyulduğunu və növbəti həftə sınamaq üçün bir şeyi söylə."
+      }
+    },
+    "instructions": {
+      "my-voice": "Mənim üçün bir yazı yazdıqda, mənim yazdığım mətnlərin tonunu götür və reklam kimi səslənən sözlərdən qaç.",
+      "pictures-rights": "Bir şəkil və ya sitat mənim deyilsə, kimə məxsus olduğunu və istifadə edə biləcəyimi söylə."
+    }
+  },
+  "developer": {
+    "name": "Proqram təminatı inkişafı",
+    "about": "Kodu nəzərdən keçir, aydın səhv hesabatları və buraxılış qeydləri yaz və problemin haradan qaynaqlandığını tap.",
+    "automations": {
+      "since-yesterday": {
+        "name": "Dünəndən bəri depozitlərimdə",
+        "request": "GitHub depozitlərimə baxaraq dünəndən bəri nə dəyişdiyini tap: məni gözləyən pull requestlər, rəylər, yeni məsələlər və uğursuz yoxlamalar. Kimisə bloklayanla başla. Heç nə dəyişməyibsə, yeni bir şey olmadığını söylə."
+      },
+      "week-notes": {
+        "name": "Həftənin qeydləri",
+        "request": "Bu həftə depozitlərimdə birləşdirilmiş pull requestlərdən istifadəçinin başa düşə biləcəyi qeydlər yaz: nə yenidir, nə təmir olunub və nə etməlidirlər. Heç nə dərc etmə."
+      }
+    },
+    "connections": {
+      "linear": "Tapşırıqları və hər birinin nə gözlədiyini tapmaq üçün."
+    },
+    "instructions": {
+      "say-untested": "Mənə işlətmədiyin kodu verəndə bunu de.",
+      "small-changes": "Kod üçün problemi həll edən ən kiçik dəyişikliyi təklif et və bunun nəyi poza biləcəyini söylə."
+    }
+  }
+}

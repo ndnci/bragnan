@@ -23,6 +23,8 @@ export interface RequestOptions {
   research: boolean;
   /** How much it thinks before it answers; null: as its model usually does (ADR-0170). */
   thinking: Thinking | null;
+  /** It cannot wait: the person's other requests let it go first (ADR-0172). */
+  urgent: boolean;
   budgetMicros: number | null;
   minutes: number | null;
   /** What it may use of the person: what Bragnan knows of them, or nothing (ADR-0118). */
@@ -32,7 +34,26 @@ export interface RequestOptions {
 export const NO_OPTIONS: RequestOptions = {
   research: false,
   thinking: null,
+  urgent: false,
   budgetMicros: null,
   minutes: null,
   private: null,
 };
+
+/** Whether a request is given the same in both. */
+export const sameOptions = (a: RequestOptions, b: RequestOptions): boolean =>
+  (Object.keys(NO_OPTIONS) as (keyof RequestOptions)[]).every((k) => a[k] === b[k]);
+
+/** What a request was given, to show it again in the composer when its message is changed (ADR-0199). */
+export const optionsOf = (run: {
+  research?: string | null;
+  thinking?: string | null;
+  budget_micros?: number | null;
+  time_limit_min?: number | null;
+}): RequestOptions => ({
+  ...NO_OPTIONS,
+  research: run.research === "person",
+  thinking: run.thinking === "quick" || run.thinking === "deep" ? run.thinking : null,
+  budgetMicros: run.budget_micros ?? null,
+  minutes: run.time_limit_min ?? null,
+});

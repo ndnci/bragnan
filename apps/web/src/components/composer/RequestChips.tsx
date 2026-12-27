@@ -1,12 +1,14 @@
 "use client";
 
 import { ActionIcon, Tooltip } from "@mantine/core";
-import { IconBulb, IconCoins, IconTelescope, IconX } from "@tabler/icons-react";
+import { IconBolt, IconBulb, IconCoins, IconTelescope, IconX } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import { formatMoney } from "@bragnan/client/money";
 import { formatMinutes, type RequestOptions } from "@bragnan/client/requestLimits";
 import type { ThinkingOff } from "@bragnan/client/thinking";
+import { urgentRule } from "@bragnan/client/urgent";
+import { useUrgentRule } from "@/lib/preferences";
 import { useCurrency } from "../run/RequestLimits";
 
 /** A chip of the composer: what the next request is given, what it means, and × to take it away. */
@@ -73,7 +75,8 @@ function Chip({
   );
 }
 
-/** Deep research, how much it thinks and the budget the next request goes with, near the composer (ADR-0098). */
+/** Whether it is urgent, deep research, how much it thinks and the budget the next request goes with, near the
+ *  composer (ADR-0098). */
 export function RequestChips({
   options,
   onChange,
@@ -92,6 +95,8 @@ export function RequestChips({
 }) {
   const t = useTranslations("requestLimits.chip");
   const tk = useTranslations("thinking");
+  const tu = useTranslations("urgent");
+  const [rule] = useUrgentRule();
   const format = useFormatter();
   const currency = useCurrency();
   const amount =
@@ -107,6 +112,16 @@ export function RequestChips({
           : null;
   return (
     <>
+      {options.urgent && (
+        <Chip
+          testId="urgent-chip"
+          icon={<IconBolt size={14} aria-hidden="true" />}
+          label={tu("title")}
+          about={tu(`hint.${urgentRule(rule)}`)}
+          remove={tu("remove")}
+          onRemove={() => onChange({ ...options, urgent: false })}
+        />
+      )}
       {options.research && (
         <Chip
           testId="research-chip"

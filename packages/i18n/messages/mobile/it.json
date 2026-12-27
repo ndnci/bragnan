@@ -66,6 +66,7 @@
     "scanAnother": "Un'altra pagina",
     "scanDone": "Fatto",
     "scanName": "Scansione {date}",
+    "sharedFailed": "Impossibile aprire ciò che hai condiviso.",
     "voiceMode": "Parla con Bragnan",
     "mic": "Detta",
     "voicePrivacy": "Il riconoscimento vocale di questo telefono può inviare ciò che dici ad Apple o a Google. Per tenere la tua voce a casa, scegli la voce della tua istanza nelle impostazioni.",
@@ -270,6 +271,15 @@
         "way_out": "La via d'uscita scelta per le API non ha lasciato passare nulla. Controllala o disattivala in Vie d'uscita.",
         "address_refused": "Questa API rifiuta l'indirizzo del server. Una via d'uscita può aiutare: scegline una per le API in Vie d'uscita."
       }
+    },
+    "media": {
+      "video": "Video su {name}",
+      "sound": "Per ascoltare su {name}",
+      "link": "Su {name}",
+      "play": "Riproduci qui",
+      "stop": "Chiudi il lettore",
+      "open": "Apri su {name}",
+      "before": "Non viene chiesto nulla a {name} finché non premi «{play}». Riceve quindi il tuo indirizzo e quello di questo Bragnan."
     }
   },
   "pick": {
@@ -297,6 +307,21 @@
     "refusedKey": "L'API ha rifiutato questa chiave.",
     "notReached": "Impossibile connettersi. Il sito spiega il motivo e ti permette di correggerlo."
   },
+  "mcp": {
+    "title": "Collegare gli strumenti di {name}?",
+    "address": "Indirizzo: {url}",
+    "outside": "Il tuo assistente ha appena letto qualcosa dall'esterno, come una pagina web. Assicurati che questo sia l'indirizzo del servizio stesso prima di collegarlo.",
+    "token": "Token di accesso",
+    "tokenKept": "Viene provato, poi conservato crittografato. L'assistente non lo vede mai.",
+    "connect": "Collega",
+    "decline": "Rifiuta",
+    "onSite": "Apri sul sito",
+    "connected": "{name} è collegato",
+    "declined": "Questo server è stato rifiutato o rimosso successivamente.",
+    "signIn": "Questo server ti chiede di accedere: collegalo sul sito, che si è appena aperto.",
+    "refusedToken": "Il server ha rifiutato questo token.",
+    "notReached": "Impossibile connetterlo. Il sito spiega il motivo."
+  },
   "approval": {
     "title": "Consentire: {title}?",
     "allow": "Consenti",
@@ -316,7 +341,10 @@
     "anyAddress": "Le altre scelte riguardano qualsiasi indirizzo, indipendentemente dal sito.",
     "sameAction": "Le altre scelte riguardano ogni volta che vuole farlo.",
     "oneByOne": "Uno per uno",
-    "denyAll": "Rifiuta questi"
+    "denyAll": "Rifiuta questi",
+    "everything": "Tutto con {service}",
+    "everythingAbout": "Ogni azione di {service}, anche una che non può essere annullata. «Sempre» lascia fuori quelle che dice distruggono qualcosa.",
+    "everythingDestroys": "Ogni azione di {service}. Non «sempre»: il servizio dice che questa distrugge qualcosa. Consentilo da solo, sopra."
   },
   "inbox": {
     "approvals": "In attesa della tua risposta",
@@ -349,6 +377,12 @@
       "silentInfo": "Restano solo in questa casella: nessuna notifica su questo telefono, nelle chat o per e-mail.",
       "earlier": "Un'ora prima",
       "later": "Un'ora dopo"
+    },
+    "again": {
+      "next": "Promemoria {when}",
+      "stop": "Smetti di ricordarmelo",
+      "stopped": "Niente più promemoria su questo.",
+      "start": "Ricordamelo di nuovo"
     }
   },
   "tasks": {
@@ -515,5 +549,27 @@
     "openSettings": "Apri le impostazioni di questo telefono",
     "old": "Ciò che mostra le pagine web su questo telefono è troppo vecchio per ascoltare una frase. Su Android, aggiorna «Android System WebView» nel Play Store; su un iPhone, aggiorna iOS. Poi riprova.",
     "failed": "Il rilevatore della frase non si è avviato. Verifica che questo telefono raggiunga la tua istanza, poi riprova."
+  },
+  "phoneAsks": {
+    "title": "Il tuo assistente chiede a questo telefono",
+    "get": {
+      "where": "Trova dove mi trovo",
+      "contact": "Scegli un contatto",
+      "events": "Guarda i miei eventi",
+      "add_event": "Apri il calendario"
+    },
+    "willSend": "Questo è tutto ciò che viene inviato, una volta:",
+    "place": "La posizione di questo telefono, entro {meters} m",
+    "noEvents": "Niente in questi giorni.",
+    "events": "{count, plural, one {# evento} other {# eventi}}",
+    "allDay": "Tutto il giorno",
+    "send": "Invia",
+    "decline": "Non rispondere",
+    "sent": "Inviato al tuo assistente.",
+    "declined": "Non inviato.",
+    "notAllowed": "Questo telefono non consente a Bragnan di vederlo. Puoi modificarlo nelle sue impostazioni.",
+    "openSettings": "Apri le impostazioni",
+    "failed": "Questo telefono non è riuscito a fornirlo. Riprova o non rispondere.",
+    "unavailable": "Questa versione dell'app non può eseguire questa operazione."
   }
 }

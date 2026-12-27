@@ -1,9 +1,9 @@
 "use client";
 
 import { modelFailure, providerSaid } from "@bragnan/client/modelTrouble";
-import { Alert, Button, SegmentedControl } from "@mantine/core";
+import { Anchor, Button, SegmentedControl } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import {
-  IconAlertTriangle,
   IconListDetails,
   IconPlayerPause,
   IconPlayerPlay,
@@ -23,6 +23,7 @@ import {
   usePauseRun,
   useResumeRun,
 } from "@/lib/api";
+import { openSubject } from "@/lib/store";
 import { formatMoney } from "@bragnan/client/money";
 import { OriginalError } from "../../run/ModelTrouble";
 import { DisabledReason, InfoBadge } from "../../Explain";
@@ -162,7 +163,21 @@ function RunHeader({
               />
               {t(`status.${run.status}`)}
             </span>
-            <span>· {t(`trigger.${run.trigger}`)}</span>
+            {run.handed_by ? (
+              <span>
+                ·{" "}
+                <Anchor
+                  component="button"
+                  type="button"
+                  inherit
+                  onClick={() => openSubject({ kind: "run", id: run.handed_by! })}
+                >
+                  {t("trigger.request")}
+                </Anchor>
+              </span>
+            ) : (
+              <span>· {t(`trigger.${run.trigger}`)}</span>
+            )}
             {run.model && <span className="[overflow-wrap:anywhere]">· {run.model}</span>}
             {run.model_chosen_by && (
               <InfoBadge
@@ -210,7 +225,7 @@ function RunHeader({
                 loading={resume.isPending}
                 onClick={() => resume.mutate(run.id, after)}
               >
-                {tr("resume")}
+                {tr(run.gives_way ? "resumeNow" : "resume")}
               </Button>
             ) : (
               running && (
@@ -248,12 +263,7 @@ function RunHeader({
         )}
       </div>
       {run.error_message && (
-        <Alert
-          color="red"
-          variant="light"
-          radius="lg"
-          icon={<IconAlertTriangle size={18} aria-hidden="true" />}
-        >
+        <Alert color="red" variant="light" radius="lg">
           <div className="flex flex-col gap-1.5 text-xs [overflow-wrap:anywhere]">
             {failure ? (
               <>

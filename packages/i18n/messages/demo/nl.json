@@ -105,5 +105,33 @@
   "reminders": {
     "library": "De boeken terugbrengen naar de bibliotheek",
     "cake": "Sam vragen naar de taart"
+  },
+  "tables": {
+    "quotes": "Offertes voor het huis",
+    "quotesAbout": "Wie wat bood, en wat ik besloot.",
+    "company": "Bedrijf",
+    "state": "Waar het is",
+    "asked": "Gevraagd",
+    "received": "Ontvangen",
+    "accepted": "Geaccepteerd",
+    "declined": "Afgewezen",
+    "work": "Werk",
+    "roof": "Dak",
+    "gutters": "Goten",
+    "terrace": "Terras",
+    "price": "Prijs",
+    "deposit": "Aanbetaling van 30%",
+    "visit": "Bezoek",
+    "insured": "Verzekerd",
+    "email": "E-mail",
+    "waiting": "Wachten op antwoord",
+    "books": "Boeken om te lezen",
+    "title": "Titel",
+    "pages": "Pagina's",
+    "read": "Gelezen",
+    "before": "Te lezen vóór",
+    "novel": "Een korte roman aan zee",
+    "essay": "Een essay over wandelen",
+    "letters": "De brieven die Nora voorstelde"
   }
 }

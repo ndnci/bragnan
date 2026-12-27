@@ -1,15 +1,30 @@
 "use client";
 
-import { Alert, Button, Loader } from "@mantine/core";
+import { Button, Loader } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import { IconPlayerStop } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useCancelRun } from "@/lib/api";
 import { isTerminal, type RunView } from "@/lib/runStream";
 import { useNotify } from "./panels/ui";
 
-/** How a question asked from a screen goes, whose answer is a list there: at work, stopped, or failed. */
-export function AskProgress({ id, run, working }: { id: string; run: RunView; working: string }) {
+/** How a question asked from a screen goes, whose answer is shown there: at work, stopped, or failed. */
+export function AskProgress({
+  id,
+  run,
+  working,
+  failed,
+  stopped,
+}: {
+  id: string;
+  run: RunView;
+  working: string;
+  /** What did not work, and what is said once it is stopped: a search when nothing is given. */
+  failed?: string;
+  stopped?: string | null;
+}) {
   const t = useTranslations("allRequests");
+  const over = stopped === undefined ? t("stopped") : stopped;
   const notify = useNotify();
   const stop = useCancelRun();
   return (
@@ -32,11 +47,11 @@ export function AskProgress({ id, run, working }: { id: string; run: RunView; wo
         </div>
       )}
       {run.phase === "failed" && (
-        <Alert color="red" variant="light" title={t("findFailed")}>
+        <Alert color="red" variant="light" title={failed ?? t("findFailed")}>
           {run.error?.message}
         </Alert>
       )}
-      {run.phase === "cancelled" && <p className="m-0 text-sm text-muted">{t("stopped")}</p>}
+      {run.phase === "cancelled" && over && <p className="m-0 text-sm text-muted">{over}</p>}
     </>
   );
 }

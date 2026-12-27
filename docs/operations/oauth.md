@@ -60,7 +60,8 @@ BRAGNAN_OAUTH_MICROSOFT_TENANT=common
 
 The same registration serves the calendar sign-in (**My Bragnan → Calendars**): add the
 calendar scopes listed in docs/operations/calendars.md. Each sign-in asks only for its own
-permissions, so an email connection never holds calendar access and the other way round.
+permissions, so an email connection never holds calendar access and the other way round. It serves the
+address books too (**My Bragnan → Contacts**): see docs/operations/contacts.md.
 
 Microsoft offers no revocation endpoint: after **Disconnect**, people should also remove the app
 in their account's security settings. The page tells them.
@@ -78,8 +79,7 @@ added; Dropbox has an app of its own (`BRAGNAN_OAUTH_DROPBOX_*`). See docs/opera
 
 ## MCP servers
 
-Nothing to configure. When a server asks for a sign-in, the person clicks **Sign in** in the
-form; Bragnan finds the server's authorization server, registers itself there and asks for a
+Nothing to configure. When a server asks for a sign-in, or announces one, the person clicks **Sign in**; Bragnan finds the server's authorization server, registers itself there and asks for a
 token for that server only. See docs/operations/mcp.md.
 
 ## When something goes wrong

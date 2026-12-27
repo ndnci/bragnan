@@ -60,6 +60,7 @@ use On::{All, Delete, Post, Write};
 const LINES: &[(On, &str, Needs)] = &[
     // ── To run the instance ──
     (All, "/admin/users", One(C::People)),
+    (All, "/admin/directory", One(C::People)),
     (Write, "/admin/roles", One(C::Roles)),
     (All, "/admin/roles", Any(&[C::Roles, C::People])),
     (All, "/admin/audit", One(C::Audit)),
@@ -69,6 +70,9 @@ const LINES: &[(On, &str, Needs)] = &[
     (Write, "/voice/local", One(C::Models)),
     (All, "/admin/currency", One(C::Limits)),
     (All, "/admin/agents/halt", One(C::Features)),
+    // Whoever adds a machine has programs and what they read go there.
+    (Write, "/admin/sandbox/machines", One(C::Server)),
+    (All, "/admin/sandbox/machines", Any(&[C::Server, C::Features])),
     (All, "/admin/sandbox", One(C::Features)),
     (All, "/admin/features", One(C::Features)),
     (All, "/admin/kits", One(C::Features)),
@@ -95,6 +99,9 @@ const LINES: &[(On, &str, Needs)] = &[
     (All, "/admin/diagnostics", One(C::Server)),
     (All, "/admin/vault/rotate", One(C::Server)),
     (All, "/admin/health/recheck", One(C::Server)),
+    (All, "/admin/health/checks", One(C::Server)),
+    // Closing one's own doors needs no right.
+    (Post, "/health/own-access/close", Nothing),
     (All, "/admin/subscription", One(C::Owners)),
     // Nothing of the instance is open because a line was forgotten.
     (All, "/admin", One(C::Owners)),
@@ -107,6 +114,7 @@ const LINES: &[(On, &str, Needs)] = &[
     (All, "/invitations/accept", Nothing),
     (All, "/invitations/preview", Nothing),
     (All, "/shared/answer", Nothing),
+    (All, "/shared/app", Nothing),
     (All, "/notifications", Nothing),
     (All, "/agent/halt", Nothing),
     (All, "/tools/{name}/policy", Nothing),
@@ -120,6 +128,8 @@ const LINES: &[(On, &str, Needs)] = &[
     (All, "/runs/{id}/conclude", Nothing),
     (All, "/runs/{id}/limits", One(C::Ask)),
     (All, "/runs/{id}/seen", Nothing),
+    (All, "/runs/{id}/version", Nothing),
+    (Write, "/runs/{id}/compare", One(C::Ask)),
     // What the assistant may read or change through an API is decided there, for what its answers do too.
     (All, "/runs/{id}/live", Nothing),
     (All, "/runs/{id}/press", One(C::Write)),
@@ -127,6 +137,9 @@ const LINES: &[(On, &str, Needs)] = &[
     (All, "/apps/{app_id}/live", Nothing),
     (All, "/apps/{app_id}/press", One(C::Write)),
     (Write, "/apps/{app_id}/connections/{name}", One(C::Connect)),
+    // Taking it off the web needs no right: putting it there does.
+    (Delete, "/apps/{app_id}/public", Nothing),
+    (Write, "/apps/{app_id}/public", One(C::ShareLinks)),
     (All, "/runs/board/{card}", Nothing),
     (All, "/private-requests", Nothing),
     // ── Reading, whatever the method ──
@@ -145,13 +158,20 @@ const LINES: &[(On, &str, Needs)] = &[
     (Delete, "/runs/{id}", Nothing),
     (Write, "/runs", One(C::Ask)),
     (Write, "/approvals", One(C::Ask)),
+    // Pausing one, or giving it up, is always possible.
+    (Delete, "/goals", Nothing),
+    (Post, "/goals", One(C::Automations)),
+    (Write, "/goals", One(C::Ask)),
+    (Write, "/voice/interpret", One(C::Ask)),
     (Write, "/voice/speak", One(C::Ask)),
+    (Write, "/voice/talks", One(C::Ask)),
     (Write, "/voice/transcribe", One(C::Ask)),
     (Write, "/mcp/servers/{id}/accept", One(C::Connect)),
     // Disconnecting is always possible.
     (Delete, "/mcp/servers", Nothing),
     (Delete, "/mail/accounts", Nothing),
     (Delete, "/calendar/accounts", Nothing),
+    (Delete, "/contacts/accounts", Nothing),
     (Delete, "/drives/{id}", Nothing),
     (Delete, "/ways-out", Nothing),
     (Delete, "/oauth/connections", Nothing),
@@ -167,9 +187,12 @@ const LINES: &[(On, &str, Needs)] = &[
     (Write, "/mcp/servers", One(C::Connect)),
     (Write, "/mail/accounts", One(C::Connect)),
     (Write, "/calendar/accounts", One(C::Connect)),
+    (Write, "/contacts", One(C::Connect)),
     (Write, "/drives", One(C::Connect)),
     // Those of the instance ask for more: the handlers check it.
     (Write, "/ways-out", Any(&[C::Connect, C::Server])),
+    // A check only ever holds the assistant back; those of the instance ask for more, in the handler.
+    (Write, "/checks", Nothing),
     (Write, "/oauth", One(C::Connect)),
     (Write, "/chats", One(C::Connect)),
     (Write, "/apis", One(C::Connect)),

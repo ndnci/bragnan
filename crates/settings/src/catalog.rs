@@ -70,6 +70,8 @@ pub enum Kind {
     },
     /// One per line; kept separated by commas, as in the environment.
     List,
+    /// A text of many lines that a service gives: a certificate, the description of a provider.
+    Long,
 }
 
 #[derive(Debug, Clone, Copy)]
@@ -152,18 +154,20 @@ impl Unit {
             };
         }
         match self.id {
-            // Who signs in, whose code is trusted, who is believed about where a visitor comes from, and
-            // whether anyone may have the server call an address: a page the assistant read must not even
-            // be able to have it filled in.
-            "oidc" | "app_registries" | "app_publishers" | "trusted_proxies" | "webhooks" => Accept::Never,
+            // Who signs in, whose code is trusted, who is believed about where a visitor comes from, whose
+            // pages show inside an answer, and whether anyone may have the server call an address: a page
+            // the assistant read must not even be able to have it filled in.
+            "oidc" | "saml" | "ldap" | "app_registries" | "app_publishers" | "trusted_proxies"
+            | "webhooks" | "sandbox_machines" | "video_sites" => Accept::Never,
             // What Bragnan may reach on the private network, and when its own version changes.
             "private_mail" | "private_calendars" | "private_apis" | "private_mcp" | "private_vaults"
             | "private_ssh" | "update_channel" | "auto_updates" => Accept::Password,
             "max_upload" | "storage_quota" | "trash" | "usage_detail" | "session" | "device" | "api_rate"
             | "push_contact" | "backups" | "model_retries" | "model_failover" | "learning" | "topics"
             | "private_hours" | "private_listed" | "wake_phrase" | "request_limits" | "research"
-            | "thinking" | "papers" | "mobile_push" | "sandbox_programs" | "sandbox_workshops"
-            | "sandbox_builds" | "browser_engine" | "home_layout" => Accept::Apply,
+            | "go_on_alone" | "thinking" | "papers" | "mobile_push" | "sandbox_programs"
+            | "sandbox_workshops" | "sandbox_builds" | "browser_engine" | "home_layout"
+            | "helpers_browser" => Accept::Apply,
             _ => Accept::Screen,
         }
     }
@@ -338,8 +342,56 @@ pub const UNITS: &[Unit] = &[
             ),
             field("name", "BRAGNAN_OIDC_NAME", Kind::Text).or("single sign-on"),
             field("scopes", "BRAGNAN_OIDC_SCOPES", Kind::Text).or("openid email profile"),
+            field("groups_claim", "BRAGNAN_OIDC_GROUPS_CLAIM", Kind::Text).or("groups"),
             field("link_by_email", "BRAGNAN_OIDC_LINK_BY_EMAIL", Kind::Toggle).or("false"),
             field("create_accounts", "BRAGNAN_OIDC_CREATE_ACCOUNTS", Kind::Toggle).or("false"),
+        ],
+    },
+    Unit {
+        id: "saml",
+        group: Group::SignIn,
+        sensitive: true,
+        // It has no secret of its own: the provider signs, and Bragnan only checks.
+        anchor: None,
+        fields: &[
+            field("metadata_url", "BRAGNAN_SAML_METADATA_URL", Kind::Text),
+            Field {
+                file: Some("BRAGNAN_SAML_METADATA_FILE"),
+                ..field("metadata", "BRAGNAN_SAML_METADATA", Kind::Long)
+            },
+            field("name", "BRAGNAN_SAML_NAME", Kind::Text).or("single sign-on"),
+            field("link_by_email", "BRAGNAN_SAML_LINK_BY_EMAIL", Kind::Toggle).or("false"),
+            field("create_accounts", "BRAGNAN_SAML_CREATE_ACCOUNTS", Kind::Toggle).or("false"),
+        ],
+    },
+    Unit {
+        id: "ldap",
+        group: Group::SignIn,
+        sensitive: true,
+        anchor: Some("url"),
+        fields: &[
+            field("url", "BRAGNAN_LDAP_URL", Kind::Text).required(),
+            field(
+                "encryption",
+                "BRAGNAN_LDAP_ENCRYPTION",
+                Kind::Choice(&["tls", "none"]),
+            )
+            .or("tls"),
+            field("base_dn", "BRAGNAN_LDAP_BASE_DN", Kind::Text).required(),
+            field("bind_dn", "BRAGNAN_LDAP_BIND_DN", Kind::Text),
+            secret(
+                "bind_password",
+                "BRAGNAN_LDAP_BIND_PASSWORD",
+                "BRAGNAN_LDAP_BIND_PASSWORD_FILE",
+            ),
+            field("filter", "BRAGNAN_LDAP_FILTER", Kind::Text).or(bragnan_core::config::LDAP_FILTER),
+            Field {
+                file: Some("BRAGNAN_LDAP_CA_CERTIFICATE_FILE"),
+                ..field("ca_certificate", "BRAGNAN_LDAP_CA_CERTIFICATE", Kind::Long)
+            },
+            field("name", "BRAGNAN_LDAP_NAME", Kind::Text).or("LDAP"),
+            field("link_by_email", "BRAGNAN_LDAP_LINK_BY_EMAIL", Kind::Toggle).or("false"),
+            field("create_accounts", "BRAGNAN_LDAP_CREATE_ACCOUNTS", Kind::Toggle).or("false"),
         ],
     },
     Unit {
@@ -359,6 +411,7 @@ pub const UNITS: &[Unit] = &[
                 "BRAGNAN_TELEGRAM_WEBHOOK_SECRET",
                 "BRAGNAN_TELEGRAM_WEBHOOK_SECRET_FILE",
             ),
+            field("topics", "BRAGNAN_TELEGRAM_TOPICS", Kind::Toggle),
         ],
     },
     Unit {
@@ -833,12 +886,21 @@ pub const UNITS: &[Unit] = &[
     ),
     // The features with a switch of their own, in the order of the contract.
     feature(
+        "feature_requests_together",
+        &[switch("BRAGNAN_FEATURE_REQUESTS_TOGETHER", "on")],
+    ),
+    feature(
         "feature_openai_api",
         &[switch("BRAGNAN_FEATURE_OPENAI_API", "off")],
     ),
+    feature("feature_scim", &[switch("BRAGNAN_FEATURE_SCIM", "off")]),
     feature(
         "feature_answer_links",
         &[switch("BRAGNAN_FEATURE_ANSWER_LINKS", "on")],
+    ),
+    feature(
+        "feature_public_apps",
+        &[switch("BRAGNAN_FEATURE_PUBLIC_APPS", "off")],
     ),
     feature(
         "feature_morning_brief",
@@ -847,6 +909,104 @@ pub const UNITS: &[Unit] = &[
     feature(
         "feature_read_scans",
         &[switch("BRAGNAN_FEATURE_READ_SCANS", "on")],
+    ),
+    feature(
+        "feature_kept_folders",
+        &[switch("BRAGNAN_FEATURE_KEPT_FOLDERS", "on")],
+    ),
+    feature(
+        "feature_memory_tidy",
+        &[switch("BRAGNAN_FEATURE_MEMORY_TIDY", "on")],
+    ),
+    feature("feature_contacts", &[switch("BRAGNAN_FEATURE_CONTACTS", "on")]),
+    feature(
+        "feature_edit_messages",
+        &[switch("BRAGNAN_FEATURE_EDIT_MESSAGES", "on")],
+    ),
+    feature(
+        "feature_compare_models",
+        &[switch("BRAGNAN_FEATURE_COMPARE_MODELS", "on")],
+    ),
+    feature(
+        "feature_office_files",
+        &[switch("BRAGNAN_FEATURE_OFFICE_FILES", "on")],
+    ),
+    feature(
+        "feature_outside_media",
+        &[switch("BRAGNAN_FEATURE_OUTSIDE_MEDIA", "on")],
+    ),
+    feature(
+        "feature_import_assistant",
+        &[switch("BRAGNAN_FEATURE_IMPORT_ASSISTANT", "on")],
+    ),
+    feature("feature_tables", &[switch("BRAGNAN_FEATURE_TABLES", "on")]),
+    feature(
+        "feature_tasks_alone",
+        &[switch("BRAGNAN_FEATURE_TASKS_ALONE", "on")],
+    ),
+    feature(
+        "feature_automation_care",
+        &[switch("BRAGNAN_FEATURE_AUTOMATION_CARE", "on")],
+    ),
+    feature("feature_goals", &[switch("BRAGNAN_FEATURE_GOALS", "on")]),
+    feature("feature_packs", &[switch("BRAGNAN_FEATURE_PACKS", "on")]),
+    feature(
+        "feature_mcp_screens",
+        &[switch("BRAGNAN_FEATURE_MCP_SCREENS", "on")],
+    ),
+    feature(
+        "feature_interpreter",
+        &[switch("BRAGNAN_FEATURE_INTERPRETER", "on")],
+    ),
+    feature("feature_live_talk", &[switch("BRAGNAN_FEATURE_LIVE_TALK", "off")]),
+    feature(
+        "feature_talk_sight",
+        &[switch("BRAGNAN_FEATURE_TALK_SIGHT", "off")],
+    ),
+    feature(
+        "feature_phone_calls",
+        &[switch("BRAGNAN_FEATURE_PHONE_CALLS", "off")],
+    ),
+    feature(
+        "feature_recordings",
+        &[switch("BRAGNAN_FEATURE_RECORDINGS", "on")],
+    ),
+    feature(
+        "feature_your_browser",
+        &[switch("BRAGNAN_FEATURE_YOUR_BROWSER", "off")],
+    ),
+    feature(
+        "feature_coding_agents",
+        &[switch("BRAGNAN_FEATURE_CODING_AGENTS", "off")],
+    ),
+    feature(
+        "feature_demonstrations",
+        &[switch("BRAGNAN_FEATURE_DEMONSTRATIONS", "off")],
+    ),
+    feature(
+        "feature_outside_agents",
+        &[switch("BRAGNAN_FEATURE_OUTSIDE_AGENTS", "off")],
+    ),
+    feature(
+        "feature_your_phone",
+        &[switch("BRAGNAN_FEATURE_YOUR_PHONE", "on")],
+    ),
+    feature(
+        "feature_security_check",
+        &[switch("BRAGNAN_FEATURE_SECURITY_CHECK", "on")],
+    ),
+    feature(
+        "feature_second_opinion",
+        &[switch("BRAGNAN_FEATURE_SECOND_OPINION", "on")],
+    ),
+    feature(
+        "feature_own_checks",
+        &[switch("BRAGNAN_FEATURE_OWN_CHECKS", "off")],
+    ),
+    feature("feature_traps", &[switch("BRAGNAN_FEATURE_TRAPS", "on")]),
+    feature(
+        "feature_trap_reader",
+        &[switch("BRAGNAN_FEATURE_TRAP_READER", "off")],
     ),
     // How long a private conversation stays after its last message (ADR-0118).
     alone(
@@ -897,8 +1057,19 @@ pub const UNITS: &[Unit] = &[
             field("ktokens", "BRAGNAN_RESEARCH_KTOKENS", number(50, 1_000_000)).or("4000"),
             field("minutes", "BRAGNAN_RESEARCH_MINUTES", number(5, 10_080)).or("120"),
             field("helpers", "BRAGNAN_RESEARCH_HELPERS", number(0, 200)).or("20"),
-            field("at_once", "BRAGNAN_RESEARCH_HELPERS_AT_ONCE", number(1, 16)).or("4"),
+            field("at_once", "BRAGNAN_RESEARCH_HELPERS_AT_ONCE", number(1, 50)).or("4"),
         ],
+    ),
+    // How many times people may let a request go on by itself at the limits above (ADR-0223).
+    alone(
+        "go_on_alone",
+        Group::Models,
+        &[field(
+            "value",
+            "BRAGNAN_GO_ON_ALONE",
+            Kind::Choice(&["10", "5", "3", "2", "1", "off"]),
+        )
+        .or("10")],
     ),
     // Whether people may choose how much a request thinks (ADR-0170).
     alone(
@@ -950,6 +1121,43 @@ pub const UNITS: &[Unit] = &[
                 ],
             )
             .required(),
+        ],
+    },
+    // Where what each request did is sent (ADR-0207). Its keys are asked again when the address changes, so that
+    // they never go to another one.
+    Unit {
+        id: "traces",
+        group: Group::Services,
+        sensitive: true,
+        anchor: Some("url"),
+        fields: &[
+            field(
+                "service",
+                "BRAGNAN_TRACES",
+                Kind::Choice(&["off", "langfuse", "otlp"]),
+            )
+            .or("off")
+            .required(),
+            field("url", "BRAGNAN_TRACES_URL", Kind::Text)
+                .when("service", &["langfuse", "otlp"])
+                .required(),
+            field("project", "BRAGNAN_TRACES_LANGFUSE_PROJECT", Kind::Text)
+                .when("service", &["langfuse"])
+                .required(),
+            secret(
+                "langfuse_key",
+                "BRAGNAN_TRACES_LANGFUSE_KEY",
+                "BRAGNAN_TRACES_LANGFUSE_KEY_FILE",
+            )
+            .when("service", &["langfuse"])
+            .required(),
+            field("header", "BRAGNAN_TRACES_HEADER", Kind::Text).when("service", &["otlp"]),
+            secret(
+                "header_value",
+                "BRAGNAN_TRACES_HEADER_VALUE",
+                "BRAGNAN_TRACES_HEADER_VALUE_FILE",
+            )
+            .when("service", &["otlp"]),
         ],
     },
     // Scientific papers (ADR-0099): on without anything, better with the keys an administrator asks
@@ -1052,6 +1260,12 @@ pub const UNITS: &[Unit] = &[
         Group::Network,
         &[field("value", "BRAGNAN_APP_PUBLISHER_KEYS", Kind::List)],
     ),
+    // The PeerTube servers whose player an answer may open (ADR-0180).
+    alone(
+        "video_sites",
+        Group::Network,
+        &[field("value", "BRAGNAN_VIDEO_SITES", Kind::List)],
+    ),
     alone(
         "update_channel",
         Group::Network,
@@ -1122,6 +1336,17 @@ pub const UNITS: &[Unit] = &[
         )
         .or(bragnan_core::browser_engines::AUTO)],
     ),
+    // The one of the helpers of a request (ADR-0161).
+    alone(
+        "helpers_browser",
+        Group::Limits,
+        &[field(
+            "engine",
+            "BRAGNAN_SANDBOX_HELPERS_BROWSER",
+            Kind::Choice(bragnan_core::browser_engines::FOR_HELPERS),
+        )
+        .or(bragnan_core::browser_engines::HELPERS)],
+    ),
     // Where somebody's own one is (ADR-0154). Often with a key in it: it is sealed whole.
     alone(
         "own_browser",
@@ -1130,6 +1355,17 @@ pub const UNITS: &[Unit] = &[
             "address",
             "BRAGNAN_SANDBOX_OWN_BROWSER",
             "BRAGNAN_SANDBOX_OWN_BROWSER_FILE",
+        )
+        .required()],
+    ),
+    // The other machines that run programs and browsers (ADR-0209), each by its code, which starts programs there.
+    alone(
+        "sandbox_machines",
+        Group::Network,
+        &[secret(
+            "codes",
+            "BRAGNAN_SANDBOX_MACHINES",
+            "BRAGNAN_SANDBOX_MACHINES_FILE",
         )
         .required()],
     ),
@@ -1195,7 +1431,12 @@ mod tests {
             assert!(ids.insert(u.id), "{} twice", u.id);
             for f in u.fields {
                 assert!(variables.insert(f.variable), "{} twice", f.variable);
-                assert_eq!(f.kind == Kind::Secret, f.file.is_some(), "{}", f.variable);
+                // A secret is always read from a file; a long text (the certificates of a directory) may be.
+                assert!(
+                    f.kind == Kind::Long || (f.kind == Kind::Secret) == f.file.is_some(),
+                    "{}",
+                    f.variable
+                );
                 if let (Kind::Choice(of), Some(d)) = (f.kind, f.default) {
                     assert!(of.contains(&d), "{}", f.variable);
                 }
@@ -1332,10 +1573,14 @@ mod tests {
             of(Accept::Never),
             [
                 "oidc",
+                "saml",
+                "ldap",
                 "webhooks",
                 "trusted_proxies",
                 "app_registries",
-                "app_publishers"
+                "app_publishers",
+                "video_sites",
+                "sandbox_machines"
             ]
         );
     }
@@ -1346,8 +1591,8 @@ mod tests {
             let secrets = u.fields.iter().filter(|f| f.kind == Kind::Secret).count();
             // A Telegram, Discord, Viber or Zalo token names its bot, Slack's tokens their app, LINE's
             // their channel, a Google service account key its account, Expo's only goes to Expo,
-            // a key of a scientific source only to that source, Together's only to Together, and one's own
-            // browser is an address.
+            // a key of a scientific source only to that source, Together's only to Together, one's own
+            // browser is an address, and the code of a machine has its address in it.
             let named = [
                 "telegram",
                 "discord",
@@ -1361,6 +1606,7 @@ mod tests {
                 "papers",
                 "together",
                 "own_browser",
+                "sandbox_machines",
             ];
             if secrets > 0 && !named.contains(&u.id) {
                 assert!(u.anchor.is_some(), "{}", u.id);

@@ -7,7 +7,7 @@ import { useTranslations } from "use-intl";
 import { unwrap } from "@bragnan/sdk";
 import { useApi, useApp } from "@/state";
 import { useFailure } from "@/ui/failure";
-import { Button, Card, Field, Label, Note, Screen, Title } from "@/ui/kit";
+import { Button, Card, Field, Label, Note, Notice, Screen, Title } from "@/ui/kit";
 import { SkeletonRows } from "@/ui/Skeleton";
 
 interface Item {
@@ -25,7 +25,7 @@ export default function Memory() {
   const qc = useQueryClient();
   const [query, setQuery] = useState("");
   const [asked, setAsked] = useState("");
-  const [note, setNote] = useState<string>();
+  const [note, setNote] = useState<{ text: string; tone: "danger" | "ok" }>();
   const recent = useQuery({
     queryKey: ["memory", instance?.id, "recent"],
     queryFn: () => unwrap(api.GET("/api/v1/memory/items", { params: { query: { limit: 30 } } })),
@@ -40,10 +40,10 @@ export default function Memory() {
   const forget = useMutation({
     mutationFn: (id: string) => unwrap(api.DELETE("/api/v1/memory/items/{id}", { params: { path: { id } } })),
     onSuccess: () => {
-      setNote(t("forgotten"));
+      setNote({ text: t("forgotten"), tone: "ok" });
       void qc.invalidateQueries({ queryKey: ["memory"] });
     },
-    onError: (e) => setNote(failure(e)),
+    onError: (e) => setNote({ text: failure(e), tone: "danger" }),
   });
   const items: Item[] = asked
     ? (found.data?.hits ?? [])
@@ -72,7 +72,7 @@ export default function Memory() {
         onSubmitEditing={() => setAsked(query.trim())}
       />
       {!asked && <Title>{t("recent")}</Title>}
-      {note && <Note tone="ok">{note}</Note>}
+      {note && <Notice tone={note.tone}>{note.text}</Notice>}
       {!busy && items.length === 0 && <Note>{t("empty")}</Note>}
       {busy && <SkeletonRows />}
       {items.map((i) => (

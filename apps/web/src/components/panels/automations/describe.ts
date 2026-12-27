@@ -1,18 +1,19 @@
 import type { Automation } from "@/lib/api";
-import { fromRrule, WEEKDAYS } from "@/lib/schedule";
+import { fromCron, fromRrule, WEEKDAYS } from "@/lib/schedule";
 
 type T = (key: string, values?: Record<string, string | number>) => string;
 
 /** One line saying when an automation runs, in the user's words where the schedule allows. */
 export function describeTrigger(
-  a: Pick<Automation, "trigger" | "schedule" | "schedule_kind" | "event_kind">,
+  a: Pick<Automation, "trigger" | "schedule" | "schedule_kind" | "event_kind" | "event_filter" | "follows">,
   t: T,
 ) {
   switch (a.trigger) {
     case "schedule": {
       const minutes = a.schedule_kind === "cron" ? /^\*\/(\d+) \* \* \* \*$/.exec(a.schedule ?? "") : null;
       if (minutes) return t("when.minutes", { count: Number(minutes[1]) });
-      const s = a.schedule_kind === "rrule" && a.schedule ? fromRrule(a.schedule) : null;
+      const read = a.schedule_kind === "rrule" ? fromRrule : fromCron;
+      const s = a.schedule ? read(a.schedule) : null;
       if (!s) return t("when.custom", { rule: a.schedule ?? "" });
       if (s.freq === "hourly") return t("when.hourly", { interval: s.interval, minute: s.minute });
       if (s.freq === "daily") return t("when.daily", { interval: s.interval, time: s.time });
@@ -27,6 +28,16 @@ export function describeTrigger(
     case "once":
       return t("when.once");
     case "event":
+      if (a.event_kind === "mcp.event") {
+        const event = String((a.event_filter as Record<string, unknown>).event ?? "");
+        return a.follows
+          ? t("when.service", { event, service: a.follows.service })
+          : t("when.serviceGone", { event });
+      }
+      if (a.event_kind === "words.said") {
+        const words = (a.event_filter as { words?: string[] }).words ?? [];
+        return t("when.words", { words: words.join(", ") });
+      }
       return t(`events.${(a.event_kind ?? "").replace(".", "_")}`);
     case "webhook":
       return t("when.webhook");

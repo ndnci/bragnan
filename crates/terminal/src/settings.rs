@@ -1,3 +1,4 @@
+// cspell:ignore Lilas
 //! The person's own settings, and those of the instance for its administrators.
 
 use anyhow::{Context as _, Result, bail, ensure};
@@ -62,6 +63,46 @@ const MINE: &[(&str, &str, &str)] = &[
         "how you rewrite its email drafts teaches it: true or false",
     ),
     (
+        "corrections-limits",
+        "preferences.corrections_limits",
+        "it proposes a better limit when the same one keeps stopping your requests: true or false",
+    ),
+    (
+        "go-on-alone",
+        "preferences.go_on_alone",
+        "how many times a request goes on by itself at a limit of the instance: 0 (never), 1, 2, 3, 5 or 10",
+    ),
+    (
+        "tasks-alone",
+        "preferences.tasks_alone",
+        "it begins by itself the tasks you leave to it: true or false",
+    ),
+    (
+        "automation-care",
+        "preferences.automation_care",
+        "it proposes better automations and repairs programs that fail: true or false",
+    ),
+    (
+        "memory-tidy",
+        "preferences.memory_tidy",
+        "what it does when it looks over your memory: propose, apply (puts together what says the same) or off",
+    ),
+    (
+        "second-opinion",
+        "preferences.second_opinion",
+        "a second look at the weighty actions nobody asks you about: free (where it acts without asking), always or never",
+    ),
+    (
+        "hide-personal",
+        "preferences.hide_personal",
+        "your personal data is taken out of what is sent to models elsewhere: true or false",
+    ),
+    (
+        "hidden-words",
+        "preferences.hidden_words",
+        "what is hidden besides addresses and numbers: a street,the name of a relative… or none",
+    ),
+    (
         "cards-hours",
         "preferences.cards_hours",
         "hours the card of a finished request stays; 0: for good",
@@ -108,8 +149,8 @@ const MINE: &[(&str, &str, &str)] = &[
     ),
 ];
 
-/// The setting that is a list, written with commas.
-const LIST: &str = "preferences.header";
+/// The settings that are lists, written with commas.
+const LISTS: [&str; 2] = ["preferences.header", "preferences.hidden_words"];
 
 pub async fn mine(client: &mut Client, out: Out) -> Result<()> {
     let user = client.get("/api/v1/me").await?["user"].take();
@@ -145,8 +186,8 @@ fn change(name: &str, value: &str) -> Result<Value> {
         bail!("no setting “{}”: {}", clean(name), names.join(", "));
     };
     let value = match value {
-        "none" | "" if *at == LIST => json!([]),
-        all if *at == LIST => all.split(',').map(|i| json!(i.trim())).collect(),
+        "none" | "" if LISTS.contains(at) => json!([]),
+        all if LISTS.contains(at) => all.split(',').map(|i| json!(i.trim())).collect(),
         "true" => json!(true),
         "false" => json!(false),
         v => v.parse::<i64>().map_or_else(|_| json!(v), |n| json!(n)),
@@ -234,7 +275,11 @@ fn accepts(field: &Value) -> String {
             } else {
                 ""
             };
-            format!("{} to {}{zero}", bound("min"), bound("max"))
+            let suits = match field["recommended"].as_f64() {
+                Some(n) => format!(", {n} recommended for this server"),
+                None => String::new(),
+            };
+            format!("{} to {}{zero}{suits}", bound("min"), bound("max"))
         }
         kind => clean(kind),
     }
@@ -384,6 +429,10 @@ mod tests {
         assert_eq!(
             change("shortcuts", "none").unwrap(),
             json!({ "preferences": { "header": [] } })
+        );
+        assert_eq!(
+            change("hidden-words", "rue des Lilas, 42").unwrap(),
+            json!({ "preferences": { "hidden_words": ["rue des Lilas", "42"] } })
         );
         assert!(change("colour", "red").is_err());
     }

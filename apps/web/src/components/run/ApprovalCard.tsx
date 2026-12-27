@@ -1,17 +1,18 @@
 "use client";
 
 import { Anchor, Button, Menu, Tooltip } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import {
   IconBrowser,
   IconCheck,
-  IconChevronDown,
   IconClock,
   IconInfinity,
   IconMessageCheck,
   IconSearch,
   IconShieldQuestion,
 } from "@tabler/icons-react";
-import { whatIsAsked, type Shown } from "@bragnan/client/asked";
+import { whatIsAsked, whyAsked, type Shown, type AskedService } from "@bragnan/client/asked";
+import type { ServerAsks } from "@bragnan/client/question";
 import { useTranslations } from "next-intl";
 import { useId, useState, type ReactNode } from "react";
 import { useCan } from "@/lib/access";
@@ -20,8 +21,11 @@ import { useFades } from "@/lib/fades";
 import { useUi } from "@/lib/store";
 import { useToolTitle } from "@/lib/tools";
 import { CodeBlock } from "../answer/CodeBlock";
+import { AnswerMenu } from "../AnswerMenu";
 import { InfoBadge } from "../Explain";
 import { useNotify } from "../panels/ui";
+import { PhoneQuestion } from "./PhoneQuestion";
+import { ServerQuestion } from "./ServerQuestion";
 
 /** What the card needs of a request for approval, wherever it comes from. */
 export interface Asked {
@@ -33,8 +37,32 @@ export interface Asked {
   /** What to show, one thing after the other; empty when `summary` says everything. */
   shown: Shown[];
   canRemember: boolean;
+  /** The connected service it goes to: everything of it can be allowed for longer. */
+  service: AskedService | null;
+  /** What a connected service asks, instead of an approval. */
+  question: ServerAsks | null;
   reason: string | null;
+  /** What it would send, what does not fit, or what a check says (`secret`, `second_opinion`, `own_check`). */
+  reasonDetail: string | null;
   searchMissing: boolean;
+}
+
+/** What waits for the person: an action to allow, a question of a connected service, or one for their phone. */
+export function ApprovalCard(props: Parameters<typeof ActionCard>[0]) {
+  const [first] = props.asked;
+  if (first.question?.phone)
+    return (
+      <PhoneQuestion key={first.id} id={first.id} asks={first.question.phone}>
+        {props.children}
+      </PhoneQuestion>
+    );
+  if (first.question)
+    return (
+      <ServerQuestion key={first.id} id={first.id} asks={first.question}>
+        {props.children}
+      </ServerQuestion>
+    );
+  return <ActionCard {...props} />;
 }
 
 /**
@@ -42,7 +70,7 @@ export interface Asked {
  * time are answered at once, or one by one. "Allow" is about them; its arrow allows everything of
  * the same kind for longer (ADR-0117).
  */
-export function ApprovalCard({
+function ActionCard({
   asked,
   onLive,
   children,
@@ -65,8 +93,11 @@ export function ApprovalCard({
   // The assistant handed the browser over: the answer is "done" or "stop".
   const handover = onLive !== undefined;
   const action = title(first.tool, first.title);
-  const answer = (approve: boolean, remember: Remember = "once") =>
-    decide.mutate({ id: first.id, approve, remember, all: several }, { onError: notify.error });
+  const why = whyAsked(first.reason, first.reasonDetail);
+  const answer = (approve: boolean, remember: Remember = "once", service = false) =>
+    decide.mutate({ id: first.id, approve, remember, all: several, service }, { onError: notify.error });
+  /** A critical action of a connected service can be allowed for longer (ADR-0225); one of Bragnan cannot. */
+  const everyTime = first.risk === "critical" && !first.canRemember;
   return (
     <div
       role="group"
@@ -84,7 +115,7 @@ export function ApprovalCard({
               : t("title", { action })}
         </p>
         <InfoBadge
-          info={t(`riskInfo.${first.risk}`)}
+          info={t(`riskInfo.${first.risk === "critical" && !everyTime ? "service" : first.risk}`)}
           size="xs"
           variant="light"
           color={first.risk === "critical" ? "red" : "yellow"}
@@ -114,11 +145,16 @@ export function ApprovalCard({
           <What asked={first} />
         )}
       </div>
-      {first.reason && (
-        <p className="m-0 text-[11px] text-muted" data-testid="approval-outside-content">
-          {t(first.reason === "unknown_address" ? "unknownAddress" : "outsideContent")}
-        </p>
-      )}
+      {why &&
+        (why.care ? (
+          <Alert color="orange" variant="light" p="xs" data-testid="approval-why">
+            {t(why.text, { why: first.reasonDetail ?? "" })}
+          </Alert>
+        ) : (
+          <p className="m-0 text-[11px] text-muted" data-testid="approval-outside-content">
+            {t(why.text)}
+          </p>
+        ))}
       {asked.some((a) => a.searchMissing) && <SearchMissing />}
       {handover && (
         <div className="flex flex-wrap items-center gap-2">
@@ -129,7 +165,7 @@ export function ApprovalCard({
         </div>
       )}
       {/* Not beside a yes that holds for the whole request, which says how long. */}
-      {first.risk === "critical" && !first.shown.some((s) => s.name === "for_minutes") && (
+      {everyTime && !first.shown.some((s) => s.name === "for_minutes") && (
         <p className="m-0 text-[11px] text-muted">{t("everyTime")}</p>
       )}
       <div className="flex flex-wrap items-center gap-2">
@@ -161,8 +197,9 @@ export function ApprovalCard({
                   ? t("longer.anyAddress")
                   : t("longer.sameAction", { action })
               }
+              service={first.reason === "unknown_address" ? null : first.service}
               busy={decide.isPending}
-              onPick={(remember) => answer(true, remember)}
+              onPick={(remember, service) => answer(true, remember, service)}
             />
           </Button.Group>
         ) : (
@@ -223,57 +260,73 @@ const LONGER = [
 function Longer({
   several,
   about,
+  service,
   busy,
   onPick,
 }: {
   several: boolean;
   /** What a longer answer covers. */
   about: string;
+  /** The connected service it goes to: everything of it can be allowed too. */
+  service: AskedService | null;
   /** An answer is on its way. */
   busy: boolean;
-  onPick: (remember: Remember) => void;
+  onPick: (remember: Remember, service: boolean) => void;
 }) {
   const t = useTranslations("run.approval.longer");
-  const [open, setOpen] = useState(false);
+  type For = Exclude<Remember, "once">;
+  type Way = Remember | `service.${For}`;
+  const longer = LONGER.flatMap(({ value, icon }) => (value === "once" ? [] : [{ value, icon }]));
   return (
-    <Menu position="bottom-end" withinPortal width={270} opened={open} onChange={setOpen}>
-      <Tooltip label={t("label")} disabled={open}>
-        <Menu.Target>
-          <Button
-            size="compact-sm"
-            radius="xl"
-            px={6}
-            disabled={busy}
-            aria-label={t("label")}
-            style={{
-              borderInlineStart: "1px solid color-mix(in srgb, var(--mantine-color-white) 45%, transparent)",
-            }}
-          >
-            <IconChevronDown size={14} stroke={2} aria-hidden="true" />
-          </Button>
-        </Menu.Target>
-      </Tooltip>
-      <Menu.Dropdown data-testid="approval-longer">
-        {LONGER.map(({ value, icon: Icon }) => (
-          <Menu.Item
-            key={value}
-            leftSection={<Icon size={16} aria-hidden="true" />}
-            onClick={() => onPick(value)}
-          >
-            <span className="flex flex-col" data-explained>
-              <span>{t(value === "once" && several ? "these" : value)}</span>
-              <span className="text-[11px] text-muted">
-                {value === "once"
-                  ? t("onceAbout")
-                  : value === "always"
-                    ? `${about} ${t("alwaysAbout")}`
-                    : about}
-              </span>
-            </span>
-          </Menu.Item>
-        ))}
-      </Menu.Dropdown>
-    </Menu>
+    <AnswerMenu<Way>
+      label={t("label")}
+      busy={busy}
+      onPick={(way) =>
+        way.startsWith("service.")
+          ? onPick(way.slice("service.".length) as Remember, true)
+          : onPick(way as Remember, false)
+      }
+      testId="approval-longer"
+      // For a service, this action and everything of it are two groups: what each covers is said once, over them.
+      answers={LONGER.filter(({ value }) => !service || value === "once").map(({ value, icon }) => ({
+        value,
+        icon,
+        name: t(value === "once" && several ? "these" : value),
+        about:
+          value === "once" ? t("onceAbout") : value === "always" ? `${about} ${t("alwaysAbout")}` : about,
+      }))}
+      wider={
+        service
+          ? [
+              {
+                title: about,
+                answers: longer.map(({ value, icon }) => ({
+                  value,
+                  icon,
+                  name: t(value),
+                  about: value === "always" ? t("alwaysAbout") : undefined,
+                })),
+              },
+              {
+                title: t("everything", { service: service.name }),
+                about: t("everythingAbout", { service: service.name }),
+                answers: longer.map(({ value, icon }) => ({
+                  value: `service.${value}` as const,
+                  icon,
+                  name: t(value),
+                  about:
+                    value !== "always"
+                      ? undefined
+                      : t(service.always ? "everythingAlways" : "everythingDestroys", {
+                          service: service.name,
+                        }),
+                  disabled: value === "always" && !service.always,
+                })),
+              },
+            ]
+          : undefined
+      }
+    />
   );
 }
 

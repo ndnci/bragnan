@@ -325,3 +325,56 @@ footer {
 .band div {
   min-width: 0;
 }
+/* Dictation (ADR-0206): one line while it listens, and the words when they cannot be typed. */
+.band .buttons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.band .level {
+  height: 4px;
+  margin-top: 6px;
+  border-radius: 2px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.band .level i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.1s linear;
+}
+:dir(rtl) > .band .level i {
+  transform-origin: right;
+}
+.band main.words {
+  padding: 14px;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr auto;
+}
+.band main.words textarea {
+  width: 100%;
+  height: 100%;
+  resize: none;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+}
+.band main.words footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.band main.words footer small {
+  flex: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .band .level i {
+    transition: none;
+  }
+}

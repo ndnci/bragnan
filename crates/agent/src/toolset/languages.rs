@@ -254,7 +254,8 @@ async fn found(r: &Registry, requests: &[&str; 5], locale: &str) -> (usize, Vec<
 async fn a_request_finds_its_tool_in_every_language() {
     let r = Registry::builtin()
         .with_mail(bragnan_mail::Settings::default())
-        .with_calendar(bragnan_calendar::Settings::default());
+        .with_calendar(bragnan_calendar::Settings::default())
+        .with_service_events(Default::default());
     for tool in TOOLS {
         let known = r.get(tool).map(|t| t.def().core);
         assert_eq!(known, Some(false), "{tool} is there, and has to be found");
@@ -277,4 +278,24 @@ async fn a_request_finds_its_tool_in_every_language() {
         poor.is_empty(),
         "languages in which words find too little: {poor:?}"
     );
+}
+
+#[tokio::test]
+async fn a_table_to_keep_is_made_with_the_tool_that_makes_it() {
+    let r = Registry::builtin();
+    for (locale, request) in [
+        ("en", "Make me a table to follow my job applications"),
+        ("fr", "Crée-moi un tableau pour suivre mes candidatures"),
+        (
+            "de",
+            "Erstelle mir eine Tabelle, um meine Bewerbungen zu verfolgen",
+        ),
+        ("es", "Hazme una tabla para seguir mis candidaturas"),
+    ] {
+        let offered = select(&r, request, locale, None, &VectorCache::default(), MAX_OFFERED).await;
+        assert!(
+            offered.contains(crate::tools::tables::CHANGE),
+            "{locale}: {offered:?}"
+        );
+    }
 }

@@ -30,7 +30,8 @@ pub const DELETE: &str = "calendar_delete_event";
 /// Occurrences given to the model at most.
 const MAX_LISTED: usize = 200;
 
-/// The calendar tools, using the instance's calendar settings.
+/// The calendar tools, using the instance's calendar settings, and the one that reads address books, which come
+/// through the same connections (ADR-0192).
 pub fn all(settings: Settings) -> Vec<Arc<dyn Tool>> {
     let s = Arc::new(settings);
     vec![
@@ -39,6 +40,7 @@ pub fn all(settings: Settings) -> Vec<Arc<dyn Tool>> {
         Arc::new(CreateEvent(s.clone())),
         Arc::new(MoveEvent(s.clone())),
         Arc::new(DeleteEvent(s)),
+        Arc::new(super::contacts::FindContact),
     ]
 }
 
@@ -766,6 +768,7 @@ mod tests {
             .filter(|t| t.outside_content())
             .map(|t| t.def().name)
             .collect();
-        assert_eq!(outside, vec![LIST]);
+        // An address book holds words of others too.
+        assert_eq!(outside, vec![LIST, crate::tools::contacts::FIND]);
     }
 }

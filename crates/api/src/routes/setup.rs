@@ -160,11 +160,9 @@ pub fn local_models(memory_total_mb: u64) -> &'static str {
     }
 }
 
-/// The machine's memory, not the container's limit: a local model server runs beside Bragnan.
-#[utoipa::path(get, path = "/api/v1/setup/hardware", tag = "setup",
-    responses((status = 200, body = HardwareDto), (status = 401, body = Problem)))]
-pub async fn hardware(Authed(ctx): Authed) -> Json<HardwareDto> {
-    let (memory, threads) = tokio::task::spawn_blocking(|| {
+/// The machine's memory in MiB, not the container's limit, and its processor threads.
+pub(super) async fn machine() -> (u64, usize) {
+    tokio::task::spawn_blocking(|| {
         let threads = std::thread::available_parallelism().map_or(1, usize::from);
         let memory = sysinfo::System::new().map_or(0, |mut sys| {
             sys.refresh_memory();
@@ -173,7 +171,14 @@ pub async fn hardware(Authed(ctx): Authed) -> Json<HardwareDto> {
         (memory, threads)
     })
     .await
-    .unwrap_or((0, 1));
+    .unwrap_or((0, 1))
+}
+
+/// The machine's memory, not the container's limit: a local model server runs beside Bragnan.
+#[utoipa::path(get, path = "/api/v1/setup/hardware", tag = "setup",
+    responses((status = 200, body = HardwareDto), (status = 401, body = Problem)))]
+pub async fn hardware(Authed(ctx): Authed) -> Json<HardwareDto> {
+    let (memory, threads) = machine().await;
     let admin = ctx.can(Capability::Models);
     Json(HardwareDto {
         local_models: local_models(memory).into(),

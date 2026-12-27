@@ -12,6 +12,7 @@ use crate::run::{End, Filed, Look, Run, follow};
 use crate::show::{Ink, choices, clean, short};
 use crate::things::{self, Out, json_text, pick, rows, text};
 use crate::{ask, places};
+use bragnan_core::reference;
 use bragnan_paired::http::{Client, Refused, part};
 use bragnan_paired::store::{Store, private};
 
@@ -24,11 +25,15 @@ pub struct With {
     pub deep: bool,
     /// How much the next message is thought about; without it, as usual.
     pub think: Option<Think>,
+    /// The person's other requests let the next message go first.
+    pub urgent: bool,
     pub model: Option<String>,
     /// The conversation started with it is private.
     pub private: Option<Private>,
     /// The assistant gets to know the person.
     pub introduction: bool,
+    /// The request whose message this one says in other words.
+    pub edits: Option<String>,
 }
 
 /// How much a message is thought about before it is answered.
@@ -167,7 +172,7 @@ async fn model(client: &mut Client, said: &str) -> Result<Value> {
 }
 
 /// Sends a message; the ids of its request and of its conversation.
-async fn say(
+pub async fn say(
     client: &mut Client,
     message: &str,
     with: &With,
@@ -180,9 +185,9 @@ async fn say(
     }
     let mut body = json!({
         "text": message, "attachments": attachments, "new_topic": with.new, "research": with.deep,
-        "thinking": with.think.map(Think::said),
+        "thinking": with.think.map(Think::said), "urgent": with.urgent,
         "conversation_id": conversation, "private": with.private.map(Private::said),
-        "introduction": with.introduction,
+        "introduction": with.introduction, "edits": with.edits,
     });
     if let Some(said) = &with.topic {
         body["context_id"] = topic(client, said).await?.0.into();
@@ -200,7 +205,7 @@ async fn say(
 }
 
 /// The person's language, for what the server's words say in an answer.
-async fn language(client: &mut Client) -> Result<String> {
+pub async fn language(client: &mut Client) -> Result<String> {
     let me = client.get("/api/v1/me").await?;
     Ok(text(&me["user"], "locale").to_owned())
 }
@@ -289,7 +294,154 @@ pub async fn once(client: &mut Client, said: &str, with: &With, detach: bool, ou
         );
         return Ok(0);
     }
-    watch(client, &id, std::io::stderr().is_terminal(), out).await
+    watched(client, &id, out).await
+}
+
+/// Follows a request that another command started, until its answer.
+pub async fn watched(client: &mut Client, id: &str, out: Out) -> Result<u8> {
+    watch(client, id, std::io::stderr().is_terminal(), out).await
+}
+
+/// A language as somebody says it: its code, or its English name.
+fn spoken(said: &str) -> Result<&'static str> {
+    let said = said.trim();
+    reference::languages()
+        .find(|l| l.code.eq_ignore_ascii_case(said) || l.name.eq_ignore_ascii_case(said))
+        .map(|l| l.code.as_str())
+        .with_context(|| {
+            format!(
+                "no language “{}”: say its English name, or its code of two letters",
+                clean(said)
+            )
+        })
+}
+
+/// Says in another language what somebody says: these words, or a line at a time until the last one.
+pub async fn interpret(
+    client: &mut Client,
+    from: Option<&str>,
+    to: &str,
+    said: &str,
+    out: Out,
+) -> Result<u8> {
+    let to = spoken(to)?;
+    let from = match from {
+        Some(from) => spoken(from)?.to_owned(),
+        None => language(client).await?,
+    };
+    ensure!(from != to, "choose two different languages");
+    let mut talk: Option<String> = None;
+    if !said.trim().is_empty() || !std::io::stdin().is_terminal() {
+        let words = whole(said)?;
+        ensure!(!words.is_empty(), "say what to interpret");
+        return interpreted(client, &from, to, &words, &mut talk, out).await;
+    }
+    if !out.json {
+        eprintln!("{}", out.ink.quiet("One line at a time. An empty line ends it."));
+    }
+    loop {
+        let mut line = String::new();
+        if std::io::stdin().read_line(&mut line)? == 0 || line.trim().is_empty() {
+            return Ok(0);
+        }
+        let ended = interpreted(client, &from, to, line.trim(), &mut talk, out).await?;
+        if ended != 0 {
+            return Ok(ended);
+        }
+    }
+}
+
+/// One thing said. `talk` is the conversation of what was said before.
+async fn interpreted(
+    client: &mut Client,
+    from: &str,
+    to: &str,
+    words: &str,
+    talk: &mut Option<String>,
+    out: Out,
+) -> Result<u8> {
+    let asked = json!({ "text": words, "from": from, "to": to, "conversation_id": talk });
+    let begun = client.post("/api/v1/voice/interpret", &asked).await?;
+    *talk = Some(text(&begun["run"], "conversation_id").to_owned());
+    watch(client, text(&begun["run"], "id"), false, out).await
+}
+
+/// The answers of several models to the message of a request, one after the other, with what each one cost.
+pub async fn compare(
+    client: &mut Client,
+    said: Option<&str>,
+    models: &[String],
+    keep: Option<usize>,
+    out: Out,
+) -> Result<()> {
+    let run = things::request(client, said).await?;
+    let path = format!("/api/v1/runs/{}/compare", part(&run));
+    if !models.is_empty() {
+        let mut asked = Vec::new();
+        for said in models {
+            asked.push(model(client, said).await?);
+        }
+        client.post(&path, &json!({ "models": asked })).await?;
+        if !out.json {
+            eprintln!("{}", out.ink.quiet("They answer. This takes a moment."));
+        }
+    }
+    let mut answers = client.get(&path).await?;
+    if let Some(number) = keep {
+        let one = number
+            .checked_sub(1)
+            .and_then(|n| rows(&answers).get(n))
+            .with_context(|| format!("there is no answer {number}"))?;
+        ensure!(text(one, "status") == "succeeded", "this answer is not there yet");
+        let id = text(one, "run_id");
+        client
+            .call(Method::POST, &format!("/api/v1/runs/{}/version", part(id)), None)
+            .await?;
+        out.done(one, "The conversation goes on from this answer.");
+        return Ok(());
+    }
+    let over = |a: &Value| matches!(text(a, "status"), "succeeded" | "failed" | "cancelled");
+    // Ctrl+C leaves: they answer all the same.
+    while !models.is_empty() && !rows(&answers).iter().all(over) {
+        tokio::time::sleep(std::time::Duration::from_secs(2)).await;
+        answers = client.get(&path).await?;
+    }
+    if out.json {
+        println!("{}", json_text(&answers));
+        return Ok(());
+    }
+    for (n, a) in rows(&answers).iter().enumerate() {
+        let name = match text(a, "model") {
+            "" => "your usual model".to_owned(),
+            name => clean(name),
+        };
+        let tokens =
+            a["tokens_in"].as_i64().unwrap_or_default() + a["tokens_out"].as_i64().unwrap_or_default();
+        let facts = format!(
+            "{}. {name} · {:.4} · {tokens} tokens · {} s{}",
+            n + 1,
+            a["spent_micros"].as_f64().unwrap_or_default() / 1e6,
+            a["worked_ms"].as_i64().unwrap_or_default() / 1000,
+            if a["waits"] == true {
+                ""
+            } else {
+                " · in the conversation"
+            }
+        );
+        eprintln!("{}", out.ink.quiet(&facts));
+        if text(a, "status") == "succeeded" {
+            let id = text(a, "run_id");
+            let answer = client.get(&format!("/api/v1/runs/{}/answer", part(id))).await?;
+            println!("{}\n", clean(text(&answer, "markdown")));
+        } else {
+            eprintln!("{}\n", clean(text(a, "status")).replace('_', " "));
+        }
+    }
+    if rows(&answers).len() > 1 {
+        let short = things::tail(&run);
+        eprintln!("To go on with one: bragnan requests compare {short} --keep NUMBER");
+    }
+    Ok(())
 }
 
 // ── A conversation ──────────────────────────────────────────────────────────
@@ -301,12 +453,15 @@ const HELP: &str = "\
 /start          you do not know where to begin: your assistant gets to know you in a few questions
 /new            the next message starts a new topic
 /topic <name>   talk about this topic; without a name, let your assistant choose
+/edit <message>  ask your last message again in these words: the answer starts from there
+/back           return to the version of the conversation before your last /edit
 /move [topic]   file the last request under another topic; without a name, undo or accept what was said
 /attach <file>  send a file of this computer with the next message
 /private [blank]  a private conversation from the next message; blank: without anything about you
 /model <name>   the model of the next messages; without a name, your usual one
 /deep           the next message is a deep research
 /think <how>    quick: the next message is answered at once; deep: it is thought about longer, and costs more
+/urgent         the next message cannot wait: your other requests stop, and go on by themselves after it
 /stop           stop the last request
 /open [screen]  open the app, or one of its screens
 /quit           leave (Ctrl+D). Requests go on without this terminal
@@ -347,6 +502,8 @@ struct Chat {
     conversation: Option<String>,
     last: Option<String>,
     proposed: Vec<String>,
+    /// The last request before each message that was asked again, the latest last.
+    versions: Vec<String>,
     /// Where the last message was filed by itself, or could be.
     filed: Option<Filed>,
 }
@@ -413,6 +570,27 @@ impl Chat {
                 self.filed = None;
                 said(&format!("Now under “{}”.", clean(text(&moved, "title"))));
             }
+            "edit" => {
+                let last = self.last.clone().context("nothing was asked here yet")?;
+                ensure!(!rest.is_empty(), "say it in other words: /edit MESSAGE");
+                self.with.edits = Some(last.clone());
+                let sent = self.message(client, rest, ink).await;
+                self.with.edits = None;
+                if self.last.as_ref() != Some(&last) {
+                    self.versions.push(last);
+                }
+                sent?;
+            }
+            "back" => {
+                let id = self.versions.last().context("no message was changed here")?;
+                client
+                    .call(Method::POST, &format!("/api/v1/runs/{}/version", part(id)), None)
+                    .await?;
+                self.last = self.versions.pop();
+                self.proposed.clear();
+                self.filed = None;
+                said("Back to the version before. What you ask now goes on from it.");
+            }
             "attach" => {
                 let path = Path::new(rest);
                 ensure!(path.is_file(), "no such file: {}", clean(rest));
@@ -434,6 +612,10 @@ impl Chat {
             "deep" => {
                 self.with.deep = true;
                 said("The next message is a deep research.");
+            }
+            "urgent" => {
+                self.with.urgent = true;
+                said("The next message goes first; your other requests go on by themselves after it.");
             }
             "think" => {
                 let how = <Think as clap::ValueEnum>::from_str(rest, true)
@@ -469,7 +651,7 @@ impl Chat {
         // These were for one message.
         self.with.files.clear();
         (self.with.new, self.with.deep, self.with.introduction) = (false, false, false);
-        self.with.think = None;
+        (self.with.think, self.with.urgent) = (None, false);
         let look = Look {
             ink,
             locale: &self.locale,
@@ -502,6 +684,7 @@ pub async fn chat(client: &mut Client, store: &Store, with: With, ink: Ink) -> R
         conversation: None,
         last: None,
         proposed: Vec::new(),
+        versions: Vec::new(),
         filed: None,
     };
     if let Some(said) = chat.with.topic.take() {

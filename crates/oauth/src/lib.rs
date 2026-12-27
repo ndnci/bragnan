@@ -44,6 +44,8 @@ pub const TOKENS_PURPOSE: &str = "oauth.tokens";
 pub const ATTEMPT_PURPOSE: &str = "oauth.attempt";
 /// Where services send the browser back, under the public URL.
 pub const CALLBACK_PATH: &str = "/api/v1/oauth/callback";
+/// Where the document that describes Bragnan is served (see [`discovery::client_document`]).
+pub const CLIENT_PATH: &str = "/api/v1/oauth/client.json";
 
 /// Who issues the tokens.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, utoipa::ToSchema)]
@@ -102,6 +104,8 @@ pub enum Purpose {
     /// A model provider (ADR-0070).
     Model,
     Calendar,
+    /// An address book, read only (ADR-0192).
+    Contacts,
     /// A personal drive (ADR-0072).
     Drive,
 }
@@ -113,6 +117,7 @@ impl Purpose {
             Purpose::Mcp => "mcp",
             Purpose::Model => "model",
             Purpose::Calendar => "calendar",
+            Purpose::Contacts => "contacts",
             Purpose::Drive => "drive",
         }
     }
@@ -123,6 +128,7 @@ impl Purpose {
             "mcp" => Some(Purpose::Mcp),
             "model" => Some(Purpose::Model),
             "calendar" => Some(Purpose::Calendar),
+            "contacts" => Some(Purpose::Contacts),
             "drive" => Some(Purpose::Drive),
             _ => None,
         }
@@ -184,6 +190,30 @@ pub fn calendar_scopes(p: Provider) -> (&'static [&'static str], &'static [&'sta
     }
 }
 
+/// Scopes asked of a configured provider for contacts, read only, and among them those the person must grant.
+pub fn contacts_scopes(p: Provider) -> (&'static [&'static str], &'static [&'static str]) {
+    match p {
+        Provider::Google => (
+            &[
+                "openid",
+                "email",
+                "https://www.googleapis.com/auth/contacts.readonly",
+            ],
+            &["https://www.googleapis.com/auth/contacts.readonly"],
+        ),
+        Provider::Microsoft => (
+            &[
+                "openid",
+                "email",
+                "offline_access",
+                "https://graph.microsoft.com/Contacts.Read",
+            ],
+            &["https://graph.microsoft.com/Contacts.Read"],
+        ),
+        Provider::Dropbox | Provider::Mcp | Provider::Chatgpt | Provider::Openrouter => (&[], &[]),
+    }
+}
+
 /// Google Drive scope for files Bragnan created or was given (non-sensitive): the default.
 pub const GOOGLE_DRIVE_FILE: &str = "https://www.googleapis.com/auth/drive.file";
 /// Google Drive scope for the whole drive (restricted: a hosted service needs Google's
@@ -240,6 +270,7 @@ pub fn scopes_for(
     match purpose {
         Purpose::Mail => fixed(mail_scopes(p)),
         Purpose::Calendar => fixed(calendar_scopes(p)),
+        Purpose::Contacts => fixed(contacts_scopes(p)),
         Purpose::Drive => drive_scopes(p, google_drive_full),
         Purpose::Mcp | Purpose::Model => (Vec::new(), Vec::new()),
     }
@@ -316,6 +347,14 @@ impl std::fmt::Debug for Clients {
 }
 
 impl Clients {
+    /// The address of the document that describes Bragnan: its client ID at the servers that read it.
+    /// They only accept `https`.
+    pub fn client_document(&self) -> Option<String> {
+        let base = self.redirect_uri.strip_suffix(CALLBACK_PATH)?;
+        base.starts_with("https://")
+            .then(|| format!("{base}{CLIENT_PATH}"))
+    }
+
     pub fn from_config(cfg: &Config) -> Self {
         let mut private = cfg.mcp_private.clone();
         let subs = &cfg.subscriptions;
@@ -510,6 +549,7 @@ mod tests {
             Purpose::Mcp,
             Purpose::Model,
             Purpose::Calendar,
+            Purpose::Contacts,
             Purpose::Drive,
         ] {
             assert_eq!(Purpose::parse(p.as_str()), Some(p));
@@ -520,7 +560,7 @@ mod tests {
     #[test]
     fn required_mail_scopes_are_asked() {
         for p in [Provider::Google, Provider::Microsoft] {
-            for purpose in [Purpose::Mail, Purpose::Calendar] {
+            for purpose in [Purpose::Mail, Purpose::Calendar, Purpose::Contacts] {
                 let (asked, required) = scopes_for(purpose, p, false);
                 assert!(!required.is_empty());
                 assert!(required.iter().all(|r| asked.contains(r)));
@@ -530,6 +570,14 @@ mod tests {
         for p in [Provider::Google, Provider::Microsoft] {
             let mail = mail_scopes(p).1;
             assert!(calendar_scopes(p).0.iter().all(|s| !mail.contains(s)));
+            // Contacts are only read, and nothing else is asked with them.
+            let contacts = contacts_scopes(p).1;
+            assert!(
+                contacts
+                    .iter()
+                    .all(|s| s.to_lowercase().contains("contacts.read"))
+            );
+            assert!(calendar_scopes(p).0.iter().all(|s| !contacts.contains(s)));
         }
     }
 

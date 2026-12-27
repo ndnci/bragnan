@@ -33,6 +33,7 @@ export const SUBJECTS: Record<Subject, IconName> = {
   general: "spark",
   memory: "memory",
   tasks: "tasks",
+  tables: "table",
   calendar: "calendar",
   mail: "mail",
   files: "file",

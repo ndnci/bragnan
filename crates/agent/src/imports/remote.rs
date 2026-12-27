@@ -13,6 +13,9 @@
 //! - The folder arrives as a tar.gz, staged with the upload limit, then unpacked with the
 //!   archive limits (links left out) and previewed as an uploaded archive.
 //!
+//! The assistant may also be asked to take care of it (ADR-0181): the same key, for a day at most, without the one
+//! command it is held to, and the tools of [`crate::tools::old_server`] in one conversation only.
+//!
 //! Logs carry the import's id and sizes, never a key, a path's content or the server's output.
 
 use std::sync::{Arc, Mutex};
@@ -39,6 +42,10 @@ pub const KEY_HOURS: i64 = 24;
 const CONNECT: Duration = Duration::from_secs(10);
 const HANDSHAKE: Duration = Duration::from_secs(30);
 const FETCH: Duration = Duration::from_secs(30 * 60);
+/// What a command says is read this far, on each of its two outputs.
+const HEARD: usize = 64 * 1024;
+/// Commands the assistant runs on one server, at most, those that failed included: it never goes on for ever.
+pub const MAX_COMMANDS: i32 = 200;
 
 /// What the instance allows: private servers named by the administrator, and the upload limit.
 #[derive(Debug, Clone, Default)]
@@ -70,6 +77,50 @@ pub enum Folder {
     Picoclaw,
     /// A path the person gives.
     Path,
+    /// The person does not know, or it is another assistant: Bragnan looks for it.
+    Unknown,
+}
+
+/// Who does the work there.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize, utoipa::ToSchema)]
+#[serde(rename_all = "snake_case")]
+#[schema(as = AgentImportMode)]
+pub enum Mode {
+    /// The server archives one folder, and nothing else can be asked of it.
+    #[default]
+    Simple,
+    /// The assistant looks at the server, brings what it finds and compares.
+    Assistant,
+}
+
+/// What the assistant changes on the server without asking.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize, utoipa::ToSchema)]
+#[serde(rename_all = "snake_case")]
+#[schema(as = AgentImportFreedom)]
+pub enum Freedom {
+    /// Nothing.
+    #[default]
+    Ask,
+    /// What is undone as easily, about the old assistant alone ([`super::commands::Kind::Light`]).
+    Alone,
+}
+
+impl Mode {
+    fn as_str(self) -> &'static str {
+        match self {
+            Mode::Simple => "simple",
+            Mode::Assistant => "assistant",
+        }
+    }
+}
+
+impl Freedom {
+    fn as_str(self) -> &'static str {
+        match self {
+            Freedom::Ask => "ask",
+            Freedom::Alone => "alone",
+        }
+    }
 }
 
 impl Folder {
@@ -83,6 +134,7 @@ impl Folder {
             Folder::Nullclaw => "nullclaw",
             Folder::Picoclaw => "picoclaw",
             Folder::Path => "path",
+            Folder::Unknown => "unknown",
         }
     }
 
@@ -96,6 +148,7 @@ impl Folder {
             "nullclaw" => Folder::Nullclaw,
             "picoclaw" => Folder::Picoclaw,
             "path" => Folder::Path,
+            "unknown" => Folder::Unknown,
             _ => return None,
         })
     }
@@ -114,6 +167,11 @@ pub struct NewRemote {
     /// With `folder: path`: the folder, absolute or from the home directory (`~/…`).
     #[serde(default)]
     pub path: Option<String>,
+    #[serde(default)]
+    pub mode: Mode,
+    /// With `mode: assistant`.
+    #[serde(default)]
+    pub freedom: Freedom,
 }
 
 fn default_port() -> u16 {
@@ -135,9 +193,13 @@ pub struct Remote {
     pub public_key: String,
     /// The ready line for `~/.ssh/authorized_keys`: restricted, expiring, one command.
     pub authorized_key: String,
-    /// The only command the key can run.
+    /// The only command the key can run; empty when the assistant takes care of it.
     pub command: String,
-    /// `waiting`, `fetched`, `failed`, `cancelled` or `expired`.
+    pub mode: Mode,
+    pub freedom: Freedom,
+    /// The last request of the conversation where the assistant takes care of it.
+    pub run_id: Option<Uuid>,
+    /// `waiting`, `working`, `fetched`, `failed`, `cancelled`, `expired` or, once the assistant is done, `finished`.
     pub status: String,
     /// Why the last attempt failed (a code the web app translates).
     pub error: Option<String>,
@@ -204,6 +266,8 @@ pub fn folder_command(folder: Folder, path: Option<&str>) -> Result<(String, Str
         Folder::Nullclaw => "~/.nullclaw",
         Folder::Picoclaw => "~/.picoclaw",
         Folder::Path => path.map(str::trim).unwrap_or_default(),
+        // Nothing to archive before the assistant has found it.
+        Folder::Unknown => return Err(Error::field("folder", "invalid")),
     };
     let invalid = || Error::field("path", "invalid");
     let raw = raw.trim_end_matches('/');
@@ -250,9 +314,22 @@ pub fn folder_command(folder: Folder, path: Option<&str>) -> Result<(String, Str
 /// The `authorized_keys` line: no terminal or forwarding, valid until `expires`, and only the
 /// command that archives the folder, whatever the client asks.
 pub fn authorized_line(public_key: &str, command: &str, expires: OffsetDateTime) -> String {
+    format!(
+        "restrict,{},command=\"{command}\" {public_key}",
+        expiry_time(expires)
+    )
+}
+
+/// The line for the assistant: no terminal or forwarding, valid until `expires`. What it may run is decided here,
+/// one command at a time (ADR-0181).
+pub fn open_line(public_key: &str, expires: OffsetDateTime) -> String {
+    format!("restrict,{} {public_key}", expiry_time(expires))
+}
+
+fn expiry_time(expires: OffsetDateTime) -> String {
     let e = expires.to_offset(time::UtcOffset::UTC);
     format!(
-        "restrict,expiry-time=\"{:04}{:02}{:02}{:02}{:02}Z\",command=\"{command}\" {public_key}",
+        "expiry-time=\"{:04}{:02}{:02}{:02}{:02}Z\"",
         e.year(),
         u8::from(e.month()),
         e.day(),
@@ -307,10 +384,16 @@ type Row = (
     Option<Uuid>,
     OffsetDateTime,
     OffsetDateTime,
+    String,
+    String,
+    Option<Uuid>,
 );
 
-const COLUMNS: &str = "id, host, port, username, folder, path, public_key, status, error, host_key, import_id, \
-                       created_at, expires_at";
+const COLUMNS: &str =
+    "id, host, port, username, folder, path, public_key, status, error, host_key, import_id, \
+                       created_at, expires_at, mode, freedom,
+                       (SELECT r.id FROM runs r WHERE r.conversation_id = agent_import_remotes.conversation_id
+                           AND r.parent_run_id IS NULL ORDER BY r.created_at DESC LIMIT 1)";
 
 fn from_row(r: Row) -> Result<Remote, Error> {
     let folder = Folder::parse(&r.4).ok_or_else(|| Error::new(ErrorKind::Internal, "unknown folder"))?;
@@ -319,14 +402,36 @@ fn from_row(r: Row) -> Result<Remote, Error> {
     } else {
         None
     };
-    let (_, command) = folder_command(folder, path)?;
+    let (mode, freedom) = (
+        if r.13 == "assistant" {
+            Mode::Assistant
+        } else {
+            Mode::Simple
+        },
+        if r.14 == "alone" {
+            Freedom::Alone
+        } else {
+            Freedom::Ask
+        },
+    );
+    let (command, authorized_key) = match mode {
+        Mode::Simple => {
+            let (_, command) = folder_command(folder, path)?;
+            let line = authorized_line(&r.6, &command, r.12);
+            (command, line)
+        }
+        Mode::Assistant => (String::new(), open_line(&r.6, r.12)),
+    };
     Ok(Remote {
         id: r.0,
         host: r.1,
         port: u16::try_from(r.2).map_err(Error::internal)?,
         user: r.3,
         folder,
-        authorized_key: authorized_line(&r.6, &command, r.12),
+        authorized_key,
+        mode,
+        freedom,
+        run_id: r.15,
         path: r.5,
         public_key: r.6,
         command,
@@ -344,7 +449,7 @@ async fn sweep(tx: &mut Tx) -> Result<(), Error> {
     sqlx::query(
         "UPDATE agent_import_remotes SET status = 'expired', key_version = NULL, wrapped_dek = NULL,
                 ciphertext = NULL, finished_at = now()
-         WHERE status = 'waiting' AND expires_at < now()",
+         WHERE status IN ('waiting', 'working') AND expires_at < now()",
     )
     .execute(&mut **tx)
     .await
@@ -357,7 +462,7 @@ pub async fn expire(pool: &sqlx::PgPool) -> Result<u64, sqlx::Error> {
     Ok(sqlx::query(
         "UPDATE agent_import_remotes SET status = 'expired', key_version = NULL, wrapped_dek = NULL,
                 ciphertext = NULL, finished_at = now()
-         WHERE status = 'waiting' AND expires_at < now()",
+         WHERE status IN ('waiting', 'working') AND expires_at < now()",
     )
     .execute(pool)
     .await?
@@ -377,7 +482,10 @@ pub async fn create(db: &Db, env: &Envelope, scope: Scope, req: &NewRemote) -> R
     if !valid_user(user) {
         return Err(Error::field("user", "invalid"));
     }
-    let (path, _) = folder_command(req.folder, req.path.as_deref())?;
+    let path = match (req.mode, req.folder) {
+        (Mode::Assistant, Folder::Unknown) => "~".to_owned(),
+        _ => folder_command(req.folder, req.path.as_deref())?.0,
+    };
     let id = Uuid::now_v7();
     let mut seed = Zeroizing::new([0u8; 32]);
     getrandom::fill(seed.as_mut()).map_err(|_| Error::new(ErrorKind::Internal, "No randomness."))?;
@@ -388,10 +496,24 @@ pub async fn create(db: &Db, env: &Envelope, scope: Scope, req: &NewRemote) -> R
     let expires = OffsetDateTime::now_utc() + time::Duration::hours(KEY_HOURS);
     let mut tx = db.scoped(scope).await?;
     sweep(&mut tx).await?;
+    if req.mode == Mode::Assistant {
+        let another: bool =
+            sqlx::query_scalar("SELECT EXISTS (SELECT 1 FROM agent_import_remotes WHERE status = 'working')")
+                .fetch_one(&mut *tx)
+                .await
+                .map_err(db_err)?;
+        if another {
+            return Err(ssh_error(
+                ErrorKind::Conflict,
+                "one_at_a_time",
+                "Your assistant is already taking care of another server.",
+            ));
+        }
+    }
     let row: Row = sqlx::query_as(sqlx::AssertSqlSafe(format!(
         "INSERT INTO agent_import_remotes (id, tenant_id, user_id, host, port, username, folder, path, public_key,
-                key_version, wrapped_dek, ciphertext, expires_at)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13) RETURNING {COLUMNS}"
+                key_version, wrapped_dek, ciphertext, expires_at, mode, freedom)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15) RETURNING {COLUMNS}"
     )))
     .bind(id)
     .bind(scope.tenant_id)
@@ -406,6 +528,8 @@ pub async fn create(db: &Db, env: &Envelope, scope: Scope, req: &NewRemote) -> R
     .bind(&sealed.wrapped_dek)
     .bind(&sealed.ciphertext)
     .bind(expires)
+    .bind(req.mode.as_str())
+    .bind(req.freedom.as_str())
     .fetch_one(&mut *tx)
     .await
     .map_err(db_err)?;
@@ -414,11 +538,12 @@ pub async fn create(db: &Db, env: &Envelope, scope: Scope, req: &NewRemote) -> R
     from_row(row)
 }
 
-/// The caller's imports over SSH still waiting for their folder, newest first.
+/// The caller's imports over SSH that still have their key, newest first.
 pub async fn list(tx: &mut Tx) -> Result<Vec<Remote>, Error> {
     sweep(tx).await?;
     let rows: Vec<Row> = sqlx::query_as(sqlx::AssertSqlSafe(format!(
-        "SELECT {COLUMNS} FROM agent_import_remotes WHERE status = 'waiting' ORDER BY created_at DESC LIMIT 20"
+        "SELECT {COLUMNS} FROM agent_import_remotes WHERE status IN ('waiting', 'working')
+         ORDER BY created_at DESC LIMIT 20"
     )))
     .fetch_all(&mut **tx)
     .await
@@ -441,8 +566,10 @@ pub async fn get(tx: &mut Tx, id: Uuid) -> Result<Remote, Error> {
 pub async fn cancel(db: &Db, scope: Scope, id: Uuid) -> Result<Remote, Error> {
     let mut tx = db.scoped(scope).await?;
     let current = get(&mut tx, id).await?;
-    if current.status == "waiting" {
-        end(&mut tx, id, "cancelled", None, None).await?;
+    match current.status.as_str() {
+        "waiting" => end(&mut tx, id, "cancelled", None, None).await?,
+        "working" => end(&mut tx, id, "cancelled", None, current.import_id).await?,
+        _ => {}
     }
     let out = get(&mut tx, id).await?;
     tx.commit().await.map_err(db_err)?;
@@ -490,6 +617,11 @@ async fn note(db: &Db, scope: Scope, id: Uuid, error: &str) {
 
 /// A waiting import with its sealed key.
 async fn waiting(db: &Db, scope: Scope, id: Uuid) -> Result<(Remote, Sealed), Error> {
+    keyed(db, scope, id, "waiting").await
+}
+
+/// An import that is at `status`, with its sealed key.
+async fn keyed(db: &Db, scope: Scope, id: Uuid, status: &str) -> Result<(Remote, Sealed), Error> {
     let mut tx = db.scoped(scope).await?;
     sweep(&mut tx).await?;
     let remote = get(&mut tx, id).await?;
@@ -501,7 +633,7 @@ async fn waiting(db: &Db, scope: Scope, id: Uuid) -> Result<(Remote, Sealed), Er
             .map_err(db_err)?;
     tx.commit().await.map_err(db_err)?;
     match (remote.status.as_str(), sealed) {
-        ("waiting", (Some(v), Some(w), Some(c))) => Ok((
+        (is, (Some(v), Some(w), Some(c))) if is == status => Ok((
             remote,
             Sealed {
                 key_version: u32::try_from(v).map_err(Error::internal)?,
@@ -594,19 +726,15 @@ pub async fn fetch(
     confirmed: &str,
 ) -> Result<AgentImport, Error> {
     let (remote, sealed) = waiting(&x.db, scope, id).await?;
-    let confirmed = confirmed.trim();
-    if !confirmed.starts_with("SHA256:") || confirmed.len() > 100 {
-        return Err(Error::field("host_key", "invalid"));
+    if remote.mode != Mode::Simple {
+        return Err(Error::field("mode", "invalid"));
     }
+    let confirmed = fingerprint(confirmed)?;
     let staged =
         match tokio::time::timeout(FETCH, download(x, settings, scope, &remote, &sealed, confirmed)).await {
             Ok(Ok(s)) => s,
             Ok(Err(e)) => {
-                let code = e
-                    .fields
-                    .first()
-                    .map(|f| f.code.clone())
-                    .unwrap_or_else(|| "failed".into());
+                let code = code_of(&e);
                 note(&x.db, scope, id, &code).await;
                 tracing::info!(remote = %id, code = %code, "ssh import fetch failed");
                 return Err(e);
@@ -642,6 +770,21 @@ pub async fn fetch(
     created
 }
 
+/// The fingerprint a person confirmed, when it looks like one.
+fn fingerprint(confirmed: &str) -> Result<&str, Error> {
+    let confirmed = confirmed.trim();
+    if !confirmed.starts_with("SHA256:") || confirmed.len() > 100 {
+        return Err(Error::field("host_key", "invalid"));
+    }
+    Ok(confirmed)
+}
+
+fn code_of(e: &Error) -> String {
+    e.fields
+        .first()
+        .map_or_else(|| "failed".to_owned(), |f| f.code.clone())
+}
+
 async fn download(
     x: &Imports,
     settings: &Settings,
@@ -650,6 +793,19 @@ async fn download(
     sealed: &Sealed,
     confirmed: &str,
 ) -> Result<bragnan_storage::Staged, Error> {
+    let session = open(&x.env, settings, scope, remote, sealed, confirmed).await?;
+    archive(x, settings, session, &remote.command).await
+}
+
+/// Opens a session with the import's key, on the server whose host key was confirmed.
+async fn open(
+    env: &Envelope,
+    settings: &Settings,
+    scope: Scope,
+    remote: &Remote,
+    sealed: &Sealed,
+    confirmed: &str,
+) -> Result<client::Handle<Check>, Error> {
     let stream = connect(settings, &remote.host, remote.port).await?;
     let seen = Arc::new(Mutex::new(None));
     let check = Check {
@@ -677,7 +833,7 @@ async fn download(
             }
         };
     let key = {
-        let seed = x.env.open(scope.tenant_id, remote.id, PURPOSE, sealed)?;
+        let seed = env.open(scope.tenant_id, remote.id, PURPOSE, sealed)?;
         let seed: &[u8; 32] = seed
             .as_slice()
             .try_into()
@@ -695,11 +851,18 @@ async fn download(
             "The server did not accept the key: add the line to authorized_keys of this account.",
         ));
     }
+    Ok(session)
+}
+
+/// What `command` writes, an archive, staged here.
+async fn archive(
+    x: &Imports,
+    settings: &Settings,
+    session: client::Handle<Check>,
+    command: &str,
+) -> Result<bragnan_storage::Staged, Error> {
     let channel = session.channel_open_session().await.map_err(|_| unreachable())?;
-    channel
-        .exec(true, remote.command.as_str())
-        .await
-        .map_err(|_| unreachable())?;
+    channel.exec(true, command).await.map_err(|_| unreachable())?;
     let exit: Arc<Mutex<Option<u32>>> = Arc::new(Mutex::new(None));
     let status = exit.clone();
     let body = futures_util::stream::unfold(channel, move |mut ch| {
@@ -744,6 +907,295 @@ async fn download(
         ));
     }
     Ok(staged)
+}
+
+// ── The assistant takes care of it (ADR-0181) ───────────────────────────────
+
+/// The instance's part in what the assistant does on a server.
+#[derive(Clone)]
+pub struct Access {
+    pub stores: Arc<bragnan_files::Stores>,
+    pub env: Envelope,
+    pub mode: bragnan_core::config::Mode,
+    pub limits: bragnan_files::Limits,
+    /// Private servers named by the administrator.
+    pub private_hosts: Vec<String>,
+    pub max_upload: u64,
+}
+
+impl Access {
+    pub fn from_config(
+        cfg: &bragnan_core::config::Config,
+        env: Envelope,
+        stores: Arc<bragnan_files::Stores>,
+    ) -> Self {
+        Self {
+            stores,
+            env,
+            mode: cfg.mode,
+            limits: bragnan_files::Limits {
+                default_quota: cfg.files.default_quota_bytes,
+                scanning: cfg.files.clamav_addr.is_some(),
+            },
+            private_hosts: cfg.import_ssh_private_hosts.clone(),
+            max_upload: cfg.files.max_upload_bytes,
+        }
+    }
+
+    pub fn imports(&self, db: &Db) -> Imports {
+        Imports {
+            db: db.clone(),
+            stores: self.stores.clone(),
+            env: self.env.clone(),
+            mode: self.mode,
+            limits: self.limits,
+        }
+    }
+
+    fn settings(&self) -> Settings {
+        Settings {
+            private_hosts: self.private_hosts.clone(),
+            max_bytes: super::largest(self.max_upload, &self.stores.staging_dir()),
+        }
+    }
+}
+
+/// Checks that the server lets the key in and that it is the one the person confirmed, then lets the assistant work
+/// there: the request is made next, and takes the import with [`give`].
+pub async fn begin(
+    db: &Db,
+    env: &Envelope,
+    settings: &Settings,
+    scope: Scope,
+    id: Uuid,
+    confirmed: &str,
+) -> Result<Remote, Error> {
+    let (remote, sealed) = waiting(db, scope, id).await?;
+    if remote.mode != Mode::Assistant {
+        return Err(Error::field("mode", "invalid"));
+    }
+    let confirmed = fingerprint(confirmed)?;
+    match open(env, settings, scope, &remote, &sealed, confirmed).await {
+        Ok(session) => {
+            let _ = session
+                .disconnect(russh::Disconnect::ByApplication, "", "en")
+                .await;
+        }
+        Err(e) => {
+            note(db, scope, id, &code_of(&e)).await;
+            return Err(e);
+        }
+    }
+    let mut tx = db.scoped(scope).await?;
+    sqlx::query(
+        "UPDATE agent_import_remotes SET host_key = $2, error = NULL WHERE id = $1 AND status = 'waiting'",
+    )
+    .bind(id)
+    .bind(confirmed)
+    .execute(&mut *tx)
+    .await
+    .map_err(db_err)?;
+    let out = get(&mut tx, id).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(out)
+}
+
+/// Gives a server whose key was checked to a conversation, with the request that starts there.
+pub async fn give(tx: &mut Tx, id: Uuid, conversation: Uuid) -> Result<(), Error> {
+    let given = sqlx::query(
+        "UPDATE agent_import_remotes SET status = 'working', conversation_id = $2
+         WHERE id = $1 AND status = 'waiting' AND mode = 'assistant' AND host_key IS NOT NULL
+           AND NOT EXISTS (SELECT 1 FROM agent_import_remotes o WHERE o.status = 'working')",
+    )
+    .bind(id)
+    .bind(conversation)
+    .execute(&mut **tx)
+    .await
+    .map_err(db_err)?
+    .rows_affected();
+    if given == 0 {
+        return Err(ssh_error(
+            ErrorKind::Conflict,
+            "not_waiting",
+            "This import is no longer waiting for its folder.",
+        ));
+    }
+    Ok(())
+}
+
+/// The server a conversation takes care of, while it has its key.
+pub async fn of_conversation(tx: &mut Tx, conversation: Uuid) -> Result<Option<Remote>, Error> {
+    sweep(tx).await?;
+    let row: Option<Row> = sqlx::query_as(sqlx::AssertSqlSafe(format!(
+        "SELECT {COLUMNS} FROM agent_import_remotes WHERE conversation_id = $1 AND status = 'working'"
+    )))
+    .bind(conversation)
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    row.map(from_row).transpose()
+}
+
+/// The server the request `run` takes care of: the one of its conversation, and of no other.
+pub async fn of_run(db: &Db, scope: Scope, run: Uuid) -> Result<Option<Remote>, Error> {
+    let mut tx = db.scoped(scope).await?;
+    let conversation: Option<Uuid> =
+        sqlx::query_scalar("SELECT conversation_id FROM runs WHERE id = $1 AND parent_run_id IS NULL")
+            .bind(run)
+            .fetch_optional(&mut *tx)
+            .await
+            .map_err(db_err)?;
+    let found = match conversation {
+        Some(c) => of_conversation(&mut tx, c).await?,
+        None => None,
+    };
+    tx.commit().await.map_err(db_err)?;
+    Ok(found)
+}
+
+/// The assistant is done, or the person stops it: the key is deleted.
+pub async fn leave(db: &Db, scope: Scope, remote: &Remote) -> Result<(), Error> {
+    let mut tx = db.scoped(scope).await?;
+    end(&mut tx, remote.id, "finished", None, remote.import_id).await?;
+    tx.commit().await.map_err(db_err)
+}
+
+/// What a command answered.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct Heard {
+    pub out: Vec<u8>,
+    pub err: Vec<u8>,
+    /// It said more than what is kept.
+    pub cut: bool,
+    /// `None`: it did not end by itself.
+    pub code: Option<u32>,
+}
+
+/// Counts one more command, or refuses it: there is an end to them.
+async fn count(db: &Db, scope: Scope, id: Uuid) -> Result<(), Error> {
+    let mut tx = db.scoped(scope).await?;
+    let counted = sqlx::query(
+        "UPDATE agent_import_remotes SET commands = commands + 1
+         WHERE id = $1 AND status = 'working' AND commands < $2",
+    )
+    .bind(id)
+    .bind(MAX_COMMANDS)
+    .execute(&mut *tx)
+    .await
+    .map_err(db_err)?
+    .rows_affected();
+    tx.commit().await.map_err(db_err)?;
+    if counted == 0 {
+        return Err(ssh_error(
+            ErrorKind::Conflict,
+            "too_many_commands",
+            "No more commands may be run on this server. Finish with what is known, and tell the person.",
+        ));
+    }
+    Ok(())
+}
+
+/// Runs one command there. It is stopped, here and there, after `limit` or when `stop` is heard.
+#[allow(clippy::too_many_arguments)]
+pub async fn run(
+    db: &Db,
+    access: &Access,
+    scope: Scope,
+    id: Uuid,
+    line: &str,
+    input: Option<&str>,
+    limit: Duration,
+    stop: &tokio_util::sync::CancellationToken,
+) -> Result<Heard, Error> {
+    let (remote, sealed) = keyed(db, scope, id, "working").await?;
+    count(db, scope, id).await?;
+    let confirmed = remote.host_key.clone().unwrap_or_default();
+    let session = open(
+        &access.env,
+        &access.settings(),
+        scope,
+        &remote,
+        &sealed,
+        &confirmed,
+    )
+    .await?;
+    let mut channel = session.channel_open_session().await.map_err(|_| unreachable())?;
+    channel.exec(true, line).await.map_err(|_| unreachable())?;
+    if let Some(text) = input {
+        channel.data(text.as_bytes()).await.map_err(|_| unreachable())?;
+    }
+    channel.eof().await.map_err(|_| unreachable())?;
+    let mut heard = Heard::default();
+    let listening = async {
+        while let Some(message) = channel.wait().await {
+            let (to, data) = match message {
+                ChannelMsg::Data { data } => (&mut heard.out, data),
+                ChannelMsg::ExtendedData { data, .. } => (&mut heard.err, data),
+                ChannelMsg::ExitStatus { exit_status } => {
+                    heard.code = Some(exit_status);
+                    continue;
+                }
+                ChannelMsg::Close => break,
+                _ => continue,
+            };
+            let room = HEARD.saturating_sub(to.len());
+            heard.cut |= data.len() > room;
+            to.extend_from_slice(&data[..data.len().min(room)]);
+        }
+    };
+    let ended = tokio::select! {
+        () = listening => true,
+        () = tokio::time::sleep(limit) => false,
+        () = stop.cancelled() => false,
+    };
+    if !ended {
+        // Its own time limit there ends it too, should this not be heard.
+        let _ = channel.signal(russh::Sig::KILL).await;
+        let _ = channel.close().await;
+    }
+    let _ = session
+        .disconnect(russh::Disconnect::ByApplication, "", "en")
+        .await;
+    Ok(heard)
+}
+
+/// Brings a folder from the server and previews it, whatever assistant it is from.
+pub async fn bring(
+    db: &Db,
+    access: &Access,
+    scope: Scope,
+    id: Uuid,
+    folder: &str,
+) -> Result<AgentImport, Error> {
+    let x = &access.imports(db);
+    let (path, command) = folder_command(Folder::Path, Some(folder))?;
+    let (remote, sealed) = keyed(&x.db, scope, id, "working").await?;
+    count(&x.db, scope, id).await?;
+    let confirmed = remote.host_key.clone().unwrap_or_default();
+    let settings = access.settings();
+    let session = open(&x.env, &settings, scope, &remote, &sealed, &confirmed).await?;
+    let staged = tokio::time::timeout(FETCH, archive(x, &settings, session, &command))
+        .await
+        .map_err(|_| {
+            ssh_error(
+                ErrorKind::Validation,
+                "timeout",
+                "Fetching the folder took too long.",
+            )
+        })??;
+    let name = format!("{}@{}:{path}", remote.user, remote.host);
+    let created = super::create_any(x, scope, &staged, Some(name)).await;
+    staged.discard().await;
+    let import = created?;
+    let mut tx = x.db.scoped(scope).await?;
+    sqlx::query("UPDATE agent_import_remotes SET import_id = $2 WHERE id = $1 AND status = 'working'")
+        .bind(id)
+        .bind(import.id)
+        .execute(&mut *tx)
+        .await
+        .map_err(db_err)?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(import)
 }
 
 #[cfg(test)]
@@ -825,6 +1277,10 @@ mod tests {
         assert_eq!(
             line,
             "restrict,expiry-time=\"202612150905Z\",command=\"tar -czf - '.hermes'\" ssh-ed25519 AAAAC3Nza x"
+        );
+        assert_eq!(
+            open_line("ssh-ed25519 AAAAC3Nza x", at),
+            "restrict,expiry-time=\"202612150905Z\" ssh-ed25519 AAAAC3Nza x"
         );
     }
 

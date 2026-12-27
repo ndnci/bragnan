@@ -1,9 +1,12 @@
 "use client";
 
-import { Alert, Button } from "@mantine/core";
+import { Button } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import {
+  IconAddressBook,
   IconApi,
   IconApps,
+  IconVideo,
   IconArrowsExchange,
   IconBellRinging,
   IconBooks,
@@ -29,6 +32,7 @@ import {
   IconBrandWhatsapp,
   IconBrandZulip,
   IconBrandWindows,
+  IconBuilding,
   IconCalendar,
   IconCertificate,
   IconChartBar,
@@ -57,6 +61,7 @@ import {
   IconVault,
   IconWorldSearch,
   IconTelescope,
+  IconTimeline,
   type Icon,
   IconUsersGroup,
 } from "@tabler/icons-react";
@@ -90,6 +95,8 @@ const ICONS: Record<string, Icon> = {
   microsoft: IconBrandWindows,
   dropbox: IconBrandDropbox,
   oidc: IconId,
+  saml: IconBuilding,
+  ldap: IconAddressBook,
   telegram: IconBrandTelegram,
   whatsapp: IconBrandWhatsapp,
   discord: IconBrandDiscord,
@@ -129,6 +136,7 @@ const ICONS: Record<string, Icon> = {
   private_vaults: IconVault,
   private_ssh: IconServer,
   app_registries: IconApps,
+  video_sites: IconVideo,
   app_publishers: IconCertificate,
   trusted_proxies: IconRoute,
   update_channel: IconRefresh,
@@ -147,6 +155,7 @@ const ICONS: Record<string, Icon> = {
   papers: IconBooks,
   together: IconSchool,
   tuning_localai: IconServer,
+  traces: IconTimeline,
 };
 
 /** Administration → Connected services, Single sign-on, Chat apps…: what used to be variables (ADR-0083). */
@@ -159,6 +168,7 @@ export const NetworkSettings = () => (
     <OptionCard id="private" />
     <OptionCard id="proxies" />
     <OptionCard id="trusted" />
+    <OptionCard id="videos" />
   </div>
 );
 
@@ -183,6 +193,7 @@ export function OptionCard({ id, only }: OptionsOf) {
     private: { title: t("network.private"), intro: t("network.intro") },
     proxies: { title: t("network.proxies") },
     trusted: { title: t("network.trusted") },
+    videos: { title: t("units.video_sites.name") },
     updates: { title: t("updates.title") },
     installCount: { title: t("units.install_count.name") },
     backups: { title: t("units.backups.name") },
@@ -310,7 +321,9 @@ function OptionRow({
           )}
         </div>
         <small className="block text-[11px] text-muted">
-          {s.id === "oidc" ? t("units.oidc.about", { provider: providerName(s) }) : t(`units.${s.id}.about`)}
+          {s.id === "oidc" || s.id === "saml"
+            ? t(`units.${s.id}.about`, { provider: providerName(s) })
+            : t(`units.${s.id}.about`)}
         </small>
         <Now setting={s} />
         {s.id === "web_search" && !locked && <SearchPart />}
@@ -439,7 +452,7 @@ export function OpenOption({
   section,
   allow,
 }: {
-  section: "services" | "chatApps" | "network";
+  section: "services" | "chatApps" | "network" | "features";
   allow?: boolean;
 }) {
   const t = useTranslations("options");

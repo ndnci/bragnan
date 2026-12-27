@@ -3,6 +3,9 @@
  * says. The server decides who may choose; this only presents its answer.
  */
 
+/** Models that answer one message at once, besides the one that did (ADR-0200): `contracts/limits.json` says where the server has it. */
+export const MOST_COMPARED = 3;
+
 export interface ChoosableModel {
   provider_id: string;
   provider_label: string;

@@ -14,8 +14,10 @@
     "lint": "tsc --noEmit",
     "test": "vitest run"
   },
+  "dependencies": {
+    "@bragnan/client": "workspace:*"
+  },
   "devDependencies": {
-    "@bragnan/client": "workspace:*",
     "@bragnan/i18n": "workspace:*",
     "@bragnan/sdk": "workspace:*",
     "@types/node": "26.6.12",

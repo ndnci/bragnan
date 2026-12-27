@@ -1,7 +1,8 @@
+// cspell:ignore Lilas
 //! How a person likes the app to show things: small choices made on the screen itself, kept with
 //! the account so that every device shows them alike (ADR-0092).
 
-use bragnan_core::{error::Error, layouts};
+use bragnan_core::{error::Error, layouts, personal, redact};
 use serde::{Deserialize, Serialize};
 
 /// What was chosen; a choice never made has its default, one from a later version is ignored.
@@ -29,6 +30,11 @@ pub struct Preferences {
     pub learning: String,
     /// Whether this person's requests are filed under topics by themselves: one of [`TOPICS`].
     pub topics: String,
+    /// Which of their requests give way to one they mark as urgent (ADR-0172): one of [`URGENT`].
+    pub urgent: String,
+    /// Their requests see each other, tell each other what they found, wait for one another and hand work over
+    /// (ADR-0173).
+    pub together: bool,
     /// What this person corrects by hand teaches their assistant (ADR-0134). Off, nothing is learned from it
     /// and nothing learned from it is used, whatever the ones below say.
     pub corrections: bool,
@@ -44,6 +50,22 @@ pub struct Preferences {
     pub corrections_notifications: bool,
     /// The email drafts they rewrite before sending them.
     pub corrections_drafts: bool,
+    /// The tasks left to the assistant are begun by it, without waiting for this person (ADR-0163).
+    pub tasks_alone: bool,
+    /// The assistant looks after their automations: it proposes better ones and repairs programs (ADR-0194).
+    pub automation_care: bool,
+    /// The limits that stop their requests again and again: better ones are proposed (ADR-0223).
+    pub corrections_limits: bool,
+    /// How many times one request goes on by itself at a limit of the instance: one of [`GO_ON_ALONE`], 0 never.
+    pub go_on_alone: i32,
+    /// What the assistant does when it tidies their memory: one of [`MEMORY_TIDY`] (ADR-0191).
+    pub memory_tidy: String,
+    /// Where a weighty action that nobody is asked about is looked at once more: one of [`SECOND_OPINION`].
+    pub second_opinion: String,
+    /// Personal data is taken out of what is sent to every model that is not on their own network (ADR-0197).
+    pub hide_personal: bool,
+    /// What is hidden besides what is recognized by itself, whatever its capitals.
+    pub hidden_words: Vec<String>,
     /// The rows of the avatar's menu that also have a button in the bar at the top, between the search
     /// and the notifications: what [`header_item`] knows. The app shows them in the menu's order.
     pub header: Vec<String>,
@@ -51,12 +73,13 @@ pub struct Preferences {
 
 /// The rows of the avatar's menu, besides the workspaces: the places of `apps/web/src/lib/menu.ts` in
 /// their order, the theme and signing out.
-pub const HEADER_ITEMS: [&str; 15] = [
+pub const HEADER_ITEMS: [&str; 16] = [
     "activity",
     "files",
     "memory",
     "vault",
     "tasks",
+    "tables",
     "calendar",
     "automations",
     "stats",
@@ -87,11 +110,23 @@ pub fn header_item(item: &str) -> bool {
 /// As the instance does, or as this person prefers (ADR-0116).
 pub const TOPICS: [&str; 4] = ["instance", "auto", "propose", "off"];
 
+/// All of them, as few as it takes for the urgent one to start, or no request is urgent.
+pub const URGENT: [&str; 3] = ["all", "needed", "off"];
+
 /// As the instance does, or more carefully than it: proposed first, or not at all (ADR-0095).
 pub const LEARNING: [&str; 3] = ["instance", "propose", "off"];
 
+/// The person answers what is proposed, what says the same is put together at once, or nothing is looked at (ADR-0191).
+pub const MEMORY_TIDY: [&str; 3] = ["propose", "apply", "off"];
+
+/// Where the assistant acts without asking, everywhere, or nowhere (ADR-0195).
+pub const SECOND_OPINION: [&str; 3] = ["free", "always", "never"];
+
 /// An hour, six, a day, three days, a week, a month, three months, for good.
 pub const CARD_HOURS: [i32; 8] = [1, 6, 24, 72, 168, 720, 2160, 0];
+
+/// Never, or this many times: each one spends as much again as the instance allows one request.
+pub const GO_ON_ALONE: [i32; 6] = [0, 1, 2, 3, 5, 10];
 
 impl Default for Preferences {
     fn default() -> Self {
@@ -106,6 +141,8 @@ impl Default for Preferences {
             sphere: layouts::SPHERE[0].into(),
             learning: LEARNING[0].into(),
             topics: TOPICS[0].into(),
+            urgent: URGENT[0].into(),
+            together: true,
             corrections: true,
             corrections_topics: true,
             corrections_files: true,
@@ -113,9 +150,36 @@ impl Default for Preferences {
             corrections_approvals: true,
             corrections_notifications: true,
             corrections_drafts: true,
+            tasks_alone: true,
+            automation_care: true,
+            corrections_limits: true,
+            go_on_alone: 0,
+            memory_tidy: MEMORY_TIDY[0].into(),
+            second_opinion: SECOND_OPINION[0].into(),
+            hide_personal: false,
+            hidden_words: Vec::new(),
             header: Vec::new(),
         }
     }
+}
+
+/// Why these words cannot be kept, as a stable code.
+fn check_words(words: &[String]) -> Result<(), &'static str> {
+    if words.len() > personal::MOST_WORDS {
+        return Err("too_many");
+    }
+    let length = personal::SHORTEST_WORD..=personal::LONGEST_WORD;
+    if words
+        .iter()
+        .any(|w| !length.contains(&w.trim().chars().count()) || w.chars().any(char::is_control))
+    {
+        return Err("length");
+    }
+    // This list is read by the app and shown in it: a password has the vault.
+    if words.iter().any(|w| redact::looks_like_secret(w)) {
+        return Err("contains_secret");
+    }
+    Ok(())
 }
 
 /// The choices to change; the others stay.
@@ -142,6 +206,10 @@ pub struct PreferencesUpdate {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub topics: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
+    pub urgent: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub together: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub corrections: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub corrections_topics: Option<bool>,
@@ -156,6 +224,22 @@ pub struct PreferencesUpdate {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub corrections_drafts: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
+    pub tasks_alone: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub automation_care: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub corrections_limits: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub go_on_alone: Option<i32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub memory_tidy: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub second_opinion: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hide_personal: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hidden_words: Option<Vec<String>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub header: Option<Vec<String>>,
 }
 
@@ -163,6 +247,9 @@ impl PreferencesUpdate {
     pub fn check(&self) -> Result<(), Error> {
         if self.cards_hours.is_some_and(|hours| !CARD_HOURS.contains(&hours)) {
             return Err(Error::field("cards_hours", "invalid"));
+        }
+        if self.go_on_alone.is_some_and(|n| !GO_ON_ALONE.contains(&n)) {
+            return Err(Error::field("go_on_alone", "invalid"));
         }
         if self
             .layout
@@ -192,8 +279,28 @@ impl PreferencesUpdate {
         {
             return Err(Error::field("learning", "invalid"));
         }
+        if self
+            .memory_tidy
+            .as_deref()
+            .is_some_and(|how| !MEMORY_TIDY.contains(&how))
+        {
+            return Err(Error::field("memory_tidy", "invalid"));
+        }
+        if self
+            .second_opinion
+            .as_deref()
+            .is_some_and(|how| !SECOND_OPINION.contains(&how))
+        {
+            return Err(Error::field("second_opinion", "invalid"));
+        }
+        if let Some(words) = &self.hidden_words {
+            check_words(words).map_err(|code| Error::field("hidden_words", code))?;
+        }
         if self.topics.as_deref().is_some_and(|how| !TOPICS.contains(&how)) {
             return Err(Error::field("topics", "invalid"));
+        }
+        if self.urgent.as_deref().is_some_and(|how| !URGENT.contains(&how)) {
+            return Err(Error::field("urgent", "invalid"));
         }
         if self
             .header
@@ -212,10 +319,32 @@ mod tests {
     use super::*;
 
     #[test]
+    fn hidden_words_are_short_and_no_secrets() {
+        let refused = |words: Vec<String>| {
+            let update = PreferencesUpdate {
+                hidden_words: Some(words),
+                ..PreferencesUpdate::default()
+            };
+            update.check().err().map(|e| e.fields[0].code.clone())
+        };
+        assert_eq!(refused(vec!["rue des Lilas".into(), "Li".into()]), None);
+        assert_eq!(refused(vec!["a ".into()]).as_deref(), Some("length"));
+        assert_eq!(refused(vec!["a".repeat(81)]).as_deref(), Some("length"));
+        assert_eq!(refused(vec!["ab".into(); 101]).as_deref(), Some("too_many"));
+        let token = format!("ghp_{}", "aB3dE6gH9jK2mN5pQ8sT1vW4xY7zA0cD3fG6");
+        assert_eq!(refused(vec![token]).as_deref(), Some("contains_secret"));
+    }
+
+    #[test]
     fn missing_and_unknown_choices_do_not_matter() {
         assert_eq!(
             serde_json::from_str::<Preferences>("{}").unwrap(),
             Preferences::default()
+        );
+        // What is not changed is not written: it would take the place of what was chosen.
+        assert_eq!(
+            serde_json::to_string(&PreferencesUpdate::default()).unwrap(),
+            "{}"
         );
         let later: Preferences = serde_json::from_str(r#"{"steps_open":true,"later":1}"#).unwrap();
         assert!(later.steps_open && later.cards_open && later.cards_private && later.hologram);

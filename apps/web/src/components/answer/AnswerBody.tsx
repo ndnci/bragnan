@@ -1,14 +1,17 @@
 "use client";
 
 import { Button } from "@mantine/core";
+import { screensOf } from "@bragnan/client/screens";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { withoutChoices, type RunStep, type RunStopped, type RunView } from "@/lib/runStream";
 import { ApiReview } from "../panels/ApisSettings";
+import { McpReview } from "../panels/McpProposal";
 import { ScriptReview } from "../panels/automations/Script";
 import { Created } from "../run/Created";
 import { PicturesNote } from "../run/ModelTrouble";
 import { ProposalReview } from "../run/Proposal";
+import { ServerScreens } from "../run/ServerScreen";
 import { SiteRefused } from "../run/SiteRefused";
 import { Markdown } from "../Markdown";
 import { AnswerValues } from "./context";
@@ -35,6 +38,16 @@ function madeBy(steps: readonly RunStep[]) {
     if (s.tool === "api_connect") apis.set(s.subject.id, true);
     else if (s.tool === "api_update" && !apis.has(s.subject.id)) apis.set(s.subject.id, false);
   }
+  // The MCP servers it proposed to connect (ADR-0185).
+  const servers = [
+    ...new Set(
+      steps
+        .filter(
+          (s) => s.status === "succeeded" && s.tool === "connect_mcp_server" && s.subject?.kind === "mcp",
+        )
+        .map((s) => s.subject?.id ?? ""),
+    ),
+  ].filter(Boolean);
   // The settings it proposed to change (ADR-0140).
   const proposals = [
     ...new Set(
@@ -43,6 +56,8 @@ function madeBy(steps: readonly RunStep[]) {
         .map((s) => s.subject?.id ?? ""),
     ),
   ].filter(Boolean);
+  // The screens of connected servers, in the order of their calls (ADR-0165).
+  const screens = screensOf(steps);
   // Sites that refused the server's address, one card each, three at most (ADR-0137).
   const refusedSites = [
     ...new Set(
@@ -51,14 +66,20 @@ function madeBy(steps: readonly RunStep[]) {
       ),
     ),
   ].slice(0, 3);
-  return { scripts, apis, proposals, refusedSites };
+  return { scripts, apis, servers, proposals, screens, refusedSites };
 }
 
 /** Whether there is something to read, or to decide, in the answer of a request. */
 export function isAnswered(view: RunView): boolean {
-  const { scripts, apis, proposals } = madeBy(view.steps);
+  const { scripts, apis, servers, proposals, screens } = madeBy(view.steps);
   return (
-    view.text !== "" || scripts.length > 0 || apis.size > 0 || proposals.length > 0 || view.created.length > 0
+    view.text !== "" ||
+    scripts.length > 0 ||
+    apis.size > 0 ||
+    servers.length > 0 ||
+    proposals.length > 0 ||
+    screens.length > 0 ||
+    view.created.length > 0
   );
 }
 
@@ -83,7 +104,7 @@ export function AnswerBody({
   /** Something else was asked after it: it no longer proposes to go on from there. */
   over?: boolean;
 }) {
-  const { scripts, apis, proposals, refusedSites } = madeBy(view.steps);
+  const { scripts, apis, servers, proposals, screens, refusedSites } = madeBy(view.steps);
   const stopped = view.phase === "succeeded" ? view.stopped : null;
   const retry = done ? onRetry : undefined;
   return (
@@ -101,6 +122,7 @@ export function AnswerBody({
         </div>
       )}
       <Created media={view.created} />
+      <ServerScreens screens={screens} />
       {/* A program the assistant wrote waits for the person's approval, under the reply that
           presents it (ADR-0066). */}
       {scripts.map((id) => (
@@ -108,6 +130,9 @@ export function AnswerBody({
       ))}
       {[...apis].map(([id, proposed]) => (
         <ApiReview key={id} id={id} proposed={proposed} />
+      ))}
+      {servers.map((id) => (
+        <McpReview key={id} id={id} />
       ))}
       {proposals.map((id) => (
         <ProposalReview key={id} id={id} onAsk={onAsk} asking={asking} />

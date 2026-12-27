@@ -12,6 +12,7 @@ import { EFFECTS, REFUSED, saveText } from "./effects";
 import { blocks } from "./play";
 import { graphOf, helpersOf } from "./graph";
 import { holds, State, type Entry } from "./state";
+import { DemoTables, NOT_HERE } from "./tables";
 import type { DemoAccount, DemoEvent, RecordedRun } from "./types";
 
 const JSON_TYPE = "application/json";
@@ -20,6 +21,7 @@ const ACTIVITY = "/api/v1/activity/runs";
 const HELPERS = /^\/api\/v1\/runs\/([^/]+)\/helpers$/;
 const BOARD = `${RUNS}/board`;
 const FILES = "/api/v1/files";
+const TABLES = "/api/v1/tables";
 /** Every topic, and the two ways to find a request (ADR-0119). */
 const TOPICS = `${RUNS}/topics`;
 const SEARCH = `${RUNS}/search`;
@@ -30,8 +32,12 @@ const UNREAD =
 const FIND = `${RUNS}/find`;
 /** Which arrangement of the home screen suits what is described (ADR-0156). */
 const SUGGEST = "/api/v1/me/layouts/suggest";
+/** What one of two people says, to be said in the language of the other (ADR-0201). */
+const INTERPRET = "/api/v1/voice/interpret";
 /** `GET` and `POST` about one request of the board, and the removal of a card. */
 const TOPIC = /^\/api\/v1\/runs\/([^/]+)\/topic$/;
+const VERSION = /^\/api\/v1\/runs\/([^/]+)\/version$/;
+const COMPARE = /^\/api\/v1\/runs\/([^/]+)\/compare$/;
 const SEEN = /^\/api\/v1\/runs\/([^/]+)\/seen$/;
 const CANCEL = /^\/api\/v1\/runs\/([^/]+)\/cancel$/;
 const CARD = /^\/api\/v1\/runs\/board\/([^/]+)$/;
@@ -144,6 +150,7 @@ export class DemoApi {
   private readonly streams = new Map<string, string>();
   private readonly listeners = new Set<(e: DemoEvent) => void>();
   private readonly board: DemoBoard;
+  private readonly tables: DemoTables;
   private signedIn = true;
   private readonly now: () => number;
   private readonly uuid: () => string;
@@ -184,21 +191,26 @@ export class DemoApi {
       this.keep({ ...created.run, question: run.request });
     }
     this.board = new DemoBoard(this.now, (at) => new Date(at).toISOString());
-    if (options.cards) this.deal();
+    this.tables = new DemoTables(this.state);
+    if (options.cards) {
+      this.deal();
+      this.tables.fill();
+    }
   }
 
   /** Cards to look at from the start: two requests at work side by side, the others over. */
   private deal() {
     const at = this.now();
-    this.runs.forEach((recorded, i) => {
+    // The oldest first, as they were asked: each one follows the last of its topic.
+    for (const [i, recorded] of [...this.runs.entries()].reverse()) {
       const { run } = parse(recorded.created) as { run?: Item };
-      if (!run) return;
+      if (!run) continue;
       const how =
         i < 2
           ? { startedAt: at - i * 1_000, pace: i === 0 ? 1_400 : 2_400 }
           : { startedAt: at - i * HOUR_MS, pace: PACE, seen: i > 2 };
       this.board.add(run, recorded.request, recorded.events, how);
-    });
+    }
   }
 
   /** The cards of the requests as they are now. */
@@ -220,8 +232,10 @@ export class DemoApi {
     const m = method.toUpperCase();
     const path = url.pathname;
     if (path === "/healthz" || path === "/readyz") return new Response("ok", { status: 200 });
-    if (m === "GET" || m === "HEAD") return this.read(url);
     const input = parse(body);
+    if (path === TABLES || path.startsWith(`${TABLES}/`))
+      return this.table(m, url, isItem(input) ? input : {});
+    if (m === "GET" || m === "HEAD") return this.read(url);
     if (m === "POST" && path === "/api/v1/auth/logout") {
       this.signedIn = false;
       return json(204, undefined);
@@ -233,12 +247,25 @@ export class DemoApi {
     if (m === "POST" && path === RUNS) return this.startRun(input);
     if (m === "POST" && path === FIND) return this.find(input);
     if (m === "POST" && path === SUGGEST) return this.suggest(input);
+    // No model works here: it says so, as for any request of one's own.
+    if (m === "POST" && path === INTERPRET) {
+      const said = isItem(input) && typeof input.text === "string" ? input.text : "";
+      return json(201, this.answered(said, this.options.unknownReply()));
+    }
     if (m === "POST" && path === `${FILES}/upload`) return this.save(url, body);
     const seen = m === "POST" && SEEN.exec(path)?.[1];
     if (seen) {
       this.board.seen(seen);
       return json(204, undefined);
     }
+    const compared = m === "POST" && COMPARE.exec(path)?.[1];
+    if (compared) return this.compare(compared, input);
+    const version = m === "POST" && VERSION.exec(path)?.[1];
+    if (version && !this.board.has(version)) return this.refuse("POST /api/v1/runs/{id}/version");
+    if (version)
+      return this.board.choose(version)
+        ? json(204, undefined)
+        : problem(404, "This message has one version.", "not_found");
     const away = m === "DELETE" && CARD.exec(path)?.[1];
     if (away) {
       this.board.putAway(away);
@@ -254,6 +281,14 @@ export class DemoApi {
     const stopped = m === "POST" && CANCEL.exec(path)?.[1];
     if (stopped) this.board.stop(stopped);
     return this.write(m, path, isItem(input) ? input : {});
+  }
+
+  private table(method: string, url: URL, input: Item): Response {
+    const op = this.contract.find(method, url.pathname);
+    const answer = this.tables.answer(method, url, input);
+    if (answer === NOT_HERE) return this.refuse(op?.name ?? `${method} ${url.pathname}`);
+    if (answer === undefined || !op) return problem(404, "No such table.", "not_found");
+    return json(op.status, op.answer ? this.inWords(answer) : undefined);
   }
 
   private read(url: URL): Response {
@@ -279,6 +314,8 @@ export class DemoApi {
       const found = url.searchParams.has("before") ? [] : this.board.search(url.searchParams.get("q"), shown);
       return json(200, this.inWords(found));
     }
+    const compared = COMPARE.exec(path)?.[1];
+    if (compared) return json(200, this.compared(compared));
     const topic = TOPIC.exec(path)?.[1];
     if (topic) {
       const found = this.board.topic(topic);
@@ -580,6 +617,42 @@ export class DemoApi {
     return json(201, created);
   }
 
+  /** The same message to other models: each says that this is a demo, as any request nobody recorded. */
+  private compare(id: string, input: unknown): Response {
+    const question = this.board.questionOf(id);
+    const models = isItem(input) && Array.isArray(input.models) ? input.models.filter(isItem) : [];
+    if (question === undefined) return this.refuse("POST /api/v1/runs/{id}/compare");
+    const started = models.map((m) => {
+      const { run } = this.answered(question, this.options.unknownReply());
+      const asked: Item = { ...run, model: m.model };
+      this.keep({ ...asked, question });
+      this.board.add(asked, question, this.streams.get(String(run.id)) ?? "", {
+        startedAt: this.now(),
+        pace: PACE,
+        sent: true,
+        edits: id,
+        compared: true,
+      });
+      return asked;
+    });
+    return json(201, started);
+  }
+
+  private compared(id: string): Item[] {
+    return this.board.answers(id).map(({ run, status, waits }) => ({
+      run_id: run.id,
+      model: run.model ?? null,
+      provider_kind: null,
+      provider_label: null,
+      status,
+      tokens_in: Number(run.tokens_in ?? 0),
+      tokens_out: Number(run.tokens_out ?? 0),
+      spent_micros: Number(run.spent_micros ?? 0),
+      worked_ms: Number(run.worked_min ?? 0) * 60_000,
+      waits,
+    }));
+  }
+
   /** The assistant looks for a request: those with one of the words, as it writes them. */
   private find(input: unknown): Response {
     const text = isItem(input) && typeof input.question === "string" ? input.question.trim() : "";
@@ -647,7 +720,8 @@ export class DemoApi {
     const sent = isItem(input) ? input : {};
     // The topic it was asked for, or the one it was sent from.
     const topic = [sent.context_id, sent.near_context_id].find((x) => typeof x === "string");
-    this.board.add(run, text, events, { startedAt: this.now(), pace: PACE, topic, sent: true });
+    const edits = typeof sent.edits === "string" ? sent.edits : undefined;
+    this.board.add(run, text, events, { startedAt: this.now(), pace: PACE, topic, sent: true, edits });
   }
 
   /** What the recording says, in the page's language. */

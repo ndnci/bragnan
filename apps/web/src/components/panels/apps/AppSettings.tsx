@@ -1,6 +1,7 @@
 "use client";
 
-import { Alert, Button, Checkbox, Modal, PasswordInput, Switch } from "@mantine/core";
+import { Button, Checkbox, Modal, PasswordInput, Switch } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import { IconDownload } from "@tabler/icons-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
@@ -14,6 +15,7 @@ import {
   type AppInstall,
   type AppVersion,
 } from "@/lib/api";
+import { useSure } from "@/lib/useSure";
 import { InfoBadge, SubmitButton } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { Card, useNotify } from "../ui";
@@ -211,6 +213,7 @@ function SecretField({ appId, secret }: { appId: string; secret: AppInstall["sec
   const t = useTranslations("apps.secrets");
   const locale = useLocale();
   const notify = useNotify();
+  const sure = useSure();
   const clear = useClearAppSecret();
   const [editing, setEditing] = useState(false);
   const label = localized(secret.label, locale);
@@ -235,7 +238,11 @@ function SecretField({ appId, secret }: { appId: string; secret: AppInstall["sec
           size="compact-sm"
           aria-label={`${t("clear")} · ${label}`}
           loading={clear.isPending}
-          onClick={() => clear.mutate({ app_id: appId, name: secret.name }, { onError: notify.error })}
+          onClick={() =>
+            void sure("appSecret", { name: label }, () =>
+              clear.mutate({ app_id: appId, name: secret.name }, { onError: notify.error }),
+            )
+          }
         >
           {t("clear")}
         </Button>

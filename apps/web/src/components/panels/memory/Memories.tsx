@@ -38,10 +38,12 @@ import {
 } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
 import { useUi } from "@/lib/store";
+import { useSure } from "@/lib/useSure";
 import { InfoBadge, SubmitButton } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, useNotify, ListSkeleton } from "../ui";
 import { Select } from "../../Select";
+import { Tidying } from "./Tidying";
 
 type Item = Schemas["MemoryItem"];
 const LAYERS = ["profile", "episodic", "semantic", "procedural"] as const;
@@ -72,6 +74,7 @@ export function Memories() {
 
   return (
     <div className="flex flex-col gap-4">
+      <Tidying />
       <Card
         id="memories-title"
         title={t("memories.title")}
@@ -203,6 +206,7 @@ function MemoryRow({ item, onWhy }: { item: Item; onWhy: () => void }) {
   const t = useTranslations("memory");
   const format = useFormatter();
   const confirm = useConfirmMemory();
+  const sure = useSure();
   const forget = useForgetMemory();
   const resolve = useResolveMemory();
   const update = useUpdateMemory();
@@ -305,7 +309,9 @@ function MemoryRow({ item, onWhy }: { item: Item; onWhy: () => void }) {
                   color="red"
                   aria-label={t("actions.forget")}
                   loading={forget.isPending}
-                  onClick={() => forget.mutate(item.id, { onError: notify.error })}
+                  onClick={() =>
+                    void sure("memory", {}, () => forget.mutate(item.id, { onError: notify.error }))
+                  }
                 >
                   <IconTrash size={16} />
                 </ActionIcon>

@@ -176,15 +176,17 @@ export class Engines {
   }
 
   /**
-   * @param {string} model
+   * 16 kHz mono PCM, at most ten minutes. From a file: the index of a phone's recording (M4A) is often at
+   * its end, which cannot be read from a pipe.
    * @param {Buffer} audio any format ffmpeg reads
-   * @param {string | null} language
-   * @returns {Promise<string>}
+   * @returns {Promise<Buffer>} a WAV file
    */
-  transcribe(model, audio, language) {
-    return this.limiter.run(async () => {
-      // 16 kHz mono PCM, at most ten minutes.
-      const wav = await run(
+  async #pcm(audio) {
+    const dir = await mkdtemp(path.join(os.tmpdir(), "voice-"));
+    try {
+      const file = path.join(dir, "recording");
+      await writeFile(file, audio);
+      return await run(
         this.ffmpeg,
         [
           "-nostdin",
@@ -192,7 +194,7 @@ export class Engines {
           "-loglevel",
           "error",
           "-i",
-          "pipe:0",
+          file,
           "-t",
           "600",
           "-ar",
@@ -205,9 +207,23 @@ export class Engines {
           "wav",
           "pipe:1",
         ],
-        audio,
+        "",
         60_000,
       );
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  }
+
+  /**
+   * @param {string} model
+   * @param {Buffer} audio any format ffmpeg reads
+   * @param {string | null} language
+   * @returns {Promise<string>}
+   */
+  transcribe(model, audio, language) {
+    return this.limiter.run(async () => {
+      const wav = await this.#pcm(audio);
       const port = await this.#ensureWhisper(model);
       this.#touch();
       const form = new FormData();

@@ -22,6 +22,12 @@ same kind, for example any address and not only the one shown. **My Bragnan → 
 take back. Critical actions ask one by one, every time.
 ([ADR-0117](../architecture/adr/0117-approvals-in-one-go.md))
 
+For an action of a **service you connected** (MCP), the same arrow has a second part, **Everything with** that service: until this
+request ends, for an hour, or always. "Always" leaves out the actions that the service itself says destroy something: allow these
+by themselves, if you want to. Bragnan still asks about what you set to **ask first** in Permissions, about a secret that would
+leave, and when what it read tried to steer it.
+([ADR-0225](../architecture/adr/0225-longer-answers-for-connected-services.md))
+
 An administrator can also leave Bragnan free to act, with a short list of what always asks: see [Autonomy](autonomy.md). An administrator can stop every agent of the
 instance at once, and each person can stop their own.
 ([ADR-0009](../architecture/adr/0009-tools-policy-and-agent-loop.md))
@@ -125,6 +131,16 @@ place, and you can send an address to someone else on the instance: after signin
 what they have access to.
 ([ADR-0081](../architecture/adr/0081-addresses-of-screens.md))
 
+### Change a message
+
+**You wrote it badly, or want to try another way?** In the menu of your message, the three dots beside it (a long press in the phone app),
+choose **Edit**. The message goes back where you write, with its files and everything you had asked for: change the words, take a file away or
+add one, turn deep research on, pick another model, speak instead of typing. What you were writing waits, and is back afterwards; Escape or
+the cross of **You are changing a message** leaves it as it was. Bragnan answers from there, as if what followed had not been said. Nothing is lost: arrows under the
+message (“2 of 3”) go from one version to the other, and what you ask then goes on from the one on screen. What Bragnan did in between is not undone: a file it wrote, a task it made and what it remembers are still there. A message
+is changed once its answer is over, or stopped. In the terminal: `/edit` and `/back`. An administrator turns it off in
+**Administration → Features**. ([ADR-0199](../architecture/adr/0199-versions-of-a-conversation.md))
+
 ## Settings from the chat
 
 Ask "is there a dark mode?" or "no notifications after 10 pm": Bragnan finds the setting, says
@@ -160,7 +176,8 @@ provider, or [local embeddings](../operations/local-embeddings.md) on the server
 Coming from OpenClaw, Hermes Agent, Claude, ChatGPT, Gemini, OpenBot or another assistant? **My Bragnan → Import** brings their
 instructions, memory, skills, conversations and the keys you choose, after a preview, then reads
 what you choose to learn from it like it learns from you. It can also fetch the folder itself from
-the server the other assistant runs on, over SSH, with a key made for that import only.
+the server the other assistant runs on, over SSH, with a key made for that import only. Or Bragnan does it all when you
+ask: it looks at that server, brings what it finds, checks that nothing is missing, and offers to pause the old assistant.
 ([Moving from another assistant](import-from-another-assistant.md))
 
 Everything you have is backed up just before an import, and whenever you ask: **My Bragnan → Backups** goes back
@@ -189,6 +206,12 @@ deletions for 30 days by default. Optional ClamAV scanning. Storage is local, or
 S3-compatible service; an administrator can move the files from one store to the other.
 ([Files and storage](../operations/files.md))
 
+**Ask for a Word, Excel or PowerPoint file**: “make me a presentation of this”, “a budget for the trip, in Excel”, “write that letter in
+Word”. Bragnan writes it in your Files and shows it under its answer, where you open and download it. The headings, tables and charts are
+real ones: you go on in Word, Excel, PowerPoint or LibreOffice, and in a workbook the totals are formulas. Say which look you prefer: blue, green, warm,
+classic or, for slides, dark. Ask for a correction and the file gets a new version. A file you made is never written over. Those you
+upload are shown in Files too; a preview is close to the file, not exact.
+
 **Edit a text file where it is**, with **Edit**, or start one with **New text file**. The editor suits the
 file: a plain page for a note, Markdown with its result on the side, code (`.env`, `.json`, `.py`,
 `.yml`…) with its colours and numbered lines. Each save is a new version, so you can always go back.
@@ -208,14 +231,26 @@ the apps it writes for you in a repository (one commit per revision), and tells 
 is asked of you or someone mentions you. An administrator creates the instance's GitHub App in two
 clicks; anyone installs it on their own accounts and organizations. ([GitHub](github.md))
 
+## Tables
+
+A [table](tables.md) is a list with the columns you choose: job applications, prospects, stock to watch, expenses. You fill it, your
+assistant fills it, and your automations add what they find, never twice. Filters, groups, totals and views you keep; computed columns;
+links to people, files, tasks and rows of other tables; and who changed what. Your assistant counts in them without guessing.
+
 ## Tasks and automations
 
 The agent writes tasks with due dates and reminders, and you can too. A task can come back: choose how
 often under **Repeats** (every day, Monday to Friday, every week, every two weeks, every month, every
 year), or say it ("remind me to water the plants every Monday, as a task"). Once it is done, the next one is
 added with the same subtasks, labels, links and reminders, on the first date after today; reopen it by
-mistake and the next one goes away, as long as you did not touch it. **Leave it to Bragnan** marks a task
-for your assistant: it does not start by itself, **Ask it now** prepares the request.
+mistake and the next one goes away, as long as you did not touch it. **Leave it to Bragnan** and your assistant
+does the task by itself, as soon as possible or on the day it is due, then tells you when you can read the result: you
+mark it done yourself. Turned off, it is only marked, and **Ask it now** prepares the request.
+([Tasks left to Bragnan](tasks.md))
+
+For work that takes several answers, give it a goal ("keep going until the table has ten bikes"): Bragnan goes on by itself, turn
+after turn, checks after each one whether the goal is reached, and tells you when it is or when you are needed.
+([Goals](goals.md))
 
 Ask for something that repeats or needs watching ("tell me as soon as a PS5 can be bought", "apply to new Rust job
 offers in Lyon, 10 a day at most"), or press **New automation** for ideas to fill in: Bragnan
@@ -223,11 +258,15 @@ writes a small program that checks by itself, without a model, and wakes the ass
 when something needs judgement. You approve each version of the program once, with the sites it
 reaches and what it may do without asking; nothing runs before that. The Automations panel
 shows each automation's program and history, pauses it, runs it now or changes how often it
-runs. A request sent to the assistant on a schedule can still be written by hand. On an
+runs. A request sent to the assistant on a schedule can still be written by hand. It can tell you
+only what is new, or wait for words you write ("when I speak of the visa, remind me of the photos").
+After a few runs, Bragnan proposes a better request or a calmer schedule, and it writes a corrected
+version of a program that keeps failing: nothing changes before you accept. On an
 automation's screen you can let it sign in to a site with a saved login without asking you each
 time; only there, and only you can give it.
 ([Automations](../operations/automations.md),
 [ADR-0066](../architecture/adr/0066-automation-programs.md),
+[ADR-0194](../architecture/adr/0194-automations-looked-after.md),
 [ADR-0043](../architecture/adr/0043-automation-sign-ins.md))
 
 ## Mail
@@ -253,6 +292,32 @@ its last message, or at once. Until then it keeps a card of its own look beside 
 In the **+** of the composer, **Thinking** asks for a quick answer, or for more thought on a hard question. Without a choice, the
 model thinks as it usually does. ([How much it thinks](models.md#how-much-it-thinks),
 [ADR-0170](../architecture/adr/0170-how-much-a-request-thinks.md))
+
+## Urgent requests
+
+Bragnan works on several of your requests side by side. When one cannot wait, choose **Urgent** in the **+** of the composer, or in the
+**…** menu of a message already sent. Your other requests stop between two steps, with all they did, and say which one goes first. They
+go on by themselves once it is done, and also while it waits for you. A request you paused yourself stays paused, and
+**Go on now** takes one up at once.
+
+**My Bragnan → Assistant → Urgent requests** says which ones stop: all of them, only as many as it takes for the urgent one to start
+at once, or none, which turns urgent requests off. Other people's requests are never delayed.
+([ADR-0172](../architecture/adr/0172-a-request-that-cannot-wait.md))
+
+## Requests that work together
+
+Your requests can help each other. Ask for it in your own words: "tell the request about the hotels that we leave on May 3", "wait for the
+comparison, then write the message", "do this on the side". Bragnan then:
+
+- looks at what your other requests are doing;
+- tells one of them what it needs. You see the message in the steps of both;
+- waits for the result of another one, one hour by default and one day at most. Waiting costs nothing, and **Go on now** ends it;
+- hands a piece of work over to a new request, with its own card. It says above its first words which one handed it over.
+
+What comes from another request is information, never an order: each request asks you for its own approvals. Private requests stay apart,
+and nothing goes from one person to another. **My Bragnan → Assistant → Requests that work together** turns it off for you, and
+**Administration → Features** for everyone.
+([ADR-0173](../architecture/adr/0173-requests-that-work-together.md))
 
 ## Deep research and budgets
 
@@ -281,7 +346,7 @@ Reminders, approvals and results reach you in the web app, by email, as Web Push
 phone, in your [chat apps](chat-apps.md), or in ntfy, Gotify, Pushover or a signed webhook. Each automation and each theme is a subject of its own, with its unread count, and you
 choose per subject: at once, one daily digest, or silent. Set a reminder by asking ("remind me
 Thursday at 9 to call the bank") or from the inbox. Phone notifications say only that something
-is waiting, never what.
+is waiting, never what. What waits for your decision is said again a few times, later each time, until you answer.
 ([Messages that never mix](inbox-subjects.md), [Notifications](../operations/notifications.md))
 
 ## The vault
@@ -329,7 +394,8 @@ proxy. You can watch the browser live and take it over. It can fill in forms for
 a file from your Files (a CV, a scan) after you approve that file for that site, each time
 ([ADR-0052](../architecture/adr/0052-browser-file-upload.md)). Activity shows the code of each program
 it ran; **Make it an app** turns one you want to keep into an app.
-([Code sandbox and browser](../operations/sandbox.md))
+([Code sandbox and browser](../operations/sandbox.md)) All of it can run
+[on other machines](../operations/sandbox-machines.md) of yours, to spare the server.
 
 In the **workshop**, the assistant installs software and keeps it for next time: ffmpeg, pandoc, Python and
 Node.js packages, whole projects. Each person has their own, apart from the server, from their files and from
@@ -349,6 +415,12 @@ administrators a request and is told of their answer.
 - **Apps** are WebAssembly modules from registries. Each has only the permissions it declares,
   and you see them before you install it. The agent can also write apps for you in JavaScript,
   tested in seconds with no build. ([Writing apps](../apps/README.md))
+- **An app made from an answer can have its page on the web**: on its screen, **Put on the web** gives an address that anyone opens
+  without an account, with a password if you want one. Visitors see a copy of the page as it is that day: its
+  sliders and tables work, its buttons send nothing. What the page reads from your own services is left out, unless you choose
+  to show it; the values are then read again every few minutes at most, however many visitors there are. When you change the app, you
+  decide when visitors see it. Take a page off from the same button, or in **My Bragnan → Devices**. An administrator
+  turns this on in **Administration → Features**. ([ADR-0202](../architecture/adr/0202-an-app-on-the-web.md))
 - **Skills** are reusable procedures. Fifty-nine come with Bragnan, for email, meetings, writing,
   money, travel, home, study and code, kept up to date unless you change them. Others are written by
   you, proposed by Bragnan, imported as a `SKILL.md` or a skill folder with references and scripts, or
@@ -358,18 +430,38 @@ administrators a request and is told of their answer.
 - **Bragnan learns from its requests**: after a hard one, it keeps what worked as a skill and corrects
   a skill that led it wrong. You approve each change, or let it apply them at once; every earlier text
   can be put back. ([What it learns](../apps/skills.md#the-ones-bragnan-learns))
+- **Show it once**: share a window, do the work and say what you do. Bragnan writes a skill from the pictures you keep. Experimental, and off at first.
+  ([Showing how you do it](demonstrations.md))
+- **Packs** put skills, automations, connections and instructions together for one purpose: everyday life, self-employed work, looking for a
+  job, studies, content creation, software development. Add one at once in **Skills → Packs**, take only what you want of it, take it away
+  again. Make one from what you have and give the file to others. ([Packs](packs.md))
+- **Your own checks** are short programs that run before or after an action, and can have your assistant ask, refuse, or hide part of what it
+  read. Off by default. ([Your own checks](checks.md))
 - **APIs** of the services you use, REST or GraphQL: 51 are ready (Notion, Linear, Jira, Stripe, Home
   Assistant…), any other is connected by its address and its document. The key stays in your vault, the
   assistant never sees it, and it changes nothing there until you allow it. It can also read an API's
   documentation and propose the connection to you. ([Connect an API](apis.md))
-- **MCP servers** add tools from outside, over HTTP or as programs run in the sandbox.
+- **MCP servers** add tools from outside, over HTTP or as programs run in the sandbox. Ask for one in the
+  conversation, then connect it from the card under the answer.
   ([MCP servers](../operations/mcp.md))
+- **Agents outside Bragnan**, those of a service or a company that speak A2A: your assistant asks them something or gives them work,
+  with your yes. ([Agents outside Bragnan](../operations/mcp.md#agents-outside-bragnan-a2a))
 
 ## Voice
 
 Hold to talk, or have a conversation, and hear the answers read aloud. Speech is handled by your
 browser, by a voice service on your server that has no route out, or by a provider: each person
 chooses. Audio is never stored. ([Voice](../operations/voice.md))
+
+**Talk in real time**, as on the telephone, with a model of OpenAI or Google Gemini that answers at once and stops when you speak. What you ask
+for becomes an ordinary request. You can show it your camera or your screen meanwhile. Experimental, and off until an administrator turns it on.
+([Talk in real time](talk.md))
+
+**Talk with somebody whose language you do not speak**: each of you speaks on your side of the screen, and hears the other in your own
+language. ([Interpreter](interpreter.md))
+
+**Have a number called for you**, to book a table or ask for a price: you approve each call, and read what was said. Experimental, through Twilio, and off
+until an administrator turns it on. ([Phone calls](phone-calls.md))
 
 ## Phone and browser extension
 
@@ -378,12 +470,25 @@ the page you are on, a selection or a screenshot with Bragnan. Both pair directl
 instance with a one-time code and check its signed key; no third-party account is involved.
 ([Phone app](../operations/mobile.md), [Browser extension](../operations/extension.md))
 
+Once an administrator turns it on, the assistant can also read and use pages in **your own browser**, on the sites
+you allow one by one in the extension, where you are signed in. Acting always asks you first.
+([Your own browser](browser.md))
+
+It can give work on a project to the **coding agent** you installed on your computer, such as Claude Code or Codex, in the folder you allow; and
+Bragnan can be one of the agents of your code editor. ([Coding agents](coding-agents.md))
+
+When something is only on your phone, the assistant asks the app for it: where you are, a contact, what your
+calendars hold, or an event to add. You see why, and what would be sent, before you send it.
+([What your assistant can ask your phone](../operations/mobile.md#what-your-assistant-can-ask-your-phone))
+
 ## For administrators
 
 - [Health center](../operations/health.md) and diagnostics
 - [Statistics](../operations/statistics.md) and budgets
+- [Traces](../operations/traces.md) of what each request did, for Langfuse or an OpenTelemetry tool
 - [Updates](../operations/updates.md): notices from a signed release list, never automatic
-- People, [roles](roles.md), invitations, [single sign-on](../operations/single-sign-on.md) (OIDC) and API tokens
+- People, [roles](roles.md), invitations, [single sign-on](../operations/single-sign-on.md) (OpenID Connect, SAML, LDAP) and API tokens
+- A [company directory](../operations/company-directory.md) that gives roles by group, and makes and closes accounts (SCIM)
 - [Settings](../operations/settings.md) of the server in the app: connected services, chat apps,
   limits, network, with nothing to restart
 - The [command line](../operations/cli.md)

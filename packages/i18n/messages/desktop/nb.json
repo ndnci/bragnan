@@ -41,6 +41,12 @@
     "shortcutOff": "Ingen",
     "shortcutTaken": "Et annet program bruker allerede disse tastene. Velg andre.",
     "shortcutMissing": "Systemet ditt lar ikke programmer ha en hurtigtast. I systemets egne innstillinger kan du gi Bragnan en.",
+    "dictation": "Snarvei for å diktere i ethvert program",
+    "dictationHelp": "Hold tastene og snakk, eller trykk dem én gang for å starte og én gang for å avslutte. Det du sier, skrives der markøren din er. Taletjenesten som er valgt i Min Bragnan, Stemme, skriver det.",
+    "dictationCopies": "Hold tastene og snakk, eller trykk dem én gang for å starte og én gang for å avslutte. Dette systemet lar ikke en app skrive i en annen: det du sier vises, med en knapp for å kopiere det. Taletjenesten som er valgt i Min Bragnan, Stemme, skriver det.",
+    "ask": "Snarvei for å spørre om det som er valgt",
+    "askHelp": "Velg en tekst i ethvert program, trykk deretter på tastene: din Bragnan åpnes med den i meldingsboksen. Ingenting sendes før du trykker Send.",
+    "askMissing": "Dette systemet lar ikke en app lese det som er valgt i en annen. Kopier teksten, og lim den inn i meldingsboksen.",
     "version": "Versjon {version}",
     "newer": "Versjon {version} av denne appen er klar.",
     "updateNow": "Oppdater nå",
@@ -123,7 +129,7 @@
     "open": "Denne datamaskinen",
     "title": "Hva Bragnan kan gjøre på denne datamaskinen",
     "back": "Tilbake",
-    "intro": "Assistenten din på {host} kan åpne filer, starte programmer, se skjermen din og bruke musen og tastaturet ditt her, bare det du velger nedenfor. Ingen kan endre dette valget fra din Bragnan.",
+    "intro": "Assistenten din på {host} kan åpne filer, starte programmer, gi arbeid til en kodeagent, se skjermen din og bruke musen og tastaturet ditt her, bare det du velger nedenfor. Ingen kan endre dette valget fra din Bragnan.",
     "careful": "Den som tar kontroll over den Bragnan kan gjøre her det du tillater uten å bli spurt. Tillat bare det du trenger.",
     "on": "La den jobbe på denne datamaskinen",
     "off": "Slå av",
@@ -182,7 +188,9 @@
       "stop": "Du stoppet alt",
       "start": "Du lot Bragnan jobbe igjen",
       "other": "En ordre",
-      "act": "Mus og tastatur"
+      "act": "Mus og tastatur",
+      "code": "Gi arbeid til en kodeagent",
+      "step": "Hva en kodeagent ba om"
     },
     "acts": {
       "press": "Trykk på «{name}»",
@@ -198,14 +206,21 @@
       "begins": "startet",
       "failed": "fungerte ikke",
       "refused": "avvist",
-      "stopped": "stoppet"
+      "stopped": "stoppet",
+      "allowed": "tillatt"
     },
     "hands": "Mus og tastatur",
     "handsHelp": "Den trykker på knapper, fyller ut felt og ruller i vinduet foran, for det du ber om. Du blir alltid spurt: ditt ja gjelder for én forespørsel, {minutes} minutter maks. Den stopper når du beveger musen. Den skriver aldri i et passordfelt, og holder seg unna passordbehandlere, terminaler, spørsmålene fra systemet og Bragnan selv.",
     "handsFirst": "Tillat skjermen først: den bruker bare det den ser.",
     "handsHere": "For skjermen stilles spørsmålet på denne datamaskinen. Det gjelder også dette: hvert trinn viser skjermen.",
     "handsMac": "Ikke på macOS ennå: macOS glemmer denne tillatelsen ved hver oppdatering av en app som ikke er signert.",
-    "handsWayland": "På prøve på dette systemet: det trykker og fyller kun inn det programmer tilbyr til skjermlesere. Det kan verken flytte musen eller skrive fritt. Andre vinduer kan være over båndet som sier at Bragnan bruker datamaskinen din: ikonet ved klokken stopper det alltid."
+    "handsWayland": "På prøve på dette systemet: det trykker og fyller kun inn det programmer tilbyr til skjermlesere. Det kan verken flytte musen eller skrive fritt. Andre vinduer kan være over båndet som sier at Bragnan bruker datamaskinen din: ikonet ved klokken stopper det alltid.",
+    "agents": "Kodeagenter",
+    "agentsHelp": "Assistenten din kan gi arbeid til en kodeagent som du har installert og logget på på denne datamaskinen. Den jobber i mappene ovenfor der Bragnan kan lese og endre, på din egen konto hos produsenten, som teller hva den bruker.",
+    "noAgent": "Ingen ble funnet her. Bragnan kan gi arbeid til: {known}.",
+    "agentsHeld": "En kodeagent har de samme rettighetene som deg på denne datamaskinen: Bragnan videreformidler spørsmålene den stiller, og kan ikke holde tilbake et som ikke spør.",
+    "commandsAsked": "Spør før hver kommando",
+    "commandsAlone": "Start kommandoer av seg selv"
   },
   "ask": {
     "title": "{host} ber om å gjøre noe på denne datamaskinen",
@@ -241,11 +256,43 @@
       "type": "Først skriver den dette",
       "keys": "Først trykker den disse tastene",
       "scroll": "Først ruller den"
-    }
+    },
+    "code": "Gi dette arbeidet til {agent}",
+    "codeHelp": "{agent} jobber i denne mappen av seg selv. Du blir spurt igjen før noe forlater den.",
+    "code_settings": "Stol på innstillingene til dette prosjektet: {agent} følger dem, og de kan starte kommandoer av seg selv. Se på dem først",
+    "step_run": "{agent} vil starte en kommando",
+    "step_change": "{agent} vil endre filer utenfor mappen sin",
+    "step_read": "{agent} vil lese utenfor mappen sin",
+    "step_fetch": "{agent} vil åpne en adresse",
+    "step_other": "{agent} vil fortsette med dette",
+    "task": "Arbeidet",
+    "command": "Kommandoen",
+    "itsWords": "Hva den sier om det"
   },
   "hands": {
     "using": "Bragnan bruker musen og tastaturet ditt",
     "keys": "{host} · {keys} stopper den også",
     "stop": "Stopp"
+  },
+  "dictation": {
+    "opens": "Åpner mikrofonen…",
+    "listens": "Snakk nå",
+    "writes": "Skriver det du sa…",
+    "to": "Skrevet av {host}",
+    "done": "Skriv det",
+    "cancel": "Avbryt",
+    "close": "Lukk",
+    "copy": "Kopier",
+    "copied": "Kopiert. Lim det inn der du vil ha det.",
+    "words": "Det du sa",
+    "settings": "Velg en taletjeneste",
+    "troubles": {
+      "denied": "Systemet ditt lar ikke Bragnan bruke mikrofonen. Tillat det i innstillingene, og prøv igjen.",
+      "no_microphone": "Mikrofonen kunne ikke åpnes. Et annet program bruker den kanskje.",
+      "nothing": "Ingenting ble hørt.",
+      "no_voice": "Taletjenesteinnstillingene dine overlater diktering til en nettleser. Velg en tjeneste som skriver det du sier.",
+      "refused": "Din Bragnan godtok ikke opptaket. Prøv igjen.",
+      "unreachable": "Din Bragnan svarer ikke. Sjekk tilkoblingen din, og prøv igjen."
+    }
   }
 }

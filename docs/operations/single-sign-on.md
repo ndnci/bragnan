@@ -2,6 +2,7 @@
 
 People can sign in to Bragnan with the account they already have at an OpenID Connect provider:
 Keycloak, Authentik, Microsoft Entra, Google Workspace and others. Their password stays there.
+For SAML, LDAP, roles from groups and accounts made by a directory, see [A company directory](company-directory.md).
 Design: [ADR-0051](../architecture/adr/0051-accounts-from-the-sign-in-provider.md).
 
 ## Set it up
@@ -45,6 +46,7 @@ BRAGNAN_OIDC_CLIENT_ID=bragnan
 BRAGNAN_OIDC_CLIENT_SECRET_FILE=/run/secrets/bragnan/oidc-secret
 BRAGNAN_OIDC_NAME=Example ID
 BRAGNAN_OIDC_SCOPES=openid email profile
+BRAGNAN_OIDC_GROUPS_CLAIM=groups
 BRAGNAN_OIDC_LINK_BY_EMAIL=false
 BRAGNAN_OIDC_CREATE_ACCOUNTS=false
 ```

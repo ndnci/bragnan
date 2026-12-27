@@ -63,6 +63,9 @@ struct Context {
     client_id: Option<String>,
     client_auth: Option<String>,
     resource: Option<String>,
+    /// The server said that it names itself when the person comes back.
+    #[serde(default)]
+    names_itself: bool,
 }
 
 #[derive(Serialize, Deserialize, Zeroize, ZeroizeOnDrop)]
@@ -130,6 +133,7 @@ pub async fn begin(
         client_id: ctx_mcp.map(|m| m.client.client_id.clone()),
         client_auth: ctx_mcp.map(|m| m.client.method.as_str().to_owned()),
         resource: ctx_mcp.map(|m| m.server.resource.clone()),
+        names_itself: ctx_mcp.is_some_and(|m| m.server.names_itself),
     };
     let secrets = AttemptSecrets {
         code_verifier: verifier,
@@ -217,13 +221,30 @@ type AttemptRow = (
     Vec<u8>,
 );
 
-/// Finishes an attempt with what the service sent back, in the scope of the person who returns.
+/// [`complete_from`], for a service that did not say who it is.
 pub async fn complete(
     db: &Db,
     env: &Envelope,
     clients: &Clients,
     scope: Scope,
     state: &str,
+    code: Option<&str>,
+    error: Option<&str>,
+) -> Result<Completed, Failure> {
+    complete_from(db, env, clients, scope, state, None, code, error).await
+}
+
+/// Finishes an attempt with what the service sent back, in the scope of the person who returns. `iss`: who it
+/// says it is, for an MCP server's: another one than the person was sent to is refused, before its code goes
+/// anywhere (RFC 9207).
+#[allow(clippy::too_many_arguments)]
+pub async fn complete_from(
+    db: &Db,
+    env: &Envelope,
+    clients: &Clients,
+    scope: Scope,
+    state: &str,
+    iss: Option<&str>,
     code: Option<&str>,
     error: Option<&str>,
 ) -> Result<Completed, Failure> {
@@ -246,6 +267,14 @@ pub async fn complete(
     let ctx = ctx.0;
     let provider = Provider::parse(&provider).ok_or(Failure::Expired)?;
     let purpose = Purpose::parse(&purpose).ok_or(Failure::Expired)?;
+    if provider == Provider::Mcp
+        && match iss {
+            Some(iss) => ctx.issuer.as_deref() != Some(iss),
+            None => ctx.names_itself,
+        }
+    {
+        return Err(Failure::InvalidResponse);
+    }
     if let Some(e) = error {
         return Err(if e == "access_denied" {
             Failure::Denied

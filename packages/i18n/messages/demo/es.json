@@ -105,5 +105,33 @@
   "reminders": {
     "library": "Devolver los libros a la biblioteca",
     "cake": "Preguntar a Sam por la tarta"
+  },
+  "tables": {
+    "quotes": "Presupuestos para la casa",
+    "quotesAbout": "Quién ofreció qué, y lo que decidí.",
+    "company": "Empresa",
+    "state": "Dónde está",
+    "asked": "Solicitado",
+    "received": "Recibido",
+    "accepted": "Aceptado",
+    "declined": "Rechazado",
+    "work": "Trabajo",
+    "roof": "Techo",
+    "gutters": "Canaletas",
+    "terrace": "Terraza",
+    "price": "Precio",
+    "deposit": "Depósito al 30 %",
+    "visit": "Visita",
+    "insured": "Asegurado",
+    "email": "Correo electrónico",
+    "waiting": "Esperando una respuesta",
+    "books": "Libros para leer",
+    "title": "Título",
+    "pages": "Páginas",
+    "read": "Leído",
+    "before": "Para leer antes",
+    "novel": "Una novela corta junto al mar",
+    "essay": "Un ensayo sobre caminar",
+    "letters": "Las cartas que sugirió Nora"
   }
 }

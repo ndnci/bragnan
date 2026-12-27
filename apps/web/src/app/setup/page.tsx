@@ -1,6 +1,7 @@
 "use client";
 
-import { Alert, Anchor, Button, PasswordInput, TextInput } from "@mantine/core";
+import { Anchor, Button, PasswordInput, TextInput } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import { ApiError, unwrap } from "@bragnan/sdk";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";

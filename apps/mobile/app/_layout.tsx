@@ -9,6 +9,7 @@ import * as Notifications from "expo-notifications";
 import { QueryClient, QueryClientProvider, useQuery } from "@tanstack/react-query";
 import { useTranslations } from "use-intl";
 import { unwrap } from "@bragnan/sdk";
+import { useLive } from "@/board";
 import { AppProvider, useApp } from "@/state";
 import { I18n } from "@/i18n";
 import { LeaveDemo } from "@/ui/Demo";
@@ -103,9 +104,12 @@ function Navigation() {
         <Stack.Protected guard={!!instance} redirectTo="connect">
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
           <Stack.Screen name="memory" options={{ title: t("memory.title") }} />
+          <Stack.Screen name="tables" options={{ title: t("shared.tables.title") }} />
+          <Stack.Screen name="table/[id]" options={{ title: "" }} />
           <Stack.Screen name="backups" options={{ title: t("shared.backups.title") }} />
           <Stack.Screen name="settings" options={{ title: t("settings.title") }} />
           <Stack.Screen name="layouts" options={{ title: t("shared.layout.label") }} />
+          <Stack.Screen name="interpreter" options={{ title: t("shared.interpreter.title") }} />
           <Stack.Screen name="import" options={{ title: t("shared.imports.tab") }} />
           <Stack.Screen name="ways-out" options={{ title: t("shared.waysOut.title") }} />
           <Stack.Screen name="file/[id]" options={{ title: "" }} />
@@ -113,7 +117,14 @@ function Navigation() {
           <Stack.Screen name="subject/[id]" options={{ title: t("inbox.notifications") }} />
         </Stack.Protected>
       </Stack>
+      {instance && <Live />}
       {instance && !demo && <WakeWatcher />}
     </>
   );
+}
+
+/** One stream for every screen of the instance in use. */
+function Live() {
+  useLive();
+  return null;
 }

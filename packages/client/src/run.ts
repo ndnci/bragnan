@@ -2,13 +2,21 @@
  * What a request looks like while the assistant works on it, built from the run's events (the same
  * events the web app follows): the streamed answer, the actions taken and the approvals asked.
  */
-import type { Shown } from "./asked";
+import { type Shown, readService, type AskedService } from "./asked";
 import { blockedOf, type Blocked } from "./blocks";
 import { modelFailure, picturesUnseen, type ModelFailure, type PicturesUnseen } from "./modelTrouble";
+import { readAsks, type ServerAsks } from "./question";
 import type { PlanStep } from "./stages";
+import { givesWay, handedBy, type GivesWay, type OtherRequest } from "./urgent";
 
 export type RunPhase =
   "queued" | "running" | "waiting_user" | "paused" | "succeeded" | "failed" | "cancelled";
+
+/** How a text from outside was found to be a trap: words nobody sees, or orders that a model read in it. */
+export type Trap = "hidden" | "orders";
+
+export const trapOf = (value: unknown): Trap | null =>
+  value === "hidden" || value === "orders" ? value : null;
 
 export interface RunStep {
   id: string;
@@ -26,6 +34,8 @@ export interface RunStep {
   blocked?: Blocked | null;
   /** Since when it waits. */
   since?: string | null;
+  /** What it brought back was made to steer Bragnan (ADR-0196). */
+  trap?: Trap | null;
 }
 
 export interface Approval {
@@ -37,9 +47,15 @@ export interface Approval {
   /** What to show, one thing after the other; empty when `summary` says everything. */
   shown: Shown[];
   canRemember: boolean;
+  /** The connected service it goes to: everything of it can be allowed for longer. */
+  service: AskedService | null;
+  /** What a connected service asks, instead of an approval (ADR-0164). */
+  question: ServerAsks | null;
   /** Why it asks although it may be allowed for good: what the request read could be steering it
    *  (`outside_content`), or it is about an address nobody gave (`unknown_address`). */
   reason: string | null;
+  /** What it would send, what does not fit, or what a check says (`secret`, `second_opinion`, `own_check`). */
+  reasonDetail: string | null;
   /** Those asked at the same time share it: one answer settles them. */
   batchId: string;
   status: string;
@@ -130,6 +146,10 @@ export interface RunView {
   limit: string | null;
   /** Asked to pause, which it does once its step ends. */
   pausing: boolean;
+  /** The request it waits for (ADR-0172, ADR-0173): it goes on by itself after it. */
+  givesWay: GivesWay | null;
+  /** The request that handed it over. */
+  handedBy: OtherRequest | null;
   /** Asked to stop, which it does in a moment. */
   stopping: boolean;
   /** Asked to answer with what it found. */
@@ -148,6 +168,8 @@ export const emptyRun: RunView = {
   unseen: null,
   limit: null,
   pausing: false,
+  givesWay: null,
+  handedBy: null,
   stopping: false,
   concluding: false,
   filed: null,
@@ -161,7 +183,9 @@ export function presenceOf(
 ): "idle" | "thinking" | "working" | "speaking" | "waitingConfirmation" | "success" | "error" {
   if (v.phase === "succeeded") return "success";
   if (v.phase === "failed") return "error";
-  if (v.phase === "cancelled" || v.phase === "paused") return "idle";
+  if (v.phase === "cancelled") return "idle";
+  // At a limit it waits for the person; paused by them, or for another request, it does not.
+  if (v.phase === "paused") return v.limit ? "waitingConfirmation" : "idle";
   if (v.phase === "waiting_user" || v.approvals.some((a) => a.status === "pending"))
     return "waitingConfirmation";
   if (v.steps.some((s) => s.status === "running")) return "working";
@@ -243,6 +267,7 @@ export function applyEvent(v: RunView, event: string, data: string): RunView {
                 ...(kind && of ? { subject: { kind, id: of } } : {}),
                 blocked: blockedOf(p.blocked),
                 since: str(p.since) ?? null,
+                trap: trapOf(p.trap),
               }
             : s,
         ),
@@ -264,7 +289,10 @@ export function applyEvent(v: RunView, event: string, data: string): RunView {
             summary: str(p.summary) ?? "",
             shown: Array.isArray(p.shown) ? (p.shown as Shown[]) : [],
             canRemember: p.can_remember === true,
+            service: readService(p.service),
+            question: readAsks(p.question),
             reason: str(p.reason) ?? null,
+            reasonDetail: str(p.reason_detail) ?? null,
             batchId: str(p.batch_id) ?? id,
             status: "pending",
           },
@@ -297,6 +325,8 @@ export function applyEvent(v: RunView, event: string, data: string): RunView {
         failure: error ? modelFailure(error.code) : works ? null : v.failure,
         limit: phase === "paused" ? v.limit : null,
         pausing: phase === "running" && told(p.pause_requested, v.pausing),
+        givesWay: givesWay(p),
+        handedBy: handedBy(p) ?? v.handedBy,
         stopping: !isTerminal(phase) && told(p.cancel_requested, v.stopping),
         concluding: told(p.conclude, works && v.concluding),
       };

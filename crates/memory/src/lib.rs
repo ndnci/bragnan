@@ -32,6 +32,7 @@ pub mod people;
 pub mod router;
 pub mod search;
 pub mod store;
+pub mod tidy;
 
 use sha2::{Digest, Sha256};
 

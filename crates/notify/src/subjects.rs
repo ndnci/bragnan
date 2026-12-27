@@ -121,12 +121,20 @@ pub async fn set_delivery(
     get(tx, id).await
 }
 
-/// Marks every message of one subject read; returns how many changed.
+/// Marks every message of one subject read, and says none of them again; returns how many changed.
 pub async fn mark_read(tx: &mut Tx, id: Uuid) -> Result<u64, Error> {
     get(tx, id).await?;
     let r = sqlx::query(
         "UPDATE notifications SET read_at = now()
          WHERE user_id = app_user() AND subject_id = $1 AND read_at IS NULL",
+    )
+    .bind(id)
+    .execute(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    sqlx::query(
+        "UPDATE notifications SET next_reminder_at = NULL
+          WHERE user_id = app_user() AND subject_id = $1 AND next_reminder_at IS NOT NULL",
     )
     .bind(id)
     .execute(&mut **tx)

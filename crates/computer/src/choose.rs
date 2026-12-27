@@ -6,8 +6,9 @@ use std::path::{Path, PathBuf};
 
 use anyhow::{Context as _, Result, bail};
 
+use crate::agents::{self, is_its_program};
 use crate::reach::{real, sayable, secret};
-use crate::rights::{Ask, Folder, LONGEST, MOST, Program, Rights};
+use crate::rights::{Ask, CodingAgent, Folder, LONGEST, MOST, Program, Rights};
 
 impl Rights {
     fn file(folder: &Path) -> PathBuf {
@@ -29,7 +30,18 @@ impl Rights {
     fn sound(self) -> Result<Self> {
         let folder = |p: &Path| p.is_absolute() && p.parent().is_some() && !secret(p) && sayable(p);
         let program = |p: &Path| p.is_absolute() && !own(p) && sayable(p);
-        if !self.folders.iter().all(|f| folder(&f.path)) || !self.programs.iter().all(|p| program(&p.path)) {
+        let agent = |a: &CodingAgent| {
+            agents::known(&a.id).is_some_and(|known| {
+                let named = a.path.file_stem();
+                named.is_some_and(|stem| stem.eq_ignore_ascii_case(known.program))
+            })
+        };
+        if !self.folders.iter().all(|f| folder(&f.path))
+            || !self.programs.iter().all(|p| program(&p.path))
+            || !self.agents.iter().all(|a| agent(a) && program(&a.path))
+            // Of a browser, which keeps its own.
+            || !self.sites.is_empty()
+        {
             bail!("the rights of this computer hold something that cannot be allowed");
         }
         Ok(self)
@@ -81,6 +93,45 @@ impl Rights {
         });
         self.programs.sort_by(|a, b| a.path.cmp(&b.path));
         Ok(())
+    }
+
+    /// Lets Bragnan give work to a coding agent of this computer, or changes how. Its program is `path`, or the one that
+    /// is found.
+    pub fn allow_agent(&mut self, id: &str, path: Option<&Path>, commands: bool, ask: Ask) -> Result<()> {
+        let known = agents::known(id).with_context(|| {
+            let all: Vec<&str> = agents::KNOWN.iter().map(|a| a.id).collect();
+            format!("no coding agent is called that: {}", all.join(", "))
+        })?;
+        let path = match path {
+            Some(path) => path.to_owned(),
+            None => agents::find(known)
+                .with_context(|| format!("{} is not here: `{}` was not found", known.name, known.program))?,
+        };
+        if !is_its_program(known, &path) || own(&path) {
+            bail!(
+                "{} is not the program of {}: `{}`",
+                path.display(),
+                known.name,
+                known.program
+            );
+        }
+        fits(&path, 0)?;
+        self.agents.retain(|a| a.id != id);
+        self.agents.push(CodingAgent {
+            id: id.to_owned(),
+            path,
+            commands,
+            ask,
+        });
+        self.agents.sort_by(|a, b| a.id.cmp(&b.id));
+        Ok(())
+    }
+
+    /// Takes a coding agent back. True when there was one.
+    pub fn take_agent_back(&mut self, id: &str) -> bool {
+        let before = self.agents.len();
+        self.agents.retain(|a| a.id != id);
+        before != self.agents.len()
     }
 
     /// Takes a folder or a program back. True when there was one.
@@ -280,6 +331,37 @@ mod tests {
         );
         assert!(r.take_back(Path::new("/bin/ls")) && !r.take_back(Path::new("/bin/ls")));
         fs::remove_dir_all(&folder).unwrap();
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn a_coding_agent_is_allowed_by_its_name_and_its_program() {
+        let folder = crate::tests::folder("allow-agent");
+        let program = folder.join("claude-agent-acp");
+        fs::write(&program, "#!/bin/sh\n").unwrap();
+        let runs = std::os::unix::fs::PermissionsExt::from_mode(0o755);
+        fs::set_permissions(&program, runs).unwrap();
+        let mut r = Rights::default();
+        assert!(r.allow_agent("another", None, false, Ask::Here).is_err());
+        assert!(r.allow_agent("codex", Some(&program), false, Ask::Here).is_err());
+        assert!(
+            r.allow_agent("claude", Some(Path::new("/bin/sh")), false, Ask::Here)
+                .is_err()
+        );
+        r.allow_agent("claude", Some(&program), false, Ask::Here).unwrap();
+        r.allow_agent("claude", Some(&program), true, Ask::App).unwrap();
+        assert_eq!(
+            (r.agents.len(), r.agents[0].commands, r.agents[0].ask),
+            (1, true, Ask::App)
+        );
+        r.save(&folder).unwrap();
+        assert_eq!(Rights::load(&folder).unwrap(), r);
+        // Another program written under its name is not one that was chosen here.
+        let text = serde_json::json!({ "agents": [{ "id": "claude", "path": "/bin/sh" }] });
+        fs::write(folder.join("rights.json"), text.to_string()).unwrap();
+        assert!(Rights::load(&folder).is_err());
+        assert!(r.take_agent_back("claude") && !r.take_agent_back("claude"));
+        fs::remove_dir_all(folder).unwrap();
     }
 
     #[test]

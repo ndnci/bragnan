@@ -238,10 +238,10 @@ fn chatgpt(m: &Value) -> Option<Thinks> {
     Some(Thinks::new(levels, usual))
 }
 
-/// What the documentation says of a model whose list says nothing: ai.google.dev/gemini-api/docs/thinking. A name
-/// that is not in it is not guessed.
+/// What the documentation says of a model whose list says nothing: ai.google.dev/gemini-api/docs/thinking, and the page
+/// of each model in developers.openai.com/api/docs/models. A name that is not in it is not guessed.
 pub fn by_name(kind: ProviderKind, id: &str) -> Option<Thinks> {
-    use Level::{High, Low, Medium, Minimal, Xhigh};
+    use Level::{High, Low, Max, Medium, Minimal, Xhigh};
     const GEMINI: [(&str, &[Level], Level); 12] = [
         ("gemini-4-carbon", &[Low, Medium, High], Medium),
         ("gemini-4-neon", &[Low, Medium, High, Xhigh], High),
@@ -260,6 +260,33 @@ pub fn by_name(kind: ProviderKind, id: &str) -> Option<Thinks> {
             High,
         ),
     ];
+    const OPENAI: [(&str, &[Level], Option<Level>); 6] = [
+        ("gpt-6.3-astra", &[Low, Medium, High, Xhigh, Max], Some(Medium)),
+        // Its page does not say what it does when nothing is asked.
+        ("gpt-6.2-sol", &[Low, Medium, High, Xhigh, Max], None),
+        (
+            "gpt-6.1-terra",
+            &[Level::None, Low, Medium, High, Xhigh, Max],
+            Some(Medium),
+        ),
+        (
+            "gpt-6-luna",
+            &[Level::None, Low, Medium, High, Xhigh, Max],
+            Some(Medium),
+        ),
+        ("gpt-5.5", &[Level::None, Low, Medium, High, Xhigh], Some(Medium)),
+        (
+            "gpt-5.4",
+            &[Level::None, Low, Medium, High, Xhigh],
+            Some(Level::None),
+        ),
+    ];
+    if kind == ProviderKind::Openai {
+        return OPENAI
+            .iter()
+            .find(|(name, ..)| *name == undated(id))
+            .map(|(_, levels, usual)| Thinks::new(levels.to_vec(), *usual));
+    }
     if kind == ProviderKind::Fake {
         return (id == crate::fake::MODEL)
             .then(|| Thinks::new(vec![Level::None, Low, Medium, High], Some(Medium)));
@@ -271,6 +298,19 @@ pub fn by_name(kind: ProviderKind, id: &str) -> Option<Thinks> {
         .iter()
         .find(|(name, ..)| *name == id)
         .map(|(_, levels, usual)| Thinks::new(levels.to_vec(), Some(*usual)))
+}
+
+/// The name without the date of its version (`gpt-5.5-2026-04-23`).
+fn undated(id: &str) -> &str {
+    let Some(at) = id.len().checked_sub(11).filter(|at| id.is_char_boundary(*at)) else {
+        return id;
+    };
+    let (name, date) = id.split_at(at);
+    let is_date = date.bytes().enumerate().all(|(i, b)| match i {
+        0 | 5 | 8 => b == b'-',
+        _ => b.is_ascii_digit(),
+    });
+    if is_date { name } else { id }
 }
 
 #[cfg(test)]
@@ -390,6 +430,12 @@ mod tests {
         assert_eq!(gemini("gemini-3.1-flash-lite"), Some((None, Some(High))));
         assert_eq!(gemini("gemini-4-neon"), Some((Some(Low), Some(Xhigh))));
         assert_eq!(gemini("gemini-9"), None);
+        let openai = |id: &str| by_name(ProviderKind::Openai, id).map(|t| asked(&t));
+        assert_eq!(openai("gpt-6-luna"), Some((Some(Level::None), Some(High))));
+        assert_eq!(openai("gpt-6.3-astra"), Some((Some(Low), Some(High))));
+        assert_eq!(openai("gpt-6.2-sol"), Some((Some(Low), Some(High))));
+        assert_eq!(openai("gpt-5.4-2026-03-05"), Some((None, Some(High))));
+        assert_eq!(openai("gpt-5.4-mini"), None);
         assert_eq!(by_name(ProviderKind::Groq, "gemini-4-neon"), None);
         assert!(Medium < On && On < High);
     }

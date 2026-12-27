@@ -108,71 +108,54 @@ Maler for **Coolify**, **Dokploy** og **OpenShip** finnes i [`deploy/platforms`]
 
 I hvile bruker de fire tjenestene omtrent 150 MiB minne til sammen; se [Ressursbruk](docs/operations/resources.md) for målinger i hvile og under belastning.
 
-<!-- from 404e9eb7a8f8 -->
+<!-- from a79f434873e9 -->
 ## Flytte fra en annen assistent
 
-Det du har bygget andre steder, følger med deg: samtaler, minne, instruksjoner, ferdigheter, automatiseringer, oppgaver, filer og nøkler.
+Det du har bygget andre steder følger med deg: samtaler, minne, instruksjoner, ferdigheter, automatiseringer, oppgaver, filer og nøkler.
 
-1. Gi Bragnan filen den andre assistenten eksporterer, eller la den hente mappen fra din server via SSH.
-2. Den ser selv hvilken assistent det kommer fra, og viser hva den fant og hvor hver ting kommer.
-3. Fjern avmerkingen for det du ikke vil ha, og trykk **Importer**.
+1. Gi Bragnan filen den andre assistenten eksporterer, eller la den hente mappen fra serveren din over SSH.
+   Den kan også gjøre alt der selv: finne den gamle assistenten, hente det den har, sjekke, og tilby å sette den på pause.
+2. Den ser selv hvilken assistent den kommer fra, og viser hva den fant og hvor hver ting vil havne.
+3. Fjern haken for det du ikke vil ha, og trykk deretter **Importer**.
 
-Den leser data fra 24 assistenter: **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, Gemini**, Grok, DeepSeek, Mistral, Perplexity,
+Den leser 24 av dem: **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, Gemini**, Grok, DeepSeek, Mistral, Perplexity,
 OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan og
-Chatbox. Det du har, blir sikkerhetskopiert rett før, en import kan angres, og automatiseringer er satt på pause når de kommer. Det opprinnelige arkivet
-beholdes, kryptert, inntil du sletter det. [Veiledningen](docs/guide/import-from-another-assistant.md) forklarer hvordan du får filen
-fra hver enkelt, og hva noen av dem ikke tar med i den.
+Chatbox. Det du har blir sikkerhetskopiert rett før, en import kan angres, og automatiseringer kommer satt på pause. Det originale arkivet
+bevares, kryptert, til du sletter det. [Veiledningen](docs/guide/import-from-another-assistant.md) forklarer hvordan du får filen
+fra hver enkelt, og hva noen av dem utelater fra den.
 
-<!-- from 1f497189a5c1 -->
+<!-- from aa566601c961 -->
 ## Hva den gjør
 
-- **Minne du kan se.** Det den lærer, arkiveres under emner og prosjekter, med hvor det kom fra.
-  Du retter det, eksporterer det eller får det til å glemme; privatmodus hindrer den i å lære.
-- **Arbeid, med godkjenning.** Oppgaver med en tavle og en kalender, automatiseringer på en tidsplan, på
-  hendelser eller på signerte webhooks, e-postkontoer, filer med versjoner, delingslenker og en editor for tekst og kode. Alt
-  med en effekt utenfor (sende, slette, bruke penger) venter på din beslutning.
-- **Enhver modell, ekte budsjetter.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, gatewayer som
-  OpenRouter og Vercel AI Gateway, et dusin verter med åpne modeller, enhver OpenAI-kompatibel server, eller
-  Ollama. Reservemodeller mellom modeller, priser du setter, og forbruksgrenser
-  sjekkes i databasen før hvert kall.
-- **Modeller du trener selv.** En liten modell på en av dine tabeller, som først sier om den gjør det
-  bedre enn en gjetning; en språkmodell som har lært én oppgave fra eksempler du har rettet; en robot som
-  lærer å gå i en simulering. Alle tre fra en skjerm, eller ved å spørre.
-- **Eller modeller på din egen maskinvare.** Med en knapp laster en administrator ned modeller som kjører på
-  serveren: tekst, bilder, video, musikk, tale. Hver sier om maskinen din kan kjøre den. Valgfritt, og
-  fraværende til du spør.
-- **Hvert steg synlig.** Hver forespørsel er en kjøring hvis steg strømmes live og blir værende i Aktivitet, som
-  et kart eller en tidslinje, med modellen, tokens og kostnad for hvert.
-- **Et hvelv.** Innlogginger, API-nøkler, notater og engangskoder, kryptert med instansens nøkkel,
-  brukt av assistenten gjennom en megler som aldri viser den hemmeligheten.
-- **En sandkasse og en nettleser.** Kode kjører i låste containere; nettleseren kjører også der,
-  og du kan ta over fra en live-visning for å logge inn.
-- **Apper og MCP.** Signerte WebAssembly-apper med gjennomgåtte tillatelser og registre, et Rust SDK,
-  apper assistenten skriver og tester for deg, og MCP-servere over HTTP eller stdio.
-- **Svar du kan se og bruke.** Lagt ut i et kort, med diagrammer, tabeller, kart og illustrasjoner, og
-  glidere, skjemaer og valg som svarer med et trykk. En del, en robot eller en simulert bevegelse vises i
-  3D, for å snu på og spille av. Spør om flere ting samtidig: hvert emne har sitt kort ved siden av
-  sfæren.
-- **Den kjenner seg selv.** Spør hva Bragnan kan gjøre: den sier hva som er klart, hva som er av og hvordan du får det, og
-  svarene dens linker til appens skjermer. Administratorer endrer innstillinger ved å spørre.
-- **Den lærer av sitt arbeid.** Etter en vanskelig forespørsel beholder den det som fungerte som en ferdighet og retter
-  ferdigheten som førte den på villspor. Endringer trer i kraft av seg selv eller venter på deg, som du velger, og all
-  tidligere tekst kan settes tilbake.
-- **Dyp forskning, innenfor et budsjett.** Den søker på nettet og i vitenskapelige artikler, leser PDF- og
-  kontordokumenter, sender hjelpere side om side og rapporterer underveis; hver forespørsel kan ha sitt
-  eget budsjett og tid, endret mens den kjører. Vitenskapssett (data, R, CAD, kjemi, biologi…)
-  gir verkstedet dens verktøyene for et fagfelt.
-- **Roller og autonomi.** Roller sier hva hver person kan gjøre og forbruke; tre moduser, fra forsiktig
-  til fri, setter hvor mye assistenten kan gjøre uten å spørre, og alt forblir justerbart.
-- **Overalt du er.** Nettappen, en mobilapp, en nettleserutvidelse og en kommando for terminalen
-  din, paret direkte til instansen din; 22 chatteapper, fra Telegram, WhatsApp, Signal, Slack, Teams og Matrix til IRC,
-  XMPP, LINE, Zalo, Feishu og DingTalk; varsler i ntfy, Gotify, Pushover eller din signerte
-  webhook; tale i nettleseren eller på serveren. På 22 språk, fra engelsk til arabisk,
-  kinesisk og ukrainsk.
-- **Bygget for å kjøres.** Et helsesenter, statistikk, Prometheus-metrikker, signerte oppdateringsvarsler,
-  krypterte sikkerhetskopier og trygge gjenopprettinger.
+- **Hukommelse du kan se.** Det den lærer, arkiveres under emner og prosjekter, med kilden. Du retter det, eksporterer det eller får den til å glemme; privatmodus hindrer den i å lære.
+- **Et minne som holder seg oppdatert.** Den leser igjen det som endrer seg i mappene du velger i ditt nettlager, finner i kontaktene dine de personene du nevner, og foreslår én gang i uken hvilke minner som skal slås sammen eller glemmes.
+- **Arbeid, med godkjenning.** Oppgaver med en tavle og en kalender, automatiseringer etter en tidsplan, ved hendelser eller på signerte webhooks, e-postkontoer, filer med versjoner, delingslenker og en editor for tekst og kode. Alt som har en effekt utenfor (sende, slette, bruke penger) venter på din beslutning.
+- **Mål den holder seg til.** Si hva som skal oppnås: den jobber runde etter runde, sjekker etter hver eneste, og forteller deg når den er ferdig eller når den trenger deg, innenfor budsjettet ditt.
+- **Dine egne tabeller.** Jobbsøknader, potensielle kunder, lager, utgifter: kolonnene du velger, vist som en tabell, kort, en kalender eller et diagram. Assistenten og dine automatiseringer fyller dem, teller i dem og legger aldri til det samme to ganger. CSV- og Excel-filer, og eksporter fra Notion og Airtable, kommer inn.
+- **Fra et opptak til notater.** Legg ved et møte eller en talemelding: det som sies, skrives ned med tidsstempler, deretter oppsummeres, med det som ble bestemt og oppgavene som skal gjøres.
+- **Spør igjen, og sammenlign.** Endre en melding du sendte, og Bragnan svarer derfra, den første versjonen beholdes ved siden av. Gi det samme spørsmålet til flere modeller og les svarene deres side om side, med hva hver enkelt kostet.
+- **En tolk.** To personer som ikke deler et språk, snakker hvert sitt: Bragnan skriver og sier det på det andre, og husker ingenting av det.
+- **Snakk som på telefonen.** Med en sanntidsmodell av din egen, svarer den med en gang og stopper når du snakker, og du kan vise den kameraet eller skjermen din. Den kan også ringe et nummer for deg, når du har godkjent samtalen. Begge er eksperimentelle, og av som standard.
+- **Enhver modell, ekte budsjetter.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, gatewayer som OpenRouter og Vercel AI Gateway, et dusin verter med åpne modeller, enhver OpenAI-kompatibel server, eller Ollama. Fallback mellom modeller, priser du setter, og forbruksgrenser sjekket i databasen før hvert kall.
+- **Modeller du trener selv.** En liten modell på en av dine tabeller, som først sier om den gjør det bedre enn et gjett; en språkmodell lært én oppgave fra eksempler du har rettet; en robot som lærer å gå i en simulering. Alle tre fra en skjerm, eller ved å spørre.
+- **Eller modeller på din egen maskinvare.** Med en knapp laster en administrator ned modeller som kjører på serveren: tekst, bilder, video, musikk, tale. Hver sier om maskinen din kan kjøre den. Valgfritt, og fraværende til du spør.
+- **Hvert steg synlig.** Hver forespørsel er en kjøring hvis steg strømmes live og forblir i Aktivitet, som et kart eller en tidslinje, med modellen, tokens og kostnaden for hver.
+- **Et hvelv.** Pålogginger, API-nøkler, notater og engangskoder, kryptert med instansens nøkkel, brukt av assistenten gjennom en megler som aldri viser den hemmeligheten.
+- **En sandkasse og en nettleser.** Kode kjører i låste containere; nettleseren kjører også der, og du kan ta over fra en live-visning for å logge inn.
+- **Apper og MCP.** Signerte WebAssembly-apper med gjennomgåtte tillatelser og registre, et Rust SDK, apper assistenten skriver og tester for deg, og MCP-servere over HTTP eller stdio.
+- **Svar du kan se og bruke.** Lagt ut i et kort, med diagrammer, tabeller, kart og tegninger, og glidere, skjemaer og valg som svarer med et trykk. En del, en robot eller en simulert bevegelse vises i 3D, for å snu og spille av. Spør om flere ting samtidig: hvert emne har sitt kort ved siden av sfæren.
+- **Den kjenner seg selv.** Spør hva Bragnan kan gjøre: den sier hva som er klart, hva som er av og hvordan du får det, og svarene dens linker til appens skjermer. Administratorer endrer innstillinger ved å spørre.
+- **Den lærer av sitt arbeid.** Etter en vanskelig forespørsel beholder den det som fungerte som en ferdighet og retter ferdigheten som førte den på villspor. Endringer brukes selv eller venter på deg, som du velger, og enhver tidligere tekst kan settes tilbake.
+- **Dyp forskning, innenfor et budsjett.** Den søker på nettet og i vitenskapelige artikler, leser PDF- og kontordokumenter, sender hjelpere side om side og rapporterer underveis; hver forespørsel kan ha sitt eget budsjett og tid, endret mens den kjører. Vitenskapssett (data, R, CAD, kjemi, biologi…) gir verkstedet dens verktøyene til et felt.
+- **Roller og autonomi.** Roller sier hva hver person kan gjøre og bruke; tre moduser, fra forsiktig til fri, setter hvor mye assistenten kan gjøre uten å spørre, og alt forblir justerbart.
+- **Overvåket av en ekstra kontroll.** Der den handler uten å spørre, blir hver tyngre handling først sammenlignet med forespørselen din. Skjulte ordre i sider og e-poster blir tatt ut, nøkler og kortnumre sendes aldri uten deg, og dine personopplysninger kan skjules for modellens tjeneste.
+- **Overalt du er.** Nettappen, en telefonapp, en nettleserutvidelse og en kommando for terminalen din, paret direkte til instansen din; det du deler med den fra en hvilken som helst app på telefonen din; 22 chatteapper, fra Telegram, WhatsApp, Signal, Slack, Teams og Matrix til IRC, XMPP, LINE, Zalo, Feishu og DingTalk; varsler i ntfy, Gotify, Pushover eller en signert webhook av deg; tale i nettleseren eller på serveren, og diktering i et hvilket som helst program på datamaskinen din. På 22 språk, fra engelsk til arabisk, kinesisk og ukrainsk.
+- **Bygget for å kjøres.** Et helsesenter, statistikk, Prometheus-metrikker, signerte oppdateringsvarsler, krypterte sikkerhetskopier og trygge gjenopprettinger.
+- **Hjemme eller i en bedrift.** En server hjemme nås uten å åpne en port. Et team logger inn med OpenID Connect, SAML
+  eller LDAP, og katalogen oppretter og lukker kontoene. Programmer og nettlesere kan kjøre på andre maskiner du har, og
+  tiden og kostnaden for hver forespørsel kan gå til Langfuse eller et hvilket som helst OpenTelemetry-verktøy.
 
-<!-- from 7837a3e6d809 -->
+<!-- from c2e7f31b28db -->
 ## Skjermbilder
 
 Ekte skjermbilder fra en fersk demo-instans med fiktive data, tatt på nytt for hver utgivelse
@@ -207,6 +190,10 @@ Ekte skjermbilder fra en fersk demo-instans med fiktive data, tatt på nytt for 
     <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png" alt="En fil som redigeres"></picture></a><p align="center"><sub><b>Filer å redigere</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png">lys</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-dark.png">mørk</a></sub></p></td>
     <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png" alt="Tre autonomimoduser"></picture></a><p align="center"><sub><b>Så fritt som du bestemmer</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png">lys</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-dark.png">mørk</a></sub></p></td>
   </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-light.png" alt="En tabell med jobbsøknader"></picture></a><p align="center"><sub><b>Tabeller</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-light.png">lys</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-dark.png">mørk</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-light.png" alt="Chatteappene man skriver til den fra"></picture></a><p align="center"><sub><b>Fra dine chatteapper</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-light.png">lys</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-dark.png">mørk</a></sub></p></td>
+  </tr>
 </table>
 
 <!-- from f75a4fbba842 -->
@@ -239,18 +226,20 @@ flowchart LR
 Installasjonsprogrammet skriver `.env` ved siden av `compose.yml` med tilfeldige hemmeligheter og adressen du oppga.
 Alt annet er valgfritt og kan legges til der senere: OpenID Connect for enkel pålogging, kodesandkassen, tale, ClamAV, Telegram. Hver innstilling er beskrevet i [`.env.example`](.env.example); hemmeligheter kan også gis som filer (`*_FILE`). Modellleverandører, utgående e-post, budsjetter, lagring, personer og tillatelser settes i appen av en administrator.
 
-<!-- from 5fc3ab3cda36 -->
+<!-- from d6f550361e9b -->
 ## API og kommandolinje
 
 Alt appen gjør går gjennom et dokumentert HTTP API under `/api/v1`; hver instans serverer
-OpenAPI-dokumentet sitt på `/api/openapi.json`. Personlige API-tokens lar skript opptre som deg:
+OpenAPI-dokumentet sitt på `/api/openapi.json`. Personlige API-nøkler lar skript opptre som deg:
 
 ```sh
 curl -fsS -H "Authorization: Bearer $BRAGNAN_TOKEN" https://bragnan.example.org/api/v1/me
 ```
 
-På datamaskinen din åpner [en app](docs/guide/desktop.md) for Linux, Windows og macOS din Bragnan i et eget vindu, med
-Bragnans varsler og en snarvei fra ethvert program.
+På datamaskinen din åpner [en app](docs/guide/desktop.md) for Linux, Windows og macOS Bragnan i et eget vindu, med
+sine varsler og en snarvei fra ethvert program. Assistenten din kan også [arbeide på din egen
+datamaskin](docs/guide/computers.md), i mappene og med programmene du velger der, og ingen andre steder, og [i din
+egen nettleser](docs/guide/browser.md), på nettstedene du tillater én etter én.
 
 Fra en terminal på datamaskinen din snakker `bragnan` med assistenten din, sender den det en pipe gir, svarer på
 spørsmålene dens, og når filene, oppgavene og innstillingene dine:
@@ -261,7 +250,10 @@ journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
 
 Se [Bragnan i en terminal](docs/guide/terminal.md).
 
-Den typede TypeScript-klienten er i [`packages/sdk`](packages/sdk). `bragnan`-kommandoen inne i API-containeren er en annen, og dekker det en operatør trenger: `doctor`, migreringer, oppsettslenker, kontoer, bakgrunnsjobber, nøkkelrotasjon. Se [API-et](docs/reference/api.md) og [bragnan-kommandoen](docs/operations/cli.md).
+Den typede TypeScript-klienten ligger i [`packages/sdk`](packages/sdk). `bragnan`-kommandoen inne i
+API-containeren er en annen, og dekker det en operatør trenger: `doctor`, migreringer, oppsettslenker, kontoer,
+bakgrunnsjobber, nøkkelrotasjon. Se [API-et](docs/reference/api.md) og
+[Kommandoen bragnan](docs/operations/cli.md).
 
 <!-- from a399e0c7781b -->
 ## Feilsøking

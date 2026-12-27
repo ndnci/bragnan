@@ -1,6 +1,7 @@
 "use client";
 
-import { Alert, Anchor, Button, Modal, Skeleton, Tabs } from "@mantine/core";
+import { Anchor, Button, Modal, Skeleton, Tabs } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import { useMediaQuery } from "@mantine/hooks";
 import { IconExternalLink, IconShieldCheck } from "@tabler/icons-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
@@ -13,6 +14,7 @@ import {
   type AppStoreItem,
   type AppStorePage,
 } from "@/lib/api";
+import { useSure } from "@/lib/useSure";
 import { Markdown } from "@/components/Markdown";
 import { useHoldsEscape } from "../../FormModal";
 import { InfoBadge, WordBadge } from "../../Explain";
@@ -22,6 +24,7 @@ import { AppVersions } from "./AppAdmin";
 import { AppSettings, AppTools } from "./AppSettings";
 import { AppSetup } from "./AppPageView";
 import { DraftDetails } from "./DraftDetails";
+import { PublicAppButton } from "./PublicApp";
 import { StoreActions, StoreBadges, StoreIcon, type StoreAction } from "./StoreCard";
 import { PageFailure, StorePicture } from "./StorePicture";
 import { describePermission, localized, toolsOf } from "./text";
@@ -174,6 +177,9 @@ function Page({
           )}
           {on && !!current?.apis.length && (
             <AppSetup appId={item.app_id} name={localized(item.name, locale)} />
+          )}
+          {on && current?.has_page && (
+            <PublicAppButton appId={item.app_id} name={localized(item.name, locale)} />
           )}
           <StoreActions item={item} onAction={onAction} size="sm" limit={4} />
         </div>
@@ -417,6 +423,7 @@ function Requests({ page }: { page: AppStorePage }) {
   const t = useTranslations("apps");
   const format = useFormatter();
   const notify = useNotify();
+  const sure = useSure();
   const decline = useDeclineAppRequests();
   return (
     <div className="flex flex-col gap-3">
@@ -438,10 +445,12 @@ function Requests({ page }: { page: AppStorePage }) {
           size="compact-sm"
           loading={decline.isPending}
           onClick={() =>
-            decline.mutate(page.item.app_id, {
-              onSuccess: () => notify.saved(t("page.declined")),
-              onError: notify.error,
-            })
+            void sure("appRequests", {}, () =>
+              decline.mutate(page.item.app_id, {
+                onSuccess: () => notify.saved(t("page.declined")),
+                onError: notify.error,
+              }),
+            )
           }
         >
           {t("page.decline")}

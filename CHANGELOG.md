@@ -6,6 +6,346 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Packs
+- **Skills, automations, connections and instructions for one purpose, added at once** in **Skills → Packs**: everyday life, self-employed work, looking
+  for a job, studies, content creation, software development. You see all that a pack holds first, take only what you want, and take it away
+  again. Make one from what you have and give the file to others. ([Packs](https://github.com/ndnci/bragnan/blob/main/docs/guide/packs.md))
+
+### Agents that work with yours
+- **Give work on a project to the coding agent of your computer**, such as Claude Code or Codex, in a folder you allow and with your own account. The
+  other way round, Bragnan can be one of the agents of your code editor. Off at first. ([Coding agents](https://github.com/ndnci/bragnan/blob/main/docs/guide/coding-agents.md))
+- **Agents outside Bragnan**, those of a service or a company that speak A2A: your assistant asks them something, with your yes. Off at first.
+  ([Agents outside Bragnan](https://github.com/ndnci/bragnan/blob/main/docs/operations/mcp.md#agents-outside-bragnan-a2a))
+
+### Your own rules
+- **Checks of your own**: short programs that run before or after an action and can have your assistant ask, refuse, or hide part of what it read. They
+  never allow more. Start from a ready one. Off at first. ([Your own checks](https://github.com/ndnci/bragnan/blob/main/docs/guide/checks.md))
+
+### Show it once
+- **Bragnan learns a skill by watching you work**: share a window, do the work, say what you do, and choose the pictures you give. Experimental, and off at
+  first. ([Showing how you do it](https://github.com/ndnci/bragnan/blob/main/docs/guide/demonstrations.md))
+
+## 0.19.0 — 2026-12-27
+
+### Work that does not wait for you
+- **When the same limit keeps stopping your requests, Bragnan says so and proposes better values**, made from what those requests used: in your
+  inbox, and under the request that waits. Accept them, choose others, or keep the limit. If you do not manage the instance, one press sends
+  them to an administrator.
+- **A request can go on by itself at a limit**, up to 10 times, instead of waiting for you: **My Bragnan → Assistant → When a request reaches
+  a limit**. Off until you choose it, since it can cost more. Budgets, and the time you gave, still stop it. Your automations
+  follow it too. An administrator can lower that number, or turn it off.
+  ([Fewer stops](https://github.com/ndnci/bragnan/blob/main/docs/guide/deep-research.md#fewer-stops))
+- **What waits for your decision is said again until you answer**: an approval, a request at its limit, a change Bragnan proposes. After 1 hour,
+  4 hours, 1 day and 3 days, then no more, all of it in one message, on the devices and in the chats you chose, never during your quiet hours.
+  Choose when and how many times in **My Bragnan → Notifications**, or turn it off; one thing can be left out from the inbox.
+  ([What waits for you](https://github.com/ndnci/bragnan/blob/main/docs/guide/inbox-subjects.md#what-waits-for-you-is-said-again))
+
+### For whoever runs an instance
+All of these are off until you set them up.
+
+- **Traces for a tracking tool**: how long each request took, its tools, its tokens and its cost, in Langfuse or any tool that takes OpenTelemetry. Never
+  a word of anyone, and nothing of private conversations. ([Traces](https://github.com/ndnci/bragnan/blob/main/docs/operations/traces.md))
+- **Sign in with SAML or LDAP**, beside OpenID Connect. ([Single sign-on](https://github.com/ndnci/bragnan/blob/main/docs/operations/single-sign-on.md))
+- **A company directory** makes the accounts, gives roles by group, and closes the account of who leaves, without deleting anything (SCIM).
+  ([Company directory](https://github.com/ndnci/bragnan/blob/main/docs/operations/company-directory.md))
+- **Programs and browsers on other machines of yours**, to spare the server: add one with a code in
+  **Administration → Instance → Other machines**.
+  ([The sandbox on other machines](https://github.com/ndnci/bragnan/blob/main/docs/operations/sandbox-machines.md))
+- **A server at home, reached from anywhere without opening a port**, by Tailscale or a Cloudflare tunnel, which the installer sets up.
+  ([A way in](https://github.com/ndnci/bragnan/blob/main/docs/operations/way-in.md))
+
+## 0.18.0 — 2026-12-27
+
+### Talk in real time
+- **Speak with Bragnan as on the telephone**, with a model of OpenAI or Google Gemini that answers at once and stops when you speak. What you ask
+  for becomes an ordinary request, with the same permissions, and what needs your yes is still asked on the screen. Nothing said is kept.
+- **Show it your camera or your screen while you talk**: a picture leaves only when what you show changes.
+- Both are experimental, and off until an administrator turns them on in **Administration → Features**.
+  ([Talk in real time](https://github.com/ndnci/bragnan/blob/main/docs/guide/talk.md))
+
+### Phone calls
+- **Have a number called for you**, to book a table or ask for a price, through your own Twilio account. You approve each call, the voice says
+  first that it is an AI, and you read what was said. Experimental and off at first. ([Phone calls](https://github.com/ndnci/bragnan/blob/main/docs/guide/phone-calls.md))
+
+### On your computer
+- **Dictate in any program**: with the desktop app, press the keys you chose, speak, and the words are typed where your cursor is. Off until you
+  choose the keys. ([On a computer](https://github.com/ndnci/bragnan/blob/main/docs/guide/desktop.md))
+
+## 0.17.0 — 2026-12-27
+
+### Your requests
+- **A request that reached its limit says so, and stays that way.** After a cut of the network, or when you came back to the app in your browser, it
+  could say "I am writing the answer" again although it waited for you, without the buttons to go on. **Give it more** is there again, and on a
+  phone the line beside the sphere leads to it.
+- **The sphere catches your eye when something waits for you**: its colour and the light around it beat, for an approval as for a limit. It
+  stays still if your device asks for less movement.
+
+### Live
+- **Your inbox, your tables, your automations, your computers and the members of a space follow what changes at once**, on the web and on the
+  phone. They were read again every 5 to 30 seconds before, and the count of the inbox on the phone only when you came back to it. An open
+  page asks the server for much less while nothing changes, and no connection is added.
+
+### Change a message
+- **Edit a message you sent**, from the menu beside it. It goes back where you write, with its files and what you had asked for: change the
+  words, add or remove a file, turn deep research on, pick another model. Bragnan answers from there; the first version stays, and arrows
+  under the message go from one to the other. In the phone app too, and in the terminal with `/edit` and `/back`.
+  ([Change a message](https://github.com/ndnci/bragnan/blob/main/docs/guide/features.md#change-a-message))
+
+### Compare models
+- **Ask the same thing to several models** and read their answers side by side, with what each one cost and how long it took: from the menu of
+  your message, **Compare models**. Go on with the one you prefer. These answers read and search, and do nothing else.
+  ([Comparing models](https://github.com/ndnci/bragnan/blob/main/docs/guide/models.md#comparing-models))
+
+### An interpreter
+- **Talk with somebody whose language you do not speak**: each of you presses the microphone of your side and speaks, and Bragnan writes it and
+  says it in the language of the other. 183 languages to write, those your voices speak to listen to. It is private: Bragnan knows
+  nothing of you there and remembers nothing of it. From the **+** menu of your message, in the phone app under **More**, and in the
+  terminal with `bragnan interpret`. ([Interpreter](https://github.com/ndnci/bragnan/blob/main/docs/guide/interpreter.md))
+
+### An app on the web
+- **Give an app you made an address that anyone can open**, without an account, with a password if you want one. Visitors see a copy of
+  its page, with its sliders, tables and charts; nothing they press sends anything, and what the page reads from your own services stays out
+  of it unless you choose otherwise. Off until an administrator turns it on in **Administration → Features**.
+  ([Apps](https://github.com/ndnci/bragnan/blob/main/docs/guide/features.md#apps-skills-apis-and-mcp))
+
+### Services you connected
+- **Allow an action of a connected service for longer.** The arrow of **Allow** now works for the services you add (MCP): this action, or
+  **everything with** that service, until the request ends, for an hour, or always. Before, a service that said nothing of its actions was asked
+  about at every single one, and "always" was not kept. What you allowed is in **My Bragnan → Permissions**, to take back.
+  ([Approvals](https://github.com/ndnci/bragnan/blob/main/docs/guide/features.md))
+- **The screens of a service no longer fill the answer.** Only the last one is shown, folded to one line on a phone; those before it are behind
+  **Earlier screens**.
+
+## 0.16.0 — 2026-12-26
+
+### Your documents, always up to date
+- **Choose a folder of your drive, and Bragnan keeps its documents in its memory.** Google Drive, OneDrive, Dropbox, Nextcloud, WebDAV or S3: ask
+  about a contract without saying where it is. What changes is read again, what you delete is forgotten a day later, and your files are never
+  touched. In **Memory → Documents**. An administrator turns it off in **Administration → Features**.
+  ([Folders kept in the memory](https://github.com/ndnci/bragnan/blob/main/docs/operations/drives.md#folders-kept-in-the-memory))
+
+### A memory that stays tidy
+- **Once a week, Bragnan looks over what it remembers of you.** Memories that say the same are proposed as one, two that contradict each other are
+  put to you, and what is over is proposed to be forgotten. You answer at the top of **Memory**, and can take apart what was put together for 30
+  days. In **My Bragnan → Assistant**, let it put together by itself what says the same, or turn it off. Nothing is ever forgotten without you.
+  ([Tidying the memory](https://github.com/ndnci/bragnan/blob/main/docs/guide/memory-tidying.md))
+
+### Your address book
+- **Bragnan finds the address or the number of the people you name.** Connect your contacts in **My Bragnan → Contacts**: Google, Outlook,
+  iCloud, Fastmail, Nextcloud or another CardDAV server, or the file that your phone exports. "Write to Zoé that I will be late" is then
+  enough. It only reads, for you alone, and an email still waits for your approval. In the terminal: `bragnan contacts <name>`. An
+  administrator turns it off in **Administration → Features**. ([Contacts](https://github.com/ndnci/bragnan/blob/main/docs/guide/contacts.md))
+
+### Goals it keeps at
+- **Give Bragnan a goal, and it goes on by itself until it is reached.** "Keep going until the table has ten bikes": it works turn after turn
+  in the conversation, and a short check after each one says whether the goal is reached. You are told when it is, or when you are needed.
+  It has 10 turns unless you say otherwise, stays within your budget, and still asks for your agreement when it should. See and hold your
+  goals in **Tasks → Goals**, under their answers, or with `bragnan goals` in the terminal. An administrator turns it off in **Administration →
+  Features**. ([Goals](https://github.com/ndnci/bragnan/blob/main/docs/guide/goals.md))
+
+### Automations that improve
+- **Tell me only when something is new.** An automation can compare with what it told you last time and leave you alone when nothing
+  changed. Turn it on under its request, or say "only tell me when it changes".
+- **When I write certain words.** "When I speak of the visa, remind me of the photos": an automation can wait for words you write to
+  Bragnan. Nothing is spent until you write one.
+- **Bragnan proposes better automations, and repairs those that fail.** After a few runs it may propose to run less often or to ask more clearly;
+  when a program keeps failing, it writes a corrected version that reaches the same sites. Nothing changes before you accept, in
+  **Automations** or with `bragnan automations` in the terminal. Turn it off in **My Bragnan → Assistant**, or for everyone in
+  **Administration → Features**. ([Automations](https://github.com/ndnci/bragnan/blob/main/docs/operations/automations.md#automations-that-improve))
+
+### Actions that are watched
+- **A second opinion.** Where Bragnan acts without asking you, each weighty action is first compared with what you asked. When it does not
+  fit, Bragnan asks you and says why. Choose where in **My Bragnan → Permissions**: where it acts freely, for every weighty action, or never.
+- **Hidden orders.** Some pages and emails hold orders for an assistant in characters that nobody sees. Bragnan takes them out, tells
+  you, and from then on asks before anything leaves that request.
+- **Keys and card numbers never leave without you.** An action that would send a private key, the key of a service or a card number
+  always asks, whatever you allowed before.
+- **Texts read twice** (off by default): the model looks for orders to an assistant in each text from outside. An administrator turns it on in
+  **Administration → Features**. ([Watched actions](https://github.com/ndnci/bragnan/blob/main/docs/security/watched-actions.md))
+
+### Your data and your model
+- **Hide your personal data from the service of your model.** Email addresses, phone numbers, bank accounts, payment cards, your name and the
+  words you list are replaced before a conversation leaves, and put back in the answer and in what Bragnan does for you. Turn it on for every
+  service in **My Bragnan → Models**, or for one service on its card. Off by default.
+  ([Hiding personal data](https://github.com/ndnci/bragnan/blob/main/docs/security/personal-data.md))
+
+### A security check
+- **Health looks at how your server is set up**: administrators without a second step at sign-in, an assistant that acts without asking for others,
+  sensitive features that are on, accounts nobody uses, sign-ups open to anybody, backups anyone could read. Each has a button to the screen
+  that repairs it, or **Leave it as it is** when it is your choice.
+- **Your forgotten devices and tokens** are counted there, and one button closes them all.
+- Once a week, administrators are told when something new needs care. `bragnan doctor` says the same on the server.
+  ([Health](https://github.com/ndnci/bragnan/blob/main/docs/operations/health.md#security))
+
+### Screens
+- **Every message box has a mark**: a triangle for what needs care or went wrong, a tick for what went well, an "i" for the rest. Until now, about 150 of
+  them had only their colour, which says nothing to people who do not tell colours apart.
+
+## 0.15.0 — 2026-12-26
+
+### On your phone
+- **Share with Bragnan from any app**: a link, a text, pictures or files wait in the message, where you say what you want done with them.
+- **Your assistant can ask your phone for what only it has**: where you are, a contact that you pick, what its calendars hold, or an event to
+  add. The app says why, shows what would be sent, and sends it only when you press the button. Your place is rounded to about a
+  kilometer unless the exact one is needed, and nothing is read in the background. An administrator turns it off in **Administration →
+  Features**. ([The phone app](https://github.com/ndnci/bragnan/blob/main/docs/operations/mobile.md#what-your-assistant-can-ask-your-phone))
+
+### In your own browser
+- **Bragnan can read and use pages in your browser, where you are signed in**, on the sites you allow one by one in its extension: follow
+  an order, answer a message, fill in a form. Acting asks you first, once for each request; passwords, codes and bank cards are never read
+  nor filled. A frame says when it works in a page, with a button to stop it. Off until an administrator turns it on in **Administration →
+  Features**. ([Your own browser](https://github.com/ndnci/bragnan/blob/main/docs/guide/browser.md))
+
+### Recordings
+- **Notes of a meeting, from its recording.** Attach a sound or a video to a message, or name one that is in Files, and ask for its notes:
+  Bragnan writes down what is said, with the time of each passage, up to 4 hours, then sums it up, lists what was decided or makes your tasks. The sound goes to
+  what you use for your voice, this server or a provider. A long recording goes on where it stopped. An administrator turns it off in
+  **Administration → Features**.
+
+### Automations
+- **Ask for a change, in one click.** Each automation has a button for it, in the list, on its page and with its messages in the inbox: choose
+  what is asked most often (shorter messages, less often, better) or write it in your own words. Bragnan already knows which one it is, its
+  settings and its last runs. In a terminal: `bragnan automations ask`.
+- **A run that failed can be repaired from the history**: Bragnan finds out why, and proposes a correction.
+- Your assistant can now read an automation and change its request, its time or its pause. You see what it was and what it becomes before
+  you approve. An automation that is not complete is no longer put to you: the assistant corrects it first.
+- **Approve the next versions too.** The arrow beside Approve has "Always, for this automation": the next versions of its program are tested
+  and then run without asking you, as long as they reach no other site and may do nothing more. Otherwise you are asked, and told why. You take it back
+  on the page of the automation. In a terminal: `bragnan automations approve --always`.
+- On a phone, the name of a step is no longer cut in the middle of a word.
+
+### Connected services
+- **An automation can start from what happens in a connected service (MCP)**: a new incident, a new order, a table that is booked.
+  Choose the service and what happens there in Automations, or ask in the chat. Bragnan asks the service what is new, so it
+  works on a server at home too; one that no longer answers is shown, and you are told when the automation is paused for it.
+- **A connected service (MCP) can ask you something in the middle of an action**: a date, a choice, or a page to open. The question
+  shows who asks, in the place where Bragnan asks for your approval, on the web, in the phone app and in the terminal. Your answer goes to that service
+  only, the assistant does not see the question, and not answering stops the action.
+- **A connected service can show its result in a screen of its own**: a map, a plan, a board, under the answer, and in the whole window if you
+  like. That page is kept apart: it gets this result and nothing of your conversation. What it wants to change asks you first, and what
+  it writes waits in the message box until you send it.
+- Bragnan speaks the newest revision of MCP (2026-07-28) and still the older ones, with the services you connect and with the apps that use
+  Bragnan. There is nothing to change.
+- When you come back from signing in to a service that names itself, Bragnan checks that it is the one you were sent to.
+
+### The assistant's browser
+- **A light browser for its helpers.** For a big request, the assistant hands parts of the work to helpers that read side by side.
+  Each now opens pages with Lightpanda, which takes about 300 MB of memory instead of 1 GB. Choose another one, or the same as the
+  assistant, in **Administration → Instance → Code sandbox**; the installer and the first visit ask too. A page it cannot use goes back
+  to the assistant's own browser. It takes 0.35 GB of disk, downloaded only where the browser is on.
+- A request that finds every browser taken waits for one, instead of failing at once.
+- The browser you choose, and the limits of the sandbox, are shown and tried as soon as they are saved, not after a restart.
+- The browsers of the list have their logos and say which program they are.
+- **Deep research** says how many helpers at once suit your server, and accepts up to 50.
+
+## 0.14.0 — 2026-12-26
+
+### Tables
+- **Tables of your own**, with the columns you choose: job applications, prospects, stock to watch, expenses. Start from a model, from
+  nothing, or ask Bragnan to make it. Filters, groups, totals, views you keep, computed columns, links to people, files, tasks and rows of
+  other tables, and who changed what.
+- **Your assistant and your automations fill them, and count in them.** A column can hold a value once only: what an automation finds every
+  morning is never added twice. Deleting rows always asks you first.
+- **Look at a table as cards in columns, a calendar or a chart**, and keep it on your home screen with its number.
+- **Import a file**: CSV, Excel, or what Notion, Airtable and Google Sheets export. What each column holds is guessed, you correct it before
+  anything is made, and the lines that could not be kept are shown.
+- **A table can start an automation**: when a row is added, or when a column takes a value. The task it makes can say what the row
+  says: `Answer {Company}`.
+- In the terminal: `bragnan tables`, to see them, add and change rows, import a file and take one out.
+- In the phone app, under **More**: find rows by words or by their state, add one, change it.
+
+### Tasks
+- **Leave a task to Bragnan and it does it by itself**, as soon as possible or on the day it is due, one at a time, once the tasks it
+  waits for are done. You are told when you can read the result, and you mark it done yourself. What needs your agreement still asks you,
+  and your budget applies. Tasks you had marked before do not start by surprise. Turn it off in **My Bragnan → Assistant**. In the
+  terminal: `bragnan tasks leave`. ([Tasks left to Bragnan](https://github.com/ndnci/bragnan/blob/main/docs/guide/tasks.md))
+
+### Moving in
+- **Bragnan can move you in by itself from the server of your old assistant.** In **My Bragnan → Import → From a server (SSH)**, choose **Ask
+  Bragnan to take care of it**: it finds the assistant, brings what it has, checks that nothing is missing, says what is left to do, and offers to
+  pause the old one. It asks before it changes anything there, unless you let it do the simple things alone. An administrator can turn it off.
+- An assistant that Bragnan does not know is no longer refused: its documents and its files are imported.
+
+### Every morning
+- **A morning brief**, at the time and on the days you choose: what matters today, from your calendar, your tasks, your reminders, your email
+  and what you have not read in Bragnan, and one thing more in your own words, such as the weather. Turn it on in **My Bragnan → Morning
+  brief**, at the first visit, or by asking for it. It only reads, and nothing is sent before you turn it on. In the terminal: `bragnan brief`.
+
+### Chat apps
+- **Matrix: a room that somebody else joined is no longer read as a private one**, but as a group, once you connect it. After a third person joined a room linked to your Bragnan, what they wrote
+  there could be taken for yours. Bragnan now asks who is in the room each time a message arrives.
+- **Your assistant has a menu of commands in Telegram, Discord, Messenger and WhatsApp**, each with its emoji (WhatsApp takes none), in your
+  language: today's tasks with a button to tick them, your calendar, your unread messages, what is going on, the model, what you
+  spent… They answer at once and cost nothing. In the other apps, `help` writes the list.
+- **`/stop` now stops the answer being prepared. `/unlink` unlinks the chat**, which `/stop` did until now.
+- `/new` starts a new conversation without leaving the chat.
+- **Your assistant answers you in groups, and each topic is a conversation of its own**: one for work, one for the house, one for a trip,
+  with the same memory. On Telegram, Discord, Slack, Mattermost, Rocket.Chat, Zulip and Matrix: add it to a group and write `/here`
+  (`!here` on the last five). It answers only you there. My Bragnan → Chats and `bragnan chats` show your groups and topics, what is answered, and
+  which topic of your memory each one is about.
+- **Send voice messages, pictures and files from your chat app**: a voice message is written down and answered, pictures and documents
+  are read and kept in Files → From chats, and several pictures sent together are one request. In every app but Teams, Nextcloud Talk,
+  IRC and XMPP. On Slack and Feishu, your administrator adds one permission first
+  ([how](https://github.com/ndnci/bragnan/blob/main/docs/operations/chat-apps.md)).
+- A long voice recording from an iPhone is no longer heard as silence by the voice service of the instance.
+
+### Your requests
+- **A past request opens at once, with its answer.** It no longer goes through its steps again as if it were being done, and going back to
+  one you have just read is immediate.
+- **A long message is read in full**: press the message, or **See the whole message** in its “…” menu, also in the phone app.
+- **The map of a request can be read.** It goes from left to right, or from top to bottom on a phone, each step has its icon, its tool and
+  its state, and it opens on the first steps instead of shrinking all of them.
+- On a phone, the “…” menu of a message is under it, and the message has the whole width.
+- Sentences dictated with Safari are no longer stuck together (“two adultsAnd for lunch”).
+- In an answer, the name of a fact is no longer cut into pieces of a few letters on a narrow screen.
+- **Choose how much Bragnan thinks.** In the “+” of the message box, beside Deep research: **Quick** answers at once, **Deep** thinks longer
+  on a hard question, and costs more. Without a choice nothing changes: the model thinks as it usually does. What the model in
+  use does not allow is greyed out, with the reason. It works with OpenRouter, Anthropic, Gemini, OpenAI
+  and a ChatGPT plan. In the terminal: `--think quick`, `--think deep`. An administrator can turn the choice off in Administration → Features.
+- **The newest models of OpenAI work with a key.** GPT-6 Astra, GPT-6.1 Sol and GPT-6.1 Terra call tools only through another address of OpenAI,
+  which Bragnan now uses. If you have an OpenAI key, you have nothing to do.
+- **Urgent requests.** Mark a request as **Urgent** in the “+” of the message box, or in the “…” menu of a message already sent: your other
+  requests stop where they are, say which one goes first, and go on by themselves after it. In My Bragnan → Assistant you choose whether
+  all of them stop, only as many as needed, or none. In the terminal: `--urgent`, `/urgent`, `bragnan requests urgent`.
+- **Requests that work together.** One of your requests can look at what the others are doing, tell one what it needs, wait for the result of
+  another, or hand a piece of work over to a new request with its own card. You see it all in their steps. What comes from another
+  request never allows anything you did not allow, and private requests stay apart. You can turn it off in My Bragnan → Assistant, and an
+  administrator in Administration → Features.
+- In the details of a request, the buttons that open a training, what it learnt or a robot have their words again.
+- Phone app: a message deleted from its full-screen answer is no longer shown in the conversation when you go back.
+
+### Videos and sounds in an answer
+- **A link to YouTube, Vimeo, Dailymotion, SoundCloud or Spotify plays inside the answer**, on the web and on the phone, once you press
+  **Play here**. The site is asked for nothing before that. PeerTube works too, on the servers an administrator names. It can be turned
+  off for everyone in **Administration → Features**.
+
+### Sharing an answer
+- **A link that shows an answer, or the whole conversation, to someone without an account**, with its charts and tables. **Share by link…** is
+  beside the copy button. It shows a copy made at that moment, for 1 to 90 days or until you stop it, without your files nor what your
+  connected services show. In the terminal: `bragnan requests share`.
+
+### Scans and photos
+- **Bragnan reads scans and photos of text.** A scanned contract, a photographed receipt or letter: a model that reads pictures, one you
+  already have, writes down what each page says. Attach it, or add it to **Memory → Documents** to search and quote it. Only the pages without
+  text are read this way, and your spending limits count.
+- **On your own server if you prefer**: a small model made for reading, among the local models, is used first.
+- **Scan paper with your phone.** Behind the paperclip of the phone app, **Scan a document** photographs page after page and makes one PDF.
+- **A document that could not be read says why**, and is read again with one press.
+
+### Word, Excel and PowerPoint
+- **Ask Bragnan for a presentation, a budget or a letter, and get the file**: a Word document with its headings, tables and table of
+  contents, an Excel workbook with formulas, totals and charts, or a PowerPoint presentation with charts you can change and notes
+  for the one who speaks. Five looks to choose from. It works on every server, without the sandbox.
+- **They are shown** under the answer and in Files, without downloading them, and so are those you upload.
+- It never writes over a file of yours, and refuses formulas that would reach a website or another file.
+
+### Other apps (MCP)
+- **Your assistant can add an MCP server.** Ask it for a service: a card under its answer shows the address and why, and **Connect** takes you
+  to the sign-in, or asks for the token. It can also check a server, rename it, turn it off, and remove it after asking you.
+- **A sign-in for servers that also work without an account**, such as Product Hunt's. They were shown as working while most of their tools
+  were refused. **Sign in** is now beside them; for a server you already have, press **Check** once.
+- Sign-ins also work with services that read a client's own document instead of registering it (CIMD).
+
 ### Your computers
 - **My computers** also shows a computer where the app is connected and your assistant may not work yet, and says how to turn it on
   there. It used to say that no computer was connected.
@@ -22,24 +362,6 @@ its Conventional Commits.
 - **If you chose a model that ends, you are told in time**, with the one its service recommends when it names one, and the notification
   opens the screen where you change it. You are also told when a service takes a model out of its list without a word.
 
-### Every morning
-- **A morning brief**, at the time and on the days you choose: what matters today, from your calendar, your tasks, your reminders, your email
-  and what you have not read in Bragnan, and one thing more in your own words, such as the weather. Turn it on in **My Bragnan → Morning
-  brief**, at the first visit, or by asking for it. It only reads, and nothing is sent before you turn it on. In the terminal: `bragnan brief`.
-
-### Sharing an answer
-- **A link that shows an answer, or the whole conversation, to someone without an account**, with its charts and tables. **Share by link…** is
-  beside the copy button. It shows a copy made at that moment, for 1 to 90 days or until you stop it, without your files nor what your
-  connected services show. In the terminal: `bragnan requests share`.
-
-### Scans and photos
-- **Bragnan reads scans and photos of text.** A scanned contract, a photographed receipt or letter: a model that reads pictures, one you
-  already have, writes down what each page says. Attach it, or add it to **Memory → Documents** to search and quote it. Only the pages without
-  text are read this way, and your spending limits count.
-- **On your own server if you prefer**: a small model made for reading, among the local models, is used first.
-- **Scan paper with your phone.** Behind the paperclip of the phone app, **Scan a document** photographs page after page and makes one PDF.
-- **A document that could not be read says why**, and is read again with one press.
-
 ### Features, in one list
 - **Administration → Features** shows everything that can be on or off for everyone, with what it does, a search, and a switch. What
   needs more than a switch has the way to its screen, and what cannot be changed says why. In the terminal: `bragnan features`,
@@ -50,10 +372,25 @@ its Conventional Commits.
   API token: it answers with what it knows of you and what it can do. It is off until an administrator turns it on
   ([Bragnan in other programs](https://github.com/ndnci/bragnan/blob/main/docs/operations/openai-address.md)).
 
+### Updates
+- **Administration → Updates → All versions** lists every version of Bragnan, with the day it was installed here, and opens what each one
+  changed. In the terminal: `bragnan versions`.
+- **The notes of a version can be translated, or summed up**, in the window where you read them. It uses your model once; the result is
+  kept in your browser.
+
+### Asked first
+- **Bragnan asks before doing what one click does not undo**, and says what will happen: forget a memory, a document or a topic with all it holds,
+  revoke a key or a link, remove someone from a space, close a virtual card, disconnect a service, stop a long job, and some forty others.
+  What is undone in one click still happens at once.
+
 ### On a phone
 - **The settings open on their list.** My Bragnan and Administration first show their sections, with a search; press one to open it, and
   the arrow brings you back to the list. A link to a section still opens that section.
 - **Two fingers zoom inside a window**, and pressing a field no longer zooms the page by itself.
+
+### Browsing
+- **A site opens again right after one that was refused.** The error page of the first could take the place of the second, and your assistant
+  read that the site did not open.
 
 ### Administration
 - **The home screen everyone starts with is chosen with the same pictures as your own**, instead of a list of names, also when your
@@ -65,24 +402,9 @@ its Conventional Commits.
   running and at which step, with **See the progress**, also after the page was reloaded. The other buttons name what they wait for
   instead of “Another job is running”, and Administration → Server keeps how the last one ended.
 
-### Chat apps
-- **Your assistant has a menu of commands in Telegram, Discord, Messenger and WhatsApp**, each with its emoji (WhatsApp takes none), in your
-  language: today's tasks with a button to tick them, your calendar, your unread messages, what is going on, the model, what you
-  spent… They answer at once and cost nothing. In the other apps, `help` writes the list.
-- **`/stop` now stops the answer being prepared. `/unlink` unlinks the chat**, which `/stop` did until now.
-- `/new` starts a new conversation without leaving the chat.
-
-### Your requests
-- **A past request opens at once, with its answer.** It no longer goes through its steps again as if it were being done, and going back to
-  one you have just read is immediate.
-- On a phone, the “…” menu of a message is under it, and the message has the whole width.
-- Sentences dictated with Safari are no longer stuck together (“two adultsAnd for lunch”).
-- In an answer, the name of a fact is no longer cut into pieces of a few letters on a narrow screen.
-- **Choose how much Bragnan thinks.** In the “+” of the message box, beside Deep research: **Quick** answers at once, **Deep** thinks longer
-  on a hard question, and costs more. Without a choice nothing changes: the model thinks as it usually does. What the model in
-  use does not allow is greyed out, with the reason. It works with OpenRouter, Anthropic, Gemini and a ChatGPT plan, not yet with an OpenAI
-  key. In the terminal: `--think quick`, `--think deep`. An administrator can turn the choice off in Administration → Features.
-- Phone app: a message deleted from its full-screen answer is no longer shown in the conversation when you go back.
+### Warnings and errors
+- Every warning and error is now shown the same way, on a background of its own with its mark, in the web app and on the phone, instead of
+  a small line of coloured text. On the phone, an error while forgetting a memory was shown in green, as if it had worked.
 
 ## 0.13.0 — 2026-12-25
 

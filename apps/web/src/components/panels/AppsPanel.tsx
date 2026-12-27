@@ -1,7 +1,8 @@
 "use client";
 
 import { apiPermission } from "@bragnan/client/answerApp";
-import { Alert, Button, SegmentedControl, Textarea, TextInput } from "@mantine/core";
+import { Button, SegmentedControl, Textarea, TextInput } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import { useDebouncedValue } from "@mantine/hooks";
 import { IconArrowLeft, IconSearch } from "@tabler/icons-react";
 import { useLocale, useTranslations } from "next-intl";

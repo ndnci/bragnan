@@ -4,7 +4,9 @@
 //!   HTTP) or a program started in the code sandbox (stdio, ADR-0027). A server is checked
 //!   (initialize, then its tools) before it is saved; its token or its program's environment is
 //!   sealed and never returned. A later check that finds different tools keeps them for review:
-//!   they are used once accepted.
+//!   they are used once accepted. A server the assistant proposes (ADR-0185) waits for the person:
+//!   `approve` reaches it for the first time. An agent outside Bragnan (A2A, ADR-0214) is kept among
+//!   them: its address has a card instead of tools.
 //! - `/mcp`: Bragnan's own MCP endpoint (Streamable HTTP, JSON responses). Other programs use the
 //!   person's tools with an API token in the `Authorization` header; cookies are not accepted. See
 //!   `bragnan_agent::mcp_server` for which tools are offered.
@@ -17,16 +19,21 @@ use axum::{
     response::{IntoResponse, Response},
 };
 use bragnan_agent::mcp_server::{self, Access};
+use bragnan_agent::service_events;
+use bragnan_agent::tools::mcp::McpAccess;
 use bragnan_core::{Error, ErrorKind};
 use bragnan_db::{AuditEntry, audit, db_err};
 use bragnan_identity::api_tokens;
 use bragnan_identity::session::AuthContext;
 use std::collections::BTreeMap;
 
+use bragnan_mcp::a2a;
 use bragnan_mcp::client::{self, StdioTarget, Target};
+use bragnan_mcp::events::EventInfo;
+use bragnan_mcp::modern;
 use bragnan_mcp::protocol;
 use bragnan_mcp::servers::{self, New, NewStdio, Server, Update};
-use bragnan_mcp::{PROTOCOL_VERSIONS, ToolInfo};
+use bragnan_mcp::{Audience, PROTOCOL_VERSIONS, ToolInfo};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use time::OffsetDateTime;
@@ -52,7 +59,7 @@ pub struct McpServerDto {
     pub name: String,
     /// Prefix of its tools for the agent: `mcp_<slug>_…`.
     pub slug: String,
-    /// `http` (an address) or `stdio` (a program in the code sandbox).
+    /// `http` (an address), `stdio` (a program in the code sandbox) or `a2a` (an agent outside Bragnan).
     pub transport: String,
     pub url: Option<String>,
     /// The program and its arguments (`stdio`).
@@ -70,17 +77,30 @@ pub struct McpServerDto {
     pub tools: Vec<McpToolDto>,
     /// Different tools found by the last check, waiting for review.
     pub pending_tools: Option<Vec<McpToolDto>>,
-    /// `ok`, `review`, `sign_in` (waiting for the first sign-in) or the code of the last failure
+    /// `ok`, `review`, `sign_in` (waiting for the first sign-in), `proposed` or the code of the last failure
     /// (`unauthorized`: a new sign-in or token is needed).
     pub status: String,
     /// Signs in with OAuth (see My Bragnan → Connected accounts) instead of a fixed token.
     pub oauth: bool,
+    /// It works without an account and offers a sign-in, which more of its tools need.
+    pub sign_in_offered: bool,
+    /// The assistant proposes this server: it is off and was never contacted, until the person decides.
+    pub proposal: Option<McpProposalDto>,
     #[serde(with = "time::serde::rfc3339::option")]
     #[schema(value_type = Option<String>, format = DateTime)]
     pub checked_at: Option<OffsetDateTime>,
     #[serde(with = "time::serde::rfc3339")]
     #[schema(value_type = String, format = DateTime)]
     pub created_at: OffsetDateTime,
+}
+
+#[derive(Serialize, ToSchema)]
+#[schema(as = McpProposal)]
+pub struct McpProposalDto {
+    /// What the assistant says it is for.
+    pub reason: String,
+    /// The request had read a page, a message or a file from outside before it proposed this server.
+    pub outside: bool,
 }
 
 #[derive(Serialize, ToSchema)]
@@ -94,6 +114,11 @@ pub struct McpToolDto {
     /// The agent's name for it.
     pub agent_name: String,
     pub enabled: bool,
+    /// Its result is shown in a page of the server, in the answer.
+    pub has_screen: bool,
+    pub audience: Audience,
+    /// Where an agent outside answers, as its card says.
+    pub address: Option<String>,
 }
 
 fn tool_dto(s: &Server, t: &ToolInfo) -> McpToolDto {
@@ -105,6 +130,9 @@ fn tool_dto(s: &Server, t: &ToolInfo) -> McpToolDto {
         destructive: t.destructive,
         agent_name: bragnan_mcp::agent_tool_name(&s.slug, &t.name),
         enabled: !s.disabled_tools.contains(&t.name),
+        has_screen: t.screen.is_some(),
+        audience: t.audience,
+        address: t.agent.as_ref().map(|a| a.url.clone()),
     }
 }
 
@@ -130,6 +158,11 @@ fn dto(s: Server) -> McpServerDto {
         protocol_version: s.protocol_version,
         status: s.status,
         oauth: s.oauth_connection_id.is_some(),
+        sign_in_offered: s.sign_in_offered,
+        proposal: s.proposal.map(|p| McpProposalDto {
+            reason: p.0.reason,
+            outside: p.0.outside,
+        }),
         checked_at: s.checked_at,
         created_at: s.created_at,
     }
@@ -145,11 +178,13 @@ pub struct McpServersDto {
     pub programs: bool,
     /// Programs may be given internet access (`BRAGNAN_SANDBOX_INTERNET`).
     pub programs_online: bool,
+    /// Agents outside Bragnan can be added (the feature `outside_agents` is on).
+    pub agents: bool,
 }
 
-/// Each check reaches another server: limited like sign-in attempts.
+/// Each check reaches another server: a person makes a few of them, not hundreds.
 fn limit(state: &AppState, ctx: &AuthContext) -> Result<(), Error> {
-    if !state.auth_limiter.check(&format!("mcp|{}", ctx.user_id)) {
+    if !state.mcp_limiter.check(&ctx.user_id.to_string()) {
         return Err(Error::new(
             ErrorKind::RateLimited,
             "Too many attempts. Try again in a few minutes.",
@@ -169,6 +204,7 @@ pub async fn list(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResu
         endpoint: format!("{}{ENDPOINT}", state.cfg.public_url.trim_end_matches('/')),
         programs: state.sandbox.is_some(),
         programs_online: online(&state, ctx.scope()).await?,
+        agents: state.cfg.features.has(a2a::FEATURE),
     }))
 }
 
@@ -186,6 +222,20 @@ pub struct NewServer {
     pub env: Option<BTreeMap<String, String>>,
     /// The program may reach the network through the sandbox's egress proxy.
     pub network: Option<bool>,
+    /// The address is the one of an agent (A2A) instead of an MCP server: its site, or its card.
+    #[serde(default)]
+    pub agent: bool,
+}
+
+/// Agents outside Bragnan are reached while the instance has them on.
+fn agents_on(state: &AppState) -> Result<(), Error> {
+    if state.cfg.features.has(a2a::FEATURE) {
+        return Ok(());
+    }
+    Err(Error::new(
+        ErrorKind::Forbidden,
+        "Agents outside Bragnan are turned off on this instance.",
+    ))
 }
 
 #[utoipa::path(post, operation_id = "createMcpServer", path = "/api/v1/mcp/servers", tag = "mcp",
@@ -197,7 +247,7 @@ pub async fn create(
     Json(body): Json<NewServer>,
 ) -> ApiResult<(StatusCode, Json<McpServerDto>)> {
     if let Some(command) = &body.command {
-        if body.url.is_some() || body.token.is_some() {
+        if body.url.is_some() || body.token.is_some() || body.agent {
             return Err(Error::field("command", "invalid").into());
         }
         return create_program(&state, &ctx, &body, command).await;
@@ -210,32 +260,65 @@ pub async fn create(
         name: &body.name,
         url,
         token,
+        agent: body.agent,
     };
     servers::validate(&new)?;
+    if body.agent {
+        agents_on(&state)?;
+    }
     limit(&state, &ctx)?;
+    let (info, tools, offered) = if body.agent {
+        let (info, tools) = a2a::check(Target {
+            url,
+            token,
+            private_origins: &state.cfg.mcp_private,
+            known: None,
+        })
+        .await
+        .map_err(client::Failure::into_error)?;
+        (info, tools, false)
+    } else {
+        first_check(&state, url, token).await?
+    };
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let id = servers::create(&mut tx, &state.envelope, ctx.scope(), new, &info, &tools)
+        .await?
+        .id;
+    servers::offer_sign_in(&mut tx, id, offered).await?;
+    let server = servers::get(&mut tx, id).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok((StatusCode::CREATED, Json(dto(server))))
+}
+
+/// Reaches a server for the first time. Without a token, one that announces OAuth asks the person to sign
+/// in instead; one that works without an account may offer a sign-in too (the last value).
+async fn first_check(
+    state: &AppState,
+    url: &str,
+    token: Option<&str>,
+) -> Result<(client::ServerInfo, Vec<ToolInfo>, bool), Error> {
     let checked = client::check(Target {
         url,
         token,
         private_origins: &state.cfg.mcp_private,
+        known: None,
     })
     .await;
-    let (info, tools) = match checked {
-        Ok(found) => found,
-        // Without a token, a server that announces OAuth asks the person to sign in instead.
+    match checked {
         Err(client::Failure::Unauthorized)
             if token.is_none()
                 && bragnan_oauth::discovery::discover(&state.oauth, url)
                     .await
                     .is_ok() =>
         {
-            return Err(Error::field("url", "sign_in_required").into());
+            Err(Error::field("url", "sign_in_required"))
         }
-        Err(f) => return Err(f.into_error().into()),
-    };
-    let mut tx = state.db.scoped(ctx.scope()).await?;
-    let server = servers::create(&mut tx, &state.envelope, ctx.scope(), new, &info, &tools).await?;
-    tx.commit().await.map_err(db_err)?;
-    Ok((StatusCode::CREATED, Json(dto(server))))
+        Err(f) => Err(f.into_error()),
+        Ok((info, tools)) => {
+            let offered = token.is_none() && bragnan_oauth::discovery::offered(&state.oauth, url).await;
+            Ok((info, tools, offered))
+        }
+    }
 }
 
 /// The sandbox, with network for programs while the instance has internet access on (ADR-0045).
@@ -251,7 +334,7 @@ async fn sites(
     bragnan_agent::sandbox_features::read_sites(&state.db, scope).await
 }
 
-async fn programs_sandbox(
+pub(super) async fn programs_sandbox(
     state: &AppState,
     scope: bragnan_db::Scope,
 ) -> Result<Option<bragnan_sandbox::client::SandboxClient>, Error> {
@@ -294,6 +377,7 @@ async fn create_program(
         env: env.clone(),
         network,
         allow: sites(state, ctx.scope(), network).await?,
+        known: None,
     })
     .await
     .map_err(|f| Error::field("command", f.code()))?;
@@ -339,19 +423,27 @@ pub async fn update(
         let mut tx = state.db.scoped(ctx.scope()).await?;
         let current = servers::get(&mut tx, id).await?;
         tx.commit().await.map_err(db_err)?;
+        if current.proposal.is_some() {
+            return Err(servers::not_approved().into());
+        }
         if current.oauth_connection_id.is_some() {
             return Err(Error::field("token", "oauth").into());
         }
         let Some(url) = current.url.as_deref() else {
             return Err(Error::field("token", "invalid").into());
         };
-        client::check(Target {
+        if current.is_agent() {
+            agents_on(&state)?;
+        }
+        let target = Target {
             url,
             token: Some(t),
             private_origins: &state.cfg.mcp_private,
-        })
-        .await
-        .map_err(|f| Error::field("token", f.code()))?;
+            known: None,
+        };
+        servers::reach(current.is_agent(), target)
+            .await
+            .map_err(|f| Error::field("token", f.code()))?;
     }
     if body.network == Some(true) && !online(&state, ctx.scope()).await? {
         return Err(Error::field("network", "not_allowed").into());
@@ -378,6 +470,7 @@ pub async fn update(
             env: env.clone(),
             network: body.network.unwrap_or(current.network),
             allow: sites(&state, ctx.scope(), body.network.unwrap_or(current.network)).await?,
+            known: None,
         })
         .await
         .map_err(|f| Error::field("env", f.code()))?;
@@ -387,6 +480,7 @@ pub async fn update(
         &mut tx,
         &state.envelope,
         ctx.scope(),
+        "user",
         id,
         Update {
             name: body.name,
@@ -420,21 +514,41 @@ async fn run_check(state: &AppState, scope: bragnan_db::Scope, id: Uuid) -> Resu
     let mut tx = state.db.scoped(scope).await?;
     let current = servers::get(&mut tx, id).await?;
     tx.commit().await.map_err(db_err)?;
-    let outcome = if let Some(command) = current.command.as_deref() {
+    // Nothing is sent to a server before the person approved it.
+    if current.proposal.is_some() {
+        return Err(servers::not_approved());
+    }
+    if current.is_agent() {
+        agents_on(state)?;
+    }
+    let (outcome, offered) = if let Some(command) = current.command.as_deref() {
         let env = servers::environment(&state.db, &state.envelope, scope, id).await?;
         let sandbox = programs_sandbox(state, scope).await?;
-        client::check_stdio(StdioTarget {
+        let started = client::check_stdio(StdioTarget {
             sandbox: sandbox.as_ref(),
             command,
             env,
             network: current.network,
             allow: sites(state, scope, current.network).await?,
+            known: None,
         })
-        .await
+        .await;
+        (started, false)
     } else {
-        check_http(state, scope, id, &current).await?
+        servers::check_address(
+            &state.db,
+            &state.envelope,
+            &state.oauth,
+            scope,
+            &current,
+            &state.cfg.mcp_private,
+        )
+        .await?
     };
     let mut tx = state.db.scoped(scope).await?;
+    if outcome.is_ok() {
+        servers::offer_sign_in(&mut tx, id, offered).await?;
+    }
     let server = match &outcome {
         Ok((info, tools)) => servers::record_check(&mut tx, id, Ok((info, tools))).await?,
         Err(f) => servers::record_check(&mut tx, id, Err(f)).await?,
@@ -443,32 +557,33 @@ async fn run_check(state: &AppState, scope: bragnan_db::Scope, id: Uuid) -> Resu
     Ok(server)
 }
 
-type Checked = Result<(client::ServerInfo, Vec<ToolInfo>), client::Failure>;
+#[derive(Serialize, ToSchema)]
+#[schema(as = McpEvents)]
+pub struct EventsDto {
+    /// Whether the service says what happens in it. A program never does: it only runs while it is used.
+    pub tells: bool,
+    pub events: Vec<EventInfo>,
+}
 
-async fn check_http(
-    state: &AppState,
-    scope: bragnan_db::Scope,
-    id: Uuid,
-    current: &Server,
-) -> Result<Checked, Error> {
-    let url = current.url.as_deref().unwrap_or_default();
-    Ok(
-        match servers::bearer(&state.db, &state.envelope, &state.oauth, scope, id).await {
-            Ok(token) => {
-                client::check(Target {
-                    url,
-                    token: token.as_ref().map(|t| t.as_str()),
-                    private_origins: &state.cfg.mcp_private,
-                })
-                .await
-            }
-            // The OAuth connection was refused or removed: a new sign-in is needed.
-            Err(e) if e.kind == ErrorKind::Conflict || e.kind == ErrorKind::Unavailable => {
-                Err(client::Failure::Unauthorized)
-            }
-            Err(e) => return Err(e),
-        },
-    )
+/// What can happen in a connected service, for an automation to start from (ADR-0166). The service is asked now.
+#[utoipa::path(get, operation_id = "listMcpEvents", path = "/api/v1/mcp/servers/{id}/events", tag = "mcp",
+    params(("id" = Uuid, Path)),
+    responses((status = 200, body = EventsDto), (status = 404, body = Problem), (status = 503, body = Problem)))]
+pub async fn events(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<Json<EventsDto>> {
+    let access = McpAccess {
+        private_origins: std::sync::Arc::new(state.cfg.mcp_private.clone()),
+        oauth: state.oauth.clone(),
+        ..Default::default()
+    };
+    let all = service_events::list(&state.db, &state.envelope, &access, ctx.scope(), id).await?;
+    Ok(Json(EventsDto {
+        tells: all.is_some(),
+        events: all.unwrap_or_default(),
+    }))
 }
 
 #[derive(Serialize, ToSchema)]
@@ -484,6 +599,7 @@ async fn begin_sign_in(state: &AppState, scope: bragnan_db::Scope, server: &Serv
     let url = server
         .url
         .as_deref()
+        .filter(|_| !server.is_agent())
         .ok_or_else(|| Error::field("url", "invalid"))?;
     let found = bragnan_oauth::discovery::discover(&state.oauth, url)
         .await
@@ -534,6 +650,7 @@ pub async fn sign_in(
         name: &body.name,
         url: &body.url,
         token: None,
+        agent: false,
     })?;
     limit(&state, &ctx)?;
     let scope = ctx.scope();
@@ -554,7 +671,7 @@ pub async fn sign_in(
         )),
         Err(e) => {
             let mut tx = state.db.scoped(scope).await?;
-            servers::delete(&mut tx, scope, server.id).await?;
+            servers::delete(&mut tx, scope, "user", server.id).await?;
             tx.commit().await.map_err(db_err)?;
             Err(e.into())
         }
@@ -592,6 +709,7 @@ pub(crate) async fn finish_sign_in(
     let linked: Result<(), Error> = async {
         let mut tx = state.db.scoped(scope).await?;
         servers::use_oauth(&mut tx, scope, id, c.connection_id).await?;
+        bragnan_notify::follow::settled(&mut tx, &servers::told(id)).await?;
         tx.commit().await.map_err(db_err)
     }
     .await;
@@ -605,6 +723,49 @@ pub(crate) async fn finish_sign_in(
         Ok(s) => Err(s.status),
         Err(_) => Err("unreachable".into()),
     }
+}
+
+#[derive(Deserialize, ToSchema)]
+#[schema(as = McpServerApproval)]
+pub struct ApproveBody {
+    /// Sent to the server as `Authorization: Bearer …`, for one that asks for a token.
+    pub token: Option<String>,
+}
+
+/// Connects a server the assistant proposed: reached now for the first time, then kept with its tools. One
+/// that asks to sign in answers `sign_in_required` (field `url`): the sign-in approves it.
+#[utoipa::path(post, operation_id = "approveMcpServer", path = "/api/v1/mcp/servers/{id}/approve", tag = "mcp",
+    params(("id" = Uuid, Path)), request_body = ApproveBody,
+    responses((status = 200, body = McpServerDto), (status = 404, body = Problem), (status = 409, body = Problem),
+        (status = 422, body = Problem), (status = 429, body = Problem)))]
+pub async fn approve(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Json(body): Json<ApproveBody>,
+) -> ApiResult<Json<McpServerDto>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let proposed = servers::get(&mut tx, id).await?;
+    tx.commit().await.map_err(db_err)?;
+    let (Some(_), Some(url)) = (&proposed.proposal, proposed.url.as_deref()) else {
+        return Err(servers::decided().into());
+    };
+    let token = body.token.as_deref().map(str::trim).filter(|t| !t.is_empty());
+    servers::validate(&New {
+        name: &proposed.name,
+        url,
+        token,
+        agent: false,
+    })?;
+    limit(&state, &ctx)?;
+    let (info, tools, offered) = first_check(&state, url, token).await?;
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    servers::approve(&mut tx, &state.envelope, ctx.scope(), id, token, &info, &tools).await?;
+    servers::offer_sign_in(&mut tx, id, offered).await?;
+    let server = servers::get(&mut tx, id).await?;
+    bragnan_notify::follow::settled(&mut tx, &servers::told(id)).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(dto(server)))
 }
 
 #[utoipa::path(post, operation_id = "acceptMcpTools", path = "/api/v1/mcp/servers/{id}/accept", tag = "mcp",
@@ -630,7 +791,9 @@ pub async fn delete(
 ) -> ApiResult<StatusCode> {
     let mut tx = state.db.scoped(ctx.scope()).await?;
     let connection = servers::get(&mut tx, id).await?.oauth_connection_id;
-    servers::delete(&mut tx, ctx.scope(), id).await?;
+    servers::delete(&mut tx, ctx.scope(), "user", id).await?;
+    // Declining a server the assistant proposed is removing it: nothing is asked any more.
+    bragnan_notify::follow::settled(&mut tx, &servers::told(id)).await?;
     tx.commit().await.map_err(db_err)?;
     // Its sign-in is of no use any more: revoked at the service when it can.
     if let Some(c) = connection {
@@ -709,7 +872,55 @@ fn origin_allowed(state: &AppState, headers: &HeaderMap) -> bool {
         .unwrap_or(false)
 }
 
-/// Bragnan's MCP endpoint (JSON-RPC over Streamable HTTP; JSON responses, no sessions).
+/// How long another program may keep the list of tools: what a person allows changes it.
+const TOOLS_TTL_MS: u64 = 60_000;
+const INSTRUCTIONS: &str = "Tools of the person's Bragnan assistant. Only tools they allow without asking are \
+                            listed; every call appears in their Activity.";
+
+fn itself() -> Value {
+    json!({ "name": "Bragnan", "version": env!("CARGO_PKG_VERSION") })
+}
+
+/// Checks a request of the revisions without a handshake (ADR-0164): what its headers say is what it says
+/// itself. The answer to give when it is not.
+fn refused_modern(headers: &HeaderMap, id: &Value, method: &str, params: &Value) -> Option<Response> {
+    let bad = |body: Value| Some(rpc(StatusCode::BAD_REQUEST, body));
+    let header = |name: &str| headers.get(name).and_then(|v| v.to_str().ok()).map(str::trim);
+    let declared = modern::declared(params);
+    let version = header("mcp-protocol-version");
+    if let Some(asked) = declared.or(version).filter(|v| !modern::is_modern(v)) {
+        let mut e = protocol::error(id, modern::UNSUPPORTED_VERSION, "Unsupported protocol version");
+        let supported: Vec<&str> = modern::MODERN.iter().chain(PROTOCOL_VERSIONS).copied().collect();
+        e["error"]["data"] = json!({ "supported": supported, "requested": asked });
+        return bad(e);
+    }
+    let mismatch = |name: &str| {
+        let words = format!("The header {name} is missing or does not match the request.");
+        bad(protocol::error(id, modern::HEADER_MISMATCH, &words))
+    };
+    if version.is_none() || version != declared {
+        return mismatch("MCP-Protocol-Version");
+    }
+    if header("mcp-method") != Some(method) {
+        return mismatch("Mcp-Method");
+    }
+    if method == "tools/call"
+        && header("mcp-name").and_then(modern::header_text).as_deref() != params["name"].as_str()
+    {
+        return mismatch("Mcp-Name");
+    }
+    if !modern::has_capabilities(params) {
+        return bad(protocol::error(
+            id,
+            -32602,
+            "The capabilities of the client are required.",
+        ));
+    }
+    None
+}
+
+/// Bragnan's MCP endpoint (JSON-RPC over Streamable HTTP; JSON responses, no sessions). A client of the
+/// revision 2026-07-28 says its version with each request; an older one starts with `initialize`.
 #[utoipa::path(post, operation_id = "mcpEndpoint", path = "/api/v1/mcp", tag = "mcp",
     request_body(content = Object, description = "A JSON-RPC 2.0 message (MCP)"),
     responses((status = 200, description = "A JSON-RPC response"), (status = 202, description = "A notification was received"),
@@ -724,14 +935,6 @@ pub async fn endpoint(
         return rpc(
             StatusCode::FORBIDDEN,
             json!({ "error": "This origin is not allowed." }),
-        );
-    }
-    if let Some(v) = headers.get("mcp-protocol-version").and_then(|v| v.to_str().ok())
-        && !PROTOCOL_VERSIONS.contains(&v)
-    {
-        return rpc(
-            StatusCode::BAD_REQUEST,
-            json!({ "error": "Unsupported MCP protocol version." }),
         );
     }
     if body.len() > MAX_MESSAGE {
@@ -764,8 +967,26 @@ pub async fn endpoint(
     };
     let params = msg.get("params").cloned().unwrap_or_else(|| json!({}));
     let scope = ctx.scope();
-    let reply = match method {
-        "initialize" => {
+    let older = headers
+        .get("mcp-protocol-version")
+        .and_then(|v| v.to_str().ok())
+        .is_none_or(|v| PROTOCOL_VERSIONS.contains(&v.trim()));
+    let modern = modern::declared(&params).is_some() || !older;
+    if modern && let Some(refused) = refused_modern(&headers, &id, method, &params) {
+        return refused;
+    }
+    let mut reply = match method {
+        "server/discover" if modern => protocol::result(
+            &id,
+            json!({
+                "supportedVersions": modern::MODERN.iter().chain(PROTOCOL_VERSIONS).collect::<Vec<_>>(),
+                "capabilities": { "tools": {} },
+                "instructions": INSTRUCTIONS,
+                "ttlMs": 3_600_000,
+                "cacheScope": "public"
+            }),
+        ),
+        "initialize" if !modern => {
             let asked = params["protocolVersion"].as_str().unwrap_or_default();
             let version = if PROTOCOL_VERSIONS.contains(&asked) {
                 asked
@@ -777,13 +998,12 @@ pub async fn endpoint(
                 json!({
                     "protocolVersion": version,
                     "capabilities": { "tools": { "listChanged": false } },
-                    "serverInfo": { "name": "Bragnan", "version": env!("CARGO_PKG_VERSION") },
-                    "instructions": "Tools of the person's Bragnan assistant. Only tools they allow \
-                                     without asking are listed; every call appears in their Activity."
+                    "serverInfo": itself(),
+                    "instructions": INSTRUCTIONS
                 }),
             )
         }
-        "ping" => protocol::result(&id, json!({})),
+        "ping" if !modern => protocol::result(&id, json!({})),
         "tools/list" => match registry(&state, &ctx).await {
             Ok(reg) => match mcp_server::tools(&state.db, scope, &reg, access).await {
                 Ok(defs) => {
@@ -800,7 +1020,12 @@ pub async fn endpoint(
                             })
                         })
                         .collect();
-                    protocol::result(&id, json!({ "tools": tools }))
+                    let mut listed = json!({ "tools": tools });
+                    if modern {
+                        listed["ttlMs"] = json!(TOOLS_TTL_MS);
+                        listed["cacheScope"] = json!("private");
+                    }
+                    protocol::result(&id, listed)
                 }
                 Err(e) => internal(&id, &e),
             },
@@ -845,8 +1070,19 @@ pub async fn endpoint(
                 Err(e) => internal(&id, &e),
             }
         }
-        _ => protocol::error(&id, -32601, "Method not found"),
+        _ => {
+            let status = if modern {
+                StatusCode::NOT_FOUND
+            } else {
+                StatusCode::OK
+            };
+            return rpc(status, protocol::error(&id, -32601, "Method not found"));
+        }
     };
+    if modern && let Some(result) = reply.get_mut("result") {
+        result["resultType"] = json!("complete");
+        result["_meta"] = json!({ modern::SERVER: itself() });
+    }
     rpc(StatusCode::OK, reply)
 }
 
@@ -857,12 +1093,13 @@ fn internal(id: &Value, e: &Error) -> Value {
 
 /// The person's tools: built-in, email and their apps' (never another MCP server's).
 async fn registry(state: &AppState, ctx: &AuthContext) -> Result<bragnan_agent::tools::Registry, Error> {
+    let runtime = state.app_runtime()?;
     let host = std::sync::Arc::new(bragnan_agent::tools::apps::AppHost {
-        runtime: state.app_runtime()?,
+        runtime: runtime.clone(),
         data_dir: state.cfg.apps.data_dir.clone(),
     });
     let all = bragnan_agent::tools::apps::registry_for(&state.db, ctx.scope(), &state.tools, &host).await;
-    Ok(all.for_role(ctx.capabilities))
+    Ok(all.with_own_checks(runtime).for_role(ctx.capabilities))
 }
 
 async fn record(

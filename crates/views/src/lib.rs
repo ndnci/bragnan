@@ -3,12 +3,12 @@
 //! everything else: it says what does not fit to the assistant that wrote it ([`problems`]), tells it
 //! how a view is written ([`help`]), and writes an answer as plain Markdown, with its charts as
 //! pictures, for chat apps, emails and notifications ([`plain`]), as a document to paste ([`copy()`]), or
-//! as a copy that asks nothing of the person's account ([`still()`]).
+//! as a copy that asks nothing of the person's account ([`still()`], [`for_visitors()`]).
 
 mod chart;
 mod contract;
 mod copy;
-mod formula;
+pub mod formula;
 pub mod live;
 mod number;
 pub mod page;
@@ -19,7 +19,7 @@ mod text;
 pub use chart::Picture;
 pub use contract::{LIVE, help, index, names, read};
 pub use copy::{Copy, copy};
-pub use still::still;
+pub use still::{for_visitors, still};
 pub use text::{Choices, Plain, Problem, Shows, Words, mend, plain, problems};
 
 /// An amount in a currency, as its language writes it.

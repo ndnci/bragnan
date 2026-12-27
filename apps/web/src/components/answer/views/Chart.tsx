@@ -1,6 +1,7 @@
 "use client";
 
 import "@mantine/charts/styles.layer.css";
+import "./views.css";
 import {
   AreaChart,
   BarChart,
@@ -82,6 +83,8 @@ function Drawn({ chart, series }: { chart: ChartView; series: Series[] }) {
     [locale],
   );
   const axis = (n: unknown) => (typeof n === "number" ? short.format(n) : String(n));
+  // Things that are counted: no half of one beside the axis.
+  const amounts = { tickFormatter: axis, allowDecimals: chart.decimals !== 0 };
 
   if (chart.type === "pie" || chart.type === "donut" || chart.type === "funnel") {
     const parts = partsOf(chart, series, t("others"));
@@ -179,7 +182,7 @@ function Drawn({ chart, series }: { chart: ChartView; series: Series[] }) {
     dataKey: "at",
     series: lines,
     valueFormatter: value,
-    yAxisProps: { tickFormatter: axis, width: 52 },
+    yAxisProps: { ...amounts, width: 52 },
   };
   if (chart.type === "line" || chart.type === "area") {
     const drawn = { ...common, curveType: "monotone" as const, strokeWidth: 2, withDots: data.length <= 24 };
@@ -193,7 +196,7 @@ function Drawn({ chart, series }: { chart: ChartView; series: Series[] }) {
         {...bars}
         h={Math.max(HEIGHT, data.length * (chart.type === "stacked" ? 34 : 18 + series.length * 14))}
         orientation="vertical"
-        xAxisProps={{ tickFormatter: axis }}
+        xAxisProps={amounts}
         yAxisProps={{ width: Math.min(170, Math.max(...names.map((s) => s.length)) * 7 + 12) }}
         maxBarWidth={28}
       />

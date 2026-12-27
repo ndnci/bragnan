@@ -13,6 +13,7 @@ import {
   type VaultItem,
 } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
+import { useSure } from "@/lib/useSure";
 import { DisabledReason, SubmitButton } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, ListSkeleton, useNotify } from "../ui";
@@ -37,6 +38,7 @@ export function SignIns({ automation: a }: { automation: Automation }) {
   const notify = useNotify();
   const signIns = useAutomationSignIns(a.id);
   const logins = useVaultItems({ kind: "login" });
+  const sure = useSure();
   const remove = useRemoveAutomationSignIn(a.id);
   const [adding, setAdding] = useState(false);
   const usable = (logins.data ?? []).filter((i) => !i.expired && hostOf(i.url) !== "");
@@ -74,7 +76,11 @@ export function SignIns({ automation: a }: { automation: Automation }) {
                 variant="default"
                 loading={remove.isPending}
                 aria-label={t("removeNamed", { name: s.name, site: s.site })}
-                onClick={() => remove.mutate(s.id, { onError: notify.error })}
+                onClick={() =>
+                  void sure("signIn", { name: s.name, site: s.site }, () =>
+                    remove.mutate(s.id, { onError: notify.error }),
+                  )
+                }
               >
                 {t("remove")}
               </Button>

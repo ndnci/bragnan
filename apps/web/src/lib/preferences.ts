@@ -105,8 +105,46 @@ export const useLearning = () => usePreference("learning", "instance");
 export const TOPIC_FILING = ["instance", "auto", "propose", "off"] as const;
 export const useTopicFiling = () => usePreference("topics", "instance");
 
+/** Which of their requests stop while an urgent one works (ADR-0172). */
+export const useUrgentRule = () => usePreference("urgent", "all");
+
+/** Whether their requests work together (ADR-0173). */
+export const useTogether = () => usePreference("together", true);
+
 /** Whether what the person corrects by hand teaches Bragnan (ADR-0134), and what of it does. */
 export const useCorrectionsOn = () => usePreference("corrections", true);
-export const CORRECTION_KINDS = ["topics", "files", "tasks", "drafts", "approvals", "notifications"] as const;
+export const CORRECTION_KINDS = [
+  "topics",
+  "files",
+  "tasks",
+  "drafts",
+  "approvals",
+  "notifications",
+  "limits",
+] as const;
 export type CorrectionKind = (typeof CORRECTION_KINDS)[number];
 export const useLearnsFrom = (kind: CorrectionKind) => usePreference(`corrections_${kind}`, true);
+
+/** How many times a request may go on by itself at a limit of the instance (ADR-0223). 0: it waits. */
+export const GO_ON_TIMES = [0, 1, 2, 3, 5, 10] as const;
+export const useGoOnAlone = () => usePreference("go_on_alone", 0);
+
+/** What Bragnan does when it looks over the memory (ADR-0191). */
+export const MEMORY_TIDY = ["propose", "apply", "off"] as const;
+export const useMemoryTidy = () => usePreference("memory_tidy", "propose");
+
+/** Where a weighty action that nobody is asked about is looked at once more (ADR-0195). */
+export const SECOND_OPINION = ["free", "always", "never"] as const;
+export const useSecondOpinion = () => usePreference("second_opinion", "free");
+
+/** Whether personal data is taken out of what is sent to models, and which words besides (ADR-0197). */
+export const useHidePersonal = () => usePreference("hide_personal", false);
+export const useHiddenWords = () => usePreference("hidden_words", NONE);
+/** What the server takes (`crates/core/src/personal.rs`). */
+export const HIDDEN_WORDS = { most: 100, shortest: 2, longest: 80 } as const;
+
+/** Whether Bragnan proposes better automations and repairs their programs (ADR-0194). */
+export const useAutomationCare = () => usePreference("automation_care", true);
+
+/** Whether Bragnan begins by itself the tasks the person leaves to it (ADR-0163). */
+export const useTasksAlone = () => usePreference("tasks_alone", true);

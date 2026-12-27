@@ -22,7 +22,9 @@
 //!
 //! Every change of the program is a new version that waits for the person's approval; the
 //! approved version keeps running until then. No tool approves (ADR-0009): only the person, on
-//! screen, through the API.
+//! screen, through the API. They may say once that the next versions of one automation need no answer
+//! (ADR-0187): then a version whose test passed runs, if it goes no further than what they approved
+//! ([`within`]); any other one still waits for them.
 
 use base64::Engine;
 use base64::engine::general_purpose::STANDARD;
@@ -107,6 +109,8 @@ pub struct Version {
     /// The assistant's last test run: `{ok, ending, log, at}`.
     #[schema(value_type = Option<Object>)]
     pub test: Option<Value>,
+    /// Why Bragnan wrote it, when nobody asked: the program failed (ADR-0194).
+    pub reason: Option<String>,
     #[serde(with = "time::serde::rfc3339")]
     pub created_at: OffsetDateTime,
     #[serde(with = "time::serde::rfc3339::option")]
@@ -114,7 +118,7 @@ pub struct Version {
 }
 
 const COLUMNS: &str = "id, automation_id, version, language, code, sites, summary, wake_prompt,
-    max_wakes_per_day, permissions, status, test, created_at, decided_at";
+    max_wakes_per_day, permissions, status, test, reason, created_at, decided_at";
 
 fn fe(field: &str, code: &str) -> FieldError {
     FieldError {
@@ -264,12 +268,18 @@ fn check_interval(d: &Definition, tz: &str, now: OffsetDateTime) -> Result<(), E
     Ok(())
 }
 
-async fn insert_version(tx: &mut Tx, automation_id: Uuid, version: i32, d: &Draft) -> Result<Version, Error> {
+async fn insert_version(
+    tx: &mut Tx,
+    automation_id: Uuid,
+    version: i32,
+    d: &Draft,
+    reason: Option<&str>,
+) -> Result<Version, Error> {
     let permissions = serde_json::to_value(&d.permissions).map_err(Error::internal)?;
     sqlx::query_as(sqlx::AssertSqlSafe(format!(
         "INSERT INTO automation_scripts (id, tenant_id, user_id, automation_id, version, language, code, sites, summary,
-            wake_prompt, max_wakes_per_day, permissions)
-         VALUES ($1, app_tenant(), app_user(), $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING {COLUMNS}"
+            wake_prompt, max_wakes_per_day, permissions, reason)
+         VALUES ($1, app_tenant(), app_user(), $2, $3, $4, $5, $6, $7, $8, $9, $10, $11) RETURNING {COLUMNS}"
     )))
     .bind(Uuid::now_v7())
     .bind(automation_id)
@@ -281,6 +291,7 @@ async fn insert_version(tx: &mut Tx, automation_id: Uuid, version: i32, d: &Draf
     .bind(&d.wake_prompt)
     .bind(d.max_wakes_per_day.unwrap_or(0))
     .bind(permissions)
+    .bind(reason)
     .fetch_one(&mut **tx)
     .await
     .map_err(db_err)
@@ -311,13 +322,19 @@ pub async fn create(
         crate::Purpose::Automation
     };
     let a = crate::create_for(tx, &d, true, now, purpose).await?;
-    let v = insert_version(tx, a.id, 1, &draft).await?;
+    let v = insert_version(tx, a.id, 1, &draft, None).await?;
     Ok((a, v))
 }
 
 /// A new version of the program, waiting for the person's approval. A version that was still
-/// waiting is replaced; the approved one keeps running until the new one is approved.
-pub async fn propose(tx: &mut Tx, automation_id: Uuid, draft: &Draft) -> Result<Version, Error> {
+/// waiting is replaced; the approved one keeps running until the new one is approved. `reason`: why there is
+/// one, when nobody asked.
+pub async fn propose(
+    tx: &mut Tx,
+    automation_id: Uuid,
+    draft: &Draft,
+    reason: Option<&str>,
+) -> Result<Version, Error> {
     let a = crate::get(tx, automation_id).await?;
     if a.action != Action::Script {
         return Err(Error::field("automation_id", "not_a_script"));
@@ -338,7 +355,7 @@ pub async fn propose(tx: &mut Tx, automation_id: Uuid, draft: &Draft) -> Result<
             .fetch_one(&mut **tx)
             .await
             .map_err(db_err)?;
-    insert_version(tx, automation_id, last.unwrap_or(0) + 1, &draft).await
+    insert_version(tx, automation_id, last.unwrap_or(0) + 1, &draft, reason).await
 }
 
 /// Every version of one of the caller's automations, newest first.
@@ -426,6 +443,112 @@ pub async fn approve(
     now: OffsetDateTime,
 ) -> Result<Automation, Error> {
     let v = pending(tx, automation_id, version_id).await?;
+    make_it_run(tx, scope, &v, now, false).await
+}
+
+/// A version goes no further than another: no other site, no more wakes, the same request to the
+/// assistant, and no permission that the other had not.
+pub fn within(v: &Version, approved: &Version) -> bool {
+    let permissions = |v: &Version| serde_json::from_value::<Vec<Permission>>(v.permissions.clone());
+    let (Ok(asked), Ok(given)) = (permissions(v), permissions(approved)) else {
+        return false;
+    };
+    let mut left = given;
+    v.sites.iter().all(|s| approved.sites.contains(s))
+        && v.max_wakes_per_day <= approved.max_wakes_per_day
+        && (v.max_wakes_per_day == 0 || v.wake_prompt == approved.wake_prompt)
+        && asked.iter().all(|p| {
+            // Each one given counts once: two of the same would be twice as much.
+            let same = left
+                .iter()
+                .position(|g| g.tool == p.tool && g.label == p.label && p.per_day <= g.per_day);
+            same.map(|i| left.swap_remove(i)).is_some()
+        })
+}
+
+/// The person lets the next versions run without asking them, or takes it back. Only the person
+/// calls this, once they have approved a version: it is what the next ones are compared with. Audited.
+pub async fn set_always(
+    tx: &mut Tx,
+    scope: Scope,
+    automation_id: Uuid,
+    always: bool,
+) -> Result<Automation, Error> {
+    crate::get(tx, automation_id).await?;
+    if always && approved(tx, automation_id).await?.is_none() {
+        return Err(Error::new(
+            ErrorKind::Conflict,
+            "Approve a version of the program first.",
+        ));
+    }
+    sqlx::query("UPDATE automations SET script_always = $2, updated_at = now() WHERE id = $1")
+        .bind(automation_id)
+        .bind(always)
+        .execute(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    audit(
+        tx,
+        entry(
+            scope,
+            "automation.script.always",
+            automation_id,
+            json!({ "always": always }),
+        ),
+    )
+    .await?;
+    crate::get(tx, automation_id).await
+}
+
+/// The person need not answer this version, once its test passes: they said so for this automation, and
+/// it goes no further than the one that runs. A version that nobody asked for (a repair Bragnan wrote by itself,
+/// ADR-0194) always waits for them, and so does its test: it was written from what websites answered.
+pub async fn needs_only_its_test(tx: &mut Tx, v: &Version) -> Result<bool, Error> {
+    if v.reason.is_some() {
+        return Ok(false);
+    }
+    let always: Option<bool> = sqlx::query_scalar(
+        "SELECT script_always FROM automations WHERE id = $1 AND user_id = app_user() FOR UPDATE",
+    )
+    .bind(v.automation_id)
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    Ok(always == Some(true)
+        && approved(tx, v.automation_id)
+            .await?
+            .is_some_and(|a| within(v, &a)))
+}
+
+/// Makes a version run whose test has just passed, when the person need not answer it; `None` when it
+/// waits for them, or when it was answered or replaced meanwhile. Audited as such.
+pub async fn run_once_tested(
+    tx: &mut Tx,
+    scope: Scope,
+    automation_id: Uuid,
+    version_id: Uuid,
+    now: OffsetDateTime,
+) -> Result<Option<Automation>, Error> {
+    let v = match pending(tx, automation_id, version_id).await {
+        Ok(v) => v,
+        Err(e) if e.kind == ErrorKind::Conflict => return Ok(None),
+        Err(e) => return Err(e),
+    };
+    let passed = v.test.as_ref().is_some_and(|t| t["ok"] == true);
+    if !passed || !needs_only_its_test(tx, &v).await? {
+        return Ok(None);
+    }
+    make_it_run(tx, scope, &v, now, true).await.map(Some)
+}
+
+async fn make_it_run(
+    tx: &mut Tx,
+    scope: Scope,
+    v: &Version,
+    now: OffsetDateTime,
+    alone: bool,
+) -> Result<Automation, Error> {
+    let (automation_id, version_id) = (v.automation_id, v.id);
     sqlx::query(
         "UPDATE automation_scripts SET status = 'superseded'
          WHERE automation_id = $1 AND status = 'approved'",
@@ -465,12 +588,18 @@ pub async fn approve(
     let metadata = json!({
         "version": v.version, "sites": v.sites, "permissions": v.permissions,
         "max_wakes_per_day": v.max_wakes_per_day,
+        // Without the person: they had said that the next versions need no answer.
+        "alone": alone,
     });
     audit(
         tx,
         entry(scope, "automation.script.approve", automation_id, metadata),
     )
     .await?;
+    // Paused because the program before kept failing: this one is there to run.
+    if a.gave_up && a.status == Status::Paused && a.trigger != Trigger::Once {
+        return crate::set_paused(tx, automation_id, false, now).await;
+    }
     crate::get(tx, automation_id).await
 }
 

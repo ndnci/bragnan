@@ -1,6 +1,6 @@
 {
   "name": "@bragnan/reference",
-  "version": "0.13.0",
+  "version": "0.19.0",
   "private": true,
   "license": "Apache-2.0",
   "type": "module",
@@ -8,6 +8,7 @@
     "./licenses.json": "./licenses.json",
     "./currencies.json": "./currencies.json",
     "./countries.json": "./countries.json",
+    "./languages.json": "./languages.json",
     "./regions.json": "./regions.json"
   }
 }

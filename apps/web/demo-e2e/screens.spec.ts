@@ -94,7 +94,10 @@ function look(clock: number): string[] {
     if (words.map((n) => n.textContent!.trim()).join("").length > 20) {
       const range = document.createRange();
       range.selectNodeContents(el);
-      const lines = new Set([...range.getClientRects()].map((q) => Math.round(q.top / 4))).size;
+      // A text cut after some lines on purpose has the others below its own box, where nobody sees them.
+      const cut = getComputedStyle(el).overflowY !== "visible";
+      const seen = [...range.getClientRects()].filter((q) => !cut || q.top < r.bottom - 1);
+      const lines = new Set(seen.map((q) => Math.round(q.top / 4))).size;
       if (lines >= 5 && r.width < width / 2) say(`${lines} lines in ${Math.round(r.width)}px`, el);
     }
     if (windows.length > 0 && r.right > box.right + 2 && r.left < box.right && !held(el))

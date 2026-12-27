@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  Alert,
   Anchor,
   Button,
   Collapse,
@@ -11,8 +10,8 @@ import {
   TextInput,
   UnstyledButton,
 } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import {
-  IconAlertTriangle,
   IconChevronDown,
   IconCreditCard,
   IconExternalLink,
@@ -42,6 +41,7 @@ import {
   type IssuedCard,
 } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
+import { useSure } from "@/lib/useSure";
 import { InfoBadge, SubmitButton } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { useNotify } from "../ui";
@@ -142,7 +142,7 @@ export function CardIssuersSection() {
           <ConnectForm entries={catalog.data} onDone={() => setConnecting(false)} />
         ) : (
           catalog.isError && (
-            <Alert color="red" variant="light" icon={<IconAlertTriangle size={16} aria-hidden="true" />}>
+            <Alert color="red" variant="light">
               {t("errors.failed")}
             </Alert>
           )
@@ -213,7 +213,7 @@ function IssuerRow({
         </span>
       )}
       {c.status === "failed" && (
-        <Alert color="red" variant="light" icon={<IconAlertTriangle size={16} aria-hidden="true" />} p="xs">
+        <Alert color="red" variant="light" p="xs">
           {errorText(t, c.error)}
         </Alert>
       )}
@@ -290,6 +290,7 @@ function IssuedRow({ card: c }: { card: IssuedCard }) {
   const t = useTranslations("vault.issuers");
   const format = useFormatter();
   const notify = useNotify();
+  const sure = useSure();
   const close = useCloseIssuedCard();
   const open = c.state === "approval" || c.state === "active" || c.state === "frozen";
   const closing = open && c.error?.startsWith("close_");
@@ -331,7 +332,11 @@ function IssuedRow({ card: c }: { card: IssuedCard }) {
             variant="default"
             loading={close.isPending}
             aria-label={t("cards.closeOne", { merchant: c.merchant })}
-            onClick={() => close.mutate(c.id, { onError: (e) => notify.error(e) })}
+            onClick={() =>
+              void sure("virtualCard", { merchant: c.merchant }, () =>
+                close.mutate(c.id, { onError: (e) => notify.error(e) }),
+              )
+            }
           >
             {t("cards.close")}
           </Button>
@@ -549,12 +554,7 @@ function ConnectForm({ entries, onDone }: { entries: CardIssuerEntry[]; onDone: 
             </span>
             <Capabilities entry={entry} />
             {entry.audience === "business" && (
-              <Alert
-                color="yellow"
-                variant="light"
-                p="xs"
-                icon={<IconAlertTriangle size={16} aria-hidden="true" />}
-              >
+              <Alert color="yellow" variant="light" p="xs">
                 {t("businessOnly")}
               </Alert>
             )}

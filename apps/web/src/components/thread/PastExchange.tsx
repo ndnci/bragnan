@@ -1,6 +1,7 @@
 "use client";
 
-import { Alert, Skeleton, UnstyledButton } from "@mantine/core";
+import { Skeleton, UnstyledButton } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import { spokenText } from "@bragnan/client";
 import { useTranslations } from "next-intl";
 import { useMemo } from "react";
@@ -54,7 +55,7 @@ export function PastExchange({
   const details = () => onOpen(request, "details");
   return (
     <div className="thread-exchange" style={ready ? undefined : { minHeight: height ?? 160 }}>
-      <Asked runId={runId} question={question} busy={ready && !done} />
+      <Asked runId={runId} question={question} busy={ready && !done} handedBy={view.handedBy} />
       <Attached runId={runId} />
       {!ready && <Waiting />}
       {ready && !done && (
@@ -87,6 +88,7 @@ export function PastExchange({
           onFull={() => onOpen(request, "answer")}
           onDetails={details}
           question={question}
+          handedBy={view.handedBy}
           answered={answered}
           text={text}
           onTopicRequest={() => undefined}

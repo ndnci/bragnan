@@ -306,6 +306,13 @@ pub struct Written {
     sites: Option<Vec<String>>,
 }
 
+impl Written {
+    /// It goes by a tunnel of the instance, which only what is on its internal network reaches.
+    pub fn internal(&self) -> bool {
+        self.internal
+    }
+}
+
 impl fmt::Debug for Written {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.debug_struct("Written")

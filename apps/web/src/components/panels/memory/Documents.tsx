@@ -22,10 +22,12 @@ import {
   useUploadSource,
 } from "@/lib/api";
 import { useOffered } from "@/lib/access";
+import { useSure } from "@/lib/useSure";
 import { DisabledReason, InfoBadge, SubmitButton } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, useNotify, ListSkeleton } from "../ui";
 import { Select } from "../../Select";
+import { KeptFolders } from "./KeptFolders";
 import { NotRead, PagesSeen } from "./reading";
 
 type Source = Schemas["Source"];
@@ -64,6 +66,7 @@ export function Documents() {
   const scans = useOffered("read_scans");
   return (
     <div className="flex flex-col gap-4">
+      <KeptFolders />
       <Card
         id="documents-title"
         title={t("documents.title")}
@@ -128,6 +131,7 @@ export function Documents() {
 function SourceRow({ source: s }: { source: Source }) {
   const t = useTranslations("memory");
   const format = useFormatter();
+  const sure = useSure();
   const forget = useForgetSource();
   const share = useShareSource();
   const notify = useNotify();
@@ -226,7 +230,11 @@ function SourceRow({ source: s }: { source: Source }) {
                 color="red"
                 aria-label={t("actions.forget")}
                 loading={forget.isPending}
-                onClick={() => forget.mutate(s.id, { onError: notify.error })}
+                onClick={() =>
+                  void sure("document", { title: s.title }, () =>
+                    forget.mutate(s.id, { onError: notify.error }),
+                  )
+                }
               >
                 <IconTrash size={16} />
               </ActionIcon>

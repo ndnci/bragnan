@@ -45,12 +45,26 @@ Bragnan gives Telegram, Discord, Messenger and WhatsApp the list of [its command
 itself each time it starts: there is nothing to enter in BotFather or in a developer portal. A list written there by
 hand is replaced. WhatsApp has only one language for everyone: the one most people of the instance use.
 
+Voice messages, pictures and files are read in every app but Microsoft Teams, Nextcloud Talk, IRC and XMPP
+([what people see](../guide/chat-apps.md#voice-messages-pictures-and-files), ADR-0184). The worker fetches them, 20 MB each at
+most. Two apps need a permission more than before: `files:read` on Slack and `im:message:readonly` on Feishu / Lark (below).
+Voice messages need something that listens: the instance's own voice service with a model
+([Voice](voice.md)), or the provider each person chose.
+
 An administrator connects each app once, in **Administration → Chat apps and phones**, with the steps
 below: what is entered is checked with the service, sealed, and used at once. For the apps that call
 this instance, the card shows the webhook address to give the service. The same settings can be
 variables in the environment of **both the API and the worker**, which win over the app
 ([Settings](settings.md)); restart both after a change there, and prefer the `_FILE` form for secrets
 (a file mounted under `secrets/`).
+
+## Groups and topics
+
+On Telegram, Discord, Slack, Mattermost, Rocket.Chat, Zulip and Matrix, a person whose own chat is linked can connect a group
+the assistant was added to, by writing `/here` in it (`!here` on the last five). It then answers them there, and nobody else;
+each topic or thread is a conversation of its own ([what people see](../guide/chat-apps.md#groups-and-topics), ADR-0186).
+Nothing has to be set for a group where the assistant is mentioned. What each app needs for more is below, under its name.
+In the other apps, only private chats are read.
 
 ## Telegram
 
@@ -62,6 +76,7 @@ variables in the environment of **both the API and the worker**, which win over 
    | --- | --- |
    | `BRAGNAN_TELEGRAM_BOT_TOKEN_FILE` | File holding the token. Or `BRAGNAN_TELEGRAM_BOT_TOKEN`. |
    | `BRAGNAN_TELEGRAM_WEBHOOK_SECRET_FILE` | Optional. Turns on webhook delivery (16 to 256 characters: letters, digits, `_`, `-`). Or `BRAGNAN_TELEGRAM_WEBHOOK_SECRET`. |
+   | `BRAGNAN_TELEGRAM_TOPICS` | Optional. `true` or `false`: topics in private chats, set at Telegram by Bragnan. When absent, it stays as set with BotFather. |
    | `BRAGNAN_TELEGRAM_API_URL` | Optional. Bot API base URL; `https://api.telegram.org` by default. |
 
 **Polling or webhook.** Without a webhook secret, the worker asks Telegram for new messages (long
@@ -70,14 +85,19 @@ secret, the worker registers `BRAGNAN_PUBLIC_URL/api/v1/channels/telegram/webhoo
 and messages arrive there; the public URL must be reachable from the internet over HTTPS. Removing
 the secret switches back to polling.
 
-Only private chats are handled. Groups the bot is added to are ignored.
+**Groups.** Bots can be added to groups unless you turned it off with **@BotFather** (`/setjoingroups`). Telegram then only gives
+the bot what mentions it, answers it or is a command. To give it every message, someone makes it an **administrator** of the
+group (it needs no right in particular), or you turn off its privacy for all groups (**@BotFather**, `/setprivacy`), then
+remove it from the group and add it again. A group with **Topics** turned on has one conversation in each topic.
 
 **One topic per subject.** Notifications belong to subjects (one per automation, plus themes such
 as Reminders; [ADR-0068](../architecture/adr/0068-subjects-reminders-and-alerts.md)). When the bot
-has topics in private chats turned on (in **@BotFather**, for your bot; Bot API 9.3 or later),
+has topics in private chats turned on (**Topics in private chats** in Administration, `BRAGNAN_TELEGRAM_TOPICS=true`, or in
+**@BotFather**, for your bot; Bot API 9.3 or later),
 Bragnan opens one topic per subject in each person's private chat with the bot, named after the
 subject, and sends each notification into its topic. Without topics, each notification starts with
 its subject's name in bold. Deleting a topic is fine: the next notification starts it again.
+People can open topics of their own there too: each is a conversation of its own.
 
 ## WhatsApp (Cloud API)
 
@@ -126,16 +146,28 @@ The worker connects to Discord's Gateway, keeps its heartbeat and resumes the se
 connection drops. Discord resets a token that identifies more than 1,000 times a day: the worker
 never identifies more than once a minute. Mentions in answers never ping anyone.
 
+**In a server.** A person connects the whole server with `/here` in one of its channels; each channel and each thread is then a
+conversation of its own. Discord only gives the bot the text of the messages that mention it. To let it answer without being
+mentioned, turn on **Message Content Intent** in the Developer Portal, under **Bot**, then restart the worker. Without it,
+Bragnan connects all the same and says in the group what is missing.
+
 ## Slack
 
 1. Create an app at [api.slack.com/apps](https://api.slack.com/apps) and turn on **Socket Mode**; it
    makes an app-level token (`xapp-…`) with `connections:write`.
-2. In **OAuth & Permissions**, add the bot scopes `chat:write`, `im:history`, `files:write` and
+2. In **OAuth & Permissions**, add the bot scopes `chat:write`, `im:history`, `files:read`, `files:write` and
    `users:read`, then install the app to the workspace: copy the bot token (`xoxb-…`).
 3. In **App Home**, turn on the Messages tab. In **Event Subscriptions**, subscribe the bot to
    `message.im`. Turn on **Interactivity** (with Socket Mode, no request address is needed).
 4. Enter both tokens under Slack, or set `BRAGNAN_SLACK_BOT_TOKEN_FILE` and
    `BRAGNAN_SLACK_APP_TOKEN_FILE`.
+
+An app made before `files:read` was asked: add that scope, then press **Reinstall to Workspace**. Until then text
+works, and a file sent there is answered with “I could not receive this file”.
+
+**In channels.** Add the bot scopes `app_mentions:read`, `channels:history`, `channels:read`, `groups:history` and `groups:read`, subscribe the bot to
+`app_mention`, `message.channels` and `message.groups`, then press **Reinstall to Workspace**. A person invites the app to a
+channel and writes `!here` there. Each thread is a conversation of its own.
 
 The worker opens the Socket Mode connection and acknowledges each event at once; buttons work there
 too. Nothing needs to reach this instance from the internet.
@@ -149,7 +181,8 @@ too. Nothing needs to reach this instance from the internet.
    addresses stay refused); it must be `https://`.
 
 Mattermost's outgoing webhooks only work in public channels, so the worker reads direct messages
-over Mattermost's WebSocket. Mattermost does not sign the calls its buttons make: questions are
+over Mattermost's WebSocket, and those of the channels the bot was added to, where `!here` connects one and each thread is a
+conversation of its own. Mattermost does not sign the calls its buttons make: questions are
 numbered instead.
 
 ## Rocket.Chat
@@ -161,7 +194,8 @@ numbered instead.
    `BRAGNAN_ROCKETCHAT_URL`, `BRAGNAN_ROCKETCHAT_USER_ID` and `BRAGNAN_ROCKETCHAT_TOKEN_FILE`.
 
 The worker reads the bot's messages from Rocket.Chat's Realtime API, as Rocket.Chat advises, and
-answers in direct rooms of the bot and one person only. Buttons only reach an app installed in
+answers in direct rooms of the bot and one person, and in the channels it was added to once somebody wrote `!here` there. Each
+thread is a conversation of its own. Buttons only reach an app installed in
 Rocket.Chat: questions are numbered.
 
 ## Zulip
@@ -170,7 +204,8 @@ Rocket.Chat: questions are numbered.
 2. Enter the organization's address, the bot's email address and its API key under Zulip, or set
    `BRAGNAN_ZULIP_URL`, `BRAGNAN_ZULIP_BOT_EMAIL` and `BRAGNAN_ZULIP_API_KEY_FILE`.
 
-The worker registers a queue of the bot's direct messages and asks Zulip for new events. Zulip has
+The worker registers a queue of the bot's direct messages and of the channels it is subscribed to, where `!here` connects one and
+each topic is a conversation of its own, and asks Zulip for new events. Zulip has
 no buttons: questions are numbered.
 
 ## Matrix
@@ -183,7 +218,8 @@ no buttons: questions are numbered.
 
 The assistant has no encryption keys: in an encrypted room it answers that it cannot read it. A
 homeserver that encrypts every new room (`encryption_enabled_by_default_for_room_type` in Synapse)
-cannot be used. Rooms of more than two people are ignored. Matrix has no buttons: questions are
+cannot be used. In a room of more than two people, `!here` connects it; each thread is a conversation of its own. A person who opens
+a second room with the assistant connects it the same way. Matrix has no buttons: questions are
 numbered, and the question is edited to show what was chosen.
 
 ## Microsoft Teams
@@ -310,7 +346,8 @@ Signal has no API for bots: the assistant speaks as a Signal account through
 
 People are known by their Signal account, which stays when they change their number. Only
 one-to-one messages are read: groups, and what the phone itself sends, are left alone. Answers keep
-their bold, italics and code; questions are numbered. **Keep signal-cli recent**: Signal stops
+their bold, italics and code; questions are numbered. signal-cli keeps the files people send in the volume
+`signal_data`, beside what Bragnan put in Files, and does not delete them by itself. **Keep signal-cli recent**: Signal stops
 accepting releases a few months old, and each Bragnan release brings the current one.
 
 ## IRC
@@ -398,8 +435,9 @@ A bot of an app of your organization, on [Feishu](https://open.feishu.cn/app) or
 China, on [Lark](https://open.larksuite.com/app).
 
 1. In the developer console, create an app of your organization (a custom app), add the **bot**
-   feature, and give it the permissions `im:message.p2p_msg:readonly` (read direct messages) and
-   `im:message:send_as_bot` (send messages as the bot).
+   feature, and give it the permissions `im:message.p2p_msg:readonly` (read direct messages),
+   `im:message:readonly` (get the pictures and files of these messages) and `im:message:send_as_bot`
+   (send messages as the bot).
 2. Under **Events and callbacks → Encryption strategy**, set an **Encrypt Key**: Bragnan refuses calls
    that are not encrypted and signed with it.
 3. Under **Events and callbacks**, choose to send events to your server, at

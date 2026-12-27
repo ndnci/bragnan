@@ -21,6 +21,8 @@ export function subjectOf(route: Route): Subject | null {
       return route.request ? { kind: "run", id: route.request } : null;
     case "tasks":
       return route.task ? { kind: "task", id: route.task } : null;
+    case "tables":
+      return route.table ? { kind: "table", id: route.table } : null;
     case "memory":
       return route.tab === "people" && route.id ? { kind: "person", id: route.id } : null;
     case "automations":

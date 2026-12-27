@@ -101,7 +101,7 @@ impl Made {
         use bragnan_providers::ModelUse;
         match self.makes {
             ModelUse::Image => Unit::Image,
-            ModelUse::Video if self.seconds.is_some() => Unit::Second,
+            ModelUse::Video | ModelUse::Transcription if self.seconds.is_some() => Unit::Second,
             ModelUse::Speech => Unit::ThousandCharacters,
             _ => Unit::File,
         }
@@ -438,23 +438,37 @@ pub struct CallRecord<'a> {
     pub reservation: Option<Uuid>,
 }
 
-/// Records a call's usage and cost, updates the run's totals, releases its hold and emits `usage`
-/// and any `budget.alert` events, atomically.
-pub async fn record(db: &Db, scope: Scope, c: CallRecord<'_>) -> Result<Recorded, Error> {
-    let mut tx = db.scoped(scope).await?;
-    let currency = instance_currency(&mut tx).await?;
-    let price = match c.provider_id {
-        Some(p) => price_at(&mut tx, p, c.model, OffsetDateTime::now_utc()).await?,
+/// Whose call it is, and what it was made for.
+struct Of {
+    workspace_id: Uuid,
+    agent_id: Uuid,
+    run_id: Option<Uuid>,
+    step_id: Option<Uuid>,
+}
+
+/// What a line of usage says: the cost, its currency, and how many of what was created.
+type Written = (Option<i64>, String, Option<(Unit, i64)>);
+
+async fn write(
+    tx: &mut Tx,
+    scope: Scope,
+    of: Of,
+    provider_id: Option<Uuid>,
+    model: &str,
+    u: &CallUsage,
+) -> Result<Written, Error> {
+    let currency = instance_currency(tx).await?;
+    let price = match provider_id {
+        Some(p) => price_at(tx, p, model, OffsetDateTime::now_utc()).await?,
         None => None,
     };
     let price = price.filter(|p| p.currency == currency);
-    let u = c.usage;
     // Some services say what a call or a creation cost, in dollars: used when nobody entered a price.
     let said = u
         .usd_micros
         .or(u.made.and_then(|m| m.usd_micros))
         .filter(|_| currency == "USD");
-    let cost = price.as_ref().map(|p| p.cost(&u)).or(said);
+    let cost = price.as_ref().map(|p| p.cost(u)).or(said);
     let unit = u.made.map(|m| {
         let unit = price.as_ref().and_then(|p| Unit::parse(p.unit.as_deref()?));
         let unit = unit.unwrap_or_else(|| m.natural());
@@ -468,13 +482,13 @@ pub async fn record(db: &Db, scope: Scope, c: CallRecord<'_>) -> Result<Recorded
     )
     .bind(new_id())
     .bind(scope.tenant_id)
-    .bind(c.run.workspace_id)
+    .bind(of.workspace_id)
     .bind(scope.user_id)
-    .bind(c.run.agent_id)
-    .bind(c.run.id)
-    .bind(c.step_id)
-    .bind(c.provider_id)
-    .bind(c.model)
+    .bind(of.agent_id)
+    .bind(of.run_id)
+    .bind(of.step_id)
+    .bind(provider_id)
+    .bind(model)
     .bind(u.tokens_in as i64)
     .bind(u.tokens_out as i64)
     .bind(u.cached as i64)
@@ -486,9 +500,51 @@ pub async fn record(db: &Db, scope: Scope, c: CallRecord<'_>) -> Result<Recorded
     .bind(price.as_ref().map(|p| p.id))
     .bind(unit.map(|(u, _)| u.as_str()))
     .bind(unit.map(|(_, n)| n))
-    .execute(&mut *tx)
+    .execute(&mut **tx)
     .await
     .map_err(db_err)?;
+    Ok((cost, currency, unit))
+}
+
+/// Records what the person's assistant used outside of any request (ADR-0203): their limits count it, and the cost is
+/// given back with its currency.
+pub async fn record_apart(
+    db: &Db,
+    scope: Scope,
+    provider_id: Uuid,
+    model: &str,
+    usage: &CallUsage,
+) -> Result<(Option<i64>, String), Error> {
+    let mut tx = db.scoped(scope).await?;
+    let (agent_id, workspace_id): (Uuid, Uuid) =
+        sqlx::query_as("SELECT id, workspace_id FROM agents WHERE owner_user_id = $1")
+            .bind(scope.user_id)
+            .fetch_one(&mut *tx)
+            .await
+            .map_err(db_err)?;
+    let of = Of {
+        workspace_id,
+        agent_id,
+        run_id: None,
+        step_id: None,
+    };
+    let (cost, currency, _) = write(&mut tx, scope, of, Some(provider_id), model, usage).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok((cost, currency))
+}
+
+/// Records a call's usage and cost, updates the run's totals, releases its hold and emits `usage`
+/// and any `budget.alert` events, atomically.
+pub async fn record(db: &Db, scope: Scope, c: CallRecord<'_>) -> Result<Recorded, Error> {
+    let mut tx = db.scoped(scope).await?;
+    let u = c.usage;
+    let of = Of {
+        workspace_id: c.run.workspace_id,
+        agent_id: c.run.agent_id,
+        run_id: Some(c.run.id),
+        step_id: c.step_id,
+    };
+    let (cost, currency, unit) = write(&mut tx, scope, of, c.provider_id, c.model, &u).await?;
     sqlx::query(
         // The run's model is the one that answers, not one it creates with.
         "UPDATE runs SET model = CASE WHEN $6 THEN model ELSE $2 END, tokens_in = tokens_in + $3, tokens_out = tokens_out + $4,

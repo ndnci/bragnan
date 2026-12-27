@@ -3,7 +3,8 @@
     "error": "Nə isə səhv oldu.",
     "role": "Bu instansiyadakı rolunuz buna icazə vermir. Orada insanları idarə edən birindən soruşun.",
     "cancel": "Ləğv et",
-    "close": "Bağla"
+    "close": "Bağla",
+    "back": "Geri"
   },
   "pair": {
     "title": "Bragnan ilə qoşulun",
@@ -62,5 +63,66 @@
     "moved": "{host} indi {url} ünvanında cavab verir. Onun açarı eyni nüsxə olduğunu sübut edir. Yeni ünvandan istifadə edilsin?",
     "useAddress": "Yeni ünvandan istifadə et",
     "untrusted": "{host} ünvanındakı server sizin nüsxəniz olduğunu sübut edə bilmir. Sübut edənə qədər ona heç nə göndərilmir."
+  },
+  "hands": {
+    "title": "Bu brauzerdə hərəkət et",
+    "intro": "Köməkçiniz burada, seçdiyiniz saytlarda, daxil olduğunuz yerlərdə səhifələri aça, oxuya və istifadə edə bilər.",
+    "pointSites": "Əvvəlcə heç nəyə icazə verilmir. Siz hər saytı burada seçirsiniz, başqa yerdə yox.",
+    "pointAsks": "Bir şeyə basmaq, yazmaq və ya seçmək üçün həmişə əvvəlcə sizdən soruşur, hər sorğu üçün bir dəfə.",
+    "pointPrivate": "Heç vaxt şifrələri, kodları və bank kartlarını oxumur və doldurmur, həmçinin onları ehtiva edən formanı göndərmir.",
+    "pointSeen": "Səhifənin ətrafındakı çərçivə onun orada işlədiyini göstərir və onu dayandırmaq üçün bir düymə var.",
+    "start": "Bu brauzerdə yandır",
+    "off": "Bragnanınızı idarə edən şəxs bunu yandırmayıb.",
+    "other": "Bu brauzer artıq {name} ilə işləyir. Əvvəlcə onu oradan ayırın.",
+    "using": "Bragnan bu səhifədən istifadə edir",
+    "stop": "Dayandır",
+    "ready": "Bragnan aşağıdakı saytlardan istifadə edə bilər.",
+    "noSite": "Qoşuldu. Aşağıda ilk sayta icazə verin.",
+    "paused": "Dayandırıldı. Bragnan bu brauzerdə heç nə edə bilməz.",
+    "pause": "Dayandır",
+    "resume": "Yenidən başla",
+    "disconnect": "Əlaqəni kəs",
+    "sites": "İcazə verilən saytlar",
+    "add": "Sayta icazə ver",
+    "addHelp": "Brauzeriniz təsdiqləməyi istəyəcək. Yalnız bu dəqiq sayt açılır: mail.example.com, example.com saytından fərqlidir.",
+    "allow": "Bu sayta icazə ver",
+    "notASite": "Saytın ünvanını yazın, məsələn, example.com.",
+    "denied": "Brauzeriniz bu sayta giriş vermədi.",
+    "remove": "Sil",
+    "removeSite": "{site} saytını sil",
+    "may": "Köməkçiniz edə bilər",
+    "level": {
+      "read": "Səhifələri oxuya",
+      "use": "Səhifələri oxuya və onlarda hərəkət edə"
+    },
+    "asks": "Sizdən soruşur",
+    "ask": {
+      "here": "Bu brauzerdə, hər sorğu üçün",
+      "app": "Bragnanda, telefonunuzda da, hər sorğu üçün",
+      "never": "Oxumaq üçün heç vaxt"
+    },
+    "alwaysAsks": "Səhifədə hərəkət etmək üçün hələ də Bragnanda sizdən soruşur, hər sorğu üçün bir dəfə.",
+    "journal": "Burada nə edildi",
+    "did": {
+      "tabs": "Açıq nişanlara bax",
+      "open": "Səhifə aç",
+      "page": "Səhifə oxu",
+      "press": "Bas",
+      "fill": "İçinə yaz",
+      "choose": "İçindən seç",
+      "scroll": "Sürüşdür",
+      "back": "Geri qayıt"
+    },
+    "howDone": "edildi",
+    "howNot": "edilmədi",
+    "question": "Bragnan sizdən soruşur",
+    "wantsRead": "Köməkçiniz bu saytın səhifələrini oxumaq istəyir.",
+    "wantsUse": "Köməkçiniz bu saytın səhifələrində hərəkət etmək istəyir.",
+    "first": "Birinci:",
+    "holdsRead": "Bəli cavabınız bu sorğu və bu sayt üçün ən çox {minutes} dəqiqə keçərlidir.",
+    "holdsUse": "Sizin 'bəli' cavabınız bu saytda bu sorğu üçün etdiyi hər şeyə, ən çox {minutes} dəqiqə ərzində şamil edilir. Orada nə edə bilərsinizsə, o da edə bilər: göndər, al və ya sil. İstənilən vaxt dayandıra bilərsiniz.",
+    "yes": "İcazə ver",
+    "no": "İmtina et",
+    "nothingAsked": "Bragnan artıq heç nə soruşmur. Bu pəncərəni bağlaya bilərsiniz."
   }
 }

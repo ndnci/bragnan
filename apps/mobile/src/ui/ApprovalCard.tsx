@@ -6,12 +6,15 @@ import { useState } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "use-intl";
-import { whatIsAsked, type Shown } from "@bragnan/client/asked";
+import { whatIsAsked, whyAsked, type Shown, type AskedService } from "@bragnan/client/asked";
+import type { ServerAsks } from "@bragnan/client/question";
 import { unwrap } from "@bragnan/sdk";
 import { useApi } from "@/state";
 import { useTheme } from "./theme";
 import { MONO } from "./fonts";
-import { Button, Card, Label, Note } from "./kit";
+import { Button, Card, Label, Note, Notice } from "./kit";
+import { PhoneQuestion } from "./PhoneQuestion";
+import { ServerQuestion } from "./ServerQuestion";
 import { useToolName } from "./toolName";
 import { Text } from "@/ui/Text";
 
@@ -24,8 +27,14 @@ export interface ApprovalLike {
   shown: Shown[];
   risk: string;
   canRemember: boolean;
+  /** The connected service it goes to: everything of it can be allowed for longer. */
+  service: AskedService | null;
+  /** What a connected service asks, instead of an approval. */
+  question: ServerAsks | null;
   /** `outside_content` or `unknown_address`: what the request read could be steering it. */
   reason: string | null;
+  /** What it would send, what does not fit, or what a check says (`secret`, `second_opinion`, `own_check`). */
+  reasonDetail: string | null;
   status: string;
 }
 
@@ -72,7 +81,21 @@ function What({ asked: a }: { asked: ApprovalLike }) {
 
 const LONGER = ["request", "hour", "always"] as const;
 
-export function ApprovalCard({ asked }: { asked: readonly [ApprovalLike, ...ApprovalLike[]] }) {
+type Asked = { asked: readonly [ApprovalLike, ...ApprovalLike[]] };
+
+/** What waits for the person: an action to allow, a question of a connected service, or one for this phone. */
+export function ApprovalCard({ asked }: Asked) {
+  const [a] = asked;
+  return a.question?.phone ? (
+    <PhoneQuestion id={a.id} asks={a.question.phone} status={a.status} />
+  ) : a.question ? (
+    <ServerQuestion id={a.id} asks={a.question} status={a.status} />
+  ) : (
+    <ActionCard asked={asked} />
+  );
+}
+
+function ActionCard({ asked }: Asked) {
   const t = useTranslations("approval");
   const tc = useTranslations("common");
   const ts = useTranslations("shared.approval");
@@ -88,19 +111,25 @@ export function ApprovalCard({ asked }: { asked: readonly [ApprovalLike, ...Appr
     return (
       <>
         {asked.map((one) => (
-          <ApprovalCard key={one.id} asked={[one]} />
+          <ActionCard key={one.id} asked={[one]} />
         ))}
       </>
     );
   const several = asked.length > 1;
-  const decide = async (approve: boolean, remember: "once" | (typeof LONGER)[number]) => {
-    setBusy(approve ? remember : "deny");
+  const why = whyAsked(a.reason, a.reasonDetail);
+  const decide = async (
+    approve: boolean,
+    remember: "once" | (typeof LONGER)[number],
+    /** For everything of the connected service (ADR-0225). */
+    service = false,
+  ) => {
+    setBusy(approve ? (service ? `service.${remember}` : remember) : "deny");
     setError(false);
     try {
       const r = await unwrap(
         api.POST("/api/v1/approvals/{id}/decide", {
           params: { path: { id: a.id } },
-          body: { approve, remember, all: several },
+          body: { approve, remember, all: several, service },
         }),
       );
       setStatus(r.status);
@@ -122,11 +151,16 @@ export function ApprovalCard({ asked }: { asked: readonly [ApprovalLike, ...Appr
       {asked.map((one) => (
         <What key={one.id} asked={one} />
       ))}
-      {a.reason && <Note>{ts(a.reason === "unknown_address" ? "unknownAddress" : "outsideContent")}</Note>}
-      {a.risk === "critical" && !a.shown.some((s) => s.name === "for_minutes") && (
-        <Note tone="warn">{t("critical")}</Note>
+      {why &&
+        (why.care ? (
+          <Notice>{ts(why.text, { why: a.reasonDetail ?? "" })}</Notice>
+        ) : (
+          <Note>{ts(why.text)}</Note>
+        ))}
+      {a.risk === "critical" && !a.canRemember && !a.shown.some((s) => s.name === "for_minutes") && (
+        <Notice tone="warn">{t("critical")}</Notice>
       )}
-      {error && <Note tone="danger">{tc("error")}</Note>}
+      {error && <Notice tone="danger">{tc("error")}</Notice>}
       {now === "pending" ? (
         <>
           <View style={styles.row}>
@@ -167,6 +201,30 @@ export function ApprovalCard({ asked }: { asked: readonly [ApprovalLike, ...Appr
                 ))}
               </View>
               <Note>{t(a.reason === "unknown_address" ? "anyAddress" : "sameAction")}</Note>
+              {a.service && a.reason !== "unknown_address" && (
+                <>
+                  <Label>{t("everything", { service: a.service.name })}</Label>
+                  <View style={styles.row}>
+                    {LONGER.filter((remember) => remember !== "always" || a.service?.always).map(
+                      (remember) => (
+                        <Button
+                          key={remember}
+                          kind="plain"
+                          label={t(remember)}
+                          busy={busy === `service.${remember}`}
+                          disabled={!!busy}
+                          onPress={() => void decide(true, remember, true)}
+                        />
+                      ),
+                    )}
+                  </View>
+                  <Note>
+                    {t(a.service.always ? "everythingAbout" : "everythingDestroys", {
+                      service: a.service.name,
+                    })}
+                  </Note>
+                </>
+              )}
             </>
           )}
         </>

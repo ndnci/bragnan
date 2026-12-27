@@ -575,6 +575,10 @@ impl Writer<'_> {
                     None => name,
                 }
             }),
+            "media" => {
+                let text = some(data, "text").map(|t| format!("{}\n\n", self.filled(t, &[])));
+                format!("{}<{}>\n", text.unwrap_or_default(), str(data, "url"))
+            }
             "scene" => self.scene(data),
             "sources" => {
                 let list: String = rows(data, "items")

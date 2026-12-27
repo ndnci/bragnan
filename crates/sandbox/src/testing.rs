@@ -249,6 +249,13 @@ pub async fn browser_text_image() -> String {
     image
 }
 
+/// The complete browser's image, made when it is missing: no test counts on another one for it.
+pub async fn browser_full_image() -> String {
+    let image = browser_image();
+    ensure_browser_image(&Docker::new("/var/run/docker.sock"), &image).await;
+    image
+}
+
 /// The same, with the browser of this image, which is there.
 pub async fn controller_with_image(
     memory_mb: i64,
@@ -285,7 +292,7 @@ pub async fn controller_with_browsers(
             .into_iter()
             .map(|(id, i)| (id.to_owned(), there(i)))
             .collect(),
-        recommended: String::new(),
+        recommended: crate::runner::GIVEN.to_owned(),
         memory_bytes: 1536 << 20,
     });
     let gvisor = docker.has_runtime("runsc").await.unwrap();
@@ -356,7 +363,7 @@ pub async fn stand_in(state: crate::images::ImageState) -> StandIn {
         let ready = |which: &str| image(which)["state"] == json!(ImageState::Ready);
         Json(json!({
             "engine": true, "isolation": "gvisor", "free_slots": 2, "network": true, "sites": ["*"],
-            "browser": ready("browser"), "browser_image": image("browser"),
+            "ways_out": true, "browser": ready("browser"), "browser_image": image("browser"),
             "builds": ready("build"), "build_image": image("build"),
             "workshop": ready("workshop"), "workshop_image": image("workshop"),
             "browsers": bragnan_core::browser_engines::all()
@@ -381,6 +388,16 @@ pub async fn stand_in(state: crate::images::ImageState) -> StandIn {
     };
     let app = Router::new()
         .route("/healthz", get(health))
+        // It runs nothing: its programs answer where they are.
+        .route(
+            "/v1/runs",
+            axum::routing::post(|| async {
+                Json(json!({
+                    "outcome": "exited", "exit_code": 0, "stdout": "here", "stderr": "", "stdout_truncated": false,
+                    "stderr_truncated": false, "files": [], "duration_ms": 1, "isolation": "gvisor",
+                }))
+            }),
+        )
         .route("/v1/images/{which}", put(want));
     let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
     let url = format!("http://{}", listener.local_addr().unwrap());
@@ -653,4 +670,125 @@ pub async fn controller_of(engine: &FakeEngine, pace: crate::gate::Pace) -> Sand
         axum::serve(listener, router(c)).await.unwrap();
     });
     SandboxClient::new(&url, Secret::new(TOKEN.into())).unwrap()
+}
+
+/// Another machine (ADR-0209) that runs nothing: over TLS with a certificate of its own, to whoever has its token.
+/// Its programs answer its name.
+pub struct Elsewhere {
+    pub machine: bragnan_core::sandbox_machines::Machine,
+    /// What it answers to what it is asked to start instead of doing it, when it is not 200.
+    refuses: Arc<std::sync::atomic::AtomicU16>,
+    asked: Arc<std::sync::Mutex<Vec<String>>>,
+    serving: tokio::task::JoinHandle<()>,
+}
+
+impl Elsewhere {
+    /// What it was asked for since the last time: `run`, `session`, `message` or an image that is wanted.
+    pub fn asked(&self) -> Vec<String> {
+        std::mem::take(&mut *self.asked.lock().unwrap())
+    }
+
+    /// From now on, what starts something is answered with this status; 200 for a machine that works.
+    pub fn refuse(&self, status: u16) {
+        self.refuses.store(status, std::sync::atomic::Ordering::SeqCst);
+    }
+
+    /// The machine is switched off.
+    pub fn stop(&self) {
+        self.serving.abort();
+    }
+}
+
+/// `state`: of its browser, once it is wanted.
+pub async fn elsewhere(name: &str, state: crate::images::ImageState) -> Elsewhere {
+    use axum::extract::Path;
+    use axum::http::StatusCode;
+    use axum::response::IntoResponse as _;
+    use axum::routing::{get, post, put};
+    use axum::{Json, Router};
+    use serde_json::{Value, json};
+    use std::sync::atomic::{AtomicU16, Ordering};
+
+    let dir = std::env::temp_dir().join(format!("bragnan-machine-{}", uuid::Uuid::new_v4()));
+    let identity = crate::machine::Identity::make(&dir, "127.0.0.1").unwrap();
+    std::fs::remove_dir_all(dir).unwrap();
+    let listener = identity.listen("127.0.0.1:0").await.unwrap();
+    let port = axum::serve::Listener::local_addr(&listener).unwrap().port();
+    let code = identity.code(name, "127.0.0.1", port).unwrap();
+    let machine = bragnan_core::sandbox_machines::Machine::read(code.expose()).unwrap();
+
+    let refuses = Arc::new(AtomicU16::new(200));
+    let asked: Arc<std::sync::Mutex<Vec<String>>> = Arc::default();
+    let start = |what: &'static str, answer: Value| {
+        let (refuses, asked) = (refuses.clone(), asked.clone());
+        move || async move {
+            asked.lock().unwrap().push(what.to_owned());
+            match StatusCode::from_u16(refuses.load(Ordering::SeqCst)).unwrap() {
+                StatusCode::OK => Json(answer).into_response(),
+                // As the controller says it.
+                status => (status, Json(json!({ "error": "refused by the test" }))).into_response(),
+            }
+        }
+    };
+    let ran = json!({
+        "outcome": "exited", "exit_code": 0, "stdout": name, "stderr": "", "stdout_truncated": false,
+        "stderr_truncated": false, "files": [], "duration_ms": 1, "isolation": "gvisor",
+    });
+    let health = json!({
+        "engine": true, "ways_out": true, "isolation": "gvisor", "free_slots": 2, "network": true, "sites": ["*"],
+        "browser": true, "browser_image": { "state": state }, "browsers": { "full": { "state": state } },
+        "recommended_browser": "full",
+    });
+    let images = asked.clone();
+    let token = format!("Bearer {}", *identity.token);
+    let app = Router::new()
+        .route("/healthz", get(move || async move { Json(health) }))
+        .route("/v1/runs", post(start("run", ran)))
+        .route(
+            "/v1/sessions",
+            post(start(
+                "session",
+                json!({ "id": "0123456789abcdef0123456789abcdef" }),
+            )),
+        )
+        .route(
+            "/v1/sessions/{id}/messages",
+            post(start(
+                "message",
+                json!({ "reply": { "from": name }, "ended": false, "stderr": "" }),
+            )),
+        )
+        .route(
+            "/v1/images/{which}",
+            put(
+                move |Path(which): Path<String>, Json(body): Json<Value>| async move {
+                    images.lock().unwrap().push(format!("{which} {}", body["on"]));
+                    Json(json!({ "state": state }))
+                },
+            ),
+        )
+        .layer(axum::middleware::from_fn(
+            move |req: axum::extract::Request, next: axum::middleware::Next| {
+                let known = req
+                    .headers()
+                    .get("authorization")
+                    .is_some_and(|h| h == token.as_str());
+                async move {
+                    if known {
+                        next.run(req).await
+                    } else {
+                        (StatusCode::UNAUTHORIZED, Json(json!({ "error": "unauthorized" }))).into_response()
+                    }
+                }
+            },
+        ));
+    let serving = tokio::spawn(async move {
+        axum::serve(listener, app).await.unwrap();
+    });
+    Elsewhere {
+        machine,
+        refuses,
+        asked,
+        serving,
+    }
 }

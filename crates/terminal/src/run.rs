@@ -22,12 +22,38 @@ pub struct Approval {
     pub risk: String,
     pub summary: String,
     pub can_remember: bool,
+    /// The connected service it goes to, and whether everything of it can be allowed for good (ADR-0225).
+    pub service: Option<(String, bool)>,
     /// Asked because of an address that nobody gave: a longer answer is about any address.
     pub address: bool,
     pub site: Option<String>,
+    /// Why it asks beyond its own rule, when that needs care.
+    pub why: Option<String>,
     /// Those asked at the same time share it.
     pub batch: String,
     pub search_missing: bool,
+    /// What a connected service asks, instead of an approval (ADR-0164).
+    pub question: Option<Value>,
+}
+
+/// Why it asks whatever was allowed before (ADR-0195, ADR-0196).
+fn why(a: &Value) -> Option<String> {
+    let detail = text(&a["reason_detail"]);
+    Some(match (a["reason"].as_str()?, detail.as_deref()) {
+        ("secret", Some("private_key")) => "It would send a private key.".into(),
+        ("secret", Some("card")) => "It would send the number of a payment card.".into(),
+        ("secret", _) => "It would send the key of a service.".into(),
+        ("trap", _) => "This request read a text made to steer Bragnan: look closely at what leaves.".into(),
+        ("second_opinion", Some(why)) => {
+            format!("A second look found that it may not be what you asked: {why}")
+        }
+        ("second_opinion", None) => "Nothing could check that this is what you asked.".into(),
+        ("own_check", Some(why)) => format!("A check asks you: {why}"),
+        ("own_check_failed", Some(name)) => {
+            format!("The check “{name}” did not work, so you decide.")
+        }
+        _ => return None,
+    })
 }
 
 impl Approval {
@@ -43,10 +69,13 @@ impl Approval {
             risk: text(&a["risk"]).unwrap_or_else(|| "sensitive".into()),
             summary: text(&a["summary"]).unwrap_or_default(),
             can_remember: a["can_remember"] == true,
+            service: text(&a["service"]["name"]).map(|name| (name, a["service"]["always"] == true)),
             address: a["reason"] == "unknown_address",
             site: text(&a["site"]),
+            why: why(a),
             batch: text(&a["batch_id"]).unwrap_or_else(|| id.clone()),
             search_missing: a["search_missing"] == true,
+            question: a.get("question").filter(|q| q.is_object()).cloned(),
             id,
         }
     }
@@ -113,10 +142,14 @@ pub struct Run {
     pub unseen: Option<String>,
     /// The limit it waits at, with what it found.
     pub limit: Option<String>,
+    /// It lets an urgent request go first (ADR-0172), and goes on by itself.
+    gives_way: bool,
     steps: Vec<(String, String)>,
     pub approvals: Vec<Approval>,
     /// The settings it proposed to change (ADR-0140).
     pub proposals: Vec<String>,
+    /// The results a connected server shows in a screen of its own (ADR-0165).
+    pub screens: Vec<String>,
     /// Where it was filed by itself, or could be.
     pub filed: Option<Filed>,
 }
@@ -189,6 +222,12 @@ impl Run {
                 {
                     self.proposals.push(id);
                 }
+                if p["subject"]["kind"] == "mcp_screen"
+                    && let Some(id) = text(&p["subject"]["id"])
+                    && !self.screens.contains(&id)
+                {
+                    self.screens.push(id);
+                }
                 match (step, p["status"].as_str()) {
                     (Some((_, title)), Some("succeeded" | "failed")) => News::Ended {
                         title: title.clone(),
@@ -243,6 +282,27 @@ impl Run {
                 if self.status != "paused" {
                     self.limit = None;
                 }
+                let gave_way = std::mem::replace(
+                    &mut self.gives_way,
+                    p["gives_way_to"].is_object() || p["waits_for"].is_object(),
+                );
+                if self.gives_way {
+                    // It goes on by itself: it is followed all the same.
+                    if gave_way {
+                        return News::Nothing;
+                    }
+                    if let Some(other) = text(&p["waits_for"]["request"]) {
+                        return News::Waits(format!(
+                            "It waits for the result of another request ({}), and goes on by itself then.",
+                            short(&other, 80)
+                        ));
+                    }
+                    let first = text(&p["gives_way_to"]["request"]).unwrap_or_default();
+                    return News::Waits(format!(
+                        "It lets an urgent request go first ({}), and goes on by itself after it.",
+                        short(&first, 80)
+                    ));
+                }
                 if self.over() || self.status == "paused" {
                     News::Stop
                 } else {
@@ -272,11 +332,11 @@ pub fn whole_blocks(text: &str) -> usize {
 
 /// The answer, printed block by block.
 #[derive(Default)]
-struct Printed(String);
+pub struct Printed(String);
 
 impl Printed {
     /// What of `text` is not printed yet; all of it when what was printed changed since.
-    fn rest<'a>(&mut self, text: &'a str, done: bool) -> (&'a str, bool) {
+    pub fn rest<'a>(&mut self, text: &'a str, done: bool) -> (&'a str, bool) {
         let upto = if done { text.len() } else { whole_blocks(text) };
         let (from, again) = if text.starts_with(&self.0) {
             (self.0.len(), false)
@@ -294,13 +354,13 @@ impl Printed {
 }
 
 /// What comes before the first view that reads an API: it has its data once the answer is whole.
-fn before_live(text: &str) -> &str {
+pub fn before_live(text: &str) -> &str {
     live::all(text).first().map_or(text, |l| &text[..l.range.start])
 }
 
 /// What the live views of an answer show now (ADR-0138), each asked once. One the person has to allow, or
 /// whose API does not answer, is left for the app, which says why.
-async fn readings(client: &mut Client, id: &str, text: &str) -> Vec<(live::Live, Value)> {
+pub async fn readings(client: &mut Client, id: &str, text: &str) -> Vec<(live::Live, Value)> {
     let mut read = Vec::new();
     for view in live::all(text) {
         let asked = json!({ "name": view.name, "body": view.body.to_string(), "why": "opened" });
@@ -426,6 +486,11 @@ pub async fn follow(client: &mut Client, id: &str, look: &Look<'_>) -> Result<(R
                 eprintln!("{}", look.ink.warning("This request was cancelled."));
             }
             if !look.quiet {
+                if !run.screens.is_empty() {
+                    let said =
+                        format!("There is a screen to see with this answer: {site}/requests/{id}/answer");
+                    eprintln!("{}", look.ink.quiet(&said));
+                }
                 crate::proposals::offer(client, &run.proposals, look.ink).await?;
             }
             let end = if run.status == "succeeded" {
@@ -436,7 +501,7 @@ pub async fn follow(client: &mut Client, id: &str, look: &Look<'_>) -> Result<(R
             return Ok((run, end));
         }
         // The events tell all that happened since the start: what they ask may be answered since.
-        if run.status == "paused" {
+        if run.status == "paused" && !run.gives_way {
             let now = client.get(&format!("/api/v1/runs/{id}")).await?;
             if now["status"] != "paused" {
                 continue;
@@ -479,6 +544,8 @@ pub fn listed(waiting: &Value, run: Option<&str>) -> Vec<Approval> {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Said {
     Allow(&'static str),
+    /// The same for everything of the connected service.
+    AllowService(&'static str),
     Refuse,
     OneByOne,
 }
@@ -507,6 +574,26 @@ pub fn ways(asked: &[Approval]) -> Vec<(char, String, Said)> {
         ));
         ways.push(('h', format!("allow {what} for an hour"), Said::Allow("hour")));
         ways.push(('a', format!("always allow {what}"), Said::Allow("always")));
+        if let Some((name, always)) = &first.service {
+            let all = format!("everything with “{}”", short(&clean(name), 60));
+            ways.push((
+                'e',
+                format!("allow {all} until this request ends"),
+                Said::AllowService("request"),
+            ));
+            ways.push((
+                'f',
+                format!("allow {all} for an hour"),
+                Said::AllowService("hour"),
+            ));
+            if *always {
+                ways.push((
+                    'g',
+                    format!("always allow {all}, except what it says destroys something"),
+                    Said::AllowService("always"),
+                ));
+            }
+        }
     }
     if several {
         ways.push(('o', "answer one by one".to_owned(), Said::OneByOne));
@@ -531,6 +618,7 @@ pub async fn decide_all(client: &mut Client, mut waiting: Vec<Approval>, ink: In
                         None => return Ok(false),
                         // It covers the others too.
                         Some(Said::Allow(how)) if how != "once" => break,
+                        Some(Said::AllowService(_)) => break,
                         Some(_) => {}
                     }
                 }
@@ -543,7 +631,7 @@ pub async fn decide_all(client: &mut Client, mut waiting: Vec<Approval>, ink: In
 }
 
 /// What it is about, without the name of the action, which is above it already.
-fn what(a: &Approval) -> &str {
+pub fn what(a: &Approval) -> &str {
     match a.summary.strip_prefix(a.title.as_str()) {
         Some("") => "",
         Some(rest) => rest.strip_prefix(':').map_or(a.summary.as_str(), str::trim),
@@ -556,6 +644,9 @@ async fn decide(client: &mut Client, asked: &[Approval], ink: Ink) -> Result<Opt
     let Some(first) = asked.first() else {
         return Ok(Some(Said::Refuse));
     };
+    if let Some(question) = &first.question {
+        return reply(client, first, question, ink).await;
+    }
     let title = short(&first.title, 120);
     let title = match asked.len() {
         1 => title,
@@ -565,6 +656,11 @@ async fn decide(client: &mut Client, asked: &[Approval], ink: Ink) -> Result<Opt
     for a in asked {
         for line in clean(what(a)).lines() {
             eprintln!("  {line}");
+        }
+    }
+    if let Some(why) = &first.why {
+        for line in clean(why).lines() {
+            eprintln!("  {}", ink.warning(line));
         }
     }
     if first.risk == "critical" {
@@ -596,22 +692,183 @@ async fn decide(client: &mut Client, asked: &[Approval], ink: Ink) -> Result<Opt
         let body = match said {
             Said::OneByOne => return Ok(Some(Said::OneByOne)),
             Said::Allow(how) => json!({ "approve": true, "remember": how, "all": asked.len() > 1 }),
+            Said::AllowService(how) => {
+                json!({ "approve": true, "remember": how, "service": true, "all": asked.len() > 1 })
+            }
             Said::Refuse => json!({ "approve": false, "all": asked.len() > 1 }),
         };
-        let path = format!("/api/v1/approvals/{}/decide", part(&first.id));
-        return match client.call(Method::POST, &path, Some(&body)).await {
-            Ok(_) => Ok(Some(*said)),
-            // Answered in the app meanwhile, or out of time: the request says what came of it.
-            Err(e)
-                if e.downcast_ref::<bragnan_paired::http::Refused>()
-                    .is_some_and(|r| r.status == 409) =>
-            {
-                eprintln!("  It was already answered elsewhere.");
-                Ok(Some(*said))
+        return settle(client, &first.id, &body).await.map(|()| Some(*said));
+    }
+}
+
+/// Sends an answer.
+async fn settle(client: &mut Client, id: &str, body: &Value) -> Result<()> {
+    let path = format!("/api/v1/approvals/{}/decide", part(id));
+    match client.call(Method::POST, &path, Some(body)).await {
+        Ok(_) => Ok(()),
+        // Answered in the app meanwhile, or out of time: the request says what came of it.
+        Err(e)
+            if e.downcast_ref::<bragnan_paired::http::Refused>()
+                .is_some_and(|r| r.status == 409) =>
+        {
+            eprintln!("  It was already answered elsewhere.");
+            Ok(())
+        }
+        Err(e) => Err(e),
+    }
+}
+
+/// Only the phone can answer what the assistant asks of it (ADR-0171): from here, the person says that it will not, or
+/// that it did. What still waits after that is asked again.
+async fn on_phone(client: &mut Client, a: &Approval, why: &str, ink: Ink) -> Result<Option<Said>> {
+    eprintln!(
+        "\n{} {}",
+        ink.warning("?"),
+        ink.bold("Your assistant asks your phone")
+    );
+    for line in why.lines() {
+        eprintln!("  {line}");
+    }
+    eprintln!(
+        "  Open the Bragnan app on your phone: it asks you there, and sends nothing before you say so."
+    );
+    loop {
+        eprintln!(
+            "  [Enter] once your phone has answered\n  [n] do not answer: the request goes on without it"
+        );
+        match ask::line("> ")?.as_deref() {
+            Some("n" | "N") => {
+                let body = json!({ "approve": false });
+                return settle(client, &a.id, &body).await.map(|()| Some(Said::Refuse));
             }
-            Err(e) => Err(e),
+            Some("") => return Ok(Some(Said::Allow("once"))),
+            Some(_) => {}
+            None => return Ok(None),
+        }
+    }
+}
+
+/// One line per field of what a service asks. `None` when nobody answered.
+async fn reply(client: &mut Client, a: &Approval, question: &Value, ink: Ink) -> Result<Option<Said>> {
+    let words = |v: &Value| clean(v.as_str().unwrap_or_default());
+    if question["phone"].is_object() {
+        return on_phone(client, a, &words(&question["phone"]["why"]), ink).await;
+    }
+    eprintln!(
+        "\n{} {}",
+        ink.warning("?"),
+        ink.bold(&format!("{} asks you something", words(&question["server"])))
+    );
+    eprintln!("  Your answer is sent to this service: never write a password or a key.");
+    let mut given = serde_json::Map::new();
+    for q in question["questions"].as_array().into_iter().flatten() {
+        for line in words(&q["message"]).lines() {
+            eprintln!("  {line}");
+        }
+        if q["url"].is_string() {
+            eprintln!(
+                "  Open this page, do what it asks, then come back:\n  {}",
+                words(&q["url"])
+            );
+        }
+        let mut fields = serde_json::Map::new();
+        for f in q["fields"].as_array().into_iter().flatten() {
+            let said = loop {
+                eprintln!("  {}", asked_of(f));
+                let Some(line) = ask::line("> ")? else {
+                    return Ok(None);
+                };
+                match value_of(f, &line) {
+                    Ok(v) => break v,
+                    Err(why) => eprintln!("  {}", ink.warning(why)),
+                }
+            };
+            if let (Some(name), Some(v)) = (f["name"].as_str(), said) {
+                fields.insert(name.to_owned(), v);
+            }
+        }
+        if let Some(key) = q["key"].as_str() {
+            given.insert(key.to_owned(), Value::Object(fields));
+        }
+    }
+    loop {
+        eprintln!("  [y] send it\n  [n] do not answer: the action stops");
+        let (body, said) = match ask::line("> ")?.as_deref() {
+            Some("y" | "Y") => (json!({ "approve": true, "reply": given }), Said::Allow("once")),
+            Some("n" | "N") => (json!({ "approve": false }), Said::Refuse),
+            Some(_) => continue,
+            None => return Ok(None),
+        };
+        return settle(client, &a.id, &body).await.map(|()| Some(said));
+    }
+}
+
+/// A field in one line: its name, how it is written, what can be picked, and what is taken by itself.
+fn asked_of(f: &Value) -> String {
+    let words = |v: &Value| clean(v.as_str().unwrap_or_default());
+    let mut line = words(&f["title"]);
+    let about = words(&f["description"]);
+    if !about.is_empty() {
+        line += &format!(" — {about}");
+    }
+    let choices: Vec<String> = f["choices"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .enumerate()
+        .map(|(i, c)| format!("{}) {}", i + 1, words(&c["title"])))
+        .collect();
+    let how = match f["kind"].as_str().unwrap_or_default() {
+        "date" => "YYYY-MM-DD".to_owned(),
+        "date_time" => "YYYY-MM-DDTHH:MM:SSZ".to_owned(),
+        "switch" => "y or n".to_owned(),
+        "choice" => choices.join("  "),
+        "choices" => format!("{}  (several: 1,2)", choices.join("  ")),
+        _ => String::new(),
+    };
+    if !how.is_empty() {
+        line += &format!(" [{how}]");
+    }
+    match &f["default"] {
+        Value::Null if f["required"] != true => line + " (optional)",
+        Value::Null => line,
+        Value::String(s) => format!("{line} (by default: {})", clean(s)),
+        other => format!("{line} (by default: {})", clean(&other.to_string())),
+    }
+}
+
+/// What was typed, as the service expects it. Nothing: what it proposes, or nothing at all.
+fn value_of(f: &Value, line: &str) -> Result<Option<Value>, &'static str> {
+    let line = line.trim();
+    if line.is_empty() {
+        return match &f["default"] {
+            Value::Null if f["required"] == true => Err("An answer is needed here."),
+            Value::Null => Ok(None),
+            by_default => Ok(Some(by_default.clone())),
         };
     }
+    let picked = |n: &str| {
+        let at = n.trim().parse::<usize>().ok()?.checked_sub(1)?;
+        f["choices"].get(at).map(|c| c["value"].clone())
+    };
+    let unknown = "Give its number.";
+    Ok(Some(match f["kind"].as_str().unwrap_or_default() {
+        "switch" => match line.to_ascii_lowercase().as_str() {
+            "y" | "yes" => json!(true),
+            "n" | "no" => json!(false),
+            _ => return Err("Answer y or n."),
+        },
+        "integer" => json!(line.parse::<i64>().map_err(|_| "A whole number is needed.")?),
+        "number" => json!(line.parse::<f64>().map_err(|_| "A number is needed.")?),
+        "choice" => picked(line).ok_or(unknown)?,
+        "choices" => Value::Array(
+            line.split(',')
+                .map(picked)
+                .collect::<Option<Vec<_>>>()
+                .ok_or(unknown)?,
+        ),
+        _ => json!(line),
+    }))
 }
 
 /// A request that waits: at a limit, or because someone paused it. False when it stays so.
@@ -749,6 +1006,17 @@ mod tests {
         assert!(ways(&run.approvals[1..])[1].1.contains("any address"));
         heard(&mut run, "approval.resolved", json!({ "approval_id": "a" }));
         assert_eq!(run.approvals.len(), 1);
+        // With a connected service: this action, or everything of it.
+        let mut asked = json!({ "approval_id": "c", "title": "Shop: Change", "risk": "critical", "can_remember": true,
+                                "service": { "name": "Shop", "always": true } });
+        heard(&mut run, "approval.requested", asked.clone());
+        // cspell:ignore yrhaefgn yrhaefn
+        assert_eq!(keys(&run.approvals[1..]), "yrhaefgn");
+        assert!(ways(&run.approvals[1..])[4].1.contains("everything with “Shop”"));
+        asked["approval_id"] = json!("d");
+        asked["service"]["always"] = json!(false);
+        heard(&mut run, "approval.requested", asked);
+        assert_eq!(keys(&run.approvals[2..]), "yrhaefn");
     }
 
     #[test]

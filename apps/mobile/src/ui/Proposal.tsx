@@ -8,7 +8,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "use-intl";
 import { ApiError, unwrap, type components } from "@bragnan/sdk";
 import { useApi, useApp } from "@/state";
-import { Button, Card, Field, Label, Note } from "./kit";
+import { Button, Card, Field, Label, Note, Notice } from "./kit";
 import { Text } from "./Text";
 import { useTheme } from "./theme";
 
@@ -148,7 +148,7 @@ export function ProposalCard({ proposal: p }: { proposal: Proposed }) {
           textContentType="password"
         />
       )}
-      {error && <Note tone="danger">{error}</Note>}
+      {error && <Notice tone="danger">{error}</Notice>}
       <View style={styles.row}>
         {((does && !signInAgain) || (step === "done" && !p.mine)) && (
           <Button

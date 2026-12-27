@@ -1,4 +1,4 @@
-/** What the message goes with besides its words: its model, deep research, its budget and its time. */
+/** What the message goes with besides its words: its model, its urgency, deep research, its budget and its time. */
 import { Pressable, StyleSheet, View } from "react-native";
 import { useFormatter, useTranslations } from "use-intl";
 import { formatMoney } from "@bragnan/client/money";
@@ -6,7 +6,7 @@ import { formatMinutes } from "@bragnan/client/requestLimits";
 import { thinkingOff } from "@bragnan/client/thinking";
 import { Icon, type IconName } from "../icons";
 import { useTheme } from "../theme";
-import { useCurrency, useModels, type Change, type Message } from "./message";
+import { asBefore, useCurrency, useModels, useUrgentRule, type Change, type Message } from "./message";
 import type { Pane } from "./More";
 import { Text } from "@/ui/Text";
 
@@ -20,12 +20,15 @@ export function MessageChips({
   onOpen: (pane: Pane) => void;
 }) {
   const t = useTranslations("shared.limits.chip");
+  const te = useTranslations("shared.message");
   const tm = useTranslations("shared.models");
   const tk = useTranslations("shared.thinking");
+  const tu = useTranslations("shared.urgent");
+  const rule = useUrgentRule();
   const format = useFormatter();
   const currency = useCurrency();
   const { choice, active, clear } = useModels(message.model);
-  const { budgetMicros, minutes, research, thinking } = message.options;
+  const { budgetMicros, minutes, research, thinking, urgent } = message.options;
   // The model was changed since, and cannot think as chosen.
   const lost = thinking && thinkingOff(choice, message.model, thinking);
   const amount = budgetMicros !== null && currency ? formatMoney(format, budgetMicros, currency) : null;
@@ -38,7 +41,7 @@ export function MessageChips({
         : time
           ? t("time", { time })
           : null;
-  if (!active && !research && !thinking && !budget) return null;
+  if (!message.edits && !active && !urgent && !research && !thinking && !budget) return null;
   const refused = active?.kind === "kept" ? active.refused : null;
   const about =
     active?.kind === "next"
@@ -48,6 +51,15 @@ export function MessageChips({
         : tm("chip.kept");
   return (
     <View style={styles.chips}>
+      {message.edits && (
+        <Chip
+          icon="pencil"
+          label={te("editing")}
+          name={`${te("editing")}. ${te("editAbout")}`}
+          remove={te("editLeave")}
+          onRemove={() => onChange(asBefore)}
+        />
+      )}
       {active && (
         <Chip
           icon="model"
@@ -59,6 +71,16 @@ export function MessageChips({
           onRemove={() =>
             active.kind === "next" ? onChange((m) => ({ ...m, model: null })) : clear.mutate()
           }
+        />
+      )}
+      {urgent && (
+        <Chip
+          icon="urgent"
+          label={tu("title")}
+          name={`${tu("title")}: ${tu(`hint.${rule ?? "all"}`)}`}
+          remove={tu("remove")}
+          onOpen={() => onOpen("more")}
+          onRemove={() => onChange((m) => ({ ...m, options: { ...m.options, urgent: false } }))}
         />
       )}
       {research && (
@@ -113,7 +135,8 @@ function Chip({
   name: string;
   crossed?: boolean;
   remove: string;
-  onOpen: () => void;
+  /** None when there is nothing to change in it. */
+  onOpen?: () => void;
   onRemove: () => void;
 }) {
   const theme = useTheme();
@@ -121,8 +144,9 @@ function Chip({
   return (
     <View style={[styles.chip, { borderColor: color }]}>
       <Pressable
-        accessibilityRole="button"
+        accessibilityRole={onOpen ? "button" : "text"}
         accessibilityLabel={name}
+        disabled={!onOpen}
         hitSlop={6}
         onPress={onOpen}
         style={styles.open}

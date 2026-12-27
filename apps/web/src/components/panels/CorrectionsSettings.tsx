@@ -14,6 +14,7 @@ import {
 } from "@/lib/api";
 import { CORRECTION_KINDS, useCorrectionsOn, useLearnsFrom, type CorrectionKind } from "@/lib/preferences";
 import { useRelativeTime } from "@/lib/time";
+import { useSure } from "@/lib/useSure";
 import { confirmAction } from "../Confirm";
 import { HabitProposals } from "../HabitProposals";
 import { Card, Empty, ListSkeleton, useNotify } from "./ui";
@@ -132,6 +133,7 @@ function Learned() {
   const t = useTranslations("corrections.learned");
   const { lines: found, loading } = useLines();
   const topics = useForgetCorrections();
+  const sure = useSure();
   const habits = useForgetHabits();
   const notify = useNotify();
   const [all, setAll] = useState(false);
@@ -170,7 +172,11 @@ function Learned() {
               key={line.id}
               line={line}
               busy={busy(line.id)}
-              onForget={() => (line.topic ? topics : habits).mutate(line.id, { onError: notify.error })}
+              onForget={() =>
+                void sure("correction", {}, () =>
+                  (line.topic ? topics : habits).mutate(line.id, { onError: notify.error }),
+                )
+              }
             />
           ))}
         </ul>

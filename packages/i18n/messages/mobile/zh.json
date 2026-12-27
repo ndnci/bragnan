@@ -66,6 +66,7 @@
     "scanAnother": "另一页",
     "scanDone": "完成",
     "scanName": "扫描 {date}",
+    "sharedFailed": "您分享的内容无法打开。",
     "voiceMode": "与 Bragnan 对话",
     "mic": "听写",
     "voicePrivacy": "这部手机的语音识别可能会把您说的话发送给 Apple 或 Google。若想让声音留在自己这里，请在设置中选择您实例的语音。",
@@ -270,6 +271,15 @@
         "way_out": "为 API 选择的出口没有让任何流量通过。请在“上网出口”中检查或关闭它。",
         "address_refused": "此 API 拒绝服务器的地址。换一个出口可能有用：请在“上网出口”中为 API 选择一个。"
       }
+    },
+    "media": {
+      "video": "{name}上的视频",
+      "sound": "在{name}上收听",
+      "link": "在{name}上",
+      "play": "在此播放",
+      "stop": "关闭播放器",
+      "open": "在{name}上打开",
+      "before": "在您按下“{play}”之前，不会向{name}索取任何信息。之后，它会接收您的地址以及此Bragnan的地址。"
     }
   },
   "pick": {
@@ -297,6 +307,21 @@
     "refusedKey": "API 拒绝了此密钥。",
     "notReached": "无法连接。站点会说明原因，并允许您进行更正。"
   },
+  "mcp": {
+    "title": "连接 {name} 的工具？",
+    "address": "地址：{url}",
+    "outside": "您的助手刚刚从外部读取了一些内容，例如网页。在连接之前，请确保这是服务本身的地址。",
+    "token": "访问令牌",
+    "tokenKept": "它会被尝试使用，然后加密保存。助手永远不会看到它。",
+    "connect": "连接",
+    "decline": "拒绝",
+    "onSite": "在网站上打开",
+    "connected": "{name} 已连接",
+    "declined": "此服务器已被拒绝，或之后被移除。",
+    "signIn": "此服务器要求您登录：请在刚刚打开的网站上连接它。",
+    "refusedToken": "服务器拒绝了此令牌。",
+    "notReached": "无法连接。网站说明了原因。"
+  },
   "approval": {
     "title": "允许：{title}？",
     "allow": "允许",
@@ -316,7 +341,10 @@
     "anyAddress": "其他选项适用于任何地址，无论站点如何。",
     "sameAction": "其他选项适用于每次它想要执行此操作时。",
     "oneByOne": "逐一",
-    "denyAll": "拒绝这些"
+    "denyAll": "拒绝这些",
+    "everything": "与 {service} 相关的一切",
+    "everythingAbout": "{service} 的每个操作，即使是那些不可撤销的。“始终”排除了那些声称会销毁某些内容的操作。",
+    "everythingDestroys": "{service} 的每个操作。不是“始终”：该服务声称此操作会销毁某些内容。请单独允许它，如上所述。"
   },
   "inbox": {
     "approvals": "等待您的答复",
@@ -349,6 +377,12 @@
       "silentInfo": "仅保留在此收件箱：此手机、聊天或电子邮件均无通知。",
       "earlier": "提前一小时",
       "later": "推迟一小时"
+    },
+    "again": {
+      "next": "提醒 {when}",
+      "stop": "停止提醒我",
+      "stopped": "不再提醒此事。",
+      "start": "再次提醒我"
     }
   },
   "tasks": {
@@ -515,5 +549,27 @@
     "openSettings": "打开此手机的设置",
     "old": "此手机上用于显示网页的组件版本过旧，无法监听短语。在Android设备上，请通过Play商店更新“Android系统WebView”；在iPhone上，请更新iOS。然后重试。",
     "failed": "监听短语的功能未能启动。请检查此手机是否已连接到您的实例，然后重试。"
+  },
+  "phoneAsks": {
+    "title": "您的助手询问这部手机",
+    "get": {
+      "where": "查找我的位置",
+      "contact": "选择一个联系人",
+      "events": "查看我的日程",
+      "add_event": "打开日历"
+    },
+    "willSend": "这是将要发送的全部内容，一次性发送：",
+    "place": "这部手机的位置，在{meters}米范围内",
+    "noEvents": "这些天没有日程。",
+    "events": "{count, plural, one {# 个事件} other {# 个事件}}",
+    "allDay": "全天",
+    "send": "发送",
+    "decline": "不回答",
+    "sent": "已发送给您的助手。",
+    "declined": "未发送。",
+    "notAllowed": "这部手机不允许Bragnan查看此内容。您可以在其设置中更改。",
+    "openSettings": "打开设置",
+    "failed": "这部手机无法提供。请重试，或选择不回答。",
+    "unavailable": "此版本的应用无法执行此操作。"
   }
 }

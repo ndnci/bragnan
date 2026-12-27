@@ -7,6 +7,7 @@
 
 pub mod archive;
 mod aside;
+pub mod commands;
 pub mod conv;
 pub mod digest;
 pub mod job;
@@ -394,10 +395,11 @@ fn list_files(dir: &Path) -> Vec<String> {
     out
 }
 
-async fn scan_dir(dir: PathBuf) -> Result<Option<Scan>, Error> {
+/// `any`: an assistant that is not known is read too, for its files and its documents.
+async fn scan_dir(dir: PathBuf, any: bool) -> Result<Option<Scan>, Error> {
     tokio::task::spawn_blocking(move || {
         let files = list_files(&dir);
-        let mut found = scan::scan(&dir, &files)?;
+        let mut found = scan::scan(&dir, &files, any)?;
         let left = std::fs::read(dir.join(job::WHOLE)).unwrap_or_default();
         found
             .not_imported
@@ -424,6 +426,26 @@ pub async fn create(
     staged: &Staged,
     file_name: Option<String>,
 ) -> Result<AgentImport, Error> {
+    preview_of(x, scope, staged, file_name, false).await
+}
+
+/// The same for a folder known to be an assistant's, even one that Bragnan has never heard of (ADR-0181).
+pub async fn create_any(
+    x: &Imports,
+    scope: Scope,
+    staged: &Staged,
+    file_name: Option<String>,
+) -> Result<AgentImport, Error> {
+    preview_of(x, scope, staged, file_name, true).await
+}
+
+async fn preview_of(
+    x: &Imports,
+    scope: Scope,
+    staged: &Staged,
+    file_name: Option<String>,
+    any: bool,
+) -> Result<AgentImport, Error> {
     {
         let mut tx = x.db.scoped(scope).await?;
         sweep(x, &mut tx).await?;
@@ -439,7 +461,7 @@ pub async fn create(
         staged.discard().await;
     }
     job::mark_whole(&dir, &unpacked??.left).await?;
-    let Some(found) = scan_dir(dir.clone()).await? else {
+    let Some(found) = scan_dir(dir.clone(), any).await? else {
         staged.discard().await;
         remove_dir(&dir).await;
         return Err(archive::file_error(
@@ -806,6 +828,23 @@ async fn import_memory(
     Ok(())
 }
 
+/// The names a skill may be saved under: its own, then with where it comes from.
+fn names_for(name: &str, platform: Platform) -> Vec<String> {
+    let from = platform.as_str().replace('_', "-");
+    let with = |end: String| {
+        // Letters, digits and hyphens only: a character is a byte.
+        let kept: String = name
+            .chars()
+            .take(crate::skills::MAX_NAME.saturating_sub(end.len() + 1))
+            .collect();
+        format!("{}-{end}", kept.trim_end_matches('-'))
+    };
+    std::iter::once(name.to_owned())
+        .chain(std::iter::once(with(from.clone())))
+        .chain((2..=5).map(|n| with(format!("{from}-{n}"))))
+        .collect()
+}
+
 async fn import_skills(
     j: &Job<'_>,
     found: &Scan,
@@ -828,16 +867,32 @@ async fn import_skills(
             Ok(folder) => {
                 result.name = Some(folder.parsed.draft.name.clone());
                 let origin = format!("import:{}/{}", found.platform.as_str(), k.path);
-                async {
-                    let mut tx = x.db.scoped(scope).await?;
-                    let skill =
-                        crate::skill_files::import(&mut tx, scope, folder.clone(), Some(&origin)).await?;
-                    kept::made(&mut tx, scope, j.id, "skill", skill.id, Some(&k.path)).await?;
-                    tx.commit().await.map_err(db_err)?;
-                    Ok::<_, Error>(skill.id)
+                let mut made = Err(String::new());
+                // The person may already have a skill of this name, one that came with Bragnan for instance.
+                for name in names_for(&folder.parsed.draft.name, found.platform) {
+                    let mut folder = folder.clone();
+                    folder.parsed.draft.name.clone_from(&name);
+                    let tried = async {
+                        let mut tx = x.db.scoped(scope).await?;
+                        let skill = crate::skill_files::import(&mut tx, scope, folder, Some(&origin)).await?;
+                        kept::made(&mut tx, scope, j.id, "skill", skill.id, Some(&k.path)).await?;
+                        tx.commit().await.map_err(db_err)?;
+                        Ok::<_, Error>(skill.id)
+                    }
+                    .await;
+                    let taken = matches!(&tried, Err(e) if e.fields.iter().any(|f| f.field == "name" && f.code == "taken"));
+                    if tried.is_ok() {
+                        result.name = Some(name);
+                    }
+                    made = tried.map_err(|e| match e.fields.first() {
+                        Some(f) => format!("{} ({}: {})", e.message, f.field, f.code),
+                        None => e.message,
+                    });
+                    if !taken {
+                        break;
+                    }
                 }
-                .await
-                .map_err(|e| e.message)
+                made
             }
             Err(e) => Err(e.clone()),
         };

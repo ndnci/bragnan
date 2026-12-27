@@ -2,12 +2,16 @@
 //! administrator (`BRAGNAN_SANDBOX_URL`), usually on the internal network, so it may be private;
 //! the request still goes through the egress guard (no cloud metadata, no redirects).
 
-use std::time::Duration;
+use std::future::Future;
+use std::sync::{Arc, Mutex, PoisonError};
+use std::time::{Duration, Instant};
 
 use bragnan_core::blocks::{Blocked, Kind};
 use bragnan_core::browser_engines;
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_core::redact::Secret;
+use bragnan_core::sandbox_machines::Machine;
+use bragnan_net::way_out::Written;
 use bragnan_net::{Policy, Url, reqwest};
 use serde_json::Value;
 use uuid::Uuid;
@@ -15,20 +19,34 @@ use uuid::Uuid;
 use crate::server::WAIT_HEADER;
 use crate::session::{CAMOUFLAGE, MAX_WAIT, MessageReply, MessageRequest, SessionRequest};
 use crate::workshop::{OpenRequest, Usage};
-use crate::{MAX_TIMEOUT, RunRequest, RunResult, waiting};
+use crate::{Language, MAX_TIMEOUT, RunRequest, RunResult, waiting};
 
 /// Opening a workshop another way first waits for the command in progress there.
 const WORKSHOP_WAIT: Duration = Duration::from_secs(420);
 /// The same, then an archive of a whole home.
 const KEEP_WAIT: Duration = Duration::from_secs(1000);
 
+/// How long what a machine said of itself is believed when choosing where a program goes.
+const FRESH: Duration = Duration::from_secs(10);
+/// One that did not answer is not asked again for this long: a program does not wait for it each time.
+const SILENT: Duration = Duration::from_secs(60);
+
+/// What a machine last said of itself, shared by the clones of its client.
+type Heard = Arc<Mutex<Option<(Instant, Option<Health>)>>>;
+
 #[derive(Clone)]
 pub struct SandboxClient {
     url: Url,
     token: Secret<String>,
+    /// The machine it is on, when it is not this server (ADR-0209).
+    machine: Option<Arc<Machine>>,
+    /// Other machines, which take programs and browsers before this one does.
+    others: Arc<Vec<SandboxClient>>,
+    heard: Heard,
     internet: bool,
     browser: bool,
     engine: String,
+    helpers: String,
     own: Option<Secret<String>>,
     camouflage: bool,
     builds: bool,
@@ -135,6 +153,13 @@ impl Image {
     }
 }
 
+/// The length of the ID a controller gives a session, and of the mark of a machine before it.
+const ID: usize = 32;
+const MARK: usize = 8;
+
+const NOT_FROM_THERE: &str = "This instance runs programs on another machine, which cannot use a tunnel of this server: \
+     choose another way out, or none.";
+
 /// The choice `own` without its address (ADR-0154).
 const NO_ADDRESS: &str = "This instance uses a browser of its own, and its address is missing: an administrator gives it in \
      Administration, Instance, Code sandbox.";
@@ -179,17 +204,28 @@ impl SandboxClient {
     /// The client of the configured controller, if any (an invalid address is logged).
     pub fn from_config(cfg: &bragnan_core::config::Config) -> Option<Self> {
         let sb = cfg.sandbox.as_ref()?;
-        match Self::new(&sb.url, sb.token.clone()) {
-            Ok(c) => Some(
-                c.with_internet(sb.internet)
-                    .with_browser(sb.browser)
-                    .with_engine(&sb.browser_engine)
-                    .with_own_browser(sb.own_browser.clone())
-                    .with_camouflage(sb.browser_camouflage)
-                    .with_builds(sb.app_builds)
-                    .with_workshop(sb.workshop)
-                    .with_limits(sb.limits.clone()),
-            ),
+        let as_set = |c: Self| {
+            c.with_internet(sb.internet)
+                .with_browser(sb.browser)
+                .with_engine(&sb.browser_engine)
+                .with_helpers(&sb.helpers_browser)
+                .with_own_browser(sb.own_browser.clone())
+                .with_camouflage(sb.browser_camouflage)
+                .with_builds(sb.app_builds)
+                .with_workshop(sb.workshop)
+                .with_limits(sb.limits.clone())
+        };
+        let mut machines = sb.machines.iter();
+        let first = if sb.elsewhere {
+            Self::on(machines.next()?)
+        } else {
+            Self::new(&sb.url, sb.token.clone())
+        };
+        match first {
+            Ok(c) => {
+                let others = machines.filter_map(|m| Self::on(m).ok()).map(as_set).collect();
+                Some(as_set(c).with_others(others))
+            }
             Err(e) => {
                 tracing::error!(error = %e.message, "code sandbox unavailable");
                 None
@@ -203,15 +239,42 @@ impl SandboxClient {
         Ok(SandboxClient {
             url,
             token,
+            machine: None,
+            others: Arc::default(),
+            heard: Heard::default(),
             internet: false,
             browser: false,
             engine: browser_engines::AUTO.to_owned(),
+            helpers: browser_engines::SAME.to_owned(),
             own: None,
             camouflage: false,
             builds: false,
             workshop: false,
             limits: crate::limits::Values::new(),
         })
+    }
+
+    /// The client of another machine (ADR-0209).
+    pub fn on(machine: &Machine) -> Result<Self, Error> {
+        let mut c = Self::new(&machine.url, machine.token.clone())?;
+        c.machine = Some(Arc::new(machine.clone()));
+        Ok(c)
+    }
+
+    #[must_use]
+    pub fn with_others(mut self, others: Vec<SandboxClient>) -> Self {
+        self.others = Arc::new(others);
+        self
+    }
+
+    /// The machine it is on; `None`: this server.
+    pub fn machine(&self) -> Option<&Machine> {
+        self.machine.as_deref()
+    }
+
+    /// The machines that take programs and browsers before this one.
+    pub fn others(&self) -> &[SandboxClient] {
+        &self.others
     }
 
     /// Whether the app writing tools are offered (ADR-0032).
@@ -253,6 +316,41 @@ impl SandboxClient {
 
     pub fn engine(&self) -> &str {
         &self.engine
+    }
+
+    /// Which browser the helpers of a request open (ADR-0161): one of [`browser_engines::FOR_HELPERS`].
+    #[must_use]
+    pub fn with_helpers(mut self, choice: &str) -> Self {
+        choice.clone_into(&mut self.helpers);
+        self
+    }
+
+    /// The browser helpers have of their own, there or not yet; `None`: that of their request. Somebody's own browser
+    /// is everybody's: what leaves by its network does not leave by the server's for a helper.
+    pub fn engine_of_helpers(&self, health: &Health) -> Option<&'static browser_engines::Engine> {
+        if self.browses_elsewhere() || self.helpers == browser_engines::SAME || health.browsers.is_empty() {
+            return None;
+        }
+        browser_engines::get(&self.helpers).filter(|e| {
+            health
+                .engine(&self.engine)
+                .is_none_or(|of_request| of_request.id != e.id)
+        })
+    }
+
+    /// The one a helper opens now. Until its image is on the server, that of its request: a helper is not left
+    /// without a browser.
+    pub async fn browser_of_helper(&self) -> Option<&'static browser_engines::Engine> {
+        if self.browses_elsewhere() || self.helpers == browser_engines::SAME {
+            return None;
+        }
+        let health = self.health().await.ok()?;
+        self.engine_of_helpers(&health).filter(|e| {
+            health
+                .browsers
+                .get(&e.id)
+                .is_some_and(|i| i.state == crate::images::ImageState::Ready)
+        })
     }
 
     /// Where somebody's own browser is, for the choice [`browser_engines::OWN`] (ADR-0154).
@@ -302,7 +400,7 @@ impl SandboxClient {
 
     /// Refuses a way out that the controller would not take: one of before ADR-0137 reads the request without
     /// it, and everything would go directly.
-    async fn knows(&self, out: Option<&bragnan_net::way_out::Written>) -> Result<(), Error> {
+    async fn knows(&self, out: Option<&Written>) -> Result<(), Error> {
         if out.is_none() || self.health().await?.ways_out {
             return Ok(());
         }
@@ -312,13 +410,83 @@ impl SandboxClient {
         ))
     }
 
+    /// What the machine said of itself a moment ago, or says now. `None`: it does not answer.
+    async fn lately(&self) -> Option<Health> {
+        let heard = self.heard.lock().unwrap_or_else(PoisonError::into_inner).clone();
+        if let Some((when, health)) = heard {
+            let believed = if health.is_some() { FRESH } else { SILENT };
+            if when.elapsed() < believed {
+                return health;
+            }
+        }
+        self.health().await.ok()
+    }
+
+    fn note(&self, health: Option<Health>) {
+        *self.heard.lock().unwrap_or_else(PoisonError::into_inner) = Some((Instant::now(), health));
+    }
+
+    /// Asks the other machines first, those that can do it, then this one: they are there to spare it. Only what
+    /// did not start is asked elsewhere: a program never runs twice.
+    async fn anywhere<T, F>(
+        &self,
+        by: Option<&Written>,
+        can: impl Fn(&SandboxClient, &Health) -> bool,
+        ask: impl Fn(SandboxClient) -> F,
+    ) -> Result<T, Error>
+    where
+        F: Future<Output = Result<T, Failed>>,
+    {
+        let inside = by.is_some_and(Written::internal);
+        // The tunnels of the instance are on its own network: no other machine reaches them.
+        for m in self.others.iter().filter(|_| !inside) {
+            let Some(health) = m.lately().await else {
+                continue;
+            };
+            let works = health.engine && health.off.is_none() && health.starts != Some(false);
+            if !works || !can(m, &health) {
+                continue;
+            }
+            match ask(m.clone()).await {
+                Err(f) if f.nothing_started => {
+                    if f.error.kind != ErrorKind::RateLimited {
+                        tracing::warn!(machine = %m.name(), error = %f.error.message, "a sandbox machine did not take it");
+                        m.note(None);
+                    }
+                }
+                answer => return answer.map_err(|f| f.error),
+            }
+        }
+        if inside && self.machine.is_some() {
+            return Err(Error::new(ErrorKind::Validation, NOT_FROM_THERE));
+        }
+        ask(self.clone()).await.map_err(|f| f.error)
+    }
+
+    fn name(&self) -> &str {
+        self.machine.as_ref().map_or("this server", |m| &m.name)
+    }
+
     /// Runs a program; the error message is safe to show.
     pub async fn run(&self, req: &RunRequest) -> Result<RunResult, Error> {
         self.knows(req.out.as_ref()).await?;
-        waiting::for_a_place(|| self.run_now(req)).await
+        let can = |_: &SandboxClient, h: &Health| {
+            (h.builds || req.language != Language::App)
+                && (h.network || !req.network)
+                && (h.ways_out || req.out.is_none())
+        };
+        waiting::for_a_place(|| self.anywhere(req.out.as_ref(), can, |m| async move { m.run_now(req).await }))
+            .await
     }
 
-    async fn run_now(&self, req: &RunRequest) -> Result<RunResult, Error> {
+    async fn http(&self, url: &Url, timeout: Duration) -> Result<reqwest::Client, Error> {
+        let certificate = self.machine.as_ref().map(|m| m.certificate.as_slice());
+        bragnan_net::client_believing(url, Policy::AllowPrivate, timeout, certificate)
+            .await
+            .map_err(|_| Self::unavailable())
+    }
+
+    async fn run_now(&self, req: &RunRequest) -> Result<RunResult, Failed> {
         let url = self.endpoint("v1/runs")?;
         // The run's own limit, the queue and the container's start and stop.
         let limit = u64::from(
@@ -326,18 +494,15 @@ impl SandboxClient {
                 .unwrap_or(crate::DEFAULT_TIMEOUT)
                 .min(MAX_TIMEOUT),
         );
-        let client = bragnan_net::client_for(&url, Policy::AllowPrivate, Duration::from_secs(limit + 90))
-            .await
-            .map_err(|_| Self::unavailable())?;
-        let res = client
+        let client = self.http(&url, Duration::from_secs(limit + 90)).await?;
+        let sent = client
             .post(url)
             .bearer_auth(self.token.expose())
             .header(WAIT_HEADER, waiting::PATIENCE.as_secs())
             .json(req)
             .send()
-            .await
-            .map_err(|_| Self::unavailable())?;
-        answer(res).await
+            .await;
+        answered(sent).await
     }
 
     /// Calls the controller with a JSON body (or none, for a removal).
@@ -348,10 +513,20 @@ impl SandboxClient {
         body: Option<&impl serde::Serialize>,
         timeout: Duration,
     ) -> Result<T, Error> {
-        let url = self.endpoint(path)?;
-        let client = bragnan_net::client_for(&url, Policy::AllowPrivate, timeout)
+        self.try_to_send(method, path, body, timeout)
             .await
-            .map_err(|_| Self::unavailable())?;
+            .map_err(|f| f.error)
+    }
+
+    async fn try_to_send<T: serde::de::DeserializeOwned>(
+        &self,
+        method: reqwest::Method,
+        path: &str,
+        body: Option<&impl serde::Serialize>,
+        timeout: Duration,
+    ) -> Result<T, Failed> {
+        let url = self.endpoint(path)?;
+        let client = self.http(&url, timeout).await?;
         let mut req = client
             .request(method, url)
             .bearer_auth(self.token.expose())
@@ -359,8 +534,7 @@ impl SandboxClient {
         if let Some(b) = body {
             req = req.json(b);
         }
-        let res = req.send().await.map_err(|_| Self::unavailable())?;
-        answer(res).await
+        answered(req.send().await).await
     }
 
     /// Asks the controller to pull an image (`on`, in the background) or to remove it. The workshops
@@ -578,12 +752,29 @@ impl SandboxClient {
         .await
     }
 
+    /// What the machine says of itself now. `Unauthenticated`: it answers, and does not take the token.
     pub async fn health(&self) -> Result<Health, Error> {
+        let health = self.ask_health().await;
+        self.note(health.as_ref().ok().cloned());
+        health
+    }
+
+    async fn ask_health(&self) -> Result<Health, Error> {
         let url = self.endpoint("healthz")?;
-        let client = bragnan_net::client_for(&url, Policy::AllowPrivate, Duration::from_secs(5))
+        let client = self.http(&url, Duration::from_secs(5)).await?;
+        let res = client
+            .get(url)
+            // Another machine says nothing to strangers.
+            .bearer_auth(self.token.expose())
+            .send()
             .await
             .map_err(|_| Self::unavailable())?;
-        let res = client.get(url).send().await.map_err(|_| Self::unavailable())?;
+        if res.status() == reqwest::StatusCode::UNAUTHORIZED {
+            return Err(Error::new(
+                ErrorKind::Unauthenticated,
+                "The sandbox does not take this token.",
+            ));
+        }
         let mut health: Health = res.json().await.map_err(|_| Self::unavailable())?;
         // The browser is the one chosen, wherever its state is read.
         let chosen = health
@@ -633,23 +824,96 @@ impl SandboxClient {
         };
         // The queue, the network and the container's start.
         let longest = Duration::from_secs(90);
-        let v: Value =
-            waiting::for_a_place(|| self.send(reqwest::Method::POST, "v1/sessions", Some(req), longest))
-                .await?;
-        let id = v["id"].as_str().unwrap_or_default();
-        self.session(id).ok_or_else(Self::unavailable)
+        let can = |m: &SandboxClient, h: &Health| {
+            (h.network || !req.network)
+                && (h.ways_out || req.out.is_none())
+                && (!req.browser || m.has_the_browser(h, req.engine.as_deref()))
+        };
+        waiting::for_a_place(|| {
+            self.anywhere(req.out.as_ref(), can, |m| async move {
+                let v: Value = m
+                    .try_to_send(reqwest::Method::POST, "v1/sessions", Some(req), longest)
+                    .await?;
+                let id = v["id"].as_str().unwrap_or_default().to_owned();
+                m.session(&m.marked(id))
+                    .ok_or_else(|| Failed::from(Self::unavailable()))
+            })
+        })
+        .await
+    }
+
+    /// Whether a browser is on that machine now. One that has another version's browsers is not chosen.
+    fn has_the_browser(&self, health: &Health, engine: Option<&str>) -> bool {
+        health
+            .engine(engine.unwrap_or(&self.engine))
+            .and_then(|e| health.browsers.get(&e.id))
+            .is_some_and(|i| i.state == crate::images::ImageState::Ready)
+    }
+
+    /// The ID of a session, with the machine it is on when that is one of [`SandboxClient::others`]: what is kept
+    /// of a session is this ID alone.
+    fn marked(&self, id: String) -> String {
+        match &self.machine {
+            Some(m) if id.len() == ID => format!("{}{id}", m.mark()),
+            _ => id,
+        }
     }
 
     /// A session started earlier (by this process or another), by its controller ID; `None` when
     /// the ID is not one the controller gives. Whether it still runs shows on the first exchange.
     pub fn session(&self, id: &str) -> Option<SandboxSession> {
-        (!id.is_empty() && id.len() <= 64 && id.bytes().all(|b| matches!(b, b'0'..=b'9' | b'a'..=b'f'))).then(
-            || SandboxSession {
-                client: self.clone(),
-                id: id.to_owned(),
-            },
-        )
+        if id.is_empty() || id.len() > 64 || !id.bytes().all(|b| matches!(b, b'0'..=b'9' | b'a'..=b'f')) {
+            return None;
+        }
+        let (client, there) = match id.split_at_checked(MARK) {
+            Some((mark, there)) if there.len() == ID => {
+                let known = |m: &&SandboxClient| m.machine.as_ref().is_some_and(|m| m.mark() == mark);
+                // A machine that is not there any more took its sessions with it.
+                (
+                    std::iter::once(self).chain(self.others.iter()).find(known)?,
+                    there,
+                )
+            }
+            _ => (self, id),
+        };
+        Some(SandboxSession {
+            client: client.clone(),
+            there: there.to_owned(),
+            id: id.to_owned(),
+        })
     }
+}
+
+/// Why something was not done, and whether it is sure that nothing started there.
+struct Failed {
+    error: Error,
+    nothing_started: bool,
+}
+
+impl From<Error> for Failed {
+    /// Before anything was sent.
+    fn from(error: Error) -> Self {
+        Self {
+            error,
+            nothing_started: true,
+        }
+    }
+}
+
+/// What came back of a request. One cut in the middle may have started what it asked for.
+async fn answered<T: serde::de::DeserializeOwned>(
+    sent: Result<reqwest::Response, reqwest::Error>,
+) -> Result<T, Failed> {
+    let res = sent.map_err(|e| Failed {
+        nothing_started: e.is_connect(),
+        error: SandboxClient::unavailable(),
+    })?;
+    // No place, no engine, or not ours.
+    let nothing_started = matches!(res.status().as_u16(), 401 | 429 | 503);
+    answer(res).await.map_err(|error| Failed {
+        error,
+        nothing_started,
+    })
 }
 
 /// The controller's answer: the value on success, an error that is safe to show otherwise.
@@ -694,6 +958,9 @@ async fn answer<T: serde::de::DeserializeOwned>(res: reqwest::Response) -> Resul
 /// A program running in the sandbox for as long as it is used (see [`crate::session`]).
 pub struct SandboxSession {
     client: SandboxClient,
+    /// Its ID on its machine.
+    there: String,
+    /// The one it is found again with, which also says the machine.
     id: String,
 }
 
@@ -721,7 +988,7 @@ impl SandboxSession {
         self.client
             .send(
                 reqwest::Method::POST,
-                &format!("v1/sessions/{}/messages", self.id),
+                &format!("v1/sessions/{}/messages", self.there),
                 Some(&req),
                 Duration::from_secs(u64::from(secs) + 15),
             )
@@ -734,7 +1001,7 @@ impl SandboxSession {
             .client
             .send(
                 reqwest::Method::DELETE,
-                &format!("v1/sessions/{}", self.id),
+                &format!("v1/sessions/{}", self.there),
                 None::<&Value>,
                 Duration::from_secs(30),
             )

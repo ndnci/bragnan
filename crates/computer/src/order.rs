@@ -9,6 +9,9 @@ use serde::{Deserialize, Serialize};
 use time::{Duration, OffsetDateTime};
 use uuid::Uuid;
 
+use crate::agents;
+use crate::pages::{PageAct, is_site, site_of};
+
 /// The first word of each document: a document the instance signed for something else is never an order.
 pub const PROTOCOL: &str = "bragnan-computer/1";
 
@@ -19,6 +22,10 @@ pub const LASTS: Duration = Duration::minutes(2);
 const LARGEST: usize = 15 * 1024 * 1024;
 /// The longest path of an order, and the longest words of a search.
 const LONGEST: usize = 4096;
+/// The longest piece of work told to a coding agent, in characters: the person reads all of it.
+pub const TASK: usize = 7000;
+/// How long a coding agent works on it, the questions it asks on the way included.
+pub const CODE_TIME: std::time::Duration = std::time::Duration::from_secs(40 * 60);
 /// The most files one order moves or deletes.
 pub const MANY: usize = 200;
 
@@ -84,11 +91,39 @@ pub enum What {
         /// Where it starts.
         folder: PathBuf,
     },
+    /// A piece of work for a coding agent of the person, in a folder (ADR-0213).
+    Code {
+        /// As [`agents::KNOWN`] calls it: the program is the one that was chosen here.
+        agent: String,
+        folder: PathBuf,
+        task: String,
+    },
     /// A picture of the screen, and the words of its front window.
     Look {},
     /// One thing done with the mouse or the keyboard, on what the last look of the same request showed.
     Act {
         act: Act,
+    },
+    /// The tabs of a browser that show an allowed site.
+    Tabs {},
+    /// Opens a page of an allowed site in a new tab, and tells it.
+    Open {
+        address: String,
+    },
+    /// What a page says: its text, and what can be pressed or filled in it.
+    Page {
+        /// The site the tab must still show.
+        site: String,
+        tab: i64,
+        /// Which part of a long text, from 1.
+        #[serde(default)]
+        part: u32,
+    },
+    /// One thing done in a page, on what the last look at it told.
+    Use {
+        site: String,
+        tab: i64,
+        act: PageAct,
     },
 }
 
@@ -301,13 +336,44 @@ pub struct Move {
 impl What {
     /// Whether something on the computer is not the same after it, as far as anyone can tell.
     pub fn changes(&self) -> bool {
-        matches!(self, Self::Act { .. }) || self.paths().iter().any(|(_, write)| *write)
+        // Opening an address tells it to its site, and some addresses do something by themselves.
+        matches!(self, Self::Act { .. } | Self::Use { .. } | Self::Open { .. })
+            || self.paths().iter().any(|(_, write)| *write)
     }
 
     /// Whether an acceptance holds for the rest of its request, for a while ([`crate::rights::HOLDS`]): nobody can
     /// answer the same question ten times for one thing.
     pub fn holds(&self) -> bool {
-        matches!(self, Self::Look {} | Self::Act { .. })
+        matches!(
+            self,
+            Self::Look {} | Self::Act { .. } | Self::Open { .. } | Self::Page { .. } | Self::Use { .. }
+        )
+    }
+
+    /// The site of a page it is about.
+    pub fn site(&self) -> Option<String> {
+        match self {
+            Self::Open { address } => site_of(address),
+            Self::Page { site, .. } | Self::Use { site, .. } => Some(site.clone()),
+            _ => None,
+        }
+    }
+
+    /// How the lines begin whose acceptance is one of `self` too ([`Self::covers`]).
+    pub fn accepted_by(&self) -> Vec<String> {
+        let site = self.site().unwrap_or_default();
+        match self {
+            Self::Look {} => vec![LOOKS.to_owned(), ACTS.to_owned()],
+            Self::Act { .. } => vec![ACTS.to_owned()],
+            Self::Page { .. } => vec![
+                format!("{READS}{site}: "),
+                format!("{OPENS}{site}: "),
+                format!("{USES}{site}: "),
+            ],
+            Self::Open { .. } => vec![format!("{OPENS}{site}: "), format!("{USES}{site}: ")],
+            Self::Use { .. } => vec![format!("{USES}{site}: ")],
+            _ => vec![],
+        }
     }
 
     /// Whether the acceptance of `self` is one of `other` too, when it holds: whoever lets Bragnan use the mouse lets
@@ -316,6 +382,12 @@ impl What {
         match other {
             Self::Look {} => self.holds(),
             Self::Act { .. } => matches!(self, Self::Act { .. }),
+            // For that site only.
+            Self::Page { .. } => self.site().is_some() && self.site() == other.site(),
+            Self::Open { .. } => {
+                matches!(self, Self::Open { .. } | Self::Use { .. }) && self.site() == other.site()
+            }
+            Self::Use { .. } => matches!(self, Self::Use { .. }) && self.site() == other.site(),
             _ => false,
         }
     }
@@ -333,8 +405,13 @@ impl What {
             Self::Move { .. } => "move",
             Self::Delete { .. } => "delete",
             Self::Run { .. } => "run",
+            Self::Code { .. } => "code",
             Self::Look {} => "look",
             Self::Act { .. } => "act",
+            Self::Tabs {} => "tabs",
+            Self::Open { .. } => "open",
+            Self::Page { .. } => "page",
+            Self::Use { .. } => "use",
         }
     }
 
@@ -347,7 +424,16 @@ impl What {
         let itself = match self {
             Self::Run { program, .. } => sound(program),
             Self::Find { words, .. } => words.len() <= LONGEST,
+            Self::Code { agent, task, .. } => {
+                agents::known(agent).is_some()
+                    && !task.trim().is_empty()
+                    && task.chars().count() <= TASK
+                    && !task.chars().any(|c| c.is_control() && c != '\n' && c != '\t')
+            }
             Self::Act { act } => act.sound(),
+            Self::Open { address } => site_of(address).is_some(),
+            Self::Page { site, .. } => is_site(site),
+            Self::Use { site, act, .. } => is_site(site) && act.sound(),
             _ => true,
         };
         itself && paths.len() <= 2 * MANY && paths.iter().all(|(p, _)| sound(p))
@@ -356,7 +442,13 @@ impl What {
     /// The paths it touches, and whether it changes them. A program can change all that is around it.
     pub fn paths(&self) -> Vec<(&Path, bool)> {
         match self {
-            Self::Rights {} | Self::Look {} | Self::Act { .. } => vec![],
+            Self::Rights {}
+            | Self::Look {}
+            | Self::Act { .. }
+            | Self::Tabs {}
+            | Self::Open { .. }
+            | Self::Page { .. }
+            | Self::Use { .. } => vec![],
             Self::List { path } | Self::Find { path, .. } | Self::Read { path } => vec![(path, false)],
             Self::Write { path, .. } | Self::MakeFolder { path } => vec![(path, true)],
             Self::Delete { paths } => paths.iter().map(|p| (p.as_path(), true)).collect(),
@@ -364,7 +456,7 @@ impl What {
                 .iter()
                 .flat_map(|m| [(m.from.as_path(), true), (m.to.as_path(), true)])
                 .collect(),
-            Self::Run { folder, .. } => vec![(folder, true)],
+            Self::Run { folder, .. } | Self::Code { folder, .. } => vec![(folder, true)],
         }
     }
 
@@ -375,6 +467,10 @@ impl What {
             Self::Rights {} => "rights".to_owned(),
             Self::Look {} => LOOKS.to_owned(),
             Self::Act { act } => format!("{ACTS}{}", act.line()),
+            Self::Tabs {} => TABS.to_owned(),
+            Self::Open { address } => format!("{OPENS}{}: {address}", self.site().unwrap_or_default()),
+            Self::Page { site, tab, .. } => format!("{READS}{site}: tab {tab}"),
+            Self::Use { site, act, .. } => format!("{USES}{site}: {}", act.line()),
             Self::List { path } => format!("list {}", show(path)),
             Self::Find { path, words } => format!("find {words:?} in {}", show(path)),
             Self::Read { path } => format!("read {}", show(path)),
@@ -397,6 +493,7 @@ impl What {
                 args,
                 folder,
             } => format!("run {} {args:?} in {}", show(program), show(folder)),
+            Self::Code { agent, folder, .. } => format!("{CODES}{agent} in {}", show(folder)),
         }
     }
 }
@@ -404,6 +501,14 @@ impl What {
 /// How the lines of a look and of an act begin: what was accepted for one is found by them.
 pub const LOOKS: &str = "look at the screen";
 pub const ACTS: &str = "use the screen: ";
+/// The same for the pages of a browser: the site follows, then `: `.
+pub const TABS: &str = "look at the tabs";
+pub const OPENS: &str = "open a page of ";
+pub const READS: &str = "look at a page of ";
+pub const USES: &str = "use a page of ";
+/// How the line of a work given to a coding agent begins, and that of each thing it asked on the way.
+pub const CODES: &str = "code with ";
+pub const STEPS: &str = "coding agent: ";
 /// The rights were written by another program, and are again what the person chose.
 pub const PUT_BACK: &str = "put the rights back";
 
@@ -420,6 +525,11 @@ pub fn kind(line: &str) -> (&'static str, &str) {
         ("delete ", "delete"),
         ("run ", "run"),
         (ACTS, "act"),
+        (OPENS, "open"),
+        (READS, "page"),
+        (USES, "use"),
+        (CODES, "code"),
+        (STEPS, "step"),
     ];
     KINDS
         .iter()
@@ -430,6 +540,7 @@ pub fn kind(line: &str) -> (&'static str, &str) {
             "rights" => ("rights", ""),
             PUT_BACK => ("put_back", ""),
             LOOKS => ("look", ""),
+            TABS => ("tabs", ""),
             _ => ("other", line),
         })
 }
@@ -627,6 +738,27 @@ pub(crate) mod tests {
         assert!(what.covers(&What::Look {}) && what.covers(&what));
         assert!(!What::Look {}.covers(&what), "seeing is not touching");
         assert!(!what.covers(&What::Read { path: "/a".into() }));
+    }
+
+    #[test]
+    fn a_work_for_a_coding_agent_is_told_whole_and_its_line_is_short() {
+        let code = |agent: &str, task: &str| What::Code {
+            agent: agent.into(),
+            folder: "/home/ada/site".into(),
+            task: task.into(),
+        };
+        let what = code("claude", "Add a page.\n\tThen test it.");
+        assert!(what.sound() && what.changes() && !what.holds());
+        assert_eq!(what.line(), "code with claude in /home/ada/site");
+        assert_eq!(kind(&what.line()), ("code", "claude in /home/ada/site"));
+        for odd in [
+            code("another", "Add a page."),
+            code("claude", " \n"),
+            code("claude", "a\u{1b}[2J"),
+            code("claude", &"x".repeat(TASK + 1)),
+        ] {
+            assert!(!odd.sound(), "{odd:?}");
+        }
     }
 
     #[test]

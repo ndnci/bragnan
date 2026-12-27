@@ -59,6 +59,34 @@ If a server cannot prove it holds the pinned key, the app sends it nothing.
 **Signing a phone out.** Sign a phone out from **Devices** in the web app, or with **Forget on this
 phone** in the app. Either way its tokens stop working and it stops receiving notifications.
 
+## What your assistant can ask your phone
+
+When a request needs something that only your phone has, your assistant asks for it there, one thing at a time:
+
+| It asks for | What is sent |
+| --- | --- |
+| Where you are | The position of the phone, rounded to about a kilometer unless the exact one is needed. The app says which. |
+| A contact | The name, phone numbers, emails and addresses of the one you pick in your phone's list. |
+| What your calendars hold | The title, time and place of the events of the days asked, 62 days at most. |
+| An event to add | Nothing: your phone's own calendar opens with the event filled in, and you save it or not. |
+
+The app shows what is asked and why. It reads nothing before you press the button, then shows all of what would be sent, and sends it
+only when you press **Send**. Your phone asks for its own permission the first time. If you do not answer, the
+request goes on without it: at once when you press **Do not answer**, after a day otherwise. Nothing is read while the app is closed.
+
+From a computer, the question is shown too, and says to open the app. A phone has to be [paired](#pairing-a-phone).
+
+To let the app see less, change its permissions in the phone's settings. An administrator turns it off for everyone in
+**Administration → Features → Asking people's phones**, or with `BRAGNAN_FEATURE_YOUR_PHONE=off`.
+
+## Sharing with Bragnan from another app
+
+In any app of your phone, choose **Share**, then **Bragnan**: a link, a text, pictures or files, up to ten at once on an iPhone. They wait in the
+message, where you write what you want done with them. Nothing is sent before you send the message.
+
+On an iPhone, the app that you build needs an [app group](https://developer.apple.com/documentation/xcode/configuring-app-groups) of its own:
+`expo-sharing` names it after the identifier of the app.
+
 ## Notifications on phones
 
 Phones get notifications through Expo's push service, which hands them to Apple or Google. This is

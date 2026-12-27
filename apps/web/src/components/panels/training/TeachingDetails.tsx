@@ -1,15 +1,7 @@
 "use client";
 
-import {
-  Alert,
-  Button,
-  CopyButton,
-  NumberInput,
-  Pagination,
-  Progress,
-  Textarea,
-  TextInput,
-} from "@mantine/core";
+import { Button, CopyButton, NumberInput, Pagination, Progress, Textarea, TextInput } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import {
   IconArrowLeft,
   IconCheck,
@@ -44,6 +36,7 @@ import {
 } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { asLines, dollars, EXAMPLES, isBusy, LIMIT_USD, searched, TEXT_LENGTH } from "@/lib/teaching";
+import { useSure } from "@/lib/useSure";
 import { Card, Empty, PanelSkeleton, useNotify } from "../ui";
 import { DeleteCard, RenameCard } from "./OneCards";
 import { TeachingState } from "./Teachings";
@@ -86,6 +79,7 @@ function Details({ teaching: x, onDeleted }: { teaching: TeachingDetail; onDelet
   const t = useTranslations("teaching");
   const notify = useNotify();
   const money = useDollars();
+  const sure = useSure();
   const stop = useStopTeaching();
   const rename = useRenameTeaching();
   const remove = useDeleteTeaching();
@@ -104,7 +98,9 @@ function Details({ teaching: x, onDeleted }: { teaching: TeachingDetail; onDelet
                 variant="default"
                 loading={stop.isPending}
                 leftSection={<IconPlayerStop size={14} aria-hidden="true" />}
-                onClick={() => stop.mutate(x.id, { onError: notify.error })}
+                onClick={() =>
+                  void sure("training", { name: x.name }, () => stop.mutate(x.id, { onError: notify.error }))
+                }
               >
                 {t("stop")}
               </Button>

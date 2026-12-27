@@ -14,6 +14,7 @@ import { formatMoney } from "@bragnan/client/money";
 import { InfoBadge } from "../../Explain";
 import { FormModal } from "../../FormModal";
 import { Card, Empty, useNotify, ListSkeleton } from "../ui";
+import { RepairRun } from "./Ask";
 
 const COLORS: Record<AutomationRun["status"], string> = {
   queued: "gray",
@@ -106,32 +107,35 @@ export function RunHistory({ automation: a }: { automation: Automation }) {
                   <Table.Td>
                     {r.cost_micros > 0 ? formatMoney(format, r.cost_micros, currency) : "—"}
                   </Table.Td>
-                  <Table.Td className="text-end">
-                    {(r.status === "queued" || r.status === "running") && (
-                      <Button
-                        size="compact-xs"
-                        variant="default"
-                        loading={act.isPending}
-                        onClick={() =>
-                          act.mutate({ runId: r.id, action: "cancel" }, { onError: notify.error })
-                        }
-                      >
-                        {t("cancel")}
-                      </Button>
-                    )}
-                    {(r.status === "failed" || r.status === "skipped" || r.status === "cancelled") &&
-                      a.status === "active" && (
+                  <Table.Td>
+                    <span className="flex flex-wrap items-center justify-end gap-1">
+                      {r.status === "failed" && <RepairRun automation={a} run={r} />}
+                      {(r.status === "queued" || r.status === "running") && (
                         <Button
                           size="compact-xs"
                           variant="default"
                           loading={act.isPending}
                           onClick={() =>
-                            act.mutate({ runId: r.id, action: "retry" }, { onError: notify.error })
+                            act.mutate({ runId: r.id, action: "cancel" }, { onError: notify.error })
                           }
                         >
-                          {t("retry")}
+                          {t("cancel")}
                         </Button>
                       )}
+                      {(r.status === "failed" || r.status === "skipped" || r.status === "cancelled") &&
+                        a.status === "active" && (
+                          <Button
+                            size="compact-xs"
+                            variant="default"
+                            loading={act.isPending}
+                            onClick={() =>
+                              act.mutate({ runId: r.id, action: "retry" }, { onError: notify.error })
+                            }
+                          >
+                            {t("retry")}
+                          </Button>
+                        )}
+                    </span>
                   </Table.Td>
                 </Table.Tr>
               ))}

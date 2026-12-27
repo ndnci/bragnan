@@ -1,8 +1,9 @@
 "use client";
 
 import type { Schemas } from "@bragnan/sdk";
-import { Alert, Button } from "@mantine/core";
-import { IconAlertTriangle, IconPhotoSearch, IconRefresh } from "@tabler/icons-react";
+import { Button } from "@mantine/core";
+import { Alert } from "@/components/Alert";
+import { IconPhotoSearch, IconRefresh } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useReadSourceAgain } from "@/lib/api";
 import { useUi } from "@/lib/store";
@@ -37,7 +38,7 @@ export function NotRead({ source: s }: { source: Source }) {
   if (s.status !== "failed") return null;
   const why = WHY.find((w) => w === metadata(s).why);
   return (
-    <Alert color="red" icon={<IconAlertTriangle size={16} aria-hidden="true" />} p="xs" mt={6}>
+    <Alert color="red" p="xs" mt={6}>
       <p className="m-0 text-xs">{why ? t(`why.${why}`) : (s.error ?? t("statusesInfo.failed"))}</p>
       {s.owned && !FOR_GOOD.includes(why ?? "") && (
         <div className="mt-2 flex flex-wrap gap-2">

@@ -14,7 +14,7 @@ use serde_json::{Value, json};
 use tokio::sync::OnceCell;
 
 use crate::channel::{About, Channel, ChatChannel, Fut, Hook, HookReply};
-use crate::{Api, Inbound, Kind, Outgoing, hex, short_label, unavailable, with_long_labels};
+use crate::{Api, Attached, Inbound, Kind, Outgoing, hex, short_label, unavailable, with_long_labels};
 
 pub static ABOUT: About = About {
     id: "viber",
@@ -26,6 +26,9 @@ pub static ABOUT: About = About {
     link: "link {code}",
     stop: "unlink",
     slash: "",
+    files: true,
+    groups: false,
+    topics: "",
     window_hours: None,
     // Messages a person did not answer recently are paid for.
     batches: true,
@@ -116,9 +119,16 @@ impl Viber {
                     text: text.to_owned(),
                 },
             },
+            (Some("picture" | "video" | "file"), caption) => {
+                let file = Attached::new(m["media"].as_str())
+                    .map(|f| f.named(m["file_name"].as_str()).sized(m["size"].as_u64()));
+                let name = sender["name"].as_str().unwrap_or_default();
+                Kind::said(name, caption.unwrap_or_default(), file.into_iter().collect())
+            }
             _ => Kind::Other,
         };
         Some(Inbound {
+            at: crate::At::default(),
             update_id: token,
             from: from.to_owned(),
             lang: sender["language"].as_str().map(str::to_owned),
@@ -223,6 +233,15 @@ impl ChatChannel for Viber {
         Ok(HookReply::Updates(Self::parse(&event).into_iter().collect()))
     }
 
+    fn fetch<'a>(
+        &'a self,
+        _from: &'a str,
+        file: &'a Attached,
+        max: usize,
+    ) -> Fut<'a, Result<Vec<u8>, Error>> {
+        Box::pin(async move { crate::media::at_address(&file.id, self.api.policy(), "Viber", max).await })
+    }
+
     fn check(&self) -> Fut<'_, Result<(), Error>> {
         Box::pin(async { self.call("get_account_info", &json!({})).await.map(|_| ()) })
     }
@@ -291,6 +310,7 @@ mod tests {
         assert_eq!(
             Viber::parse(&text),
             Some(Inbound {
+                at: crate::At::default(),
                 update_id: "4912661846655238145".into(),
                 from: "01234567890A=".into(),
                 lang: Some("fr".into()),

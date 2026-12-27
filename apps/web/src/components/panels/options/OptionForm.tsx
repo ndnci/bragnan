@@ -1,11 +1,12 @@
 "use client";
 
-import { Alert, Button, NumberInput, PasswordInput, Switch, Textarea, TextInput } from "@mantine/core";
+import { Button, NumberInput, PasswordInput, Switch, Textarea, TextInput } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import { useMediaQuery } from "@mantine/hooks";
 import { IconExternalLink, IconWorldOff } from "@tabler/icons-react";
 import { ApiError } from "@bragnan/sdk";
 import { useTranslations } from "next-intl";
-import { useState, type FormEvent } from "react";
+import { Fragment, useState, type FormEvent } from "react";
 import {
   useInstanceSettings,
   useRemoveInstanceSetting,
@@ -242,11 +243,17 @@ function SignInAgain({ onClose }: { onClose: () => void }) {
   );
 }
 
-/** The address a service needs to come back to Bragnan, named where the service asks for it. */
-function callbackOf(id: string, s: InstanceSettings): string | null {
-  if (id === "google" || id === "microsoft" || id === "dropbox") return s.oauth_callback;
-  if (id === "oidc") return s.oidc_callback;
-  return s.chat_webhooks[id] ?? null;
+/** The addresses a service needs to come back to Bragnan, each with the text that names it. */
+function callbacksOf(id: string, s: InstanceSettings): { name: string; address: string }[] {
+  const one = (address: string | undefined) => (address ? [{ name: "callback", address }] : []);
+  if (id === "google" || id === "microsoft" || id === "dropbox") return one(s.oauth_callback);
+  if (id === "oidc") return one(s.oidc_callback);
+  if (id === "saml")
+    return [
+      { name: "callback", address: s.saml_metadata },
+      { name: "answers", address: s.saml_answers },
+    ];
+  return one(s.chat_webhooks[id]);
 }
 
 /** What to do at the service before filling the form in. */
@@ -256,7 +263,7 @@ function Steps({ setting: { id } }: { setting: InstanceSetting }) {
   const tc = useTranslations("chats");
   const phone = useMediaQuery(PHONE);
   const { console, guide, onPhone } = SERVICES[id]!;
-  const callback = settings ? callbackOf(id, settings) : null;
+  const callbacks = settings ? callbacksOf(id, settings) : [];
   const steps = t.has(`units.${id}.steps`) ? (t.raw(`units.${id}.steps`) as string[]) : [];
   return (
     <div className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-3">
@@ -269,15 +276,19 @@ function Steps({ setting: { id } }: { setting: InstanceSetting }) {
       ) : (
         <p className="m-0 text-[13px]">{t(`units.${id}.about`)}</p>
       )}
-      {callback && (
+      {callbacks.length > 0 && (
         <div className="flex flex-col gap-1">
-          <b className="text-[13px] font-medium">
-            {t.has(`units.${id}.callback`) ? t(`units.${id}.callback`) : t("services.callback")}
-          </b>
-          <div className="flex items-center gap-2 rounded-lg border border-line bg-bg px-2 py-1">
-            <code className="min-w-0 flex-1 text-xs [overflow-wrap:anywhere]">{callback}</code>
-            <CopyIcon value={callback} />
-          </div>
+          {callbacks.map(({ name, address }) => (
+            <Fragment key={name}>
+              <b className="text-[13px] font-medium">
+                {t.has(`units.${id}.${name}`) ? t(`units.${id}.${name}`) : t("services.callback")}
+              </b>
+              <div className="flex items-center gap-2 rounded-lg border border-line bg-bg px-2 py-1">
+                <code className="min-w-0 flex-1 text-xs [overflow-wrap:anywhere]">{address}</code>
+                <CopyIcon value={address} />
+              </div>
+            </Fragment>
+          ))}
           {!(settings && id in settings.chat_webhooks) && (
             <p className="m-0 text-xs text-muted">{t("services.callbackInfo")}</p>
           )}
@@ -409,28 +420,37 @@ function Field({
           />
         );
       return (
-        <NumberInput
-          {...common}
-          description={said(
-            hint,
-            f.min != null && f.max != null && t("range", { min: f.min, max: f.max }),
-            f.zero && t("noLimit"),
-            f.default && t("default", { value: f.default }),
+        <div className="flex flex-col gap-2">
+          <NumberInput
+            {...common}
+            description={said(
+              hint,
+              f.recommended != null && t("suits", { value: f.recommended }),
+              f.min != null && f.max != null && t("range", { min: f.min, max: f.max }),
+              f.zero && t("noLimit"),
+              f.default && t("default", { value: f.default }),
+            )}
+            allowDecimal={false}
+            allowNegative={false}
+            thousandSeparator=" "
+            value={value === "" ? "" : Number(value)}
+            onChange={(v) => onChange(String(v))}
+            data-autofocus
+          />
+          {f.recommended != null && Number(value) > f.recommended && (
+            <Alert color="yellow" variant="light">
+              {t("overSuits", { value: f.recommended })}
+            </Alert>
           )}
-          allowDecimal={false}
-          allowNegative={false}
-          thousandSeparator=" "
-          value={value === "" ? "" : Number(value)}
-          onChange={(v) => onChange(String(v))}
-          data-autofocus
-        />
+        </div>
       );
     case "list":
+    case "long":
       return (
         <Textarea
           {...common}
-          description={said(hint, t("listHint"))}
-          placeholder={text("example")}
+          description={said(hint, f.kind === "list" && t("listHint"))}
+          placeholder={f.kind === "list" ? text("example") : t("optional")}
           autosize
           minRows={3}
           maxRows={10}

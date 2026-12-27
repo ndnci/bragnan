@@ -6,6 +6,7 @@ import {
   IconDownload,
   IconLink,
   IconLinkOff,
+  IconNotes,
   IconPencil,
   IconRestore,
   IconTrash,
@@ -15,6 +16,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useFormatter, useNow, useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import { confirmAction } from "@/components/Confirm";
+import { Notice } from "@/components/Notice";
 import {
   fileContentUrl,
   fileKeys,
@@ -31,13 +33,17 @@ import {
   useUpdateFile,
   type FileEntry,
 } from "@/lib/api";
+import { useOffered } from "@/lib/access";
 import { fieldErrors } from "@/lib/errors";
+import { useUi } from "@/lib/store";
+import { useSure } from "@/lib/useSure";
 import { DisabledReason, InfoBadge, SubmitButton } from "../../Explain";
 import { CopyLine } from "../../CopyLine";
 import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, PanelSkeleton, useNotify, ListSkeleton } from "../ui";
 import { canEditText, FileEditor, useWhyNotEditable } from "./FileEditor";
-import { folderPaths, formatBytes, previewKind } from "./format";
+import { folderPaths, formatBytes, officeKind, previewKind } from "./format";
+import { OfficePreview } from "./OfficePreview";
 import { SceneView } from "../../scene/SceneView";
 import { FileBadges, FileIcon } from "./Rows";
 import { Select } from "../../Select";
@@ -119,9 +125,7 @@ function Preview({ file: f }: { file: FileEntry }) {
       aria-label={t("preview")}
     >
       {f.scan_status === "infected" ? (
-        <p className="m-0 p-6 text-center text-sm text-red-500">
-          {t("scan.quarantined", { detail: f.scan_detail ?? "" })}
-        </p>
+        <Notice className="m-6">{t("scan.quarantined", { detail: f.scan_detail ?? "" })}</Notice>
       ) : kind === "image" ? (
         // eslint-disable-next-line @next/next/no-img-element -- served by the API, not optimizable
         <img src={src} alt={f.name} className="max-h-[420px] max-w-full object-contain" />
@@ -135,6 +139,8 @@ function Preview({ file: f }: { file: FileEntry }) {
         </div>
       ) : kind === "pdf" ? (
         <iframe src={src} title={f.name} className="h-[480px] w-full border-0" />
+      ) : kind === "office" ? (
+        <OfficePreview src={src} name={f.name} kind={officeKind(f.mime)!} />
       ) : kind === "text" ? (
         <pre
           className="m-0 max-h-[420px] w-full self-start overflow-auto p-4 text-xs whitespace-pre-wrap"
@@ -206,6 +212,7 @@ function Details({
               </Button>
             </DisabledReason>
           )}
+          <MakeNotes file={f} />
           {f.scan_status !== "infected" && (
             <Button
               component="a"
@@ -319,12 +326,33 @@ function Details({
   );
 }
 
+/** Begins a request about a recording, for the person to complete and send (ADR-0167). */
+function MakeNotes({ file: f }: { file: FileEntry }) {
+  const t = useTranslations("files.notes");
+  const offered = useOffered("recordings");
+  const draftRequest = useUi((s) => s.draftRequest);
+  const kind = previewKind(f.mime, f.name);
+  const heard = kind === "audio" || kind === "video";
+  if (!offered || !heard || f.deleted_at || f.scan_status === "infected") return null;
+  return (
+    <Button
+      size="compact-sm"
+      variant="default"
+      leftSection={<IconNotes size={14} aria-hidden="true" />}
+      onClick={() => draftRequest(t("request", { name: f.name }))}
+    >
+      {t("make")}
+    </Button>
+  );
+}
+
 function Versions({ file: f }: { file: FileEntry }) {
   const t = useTranslations("files");
   const format = useFormatter();
   const notify = useNotify();
   const qc = useQueryClient();
   const versions = useFileVersions(f.id);
+  const sure = useSure();
   const restore = useRestoreFileVersion();
   const remove = useDeleteFileVersion();
   const [progress, setProgress] = useState<number | null>(null);
@@ -414,7 +442,9 @@ function Versions({ file: f }: { file: FileEntry }) {
                           aria-label={t("versions.restoreNamed", { n: v.version })}
                           loading={restore.isPending}
                           onClick={() =>
-                            restore.mutate({ id: f.id, version: v.version }, { onError: notify.error })
+                            void sure("fileVersion", { n: String(v.version) }, () =>
+                              restore.mutate({ id: f.id, version: v.version }, { onError: notify.error }),
+                            )
                           }
                         >
                           <IconRestore size={16} aria-hidden="true" />
@@ -458,6 +488,7 @@ function Links({ file: f }: { file: FileEntry }) {
   const format = useFormatter();
   const notify = useNotify();
   const links = useFileLinks(f.id);
+  const sure = useSure();
   const revoke = useRevokeFileLink();
   const [adding, setAdding] = useState(false);
   const [created, setCreated] = useState<string | null>(null);
@@ -520,7 +551,9 @@ function Links({ file: f }: { file: FileEntry }) {
                       color="gray"
                       aria-label={t("links.revoke")}
                       loading={revoke.isPending}
-                      onClick={() => revoke.mutate(l.id, { onError: notify.error })}
+                      onClick={() =>
+                        void sure("fileLink", {}, () => revoke.mutate(l.id, { onError: notify.error }))
+                      }
                     >
                       <IconLinkOff size={16} aria-hidden="true" />
                     </ActionIcon>

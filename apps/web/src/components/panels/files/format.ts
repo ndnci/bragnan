@@ -13,11 +13,26 @@ export function formatBytes(n: number): string {
   return `${v >= 10 ? Math.round(v) : Math.round(v * 10) / 10} ${units[i]}`;
 }
 
+/** The files of Office shown in the app (ADR-0162), by the last word of their type. */
+const OFFICE = {
+  "wordprocessingml.document": "word",
+  "spreadsheetml.sheet": "sheets",
+  "presentationml.presentation": "slides",
+} as const;
+
+export type OfficeKind = (typeof OFFICE)[keyof typeof OFFICE];
+
+/** Which of the three a file is; none for the others, those of before 2007 included. */
+export function officeKind(mime: string): OfficeKind | null {
+  const kind = mime.split("officedocument.")[1] as keyof typeof OFFICE | undefined;
+  return (kind && OFFICE[kind]) ?? null;
+}
+
 /** How a file can be previewed inside the app. */
 export function previewKind(
   mime: string,
   name = "",
-): "image" | "video" | "audio" | "pdf" | "text" | "scene" | null {
+): "image" | "video" | "audio" | "pdf" | "text" | "scene" | "office" | null {
   // A 3D model, or a scene the assistant wrote (ADR-0112).
   if (mime.startsWith("model/") || name.toLowerCase().endsWith(".scene.json")) return "scene";
   // A drawing in SVG can hold a program: its text is shown, never the drawing.
@@ -26,6 +41,7 @@ export function previewKind(
   if (mime.startsWith("video/")) return "video";
   if (mime.startsWith("audio/")) return "audio";
   if (mime === "application/pdf") return "pdf";
+  if (officeKind(mime)) return "office";
   return null;
 }
 

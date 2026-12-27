@@ -80,8 +80,8 @@ static RUN_DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
                   The sandbox has no network and no access to the person's files: pass the data the \
                   program needs in `files` (they are in `in/`). Files the program writes in `out/` are \
                   returned to you when they are text. Nothing is kept between runs, and a file that is not \
-                  text (a PDF, an image, an office document) reaches nobody from here: make it in the \
-                  workshop, whose workshop_files puts it in the person's Files, or show the page or the \
+                  text (a PDF, an image) reaches nobody from here: a Word, Excel or PowerPoint file is \
+                  written by write_office_file, anything else in the workshop, whose workshop_files puts it in the person's Files, or show the page or the \
                   chart as a view. Python and Node.js have their standard libraries; when the \
                   administrator chose the data image, Python also has numpy, pandas, scipy, openpyxl, \
                   xlrd, matplotlib, pypdf, python-docx (docx), Pillow, lxml, BeautifulSoup (bs4), PyYAML, \

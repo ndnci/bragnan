@@ -105,5 +105,33 @@
   "reminders": {
     "library": "Riporta i libri in biblioteca",
     "cake": "Chiedi a Sam della torta"
+  },
+  "tables": {
+    "quotes": "Preventivi per la casa",
+    "quotesAbout": "Chi ha offerto cosa e cosa ho deciso.",
+    "company": "Azienda",
+    "state": "Dov'è",
+    "asked": "Richiesto",
+    "received": "Ricevuto",
+    "accepted": "Accettato",
+    "declined": "Rifiutato",
+    "work": "Lavoro",
+    "roof": "Tetto",
+    "gutters": "Grondaie",
+    "terrace": "Terrazza",
+    "price": "Prezzo",
+    "deposit": "Acconto al 30%",
+    "visit": "Visita",
+    "insured": "Assicurato",
+    "email": "Email",
+    "waiting": "In attesa di risposta",
+    "books": "Libri da leggere",
+    "title": "Titolo",
+    "pages": "Pagine",
+    "read": "Letto",
+    "before": "Da leggere prima",
+    "novel": "Un breve romanzo sul mare",
+    "essay": "Un saggio sul camminare",
+    "letters": "Le lettere suggerite da Nora"
   }
 }

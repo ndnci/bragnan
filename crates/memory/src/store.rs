@@ -678,15 +678,16 @@ pub async fn list(tx: &mut Tx, f: &ListFilter) -> Result<Vec<MemoryItem>, Error>
     .map_err(db_err)
 }
 
-/// All versions of the item, oldest first.
+/// All versions of the item, oldest first, with those that were put together with it (ADR-0191).
 pub async fn versions(tx: &mut Tx, id: Uuid) -> Result<Vec<MemoryItem>, Error> {
     sqlx::query_as::<_, MemoryItem>(sqlx::AssertSqlSafe(format!(
-        "WITH RECURSIVE up(id, previous_id) AS (
-             SELECT id, previous_id FROM memory_items WHERE id = $1
-             UNION SELECT p.id, p.previous_id FROM memory_items p JOIN up ON p.id = up.previous_id
+        "WITH RECURSIVE up(id, previous_id, merged_into) AS (
+             SELECT id, previous_id, merged_into FROM memory_items WHERE id = $1
+             UNION SELECT p.id, p.previous_id, p.merged_into FROM memory_items p
+                   JOIN up ON p.id IN (up.previous_id, up.merged_into)
          ), down(id) AS (
              SELECT id FROM up
-             UNION SELECT n.id FROM memory_items n JOIN down ON n.previous_id = down.id
+             UNION SELECT n.id FROM memory_items n JOIN down ON down.id IN (n.previous_id, n.merged_into)
          )
          SELECT {ITEM_COLUMNS} FROM memory_items m WHERE m.id IN (SELECT id FROM down)
          ORDER BY m.version, m.created_at"

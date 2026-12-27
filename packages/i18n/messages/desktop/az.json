@@ -41,6 +41,12 @@
     "shortcutOff": "Heç biri",
     "shortcutTaken": "Başqa bir proqram artıq bu düymələrdən istifadə edir. Başqalarını seçin.",
     "shortcutMissing": "Sisteminiz proqramlara klaviatura qısayolu verməyə icazə vermir. Sistemin öz parametrlərində Bragnan üçün qısayol təyin edə bilərsiniz.",
+    "dictation": "İstənilən tətbiqdə diktə etmək üçün qısayol",
+    "dictationHelp": "Düymələri basıb saxlayın və danışın və ya bir dəfə basaraq başlayın və bir dəfə basaraq bitirin. Dedikləriniz kursorunuzun olduğu yerə yazılır. Mənim Bragnan, Səs bölməsində seçilmiş səs xidməti onu yazır.",
+    "dictationCopies": "Düymələri basıb saxlayın və danışın və ya bir dəfə basaraq başlayın və bir dəfə basaraq bitirin. Bu sistem bir tətbiqin digərində yazmasına icazə vermir: dedikləriniz göstərilir və onu kopyalamaq üçün bir düymə var. Mənim Bragnan, Səs bölməsində seçilmiş səs xidməti onu yazır.",
+    "ask": "Seçilmiş haqqında soruşmaq üçün qısayol",
+    "askHelp": "İstənilən tətbiqdə mətn seçin, sonra düymələri basın: Bragnanınız onunla birlikdə mesaj qutusunda açılır. Göndər düyməsini basana qədər heç nə göndərilmir.",
+    "askMissing": "Bu sistem bir tətbiqin digərində seçilmişi oxumasına icazə vermir. Mətni kopyalayın, sonra mesaj qutusuna yapışdırın.",
     "version": "Versiya {version}",
     "newer": "Bu tətbiqin {version} versiyası çıxıb.",
     "updateNow": "İndi yeniləyin",
@@ -123,7 +129,7 @@
     "open": "Bu kompüter",
     "title": "Bragnanın bu kompüterdə nə edə biləcəyi",
     "back": "Geri",
-    "intro": "Sizin {host} ünvanındakı köməkçiniz faylları aça, proqramları işə sala, ekranınızı görə və siçan və klaviaturanızdan burada istifadə edə bilər, yalnız aşağıda seçdiyiniz şeylər. Heç kim bu seçimi sizin Bragnanınızdan dəyişə bilməz.",
+    "intro": "Köməkçiniz {host} ünvanında faylları aça, proqramları işə sala, kodlaşdırma agentinə tapşırıq verə, ekranınızı görə və siçan və klaviaturanızdan istifadə edə bilər, yalnız aşağıda seçdiyiniz şeylər üçün. Heç kim bu seçimi Bragnanınızdan dəyişə bilməz.",
     "careful": "Həmin Bragnanı idarə edən hər kəs soruşulmadan burada icazə verdiklərinizi edə bilər. Yalnız ehtiyacınız olana icazə verin.",
     "on": "Bu kompüterdə işləməsinə icazə verin",
     "off": "Söndürün",
@@ -182,7 +188,9 @@
       "stop": "Hər şeyi dayandırdınız",
       "start": "Bragnanın yenidən işləməsinə icazə verdiniz",
       "other": "Bir əmr",
-      "act": "Siçan və klaviatura"
+      "act": "Siçan və klaviatura",
+      "code": "Kodlaşdırma agentinə iş verin",
+      "step": "Kodlaşdırma agentinin tələb etdiyi şey"
     },
     "acts": {
       "press": "“{name}” düyməsini bas",
@@ -198,14 +206,21 @@
       "begins": "başladı",
       "failed": "işləmədi",
       "refused": "rədd edildi",
-      "stopped": "dayandırıldı"
+      "stopped": "dayandırıldı",
+      "allowed": "icazə verilir"
     },
     "hands": "Siçan və klaviatura",
     "handsHelp": "Sizin istəyinizlə qarşınızdakı pəncərədə düymələri basır, sahələri doldurur və sürüşdürür. Həmişə soruşulursunuz: bəli cavabınız bir sorğu üçün, ən çoxu {minutes} dəqiqə etibarlıdır. Siçanı hərəkət etdirdikdə dayanır. Heç vaxt parol sahəsinə yazmır, parol menecerlərindən, terminallardan, sisteminizin suallarından və Bragnanın özündən kənarda qalır.",
     "handsFirst": "Əvvəlcə ekrana icazə verin: o, yalnız gördüklərindən istifadə edir.",
     "handsHere": "Ekran üçün sual bu kompüterdə verilir. Bunun üçün də belədir: hər addım ekranı göstərir.",
     "handsMac": "Hələ macOS-da deyil: macOS imzalanmamış tətbiqin hər yeniləməsində bu icazəni unudur.",
-    "handsWayland": "Bu sistemdə sınaqdadır: o, yalnız proqramların ekran oxuyuculara təklif etdiklərini basır və doldurur. Siçanı hərəkət etdirə bilməz, sərbəst yaza da bilməz. Digər pəncərələr Bragnanın kompüterinizdən istifadə etdiyini deyən lentin üstündə ola bilər: saatın yanındakı işarə onu həmişə dayandırır."
+    "handsWayland": "Bu sistemdə sınaqdadır: o, yalnız proqramların ekran oxuyuculara təklif etdiklərini basır və doldurur. Siçanı hərəkət etdirə bilməz, sərbəst yaza da bilməz. Digər pəncərələr Bragnanın kompüterinizdən istifadə etdiyini deyən lentin üstündə ola bilər: saatın yanındakı işarə onu həmişə dayandırır.",
+    "agents": "Kodlaşdırma agentləri",
+    "agentsHelp": "Köməkçiniz, bu kompüterdə quraşdırdığınız və daxil olduğunuz kodlaşdırma agentinə iş verə bilər. Bragnan'ın oxuya və dəyişdirə biləcəyi qovluqların üstündə, öz hesabınızda, onun yaradıcısı ilə işləyir və istifadə etdiyini sayır.",
+    "noAgent": "Burada heç biri tapılmadı. Bragnan aşağıdakılara iş verə bilər: {known}.",
+    "agentsHeld": "Kodlaşdırma agenti bu kompüterdə sizinlə eyni hüquqlara malikdir: Bragnan onun verdiyi sualları ötürür və soruşmadığı bir sualı geri saxlaya bilməz.",
+    "commandsAsked": "Hər əmrdən əvvəl soruş",
+    "commandsAlone": "Əmrləri özü başlat"
   },
   "ask": {
     "title": "{host} bu kompüterdə bir şey etməyi soruşur",
@@ -241,11 +256,43 @@
       "type": "Əvvəlcə, bunu yazır",
       "keys": "Əvvəlcə, bu düymələri basır",
       "scroll": "Əvvəlcə, sürüşdürür"
-    }
+    },
+    "code": "Bu işi {agent} verin",
+    "codeHelp": "{agent} bu qovluqda özü işləyir. Ondan çıxan hər şeydən əvvəl sizdən yenidən soruşulur.",
+    "code_settings": "Bu layihənin parametrlərinə etibar edin: {agent} onlara əməl edir və onlar əmrləri özləri başlada bilər. Əvvəlcə onlara baxın",
+    "step_run": "{agent} bir əmr başlatmaq istəyir",
+    "step_change": "{agent} qovluğundan kənarda faylları dəyişdirmək istəyir",
+    "step_read": "{agent} qovluğundan kənarda oxumaq istəyir",
+    "step_fetch": "{agent} bir ünvan açmaq istəyir",
+    "step_other": "{agent} bununla davam etmək istəyir",
+    "task": "İş",
+    "command": "Əmr",
+    "itsWords": "Onun haqqında dedikləri"
   },
   "hands": {
     "using": "Bragnan siçan və klaviaturanızdan istifadə edir",
     "keys": "{host} · {keys} də onu dayandırır",
     "stop": "Dayandır"
+  },
+  "dictation": {
+    "opens": "Mikrofon açılır…",
+    "listens": "İndi danışın",
+    "writes": "Dedikləriniz yazılır…",
+    "to": "{host} tərəfindən yazıldı",
+    "done": "Yaz",
+    "cancel": "Ləğv et",
+    "close": "Bağla",
+    "copy": "Kopyala",
+    "copied": "Kopyalandı. İstədiyiniz yerə yapışdırın.",
+    "words": "Dedikləriniz",
+    "settings": "Səs xidməti seçin",
+    "troubles": {
+      "denied": "Sisteminiz Bragnan-ın mikrofondan istifadə etməsinə icazə vermir. Onun parametrlərində icazə verin, sonra yenidən cəhd edin.",
+      "no_microphone": "Mikrofon açıla bilmədi. Başqa bir tətbiq ondan istifadə edir ola bilər.",
+      "nothing": "Heç nə eşidilmədi.",
+      "no_voice": "Səs parametrləriniz diktəni brauzerə buraxır. Dediklərinizi yazan bir xidmət seçin.",
+      "refused": "Bragnanınız səsyazmanı qəbul etmədi. Yenidən cəhd edin.",
+      "unreachable": "Bragnanınız cavab vermir. Bağlantınızı yoxlayın, sonra yenidən cəhd edin."
+    }
   }
 }

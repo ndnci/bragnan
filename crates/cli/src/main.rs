@@ -720,6 +720,7 @@ async fn main() -> anyhow::Result<()> {
                 user_id: out.user_id,
             };
             if cfg.install_browser.is_some()
+                || cfg.install_helpers_browser.is_some()
                 || cfg.install_layout.is_some()
                 || !cfg.install_features.is_empty()
             {

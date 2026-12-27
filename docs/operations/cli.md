@@ -23,7 +23,7 @@ just asked for. Commands that read the database refuse to run while migrations a
 |---|---|
 | `bragnan setup` | Applies migrations and prints a one-time setup link for the first administrator (the same as `bragnan admin bootstrap-token`). Refused once the instance is set up. |
 | `bragnan config check` | Validates the configuration, shows what it sets (never secrets), and checks the files it points at: the vault key file must be readable by its owner only, and the storage, app data and log folders must be writable. Exits with 1 on a problem. |
-| `bragnan doctor` | Runs the instance checks of the health center (database, worker, queue, disk, memory, HTTPS, vault keys, sign-in of administrators, models, budgets, backups, email, malware scan, single sign-on, updates). Exits with 1 when one is critical. [Health](health.md) explains each check. |
+| `bragnan doctor` | Runs the instance checks of the health center (database, worker, queue, disk, memory, HTTPS, vault keys, sign-in of administrators, models, budgets, backups, email, malware scan, single sign-on, updates, and the [security](health.md#security) of how it is set up). Exits with 1 when one is critical. [Health](health.md) explains each check. |
 | `bragnan status [--url URL]` | Asks the API's readiness probe; used by container health checks. |
 | `bragnan db migrate` / `db status` | Applies or lists migrations. |
 

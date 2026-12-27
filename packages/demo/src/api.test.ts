@@ -533,7 +533,10 @@ describe("every write of the API", () => {
     return (Array.isArray(value) ? {} : value) as Item;
   };
 
-  it.each(contract.names(WRITES))("%s answers what it promises, or is refused", async (name) => {
+  // Tables are no recording: src/tables.test.ts writes to those it made.
+  const RECORDED = contract.names(WRITES).filter((name) => !name.includes("/api/v1/tables"));
+
+  it.each(RECORDED)("%s answers what it promises, or is refused", async (name) => {
     const api = make(everything(about(name)));
     const [method, template] = name.split(" ") as [string, string];
     const answer = api.handle(method, at(fill(template)), JSON.stringify(typed(name)));

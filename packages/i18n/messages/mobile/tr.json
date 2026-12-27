@@ -66,6 +66,7 @@
     "scanAnother": "Başka bir sayfa",
     "scanDone": "Tamam",
     "scanName": "Tarama {date}",
+    "sharedFailed": "Paylaştığınız şey açılamadı.",
     "voiceMode": "Bragnan ile konuş",
     "mic": "Dikte et",
     "voicePrivacy": "Bu telefonun konuşma tanıması söylediklerinizi Apple’a veya Google’a gönderebilir. Sesinizin sizde kalması için ayarlardan örneğinizin sesini seçin.",
@@ -270,6 +271,15 @@
         "way_out": "API'ler için seçilen internet çıkışı hiçbir şeyi geçirmedi. İnternet çıkışları bölümünde kontrol edin veya kapatın.",
         "address_refused": "Bu API, sunucunun adresini reddediyor. Bir internet çıkışı yardımcı olabilir: İnternet çıkışları bölümünde API'ler için bir tane seçin."
       }
+    },
+    "media": {
+      "video": "{name} üzerinde video",
+      "sound": "{name} üzerinde dinlemek için",
+      "link": "{name} üzerinde",
+      "play": "Burada oynat",
+      "stop": "Oynatıcıyı kapat",
+      "open": "{name} üzerinde aç",
+      "before": "{name}'den, “{play}” düğmesine basmanıza kadar hiçbir şey istenmez. Ardından, sizin adresinizi ve bu Bragnan'ınkini alır."
     }
   },
   "pick": {
@@ -297,6 +307,21 @@
     "refusedKey": "API bu anahtarı reddetti.",
     "notReached": "Bağlanılamadı. Site nedenini söylüyor ve düzeltmenize izin veriyor."
   },
+  "mcp": {
+    "title": "{name} araçlarına bağlanmak ister misiniz?",
+    "address": "Adres: {url}",
+    "outside": "Asistanınız az önce dışarıdan bir şey okudu, örneğin bir web sayfası. Bağlanmadan önce bunun hizmetin kendi adresi olduğundan emin olun.",
+    "token": "Erişim jetonu",
+    "tokenKept": "Denenir, ardından şifrelenmiş olarak saklanır. Asistan onu asla görmez.",
+    "connect": "Bağlanın",
+    "decline": "Reddedin",
+    "onSite": "Sitede açın",
+    "connected": "{name} bağlandı",
+    "declined": "Bu sunucu reddedildi veya sonradan kaldırıldı.",
+    "signIn": "Bu sunucu sizden oturum açmanızı istiyor: az önce açılan sitede bağlayın.",
+    "refusedToken": "Sunucu bu jetonu reddetti.",
+    "notReached": "Bağlanılamadı. Site nedenini söylüyor."
+  },
   "approval": {
     "title": "İzin ver: {title}?",
     "allow": "İzin Ver",
@@ -316,7 +341,10 @@
     "anyAddress": "Diğer seçenekler, site ne olursa olsun herhangi bir adresle ilgilidir.",
     "sameAction": "Diğer seçenekler, bunu yapmak istediği her seferle ilgilidir.",
     "oneByOne": "Tek tek",
-    "denyAll": "Bunları reddet"
+    "denyAll": "Bunları reddet",
+    "everything": "{service} ile ilgili her şey",
+    "everythingAbout": "{service} hizmetinin her eylemi, geri alınamayacak olanlar bile. “Her zaman” ifadesi, bir şeyi yok ettiğini söylediği eylemleri dışarıda bırakır.",
+    "everythingDestroys": "{service} hizmetinin her eylemi. “Her zaman” değil: hizmet, bunun bir şeyi yok ettiğini söylüyor. Yukarıda kendi başına izin verin."
   },
   "inbox": {
     "approvals": "Cevabınızı bekliyor",
@@ -349,6 +377,12 @@
       "silentInfo": "Yalnızca bu gelen kutusunda tutulur: bu telefona, sohbetlerinize veya e-postanıza bildirim gelmez.",
       "earlier": "Bir saat önce",
       "later": "Bir saat sonra"
+    },
+    "again": {
+      "next": "Hatırlatıcı {when}",
+      "stop": "Hatırlatmayı durdur",
+      "stopped": "Bununla ilgili daha fazla hatırlatıcı yok.",
+      "start": "Tekrar hatırlat"
     }
   },
   "tasks": {
@@ -515,5 +549,27 @@
     "openSettings": "Bu telefonun ayarlarını açın",
     "old": "Bu telefonda web sayfalarını gösteren şey, bir ifadeyi dinleyemeyecek kadar eski. Android'de, Play Store'dan “Android System WebView”i güncelleyin; iPhone'da ise iOS'u güncelleyin. Ardından tekrar deneyin.",
     "failed": "İfadeyi dinleyen şey başlatılamadı. Bu telefonun örneğinize ulaştığını kontrol edin, ardından tekrar deneyin."
+  },
+  "phoneAsks": {
+    "title": "Asistanınız bu telefonu soruyor",
+    "get": {
+      "where": "Nerede olduğumu bulun",
+      "contact": "Bir kişi seçin",
+      "events": "Etkinliklerime bakın",
+      "add_event": "Takvimi açın"
+    },
+    "willSend": "Bir kez gönderilenlerin tümü budur:",
+    "place": "Bu telefonun konumu, {meters} m içinde",
+    "noEvents": "Bu günlerde hiçbir şey yok.",
+    "events": "{count, plural, one {# etkinlik} other {# etkinlik}}",
+    "allDay": "Tüm gün",
+    "send": "Gönderin",
+    "decline": "Yanıtlamayın",
+    "sent": "Asistanınıza gönderildi.",
+    "declined": "Gönderilmedi.",
+    "notAllowed": "Bu telefon Bragnan'ın bunu görmesine izin vermiyor. Ayarlarından değiştirebilirsiniz.",
+    "openSettings": "Ayarları açın",
+    "failed": "Bu telefon bunu sağlayamadı. Tekrar deneyin veya yanıtlamayın.",
+    "unavailable": "Uygulamanın bu sürümü bunu yapamıyor."
   }
 }

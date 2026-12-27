@@ -250,10 +250,22 @@ What the model in use does not allow is greyed out, with the reason: some models
 think as much as they can. If another model takes over and cannot follow, it answers as it usually does, and the request's
 details name it. In the terminal: `bragnan ask --think deep "…"`, or `/think deep` in a conversation.
 
-It works with OpenRouter, Anthropic, Gemini and a ChatGPT plan. The other services do not say what each of their models takes, and
-an OpenAI key does not allow thinking and tools together yet.
+It works with OpenRouter, Anthropic, Gemini, OpenAI and a ChatGPT plan. The other services do not say what each of their models takes.
 
 An administrator can turn the choice off for everyone in **Administration → Shared models**.
+
+## Comparing models
+
+**Which model answers you best?** In the menu of a message you sent, the three dots beside it, choose **Compare models**, then up to
+three other models among those you may choose. Their answers are written side by side, with what each one cost, its tokens and its time.
+**Go on with this answer** keeps one: what you ask then goes on from it. The others stay, as
+[versions of your message](features.md#change-a-message).
+
+These answers read and search, and nothing else: three models that each send an email would send it three times. When your message asks for
+such an action, each one shows what it would write; ask for the action once you have kept an answer. An answer is paid like a
+message, and counts in your budgets. On a phone, the arrows under your message go from one answer to the other. In a terminal:
+`bragnan requests compare`. An administrator turns it off in **Administration → Features**.
+([ADR-0200](../architecture/adr/0200-comparing-models.md))
 
 ## The performance models for code
 

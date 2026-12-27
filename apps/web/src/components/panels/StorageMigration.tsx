@@ -5,6 +5,7 @@ import { IconArrowsExchange } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
 import { confirmAction, type ConfirmOptions } from "@/components/Confirm";
+import { Notice } from "@/components/Notice";
 import { DisabledReason } from "@/components/Explain";
 import {
   useMigrationAction,
@@ -179,7 +180,7 @@ function Current({ migration: m, name }: { migration: StorageMigration; name: (i
         })}
         {m.failed_objects > 0 && ` · ${t("failedCount", { count: m.failed_objects })}`}
       </span>
-      {m.last_error && m.status === "failed" && <p className="m-0 text-xs text-red-500">{m.last_error}</p>}
+      {m.last_error && m.status === "failed" && <Notice>{m.last_error}</Notice>}
       <p className="m-0 text-xs text-muted">{t(`explain.${m.status}`)}</p>
       <div className="flex flex-wrap justify-end gap-2">
         {m.status === "failed" && (

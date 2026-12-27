@@ -4,11 +4,14 @@ import { ActionIcon, Anchor, Menu, Progress, Textarea, Tooltip } from "@mantine/
 import { useMediaQuery } from "@mantine/hooks";
 import {
   IconArrowUp,
+  IconBolt,
   IconBulb,
   IconCheck,
   IconChevronDown,
   IconCoins,
   IconCpu,
+  IconLanguage,
+  IconPhone,
   IconMessagePlus,
   IconMicrophone,
   IconPaperclip,
@@ -28,7 +31,8 @@ import {
   type ReactNode,
 } from "react";
 import { flushSync } from "react-dom";
-import { useCan } from "@/lib/access";
+import { useCan, useOffered } from "@/lib/access";
+import { Notice } from "@/components/Notice";
 import { useModelChoice, useVoiceSettings, type RecentRequest } from "@/lib/api";
 import { activeChoice, stillChoosable } from "@bragnan/client/modelChoice";
 import {
@@ -41,6 +45,8 @@ import {
   MAX_CHARACTERS,
   pasteOf,
   removeItem,
+  sameFiles,
+  sentDraft,
   uploadName,
   withReferences,
   type Draft,
@@ -48,9 +54,11 @@ import {
 } from "@bragnan/client/draft";
 import { useCssSize } from "@/lib/cssSize";
 import { keepMessage, keptMessage } from "@/lib/fileDrafts";
-import { NO_OPTIONS, type RequestOptions } from "@bragnan/client/requestLimits";
+import { NO_OPTIONS, sameOptions, type RequestOptions } from "@bragnan/client/requestLimits";
 import { offersThinking, thinkingOff } from "@bragnan/client/thinking";
+import { urgentRule } from "@bragnan/client/urgent";
 import type { Private } from "@/lib/requestLimits";
+import { useUrgentRule } from "@/lib/preferences";
 import { LOW } from "@/lib/screen";
 import { speaker, useSpeaking } from "@/lib/speaker";
 import { useUi } from "@/lib/store";
@@ -64,7 +72,7 @@ import { ModelChip } from "./composer/ModelChip";
 import { ThinkingPicker } from "./composer/ThinkingPicker";
 import { PrivateChip } from "./composer/PrivateChip";
 import { RequestChips } from "./composer/RequestChips";
-import { NewTopicChip, TopicChip } from "./composer/TopicChip";
+import { EditingChip, NewTopicChip, TopicChip } from "./composer/TopicChip";
 import { ModelPicker, choicePlace } from "./composer/ModelPicker";
 import { PrivateIcon } from "./PrivateIcon";
 import { useCurrentWorkspace } from "./WorkspaceIcon";
@@ -81,6 +89,8 @@ export interface OutgoingFile {
   file: File;
   name: string;
   label: string;
+  /** Its id in Files, when it is there already: nothing to upload. */
+  sent?: string;
 }
 
 export interface ComposerProps {
@@ -98,6 +108,8 @@ export interface ComposerProps {
     files: OutgoingFile[],
     newTopic: boolean,
     options: RequestOptions,
+    /** The request whose message this one replaces (ADR-0199). */
+    edits?: string,
   ) => Promise<boolean>;
   onStop?: () => void;
   /** The request on screen was asked to stop, and ends in a moment. */
@@ -142,7 +154,11 @@ export function Composer({
   above,
 }: ComposerProps) {
   const t = useTranslations("composer");
+  const tc = useTranslations("common");
   const tk = useTranslations("thinking");
+  const tm = useTranslations("message");
+  const tu = useTranslations("urgent");
+  const urgent = urgentRule(useUrgentRule()[0]);
   const [text, setText] = useState("");
   const [draft, setDraft] = useState<Draft>(emptyDraft);
   const [dragging, setDragging] = useState(false);
@@ -158,6 +174,10 @@ export function Composer({
   const listenRequest = useUi((s) => s.listenRequest);
   const composerDraft = useUi((s) => s.composerDraft);
   const setComposerDraft = useUi((s) => s.setComposerDraft);
+  // A message sent before, back here to be changed (ADR-0199).
+  const editing = useUi((s) => s.editing);
+  const setEditing = useUi((s) => s.setEditing);
+  const [replacing, setReplacing] = useState(false);
   const conversation = useVoiceSettings().data?.conversation ?? false;
   // Choosing the model (ADR-0076): what the open space allows, and what is chosen.
   const place = choicePlace(useCurrentWorkspace());
@@ -166,6 +186,11 @@ export function Composer({
   const setNextModel = useUi((s) => s.setNextModel);
   const setModelPicker = useUi((s) => s.setModelPicker);
   const [moreOpen, setMoreOpen] = useState(false);
+  const interprets = useOffered("interpreter");
+  const talks = useOffered("live_talk");
+  const openTalk = useUi((s) => s.setTalkOpen);
+  const openInterpreter = useUi((s) => s.setInterpreterOpen);
+  const tr = useTranslations();
   const chosen = activeChoice(nextModel, choice.data?.kept);
   const choiceOff = choice.data
     ? choice.data.allowed
@@ -211,14 +236,57 @@ export function Composer({
       if (kept) queueMicrotask(() => setText((now) => now || kept));
       return;
     }
-    keepMessage(inPrivate ? "" : text);
-  }, [text, inPrivate]);
+    // What waits under the message being changed is what comes back.
+    if (!editing) keepMessage(inPrivate ? "" : text);
+  }, [text, inPrivate, editing]);
+
+  // The message being changed takes the place of what was being written, which comes back after it.
+  const aside = useRef<{
+    text: string;
+    draft: Draft;
+    newTopic: boolean;
+    options: RequestOptions;
+    model: typeof nextModel;
+  } | null>(null);
+  useEffect(() => {
+    const { text, draft, newTopic, options } = latest.current;
+    if (editing) aside.current ??= { text, draft, newTopic, options, model: useUi.getState().nextModel };
+    const filled = editing
+      ? {
+          text: editing.text,
+          draft: sentDraft(editing.files, (f) => new File([], f.name, { type: f.mime })),
+          newTopic: false,
+          options: editing.options,
+          model: null,
+        }
+      : aside.current;
+    if (!filled) return;
+    if (!editing) aside.current = null;
+    setNextModel(filled.model);
+    queueMicrotask(() => {
+      flushSync(() => {
+        setText(filled.text);
+        setDraft(filled.draft);
+        setNewTopic(filled.newTopic);
+        setOptions(filled.options);
+      });
+      const el = input.current;
+      if (!editing || !el) return;
+      el.focus();
+      el.setSelectionRange(el.value.length, el.value.length);
+      el.scrollTop = el.scrollHeight;
+    });
+  }, [editing, setNextModel]);
 
   // A request prepared elsewhere replaces the text, for the person to read, change and send.
   useEffect(() => {
     if (composerDraft === null) return;
+    const files = useUi.getState().composerFiles;
     setComposerDraft(null);
-    queueMicrotask(() => setText(composerDraft));
+    queueMicrotask(() => {
+      setText(composerDraft);
+      if (files.length > 0) setDraft((d) => addFiles(d, files, null));
+    });
   }, [composerDraft, setComposerDraft]);
 
   const addPicked = useCallback((list: FileList) => {
@@ -308,6 +376,14 @@ export function Composer({
     };
   }, [addPicked, attachments]);
 
+  /** Nothing was changed in it: the same request would be asked twice. */
+  const unchanged = (value: string, items: DraftItem[], given: RequestOptions) =>
+    editing !== null &&
+    value.trim() === editing.text.trim() &&
+    sameFiles(items, editing.files) &&
+    sameOptions(given, editing.options) &&
+    nextModel === null;
+
   /**
    * Sends a message (or steers the request in progress), as the send button does, or starts a new
    * topic with it, as the choice beside that button does. Returns false
@@ -317,10 +393,11 @@ export function Composer({
     (value: string, asNewTopic = false, privately: Private | null = null): boolean => {
       const l = latest.current;
       const text = value.trim();
-      if (uploading !== null) return false;
+      if (uploading !== null || replacing) return false;
+      const changed = useUi.getState().editing;
       // As a new topic, it leaves the request in progress to go on by itself.
       const options = privately ? { ...l.options, private: privately } : l.options;
-      if (l.busy && !asNewTopic && !options.private) {
+      if (l.busy && !changed && !asNewTopic && !options.private) {
         if (!onSteer || !text || excess(text, []).characters > 0) return false;
         onSteer(text);
         setText("");
@@ -334,7 +411,21 @@ export function Composer({
       }
       if (!onSend || (!text && items.length === 0) || over.characters || over.files) return false;
       const now = new Date();
-      const files = items.map((i) => ({ file: i.file, name: uploadName(i, now), label: i.label }));
+      const files = items.map((i) => ({
+        file: i.file,
+        name: uploadName(i, now),
+        label: i.label,
+        sent: i.sent,
+      }));
+      if (changed) {
+        // It stays here until it has left; then what was being written before is back.
+        setReplacing(true);
+        void onSend(withReferences(text, items, see), files, false, options, changed.id).then((sent) => {
+          setReplacing(false);
+          if (sent) setEditing(null);
+        });
+        return true;
+      }
       setText("");
       setDraft(emptyDraft);
       setNewTopic(false);
@@ -355,7 +446,7 @@ export function Composer({
       });
       return true;
     },
-    [onSend, onSteer, onUnavailable, overOf, see, uploading],
+    [onSend, onSteer, onUnavailable, overOf, replacing, see, setEditing, uploading],
   );
 
   /** What was said: sent at once in a conversation, otherwise left to read over. */
@@ -402,29 +493,34 @@ export function Composer({
 
   const submit = (e?: FormEvent) => {
     e?.preventDefault();
-    if (!talking) submitText(text);
+    if (!talking && !same) submitText(text);
   };
 
   const empty = !text.trim() && draft.items.length === 0;
+  const same = unchanged(text, draft.items, options);
+  // While a message is changed, the one on screen may still be answered: its button is not here.
+  const working = busy && !editing;
   const given =
     options.research ||
     options.thinking !== null ||
+    options.urgent ||
     options.budgetMicros !== null ||
     options.minutes !== null;
   const blocked = !canSend && !onUnavailable;
-  const over = busy ? { ...excess(text.trim(), []), files: 0 } : overOf(text, draft.items);
+  const over = working ? { ...excess(text.trim(), []), files: 0 } : overOf(text, draft.items);
   // Sent apart from what is on screen: only when something is, or the two would do the same.
   const sendApart =
-    onTopic && !newTopic && !blocked && !empty ? () => void submitText(text, true) : undefined;
+    onTopic && !newTopic && !blocked && !empty && !editing ? () => void submitText(text, true) : undefined;
   // Privately, at once when something is written; else the next message will be.
-  const sendPrivately = blocked
-    ? undefined
-    : (how: Private) => {
-        if (empty || problem) {
-          setOptions((o) => ({ ...o, private: how }));
-          input.current?.focus();
-        } else submitText(text, false, how);
-      };
+  const sendPrivately =
+    blocked || editing
+      ? undefined
+      : (how: Private) => {
+          if (empty || problem) {
+            setOptions((o) => ({ ...o, private: how }));
+            input.current?.focus();
+          } else submitText(text, false, how);
+        };
   const problem =
     over.files > 0
       ? t("attachments.tooMany", { max: MAX_ATTACHMENTS, over: over.files })
@@ -463,7 +559,7 @@ export function Composer({
               onFinish={voice.finish}
               onCancel={voice.cancel}
             />
-            {busy && <StopButton onStop={onStop} stopping={stopping} />}
+            {working && <StopButton onStop={onStop} stopping={stopping} />}
           </div>
           {voice.note && (
             <p className="m-0 max-w-[480px] text-center text-[11px] text-muted" role="status">
@@ -493,8 +589,15 @@ export function Composer({
             onClose={() => setTemplates(false)}
           />
         )}
-        {(chosen || (topic && !busy) || (newTopic && onTopic) || given || options.private || secret) && (
+        {(editing ||
+          chosen ||
+          (topic && !busy) ||
+          (newTopic && onTopic) ||
+          given ||
+          options.private ||
+          secret) && (
           <div className="flex flex-wrap gap-1.5 px-2 pb-1.5">
+            {editing && <EditingChip onLeave={() => setEditing(null)} />}
             {options.private ? (
               <PrivateChip
                 how={options.private}
@@ -503,8 +606,10 @@ export function Composer({
             ) : (
               secret && !newTopic && <PrivateChip {...secret} />
             )}
-            {topic && !newTopic && !busy && <TopicChip title={topic.title} onLeave={topic.onLeave} />}
-            {newTopic && onTopic && <NewTopicChip onLeave={() => setNewTopic(false)} />}
+            {topic && !newTopic && !busy && !editing && (
+              <TopicChip title={topic.title} onLeave={topic.onLeave} />
+            )}
+            {newTopic && onTopic && !editing && <NewTopicChip onLeave={() => setNewTopic(false)} />}
             {chosen && <ModelChip active={chosen} />}
             <RequestChips
               options={options}
@@ -531,8 +636,10 @@ export function Composer({
           ref={input}
           data-composer
           aria-label={t("label")}
-          placeholder={busy && onSteer ? t("steerPlaceholder") : t("placeholder")}
+          aria-describedby={editing ? "composer-editing" : undefined}
+          placeholder={working && onSteer ? t("steerPlaceholder") : t("placeholder")}
           value={text}
+          readOnly={replacing}
           onChange={(e) => {
             // Typing over the assistant stops it.
             if (speaker.speaking) speaker.stop();
@@ -540,6 +647,11 @@ export function Composer({
           }}
           onKeyDown={(e) => {
             if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) submit();
+            if (e.key === "Escape" && editing && !replacing) {
+              // Only this: the answer under it stays as it is.
+              e.stopPropagation();
+              setEditing(null);
+            }
           }}
           autosize
           minRows={low ? 1 : 2}
@@ -547,6 +659,11 @@ export function Composer({
           variant="unstyled"
           styles={{ input: { fontSize: 15, lineHeight: 1.5, paddingInline: 8 } }}
         />
+        {editing && (
+          <p id="composer-editing" className="m-0 px-2 pb-1.5 text-[11px] text-muted">
+            {tm("editAbout")}
+          </p>
+        )}
         {uploading !== null && (
           <div className="flex items-center gap-2 px-2 pb-1" role="status">
             <Progress
@@ -560,9 +677,9 @@ export function Composer({
           </div>
         )}
         {problem && (
-          <p className="m-0 px-2 pb-1.5 text-[12px] text-danger" role="alert">
+          <Notice role="alert" className="mx-2 mb-1.5">
             {problem}
-          </p>
+          </Notice>
         )}
         {voice.note && (
           <p className="px-2 pb-1 text-[11px] text-muted" role="status">
@@ -669,6 +786,18 @@ export function Composer({
                 </Menu.Item>
               )}
               <Menu.Item
+                leftSection={<IconBolt size={16} aria-hidden="true" />}
+                rightSection={options.urgent ? <IconCheck size={14} aria-hidden="true" /> : null}
+                disabled={urgent === "off"}
+                data-reason-shown
+                onClick={() => setOptions((o) => ({ ...o, urgent: !o.urgent }))}
+              >
+                <span className="flex flex-col" data-explained>
+                  <span>{tu("title")}</span>
+                  <span className="max-w-[240px] text-[11px] text-muted">{tu(`hint.${urgent}`)}</span>
+                </span>
+              </Menu.Item>
+              <Menu.Item
                 leftSection={<IconCoins size={16} aria-hidden="true" />}
                 rightSection={
                   options.budgetMicros !== null || options.minutes !== null ? (
@@ -691,13 +820,35 @@ export function Composer({
                   {choiceOff && <span className="max-w-[240px] text-[11px] text-muted">{choiceOff}</span>}
                 </span>
               </Menu.Item>
+              {talks && (
+                <Menu.Item
+                  leftSection={<IconPhone size={16} aria-hidden="true" />}
+                  onClick={() => openTalk(true)}
+                >
+                  <span className="flex flex-col">
+                    <span>{tr("talk.title")}</span>
+                    <span className="max-w-[240px] text-[11px] text-muted">{tr("talk.hint")}</span>
+                  </span>
+                </Menu.Item>
+              )}
+              {interprets && (
+                <Menu.Item
+                  leftSection={<IconLanguage size={16} aria-hidden="true" />}
+                  onClick={() => openInterpreter(true)}
+                >
+                  <span className="flex flex-col">
+                    <span>{tr("interpreter.title")}</span>
+                    <span className="max-w-[240px] text-[11px] text-muted">{tr("interpreter.hint")}</span>
+                  </span>
+                </Menu.Item>
+              )}
             </Menu.Dropdown>
           </Menu>
           {onOpenRecent && <RecentRequests onOpen={onOpenRecent} />}
           <span className="ms-auto text-[11px] text-muted">
             <span className="hidden sm:inline low:hidden">{t("sendHint")}</span>
           </span>
-          {busy ? (
+          {working ? (
             <>
               {onSteer && text.trim() && (
                 <SendParts variant="light" onNewTopic={sendApart} onPrivate={sendPrivately}>
@@ -722,14 +873,23 @@ export function Composer({
           ) : (
             <SendParts onNewTopic={sendApart} onPrivate={sendPrivately}>
               <DisabledReason
-                reason={blocked ? (unavailable ?? t("unavailable")) : empty ? t("empty") : problem}
+                reason={
+                  blocked
+                    ? (unavailable ?? t("unavailable"))
+                    : empty
+                      ? t("empty")
+                      : same
+                        ? tc("nothingChanged")
+                        : problem
+                }
               >
                 <ActionIcon
                   type="submit"
                   size={38}
                   radius={13}
                   aria-label={t("send")}
-                  disabled={blocked || empty || problem !== null}
+                  loading={replacing}
+                  disabled={blocked || empty || same || problem !== null}
                 >
                   <IconArrowUp size={20} stroke={1.8} />
                 </ActionIcon>

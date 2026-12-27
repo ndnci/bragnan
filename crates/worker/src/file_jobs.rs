@@ -101,6 +101,10 @@ impl Handler for Purge {
             if sites > 0 {
                 tracing::info!(sites, "sites unused for long forgotten by the browser");
             }
+            // Files given to make a table, that nobody decided about.
+            bragnan_tables::import::sweep(ctx.db(), OffsetDateTime::now_utc())
+                .await
+                .map_err(|e| JobError::Retryable(e.to_string()))?;
             let p = bragnan_files::purge(ctx.db().system(), &stores, OffsetDateTime::now_utc(), days)
                 .await
                 .map_err(|e| JobError::Retryable(e.to_string()))?;
