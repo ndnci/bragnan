@@ -2228,7 +2228,9 @@
       "hintCost": "Bütçesini kaldırdığınızda devam eder; bir süre sınırı hala geçerlidir. Bir yönetici, bu modelin fiyatını Yönetim, Modeller bölümüne girerek bütçelerin bunu hesaba katmasını sağlayabilir. Elinizde olanı bana verin: yeni bir şey başlatmadan, bulduklarından sonucunu yazar.",
       "hintOwn": "Verdiğini artırdığında devam eder. Sahip olduklarını ver: bulduklarından sonucunu yazar, yeni bir şey başlatmadan.",
       "setting": "Bu sınırı her istek için değiştir",
-      "hintAdmin": "Bir yönetici, {tab} içinde, her istek için bunu yükseltebilir."
+      "hintAdmin": "Bir yönetici, {tab} içinde, her istek için bunu yükseltebilir.",
+      "alone": "İsteklerin kendi kendine devam etmesine izin ver",
+      "wentOn": "Sistemin bir sınırına ulaştım ve kendi kendime devam ettim: {count} / {most}."
     },
     "reports": {
       "title": "Yolda paylaştıkları"
@@ -2252,6 +2254,7 @@
       },
       "thinkingUnheard": "{model} buna izin vermiyor: her zamanki gibi düşündü.",
       "rounds": "{count, plural, one {Bir kez daha verildi} other {# kez daha verildi}}",
+      "wentOn": "{count, plural, one {Kendi kendine bir kez devam etti} other {Kendi kendine # kez devam etti}}",
       "change": "Bütçeyi veya süreyi değiştir",
       "researchOn": "Derin araştırmayı aç",
       "researchOff": "Derin araştırmayı kapat",
@@ -3051,6 +3054,10 @@
       "label": "Hiç açmadığım mesajlar",
       "help": "Aynı türden mesajları açmadan kaldırırsınız: Bragnan bunları cihazlarınıza, e-postayla ve sohbetlerinize göndermeyi bırakmayı önerir. Uygulamada kalırlar ve siz evet diyene kadar hiçbir şey değişmez."
     },
+    "limits": {
+      "label": "İsteklerimi durduran sınırlar",
+      "help": "Aynı sınır, birkaç isteğinizi durdurur: Bragnan, kullandıklarından yola çıkarak daha iyi bir sınır önerir veya bir yöneticiye sormanızı önerir. Siz onaylayana kadar hiçbir şey değişmez."
+    },
     "proposals": {
       "title": "Bragnan sizi bundan kurtarabilir",
       "approval": "{count, plural, one {Son zamanlarda “{name}” eylemini {count} istekte onayladınız ve hiç reddetmediniz. Size sorulmadan izin verilsin mi?} other {Son zamanlarda “{name}” eylemini {count} istekte onayladınız ve hiç reddetmediniz. Size sorulmadan izin verilsin mi?}}",
@@ -3060,7 +3067,23 @@
       "notification": "{count, plural, one {{count} “{name}” mesajını açmadan kaldırdınız. Uygulama dışına gönderilmesin mi?} other {Üst üste {count} “{name}” mesajını açmadan kaldırdınız. Uygulama dışına gönderilmesin mi?}}",
       "stop": "Göndermeyi bırak",
       "send": "Göndermeye devam et",
-      "stopped": "Bu mesajlar artık uygulamada kalıyor. Geri almak için: {place}."
+      "stopped": "Bu mesajlar artık uygulamada kalıyor. Geri almak için: {place}.",
+      "limit": "{count, plural, one {Aynı sınır, son 7 günde {count} isteğinizi durdurdu: {name}. Yükseltilsin mi?} other {Aynı sınır, son 7 günde {count} isteğinizi durdurdu: {name}. Yükseltilsin mi?}}",
+      "limitAbout": "Bu değerler, bu isteklerin kullandıklarından yola çıkılarak oluşturulur ve her istek için geçerlidir. Daha yüksek bir sınır, bir isteğin daha fazla kullanmasına izin verir, bu nedenle maliyeti artabilir; bütçeler yine de onu durdurur.",
+      "fields": {
+        "turns": "Model dönüşleri",
+        "actions": "Eylemler",
+        "ktokens": "Binlerce token",
+        "minutes": "Çalışma dakikaları"
+      },
+      "change": "{now} değerinden {then} değerine",
+      "raise": "Bu değerleri kullan",
+      "raiseGoOn": "Bu değerleri kullan ve devam et",
+      "askAdmin": "Bir yöneticiye sor",
+      "other": "Başka değerler seç",
+      "keep": "Olduğu gibi bırak",
+      "raised": "Her istek için kaydedildi. Değiştirmek için: {place}.",
+      "asked": "Yöneticilere gönderildi. Yanıtladıklarında size bildirilir."
     },
     "learned": {
       "title": "Bragnan'ın öğrendikleri",
@@ -3129,6 +3152,16 @@
     "label": "Bragnan'a bıraktığım görevleri yapın",
     "help": "Bir seferde bir tane ve en fazla 24 saatte {$tasksAloneADay} tane. Her biri modelinize bir istektir ve bütçenizden sayılır; onayınızı gerektirenler size sorar. Kapalıyken, yalnızca “Bragnan İçin” olarak işaretlenirler.",
     "open": "Görevlerimi görün"
+  },
+  "goOnAlone": {
+    "title": "Bir istek bir sınıra ulaştığında",
+    "about": "Sistem, bir isteğin kullanabileceklerini sınırlar: adımlar, eylemler, tokenler ve zaman. Bir sınıra ulaşıldığında, istek bulduklarıyla sizi bekler. Ayrıca kendi kendine devam edebilir, böylece uzun çalışma siz olmadan sona erer.",
+    "label": "Bir isteğin kendi kendine devam etmesine izin ver",
+    "help": "Her seferinde, aynı miktarı tekrar kullanabilir, bu nedenle maliyeti artabilir. Bütçeler yine de onu durdurur ve ona verdiğiniz süre de durdurur. Son seferden sonra sizi bekler; bir otomasyon sahip olduklarıyla sona erer.",
+    "off": "Hayır, beni beklesin",
+    "times": "{count, plural, one {İstek başına bir kez} other {İstek başına en fazla # kez}}",
+    "capped": "Bir yönetici en fazla {count, plural, one {bir kez} other {# kez}} izin veriyor.",
+    "forbidden": "Bir yönetici, bir isteğin bir sınıra ulaştığında her zaman beklemesini kararlaştırdı."
   },
   "automationCare": {
     "title": "Gelişen Otomasyonlar",
@@ -12597,6 +12630,16 @@
         "helpers": "Yardımcılar",
         "at_once": "Aynı anda yardımcılar",
         "at_onceHint": "Kaç yardımcının yan yana çalıştığı. Daha fazlası daha hızlıdır ve sunucuyu ve sağlayıcının sınırlarını daha fazla kullanır."
+      },
+      "go_on_alone": {
+        "name": "Bir sınıra ulaşıldığında kendi kendine devam etme",
+        "about": "Kişilerin, yukarıdaki sınırlara ulaşıldığında bir isteğin kendi kendine devam etmesine kaç kez izin verebileceği (beklemek yerine). Her seferinde aynı miktarı tekrar kullanabilir. Herkes, Bragnan'ım, Asistan bölümünden bu sayıya kadar seçim yapar; seçim yapılmazsa istek bekler.",
+        "value_10": "En fazla 10 kez",
+        "value_5": "En fazla 5 kez",
+        "value_3": "En fazla 3 kez",
+        "value_2": "En fazla iki kez",
+        "value_1": "En fazla bir kez",
+        "value_off": "Asla: istek her zaman bekler"
       },
       "thinking": {
         "name": "Bragnan'ın ne kadar düşüneceğini seçme",

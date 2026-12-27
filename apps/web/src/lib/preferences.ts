@@ -113,9 +113,21 @@ export const useTogether = () => usePreference("together", true);
 
 /** Whether what the person corrects by hand teaches Bragnan (ADR-0134), and what of it does. */
 export const useCorrectionsOn = () => usePreference("corrections", true);
-export const CORRECTION_KINDS = ["topics", "files", "tasks", "drafts", "approvals", "notifications"] as const;
+export const CORRECTION_KINDS = [
+  "topics",
+  "files",
+  "tasks",
+  "drafts",
+  "approvals",
+  "notifications",
+  "limits",
+] as const;
 export type CorrectionKind = (typeof CORRECTION_KINDS)[number];
 export const useLearnsFrom = (kind: CorrectionKind) => usePreference(`corrections_${kind}`, true);
+
+/** How many times a request may go on by itself at a limit of the instance (ADR-0223). 0: it waits. */
+export const GO_ON_TIMES = [0, 1, 2, 3, 5, 10] as const;
+export const useGoOnAlone = () => usePreference("go_on_alone", 0);
 
 /** What Bragnan does when it looks over the memory (ADR-0191). */
 export const MEMORY_TIDY = ["propose", "apply", "off"] as const;

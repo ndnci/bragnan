@@ -2228,7 +2228,9 @@
       "hintCost": "It goes on once you take its budget away; a time still limits it. An administrator can enter the price of this model in Administration, Models, so that budgets count it. Give me what you have: it writes its conclusion from what it found, without starting anything new.",
       "hintOwn": "It goes on once you raise what you gave it. Give me what you have: it writes its conclusion from what it found, without starting anything new.",
       "setting": "Change this limit for every request",
-      "hintAdmin": "An administrator can raise it for every request, in {tab}."
+      "hintAdmin": "An administrator can raise it for every request, in {tab}.",
+      "alone": "Let requests go on by themselves",
+      "wentOn": "I reached a limit of the instance and went on by myself: {count} of {most}."
     },
     "reports": {
       "title": "What it shared on the way"
@@ -2252,6 +2254,7 @@
       },
       "thinkingUnheard": "{model} does not allow it: it thought as it usually does.",
       "rounds": "{count, plural, one {Given more once} other {Given more # times}}",
+      "wentOn": "{count, plural, one {Went on by itself once} other {Went on by itself # times}}",
       "change": "Change the budget or the time",
       "researchOn": "Turn deep research on",
       "researchOff": "Turn deep research off",
@@ -3051,6 +3054,10 @@
       "label": "The messages I never open",
       "help": "You remove messages of the same kind without opening them: Bragnan proposes to stop sending them to your devices, by email and in your chats. They stay in the app, and nothing changes until you say yes."
     },
+    "limits": {
+      "label": "The limits that stop my requests",
+      "help": "The same limit stops several of your requests: Bragnan proposes a better one, made from what they used, or to ask an administrator for it. Nothing changes until you say yes."
+    },
     "proposals": {
       "title": "Bragnan can spare you this",
       "approval": "{count, plural, one {You approved “{name}” in {count} request lately, and never refused it. Allow it without being asked?} other {You approved “{name}” in {count} requests lately, and never refused it. Allow it without being asked?}}",
@@ -3060,7 +3067,23 @@
       "notification": "{count, plural, one {You removed {count} message “{name}” without opening it. Stop sending them outside of the app?} other {You removed {count} messages “{name}” in a row without opening them. Stop sending them outside of the app?}}",
       "stop": "Stop sending them",
       "send": "Keep sending them",
-      "stopped": "These messages now stay in the app. To take it back: {place}."
+      "stopped": "These messages now stay in the app. To take it back: {place}.",
+      "limit": "{count, plural, one {The same limit stopped {count} of your requests in the last 7 days: {name}. Raise it?} other {The same limit stopped {count} of your requests in the last 7 days: {name}. Raise it?}}",
+      "limitAbout": "These values are made from what those requests used, and apply to every request. A higher limit lets a request use more, so it can cost more; budgets still stop it.",
+      "fields": {
+        "turns": "Model turns",
+        "actions": "Actions",
+        "ktokens": "Thousands of tokens",
+        "minutes": "Minutes of work"
+      },
+      "change": "From {now} to {then}",
+      "raise": "Use these values",
+      "raiseGoOn": "Use these values and go on",
+      "askAdmin": "Ask an administrator",
+      "other": "Choose other values",
+      "keep": "Keep it as it is",
+      "raised": "Saved for every request. To change it: {place}.",
+      "asked": "Sent to the administrators. You are told when they answer."
     },
     "learned": {
       "title": "What Bragnan learned",
@@ -3129,6 +3152,16 @@
     "label": "Do the tasks I leave to Bragnan",
     "help": "One at a time, and {$tasksAloneADay} in 24 hours at most. Each is a request to your model and counts in your budget; what needs your agreement still asks you. Turned off, they are only marked “For Bragnan”.",
     "open": "See my tasks"
+  },
+  "goOnAlone": {
+    "title": "When a request reaches a limit",
+    "about": "The instance limits what one request may use: steps, actions, tokens and time. At a limit, a request waits for you with what it found. It can also go on by itself, so that long work ends without you.",
+    "label": "Let a request go on by itself",
+    "help": "Each time, it may use as much again, so it can cost more. The budgets still stop it, and so does the time you gave it. After the last time it waits for you; an automation ends with what it has.",
+    "off": "No, it waits for me",
+    "times": "{count, plural, one {Once per request} other {Up to # times per request}}",
+    "capped": "An administrator allows {count, plural, one {it once} other {# times}} at most.",
+    "forbidden": "An administrator decided that a request always waits at a limit."
   },
   "automationCare": {
     "title": "Automations that improve",
@@ -12597,6 +12630,16 @@
         "helpers": "Helpers",
         "at_once": "Helpers at once",
         "at_onceHint": "How many helpers work side by side. More is faster, and uses more of the server and of the provider’s limits."
+      },
+      "go_on_alone": {
+        "name": "Going on alone at a limit",
+        "about": "How many times people may let one request go on by itself at the limits above, instead of waiting for them. Each time it may use as much again. Everyone chooses in My Bragnan, Assistant, up to this number; without a choice, a request waits.",
+        "value_10": "Up to 10 times",
+        "value_5": "Up to 5 times",
+        "value_3": "Up to 3 times",
+        "value_2": "Twice at most",
+        "value_1": "Once at most",
+        "value_off": "Never: a request always waits"
       },
       "thinking": {
         "name": "Choosing how much Bragnan thinks",

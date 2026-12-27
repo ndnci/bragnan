@@ -75,6 +75,7 @@
   "feature_request_title": "{name} demande une fonctionnalité : {feature}",
   "setting_request_title": "{name} demande un réglage : {setting}",
   "setting_request_body": "Ouvrez ce message pour accepter ou refuser.",
+  "limit_ask_note": "La même limite a arrêté {count} de mes demandes ces 7 derniers jours. Je demande ces valeurs, calculées à partir de ce qu’elles ont utilisé.",
   "setting_on_title": "Accepté : {setting}",
   "setting_on_body": "Un administrateur a modifié ce réglage. Ouvrez votre demande pour continuer.",
   "part_on_title": "En cours d’installation : {setting}",

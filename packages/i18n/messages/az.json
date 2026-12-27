@@ -2228,7 +2228,9 @@
       "hintCost": "Büdcəni götürdükdən sonra davam edir; vaxt hələ də onu məhdudlaşdırır. Administrator bu modelin qiymətini İdarəetmə, Modellər bölməsində daxil edə bilər ki, büdcələr onu nəzərə alsın. Mənə əlinizdə olanı verin: o, tapdıqlarından nəticə çıxarır, yeni bir şeyə başlamadan.",
       "hintOwn": "Ona verdiyinizi artırdıqdan sonra davam edir. Nəyin varsa ver: tapdıqlarından nəticə çıxarır, yeni bir şeyə başlamadan.",
       "setting": "Hər sorğu üçün bu limiti dəyişdir",
-      "hintAdmin": "Administrator hər sorğu üçün onu {tab} bölməsində artıra bilər."
+      "hintAdmin": "Administrator hər sorğu üçün onu {tab} bölməsində artıra bilər.",
+      "alone": "Sorğuların özbaşına davam etməsinə icazə verin",
+      "wentOn": "Nümunənin limitinə çatdım və özbaşına davam etdim: {count} / {most}."
     },
     "reports": {
       "title": "Yolda paylaşdıqları"
@@ -2252,6 +2254,7 @@
       },
       "thinkingUnheard": "{model} buna icazə vermir: o, həmişəki kimi düşündü.",
       "rounds": "{count, plural, one {Bir dəfə daha verildi} other {# dəfə daha verildi}}",
+      "wentOn": "{count, plural, one {Özbaşına 1 dəfə davam etdi} other {Özbaşına # dəfə davam etdi}}",
       "change": "Büdcəni və ya vaxtı dəyiş",
       "researchOn": "Dərin araşdırmanı aç",
       "researchOff": "Dərin araşdırmanı bağla",
@@ -3051,6 +3054,10 @@
       "label": "Heç açmadığım mesajlar",
       "help": "Eyni növ mesajları açmadan silirsiniz: Bragnan onları cihazlarınıza, e-poçtunuza və söhbətlərinizə göndərməyi dayandırmağı təklif edir. Onlar tətbiqdə qalır və siz razılaşana qədər heç nə dəyişmir."
     },
+    "limits": {
+      "label": "Sorğularımı dayandıran limitlər",
+      "help": "Eyni limit bir neçə sorğunuzu dayandırır: Bragnan istifadə etdiklərinə əsaslanaraq daha yaxşısını təklif edir və ya administratora müraciət etməyi təklif edir. Siz razı olana qədər heç nə dəyişmir."
+    },
     "proposals": {
       "title": "Bragnan sizi bu zəhmətdən qurtara bilər",
       "approval": "{count, plural, one {Son vaxtlar “{name}” əməliyyatını {count} sorğuda təsdiqlədiniz və heç vaxt rədd etmədiniz. Sizdən soruşulmadan icazə verilsin?} other {Son vaxtlar “{name}” əməliyyatını {count} sorğuda təsdiqlədiniz və heç vaxt rədd etmədiniz. Sizdən soruşulmadan icazə verilsin?}}",
@@ -3060,7 +3067,23 @@
       "notification": "{count, plural, one {Açmadan {count} “{name}” mesajını sildiniz. Onları tətbiqdən kənara göndərmək dayandırılsın?} other {Açmadan ard-arda {count} “{name}” mesajını sildiniz. Onları tətbiqdən kənara göndərmək dayandırılsın?}}",
       "stop": "Göndərməyi dayandır",
       "send": "Göndərməyə davam et",
-      "stopped": "Bu mesajlar indi tətbiqdə qalır. Geri qaytarmaq üçün: {place}."
+      "stopped": "Bu mesajlar indi tətbiqdə qalır. Geri qaytarmaq üçün: {place}.",
+      "limit": "{count, plural, one {Eyni limit son 7 gündə {count} sorğunuzu dayandırdı: {name}. Qaldıraq?} other {Eyni limit son 7 gündə {count} sorğunuzu dayandırdı: {name}. Qaldıraq?}}",
+      "limitAbout": "Bu dəyərlər həmin sorğuların istifadə etdiklərinə əsaslanır və hər sorğuya tətbiq olunur. Daha yüksək limit sorğunun daha çox istifadə etməsinə imkan verir, beləliklə daha baha başa gələ bilər; büdcələr hələ də onu dayandırır.",
+      "fields": {
+        "turns": "Model dönüşləri",
+        "actions": "Hərəkətlər",
+        "ktokens": "Minlərlə token",
+        "minutes": "İş dəqiqələri"
+      },
+      "change": "{now} -dən {then} -ə",
+      "raise": "Bu dəyərlərdən istifadə edin",
+      "raiseGoOn": "Bu dəyərlərdən istifadə edin və davam edin",
+      "askAdmin": "Administratora müraciət edin",
+      "other": "Başqa dəyərlər seçin",
+      "keep": "Olduğu kimi saxlayın",
+      "raised": "Hər sorğu üçün saxlanıldı. Dəyişdirmək üçün: {place}.",
+      "asked": "Administratorlara göndərildi. Cavab verdikdə sizə xəbər veriləcək."
     },
     "learned": {
       "title": "Bragnan nə öyrənib",
@@ -3129,6 +3152,16 @@
     "label": "Bragnana buraxdığım tapşırıqları yerinə yetir",
     "help": "Bir-bir, ən çoxu 24 saatda {$tasksAloneADay} dəfə. Hər biri modelinizə bir sorğudur və büdcənizdən hesablanır; razılığınızı tələb edənlər hələ də sizdən soruşur. Söndürüldükdə, yalnız “Bragnan üçün” olaraq qeyd olunur.",
     "open": "Tapşırıqlarımı gör"
+  },
+  "goOnAlone": {
+    "title": "Sorğu limitə çatdıqda",
+    "about": "Nümunə bir sorğunun istifadə edə biləcəyini məhdudlaşdırır: addımlar, hərəkətlər, tokenlər və vaxt. Limitdə, sorğu tapdıqları ilə sizi gözləyir. O, həmçinin özbaşına davam edə bilər ki, uzun iş siz olmadan bitsin.",
+    "label": "Sorğunun özbaşına davam etməsinə icazə verin",
+    "help": "Hər dəfə eyni miqdarda istifadə edə bilər, buna görə daha baha başa gələ bilər. Büdcələr hələ də onu dayandırır, verdiyiniz vaxt da. Son dəfədən sonra sizi gözləyir; avtomatlaşdırma nəyi varsa onunla bitir.",
+    "off": "Xeyr, məni gözləyir",
+    "times": "{count, plural, one {Sorğu başına 1 dəfə} other {Sorğu başına # dəfəyə qədər}}",
+    "capped": "Administrator ən çox {count, plural, one {1 dəfə} other {# dəfə}} icazə verir.",
+    "forbidden": "Administrator qərar verdi ki, sorğu həmişə limitdə gözləyir."
   },
   "automationCare": {
     "title": "Yaxşılaşdıran avtomatlaşdırmalar",
@@ -12597,6 +12630,16 @@
         "helpers": "Köməkçilər",
         "at_once": "Eyni anda köməkçilər",
         "at_onceHint": "Neçə köməkçinin eyni anda işlədiyi. Daha çox olması daha sürətli olur, lakin server və provayder limitlərindən daha çox istifadə edir."
+      },
+      "go_on_alone": {
+        "name": "Limitdə təkbaşına davam etmə",
+        "about": "İnsanların yuxarıdakı limitlərdə bir sorğunun özbaşına davam etməsinə neçə dəfə icazə verə biləcəyi, onları gözləmək əvəzinə. Hər dəfə eyni miqdarda istifadə edə bilər. Hər kəs Mənim Bragnan, Köməkçi bölməsində bu rəqəmə qədər seçir; seçim olmadan sorğu gözləyir.",
+        "value_10": "10 dəfəyə qədər",
+        "value_5": "5 dəfəyə qədər",
+        "value_3": "3 dəfəyə qədər",
+        "value_2": "Ən çoxu 2 dəfə",
+        "value_1": "Ən çoxu 1 dəfə",
+        "value_off": "Heç vaxt: sorğu həmişə gözləyir"
       },
       "thinking": {
         "name": "Bragnan'ın nə qədər düşünəcəyini seçmək",

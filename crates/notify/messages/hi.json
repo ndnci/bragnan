@@ -75,6 +75,7 @@
   "feature_request_title": "{name} एक सुविधा का अनुरोध करता है: {feature}",
   "setting_request_title": "{name} एक सेटिंग मांगता है: {setting}",
   "setting_request_body": "स्वीकार या अस्वीकार करने के लिए यह संदेश खोलें।",
+  "limit_ask_note": "पिछले 7 दिनों में एक ही सीमा ने मेरे {count} अनुरोध रोक दिए। मैं इन मानों का अनुरोध करता/करती हूँ, जो उनके उपयोग से निकाले गए हैं।",
   "setting_on_title": "स्वीकृत: {setting}",
   "setting_on_body": "एक प्रशासक ने यह सेटिंग बदल दी। इसे जारी रखने के लिए अपना अनुरोध खोलें।",
   "part_on_title": "इंस्टॉल हो रहा है: {setting}",

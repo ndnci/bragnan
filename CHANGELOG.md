@@ -13,6 +13,15 @@ its Conventional Commits.
 - **The sphere catches your eye when something waits for you**: its colour and the light around it beat, for an approval as for a limit. It
   stays still if your device asks for less movement.
 
+### Work that does not wait for you
+- **When the same limit keeps stopping your requests, Bragnan says so and proposes better values**, made from what those requests used: in your
+  inbox, and under the request that waits. Accept them, choose others, or keep the limit. If you do not manage the instance, one press sends
+  them to an administrator.
+- **A request can go on by itself at a limit**, up to 10 times, instead of waiting for you: **My Bragnan → Assistant → When a request reaches
+  a limit**. Off until you choose it, since it can cost more. Budgets, and the time you gave, still stop it. Your automations
+  follow it too. An administrator can lower that number, or turn it off.
+  ([Fewer stops](https://github.com/ndnci/bragnan/blob/main/docs/guide/deep-research.md#fewer-stops))
+
 ### Live
 - **Your inbox, your tables, your automations, your computers and the members of a space follow what changes at once**, on the web and on the
   phone. They were read again every 5 to 30 seconds before, and the count of the inbox on the phone only when you came back to it. An open

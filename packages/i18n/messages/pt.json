@@ -2228,7 +2228,9 @@
       "hintCost": "Continua assim que retirar o seu orçamento; um tempo ainda o limita. Um administrador pode inserir o preço deste modelo em Administração, Modelos, para que os orçamentos o contabilizem. Dê-me o que tem: escreve a sua conclusão a partir do que encontrou, sem iniciar nada de novo.",
       "hintOwn": "Continua assim que aumentar o que lhe deu. Dê-me o que tem: escreve a sua conclusão a partir do que encontrou, sem iniciar nada novo.",
       "setting": "Alterar este limite para cada pedido",
-      "hintAdmin": "Um administrador pode aumentá-lo para cada pedido, em {tab}."
+      "hintAdmin": "Um administrador pode aumentá-lo para cada pedido, em {tab}.",
+      "alone": "Deixar os pedidos prosseguirem sozinhos",
+      "wentOn": "Atingi um limite da instância e prossegui sozinho: {count} de {most}."
     },
     "reports": {
       "title": "O que partilhou pelo caminho"
@@ -2252,6 +2254,7 @@
       },
       "thinkingUnheard": "{model} não permite: pensou como de costume.",
       "rounds": "{count, plural, one {Recebeu mais uma vez} other {Recebeu mais # vezes}}",
+      "wentOn": "{count, plural, one {Prosseguiu sozinho uma vez} other {Prosseguiu sozinho # vezes}}",
       "change": "Alterar o orçamento ou o tempo",
       "researchOn": "Ativar pesquisa aprofundada",
       "researchOff": "Desativar pesquisa aprofundada",
@@ -3051,6 +3054,10 @@
       "label": "As mensagens que nunca abro",
       "help": "Remove mensagens do mesmo tipo sem as abrir: o Bragnan propõe deixar de as enviar para os seus dispositivos, por e-mail e nos seus chats. Elas permanecem na aplicação e nada muda até dizer que sim."
     },
+    "limits": {
+      "label": "Os limites que param os meus pedidos",
+      "help": "O mesmo limite para vários dos seus pedidos: o Bragnan propõe um melhor, baseado no que eles usaram, ou peça a um administrador. Nada muda até aceitar."
+    },
     "proposals": {
       "title": "O Bragnan pode poupar-lhe isto",
       "approval": "{count, plural, one {Aprovou “{name}” em {count} pedido recentemente e nunca o recusou. Permitir sem lhe perguntar?} other {Aprovou “{name}” em {count} pedidos recentemente e nunca o recusou. Permitir sem lhe perguntar?}}",
@@ -3060,7 +3067,23 @@
       "notification": "{count, plural, one {Removeu {count} mensagem “{name}” sem a abrir. Deixar de as enviar para fora da aplicação?} other {Removeu {count} mensagens “{name}” seguidas sem as abrir. Deixar de as enviar para fora da aplicação?}}",
       "stop": "Deixar de as enviar",
       "send": "Continuar a enviá-las",
-      "stopped": "Estas mensagens ficam agora na aplicação. Para desfazer: {place}."
+      "stopped": "Estas mensagens ficam agora na aplicação. Para desfazer: {place}.",
+      "limit": "{count, plural, one {O mesmo limite parou {count} dos seus pedidos nos últimos 7 dias: {name}. Aumentar?} other {O mesmo limite parou {count} dos seus pedidos nos últimos 7 dias: {name}. Aumentar?}}",
+      "limitAbout": "Estes valores são baseados no que esses pedidos usaram e aplicam-se a todos os pedidos. Um limite maior permite que um pedido use mais, pelo que pode custar mais; os orçamentos ainda o param.",
+      "fields": {
+        "turns": "Rodadas do modelo",
+        "actions": "Ações",
+        "ktokens": "Milhares de tokens",
+        "minutes": "Minutos de trabalho"
+      },
+      "change": "De {now} para {then}",
+      "raise": "Usar estes valores",
+      "raiseGoOn": "Usar estes valores e prosseguir",
+      "askAdmin": "Perguntar a um administrador",
+      "other": "Escolher outros valores",
+      "keep": "Manter como está",
+      "raised": "Guardado para todos os pedidos. Para alterar: {place}.",
+      "asked": "Enviado aos administradores. Será avisado quando eles responderem."
     },
     "learned": {
       "title": "O que o Bragnan aprendeu",
@@ -3129,6 +3152,16 @@
     "label": "Fazer as tarefas que deixo para Bragnan",
     "help": "Uma de cada vez, e no máximo {$tasksAloneADay} em 24 horas. Cada uma é um pedido ao seu modelo e conta no seu orçamento; o que precisa da sua concordância ainda lhe pergunta. Desativadas, são apenas marcadas como “Para Bragnan”.",
     "open": "Ver as minhas tarefas"
+  },
+  "goOnAlone": {
+    "title": "Quando um pedido atinge um limite",
+    "about": "A instância limita o que um pedido pode usar: etapas, ações, tokens e tempo. Ao atingir um limite, o pedido espera por si com o que encontrou. Também pode prosseguir sozinho, para que trabalhos longos terminem sem si.",
+    "label": "Deixar um pedido prosseguir sozinho",
+    "help": "Cada vez, pode usar a mesma quantidade novamente, pelo que pode custar mais. Os orçamentos ainda o param, assim como o tempo que lhe deu. Após a última vez, espera por si; uma automação termina com o que tem.",
+    "off": "Não, espera por mim",
+    "times": "{count, plural, one {Uma vez por pedido} other {Até # vezes por pedido}}",
+    "capped": "Um administrador permite {count, plural, one {apenas uma vez} other {# vezes}} no máximo.",
+    "forbidden": "Um administrador decidiu que um pedido espera sempre ao atingir um limite."
   },
   "automationCare": {
     "title": "Automações que melhoram",
@@ -12597,6 +12630,16 @@
         "helpers": "Ajudantes",
         "at_once": "Ajudantes simultâneos",
         "at_onceHint": "Quantos ajudantes trabalham lado a lado. Mais é mais rápido e consome mais do servidor e dos limites do fornecedor."
+      },
+      "go_on_alone": {
+        "name": "Prosseguir sozinho ao atingir um limite",
+        "about": "Quantas vezes as pessoas podem permitir que um pedido prossiga sozinho nos limites acima, em vez de esperar por eles. Cada vez, pode usar a mesma quantidade novamente. Cada um escolhe em O meu Bragnan, Assistente, até este número; sem escolha, o pedido espera.",
+        "value_10": "Até 10 vezes",
+        "value_5": "Até 5 vezes",
+        "value_3": "Até 3 vezes",
+        "value_2": "No máximo duas vezes",
+        "value_1": "No máximo uma vez",
+        "value_off": "Nunca: um pedido espera sempre"
       },
       "thinking": {
         "name": "Escolher quanto o Bragnan pensa",

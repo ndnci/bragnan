@@ -127,6 +127,9 @@ export interface RunLimits {
   reason: string | null;
   /** How many times the instance's limits were given again. */
   rounds: number;
+  /** How many of them it went on by itself, and how often it may (ADR-0223). */
+  wentOn: number;
+  wentOnMost: number;
 }
 
 /** What a request in deep research said of its progress (`share_progress`). */
@@ -593,6 +596,8 @@ export function useRunStream(runId: string, { fresh = false, quiet = false } = {
         research?: string | null;
         research_reason?: string | null;
         rounds?: number;
+        went_on?: number;
+        went_on_most?: number;
       };
       const research = (["person", "agent", "never"] as const).find((r) => r === p.research) ?? null;
       setView((v) => ({
@@ -603,6 +608,8 @@ export function useRunStream(runId: string, { fresh = false, quiet = false } = {
           research,
           reason: p.research_reason ?? null,
           rounds: p.rounds ?? 0,
+          wentOn: p.went_on ?? 0,
+          wentOnMost: p.went_on_most ?? v.limits?.wentOnMost ?? 0,
         },
       }));
       void qc.invalidateQueries({ queryKey: ["runs", "limits", runId] });

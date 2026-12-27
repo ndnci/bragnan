@@ -75,6 +75,7 @@
   "feature_request_title": "{name} bir özellik istiyor: {feature}",
   "setting_request_title": "{name} bir ayar istiyor: {setting}",
   "setting_request_body": "Kabul etmek veya reddetmek için bu mesajı açın.",
+  "limit_ask_note": "Aynı sınır son 7 günde {count} isteğimi durdurdu. Kullandıklarına göre hesaplanan bu değerleri istiyorum.",
   "setting_on_title": "Kabul edildi: {setting}",
   "setting_on_body": "Bir yönetici bu ayarı değiştirdi. Devam etmek için isteğinizi açın.",
   "part_on_title": "Yükleniyor: {setting}",

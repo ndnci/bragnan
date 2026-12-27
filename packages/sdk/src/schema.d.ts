@@ -4593,7 +4593,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Yes or no to what is proposed: a tool that stops asking, messages that stay in the app. */
+        /** Yes or no to what is proposed: a tool that stops asking, messages that stay in the app, better limits. */
         post: operations["answerHabitProposal"];
         delete?: never;
         options?: never;
@@ -11312,6 +11312,10 @@ export interface components {
             accept: boolean;
             key: string;
             kind: components["schemas"]["HabitProposalKind"];
+            /** @description For a limit, by field: other values than those proposed. */
+            values?: {
+                [key: string]: number;
+            };
         };
         /** @description A view of an answer, as it is written there. */
         AnswerView: {
@@ -14996,19 +15000,20 @@ export interface components {
         };
         /** @description Something the person does each time, that could be done once. */
         HabitProposal: {
-            /** @description The name of the tool, or the kind of message. */
+            /** @description The name of the tool, the kind of message, or the limit and what it is now. */
             key: string;
             kind: components["schemas"]["HabitProposalKind"];
+            limit?: components["schemas"]["LimitAdvice"] | null;
             /**
              * Format: int64
-             * @description How many times they did it.
+             * @description How many times they did it, or how many of their requests were stopped.
              */
             times: number;
             /** @description The tool in English, for one that the apps have no name for. */
             title?: string | null;
         };
         /** @enum {string} */
-        HabitProposalKind: "approval" | "notification";
+        HabitProposalKind: "approval" | "notification" | "limit";
         Habits: {
             /** @description What was learned, the latest first. */
             learned: components["schemas"]["Habit"][];
@@ -15800,6 +15805,38 @@ export interface components {
          * @enum {string}
          */
         LayoutScreen: "wide" | "phone";
+        /** @description Better limits, made from what the stopped requests used. */
+        LimitAdvice: {
+            /** @description This person's role does not cover the setting: accepting asks the administrators. */
+            asks: boolean;
+            /** @description The one that stopped them first, then those they would have met next. */
+            changes: components["schemas"]["LimitRaise"][];
+            /** @description Why the requests stopped, as `stop_reason` says it. */
+            reason: string;
+            /**
+             * Format: uuid
+             * @description The latest request it stopped.
+             */
+            run_id: string;
+            /** @description The setting of the instance: `request_limits`, or `research` for deep research. */
+            unit: string;
+        };
+        /** @description One field of the setting, what it is and what it would become. */
+        LimitRaise: {
+            /** @description `turns`, `actions`, `ktokens` (thousands of tokens) or `minutes`. */
+            field: string;
+            /** Format: int32 */
+            max: number;
+            /**
+             * Format: int32
+             * @description What the instance accepts.
+             */
+            min: number;
+            /** Format: int32 */
+            now: number;
+            /** Format: int32 */
+            then: number;
+        };
         /** @description What changes in what a request may use; what is left out stays. */
         LimitsRequest: {
             /**
@@ -16564,6 +16601,11 @@ export interface components {
             agent?: components["schemas"]["AgentDto"] | null;
             /** @description What this instance offers, among the features with a switch of their own (ADR-0157). */
             features: string[];
+            /**
+             * Format: int32
+             * @description The most times it lets one request go on by itself at a limit; 0: never (ADR-0223).
+             */
+            go_on_alone_most: number;
             /** @description The arrangement of the home screen of who chose nothing: one of `contracts/layouts.json`. */
             home_layout: string;
             /**
@@ -18026,12 +18068,19 @@ export interface components {
             corrections_drafts: boolean;
             /** @description The files the assistant made that they put in another folder. */
             corrections_files: boolean;
+            /** @description The limits that stop their requests again and again: better ones are proposed (ADR-0223). */
+            corrections_limits: boolean;
             /** @description The messages they remove without opening them: it is proposed to stop sending them. */
             corrections_notifications: boolean;
             /** @description The tasks it created that they change. */
             corrections_tasks: boolean;
             /** @description The requests they file under a topic themselves teach it. */
             corrections_topics: boolean;
+            /**
+             * Format: int32
+             * @description How many times one request goes on by itself at a limit of the instance: 1, 2, 3, 5 or 10; 0 never.
+             */
+            go_on_alone: number;
             /**
              * @description The rows of the avatar's menu that also have a button in the bar at the top: a place of the menu
              *     (`files`, `tasks`…), `theme`, `logout`, or `workspace:<id>`.
@@ -19288,7 +19337,7 @@ export interface components {
             research_reason?: string | null;
             /**
              * Format: int32
-             * @description How many times the person gave it the limits of the instance again.
+             * @description How many times it was given the limits of the instance again.
              */
             rounds: number;
             /**
@@ -19326,6 +19375,11 @@ export interface components {
             urgent: boolean;
             waits?: components["schemas"]["Blocked"] | null;
             waits_for?: components["schemas"]["OtherRequestDto"] | null;
+            /**
+             * Format: int32
+             * @description How many of those it went on by itself, as its person lets it (ADR-0223).
+             */
+            went_on: number;
             /**
              * Format: int64
              * @description Minutes it worked so far, pauses and waits not counted.
@@ -21668,9 +21722,15 @@ export interface components {
             corrections_approvals?: boolean | null;
             corrections_drafts?: boolean | null;
             corrections_files?: boolean | null;
+            corrections_limits?: boolean | null;
             corrections_notifications?: boolean | null;
             corrections_tasks?: boolean | null;
             corrections_topics?: boolean | null;
+            /**
+             * Format: int32
+             * @description 0, 1, 2, 3, 5 or 10.
+             */
+            go_on_alone?: number | null;
             /** @description The whole list, empty for none. */
             header?: string[] | null;
             /** @description The whole list, empty for none; 2 to 80 characters each. */
@@ -34319,6 +34379,14 @@ export interface operations {
                 };
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };

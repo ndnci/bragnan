@@ -75,6 +75,7 @@
   "feature_request_title": "{name}が機能をリクエスト: {feature}",
   "setting_request_title": "{name} が設定をリクエストしています: {setting}",
   "setting_request_body": "このメッセージを開いて承認または拒否してください。",
+  "limit_ask_note": "過去7日間に、同じ上限で私のリクエストが{count}件止まりました。実際の使用量から計算したこれらの値への変更をお願いします。",
   "setting_on_title": "承認されました: {setting}",
   "setting_on_body": "管理者がこの設定を変更しました。リクエストを開いて続行してください。",
   "part_on_title": "インストール中: {setting}",
