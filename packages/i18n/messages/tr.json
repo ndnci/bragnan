@@ -6909,6 +6909,7 @@
     "fullNotes": "Tam notlar",
     "noNotes": "Bu sürüm için not yok.",
     "breaking": "Bu sürüm, güncellemeden önce dikkatinizi gerektiren değişiklikler içeriyor. Önce tam notları okuyun.",
+    "breakingOnTheWay": "Önce {versions} için tam notları da okuyun: bu güncelleme, orada anlatılan ve dikkatinizi gerektiren değişiklikleri de içerir.",
     "howTitle": "Nasıl güncellenir",
     "howIntro": "Bu kurulumun yöneticisi ve platform bağlantısı yok, bu nedenle güncelleme sunucuda yapılır.",
     "stepBackup": "Bir yedek alın ve yeni sürüm iyi çalışana kadar saklayın.",
@@ -6920,7 +6921,7 @@
     "checkNowOff": "Önce kontrolleri açın.",
     "checksLabel": "Yeni sürümleri ara",
     "checksHelp": "Bragnan, imzalı sürüm listesini her altı saatte bir okur.",
-    "availableMany": "Bragnan {version} mevcut, sizinkinden {count} sürüm sonra. Her birinin Değişiklik Günlüğü, neyi değiştirdiğini söyler.",
+    "availableMany": "Bragnan {version} mevcut, sizinkinden {count} sürüm sonra. Her birinin Değişiklik Günlüğü, neyi değiştirdiğini söyler. En son sürüm diğerlerinin tümünü içerir: doğrudan onu yükleyin veya istediğinizi seçin.",
     "noBundle": "Bu sürüm, dağıtım dosyalarını listelemiyor: elle güncelleyin.",
     "managerSilent": "Yönetici yanıt vermiyor. Kabının çalıştığını kontrol edin.",
     "updateTitle": "{version} sürümüne güncelle",
@@ -6972,6 +6973,7 @@
     "auto": {
       "next": "Bragnan {version}, {time} ({zone}) saatinde kendini yükler, eğer biri daha önce yapmazsa.",
       "nothing": "Şu an için kendiliğinden yüklenecek bir şey yok. Saat, ilk yöneticinin saatinden okunur ({zone}).",
+      "waits": "{version} sürümünden itibaren hiçbir şey kendiliğinden yüklenmez: dikkatinizi gerektiren değişiklikler içeriyor.",
       "needsManager": "Bu sunucuda hiçbir şey kendiliğinden yüklenmez: yönetici gerektirir, bu kurulumda yok.",
       "connectFirst": "Henüz hiçbir şey kendiliğinden yüklenmiyor: önce Bragnan'ı platformuna bağlayın.",
       "failed": "Bragnan {version} kendini yükleyemedi ve tekrar denenmiyor. Yine de Güncelle'ye basabilirsiniz."

@@ -6909,6 +6909,7 @@
     "fullNotes": "Notes complètes",
     "noNotes": "Pas de notes pour cette version.",
     "breaking": "Cette version contient des changements à examiner avant de mettre à jour. Lisez d’abord les notes complètes.",
+    "breakingOnTheWay": "Lisez aussi d’abord les notes complètes de {versions} : cette mise à jour en contient les changements, qui sont à examiner.",
     "howTitle": "Comment mettre à jour",
     "howIntro": "Cette installation n’a ni manager ni connexion à une plateforme : la mise à jour se fait sur le serveur.",
     "stepBackup": "Faites une sauvegarde, et gardez-la tant que la nouvelle version n’a pas fait ses preuves.",
@@ -6920,7 +6921,7 @@
     "checkNowOff": "Activez d’abord la vérification.",
     "checksLabel": "Rechercher les nouvelles versions",
     "checksHelp": "Toutes les six heures, Bragnan lit la liste signée des versions.",
-    "availableMany": "Bragnan {version} est disponible, {count} versions après la vôtre. Le journal des modifications de chacune indique ce qu’elle change.",
+    "availableMany": "Bragnan {version} est disponible, {count} versions après la vôtre. Le journal des modifications de chacune indique ce qu’elle change. La dernière contient toutes les autres : installez-la directement, ou choisissez celle que vous voulez.",
     "noBundle": "Cette version ne liste pas ses fichiers de déploiement : mettez-la à jour à la main.",
     "managerSilent": "Le manager ne répond pas. Vérifiez que son conteneur tourne.",
     "updateTitle": "Mettre à jour vers {version}",
@@ -6972,6 +6973,7 @@
     "auto": {
       "next": "Bragnan {version} s’installe tout seul à {time} ({zone}), sauf si quelqu’un le fait avant.",
       "nothing": "Rien à installer tout seul pour l’instant. L’heure est lue sur l’horloge du premier administrateur ({zone}).",
+      "waits": "Rien ne s’installe tout seul à partir de la version {version} : elle contient des changements à examiner.",
       "needsManager": "Rien ne s’installe tout seul sur ce serveur : il faut le gestionnaire, que cette installation n’a pas.",
       "connectFirst": "Rien ne s’installe encore : connectez d’abord Bragnan à sa plateforme.",
       "failed": "Bragnan {version} ne s’est pas installé tout seul, et on ne réessaie pas. Vous pouvez toujours appuyer sur Mettre à jour."

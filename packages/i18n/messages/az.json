@@ -6909,6 +6909,7 @@
     "fullNotes": "Tam qeydlər",
     "noNotes": "Bu versiya üçün qeyd yoxdur.",
     "breaking": "Bu versiyada yeniləmədən əvvəl diqqətinizi tələb edən dəyişikliklər var. Əvvəlcə tam qeydləri oxuyun.",
+    "breakingOnTheWay": "Əvvəlcə {versions} üçün tam qeydləri də oxuyun: bu yeniləmədə orada yazılan, diqqətinizi tələb edən dəyişikliklər də var.",
     "howTitle": "Necə yeniləmək olar",
     "howIntro": "Bu quraşdırmada menecer və platforma əlaqəsi yoxdur, ona görə də yeniləmə serverdə aparılır.",
     "stepBackup": "Ehtiyat nüsxə yaradın və yeni versiya yaxşı işləyənə qədər saxlayın.",
@@ -6920,7 +6921,7 @@
     "checkNowOff": "Əvvəlcə yoxlamaları aktiv edin.",
     "checksLabel": "Yeni versiyaları axtar",
     "checksHelp": "Hər altı saatda, Bragnan imzalanmış buraxılış siyahısını oxuyur.",
-    "availableMany": "Bragnan {version} mövcuddur, sizinkindən {count} versiya sonra. Hər birinin Dəyişiklik jurnalı nəyi dəyişdiyini deyir.",
+    "availableMany": "Bragnan {version} mövcuddur, sizinkindən {count} versiya sonra. Hər birinin Dəyişiklik jurnalı nəyi dəyişdiyini deyir. Ən son versiya bütün digərlərini əhatə edir: onu birbaşa quraşdırın və ya istədiyinizi seçin.",
     "noBundle": "Bu versiya yerləşdirmə fayllarını siyahıya almır: onu əl ilə yeniləyin.",
     "managerSilent": "Menecer cavab vermir. Onun konteynerinin işlədiyini yoxlayın.",
     "updateTitle": "{version} versiyasına yenilə",
@@ -6972,6 +6973,7 @@
     "auto": {
       "next": "Bragnan {version} özünü {time} ({zone}) tarixində quraşdırır, əgər kimsə əvvəl etməzsə.",
       "nothing": "Hələlik öz-özünə quraşdırılacaq heç nə yoxdur. Vaxt ilk administratorun saatından oxunur ({zone}).",
+      "waits": "{version} versiyasından başlayaraq heç nə öz-özünə quraşdırılmır: onda diqqətinizi tələb edən dəyişikliklər var.",
       "needsManager": "Bu serverdə heç nə öz-özünə quraşdırılmır: menecer tələb olunur, bu quraşdırmada isə menecer yoxdur.",
       "connectFirst": "Hələ heç nə quraşdırılmır: əvvəlcə Bragnanı platformasına qoşun.",
       "failed": "Bragnan {version} özünü quraşdırmadı və bir daha cəhd edilmir. Siz hələ də Yenilə düyməsini basa bilərsiniz."

@@ -6909,6 +6909,7 @@
     "fullNotes": "Fullständiga anteckningar",
     "noNotes": "Inga anteckningar för denna version.",
     "breaking": "Denna version har ändringar som kräver din uppmärksamhet innan du uppdaterar. Läs de fullständiga anteckningarna först.",
+    "breakingOnTheWay": "Läs också de fullständiga anteckningarna för {versions} först: den här uppdateringen innehåller även de ändringarna, och de kräver din uppmärksamhet.",
     "howTitle": "Hur man uppdaterar",
     "howIntro": "Denna installation har ingen hanterare och ingen plattformsanslutning, så uppdateringen görs på servern.",
     "stepBackup": "Gör en säkerhetskopiering och behåll den tills den nya versionen fungerar bra.",
@@ -6920,7 +6921,7 @@
     "checkNowOff": "Slå på kontrollerna först.",
     "checksLabel": "Leta efter nya versioner",
     "checksHelp": "Var sjätte timme läser Bragnan den signerade listan över utgåvor.",
-    "availableMany": "Bragnan {version} är tillgänglig, {count} versioner efter din. Ändringsloggen för varje version anger vad den ändrar.",
+    "availableMany": "Bragnan {version} är tillgänglig, {count} versioner efter din. Ändringsloggen för varje version anger vad den ändrar. Den senaste innehåller alla de andra: installera den direkt eller välj någon av dem.",
     "noBundle": "Denna version listar inte sina distributionsfiler: uppdatera manuellt.",
     "managerSilent": "Hanteraren svarar inte. Kontrollera att dess container kör.",
     "updateTitle": "Uppdatera till {version}",
@@ -6972,6 +6973,7 @@
     "auto": {
       "next": "Bragnan {version} installerar sig själv klockan {time} ({zone}), om inte någon gör det innan.",
       "nothing": "Inget att installera av sig självt för tillfället. Tiden läses av från den första administratörens klocka ({zone}).",
+      "waits": "Inget installerar sig självt från och med version {version}: den har ändringar som kräver din uppmärksamhet.",
       "needsManager": "Inget installerar sig självt på denna server: det kräver hanteraren, som denna installation inte har.",
       "connectFirst": "Inget installerar sig självt än: anslut Bragnan till sin plattform först.",
       "failed": "Bragnan {version} installerade inte sig själv, och försöks inte igen. Du kan fortfarande trycka på Uppdatera."

@@ -89,6 +89,7 @@ make fmt && make lint && make test
 make sdk-generate        # when the HTTP API changed
 scripts/e2e.sh           # browser end-to-end tests
 make test-install        # the installer, when deploy/ changed (needs make docker-build)
+make test-update         # an older version published, updated to this one in one go (needs make docker-build)
 ```
 
 - **One change per pull request**, with the tests that prove it.

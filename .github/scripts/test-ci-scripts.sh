@@ -1,7 +1,7 @@
 #!/bin/sh
 # Tests of what-runs.sh, branch-health.sh and wait-for-ci.sh: which jobs a pull request runs, what follows a
 # full run, and when a commit may be published (ADR-0131); and of rust-test-part.sh, which shares the Rust
-# tests between the parts of their job. Run by ci.yml. It needs jq.
+# tests between the parts of their job; and of scripts/check-migrations.sh (ADR-0229). Run by ci.yml. It needs jq.
 #
 #   sh .github/scripts/test-ci-scripts.sh
 set -eu
@@ -40,6 +40,7 @@ runs "the tests of the static demo are not the end-to-end story" "apps/web/demo-
 runs "the installer" "deploy/install/install.sh" "true false false true"
 runs "the compose file" "deploy/compose/compose.yml" "true false false true"
 runs "the test of the installer" "scripts/test-install.sh" "true false false true"
+runs "the test of an update" "scripts/test-update.sh" "true false false true"
 runs "the workshop's image is a kit and an image" "deploy/docker/sandbox-workshop.Dockerfile" "true true false true"
 runs "both" "$(printf 'apps/web/e2e/helpers.ts\ndeploy/docker/web.Dockerfile')" "true false true true"
 runs "the workflow decides for both" ".github/workflows/ci.yml" "true false true true"
@@ -122,6 +123,39 @@ grep -qv '^--test [a-z_]*$' "$tmp/all" && fail "rust-test-part prints something 
 if printf 'only\n' | sh "$dir/rust-test-part.sh" 2 2 >/dev/null 2>&1; then fail "rust-test-part accepts an empty part"; fi
 if sh "$dir/rust-test-part.sh" 1 2 </dev/null >/dev/null 2>&1; then fail "rust-test-part accepts no name at all"; fi
 if printf 'a\nb\n' | sh "$dir/rust-test-part.sh" 3 2 >/dev/null 2>&1; then fail "rust-test-part accepts part 3 of 2"; fi
+
+# check-migrations.sh, in a repository of its own that has published 1 and 5.
+check_migrations=$(cd "$dir/../../scripts" && pwd)/check-migrations.sh
+migrations() { # NAME, pass or refuse, then what is done to the folder of the migrations
+  rm -rf "$tmp/repository"
+  mkdir -p "$tmp/repository/crates/db/migrations"
+  git init -q "$tmp/repository"
+  got=$(
+    cd "$tmp/repository/crates/db/migrations"
+    git config user.name t
+    git config user.email t@example.org
+    git config commit.gpgSign false
+    git config tag.gpgSign false
+    git config core.hooksPath /dev/null
+    echo one >20270101000001_one.sql
+    echo five >20270105000001_five.sql
+    git add .
+    git commit -qm "feat: one and five"
+    git tag v0.1.0
+    eval "$3"
+    if "$check_migrations" >/dev/null 2>&1; then echo pass; else echo refuse; fi
+  )
+  [ "$got" = "$2" ] || fail "check-migrations, $1: got $got"
+}
+migrations "nothing new" pass ":"
+migrations "a new one after the last" pass "echo six >20270106000001_six.sql"
+migrations "a new one before the last" refuse "echo three >20270103000001_three.sql"
+migrations "the same, committed" refuse \
+  "echo three >20270103000001_three.sql; git add .; git commit -qm 'feat: three'"
+migrations "a published one changed" refuse "echo other >20270101000001_one.sql"
+migrations "a published one removed" refuse "git rm -q 20270101000001_one.sql"
+migrations "a published one renamed" refuse "git mv 20270105000001_five.sql 20270106000001_five.sql"
+migrations "no version published" refuse "git tag -d v0.1.0 >/dev/null"
 
 if [ "$failures" -gt 0 ]; then
   echo "$failures failed" >&2

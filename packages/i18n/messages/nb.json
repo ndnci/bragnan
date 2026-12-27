@@ -6909,6 +6909,7 @@
     "fullNotes": "Fullstendige notater",
     "noNotes": "Ingen notater for denne versjonen.",
     "breaking": "Denne versjonen har endringer som krever din oppmerksomhet før du oppdaterer. Les de fullstendige notatene først.",
+    "breakingOnTheWay": "Les også de fullstendige notatene for {versions} først: denne oppdateringen inneholder også de endringene, og de krever din oppmerksomhet.",
     "howTitle": "Hvordan oppdatere",
     "howIntro": "Denne installasjonen har ingen manager og ingen plattformtilkobling, så oppdateringen gjøres på serveren.",
     "stepBackup": "Ta en sikkerhetskopi, og behold den til den nye versjonen kjører bra.",
@@ -6920,7 +6921,7 @@
     "checkNowOff": "Slå på sjekkene først.",
     "checksLabel": "Se etter nye versjoner",
     "checksHelp": "Hver sjette time leser Bragnan den signerte listen over utgivelser.",
-    "availableMany": "Bragnan {version} er tilgjengelig, {count} versjoner etter din. Endringsloggen for hver enkelt sier hva den endrer.",
+    "availableMany": "Bragnan {version} er tilgjengelig, {count} versjoner etter din. Endringsloggen for hver enkelt sier hva den endrer. Den nyeste inneholder alle de andre: installer den direkte, eller velg en av dem.",
     "noBundle": "Denne versjonen lister ikke opp distribusjonsfilene: oppdater den manuelt.",
     "managerSilent": "Manageren svarer ikke. Sjekk at containeren kjører.",
     "updateTitle": "Oppdater til {version}",
@@ -6972,6 +6973,7 @@
     "auto": {
       "next": "Bragnan {version} installerer seg selv klokken {time} ({zone}), med mindre noen gjør det før.",
       "nothing": "Ingenting å installere av seg selv for øyeblikket. Tiden leses fra klokken til den første administratoren ({zone}).",
+      "waits": "Ingenting installerer seg selv fra og med versjon {version}: den har endringer som krever din oppmerksomhet.",
       "needsManager": "Ingenting installerer seg selv på denne serveren: det krever manageren, som denne installasjonen ikke har.",
       "connectFirst": "Ingenting installerer seg selv ennå: koble Bragnan til plattformen først.",
       "failed": "Bragnan {version} installerte seg ikke selv, og prøves ikke igjen. Du kan fortsatt trykke Oppdater."

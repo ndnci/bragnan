@@ -6909,6 +6909,7 @@
     "fullNotes": "Täydet muistiinpanot",
     "noNotes": "Ei muistiinpanoja tälle versiolle.",
     "breaking": "Tässä versiossa on muutoksia, jotka vaativat huomiotasi ennen päivitystä. Lue täydet muistiinpanot ensin.",
+    "breakingOnTheWay": "Lue ensin myös täydet muistiinpanot: {versions}. Tämä päivitys sisältää niissä kuvatut muutokset, jotka vaativat huomiotasi.",
     "howTitle": "Kuinka päivittää",
     "howIntro": "Tässä asennuksessa ei ole hallintaa eikä alustayhteyttä, joten päivitys tehdään palvelimella.",
     "stepBackup": "Tee varmuuskopio ja säilytä se, kunnes uusi versio toimii hyvin.",
@@ -6920,7 +6921,7 @@
     "checkNowOff": "Kytke tarkistukset päälle ensin.",
     "checksLabel": "Etsi uusia versioita",
     "checksHelp": "Kuuden tunnin välein Bragnan lukee allekirjoitetun julkaisulistan.",
-    "availableMany": "Bragnan {version} on saatavilla, {count} versiota sinun versionsi jälkeen. Jokaisen muutosloki kertoo, mitä se muuttaa.",
+    "availableMany": "Bragnan {version} on saatavilla, {count} versiota sinun versionsi jälkeen. Jokaisen muutosloki kertoo, mitä se muuttaa. Uusin sisältää kaikki muut: asenna se suoraan tai valitse mikä tahansa niistä.",
     "noBundle": "Tämä versio ei listaa käyttöönotto tiedostojaan: päivitä se käsin.",
     "managerSilent": "Hallinta ei vastaa. Tarkista, että sen kontti on käynnissä.",
     "updateTitle": "Päivitä versioon {version}",
@@ -6972,6 +6973,7 @@
     "auto": {
       "next": "Bragnan {version} asentuu itsestään {time} ({zone}), ellei joku tee sitä ennen.",
       "nothing": "Ei mitään asennettavaa itsestään tällä hetkellä. Aika luetaan ensimmäisen ylläpitäjän kellosta ({zone}).",
+      "waits": "Mikään ei asennu itsestään versiosta {version} alkaen: siinä on muutoksia, jotka vaativat huomiotasi.",
       "needsManager": "Mikään ei asennu itsestään tälle palvelimelle: se tarvitsee hallinnan, jota tällä asennuksella ei ole.",
       "connectFirst": "Mikään ei asennu vielä: yhdistä Bragnan ensin alustaansa.",
       "failed": "Bragnan {version} ei asentunut itsestään, eikä sitä yritetä uudelleen. Voit silti painaa Päivitä."

@@ -20,6 +20,14 @@ its Conventional Commits.
   knows which one you mean, on the web, on the phone and in the terminal.
 - **Fixed:** on the phone, **Your computers** showed the name of a text instead of the text for coding agents, the mouse and the keyboard.
 
+### Updates
+- **Several versions behind? Go straight to the newest.** **Administration → Updates** now says that it includes all the others. You can still install
+  any version in between. ([Updates](https://github.com/ndnci/bragnan/blob/main/docs/operations/updates.md#from-which-version-to-which))
+- **An update that goes past a version whose changes need your attention says so**, and names it. Updates that install themselves stop before
+  such a version, instead of going past it.
+- Every version is now tested by updating a real older one, five versions behind, in one go; and by an update that fails, after which the older version
+  must run again with everything in it.
+
 ### Your time zone
 - **The time zone comes from your device.** An account made by the installer had the one of the server, often UTC: the first device that opens Bragnan
   now gives its own. ([Your time zone](https://github.com/ndnci/bragnan/blob/main/docs/guide/profile-and-spaces.md))

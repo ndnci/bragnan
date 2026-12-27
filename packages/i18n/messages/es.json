@@ -6909,6 +6909,7 @@
     "fullNotes": "Notas completas",
     "noNotes": "No hay notas para esta versión.",
     "breaking": "Esta versión tiene cambios que debes revisar antes de actualizar. Lee primero las notas completas.",
+    "breakingOnTheWay": "Lee primero también las notas completas de {versions}: esta actualización incluye sus cambios, que debes revisar.",
     "howTitle": "Cómo actualizar",
     "howIntro": "Esta instalación no tiene gestor ni conexión a una plataforma: la actualización se hace en el servidor.",
     "stepBackup": "Haz una copia y guárdala hasta que la nueva versión funcione bien.",
@@ -6920,7 +6921,7 @@
     "checkNowOff": "Activa primero la comprobación.",
     "checksLabel": "Buscar nuevas versiones",
     "checksHelp": "Cada seis horas, Bragnan lee la lista firmada de versiones.",
-    "availableMany": "Bragnan {version} está disponible, {count} versiones después de la tuya. El registro de cambios de cada una indica qué modifica.",
+    "availableMany": "Bragnan {version} está disponible, {count} versiones después de la tuya. El registro de cambios de cada una indica qué modifica. La última incluye todas las demás: instálala directamente o elige la que quieras.",
     "noBundle": "Esta versión no indica sus archivos de despliegue: actualízala a mano.",
     "managerSilent": "El gestor no responde. Comprueba que su contenedor está en marcha.",
     "updateTitle": "Actualizar a {version}",
@@ -6972,6 +6973,7 @@
     "auto": {
       "next": "Bragnan {version} se instalará automáticamente el {time} ({zone}), a menos que alguien lo haga antes.",
       "nothing": "No hay nada que instalar automáticamente por ahora. La hora se lee del reloj del primer administrador ({zone}).",
+      "waits": "Nada se instala automáticamente a partir de la versión {version}: tiene cambios que debes revisar.",
       "needsManager": "Nada se instala automáticamente en este servidor: se necesita el gestor, del que esta instalación carece.",
       "connectFirst": "Nada se instala todavía: primero conecta Bragnan a su plataforma.",
       "failed": "Bragnan {version} no se instaló automáticamente y no se volverá a intentar. Aún puedes presionar Actualizar."

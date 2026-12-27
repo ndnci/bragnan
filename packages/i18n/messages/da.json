@@ -6909,6 +6909,7 @@
     "fullNotes": "Fuld noter",
     "noNotes": "Ingen noter til denne version.",
     "breaking": "Denne version har ændringer, der kræver din opmærksomhed, før du opdaterer. Læs de fulde noter først.",
+    "breakingOnTheWay": "Læs også de fulde noter for {versions} først: denne opdatering indeholder også de ændringer, og de kræver din opmærksomhed.",
     "howTitle": "Sådan opdaterer du",
     "howIntro": "Denne installation har ingen manager og ingen platformstilkobling, så opdateringen udføres på serveren.",
     "stepBackup": "Lav en sikkerhedskopi, og behold den, indtil den nye version kører godt.",
@@ -6920,7 +6921,7 @@
     "checkNowOff": "Slå tjek til først.",
     "checksLabel": "Søg efter nye versioner",
     "checksHelp": "Hver sjette time læser Bragnan den signerede liste over udgivelser.",
-    "availableMany": "Bragnan {version} er tilgængelig, {count} versioner efter din. Ændringsloggen for hver version fortæller, hvad den ændrer.",
+    "availableMany": "Bragnan {version} er tilgængelig, {count} versioner efter din. Ændringsloggen for hver version fortæller, hvad den ændrer. Den nyeste indeholder alle de andre: installer den direkte, eller vælg en af dem.",
     "noBundle": "Denne version viser ikke sine implementeringsfiler: opdater den manuelt.",
     "managerSilent": "Manageren svarer ikke. Tjek, at dens container kører.",
     "updateTitle": "Opdater til {version}",
@@ -6972,6 +6973,7 @@
     "auto": {
       "next": "Bragnan {version} installerer sig selv den {time} ({zone}), medmindre nogen gør det før.",
       "nothing": "Intet at installere af sig selv for nu. Tiden aflæses på den første administrators ur ({zone}).",
+      "waits": "Intet installerer sig selv fra og med version {version}: den har ændringer, der kræver din opmærksomhed.",
       "needsManager": "Intet installerer sig selv på denne server: det kræver manageren, som denne installation ikke har.",
       "connectFirst": "Intet installerer sig selv endnu: tilknyt først Bragnan til sin platform.",
       "failed": "Bragnan {version} installerede ikke sig selv og forsøges ikke igen. Du kan stadig trykke på Opdater."
