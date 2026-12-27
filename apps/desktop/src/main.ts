@@ -209,6 +209,24 @@ async function draw() {
       }),
       make("span", {}, t(`options.${name}`), make("small", {}, t(`options.${name}Help`))),
     );
+  const keys = (name: "shortcut" | "dictation" | "ask", at: 0 | 1 | 2, help: string) =>
+    make(
+      "div",
+      { class: "field" },
+      make("label", { htmlFor: name }, t(`options.${name}`)),
+      make(
+        "select",
+        { id: name, onchange: (e) => set(name, (e.target as HTMLSelectElement).value) },
+        ...["", ...look.keys[at].all].map((k) =>
+          make("option", {
+            value: k,
+            selected: k === (look.options[name] ?? ""),
+            textContent: k ? keysOf(k, mac) : t("options.shortcutOff"),
+          }),
+        ),
+      ),
+      make("small", {}, t(shortcutNote(look.keys[at].state, help))),
+    );
   const options = () =>
     make(
       "section",
@@ -217,23 +235,17 @@ async function draw() {
       toggle("notifications", look.options.notifications),
       toggle("autostart", look.autostart),
       toggle("keep", look.options.keep),
-      make(
-        "div",
-        { class: "field" },
-        make("label", { htmlFor: "shortcut" }, t("options.shortcut")),
-        make(
-          "select",
-          { id: "shortcut", onchange: (e) => set("shortcut", (e.target as HTMLSelectElement).value) },
-          ...["", ...look.shortcuts].map((keys) =>
-            make("option", {
-              value: keys,
-              selected: keys === (look.options.shortcut ?? ""),
-              textContent: keys ? keysOf(keys, mac) : t("options.shortcutOff"),
-            }),
+      keys("shortcut", 0, "options.shortcutHelp"),
+      keys("dictation", 1, look.types ? "options.dictationHelp" : "options.dictationCopies"),
+      look.types
+        ? keys("ask", 2, "options.askHelp")
+        : make(
+            "div",
+            { class: "field" },
+            make("label", { htmlFor: "ask" }, t("options.ask")),
+            make("select", { id: "ask", disabled: true }, make("option", {}, t("options.shortcutOff"))),
+            make("small", {}, t("options.askMissing")),
           ),
-        ),
-        make("small", {}, t(shortcutNote(look.shortcut))),
-      ),
     );
 
   if (mine.removing) {

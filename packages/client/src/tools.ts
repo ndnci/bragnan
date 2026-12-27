@@ -74,6 +74,7 @@ export const TOOL_GROUPS = {
     "addresses_inbox",
     "addresses_read",
     "addresses_send",
+    "call_by_phone",
   ],
   files: [
     "find_files",

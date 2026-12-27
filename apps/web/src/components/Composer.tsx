@@ -11,6 +11,7 @@ import {
   IconCoins,
   IconCpu,
   IconLanguage,
+  IconPhone,
   IconMessagePlus,
   IconMicrophone,
   IconPaperclip,
@@ -186,6 +187,8 @@ export function Composer({
   const setModelPicker = useUi((s) => s.setModelPicker);
   const [moreOpen, setMoreOpen] = useState(false);
   const interprets = useOffered("interpreter");
+  const talks = useOffered("live_talk");
+  const openTalk = useUi((s) => s.setTalkOpen);
   const openInterpreter = useUi((s) => s.setInterpreterOpen);
   const tr = useTranslations();
   const chosen = activeChoice(nextModel, choice.data?.kept);
@@ -813,6 +816,17 @@ export function Composer({
                   {choiceOff && <span className="max-w-[240px] text-[11px] text-muted">{choiceOff}</span>}
                 </span>
               </Menu.Item>
+              {talks && (
+                <Menu.Item
+                  leftSection={<IconPhone size={16} aria-hidden="true" />}
+                  onClick={() => openTalk(true)}
+                >
+                  <span className="flex flex-col">
+                    <span>{tr("talk.title")}</span>
+                    <span className="max-w-[240px] text-[11px] text-muted">{tr("talk.hint")}</span>
+                  </span>
+                </Menu.Item>
+              )}
               {interprets && (
                 <Menu.Item
                   leftSection={<IconLanguage size={16} aria-hidden="true" />}

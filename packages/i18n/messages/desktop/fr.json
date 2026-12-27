@@ -41,6 +41,12 @@
     "shortcutOff": "Aucun",
     "shortcutTaken": "Un autre programme utilise déjà ces touches. Choisissez-en d’autres.",
     "shortcutMissing": "Votre système ne permet pas aux programmes d’avoir un raccourci clavier. Ses propres paramètres peuvent en attribuer un à Bragnan.",
+    "dictation": "Raccourci pour dicter dans n’importe quel programme",
+    "dictationHelp": "Maintenez les touches enfoncées et parlez, ou appuyez une fois pour commencer et une fois pour terminer. Ce que vous dites est écrit là où se trouve votre curseur. Le service vocal choisi dans Mon Bragnan, Voix, l’écrit.",
+    "dictationCopies": "Maintenez les touches enfoncées et parlez, ou appuyez une fois pour commencer et une fois pour terminer. Ce système ne permet pas à une app d’écrire dans une autre : ce que vous dites est affiché, avec un bouton pour le copier. Le service vocal choisi dans Mon Bragnan, Voix, l’écrit.",
+    "ask": "Raccourci pour poser une question sur ce qui est sélectionné",
+    "askHelp": "Sélectionnez un texte dans n’importe quel programme, puis appuyez sur les touches : votre Bragnan s’ouvre avec ce texte dans la zone de message. Rien n’est envoyé avant que vous n’appuyiez sur Envoyer.",
+    "askMissing": "Ce système ne permet pas à une app de lire ce qui est sélectionné dans une autre. Copiez le texte, puis collez-le dans la zone de message.",
     "version": "Version {version}",
     "newer": "La version {version} de cette app est disponible.",
     "updateNow": "Mettre à jour maintenant",
@@ -247,5 +253,26 @@
     "using": "Bragnan utilise votre souris et votre clavier",
     "keys": "{host} · {keys} l’arrête aussi",
     "stop": "Arrêter"
+  },
+  "dictation": {
+    "opens": "Ouverture du microphone…",
+    "listens": "Parlez maintenant",
+    "writes": "Écriture de ce que vous avez dit…",
+    "to": "Écrit par {host}",
+    "done": "Écrire",
+    "cancel": "Annuler",
+    "close": "Fermer",
+    "copy": "Copier",
+    "copied": "Copié. Collez-le là où vous voulez.",
+    "words": "Ce que vous avez dit",
+    "settings": "Choisir un service vocal",
+    "troubles": {
+      "denied": "Votre système ne permet pas à Bragnan d’utiliser le microphone. Autorisez-le dans ses réglages, puis réessayez.",
+      "no_microphone": "Le microphone n’a pas pu être ouvert. Un autre programme l’utilise peut-être.",
+      "nothing": "Rien n’a été entendu.",
+      "no_voice": "Vos réglages vocaux confient la dictée à un navigateur. Choisissez un service qui écrit ce que vous dites.",
+      "refused": "Votre Bragnan n’a pas accepté l’enregistrement. Réessayez.",
+      "unreachable": "Votre Bragnan ne répond pas. Vérifiez votre connexion, puis réessayez."
+    }
   }
 }

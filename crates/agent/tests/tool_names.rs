@@ -73,6 +73,15 @@ fn every_tool() -> Registry {
                 scanning: false,
             },
         })
+        .with_phone(bragnan_agent::calls::Twilio::from_config(
+            Some(&bragnan_core::config::SmsConfig {
+                account_sid: String::new(),
+                auth_token: bragnan_core::redact::Secret::new(String::new()),
+                from: "+15550100".into(),
+                api_url: "https://api.twilio.com".into(),
+            }),
+            "https://bragnan.example",
+        ))
         .with_mail(Default::default())
         .with_old_server(&bragnan_agent::imports::remote::Access {
             stores: stores.clone(),
@@ -221,6 +230,7 @@ async fn what_every_critical_tool_puts_at_stake_was_decided() {
     let sorted = [
         ("browser_handover", Stake::Person),
         ("calendar_delete_event", Stake::Erase),
+        ("call_by_phone", Stake::Person),
         ("card_issue", Stake::Pay),
         ("change_instance_setting", Stake::Person),
         ("computer_act", Stake::Person),

@@ -2561,6 +2561,73 @@ test("interpreter: what one side says is on both, each in its language, and is i
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+test("talking in real time: Bragnan answers aloud, takes a request on the way, and is paid for", async () => {
+  test.setTimeout(120_000);
+  const turn = async (on: boolean) => {
+    await page.goto("/admin/features");
+    const panel = page.getByRole("dialog", { name: "Administration" });
+    for (const name of ["Talking in real time", "Showing the camera or the screen while talking"]) {
+      await panel.getByRole("searchbox", { name: "Search a feature" }).fill(name);
+      const feature = panel.getByRole("listitem").filter({ hasText: name }).first();
+      await feature.getByRole("switch").click({ force: true });
+      await expect(feature.getByRole("switch")).toBeChecked({ checked: on });
+    }
+    await page.keyboard.press("Escape");
+    await expect(panel).toHaveCount(0);
+  };
+  await turn(true);
+
+  // The service that holds the talk, and its voice.
+  await page.goto("/account/voice");
+  const card = page.getByRole("region", { name: "Talking in real time" });
+  await expect(card.getByRole("combobox", { name: "Voice" })).toBeDisabled();
+  await card.getByRole("combobox", { name: "Service" }).click();
+  await page.getByRole("option", { name: "Offline test model" }).click();
+  await card.getByRole("combobox", { name: "Voice" }).click();
+  await page.getByRole("option", { name: "Nova" }).click();
+  await page.reload();
+  await expect(card.getByRole("combobox", { name: "Voice" })).toContainText("Nova", { timeout: 30_000 });
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  await page.getByRole("button", { name: "Model, deep research, budget…" }).click();
+  await page.getByRole("menuitem", { name: "Talk in real time" }).click();
+  await expect(page).toHaveURL(/\/talk$/);
+  const talk = page.getByTestId("talk");
+  await expect(talk.getByRole("status")).toHaveText("Ready when you are");
+  await talk.getByRole("button", { name: "Start talking" }).click();
+  const said = talk.getByRole("log", { name: "What was said" });
+  await expect(said).toContainText("Offline test talk: I heard you.", { timeout: 30_000 });
+  await expect(talk.getByText(/This talk has cost/)).toBeVisible();
+  // What is to be found or done is an ordinary request, whose answer is said.
+  await expect(said.getByRole("link", { name: "What is on my list today?" }).first()).toBeVisible({
+    timeout: 30_000,
+  });
+  await expect(said.getByText("Done", { exact: true }).first()).toBeVisible({ timeout: 30_000 });
+  await page.screenshot({ path: "e2e/.results/talk.png" });
+  // What the camera sees goes with what is said, and is in view as long as it does.
+  await page.context().grantPermissions(["notifications", "microphone", "camera"]);
+  await talk.getByRole("button", { name: "Show my camera" }).click();
+  await expect(talk.getByLabel("What you show")).toBeVisible();
+  await expect(said).toContainText("Offline test talk: I see what you show me.", { timeout: 30_000 });
+  await page.screenshot({ path: "e2e/.results/talk-camera.png" });
+  await talk.getByRole("button", { name: "Stop the camera" }).click();
+  await expect(talk.getByLabel("What you show")).toHaveCount(0);
+  await talk.getByRole("button", { name: "Turn the microphone off" }).click();
+  await expect(talk.getByRole("button", { name: "Turn the microphone on" })).toBeVisible();
+  await talk.getByRole("button", { name: "End", exact: true }).click();
+  await expect(talk.getByRole("button", { name: "Talk again" })).toBeVisible();
+  await expect(talk.getByRole("alert")).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  await turn(false);
+  await page.getByRole("button", { name: "Model, deep research, budget…" }).click();
+  await expect(page.getByRole("menuitem", { name: "Interpreter" })).toBeVisible();
+  await expect(page.getByRole("menuitem", { name: "Talk in real time" })).toHaveCount(0);
+  await page.keyboard.press("Escape");
+});
+
 test("settings proposed: accepted under the answer, filled in for a key, or left as they are", async () => {
   const card = page.getByTestId("proposal");
   await page.getByRole("button", { name: "New conversation" }).click();
@@ -5952,6 +6019,8 @@ test("domains: add one with its DNS records, check it, use it for email, make it
   await confirm.getByRole("button", { name: "Make it the main domain" }).click();
   const change = page.getByRole("dialog", { name: "Make www.example.test the main domain", exact: true });
   const typed = change.getByLabel("Your password");
+  // The server says whether it wants the password again.
+  await expect(typed.or(change.getByText("Done."))).toBeVisible({ timeout: 20_000 });
   if (await typed.isVisible()) {
     await typed.fill(password);
     await change.getByRole("button", { name: "Make it the main domain" }).click();

@@ -1826,7 +1826,10 @@
       "someone_else": "Denne opgave tilhører en anden.",
       "asks_too_much": "Denne tjeneste beder om noget, som Bragnan ikke giver.",
       "no_voice_speaks": "Ingen stemme på denne server taler dette sprog: vis teksten i stedet.",
-      "same_language": "Vælg to forskellige sprog."
+      "same_language": "Vælg to forskellige sprog.",
+      "no_talk_service": "Ingen af dine tjenester kan tale i realtid: tilføj en nøgle til OpenAI eller Google Gemini i Min Bragnan, Modeller.",
+      "masks_personal_data": "Personlige data fjernes fra, hvad denne tjeneste modtager, hvilket ikke kan gøres ved en stemme. Vælg en anden.",
+      "spent": "Et forbrugsloft er nået. Forhøj det i Min Bragnan, Forbrug og budgetter, eller vent til næste periode."
     },
     "payload_too_large": "Dette er større end tilladt.",
     "demo": "Ikke en del af demoen: på din egen Bragnan virker dette."
@@ -1980,7 +1983,12 @@
         "page_press": "Tryk først på",
         "page_fill": "Skriv først i",
         "page_choose": "Vælg først i",
-        "page_scroll": "Rul først"
+        "page_scroll": "Rul først",
+        "phone_number": "Nummer",
+        "phone_who": "Hvem svarer",
+        "phone_goal": "Hvad opkaldet handler om",
+        "phone_may_tell": "Hvad der må fortælles om dig",
+        "phone_language": "Opkaldets sprog"
       },
       "oneByOne": "Svar én ad gangen",
       "together": "Svar alle på én gang ({count})",
@@ -11425,6 +11433,7 @@
       "addresses_list": "Vis mine adresser",
       "addresses_read": "Læs en modtaget besked",
       "addresses_send": "Send fra min adresse",
+      "call_by_phone": "Ring til et telefonnummer",
       "app_authoring_guide": "Læs guiden til at skrive apps",
       "app_catalog_install": "Installer en app fra kataloget",
       "app_catalog_search": "Søg i app-kataloget",
@@ -11584,6 +11593,7 @@
       "addresses_list": "Læser listen over dine adresser på denne servers domæne.",
       "addresses_read": "Læser en besked modtaget på disse adresser.",
       "addresses_send": "Sender en e-mail fra en af disse adresser, efter du godkender det.",
+      "call_by_phone": "Ringer et nummer for dig og fortæller dig, hvad der kom ud af det, efter du har godkendt opkaldet.",
       "app_authoring_guide": "Læser, hvordan en Bragnan-app skrives, før du laver en.",
       "app_catalog_install": "Installerer en app fra kataloget, efter du godkender dens tilladelser.",
       "app_catalog_search": "Søger efter en app, der gør, hvad du har brug for.",
@@ -11743,6 +11753,7 @@
       "addresses_list": "Viser dine e-mailadresser på denne servers eget domæne: den primære, dine aliasser og de midlertidige, med datoen for hvornår hver af dem stopper med at modtage.",
       "addresses_read": "Læser en besked modtaget på disse adresser: afsender, modtagere, dato, emne, tekst og navnene på dens vedhæftninger. Selve vedhæftningerne åbnes ikke.",
       "addresses_send": "Sender en e-mail fra en af dine adresser på denne servers domæne, den primære medmindre du angiver en anden. Du godkender hver besked, før den sendes.",
+      "call_by_phone": "Ringer et telefonnummer for dig, taler med den, der svarer, og kommer tilbage med, hvad der blev sagt. Den spørger dig hver gang, uanset hvad du har valgt andetsteds, med nummeret, hvem der svarer der, hvad opkaldet handler om, og hvad der må fortælles om dig. Stemmen siger først, at det er en AI, der ringer for dig. Den ved kun, hvad du har godkendt: intet om din hukommelse, dine filer eller dine konti, og den accepterer intet andet. Lyden går gennem Twilio og gennem tjenesten, der taler for dig; Bragnan gemmer, hvad der blev sagt, skriftligt, i din anmodning. {$phoneCallMinutes} minutter pr. opkald og {$phoneCallsADay} opkald om dagen højst. Den ringer aldrig til en nødtelefon, og hvad der er aftalt pr. telefon kan ikke fortrydes herfra: du ringer tilbage.",
       "app_authoring_guide": "Læser vejledningen til at skrive en Bragnan-app, før den laver en til dig: filerne, hvad en app må gøre, dens grænseflade og et komplet eksempel. Den ændrer intet.",
       "app_catalog_install": "Installerer en app fra kataloget for dig. Du ser den nøjagtige liste over tilladelser, den beder om, og godkender den, før noget installeres.",
       "app_catalog_search": "Søger i app-kataloget efter en app, der gør hvad du har brug for, med dens beskrivelse, dens nyeste version og om du allerede har den. Den installerer intet.",
@@ -11850,8 +11861,8 @@
       "api_search": "Søger i listen over operationer, der fulgte med API'ens eget dokument. Intet sendes til tjenesten.",
       "api_read": "Læser data i en tjeneste, du har tilsluttet: en side, en liste, en søgning. Det ændrer intet der. Din boks tilføjer nøglen selv: assistenten ser den aldrig, og den sendes kun til den pågældende tjeneste. Det, der kommer tilbage, behandles som information, aldrig som instruktioner.",
       "api_write": "Opretter, ændrer eller sletter noget i en tjeneste, du har tilsluttet. Det afvises, indtil du slår “Lad den ændre ting” til for den tjeneste. Den spørger dig først, medmindre du beslutter andet her; sletning spørger dig hver gang. Det, der slettes der, kan være væk for altid. Din boks tilføjer nøglen selv: assistenten ser den aldrig.",
-      "api_connect": "Noterer adressen på en tjeneste og hvordan du logger ind på den, og overlader derefter beslutningen til dig i Mine Bragnan, API'er. Intet kontaktes og ingen nøgle bruges, før du godkender. Du vælger nøglen selv; assistenten spørger aldrig efter den i samtalen.",
-      "api_update": "Omdøber en forbindelse, slår den fra eller til igen, eller noterer hvad tjenesten kan gøre. En anden adresse, en anden måde at logge ind på eller retten til at ændre ting er kun et forslag: det venter på dig i Mine Bragnan, API'er.",
+      "api_connect": "Noterer adressen på en tjeneste og hvordan du logger ind på den, og overlader derefter beslutningen til dig i Min Bragnan, API'er. Intet kontaktes og ingen nøgle bruges, før du godkender. Du vælger nøglen selv; assistenten spørger aldrig efter den i samtalen.",
+      "api_update": "Omdøber en forbindelse, slår den fra eller til igen, eller noterer hvad tjenesten kan gøre. En anden adresse, en anden måde at logge ind på eller retten til at ændre ting er kun et forslag: det venter på dig i Min Bragnan, API'er.",
       "api_remove": "Fjerner forbindelsen til en tjeneste, efter at have spurgt dig. Nøglen bliver i din boks, og intet slettes på selve tjenesten.",
       "list_mcp_servers": "Viser de MCP-servere, du har oprettet forbindelse til, om hver enkelt fungerer, og hvor mange af dens værktøjer assistenten har. Den kontakter ingen af dem.",
       "connect_mcp_server": "Noterer adressen på en server og hvorfor den ville hjælpe, og overlader derefter beslutningen til dig, under svaret eller i Min Bragnan, MCP-servere. Intet sendes dertil, før du opretter forbindelse. Du logger ind på tjenesten selv eller indtaster dens token selv; assistenten ser det aldrig.",
@@ -12848,6 +12859,24 @@
         "about": "To personer, der taler to sprog, taler sammen med én computer eller én telefon: hver taler på deres side, og Bragnan skriver det og siger det højt på den andens sprog. Disse samtaler er private: intet af dem huskes. Det, der siges, tæller som beskeder.",
         "value_on": "Til: folk åbner tolken ved siden af beskedfeltet",
         "value_off": "Fra: ingen ser den"
+      },
+      "feature_live_talk": {
+        "name": "Tale i realtid",
+        "about": "Folk taler med Bragnan som i telefonen, fra en browser: den svarer straks og stopper, når de taler. En model fra OpenAI eller Google Gemini fører samtalen, med personens eller instansens nøgle, og fakturerer hvert minut mere end en skriftlig anmodning koster. Hvad den bliver bedt om at finde eller gøre, bliver til en almindelig anmodning med de sædvanlige tilladelser og begrænsninger.",
+        "value_on": "Til: personer med en tjeneste, der kan tale i realtid, finder det i + i meddelelsesfeltet",
+        "value_off": "Fra: ingen taler i realtid; diktering og højtlæsning fungerer stadig"
+      },
+      "feature_talk_sight": {
+        "name": "Vis kameraet eller skærmen under samtalen",
+        "about": "Under en samtale i realtid kan folk vise, hvad deres kamera ser, eller deres skærm, og tale om det. Billederne sendes til tjenesten, der afholder samtalen, som fakturerer dem: højst et billede i sekundet, og kun når det viste ændrer sig. Bragnan gemmer dem ikke. Det kræver 'Talking in real time'.",
+        "value_on": "Til: samtalen har to knapper, til kameraet og til skærmen",
+        "value_off": "Fra: en samtale høres kun"
+      },
+      "feature_phone_calls": {
+        "name": "Telefonopkald",
+        "about": "Bragnan ringer et telefonnummer for nogen: for at booke et bord, spørge om en pris, flytte en aftale. Personen godkender hvert opkald med nummeret og hvad der skal siges. Stemmen siger, at det er en AI, og hvem den ringer for. Den bruger Twilio-kontoen for sms'er (Administration, Chat-apps og telefoner, SMS), med et nummer, der kan ringe, og en nøgle fra OpenAI eller Google Gemini. Twilio fakturerer instansen for hvert minut.",
+        "value_on": "Til: Bragnan tilbyder at ringe og spørger før hvert opkald",
+        "value_off": "Fra: Bragnan giver nummeret, og personen ringer"
       },
       "feature_recordings": {
         "name": "Noter af optagelser",
@@ -14136,6 +14165,82 @@
     "off": "En administrator har slået tolken fra.",
     "ways": "Sådan fungerer det",
     "listening": "Vent, indtil det, der bliver sagt, er slut."
+  },
+  "talk": {
+    "title": "Tale i realtid",
+    "hint": "Som i telefonen: tal, Bragnan svarer straks.",
+    "about": "Tal som du ville i telefonen. Bragnan svarer straks og stopper, så snart du taler igen.",
+    "off": "En administrator har ikke slået tale i realtid til.",
+    "none": "Ingen af dine tjenester kan tale i realtid",
+    "noneHow": "Det kræver en nøgle til OpenAI eller Google Gemini, i Min Bragnan, Modeller.",
+    "allMasked": "Personlige data fjernes fra, hvad dine tjenester modtager, hvilket ikke kan gøres ved en stemme. Slå det fra for en af dem i Min Bragnan, Modeller, eller tilføj en anden.",
+    "openModels": "Åbn mine modeller",
+    "idle": "Klar når du er",
+    "opening": "Forbinder…",
+    "listening": "Jeg hører",
+    "speaking": "Jeg taler: tal for at afbryde mig",
+    "muted": "Din mikrofon er slået fra",
+    "start": "Begynd at tale",
+    "again": "Tal igen",
+    "end": "Afslut",
+    "mute": "Slå mikrofonen fra",
+    "unmute": "Slå mikrofonen til",
+    "cost": "Denne samtale har kostet {cost} indtil videre",
+    "failed": "Samtalen kunne ikke fortsætte",
+    "lost": "Forbindelsen blev mistet. Start igen, når du vil.",
+    "ended": {
+      "too_long": "Samtalen nåede sin længste tid",
+      "quiet": "Samtalen sluttede: ingen talte",
+      "budget": "Et forbrugsloft er nået",
+      "elsewhere": "En anden samtale begyndte",
+      "service": "Tjenesten afsluttede samtalen"
+    },
+    "endedHow": {
+      "too_long": "En samtale varer højst {minutes} minutter. Du kan starte en ny nu.",
+      "quiet": "En åben mikrofon koster penge, selv når ingen taler. Start igen, når du vil.",
+      "budget": "Forhøj det i Min Bragnan, Forbrug og budgetter, eller vent til næste periode.",
+      "elsewhere": "Du kan kun have en samtale ad gangen på alle dine enheder.",
+      "service": "Start igen om et øjeblik. Hvis det fortsætter, vælg en anden tjeneste i Min Bragnan, Stemme."
+    },
+    "waitsTitle": "Jeg har brug for din godkendelse på skærmen",
+    "written": "Hvad der blev sagt",
+    "asked": "Anmodning til Bragnan",
+    "state": {
+      "working": "Arbejder",
+      "waits": "Venter på dig",
+      "done": "Færdig",
+      "failed": "Fejlet"
+    },
+    "show": {
+      "camera": "Vis mit kamera",
+      "stopCamera": "Stop kameraet",
+      "turn": "Andet kamera",
+      "screen": "Vis min skærm",
+      "stopScreen": "Stop visning af min skærm",
+      "seen": "Hvad du viser",
+      "about": "Tjenesten, der afholder samtalen, modtager et billede, når dette ændrer sig, højst et i sekundet, og fakturerer det. Intet gemmes.",
+      "denied": "Din browser tillader ikke Bragnan at bruge kameraet. Tillad det i indstillingerne for denne side, og prøv igen.",
+      "unavailable": "Kameraet eller skærmen kunne ikke åbnes. Et andet program bruger det muligvis."
+    },
+    "kept": "Din stemme går til tjenesten, der fører samtalen, og dens brug betales. Hvad der bliver sagt, gemmes ikke; hvad du beder Bragnan om at finde eller gøre, er i dine anmodninger. En samtale varer højst {minutes} minutter.",
+    "choose": "Vælg stemmen",
+    "settings": {
+      "title": "Tale i realtid",
+      "intro": "En model, der hører og taler, fører samtalen og giver Bragnan, hvad der skal findes eller gøres.",
+      "service": "Tjeneste",
+      "model": "Model",
+      "voice": "Stemme",
+      "usual": "Den sædvanlige",
+      "open": "Tal nu",
+      "paid": "Tjenesten fakturerer, hvad der siges og høres. Dine forbrugsgrænser tæller det, og samtalen viser, hvad det koster, når det er kendt.",
+      "pickService": "Vælg først en tjeneste: hver har sine egne modeller og stemmer."
+    },
+    "stateInfo": {
+      "working": "Bragnan arbejder på det, mens du fortsætter med at tale.",
+      "waits": "Bragnan har brug for dit svar, før den fortsætter.",
+      "done": "Det er gjort, og det, der blev fundet, blev givet til samtalen.",
+      "failed": "Det kunne ikke lade sig gøre. Åbn anmodningen for at se hvorfor."
+    }
   },
   "message": {
     "options": "Indstillinger for denne besked",

@@ -41,6 +41,12 @@
     "shortcutOff": "Inget",
     "shortcutTaken": "Ett annat program använder redan dessa tangenter. Välj andra.",
     "shortcutMissing": "Ditt system låter inte program ha ett kortkommando. I systemets egna inställningar kan du ge Bragnan ett.",
+    "dictation": "Genväg för att diktera i valfritt program",
+    "dictationHelp": "Håll ner tangenterna och tala, eller tryck på dem en gång för att börja och en gång för att avsluta. Det du sa skrivs där markören är. Rösttjänsten som valts i Min Bragnan, Röst, skriver det.",
+    "dictationCopies": "Håll ner tangenterna och tala, eller tryck på dem en gång för att börja och en gång för att avsluta. Detta system tillåter inte en app att skriva i en annan: det du sa visas med en knapp för att kopiera det. Rösttjänsten som valts i Min Bragnan, Röst, skriver det.",
+    "ask": "Genväg för att fråga om det som är markerat",
+    "askHelp": "Markera en text i valfritt program, tryck sedan på tangenterna: din Bragnan öppnas med texten i meddelanderutan. Ingenting skickas förrän du trycker på Skicka.",
+    "askMissing": "Detta system tillåter inte en app att läsa vad som är markerat i en annan. Kopiera texten och klistra in den i meddelanderutan.",
     "version": "Version {version}",
     "newer": "Version {version} av den här appen finns nu.",
     "updateNow": "Uppdatera nu",
@@ -247,5 +253,26 @@
     "using": "Bragnan använder din mus och ditt tangentbord",
     "keys": "{host} · {keys} stoppar den också",
     "stop": "Stoppa"
+  },
+  "dictation": {
+    "opens": "Öppnar mikrofonen…",
+    "listens": "Tala nu",
+    "writes": "Skriver det du sa…",
+    "to": "Skrivet av {host}",
+    "done": "Skriv det",
+    "cancel": "Avbryt",
+    "close": "Stäng",
+    "copy": "Kopiera",
+    "copied": "Kopierat. Klistra in det där du vill ha det.",
+    "words": "Det du sa",
+    "settings": "Välj en rösttjänst",
+    "troubles": {
+      "denied": "Ditt system tillåter inte Bragnan att använda mikrofonen. Tillåt det i inställningarna och försök igen.",
+      "no_microphone": "Mikrofonen kunde inte öppnas. Ett annat program kan använda den.",
+      "nothing": "Ingenting hördes.",
+      "no_voice": "Dina röstinställningar lämnar diktering till en webbläsare. Välj en tjänst som skriver det du säger.",
+      "refused": "Din Bragnan accepterade inte inspelningen. Försök igen.",
+      "unreachable": "Din Bragnan svarar inte. Kontrollera din anslutning och försök igen."
+    }
   }
 }

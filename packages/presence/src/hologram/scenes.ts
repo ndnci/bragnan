@@ -104,6 +104,7 @@ export const SCENE_OF_TOOL = {
   mail_read: "mail",
   mail_draft: "write",
   mail_send: "send",
+  call_by_phone: "send",
   addresses_list: "mail",
   addresses_create: "mail",
   addresses_inbox: "mail",

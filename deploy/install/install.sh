@@ -292,6 +292,9 @@ automation_care|on|||Automations that improve|The assistant proposes better auto
 goals|on|||Goals|The assistant keeps at what a person wants to reach, turn after turn, until it is done or they are needed
 mcp_screens|on|||Screens of connected services|A connected service may show its result in a page of its own under the answer, kept apart from the rest
 interpreter|on|||Interpreter|Two people who speak two languages talk through one screen, which says aloud in one what was said in the other
+live_talk|off||sensitive, experimental|Talking in real time|Bragnan is talked with as on the telephone, through a service that hears and speaks, paid by its use
+talk_sight|off||sensitive, experimental|Showing the camera or the screen while talking|During a talk in real time, people show their camera or their screen to the service that talks with them
+phone_calls|off||sensitive, experimental|Phone calls|Bragnan calls a number for someone, who approves each call, through the Twilio account of the instance
 recordings|on|||Notes of recordings|What is said in a meeting, a memo or a video is written down, then summed up
 your_browser|off||sensitive|Acting in people's own browsers|With the browser extension, Bragnan reads and uses the sites each person allows, where they are signed in
 your_phone|on|||Asking people's phones|Bragnan asks the phone app for a place, a contact or calendar events, and the person sends it or not

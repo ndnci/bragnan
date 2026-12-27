@@ -200,6 +200,8 @@ pub const LEFT_OUT: &[(&str, &str)] = &[
     // Each is a session of its own, and what was asked of it goes with it.
     ("computers", ACCOUNT),
     ("computer_orders", ACCOUNT),
+    // Its words are gone once a request read them: how many were placed, and when.
+    ("phone_calls", ACCOUNT),
     ("mobile_push_tokens", ACCOUNT),
     ("push_subscriptions", ACCOUNT),
     ("login_challenges", ACCOUNT),

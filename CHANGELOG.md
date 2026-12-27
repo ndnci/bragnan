@@ -6,6 +6,21 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Talk in real time
+- **Speak with Bragnan as on the telephone**, with a model of OpenAI or Google Gemini that answers at once and stops when you speak. What you ask
+  for becomes an ordinary request, with the same permissions, and what needs your yes is still asked on the screen. Nothing said is kept.
+- **Show it your camera or your screen while you talk**: a picture leaves only when what you show changes.
+- Both are experimental, and off until an administrator turns them on in **Administration → Features**.
+  ([Talk in real time](https://github.com/ndnci/bragnan/blob/main/docs/guide/talk.md))
+
+### Phone calls
+- **Have a number called for you**, to book a table or ask for a price, through your own Twilio account. You approve each call, the voice says
+  first that it is an AI, and you read what was said. Experimental and off at first. ([Phone calls](https://github.com/ndnci/bragnan/blob/main/docs/guide/phone-calls.md))
+
+### On your computer
+- **Dictate in any program**: with the desktop app, press the keys you chose, speak, and the words are typed where your cursor is. Off until you
+  choose the keys. ([On a computer](https://github.com/ndnci/bragnan/blob/main/docs/guide/desktop.md))
+
 ### Live
 - **Your inbox, your tables, your automations, your computers and the members of a space follow what changes at once**, on the web and on the
   phone. They were read again every 5 to 30 seconds before, and the count of the inbox on the phone only when you came back to it. An open

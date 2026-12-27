@@ -1826,7 +1826,10 @@
       "someone_else": "Denne oppgaven tilhører noen andre.",
       "asks_too_much": "Denne tjenesten ber om noe som Bragnan ikke gir.",
       "no_voice_speaks": "Ingen stemme på denne serveren snakker dette språket: vis teksten i stedet.",
-      "same_language": "Velg to forskjellige språk."
+      "same_language": "Velg to forskjellige språk.",
+      "no_talk_service": "Ingen av tjenestene dine kan snakke i sanntid: legg til en nøkkel for OpenAI eller Google Gemini i Min Bragnan, Modeller.",
+      "masks_personal_data": "Personopplysninger fjernes fra det denne tjenesten mottar, noe som ikke kan gjøres med en stemme. Velg en annen.",
+      "spent": "En forbruksgrense er nådd. Øk den i Min Bragnan, Bruk og budsjetter, eller vent til neste periode."
     },
     "payload_too_large": "Dette er større enn tillatt.",
     "demo": "Ikke en del av demoen: på din egen Bragnan fungerer dette."
@@ -1980,7 +1983,12 @@
         "page_press": "Trykk først på",
         "page_fill": "Skriv først i",
         "page_choose": "Velg først i",
-        "page_scroll": "Rull først"
+        "page_scroll": "Rull først",
+        "phone_number": "Nummer",
+        "phone_who": "Hvem svarer",
+        "phone_goal": "Hva samtalen gjelder",
+        "phone_may_tell": "Hva som kan fortelles om deg",
+        "phone_language": "Språk for samtalen"
       },
       "oneByOne": "Svar én etter én",
       "together": "Svar alle på én gang ({count})",
@@ -11425,6 +11433,7 @@
       "addresses_list": "Liste adressene mine",
       "addresses_read": "Les en mottatt melding",
       "addresses_send": "Send fra min adresse",
+      "call_by_phone": "Ring et telefonnummer",
       "app_authoring_guide": "Les appskrivingsguiden",
       "app_catalog_install": "Installer en app fra katalogen",
       "app_catalog_search": "Søk i appkatalogen",
@@ -11584,6 +11593,7 @@
       "addresses_list": "Leser listen over dine adresser på denne serverens domene.",
       "addresses_read": "Leser én melding mottatt på disse adressene.",
       "addresses_send": "Sender en e-post fra én av disse adressene, etter at du har godkjent det.",
+      "call_by_phone": "Ringer et nummer for deg og forteller deg hva som kom ut av det, etter at du har godkjent samtalen.",
       "app_authoring_guide": "Leser hvordan en Bragnan-app skrives, før du lager en.",
       "app_catalog_install": "Installerer en app fra katalogen, etter at du har godkjent tillatelsene.",
       "app_catalog_search": "Søker etter en app som gjør det du trenger.",
@@ -11743,6 +11753,7 @@
       "addresses_list": "Lister e-postadressene dine på denne serverens eget domene: hovedadressen, aliasene dine og de midlertidige, med datoen hver av dem slutter å motta.",
       "addresses_read": "Leser én melding mottatt på disse adressene: avsender, mottakere, dato, emne, tekst og navnene på vedleggene. Selve vedleggene åpnes ikke.",
       "addresses_send": "Sender en e-post fra en av adressene dine på denne serverens domene, hovedadressen med mindre du oppgir en annen. Du godkjenner hver melding før den sendes.",
+      "call_by_phone": "Ringer et telefonnummer for deg, snakker med den som svarer og kommer tilbake med hva som ble sagt. Den spør deg hver gang, uansett hva du ellers har valgt, med nummeret, hvem som svarer der, hva samtalen gjelder og hva som kan fortelles om deg. Stemmen sier først at det er en AI som ringer for deg. Den vet bare det du har godkjent: ingenting om minnet ditt, filene dine eller kontoene dine, og den godtar ikke noe annet. Lyden går gjennom Twilio, og gjennom tjenesten som snakker for deg; Bragnan beholder hva som ble sagt, skriftlig, i forespørselen din. {$phoneCallMinutes} minutter per samtale og {$phoneCallsADay} samtaler per dag på det meste. Den ringer aldri nødtelefon, og det som er avtalt på telefon kan ikke angres herfra: du ringer tilbake.",
       "app_authoring_guide": "Leser veiledningen for å skrive en Bragnan-app før den lager en for deg: filene, hva en app kan gjøre, grensesnittet og et komplett eksempel. Den endrer ingenting.",
       "app_catalog_install": "Installerer en app fra katalogen for deg. Du ser den nøyaktige listen over tillatelser den ber om og godkjenner den før noe installeres.",
       "app_catalog_search": "Søker i appkatalogen etter en app som gjør det du trenger, med beskrivelsen, den nyeste versjonen og om du allerede har den. Den installerer ingenting.",
@@ -12848,6 +12859,24 @@
         "about": "To personer som snakker to språk, snakker sammen med én datamaskin eller én telefon: hver snakker på sin side, og Bragnan skriver det og sier det høyt på den andres språk. Disse samtalene er private: ingenting av dem blir husket. Det som sies, teller som meldinger.",
         "value_on": "På: folk åpner tolken ved siden av meldingsfeltet",
         "value_off": "Av: ingen ser den"
+      },
+      "feature_live_talk": {
+        "name": "Snakke i sanntid",
+        "about": "Folk snakker med Bragnan som på telefonen, fra en nettleser: den svarer umiddelbart og stopper når de snakker. En modell fra OpenAI eller Google Gemini holder samtalen, med nøkkelen til personen eller instansen, og fakturerer hvert minutt mer enn en skriftlig forespørsel koster. Det den blir bedt om å finne eller gjøre blir en vanlig forespørsel, med de vanlige tillatelsene og begrensningene.",
+        "value_on": "På: personer med en tjeneste som kan snakke i sanntid finner det i +-menyen i meldingsfeltet",
+        "value_off": "Av: ingen snakker i sanntid; diktering og høytlesing fungerer fortsatt"
+      },
+      "feature_talk_sight": {
+        "name": "Vise kameraet eller skjermen mens du snakker",
+        "about": "Under en samtale i sanntid kan personer vise hva kameraet ser, eller skjermen sin, og snakke om det. Bildene sendes til tjenesten som holder samtalen, som fakturerer dem: ett i sekundet, og bare når det som vises endres. Bragnan lagrer dem ikke. Det krever «Snakke i sanntid».",
+        "value_on": "På: samtalen har to knapper, for kamera og for skjerm",
+        "value_off": "Av: en samtale blir bare hørt"
+      },
+      "feature_phone_calls": {
+        "name": "Telefonsamtaler",
+        "about": "Bragnan ringer et telefonnummer for noen: for å bestille bord, spørre om pris, flytte en avtale. Personen godkjenner hver samtale, med nummeret og hva som skal sies. Stemmen sier at det er en AI og hvem den ringer for. Den bruker Twilio-kontoen for tekstmeldinger (Administrasjon, Chatteapper og telefoner, SMS), med et nummer som kan ringe, og en nøkkel fra OpenAI eller Google Gemini. Twilio fakturerer instansen for hvert minutt.",
+        "value_on": "På: Bragnan tilbyr å ringe, og spør før hver samtale",
+        "value_off": "Av: Bragnan gir nummeret, og personen ringer"
       },
       "feature_recordings": {
         "name": "Notater av opptak",
@@ -14136,6 +14165,82 @@
     "off": "En administrator slo av tolken.",
     "ways": "Slik fungerer det",
     "listening": "Vent til det som blir sagt er over."
+  },
+  "talk": {
+    "title": "Snakk i sanntid",
+    "hint": "Som på telefonen: snakk, Bragnan svarer umiddelbart.",
+    "about": "Snakk som du ville gjort på telefonen. Bragnan svarer umiddelbart, og stopper så snart du snakker igjen.",
+    "off": "En administrator har ikke slått på snakking i sanntid.",
+    "none": "Ingen av tjenestene dine kan snakke i sanntid",
+    "noneHow": "Det krever en nøkkel for OpenAI eller Google Gemini, i Min Bragnan, Modeller.",
+    "allMasked": "Personopplysninger fjernes fra det tjenestene dine mottar, noe som ikke kan gjøres med en stemme. Slå det av for en av dem i Min Bragnan, Modeller, eller legg til en annen.",
+    "openModels": "Åpne modellene mine",
+    "idle": "Klar når du er",
+    "opening": "Kobler til…",
+    "listening": "Jeg lytter",
+    "speaking": "Jeg snakker: snakk for å avbryte meg",
+    "muted": "Mikrofonen din er av",
+    "start": "Start å snakke",
+    "again": "Snakk igjen",
+    "end": "Avslutt",
+    "mute": "Slå av mikrofonen",
+    "unmute": "Slå på mikrofonen",
+    "cost": "Denne samtalen har kostet {cost} så langt",
+    "failed": "Samtalen kunne ikke fortsette",
+    "lost": "Tilkoblingen ble brutt. Start på nytt når du vil.",
+    "ended": {
+      "too_long": "Samtalen nådde sin maksimale lengde",
+      "quiet": "Samtalen ble avsluttet: ingen snakket",
+      "budget": "En forbruksgrense er nådd",
+      "elsewhere": "En annen samtale startet",
+      "service": "Tjenesten avsluttet samtalen"
+    },
+    "endedHow": {
+      "too_long": "En samtale varer maksimalt {minutes} minutter. Du kan starte en ny nå.",
+      "quiet": "En åpen mikrofon koster penger selv når ingen snakker. Start på nytt når du vil.",
+      "budget": "Øk den i Min Bragnan, Bruk og budsjetter, eller vent til neste periode.",
+      "elsewhere": "Du kan bare ha én samtale om gangen, på alle enhetene dine.",
+      "service": "Start på nytt om et øyeblikk. Hvis det fortsetter, velg en annen tjeneste i Min Bragnan, Tale."
+    },
+    "waitsTitle": "Jeg trenger din godkjenning på skjermen",
+    "written": "Hva som ble sagt",
+    "asked": "Forespørsel til Bragnan",
+    "state": {
+      "working": "Arbeider",
+      "waits": "Venter på deg",
+      "done": "Ferdig",
+      "failed": "Mislyktes"
+    },
+    "show": {
+      "camera": "Vis kameraet mitt",
+      "stopCamera": "Stopp kameraet",
+      "turn": "Annet kamera",
+      "screen": "Vis skjermen min",
+      "stopScreen": "Slutt å vise skjermen min",
+      "seen": "Det du viser",
+      "about": "Tjenesten som holder samtalen mottar et bilde når dette endres, ett i sekundet, og fakturerer det. Ingenting lagres.",
+      "denied": "Nettleseren din lar ikke Bragnan bruke kameraet. Tillat det i innstillingene for denne siden, og prøv igjen.",
+      "unavailable": "Kameraet eller skjermen kunne ikke åpnes. Et annet program bruker det kanskje."
+    },
+    "kept": "Stemmen din går til tjenesten som holder samtalen, og bruken betales. Det som blir sagt lagres ikke; det du ber Bragnan om å finne eller gjøre er i forespørslene dine. En samtale varer maksimalt {minutes} minutter.",
+    "choose": "Velg stemmen",
+    "settings": {
+      "title": "Snakke i sanntid",
+      "intro": "En modell som hører og snakker holder samtalen, og gir Bragnan det som skal finnes eller gjøres.",
+      "service": "Tjeneste",
+      "model": "Modell",
+      "voice": "Stemme",
+      "usual": "Den vanlige",
+      "open": "Snakk nå",
+      "paid": "Tjenesten fakturerer det som sies og høres. Forbruksgrensene dine teller det, og samtalen viser hva det koster når det er kjent.",
+      "pickService": "Velg en tjeneste først: hver har sine egne modeller og stemmer."
+    },
+    "stateInfo": {
+      "working": "Bragnan jobber med det mens du fortsetter å snakke.",
+      "waits": "Bragnan trenger svaret ditt før den fortsetter.",
+      "done": "Det er ferdig, og det som ble funnet ble lagt til samtalen.",
+      "failed": "Det kunne ikke gjøres. Åpne forespørselen for å se hvorfor."
+    }
   },
   "message": {
     "options": "Alternativer for denne meldingen",

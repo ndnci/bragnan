@@ -1826,7 +1826,10 @@
       "someone_else": "Bu tapşırıq başqa bir şəxsə məxsusdur.",
       "asks_too_much": "Bu xidmət Bragnanın vermədiyi bir şey tələb edir.",
       "no_voice_speaks": "Bu serverin heç bir səsi bu dili danışmır: mətni göstər.",
-      "same_language": "İki fərqli dil seçin."
+      "same_language": "İki fərqli dil seçin.",
+      "no_talk_service": "Sizin heç bir xidmətiniz real vaxtda danışa bilmir: Mənim Bragnan, Modellər bölməsində OpenAI və ya Google Gemini açarı əlavə edin.",
+      "masks_personal_data": "Bu xidmətin qəbul etdiyi məlumatlardan şəxsi məlumatlar çıxarılır, bu isə səsə tətbiq edilə bilməz. Başqa birini seçin.",
+      "spent": "Xərc limiti aşılıb. Onu Mənim Bragnan, İstifadə və büdcələr bölməsində artırın və ya növbəti dövrü gözləyin."
     },
     "payload_too_large": "Bu icazə veriləndən daha böyükdür.",
     "demo": "Demonun bir hissəsi deyil: öz Bragnan-ınızda bu işləyir."
@@ -1980,7 +1983,12 @@
         "page_press": "Əvvəlcə, basın",
         "page_fill": "Əvvəlcə, yazın",
         "page_choose": "Əvvəlcə, seçin",
-        "page_scroll": "Əvvəlcə, sürüşdürün"
+        "page_scroll": "Əvvəlcə, sürüşdürün",
+        "phone_number": "Nömrə",
+        "phone_who": "Kim cavab verir",
+        "phone_goal": "Zəngin məqsədi",
+        "phone_may_tell": "Sizin haqqınızda nə deyilə bilər",
+        "phone_language": "Zəngin dili"
       },
       "oneByOne": "Bir-bir cavablandır",
       "together": "Hamısını bir dəfəyə cavablandır ({count})",
@@ -11425,6 +11433,7 @@
       "addresses_list": "Ünvanlarımı siyahıla",
       "addresses_read": "Qəbul edilmiş mesajı oxu",
       "addresses_send": "Ünvanımdan göndər",
+      "call_by_phone": "Telefon nömrəsinə zəng et",
       "app_authoring_guide": "Tətbiq yazma təlimatını oxu",
       "app_catalog_install": "Kataloqdan tətbiq quraşdır",
       "app_catalog_search": "Tətbiq kataloqunu axtar",
@@ -11584,6 +11593,7 @@
       "addresses_list": "Bu serverin domenindəki ünvanlarınızın siyahısını oxuyur.",
       "addresses_read": "Həmin ünvanlara gələn bir mesajı oxuyur.",
       "addresses_send": "Siz təsdiq etdikdən sonra həmin ünvanlardan birindən e-poçt göndərir.",
+      "call_by_phone": "Sizin üçün bir nömrəyə zəng edir və zəngi təsdiqlədikdən sonra nəticəni sizə bildirir.",
       "app_authoring_guide": "Bragnan tətbiqinin necə yazıldığını oxuyur, birini yaratmazdan əvvəl.",
       "app_catalog_install": "Siz icazələrini təsdiq etdikdən sonra kataloqdan tətbiq quraşdırır.",
       "app_catalog_search": "Ehtiyacınızı ödəyən tətbiq axtarır.",
@@ -11743,6 +11753,7 @@
       "addresses_list": "Bu serverin öz domenindəki e-poçt ünvanlarınızı siyahılayır: əsas ünvan, ləqəbləriniz və müvəqqəti ünvanlar, hər birinin qəbul etməyi dayandırdığı tarixlə birlikdə.",
       "addresses_read": "Həmin ünvanlara gələn bir mesajı oxuyur: göndərən, alıcılar, tarix, mövzu, mətn və əlavələrinin adları. Əlavələrin özləri açılmır.",
       "addresses_send": "Bu serverin domenindəki ünvanlarınızdan birindən e-poçt göndərir, başqa birini adlandırmasanız, əsas ünvan. Hər mesaj göndərilməzdən əvvəl təsdiq edirsiniz.",
+      "call_by_phone": "Sizin üçün bir telefon nömrəsinə zəng edir, kim cavab verirsə onunla danışır və deyilənlərlə geri qayıdır. Hər dəfə sizdən soruşur, başqa yerdə nə seçmisinizsə, nömrəni, orada kimin cavab verdiyini, zəngin məqsədini və sizin haqqınızda nə deyilə biləcəyini. Səs əvvəlcə sizin üçün zəng edən bir AI olduğunu deyir. O, yalnız sizin təsdiqlədiyinizi bilir: yaddaşınız, fayllarınız və ya hesablarınız haqqında heç nə bilmir və başqa heç nəyə razı olmur. Səs Twilio və sizin üçün danışan xidmət vasitəsilə keçir; Bragnan deyilənləri yazılı şəkildə sorğunuzda saxlayır. Hər zəng {$phoneCallMinutes} dəqiqə və gündə ən çox {$phoneCallsADay} zəng. Heç vaxt təcili yardım xidmətinə zəng etmir və telefonla razılaşdırılan şey buradan ləğv edilə bilməz: geri zəng edirsiniz.",
       "app_authoring_guide": "Sizin üçün Bragnan tətbiqi yazmazdan əvvəl onu yazmaq üçün bələdçini oxuyur: fayllar, tətbiqin nə edə biləcəyi, interfeysi və tam bir nümunə. Heç nəyi dəyişmir.",
       "app_catalog_install": "Sizin üçün kataloqdan tətbiq quraşdırır. İstədiyi icazələrin dəqiq siyahısını görür və heç nə quraşdırılmamışdan əvvəl təsdiq edirsiniz.",
       "app_catalog_search": "Ehtiyacınız olanı edən tətbiq üçün tətbiq kataloqunda axtarır, təsviri, ən son versiyası və artıq sizdə olub-olmaması ilə. Heç nə quraşdırmır.",
@@ -12848,6 +12859,24 @@
         "about": "İki fərqli dildə danışan iki nəfər bir kompüter və ya bir telefonla danışır: hər biri öz tərəfində danışır, Bragnan isə yazır və digərinin dilində ucadan deyir. Bu söhbətlər özəldir: heç nə yadda qalmır. Deyilənlər mesaj kimi sayılır.",
         "value_on": "Aktiv: insanlar mesaj sahəsinin yanında tərcüməçini açır",
         "value_off": "Deaktiv: heç kim görmür"
+      },
+      "feature_live_talk": {
+        "name": "Real vaxtda danışma",
+        "about": "İnsanlar Bragnan ilə telefondakı kimi, brauzerdən danışırlar: o dərhal cavab verir və onlar danışanda dayanır. OpenAI və ya Google Gemini modeli söhbəti aparır, şəxsin və ya instansiyanın açarı ilə və hər dəqiqə yazılı sorğudan daha çox xərcləyir. Tapmaq və ya etmək istənilən şey adi bir sorğuya çevrilir, adi icazələr və limitlərlə.",
+        "value_on": "Aktiv: real vaxtda danışa bilən xidməti olan insanlar onu mesaj sahəsinin + işarəsində tapırlar",
+        "value_off": "Deaktiv: heç kim real vaxtda danışmır; diktə və səsli oxuma hələ də işləyir"
+      },
+      "feature_talk_sight": {
+        "name": "Danışarkən kameranı və ya ekranı göstərmək",
+        "about": "Real vaxtda danışıq zamanı insanlar kameranın gördüyünü və ya ekranlarını göstərə və bu barədə danışa bilərlər. Şəkillər danışığı keçirən xidmətə gedir, o da onları hesablayır: saniyədə ən çoxu bir dəfə və yalnız göstərilən dəyişdikdə. Bragnan onları saxlamır. Bu, “Real vaxtda danışmaq” tələb edir.",
+        "value_on": "Açıq: danışıqda kamera və ekran üçün iki düymə var",
+        "value_off": "Bağlı: danışıq yalnız eşidilir"
+      },
+      "feature_phone_calls": {
+        "name": "Telefon zəngləri",
+        "about": "Bragnan kimsə üçün telefon nömrəsinə zəng edir: masa rezerv etmək, qiymət soruşmaq, görüşü dəyişmək üçün. Şəxs hər zəngi nömrə və deyiləcək şeylərlə təsdiqləyir. Səs onun bir AI olduğunu və kimin üçün zəng etdiyini deyir. O, mətn mesajlarının (İdarəetmə, Söhbət tətbiqləri və telefonlar, SMS) Twilio hesabını, zəng edə bilən nömrəni və OpenAI ya da Google Gemini açarını götürür. Twilio hər dəqiqə üçün instansiyaya hesab yazır.",
+        "value_on": "Aktiv: Bragnan zəng etməyi təklif edir və hər zəngdən əvvəl soruşur",
+        "value_off": "Deaktiv: Bragnan nömrəni verir və şəxs özü zəng edir"
       },
       "feature_recordings": {
         "name": "Yazıların qeydləri",
@@ -14136,6 +14165,82 @@
     "off": "Administrator tərcüməçini söndürdü.",
     "ways": "Necə işləyir",
     "listening": "Deyilənlərin bitməsini gözləyin."
+  },
+  "talk": {
+    "title": "Real vaxtda danışma",
+    "hint": "Telefondakı kimi: danışın, Bragnan dərhal cavab verir.",
+    "about": "Telefonda olduğu kimi danışın. Bragnan dərhal cavab verir və siz yenidən danışan kimi dayanır.",
+    "off": "Administrator real vaxtda danışmağı aktivləşdirməyib.",
+    "none": "Sizin heç bir xidmətiniz real vaxtda danışa bilmir",
+    "noneHow": "Bunun üçün Mənim Bragnan, Modellər bölməsində OpenAI və ya Google Gemini açarı lazımdır.",
+    "allMasked": "Xidmətlərinizin qəbul etdiyi məlumatlardan şəxsi məlumatlar çıxarılır, bu isə səsə tətbiq edilə bilməz. Bunu Mənim Bragnan, Modellər bölməsində onlardan biri üçün söndürün və ya başqa birini əlavə edin.",
+    "openModels": "Modellərimi aç",
+    "idle": "Hazıram, siz nə vaxt istəsəniz",
+    "opening": "Qoşulur…",
+    "listening": "Dinləyirəm",
+    "speaking": "Danışıram: məni kəsmək üçün danışın",
+    "muted": "Mikrofonunuz söndürülüb",
+    "start": "Danışmağa başla",
+    "again": "Yenidən danış",
+    "end": "Bitir",
+    "mute": "Mikrofonu söndür",
+    "unmute": "Mikrofonu yandır",
+    "cost": "Bu danışıq indiyə qədər {cost} xərclədi",
+    "failed": "Danışıq davam edə bilmədi",
+    "lost": "Əlaqə kəsildi. İstədiyiniz zaman yenidən başlayın.",
+    "ended": {
+      "too_long": "Danışıq maksimum vaxta çatdı",
+      "quiet": "Danışıq bitdi: heç kim danışmırdı",
+      "budget": "Xərc limiti aşılıb",
+      "elsewhere": "Başqa bir danışıq başladı",
+      "service": "Xidmət danışığı bitirdi"
+    },
+    "endedHow": {
+      "too_long": "Danışıq ən çox {minutes} dəqiqə davam edir. İndi başqa birinə başlaya bilərsiniz.",
+      "quiet": "Açıq mikrofon heç kim danışmasa belə pul xərcləyir. İstədiyiniz zaman yenidən başlayın.",
+      "budget": "Onu Mənim Bragnan, İstifadə və büdcələr bölməsində artırın və ya növbəti dövrü gözləyin.",
+      "elsewhere": "Bütün cihazlarınızda eyni anda yalnız bir danışıq apara bilərsiniz.",
+      "service": "Bir az sonra yenidən başlayın. Davam edərsə, Mənim Bragnan, Səs bölməsində başqa bir xidmət seçin."
+    },
+    "waitsTitle": "Ekranda razılığınıza ehtiyacım var",
+    "written": "Deyilənlər",
+    "asked": "Bragnana sorğu",
+    "state": {
+      "working": "İşləyir",
+      "waits": "Sizi gözləyir",
+      "done": "Tamamlandı",
+      "failed": "Uğursuz oldu"
+    },
+    "show": {
+      "camera": "Kameramı göstər",
+      "stopCamera": "Kameranı dayandır",
+      "turn": "Digər kamera",
+      "screen": "Ekranımı göstər",
+      "stopScreen": "Ekranımı göstərməyi dayandır",
+      "seen": "Göstərdiyiniz",
+      "about": "Danışığı keçirən xidmət bu dəyişdikdə bir şəkil alır, saniyədə ən çoxu bir dəfə, və onu hesablayır. Heç nə saxlanılmır.",
+      "denied": "Brauzeriniz Bragnan-a kameradan istifadə etməyə icazə vermir. Bu səhifənin parametrlərində icazə verin, sonra yenidən cəhd edin.",
+      "unavailable": "Kamera və ya ekran açıla bilmədi. Başqa bir proqram ondan istifadə edir ola bilər."
+    },
+    "kept": "Səsiniz danışığı aparan xidmətə gedir və istifadəsi ödənilir. Deyilənlər saxlanılmır; Bragnandan tapmağı və ya etməyi istədiyiniz şey sorğularınızdadır. Danışıq ən çox {minutes} dəqiqə davam edir.",
+    "choose": "Səsi seç",
+    "settings": {
+      "title": "Real vaxtda danışma",
+      "intro": "Eşidən və danışan bir model söhbəti aparır və Bragnana tapmaq və ya etmək üçün nə varsa verir.",
+      "service": "Xidmət",
+      "model": "Model",
+      "voice": "Səs",
+      "usual": "Adi olan",
+      "open": "İndi danış",
+      "paid": "Xidmət deyilən və eşidilən şeyi hesablayır. Xərcləmə limitləriniz onu nəzərə alır və söhbət, məlum olduqda, onun nə qədər başa gəldiyini göstərir.",
+      "pickService": "Əvvəlcə bir xidmət seçin: hər birinin öz modelləri və səsləri var."
+    },
+    "stateInfo": {
+      "working": "Bragnan siz danışmağa davam edərkən bunun üzərində işləyir.",
+      "waits": "Bragnan davam etməzdən əvvəl cavabınıza ehtiyac duyur.",
+      "done": "Bu tamamlandı və tapılanlar söhbətə verildi.",
+      "failed": "Bu edilə bilmədi. Niyə olduğunu görmək üçün sorğunu açın."
+    }
   },
   "message": {
     "options": "Bu mesaj üçün seçimlər",
