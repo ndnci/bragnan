@@ -79,4 +79,19 @@ mod tests {
         fs::create_dir_all(&folder).unwrap();
         folder
     }
+
+    /// A program to start, put there by another process. Written from here, a test that starts something at the same
+    /// moment could still hold it open for writing, and Linux refuses to start it ("Text file busy").
+    #[cfg(unix)]
+    pub fn program(path: &std::path::Path, script: &str) {
+        let text = path.with_extension("txt");
+        fs::write(&text, script).unwrap();
+        let put = std::process::Command::new("install")
+            .args(["-m", "755"])
+            .args([&text, path])
+            .status()
+            .unwrap();
+        assert!(put.success());
+        fs::remove_file(text).unwrap();
+    }
 }
