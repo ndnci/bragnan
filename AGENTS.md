@@ -202,6 +202,10 @@ disk. These rules are not optional.
   databases). Under 20 GB free, run `make test-db-clean` and `make prune-build APPLY=1` first.
 - **Leave nothing behind.** At the end of a task, remove the worktrees, containers, volumes,
   images and databases you created, after checking each one is yours.
+- **Stop what you started.** Before saying that a task is done, stop every development server, container,
+  virtual machine and watcher you started for it, in this repository or in another one, and delete
+  your files in `/tmp`, caches included. What was already running, or what another session uses, stays. If
+  something has to keep running, say what and why in the last message.
 
 ## Memory and processors
 
