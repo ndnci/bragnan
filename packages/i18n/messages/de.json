@@ -10977,6 +10977,7 @@
     "other": "Andere Aktion",
     "titled": "{action}: {name}",
     "details": {
+      "directory": "Über das Unternehmensverzeichnis",
       "revoked": "{count, plural, one {# Sitzung, Token oder Link widerrufen} other {# Sitzungen, Tokens und Links widerrufen}}",
       "version": "Version {version}",
       "role": "Rolle: {role}",

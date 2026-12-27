@@ -10977,6 +10977,7 @@
     "other": "En annen handling",
     "titled": "{action}: {name}",
     "details": {
+      "directory": "Gjennom bedriftskatalogen",
       "revoked": "{count, plural, one {# økt, token eller lenke tilbakekalt} other {# økter, tokens og lenker tilbakekalt}}",
       "version": "Versjon {version}",
       "role": "Rolle: {role}",

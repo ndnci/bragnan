@@ -10977,6 +10977,7 @@
     "other": "एक और कार्रवाई",
     "titled": "{action}: {name}",
     "details": {
+      "directory": "कंपनी निर्देशिका के माध्यम से",
       "revoked": "{count, plural, one {# सत्र, टोकन या लिंक रद्द किया गया} other {# सत्र, टोकन और लिंक रद्द किए गए}}",
       "version": "संस्करण {version}",
       "role": "भूमिका: {role}",

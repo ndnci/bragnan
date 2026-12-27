@@ -10977,6 +10977,7 @@
     "other": "Başqa əməliyyat",
     "titled": "{action}: {name}",
     "details": {
+      "directory": "Şirkət kataloqu vasitəsilə",
       "revoked": "{count, plural, one {# sessiya, token və ya link ləğv edildi} other {# sessiya, token və linklər ləğv edildi}}",
       "version": "Versiya {version}",
       "role": "Rol: {role}",

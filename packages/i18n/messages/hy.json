@@ -10977,6 +10977,7 @@
     "other": "Մեկ այլ գործողություն",
     "titled": "{action}: {name}",
     "details": {
+      "directory": "Ընկերության գրացուցակի միջոցով",
       "revoked": "{count, plural, one {# նիստ, նշան կամ հղում չեղարկված} other {# նիստեր, նշաններ և հղումներ չեղարկված}}",
       "version": "Տարբերակ {version}",
       "role": "Դեր՝ {role}",

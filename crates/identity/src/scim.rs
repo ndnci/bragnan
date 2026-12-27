@@ -514,7 +514,7 @@ pub async fn add_user(db: &Db, scope: Scope, resource: &Value, base: &str) -> Do
     }
     let active = told.active.unwrap_or(true);
     if back.is_some() || !active {
-        accounts::set_active(&mut tx, scope, id, active).await?;
+        accounts::set_active(&mut tx, scope, id, active, Some("scim")).await?;
     }
     let made = account(&mut tx, id).await?.resource(base);
     tx.commit().await.map_err(db_err)?;
@@ -614,7 +614,7 @@ async fn change(tx: &mut Tx, scope: Scope, id: Uuid, mut told: Told, base: &str)
     keep(tx, scope, id, &user_name, external.as_deref(), false).await?;
     rename_unless_theirs(tx, scope, id, &told, &was).await?;
     if let Some(active) = told.active.filter(|a| *a != was.active) {
-        accounts::set_active(tx, scope, id, active).await?;
+        accounts::set_active(tx, scope, id, active, Some("scim")).await?;
     }
     Ok(account(tx, id).await?.resource(base))
 }
@@ -665,7 +665,7 @@ pub async fn patch_user(tx: &mut Tx, scope: Scope, id: Uuid, request: &Value, ba
 /// Deactivates the account and stops showing it to the directory. Nothing in it is deleted.
 pub async fn remove_user(tx: &mut Tx, scope: Scope, id: Uuid) -> Done<()> {
     let was = account(tx, id).await?;
-    accounts::set_active(tx, scope, id, false).await?;
+    accounts::set_active(tx, scope, id, false, Some("scim")).await?;
     keep(tx, scope, id, &was.user_name, None, false).await?;
     let before = given_by_groups(tx, scope.tenant_id, &[id]).await?;
     sqlx::query("DELETE FROM directory_group_members WHERE user_id = $1")

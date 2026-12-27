@@ -10977,6 +10977,7 @@
     "other": "Altra azione",
     "titled": "{action}: {name}",
     "details": {
+      "directory": "Tramite la rubrica aziendale",
       "revoked": "{count, plural, one {# sessione, token o link revocato} other {# sessioni, token e link revocati}}",
       "version": "Versione {version}",
       "role": "Ruolo: {role}",

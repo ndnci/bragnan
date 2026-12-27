@@ -10977,6 +10977,7 @@
     "other": "Nog een actie",
     "titled": "{action}: {name}",
     "details": {
+      "directory": "Via de bedrijfsdirectory",
       "revoked": "{count, plural, one {# sessie, token of link ingetrokken} other {# sessies, tokens en links ingetrokken}}",
       "version": "Versie {version}",
       "role": "Rol: {role}",

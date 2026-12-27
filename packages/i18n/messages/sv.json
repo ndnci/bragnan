@@ -10977,6 +10977,7 @@
     "other": "En annan åtgärd",
     "titled": "{action}: {name}",
     "details": {
+      "directory": "Genom företagskatalogen",
       "revoked": "{count, plural, one {# session, token eller länk återkallad} other {# sessioner, token och länkar återkallade}}",
       "version": "Version {version}",
       "role": "Roll: {role}",

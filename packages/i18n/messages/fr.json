@@ -10977,6 +10977,7 @@
     "other": "Autre action",
     "titled": "{action} : {name}",
     "details": {
+      "directory": "Via l’annuaire d’entreprise",
       "revoked": "{count, plural, one {# session, jeton ou lien révoqué} other {# sessions, jetons et liens révoqués}}",
       "version": "Version {version}",
       "role": "Rôle : {role}",

@@ -5301,7 +5301,8 @@ test("team: a knowledge base, a shared document, an account deactivated and the 
   const entries = page.getByRole("list", { name: "Audit entries" });
   await expect(entries).toContainText("Deactivated an account: Lord Byron");
   await expect(entries).toContainText("By Ada Lovelace");
-  await expect(entries.getByRole("listitem")).toHaveCount(1);
+  // Another account may have been closed before, by a company directory: that one is here once.
+  await expect(entries.getByRole("listitem").filter({ hasText: "Lord Byron" })).toHaveCount(1);
   await page.screenshot({ path: "e2e/.results/audit-log.png" });
   const results = await (await still()).include('[role="dialog"]').analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");

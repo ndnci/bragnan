@@ -982,6 +982,13 @@ async fn a_directory_makes_accounts_changes_them_and_closes_them() {
     let off = patch(json!([{ "op": "Replace", "path": "active", "value": "False" }]));
     let (s, _, v) = i.send(&key, "PATCH", &user, off).await;
     assert_eq!((s, &v["active"]), (StatusCode::OK, &json!(false)), "{v}");
+    // The audit log says that the directory did it, not only whose key it was.
+    let via: Option<String> =
+        sqlx::query_scalar("SELECT metadata->>'via' FROM audit_log WHERE action = 'admin.user.deactivated'")
+            .fetch_one(i.db.system())
+            .await
+            .unwrap();
+    assert_eq!(via.as_deref(), Some("scim"));
     let on = patch(json!([{ "op": "replace", "value": { "active": true } }]));
     let (_, _, v) = i.send(&key, "PATCH", &user, on).await;
     assert_eq!(v["active"], true);

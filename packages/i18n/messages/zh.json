@@ -10977,6 +10977,7 @@
     "other": "另一个操作",
     "titled": "{action}: {name}",
     "details": {
+      "directory": "通过公司目录",
       "revoked": "{count, plural, one {# 个会话、令牌或链接已撤销} other {# 个会话、令牌和链接已撤销}}",
       "version": "版本 {version}",
       "role": "角色：{role}",

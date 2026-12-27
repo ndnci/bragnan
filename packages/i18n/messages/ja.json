@@ -10977,6 +10977,7 @@
     "other": "別のアクション",
     "titled": "{action}: {name}",
     "details": {
+      "directory": "会社ディレクトリ経由",
       "revoked": "{count, plural, one {# セッション、トークン、またはリンクが取り消されました} other {# セッション、トークン、およびリンクが取り消されました}}",
       "version": "バージョン {version}",
       "role": "ロール: {role}",

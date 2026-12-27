@@ -10977,6 +10977,7 @@
     "other": "Başka bir işlem",
     "titled": "{action}: {name}",
     "details": {
+      "directory": "Şirket dizini aracılığıyla",
       "revoked": "{count, plural, one {# oturum, belirteç veya bağlantı iptal edildi} other {# oturum, belirteç ve bağlantı iptal edildi}}",
       "version": "Sürüm {version}",
       "role": "Rol: {role}",

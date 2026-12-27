@@ -10977,6 +10977,7 @@
     "other": "სხვა მოქმედება",
     "titled": "{action}: {name}",
     "details": {
+      "directory": "კომპანიის დირექტორიის მეშვეობით",
       "revoked": "{count, plural, one {# სესია, ტოკენი ან ბმული გაუქმდა} other {# სესია, ტოკენი და ბმული გაუქმდა}}",
       "version": "ვერსია {version}",
       "role": "როლი: {role}",

@@ -10977,6 +10977,7 @@
     "other": "Toinen toiminto",
     "titled": "{action}: {name}",
     "details": {
+      "directory": "Yrityshakemiston kautta",
       "revoked": "{count, plural, one {# istunto, tunnus tai linkki peruutettu} other {# istuntoa, tunnusta ja linkkiä peruutettu}}",
       "version": "Versio {version}",
       "role": "Rooli: {role}",

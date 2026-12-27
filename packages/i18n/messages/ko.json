@@ -10977,6 +10977,7 @@
     "other": "다른 작업",
     "titled": "{action}: {name}",
     "details": {
+      "directory": "회사 디렉터리를 통해",
       "revoked": "{count, plural, one {#개 세션, 토큰 또는 링크가 취소됨} other {#개 세션, 토큰 및 링크가 취소됨}}",
       "version": "버전 {version}",
       "role": "역할: {role}",
