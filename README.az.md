@@ -124,7 +124,7 @@ O, 24 növünü oxuyur: **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, 
 OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan və
 Chatbox. Sahib olduqlarınız az öncə ehtiyat nüsxələnir, idxal geri alına bilər və avtomatlaşdırmalar dayandırılmış halda gəlir. Orijinal arxiv şifrələnmiş şəkildə siz onu silənə qədər saxlanılır. [Təlimat](docs/guide/import-from-another-assistant.md) hər birindən faylı necə əldə edəcəyinizi və bəzilərinin nələri buraxdıqlarını izah edir.
 
-<!-- from aa566601c961 -->
+<!-- from 92f8ee4dd094 -->
 ## Nə edir
 
 - **Gördüyünüz yaddaş.** Öyrəndikləri mövzular və layihələr altında, mənbəyi ilə birlikdə saxlanılır. Siz düzəldir, ixrac edir və ya unutdurursunuz; şəxsi rejim onun öyrənməsini dayandırır.
@@ -143,12 +143,16 @@ Chatbox. Sahib olduqlarınız az öncə ehtiyat nüsxələnir, idxal geri alına
 - **Bir seyf.** Girişlər, API açarları, qeydlər və birdəfəlik kodlar, nüsxənin açarı ilə şifrələnir, köməkçi tərəfindən sirri heç vaxt göstərməyən vasitəçi ilə istifadə olunur.
 - **Qum qutusu və brauzer.** Kod kilidlənmiş konteynerlərdə işləyir; brauzer də orada işləyir və siz canlı görünüşdən onu ələ keçirib daxil ola bilərsiniz.
 - **Tətbiqlər və MCP.** İmzalanmış WebAssembly tətbiqləri, nəzərdən keçirilmiş icazələr və registrlər, bir Rust SDK, köməkçinin sizin üçün yazdığı və sınaqdan keçirdiyi tətbiqlər, HTTP və ya stdio üzərindən MCP serverləri.
+- **Paketlər.** Bir məqsəd üçün bacarıqlar, avtomatlaşdırmalar və əlaqələr, bir dəfəyə əlavə olunur: fərdi iş, təhsil, iş axtarışı. Yalnız istədiyinizi götürün və ya öz paketinizi yaradıb başqalarına verin.
+- **Sizinki ilə işləyən agentlər.** Köməkçiniz öz kompüterinizin kodlaşdırma agentinə, məsələn Claude Code və ya Codex-ə iş verir və A2A danışan başqalarının agentlərindən soruşur. Kod redaktorunuzda Bragnan agentlərdən biridir. Əvvəlcə söndürülmüşdür.
 - **Görə və istifadə edə biləcəyiniz cavablar.** Kartda düzülmüş, diaqramlar, cədvəllər, xəritələr və qrafiklərlə, sürgülər, formalar və seçimlərlə – bir düyməyə basmaqla cavablanır. Bir hissə, bir robot və ya simulyasiya edilmiş hərəkət 3D-də göstərilir, döndərmək və geri oxutmaq üçün. Eyni anda bir neçə şey soruşun: hər mövzunun sferanın yanında öz kartı var.
 - **Özünü tanıyır.** Bragnan nə edə bilər deyə soruşun: nəyin hazır olduğunu, nəyin söndürüldüyünü və onu necə əldə edəcəyini söyləyir və cavabları tətbiqin ekranlarına keçidlər verir. Administratorlar soruşaraq parametrləri dəyişirlər.
 - **İşindən öyrənir.** Çətin bir sorğudan sonra işləyən şeyi bacarıq kimi saxlayır və onu səhv istiqamətə yönəldən bacarığı düzəldir. Dəyişikliklər seçiminizə görə öz-özünə tətbiq olunur və ya sizi gözləyir; istənilən əvvəlki mətn geri qaytarıla bilər.
+- **Bir dəfə göstərin.** Bir pəncərəni paylaşın, işi görün və nə etdiyinizi söyləyin: Bragnan ondan bir bacarıq yaradır. Eksperimentaldır və əvvəlcə söndürülmüşdür.
 - **Dərin araşdırma, büdcə daxilində.** İnternetdə və elmi məqalələrdə axtarır, PDF və ofis sənədlərini oxuyur, yan-yana köməkçilər göndərir və yol boyu hesabat verir; hər sorğunun öz büdcəsi və vaxtı ola bilər, işləyərkən dəyişdirilə bilər. Elm dəstləri (məlumat, R, CAD, kimya, biologiya…) onun emalatxanasına bir sahənin alətlərini verir.
 - **Rollar və muxtariyyət.** Rollar hər kəsin nə edə biləcəyini və nə qədər xərcləyəcəyini söyləyir; ehtiyatlıdan sərbəstə üç rejim köməkçinin soruşmadan nə qədər edə biləcəyini təyin edir və hər şey tənzimlənə bilər.
 - **İkinci baxışla izlənilir.** Soruşmadan hərəkət etdiyi yerdə, hər bir əhəmiyyətli hərəkət əvvəlcə sorğunuzla müqayisə edilir. Səhifələrdə və e-poçtlarda gizlənmiş əmrlər çıxarılır, açarlar və kart nömrələri sizsiz heç vaxt çıxmaz və şəxsi məlumatlarınız model xidmətinizdən gizlənə bilər.
+- **Öz yoxlamalarınız.** Bir hərəkətdən əvvəl və ya sonra işləyən qısa proqramlarınız. Köməkçinin soruşmasına, imtina etməsinə və ya oxuduğunun bir hissəsini gizlətməsinə səbəb ola bilərlər; heç vaxt daha çoxuna icazə vermirlər.
 - **Olduğunuz hər yerdə.** Veb tətbiq, telefon tətbiqi, brauzer genişləndirməsi və terminalınız üçün bir əmr, birbaşa nümunənizə qoşulur; telefonunuzun hər hansı tətbiqindən onunla paylaşdığınız şey; Telegram, WhatsApp, Signal, Slack, Teams və Matrix-dən IRC, XMPP, LINE, Zalo, Feishu və DingTalk-a qədər 22 söhbət tətbiqi; ntfy, Gotify, Pushover və ya imzalanmış webhook-unuzda bildirişlər; brauzerdə və ya serverdə səs və kompüterinizin istənilən proqramında diktə. İngilis dilindən ərəb, Çin və Ukrayna dilinə qədər 22 dildə.
 - **İşlədilmək üçün qurulub.** Sağlamlıq mərkəzi, statistikalar, Prometheus metrikası, imzalanmış yeniləmə bildirişləri, şifrələnmiş ehtiyat nüsxələr və təhlükəsiz bərpalar.
 - **Evdə və ya şirkətdə.** Evdəki server port açmadan əldə edilir. Komanda OpenID Connect, SAML və ya LDAP ilə daxil olur və onun kataloqu hesabları yaradır və bağlayır. Proqramlar və brauzerlər digər maşınlarınızda işləyə bilər və hər sorğunun vaxtı və dəyəri Langfuse və ya hər hansı OpenTelemetry alətinə gedə bilər.

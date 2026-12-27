@@ -124,7 +124,7 @@ Chatbox. Det du har blir sikkerhetskopiert rett før, en import kan angres, og a
 bevares, kryptert, til du sletter det. [Veiledningen](docs/guide/import-from-another-assistant.md) forklarer hvordan du får filen
 fra hver enkelt, og hva noen av dem utelater fra den.
 
-<!-- from aa566601c961 -->
+<!-- from 92f8ee4dd094 -->
 ## Hva den gjør
 
 - **Hukommelse du kan se.** Det den lærer, arkiveres under emner og prosjekter, med kilden. Du retter det, eksporterer det eller får den til å glemme; privatmodus hindrer den i å lære.
@@ -143,12 +143,16 @@ fra hver enkelt, og hva noen av dem utelater fra den.
 - **Et hvelv.** Pålogginger, API-nøkler, notater og engangskoder, kryptert med instansens nøkkel, brukt av assistenten gjennom en megler som aldri viser den hemmeligheten.
 - **En sandkasse og en nettleser.** Kode kjører i låste containere; nettleseren kjører også der, og du kan ta over fra en live-visning for å logge inn.
 - **Apper og MCP.** Signerte WebAssembly-apper med gjennomgåtte tillatelser og registre, et Rust SDK, apper assistenten skriver og tester for deg, og MCP-servere over HTTP eller stdio.
+- **Pakker.** Ferdigheter, automatiseringer og tilkoblinger for ett formål, lagt til på én gang: selvstendig næringsvirksomhet, studier, jobbsøking. Ta bare det du vil, eller lag din egen pakke og gi den til andre.
+- **Agenter som jobber med dine.** Assistenten din gir arbeid til kodeagenten på din egen datamaskin, som Claude Code eller Codex, og spør agentene til andre som snakker A2A. I kodeeditoren din er Bragnan en av agentene. Av som standard.
 - **Svar du kan se og bruke.** Lagt ut i et kort, med diagrammer, tabeller, kart og tegninger, og glidere, skjemaer og valg som svarer med et trykk. En del, en robot eller en simulert bevegelse vises i 3D, for å snu og spille av. Spør om flere ting samtidig: hvert emne har sitt kort ved siden av sfæren.
 - **Den kjenner seg selv.** Spør hva Bragnan kan gjøre: den sier hva som er klart, hva som er av og hvordan du får det, og svarene dens linker til appens skjermer. Administratorer endrer innstillinger ved å spørre.
 - **Den lærer av sitt arbeid.** Etter en vanskelig forespørsel beholder den det som fungerte som en ferdighet og retter ferdigheten som førte den på villspor. Endringer brukes selv eller venter på deg, som du velger, og enhver tidligere tekst kan settes tilbake.
+- **Vis det én gang.** Del et vindu, gjør arbeidet og si hva du gjør: Bragnan lager en ferdighet av det. Eksperimentelt, og av som standard.
 - **Dyp forskning, innenfor et budsjett.** Den søker på nettet og i vitenskapelige artikler, leser PDF- og kontordokumenter, sender hjelpere side om side og rapporterer underveis; hver forespørsel kan ha sitt eget budsjett og tid, endret mens den kjører. Vitenskapssett (data, R, CAD, kjemi, biologi…) gir verkstedet dens verktøyene til et felt.
 - **Roller og autonomi.** Roller sier hva hver person kan gjøre og bruke; tre moduser, fra forsiktig til fri, setter hvor mye assistenten kan gjøre uten å spørre, og alt forblir justerbart.
 - **Overvåket av en ekstra kontroll.** Der den handler uten å spørre, blir hver tyngre handling først sammenlignet med forespørselen din. Skjulte ordre i sider og e-poster blir tatt ut, nøkler og kortnumre sendes aldri uten deg, og dine personopplysninger kan skjules for modellens tjeneste.
+- **Dine egne sjekker.** Korte programmer av deg kjører før eller etter en handling. De kan få assistenten til å spørre, avvise eller skjule en del av det den leste; de tillater aldri mer.
 - **Overalt du er.** Nettappen, en telefonapp, en nettleserutvidelse og en kommando for terminalen din, paret direkte til instansen din; det du deler med den fra en hvilken som helst app på telefonen din; 22 chatteapper, fra Telegram, WhatsApp, Signal, Slack, Teams og Matrix til IRC, XMPP, LINE, Zalo, Feishu og DingTalk; varsler i ntfy, Gotify, Pushover eller en signert webhook av deg; tale i nettleseren eller på serveren, og diktering i et hvilket som helst program på datamaskinen din. På 22 språk, fra engelsk til arabisk, kinesisk og ukrainsk.
 - **Bygget for å kjøres.** Et helsesenter, statistikk, Prometheus-metrikker, signerte oppdateringsvarsler, krypterte sikkerhetskopier og trygge gjenopprettinger.
 - **Hjemme eller i en bedrift.** En server hjemme nås uten å åpne en port. Et team logger inn med OpenID Connect, SAML
