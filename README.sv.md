@@ -122,7 +122,7 @@ Den läser 24 av dem: **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, Ge
 OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan och
 Chatbox. Det du har säkerhetskopieras precis innan, en import kan ångras och automatiseringar anländer pausade. Det ursprungliga arkivet behålls, krypterat, tills du tar bort det. [Guide](docs/guide/import-from-another-assistant.md) berättar hur du får filen från var och en, och vad några av dem utelämnar.
 
-<!-- from e51644b03035 -->
+<!-- from b994173df60e -->
 ## Vad den gör
 
 - **Ett minne du kan se.** Det den lär sig arkiveras under ämnen och projekt, med källan angiven. Du rättar det, exporterar det eller får det att glömma; privatläge hindrar den från att lära sig.
@@ -134,6 +134,7 @@ Chatbox. Det du har säkerhetskopieras precis innan, en import kan ångras och a
 - **Anteckningarna från ett videosamtal.** Ge länken till ett Google Meet-, Zoom-, Teams- eller Jitsi-samtal och godkänn det: en gäst som säger att den är en AI kommer in, lyssnar och gör anteckningar. Inget ljud sparas. Experimentellt, och avstängt från början.
 - **Röster som särskiljs.** Anteckningarna från en inspelning eller ett samtal kan säga vilken röst som talar, beräknat på din egen server.
 - **Anteckningar och filer tillsammans.** Anteckningar namnger varandra och bär kommentarer, och flera personer skriver i samma fil i ett delat utrymme samtidigt.
+- **Filer som lägger sig själva.** Det Bragnan skapar och det du skickar till den hamnar var och en i en egen mapp, efter dina regler och dina vanor. Innan en fil raderas för gott ser du var den används.
 - **Din bank och din hälsa, endast läsning.** Fråga vad du spenderade eller hur du sov. Bragnan kan inte betala eller flytta pengar, och hälsoinformation går inte till någon onlinemodell om du inte tillåter det. Experimentellt, och avstängt från början.
 - **Fråga igen, och jämför.** Ändra ett meddelande du skickat och Bragnan svarar utifrån det, med den första versionen kvar bredvid. Ställ samma fråga till flera modeller och läs deras svar sida vid sida, med vad var och en kostade.
 - **En tolk.** Två personer som inte delar ett språk talar var sitt: Bragnan skriver och säger det på det andra, och kommer inte ihåg något av det.

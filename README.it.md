@@ -122,7 +122,7 @@ Legge 24 di questi: **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, Gemi
 OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan e
 Chatbox. Di quello che hai viene eseguito un backup subito prima, un'importazione può essere annullata e le automazioni arrivano sospese. L'archivio originale viene conservato, crittografato, finché non lo elimini. La [guida](docs/guide/import-from-another-assistant.md) spiega come ottenere il file da ciascuno e cosa alcuni di essi ne escludono.
 
-<!-- from e51644b03035 -->
+<!-- from b994173df60e -->
 ## Cosa fa
 
 - **Un ricordo che puoi vedere.** Ciò che impara viene archiviato per argomenti e progetti, con l’origine. Lo correggi, lo esporti o glielo fai dimenticare; la modalità privata gli impedisce di imparare.
@@ -134,6 +134,7 @@ Chatbox. Di quello che hai viene eseguito un backup subito prima, un'importazion
 - **Gli appunti di una videochiamata.** Dai il link di una chiamata Google Meet, Zoom, Teams o Jitsi e approvala: entra un ospite che dice di essere un’IA, ascolta e prende appunti. Nessun suono viene conservato. Sperimentale, e spento all’inizio.
 - **Voci distinte.** Gli appunti di una registrazione o di una chiamata possono dire quale voce parla, elaborato sul tuo server.
 - **Appunti e file insieme.** Gli appunti si nominano a vicenda e portano commenti, e più persone scrivono nello stesso file di uno spazio condiviso contemporaneamente.
+- **File che si mettono via da soli.** Quello che Bragnan produce e quello che gli mandi vanno ciascuno in una cartella propria, secondo le tue regole e le tue abitudini. Prima che un file venga eliminato definitivamente, vedi dove è usato.
 - **La tua banca e la tua salute, solo lettura.** Chiedi quanto hai speso o come hai dormito. Bragnan non può pagare o spostare denaro, e i dati sanitari non vanno a nessun modello online a meno che tu non lo consenta. Sperimentale, e spento all’inizio.
 - **Chiedi di nuovo, e confronta.** Modifica un messaggio che hai inviato e Bragnan risponde da lì, la prima versione tenuta accanto. Fai la stessa domanda a più modelli e leggi le loro risposte fianco a fianco, con quanto è costato ciascuno.
 - **Un interprete.** Due persone che non condividono una lingua parlano ciascuna la propria: Bragnan lo scrive e lo dice nell'altra, e non ne ricorda nulla.

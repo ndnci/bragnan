@@ -6,6 +6,10 @@ its Conventional Commits.
 
 ## Unreleased
 
+Nothing yet.
+
+## 0.22.0 — 2026-12-27
+
 ### Helpers that work together
 - **The helpers of a big request tell each other what they find.** Each one knows what the others are doing and leaves it to them. When one finds
   something that changes the work of another, or a page already read, the others know it before their next step, and you see it in the steps of
@@ -35,6 +39,10 @@ its Conventional Commits.
   in **My Bragnan → Profile** takes the time zone of the device.
 - **What is already planned can follow**, on the web, on the phone, in the terminal or by asking Bragnan: each automation and reminder keeps its hour on
   the clock.
+
+### On your computer
+- **Fixed:** a flaw in a part of the desktop app for Linux (RUSTSEC-2026-0724, published on 2026-12-27): another program of your session could cut the app off from
+  the desktop, and its notifications with it.
 
 ## 0.21.0 — 2026-12-27
 

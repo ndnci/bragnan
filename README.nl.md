@@ -122,7 +122,7 @@ Het leest er 24: **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, Gemini*
 OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan en
 Chatbox. Wat je hebt, wordt net ervoor geback-upt, een import kan ongedaan worden gemaakt en automatiseringen komen gepauzeerd binnen. Het originele archief blijft versleuteld bewaard tot je het verwijdert. De [handleiding](docs/guide/import-from-another-assistant.md) legt uit hoe je het bestand uit elke assistent haalt en wat sommige ervan niet meenemen.
 
-<!-- from e51644b03035 -->
+<!-- from b994173df60e -->
 ## Wat het doet
 
 - **Een herinnering die je kunt zien.** Wat het leert, wordt opgeslagen onder onderwerpen en projecten, met waar het vandaan komt. Je kunt het aanpassen, exporteren of laten vergeten; de privémodus stopt het leren.
@@ -134,6 +134,7 @@ Chatbox. Wat je hebt, wordt net ervoor geback-upt, een import kan ongedaan worde
 - **De notities van een videogesprek.** Geef de link van een Google Meet‑, Zoom‑, Teams‑ of Jitsi‑gesprek en keur het goed: er komt een gast binnen die zegt dat het een AI is, luistert en maakt de notities. Er wordt geen geluid bewaard. Experimenteel en standaard uitgeschakeld.
 - **Stemmen uit elkaar gehouden.** De notities van een opname of een gesprek kunnen aangeven welke stem spreekt, uitgewerkt op je eigen server.
 - **Notities en bestanden samen.** Notities noemen elkaar en dragen opmerkingen, en meerdere mensen schrijven tegelijkertijd in hetzelfde bestand van een gedeelde ruimte.
+- **Bestanden die zichzelf opruimen.** Wat Bragnan maakt en wat je hem stuurt, gaat elk naar een eigen map, volgens jouw regels en gewoonten. Voordat een bestand definitief wordt verwijderd, zie je waar het wordt gebruikt.
 - **Je bank en je gezondheid, alleen lezen.** Vraag wat je hebt uitgegeven of hoe je hebt geslapen. Bragnan kan niet betalen of geld overmaken, en gezondheidsgegevens gaan naar geen enkel online model tenzij je het toestaat. Experimenteel en standaard uitgeschakeld.
 - **Opnieuw vragen en vergelijken.** Wijzig een bericht dat je hebt verzonden en Bragnan antwoordt vanaf dat punt, de eerste versie blijft ernaast bewaard. Stel dezelfde vraag aan meerdere modellen en lees hun antwoorden naast elkaar, met wat elk heeft gekost.
 - **Een tolk.** Twee mensen die geen gemeenschappelijke taal delen, spreken elk hun eigen taal: Bragnan schrijft en zegt het in de andere, en onthoudt er niets van.

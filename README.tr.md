@@ -121,7 +121,7 @@ Başka bir yerde oluşturduklarınız sizinle birlikte gelir: konuşmalar, belle
 OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan ve
 Chatbox. Sahip olduklarınız hemen öncesinde yedeklenir, içe aktarma geri alınabilir ve otomasyonlar duraklatılmış olarak gelir. Orijinal arşiv, siz silene kadar şifrelenmiş olarak saklanır. [Kılavuz](docs/guide/import-from-another-assistant.md), her birinden dosyanın nasıl alınacağını ve bazılarının neleri dışarıda bıraktığını anlatır.
 
-<!-- from e51644b03035 -->
+<!-- from b994173df60e -->
 ## Ne İşe Yarar
 
 - **Görebildiğiniz bellek.** Öğrendikleri, nereden geldikleriyle birlikte konulara ve projelere göre dosyalanır. Siz düzeltir, dışa aktarır veya unutturursunuz; gizli mod öğrenmeyi durdurur.
@@ -133,6 +133,7 @@ Chatbox. Sahip olduklarınız hemen öncesinde yedeklenir, içe aktarma geri al�
 - **Bir görüntülü görüşmenin notları.** Bir Google Meet, Zoom, Teams veya Jitsi görüşmesinin bağlantısını verin ve onaylayın: yapay zeka olduğunu söyleyen bir konuk girer, dinler ve notları alır. Hiçbir ses kaydedilmez. Deneyseldir ve başlangıçta kapalıdır.
 - **Ayırt edilen sesler.** Bir kaydın veya görüşmenin notları, hangi sesin konuştuğunu söyleyebilir; bu, kendi sunucunuzda çalışılır.
 - **Notlar ve dosyalar bir arada.** Notlar birbirine atıfta bulunur ve yorum taşır; birden çok kişi aynı anda ortak bir alanın aynı dosyasında yazabilir.
+- **Kendiliğinden yerleşen dosyalar.** Bragnan'ın ürettikleri ve sizin gönderdikleriniz, kurallarınıza ve alışkanlıklarınıza göre kendi klasörlerine gider. Bir dosya kalıcı olarak silinmeden önce, nerede kullanıldığını görürsünüz.
 - **Banka ve sağlık, yalnızca okuma.** Ne harcadığınızı veya nasıl uyuduğunuzu sorun. Bragnan ödeme yapamaz veya para taşıyamaz; sağlık verileri, izin vermediğiniz sürece hiçbir çevrimiçi modele gitmez. Deneyseldir ve başlangıçta kapalıdır.
 - **Tekrar sorun ve karşılaştırın.** Gönderdiğiniz bir mesajı değiştirin ve Bragnan oradan yanıtlasın, ilk sürüm yanında saklanır. Aynı soruyu birkaç modele verin ve yanıtlarını yan yana okuyun, her birinin maliyetiyle birlikte.
 - **Bir tercüman.** Ortak bir dili olmayan iki kişi kendi dillerini konuşur: Bragnan diğerinde yazar ve söyler, ve hiçbir şey hatırlamaz.

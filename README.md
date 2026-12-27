@@ -154,6 +154,8 @@ from each one, and what some of them leave out of it.
 - **Voices told apart.** The notes of a recording or a call can say which voice speaks, worked out on your own server.
 - **Notes and files together.** Notes name each other and carry comments, and several people write in the same file of a shared
   space at the same time.
+- **Files that put themselves away.** What Bragnan makes and what you send it each go to a folder of their own, after your rules
+  and your habits. Before a file is deleted for good, you see where it is used.
 - **Your bank and your health, only read.** Ask what you spent or how you slept. Bragnan cannot pay or move money, and health
   data goes to no online model unless you allow it. Experimental, and off at first.
 - **Ask again, and compare.** Change a message you sent and Bragnan answers from there, the first version kept beside it.

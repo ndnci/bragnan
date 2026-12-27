@@ -124,7 +124,7 @@ O, 24 növünü oxuyur: **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, 
 OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan və
 Chatbox. Sahib olduqlarınız az öncə ehtiyat nüsxələnir, idxal geri alına bilər və avtomatlaşdırmalar dayandırılmış halda gəlir. Orijinal arxiv şifrələnmiş şəkildə siz onu silənə qədər saxlanılır. [Təlimat](docs/guide/import-from-another-assistant.md) hər birindən faylı necə əldə edəcəyinizi və bəzilərinin nələri buraxdıqlarını izah edir.
 
-<!-- from e51644b03035 -->
+<!-- from b994173df60e -->
 ## Nə edir
 
 - **Gördüyünüz yaddaş.** Öyrəndikləri mövzular və layihələr altında, mənbəyi ilə birlikdə saxlanılır. Siz düzəldir, ixrac edir və ya unutdurursunuz; şəxsi rejim onun öyrənməsini dayandırır.
@@ -136,6 +136,7 @@ Chatbox. Sahib olduqlarınız az öncə ehtiyat nüsxələnir, idxal geri alına
 - **Video görüşün qeydləri.** Google Meet, Zoom, Teams və ya Jitsi görüşünün bağlantısını verin və təsdiqləyin: özünü süni intellekt adlandıran qonaq daxil olur, dinləyir və qeydlər aparır. Səs saxlanılmır. Eksperimental olaraq, ilkin olaraq söndürülmüşdür.
 - **Səslər ayırd edilir.** Səs qeydi və ya görüşün qeydlərində hansı səsin danışdığı deyilə bilər, bu sizin öz serverinizdə işlənir.
 - **Qeydlər və fayllar birlikdə.** Qeydlər bir-birinə istinad edir və şərhlər daşıyır, bir neçə nəfər eyni vaxtda paylaşılan məkanın eyni faylında yaza bilər.
+- **Öz-özünə təşkil olunan fayllar.** Bragnan'ın yaratdığı və sizin göndərdiyiniz hər şey qaydalarınıza və vərdişlərinizə uyğun olaraq öz qovluqlarına gedir. Bir fayl tamamilə silinməzdən əvvəl onun harada istifadə edildiyini görürsünüz.
 - **Bankınız və sağlamlığınız, yalnız oxumaq.** Nə xərclədiyinizi və ya necə yatdığınızı soruşun. Bragnan pul ödəyə və ya köçürə bilməz, sağlamlıq məlumatları isə icazə vermədiyiniz təqdirdə heç bir onlayn modelə getmir. Eksperimental, ilkin olaraq söndürülmüşdür.
 - **Yenidən soruşun və müqayisə edin.** Göndərdiyiniz mesajı dəyişdirin və Bragnan oradan cavab verir, ilk versiya yanında saxlanılır. Eyni sualı bir neçə modelə verin və cavablarını yan-yana oxuyun, hər birinin dəyəri ilə birlikdə.
 - **Tərcüməçi.** Ortaq dil bilməyən iki nəfər hər biri öz dilində danışır: Bragnan digər dildə yazır və deyir, heç nəyi xatırlamır.

@@ -38,13 +38,11 @@ if [ "$new" != "$current" ]; then
   # Offline when the dependencies are already downloaded, as on a development machine.
   cargo_run() { if [ -n "$(host_cargo)" ]; then "$(host_cargo)" "$@"; else scripts/cargo-docker.sh "$@"; fi; }
   cargo_run update --workspace --offline -q 2>/dev/null || cargo_run update --workspace -q
-  # The desktop app is a workspace of its own, and has some of ours in its lock file.
+  # The desktop app is a workspace of its own, and has some of ours in its lock file. Only their version
+  # is written there: `cargo update` also chose other dependencies, which a release must not do.
   desktop=apps/desktop/src-tauri/Cargo.toml
   sed -i "0,/^version = \"$current\"/ s//version = \"$new\"/" "$desktop"
-  sed -n 's/^name = "\(bragnan-[a-z-]*\)"$/\1/p' "${desktop%.toml}.lock" | while IFS= read -r crate; do
-    cargo_run update --manifest-path "$desktop" -p "$crate" --offline -q 2>/dev/null </dev/null ||
-      cargo_run update --manifest-path "$desktop" -p "$crate" -q </dev/null
-  done
+  sed -i "/^name = \"bragnan-/ { n; s/^version = \"$current\"\$/version = \"$new\"/ }" "${desktop%.toml}.lock"
 
   # JavaScript packages of the product, and the phone app's own version.
   for f in apps/web/package.json apps/mobile/package.json apps/extension/package.json apps/desktop/package.json \

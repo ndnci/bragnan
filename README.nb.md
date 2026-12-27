@@ -124,7 +124,7 @@ Chatbox. Det du har blir sikkerhetskopiert rett før, en import kan angres, og a
 bevares, kryptert, til du sletter det. [Veiledningen](docs/guide/import-from-another-assistant.md) forklarer hvordan du får filen
 fra hver enkelt, og hva noen av dem utelater fra den.
 
-<!-- from e51644b03035 -->
+<!-- from b994173df60e -->
 ## Hva den gjør
 
 - **Hukommelse du kan se.** Det den lærer, arkiveres under emner og prosjekter, med kilden. Du retter det, eksporterer det eller får den til å glemme; privatmodus hindrer den i å lære.
@@ -136,6 +136,7 @@ fra hver enkelt, og hva noen av dem utelater fra den.
 - **Notatene fra en videosamtale.** Gi lenken til en Google Meet-, Zoom-, Teams- eller Jitsi-samtale og godkjenn den: en gjest som sier den er en AI, kommer inn, lytter og lager notatene. Ingen lyd blir lagret. Eksperimentell, og av som standard.
 - **Stemmer skilles.** Notatene fra et opptak eller en samtale kan si hvilken stemme som snakker, utregnet på din egen server.
 - **Notater og filer sammen.** Notater navngir hverandre og har kommentarer, og flere personer skriver i den samme filen i et delt rom samtidig.
+- **Filer som legger seg bort.** Det Bragnan lager og det du sender den går hver til sin egen mappe, etter dine regler og vaner. Før en fil slettes for godt, ser du hvor den brukes.
 - **Banken din og helsen din, kun lesing.** Spør hva du brukte eller hvordan du sov. Bragnan kan ikke betale eller flytte penger, og helsedata går ikke til noen nettmodell med mindre du tillater det. Eksperimentell, og av som standard.
 - **Spør igjen, og sammenlign.** Endre en melding du sendte, og Bragnan svarer derfra, den første versjonen beholdes ved siden av. Gi det samme spørsmålet til flere modeller og les svarene deres side om side, med hva hver enkelt kostet.
 - **En tolk.** To personer som ikke deler et språk, snakker hvert sitt: Bragnan skriver og sier det på det andre, og husker ingenting av det.
