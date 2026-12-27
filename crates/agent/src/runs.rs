@@ -78,8 +78,10 @@ pub struct Run {
     pub thinking: Option<String>,
     /// The model that could not follow it.
     pub thinking_unheard: Option<String>,
-    /// How many times the person gave it the limits of the instance again.
+    /// How many times it was given the limits of the instance again.
     pub rounds: i16,
+    /// How many of those it went on by itself, as its person lets it (ADR-0223).
+    pub went_on: i16,
     /// Time spent working, in milliseconds: neither paused nor waiting.
     pub worked_ms: i64,
     /// The person asked for what it has: it only writes its conclusion.
@@ -163,7 +165,7 @@ const RUN_COLUMNS: &str = "id, workspace_id, agent_id, conversation_id, input_me
      performance_reason, trigger, budget_micros,
      (SELECT coalesce(sum(x.cost_micros), 0)::bigint FROM runs x WHERE x.id = runs.id OR x.parent_run_id = runs.id)
          AS spent_micros,
-     time_limit_min, research, research_reason, thinking, thinking_unheard, rounds, worked_ms, conclude, parent_step_id,
+     time_limit_min, research, research_reason, thinking, thinking_unheard, rounds, went_on, worked_ms, conclude, parent_step_id,
      (SELECT v.private FROM conversations v WHERE v.id = runs.conversation_id) AS private,
      purpose, branch_id, compared, interprets, urgent, gives_way_to,
      (SELECT left(m.content, 120) FROM runs u JOIN messages m ON m.id = u.input_message_id
@@ -1348,7 +1350,8 @@ pub async fn set_limits(db: &Db, scope: Scope, id: Uuid, change: LimitsChange) -
 /// What a `run.limits` event says. `by`: who changed them.
 pub fn limits_payload(run: &Run, by: &str) -> serde_json::Value {
     json!({ "by": by, "budget_micros": run.budget_micros, "time_limit_min": run.time_limit_min,
-            "research": run.research, "research_reason": run.research_reason, "rounds": run.rounds })
+            "research": run.research, "research_reason": run.research_reason, "rounds": run.rounds,
+            "went_on": run.went_on })
 }
 
 /// The person asks for what the request found so far: it stops working and writes its conclusion.
@@ -1752,16 +1755,56 @@ pub async fn went_well(db: &Db, scope: Scope, id: Uuid) -> Result<bool, Error> {
     .map_err(db_err)
 }
 
+/// How many times a request of this person may go on by itself at a limit of the instance: what they chose,
+/// as far as the instance lets them (ADR-0223).
+pub async fn goes_on_alone(db: &Db, scope: Scope, most: u16) -> Result<i16, Error> {
+    if most == 0 {
+        return Ok(0);
+    }
+    let mut tx = db.scoped(scope).await?;
+    let wanted = bragnan_identity::profile::preferences(&mut tx).await?.go_on_alone;
+    tx.commit().await.map_err(db_err)?;
+    Ok(i16::try_from(wanted.clamp(0, i32::from(most))).unwrap_or(0))
+}
+
+/// Worker: the request reached a limit of the instance, and its person lets it go on by itself `most` times:
+/// it is queued again with those limits once more, its helpers taken up with it. `false`: it went on often
+/// enough, or the person asked it to stop, or gave it this time themselves.
+pub async fn go_on_alone(db: &Db, scope: Scope, id: Uuid, reason: &str, most: i16) -> Result<bool, Error> {
+    let mut tx = db.scoped(scope).await?;
+    let went = sqlx::query(
+        "UPDATE runs SET rounds = least(rounds + 1, 1000), went_on = went_on + 1
+         WHERE id = $1 AND went_on < $2 AND NOT pause_requested AND NOT cancel_requested AND NOT conclude
+           AND ($3 <> 'time_limit' OR time_limit_min IS NULL)",
+    )
+    .bind(id)
+    .bind(most)
+    .bind(reason)
+    .execute(&mut *tx)
+    .await
+    .map_err(db_err)?
+    .rows_affected();
+    if went == 0 {
+        return Ok(false);
+    }
+    pause_helpers(&mut tx, scope, id).await?;
+    let run = get(&mut tx, id).await?;
+    let mut said = limits_payload(&run, "itself");
+    if let Some(said) = said.as_object_mut() {
+        said.insert("reason".into(), json!(reason));
+        said.insert("went_on_most".into(), json!(most));
+    }
+    events::append(&mut tx, scope.tenant_id, id, None, EventType::RunLimits, said).await?;
+    go_on(&mut tx, scope, id).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(true)
+}
+
 /// Worker: the request reached a limit and waits for the person, with all it did: paused, its
 /// reason said, its helpers paused with it. The person is told.
 pub async fn park_at_limit(db: &Db, scope: Scope, id: Uuid, reason: &str) -> Result<(), Error> {
     let mut tx = db.scoped(scope).await?;
-    sqlx::query("UPDATE runs SET stop_reason = $2 WHERE id = $1")
-        .bind(id)
-        .bind(reason)
-        .execute(&mut *tx)
-        .await
-        .map_err(db_err)?;
+    stopped(&mut tx, id, reason).await?;
     pause_helpers(&mut tx, scope, id).await?;
     events::append(
         &mut tx,
@@ -1854,13 +1897,25 @@ async fn pause_helpers(tx: &mut Tx, scope: Scope, id: Uuid) -> Result<(), Error>
 /// Worker: records why the loop stopped early.
 pub async fn set_stop_reason(db: &Db, scope: Scope, id: Uuid, reason: &str) -> Result<(), Error> {
     let mut tx = db.scoped(scope).await?;
-    sqlx::query("UPDATE runs SET stop_reason = $2 WHERE id = $1")
-        .bind(id)
-        .bind(reason)
-        .execute(&mut *tx)
-        .await
-        .map_err(db_err)?;
+    stopped(&mut tx, id, reason).await?;
     tx.commit().await.map_err(db_err)
+}
+
+/// Why it stops, and which limits stopped it so far ([`crate::limits`]).
+async fn stopped(tx: &mut Tx, id: Uuid, reason: &str) -> Result<(), Error> {
+    sqlx::query(
+        "UPDATE runs SET stop_reason = $2,
+                         limits_met = CASE WHEN $3 AND NOT $2 = ANY(limits_met) THEN array_append(limits_met, $2)
+                                           ELSE limits_met END
+         WHERE id = $1",
+    )
+    .bind(id)
+    .bind(reason)
+    .bind(is_limit(reason))
+    .execute(&mut **tx)
+    .await
+    .map(|_| ())
+    .map_err(db_err)
 }
 
 /// Requests cancellation. A run that is not executing (queued, paused, waiting for the user) is

@@ -75,6 +75,7 @@
   "feature_request_title": "{name} يطلب ميزة: {feature}",
   "setting_request_title": "{name} يطلب إعدادًا: {setting}",
   "setting_request_body": "افتح هذه الرسالة للقبول أو الرفض.",
+  "limit_ask_note": "أوقف الحدّ نفسه طلباتي خلال الأيام السبعة الماضية (العدد: {count}). أطلب هذه القيم المحسوبة مما استخدمته.",
   "setting_on_title": "مقبول: {setting}",
   "setting_on_body": "قام مسؤول بتغيير هذا الإعداد. افتح طلبك للمتابعة.",
   "part_on_title": "جارٍ التثبيت: {setting}",

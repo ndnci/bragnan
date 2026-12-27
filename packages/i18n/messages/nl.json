@@ -2236,7 +2236,9 @@
       "hintCost": "Het gaat verder zodra je het budget verwijdert; een tijdslimiet beperkt het nog steeds. Een beheerder kan de prijs van dit model invoeren in Beheer, Modellen, zodat budgetten het meetellen. Geef me wat je hebt: het schrijft zijn conclusie op basis van wat het heeft gevonden, zonder iets nieuws te starten.",
       "hintOwn": "Het gaat verder zodra je verhoogt wat je het gaf. Geef me wat je hebt: het schrijft zijn conclusie uit wat het vond, zonder iets nieuws te starten.",
       "setting": "Deze limiet voor elk verzoek wijzigen",
-      "hintAdmin": "Een beheerder kan deze voor elk verzoek verhogen, in {tab}."
+      "hintAdmin": "Een beheerder kan deze voor elk verzoek verhogen, in {tab}.",
+      "alone": "Laat verzoeken zelf doorgaan",
+      "wentOn": "Ik heb een limiet van de instantie bereikt en ben zelf doorgegaan: {count} van {most}."
     },
     "reports": {
       "title": "Wat het onderweg deelde"
@@ -2260,6 +2262,7 @@
       },
       "thinkingUnheard": "{model} staat het niet toe: het dacht zoals het gewoonlijk doet.",
       "rounds": "{count, plural, one {Een keer meer gegeven} other {# keer meer gegeven}}",
+      "wentOn": "{count, plural, one {Een keer zelf doorgegaan} other {# keer zelf doorgegaan}}",
       "change": "Wijzig het budget of de tijd",
       "researchOn": "Zet diepgaand onderzoek aan",
       "researchOff": "Zet diepgaand onderzoek uit",
@@ -3059,6 +3062,10 @@
       "label": "De berichten die ik nooit open",
       "help": "Je verwijdert berichten van dezelfde soort zonder ze te openen: Bragnan stelt voor ze niet meer te verzenden naar je apparaten, per e-mail en in je chats. Ze blijven in de app en er verandert niets totdat je ja zegt."
     },
+    "limits": {
+      "label": "De limieten die mijn verzoeken stoppen",
+      "help": "Dezelfde limiet stopt meerdere van je verzoeken: Bragnan stelt een betere voor, gebaseerd op wat ze gebruikten, of vraag een beheerder erom. Er verandert niets tot je akkoord gaat."
+    },
     "proposals": {
       "title": "Bragnan kan je dit besparen",
       "approval": "{count, plural, one {Je hebt “{name}” de laatste tijd in {count} verzoek goedgekeurd en nooit geweigerd. Toestaan zonder het je te vragen?} other {Je hebt “{name}” de laatste tijd in {count} verzoeken goedgekeurd en nooit geweigerd. Toestaan zonder het je te vragen?}}",
@@ -3068,7 +3075,23 @@
       "notification": "{count, plural, one {Je hebt {count} bericht “{name}” verwijderd zonder het te openen. Ze niet meer buiten de app verzenden?} other {Je hebt {count} berichten “{name}” op rij verwijderd zonder ze te openen. Ze niet meer buiten de app verzenden?}}",
       "stop": "Niet meer verzenden",
       "send": "Blijven verzenden",
-      "stopped": "Deze berichten blijven nu in de app. Terugdraaien: {place}."
+      "stopped": "Deze berichten blijven nu in de app. Terugdraaien: {place}.",
+      "limit": "{count, plural, one {Dezelfde limiet heeft {count} van je verzoeken in de afgelopen 7 dagen gestopt: {name}. Verhogen?} other {Dezelfde limiet heeft {count} van je verzoeken in de afgelopen 7 dagen gestopt: {name}. Verhogen?}}",
+      "limitAbout": "Deze waarden zijn gebaseerd op wat die verzoeken gebruikten, en zijn van toepassing op elk verzoek. Een hogere limiet laat een verzoek meer gebruiken, dus het kan meer kosten; budgetten stoppen het nog steeds.",
+      "fields": {
+        "turns": "Modelbeurten",
+        "actions": "Acties",
+        "ktokens": "Duizenden tokens",
+        "minutes": "Minuten werk"
+      },
+      "change": "Van {now} naar {then}",
+      "raise": "Gebruik deze waarden",
+      "raiseGoOn": "Gebruik deze waarden en ga door",
+      "askAdmin": "Vraag een beheerder",
+      "other": "Kies andere waarden",
+      "keep": "Houd het zoals het is",
+      "raised": "Opgeslagen voor elk verzoek. Om het te wijzigen: {place}.",
+      "asked": "Verzonden naar de beheerders. Je krijgt bericht wanneer zij antwoorden."
     },
     "learned": {
       "title": "Wat Bragnan heeft geleerd",
@@ -3137,6 +3160,16 @@
     "label": "Taken die ik aan Bragnan overlaat, uitvoeren",
     "help": "Eén voor één, en maximaal {$tasksAloneADay} in 24 uur. Elk is een verzoek aan je model en telt mee in je budget; wat je goedkeuring nodig heeft, vraagt het nog aan jou. Uitgeschakeld worden ze alleen gemarkeerd als “Voor Bragnan”.",
     "open": "Mijn taken bekijken"
+  },
+  "goOnAlone": {
+    "title": "Wanneer een verzoek een limiet bereikt",
+    "about": "De instantie beperkt wat een verzoek mag gebruiken: stappen, acties, tokens en tijd. Bij een limiet wacht een verzoek op je met wat het heeft gevonden. Het kan ook zelf doorgaan, zodat lang werk zonder jou eindigt.",
+    "label": "Laat een verzoek zelf doorgaan",
+    "help": "Elke keer mag het opnieuw evenveel gebruiken, dus het kan meer kosten. De budgetten stoppen het nog steeds, en ook de tijd die je eraan gaf. Na de laatste keer wacht het op je; een automatisering eindigt met wat het heeft.",
+    "off": "Nee, het wacht op mij",
+    "times": "{count, plural, one {Een keer per verzoek} other {Tot # keer per verzoek}}",
+    "capped": "Een beheerder staat {count, plural, one {het een keer} other {# keer}} maximaal toe.",
+    "forbidden": "Een beheerder heeft besloten dat een verzoek altijd wacht bij een limiet."
   },
   "automationCare": {
     "title": "Automatiseringen die verbeteren",
@@ -12590,6 +12623,16 @@
         "helpers": "Helpers",
         "at_once": "Helpers tegelijk",
         "at_onceHint": "Hoeveel helpers er naast elkaar werken. Meer is sneller en verbruikt meer van de server en van de limieten van de provider."
+      },
+      "go_on_alone": {
+        "name": "Zelf doorgaan bij een limiet",
+        "about": "Hoe vaak mensen een verzoek zelf kunnen laten doorgaan bij de bovenstaande limieten, in plaats van erop te wachten. Elke keer mag het opnieuw evenveel gebruiken. Iedereen kiest in Mijn Bragnan, Assistent, tot dit aantal; zonder keuze wacht een verzoek.",
+        "value_10": "Tot 10 keer",
+        "value_5": "Tot 5 keer",
+        "value_3": "Tot 3 keer",
+        "value_2": "Maximaal twee keer",
+        "value_1": "Maximaal een keer",
+        "value_off": "Nooit: een verzoek wacht altijd"
       },
       "thinking": {
         "name": "Kiezen hoeveel Bragnan nadenkt",
