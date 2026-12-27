@@ -224,6 +224,11 @@ pub struct Texts {
     pub one_new: &'static str,
     /// `{n}`: a subject's digest has several new messages.
     pub many_new: &'static str,
+    /// `{title}`: one thing that waits for the person is said again (ADR-0224).
+    pub reminder_one: &'static str,
+    /// `{n}`: the same for several at once.
+    pub reminder_many: &'static str,
+    pub reminder_last: &'static str,
     /// `{subject}`: the first line of a subject's digest.
     pub subject_digest_intro: &'static str,
     /// The page that hands the GitHub App's manifest to GitHub (ADR-0078).

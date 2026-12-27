@@ -4179,7 +4179,13 @@
       "deleteNamed": "{text} 알림 취소",
       "deleteConfirm": "“{text}” 알림을 취소하시겠습니까?"
     },
-    "proposalsTitle": "사용자 요청"
+    "proposalsTitle": "사용자 요청",
+    "again": {
+      "next": "알림 {when}",
+      "stop": "알림 중지",
+      "stopped": "이 항목에 대한 더 이상의 알림이 없습니다.",
+      "start": "다시 알림"
+    }
   },
   "notificationSettings": {
     "test": "테스트 보내기",
@@ -4233,6 +4239,18 @@
       "enable": "일일 요약 보내기",
       "hour": "시간",
       "needsEmail": "요약은 이메일로 전송됩니다: '알림 수신 위치'에서 먼저 이메일을 켜주세요."
+    },
+    "reminders": {
+      "title": "기다리는 작업에 대한 알림",
+      "intro": "Bragnan은 승인, 한도에 도달한 요청, 제안한 변경처럼 사용자의 결정이 필요할 때 멈춥니다. 답하지 않으면 위 채널로 다시 알리되, 매번 간격을 늘리고 몇 번 뒤에는 더 알리지 않습니다. 방해 금지 시간에는 아무것도 보내지 않으며, 기다리는 여러 항목은 하나의 메시지로 묶입니다.",
+      "enable": "기다리는 작업 알림 받기",
+      "first": "첫 번째 알림",
+      "count": "최대",
+      "times": "{count, plural, one {#개 알림} other {#개 알림}}",
+      "minutes": "{count, plural, one {#분} other {#분}}",
+      "hours": "{count, plural, one {#시간} other {#시간}}",
+      "days": "{count, plural, one {#일} other {#일}}",
+      "when": "응답하지 않으면 {list} 후에 알림을 받습니다."
     },
     "follow": {
       "title": "항상 최신 상태인 받은 편지함",

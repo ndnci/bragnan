@@ -8,7 +8,8 @@
 //!    and retries with backoff (a test is tried once, and says what happened). Before sending it skips what was already read in the app, what was
 //!    just sent for the same group, and anything above a per-hour rate per channel.
 //! 3. [`send_digests`] sends one email a day with what was set aside for the digest.
-//! 4. [`send_subject_digests`] sends one message a day per subject the person put in digest mode
+//! 4. [`remind`] says again what still waits for a decision, a few times (ADR-0224).
+//! 5. [`send_subject_digests`] sends one message a day per subject the person put in digest mode
 //!    (ADR-0068). A silent subject's messages stay in the inbox; chat messages of one subject sent
 //!    together go out as one WhatsApp message, and to the subject's own Telegram topic.
 
@@ -30,7 +31,9 @@ use zeroize::Zeroizing;
 
 use crate::Priority;
 use crate::email::{Email, Mailer, SendError, SmtpMailer};
+use crate::follow::{Follow, rule};
 use crate::outgoing::Outgoing;
+use crate::reminders;
 use crate::settings::{self, Channel, Settings};
 use crate::subjects::Delivery;
 use crate::test_send::{self, Outcome as DeviceOutcome};
@@ -253,6 +256,9 @@ struct Pending {
     chat_enabled: bool,
     has_chats: bool,
     delivery: Delivery,
+    reminders: bool,
+    reminder_first_min: i16,
+    reminder_count: i16,
 }
 
 /// Coalesced settings columns (defaults when the user never saved settings).
@@ -260,7 +266,9 @@ const SETTINGS_SQL: &str = "COALESCE(s.email_enabled, false) AS email_enabled,
     COALESCE(s.push_enabled, true) AS push_enabled, COALESCE(s.kinds, '{}'::jsonb) AS kinds,
     s.quiet_start, s.quiet_end, COALESCE(s.quiet_allow_urgent, true) AS quiet_allow_urgent,
     COALESCE(s.digest_enabled, false) AS digest_enabled, COALESCE(s.digest_hour, 8::smallint) AS digest_hour,
-    COALESCE(s.chat_enabled, true) AS chat_enabled";
+    COALESCE(s.chat_enabled, true) AS chat_enabled, COALESCE(s.reminders, true) AS reminders,
+    COALESCE(s.reminder_first_min, 60::smallint) AS reminder_first_min,
+    COALESCE(s.reminder_count, 4::smallint) AS reminder_count";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum Plan {
@@ -318,6 +326,8 @@ pub async fn dispatch(pool: &PgPool, ch: &Channels, now: OffsetDateTime) -> Resu
     .await
     .map_err(db_err)?;
     let mut ids = Vec::with_capacity(rows.len());
+    // What waits for a decision, and when it is said again.
+    let (mut waiting, mut again) = (Vec::new(), Vec::new());
     for r in rows {
         ids.push(r.id);
         // A silent subject stays in the inbox.
@@ -335,8 +345,22 @@ pub async fn dispatch(pool: &PgPool, ch: &Channels, now: OffsetDateTime) -> Resu
             r.digest_hour,
             r.chat_enabled,
             true,
+            r.reminders,
+            r.reminder_first_min,
+            r.reminder_count,
         ));
         let stale = now - r.created_at > STALE_AFTER;
+        // One in a daily digest is said there: it interrupts nobody, then or later.
+        if s.reminders
+            && r.delivery == Delivery::Immediate
+            && r.priority != Priority::Low
+            && !stale
+            && rule(&r.kind) == Some(Follow::Settled)
+            && let Some(wait) = reminders::after(s.reminder_first_min, s.reminder_count, 0)
+        {
+            waiting.push(r.id);
+            again.push(r.created_at + wait);
+        }
         for (channel, available, name) in [
             (Channel::Push, r.has_devices, "push"),
             (Channel::Email, has_mailer, "email"),
@@ -373,6 +397,18 @@ pub async fn dispatch(pool: &PgPool, ch: &Channels, now: OffsetDateTime) -> Resu
             .await
             .map_err(db_err)?;
         }
+    }
+    if !waiting.is_empty() {
+        // Already read, it still waits: opening it is not an answer.
+        sqlx::query(
+            "UPDATE notifications n SET next_reminder_at = w.at
+               FROM unnest($1::uuid[], $2::timestamptz[]) AS w (id, at) WHERE n.id = w.id",
+        )
+        .bind(&waiting)
+        .bind(&again)
+        .execute(&mut *tx)
+        .await
+        .map_err(db_err)?;
     }
     if !ids.is_empty() {
         sqlx::query("UPDATE notifications SET dispatched_at = $2 WHERE id = ANY ($1)")
@@ -626,6 +662,9 @@ async fn skip_reason(
         8,
         d.chat_enabled,
         true,
+        false,
+        60,
+        1,
     ));
     if !s.wants(channel, &d.kind) {
         return Ok(Some(Result_::Skipped("disabled")));
@@ -783,6 +822,11 @@ fn one_text(i: &Item) -> String {
 
 /// Several messages as one: a line each, then where to read them all.
 fn list_text(items: &[Item], link: &str) -> String {
+    format!("{}\n\n{link}", lines(items))
+}
+
+/// A line for each message.
+fn lines(items: &[Item]) -> String {
     let mut text = String::new();
     for i in items.iter().take(DIGEST_MAX_LINES) {
         text.push_str("• ");
@@ -794,10 +838,9 @@ fn list_text(items: &[Item], link: &str) -> String {
         text.push('\n');
     }
     if items.len() > DIGEST_MAX_LINES {
-        text.push_str(&format!("… +{}\n", items.len() - DIGEST_MAX_LINES));
+        text.push_str(&format!("… +{}", items.len() - DIGEST_MAX_LINES));
     }
-    text.push('\n');
-    text.push_str(link);
+    text.truncate(text.trim_end().len());
     text
 }
 
@@ -1376,7 +1419,125 @@ pub async fn send_digests(pool: &PgPool, ch: &Channels, now: OffsetDateTime) -> 
     Ok(sent)
 }
 
-// ── 4. Subject digests (ADR-0068) ───────────────────────────────────────────
+// ── 4. Reminders (ADR-0224) ─────────────────────────────────────────────────
+
+/// Says again what still waits for a decision, one message for each person on each of their channels;
+/// returns how many went. A message that could not go is not tried again: the following reminder is.
+pub async fn remind(pool: &PgPool, ch: &Channels, now: OffsetDateTime) -> Result<u64, Error> {
+    let people = reminders::due(pool, now).await?;
+    if people.is_empty() {
+        return Ok(0);
+    }
+    let mailer = ch.mailer(pool).await?;
+    let mut sent = 0;
+    for p in people {
+        let t = texts(&p.locale);
+        for channel in [Channel::Push, Channel::Email, Channel::Chat] {
+            // The daily digest is all that this person wants by email.
+            if channel == Channel::Email && (mailer.is_none() || p.settings.digest_enabled) {
+                continue;
+            }
+            let about: Vec<&reminders::Waiting> = p
+                .items
+                .iter()
+                .filter(|w| p.settings.wants(channel, &w.kind))
+                .collect();
+            let Some(first) = about.first() else {
+                continue;
+            };
+            let title = match about.len() {
+                1 => fill(t.reminder_one, &[("title", &first.title)]),
+                n => fill(t.reminder_many, &[("n", &n.to_string())]),
+            };
+            let url = match about.len() {
+                1 => link(&ch.public_url, &first.subject),
+                _ => format!("{}{}", ch.public_url, app_links::INBOX),
+            };
+            let items: Vec<Item> = about
+                .iter()
+                .map(|w| Item {
+                    title: w.title.clone(),
+                    body: w.body.clone(),
+                    link: link(&ch.public_url, &w.subject),
+                })
+                .collect();
+            let mut body = match items.as_slice() {
+                [one] => one.body.clone().unwrap_or_default(),
+                many => lines(many),
+            };
+            if about.len() == 1 && first.last {
+                body.push_str(if body.is_empty() { "" } else { "\n\n" });
+                body.push_str(t.reminder_last);
+            }
+            let result = match channel {
+                Channel::Push => {
+                    push_to_devices(
+                        pool,
+                        ch,
+                        &PushMsg {
+                            user_id: p.user_id,
+                            notification_id: (about.len() == 1).then_some(first.id),
+                            subject_id: None,
+                            kind: "waiting.reminder",
+                            title: &title,
+                            body: Some(body.as_str()).filter(|b| !b.is_empty()),
+                            url: &url,
+                            tag: Some("reminder".to_owned()),
+                            priority: Priority::Normal,
+                            locale: &p.locale,
+                        },
+                        &mut Vec::new(),
+                    )
+                    .await?
+                }
+                Channel::Chat => {
+                    let one = Item {
+                        title,
+                        body: Some(body).filter(|b| !b.is_empty()),
+                        link: url,
+                    };
+                    to_chats(
+                        pool,
+                        ch,
+                        p.user_id,
+                        &p.locale,
+                        None,
+                        &[one],
+                        false,
+                        &mut Vec::new(),
+                    )
+                    .await?
+                }
+                Channel::Email => {
+                    let Some(mailer) = &mailer else { continue };
+                    body.push_str("\n\n");
+                    body.push_str(&fill(t.open_link, &[("url", &url)]));
+                    body.push_str("\n\n-- \n");
+                    body.push_str(t.email_footer);
+                    let email = Email {
+                        to: p.email.clone(),
+                        subject: title,
+                        text: body.trim_start().to_owned(),
+                    };
+                    match mailer.send(&email).await {
+                        Ok(()) => Result_::Sent,
+                        Err(SendError::Retry(r) | SendError::Failed(r)) => Result_::Failed(r),
+                    }
+                }
+            };
+            match result {
+                Result_::Sent => sent += 1,
+                Result_::Skipped(_) => {}
+                Result_::Retry(reason) | Result_::Failed(reason) => {
+                    tracing::info!(reason, ?channel, "a reminder could not go");
+                }
+            }
+        }
+    }
+    Ok(sent)
+}
+
+// ── 5. Subject digests (ADR-0068) ───────────────────────────────────────────
 
 /// The latest time the subject's digest was due: today at `hour` (local time) once it passed,
 /// otherwise yesterday at `hour`.
@@ -1622,6 +1783,7 @@ pub async fn run(pool: &PgPool, ch: &Channels) -> Result<SendStats, Error> {
             break;
         }
     }
+    total.sent += remind(pool, ch, now).await?;
     total.sent += send_digests(pool, ch, now).await?;
     total.sent += send_subject_digests(pool, ch, now).await?;
     Ok(total)

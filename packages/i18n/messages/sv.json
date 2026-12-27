@@ -4179,7 +4179,13 @@
       "deleteNamed": "Avbryt påminnelsen {text}",
       "deleteConfirm": "Avbryt påminnelsen ”{text}”?"
     },
-    "proposalsTitle": "Efterfrågat av personer"
+    "proposalsTitle": "Efterfrågat av personer",
+    "again": {
+      "next": "Påminnelse {when}",
+      "stop": "Sluta påminna mig",
+      "stopped": "Inga fler påminnelser om detta.",
+      "start": "Påminn mig igen"
+    }
   },
   "notificationSettings": {
     "test": "Skicka ett test",
@@ -4233,6 +4239,18 @@
       "enable": "Skicka en daglig sammanfattning",
       "hour": "Tid",
       "needsEmail": "Sammanfattningen skickas via e-post: slå på e-post först, under Var notifieringar hamnar."
+    },
+    "reminders": {
+      "title": "Påminnelser om vad som väntar dig",
+      "intro": "Bragnan stannar ibland tills du bestämmer dig: ett godkännande, en förfrågan som nått sin gräns, en ändring som den föreslår. Så länge du inte har svarat påminner den dig via kanalerna ovan, senare varje gång, och sedan inte mer. Inget skickas under dina tysta timmar, och flera saker som väntar blir ett meddelande.",
+      "enable": "Påminn mig om vad som väntar mig",
+      "first": "Första påminnelsen",
+      "count": "Högst",
+      "times": "{count, plural, one {# påminnelse} other {# påminnelser}}",
+      "minutes": "{count, plural, one {# minut} other {# minuter}}",
+      "hours": "{count, plural, one {# timme} other {# timmar}}",
+      "days": "{count, plural, one {# dag} other {# dagar}}",
+      "when": "Om du inte svarar, påminns du efter {list}."
     },
     "follow": {
       "title": "En inkorg som håller jämna steg",

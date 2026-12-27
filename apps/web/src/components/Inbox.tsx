@@ -63,6 +63,7 @@ import { useRelativeTime } from "@/lib/time";
 import { useTimeZone, zonedParts, zonedToIso } from "@/lib/zoned";
 import { DateTimeField } from "./DateField";
 import { Select } from "./Select";
+import { WaitingReminder } from "./WaitingReminder";
 
 const THEME_ICONS: Record<Theme, ComponentType<{ size?: number; stroke?: number }>> = {
   approvals: IconShieldQuestion,
@@ -362,24 +363,27 @@ function SubjectView({ id, onBack, onLeave }: { id: string; onBack: () => void; 
                       aria-label={t("unread")}
                     />
                   )}
-                  <button
-                    type="button"
-                    className="min-w-0 flex-1 cursor-pointer text-start"
-                    onClick={() => {
-                      if (!n.read_at) markRead.mutate([n.id]);
-                      if (openSubject(about)) onLeave();
-                    }}
-                  >
-                    <span className="block text-[11px] text-muted">
-                      {kind} · {ago(n.created_at)}
-                    </span>
-                    <span className="block text-sm">{n.title}</span>
-                    {n.body && (
-                      <span className="block whitespace-pre-wrap break-words text-xs text-muted">
-                        {n.body}
+                  <div className="min-w-0 flex-1">
+                    <button
+                      type="button"
+                      className="w-full cursor-pointer text-start"
+                      onClick={() => {
+                        if (!n.read_at) markRead.mutate([n.id]);
+                        if (openSubject(about)) onLeave();
+                      }}
+                    >
+                      <span className="block text-[11px] text-muted">
+                        {kind} · {ago(n.created_at)}
                       </span>
-                    )}
-                  </button>
+                      <span className="block text-sm">{n.title}</span>
+                      {n.body && (
+                        <span className="block whitespace-pre-wrap break-words text-xs text-muted">
+                          {n.body}
+                        </span>
+                      )}
+                    </button>
+                    <WaitingReminder id={n.id} next={n.next_reminder_at} />
+                  </div>
                   <Tooltip label={t("delete")}>
                     <ActionIcon
                       size="sm"

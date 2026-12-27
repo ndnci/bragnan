@@ -377,6 +377,12 @@
       "silentInfo": "Bare i denne innboksen: ingen varsling på denne telefonen, chattene dine eller e-post.",
       "earlier": "Én time tidligere",
       "later": "Én time senere"
+    },
+    "again": {
+      "next": "Påminnelse {when}",
+      "stop": "Slutt å minne meg på",
+      "stopped": "Ingen flere påminnelser om dette.",
+      "start": "Påminn meg igjen"
     }
   },
   "tasks": {

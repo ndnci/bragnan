@@ -4179,7 +4179,13 @@
       "deleteNamed": "Annuller påmindelsen {text}",
       "deleteConfirm": "Annuller påmindelsen “{text}”?"
     },
-    "proposalsTitle": "Spurgt af folk"
+    "proposalsTitle": "Spurgt af folk",
+    "again": {
+      "next": "Påmindelse {when}",
+      "stop": "Stop med at minde mig",
+      "stopped": "Ingen flere påmindelser om dette.",
+      "start": "Påmind mig igen"
+    }
   },
   "notificationSettings": {
     "test": "Send en test",
@@ -4233,6 +4239,18 @@
       "enable": "Send en daglig opsummering",
       "hour": "Tidspunkt",
       "needsEmail": "Opsummeringen sendes via e-mail: slå e-mail til først under Hvor notifikationer sendes."
+    },
+    "reminders": {
+      "title": "Påmindelser om hvad der venter dig",
+      "intro": "Bragnan stopper nogle gange, indtil du beslutter dig: en godkendelse, en anmodning, der har nået sin grænse, en ændring, den foreslår. Så længe du ikke har svaret, minder den dig om det igen på kanalerne ovenfor, senere hver gang, og så ikke mere. Intet sendes i dine stille timer, og flere ting, der venter, bliver til én besked.",
+      "enable": "Påmind mig om hvad der venter mig",
+      "first": "Første påmindelse",
+      "count": "Højst",
+      "times": "{count, plural, one {# påmindelse} other {# påmindelser}}",
+      "minutes": "{count, plural, one {# minut} other {# minutter}}",
+      "hours": "{count, plural, one {# time} other {# timer}}",
+      "days": "{count, plural, one {# dag} other {# dage}}",
+      "when": "Hvis du ikke svarer, bliver du påmindet efter {list}."
     },
     "follow": {
       "title": "En indbakke, der følger med",

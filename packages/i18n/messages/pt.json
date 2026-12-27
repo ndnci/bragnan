@@ -4179,7 +4179,13 @@
       "deleteNamed": "Cancelar o lembrete {text}",
       "deleteConfirm": "Cancelar o lembrete “{text}”?"
     },
-    "proposalsTitle": "Solicitado por pessoas"
+    "proposalsTitle": "Solicitado por pessoas",
+    "again": {
+      "next": "Lembrete {when}",
+      "stop": "Deixar de me lembrar",
+      "stopped": "Sem mais lembretes sobre isso.",
+      "start": "Lembrar-me novamente"
+    }
   },
   "notificationSettings": {
     "test": "Enviar um teste",
@@ -4233,6 +4239,18 @@
       "enable": "Enviar um resumo diário",
       "hour": "Horário",
       "needsEmail": "O resumo é enviado por e-mail: ative o e-mail primeiro, em Para onde vão as notificações."
+    },
+    "reminders": {
+      "title": "Lembretes do que espera por si",
+      "intro": "O Bragnan por vezes para até que decida: uma aprovação, um pedido que atingiu o seu limite, uma alteração que propõe. Enquanto não responder, lembra-o pelos canais acima, cada vez mais tarde, e depois deixa de o fazer. Nada é enviado durante o seu horário silencioso, e várias coisas à espera formam uma única mensagem.",
+      "enable": "Lembrar-me do que espera por mim",
+      "first": "Primeiro lembrete",
+      "count": "No máximo",
+      "times": "{count, plural, one {# lembrete} other {# lembretes}}",
+      "minutes": "{count, plural, one {# minuto} other {# minutos}}",
+      "hours": "{count, plural, one {# hora} other {# horas}}",
+      "days": "{count, plural, one {# dia} other {# dias}}",
+      "when": "Se não responder, receberá um lembrete após {list}."
     },
     "follow": {
       "title": "Uma caixa de entrada que acompanha o ritmo",

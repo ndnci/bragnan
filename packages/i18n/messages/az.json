@@ -4179,7 +4179,13 @@
       "deleteNamed": "{text} xatırlatmasını ləğv et",
       "deleteConfirm": "“{text}” xatırlatması ləğv edilsin?"
     },
-    "proposalsTitle": "İnsanlar tərəfindən soruşuldu"
+    "proposalsTitle": "İnsanlar tərəfindən soruşuldu",
+    "again": {
+      "next": "Xatırlatma {when}",
+      "stop": "Mənə xatırlatmağı dayandır",
+      "stopped": "Bu barədə daha xatırlatma yoxdur.",
+      "start": "Mənə yenidən xatırlat"
+    }
   },
   "notificationSettings": {
     "test": "Test göndər",
@@ -4233,6 +4239,18 @@
       "enable": "Gündəlik xülasə göndərin",
       "hour": "Vaxt",
       "needsEmail": "Xülasə e-poçtla göndərilir: əvvəlcə e-poçtu, Bildirişlər hara gedir bölməsində yandırın."
+    },
+    "reminders": {
+      "title": "Sizi gözləyən şeylərin xatırlatmaları",
+      "intro": "Bragnan bəzən siz qərar verənə qədər dayanır: təsdiq, limitində olan sorğu, təklif etdiyi dəyişiklik. Cavab vermədiyiniz müddətdə, yuxarıdakı kanallarda sizə yenidən xəbər verir, hər dəfə daha gec, sonra dayanır. Sakit saatlarınızda heç nə göndərilmir və gözləyən bir neçə şey bir mesaj təşkil edir.",
+      "enable": "Məni gözləyən şeyləri xatırlat",
+      "first": "İlk xatırlatma",
+      "count": "Ən çox",
+      "times": "{count, plural, one {# xatırlatma} other {# xatırlatma}}",
+      "minutes": "{count, plural, one {# dəqiqə} other {# dəqiqə}}",
+      "hours": "{count, plural, one {# saat} other {# saat}}",
+      "days": "{count, plural, one {# gün} other {# gün}}",
+      "when": "Cavab verməsəniz, {list} sonra xatırladılırsınız."
     },
     "follow": {
       "title": "Həmişə aktual gələnlər qutusu",

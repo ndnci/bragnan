@@ -458,6 +458,11 @@ export const EFFECTS: Record<string, Effect> = {
     return kind === input.kind && (id ?? url ?? null) === (input.id ?? null);
   }),
   "POST /api/v1/subjects/{id}/read": read((n, { params }) => n.subject_id === params.id),
+  "POST /api/v1/notifications/{id}/reminders": (s, { params, input }) => {
+    const soon = new Date(Date.parse(s.now()) + 3_600_000).toISOString();
+    s.change(params.id!, { next_reminder_at: input.on === true ? soon : null });
+    return undefined;
+  },
   "DELETE /api/v1/notifications/{id}": (s, w) => {
     if (!s.drop(w.params.id!)) return REFUSED;
     countInbox(s);

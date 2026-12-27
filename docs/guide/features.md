@@ -346,7 +346,7 @@ Reminders, approvals and results reach you in the web app, by email, as Web Push
 phone, in your [chat apps](chat-apps.md), or in ntfy, Gotify, Pushover or a signed webhook. Each automation and each theme is a subject of its own, with its unread count, and you
 choose per subject: at once, one daily digest, or silent. Set a reminder by asking ("remind me
 Thursday at 9 to call the bank") or from the inbox. Phone notifications say only that something
-is waiting, never what.
+is waiting, never what. What waits for your decision is said again a few times, later each time, until you answer.
 ([Messages that never mix](inbox-subjects.md), [Notifications](../operations/notifications.md))
 
 ## The vault

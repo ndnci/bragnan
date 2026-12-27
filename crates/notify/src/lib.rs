@@ -15,6 +15,7 @@ pub mod follow;
 pub mod invitation;
 pub mod outgoing;
 pub mod readings;
+pub mod reminders;
 pub mod settings;
 pub mod subjects;
 pub mod test_send;
@@ -144,6 +145,11 @@ pub struct Notification {
     pub subject_id: Option<Uuid>,
     #[serde(with = "time::serde::rfc3339::option")]
     pub read_at: Option<OffsetDateTime>,
+    /// When it is said again, while it waits for a decision (ADR-0224).
+    #[serde(with = "time::serde::rfc3339::option")]
+    pub next_reminder_at: Option<OffsetDateTime>,
+    /// How many times it was said again.
+    pub reminders: i16,
     #[serde(with = "time::serde::rfc3339")]
     pub created_at: OffsetDateTime,
 }
@@ -160,7 +166,9 @@ pub struct InboxFilter {
 /// The caller's notifications, newest first.
 pub async fn list(tx: &mut Tx, f: &InboxFilter) -> Result<Vec<Notification>, Error> {
     sqlx::query_as(
-        "SELECT id, kind, title, body, subject, priority, group_key, subject_id, read_at, created_at FROM notifications
+        "SELECT id, kind, title, body, subject, priority, group_key, subject_id, read_at,
+                next_reminder_at, reminders, created_at
+           FROM notifications
          WHERE user_id = app_user() AND ($1 = false OR read_at IS NULL)
            AND ($2::timestamptz IS NULL OR created_at < $2)
            AND ($4::uuid IS NULL OR subject_id = $4)
@@ -182,7 +190,9 @@ pub async fn unread_count(tx: &mut Tx) -> Result<i64, Error> {
         .map_err(db_err)
 }
 
-/// Marks the given notifications (or all when `ids` is `None`) as read; returns how many changed.
+/// Marks the given notifications (or all when `ids` is `None`) as read; returns how many changed. One opened
+/// is still said again while it waits for a decision, since opening it is not one; "all read" says that the
+/// person knows, and nothing is said again.
 pub async fn mark_read(tx: &mut Tx, ids: Option<&[Uuid]>) -> Result<u64, Error> {
     let r = sqlx::query(
         "UPDATE notifications SET read_at = now()
@@ -192,6 +202,15 @@ pub async fn mark_read(tx: &mut Tx, ids: Option<&[Uuid]>) -> Result<u64, Error> 
     .execute(&mut **tx)
     .await
     .map_err(db_err)?;
+    if ids.is_none() {
+        sqlx::query(
+            "UPDATE notifications SET next_reminder_at = NULL
+              WHERE user_id = app_user() AND next_reminder_at IS NOT NULL",
+        )
+        .execute(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    }
     Ok(r.rows_affected())
 }
 

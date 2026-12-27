@@ -77,16 +77,32 @@ pub fn rule(kind: &str) -> Option<Follow> {
         .map(|i| KINDS[i].1)
 }
 
+/// The kinds that wait for a decision of the person: the only ones said again (`crate::reminders`).
+pub fn wait_for_an_answer() -> Vec<&'static str> {
+    KINDS
+        .iter()
+        .filter(|(_, f)| *f == Follow::Settled)
+        .map(|(k, _)| *k)
+        .collect()
+}
+
 /// Unread, of someone who did not turn this off.
 const WAITS: &str = "read_at IS NULL AND coalesce(
     (SELECT s.follow FROM notification_settings s WHERE s.user_id = notifications.user_id), true)";
 
+/// Decided: read, unless the person marks them by themselves, and never said again in any case.
+fn decided(about: &str) -> String {
+    format!(
+        "UPDATE notifications SET next_reminder_at = NULL, read_at = CASE WHEN {WAITS} THEN now() ELSE read_at END
+          WHERE {about} AND (next_reminder_at IS NOT NULL OR {WAITS})"
+    )
+}
+
 /// What the caller was told about has been answered: its notifications are read. `key`: their
 /// `dedup_key`, or what comes before its last part (`approval.api:{id}` for all those about one connection).
 pub async fn settled(tx: &mut Tx, key: &str) -> Result<(), Error> {
-    sqlx::query(sqlx::AssertSqlSafe(format!(
-        "UPDATE notifications SET read_at = now()
-          WHERE user_id = app_user() AND (dedup_key = $1 OR starts_with(dedup_key, $1 || ':')) AND {WAITS}"
+    sqlx::query(sqlx::AssertSqlSafe(decided(
+        "user_id = app_user() AND (dedup_key = $1 OR starts_with(dedup_key, $1 || ':'))",
     )))
     .bind(key)
     .execute(&mut **tx)
@@ -97,9 +113,8 @@ pub async fn settled(tx: &mut Tx, key: &str) -> Result<(), Error> {
 
 /// The same for those of one kind about one thing, whose key does not name it.
 pub async fn settled_about(tx: &mut Tx, kind: &str, id: Uuid) -> Result<(), Error> {
-    sqlx::query(sqlx::AssertSqlSafe(format!(
-        "UPDATE notifications SET read_at = now()
-          WHERE user_id = app_user() AND kind = $1 AND subject ->> 'id' = $2 AND {WAITS}"
+    sqlx::query(sqlx::AssertSqlSafe(decided(
+        "user_id = app_user() AND kind = $1 AND subject ->> 'id' = $2",
     )))
     .bind(kind)
     .bind(id.to_string())
@@ -111,9 +126,8 @@ pub async fn settled_about(tx: &mut Tx, kind: &str, id: Uuid) -> Result<(), Erro
 
 /// A request was stopped: the questions it asked have no answer to wait for.
 pub async fn settled_run(tx: &mut Tx, run: Uuid) -> Result<(), Error> {
-    sqlx::query(sqlx::AssertSqlSafe(format!(
-        "UPDATE notifications SET read_at = now()
-          WHERE user_id = app_user() AND kind = 'approval.requested' AND subject ->> 'run_id' = $1 AND {WAITS}"
+    sqlx::query(sqlx::AssertSqlSafe(decided(
+        "user_id = app_user() AND kind = 'approval.requested' AND subject ->> 'run_id' = $1",
     )))
     .bind(run.to_string())
     .execute(&mut **tx)
@@ -128,14 +142,12 @@ pub async fn settled_for_everyone<'e, E>(exec: E, keys: &[String]) -> Result<(),
 where
     E: sqlx::Executor<'e, Database = sqlx::Postgres>,
 {
-    sqlx::query(sqlx::AssertSqlSafe(format!(
-        "UPDATE notifications SET read_at = now() WHERE dedup_key = ANY ($1) AND {WAITS}"
-    )))
-    .bind(keys)
-    .execute(exec)
-    .await
-    .map(|_| ())
-    .map_err(db_err)
+    sqlx::query(sqlx::AssertSqlSafe(decided("dedup_key = ANY ($1)")))
+        .bind(keys)
+        .execute(exec)
+        .await
+        .map(|_| ())
+        .map_err(db_err)
 }
 
 /// The caller opened something: what they were told about it is read, except what still waits for a

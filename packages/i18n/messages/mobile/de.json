@@ -377,6 +377,12 @@
       "silentInfo": "Nur in diesem Posteingang: keine Benachrichtigung auf diesem Telefon, in Chats oder per E-Mail.",
       "earlier": "Eine Stunde früher",
       "later": "Eine Stunde später"
+    },
+    "again": {
+      "next": "Erinnerung {when}",
+      "stop": "Nicht mehr erinnern",
+      "stopped": "Keine weiteren Erinnerungen hierzu.",
+      "start": "Erinnere mich erneut"
     }
   },
   "tasks": {

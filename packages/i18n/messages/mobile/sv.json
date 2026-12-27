@@ -377,6 +377,12 @@
       "silentInfo": "Endast i den här inkorgen: ingen notis på den här telefonen, dina chattar eller e-post.",
       "earlier": "En timme tidigare",
       "later": "En timme senare"
+    },
+    "again": {
+      "next": "Påminnelse {when}",
+      "stop": "Sluta påminna mig",
+      "stopped": "Inga fler påminnelser om detta.",
+      "start": "Påminn mig igen"
     }
   },
   "tasks": {

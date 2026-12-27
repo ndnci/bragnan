@@ -530,6 +530,7 @@ use crate::{error, routes};
         routes::notifications::computer,
         routes::tasks::mark_read,
         routes::tasks::delete_notification,
+        routes::tasks::remind_notification,
         routes::notifications::get_settings,
         routes::notifications::put_settings,
         routes::notifications::seen,
