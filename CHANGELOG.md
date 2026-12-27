@@ -6,6 +6,10 @@ its Conventional Commits.
 
 ## Unreleased
 
+Nothing yet.
+
+## 0.21.0 — 2026-12-27
+
 ### Notes and files together
 - **Notes name each other** between double brackets, and each one shows which others name it. **Comments** stay beside a file, on the whole or on some of its
   words. ([Notes and comments](https://github.com/ndnci/bragnan/blob/main/docs/guide/notes.md))

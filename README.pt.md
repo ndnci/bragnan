@@ -124,7 +124,7 @@ Chatbox. O que tem é copiado para segurança antes, uma importação pode ser d
 é mantido, encriptado, até o eliminar. O [guia](docs/guide/import-from-another-assistant.md) diz como obter o ficheiro
 de cada um, e o que alguns deles deixam de fora.
 
-<!-- from 92f8ee4dd094 -->
+<!-- from e51644b03035 -->
 ## O que faz
 
 - **Memória que se vê.** O que aprende é arquivado em tópicos e projetos, com a origem.  
@@ -134,6 +134,10 @@ de cada um, e o que alguns deles deixam de fora.
 - **Objetivos que cumpre.** Diga o que tem de ser alcançado: trabalha turno após turno, verifica depois de cada um e avisa quando está feito ou quando precisa de si, dentro do seu orçamento.
 - **Tabelas próprias.** Candidaturas, potenciais clientes, stock, despesas: as colunas que escolhe, apresentadas como tabela, cartões, calendário ou gráfico. O assistente e as suas automações preenchem‑nas, contam nelas e nunca adicionam a mesma coisa duas vezes. Ficheiros CSV e Excel, e exportações do Notion e Airtable, entram.
 - **De uma gravação às suas notas.** Anexe uma reunião ou uma nota de voz: o que é dito é escrito com os seus momentos, depois resumido, com o que foi decidido e as tarefas a fazer.
+- **As notas de uma videochamada.** Dê o link de uma chamada Google Meet, Zoom, Teams ou Jitsi e aprove: um convidado que diz ser uma IA entra, ouve e faz as notas. Nenhum som é guardado. Experimental, e desligado de início.
+- **Vozes distinguidas.** As notas de uma gravação ou chamada podem dizer que voz fala, calculado no seu próprio servidor.
+- **Notas e ficheiros juntos.** As notas nomeiam-se umas às outras e têm comentários, e várias pessoas escrevem no mesmo ficheiro de um espaço partilhado ao mesmo tempo.
+- **O seu banco e a sua saúde, só de leitura.** Pergunte o que gastou ou como dormiu. O Bragnan não pode pagar nem mover dinheiro, e os dados de saúde não vão para nenhum modelo online a menos que o permita. Experimental, e desligado de início.
 - **Pergunte outra vez, e compare.** Altere uma mensagem que enviou e o Bragnan responde a partir daí, com a primeira versão guardada ao lado. Dê a mesma pergunta a vários modelos e leia as suas respostas lado a lado, com o custo de cada um.
 - **Um intérprete.** Duas pessoas que não partilham uma língua falam cada uma a sua: o Bragnan escreve-o e di-lo na outra, e não se lembra de nada.
 - **Fale como ao telefone.** Com um modelo em tempo real próprio, responde de imediato e para quando fala, e pode
@@ -160,6 +164,7 @@ de cada um, e o que alguns deles deixam de fora.
   XMPP, LINE, Zalo, Feishu e DingTalk; notificações em ntfy, Gotify, Pushover ou um webhook
   seu assinado; voz no navegador ou no servidor e ditado em qualquer programa do seu computador. Em 22 línguas, do inglês ao árabe,
   chinês e ucraniano.
+- **Nos seus grupos e no seu ecrã inicial.** Um grupo de uma aplicação de chat pode ser sobre um espaço partilhado, e os seus membros perguntam lá sobre os seus ficheiros e as suas tarefas. Widgets do telemóvel perguntam algo ao Bragnan e mostram o que espera.
 - **Construído para ser executado.** Um centro de saúde, estatísticas, métricas Prometheus, notificações de atualização assinadas, cópias de segurança encriptadas e restauros seguros.
 - **Em casa ou numa empresa.** Um servidor em casa é alcançado sem abrir uma porta. Uma equipa inicia sessão com OpenID Connect, SAML ou LDAP, e o seu diretório cria e fecha as contas. Programas e navegadores podem correr noutras máquinas suas, e o tempo e custo de cada pedido podem ir para Langfuse ou qualquer ferramenta OpenTelemetry.
 

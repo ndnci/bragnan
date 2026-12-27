@@ -123,7 +123,7 @@ OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat,
 Chatbox. Nykyinen sisältösi varmuuskopioidaan juuri ennen tuontia, tuonnin voi peruuttaa, ja automaatiot saapuvat pysäytettyinä. Alkuperäinen arkisto säilytetään salattuna, kunnes poistat sen. [Oppaassa](docs/guide/import-from-another-assistant.md) kerrotaan, miten tiedoston saa
 kustakin avustajasta ja mitä jotkut niistä jättävät siitä pois.
 
-<!-- from 92f8ee4dd094 -->
+<!-- from e51644b03035 -->
 ## Mitä se tekee
 
 - **Muisti, jonka voit nähdä.** Se, mitä se oppii, arkistoidaan aiheiden ja projektien alle, ja siinä näkyy, mistä se tuli. Sinä korjaat sitä, viet sen tai saat sen unohtamaan; yksityinen tila estää sitä oppimasta.
@@ -132,6 +132,10 @@ kustakin avustajasta ja mitä jotkut niistä jättävät siitä pois.
 - **Tavoitteet, joista se pitää kiinni.** Sano, mikä on saavutettava: se työskentelee vuoro vuorolta, tarkistaa jokaisen jälkeen ja kertoo, kun se on valmis tai kun se tarvitsee sinua, budjettisi puitteissa.
 - **Omat taulukot.** Työhakemukset, potentiaaliset asiakkaat, varasto, kulut: valitsemasi sarakkeet, näytettynä taulukkona, kortteina, kalenterina tai kaaviona. Avustaja ja automaatiosi täyttävät niitä, laskevat niissä eivätkä koskaan lisää samaa asiaa kahdesti. CSV- ja Excel-tiedostot sekä Notionin ja Airtablen viennit tuodaan sisään.
 - **Tallenteesta muistiinpanoiksi.** Liitä kokous tai äänimuistio: sanottu kirjoitetaan ylös aikaleimoineen, sitten tiivistetään päätöksineen ja tehtävineen.
+- **Videopuhelun muistiinpanot.** Anna Google Meet-, Zoom-, Teams- tai Jitsi-puhelun linkki ja hyväksy se: vieras, joka sanoo olevansa tekoäly, tulee sisään, kuuntelee ja tekee muistiinpanot. Ääntä ei tallenneta. Kokeellinen ja oletuksena pois käytöstä.
+- **Äänet eroteltuina.** Tallenteen tai puhelun muistiinpanot voivat kertoa, mikä ääni puhuu, selvitettynä omalla palvelimellasi.
+- **Muistiinpanot ja tiedostot yhdessä.** Muistiinpanot nimeävät toisensa ja kantavat kommentteja, ja useat ihmiset kirjoittavat samaan jaetun tilan tiedostoon samanaikaisesti.
+- **Pankkisi ja terveytesi, vain luku.** Kysy, mitä käytit tai miten nukuit. Bragnan ei voi maksaa tai siirtää rahaa, eivätkä terveystiedot mene mihinkään verkossa toimivaan malliin, ellet salli sitä. Kokeellinen ja oletuksena pois käytöstä.
 - **Kysy uudelleen ja vertaa.** Muuta lähettämääsi viestiä, ja Bragnan vastaa siitä eteenpäin, ensimmäinen versio säilytettynä sen rinnalla. Anna sama kysymys useille malleille ja lue niiden vastaukset rinnakkain, kunkin kustannuksineen.
 - **Tulkki.** Kaksi ihmistä, joilla ei ole yhteistä kieltä, puhuvat kumpikin omaansa: Bragnan kirjoittaa ja sanoo sen toisella, eikä muista siitä mitään.
 - **Puhu kuin puhelimessa.** Oman reaaliaikaisen mallin kanssa se vastaa heti ja pysähtyy, kun puhut, ja voit näyttää sille kamerasi tai näyttösi. Se voi myös soittaa puhelun puolestasi, kun olet hyväksynyt puhelun. Molemmat ovat kokeellisia ja poistettu käytöstä aluksi.
@@ -153,6 +157,7 @@ kustakin avustajasta ja mitä jotkut niistä jättävät siitä pois.
 - **Valvottuna toisella silmäyksellä.** Missä se toimii kysymättä, jokaista merkittävää toimenpidettä verrataan ensin pyyntöösi. Sivuihin ja sähköposteihin piilotetut käskyt poistetaan, avaimet ja korttinumerot eivät koskaan lähde ilman sinua, ja henkilötietosi voidaan piilottaa mallisi palvelulta.
 - **Omat tarkistukset.** Lyhyet ohjelmasi suoritetaan ennen toimenpidettä tai sen jälkeen. Ne voivat saada avustajan kysymään, kieltäytymään tai piilottamaan osan lukemastaan; ne eivät koskaan salli enempää.
 - **Kaikkialla missä olet.** Verkkosovellus, puhelinsovellus, selainlaajennus ja komento päätteellesi, yhdistetty suoraan instanssiisi; mitä jaat sen kanssa mistä tahansa puhelimesi sovelluksesta; 22 chattisovellusta Telegramista, WhatsAppista, Signalista, Slackista, Teamsista ja Matrixista IRC:hen, XMPP:hen, LINEen, Zaloon, Feishuun ja DingTalkiin; ilmoitukset ntfy:ssä, Gotifyssa, Pushoverissa tai omassa allekirjoitetussa webhookissasi; ääni selaimessa tai palvelimella, ja sanelu missä tahansa tietokoneesi ohjelmassa. 22 kielellä, englannista arabiaan, kiinaan ja ukrainaan.
+- **Ryhmissäsi ja aloitusnäytölläsi.** Chattisovelluksen ryhmä voi koskea jaettua tilaa, ja sen jäsenet kysyvät siellä sen tiedostoista ja tehtävistä. Puhelimen widgetit kysyvät Bragnanilta jotain ja näyttävät, mikä odottaa.
 - **Rakennettu ajettavaksi.** Terveyskeskus, tilastot, Prometheus-mittarit, allekirjoitetut päivitysilmoitukset, salatut varmuuskopiot ja turvalliset palautukset.
 - **Kotona tai yrityksessä.** Kotipalvelimeen pääsee avaamatta porttia. Tiimi kirjautuu sisään OpenID Connectilla, SAML:lla tai LDAP:lla, ja sen hakemisto luo ja sulkee tilit. Ohjelmat ja selaimet voivat toimia muilla koneillasi, ja kunkin pyynnön aika ja kustannus voidaan lähettää Langfuseen tai mihin tahansa OpenTelemetry-työkaluun.
 
