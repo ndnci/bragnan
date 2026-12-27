@@ -923,37 +923,35 @@ export default function Chat() {
                     land();
                   }}
                 >
-                  {!!turn.text && (
-                    <Asked
-                      id={turn.runId}
-                      busy={!isTerminal(turn.view.phase)}
-                      handedBy={turn.view.handedBy}
-                      onEdit={canEdit && !turn.view.handedBy ? () => void change(turn) : undefined}
-                      edited={message.edits?.id === turn.runId}
-                      onCompared={
-                        canCompare
-                          ? (ids) =>
-                              setTurns((ts) =>
-                                ts.map((x) =>
-                                  x.runId === turn.runId
-                                    ? {
-                                        ...x,
-                                        versions: [...(x.versions?.length ? x.versions : [x.runId]), ...ids],
-                                      }
-                                    : x,
-                                ),
-                              )
-                          : undefined
-                      }
-                      versions={{
-                        all: turn.versions ?? [],
-                        going: changing,
-                        onGo: (id) => void goToVersion(id),
-                      }}
-                    >
-                      {turn.text}
-                    </Asked>
-                  )}
+                  <Asked
+                    id={turn.runId}
+                    busy={!isTerminal(turn.view.phase)}
+                    handedBy={turn.view.handedBy}
+                    onEdit={canEdit && !turn.view.handedBy ? () => void change(turn) : undefined}
+                    edited={message.edits?.id === turn.runId}
+                    onCompared={
+                      canCompare
+                        ? (ids) =>
+                            setTurns((ts) =>
+                              ts.map((x) =>
+                                x.runId === turn.runId
+                                  ? {
+                                      ...x,
+                                      versions: [...(x.versions?.length ? x.versions : [x.runId]), ...ids],
+                                    }
+                                  : x,
+                              ),
+                            )
+                        : undefined
+                    }
+                    versions={{
+                      all: turn.versions ?? [],
+                      going: changing,
+                      onGo: (id) => void goToVersion(id),
+                    }}
+                  >
+                    {turn.text}
+                  </Asked>
                   <Sent runId={turn.runId} names={turn.files} />
                   {!(isTerminal(turn.view.phase) && turn.view.text) && !turn.loading && (
                     <RunSteps stages={stagesOf(turn.view, subjectOf)} steps={turn.view.steps} />

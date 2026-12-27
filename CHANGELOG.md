@@ -30,7 +30,7 @@ its Conventional Commits.
 - Sizes of files are written as your language writes them.
 - When something failed, the message beside the sphere no longer goes under the bar at the top.
 - On the phone, once you delete the last request of a conversation, the one before it comes back at the top.
-- The account menu is read correctly by screen readers.
+- The account menu is read correctly by screen readers, and what deletes or signs out is easier to read in every menu of the light theme.
 - A request that nobody wrote any words for, files sent alone for example, no longer shows an empty message.
 
 ## 0.17.0 — 2026-12-27
