@@ -31,6 +31,8 @@ Nothing yet.
   such a version, instead of going past it.
 - Every version is now tested by updating a real older one, five versions behind, in one go; and by an update that fails, after which the older version
   must run again with everything in it.
+- **Fixed:** when a new version did not start, going back to the one before could stop halfway, or leave it unable to start: the new version was
+  still changing the database that had just been put back, or had a service that the older one does not know. Your backup was never touched.
 
 ### Your time zone
 - **The time zone comes from your device.** An account made by the installer had the one of the server, often UTC: the first device that opens Bragnan

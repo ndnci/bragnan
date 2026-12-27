@@ -434,6 +434,28 @@ check "an update lets go of the earlier versions, not of what a container uses o
 bash -eu "$tmp/old-images.sh" bragnan-server >"$log" 2>&1
 check "images built on the server stay: nothing could bring them back" test ! -s "$log"
 
+echo "Going back to the version before"
+# Real containers, of a project of its own: one that fails and is started again, one that the older files do not name,
+# one that never started. What Docker says of each is the point.
+units="bragnan-units-$$"
+trap 'docker compose -p "$units" -f "$tmp/newer.yml" down -t 0 --remove-orphans >/dev/null 2>&1 || true; rm -rf "$tmp"' EXIT
+service() { printf '  %s:\n    image: %s\n    network_mode: none\n    init: true\n    restart: unless-stopped\n    command: ["sh", "-c", "%s"]\n' "$1" "$IMAGE" "$2"; }
+{ echo "services:"; service postgres "sleep 600"; service api "exit 1"; service later "sleep 600"; } >"$tmp/older.yml"
+{ cat "$tmp/older.yml"; service added "sleep 600"; } >"$tmp/newer.yml"
+docker compose -p "$units" -f "$tmp/newer.yml" up -d postgres api added >/dev/null 2>&1
+docker compose -p "$units" -f "$tmp/newer.yml" create later >/dev/null 2>&1
+states() { docker ps -a --filter "label=com.docker.compose.project=$units" --format '{{.Label "com.docker.compose.service"}}={{.State}}' | sort | tr '\n' ' '; }
+for _ in $(seq 30); do case "$(states)" in *api=restarting*) break ;; esac; sleep 0.5; done
+check "a service that fails is being started again" grep -q "api=restarting" <<<"$(states)"
+{
+  echo "dc() { docker compose -p $units -f $tmp/older.yml \"\$@\"; }"
+  sed -n '/^stop_all_but_postgres() {/,/^}/p' "$tmp/install.sh"
+  echo stop_all_but_postgres
+} >"$tmp/stop-all.sh"
+bash -eu -o pipefail "$tmp/stop-all.sh" >"$log" 2>&1 || die "FAILED: everything stops: $(cat "$log")"
+states >"$log"
+check "nothing but the database runs, or will" test "$(cat "$log")" = "added=exited api=exited later=created postgres=running "
+
 echo "A copy piped from curl"
 cp "$tmp/install.sh" "$tmp/www/install.sh"
 (cd "$tmp/www" && sha256sum install.sh >SHA256SUMS)
