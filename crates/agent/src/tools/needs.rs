@@ -53,7 +53,7 @@ pub fn needs(tool: &str) -> &'static [Capability] {
         // A model of one's own, on the account of the instance.
         "teach_model" => &[OwnModels],
         "card_issue" => &[Cards, Payments],
-        "call_api" => &[Connect],
+        "call_api" | super::phone::CALL => &[Connect],
         // The person's old server, and what comes from it (ADR-0181).
         "old_server_look" | "old_server_change" | "old_server_leave" => &[Connect],
         "old_server_fetch" => &[Connect, Write],

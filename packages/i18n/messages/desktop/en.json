@@ -41,6 +41,12 @@
     "shortcutOff": "None",
     "shortcutTaken": "Another program already uses these keys. Choose others.",
     "shortcutMissing": "Your system does not let programs have a shortcut. Its own settings can give one to Bragnan.",
+    "dictation": "Shortcut to dictate in any program",
+    "dictationHelp": "Hold the keys and speak, or press them once to begin and once to end. What you said is written where your cursor is. The voice service chosen in My Bragnan, Voice, writes it.",
+    "dictationCopies": "Hold the keys and speak, or press them once to begin and once to end. This system does not let an app write in another one: what you said is shown, with a button to copy it. The voice service chosen in My Bragnan, Voice, writes it.",
+    "ask": "Shortcut to ask about what is selected",
+    "askHelp": "Select a text in any program, then press the keys: your Bragnan opens with it in the message box. Nothing is sent before you press Send.",
+    "askMissing": "This system does not let an app read what is selected in another one. Copy the text, then paste it in the message box.",
     "version": "Version {version}",
     "newer": "Version {version} of this app is out.",
     "updateNow": "Update now",
@@ -247,5 +253,26 @@
     "using": "Bragnan is using your mouse and keyboard",
     "keys": "{host} · {keys} also stops it",
     "stop": "Stop"
+  },
+  "dictation": {
+    "opens": "Opening the microphone…",
+    "listens": "Speak now",
+    "writes": "Writing what you said…",
+    "to": "Written by {host}",
+    "done": "Write it",
+    "cancel": "Cancel",
+    "close": "Close",
+    "copy": "Copy",
+    "copied": "Copied. Paste it where you want it.",
+    "words": "What you said",
+    "settings": "Choose a voice service",
+    "troubles": {
+      "denied": "Your system does not let Bragnan use the microphone. Allow it in its settings, then try again.",
+      "no_microphone": "The microphone could not be opened. Another program may be using it.",
+      "nothing": "Nothing was heard.",
+      "no_voice": "Your voice settings leave dictation to a browser. Choose a service that writes what you say.",
+      "refused": "Your Bragnan did not accept the recording. Try again.",
+      "unreachable": "Your Bragnan does not answer. Check your connection, then try again."
+    }
   }
 }

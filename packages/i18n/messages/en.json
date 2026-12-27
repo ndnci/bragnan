@@ -1826,7 +1826,10 @@
       "someone_else": "This task belongs to someone else.",
       "asks_too_much": "This service asks for something that Bragnan does not give.",
       "no_voice_speaks": "No voice of this server speaks this language: show the text instead.",
-      "same_language": "Choose two different languages."
+      "same_language": "Choose two different languages.",
+      "no_talk_service": "No service of yours can talk in real time: add a key of OpenAI or Google Gemini in My Bragnan, Models.",
+      "masks_personal_data": "Personal data is taken out of what this service receives, which cannot be done to a voice. Choose another one.",
+      "spent": "A spending limit is reached. Raise it in My Bragnan, Usage and budgets, or wait for the next period."
     },
     "payload_too_large": "This is larger than allowed.",
     "demo": "Not part of the demo: on your own Bragnan, this works."
@@ -1980,7 +1983,12 @@
         "page_press": "First, press",
         "page_fill": "First, write in",
         "page_choose": "First, choose in",
-        "page_scroll": "First, scroll"
+        "page_scroll": "First, scroll",
+        "phone_number": "Number",
+        "phone_who": "Who answers",
+        "phone_goal": "What the call is for",
+        "phone_may_tell": "What may be told of you",
+        "phone_language": "Language of the call"
       },
       "oneByOne": "Answer one by one",
       "together": "Answer all at once ({count})",
@@ -11476,6 +11484,7 @@
       "addresses_list": "List my addresses",
       "addresses_read": "Read a received message",
       "addresses_send": "Send from my address",
+      "call_by_phone": "Call a phone number",
       "app_authoring_guide": "Read the app writing guide",
       "app_catalog_install": "Install an app from the catalog",
       "app_catalog_search": "Search the app catalog",
@@ -11634,6 +11643,7 @@
       "addresses_list": "Reads the list of your addresses on this server’s domain.",
       "addresses_read": "Reads one message received at those addresses.",
       "addresses_send": "Sends an email from one of those addresses, after you approve it.",
+      "call_by_phone": "Calls a number for you and tells you what came of it, after you approve the call.",
       "app_authoring_guide": "Reads how a Bragnan app is written, before making one.",
       "app_catalog_install": "Installs an app from the catalog, after you approve its permissions.",
       "app_catalog_search": "Looks for an app that does what you need.",
@@ -11792,6 +11802,7 @@
       "addresses_list": "Lists your email addresses on this server’s own domain: the main one, your aliases and the temporary ones, with the date each of these stops receiving.",
       "addresses_read": "Reads one message received at those addresses: sender, recipients, date, subject, text and the names of its attachments. The attachments themselves are not opened.",
       "addresses_send": "Sends an email from one of your addresses on this server’s domain, the main one unless you name another. You approve every message before it leaves.",
+      "call_by_phone": "Calls a phone number for you, speaks with whoever answers and comes back with what was said. It asks you each time, whatever you chose elsewhere, with the number, who answers there, what the call is for and what may be told of you. The voice says first that it is an AI that calls for you. It knows only what you approved: nothing of your memory, your files or your accounts, and it agrees to nothing else. The sound goes through Twilio, and through the service that speaks for you; Bragnan keeps what was said, in writing, in your request. {$phoneCallMinutes} minutes a call and {$phoneCallsADay} calls a day at most. It never calls an emergency service, and what was agreed by telephone cannot be undone from here: you call back.",
       "app_authoring_guide": "Reads the guide to writing a Bragnan app before making one for you: the files, what an app may do, its interface and a complete example. It changes nothing.",
       "app_catalog_install": "Installs an app from the catalog for you. You see the exact list of permissions it asks for and approve it before anything is installed.",
       "app_catalog_search": "Looks in the app catalog for an app that does what you need, with its description, its newest version and whether you have it already. It installs nothing.",
@@ -12906,6 +12917,24 @@
         "about": "Two people who speak two languages talk with one computer or one phone: each speaks on their side, and Bragnan writes it and says it aloud in the language of the other. These conversations are private: nothing of them is remembered. What is said counts like messages.",
         "value_on": "On: people open the interpreter beside the message field",
         "value_off": "Off: nobody sees it"
+      },
+      "feature_live_talk": {
+        "name": "Talking in real time",
+        "about": "People talk with Bragnan as on the telephone, from a browser: it answers at once and stops when they speak. A model of OpenAI or Google Gemini holds the talk, with the key of the person or of the instance, and bills each minute more than a written request costs. What it is asked to find or do becomes an ordinary request, with the usual permissions and limits.",
+        "value_on": "On: people with a service that can talk in real time find it in the + of the message field",
+        "value_off": "Off: nobody talks in real time; dictation and reading aloud still work"
+      },
+      "feature_talk_sight": {
+        "name": "Showing the camera or the screen while talking",
+        "about": "During a talk in real time, people can show what their camera sees, or their screen, and speak of it. The pictures go to the service that holds the talk, which bills them: one a second at most, and only when what is shown changes. Bragnan does not keep them. It takes “Talking in real time”.",
+        "value_on": "On: the talk has two buttons, for the camera and for the screen",
+        "value_off": "Off: a talk is only heard"
+      },
+      "feature_phone_calls": {
+        "name": "Phone calls",
+        "about": "Bragnan calls a phone number for someone: to book a table, ask for a price, move an appointment. The person approves each call, with the number and what is to be said. The voice says that it is an AI and for whom it calls. It takes the Twilio account of the text messages (Administration, Chat apps and phones, SMS), with a number that can call, and a key of OpenAI or Google Gemini. Twilio bills the instance for each minute.",
+        "value_on": "On: Bragnan offers to call, and asks before each call",
+        "value_off": "Off: Bragnan gives the number, and the person calls"
       },
       "feature_recordings": {
         "name": "Notes of recordings",
@@ -14194,6 +14223,82 @@
     "off": "An administrator turned the interpreter off.",
     "ways": "How it works",
     "listening": "Wait until what is being said is over."
+  },
+  "talk": {
+    "title": "Talk in real time",
+    "hint": "As on the telephone: speak, Bragnan answers at once.",
+    "about": "Speak as you would on the telephone. Bragnan answers at once, and stops as soon as you speak again.",
+    "off": "An administrator has not turned talking in real time on.",
+    "none": "No service of yours can talk in real time",
+    "noneHow": "It takes a key of OpenAI or of Google Gemini, in My Bragnan, Models.",
+    "allMasked": "Personal data is taken out of what your services receive, which cannot be done to a voice. Turn that off for one of them in My Bragnan, Models, or add another.",
+    "openModels": "Open my models",
+    "idle": "Ready when you are",
+    "opening": "Connecting…",
+    "listening": "I am listening",
+    "speaking": "I am speaking: speak to interrupt me",
+    "muted": "Your microphone is off",
+    "start": "Start talking",
+    "again": "Talk again",
+    "end": "End",
+    "mute": "Turn the microphone off",
+    "unmute": "Turn the microphone on",
+    "cost": "This talk has cost {cost} so far",
+    "failed": "The talk could not go on",
+    "lost": "The connection was lost. Start again when you want to.",
+    "ended": {
+      "too_long": "The talk reached its longest time",
+      "quiet": "The talk ended: nobody was speaking",
+      "budget": "A spending limit is reached",
+      "elsewhere": "Another talk began",
+      "service": "The service ended the talk"
+    },
+    "endedHow": {
+      "too_long": "A talk lasts {minutes} minutes at most. You can start another one now.",
+      "quiet": "An open microphone costs money even when nobody speaks. Start again when you want to.",
+      "budget": "Raise it in My Bragnan, Usage and budgets, or wait for the next period.",
+      "elsewhere": "You can only hold one talk at a time, on all your devices.",
+      "service": "Start again in a moment. If it goes on, choose another service in My Bragnan, Voice."
+    },
+    "waitsTitle": "I need your agreement on the screen",
+    "written": "What was said",
+    "asked": "Request to Bragnan",
+    "state": {
+      "working": "Working",
+      "waits": "Waits for you",
+      "done": "Done",
+      "failed": "Failed"
+    },
+    "show": {
+      "camera": "Show my camera",
+      "stopCamera": "Stop the camera",
+      "turn": "Other camera",
+      "screen": "Show my screen",
+      "stopScreen": "Stop showing my screen",
+      "seen": "What you show",
+      "about": "The service that holds the talk receives a picture when this changes, one a second at most, and bills it. Nothing is kept.",
+      "denied": "Your browser does not let Bragnan use the camera. Allow it in the settings of this page, then try again.",
+      "unavailable": "The camera or the screen could not be opened. Another program may be using it."
+    },
+    "kept": "Your voice goes to the service that holds the talk, and its use is paid. What is said is not kept; what you ask Bragnan to find or do is in your requests. A talk lasts {minutes} minutes at most.",
+    "choose": "Choose the voice",
+    "settings": {
+      "title": "Talking in real time",
+      "intro": "A model that hears and speaks holds the talk, and gives Bragnan what there is to find or to do.",
+      "service": "Service",
+      "model": "Model",
+      "voice": "Voice",
+      "usual": "The usual one",
+      "open": "Talk now",
+      "paid": "The service bills what is said and heard. Your spending limits count it, and the talk shows what it costs when that is known.",
+      "pickService": "Choose a service first: each one has its own models and voices."
+    },
+    "stateInfo": {
+      "working": "Bragnan works on it while you go on talking.",
+      "waits": "Bragnan needs your answer before it goes on.",
+      "done": "It is done, and what was found was given to the talk.",
+      "failed": "It could not be done. Open the request to see why."
+    }
   },
   "message": {
     "options": "Options for this message",

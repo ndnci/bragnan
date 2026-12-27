@@ -32,6 +32,22 @@ pub const SHORTCUTS: [&str; 5] = [
     "Alt+Space",
     "Alt+Shift+Space",
 ];
+/// Those to dictate in any program, and to ask about what is selected (ADR-0206). No list has the keys of another: what
+/// is chosen in one never takes them from the others.
+pub const DICTATES: [&str; 5] = [
+    "CommandOrControl+Alt+D",
+    "CommandOrControl+Shift+D",
+    "Alt+Shift+D",
+    "F8",
+    "F9",
+];
+pub const ASKS: [&str; 5] = [
+    "CommandOrControl+Alt+A",
+    "CommandOrControl+Shift+A",
+    "Alt+Shift+A",
+    "F6",
+    "F7",
+];
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
@@ -43,6 +59,10 @@ pub struct Options {
     pub keep: bool,
     /// One of [`SHORTCUTS`], or none.
     pub shortcut: Option<String>,
+    /// One of [`DICTATES`]. None until the person chooses.
+    pub dictation: Option<String>,
+    /// One of [`ASKS`]. None until the person chooses.
+    pub ask: Option<String>,
     /// It was said once that the app stays by the clock.
     pub said_it_stays: bool,
     /// The instances whose window listens for the person's phrase (ADR-0146), also when the app starts without one.
@@ -56,6 +76,8 @@ impl Default for Options {
             notifications: true,
             keep: true,
             shortcut: Some(SHORTCUTS[0].to_owned()),
+            dictation: None,
+            ask: None,
             said_it_stays: false,
             listens: BTreeSet::new(),
         }
@@ -107,7 +129,10 @@ pub struct Desk {
     pub watched: Mutex<HashSet<String>>,
     /// When the session of a window was last renewed.
     pub entered: Mutex<HashMap<String, Instant>>,
-    pub shortcut: Mutex<ShortcutState>,
+    /// Of each kind of keys, in the order of [`crate::shortcut::What`].
+    pub shortcuts: Mutex<[ShortcutState; 3]>,
+    /// What a person selected in another program, for the page of this instance once it is there.
+    pub about: Mutex<Option<(String, String)>>,
     /// What the window of each instance said last of the phrase it listens for: whether it does, or was paused.
     pub listening: Mutex<HashMap<String, bool>>,
     /// The version of an instance that is later than this app.
@@ -194,7 +219,8 @@ impl Desk {
             unread: Mutex::default(),
             watched: Mutex::default(),
             entered: Mutex::default(),
-            shortcut: Mutex::new(ShortcutState::Off),
+            shortcuts: Mutex::new([ShortcutState::Off; 3]),
+            about: Mutex::default(),
             listening: Mutex::default(),
             newer: Mutex::default(),
             icon: AtomicBool::new(false),

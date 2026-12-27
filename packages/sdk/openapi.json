@@ -10336,6 +10336,40 @@
         }
       }
     },
+    "/api/v1/calls/{id}": {
+      "get": {
+        "tags": [
+          "voice"
+        ],
+        "summary": "The sound of a call, brought by the telephone service. For it alone: it says the word that the call was placed with.",
+        "operationId": "holdCall",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "101": {
+            "description": "The call, as a WebSocket"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/card-issuers": {
       "get": {
         "tags": [
@@ -34015,6 +34049,142 @@
         }
       }
     },
+    "/api/v1/voice/talk": {
+      "get": {
+        "tags": [
+          "voice"
+        ],
+        "summary": "What the person talks with in real time, and what they could.",
+        "operationId": "getTalk",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TalkDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "voice"
+        ],
+        "summary": "Chooses the service, the model and the voice of the talks; what is left empty is the usual one.",
+        "operationId": "setTalk",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TalkChoice"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TalkDto"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/voice/talks": {
+      "post": {
+        "tags": [
+          "voice"
+        ],
+        "summary": "Begins a talk in real time. Its connection carries sound as binary messages, both ways, and as text what happens\n(`TalkEvent`) one way, `{\"type\":\"unplayed\",\"ms\":…}`, `{\"type\":\"shown\",\"jpeg\":…}` (base64) or `{\"type\":\"stop\"}` the\nother.",
+        "operationId": "beginTalk",
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TalkTicket"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/voice/talks/{ticket}": {
+      "get": {
+        "tags": [
+          "voice"
+        ],
+        "summary": "The connection of a talk that was just begun.",
+        "operationId": "holdTalk",
+        "parameters": [
+          {
+            "name": "ticket",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "101": {
+            "description": "The talk, as a WebSocket",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TalkEvent"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/voice/transcribe": {
       "post": {
         "tags": [
@@ -46320,6 +46490,18 @@
             "minimum": 0
           }
         }
+      },
+      "Ended": {
+        "type": "string",
+        "description": "Why a talk ended.",
+        "enum": [
+          "you",
+          "too_long",
+          "quiet",
+          "budget",
+          "elsewhere",
+          "service"
+        ]
       },
       "Entity": {
         "type": "object",
@@ -65658,6 +65840,352 @@
               "null"
             ],
             "format": "double"
+          }
+        }
+      },
+      "TalkChoice": {
+        "type": "object",
+        "description": "With which service, and which of its models and voices; what is empty is the usual one.",
+        "properties": {
+          "model": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "provider_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "voice": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "TalkDto": {
+        "type": "object",
+        "required": [
+          "offered",
+          "services",
+          "choice",
+          "longest_minutes"
+        ],
+        "properties": {
+          "choice": {
+            "$ref": "#/components/schemas/TalkChoice"
+          },
+          "longest_minutes": {
+            "type": "integer",
+            "format": "int64",
+            "description": "A talk ends by itself after this many minutes.",
+            "minimum": 0
+          },
+          "offered": {
+            "type": "boolean",
+            "description": "Whether an administrator lets people talk in real time."
+          },
+          "services": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TalkService"
+            },
+            "description": "The services of the person that can, theirs first. Empty: a provider that can is to be added."
+          }
+        }
+      },
+      "TalkEvent": {
+        "oneOf": [
+          {
+            "type": "object",
+            "description": "The model listens. The talk ends by itself after this long.",
+            "required": [
+              "seconds",
+              "type"
+            ],
+            "properties": {
+              "seconds": {
+                "type": "integer",
+                "format": "int64",
+                "minimum": 0
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "ready"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "The person speaks: what is left to play is dropped.",
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "heard"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "What the person said: the next words, or all of them.",
+            "required": [
+              "turn",
+              "text",
+              "whole",
+              "type"
+            ],
+            "properties": {
+              "text": {
+                "type": "string"
+              },
+              "turn": {
+                "type": "integer",
+                "format": "int32",
+                "minimum": 0
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "said"
+                ]
+              },
+              "whole": {
+                "type": "boolean"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "The next words of the answer.",
+            "required": [
+              "turn",
+              "text",
+              "type"
+            ],
+            "properties": {
+              "text": {
+                "type": "string"
+              },
+              "turn": {
+                "type": "integer",
+                "format": "int32",
+                "minimum": 0
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "saying"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "Bragnan was given a request.",
+            "required": [
+              "turn",
+              "run_id",
+              "request",
+              "type"
+            ],
+            "properties": {
+              "request": {
+                "type": "string"
+              },
+              "run_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "turn": {
+                "type": "integer",
+                "format": "int32",
+                "minimum": 0
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "asked"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "It waits for the person, on the screen, or no longer does.",
+            "required": [
+              "run_id",
+              "waits",
+              "type"
+            ],
+            "properties": {
+              "run_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "waits"
+                ]
+              },
+              "waits": {
+                "type": "boolean"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "The request is over.",
+            "required": [
+              "run_id",
+              "succeeded",
+              "type"
+            ],
+            "properties": {
+              "run_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "succeeded": {
+                "type": "boolean"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "done"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "What the talk itself has cost so far, when it is known, in millionths of the currency.",
+            "required": [
+              "micros",
+              "currency",
+              "type"
+            ],
+            "properties": {
+              "currency": {
+                "type": "string"
+              },
+              "micros": {
+                "type": "integer",
+                "format": "int64"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "cost"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "why",
+              "type"
+            ],
+            "properties": {
+              "detail": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "What the service said."
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "ended"
+                ]
+              },
+              "why": {
+                "$ref": "#/components/schemas/Ended"
+              }
+            }
+          }
+        ],
+        "description": "What the screen is told, beside the sound."
+      },
+      "TalkModel": {
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "TalkService": {
+        "type": "object",
+        "description": "A provider of the person that can hold a talk.",
+        "required": [
+          "provider_id",
+          "models",
+          "voices",
+          "masked"
+        ],
+        "properties": {
+          "masked": {
+            "type": "boolean",
+            "description": "Personal data is taken out of what it receives (ADR-0197): it cannot be talked with."
+          },
+          "models": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TalkModel"
+            },
+            "description": "The usual one first."
+          },
+          "provider_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "voices": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "TalkTicket": {
+        "type": "object",
+        "required": [
+          "ticket",
+          "rate"
+        ],
+        "properties": {
+          "rate": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Samples a second of the sound, both ways: 16 bits, one channel.",
+            "minimum": 0
+          },
+          "ticket": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Opens the talk, once, within a minute: a WebSocket to `/api/v1/voice/talks/{ticket}`."
           }
         }
       },

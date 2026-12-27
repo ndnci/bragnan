@@ -4,6 +4,7 @@
 
 mod band;
 mod desk;
+mod dictate;
 mod home;
 mod leave;
 mod notes;
@@ -13,6 +14,7 @@ mod screen;
 mod shortcut;
 mod texts;
 mod tray;
+mod typing;
 mod update;
 mod window;
 mod work;
@@ -76,6 +78,7 @@ fn start(app: &AppHandle) -> anyhow::Result<()> {
     app.manage(desk);
     app.manage(work::Works::default());
     app.manage(band::Band::default());
+    app.manage(dictate::Dictation::default());
     let icon = tray::build(app).is_ok();
     app.state::<Desk>().icon.store(icon, Ordering::Relaxed);
     shortcut::apply(app);
@@ -128,22 +131,23 @@ fn main() {
             // Not whether it was seen: with the computer, the app starts without a window.
             tauri_plugin_window_state::Builder::new()
                 .with_state_flags(StateFlags::all() - StateFlags::VISIBLE)
-                .with_denylist(&[window::HOME, work::QUESTIONS, band::BAND])
+                .with_denylist(&[window::HOME, work::QUESTIONS, band::BAND, dictate::BAND])
                 .build(),
         )
         .plugin(
             tauri_plugin_global_shortcut::Builder::new()
                 .with_handler(|app, keys, event| {
-                    if event.state() != ShortcutState::Pressed {
-                        return;
-                    }
+                    let down = event.state() == ShortcutState::Pressed;
                     if band::stops(keys) {
+                        if !down {
+                            return;
+                        }
                         // Not here: it gives the keys back, and what listens to the keyboard on Linux is what
                         // waits for this to end. Both would wait for ever.
                         let app = app.clone();
                         tauri::async_runtime::spawn_blocking(move || work::take_back(&app));
-                    } else {
-                        shortcut::talk(app);
+                    } else if let Some(what) = shortcut::which(app, keys) {
+                        shortcut::does(app, what, down);
                     }
                 })
                 .build(),
@@ -176,6 +180,13 @@ fn main() {
             band::hands,
             band::hands_off,
             band::hands_shown,
+            dictate::dictation,
+            dictate::dictation_began,
+            dictate::dictation_failed,
+            dictate::dictation_done,
+            dictate::dictation_cancel,
+            dictate::dictation_settings,
+            dictate::dictated,
         ])
         .setup(|app| Ok(start(app.handle())?))
         .build(tauri::generate_context!());

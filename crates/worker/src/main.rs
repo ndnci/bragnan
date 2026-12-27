@@ -590,6 +590,10 @@ impl Process {
                         scanning: cfg.files.clamav_addr.is_some(),
                     },
                 })
+                .with_phone(bragnan_agent::calls::Twilio::from_config(
+                    cfg.sms.as_ref(),
+                    &cfg.public_url,
+                ))
                 .with_old_server(&bragnan_agent::imports::remote::Access::from_config(
                     cfg,
                     envelope.clone(),

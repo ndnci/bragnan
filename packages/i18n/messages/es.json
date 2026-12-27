@@ -1826,7 +1826,10 @@
       "someone_else": "Esta tarea pertenece a otra persona.",
       "asks_too_much": "Este servicio pide algo que Bragnan no da.",
       "no_voice_speaks": "Ninguna voz de este servidor habla este idioma: muestra el texto en su lugar.",
-      "same_language": "Elige dos idiomas diferentes."
+      "same_language": "Elige dos idiomas diferentes.",
+      "no_talk_service": "Ninguno de tus servicios puede hablar en tiempo real: añade una clave de OpenAI o Google Gemini en Mi Bragnan, Modelos.",
+      "masks_personal_data": "Los datos personales se eliminan de lo que recibe este servicio, lo cual no se puede hacer con una voz. Elige otro.",
+      "spent": "Se ha alcanzado un límite de gasto. Auméntalo en Mi Bragnan, Uso y presupuestos, o espera al próximo período."
     },
     "payload_too_large": "Supera el tamaño permitido.",
     "demo": "No forma parte de la demo: en tu propio Bragnan, funciona."
@@ -1980,7 +1983,12 @@
         "page_press": "Primero, presiona",
         "page_fill": "Primero, escribe en",
         "page_choose": "Primero, elige en",
-        "page_scroll": "Primero, desplázate"
+        "page_scroll": "Primero, desplázate",
+        "phone_number": "Número",
+        "phone_who": "Quién responde",
+        "phone_goal": "Para qué es la llamada",
+        "phone_may_tell": "Qué se puede contar de ti",
+        "phone_language": "Idioma de la llamada"
       },
       "oneByOne": "Responde una por una",
       "together": "Responde todas a la vez ({count})",
@@ -11476,6 +11484,7 @@
       "addresses_list": "Ver mis direcciones",
       "addresses_read": "Leer un mensaje recibido",
       "addresses_send": "Enviar desde mi dirección",
+      "call_by_phone": "Llamar a un número de teléfono",
       "app_authoring_guide": "Leer la guía para escribir apps",
       "app_catalog_install": "Instalar una app del catálogo",
       "app_catalog_search": "Buscar en el catálogo de apps",
@@ -11634,6 +11643,7 @@
       "addresses_list": "Lee la lista de tus direcciones en el dominio de este servidor.",
       "addresses_read": "Lee un mensaje recibido en esas direcciones.",
       "addresses_send": "Envía un correo desde una de esas direcciones, con tu aprobación.",
+      "call_by_phone": "Llama a un número por ti y te dice qué resultó, después de que apruebes la llamada.",
       "app_authoring_guide": "Lee cómo se escribe una app de Bragnan antes de crear una.",
       "app_catalog_install": "Instala una app del catálogo, tras aprobar sus permisos.",
       "app_catalog_search": "Busca una app que haga lo que necesitas.",
@@ -11792,6 +11802,7 @@
       "addresses_list": "Muestra tus direcciones de correo en el dominio de este servidor: la principal, tus alias y las temporales, con la fecha en que cada una deja de recibir.",
       "addresses_read": "Lee un mensaje recibido en esas direcciones: remitente, destinatarios, fecha, asunto, texto y nombres de los adjuntos. Los adjuntos no se abren.",
       "addresses_send": "Envía un correo desde una de tus direcciones en el dominio de este servidor, la principal si no nombras otra. Apruebas cada mensaje antes de que salga.",
+      "call_by_phone": "Llama a un número por ti, habla con quien responda y regresa con lo que se dijo. Te pregunta cada vez, sin importar lo que hayas elegido en otro lado, con el número, quién responde allí, para qué es la llamada y qué se puede contar de ti. La voz dice primero que es una IA que llama por ti. Solo sabe lo que aprobaste: nada de tus recuerdos, tus archivos o tus cuentas, y no acepta nada más. El sonido pasa a través de Twilio y del servicio que habla por ti; Bragnan guarda lo que se dijo, por escrito, en tu solicitud. {$phoneCallMinutes} minutos por llamada y {$phoneCallsADay} llamadas al día como máximo. Nunca llama a un servicio de emergencia, y lo acordado por teléfono no se puede deshacer desde aquí: tú llamas de vuelta.",
       "app_authoring_guide": "Lee la guía para escribir una app de Bragnan antes de hacerte una: los archivos, lo que una app puede hacer, su interfaz y un ejemplo completo. No cambia nada.",
       "app_catalog_install": "Instala para ti una app del catálogo. Ves la lista exacta de permisos que pide y la apruebas antes de instalar nada.",
       "app_catalog_search": "Busca en el catálogo una app que haga lo que necesitas, con su descripción, su última versión y si ya la tienes. No instala nada.",
@@ -12906,6 +12917,24 @@
         "about": "Dos personas que hablan dos idiomas conversan con un ordenador o un teléfono: cada uno habla por su lado, y Bragnan lo escribe y lo dice en voz alta en el idioma del otro. Estas conversaciones son privadas: no se recuerda nada de ellas. Lo que se dice cuenta como mensajes.",
         "value_on": "Activado: las personas abren el intérprete junto al campo de mensajes",
         "value_off": "Desactivado: nadie lo ve"
+      },
+      "feature_live_talk": {
+        "name": "Hablar en tiempo real",
+        "about": "Las personas hablan con Bragnan como por teléfono, desde un navegador: responde de inmediato y se detiene cuando hablan. Un modelo de OpenAI o Google Gemini mantiene la conversación, con la clave de la persona o de la instancia, y factura cada minuto más de lo que cuesta una solicitud escrita. Lo que se le pide encontrar o hacer se convierte en una solicitud ordinaria, con los permisos y límites habituales.",
+        "value_on": "Activado: las personas con un servicio que puede hablar en tiempo real lo encuentran en el + del campo de mensaje",
+        "value_off": "Desactivado: nadie habla en tiempo real; el dictado y la lectura en voz alta siguen funcionando"
+      },
+      "feature_talk_sight": {
+        "name": "Mostrar la cámara o la pantalla mientras se habla",
+        "about": "Durante una conversación en tiempo real, las personas pueden mostrar lo que ve su cámara, o su pantalla, y hablar de ello. Las imágenes van al servicio que aloja la conversación, que las factura: como máximo una por segundo, y solo cuando lo que se muestra cambia. Bragnan no las guarda. Toma 'Hablar en tiempo real'.",
+        "value_on": "Activado: la conversación tiene dos botones, para la cámara y para la pantalla",
+        "value_off": "Desactivado: una conversación solo se escucha"
+      },
+      "feature_phone_calls": {
+        "name": "Llamadas telefónicas",
+        "about": "Bragnan llama a un número de teléfono por alguien: para reservar una mesa, preguntar un precio, cambiar una cita. La persona aprueba cada llamada, con el número y lo que se va a decir. La voz dice que es una IA y para quién llama. Utiliza la cuenta de Twilio de los mensajes de texto (Administración, Mensajería y teléfonos, SMS), con un número que pueda llamar, y una clave de OpenAI o Google Gemini. Twilio factura a la instancia por cada minuto.",
+        "value_on": "Activado: Bragnan ofrece llamar y pregunta antes de cada llamada",
+        "value_off": "Desactivado: Bragnan da el número y la persona llama"
       },
       "feature_recordings": {
         "name": "Notas de grabaciones",
@@ -14194,6 +14223,82 @@
     "off": "Un administrador desactivó el intérprete.",
     "ways": "Cómo funciona",
     "listening": "Espera hasta que termine lo que se está diciendo."
+  },
+  "talk": {
+    "title": "Hablar en tiempo real",
+    "hint": "Como por teléfono: habla, Bragnan responde de inmediato.",
+    "about": "Habla como lo harías por teléfono. Bragnan responde de inmediato y se detiene en cuanto vuelves a hablar.",
+    "off": "Un administrador no ha activado la opción de hablar en tiempo real.",
+    "none": "Ninguno de tus servicios puede hablar en tiempo real",
+    "noneHow": "Se necesita una clave de OpenAI o de Google Gemini, en Mi Bragnan, Modelos.",
+    "allMasked": "Los datos personales se eliminan de lo que reciben tus servicios, lo cual no se puede hacer con una voz. Desactívalo para uno de ellos en Mi Bragnan, Modelos, o añade otro.",
+    "openModels": "Abrir mis modelos",
+    "idle": "Listo cuando quieras",
+    "opening": "Conectando…",
+    "listening": "Estoy escuchando",
+    "speaking": "Estoy hablando: habla para interrumpirme",
+    "muted": "Tu micrófono está apagado",
+    "start": "Empezar a hablar",
+    "again": "Hablar de nuevo",
+    "end": "Finalizar",
+    "mute": "Apagar el micrófono",
+    "unmute": "Encender el micrófono",
+    "cost": "Esta conversación ha costado {cost} hasta ahora",
+    "failed": "La conversación no pudo continuar",
+    "lost": "Se perdió la conexión. Vuelve a empezar cuando quieras.",
+    "ended": {
+      "too_long": "La conversación alcanzó su tiempo máximo",
+      "quiet": "La conversación terminó: nadie estaba hablando",
+      "budget": "Se ha alcanzado un límite de gasto",
+      "elsewhere": "Otra conversación comenzó",
+      "service": "El servicio finalizó la conversación"
+    },
+    "endedHow": {
+      "too_long": "Una conversación dura como máximo {minutes} minutos. Puedes iniciar otra ahora.",
+      "quiet": "Un micrófono abierto cuesta dinero incluso cuando nadie habla. Vuelve a empezar cuando quieras.",
+      "budget": "Auméntalo en Mi Bragnan, Uso y presupuestos, o espera al próximo período.",
+      "elsewhere": "Solo puedes tener una conversación a la vez, en todos tus dispositivos.",
+      "service": "Vuelve a empezar en un momento. Si continúa, elige otro servicio en Mi Bragnan, Voz."
+    },
+    "waitsTitle": "Necesito tu acuerdo en la pantalla",
+    "written": "Lo que se dijo",
+    "asked": "Solicitud a Bragnan",
+    "state": {
+      "working": "Trabajando",
+      "waits": "Te espera",
+      "done": "Hecho",
+      "failed": "Fallido"
+    },
+    "show": {
+      "camera": "Mostrar mi cámara",
+      "stopCamera": "Detener la cámara",
+      "turn": "Otra cámara",
+      "screen": "Mostrar mi pantalla",
+      "stopScreen": "Dejar de mostrar mi pantalla",
+      "seen": "Lo que muestras",
+      "about": "El servicio que aloja la conversación recibe una imagen cuando esta cambia, como máximo una por segundo, y la factura. No se guarda nada.",
+      "denied": "Tu navegador no permite que Bragnan use la cámara. Permítelo en la configuración de esta página y luego inténtalo de nuevo.",
+      "unavailable": "No se pudo abrir la cámara o la pantalla. Es posible que otro programa la esté usando."
+    },
+    "kept": "Tu voz va al servicio que mantiene la conversación, y su uso se paga. Lo que se dice no se guarda; lo que le pides a Bragnan que encuentre o haga está en tus solicitudes. Una conversación dura como máximo {minutes} minutos.",
+    "choose": "Elegir la voz",
+    "settings": {
+      "title": "Hablar en tiempo real",
+      "intro": "Un modelo que oye y habla mantiene la conversación, y le da a Bragnan lo que hay que encontrar o hacer.",
+      "service": "Servicio",
+      "model": "Modelo",
+      "voice": "Voz",
+      "usual": "Lo habitual",
+      "open": "Hablar ahora",
+      "paid": "El servicio factura lo que se dice y se escucha. Tus límites de gasto lo contabilizan, y la conversación muestra lo que cuesta cuando se conoce.",
+      "pickService": "Elige un servicio primero: cada uno tiene sus propios modelos y voces."
+    },
+    "stateInfo": {
+      "working": "Bragnan trabaja en ello mientras tú sigues hablando.",
+      "waits": "Bragnan necesita tu respuesta antes de continuar.",
+      "done": "Está hecho, y lo que se encontró se le dio a la conversación.",
+      "failed": "No se pudo hacer. Abrir la solicitud para ver por qué."
+    }
   },
   "message": {
     "options": "Opciones para este mensaje",

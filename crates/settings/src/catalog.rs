@@ -907,6 +907,15 @@ pub const UNITS: &[Unit] = &[
         "feature_interpreter",
         &[switch("BRAGNAN_FEATURE_INTERPRETER", "on")],
     ),
+    feature("feature_live_talk", &[switch("BRAGNAN_FEATURE_LIVE_TALK", "off")]),
+    feature(
+        "feature_talk_sight",
+        &[switch("BRAGNAN_FEATURE_TALK_SIGHT", "off")],
+    ),
+    feature(
+        "feature_phone_calls",
+        &[switch("BRAGNAN_FEATURE_PHONE_CALLS", "off")],
+    ),
     feature(
         "feature_recordings",
         &[switch("BRAGNAN_FEATURE_RECORDINGS", "on")],

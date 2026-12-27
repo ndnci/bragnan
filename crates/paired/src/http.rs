@@ -178,6 +178,22 @@ impl Client {
         self.call(Method::POST, path, Some(body)).await
     }
 
+    /// Gives bytes of a `kind`, such as `audio/wav`, for an answer in JSON.
+    pub async fn give(&mut self, path: &str, kind: &str, bytes: Vec<u8>) -> Result<Value> {
+        let answer = self
+            .request(Method::POST, path)
+            .await?
+            .header(reqwest::header::CONTENT_TYPE, kind)
+            .body(bytes)
+            .timeout(Duration::from_secs(120))
+            .send()
+            .await
+            .with_context(|| format!("{} does not answer", self.session.url))?;
+        self.gone = answer.status() == StatusCode::UNAUTHORIZED;
+        let answer = whole(self.checked(answer).await?, LONG).await?;
+        serde_json::from_slice(&answer).context("the server's answer cannot be read")
+    }
+
     pub async fn put(&mut self, path: &str, body: &Value) -> Result<Value> {
         self.call(Method::PUT, path, Some(body)).await
     }

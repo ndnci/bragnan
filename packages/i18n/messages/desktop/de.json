@@ -41,6 +41,12 @@
     "shortcutOff": "Keine",
     "shortcutTaken": "Ein anderes Programm verwendet diese Tasten bereits. Wähle andere.",
     "shortcutMissing": "Dein System erlaubt keine Tastenkombinationen für Programme. In den eigenen Einstellungen kann eine für Bragnan vergeben werden.",
+    "dictation": "Tastenkürzel zum Diktieren in jedem Programm",
+    "dictationHelp": "Halte die Tasten gedrückt und sprich, oder drücke sie einmal zum Starten und einmal zum Beenden. Das Gesagte wird an der Cursorposition geschrieben. Der in Mein Bragnan, Sprache, gewählte Sprachdienst schreibt es.",
+    "dictationCopies": "Halte die Tasten gedrückt und sprich, oder drücke sie einmal zum Starten und einmal zum Beenden. Dieses System erlaubt es einer App nicht, in eine andere zu schreiben: Das Gesagte wird angezeigt, mit einer Schaltfläche zum Kopieren. Der in Mein Bragnan, Sprache, gewählte Sprachdienst schreibt es.",
+    "ask": "Tastenkürzel zum Fragen nach dem Ausgewählten",
+    "askHelp": "Wähle einen Text in einem beliebigen Programm aus, drücke dann die Tasten: Dein Bragnan öffnet sich mit dem Text im Nachrichtenfeld. Es wird nichts gesendet, bevor du auf Senden drückst.",
+    "askMissing": "Dieses System erlaubt es einer App nicht, das in einer anderen App Ausgewählte zu lesen. Kopiere den Text und füge ihn in das Nachrichtenfeld ein.",
     "version": "Version {version}",
     "newer": "Version {version} dieser App ist verfügbar.",
     "updateNow": "Jetzt aktualisieren",
@@ -247,5 +253,26 @@
     "using": "Bragnan verwendet deine Maus und Tastatur",
     "keys": "{host} · {keys} stoppt es ebenfalls",
     "stop": "Stopp"
+  },
+  "dictation": {
+    "opens": "Mikrofon wird geöffnet…",
+    "listens": "Sprich jetzt",
+    "writes": "Schreibe, was du gesagt hast…",
+    "to": "Geschrieben von {host}",
+    "done": "Schreiben",
+    "cancel": "Abbrechen",
+    "close": "Schließen",
+    "copy": "Kopieren",
+    "copied": "Kopiert. Füge es dort ein, wo du es möchtest.",
+    "words": "Was du gesagt hast",
+    "settings": "Wähle einen Sprachdienst",
+    "troubles": {
+      "denied": "Dein System erlaubt Bragnan nicht, das Mikrofon zu verwenden. Erlaube es in den Einstellungen und versuche es erneut.",
+      "no_microphone": "Das Mikrofon konnte nicht geöffnet werden. Möglicherweise wird es von einem anderen Programm verwendet.",
+      "nothing": "Es wurde nichts gehört.",
+      "no_voice": "Deine Spracheinstellungen überlassen die Diktierfunktion einem Browser. Wähle einen Dienst, der schreibt, was du sagst.",
+      "refused": "Dein Bragnan hat die Aufnahme nicht akzeptiert. Versuche es erneut.",
+      "unreachable": "Dein Bragnan antwortet nicht. Überprüfe deine Verbindung und versuche es erneut."
+    }
   }
 }

@@ -9,10 +9,11 @@ use tauri::{AppHandle, Manager as _, Url};
 use tauri_plugin_autostart::ManagerExt as _;
 use tauri_plugin_opener::OpenerExt as _;
 
-use crate::desk::{Asked, DESKTOP, Desk, Options, SHORTCUTS, ShortcutState, held, host};
+use crate::desk::{Asked, DESKTOP, Desk, Options, ShortcutState, held, host};
 use crate::leave::{self, Way};
+use crate::shortcut::What;
 use crate::texts::TEXTS;
-use crate::{notes, shortcut, tray, window};
+use crate::{notes, shortcut, tray, typing, window};
 
 /// A code of `errors` in the page's texts.
 pub type Trouble = &'static str;
@@ -53,8 +54,17 @@ pub struct Look {
     closed: Option<String>,
     options: Options,
     autostart: bool,
-    shortcuts: [&'static str; SHORTCUTS.len()],
-    shortcut: ShortcutState,
+    /// To talk, to dictate and to ask about what is selected.
+    keys: [Keys; 3],
+    /// Whether this system lets the app type in another program, and read what is selected there.
+    types: bool,
+}
+
+#[derive(Serialize)]
+struct Keys {
+    /// Those that can be chosen.
+    all: &'static [&'static str],
+    state: ShortcutState,
 }
 
 #[derive(Serialize)]
@@ -109,8 +119,14 @@ pub fn look(app: AppHandle) -> Look {
         closed: held(&desk.closed).clone(),
         options: desk.options(),
         autostart: app.autolaunch().is_enabled().unwrap_or(false),
-        shortcuts: SHORTCUTS,
-        shortcut: *held(&desk.shortcut),
+        keys: {
+            let states = *held(&desk.shortcuts);
+            What::ALL.map(|what| Keys {
+                all: what.keys(),
+                state: states[what as usize],
+            })
+        },
+        types: typing::possible(),
     }
 }
 
@@ -287,12 +303,21 @@ pub fn set_option(app: AppHandle, name: String, value: Value) -> Result<(), Trou
         ("keep", Some(on)) => desk.change(|o| o.keep = on),
         ("autostart", Some(true)) => app.autolaunch().enable().map_err(Into::into),
         ("autostart", Some(false)) => app.autolaunch().disable().map_err(Into::into),
-        ("shortcut", _) => {
+        ("shortcut" | "dictation" | "ask", _) => {
+            let what = match name.as_str() {
+                "shortcut" => What::Talk,
+                "dictation" => What::Dictate,
+                _ => What::Ask,
+            };
             let keys = value
                 .as_str()
-                .filter(|k| SHORTCUTS.contains(k))
+                .filter(|k| what.keys().contains(k))
                 .map(str::to_owned);
-            let done = desk.change(|o| o.shortcut = keys);
+            let done = desk.change(|o| match what {
+                What::Talk => o.shortcut = keys,
+                What::Dictate => o.dictation = keys,
+                What::Ask => o.ask = keys,
+            });
             shortcut::apply(&app);
             done
         }
