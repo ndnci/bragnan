@@ -51,6 +51,7 @@ impl Instance {
             "DATABASE_URL" => Some("postgres://unused".into()),
             "BRAGNAN_STORAGE_DIR" => Some(storage.to_string_lossy().into_owned()),
             "BRAGNAN_API_PRIVATE" => Some(private.clone()),
+            "BRAGNAN_FEATURE_PUBLIC_APPS" => Some("on".into()),
             _ => None,
         })
         .expect("config");
@@ -661,4 +662,125 @@ async fn an_answer_that_does_nothing_is_not_an_app() {
         .await;
     let (_, v) = make(run, json!({})).await;
     assert_eq!(v["fields"][0]["code"], "api_gone", "{v}");
+}
+
+/// The page of an app on the web (ADR-0202): a copy that sends nothing, whose values are shown only when its person
+/// says so, and read once for everybody.
+#[tokio::test]
+async fn an_app_on_the_web_shows_a_copy_that_sends_nothing() {
+    let i = Instance::new().await;
+    i.allow_changes().await;
+    let run = i.answered("table", &table()).await;
+    sqlx::query("UPDATE messages SET content = content || $2 WHERE run_id = $1 AND role = 'agent'")
+        .bind(run)
+        .bind(format!("\n```view:form\n{}\n```\n", form()))
+        .execute(i.db.system())
+        .await
+        .unwrap();
+    let (_, d) = i.ask("POST", &format!("/runs/{run}/app"), json!({})).await;
+    let install = format!("/apps/drafts/{}/install", d["id"].as_str().unwrap());
+    let accepted = json!({ "accepted_permissions": d["permissions"] });
+    let (s, v) = i.ask("POST", &install, accepted).await;
+    assert_eq!(s, StatusCode::NO_CONTENT, "{v}");
+    let before = i.api.calls().len();
+
+    let public = "/apps/app.mine.my-notes/public";
+    let (s, made) = i.ask("PUT", public, json!({})).await;
+    assert_eq!(s, StatusCode::OK, "{made}");
+    let url = made["url"].as_str().unwrap();
+    let slug = url.strip_prefix("http://localhost:3000/p/").unwrap().to_owned();
+    assert!(slug.starts_with("my-notes-"), "{slug}");
+    // A visitor has neither a session nor a token.
+    let visit = async |more: Value| {
+        let mut asked = json!({ "slug": slug });
+        for (k, v) in more.as_object().unwrap() {
+            asked[k] = v.clone();
+        }
+        let req = Request::post("/api/v1/shared/app")
+            .header(header::CONTENT_TYPE, "application/json")
+            .body(Body::from(asked.to_string()))
+            .unwrap();
+        let res = i.app.clone().oneshot(req).await.unwrap();
+        let status = res.status();
+        let bytes = res.into_body().collect().await.unwrap().to_bytes();
+        (
+            status,
+            serde_json::from_slice::<Value>(&bytes).unwrap_or(Value::Null),
+        )
+    };
+    let (s, v) = visit(json!({})).await;
+    assert_eq!((s, &v["locked"]), (StatusCode::OK, &json!(false)), "{v}");
+    let text = v["page"]["markdown"].as_str().unwrap();
+    assert!(text.contains("view:form") && text.contains("Add it"), "{text}");
+    for hidden in ["/notes", "\"notes\"", "buy milk", "view:table"] {
+        assert!(!text.contains(hidden), "{hidden}: {text}");
+    }
+    assert_eq!(i.api.calls().len(), before, "nothing was read for a visitor");
+
+    // With its values: read once for everybody, whatever the view says it keeps.
+    let (s, again) = i.ask("PUT", public, json!({ "live": true })).await;
+    assert_eq!((s, &again["url"]), (StatusCode::OK, &made["url"]), "{again}");
+    for (later, calls) in [(0, 1), (100, 1), (400, 2)] {
+        i.later(later).await;
+        let (_, v) = visit(json!({})).await;
+        let page = &v["page"];
+        assert!(page["markdown"].as_str().unwrap().contains("buy milk"), "{v}");
+        assert!(page["read_at"].is_string(), "{v}");
+        assert_eq!(i.api.calls().len(), before + calls, "after {later} seconds");
+    }
+
+    // Behind a password, it says nothing before it; the pass opens it again until the password changes.
+    let (_, v) = i.ask("PUT", public, json!({ "locked": true })).await;
+    assert_eq!(v["fields"][0]["code"], "required", "{v}");
+    let (_, v) = i
+        .ask("PUT", public, json!({ "locked": true, "password": "short" }))
+        .await;
+    assert_eq!(v["fields"][0]["code"], "too_short", "{v}");
+    let (s, v) = i
+        .ask(
+            "PUT",
+            public,
+            json!({ "locked": true, "password": "open sesame" }),
+        )
+        .await;
+    assert_eq!((s, &v["locked"]), (StatusCode::OK, &json!(true)), "{v}");
+    let (s, v) = visit(json!({})).await;
+    assert_eq!((s, v), (StatusCode::OK, json!({ "locked": true, "page": null })));
+    let (s, v) = visit(json!({ "password": "open barley" })).await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY, "{v}");
+    let (_, v) = visit(json!({ "password": "open sesame" })).await;
+    let pass = v["page"]["pass"].clone();
+    assert!(pass.is_string(), "{v}");
+    let (_, v) = visit(json!({ "pass": pass })).await;
+    assert_eq!(v["locked"], false, "{v}");
+    // Kept when nothing is said of it, changed when another is given.
+    i.ask("PUT", public, json!({ "locked": true, "live": true }))
+        .await;
+    assert_eq!(visit(json!({ "pass": pass })).await.1["locked"], false);
+    i.ask(
+        "PUT",
+        public,
+        json!({ "locked": true, "password": "another one" }),
+    )
+    .await;
+    assert_eq!(visit(json!({ "pass": pass })).await.1["locked"], true);
+
+    let (_, mine) = i.ask("GET", "/me/public-apps", Value::Null).await;
+    assert_eq!(mine.as_array().map(Vec::len), Some(1), "{mine}");
+    assert_eq!(mine[0]["opened"], 7, "{mine}");
+    assert!(!mine.to_string().contains("argon2"), "{mine}");
+
+    // An app turned off is closed to visitors too; taken off, the address opens nothing.
+    i.ask("PUT", public, json!({})).await;
+    i.ask("PATCH", "/apps/app.mine.my-notes", json!({ "enabled": false }))
+        .await;
+    assert_eq!(visit(json!({})).await.0, StatusCode::NOT_FOUND);
+    i.ask("PATCH", "/apps/app.mine.my-notes", json!({ "enabled": true }))
+        .await;
+    assert_eq!(visit(json!({})).await.0, StatusCode::OK);
+    let (s, _) = i.ask("DELETE", public, Value::Null).await;
+    assert_eq!(s, StatusCode::NO_CONTENT);
+    assert_eq!(visit(json!({})).await.0, StatusCode::NOT_FOUND);
+    let (s, _) = i.ask("DELETE", public, Value::Null).await;
+    assert_eq!(s, StatusCode::NOT_FOUND);
 }

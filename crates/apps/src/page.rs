@@ -227,6 +227,7 @@ pub(crate) async fn keep_own(tx: &mut Tx, scope: Scope, app_id: &str, page: &Pag
 #[derive(Debug, Clone)]
 pub struct Installed {
     pub checksum: String,
+    pub name: Localized,
     pub markdown: String,
     pub connections: Vec<(Connection, Option<Uuid>)>,
 }
@@ -247,7 +248,7 @@ fn text_of(pkg: &Package, entry: &str) -> Option<String> {
 /// The page of an app the person installed and left on.
 pub async fn installed(db: &Db, scope: Scope, app_id: &str) -> Result<Installed, Error> {
     let mut tx = db.scoped(scope).await?;
-    let (checksum, page) = page_of(&mut tx, app_id).await?;
+    let (checksum, name, page) = page_of(&mut tx, app_id).await?;
     let chosen: Vec<(String, Uuid)> =
         sqlx::query_as("SELECT name, connection_id FROM app_connections WHERE app_id = $1")
             .bind(app_id)
@@ -267,6 +268,7 @@ pub async fn installed(db: &Db, scope: Scope, app_id: &str) -> Result<Installed,
         .collect();
     Ok(Installed {
         checksum,
+        name,
         markdown,
         connections,
     })
@@ -281,7 +283,7 @@ pub async fn chosen(tx: &mut Tx) -> Result<BTreeSet<(String, String)>, Error> {
     Ok(all.into_iter().collect())
 }
 
-async fn page_of(tx: &mut Tx, app_id: &str) -> Result<(String, Page), Error> {
+async fn page_of(tx: &mut Tx, app_id: &str) -> Result<(String, Localized, Page), Error> {
     let install = catalog::installs(tx)
         .await?
         .into_iter()
@@ -292,7 +294,7 @@ async fn page_of(tx: &mut Tx, app_id: &str) -> Result<(String, Page), Error> {
         return Err(Error::new(ErrorKind::Forbidden, "This app is turned off."));
     }
     let page = package.manifest.page.ok_or_else(Error::not_found)?;
-    Ok((install.checksum, page))
+    Ok((install.checksum, package.manifest.name, page))
 }
 
 /// Chooses which connection of the person an API of the page uses, or none any more.
@@ -304,7 +306,7 @@ pub async fn choose(
     connection: Option<Uuid>,
 ) -> Result<(), Error> {
     let mut tx = db.scoped(scope).await?;
-    let (_, page) = page_of(&mut tx, app_id).await?;
+    let (_, _, page) = page_of(&mut tx, app_id).await?;
     if !page.connections.iter().any(|c| c.name == name) {
         return Err(Error::not_found());
     }

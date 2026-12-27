@@ -1,5 +1,5 @@
-/** What can be done with a message of one's own: read all of it, copy it, make its request urgent while it works, or
- *  delete it with its answer. */
+/** What can be done with a message of one's own: read all of it, copy it, change it, make its request urgent while it
+ *  works, or delete it with its answer. */
 import { useRef } from "react";
 import { Alert, Pressable, StyleSheet, View } from "react-native";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -90,6 +90,8 @@ export function MessageMenu({
   busy,
   onWhole,
   onCopy,
+  onEdit,
+  onCompare,
   onDeleted,
   onClose,
 }: {
@@ -100,6 +102,10 @@ export function MessageMenu({
   /** Shows all of it, when the message has only its start. */
   onWhole?: () => void;
   onCopy: () => void;
+  /** Asks it again in other words, where the conversation is; not there where it is turned off. */
+  onEdit?: () => void;
+  /** Asks it to other models too, where the conversation is; not there where it is turned off. */
+  onCompare?: () => void;
   onDeleted?: () => void;
   onClose: () => void;
 }) {
@@ -114,6 +120,28 @@ export function MessageMenu({
   const actions: Action[] = [
     ...(onWhole ? [{ id: "whole", label: t("whole"), icon: "file" as const, run: onWhole }] : []),
     { id: "copy", label: tr("asked"), icon: "copy", run: onCopy },
+    ...(onEdit
+      ? [
+          {
+            id: "edit",
+            label: t("edit"),
+            icon: "pencil" as const,
+            off: busy ? t("editWorking") : undefined,
+            run: onEdit,
+          },
+        ]
+      : []),
+    ...(onCompare
+      ? [
+          {
+            id: "compare",
+            label: t("compare.menu"),
+            icon: "columns" as const,
+            off: busy ? t("compare.working") : undefined,
+            run: onCompare,
+          },
+        ]
+      : []),
     ...urgent,
     {
       id: "delete",

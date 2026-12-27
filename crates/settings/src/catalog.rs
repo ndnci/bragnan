@@ -848,6 +848,10 @@ pub const UNITS: &[Unit] = &[
         &[switch("BRAGNAN_FEATURE_ANSWER_LINKS", "on")],
     ),
     feature(
+        "feature_public_apps",
+        &[switch("BRAGNAN_FEATURE_PUBLIC_APPS", "off")],
+    ),
+    feature(
         "feature_morning_brief",
         &[switch("BRAGNAN_FEATURE_MORNING_BRIEF", "on")],
     ),
@@ -864,6 +868,14 @@ pub const UNITS: &[Unit] = &[
         &[switch("BRAGNAN_FEATURE_MEMORY_TIDY", "on")],
     ),
     feature("feature_contacts", &[switch("BRAGNAN_FEATURE_CONTACTS", "on")]),
+    feature(
+        "feature_edit_messages",
+        &[switch("BRAGNAN_FEATURE_EDIT_MESSAGES", "on")],
+    ),
+    feature(
+        "feature_compare_models",
+        &[switch("BRAGNAN_FEATURE_COMPARE_MODELS", "on")],
+    ),
     feature(
         "feature_office_files",
         &[switch("BRAGNAN_FEATURE_OFFICE_FILES", "on")],
@@ -889,6 +901,10 @@ pub const UNITS: &[Unit] = &[
     feature(
         "feature_mcp_screens",
         &[switch("BRAGNAN_FEATURE_MCP_SCREENS", "on")],
+    ),
+    feature(
+        "feature_interpreter",
+        &[switch("BRAGNAN_FEATURE_INTERPRETER", "on")],
     ),
     feature(
         "feature_recordings",

@@ -413,8 +413,14 @@ pub async fn speak_local(
     s: &Settings,
     text: &str,
     language: Option<&str>,
+    only_language: bool,
 ) -> Result<Vec<u8>, Error> {
     let status = service.status().await?;
+    if let Some(l) = language.filter(|_| only_language) {
+        let voice = crate::voice_local::voice_of(&status, s.voice.as_deref(), l)
+            .ok_or_else(|| Error::field("language", "no_voice_speaks"))?;
+        return service.speak(&voice, text, s.rate).await;
+    }
     let voice = crate::voice_local::pick_voice(&status, s.voice.as_deref(), language).ok_or_else(|| {
         Error::new(
             ErrorKind::Unavailable,

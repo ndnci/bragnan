@@ -226,6 +226,7 @@ const OPEN: &[&str] = &[
     "GET /setup/status",
     "GET /share/{token}",
     "POST /shared/answer",
+    "POST /shared/app",
 ];
 /// Refuses a wrong signature as it would refuse a stranger.
 const SIGNED: &str = "POST /hooks/{id}";

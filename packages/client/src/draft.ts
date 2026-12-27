@@ -29,6 +29,16 @@ export interface DraftItem<F extends FileLike = File> {
   pasted: boolean;
   /** The contents of a pasted text, to put them back in the message. */
   text?: string;
+  /** Its id in Files: it was sent with the message that is being changed, and is not sent twice. */
+  sent?: string;
+}
+
+/** A file of a message already sent. */
+export interface SentFile {
+  id: string;
+  name: string;
+  mime: string;
+  size: number;
 }
 
 export interface Draft<F extends FileLike = File> {
@@ -113,6 +123,19 @@ export function addFiles<F extends FileLike>(
   }
   return next;
 }
+
+/** The files of a message that is being changed: they are in Files, only what they are is known here. */
+export function sentDraft<F extends FileLike>(
+  files: readonly SentFile[],
+  make: (file: SentFile) => F,
+): Draft<F> {
+  const items = files.map((f, key) => ({ key, label: f.name, file: make(f), pasted: false, sent: f.id }));
+  return { items, keys: items.length, texts: 0, images: 0 };
+}
+
+/** Whether these are the files of the message as it was sent, no more and no less. */
+export const sameFiles = (items: readonly DraftItem<FileLike>[], files: readonly SentFile[]): boolean =>
+  items.length === files.length && items.every((item, i) => item.sent === files[i]?.id);
 
 /** Keeps a long pasted text aside, as a text file. */
 export function addText<F extends FileLike>(

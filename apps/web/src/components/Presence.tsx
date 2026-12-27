@@ -77,6 +77,7 @@ import { sphereTargets, stateColors } from "@bragnan/presence/states";
 import { Universe } from "./universe/Universe";
 import "./layouts/home.css";
 
+const Interpreter = dynamic(() => import("./interpreter/Interpreter"));
 // Loaded on a first visit, or when reopened from Settings.
 const Onboarding = dynamic(() => import("./Onboarding"));
 
@@ -109,6 +110,7 @@ export function Presence({ opening }: { opening?: string }) {
   const setInboxOpen = useUi((s) => s.setInboxOpen);
   const setOnboardingOpen = useUi((s) => s.setOnboardingOpen);
   const onboardingOpen = useUi((s) => s.onboardingOpen);
+  const interpreting = useUi((s) => s.route.panel === null && !!s.route.interpreter);
   const offered = useRef(false);
   const inboxCount = useInboxCount();
   const waiting = (inboxCount.data?.pending_approvals ?? 0) + (inboxCount.data?.pending_proposals ?? 0);
@@ -251,19 +253,20 @@ export function Presence({ opening }: { opening?: string }) {
     newTopic: boolean,
     /** Deep research, a budget and a time of its own (ADR-0098). */
     options: RequestOptions = NO_OPTIONS,
-    /** Files already in Files: those of a request asked again. */
-    again: { ids: string[]; names: string[] } = { ids: [], names: [] },
+    /** Files already in Files: those of a request asked again. `edits`: the message it is asked instead of. */
+    again: { ids: string[]; names: string[]; edits?: string } = { ids: [], names: [] },
     /** The first conversation: the assistant gets to know the person. */
     introduction = false,
   ): Promise<boolean> => {
     signalUniverse({ type: "sent" });
     const attachments = [...again.ids];
-    if (files.length > 0) {
+    if (files.some((f) => !f.sent)) {
       setUploading(0);
       try {
-        for (const [i, { file, name }] of files.entries()) {
-          const f = await uploadFile(file, { name }, (p) => setUploading((i + p) / files.length));
-          attachments.push(f.id);
+        for (const [i, { file, name, sent }] of files.entries()) {
+          const id =
+            sent ?? (await uploadFile(file, { name }, (p) => setUploading((i + p) / files.length))).id;
+          attachments.push(id);
         }
       } catch (e) {
         fail(e);
@@ -271,13 +274,13 @@ export function Presence({ opening }: { opening?: string }) {
       } finally {
         setUploading(null);
       }
-    }
+    } else attachments.push(...files.flatMap((f) => f.sent ?? []));
     let sent: (ok: boolean) => void = () => undefined;
     const left = new Promise<boolean>((resolve) => (sent = resolve));
     // A model chosen for this message only goes with it (ADR-0076); the open space's setting applies.
     const next = useUi.getState().nextModel;
     // Private: a conversation of its own, unless the one on screen is private in the same way already.
-    const apart = newTopic || (options.private !== null && options.private !== run?.private);
+    const apart = !!again.edits || newTopic || (options.private !== null && options.private !== run?.private);
     startRun.mutate(
       {
         text,
@@ -295,6 +298,8 @@ export function Presence({ opening }: { opening?: string }) {
         budget_micros: options.budgetMicros ?? undefined,
         time_limit_min: options.minutes ?? undefined,
         introduction: introduction || undefined,
+        // The composer showed all that went with the message: what was taken away stays away.
+        ...(again.edits && { edits: again.edits, as_sent: true }),
       },
       {
         onSuccess: (created) => {
@@ -306,13 +311,16 @@ export function Presence({ opening }: { opening?: string }) {
             conversationId: created.run.conversation_id,
             private: created.run.private as Private | null | undefined,
             fresh: true,
+            edits: again.edits,
           });
           setRunning(true);
           if (created.run.private) void qc.invalidateQueries({ queryKey: ["runs", "private"] });
           sent(true);
         },
         onError: (e) => {
-          fail(e);
+          if (again.edits && e instanceof ApiError && e.code === "conflict")
+            notify.warn(t("message.notYours"));
+          else fail(e);
           // A refused choice: what the server says now replaces what the composer showed.
           if (e instanceof ApiError && e.fields.some((f) => f.field === "model" || f.field === "kept_model"))
             void qc.invalidateQueries({ queryKey: modelChoiceKeys.all });
@@ -741,7 +749,9 @@ export function Presence({ opening }: { opening?: string }) {
         locale={locale}
         attachments
         uploading={uploading}
-        onSend={send}
+        onSend={(text, files, newTopic, options, edits) =>
+          send(text, files, newTopic, options, edits ? { ids: [], names: [], edits } : undefined)
+        }
         onOpenRecent={(r) => {
           holdTopic(null);
           setRun({ id: r.run_id, question: r.question, conversationId: r.conversation_id });
@@ -782,6 +792,7 @@ export function Presence({ opening }: { opening?: string }) {
       <WakeWatcher />
       <PointerLight color={stateColor} />
       <PanelHost />
+      {interpreting && <Interpreter />}
       <ServerState />
       <LateWork />
       {onboardingOpen && <Onboarding />}

@@ -43,6 +43,7 @@ The computer then has a session of its own. You see it in **Devices**, where you
 |---|---|
 | `/new` | start a new topic with the next message |
 | `/topic The trip` | talk about this topic |
+| `/edit A trip to Porto` | ask your last message again in other words; `/back` returns to the version before |
 | `/attach report.pdf` | send a file with the next message |
 | `/model <name>` | choose the model of the next messages |
 | `/start` | you do not know where to begin: your assistant gets to know you in a few questions |
@@ -88,6 +89,8 @@ see [your computer](computers.md#without-a-window).
 | `bragnan requests search` | those with all these words; `requests find` lets your assistant look, from what you remember |
 | `bragnan requests delete <id>` | deletes one for good, with its answer; asks first, unless `--yes` |
 | `bragnan requests helpers` | the helpers of a request and what each does; `--stop 3` stops the third alone |
+| `bragnan requests compare` | the same message answered by other models: `--model <name>`, up to three times, then `--keep 2` to go on with one |
+| `bragnan interpret --to polish` | says in another language what you type, a line at a time, or the words you give it; `--from` when it is not your language |
 | `bragnan requests share` | a link that shows a copy of an answer to anyone who has it; `--whole`, `--days 30`; `requests links --stop` ends one |
 | `bragnan private` | your private conversations that are still there; `--delete <id>`, `--delete-all` |
 | `bragnan brief` | your morning brief; `brief set --time 07:30 --days mo,fr --reads calendar,tasks --words "the weather in Lyon"`, `off`, `on`, `now`, `remove` |
@@ -102,6 +105,7 @@ see [your computer](computers.md#without-a-window).
 | `bragnan automations` | your [automations](../operations/automations.md); `automations show "Weekly review"`, `pause`, `resume`, `run`; `approve` shows what waits for you, a change Bragnan proposes or a program, and approves it (`--always` for the next versions too, `automations always "Weekly review" off` to be asked again), `decline`; `automations ask "Weekly review" on Tuesdays rather` asks Bragnan to change it, and without words to repair it |
 | `bragnan tables` | your tables; `tables show applications --view "To follow up"`, `tables add applications company=Acme state=Waiting`, `tables set`, `tables import prospects.csv`, `tables export` |
 | `bragnan tasks` | your tasks; `tasks add`, `start`, `done`, `reopen`; `tasks leave <task>` leaves one to Bragnan (`--on-its-day`: on the day it is due), `tasks stop <task>` stops it |
+| `bragnan apps` | your apps; `apps web` lists those on the web, `apps web <app>` puts one there (`--live on`, `--password`, `--stop`) |
 | `bragnan goals` | the [goals](goals.md) Bragnan keeps at; `goals add <goal> --when <how it is known> --turns 8`, `show`, `pause`, `resume`, `turns <goal> <number>`, `stop`, `remove` |
 | `bragnan settings` | your settings; `settings set language fr`; `settings layouts` draws the arrangements of the home screen, `--phone` those of a phone, `--ask "like a messenger"` lets your assistant say which ones suit you |
 | `bragnan admin settings` | the settings of the instance, for its administrators; `admin set`, `admin reset` |

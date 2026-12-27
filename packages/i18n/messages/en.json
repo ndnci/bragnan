@@ -1824,7 +1824,9 @@
       "too_many_rows": "This sheet has more rows than a table can hold ({$tableRows}).",
       "feature_off": "This is turned off here. An administrator can turn it on in Administration, Features.",
       "someone_else": "This task belongs to someone else.",
-      "asks_too_much": "This service asks for something that Bragnan does not give."
+      "asks_too_much": "This service asks for something that Bragnan does not give.",
+      "no_voice_speaks": "No voice of this server speaks this language: show the text instead.",
+      "same_language": "Choose two different languages."
     },
     "payload_too_large": "This is larger than allowed.",
     "demo": "Not part of the demo: on your own Bragnan, this works."
@@ -6102,6 +6104,17 @@
     "when": "Shared on {created}. The link works until {expires}.",
     "note": "This is a copy of an answer written by an AI assistant. Check what matters before you rely on it."
   },
+  "publicApp": {
+    "title": "A page made with Bragnan",
+    "gone": "There is nothing at this address: the page was taken off the web, or the address is not complete.",
+    "lockedTitle": "This page has a password",
+    "lockedIntro": "The person who gave you the address can give it to you.",
+    "password": "Password",
+    "open": "Open the page",
+    "read": "Values read on {at}.",
+    "updated": "Page of {at}.",
+    "note": "It was put on the web by a person who uses Bragnan. Never write a password of yours in it."
+  },
   "sso": {
     "title": "Sign in with {name}",
     "intro": "Link your {name} account to sign in without your password. Your password and two-step sign-in keep working.",
@@ -6975,6 +6988,36 @@
         "waiting": "“{connection}” is waiting for your approval.",
         "read_only": "“{connection}” may be read, not changed: the buttons of this app cannot send anything."
       }
+    },
+    "public": {
+      "put": "Put on the web",
+      "there": "On the web",
+      "title": "{name} on the web",
+      "intro": "The page of the app gets an address. Anyone who has it opens the page, without an account.",
+      "copy": "Visitors see the page as it is today. When you change the app, you choose when they see the new one.",
+      "sends": "Its buttons that send something are off for visitors.",
+      "stop": "You can take it off the web at any time, here or in My Bragnan, Devices.",
+      "address": "Address of the page",
+      "qr": "QR code of the address",
+      "facts": "On the web since {since} · opened {opened, plural, one {# time} other {# times}}",
+      "see": "See it as a visitor",
+      "outdated": "Visitors see an older version",
+      "outdatedBody": "You changed the app since. Its page on the web is still the one of {day}.",
+      "live": "Show what it reads from your services",
+      "liveHint": "Visitors see the values that the page reads through your connections, read again every few minutes at most. Off, they are left out.",
+      "locked": "Ask for a password",
+      "lockedHint": "Give it to your visitors with the address.",
+      "password": "Password",
+      "passwordHint": "6 characters at least. Do not use one of your own.",
+      "newPassword": "New password",
+      "newPasswordHint": "Leave it empty to keep the one it has.",
+      "same": "Nothing has changed.",
+      "needsPassword": "Write a password first.",
+      "update": "Show the new version",
+      "remove": "Take off the web",
+      "mine": "My apps on the web",
+      "mineIntro": "Anyone who has the address of one of these pages can open it. Take off those you no longer need.",
+      "withPassword": "with a password"
     }
   },
   "skills": {
@@ -12749,6 +12792,12 @@
         "value_on": "On: such a link has a “Play here” button",
         "value_off": "Off: such a link stays a link"
       },
+      "feature_public_apps": {
+        "name": "Putting an app on the web",
+        "about": "An app made from an answer gets an address that anyone can open without an account, behind a password if its owner wants one. Visitors see a copy of its page: nothing they do sends anything. What the page reads from its owner’s own services is shown only if they say so. It needs a role that may share by link.",
+        "value_on": "On: people whose role allows it can put their apps on the web",
+        "value_off": "Off: no app is put on the web, and the addresses given already open nothing"
+      },
       "feature_read_scans": {
         "name": "Reading scans and photos",
         "about": "Scanned pages and photos of text have no text in the file: a model that sees pictures writes down what they say, page by page. It is a model each person already has, on this server or at a provider, and it counts in their spending limits.",
@@ -12773,11 +12822,29 @@
         "value_on": "On: people may connect their address books",
         "value_off": "Off: no address book is read, nor given to the assistant"
       },
+      "feature_edit_messages": {
+        "name": "Changing a message",
+        "about": "People change a message they sent, and Bragnan answers it again from there. The first version of the conversation stays, and arrows under the message go from one to the other. Turned off, no message can be changed any more; the versions already there can still be read.",
+        "value_on": "On: people change the messages they sent",
+        "value_off": "Off: a message stays as it was sent"
+      },
+      "feature_compare_models": {
+        "name": "Comparing models",
+        "about": "From a message they sent, people ask the same thing to up to {$comparedModels} other models, among those they may choose, and see the answers side by side with their cost and their time. These answers only read and search. The conversation goes on from the one they keep. Each answer is paid like a message.",
+        "value_on": "On: people compare the models they may choose",
+        "value_off": "Off: one model answers a message"
+      },
       "feature_office_files": {
         "name": "Word, Excel and PowerPoint files",
         "about": "Bragnan writes Word documents, Excel workbooks and PowerPoint presentations in the Files of the person who asks, on this server and without the sandbox. Turned off, those already written stay, and are still shown in Files.",
         "value_on": "On: people can ask for them",
         "value_off": "Off: Bragnan writes text files only"
+      },
+      "feature_interpreter": {
+        "name": "Interpreter",
+        "about": "Two people who speak two languages talk with one computer or one phone: each speaks on their side, and Bragnan writes it and says it aloud in the language of the other. These conversations are private: nothing of them is remembered. What is said counts like messages.",
+        "value_on": "On: people open the interpreter beside the message field",
+        "value_off": "Off: nobody sees it"
       },
       "feature_recordings": {
         "name": "Notes of recordings",
@@ -14035,10 +14102,77 @@
       "open": "Sponsor on GitHub"
     }
   },
+  "interpreter": {
+    "title": "Interpreter",
+    "hint": "Two people, two languages: each one speaks, the other hears it in their own.",
+    "about": "Each person presses the microphone of their side and speaks. Bragnan says it in the language of the other.",
+    "private": "This conversation is private: Bragnan knows nothing of you here and remembers nothing of it. It is deleted like the other private requests.",
+    "mine": "Your side",
+    "theirs": "The other person’s side",
+    "language": "Language",
+    "speak": "Speak in {language}",
+    "type": "Type in {language}",
+    "write": "What to say in {language}",
+    "say": "Say it",
+    "read": "Read it aloud again",
+    "stopReading": "Stop reading aloud",
+    "working": "Interpreting…",
+    "wait": "Wait until what was just said is interpreted.",
+    "empty": "What is said will be written here.",
+    "aloud": "Read aloud",
+    "aloudHint": "Off, the other person reads it on the screen.",
+    "turns": "Take turns without touching anything",
+    "turnsHint": "Once it was read aloud, the other person is listened to.",
+    "across": "Face to face",
+    "acrossHint": "The other person’s side is turned round, for a phone lying between you.",
+    "again": "Start over",
+    "failed": "This could not be interpreted",
+    "retry": "Try again",
+    "stopped": "Stopped.",
+    "noVoice": "No voice speaks {language} here: show the screen instead.",
+    "off": "An administrator turned the interpreter off.",
+    "ways": "How it works",
+    "listening": "Wait until what is being said is over."
+  },
   "message": {
     "options": "Options for this message",
     "whole": "See the whole message",
     "yours": "Your request",
+    "edit": "Edit",
+    "editing": "You are changing a message",
+    "editLeave": "Leave it as it was",
+    "editAbout": "I answer again from here. What followed stays in the other version of the conversation, and what I already did is not undone.",
+    "editWorking": "Stop it before changing it.",
+    "send": "Send",
+    "notYours": "Only a message you wrote, once its answer is over, can be changed.",
+    "versions": "Versions of this message",
+    "version": "{at} of {count}",
+    "previousVersion": "Previous version of this message",
+    "nextVersion": "Next version of this message",
+    "compare": {
+      "menu": "Compare models",
+      "title": "Answers of several models",
+      "about": "Other models answer the same message, beside this answer. They read and search, and do nothing else: nothing is written, sent or saved. Each answer is paid like a message.",
+      "models": "Models to ask",
+      "pick": "Up to {$comparedModels} models at once",
+      "ask": "Ask them",
+      "working": "Stop it before comparing its answer.",
+      "waiting": "Wait for the answers that are being written.",
+      "notRead": "The answers could not be read. Close this window and open it again.",
+      "usual": "Your usual model",
+      "here": "In the conversation",
+      "writing": "Answering…",
+      "failed": "This model did not answer.",
+      "stopped": "Stopped before it answered.",
+      "keep": "Go on with this answer",
+      "notYet": "This answer is not over yet.",
+      "nothingToKeep": "There is no answer to go on with.",
+      "cost": "Cost",
+      "tokens": "Tokens",
+      "time": "Time",
+      "started": "{count, plural, one {# model answers} other {# models answer}} this message too. Go from one answer to the other with the arrows under your message.",
+      "hereInfo": "The conversation goes on from this answer."
+    },
     "delete": "Delete",
     "sure": "Delete this request?",
     "about": "Your message, its answer and its steps are deleted for good. What it made, such as files or tasks, and what I remember from it stay.",
@@ -14290,6 +14424,11 @@
       "title": "Close these devices and tokens?",
       "what": "They no longer open your account. A program that still uses one of the tokens stops working, and a device of yours has to sign in again.",
       "do": "Close them all"
+    },
+    "publicApp": {
+      "title": "Take “{name}” off the web?",
+      "what": "Its address stops working for everyone. If you put the app on the web again, it gets another address.",
+      "do": "Take off the web"
     }
   },
   "brief": {

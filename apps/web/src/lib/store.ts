@@ -3,6 +3,8 @@
 import type { PresenceState } from "@bragnan/presence/states";
 import type { NextModel } from "@bragnan/client/modelChoice";
 import type { RequestCard } from "@bragnan/client/cards";
+import type { SentFile } from "@bragnan/client/draft";
+import type { RequestOptions } from "@bragnan/client/requestLimits";
 import { create } from "zustand";
 import type { Private } from "./requestLimits";
 import { leave, written, type Trail } from "./history";
@@ -36,6 +38,17 @@ export interface ShownRequest {
   fresh?: boolean;
   /** Its conversation is private (ADR-0118): what follows is too. */
   private?: Private | null;
+  /** The request whose message it asks again in other words (ADR-0199): it comes in its place. */
+  edits?: string;
+}
+
+/** A message being changed (ADR-0199), as it was sent: the composer takes it up. */
+export interface Editing {
+  /** Its request. */
+  id: string;
+  text: string;
+  files: SentFile[];
+  options: RequestOptions;
 }
 
 interface UiState {
@@ -96,6 +109,11 @@ interface UiState {
   /** Opens the window of a request's helpers, on one of them when it is given (ADR-0123). */
   openHelpers: (request: string, helper?: string) => void;
   closeHelpers: () => void;
+  /** Opens the answers of several models to the message of a request (ADR-0200). */
+  openCompare: (request: string) => void;
+  closeCompare: () => void;
+  /** Two people talk, each in their language (ADR-0201). Closed, the request that was on screen is back. */
+  setInterpreterOpen: (open: boolean) => void;
   /** Gives the whole window to the answer on screen, or puts it back in the page. */
   showAnswer: (full: boolean) => void;
   /** Words to search in Memory when it opens (from the search). */
@@ -113,6 +131,9 @@ interface UiState {
   composerDraft: string | null;
   draftRequest: (text: string) => void;
   setComposerDraft: (text: null) => void;
+  /** The message that is being changed in the composer; another request on screen ends it. */
+  editing: Editing | null;
+  setEditing: (editing: Editing | null) => void;
   /** Ideas of automations to fill in, shown above the composer ("New automation", ADR-0066). */
   automationTemplates: boolean;
   openAutomationTemplates: () => void;
@@ -139,10 +160,20 @@ interface UiState {
 /** What a route puts on screen. */
 function onScreen(route: Route, trail: Trail | null) {
   return route.panel === null
-    ? // The inbox lies over the presence screen: what is under it stays.
-      { route, trail, panel: null, menuOpen: false, ...(route.inbox ? {} : { home: route }) }
+    ? // The inbox and the interpreter lie over the presence screen: what is under them stays, and is back once closed.
+      {
+        route,
+        trail,
+        panel: null,
+        menuOpen: false,
+        ...(route.inbox || route.interpreter ? {} : { home: route }),
+      }
     : { route, trail, panel: route.panel, shown: route, menuOpen: false };
 }
+
+/** A message is changed under its conversation: elsewhere, it is left as it was. */
+const leftBehind = (from: HomeRoute, to: ReturnType<typeof onScreen>) =>
+  "home" in to && to.home && to.home.request !== from.request ? { editing: null } : {};
 
 /** What nobody signed in yet sees: nothing of the person before. */
 export const CLOSED = {
@@ -153,6 +184,7 @@ export const CLOSED = {
   panel: null,
   request: null,
   heldTopic: null,
+  editing: null,
 };
 
 export const useUi = create<UiState>((set, get) => ({
@@ -160,13 +192,17 @@ export const useUi = create<UiState>((set, get) => ({
   menuOpen: false,
   ...CLOSED,
   go: (route, how) => {
-    const { route: from, trail } = get();
-    set(onScreen(route, written(from, route, trail, how?.replace ?? false)));
+    const { route: from, trail, home } = get();
+    const shown = onScreen(route, written(from, route, trail, how?.replace ?? false));
+    set({ ...shown, ...leftBehind(home, shown) });
   },
   arrive: (route, trail) => {
     // The menu stays open when the place did not change.
     if (pathOf(route) === pathOf(get().route)) set({ trail });
-    else set(onScreen(route, trail));
+    else {
+      const shown = onScreen(route, trail);
+      set({ ...shown, ...leftBehind(get().home, shown) });
+    }
   },
   goBack: () => {
     const { trail } = get();
@@ -179,13 +215,14 @@ export const useUi = create<UiState>((set, get) => ({
   composerDraft: null,
   draftRequest: (composerDraft) => {
     get().closePanel();
-    set({ composerDraft, menuOpen: false });
+    set({ composerDraft, editing: null, menuOpen: false });
   },
   setComposerDraft: (composerDraft) => set({ composerDraft }),
+  setEditing: (editing) => set({ editing }),
   automationTemplates: false,
   openAutomationTemplates: () => {
     get().closePanel();
-    set({ automationTemplates: true, menuOpen: false });
+    set({ automationTemplates: true, editing: null, menuOpen: false });
   },
   setAutomationTemplates: (automationTemplates) => set({ automationTemplates }),
   nextModel: null,
@@ -241,6 +278,16 @@ export const useUi = create<UiState>((set, get) => ({
   closeHelpers: () => {
     const { home, go } = get();
     if (home.request) go({ panel: null, request: home.request });
+  },
+  openCompare: (request) => get().go({ panel: null, request, compare: true }),
+  closeCompare: () => {
+    const { home, go } = get();
+    if (home.request) go({ panel: null, request: home.request });
+  },
+  setInterpreterOpen: (open) => {
+    const { route, home, go } = get();
+    const isOpen = route.panel === null && !!route.interpreter;
+    if (open !== isOpen) go(open ? { panel: null, interpreter: true } : home);
   },
   showAnswer: (full) => {
     const { home, go } = get();
