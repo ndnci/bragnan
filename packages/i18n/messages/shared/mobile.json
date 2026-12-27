@@ -2175,15 +2175,15 @@
     },
     "zone": {
       "label": "Fuseau horaire",
-      "ask": "Cet appareil est à l’heure de « {device} », votre compte à celle de « {account} ». Laquelle Bragnan doit-il suivre ?",
-      "use": "Prendre « {place} »",
-      "keep": "Garder « {place} »",
-      "here": "Cet appareil est à l’heure de « {place} ».",
+      "ask": "Cet appareil est à l’heure de « {device} », votre compte à celle de « {account} ». Laquelle Bragnan doit-il suivre ?",
+      "use": "Prendre « {place} »",
+      "keep": "Garder « {place} »",
+      "here": "Cet appareil est à l’heure de « {place} ».",
       "same": "La même heure que cet appareil.",
       "take": "Récupérer le fuseau de cet appareil",
       "sure": {
-        "title": "Passer ce qui est prévu au nouveau fuseau horaire ?",
-        "what": "Automatisations et rappels encore à l’heure de « {from} » : {count}. Si vous les déplacez, chacun garde son heure, mais à l’horloge de « {to} » : 08:00 reste 08:00.",
+        "title": "Passer ce qui est prévu au nouveau fuseau horaire ?",
+        "what": "Automatisations et rappels encore à l’heure de « {from} » : {count}. Si vous les déplacez, chacun garde son heure, mais à l’horloge de « {to} » : 08:00 reste 08:00.",
         "do": "Les déplacer"
       }
     },
@@ -22585,15 +22585,15 @@
     },
     "zone": {
       "label": "المنطقة الزمنية",
-      "ask": "يتبع هذا الجهاز توقيت «{device}»، ويتبع حسابك توقيت «{account}». أيهما يجب أن يتبعه Bragnan؟",
-      "use": "استخدام «{place}»",
-      "keep": "الإبقاء على «{place}»",
-      "here": "يتبع هذا الجهاز توقيت «{place}».",
+      "ask": "يتبع هذا الجهاز توقيت “{device}”، ويتبع حسابك توقيت “{account}”. أيهما يجب أن يتبعه Bragnan؟",
+      "use": "استخدام “{place}”",
+      "keep": "الإبقاء على “{place}”",
+      "here": "يتبع هذا الجهاز توقيت “{place}”.",
       "same": "التوقيت نفسه على هذا الجهاز.",
       "take": "استخدام المنطقة الزمنية لهذا الجهاز",
       "sure": {
         "title": "نقل ما هو مخطط إلى المنطقة الزمنية الجديدة؟",
-        "what": "عمليات الأتمتة والتذكيرات التي ما زالت تتبع توقيت «{from}»: {count}. إذا نقلتها، يحتفظ كل منها بساعته، ولكن بتوقيت «{to}»: تبقى 08:00 هي 08:00.",
+        "what": "عمليات الأتمتة والتذكيرات التي ما زالت تتبع توقيت “{from}”: {count}. إذا نقلتها، يحتفظ كل منها بساعته، ولكن بتوقيت “{to}”: تبقى 08:00 هي 08:00.",
         "do": "نقلها"
       }
     },
