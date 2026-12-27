@@ -52,7 +52,7 @@ async fn answer(
         .push((source.clone(), asked_for.clone(), kept));
     let body = match source.as_str() {
         "search" if asked_for.contains("q=refused") => json!({"query": "q", "results": [], "unresponsive_engines": [
-            ["duckduckgo", "CAPTCHA"], ["google cse", "Suspended: too many requests"]
+            ["brave", "CAPTCHA"], ["google", "Suspended: too many requests"]
         ]})
         .to_string(),
         "search" if asked_for.contains("q=unheard") => {
@@ -176,7 +176,7 @@ async fn search_the_web_and_papers_as_each_service_documents_it() {
     assert!(none.content.contains("Try other words"), "{}", none.content);
     match search.call(c.clone(), json!({ "query": "refused" })).await {
         Err(ToolError::Failed(m)) => assert!(
-            m.contains("duckduckgo: CAPTCHA, google cse: Suspended") && m.contains("Do not search again"),
+            m.contains("brave: CAPTCHA, google: Suspended") && m.contains("Do not search again"),
             "{m}"
         ),
         other => panic!("{other:?}"),
