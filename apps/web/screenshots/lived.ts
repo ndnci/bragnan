@@ -160,6 +160,8 @@ export function withInbox(
     group_key: null,
     priority: "normal",
     read_at: read ? ago(hours - 1) : null,
+    reminders: 0,
+    settled: false,
     created_at: ago(hours),
   });
   const [ofReminders, ofTasks] = [id(40), id(41)];
