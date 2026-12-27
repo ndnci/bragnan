@@ -39,3 +39,21 @@ export const NO_OPTIONS: RequestOptions = {
   minutes: null,
   private: null,
 };
+
+/** Whether a request is given the same in both. */
+export const sameOptions = (a: RequestOptions, b: RequestOptions): boolean =>
+  (Object.keys(NO_OPTIONS) as (keyof RequestOptions)[]).every((k) => a[k] === b[k]);
+
+/** What a request was given, to show it again in the composer when its message is changed (ADR-0199). */
+export const optionsOf = (run: {
+  research?: string | null;
+  thinking?: string | null;
+  budget_micros?: number | null;
+  time_limit_min?: number | null;
+}): RequestOptions => ({
+  ...NO_OPTIONS,
+  research: run.research === "person",
+  thinking: run.thinking === "quick" || run.thinking === "deep" ? run.thinking : null,
+  budgetMicros: run.budget_micros ?? null,
+  minutes: run.time_limit_min ?? null,
+});

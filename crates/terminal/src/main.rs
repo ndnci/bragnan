@@ -1,6 +1,7 @@
 //! `bragnan` on a person's computer (ADR-0113): their assistant in a terminal, over the HTTP API.
 
 mod api;
+mod apps;
 mod ask;
 mod automations;
 mod brief;
@@ -110,6 +111,16 @@ enum Cmd {
         #[command(flatten)]
         with: WithArgs,
     },
+    /// Say in another language what somebody says: words, or a line at a time without words
+    Interpret {
+        /// The language it is said in, by its code or its English name; yours without it
+        #[arg(long, value_name = "LANGUAGE")]
+        from: Option<String>,
+        /// The language of the other person
+        #[arg(long, value_name = "LANGUAGE")]
+        to: String,
+        words: Vec<String>,
+    },
     /// Your topics
     Topics,
     /// Your requests: see them, follow them, stop them
@@ -197,6 +208,11 @@ enum Cmd {
     Goals {
         #[command(subcommand)]
         action: Option<GoalCmd>,
+    },
+    /// Your apps, and their pages on the web
+    Apps {
+        #[command(subcommand)]
+        action: Option<AppCmd>,
     },
     /// Your automations: see them, pause them, ask Bragnan to repair or change one
     Automations {
@@ -303,6 +319,16 @@ enum RequestCmd {
         /// Stop this one alone, by its number: the request goes on without it
         #[arg(long, value_name = "NUMBER")]
         stop: Option<u32>,
+    },
+    /// The answers of several models to the same message, one after the other; the last request without an id
+    Compare {
+        request: Option<String>,
+        /// Ask this model too, by its name; up to three
+        #[arg(long = "model", value_name = "MODEL")]
+        models: Vec<String>,
+        /// Go on with this answer, by its number
+        #[arg(long, value_name = "NUMBER", conflicts_with = "models")]
+        keep: Option<usize>,
     },
     /// Make a link that shows a copy of its answer to anyone who has it; the last request without an id
     Share {
@@ -618,6 +644,26 @@ enum TableCmd {
 }
 
 #[derive(Subcommand)]
+enum AppCmd {
+    /// Put the page of an app on the web, where anyone who has its address opens it; without one, those that are there
+    Web {
+        app: Option<String>,
+        /// Whether visitors see what it reads through your connections
+        #[arg(long, value_name = "on|off", value_parser = ["on", "off"])]
+        live: Option<String>,
+        /// Ask visitors for a password, which you type now
+        #[arg(long)]
+        password: bool,
+        /// Ask for none any more
+        #[arg(long)]
+        no_password: bool,
+        /// Take it off the web
+        #[arg(long)]
+        stop: bool,
+    },
+}
+
+#[derive(Subcommand)]
 enum GoalCmd {
     /// Give one: its first turn begins at once
     Add {
@@ -749,6 +795,7 @@ fn with(args: WithArgs) -> talk::With {
         model: args.model,
         private: args.private,
         introduction: false,
+        edits: None,
     }
 }
 
@@ -834,6 +881,9 @@ async fn run(cli: Cli) -> Result<u8> {
             return talk::once(c, &words.join(" "), &with(args), detach, out).await;
         }
         Cmd::Chat { with: args } => talk::chat(c, &store, with(args), out.ink).await?,
+        Cmd::Interpret { from, to, words } => {
+            return talk::interpret(c, from.as_deref(), &to, &words.join(" "), out).await;
+        }
         Cmd::Topics => talk::topics(c, out).await?,
         Cmd::Requests {
             action,
@@ -861,6 +911,11 @@ async fn run(cli: Cli) -> Result<u8> {
             Some(RequestCmd::Helpers { request, stop }) => {
                 things::helpers(c, request.as_deref(), stop, out).await?;
             }
+            Some(RequestCmd::Compare {
+                request,
+                models,
+                keep,
+            }) => talk::compare(c, request.as_deref(), &models, keep, out).await?,
             Some(RequestCmd::Share { request, whole, days }) => {
                 things::share(c, request.as_deref(), whole, days, out).await?;
             }
@@ -1044,6 +1099,25 @@ async fn run(cli: Cli) -> Result<u8> {
             }
             Some(TableCmd::Export { table, to, force }) => {
                 tables::export(c, &table, to.as_deref(), force, out).await?;
+            }
+        },
+        Cmd::Apps { action } => match action {
+            None => apps::list(c, out).await?,
+            Some(AppCmd::Web { app: None, .. }) => apps::pages(c, out).await?,
+            Some(AppCmd::Web {
+                app: Some(app),
+                live,
+                password,
+                no_password,
+                stop,
+            }) => {
+                let how = apps::Web {
+                    live: live.map(|l| l == "on"),
+                    password,
+                    no_password,
+                    stop,
+                };
+                apps::web(c, &app, how, out).await?
             }
         },
         Cmd::Goals { action } => match action {

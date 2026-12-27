@@ -13,6 +13,29 @@ its Conventional Commits.
 - **The sphere catches your eye when something waits for you**: its colour and the light around it beat, for an approval as for a limit. It
   stays still if your device asks for less movement.
 
+### Change a message
+- **Edit a message you sent**, from the menu beside it. It goes back where you write, with its files and what you had asked for: change the
+  words, add or remove a file, turn deep research on, pick another model. Bragnan answers from there; the first version stays, and arrows
+  under the message go from one to the other. In the phone app too, and in the terminal with `/edit` and `/back`.
+  ([Change a message](https://github.com/ndnci/bragnan/blob/main/docs/guide/features.md#change-a-message))
+
+### Compare models
+- **Ask the same thing to several models** and read their answers side by side, with what each one cost and how long it took: from the menu of
+  your message, **Compare models**. Go on with the one you prefer. These answers read and search, and do nothing else.
+  ([Comparing models](https://github.com/ndnci/bragnan/blob/main/docs/guide/models.md#comparing-models))
+
+### An interpreter
+- **Talk with somebody whose language you do not speak**: each of you presses the microphone of your side and speaks, and Bragnan writes it and
+  says it in the language of the other. 183 languages to write, those your voices speak to listen to. It is private: Bragnan knows
+  nothing of you there and remembers nothing of it. From the **+** menu of your message, in the phone app under **More**, and in the
+  terminal with `bragnan interpret`. ([Interpreter](https://github.com/ndnci/bragnan/blob/main/docs/guide/interpreter.md))
+
+### An app on the web
+- **Give an app you made an address that anyone can open**, without an account, with a password if you want one. Visitors see a copy of
+  its page, with its sliders, tables and charts; nothing they press sends anything, and what the page reads from your own services stays out
+  of it unless you choose otherwise. Off until an administrator turns it on in **Administration → Features**.
+  ([Apps](https://github.com/ndnci/bragnan/blob/main/docs/guide/features.md#apps-skills-apis-and-mcp))
+
 ## 0.16.0 — 2026-12-26
 
 ### Your documents, always up to date

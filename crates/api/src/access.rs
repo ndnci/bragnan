@@ -110,6 +110,7 @@ const LINES: &[(On, &str, Needs)] = &[
     (All, "/invitations/accept", Nothing),
     (All, "/invitations/preview", Nothing),
     (All, "/shared/answer", Nothing),
+    (All, "/shared/app", Nothing),
     (All, "/notifications", Nothing),
     (All, "/agent/halt", Nothing),
     (All, "/tools/{name}/policy", Nothing),
@@ -123,6 +124,8 @@ const LINES: &[(On, &str, Needs)] = &[
     (All, "/runs/{id}/conclude", Nothing),
     (All, "/runs/{id}/limits", One(C::Ask)),
     (All, "/runs/{id}/seen", Nothing),
+    (All, "/runs/{id}/version", Nothing),
+    (Write, "/runs/{id}/compare", One(C::Ask)),
     // What the assistant may read or change through an API is decided there, for what its answers do too.
     (All, "/runs/{id}/live", Nothing),
     (All, "/runs/{id}/press", One(C::Write)),
@@ -130,6 +133,9 @@ const LINES: &[(On, &str, Needs)] = &[
     (All, "/apps/{app_id}/live", Nothing),
     (All, "/apps/{app_id}/press", One(C::Write)),
     (Write, "/apps/{app_id}/connections/{name}", One(C::Connect)),
+    // Taking it off the web needs no right: putting it there does.
+    (Delete, "/apps/{app_id}/public", Nothing),
+    (Write, "/apps/{app_id}/public", One(C::ShareLinks)),
     (All, "/runs/board/{card}", Nothing),
     (All, "/private-requests", Nothing),
     // ── Reading, whatever the method ──
@@ -152,6 +158,7 @@ const LINES: &[(On, &str, Needs)] = &[
     (Delete, "/goals", Nothing),
     (Post, "/goals", One(C::Automations)),
     (Write, "/goals", One(C::Ask)),
+    (Write, "/voice/interpret", One(C::Ask)),
     (Write, "/voice/speak", One(C::Ask)),
     (Write, "/voice/transcribe", One(C::Ask)),
     (Write, "/mcp/servers/{id}/accept", One(C::Connect)),

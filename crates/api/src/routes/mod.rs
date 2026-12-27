@@ -60,6 +60,7 @@ pub mod platform;
 pub mod players;
 pub mod proposals;
 pub mod providers;
+pub mod public_apps;
 pub mod purchases;
 pub mod python_apps;
 pub mod registry;

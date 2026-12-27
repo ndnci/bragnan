@@ -26,6 +26,8 @@ pub const PLACES: &[(&str, Way)] = &[
     ("/requests/find", Command("requests find <what you remember>")),
     ("/requests/{id}/details", Api("GET /runs/{id}/events")),
     ("/requests/{id}/answer", Command("requests follow <request>")),
+    ("/interpreter", Command("interpret --to <language> <words>")),
+    ("/requests/{id}/compare", Command("requests compare <request>")),
     ("/requests/{id}/helpers", Command("requests helpers <request>")),
     (
         "/requests/{id}/helpers/{helper}",
@@ -82,7 +84,7 @@ pub const PLACES: &[(&str, Way)] = &[
     ("/automations/{id}/ask", Command("automations ask <automation>")),
     ("/stats", Api("GET /stats")),
     ("/apps", Api("GET /apps/store")),
-    ("/apps/installed", Api("GET /apps")),
+    ("/apps/installed", Command("apps")),
     ("/apps/updates", Api("GET /apps")),
     ("/apps/drafts/{id}", Api("GET /apps/drafts")),
     ("/apps/{app}", Api("GET /apps")),
@@ -189,6 +191,7 @@ pub const PLACES: &[(&str, Way)] = &[
     ("/import", Screen("it shows the text another app shares")),
     ("/connect", Command("pair")),
     ("/shared", Screen("a shared answer opens in a browser")),
+    ("/p/{address}", Command("apps web")),
 ];
 
 /// Said for a screen, on one line.

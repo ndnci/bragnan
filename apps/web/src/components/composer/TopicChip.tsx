@@ -1,7 +1,7 @@
 "use client";
 
 import { ActionIcon, Tooltip } from "@mantine/core";
-import { IconMessagePlus, IconMessages, IconX } from "@tabler/icons-react";
+import { IconMessagePlus, IconMessages, IconPencil, IconX } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 
 /** The topic the next message goes on with, after its card was opened, and the way out of it. */
@@ -27,6 +27,32 @@ export function TopicChip({ title, onLeave }: { title: string; onLeave: () => vo
           size={20}
           radius="xl"
           aria-label={t("leave")}
+          onClick={onLeave}
+        >
+          <IconX size={12} aria-hidden="true" />
+        </ActionIcon>
+      </Tooltip>
+    </span>
+  );
+}
+
+/** The message in the composer is one already sent, that is being changed (ADR-0199). */
+export function EditingChip({ onLeave }: { onLeave: () => void }) {
+  const t = useTranslations("message");
+  return (
+    <span
+      data-testid="editing-chip"
+      className="inline-flex max-w-full items-center gap-1 rounded-full border border-accent py-0.5 ps-2.5 pe-1 text-xs text-accent"
+    >
+      <IconPencil size={14} className="shrink-0" aria-hidden="true" />
+      <span className="truncate">{t("editing")}</span>
+      <Tooltip label={t("editLeave")}>
+        <ActionIcon
+          variant="subtle"
+          color="gray"
+          size={20}
+          radius="xl"
+          aria-label={t("editLeave")}
           onClick={onLeave}
         >
           <IconX size={12} aria-hidden="true" />

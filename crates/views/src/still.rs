@@ -1,9 +1,9 @@
 //! An answer for someone who has no account here: its views stay, but those that read an API of the person.
 
-use serde_json::Value;
+use serde_json::{Value, json};
 
 use crate::text::find;
-use crate::{Shows, Words, live, plain};
+use crate::{Shows, Words, live, page, plain};
 
 /// Whether something in a view reads an API, however deep: a view can be written in the text of another.
 fn reads(value: &Value) -> bool {
@@ -43,4 +43,22 @@ pub fn still(answer: &str, words: &Words, locale: &str) -> String {
         out.replace_range(view.range, &format!("{written}{end}"));
     }
     out
+}
+
+/// The page of an app for people without an account (ADR-0202): its live views hold what `data` gives, those without
+/// anything are written out, and no button says where it would have sent.
+pub fn for_visitors(
+    page: &str,
+    data: impl Fn(&live::Live) -> Option<Value>,
+    words: &Words,
+    locale: &str,
+) -> String {
+    page::changed(
+        &still(&live::with_data(page, data), words, locale),
+        &|key, value| {
+            // It stays a button, so that the view is still one that can be drawn; a page for visitors never lets it be pressed.
+            (key == "call" && value.is_object())
+                .then(|| json!({ "api": "off", "method": "POST", "path": "/" }))
+        },
+    )
 }

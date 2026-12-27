@@ -63,6 +63,13 @@ static COUNTRIES: LazyLock<BTreeSet<String>> = LazyLock::new(|| {
         .expect("packages/reference/countries.json")
 });
 
+#[allow(clippy::expect_used)]
+static LANGUAGES: LazyLock<BTreeMap<String, Language>> = LazyLock::new(|| {
+    let all: Vec<Language> = serde_json::from_str(include_str!("../../../packages/reference/languages.json"))
+        .expect("packages/reference/languages.json");
+    all.into_iter().map(|l| (l.code.clone(), l)).collect()
+});
+
 /// The license with this SPDX identifier, whatever its capitals.
 pub fn license(id: &str) -> Option<&'static License> {
     LICENSES.by_id.get(&id.trim().to_ascii_lowercase())
@@ -130,6 +137,35 @@ fn one(rest: &mut &[&str], depth: usize) -> Option<String> {
     *rest = tail;
     let exception = LICENSES.exceptions.get(&word.to_ascii_lowercase())?;
     Some(format!("{name} WITH {exception}"))
+}
+
+/// A language, as people know it.
+#[derive(Debug, PartialEq, Eq, Deserialize)]
+pub struct Language {
+    /// ISO 639-1, such as `fr`.
+    pub code: String,
+    /// Its English name.
+    pub name: String,
+}
+
+impl Language {
+    /// The name a model is given: that of Bragnan's own languages says which writing or which country.
+    pub fn spoken(&self) -> &str {
+        crate::locale::LOCALES
+            .iter()
+            .find(|(code, _)| *code == self.code)
+            .map_or(self.name.as_str(), |(_, name)| name)
+    }
+}
+
+/// The language of an ISO 639-1 code.
+pub fn language(code: &str) -> Option<&'static Language> {
+    LANGUAGES.get(code)
+}
+
+/// Every language, by code.
+pub fn languages() -> impl Iterator<Item = &'static Language> {
+    LANGUAGES.values()
 }
 
 /// The ISO 4217 code of a currency in use, in capitals.

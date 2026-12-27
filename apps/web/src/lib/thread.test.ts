@@ -9,6 +9,7 @@ const asked = (n: number, conversation = "c1"): ThreadRequest => ({
   question: `Question ${n}`,
   status: "succeeded",
   created_at: `2026-12-25T10:${String(n).padStart(2, "0")}:00Z`,
+  versions: [],
 });
 const topic = (requests: ThreadRequest[], more = false, id: string | null = "t1") => ({
   context_id: id,
@@ -46,6 +47,17 @@ describe("the requests of a thread", () => {
     expect(threadOf(sent, shown(3, { fresh: true }), undefined)).toBe(sent);
     const filed = threadOf(sent, shown(3), topic([asked(1), asked(2), asked(3)], true));
     expect(threadOf(filed, shown(3), topic([asked(1), asked(2), asked(3)], true))).toBe(filed);
+  });
+
+  it("puts a message asked again in the place of the first one, then keeps what the server gives of that version", () => {
+    const was = threadOf(null, shown(3), topic([asked(1), asked(2), asked(3)]));
+    const again = threadOf(was, shown(4, { fresh: true, edits: "r2" }), undefined);
+    expect(ids(again.requests)).toEqual(["r1", "r4"]);
+    const read = threadOf(again, shown(4), topic([asked(1), asked(4)]), again.asOf + 1);
+    expect(ids(read.requests)).toEqual(["r1", "r4"]);
+    // The first message of all: nothing of the other version stays before it.
+    const first = threadOf(was, shown(5, { fresh: true, edits: "r1" }), undefined);
+    expect(ids(threadOf(first, shown(5), topic([asked(5)]), first.asOf + 1).requests)).toEqual(["r5"]);
   });
 
   it("does not lose the last ones to what was kept from before them", () => {
