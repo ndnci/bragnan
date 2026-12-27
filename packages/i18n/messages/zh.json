@@ -371,6 +371,15 @@
     },
     "language": "语言",
     "timezone": "时区",
+    "deviceZone": {
+      "ask": "此设备使用“{device}”的时间，您的账户使用“{account}”的时间。Bragnan 应以哪个为准？",
+      "use": "使用“{place}”",
+      "keep": "保留“{place}”",
+      "here": "此设备使用“{place}”的时间。",
+      "same": "与此设备的时间相同。",
+      "take": "使用此设备的时区",
+      "set": "时区：{place}"
+    },
     "firstName": "名",
     "lastName": "姓",
     "lastNameOptional": "可选",
@@ -15617,6 +15626,11 @@
       "title": "删除此评论？",
       "what": "其下的回复也将一并删除。无法恢复。",
       "do": "删除"
+    },
+    "schedules": {
+      "title": "将已计划的内容移到新时区？",
+      "what": "仍按“{from}”时间运行的自动化和提醒：{count}。移动后，每一项保持原来的钟点，但改用“{to}”的时间：08:00 仍是 08:00。",
+      "do": "移动"
     }
   },
   "brief": {

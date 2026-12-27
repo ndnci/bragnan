@@ -38,6 +38,7 @@ import { stillThere } from "@bragnan/client/draft";
 import { NO_OPTIONS, type RequestOptions } from "@bragnan/client/requestLimits";
 import type { Private } from "@/lib/requestLimits";
 import { topicWays } from "@bragnan/client/topic";
+import { useZoneQuestion } from "@/lib/deviceZone";
 import { usePhone } from "@/lib/screen";
 import { useSwipe } from "@/lib/swipe";
 import { arrangement } from "@/lib/layouts";
@@ -237,6 +238,7 @@ export function Presence({ opening }: { opening?: string }) {
   });
 
   const notify = useNotify();
+  const zone = useZoneQuestion();
   const fail = (e: unknown) => {
     if (e instanceof ApiError && e.blocked) return notify.error(e);
     notifications.show({
@@ -555,24 +557,41 @@ export function Presence({ opening }: { opening?: string }) {
   // Who may connect no model at all is told to ask for one.
   const connectModel =
     lends || can(role, "own_models") ? () => useUi.getState().connectModel(lends) : undefined;
-  const speech: Speech[] = speechTopics({ unconfigured, waiting, presence }).map((topic) =>
-    topic.kind === "noModel"
-      ? {
+  const topics = speechTopics({ unconfigured, waiting, presence, otherZone: zone !== null });
+  const speech = topics.flatMap((topic): Speech[] => {
+    if (topic.kind === "noModel")
+      return [
+        {
           id: topic.id,
           text: t(connectModel ? "presence.speech.noModel" : "presence.speech.noModelAsk"),
           tone: "danger",
           ...(connectModel && {
             action: { label: t("presence.speech.connect"), onClick: connectModel },
           }),
-        }
-      : {
+        },
+      ];
+    if (topic.kind === "approvals")
+      return [
+        {
           id: topic.id,
           text: t("presence.speech.approvals", { count: topic.count }),
           tone: "warn",
           action: { label: t("presence.speech.see"), onClick: () => setInboxOpen(true) },
           dismissible: true,
         },
-  );
+      ];
+    if (!zone) return [];
+    const { device, account } = zone;
+    return [
+      {
+        id: topic.id,
+        text: t("settings.deviceZone.ask", { device, account }),
+        tone: "accent",
+        action: { label: t("settings.deviceZone.use", { place: device }), onClick: zone.follow },
+        other: { label: t("settings.deviceZone.keep", { place: account }), onClick: zone.keep },
+      },
+    ];
+  });
 
   const result = run && (
     <RunResult

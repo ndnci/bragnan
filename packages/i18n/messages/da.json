@@ -371,6 +371,15 @@
     },
     "language": "Sprog",
     "timezone": "Tidszone",
+    "deviceZone": {
+      "ask": "Denne enhed følger tiden i “{device}”, din konto tiden i “{account}”. Hvilken skal Bragnan følge?",
+      "use": "Brug “{place}”",
+      "keep": "Behold “{place}”",
+      "here": "Denne enhed følger tiden i “{place}”.",
+      "same": "Samme tid som denne enhed.",
+      "take": "Brug denne enheds tidszone",
+      "set": "Tidszone: {place}"
+    },
     "firstName": "Fornavn",
     "lastName": "Efternavn",
     "lastNameOptional": "Valgfrit",
@@ -15617,6 +15626,11 @@
       "title": "Slet denne kommentar?",
       "what": "Svarene under den følger med. Ingen kan bringe dem tilbage.",
       "do": "Slet"
+    },
+    "schedules": {
+      "title": "Flyt det planlagte til den nye tidszone?",
+      "what": "Automatiseringer og påmindelser, der stadig følger tiden i “{from}”: {count}. Hvis du flytter dem, beholder hver sit klokkeslæt, nu efter tiden i “{to}”: 08:00 forbliver 08:00.",
+      "do": "Flyt dem"
     }
   },
   "brief": {

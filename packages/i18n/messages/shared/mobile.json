@@ -603,6 +603,20 @@
       "sphere": "Sphere",
       "preview": "Live view of what it does"
     },
+    "zone": {
+      "label": "Time zone",
+      "ask": "This device is on the time of “{device}”, your account on the time of “{account}”. Which one should Bragnan go by?",
+      "use": "Use “{place}”",
+      "keep": "Keep “{place}”",
+      "here": "This device is on the time of “{place}”.",
+      "same": "The same time as this device.",
+      "take": "Use this device’s time zone",
+      "sure": {
+        "title": "Move what is planned to the new time zone?",
+        "what": "Automations and reminders that still go by the time of “{from}”: {count}. If you move them, each keeps its hour on the clock, in the time of “{to}”: 08:00 stays 08:00.",
+        "do": "Move them"
+      }
+    },
     "steered": "Instruction added. Bragnan will take it into account.",
     "makeApp": {
       "title": "Make an app of this",
@@ -2158,6 +2172,20 @@
       "follow": "Comme sur un écran large",
       "sphere": "Sphère",
       "preview": "Aperçu en direct de ce que fait Bragnan"
+    },
+    "zone": {
+      "label": "Fuseau horaire",
+      "ask": "Cet appareil est à l’heure de « {device} », votre compte à celle de « {account} ». Laquelle Bragnan doit-il suivre ?",
+      "use": "Prendre « {place} »",
+      "keep": "Garder « {place} »",
+      "here": "Cet appareil est à l’heure de « {place} ».",
+      "same": "La même heure que cet appareil.",
+      "take": "Récupérer le fuseau de cet appareil",
+      "sure": {
+        "title": "Passer ce qui est prévu au nouveau fuseau horaire ?",
+        "what": "Automatisations et rappels encore à l’heure de « {from} » : {count}. Si vous les déplacez, chacun garde son heure, mais à l’horloge de « {to} » : 08:00 reste 08:00.",
+        "do": "Les déplacer"
+      }
     },
     "steered": "Instruction ajoutée. Bragnan va en tenir compte.",
     "makeApp": {
@@ -3715,6 +3743,20 @@
       "sphere": "Esfera",
       "preview": "Vista en vivo de lo que hace"
     },
+    "zone": {
+      "label": "Zona horaria",
+      "ask": "Este dispositivo sigue la hora de «{device}» y su cuenta la de «{account}». ¿Cuál debe seguir Bragnan?",
+      "use": "Usar «{place}»",
+      "keep": "Mantener «{place}»",
+      "here": "Este dispositivo sigue la hora de «{place}».",
+      "same": "La misma hora que este dispositivo.",
+      "take": "Usar la zona horaria de este dispositivo",
+      "sure": {
+        "title": "¿Pasar lo planificado a la nueva zona horaria?",
+        "what": "Automatizaciones y recordatorios que aún siguen la hora de «{from}»: {count}. Si los pasa, cada uno conserva su hora en el reloj, ahora la de «{to}»: las 08:00 siguen siendo las 08:00.",
+        "do": "Pasarlos"
+      }
+    },
     "steered": "Instrucción añadida. Bragnan la tendrá en cuenta.",
     "makeApp": {
       "title": "Crear una app con esto",
@@ -5270,6 +5312,20 @@
       "follow": "Come su uno schermo largo",
       "sphere": "Sfera",
       "preview": "Vista in diretta di ciò che fa"
+    },
+    "zone": {
+      "label": "Fuso orario",
+      "ask": "Questo dispositivo segue l’ora di «{device}», il suo account quella di «{account}». Quale deve seguire Bragnan?",
+      "use": "Usa «{place}»",
+      "keep": "Mantieni «{place}»",
+      "here": "Questo dispositivo segue l’ora di «{place}».",
+      "same": "La stessa ora di questo dispositivo.",
+      "take": "Usa il fuso orario di questo dispositivo",
+      "sure": {
+        "title": "Spostare ciò che è pianificato nel nuovo fuso orario?",
+        "what": "Automazioni e promemoria che seguono ancora l’ora di «{from}»: {count}. Se li sposta, ognuno mantiene la sua ora sull’orologio, ora quella di «{to}»: le 08:00 restano le 08:00.",
+        "do": "Sposta"
+      }
     },
     "steered": "Istruzione aggiunta. Bragnan ne terrà conto.",
     "makeApp": {
@@ -6827,6 +6883,20 @@
       "sphere": "Sphäre",
       "preview": "Live-Ansicht dessen, was es tut"
     },
+    "zone": {
+      "label": "Zeitzone",
+      "ask": "Dieses Gerät geht nach der Zeit von „{device}“, Ihr Konto nach der von „{account}“. Nach welcher soll sich Bragnan richten?",
+      "use": "„{place}“ verwenden",
+      "keep": "„{place}“ behalten",
+      "here": "Dieses Gerät geht nach der Zeit von „{place}“.",
+      "same": "Dieselbe Zeit wie dieses Gerät.",
+      "take": "Zeitzone dieses Geräts verwenden",
+      "sure": {
+        "title": "Geplantes in die neue Zeitzone übernehmen?",
+        "what": "Automatisierungen und Erinnerungen, die noch nach der Zeit von „{from}“ gehen: {count}. Wenn Sie sie übernehmen, behält jede ihre Uhrzeit, nun nach der Zeit von „{to}“: 08:00 bleibt 08:00.",
+        "do": "Übernehmen"
+      }
+    },
     "steered": "Anweisung hinzugefügt. Bragnan berücksichtigt sie.",
     "makeApp": {
       "title": "Daraus eine App machen",
@@ -8382,6 +8452,20 @@
       "follow": "Hetzelfde als op een breed scherm",
       "sphere": "Bol",
       "preview": "Live weergave van wat het doet"
+    },
+    "zone": {
+      "label": "Tijdzone",
+      "ask": "Dit apparaat volgt de tijd van ‘{device}’, uw account die van ‘{account}’. Welke moet Bragnan volgen?",
+      "use": "‘{place}’ gebruiken",
+      "keep": "‘{place}’ behouden",
+      "here": "Dit apparaat volgt de tijd van ‘{place}’.",
+      "same": "Dezelfde tijd als dit apparaat.",
+      "take": "Tijdzone van dit apparaat gebruiken",
+      "sure": {
+        "title": "Wat gepland is naar de nieuwe tijdzone verplaatsen?",
+        "what": "Automatiseringen en herinneringen die nog de tijd van ‘{from}’ volgen: {count}. Als u ze verplaatst, houdt elk zijn uur op de klok, nu in de tijd van ‘{to}’: 08:00 blijft 08:00.",
+        "do": "Verplaatsen"
+      }
     },
     "steered": "Instructie toegevoegd. Bragnan zal er rekening mee houden.",
     "makeApp": {
@@ -9939,6 +10023,20 @@
       "sphere": "Esfera",
       "preview": "Visualização ao vivo do que ele faz"
     },
+    "zone": {
+      "label": "Fuso horário",
+      "ask": "Este dispositivo segue a hora de “{device}” e a sua conta a de “{account}”. Qual deve o Bragnan seguir?",
+      "use": "Usar “{place}”",
+      "keep": "Manter “{place}”",
+      "here": "Este dispositivo segue a hora de “{place}”.",
+      "same": "A mesma hora que este dispositivo.",
+      "take": "Usar o fuso horário deste dispositivo",
+      "sure": {
+        "title": "Passar o que está planeado para o novo fuso horário?",
+        "what": "Automações e lembretes que ainda seguem a hora de “{from}”: {count}. Se os passar, cada um mantém a sua hora no relógio, agora a de “{to}”: 08:00 continua a ser 08:00.",
+        "do": "Passar"
+      }
+    },
     "steered": "Instrução adicionada. O Bragnan terá em conta.",
     "makeApp": {
       "title": "Criar uma aplicação a partir disto",
@@ -11494,6 +11592,20 @@
       "follow": "Samma som på en bred skärm",
       "sphere": "Sfär",
       "preview": "Livevy av vad den gör"
+    },
+    "zone": {
+      "label": "Tidszon",
+      "ask": "Den här enheten följer tiden i ”{device}”, ditt konto tiden i ”{account}”. Vilken ska Bragnan följa?",
+      "use": "Använd ”{place}”",
+      "keep": "Behåll ”{place}”",
+      "here": "Den här enheten följer tiden i ”{place}”.",
+      "same": "Samma tid som den här enheten.",
+      "take": "Använd den här enhetens tidszon",
+      "sure": {
+        "title": "Flytta det som är planerat till den nya tidszonen?",
+        "what": "Automatiseringar och påminnelser som fortfarande följer tiden i ”{from}”: {count}. Om du flyttar dem behåller var och en sitt klockslag, nu efter tiden i ”{to}”: 08:00 förblir 08:00.",
+        "do": "Flytta dem"
+      }
     },
     "steered": "Instruktion tillagd. Bragnan kommer att ta hänsyn till den.",
     "makeApp": {
@@ -13051,6 +13163,20 @@
       "sphere": "Sfære",
       "preview": "Live-visning af hvad den gør"
     },
+    "zone": {
+      "label": "Tidszone",
+      "ask": "Denne enhed følger tiden i “{device}”, din konto tiden i “{account}”. Hvilken skal Bragnan følge?",
+      "use": "Brug “{place}”",
+      "keep": "Behold “{place}”",
+      "here": "Denne enhed følger tiden i “{place}”.",
+      "same": "Samme tid som denne enhed.",
+      "take": "Brug denne enheds tidszone",
+      "sure": {
+        "title": "Flyt det planlagte til den nye tidszone?",
+        "what": "Automatiseringer og påmindelser, der stadig følger tiden i “{from}”: {count}. Hvis du flytter dem, beholder hver sit klokkeslæt, nu efter tiden i “{to}”: 08:00 forbliver 08:00.",
+        "do": "Flyt dem"
+      }
+    },
     "steered": "Instruktion tilføjet. Bragnan tager det i betragtning.",
     "makeApp": {
       "title": "Lav en app af dette",
@@ -14606,6 +14732,20 @@
       "follow": "Samme som på en bred skjerm",
       "sphere": "Sfære",
       "preview": "Live-visning av hva den gjør"
+    },
+    "zone": {
+      "label": "Tidssone",
+      "ask": "Denne enheten følger tiden i «{device}», kontoen din tiden i «{account}». Hvilken skal Bragnan følge?",
+      "use": "Bruk «{place}»",
+      "keep": "Behold «{place}»",
+      "here": "Denne enheten følger tiden i «{place}».",
+      "same": "Samme tid som denne enheten.",
+      "take": "Bruk tidssonen til denne enheten",
+      "sure": {
+        "title": "Flytte det som er planlagt, til den nye tidssonen?",
+        "what": "Automatiseringer og påminnelser som fortsatt følger tiden i «{from}»: {count}. Hvis du flytter dem, beholder hver sitt klokkeslett, nå etter tiden i «{to}»: 08:00 forblir 08:00.",
+        "do": "Flytt dem"
+      }
     },
     "steered": "Instruksjon lagt til. Bragnan vil ta hensyn til den.",
     "makeApp": {
@@ -16163,6 +16303,20 @@
       "sphere": "Pallo",
       "preview": "Live-näkymä siitä, mitä se tekee"
     },
+    "zone": {
+      "label": "Aikavyöhyke",
+      "ask": "Tämän laitteen aikavyöhyke on ”{device}”, tilisi aikavyöhyke ”{account}”. Kumpaa Bragnanin tulee noudattaa?",
+      "use": "Käytä: ”{place}”",
+      "keep": "Säilytä: ”{place}”",
+      "here": "Tämän laitteen aikavyöhyke on ”{place}”.",
+      "same": "Sama aika kuin tällä laitteella.",
+      "take": "Käytä tämän laitteen aikavyöhykettä",
+      "sure": {
+        "title": "Siirretäänkö suunnitellut uudelle aikavyöhykkeelle?",
+        "what": "Automaatiot ja muistutukset, jotka noudattavat yhä aikavyöhykettä ”{from}”: {count}. Jos siirrät ne, jokainen säilyttää kellonaikansa, nyt aikavyöhykkeellä ”{to}”: 08:00 pysyy 08:00:na.",
+        "do": "Siirrä ne"
+      }
+    },
     "steered": "Ohje lisätty. Bragnan ottaa sen huomioon.",
     "makeApp": {
       "title": "Tee tästä sovellus",
@@ -17718,6 +17872,20 @@
       "follow": "与宽屏相同",
       "sphere": "球体",
       "preview": "实时操作预览"
+    },
+    "zone": {
+      "label": "时区",
+      "ask": "此设备使用“{device}”的时间，您的账户使用“{account}”的时间。Bragnan 应以哪个为准？",
+      "use": "使用“{place}”",
+      "keep": "保留“{place}”",
+      "here": "此设备使用“{place}”的时间。",
+      "same": "与此设备的时间相同。",
+      "take": "使用此设备的时区",
+      "sure": {
+        "title": "将已计划的内容移到新时区？",
+        "what": "仍按“{from}”时间运行的自动化和提醒：{count}。移动后，每一项保持原来的钟点，但改用“{to}”的时间：08:00 仍是 08:00。",
+        "do": "移动"
+      }
     },
     "steered": "已添加指令。Bragnan 将予以考虑。",
     "makeApp": {
@@ -19275,6 +19443,20 @@
       "sphere": "スフィア",
       "preview": "動作のライブ表示"
     },
+    "zone": {
+      "label": "タイムゾーン",
+      "ask": "このデバイスは「{device}」の時刻、アカウントは「{account}」の時刻になっています。Bragnan はどちらに合わせますか？",
+      "use": "「{place}」を使う",
+      "keep": "「{place}」のままにする",
+      "here": "このデバイスは「{place}」の時刻です。",
+      "same": "このデバイスと同じ時刻です。",
+      "take": "このデバイスのタイムゾーンを使う",
+      "sure": {
+        "title": "予定を新しいタイムゾーンに移しますか？",
+        "what": "まだ「{from}」の時刻で動くオートメーションとリマインダー：{count}。移すと、時計の時刻はそのままで「{to}」の時刻になります。08:00 は 08:00 のままです。",
+        "do": "移す"
+      }
+    },
     "steered": "指示が追加されました。Bragnan が考慮します。",
     "makeApp": {
       "title": "これをアプリにする",
@@ -20830,6 +21012,20 @@
       "follow": "와이드 스크린과 동일",
       "sphere": "구체",
       "preview": "수행 중인 작업의 실시간 보기"
+    },
+    "zone": {
+      "label": "시간대",
+      "ask": "이 기기는 ‘{device}’ 시간을, 계정은 ‘{account}’ 시간을 따릅니다. Bragnan이 어느 쪽을 따라야 할까요?",
+      "use": "‘{place}’ 사용",
+      "keep": "‘{place}’ 유지",
+      "here": "이 기기는 ‘{place}’ 시간을 따릅니다.",
+      "same": "이 기기와 같은 시간입니다.",
+      "take": "이 기기의 시간대 사용",
+      "sure": {
+        "title": "예정된 항목을 새 시간대로 옮길까요?",
+        "what": "아직 ‘{from}’ 시간을 따르는 자동화와 알림: {count}. 옮기면 시계의 시각은 그대로이고 ‘{to}’ 시간을 따릅니다. 08:00은 그대로 08:00입니다.",
+        "do": "옮기기"
+      }
     },
     "steered": "지시가 추가되었습니다. Bragnan이 이를 고려할 것입니다.",
     "makeApp": {
@@ -22387,6 +22583,20 @@
       "sphere": "الكرة",
       "preview": "عرض مباشر لما يفعله"
     },
+    "zone": {
+      "label": "المنطقة الزمنية",
+      "ask": "يتبع هذا الجهاز توقيت “{device}”، ويتبع حسابك توقيت “{account}”. أيهما يجب أن يتبعه Bragnan؟",
+      "use": "استخدام “{place}”",
+      "keep": "الإبقاء على “{place}”",
+      "here": "يتبع هذا الجهاز توقيت “{place}”.",
+      "same": "التوقيت نفسه على هذا الجهاز.",
+      "take": "استخدام المنطقة الزمنية لهذا الجهاز",
+      "sure": {
+        "title": "نقل ما هو مخطط إلى المنطقة الزمنية الجديدة؟",
+        "what": "عمليات الأتمتة والتذكيرات التي ما زالت تتبع توقيت “{from}”: {count}. إذا نقلتها، يحتفظ كل منها بساعته، ولكن بتوقيت “{to}”: تبقى 08:00 هي 08:00.",
+        "do": "نقلها"
+      }
+    },
     "steered": "تمت إضافة التعليمات. سيراعيها Bragnan.",
     "makeApp": {
       "title": "إنشاء تطبيق من هذا",
@@ -23942,6 +24152,20 @@
       "follow": "चौड़ी स्क्रीन के समान",
       "sphere": "गोला",
       "preview": "यह क्या करता है इसका लाइव दृश्य"
+    },
+    "zone": {
+      "label": "समय क्षेत्र",
+      "ask": "यह डिवाइस “{device}” के समय पर है और आपका खाता “{account}” के समय पर। Bragnan को किसका पालन करना चाहिए?",
+      "use": "“{place}” का उपयोग करें",
+      "keep": "“{place}” रखें",
+      "here": "यह डिवाइस “{place}” के समय पर है।",
+      "same": "इस डिवाइस के समान समय।",
+      "take": "इस डिवाइस का समय क्षेत्र लें",
+      "sure": {
+        "title": "नियोजित चीज़ें नए समय क्षेत्र में ले जाएँ?",
+        "what": "स्वचालन और रिमाइंडर जो अभी भी “{from}” के समय पर चलते हैं: {count}। ले जाने पर हर एक घड़ी का अपना समय बनाए रखता है, अब “{to}” के समय में: 08:00 वही 08:00 रहता है।",
+        "do": "ले जाएँ"
+      }
     },
     "steered": "निर्देश जोड़ा गया। Bragnan इसे ध्यान में रखेगा।",
     "makeApp": {
@@ -25499,6 +25723,20 @@
       "sphere": "Kürə",
       "preview": "Etdiklərinin canlı görünüşü"
     },
+    "zone": {
+      "label": "Saat qurşağı",
+      "ask": "Bu cihaz “{device}” saatı ilə, hesabınız isə “{account}” saatı ilə işləyir. Bragnan hansına uyğun işləsin?",
+      "use": "“{place}” istifadə et",
+      "keep": "“{place}” qalsın",
+      "here": "Bu cihaz “{place}” saatı ilə işləyir.",
+      "same": "Bu cihazla eyni saat.",
+      "take": "Bu cihazın saat qurşağını götür",
+      "sure": {
+        "title": "Planlaşdırılanlar yeni saat qurşağına keçirilsin?",
+        "what": "Hələ “{from}” saatı ilə işləyən avtomatlaşdırmalar və xatırlatmalar: {count}. Onları keçirsəniz, hər biri öz saatını saxlayır, amma “{to}” saatı ilə: 08:00 yenə 08:00 qalır.",
+        "do": "Keçir"
+      }
+    },
     "steered": "Təlimat əlavə edildi. Bragnan bunu nəzərə alacaq.",
     "makeApp": {
       "title": "Bundan tətbiq yarat",
@@ -27054,6 +27292,20 @@
       "follow": "Նույնը, ինչ լայն էկրանին",
       "sphere": "Գունդ",
       "preview": "Կենդանի տեսք, թե ինչ է անում"
+    },
+    "zone": {
+      "label": "Ժամային գոտի",
+      "ask": "Այս սարքը հետևում է «{device}» ժամին, իսկ ձեր հաշիվը՝ «{account}» ժամին։ Ո՞ր մեկին պետք է հետևի Bragnan-ը։",
+      "use": "Օգտագործել «{place}»",
+      "keep": "Պահել «{place}»",
+      "here": "Այս սարքը հետևում է «{place}» ժամին։",
+      "same": "Նույն ժամը, ինչ այս սարքում։",
+      "take": "Վերցնել այս սարքի ժամային գոտին",
+      "sure": {
+        "title": "Պլանավորվածը տեղափոխե՞լ նոր ժամային գոտի։",
+        "what": "Ավտոմատացումներ և հիշեցումներ, որոնք դեռ հետևում են «{from}» ժամին՝ {count}։ Եթե տեղափոխեք, յուրաքանչյուրը կպահպանի իր ժամը, բայց արդեն «{to}» ժամով. 08:00-ն կմնա 08:00։",
+        "do": "Տեղափոխել"
+      }
     },
     "steered": "Հրահանգն ավելացված է։ Bragnan-ը հաշվի կառնի այն։",
     "makeApp": {
@@ -28611,6 +28863,20 @@
       "sphere": "სფერო",
       "preview": "ცოცხალი ხედი იმისა, რასაც აკეთებს"
     },
+    "zone": {
+      "label": "დროის სარტყელი",
+      "ask": "ეს მოწყობილობა „{device}“-ის დროს მიჰყვება, თქვენი ანგარიში კი „{account}“-ის დროს. რომელს უნდა მიჰყვეს Bragnan?",
+      "use": "„{place}“-ის გამოყენება",
+      "keep": "„{place}“-ის დატოვება",
+      "here": "ეს მოწყობილობა „{place}“-ის დროს მიჰყვება.",
+      "same": "იგივე დრო, რაც ამ მოწყობილობაზე.",
+      "take": "ამ მოწყობილობის დროის სარტყელის გამოყენება",
+      "sure": {
+        "title": "გადავიტანოთ დაგეგმილი ახალ დროის სარტყელში?",
+        "what": "ავტომატიზაციები და შეხსენებები, რომლებიც ჯერ კიდევ „{from}“-ის დროს მიჰყვება: {count}. თუ გადაიტანთ, თითოეული ინარჩუნებს თავის საათს, უკვე „{to}“-ის დროით: 08:00 რჩება 08:00.",
+        "do": "გადატანა"
+      }
+    },
     "steered": "ინსტრუქცია დამატებულია. Bragnan გაითვალისწინებს.",
     "makeApp": {
       "title": "ამისგან აპის შექმნა",
@@ -30166,6 +30432,20 @@
       "follow": "Geniş ekrandakiyle aynı",
       "sphere": "Küre",
       "preview": "Yaptıklarının canlı görünümü"
+    },
+    "zone": {
+      "label": "Saat dilimi",
+      "ask": "Bu cihaz “{device}” saatini, hesabınız ise “{account}” saatini izliyor. Bragnan hangisini izlesin?",
+      "use": "“{place}” kullan",
+      "keep": "“{place}” kalsın",
+      "here": "Bu cihaz “{place}” saatini izliyor.",
+      "same": "Bu cihazla aynı saat.",
+      "take": "Bu cihazın saat dilimini kullan",
+      "sure": {
+        "title": "Planlananlar yeni saat dilimine taşınsın mı?",
+        "what": "Hâlâ “{from}” saatini izleyen otomasyonlar ve hatırlatıcılar: {count}. Taşırsanız her biri saatini korur, artık “{to}” saatine göre: 08:00 yine 08:00 olur.",
+        "do": "Taşı"
+      }
     },
     "steered": "Talimat eklendi. Bragnan bunu dikkate alacak.",
     "makeApp": {
@@ -31723,6 +32003,20 @@
       "sphere": "Сфера",
       "preview": "Просмотр в реальном времени того, что она делает"
     },
+    "zone": {
+      "label": "Часовой пояс",
+      "ask": "Это устройство живёт по времени «{device}», а ваша учётная запись — по времени «{account}». Какому из них следовать Bragnan?",
+      "use": "Взять «{place}»",
+      "keep": "Оставить «{place}»",
+      "here": "Это устройство живёт по времени «{place}».",
+      "same": "То же время, что и на этом устройстве.",
+      "take": "Взять часовой пояс этого устройства",
+      "sure": {
+        "title": "Перенести запланированное в новый часовой пояс?",
+        "what": "Автоматизации и напоминания, которые ещё следуют времени «{from}»: {count}. Если их перенести, каждое сохранит свой час на часах, но уже по времени «{to}»: 08:00 останется 08:00.",
+        "do": "Перенести"
+      }
+    },
     "steered": "Инструкция добавлена. Bragnan учтет её.",
     "makeApp": {
       "title": "Сделать из этого приложение",
@@ -33278,6 +33572,20 @@
       "follow": "Те саме, що на широкому екрані",
       "sphere": "Сфера",
       "preview": "Живий перегляд того, що вона робить"
+    },
+    "zone": {
+      "label": "Часовий пояс",
+      "ask": "Цей пристрій живе за часом «{device}», а ваш обліковий запис — за часом «{account}». Якого з них має дотримуватися Bragnan?",
+      "use": "Взяти «{place}»",
+      "keep": "Залишити «{place}»",
+      "here": "Цей пристрій живе за часом «{place}».",
+      "same": "Той самий час, що й на цьому пристрої.",
+      "take": "Взяти часовий пояс цього пристрою",
+      "sure": {
+        "title": "Перенести заплановане до нового часового поясу?",
+        "what": "Автоматизації та нагадування, які ще дотримуються часу «{from}»: {count}. Якщо їх перенести, кожне збереже свою годину на годиннику, але вже за часом «{to}»: 08:00 залишиться 08:00.",
+        "do": "Перенести"
+      }
     },
     "steered": "Інструкцію додано. Bragnan врахує її.",
     "makeApp": {

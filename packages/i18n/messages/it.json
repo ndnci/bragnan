@@ -371,6 +371,15 @@
     },
     "language": "Lingua",
     "timezone": "Fuso orario",
+    "deviceZone": {
+      "ask": "Questo dispositivo segue l’ora di «{device}», il suo account quella di «{account}». Quale deve seguire Bragnan?",
+      "use": "Usa «{place}»",
+      "keep": "Mantieni «{place}»",
+      "here": "Questo dispositivo segue l’ora di «{place}».",
+      "same": "La stessa ora di questo dispositivo.",
+      "take": "Usa il fuso orario di questo dispositivo",
+      "set": "Fuso orario: {place}"
+    },
     "firstName": "Nome",
     "lastName": "Cognome",
     "lastNameOptional": "Facoltativo",
@@ -15617,6 +15626,11 @@
       "title": "Eliminare questo commento?",
       "what": "Le risposte sottostanti vengono eliminate con esso. Nessuno può recuperarle.",
       "do": "Elimina"
+    },
+    "schedules": {
+      "title": "Spostare ciò che è pianificato nel nuovo fuso orario?",
+      "what": "Automazioni e promemoria che seguono ancora l’ora di «{from}»: {count}. Se li sposta, ognuno mantiene la sua ora sull’orologio, ora quella di «{to}»: le 08:00 restano le 08:00.",
+      "do": "Sposta"
     }
   },
   "brief": {

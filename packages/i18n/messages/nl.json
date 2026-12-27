@@ -371,6 +371,15 @@
     },
     "language": "Taal",
     "timezone": "Tijdzone",
+    "deviceZone": {
+      "ask": "Dit apparaat volgt de tijd van ‘{device}’, uw account die van ‘{account}’. Welke moet Bragnan volgen?",
+      "use": "‘{place}’ gebruiken",
+      "keep": "‘{place}’ behouden",
+      "here": "Dit apparaat volgt de tijd van ‘{place}’.",
+      "same": "Dezelfde tijd als dit apparaat.",
+      "take": "Tijdzone van dit apparaat gebruiken",
+      "set": "Tijdzone: {place}"
+    },
     "firstName": "Voornaam",
     "lastName": "Achternaam",
     "lastNameOptional": "Optioneel",
@@ -15617,6 +15626,11 @@
       "title": "Deze opmerking verwijderen?",
       "what": "De antwoorden eronder verdwijnen ermee. Niemand kan ze terughalen.",
       "do": "Verwijderen"
+    },
+    "schedules": {
+      "title": "Wat gepland is naar de nieuwe tijdzone verplaatsen?",
+      "what": "Automatiseringen en herinneringen die nog de tijd van ‘{from}’ volgen: {count}. Als u ze verplaatst, houdt elk zijn uur op de klok, nu in de tijd van ‘{to}’: 08:00 blijft 08:00.",
+      "do": "Verplaatsen"
     }
   },
   "brief": {

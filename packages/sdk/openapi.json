@@ -8906,6 +8906,63 @@
         }
       }
     },
+    "/api/v1/automations/time-zones": {
+      "get": {
+        "tags": [
+          "automations"
+        ],
+        "summary": "The automations and reminders to come that go by another time zone than the account: made before it changed, or meant for\nelsewhere.",
+        "operationId": "listAutomationZones",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AutomationZones"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "automations"
+        ],
+        "summary": "Those that go by `from` go by the time zone of the account instead, at the same hour of the clock: 08:00 stays 08:00.",
+        "operationId": "followTimeZone",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FollowTimeZone"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FollowedTimeZone"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/automations/{id}": {
       "get": {
         "tags": [
@@ -44465,6 +44522,38 @@
           "manual"
         ]
       },
+      "AutomationZone": {
+        "type": "object",
+        "description": "A zone other than the one of the account, and how many automations and reminders go by it.",
+        "required": [
+          "timezone",
+          "count"
+        ],
+        "properties": {
+          "count": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "timezone": {
+            "type": "string"
+          }
+        }
+      },
+      "AutomationZones": {
+        "type": "object",
+        "description": "The time zone of the account, and those its automations and reminders still go by (ADR-0227).",
+        "required": [
+          "others"
+        ],
+        "properties": {
+          "others": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AutomationZone"
+            }
+          }
+        }
+      },
       "AutonomyLevel": {
         "type": "string",
         "enum": [
@@ -51768,6 +51857,31 @@
             ],
             "format": "uuid",
             "description": "Move under this folder (`null`: the workspace root)."
+          }
+        }
+      },
+      "FollowTimeZone": {
+        "type": "object",
+        "required": [
+          "from"
+        ],
+        "properties": {
+          "from": {
+            "type": "string",
+            "description": "The IANA zone they go by now."
+          }
+        }
+      },
+      "FollowedTimeZone": {
+        "type": "object",
+        "required": [
+          "moved"
+        ],
+        "properties": {
+          "moved": {
+            "type": "integer",
+            "format": "int64",
+            "description": "How many automations and reminders changed."
           }
         }
       },
@@ -62618,6 +62732,8 @@
           "hide_personal",
           "hidden_words",
           "health_online",
+          "timezone_guessed",
+          "timezone_kept",
           "header"
         ],
         "properties": {
@@ -62740,6 +62856,14 @@
           "tasks_alone": {
             "type": "boolean",
             "description": "The tasks left to the assistant are begun by it (ADR-0163)."
+          },
+          "timezone_guessed": {
+            "type": "boolean",
+            "description": "The time zone was guessed when the account was made (by the installer, or for a company account): a client sets\nthe one of the device, without asking."
+          },
+          "timezone_kept": {
+            "type": "string",
+            "description": "The time zone of a device they prefer not to follow: a client does not ask about it again. Empty for none."
           },
           "together": {
             "type": "boolean",
@@ -74120,6 +74244,13 @@
               "boolean",
               "null"
             ]
+          },
+          "timezone_kept": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The time zone of a device not to follow, empty for none."
           },
           "together": {
             "type": [

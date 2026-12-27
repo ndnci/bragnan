@@ -959,8 +959,14 @@ enum ChatsCmd {
 
 #[derive(Subcommand)]
 enum SettingsCmd {
-    /// Change one
-    Set { name: String, value: String },
+    /// Change one: `bragnan settings set timezone here` takes the time zone of this computer
+    Set {
+        name: String,
+        value: String,
+        /// With `timezone`: the automations and reminders that go by this zone go by the new one, at the same hour
+        #[arg(long, value_name = "ZONE")]
+        schedules_from: Option<String>,
+    },
     /// How the home screen can be arranged, each drawn
     Layouts {
         /// Only this one
@@ -1501,7 +1507,15 @@ async fn run(cli: Cli) -> Result<u8> {
         },
         Cmd::Settings { action } => match action {
             None => settings::mine(c, out).await?,
-            Some(SettingsCmd::Set { name, value }) => settings::set_mine(c, &name, &value, out).await?,
+            Some(SettingsCmd::Set {
+                name,
+                value,
+                schedules_from,
+            }) => match name.as_str() {
+                "timezone" => settings::set_zone(c, &value, schedules_from.as_deref(), out).await?,
+                _ if schedules_from.is_some() => anyhow::bail!("--schedules-from goes with timezone"),
+                _ => settings::set_mine(c, &name, &value, out).await?,
+            },
             Some(SettingsCmd::Layouts {
                 phone,
                 ask: Some(words),

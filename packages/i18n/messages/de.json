@@ -371,6 +371,15 @@
     },
     "language": "Sprache",
     "timezone": "Zeitzone",
+    "deviceZone": {
+      "ask": "Dieses Gerät geht nach der Zeit von „{device}“, Ihr Konto nach der von „{account}“. Nach welcher soll sich Bragnan richten?",
+      "use": "„{place}“ verwenden",
+      "keep": "„{place}“ behalten",
+      "here": "Dieses Gerät geht nach der Zeit von „{place}“.",
+      "same": "Dieselbe Zeit wie dieses Gerät.",
+      "take": "Zeitzone dieses Geräts verwenden",
+      "set": "Zeitzone: {place}"
+    },
     "firstName": "Vorname",
     "lastName": "Nachname",
     "lastNameOptional": "Optional",
@@ -15617,6 +15626,11 @@
       "title": "Diesen Kommentar löschen?",
       "what": "Die Antworten darunter werden mitgelöscht. Niemand kann sie wiederherstellen.",
       "do": "Löschen"
+    },
+    "schedules": {
+      "title": "Geplantes in die neue Zeitzone übernehmen?",
+      "what": "Automatisierungen und Erinnerungen, die noch nach der Zeit von „{from}“ gehen: {count}. Wenn Sie sie übernehmen, behält jede ihre Uhrzeit, nun nach der Zeit von „{to}“: 08:00 bleibt 08:00.",
+      "do": "Übernehmen"
     }
   },
   "brief": {

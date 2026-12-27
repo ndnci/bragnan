@@ -162,14 +162,15 @@ pub async fn update(db: &Db, scope: Scope, u: ProfileUpdate) -> Result<Me, Error
 
     let mut tx = db.scoped(scope).await?;
     sqlx::query(
-        "UPDATE users SET first_name = coalesce($1, first_name), last_name = coalesce($7, last_name),
+        r#"UPDATE users SET first_name = coalesce($1, first_name), last_name = coalesce($7, last_name),
                 locale = coalesce($2, locale),
-                theme = coalesce($3, theme), timezone = coalesce($4, timezone),
+                theme = coalesce($3, theme), timezone = coalesce($4::text, timezone),
                 onboarding_done_at = CASE WHEN $5::bool IS NULL THEN onboarding_done_at
                                           WHEN $5 THEN coalesce(onboarding_done_at, now()) ELSE NULL END,
-                preferences = preferences || coalesce($6, '{}'::jsonb),
+                preferences = preferences || coalesce($6, '{}'::jsonb)
+                    || CASE WHEN $4::text IS NULL THEN '{}'::jsonb ELSE '{"timezone_guessed": false}'::jsonb END,
                 updated_at = now()
-         WHERE id = app_user()",
+         WHERE id = app_user()"#,
     )
     .bind(first_name)
     .bind(locale)

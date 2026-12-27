@@ -61,6 +61,7 @@ export type MeUpdate = {
   theme?: string;
   timezone?: string;
   onboarding_done?: boolean;
+  preferences?: { timezone_kept?: string };
 };
 
 export function useUpdateMe() {

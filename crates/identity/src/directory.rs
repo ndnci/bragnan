@@ -304,7 +304,8 @@ async fn admit(
         .execute(&mut **tx)
         .await
         .map_err(db_err)?;
-        let ids = bootstrap::insert_first_admin(tx, &email, &name, &locale, "UTC", None).await?;
+        let ids =
+            bootstrap::insert_first_admin(tx, &email, &name, &locale, bootstrap::Zone::UNKNOWN, None).await?;
         insert_identity(tx, way, ids.tenant_id, ids.user_id, who, Some(&email)).await?;
         audit_entry(
             tx,
@@ -364,8 +365,9 @@ pub(crate) async fn create_account(
 ) -> Result<Option<Uuid>, Error> {
     let user = bragnan_core::ids::new_id();
     let made = sqlx::query(
-        "INSERT INTO users (id, tenant_id, email, first_name, last_name, locale, timezone)
-         VALUES ($1, $2, $3, $4, $5, $6, 'UTC') ON CONFLICT DO NOTHING",
+        // The company's directory does not say where they are: their first device does (ADR-0227).
+        r#"INSERT INTO users (id, tenant_id, email, first_name, last_name, locale, timezone, preferences)
+         VALUES ($1, $2, $3, $4, $5, $6, 'UTC', '{"timezone_guessed": true}') ON CONFLICT DO NOTHING"#,
     )
     .bind(user)
     .bind(tenant)

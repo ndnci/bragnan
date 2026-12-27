@@ -1,6 +1,7 @@
 # A workspace of its own, like runtimes/js: it needs the window libraries of the system, which neither the
 # server nor its images have (ADR-0143).
 [workspace]
+exclude = ["vendor"]
 
 [package]
 name = "bragnan-desktop"
@@ -10,6 +11,10 @@ edition = "2024"
 license = "Apache-2.0"
 publish = false
 rust-version = "1.100"
+
+# The same plugin with a zbus that has no known flaw: its Cargo.toml says until when.
+[patch.crates-io]
+tauri-plugin-single-instance = { path = "vendor/tauri-plugin-single-instance" }
 
 [build-dependencies]
 tauri-build = "2.8.1"
@@ -40,6 +45,7 @@ bragnan-computer = { path = "../../../crates/computer", features = ["here"] }
 bragnan-paired = { path = "../../../crates/paired" }
 gethostname = "1.1"
 notify-rust = "4.19"
+open = "5.4.5"
 reqwest = { version = "0.13", default-features = false }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
@@ -49,7 +55,6 @@ tauri-plugin-autostart = "2.7.0"
 tauri-plugin-deep-link = "2.6.3"
 tauri-plugin-dialog = "2.9.0"
 tauri-plugin-global-shortcut = "2.4.1"
-tauri-plugin-opener = "2.7.3"
 tauri-plugin-single-instance = { version = "2.5.5", features = ["deep-link"] }
 # Its window for the password of the system is never used (src/update.rs), nor what reads compressed files.
 tauri-plugin-updater = { version = "2.14.1", default-features = false }

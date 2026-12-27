@@ -3,11 +3,13 @@
 import { Button, Switch, Tabs, useMantineColorScheme } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { useMergedRef } from "@mantine/hooks";
-import { IconDeviceDesktop, IconLogout, IconMoon, IconSun } from "@tabler/icons-react";
+import { IconDeviceDesktop, IconLogout, IconMapPin, IconMoon, IconSun } from "@tabler/icons-react";
+import { cityOf, sameHours } from "@bragnan/client/timeZone";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { Fragment, useEffect, useRef, useState } from "react";
 import { useLogout, useMe, useRevokeSession, useSessions, useUpdateMe } from "@/lib/api";
+import { useDeviceZone, useMoveSchedules } from "@/lib/deviceZone";
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { setLocaleCookie } from "@/lib/locale";
 import { setPointerLight, usePointerLight } from "@/lib/pointerLight";
@@ -302,6 +304,8 @@ function General() {
   const router = useRouter();
   const { setColorScheme } = useMantineColorScheme();
   const pointerLight = usePointerLight();
+  const device = useDeviceZone();
+  const moveSchedules = useMoveSchedules();
   if (!me) return <PanelSkeleton />;
   const errs = fieldErrors(update.error, t);
 
@@ -322,6 +326,16 @@ function General() {
           closeButtonProps: { "aria-label": t("common.close") },
         }),
     });
+
+  // Who chooses another time than the one of this device is not asked about it on the home screen.
+  const zoneOf = (timezone: string) =>
+    timezone === me.user.timezone
+      ? {}
+      : {
+          timezone,
+          ...(device && !sameHours(timezone, device) && { preferences: { timezone_kept: device } }),
+        };
+  const movePlanned = (timezone: string) => void moveSchedules(me.user.timezone, timezone);
 
   return (
     <div className="grid gap-3 md:grid-cols-2">
@@ -365,12 +379,17 @@ function General() {
         <CardHours />
       </section>
       <ProfileForm
-        key={`${me.user.first_name}|${me.user.last_name}|${me.user.timezone}`}
+        key={`${me.user.first_name}|${me.user.last_name}`}
         initialName={{ first: me.user.first_name, last: me.user.last_name }}
         initialTz={me.user.timezone}
         errors={errs}
         pending={update.isPending}
-        onSave={(name, timezone) => save({ first_name: name.first, last_name: name.last, timezone })}
+        onSave={(name, timezone) =>
+          save({ first_name: name.first, last_name: name.last, ...zoneOf(timezone) }, () =>
+            movePlanned(timezone),
+          )
+        }
+        onZone={(timezone) => save({ timezone }, () => movePlanned(timezone))}
       />
       <MyRole />
     </div>
@@ -415,10 +434,17 @@ function ProfileForm(props: {
   errors: Record<string, string>;
   pending: boolean;
   onSave: (name: PersonName, tz: string) => void;
+  onZone: (tz: string) => void;
 }) {
   const t = useTranslations();
   const [name, setName] = useState(props.initialName);
   const [tz, setTz] = useState(props.initialTz);
+  // Changed elsewhere (the question of the home screen, the button below): the names being written stay.
+  const [savedTz, setSavedTz] = useState(props.initialTz);
+  if (savedTz !== props.initialTz) {
+    setSavedTz(props.initialTz);
+    setTz(props.initialTz);
+  }
   return (
     <section className="rounded-2xl border border-line bg-bg p-4">
       <AvatarSettings />
@@ -430,12 +456,35 @@ function ProfileForm(props: {
         value={tz}
         onChange={setTz}
         error={props.errors.timezone}
-        mb="sm"
+        mb="xs"
       />
+      <DeviceZone chosen={tz} pending={props.pending} onTake={props.onZone} />
       <Button onClick={() => props.onSave(name, tz)} loading={props.pending}>
         {t("common.save")}
       </Button>
     </section>
+  );
+}
+
+/** The time zone of this device, under the list: the same, or the button that takes it. */
+function DeviceZone(props: { chosen: string; pending: boolean; onTake: (tz: string) => void }) {
+  const t = useTranslations("settings.deviceZone");
+  const device = useDeviceZone();
+  if (!device) return null;
+  if (sameHours(props.chosen, device)) return <p className="m-0 mb-3 text-xs text-muted">{t("same")}</p>;
+  return (
+    <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-2" data-testid="device-zone">
+      <p className="m-0 text-xs text-muted">{t("here", { place: cityOf(device) })}</p>
+      <Button
+        size="xs"
+        variant="light"
+        leftSection={<IconMapPin size={14} aria-hidden="true" />}
+        loading={props.pending}
+        onClick={() => props.onTake(device)}
+      >
+        {t("take")}
+      </Button>
+    </div>
   );
 }
 

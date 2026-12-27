@@ -157,7 +157,7 @@ async fn full_web_and_mobile_flow() {
     assert_eq!(b["user"]["theme"], "dark");
     assert_eq!(
         b["user"]["preferences"],
-        json!({ "steps_open": false, "cards_open": true, "cards_hours": 0, "cards_private": true, "hologram": true, "layout": "instance", "layout_phone": "same", "sphere": "layout", "learning": "instance", "topics": "instance", "corrections": true, "corrections_topics": true, "corrections_files": true, "corrections_tasks": true, "corrections_approvals": true, "corrections_notifications": true, "corrections_drafts": true, "corrections_limits": true, "go_on_alone": 0, "tasks_alone": true, "urgent": "all", "together": true, "helpers_talk": true, "memory_tidy": "propose", "automation_care": true, "sort_files": true, "second_opinion": "free", "hide_personal": false, "hidden_words": [], "health_online": false, "header": [] })
+        json!({ "steps_open": false, "cards_open": true, "cards_hours": 0, "cards_private": true, "hologram": true, "layout": "instance", "layout_phone": "same", "sphere": "layout", "learning": "instance", "topics": "instance", "corrections": true, "corrections_topics": true, "corrections_files": true, "corrections_tasks": true, "corrections_approvals": true, "corrections_notifications": true, "corrections_drafts": true, "corrections_limits": true, "go_on_alone": 0, "tasks_alone": true, "urgent": "all", "together": true, "helpers_talk": true, "memory_tidy": "propose", "automation_care": true, "sort_files": true, "second_opinion": "free", "hide_personal": false, "hidden_words": [], "health_online": false, "header": [], "timezone_guessed": false, "timezone_kept": "" })
     );
 
     // The two names, and the whole one from a client that does not know them (ADR-0120).
@@ -275,7 +275,7 @@ async fn full_web_and_mobile_flow() {
         if status == StatusCode::OK {
             assert_eq!(
                 b["user"]["preferences"],
-                json!({ "steps_open": false, "cards_open": false, "cards_hours": 72, "cards_private": true, "hologram": true, "layout": "instance", "layout_phone": "same", "sphere": "layout", "learning": "instance", "topics": "instance", "corrections": true, "corrections_topics": true, "corrections_files": true, "corrections_tasks": true, "corrections_approvals": true, "corrections_notifications": true, "corrections_drafts": true, "corrections_limits": true, "go_on_alone": 0, "tasks_alone": true, "urgent": "all", "together": true, "helpers_talk": true, "memory_tidy": "propose", "automation_care": true, "sort_files": true, "second_opinion": "free", "hide_personal": false, "hidden_words": [], "health_online": false, "header": [] })
+                json!({ "steps_open": false, "cards_open": false, "cards_hours": 72, "cards_private": true, "hologram": true, "layout": "instance", "layout_phone": "same", "sphere": "layout", "learning": "instance", "topics": "instance", "corrections": true, "corrections_topics": true, "corrections_files": true, "corrections_tasks": true, "corrections_approvals": true, "corrections_notifications": true, "corrections_drafts": true, "corrections_limits": true, "go_on_alone": 0, "tasks_alone": true, "urgent": "all", "together": true, "helpers_talk": true, "memory_tidy": "propose", "automation_care": true, "sort_files": true, "second_opinion": "free", "hide_personal": false, "hidden_words": [], "health_online": false, "header": [], "timezone_guessed": false, "timezone_kept": "" })
             );
         } else {
             assert_eq!(b["fields"][0]["field"], "cards_hours", "{b}");
@@ -1567,6 +1567,23 @@ async fn automations_crud_preview_and_signed_webhooks() {
     let (s, _, a) = call(&app, send("PUT", &format!("/api/v1/automations/{id}"), renamed)).await;
     assert_eq!(s, StatusCode::OK, "{a}");
     assert_eq!(a["name"], "Monday review");
+
+    // The account changes its time zone: what is planned follows only when it is asked to (ADR-0227).
+    let zones = "/api/v1/automations/time-zones";
+    let (s, _, _) = call(
+        &app,
+        send("PATCH", "/api/v1/me", json!({ "timezone": "Asia/Tokyo" })),
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK);
+    let (_, _, z) = call(&app, get(zones)).await;
+    assert_eq!(z["others"], json!([{ "timezone": "Europe/Paris", "count": 1 }]));
+    let (s, _, z) = call(&app, send("POST", zones, json!({ "from": "Europe/Paris" }))).await;
+    assert_eq!((s, z), (StatusCode::OK, json!({ "moved": 1 })));
+    let (_, _, z) = call(&app, get(zones)).await;
+    assert_eq!(z["others"], json!([]));
+    let (_, _, a) = call(&app, get(&format!("/api/v1/automations/{id}"))).await;
+    assert_eq!(a["timezone"], "Asia/Tokyo");
 
     let (s, _, a) = call(
         &app,

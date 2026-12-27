@@ -48,6 +48,8 @@ interface Web {
   corrections: { proposals: Texts };
   inbox: { kinds: Texts };
   settings: {
+    timezone: string;
+    deviceZone: Texts;
     tabs: { permissions: string; notifications: string; import: string };
     layout: Texts & { phone: Texts; sphere: { label: string }; preview: { label: string } };
   };
@@ -57,7 +59,12 @@ interface Web {
   thread: Texts;
   message: Texts;
   interpreter: Texts;
-  confirms: { importing: Texts; healthData: { title: string; do: string }; fileComment: Texts };
+  confirms: {
+    importing: Texts;
+    healthData: { title: string; do: string };
+    fileComment: Texts;
+    schedules: Texts;
+  };
   agentImports: Texts &
     Record<"preview" | "report" | "digest" | "steps", Texts> & { report: { left: Texts } };
   guide: Record<"next" | "back" | "done" | "leave" | "progress", string> & {
@@ -116,6 +123,11 @@ function shared() {
               ...only(web.settings.layout.phone, "names hints sameAs follow"),
               sphere: web.settings.layout.sphere.label,
               preview: web.settings.layout.preview.label,
+            },
+            zone: {
+              label: web.settings.timezone,
+              ...only(web.settings.deviceZone, "ask use keep here same take"),
+              sure: web.confirms.schedules,
             },
             steered: web.run.steered,
             makeApp: {

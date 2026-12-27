@@ -371,6 +371,15 @@
     },
     "language": "Språk",
     "timezone": "Tidssone",
+    "deviceZone": {
+      "ask": "Denne enheten følger tiden i «{device}», kontoen din tiden i «{account}». Hvilken skal Bragnan følge?",
+      "use": "Bruk «{place}»",
+      "keep": "Behold «{place}»",
+      "here": "Denne enheten følger tiden i «{place}».",
+      "same": "Samme tid som denne enheten.",
+      "take": "Bruk tidssonen til denne enheten",
+      "set": "Tidssone: {place}"
+    },
     "firstName": "Fornavn",
     "lastName": "Etternavn",
     "lastNameOptional": "Valgfritt",
@@ -15617,6 +15626,11 @@
       "title": "Slett denne kommentaren?",
       "what": "Svarene under den forsvinner med den. Ingen kan få dem tilbake.",
       "do": "Slett"
+    },
+    "schedules": {
+      "title": "Flytte det som er planlagt, til den nye tidssonen?",
+      "what": "Automatiseringer og påminnelser som fortsatt følger tiden i «{from}»: {count}. Hvis du flytter dem, beholder hver sitt klokkeslett, nå etter tiden i «{to}»: 08:00 forblir 08:00.",
+      "do": "Flytt dem"
     }
   },
   "brief": {

@@ -371,6 +371,15 @@
     },
     "language": "Språk",
     "timezone": "Tidszon",
+    "deviceZone": {
+      "ask": "Den här enheten följer tiden i ”{device}”, ditt konto tiden i ”{account}”. Vilken ska Bragnan följa?",
+      "use": "Använd ”{place}”",
+      "keep": "Behåll ”{place}”",
+      "here": "Den här enheten följer tiden i ”{place}”.",
+      "same": "Samma tid som den här enheten.",
+      "take": "Använd den här enhetens tidszon",
+      "set": "Tidszon: {place}"
+    },
     "firstName": "Förnamn",
     "lastName": "Efternamn",
     "lastNameOptional": "Valfritt",
@@ -15617,6 +15626,11 @@
       "title": "Ta bort den här kommentaren?",
       "what": "Svaren under den följer med. Ingen kan få tillbaka dem.",
       "do": "Ta bort"
+    },
+    "schedules": {
+      "title": "Flytta det som är planerat till den nya tidszonen?",
+      "what": "Automatiseringar och påminnelser som fortfarande följer tiden i ”{from}”: {count}. Om du flyttar dem behåller var och en sitt klockslag, nu efter tiden i ”{to}”: 08:00 förblir 08:00.",
+      "do": "Flytta dem"
     }
   },
   "brief": {
