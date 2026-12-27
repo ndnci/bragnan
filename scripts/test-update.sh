@@ -30,6 +30,7 @@ tmp="$(mktemp -d)"
 dir="$tmp/bragnan"
 project="bragnan-up-$$"
 broken="broken-$$"
+manager_here=""
 log="$tmp/out.log"
 images_before="$(docker image ls --format '{{.Repository}}:{{.Tag}}')"
 step() { printf '\n\033[1m==> %s\033[0m\n' "$*"; }
@@ -52,7 +53,7 @@ cleanup() {
   done
   while IFS= read -r ref; do
     case "$ref" in
-      *bragnan-*:"$FROM" | *bragnan-*:"$broken") grep -qxF "$ref" <<<"$images_before" || docker image rm "$ref" >/dev/null 2>&1 || true ;;
+      *bragnan-*:"$FROM" | *bragnan-*:"$broken" | "$manager_here:$TAG") grep -qxF "$ref" <<<"$images_before" || docker image rm "$ref" >/dev/null 2>&1 || true ;;
     esac
   done < <(docker image ls --format '{{.Repository}}:{{.Tag}}')
   rm -rf "$tmp"
@@ -122,6 +123,10 @@ is_all_there
 migrations="$(psql "SELECT count(*) FROM _sqlx_migrations")"
 rows >"$tmp/rows"
 env_before="$(sha256sum <"$dir/.env")"
+# An update keeps the name of the manager's image that the installation has: the one to test takes that name.
+manager_here="$(sed -n 's/^BRAGNAN_MANAGER_IMAGE=//p' "$dir/.env")"
+check "the installation names its manager's image" test -n "$manager_here"
+docker tag "$manager_image:$TAG" "$manager_here:$TAG"
 
 # The files of this checkout, as a release has them, given to the installer that is there: it hands over to the new one.
 update_to() { # version
@@ -137,7 +142,7 @@ step "a version that changes the database and does not start"
 printf 'FROM %s\nCMD ["sh", "-c", "bragnan db migrate && exit 1"]\n' "$SERVER_IMAGE:$TAG" |
   docker build -q -t "$SERVER_IMAGE:$broken" - >/dev/null
 docker tag "$WEB_IMAGE:$TAG" "$WEB_IMAGE:$broken"
-docker tag "$manager_image:$TAG" "$manager_image:$broken"
+docker tag "$manager_image:$TAG" "$manager_here:$broken"
 if update_to "$broken"; then die "FAILED: an update to a version that does not start is said to have worked"; fi
 check "it says that $FROM runs again" grep -q "$broken did not start here, so $FROM runs again with your data" "$log"
 check "the database had changed, and was put back" grep -q "the database as the new version left it is kept as" "$log"
