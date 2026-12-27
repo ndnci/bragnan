@@ -124,7 +124,7 @@ Chatbox. Ce que vous avez est sauvegardé juste avant, une importation peut êtr
 est conservée, chiffrée, jusqu’à ce que vous la supprimiez. Le [guide](docs/guide/import-from-another-assistant.md) explique comment obtenir le fichier
 depuis chacun d’eux, et ce que certains omettent.
 
-<!-- from 13216164cee4 -->
+<!-- from b77982f04e25 -->
 ## Ce qu’il fait
 
 - **Une mémoire que vous voyez.** Ce qu’il apprend est classé par sujets et projets, avec la source. Vous le corrigez, l’exportez ou le faites oublier ; le mode privé l’empêche d’apprendre.
@@ -135,6 +135,7 @@ depuis chacun d’eux, et ce que certains omettent.
 - **D’un enregistrement à ses notes.** Joignez une réunion ou un mémo vocal : ce qui est dit est retranscrit avec ses horodatages, puis résumé, avec ce qui a été décidé et les tâches à faire.
 - **Redemander, et comparer.** Modifiez un message que vous avez envoyé et Bragnan répond à partir de là, la première version conservée à côté. Posez la même question à plusieurs modèles et lisez leurs réponses côte à côte, avec le coût de chacun.
 - **Un interprète.** Deux personnes qui ne partagent pas de langue parlent chacune la leur : Bragnan l’écrit et le dit dans l’autre, et n’en garde aucun souvenir.
+- **Parlez comme au téléphone.** Avec votre propre modèle en temps réel, il répond aussitôt, s’arrête quand vous parlez, et vous pouvez lui montrer votre caméra ou votre écran. Il peut aussi appeler un numéro pour vous, une fois que vous avez approuvé l’appel. Les deux sont expérimentaux, et désactivés au départ.
 - **N’importe quel modèle, de vrais budgets.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, des passerelles comme OpenRouter et Vercel AI Gateway, une douzaine d’hébergeurs de modèles ouverts, n’importe quel serveur compatible OpenAI, ou Ollama. Des bascules entre modèles, des prix que vous fixez, et des limites de dépenses vérifiées dans la base de données avant chaque appel.
 - **Des modèles que vous entraînez vous-même.** Un petit modèle sur l’un de vos tableaux, qui dit d’abord s’il fait mieux qu’une supposition ; un modèle de langage formé à une tâche à partir d’exemples que vous avez corrigés ; un robot qui apprend à marcher dans une simulation. Les trois depuis un écran, ou en demandant.
 - **Ou des modèles sur votre propre matériel.** D’un bouton, un administrateur télécharge des modèles qui tournent sur le serveur : texte, images, vidéo, musique, parole. Chacun dit si votre machine peut le faire tourner. Optionnel, et absent jusqu’à ce que vous le demandiez.
@@ -148,7 +149,7 @@ depuis chacun d’eux, et ce que certains omettent.
 - **Recherche approfondie, dans un budget.** Il cherche sur le web et dans les articles scientifiques, lit des PDF et des documents bureautiques, envoie des assistants en parallèle et rend compte en cours de route ; chaque demande peut avoir son propre budget et son propre temps, modifiables pendant l’exécution. Des kits scientifiques (données, R, CAO, chimie, biologie…) donnent à son atelier les outils d’un domaine.
 - **Rôles et autonomie.** Les rôles définissent ce que chaque personne peut faire et dépenser ; trois modes, de prudent à libre, fixent à quel point l’assistant peut agir sans demander, et tout reste ajustable.
 - **Surveillé par un second regard.** Là où il agit sans demander, chaque action importante est d’abord comparée à votre demande. Les ordres cachés dans les pages et les e-mails sont retirés, les clés et les numéros de carte ne partent jamais sans vous, et vos données personnelles peuvent être cachées du service de votre modèle.
-- **Partout où vous êtes.** L’app web, une app téléphone, une extension navigateur et une commande pour votre terminal, appairés directement à votre instance ; ce que vous partagez avec elle depuis n’importe quelle app de votre téléphone ; 22 apps de chat, de Telegram, WhatsApp, Signal, Slack, Teams et Matrix à IRC, XMPP, LINE, Zalo, Feishu et DingTalk ; des notifications dans ntfy, Gotify, Pushover ou un webhook signé à vous ; la voix dans le navigateur ou sur le serveur. En 22 langues, de l’anglais à l’arabe, au chinois et à l’ukrainien.
+- **Partout où vous êtes.** L’app web, une app téléphone, une extension navigateur et une commande pour votre terminal, appairés directement à votre instance ; ce que vous partagez avec elle depuis n’importe quelle app de votre téléphone ; 22 apps de chat, de Telegram, WhatsApp, Signal, Slack, Teams et Matrix à IRC, XMPP, LINE, Zalo, Feishu et DingTalk ; des notifications dans ntfy, Gotify, Pushover ou un webhook signé à vous ; la voix dans le navigateur ou sur le serveur, et la dictée dans n’importe quel programme de votre ordinateur. En 22 langues, de l’anglais à l’arabe, au chinois et à l’ukrainien.
 - **Conçu pour être exécuté.** Un centre de santé, des statistiques, des métriques Prometheus, des avis de mise à jour signés, des sauvegardes chiffrées et des restaurations sûres.
 
 <!-- from c2e7f31b28db -->
