@@ -70,7 +70,7 @@ pub struct TopicDto {
     pub question: String,
     /// As the `state` of a card.
     pub state: String,
-    /// How many requests the topic holds.
+    /// How many requests the topic holds. The versions of one message count once.
     pub requests: i64,
     /// Tokens the models read and wrote for all of them, helpers included.
     pub tokens: i64,

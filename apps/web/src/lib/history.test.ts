@@ -1,3 +1,4 @@
+import { NO_OPTIONS } from "@bragnan/client/requestLimits";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { hrefOf, nextTrail } from "./history";
 import { keepNext, takeNext } from "./nextPage";
@@ -51,6 +52,39 @@ describe("where the app is", () => {
     expect(route()).toEqual({ panel: null, request: ID });
     ui.closePanel();
     expect(route()).toEqual({ panel: null, request: ID });
+  });
+
+  it("closes the interpreter on what was under it", () => {
+    const ui = useUi.getState();
+    ui.setInterpreterOpen(true);
+    expect(route()).toEqual({ panel: null, interpreter: true });
+    ui.setInterpreterOpen(false);
+    expect(route()).toEqual({ panel: null });
+    ui.openRequest({ id: ID, question: "Q", conversationId: ID });
+    ui.setInterpreterOpen(true);
+    ui.setInterpreterOpen(false);
+    expect(route()).toEqual({ panel: null, request: ID });
+  });
+
+  it("keeps the message being changed over its conversation, and lets go of it elsewhere", () => {
+    const ui = useUi.getState();
+    const editing = { id: ID, text: "Q", files: [], options: NO_OPTIONS };
+    const start = () => {
+      ui.openRequest({ id: ID, question: "Q", conversationId: ID });
+      ui.setEditing(editing);
+    };
+    start();
+    ui.openPanel("files");
+    ui.closePanel();
+    expect(useUi.getState().editing).toBe(editing);
+    ui.openRequest({ id: ID.replace("018f", "019f"), question: "R", conversationId: ID });
+    expect(useUi.getState().editing).toBeNull();
+    start();
+    ui.go(HOME);
+    expect(useUi.getState().editing).toBeNull();
+    start();
+    ui.draftRequest("Make it an app");
+    expect(useUi.getState().editing).toBeNull();
   });
 
   it("opens what a notification is about", () => {

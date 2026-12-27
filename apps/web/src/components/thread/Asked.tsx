@@ -1,9 +1,11 @@
 "use client";
 
-import { useTranslations } from "next-intl";
 import type { OtherRequest } from "@bragnan/client/urgent";
+import { useTranslations } from "next-intl";
+import { useEditMessage, useIsEdited } from "@/lib/versions";
 import { HandedBy } from "./HandedBy";
 import { MessageTools, useMessageMenu } from "./MessageMenu";
+import { MessageVersions } from "./MessageVersions";
 
 /** What the person asked, as their message in a thread or over its answer, with what can be done with it. */
 export function Asked({
@@ -21,11 +23,22 @@ export function Asked({
 }) {
   const t = useTranslations("run");
   const { press, ...menu } = useMessageMenu();
+  const edit = useEditMessage(runId);
+  const edited = useIsEdited(runId);
   return (
     <>
       <HandedBy by={handedBy} />
-      <div className="asked">
-        <MessageTools runId={runId} question={question} busy={busy} menu={menu} />
+      <div className="asked" data-edited={edited || undefined}>
+        <span className="asked-side">
+          <MessageTools
+            runId={runId}
+            question={question}
+            busy={busy}
+            menu={menu}
+            onEdit={handedBy ? undefined : edit}
+          />
+          <MessageVersions runId={runId} />
+        </span>
         {/* Files alone, or the part of a helper, which nobody wrote here: no empty message. */}
         {question.trim() !== "" && (
           <div className="answer-asked" data-held {...press}>

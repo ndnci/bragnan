@@ -1,12 +1,13 @@
 import countries from "@bragnan/reference/countries.json";
 import currencies from "@bragnan/reference/currencies.json";
+import languages from "@bragnan/reference/languages.json";
 import regions from "@bragnan/reference/regions.json";
 import type { Option, OptionData } from "./options";
 
 /** The values the server accepts where the whole list is known (`packages/reference`). */
 
 /** Its name in a language, or in English when the browser does not have that language. */
-export function nameOf(type: "currency" | "region", code: string, locale: string): string {
+export function nameOf(type: "currency" | "region" | "language", code: string, locale: string): string {
   for (const l of [locale, "en"]) {
     try {
       const name = new Intl.DisplayNames([l], { type, fallback: "none" }).of(code);
@@ -68,6 +69,21 @@ export function countryOptions(current: string | null, locale: string): Option[]
       label: nameOf("region", code, locale),
       hint: code,
       keywords: nameOf("region", code, "en"),
+    }))
+    .sort((a, b) => a.label.localeCompare(b.label, locale));
+}
+
+/** The languages people speak, by name, with the name each has among its own. */
+export function languageOptions(locale: string): Option[] {
+  return languages
+    .map(({ code, name, own }: { code: string; name: string; own?: string }) => ({
+      value: code,
+      label: capital(
+        nameOf("language", code, locale) === code ? name : nameOf("language", code, locale),
+        locale,
+      ),
+      hint: own ?? name,
+      keywords: `${name} ${code}`,
     }))
     .sort((a, b) => a.label.localeCompare(b.label, locale));
 }

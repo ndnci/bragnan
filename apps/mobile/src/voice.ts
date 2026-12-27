@@ -26,6 +26,9 @@ const EVERY_MS = 80;
 /** One voice, whose level is said while it records. */
 const RECORDING = { ...RecordingPresets.HIGH_QUALITY, numberOfChannels: 1, isMeteringEnabled: true };
 
+/** `language`: the one spoken, as recognitions name it (`fr-FR`), when it is not that of the app. */
+type Listening = { pauses: boolean; language?: string };
+
 export interface Voice {
   phase: VoicePhase;
   /** Words understood so far (the phone's recognition only). */
@@ -37,7 +40,7 @@ export interface Voice {
   /** Whether it can hear here at all: if not, the person has the microphone of their keyboard. */
   able: boolean;
   /** `pauses`: a silence ends it (a conversation); otherwise only the person does. */
-  start: (how: { pauses: boolean }) => void;
+  start: (how: Listening) => void;
   /**
    * What the phone's recognition does with what is said, to read before the first time: `null` when there is
    * nothing to read. Going on listens, with the phone or with the instance.
@@ -101,9 +104,9 @@ export function useVoice(
   }, []);
 
   const withPhone = useCallback(
-    async (id: number, pauses: boolean) => {
+    async (id: number, { pauses, language = locale }: Listening) => {
       const mine = () => id === turn.current;
-      const r = await recognize(locale, pauses, {
+      const r = await recognize(language, pauses, {
         onStart: () => {
           if (mine()) setPhase("listening");
         },
@@ -127,7 +130,7 @@ export function useVoice(
   );
 
   const withInstance = useCallback(
-    async (id: number, pauses: boolean, from: Session) => {
+    async (id: number, { pauses, language = locale }: Listening, from: Session) => {
       const mine = () => id === turn.current;
       if (!(await requestRecordingPermissionsAsync()).granted) return end(id, null, t("micDenied"));
       if (!mine()) return;
@@ -154,7 +157,8 @@ export function useVoice(
         try {
           if (mine()) setPhase("transcribing");
           // One the person ended is always heard: a quiet voice may stay under the level of speech.
-          const said = byPerson || listener.heard ? await transcribe(file, from, locale) : "";
+          const said =
+            byPerson || listener.heard ? await transcribe(file, from, language.split("-")[0]!) : "";
           end(id, said || null, said ? null : ts("nothing"));
         } finally {
           drop(file);
@@ -175,9 +179,9 @@ export function useVoice(
     [end, locale, recorder, t, ts],
   );
 
-  const [asked, setAsked] = useState<{ pauses: boolean } | null>(null);
+  const [asked, setAsked] = useState<Listening | null>(null);
   const begin = useCallback(
-    ({ pauses }: { pauses: boolean }, by: string) => {
+    (how: Listening, by: string) => {
       if (busy.current || !session) return;
       // Speaking over the assistant stops it.
       stopSpeaking();
@@ -189,14 +193,14 @@ export function useVoice(
         .then(() => {
           // Cancelled while the microphone was given back by what listens for the phrase.
           if (id !== turn.current) return;
-          return by === "system" ? withPhone(id, pauses) : withInstance(id, pauses, session);
+          return by === "system" ? withPhone(id, how) : withInstance(id, how, session);
         })
         .catch(() => end(id, null, t("voiceFailed")));
     },
     [end, session, t, withInstance, withPhone],
   );
   const start = useCallback(
-    (how: { pauses: boolean }) => {
+    (how: Listening) => {
       if (busy.current) return;
       if (mode === "system" && !told) {
         setNote(null);

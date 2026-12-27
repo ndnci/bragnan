@@ -257,7 +257,7 @@ export interface RunView {
 
 const terminal = new Set<RunPhase>(["succeeded", "failed", "cancelled"]);
 
-const NOTHING_YET: RunView = {
+export const NOTHING_YET: RunView = {
   phase: "queued",
   reading: true,
   pauseRequested: false,
@@ -290,6 +290,19 @@ const NOTHING_YET: RunView = {
   unseen: null,
   guide: null,
 };
+
+/** It waits, for an answer or to be taken up: it writes nothing. */
+export const isWaiting = (v: Pick<RunView, "phase" | "approvals">): boolean =>
+  v.phase === "waiting_user" || v.phase === "paused" || v.approvals.some((a) => a.status === "pending");
+
+/**
+ * With a piece of its answer, or all of it so far (`whole`). What it had written before it waited is sent after that to
+ * a page that comes, or comes back after a cut: it does not say that it writes again.
+ */
+export function withWritten(v: RunView, text: string, whole: boolean): RunView {
+  const said = { ...v, text: whole ? text : v.text + text };
+  return isWaiting(v) ? said : { ...said, phase: "running", trouble: null, writing: true };
+}
 
 /**
  * Follows a run over Server-Sent Events. The browser resumes automatically with `Last-Event-ID`
@@ -335,8 +348,6 @@ export function useRunStream(runId: string, { fresh = false, quiet = false } = {
     };
     const source = new LiveSource(`/api/v1/runs/${runId}/events/stream`, true);
     let streamed = false;
-    /** It waits for an answer: the words before the question, sent again to a page that comes, change nothing. */
-    let waits = false;
     let settle: ReturnType<typeof setTimeout> | undefined;
     setPresence("thinking");
 
@@ -356,22 +367,14 @@ export function useRunStream(runId: string, { fresh = false, quiet = false } = {
       };
       if (!text) return;
       // Written now: all that came before was read.
-      if (!waits) past.end();
-      if (whole && waits) {
-        setView((v) => ({ ...v, text }));
-        return;
-      }
+      const waits = isWaiting(now);
+      setView((v) => withWritten(v, text, whole));
+      if (waits) return;
+      past.end();
       if (!streamed) {
         streamed = true;
         setPresence("speaking");
       }
-      setView((v) => ({
-        ...v,
-        phase: "running",
-        trouble: null,
-        writing: true,
-        text: whole ? text : v.text + text,
-      }));
     });
     source.addEventListener("message.created", (e) => {
       const payload = (parse(e as MessageEvent<string>).payload ?? {}) as { content?: string; role?: string };
@@ -476,7 +479,6 @@ export function useRunStream(runId: string, { fresh = false, quiet = false } = {
         expiresAt: p.expires_at ?? 0,
         status: "pending",
       };
-      waits = true;
       setPresence("waitingConfirmation");
       // The sphere's badge and the inbox count pending approvals.
       if (!quiet) void qc.invalidateQueries({ queryKey: inboxKeys.count });
@@ -705,10 +707,11 @@ export function useRunStream(runId: string, { fresh = false, quiet = false } = {
       };
       const phase = p.status;
       if (!phase) return;
-      waits = phase === "waiting_user";
+      if (phase !== "running") streamed = false;
       setView((v) => ({
         ...v,
         phase,
+        writing: phase === "running" && v.writing,
         // Going on again: what stopped it is over.
         stopped: phase === "queued" || phase === "running" ? null : v.stopped,
         concluding: p.conclude ?? (phase === "queued" || phase === "running" ? v.concluding : false),
@@ -720,7 +723,7 @@ export function useRunStream(runId: string, { fresh = false, quiet = false } = {
         handedBy: handedBy(p) ?? v.handedBy,
         cancelRequested: p.cancel_requested ?? v.cancelRequested,
       }));
-      if (phase === "paused") setPresence("idle");
+      if (phase === "paused") setPresence(now.stopped?.limit ? "waitingConfirmation" : "idle");
       if (phase === "waiting_user") setPresence("waitingConfirmation");
       if (terminal.has(phase)) {
         source.close();

@@ -12,6 +12,8 @@ import { useApi } from "@/state";
 import { Icon } from "../icons";
 import { Sheet } from "../Sheet";
 import { mix, useTheme } from "../theme";
+import { CompareModels } from "./CompareModels";
+import { MessageVersions, type Versions } from "./MessageVersions";
 import { MessageMenu } from "./MessageMenu";
 import { Text } from "@/ui/Text";
 
@@ -66,6 +68,10 @@ export function Asked({
   id,
   busy,
   onDeleted,
+  onEdit,
+  edited = false,
+  onCompared,
+  versions,
   handedBy,
   children,
 }: {
@@ -75,6 +81,13 @@ export function Asked({
   busy: boolean;
   /** The request is no more: something else takes its place. The conversation hears of it by itself (`useDeleted`). */
   onDeleted?: () => void;
+  /** Takes it back where messages are written, to change it. */
+  onEdit?: () => void;
+  /** It is being changed there. */
+  edited?: boolean;
+  /** Other models answer it too: the requests of their answers. Not there where it is turned off. */
+  onCompared?: (ids: string[]) => void;
+  versions?: Versions;
   /** The request that wrote these words instead of the person. */
   handedBy?: OtherRequest | null;
   children: string;
@@ -84,6 +97,7 @@ export function Asked({
   const tc = useTranslations("common");
   const tv = useTranslations("views");
   const [menu, setMenu] = useState(false);
+  const [comparing, setComparing] = useState(false);
   const theme = useTheme();
   const api = useApi();
   /** The mark of the menu says for a moment that it is copied. */
@@ -120,15 +134,18 @@ export function Asked({
     <>
       {handedBy && <HandedBy by={handedBy} />}
       <View style={styles.sent}>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={tm("options")}
-          hitSlop={4}
-          onPress={() => setMenu(true)}
-          style={({ pressed }) => [styles.options, { opacity: pressed ? 0.5 : 1 }]}
-        >
-          <Icon name={copied ? "check" : "more"} color={copied ? theme.accent : theme.muted} size={18} />
-        </Pressable>
+        <View style={styles.under}>
+          {versions && <MessageVersions id={id} {...versions} />}
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={tm("options")}
+            hitSlop={4}
+            onPress={() => setMenu(true)}
+            style={({ pressed }) => [styles.options, { opacity: pressed ? 0.5 : 1 }]}
+          >
+            <Icon name={copied ? "check" : "more"} color={copied ? theme.accent : theme.muted} size={18} />
+          </Pressable>
+        </View>
         {/* Files alone, or the part of a helper, which nobody wrote here: no empty message. */}
         {children.trim() !== "" && (
           <Pressable
@@ -138,7 +155,12 @@ export function Asked({
             accessibilityHint={cut ? tm("whole") : undefined}
             onPress={cut ? () => void show() : undefined}
             onLongPress={() => setMenu(true)}
-            style={[styles.bubble, styles.asked, { backgroundColor: theme.accent }]}
+            style={[
+              styles.bubble,
+              styles.asked,
+              { backgroundColor: theme.accent },
+              edited && [styles.edited, { outlineColor: theme.accent }],
+            ]}
           >
             <Text style={[styles.question, { color: theme.accentText }]}>{children}</Text>
             <Tail color={theme.accent} side="end" />
@@ -150,9 +172,22 @@ export function Asked({
           busy={busy}
           onWhole={cut ? () => void show() : undefined}
           onCopy={() => void copy()}
+          onEdit={onEdit}
+          onCompare={onCompared && (() => setComparing(true))}
           onDeleted={onDeleted}
           onClose={() => setMenu(false)}
         />
+        {onCompared && comparing && (
+          <CompareModels
+            runId={id}
+            onStarted={onCompared}
+            onGo={(to) => {
+              setComparing(false);
+              versions?.onGo(to);
+            }}
+            onClose={() => setComparing(false)}
+          />
+        )}
         <Sheet
           open={whole !== undefined}
           title={tm("yours")}
@@ -209,8 +244,10 @@ const styles = StyleSheet.create({
   bubble: { borderRadius: 20, paddingHorizontal: 14 },
   // The menu is under the message: beside it, it would take the width of the words.
   sent: { flexDirection: "column-reverse", alignItems: "flex-end", alignSelf: "flex-end", maxWidth: "96%" },
+  under: { flexDirection: "row", alignItems: "center" },
   options: { width: 40, height: 30, alignItems: "center", justifyContent: "center" },
   asked: { flexShrink: 1, marginEnd: OUT, paddingVertical: 9 },
+  edited: { outlineWidth: 2, outlineStyle: "solid", outlineOffset: 2 },
   question: { fontSize: 16, lineHeight: 22 },
   whole: { maxHeight: 420 },
   said: {

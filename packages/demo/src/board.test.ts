@@ -27,12 +27,13 @@ const run = (id: string, request: string, title?: string): RecordedRun => ({
   ].join(""),
 });
 
-function make() {
-  const runs = [
-    run("r1", "What should I pack?", "Trip to Lisbon"),
-    run("r2", "Where does the garden stand?"),
-    run("r3", "Which tasks are due?"),
-  ];
+const RUNS = [
+  run("r1", "What should I pack?", "Trip to Lisbon"),
+  run("r2", "Where does the garden stand?"),
+  run("r3", "Which tasks are due?"),
+];
+
+function make(runs = RUNS) {
   const options = {
     contract: document,
     unknownReply: () => "This is a demo.",
@@ -67,6 +68,15 @@ describe("every request of the demo", () => {
     ]);
     expect((await read("?q=garden")).topics.map((t) => t.run_id)).toEqual(["r2"]);
     expect((await read("?states=unread")).topics.map((t) => t.run_id)).toEqual(["r3"]);
+  });
+
+  it("says that nothing is interpreted in the demo", async () => {
+    const { api } = make();
+    const body = JSON.stringify({ text: "Bonjour", from: "fr", to: "en" });
+    const made = (await api.handle("POST", at("/api/v1/voice/interpret"), body).json()) as { run: Item };
+    expect(await api.stream(at(`/api/v1/runs/${String(made.run.id)}/events/stream`))).toContain(
+      "This is a demo.",
+    );
   });
 
   it("suggests the arrangements that share words with what is described", async () => {
@@ -163,6 +173,41 @@ describe("the cards of the demo", () => {
     wait(1_000);
     api.handle("POST", at("/api/v1/runs"), JSON.stringify({ text: "Something else" }));
     expect(cards()).toHaveLength(4);
+  });
+
+  it("keeps every recorded question of a topic, in the order they were asked", async () => {
+    const older = ["r4", "r5"].map((id) => run(id, `Question ${id}`, "Trip to Lisbon"));
+    const { api, cards, wait } = make([...RUNS, ...older]);
+    const shown = async (id: string) =>
+      (
+        (await api.handle("GET", at(`/api/v1/runs/${id}/topic`), null).json()) as { requests: Item[] }
+      ).requests.map((r) => r.run_id);
+    expect(cards()[0]).toMatchObject({ run_id: "r1", requests: 3 });
+    expect(await shown("r4")).toEqual(["r5", "r4", "r1"]);
+    wait(60_000);
+    api.handle("POST", at("/api/v1/runs"), JSON.stringify({ text: "And if it rains?", context_id: "trip" }));
+    expect(await shown("new")).toEqual(["r5", "r4", "r1", "new"]);
+  });
+
+  it("asks a message again in other words, and goes from one version to the other", async () => {
+    const { api, cards, wait } = make();
+    const topicOf = async (run: string) =>
+      (await api.handle("GET", at(`/api/v1/runs/${run}/topic`), null).json()) as { requests: Item[] };
+    const shown = async (run: string) => (await topicOf(run)).requests.map((r) => r.run_id);
+    wait(60_000);
+    api.handle(
+      "POST",
+      at("/api/v1/runs"),
+      JSON.stringify({ text: "What should I read there?", edits: "r1" }),
+    );
+    wait(60_000);
+    expect(await shown("new")).toEqual(["new"]);
+    expect((await topicOf("new")).requests[0]!.versions).toEqual(["r1", "new"]);
+    expect(cards()[0]).toMatchObject({ title: "Trip to Lisbon", run_id: "new", requests: 2 });
+    expect(api.handle("POST", at("/api/v1/runs/r1/version"), null).status).toBe(204);
+    expect(await shown("r1")).toEqual(["r1"]);
+    expect(cards()[0]).toMatchObject({ run_id: "r1" });
+    expect(api.handle("POST", at("/api/v1/runs/r2/version"), null).status).toBe(404);
   });
 
   it("plays what was just sent from its start, however late the page opens it, then goes on", () => {

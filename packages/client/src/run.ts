@@ -181,7 +181,9 @@ export function presenceOf(
 ): "idle" | "thinking" | "working" | "speaking" | "waitingConfirmation" | "success" | "error" {
   if (v.phase === "succeeded") return "success";
   if (v.phase === "failed") return "error";
-  if (v.phase === "cancelled" || v.phase === "paused") return "idle";
+  if (v.phase === "cancelled") return "idle";
+  // At a limit it waits for the person; paused by them, or for another request, it does not.
+  if (v.phase === "paused") return v.limit ? "waitingConfirmation" : "idle";
   if (v.phase === "waiting_user" || v.approvals.some((a) => a.status === "pending"))
     return "waitingConfirmation";
   if (v.steps.some((s) => s.status === "running")) return "working";

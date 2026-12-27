@@ -21,6 +21,12 @@ interface Request {
   /** Milliseconds between two of its events. */
   pace: number;
   seen: boolean;
+  /** The one before it in its version of the topic; versions of one message come after the same one (ADR-0199). */
+  after: Request | null;
+  /** When the person came back to its version. */
+  chosenAt: number;
+  /** Asked to another model, to compare its answer: beside the topic until it is kept (ADR-0200). */
+  compared: boolean;
 }
 
 const item = (v: unknown): Item => (typeof v === "object" && v !== null ? (v as Item) : {});
@@ -54,7 +60,15 @@ export class DemoBoard {
     run: Item,
     question: string,
     stream: string,
-    how: { startedAt: number; pace: number; seen?: boolean; topic?: string; sent?: boolean },
+    how: {
+      startedAt: number;
+      pace: number;
+      seen?: boolean;
+      topic?: string;
+      sent?: boolean;
+      edits?: string;
+      compared?: boolean;
+    },
   ) {
     const events = blocks(stream).flatMap((b) => {
       if (b.type === "message.delta") return [];
@@ -66,20 +80,76 @@ export class DemoBoard {
     });
     const filed = item(events.find((e) => e.type === "context.routed")?.payload);
     const topic = how.topic ?? (typeof filed.context_id === "string" ? filed.context_id : String(run.id));
-    const known = this.requests.find((r) => r.card === topic);
+    const instead = this.requests.find((r) => r.run.id === how.edits);
+    const card = instead?.card ?? topic;
+    const known = this.requests.find((r) => r.card === card);
     this.requests = this.requests.filter((r) => r.run.id !== run.id);
     this.requests.push({
       run,
       question,
       events,
-      card: topic,
+      card,
       title: known?.title ?? (typeof filed.title === "string" ? filed.title : titleFrom(question)),
       askedAt: how.startedAt,
       startedAt: how.startedAt,
       unopened: how.sent ?? false,
       pace: how.pace,
       seen: how.seen ?? false,
+      after: instead ? instead.after : this.latest(card),
+      chosenAt: 0,
+      compared: how.compared ?? false,
     });
+  }
+
+  /** Those that are part of their topic. */
+  private get kept(): Request[] {
+    return this.requests.filter((r) => !r.compared || r.chosenAt > 0);
+  }
+
+  /** The last request of the version a topic is at. */
+  private latest(card: string): Request | null {
+    const at = (r: Request) => Math.max(r.askedAt, r.chosenAt);
+    return this.kept
+      .filter((r) => r.card === card)
+      .reduce<Request | null>((last, r) => (last && at(last) > at(r) ? last : r), null);
+  }
+
+  /** The requests of a version, up to this one. */
+  private way(end: Request | null): Request[] {
+    const way: Request[] = [];
+    for (let r = end; r; r = r.after) way.unshift(r);
+    return way;
+  }
+
+  /** The wordings of one message, the first one first. */
+  private versions(r: Request): Request[] {
+    return this.requests.filter((x) => x.card === r.card && x.after === r.after);
+  }
+
+  /** The last request asked in the version of this one. */
+  private endOf(r: Request): Request {
+    const later = this.requests.filter((x) => x.after === r).at(-1);
+    return later ? this.endOf(later) : r;
+  }
+
+  /** The answers to the message of a request, in the same words. */
+  answers(run: string): { run: Item; status: string; waits: boolean }[] {
+    const r = this.requests.find((x) => x.run.id === run);
+    return (r ? this.versions(r) : [])
+      .filter((v) => v.question === r?.question)
+      .map((v) => ({ run: v.run, status: this.told(v).status, waits: v.compared && v.chosenAt === 0 }));
+  }
+
+  questionOf(run: string): string | undefined {
+    return this.requests.find((x) => x.run.id === run)?.question;
+  }
+
+  /** Goes back to a version of a message; false when it has only one. */
+  choose(run: string): boolean {
+    const r = this.requests.find((x) => x.run.id === run);
+    if (!r || this.versions(r).length < 2) return false;
+    this.endOf(r).chosenAt = this.now();
+    return true;
   }
 
   /** How many events of a request already happened: opening it again does not play them again. */
@@ -124,12 +194,12 @@ export class DemoBoard {
 
   cards(): Item[] {
     const topics = new Map<string, Request[]>();
-    for (const r of this.requests) topics.set(r.card, [...(topics.get(r.card) ?? []), r]);
+    for (const r of this.kept) topics.set(r.card, [...(topics.get(r.card) ?? []), r]);
     return [...topics.values()]
       .map((all) => all.sort((a, b) => b.askedAt - a.askedAt))
       .sort((a, b) => b[0]!.askedAt - a[0]!.askedAt)
       .map((all) => {
-        const r = all.find((x) => !this.told(x).over) ?? all[0]!;
+        const r = all.find((x) => !this.told(x).over) ?? this.latest(all[0]!.card) ?? all[0]!;
         const { status, state, plan, steps, over, endedAt } = this.told(r);
         return {
           id: r.card,
@@ -161,7 +231,7 @@ export class DemoBoard {
     const states = (asked.get("states") ?? "").split(",").filter(Boolean);
     const all = this.cards()
       .map((card) => {
-        const own = this.requests.filter((r) => r.card === card.id);
+        const own = this.kept.filter((r) => r.card === card.id);
         const { id, context_id, title, run_id, conversation_id, question, state, requests, asked_at } = card;
         const first_at = this.iso(Math.min(...own.map((r) => r.askedAt)));
         const spent = own.map((r) => used(String(r.run.id)));
@@ -210,7 +280,7 @@ export class DemoBoard {
   /** The last requests, those that hold these words when there are some. */
   recent(q: string | null, limit: number, shown: (text: string) => string): Item[] {
     const words = wordsOf(q);
-    return [...this.requests]
+    return [...this.kept]
       .sort((a, b) => b.askedAt - a.askedAt)
       .filter((r) => holds(`${shown(r.question)} ${shown(r.title)}`.toLowerCase(), words))
       .slice(0, limit)
@@ -229,7 +299,7 @@ export class DemoBoard {
   search(q: string | null, shown: (text: string) => string, any = false): Item[] {
     const words = wordsOf(q).filter((w) => !any || w.length > 3);
     if (words.length === 0) return [];
-    return [...this.requests]
+    return [...this.kept]
       .sort((a, b) => b.askedAt - a.askedAt)
       .flatMap((r) => {
         const answer = r.events.findLast((e) => e.type === "message.created")?.payload.content;
@@ -256,9 +326,11 @@ export class DemoBoard {
   }
 
   topic(run: string): Item | null {
-    const card = this.requests.find((r) => r.run.id === run)?.card;
-    if (card === undefined) return null;
-    const all = this.requests.filter((r) => r.card === card).sort((a, b) => a.askedAt - b.askedAt);
+    const asked = this.requests.find((r) => r.run.id === run);
+    if (!asked) return null;
+    const card = asked.card;
+    const at = this.way(this.latest(card));
+    const all = at.includes(asked) ? at : this.way(this.endOf(asked));
     return {
       context_id: card,
       title: all[0]!.title,
@@ -268,6 +340,7 @@ export class DemoBoard {
         question: r.question,
         status: this.told(r).status,
         created_at: this.iso(r.askedAt),
+        versions: this.versions(r).length > 1 ? this.versions(r).map((v) => v.run.id) : [],
       })),
     };
   }
@@ -297,6 +370,8 @@ export class DemoBoard {
     const r = this.requests.find((x) => x.run.id === run);
     if (r && !this.told(r).over) return false;
     this.gone.add(run);
+    // What was asked after it follows the one before.
+    for (const x of this.requests) if (r && x.after === r) x.after = r.after;
     this.requests = this.requests.filter((x) => x !== r);
     return true;
   }

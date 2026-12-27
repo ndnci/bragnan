@@ -1,0 +1,66 @@
+/* The answers of several models to one message (ADR-0200): as many columns as there is room for. */
+.compare-question {
+  max-height: 96px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.compare-answers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.compare-answer {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 10px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.compare-answer[data-here] {
+  border-color: var(--accent);
+}
+
+/* Each answer scrolls in its column: what they cost stays side by side under them. */
+.compare-body {
+  flex: 1;
+  min-height: 72px;
+  max-height: min(52vh, 560px);
+  overflow: auto;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+
+.compare-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0;
+  font-size: 12px;
+}
+
+.compare-facts dt {
+  display: inline;
+  color: var(--muted);
+}
+
+.compare-facts dt::after {
+  content: " ";
+}
+
+.compare-facts dd {
+  display: inline;
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}

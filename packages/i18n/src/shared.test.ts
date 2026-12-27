@@ -54,6 +54,7 @@ interface Web {
   together: Texts;
   thread: Texts;
   message: Texts;
+  interpreter: Texts;
   confirms: { importing: Texts };
   agentImports: Texts &
     Record<"preview" | "report" | "digest" | "steps", Texts> & { report: { left: Texts } };
@@ -107,6 +108,7 @@ function shared() {
             },
             thread: only(web.thread, "reading notRead again"),
             message: web.message,
+            interpreter: web.interpreter,
             layout: {
               ...only(web.settings.layout, "label current choose change looks"),
               ...only(web.settings.layout.phone, "names hints sameAs follow"),

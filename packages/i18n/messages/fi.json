@@ -1822,7 +1822,9 @@
       "too_many_rows": "Tällä arkilla on enemmän rivejä kuin taulukkoon mahtuu ({$tableRows}).",
       "feature_off": "Tämä on poistettu käytöstä täällä. Ylläpitäjä voi ottaa sen käyttöön hallinnassa, ominaisuuksissa.",
       "someone_else": "Tämä tehtävä kuuluu jollekin toiselle.",
-      "asks_too_much": "Tämä palvelu pyytää jotain, mitä Bragnan ei anna."
+      "asks_too_much": "Tämä palvelu pyytää jotain, mitä Bragnan ei anna.",
+      "no_voice_speaks": "Tämän palvelimen äänet eivät puhu tätä kieltä: näytä teksti sen sijaan.",
+      "same_language": "Valitse kaksi eri kieltä."
     },
     "payload_too_large": "Tämä on suurempi kuin sallittu.",
     "demo": "Ei kuulu demoon: omassa Bragnanissasi tämä toimii."
@@ -6093,6 +6095,17 @@
     "when": "Jaettu {created}. Linkki toimii {expires} asti.",
     "note": "Tämä on kopio tekoälyassistentin kirjoittamasta vastauksesta. Tarkista tärkeät asiat ennen kuin luotat siihen."
   },
+  "publicApp": {
+    "title": "Bragnanilla tehty sivu",
+    "gone": "Tässä osoitteessa ei ole mitään: sivu on poistettu verkosta tai osoite on puutteellinen.",
+    "lockedTitle": "Tällä sivulla on salasana",
+    "lockedIntro": "Henkilö, joka antoi sinulle osoitteen, voi antaa sen sinulle.",
+    "password": "Salasana",
+    "open": "Avaa sivu",
+    "read": "Arvot luettu {at}.",
+    "updated": "Sivu {at}.",
+    "note": "Sen on laittanut verkkoon henkilö, joka käyttää Bragnania. Älä koskaan kirjoita siihen omaa salasanaasi."
+  },
   "sso": {
     "title": "Kirjaudu sisään {name}:llä",
     "intro": "Linkitä {name}-tilisi kirjautuaksesi sisään ilman salasanaa. Salasanasi ja kaksivaiheinen kirjautuminen toimivat edelleen.",
@@ -6966,6 +6979,36 @@
         "waiting": "”{connection}” odottaa hyväksyntääsi.",
         "read_only": "”{connection}” voidaan lukea, mutta ei muuttaa: tämän sovelluksen painikkeet eivät voi lähettää mitään."
       }
+    },
+    "public": {
+      "put": "Laita verkkoon",
+      "there": "Verkossa",
+      "title": "{name} verkossa",
+      "intro": "Sovelluksen sivu saa osoitteen. Jokainen, jolla on se, voi avata sivun ilman tiliä.",
+      "copy": "Vierailijat näkevät sivun sellaisena kuin se on tänään. Kun muutat sovellusta, voit valita, milloin he näkevät uuden.",
+      "sends": "Sen painikkeet, jotka lähettävät jotain, ovat pois päältä vierailijoilta.",
+      "stop": "Voit poistaa sen verkosta milloin tahansa, täällä tai Oma Bragnan, Laitteet -osiossa.",
+      "address": "Sivun osoite",
+      "qr": "Osoitteen QR-koodi",
+      "facts": "Verkossa {since} lähtien · avattu {opened, plural, one {# kerran} other {# kertaa}}",
+      "see": "Katso sitä vierailijana",
+      "outdated": "Vierailijat näkevät vanhemman version",
+      "outdatedBody": "Olet muuttanut sovellusta sen jälkeen. Sen sivu verkossa on edelleen {day} päivän versio.",
+      "live": "Näytä, mitä se lukee palveluistasi",
+      "liveHint": "Vierailijat näkevät arvot, jotka sivu lukee yhteyksiesi kautta, luetaan uudelleen enintään muutaman minuutin välein. Pois päältä, ne jätetään pois.",
+      "locked": "Kysy salasanaa",
+      "lockedHint": "Anna se vierailijoillesi osoitteen mukana.",
+      "password": "Salasana",
+      "passwordHint": "Vähintään 6 merkkiä. Älä käytä omaa salasanaasi.",
+      "newPassword": "Uusi salasana",
+      "newPasswordHint": "Jätä tyhjäksi säilyttääksesi nykyisen.",
+      "same": "Mikään ei ole muuttunut.",
+      "needsPassword": "Kirjoita ensin salasana.",
+      "update": "Näytä uusi versio",
+      "remove": "Poista verkosta",
+      "mine": "Sovellukseni verkossa",
+      "mineIntro": "Jokainen, jolla on jonkin näistä sivuista osoite, voi avata sen. Poista ne, joita et enää tarvitse.",
+      "withPassword": "salasanalla"
     }
   },
   "skills": {
@@ -12740,6 +12783,12 @@
         "value_on": "Päällä: tällaisessa linkissä on ”Toista tästä” -painike",
         "value_off": "Pois: tällainen linkki pysyy linkkinä"
       },
+      "feature_public_apps": {
+        "name": "Sovelluksen laittaminen verkkoon",
+        "about": "Vastauksesta tehty sovellus saa osoitteen, jonka kuka tahansa voi avata ilman tiliä, salasanan takana, jos sen omistaja haluaa sellaisen. Vierailijat näkevät kopion sen sivusta: mikään heidän tekemänsä ei lähetä mitään. Se, mitä sivu lukee omistajan omista palveluista, näytetään vain, jos hän niin sanoo. Se vaatii roolin, joka voi jakaa linkillä.",
+        "value_on": "Päällä: ihmiset, joiden rooli sen sallii, voivat laittaa sovelluksensa verkkoon",
+        "value_off": "Pois päältä: mitään sovellusta ei laiteta verkkoon, ja jo annetut osoitteet eivät avaa mitään"
+      },
       "feature_read_scans": {
         "name": "Skannausten ja valokuvien lukeminen",
         "about": "Skannatuissa sivuissa ja tekstikuvissa ei ole tekstiä tiedostossa: kuvia näkevä malli kirjaa ylös, mitä niissä sanotaan, sivu sivulta. Se on malli, joka jokaisella on jo, tällä palvelimella tai palveluntarjoajalla, ja se lasketaan heidän kulutusrajoihinsa.",
@@ -12764,11 +12813,29 @@
         "value_on": "Päällä: ihmiset voivat yhdistää osoitekirjansa",
         "value_off": "Pois päältä: osoitekirjoja ei lueta eikä anneta avustajalle"
       },
+      "feature_edit_messages": {
+        "name": "Viestin muuttaminen",
+        "about": "Ihmiset muuttavat lähettämäänsä viestiä, ja Bragnan vastaa siihen uudelleen. Keskustelun ensimmäinen versio säilyy, ja viestin alla olevat nuolet osoittavat versiosta toiseen. Pois päältä kytkettynä viestiä ei voi enää muuttaa; jo olemassa olevia versioita voi edelleen lukea.",
+        "value_on": "Päällä: ihmiset muuttavat lähettämiään viestejä",
+        "value_off": "Pois: viesti pysyy sellaisena kuin se lähetettiin"
+      },
+      "feature_compare_models": {
+        "name": "Mallien vertailu",
+        "about": "Lähettämästään viestistä ihmiset kysyvät samaa asiaa jopa {$comparedModels} muulta mallilta, joista he voivat valita, ja näkevät vastaukset rinnakkain kustannuksineen ja aikoineen. Nämä vastaukset vain lukevat ja etsivät. Keskustelu jatkuu siitä, minkä he pitävät. Jokaisesta vastauksesta maksetaan kuten viestistä.",
+        "value_on": "Päällä: ihmiset vertailevat malleja, joista he voivat valita",
+        "value_off": "Pois: yksi malli vastaa viestiin"
+      },
       "feature_office_files": {
         "name": "Word-, Excel- ja PowerPoint-tiedostot",
         "about": "Bragnan kirjoittaa Word-dokumentteja, Excel-työkirjoja ja PowerPoint-esityksiä kysyjän tiedostoihin tällä palvelimella ja ilman hiekkalaatikkoa. Pois päältä kytkettynä jo kirjoitetut tiedostot säilyvät ja näkyvät edelleen tiedostoissa.",
         "value_on": "Päällä: ihmiset voivat pyytää niitä",
         "value_off": "Pois päältä: Bragnan kirjoittaa vain tekstitiedostoja"
+      },
+      "feature_interpreter": {
+        "name": "Tulkki",
+        "about": "Kaksi ihmistä, jotka puhuvat kahta eri kieltä, keskustelevat yhdellä tietokoneella tai puhelimella: kumpikin puhuu omalla puolellaan, ja Bragnan kirjoittaa sen ja lukee sen ääneen toisen kielellä. Nämä keskustelut ovat yksityisiä: niistä ei muisteta mitään. Sanottu lasketaan viesteiksi.",
+        "value_on": "Päällä: ihmiset avaavat tulkin viestikentän vieressä",
+        "value_off": "Pois: kukaan ei näe sitä"
       },
       "feature_recordings": {
         "name": "Tallenteiden muistiinpanot",
@@ -14026,10 +14093,77 @@
       "open": "Tue GitHubissa"
     }
   },
+  "interpreter": {
+    "title": "Tulkki",
+    "hint": "Kaksi ihmistä, kaksi kieltä: kumpikin puhuu, toinen kuulee sen omallaan.",
+    "about": "Kumpikin painaa mikrofonipainiketta omalla puolellaan ja puhuu. Bragnan sanoo sen toisen kielellä.",
+    "private": "Tämä keskustelu on yksityinen: Bragnan ei tiedä sinusta mitään tässä eikä muista siitä mitään. Se poistetaan kuten muut yksityiset pyynnöt.",
+    "mine": "Oma puoli",
+    "theirs": "Toisen henkilön puoli",
+    "language": "Kieli",
+    "speak": "Puhu kielellä {language}",
+    "type": "Kirjoita kielellä {language}",
+    "write": "Mitä sanoa kielellä {language}",
+    "say": "Sano se",
+    "read": "Lue se ääneen uudelleen",
+    "stopReading": "Lopeta ääneen lukeminen",
+    "working": "Tulkitaan…",
+    "wait": "Odota, että juuri sanottu tulkitaan.",
+    "empty": "Mitä sanotaan, kirjoitetaan tähän.",
+    "aloud": "Lue ääneen",
+    "aloudHint": "Pois päältä, toinen henkilö lukee sen ruudulta.",
+    "turns": "Vaihda vuoroja koskematta mihinkään",
+    "turnsHint": "Kun se on luettu ääneen, toista henkilöä kuunnellaan.",
+    "across": "Kasvokkain",
+    "acrossHint": "Toisen henkilön puoli on käännetty, puhelimen ollessa välissänne.",
+    "again": "Aloita alusta",
+    "failed": "Tätä ei voitu tulkita",
+    "retry": "Yritä uudelleen",
+    "stopped": "Pysäytetty.",
+    "noVoice": "Täällä ei ole ääntä, joka puhuu kieltä {language}: näytä sen sijaan ruutu.",
+    "off": "Ylläpitäjä on kytkenyt tulkin pois päältä.",
+    "ways": "Kuinka se toimii",
+    "listening": "Odota, kunnes sanottava on ohi."
+  },
   "message": {
     "options": "Tämän viestin asetukset",
     "whole": "Näe koko viesti",
     "yours": "Pyyntösi",
+    "edit": "Muokkaa",
+    "editing": "Olet muokkaamassa viestiä",
+    "editLeave": "Jätä se ennalleen",
+    "editAbout": "Vastaan tästä uudelleen. Se, mitä seurasi, jää keskustelun toiseen versioon, eikä sitä, mitä jo tein, peruuteta.",
+    "editWorking": "Pysäytä se ennen muuttamista.",
+    "send": "Lähetä",
+    "notYours": "Vain itse kirjoittamasi viesti, kun sen vastaus on päättynyt, voidaan muuttaa.",
+    "versions": "Tämän viestin versiot",
+    "version": "{at} / {count}",
+    "previousVersion": "Tämän viestin edellinen versio",
+    "nextVersion": "Tämän viestin seuraava versio",
+    "compare": {
+      "menu": "Vertaa malleja",
+      "title": "Useiden mallien vastaukset",
+      "about": "Muut mallit vastaavat samaan viestiin tämän vastauksen lisäksi. Ne lukevat ja etsivät, eivätkä tee muuta: mitään ei kirjoiteta, lähetetä tai tallenneta. Jokaisesta vastauksesta maksetaan kuten viestistä.",
+      "models": "Kysyttävät mallit",
+      "pick": "Jopa {$comparedModels} mallia kerralla",
+      "ask": "Kysy niiltä",
+      "working": "Pysäytä se ennen kuin vertaat sen vastausta.",
+      "waiting": "Odota kirjoitettavia vastauksia.",
+      "notRead": "Vastauksia ei voitu lukea. Sulje tämä ikkuna ja avaa se uudelleen.",
+      "usual": "Tavallinen mallisi",
+      "here": "Keskustelussa",
+      "writing": "Vastataan…",
+      "failed": "Tämä malli ei vastannut.",
+      "stopped": "Pysäytetty ennen vastausta.",
+      "keep": "Jatka tällä vastauksella",
+      "notYet": "Tämä vastaus ei ole vielä valmis.",
+      "nothingToKeep": "Ei ole vastausta, jolla jatkaa.",
+      "cost": "Kustannus",
+      "tokens": "Tokenit",
+      "time": "Aika",
+      "started": "{count, plural, one {# malli vastaa} other {# mallia vastaa}} tähän viestiin myös. Siirry vastauksesta toiseen viestisi alla olevilla nuolilla.",
+      "hereInfo": "Keskustelu jatkuu tästä vastauksesta."
+    },
     "delete": "Poista",
     "sure": "Poistetaanko tämä pyyntö?",
     "about": "Viestisi, sen vastaus ja sen vaiheet poistetaan lopullisesti. Mitä se loi, kuten tiedostot tai tehtävät, ja mitä muistan siitä, säilyvät.",
@@ -14281,6 +14415,11 @@
       "title": "Suljetaanko nämä laitteet ja tokenit?",
       "what": "Ne eivät enää avaa tiliäsi. Ohjelma, joka edelleen käyttää yhtä tokeneista, lakkaa toimimasta, ja yksi laitteistasi joutuu kirjautumaan uudelleen.",
       "do": "Sulje ne kaikki"
+    },
+    "publicApp": {
+      "title": "Poistetaanko ”{name}” verkosta?",
+      "what": "Sen osoite lakkaa toimimasta kaikille. Jos laitat sovelluksen uudelleen verkkoon, se saa toisen osoitteen.",
+      "do": "Poista verkosta"
     }
   },
   "brief": {

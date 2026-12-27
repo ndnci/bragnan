@@ -589,6 +589,8 @@ async fn try_recall(
             .execute(&mut *tx)
             .await
             .map_err(db_err)?;
+        // It goes on from the version its topic is at.
+        crate::versions::place(&mut tx, run.id).await?;
         if r.created {
             // The next request may be about it: found by meaning at once.
             request_embedding(&mut tx, scope).await?;
@@ -895,6 +897,7 @@ pub async fn refile(tx: &mut Tx, scope: Scope, run_id: Uuid, to: Refile) -> Resu
         .execute(&mut **tx)
         .await
         .map_err(db_err)?;
+    crate::versions::moved(tx, run_id).await?;
     // The topic opened for it alone goes too.
     if let Some(left) = run.context_id.filter(|c| *c != context_id) {
         contexts::drop_if_empty(tx, left).await?;

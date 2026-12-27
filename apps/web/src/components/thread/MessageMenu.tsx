@@ -5,9 +5,11 @@ import {
   IconBolt,
   IconBoltOff,
   IconCheck,
+  IconColumns3,
   IconCopy,
   IconDots,
   IconFileText,
+  IconPencil,
   IconTrash,
   type Icon,
 } from "@tabler/icons-react";
@@ -16,6 +18,9 @@ import { useEffect, useMemo, useRef, useState, type MouseEvent, type PointerEven
 import { isCut, useRunLimits, useSetUrgent, wholeQuestion } from "@/lib/api";
 import { asWritten, copyText } from "@/lib/copyAnswer";
 import { useDeleteRequest } from "@/lib/deleteRequest";
+import { useOffered } from "@/lib/access";
+import { useUi } from "@/lib/store";
+import { useCanEdit } from "@/lib/versions";
 import { useUrgentRule } from "@/lib/preferences";
 import { useCopying } from "../answer/useCopying";
 import { useNotify } from "../panels/ui";
@@ -92,6 +97,7 @@ export function MessageTools({
   busy,
   cut = isCut(question),
   menu,
+  onEdit,
 }: {
   runId: string;
   question: string;
@@ -100,6 +106,8 @@ export function MessageTools({
   /** The bubble does not show all of it. */
   cut?: boolean;
   menu: Omit<ReturnType<typeof useMessageMenu>, "press">;
+  /** Opens the message to change it; none for words that the person did not write. */
+  onEdit?: () => void;
 }) {
   const t = useTranslations("message");
   const tc = useTranslations("answer.copy");
@@ -107,6 +115,9 @@ export function MessageTools({
   const notify = useNotify();
   const copying = useCopying();
   const remove = useDeleteRequest(runId);
+  const canEdit = useCanEdit();
+  const canCompare = useOffered("compare_models");
+  const openCompare = useUi((s) => s.openCompare);
   // Whether it is urgent is asked once its menu is open.
   const now = useRunLimits(runId, false, busy && menu.opened).data;
   const [rule] = useUrgentRule();
@@ -124,6 +135,28 @@ export function MessageTools({
           return "copied";
         }),
     },
+    ...(canEdit && onEdit
+      ? [
+          {
+            id: "edit",
+            label: t("edit"),
+            icon: IconPencil,
+            off: busy ? t("editWorking") : undefined,
+            run: onEdit,
+          },
+        ]
+      : []),
+    ...(canCompare
+      ? [
+          {
+            id: "compare",
+            label: t("compare.menu"),
+            icon: IconColumns3,
+            off: busy ? t("compare.working") : undefined,
+            run: () => openCompare(runId),
+          },
+        ]
+      : []),
     ...(busy
       ? [
           {
