@@ -2199,7 +2199,7 @@ async fn files_upload_download_share_and_storage_admin() {
     let (s, _, _) = call(&app, get(&format!("/api/v1/files/{id}/gone"))).await;
     assert_eq!(s, StatusCode::NOT_FOUND, "no conversation had it");
 
-    // What comes with a message goes to its own folder, and there is nothing older to put away.
+    // What comes with a message goes to its own folder; the three attached before from Files can be put there too.
     let (s, _, f) = call(
         &app,
         put_bytes("/api/v1/files/upload?name=note.txt&for_message=true", b"note"),
@@ -2208,9 +2208,11 @@ async fn files_upload_download_share_and_storage_admin() {
     assert_eq!(s, StatusCode::CREATED, "{f}");
     let (_, _, places) = call(&app, get("/api/v1/files/places")).await;
     assert_eq!(places["sent"]["id"], f["folder_id"]);
-    assert_eq!((&places["made"], &places["loose"]), (&json!(null), &json!(0)));
-    let (s, _, tidied) = call(&app, send("POST", "/api/v1/files/tidy", json!({}))).await;
-    assert_eq!((s, tidied), (StatusCode::OK, json!({ "files": 0 })));
+    assert_eq!((&places["made"], &places["loose"]), (&json!(null), &json!(3)));
+    for files in [3, 0] {
+        let (s, _, tidied) = call(&app, send("POST", "/api/v1/files/tidy", json!({}))).await;
+        assert_eq!((s, tidied), (StatusCode::OK, json!({ "files": files })));
+    }
 
     // Storage backends: the local disk by default; an S3 store must pass a test before use.
     let (s, _, b) = call(&app, get("/api/v1/admin/storage")).await;
