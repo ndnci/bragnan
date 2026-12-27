@@ -38,14 +38,12 @@ BEGIN
     FROM message_attachments a
     JOIN messages m ON m.id = a.message_id
     JOIN runs r ON r.id = m.run_id
-    -- When a whole account goes, nothing is left to tell.
-    JOIN tenants t ON t.id = r.tenant_id
     WHERE a.file_id = OLD.id
     ON CONFLICT DO NOTHING;
     IF OLD.provenance ->> 'run_id' ~ '^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$' THEN
         INSERT INTO run_files_gone (run_id, file_id, tenant_id, name, mime, deleted_at)
         SELECT r.id, OLD.id, r.tenant_id, OLD.name, OLD.mime, coalesce(OLD.deleted_at, now())
-        FROM runs r JOIN tenants t ON t.id = r.tenant_id
+        FROM runs r
         WHERE r.id = (OLD.provenance ->> 'run_id')::uuid AND r.tenant_id = OLD.tenant_id
         ON CONFLICT DO NOTHING;
     END IF;

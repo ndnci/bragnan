@@ -11,6 +11,12 @@ its Conventional Commits.
   words. ([Notes and comments](https://github.com/ndnci/bragnan/blob/main/docs/guide/notes.md))
 - **Several people write in the same file of a shared space at the same time**, each seeing where the others are.
 
+### Files kept tidy
+- **New files put themselves away**: what Bragnan makes goes to one folder, what you send it in conversations to another. Your rules and your habits still
+  come first, a button puts the earlier files away, and it can be turned off. ([Your files](https://github.com/ndnci/bragnan/blob/main/docs/guide/files.md))
+- **Before you delete a file for good, Bragnan says where it is used**: conversations, tables, robots. A conversation then keeps the file's name and the day it
+  was deleted, instead of an empty place.
+
 ### Your bank and your health
 - **Bank accounts**: ask what you spent, what arrived or what is left. Bragnan reads your accounts through Enable Banking (Europe) or SimpleFIN (US and
   Canada), with a key of yours, or a statement file. It cannot pay or move money. ([Bank accounts](https://github.com/ndnci/bragnan/blob/main/docs/guide/bank.md))

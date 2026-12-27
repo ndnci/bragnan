@@ -278,17 +278,21 @@ async fn a_call_is_joined_heard_and_becomes_a_file_and_notes() {
     assert_eq!(w.column(call.id, "lines").await.as_deref(), Some("[]"));
 
     let mut tx = w.db.scoped(w.me).await.unwrap();
-    let (name, from): (String, String) =
-        sqlx::query_as("SELECT name, provenance ->> 'from' FROM files WHERE id = $1")
-            .bind(over.file_id.unwrap())
-            .fetch_one(&mut *tx)
-            .await
-            .unwrap();
+    let (name, from, role): (String, String, Option<String>) = sqlx::query_as(
+        "SELECT f.name, f.provenance ->> 'from', d.role FROM files f LEFT JOIN folders d ON d.id = f.folder_id
+         WHERE f.id = $1",
+    )
+    .bind(over.file_id.unwrap())
+    .fetch_one(&mut *tx)
+    .await
+    .unwrap();
     assert!(
         name.starts_with("Weekly meeting ") && name.ends_with(".md"),
         "{name}"
     );
     assert_eq!(from, "call");
+    // With what Bragnan makes (ADR-0228).
+    assert_eq!(role.as_deref(), Some("made"));
     // The notes are asked for in the conversation that sent it there.
     let same: bool = sqlx::query_scalar(
         "SELECT a.conversation_id = b.conversation_id FROM runs a, runs b WHERE a.id = $1 AND b.id = $2",

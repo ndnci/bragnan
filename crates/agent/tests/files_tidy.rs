@@ -1,3 +1,4 @@
+// The names of the folders in French. cspell:ignore Envoyés dans les Créés Reçus
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 //! Files kept tidy (ADR-0228): a folder for what the assistant makes and one for what is sent to it, where a file is
 //! used, and what a conversation remembers of one that was deleted for good.
@@ -269,8 +270,13 @@ async fn a_conversation_remembers_the_files_deleted_for_good() {
 
     // A whole account goes with its files, without a word.
     lab.ask(me, vec![first.id]).await;
-    sqlx::query("DELETE FROM tenants WHERE id = $1")
-        .bind(tenant)
+    sqlx::query("DELETE FROM workspaces WHERE created_by = $1")
+        .bind(me.user_id)
+        .execute(lab.db.system())
+        .await
+        .unwrap();
+    sqlx::query("DELETE FROM users WHERE id = $1")
+        .bind(me.user_id)
         .execute(lab.db.system())
         .await
         .unwrap();

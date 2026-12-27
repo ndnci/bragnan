@@ -2016,7 +2016,7 @@ async fn files_upload_download_share_and_storage_admin() {
         }
         sent.push(id);
     }
-    // They are shown with the request they were sent with, in their order, less those deleted since.
+    // They are shown with the request they were sent with, in their order, those deleted since included: only their name is left.
     let (s, _, created) = call(
         &app,
         send(
@@ -2043,10 +2043,12 @@ async fn files_upload_download_share_and_storage_admin() {
         names,
         [
             ("beach.png", "image/png"),
+            ("fake.png", "text/html"),
             ("drawing.svg", "image/svg+xml"),
             ("cut.png", "image/png")
         ]
     );
+    assert!(run["files"][1]["deleted_at"].is_string() && run["files"][0]["deleted_at"].is_null());
 
     // Listing, rename and a new version.
     let (_, _, l) = call(&app, get(&format!("/api/v1/files?folder_id={fid}"))).await;

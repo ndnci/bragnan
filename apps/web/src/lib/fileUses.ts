@@ -1,7 +1,8 @@
 "use client";
 
+import { unwrap } from "@bragnan/sdk";
 import { useFormatter, useTranslations } from "next-intl";
-import { api, unwrap } from "./api";
+import { api } from "./api";
 
 /** Files about to be deleted for good: one, or all those in the trash of a space. */
 type Which = { file: string } | { trash: string | undefined };

@@ -3635,6 +3635,8 @@ export type UploadParams = {
   folder_id?: string;
   workspace_id?: string;
   replace?: string;
+  /** Sent with a message: it goes to the folder of those (ADR-0228). */
+  for_message?: boolean;
   /** With `replace`: the version this one was written from; refused when there is another by now. */
   base?: number;
 };

@@ -782,7 +782,12 @@ export const EFFECTS: Record<string, Effect> = {
     s.entries.set(`GET ${V1}/files/${id}/gone`, {
       status: 200,
       type: "application/json",
-      body: { id, name: was.name, mime: was.mime, deleted_at: was.deleted_at ?? s.now() },
+      body: {
+        id,
+        name: was.name,
+        mime: was.mime ?? "application/octet-stream",
+        deleted_at: was.deleted_at ?? s.now(),
+      },
     });
     countStorage(s);
     return undefined;

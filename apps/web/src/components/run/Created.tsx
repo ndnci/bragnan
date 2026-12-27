@@ -1,10 +1,11 @@
 "use client";
 
+import { ApiError } from "@bragnan/sdk";
 import { ActionIcon, Button, Tooltip } from "@mantine/core";
 import { IconDownload, IconFolderOpen } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { ApiError, fileContentUrl, useFile } from "@/lib/api";
+import { fileContentUrl, useFile } from "@/lib/api";
 import type { CreatedMedia } from "@/lib/runStream";
 import { useUi } from "@/lib/store";
 import { GoneFile } from "../answer/GoneFile";
