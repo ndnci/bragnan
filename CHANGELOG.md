@@ -6,7 +6,19 @@ its Conventional Commits.
 
 ## Unreleased
 
-Nothing yet.
+### For whoever runs an instance
+All of these are off until you set them up.
+
+- **Traces for a tracking tool**: how long each request took, its tools, its tokens and its cost, in Langfuse or any tool that takes OpenTelemetry. Never
+  a word of anyone, and nothing of private conversations. ([Traces](https://github.com/ndnci/bragnan/blob/main/docs/operations/traces.md))
+- **Sign in with SAML or LDAP**, beside OpenID Connect. ([Single sign-on](https://github.com/ndnci/bragnan/blob/main/docs/operations/single-sign-on.md))
+- **A company directory** makes the accounts, gives roles by group, and closes the account of who leaves, without deleting anything (SCIM).
+  ([Company directory](https://github.com/ndnci/bragnan/blob/main/docs/operations/company-directory.md))
+- **Programs and browsers on other machines of yours**, to spare the server: add one with a code in
+  **Administration → Instance → Other machines**.
+  ([The sandbox on other machines](https://github.com/ndnci/bragnan/blob/main/docs/operations/sandbox-machines.md))
+- **A server at home, reached from anywhere without opening a port**, by Tailscale or a Cloudflare tunnel, which the installer sets up.
+  ([A way in](https://github.com/ndnci/bragnan/blob/main/docs/operations/way-in.md))
 
 ## 0.18.0 — 2026-12-27
 

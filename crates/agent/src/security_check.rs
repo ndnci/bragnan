@@ -158,6 +158,8 @@ fn sensitive_features(cfg: &Config) -> Found {
 
 /// A first sign-in creates an account, with a service where anybody can have one.
 fn new_accounts(cfg: &Config) -> Found {
+    // A SAML provider and an LDAP directory only know the people of a company: there is no such thing as one
+    // where anybody makes an account.
     let Some(oidc) = cfg.oidc.as_ref().filter(|o| o.create_accounts) else {
         return found("new_accounts", false, json!({ "open": false }));
     };

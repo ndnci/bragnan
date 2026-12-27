@@ -12,6 +12,7 @@ adabot
 addressbook
 ADDRESSBOOKSERVER
 addrs
+ADFS
 adkim
 adpcm
 adrs
@@ -214,11 +215,13 @@ eddsa
 efgh
 Efmt
 EICAR
+emailaddress
 Emby
 Enceladus
 endfacet
 endloop
 endsolid
+entryuuid
 EOMONTH
 Erinome
 ERRCODE
@@ -290,6 +293,7 @@ ggml
 GGUF
 Ghij
 gitc
+givenname
 glpat
 glsl
 GLTF
@@ -332,6 +336,7 @@ ical
 iconbtn
 icontains
 idlen
+IDPSSO
 IFNA
 IHDR
 ikmail
@@ -355,6 +360,7 @@ ionos
 IONOS
 iorigin
 ipath
+ipauniqueid
 iphonesimulator
 IPMT
 ISEVEN
@@ -365,6 +371,7 @@ ISTEXT
 italiaonline
 iurl
 IVPN
+jaegertracing
 Jalr
 JBSWY
 jellyfin
@@ -390,7 +397,9 @@ lastname
 lastpass
 latm
 lavfi
+lber
 Lbls
+ldaps
 ldflags
 ldots
 lettre
@@ -406,6 +415,8 @@ LIMACTL
 linkding
 listdir
 listrow
+LLDAP
+lldap
 LocalAI
 localapi
 logcat
@@ -470,6 +481,7 @@ muxer
 mynotes
 mynotion
 MZXW
+nameid
 nanoclaw
 navicon
 navitem
@@ -506,10 +518,12 @@ nosuid
 notesplain
 notif
 NPER
+nsuniqueid
 nullclaw
 numnode
 NXDOMAIN
 oaiapp
+objectguid
 octo
 octocat
 officedocument
@@ -587,6 +601,7 @@ qwen
 Radicale
 RANDBETWEEN
 Rasalgethi
+rcgen
 rdate
 rdates
 readwise
@@ -642,6 +657,7 @@ rustyline
 Sadachbia
 Sadaltager
 SAMEORIGIN
+samlmetadata
 savez
 Scaleway
 scancode
@@ -755,6 +771,7 @@ unstar
 unstub
 upserts
 urandom
+userprincipalname
 ustar
 utoipa
 valarm

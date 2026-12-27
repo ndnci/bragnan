@@ -4766,6 +4766,101 @@ test("single sign-on: link an account at the provider, then sign in with it", as
   await other.close();
 });
 
+test("company directory: it makes an account here, its group gives the role, and it closes the account", async () => {
+  await page.goto("/admin/features");
+  const panel = page.getByRole("dialog", { name: "Administration" });
+  const feature = panel.getByRole("listitem", { name: "Accounts kept by a company directory" });
+  await panel
+    .getByRole("searchbox", { name: "Search a feature" })
+    .fill("Accounts kept by a company directory");
+  await feature.getByRole("switch").click({ force: true });
+  await expect(feature.getByRole("switch")).toBeChecked();
+
+  // The key that the administrator copies to the directory.
+  await panel.getByRole("tab", { name: "Members" }).click();
+  const card = page.getByRole("region", { name: "Company directory" });
+  await card.getByRole("button", { name: "Make a key" }).click();
+  const making = page.getByRole("dialog", { name: "Make a key" });
+  const asked = making.getByLabel(/password/i);
+  if (await asked.count()) await asked.fill(password);
+  await making.getByRole("button", { name: "Make a key" }).click();
+  const status = making.getByRole("status");
+  await expect(status).toContainText("it is not shown again");
+  const key = (await status.locator("code").textContent()) ?? "";
+  await status.getByRole("button", { name: "Done" }).click();
+
+  // What Microsoft Entra or Okta calls.
+  const scim = async (method: string, path: string, body: unknown, bearer = key) => {
+    const r = await fetch(`${process.env.BASE_URL ?? "http://localhost:13000"}/api/v1/scim/v2${path}`, {
+      method,
+      headers: { authorization: `Bearer ${bearer}`, "content-type": "application/scim+json" },
+      body: JSON.stringify(body),
+    });
+    return { status: r.status, body: r.status === 204 ? null : ((await r.json()) as { id: string }) };
+  };
+  const person = {
+    schemas: ["urn:ietf:params:scim:schemas:core:2.0:User"],
+    userName: "katherine@corp",
+    active: true,
+    name: { givenName: "Katherine", familyName: "Johnson" },
+    emails: [{ value: "katherine@example.test", type: "work", primary: true }],
+  };
+  expect((await scim("POST", "/Users", person, `${key}x`)).status).toBe(401);
+  const made = await scim("POST", "/Users", person);
+  expect(made.status).toBe(201);
+  const group = await scim("POST", "/Groups", {
+    schemas: ["urn:ietf:params:scim:schemas:core:2.0:Group"],
+    displayName: "Researchers",
+    members: [{ value: made.body!.id }],
+  });
+  expect(group.status).toBe(201);
+
+  // The group that the directory told is in the list, and its role is given at once.
+  await page.reload();
+  const accounts = page.getByRole("list", { name: "Accounts" });
+  const account = accounts.getByRole("listitem").filter({ hasText: "katherine@example.test" });
+  await expect(account).toContainText("Member");
+  await card.getByRole("button", { name: "Add a group" }).click();
+  const form = page.getByRole("form", { name: "Add a group" });
+  await pick(form.getByRole("combobox", { name: "Group" }), "Researchers");
+  await form.getByRole("combobox", { name: "Role it gives" }).click();
+  await page.getByRole("option", { name: /^Guest/ }).click();
+  await form.getByRole("button", { name: "Save" }).click();
+  await expect(form).toHaveCount(0);
+  await expect(card.getByRole("list", { name: "Roles from groups" })).toContainText("Researchers");
+  await card.scrollIntoViewIfNeeded();
+  await page.screenshot({ path: "e2e/.results/company-directory.png" });
+  const results = await (await still()).include('[role="dialog"]').analyze();
+  const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+  expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
+  await page.reload();
+  await expect(account).toContainText("Guest");
+
+  // They leave the company: their account is closed here.
+  const left = await scim("PATCH", `/Users/${made.body!.id}`, {
+    schemas: ["urn:ietf:params:scim:api:messages:2.0:PatchOp"],
+    Operations: [{ op: "replace", path: "active", value: false }],
+  });
+  expect(left.status).toBe(200);
+  await page.reload();
+  await expect(account.getByText("Deactivated", { exact: true })).toBeVisible();
+
+  // Nothing of this is left on for the next stories.
+  await card.getByRole("button", { name: "Remove Researchers" }).click();
+  await expect(card).toContainText("No group gives a role yet");
+  await card.getByRole("button", { name: "Take the key away" }).click();
+  await confirmWith("Take the key away");
+  await expect(card).toContainText("No key yet");
+  expect((await scim("POST", "/Users", person)).status).toBe(401);
+  await page.goto("/admin/features");
+  await panel
+    .getByRole("searchbox", { name: "Search a feature" })
+    .fill("Accounts kept by a company directory");
+  await feature.getByRole("switch").click({ force: true });
+  await expect(feature.getByRole("switch")).not.toBeChecked();
+  await page.keyboard.press("Escape");
+});
+
 test("a hosted instance: the way back to the subscription, and the hosting account first to sign in", async () => {
   // What the server says when a service hosts it (crates/api/tests/oidc.rs); this one is not hosted.
   const hosting = "https://hosting.example.test/account";
@@ -5947,6 +6042,32 @@ test("local models: find one this server can run, download it, set it, use it, s
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+test("other machines for the sandbox: the steps are said, and a code that opens nothing is refused", async () => {
+  await page.goto("/admin/instance");
+  const card = page.getByRole("region", { name: "Other machines" });
+  await expect(card).toContainText("No other machine: everything runs on this server.");
+  await card.getByRole("button", { name: "Add a machine" }).click();
+  const add = page.getByRole("dialog", { name: "Add a machine" });
+  await expect(add.getByRole("listitem")).toHaveCount(3);
+  const asked = add.getByLabel(/^Your password|^Password/);
+  if (await asked.count()) await asked.fill(password);
+  await add.getByRole("textbox", { name: "Code of the machine" }).fill("bgm_not-a-code");
+  await add.getByRole("textbox", { name: "Name" }).fill("Workshop in the attic");
+  await page.screenshot({ path: "e2e/.results/sandbox-machine.png" });
+  await add.getByRole("button", { name: "Add a machine" }).click();
+  await expect(add.getByRole("textbox", { name: "Code of the machine" })).toHaveAttribute(
+    "aria-invalid",
+    "true",
+  );
+  const results = await (await still()).include('[role="dialog"]').analyze();
+  const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+  expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
+  await add.getByRole("button", { name: "Cancel" }).click();
+  await expect(add).toHaveCount(0);
+  await expect(card).toContainText("No other machine: everything runs on this server.");
+  await page.keyboard.press("Escape");
+});
+
 test("domains: add one with its DNS records, check it, use it for email, make it the main domain and remove it", async () => {
   // The stand-in resolver (fake-relaynest.mjs) publishes what an administrator would create at
   // their DNS host; the main domain (localhost here) has a public address there.
@@ -5964,6 +6085,8 @@ test("domains: add one with its DNS records, check it, use it for email, make it
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("tab", { name: "Domains" }).click();
   await expect(dialog.getByTestId("main-domain")).toContainText("localhost");
+  // Nothing but this computer opens that address: how to be reached without opening a port is said here.
+  await expect(dialog.getByText("This address opens on the server only")).toBeVisible();
   await expect(dialog.getByText("No other domain yet.")).toBeVisible();
 
   // Adding: the name, then the records to create, each with what it is for.

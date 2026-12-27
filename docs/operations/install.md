@@ -29,7 +29,8 @@ It asks what it needs on the terminal, even when piped:
 1. **The domain name** for Bragnan. Leave it empty to try Bragnan on this machine only. With a
    domain, Caddy serves it over HTTPS; if ports 80 and 443 are already taken, it asks whether
    that is your own reverse proxy and installs behind it. When the domain does not point to the
-   server yet, it shows the [records to create](#dns-records) and offers to look again.
+   server yet, it shows the [records to create](#dns-records) and offers to look again. For a server at home,
+   behind a router, answer `tailscale` or `cloudflare` instead: [no port to open](way-in.md).
 2. **What is missing.** Without Docker, it offers to install Docker Engine and Compose with
    Docker's official script ([get.docker.com](https://get.docker.com)), to start Docker when it
    is stopped, and later to install `age` for encrypted backups. Nothing is installed without a
@@ -219,10 +220,12 @@ Run them from the install directory (`cd /opt/bragnan`) or give `--dir`.
 | `./install.sh status` | containers, health checks and `bragnan doctor` |
 | `./install.sh setup-link` | a new one-time setup link |
 | `./install.sh main-domain NAME` | make `https://NAME` the address of Bragnan, and Caddy's domain ([Domains](domains.md)) |
+| `./install.sh way-in tailscale` | let your devices in without opening a port, or anyone with `--public`; `way-in cloudflare --domain NAME` does it with a Cloudflare tunnel, `way-in off` goes back, `way-in` alone says what is on ([A way in](way-in.md)) |
 | `./install.sh uninstall` | remove the containers; the data stays |
 | `./install.sh host --sandbox` | when Bragnan runs from a [platform template](platforms.md#the-code-sandbox) instead: install gVisor on this server and print the values to set on the platform; nothing else |
+| `./install.sh machine` | on **another** server: install the sandbox alone, so that it runs programs and browsers for this Bragnan, and print the code to paste ([Other machines](sandbox-machines.md)); `machine remove` stops it |
 
-`--dry-run` shows what install, update, restore, main-domain or uninstall would change without changing it.
+`--dry-run` shows what install, update, restore, main-domain, way-in or uninstall would change without changing it.
 Questions are asked on the terminal; without one, `--yes` is needed and answers yes, except to
 installing software: that takes `--install-deps`.
 

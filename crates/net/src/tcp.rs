@@ -42,6 +42,31 @@ pub async fn connect(host: &str, port: u16, policy: Policy, encrypted: bool) -> 
     Err(NetError::Client)
 }
 
+/// The TLS configuration of [`tls`], which also trusts these authorities (DER): those of a company that signs the
+/// certificates of its own servers.
+pub fn tls_config_trusting(
+    authorities: Vec<Vec<u8>>,
+) -> Result<Arc<tokio_rustls::rustls::ClientConfig>, NetError> {
+    use tokio_rustls::rustls;
+    if authorities.is_empty() {
+        return crate::ws::tls_config();
+    }
+    let provider = Arc::new(rustls::crypto::aws_lc_rs::default_provider());
+    let verifier = rustls_platform_verifier::Verifier::new_with_extra_roots(
+        authorities.into_iter().map(Into::into),
+        provider.clone(),
+    )
+    .map_err(|_| NetError::Client)?;
+    let config = rustls::ClientConfig::builder_with_provider(provider)
+        .with_safe_default_protocol_versions()
+        .map_err(|_| NetError::Client)?
+        // The verifier of the platform, with these authorities besides: nothing is checked less.
+        .dangerous()
+        .with_custom_certificate_verifier(Arc::new(verifier))
+        .with_no_client_auth();
+    Ok(Arc::new(config))
+}
+
 /// Encrypts a connection, checking the certificate of `host` against the system's authorities;
 /// `alpn` names the protocol for servers that serve several on one port (XMPP's direct TLS).
 pub async fn tls(

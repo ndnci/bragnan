@@ -42,13 +42,15 @@ pub enum Part {
     Antivirus,
     /// Models that run on this server.
     LocalModels,
+    /// A tracking tool that is told what the requests do.
+    Traces,
 }
 
 impl Part {
     /// What `propose_setting` calls it, for what is installed.
     const fn proposed_as(self) -> Option<&'static str> {
         match self {
-            Self::Meaning | Self::Outgoing => None,
+            Self::Meaning | Self::Outgoing | Self::Traces => None,
             Self::Antivirus => Some("part.antivirus"),
             Self::LocalModels => Some("part.models"),
         }
@@ -62,6 +64,7 @@ pub struct Parts {
     pub outgoing: bool,
     pub antivirus: bool,
     pub local_models: bool,
+    pub traces: bool,
 }
 
 impl Parts {
@@ -80,6 +83,7 @@ impl Parts {
             outgoing,
             antivirus,
             local_models: setup.local_models,
+            traces: setup.traces,
         })
     }
 
@@ -89,6 +93,7 @@ impl Parts {
             Part::Outgoing => self.outgoing,
             Part::Antivirus => self.antivirus,
             Part::LocalModels => self.local_models,
+            Part::Traces => self.traces,
         }
     }
 }
@@ -225,6 +230,7 @@ pub const THINGS: &[Thing] = &[
     thing("Reading web pages", "/account/permissions", "Reads the page at an address, and scientific papers. Works without a search service.").role(Capability::Browser),
     thing("Browser", "/admin/instance", "A real browser to open pages, fill forms, sign in and buy, with the person watching and able to take over. Administrators choose which one (complete, light, Google Chrome, text only, which draws nothing, or their own, which runs elsewhere at an address they give there) whether it hides from sites that a program drives it (off at first), and the lighter one that helpers have for big requests, under Code sandbox. Sites remember the person from one request to the next, except in private ones: the list, and forgetting them, are in My Bragnan, Assistant (/account/agent).").needs(Needs::Feature(Feature::Browser)).role(Capability::Browser),
     thing("Running programs", "/admin/instance", "The code sandbox: calculations, file conversions, charts, scripts, away from the server.").needs(Needs::Feature(Feature::Code)).role(Capability::Code),
+    thing("The sandbox on other machines", "/admin/instance", "Programs, browsers and apps being made can run on other machines, to spare this server or because it has no sandbox of its own. A person who runs the server adds each one under Other machines, with the code that `install.sh machine` prints on that machine: the guide is operations/sandbox-machines. Never ask for that code in the conversation: it opens the machine.").role(Capability::Server),
     thing("Programs that reach the internet", "/admin/instance", "Programs of the sandbox can call websites and services.").needs(Needs::Feature(Feature::Internet)).role(Capability::CodeOnline),
     thing("Workshop", "/account/workshop", "A Linux home where software is installed and kept between requests, with snapshots.").needs(Needs::Feature(Feature::Workshop)).role(Capability::Workshop),
     thing("Science kits", "/admin/kits", "Software for everyone's workshop: data, R, CAD and 3D parts, simulation (OpenFOAM), chemistry, biology, maps, LaTeX. Administrators install each one; ask for one with request_feature `kit`.").needs(Needs::Feature(Feature::Workshop)).role(Capability::Workshop),
@@ -291,6 +297,7 @@ pub const THINGS: &[Thing] = &[
     thing("Terminal", "/account/sessions", "`bragnan` on the person's own computer (Linux, macOS), paired with a code: talk, `bragnan ask` with what a pipe gives, approvals, files (`bragnan files edit` opens their editor), tasks, memory, their settings and, for administrators, those of the instance (`bragnan admin set`). `bragnan places` says what does the same as each screen, `bragnan api` reaches all the rest. Guide: Bragnan in a terminal."),
     thing("API and server commands", "/account/security", "API tokens let a program use Bragnan as the person; another `bragnan`, inside the server's container, administers the server."),
     thing("Other programs talk to Bragnan like to a model", "/admin/features", "An address that speaks the way OpenAI's does: a program made for a model (an editor, a chat app, a script) sends its messages to Bragnan, which answers with what it knows and can do. The person gives the program the address of this Bragnan followed by /api/v1/openai and an API token made in My Bragnan, Security. Off until an administrator turns it on.").needs(Needs::Switch("openai_api")).role(Capability::Ask),
+    thing("Accounts kept by a company directory", "/admin/members", "A directory such as Microsoft Entra or Okta makes the accounts of this Bragnan by itself, closes those of people who leave, and says who is in which group (SCIM). An administrator turns it on, then makes a key for the directory in Administration, Members, which opens nothing else. There too, groups give roles: those of a directory, and those that single sign-on, SAML or LDAP tell at each sign-in.").needs(Needs::Switch("scim")).role(Capability::People),
     thing("Notifications", "/account/notifications", "On browsers and phones, by email or in a chat app, with quiet hours and a daily digest."),
     // Everyone.
     thing("Shared spaces", "/account/people", "Workspaces shared with other people of this Bragnan: files, tasks, knowledge."),
@@ -304,6 +311,7 @@ pub const THINGS: &[Thing] = &[
     thing("Health", "/health", "The state of the server and of each part, and what to do when one is wrong. What Bragnan tried several times and gave up is there, with a button to try it again. Its security part looks at how the instance is set up: administrators without a second step at sign-in, an assistant that acts without asking for others, sensitive features that are on, accounts nobody uses, backups anyone could read, and each person's own tokens and devices that nothing uses, which one button closes. An administrator can leave a finding as it is; it comes back when it changes. Once a week administrators are told of what is new (Administration, Features turns that message off); on the server, `bragnan doctor` says the same."),
     // Administration.
     thing("Search by meaning", "/admin/memory", "Memories, files and past requests are found by what they mean, not only by their words, with a small model on this server or a provider's.").needs(Needs::Part(Part::Meaning)),
+    thing("Traces for a tracking tool", "/admin/services", "Langfuse, or anything that takes OpenTelemetry traces, is told what each request did: how long each step took, which tool and which model, tokens, cost, how it ended. Never a message, an answer, a title or an address, and nothing of private conversations. An administrator gives the address and the key of their tool.").needs(Needs::Part(Part::Traces)),
     thing("Email sent by this server", "/admin/outgoing", "Invitations, password links, notifications and digests by email. Not the person's own email accounts.").needs(Needs::Part(Part::Outgoing)),
     thing("Antivirus", "/admin/server", "New files are checked for viruses.").needs(Needs::Part(Part::Antivirus)),
     thing("Roles", "/admin/roles", "What each person may do here: the roles, and who has which.").role(Capability::Roles),
@@ -317,6 +325,7 @@ pub const THINGS: &[Thing] = &[
     thing("Server activity", "/admin/work", "What the server uses (processor, memory, disk, graphics cards, each part), what fills its disk and when it would be full, and everything it works on, for everybody, with what takes longer than it should; only a person can stop something, from that screen.").role(Capability::Server),
     thing("Updates", "/admin/updates", "New versions, what they change, installing one; which ones install themselves, and at what time: the settings auto_updates and update_channel, which propose_setting fills in on a card. Only the screen says whether there is a new version and installs one; All versions, there, has the notes of each, which it can translate or sum up.").role(Capability::Server),
     thing("Ways out for everyone", "/admin/shared-ways-out", "A VPN or a proxy that serves all members, for sites that refuse the address of this server. Tailscale and WireGuard need the “Tunnels” part, installed in Administration, Server.").role(Capability::Server),
+    thing("A way in without an open port", "/admin/domains", "For a server at home, behind a router: Tailscale (only the person's own devices, or anyone with the address) or a tunnel of Cloudflare on a domain they have there. It is turned on, changed and closed on the server itself, with `./install.sh way-in tailscale`, `./install.sh way-in cloudflare --domain NAME` or `./install.sh way-in off`; the screen says which one is on. The address of Bragnan changes with it.").role(Capability::Server),
     thing("Domains and proxies", "/admin/network", "Which proxies are trusted for the visitors' addresses (Cloudflare is recognised), and what private servers may be reached.").role(Capability::Server),
 ];
 
@@ -753,6 +762,7 @@ mod tests {
                 outgoing: true,
                 antivirus: true,
                 local_models: true,
+                traces: true,
             },
             accounts: Accounts {
                 email: true,

@@ -3,6 +3,7 @@
 import { Button } from "@mantine/core";
 import { Alert } from "@/components/Alert";
 import {
+  IconAddressBook,
   IconApi,
   IconApps,
   IconVideo,
@@ -31,6 +32,7 @@ import {
   IconBrandWhatsapp,
   IconBrandZulip,
   IconBrandWindows,
+  IconBuilding,
   IconCalendar,
   IconCertificate,
   IconChartBar,
@@ -59,6 +61,7 @@ import {
   IconVault,
   IconWorldSearch,
   IconTelescope,
+  IconTimeline,
   type Icon,
   IconUsersGroup,
 } from "@tabler/icons-react";
@@ -92,6 +95,8 @@ const ICONS: Record<string, Icon> = {
   microsoft: IconBrandWindows,
   dropbox: IconBrandDropbox,
   oidc: IconId,
+  saml: IconBuilding,
+  ldap: IconAddressBook,
   telegram: IconBrandTelegram,
   whatsapp: IconBrandWhatsapp,
   discord: IconBrandDiscord,
@@ -150,6 +155,7 @@ const ICONS: Record<string, Icon> = {
   papers: IconBooks,
   together: IconSchool,
   tuning_localai: IconServer,
+  traces: IconTimeline,
 };
 
 /** Administration → Connected services, Single sign-on, Chat apps…: what used to be variables (ADR-0083). */
@@ -315,7 +321,9 @@ function OptionRow({
           )}
         </div>
         <small className="block text-[11px] text-muted">
-          {s.id === "oidc" ? t("units.oidc.about", { provider: providerName(s) }) : t(`units.${s.id}.about`)}
+          {s.id === "oidc" || s.id === "saml"
+            ? t(`units.${s.id}.about`, { provider: providerName(s) })
+            : t(`units.${s.id}.about`)}
         </small>
         <Now setting={s} />
         {s.id === "web_search" && !locked && <SearchPart />}

@@ -8,7 +8,7 @@ restarted. A few settings stay on the server, in its environment. Design:
 
 | Screen of Administration | What it sets |
 |---|---|
-| **Connected services** (`/admin/services`) | [Google, Microsoft](oauth.md) and [Dropbox](drives.md#dropbox), so that people connect their email, calendars and drives by signing in; [where the assistant searches the web and scientific papers](web-search.md); [what trains small models](training.md) |
+| **Connected services** (`/admin/services`) | [Google, Microsoft](oauth.md) and [Dropbox](drives.md#dropbox), so that people connect their email, calendars and drives by signing in; [where the assistant searches the web and scientific papers](web-search.md); [what trains small models](training.md); [the tool that follows what the requests do](traces.md) |
 | **Single sign-on** (`/admin/sign-on`) | The [identity provider](single-sign-on.md) people sign in to Bragnan with |
 | **Chat apps and phones** (`/admin/chat-apps`) | The [Telegram bot and the WhatsApp number](chat-apps.md), and [notifications on phones](mobile.md#notifications-on-phones) |
 | **Limits and retention** (`/admin/retention`) | The largest file, the space per person, the trash, how long a sign-in or a paired device lasts, the details of model calls, requests per minute, the contact given to push services |
@@ -61,7 +61,9 @@ worker**, then restart them. Secrets also have a `_FILE` form: the path of a fil
 | Google | `BRAGNAN_OAUTH_GOOGLE_CLIENT_ID`, `BRAGNAN_OAUTH_GOOGLE_CLIENT_SECRET_FILE`, `BRAGNAN_OAUTH_GOOGLE_DRIVE_ACCESS` (`file` or `full`) |
 | Microsoft | `BRAGNAN_OAUTH_MICROSOFT_CLIENT_ID`, `BRAGNAN_OAUTH_MICROSOFT_CLIENT_SECRET_FILE`, `BRAGNAN_OAUTH_MICROSOFT_TENANT` |
 | Dropbox | `BRAGNAN_OAUTH_DROPBOX_CLIENT_ID`, `BRAGNAN_OAUTH_DROPBOX_CLIENT_SECRET_FILE` |
-| Single sign-on | `BRAGNAN_OIDC_ISSUER`, `BRAGNAN_OIDC_CLIENT_ID`, `BRAGNAN_OIDC_CLIENT_SECRET_FILE`, `BRAGNAN_OIDC_NAME`, `BRAGNAN_OIDC_SCOPES`, `BRAGNAN_OIDC_LINK_BY_EMAIL`, `BRAGNAN_OIDC_CREATE_ACCOUNTS` |
+| Single sign-on | `BRAGNAN_OIDC_ISSUER`, `BRAGNAN_OIDC_CLIENT_ID`, `BRAGNAN_OIDC_CLIENT_SECRET_FILE`, `BRAGNAN_OIDC_NAME`, `BRAGNAN_OIDC_SCOPES`, `BRAGNAN_OIDC_GROUPS_CLAIM`, `BRAGNAN_OIDC_LINK_BY_EMAIL`, `BRAGNAN_OIDC_CREATE_ACCOUNTS` |
+| [SAML provider](company-directory.md#saml) | `BRAGNAN_SAML_METADATA_URL`, `BRAGNAN_SAML_METADATA_FILE`, `BRAGNAN_SAML_NAME`, `BRAGNAN_SAML_LINK_BY_EMAIL`, `BRAGNAN_SAML_CREATE_ACCOUNTS` |
+| [LDAP directory](company-directory.md#ldap) | `BRAGNAN_LDAP_URL`, `BRAGNAN_LDAP_ENCRYPTION`, `BRAGNAN_LDAP_BASE_DN`, `BRAGNAN_LDAP_BIND_DN`, `BRAGNAN_LDAP_BIND_PASSWORD_FILE`, `BRAGNAN_LDAP_FILTER`, `BRAGNAN_LDAP_CA_CERTIFICATE_FILE`, `BRAGNAN_LDAP_NAME`, `BRAGNAN_LDAP_LINK_BY_EMAIL`, `BRAGNAN_LDAP_CREATE_ACCOUNTS` |
 | Telegram | `BRAGNAN_TELEGRAM_BOT_TOKEN_FILE`, `BRAGNAN_TELEGRAM_WEBHOOK_SECRET_FILE`, `BRAGNAN_TELEGRAM_TOPICS` |
 | WhatsApp | `BRAGNAN_WHATSAPP_PHONE_NUMBER_ID`, `BRAGNAN_WHATSAPP_ACCESS_TOKEN_FILE`, `BRAGNAN_WHATSAPP_APP_SECRET_FILE`, `BRAGNAN_WHATSAPP_VERIFY_TOKEN_FILE`, `BRAGNAN_WHATSAPP_NUMBER`, `BRAGNAN_WHATSAPP_TEMPLATE` |
 | Discord | `BRAGNAN_DISCORD_BOT_TOKEN_FILE` |
@@ -108,6 +110,7 @@ worker**, then restart them. Secrets also have a `_FILE` form: the path of a fil
 | Whether people may have their devices listen for a phrase that wakes Bragnan (`on` or `off`; `on` by default) | `BRAGNAN_WAKE_PHRASE` |
 | Requests of the same person tell each other what they find, wait for one another and hand work over (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_REQUESTS_TOGETHER` |
 | Programs made for a model talk to Bragnan ([Bragnan in other programs](openai-address.md)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_OPENAI_API` |
+| Accounts made and closed by a company directory, by SCIM ([A company directory](company-directory.md)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_SCIM` |
 | Links that show a copy of an answer ([Answers](../guide/answers.md#share-an-answer)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_ANSWER_LINKS` |
 | The page of an app on the web, for people without an account ([Apps](../guide/features.md#apps-skills-apis-and-mcp)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_PUBLIC_APPS` |
 | The morning brief each person can turn on ([Inbox](../guide/inbox-subjects.md#the-morning-brief)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_MORNING_BRIEF` |
@@ -142,6 +145,7 @@ worker**, then restart them. Secrets also have a `_FILE` form: the path of a fil
 | Scientific papers (`on` or `off`), the contact address, the keys of OpenAlex and Semantic Scholar | `BRAGNAN_PAPERS`, `BRAGNAN_PAPERS_CONTACT`, `BRAGNAN_OPENALEX_API_KEY_FILE`, `BRAGNAN_SEMANTIC_SCHOLAR_API_KEY_FILE` |
 | Together AI, to train small models: key, the most for everyone over thirty days | `BRAGNAN_TOGETHER_API_KEY_FILE`, `BRAGNAN_TOGETHER_MONTHLY_USD` |
 | A LocalAI that trains small models: address, key | `BRAGNAN_TUNING_LOCALAI_URL`, `BRAGNAN_TUNING_LOCALAI_KEY_FILE` |
+| Traces for a tracking tool (`off`, `langfuse` or `otlp`), its address, the project and the secret key of Langfuse, or the header that opens another tool and its value ([Traces](traces.md)) | `BRAGNAN_TRACES`, `BRAGNAN_TRACES_URL`, `BRAGNAN_TRACES_LANGFUSE_PROJECT`, `BRAGNAN_TRACES_LANGFUSE_KEY_FILE`, `BRAGNAN_TRACES_HEADER`, `BRAGNAN_TRACES_HEADER_VALUE_FILE` |
 | Versions offered | `BRAGNAN_UPDATE_CHANNEL` |
 | Updates that install themselves (`none`, `patch`, `minor` or `all`), the hour (`0` to `23`) | `BRAGNAN_AUTO_UPDATES`, `BRAGNAN_AUTO_UPDATE_HOUR` |
 | Whether this installation is counted (`on` or `off`; nothing is sent until someone answers), a starting value that the app can change ([what is sent](install-count.md)) | `BRAGNAN_INSTALL_COUNT` |
@@ -151,6 +155,7 @@ worker**, then restart them. Secrets also have a `_FILE` form: the path of a fil
 | The browser of [the helpers of a big request](sandbox.md#the-browser-of-helpers) (`text`, `light` or `same` as the assistant) | `BRAGNAN_SANDBOX_HELPERS_BROWSER` |
 | Whether the browser [hides that a program drives it](sandbox.md#hiding-that-a-program-drives-it) (`true` or `false`), with `full` or `chrome` | `BRAGNAN_SANDBOX_BROWSER_CAMOUFLAGE` |
 | Where [your own browser](sandbox.md#your-own-browser) is, for the choice `own`; it may hold a key, and is encrypted | `BRAGNAN_SANDBOX_OWN_BROWSER` |
+| The [other machines](sandbox-machines.md) where programs and browsers run: the code of each one, encrypted, eight at most; in **Administration → Instance** | `BRAGNAN_SANDBOX_MACHINES`, `BRAGNAN_SANDBOX_MACHINES_FILE` |
 | The most memory each service may take, in **Administration → Server** where the [manager](manager.md) is installed, or with `./install.sh memory NAME MB`; read by `compose.yml` | `BRAGNAN_API_MEMORY`, `BRAGNAN_WORKER_MEMORY`, `BRAGNAN_WEB_MEMORY`, `BRAGNAN_VOICE_MEMORY`, `BRAGNAN_LOCAL_MODELS_MEMORY`, `BRAGNAN_ANTIVIRUS_MEMORY`, `BRAGNAN_SEARCH_MEMORY`, `BRAGNAN_SIGNAL_MEMORY` |
 
 A variable that holds the default value (`BRAGNAN_TRASH_DAYS=30`) counts as not set: older compose
@@ -220,6 +225,6 @@ space, the load and its own network. The app shows them without letting anyone c
 - **A setting was refused.** The message is under the field. "The service did not answer" means
   nothing was saved: try again.
 - **Nobody can sign in after a change of single sign-on.** Signing in with a password still works. If
-  no administrator has one, set the `BRAGNAN_OIDC_*` variables on the server: they win.
+  no administrator has one, set the `BRAGNAN_OIDC_*`, `BRAGNAN_SAML_*` or `BRAGNAN_LDAP_*` variables on the server: they win.
 - **The vault's key was lost.** Saved secrets cannot be read any more; the settings that need them are
   left out, the log says which, and Bragnan starts. Enter them again.

@@ -274,6 +274,8 @@
     "title": "Log ind",
     "subtitle": "Velkommen tilbage.",
     "email": "E-mail",
+    "emailOrName": "E-mail eller brugernavn",
+    "directoryHelp": "Dem fra {name} virker også.",
     "password": "Adgangskode",
     "submit": "Log ind",
     "secondFactorTitle": "To-trins login",
@@ -291,6 +293,8 @@
     "continueWith": "Fortsæt med {name}",
     "oidcNoAccount": "Ingen konto her er knyttet til det login. Hvis du allerede har en konto, så log ind med din adgangskode, og knyt den derefter i Min Bragnan, Sikkerhed. Ellers bed om en invitation eller adgang.",
     "oidcFailed": "Login med udbyderen virkede ikke. Prøv igen.",
+    "directoryRefused": "Dette navn og denne adgangskode passer ikke sammen.",
+    "directoryNoAccount": "{name} kender dig, men ingen konto her er knyttet til dig. Hvis du allerede har en, så log ind med dens adgangskode, og knyt derefter {name} i Min Bragnan, Sikkerhed. Ellers bed om en invitation eller adgang.",
     "or": "eller",
     "withPasskey": "Log ind med en adgangsnøgle",
     "passkeyRefused": "Den adgangsnøgle er ikke registreret her, eller den er blevet fjernet."
@@ -1094,6 +1098,44 @@
         "decline": "Afvis",
         "accepted": "Slået til: {feature}. De, der spurgte, får besked.",
         "declined": "Afvist: {feature}. De, der spurgte, får besked."
+      },
+      "machines": {
+        "title": "Andre maskiner",
+        "intro": "Programmer, browsere og apps, der er under udvikling, kan køre på andre af dine maskiner, hvilket aflaster denne server. Det, der sendes mellem dem, er krypteret. Den, der kører en af disse maskiner, kan se, hvad der kører der: tilføj kun maskiner, du stoler på.",
+        "none": "Ingen anden maskine: alt kører på denne server.",
+        "thenHere": "Et program sendes til den første maskine, der har plads. Når ingen har plads eller svarer, kører det på denne server. Værksteder bliver altid på denne server.",
+        "onlyThere": "Denne server har ingen egen sandkasse: intet kører, når ingen maskine svarer. Værksteder er på hovedmaskinen.",
+        "places": "{count, plural, =0 {ingen plads nu} one {plads til # program} other {plads til # programmer}}",
+        "main": "Hoved",
+        "mainInfo": "Denne server har ingen egen sandkasse: denne maskine gør alt, inklusive værksteder.",
+        "states": {
+          "ready": "Klar",
+          "off": "Stoppet",
+          "unreachable": "Svarer ikke",
+          "refused": "Kode afvist"
+        },
+        "about": {
+          "ready": "Den svarer og tager imod programmer.",
+          "off": "Den svarer, men dens sandkasse starter intet. Loggen fra sandkassetjenesten på den maskine fortæller hvorfor.",
+          "unreachable": "Den svarer ikke. Kontrollér, at den er tændt, og at dens firewall tillader denne server. Hvis den blev sat op igen, så fjern den her og tilføj den med dens nye kode.",
+          "refused": "Der blev oprettet en ny kode på den maskine, og denne åbner den ikke længere. Fjern maskinen her, og tilføj den derefter med den nye kode."
+        },
+        "noBrowser": "Browseren kunne ikke downloades der: sider åbner andre steder.",
+        "add": "Tilføj en maskine",
+        "full": "{count, plural, one {# maskine højst} other {# maskiner højst}}",
+        "steps": {
+          "machine": "Tag en maskine med Linux og Docker, som denne server kan nå.",
+          "command": "På den maskine skal du køre kommandoen fra guiden. Den installerer sandkassen alene og udskriver derefter en kode.",
+          "paste": "Indsæt den kode her. Bragnan prøver den, før den gemmes."
+        },
+        "code": "Maskinens kode",
+        "codeHelp": "Den starter med bgm_ og åbner den maskine: behandl den som en adgangskode. Den opbevares krypteret og vises ikke igen.",
+        "name": "Navn",
+        "nameHelp": "Lad dette felt være tomt for at beholde navnet, der er givet på maskinen.",
+        "remove": "Fjern {name}",
+        "removeTitle": "Fjern {name}?",
+        "removeAsk": "Bragnan stopper med at sende programmer dertil, og de browsere, der er åbne der, lukker. Intet afinstalleres på den maskine: guiden fortæller, hvordan man gør.",
+        "removeConfirm": "Fjern"
       }
     },
     "groups": {
@@ -1602,6 +1644,7 @@
       "unknown_format": "Denne fil er ikke et eksportformat, som Bragnan kender.",
       "encrypted_export": "Denne eksport er krypteret. Eksporter igen uden adgangskode (en almindelig JSON- eller CSV-fil).",
       "incorrect": "Denne adgangskode er forkert.",
+      "no_account": "Ingen konto her er knyttet til denne.",
       "already_member": "Denne person er allerede medlem.",
       "last_owner": "Et delt rum har brug for mindst én ejer.",
       "dev_vm_only": "Rigtige modeller kører kun i udviklings-VM'et (make dev-vm).",
@@ -1829,7 +1872,11 @@
       "same_language": "Vælg to forskellige sprog.",
       "no_talk_service": "Ingen af dine tjenester kan tale i realtid: tilføj en nøgle til OpenAI eller Google Gemini i Min Bragnan, Modeller.",
       "masks_personal_data": "Personlige data fjernes fra, hvad denne tjeneste modtager, hvilket ikke kan gøres ved en stemme. Vælg en anden.",
-      "spent": "Et forbrugsloft er nået. Forhøj det i Min Bragnan, Forbrug og budgetter, eller vent til næste periode."
+      "spent": "Et forbrugsloft er nået. Forhøj det i Min Bragnan, Forbrug og budgetter, eller vent til næste periode.",
+      "not_a_machine": "Dette er ikke koden til en maskine. Kopier den hele, fra bgm_ til slutningen.",
+      "machine_known": "Denne maskine er allerede på listen.",
+      "machine_refused": "Maskinen accepterer ikke længere denne kode: der blev oprettet en ny der. Indsæt den nye.",
+      "machine_silent": "Maskinen svarer ikke på sin adresse. Kontrollér, at den er tændt, og at dens firewall tillader denne server."
     },
     "payload_too_large": "Dette er større end tilladt.",
     "demo": "Ikke en del af demoen: på din egen Bragnan virker dette."
@@ -6126,6 +6173,7 @@
   "sso": {
     "title": "Log ind med {name}",
     "intro": "Tilknyt din {name}-konto for at logge ind uden din adgangskode. Din adgangskode og totrinsbekræftelse fungerer stadig.",
+    "directoryIntro": "Knyt din {name}-konto for at logge ind her med dens navn og adgangskode. Din Bragnan-adgangskode og totrinslogin fortsætter med at fungere.",
     "linkedList": "Tilknyttede konti",
     "noEmail": "Tilknyttet konto",
     "linkedOn": "tilknyttet {date}",
@@ -6136,6 +6184,9 @@
     "password": "Din Bragnan-adgangskode",
     "passwordHelp": "Log derefter ind på {name} for at bekræfte, at det er dig.",
     "proceed": "Fortsæt til {name}",
+    "directoryLogin": "Dit navn hos {name}",
+    "directoryPassword": "Din adgangskode hos {name}",
+    "directoryRefused": "{name} accepterer ikke dette navn med denne adgangskode.",
     "linked": "Konto tilknyttet. Du kan nu logge ind med den.",
     "taken": "Den konto er allerede tilknyttet en anden her.",
     "failed": "Tilknytningen virkede ikke. Prøv igen."
@@ -6389,7 +6440,8 @@
         "unreachable": "Sandkassekontrolløren svarer ikke på sin adresse. Kode kan ikke køre, før den gør.",
         "off": "Ingen kode-sandkasse er opsat; assistenten kan ikke køre kode.",
         "browser": "Browser-værktøjerne er tændt, men sandkassekontrolløren har ingen browser: sæt BRAGNAN_SANDBOX_BROWSER_IMAGE på sandkasse-tjenesten.",
-        "action": "Installér sandkassen"
+        "action": "Installér sandkassen",
+        "machines": "Sandkassen på denne server fungerer, men disse maskiner tager ikke imod programmer: {machines}. Det, de gjorde, kører andre steder i mellemtiden. Administration, Instans fortæller, hvad der er galt med hver enkelt."
       },
       "single_sign_on": {
         "title": "Single sign-on",
@@ -6447,6 +6499,7 @@
           "kit": "Installation af et videnskabssæt",
           "app_updates": "Spørger kataloget efter nye versioner af de apps og færdigheder, folk bruger",
           "publications": "Spørger kataloget, om de apps og færdigheder, der blev sendt til det, blev accepteret",
+          "traces": "Sender spor til sporingsværktøjet",
           "other": "Noget andet"
         }
       },
@@ -10659,6 +10712,45 @@
     "notYourRole": "Du kan ikke ændre din egen rolle.",
     "aboveYou": "Denne person kan gøre mere end dig: en med samme rolle eller en højere skal gøre det."
   },
+  "directory": {
+    "title": "Virksomhedskatalog",
+    "intro": "Når din virksomhed allerede opbevarer sine folk et sted (Microsoft Entra, Okta, Google Workspace, Keycloak, et LDAP-katalog…), kan den her beslutte, hvem der har en konto og hvilken rolle.",
+    "groups": "Roller fra grupper",
+    "groupsIntro": "En person i en af disse grupper får sin rolle ved næste login, eller med det samme når kataloget opbevarer kontiene. Hvis de er i flere, tæller den første på listen. Den erstatter rollen givet i Konti; en person i ingen af dem beholder deres, medmindre en gruppe havde givet den. Ejere ændres aldrig.",
+    "noGroups": "Ingen gruppe giver en rolle endnu: alle nye er medlemmer.",
+    "add": "Tilføj en gruppe",
+    "edit": "Rediger en gruppe",
+    "group": "Gruppe",
+    "groupHelp": "Som kataloget skriver det: et navn, en identifikator (Microsoft Entra) eller en fuld LDAP-adresse.",
+    "role": "Rolle den giver",
+    "save": "Gem",
+    "gives": "Folk i {group} får rollen {role}.",
+    "up": "Flyt {group} op",
+    "down": "Flyt {group} ned",
+    "change": "Rediger {group}",
+    "remove": "Fjern {group}",
+    "aboveYou": "{group} giver en rolle, der tillader mere end din: en person med den rolle skal ændre den.",
+    "accounts": "Konti opbevaret af kataloget",
+    "accountsIntro": "Med SCIM opretter kataloget kontiene her og lukker dem for folk, der forlader, selv konti der var her før: de logges ud overalt, og intet de opbevarer slettes. Det ændrer aldrig en adresse.",
+    "off": "Dette er slået fra. Slå det til i Funktioner, og opret derefter en nøgle her.",
+    "offForYou": "Dette er slået fra. En person, der kan ændre Funktioner, kan slå det til.",
+    "turnOn": "Åbn Funktioner",
+    "address": "Adresse at give kataloget",
+    "noKey": "Ingen nøgle endnu: kataloget kan ikke ringe.",
+    "madeBy": "oprettet af {name} den {date}",
+    "lastUsed": "sidst brugt {date}",
+    "neverUsed": "aldrig brugt",
+    "make": "Opret en nøgle",
+    "replace": "Erstat nøglen",
+    "makeHelp": "Kataloget ringer med denne nøgle. Den åbner kun konti og grupper og gør ikke mere, end hvad du selv kan gøre.",
+    "replaceHelp": "Den nuværende nøgle holder op med at virke med det samme: giv den nye til kataloget lige efter.",
+    "keyHelp": "Kopier den nu til kataloget som token: den vises ikke igen.",
+    "done": "Færdig",
+    "revoke": "Fjern nøglen",
+    "revokeConfirm": "Kataloget kan ikke længere oprette eller lukke konti her. Dem det oprettede forbliver som de er.",
+    "revoked": "Nøglen virker ikke længere.",
+    "stopped": "Denne nøgle åbner ikke længere noget: {name}, som oprettede den, må ikke længere administrere konti. Opret en anden."
+  },
   "audit": {
     "title": "Revisionslog",
     "intro": "Hvem gjorde hvad og hvornår på denne instans, nyeste først. Detaljer fortæller, hvordan noget blev gjort, aldrig hvad en person skrev eller gemmer.",
@@ -10845,7 +10937,11 @@
       "way_out_added": "Tilføjede en internetudgang",
       "way_out_changed": "Ændrede en internetudgang",
       "way_out_removed": "Fjernede en internetudgang",
-      "app_connection_chosen": "Valgte den forbindelse, en app går igennem"
+      "app_connection_chosen": "Valgte den forbindelse, en app går igennem",
+      "admin_user_provisioned": "Virksomhedsmappen oprettede en konto",
+      "admin_group_roles_changed": "Ændrede de roller, som grupper giver",
+      "admin_directory_key_created": "Oprettede en nøgle til virksomhedsmappen",
+      "admin_directory_key_revoked": "Fjernede nøglen til virksomhedsmappen"
     },
     "areas": {
       "admin": "administration",
@@ -11055,11 +11151,20 @@
     "mainIntro": "Adressen på denne Bragnan: login, adgangsnøgler, links i e-mails og de adresser, som andre tjenester kalder, bruger alle denne.",
     "mainInfo": "Hvert andet bekræftet domæne sender besøgende hertil med samme side.",
     "mainBadge": "Hoved",
+    "wayIn": {
+      "tailscale": "Nås via Tailscale: kun enheder, der er logget ind på din Tailscale, åbner den.",
+      "tailscale_public": "Nås via Tailscale: alle, der har adressen, kommer til login-siden.",
+      "cloudflare": "Nås via en tunnel fra din Cloudflare-konto: alle, der har adressen, kommer til login-siden. Cloudflare kan se, hvad der går igennem.",
+      "localTitle": "Denne adresse åbner kun på serveren",
+      "local": "Din telefon og dine andre computere kan ikke nå den. En server derhjemme kan åbnes for dem uden at åbne en port i din router: guiden forklarer hvordan."
+    },
     "serving": {
       "caddy": "Caddy, foran denne server, får et certifikat for et bekræftet domæne ved dets første besøg.",
       "platform": "Bragnan tilføjer et bekræftet domæne til {platform}, når du beder om det; {platform} genstarter derefter Bragnan.",
       "platformManual": "Tilføj selv et bekræftet domæne til Bragnans webtjeneste i {platform} (forbind {platform} i Opdateringer for at lade Bragnan gøre det, hvor det er muligt).",
-      "manual": "Din egen reverse proxy betjener denne server: når et domæne er bekræftet, skal du også tilføje det der."
+      "manual": "Din egen reverse proxy betjener denne server: når et domæne er bekræftet, skal du også tilføje det der.",
+      "tailscale": "Tailscale giver adressen af sig selv og betjener intet andet domæne. For et af dine domæner har serveren brug for en anden måde at komme ind på.",
+      "cloudflare": "Din Cloudflare-tunnel bringer folk hertil: når et domæne er bekræftet, tilføj det også til tunnelens ruter, til tjenesten http://web:3000."
     },
     "status": {
       "pending": "Venter på DNS",
@@ -11947,17 +12052,18 @@
       "unreachable": "Tjenesten svarede ikke, så intet blev gemt. Prøv igen om et øjeblik.",
       "not_allowed": "Denne adresse kan ikke nås fra denne server.",
       "managed": "Dette er indstillet i serverens konfiguration. Ændr det der.",
-      "by_host": "Tjenesten, der hoster denne Bragnan, tager sig af denne indstilling."
+      "by_host": "Tjenesten, der hoster denne Bragnan, tager sig af denne indstilling.",
+      "needs_encryption": "Denne mappe er på internettet, hvor andre kunne læse de adgangskoder, der sendes: den skal være krypteret."
     },
     "services": {
       "title": "Tilsluttede tjenester",
-      "intro": "Google, Microsoft og Dropbox lader folk forbinde deres e-mail, kalendere og drev med et login i stedet for en adgangskode. Hver enkelt beder dig, én gang, om at registrere denne Bragnan som en app; alle her kan derefter bruge den. Søg på nettet og videnskabelige artikler siger, hvor assistenten leder efter kilder.",
+      "intro": "Google, Microsoft og Dropbox lader folk forbinde deres e-mail, kalendere og drev med et login i stedet for en adgangskode. Hver af dem beder dig én gang om at registrere denne Bragnan som en app; alle her kan derefter bruge den. Søg på nettet og Scientific papers siger, hvor assistenten leder efter kilder. Spor går til et af dine værktøjer, hvis du har et.",
       "callback": "Adresse at give dem",
       "callbackInfo": "Hvor tjenesten sender folk tilbage efter de logger ind. Indsæt den i appens indstillinger som omdirigeringsadressen (redirect URI), præcis som den er."
     },
     "signOn": {
       "title": "Single sign-on",
-      "intro": "Folk logger ind på Bragnan med den konto, de allerede har hos din identitetsudbyder (Keycloak, Authentik, Microsoft Entra, Google Workspace eller en hvilken som helst OpenID Connect-udbyder). Deres adgangskode forbliver der."
+      "intro": "Folk logger ind på Bragnan med den konto, de allerede har hos din identitetsudbyder (Keycloak, Authentik, Microsoft Entra, Google Workspace eller en hvilken som helst OpenID Connect- eller SAML-udbyder), eller med deres adgangskode fra en LDAP-mappe. Deres adgangskode bliver der."
     },
     "chatApps": {
       "title": "Chat-apps og telefoner",
@@ -12049,10 +12155,64 @@
         "nameHint": "Vises som “Fortsæt med …”.",
         "scopes": "Scopes",
         "scopesHint": "Hvad Bragnan beder udbyderen om. Det skal inkludere openid.",
+        "groups_claim": "Claim med grupperne",
+        "groups_claimHint": "Hvor udbyderen skriver en persons grupper, som kan give en rolle i Administration, Medlemmer.",
         "link_by_email": "Genkend brugere via deres e-mailadresse",
         "link_by_emailHint": "Første gang logger en person, hvis verificerede adresse matcher en konto her, ind på den konto. Slå det kun til, hvis din udbyder kontrollerer adresser: ellers kunne enhver tage over en konto. Når slået fra, linker brugere selv deres konto i Min Bragnan, Sikkerhed.",
         "create_accounts": "Opret konti til nye brugere",
         "create_accountsHint": "Alle, som din udbyder lukker ind, får en konto her ved deres første login. Slå det kun til for en udbyder, der begrænser, hvem der må bruge denne klient."
+      },
+      "saml": {
+        "name": "SAML-udbyder",
+        "about": "Folk får så “Fortsæt med {provider}” på loginsiden.",
+        "steps": [
+          "Opret en SAML 2.0-applikation til Bragnan hos din udbyder. Hvis den kan læse en fil eller en adresse, så giv den den første adresse nedenfor: den indeholder alt.",
+          "Ellers skal du kopiere begge adresser. Få den til at signere sine svar og sende e-mailadressen, fornavnet, efternavnet og, hvis du vil have roller fra grupper, grupperne.",
+          "Kopier adressen på dens metadata her, eller indsæt metadataene selv. Bragnan kontrollerer dem, før de gemmes."
+        ],
+        "callback": "Identifikator (entitets-ID), også adressen på Bragnans metadata",
+        "answers": "Hvor svar sendes hen (svar-URL, ACS)",
+        "metadata_url": "Adresse på udbyderens metadata",
+        "metadata_urlHint": "Bragnan læser den selv igen, så et nyt certifikat følges.",
+        "metadata": "Eller metadataene selv",
+        "metadataHint": "XML fra en udbyder, der ikke giver en adresse. Det skal indsættes igen, når certifikatet ændres.",
+        "name_": "Navn på knappen",
+        "nameHint": "Vises som “Fortsæt med …”.",
+        "link_by_email": "Genkend folk på deres e-mailadresse",
+        "link_by_emailHint": "Første gang logger en person, hvis adresse er den samme som en konto her, ind på den konto. Slå det kun til, hvis folk ikke kan ændre deres egen adresse hos din udbyder: ellers kunne enhver overtage en konto. Når det er slået fra, linker folk selv deres konto i Min Bragnan, Sikkerhed.",
+        "create_accounts": "Opret konti til nye personer",
+        "create_accountsHint": "Alle, som din udbyder lukker ind, får en konto her ved deres første login. Slå det kun til, hvis udbyderen begrænser, hvem der må bruge denne applikation."
+      },
+      "ldap": {
+        "name": "LDAP-mappe",
+        "about": "Folk logger ind med deres navn og adgangskode fra virksomhedens mappe: Active Directory, OpenLDAP, FreeIPA… Bragnan spørger mappen ved hvert login og gemmer aldrig den adgangskode.",
+        "steps": [
+          "Opret en konto i mappen, der kun kan slå folk op, til Bragnan.",
+          "Angiv adressen på mappen, hvor folk er i den, og denne konto. Bragnan prøver dem, før de gemmes.",
+          "Log derefter ind med et navn fra mappen fra en anden browser, før du fortæller det til alle."
+        ],
+        "url": "Adresse på mappen",
+        "urlHint": "For eksempel ldaps://directory.example.com, eller ldap:// til en, der krypterer efter forbindelsen (StartTLS).",
+        "encryption": "Kryptering",
+        "encryption_tls": "Altid krypteret",
+        "encryption_tlsHint": "Med ldaps:// fra starten, med ldap:// via StartTLS.",
+        "encryption_none": "Ikke krypteret",
+        "encryption_noneHint": "Adgangskoder sendes i klartekst: kun til en mappe på det samme private netværk.",
+        "base_dn": "Hvor folk er",
+        "base_dnHint": "For eksempel ou=people,dc=example,dc=com. Det, der er under det, søges også i.",
+        "bind_dn": "Konto, der slår folk op",
+        "bind_dnHint": "For eksempel cn=bragnan,ou=services,dc=example,dc=com. Lad den være tom, hvis mappen lader alle søge.",
+        "bind_password": "Dens adgangskode",
+        "filter": "Hvordan nogen findes",
+        "filterHint": "Angiv, hvad folk skriver {login}. Behold standarden, medmindre din mappe er indrettet på en anden måde.",
+        "ca_certificate": "Certifikat fra din myndighed",
+        "ca_certificateHint": "I PEM, når mappens certifikat kommer fra en myndighed i din virksomhed.",
+        "name_": "Mappens navn",
+        "nameHint": "Vises på loginsiden, så folk ved, hvilken adgangskode de skal skrive.",
+        "link_by_email": "Genkend folk på deres e-mailadresse",
+        "link_by_emailHint": "Første gang logger en person, hvis adresse i mappen er den samme som en konto her, ind på den konto. Slå det kun til, hvis folk ikke kan ændre deres egen adresse i mappen: ellers kunne enhver overtage en konto. Når det er slået fra, linker folk selv deres konto i Min Bragnan, Sikkerhed.",
+        "create_accounts": "Opret konti til nye personer",
+        "create_accountsHint": "Alle, som søgningen finder, får en konto her ved deres første login. For at begrænse det til en gruppe, angiv det i, hvordan nogen findes."
       },
       "telegram": {
         "name": "Telegram",
@@ -12791,6 +12951,12 @@
         "value_on": "Til: hver person kan give et program et API-token",
         "value_off": "Fra: adressen svarer ikke"
       },
+      "feature_scim": {
+        "name": "Konti vedligeholdt af en virksomhedsmappe",
+        "about": "Microsoft Entra, Okta eller en anden mappe, der taler SCIM, opretter kontiene her, lukker dem for folk, der forlader virksomheden, og fortæller, hvem der er i hvilken gruppe. Den kalder med en nøgle, der er oprettet i Administration, Medlemmer, som ikke åbner noget andet.",
+        "value_on": "Til: en mappe med nøglen holder kontoerne",
+        "value_off": "Fra: adressen svarer ikke"
+      },
       "feature_answer_links": {
         "name": "Del et svar via link",
         "about": "En knap ved siden af hvert svar laver et link, der viser en kopi af det, eller af hele samtalen, til alle, der har linket, uden en konto. Det kræver en rolle, der må dele via link.",
@@ -12969,6 +13135,38 @@
         "about": "Før Bragnan bruger en side, en e-mail eller en fil udefra, siger modellen, om den giver ordrer til en assistent. Den finder fælder skrevet i almindelige ord. Hver tekst koster en kort anmodning mere, og svaret kommer lidt senere.",
         "value_on": "Til: hver tekst udefra læses en gang mere",
         "value_off": "Fra: de andre beskyttelser forbliver"
+      },
+      "traces": {
+        "name": "Spor til et sporingsværktøj",
+        "about": "Hvad hver forespørgsel gjorde, sendes til et af dine værktøjer, der viser, hvor tid og penge går: hvor lang tid hvert trin tog, hvilket værktøj og hvilken model, tokens, omkostninger og hvordan det sluttede. Aldrig en besked, et svar, en titel eller en adresse og intet fra private samtaler.",
+        "steps": [
+          "Langfuse: i indstillingerne for dit projekt, kopier dets ID og lav en API-nøgle. Langfuse har kun brug for den hemmelige nøgle, som starter med sk-lf-.",
+          "Et andet værktøj: find dets OpenTelemetry-adresse (OTLP over HTTP). En egen indsamler lytter normalt på port 4318 og kræver ingen nøgle.",
+          "Forespørgsler, der slutter fra da af, sendes inden for et minut. Hvis værktøjet ikke svarer, prøver Bragnan igen mindre og mindre ofte og stopper derefter: “Sundhed” fortæller det, med årsagen."
+        ],
+        "service": "Værktøj",
+        "service_off": "Ingen",
+        "service_offHint": "Intet sendes.",
+        "service_langfuse": "Langfuse",
+        "service_langfuseHint": "Skabt til at følge assistenter: deres modeller, deres værktøjer og hvad de koster. I skyen eller på en af dine servere.",
+        "service_otlp": "Et andet værktøj, via OpenTelemetry",
+        "service_otlpHint": "Formatet de fleste sporingsværktøjer læser: Grafana, Jaeger, Datadog, Honeycomb eller en egen indsamler.",
+        "url": "Adresse",
+        "urlHint": "Langfuse i skyen: https://cloud.langfuse.com i Europa, https://us.cloud.langfuse.com i USA. En indsamler: http://collector:4318. Det kan være på dit eget netværk.",
+        "project": "Projekt-ID",
+        "projectHint": "I indstillingerne for projektet, på dets generelle side.",
+        "langfuse_key": "Hemmelig nøgle",
+        "langfuse_keyHint": "Den starter med sk-lf-. Spørges igen, når adressen ændres.",
+        "header": "Navn på headeren",
+        "headerHint": "Hvor værktøjet forventer sin nøgle. Tom: Authorization.",
+        "header_value": "Værdi af headeren",
+        "header_valueHint": "Nøglen, som værktøjet beder om den, for eksempel Bearer efterfulgt af nøglen. Tom når den ikke beder om noget. Spørges igen, når adressen ændres."
+      },
+      "sandbox_machines": {
+        "name": "Andre maskiner",
+        "about": "Koderne til de andre maskiner, hvor programmer og browsere kører.",
+        "codes": "Koder",
+        "codesHint": "Koden hver maskine udskrev, adskilt af mellemrum. De opbevares krypteret."
       }
     },
     "amounts": {
