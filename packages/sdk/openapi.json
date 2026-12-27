@@ -15404,7 +15404,7 @@
         "tags": [
           "agent"
         ],
-        "summary": "Yes or no to what is proposed: a tool that stops asking, messages that stay in the app.",
+        "summary": "Yes or no to what is proposed: a tool that stops asking, messages that stay in the app, better limits.",
         "operationId": "answerHabitProposal",
         "requestBody": {
           "content": {
@@ -15428,6 +15428,15 @@
             }
           },
           "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
             "content": {
               "application/json": {
                 "schema": {
@@ -37582,6 +37591,18 @@
           },
           "kind": {
             "$ref": "#/components/schemas/HabitProposalKind"
+          },
+          "values": {
+            "type": "object",
+            "description": "For a limit, by field: other values than those proposed.",
+            "additionalProperties": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            },
+            "propertyNames": {
+              "type": "string"
+            }
           }
         }
       },
@@ -48492,15 +48513,26 @@
         "properties": {
           "key": {
             "type": "string",
-            "description": "The name of the tool, or the kind of message."
+            "description": "The name of the tool, the kind of message, or the limit and what it is now."
           },
           "kind": {
             "$ref": "#/components/schemas/HabitProposalKind"
           },
+          "limit": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/LimitAdvice",
+                "description": "For a limit: what it would become."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "times": {
             "type": "integer",
             "format": "int64",
-            "description": "How many times they did it."
+            "description": "How many times they did it, or how many of their requests were stopped."
           },
           "title": {
             "type": [
@@ -48515,7 +48547,8 @@
         "type": "string",
         "enum": [
           "approval",
-          "notification"
+          "notification",
+          "limit"
         ]
       },
       "Habits": {
@@ -50772,6 +50805,81 @@
           "wide",
           "phone"
         ]
+      },
+      "LimitAdvice": {
+        "type": "object",
+        "description": "Better limits, made from what the stopped requests used.",
+        "required": [
+          "unit",
+          "reason",
+          "changes",
+          "run_id",
+          "asks"
+        ],
+        "properties": {
+          "asks": {
+            "type": "boolean",
+            "description": "This person's role does not cover the setting: accepting asks the administrators."
+          },
+          "changes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LimitRaise"
+            },
+            "description": "The one that stopped them first, then those they would have met next."
+          },
+          "reason": {
+            "type": "string",
+            "description": "Why the requests stopped, as `stop_reason` says it."
+          },
+          "run_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The latest request it stopped."
+          },
+          "unit": {
+            "type": "string",
+            "description": "The setting of the instance: `request_limits`, or `research` for deep research."
+          }
+        }
+      },
+      "LimitRaise": {
+        "type": "object",
+        "description": "One field of the setting, what it is and what it would become.",
+        "required": [
+          "field",
+          "now",
+          "then",
+          "min",
+          "max"
+        ],
+        "properties": {
+          "field": {
+            "type": "string",
+            "description": "`turns`, `actions`, `ktokens` (thousands of tokens) or `minutes`."
+          },
+          "max": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "min": {
+            "type": "integer",
+            "format": "int32",
+            "description": "What the instance accepts.",
+            "minimum": 0
+          },
+          "now": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "then": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          }
+        }
       },
       "LimitsRequest": {
         "type": "object",
@@ -53059,6 +53167,7 @@
           "instance_halted",
           "home_layout",
           "features",
+          "go_on_alone_most",
           "video_sites",
           "hosting_subscription"
         ],
@@ -53079,6 +53188,12 @@
               "type": "string"
             },
             "description": "What this instance offers, among the features with a switch of their own (ADR-0157)."
+          },
+          "go_on_alone_most": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The most times it lets one request go on by itself at a limit; 0: never (ADR-0223).",
+            "minimum": 0
           },
           "home_layout": {
             "type": "string",
@@ -57148,6 +57263,8 @@
           "corrections_approvals",
           "corrections_notifications",
           "corrections_drafts",
+          "corrections_limits",
+          "go_on_alone",
           "tasks_alone",
           "automation_care",
           "memory_tidy",
@@ -57190,6 +57307,10 @@
             "type": "boolean",
             "description": "The files the assistant made that they put in another folder."
           },
+          "corrections_limits": {
+            "type": "boolean",
+            "description": "The limits that stop their requests again and again: better ones are proposed (ADR-0223)."
+          },
           "corrections_notifications": {
             "type": "boolean",
             "description": "The messages they remove without opening them: it is proposed to stop sending them."
@@ -57201,6 +57322,11 @@
           "corrections_topics": {
             "type": "boolean",
             "description": "The requests they file under a topic themselves teach it."
+          },
+          "go_on_alone": {
+            "type": "integer",
+            "format": "int32",
+            "description": "How many times one request goes on by itself at a limit of the instance: 1, 2, 3, 5 or 10; 0 never."
           },
           "header": {
             "type": "array",
@@ -60470,6 +60596,7 @@
           "worked_min",
           "urgent",
           "rounds",
+          "went_on",
           "conclude",
           "last_seq",
           "created_at"
@@ -60648,7 +60775,7 @@
           "rounds": {
             "type": "integer",
             "format": "int32",
-            "description": "How many times the person gave it the limits of the instance again."
+            "description": "How many times it was given the limits of the instance again."
           },
           "spent_micros": {
             "type": "integer",
@@ -60728,6 +60855,11 @@
                 "type": "null"
               }
             ]
+          },
+          "went_on": {
+            "type": "integer",
+            "format": "int32",
+            "description": "How many of those it went on by itself, as its person lets it (ADR-0223)."
           },
           "worked_min": {
             "type": "integer",
@@ -68162,6 +68294,12 @@
               "null"
             ]
           },
+          "corrections_limits": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
           "corrections_notifications": {
             "type": [
               "boolean",
@@ -68179,6 +68317,14 @@
               "boolean",
               "null"
             ]
+          },
+          "go_on_alone": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "0, 1, 2, 3, 5 or 10."
           },
           "header": {
             "type": [

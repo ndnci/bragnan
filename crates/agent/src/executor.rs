@@ -1504,6 +1504,10 @@ async fn work(
         &bragnan,
     );
     let waits = runs::waits_for_person(db, scope, run.id).await.map_err(retry)?;
+    let goes_on = runs::goes_on_alone(db, scope, reliability.limits.go_on_alone)
+        .await
+        .map(|most| if most > run.went_on { most } else { 0 })
+        .map_err(retry)?;
     let mut agent = AgentLoop {
         db,
         envelope: env,
@@ -1529,6 +1533,7 @@ async fn work(
         control_run: run.id,
         can_ask: true,
         waits,
+        goes_on,
         holds: true,
         research: run.researching(),
         clock,
@@ -1695,6 +1700,7 @@ pub async fn read(
         control_run: run.id,
         can_ask: false,
         waits: false,
+        goes_on: 0,
         holds: false,
         research: false,
         clock: Clock::from(run),
@@ -1812,6 +1818,14 @@ impl StopRule {
             StopRule::Loop => "the same action was being repeated without progress",
             StopRule::NoProgress => "several actions failed in a row",
         }
+    }
+
+    /// A limit of the instance, which it may go past by itself: not what the person gave this request.
+    fn of_the_instance(self) -> bool {
+        matches!(
+            self,
+            StopRule::MaxTurns | StopRule::MaxToolCalls | StopRule::Budget | StopRule::Time
+        )
     }
 
     /// Shared by the request and its helpers: a helper that reaches it stops the request.
@@ -1968,6 +1982,8 @@ struct AgentLoop<'a> {
     can_ask: bool,
     /// Someone is there to raise a limit: the request waits for them instead of ending (ADR-0098).
     waits: bool,
+    /// How many times it goes on by itself at a limit of the instance; 0 once it did (ADR-0223).
+    goes_on: i16,
     /// A helper stops where it is when its request is paused, to be taken up with it.
     holds: bool,
     /// Deep research is on, as read at the last checkpoint.
@@ -2470,7 +2486,7 @@ impl AgentLoop<'_> {
                     CallsOutcome::Parked => return Ok(LoopEnd::Parked),
                     CallsOutcome::Cancelled => return Ok(LoopEnd::Cancelled(String::new())),
                     CallsOutcome::Held(None) => return self.pause_here(run).await,
-                    CallsOutcome::Held(Some(rule)) => return self.wait_at_limit(run, rule).await,
+                    CallsOutcome::Held(Some(rule)) => return self.hold_at_limit(run, rule).await,
                 }
             }
 
@@ -3029,14 +3045,40 @@ impl AgentLoop<'_> {
         )))
     }
 
-    /// A limit is reached. A request someone can raise it for waits for them, and so does one
-    /// whose helper reached a limit they share; anything else ends with what it has.
+    /// Whether a limit of the instance leaves the work where it is: someone raises it, or it goes on by itself.
+    fn held_at_limits(&self) -> bool {
+        self.waits || self.goes_on > 0
+    }
+
+    /// A limit is reached. A request that goes on by itself does; one someone can raise it for waits for them,
+    /// and so does one whose helper reached a limit they share; anything else ends with what it has.
     async fn limit(&self, run: &Run, rule: StopRule) -> Result<LoopEnd, JobError> {
         let a_limit = matches!(rule, StopRule::MaxTurns | StopRule::MaxToolCalls) || rule.shared();
-        if self.waits && a_limit && (run.id == self.control_run || rule.shared()) {
-            return self.wait_at_limit(run, rule).await;
+        if self.held_at_limits() && a_limit && (run.id == self.control_run || rule.shared()) {
+            return self.hold_at_limit(run, rule).await;
         }
         self.stop(run, rule).await
+    }
+
+    /// The request goes on by itself past `rule`, or waits for the person there with all it did, or ends with
+    /// that when nobody can raise it; a helper stops where it is, and so does its request.
+    async fn hold_at_limit(&self, run: &Run, rule: StopRule) -> Result<LoopEnd, JobError> {
+        if run.id == self.control_run && self.goes_on > 0 && rule.of_the_instance() {
+            runs::set_worked(self.db, self.scope, run.id, self.clock.worked_ms())
+                .await
+                .map_err(retry)?;
+            if runs::go_on_alone(self.db, self.scope, run.id, rule.code(), self.goes_on)
+                .await
+                .map_err(retry)?
+            {
+                tracing::info!(run_id = %run.id, rule = rule.code(), "request goes on by itself at a limit");
+                return Ok(LoopEnd::Parked);
+            }
+        }
+        if run.id == self.control_run && !self.waits {
+            return self.stop(run, rule).await;
+        }
+        self.wait_at_limit(run, rule).await
     }
 
     /// The request waits for the person at `rule`, with all it did; a helper stops where it is
@@ -3641,8 +3683,8 @@ impl AgentLoop<'_> {
         if controls.conclude {
             stop = Some(StopRule::Asked);
         } else if total_calls > limits.actions as usize {
-            // The request waits with its calls, which are made if the person gives it more.
-            if self.waits && run.id == self.control_run {
+            // The request waits with its calls, which are made if it is given more.
+            if self.held_at_limits() && run.id == self.control_run {
                 return Ok(CallsOutcome::Held(Some(StopRule::MaxToolCalls)));
             }
             stop = Some(StopRule::MaxToolCalls);
@@ -3680,7 +3722,7 @@ impl AgentLoop<'_> {
                 if controls.conclude {
                     stop = Some(StopRule::Asked);
                 } else if late {
-                    if self.waits {
+                    if self.held_at_limits() {
                         return Ok(CallsOutcome::Held(Some(StopRule::Time)));
                     }
                     stop = Some(StopRule::Time);
@@ -4853,6 +4895,7 @@ impl AgentLoop<'_> {
             control_run: self.control_run,
             can_ask: false,
             waits: self.waits,
+            goes_on: self.goes_on,
             holds: self.can_ask || self.holds,
             research: self.research,
             clock: self.clock,

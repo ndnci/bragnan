@@ -75,6 +75,7 @@
   "feature_request_title": "{name} bittet um eine Funktion: {feature}",
   "setting_request_title": "{name} bittet um eine Einstellung: {setting}",
   "setting_request_body": "Öffne diese Nachricht, um anzunehmen oder abzulehnen.",
+  "limit_ask_note": "Dieselbe Grenze hat in den letzten 7 Tagen {count} meiner Anfragen angehalten. Ich bitte um diese Werte, berechnet aus dem, was sie verbraucht haben.",
   "setting_on_title": "Akzeptiert: {setting}",
   "setting_on_body": "Ein Administrator hat diese Einstellung geändert. Öffne deine Anfrage, um fortzufahren.",
   "part_on_title": "Wird installiert: {setting}",

@@ -63,6 +63,16 @@ const MINE: &[(&str, &str, &str)] = &[
         "how you rewrite its email drafts teaches it: true or false",
     ),
     (
+        "corrections-limits",
+        "preferences.corrections_limits",
+        "it proposes a better limit when the same one keeps stopping your requests: true or false",
+    ),
+    (
+        "go-on-alone",
+        "preferences.go_on_alone",
+        "how many times a request goes on by itself at a limit of the instance: 0 (never), 1, 2, 3, 5 or 10",
+    ),
+    (
         "tasks-alone",
         "preferences.tasks_alone",
         "it begins by itself the tasks you leave to it: true or false",
