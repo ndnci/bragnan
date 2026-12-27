@@ -6,7 +6,8 @@ its Conventional Commits.
 
 ## Unreleased
 
-Nothing yet.
+### Your server
+- **Fixed:** the window that changes the main domain could stay on "Preparing…" when the change was done.
 
 ## 0.22.0 — 2026-12-27
 

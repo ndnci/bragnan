@@ -27,6 +27,7 @@ import { appPlace } from "@bragnan/client/answerApp";
 import { underWay } from "@bragnan/client/backups";
 import { providerName } from "@bragnan/client/providers";
 import type { Thinking } from "@bragnan/client/thinking";
+import { readAgain } from "./readAgain";
 import { finished } from "./testDelivery";
 import { pollEvery } from "./embeddingModels";
 import { pollLocalModels, type LocalModelUse } from "./localModels";
@@ -4080,7 +4081,7 @@ export function useStartServerJob() {
   return useMutation({
     mutationFn: (body: { action: ServerAction; password?: string | null }) =>
       unwrap(api.POST("/api/v1/admin/server/jobs", { body })),
-    onSuccess: () => qc.invalidateQueries({ queryKey: serverKey }),
+    onSuccess: () => readAgain(qc, serverKey),
   });
 }
 
@@ -7131,7 +7132,8 @@ export function useMakeDomainMain() {
       unwrap(api.POST("/api/v1/admin/domains/{id}/main", { params: { path: { id } }, body: { password } })),
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: domainsKey });
-      void qc.invalidateQueries({ queryKey: serverKey });
+      // Its window opens and starts the job at the same moment: the state may be read for the first time then.
+      void readAgain(qc, serverKey);
       // The email domain's form offers the instance's domains.
       void qc.invalidateQueries({ queryKey: addressesAdminKey });
     },
