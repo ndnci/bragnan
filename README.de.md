@@ -126,7 +126,7 @@ Es liest 24 davon: **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, Gemin
 OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan und  
 Chatbox. Was du hast, wird kurz zuvor gesichert, ein Import kann rückgängig gemacht werden, und Automatisierungen kommen pausiert an. Das ursprüngliche Archiv wird verschlüsselt aufbewahrt, bis du es löschst. Der [Leitfaden](docs/guide/import-from-another-assistant.md) erklärt, wie du die Datei von jedem einzelnen bekommst und was einige davon nicht enthalten.
 
-<!-- from b77982f04e25 -->
+<!-- from aa566601c961 -->
 ## Was es macht
 
 - **Gedächtnis, das du sehen kannst.** Was es lernt, wird unter Themen und Projekten abgelegt, mit Herkunftsangabe. Du korrigierst es, exportierst es oder lässt es vergessen; der Privatmodus verhindert, dass es lernt.
@@ -153,6 +153,7 @@ Chatbox. Was du hast, wird kurz zuvor gesichert, ein Import kann rückgängig ge
 - **Überwacht durch einen zweiten Blick.** Wo es ohne Nachfrage handelt, wird jede gewichtige Aktion vorher mit deiner Anfrage verglichen. In Seiten und E-Mails versteckte Anweisungen werden herausgefiltert, Schlüssel und Kartennummern gehen nie ohne dich hinaus, und deine persönlichen Daten können vor dem Dienst deines Modells verborgen werden.
 - **Überall, wo du bist.** Die Web-App, eine Telefon-App, eine Browsererweiterung und ein Befehl für dein Terminal, direkt mit deiner Instanz verbunden; was du mit ihr aus jeder App deines Telefons teilst; 22 Chat-Apps, von Telegram, WhatsApp, Signal, Slack, Teams und Matrix bis zu IRC, XMPP, LINE, Zalo, Feishu und DingTalk; Benachrichtigungen in ntfy, Gotify, Pushover oder einem signierten Webhook von dir; Sprache im Browser oder auf dem Server und Diktat in jedem Programm deines Computers. In 22 Sprachen, von Englisch bis Arabisch, Chinesisch und Ukrainisch.
 - **Gebaut, um betrieben zu werden.** Ein Gesundheitscenter, Statistiken, Prometheus-Metriken, signierte Update-Hinweise, verschlüsselte Sicherungen und sichere Wiederherstellungen.
+- **Zu Hause oder in einem Unternehmen.** Ein Server zu Hause wird erreicht, ohne einen Port zu öffnen. Ein Team meldet sich mit OpenID Connect, SAML oder LDAP an, und sein Verzeichnis erstellt und schließt die Konten. Programme und Browser können auf deinen anderen Rechnern laufen, und die Zeit und Kosten jeder Anfrage können an Langfuse oder ein beliebiges OpenTelemetry-Tool gehen.
 
 <!-- from c2e7f31b28db -->
 ## Screenshots

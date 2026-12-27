@@ -198,6 +198,9 @@ from each one, and what some of them leave out of it.
   Chinese and Ukrainian.
 - **Built to be run.** A health center, statistics, Prometheus metrics, signed update notices,
   encrypted backups and safe restores.
+- **At home or in a company.** A server at home is reached without opening a port. A team signs in with OpenID Connect, SAML
+  or LDAP, and its directory makes and closes the accounts. Programs and browsers can run on other machines of yours, and the
+  time and cost of each request can go to Langfuse or any OpenTelemetry tool.
 
 ## Screenshots
 

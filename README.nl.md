@@ -122,7 +122,7 @@ Het leest er 24: **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, Gemini*
 OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan en
 Chatbox. Wat je hebt, wordt net ervoor geback-upt, een import kan ongedaan worden gemaakt en automatiseringen komen gepauzeerd binnen. Het originele archief blijft versleuteld bewaard tot je het verwijdert. De [handleiding](docs/guide/import-from-another-assistant.md) legt uit hoe je het bestand uit elke assistent haalt en wat sommige ervan niet meenemen.
 
-<!-- from b77982f04e25 -->
+<!-- from aa566601c961 -->
 ## Wat het doet
 
 - **Een herinnering die je kunt zien.** Wat het leert, wordt opgeslagen onder onderwerpen en projecten, met waar het vandaan komt. Je kunt het aanpassen, exporteren of laten vergeten; de privémodus stopt het leren.
@@ -149,6 +149,7 @@ Chatbox. Wat je hebt, wordt net ervoor geback-upt, een import kan ongedaan worde
 - **Bewaakt door een tweede blik.** Waar het handelt zonder te vragen, wordt elke zware actie vooraf met jouw verzoek vergeleken. Verborgen opdrachten in pagina's en e-mails worden eruit gehaald, sleutels en kaartnummers gaan nooit weg zonder jou, en jouw persoonlijke gegevens kunnen worden verborgen voor de dienst van jouw model.
 - **Overal waar je bent.** De webapp, een telefoonapp, een browserextensie en een commando voor je terminal, rechtstreeks gekoppeld aan je instantie; wat je ermee deelt vanuit elke app van je telefoon; 22 chat-apps, van Telegram, WhatsApp, Signal, Slack, Teams en Matrix tot IRC, XMPP, LINE, Zalo, Feishu en DingTalk; meldingen in ntfy, Gotify, Pushover of een ondertekende webhook van jou; spraak in de browser of op de server, en dicteren in elk programma van je computer. In 22 talen, van Engels tot Arabisch, Chinees en Oekraïens.
 - **Gebouwd om te draaien.** Een gezondheidscentrum, statistieken, Prometheus-metrieken, ondertekende updatemeldingen, versleutelde back-ups en veilige herstelbewerkingen.
+- **Thuis of in een bedrijf.** Een server thuis wordt bereikt zonder een poort te openen. Een team logt in met OpenID Connect, SAML of LDAP, en de directory maakt en sluit de accounts. Programma's en browsers kunnen op andere machines van jou draaien, en de tijd en kosten van elk verzoek kunnen naar Langfuse of een OpenTelemetry-tool worden gestuurd.
 
 <!-- from c2e7f31b28db -->
 ## Schermafbeeldingen

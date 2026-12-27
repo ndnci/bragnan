@@ -124,7 +124,7 @@ Chatbox. Det du har blir sikkerhetskopiert rett før, en import kan angres, og a
 bevares, kryptert, til du sletter det. [Veiledningen](docs/guide/import-from-another-assistant.md) forklarer hvordan du får filen
 fra hver enkelt, og hva noen av dem utelater fra den.
 
-<!-- from b77982f04e25 -->
+<!-- from aa566601c961 -->
 ## Hva den gjør
 
 - **Hukommelse du kan se.** Det den lærer, arkiveres under emner og prosjekter, med kilden. Du retter det, eksporterer det eller får den til å glemme; privatmodus hindrer den i å lære.
@@ -151,6 +151,9 @@ fra hver enkelt, og hva noen av dem utelater fra den.
 - **Overvåket av en ekstra kontroll.** Der den handler uten å spørre, blir hver tyngre handling først sammenlignet med forespørselen din. Skjulte ordre i sider og e-poster blir tatt ut, nøkler og kortnumre sendes aldri uten deg, og dine personopplysninger kan skjules for modellens tjeneste.
 - **Overalt du er.** Nettappen, en telefonapp, en nettleserutvidelse og en kommando for terminalen din, paret direkte til instansen din; det du deler med den fra en hvilken som helst app på telefonen din; 22 chatteapper, fra Telegram, WhatsApp, Signal, Slack, Teams og Matrix til IRC, XMPP, LINE, Zalo, Feishu og DingTalk; varsler i ntfy, Gotify, Pushover eller en signert webhook av deg; tale i nettleseren eller på serveren, og diktering i et hvilket som helst program på datamaskinen din. På 22 språk, fra engelsk til arabisk, kinesisk og ukrainsk.
 - **Bygget for å kjøres.** Et helsesenter, statistikk, Prometheus-metrikker, signerte oppdateringsvarsler, krypterte sikkerhetskopier og trygge gjenopprettinger.
+- **Hjemme eller i en bedrift.** En server hjemme nås uten å åpne en port. Et team logger inn med OpenID Connect, SAML
+  eller LDAP, og katalogen oppretter og lukker kontoene. Programmer og nettlesere kan kjøre på andre maskiner du har, og
+  tiden og kostnaden for hver forespørsel kan gå til Langfuse eller et hvilket som helst OpenTelemetry-verktøy.
 
 <!-- from c2e7f31b28db -->
 ## Skjermbilder
