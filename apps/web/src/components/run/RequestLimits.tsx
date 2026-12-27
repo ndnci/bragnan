@@ -106,6 +106,15 @@ export function RequestLimitsForm({
   );
 }
 
+const atLimitId = (runId: string) => `at-limit-${runId}`;
+
+/** Brings the ways on of a request at a limit into view, for who reads elsewhere in the page. */
+export function seeAtLimit(runId: string) {
+  const ways = document.getElementById(atLimitId(runId));
+  ways?.scrollIntoView({ block: "center" });
+  ways?.focus({ preventScroll: true });
+}
+
 /**
  * A request that waits at a limit with what it found (ADR-0098): which limit, and the three ways
  * on: more of the instance's limits, a new budget or time, or its conclusion now.
@@ -128,10 +137,12 @@ export function AtLimit({ runId, view }: { runId: string; view: RunView }) {
   const busy = change.isPending || conclude.isPending;
   return (
     <div
+      id={atLimitId(runId)}
       role="group"
+      tabIndex={-1}
       aria-label={t("label")}
       data-testid="run-at-limit"
-      className="flex w-full flex-col gap-2.5 rounded-2xl border border-line bg-surface px-4 py-3"
+      className="flex w-full shrink-0 flex-col gap-2.5 rounded-2xl border border-line bg-surface px-4 py-3"
     >
       <p className="m-0 flex items-start gap-2 text-sm">
         <IconFlag size={16} className="mt-0.5 shrink-0 text-warn" aria-hidden="true" />

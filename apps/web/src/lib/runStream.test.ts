@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { withCreated, withoutChoices } from "./runStream";
+import { isWaiting, NOTHING_YET, withCreated, withoutChoices, withWritten, type RunView } from "./runStream";
 
 describe("an answer that asks how to go on", () => {
   const choices = ["In the shared space", "Forget it"];
@@ -13,6 +13,35 @@ describe("an answer that asks how to go on", () => {
     const own = `${asked}\n\n1. In the shared space\n2. Another one`;
     expect(withoutChoices(own, choices)).toBe(own);
     expect(withoutChoices(asked, [])).toBe(asked);
+  });
+});
+
+describe("the answer being written", () => {
+  const running: RunView = { ...NOTHING_YET, phase: "running", text: "Half " };
+
+  it("grows piece by piece, or is given whole", () => {
+    expect(withWritten({ ...running, phase: "queued" }, "of it", false)).toMatchObject({
+      phase: "running",
+      writing: true,
+      text: "Half of it",
+    });
+    expect(withWritten(running, "All", true).text).toBe("All");
+  });
+
+  it("does not take a request that waits for one that writes, when its text comes after", () => {
+    const stopped = { reason: "max_steps", choices: [], limit: true } as const;
+    const paused: RunView = { ...running, phase: "paused", stopped: { ...stopped, choices: [] } };
+    for (const whole of [true, false])
+      expect(withWritten(paused, "of it", whole)).toMatchObject({
+        phase: "paused",
+        writing: false,
+        stopped: { limit: true },
+      });
+    expect(withWritten({ ...running, phase: "waiting_user" }, "So far", true)).toMatchObject({
+      phase: "waiting_user",
+      text: "So far",
+    });
+    expect(isWaiting(running)).toBe(false);
   });
 });
 

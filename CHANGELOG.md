@@ -6,6 +6,13 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Your requests
+- **A request that reached its limit says so, and stays that way.** After a cut of the network, or when you came back to the app in your browser, it
+  could say "I am writing the answer" again although it waited for you, without the buttons to go on. **Give it more** is there again, and on a
+  phone the line beside the sphere leads to it.
+- **The sphere catches your eye when something waits for you**: its colour and the light around it beat, for an approval as for a limit. It
+  stays still if your device asks for less movement.
+
 ### Services you connected
 - **Allow an action of a connected service for longer.** The arrow of **Allow** now works for the services you add (MCP): this action, or
   **everything with** that service, until the request ends, for an hour, or always. Before, a service that said nothing of its actions was asked
