@@ -153,6 +153,8 @@ from each one, and what some of them leave out of it.
   Give the same question to several models and read their answers side by side, with what each one cost.
 - **An interpreter.** Two people who do not share a language each speak their own: Bragnan writes and says it in the other,
   and remembers nothing of it.
+- **Talk as on the telephone.** With a real-time model of your own, it answers at once and stops when you speak, and you can
+  show it your camera or your screen. It can also call a number for you, once you have approved the call. Both are experimental, and off at first.
 - **Any model, real budgets.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, gateways such as
   OpenRouter and Vercel AI Gateway, a dozen hosts of open models, any OpenAI-compatible server, or
   Ollama. Fallbacks between models, prices you set, and spending
@@ -192,7 +194,7 @@ from each one, and what some of them leave out of it.
 - **Everywhere you are.** The web app, a phone app, a browser extension and a command for your
   terminal, paired straight to your instance; what you share with it from any app of your phone; 22 chat apps, from Telegram, WhatsApp, Signal, Slack, Teams and Matrix to IRC,
   XMPP, LINE, Zalo, Feishu and DingTalk; notifications in ntfy, Gotify, Pushover or a signed
-  webhook of yours; voice in the browser or on the server. In 22 languages, from English to Arabic,
+  webhook of yours; voice in the browser or on the server, and dictation in any program of your computer. In 22 languages, from English to Arabic,
   Chinese and Ukrainian.
 - **Built to be run.** A health center, statistics, Prometheus metrics, signed update notices,
   encrypted backups and safe restores.
