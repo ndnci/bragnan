@@ -4382,7 +4382,9 @@ impl AgentLoop<'_> {
         let root = run.parent_run_id.unwrap_or(run.id);
         let mut granted = None;
         let stake = autonomy::stake(def, Some(args));
-        // What the person allowed by an answer: never a call that asks every time (ADR-0117).
+        // What the person allowed by an answer: never a call that asks every time (ADR-0117), unless it goes to a
+        // service they connected (ADR-0225).
+        let service = tool.service();
         let kind = grants::Kind::Tool(def.name.to_owned());
         let (mut decision, autonomy, allowed) = {
             let mut tx = self.db.scoped(self.scope).await.map_err(retry)?;
@@ -4406,9 +4408,17 @@ impl AgentLoop<'_> {
                     d = Decision::Allow;
                 }
             }
-            let allowed = def.risk != Risk::Critical
+            let mut allowed = (def.risk != Risk::Critical || service.is_some())
                 && !def.internal
                 && grants::covers(&mut tx, root, &kind).await.map_err(retry)?;
+            // Everything of the service, but not what the person wants to be asked about.
+            if let Some(service) = service.as_ref().filter(|_| !allowed && !def.internal) {
+                allowed = grants::covers_service(&mut tx, root, service)
+                    .await
+                    .map_err(retry)?
+                    && policy::active_rule(&mut tx, def.name).await.map_err(retry)?
+                        != Some(policy::Rule::Ask);
+            }
             if d == Decision::Ask && allowed {
                 d = Decision::Allow;
             }

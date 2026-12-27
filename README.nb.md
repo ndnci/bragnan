@@ -124,7 +124,7 @@ Chatbox. Det du har blir sikkerhetskopiert rett før, en import kan angres, og a
 bevares, kryptert, til du sletter det. [Veiledningen](docs/guide/import-from-another-assistant.md) forklarer hvordan du får filen
 fra hver enkelt, og hva noen av dem utelater fra den.
 
-<!-- from 7792b6f347be -->
+<!-- from 13216164cee4 -->
 ## Hva den gjør
 
 - **Hukommelse du kan se.** Det den lærer, arkiveres under emner og prosjekter, med kilden. Du retter det, eksporterer det eller får den til å glemme; privatmodus hindrer den i å lære.
@@ -133,6 +133,8 @@ fra hver enkelt, og hva noen av dem utelater fra den.
 - **Mål den holder seg til.** Si hva som skal oppnås: den jobber runde etter runde, sjekker etter hver eneste, og forteller deg når den er ferdig eller når den trenger deg, innenfor budsjettet ditt.
 - **Dine egne tabeller.** Jobbsøknader, potensielle kunder, lager, utgifter: kolonnene du velger, vist som en tabell, kort, en kalender eller et diagram. Assistenten og dine automatiseringer fyller dem, teller i dem og legger aldri til det samme to ganger. CSV- og Excel-filer, og eksporter fra Notion og Airtable, kommer inn.
 - **Fra et opptak til notater.** Legg ved et møte eller en talemelding: det som sies, skrives ned med tidsstempler, deretter oppsummeres, med det som ble bestemt og oppgavene som skal gjøres.
+- **Spør igjen, og sammenlign.** Endre en melding du sendte, og Bragnan svarer derfra, den første versjonen beholdes ved siden av. Gi det samme spørsmålet til flere modeller og les svarene deres side om side, med hva hver enkelt kostet.
+- **En tolk.** To personer som ikke deler et språk, snakker hvert sitt: Bragnan skriver og sier det på det andre, og husker ingenting av det.
 - **Enhver modell, ekte budsjetter.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, gatewayer som OpenRouter og Vercel AI Gateway, et dusin verter med åpne modeller, enhver OpenAI-kompatibel server, eller Ollama. Fallback mellom modeller, priser du setter, og forbruksgrenser sjekket i databasen før hvert kall.
 - **Modeller du trener selv.** En liten modell på en av dine tabeller, som først sier om den gjør det bedre enn et gjett; en språkmodell lært én oppgave fra eksempler du har rettet; en robot som lærer å gå i en simulering. Alle tre fra en skjerm, eller ved å spørre.
 - **Eller modeller på din egen maskinvare.** Med en knapp laster en administrator ned modeller som kjører på serveren: tekst, bilder, video, musikk, tale. Hver sier om maskinen din kan kjøre den. Valgfritt, og fraværende til du spør.

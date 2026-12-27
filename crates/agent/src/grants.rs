@@ -3,7 +3,8 @@
 //! A grant is about a kind of request: opening addresses nobody gave (whatever the site and the tool), or
 //! one tool, whatever makes it ask. It never touches the person's rules: when a time ends, what they had
 //! chosen applies again. "Always" writes a rule as well (`tool_policies`), which Permissions shows on the
-//! tool. Critical calls never look here.
+//! tool. Critical calls never look here, except those of a service the person connected (ADR-0225): these
+//! are allowed by themselves, or with everything of their service, and never write a rule.
 
 use bragnan_core::Error;
 use bragnan_core::ids::new_id;
@@ -11,8 +12,11 @@ use bragnan_db::{Scope, Tx, db_err, sqlx};
 use time::OffsetDateTime;
 use uuid::Uuid;
 
+use crate::tools::Service;
+
 const ADDRESSES: &str = "addresses";
 const TOOL: &str = "tool:";
+const SERVICE: &str = "service:";
 
 /// What requests have in common.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -21,6 +25,8 @@ pub enum Kind {
     Addresses,
     /// Any call of this tool.
     Tool(String),
+    /// Any call of any tool of this connected service.
+    Service(Uuid),
 }
 
 impl Kind {
@@ -28,10 +34,14 @@ impl Kind {
         match self {
             Kind::Addresses => ADDRESSES.into(),
             Kind::Tool(name) => format!("{TOOL}{name}"),
+            Kind::Service(id) => format!("{SERVICE}{id}"),
         }
     }
 
     fn parse(key: &str) -> Self {
+        if let Some(id) = key.strip_prefix(SERVICE).and_then(|id| id.parse().ok()) {
+            return Kind::Service(id);
+        }
         match key.strip_prefix(TOOL) {
             Some(name) => Kind::Tool(name.into()),
             None => Kind::Addresses,
@@ -53,12 +63,20 @@ pub enum Reach {
 pub struct Lasting {
     pub id: Uuid,
     pub kind: Kind,
+    /// The title of the tool as it was when it was allowed; the name of the service now, for [`Kind::Service`].
+    pub title: Option<String>,
     pub expires_at: Option<OffsetDateTime>,
 }
 
 const ACTIVE: &str = "revoked_at IS NULL AND (expires_at IS NULL OR expires_at > now())";
 
-pub async fn give(tx: &mut Tx, scope: Scope, kind: &Kind, reach: Reach) -> Result<(), Error> {
+pub async fn give(
+    tx: &mut Tx,
+    scope: Scope,
+    kind: &Kind,
+    title: Option<&str>,
+    reach: Reach,
+) -> Result<(), Error> {
     let (root, expires_at) = match reach {
         Reach::Request(root) => (Some(root), None),
         Reach::Everywhere(expires_at) => {
@@ -68,8 +86,8 @@ pub async fn give(tx: &mut Tx, scope: Scope, kind: &Kind, reach: Reach) -> Resul
         }
     };
     sqlx::query(
-        "INSERT INTO approval_grants (id, tenant_id, user_id, kind, root_run_id, expires_at)
-         VALUES ($1, $2, $3, $4, $5, $6)",
+        "INSERT INTO approval_grants (id, tenant_id, user_id, kind, root_run_id, expires_at, title)
+         VALUES ($1, $2, $3, $4, $5, $6, $7)",
     )
     .bind(new_id())
     .bind(scope.tenant_id)
@@ -77,6 +95,7 @@ pub async fn give(tx: &mut Tx, scope: Scope, kind: &Kind, reach: Reach) -> Resul
     .bind(kind.key())
     .bind(root)
     .bind(expires_at)
+    .bind(title)
     .execute(&mut **tx)
     .await
     .map_err(db_err)?;
@@ -96,19 +115,38 @@ pub async fn covers(tx: &mut Tx, root: Uuid, kind: &Kind) -> Result<bool, Error>
     .map_err(db_err)
 }
 
+/// Whether the person allowed everything of this service for the request rooted at `root`, or for all of them.
+/// "Always" leaves out what the service says destroys something: that is allowed by itself.
+pub async fn covers_service(tx: &mut Tx, root: Uuid, service: &Service) -> Result<bool, Error> {
+    sqlx::query_scalar(sqlx::AssertSqlSafe(format!(
+        "SELECT EXISTS (SELECT 1 FROM approval_grants
+                         WHERE kind = $1 AND (root_run_id = $2 OR (root_run_id IS NULL
+                                              AND (expires_at IS NOT NULL OR NOT $3))) AND {ACTIVE})"
+    )))
+    .bind(Kind::Service(service.id).key())
+    .bind(root)
+    .bind(service.destroys)
+    .fetch_one(&mut **tx)
+    .await
+    .map_err(db_err)
+}
+
 pub async fn lasting(tx: &mut Tx) -> Result<Vec<Lasting>, Error> {
-    let rows: Vec<(Uuid, String, Option<OffsetDateTime>)> = sqlx::query_as(sqlx::AssertSqlSafe(format!(
-        "SELECT id, kind, expires_at FROM approval_grants
-          WHERE root_run_id IS NULL AND {ACTIVE} ORDER BY kind"
+    type Row = (Uuid, String, Option<OffsetDateTime>, Option<String>);
+    let rows: Vec<Row> = sqlx::query_as(sqlx::AssertSqlSafe(format!(
+        "SELECT g.id, g.kind, g.expires_at,
+                coalesce((SELECT s.name FROM mcp_servers s WHERE g.kind = 'service:' || s.id::text), g.title)
+           FROM approval_grants g WHERE g.root_run_id IS NULL AND {ACTIVE} ORDER BY g.kind"
     )))
     .fetch_all(&mut **tx)
     .await
     .map_err(db_err)?;
     Ok(rows
         .into_iter()
-        .map(|(id, kind, expires_at)| Lasting {
+        .map(|(id, kind, expires_at, title)| Lasting {
             id,
             kind: Kind::parse(&kind),
+            title,
             expires_at,
         })
         .collect())

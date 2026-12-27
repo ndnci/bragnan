@@ -595,7 +595,8 @@
         "always": "Finché non lo revochi.",
         "until": "Fino al {date}.",
         "takeBack": "Revoca",
-        "takeBackOf": "Revoca: {action}"
+        "takeBackOf": "Revoca: {action}",
+        "service": "Tutto con {service}"
       },
       "find": {
         "words": "Trova un'azione",
@@ -1553,6 +1554,7 @@
       "required": "Questo campo è obbligatorio.",
       "too_long": "È troppo lungo.",
       "too_short": "È troppo corto.",
+      "destroys": "Il servizio dice che questa azione distrugge qualcosa: consentila da sola, non insieme a tutto il resto.",
       "invalid": "Questo valore non è valido.",
       "unsupported": "Questa opzione non è supportata.",
       "contains_email": "Non includere la tua email nella password.",
@@ -1894,7 +1896,8 @@
       "riskInfo": {
         "low": "Innocuo: viene eseguito senza chiederti nulla, a meno che tu abbia deciso diversamente.",
         "sensitive": "Ti chiede prima. Puoi anche consentirlo per un po' o per sempre.",
-        "critical": "Ti viene chiesto ogni volta: non si può consentire per sempre."
+        "critical": "Ti viene chiesto ogni volta: non si può consentire per sempre.",
+        "service": "Potrebbe modificare o eliminare definitivamente qualcosa nel servizio che hai collegato. Ti chiede prima; puoi anche consentirlo per più tempo."
       },
       "titleSeveral": "Consentire: {action}? (×{count})",
       "what": "Cosa vuole fare",
@@ -1991,7 +1994,11 @@
         "always": "Sempre",
         "anyAddress": "Qualsiasi indirizzo, indipendentemente dal sito.",
         "sameAction": "Ogni volta che vuole fare questo: {action}.",
-        "alwaysAbout": "Puoi revocarlo in Il mio Bragnan, nella sezione Permessi."
+        "alwaysAbout": "Puoi revocarlo in Il mio Bragnan, nella sezione Permessi.",
+        "everything": "Tutto con {service}",
+        "everythingAbout": "Ogni azione di {service}, anche quelle che non possono essere annullate.",
+        "everythingAlways": "Ogni azione di {service}, tranne quelle che, secondo il servizio, distruggono qualcosa. Puoi revocarlo in Il mio Bragnan, nella sezione Permessi.",
+        "everythingDestroys": "Non da qui: il servizio dice che questa azione distrugge qualcosa. Consentila singolarmente, sopra."
       },
       "search": {
         "why": "Nessun servizio di ricerca è configurato qui, quindi Bragnan indovina gli indirizzi e chiede per ciascuno. Con un servizio di ricerca troverebbe le pagine da solo e chiederebbe molto meno.",
@@ -2037,6 +2044,8 @@
     },
     "screen": {
       "title": "Schermata di {server}",
+      "about": "Questo servizio mostra anche il suo risultato in una propria schermata. Aprila per usarlo qui.",
+      "earlier": "{count, plural, one {Schermata precedente (#)} other {Schermate precedenti (#)}}",
       "sites": "può utilizzare {sites}",
       "gone": "C'era una schermata qui. È sparita insieme al server da cui proveniva.",
       "failed": "Impossibile mostrare questa schermata.",
@@ -8832,7 +8841,7 @@
     },
     "readOnlyInfo": "Consulta soltanto, quindi viene eseguito senza chiederti.",
     "changesInfo": "Può modificare qualcosa nell’altra app, quindi prima ti viene chiesto.",
-    "destructiveInfo": "Può eliminare o sovrascrivere qualcosa, quindi ti viene chiesto ogni volta.",
+    "destructiveInfo": "Potrebbe eliminare o sovrascrivere dati, quindi ti chiede prima. Quando lo fa, puoi consentirlo per più tempo.",
     "screen": "Con uno schermo",
     "screenInfo": "Il suo risultato viene mostrato in una pagina di questo server, sotto la risposta. Quella pagina è tenuta separata da Bragnan: riceve solo questo risultato.",
     "screenOnly": "Per i suoi schermi",

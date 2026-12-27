@@ -124,7 +124,7 @@ O, 24 növünü oxuyur: **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, 
 OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan və
 Chatbox. Sahib olduqlarınız az öncə ehtiyat nüsxələnir, idxal geri alına bilər və avtomatlaşdırmalar dayandırılmış halda gəlir. Orijinal arxiv şifrələnmiş şəkildə siz onu silənə qədər saxlanılır. [Təlimat](docs/guide/import-from-another-assistant.md) hər birindən faylı necə əldə edəcəyinizi və bəzilərinin nələri buraxdıqlarını izah edir.
 
-<!-- from 7792b6f347be -->
+<!-- from 13216164cee4 -->
 ## Nə edir
 
 - **Gördüyünüz yaddaş.** Öyrəndikləri mövzular və layihələr altında, mənbəyi ilə birlikdə saxlanılır. Siz düzəldir, ixrac edir və ya unutdurursunuz; şəxsi rejim onun öyrənməsini dayandırır.
@@ -133,6 +133,8 @@ Chatbox. Sahib olduqlarınız az öncə ehtiyat nüsxələnir, idxal geri alına
 - **Hədəflərə sadiq qalır.** Nəyə nail olunmalı olduğunu deyin: növbə ilə işləyir, hər addımdan sonra yoxlayır və büdcəniz daxilində nə vaxt bitdiyini və ya sizə nə vaxt ehtiyacı olduğunu bildirir.
 - **Öz cədvəlləriniz.** İş müraciətləri, potensial müştərilər, stok, xərclər: seçdiyiniz sütunlar, cədvəl, kartlar, təqvim və ya diaqram kimi göstərilir. Köməkçi və avtomatlaşdırmalarınız onları doldurur, içində sayar və eyni şeyi iki dəfə əlavə etmir. CSV və Excel faylları, Notion və Airtable ixracatları daxil olur.
 - **Səsyazmadan qeydlərə.** Görüş və ya səs qeydi əlavə edin: deyilənlər vaxtları ilə yazılır, sonra yekunlaşdırılır, qərarlar və ediləcək tapşırıqlarla birlikdə.
+- **Yenidən soruşun və müqayisə edin.** Göndərdiyiniz mesajı dəyişdirin və Bragnan oradan cavab verir, ilk versiya yanında saxlanılır. Eyni sualı bir neçə modelə verin və cavablarını yan-yana oxuyun, hər birinin dəyəri ilə birlikdə.
+- **Tərcüməçi.** Ortaq dil bilməyən iki nəfər hər biri öz dilində danışır: Bragnan digər dildə yazır və deyir, heç nəyi xatırlamır.
 - **İstənilən model, real büdcələr.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, OpenRouter və Vercel AI Gateway kimi şlüzlər, açıq modellərin onlarla hostu, OpenAI-uyğumlu hər hansı server və ya Ollama. Modellər arasında yedəkləmə, təyin etdiyiniz qiymətlər və hər sorğudan əvvəl verilənlər bazasında yoxlanılan xərc limitləri.
 - **Özünüzün təlim keçdiyi modellər.** Cədvəllərinizdən birində kiçik bir model – ilk olaraq təxmindən yaxşı işlədiyini söyləyir; düzəltdiyiniz nümunələrdən bir tapşırıq öyrənmiş dil modeli; simulyasiyada yeriməyi öyrənən robot. Hər üçü ekrandan və ya sorğu ilə.
 - **Və ya öz avadanlığınızda modellər.** Bir düymə ilə administrator serverdə işləyən modelləri endirir: mətn, şəkil, video, musiqi, səs. Hər biri maşınınızın onu işlədə biləcəyini söyləyir. İstəyə qədər seçimlidir və yoxdur.

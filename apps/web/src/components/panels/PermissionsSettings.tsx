@@ -294,7 +294,12 @@ function Grants({ grants, onError }: { grants: readonly ToolGrant[]; onError: (e
       <p className="m-0 mt-1 text-xs text-muted">{t("help")}</p>
       <ul className="m-0 mt-3 list-none divide-y divide-line p-0">
         {grants.map((g) => {
-          const name = g.kind === "addresses" ? t("addresses") : title(g.tool ?? "", g.title ?? "");
+          const name =
+            g.kind === "addresses"
+              ? t("addresses")
+              : g.kind === "service"
+                ? t("service", { service: g.title ?? "" })
+                : title(g.tool ?? "", g.title ?? "");
           return (
             <li key={g.id} className="flex flex-wrap items-center gap-2 py-2.5">
               <div className="words">

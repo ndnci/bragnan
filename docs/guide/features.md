@@ -22,6 +22,12 @@ same kind, for example any address and not only the one shown. **My Bragnan → 
 take back. Critical actions ask one by one, every time.
 ([ADR-0117](../architecture/adr/0117-approvals-in-one-go.md))
 
+For an action of a **service you connected** (MCP), the same arrow has a second part, **Everything with** that service: until this
+request ends, for an hour, or always. "Always" leaves out the actions that the service itself says destroy something: allow these
+by themselves, if you want to. Bragnan still asks about what you set to **ask first** in Permissions, about a secret that would
+leave, and when what it read tried to steer it.
+([ADR-0225](../architecture/adr/0225-longer-answers-for-connected-services.md))
+
 An administrator can also leave Bragnan free to act, with a short list of what always asks: see [Autonomy](autonomy.md). An administrator can stop every agent of the
 instance at once, and each person can stop their own.
 ([ADR-0009](../architecture/adr/0009-tools-policy-and-agent-loop.md))

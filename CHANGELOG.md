@@ -6,6 +6,35 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Live
+- **Your inbox, your tables, your automations, your computers and the members of a space follow what changes at once**, on the web and on the
+  phone. They were read again every 5 to 30 seconds before, and the count of the inbox on the phone only when you came back to it. An open
+  page asks the server for much less while nothing changes, and no connection is added.
+
+### Services you connected
+- **Allow an action of a connected service for longer.** The arrow of **Allow** now works for the services you add (MCP): this action, or
+  **everything with** that service, until the request ends, for an hour, or always. Before, a service that said nothing of its actions was asked
+  about at every single one, and "always" was not kept. What you allowed is in **My Bragnan → Permissions**, to take back.
+  ([Approvals](https://github.com/ndnci/bragnan/blob/main/docs/guide/features.md))
+- **The screens of a service no longer fill the answer.** Only the last one is shown, folded to one line on a phone; those before it are behind
+  **Earlier screens**.
+
+### Helpers that work together
+- **The helpers of a big request tell each other what they find.** Each one knows what the others are doing and leaves it to them. When one finds
+  something that changes the work of another, or a page already read, it says so at once, and the others know it before their next step. You see
+  it in the steps of each. The switch is the one of requests that work together, in **My Bragnan → Assistant**.
+
+### Screens
+- **The search finds your files in every space you can open**, by their words in any order, and one you just sent at once. Until now it looked in
+  your own space only.
+- Sizes of files are written as your language writes them.
+- When something failed, the message beside the sphere no longer goes under the bar at the top.
+- On the phone, once you delete the last request of a conversation, the one before it comes back at the top.
+- The account menu is read correctly by screen readers.
+- A request that nobody wrote any words for, files sent alone for example, no longer shows an empty message.
+
+## 0.17.0 — 2026-12-27
+
 ### Your requests
 - **A request that reached its limit says so, and stays that way.** After a cut of the network, or when you came back to the app in your browser, it
   could say "I am writing the answer" again although it waited for you, without the buttons to go on. **Give it more** is there again, and on a
@@ -35,20 +64,6 @@ its Conventional Commits.
   its page, with its sliders, tables and charts; nothing they press sends anything, and what the page reads from your own services stays out
   of it unless you choose otherwise. Off until an administrator turns it on in **Administration → Features**.
   ([Apps](https://github.com/ndnci/bragnan/blob/main/docs/guide/features.md#apps-skills-apis-and-mcp))
-
-### Helpers that work together
-- **The helpers of a big request tell each other what they find.** Each one knows what the others are doing and leaves it to them. When one finds
-  something that changes the work of another, or a page already read, it says so at once, and the others know it before their next step. You see
-  it in the steps of each. The switch is the one of requests that work together, in **My Bragnan → Assistant**.
-
-### Screens
-- **The search finds your files in every space you can open**, by their words in any order, and one you just sent at once. Until now it looked in
-  your own space only.
-- Sizes of files are written as your language writes them.
-- When something failed, the message beside the sphere no longer goes under the bar at the top.
-- On the phone, once you delete the last request of a conversation, the one before it comes back at the top.
-- The account menu is read correctly by screen readers.
-- A request that nobody wrote any words for, files sent alone for example, no longer shows an empty message.
 
 ## 0.16.0 — 2026-12-26
 

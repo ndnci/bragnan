@@ -341,7 +341,10 @@
     "anyAddress": "其他选项适用于任何地址，无论站点如何。",
     "sameAction": "其他选项适用于每次它想要执行此操作时。",
     "oneByOne": "逐一",
-    "denyAll": "拒绝这些"
+    "denyAll": "拒绝这些",
+    "everything": "与 {service} 相关的一切",
+    "everythingAbout": "{service} 的每个操作，即使是那些不可撤销的。“始终”排除了那些声称会销毁某些内容的操作。",
+    "everythingDestroys": "{service} 的每个操作。不是“始终”：该服务声称此操作会销毁某些内容。请单独允许它，如上所述。"
   },
   "inbox": {
     "approvals": "等待您的答复",

@@ -8171,9 +8171,9 @@ test("settings: sections, theme and language", async () => {
   // The theme is a small switch in the menu of the avatar.
   const theme = async (name: string) => {
     await page.getByRole("button", { name: /^Account menu for / }).click();
-    // The radio itself is hidden: people click its label, as here.
-    await page.getByRole("radiogroup", { name: "Theme" }).locator("label").filter({ hasText: name }).click();
-    await expect(page.getByRole("radio", { name })).toBeChecked();
+    const choice = page.getByRole("menuitemradio", { name, exact: true });
+    await choice.click();
+    await expect(choice).toBeChecked();
     await page.keyboard.press("Escape");
   };
   const html = page.locator("html");

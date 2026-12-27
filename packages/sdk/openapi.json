@@ -7,7 +7,7 @@
       "name": "Apache-2.0",
       "identifier": "Apache-2.0"
     },
-    "version": "0.16.0"
+    "version": "0.17.0"
   },
   "paths": {
     "/.well-known/bragnan": {
@@ -25127,11 +25127,11 @@
         "tags": [
           "runs"
         ],
-        "summary": "Server-Sent Events: a `board` event with every card, at first and each time one changes. The\nstream ends after ten minutes: connect again to go on.",
+        "summary": "Server-Sent Events: a `board` event with every card, at first and each time one changes, and a\n`changed` event that names what else changed for the person, without its content: `inbox`, `automations`,\n`computers`, `people`, `tables` with the ids of the tables, or `all` when some may have been missed.\nThe stream ends after ten minutes: connect again to go on, and read again what is on screen.",
         "operationId": "streamRequestCards",
         "responses": {
           "200": {
-            "description": "text/event-stream of the cards",
+            "description": "text/event-stream of the cards and of what changed",
             "content": {
               "text/event-stream": {}
             }
@@ -39834,7 +39834,7 @@
           },
           "can_remember": {
             "type": "boolean",
-            "description": "False when the answer counts for this call only: critical tools."
+            "description": "False when the answer counts for this call only: critical tools, except those of a connected service."
           },
           "created_at": {
             "type": "string",
@@ -39899,6 +39899,17 @@
             "type": "boolean",
             "description": "The request keeps asking for addresses, and nothing lets it search the web here."
           },
+          "service": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ApprovalService",
+                "description": "The connected service it goes to: with `service`, a longer answer covers everything of it."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "shown": {
             "type": "array",
             "items": {
@@ -39925,6 +39936,22 @@
             "type": "string"
           },
           "tool": {
+            "type": "string"
+          }
+        }
+      },
+      "ApprovalService": {
+        "type": "object",
+        "required": [
+          "name",
+          "always"
+        ],
+        "properties": {
+          "always": {
+            "type": "boolean",
+            "description": "Whether everything of it can be allowed for good from here: not when the service says that this action destroys\nsomething, which is allowed by itself."
+          },
+          "name": {
             "type": "string"
           }
         }
@@ -45448,7 +45475,7 @@
               "string",
               "null"
             ],
-            "description": "How far it counts, for everything of the same kind (the tool; or, for `unknown_address`, any\naddress): `once` (default), `request` (until this request ends), `hour`, `day` or `always`.\n`site`, for an approval with a site: that site, until this request ends. Only `once` is accepted\nfor critical tools."
+            "description": "How far it counts, for everything of the same kind (the tool; or, for `unknown_address`, any\naddress): `once` (default), `request` (until this request ends), `hour`, `day` or `always`.\n`site`, for an approval with a site: that site, until this request ends. Only `once` is accepted\nfor critical tools, except those of a connected service."
           },
           "reply": {
             "type": [
@@ -45456,6 +45483,10 @@
               "null"
             ],
             "description": "The answers to a `question`: for each one, by its `key`, an object with the value of each field, by its\n`name`. A question with a `url` needs none."
+          },
+          "service": {
+            "type": "boolean",
+            "description": "For an approval with a `service`: `remember` counts for everything of that service. `always` leaves out what\nthe service says destroys something."
           }
         }
       },
@@ -66473,7 +66504,7 @@
           },
           "kind": {
             "type": "string",
-            "description": "`addresses` (opening an address nobody gave) or `tool`."
+            "description": "`addresses` (opening an address nobody gave), `tool`, or `service` (everything of a connected service)."
           },
           "title": {
             "type": [
@@ -66486,7 +66517,7 @@
               "string",
               "null"
             ],
-            "description": "The tool, and its title, for `tool`."
+            "description": "The tool, and its title, for `tool`. For `service`, the title is the name of the service."
           }
         }
       },

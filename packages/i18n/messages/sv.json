@@ -595,7 +595,8 @@
         "always": "Tills du tar tillbaka det.",
         "until": "Till {date}.",
         "takeBack": "Ta tillbaka",
-        "takeBackOf": "Ta tillbaka: {action}"
+        "takeBackOf": "Ta tillbaka: {action}",
+        "service": "Allt med {service}"
       },
       "find": {
         "words": "Hitta en åtgärd",
@@ -1553,6 +1554,7 @@
       "required": "Detta fält är obligatoriskt.",
       "too_long": "Detta är för långt.",
       "too_short": "Detta är för kort.",
+      "destroys": "Tjänsten säger att denna åtgärd förstör något: tillåt den för sig själv, inte med allt annat.",
       "invalid": "Detta värde är inte giltigt.",
       "unsupported": "Det här alternativet stöds inte.",
       "contains_email": "Inkludera inte din e-postadress i ditt lösenord.",
@@ -1894,7 +1896,8 @@
       "riskInfo": {
         "low": "Ofarlig: den körs utan att fråga dig, om du inte bestämt annat.",
         "sensitive": "Den frågar dig först. Du kan också tillåta det ett tag eller för gott.",
-        "critical": "Den frågar dig varje gång: den kan inte tillåtas för gott."
+        "critical": "Den frågar dig varje gång: den kan inte tillåtas för gott.",
+        "service": "Den kan ändra eller radera något permanent i tjänsten du har kopplat. Den frågar dig först; du kan även tillåta det för längre tid."
       },
       "titleSeveral": "Tillåt: {action}? (×{count})",
       "what": "Vad den vill göra",
@@ -1991,7 +1994,11 @@
         "always": "Alltid",
         "anyAddress": "Valfri adress, oavsett webbplats.",
         "sameAction": "Varje gång den vill göra detta: {action}.",
-        "alwaysAbout": "Du kan ta tillbaka det i Min Bragnan, under Behörigheter."
+        "alwaysAbout": "Du kan ta tillbaka det i Min Bragnan, under Behörigheter.",
+        "everything": "Allt med {service}",
+        "everythingAbout": "Varje åtgärd av {service}, även en som inte kan ångras.",
+        "everythingAlways": "Varje åtgärd av {service}, förutom de som den säger förstör något. Du kan ta tillbaka det i Min Bragnan, under Behörigheter.",
+        "everythingDestroys": "Inte härifrån: tjänsten säger att denna åtgärd förstör något. Tillåt den för sig själv, ovan."
       },
       "search": {
         "why": "Ingen söktjänst är inställd här, så Bragnan gissar adresser och frågar för varje. Med en söktjänst skulle den hitta sidor själv och fråga mycket mindre.",
@@ -2037,6 +2044,8 @@
     },
     "screen": {
       "title": "Skärm från {server}",
+      "about": "Denna tjänst visar också sitt resultat på en egen skärm. Öppna den för att använda den här.",
+      "earlier": "{count, plural, one {Tidigare skärm (#)} other {Tidigare skärmar (#)}}",
       "sites": "den kan använda {sites}",
       "gone": "En skärm fanns här. Den är borta med servern den kom ifrån.",
       "failed": "Denna skärm kunde inte visas.",
@@ -8832,7 +8841,7 @@
     },
     "readOnlyInfo": "Det slår bara upp saker, så det körs utan att fråga dig.",
     "changesInfo": "Det kan ändra saker i den andra appen, så det frågar dig först.",
-    "destructiveInfo": "Det kan ta bort eller skriva över saker, så det frågar dig varje gång.",
+    "destructiveInfo": "Den kan radera eller skriva över saker, så den frågar dig först. När den frågar kan du tillåta det för längre tid.",
     "screen": "Med en skärm",
     "screenInfo": "Dess resultat visas på en sida på denna server, under svaret. Den sidan hålls separat från Bragnan: den får bara detta resultat.",
     "screenOnly": "För dess skärmar",

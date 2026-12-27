@@ -123,7 +123,7 @@ OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat,
 Chatbox. Nykyinen sisältösi varmuuskopioidaan juuri ennen tuontia, tuonnin voi peruuttaa, ja automaatiot saapuvat pysäytettyinä. Alkuperäinen arkisto säilytetään salattuna, kunnes poistat sen. [Oppaassa](docs/guide/import-from-another-assistant.md) kerrotaan, miten tiedoston saa
 kustakin avustajasta ja mitä jotkut niistä jättävät siitä pois.
 
-<!-- from 7792b6f347be -->
+<!-- from 13216164cee4 -->
 ## Mitä se tekee
 
 - **Muisti, jonka voit nähdä.** Se, mitä se oppii, arkistoidaan aiheiden ja projektien alle, ja siinä näkyy, mistä se tuli. Sinä korjaat sitä, viet sen tai saat sen unohtamaan; yksityinen tila estää sitä oppimasta.
@@ -132,6 +132,8 @@ kustakin avustajasta ja mitä jotkut niistä jättävät siitä pois.
 - **Tavoitteet, joista se pitää kiinni.** Sano, mikä on saavutettava: se työskentelee vuoro vuorolta, tarkistaa jokaisen jälkeen ja kertoo, kun se on valmis tai kun se tarvitsee sinua, budjettisi puitteissa.
 - **Omat taulukot.** Työhakemukset, potentiaaliset asiakkaat, varasto, kulut: valitsemasi sarakkeet, näytettynä taulukkona, kortteina, kalenterina tai kaaviona. Avustaja ja automaatiosi täyttävät niitä, laskevat niissä eivätkä koskaan lisää samaa asiaa kahdesti. CSV- ja Excel-tiedostot sekä Notionin ja Airtablen viennit tuodaan sisään.
 - **Tallenteesta muistiinpanoiksi.** Liitä kokous tai äänimuistio: sanottu kirjoitetaan ylös aikaleimoineen, sitten tiivistetään päätöksineen ja tehtävineen.
+- **Kysy uudelleen ja vertaa.** Muuta lähettämääsi viestiä, ja Bragnan vastaa siitä eteenpäin, ensimmäinen versio säilytettynä sen rinnalla. Anna sama kysymys useille malleille ja lue niiden vastaukset rinnakkain, kunkin kustannuksineen.
+- **Tulkki.** Kaksi ihmistä, joilla ei ole yhteistä kieltä, puhuvat kumpikin omaansa: Bragnan kirjoittaa ja sanoo sen toisella, eikä muista siitä mitään.
 - **Mikä tahansa malli, todelliset budjetit.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, yhdyskäytävät kuten OpenRouter ja Vercel AI Gateway, tusina avoimien mallien isäntiä, mikä tahansa OpenAI-yhteensopiva palvelin tai Ollama. Varajärjestelmät mallien välillä, sinun asettamasi hinnat ja kulutusrajat tarkistettuna tietokannasta ennen jokaista kutsua.
 - **Mallit, jotka koulutat itse.** Pieni malli yhdessä taulukossasi, joka kertoo ensin, onko se parempi kuin arvaus; kielimalli, joka on opetettu yksi tehtävä korjaamistasi esimerkeistä; robotti, joka oppii kävelemään simulaatiossa. Kaikki kolme näytöltä tai pyytämällä.
 - **Tai malleja omalla laitteistollasi.** Painikkeella ylläpitäjä lataa malleja, jotka toimivat palvelimella: teksti, kuvat, video, musiikki, puhe. Jokainen kertoo, pystyykö koneesi suorittamaan sen. Valinnainen, ja poissa, kunnes pyydät.

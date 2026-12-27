@@ -857,7 +857,8 @@ pub async fn record_check(
             let changed = tools_hash(tools) != current;
             sqlx::query(
                 "UPDATE mcp_servers SET server_name = $2, server_version = $3, protocol_version = $4,
-                     pending_tools = $5, status = $6, checked_at = now(), updated_at = now() WHERE id = $1",
+                     pending_tools = $5, status = $6, checked_at = now(), updated_at = now(),
+                     tools = coalesce($7, tools) WHERE id = $1",
             )
             .bind(id)
             .bind(&info.name)
@@ -865,6 +866,8 @@ pub async fn record_check(
             .bind(&info.protocol_version)
             .bind(changed.then_some(Json(tools)))
             .bind(if changed { "review" } else { "ok" })
+            // The same ones, with what is kept of them besides (`says_destructive`).
+            .bind((!changed).then_some(Json(tools)))
             .execute(&mut **tx)
             .await
             .map_err(db_err)?;
@@ -912,6 +915,16 @@ pub async fn accept(tx: &mut Tx, scope: Scope, id: Uuid) -> Result<Server, Error
 
 /// Removes a server, or declines one the assistant proposed.
 pub async fn delete(tx: &mut Tx, scope: Scope, actor: &'static str, id: Uuid) -> Result<(), Error> {
+    // What was allowed for longer was about this server: another one may take its name (ADR-0225).
+    sqlx::query(
+        "UPDATE approval_grants g SET revoked_at = now() FROM mcp_servers s
+          WHERE s.id = $1 AND g.revoked_at IS NULL
+            AND (g.kind = 'service:' || s.id::text OR starts_with(g.kind, 'tool:mcp_' || s.slug || '_'))",
+    )
+    .bind(id)
+    .execute(&mut **tx)
+    .await
+    .map_err(db_err)?;
     let n = sqlx::query("DELETE FROM mcp_servers WHERE id = $1")
         .bind(id)
         .execute(&mut **tx)
