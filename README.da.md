@@ -118,7 +118,7 @@ Chatbox. Det, du har, bliver sikkerhedskopieret lige før, en import kan fortryd
 bevares, krypteret, indtil du sletter det. [Guiden](docs/guide/import-from-another-assistant.md) forklarer, hvordan du får filen
 fra hver enkelt, og hvad nogle af dem udelader fra den.
 
-<!-- from 7792b6f347be -->
+<!-- from 13216164cee4 -->
 ## Hvad den gør
 
 - **Hukommelse du kan se.** Det, den lærer, arkiveres under emner og projekter, med hvor det kom fra. Du retter det, eksporterer det eller får den til at glemme; privat tilstand forhindrer den i at lære.
@@ -130,6 +130,8 @@ fra hver enkelt, og hvad nogle af dem udelader fra den.
 - **Dine egne tabeller.** Ansøgninger, kundeemner, lager, udgifter: de kolonner du vælger, vist som en tabel, kort, en kalender eller et diagram. Assistenten og dine automatiseringer udfylder dem, tæller i dem og tilføjer aldrig det samme to gange. CSV- og Excel-filer, og eksporter fra Notion og Airtable, kan importeres.
 - **Fra en optagelse til dens noter.** Vedhæft et møde eller en talebesked: hvad der bliver sagt, skrives ned med tidsangivelser, opsummeres
   derefter med beslutninger og opgaver.
+- **Spørg igen, og sammenlign.** Ændr en besked du sendte, og Bragnan svarer derfra, den første version gemt ved siden af. Giv det samme spørgsmål til flere modeller og læs deres svar side om side, med hvad hver enkelt kostede.
+- **En tolk.** To personer der ikke deler et sprog, taler hver deres: Bragnan skriver og siger det på det andet, og husker intet af det.
 - **Enhver model, rigtige budgetter.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, gateways som OpenRouter og Vercel AI Gateway, et dusin værter med åbne modeller, enhver OpenAI-kompatibel server, eller Ollama. Failover mellem modeller, priser du sætter, og forbrugsgrænser kontrolleret i databasen før hvert kald.
 - **Modeller du selv træner.** En lille model på en af dine tabeller, der først siger, om den gør det bedre end et gæt; en sprogmodel trænet i én opgave ud fra eksempler du har rettet; en robot der lærer at gå i en simulation. Alle tre fra en skærm, eller ved at spørge.
 - **Eller modeller på din egen hardware.** Med en knap downloader en administrator modeller, der kører på serveren: tekst, billeder, video, musik, tale. Hver siger, om din maskine kan køre den. Valgfri, og fraværende indtil du spørger.
