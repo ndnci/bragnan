@@ -124,7 +124,7 @@ O, 24 növünü oxuyur: **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, 
 OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan və
 Chatbox. Sahib olduqlarınız az öncə ehtiyat nüsxələnir, idxal geri alına bilər və avtomatlaşdırmalar dayandırılmış halda gəlir. Orijinal arxiv şifrələnmiş şəkildə siz onu silənə qədər saxlanılır. [Təlimat](docs/guide/import-from-another-assistant.md) hər birindən faylı necə əldə edəcəyinizi və bəzilərinin nələri buraxdıqlarını izah edir.
 
-<!-- from 13216164cee4 -->
+<!-- from b77982f04e25 -->
 ## Nə edir
 
 - **Gördüyünüz yaddaş.** Öyrəndikləri mövzular və layihələr altında, mənbəyi ilə birlikdə saxlanılır. Siz düzəldir, ixrac edir və ya unutdurursunuz; şəxsi rejim onun öyrənməsini dayandırır.
@@ -135,6 +135,7 @@ Chatbox. Sahib olduqlarınız az öncə ehtiyat nüsxələnir, idxal geri alına
 - **Səsyazmadan qeydlərə.** Görüş və ya səs qeydi əlavə edin: deyilənlər vaxtları ilə yazılır, sonra yekunlaşdırılır, qərarlar və ediləcək tapşırıqlarla birlikdə.
 - **Yenidən soruşun və müqayisə edin.** Göndərdiyiniz mesajı dəyişdirin və Bragnan oradan cavab verir, ilk versiya yanında saxlanılır. Eyni sualı bir neçə modelə verin və cavablarını yan-yana oxuyun, hər birinin dəyəri ilə birlikdə.
 - **Tərcüməçi.** Ortaq dil bilməyən iki nəfər hər biri öz dilində danışır: Bragnan digər dildə yazır və deyir, heç nəyi xatırlamır.
+- **Telefonda danışmaq kimi.** Öz real-vaxt modelinizlə dərhal cavab verir və siz danışanda dayanır, kameranızı və ya ekranınızı göstərə bilərsiniz. Sizin üçün nömrəyə də zəng edə bilər, zəngi təsdiqlədikdən sonra. Hər ikisi eksperimentaldır və əvvəlcə söndürülmüşdür.
 - **İstənilən model, real büdcələr.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, OpenRouter və Vercel AI Gateway kimi şlüzlər, açıq modellərin onlarla hostu, OpenAI-uyğumlu hər hansı server və ya Ollama. Modellər arasında yedəkləmə, təyin etdiyiniz qiymətlər və hər sorğudan əvvəl verilənlər bazasında yoxlanılan xərc limitləri.
 - **Özünüzün təlim keçdiyi modellər.** Cədvəllərinizdən birində kiçik bir model – ilk olaraq təxmindən yaxşı işlədiyini söyləyir; düzəltdiyiniz nümunələrdən bir tapşırıq öyrənmiş dil modeli; simulyasiyada yeriməyi öyrənən robot. Hər üçü ekrandan və ya sorğu ilə.
 - **Və ya öz avadanlığınızda modellər.** Bir düymə ilə administrator serverdə işləyən modelləri endirir: mətn, şəkil, video, musiqi, səs. Hər biri maşınınızın onu işlədə biləcəyini söyləyir. İstəyə qədər seçimlidir və yoxdur.
@@ -148,7 +149,7 @@ Chatbox. Sahib olduqlarınız az öncə ehtiyat nüsxələnir, idxal geri alına
 - **Dərin araşdırma, büdcə daxilində.** İnternetdə və elmi məqalələrdə axtarır, PDF və ofis sənədlərini oxuyur, yan-yana köməkçilər göndərir və yol boyu hesabat verir; hər sorğunun öz büdcəsi və vaxtı ola bilər, işləyərkən dəyişdirilə bilər. Elm dəstləri (məlumat, R, CAD, kimya, biologiya…) onun emalatxanasına bir sahənin alətlərini verir.
 - **Rollar və muxtariyyət.** Rollar hər kəsin nə edə biləcəyini və nə qədər xərcləyəcəyini söyləyir; ehtiyatlıdan sərbəstə üç rejim köməkçinin soruşmadan nə qədər edə biləcəyini təyin edir və hər şey tənzimlənə bilər.
 - **İkinci baxışla izlənilir.** Soruşmadan hərəkət etdiyi yerdə, hər bir əhəmiyyətli hərəkət əvvəlcə sorğunuzla müqayisə edilir. Səhifələrdə və e-poçtlarda gizlənmiş əmrlər çıxarılır, açarlar və kart nömrələri sizsiz heç vaxt çıxmaz və şəxsi məlumatlarınız model xidmətinizdən gizlənə bilər.
-- **Harada olsanız da.** Veb tətbiq, telefon tətbiqi, brauzer genişləndirməsi və terminalınız üçün bir əmr, birbaşa nümunənizə qoşulur; telefonunuzun istənilən tətbiqindən onunla paylaşdığınız şeylər; Telegram, WhatsApp, Signal, Slack, Teams və Matrix-dən IRC, XMPP, LINE, Zalo, Feishu və DingTalk-a qədər 22 söhbət tətbiqi; ntfy, Gotify, Pushover və ya öz imzalanmış webhook-unuzda bildirişlər; brauzerdə və ya serverdə səs. İngilis dilindən Ərəb, Çin və Ukrayna dillərinə qədər 22 dildə.
+- **Olduğunuz hər yerdə.** Veb tətbiq, telefon tətbiqi, brauzer genişləndirməsi və terminalınız üçün bir əmr, birbaşa nümunənizə qoşulur; telefonunuzun hər hansı tətbiqindən onunla paylaşdığınız şey; Telegram, WhatsApp, Signal, Slack, Teams və Matrix-dən IRC, XMPP, LINE, Zalo, Feishu və DingTalk-a qədər 22 söhbət tətbiqi; ntfy, Gotify, Pushover və ya imzalanmış webhook-unuzda bildirişlər; brauzerdə və ya serverdə səs və kompüterinizin istənilən proqramında diktə. İngilis dilindən ərəb, Çin və Ukrayna dilinə qədər 22 dildə.
 - **İşlədilmək üçün qurulub.** Sağlamlıq mərkəzi, statistikalar, Prometheus metrikası, imzalanmış yeniləmə bildirişləri, şifrələnmiş ehtiyat nüsxələr və təhlükəsiz bərpalar.
 
 <!-- from c2e7f31b28db -->

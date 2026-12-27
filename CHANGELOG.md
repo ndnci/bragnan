@@ -15,6 +15,8 @@ its Conventional Commits.
   follow it too. An administrator can lower that number, or turn it off.
   ([Fewer stops](https://github.com/ndnci/bragnan/blob/main/docs/guide/deep-research.md#fewer-stops))
 
+## 0.18.0 — 2026-12-27
+
 ### Talk in real time
 - **Speak with Bragnan as on the telephone**, with a model of OpenAI or Google Gemini that answers at once and stops when you speak. What you ask
   for becomes an ordinary request, with the same permissions, and what needs your yes is still asked on the screen. Nothing said is kept.
@@ -30,19 +32,6 @@ its Conventional Commits.
 - **Dictate in any program**: with the desktop app, press the keys you chose, speak, and the words are typed where your cursor is. Off until you
   choose the keys. ([On a computer](https://github.com/ndnci/bragnan/blob/main/docs/guide/desktop.md))
 
-### Live
-- **Your inbox, your tables, your automations, your computers and the members of a space follow what changes at once**, on the web and on the
-  phone. They were read again every 5 to 30 seconds before, and the count of the inbox on the phone only when you came back to it. An open
-  page asks the server for much less while nothing changes, and no connection is added.
-
-### Services you connected
-- **Allow an action of a connected service for longer.** The arrow of **Allow** now works for the services you add (MCP): this action, or
-  **everything with** that service, until the request ends, for an hour, or always. Before, a service that said nothing of its actions was asked
-  about at every single one, and "always" was not kept. What you allowed is in **My Bragnan → Permissions**, to take back.
-  ([Approvals](https://github.com/ndnci/bragnan/blob/main/docs/guide/features.md))
-- **The screens of a service no longer fill the answer.** Only the last one is shown, folded to one line on a phone; those before it are behind
-  **Earlier screens**.
-
 ## 0.17.0 — 2026-12-27
 
 ### Your requests
@@ -51,6 +40,11 @@ its Conventional Commits.
   phone the line beside the sphere leads to it.
 - **The sphere catches your eye when something waits for you**: its colour and the light around it beat, for an approval as for a limit. It
   stays still if your device asks for less movement.
+
+### Live
+- **Your inbox, your tables, your automations, your computers and the members of a space follow what changes at once**, on the web and on the
+  phone. They were read again every 5 to 30 seconds before, and the count of the inbox on the phone only when you came back to it. An open
+  page asks the server for much less while nothing changes, and no connection is added.
 
 ### Change a message
 - **Edit a message you sent**, from the menu beside it. It goes back where you write, with its files and what you had asked for: change the
@@ -74,6 +68,14 @@ its Conventional Commits.
   its page, with its sliders, tables and charts; nothing they press sends anything, and what the page reads from your own services stays out
   of it unless you choose otherwise. Off until an administrator turns it on in **Administration → Features**.
   ([Apps](https://github.com/ndnci/bragnan/blob/main/docs/guide/features.md#apps-skills-apis-and-mcp))
+
+### Services you connected
+- **Allow an action of a connected service for longer.** The arrow of **Allow** now works for the services you add (MCP): this action, or
+  **everything with** that service, until the request ends, for an hour, or always. Before, a service that said nothing of its actions was asked
+  about at every single one, and "always" was not kept. What you allowed is in **My Bragnan → Permissions**, to take back.
+  ([Approvals](https://github.com/ndnci/bragnan/blob/main/docs/guide/features.md))
+- **The screens of a service no longer fill the answer.** Only the last one is shown, folded to one line on a phone; those before it are behind
+  **Earlier screens**.
 
 ## 0.16.0 — 2026-12-26
 
