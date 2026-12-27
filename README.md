@@ -149,6 +149,13 @@ from each one, and what some of them leave out of it.
   CSV and Excel files, and exports of Notion and Airtable, come in.
 - **From a recording to its notes.** Attach a meeting or a voice memo: what is said is written down with its times, then
   summed up, with what was decided and the tasks to do.
+- **The notes of a video call.** Give the link of a Google Meet, Zoom, Teams or Jitsi call and approve it: a guest that says it
+  is an AI comes in, listens and makes the notes. No sound is kept. Experimental, and off at first.
+- **Voices told apart.** The notes of a recording or a call can say which voice speaks, worked out on your own server.
+- **Notes and files together.** Notes name each other and carry comments, and several people write in the same file of a shared
+  space at the same time.
+- **Your bank and your health, only read.** Ask what you spent or how you slept. Bragnan cannot pay or move money, and health
+  data goes to no online model unless you allow it. Experimental, and off at first.
 - **Ask again, and compare.** Change a message you sent and Bragnan answers from there, the first version kept beside it.
   Give the same question to several models and read their answers side by side, with what each one cost.
 - **An interpreter.** Two people who do not share a language each speak their own: Bragnan writes and says it in the other,
@@ -203,6 +210,8 @@ from each one, and what some of them leave out of it.
   XMPP, LINE, Zalo, Feishu and DingTalk; notifications in ntfy, Gotify, Pushover or a signed
   webhook of yours; voice in the browser or on the server, and dictation in any program of your computer. In 22 languages, from English to Arabic,
   Chinese and Ukrainian.
+- **In your groups and on your home screen.** A group of a chat app can be about a shared space, and its members ask there about
+  its files and its tasks. Widgets of the phone ask Bragnan something and show what waits.
 - **Built to be run.** A health center, statistics, Prometheus metrics, signed update notices,
   encrypted backups and safe restores.
 - **At home or in a company.** A server at home is reached without opening a port. A team signs in with OpenID Connect, SAML

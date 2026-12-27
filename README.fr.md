@@ -124,7 +124,7 @@ Chatbox. Ce que vous avez est sauvegardé juste avant, une importation peut êtr
 est conservée, chiffrée, jusqu’à ce que vous la supprimiez. Le [guide](docs/guide/import-from-another-assistant.md) explique comment obtenir le fichier
 depuis chacun d’eux, et ce que certains omettent.
 
-<!-- from 92f8ee4dd094 -->
+<!-- from e51644b03035 -->
 ## Ce qu’il fait
 
 - **Une mémoire que vous voyez.** Ce qu’il apprend est classé par sujets et projets, avec la source. Vous le corrigez, l’exportez ou le faites oublier ; le mode privé l’empêche d’apprendre.
@@ -133,6 +133,13 @@ depuis chacun d’eux, et ce que certains omettent.
 - **Des objectifs qu’il tient.** Dites ce qui doit être atteint : il travaille tour après tour, vérifie après chaque tour, et vous dit quand c’est fait ou quand il a besoin de vous, dans votre budget.
 - **Vos propres tableaux.** Candidatures, prospects, stock, dépenses : les colonnes que vous choisissez, affichées en tableau, cartes, calendrier ou graphique. L’assistant et vos automatisations les remplissent, y comptent et n’ajoutent jamais deux fois la même chose. Les fichiers CSV et Excel, ainsi que les exports de Notion et Airtable, s’importent.
 - **D’un enregistrement à ses notes.** Joignez une réunion ou un mémo vocal : ce qui est dit est retranscrit avec ses horodatages, puis résumé, avec ce qui a été décidé et les tâches à faire.
+- **Les notes d’un appel vidéo.** Donnez le lien d’un appel Google Meet, Zoom, Teams ou Jitsi et approuvez-le : un invité qui se présente comme une IA
+  entre, écoute et prend les notes. Aucun son n’est conservé. Expérimental, et désactivé par défaut.
+- **Des voix distinguées.** Les notes d’un enregistrement ou d’un appel peuvent indiquer quelle voix parle, calculé sur votre propre serveur.
+- **Notes et fichiers ensemble.** Les notes se nomment entre elles et portent des commentaires, et plusieurs personnes écrivent dans le même fichier d’un espace
+  partagé en même temps.
+- **Votre banque et votre santé, en lecture seule.** Demandez ce que vous avez dépensé ou comment vous avez dormi. Bragnan ne peut pas payer ni déplacer d’argent, et les données
+  de santé ne vont vers aucun modèle en ligne sauf si vous l’autorisez. Expérimental, et désactivé par défaut.
 - **Redemander, et comparer.** Modifiez un message que vous avez envoyé et Bragnan répond à partir de là, la première version conservée à côté. Posez la même question à plusieurs modèles et lisez leurs réponses côte à côte, avec le coût de chacun.
 - **Un interprète.** Deux personnes qui ne partagent pas de langue parlent chacune la leur : Bragnan l’écrit et le dit dans l’autre, et n’en garde aucun souvenir.
 - **Parlez comme au téléphone.** Avec votre propre modèle en temps réel, il répond aussitôt, s’arrête quand vous parlez, et vous pouvez lui montrer votre caméra ou votre écran. Il peut aussi appeler un numéro pour vous, une fois que vous avez approuvé l’appel. Les deux sont expérimentaux, et désactivés au départ.
@@ -154,6 +161,8 @@ depuis chacun d’eux, et ce que certains omettent.
 - **Surveillé par un second regard.** Là où il agit sans demander, chaque action importante est d’abord comparée à votre demande. Les ordres cachés dans les pages et les e-mails sont retirés, les clés et les numéros de carte ne partent jamais sans vous, et vos données personnelles peuvent être cachées du service de votre modèle.
 - **Vos propres vérifications.** De courts programmes à vous s’exécutent avant ou après une action. Ils peuvent faire en sorte que l’assistant demande, refuse ou cache une partie de ce qu’il a lu ; ils n’autorisent jamais plus.
 - **Partout où vous êtes.** L’app web, une app téléphone, une extension navigateur et une commande pour votre terminal, appairés directement à votre instance ; ce que vous partagez avec elle depuis n’importe quelle app de votre téléphone ; 22 apps de chat, de Telegram, WhatsApp, Signal, Slack, Teams et Matrix à IRC, XMPP, LINE, Zalo, Feishu et DingTalk ; des notifications dans ntfy, Gotify, Pushover ou un webhook signé à vous ; la voix dans le navigateur ou sur le serveur, et la dictée dans n’importe quel programme de votre ordinateur. En 22 langues, de l’anglais à l’arabe, au chinois et à l’ukrainien.
+- **Dans vos groupes et sur votre écran d’accueil.** Un groupe d’une app de messagerie peut concerner un espace partagé, et ses membres y posent des questions sur
+  ses fichiers et ses tâches. Les widgets du téléphone interrogent Bragnan et montrent ce qui attend.
 - **Conçu pour être exécuté.** Un centre de santé, des statistiques, des métriques Prometheus, des avis de mise à jour signés, des sauvegardes chiffrées et des restaurations sûres.
 - **Chez vous ou en entreprise.** Un serveur à la maison est accessible sans ouvrir de port. Une équipe se connecte avec OpenID Connect, SAML ou LDAP, et son annuaire crée et ferme les comptes. Les programmes et les navigateurs peuvent tourner sur d’autres machines qui vous appartiennent, et le temps et le coût de chaque demande peuvent aller à Langfuse ou à tout outil OpenTelemetry.
 

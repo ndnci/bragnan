@@ -124,7 +124,7 @@ O, 24 növünü oxuyur: **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, 
 OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan və
 Chatbox. Sahib olduqlarınız az öncə ehtiyat nüsxələnir, idxal geri alına bilər və avtomatlaşdırmalar dayandırılmış halda gəlir. Orijinal arxiv şifrələnmiş şəkildə siz onu silənə qədər saxlanılır. [Təlimat](docs/guide/import-from-another-assistant.md) hər birindən faylı necə əldə edəcəyinizi və bəzilərinin nələri buraxdıqlarını izah edir.
 
-<!-- from 92f8ee4dd094 -->
+<!-- from e51644b03035 -->
 ## Nə edir
 
 - **Gördüyünüz yaddaş.** Öyrəndikləri mövzular və layihələr altında, mənbəyi ilə birlikdə saxlanılır. Siz düzəldir, ixrac edir və ya unutdurursunuz; şəxsi rejim onun öyrənməsini dayandırır.
@@ -133,6 +133,10 @@ Chatbox. Sahib olduqlarınız az öncə ehtiyat nüsxələnir, idxal geri alına
 - **Hədəflərə sadiq qalır.** Nəyə nail olunmalı olduğunu deyin: növbə ilə işləyir, hər addımdan sonra yoxlayır və büdcəniz daxilində nə vaxt bitdiyini və ya sizə nə vaxt ehtiyacı olduğunu bildirir.
 - **Öz cədvəlləriniz.** İş müraciətləri, potensial müştərilər, stok, xərclər: seçdiyiniz sütunlar, cədvəl, kartlar, təqvim və ya diaqram kimi göstərilir. Köməkçi və avtomatlaşdırmalarınız onları doldurur, içində sayar və eyni şeyi iki dəfə əlavə etmir. CSV və Excel faylları, Notion və Airtable ixracatları daxil olur.
 - **Səsyazmadan qeydlərə.** Görüş və ya səs qeydi əlavə edin: deyilənlər vaxtları ilə yazılır, sonra yekunlaşdırılır, qərarlar və ediləcək tapşırıqlarla birlikdə.
+- **Video görüşün qeydləri.** Google Meet, Zoom, Teams və ya Jitsi görüşünün bağlantısını verin və təsdiqləyin: özünü süni intellekt adlandıran qonaq daxil olur, dinləyir və qeydlər aparır. Səs saxlanılmır. Eksperimental olaraq, ilkin olaraq söndürülmüşdür.
+- **Səslər ayırd edilir.** Səs qeydi və ya görüşün qeydlərində hansı səsin danışdığı deyilə bilər, bu sizin öz serverinizdə işlənir.
+- **Qeydlər və fayllar birlikdə.** Qeydlər bir-birinə istinad edir və şərhlər daşıyır, bir neçə nəfər eyni vaxtda paylaşılan məkanın eyni faylında yaza bilər.
+- **Bankınız və sağlamlığınız, yalnız oxumaq.** Nə xərclədiyinizi və ya necə yatdığınızı soruşun. Bragnan pul ödəyə və ya köçürə bilməz, sağlamlıq məlumatları isə icazə vermədiyiniz təqdirdə heç bir onlayn modelə getmir. Eksperimental, ilkin olaraq söndürülmüşdür.
 - **Yenidən soruşun və müqayisə edin.** Göndərdiyiniz mesajı dəyişdirin və Bragnan oradan cavab verir, ilk versiya yanında saxlanılır. Eyni sualı bir neçə modelə verin və cavablarını yan-yana oxuyun, hər birinin dəyəri ilə birlikdə.
 - **Tərcüməçi.** Ortaq dil bilməyən iki nəfər hər biri öz dilində danışır: Bragnan digər dildə yazır və deyir, heç nəyi xatırlamır.
 - **Telefonda danışmaq kimi.** Öz real-vaxt modelinizlə dərhal cavab verir və siz danışanda dayanır, kameranızı və ya ekranınızı göstərə bilərsiniz. Sizin üçün nömrəyə də zəng edə bilər, zəngi təsdiqlədikdən sonra. Hər ikisi eksperimentaldır və əvvəlcə söndürülmüşdür.
@@ -154,6 +158,7 @@ Chatbox. Sahib olduqlarınız az öncə ehtiyat nüsxələnir, idxal geri alına
 - **İkinci baxışla izlənilir.** Soruşmadan hərəkət etdiyi yerdə, hər bir əhəmiyyətli hərəkət əvvəlcə sorğunuzla müqayisə edilir. Səhifələrdə və e-poçtlarda gizlənmiş əmrlər çıxarılır, açarlar və kart nömrələri sizsiz heç vaxt çıxmaz və şəxsi məlumatlarınız model xidmətinizdən gizlənə bilər.
 - **Öz yoxlamalarınız.** Bir hərəkətdən əvvəl və ya sonra işləyən qısa proqramlarınız. Köməkçinin soruşmasına, imtina etməsinə və ya oxuduğunun bir hissəsini gizlətməsinə səbəb ola bilərlər; heç vaxt daha çoxuna icazə vermirlər.
 - **Olduğunuz hər yerdə.** Veb tətbiq, telefon tətbiqi, brauzer genişləndirməsi və terminalınız üçün bir əmr, birbaşa nümunənizə qoşulur; telefonunuzun hər hansı tətbiqindən onunla paylaşdığınız şey; Telegram, WhatsApp, Signal, Slack, Teams və Matrix-dən IRC, XMPP, LINE, Zalo, Feishu və DingTalk-a qədər 22 söhbət tətbiqi; ntfy, Gotify, Pushover və ya imzalanmış webhook-unuzda bildirişlər; brauzerdə və ya serverdə səs və kompüterinizin istənilən proqramında diktə. İngilis dilindən ərəb, Çin və Ukrayna dilinə qədər 22 dildə.
+- **Qruplarınızda və ana ekranınızda.** Söhbət tətbiqinin qrupu paylaşılan bir məkanla əlaqəli ola bilər və üzvləri orada onun faylları və tapşırıqları haqqında soruşur. Telefon vidjetləri Bragnandan bir şey soruşur və nə gözlədiyini göstərir.
 - **İşlədilmək üçün qurulub.** Sağlamlıq mərkəzi, statistikalar, Prometheus metrikası, imzalanmış yeniləmə bildirişləri, şifrələnmiş ehtiyat nüsxələr və təhlükəsiz bərpalar.
 - **Evdə və ya şirkətdə.** Evdəki server port açmadan əldə edilir. Komanda OpenID Connect, SAML və ya LDAP ilə daxil olur və onun kataloqu hesabları yaradır və bağlayır. Proqramlar və brauzerlər digər maşınlarınızda işləyə bilər və hər sorğunun vaxtı və dəyəri Langfuse və ya hər hansı OpenTelemetry alətinə gedə bilər.
 
