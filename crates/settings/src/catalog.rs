@@ -165,8 +165,9 @@ impl Unit {
             "max_upload" | "storage_quota" | "trash" | "usage_detail" | "session" | "device" | "api_rate"
             | "push_contact" | "backups" | "model_retries" | "model_failover" | "learning" | "topics"
             | "private_hours" | "private_listed" | "wake_phrase" | "request_limits" | "research"
-            | "thinking" | "papers" | "mobile_push" | "sandbox_programs" | "sandbox_workshops"
-            | "sandbox_builds" | "browser_engine" | "home_layout" | "helpers_browser" => Accept::Apply,
+            | "go_on_alone" | "thinking" | "papers" | "mobile_push" | "sandbox_programs"
+            | "sandbox_workshops" | "sandbox_builds" | "browser_engine" | "home_layout"
+            | "helpers_browser" => Accept::Apply,
             _ => Accept::Screen,
         }
     }
@@ -1041,6 +1042,17 @@ pub const UNITS: &[Unit] = &[
             field("helpers", "BRAGNAN_RESEARCH_HELPERS", number(0, 200)).or("20"),
             field("at_once", "BRAGNAN_RESEARCH_HELPERS_AT_ONCE", number(1, 50)).or("4"),
         ],
+    ),
+    // How many times people may let a request go on by itself at the limits above (ADR-0223).
+    alone(
+        "go_on_alone",
+        Group::Models,
+        &[field(
+            "value",
+            "BRAGNAN_GO_ON_ALONE",
+            Kind::Choice(&["10", "5", "3", "2", "1", "off"]),
+        )
+        .or("10")],
     ),
     // Whether people may choose how much a request thinks (ADR-0170).
     alone(

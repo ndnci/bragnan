@@ -75,6 +75,7 @@
   "feature_request_title": "{name} efterfrågar en funktion: {feature}",
   "setting_request_title": "{name} ber om en inställning: {setting}",
   "setting_request_body": "Öppna det här meddelandet för att acceptera eller avböja.",
+  "limit_ask_note": "Samma gräns har stoppat {count} av mina förfrågningar de senaste 7 dagarna. Jag ber om de här värdena, beräknade utifrån vad de använde.",
   "setting_on_title": "Accepterad: {setting}",
   "setting_on_body": "En administratör ändrade denna inställning. Öppna din förfrågan för att fortsätta.",
   "part_on_title": "Installeras: {setting}",

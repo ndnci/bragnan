@@ -112,6 +112,8 @@ pub struct Texts {
     pub setting_request_title: &'static str,
     /// After either, and after what it is for.
     pub setting_request_body: &'static str,
+    /// What someone who may not change the limits writes to those who may (ADR-0223). `{count}`: their requests.
+    pub limit_ask_note: &'static str,
     /// `{setting}`: to who asked, an administrator accepted it.
     pub setting_on_title: &'static str,
     pub setting_on_body: &'static str,

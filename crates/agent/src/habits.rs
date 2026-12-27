@@ -67,6 +67,8 @@ pub enum From {
     Approvals,
     Notifications,
     Drafts,
+    /// The limits that stop their requests ([`crate::limits`]).
+    Limits,
 }
 
 pub async fn learns(tx: &mut Tx, from: From) -> Result<bool, Error> {
@@ -78,6 +80,7 @@ pub async fn learns(tx: &mut Tx, from: From) -> Result<bool, Error> {
             From::Approvals => p.corrections_approvals,
             From::Notifications => p.corrections_notifications,
             From::Drafts => p.corrections_drafts,
+            From::Limits => p.corrections_limits,
         })
 }
 
@@ -800,6 +803,8 @@ pub enum ProposalKind {
     Approval,
     /// Stop sending a kind of message outside of the app.
     Notification,
+    /// Raise the limits of the instance that keep stopping their requests (ADR-0223).
+    Limit,
 }
 
 impl ProposalKind {
@@ -807,6 +812,7 @@ impl ProposalKind {
         match self {
             Self::Approval => "approval",
             Self::Notification => "notification",
+            Self::Limit => "limit",
         }
     }
 }
@@ -816,12 +822,14 @@ impl ProposalKind {
 #[schema(as = HabitProposal)]
 pub struct Proposal {
     pub kind: ProposalKind,
-    /// The name of the tool, or the kind of message.
+    /// The name of the tool, the kind of message, or the limit and what it is now.
     pub key: String,
     /// The tool in English, for one that the apps have no name for.
     pub title: Option<String>,
-    /// How many times they did it.
+    /// How many times they did it, or how many of their requests were stopped.
     pub times: i64,
+    /// For a limit: what it would become.
+    pub limit: Option<crate::limits::LimitAdvice>,
 }
 
 /// The tools they approved each time lately, and never refused.
@@ -856,6 +864,7 @@ async fn always_yes(tx: &mut Tx) -> Result<Vec<Proposal>, Error> {
             key,
             title: None,
             times,
+            limit: None,
         })
         .collect())
 }
@@ -904,6 +913,7 @@ async fn never_opened(tx: &mut Tx) -> Result<Vec<Proposal>, Error> {
             key,
             title: None,
             times: i64::from(times),
+            limit: None,
         })
         .collect())
 }
@@ -959,8 +969,21 @@ pub async fn answer(
                 );
                 channels::put(tx, &s).await?;
             }
+            // Its setting is saved, or asked for, by who answers it.
+            (ProposalKind::Limit, _) => return Err(Error::not_found()),
         }
     }
+    kept(tx, scope, kind, key, accept).await
+}
+
+/// Keeps the answer: it is not proposed again.
+pub(crate) async fn kept(
+    tx: &mut Tx,
+    scope: Scope,
+    kind: ProposalKind,
+    key: &str,
+    accept: bool,
+) -> Result<(), Error> {
     sqlx::query(
         "INSERT INTO habit_answers (user_id, tenant_id, kind, key, accepted) VALUES ($1, $2, $3, $4, $5)
          ON CONFLICT (user_id, kind, key) DO UPDATE SET accepted = $5, created_at = now()",

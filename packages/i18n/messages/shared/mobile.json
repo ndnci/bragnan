@@ -333,6 +333,22 @@
       "stop": "Stop sending them",
       "send": "Keep sending them",
       "stopped": "These messages now stay in the app. To take it back: {place}.",
+      "limit": "{count, plural, one {The same limit stopped {count} of your requests in the last 7 days: {name}. Raise it?} other {The same limit stopped {count} of your requests in the last 7 days: {name}. Raise it?}}",
+      "limitAbout": "These values are made from what those requests used, and apply to every request. A higher limit lets a request use more, so it can cost more; budgets still stop it.",
+      "fields": {
+        "turns": "Model turns",
+        "actions": "Actions",
+        "ktokens": "Thousands of tokens",
+        "minutes": "Minutes of work"
+      },
+      "change": "From {now} to {then}",
+      "raise": "Use these values",
+      "raiseGoOn": "Use these values and go on",
+      "askAdmin": "Ask an administrator",
+      "other": "Choose other values",
+      "keep": "Keep it as it is",
+      "raised": "Saved for every request. To change it: {place}.",
+      "asked": "Sent to the administrators. You are told when they answer.",
       "kinds": {
         "task": {
           "reminder": "Reminder",
@@ -624,7 +640,8 @@
       "conclude": "Give me what you have",
       "hint": "Give it more: as much again as the instance allows one request. Give me what you have: it writes its conclusion from what it found, without starting anything new.",
       "hintOwn": "It goes on once you raise what you gave it. Give me what you have: it writes its conclusion from what it found, without starting anything new.",
-      "hintCost": "It goes on once you take its budget away; a time still limits it. An administrator can enter the price of this model in Administration, Models, so that budgets count it. Give me what you have: it writes its conclusion from what it found, without starting anything new."
+      "hintCost": "It goes on once you take its budget away; a time still limits it. An administrator can enter the price of this model in Administration, Models, so that budgets count it. Give me what you have: it writes its conclusion from what it found, without starting anything new.",
+      "wentOn": "I reached a limit of the instance and went on by myself: {count} of {most}."
     },
     "composer": {
       "attach": "Attach files",
@@ -1763,6 +1780,22 @@
       "stop": "Arrêter de les envoyer",
       "send": "Continuer à les envoyer",
       "stopped": "Ces messages restent désormais dans l’app. Pour revenir en arrière : {place}.",
+      "limit": "{count, plural, one {La même limite a arrêté {count} de vos demandes au cours des 7 derniers jours : {name}. L’augmenter ?} other {La même limite a arrêté {count} de vos demandes au cours des 7 derniers jours : {name}. L’augmenter ?}}",
+      "limitAbout": "Ces valeurs sont créées à partir de ce que ces demandes ont utilisé et s’appliquent à chaque demande. Une limite plus élevée permet à une demande d’utiliser plus, donc elle peut coûter plus cher ; les budgets l’arrêtent toujours.",
+      "fields": {
+        "turns": "Tours du modèle",
+        "actions": "Actions",
+        "ktokens": "Milliers de jetons",
+        "minutes": "Minutes de travail"
+      },
+      "change": "De {now} à {then}",
+      "raise": "Utiliser ces valeurs",
+      "raiseGoOn": "Utiliser ces valeurs et continuer",
+      "askAdmin": "Demander à un administrateur",
+      "other": "Choisir d’autres valeurs",
+      "keep": "Garder tel quel",
+      "raised": "Enregistré pour chaque demande. Pour le modifier : {place}.",
+      "asked": "Envoyé aux administrateurs. Vous serez informé de leur réponse.",
       "kinds": {
         "task": {
           "reminder": "Rappel",
@@ -2054,7 +2087,8 @@
       "conclude": "Voir ce qui a été trouvé",
       "hint": "Lui donner plus : encore autant que l’instance permet à une demande. Voir ce qui a été trouvé : elle écrit sa conclusion à partir de ce qu’elle a trouvé, sans rien commencer de nouveau.",
       "hintOwn": "Elle reprend dès que vous augmentez ce que vous lui avez donné. Voir ce qui a été trouvé : elle écrit sa conclusion à partir de ce qu’elle a trouvé, sans rien commencer de nouveau.",
-      "hintCost": "Cela continue une fois que vous enlevez son budget ; un temps le limite encore. Un administrateur peut entrer le prix de ce modèle dans Administration, Modèles, pour que les budgets le prennent en compte. Donnez-moi ce que vous avez : il écrit sa conclusion à partir de ce qu’il a trouvé, sans rien démarrer de nouveau."
+      "hintCost": "Cela continue une fois que vous enlevez son budget ; un temps le limite encore. Un administrateur peut entrer le prix de ce modèle dans Administration, Modèles, pour que les budgets le prennent en compte. Donnez-moi ce que vous avez : il écrit sa conclusion à partir de ce qu’il a trouvé, sans rien démarrer de nouveau.",
+      "wentOn": "J’ai atteint une limite de l’instance et j’ai continué tout seul : {count} sur {most}."
     },
     "composer": {
       "attach": "Joindre des fichiers",
@@ -3193,6 +3227,22 @@
       "stop": "Dejar de enviarlos",
       "send": "Seguir enviándolos",
       "stopped": "Estos mensajes ahora se quedan en la app. Para deshacerlo: {place}.",
+      "limit": "{count, plural, one {El mismo límite detuvo {count} de tus solicitudes en los últimos 7 días: {name}. ¿Aumentarlo?} other {El mismo límite detuvo {count} de tus solicitudes en los últimos 7 días: {name}. ¿Aumentarlo?}}",
+      "limitAbout": "Estos valores se crean a partir de lo que usaron esas solicitudes y se aplican a cada solicitud. Un límite más alto permite que una solicitud use más, por lo que puede costar más; los presupuestos aún la detienen.",
+      "fields": {
+        "turns": "Turnos del modelo",
+        "actions": "Acciones",
+        "ktokens": "Miles de tokens",
+        "minutes": "Minutos de trabajo"
+      },
+      "change": "De {now} a {then}",
+      "raise": "Usar estos valores",
+      "raiseGoOn": "Usar estos valores y continuar",
+      "askAdmin": "Preguntar a un administrador",
+      "other": "Elegir otros valores",
+      "keep": "Mantenerlo como está",
+      "raised": "Guardado para cada solicitud. Para cambiarlo: {place}.",
+      "asked": "Enviado a los administradores. Se te informa cuando respondan.",
       "kinds": {
         "task": {
           "reminder": "Recordatorio",
@@ -3484,7 +3534,8 @@
       "conclude": "Dame lo que tienes",
       "hint": "Dale más: tanto de nuevo como la instancia permita a una solicitud. Dame lo que tienes: escribe su conclusión a partir de lo que encontró, sin iniciar nada nuevo.",
       "hintOwn": "Continúa una vez que aumentes lo que le diste. Dame lo que tienes: escribe su conclusión a partir de lo que encontró, sin iniciar nada nuevo.",
-      "hintCost": "Continúa una vez que le quitas el presupuesto; un tiempo aún lo limita. Un administrador puede ingresar el precio de este modelo en Administración, Modelos, para que los presupuestos lo tengan en cuenta. Dame lo que tienes: escribe su conclusión a partir de lo que encontró, sin empezar nada nuevo."
+      "hintCost": "Continúa una vez que le quitas el presupuesto; un tiempo aún lo limita. Un administrador puede ingresar el precio de este modelo en Administración, Modelos, para que los presupuestos lo tengan en cuenta. Dame lo que tienes: escribe su conclusión a partir de lo que encontró, sin empezar nada nuevo.",
+      "wentOn": "Alcancé un límite de la instancia y continué por mí mismo: {count} de {most}."
     },
     "composer": {
       "attach": "Adjuntar archivos",
@@ -4623,6 +4674,22 @@
       "stop": "Smetti di inviarli",
       "send": "Continua a inviarli",
       "stopped": "Questi messaggi ora rimangono nell'app. Per annullare: {place}.",
+      "limit": "{count, plural, one {Lo stesso limite ha fermato {count} delle tue richieste negli ultimi 7 giorni: {name}. Alzarlo?} other {Lo stesso limite ha fermato {count} delle tue richieste negli ultimi 7 giorni: {name}. Alzarlo?}}",
+      "limitAbout": "Questi valori sono basati su ciò che quelle richieste hanno usato e si applicano a ogni richiesta. Un limite più alto permette a una richiesta di usare di più, quindi può costare di più; i budget la fermano comunque.",
+      "fields": {
+        "turns": "Turni del modello",
+        "actions": "Azioni",
+        "ktokens": "Migliaia di token",
+        "minutes": "Minuti di lavoro"
+      },
+      "change": "Da {now} a {then}",
+      "raise": "Usa questi valori",
+      "raiseGoOn": "Usa questi valori e continua",
+      "askAdmin": "Chiedi a un amministratore",
+      "other": "Scegli altri valori",
+      "keep": "Lascia com'è",
+      "raised": "Salvato per ogni richiesta. Per cambiarlo: {place}.",
+      "asked": "Inviata agli amministratori. Riceverai una notifica quando risponderanno.",
       "kinds": {
         "task": {
           "reminder": "Promemoria",
@@ -4914,7 +4981,8 @@
       "conclude": "Dammi ciò che hai",
       "hint": "Dagli di più: tanto quanto l'istanza consente a una richiesta. Dammi ciò che hai: scrive la sua conclusione da ciò che ha trovato, senza iniziare nulla di nuovo.",
       "hintOwn": "Continua una volta che aumenti ciò che gli hai dato. Dammi ciò che hai: scrive la sua conclusione da ciò che ha trovato, senza iniziare nulla di nuovo.",
-      "hintCost": "Continua una volta che rimuovi il suo budget; un tempo lo limita ancora. Un amministratore può inserire il prezzo di questo modello in Amministrazione, Modelli, così i budget lo considerano. Dammi quello che hai: scrive la sua conclusione da ciò che ha trovato, senza iniziare nulla di nuovo."
+      "hintCost": "Continua una volta che rimuovi il suo budget; un tempo lo limita ancora. Un amministratore può inserire il prezzo di questo modello in Amministrazione, Modelli, così i budget lo considerano. Dammi quello che hai: scrive la sua conclusione da ciò che ha trovato, senza iniziare nulla di nuovo.",
+      "wentOn": "Ho raggiunto un limite dell'istanza e sono andato avanti da solo: {count} di {most}."
     },
     "composer": {
       "attach": "Allega file",
@@ -6053,6 +6121,22 @@
       "stop": "Nicht mehr senden",
       "send": "Weiter senden",
       "stopped": "Diese Nachrichten bleiben jetzt in der App. Rückgängig machen: {place}.",
+      "limit": "{count, plural, one {Dasselbe Limit hat {count} deiner Anfragen in den letzten 7 Tagen gestoppt: {name}. Erhöhen?} other {Dasselbe Limit hat {count} deiner Anfragen in den letzten 7 Tagen gestoppt: {name}. Erhöhen?}}",
+      "limitAbout": "Diese Werte basieren auf dem Verbrauch dieser Anfragen und gelten für jede Anfrage. Ein höheres Limit erlaubt einer Anfrage mehr Verbrauch, sodass sie mehr kosten kann; Budgets stoppen sie weiterhin.",
+      "fields": {
+        "turns": "Modellrunden",
+        "actions": "Aktionen",
+        "ktokens": "Tausende von Token",
+        "minutes": "Arbeitsminuten"
+      },
+      "change": "Von {now} auf {then}",
+      "raise": "Diese Werte verwenden",
+      "raiseGoOn": "Diese Werte verwenden und fortfahren",
+      "askAdmin": "Administrator fragen",
+      "other": "Andere Werte wählen",
+      "keep": "So belassen",
+      "raised": "Für jede Anfrage gespeichert. Zum Ändern: {place}.",
+      "asked": "An die Administratoren gesendet. Du wirst benachrichtigt, wenn sie antworten.",
       "kinds": {
         "task": {
           "reminder": "Erinnerung",
@@ -6344,7 +6428,8 @@
       "conclude": "Gib mir, was du hast",
       "hint": "Mehr geben: noch einmal so viel, wie die Instanz einer Anfrage erlaubt. Gib mir, was du hast: Es schreibt seine Schlussfolgerung aus dem, was es gefunden hat, ohne etwas Neues zu beginnen.",
       "hintOwn": "Es geht weiter, sobald du erhöhst, was du ihm gegeben hast. Gib mir, was du hast: Es schreibt seine Schlussfolgerung aus dem, was es gefunden hat, ohne etwas Neues zu beginnen.",
-      "hintCost": "Es wird fortgesetzt, sobald du das Budget entfernst; eine zeitliche Begrenzung bleibt bestehen. Ein Administrator kann den Preis dieses Modells in Verwaltung, Modelle eingeben, damit Budgets ihn berücksichtigen. Gib mir, was du hast: Es schreibt seine Schlussfolgerung aus dem, was es gefunden hat, ohne etwas Neues zu beginnen."
+      "hintCost": "Es wird fortgesetzt, sobald du das Budget entfernst; eine zeitliche Begrenzung bleibt bestehen. Ein Administrator kann den Preis dieses Modells in Verwaltung, Modelle eingeben, damit Budgets ihn berücksichtigen. Gib mir, was du hast: Es schreibt seine Schlussfolgerung aus dem, was es gefunden hat, ohne etwas Neues zu beginnen.",
+      "wentOn": "Ich habe ein Limit der Instanz erreicht und bin von selbst weitergelaufen: {count} von {most}."
     },
     "composer": {
       "attach": "Dateien anhängen",
@@ -7483,6 +7568,22 @@
       "stop": "Niet meer verzenden",
       "send": "Blijven verzenden",
       "stopped": "Deze berichten blijven nu in de app. Terugdraaien: {place}.",
+      "limit": "{count, plural, one {Dezelfde limiet heeft {count} van je verzoeken in de afgelopen 7 dagen gestopt: {name}. Verhogen?} other {Dezelfde limiet heeft {count} van je verzoeken in de afgelopen 7 dagen gestopt: {name}. Verhogen?}}",
+      "limitAbout": "Deze waarden zijn gebaseerd op wat die verzoeken gebruikten, en zijn van toepassing op elk verzoek. Een hogere limiet laat een verzoek meer gebruiken, dus het kan meer kosten; budgetten stoppen het nog steeds.",
+      "fields": {
+        "turns": "Modelbeurten",
+        "actions": "Acties",
+        "ktokens": "Duizenden tokens",
+        "minutes": "Minuten werk"
+      },
+      "change": "Van {now} naar {then}",
+      "raise": "Gebruik deze waarden",
+      "raiseGoOn": "Gebruik deze waarden en ga door",
+      "askAdmin": "Vraag een beheerder",
+      "other": "Kies andere waarden",
+      "keep": "Houd het zoals het is",
+      "raised": "Opgeslagen voor elk verzoek. Om het te wijzigen: {place}.",
+      "asked": "Verzonden naar de beheerders. Je krijgt bericht wanneer zij antwoorden.",
       "kinds": {
         "task": {
           "reminder": "Herinnering",
@@ -7774,7 +7875,8 @@
       "conclude": "Geef me wat je hebt",
       "hint": "Geef het meer: nogmaals zoveel als de instantie één verzoek toestaat. Geef me wat je hebt: het schrijft zijn conclusie uit wat het vond, zonder iets nieuws te starten.",
       "hintOwn": "Het gaat verder zodra je verhoogt wat je het gaf. Geef me wat je hebt: het schrijft zijn conclusie uit wat het vond, zonder iets nieuws te starten.",
-      "hintCost": "Het gaat verder zodra je het budget verwijdert; een tijdslimiet beperkt het nog steeds. Een beheerder kan de prijs van dit model invoeren in Beheer, Modellen, zodat budgetten het meetellen. Geef me wat je hebt: het schrijft zijn conclusie op basis van wat het heeft gevonden, zonder iets nieuws te starten."
+      "hintCost": "Het gaat verder zodra je het budget verwijdert; een tijdslimiet beperkt het nog steeds. Een beheerder kan de prijs van dit model invoeren in Beheer, Modellen, zodat budgetten het meetellen. Geef me wat je hebt: het schrijft zijn conclusie op basis van wat het heeft gevonden, zonder iets nieuws te starten.",
+      "wentOn": "Ik heb een limiet van de instantie bereikt en ben zelf doorgegaan: {count} van {most}."
     },
     "composer": {
       "attach": "Bestanden bijvoegen",
@@ -8913,6 +9015,22 @@
       "stop": "Deixar de as enviar",
       "send": "Continuar a enviá-las",
       "stopped": "Estas mensagens ficam agora na aplicação. Para desfazer: {place}.",
+      "limit": "{count, plural, one {O mesmo limite parou {count} dos seus pedidos nos últimos 7 dias: {name}. Aumentar?} other {O mesmo limite parou {count} dos seus pedidos nos últimos 7 dias: {name}. Aumentar?}}",
+      "limitAbout": "Estes valores são baseados no que esses pedidos usaram e aplicam-se a todos os pedidos. Um limite maior permite que um pedido use mais, pelo que pode custar mais; os orçamentos ainda o param.",
+      "fields": {
+        "turns": "Rodadas do modelo",
+        "actions": "Ações",
+        "ktokens": "Milhares de tokens",
+        "minutes": "Minutos de trabalho"
+      },
+      "change": "De {now} para {then}",
+      "raise": "Usar estes valores",
+      "raiseGoOn": "Usar estes valores e prosseguir",
+      "askAdmin": "Perguntar a um administrador",
+      "other": "Escolher outros valores",
+      "keep": "Manter como está",
+      "raised": "Guardado para todos os pedidos. Para alterar: {place}.",
+      "asked": "Enviado aos administradores. Será avisado quando eles responderem.",
       "kinds": {
         "task": {
           "reminder": "Lembrete",
@@ -9204,7 +9322,8 @@
       "conclude": "Dê-me o que tem",
       "hint": "Dar mais: tanto quanto a instância permite para um pedido. Dê-me o que tem: escreve a sua conclusão a partir do que encontrou, sem iniciar nada novo.",
       "hintOwn": "Continua assim que aumentar o que lhe deu. Dê-me o que tem: escreve a sua conclusão a partir do que encontrou, sem iniciar nada novo.",
-      "hintCost": "Continua assim que retirar o seu orçamento; um tempo ainda o limita. Um administrador pode inserir o preço deste modelo em Administração, Modelos, para que os orçamentos o contabilizem. Dê-me o que tem: escreve a sua conclusão a partir do que encontrou, sem iniciar nada de novo."
+      "hintCost": "Continua assim que retirar o seu orçamento; um tempo ainda o limita. Um administrador pode inserir o preço deste modelo em Administração, Modelos, para que os orçamentos o contabilizem. Dê-me o que tem: escreve a sua conclusão a partir do que encontrou, sem iniciar nada de novo.",
+      "wentOn": "Atingi um limite da instância e prossegui sozinho: {count} de {most}."
     },
     "composer": {
       "attach": "Anexar ficheiros",
@@ -10343,6 +10462,22 @@
       "stop": "Sluta skicka dem",
       "send": "Fortsätt skicka dem",
       "stopped": "Dessa meddelanden stannar nu i appen. För att ångra: {place}.",
+      "limit": "{count, plural, one {Samma gräns stoppade {count} av dina förfrågningar de senaste 7 dagarna: {name}. Höj den?} other {Samma gräns stoppade {count} av dina förfrågningar de senaste 7 dagarna: {name}. Höj den?}}",
+      "limitAbout": "Dessa värden är baserade på vad förfrågningarna använde och gäller för varje förfrågan. En högre gräns låter en förfrågan använda mer, så det kan kosta mer; budgetar stoppar den fortfarande.",
+      "fields": {
+        "turns": "Modellvarv",
+        "actions": "Åtgärder",
+        "ktokens": "Tusentals tokens",
+        "minutes": "Arbetsminuter"
+      },
+      "change": "Från {now} till {then}",
+      "raise": "Använd dessa värden",
+      "raiseGoOn": "Använd dessa värden och fortsätt",
+      "askAdmin": "Fråga en administratör",
+      "other": "Välj andra värden",
+      "keep": "Behåll som det är",
+      "raised": "Sparat för varje förfrågan. För att ändra det: {place}.",
+      "asked": "Skickat till administratörerna. Du får besked när de svarar.",
       "kinds": {
         "task": {
           "reminder": "Påminnelse",
@@ -10634,7 +10769,8 @@
       "conclude": "Ge mig vad du har",
       "hint": "Ge den mer: lika mycket igen som instansen tillåter en förfrågan. Ge mig vad du har: den skriver sin slutsats från vad den hittade, utan att starta något nytt.",
       "hintOwn": "Den fortsätter när du höjer vad du gav den. Ge mig vad du har: den skriver sin slutsats från vad den hittade, utan att starta något nytt.",
-      "hintCost": "Det fortsätter när du tar bort dess budget; en tid begränsar det fortfarande. En administratör kan ange priset för denna modell i Administration, Modeller, så att budgetar räknar med det. Ge mig vad du har: det skriver sin slutsats från vad det hittade, utan att starta något nytt."
+      "hintCost": "Det fortsätter när du tar bort dess budget; en tid begränsar det fortfarande. En administratör kan ange priset för denna modell i Administration, Modeller, så att budgetar räknar med det. Ge mig vad du har: det skriver sin slutsats från vad det hittade, utan att starta något nytt.",
+      "wentOn": "Jag nådde en gräns för instansen och fortsatte på egen hand: {count} av {most}."
     },
     "composer": {
       "attach": "Bifoga filer",
@@ -11773,6 +11909,22 @@
       "stop": "Stop med at sende dem",
       "send": "Bliv ved med at sende dem",
       "stopped": "Disse beskeder bliver nu i appen. Fortryd det her: {place}.",
+      "limit": "{count, plural, one {Den samme grænse stoppede {count} af dine anmodninger inden for de sidste 7 dage: {name}. Skal den hæves?} other {Den samme grænse stoppede {count} af dine anmodninger inden for de sidste 7 dage: {name}. Skal den hæves?}}",
+      "limitAbout": "Disse værdier er baseret på, hvad disse anmodninger brugte, og gælder for alle anmodninger. En højere grænse giver en anmodning mulighed for at bruge mere, så det kan koste mere; budgetter stopper det stadig.",
+      "fields": {
+        "turns": "Modeltrin",
+        "actions": "Handlinger",
+        "ktokens": "Tusindvis af tokens",
+        "minutes": "Arbejdsminutter"
+      },
+      "change": "Fra {now} til {then}",
+      "raise": "Brug disse værdier",
+      "raiseGoOn": "Brug disse værdier og fortsæt",
+      "askAdmin": "Spørg en administrator",
+      "other": "Vælg andre værdier",
+      "keep": "Behold det som det er",
+      "raised": "Gemt for alle anmodninger. For at ændre det: {place}.",
+      "asked": "Sendt til administratorerne. Du får besked, når de svarer.",
       "kinds": {
         "task": {
           "reminder": "Påmindelse",
@@ -12064,7 +12216,8 @@
       "conclude": "Giv mig hvad du har",
       "hint": "Giv den mere: lige så meget igen som instansen tillader én anmodning. Giv mig hvad du har: den skriver sin konklusion ud fra hvad den fandt, uden at starte noget nyt.",
       "hintOwn": "Den fortsætter, når du hæver hvad du gav den. Giv mig hvad du har: den skriver sin konklusion ud fra hvad den fandt, uden at starte noget nyt.",
-      "hintCost": "Det fortsætter, når du fjerner dets budget; en tid begrænser det stadig. En administrator kan indtaste prisen for denne model under Administration, Modeller, så budgetter tæller den. Giv mig hvad du har: det skriver sin konklusion ud fra hvad det fandt, uden at starte noget nyt."
+      "hintCost": "Det fortsætter, når du fjerner dets budget; en tid begrænser det stadig. En administrator kan indtaste prisen for denne model under Administration, Modeller, så budgetter tæller den. Giv mig hvad du har: det skriver sin konklusion ud fra hvad det fandt, uden at starte noget nyt.",
+      "wentOn": "Jeg nåede en grænse for instansen og fortsatte selv: {count} ud af {most}."
     },
     "composer": {
       "attach": "Vedhæft filer",
@@ -13203,6 +13356,22 @@
       "stop": "Slutt å sende dem",
       "send": "Fortsett å sende dem",
       "stopped": "Disse meldingene blir nå værende i appen. For å angre: {place}.",
+      "limit": "{count, plural, one {Den samme grensen stoppet {count} av forespørslene dine de siste 7 dagene: {name}. Øke den?} other {Den samme grensen stoppet {count} av forespørslene dine de siste 7 dagene: {name}. Øke den?}}",
+      "limitAbout": "Disse verdiene er basert på hva disse forespørslene brukte, og gjelder for alle forespørsler. En høyere grense lar en forespørsel bruke mer, så det kan koste mer; budsjetter stopper det fortsatt.",
+      "fields": {
+        "turns": "Modellturer",
+        "actions": "Handlinger",
+        "ktokens": "Tusenvis av tokens",
+        "minutes": "Arbeidsminutter"
+      },
+      "change": "Fra {now} til {then}",
+      "raise": "Bruk disse verdiene",
+      "raiseGoOn": "Bruk disse verdiene og fortsett",
+      "askAdmin": "Spør en administrator",
+      "other": "Velg andre verdier",
+      "keep": "Behold det som det er",
+      "raised": "Lagret for alle forespørsler. For å endre det: {place}.",
+      "asked": "Sendt til administratorene. Du får beskjed når de svarer.",
       "kinds": {
         "task": {
           "reminder": "Påminnelse",
@@ -13494,7 +13663,8 @@
       "conclude": "Gi meg det du har",
       "hint": "Gi den mer: like mye til som instansen tillater én forespørsel. Gi meg det du har: den skriver konklusjonen sin fra det den fant, uten å starte noe nytt.",
       "hintOwn": "Den fortsetter når du øker det du ga den. Gi meg det du har: den skriver konklusjonen sin fra det den fant, uten å starte noe nytt.",
-      "hintCost": "Den fortsetter når du fjerner budsjettet; en tidsbegrensning gjelder fortsatt. En administrator kan angi prisen for denne modellen i Administrasjon, Modeller, slik at budsjetter teller den. Gi meg det du har: den skriver konklusjonen sin fra det den fant, uten å starte noe nytt."
+      "hintCost": "Den fortsetter når du fjerner budsjettet; en tidsbegrensning gjelder fortsatt. En administrator kan angi prisen for denne modellen i Administrasjon, Modeller, slik at budsjetter teller den. Gi meg det du har: den skriver konklusjonen sin fra det den fant, uten å starte noe nytt.",
+      "wentOn": "Jeg nådde en grense for instansen og gikk videre av meg selv: {count} av {most}."
     },
     "composer": {
       "attach": "Legg ved filer",
@@ -14633,6 +14803,22 @@
       "stop": "Lopeta niiden lähettäminen",
       "send": "Lähetä niitä edelleen",
       "stopped": "Nämä viestit jäävät nyt sovellukseen. Voit perua tämän täällä: {place}.",
+      "limit": "{count, plural, one {Sama raja pysäytti {count} pyyntöäsi viimeisen 7 päivän aikana: {name}. Nostetaanko sitä?} other {Sama raja pysäytti {count} pyyntöäsi viimeisen 7 päivän aikana: {name}. Nostetaanko sitä?}}",
+      "limitAbout": "Nämä arvot on johdettu siitä, mitä nuo pyynnöt käyttivät, ja ne koskevat jokaista pyyntöä. Korkeampi raja antaa pyynnön käyttää enemmän, joten se voi maksaa enemmän; budjetit pysäyttävät sen silti.",
+      "fields": {
+        "turns": "Mallin kierrokset",
+        "actions": "Toiminnot",
+        "ktokens": "Tuhannet tokenit",
+        "minutes": "Työminuutit"
+      },
+      "change": "Arvosta {now} arvoon {then}",
+      "raise": "Käytä näitä arvoja",
+      "raiseGoOn": "Käytä näitä arvoja ja jatka",
+      "askAdmin": "Kysy ylläpitäjältä",
+      "other": "Valitse muut arvot",
+      "keep": "Pidä se ennallaan",
+      "raised": "Tallennettu jokaista pyyntöä varten. Muuttaaksesi sen: {place}.",
+      "asked": "Lähetetty ylläpitäjille. Sinulle ilmoitetaan, kun he vastaavat.",
       "kinds": {
         "task": {
           "reminder": "Muistutus",
@@ -14924,7 +15110,8 @@
       "conclude": "Anna minulle, mitä sinulla on",
       "hint": "Anna sille lisää: yhtä paljon uudelleen kuin instanssi sallii yhdelle pyynnölle. Anna minulle, mitä sinulla on: se kirjoittaa johtopäätöksensä löytämästään, aloittamatta mitään uutta.",
       "hintOwn": "Se jatkaa, kun nostat sille antamaasi. Anna minulle, mitä sinulla on: se kirjoittaa johtopäätöksensä löytämästään, aloittamatta mitään uutta.",
-      "hintCost": "Se jatkuu, kun poistat sen budjetin; aika rajoittaa sitä edelleen. Ylläpitäjä voi syöttää tämän mallin hinnan Hallinta, Mallit -osiossa, jotta budjetit huomioivat sen. Anna minulle mitä sinulla on: se kirjoittaa johtopäätöksensä löytämästään, aloittamatta mitään uutta."
+      "hintCost": "Se jatkuu, kun poistat sen budjetin; aika rajoittaa sitä edelleen. Ylläpitäjä voi syöttää tämän mallin hinnan Hallinta, Mallit -osiossa, jotta budjetit huomioivat sen. Anna minulle mitä sinulla on: se kirjoittaa johtopäätöksensä löytämästään, aloittamatta mitään uutta.",
+      "wentOn": "Saavutin instanssin rajan ja jatkoin itsekseni: {count} / {most}."
     },
     "composer": {
       "attach": "Liitä tiedostoja",
@@ -16063,6 +16250,22 @@
       "stop": "停止发送",
       "send": "继续发送",
       "stopped": "这些消息现在仅保留在应用内。如需撤销：{place}。",
+      "limit": "{count, plural, one {同一个限制在过去7天内阻止了您的{count}个请求：{name}。要提高它吗？} other {同一个限制在过去7天内阻止了您的{count}个请求：{name}。要提高它吗？}}",
+      "limitAbout": "这些值是根据那些请求的使用情况得出的，并适用于每个请求。更高的限制允许请求使用更多，因此可能花费更多；预算仍然会阻止它。",
+      "fields": {
+        "turns": "模型轮次",
+        "actions": "操作",
+        "ktokens": "千个令牌",
+        "minutes": "工作分钟"
+      },
+      "change": "从{now}到{then}",
+      "raise": "使用这些值",
+      "raiseGoOn": "使用这些值并继续",
+      "askAdmin": "向管理员请求",
+      "other": "选择其他值",
+      "keep": "保持原样",
+      "raised": "已为每个请求保存。要更改它：{place}。",
+      "asked": "已发送给管理员。当他们回复时，您会收到通知。",
       "kinds": {
         "task": {
           "reminder": "提醒",
@@ -16354,7 +16557,8 @@
       "conclude": "给我您已有的内容",
       "hint": "给予更多：在实例允许单个请求的范围内再次增加。给我您已有的内容：它会根据已有发现写出结论，而不开始任何新内容。",
       "hintOwn": "一旦您提高给予的内容，它就会继续。给我您已有的内容：它会根据已有发现写出结论，而不开始任何新内容。",
-      "hintCost": "一旦您移除其预算，它就会继续运行；但仍有时间限制。管理员可以在“管理”、“模型”中输入此模型的价格，以便预算能对其生效。把您已有的给我：它会根据已发现的内容写出结论，而不会启动任何新内容。"
+      "hintCost": "一旦您移除其预算，它就会继续运行；但仍有时间限制。管理员可以在“管理”、“模型”中输入此模型的价格，以便预算能对其生效。把您已有的给我：它会根据已发现的内容写出结论，而不会启动任何新内容。",
+      "wentOn": "我达到了实例的一个限制并自行继续：{count} / {most}。"
     },
     "composer": {
       "attach": "附加文件",
@@ -17493,6 +17697,22 @@
       "stop": "送信をやめる",
       "send": "送信を続ける",
       "stopped": "これらのメッセージは今後アプリ内にのみ表示されます。元に戻すには：{place}。",
+      "limit": "{count, plural, one {同じ制限が過去7日間に{count}件のリクエストを停止しました: {name}。引き上げますか？} other {同じ制限が過去7日間に{count}件のリクエストを停止しました: {name}。引き上げますか？}}",
+      "limitAbout": "これらの値は、それらのリクエストが使用したものから作成され、すべてのリクエストに適用されます。制限を高くするとリクエストがより多く使用できるため、コストが増加する可能性があります。予算は依然としてそれを停止します。",
+      "fields": {
+        "turns": "モデルのターン数",
+        "actions": "アクション数",
+        "ktokens": "トークン数（千単位）",
+        "minutes": "作業分数"
+      },
+      "change": "{now}から{then}へ",
+      "raise": "これらの値を使用します",
+      "raiseGoOn": "これらの値を使用して続行します",
+      "askAdmin": "管理者に問い合わせます",
+      "other": "他の値を選択します",
+      "keep": "現状のままにします",
+      "raised": "すべてのリクエストに保存されました。変更するには: {place}。",
+      "asked": "管理者に送信されました。回答があった場合に通知されます。",
       "kinds": {
         "task": {
           "reminder": "リマインダー",
@@ -17784,7 +18004,8 @@
       "conclude": "今あるものを教えて",
       "hint": "さらに与える：インスタンスが1つのリクエストに許可するのと同じだけ追加します。今あるものを教えて：見つけた内容から結論を書き、新しいことは始めません。",
       "hintOwn": "与えたものを増やすと続行します。今あるものを教えて：見つけた内容から結論を書き、新しいことは始めません。",
-      "hintCost": "予算を取り除けば続行します。時間制限は依然としてあります。管理者は管理、モデルでこのモデルの価格を入力できるため、予算がそれを考慮します。お持ちのものを提供してください：見つけたものから結論を書き出し、新しいことは何も開始しません。"
+      "hintCost": "予算を取り除けば続行します。時間制限は依然としてあります。管理者は管理、モデルでこのモデルの価格を入力できるため、予算がそれを考慮します。お持ちのものを提供してください：見つけたものから結論を書き出し、新しいことは何も開始しません。",
+      "wentOn": "インスタンスの制限に達したため、自分で続行しました: {count} / {most}"
     },
     "composer": {
       "attach": "ファイルを添付",
@@ -18923,6 +19144,22 @@
       "stop": "그만 보내기",
       "send": "계속 보내기",
       "stopped": "이제 이 메시지들은 앱에만 남습니다. 되돌리려면: {place}.",
+      "limit": "{count, plural, one {동일한 한도가 지난 7일 동안 요청 {count}개를 중단시켰습니다: {name}. 올리시겠습니까?} other {동일한 한도가 지난 7일 동안 요청 {count}개를 중단시켰습니다: {name}. 올리시겠습니까?}}",
+      "limitAbout": "이 값들은 해당 요청들이 사용한 내용을 바탕으로 만들어졌으며, 모든 요청에 적용됩니다. 한도가 높을수록 요청이 더 많이 사용할 수 있어 비용이 더 많이 들 수 있습니다. 예산은 여전히 이를 중단시킵니다.",
+      "fields": {
+        "turns": "모델 턴",
+        "actions": "작업",
+        "ktokens": "천 개의 토큰",
+        "minutes": "작업 시간(분)"
+      },
+      "change": "{now}에서 {then}으로",
+      "raise": "이 값 사용",
+      "raiseGoOn": "이 값 사용 및 계속 진행",
+      "askAdmin": "관리자에게 문의",
+      "other": "다른 값 선택",
+      "keep": "현재 상태 유지",
+      "raised": "모든 요청에 대해 저장되었습니다. 변경하려면: {place}.",
+      "asked": "관리자에게 전송되었습니다. 답변이 오면 알려드립니다.",
       "kinds": {
         "task": {
           "reminder": "미리 알림",
@@ -19214,7 +19451,8 @@
       "conclude": "찾은 내용을 알려주세요",
       "hint": "더 주기: 인스턴스가 한 요청에 허용하는 만큼 다시. 찾은 내용을 알려주세요: 새로 시작하지 않고 찾은 내용에서 결론을 작성합니다.",
       "hintOwn": "당신이 준 것을 늘리면 계속 진행됩니다. 찾은 내용을 알려주세요: 새로 시작하지 않고 찾은 내용에서 결론을 작성합니다.",
-      "hintCost": "예산을 제거하면 계속 진행됩니다. 시간 제한은 여전히 적용됩니다. 관리자가 관리, 모델에서 이 모델의 가격을 입력하면 예산이 적용됩니다. 가지고 있는 것을 주세요: 새로운 것을 시작하지 않고 찾은 내용을 바탕으로 결론을 작성합니다."
+      "hintCost": "예산을 제거하면 계속 진행됩니다. 시간 제한은 여전히 적용됩니다. 관리자가 관리, 모델에서 이 모델의 가격을 입력하면 예산이 적용됩니다. 가지고 있는 것을 주세요: 새로운 것을 시작하지 않고 찾은 내용을 바탕으로 결론을 작성합니다.",
+      "wentOn": "인스턴스의 한도에 도달하여 스스로 진행했습니다: {count}/{most}."
     },
     "composer": {
       "attach": "파일 첨부",
@@ -20353,6 +20591,22 @@
       "stop": "إيقاف إرسالها",
       "send": "الاستمرار في إرسالها",
       "stopped": "تبقى هذه الرسائل الآن في التطبيق. للتراجع: {place}.",
+      "limit": "{count, plural, zero {الحد نفسه أوقف طلباتك في آخر 7 أيام: {name}. هل ترفعه؟} one {الحد نفسه أوقف طلبًا واحدًا من طلباتك في آخر 7 أيام: {name}. هل ترفعه؟} two {الحد نفسه أوقف طلبين من طلباتك في آخر 7 أيام: {name}. هل ترفعه؟} few {الحد نفسه أوقف {count} من طلباتك في آخر 7 أيام: {name}. هل ترفعه؟} many {الحد نفسه أوقف {count} من طلباتك في آخر 7 أيام: {name}. هل ترفعه؟} other {الحد نفسه أوقف {count} من طلباتك في آخر 7 أيام: {name}. هل ترفعه؟}}",
+      "limitAbout": "هذه القيم مصنوعة مما استخدمتها تلك الطلبات، وتنطبق على كل طلب. حد أعلى يسمح للطلب باستخدام أكثر، لذا قد يكلف أكثر؛ الميزانيات لا تزال توقفه.",
+      "fields": {
+        "turns": "دورات النموذج",
+        "actions": "الإجراءات",
+        "ktokens": "آلاف الرموز",
+        "minutes": "دقائق العمل"
+      },
+      "change": "من {now} إلى {then}",
+      "raise": "استخدام هذه القيم",
+      "raiseGoOn": "استخدام هذه القيم والاستمرار",
+      "askAdmin": "سؤال مسؤول",
+      "other": "اختيار قيم أخرى",
+      "keep": "إبقاؤها كما هي",
+      "raised": "تم الحفظ لكل طلب. لتغييره: {place}.",
+      "asked": "أُرسل إلى المسؤولين. يتم إبلاغك عندما يجيبون.",
       "kinds": {
         "task": {
           "reminder": "تذكير",
@@ -20644,7 +20898,8 @@
       "conclude": "أعطني ما لديك",
       "hint": "أعطه المزيد: بقدر ما تسمح النسخة لطلب واحد. أعطني ما لديك: يكتب استنتاجه مما وجده، دون بدء شيء جديد.",
       "hintOwn": "يستمر بمجرد أن ترفع ما أعطيته. أعطني ما لديك: يكتب استنتاجه مما وجده، دون بدء شيء جديد.",
-      "hintCost": "يستمر بمجرد إزالة ميزانيته؛ لا يزال الوقت يحدده. يمكن للمسؤول إدخال سعر هذا النموذج في الإدارة، النماذج، بحيث تحسبه الميزانيات. أعطني ما لديك: يكتب استنتاجه مما وجد، دون بدء أي شيء جديد."
+      "hintCost": "يستمر بمجرد إزالة ميزانيته؛ لا يزال الوقت يحدده. يمكن للمسؤول إدخال سعر هذا النموذج في الإدارة، النماذج، بحيث تحسبه الميزانيات. أعطني ما لديك: يكتب استنتاجه مما وجد، دون بدء أي شيء جديد.",
+      "wentOn": "وصلت إلى حد من المثيل واستمررت بنفسي: {count} من {most}."
     },
     "composer": {
       "attach": "إرفاق ملفات",
@@ -21783,6 +22038,22 @@
       "stop": "उन्हें भेजना बंद करें",
       "send": "उन्हें भेजते रहें",
       "stopped": "ये संदेश अब ऐप में ही रहते हैं। इसे वापस लेने के लिए: {place}।",
+      "limit": "{count, plural, one {पिछले 7 दिनों में एक ही सीमा ने आपके {count} अनुरोध को रोका: {name}। इसे बढ़ाएँ?} other {पिछले 7 दिनों में एक ही सीमा ने आपके {count} अनुरोधों को रोका: {name}। इसे बढ़ाएँ?}}",
+      "limitAbout": "ये मान उन अनुरोधों के उपयोग के आधार पर बनाए गए हैं, और प्रत्येक अनुरोध पर लागू होते हैं। एक उच्च सीमा अनुरोध को अधिक उपयोग करने देती है, जिससे इसकी लागत अधिक हो सकती है; बजट अभी भी इसे रोकते हैं।",
+      "fields": {
+        "turns": "मॉडल टर्न",
+        "actions": "क्रियाएँ",
+        "ktokens": "हजारों टोकन",
+        "minutes": "काम के मिनट"
+      },
+      "change": "{now} से {then} तक",
+      "raise": "इन मानों का उपयोग करें",
+      "raiseGoOn": "इन मानों का उपयोग करें और आगे बढ़ें",
+      "askAdmin": "प्रशासक से पूछें",
+      "other": "अन्य मान चुनें",
+      "keep": "जैसा है वैसा रखें",
+      "raised": "प्रत्येक अनुरोध के लिए सहेजा गया। इसे बदलने के लिए: {place}।",
+      "asked": "प्रशासकों को भेजा गया। जब वे उत्तर देंगे तो आपको बताया जाएगा।",
       "kinds": {
         "task": {
           "reminder": "अनुस्मारक",
@@ -22074,7 +22345,8 @@
       "conclude": "जो आपके पास है वह दें",
       "hint": "इसे और दें: जितना इंस्टेंस एक अनुरोध की अनुमति देता है उतना ही फिर से। जो आपके पास है वह दें: यह जो पाया उससे अपना निष्कर्ष लिखता है, बिना कुछ नया शुरू किए।",
       "hintOwn": "एक बार जब आप इसे जो दिया उसे बढ़ा देते हैं तो यह जारी रहता है। जो आपके पास है वह दें: यह जो पाया उससे अपना निष्कर्ष लिखता है, बिना कुछ नया शुरू किए।",
-      "hintCost": "एक बार जब आप इसका बजट हटा देते हैं तो यह चलता रहता है; एक समय सीमा अभी भी इसे सीमित करती है। एक व्यवस्थापक इस मॉडल की कीमत प्रशासन, मॉडल में दर्ज कर सकता है, ताकि बजट इसे गिनें। जो आपके पास है वह मुझे दें: यह जो कुछ मिला है उससे अपना निष्कर्ष लिखता है, बिना कुछ नया शुरू किए।"
+      "hintCost": "एक बार जब आप इसका बजट हटा देते हैं तो यह चलता रहता है; एक समय सीमा अभी भी इसे सीमित करती है। एक व्यवस्थापक इस मॉडल की कीमत प्रशासन, मॉडल में दर्ज कर सकता है, ताकि बजट इसे गिनें। जो आपके पास है वह मुझे दें: यह जो कुछ मिला है उससे अपना निष्कर्ष लिखता है, बिना कुछ नया शुरू किए।",
+      "wentOn": "मैं इंस्टेंस की एक सीमा तक पहुंच गया और स्वयं चलता रहा: {most} में से {count}।"
     },
     "composer": {
       "attach": "फ़ाइलें संलग्न करें",
@@ -23213,6 +23485,22 @@
       "stop": "Göndərməyi dayandır",
       "send": "Göndərməyə davam et",
       "stopped": "Bu mesajlar indi tətbiqdə qalır. Geri qaytarmaq üçün: {place}.",
+      "limit": "{count, plural, one {Eyni limit son 7 gündə {count} sorğunuzu dayandırdı: {name}. Qaldıraq?} other {Eyni limit son 7 gündə {count} sorğunuzu dayandırdı: {name}. Qaldıraq?}}",
+      "limitAbout": "Bu dəyərlər həmin sorğuların istifadə etdiklərinə əsaslanır və hər sorğuya tətbiq olunur. Daha yüksək limit sorğunun daha çox istifadə etməsinə imkan verir, beləliklə daha baha başa gələ bilər; büdcələr hələ də onu dayandırır.",
+      "fields": {
+        "turns": "Model dönüşləri",
+        "actions": "Hərəkətlər",
+        "ktokens": "Minlərlə token",
+        "minutes": "İş dəqiqələri"
+      },
+      "change": "{now} -dən {then} -ə",
+      "raise": "Bu dəyərlərdən istifadə edin",
+      "raiseGoOn": "Bu dəyərlərdən istifadə edin və davam edin",
+      "askAdmin": "Administratora müraciət edin",
+      "other": "Başqa dəyərlər seçin",
+      "keep": "Olduğu kimi saxlayın",
+      "raised": "Hər sorğu üçün saxlanıldı. Dəyişdirmək üçün: {place}.",
+      "asked": "Administratorlara göndərildi. Cavab verdikdə sizə xəbər veriləcək.",
       "kinds": {
         "task": {
           "reminder": "Xatırlatma",
@@ -23504,7 +23792,8 @@
       "conclude": "Nəyin varsa ver",
       "hint": "Daha çox ver: instansiyanın bir sorğuya icazə verdiyi qədər. Nəyin varsa ver: tapdıqlarından nəticə çıxarır, yeni bir şeyə başlamadan.",
       "hintOwn": "Ona verdiyinizi artırdıqdan sonra davam edir. Nəyin varsa ver: tapdıqlarından nəticə çıxarır, yeni bir şeyə başlamadan.",
-      "hintCost": "Büdcəni götürdükdən sonra davam edir; vaxt hələ də onu məhdudlaşdırır. Administrator bu modelin qiymətini İdarəetmə, Modellər bölməsində daxil edə bilər ki, büdcələr onu nəzərə alsın. Mənə əlinizdə olanı verin: o, tapdıqlarından nəticə çıxarır, yeni bir şeyə başlamadan."
+      "hintCost": "Büdcəni götürdükdən sonra davam edir; vaxt hələ də onu məhdudlaşdırır. Administrator bu modelin qiymətini İdarəetmə, Modellər bölməsində daxil edə bilər ki, büdcələr onu nəzərə alsın. Mənə əlinizdə olanı verin: o, tapdıqlarından nəticə çıxarır, yeni bir şeyə başlamadan.",
+      "wentOn": "Nümunənin limitinə çatdım və özbaşına davam etdim: {count} / {most}."
     },
     "composer": {
       "attach": "Faylları əlavə et",
@@ -24643,6 +24932,22 @@
       "stop": "Դադարեցնել դրանց ուղարկումը",
       "send": "Շարունակել ուղարկել դրանք",
       "stopped": "Այս հաղորդագրություններն այժմ մնում են հավելվածում։ Հետարկելու համար՝ {place}։",
+      "limit": "{count, plural, one {Նույն սահմանը դադարեցրել է ձեր {count} հարցումը վերջին 7 օրում. {name}. Բարձրացնե՞լ այն:} other {Նույն սահմանը դադարեցրել է ձեր {count} հարցումները վերջին 7 օրում. {name}. Բարձրացնե՞լ այն:}}",
+      "limitAbout": "Այս արժեքները կազմված են այն հարցումների օգտագործածից, և կիրառվում են բոլոր հարցումների համար։ Ավելի բարձր սահմանը թույլ է տալիս հարցմանն ավելի շատ օգտագործել, այդպիսով այն կարող է ավելի շատ ծախսել; բյուջեները դեռ դադարեցնում են այն։",
+      "fields": {
+        "turns": "Մոդելի պտույտներ",
+        "actions": "Գործողություններ",
+        "ktokens": "Հազարավոր տոկեններ",
+        "minutes": "Աշխատանքի րոպեներ"
+      },
+      "change": "{now}-ից {then}-ը",
+      "raise": "Օգտագործել այս արժեքները",
+      "raiseGoOn": "Օգտագործել այս արժեքները և շարունակել",
+      "askAdmin": "Հարցնել ադմինիստրատորին",
+      "other": "Ընտրել այլ արժեքներ",
+      "keep": "Թողնել այնպես, ինչպես կա",
+      "raised": "Պահպանվել է բոլոր հարցումների համար։ Այն փոխելու համար. {place}։",
+      "asked": "Ուղարկվել է ադմինիստրատորներին։ Ձեզ կտեղեկացնեն, երբ նրանք պատասխանեն։",
       "kinds": {
         "task": {
           "reminder": "Հիշեցում",
@@ -24934,7 +25239,8 @@
       "conclude": "Տվեք ինձ այն, ինչ ունեք",
       "hint": "Տվեք ավելին՝ նորից նույնքան, որքան օրինակը թույլ է տալիս մեկ հարցման։ Տվեք ինձ այն, ինչ ունեք՝ այն գրում է իր եզրակացությունը գտածից՝ առանց նոր բան սկսելու։",
       "hintOwn": "Այն շարունակվում է, երբ դուք ավելացնեք տրվածը։ Տվեք ինձ այն, ինչ ունեք՝ այն գրում է իր եզրակացությունը գտածից՝ առանց նոր բան սկսելու։",
-      "hintCost": "Այն շարունակվում է, երբ դուք հանեք նրա բյուջեն. ժամանակը դեռ սահմանափակում է այն։ Ադմինիստրատորը կարող է մուտքագրել այս մոդելի գինը Վարչություն, Մոդելներ, որպեսզի բյուջեները հաշվեն այն։ Տվեք ինձ այն, ինչ ունեք. այն գրում է իր եզրակացությունը գտածից, առանց որևէ նոր բան սկսելու։"
+      "hintCost": "Այն շարունակվում է, երբ դուք հանեք նրա բյուջեն. ժամանակը դեռ սահմանափակում է այն։ Ադմինիստրատորը կարող է մուտքագրել այս մոդելի գինը Վարչություն, Մոդելներ, որպեսզի բյուջեները հաշվեն այն։ Տվեք ինձ այն, ինչ ունեք. այն գրում է իր եզրակացությունը գտածից, առանց որևէ նոր բան սկսելու։",
+      "wentOn": "Ես հասա դեպքի սահմանին և շարունակեցի ինքնուրույն. {count}-ը {most}-ից։"
     },
     "composer": {
       "attach": "Կցել ֆայլեր",
@@ -26073,6 +26379,22 @@
       "stop": "გაგზავნის შეწყვეტა",
       "send": "გაგზავნის გაგრძელება",
       "stopped": "ეს შეტყობინებები ახლა რჩება აპში. უკან დასაბრუნებლად: {place}.",
+      "limit": "{count, plural, one {იგივე ლიმიტმა შეაჩერა {count} თქვენი მოთხოვნა ბოლო 7 დღეში: {name}. გავზარდოთ?} other {იგივე ლიმიტმა შეაჩერა {count} თქვენი მოთხოვნა ბოლო 7 დღეში: {name}. გავზარდოთ?}}",
+      "limitAbout": "ეს მნიშვნელობები შედგენილია იმის მიხედვით, რაც ამ მოთხოვნებმა გამოიყენეს, და ვრცელდება ყველა მოთხოვნაზე. უფრო მაღალი ლიმიტი საშუალებას აძლევს მოთხოვნას მეტი გამოიყენოს, ამიტომ შეიძლება მეტი დაჯდეს; ბიუჯეტები მაინც აჩერებს მას.",
+      "fields": {
+        "turns": "მოდელის ნაბიჯები",
+        "actions": "მოქმედებები",
+        "ktokens": "ათასობით ტოკენი",
+        "minutes": "მუშაობის წუთები"
+      },
+      "change": "{now}-დან {then}-მდე",
+      "raise": "გამოიყენეთ ეს მნიშვნელობები",
+      "raiseGoOn": "გამოიყენეთ ეს მნიშვნელობები და გააგრძელეთ",
+      "askAdmin": "მიმართეთ ადმინისტრატორს",
+      "other": "აირჩიეთ სხვა მნიშვნელობები",
+      "keep": "დატოვეთ ისე, როგორც არის",
+      "raised": "შენახულია ყველა მოთხოვნისთვის. მის შესაცვლელად: {place}.",
+      "asked": "გაგზავნილია ადმინისტრატორებთან. როდესაც ისინი უპასუხებენ, შეგატყობინებთ.",
       "kinds": {
         "task": {
           "reminder": "შეხსენება",
@@ -26364,7 +26686,8 @@
       "conclude": "მომეცი, რაც გაქვს",
       "hint": "მიეცი მეტი: იმდენი, რამდენსაც ინსტანცია უშვებს ერთი მოთხოვნისთვის. მომეცი, რაც გაქვს: ის წერს თავის დასკვნას იმის მიხედვით, რაც იპოვა, ახლის დაწყების გარეშე.",
       "hintOwn": "ის გრძელდება, როგორც კი გაზრდი იმას, რაც მიეცი. მომეცი, რაც გაქვს: ის წერს თავის დასკვნას იმის მიხედვით, რაც იპოვა, ახლის დაწყების გარეშე.",
-      "hintCost": "ის გაგრძელდება, როგორც კი ბიუჯეტს მოხსნით; დრო მაინც ზღუდავს მას. ადმინისტრატორს შეუძლია შეიყვანოს ამ მოდელის ფასი ადმინისტრირება, მოდელები, რათა ბიუჯეტებმა გაითვალისწინონ იგი. მომეცით ის, რაც გაქვთ: ის წერს თავის დასკვნას ნაპოვნიდან, ახლის დაწყების გარეშე."
+      "hintCost": "ის გაგრძელდება, როგორც კი ბიუჯეტს მოხსნით; დრო მაინც ზღუდავს მას. ადმინისტრატორს შეუძლია შეიყვანოს ამ მოდელის ფასი ადმინისტრირება, მოდელები, რათა ბიუჯეტებმა გაითვალისწინონ იგი. მომეცით ის, რაც გაქვთ: ის წერს თავის დასკვნას ნაპოვნიდან, ახლის დაწყების გარეშე.",
+      "wentOn": "მივაღწიე ინსტანციის ლიმიტს და თავად გავაგრძელე: {count} {most}-დან."
     },
     "composer": {
       "attach": "ფაილების მიმაგრება",
@@ -27503,6 +27826,22 @@
       "stop": "Göndermeyi bırak",
       "send": "Göndermeye devam et",
       "stopped": "Bu mesajlar artık uygulamada kalıyor. Geri almak için: {place}.",
+      "limit": "{count, plural, one {Aynı sınır, son 7 günde {count} isteğinizi durdurdu: {name}. Yükseltilsin mi?} other {Aynı sınır, son 7 günde {count} isteğinizi durdurdu: {name}. Yükseltilsin mi?}}",
+      "limitAbout": "Bu değerler, bu isteklerin kullandıklarından yola çıkılarak oluşturulur ve her istek için geçerlidir. Daha yüksek bir sınır, bir isteğin daha fazla kullanmasına izin verir, bu nedenle maliyeti artabilir; bütçeler yine de onu durdurur.",
+      "fields": {
+        "turns": "Model dönüşleri",
+        "actions": "Eylemler",
+        "ktokens": "Binlerce token",
+        "minutes": "Çalışma dakikaları"
+      },
+      "change": "{now} değerinden {then} değerine",
+      "raise": "Bu değerleri kullan",
+      "raiseGoOn": "Bu değerleri kullan ve devam et",
+      "askAdmin": "Bir yöneticiye sor",
+      "other": "Başka değerler seç",
+      "keep": "Olduğu gibi bırak",
+      "raised": "Her istek için kaydedildi. Değiştirmek için: {place}.",
+      "asked": "Yöneticilere gönderildi. Yanıtladıklarında size bildirilir.",
       "kinds": {
         "task": {
           "reminder": "Hatırlatıcı",
@@ -27794,7 +28133,8 @@
       "conclude": "Sahip olduklarını ver",
       "hint": "Daha fazla ver: sistemin bir isteğe izin verdiği kadar bir kez daha. Sahip olduklarını ver: bulduklarından sonucunu yazar, yeni bir şey başlatmadan.",
       "hintOwn": "Verdiğini artırdığında devam eder. Sahip olduklarını ver: bulduklarından sonucunu yazar, yeni bir şey başlatmadan.",
-      "hintCost": "Bütçesini kaldırdığınızda devam eder; bir süre sınırı hala geçerlidir. Bir yönetici, bu modelin fiyatını Yönetim, Modeller bölümüne girerek bütçelerin bunu hesaba katmasını sağlayabilir. Elinizde olanı bana verin: yeni bir şey başlatmadan, bulduklarından sonucunu yazar."
+      "hintCost": "Bütçesini kaldırdığınızda devam eder; bir süre sınırı hala geçerlidir. Bir yönetici, bu modelin fiyatını Yönetim, Modeller bölümüne girerek bütçelerin bunu hesaba katmasını sağlayabilir. Elinizde olanı bana verin: yeni bir şey başlatmadan, bulduklarından sonucunu yazar.",
+      "wentOn": "Sistemin bir sınırına ulaştım ve kendi kendime devam ettim: {count} / {most}."
     },
     "composer": {
       "attach": "Dosya ekle",
@@ -28933,6 +29273,22 @@
       "stop": "Больше не отправлять",
       "send": "Продолжать отправлять",
       "stopped": "Теперь эти сообщения остаются в приложении. Чтобы отменить: {place}.",
+      "limit": "{count, plural, one {Один и тот же лимит остановил {count} ваш запрос за последние 7 дней: {name}. Повысить его?} few {Один и тот же лимит остановил {count} ваших запроса за последние 7 дней: {name}. Повысить его?} many {Один и тот же лимит остановил {count} ваших запросов за последние 7 дней: {name}. Повысить его?} other {Один и тот же лимит остановил {count} ваших запросов за последние 7 дней: {name}. Повысить его?}}",
+      "limitAbout": "Эти значения основаны на том, что использовали эти запросы, и применяются к каждому запросу. Более высокий лимит позволяет запросу использовать больше, поэтому он может стоить дороже; бюджеты по-прежнему его останавливают.",
+      "fields": {
+        "turns": "Обращения к модели",
+        "actions": "Действия",
+        "ktokens": "Тысячи токенов",
+        "minutes": "Минуты работы"
+      },
+      "change": "С {now} на {then}",
+      "raise": "Использовать эти значения",
+      "raiseGoOn": "Использовать эти значения и продолжить",
+      "askAdmin": "Обратиться к администратору",
+      "other": "Выбрать другие значения",
+      "keep": "Оставить как есть",
+      "raised": "Сохранено для каждого запроса. Чтобы изменить: {place}.",
+      "asked": "Отправлено администраторам. Вам сообщат, когда они ответят.",
       "kinds": {
         "task": {
           "reminder": "Напоминание",
@@ -29224,7 +29580,8 @@
       "conclude": "Дайте мне то, что есть",
       "hint": "Дать больше: столько же, сколько экземпляр позволяет одному запросу. Дайте мне то, что есть: он пишет своё заключение на основе найденного, не начиная ничего нового.",
       "hintOwn": "Он продолжит, как только вы увеличите то, что дали. Дайте мне то, что есть: он пишет своё заключение на основе найденного, не начиная ничего нового.",
-      "hintCost": "Он продолжается, как только вы уберете его бюджет; время все ещё ограничивает его. Администратор может ввести цену этой модели в разделе Администрирование, Модели, чтобы бюджеты учитывали её. Дайте мне то, что у вас есть: он пишет своё заключение на основе того, что нашёл, не начиная ничего нового."
+      "hintCost": "Он продолжается, как только вы уберете его бюджет; время все ещё ограничивает его. Администратор может ввести цену этой модели в разделе Администрирование, Модели, чтобы бюджеты учитывали её. Дайте мне то, что у вас есть: он пишет своё заключение на основе того, что нашёл, не начиная ничего нового.",
+      "wentOn": "Я достиг лимита экземпляра и продолжил самостоятельно: {count} из {most}."
     },
     "composer": {
       "attach": "Прикрепить файлы",
@@ -30363,6 +30720,22 @@
       "stop": "Більше не надсилати",
       "send": "Продовжувати надсилати",
       "stopped": "Ці повідомлення тепер залишаються в застосунку. Щоб скасувати: {place}.",
+      "limit": "{count, plural, one {Один і той самий ліміт зупинив {count} ваш запит за останні 7 днів: {name}. Підвищити його?} few {Один і той самий ліміт зупинив {count} ваші запити за останні 7 днів: {name}. Підвищити його?} many {Один і той самий ліміт зупинив {count} ваших запитів за останні 7 днів: {name}. Підвищити його?} other {Один і той самий ліміт зупинив {count} ваших запитів за останні 7 днів: {name}. Підвищити його?}}",
+      "limitAbout": "Ці значення сформовані на основі того, що використовували ці запити, і застосовуються до кожного запиту. Вищий ліміт дозволяє запиту використовувати більше, тому він може коштувати більше; бюджети все одно його зупинять.",
+      "fields": {
+        "turns": "Обертів моделі",
+        "actions": "Дії",
+        "ktokens": "Тисячі токенів",
+        "minutes": "Хвилини роботи"
+      },
+      "change": "Від {now} до {then}",
+      "raise": "Використати ці значення",
+      "raiseGoOn": "Використати ці значення і продовжити",
+      "askAdmin": "Звернутися до адміністратора",
+      "other": "Вибрати інші значення",
+      "keep": "Залишити як є",
+      "raised": "Збережено для кожного запиту. Щоб змінити: {place}.",
+      "asked": "Надіслано адміністраторам. Вам повідомлять, коли вони дадуть відповідь.",
       "kinds": {
         "task": {
           "reminder": "Нагадування",
@@ -30654,7 +31027,8 @@
       "conclude": "Дай мені те, що маєш",
       "hint": "Дати більше: стільки ж, скільки екземпляр дозволяє для одного запиту. Дай мені те, що маєш: він пише свій висновок з того, що знайшов, не починаючи нічого нового.",
       "hintOwn": "Він продовжує, щойно ви збільшите те, що дали. Дай мені те, що маєш: він пише свій висновок з того, що знайшов, не починаючи нічого нового.",
-      "hintCost": "Він продовжиться, коли ви знімете бюджет; час все ще обмежує його. Адміністратор може ввести ціну цієї моделі в Адміністрування, Моделі, щоб бюджети її враховували. Дайте мені те, що маєте: він напише висновок на основі знайденого, не починаючи нічого нового."
+      "hintCost": "Він продовжиться, коли ви знімете бюджет; час все ще обмежує його. Адміністратор може ввести ціну цієї моделі в Адміністрування, Моделі, щоб бюджети її враховували. Дайте мені те, що маєте: він напише висновок на основі знайденого, не починаючи нічого нового.",
+      "wentOn": "Я досяг ліміту екземпляра і продовжив самостійно: {count} з {most}."
     },
     "composer": {
       "attach": "Прикріпити файли",

@@ -121,7 +121,17 @@ async fn instance(sandbox: &str) -> Instance {
 
 /// A request, and what the assistant proposes in it.
 async fn proposed(i: &Instance, id: &str, values: Value) -> Uuid {
-    let run: Uuid = sqlx::query_scalar(
+    let run = request(i).await;
+    let thing = Thing::named(id).unwrap();
+    let wanted = thing.check(values.as_object().unwrap()).unwrap();
+    proposals::propose(&i.db, i.scope, run, thing, &wanted, "To send the film", false)
+        .await
+        .unwrap()
+        .unwrap()
+}
+
+async fn request(i: &Instance) -> Uuid {
+    sqlx::query_scalar(
         "WITH a AS (SELECT id, workspace_id FROM agents WHERE owner_user_id = $1 LIMIT 1),
               c AS (INSERT INTO conversations (id, tenant_id, workspace_id, user_id, agent_id)
                     SELECT gen_random_uuid(), $2, a.workspace_id, $1, a.id FROM a RETURNING id, workspace_id, agent_id)
@@ -132,13 +142,25 @@ async fn proposed(i: &Instance, id: &str, values: Value) -> Uuid {
     .bind(i.scope.tenant_id)
     .fetch_one(i.db.system())
     .await
-    .unwrap();
-    let thing = Thing::named(id).unwrap();
-    let wanted = thing.check(values.as_object().unwrap()).unwrap();
-    proposals::propose(&i.db, i.scope, run, thing, &wanted, "To send the film", false)
+    .unwrap()
+}
+
+/// Requests that a limit of the instance stopped, after as many steps as this.
+async fn stopped(i: &Instance, how_many: usize, steps: i32) {
+    for _ in 0..how_many {
+        let run = request(i).await;
+        sqlx::query(
+            "WITH r AS (UPDATE runs SET limits_met = '{max_steps}', status = 'succeeded' WHERE id = $1
+                        RETURNING id, tenant_id)
+             INSERT INTO run_turns (run_id, seq, tenant_id, message)
+             SELECT r.id, n, r.tenant_id, '{\"role\": \"assistant\", \"parts\": []}' FROM r, generate_series(1, $2) n",
+        )
+        .bind(run)
+        .bind(steps)
+        .execute(i.db.system())
         .await
-        .unwrap()
-        .unwrap()
+        .unwrap();
+    }
 }
 
 impl Instance {
@@ -297,4 +319,71 @@ async fn someone_whose_role_does_not_cover_it_asks_and_never_accepts() {
     assert_eq!(i.setting("max_upload").await, "1024");
     let (_, v) = i.ask("GET", "/notifications/count", Value::Null).await;
     assert_eq!(v["pending_proposals"], 0);
+}
+
+#[tokio::test]
+async fn better_limits_are_saved_or_asked_for() {
+    let sandbox = stand_in(ImageState::Ready).await;
+    let i = instance(&sandbox.url).await;
+    let role = |r: &'static str| bragnan_db::testing::give_role(&i.db, i.scope.user_id, r);
+    let limits = async || {
+        let (s, v) = i.ask("GET", "/habits", Value::Null).await;
+        assert_eq!(s, StatusCode::OK, "{v}");
+        v["proposals"].clone()
+    };
+    let answer = async |key: &str, accept: bool, values: Value| {
+        let body = json!({ "kind": "limit", "key": key, "accept": accept, "values": values });
+        i.ask("POST", "/habits/proposals", body).await.0
+    };
+
+    // A member asks: nothing changes, and those who may change it have it to answer.
+    role("member").await;
+    stopped(&i, 3, 24).await;
+    let v = limits().await;
+    assert_eq!(
+        (
+            &v[0]["kind"],
+            &v[0]["limit"]["asks"],
+            &v[0]["limit"]["changes"][0]["then"]
+        ),
+        (&json!("limit"), &json!(true), &json!(30)),
+        "{v}"
+    );
+    let first = "request_limits.turns:12";
+    assert_eq!(
+        answer("request_limits.turns:9", true, json!({})).await,
+        StatusCode::NOT_FOUND
+    );
+    for wrong in [json!({ "turns": 5000 }), json!({ "helpers": 3 })] {
+        assert_eq!(answer(first, true, wrong).await, StatusCode::UNPROCESSABLE_ENTITY);
+    }
+    assert_eq!(
+        answer(first, true, json!({ "turns": 25 })).await,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(limits().await, json!([]), "it is asked once");
+    role("owner").await;
+    assert_eq!(i.setting("request_limits").await, "12");
+    let (_, asked) = i.ask("GET", "/proposals", Value::Null).await;
+    assert_eq!(
+        (&asked[0]["target"], &asked[0]["wanted"]["turns"]),
+        (&json!("request_limits"), &json!("25"))
+    );
+    assert!(asked[0]["note"].as_str().unwrap().contains('3'), "{asked}");
+    let id = Uuid::parse_str(asked[0]["id"].as_str().unwrap()).unwrap();
+    assert_eq!(i.answer(id, "accept", json!({})).await.0, StatusCode::OK);
+    assert_eq!(i.setting("request_limits").await, "25");
+}
+
+#[tokio::test]
+async fn who_sets_the_limits_accepts_better_ones_at_once() {
+    let sandbox = stand_in(ImageState::Ready).await;
+    let i = instance(&sandbox.url).await;
+    stopped(&i, 3, 24).await;
+    let (_, v) = i.ask("GET", "/habits", Value::Null).await;
+    assert_eq!(v["proposals"][0]["limit"]["asks"], false);
+    let yes = json!({ "kind": "limit", "key": "request_limits.turns:12", "accept": true });
+    let (s, _) = i.ask("POST", "/habits/proposals", yes).await;
+    assert_eq!(s, StatusCode::NO_CONTENT);
+    assert_eq!(i.setting("request_limits").await, "30");
 }

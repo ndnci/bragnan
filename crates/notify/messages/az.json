@@ -75,6 +75,7 @@
   "feature_request_title": "{name} bir xüsusiyyət istəyir: {feature}",
   "setting_request_title": "{name} bir tənzimləmə tələb edir: {setting}",
   "setting_request_body": "Qəbul etmək və ya rədd etmək üçün bu mesajı açın.",
+  "limit_ask_note": "Eyni limit son 7 gündə {count} sorğumu dayandırdı. İstifadə etdiklərinə görə hesablanmış bu dəyərləri xahiş edirəm.",
   "setting_on_title": "Qəbul edildi: {setting}",
   "setting_on_body": "Administrator bu tənzimləməni dəyişdi. Davam etmək üçün sorğunuzu açın.",
   "part_on_title": "Quraşdırılır: {setting}",

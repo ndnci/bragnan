@@ -66,6 +66,8 @@ pub struct RequestLimits {
     pub research: RunLimits,
     /// Whether the assistant may turn deep research on by itself.
     pub research_by_agent: bool,
+    /// The most times a person may let one request go on by itself at these limits; 0: never (ADR-0223).
+    pub go_on_alone: u16,
 }
 
 impl Default for RequestLimits {
@@ -93,6 +95,7 @@ impl RequestLimits {
             minutes: Some(120),
         },
         research_by_agent: true,
+        go_on_alone: 10,
     };
 
     /// The most helpers that may work side by side in a deep research, whatever the server.
@@ -106,6 +109,9 @@ impl RequestLimits {
         let by_cores = u32::try_from(cores.saturating_mul(2)).unwrap_or(u32::MAX);
         by_memory.min(by_cores).clamp(2, 16)
     }
+
+    /// How many times a request may go on by itself.
+    pub const GO_ON_TIMES: [u16; 5] = [1, 2, 3, 5, 10];
 
     /// The limits of a request: those of a deep research when `research`.
     pub fn of(&self, research: bool) -> RunLimits {
@@ -157,6 +163,18 @@ impl RequestLimits {
                         reason: "must be on or off".into(),
                     });
                 }
+            },
+            go_on_alone: match get("BRAGNAN_GO_ON_ALONE").as_deref().map(str::trim) {
+                None | Some("") => d.go_on_alone,
+                Some("off") => 0,
+                Some(times) => times
+                    .parse()
+                    .ok()
+                    .filter(|n| Self::GO_ON_TIMES.contains(n))
+                    .ok_or_else(|| ConfigError::Invalid {
+                        key: "BRAGNAN_GO_ON_ALONE",
+                        reason: "must be off, 1, 2, 3, 5 or 10".into(),
+                    })?,
             },
         })
     }

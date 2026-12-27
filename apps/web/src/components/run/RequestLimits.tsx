@@ -7,21 +7,32 @@ import {
   IconFlag,
   IconMessageCircle,
   IconPlayerPlay,
+  IconRepeat,
   IconSettings,
   IconTelescope,
 } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
-import { useBudgets, useConcludeRun, useRunLimits, useSetRunLimits, type LimitsChange } from "@/lib/api";
+import {
+  useBudgets,
+  useConcludeRun,
+  useHabits,
+  useMe,
+  useRunLimits,
+  useSetRunLimits,
+  type LimitsChange,
+} from "@/lib/api";
 import { useCan } from "@/lib/access";
 import { formatMoney, MICROS, toMicros } from "@bragnan/client/money";
 import { DURATIONS, formatMinutes } from "@bragnan/client/requestLimits";
 import { longLabel } from "@/lib/longLabel";
 import { ownLimit } from "@/lib/requestLimits";
 import { isTerminal, LIMIT_REASONS, type RunView } from "@/lib/runStream";
-import { openRequestLimits } from "@/lib/showCard";
+import { useGoOnAlone } from "@/lib/preferences";
+import { openGoOnAlone, openRequestLimits } from "@/lib/showCard";
 import { DisabledReason } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
+import { LimitProposal } from "../LimitProposal";
 import { useNotify } from "../panels/ui";
 import { Select } from "../Select";
 
@@ -117,7 +128,8 @@ export function seeAtLimit(runId: string) {
 
 /**
  * A request that waits at a limit with what it found (ADR-0098): which limit, and the three ways
- * on: more of the instance's limits, a new budget or time, or its conclusion now.
+ * on: more of the instance's limits, a new budget or time, or its conclusion now. When that limit keeps
+ * stopping them, a better one is proposed here too (ADR-0223).
  */
 export function AtLimit({ runId, view }: { runId: string; view: RunView }) {
   const t = useTranslations("run.atLimit");
@@ -128,9 +140,13 @@ export function AtLimit({ runId, view }: { runId: string; view: RunView }) {
   /** Whether they set the limits of every request. */
   const sets = useCan("models");
   const [editing, setEditing] = useState(false);
+  const [alone] = useGoOnAlone();
+  const most = useMe().data?.go_on_alone_most ?? 0;
   const { stopped, limits } = view;
+  const waits = view.phase === "paused" && stopped?.limit === true;
+  const better = useHabits(waits).data?.proposals.find((p) => p.limit && p.limit.reason === stopped?.reason);
   const reason = LIMIT_REASONS.find((r) => r === stopped?.reason);
-  if (view.phase !== "paused" || !stopped?.limit || !reason) return null;
+  if (!waits || !reason) return null;
   const own = ownLimit(stopped, limits);
   const set = (c: LimitsChange, done?: () => void) =>
     change.mutate({ id: runId, change: c }, { onSuccess: done, onError: notify.error });
@@ -194,11 +210,28 @@ export function AtLimit({ runId, view }: { runId: string; view: RunView }) {
             {t("setting")}
           </Button>
         )}
+        {!own && alone === 0 && most > 0 && (
+          <Button
+            size="compact-sm"
+            radius="xl"
+            variant="subtle"
+            styles={longLabel}
+            leftSection={<IconRepeat size={14} aria-hidden="true" />}
+            onClick={openGoOnAlone}
+          >
+            {t("alone")}
+          </Button>
+        )}
       </div>
       <p className="m-0 text-[11px] text-muted">
         {t(reason === "cost_unknown" ? "hintCost" : own ? "hintOwn" : "hint")}
         {!own && !sets && ` ${t("hintAdmin", { tab: tt("providers") })}`}
       </p>
+      {!own && better && (
+        <div className="border-t border-line pt-3">
+          <LimitProposal proposal={better} onRaised={() => set({ more: true })} />
+        </div>
+      )}
       <FormModal opened={editing} onClose={() => setEditing(false)} title={t("change")} size="md">
         <RequestLimitsForm
           initial={{ budgetMicros: limits?.budgetMicros ?? null, minutes: limits?.minutes ?? null }}
@@ -210,6 +243,19 @@ export function AtLimit({ runId, view }: { runId: string; view: RunView }) {
         />
       </FormModal>
     </div>
+  );
+}
+
+/** While it works past a limit by itself: that it did, and how often it still may (ADR-0223). */
+export function WentOn({ view }: { view: RunView }) {
+  const t = useTranslations("run.atLimit");
+  const { limits, phase } = view;
+  if (!limits?.wentOn || !limits.wentOnMost || isTerminal(phase) || phase === "paused") return null;
+  return (
+    <p className="m-0 flex w-full items-start gap-2 text-xs text-muted" data-testid="run-went-on">
+      <IconRepeat size={14} className="mt-px shrink-0" aria-hidden="true" />
+      <span>{t("wentOn", { count: limits.wentOn, most: limits.wentOnMost })}</span>
+    </p>
   );
 }
 
@@ -303,7 +349,10 @@ export function LimitsSection({ runId, view }: { runId: string; view: RunView })
             </span>
           </li>
         )}
-        {r.rounds > 0 && <li className="ms-6 text-xs text-muted">{t("rounds", { count: r.rounds })}</li>}
+        {r.rounds > r.went_on && (
+          <li className="ms-6 text-xs text-muted">{t("rounds", { count: r.rounds - r.went_on })}</li>
+        )}
+        {r.went_on > 0 && <li className="ms-6 text-xs text-muted">{t("wentOn", { count: r.went_on })}</li>}
       </ul>
       {!helper && (
         <div className="flex flex-wrap gap-2">

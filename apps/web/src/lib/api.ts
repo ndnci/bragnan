@@ -4769,13 +4769,19 @@ export function useForgetHabits() {
   });
 }
 
+/** `values`: for a limit, other ones than those proposed, by field. */
+type HabitAnswer = Pick<HabitProposal, "kind" | "key"> & {
+  accept: boolean;
+  values?: Record<string, number>;
+};
+
 /** Yes or no to a proposal: no is for good. */
 export function useAnswerProposal() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: ({ kind, key, accept }: Pick<HabitProposal, "kind" | "key"> & { accept: boolean }) =>
-      unwrap(api.POST("/api/v1/habits/proposals", { body: { kind, key, accept } })),
-    // What it changed shows in Permissions or in Notifications.
+    mutationFn: ({ kind, key, accept, values }: HabitAnswer) =>
+      unwrap(api.POST("/api/v1/habits/proposals", { body: { kind, key, accept, values } })),
+    // What it changed shows in Permissions, in Notifications or in Shared models.
     onSettled: () => qc.invalidateQueries(),
   });
 }

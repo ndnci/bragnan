@@ -13,6 +13,8 @@ describe("ownLimit", () => {
     research: null,
     reason: null,
     rounds: 0,
+    wentOn: 0,
+    wentOnMost: 0,
   });
 
   it("is the person's when it is the budget or the time they gave", () => {
