@@ -44,6 +44,7 @@ const TIMERS: Record<string, string> = {
   "mobile/src/ui/composer/VoicePill.tsx": "a clock, and the sound of the voice",
   "mobile/src/ui/wake/WakeSetup.tsx": "a countdown",
   "mobile/src/voice.ts": "listens to the microphone",
+  "desktop/src/dictate.ts": "a clock",
   "extension/src/lib/hands.ts": "keeps the extension awake, and asks the server nothing",
 };
 
