@@ -1795,16 +1795,15 @@ test("creating: the model that draws, an image after approval, and a video to pl
   expect((await part.body()).length).toBe(10);
   await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
 
-  // Both are ordinary files of the person; the next tests start from none.
-  const { files } = (await (await page.request.get("/api/v1/files")).json()) as {
-    files: { id: string; name: string }[];
-  };
+  // Both are ordinary files of the person, with what Bragnan makes; the next tests start from none.
+  const read = async (path: string) => (await page.request.get(`/api/v1/${path}`)).json();
+  const { made } = (await read("files/places")) as { made: { id: string; name: string } };
+  expect(made.name).toBe("Made by Bragnan");
+  const { files } = (await read(`files?folder_id=${made.id}`)) as { files: { name: string }[] };
   expect(files.map((f) => f.name).sort()).toEqual(["Fox.png", "Waves.mp4"]);
   const headers = { "x-csrf-token": await csrfToken() };
-  for (const { id } of files) {
-    expect((await page.request.delete(`/api/v1/files/${id}`, { headers })).ok()).toBe(true);
-    expect((await page.request.delete(`/api/v1/files/${id}/forever`, { headers })).status()).toBe(204);
-  }
+  expect((await page.request.delete(`/api/v1/folders/${made.id}`, { headers })).ok()).toBe(true);
+  expect((await page.request.post("/api/v1/files/trash/empty", { headers })).ok()).toBe(true);
 });
 
 /** Opens My Bragnan or Administration from the menu of the avatar. */
