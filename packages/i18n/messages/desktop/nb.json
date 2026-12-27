@@ -41,6 +41,12 @@
     "shortcutOff": "Ingen",
     "shortcutTaken": "Et annet program bruker allerede disse tastene. Velg andre.",
     "shortcutMissing": "Systemet ditt lar ikke programmer ha en hurtigtast. I systemets egne innstillinger kan du gi Bragnan en.",
+    "dictation": "Snarvei for å diktere i ethvert program",
+    "dictationHelp": "Hold tastene og snakk, eller trykk dem én gang for å starte og én gang for å avslutte. Det du sier, skrives der markøren din er. Taletjenesten som er valgt i Min Bragnan, Stemme, skriver det.",
+    "dictationCopies": "Hold tastene og snakk, eller trykk dem én gang for å starte og én gang for å avslutte. Dette systemet lar ikke en app skrive i en annen: det du sier vises, med en knapp for å kopiere det. Taletjenesten som er valgt i Min Bragnan, Stemme, skriver det.",
+    "ask": "Snarvei for å spørre om det som er valgt",
+    "askHelp": "Velg en tekst i ethvert program, trykk deretter på tastene: din Bragnan åpnes med den i meldingsboksen. Ingenting sendes før du trykker Send.",
+    "askMissing": "Dette systemet lar ikke en app lese det som er valgt i en annen. Kopier teksten, og lim den inn i meldingsboksen.",
     "version": "Versjon {version}",
     "newer": "Versjon {version} av denne appen er klar.",
     "updateNow": "Oppdater nå",
@@ -247,5 +253,26 @@
     "using": "Bragnan bruker musen og tastaturet ditt",
     "keys": "{host} · {keys} stopper den også",
     "stop": "Stopp"
+  },
+  "dictation": {
+    "opens": "Åpner mikrofonen…",
+    "listens": "Snakk nå",
+    "writes": "Skriver det du sa…",
+    "to": "Skrevet av {host}",
+    "done": "Skriv det",
+    "cancel": "Avbryt",
+    "close": "Lukk",
+    "copy": "Kopier",
+    "copied": "Kopiert. Lim det inn der du vil ha det.",
+    "words": "Det du sa",
+    "settings": "Velg en taletjeneste",
+    "troubles": {
+      "denied": "Systemet ditt lar ikke Bragnan bruke mikrofonen. Tillat det i innstillingene, og prøv igjen.",
+      "no_microphone": "Mikrofonen kunne ikke åpnes. Et annet program bruker den kanskje.",
+      "nothing": "Ingenting ble hørt.",
+      "no_voice": "Taletjenesteinnstillingene dine overlater diktering til en nettleser. Velg en tjeneste som skriver det du sier.",
+      "refused": "Din Bragnan godtok ikke opptaket. Prøv igjen.",
+      "unreachable": "Din Bragnan svarer ikke. Sjekk tilkoblingen din, og prøv igjen."
+    }
   }
 }

@@ -160,6 +160,7 @@ const LINES: &[(On, &str, Needs)] = &[
     (Write, "/goals", One(C::Ask)),
     (Write, "/voice/interpret", One(C::Ask)),
     (Write, "/voice/speak", One(C::Ask)),
+    (Write, "/voice/talks", One(C::Ask)),
     (Write, "/voice/transcribe", One(C::Ask)),
     (Write, "/mcp/servers/{id}/accept", One(C::Connect)),
     // Disconnecting is always possible.

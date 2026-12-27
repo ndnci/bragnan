@@ -1,0 +1,123 @@
+/* A talk in real time (ADR-0203): who speaks, then what was said. */
+.talk {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  gap: 16px;
+}
+/* What was said takes the room that is left, and scrolls there. */
+.talk > :not(.talk-lines) {
+  flex-shrink: 0;
+}
+.talk-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0 4px;
+}
+.talk-orb {
+  --level: 0;
+  position: relative;
+  width: 132px;
+  height: 132px;
+  /* The room of its rings when the voice is loud. */
+  margin: 18px 0 14px;
+}
+.talk-orb > span {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 34% 30%,
+    color-mix(in srgb, var(--accent) 45%, white),
+    var(--accent) 62%,
+    color-mix(in srgb, var(--accent) 72%, black)
+  );
+  transition: transform 140ms ease-out;
+}
+/* Two rings around it, as far as the voice is loud. */
+.talk-orb > span:nth-child(1),
+.talk-orb > span:nth-child(2) {
+  background: var(--accent);
+  opacity: 0.12;
+}
+.talk-orb > span:nth-child(1) {
+  transform: scale(calc(1 + var(--level) * 0.4));
+}
+.talk-orb > span:nth-child(2) {
+  transform: scale(calc(1 + var(--level) * 0.2));
+}
+.talk-orb > span:nth-child(3) {
+  inset: 14px;
+}
+.talk-orb[data-state="idle"] > span:nth-child(3),
+.talk-orb[data-muted] > span:nth-child(3) {
+  filter: saturate(0.5);
+  opacity: 0.7;
+}
+.talk-orb[data-state="speaking"] > span:nth-child(1) {
+  animation: talk-speaks 1.1s ease-in-out infinite alternate;
+}
+.talk-orb[data-state="speaking"] > span:nth-child(2) {
+  animation: talk-speaks 0.8s ease-in-out infinite alternate-reverse;
+}
+@keyframes talk-speaks {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.3);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .talk-orb > span {
+    animation: none !important;
+    transition: none;
+  }
+}
+.talk-lines {
+  display: flex;
+  min-height: 180px;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  padding: 14px;
+}
+.talk-line {
+  max-width: 86%;
+  align-self: flex-start;
+  margin: 0;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  padding: 8px 12px;
+  font-size: 15px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.talk-line[data-own] {
+  align-self: flex-end;
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+.talk-request {
+  display: flex;
+  width: min(86%, 440px);
+  flex-direction: column;
+  align-self: flex-start;
+  gap: 4px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 10px 12px;
+}
+.talk-shown {
+  display: block;
+  max-width: 100%;
+  max-height: min(30dvh, 260px);
+  border: 2px solid var(--accent);
+  border-radius: 14px;
+  background: #000;
+}

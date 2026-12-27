@@ -24,11 +24,21 @@ export type Look = {
   trouble: string | null;
   /** The address of the instance that closed the session, to connect it again. */
   closed: string | null;
-  options: { notifications: boolean; keep: boolean; shortcut: string | null };
+  options: {
+    notifications: boolean;
+    keep: boolean;
+    shortcut: string | null;
+    dictation: string | null;
+    ask: string | null;
+  };
   autostart: boolean;
-  shortcuts: string[];
-  shortcut: "works" | "system" | "taken" | "missing" | "off";
+  /** To talk, to dictate, and to ask about what is selected (ADR-0206). */
+  keys: [Keys, Keys, Keys];
+  /** This system lets the app type in another program, and read what is selected there. */
+  types: boolean;
 };
+
+export type Keys = { all: string[]; state: "works" | "system" | "taken" | "missing" | "off" };
 
 /** What the page asks about: an error of one question is not left under the next. */
 export const about = ({ offered, waiting }: Pick<Look, "offered" | "waiting">): string =>
@@ -53,8 +63,8 @@ export function keysOf(shortcut: string, mac: boolean): string {
     .join(mac ? " " : " + ");
 }
 
-/** What the state of the shortcut asks to be said, if anything. */
-export function shortcutNote(state: Look["shortcut"]): string {
+/** What the state of a shortcut asks to be said, or what it is for. */
+export function shortcutNote(state: Keys["state"], help = "options.shortcutHelp"): string {
   switch (state) {
     case "system":
       return "options.shortcutSystem";
@@ -63,6 +73,6 @@ export function shortcutNote(state: Look["shortcut"]): string {
     case "missing":
       return "options.shortcutMissing";
     default:
-      return "options.shortcutHelp";
+      return help;
   }
 }

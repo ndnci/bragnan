@@ -41,6 +41,12 @@
     "shortcutOff": "Ei mitään",
     "shortcutTaken": "Toinen ohjelma käyttää jo näitä näppäimiä. Valitse toiset.",
     "shortcutMissing": "Järjestelmäsi ei anna ohjelmille pikanäppäintä. Voit antaa Bragnanille sellaisen järjestelmän omissa asetuksissa.",
+    "dictation": "Pikanäppäin saneluun missä tahansa ohjelmassa",
+    "dictationHelp": "Pidä näppäimiä painettuna ja puhu, tai paina niitä kerran aloittaaksesi ja kerran lopettaaksesi. Sanomasi kirjoitetaan siihen, missä kohdistin on. Äänipalvelu, joka on valittu kohdassa Oma Bragnan, Ääni, kirjoittaa sen.",
+    "dictationCopies": "Pidä näppäimiä painettuna ja puhu, tai paina niitä kerran aloittaaksesi ja kerran lopettaaksesi. Tämä järjestelmä ei salli sovelluksen kirjoittaa toiseen: sanomasi näytetään, ja siinä on kopiointipainike. Äänipalvelu, joka on valittu kohdassa Oma Bragnan, Ääni, kirjoittaa sen.",
+    "ask": "Pikanäppäin kysyäksesi valitusta",
+    "askHelp": "Valitse teksti missä tahansa ohjelmassa, paina sitten näppäimiä: Bragnanisi avautuu, ja valittu teksti on viestikentässä. Mitään ei lähetetä ennen kuin painat Lähetä.",
+    "askMissing": "Tämä järjestelmä ei salli sovelluksen lukea toisessa sovelluksessa valittua. Kopioi teksti ja liitä se viestikenttään.",
     "version": "Versio {version}",
     "newer": "Tämän sovelluksen versio {version} on julkaistu.",
     "updateNow": "Päivitä nyt",
@@ -247,5 +253,26 @@
     "using": "Bragnan käyttää hiirtäsi ja näppäimistöäsi",
     "keys": "{host} · {keys} pysäyttää sen myös",
     "stop": "Pysäytä"
+  },
+  "dictation": {
+    "opens": "Avataan mikrofonia…",
+    "listens": "Puhu nyt",
+    "writes": "Kirjoitetaan sanomaasi…",
+    "to": "Kirjoittanut {host}",
+    "done": "Kirjoita se",
+    "cancel": "Peruuta",
+    "close": "Sulje",
+    "copy": "Kopioi",
+    "copied": "Kopioitu. Liitä se haluamaasi paikkaan.",
+    "words": "Sanomasi",
+    "settings": "Valitse äänipalvelu",
+    "troubles": {
+      "denied": "Järjestelmäsi ei salli Bragnanin käyttää mikrofonia. Salli se sen asetuksissa ja yritä uudelleen.",
+      "no_microphone": "Mikrofonia ei voitu avata. Toinen ohjelma saattaa käyttää sitä.",
+      "nothing": "Mitään ei kuultu.",
+      "no_voice": "Ääniasetuksesi jättävät sanelun selaimelle. Valitse palvelu, joka kirjoittaa sanomasi.",
+      "refused": "Bragnanisi ei hyväksynyt tallennusta. Yritä uudelleen.",
+      "unreachable": "Bragnanisi ei vastaa. Tarkista yhteytesi ja yritä uudelleen."
+    }
   }
 }

@@ -54,15 +54,18 @@ describe("where the app is", () => {
     expect(route()).toEqual({ panel: null, request: ID });
   });
 
-  it("closes the interpreter on what was under it", () => {
+  it.each([
+    ["the interpreter", "setInterpreterOpen", { panel: null, interpreter: true }],
+    ["a talk", "setTalkOpen", { panel: null, talk: true }],
+  ] as const)("closes %s on what was under it", (_, open, over) => {
     const ui = useUi.getState();
-    ui.setInterpreterOpen(true);
-    expect(route()).toEqual({ panel: null, interpreter: true });
-    ui.setInterpreterOpen(false);
+    ui[open](true);
+    expect(route()).toEqual(over);
+    ui[open](false);
     expect(route()).toEqual({ panel: null });
     ui.openRequest({ id: ID, question: "Q", conversationId: ID });
-    ui.setInterpreterOpen(true);
-    ui.setInterpreterOpen(false);
+    ui[open](true);
+    ui[open](false);
     expect(route()).toEqual({ panel: null, request: ID });
   });
 

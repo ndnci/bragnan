@@ -37,12 +37,14 @@ const TIMERS: Record<string, string> = {
   "web/src/components/universe/UniverseCanvas.tsx": "a drawing that settles",
   "web/src/components/composer/VoicePill.tsx": "a clock",
   "web/src/lib/recorder.ts": "listens to the microphone",
+  "web/src/lib/sight.ts": "looks at the camera or the screen being shown",
   "mobile/src/ui/Blocked.tsx": "a clock",
   "mobile/src/ui/Guide.tsx": "looks for a place on the screen",
   "mobile/src/ui/answer/Scene.tsx": "a drawing that moves",
   "mobile/src/ui/composer/VoicePill.tsx": "a clock, and the sound of the voice",
   "mobile/src/ui/wake/WakeSetup.tsx": "a countdown",
   "mobile/src/voice.ts": "listens to the microphone",
+  "desktop/src/dictate.ts": "a clock",
   "extension/src/lib/hands.ts": "keeps the extension awake, and asks the server nothing",
 };
 

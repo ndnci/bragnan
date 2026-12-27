@@ -201,6 +201,7 @@ const OPEN: &[&str] = &[
     "POST /auth/passkey",
     "POST /auth/passkey/options",
     "POST /auth/refresh",
+    "GET /calls/{id}",
     "GET /card-issuers/callback",
     "GET /channels/{channel}/webhook",
     "POST /channels/{channel}/webhook",

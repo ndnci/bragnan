@@ -41,6 +41,12 @@
     "shortcutOff": "Heç biri",
     "shortcutTaken": "Başqa bir proqram artıq bu düymələrdən istifadə edir. Başqalarını seçin.",
     "shortcutMissing": "Sisteminiz proqramlara klaviatura qısayolu verməyə icazə vermir. Sistemin öz parametrlərində Bragnan üçün qısayol təyin edə bilərsiniz.",
+    "dictation": "İstənilən tətbiqdə diktə etmək üçün qısayol",
+    "dictationHelp": "Düymələri basıb saxlayın və danışın və ya bir dəfə basaraq başlayın və bir dəfə basaraq bitirin. Dedikləriniz kursorunuzun olduğu yerə yazılır. Mənim Bragnan, Səs bölməsində seçilmiş səs xidməti onu yazır.",
+    "dictationCopies": "Düymələri basıb saxlayın və danışın və ya bir dəfə basaraq başlayın və bir dəfə basaraq bitirin. Bu sistem bir tətbiqin digərində yazmasına icazə vermir: dedikləriniz göstərilir və onu kopyalamaq üçün bir düymə var. Mənim Bragnan, Səs bölməsində seçilmiş səs xidməti onu yazır.",
+    "ask": "Seçilmiş haqqında soruşmaq üçün qısayol",
+    "askHelp": "İstənilən tətbiqdə mətn seçin, sonra düymələri basın: Bragnanınız onunla birlikdə mesaj qutusunda açılır. Göndər düyməsini basana qədər heç nə göndərilmir.",
+    "askMissing": "Bu sistem bir tətbiqin digərində seçilmişi oxumasına icazə vermir. Mətni kopyalayın, sonra mesaj qutusuna yapışdırın.",
     "version": "Versiya {version}",
     "newer": "Bu tətbiqin {version} versiyası çıxıb.",
     "updateNow": "İndi yeniləyin",
@@ -247,5 +253,26 @@
     "using": "Bragnan siçan və klaviaturanızdan istifadə edir",
     "keys": "{host} · {keys} də onu dayandırır",
     "stop": "Dayandır"
+  },
+  "dictation": {
+    "opens": "Mikrofon açılır…",
+    "listens": "İndi danışın",
+    "writes": "Dedikləriniz yazılır…",
+    "to": "{host} tərəfindən yazıldı",
+    "done": "Yaz",
+    "cancel": "Ləğv et",
+    "close": "Bağla",
+    "copy": "Kopyala",
+    "copied": "Kopyalandı. İstədiyiniz yerə yapışdırın.",
+    "words": "Dedikləriniz",
+    "settings": "Səs xidməti seçin",
+    "troubles": {
+      "denied": "Sisteminiz Bragnan-ın mikrofondan istifadə etməsinə icazə vermir. Onun parametrlərində icazə verin, sonra yenidən cəhd edin.",
+      "no_microphone": "Mikrofon açıla bilmədi. Başqa bir tətbiq ondan istifadə edir ola bilər.",
+      "nothing": "Heç nə eşidilmədi.",
+      "no_voice": "Səs parametrləriniz diktəni brauzerə buraxır. Dediklərinizi yazan bir xidmət seçin.",
+      "refused": "Bragnanınız səsyazmanı qəbul etmədi. Yenidən cəhd edin.",
+      "unreachable": "Bragnanınız cavab vermir. Bağlantınızı yoxlayın, sonra yenidən cəhd edin."
+    }
   }
 }

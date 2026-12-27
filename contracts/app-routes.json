@@ -8,6 +8,7 @@
     "/requests/{id}/helpers",
     "/requests/{id}/helpers/{helper}",
     "/interpreter",
+    "/talk",
     "/requests",
     "/requests/table",
     "/requests/cards",

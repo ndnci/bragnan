@@ -1,6 +1,6 @@
 # ADR-0031: Voice
 
-Status: Accepted · Date: 2026-12-10
+Status: Accepted, amended by [ADR-0203](0203-talking-in-real-time.md) (talking in real time) · Date: 2026-12-10
 
 ## Context
 The specification asks for a natural voice mode:
