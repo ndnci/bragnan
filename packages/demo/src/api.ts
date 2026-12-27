@@ -297,7 +297,7 @@ export class DemoApi {
     const path = url.pathname;
     if (!this.signedIn && path === "/api/v1/me") return problem(401, "Signed out.", "unauthenticated");
     if (path === BOARD) return json(200, this.cards());
-    if (FILE_USES.test(path)) return json(200, { conversations: 0, rows: 0, robots: 0 });
+    if (FILE_USES.test(path)) return json(200, { conversations: 0, rows: 0, robots: 0, places: [] });
     const shown = this.options.shown ?? ((text: string) => text);
     if (path === TOPICS) {
       const used = (run: string) => {

@@ -25,7 +25,7 @@ can ask Bragnan, or, in a terminal, `bragnan settings set sort-files false`.
 A file you delete goes to the trash, where you can restore it. A conversation where it is still shows it.
 
 When you delete it for good, or empty the trash, Bragnan first says where it is used: in how many of your conversations, rows of your
-tables, and robots. Afterwards, the conversation keeps its name and the day you deleted it, in its place. That goes when you delete
-the request.
+tables, and robots. **See where** lists them, and a click opens the one you choose without deleting anything. Afterwards, the
+conversation keeps the file's name in its place, with a badge that says the day you deleted it. That goes when you delete the request.
 
 Why it works this way: [ADR-0228](../architecture/adr/0228-files-kept-tidy.md).

@@ -6,6 +6,7 @@
 //! - A folder is known by its role: it can be renamed or moved. In the trash it loses it, and another is made when it
 //!   is needed.
 
+use bragnan_core::app_links;
 use bragnan_core::error::Error;
 use bragnan_db::{Tx, db_err, sqlx};
 use serde::Serialize;
@@ -174,7 +175,7 @@ pub async fn tidy(tx: &mut Tx) -> Result<u64, Error> {
 }
 
 /// Where files are used, among what the caller sees.
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, sqlx::FromRow, utoipa::ToSchema)]
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, utoipa::ToSchema)]
 #[schema(as = FileUses)]
 pub struct Uses {
     /// The caller's conversations where they were sent or made.
@@ -183,12 +184,30 @@ pub struct Uses {
     pub rows: i64,
     /// The robots that work with them.
     pub robots: i64,
+    /// Each of them, to open it: the latest ones, 50 of a kind at most.
+    pub places: Vec<UsePlace>,
+}
+
+/// One place where files are used.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, utoipa::ToSchema)]
+#[schema(as = FileUsePlace)]
+pub struct UsePlace {
+    /// `conversation`, `row` or `robot`.
+    pub kind: &'static str,
+    /// What was asked, or the name of the row or of the robot; nothing when it has none, or when the request is private.
+    pub title: Option<String>,
+    /// The topic of the conversation, or the table of the row.
+    pub within: Option<String>,
+    /// Its address in the app; nothing when it has none.
+    pub link: Option<String>,
+    /// The names of the files that are used there.
+    pub files: Vec<String>,
 }
 
 /// Where a file is used.
 pub async fn uses(tx: &mut Tx, file: Uuid) -> Result<Uses, Error> {
     get(tx, file).await?;
-    count(tx, vec![file]).await
+    used(tx, vec![file]).await
 }
 
 /// Where the files in the trash of a space are used.
@@ -200,31 +219,95 @@ pub async fn trash_uses(tx: &mut Tx, ws: Option<Uuid>) -> Result<Uses, Error> {
             .fetch_all(&mut **tx)
             .await
             .map_err(db_err)?;
-    count(tx, files).await
+    used(tx, files).await
 }
 
-async fn count(tx: &mut Tx, files: Vec<Uuid>) -> Result<Uses, Error> {
+/// The most places of a kind that are named; all of them are counted.
+const NAMED: i64 = 50;
+
+#[derive(sqlx::FromRow)]
+struct Found {
+    id: Option<Uuid>,
+    /// The table of a row.
+    of: Option<Uuid>,
+    title: Option<String>,
+    within: Option<String>,
+    files: Vec<String>,
+    total: i64,
+}
+
+async fn used(tx: &mut Tx, files: Vec<Uuid>) -> Result<Uses, Error> {
+    let mut uses = Uses::default();
     if files.is_empty() {
-        return Ok(Uses::default());
+        return Ok(uses);
     }
-    sqlx::query_as(
-        "SELECT (SELECT count(*) FROM (
-                    SELECT m.conversation_id FROM message_attachments a JOIN messages m ON m.id = a.message_id
-                    WHERE a.file_id = ANY ($1)
-                    UNION
-                    SELECT r.conversation_id FROM files f JOIN runs r ON r.id =
-                        CASE WHEN f.provenance ->> 'run_id' ~ '^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$'
-                             THEN (f.provenance ->> 'run_id')::uuid END
-                    WHERE f.id = ANY ($1)) c) AS conversations,
-                (SELECT count(DISTINCT r.id) FROM data_fields d JOIN data_rows r ON r.table_id = d.table_id
-                 WHERE d.kind = 'file' AND r.cells -> d.key ?| $2) AS rows,
-                (SELECT count(*) FROM robots WHERE scene_file_id = ANY ($1) OR policy_file_id = ANY ($1)) AS robots",
-    )
-    .bind(&files)
-    .bind(files.iter().map(Uuid::to_string).collect::<Vec<_>>())
-    .fetch_one(&mut **tx)
-    .await
-    .map_err(db_err)
+    // A conversation is opened at the last request that has one of the files; what a helper made is with the request it
+    // helped. The words of a private request are not repeated.
+    let conversations = "WITH named AS (
+             SELECT a.file_id, m.conversation_id, m.run_id
+             FROM message_attachments a JOIN messages m ON m.id = a.message_id WHERE a.file_id = ANY ($1)
+             UNION
+             SELECT f.id, r.conversation_id, coalesce(r.parent_run_id, r.id) FROM files f JOIN runs r ON r.id =
+                 CASE WHEN f.provenance ->> 'run_id' ~ '^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$'
+                      THEN (f.provenance ->> 'run_id')::uuid END
+             WHERE f.id = ANY ($1)
+         ), last AS (
+             SELECT conversation_id, (array_agg(run_id ORDER BY run_id DESC NULLS LAST))[1] AS run_id,
+                    array_agg(DISTINCT f.name::text) AS files
+             FROM named n JOIN files f ON f.id = n.file_id GROUP BY conversation_id
+         )
+         SELECT l.run_id AS id, NULL::uuid AS of,
+                CASE WHEN NOT m.ephemeral
+                     THEN nullif(left(btrim(regexp_replace(m.content, '\\s+', ' ', 'g')), 120), '') END AS title,
+                CASE WHEN NOT m.ephemeral THEN c.title END AS within, l.files, count(*) OVER () AS total
+         FROM last l LEFT JOIN runs r ON r.id = l.run_id LEFT JOIN messages m ON m.id = r.input_message_id
+              LEFT JOIN contexts c ON c.id = r.context_id
+         ORDER BY l.run_id DESC NULLS LAST LIMIT $3";
+    // A row has the name of its first text, as everywhere (`bragnan_tables::title`).
+    let rows = "SELECT r.id, r.table_id AS of, t.name AS within, count(*) OVER () AS total,
+                nullif(left(r.cells ->> (SELECT x.key FROM data_fields x WHERE x.table_id = r.table_id AND x.kind = 'text'
+                                         ORDER BY x.position, x.id LIMIT 1), 120), '') AS title,
+                ARRAY(SELECT f.name::text FROM files f WHERE f.id = ANY ($1) AND EXISTS (
+                          SELECT 1 FROM data_fields d WHERE d.table_id = r.table_id AND d.kind = 'file'
+                             AND r.cells -> d.key ? f.id::text) ORDER BY f.name) AS files
+         FROM data_rows r JOIN data_tables t ON t.id = r.table_id
+         WHERE EXISTS (SELECT 1 FROM data_fields d WHERE d.table_id = r.table_id AND d.kind = 'file'
+                          AND r.cells -> d.key ?| $2)
+         ORDER BY r.id DESC LIMIT $3";
+    let robots = "SELECT r.id, NULL::uuid AS of, r.name::text AS title, NULL::text AS within, count(*) OVER () AS total,
+                ARRAY(SELECT f.name::text FROM files f WHERE f.id = ANY ($1)
+                         AND f.id IN (r.scene_file_id, r.policy_file_id) ORDER BY f.name) AS files
+         FROM robots r WHERE r.scene_file_id = ANY ($1) OR r.policy_file_id = ANY ($1)
+         ORDER BY r.id DESC LIMIT $3";
+    let texts: Vec<String> = files.iter().map(Uuid::to_string).collect();
+    for (kind, sql) in [("conversation", conversations), ("row", rows), ("robot", robots)] {
+        let found: Vec<Found> = sqlx::query_as(sql)
+            .bind(&files)
+            .bind(&texts)
+            .bind(NAMED)
+            .fetch_all(&mut **tx)
+            .await
+            .map_err(db_err)?;
+        let total = found.first().map_or(0, |f| f.total);
+        match kind {
+            "conversation" => uses.conversations = total,
+            "row" => uses.rows = total,
+            _ => uses.robots = total,
+        }
+        uses.places.extend(found.into_iter().map(|f| UsePlace {
+            kind,
+            link: match (kind, f.id, f.of) {
+                ("conversation", Some(id), _) => Some(app_links::request(id)),
+                ("row", Some(id), Some(table)) => Some(app_links::table_row(table, id)),
+                ("robot", Some(id), _) => Some(app_links::robot(id)),
+                _ => None,
+            },
+            title: f.title,
+            within: f.within,
+            files: f.files,
+        }));
+    }
+    Ok(uses)
 }
 
 /// A file that was deleted for good, as a conversation remembers it.

@@ -299,7 +299,7 @@ browser|off|sandbox||Browser|Bragnan opens, reads and uses web pages
 workshop|off|sandbox||Workshop|A space of each person where Bragnan installs software and keeps it
 app_builds|off|sandbox||Apps in Rust|Bragnan also builds apps in Rust, which takes a large image
 thinking|on|||Choosing how much Bragnan thinks|People may ask for a quick answer or for deeper thinking, message by message
-requests_together|on|||Requests that work together|A person's requests tell each other what they find, wait for one another and hand work over
+requests_together|on|||Requests that work together|A person's requests tell each other what they find, wait for one another and hand work over, and so do the helpers of a request
 wake_phrase|on|||Waking Bragnan by voice|Devices may listen for a phrase, if their owner turns it on
 openai_api|off||sensitive|Other programs talk to Bragnan like to a model|An address that speaks like OpenAI, for editors, chat apps and scripts
 scim|off||sensitive|Accounts kept by a company directory|Microsoft Entra, Okta or another directory makes the accounts here, closes them and says who is in which group

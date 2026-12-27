@@ -47,6 +47,7 @@
       "create_reminder": "Set a reminder",
       "create_task": "Create a task",
       "delegate": "Delegate a sub-task",
+      "tell_helpers": "Share between helpers",
       "other_requests": "See your other requests",
       "tell_request": "Message between requests",
       "wait_for_request": "Wait for another request",
@@ -620,6 +621,7 @@
       "refused": "Not part of the demo: on your own Bragnan, this works."
     },
     "run": {
+      "fileNumber": "File {n} of this message",
       "pause": "Pause",
       "resume": "Resume",
       "resumeNow": "Go on now",
@@ -697,6 +699,7 @@
       "budget": "Budget of this request…",
       "attachments": {
         "list": "Attachments",
+        "numberHint": "File {n}. Write “file {n}” in your message to talk about this one.",
         "viewNamed": "View {name}",
         "remove": "Remove",
         "removeTitle": "Remove this attachment?",
@@ -990,7 +993,9 @@
       "unnamed": "Computer without a name",
       "nothingAllowed": "Nothing is allowed yet",
       "allows": "{folders, plural, =0 {No folder} one {# folder} other {# folders}}, {programs, plural, =0 {no program} one {# program} other {# programs}}",
+      "allowsAgents": "{count, plural, one {# coding agent} other {# coding agents}}",
       "allowsScreen": "It may see the screen",
+      "allowsHands": "It may use the mouse and the keyboard",
       "allowsSites": "{count, plural, one {# site} other {# sites}}",
       "chosenThere": "This is chosen on the computer itself. Bragnan shows it here and cannot change it.",
       "disconnect": "Disconnect",
@@ -1239,6 +1244,8 @@
       "sureDo": "Delete"
     },
     "fileNotes": {
+      "deletedOn": "Deleted {date}",
+      "gone": "Deleted",
       "linked": {
         "title": "Linked notes",
         "from": "Named by",
@@ -1596,6 +1603,7 @@
       "create_reminder": "Créer un rappel",
       "create_task": "Créer une tâche",
       "delegate": "Déléguer une sous-tâche",
+      "tell_helpers": "Échanger entre aides",
       "other_requests": "Voir vos autres demandes",
       "tell_request": "Message entre demandes",
       "wait_for_request": "Attendre une autre demande",
@@ -2169,6 +2177,7 @@
       "refused": "Pas disponible dans la démo : sur votre propre Bragnan, ça marche."
     },
     "run": {
+      "fileNumber": "Fichier {n} de ce message",
       "pause": "Pause",
       "resume": "Reprendre",
       "resumeNow": "Reprendre maintenant",
@@ -2246,6 +2255,7 @@
       "budget": "Budget de cette demande…",
       "attachments": {
         "list": "Pièces jointes",
+        "numberHint": "Fichier {n}. Écrivez « fichier {n} » dans votre message pour parler de celui-ci.",
         "viewNamed": "Voir {name}",
         "remove": "Retirer",
         "removeTitle": "Retirer cette pièce jointe ?",
@@ -2539,7 +2549,9 @@
       "unnamed": "Ordinateur sans nom",
       "nothingAllowed": "Rien n’est encore autorisé",
       "allows": "{folders, plural, =0 {Aucun dossier} one {# dossier} other {# dossiers}}, {programs, plural, =0 {aucun programme} one {# programme} other {# programmes}}",
+      "allowsAgents": "{count, plural, one {# agent de code} other {# agents de code}}",
       "allowsScreen": "Il peut voir l’écran",
+      "allowsHands": "Il peut utiliser la souris et le clavier",
       "allowsSites": "{count, plural, one {# site} other {# sites}}",
       "chosenThere": "Ceci est choisi sur l’ordinateur lui-même. Bragnan l’affiche ici et ne peut pas le modifier.",
       "disconnect": "Déconnecter",
@@ -2788,6 +2800,8 @@
       "sureDo": "Supprimer"
     },
     "fileNotes": {
+      "deletedOn": "Supprimé le {date}",
+      "gone": "Supprimé",
       "linked": {
         "title": "Notes liées",
         "from": "Notes qui nomment celle-ci",
@@ -3145,6 +3159,7 @@
       "create_reminder": "Crear un recordatorio",
       "create_task": "Crear una tarea",
       "delegate": "Delegar una subtarea",
+      "tell_helpers": "Compartir entre ayudantes",
       "other_requests": "Ver tus otras solicitudes",
       "tell_request": "Mensaje entre solicitudes",
       "wait_for_request": "Esperar otra solicitud",
@@ -3718,6 +3733,7 @@
       "refused": "No forma parte de la demo: en tu propio Bragnan, funciona."
     },
     "run": {
+      "fileNumber": "Archivo {n} de este mensaje",
       "pause": "Pausar",
       "resume": "Reanudar",
       "resumeNow": "Continuar ahora",
@@ -3795,6 +3811,7 @@
       "budget": "Presupuesto de esta solicitud…",
       "attachments": {
         "list": "Archivos adjuntos",
+        "numberHint": "Archivo {n}. Escribe «archivo {n}» en tu mensaje para hablar de este.",
         "viewNamed": "Ver {name}",
         "remove": "Quitar",
         "removeTitle": "¿Quitar este archivo adjunto?",
@@ -4088,7 +4105,9 @@
       "unnamed": "Ordenador sin nombre",
       "nothingAllowed": "Aún no se permite nada",
       "allows": "{folders, plural, =0 {Ninguna carpeta} one {# carpeta} other {# carpetas}}, {programs, plural, =0 {ningún programa} one {# programa} other {# programas}}",
+      "allowsAgents": "{count, plural, one {# agente de codificación} other {# agentes de codificación}}",
       "allowsScreen": "Puede ver la pantalla",
+      "allowsHands": "Puede usar el ratón y el teclado",
       "allowsSites": "{count, plural, one {# sitio} other {# sitios}}",
       "chosenThere": "Esto se elige en el ordenador mismo. Bragnan lo muestra aquí y no puede cambiarlo.",
       "disconnect": "Desconectar",
@@ -4337,6 +4356,8 @@
       "sureDo": "Eliminar"
     },
     "fileNotes": {
+      "deletedOn": "Eliminado el {date}",
+      "gone": "Eliminado",
       "linked": {
         "title": "Notas enlazadas",
         "from": "Nombrado por",
@@ -4694,6 +4715,7 @@
       "create_reminder": "Impostare un promemoria",
       "create_task": "Creare un’attività",
       "delegate": "Delegare una sottoattività",
+      "tell_helpers": "Condividere tra aiutanti",
       "other_requests": "Vedi le tue altre richieste",
       "tell_request": "Messaggio tra richieste",
       "wait_for_request": "Aspetta un'altra richiesta",
@@ -5267,6 +5289,7 @@
       "refused": "Non fa parte della demo: sul tuo Bragnan funziona."
     },
     "run": {
+      "fileNumber": "File {n} di questo messaggio",
       "pause": "Pausa",
       "resume": "Riprendi",
       "resumeNow": "Procedi ora",
@@ -5344,6 +5367,7 @@
       "budget": "Budget di questa richiesta…",
       "attachments": {
         "list": "Allegati",
+        "numberHint": "File {n}. Scrivi «file {n}» nel messaggio per parlare di questo.",
         "viewNamed": "Visualizza {name}",
         "remove": "Rimuovi",
         "removeTitle": "Rimuovere questo allegato?",
@@ -5637,7 +5661,9 @@
       "unnamed": "Computer senza nome",
       "nothingAllowed": "Niente è ancora consentito",
       "allows": "{folders, plural, =0 {Nessuna cartella} one {# cartella} other {# cartelle}}, {programs, plural, =0 {nessun programma} one {# programma} other {# programmi}}",
+      "allowsAgents": "{count, plural, one {# agente di codifica} other {# agenti di codifica}}",
       "allowsScreen": "Può vedere lo schermo",
+      "allowsHands": "Può usare il mouse e la tastiera",
       "allowsSites": "{count, plural, one {# sito} other {# siti}}",
       "chosenThere": "Questo è scelto sul computer stesso. Bragnan lo mostra qui e non può cambiarlo.",
       "disconnect": "Disconnetti",
@@ -5886,6 +5912,8 @@
       "sureDo": "Elimina"
     },
     "fileNotes": {
+      "deletedOn": "Eliminato il {date}",
+      "gone": "Eliminato",
       "linked": {
         "title": "Note collegate",
         "from": "Nominato da",
@@ -6243,6 +6271,7 @@
       "create_reminder": "Eine Erinnerung einstellen",
       "create_task": "Eine Aufgabe anlegen",
       "delegate": "Eine Teilaufgabe delegieren",
+      "tell_helpers": "Unter Helfern austauschen",
       "other_requests": "Deine anderen Anfragen anzeigen",
       "tell_request": "Nachricht zwischen Anfragen",
       "wait_for_request": "Auf andere Anfrage warten",
@@ -6816,6 +6845,7 @@
       "refused": "In der Demo nicht dabei: auf deinem eigenen Bragnan funktioniert es."
     },
     "run": {
+      "fileNumber": "Datei {n} dieser Nachricht",
       "pause": "Pausieren",
       "resume": "Fortsetzen",
       "resumeNow": "Jetzt fortfahren",
@@ -6893,6 +6923,7 @@
       "budget": "Budget dieser Anfrage…",
       "attachments": {
         "list": "Anhänge",
+        "numberHint": "Datei {n}. Schreib „Datei {n}“ in deine Nachricht, um diese zu meinen.",
         "viewNamed": "{name} ansehen",
         "remove": "Entfernen",
         "removeTitle": "Diesen Anhang entfernen?",
@@ -7186,7 +7217,9 @@
       "unnamed": "Computer ohne Namen",
       "nothingAllowed": "Noch nichts erlaubt",
       "allows": "{folders, plural, =0 {Kein Ordner} one {# Ordner} other {# Ordner}}, {programs, plural, =0 {kein Programm} one {# Programm} other {# Programme}}",
+      "allowsAgents": "{count, plural, one {# Coding-Agent} other {# Coding-Agenten}}",
       "allowsScreen": "Es darf den Bildschirm sehen",
+      "allowsHands": "Es darf die Maus und die Tastatur verwenden",
       "allowsSites": "{count, plural, one {# Seite} other {# Seiten}}",
       "chosenThere": "Dies wird auf dem Computer selbst ausgewählt. Bragnan zeigt es hier an und kann es nicht ändern.",
       "disconnect": "Trennen",
@@ -7435,6 +7468,8 @@
       "sureDo": "Löschen"
     },
     "fileNotes": {
+      "deletedOn": "Gelöscht am {date}",
+      "gone": "Gelöscht",
       "linked": {
         "title": "Verknüpfte Notizen",
         "from": "Benannt von",
@@ -7792,6 +7827,7 @@
       "create_reminder": "Stel een herinnering in",
       "create_task": "Maak een taak",
       "delegate": "Delegeer een subtaak",
+      "tell_helpers": "Delen tussen helpers",
       "other_requests": "Je andere verzoeken bekijken",
       "tell_request": "Bericht tussen verzoeken",
       "wait_for_request": "Wachten op een ander verzoek",
@@ -8365,6 +8401,7 @@
       "refused": "Geen onderdeel van de demo: op je eigen Bragnan werkt dit."
     },
     "run": {
+      "fileNumber": "Bestand {n} van dit bericht",
       "pause": "Pauzeren",
       "resume": "Hervatten",
       "resumeNow": "Nu doorgaan",
@@ -8442,6 +8479,7 @@
       "budget": "Budget van dit verzoek…",
       "attachments": {
         "list": "Bijlagen",
+        "numberHint": "Bestand {n}. Schrijf “bestand {n}” in je bericht om het over dit bestand te hebben.",
         "viewNamed": "{name} bekijken",
         "remove": "Verwijderen",
         "removeTitle": "Deze bijlage verwijderen?",
@@ -8735,7 +8773,9 @@
       "unnamed": "Computer zonder naam",
       "nothingAllowed": "Er is nog niets toegestaan",
       "allows": "{folders, plural, =0 {Geen map} one {# map} other {# mappen}}, {programs, plural, =0 {geen programma} one {# programma} other {# programma's}}",
+      "allowsAgents": "{count, plural, one {# codeeragent} other {# codeeragenten}}",
       "allowsScreen": "Het mag het scherm zien",
+      "allowsHands": "Het mag de muis en het toetsenbord gebruiken",
       "allowsSites": "{count, plural, one {# site} other {# sites}}",
       "chosenThere": "Dit is gekozen op de computer zelf. Bragnan toont het hier en kan het niet wijzigen.",
       "disconnect": "Verbinding verbreken",
@@ -8984,6 +9024,8 @@
       "sureDo": "Verwijderen"
     },
     "fileNotes": {
+      "deletedOn": "Verwijderd op {date}",
+      "gone": "Verwijderd",
       "linked": {
         "title": "Gekoppelde notities",
         "from": "Genoemd door",
@@ -9341,6 +9383,7 @@
       "create_reminder": "Definir um lembrete",
       "create_task": "Criar uma tarefa",
       "delegate": "Delegar uma subtarefa",
+      "tell_helpers": "Partilhar entre ajudantes",
       "other_requests": "Ver os seus outros pedidos",
       "tell_request": "Mensagem entre pedidos",
       "wait_for_request": "Aguardar outro pedido",
@@ -9914,6 +9957,7 @@
       "refused": "Não faz parte da demonstração: no seu próprio Bragnan, isto funciona."
     },
     "run": {
+      "fileNumber": "Ficheiro {n} desta mensagem",
       "pause": "Pausar",
       "resume": "Retomar",
       "resumeNow": "Continuar agora",
@@ -9991,6 +10035,7 @@
       "budget": "Orçamento deste pedido…",
       "attachments": {
         "list": "Anexos",
+        "numberHint": "Ficheiro {n}. Escreva “ficheiro {n}” na sua mensagem para falar deste.",
         "viewNamed": "Visualizar {name}",
         "remove": "Remover",
         "removeTitle": "Remover este anexo?",
@@ -10284,7 +10329,9 @@
       "unnamed": "Computador sem nome",
       "nothingAllowed": "Nada é permitido ainda",
       "allows": "{folders, plural, =0 {Nenhuma pasta} one {# pasta} other {# pastas}}, {programs, plural, =0 {nenhum programa} one {# programa} other {# programas}}",
+      "allowsAgents": "{count, plural, one {# agente de codificação} other {# agentes de codificação}}",
       "allowsScreen": "Ele pode ver o ecrã",
+      "allowsHands": "Pode usar o rato e o teclado",
       "allowsSites": "{count, plural, one {# site} other {# sites}}",
       "chosenThere": "Isto é escolhido no próprio computador. O Bragnan mostra aqui e não pode alterar.",
       "disconnect": "Desligar do Bragnan",
@@ -10533,6 +10580,8 @@
       "sureDo": "Eliminar"
     },
     "fileNotes": {
+      "deletedOn": "Eliminado em {date}",
+      "gone": "Eliminado",
       "linked": {
         "title": "Notas vinculadas",
         "from": "Nomeado por",
@@ -10890,6 +10939,7 @@
       "create_reminder": "Ställ in en påminnelse",
       "create_task": "Skapa en uppgift",
       "delegate": "Delegera en deluppgift",
+      "tell_helpers": "Dela mellan hjälparna",
       "other_requests": "Se dina andra förfrågningar",
       "tell_request": "Meddelande mellan förfrågningar",
       "wait_for_request": "Vänta på en annan förfrågan",
@@ -11463,6 +11513,7 @@
       "refused": "Ingår inte i demon: på din egen Bragnan fungerar detta."
     },
     "run": {
+      "fileNumber": "Fil {n} i det här meddelandet",
       "pause": "Pausa",
       "resume": "Återuppta",
       "resumeNow": "Fortsätt nu",
@@ -11540,6 +11591,7 @@
       "budget": "Budget för denna förfrågan…",
       "attachments": {
         "list": "Bilagor",
+        "numberHint": "Fil {n}. Skriv ”fil {n}” i ditt meddelande för att tala om den här.",
         "viewNamed": "Visa {name}",
         "remove": "Ta bort",
         "removeTitle": "Ta bort den här bilagan?",
@@ -11833,7 +11885,9 @@
       "unnamed": "Dator utan namn",
       "nothingAllowed": "Inget är tillåtet än",
       "allows": "{folders, plural, =0 {Ingen mapp} one {# mapp} other {# mappar}}, {programs, plural, =0 {inget program} one {# program} other {# program}}",
+      "allowsAgents": "{count, plural, one {# kodningsagent} other {# kodningsagenter}}",
       "allowsScreen": "Den får se skärmen",
+      "allowsHands": "Det får använda musen och tangentbordet",
       "allowsSites": "{count, plural, one {# webbplats} other {# webbplatser}}",
       "chosenThere": "Detta är valt på själva datorn. Bragnan visar det här och kan inte ändra det.",
       "disconnect": "Koppla från",
@@ -12082,6 +12136,8 @@
       "sureDo": "Ta bort"
     },
     "fileNotes": {
+      "deletedOn": "Raderad {date}",
+      "gone": "Borttagen",
       "linked": {
         "title": "Länkade anteckningar",
         "from": "Namngiven av",
@@ -12439,6 +12495,7 @@
       "create_reminder": "Indstil en påmindelse",
       "create_task": "Opret en opgave",
       "delegate": "Deleger en delopgave",
+      "tell_helpers": "Del mellem hjælperne",
       "other_requests": "Se dine andre anmodninger",
       "tell_request": "Besked mellem anmodninger",
       "wait_for_request": "Vent på en anden anmodning",
@@ -13012,6 +13069,7 @@
       "refused": "Ikke en del af demoen: på din egen Bragnan virker dette."
     },
     "run": {
+      "fileNumber": "Fil {n} i denne besked",
       "pause": "Pause",
       "resume": "Genoptag",
       "resumeNow": "Fortsæt nu",
@@ -13089,6 +13147,7 @@
       "budget": "Budget for denne anmodning…",
       "attachments": {
         "list": "Vedhæftede filer",
+        "numberHint": "Fil {n}. Skriv “fil {n}” i din besked for at tale om denne.",
         "viewNamed": "Vis {name}",
         "remove": "Fjern",
         "removeTitle": "Fjern denne vedhæftede fil?",
@@ -13382,7 +13441,9 @@
       "unnamed": "Computer uden navn",
       "nothingAllowed": "Intet er tilladt endnu",
       "allows": "{folders, plural, =0 {Ingen mappe} one {# mappe} other {# mapper}}, {programs, plural, =0 {intet program} one {# program} other {# programmer}}",
+      "allowsAgents": "{count, plural, one {# kodningsagent} other {# kodningsagenter}}",
       "allowsScreen": "Den må se skærmen",
+      "allowsHands": "Det må bruge musen og tastaturet",
       "allowsSites": "{count, plural, one {# websted} other {# websteder}}",
       "chosenThere": "Dette er valgt på selve computeren. Bragnan viser det her og kan ikke ændre det.",
       "disconnect": "Afbryd",
@@ -13631,6 +13692,8 @@
       "sureDo": "Slet"
     },
     "fileNotes": {
+      "deletedOn": "Slettet {date}",
+      "gone": "Slettet",
       "linked": {
         "title": "Linkede noter",
         "from": "Navngivet af",
@@ -13988,6 +14051,7 @@
       "create_reminder": "Sett en påminnelse",
       "create_task": "Opprett en oppgave",
       "delegate": "Deleger en deloppgave",
+      "tell_helpers": "Del mellom hjelperne",
       "other_requests": "Se dine andre forespørsler",
       "tell_request": "Melding mellom forespørsler",
       "wait_for_request": "Vent på en annen forespørsel",
@@ -14561,6 +14625,7 @@
       "refused": "Ikke en del av demoen: på din egen Bragnan fungerer dette."
     },
     "run": {
+      "fileNumber": "Fil {n} i denne meldingen",
       "pause": "Pause",
       "resume": "Gjenoppta",
       "resumeNow": "Fortsett nå",
@@ -14638,6 +14703,7 @@
       "budget": "Budsjett for denne forespørselen…",
       "attachments": {
         "list": "Vedlegg",
+        "numberHint": "Fil {n}. Skriv «fil {n}» i meldingen for å snakke om denne.",
         "viewNamed": "Vis {name}",
         "remove": "Fjern",
         "removeTitle": "Fjern dette vedlegget?",
@@ -14931,7 +14997,9 @@
       "unnamed": "Datamaskin uten navn",
       "nothingAllowed": "Ingenting er tillatt ennå",
       "allows": "{folders, plural, =0 {Ingen mappe} one {# mappe} other {# mapper}}, {programs, plural, =0 {intet program} one {# program} other {# programmer}}",
+      "allowsAgents": "{count, plural, one {# kodeagent} other {# kodeagenter}}",
       "allowsScreen": "Den kan se skjermen",
+      "allowsHands": "Den kan bruke musen og tastaturet",
       "allowsSites": "{count, plural, one {# nettsted} other {# nettsteder}}",
       "chosenThere": "Dette er valgt på selve datamaskinen. Bragnan viser det her og kan ikke endre det.",
       "disconnect": "Koble fra",
@@ -15180,6 +15248,8 @@
       "sureDo": "Slett"
     },
     "fileNotes": {
+      "deletedOn": "Slettet {date}",
+      "gone": "Slettet",
       "linked": {
         "title": "Lenkede notater",
         "from": "Navngitt av",
@@ -15537,6 +15607,7 @@
       "create_reminder": "Aseta muistutus",
       "create_task": "Luo tehtävä",
       "delegate": "Delegoi alitehtävä",
+      "tell_helpers": "Jaa auttajien kesken",
       "other_requests": "Näe muut pyyntösi",
       "tell_request": "Viesti pyyntöjen välillä",
       "wait_for_request": "Odota toista pyyntöä",
@@ -16110,6 +16181,7 @@
       "refused": "Ei kuulu demoon: omassa Bragnanissasi tämä toimii."
     },
     "run": {
+      "fileNumber": "Tämän viestin tiedosto {n}",
       "pause": "Keskeytä",
       "resume": "Jatka",
       "resumeNow": "Jatka nyt",
@@ -16187,6 +16259,7 @@
       "budget": "Tämän pyynnön budjetti…",
       "attachments": {
         "list": "Liitteet",
+        "numberHint": "Tiedosto {n}. Kirjoita viestiisi ”tiedosto {n}”, kun tarkoitat tätä.",
         "viewNamed": "Näytä {name}",
         "remove": "Poista",
         "removeTitle": "Poista tämä liite?",
@@ -16480,7 +16553,9 @@
       "unnamed": "Nimetön tietokone",
       "nothingAllowed": "Mitään ei ole vielä sallittu",
       "allows": "{folders, plural, =0 {Ei kansiota} one {# kansio} other {# kansiota}}, {programs, plural, =0 {ei ohjelmaa} one {# ohjelma} other {# ohjelmaa}}",
+      "allowsAgents": "{count, plural, one {# koodausagentti} other {# koodausagenttia}}",
       "allowsScreen": "Se saa nähdä ruudun",
+      "allowsHands": "Se voi käyttää hiirtä ja näppäimistöä",
       "allowsSites": "{count, plural, one {# sivusto} other {# sivustoa}}",
       "chosenThere": "Tämä on valittu tietokoneella itsellään. Bragnan näyttää sen täällä eikä voi muuttaa sitä.",
       "disconnect": "Katkaise yhteys",
@@ -16729,6 +16804,8 @@
       "sureDo": "Poista"
     },
     "fileNotes": {
+      "deletedOn": "Poistettu {date}",
+      "gone": "Poistettu",
       "linked": {
         "title": "Linkitetyt muistiinpanot",
         "from": "Nimeämä",
@@ -17086,6 +17163,7 @@
       "create_reminder": "设置提醒",
       "create_task": "创建任务",
       "delegate": "委派子任务",
+      "tell_helpers": "在助手之间共享",
       "other_requests": "查看您的其他请求",
       "tell_request": "请求间消息",
       "wait_for_request": "等待另一个请求",
@@ -17659,6 +17737,7 @@
       "refused": "演示版不包含此功能：在您自己的 Bragnan 上，此功能可用。"
     },
     "run": {
+      "fileNumber": "此消息的文件 {n}",
       "pause": "暂停",
       "resume": "继续",
       "resumeNow": "现在继续",
@@ -17736,6 +17815,7 @@
       "budget": "此请求的预算……",
       "attachments": {
         "list": "附件",
+        "numberHint": "文件 {n}。在消息中写“文件 {n}”即可指代这个文件。",
         "viewNamed": "查看 {name}",
         "remove": "移除",
         "removeTitle": "移除此附件？",
@@ -18029,7 +18109,9 @@
       "unnamed": "未命名的电脑",
       "nothingAllowed": "尚未允许任何操作",
       "allows": "{folders, plural, =0 {无文件夹} one {# 个文件夹} other {# 个文件夹}}, {programs, plural, =0 {无程序} one {# 个程序} other {# 个程序}}",
+      "allowsAgents": "{count, plural, one {# 个编码代理} other {# 个编码代理}}",
       "allowsScreen": "它可以查看屏幕",
+      "allowsHands": "它可以使用鼠标和键盘",
       "allowsSites": "{count, plural, one {# 个站点} other {# 个站点}}",
       "chosenThere": "这是在电脑本身上选择的。Bragnan 在此显示，且无法更改。",
       "disconnect": "断开连接",
@@ -18278,6 +18360,8 @@
       "sureDo": "删除"
     },
     "fileNotes": {
+      "deletedOn": "删除于 {date}",
+      "gone": "已删除",
       "linked": {
         "title": "链接的笔记",
         "from": "被引用",
@@ -18635,6 +18719,7 @@
       "create_reminder": "リマインダーを設定する",
       "create_task": "タスクを作成する",
       "delegate": "サブタスクを委任する",
+      "tell_helpers": "ヘルパー間で共有する",
       "other_requests": "他のリクエストを表示",
       "tell_request": "リクエスト間のメッセージ",
       "wait_for_request": "別のリクエストを待機",
@@ -19208,6 +19293,7 @@
       "refused": "デモの一部ではありません。自分のBragnanでは機能します。"
     },
     "run": {
+      "fileNumber": "このメッセージのファイル {n}",
       "pause": "一時停止",
       "resume": "再開",
       "resumeNow": "続行",
@@ -19285,6 +19371,7 @@
       "budget": "このリクエストの予算…",
       "attachments": {
         "list": "添付ファイル",
+        "numberHint": "ファイル {n}。このファイルについて話すには、メッセージに「ファイル {n}」と書いてください。",
         "viewNamed": "{name} を表示",
         "remove": "削除",
         "removeTitle": "この添付ファイルを削除しますか？",
@@ -19578,7 +19665,9 @@
       "unnamed": "名前のないコンピュータ",
       "nothingAllowed": "まだ何も許可されていません",
       "allows": "{folders, plural, =0 {フォルダなし} one {#フォルダ} other {#フォルダ}}, {programs, plural, =0 {プログラムなし} one {#プログラム} other {#プログラム}}",
+      "allowsAgents": "{count, plural, one {# コーディングエージェント} other {# コーディングエージェント}}",
       "allowsScreen": "画面を見ることができます",
+      "allowsHands": "マウスとキーボードを使用しても構いません",
       "allowsSites": "{count, plural, one {# サイト} other {# サイト}}",
       "chosenThere": "これはコンピュータ自体で選択されます。Bragnanはここに表示しますが、変更することはできません。",
       "disconnect": "切断",
@@ -19827,6 +19916,8 @@
       "sureDo": "削除"
     },
     "fileNotes": {
+      "deletedOn": "{date} に削除",
+      "gone": "削除済み",
       "linked": {
         "title": "リンクされたノート",
         "from": "参照元",
@@ -20184,6 +20275,7 @@
       "create_reminder": "알림 설정",
       "create_task": "작업 만들기",
       "delegate": "하위 작업 위임",
+      "tell_helpers": "도우미끼리 공유하기",
       "other_requests": "다른 요청 보기",
       "tell_request": "요청 간 메시지",
       "wait_for_request": "다른 요청 기다리기",
@@ -20757,6 +20849,7 @@
       "refused": "데모의 일부가 아닙니다: 자신의 Bragnan에서는 작동합니다."
     },
     "run": {
+      "fileNumber": "이 메시지의 파일 {n}",
       "pause": "일시 중지",
       "resume": "재개",
       "resumeNow": "지금 계속하세요",
@@ -20834,6 +20927,7 @@
       "budget": "이 요청의 예산…",
       "attachments": {
         "list": "첨부 파일",
+        "numberHint": "파일 {n}. 이 파일에 대해 말하려면 메시지에 “파일 {n}”이라고 쓰세요.",
         "viewNamed": "{name} 보기",
         "remove": "제거",
         "removeTitle": "이 첨부 파일을 제거하시겠습니까?",
@@ -21127,7 +21221,9 @@
       "unnamed": "이름 없는 컴퓨터",
       "nothingAllowed": "아직 허용된 항목이 없습니다",
       "allows": "{folders, plural, =0 {폴더 없음} one {폴더 #개} other {폴더 #개}}, {programs, plural, =0 {프로그램 없음} one {프로그램 #개} other {프로그램 #개}}",
+      "allowsAgents": "{count, plural, one {코딩 에이전트 #개} other {코딩 에이전트 #개}}",
       "allowsScreen": "화면을 볼 수 있습니다",
+      "allowsHands": "마우스와 키보드를 사용할 수 있습니다",
       "allowsSites": "{count, plural, one {#개 사이트} other {#개 사이트}}",
       "chosenThere": "컴퓨터 자체에서 선택한 항목입니다. Bragnan이 여기에 표시하며 변경할 수 없습니다.",
       "disconnect": "연결 해제",
@@ -21376,6 +21472,8 @@
       "sureDo": "삭제"
     },
     "fileNotes": {
+      "deletedOn": "{date}에 삭제됨",
+      "gone": "삭제됨",
       "linked": {
         "title": "링크된 노트",
         "from": "이 파일을 이름으로 참조한 노트",
@@ -21733,6 +21831,7 @@
       "create_reminder": "تعيين تذكير",
       "create_task": "إنشاء مهمة",
       "delegate": "تفويض مهمة فرعية",
+      "tell_helpers": "التبادل بين المساعدين",
       "other_requests": "عرض طلباتك الأخرى",
       "tell_request": "رسالة بين الطلبات",
       "wait_for_request": "انتظار طلب آخر",
@@ -22306,6 +22405,7 @@
       "refused": "ليس جزءًا من العرض التوضيحي: على Bragnan الخاص بك، هذا يعمل."
     },
     "run": {
+      "fileNumber": "الملف {n} من هذه الرسالة",
       "pause": "إيقاف مؤقت",
       "resume": "استئناف",
       "resumeNow": "المتابعة الآن",
@@ -22383,6 +22483,7 @@
       "budget": "ميزانية هذا الطلب…",
       "attachments": {
         "list": "المرفقات",
+        "numberHint": "الملف {n}. اكتب “الملف {n}” في رسالتك للحديث عن هذا الملف.",
         "viewNamed": "عرض {name}",
         "remove": "إزالة",
         "removeTitle": "إزالة هذا المرفق؟",
@@ -22676,7 +22777,9 @@
       "unnamed": "كمبيوتر بدون اسم",
       "nothingAllowed": "لم يُسمح بأي شيء بعد",
       "allows": "{folders, plural, =0 {لا يوجد مجلد} one {مجلد واحد} two {مجلدان} few {# مجلدات} many {# مجلدًا} other {# مجلد}}، {programs, plural, =0 {لا يوجد برنامج} one {برنامج واحد} two {برنامجان} few {# برامج} many {# برنامجًا} other {# برنامج}}",
+      "allowsAgents": "{count, plural, zero {# وكيل برمجة} one {وكيل برمجة واحد} two {وكيلا برمجة} few {# وكلاء برمجة} many {# وكيل برمجة} other {# وكيل برمجة}}",
       "allowsScreen": "يمكنه رؤية الشاشة",
+      "allowsHands": "يمكنه استخدام الماوس ولوحة المفاتيح",
       "allowsSites": "{count, plural, zero {# موقع} one {موقع واحد} two {موقعان} few {# مواقع} many {# موقعًا} other {# موقع}}",
       "chosenThere": "تم اختيار هذا على الكمبيوتر نفسه. يعرضه Bragnan هنا ولا يمكنه تغييره.",
       "disconnect": "قطع الاتصال",
@@ -22925,6 +23028,8 @@
       "sureDo": "حذف"
     },
     "fileNotes": {
+      "deletedOn": "حُذف {date}",
+      "gone": "محذوف",
       "linked": {
         "title": "الملاحظات المرتبطة",
         "from": "مسمى بواسطة",
@@ -23282,6 +23387,7 @@
       "create_reminder": "रिमाइंडर सेट करें",
       "create_task": "कार्य बनाएं",
       "delegate": "उप-कार्य सौंपें",
+      "tell_helpers": "सहायकों के बीच साझा करें",
       "other_requests": "अपने अन्य अनुरोध देखें",
       "tell_request": "अनुरोधों के बीच संदेश",
       "wait_for_request": "किसी अन्य अनुरोध की प्रतीक्षा करें",
@@ -23855,6 +23961,7 @@
       "refused": "डेमो का हिस्सा नहीं: अपने स्वयं के Bragnan पर, यह काम करता है।"
     },
     "run": {
+      "fileNumber": "इस संदेश की फ़ाइल {n}",
       "pause": "रोकें",
       "resume": "जारी रखें",
       "resumeNow": "अब आगे बढ़ें",
@@ -23932,6 +24039,7 @@
       "budget": "इस अनुरोध का बजट…",
       "attachments": {
         "list": "संलग्नक",
+        "numberHint": "फ़ाइल {n}। इसके बारे में बात करने के लिए अपने संदेश में “फ़ाइल {n}” लिखें।",
         "viewNamed": "{name} देखें",
         "remove": "हटाएँ",
         "removeTitle": "यह संलग्नक हटाएँ?",
@@ -24225,7 +24333,9 @@
       "unnamed": "बिना नाम का कंप्यूटर",
       "nothingAllowed": "अभी तक कुछ भी अनुमति नहीं है",
       "allows": "{folders, plural, =0 {कोई फ़ोल्डर नहीं} one {# फ़ोल्डर} other {# फ़ोल्डर}}, {programs, plural, =0 {कोई प्रोग्राम नहीं} one {# प्रोग्राम} other {# प्रोग्राम}}",
+      "allowsAgents": "{count, plural, one {# कोडिंग एजेंट} other {# कोडिंग एजेंट}}",
       "allowsScreen": "यह स्क्रीन देख सकता है",
+      "allowsHands": "यह माउस और कीबोर्ड का उपयोग कर सकता है",
       "allowsSites": "{count, plural, one {# साइट} other {# साइटें}}",
       "chosenThere": "यह कंप्यूटर पर ही चुना गया है। Bragnan इसे यहाँ दिखाता है और इसे बदल नहीं सकता।",
       "disconnect": "डिस्कनेक्ट करें",
@@ -24474,6 +24584,8 @@
       "sureDo": "हटाएं"
     },
     "fileNotes": {
+      "deletedOn": "{date} को हटाया गया",
+      "gone": "हटा दिया गया",
       "linked": {
         "title": "लिंक किए गए नोट्स",
         "from": "द्वारा नामित",
@@ -24831,6 +24943,7 @@
       "create_reminder": "Xatırlatma təyin et",
       "create_task": "Tapşırıq yarat",
       "delegate": "Alt tapşırığı həvalə et",
+      "tell_helpers": "Köməkçilər arasında paylaş",
       "other_requests": "Digər sorğularınıza baxın",
       "tell_request": "Sorğular arasında mesaj",
       "wait_for_request": "Başqa bir sorğunu gözləyin",
@@ -25404,6 +25517,7 @@
       "refused": "Demonun bir hissəsi deyil: öz Bragnan-ınızda bu işləyir."
     },
     "run": {
+      "fileNumber": "Bu mesajın {n} nömrəli faylı",
       "pause": "Fasilə",
       "resume": "Davam et",
       "resumeNow": "İndi davam et",
@@ -25481,6 +25595,7 @@
       "budget": "Bu sorğunun büdcəsi…",
       "attachments": {
         "list": "Əlavələr",
+        "numberHint": "Fayl {n}. Bundan danışmaq üçün mesajınızda “fayl {n}” yazın.",
         "viewNamed": "{name} faylına bax",
         "remove": "Sil",
         "removeTitle": "Bu əlavəni silək?",
@@ -25774,7 +25889,9 @@
       "unnamed": "Adsız kompüter",
       "nothingAllowed": "Hələ heç nəyə icazə verilməyib",
       "allows": "{folders, plural, =0 {Heç bir qovluq} one {# qovluq} other {# qovluq}}, {programs, plural, =0 {heç bir proqram} one {# proqram} other {# proqram}}",
+      "allowsAgents": "{count, plural, one {# kodlaşdırma agenti} other {# kodlaşdırma agentləri}}",
       "allowsScreen": "Ekranı görə bilər",
+      "allowsHands": "Siçan və klaviaturadan istifadə edə bilər",
       "allowsSites": "{count, plural, one {# sayt} other {# sayt}}",
       "chosenThere": "Bu, kompüterin özündə seçilib. Bragnan bunu burada göstərir və dəyişə bilməz.",
       "disconnect": "Əlaqəni kəs",
@@ -26023,6 +26140,8 @@
       "sureDo": "Sil"
     },
     "fileNotes": {
+      "deletedOn": "{date} silindi",
+      "gone": "Silindi",
       "linked": {
         "title": "Əlaqəli qeydlər",
         "from": "Adlandıran",
@@ -26380,6 +26499,7 @@
       "create_reminder": "Սահմանել հիշեցում",
       "create_task": "Ստեղծել առաջադրանք",
       "delegate": "Պատվիրակել ենթաառաջադրանք",
+      "tell_helpers": "Կիսվել օգնականների միջև",
       "other_requests": "Տեսնել ձեր մյուս հարցումները",
       "tell_request": "Հաղորդագրություն հարցումների միջև",
       "wait_for_request": "Սպասել մեկ այլ հարցման",
@@ -26953,6 +27073,7 @@
       "refused": "Դեմոյի մաս չէ. Ձեր սեփական Bragnan-ում սա աշխատում է։"
     },
     "run": {
+      "fileNumber": "Այս հաղորդագրության ֆայլ {n}",
       "pause": "Դադարեցնել",
       "resume": "Շարունակել",
       "resumeNow": "Շարունակել հիմա",
@@ -27030,6 +27151,7 @@
       "budget": "Այս հարցման բյուջեն…",
       "attachments": {
         "list": "Կցումներ",
+        "numberHint": "Ֆայլ {n}։ Այս ֆայլի մասին խոսելու համար հաղորդագրության մեջ գրեք «ֆայլ {n}»։",
         "viewNamed": "Դիտել {name}",
         "remove": "Հեռացնել",
         "removeTitle": "Հեռացնել այս կցումը?",
@@ -27323,7 +27445,9 @@
       "unnamed": "Անանուն համակարգիչ",
       "nothingAllowed": "Դեռ ոչինչ թույլատրված չէ",
       "allows": "{folders, plural, =0 {Ոչ մի թղթապանակ} one {# թղթապանակ} other {# թղթապանակներ}}, {programs, plural, =0 {ոչ մի ծրագիր} one {# ծրագիր} other {# ծրագրեր}}",
+      "allowsAgents": "{count, plural, one {# կոդավորման գործակալ} other {# կոդավորման գործակալներ}}",
       "allowsScreen": "Այն կարող է տեսնել էկրանը",
+      "allowsHands": "Այն կարող է օգտագործել մկնիկը և ստեղնաշարը",
       "allowsSites": "{count, plural, one {# կայք} other {# կայք}}",
       "chosenThere": "Սա ընտրված է հենց համակարգչի վրա։ Bragnan-ը ցույց է տալիս այն այստեղ և չի կարող փոխել։",
       "disconnect": "Անջատել",
@@ -27572,6 +27696,8 @@
       "sureDo": "Ջնջել"
     },
     "fileNotes": {
+      "deletedOn": "Ջնջված {date}",
+      "gone": "Ջնջված",
       "linked": {
         "title": "Կապակցված նշումներ",
         "from": "Անվանված է",
@@ -27929,6 +28055,7 @@
       "create_reminder": "შეხსენების დაყენება",
       "create_task": "დავალების შექმნა",
       "delegate": "ქვე-დავალების დელეგირება",
+      "tell_helpers": "დამხმარეებს შორის გაზიარება",
       "other_requests": "თქვენი სხვა მოთხოვნების ნახვა",
       "tell_request": "შეტყობინება მოთხოვნებს შორის",
       "wait_for_request": "სხვა მოთხოვნის ლოდინი",
@@ -28502,6 +28629,7 @@
       "refused": "არ არის დემოს ნაწილი: თქვენს საკუთარ Bragnan-ზე ეს მუშაობს."
     },
     "run": {
+      "fileNumber": "ამ შეტყობინების ფაილი {n}",
       "pause": "პაუზა",
       "resume": "განახლება",
       "resumeNow": "გაგრძელება",
@@ -28579,6 +28707,7 @@
       "budget": "ამ მოთხოვნის ბიუჯეტი…",
       "attachments": {
         "list": "დანართები",
+        "numberHint": "ფაილი {n}. ამ ფაილზე სასაუბროდ შეტყობინებაში დაწერეთ „ფაილი {n}“.",
         "viewNamed": "{name}-ის ნახვა",
         "remove": "წაშლა",
         "removeTitle": "წავშალოთ ეს დანართი?",
@@ -28872,7 +29001,9 @@
       "unnamed": "კომპიუტერი სახელის გარეშე",
       "nothingAllowed": "ჯერ არაფერია ნებადართული",
       "allows": "{folders, plural, =0 {საქაღალდე არ არის} one {# საქაღალდე} other {# საქაღალდე}}, {programs, plural, =0 {პროგრამა არ არის} one {# პროგრამა} other {# პროგრამა}}",
+      "allowsAgents": "{count, plural, one {# კოდირების აგენტი} other {# კოდირების აგენტი}}",
       "allowsScreen": "მას შეუძლია ეკრანის ნახვა",
+      "allowsHands": "მას შეუძლია გამოიყენოს მაუსი და კლავიატურა",
       "allowsSites": "{count, plural, one {# საიტი} other {# საიტი}}",
       "chosenThere": "ეს არჩეულია თავად კომპიუტერზე. Bragnan აჩვენებს მას აქ და ვერ შეცვლის.",
       "disconnect": "გათიშვა",
@@ -29121,6 +29252,8 @@
       "sureDo": "წაშლა"
     },
     "fileNotes": {
+      "deletedOn": "წაშლილია {date}",
+      "gone": "წაშლილია",
       "linked": {
         "title": "დაკავშირებული ჩანაწერები",
         "from": "სახელდება",
@@ -29478,6 +29611,7 @@
       "create_reminder": "Bir hatırlatıcı ayarla",
       "create_task": "Bir görev oluştur",
       "delegate": "Bir alt görevi devret",
+      "tell_helpers": "Yardımcılar arasında paylaş",
       "other_requests": "Diğer isteklerinizi görün",
       "tell_request": "İstekler arası mesaj",
       "wait_for_request": "Başka bir isteği bekleyin",
@@ -30051,6 +30185,7 @@
       "refused": "Demo'nun parçası değil: kendi Bragnan'ınızda bu çalışır."
     },
     "run": {
+      "fileNumber": "Bu mesajın {n}. dosyası",
       "pause": "Duraklat",
       "resume": "Devam et",
       "resumeNow": "Şimdi devam et",
@@ -30128,6 +30263,7 @@
       "budget": "Bu isteğin bütçesi…",
       "attachments": {
         "list": "Ekler",
+        "numberHint": "Dosya {n}. Bundan söz etmek için mesajınıza “dosya {n}” yazın.",
         "viewNamed": "{name} dosyasını görüntüle",
         "remove": "Kaldır",
         "removeTitle": "Bu eki kaldırmak istiyor musunuz?",
@@ -30421,7 +30557,9 @@
       "unnamed": "Adsız bilgisayar",
       "nothingAllowed": "Henüz hiçbir şeye izin verilmedi",
       "allows": "{folders, plural, =0 {Klasör yok} one {# klasör} other {# klasör}}, {programs, plural, =0 {program yok} one {# program} other {# program}}",
+      "allowsAgents": "{count, plural, one {# kodlama aracısı} other {# kodlama aracısı}}",
       "allowsScreen": "Ekranı görebilir",
+      "allowsHands": "Fareyi ve klavyeyi kullanabilir",
       "allowsSites": "{count, plural, one {# site} other {# site}}",
       "chosenThere": "Bu, bilgisayarın kendisinde seçilir. Bragnan burada gösterir ve değiştiremez.",
       "disconnect": "Bağlantıyı kesin",
@@ -30670,6 +30808,8 @@
       "sureDo": "Sil"
     },
     "fileNotes": {
+      "deletedOn": "{date} tarihinde silindi",
+      "gone": "Silindi",
       "linked": {
         "title": "Bağlantılı notlar",
         "from": "Tarafından adlandırılmış",
@@ -31027,6 +31167,7 @@
       "create_reminder": "Установить напоминание",
       "create_task": "Создать задачу",
       "delegate": "Делегировать подзадачу",
+      "tell_helpers": "Обмен между помощниками",
       "other_requests": "Посмотреть другие ваши запросы",
       "tell_request": "Сообщение между запросами",
       "wait_for_request": "Ожидание другого запроса",
@@ -31600,6 +31741,7 @@
       "refused": "Не является частью демо: на вашем собственном Bragnan это работает."
     },
     "run": {
+      "fileNumber": "Файл {n} этого сообщения",
       "pause": "Пауза",
       "resume": "Возобновить",
       "resumeNow": "Продолжить сейчас",
@@ -31677,6 +31819,7 @@
       "budget": "Бюджет этого запроса…",
       "attachments": {
         "list": "Вложения",
+        "numberHint": "Файл {n}. Напишите «файл {n}» в сообщении, чтобы сослаться на него.",
         "viewNamed": "Просмотреть {name}",
         "remove": "Удалить",
         "removeTitle": "Удалить это вложение?",
@@ -31970,7 +32113,9 @@
       "unnamed": "Компьютер без имени",
       "nothingAllowed": "Пока ничего не разрешено",
       "allows": "{folders, plural, =0 {Нет папок} one {# папка} few {# папки} many {# папок} other {# папки}}, {programs, plural, =0 {нет программ} one {# программа} few {# программы} many {# программ} other {# программы}}",
+      "allowsAgents": "{count, plural, one {# агент кодирования} few {# агента кодирования} many {# агентов кодирования} other {# агентов кодирования}}",
       "allowsScreen": "Он может видеть экран",
+      "allowsHands": "Он может использовать мышь и клавиатуру",
       "allowsSites": "{count, plural, one {# сайт} few {# сайта} many {# сайтов} other {# сайтов}}",
       "chosenThere": "Это выбрано на самом компьютере. Bragnan показывает это здесь и не может изменить.",
       "disconnect": "Отключить",
@@ -32219,6 +32364,8 @@
       "sureDo": "Удалить"
     },
     "fileNotes": {
+      "deletedOn": "Удалено {date}",
+      "gone": "Удалено",
       "linked": {
         "title": "Связанные заметки",
         "from": "Упоминается в",
@@ -32576,6 +32723,7 @@
       "create_reminder": "Встановити нагадування",
       "create_task": "Створити завдання",
       "delegate": "Делегувати підзавдання",
+      "tell_helpers": "Обмін між помічниками",
       "other_requests": "Переглянути інші ваші запити",
       "tell_request": "Повідомлення між запитами",
       "wait_for_request": "Чекати на інший запит",
@@ -33149,6 +33297,7 @@
       "refused": "Не є частиною демо: на вашому власному Bragnan це працює."
     },
     "run": {
+      "fileNumber": "Файл {n} цього повідомлення",
       "pause": "Пауза",
       "resume": "Продовжити",
       "resumeNow": "Продовжити зараз",
@@ -33226,6 +33375,7 @@
       "budget": "Бюджет цього запиту…",
       "attachments": {
         "list": "Вкладення",
+        "numberHint": "Файл {n}. Напишіть «файл {n}» у повідомленні, щоб послатися на нього.",
         "viewNamed": "Переглянути {name}",
         "remove": "Видалити",
         "removeTitle": "Видалити це вкладення?",
@@ -33519,7 +33669,9 @@
       "unnamed": "Комп’ютер без назви",
       "nothingAllowed": "Поки нічого не дозволено",
       "allows": "{folders, plural, =0 {Жодної папки} one {# папка} few {# папки} many {# папок} other {# папки}}, {programs, plural, =0 {жодної програми} one {# програма} few {# програми} many {# програм} other {# програми}}",
+      "allowsAgents": "{count, plural, one {# агент кодування} few {# агенти кодування} many {# агентів кодування} other {# агента кодування}}",
       "allowsScreen": "Він може бачити екран",
+      "allowsHands": "Він може використовувати мишу та клавіатуру",
       "allowsSites": "{count, plural, one {# сайт} few {# сайти} many {# сайтів} other {# сайтів}}",
       "chosenThere": "Це вибрано на самому комп’ютері. Bragnan показує це тут і не може змінити.",
       "disconnect": "Відключити",
@@ -33768,6 +33920,8 @@
       "sureDo": "Видалити"
     },
     "fileNotes": {
+      "deletedOn": "Видалено {date}",
+      "gone": "Видалено",
       "linked": {
         "title": "Пов’язані нотатки",
         "from": "Названий у",

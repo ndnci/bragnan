@@ -195,7 +195,7 @@ pub struct Message {
     pub context_id: Option<Uuid>,
     /// Written in private mode: not remembered, deleted after a day.
     pub ephemeral: bool,
-    /// Attached files, in order (those the sender can still read).
+    /// Attached files, in the order they were sent: one that was deleted keeps its place, which is its number.
     pub attachments: Vec<Uuid>,
     #[serde(with = "time::serde::rfc3339")]
     pub created_at: OffsetDateTime,
@@ -203,8 +203,12 @@ pub struct Message {
 
 const MESSAGE_COLUMNS: &str =
     "id, conversation_id, role::text AS role, content, run_id, context_id, ephemeral,
-    ARRAY(SELECT a.file_id FROM message_attachments a WHERE a.message_id = messages.id ORDER BY a.position)
-        AS attachments,
+    ARRAY(SELECT x.file_id FROM (
+              SELECT a.file_id, a.position FROM message_attachments a WHERE a.message_id = messages.id
+              UNION
+              SELECT g.file_id, g.position FROM runs r JOIN run_files_gone g ON g.run_id = r.id
+              WHERE r.input_message_id = messages.id AND g.position IS NOT NULL) x
+          ORDER BY x.position) AS attachments,
     created_at";
 
 #[derive(Debug, Clone, Serialize, sqlx::FromRow)]
@@ -855,8 +859,8 @@ pub async fn sent_files(tx: &mut Tx, message: Uuid) -> Result<Vec<SentFile>, Err
              WHERE a.message_id = $1
              UNION ALL
              SELECT g.file_id, g.name, g.mime, 0, g.deleted_at, true, g.position
-             FROM run_files_gone g JOIN messages m ON m.run_id = g.run_id
-             WHERE m.id = $1 AND g.position IS NOT NULL AND NOT EXISTS (SELECT 1 FROM files f WHERE f.id = g.file_id)
+             FROM run_files_gone g JOIN runs r ON r.id = g.run_id
+             WHERE r.input_message_id = $1 AND g.position IS NOT NULL AND NOT EXISTS (SELECT 1 FROM files f WHERE f.id = g.file_id)
          ) x ORDER BY position",
     )
     .bind(message)

@@ -24,17 +24,18 @@ first, then what they taught by moving files, then these folders.
 
 **A warning when it matters.** The trash can be undone: it says nothing more. Deleting for good and emptying the trash say in how many
 of the person's conversations, rows of tables and robots the files are used. Only what the person can see is counted, so that the number tells them nothing
-of the others.
+of the others. A button lists these places, the latest 50 of each kind, with a link to each: the request, the row, the robot. Following
+one closes the question, and nothing is deleted. The words of a private request are not shown there.
 
 **A conversation says what it lost.** When a file is deleted for good, however it is, a trigger writes its name, its type and the day in
 `run_files_gone`, for the requests it was sent with and the one that made it. It goes with the request, and only the person whose
-request it is reads it. The app shows the name and the day in the place of the file, on one line, in the conversation, in the
+request it is reads it. The app shows the name and the day in the place of the file, the day as a badge, in the conversation, in the
 answer and in Files, in a browser and on the phone.
 
 ## Alternatives
 - *Rules made for everyone at first*: a rule needs a folder, is per workspace, and would have to be told apart from the person's own.
 - *Keeping the row of the file without its bytes*: every query on files would have to leave those rows out, for good.
-- *A badge above the place of the file*: it takes room to say what one line says.
+- *The day as plain text after the name*: it was tried first, and it did not stand out enough to say that the file is no longer there.
 - *Asking before the trash*: what one click undoes is not asked (AGENTS.md, rule 15).
 
 ## Consequences

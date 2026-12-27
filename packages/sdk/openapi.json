@@ -38939,7 +38939,7 @@
           },
           "title": {
             "type": "string",
-            "description": "The request (start of the message), the automation's name, or the first step's title (a\ncall from another app has no message)."
+            "description": "The request (start of the message), the automation's name, the part of a helper, or the first\nstep's title (a call from another app has no message)."
           },
           "tokens": {
             "type": "integer",
@@ -51537,19 +51537,69 @@
           }
         }
       },
+      "FileUsePlace": {
+        "type": "object",
+        "description": "One place where files are used.",
+        "required": [
+          "kind",
+          "files"
+        ],
+        "properties": {
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The names of the files that are used there."
+          },
+          "kind": {
+            "type": "string",
+            "description": "`conversation`, `row` or `robot`."
+          },
+          "link": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Its address in the app; nothing when it has none."
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What was asked, or the name of the row or of the robot; nothing when it has none, or when the request is private."
+          },
+          "within": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The topic of the conversation, or the table of the row."
+          }
+        }
+      },
       "FileUses": {
         "type": "object",
         "description": "Where files are used, among what the caller sees.",
         "required": [
           "conversations",
           "rows",
-          "robots"
+          "robots",
+          "places"
         ],
         "properties": {
           "conversations": {
             "type": "integer",
             "format": "int64",
             "description": "The caller's conversations where they were sent or made."
+          },
+          "places": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FileUsePlace"
+            },
+            "description": "Each of them, to open it: the latest ones, 50 of a kind at most."
           },
           "robots": {
             "type": "integer",
@@ -62550,6 +62600,7 @@
           "topics",
           "urgent",
           "together",
+          "helpers_talk",
           "corrections",
           "corrections_topics",
           "corrections_files",
@@ -62634,6 +62685,10 @@
           "health_online": {
             "type": "boolean",
             "description": "Online models may read what their phone says of their health (ADR-0217). What comes from an iPhone stays out."
+          },
+          "helpers_talk": {
+            "type": "boolean",
+            "description": "The helpers of one request tell each other what they find."
           },
           "hidden_words": {
             "type": "array",
@@ -73975,6 +74030,12 @@
             "description": "The whole list, empty for none."
           },
           "health_online": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "helpers_talk": {
             "type": [
               "boolean",
               "null"

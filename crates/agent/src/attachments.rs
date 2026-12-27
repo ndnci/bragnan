@@ -1,6 +1,7 @@
 //! Files attached to a message, as the model sees them.
 //!
-//! Every attachment is named (file, type, size, id) so the agent can refer to it. For the message
+//! Every attachment is named (file, type, size, id) so the agent can refer to it. Those of a message
+//! that has several are numbered as the person sees them, who may write "file 2". For the message
 //! the run answers, images are also given inline, made smaller when they are heavy (a model that does
 //! not see them is told so instead, see [`crate::sight`]), and small text files are given as their
 //! contents, marked as data from the file rather than instructions. Longer
@@ -52,7 +53,13 @@ pub async fn parts(
     can_read: bool,
 ) -> Vec<Part> {
     let mut out = Vec::new();
-    for id in ids {
+    for (i, id) in ids.iter().enumerate() {
+        // The number on the file's badge, in the apps: one that is gone keeps its own.
+        let which = if ids.len() > 1 {
+            format!(" {} of {}", i + 1, ids.len())
+        } else {
+            String::new()
+        };
         let found = match db.scoped(scope).await {
             Ok(mut tx) => {
                 let d = files::download(&mut tx, *id, None).await;
@@ -64,12 +71,12 @@ pub async fn parts(
         };
         let Some((d, _)) = found else {
             out.push(Part::Text {
-                text: format!("[Attached file {id}: no longer available]"),
+                text: format!("[Attached file{which}, file id {id}: no longer available]"),
             });
             continue;
         };
         let mut named = format!(
-            "[Attached file: {} ({}, {}), file id {}]",
+            "[Attached file{which}: {} ({}, {}), file id {}]",
             d.name,
             d.mime,
             human_size(d.size),

@@ -157,7 +157,7 @@ async fn full_web_and_mobile_flow() {
     assert_eq!(b["user"]["theme"], "dark");
     assert_eq!(
         b["user"]["preferences"],
-        json!({ "steps_open": false, "cards_open": true, "cards_hours": 0, "cards_private": true, "hologram": true, "layout": "instance", "layout_phone": "same", "sphere": "layout", "learning": "instance", "topics": "instance", "corrections": true, "corrections_topics": true, "corrections_files": true, "corrections_tasks": true, "corrections_approvals": true, "corrections_notifications": true, "corrections_drafts": true, "corrections_limits": true, "go_on_alone": 0, "tasks_alone": true, "urgent": "all", "together": true, "memory_tidy": "propose", "automation_care": true, "sort_files": true, "second_opinion": "free", "hide_personal": false, "hidden_words": [], "health_online": false, "header": [] })
+        json!({ "steps_open": false, "cards_open": true, "cards_hours": 0, "cards_private": true, "hologram": true, "layout": "instance", "layout_phone": "same", "sphere": "layout", "learning": "instance", "topics": "instance", "corrections": true, "corrections_topics": true, "corrections_files": true, "corrections_tasks": true, "corrections_approvals": true, "corrections_notifications": true, "corrections_drafts": true, "corrections_limits": true, "go_on_alone": 0, "tasks_alone": true, "urgent": "all", "together": true, "helpers_talk": true, "memory_tidy": "propose", "automation_care": true, "sort_files": true, "second_opinion": "free", "hide_personal": false, "hidden_words": [], "health_online": false, "header": [] })
     );
 
     // The two names, and the whole one from a client that does not know them (ADR-0120).
@@ -275,7 +275,7 @@ async fn full_web_and_mobile_flow() {
         if status == StatusCode::OK {
             assert_eq!(
                 b["user"]["preferences"],
-                json!({ "steps_open": false, "cards_open": false, "cards_hours": 72, "cards_private": true, "hologram": true, "layout": "instance", "layout_phone": "same", "sphere": "layout", "learning": "instance", "topics": "instance", "corrections": true, "corrections_topics": true, "corrections_files": true, "corrections_tasks": true, "corrections_approvals": true, "corrections_notifications": true, "corrections_drafts": true, "corrections_limits": true, "go_on_alone": 0, "tasks_alone": true, "urgent": "all", "together": true, "memory_tidy": "propose", "automation_care": true, "sort_files": true, "second_opinion": "free", "hide_personal": false, "hidden_words": [], "health_online": false, "header": [] })
+                json!({ "steps_open": false, "cards_open": false, "cards_hours": 72, "cards_private": true, "hologram": true, "layout": "instance", "layout_phone": "same", "sphere": "layout", "learning": "instance", "topics": "instance", "corrections": true, "corrections_topics": true, "corrections_files": true, "corrections_tasks": true, "corrections_approvals": true, "corrections_notifications": true, "corrections_drafts": true, "corrections_limits": true, "go_on_alone": 0, "tasks_alone": true, "urgent": "all", "together": true, "helpers_talk": true, "memory_tidy": "propose", "automation_care": true, "sort_files": true, "second_opinion": "free", "hide_personal": false, "hidden_words": [], "health_online": false, "header": [] })
             );
         } else {
             assert_eq!(b["fields"][0]["field"], "cards_hours", "{b}");
@@ -2182,7 +2182,7 @@ async fn files_upload_download_share_and_storage_admin() {
     assert_eq!(u["in_trash"], 37);
     assert_eq!(u["quota"], 10240_i64 * 1024 * 1024);
     // Before it goes for good: where it is used, alone and with the trash.
-    let nowhere = json!({ "conversations": 0, "rows": 0, "robots": 0 });
+    let nowhere = json!({ "conversations": 0, "rows": 0, "robots": 0, "places": [] });
     for uses in [
         format!("/api/v1/files/{id}/uses"),
         "/api/v1/files/trash/uses".into(),

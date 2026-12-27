@@ -111,6 +111,9 @@ export const useUrgentRule = () => usePreference("urgent", "all");
 /** Whether their requests work together (ADR-0173). */
 export const useTogether = () => usePreference("together", true);
 
+/** Whether the helpers of one request tell each other what they find (ADR-0188). */
+export const useHelpersTalk = () => usePreference("helpers_talk", true);
+
 /** Whether what the person corrects by hand teaches Bragnan (ADR-0134), and what of it does. */
 export const useCorrectionsOn = () => usePreference("corrections", true);
 export const CORRECTION_KINDS = [

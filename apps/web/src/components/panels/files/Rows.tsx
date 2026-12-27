@@ -36,10 +36,10 @@ import {
   type FileEntry,
   type Folder,
 } from "@/lib/api";
-import { useBeforeDeleting } from "@/lib/fileUses";
 import { InfoBadge, WordBadge } from "../../Explain";
 import { useNotify } from "../ui";
 import { formatBytes, officeKind } from "./format";
+import { useBeforeDeleting } from "./FileUses";
 
 export function FileIcon({ mime, size = 18 }: { mime: string; size?: number }) {
   const props = { size, stroke: 1.6, "aria-hidden": true } as const;

@@ -42,7 +42,7 @@ interface Web {
   blocks: Texts;
   waysOut: Texts;
   healthData: Texts & { days: Texts };
-  files: { linked: Texts; comments: Texts };
+  files: Texts & { linked: Texts; comments: Texts };
   menu: { items: { tables: { label: string } } };
   tables: Texts & { phone: Texts; empty: string; none: { about: string } };
   corrections: { proposals: Texts };
@@ -126,7 +126,7 @@ function shared() {
             run: {
               ...only(
                 web.run,
-                "pause resume resumeNow paused pauseRequested givesWay givesWayUnnamed waitsFor waitsForUnnamed stopping thinking success",
+                "fileNumber pause resume resumeNow paused pauseRequested givesWay givesWayUnnamed waitsFor waitsForUnnamed stopping thinking success",
               ),
               ...only(web.run.say, "queued held doing answering concluding done"),
               trap: web.run.trap,
@@ -140,7 +140,7 @@ function shared() {
               ),
               attachments: only(
                 web.composer.attachments,
-                "list viewNamed remove removeTitle removeBody insert insertNamed insertTooLong pastedText see characters cut tooMany",
+                "list numberHint viewNamed remove removeTitle removeBody insert insertNamed insertTooLong pastedText see characters cut tooMany",
               ),
               recent: only(web.composer.recent, "open title search empty noMatch error topic"),
               voice: only(web.composer.voice, "label starting transcribing finish cancel elapsed nothing"),
@@ -174,7 +174,7 @@ function shared() {
             computers: {
               ...only(
                 web.computers,
-                "title unnamed nothingAllowed allows allowsScreen allowsSites chosenThere disconnect disconnectAsk",
+                "title unnamed nothingAllowed allows allowsAgents allowsScreen allowsHands allowsSites chosenThere disconnect disconnectAsk",
               ),
               state: only(web.computers.state, "there paused away"),
             },
@@ -206,6 +206,7 @@ function shared() {
               sureDo: web.confirms.healthData.do,
             },
             fileNotes: {
+              ...only(web.files, "deletedOn gone"),
               linked: only(web.files.linked, "title from fromNone names namesNone missing"),
               comments: only(
                 web.files.comments,

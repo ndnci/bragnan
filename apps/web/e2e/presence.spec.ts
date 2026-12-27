@@ -1675,14 +1675,22 @@ test("together: a request hands work over to a new one, each says so, and the pe
   await expect(page).toHaveURL(new RegExp(handed.handed_by!));
 
   await page.goto("/account/agent");
-  const on = page.getByTestId("together-switch");
-  for (const wanted of [false, true]) {
-    const saved = page.waitForResponse(
-      (r) => r.request().method() === "PATCH" && r.url().endsWith("/api/v1/me"),
-    );
-    await on.click();
-    expect((await saved).ok()).toBe(true);
-    await expect(on).toBeChecked({ checked: wanted });
+  // The helpers of a request have a switch of their own, on at first too.
+  for (const [mine, other] of [
+    ["together-switch", "helpers-talk-switch"],
+    ["helpers-talk-switch", "together-switch"],
+  ] as const) {
+    const on = page.getByTestId(mine);
+    await expect(on).toBeChecked();
+    for (const wanted of [false, true]) {
+      const saved = page.waitForResponse(
+        (r) => r.request().method() === "PATCH" && r.url().endsWith("/api/v1/me"),
+      );
+      await on.click();
+      expect((await saved).ok()).toBe(true);
+      await expect(on).toBeChecked({ checked: wanted });
+      await expect(page.getByTestId(other)).toBeChecked();
+    }
   }
   await page.goto("/");
 });
@@ -3750,6 +3758,9 @@ test("composer: attached files go to Files and the agent receives them", async (
   await list.getByRole("button", { name: "Delete brief.txt for good" }).click();
   const sure = page.getByRole("dialog").filter({ hasText: "This cannot be undone." });
   await expect(sure).toContainText("Used in: 1 conversation.");
+  // Each place can be opened from there.
+  await sure.getByRole("button", { name: "See where" }).click();
+  await expect(sure.getByRole("link", { name: /Summarize this/ })).toHaveAttribute("href", /\/requests\//);
   await sure.getByRole("button", { name: "Delete for good" }).click();
   await expect(list.getByRole("button", { name: "Delete brief.txt for good" })).toHaveCount(0);
   await dialog
@@ -3821,6 +3832,37 @@ async function drop(on: Locator, what: { file?: string; text?: string }) {
     return send("drop");
   }, what);
 }
+
+test("composer: several files are numbered, as the agent is told", async () => {
+  const list = page.getByRole("list", { name: "Attachments" });
+  const numbers = (of: Locator) => of.locator("[data-file-number]");
+  const picker = page.locator('form input[type="file"]');
+  const text = (name: string) => ({ name, mimeType: "text/plain", buffer: Buffer.from(`This is ${name}.`) });
+  await picker.setInputFiles(text("north.txt"));
+  await expect(list).toContainText("north.txt");
+  await expect(numbers(list)).toHaveCount(0);
+  await picker.setInputFiles([text("south.txt"), text("east.txt")]);
+  await expect(numbers(list)).toHaveCount(3);
+  await numbers(list).nth(1).hover();
+  await expect(page.getByRole("tooltip")).toContainText("Write “file 2” in your message");
+  await page.screenshot({ path: "e2e/.results/composer-numbers.png" });
+  // Without the first one, the others are counted again.
+  await page.getByRole("button", { name: "Remove north.txt" }).click();
+  await page
+    .getByRole("dialog", { name: "Remove this attachment?" })
+    .getByRole("button", { name: "Remove", exact: true })
+    .click();
+  await expect(numbers(list)).toHaveCount(2);
+  await expect(list.getByRole("listitem").filter({ hasText: "east.txt" })).toContainText("File 2.");
+
+  await page.getByRole("textbox", { name: "Message Bragnan" }).fill("Read file 2");
+  await page.getByRole("button", { name: "Send", exact: true }).click();
+  await expect(numbers(page.getByRole("list", { name: "Attached files" }))).toHaveCount(2);
+  const reply = page.getByTestId("agent-reply");
+  // The model of the tests repeats only the beginning of what it got.
+  await expect(reply).toContainText("Attached file 1 of 2: south.txt", { timeout: 30_000 });
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible();
+});
 
 test("composer: a file dropped anywhere is attached, a dropped text is left to the browser", async () => {
   const list = page.getByRole("list", { name: "Attachments" });

@@ -35,7 +35,7 @@ import {
   type RunView,
 } from "@bragnan/client";
 import { screensOf } from "@bragnan/client/screens";
-import { addFiles, addText, pastedBetween, withReferences } from "@bragnan/client/draft";
+import { addFiles, addText, pastedBetween, stillThere, withReferences } from "@bragnan/client/draft";
 import type { NextModel } from "@bragnan/client/modelChoice";
 import { stagesOf } from "@bragnan/client/stages";
 import { subjectOf } from "@bragnan/client/tools";
@@ -596,10 +596,11 @@ export default function Chat() {
   };
 
   /** Asks the same again, with its files, to this model if there is one. */
-  const askAgain = async ({ runId, text, files = [] }: Turn, model: NextModel | null) => {
+  const askAgain = async ({ runId, text }: Turn, model: NextModel | null) => {
     try {
       const whole = await unwrap(api.GET("/api/v1/runs/{id}", { params: { path: { id: runId } } }));
-      const kept = { ids: whole.attachments ?? [], names: files };
+      const there = stillThere(whole.files);
+      const kept = { ids: there.map((f) => f.id), names: there.map((f) => f.name) };
       await send({ ...asking(whole.question ?? text), model }, true, false, kept);
     } catch (e) {
       setError(said(e));

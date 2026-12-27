@@ -24,7 +24,9 @@ import { useFormatter, useTranslations } from "use-intl";
 import { keepPicture } from "@/native";
 import { useApp } from "@/state";
 import { Act } from "./answer/parts";
+import { FileNumber } from "./FileNumber";
 import { Icon } from "./icons";
+import { Badge } from "./kit";
 import { useTheme } from "./theme";
 import { Text } from "@/ui/Text";
 
@@ -64,7 +66,7 @@ const pathsOf = ({ file, path }: Shown, small: boolean) =>
 
 /** What a conversation keeps of a file that was deleted for good, where it was: its name and the day. */
 function Gone({ file, name, at }: { file: string; name: string; at?: string }) {
-  const t = useTranslations("files");
+  const t = useTranslations("shared.fileNotes");
   const format = useFormatter();
   const theme = useTheme();
   const { api, instance } = useApp();
@@ -79,9 +81,9 @@ function Gone({ file, name, at }: { file: string; name: string; at?: string }) {
   return (
     <View style={[styles.gone, { borderColor: theme.line }]}>
       <Text style={[styles.goneName, { color: theme.muted }]}>{data?.name ?? name}</Text>
-      <Text style={[styles.goneDay, { color: theme.muted }]}>
-        {day ? t("deletedOn", { date: format.dateTime(new Date(day), { dateStyle: "long" }) }) : t("gone")}
-      </Text>
+      <Badge icon="trash" tone="danger">
+        {day ? t("deletedOn", { date: format.dateTime(new Date(day), { dateStyle: "medium" }) }) : t("gone")}
+      </Badge>
     </View>
   );
 }
@@ -325,26 +327,34 @@ const drawingOf = (mime: string) =>
  * request sent from here, none means that nothing is asked; unknown for one opened later.
  */
 export function Sent({ runId, names }: { runId: string; names?: string[] }) {
+  const t = useTranslations("shared.run");
   const theme = useTheme();
   const { api, session } = useApp();
   const { data } = useQuery({
-    queryKey: ["run-files", session?.instance.id, runId],
+    queryKey: ["sent-files", session?.instance.id, runId],
     enabled: !!api && names?.length !== 0,
     // They were sent: only one that is deleted changes them.
     staleTime: 5 * 60_000,
-    queryFn: async () =>
-      (await unwrap(api!.GET("/api/v1/runs/{id}", { params: { path: { id: runId } } }))).files ?? null,
+    queryFn: async () => {
+      const run = await unwrap(api!.GET("/api/v1/runs/{id}", { params: { path: { id: runId } } }));
+      return { files: run.files ?? null, sent: run.attachments ?? [] };
+    },
   });
-  const pictures = (data ?? [])
+  const files = data?.files;
+  // The place it was sent in, which is also what the assistant was told: one deleted since keeps its number.
+  const badge = (at: number, of: number, style?: StyleProp<ViewStyle>) =>
+    of > 1 && at >= 0 && <FileNumber n={at + 1} label={t("fileNumber", { n: at + 1 })} style={style} />;
+  const sent = data?.sent ?? [];
+  const pictures = (files ?? [])
     .filter((f) => !f.gone && f.mime.startsWith("image/"))
     .map((f): Shown => ({ file: f.id, caption: f.name }));
-  const others = (data ?? []).filter((f) => !f.gone && !f.mime.startsWith("image/"));
-  const gone = (data ?? []).filter((f) => f.gone);
+  const others = (files ?? []).filter((f) => !f.gone && !f.mime.startsWith("image/"));
+  const gone = (files ?? []).filter((f) => f.gone);
   const { show, viewer } = useViewer(pictures);
   if (names?.length === 0) return null;
   const name = [styles.sentName, { color: theme.text }];
   const chip = [styles.sentFile, { backgroundColor: theme.surface, borderColor: theme.line }];
-  if (!data)
+  if (!files)
     return names ? (
       <View style={styles.sent}>
         {names.map((n, i) => (
@@ -353,6 +363,7 @@ export function Sent({ runId, names }: { runId: string; names?: string[] }) {
             <Text numberOfLines={2} style={name}>
               {n}
             </Text>
+            {badge(i, names.length)}
           </View>
         ))}
       </View>
@@ -362,12 +373,14 @@ export function Sent({ runId, names }: { runId: string; names?: string[] }) {
       {pictures.length > 0 && (
         <View style={styles.sent}>
           {pictures.map((p, i) => (
-            <Small
-              key={p.file}
-              picture={p}
-              onPress={() => show(i)}
-              style={pictures.length === 1 ? styles.sentAlone : styles.sentOne}
-            />
+            <View key={p.file}>
+              <Small
+                picture={p}
+                onPress={() => show(i)}
+                style={pictures.length === 1 ? styles.sentAlone : styles.sentOne}
+              />
+              {badge(sent.indexOf(p.file!), sent.length, styles.sentNumber)}
+            </View>
           ))}
         </View>
       )}
@@ -387,6 +400,7 @@ export function Sent({ runId, names }: { runId: string; names?: string[] }) {
               <Text numberOfLines={2} style={name}>
                 {f.name}
               </Text>
+              {badge(sent.indexOf(f.id), sent.length)}
             </Pressable>
           ))}
         </View>
@@ -394,7 +408,10 @@ export function Sent({ runId, names }: { runId: string; names?: string[] }) {
       {gone.length > 0 && (
         <View style={styles.sent}>
           {gone.map((f) => (
-            <Gone key={f.id} file={f.id} name={f.name} at={f.deleted_at ?? undefined} />
+            <View key={f.id} style={styles.sentGone}>
+              <Gone file={f.id} name={f.name} at={f.deleted_at ?? undefined} />
+              {badge(sent.indexOf(f.id), sent.length)}
+            </View>
           ))}
         </View>
       )}
@@ -404,9 +421,13 @@ export function Sent({ runId, names }: { runId: string; names?: string[] }) {
 }
 
 const styles = StyleSheet.create({
+  sentGone: { flexDirection: "row", alignItems: "center", gap: 6, maxWidth: "100%" },
   alt: { fontSize: 14, lineHeight: 20, padding: 8 },
   gone: {
+    // Beside its number, which stays on the screen.
+    flexShrink: 1,
     alignSelf: "flex-start",
+    gap: 4,
     maxWidth: "100%",
     paddingHorizontal: 10,
     paddingVertical: 6,
@@ -415,7 +436,6 @@ const styles = StyleSheet.create({
     borderRadius: 10,
   },
   goneName: { fontSize: 14, lineHeight: 20 },
-  goneDay: { fontSize: 12, lineHeight: 16 },
   picture: { width: "100%", maxHeight: 420, borderRadius: 10 },
   filling: { width: "100%", height: "100%" },
   frame: { overflow: "hidden", borderRadius: 14, justifyContent: "center" },
@@ -442,6 +462,7 @@ const styles = StyleSheet.create({
     gap: 6,
     maxWidth: "85%",
   },
+  sentNumber: { position: "absolute", bottom: 5, end: 5 },
   sentOne: { width: 96, height: 96 },
   sentAlone: { width: 200, height: 150 },
   sentFile: {

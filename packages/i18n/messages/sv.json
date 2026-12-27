@@ -202,6 +202,7 @@
     "tooLong": "Ett meddelande kan ha högst {max, number} tecken: förkorta det med {over, number}.",
     "attachments": {
       "list": "Bilagor",
+      "numberHint": "Fil {n}. Skriv ”fil {n}” i ditt meddelande för att tala om den här.",
       "view": "Visa",
       "viewTab": "Visa i en ny flik",
       "viewNamed": "Visa {name}",
@@ -2183,6 +2184,7 @@
       "hypothesis": "gissning"
     },
     "attached": "Bifogade filer",
+    "fileNumber": "Fil {n} i det här meddelandet",
     "filed": {
       "moved": "Det här handlar om något annat, så Bragnan arkiverade det under ditt ämne ”{title}”.",
       "openedNew": "Det här handlar om något annat, så Bragnan öppnade ett ämne för det: ”{title}”.",
@@ -3235,9 +3237,11 @@
     "handedByUnnamed": "Överlämnad av en annan av dina förfrågningar",
     "setting": {
       "title": "Förfrågningar som arbetar tillsammans",
-      "about": "Dina förfrågningar kan se varandra, berätta för varandra vad de hittade, vänta på varandra och lämna över ett arbete till en ny förfrågan. Du ser allt i deras steg. Privata förfrågningar hålls åtskilda.",
+      "about": "Dina förfrågningar kan se varandra, berätta för varandra vad de har hittat, vänta på varandra och överlämna ett arbete till en ny förfrågan. Hjälparna i en förfrågan berättar också för varandra vad de hittar. Du ser allt i deras steg. Privata förfrågningar står skilda från de andra.",
       "label": "Mina förfrågningar arbetar tillsammans",
       "help": "Av: varje förfrågan arbetar ensam.",
+      "helpers": "Hjälparna i en förfrågan berättar för varandra vad de hittar",
+      "helpersHelp": "Det en hittar når de andra medan de arbetar. Av: varje hjälpare arbetar ensam.",
       "offHere": "En administratör har stängt av detta för alla."
     }
   },
@@ -5055,12 +5059,20 @@
     "modifiedOn": "Ändrad {date}",
     "deletedOn": "Raderad {date}",
     "gone": "Borttagen",
+    "goneInfo": "Den här filen har raderats permanent. Endast dess namn och detta datum finns kvar här.",
     "uses": {
       "in": "Används i: {places}.",
       "conversations": "{count, plural, one {# konversation} other {# konversationer}}",
       "rows": "{count, plural, one {# tabellrad} other {# tabellrader}}",
       "robots": "{count, plural, one {# robot} other {# robotar}}",
-      "left": "I konversationer blir bara namnet och datumet kvar."
+      "left": "I konversationer blir bara namnet och datumet kvar.",
+      "show": "Visa var",
+      "hide": "Dölj listan",
+      "list": "Var den används",
+      "more": "{count, plural, one {och # annan} other {och # andra}}",
+      "conversation": "Konversation",
+      "row": "Tabellrad",
+      "robot": "Robot"
     },
     "tidy": {
       "title": "Filer sorteras automatiskt",
@@ -12307,6 +12319,7 @@
       "create_reminder": "Ställ in en påminnelse",
       "create_task": "Skapa en uppgift",
       "delegate": "Delegera en deluppgift",
+      "tell_helpers": "Dela mellan hjälparna",
       "other_requests": "Se dina andra förfrågningar",
       "tell_request": "Meddelande mellan förfrågningar",
       "wait_for_request": "Vänta på en annan förfrågan",
@@ -12476,6 +12489,7 @@
       "create_reminder": "Påminner dig om något vid en given tidpunkt, en gång eller regelbundet.",
       "create_task": "Lägger till en uppgift, med ett datum, en prioritet, en lista eller en påminnelse.",
       "delegate": "Ger en del av arbetet till en hjälpare, med samma behörigheter.",
+      "tell_helpers": "Låter en hjälpare berätta för de andra i samma förfrågan vad den hittade.",
       "other_requests": "Tittar på vad dina andra förfrågningar gör, eller vad de hittade.",
       "tell_request": "Berättar för en annan av dina förfrågningar något den behöver.",
       "wait_for_request": "Väntar på att en annan av dina förfrågningar ska avslutas och använder sedan dess resultat.",
@@ -12645,6 +12659,7 @@
       "create_reminder": "Påminner dig om något vid den tid du anger, en gång eller varje dag, vardag, vecka eller månad. Den kommer under Påminnelser, och på din telefon och chattar när de är anslutna.",
       "create_task": "Lägger till en uppgift för dig, med anteckningar, ett datum, en prioritet, en lista, etiketter, en påminnelse eller en överordnad uppgift. En uppgift du inte bad om är bara föreslagen: den väntar i din inkorg tills du accepterar den.",
       "delegate": "Ger en oberoende del av en större uppgift till en hjälpare, för att arbeta med den separat. Hjälparen har samma behörigheter, aldrig mer, och kan inte be dig godkänna något.",
+      "tell_helpers": "Hjälparna i en förfrågan arbetar sida vid sida. Med detta berättar en för de andra något som ändrar deras del eller sparar dem arbete: ett faktum, en redan läst sida, en återvändsgränd. De läser det före nästa steg. Du ser det i varje hjälpares steg. Det är bara information: det beordrar inget, tillåter inget som du inte har tillåtit, lämnar aldrig förfrågan, och ett lösenord eller en nyckel avvisas. En hjälpare skickar bara några få, och de är korta.",
       "other_requests": "Ger listan över dina förfrågningar som pågår eller avslutats under det senaste dygnet: deras titel, vad du frågade och var de är. Den läser endast dina egna förfrågningar, aldrig privata, och ändrar ingenting.",
       "tell_request": "Lägger till några ord till en annan av dina pågående förfrågningar, som läser dem före nästa steg: något som hittats, en fil som skapats, ett beslut du tagit. Du ser meddelandet i båda förfrågningarnas steg. Det är endast information: det beordrar ingenting, tillåter ingenting du inte redan tillåtit, och ett lösenord eller en nyckel avvisas. En förfrågan skickar högst 10 meddelanden.",
       "wait_for_request": "Pausar denna förfrågan tills en annan av dina avslutas, som standard en timme och högst ett dygn, och läser sedan dess svar. Det kostar inget under tiden, och ”Fortsätt nu” avslutar väntan. Två förfrågningar väntar aldrig på varandra.",
@@ -13709,9 +13724,9 @@
       },
       "feature_requests_together": {
         "name": "Förfrågningar som arbetar tillsammans",
-        "about": "En persons förfrågningar ser varandra, berättar för varandra vad de hittade, väntar på varandra och lämnar över arbete till en ny förfrågan. Aldrig från en person till en annan, och aldrig med privata förfrågningar.",
+        "about": "Förfrågningarna från en person ser varandra, berättar för varandra vad de hittade, väntar på varandra och överlämnar arbete till en ny förfrågan, och hjälparna i en förfrågan berättar för varandra vad de hittar. Aldrig från en person till en annan, och aldrig mellan en privat förfrågan och en annan.",
         "value_on": "På: varje person kan stänga av det för sina egna förfrågningar",
-        "value_off": "Av: varje förfrågan arbetar ensam"
+        "value_off": "Av: varje förfrågan och varje hjälpare arbetar ensam"
       },
       "feature_openai_api": {
         "name": "Andra program pratar med Bragnan som med en modell",

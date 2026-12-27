@@ -12,9 +12,10 @@ use bragnan_agent::runs::{self, StartRun};
 use bragnan_db::testing::fresh_db;
 use bragnan_db::{Db, Scope, sqlx};
 use bragnan_files::organize::{self, Mode, RuleInput};
-use bragnan_files::places::{self, Uses};
+use bragnan_files::places::{self, UsePlace, Uses};
 use bragnan_files::{self as files, File, Limits, Patch, Stores, Upload};
 use bragnan_storage::stage::stage_bytes;
+use bragnan_tables::{self as tables, Actor, rows};
 use serde_json::json;
 use uuid::Uuid;
 
@@ -211,22 +212,30 @@ async fn a_conversation_remembers_the_files_deleted_for_good() {
         lab.sent(me, "lost.txt").await,
     );
     let (run, message) = lab.ask(me, vec![first.id, lost.id, second.id]).await;
-    lab.ask(me, vec![lost.id]).await;
+    let (again, _) = lab.ask(me, vec![lost.id]).await;
     let made = lab.made(me, "made.txt", run).await;
 
     let mut tx = lab.db.scoped(me).await.unwrap();
-    let in_two = Uses {
-        conversations: 2,
-        ..Default::default()
+    let in_two = places::uses(&mut tx, lost.id).await.unwrap();
+    assert_eq!((in_two.conversations, in_two.rows, in_two.robots), (2, 0, 0));
+    // Each of them can be opened, the latest first.
+    let place = |run: Uuid| UsePlace {
+        kind: "conversation",
+        title: Some("Read this".into()),
+        within: None,
+        link: Some(format!("/requests/{run}")),
+        files: vec!["lost.txt".into()],
     };
-    assert_eq!(places::uses(&mut tx, lost.id).await.unwrap(), in_two);
+    assert_eq!(in_two.places, [place(again), place(run)]);
     assert_eq!(places::uses(&mut tx, made.id).await.unwrap().conversations, 1);
     assert_eq!(places::trash_uses(&mut tx, None).await.unwrap(), Uses::default());
 
     // In the trash, it is still there and says since when.
     files::trash(&mut tx, lost.id).await.unwrap();
     files::trash(&mut tx, made.id).await.unwrap();
-    assert_eq!(places::trash_uses(&mut tx, None).await.unwrap(), in_two);
+    let trash = places::trash_uses(&mut tx, None).await.unwrap();
+    assert_eq!((trash.conversations, trash.places.len()), (2, 2));
+    assert_eq!(trash.places[1].files, ["lost.txt", "made.txt"]);
     let sent = runs::sent_files(&mut tx, message).await.unwrap();
     assert_eq!(sent.len(), 3);
     assert!(sent[1].deleted_at.is_some() && !sent[1].gone);
@@ -247,6 +256,10 @@ async fn a_conversation_remembers_the_files_deleted_for_good() {
         [("first.txt", false), ("lost.txt", true), ("second.txt", false)]
     );
     assert!(sent[1].deleted_at.is_some());
+    // It keeps its number, so that the others keep theirs: "the third file" is still the same one.
+    let run = runs::get(&mut tx, run).await.unwrap();
+    let asked = runs::question(&mut tx, &run).await.unwrap().unwrap();
+    assert_eq!(asked.attachments, [first.id, lost.id, second.id]);
     assert_eq!(places::gone(&mut tx, made.id).await.unwrap().name, "made.txt");
     drop(tx);
 
@@ -281,4 +294,58 @@ async fn a_conversation_remembers_the_files_deleted_for_good() {
         .await
         .unwrap();
     assert_eq!(left().await, 0);
+}
+
+#[tokio::test]
+async fn the_rows_and_the_private_requests_that_use_a_file_are_named() {
+    let lab = Lab::new().await;
+    let tenant = Uuid::now_v7();
+    let me = common::seed(&lab.db, tenant, "ada@example.test", false).await;
+    let other = common::seed(&lab.db, tenant, "bob@example.test", false).await;
+    let quote = lab.sent(me, "quote.pdf").await;
+
+    let mut tx = lab.db.scoped(me).await.unwrap();
+    let actor = Actor::user(me.user_id);
+    let columns = json!({ "name": "Works", "fields": [
+        { "name": "Document", "kind": "file" }, { "name": "Room", "kind": "text" }
+    ] });
+    let table = tables::create(&mut tx, actor, serde_json::from_value(columns).unwrap())
+        .await
+        .unwrap()
+        .table
+        .id;
+    let lines = json!({ "rows": [
+        { "cells": { "Document": quote.id, "Room": "Kitchen" } }, { "cells": { "Room": "Attic" } }
+    ] });
+    let saved = rows::save(&mut tx, actor, table, serde_json::from_value(lines).unwrap())
+        .await
+        .unwrap();
+    let uses = places::uses(&mut tx, quote.id).await.unwrap();
+    let kitchen = UsePlace {
+        kind: "row",
+        title: Some("Kitchen".into()),
+        within: Some("Works".into()),
+        link: Some(format!("/tables/{table}/rows/{}", saved.created[0])),
+        files: vec!["quote.pdf".into()],
+    };
+    assert_eq!((uses.conversations, uses.rows), (0, 1));
+    assert_eq!(uses.places, [kitchen]);
+    tx.commit().await.unwrap();
+
+    // The words of a private request are not repeated; it can still be opened.
+    let (run, message) = lab.ask(me, vec![quote.id]).await;
+    sqlx::query("UPDATE messages SET ephemeral = true WHERE id = $1")
+        .bind(message)
+        .execute(lab.db.system())
+        .await
+        .unwrap();
+    let mut tx = lab.db.scoped(me).await.unwrap();
+    let uses = places::uses(&mut tx, quote.id).await.unwrap();
+    assert_eq!((uses.conversations, uses.rows), (1, 1));
+    assert_eq!(uses.places[0].title, None);
+    assert_eq!(uses.places[0].link, Some(format!("/requests/{run}")));
+    drop(tx);
+
+    let mut tx = lab.db.scoped(other).await.unwrap();
+    assert!(places::uses(&mut tx, quote.id).await.is_err());
 }

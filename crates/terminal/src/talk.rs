@@ -595,7 +595,14 @@ impl Chat {
                 let path = Path::new(rest);
                 ensure!(path.is_file(), "no such file: {}", clean(rest));
                 self.with.files.push(path.to_owned());
-                said("It goes with your next message.");
+                let n = self.with.files.len();
+                if n == 1 {
+                    said("It goes with your next message.");
+                } else {
+                    said(&format!(
+                        "It goes with your next message, as file {n}: write “file {n}” to talk about it."
+                    ));
+                }
             }
             "model" if rest.is_empty() => {
                 self.with.model = None;

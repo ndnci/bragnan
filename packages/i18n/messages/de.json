@@ -202,6 +202,7 @@
     "tooLong": "Eine Nachricht fasst höchstens {max, number} Zeichen: Kürze sie um {over, number}.",
     "attachments": {
       "list": "Anhänge",
+      "numberHint": "Datei {n}. Schreib „Datei {n}“ in deine Nachricht, um diese zu meinen.",
       "view": "Ansehen",
       "viewTab": "In einem neuen Tab ansehen",
       "viewNamed": "{name} ansehen",
@@ -2183,6 +2184,7 @@
       "hypothesis": "Vermutung"
     },
     "attached": "Angehängte Dateien",
+    "fileNumber": "Datei {n} dieser Nachricht",
     "filed": {
       "moved": "Dies betrifft etwas anderes, daher hat Bragnan es unter dein Thema „{title}“ eingeordnet.",
       "openedNew": "Dies betrifft etwas anderes, daher hat Bragnan ein neues Thema dafür eröffnet: „{title}“.",
@@ -3235,9 +3237,11 @@
     "handedByUnnamed": "Übergeben von einer anderen deiner Anfragen",
     "setting": {
       "title": "Anfragen, die zusammenarbeiten",
-      "about": "Deine Anfragen können einander sehen, sich mitteilen, was sie gefunden haben, aufeinander warten und eine Aufgabe an eine neue Anfrage übergeben. Du siehst alles in ihren Schritten. Private Anfragen bleiben getrennt.",
+      "about": "Deine Anfragen können einander sehen, einander mitteilen, was sie gefunden haben, aufeinander warten und ein Stück Arbeit an eine neue Anfrage übergeben. Die Helfer einer Anfrage teilen einander ebenfalls mit, was sie finden. Du siehst alles in ihren Schritten. Private Anfragen bleiben von den anderen getrennt.",
       "label": "Meine Anfragen arbeiten zusammen",
       "help": "Aus: Jede Anfrage arbeitet allein.",
+      "helpers": "Die Helfer einer Anfrage teilen einander mit, was sie finden",
+      "helpersHelp": "Was einer findet, erreicht die anderen, während sie arbeiten. Aus: Jeder Helfer arbeitet allein.",
       "offHere": "Ein Administrator hat dies für alle deaktiviert."
     }
   },
@@ -5055,12 +5059,20 @@
     "modifiedOn": "Geändert am {date}",
     "deletedOn": "Gelöscht am {date}",
     "gone": "Gelöscht",
+    "goneInfo": "Diese Datei wurde endgültig gelöscht. Nur ihr Name und dieser Tag werden hier aufbewahrt.",
     "uses": {
       "in": "Verwendet in: {places}.",
       "conversations": "{count, plural, one {# Unterhaltung} other {# Unterhaltungen}}",
       "rows": "{count, plural, one {# Tabellenzeile} other {# Tabellenzeilen}}",
       "robots": "{count, plural, one {# Roboter} other {# Roboter}}",
-      "left": "In Unterhaltungen bleiben nur der Name und das Datum."
+      "left": "In Unterhaltungen bleiben nur der Name und das Datum.",
+      "show": "Zeigen, wo",
+      "hide": "Liste ausblenden",
+      "list": "Wo es verwendet wird",
+      "more": "{count, plural, one {und # weiteres} other {und # weitere}}",
+      "conversation": "Unterhaltung",
+      "row": "Tabellenzeile",
+      "robot": "Roboter"
     },
     "tidy": {
       "title": "Dateien automatisch einsortieren",
@@ -12307,6 +12319,7 @@
       "create_reminder": "Eine Erinnerung einstellen",
       "create_task": "Eine Aufgabe anlegen",
       "delegate": "Eine Teilaufgabe delegieren",
+      "tell_helpers": "Unter Helfern austauschen",
       "other_requests": "Deine anderen Anfragen anzeigen",
       "tell_request": "Nachricht zwischen Anfragen",
       "wait_for_request": "Auf andere Anfrage warten",
@@ -12476,6 +12489,7 @@
       "create_reminder": "Erinnert dich zu einer bestimmten Zeit an etwas, einmal oder regelmäßig.",
       "create_task": "Fügt eine Aufgabe hinzu, mit Datum, Priorität, Liste oder Erinnerung.",
       "delegate": "Gibt einen Teil der Arbeit an einen Helfer ab, mit denselben Rechten.",
+      "tell_helpers": "Ermöglicht es einem Helfer, den anderen derselben Anfrage mitzuteilen, was er gefunden hat.",
       "other_requests": "Zeigt an, was deine anderen Anfragen tun oder gefunden haben.",
       "tell_request": "Teilt einer anderen deiner Anfragen etwas mit, das sie benötigt.",
       "wait_for_request": "Wartet auf das Ende einer anderen deiner Anfragen und verwendet dann deren Ergebnis.",
@@ -12645,6 +12659,7 @@
       "create_reminder": "Erinnert dich zur genannten Zeit an etwas, einmal oder jeden Tag, Werktag, jede Woche oder jeden Monat. Die Erinnerung kommt unter Erinnerungen an, und auf deinem Telefon und in deinen Chats, wenn sie verbunden sind.",
       "create_task": "Legt eine Aufgabe für dich an, mit Notizen, Datum, Priorität, Liste, Labels, Erinnerung oder übergeordneter Aufgabe. Eine Aufgabe, um die du nicht gebeten hast, wird nur vorgeschlagen: Sie wartet im Posteingang auf deine Zustimmung.",
       "delegate": "Gibt einen unabhängigen Teil einer größeren Aufgabe an einen Helfer, der ihn getrennt bearbeitet. Der Helfer hat dieselben Rechte, nie mehr, und kann dich um keine Genehmigung bitten.",
+      "tell_helpers": "Die Helfer einer Anfrage arbeiten Seite an Seite. Damit teilt einer den anderen etwas mit, das ihren Teil ändert oder ihnen Arbeit erspart: eine Tatsache, eine bereits gelesene Seite, eine Sackgasse. Sie lesen es vor ihrem nächsten Schritt. Du siehst es in den Schritten jedes einzelnen. Es ist nur Information: es ordnet nichts an, erlaubt nichts, was du nicht erlaubt hast, verlässt nie die Anfrage, und ein Passwort oder ein Schlüssel wird abgelehnt. Ein Helfer sendet nur wenige, und sie sind kurz.",
       "other_requests": "Gibt die Liste deiner laufenden oder in den letzten 24 Stunden beendeten Anfragen aus: deren Titel, deine Frage und deren Status. Es liest nur deine eigenen Anfragen, niemals private, und ändert nichts.",
       "tell_request": "Fügt einer anderen deiner laufenden Anfragen ein paar Worte hinzu, die diese vor ihrem nächsten Schritt liest: etwas Gefundenes, eine erstellte Datei, eine getroffene Entscheidung. Du siehst die Nachricht in den Schritten beider. Es handelt sich nur um Informationen: Es ordnet nichts an, erlaubt nichts, was du nicht erlaubt hast, und ein Passwort oder Schlüssel wird abgelehnt. Eine Anfrage sendet maximal 10 Nachrichten.",
       "wait_for_request": "Pausiert diese Anfrage, bis eine andere deiner Anfragen endet, standardmäßig eine Stunde und maximal einen Tag, und liest dann deren Antwort. Es kostet in der Zwischenzeit nichts, und „Jetzt fortfahren“ beendet die Wartezeit. Zwei Anfragen warten nie aufeinander.",
@@ -13709,9 +13724,9 @@
       },
       "feature_requests_together": {
         "name": "Anfragen, die zusammenarbeiten",
-        "about": "Die Anfragen einer Person sehen einander, teilen einander mit, was sie gefunden haben, warten aufeinander und übergeben Aufgaben an eine neue Anfrage. Niemals von einer Person zur anderen und niemals mit privaten Anfragen.",
+        "about": "Die Anfragen einer Person sehen einander, teilen einander mit, was sie gefunden haben, warten aufeinander und übergeben Arbeit an eine neue Anfrage, und die Helfer einer Anfrage teilen einander mit, was sie finden. Niemals von einer Person zur anderen und niemals zwischen einer privaten Anfrage und einer anderen.",
         "value_on": "Ein: Jede Person kann es für ihre eigenen Anfragen deaktivieren",
-        "value_off": "Aus: Jede Anfrage arbeitet allein"
+        "value_off": "Aus: jede Anfrage und jeder Helfer arbeiten allein"
       },
       "feature_openai_api": {
         "name": "Andere Programme sprechen mit Bragnan wie mit einem Modell",

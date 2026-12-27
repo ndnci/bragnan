@@ -41,7 +41,6 @@ import {
   type FileQuery,
 } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
-import { useBeforeDeleting } from "@/lib/fileUses";
 import { usePanelPage } from "@/lib/scrollMemory";
 import { useUi, usePanelRoute } from "@/lib/store";
 import { type RouteOf } from "@/lib/routes";
@@ -55,6 +54,7 @@ import { FileRow, FolderRow } from "./files/Rows";
 import { Sorting } from "./files/Sorting";
 import { formatBytes } from "./files/format";
 import { Card, Empty, useNotify, ListSkeleton } from "./ui";
+import { useBeforeDeleting } from "./files/FileUses";
 import { Select } from "../Select";
 
 type View = "all" | "favorites" | "trash" | "sorting";
