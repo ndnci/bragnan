@@ -13,13 +13,13 @@ that changes the work of another was only read by the main agent, once all of th
 
 - **Each one knows the parts of the others**: their titles, under its own task, with the words "leave them to it". The titles are those of
   the main agent, which wrote its task too.
-- **One tool, `tell_helpers`**, for helpers only and when there are several: a finding of one or two sentences, for all the others. It has no
+- **One tool, `tell_helpers`**, for helpers only and when there are several: a finding of a few sentences, for all the others. It has no
   addressee: the one that writes does not know who needs it.
 - **A finding is information.** It orders nothing and allows nothing. It stays in the request, whose helpers already share what counts as
   read outside (ADR-0039): it washes nothing and adds nothing.
 - **It is read, not delivered.** A finding is kept with the request, and each helper takes what it has not read before its next step. One that
   waited for its turn reads what was found before it started, and nothing has to know who is at work.
-- **Few and short**: a helper tells 3 findings of 500 characters at most, and reads 10 at most, since each word is read again at every one
+- **Few and short**: a helper tells 3 findings of 1,000 characters at most, and reads 10 at most, since each word is read again at every one
   of its steps.
 - **Seen**: a finding is a step of the helper that tells it, and of each one that reads it.
 - **The same two switches as ADR-0173.** Off, a helper still knows the parts of the others, which costs a line.

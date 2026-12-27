@@ -230,7 +230,7 @@ pub const TELL_HELPERS: &str = "tell_helpers";
 /// of its steps, so there are few, and they are short.
 const MAX_TOLD: i64 = 3;
 const MAX_HEARD: i64 = 10;
-const MAX_FINDING_CHARS: usize = 500;
+const MAX_FINDING_CHARS: usize = 1000;
 
 /// What starts the words of another helper in the transcript of the one that reads them.
 pub const WORDS_PREFIX: &str =
@@ -268,8 +268,9 @@ pub fn with_others(task: &str, others: &[String], tells: bool) -> String {
     }
     if tells {
         said.push_str(
-            "\nWhen you find something that changes one of these parts, or spares it work, say it at once with \
-             tell_helpers. Your own result goes in your answer, not there.",
+            "\nThey work at the same time as you, often from the same pages. As soon as you read something that changes \
+             one of these parts, or spares it a page, say it with tell_helpers, in the same turn as your next call: \
+             once your part is done, they have read it too. Your own result goes in your answer, not there.",
         );
     }
     said
@@ -343,13 +344,14 @@ static TELL: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     title: "Share between helpers",
     description: "Tells the other helpers of this request something you found that changes their part or spares them \
                   work: a fact they need, a page already read and what it says, a dead end. They read it before \
-                  their next step, as information. Only what is useful to them: never your progress, nor your \
-                  whole result, which goes in your answer.",
+                  their next step, as information. Call it as soon as you know it, beside your next call, not at \
+                  the end of your work: by then it spares nothing. Only what is useful to them: never your \
+                  progress, nor your whole result, which goes in your answer.",
     parameters: json!({
         "type": "object",
         "properties": {
             "finding": { "type": "string", "minLength": 3, "maxLength": MAX_FINDING_CHARS,
-                         "description": "One or two sentences, clear by themselves, with the source if there is one" }
+                         "description": "A few sentences, clear by themselves, with the source if there is one" }
         },
         "required": ["finding"],
         "additionalProperties": false
