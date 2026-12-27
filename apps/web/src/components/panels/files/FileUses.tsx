@@ -111,7 +111,7 @@ function UsedIn({ question, uses, names }: { question: string; uses: Uses; names
                     {said}
                     <IconChevronRight
                       size={16}
-                      className="ms-auto mt-0.5 shrink-0 text-muted rtl:rotate-180"
+                      className="ms-auto mt-0.5 shrink-0 text-muted"
                       aria-hidden="true"
                     />
                   </AppLink>
