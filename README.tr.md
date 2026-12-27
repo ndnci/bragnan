@@ -121,7 +121,7 @@ Başka bir yerde oluşturduklarınız sizinle birlikte gelir: konuşmalar, belle
 OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan ve
 Chatbox. Sahip olduklarınız hemen öncesinde yedeklenir, içe aktarma geri alınabilir ve otomasyonlar duraklatılmış olarak gelir. Orijinal arşiv, siz silene kadar şifrelenmiş olarak saklanır. [Kılavuz](docs/guide/import-from-another-assistant.md), her birinden dosyanın nasıl alınacağını ve bazılarının neleri dışarıda bıraktığını anlatır.
 
-<!-- from 92f8ee4dd094 -->
+<!-- from e51644b03035 -->
 ## Ne İşe Yarar
 
 - **Görebildiğiniz bellek.** Öğrendikleri, nereden geldikleriyle birlikte konulara ve projelere göre dosyalanır. Siz düzeltir, dışa aktarır veya unutturursunuz; gizli mod öğrenmeyi durdurur.
@@ -130,6 +130,10 @@ Chatbox. Sahip olduklarınız hemen öncesinde yedeklenir, içe aktarma geri al�
 - **Peşini bırakmadığı hedefler.** Ulaşılması gerekeni söyleyin: sıra sıra çalışır, her adımdan sonra kontrol eder ve bittiğinde ya da size ihtiyacı olduğunda, bütçeniz dahilinde haber verir.
 - **Kendi tablolarınız.** İş başvuruları, potansiyel müşteriler, stok, giderler: seçtiğiniz sütunlar; tablo, kart, takvim veya grafik olarak görüntülenir. Asistan ve otomasyonlarınız bunları doldurur, içlerinde sayar ve aynı şeyi asla iki kez eklemez. CSV ve Excel dosyaları ile Notion ve Airtable dışa aktarımları içe aktarılır.
 - **Bir kayıttan notlarına.** Bir toplantı veya sesli not ekleyin: söylenenler, zaman damgalarıyla yazılır, ardından özetlenir, alınan kararlar ve yapılacak görevlerle birlikte.
+- **Bir görüntülü görüşmenin notları.** Bir Google Meet, Zoom, Teams veya Jitsi görüşmesinin bağlantısını verin ve onaylayın: yapay zeka olduğunu söyleyen bir konuk girer, dinler ve notları alır. Hiçbir ses kaydedilmez. Deneyseldir ve başlangıçta kapalıdır.
+- **Ayırt edilen sesler.** Bir kaydın veya görüşmenin notları, hangi sesin konuştuğunu söyleyebilir; bu, kendi sunucunuzda çalışılır.
+- **Notlar ve dosyalar bir arada.** Notlar birbirine atıfta bulunur ve yorum taşır; birden çok kişi aynı anda ortak bir alanın aynı dosyasında yazabilir.
+- **Banka ve sağlık, yalnızca okuma.** Ne harcadığınızı veya nasıl uyuduğunuzu sorun. Bragnan ödeme yapamaz veya para taşıyamaz; sağlık verileri, izin vermediğiniz sürece hiçbir çevrimiçi modele gitmez. Deneyseldir ve başlangıçta kapalıdır.
 - **Tekrar sorun ve karşılaştırın.** Gönderdiğiniz bir mesajı değiştirin ve Bragnan oradan yanıtlasın, ilk sürüm yanında saklanır. Aynı soruyu birkaç modele verin ve yanıtlarını yan yana okuyun, her birinin maliyetiyle birlikte.
 - **Bir tercüman.** Ortak bir dili olmayan iki kişi kendi dillerini konuşur: Bragnan diğerinde yazar ve söyler, ve hiçbir şey hatırlamaz.
 - **Telefonda konuşur gibi.** Kendi gerçek zamanlı modelinizle, anında yanıt verir ve siz konuştuğunuzda durur, ve ona kameranızı veya ekranınızı gösterebilirsiniz. Aramayı onayladıktan sonra sizin için bir numarayı da arayabilir. Her ikisi de deneyseldir ve başlangıçta kapalıdır.
@@ -151,6 +155,7 @@ Chatbox. Sahip olduklarınız hemen öncesinde yedeklenir, içe aktarma geri al�
 - **İkinci bir bakışla izlenir.** Sormadan hareket ettiği yerlerde, her önemli eylem önce isteğinizle karşılaştırılır. Sayfalara ve e-postalara gizlenmiş emirler çıkarılır, anahtarlar ve kart numaraları sizsiz asla çıkmaz ve kişisel verileriniz modelinizin hizmetinden gizlenebilir.
 - **Kendi kontrolleriniz.** Bir eylemden önce veya sonra çalışan kısa programlarınız. Asistanın sormasını, reddetmesini veya okuduğunun bir kısmını gizlemesini sağlayabilirler; asla daha fazlasına izin vermezler.
 - **Olduğunuz her yerde.** Web uygulaması, bir telefon uygulaması, bir tarayıcı uzantısı ve terminaliniz için bir komut, doğrudan örneğinize bağlanır; telefonunuzdaki herhangi bir uygulamadan onunla paylaştıklarınız; Telegram, WhatsApp, Signal, Slack, Teams ve Matrix'ten IRC, XMPP, LINE, Zalo, Feishu ve DingTalk'a kadar 22 sohbet uygulaması; ntfy, Gotify, Pushover veya imzalı bir webhook'unuz aracılığıyla bildirimler; tarayıcıda veya sunucuda ses ve bilgisayarınızdaki herhangi bir programda dikte. İngilizceden Arapça, Çince ve Ukraynacaya 22 dilde.
+- **Gruplarınızda ve ana ekranınızda.** Bir sohbet uygulamasının grubu, ortak bir alan hakkında olabilir ve üyeleri orada dosyalarını ve görevlerini sorabilir. Telefonun widget'ları Bragnan'a bir şey sorar ve bekleyenleri gösterir.
 - **Çalıştırılmak üzere inşa edildi.** Bir sağlık merkezi, istatistikler, Prometheus metrikleri, imzalı güncelleme bildirimleri, şifrelenmiş yedeklemeler ve güvenli geri yüklemeler.
 - **Evde veya bir şirkette.** Evdeki bir sunucuya port açmadan ulaşılır. Bir ekip OpenID Connect, SAML
   veya LDAP ile oturum açar ve dizini hesapları oluşturur ve kapatır. Programlar ve tarayıcılar diğer makinelerinizde çalışabilir ve

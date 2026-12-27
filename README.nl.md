@@ -122,7 +122,7 @@ Het leest er 24: **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, Gemini*
 OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan en
 Chatbox. Wat je hebt, wordt net ervoor geback-upt, een import kan ongedaan worden gemaakt en automatiseringen komen gepauzeerd binnen. Het originele archief blijft versleuteld bewaard tot je het verwijdert. De [handleiding](docs/guide/import-from-another-assistant.md) legt uit hoe je het bestand uit elke assistent haalt en wat sommige ervan niet meenemen.
 
-<!-- from 92f8ee4dd094 -->
+<!-- from e51644b03035 -->
 ## Wat het doet
 
 - **Een herinnering die je kunt zien.** Wat het leert, wordt opgeslagen onder onderwerpen en projecten, met waar het vandaan komt. Je kunt het aanpassen, exporteren of laten vergeten; de privémodus stopt het leren.
@@ -131,6 +131,10 @@ Chatbox. Wat je hebt, wordt net ervoor geback-upt, een import kan ongedaan worde
 - **Doelen die het bijhoudt.** Zeg wat er bereikt moet worden: het werkt beurt na beurt, controleert na elke beurt, en vertelt je wanneer het klaar is of wanneer het jou nodig heeft, binnen jouw budget.
 - **Jouw eigen tabellen.** Sollicitaties, prospects, voorraad, uitgaven: de kolommen die je kiest, weergegeven als een tabel, kaarten, een kalender of een grafiek. De assistent en jouw automatiseringen vullen ze, tellen erin en voegen nooit hetzelfde twee keer toe. CSV- en Excel-bestanden, en exports van Notion en Airtable, kunnen worden geïmporteerd.
 - **Van een opname naar notities.** Voeg een vergadering of een spraakmemo toe: wat er wordt gezegd, wordt uitgeschreven met tijdsaanduidingen, vervolgens samengevat, met wat er is besloten en de taken die moeten worden gedaan.
+- **De notities van een videogesprek.** Geef de link van een Google Meet‑, Zoom‑, Teams‑ of Jitsi‑gesprek en keur het goed: er komt een gast binnen die zegt dat het een AI is, luistert en maakt de notities. Er wordt geen geluid bewaard. Experimenteel en standaard uitgeschakeld.
+- **Stemmen uit elkaar gehouden.** De notities van een opname of een gesprek kunnen aangeven welke stem spreekt, uitgewerkt op je eigen server.
+- **Notities en bestanden samen.** Notities noemen elkaar en dragen opmerkingen, en meerdere mensen schrijven tegelijkertijd in hetzelfde bestand van een gedeelde ruimte.
+- **Je bank en je gezondheid, alleen lezen.** Vraag wat je hebt uitgegeven of hoe je hebt geslapen. Bragnan kan niet betalen of geld overmaken, en gezondheidsgegevens gaan naar geen enkel online model tenzij je het toestaat. Experimenteel en standaard uitgeschakeld.
 - **Opnieuw vragen en vergelijken.** Wijzig een bericht dat je hebt verzonden en Bragnan antwoordt vanaf dat punt, de eerste versie blijft ernaast bewaard. Stel dezelfde vraag aan meerdere modellen en lees hun antwoorden naast elkaar, met wat elk heeft gekost.
 - **Een tolk.** Twee mensen die geen gemeenschappelijke taal delen, spreken elk hun eigen taal: Bragnan schrijft en zegt het in de andere, en onthoudt er niets van.
 - **Praten als aan de telefoon.** Met een realtime model van jezelf antwoordt het meteen en stopt het wanneer jij spreekt, en je kunt het je camera of je scherm laten zien. Het kan ook een nummer voor je bellen, zodra je het gesprek hebt goedgekeurd. Beide zijn experimenteel en staan standaard uit.
@@ -152,6 +156,7 @@ Chatbox. Wat je hebt, wordt net ervoor geback-upt, een import kan ongedaan worde
 - **Bewaakt door een tweede blik.** Waar het handelt zonder te vragen, wordt elke zware actie vooraf met jouw verzoek vergeleken. Verborgen opdrachten in pagina's en e-mails worden eruit gehaald, sleutels en kaartnummers gaan nooit weg zonder jou, en jouw persoonlijke gegevens kunnen worden verborgen voor de dienst van jouw model.
 - **Jouw eigen controles.** Korte programma's van jou draaien voor of na een actie. Ze kunnen de assistent laten vragen, weigeren of een deel van wat het las verbergen; ze staan nooit meer toe.
 - **Overal waar je bent.** De webapp, een telefoonapp, een browserextensie en een commando voor je terminal, rechtstreeks gekoppeld aan je instantie; wat je ermee deelt vanuit elke app van je telefoon; 22 chat-apps, van Telegram, WhatsApp, Signal, Slack, Teams en Matrix tot IRC, XMPP, LINE, Zalo, Feishu en DingTalk; meldingen in ntfy, Gotify, Pushover of een ondertekende webhook van jou; spraak in de browser of op de server, en dicteren in elk programma van je computer. In 22 talen, van Engels tot Arabisch, Chinees en Oekraïens.
+- **In je groepen en op je startscherm.** Een groep van een chat‑app kan over een gedeelde ruimte gaan, en de leden vragen daar naar de bestanden en taken. Widgets van de telefoon vragen Bragnan iets en tonen wat er wacht.
 - **Gebouwd om te draaien.** Een gezondheidscentrum, statistieken, Prometheus-metrieken, ondertekende updatemeldingen, versleutelde back-ups en veilige herstelbewerkingen.
 - **Thuis of in een bedrijf.** Een server thuis wordt bereikt zonder een poort te openen. Een team logt in met OpenID Connect, SAML of LDAP, en de directory maakt en sluit de accounts. Programma's en browsers kunnen op andere machines van jou draaien, en de tijd en kosten van elk verzoek kunnen naar Langfuse of een OpenTelemetry-tool worden gestuurd.
 

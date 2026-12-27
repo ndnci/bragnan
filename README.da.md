@@ -118,7 +118,7 @@ Chatbox. Det, du har, bliver sikkerhedskopieret lige før, en import kan fortryd
 bevares, krypteret, indtil du sletter det. [Guiden](docs/guide/import-from-another-assistant.md) forklarer, hvordan du får filen
 fra hver enkelt, og hvad nogle af dem udelader fra den.
 
-<!-- from 92f8ee4dd094 -->
+<!-- from e51644b03035 -->
 ## Hvad den gør
 
 - **Hukommelse du kan se.** Det, den lærer, arkiveres under emner og projekter, med hvor det kom fra. Du retter det, eksporterer det eller får den til at glemme; privat tilstand forhindrer den i at lære.
@@ -130,6 +130,10 @@ fra hver enkelt, og hvad nogle af dem udelader fra den.
 - **Dine egne tabeller.** Ansøgninger, kundeemner, lager, udgifter: de kolonner du vælger, vist som en tabel, kort, en kalender eller et diagram. Assistenten og dine automatiseringer udfylder dem, tæller i dem og tilføjer aldrig det samme to gange. CSV- og Excel-filer, og eksporter fra Notion og Airtable, kan importeres.
 - **Fra en optagelse til dens noter.** Vedhæft et møde eller en talebesked: hvad der bliver sagt, skrives ned med tidsangivelser, opsummeres
   derefter med beslutninger og opgaver.
+- **Noterne fra et videoopkald.** Giv linket til et Google Meet-, Zoom-, Teams- eller Jitsi-opkald og godkend det: en gæst der siger den er en AI, kommer ind, lytter og laver noterne. Ingen lyd gemmes. Eksperimentel, og slået fra som standard.
+- **Stemmer der skelnes.** Noterne fra en optagelse eller et opkald kan sige hvilken stemme der taler, beregnet på din egen server.
+- **Noter og filer sammen.** Noter nævner hinanden og bærer kommentarer, og flere personer skriver i den samme fil i et delt rum på samme tid.
+- **Din bank og dit helbred, kun læsning.** Spørg hvad du brugte, eller hvordan du sov. Bragnan kan ikke betale eller flytte penge, og helbredsdata går ikke til nogen onlinemodel medmindre du tillader det. Eksperimentel, og slået fra som standard.
 - **Spørg igen, og sammenlign.** Ændr en besked du sendte, og Bragnan svarer derfra, den første version gemt ved siden af. Giv det samme spørgsmål til flere modeller og læs deres svar side om side, med hvad hver enkelt kostede.
 - **En tolk.** To personer der ikke deler et sprog, taler hver deres: Bragnan skriver og siger det på det andet, og husker intet af det.
 - **Tal som i telefonen.** Med en realtidsmodel af din egen, svarer den med det samme og stopper når du taler, og du kan vise den dit kamera eller din skærm. Den kan også ringe til et nummer for dig, når du har godkendt opkaldet. Begge er eksperimentelle, og slået fra i starten.
@@ -152,6 +156,7 @@ fra hver enkelt, og hvad nogle af dem udelader fra den.
   skjules for din models tjeneste.
 - **Dine egne kontroller.** Korte programmer af dine kører før eller efter en handling. De kan få assistenten til at spørge, afvise eller skjule en del af, hvad den læste; de tillader aldrig mere.
 - **Overalt hvor du er.** Webappen, en telefonapp, en browserudvidelse og en kommando til din terminal, parret direkte til din instans; hvad du deler med den fra enhver app på din telefon; 22 chat-apps, fra Telegram, WhatsApp, Signal, Slack, Teams og Matrix til IRC, XMPP, LINE, Zalo, Feishu og DingTalk; notifikationer i ntfy, Gotify, Pushover eller en signeret webhook af din; stemme i browseren eller på serveren, og diktat i ethvert program på din computer. På 22 sprog, fra engelsk til arabisk, kinesisk og ukrainsk.
+- **I dine grupper og på din startskærm.** En gruppe i en chat-app kan handle om et delt rum, og dens medlemmer spørger der om dets filer og dets opgaver. Widgets på telefonen spørger Bragnan om noget og viser hvad der venter.
 - **Bygget til at køre.** Et sundhedscenter, statistik, Prometheus-metrikker, signerede opdateringsmeddelelser, krypterede sikkerhedskopier og sikre gendannelser.
 - **Hjemme eller i en virksomhed.** En server derhjemme nås uden at åbne en port. Et team logger ind med OpenID Connect, SAML eller LDAP, og dets katalog opretter og lukker konti. Programmer og browsere kan køre på dine andre maskiner, og tiden og omkostningen for hver anmodning kan sendes til Langfuse eller ethvert OpenTelemetry-værktøj.
 

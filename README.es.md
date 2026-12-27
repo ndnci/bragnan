@@ -134,7 +134,7 @@ OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat,
 Chatbox. Lo que tienes se respalda justo antes, una importación se puede deshacer y las automatizaciones llegan pausadas. El archivo original se conserva cifrado hasta que lo elimines. La [guía](docs/guide/import-from-another-assistant.md) explica cómo obtener el archivo
 de cada uno y qué omiten algunos de ellos.
 
-<!-- from 92f8ee4dd094 -->
+<!-- from e51644b03035 -->
 ## Lo que hace
 
 - **Recuerdos que puedes ver.** Lo que aprende se archiva bajo temas y proyectos, con su origen.
@@ -149,6 +149,10 @@ de cada uno y qué omiten algunos de ellos.
   Archivos CSV y Excel, y exportaciones de Notion y Airtable, se importan.
 - **De una grabación a sus notas.** Adjunta una reunión o una nota de voz: lo que se dice se escribe con sus tiempos, luego se
   resume, con lo decidido y las tareas por hacer.
+- **Las notas de una videollamada.** Dale el enlace de una llamada de Google Meet, Zoom, Teams o Jitsi y apruébala: entra un invitado que dice ser una IA, escucha y toma notas. No se guarda ningún sonido. Experimental, y desactivado al principio.
+- **Voces diferenciadas.** Las notas de una grabación o una llamada pueden decir qué voz habla, calculado en tu propio servidor.
+- **Notas y archivos juntos.** Las notas se nombran entre sí y llevan comentarios, y varias personas escriben en el mismo archivo de un espacio compartido a la vez.
+- **Tu banco y tu salud, solo lectura.** Pregunta cuánto gastaste o cómo dormiste. Bragnan no puede pagar ni mover dinero, y los datos de salud no van a ningún modelo en línea a menos que lo permitas. Experimental, y desactivado al principio.
 - **Pregunta de nuevo y compara.** Cambia un mensaje que enviaste y Bragnan responde desde ahí, la primera versión guardada al lado. Dale la misma pregunta a varios modelos y lee sus respuestas lado a lado, con lo que costó cada una.
 - **Un intérprete.** Dos personas que no comparten un idioma hablan cada una el suyo: Bragnan lo escribe y lo dice en el otro, y no recuerda nada de ello.
 - **Habla como por teléfono.** Con un modelo en tiempo real propio, responde al instante y se detiene cuando hablas, y puedes mostrarle tu cámara o tu pantalla. También puede llamar a un número por ti, una vez que hayas aprobado la llamada. Ambas son experimentales y están desactivadas al principio.
@@ -191,6 +195,7 @@ de cada uno y qué omiten algunos de ellos.
 - **Vigilado por una segunda mirada.** Donde actúa sin preguntar, cada acción importante se compara antes con tu solicitud. Las órdenes ocultas en páginas y correos se eliminan, las claves y números de tarjeta nunca salen sin ti, y tus datos personales pueden ocultarse al servicio de tu modelo.
 - **Tus propias comprobaciones.** Pequeños programas tuyos se ejecutan antes o después de una acción. Pueden hacer que el asistente pregunte, rechace u oculte una parte de lo que leyó; nunca permiten más.
 - **En todas partes donde estés.** La app web, una app para el teléfono, una extensión del navegador y un comando para tu terminal, emparejados directamente con tu instancia; lo que compartes con ella desde cualquier app de tu teléfono; 22 apps de chat, desde Telegram, WhatsApp, Signal, Slack, Teams y Matrix hasta IRC, XMPP, LINE, Zalo, Feishu y DingTalk; notificaciones en ntfy, Gotify, Pushover o un webhook firmado tuyo; voz en el navegador o en el servidor, y dictado en cualquier programa de tu ordenador. En 22 idiomas, desde inglés hasta árabe, chino y ucraniano.
+- **En tus grupos y en tu pantalla de inicio.** Un grupo de una app de chat puede ser sobre un espacio compartido, y sus miembros preguntan allí sobre sus archivos y sus tareas. Los widgets del móvil le preguntan algo a Bragnan y muestran lo que espera.
 - **Construido para ejecutarse.** Un centro de salud, estadísticas, métricas de Prometheus, avisos de actualización firmados,
   copias de seguridad cifradas y restauraciones seguras.
 - **En casa o en una empresa.** Un servidor en casa se alcanza sin abrir un puerto. Un equipo inicia sesión con OpenID Connect, SAML o LDAP, y su directorio crea y cierra las cuentas. Los programas y navegadores pueden ejecutarse en otras máquinas tuyas, y el tiempo y costo de cada solicitud puede enviarse a Langfuse o a cualquier herramienta de OpenTelemetry.
