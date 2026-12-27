@@ -256,6 +256,40 @@
       "section": "features"
     },
     {
+      "id": "live_talk",
+      "name": "Talking in real time",
+      "about": "Bragnan is talked with as on the telephone, through a service that hears and speaks, paid by its use",
+      "group": "voice",
+      "switch": "own",
+      "default": false,
+      "sensitive": true,
+      "experimental": true,
+      "section": "features"
+    },
+    {
+      "id": "talk_sight",
+      "name": "Showing the camera or the screen while talking",
+      "about": "During a talk in real time, people show their camera or their screen to the service that talks with them",
+      "group": "voice",
+      "switch": "own",
+      "default": false,
+      "sensitive": true,
+      "experimental": true,
+      "section": "features"
+    },
+    {
+      "id": "phone_calls",
+      "name": "Phone calls",
+      "about": "Bragnan calls a number for someone, who approves each call, through the Twilio account of the instance",
+      "group": "voice",
+      "switch": "own",
+      "default": false,
+      "sensitive": true,
+      "experimental": true,
+      "section": "features",
+      "tools": ["call_by_phone"]
+    },
+    {
       "id": "recordings",
       "name": "Notes of recordings",
       "about": "What is said in a meeting, a memo or a video is written down, then summed up",

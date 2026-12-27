@@ -53,6 +53,8 @@ export interface HomeRoute {
   compare?: true;
   /** Two people talk, each in their language (ADR-0201). */
   interpreter?: true;
+  /** Bragnan is talked with in real time (ADR-0203). */
+  talk?: true;
   /** The inbox is open: on its list (true) or on a subject (its id). */
   inbox?: true | string;
 }
@@ -165,6 +167,7 @@ const ENTRIES: Entry[] = [
     read: ({ id, helper }) => ({ panel: null, request: id, helpers: helper }),
   },
   { path: "/interpreter", read: () => ({ panel: null, interpreter: true }) },
+  { path: "/talk", read: () => ({ panel: null, talk: true }) },
   { path: "/requests", read: () => ({ panel: "requests" }) },
   ...(["table", "cards", "canvas", "search", "find"] as const).map((view): Entry => ({
     path: `/requests/${view}`,
@@ -362,6 +365,7 @@ export function pathOf(route: Route): string {
     case null:
       if (route.inbox) return join("inbox", route.inbox === true ? undefined : route.inbox);
       if (route.interpreter) return "/interpreter";
+      if (route.talk) return "/talk";
       if (!route.request) return "/";
       if (route.helpers)
         return join("requests", route.request, "helpers", route.helpers !== true && route.helpers);

@@ -214,3 +214,11 @@ export function viewOf(file: { name: string; type: string }): "image" | "pdf" | 
   if (/^text\/|^application\/(json|xml)$/.test(file.type) || TEXT_EXTENSION.test(file.name)) return "text";
   return null;
 }
+
+/** Words of somewhere else, as a message shows them. */
+export const asQuote = (words: string): string =>
+  words
+    .trim()
+    .split("\n")
+    .map((line) => `> ${line.trimEnd()}`.trimEnd())
+    .join("\n") + "\n\n";

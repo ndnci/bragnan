@@ -17,6 +17,7 @@ it("writes keys as they are on the keyboard", () => {
 it("explains a shortcut that does not work", () => {
   expect(shortcutNote("taken")).toBe("options.shortcutTaken");
   expect(shortcutNote("works")).toBe("options.shortcutHelp");
+  expect(shortcutNote("off", "options.askHelp")).toBe("options.askHelp");
 });
 
 it("tells one question from the next", () => {

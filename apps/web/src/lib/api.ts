@@ -6108,6 +6108,7 @@ export const voiceKeys = {
   settings: ["voice", "settings"] as const,
   local: ["voice", "local"] as const,
   wake: ["voice", "wake"] as const,
+  talk: ["voice", "talk"] as const,
 };
 
 export type VoiceSettings = Schemas["VoiceSettingsDto"];
@@ -6127,6 +6128,23 @@ export function useSetVoiceSettings() {
   return useMutation({
     mutationFn: (body: Schemas["VoiceSettings"]) => unwrap(api.PUT("/api/v1/voice/settings", { body })),
     onSuccess: (s) => qc.setQueryData(voiceKeys.settings, s),
+  });
+}
+
+/** What the person talks with in real time, and what they could (ADR-0203). */
+export function useTalk(enabled = true) {
+  return useQuery({
+    queryKey: voiceKeys.talk,
+    queryFn: () => unwrap(api.GET("/api/v1/voice/talk")),
+    enabled,
+  });
+}
+
+export function useSetTalk() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: Schemas["TalkChoice"]) => unwrap(api.PUT("/api/v1/voice/talk", { body })),
+    onSuccess: (talk) => qc.setQueryData(voiceKeys.talk, talk),
   });
 }
 

@@ -114,6 +114,8 @@ interface UiState {
   closeCompare: () => void;
   /** Two people talk, each in their language (ADR-0201). Closed, the request that was on screen is back. */
   setInterpreterOpen: (open: boolean) => void;
+  /** Bragnan is talked with in real time (ADR-0203). Closed, the request that was on screen is back. */
+  setTalkOpen: (open: boolean) => void;
   /** Gives the whole window to the answer on screen, or puts it back in the page. */
   showAnswer: (full: boolean) => void;
   /** Words to search in Memory when it opens (from the search). */
@@ -160,13 +162,14 @@ interface UiState {
 /** What a route puts on screen. */
 function onScreen(route: Route, trail: Trail | null) {
   return route.panel === null
-    ? // The inbox and the interpreter lie over the presence screen: what is under them stays, and is back once closed.
+    ? // The inbox, the interpreter and a talk lie over the presence screen: what is under them stays, and is back
+      // once they are closed.
       {
         route,
         trail,
         panel: null,
         menuOpen: false,
-        ...(route.inbox || route.interpreter ? {} : { home: route }),
+        ...(route.inbox || route.interpreter || route.talk ? {} : { home: route }),
       }
     : { route, trail, panel: route.panel, shown: route, menuOpen: false };
 }
@@ -288,6 +291,11 @@ export const useUi = create<UiState>((set, get) => ({
     const { route, home, go } = get();
     const isOpen = route.panel === null && !!route.interpreter;
     if (open !== isOpen) go(open ? { panel: null, interpreter: true } : home);
+  },
+  setTalkOpen: (open) => {
+    const { route, home, go } = get();
+    const isOpen = route.panel === null && !!route.talk;
+    if (open !== isOpen) go(open ? { panel: null, talk: true } : home);
   },
   showAnswer: (full) => {
     const { home, go } = get();

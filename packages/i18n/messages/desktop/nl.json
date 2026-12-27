@@ -41,6 +41,12 @@
     "shortcutOff": "Geen",
     "shortcutTaken": "Een ander programma gebruikt deze toetsen al. Kies andere.",
     "shortcutMissing": "Je systeem staat niet toe dat programma's een sneltoets hebben. In de eigen instellingen ervan kun je er een aan Bragnan geven.",
+    "dictation": "Sneltoets om te dicteren in elk programma",
+    "dictationHelp": "Houd de toetsen ingedrukt en spreek, of druk ze eenmaal in om te beginnen en eenmaal om te stoppen. Wat je zegt, wordt geschreven waar je cursor staat. De stemdienst die is gekozen in Mijn Bragnan, Spraak, schrijft het.",
+    "dictationCopies": "Houd de toetsen ingedrukt en spreek, of druk ze eenmaal in om te beginnen en eenmaal om te stoppen. Dit systeem staat niet toe dat een app in een andere app schrijft: wat je zegt wordt getoond, met een knop om het te kopiëren. De stemdienst die is gekozen in Mijn Bragnan, Spraak, schrijft het.",
+    "ask": "Sneltoets om te vragen over wat is geselecteerd",
+    "askHelp": "Selecteer een tekst in een programma en druk vervolgens op de toetsen: jouw Bragnan opent met de tekst in het berichtvenster. Er wordt niets verzonden voordat je op Verzenden drukt.",
+    "askMissing": "Dit systeem staat niet toe dat een app leest wat in een andere app is geselecteerd. Kopieer de tekst en plak deze in het berichtvenster.",
     "version": "Versie {version}",
     "newer": "Versie {version} van deze app is beschikbaar.",
     "updateNow": "Nu bijwerken",
@@ -247,5 +253,26 @@
     "using": "Bragnan gebruikt je muis en toetsenbord",
     "keys": "{host} · {keys} stopt het ook",
     "stop": "Stop"
+  },
+  "dictation": {
+    "opens": "Microfoon wordt geopend…",
+    "listens": "Spreek nu",
+    "writes": "Bezig met schrijven van wat je zei…",
+    "to": "Geschreven door {host}",
+    "done": "Schrijf het",
+    "cancel": "Annuleren",
+    "close": "Sluiten",
+    "copy": "Kopiëren",
+    "copied": "Gekopieerd. Plak het waar je het wilt.",
+    "words": "Wat je zei",
+    "settings": "Kies een stemdienst",
+    "troubles": {
+      "denied": "Jouw systeem staat Bragnan niet toe de microfoon te gebruiken. Sta dit toe in de instellingen en probeer het opnieuw.",
+      "no_microphone": "De microfoon kon niet worden geopend. Een ander programma gebruikt deze mogelijk.",
+      "nothing": "Er is niets gehoord.",
+      "no_voice": "Jouw steminstellingen laten dicteren over aan een browser. Kies een dienst die schrijft wat je zegt.",
+      "refused": "Jouw Bragnan heeft de opname niet geaccepteerd. Probeer het opnieuw.",
+      "unreachable": "Jouw Bragnan reageert niet. Controleer je verbinding en probeer het opnieuw."
+    }
   }
 }
