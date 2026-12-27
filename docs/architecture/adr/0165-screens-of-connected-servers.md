@@ -39,6 +39,11 @@ conversation, to act for the person, to send what it sees elsewhere, or to pass 
 8. **The web app shows the pages.** The phone app and the terminal say that there is one and give the link to the answer:
    nothing there keeps such a page as far from the rest as a browser does.
 
+9. **A screen never takes the place of the answer.** Every action of a service can bring one, and each keeps the result it
+   was made for, so a request with five changes had five pages open, four of them out of date. Only the last one of each
+   service stays in sight, the others are behind "Earlier screens". On a phone every screen is folded to one line that says
+   what it is; on a wide screen only the last one is open. Nothing of a folded screen is read. (Added 2026-12-27.)
+
 An administrator turns screens off with `feature_mcp_screens`, on by default: no page is read any more, results are text,
 and those kept earlier are not served.
 

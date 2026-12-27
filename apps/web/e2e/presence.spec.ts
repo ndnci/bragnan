@@ -6019,6 +6019,8 @@ test("domains: add one with its DNS records, check it, use it for email, make it
   await confirm.getByRole("button", { name: "Make it the main domain" }).click();
   const change = page.getByRole("dialog", { name: "Make www.example.test the main domain", exact: true });
   const typed = change.getByLabel("Your password");
+  // The server says whether it wants the password again.
+  await expect(typed.or(change.getByText("Done."))).toBeVisible({ timeout: 20_000 });
   if (await typed.isVisible()) {
     await typed.fill(password);
     await change.getByRole("button", { name: "Make it the main domain" }).click();

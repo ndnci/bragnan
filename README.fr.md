@@ -124,7 +124,7 @@ Chatbox. Ce que vous avez est sauvegardé juste avant, une importation peut êtr
 est conservée, chiffrée, jusqu’à ce que vous la supprimiez. Le [guide](docs/guide/import-from-another-assistant.md) explique comment obtenir le fichier
 depuis chacun d’eux, et ce que certains omettent.
 
-<!-- from 7792b6f347be -->
+<!-- from 13216164cee4 -->
 ## Ce qu’il fait
 
 - **Une mémoire que vous voyez.** Ce qu’il apprend est classé par sujets et projets, avec la source. Vous le corrigez, l’exportez ou le faites oublier ; le mode privé l’empêche d’apprendre.
@@ -133,6 +133,8 @@ depuis chacun d’eux, et ce que certains omettent.
 - **Des objectifs qu’il tient.** Dites ce qui doit être atteint : il travaille tour après tour, vérifie après chaque tour, et vous dit quand c’est fait ou quand il a besoin de vous, dans votre budget.
 - **Vos propres tableaux.** Candidatures, prospects, stock, dépenses : les colonnes que vous choisissez, affichées en tableau, cartes, calendrier ou graphique. L’assistant et vos automatisations les remplissent, y comptent et n’ajoutent jamais deux fois la même chose. Les fichiers CSV et Excel, ainsi que les exports de Notion et Airtable, s’importent.
 - **D’un enregistrement à ses notes.** Joignez une réunion ou un mémo vocal : ce qui est dit est retranscrit avec ses horodatages, puis résumé, avec ce qui a été décidé et les tâches à faire.
+- **Redemander, et comparer.** Modifiez un message que vous avez envoyé et Bragnan répond à partir de là, la première version conservée à côté. Posez la même question à plusieurs modèles et lisez leurs réponses côte à côte, avec le coût de chacun.
+- **Un interprète.** Deux personnes qui ne partagent pas de langue parlent chacune la leur : Bragnan l’écrit et le dit dans l’autre, et n’en garde aucun souvenir.
 - **N’importe quel modèle, de vrais budgets.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, des passerelles comme OpenRouter et Vercel AI Gateway, une douzaine d’hébergeurs de modèles ouverts, n’importe quel serveur compatible OpenAI, ou Ollama. Des bascules entre modèles, des prix que vous fixez, et des limites de dépenses vérifiées dans la base de données avant chaque appel.
 - **Des modèles que vous entraînez vous-même.** Un petit modèle sur l’un de vos tableaux, qui dit d’abord s’il fait mieux qu’une supposition ; un modèle de langage formé à une tâche à partir d’exemples que vous avez corrigés ; un robot qui apprend à marcher dans une simulation. Les trois depuis un écran, ou en demandant.
 - **Ou des modèles sur votre propre matériel.** D’un bouton, un administrateur télécharge des modèles qui tournent sur le serveur : texte, images, vidéo, musique, parole. Chacun dit si votre machine peut le faire tourner. Optionnel, et absent jusqu’à ce que vous le demandiez.

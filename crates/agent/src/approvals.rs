@@ -30,7 +30,7 @@ use crate::policy::{self, Decision, Origin, Rule};
 use crate::protocol::{EventType, RunStatus};
 use bragnan_mcp::modern::{self, Answers};
 
-use crate::tools::{Risk, ServerAsks, Shown, Tool, ToolCtx, ToolDef};
+use crate::tools::{Risk, ServerAsks, Service, Shown, Tool, ToolCtx, ToolDef};
 use crate::{RUN_QUEUE, events, runs};
 
 pub const APPROVAL_TTL: Duration = Duration::hours(24);
@@ -117,6 +117,13 @@ pub struct Approval {
     pub search_missing: bool,
     /// What a service asks, instead of an approval: answered by [`reply`].
     pub question: Option<sqlx::types::Json<Asks>>,
+    /// The title of the tool when it was asked; absent for older ones.
+    pub tool_title: Option<String>,
+    /// The connected service the call goes to (ADR-0225).
+    pub service_id: Option<Uuid>,
+    pub service_name: Option<String>,
+    /// Whether "always, everything of this service" covers this call.
+    pub service_always: bool,
     #[serde(with = "time::serde::rfc3339")]
     pub expires_at: OffsetDateTime,
     #[serde(with = "time::serde::rfc3339::option")]
@@ -126,9 +133,10 @@ pub struct Approval {
 }
 
 impl Approval {
-    /// Whether the answer may count for longer than this call. A critical one asks every time.
+    /// Whether the answer may count for longer than this call. A critical one asks every time, unless it goes to a
+    /// service the person connected (ADR-0225).
     pub fn can_remember(&self) -> bool {
-        self.risk != Risk::Critical.as_str()
+        (self.risk != Risk::Critical.as_str() || self.service_id.is_some())
             && self.question.is_none()
             && !self.reason.as_deref().is_some_and(alone)
     }
@@ -144,8 +152,8 @@ impl Approval {
 
 const COLUMNS: &str =
     "id, run_id, step_id, tool, tool_call_id, risk, summary, shown, arguments, status::text AS status,
-     remember, reason, reason_detail, site, coalesce(batch_id, id) AS batch_id, search_missing, question, expires_at,
-     decided_at, created_at";
+     remember, reason, reason_detail, site, coalesce(batch_id, id) AS batch_id, search_missing, question,
+     tool_title, service_id, service_name, service_always, expires_at, decided_at, created_at";
 
 /// How long an approval answer counts for.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -210,6 +218,8 @@ pub struct Answer {
     pub remember: Remember,
     /// The same answer for those asked at the same time.
     pub all: bool,
+    /// Beyond this call, it is about everything of the connected service (ADR-0225).
+    pub service: bool,
 }
 
 #[derive(Debug, Serialize, Deserialize)]
@@ -241,6 +251,8 @@ pub struct Said {
     pub note: Option<String>,
     /// Shown instead of the arguments.
     pub shown: Option<Vec<Shown>>,
+    /// The connected service it goes to.
+    pub service: Option<Service>,
 }
 
 impl Said {
@@ -252,9 +264,11 @@ impl Said {
                 .opens(&bragnan_core::redact::redact_json(args))
                 .map(str::to_owned),
         };
+        let service = tool.service();
         if words.is_some() {
             return Self {
                 words,
+                service,
                 ..Self::default()
             };
         }
@@ -275,6 +289,7 @@ impl Said {
             about,
             note,
             shown,
+            service,
         }
     }
 }
@@ -472,8 +487,10 @@ async fn request(
     let expires_at = OffsetDateTime::now_utc() + APPROVAL_TTL;
     let id = new_id();
     let approval = sqlx::query_as::<_, Approval>(sqlx::AssertSqlSafe(format!(
-        "INSERT INTO approvals (id, tenant_id, user_id, run_id, step_id, tool, tool_call_id, risk, summary, arguments, expires_at, reason, site, batch_id, search_missing, shown, reason_detail)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17) RETURNING {COLUMNS}"
+        "INSERT INTO approvals (id, tenant_id, user_id, run_id, step_id, tool, tool_call_id, risk, summary, arguments, expires_at, reason, site, batch_id, search_missing, shown, reason_detail,
+                                service_id, service_name, service_always, tool_title)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, left($19, 200), $20, left($21, 300))
+         RETURNING {COLUMNS}"
     )))
     .bind(id)
     .bind(scope.tenant_id)
@@ -492,16 +509,24 @@ async fn request(
     .bind(search_missing)
     .bind(sqlx::types::Json(&shown))
     .bind(reason.and_then(Reason::detail))
+    .bind(said.service.as_ref().map(|s| s.id))
+    .bind(said.service.as_ref().map(|s| &s.name))
+    .bind(said.service.as_ref().is_some_and(|s| !s.destroys))
+    .bind(def.title)
     .fetch_one(&mut **tx)
     .await
     .map_err(db_err)?;
+    let service = said
+        .service
+        .as_ref()
+        .map(|s| json!({ "name": s.name, "always": !s.destroys }));
     events::append(
         tx,
         scope.tenant_id,
         run_id,
         Some(step_id),
         EventType::ApprovalRequested,
-        json!({ "approval_id": approval.id, "tool": def.name, "title": def.title, "risk": def.risk.as_str(),
+        json!({ "approval_id": approval.id, "tool": def.name, "service": service, "title": def.title, "risk": def.risk.as_str(),
                 "summary": summary, "expires_at": expires_at.unix_timestamp(),
                 "can_remember": approval.can_remember(), "reason": approval.reason,
                 "reason_detail": approval.reason_detail, "site": site,
@@ -832,6 +857,7 @@ pub async fn decide(
         approve,
         remember,
         all: false,
+        service: false,
     };
     answer(db, scope, id, said, def).await
 }
@@ -885,23 +911,45 @@ pub async fn answer(
     if remember == Remember::Site && current.site.is_none() {
         return Err(Error::field("remember", "invalid"));
     }
+    // Everything of its service, for longer than this call.
+    let whole = current.service_id.filter(|_| said.service);
+    if said.service && remember != Remember::Once {
+        if whole.is_none() || remember == Remember::Site {
+            return Err(Error::field("service", "invalid"));
+        }
+        // What the service says destroys something is allowed by itself.
+        if remember == Remember::Always && !current.service_always {
+            return Err(Error::field("service", "destroys"));
+        }
+    }
     let root: Uuid = sqlx::query_scalar("SELECT coalesce(parent_run_id, id) FROM runs WHERE id = $1")
         .bind(current.run_id)
         .fetch_one(&mut *tx)
         .await
         .map_err(db_err)?;
     let reach = remember.reach(root);
-    if let Some(reach) = reach {
-        allow(&mut tx, scope, &current, reach, def).await?;
+    match (reach, whole) {
+        (Some(reach), Some(service)) => {
+            grants::give(&mut tx, scope, &Kind::Service(service), None, reach).await?;
+        }
+        (Some(reach), None) => allow(&mut tx, scope, &current, reach, def).await?,
+        (None, _) => {}
     }
     let others: Vec<Approval> = sqlx::query_as(sqlx::AssertSqlSafe(format!(
         "SELECT {COLUMNS} FROM approvals a
-          WHERE status = 'pending' AND expires_at > now() AND id <> $1 AND risk <> 'critical' AND question IS NULL
+          WHERE status = 'pending' AND expires_at > now() AND id <> $1 AND question IS NULL
+            AND (risk <> 'critical' OR service_id IS NOT NULL)
             AND (($2 AND batch_id = $3)
                  OR ($4 AND reason IS NOT DISTINCT FROM $5 AND ($5 IS NOT DISTINCT FROM $6 OR tool = $7)
                      AND ($8 OR EXISTS (SELECT 1 FROM runs r
                                          WHERE r.id = a.run_id AND $9 IN (r.id, r.parent_run_id))))
-                 OR (run_id = $10 AND site = $11))
+                 OR (run_id = $10 AND site = $11)
+                 OR ($4 AND service_id = $12 AND coalesce(reason, 'outside_content') = 'outside_content'
+                     AND (service_always OR NOT $13)
+                     AND ($8 OR EXISTS (SELECT 1 FROM runs r
+                                         WHERE r.id = a.run_id AND $9 IN (r.id, r.parent_run_id)))
+                     AND NOT EXISTS (SELECT 1 FROM tool_policies p
+                                      WHERE p.tool = a.tool AND p.decision = 'ask' AND p.revoked_at IS NULL)))
           ORDER BY created_at, id FOR UPDATE"
     )))
     .bind(id)
@@ -915,6 +963,8 @@ pub async fn answer(
     .bind(root)
     .bind(current.run_id)
     .bind(current.site.as_deref().filter(|_| remember == Remember::Site))
+    .bind(whole)
+    .bind(remember == Remember::Always)
     .fetch_all(&mut *tx)
     .await
     .map_err(db_err)?;
@@ -964,18 +1014,31 @@ async fn allow(
         None => false,
     };
     // For good, the rule is on the tool itself, where Permissions shows it. A removed tool gets none.
-    if let (Some(def), true, Reach::Everywhere(None)) = (def, by_rule, reach) {
+    // Nor does what asks every time (ADR-0225): the grant alone says it.
+    if let (Some(def), true, Reach::Everywhere(None)) =
+        (def.filter(|_| a.risk != Risk::Critical.as_str()), by_rule, reach)
+    {
         policy::set(tx, scope, def, Rule::Allow, Origin::Approval, None).await?;
         if a.reason.is_none() {
             return Ok(());
         }
     } else if by_rule && a.kind() == Kind::Addresses {
-        grants::give(tx, scope, &Kind::Tool(a.tool.clone()), reach).await?;
+        grants::give(
+            tx,
+            scope,
+            &Kind::Tool(a.tool.clone()),
+            a.tool_title.as_deref(),
+            reach,
+        )
+        .await?;
     }
-    if def.is_none() && a.reason.is_none() && matches!(reach, Reach::Everywhere(_)) {
+    // A tool of a service is not among those `def` is looked for in, and is there all the same.
+    if def.is_none() && a.service_id.is_none() && a.reason.is_none() && matches!(reach, Reach::Everywhere(_))
+    {
         return Ok(());
     }
-    grants::give(tx, scope, &a.kind(), reach).await
+    let title = a.tool_title.as_deref().filter(|_| a.kind() != Kind::Addresses);
+    grants::give(tx, scope, &a.kind(), title, reach).await
 }
 
 /// Expires an unanswered approval and lets its run finish (`agent.approval_expire`).

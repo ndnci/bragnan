@@ -595,7 +595,8 @@
         "always": "直到您收回为止。",
         "until": "直到{date}。",
         "takeBack": "收回",
-        "takeBackOf": "收回：{action}"
+        "takeBackOf": "收回：{action}",
+        "service": "与{service}相关的一切"
       },
       "find": {
         "words": "查找操作",
@@ -1553,6 +1554,7 @@
       "required": "此字段为必填项。",
       "too_long": "内容过长。",
       "too_short": "内容过短。",
+      "destroys": "服务表示此操作会销毁某些内容：请单独允许它，而不是与其他所有内容一起。",
       "invalid": "此值无效。",
       "unsupported": "不支持此选项。",
       "contains_email": "密码中请勿包含您的电子邮件地址。",
@@ -1897,7 +1899,8 @@
       "riskInfo": {
         "low": "无害：除非您另有决定，否则无需询问即可运行。",
         "sensitive": "它会先询问您。您也可以允许它一段时间或永久允许。",
-        "critical": "每次都会询问：无法永久允许。"
+        "critical": "每次都会询问：无法永久允许。",
+        "service": "它可能会永久更改或删除您所连接服务中的某些内容。它会先询问您；您也可以允许它更长时间地执行。"
       },
       "titleSeveral": "允许：{action}？(×{count})",
       "what": "它想做什么",
@@ -1999,7 +2002,11 @@
         "always": "始终",
         "anyAddress": "任何地址，无论是什么网站。",
         "sameAction": "每次它想要执行此操作时：{action}。",
-        "alwaysAbout": "您可以在“我的 Bragnan”的“权限”下收回。"
+        "alwaysAbout": "您可以在“我的 Bragnan”的“权限”下收回。",
+        "everything": "与{service}相关的一切",
+        "everythingAbout": "{service}的每一个操作，即使是无法撤销的。",
+        "everythingAlways": "{service}的每一个操作，除了那些它说会销毁某些内容的操作。您可以在“我的 Bragnan”的“权限”下收回。",
+        "everythingDestroys": "不在此处：该服务表示此操作会销毁某些内容。请单独允许它，见上方。"
       },
       "search": {
         "why": "这里没有设置搜索服务，所以Bragnan会猜测地址并逐一询问。如果有搜索服务，它会自动查找页面，询问次数会大大减少。",
@@ -2045,6 +2052,8 @@
     },
     "screen": {
       "title": "{server} 的屏幕",
+      "about": "此服务还会在其自己的屏幕中显示结果。打开它以便在此处使用。",
+      "earlier": "{count, plural, one {之前的屏幕（#）} other {之前的屏幕（#）}}",
       "sites": "它可能使用 {sites}",
       "gone": "这里曾有一个屏幕。它随其来源服务器一起消失了。",
       "failed": "无法显示此屏幕。",
@@ -8840,7 +8849,7 @@
     },
     "readOnlyInfo": "它只进行查询操作，因此运行时不会询问您。",
     "changesInfo": "它可能会在其他应用中更改内容，因此会先询问您。",
-    "destructiveInfo": "它可能会删除或覆盖内容，因此每次都会询问您。",
+    "destructiveInfo": "它可能会删除或覆盖内容，因此它会先询问您。当它询问时，您可以允许它更长时间地执行。",
     "screen": "带屏幕",
     "screenInfo": "其结果会显示在此服务器的某个页面中，位于答案下方。该页面与Bragnan分开保存：它只获取此结果。",
     "screenOnly": "仅用于其屏幕",

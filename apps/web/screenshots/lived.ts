@@ -130,6 +130,7 @@ export function withInbox(
     arguments: { id: task(title) },
     status: "pending",
     can_remember: true,
+    service: null,
     batch_id: id(1),
     reason_detail: null,
     search_missing: false,

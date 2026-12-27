@@ -9,14 +9,11 @@ import { useTablePins, type Pin } from "@/lib/tables";
 import { useNumbers } from "./panels/tables/CellView";
 import { TableMark } from "./panels/tables/TableMark";
 
-/** An automation may fill a table while the home screen is looked at. */
-const AGAIN = 60_000;
-
 /** The tables and views the person keeps under the greeting, with the number each comes to (ADR-0182). */
 export function HomePins() {
   const t = useTranslations("tables");
   const offered = useOffered("tables");
-  const pins = useTablePins(offered, AGAIN).data ?? [];
+  const pins = useTablePins(offered).data ?? [];
   const menuOpen = useUi((s) => s.menuOpen);
   const go = useUi((s) => s.go);
   const format = useFormatter();

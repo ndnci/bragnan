@@ -121,7 +121,7 @@ Başka bir yerde oluşturduklarınız sizinle birlikte gelir: konuşmalar, belle
 OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan ve
 Chatbox. Sahip olduklarınız hemen öncesinde yedeklenir, içe aktarma geri alınabilir ve otomasyonlar duraklatılmış olarak gelir. Orijinal arşiv, siz silene kadar şifrelenmiş olarak saklanır. [Kılavuz](docs/guide/import-from-another-assistant.md), her birinden dosyanın nasıl alınacağını ve bazılarının neleri dışarıda bıraktığını anlatır.
 
-<!-- from 7792b6f347be -->
+<!-- from 13216164cee4 -->
 ## Ne İşe Yarar
 
 - **Görebildiğiniz bellek.** Öğrendikleri, nereden geldikleriyle birlikte konulara ve projelere göre dosyalanır. Siz düzeltir, dışa aktarır veya unutturursunuz; gizli mod öğrenmeyi durdurur.
@@ -130,6 +130,8 @@ Chatbox. Sahip olduklarınız hemen öncesinde yedeklenir, içe aktarma geri al�
 - **Peşini bırakmadığı hedefler.** Ulaşılması gerekeni söyleyin: sıra sıra çalışır, her adımdan sonra kontrol eder ve bittiğinde ya da size ihtiyacı olduğunda, bütçeniz dahilinde haber verir.
 - **Kendi tablolarınız.** İş başvuruları, potansiyel müşteriler, stok, giderler: seçtiğiniz sütunlar; tablo, kart, takvim veya grafik olarak görüntülenir. Asistan ve otomasyonlarınız bunları doldurur, içlerinde sayar ve aynı şeyi asla iki kez eklemez. CSV ve Excel dosyaları ile Notion ve Airtable dışa aktarımları içe aktarılır.
 - **Bir kayıttan notlarına.** Bir toplantı veya sesli not ekleyin: söylenenler, zaman damgalarıyla yazılır, ardından özetlenir, alınan kararlar ve yapılacak görevlerle birlikte.
+- **Tekrar sorun ve karşılaştırın.** Gönderdiğiniz bir mesajı değiştirin ve Bragnan oradan yanıtlasın, ilk sürüm yanında saklanır. Aynı soruyu birkaç modele verin ve yanıtlarını yan yana okuyun, her birinin maliyetiyle birlikte.
+- **Bir tercüman.** Ortak bir dili olmayan iki kişi kendi dillerini konuşur: Bragnan diğerinde yazar ve söyler, ve hiçbir şey hatırlamaz.
 - **Her model, gerçek bütçeler.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok; OpenRouter ve Vercel AI Gateway gibi ağ geçitleri; bir düzine açık model barındırıcısı; OpenAI uyumlu herhangi bir sunucu veya Ollama. Modeller arasında yedekleme, sizin belirlediğiniz fiyatlar ve her çağrı öncesinde veritabanında kontrol edilen harcama limitleri.
 - **Kendiniz eğittiğiniz modeller.** Tablolarınızdan birinde, önce tahminden daha iyi olup olmadığını söyleyen küçük bir model; sizin düzelttiğiniz örneklerden tek bir görevi öğrenen bir dil modeli; simülasyonda yürümeyi öğrenen bir robot. Üçü de bir ekrandan veya sorarak yapılır.
 - **Veya kendi donanımınızda çalışan modeller.** Bir düğmeyle yönetici, sunucuda çalışan modelleri indirir: metin, görsel, video, müzik, konuşma. Her biri makinenizin çalıştırıp çalıştıramayacağını söyler. İsteğe bağlıdır ve siz isteyene kadar görünmez.

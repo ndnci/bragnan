@@ -122,7 +122,7 @@ Het leest er 24: **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, Gemini*
 OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan en
 Chatbox. Wat je hebt, wordt net ervoor geback-upt, een import kan ongedaan worden gemaakt en automatiseringen komen gepauzeerd binnen. Het originele archief blijft versleuteld bewaard tot je het verwijdert. De [handleiding](docs/guide/import-from-another-assistant.md) legt uit hoe je het bestand uit elke assistent haalt en wat sommige ervan niet meenemen.
 
-<!-- from 7792b6f347be -->
+<!-- from 13216164cee4 -->
 ## Wat het doet
 
 - **Een herinnering die je kunt zien.** Wat het leert, wordt opgeslagen onder onderwerpen en projecten, met waar het vandaan komt. Je kunt het aanpassen, exporteren of laten vergeten; de privémodus stopt het leren.
@@ -131,6 +131,8 @@ Chatbox. Wat je hebt, wordt net ervoor geback-upt, een import kan ongedaan worde
 - **Doelen die het bijhoudt.** Zeg wat er bereikt moet worden: het werkt beurt na beurt, controleert na elke beurt, en vertelt je wanneer het klaar is of wanneer het jou nodig heeft, binnen jouw budget.
 - **Jouw eigen tabellen.** Sollicitaties, prospects, voorraad, uitgaven: de kolommen die je kiest, weergegeven als een tabel, kaarten, een kalender of een grafiek. De assistent en jouw automatiseringen vullen ze, tellen erin en voegen nooit hetzelfde twee keer toe. CSV- en Excel-bestanden, en exports van Notion en Airtable, kunnen worden geïmporteerd.
 - **Van een opname naar notities.** Voeg een vergadering of een spraakmemo toe: wat er wordt gezegd, wordt uitgeschreven met tijdsaanduidingen, vervolgens samengevat, met wat er is besloten en de taken die moeten worden gedaan.
+- **Opnieuw vragen en vergelijken.** Wijzig een bericht dat je hebt verzonden en Bragnan antwoordt vanaf dat punt, de eerste versie blijft ernaast bewaard. Stel dezelfde vraag aan meerdere modellen en lees hun antwoorden naast elkaar, met wat elk heeft gekost.
+- **Een tolk.** Twee mensen die geen gemeenschappelijke taal delen, spreken elk hun eigen taal: Bragnan schrijft en zegt het in de andere, en onthoudt er niets van.
 - **Elk model, echte budgetten.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, gateways zoals OpenRouter en Vercel AI Gateway, een dozijn hosts van open modellen, elke OpenAI-compatibele server, of Ollama. Terugval tussen modellen, prijzen die je instelt, en uitgavenlimieten die in de database worden gecontroleerd voor elke aanroep.
 - **Modellen die je zelf traint.** Een klein model op een van jouw tabellen, dat eerst zegt of het beter presteert dan een gok; een taalmodel dat één taak leert uit voorbeelden die jij hebt gecorrigeerd; een robot die leert lopen in een simulatie. Alle drie via een scherm, of door te vragen.
 - **Of modellen op jouw eigen hardware.** Met een knop downloadt een beheerder modellen die op de server draaien: tekst, afbeeldingen, video, muziek, spraak. Elk zegt of jouw machine het kan draaien. Optioneel, en afwezig totdat je het vraagt.

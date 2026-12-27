@@ -600,6 +600,7 @@ function Approvals({ enabled }: { enabled: boolean }) {
       summary: a.summary,
       shown: a.shown,
       canRemember: a.can_remember,
+      service: a.service ?? null,
       question: a.question ?? null,
       reason: a.reason ?? null,
       reasonDetail: a.reason_detail ?? null,

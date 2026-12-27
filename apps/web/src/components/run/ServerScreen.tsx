@@ -1,10 +1,17 @@
 "use client";
 
 import { ActionIcon, Button, Modal, Tooltip, useComputedColorScheme } from "@mantine/core";
+import type { ScreenStep } from "@bragnan/client/screens";
 import { ApiError } from "@bragnan/sdk";
-import { IconAppWindow, IconArrowsMaximize, IconArrowsMinimize } from "@tabler/icons-react";
+import {
+  IconAppWindow,
+  IconArrowsMaximize,
+  IconArrowsMinimize,
+  IconChevronDown,
+  IconHistory,
+} from "@tabler/icons-react";
 import { useLocale, useTranslations } from "next-intl";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { useOffered } from "@/lib/access";
 import { callFromMcpScreen, mcpScreenPage, useMcpScreen, type McpScreen } from "@/lib/api";
 import {
@@ -19,6 +26,7 @@ import {
   type ScreenId,
   type ScreenRequest,
 } from "@/lib/screenBridge";
+import { usePhone } from "@/lib/screen";
 import { useUi } from "@/lib/store";
 
 /** Refused by the person, or by Bragnan for them. */
@@ -30,15 +38,81 @@ type Pending = { resolve: (yes: boolean) => void } & (
 );
 
 /**
+ * The screens of an answer, in the order of the actions. Each action of a service can bring one: only the last of
+ * each service says how things are now, so those before it are put away. A phone has no room for a page inside of an
+ * answer: it opens when it is asked for.
+ */
+export function ServerScreens({ screens }: { screens: readonly ScreenStep[] }) {
+  const t = useTranslations("run.screen");
+  const phone = usePhone();
+  const [all, setAll] = useState(false);
+  // Turned off by the administrator: the answer has its text.
+  if (!useOffered("mcp_screens") || !screens.length) return null;
+  const earlier = screens.filter((s) => s.earlier).length;
+  const last = screens.at(-1);
+  return (
+    <div className="flex flex-col gap-2" data-testid="server-screens" data-page>
+      {earlier > 0 && (
+        <Button
+          size="compact-xs"
+          variant="subtle"
+          className="self-start"
+          leftSection={<IconHistory size={14} aria-hidden="true" />}
+          aria-expanded={all}
+          onClick={() => setAll(!all)}
+        >
+          {t("earlier", { count: earlier })}
+        </Button>
+      )}
+      {/* Hidden and not taken away, in their order: a frame that moves in the page starts again. */}
+      {screens.map((s) => (
+        <div key={s.id} hidden={s.earlier && !all}>
+          <Foldable id={s.id} title={s.title} folded={phone || s !== last} />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** A line that says what it is, and the screen under it once open: nothing of it is read before. */
+function Foldable({ id, title, folded }: { id: string; title: string; folded: boolean }) {
+  const t = useTranslations("run.screen");
+  /** What the person chose, once they did: the screen stays as they left it when it is folded again. */
+  const [chosen, setChosen] = useState<boolean | null>(null);
+  const open = chosen ?? !folded;
+  const inside = useId();
+  return (
+    <div className="flex flex-col gap-2">
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={inside}
+        onClick={() => setChosen(!open)}
+        className="flex w-full cursor-pointer items-center gap-2.5 rounded-xl border border-line bg-surface px-3 py-2 text-start"
+      >
+        <IconAppWindow size={18} className="shrink-0 text-muted" aria-hidden="true" />
+        <span className="flex min-w-0 flex-1 flex-col">
+          <span className="text-sm text-ink [overflow-wrap:anywhere]">{title}</span>
+          {!open && <span className="text-xs text-muted">{t("about")}</span>}
+        </span>
+        <IconChevronDown
+          size={16}
+          className={`shrink-0 text-muted transition-transform ${open ? "rotate-180" : ""}`}
+          aria-hidden="true"
+        />
+      </button>
+      <div id={inside} hidden={!open}>
+        {(open || chosen !== null) && <Shown id={id} />}
+      </div>
+    </div>
+  );
+}
+
+/**
  * The screen of a connected service in an answer (MCP Apps, ADR-0165): its page in a frame without an origin,
  * a cookie or a way to this page, which gets the result it was made for and nothing else. What it calls goes
  * through the person's rules, what it writes waits in the message box, and what it opens is shown first.
  */
-export function ServerScreen({ id }: { id: string }) {
-  // Turned off by the administrator: the answer has its text.
-  return useOffered("mcp_screens") ? <Shown id={id} /> : null;
-}
-
 function Shown({ id }: { id: string }) {
   const t = useTranslations("run.screen");
   const { data, error } = useMcpScreen(id);
@@ -123,7 +197,8 @@ function Screen({ screen }: { screen: McpScreen }) {
         send(answer(req.id, {}));
         return;
       case "size":
-        setHeight(screenHeight(req.height));
+        // Folded, it has no size of its own.
+        if (frame.current?.offsetParent) setHeight(screenHeight(req.height));
         return;
       case "refuse":
         send(refuse(req.id, req.code, req.message));

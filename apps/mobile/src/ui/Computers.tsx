@@ -3,6 +3,7 @@
 import { Alert } from "react-native";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "use-intl";
+import { LIVE_REREAD_MS } from "@bragnan/client/changes";
 import { unwrap, type Schemas } from "@bragnan/sdk";
 import { useApi, useApp } from "@/state";
 import { useFailure } from "./failure";
@@ -21,7 +22,8 @@ export function Computers() {
   const all = useQuery({
     queryKey: key,
     queryFn: () => unwrap(api.GET("/api/v1/computers")),
-    refetchInterval: 5000,
+    // One that falls asleep says nothing: that it is not there any more is only seen by asking.
+    refetchInterval: (q) => (q.state.data?.some((c) => c.there) ? 30_000 : LIVE_REREAD_MS),
   });
   const disconnect = useMutation({
     mutationFn: (id: string) =>

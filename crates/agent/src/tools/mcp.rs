@@ -24,7 +24,9 @@ use serde_json::{Value, json};
 use uuid::Uuid;
 
 use super::apps::intern;
-use super::{Effect, Registry, Risk, ServerAsks, Subject, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
+use super::{
+    Effect, Registry, Risk, ServerAsks, Service, Subject, Tool, ToolCtx, ToolDef, ToolError, ToolOutput,
+};
 use crate::asks::Asks;
 
 /// Longest result given back (the executor bounds it again).
@@ -74,6 +76,8 @@ struct McpTool {
     def: ToolDef,
     server_id: Uuid,
     server_name: String,
+    /// See [`Service::destroys`].
+    destroys: bool,
     endpoint: Endpoint,
     tool: String,
     output_schema: Option<Value>,
@@ -163,6 +167,7 @@ impl McpTool {
             def: def_for(server, t),
             server_id: server.id,
             server_name: server.name.clone(),
+            destroys: t.says_destructive.unwrap_or(t.destructive),
             endpoint,
             tool: t.name.clone(),
             output_schema: t.output_schema.clone(),
@@ -416,6 +421,14 @@ impl Tool for McpTool {
         &self.def
     }
 
+    fn service(&self) -> Option<Service> {
+        Some(Service {
+            id: self.server_id,
+            name: self.server_name.clone(),
+            destroys: self.destroys,
+        })
+    }
+
     fn outside_content(&self) -> bool {
         true
     }
@@ -512,6 +525,7 @@ mod tests {
             output_schema: None,
             read_only,
             destructive,
+            says_destructive: None,
             screen: None,
             audience: Audience::Both,
         };

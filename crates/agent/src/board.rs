@@ -3,6 +3,8 @@
 //! works is always there; one that ended leaves some time after it was read, or when it is put
 //! away. Nothing is deleted: the requests stay in the history and in Activity.
 
+use std::collections::HashSet;
+
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{Tx, db_err, sqlx};
 use serde::Serialize;
@@ -172,6 +174,15 @@ impl Part {
         limit: PAGE,
         private: false,
     };
+}
+
+/// The spaces the person is in.
+pub async fn spaces(tx: &mut Tx) -> Result<HashSet<Uuid>, Error> {
+    let ids: Vec<Uuid> = sqlx::query_scalar("SELECT unnest(app_workspaces())")
+        .fetch_all(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    Ok(ids.into_iter().collect())
 }
 
 /// The cards of the signed-in person, the topic asked about last first. A card shows the request of

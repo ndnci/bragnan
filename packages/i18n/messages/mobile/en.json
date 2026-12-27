@@ -341,7 +341,10 @@
     "anyAddress": "The other choices are about any address, whatever the site.",
     "sameAction": "The other choices are about every time it wants to do this.",
     "oneByOne": "One by one",
-    "denyAll": "Refuse these"
+    "denyAll": "Refuse these",
+    "everything": "Everything with {service}",
+    "everythingAbout": "Every action of {service}, even one that cannot be undone. “Always” leaves out those it says destroy something.",
+    "everythingDestroys": "Every action of {service}. Not “always”: the service says that this one destroys something. Allow it by itself, above."
   },
   "inbox": {
     "approvals": "Waiting for your answer",

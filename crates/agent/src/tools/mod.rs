@@ -327,8 +327,24 @@ impl From<Error> for ToolError {
     }
 }
 
+/// A service the person connected, for the card that asks about one of its tools (ADR-0225).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Service {
+    pub id: Uuid,
+    pub name: String,
+    /// The service itself says that this tool destroys something, or it is not known whether it does: "always,
+    /// everything of this service" does not cover it.
+    pub destroys: bool,
+}
+
 pub trait Tool: Send + Sync {
     fn def(&self) -> &ToolDef;
+
+    /// The service the person connected that this tool belongs to: they may allow its calls for longer, even those
+    /// that ask every time (ADR-0225). Default: none, a tool of Bragnan.
+    fn service(&self) -> Option<Service> {
+        None
+    }
 
     fn call(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>>;
 
