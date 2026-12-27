@@ -8,18 +8,12 @@ its Conventional Commits.
 
 ### Helpers that work together
 - **The helpers of a big request tell each other what they find.** Each one knows what the others are doing and leaves it to them. When one finds
-  something that changes the work of another, or a page already read, it says so at once, and the others know it before their next step. You see
-  it in the steps of each. The switch is the one of requests that work together, in **My Bragnan → Assistant**.
-- **When the search engines do not answer, Bragnan says so** and goes on without them. Until now it tried other words again and again, for nothing.
+  something that changes the work of another, or a page already read, the others know it before their next step, and you see it in the steps of
+  each. On at first, with a switch of its own in **My Bragnan → Assistant**. In our trials it made requests neither faster nor cheaper.
 
-### Screens
-- **The search finds your files in every space you can open**, by their words in any order, and one you just sent at once. Until now it looked in
-  your own space only.
-- Sizes of files are written as your language writes them.
-- When something failed, the message beside the sphere no longer goes under the bar at the top.
-- On the phone, once you delete the last request of a conversation, the one before it comes back at the top.
-- The account menu is read correctly by screen readers, and what deletes or signs out is easier to read in every menu of the light theme.
-- A request that nobody wrote any words for, files sent alone for example, no longer shows an empty message.
+### Your files
+- **Files sent together are numbered**, from two on: a small number on each one, while you write and once it is sent. Write “file 2” and Bragnan
+  knows which one you mean, on the web, on the phone and in the terminal.
 
 ## 0.21.0 — 2026-12-27
 

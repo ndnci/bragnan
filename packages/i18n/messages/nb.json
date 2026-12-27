@@ -202,6 +202,7 @@
     "tooLong": "En melding kan ha maks {max, number} tegn: forkort den med {over, number}.",
     "attachments": {
       "list": "Vedlegg",
+      "numberHint": "Fil {n}. Skriv «fil {n}» i meldingen for å snakke om denne.",
       "view": "Vis",
       "viewTab": "Vis i ny fane",
       "viewNamed": "Vis {name}",
@@ -2183,6 +2184,7 @@
       "hypothesis": "gjetning"
     },
     "attached": "Vedlagte filer",
+    "fileNumber": "Fil {n} i denne meldingen",
     "filed": {
       "moved": "Dette handler om noe annet, så Bragnan arkiverte det under emnet ditt «{title}».",
       "openedNew": "Dette handler om noe annet, så Bragnan åpnet et emne for det: «{title}».",
@@ -3238,7 +3240,9 @@
       "title": "Forespørsler som jobber sammen",
       "about": "Dine forespørsler kan se hverandre, fortelle hverandre hva de fant, vente på hverandre og overlevere arbeid til en ny forespørsel. Hjelperne til en forespørsel forteller også hverandre hva de finner. Du ser alt i stegene deres. Private forespørsler holdes adskilt fra de andre.",
       "label": "Mine forespørsler jobber sammen",
-      "help": "Av: hver forespørsel og hver hjelper arbeider alene.",
+      "help": "Av: hver forespørsel arbeider alene.",
+      "helpers": "Hjelperne til en forespørsel forteller hverandre hva de finner",
+      "helpersHelp": "Det den ene finner, når de andre mens de arbeider. Av: hver hjelper arbeider alene.",
       "offHere": "En administrator har slått dette av for alle."
     }
   },

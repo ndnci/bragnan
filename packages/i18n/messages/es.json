@@ -202,6 +202,7 @@
     "tooLong": "Un mensaje admite como máximo {max, number} caracteres: acórtalo en {over, number}.",
     "attachments": {
       "list": "Archivos adjuntos",
+      "numberHint": "Archivo {n}. Escribe «archivo {n}» en tu mensaje para hablar de este.",
       "view": "Ver",
       "viewTab": "Ver en una pestaña nueva",
       "viewNamed": "Ver {name}",
@@ -2183,6 +2184,7 @@
       "hypothesis": "suposición"
     },
     "attached": "Archivos adjuntos",
+    "fileNumber": "Archivo {n} de este mensaje",
     "filed": {
       "moved": "Esto trata sobre otra cosa, así que Bragnan lo archivó en tu tema «{title}».",
       "openedNew": "Esto trata sobre otra cosa, así que Bragnan abrió un tema para ello: «{title}».",
@@ -3238,7 +3240,9 @@
       "title": "Solicitudes que trabajan juntas",
       "about": "Tus solicitudes pueden verse entre sí, contarse lo que encontraron, esperarse unas a otras y pasar un trabajo a una nueva solicitud. Los ayudantes de una solicitud también se cuentan lo que encuentran. Tú ves todo esto en sus pasos. Las solicitudes privadas se mantienen separadas de las demás.",
       "label": "Mis solicitudes trabajan juntas",
-      "help": "Desactivado: cada solicitud y cada ayudante trabajan por separado.",
+      "help": "Desactivado: cada solicitud trabaja por separado.",
+      "helpers": "Los ayudantes de una solicitud se cuentan lo que encuentran",
+      "helpersHelp": "Lo que uno encuentra llega a los demás mientras trabajan. Desactivado: cada ayudante trabaja por separado.",
       "offHere": "Un administrador desactivó esto para todos."
     }
   },

@@ -202,6 +202,7 @@
     "tooLong": "Bir mesaj en fazla {max, number} karakter alabilir: {over, number} karakter kısaltın.",
     "attachments": {
       "list": "Ekler",
+      "numberHint": "Dosya {n}. Bundan söz etmek için mesajınıza “dosya {n}” yazın.",
       "view": "Görüntüle",
       "viewTab": "Yeni sekmede görüntüle",
       "viewNamed": "{name} dosyasını görüntüle",
@@ -2183,6 +2184,7 @@
       "hypothesis": "tahmin"
     },
     "attached": "Ekli dosyalar",
+    "fileNumber": "Bu mesajın {n}. dosyası",
     "filed": {
       "moved": "Bu başka bir şeyle ilgili, bu yüzden Bragnan bunu “{title}” başlıklı konunuzun altına ekledi.",
       "openedNew": "Bu başka bir şeyle ilgili, bu yüzden Bragnan bunun için bir konu açtı: “{title}”.",
@@ -3238,7 +3240,9 @@
       "title": "Birlikte çalışan istekler",
       "about": "İstekleriniz birbirini görebilir, bulduklarını birbirine söyleyebilir, birbirini bekleyebilir ve bir iş parçasını yeni bir isteğe devredebilir. Bir isteğin yardımcıları da bulduklarını birbirine söyler. Tüm bunları adımlarında görürsünüz. Özel istekler diğerlerinden ayrı kalır.",
       "label": "İsteklerim birlikte çalışsın",
-      "help": "Kapalı, her istek ve her yardımcı tek başına çalışır.",
+      "help": "Kapalı: her istek tek başına çalışır.",
+      "helpers": "Bir isteğin yardımcıları bulduklarını birbirine söyler",
+      "helpersHelp": "Birinin bulduğu, diğerlerine çalışırlarken ulaşır. Kapalı: her yardımcı tek başına çalışır.",
       "offHere": "Bir yönetici bunu herkes için kapattı."
     }
   },

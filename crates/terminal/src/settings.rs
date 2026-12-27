@@ -73,6 +73,16 @@ const MINE: &[(&str, &str, &str)] = &[
         "how many times a request goes on by itself at a limit of the instance: 0 (never), 1, 2, 3, 5 or 10",
     ),
     (
+        "requests-together",
+        "preferences.together",
+        "your requests see each other, wait for one another and hand work over: true or false",
+    ),
+    (
+        "helpers-talk",
+        "preferences.helpers_talk",
+        "the helpers of a request tell each other what they find: true or false",
+    ),
+    (
         "tasks-alone",
         "preferences.tasks_alone",
         "it begins by itself the tasks you leave to it: true or false",

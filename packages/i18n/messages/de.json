@@ -202,6 +202,7 @@
     "tooLong": "Eine Nachricht fasst höchstens {max, number} Zeichen: Kürze sie um {over, number}.",
     "attachments": {
       "list": "Anhänge",
+      "numberHint": "Datei {n}. Schreib „Datei {n}“ in deine Nachricht, um diese zu meinen.",
       "view": "Ansehen",
       "viewTab": "In einem neuen Tab ansehen",
       "viewNamed": "{name} ansehen",
@@ -2183,6 +2184,7 @@
       "hypothesis": "Vermutung"
     },
     "attached": "Angehängte Dateien",
+    "fileNumber": "Datei {n} dieser Nachricht",
     "filed": {
       "moved": "Dies betrifft etwas anderes, daher hat Bragnan es unter dein Thema „{title}“ eingeordnet.",
       "openedNew": "Dies betrifft etwas anderes, daher hat Bragnan ein neues Thema dafür eröffnet: „{title}“.",
@@ -3238,7 +3240,9 @@
       "title": "Anfragen, die zusammenarbeiten",
       "about": "Deine Anfragen können einander sehen, einander mitteilen, was sie gefunden haben, aufeinander warten und ein Stück Arbeit an eine neue Anfrage übergeben. Die Helfer einer Anfrage teilen einander ebenfalls mit, was sie finden. Du siehst alles in ihren Schritten. Private Anfragen bleiben von den anderen getrennt.",
       "label": "Meine Anfragen arbeiten zusammen",
-      "help": "Aus, jede Anfrage und jeder Helfer arbeiten allein.",
+      "help": "Aus: Jede Anfrage arbeitet allein.",
+      "helpers": "Die Helfer einer Anfrage teilen einander mit, was sie finden",
+      "helpersHelp": "Was einer findet, erreicht die anderen, während sie arbeiten. Aus: Jeder Helfer arbeitet allein.",
       "offHere": "Ein Administrator hat dies für alle deaktiviert."
     }
   },

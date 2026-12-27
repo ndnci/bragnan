@@ -202,6 +202,7 @@
     "tooLong": "Un message contient au plus {max, number} caractères : raccourcissez-le de {over, number}.",
     "attachments": {
       "list": "Pièces jointes",
+      "numberHint": "Fichier {n}. Écrivez « fichier {n} » dans votre message pour parler de celui-ci.",
       "view": "Voir",
       "viewTab": "Voir dans un nouvel onglet",
       "viewNamed": "Voir {name}",
@@ -2183,6 +2184,7 @@
       "hypothesis": "supposition"
     },
     "attached": "Fichiers joints",
+    "fileNumber": "Fichier {n} de ce message",
     "filed": {
       "moved": "Cela concerne autre chose, donc Bragnan l’a classé sous votre sujet « {title} ».",
       "openedNew": "Cela concerne autre chose, donc Bragnan a ouvert un sujet pour cela : « {title} ».",
@@ -3238,7 +3240,9 @@
       "title": "Demandes qui travaillent ensemble",
       "about": "Vos demandes peuvent se voir mutuellement, se dire ce qu’elles ont trouvé, s’attendre les unes les autres et confier une partie du travail à une nouvelle demande. Les aides d’une demande se disent aussi ce qu’ils trouvent. Vous voyez tout cela dans leurs étapes. Les demandes privées restent séparées des autres.",
       "label": "Mes demandes travaillent ensemble",
-      "help": "Désactivé : chaque demande et chaque aide travaille seul.",
+      "help": "Désactivé : chaque demande travaille seule.",
+      "helpers": "Les aides d’une demande se disent ce qu’elles trouvent",
+      "helpersHelp": "Ce que l’une trouve arrive aux autres pendant qu’elles travaillent. Désactivé : chaque aide travaille seule.",
       "offHere": "Un administrateur a désactivé cela pour tout le monde."
     }
   },

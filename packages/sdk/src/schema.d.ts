@@ -11572,8 +11572,8 @@ export interface components {
             steps: number;
             stop_reason?: string | null;
             /**
-             * @description The request (start of the message), the automation's name, or the first step's title (a
-             *     call from another app has no message).
+             * @description The request (start of the message), the automation's name, the part of a helper, or the first
+             *     step's title (a call from another app has no message).
              */
             title: string;
             /** Format: int64 */
@@ -19729,6 +19729,8 @@ export interface components {
             header: string[];
             /** @description Online models may read what their phone says of their health (ADR-0217). What comes from an iPhone stays out. */
             health_online: boolean;
+            /** @description The helpers of one request tell each other what they find. */
+            helpers_talk: boolean;
             /** @description What is hidden besides addresses and numbers, which are recognized: 100 words or groups of words at most. */
             hidden_words: string[];
             /** @description Personal data is taken out of what is sent to every model that is not on their own network (ADR-0197). */
@@ -23562,6 +23564,7 @@ export interface components {
             /** @description The whole list, empty for none. */
             header?: string[] | null;
             health_online?: boolean | null;
+            helpers_talk?: boolean | null;
             /** @description The whole list, empty for none; 2 to 80 characters each. */
             hidden_words?: string[] | null;
             hide_personal?: boolean | null;

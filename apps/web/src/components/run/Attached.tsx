@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { useRequest } from "@/lib/api";
 import { useUi } from "@/lib/store";
+import { FileNumber } from "../FileNumber";
 import { Picture } from "../pictures/Picture";
 import { Viewer } from "../pictures/Viewer";
 import "../pictures/pictures.css";
@@ -36,6 +37,9 @@ export function Attached({
   const { data } = useRequest(none ? undefined : runId);
   if (none) return null;
   const files = data?.files;
+  // The place it was sent in, which is also what the assistant was told: one deleted since keeps its number.
+  const badge = (at: number, of: number, over = false) =>
+    of > 1 && at >= 0 && <FileNumber n={at + 1} hint={t("fileNumber", { n: at + 1 })} over={over} />;
   if (!files) {
     if (!names) return null;
     return (
@@ -44,11 +48,13 @@ export function Attached({
           <li key={`${name}-${i}`} className={CHIP}>
             <IconPaperclip size={12} className="shrink-0" aria-hidden="true" />
             {name}
+            {badge(i, names.length)}
           </li>
         ))}
       </ul>
     );
   }
+  const sent = data.attachments ?? files.map((f) => f.id);
   const pictures = files.filter((f) => f.mime.startsWith("image/"));
   const others = files.filter((f) => !f.mime.startsWith("image/"));
   return (
@@ -56,8 +62,11 @@ export function Attached({
       {pictures.length > 0 && (
         <ul className="sent-files" aria-label={t("attached")} data-alone={files.length === 1 || undefined}>
           {pictures.map((f, i) => (
-            <li key={f.id}>
+            <li key={f.id} className="relative">
               <Picture picture={{ file: f.id, caption: f.name }} small onOpen={() => setOpen(i)} />
+              <span className="absolute bottom-1 end-1 inline-flex">
+                {badge(sent.indexOf(f.id), sent.length, true)}
+              </span>
             </li>
           ))}
         </ul>
@@ -67,13 +76,14 @@ export function Attached({
           {others.map((f) => {
             const Icon = iconOf(f.mime);
             return (
-              <li key={f.id}>
+              <li key={f.id} className="inline-flex max-w-full items-center gap-1">
                 <Tooltip label={tv("openTitle", { title: f.name })}>
                   <UnstyledButton className={CHIP} onClick={() => openFile(f.id)}>
                     <Icon size={14} className="shrink-0" aria-hidden="true" />
                     <span className="text-xs">{f.name}</span>
                   </UnstyledButton>
                 </Tooltip>
+                {badge(sent.indexOf(f.id), sent.length)}
               </li>
             );
           })}

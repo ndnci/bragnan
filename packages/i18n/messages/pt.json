@@ -202,6 +202,7 @@
     "tooLong": "Uma mensagem tem no máximo {max, number} caracteres: encurte-a em {over, number}.",
     "attachments": {
       "list": "Anexos",
+      "numberHint": "Ficheiro {n}. Escreva “ficheiro {n}” na sua mensagem para falar deste.",
       "view": "Visualizar",
       "viewTab": "Visualizar num novo separador",
       "viewNamed": "Visualizar {name}",
@@ -2183,6 +2184,7 @@
       "hypothesis": "palpite"
     },
     "attached": "Ficheiros anexados",
+    "fileNumber": "Ficheiro {n} desta mensagem",
     "filed": {
       "moved": "Isso é sobre outra coisa, então o Bragnan arquivou-o no seu tópico “{title}”.",
       "openedNew": "Isso é sobre outra coisa, então o Bragnan abriu um tópico para isso: “{title}”.",
@@ -3238,7 +3240,9 @@
       "title": "Pedidos que trabalham juntos",
       "about": "Os seus pedidos podem ver-se uns aos outros, contar uns aos outros o que encontraram, esperar uns pelos outros e passar uma parte do trabalho para um novo pedido. Os ajudantes de um pedido também contam uns aos outros o que encontram. Vê tudo isso nas etapas deles. Os pedidos privados ficam separados dos demais.",
       "label": "Os meus pedidos trabalham juntos",
-      "help": "Desligado: cada pedido e cada ajudante trabalha sozinho.",
+      "help": "Desligado: cada pedido trabalha sozinho.",
+      "helpers": "Os ajudantes de um pedido contam uns aos outros o que encontram",
+      "helpersHelp": "O que um encontra chega aos outros enquanto trabalham. Desligado: cada ajudante trabalha sozinho.",
       "offHere": "Um administrador desativou isso para todos."
     }
   },

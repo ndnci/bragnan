@@ -202,6 +202,7 @@
     "tooLong": "Mesaj ən çox {max, number} simvol ola bilər: onu {over, number} simvol qısaldın.",
     "attachments": {
       "list": "Əlavələr",
+      "numberHint": "Fayl {n}. Bundan danışmaq üçün mesajınızda “fayl {n}” yazın.",
       "view": "Bax",
       "viewTab": "Yeni tabda bax",
       "viewNamed": "{name} faylına bax",
@@ -2183,6 +2184,7 @@
       "hypothesis": "təxmin"
     },
     "attached": "Əlavə edilmiş fayllar",
+    "fileNumber": "Bu mesajın {n} nömrəli faylı",
     "filed": {
       "moved": "Bu başqa bir şey haqqındadır, ona görə də Bragnan onu sizin “{title}” mövzusu altında faylladı.",
       "openedNew": "Bu başqa bir şey haqqındadır, ona görə də Bragnan bunun üçün bir mövzu açdı: “{title}”.",
@@ -3238,7 +3240,9 @@
       "title": "Birlikdə işləyən sorğular",
       "about": "Sorğularınız bir-birini görə bilər, tapdıqlarını bir-birinə deyə bilər, bir-birini gözləyə bilər və iş parçasını yeni bir sorğuya ötürə bilər. Bir sorğunun köməkçiləri də tapdıqlarını bir-birinə deyirlər. Siz bunların hamısını onların addımlarında görürsünüz. Şəxsi sorğular digərlərindən ayrı qalır.",
       "label": "Sorğularım birlikdə işləyir",
-      "help": "Söndürülmüş halda, hər bir sorğu və hər bir köməkçi tək işləyir.",
+      "help": "Söndürülmüş halda, hər bir sorğu tək işləyir.",
+      "helpers": "Bir sorğunun köməkçiləri tapdıqlarını bir-birinə deyirlər",
+      "helpersHelp": "Birinin tapdığı digərlərinə onlar işləyərkən çatır. Söndürülmüş halda, hər bir köməkçi tək işləyir.",
       "offHere": "Administrator bunu hamı üçün söndürdü."
     }
   },

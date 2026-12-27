@@ -201,7 +201,8 @@ unless you ask. ([Models that run on this server](../operations/local-models.md)
 
 Upload files and folders, share them in workspaces, attach them to a request: pick them, drop
 them or paste them. A text of more than 4,000 characters pasted in the composer becomes an
-attachment too; the agent reads long ones part by part. The trash keeps
+attachment too; the agent reads long ones part by part. Several files of one message are numbered: write
+“file 2”, and Bragnan knows which one you mean. The trash keeps
 deletions for 30 days by default. Optional ClamAV scanning. Storage is local, or any
 S3-compatible service; an administrator can move the files from one store to the other.
 ([Files and storage](../operations/files.md))
@@ -320,7 +321,8 @@ and nothing goes from one person to another. **My Bragnan → Assistant → Requ
 ([ADR-0173](../architecture/adr/0173-requests-that-work-together.md))
 
 The helpers of a big request do the same between them: each knows what the others are doing, and tells them at once what changes their part or
-spares them work, such as a page already read. You see it in the steps of each. The same switches turn it off.
+spares them work, such as a page already read. You see it in the steps of each. It has a switch of its
+own beside the one above, and **Administration → Features** turns off both for everyone.
 ([ADR-0188](../architecture/adr/0188-helpers-that-tell-each-other.md))
 
 ## Deep research and budgets

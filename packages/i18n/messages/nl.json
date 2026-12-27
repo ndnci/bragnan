@@ -202,6 +202,7 @@
     "tooLong": "Een bericht mag maximaal {max, number} tekens bevatten: verkort het met {over, number}.",
     "attachments": {
       "list": "Bijlagen",
+      "numberHint": "Bestand {n}. Schrijf “bestand {n}” in je bericht om het over dit bestand te hebben.",
       "view": "Bekijken",
       "viewTab": "In een nieuw tabblad bekijken",
       "viewNamed": "{name} bekijken",
@@ -2183,6 +2184,7 @@
       "hypothesis": "gok"
     },
     "attached": "Bijgevoegde bestanden",
+    "fileNumber": "Bestand {n} van dit bericht",
     "filed": {
       "moved": "Dit gaat over iets anders, dus Bragnan heeft het onder jouw onderwerp “{title}” geplaatst.",
       "openedNew": "Dit gaat over iets anders, dus Bragnan heeft er een onderwerp voor geopend: “{title}”.",
@@ -3238,7 +3240,9 @@
       "title": "Verzoeken die samenwerken",
       "about": "Je aanvragen kunnen elkaar zien, elkaar vertellen wat ze hebben gevonden, op elkaar wachten en een stuk werk overdragen aan een nieuwe aanvraag. De helpers van een aanvraag vertellen elkaar ook wat ze vinden. Je ziet dit allemaal in hun stappen. Privé-aanvragen blijven apart van de anderen.",
       "label": "Mijn verzoeken werken samen",
-      "help": "Uit, elke aanvraag en elke helper werkt alleen.",
+      "help": "Uit: elke aanvraag werkt alleen.",
+      "helpers": "De helpers van een aanvraag vertellen elkaar wat ze vinden",
+      "helpersHelp": "Wat de een vindt, bereikt de anderen terwijl ze werken. Uit: elke helper werkt alleen.",
       "offHere": "Een beheerder heeft dit voor iedereen uitgeschakeld."
     }
   },

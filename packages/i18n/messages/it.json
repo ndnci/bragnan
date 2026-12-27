@@ -202,6 +202,7 @@
     "tooLong": "Un messaggio può contenere al massimo {max, number} caratteri: accorcialo di {over, number}.",
     "attachments": {
       "list": "Allegati",
+      "numberHint": "File {n}. Scrivi «file {n}» nel messaggio per parlare di questo.",
       "view": "Visualizza",
       "viewTab": "Visualizza in una nuova scheda",
       "viewNamed": "Visualizza {name}",
@@ -2183,6 +2184,7 @@
       "hypothesis": "supposizione"
     },
     "attached": "File allegati",
+    "fileNumber": "File {n} di questo messaggio",
     "filed": {
       "moved": "Riguarda qualcos'altro, quindi Bragnan l'ha archiviato sotto il tuo argomento «{title}».",
       "openedNew": "Riguarda qualcos'altro, quindi Bragnan ha aperto un argomento per questo: «{title}».",
@@ -3238,7 +3240,9 @@
       "title": "Richieste che lavorano insieme",
       "about": "Le tue richieste possono vedersi a vicenda, dirsi ciò che hanno trovato, aspettarsi l'una con l'altra e passare un lavoro a una nuova richiesta. Anche gli aiutanti di una richiesta si dicono ciò che trovano. Vedi tutto nei loro passaggi. Le richieste private rimangono separate dalle altre.",
       "label": "Le mie richieste lavorano insieme",
-      "help": "Spento: ogni richiesta e ogni aiutante lavora da solo.",
+      "help": "Spento: ogni richiesta lavora da sola.",
+      "helpers": "Gli aiutanti di una richiesta si dicono ciò che trovano",
+      "helpersHelp": "Ciò che uno trova arriva agli altri mentre lavorano. Spento: ogni aiutante lavora da solo.",
       "offHere": "Un amministratore ha disattivato questa opzione per tutti."
     }
   },

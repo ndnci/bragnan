@@ -621,6 +621,7 @@
       "refused": "Not part of the demo: on your own Bragnan, this works."
     },
     "run": {
+      "fileNumber": "File {n} of this message",
       "pause": "Pause",
       "resume": "Resume",
       "resumeNow": "Go on now",
@@ -698,6 +699,7 @@
       "budget": "Budget of this request…",
       "attachments": {
         "list": "Attachments",
+        "numberHint": "File {n}. Write “file {n}” in your message to talk about this one.",
         "viewNamed": "View {name}",
         "remove": "Remove",
         "removeTitle": "Remove this attachment?",
@@ -2171,6 +2173,7 @@
       "refused": "Pas disponible dans la démo : sur votre propre Bragnan, ça marche."
     },
     "run": {
+      "fileNumber": "Fichier {n} de ce message",
       "pause": "Pause",
       "resume": "Reprendre",
       "resumeNow": "Reprendre maintenant",
@@ -2248,6 +2251,7 @@
       "budget": "Budget de cette demande…",
       "attachments": {
         "list": "Pièces jointes",
+        "numberHint": "Fichier {n}. Écrivez « fichier {n} » dans votre message pour parler de celui-ci.",
         "viewNamed": "Voir {name}",
         "remove": "Retirer",
         "removeTitle": "Retirer cette pièce jointe ?",
@@ -3721,6 +3725,7 @@
       "refused": "No forma parte de la demo: en tu propio Bragnan, funciona."
     },
     "run": {
+      "fileNumber": "Archivo {n} de este mensaje",
       "pause": "Pausar",
       "resume": "Reanudar",
       "resumeNow": "Continuar ahora",
@@ -3798,6 +3803,7 @@
       "budget": "Presupuesto de esta solicitud…",
       "attachments": {
         "list": "Archivos adjuntos",
+        "numberHint": "Archivo {n}. Escribe «archivo {n}» en tu mensaje para hablar de este.",
         "viewNamed": "Ver {name}",
         "remove": "Quitar",
         "removeTitle": "¿Quitar este archivo adjunto?",
@@ -5271,6 +5277,7 @@
       "refused": "Non fa parte della demo: sul tuo Bragnan funziona."
     },
     "run": {
+      "fileNumber": "File {n} di questo messaggio",
       "pause": "Pausa",
       "resume": "Riprendi",
       "resumeNow": "Procedi ora",
@@ -5348,6 +5355,7 @@
       "budget": "Budget di questa richiesta…",
       "attachments": {
         "list": "Allegati",
+        "numberHint": "File {n}. Scrivi «file {n}» nel messaggio per parlare di questo.",
         "viewNamed": "Visualizza {name}",
         "remove": "Rimuovi",
         "removeTitle": "Rimuovere questo allegato?",
@@ -6821,6 +6829,7 @@
       "refused": "In der Demo nicht dabei: auf deinem eigenen Bragnan funktioniert es."
     },
     "run": {
+      "fileNumber": "Datei {n} dieser Nachricht",
       "pause": "Pausieren",
       "resume": "Fortsetzen",
       "resumeNow": "Jetzt fortfahren",
@@ -6898,6 +6907,7 @@
       "budget": "Budget dieser Anfrage…",
       "attachments": {
         "list": "Anhänge",
+        "numberHint": "Datei {n}. Schreib „Datei {n}“ in deine Nachricht, um diese zu meinen.",
         "viewNamed": "{name} ansehen",
         "remove": "Entfernen",
         "removeTitle": "Diesen Anhang entfernen?",
@@ -8371,6 +8381,7 @@
       "refused": "Geen onderdeel van de demo: op je eigen Bragnan werkt dit."
     },
     "run": {
+      "fileNumber": "Bestand {n} van dit bericht",
       "pause": "Pauzeren",
       "resume": "Hervatten",
       "resumeNow": "Nu doorgaan",
@@ -8448,6 +8459,7 @@
       "budget": "Budget van dit verzoek…",
       "attachments": {
         "list": "Bijlagen",
+        "numberHint": "Bestand {n}. Schrijf “bestand {n}” in je bericht om het over dit bestand te hebben.",
         "viewNamed": "{name} bekijken",
         "remove": "Verwijderen",
         "removeTitle": "Deze bijlage verwijderen?",
@@ -9921,6 +9933,7 @@
       "refused": "Não faz parte da demonstração: no seu próprio Bragnan, isto funciona."
     },
     "run": {
+      "fileNumber": "Ficheiro {n} desta mensagem",
       "pause": "Pausar",
       "resume": "Retomar",
       "resumeNow": "Continuar agora",
@@ -9998,6 +10011,7 @@
       "budget": "Orçamento deste pedido…",
       "attachments": {
         "list": "Anexos",
+        "numberHint": "Ficheiro {n}. Escreva “ficheiro {n}” na sua mensagem para falar deste.",
         "viewNamed": "Visualizar {name}",
         "remove": "Remover",
         "removeTitle": "Remover este anexo?",
@@ -11471,6 +11485,7 @@
       "refused": "Ingår inte i demon: på din egen Bragnan fungerar detta."
     },
     "run": {
+      "fileNumber": "Fil {n} i det här meddelandet",
       "pause": "Pausa",
       "resume": "Återuppta",
       "resumeNow": "Fortsätt nu",
@@ -11548,6 +11563,7 @@
       "budget": "Budget för denna förfrågan…",
       "attachments": {
         "list": "Bilagor",
+        "numberHint": "Fil {n}. Skriv ”fil {n}” i ditt meddelande för att tala om den här.",
         "viewNamed": "Visa {name}",
         "remove": "Ta bort",
         "removeTitle": "Ta bort den här bilagan?",
@@ -13021,6 +13037,7 @@
       "refused": "Ikke en del af demoen: på din egen Bragnan virker dette."
     },
     "run": {
+      "fileNumber": "Fil {n} i denne besked",
       "pause": "Pause",
       "resume": "Genoptag",
       "resumeNow": "Fortsæt nu",
@@ -13098,6 +13115,7 @@
       "budget": "Budget for denne anmodning…",
       "attachments": {
         "list": "Vedhæftede filer",
+        "numberHint": "Fil {n}. Skriv “fil {n}” i din besked for at tale om denne.",
         "viewNamed": "Vis {name}",
         "remove": "Fjern",
         "removeTitle": "Fjern denne vedhæftede fil?",
@@ -14571,6 +14589,7 @@
       "refused": "Ikke en del av demoen: på din egen Bragnan fungerer dette."
     },
     "run": {
+      "fileNumber": "Fil {n} i denne meldingen",
       "pause": "Pause",
       "resume": "Gjenoppta",
       "resumeNow": "Fortsett nå",
@@ -14648,6 +14667,7 @@
       "budget": "Budsjett for denne forespørselen…",
       "attachments": {
         "list": "Vedlegg",
+        "numberHint": "Fil {n}. Skriv «fil {n}» i meldingen for å snakke om denne.",
         "viewNamed": "Vis {name}",
         "remove": "Fjern",
         "removeTitle": "Fjern dette vedlegget?",
@@ -16121,6 +16141,7 @@
       "refused": "Ei kuulu demoon: omassa Bragnanissasi tämä toimii."
     },
     "run": {
+      "fileNumber": "Tämän viestin tiedosto {n}",
       "pause": "Keskeytä",
       "resume": "Jatka",
       "resumeNow": "Jatka nyt",
@@ -16198,6 +16219,7 @@
       "budget": "Tämän pyynnön budjetti…",
       "attachments": {
         "list": "Liitteet",
+        "numberHint": "Tiedosto {n}. Kirjoita viestiisi ”tiedosto {n}”, kun tarkoitat tätä.",
         "viewNamed": "Näytä {name}",
         "remove": "Poista",
         "removeTitle": "Poista tämä liite?",
@@ -17671,6 +17693,7 @@
       "refused": "演示版不包含此功能：在您自己的 Bragnan 上，此功能可用。"
     },
     "run": {
+      "fileNumber": "此消息的文件 {n}",
       "pause": "暂停",
       "resume": "继续",
       "resumeNow": "现在继续",
@@ -17748,6 +17771,7 @@
       "budget": "此请求的预算……",
       "attachments": {
         "list": "附件",
+        "numberHint": "文件 {n}。在消息中写“文件 {n}”即可指代这个文件。",
         "viewNamed": "查看 {name}",
         "remove": "移除",
         "removeTitle": "移除此附件？",
@@ -19221,6 +19245,7 @@
       "refused": "デモの一部ではありません。自分のBragnanでは機能します。"
     },
     "run": {
+      "fileNumber": "このメッセージのファイル {n}",
       "pause": "一時停止",
       "resume": "再開",
       "resumeNow": "続行",
@@ -19298,6 +19323,7 @@
       "budget": "このリクエストの予算…",
       "attachments": {
         "list": "添付ファイル",
+        "numberHint": "ファイル {n}。このファイルについて話すには、メッセージに「ファイル {n}」と書いてください。",
         "viewNamed": "{name} を表示",
         "remove": "削除",
         "removeTitle": "この添付ファイルを削除しますか？",
@@ -20771,6 +20797,7 @@
       "refused": "데모의 일부가 아닙니다: 자신의 Bragnan에서는 작동합니다."
     },
     "run": {
+      "fileNumber": "이 메시지의 파일 {n}",
       "pause": "일시 중지",
       "resume": "재개",
       "resumeNow": "지금 계속하세요",
@@ -20848,6 +20875,7 @@
       "budget": "이 요청의 예산…",
       "attachments": {
         "list": "첨부 파일",
+        "numberHint": "파일 {n}. 이 파일에 대해 말하려면 메시지에 “파일 {n}”이라고 쓰세요.",
         "viewNamed": "{name} 보기",
         "remove": "제거",
         "removeTitle": "이 첨부 파일을 제거하시겠습니까?",
@@ -22321,6 +22349,7 @@
       "refused": "ليس جزءًا من العرض التوضيحي: على Bragnan الخاص بك، هذا يعمل."
     },
     "run": {
+      "fileNumber": "الملف {n} من هذه الرسالة",
       "pause": "إيقاف مؤقت",
       "resume": "استئناف",
       "resumeNow": "المتابعة الآن",
@@ -22398,6 +22427,7 @@
       "budget": "ميزانية هذا الطلب…",
       "attachments": {
         "list": "المرفقات",
+        "numberHint": "الملف {n}. اكتب “الملف {n}” في رسالتك للحديث عن هذا الملف.",
         "viewNamed": "عرض {name}",
         "remove": "إزالة",
         "removeTitle": "إزالة هذا المرفق؟",
@@ -23871,6 +23901,7 @@
       "refused": "डेमो का हिस्सा नहीं: अपने स्वयं के Bragnan पर, यह काम करता है।"
     },
     "run": {
+      "fileNumber": "इस संदेश की फ़ाइल {n}",
       "pause": "रोकें",
       "resume": "जारी रखें",
       "resumeNow": "अब आगे बढ़ें",
@@ -23948,6 +23979,7 @@
       "budget": "इस अनुरोध का बजट…",
       "attachments": {
         "list": "संलग्नक",
+        "numberHint": "फ़ाइल {n}। इसके बारे में बात करने के लिए अपने संदेश में “फ़ाइल {n}” लिखें।",
         "viewNamed": "{name} देखें",
         "remove": "हटाएँ",
         "removeTitle": "यह संलग्नक हटाएँ?",
@@ -25421,6 +25453,7 @@
       "refused": "Demonun bir hissəsi deyil: öz Bragnan-ınızda bu işləyir."
     },
     "run": {
+      "fileNumber": "Bu mesajın {n} nömrəli faylı",
       "pause": "Fasilə",
       "resume": "Davam et",
       "resumeNow": "İndi davam et",
@@ -25498,6 +25531,7 @@
       "budget": "Bu sorğunun büdcəsi…",
       "attachments": {
         "list": "Əlavələr",
+        "numberHint": "Fayl {n}. Bundan danışmaq üçün mesajınızda “fayl {n}” yazın.",
         "viewNamed": "{name} faylına bax",
         "remove": "Sil",
         "removeTitle": "Bu əlavəni silək?",
@@ -26971,6 +27005,7 @@
       "refused": "Դեմոյի մաս չէ. Ձեր սեփական Bragnan-ում սա աշխատում է։"
     },
     "run": {
+      "fileNumber": "Այս հաղորդագրության ֆայլ {n}",
       "pause": "Դադարեցնել",
       "resume": "Շարունակել",
       "resumeNow": "Շարունակել հիմա",
@@ -27048,6 +27083,7 @@
       "budget": "Այս հարցման բյուջեն…",
       "attachments": {
         "list": "Կցումներ",
+        "numberHint": "Ֆայլ {n}։ Այս ֆայլի մասին խոսելու համար հաղորդագրության մեջ գրեք «ֆայլ {n}»։",
         "viewNamed": "Դիտել {name}",
         "remove": "Հեռացնել",
         "removeTitle": "Հեռացնել այս կցումը?",
@@ -28521,6 +28557,7 @@
       "refused": "არ არის დემოს ნაწილი: თქვენს საკუთარ Bragnan-ზე ეს მუშაობს."
     },
     "run": {
+      "fileNumber": "ამ შეტყობინების ფაილი {n}",
       "pause": "პაუზა",
       "resume": "განახლება",
       "resumeNow": "გაგრძელება",
@@ -28598,6 +28635,7 @@
       "budget": "ამ მოთხოვნის ბიუჯეტი…",
       "attachments": {
         "list": "დანართები",
+        "numberHint": "ფაილი {n}. ამ ფაილზე სასაუბროდ შეტყობინებაში დაწერეთ „ფაილი {n}“.",
         "viewNamed": "{name}-ის ნახვა",
         "remove": "წაშლა",
         "removeTitle": "წავშალოთ ეს დანართი?",
@@ -30071,6 +30109,7 @@
       "refused": "Demo'nun parçası değil: kendi Bragnan'ınızda bu çalışır."
     },
     "run": {
+      "fileNumber": "Bu mesajın {n}. dosyası",
       "pause": "Duraklat",
       "resume": "Devam et",
       "resumeNow": "Şimdi devam et",
@@ -30148,6 +30187,7 @@
       "budget": "Bu isteğin bütçesi…",
       "attachments": {
         "list": "Ekler",
+        "numberHint": "Dosya {n}. Bundan söz etmek için mesajınıza “dosya {n}” yazın.",
         "viewNamed": "{name} dosyasını görüntüle",
         "remove": "Kaldır",
         "removeTitle": "Bu eki kaldırmak istiyor musunuz?",
@@ -31621,6 +31661,7 @@
       "refused": "Не является частью демо: на вашем собственном Bragnan это работает."
     },
     "run": {
+      "fileNumber": "Файл {n} этого сообщения",
       "pause": "Пауза",
       "resume": "Возобновить",
       "resumeNow": "Продолжить сейчас",
@@ -31698,6 +31739,7 @@
       "budget": "Бюджет этого запроса…",
       "attachments": {
         "list": "Вложения",
+        "numberHint": "Файл {n}. Напишите «файл {n}» в сообщении, чтобы сослаться на него.",
         "viewNamed": "Просмотреть {name}",
         "remove": "Удалить",
         "removeTitle": "Удалить это вложение?",
@@ -33171,6 +33213,7 @@
       "refused": "Не є частиною демо: на вашому власному Bragnan це працює."
     },
     "run": {
+      "fileNumber": "Файл {n} цього повідомлення",
       "pause": "Пауза",
       "resume": "Продовжити",
       "resumeNow": "Продовжити зараз",
@@ -33248,6 +33291,7 @@
       "budget": "Бюджет цього запиту…",
       "attachments": {
         "list": "Вкладення",
+        "numberHint": "Файл {n}. Напишіть «файл {n}» у повідомленні, щоб послатися на нього.",
         "viewNamed": "Переглянути {name}",
         "remove": "Видалити",
         "removeTitle": "Видалити це вкладення?",

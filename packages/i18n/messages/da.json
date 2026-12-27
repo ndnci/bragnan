@@ -202,6 +202,7 @@
     "tooLong": "En besked kan højst være på {max, number} tegn: forkort den med {over, number}.",
     "attachments": {
       "list": "Vedhæftede filer",
+      "numberHint": "Fil {n}. Skriv “fil {n}” i din besked for at tale om denne.",
       "view": "Vis",
       "viewTab": "Vis i en ny fane",
       "viewNamed": "Vis {name}",
@@ -2183,6 +2184,7 @@
       "hypothesis": "gæt"
     },
     "attached": "Vedhæftede filer",
+    "fileNumber": "Fil {n} i denne besked",
     "filed": {
       "moved": "Det handler om noget andet, så Bragnan har arkiveret det under dit emne “{title}”.",
       "openedNew": "Det handler om noget andet, så Bragnan har oprettet et emne til det: “{title}”.",
@@ -3238,7 +3240,9 @@
       "title": "Anmodninger, der arbejder sammen",
       "about": "Dine anmodninger kan se hinanden, fortælle hinanden, hvad de fandt, vente på hinanden og overdrage et stykke arbejde til en ny anmodning. Hjælperne i en anmodning fortæller også hinanden, hvad de finder. Du ser det hele i deres trin. Private anmodninger holder sig adskilt fra de andre.",
       "label": "Mine anmodninger arbejder sammen",
-      "help": "Fra, hver anmodning og hver hjælper arbejder alene.",
+      "help": "Fra: hver anmodning arbejder alene.",
+      "helpers": "Hjælperne i en anmodning fortæller hinanden, hvad de finder",
+      "helpersHelp": "Det, den ene finder, når de andre, mens de arbejder. Fra: hver hjælper arbejder alene.",
       "offHere": "En administrator har slået dette fra for alle."
     }
   },

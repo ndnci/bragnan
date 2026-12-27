@@ -202,6 +202,7 @@
     "tooLong": "A message takes {max, number} characters at most: shorten it by {over, number}.",
     "attachments": {
       "list": "Attachments",
+      "numberHint": "File {n}. Write “file {n}” in your message to talk about this one.",
       "view": "View",
       "viewTab": "View in a new tab",
       "viewNamed": "View {name}",
@@ -2183,6 +2184,7 @@
       "hypothesis": "guess"
     },
     "attached": "Attached files",
+    "fileNumber": "File {n} of this message",
     "filed": {
       "moved": "This is about something else, so Bragnan filed it under your topic “{title}”.",
       "openedNew": "This is about something else, so Bragnan opened a topic for it: “{title}”.",
@@ -3238,7 +3240,9 @@
       "title": "Requests that work together",
       "about": "Your requests can see each other, tell each other what they found, wait for one another, and hand a piece of work over to a new request. The helpers of one request tell each other what they find too. You see all of it in their steps. Private requests stay apart from the others.",
       "label": "My requests work together",
-      "help": "Off, each request and each helper works alone.",
+      "help": "Off, each request works alone.",
+      "helpers": "The helpers of a request tell each other what they find",
+      "helpersHelp": "What one finds reaches the others while they work. Off, each helper works alone.",
       "offHere": "An administrator turned this off for everyone."
     }
   },

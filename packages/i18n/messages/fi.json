@@ -202,6 +202,7 @@
     "tooLong": "Viesti voi olla enintään {max, number} merkkiä: lyhennä sitä {over, number} merkillä.",
     "attachments": {
       "list": "Liitteet",
+      "numberHint": "Tiedosto {n}. Kirjoita viestiisi ”tiedosto {n}”, kun tarkoitat tätä.",
       "view": "Näytä",
       "viewTab": "Avaa uudessa välilehdessä",
       "viewNamed": "Näytä {name}",
@@ -2183,6 +2184,7 @@
       "hypothesis": "arvaus"
     },
     "attached": "Liitetyt tiedostot",
+    "fileNumber": "Tämän viestin tiedosto {n}",
     "filed": {
       "moved": "Tämä koskee jotain muuta, joten Bragnan arkistoi sen aiheesi ”{title}” alle.",
       "openedNew": "Tämä koskee jotain muuta, joten Bragnan avasi sille aiheen: ”{title}”.",
@@ -3238,7 +3240,9 @@
       "title": "Yhdessä toimivat pyynnöt",
       "about": "Pyyntösi voivat nähdä toisensa, kertoa toisilleen mitä löysivät, odottaa toisiaan ja luovuttaa työn uudelle pyynnölle. Yhden pyynnön auttajat kertovat toisilleen myös mitä löytävät. Näet kaiken heidän vaiheissaan. Yksityiset pyynnöt pysyvät erillään muista.",
       "label": "Pyyntöni toimivat yhdessä",
-      "help": "Pois päältä: jokainen pyyntö ja jokainen auttaja toimii yksin.",
+      "help": "Pois päältä: jokainen pyyntö toimii yksin.",
+      "helpers": "Pyynnön auttajat kertovat toisilleen, mitä löytävät",
+      "helpersHelp": "Se, minkä yksi löytää, tavoittaa muut heidän työskennellessään. Pois päältä: jokainen auttaja toimii yksin.",
       "offHere": "Ylläpitäjä on kytkenyt tämän pois päältä kaikilta."
     }
   },

@@ -22,7 +22,11 @@ that changes the work of another was only read by the main agent, once all of th
 - **Few and short**: a helper tells 3 findings of 1,000 characters at most, and reads 10 at most, since each word is read again at every one
   of its steps.
 - **Seen**: a finding is a step of the helper that tells it, and of each one that reads it.
-- **The same two switches as ADR-0173.** Off, a helper still knows the parts of the others, which costs a line.
+- **On, with a switch of its own** beside the one of ADR-0173 (My Bragnan, Assistant; `helpers_talk`), so that each can be turned off without the
+  other. An administrator turns both off for everyone with the feature `requests_together`. Off, a helper still knows the parts of the others,
+  which costs a line.
+- **It is there although it saved nothing in the trial below**: the owner wants the helpers to know what the others found, and it did not cost
+  measurably more.
 
 ## Consequences
 

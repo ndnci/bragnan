@@ -276,10 +276,12 @@ pub fn with_others(task: &str, others: &[String], tells: bool) -> String {
     said
 }
 
-/// Whether the person lets their requests and helpers speak to each other.
+/// Whether the person lets the helpers of a request speak to each other.
 pub async fn speak(db: &Db, scope: Scope) -> Result<bool, Error> {
     let mut tx = db.scoped(scope).await?;
-    let on = bragnan_identity::profile::preferences(&mut tx).await?.together;
+    let on = bragnan_identity::profile::preferences(&mut tx)
+        .await?
+        .helpers_talk;
     tx.commit().await.map_err(db_err)?;
     Ok(on)
 }
@@ -388,7 +390,9 @@ impl Tool for TellHelpers {
             }
             let mut tx = ctx.db.scoped(ctx.scope).await?;
             let run = runs::get(&mut tx, ctx.run_id).await?;
-            let on = bragnan_identity::profile::preferences(&mut tx).await?.together;
+            let on = bragnan_identity::profile::preferences(&mut tx)
+                .await?
+                .helpers_talk;
             let Some(request) = run.parent_run_id.filter(|_| on) else {
                 return Err(ToolError::Failed("There is no other helper to tell.".into()));
             };

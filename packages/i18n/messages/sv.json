@@ -202,6 +202,7 @@
     "tooLong": "Ett meddelande kan ha högst {max, number} tecken: förkorta det med {over, number}.",
     "attachments": {
       "list": "Bilagor",
+      "numberHint": "Fil {n}. Skriv ”fil {n}” i ditt meddelande för att tala om den här.",
       "view": "Visa",
       "viewTab": "Visa i en ny flik",
       "viewNamed": "Visa {name}",
@@ -2183,6 +2184,7 @@
       "hypothesis": "gissning"
     },
     "attached": "Bifogade filer",
+    "fileNumber": "Fil {n} i det här meddelandet",
     "filed": {
       "moved": "Det här handlar om något annat, så Bragnan arkiverade det under ditt ämne ”{title}”.",
       "openedNew": "Det här handlar om något annat, så Bragnan öppnade ett ämne för det: ”{title}”.",
@@ -3238,7 +3240,9 @@
       "title": "Förfrågningar som arbetar tillsammans",
       "about": "Dina förfrågningar kan se varandra, berätta för varandra vad de har hittat, vänta på varandra och överlämna ett arbete till en ny förfrågan. Hjälparna i en förfrågan berättar också för varandra vad de hittar. Du ser allt i deras steg. Privata förfrågningar står skilda från de andra.",
       "label": "Mina förfrågningar arbetar tillsammans",
-      "help": "Av, varje förfrågan och varje hjälpare arbetar ensam.",
+      "help": "Av: varje förfrågan arbetar ensam.",
+      "helpers": "Hjälparna i en förfrågan berättar för varandra vad de hittar",
+      "helpersHelp": "Det en hittar når de andra medan de arbetar. Av: varje hjälpare arbetar ensam.",
       "offHere": "En administratör har stängt av detta för alla."
     }
   },

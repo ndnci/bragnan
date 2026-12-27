@@ -1182,7 +1182,7 @@ async fn helpers_do_not_speak_when_the_person_turned_it_off_nor_does_the_request
 
     let off = ProfileUpdate {
         preferences: Some(PreferencesUpdate {
-            together: Some(false),
+            helpers_talk: Some(false),
             ..Default::default()
         }),
         ..Default::default()
