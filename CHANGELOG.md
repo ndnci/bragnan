@@ -6,6 +6,13 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Your requests
+- **A request that reached its limit says so, and stays that way.** After a cut of the network, or when you came back to the app in your browser, it
+  could say "I am writing the answer" again although it waited for you, without the buttons to go on. **Give it more** is there again, and on a
+  phone the line beside the sphere leads to it.
+- **The sphere catches your eye when something waits for you**: its colour and the light around it beat, for an approval as for a limit. It
+  stays still if your device asks for less movement.
+
 ### Live
 - **Your inbox, your tables, your automations, your computers and the members of a space follow what changes at once**, on the web and on the
   phone. They were read again every 5 to 30 seconds before, and the count of the inbox on the phone only when you came back to it. Nothing is

@@ -128,6 +128,7 @@ function OrbFallback({
   return (
     <span
       aria-hidden="true"
+      data-beats={t.beats || undefined}
       className="absolute inset-0 grid place-items-center rounded-full text-white transition-[background,box-shadow] duration-500"
       style={{
         background: mark
