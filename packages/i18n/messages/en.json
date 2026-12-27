@@ -6900,6 +6900,7 @@
     "fullNotes": "Full notes",
     "noNotes": "No notes for this version.",
     "breaking": "This version has changes that need your attention before you update. Read the full notes first.",
+    "breakingOnTheWay": "Read the full notes of {versions} first too: this update includes the changes in them, which need your attention.",
     "howTitle": "How to update",
     "howIntro": "This install has no manager and no platform connection, so the update is done on the server.",
     "stepBackup": "Make a backup, and keep it until the new version runs well.",
@@ -6911,7 +6912,7 @@
     "checkNowOff": "Turn the checks on first.",
     "checksLabel": "Look for new versions",
     "checksHelp": "Every six hours, Bragnan reads the signed list of releases.",
-    "availableMany": "Bragnan {version} is available, {count} versions after yours. The Changelog of each one says what it changes.",
+    "availableMany": "Bragnan {version} is available, {count} versions after yours. The Changelog of each one says what it changes. The latest one includes all the others: install it directly, or choose any of them.",
     "noBundle": "This version does not list its deployment files: update it by hand.",
     "managerSilent": "The manager does not answer. Check that its container runs.",
     "updateTitle": "Update to {version}",
@@ -6963,6 +6964,7 @@
     "auto": {
       "next": "Bragnan {version} installs itself on {time} ({zone}), unless someone does it before.",
       "nothing": "Nothing to install by itself for now. The time is read on the clock of the first administrator ({zone}).",
+      "waits": "Nothing installs itself from version {version} on: it has changes that need your attention.",
       "needsManager": "Nothing installs itself on this server: it takes the manager, which this install does not have.",
       "connectFirst": "Nothing installs itself yet: connect Bragnan to its platform first.",
       "failed": "Bragnan {version} did not install itself, and is not tried again. You can still press Update."

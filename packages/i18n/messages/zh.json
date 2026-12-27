@@ -6900,6 +6900,7 @@
     "fullNotes": "完整说明",
     "noNotes": "此版本没有说明。",
     "breaking": "此版本有需要您在更新前注意的更改。请先阅读完整说明。",
+    "breakingOnTheWay": "也请先阅读 {versions} 的完整说明：此更新也包含其中需要您注意的更改。",
     "howTitle": "如何更新",
     "howIntro": "此安装没有管理器，也没有平台连接，因此更新在服务器上完成。",
     "stepBackup": "进行备份，并保留到新版本运行良好。",
@@ -6911,7 +6912,7 @@
     "checkNowOff": "请先开启检查。",
     "checksLabel": "查找新版本",
     "checksHelp": "每六小时，Bragnan 会读取已签名的发布列表。",
-    "availableMany": "Bragnan {version} 可用，比您的版本晚 {count} 个版本。每个版本的更新日志说明了更改内容。",
+    "availableMany": "Bragnan {version} 可用，比您的版本晚 {count} 个版本。每个版本的更新日志说明了更改内容。最新版本包含所有其他版本：您可以直接安装它，也可以选择其中任何一个。",
     "noBundle": "此版本未列出其部署文件：请手动更新。",
     "managerSilent": "管理器无响应。请检查其容器是否正在运行。",
     "updateTitle": "更新到 {version}",
@@ -6963,6 +6964,7 @@
     "auto": {
       "next": "Bragnan {version} 将在 {time} ({zone}) 自动安装，除非有人在此之前手动安装。",
       "nothing": "目前没有自动安装的内容。时间以第一位管理员的时钟为准（{zone}）。",
+      "waits": "从版本 {version} 起不会自动安装：该版本有需要您注意的更改。",
       "needsManager": "此服务器上无法自动安装：需要管理器，但此安装没有管理器。",
       "connectFirst": "尚未自动安装：请先将 Bragnan 连接到其平台。",
       "failed": "Bragnan {version} 未能自动安装，且不会重试。您仍然可以点击“更新”。"

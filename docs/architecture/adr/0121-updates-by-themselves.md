@@ -3,6 +3,7 @@
 - Status: accepted
 - Date: 2026-12-22
 - Amends: [ADR-0063](0063-the-manager.md), [ADR-0064](0064-updates-through-the-platform.md)
+- Amended by: [ADR-0229](0229-updates-past-several-versions.md)
 
 ## Context
 

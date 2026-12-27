@@ -1,0 +1,21 @@
+import { expect, it } from "vitest";
+import type { Release } from "./api";
+import { readOnTheWay, waitsForSomeone } from "./updates";
+
+const list = (...versions: string[]) =>
+  versions.map((v) => ({ version: v.replace("!", ""), breaking: v.endsWith("!") }) as Release);
+
+it("a version says which ones before it have changes to read", () => {
+  const newer = list("0.21.0", "0.20.0!", "0.19.0", "0.18.0!", "0.17.0");
+  const past = (i: number) => readOnTheWay(newer, newer[i]!);
+  expect(past(0)).toEqual(["0.20.0", "0.18.0"]);
+  // Its own changes are said apart.
+  expect(past(1)).toEqual(["0.18.0"]);
+  expect(past(3)).toEqual([]);
+  expect(past(4)).toEqual([]);
+});
+
+it("the first one to read holds back what installs itself", () => {
+  expect(waitsForSomeone(list("0.21.0", "0.20.0!", "0.19.0", "0.18.0!", "0.17.0"))).toBe("0.18.0");
+  expect(waitsForSomeone(list("0.21.0"))).toBeUndefined();
+});

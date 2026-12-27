@@ -65,7 +65,7 @@ else
     if changes '^(apps/web/e2e/|apps/web/playwright\.config\.ts$|scripts/e2e\.sh$)'; then
       e2e=true
     fi
-    if changes '^(deploy/|scripts/(test-install|test-aio|test-platform-templates|fill-template)\.|make/docker\.mk$|\.dockerignore$)'; then
+    if changes '^(deploy/|scripts/(test-install|test-update|test-aio|test-platform-templates|fill-template)\.|make/docker\.mk$|\.dockerignore$)'; then
       install=true
     fi
     after="after the merge, in the full run of ${BASE:-the base branch} (ADR-0131)"

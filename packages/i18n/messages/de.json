@@ -6900,6 +6900,7 @@
     "fullNotes": "Vollständige Hinweise",
     "noNotes": "Keine Hinweise zu dieser Version.",
     "breaking": "Diese Version enthält Änderungen, die du vor dem Update prüfen solltest. Lies zuerst die vollständigen Hinweise.",
+    "breakingOnTheWay": "Lies zuerst auch die vollständigen Hinweise zu {versions}: Dieses Update enthält deren Änderungen, die du prüfen solltest.",
     "howTitle": "So aktualisierst du",
     "howIntro": "Diese Installation hat weder Manager noch Plattformverbindung: Das Update erfolgt auf dem Server.",
     "stepBackup": "Erstelle eine Sicherung und behalte sie, bis die neue Version gut läuft.",
@@ -6911,7 +6912,7 @@
     "checkNowOff": "Schalte zuerst die Prüfung ein.",
     "checksLabel": "Nach neuen Versionen suchen",
     "checksHelp": "Alle sechs Stunden liest Bragnan die signierte Liste der Veröffentlichungen.",
-    "availableMany": "Bragnan {version} ist verfügbar, {count} Versionen nach deiner. Das Änderungsprotokoll jeder Version gibt an, was sich ändert.",
+    "availableMany": "Bragnan {version} ist verfügbar, {count} Versionen nach deiner. Das Änderungsprotokoll jeder Version gibt an, was sich ändert. Die neueste enthält alle anderen: Installiere sie direkt oder wähle eine beliebige aus.",
     "noBundle": "Diese Version nennt ihre Bereitstellungsdateien nicht: Aktualisiere von Hand.",
     "managerSilent": "Der Manager antwortet nicht. Prüfe, ob sein Container läuft.",
     "updateTitle": "Auf {version} aktualisieren",
@@ -6963,6 +6964,7 @@
     "auto": {
       "next": "Bragnan {version} installiert sich am {time} ({zone}), es sei denn, jemand tut es vorher.",
       "nothing": "Derzeit gibt es nichts, was sich von selbst installieren würde. Die Uhrzeit wird von der Uhr des ersten Administrators abgelesen ({zone}).",
+      "waits": "Ab Version {version} installiert sich nichts von selbst: Sie enthält Änderungen, die du prüfen solltest.",
       "needsManager": "Auf diesem Server installiert sich nichts von selbst: Dafür wird der Manager benötigt, den diese Installation nicht hat.",
       "connectFirst": "Es installiert sich noch nichts von selbst: Verbinde Bragnan zuerst mit seiner Plattform.",
       "failed": "Bragnan {version} hat sich nicht selbst installiert und wird nicht erneut versucht. Du kannst trotzdem auf „Aktualisieren“ klicken."

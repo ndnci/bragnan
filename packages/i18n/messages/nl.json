@@ -6900,6 +6900,7 @@
     "fullNotes": "Volledige notities",
     "noNotes": "Geen notities voor deze versie.",
     "breaking": "Deze versie heeft wijzigingen die jouw aandacht nodig hebben voordat je bijwerkt. Lees eerst de volledige notities.",
+    "breakingOnTheWay": "Lees eerst ook de volledige notities van {versions}: deze update bevat de wijzigingen daarvan, die jouw aandacht nodig hebben.",
     "howTitle": "Hoe bijwerken",
     "howIntro": "Deze installatie heeft geen manager en geen platformverbinding, dus de update wordt op de server uitgevoerd.",
     "stepBackup": "Maak een back-up en bewaar deze tot de nieuwe versie goed draait.",
@@ -6911,7 +6912,7 @@
     "checkNowOff": "Zet eerst de controles aan.",
     "checksLabel": "Zoek naar nieuwe versies",
     "checksHelp": "Elke zes uur leest Bragnan de ondertekende lijst van releases.",
-    "availableMany": "Bragnan {version} is beschikbaar, {count} versies na de jouwe. Het wijzigingslogboek van elke versie vertelt wat er verandert.",
+    "availableMany": "Bragnan {version} is beschikbaar, {count} versies na de jouwe. Het wijzigingslogboek van elke versie vertelt wat er verandert. De nieuwste bevat alle andere: installeer die direct, of kies een van de andere.",
     "noBundle": "Deze versie vermeldt de implementatiebestanden niet: werk deze handmatig bij.",
     "managerSilent": "De manager reageert niet. Controleer of de container draait.",
     "updateTitle": "Bijwerken naar {version}",
@@ -6963,6 +6964,7 @@
     "auto": {
       "next": "Bragnan {version} installeert zichzelf op {time} ({zone}), tenzij iemand het eerder doet.",
       "nothing": "Niets om zichzelf voor nu te installeren. De tijd wordt afgelezen op de klok van de eerste beheerder ({zone}).",
+      "waits": "Vanaf versie {version} installeert er niets vanzelf: die heeft wijzigingen die jouw aandacht nodig hebben.",
       "needsManager": "Er installeert niets vanzelf op deze server: het vereist de manager, die deze installatie niet heeft.",
       "connectFirst": "Er installeert nog niets vanzelf: verbind Bragnan eerst met zijn platform.",
       "failed": "Bragnan {version} heeft zichzelf niet geïnstalleerd en wordt niet opnieuw geprobeerd. Je kunt nog steeds op Update drukken."

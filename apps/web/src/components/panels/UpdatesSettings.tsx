@@ -33,6 +33,7 @@ import {
   type Updates,
 } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
+import { readOnTheWay, waitsForSomeone } from "@/lib/updates";
 import { RunningJob, useServerBusy } from "./server/RunningJob";
 import { useSure } from "@/lib/useSure";
 import { ServerJobModal } from "./server/ServerJob";
@@ -162,26 +163,38 @@ export function UpdatesSettings() {
         )}
       </Card>
       {s.enabled && <OptionCard id="updates" />}
-      {on && <ByItself auto={s.auto} onPlatform={p !== null} />}
+      {on && <ByItself auto={s.auto} onPlatform={p !== null} waits={waitsForSomeone(s.releases)} />}
       {p && <PlatformCard platform={p} />}
       {s.releases.map((r) => (
         <VersionCard
           key={r.version}
           release={r}
           newest={r === latest}
+          past={readOnTheWay(s.releases, r)}
           current={s.current_version}
           manager={s.manager}
           platform={p}
         />
       ))}
-      {latest && !s.manager && !p && <HowTo release={latest} current={s.current_version} />}
+      {latest && !s.manager && !p && (
+        <HowTo release={latest} past={readOnTheWay(s.releases, latest)} current={s.current_version} />
+      )}
       <InstallCountCard />
     </div>
   );
 }
 
 /** What installs itself, and when; or why nothing does (ADR-0121). */
-function ByItself({ auto, onPlatform }: { auto: Updates["auto"]; onPlatform: boolean }) {
+function ByItself({
+  auto,
+  onPlatform,
+  waits,
+}: {
+  auto: Updates["auto"];
+  onPlatform: boolean;
+  /** The first version that waits for someone, with all those after it. */
+  waits: string | undefined;
+}) {
   const t = useTranslations("updates.auto");
   const format = useFormatter();
   const mode = useInstanceSettings()
@@ -201,7 +214,9 @@ function ByItself({ auto, onPlatform }: { auto: Updates["auto"]; onPlatform: boo
               time: format.dateTime(at, { dateStyle: "full", timeStyle: "short", timeZone: auto.time_zone }),
               zone: auto.time_zone,
             })
-          : t("nothing", { zone: auto.time_zone });
+          : waits
+            ? t("waits", { version: waits })
+            : t("nothing", { zone: auto.time_zone });
   if (!said && !auto.failed) return null;
   return (
     <div className="flex flex-col gap-2 px-1 text-sm text-muted" role="status" data-testid="auto-updates">
@@ -216,22 +231,40 @@ function ByItself({ auto, onPlatform }: { auto: Updates["auto"]; onPlatform: boo
   );
 }
 
+/** What to read before installing a version: its own changes, and those of the versions it goes past. */
+function Attention({ release, past }: { release: Release; past: string[] }) {
+  const t = useTranslations("updates");
+  const format = useFormatter();
+  return (
+    <>
+      {release.breaking && <Notice tone="warn">{t("breaking")}</Notice>}
+      {past.length > 0 && (
+        <Notice tone="warn">{t("breakingOnTheWay", { versions: format.list(past.toReversed()) })}</Notice>
+      )}
+    </>
+  );
+}
+
 /** One version after this one: what it changes, and how to install it when that can be done from here. */
 function VersionCard({
   release,
   newest,
+  past,
   current,
   manager,
   platform,
 }: {
   release: Release;
   newest: boolean;
+  /** The versions it goes past whose changes need attention. */
+  past: string[];
   current: string;
   manager: boolean;
   platform: PlatformSettings | null;
 }) {
   const t = useTranslations("updates");
   const format = useFormatter();
+  const attention = <Attention release={release} past={past} />;
   const props: VersionProps = {
     release,
     heading: {
@@ -247,13 +280,13 @@ function VersionCard({
     changelog: <Changelog release={release} />,
     about: (
       <div className="flex flex-col gap-2 text-sm">
-        {release.breaking && <Notice tone="warn">{t("breaking")}</Notice>}
+        {attention}
         <p className="m-0">{rollbackText(t, release, current)}</p>
       </div>
     ),
   };
   if (manager) return <ManagerUpdate {...props} />;
-  if (platform) return <PlatformUpdate {...props} platform={platform} />;
+  if (platform) return <PlatformUpdate {...props} attention={attention} platform={platform} />;
   return (
     <Card {...props.heading} actions={props.changelog}>
       {props.about}
@@ -333,10 +366,11 @@ function ManagerUpdate({ release, heading, changelog, about }: VersionProps) {
   );
 }
 
-function HowTo({ release, current }: { release: Release; current: string }) {
+function HowTo({ release, past, current }: { release: Release; past: string[]; current: string }) {
   const t = useTranslations("updates");
   return (
     <Card id="updates-how" title={t("howTitle")} intro={t("howIntro")}>
+      <Attention release={release} past={past} />
       <div className="flex flex-col gap-1.5 text-sm">
         {t("stepInstaller")}
         <Command>{`./install.sh update --version ${release.version}`}</Command>
@@ -368,8 +402,9 @@ function PlatformUpdate({
   heading,
   changelog,
   about,
+  attention,
   platform,
-}: VersionProps & { platform: PlatformSettings }) {
+}: VersionProps & { attention: ReactNode; platform: PlatformSettings }) {
   const t = useTranslations("updates.platform");
   const tu = useTranslations("updates");
   const tc = useTranslations();
@@ -428,6 +463,7 @@ function PlatformUpdate({
       >
         <div className="flex flex-col gap-4 text-sm">
           <p className="m-0">{t("confirm", { platform: name, version: release.version })}</p>
+          {attention}
           <p className="m-0">{t("backupFirst")}</p>
           {update.isError && <Alert color="red">{errorMessage(update.error, tc)}</Alert>}
           <FormActions onCancel={() => setOpen(false)}>

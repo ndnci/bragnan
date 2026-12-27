@@ -42,6 +42,12 @@ first ran here (from the version that added this list on). Press one to read its
 the model of whoever presses: it gets the notes of the signed list and nothing about the person, and has no tool. The result stays
 in the browser, so that reading it again costs nothing. In the terminal: `bragnan versions`, `bragnan versions 0.13.0 --summary`.
 
+## From which version to which
+
+**Go straight to the newest one**: every version includes those before it, and one update costs one backup and one stop. You can
+also choose any version in between: each one has its own button, or `./install.sh update --version 0.18.0`. Before you go past
+a version marked as having changes that need attention, read its notes too: **Updates** names the ones on your way.
+
 ## Updates that install themselves
 
 With the manager, or on a connected platform, corrections (from 1.2.3 to 1.2.4) install themselves at 3:00, on the
@@ -51,7 +57,7 @@ clock of the first administrator. In **Administration → Updates**, choose:
 - **At what time**. Bragnan stops for about a minute: an hour when nobody uses it is best.
 
 It does what the **Update** button does: the signed list, the backup and the way back are the same. A version marked as
-having changes that need attention always waits for someone. One that does not start is put back, and is not tried again by
+having changes that need attention always waits for someone, and so does every version after it, which has the same changes. One that does not start is put back, and is not tried again by
 itself. Administrators get a notification either way.
 
 An instance that was there before this feature is told first, and nothing installs itself during the next 24 hours.

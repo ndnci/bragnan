@@ -31,6 +31,7 @@ fn table(versions: &[Value]) -> Vec<Vec<String>> {
         .map(|v| {
             let here = match text(v, "state") {
                 "current" => "installed",
+                "newer" if v["release"]["breaking"] == true => "available, read its notes first",
                 "newer" => "available",
                 _ => "",
             };
@@ -99,11 +100,15 @@ mod tests {
     #[test]
     fn the_list_says_what_runs_and_what_is_available() {
         let shown = table(&[
+            json!({ "release": { "version": "0.15.0", "date": "2027-01-03", "breaking": true }, "state": "newer", "first_ran_at": null }),
             json!({ "release": { "version": "0.14.0", "date": "2027-01-02" }, "state": "newer", "first_ran_at": null }),
             json!({ "release": { "version": "0.13.0", "date": "2026-12-25" }, "state": "current", "first_ran_at": null }),
             json!({ "release": { "version": "0.12.0", "date": "2026-12-25" }, "state": "older", "first_ran_at": null }),
         ]);
         let now: Vec<&str> = shown.iter().map(|r| r[2].as_str()).collect();
-        assert_eq!(now, ["available", "installed", ""]);
+        assert_eq!(
+            now,
+            ["available, read its notes first", "available", "installed", ""]
+        );
     }
 }
