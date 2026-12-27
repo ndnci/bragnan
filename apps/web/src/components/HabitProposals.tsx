@@ -5,11 +5,12 @@ import { IconBellOff, IconShieldCheck } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useAnswerProposal, useHabits, type HabitProposal } from "@/lib/api";
 import { useToolTitle } from "@/lib/tools";
+import { LimitProposal } from "./LimitProposal";
 import { useNotify } from "./panels/ui";
 
 /**
  * What the person does each time and could decide once (ADR-0134): a tool they always approve, messages they
- * never open. Bragnan only proposes; "no" is for good, and nothing shows when there is nothing to say.
+ * never open, a limit that keeps stopping their requests. Bragnan only proposes; "no" is for good, and nothing shows when there is nothing to say.
  */
 export function HabitProposals({ enabled = true }: { enabled?: boolean }) {
   const t = useTranslations("corrections.proposals");
@@ -22,9 +23,13 @@ export function HabitProposals({ enabled = true }: { enabled?: boolean }) {
       data-testid="habit-proposals"
     >
       <h3 className="m-0 text-sm font-semibold">{t("title")}</h3>
-      {data.proposals.map((p) => (
-        <Proposal key={`${p.kind}:${p.key}`} proposal={p} />
-      ))}
+      {data.proposals.map((p) =>
+        p.limit ? (
+          <LimitProposal key={`${p.kind}:${p.key}`} proposal={p} />
+        ) : (
+          <Proposal key={`${p.kind}:${p.key}`} proposal={p} />
+        ),
+      )}
     </section>
   );
 }

@@ -67,6 +67,7 @@ import { ImportSettings } from "./ImportSettings";
 import { BriefSettings } from "./BriefSettings";
 import { LearningSettings } from "./LearningSettings";
 import { CorrectionsSettings } from "./CorrectionsSettings";
+import { GoOnAloneSettings } from "./GoOnAloneSettings";
 import { TasksAloneSettings } from "./TasksAloneSettings";
 import { TogetherSettings } from "./TogetherSettings";
 import { UrgentSettings } from "./UrgentSettings";
@@ -441,6 +442,7 @@ function Agent() {
       <GuideAndSetup />
       <TopicsFiling />
       <TasksAloneSettings />
+      <GoOnAloneSettings />
       <UrgentSettings />
       <TogetherSettings />
       <AutomationCareSettings />

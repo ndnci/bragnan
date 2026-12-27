@@ -2228,7 +2228,9 @@
       "hintCost": "Se jatkuu, kun poistat sen budjetin; aika rajoittaa sitä edelleen. Ylläpitäjä voi syöttää tämän mallin hinnan Hallinta, Mallit -osiossa, jotta budjetit huomioivat sen. Anna minulle mitä sinulla on: se kirjoittaa johtopäätöksensä löytämästään, aloittamatta mitään uutta.",
       "hintOwn": "Se jatkaa, kun nostat sille antamaasi. Anna minulle, mitä sinulla on: se kirjoittaa johtopäätöksensä löytämästään, aloittamatta mitään uutta.",
       "setting": "Muuta tätä rajaa jokaiselle pyynnölle",
-      "hintAdmin": "Ylläpitäjä voi nostaa sitä jokaiselle pyynnölle {tab}-välilehdellä."
+      "hintAdmin": "Ylläpitäjä voi nostaa sitä jokaiselle pyynnölle {tab}-välilehdellä.",
+      "alone": "Anna pyyntöjen jatkaa itsekseen",
+      "wentOn": "Saavutin instanssin rajan ja jatkoin itsekseni: {count} / {most}."
     },
     "reports": {
       "title": "Mitä se jakoi matkan varrella"
@@ -2252,6 +2254,7 @@
       },
       "thinkingUnheard": "{model} ei salli sitä: se ajatteli kuten yleensä.",
       "rounds": "{count, plural, one {Annettu lisää kerran} other {Annettu lisää # kertaa}}",
+      "wentOn": "{count, plural, one {Jatkoi itsekseen kerran} other {Jatkoi itsekseen # kertaa}}",
       "change": "Muuta budjettia tai aikaa",
       "researchOn": "Ota syvätutkimus käyttöön",
       "researchOff": "Poista syvätutkimus käytöstä",
@@ -3051,6 +3054,10 @@
       "label": "Viestit, joita en koskaan avaa",
       "help": "Poistat samanlaisia viestejä avaamatta niitä: Bragnan ehdottaa, ettei se enää lähetä niitä laitteillesi, sähköpostitse eikä keskusteluihisi. Ne jäävät sovellukseen, eikä mikään muutu ennen kuin sanot kyllä."
     },
+    "limits": {
+      "label": "Rajat, jotka pysäyttävät pyyntöni",
+      "help": "Sama raja pysäyttää useita pyyntöjäsi: Bragnan ehdottaa parempaa, joka on tehty niiden käyttämästä, tai pyydä sitä ylläpitäjältä. Mikään ei muutu ennen kuin hyväksyt."
+    },
     "proposals": {
       "title": "Bragnan voi säästää sinulta tämän",
       "approval": "{count, plural, one {Hyväksyit ”{name}” {count} pyynnössä viime aikoina etkä koskaan kieltäytynyt. Sallitaanko se kysymättä?} other {Hyväksyit ”{name}” {count} pyynnöissä viime aikoina etkä koskaan kieltäytynyt. Sallitaanko se kysymättä?}}",
@@ -3060,7 +3067,23 @@
       "notification": "{count, plural, one {Poistit {count} viestin ”{name}” avaamatta sitä. Lopetetaanko niiden lähettäminen sovelluksen ulkopuolelle?} other {Poistit {count} viestiä ”{name}” peräkkäin avaamatta niitä. Lopetetaanko niiden lähettäminen sovelluksen ulkopuolelle?}}",
       "stop": "Lopeta niiden lähettäminen",
       "send": "Lähetä niitä edelleen",
-      "stopped": "Nämä viestit jäävät nyt sovellukseen. Voit perua tämän täällä: {place}."
+      "stopped": "Nämä viestit jäävät nyt sovellukseen. Voit perua tämän täällä: {place}.",
+      "limit": "{count, plural, one {Sama raja pysäytti {count} pyyntöäsi viimeisen 7 päivän aikana: {name}. Nostetaanko sitä?} other {Sama raja pysäytti {count} pyyntöäsi viimeisen 7 päivän aikana: {name}. Nostetaanko sitä?}}",
+      "limitAbout": "Nämä arvot on johdettu siitä, mitä nuo pyynnöt käyttivät, ja ne koskevat jokaista pyyntöä. Korkeampi raja antaa pyynnön käyttää enemmän, joten se voi maksaa enemmän; budjetit pysäyttävät sen silti.",
+      "fields": {
+        "turns": "Mallin kierrokset",
+        "actions": "Toiminnot",
+        "ktokens": "Tuhannet tokenit",
+        "minutes": "Työminuutit"
+      },
+      "change": "Arvosta {now} arvoon {then}",
+      "raise": "Käytä näitä arvoja",
+      "raiseGoOn": "Käytä näitä arvoja ja jatka",
+      "askAdmin": "Kysy ylläpitäjältä",
+      "other": "Valitse muut arvot",
+      "keep": "Pidä se ennallaan",
+      "raised": "Tallennettu jokaista pyyntöä varten. Muuttaaksesi sen: {place}.",
+      "asked": "Lähetetty ylläpitäjille. Sinulle ilmoitetaan, kun he vastaavat."
     },
     "learned": {
       "title": "Mitä Bragnan on oppinut",
@@ -3129,6 +3152,16 @@
     "label": "Tee Bragnanille jättämäni tehtävät",
     "help": "Yksi kerrallaan, enintään {$tasksAloneADay} 24 tunnissa. Jokainen on pyyntö mallillesi ja lasketaan budjettiisi; se, mikä vaatii hyväksyntääsi, kysyy sitä edelleen. Kun toiminto on pois päältä, ne on vain merkitty ”Bragnanille”.",
     "open": "Katso tehtäväni"
+  },
+  "goOnAlone": {
+    "title": "Kun pyyntö saavuttaa rajan",
+    "about": "Instanssi rajoittaa, mitä yksi pyyntö voi käyttää: vaiheet, toiminnot, tokenit ja aika. Rajalla pyyntö odottaa sinua löytämällään. Se voi myös jatkaa itsekseen, jotta pitkä työ päättyy ilman sinua.",
+    "label": "Anna pyynnön jatkaa itsekseen",
+    "help": "Joka kerta se voi käyttää yhtä paljon uudelleen, joten se voi maksaa enemmän. Budjetit pysäyttävät sen silti, samoin kuin antamasi aika. Viimeisen kerran jälkeen se odottaa sinua; automaatio päättyy siihen, mitä sillä on.",
+    "off": "Ei, se odottaa minua",
+    "times": "{count, plural, one {Kerran pyyntöä kohden} other {Enintään # kertaa pyyntöä kohden}}",
+    "capped": "Ylläpitäjä sallii {count, plural, one {sen kerran} other {# kertaa}} enintään.",
+    "forbidden": "Ylläpitäjä päätti, että pyyntö odottaa aina rajalla."
   },
   "automationCare": {
     "title": "Automaatiot, jotka paranevat",
@@ -12579,6 +12612,16 @@
         "helpers": "Apuoliot",
         "at_once": "Apuoliot kerralla",
         "at_onceHint": "Kuinka monta apuoliota työskentelee rinnakkain. Enemmän on nopeampaa, mutta käyttää enemmän palvelimen ja palveluntarjoajan rajoja."
+      },
+      "go_on_alone": {
+        "name": "Yksin jatkaminen rajalla",
+        "about": "Kuinka monta kertaa ihmiset voivat antaa yhden pyynnön jatkaa itsekseen yllä olevilla rajoilla sen sijaan, että odottaisivat heitä. Joka kerta se voi käyttää yhtä paljon uudelleen. Jokainen valitsee Oma Bragnan, Avustaja, enintään tämän määrän; ilman valintaa pyyntö odottaa.",
+        "value_10": "Enintään 10 kertaa",
+        "value_5": "Enintään 5 kertaa",
+        "value_3": "Enintään 3 kertaa",
+        "value_2": "Enintään kahdesti",
+        "value_1": "Enintään kerran",
+        "value_off": "Ei koskaan: pyyntö odottaa aina"
       },
       "thinking": {
         "name": "Valinta, kuinka paljon Bragnan ajattelee",

@@ -75,6 +75,7 @@
   "feature_request_title": "{name} 请求一项功能：{feature}",
   "setting_request_title": "{name} 请求设置：{setting}",
   "setting_request_body": "打开此消息以接受或拒绝。",
+  "limit_ask_note": "过去 7 天内，同一个限制让我的 {count} 个请求停了下来。我申请使用这些值，它们是根据这些请求的实际用量计算的。",
   "setting_on_title": "已接受：{setting}",
   "setting_on_body": "管理员已更改此设置。打开您的请求以继续。",
   "part_on_title": "正在安装：{setting}",

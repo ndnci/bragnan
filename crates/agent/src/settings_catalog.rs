@@ -95,6 +95,8 @@ pub const CATALOG: &[Setting] = &[
     setting("corrections_approvals", "agent", "corrections.approvals.label", "When the person approves the same tool each time, Bragnan proposes once to stop asking for it; it never stops by itself (needs corrections).", SCREEN),
     setting("corrections_notifications", "agent", "corrections.notifications.label", "When the person removes the messages of a kind without opening them, Bragnan proposes once to stop sending them by push, email and chat; it never stops by itself (needs corrections).", TOGGLE),
     setting("corrections_drafts", "agent", "corrections.drafts.label", "How the person rewrites an email draft before sending it teaches Bragnan how to write the next ones: it compares the draft with the sent email (needs corrections).", TOGGLE),
+    setting("corrections_limits", "agent", "corrections.limits.label", "When the same limit of the instance keeps stopping the person's requests, Bragnan proposes a better value once, or to ask an administrator for it; it never changes it by itself (needs corrections).", TOGGLE),
+    setting("requests_go_on", "agent", "goOnAlone.label", "How many times one request goes on by itself when it reaches a limit of the instance (steps, actions, tokens, time), instead of waiting for the person. Each time it may use as much again, so it can cost more; the budgets and the time the person gave still stop it. off: it waits for them each time.", Kind::Choice { values: &["off", "1", "2", "3", "5", "10"] }),
     setting("tasks_alone", "agent", "tasksAlone.label", "Bragnan begins by itself the tasks the person leaves to it, one at a time. Off: they are only marked “For Bragnan”, and it does one when they ask.", TOGGLE),
     setting("urgent", "agent", "urgent.setting.label", "Which of the person's other requests stop while one they marked as urgent works; they go on by themselves after it. all: every one of them. needed: as few as it takes for the urgent one to start at once. off: no request can be marked as urgent.", Kind::Choice { values: &URGENT }),
     setting("requests_together", "agent", "together.setting.label", "The person's requests work together: you see the others, tell one what it needs, wait for the result of another and hand work over to a new one. Off, each request works alone.", TOGGLE),
@@ -270,6 +272,11 @@ impl Snapshot {
             "corrections_approvals" => json!(u.preferences.corrections_approvals),
             "corrections_notifications" => json!(u.preferences.corrections_notifications),
             "corrections_drafts" => json!(u.preferences.corrections_drafts),
+            "corrections_limits" => json!(u.preferences.corrections_limits),
+            "requests_go_on" => match u.preferences.go_on_alone {
+                0 => json!("off"),
+                n => json!(n.to_string()),
+            },
             "tasks_alone" => json!(u.preferences.tasks_alone),
             "urgent" => json!(u.preferences.urgent),
             "requests_together" => json!(u.preferences.together),
@@ -453,6 +460,8 @@ pub async fn change(db: &Db, scope: Scope, id: &str, value: &Value) -> Result<Ch
         | "corrections_tasks"
         | "corrections_notifications"
         | "corrections_drafts"
+        | "corrections_limits"
+        | "requests_go_on"
         | "tasks_alone"
         | "urgent"
         | "requests_together"
@@ -535,6 +544,18 @@ pub async fn change(db: &Db, scope: Scope, id: &str, value: &Value) -> Result<Ch
                 "corrections_drafts" => {
                     u.preferences = Some(PreferencesUpdate {
                         corrections_drafts: Some(on),
+                        ..PreferencesUpdate::default()
+                    });
+                }
+                "corrections_limits" => {
+                    u.preferences = Some(PreferencesUpdate {
+                        corrections_limits: Some(on),
+                        ..PreferencesUpdate::default()
+                    });
+                }
+                "requests_go_on" => {
+                    u.preferences = Some(PreferencesUpdate {
+                        go_on_alone: Some(text.parse().unwrap_or(0)),
                         ..PreferencesUpdate::default()
                     });
                 }

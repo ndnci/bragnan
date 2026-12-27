@@ -62,9 +62,20 @@ you which limit it reached. A notification and the inbox say so too. You then ch
 - **Change the budget or the time**, when the limit was yours;
 - **Give me what you have**: it writes its conclusion from what it found, without starting anything new.
 
+### Fewer stops
+
+- **When the same limit stops three of your requests in a week, Bragnan proposes better values**, made from what those requests
+  used: in the inbox, and under the request that waits. Accept them, choose others, or keep the limit. If your role does
+  not cover the limits, one press sends them to the administrators. In **My Bragnan → Assistant → Learning from your
+  corrections**, you can turn these proposals off.
+- **A request can go on by itself**: in **My Bragnan → Assistant → When a request reaches a limit**, choose how many times, up to 10.
+  Each time it may use as much again, so it can cost more; nobody goes on without choosing it. Your budget, the time
+  you gave the request and the limits of your role still stop it. After the last time, it waits for you. In the terminal:
+  `bragnan settings set go-on-alone 3`.
+
 A request started by an automation or from a chat app ends at a limit with a summary of what it did, as
 nobody is there to answer. The limits of your role and the budgets of the instance always end a request:
-nobody can raise them from the request.
+nobody can raise them from the request. When you let requests go on by themselves, these ones do too before they end.
 
 ## The limits of the instance
 

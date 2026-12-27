@@ -2228,7 +2228,9 @@
       "hintCost": "Det fortsætter, når du fjerner dets budget; en tid begrænser det stadig. En administrator kan indtaste prisen for denne model under Administration, Modeller, så budgetter tæller den. Giv mig hvad du har: det skriver sin konklusion ud fra hvad det fandt, uden at starte noget nyt.",
       "hintOwn": "Den fortsætter, når du hæver hvad du gav den. Giv mig hvad du har: den skriver sin konklusion ud fra hvad den fandt, uden at starte noget nyt.",
       "setting": "Ændr denne grænse for hver anmodning",
-      "hintAdmin": "En administrator kan hæve den for hver anmodning i {tab}."
+      "hintAdmin": "En administrator kan hæve den for hver anmodning i {tab}.",
+      "alone": "Lad anmodninger fortsætte af sig selv",
+      "wentOn": "Jeg nåede en grænse for instansen og fortsatte selv: {count} ud af {most}."
     },
     "reports": {
       "title": "Hvad den delte undervejs"
@@ -2252,6 +2254,7 @@
       },
       "thinkingUnheard": "{model} tillader det ikke: den tænkte som den plejer.",
       "rounds": "{count, plural, one {Givet mere én gang} other {Givet mere # gange}}",
+      "wentOn": "{count, plural, one {Fortsatte af sig selv én gang} other {Fortsatte af sig selv # gange}}",
       "change": "Ændr budgettet eller tiden",
       "researchOn": "Slå dybdegående research til",
       "researchOff": "Slå dybdegående research fra",
@@ -3051,6 +3054,10 @@
       "label": "De beskeder, jeg aldrig åbner",
       "help": "Du fjerner beskeder af samme type uden at åbne dem: Bragnan foreslår at stoppe med at sende dem til dine enheder, via e-mail og i dine chats. De bliver i appen, og intet ændrer sig, før du siger ja."
     },
+    "limits": {
+      "label": "De grænser, der stopper mine anmodninger",
+      "help": "Den samme grænse stopper flere af dine anmodninger: Bragnan foreslår en bedre, baseret på hvad de brugte, eller at spørge en administrator om det. Intet ændres, før du siger ja."
+    },
     "proposals": {
       "title": "Bragnan kan spare dig for det her",
       "approval": "{count, plural, one {Du har for nylig godkendt “{name}” i {count} anmodning og aldrig afvist det. Tillade det uden at spørge dig?} other {Du har for nylig godkendt “{name}” i {count} anmodninger og aldrig afvist det. Tillade det uden at spørge dig?}}",
@@ -3060,7 +3067,23 @@
       "notification": "{count, plural, one {Du fjernede {count} besked “{name}” uden at åbne den. Stop med at sende dem uden for appen?} other {Du fjernede {count} beskeder “{name}” i træk uden at åbne dem. Stop med at sende dem uden for appen?}}",
       "stop": "Stop med at sende dem",
       "send": "Bliv ved med at sende dem",
-      "stopped": "Disse beskeder bliver nu i appen. Fortryd det her: {place}."
+      "stopped": "Disse beskeder bliver nu i appen. Fortryd det her: {place}.",
+      "limit": "{count, plural, one {Den samme grænse stoppede {count} af dine anmodninger inden for de sidste 7 dage: {name}. Skal den hæves?} other {Den samme grænse stoppede {count} af dine anmodninger inden for de sidste 7 dage: {name}. Skal den hæves?}}",
+      "limitAbout": "Disse værdier er baseret på, hvad disse anmodninger brugte, og gælder for alle anmodninger. En højere grænse giver en anmodning mulighed for at bruge mere, så det kan koste mere; budgetter stopper det stadig.",
+      "fields": {
+        "turns": "Modeltrin",
+        "actions": "Handlinger",
+        "ktokens": "Tusindvis af tokens",
+        "minutes": "Arbejdsminutter"
+      },
+      "change": "Fra {now} til {then}",
+      "raise": "Brug disse værdier",
+      "raiseGoOn": "Brug disse værdier og fortsæt",
+      "askAdmin": "Spørg en administrator",
+      "other": "Vælg andre værdier",
+      "keep": "Behold det som det er",
+      "raised": "Gemt for alle anmodninger. For at ændre det: {place}.",
+      "asked": "Sendt til administratorerne. Du får besked, når de svarer."
     },
     "learned": {
       "title": "Hvad Bragnan har lært",
@@ -3129,6 +3152,16 @@
     "label": "Udfør de opgaver, jeg overlader til Bragnan",
     "help": "Én ad gangen, og højst {$tasksAloneADay} i løbet af 24 timer. Hver er en anmodning til din model og tæller i dit budget; hvad der kræver din godkendelse, spørger dig stadig. Slået fra er de kun markeret som “For Bragnan”.",
     "open": "Se mine opgaver"
+  },
+  "goOnAlone": {
+    "title": "Når en anmodning når en grænse",
+    "about": "Instansen begrænser, hvad en anmodning må bruge: trin, handlinger, tokens og tid. Ved en grænse venter en anmodning på dig med, hvad den fandt. Den kan også fortsætte af sig selv, så langt arbejde afsluttes uden dig.",
+    "label": "Lad en anmodning fortsætte af sig selv",
+    "help": "Hver gang kan den bruge lige så meget igen, så det kan koste mere. Budgetterne stopper det stadig, og det gør den tid, du gav den. Efter sidste gang venter den på dig; en automatisering slutter med, hvad den har.",
+    "off": "Nej, den venter på mig",
+    "times": "{count, plural, one {Én gang pr. anmodning} other {Op til # gange pr. anmodning}}",
+    "capped": "En administrator tillader {count, plural, one {det én gang} other {# gange}} højst.",
+    "forbidden": "En administrator besluttede, at en anmodning altid venter ved en grænse."
   },
   "automationCare": {
     "title": "Automationer, der forbedrer",
@@ -12579,6 +12612,16 @@
         "helpers": "Hjælpere",
         "at_once": "Hjælpere på én gang",
         "at_onceHint": "Hvor mange hjælpere, der arbejder side om side. Flere er hurtigere og bruger mere af serveren og udbyderens grænser."
+      },
+      "go_on_alone": {
+        "name": "Fortsætte alene ved en grænse",
+        "about": "Hvor mange gange folk kan lade en anmodning fortsætte af sig selv ved de ovenstående grænser, i stedet for at vente på dem. Hver gang kan den bruge lige så meget igen. Alle vælger i Min Bragnan, Assistent, op til dette antal; uden et valg venter en anmodning.",
+        "value_10": "Op til 10 gange",
+        "value_5": "Op til 5 gange",
+        "value_3": "Op til 3 gange",
+        "value_2": "Højst to gange",
+        "value_1": "Højst én gang",
+        "value_off": "Aldrig: en anmodning venter altid"
       },
       "thinking": {
         "name": "Valg af, hvor meget Bragnan tænker",

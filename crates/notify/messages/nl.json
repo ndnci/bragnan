@@ -75,6 +75,7 @@
   "feature_request_title": "{name} vraagt om een functie: {feature}",
   "setting_request_title": "{name} vraagt om een instelling: {setting}",
   "setting_request_body": "Open dit bericht om te accepteren of te weigeren.",
+  "limit_ask_note": "Dezelfde limiet heeft de afgelopen 7 dagen {count} van mijn verzoeken gestopt. Ik vraag om deze waarden, berekend uit wat ze hebben gebruikt.",
   "setting_on_title": "Geaccepteerd: {setting}",
   "setting_on_body": "Een beheerder heeft deze instelling gewijzigd. Open je verzoek om verder te gaan.",
   "part_on_title": "Wordt geïnstalleerd: {setting}",

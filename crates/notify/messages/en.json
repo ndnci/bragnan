@@ -75,6 +75,7 @@
   "feature_request_title": "{name} asks for a feature: {feature}",
   "setting_request_title": "{name} asks for a setting: {setting}",
   "setting_request_body": "Open this message to accept or decline.",
+  "limit_ask_note": "The same limit stopped {count} of my requests in the last 7 days. I ask for these values, made from what they used.",
   "setting_on_title": "Accepted: {setting}",
   "setting_on_body": "An administrator changed this setting. Open your request to go on with it.",
   "part_on_title": "Being installed: {setting}",
