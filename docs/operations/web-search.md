@@ -62,6 +62,7 @@ How it runs:
 - `BRAGNAN_SEARXNG_SECRET` is created by the installer.
 
 Search engines see the address of your server, and may limit it if the assistant searches a lot.
+When none of them answers, the assistant is told which ones and why, and stops searching instead of trying other words.
 Wikipedia, Wikidata and OpenStreetMap require a contact: set `BRAGNAN_SEARCH_CONTACT`
 (`mailto:you@example.org` or a web page), or SearXNG leaves them out.
 

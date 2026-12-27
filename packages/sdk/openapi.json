@@ -13936,13 +13936,22 @@
           {
             "name": "q",
             "in": "query",
-            "description": "Name search across the workspace (ignores the folder).",
+            "description": "Name search across the workspace (ignores the folder): every word, in any order.",
             "required": false,
             "schema": {
               "type": [
                 "string",
                 "null"
               ]
+            }
+          },
+          {
+            "name": "everywhere",
+            "in": "query",
+            "description": "With `q`: in every workspace the caller can read.",
+            "required": false,
+            "schema": {
+              "type": "boolean"
             }
           },
           {

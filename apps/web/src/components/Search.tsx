@@ -17,7 +17,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useMessages, useTranslations } from "next-intl";
 import { useState, type CSSProperties, type ReactNode } from "react";
 import { sectionsFor } from "@/lib/access";
-import { api, useMe } from "@/lib/api";
+import { api, fileKeys, useMe } from "@/lib/api";
 import { menuFor, placesApart } from "@/lib/menu";
 import { rich } from "@/lib/rich";
 import { matchesSearch, messageStrings } from "@/lib/search";
@@ -65,9 +65,10 @@ export function Search() {
   const role = me?.role;
 
   const files = useQuery({
-    queryKey: ["search", "files", q],
+    // Among the files: one that was just sent is found at once.
+    queryKey: [...fileKeys.all, "search", q],
     enabled: live,
-    queryFn: () => unwrap(api.GET("/api/v1/files", { params: { query: { q } } })),
+    queryFn: () => unwrap(api.GET("/api/v1/files", { params: { query: { q, everywhere: true } } })),
   });
   const tasks = useQuery({
     queryKey: ["search", "tasks", q],

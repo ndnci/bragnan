@@ -34435,8 +34435,10 @@ export interface operations {
                 workspace_id?: string | null;
                 /** @description A folder; the workspace root when absent. */
                 folder_id?: string | null;
-                /** @description Name search across the workspace (ignores the folder). */
+                /** @description Name search across the workspace (ignores the folder): every word, in any order. */
                 q?: string | null;
+                /** @description With `q`: in every workspace the caller can read. */
+                everywhere?: boolean;
                 tag?: string | null;
                 /** @description Only the caller's favorites, across the workspace. */
                 favorites?: boolean;

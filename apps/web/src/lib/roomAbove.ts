@@ -10,6 +10,7 @@ const LEAST = 220;
 /**
  * For a card that grows upwards from the bottom of the box it is placed in: `--room` is the height it may
  * take before it goes under the buttons of the header, or out of the screen. Its own content scrolls then.
+ * For one that stands around the middle of that box, `--above` is how far it may go over that middle.
  */
 export function useRoomAbove<T extends HTMLElement>(on: boolean): RefCallback<T> {
   return useCallback(
@@ -19,8 +20,11 @@ export function useRoomAbove<T extends HTMLElement>(on: boolean): RefCallback<T>
       const measure = () => {
         const bar = document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
         // Of the box, not of the card: it moves while it appears.
-        const room = place.getBoundingClientRect().bottom - bar - GAP;
+        const box = place.getBoundingClientRect();
+        const room = box.bottom - bar - GAP;
         card.style.setProperty("--room", `${Math.round(Math.max(LEAST, room))}px`);
+        const above = box.top + box.height / 2 - bar - GAP;
+        card.style.setProperty("--above", `${Math.round(Math.max(LEAST / 4, above))}px`);
       };
       measure();
       // What is around the box moves it without changing its size.

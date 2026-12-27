@@ -162,8 +162,11 @@ pub struct Query {
     pub workspace_id: Option<Uuid>,
     /// A folder; the workspace root when absent.
     pub folder_id: Option<Uuid>,
-    /// Name search across the workspace (ignores the folder).
+    /// Name search across the workspace (ignores the folder): every word, in any order.
     pub q: Option<String>,
+    /// With `q`: in every workspace the caller can read.
+    #[serde(default)]
+    pub everywhere: bool,
     pub tag: Option<String>,
     /// Only the caller's favorites, across the workspace.
     #[serde(default)]
@@ -258,22 +261,22 @@ pub async fn list(tx: &mut Tx, q: &Query) -> Result<Listing, Error> {
         .await
         .map_err(db_err)?
     };
-    let pattern = search.map(|s| {
-        format!(
-            "%{}%",
-            s.to_lowercase()
-                .replace('\\', "\\\\")
-                .replace('%', "\\%")
-                .replace('_', "\\_")
-        )
+    let patterns: Option<Vec<String>> = search.map(|s| {
+        s.to_lowercase()
+            .replace('\\', "\\\\")
+            .replace('%', "\\%")
+            .replace('_', "\\_")
+            .split_whitespace()
+            .map(|word| format!("%{word}%"))
+            .collect()
     });
     let files: Vec<File> = sqlx::query_as(sqlx::AssertSqlSafe(format!(
-        "SELECT {FILE_COLUMNS} FROM files f WHERE f.workspace_id = $1
+        "SELECT {FILE_COLUMNS} FROM files f WHERE (f.workspace_id = $1 OR ($8 AND f.workspace_id = ANY (app_workspaces())))
            AND CASE WHEN $3 THEN f.deleted_at IS NOT NULL
                       AND (f.folder_id IS NULL OR NOT EXISTS (SELECT 1 FROM folders p WHERE p.id = f.folder_id AND p.deleted_at IS NOT NULL))
                     ELSE f.deleted_at IS NULL END
            AND ($4 OR $3 OR f.folder_id IS NOT DISTINCT FROM $2)
-           AND ($5::text IS NULL OR lower(f.name) LIKE $5)
+           AND ($5::text[] IS NULL OR lower(f.name) LIKE ALL ($5))
            AND ($6::text IS NULL OR $6 = ANY (f.tags))
            AND (NOT $7 OR EXISTS (SELECT 1 FROM file_favorites ff WHERE ff.file_id = f.id AND ff.user_id = app_user()))
          ORDER BY {} LIMIT 2000",
@@ -283,9 +286,10 @@ pub async fn list(tx: &mut Tx, q: &Query) -> Result<Listing, Error> {
     .bind(q.folder_id)
     .bind(q.trash)
     .bind(across)
-    .bind(pattern)
+    .bind(patterns)
     .bind(q.tag.as_deref())
     .bind(q.favorites)
+    .bind(q.everywhere && search.is_some())
     .fetch_all(&mut **tx)
     .await
     .map_err(db_err)?;
