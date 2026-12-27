@@ -391,6 +391,60 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/directory": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What a company directory may do here. */
+        get: operations["getCompanyDirectory"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/directory/groups": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Replaces the list of the roles that groups give. Nobody gives a role that allows more than theirs, nor the one
+         *     of owner.
+         */
+        put: operations["putGroupRoles"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/directory/key": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Makes the key of the directory, in place of the one there was. */
+        post: operations["createDirectoryKey"];
+        delete: operations["revokeDirectoryKey"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/domains": {
         parameters: {
             query?: never;
@@ -1092,6 +1146,45 @@ export interface paths {
         /** Starts the browser in use, asks it what a site would see, and closes it. It opens no site. */
         post: operations["trySandboxBrowser"];
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/sandbox/machines": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The other machines that run programs and browsers, and whether each one answers. */
+        get: operations["listSandboxMachines"];
+        put?: never;
+        /**
+         * Adds a machine by the code it made, once it answered with it. Errors name the field: `code` (`not_a_machine`,
+         *     `machine_known`, `machine_refused`, `machine_silent`, `too_many`), `name` (`invalid`, `taken`), or `setting`
+         *     when the list is not the administrator's to change (`managed`, `by_host`).
+         */
+        post: operations["addSandboxMachine"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/sandbox/machines/{name}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Forgets a machine. Browsers that are open there close by themselves a little later. */
+        delete: operations["removeSandboxMachine"];
         options?: never;
         head?: never;
         patch?: never;
@@ -2504,6 +2597,77 @@ export interface paths {
          *     token works once; using one twice signs the device out.
          */
         post: operations["refresh"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/saml/acs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Where the provider has the browser send its answer. It comes from another site, so without any cookie: the
+         *     browser is sent back once more to prove that it is the one that started.
+         */
+        post: operations["samlAnswer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/saml/finish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Finishes the sign-in in the browser that started it. */
+        get: operations["samlFinish"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/saml/metadata": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The description of this instance, for the provider: who it is and where answers go. */
+        get: operations["samlMetadata"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/saml/start": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Sends the browser to the SAML provider to sign in. */
+        get: operations["samlStart"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -5557,6 +5721,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/me/identities/directory": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Links the account of the person to theirs in the company directory. */
+        post: operations["directoryLink"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/me/identities/oidc": {
         parameters: {
             query?: never;
@@ -5567,6 +5748,23 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["oidcLink"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/identities/saml": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Links the account of the person to the SAML provider. */
+        post: operations["samlLink"];
         delete?: never;
         options?: never;
         head?: never;
@@ -13521,6 +13719,20 @@ export interface components {
         CodeOnPerformanceRequest: {
             enabled: boolean;
         };
+        CompanyDirectory: {
+            /** @description The address to give the directory. */
+            address: string;
+            /** @description The role that a group gives, the first one a person is in. */
+            groups: components["schemas"]["GroupRole"][];
+            has_password: boolean;
+            key?: components["schemas"]["DirectoryKey"] | null;
+            /** @description The groups a directory keeps here, to pick from. */
+            known_groups: string[];
+            /** @description Making a key needs the password: the sign-in is not recent. */
+            needs_password: boolean;
+            /** @description A directory may keep accounts here: the feature `scim` is on. */
+            on: boolean;
+        };
         /** @description Models to ask the same message to, at most three at once. */
         CompareRequest: {
             models: components["schemas"]["ChosenModelRequest"][];
@@ -14220,6 +14432,29 @@ export interface components {
             kind: string;
             label?: string | null;
         };
+        DirectoryKey: {
+            /** Format: date-time */
+            created_at: string;
+            /** @description Who made it: it acts with their rights. */
+            created_by: string;
+            /** @description How it starts, to recognize it. */
+            hint: string;
+            /** Format: date-time */
+            last_used_at?: string | null;
+            /** @description It opens nothing any more: who made it may no longer change the accounts of others. */
+            stopped: boolean;
+        };
+        DirectoryKeyRequest: {
+            /** @description Asked for when the sign-in is not recent: this key makes accounts and closes them. */
+            password?: string | null;
+        };
+        DirectoryLinkRequest: {
+            directory_password: string;
+            /** @description What they sign in with at the directory. */
+            login: string;
+            /** @description The account password: linking adds a way to sign in. */
+            password: string;
+        };
         /** @description A record to create at the domain's DNS host. */
         DomainRecord: {
             name: string;
@@ -14250,6 +14485,11 @@ export interface components {
          * @enum {string}
          */
         DomainServing: "caddy" | "platform" | "manual" | "cloud";
+        /**
+         * @description How people reach a server without an open port: `install.sh way-in` (ADR-0210).
+         * @enum {string}
+         */
+        DomainWayIn: "tailscale" | "tailscale_public" | "cloudflare";
         /** @description A drive as its owner, or a member it is shared with, sees it: never its credentials. */
         Drive: {
             /** @description `owner`, `write` (shared, may change it) or `read` (shared, read only). */
@@ -15046,6 +15286,18 @@ export interface components {
             };
             nodes: components["schemas"]["Node"][];
         };
+        GroupRole: {
+            /** @description The group, as the directory writes it. */
+            name: string;
+            /**
+             * Format: uuid
+             * @description One of `listRoles`, never the one of owner.
+             */
+            role_id: string;
+        };
+        GroupRolesInput: {
+            groups: components["schemas"]["GroupRole"][];
+        };
         GuessedColumn: {
             day_order?: components["schemas"]["TableDayOrder"] | null;
             /** @description Values that are not empty. */
@@ -15257,6 +15509,11 @@ export interface components {
             price: components["schemas"]["HostedPrice"];
             url: string;
         };
+        /**
+         * @description Where a linked account is from.
+         * @enum {string}
+         */
+        IdentityWay: "oidc" | "saml" | "ldap";
         ImportReport: {
             contexts: number;
             duplicates: number;
@@ -15545,6 +15802,7 @@ export interface components {
              *     sign-on provider: they move with the main domain.
              */
             sign_in_paths: string[];
+            way_in?: components["schemas"]["DomainWayIn"] | null;
         };
         InstanceFeature: {
             /** @description It could not be tried for real by those who made it. */
@@ -15648,6 +15906,12 @@ export interface components {
             oauth_callback: string;
             /** @description The same, for the single sign-on provider. */
             oidc_callback: string;
+            saml_answers: string;
+            /**
+             * @description What a SAML provider asks for: the name of this instance, which is also where its description is, and
+             *     where answers go.
+             */
+            saml_metadata: string;
         };
         InstanceSettingsGroup: {
             /** @description These settings belong to the hosting service that runs this instance. */
@@ -15966,6 +16230,7 @@ export interface components {
             id: string;
             /** Format: date-time */
             last_used_at?: string | null;
+            way: components["schemas"]["IdentityWay"];
         };
         ListFields: {
             archived?: boolean | null;
@@ -17284,6 +17549,10 @@ export interface components {
             /** @description This instance's public URL. */
             url: string;
         };
+        NewDirectoryKey: {
+            /** @description Shown once. */
+            key: string;
+        };
         /** @description Asking the administrators for a feature that is off. */
         NewFeatureRequest: {
             feature: components["schemas"]["SandboxFeature"];
@@ -17459,6 +17728,16 @@ export interface components {
             prefix?: string;
             region: string;
             secret_key: string;
+        };
+        NewSandboxMachine: {
+            /**
+             * Format: password
+             * @description The code the machine printed.
+             */
+            code: string;
+            /** @description Another name than the one in the code. */
+            name?: string | null;
+            password?: string | null;
         };
         /** @description What is asked of a new one. */
         NewTeaching: {
@@ -17676,6 +17955,11 @@ export interface components {
             url: string;
         };
         OidcStatus: {
+            /**
+             * @description The company directory whose passwords also open an account: people type the name of their account
+             *     there, which may not be an address.
+             */
+            directory?: string | null;
             enabled: boolean;
             /**
              * @description The provider is the account of who hosts this instance (ADR-0148): most people here have no
@@ -17689,6 +17973,8 @@ export interface components {
              *     the setup page offers the button instead of asking for a setup link.
              */
             owner_sign_in: boolean;
+            /** @description The same, of the SAML provider (ADR-0208), when there is one. */
+            saml?: string | null;
         };
         OpenPublicApp: {
             /** @description What an opening with the password gave: it opens the page again without it. */
@@ -19503,6 +19789,10 @@ export interface components {
             created: boolean;
             title: string;
         };
+        SamlAnswer: {
+            RelayState?: string;
+            SAMLResponse: string;
+        };
         /** @description One of the browsers the assistant can have (ADR-0153). Chosen with the setting `browser_engine`. */
         SandboxBrowserEngine: {
             /** @description The program, by its own name. */
@@ -19665,6 +19955,44 @@ export interface components {
              * @description What the server has.
              */
             memory_mb: number;
+        };
+        /** @description Another machine that runs programs and browsers. */
+        SandboxMachine: {
+            /** @description The host and the port of its address. */
+            address: string;
+            browser_image?: components["schemas"]["SandboxBuildImage"] | null;
+            /**
+             * Format: int64
+             * @description Programs it can start now.
+             */
+            free_places?: number | null;
+            /** @description `gvisor` or `container`; absent when it does not answer. */
+            isolation?: string | null;
+            /** @description It does everything, workshops included: this server has no sandbox of its own. */
+            main: boolean;
+            name: string;
+            state: components["schemas"]["SandboxMachineState"];
+        };
+        SandboxMachineRemoval: {
+            password?: string | null;
+        };
+        /**
+         * @description Whether a machine takes programs now.
+         * @enum {string}
+         */
+        SandboxMachineState: "ready" | "off" | "unreachable" | "refused";
+        SandboxMachines: {
+            /** @description The account has one; without it, one signs in again. */
+            has_password: boolean;
+            /** @description This server has a sandbox of its own, used when no other machine can take a program. */
+            here: boolean;
+            /** @description Why the list cannot be changed here: `managed` (the server's environment sets it) or `by_host`. */
+            locked?: string | null;
+            machines: components["schemas"]["SandboxMachine"][];
+            /** @description Machines there may be. */
+            most: number;
+            /** @description Changing the list asks for the password: the sign-in is not recent. */
+            needs_password: boolean;
         };
         /**
          * @description The code sandbox for administrators: whether it is set up, what its controller can do (absent
@@ -23516,6 +23844,152 @@ export interface operations {
             };
         };
     };
+    getCompanyDirectory: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CompanyDirectory"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    putGroupRoles: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GroupRolesInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CompanyDirectory"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    createDirectoryKey: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DirectoryKeyRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NewDirectoryKey"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    revokeDirectoryKey: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     listInstanceDomains: {
         parameters: {
             query?: never;
@@ -25532,6 +26006,137 @@ export interface operations {
                 };
             };
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listSandboxMachines: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SandboxMachines"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    addSandboxMachine: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewSandboxMachine"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SandboxMachines"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    removeSandboxMachine: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SandboxMachineRemoval"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SandboxMachines"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -28772,6 +29377,14 @@ export interface operations {
                     "application/json": components["schemas"]["Problem"];
                 };
             };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
             429: {
                 headers: {
                     [name: string]: unknown;
@@ -29046,6 +29659,101 @@ export interface operations {
                 };
             };
             401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    samlAnswer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/x-www-form-urlencoded": components["schemas"]["SamlAnswer"];
+            };
+        };
+        responses: {
+            /** @description Back into the web app */
+            303: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    samlFinish: {
+        parameters: {
+            query?: {
+                ticket?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Back into the web app */
+            303: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    samlMetadata: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/samlmetadata+xml": string;
+                };
+            };
+        };
+    };
+    samlStart: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description To the provider */
+            303: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -37036,7 +37744,107 @@ export interface operations {
             };
         };
     };
+    directoryLink: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DirectoryLinkRequest"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     oidcLink: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OidcLinkRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OidcLinkStart"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    samlLink: {
         parameters: {
             query?: never;
             header?: never;

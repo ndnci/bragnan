@@ -32,7 +32,7 @@ type Details = { [key: string]: unknown };
 
 /**
  * The details worth reading, already worded: how many sessions and tokens a deactivation
- * revoked, a role given, a count, a later version. Other details stay out of the screen.
+ * revoked, a role given, a count, a later version, and that a company directory did it. Other details stay out of the screen.
  */
 export function detailLines(
   t: AuditTranslate,
@@ -42,7 +42,8 @@ export function detailLines(
 ): string[] {
   const out: string[] = [];
   if (subject) out.push(t("details.person", { name: subject }));
-  const { revoked, role, count, version, gained, lost, mode } = details;
+  const { revoked, role, count, version, gained, lost, mode, via } = details;
+  if (via === "scim" || via === "group") out.push(t("details.directory"));
   if (typeof role === "string") out.push(t("details.role", { role: roleName(role) }));
   if (typeof mode === "string") out.push(t("details.mode", { mode }));
   if (typeof revoked === "number" && revoked > 0) out.push(t("details.revoked", { count: revoked }));

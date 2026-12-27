@@ -22,6 +22,7 @@ pub mod service_jobs;
 pub mod sound;
 pub mod table_jobs;
 pub mod task_jobs;
+pub mod traces;
 pub mod training_jobs;
 pub mod updates;
 pub mod vault_jobs;

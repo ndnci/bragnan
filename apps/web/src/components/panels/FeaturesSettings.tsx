@@ -37,11 +37,13 @@ import {
   IconTable,
   IconWorldUpload,
   IconTargetArrow,
+  IconTimeline,
   IconToggleRight,
   IconTool,
   IconWand,
   IconWorld,
   IconWorldSearch,
+  IconUsersGroup,
   IconWorldWww,
   IconZoomExclamation,
 } from "@tabler/icons-react";
@@ -57,6 +59,7 @@ import { Card, Empty, PanelSkeleton, useNotify } from "./ui";
 
 const ICONS: Record<string, Icon> = {
   web_search: IconWorldSearch,
+  traces: IconTimeline,
   internet: IconWorldWww,
   browser: IconWorld,
   workshop: IconTool,
@@ -66,6 +69,7 @@ const ICONS: Record<string, Icon> = {
   requests_together: IconArrowsExchange,
   wake_phrase: IconEar,
   openai_api: IconApi,
+  scim: IconUsersGroup,
   answer_links: IconLink,
   public_apps: IconWorldUpload,
   morning_brief: IconSunrise,

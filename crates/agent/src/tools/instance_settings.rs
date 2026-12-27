@@ -66,6 +66,7 @@ pub(crate) fn accepts(field: &Field) -> String {
         }
         Kind::Decimal { min, max } => format!("{} to {}", min as f64 / 10.0, max as f64 / 10.0),
         Kind::List => "a list separated by commas".into(),
+        Kind::Long => "a text of many lines, pasted on its screen".into(),
     }
 }
 
@@ -93,6 +94,10 @@ pub async fn describe(
                     let now = match f.kind {
                         _ if !covered => return format!("{} accepts {}", f.name, accepts(f)),
                         Kind::Secret => "never shown".to_owned(),
+                        Kind::Long => match environment.value(unit, f, &stored) {
+                            Some(_) => "given".to_owned(),
+                            None => "empty".to_owned(),
+                        },
                         _ => environment
                             .value(unit, f, &stored)
                             .unwrap_or_else(|| "empty (it follows the server or its default)".into()),

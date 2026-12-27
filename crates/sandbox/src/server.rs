@@ -171,6 +171,24 @@ pub fn router(c: Arc<Controller>) -> Router {
         .with_state(c)
 }
 
+/// [`router`] for an address that anybody can reach: nothing is said to whoever has no token, not even how the
+/// sandbox is doing.
+pub fn router_for_strangers(c: Arc<Controller>) -> Router {
+    router(c.clone()).layer(axum::middleware::from_fn_with_state(c, only_with_the_token))
+}
+
+async fn only_with_the_token(
+    State(c): State<Arc<Controller>>,
+    req: axum::extract::Request,
+    next: axum::middleware::Next,
+) -> Response {
+    if authorized(&c, req.headers()) {
+        next.run(req).await
+    } else {
+        problem(StatusCode::UNAUTHORIZED, "unauthorized")
+    }
+}
+
 /// Runs with network share a network with the controller: their requests are refused outright.
 /// (The peer address is known when the router is served with connect info, as the binary does.)
 async fn not_from_runs(
@@ -530,7 +548,9 @@ fn run_error(e: &RunError) -> Response {
     match e {
         RunError::Invalid(_) => problem(StatusCode::UNPROCESSABLE_ENTITY, &e.to_string()),
         RunError::Busy => problem(StatusCode::TOO_MANY_REQUESTS, &e.to_string()),
-        RunError::Failed | RunError::NotStarted => problem(StatusCode::BAD_GATEWAY, &e.to_string()),
+        RunError::Failed => problem(StatusCode::BAD_GATEWAY, &e.to_string()),
+        // Said apart: another machine may be asked (ADR-0209).
+        RunError::NotStarted => problem(StatusCode::SERVICE_UNAVAILABLE, &e.to_string()),
     }
 }
 

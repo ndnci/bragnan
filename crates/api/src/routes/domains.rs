@@ -28,7 +28,11 @@ use crate::{
 
 /// The paths other services send people back to after a sign-in: their full address, on the new
 /// main domain, must be registered with those services again.
-pub const SIGN_IN_PATHS: [&str; 2] = [bragnan_oauth::CALLBACK_PATH, "/api/v1/auth/oidc/callback"];
+pub const SIGN_IN_PATHS: [&str; 3] = [
+    bragnan_oauth::CALLBACK_PATH,
+    "/api/v1/auth/oidc/callback",
+    bragnan_identity::saml::ANSWER_PATH,
+];
 
 /// The host of `BRAGNAN_PUBLIC_URL`.
 pub fn main_host(state: &AppState) -> String {
@@ -71,6 +75,30 @@ pub enum Serving {
     Cloud,
 }
 
+/// How people reach a server without an open port: `install.sh way-in` (ADR-0210).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, ToSchema)]
+#[serde(rename_all = "snake_case")]
+#[schema(as = DomainWayIn)]
+pub enum WayIn {
+    /// Only the devices signed in to the Tailscale of whoever runs the server.
+    Tailscale,
+    /// Anyone who has the address, through Tailscale.
+    TailscalePublic,
+    /// Anyone who has the address, through a tunnel of a Cloudflare account.
+    Cloudflare,
+}
+
+impl From<bragnan_core::config::WayIn> for WayIn {
+    fn from(way: bragnan_core::config::WayIn) -> Self {
+        use bragnan_core::config::WayIn as Set;
+        match way {
+            Set::Tailscale => Self::Tailscale,
+            Set::TailscalePublic => Self::TailscalePublic,
+            Set::Cloudflare => Self::Cloudflare,
+        }
+    }
+}
+
 /// The domains of the instance, as administrators see them.
 #[derive(Serialize, ToSchema)]
 #[schema(as = InstanceDomains)]
@@ -82,6 +110,8 @@ pub struct DomainsView {
     /// to. Empty when it is not a public name.
     pub main_addresses: Vec<String>,
     pub serving: Serving,
+    /// The way in the installer opened without a port, if it did.
+    pub way_in: Option<WayIn>,
     /// `coolify`, `dokploy` or `openship`, when Bragnan runs on one.
     pub platform: Option<String>,
     /// Bragnan can make a domain the main one by itself (the manager, or the platform's API).
@@ -114,6 +144,10 @@ async fn serving(state: &AppState, ctx: &AuthContext) -> Result<(Serving, bool),
             (Serving::Manual, false)
         });
     }
+    // Tailscale serves the address it gave, and no other.
+    if state.cfg.way_in.is_some_and(|w| w.gives_the_address()) {
+        return Ok((Serving::Manual, false));
+    }
     if let Some(m) = &state.manager {
         let tls = m.status().await.is_ok_and(|s| s.tls);
         return Ok((if tls { Serving::Caddy } else { Serving::Manual }, true));
@@ -136,6 +170,7 @@ async fn view(state: &AppState, ctx: &AuthContext) -> Result<DomainsView, Error>
         main_url: state.cfg.public_url.clone(),
         main_addresses: addresses.clone(),
         serving,
+        way_in: state.cfg.way_in.map(WayIn::from),
         platform: state
             .cfg
             .platform

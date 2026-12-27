@@ -1161,6 +1161,167 @@
         }
       }
     },
+    "/api/v1/admin/directory": {
+      "get": {
+        "tags": [
+          "users"
+        ],
+        "summary": "What a company directory may do here.",
+        "operationId": "getCompanyDirectory",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompanyDirectory"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/directory/groups": {
+      "put": {
+        "tags": [
+          "users"
+        ],
+        "summary": "Replaces the list of the roles that groups give. Nobody gives a role that allows more than theirs, nor the one\nof owner.",
+        "operationId": "putGroupRoles",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GroupRolesInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompanyDirectory"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/directory/key": {
+      "post": {
+        "tags": [
+          "users"
+        ],
+        "summary": "Makes the key of the directory, in place of the one there was.",
+        "operationId": "createDirectoryKey",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DirectoryKeyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NewDirectoryKey"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "users"
+        ],
+        "operationId": "revokeDirectoryKey",
+        "responses": {
+          "204": {},
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/admin/domains": {
       "get": {
         "tags": [
@@ -3599,6 +3760,166 @@
             }
           },
           "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/sandbox/machines": {
+      "get": {
+        "tags": [
+          "agent"
+        ],
+        "summary": "The other machines that run programs and browsers, and whether each one answers.",
+        "operationId": "listSandboxMachines",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SandboxMachines"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "agent"
+        ],
+        "summary": "Adds a machine by the code it made, once it answered with it. Errors name the field: `code` (`not_a_machine`,\n`machine_known`, `machine_refused`, `machine_silent`, `too_many`), `name` (`invalid`, `taken`), or `setting`\nwhen the list is not the administrator's to change (`managed`, `by_host`).",
+        "operationId": "addSandboxMachine",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewSandboxMachine"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SandboxMachines"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/sandbox/machines/{name}": {
+      "delete": {
+        "tags": [
+          "agent"
+        ],
+        "summary": "Forgets a machine. Browsers that are open there close by themselves a little later.",
+        "operationId": "removeSandboxMachine",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SandboxMachineRemoval"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SandboxMachines"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
             "content": {
               "application/json": {
                 "schema": {
@@ -7674,6 +7995,15 @@
               }
             }
           },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
           "429": {
             "content": {
               "application/json": {
@@ -8007,6 +8337,109 @@
             }
           },
           "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/saml/acs": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Where the provider has the browser send its answer. It comes from another site, so without any cookie: the\nbrowser is sent back once more to prove that it is the one that started.",
+        "operationId": "samlAnswer",
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/SamlAnswer"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "303": {
+            "description": "Back into the web app"
+          }
+        }
+      }
+    },
+    "/api/v1/auth/saml/finish": {
+      "get": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Finishes the sign-in in the browser that started it.",
+        "operationId": "samlFinish",
+        "parameters": [
+          {
+            "name": "ticket",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "303": {
+            "description": "Back into the web app"
+          }
+        }
+      }
+    },
+    "/api/v1/auth/saml/metadata": {
+      "get": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "The description of this instance, for the provider: who it is and where answers go.",
+        "operationId": "samlMetadata",
+        "responses": {
+          "200": {
+            "content": {
+              "application/samlmetadata+xml": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/saml/start": {
+      "get": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Sends the browser to the SAML provider to sign in.",
+        "operationId": "samlStart",
+        "responses": {
+          "303": {
+            "description": "To the provider"
+          },
+          "404": {
             "content": {
               "application/json": {
                 "schema": {
@@ -18533,12 +18966,127 @@
         }
       }
     },
+    "/api/v1/me/identities/directory": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Links the account of the person to theirs in the company directory.",
+        "operationId": "directoryLink",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DirectoryLinkRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/me/identities/oidc": {
       "post": {
         "tags": [
           "auth"
         ],
         "operationId": "oidcLink",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OidcLinkRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OidcLinkStart"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/identities/saml": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Links the account of the person to the SAML provider.",
+        "operationId": "samlLink",
         "requestBody": {
           "content": {
             "application/json": {
@@ -43943,6 +44491,59 @@
           }
         }
       },
+      "CompanyDirectory": {
+        "type": "object",
+        "required": [
+          "groups",
+          "known_groups",
+          "address",
+          "on",
+          "needs_password",
+          "has_password"
+        ],
+        "properties": {
+          "address": {
+            "type": "string",
+            "description": "The address to give the directory."
+          },
+          "groups": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GroupRole"
+            },
+            "description": "The role that a group gives, the first one a person is in."
+          },
+          "has_password": {
+            "type": "boolean"
+          },
+          "key": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/DirectoryKey",
+                "description": "The key a directory calls with, when there is one."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "known_groups": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The groups a directory keeps here, to pick from."
+          },
+          "needs_password": {
+            "type": "boolean",
+            "description": "Making a key needs the password: the sign-in is not recent."
+          },
+          "on": {
+            "type": "boolean",
+            "description": "A directory may keep accounts here: the feature `scim` is on."
+          }
+        }
+      },
       "CompareRequest": {
         "type": "object",
         "description": "Models to ask the same message to, at most three at once.",
@@ -45809,6 +46410,73 @@
           }
         }
       },
+      "DirectoryKey": {
+        "type": "object",
+        "required": [
+          "hint",
+          "created_at",
+          "created_by",
+          "stopped"
+        ],
+        "properties": {
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "created_by": {
+            "type": "string",
+            "description": "Who made it: it acts with their rights."
+          },
+          "hint": {
+            "type": "string",
+            "description": "How it starts, to recognize it."
+          },
+          "last_used_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "stopped": {
+            "type": "boolean",
+            "description": "It opens nothing any more: who made it may no longer change the accounts of others."
+          }
+        }
+      },
+      "DirectoryKeyRequest": {
+        "type": "object",
+        "properties": {
+          "password": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Asked for when the sign-in is not recent: this key makes accounts and closes them."
+          }
+        }
+      },
+      "DirectoryLinkRequest": {
+        "type": "object",
+        "required": [
+          "password",
+          "login",
+          "directory_password"
+        ],
+        "properties": {
+          "directory_password": {
+            "type": "string"
+          },
+          "login": {
+            "type": "string",
+            "description": "What they sign in with at the directory."
+          },
+          "password": {
+            "type": "string",
+            "description": "The account password: linking adds a way to sign in."
+          }
+        }
+      },
       "DomainRecord": {
         "type": "object",
         "description": "A record to create at the domain's DNS host.",
@@ -45898,6 +46566,15 @@
           "platform",
           "manual",
           "cloud"
+        ]
+      },
+      "DomainWayIn": {
+        "type": "string",
+        "description": "How people reach a server without an open port: `install.sh way-in` (ADR-0210).",
+        "enum": [
+          "tailscale",
+          "tailscale_public",
+          "cloudflare"
         ]
       },
       "Drive": {
@@ -48402,6 +49079,38 @@
           }
         }
       },
+      "GroupRole": {
+        "type": "object",
+        "required": [
+          "name",
+          "role_id"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The group, as the directory writes it."
+          },
+          "role_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "One of `listRoles`, never the one of owner."
+          }
+        }
+      },
+      "GroupRolesInput": {
+        "type": "object",
+        "required": [
+          "groups"
+        ],
+        "properties": {
+          "groups": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GroupRole"
+            }
+          }
+        }
+      },
       "GuessedColumn": {
         "type": "object",
         "required": [
@@ -49034,6 +49743,15 @@
             "type": "string"
           }
         }
+      },
+      "IdentityWay": {
+        "type": "string",
+        "description": "Where a linked account is from.",
+        "enum": [
+          "oidc",
+          "saml",
+          "ldap"
+        ]
       },
       "ImportReport": {
         "type": "object",
@@ -49837,6 +50555,17 @@
               "type": "string"
             },
             "description": "The paths of the sign-in addresses registered at Google, Microsoft, Dropbox or a single\nsign-on provider: they move with the main domain."
+          },
+          "way_in": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/DomainWayIn",
+                "description": "The way in the installer opened without a port, if it did."
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         }
       },
@@ -50117,6 +50846,8 @@
           "groups",
           "oauth_callback",
           "oidc_callback",
+          "saml_metadata",
+          "saml_answers",
           "chat_webhooks",
           "needs_password",
           "has_password"
@@ -50152,6 +50883,13 @@
           "oidc_callback": {
             "type": "string",
             "description": "The same, for the single sign-on provider."
+          },
+          "saml_answers": {
+            "type": "string"
+          },
+          "saml_metadata": {
+            "type": "string",
+            "description": "What a SAML provider asks for: the name of this instance, which is also where its description is, and\nwhere answers go."
           }
         }
       },
@@ -50991,6 +51729,7 @@
         "type": "object",
         "required": [
           "id",
+          "way",
           "created_at"
         ],
         "properties": {
@@ -51014,6 +51753,9 @@
               "null"
             ],
             "format": "date-time"
+          },
+          "way": {
+            "$ref": "#/components/schemas/IdentityWay"
           }
         }
       },
@@ -54665,6 +55407,18 @@
           }
         }
       },
+      "NewDirectoryKey": {
+        "type": "object",
+        "required": [
+          "key"
+        ],
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "Shown once."
+          }
+        }
+      },
       "NewFeatureRequest": {
         "type": "object",
         "description": "Asking the administrators for a feature that is off.",
@@ -55140,6 +55894,32 @@
           },
           "secret_key": {
             "type": "string"
+          }
+        }
+      },
+      "NewSandboxMachine": {
+        "type": "object",
+        "required": [
+          "code"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "format": "password",
+            "description": "The code the machine printed."
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Another name than the one in the code."
+          },
+          "password": {
+            "type": [
+              "string",
+              "null"
+            ]
           }
         }
       },
@@ -55793,6 +56573,13 @@
           "first"
         ],
         "properties": {
+          "directory": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The company directory whose passwords also open an account: people type the name of their account\nthere, which may not be an address."
+          },
           "enabled": {
             "type": "boolean"
           },
@@ -55810,6 +56597,13 @@
           "owner_sign_in": {
             "type": "boolean",
             "description": "Nobody has set this instance up, and it expects its owner to arrive through the provider:\nthe setup page offers the button instead of asking for a setup link."
+          },
+          "saml": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The same, of the SAML provider (ADR-0208), when there is one."
           }
         }
       },
@@ -60963,6 +61757,20 @@
           }
         }
       },
+      "SamlAnswer": {
+        "type": "object",
+        "required": [
+          "SAMLResponse"
+        ],
+        "properties": {
+          "RelayState": {
+            "type": "string"
+          },
+          "SAMLResponse": {
+            "type": "string"
+          }
+        }
+      },
       "SandboxBrowserEngine": {
         "type": "object",
         "description": "One of the browsers the assistant can have (ADR-0153). Chosen with the setting `browser_engine`.",
@@ -61352,6 +62160,122 @@
             "type": "integer",
             "format": "int64",
             "description": "What the server has."
+          }
+        }
+      },
+      "SandboxMachine": {
+        "type": "object",
+        "description": "Another machine that runs programs and browsers.",
+        "required": [
+          "name",
+          "address",
+          "main",
+          "state"
+        ],
+        "properties": {
+          "address": {
+            "type": "string",
+            "description": "The host and the port of its address."
+          },
+          "browser_image": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/SandboxBuildImage",
+                "description": "Where its browser stands, once the browser is on."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "free_places": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "Programs it can start now.",
+            "minimum": 0
+          },
+          "isolation": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "`gvisor` or `container`; absent when it does not answer."
+          },
+          "main": {
+            "type": "boolean",
+            "description": "It does everything, workshops included: this server has no sandbox of its own."
+          },
+          "name": {
+            "type": "string"
+          },
+          "state": {
+            "$ref": "#/components/schemas/SandboxMachineState"
+          }
+        }
+      },
+      "SandboxMachineRemoval": {
+        "type": "object",
+        "properties": {
+          "password": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "SandboxMachineState": {
+        "type": "string",
+        "description": "Whether a machine takes programs now.",
+        "enum": [
+          "ready",
+          "off",
+          "unreachable",
+          "refused"
+        ]
+      },
+      "SandboxMachines": {
+        "type": "object",
+        "required": [
+          "here",
+          "most",
+          "needs_password",
+          "has_password",
+          "machines"
+        ],
+        "properties": {
+          "has_password": {
+            "type": "boolean",
+            "description": "The account has one; without it, one signs in again."
+          },
+          "here": {
+            "type": "boolean",
+            "description": "This server has a sandbox of its own, used when no other machine can take a program."
+          },
+          "locked": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why the list cannot be changed here: `managed` (the server's environment sets it) or `by_host`."
+          },
+          "machines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SandboxMachine"
+            }
+          },
+          "most": {
+            "type": "integer",
+            "description": "Machines there may be.",
+            "minimum": 0
+          },
+          "needs_password": {
+            "type": "boolean",
+            "description": "Changing the list asks for the password: the sign-in is not recent."
           }
         }
       },

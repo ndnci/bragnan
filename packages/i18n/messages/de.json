@@ -274,6 +274,8 @@
     "title": "Anmelden",
     "subtitle": "Willkommen zurück.",
     "email": "E-Mail",
+    "emailOrName": "E-Mail oder Benutzername",
+    "directoryHelp": "Die von {name} funktionieren auch.",
     "password": "Passwort",
     "submit": "Anmelden",
     "secondFactorTitle": "Anmeldung in zwei Schritten",
@@ -291,6 +293,8 @@
     "continueWith": "Weiter mit {name}",
     "oidcNoAccount": "Mit dieser Anmeldung ist hier kein Konto verknüpft. Wenn du schon ein Konto hast, melde dich mit deinem Passwort an und verknüpfe sie unter Mein Bragnan, Sicherheit. Bitte sonst um eine Einladung oder um Zugang.",
     "oidcFailed": "Die Anmeldung beim Anbieter hat nicht funktioniert. Versuche es erneut.",
+    "directoryRefused": "Dieser Name und dieses Passwort passen nicht zusammen.",
+    "directoryNoAccount": "{name} kennt dich, aber hier ist kein Konto mit dir verknüpft. Wenn du bereits eines hast, melde dich mit dessen Passwort an und verknüpfe {name} in Mein Bragnan, Sicherheit. Andernfalls bitte um eine Einladung oder um Zugang.",
     "or": "oder",
     "withPasskey": "Mit einem Passkey anmelden",
     "passkeyRefused": "Dieser Passkey ist hier nicht registriert oder wurde entfernt."
@@ -1094,6 +1098,44 @@
         "decline": "Ablehnen",
         "accepted": "Aktiviert: {feature}. Die Personen, die angefragt haben, werden benachrichtigt.",
         "declined": "Abgelehnt: {feature}. Die Personen, die angefragt haben, werden benachrichtigt."
+      },
+      "machines": {
+        "title": "Andere Maschinen",
+        "intro": "Programme, Browser und Apps, die erstellt werden, können auf anderen deiner Maschinen laufen, was diesen Server entlastet. Die Kommunikation zwischen ihnen ist verschlüsselt. Wer eine dieser Maschinen betreibt, kann sehen, was dort läuft: Füge nur Maschinen hinzu, denen du vertraust.",
+        "none": "Keine andere Maschine: Alles läuft auf diesem Server.",
+        "thenHere": "Ein Programm geht zur ersten Maschine, die Platz hat. Wenn keine Platz hat oder antwortet, läuft es auf diesem Server. Werkstätten bleiben immer auf diesem Server.",
+        "onlyThere": "Dieser Server hat keine eigene Sandbox: Nichts läuft, wenn keine Maschine antwortet. Werkstätten sind auf der Hauptmaschine.",
+        "places": "{count, plural, =0 {kein Platz jetzt} one {Platz für # Programm} other {Platz für # Programme}}",
+        "main": "Hauptmaschine",
+        "mainInfo": "Dieser Server hat keine eigene Sandbox: Diese Maschine erledigt alles, einschließlich Werkstätten.",
+        "states": {
+          "ready": "Bereit",
+          "off": "Gestoppt",
+          "unreachable": "Antwortet nicht",
+          "refused": "Code abgelehnt"
+        },
+        "about": {
+          "ready": "Sie antwortet und nimmt Programme an.",
+          "off": "Sie antwortet, aber ihre Sandbox startet nichts. Das Protokoll des Sandbox-Dienstes auf dieser Maschine sagt, warum.",
+          "unreachable": "Sie antwortet nicht. Überprüfe, ob sie eingeschaltet ist und ob ihre Firewall diesen Server hereinlässt. Wenn sie neu eingerichtet wurde, entferne sie hier und füge sie mit ihrem neuen Code hinzu.",
+          "refused": "Auf dieser Maschine wurde ein neuer Code erstellt, und dieser öffnet ihn nicht mehr. Entferne die Maschine hier und füge sie dann mit dem neuen Code hinzu."
+        },
+        "noBrowser": "Der Browser konnte dort nicht heruntergeladen werden: Seiten öffnen sich woanders.",
+        "add": "Maschine hinzufügen",
+        "full": "{count, plural, one {maximal # Maschine} other {maximal # Maschinen}}",
+        "steps": {
+          "machine": "Nimm eine Maschine mit Linux und Docker, die dieser Server erreichen kann.",
+          "command": "Führe auf dieser Maschine den Befehl aus der Anleitung aus. Er installiert die Sandbox allein und gibt dann einen Code aus.",
+          "paste": "Füge diesen Code hier ein. Bragnan testet ihn, bevor er ihn behält."
+        },
+        "code": "Code der Maschine",
+        "codeHelp": "Er beginnt mit bgm_ und öffnet diese Maschine: Behandle ihn wie ein Passwort. Er wird verschlüsselt gespeichert und nicht erneut angezeigt.",
+        "name": "Name",
+        "nameHelp": "Lass dies leer, um den auf der Maschine vergebenen Namen zu behalten.",
+        "remove": "{name} entfernen",
+        "removeTitle": "{name} entfernen?",
+        "removeAsk": "Bragnan sendet keine Programme mehr dorthin, und die dort geöffneten Browser schließen sich. Auf dieser Maschine wird nichts deinstalliert: Die Anleitung sagt, wie es geht.",
+        "removeConfirm": "Entfernen"
       }
     },
     "groups": {
@@ -1602,6 +1644,7 @@
       "unknown_format": "Diese Datei ist kein Exportformat, das Bragnan kennt.",
       "encrypted_export": "Dieser Export ist verschlüsselt. Exportiere erneut ohne Passwort (eine einfache JSON- oder CSV-Datei).",
       "incorrect": "Dieses Passwort ist falsch.",
+      "no_account": "Hiermit ist kein Konto verknüpft.",
       "already_member": "Diese Person ist bereits Mitglied.",
       "last_owner": "Ein geteilter Bereich braucht mindestens einen Eigentümer.",
       "dev_vm_only": "Echte Modelle laufen nur in der Entwicklungs-VM (make dev-vm).",
@@ -1829,7 +1872,11 @@
       "same_language": "Wähle zwei verschiedene Sprachen.",
       "no_talk_service": "Keiner deiner Dienste kann in Echtzeit sprechen: Füge in Mein Bragnan, Modelle einen Schlüssel von OpenAI oder Google Gemini hinzu.",
       "masks_personal_data": "Persönliche Daten werden aus dem entfernt, was dieser Dienst empfängt, was bei einer Stimme nicht möglich ist. Wähle einen anderen.",
-      "spent": "Ein Ausgabenlimit ist erreicht. Erhöhe es in Mein Bragnan, Nutzung & Budgets, oder warte auf den nächsten Zeitraum."
+      "spent": "Ein Ausgabenlimit ist erreicht. Erhöhe es in Mein Bragnan, Nutzung & Budgets, oder warte auf den nächsten Zeitraum.",
+      "not_a_machine": "Dies ist nicht der Code einer Maschine. Kopiere ihn vollständig, von bgm_ bis zum Ende.",
+      "machine_known": "Diese Maschine ist bereits in der Liste.",
+      "machine_refused": "Die Maschine akzeptiert diesen Code nicht mehr: Dort wurde ein neuer erstellt. Füge diesen ein.",
+      "machine_silent": "Die Maschine antwortet nicht an ihrer Adresse. Überprüfe, ob sie eingeschaltet ist und ob ihre Firewall diesen Server hereinlässt."
     },
     "payload_too_large": "Das ist größer als erlaubt.",
     "demo": "In der Demo nicht dabei: auf deinem eigenen Bragnan funktioniert es."
@@ -6159,6 +6206,7 @@
   "sso": {
     "title": "Anmelden mit {name}",
     "intro": "Verknüpfe dein {name}-Konto, um dich ohne Passwort anzumelden. Passwort und Zwei-Schritt-Anmeldung funktionieren weiter.",
+    "directoryIntro": "Verknüpfe dein {name}-Konto, um dich hier mit dessen Namen und Passwort anzumelden. Dein Bragnan-Passwort und die Zwei-Faktor-Anmeldung funktionieren weiterhin.",
     "linkedList": "Verknüpfte Konten",
     "noEmail": "Verknüpftes Konto",
     "linkedOn": "verknüpft am {date}",
@@ -6169,6 +6217,9 @@
     "password": "Dein Bragnan-Passwort",
     "passwordHelp": "Melde dich danach bei {name} an, um zu bestätigen, dass du es bist.",
     "proceed": "Weiter zu {name}",
+    "directoryLogin": "Dein Name bei {name}",
+    "directoryPassword": "Dein Passwort bei {name}",
+    "directoryRefused": "{name} akzeptiert diesen Namen mit diesem Passwort nicht.",
     "linked": "Konto verknüpft. Du kannst dich jetzt damit anmelden.",
     "taken": "Dieses Konto ist hier bereits mit jemand anderem verknüpft.",
     "failed": "Das Verknüpfen hat nicht funktioniert. Versuche es erneut."
@@ -6422,7 +6473,8 @@
         "unreachable": "Der Sandbox-Controller antwortet nicht unter seiner Adresse. Bis dahin kann kein Code laufen.",
         "off": "Keine Code-Sandbox eingerichtet; der Assistent kann keinen Code ausführen.",
         "browser": "Die Browser-Werkzeuge sind an, aber der Sandbox-Controller hat keinen Browser: Setze BRAGNAN_SANDBOX_BROWSER_IMAGE beim Sandbox-Dienst.",
-        "action": "Sandbox installieren"
+        "action": "Sandbox installieren",
+        "machines": "Die Sandbox dieses Servers funktioniert, aber diese Maschinen nehmen kein Programm an: {machines}. Was sie getan haben, läuft in der Zwischenzeit woanders. Administration, Instanz sagt, was mit jeder nicht stimmt."
       },
       "single_sign_on": {
         "title": "Single Sign-on",
@@ -6480,6 +6532,7 @@
           "kit": "Ein Wissenschaftskit installieren",
           "app_updates": "Den Katalog nach neuen Versionen der genutzten Apps und Skills fragen",
           "publications": "Den Katalog fragen, ob die gesendeten Apps und Skills akzeptiert wurden",
+          "traces": "Senden von Traces an das Tracking-Tool",
           "other": "Etwas anderes"
         }
       },
@@ -10692,6 +10745,45 @@
     "notYourRole": "Du kannst deine eigene Rolle nicht ändern.",
     "aboveYou": "Diese Person darf mehr als du: Jemand mit der gleichen oder einer höheren Rolle muss es tun."
   },
+  "directory": {
+    "title": "Unternehmensverzeichnis",
+    "intro": "Wenn dein Unternehmen seine Mitarbeiter bereits an einem Ort verwaltet (Microsoft Entra, Okta, Google Workspace, Keycloak, ein LDAP-Verzeichnis …), kann es hier festlegen, wer ein Konto hat und welche Rolle.",
+    "groups": "Rollen aus Gruppen",
+    "groupsIntro": "Jemand in einer dieser Gruppen erhält seine Rolle bei der nächsten Anmeldung oder sofort, wenn das Verzeichnis die Konten verwaltet. Wenn jemand in mehreren Gruppen ist, zählt die erste in der Liste. Sie ersetzt die in Konten vergebene Rolle; jemand, der in keiner Gruppe ist, behält seine Rolle, es sei denn, eine Gruppe hat sie vergeben. Besitzer werden nie geändert.",
+    "noGroups": "Noch gibt keine Gruppe eine Rolle: jeder Neue ist Mitglied.",
+    "add": "Gruppe hinzufügen",
+    "edit": "Gruppe ändern",
+    "group": "Gruppe",
+    "groupHelp": "Wie das Verzeichnis sie schreibt: ein Name, eine Kennung (Microsoft Entra) oder eine vollständige LDAP-Adresse.",
+    "role": "Vergebene Rolle",
+    "save": "Speichern",
+    "gives": "Personen in {group} erhalten die Rolle {role}.",
+    "up": "{group} nach oben verschieben",
+    "down": "{group} nach unten verschieben",
+    "change": "{group} ändern",
+    "remove": "{group} entfernen",
+    "aboveYou": "{group} vergibt eine Rolle, die mehr erlaubt als deine: jemand mit dieser Rolle muss sie ändern.",
+    "accounts": "Vom Verzeichnis verwaltete Konten",
+    "accountsIntro": "Mit SCIM erstellt das Verzeichnis die Konten hier und schließt die von Personen, die gehen, sogar Konten, die bereits hier waren: sie werden überall abgemeldet, und nichts, was sie behalten, wird gelöscht. Es ändert nie eine Adresse.",
+    "off": "Dies ist deaktiviert. Schalte es in Funktionen ein und erstelle dann hier einen Schlüssel.",
+    "offForYou": "Dies ist deaktiviert. Jemand, der Funktionen ändern darf, kann es einschalten.",
+    "turnOn": "Funktionen öffnen",
+    "address": "Adresse für das Verzeichnis",
+    "noKey": "Noch kein Schlüssel: das Verzeichnis kann nicht anrufen.",
+    "madeBy": "erstellt von {name} am {date}",
+    "lastUsed": "zuletzt verwendet {date}",
+    "neverUsed": "nie verwendet",
+    "make": "Schlüssel erstellen",
+    "replace": "Schlüssel ersetzen",
+    "makeHelp": "Das Verzeichnis ruft mit diesem Schlüssel an. Er öffnet nur Konten und Gruppen und tut nicht mehr, als du selbst tun könntest.",
+    "replaceHelp": "Der aktuelle Schlüssel funktioniert sofort nicht mehr: gib dem Verzeichnis gleich danach den neuen.",
+    "keyHelp": "Kopiere ihn jetzt als Token in das Verzeichnis: er wird nicht erneut angezeigt.",
+    "done": "Fertig",
+    "revoke": "Schlüssel entziehen",
+    "revokeConfirm": "Das Verzeichnis kann hier keine Konten mehr erstellen oder schließen. Die von ihm erstellten bleiben wie sie sind.",
+    "revoked": "Der Schlüssel funktioniert nicht mehr.",
+    "stopped": "Dieser Schlüssel öffnet nichts mehr: {name}, der ihn erstellt hat, darf möglicherweise keine Konten mehr verwalten. Erstelle einen anderen."
+  },
   "audit": {
     "title": "Audit-Protokoll",
     "intro": "Wer hat was wann auf dieser Instanz getan, das Neueste zuerst. Die Details sagen, wie etwas getan wurde, nie, was eine Person geschrieben hat oder aufbewahrt.",
@@ -10878,7 +10970,11 @@
       "way_out_added": "Internet-Ausgang hinzugefügt",
       "way_out_changed": "Internet-Ausgang geändert",
       "way_out_removed": "Internet-Ausgang entfernt",
-      "app_connection_chosen": "Hat die Verbindung gewählt, über die eine App läuft"
+      "app_connection_chosen": "Hat die Verbindung gewählt, über die eine App läuft",
+      "admin_user_provisioned": "Das Unternehmensverzeichnis hat ein Konto erstellt",
+      "admin_group_roles_changed": "Rollen geändert, die Gruppen vergeben",
+      "admin_directory_key_created": "Schlüssel für das Unternehmensverzeichnis erstellt",
+      "admin_directory_key_revoked": "Schlüssel des Unternehmensverzeichnisses entzogen"
     },
     "areas": {
       "admin": "die Verwaltung",
@@ -10914,6 +11010,7 @@
     "other": "Andere Aktion",
     "titled": "{action}: {name}",
     "details": {
+      "directory": "Über das Unternehmensverzeichnis",
       "revoked": "{count, plural, one {# Sitzung, Token oder Link widerrufen} other {# Sitzungen, Tokens und Links widerrufen}}",
       "version": "Version {version}",
       "role": "Rolle: {role}",
@@ -11088,11 +11185,20 @@
     "mainIntro": "Die Adresse dieses Bragnan: Anmeldung, Passkeys, Links in E-Mails und die Adressen, die andere Dienste aufrufen, nutzen sie.",
     "mainInfo": "Jede andere verifizierte Domain leitet Besucher hierher, auf dieselbe Seite.",
     "mainBadge": "Haupt",
+    "wayIn": {
+      "tailscale": "Erreichbar über Tailscale: Nur die Geräte, die in deinem Tailscale angemeldet sind, öffnen es.",
+      "tailscale_public": "Erreichbar über Tailscale: Jeder, der die Adresse hat, gelangt zur Anmeldeseite.",
+      "cloudflare": "Erreichbar über einen Tunnel deines Cloudflare-Kontos: Jeder, der die Adresse hat, gelangt zur Anmeldeseite. Cloudflare kann sehen, was hindurchgeht.",
+      "localTitle": "Diese Adresse öffnet nur auf dem Server",
+      "local": "Dein Telefon und deine anderen Computer können es nicht erreichen. Ein Server zu Hause kann für sie geöffnet werden, ohne einen Port in deinem Router zu öffnen: Die Anleitung erklärt wie."
+    },
     "serving": {
       "caddy": "Caddy vor diesem Server holt beim ersten Besuch ein Zertifikat für eine verifizierte Domain.",
       "platform": "Bragnan fügt eine verifizierte Domain zu {platform} hinzu, wenn du es verlangst; {platform} startet Bragnan dann neu.",
       "platformManual": "Füge eine verifizierte Domain selbst zum Webdienst von Bragnan in {platform} hinzu (verbinde {platform} unter Updates, damit Bragnan es übernimmt, wo es geht).",
-      "manual": "Dein eigener Reverse Proxy bedient diesen Server: Sobald eine Domain verifiziert ist, füge sie auch dort hinzu."
+      "manual": "Dein eigener Reverse Proxy bedient diesen Server: Sobald eine Domain verifiziert ist, füge sie auch dort hinzu.",
+      "tailscale": "Tailscale vergibt die Adresse selbst und bedient keine andere Domain. Für eine eigene Domain benötigt der Server einen anderen Zugang.",
+      "cloudflare": "Dein Cloudflare-Tunnel bringt Leute hierher: Sobald eine Domain verifiziert ist, füge sie auch den Routen des Tunnels hinzu, zum Dienst http://web:3000."
     },
     "status": {
       "pending": "Wartet auf DNS",
@@ -11980,17 +12086,18 @@
       "unreachable": "Der Dienst hat nicht geantwortet, es wurde nichts gespeichert. Versuche es gleich noch einmal.",
       "not_allowed": "Diese Adresse ist von diesem Server aus nicht erreichbar.",
       "managed": "Das ist in der Konfiguration des Servers festgelegt. Ändere es dort.",
-      "by_host": "Der Dienst, der dieses Bragnan hostet, kümmert sich um diese Einstellung."
+      "by_host": "Der Dienst, der dieses Bragnan hostet, kümmert sich um diese Einstellung.",
+      "needs_encryption": "Dieses Verzeichnis befindet sich im Internet, wo andere die vorbeiziehenden Passwörter lesen könnten: Es muss verschlüsselt sein."
     },
     "services": {
       "title": "Verbundene Dienste",
-      "intro": "Google, Microsoft und Dropbox ermöglichen es den Nutzern, ihre E-Mails, Kalender und Online-Speicher mit einem Login statt einem Passwort zu verbinden. Jeder Dienst fordert dich einmal auf, diesen Bragnan als App zu registrieren; dann kann jeder hier ihn nutzen. Die Websuche und wissenschaftliche Arbeiten geben an, wo der Assistent nach Quellen sucht.",
+      "intro": "Google, Microsoft und Dropbox ermöglichen es Personen, ihre E-Mails, Kalender und Laufwerke mit einer Anmeldung statt einem Passwort zu verbinden. Jeder bittet Sie einmal, diese Bragnan als App zu registrieren; jeder hier kann sie dann nutzen. Suchen Sie im Web und wissenschaftliche Arbeiten geben an, wo der Assistent nach Quellen sucht. Spuren gehen zu einem Ihrer Tools, falls Sie eines haben.",
       "callback": "Adresse für den Dienst",
       "callbackInfo": "Dorthin schickt der Dienst die Person nach der Anmeldung zurück. Füge sie genau so in den Einstellungen der App als Weiterleitungsadresse (Redirect-URI) ein."
     },
     "signOn": {
       "title": "Single Sign-on",
-      "intro": "Man meldet sich bei Bragnan mit dem Konto an, das man bei deinem Identitätsanbieter schon hat (Keycloak, Authentik, Microsoft Entra, Google Workspace oder jeder OpenID-Connect-Anbieter). Das Passwort bleibt dort."
+      "intro": "Personen melden sich bei Bragnan mit dem Konto an, das sie bereits bei deinem Identitätsanbieter haben (Keycloak, Authentik, Microsoft Entra, Google Workspace oder einem beliebigen OpenID Connect- oder SAML-Anbieter), oder mit ihrem Passwort eines LDAP-Verzeichnisses. Ihr Passwort bleibt dort."
     },
     "chatApps": {
       "title": "Chat-Apps und Telefone",
@@ -12082,10 +12189,64 @@
         "nameHint": "Erscheint als „Weiter mit …“.",
         "scopes": "Angefragte Rechte (Scopes)",
         "scopesHint": "Was Bragnan beim Anbieter anfragt. openid muss dabei sein.",
+        "groups_claim": "Anspruch mit den Gruppen",
+        "groups_claimHint": "Wo der Anbieter die Gruppen einer Person einträgt, die eine Rolle in Administration, Mitglieder vergeben können.",
         "link_by_email": "Personen an ihrer E-Mail-Adresse erkennen",
         "link_by_emailHint": "Beim ersten Mal kommt eine Person, deren bestätigte Adresse zu einem Konto hier gehört, in dieses Konto. Nur einschalten, wenn dein Anbieter Adressen prüft: Sonst könnte jeder ein Konto übernehmen. Ausgeschaltet verknüpft jede Person ihr Konto selbst in Mein Bragnan, Sicherheit.",
         "create_accounts": "Konten für neue Personen anlegen",
         "create_accountsHint": "Wen dein Anbieter einlässt, der erhält bei der ersten Anmeldung hier ein Konto. Nur für einen Anbieter einschalten, der begrenzt, wer diesen Client nutzen darf."
+      },
+      "saml": {
+        "name": "SAML-Anbieter",
+        "about": "Personen haben dann auf der Anmeldeseite „Weiter mit {provider}“.",
+        "steps": [
+          "Erstelle bei deinem Anbieter eine SAML 2.0-Anwendung für Bragnan. Wenn sie eine Datei oder eine Adresse lesen kann, gib ihr die erste Adresse unten: Sie enthält alles.",
+          "Andernfalls kopiere beide Adressen. Lass sie ihre Antworten signieren und sende die E-Mail-Adresse, den Vornamen, den Nachnamen und, wenn du Rollen aus Gruppen möchtest, die Gruppen.",
+          "Kopiere die Adresse ihrer Metadaten hierher oder füge die Metadaten selbst ein. Bragnan überprüft sie vor dem Speichern."
+        ],
+        "callback": "Kennung (Entitäts-ID), auch die Adresse der Metadaten von Bragnan",
+        "answers": "Wohin Antworten gehen (Antwort-URL, ACS)",
+        "metadata_url": "Adresse der Metadaten des Anbieters",
+        "metadata_urlHint": "Bragnan liest sie selbstständig erneut, sodass ein neues Zertifikat übernommen wird.",
+        "metadata": "Oder die Metadaten selbst",
+        "metadataHint": "Das XML eines Anbieters, der keine Adresse angibt. Es muss erneut eingefügt werden, wenn sich das Zertifikat ändert.",
+        "name_": "Name auf der Schaltfläche",
+        "nameHint": "Angezeigt als „Weiter mit …“.",
+        "link_by_email": "Personen anhand ihrer E-Mail-Adresse erkennen",
+        "link_by_emailHint": "Beim ersten Mal meldet sich jemand, dessen Adresse mit der eines Kontos hier übereinstimmt, bei diesem Konto an. Aktiviere dies nur, wenn Personen ihre eigene Adresse bei deinem Anbieter nicht ändern können: Andernfalls könnte jeder ein Konto übernehmen. Wenn deaktiviert, verknüpfen Personen ihr Konto selbst in Mein Bragnan, Sicherheit.",
+        "create_accounts": "Konten für neue Personen erstellen",
+        "create_accountsHint": "Jeder, den dein Anbieter hereinlässt, erhält bei seiner ersten Anmeldung ein Konto hier. Aktiviere dies nur, wenn der Anbieter einschränkt, wer diese Anwendung nutzen darf."
+      },
+      "ldap": {
+        "name": "LDAP-Verzeichnis",
+        "about": "Personen melden sich mit ihrem Namen und Passwort des Firmenverzeichnisses an: Active Directory, OpenLDAP, FreeIPA… Bragnan fragt das Verzeichnis bei jeder Anmeldung und speichert dieses Passwort nie.",
+        "steps": [
+          "Erstelle ein Konto im Verzeichnis, das nur Personen nachschlagen kann, für Bragnan.",
+          "Gib die Adresse des Verzeichnisses an, wo sich die Personen darin befinden, und dieses Konto. Bragnan testet sie vor dem Speichern.",
+          "Melde dich dann mit einem Namen des Verzeichnisses von einem anderen Browser an, bevor du es allen mitteilst."
+        ],
+        "url": "Adresse des Verzeichnisses",
+        "urlHint": "Zum Beispiel ldaps://directory.example.com oder ldap:// für eines, das nach der Verbindung verschlüsselt (StartTLS).",
+        "encryption": "Verschlüsselung",
+        "encryption_tls": "Immer verschlüsselt",
+        "encryption_tlsHint": "Mit ldaps:// von Anfang an, mit ldap:// per StartTLS.",
+        "encryption_none": "Nicht verschlüsselt",
+        "encryption_noneHint": "Passwörter werden im Klartext übertragen: nur für ein Verzeichnis im selben privaten Netzwerk.",
+        "base_dn": "Wo sich Personen befinden",
+        "base_dnHint": "Zum Beispiel ou=people,dc=example,dc=com. Was darunter liegt, wird ebenfalls durchsucht.",
+        "bind_dn": "Konto, das Personen nachschlägt",
+        "bind_dnHint": "Zum Beispiel cn=bragnan,ou=services,dc=example,dc=com. Leer lassen, wenn das Verzeichnis jedem die Suche erlaubt.",
+        "bind_password": "Sein Passwort",
+        "filter": "Wie jemand gefunden wird",
+        "filterHint": "Gib an, was Personen als {login} eingeben. Behalte die Standardeinstellung bei, es sei denn, dein Verzeichnis ist anders aufgebaut.",
+        "ca_certificate": "Zertifikat deiner Zertifizierungsstelle",
+        "ca_certificateHint": "Im PEM-Format, wenn das Zertifikat des Verzeichnisses von einer Zertifizierungsstelle deines Unternehmens stammt.",
+        "name_": "Name des Verzeichnisses",
+        "nameHint": "Wird auf der Anmeldeseite angezeigt, damit Personen wissen, welches Passwort sie eingeben müssen.",
+        "link_by_email": "Personen anhand ihrer E-Mail-Adresse erkennen",
+        "link_by_emailHint": "Beim ersten Mal meldet sich jemand, dessen Adresse im Verzeichnis mit der eines Kontos hier übereinstimmt, bei diesem Konto an. Schalte es nur ein, wenn Personen ihre eigene Adresse im Verzeichnis nicht ändern können: sonst könnte jeder ein Konto übernehmen. Wenn ausgeschaltet, verknüpfen Personen ihr Konto selbst in Mein Bragnan, Sicherheit.",
+        "create_accounts": "Konten für neue Personen erstellen",
+        "create_accountsHint": "Jeder, den die Suche findet, erhält bei seiner ersten Anmeldung ein Konto hier. Um es auf eine Gruppe zu beschränken, sag das in der Suchmethode."
       },
       "telegram": {
         "name": "Telegram",
@@ -12834,6 +12995,12 @@
         "value_on": "Ein: Jede Person kann einem Programm einen API-Token geben",
         "value_off": "Aus: Die Adresse antwortet nicht"
       },
+      "feature_scim": {
+        "name": "Konten, die von einem Firmenverzeichnis verwaltet werden",
+        "about": "Microsoft Entra, Okta oder ein anderes Verzeichnis, das SCIM spricht, erstellt die Konten hier, schließt die von Personen, die gehen, und gibt an, wer in welcher Gruppe ist. Es ruft mit einem eigenen Schlüssel auf, der in Administration, Mitglieder erstellt wurde, der sonst nichts öffnet.",
+        "value_on": "Ein: Ein Verzeichnis mit dem Schlüssel verwaltet die Konten",
+        "value_off": "Aus: Die Adresse antwortet nicht"
+      },
       "feature_answer_links": {
         "name": "Teilen einer Antwort per Link",
         "about": "Ein Button neben jeder Antwort erstellt einen Link, der eine Kopie davon oder der gesamten Unterhaltung für jeden anzeigt, der den Link hat, ohne Konto. Er erfordert eine Rolle, die das Teilen per Link erlaubt.",
@@ -13012,6 +13179,38 @@
         "about": "Bevor Bragnan eine Seite, eine E-Mail oder eine Datei von außen verwendet, sagt das Modell, ob sie einem Assistenten Anweisungen gibt. Es findet Fallen, die in klaren Worten geschrieben sind. Jeder Text kostet eine weitere kurze Anfrage, und die Antwort kommt etwas später.",
         "value_on": "Ein: jeder Text von außen wird noch einmal gelesen",
         "value_off": "Aus: die anderen Schutzmaßnahmen bleiben bestehen"
+      },
+      "traces": {
+        "name": "Traces für ein Tracking-Tool",
+        "about": "Was jede Anfrage getan hat, geht an ein Tool von dir, das zeigt, wohin Zeit und Geld fließen: wie lange jeder Schritt dauerte, welches Tool und welches Modell, Tokens, Kosten und wie es endete. Niemals eine Nachricht, eine Antwort, einen Titel oder eine Adresse und nichts von privaten Unterhaltungen.",
+        "steps": [
+          "Langfuse: Kopiere in den Einstellungen deines Projekts dessen ID und erstelle einen API-Schlüssel. Langfuse benötigt nur den geheimen Schlüssel, der mit sk-lf- beginnt.",
+          "Ein anderes Tool: Suche nach seiner OpenTelemetry-Adresse (OTLP über HTTP). Ein eigener Collector hört normalerweise auf Port 4318 und fragt nach keinem Schlüssel.",
+          "Anfragen, die von da an enden, werden innerhalb einer Minute gesendet. Wenn das Tool nicht antwortet, versucht Bragnan es immer seltener und hört dann auf: „Zustand“ sagt das mit dem Grund."
+        ],
+        "service": "Tool",
+        "service_off": "Kein",
+        "service_offHint": "Es wird nichts gesendet.",
+        "service_langfuse": "Langfuse",
+        "service_langfuseHint": "Entwickelt, um Assistenten zu verfolgen: ihre Modelle, ihre Tools und was sie kosten. In der Cloud oder auf einem eigenen Server.",
+        "service_otlp": "Ein anderes Tool, per OpenTelemetry",
+        "service_otlpHint": "Das Format, das die meisten Tracking-Tools lesen: Grafana, Jaeger, Datadog, Honeycomb oder ein eigener Collector.",
+        "url": "Adresse",
+        "urlHint": "Langfuse in der Cloud: https://cloud.langfuse.com in Europa, https://us.cloud.langfuse.com in den USA. Ein Collector: http://collector:4318. Es kann sich in deinem eigenen Netzwerk befinden.",
+        "project": "Projekt-ID",
+        "projectHint": "In den Einstellungen des Projekts auf der allgemeinen Seite.",
+        "langfuse_key": "Geheimer Schlüssel",
+        "langfuse_keyHint": "Er beginnt mit sk-lf-. Wird erneut abgefragt, wenn sich die Adresse ändert.",
+        "header": "Name des Headers",
+        "headerHint": "Wo das Tool seinen Schlüssel erwartet. Leer: Authorization.",
+        "header_value": "Wert des Headers",
+        "header_valueHint": "Der Schlüssel, wie das Tool ihn verlangt, zum Beispiel Bearer gefolgt vom Schlüssel. Leer, wenn es nichts verlangt. Wird erneut abgefragt, wenn sich die Adresse ändert."
+      },
+      "sandbox_machines": {
+        "name": "Andere Maschinen",
+        "about": "Die Codes der anderen Maschinen, auf denen Programme und Browser laufen.",
+        "codes": "Codes",
+        "codesHint": "Der Code, den jede Maschine ausgedruckt hat, getrennt durch Leerzeichen. Sie werden verschlüsselt gespeichert."
       }
     },
     "amounts": {

@@ -274,6 +274,8 @@
     "title": "Sign in",
     "subtitle": "Welcome back.",
     "email": "Email",
+    "emailOrName": "Email or user name",
+    "directoryHelp": "Those of {name} work too.",
     "password": "Password",
     "submit": "Sign in",
     "secondFactorTitle": "Two-step sign-in",
@@ -291,6 +293,8 @@
     "continueWith": "Continue with {name}",
     "oidcNoAccount": "No account here is linked to that sign-in. If you already have an account, sign in with your password, then link it in My Bragnan, Security. Otherwise ask for an invitation or for access.",
     "oidcFailed": "Signing in with the provider did not work. Try again.",
+    "directoryRefused": "This name and this password do not go together.",
+    "directoryNoAccount": "{name} knows you, but no account here is linked to you. If you already have one, sign in with its password, then link {name} in My Bragnan, Security. Otherwise ask for an invitation or for access.",
     "or": "or",
     "withPasskey": "Sign in with a passkey",
     "passkeyRefused": "That passkey is not registered here, or it was removed."
@@ -1094,6 +1098,44 @@
         "decline": "Decline",
         "accepted": "Turned on: {feature}. The people who asked are told.",
         "declined": "Declined: {feature}. The people who asked are told."
+      },
+      "machines": {
+        "title": "Other machines",
+        "intro": "Programs, browsers and apps being made can run on other machines of yours, which spares this server. What goes between them is encrypted. Whoever runs one of those machines can see what runs there: add only machines you trust.",
+        "none": "No other machine: everything runs on this server.",
+        "thenHere": "A program goes to the first machine that has room. When none has, or answers, it runs on this server. Workshops always stay on this server.",
+        "onlyThere": "This server has no sandbox of its own: nothing runs when no machine answers. Workshops are on the main machine.",
+        "places": "{count, plural, =0 {no room now} one {room for # program} other {room for # programs}}",
+        "main": "Main",
+        "mainInfo": "This server has no sandbox of its own: this machine does everything, workshops included.",
+        "states": {
+          "ready": "Ready",
+          "off": "Stopped",
+          "unreachable": "Not answering",
+          "refused": "Code refused"
+        },
+        "about": {
+          "ready": "It answers, and takes programs.",
+          "off": "It answers, but its sandbox starts nothing. The log of the sandbox service, on that machine, says why.",
+          "unreachable": "It does not answer. Check that it is on, and that its firewall lets this server in. If it was set up again, remove it here and add it with its new code.",
+          "refused": "A new code was made on that machine, and this one no longer opens it. Remove the machine here, then add it with the new code."
+        },
+        "noBrowser": "The browser could not be downloaded there: pages open elsewhere.",
+        "add": "Add a machine",
+        "full": "{count, plural, one {# machine at most} other {# machines at most}}",
+        "steps": {
+          "machine": "Take a machine with Linux and Docker that this server can reach.",
+          "command": "On that machine, run the command of the guide. It installs the sandbox alone, then prints a code.",
+          "paste": "Paste that code here. Bragnan tries it before keeping it."
+        },
+        "code": "Code of the machine",
+        "codeHelp": "It starts with bgm_ and opens that machine: treat it as a password. It is kept encrypted, and is not shown again.",
+        "name": "Name",
+        "nameHelp": "Leave this empty to keep the name given on the machine.",
+        "remove": "Remove {name}",
+        "removeTitle": "Remove {name}?",
+        "removeAsk": "Bragnan stops sending programs there, and the browsers that are open there close. Nothing is uninstalled on that machine: the guide says how to do it.",
+        "removeConfirm": "Remove"
       }
     },
     "groups": {
@@ -1602,6 +1644,7 @@
       "unknown_format": "This file is not an export format Bragnan knows.",
       "encrypted_export": "This export is encrypted. Export again without a password (a plain JSON or CSV file).",
       "incorrect": "This password is incorrect.",
+      "no_account": "No account here is linked to this one.",
       "already_member": "This person is already a member.",
       "last_owner": "A shared space needs at least one owner.",
       "dev_vm_only": "Real models run only in the dev VM (make dev-vm).",
@@ -1829,7 +1872,11 @@
       "same_language": "Choose two different languages.",
       "no_talk_service": "No service of yours can talk in real time: add a key of OpenAI or Google Gemini in My Bragnan, Models.",
       "masks_personal_data": "Personal data is taken out of what this service receives, which cannot be done to a voice. Choose another one.",
-      "spent": "A spending limit is reached. Raise it in My Bragnan, Usage and budgets, or wait for the next period."
+      "spent": "A spending limit is reached. Raise it in My Bragnan, Usage and budgets, or wait for the next period.",
+      "not_a_machine": "This is not the code of a machine. Copy it whole, from bgm_ to its end.",
+      "machine_known": "This machine is already in the list.",
+      "machine_refused": "The machine does not take this code any more: a new one was made there. Paste that one.",
+      "machine_silent": "The machine does not answer at its address. Check that it is on, and that its firewall lets this server in."
     },
     "payload_too_large": "This is larger than allowed.",
     "demo": "Not part of the demo: on your own Bragnan, this works."
@@ -6159,6 +6206,7 @@
   "sso": {
     "title": "Sign in with {name}",
     "intro": "Link your {name} account to sign in without your password. Your password and two-step sign-in keep working.",
+    "directoryIntro": "Link your {name} account to sign in here with its name and password. Your Bragnan password and two-step sign-in keep working.",
     "linkedList": "Linked accounts",
     "noEmail": "Linked account",
     "linkedOn": "linked {date}",
@@ -6169,6 +6217,9 @@
     "password": "Your Bragnan password",
     "passwordHelp": "Then sign in at {name} to confirm it is you.",
     "proceed": "Continue to {name}",
+    "directoryLogin": "Your name at {name}",
+    "directoryPassword": "Your password at {name}",
+    "directoryRefused": "{name} does not accept this name with this password.",
     "linked": "Account linked. You can now sign in with it.",
     "taken": "That account is already linked to someone else here.",
     "failed": "Linking did not work. Try again."
@@ -6422,7 +6473,8 @@
         "unreachable": "The sandbox controller does not answer at its address. Code cannot run until it does.",
         "off": "No code sandbox is set up; the assistant cannot run code.",
         "browser": "The browser tools are on, but the sandbox controller has no browser: set BRAGNAN_SANDBOX_BROWSER_IMAGE on the sandbox service.",
-        "action": "Install the sandbox"
+        "action": "Install the sandbox",
+        "machines": "The sandbox of this server works, but these machines take no program: {machines}. What they did runs elsewhere meanwhile. Administration, Instance says what is wrong with each."
       },
       "single_sign_on": {
         "title": "Single sign-on",
@@ -6480,6 +6532,7 @@
           "kit": "Installing a science kit",
           "app_updates": "Asking the catalog for new versions of the apps and skills people use",
           "publications": "Asking the catalog whether the apps and skills sent to it were accepted",
+          "traces": "Sending traces to the tracking tool",
           "other": "Something else"
         }
       },
@@ -10692,6 +10745,45 @@
     "notYourRole": "You cannot change your own role.",
     "aboveYou": "This person may do more than you: someone with the same role or a higher one has to do it."
   },
+  "directory": {
+    "title": "Company directory",
+    "intro": "When your company already keeps its people somewhere (Microsoft Entra, Okta, Google Workspace, Keycloak, an LDAP directory…), it can decide here who has an account and which role.",
+    "groups": "Roles from groups",
+    "groupsIntro": "Someone in one of these groups gets its role at their next sign-in, or at once when the directory keeps the accounts. If they are in several, the first in the list counts. It replaces the role given in Accounts; someone in none of them keeps theirs, unless a group had given it. Owners are never changed.",
+    "noGroups": "No group gives a role yet: everyone new is a member.",
+    "add": "Add a group",
+    "edit": "Change a group",
+    "group": "Group",
+    "groupHelp": "As the directory writes it: a name, an identifier (Microsoft Entra), or a full LDAP address.",
+    "role": "Role it gives",
+    "save": "Save",
+    "gives": "People in {group} get the role {role}.",
+    "up": "Move {group} up",
+    "down": "Move {group} down",
+    "change": "Change {group}",
+    "remove": "Remove {group}",
+    "aboveYou": "{group} gives a role that allows more than yours: someone with that role has to change it.",
+    "accounts": "Accounts kept by the directory",
+    "accountsIntro": "With SCIM, the directory makes the accounts here and closes those of people who leave, even accounts that were here before: they are signed out everywhere, and nothing they keep is deleted. It never changes an address.",
+    "off": "This is off. Turn it on in Features, then make a key here.",
+    "offForYou": "This is off. Someone who may change Features can turn it on.",
+    "turnOn": "Open Features",
+    "address": "Address to give the directory",
+    "noKey": "No key yet: the directory cannot call.",
+    "madeBy": "made by {name} on {date}",
+    "lastUsed": "last used {date}",
+    "neverUsed": "never used",
+    "make": "Make a key",
+    "replace": "Replace the key",
+    "makeHelp": "The directory calls with this key. It opens only accounts and groups, and does no more than what you may do yourself.",
+    "replaceHelp": "The present key stops working at once: give the new one to the directory right after.",
+    "keyHelp": "Copy it now to the directory, as the token: it is not shown again.",
+    "done": "Done",
+    "revoke": "Take the key away",
+    "revokeConfirm": "The directory can no longer make or close accounts here. Those it made stay as they are.",
+    "revoked": "The key no longer works.",
+    "stopped": "This key no longer opens anything: {name}, who made it, may no longer manage accounts. Make another one."
+  },
   "audit": {
     "title": "Audit log",
     "intro": "Who did what and when on this instance, newest first. Details say how something was done, never what a person wrote or keeps.",
@@ -10878,7 +10970,11 @@
       "way_out_added": "Added a way out",
       "way_out_changed": "Changed a way out",
       "way_out_removed": "Removed a way out",
-      "app_connection_chosen": "Chose the connection an app goes through"
+      "app_connection_chosen": "Chose the connection an app goes through",
+      "admin_user_provisioned": "The company directory made an account",
+      "admin_group_roles_changed": "Changed the roles that groups give",
+      "admin_directory_key_created": "Made a key for the company directory",
+      "admin_directory_key_revoked": "Took away the key of the company directory"
     },
     "areas": {
       "admin": "administration",
@@ -10914,6 +11010,7 @@
     "other": "Another action",
     "titled": "{action}: {name}",
     "details": {
+      "directory": "Through the company directory",
       "revoked": "{count, plural, one {# session, token or link revoked} other {# sessions, tokens and links revoked}}",
       "version": "Version {version}",
       "role": "Role: {role}",
@@ -11088,11 +11185,20 @@
     "mainIntro": "The address of this Bragnan: sign-in, passkeys, links in emails and the addresses other services call all use it.",
     "mainInfo": "Every other verified domain sends visitors here, with the same page.",
     "mainBadge": "Main",
+    "wayIn": {
+      "tailscale": "Reached through Tailscale: only the devices signed in to your Tailscale open it.",
+      "tailscale_public": "Reached through Tailscale: anyone who has the address gets to the sign-in page.",
+      "cloudflare": "Reached through a tunnel of your Cloudflare account: anyone who has the address gets to the sign-in page. Cloudflare can see what goes through.",
+      "localTitle": "This address opens on the server only",
+      "local": "Your phone and your other computers cannot reach it. A server at home can be opened to them without opening a port in your router: the guide says how."
+    },
     "serving": {
       "caddy": "Caddy, in front of this server, gets a certificate for a verified domain at its first visit.",
       "platform": "Bragnan adds a verified domain to {platform} when you ask it to; {platform} then restarts Bragnan.",
       "platformManual": "Add a verified domain to Bragnan's web service in {platform} yourself (connect {platform} in Updates to let Bragnan do it, where it can).",
-      "manual": "Your own reverse proxy serves this server: once a domain is verified, add it there too."
+      "manual": "Your own reverse proxy serves this server: once a domain is verified, add it there too.",
+      "tailscale": "Tailscale gives the address by itself and serves no other domain. For a domain of yours, the server needs another way in.",
+      "cloudflare": "Your Cloudflare tunnel brings people here: once a domain is verified, add it to the routes of the tunnel too, to the service http://web:3000."
     },
     "status": {
       "pending": "Waiting for DNS",
@@ -11980,17 +12086,18 @@
       "unreachable": "The service did not answer, so nothing was saved. Try again in a moment.",
       "not_allowed": "This address cannot be reached from this server.",
       "managed": "This is set in the configuration of the server. Change it there.",
-      "by_host": "The service that hosts this Bragnan takes care of this setting."
+      "by_host": "The service that hosts this Bragnan takes care of this setting.",
+      "needs_encryption": "This directory is on the Internet, where others could read the passwords that go by: it has to be encrypted."
     },
     "services": {
       "title": "Connected services",
-      "intro": "Google, Microsoft and Dropbox let people connect their email, calendars and drives with a sign-in instead of a password. Each one asks you, once, to register this Bragnan as an app; everyone here can then use it. Search on the web and Scientific papers say where the assistant looks for sources.",
+      "intro": "Google, Microsoft and Dropbox let people connect their email, calendars and drives with a sign-in instead of a password. Each one asks you, once, to register this Bragnan as an app; everyone here can then use it. Search on the web and Scientific papers say where the assistant looks for sources. Traces go to a tool of yours, if you have one.",
       "callback": "Address to give them",
       "callbackInfo": "Where the service sends people back after they sign in. Paste it in the app’s settings as the redirect address (redirect URI), exactly as it is."
     },
     "signOn": {
       "title": "Single sign-on",
-      "intro": "People sign in to Bragnan with the account they already have at your identity provider (Keycloak, Authentik, Microsoft Entra, Google Workspace, or any OpenID Connect provider). Their password stays there."
+      "intro": "People sign in to Bragnan with the account they already have at your identity provider (Keycloak, Authentik, Microsoft Entra, Google Workspace, or any OpenID Connect or SAML provider), or with their password of an LDAP directory. Their password stays there."
     },
     "chatApps": {
       "title": "Chat apps and phones",
@@ -12082,10 +12189,64 @@
         "nameHint": "Shown as “Continue with …”.",
         "scopes": "Scopes",
         "scopesHint": "What Bragnan asks the provider for. It must include openid.",
+        "groups_claim": "Claim with the groups",
+        "groups_claimHint": "Where the provider writes the groups of a person, which can give a role in Administration, Members.",
         "link_by_email": "Recognize people by their email address",
         "link_by_emailHint": "The first time, someone whose verified address is the one of an account here signs in to that account. Turn it on only if your provider checks addresses: otherwise anyone could take over an account. When off, people link their account themselves in My Bragnan, Security.",
         "create_accounts": "Create accounts for new people",
         "create_accountsHint": "Anyone your provider lets in gets an account here at their first sign-in. Turn it on only for a provider that limits who may use this client."
+      },
+      "saml": {
+        "name": "SAML provider",
+        "about": "People then have “Continue with {provider}” on the sign-in page.",
+        "steps": [
+          "At your provider, make a SAML 2.0 application for Bragnan. If it can read a file or an address, give it the first address below: it holds everything.",
+          "Otherwise, copy both addresses. Have it sign its answers, and send the email address, the first name, the last name and, if you want roles from groups, the groups.",
+          "Copy the address of its metadata here, or paste the metadata itself. Bragnan checks it before saving."
+        ],
+        "callback": "Identifier (entity ID), also the address of the metadata of Bragnan",
+        "answers": "Where answers go (reply URL, ACS)",
+        "metadata_url": "Address of the provider’s metadata",
+        "metadata_urlHint": "Bragnan reads it again by itself, so a new certificate is followed.",
+        "metadata": "Or the metadata itself",
+        "metadataHint": "The XML of a provider that gives no address. It has to be pasted again when the certificate changes.",
+        "name_": "Name on the button",
+        "nameHint": "Shown as “Continue with …”.",
+        "link_by_email": "Recognize people by their email address",
+        "link_by_emailHint": "The first time, someone whose address is the one of an account here signs in to that account. Turn it on only if people cannot change their own address at your provider: otherwise anyone could take over an account. When off, people link their account themselves in My Bragnan, Security.",
+        "create_accounts": "Create accounts for new people",
+        "create_accountsHint": "Anyone your provider lets in gets an account here at their first sign-in. Turn it on only if the provider limits who may use this application."
+      },
+      "ldap": {
+        "name": "LDAP directory",
+        "about": "People sign in with their name and password of the company directory: Active Directory, OpenLDAP, FreeIPA… Bragnan asks the directory at each sign-in and never keeps that password.",
+        "steps": [
+          "Make an account in the directory that can only look people up, for Bragnan.",
+          "Give the address of the directory, where people are in it, and this account. Bragnan tries them before saving.",
+          "Then sign in with a name of the directory from another browser, before you tell everyone."
+        ],
+        "url": "Address of the directory",
+        "urlHint": "For example ldaps://directory.example.com, or ldap:// for one that encrypts after the connection (StartTLS).",
+        "encryption": "Encryption",
+        "encryption_tls": "Always encrypted",
+        "encryption_tlsHint": "With ldaps:// from the start, with ldap:// by StartTLS.",
+        "encryption_none": "Not encrypted",
+        "encryption_noneHint": "Passwords go by in clear: only for a directory on the same private network.",
+        "base_dn": "Where people are",
+        "base_dnHint": "For example ou=people,dc=example,dc=com. What is under it is searched too.",
+        "bind_dn": "Account that looks people up",
+        "bind_dnHint": "For example cn=bragnan,ou=services,dc=example,dc=com. Leave empty if the directory lets anyone search.",
+        "bind_password": "Its password",
+        "filter": "How somebody is found",
+        "filterHint": "Name what people type {login}. Keep the default unless your directory is arranged another way.",
+        "ca_certificate": "Certificate of your authority",
+        "ca_certificateHint": "In PEM, when the certificate of the directory comes from an authority of your company.",
+        "name_": "Name of the directory",
+        "nameHint": "Shown on the sign-in page, so that people know which password to type.",
+        "link_by_email": "Recognize people by their email address",
+        "link_by_emailHint": "The first time, someone whose address in the directory is the one of an account here signs in to that account. Turn it on only if people cannot change their own address in the directory: otherwise anyone could take over an account. When off, people link their account themselves in My Bragnan, Security.",
+        "create_accounts": "Create accounts for new people",
+        "create_accountsHint": "Anyone the search finds gets an account here at their first sign-in. To limit it to a group, say so in how somebody is found."
       },
       "telegram": {
         "name": "Telegram",
@@ -12834,6 +12995,12 @@
         "value_on": "On: each person can give a program an API token",
         "value_off": "Off: the address does not answer"
       },
+      "feature_scim": {
+        "name": "Accounts kept by a company directory",
+        "about": "Microsoft Entra, Okta or another directory that speaks SCIM makes the accounts here, closes those of people who leave, and says who is in which group. It calls with a key of its own, made in Administration, Members, which opens nothing else.",
+        "value_on": "On: a directory with the key keeps the accounts",
+        "value_off": "Off: the address does not answer"
+      },
       "feature_answer_links": {
         "name": "Sharing an answer by link",
         "about": "A button beside each answer makes a link that shows a copy of it, or of its whole conversation, to anyone who has the link, without an account. It needs a role that may share by link.",
@@ -13012,6 +13179,38 @@
         "about": "Before Bragnan uses a page, an email or a file from outside, the model says whether it gives orders to an assistant. It finds traps written in plain words. Each text costs one more short request, and the answer comes a little later.",
         "value_on": "On: each text from outside is read once more",
         "value_off": "Off: the other protections stay"
+      },
+      "traces": {
+        "name": "Traces for a tracking tool",
+        "about": "What each request did goes to a tool of yours that shows where time and money go: how long each step took, which tool and which model, tokens, cost and how it ended. Never a message, an answer, a title or an address, and nothing of private conversations.",
+        "steps": [
+          "Langfuse: in the settings of your project, copy its ID and make an API key. Langfuse needs the secret key alone, which starts with sk-lf-.",
+          "Another tool: look for its OpenTelemetry address (OTLP over HTTP). A collector of your own usually listens on port 4318 and asks for no key.",
+          "Requests that end from then on are sent within a minute. If the tool does not answer, Bragnan tries again less and less often, then stops: Health says so, with the reason."
+        ],
+        "service": "Tool",
+        "service_off": "None",
+        "service_offHint": "Nothing is sent.",
+        "service_langfuse": "Langfuse",
+        "service_langfuseHint": "Made to follow assistants: their models, their tools and what they cost. In the cloud or on a server of yours.",
+        "service_otlp": "Another tool, by OpenTelemetry",
+        "service_otlpHint": "The format most tracking tools read: Grafana, Jaeger, Datadog, Honeycomb, or a collector of your own.",
+        "url": "Address",
+        "urlHint": "Langfuse in the cloud: https://cloud.langfuse.com in Europe, https://us.cloud.langfuse.com in the United States. A collector: http://collector:4318. It may be on your own network.",
+        "project": "Project ID",
+        "projectHint": "In the settings of the project, on its general page.",
+        "langfuse_key": "Secret key",
+        "langfuse_keyHint": "It starts with sk-lf-. Asked again when the address changes.",
+        "header": "Name of the header",
+        "headerHint": "Where the tool expects its key. Empty: Authorization.",
+        "header_value": "Value of the header",
+        "header_valueHint": "The key, as the tool asks for it, for example Bearer followed by the key. Empty when it asks for nothing. Asked again when the address changes."
+      },
+      "sandbox_machines": {
+        "name": "Other machines",
+        "about": "The codes of the other machines where programs and browsers run.",
+        "codes": "Codes",
+        "codesHint": "The code each machine printed, separated by spaces. They are kept encrypted."
       }
     },
     "amounts": {

@@ -2,8 +2,17 @@ import type { InstanceSetting, InstanceSettingField } from "./api";
 
 /** The units each card shows; a unit the server knows and the app does not is left out. */
 export const OPTION_CARDS = {
-  services: ["google", "microsoft", "dropbox", "web_search", "papers", "together", "tuning_localai"],
-  signOn: ["oidc"],
+  services: [
+    "google",
+    "microsoft",
+    "dropbox",
+    "web_search",
+    "papers",
+    "together",
+    "tuning_localai",
+    "traces",
+  ],
+  signOn: ["oidc", "saml", "ldap"],
   chatApps: [
     "telegram",
     "whatsapp",
@@ -63,6 +72,7 @@ export const OPTION_CARDS = {
   features: [
     "feature_requests_together",
     "feature_openai_api",
+    "feature_scim",
     "feature_answer_links",
     "feature_public_apps",
     "feature_morning_brief",
@@ -92,11 +102,12 @@ export const OPTION_CARDS = {
     "feature_traps",
     "feature_trap_reader",
   ],
-  // Shown by SandboxLimits and SandboxBrowsers, with what the server recommends.
+  // Shown by SandboxLimits, SandboxBrowsers and SandboxMachines, with what the server recommends.
   sandbox: [
     "browser_engine",
     "helpers_browser",
     "own_browser",
+    "sandbox_machines",
     "browser_camouflage",
     "sandbox_programs",
     "sandbox_workshops",
@@ -143,7 +154,10 @@ export const SERVICES: Record<
   },
   dropbox: { console: "https://www.dropbox.com/developers/apps", guide: "docs/operations/drives#dropbox" },
   oidc: { guide: "docs/operations/single-sign-on" },
+  saml: { guide: "docs/operations/company-directory#saml" },
+  ldap: { guide: "docs/operations/company-directory#ldap" },
   own_browser: { guide: "docs/operations/sandbox#your-own-browser" },
+  sandbox_machines: { guide: "docs/operations/sandbox-machines" },
   telegram: {
     console: "https://t.me/BotFather",
     guide: "docs/operations/chat-apps#telegram",
@@ -203,6 +217,7 @@ export const SERVICES: Record<
     guide: "docs/operations/training#together-ai",
   },
   tuning_localai: { guide: "docs/operations/training#a-localai-of-yours" },
+  traces: { guide: "docs/operations/traces" },
 };
 
 /** A service is set up or not; anything else has a value. */

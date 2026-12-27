@@ -676,7 +676,8 @@ async fn code_sandbox(state: &AppState) -> Check {
     let initial = bragnan_agent::sandbox_features::Features::from_config(&state.cfg);
     let on = bragnan_agent::sandbox_features::for_instance(state.db.system(), initial).await;
     let browser_on = on.unwrap_or(initial).browser;
-    match client.health().await {
+    let (health, silent) = tokio::join!(client.health(), super::routes::sandbox_machines::silent(&client));
+    let mut found = match health {
         // It turned itself off: nothing starts in it, and it says why (ADR-0127).
         Ok(h) if h.off.is_some() || h.engine && h.starts == Some(false) => check(
             ID,
@@ -716,7 +717,15 @@ async fn code_sandbox(state: &AppState) -> Check {
             Status::Warning,
             json!({ "reachable": false }),
         ),
+    };
+    // The others and this server still do the work of a machine that takes none (ADR-0209).
+    if !silent.is_empty()
+        && let Some(facts) = found.facts.as_object_mut()
+    {
+        facts.insert("machines".into(), silent.join(", ").into());
+        found.status = Status::Warning;
     }
+    found
 }
 
 /// The instance's voice service (VO-001): reachable, with models installed, and the machine fit
@@ -792,15 +801,23 @@ async fn local_models(state: &AppState) -> Check {
 }
 
 fn single_sign_on(state: &AppState) -> Check {
-    match &state.cfg.oidc {
-        Some(o) => check(
-            "single_sign_on",
-            Category::Optional,
-            Status::Ok,
-            json!({ "name": o.name }),
-        ),
-        None => check("single_sign_on", Category::Optional, Status::Off, json!({})),
+    let names: Vec<&str> = [
+        state.cfg.oidc.as_ref().map(|o| o.name.as_str()),
+        state.cfg.saml.as_ref().map(|s| s.name.as_str()),
+        state.cfg.ldap.as_ref().map(|l| l.name.as_str()),
+    ]
+    .into_iter()
+    .flatten()
+    .collect();
+    if names.is_empty() {
+        return check("single_sign_on", Category::Optional, Status::Off, json!({}));
     }
+    check(
+        "single_sign_on",
+        Category::Optional,
+        Status::Ok,
+        json!({ "name": names.join(", ") }),
+    )
 }
 
 /// Whether a newer release is offered (H-003); off until update checks are set up.

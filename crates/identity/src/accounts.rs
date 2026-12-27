@@ -39,8 +39,15 @@ pub async fn list(tx: &mut Tx) -> Result<Vec<Account>, Error> {
 }
 
 /// Deactivates an account (sign-in refused, sessions, API tokens and share links revoked, data
-/// kept) or reactivates it. Returns the account as it is now.
-pub async fn set_active(tx: &mut Tx, scope: Scope, user: Uuid, active: bool) -> Result<Account, Error> {
+/// kept) or reactivates it. Returns the account as it is now. `via` says in the audit log what did it for the person whose
+/// scope this is: a company directory.
+pub async fn set_active(
+    tx: &mut Tx,
+    scope: Scope,
+    user: Uuid,
+    active: bool,
+    via: Option<&'static str>,
+) -> Result<Account, Error> {
     let revoked: i32 = sqlx::query_scalar("SELECT admin_set_user_active($1, $2)")
         .bind(user)
         .bind(active)
@@ -55,7 +62,10 @@ pub async fn set_active(tx: &mut Tx, scope: Scope, user: Uuid, active: bool) -> 
             actor_id: Some(scope.user_id),
             target_type: Some("user"),
             target_id: Some(user.to_string()),
-            metadata: serde_json::json!({ "revoked": revoked }),
+            metadata: match via {
+                Some(via) => serde_json::json!({ "revoked": revoked, "via": via }),
+                None => serde_json::json!({ "revoked": revoked }),
+            },
             ..AuditEntry::new(
                 if active {
                     "admin.user.reactivated"

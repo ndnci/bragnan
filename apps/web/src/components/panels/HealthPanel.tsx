@@ -95,7 +95,7 @@ type LimitMet = {
   since: number;
 };
 
-const GIVEN_UP = ["mail", "embed", "python_runtime", "kit", "publications", "app_updates"] as const;
+const GIVEN_UP = ["mail", "embed", "python_runtime", "kit", "publications", "app_updates", "traces"] as const;
 
 /** Which explanation to show: the status, or a finer case the facts reveal. */
 function variant(c: HealthCheck): string {
@@ -121,6 +121,9 @@ function variant(c: HealthCheck): string {
     return (f.off as SandboxOff | null)?.trouble ?? "stuck";
   if (c.id === "host" && c.status === "warning") return String(f.cause);
   if (c.id === "code_sandbox" && c.status === "warning" && f.browser_missing) return "browser";
+  // This server's own sandbox is well: it is only about the others (ADR-0209).
+  if (c.id === "code_sandbox" && c.status === "warning" && f.machines && f.isolation === "gvisor")
+    return "machines";
   if (c.id === "code_sandbox" && c.status === "warning")
     return f.isolation ? "container" : f.reachable ? "engine" : "unreachable";
   if (c.id === "vault_keys" && c.status === "warning" && f.rotating) return "rotating";
