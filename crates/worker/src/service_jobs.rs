@@ -25,6 +25,7 @@ impl Events {
                 // Only services with an address are followed.
                 sandbox: None,
                 no_screens: true,
+                agents: false,
             },
         }
     }

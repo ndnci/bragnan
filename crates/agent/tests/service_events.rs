@@ -36,6 +36,7 @@ async fn connected(db: &Db, scope: Scope, fake: &FakeServer) -> (Uuid, McpAccess
         name: "Tables",
         url: &fake.url,
         token: Some(TOKEN),
+        agent: false,
     };
     let mut tx = db.scoped(scope).await.unwrap();
     let server = servers::create(&mut tx, &env(), scope, new, &info, &tools)

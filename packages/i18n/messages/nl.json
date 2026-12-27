@@ -1876,7 +1876,17 @@
       "not_a_machine": "Dit is niet de code van een machine. Kopieer hem volledig, van bgm_ tot het einde.",
       "machine_known": "Deze machine staat al in de lijst.",
       "machine_refused": "De machine accepteert deze code niet meer: er is een nieuwe gemaakt. Plak die.",
-      "machine_silent": "De machine antwoordt niet op zijn adres. Controleer of hij aan staat en of zijn firewall deze server toelaat."
+      "machine_silent": "De machine antwoordt niet op zijn adres. Controleer of hij aan staat en of zijn firewall deze server toelaat.",
+      "hidden_text": "Het bevat tekens die niemand kan zien, wat bestellingen kan verbergen. Vraag om een schone.",
+      "not_a_pack": "Dit bestand is geen pack van Bragnan.",
+      "newer_format": "Dit bestand is gemaakt voor een nieuwere versie van Bragnan. Werk Bragnan eerst bij.",
+      "empty_pack": "Er zit niets in dit pack.",
+      "not_shareable": "Iets erin is van slechts één persoon: een programma, een datum, een lijst of een eigen adres.",
+      "does_not_start": "Dit programma start niet: zoek een fout erin, of druk op Probeer om te zien wat het zegt.",
+      "no_function": "Dit programma heeft een functie nodig met de naam before of after.",
+      "not_agent": "Er is geen agent gevonden op dit adres.",
+      "agent_version": "Deze agent spreekt versie 1 van A2A niet op een manier die Bragnan begrijpt.",
+      "elsewhere": "Deze agent antwoordt op een andere site dan die je hebt opgegeven."
     },
     "payload_too_large": "Dit is groter dan toegestaan.",
     "demo": "Geen onderdeel van de demo: op je eigen Bragnan werkt dit."
@@ -1932,7 +1942,9 @@
         "card": "Het zou het nummer van een betaalkaart versturen.",
         "trap": "Dit verzoek las een tekst die bedoeld was om Bragnan te sturen. Tot het eindigt, wacht alles wat vertrekt op jou. Kijk goed naar wat er wordt verstuurd en naar wie.",
         "secondOpinion": "Een tweede blik vond dat dit misschien niet is wat je vroeg: {why}",
-        "noOpinion": "Bragnan kon niet controleren of dit is wat je vroeg, dus vraagt het aan jou."
+        "noOpinion": "Bragnan kon niet controleren of dit is wat je vroeg, dus vraagt het aan jou.",
+        "ownCheck": "Een controle die jij of je beheerder heeft geschreven vraagt je: {why}",
+        "ownCheckFailed": "De controle “{why}” werkte niet, dus Bragnan vraagt het je."
       },
       "approve": "Toestaan",
       "deny": "Weigeren",
@@ -2035,7 +2047,16 @@
         "phone_who": "Wie neemt op",
         "phone_goal": "Doel van het gesprek",
         "phone_may_tell": "Wat er over jou verteld mag worden",
-        "phone_language": "Taal van het gesprek"
+        "phone_language": "Taal van het gesprek",
+        "pack": "Pack",
+        "pack_skills": "Ingeschakelde vaardigheden",
+        "pack_automations": "Toegevoegde, gepauzeerde automatiseringen",
+        "pack_automations_on": "Automatiseringen die meteen beginnen",
+        "pack_connections": "Verbindingen die wachten op jouw sleutel",
+        "pack_instructions": "Instructies bewaard in jouw geheugen",
+        "coding_agent": "Codeeragent",
+        "works_in": "Werkt in",
+        "task": "Werk"
       },
       "oneByOne": "Beantwoord één voor één",
       "together": "Beantwoord allemaal tegelijk ({count})",
@@ -3235,6 +3256,87 @@
     "hint_free": "Alleen waar een beheerder Bragnan laat handelen zonder het jou te vragen.",
     "hint_always": "Ook voor de acties die je voorgoed hebt toegestaan. Elke blik is één kort verzoek meer en telt mee in jouw budget.",
     "hint_never": "Wat is toegestaan, wordt meteen uitgevoerd."
+  },
+  "ownChecks": {
+    "title": "Je eigen controles",
+    "sharedTitle": "Controles voor iedereen",
+    "intro": "Een controle is een paar regels JavaScript die vlak voor een actie van Bragnan of vlak erna worden uitgevoerd. Het kan Bragnan je laten vragen, de actie weigeren of wijzigen wat het heeft teruggebracht. Het kan Bragnan alleen tegenhouden: je andere regels blijven van toepassing. Het heeft geen toegang tot internet of tot je bestanden.",
+    "sharedIntro": "Deze worden uitgevoerd in de verzoeken van elke persoon hier, vóór hun eigen. Mensen zien hun namen en de acties waar ze naar kijken, niet het programma.",
+    "add": "Een controle toevoegen",
+    "start": "Start vanaf een kant-en-klare controle",
+    "blank": "Een leeg programma",
+    "ask": "Vraag Bragnan om er een te schrijven",
+    "askRequest": "Schrijf een controle voor mij (Mijn Bragnan, Machtigingen, Je eigen controles). Wat ik wil: ",
+    "everyAction": "Elke actie",
+    "runs": {
+      "before": "Vóór de actie",
+      "after": "Na de actie",
+      "both": "Vóór en na de actie"
+    },
+    "state": {
+      "on": "Aan",
+      "off": "Uit",
+      "problem": "Werkt niet"
+    },
+    "problem": {
+      "time": "De laatste keer duurde deze controle te lang",
+      "memory": "De laatste keer gebruikte deze controle te veel geheugen",
+      "error": "De laatste keer stopte deze controle op een fout",
+      "then": "Zolang het niet werkt, wacht de actie op een antwoord en wordt een resultaat dat het had moeten lezen niet aan Bragnan gegeven. Corrigeer het programma of schakel de controle uit."
+    },
+    "use": "Deze controle gebruiken",
+    "useOf": "Gebruik de controle “{name}”",
+    "editOf": "Wijzig de controle “{name}”",
+    "removeOf": "Verwijder de controle “{name}”",
+    "removeSure": "Bragnan gaat verder zonder. Het programma wordt niet bewaard.",
+    "given": "Controles voor iedereen hier",
+    "givenIntro": "Een beheerder heeft ze geschreven. Ze worden ook uitgevoerd in je verzoeken.",
+    "from": "Start vanaf",
+    "name": "Naam",
+    "nameHint": "Je leest het wanneer de controle vraagt of weigert.",
+    "tools": "Acties waar het naar kijkt",
+    "toolsHint": "Kies geen om naar elke actie te kijken.",
+    "program": "Programma",
+    "programHint": "before(action) geeft ask(“why”), refuse(“why”) of niets terug. after(action, result) geeft de nieuwe tekst of niets terug.",
+    "trial": {
+      "title": "Probeer het",
+      "about": "Het programma wordt uitgevoerd op een actie die alleen wordt verbeeld: er wordt niets gedaan.",
+      "tool": "Actie",
+      "args": "Wat Bragnan eraan zou geven",
+      "argsHint": "Als JSON, tussen accolades.",
+      "argsWrong": "Dit is geen JSON tussen accolades.",
+      "result": "Wat de actie zou terugbrengen",
+      "run": "Probeer",
+      "pass": "De actie zou doorgaan",
+      "ask": "Je zou worden gevraagd",
+      "refuse": "De actie zou worden geweigerd",
+      "fails": "Het programma werkt niet",
+      "changed": "Wat Bragnan zou krijgen",
+      "empty": "Niets",
+      "logs": "Wat het programma schreef"
+    },
+    "examples": {
+      "ours": {
+        "name": "Alleen onze adressen",
+        "about": "Weigert een e-mail naar een adres buiten de door jou opgegeven domeinen."
+      },
+      "night": {
+        "name": "Niet 's nachts",
+        "about": "Vraagt je voordat er iets vertrekt tussen 22:00 en 07:00. Je kiest de uren."
+      },
+      "alone": {
+        "name": "Niets alleen gedaan",
+        "about": "Vraagt je voordat er een wijziging plaatsvindt die niemand zojuist heeft aangevraagd, zoals een van een automatisering."
+      },
+      "words": {
+        "name": "Woorden die hier blijven",
+        "about": "Weigert wat een van de door jou opgegeven woorden zou verzenden, zoals de naam van een project."
+      },
+      "numbers": {
+        "name": "Lange nummers verborgen",
+        "about": "Haalt kaart- en rekeningnummers uit de e-mails en bestanden voordat Bragnan ze leest."
+      }
+    }
   },
   "hidePersonal": {
     "title": "Jouw persoonlijke gegevens",
@@ -6027,7 +6129,8 @@
       "tabs": "Bekijk de open tabbladen",
       "open": "Open een pagina",
       "page": "Lees een pagina",
-      "use": "Handel in een pagina"
+      "use": "Handel in een pagina",
+      "code": "Werk geven aan een codeeragent"
     },
     "acts": {
       "press": "Op “{name}” drukken",
@@ -6093,7 +6196,11 @@
       "never": "vraagt niet om te lezen; handelen vraagt altijd"
     },
     "browser": "Browser",
-    "browserOff": "Een beheerder kan dit inschakelen in Beheer, Functies."
+    "browserOff": "Een beheerder kan dit inschakelen in Beheer, Functies.",
+    "allowsAgents": "{count, plural, one {# codeeragent} other {# codeeragenten}}",
+    "codingAgent": "Werk geven aan {name}",
+    "commandsAsked": "er wordt voor elke opdracht om toestemming gevraagd",
+    "commandsAlone": "het start zelfstandig opdrachten"
   },
   "people": {
     "forMe": "Uitnodigingen voor jou",
@@ -7197,6 +7304,7 @@
       "label": "Welke vaardigheden tonen",
       "mine": "Mijn vaardigheden",
       "learned": "Geleerd",
+      "packs": "Packs",
       "catalog": "Catalogus"
     },
     "search": "Zoek je vaardigheden",
@@ -7718,6 +7826,146 @@
         "hint_propose": "Bragnan stelt voor wat het heeft geleerd, en er verandert niets totdat je het goedkeurt.",
         "value_off": "Niet leren",
         "hint_off": "Bragnan bewaart niets zelf. Je kunt het nog steeds vragen om een vaardigheid te schrijven."
+      }
+    },
+    "show": {
+      "open": "Laten zien hoe ik het doe",
+      "title": "Laten zien hoe ik het doe",
+      "noScreen": "Deze browser kan geen scherm delen. Gebruik een browser op een computer.",
+      "intro": "Voer het werk een keer uit terwijl Bragnan toekijkt. Kies een venster, doe het zoals gewoonlijk en vertel wat je doet. Je houdt dan de gewenste afbeeldingen en Bragnan schrijft er een vaardigheid uit, ter goedkeuring. Het duurt maximaal {$demonstrationMinutes} minuten.",
+      "what": "Wat ga je laten zien?",
+      "whatExample": "Bereid de maandelijkse factuur voor",
+      "voice": "Schrijf op wat ik zeg",
+      "voiceHint": "Je stem wordt gaandeweg omgezet in tekst, met de stem die is gekozen in Mijn Bragnan, Spraak.",
+      "noVoice": "De eigen stem van de browser luistert niet terwijl je in een ander venster werkt. Kies de stem van deze server of een provider in Mijn Bragnan, Spraak. Je kunt je uitleg ook aan het einde typen.",
+      "careful": "Alles wat het venster toont, kan in een afbeelding terechtkomen. Deel één venster in plaats van het hele scherm en open geen wachtwoord, bankpagina of privébericht.",
+      "needsSight": "Bragnan heeft een model nodig dat afbeeldingen ziet om ervan te leren. Niets verlaat deze pagina voordat je je bericht verzendt, behalve je stem als je die hebt laten opschrijven.",
+      "start": "Een venster kiezen",
+      "failed": "Het scherm kon niet worden gedeeld. Probeer het opnieuw of kies een ander venster.",
+      "kept": "{count, plural, =0 {Nog geen afbeelding} one {# afbeelding bewaard} other {# afbeeldingen bewaard}}",
+      "goOnSpeaking": "Voer je werk uit in het andere venster en vertel wat je doet, waarom en wat er elke keer verandert. Kom hier terug als het klaar is.",
+      "goOn": "Voer je werk uit in het andere venster. Kom hier terug als het klaar is: je kunt dan schrijven wat de afbeeldingen niet laten zien.",
+      "stop": "Het is klaar",
+      "writing": "Je laatste woorden worden opgeschreven…",
+      "review": "Verwijder de afbeeldingen die je niet wilt geven. Ze staan hier in hun volgorde, hoogstens {$demonstrationPictures}: die welke de hele tijd het best dekken.",
+      "nothing": "Er is geen afbeelding meer. Laat het opnieuw zien.",
+      "pictures": "Afbeeldingen van de demonstratie",
+      "picture": "Het scherm om {when}",
+      "remove": "Verwijder de afbeelding om {when}",
+      "lost": "{count, plural, one {Een moment van wat je zei kon niet worden opgeschreven. Vul de tekst hieronder aan.} other {# momenten van wat je zei konden niet worden opgeschreven. Vul de tekst hieronder aan.}}",
+      "said": "Wat je zei",
+      "saidHint": "Corrigeer het of schrijf wat de afbeeldingen niet laten zien.",
+      "varies": "Wat er elke keer verandert",
+      "variesHint": "Bijvoorbeeld de klant, de maand of het bedrag. Bragnan zal er elke keer naar vragen.",
+      "next": "Je bericht wordt voorbereid met de afbeeldingen en je verzendt het wanneer je klaar bent.",
+      "again": "Laat het opnieuw zien",
+      "hand": "Bericht voorbereiden",
+      "noPictures": "De afbeeldingen konden niet worden voorbereid. Probeer het opnieuw.",
+      "fileName": "demonstratie-{n}",
+      "request": {
+        "begin": "Leer hoe ik dit doe: “{title}”. {count, plural, one {De bijgevoegde afbeelding toont mijn scherm terwijl ik het deed.} other {De # bijgevoegde afbeeldingen tonen mijn scherm terwijl ik het deed: ze zijn genummerd in volgorde, met de tijd van elk.}}",
+        "said": "Wat ik ondertussen zei, met de tijd:",
+        "varies": "Wat er elke keer verandert: {what}",
+        "end": "Vertel me in een paar stappen wat je hebt begrepen en vraag me wat niet duidelijk is voordat je verder gaat. Maak er dan een vaardigheid van: wanneer het te gebruiken, wat je me eerst moet vragen, de stappen in algemene woorden zonder wat alleen deze keer waar was, welke je zelf kunt doen en welke van mij zijn."
+      }
+    }
+  },
+  "packs": {
+    "title": "Packs",
+    "intro": "Vaardigheden, automatiseringen, verbindingen en instructies die bij elkaar horen. Je ziet alles wat een pack bevat voordat je het toevoegt, je neemt eruit wat je wilt, en je kunt het allemaal weer verwijderen.",
+    "empty": "Geen pack hier.",
+    "off": "Packs zijn uitgeschakeld op deze instantie. Wat is toegevoegd blijft behouden.",
+    "offForYou": "Packs zijn uitgeschakeld op deze instantie. Een beheerder kan ze inschakelen.",
+    "offShort": "Packs zijn uitgeschakeld op deze instantie",
+    "turnOn": "Schakel ze in",
+    "fromFile": "Toevoegen uit een bestand",
+    "back": "Alle packs",
+    "added": "Toegevoegd",
+    "addedInfo": "Je hebt dit pack, of een deel ervan, toegevoegd.",
+    "count": {
+      "skill": "{count, plural, one {# vaardigheid} other {# vaardigheden}}",
+      "automation": "{count, plural, one {# automatisering} other {# automatiseringen}}",
+      "connection": "{count, plural, one {# verbinding} other {# verbindingen}}",
+      "instruction": "{count, plural, one {# instructie} other {# instructies}}"
+    },
+    "madeBy": "Gemaakt door {author}, versie {version}",
+    "madeByNobody": "Versie {version}. Het bestand vermeldt niet wie het heeft gemaakt.",
+    "strangerTitle": "Iemand anders heeft dit geschreven",
+    "stranger": "Lees wat het bevat en neem alleen wat je begrijpt. De vaardigheden wachten op jouw goedkeuring en de automatiseringen worden gepauzeerd toegevoegd. Een instructie telt zodra deze is toegevoegd.",
+    "nextTitle": "Het is hier",
+    "next": "Vertel Bragnan iets over jezelf, zodat wat je hebt toegevoegd nuttig voor je is.",
+    "nextAsk": "Laat Bragnan het mij vragen",
+    "firstMessage": "Ik heb zojuist het pack “{name}” toegevoegd. Vraag me de paar dingen die je moet weten om het nuttig voor mij te maken.",
+    "what": "Wat toe te voegen",
+    "kinds": {
+      "skill": {
+        "title": "Vaardigheden",
+        "intro": "Manieren om dingen te doen die Bragnan volgt wanneer ze passen bij wat je vraagt.",
+        "introFile": "Manieren om dingen te doen die Bragnan volgt. Elke vaardigheid wacht in Vaardigheden tot je deze goedkeurt."
+      },
+      "automation": {
+        "title": "Automatiseringen",
+        "intro": "Wat Bragnan zelfstandig doet, op zijn tijd. Elke uitvoering kost als een verzoek.",
+        "introFile": "Wat Bragnan zelfstandig doet, op zijn tijd. Ze worden gepauzeerd toegevoegd en elke uitvoering kost als een verzoek."
+      },
+      "connection": {
+        "title": "Verbindingen",
+        "intro": "Diensten die het kan gebruiken. Er is niets verbonden tot je jouw eigen sleutel geeft.",
+        "introFile": "Diensten die het kan gebruiken. Het pack bevat geen sleutel: er is niets verbonden tot je de jouwe geeft."
+      },
+      "instruction": {
+        "title": "Instructies",
+        "intro": "Wat Bragnan in gedachten houdt in elk gesprek. Je vindt ze in jouw geheugen.",
+        "introFile": "Wat Bragnan in gedachten zal houden in elk gesprek. Neem alleen die je zelf zou hebben geschreven."
+      }
+    },
+    "start": "Begin de automatiseringen meteen",
+    "startHint": "Anders worden ze gepauzeerd toegevoegd en start je ze elk in Automatiseringen.",
+    "states": {
+      "brought": "Toegevoegd",
+      "broughtInfo": "Dit pakket heeft het gebracht.",
+      "there": "Je hebt het",
+      "thereInfo": "Je hebt deze al: er verandert niets.",
+      "role": "Niet toegestaan",
+      "roleInfo": "Je rol staat het niet toe. Vraag een beheerder.",
+      "unknown": "Niet beschikbaar",
+      "unknownInfo": "Deze versie van Bragnan heeft het niet."
+    },
+    "byHand": "Bragnan vraagt eerst aan deze server wat het kan, daarna accepteer je het.",
+    "connect": "Verbind het",
+    "wholeSkill": "Lees alles",
+    "files": "Met deze bestanden: {files}",
+    "add": "{count, plural, =0 {Toevoegen} one {Voeg # ding toe} other {Voeg # dingen toe}}",
+    "chooseFirst": "Kies eerst iets",
+    "isAdded": "{name} is toegevoegd.",
+    "remove": "Haal het weg",
+    "removeConfirm": "Weghalen wat “{name}” heeft gebracht? Wat je sindsdien hebt gewijzigd, of een sleutel aan hebt gegeven, blijft. De vaardigheden die bij Bragnan horen, blijven ook.",
+    "removed": "Het is weggehaald.",
+    "removedKept": "{count, plural, =0 {Er is niets weggehaald.} one {Er is # ding weggehaald.} other {Er zijn # dingen weggehaald.}} Nu van jou, en nog aanwezig: {kept}.",
+    "make": {
+      "open": "Maak een pakket",
+      "title": "Pakket maken",
+      "intro": "Kies wat bij elkaar hoort uit wat je hebt. Je krijgt een bestand, en wie je het geeft, voegt het toe aan hun Bragnan.",
+      "name": "Naam",
+      "about": "Waar het voor is",
+      "aboutHint": "Een of twee zinnen, voor degene die het ontvangt.",
+      "author": "Gemaakt door",
+      "authorHint": "Alleen als je wilt dat het bekend is.",
+      "items": "Wat het bevat",
+      "itemsHint": "Geen sleutel en geen wachtwoord gaat ooit in een pakket.",
+      "itemsPick": "Kies",
+      "nothing": "Niets komt overeen.",
+      "readFirst": "Het bestand bevat wat je hebt geschreven, woord voor woord: verzoeken, stappen, instructies. Lees het voordat je het aan iemand geeft.",
+      "save": "Bestand opslaan",
+      "made": "Je pakket is opgeslagen.",
+      "refused": {
+        "secret": "Kan niet in een pakket: het bevat wat lijkt op een wachtwoord of een sleutel.",
+        "program": "Kan niet in een pakket: het voert een programma uit dat voor jou is goedgekeurd.",
+        "once": "Kan niet in een pakket: het gebeurt maar één keer.",
+        "webhook": "Kan niet in een pakket: een geheim adres start het.",
+        "tied": "Kan niet in een pakket: het is gekoppeld aan een lijst, een label of een dienst van jou.",
+        "address": "Kan niet in een pakket: het adres is van jouzelf.",
+        "long": "Kan niet in een pakket: het is te lang voor een instructie."
       }
     }
   },
@@ -8887,7 +9135,10 @@
       "not_oauth": "Deze server vraagt om toegang maar biedt geen aanmelding die Bragnan kan gebruiken. Voer in plaats daarvan een toegangstoken in.",
       "no_pkce": "De aanmelding van deze server is niet veilig genoeg (geen PKCE).",
       "no_registration": "Deze server staat Bragnan niet toe zich te registreren voor aanmelding. Voer in plaats daarvan een toegangstoken in.",
-      "invalid_response": "De aanmelding van de server reageerde op een onverwachte manier."
+      "invalid_response": "De aanmelding van de server reageerde op een onverwachte manier.",
+      "not_agent": "Er is geen agent gevonden op dit adres.",
+      "agent_version": "Deze agent spreekt versie 1 van A2A niet op een manier die Bragnan begrijpt.",
+      "elsewhere": "Deze agent antwoordt op een andere site dan die je hebt opgegeven, dus je token is niet verzonden. Schrijf het adres van die site."
     },
     "endpoint": {
       "title": "Bragnan gebruiken vanuit andere apps",
@@ -8960,6 +9211,28 @@
       "open": "Openen",
       "outside": "Je assistent heeft zojuist iets van buitenaf gelezen, zoals een webpagina. Zorg ervoor dat dit het eigen adres van de service is voordat je het verbindt.",
       "token": "Toegangstoken van {name}"
+    },
+    "agent": {
+      "kind": "Agent",
+      "info": "Een agent buiten Bragnan, die A2A spreekt. Je assistent stelt er vragen en leest de antwoorden, maar hij ziet je gesprekken niet.",
+      "url": "Adres van de agent",
+      "urlHint": "De site van de agent, of het adres van zijn kaart, bijvoorbeeld https://example.org/.well-known/agent-card.json.",
+      "tokenHint": "Als de agent erom vraagt. Het wordt versleuteld opgeslagen, nooit meer getoond en alleen naar de site gestuurd die je hierboven hebt geschreven.",
+      "risks": "Wat je assistent naar deze agent stuurt, verlaat Bragnan, dus hij vraagt je eerst. Voeg alleen een agent toe die je vertrouwt.",
+      "sends": "Verzendt een bericht",
+      "sendsInfo": "Wat hij verzendt, verlaat Bragnan, dus hij vraagt je eerst.",
+      "answersAt": "Antwoordt op {address}",
+      "tools": {
+        "ask": "Vraag de agent",
+        "follow": "Volg een taak",
+        "followAbout": "Kijkt naar een taak waar deze agent nog aan werkt, en wacht op het einde ervan."
+      },
+      "errors": {
+        "unreachable": "De agent kon niet worden bereikt.",
+        "unauthorized": "De agent weigerde het token, of vraagt erom.",
+        "timeout": "De agent deed te lang over het antwoorden.",
+        "refused": "De agent meldde een fout."
+      }
     }
   },
   "oauth": {
@@ -10974,7 +11247,12 @@
       "admin_user_provisioned": "De bedrijfsdirectory heeft een account aangemaakt",
       "admin_group_roles_changed": "De rollen die groepen geven gewijzigd",
       "admin_directory_key_created": "Een sleutel voor de bedrijfsdirectory aangemaakt",
-      "admin_directory_key_revoked": "De sleutel van de bedrijfsdirectory ingetrokken"
+      "admin_directory_key_revoked": "De sleutel van de bedrijfsdirectory ingetrokken",
+      "pack_added": "Een pakket toegevoegd",
+      "pack_removed": "Een pakket weggehaald",
+      "own_check_added": "Een eigen controle toegevoegd",
+      "own_check_changed": "Een eigen controle gewijzigd",
+      "own_check_removed": "Een eigen controle verwijderd"
     },
     "areas": {
       "admin": "administratie",
@@ -11723,7 +12001,10 @@
       "find_contact": "Een contact vinden",
       "set_goal": "Bij een doel blijven",
       "list_goals": "Doelen weergeven",
-      "change_goal": "Een doel wijzigen"
+      "change_goal": "Een doel wijzigen",
+      "list_packs": "Pakketten weergeven",
+      "add_pack": "Een pakket toevoegen",
+      "computer_code": "Werk geven aan een codeeragent op mijn computer"
     },
     "about": {
       "addresses_create": "Maakt een alias of een tijdelijk adres dat bij jou bezorgt.",
@@ -11882,7 +12163,10 @@
       "find_contact": "Vindt een adres, een nummer of een verjaardag in de adresboeken die je hebt verbonden.",
       "set_goal": "Blijft bij iets dat je wilt bereiken, beurt na beurt, zonder dat je erom hoeft te vragen.",
       "list_goals": "Toont de doelen die Bragnan voor je bijhoudt, en hoe ver elk ervan is.",
-      "change_goal": "Zet een doel in de wacht, gaat ermee verder, geeft het op of wijzigt het aantal beurten dat het mag duren."
+      "change_goal": "Zet een doel in de wacht, gaat ermee verder, geeft het op of wijzigt het aantal beurten dat het mag duren.",
+      "list_packs": "Geeft de pakketten weer die bij Bragnan horen, en wat elk bevat.",
+      "add_pack": "Voegt vaardigheden, automatiseringen en instructies die bij elkaar horen, in één keer toe.",
+      "computer_code": "Laat een codeeragent die je op je computer hebt geïnstalleerd aan een project werken."
     },
     "details": {
       "addresses_create": "Maakt een adres op het domein van deze server dat doorstuurt naar je hoofdadres: een alias met de gewenste naam, of een tijdelijk adres met een willekeurige naam, bijvoorbeeld voor een aanmelding. Een tijdelijk adres stopt met ontvangen na de opgegeven tijd, van een uur tot {$addressDays} dagen. Je keurt elk adres goed voordat het bestaat.",
@@ -12041,7 +12325,10 @@
       "find_contact": "Doorzoekt de adresboeken die je hebt verbonden in Mijn Bragnan, Contacten, op naam, organisatie, adres of nummer: e-mailadressen, telefoonnummers, organisatie, verjaardag, postadres. Het leest alleen: er wordt niets gewijzigd en er wordt niets naar iemand verzonden. Wat het vindt, wordt gegeven aan het model dat je antwoordt.",
       "set_goal": "Bragnan houdt je doel bij en gaat zelfstandig verder in het gesprek, de ene beurt na de andere. Na elke beurt geeft een korte controle aan of het doel is bereikt. Het stopt wanneer dat het geval is, wanneer alleen jij kunt helpen, wanneer een beurt mislukt, of wanneer het aantal beurten is opgebruikt ({$goalTurns} standaard, maximaal {$goalTurnsMost}). Elke beurt kost evenveel als een verzoek en telt mee in je budget. Er wordt om toestemming gevraagd voordat het begint, tenzij je anders hebt besloten, en alles wat jouw goedkeuring vereist, wordt nog steeds in elke beurt aan je gevraagd. Er kunnen tegelijkertijd {$goalsOpen} doelen lopen.",
       "list_goals": "Leest je doelen uit, met hoeveel beurten elk doel heeft gebruikt en wat de laatste controle aangaf. Het verandert niets.",
-      "change_goal": "Alleen wanneer je erom vraagt. Pauzeren laat de lopende beurt afmaken. Doorgaan geeft {$goalTurns} extra beurten wanneer deze op waren. Een doel opgeven stopt wat het doet, en wat er is gedaan blijft in het gesprek staan. Geen enkel doel van iemand anders kan worden ingezien of gewijzigd."
+      "change_goal": "Alleen wanneer je erom vraagt. Pauzeren laat de lopende beurt afmaken. Doorgaan geeft {$goalTurns} extra beurten wanneer deze op waren. Een doel opgeven stopt wat het doet, en wat er is gedaan blijft in het gesprek staan. Geen enkel doel van iemand anders kan worden ingezien of gewijzigd.",
+      "list_packs": "Bragnan ziet de pakketten die erbij horen, wat elk bevat en wat je er al van hebt. Het leest geen pakketten die je uit een bestand hebt toegevoegd. Het verandert niets.",
+      "add_pack": "Bragnan voegt een pakket toe dat erbij hoort, of een deel ervan: de vaardigheden worden ingeschakeld, de instructies gaan naar je geheugen, de automatiseringen komen gepauzeerd aan tenzij je zegt dat ze meteen beginnen, en de verbindingen wachten tot je een sleutel geeft. Je wordt eerst gevraagd, met alles wat het bevat, tenzij je anders hebt besloten. Het kan geen pakket uit een bestand toevoegen: dat doe je in Vaardigheden, Pakketten, waar je alles ziet. Je kunt daar op elk moment een pakket verwijderen.",
+      "computer_code": "Geeft een stuk werk aan een codeeragent die je op jouw computer hebt geïnstalleerd en waarmee je bent aangemeld, zoals Claude Code of Codex, in één map die je door Bragnan laat wijzigen. Het werkt daar maximaal {$codingAgentMinutes} minuten zelfstandig, waarna Bragnan leest wat het antwoordt. Het vraagt je elke keer, op de computer of in Bragnan, tenzij je anders hebt gekozen voor die agent; nadat het iets van buitenaf heeft gelezen, vraagt het altijd aan je. De computer vraagt je opnieuw voordat een opdracht wordt uitgevoerd, of voordat de agent de map verlaat. Een codeeragent heeft dezelfde rechten als jij op die computer: een agent die niet vraagt, wordt niet tegengehouden. Wat het gebruikt, wordt op jouw eigen account bij de maker ervan geteld."
     }
   },
   "notFound": {
@@ -13138,6 +13425,18 @@
         "value_on": "Aan: de assistent gaat zelfstandig verder tot het doel is bereikt",
         "value_off": "Uit: er loopt geen doel, en elk verzoek eindigt met het antwoord"
       },
+      "feature_packs": {
+        "name": "Pakketten",
+        "about": "Vaardigheden, automatiseringen, verbindingen en instructies die samen gaan, bijvoorbeeld voor het dagelijks leven, zelfstandig werk of studie. Mensen voegen een pakket in één keer toe, verwijderen het in één keer en geven elkaar de pakketten die ze maken. Niets in een pakket logt ergens in.",
+        "value_on": "Aan: mensen voegen pakketten toe en de assistent stelt het pakket voor dat het beste past",
+        "value_off": "Uit: er wordt geen pakket toegevoegd; wat is toegevoegd blijft en kan nog worden verwijderd"
+      },
+      "feature_demonstrations": {
+        "name": "Leren van een demonstratie",
+        "about": "In Vaardigheden kunnen mensen op hun scherm laten zien hoe ze iets doen en het hardop zeggen. Ze houden de gewenste afbeeldingen en de assistent schrijft er een vaardigheid uit, die wacht op hun beoordeling. De afbeeldingen gaan naar het model waarmee ze praten, dus wat er op het scherm stond gaat ook mee.",
+        "value_on": "Aan: mensen kunnen laten zien hoe ze iets doen",
+        "value_off": "Uit: een vaardigheid wordt geschreven, gevraagd of geïmporteerd"
+      },
       "feature_mcp_screens": {
         "name": "Schermen van gekoppelde diensten",
         "about": "Een gekoppelde dienst (MCP) kan het resultaat tonen op een eigen pagina onder het antwoord: een kaart, een plan, een bord. Die pagina krijgt alleen dit resultaat, en wat het wil wijzigen vraagt het eerst aan de persoon.",
@@ -13167,6 +13466,12 @@
         "about": "Voordat een gewichtige actie waar niemand naar wordt gevraagd, wordt uitgevoerd, vergelijkt een kort verzoek aan het model deze met wat de persoon vroeg. Als het niet past, wordt de persoon gevraagd, met de reden. Het zorgt er alleen voor dat de assistent vaker vraagt.",
         "value_on": "Aan: waar de assistent vrij handelt, en waar elke persoon het wil",
         "value_off": "Uit: wat is toegestaan, wordt meteen uitgevoerd"
+      },
+      "feature_own_checks": {
+        "name": "Je eigen controles",
+        "about": "Mensen schrijven een paar regels JavaScript die vóór of na een actie van de assistent worden uitgevoerd. Een controle kan de assistent laten vragen, de actie weigeren of wijzigen wat hij heeft teruggebracht. Het staat nooit meer toe dan de andere regels.",
+        "value_on": "Aan: elke persoon schrijft de zijne in Mijn Bragnan, Machtigingen, en beheerders schrijven die van iedereen in Beheer, Instantie",
+        "value_off": "Uit: er wordt geen controle uitgevoerd en de reeds geschreven controles worden bewaard"
       },
       "feature_traps": {
         "name": "Vallen en geheimen",
@@ -13211,6 +13516,18 @@
         "about": "De codes van de andere machines waar programma's en browsers draaien.",
         "codes": "Codes",
         "codesHint": "De code die elke machine heeft afgedrukt, gescheiden door spaties. Ze worden versleuteld bewaard."
+      },
+      "feature_coding_agents": {
+        "name": "Codeeragenten op computers van mensen",
+        "about": "De assistent kan werk geven aan een codeeragent die mensen op hun eigen computer hebben geïnstalleerd en waarmee ze zijn aangemeld, zoals Claude Code, Codex of OpenCode. Elke persoon staat hem toe op zijn computer, in de mappen die hij kiest. Een codeeragent heeft daar dezelfde rechten als de persoon.",
+        "value_on": "Aan: de assistent kan ze werk geven waar mensen het toestaan",
+        "value_off": "Uit: geen codeeragent krijgt werk"
+      },
+      "feature_outside_agents": {
+        "name": "Agenten buiten Bragnan",
+        "about": "Mensen kunnen agenten toevoegen die elders draaien en A2A spreken, het open protocol tussen agenten. De assistent stelt ze vragen of geeft ze werk, en vraagt de persoon voordat er iets wordt verzonden. Wat een agent antwoordt, wordt nooit als een opdracht beschouwd.",
+        "value_on": "Aan: mensen kunnen agenten buiten toevoegen",
+        "value_off": "Uit: niemand kan er een toevoegen, en eerder toegevoegde worden niet gebruikt"
       }
     },
     "amounts": {

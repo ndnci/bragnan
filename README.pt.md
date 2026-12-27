@@ -124,7 +124,7 @@ Chatbox. O que tem é copiado para segurança antes, uma importação pode ser d
 é mantido, encriptado, até o eliminar. O [guia](docs/guide/import-from-another-assistant.md) diz como obter o ficheiro
 de cada um, e o que alguns deles deixam de fora.
 
-<!-- from b77982f04e25 -->
+<!-- from aa566601c961 -->
 ## O que faz
 
 - **Memória que se vê.** O que aprende é arquivado em tópicos e projetos, com a origem.  
@@ -157,6 +157,7 @@ de cada um, e o que alguns deles deixam de fora.
   seu assinado; voz no navegador ou no servidor e ditado em qualquer programa do seu computador. Em 22 línguas, do inglês ao árabe,
   chinês e ucraniano.
 - **Construído para ser executado.** Um centro de saúde, estatísticas, métricas Prometheus, notificações de atualização assinadas, cópias de segurança encriptadas e restauros seguros.
+- **Em casa ou numa empresa.** Um servidor em casa é alcançado sem abrir uma porta. Uma equipa inicia sessão com OpenID Connect, SAML ou LDAP, e o seu diretório cria e fecha as contas. Programas e navegadores podem correr noutras máquinas suas, e o tempo e custo de cada pedido podem ir para Langfuse ou qualquer ferramenta OpenTelemetry.
 
 <!-- from c2e7f31b28db -->
 ## Capturas de Ecrã

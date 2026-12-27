@@ -1,0 +1,120 @@
+{
+  "everyday": {
+    "name": "Alltag",
+    "about": "Plane den Tag und die Mahlzeiten, führe die Einkaufsliste und verpasse nie wieder einen Geburtstag oder einen ablaufenden Reisepass.",
+    "automations": {
+      "birthdays": {
+        "name": "Geburtstage des Monats",
+        "request": "Schau in meinen Kontakten und meinem Kalender nach den Geburtstagen der nächsten fünf Wochen. Gib für jeden das Datum, das Alter, falls bekannt, und zwei Geschenkideen, die zu dem passen, was du über die Person weißt. Falls es keine gibt, sag, dass es nichts Neues gibt."
+      },
+      "papers": {
+        "name": "Ablaufende Dokumente",
+        "request": "Suche in meinem Gedächtnis, meinen Aufgaben und meinen Dateien nach Dokumenten, Verträgen und Karten, die in den nächsten sechs Monaten ablaufen: Ausweispapiere, Versicherungen, Abonnements, Fahrzeugprüfungen. Liste sie nach Datum auf, mit Angabe, was für jedes zu tun ist und wie lange vorher. Falls es keine gibt, sag, dass es nichts Neues gibt."
+      },
+      "week-ahead": {
+        "name": "Die kommende Woche",
+        "request": "Bereite meine Woche vor: Lies meinen Kalender, meine Aufgaben und meine Erinnerungen für die nächsten sieben Tage. Sag, was jeder Tag bereithält, was in Konflikt steht und was vorzubereiten ist, und schlage dann einfache Abendessen für die Woche mit einer Einkaufsliste vor. Ändere nichts: Schlage vor, und ich antworte."
+      }
+    },
+    "instructions": {
+      "before-shops": "Wenn ich frage, was ich kochen soll, geh von dem aus, was ich zu Hause habe, und von dem, was die Leute an meinem Tisch nicht essen.",
+      "short-lists": "Für alltägliche Dinge antworte mit einer kurzen Liste, die ich auf meinem Handy verfolgen kann."
+    }
+  },
+  "freelancer": {
+    "name": "Selbstständig",
+    "about": "Verfolge Kunden und unbeantwortete E-Mails, lies Verträge, bereite Besprechungen vor und sammle die Ausgaben des Monats.",
+    "automations": {
+      "month-end": {
+        "name": "Der zu Ende gehende Monat",
+        "request": "Bereite die Abrechnung des letzten Monats vor: Finde die Rechnungen und Belege in meinen Dateien und E-Mails und erstelle eine Tabelle mit Datum, Lieferant oder Kunde, Betrag, Steuer und Dokument. Sag, was fehlt oder unklar ist. Sende nichts an irgendjemanden."
+      },
+      "unanswered": {
+        "name": "Kunden, die nicht geantwortet haben",
+        "request": "Durchsuche meine E-Mails und Aufgaben nach Kunden, die mir seit mehr als einer Woche eine Antwort, ein Dokument oder eine Zahlung schulden. Sag für jeden, was erwartet wird und seit wann, und schreibe eine kurze, höfliche Erinnerung, die ich lesen kann. Sende selbst nichts."
+      }
+    },
+    "connections": {
+      "clockify": "Um die für jeden Kunden aufgewendete Zeit zu erfassen."
+    },
+    "instructions": {
+      "amounts": "Schreibe bei meiner Arbeit für Kunden Beträge immer mit ihrer Währung und gib an, ob die Steuer enthalten ist.",
+      "never-promise": "Wenn du für mich an einen Kunden schreibst, versprich niemals einen Preis, ein Datum oder einen Rabatt, den ich dir nicht genannt habe."
+    }
+  },
+  "job-search": {
+    "name": "Arbeitssuche",
+    "about": "Finde Angebote, schreibe passende Bewerbungen, bereite Vorstellungsgespräche vor und verfolge diejenigen, die schweigen.",
+    "automations": {
+      "new-offers": {
+        "name": "Neue Angebote",
+        "request": "Durchsuche das Internet nach Stellenanzeigen, die in den letzten Tagen veröffentlicht wurden und zu dem passen, was du über meine Suche weißt: Branche, Ort, Vertragsart, Gehalt. Gib für jede den Titel, das Unternehmen, den Ort, den Link und warum sie passt. Lass diejenigen aus, die du mir bereits gezeigt hast. Falls es keine gibt, sag, dass es nichts Neues gibt."
+      },
+      "silent-ones": {
+        "name": "Bewerbungen ohne Antwort",
+        "request": "Durchsuche meine Aufgaben und E-Mails nach Bewerbungen, die vor mehr als einer Woche verschickt wurden und keine Antwort haben. Schlage für jede eine kurze Nachricht zur Nachverfolgung vor, die ich lesen kann. Sende selbst nichts. Falls es keine gibt, sag, dass es nichts Neues gibt."
+      }
+    },
+    "instructions": {
+      "keep-track": "Wenn ich mich irgendwo bewerbe, schlage eine Aufgabe mit dem Unternehmen, der Position, dem Datum und dem Tag für die Nachverfolgung vor.",
+      "true-facts": "Erfinde in meinen Bewerbungen niemals einen Abschluss, eine Erfahrung oder eine Zahl: Frage mich, wenn etwas fehlt."
+    }
+  },
+  "student": {
+    "name": "Studium",
+    "about": "Verstehe eine Lektion, wiederhole täglich ein wenig, überprüfe eine Quelle und gib saubere Dokumente ab.",
+    "automations": {
+      "deadlines": {
+        "name": "Hausaufgaben und anstehende Prüfungen",
+        "request": "Schau in meinen Kalender und meine Aufgaben nach Hausaufgaben, Prüfungen und Abgabefristen der nächsten zwei Wochen. Gib sie nach Datum an und schlage vor, wie die Arbeit Tag für Tag aufgeteilt werden kann. Falls es keine gibt, sag, dass es nichts Neues gibt."
+      },
+      "short-quiz": {
+        "name": "Fünf Fragen zur Wiederholung",
+        "request": "Bereite ein Quiz mit fünf kurzen Fragen zu dem vor, was ich zuletzt gelernt habe, mit einer Frage zu etwas Älterem. Gib nicht die Antworten: Warte auf meine, dann korrigiere sie. Wenn du nicht weißt, was ich studiere, frage mich."
+      }
+    },
+    "instructions": {
+      "sources": "Gib für mein Studium die Quelle jeder Tatsache an und sag, wenn du dir nicht sicher bist.",
+      "steps-first": "Wenn ich um Hilfe bei einer Übung bitte, erkläre die Schritte und lass mich es versuchen, bevor du die Antwort gibst."
+    }
+  },
+  "creator": {
+    "name": "Content-Erstellung",
+    "about": "Finde Ideen, schreibe Beiträge in deiner eigenen Stimme, verfolge deine Themen und erstelle die Bilder.",
+    "automations": {
+      "three-ideas": {
+        "name": "Drei Ideen für die Woche",
+        "request": "Schlage drei Ideen für Beiträge für diese Woche vor, basierend auf meinen Themen und dem, was in letzter Zeit im Web passiert ist. Gib für jede den Blickwinkel, einen ersten Satz, den besten Tag zum Veröffentlichen und die Quellen an. Veröffentliche nichts."
+      },
+      "week-review": {
+        "name": "Die Woche im Rückblick",
+        "request": "Schau dir an, was ich diese Woche in meinen Dateien, Aufgaben und unseren Unterhaltungen vorbereitet oder veröffentlicht habe. Sag in ein paar Sätzen, was erledigt wurde, was liegen geblieben ist und eine Sache, die ich nächste Woche ausprobieren sollte."
+      }
+    },
+    "instructions": {
+      "my-voice": "Wenn du einen Beitrag für mich schreibst, nimm den Ton der Texte an, die ich geschrieben habe, und vermeide Wörter, die nach Werbung klingen.",
+      "pictures-rights": "Wenn ein Bild oder ein Zitat nicht von mir stammt, sag, wem es gehört und ob ich es verwenden darf."
+    }
+  },
+  "developer": {
+    "name": "Softwareentwicklung",
+    "about": "Überprüfe Code, schreibe klare Fehlerberichte und Versionshinweise und finde heraus, wo ein Problem herkommt.",
+    "automations": {
+      "since-yesterday": {
+        "name": "Seit gestern in meinen Repositories",
+        "request": "Schau in meine GitHub-Repositories, was sich seit gestern geändert hat: Pull-Requests, die auf mich warten, Reviews, neue Issues und fehlgeschlagene Checks. Beginne mit dem, was jemanden blockiert. Wenn sich nichts geändert hat, sag, dass es nichts Neues gibt."
+      },
+      "week-notes": {
+        "name": "Notizen der Woche",
+        "request": "Schreibe aus den Pull-Requests, die diese Woche in meinen Repositories gemergt wurden, Notizen, die ein Benutzer verstehen kann: was neu ist, was repariert wurde und was sie tun müssen. Veröffentliche nichts."
+      }
+    },
+    "connections": {
+      "linear": "Um die Tickets zu finden und zu sehen, worauf jedes wartet."
+    },
+    "instructions": {
+      "say-untested": "Wenn du mir Code gibst, den du nicht ausgeführt hast, sag das.",
+      "small-changes": "Schlag für Code die kleinste Änderung vor, die das Problem löst, und sag, was sie kaputt machen könnte."
+    }
+  }
+}

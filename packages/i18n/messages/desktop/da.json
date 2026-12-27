@@ -129,7 +129,7 @@
     "open": "Denne computer",
     "title": "Hvad Bragnan må gøre på denne computer",
     "back": "Tilbage",
-    "intro": "Din assistent på {host} kan åbne filer, starte programmer, se din skærm og bruge din mus og dit tastatur her, kun det du vælger nedenfor. Ingen kan ændre dette valg fra din Bragnan.",
+    "intro": "Din assistent på {host} kan åbne filer, starte programmer, give arbejde til en kodningsagent, se din skærm og bruge din mus og dit tastatur her, kun det du vælger nedenfor. Ingen kan ændre dette valg fra din Bragnan.",
     "careful": "Den, der tager kontrol over den Bragnan, kunne gøre her, hvad du tillader, uden at blive spurgt. Tillad kun, hvad du har brug for.",
     "on": "Lad den arbejde på denne computer",
     "off": "Sluk",
@@ -188,7 +188,9 @@
       "stop": "Du stoppede alt",
       "start": "Du lod Bragnan arbejde igen",
       "other": "En ordre",
-      "act": "Mus og tastatur"
+      "act": "Mus og tastatur",
+      "code": "Giv arbejde til en kodningsagent",
+      "step": "Hvad en kodningsagent bad om"
     },
     "acts": {
       "press": "Tryk på “{name}”",
@@ -204,14 +206,21 @@
       "begins": "startet",
       "failed": "virkede ikke",
       "refused": "afvist",
-      "stopped": "stoppet"
+      "stopped": "stoppet",
+      "allowed": "tilladt"
     },
     "hands": "Mus og tastatur",
     "handsHelp": "Den trykker på knapper, udfylder felter og ruller i vinduet foran dig, for hvad du beder om. Du bliver altid spurgt: dit ja gælder for én anmodning, {minutes} minutter højst. Den stopper, når du flytter musen. Den skriver aldrig i et adgangskodefelt og holder sig væk fra adgangskodeadministratorer, terminaler, systemets spørgsmål og Bragnan selv.",
     "handsFirst": "Tillad skærmen først: den bruger kun det, den ser.",
     "handsHere": "For skærmen stilles spørgsmålet på denne computer. Det gælder også dette: hvert trin viser skærmen.",
     "handsMac": "Ikke på macOS endnu: macOS glemmer denne tilladelse ved hver opdatering af en app, der ikke er signeret.",
-    "handsWayland": "På prøve på dette system: det trykker og udfylder kun, hvad programmer tilbyder til skærmlæsere. Det kan hverken flytte musen eller skrive frit. Andre vinduer kan være over båndet, der siger, at Bragnan bruger din computer: ikonet ved uret stopper det altid."
+    "handsWayland": "På prøve på dette system: det trykker og udfylder kun, hvad programmer tilbyder til skærmlæsere. Det kan hverken flytte musen eller skrive frit. Andre vinduer kan være over båndet, der siger, at Bragnan bruger din computer: ikonet ved uret stopper det altid.",
+    "agents": "Kodningsagenter",
+    "agentsHelp": "Din assistent kan give arbejde til en kodningsagent, som du har installeret og logget ind på på denne computer. Den arbejder i mapperne ovenfor, hvor Bragnan kan læse og ændre, på din egen konto hos dens skaber, som tæller, hvad den bruger.",
+    "noAgent": "Ingen blev fundet her. Bragnan kan give arbejde til: {known}.",
+    "agentsHeld": "En kodningsagent har de samme rettigheder som dig på denne computer: Bragnan videregiver de spørgsmål, den stiller, og kan ikke tilbageholde et, der ikke spørger.",
+    "commandsAsked": "Spørg før hver kommando",
+    "commandsAlone": "Start kommandoer af sig selv"
   },
   "ask": {
     "title": "{host} beder om at gøre noget på denne computer",
@@ -247,7 +256,18 @@
       "type": "Først skriver den dette",
       "keys": "Først trykker den på disse taster",
       "scroll": "Først ruller den"
-    }
+    },
+    "code": "Giv dette arbejde til {agent}",
+    "codeHelp": "{agent} arbejder i denne mappe af sig selv. Du bliver spurgt igen, før noget forlader den.",
+    "code_settings": "Stol på indstillingerne for dette projekt: {agent} følger dem, og de kan starte kommandoer af sig selv. Se dem først",
+    "step_run": "{agent} vil starte en kommando",
+    "step_change": "{agent} vil ændre filer uden for sin mappe",
+    "step_read": "{agent} vil læse uden for sin mappe",
+    "step_fetch": "{agent} vil åbne en adresse",
+    "step_other": "{agent} vil fortsætte med dette",
+    "task": "Arbejdet",
+    "command": "Kommandoen",
+    "itsWords": "Hvad den siger om det"
   },
   "hands": {
     "using": "Bragnan bruger din mus og dit tastatur",

@@ -1,0 +1,71 @@
+[
+  {
+    "id": "everyday",
+    "skills": ["day-planner", "meal-planner", "shopping-list", "birthday-keeper", "document-expiry"],
+    "automations": [
+      { "id": "week-ahead", "schedule": "FREQ=WEEKLY;BYDAY=SU;BYHOUR=18;BYMINUTE=0" },
+      { "id": "birthdays", "schedule": "FREQ=MONTHLY;BYMONTHDAY=1;BYHOUR=9;BYMINUTE=0", "only_new": true },
+      {
+        "id": "papers",
+        "schedule": "FREQ=MONTHLY;INTERVAL=3;BYMONTHDAY=1;BYHOUR=10;BYMINUTE=0",
+        "only_new": true
+      }
+    ],
+    "instructions": ["short-lists", "before-shops"]
+  },
+  {
+    "id": "freelancer",
+    "skills": ["expense-report", "email-reply", "follow-up-tracker", "contract-review", "meeting-prep"],
+    "automations": [
+      { "id": "unanswered", "schedule": "FREQ=WEEKLY;BYDAY=MO;BYHOUR=9;BYMINUTE=0" },
+      { "id": "month-end", "schedule": "FREQ=MONTHLY;BYMONTHDAY=1;BYHOUR=9;BYMINUTE=0" }
+    ],
+    "connections": [{ "id": "clockify", "service": "clockify" }],
+    "instructions": ["amounts", "never-promise"]
+  },
+  {
+    "id": "job-search",
+    "skills": ["job-application", "interview-prep", "formal-letter", "follow-up-tracker"],
+    "automations": [
+      {
+        "id": "new-offers",
+        "schedule": "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR;BYHOUR=8;BYMINUTE=0",
+        "only_new": true
+      },
+      { "id": "silent-ones", "schedule": "FREQ=WEEKLY;BYDAY=MO,TH;BYHOUR=9;BYMINUTE=0", "only_new": true }
+    ],
+    "instructions": ["true-facts", "keep-track"]
+  },
+  {
+    "id": "student",
+    "skills": ["study-coach", "explain-simply", "fact-check", "latex-document"],
+    "automations": [
+      { "id": "short-quiz", "schedule": "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR;BYHOUR=18;BYMINUTE=0" },
+      { "id": "deadlines", "schedule": "FREQ=WEEKLY;BYDAY=SU;BYHOUR=17;BYMINUTE=0", "only_new": true }
+    ],
+    "instructions": ["steps-first", "sources"]
+  },
+  {
+    "id": "creator",
+    "skills": ["social-post", "topic-watch", "proofread", "picture-maker"],
+    "automations": [
+      { "id": "three-ideas", "schedule": "FREQ=WEEKLY;BYDAY=MO;BYHOUR=9;BYMINUTE=0" },
+      { "id": "week-review", "schedule": "FREQ=WEEKLY;BYDAY=FR;BYHOUR=16;BYMINUTE=0" }
+    ],
+    "instructions": ["my-voice", "pictures-rights"]
+  },
+  {
+    "id": "developer",
+    "skills": ["code-review", "bug-report", "release-notes", "troubleshoot"],
+    "automations": [
+      {
+        "id": "since-yesterday",
+        "schedule": "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR;BYHOUR=9;BYMINUTE=0",
+        "only_new": true
+      },
+      { "id": "week-notes", "schedule": "FREQ=WEEKLY;BYDAY=FR;BYHOUR=16;BYMINUTE=0" }
+    ],
+    "connections": [{ "id": "linear", "service": "linear" }],
+    "instructions": ["small-changes", "say-untested"]
+  }
+]

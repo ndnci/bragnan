@@ -1,0 +1,120 @@
+{
+  "everyday": {
+    "name": "Hverdagsliv",
+    "about": "Planlæg dagen og måltiderne, hold indkøbslisten, og gå aldrig glip af en fødselsdag eller et pas, der udløber.",
+    "automations": {
+      "birthdays": {
+        "name": "Månedens fødselsdage",
+        "request": "Se på de personer, jeg kender, og i min kalender efter fødselsdage i de næste fem uger. For hver enkelt, angiv datoen, alderen når den er kendt, og to gaveidéer, der passer til, hvad du ved om personen. Hvis der ikke er nogen, så sig, at der ikke er noget nyt."
+      },
+      "papers": {
+        "name": "Papirer, der udløber",
+        "request": "Søg i min hukommelse, mine opgaver og mine filer efter papirer, kontrakter og kort, der udløber inden for de næste seks måneder: identitetspapirer, forsikringer, abonnementer, køretøjskontroller. List dem efter dato med, hvad der skal gøres for hver, og hvor lang tid før. Hvis der ikke er nogen, så sig, at der ikke er noget nyt."
+      },
+      "week-ahead": {
+        "name": "Den kommende uge",
+        "request": "Forbered min uge: læs min kalender, mine opgaver og mine påmindelser for de næste syv dage. Sig, hvad hver dag indeholder, hvad der er i konflikt, og hvad der skal forberedes, foreslå derefter enkle middage til ugen med én indkøbsliste. Ændr intet: foreslå, og jeg svarer."
+      }
+    },
+    "instructions": {
+      "before-shops": "Når jeg spørger, hvad jeg skal lave mad, så start fra, hvad jeg har sagt, jeg har hjemme, og fra hvad folkene ved mit bord ikke spiser.",
+      "short-lists": "Til hverdagsting, svar med en kort liste, som jeg kan følge på min telefon."
+    }
+  },
+  "freelancer": {
+    "name": "Selvstændig",
+    "about": "Følg kunder og ubesvarede e-mails, læs kontrakter, forbered møder og saml månedens udgifter.",
+    "automations": {
+      "month-end": {
+        "name": "Den måned, der slutter",
+        "request": "Forbered sidste måneds regnskab: find fakturaer og kvitteringer i mine filer og e-mails, og lav en tabel med dato, leverandør eller kunde, beløb, moms og dokument. Sig, hvad der mangler eller er uklart. Send intet til nogen."
+      },
+      "unanswered": {
+        "name": "Kunder, der ikke har svaret",
+        "request": "Gennemse mine e-mails og mine opgaver efter kunder, der skylder mig et svar, et dokument eller en betaling i mere end en uge. For hver enkelt, sig, hvad der ventes på, og siden hvornår, og skriv en kort og høflig påmindelse, som jeg kan læse. Send intet selv."
+      }
+    },
+    "connections": {
+      "clockify": "For at kende tiden brugt på hver kunde."
+    },
+    "instructions": {
+      "amounts": "I mit arbejde for kunder, skriv altid beløb med deres valuta, og sig, om moms er inkluderet.",
+      "never-promise": "Når du skriver til en kunde for mig, lov aldrig en pris, en dato eller en rabat, som jeg ikke har givet dig."
+    }
+  },
+  "job-search": {
+    "name": "Jobsøgning",
+    "about": "Find stillinger, skriv ansøgninger, der passer til hver enkelt, forbered samtaler og følg op på dem, der forbliver tavse.",
+    "automations": {
+      "new-offers": {
+        "name": "Nye stillinger",
+        "request": "Søg på nettet efter jobopslag offentliggjort i de seneste dage, der passer til, hvad du ved om min søgning: branche, sted, kontrakt, løn. For hver enkelt, angiv titel, virksomhed, sted, link og hvorfor den passer. Udlad dem, du allerede har vist mig. Hvis der ikke er nogen, så sig, at der ikke er noget nyt."
+      },
+      "silent-ones": {
+        "name": "Ansøgninger uden svar",
+        "request": "Gennemse mine opgaver og mine e-mails efter ansøgninger sendt for mere end en uge siden, der ikke har fået svar. For hver enkelt, foreslå en kort opfølgningsbesked, som jeg kan læse. Send intet selv. Hvis der ikke er nogen, så sig, at der ikke er noget nyt."
+      }
+    },
+    "instructions": {
+      "keep-track": "Når jeg søger et sted, foreslå en opgave med virksomheden, stillingen, datoen og dagen for opfølgning.",
+      "true-facts": "I mine ansøgninger, opfind aldrig en uddannelse, en erfaring eller et tal: spørg mig, når noget mangler."
+    }
+  },
+  "student": {
+    "name": "Studier",
+    "about": "Forstå en lektion, repetér lidt hver dag, tjek en kilde og aflever rene dokumenter.",
+    "automations": {
+      "deadlines": {
+        "name": "Lektier og eksamener, der kommer",
+        "request": "Se i min kalender og mine opgaver efter lektier, eksamener og deadlines i de næste to uger. Giv dem efter dato og foreslå, hvordan arbejdet kan fordeles, dag for dag. Hvis der ikke er nogen, så sig, at der ikke er noget nyt."
+      },
+      "short-quiz": {
+        "name": "Fem spørgsmål til revision",
+        "request": "Forbered en quiz med fem korte spørgsmål om, hvad jeg har studeret for nylig, med ét spørgsmål om noget ældre. Giv ikke svarene: vent på mine, ret dem derefter. Hvis du ikke ved, hvad jeg studerer, så spørg mig."
+      }
+    },
+    "instructions": {
+      "sources": "Til mine studier, angiv kilden til hvert faktum, og sig, når du ikke er sikker.",
+      "steps-first": "Når jeg beder om hjælp til en opgave, forklar trinene og lad mig prøve, før du giver svaret."
+    }
+  },
+  "creator": {
+    "name": "Indholdsproduktion",
+    "about": "Find idéer, skriv indlæg i din egen stemme, følg dine emner og lav billederne.",
+    "automations": {
+      "three-ideas": {
+        "name": "Tre idéer til ugen",
+        "request": "Foreslå tre idéer til indlæg denne uge, baseret på mine emner og på, hvad der er sket for nylig på nettet. For hver enkelt, angiv vinklen, en første sætning, den bedste dag at offentliggøre og kilderne. Offentliggør intet."
+      },
+      "week-review": {
+        "name": "Ugens gennemgang",
+        "request": "Se på, hvad jeg har forberedt eller offentliggjort denne uge i mine filer, mine opgaver og vores samtaler. Sig i et par linjer, hvad der blev gjort, hvad der blev lagt til side, og én ting at prøve næste uge."
+      }
+    },
+    "instructions": {
+      "my-voice": "Når du skriver et indlæg for mig, brug tonen fra de tekster, jeg har skrevet, og undgå ord, der lyder som en reklame.",
+      "pictures-rights": "Når et billede eller et citat ikke er mit, sig, hvem det tilhører, og om jeg må bruge det."
+    }
+  },
+  "developer": {
+    "name": "Softwareudvikling",
+    "about": "Gennemgå kode, skriv klare fejlrapporter og udgivelsesnoter, og find ud af, hvor et problem kommer fra.",
+    "automations": {
+      "since-yesterday": {
+        "name": "Siden i går i mine repositories",
+        "request": "Se på mine GitHub-repositories efter, hvad der er ændret siden i går: pull requests, der venter på mig, anmeldelser, nye issues og checks, der fejler. Start med, hvad der blokerer nogen. Hvis intet er ændret, så sig, at der ikke er noget nyt."
+      },
+      "week-notes": {
+        "name": "Ugens noter",
+        "request": "Fra pull requests, der er flettet denne uge i mine repositories, skriv noter, som en bruger kan forstå: hvad der er nyt, hvad der er repareret, og hvad de skal gøre. Offentliggør intet."
+      }
+    },
+    "connections": {
+      "linear": "For at finde tickets, og hvad hver enkelt venter på."
+    },
+    "instructions": {
+      "say-untested": "Når du giver mig kode, som du ikke har kørt, så sig det.",
+      "small-changes": "For kode, foreslå den mindste ændring, der løser problemet, og sig hvad den kan ødelægge."
+    }
+  }
+}

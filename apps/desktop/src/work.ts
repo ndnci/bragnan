@@ -14,6 +14,10 @@ type Work = {
   doubt: string | null;
   folders: (Allowed & { write: boolean })[];
   programs: Allowed[];
+  /** The coding agents of this computer; `ask` is null while one is not allowed. */
+  agents: { id: string; name: string; ask: Ask | null; commands: boolean }[];
+  /** The names of all those Bragnan can give work to. */
+  known: string;
   screen: Ask | null;
   /** Why the screen cannot be seen, or what is particular here: a text of `work`. */
   screen_note: "screenMac" | "screenWayland" | null;
@@ -86,6 +90,31 @@ export async function work({ id, trouble, busy, t, button, run, back }: Tools): 
       ),
       button(t("work.remove"), () => void run("work_remove", { id, path: one.path }), "quiet"),
     );
+  const agent = (one: Work["agents"][number]) => {
+    const change = (ask: string, commands: boolean) =>
+      void run("work_agent", { id, agent: one.id, ask: ask === "off" ? null : ask, commands });
+    return make(
+      "li",
+      { class: "right" },
+      make("bdi", { class: "path" }, one.name),
+      one.ask !== null &&
+        choice(
+          `${t("work.may")}: ${one.name}`,
+          String(one.commands),
+          [
+            ["false", t("work.commandsAsked")],
+            ["true", t("work.commandsAlone")],
+          ],
+          (v) => change(one.ask!, v === "true"),
+        ),
+      choice(
+        `${t("work.who")}: ${one.name}`,
+        one.ask ?? "off",
+        [["off", t("work.asks.off")], ...asks],
+        (ask) => change(ask, one.commands),
+      ),
+    );
+  };
   const list = (label: string, rows: Child[], none: string) =>
     rows.length ? make("ul", { ariaLabel: label }, ...rows) : make("small", {}, none);
 
@@ -161,6 +190,14 @@ export async function work({ id, trouble, busy, t, button, run, back }: Tools): 
               ),
             button(t("work.addProgram"), () => void run("work_program", { id }), "", "work_program"),
             make("small", {}, t("work.neverHelp")),
+          ),
+          make(
+            "section",
+            {},
+            make("h2", {}, t("work.agents")),
+            make("small", {}, t("work.agentsHelp")),
+            list(t("work.agents"), look.agents.map(agent), t("work.noAgent", { known: look.known })),
+            look.agents.some((a) => a.ask !== null) && make("small", {}, t("work.agentsHeld")),
           ),
           make(
             "section",

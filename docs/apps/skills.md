@@ -23,6 +23,10 @@ They stay up to date with Bragnan, and they are yours to change:
 
 Their steps are written in English, which models follow best; Bragnan still answers in your language.
 
+## Showing instead of writing
+
+You can also do the work once on your screen and let Bragnan write the skill: see [Showing how you do it](../guide/demonstrations.md).
+
 ## The ones Bragnan learns
 
 When a request was hard (many steps, errors it got past, a skill that led it wrong, or instructions you

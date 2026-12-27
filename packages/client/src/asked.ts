@@ -46,6 +46,10 @@ export function whyAsked(
       };
     case "second_opinion":
       return { text: detail ? "why.secondOpinion" : "why.noOpinion", care: true };
+    case "own_check":
+      return { text: "why.ownCheck", care: true };
+    case "own_check_failed":
+      return { text: "why.ownCheckFailed", care: true };
     default:
       return null;
   }
@@ -59,4 +63,6 @@ export type WhyAsked =
   | "why.card"
   | "why.key"
   | "why.secondOpinion"
-  | "why.noOpinion";
+  | "why.noOpinion"
+  | "why.ownCheck"
+  | "why.ownCheckFailed";

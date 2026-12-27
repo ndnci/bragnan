@@ -126,7 +126,8 @@ Without the app, `sudo apt remove bragnan` (or `sudo dnf remove bragnan`) remove
 
 The page of your Bragnan has no access to your computer: it can open no file, start no program and read no
 setting, exactly as in a browser. What you select in another program is given to it only when you press the keys you chose for that. Your assistant works on it only if you turn that on in the app, under **This
-computer**, in the folders and with the programs you choose there: see [your computer](computers.md).
+computer**, in the folders and with the programs you choose there: see [your computer](computers.md). It can also give work to a
+[coding agent](coding-agents.md) that you installed.
 
 The app itself keeps its keys in a folder only you can read, talks to the Bragnan you connected and to no other
 server, except GitHub when you press **Update now**.

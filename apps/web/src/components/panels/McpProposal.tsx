@@ -32,19 +32,27 @@ const FAILURES = new Set([
   "no_pkce",
   "no_registration",
   "invalid_response",
+  "not_agent",
+  "agent_version",
+  "elsewhere",
 ]);
+
+/** Failures that read differently for an agent outside: it is no MCP server. */
+const AGENT_FAILURES = new Set(["unreachable", "unauthorized", "timeout", "refused"]);
 
 /** Failures only a program (stdio) can report, or that read differently for one. */
 const PROGRAM_FAILURES = new Set(["invalid", "stopped", "no_sandbox", "busy", "not_mcp", "timeout"]);
 
 export function useMcpFailure() {
   const t = useTranslations("mcp");
-  return (code: string, program = false) =>
-    program && PROGRAM_FAILURES.has(code)
+  return (code: string, what: "server" | "program" | "agent" = "server") =>
+    what === "program" && PROGRAM_FAILURES.has(code)
       ? t(`programErrors.${code}`)
-      : FAILURES.has(code)
-        ? t(`errors.${code}`)
-        : null;
+      : what === "agent" && AGENT_FAILURES.has(code)
+        ? t(`agent.errors.${code}`)
+        : FAILURES.has(code)
+          ? t(`errors.${code}`)
+          : null;
 }
 
 /** Goes to the sign-in of a server that works without an account and offers one. */

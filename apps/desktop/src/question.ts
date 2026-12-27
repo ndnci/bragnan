@@ -25,6 +25,8 @@ type Asked = {
     /** What is done first with the mouse or the keyboard, and on what. */
     act: string | null;
     first: string | null;
+    /** The coding agent it is about, by its name. */
+    agent: string | null;
     outside: boolean;
     minutes: number;
     /** The minutes a yes holds for the rest of the request. */
@@ -63,6 +65,8 @@ async function draw() {
   const count = (n: number) => new Intl.NumberFormat(asked.locale).format(n);
   // How many things it is about comes before them.
   const many = q.paths.length > 1;
+  // What the text of a question is: that of a file, a work given to a coding agent, or what this agent says.
+  const text = q.kind === "code" ? "task" : q.kind === "step_run" ? "command" : q.agent ? "itsWords" : "text";
   const part = (label: string, ...lines: string[]) =>
     lines.length > 0 &&
     make("div", {}, make("small", {}, label), ...lines.map((line) => make("bdi", { class: "path" }, line)));
@@ -76,7 +80,8 @@ async function draw() {
     make(
       "section",
       { class: "asked" },
-      make("h2", {}, t(`ask.${q.kind}`)),
+      make("h2", {}, t(`ask.${q.kind}`, { agent: q.agent ?? "" })),
+      q.kind === "code" && make("p", {}, t("ask.codeHelp", { agent: q.agent ?? "" })),
       (q.kind === "look" || q.kind === "act") && make("p", {}, t(`ask.${q.kind}Help`)),
       q.holds !== null && make("p", {}, t("ask.holds", { minutes: String(q.holds) })),
       q.act !== null && part(t(`ask.first.${q.act}`), q.first ?? ""),
@@ -90,8 +95,10 @@ async function draw() {
         make(
           "div",
           {},
-          q.act !== "type" && make("small", {}, t("ask.text")),
-          q.lines !== null && make("small", {}, t("ask.lines", { lines: count(q.lines) })),
+          q.act !== "type" && make("small", {}, t(`ask.${text}`)),
+          q.lines !== null &&
+            text !== "itsWords" &&
+            make("small", {}, t("ask.lines", { lines: count(q.lines) })),
           make("pre", { tabIndex: 0 }, q.text),
         ),
       q.text === null && q.size !== null && make("small", {}, t("ask.size", { size: count(q.size) })),

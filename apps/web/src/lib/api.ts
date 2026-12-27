@@ -5365,6 +5365,58 @@ export function useCheckWayOut() {
   );
 }
 
+// The checks people write (ADR-0212)
+
+export type OwnCheck = Schemas["OwnCheck"];
+export type OwnCheckInput = Schemas["OwnCheckInput"];
+export type OwnCheckTrial = Schemas["OwnCheckTrial"];
+
+const checksKey = ["checks"] as const;
+
+/** The person's own, then those of the instance; `on` says whether they run here. */
+export function useOwnChecks() {
+  return useQuery({ queryKey: checksKey, queryFn: () => unwrap(api.GET("/api/v1/checks")) });
+}
+
+function useChecksMutation<T, R>(fn: (v: T) => Promise<R>) {
+  const qc = useQueryClient();
+  return useMutation({ mutationFn: fn, onSuccess: () => qc.invalidateQueries({ queryKey: checksKey }) });
+}
+
+export function useAddOwnCheck() {
+  return useChecksMutation((body: OwnCheckInput) => unwrap(api.POST("/api/v1/checks", { body })));
+}
+
+export function useChangeOwnCheck() {
+  return useChecksMutation((c: { id: string; body: OwnCheckInput }) =>
+    unwrap(api.PUT("/api/v1/checks/{id}", { params: { path: { id: c.id } }, body: c.body })),
+  );
+}
+
+export function useEnableOwnCheck() {
+  return useChecksMutation((c: { id: string; enabled: boolean }) =>
+    unwrap(
+      api.PUT("/api/v1/checks/{id}/enabled", {
+        params: { path: { id: c.id } },
+        body: { enabled: c.enabled },
+      }),
+    ),
+  );
+}
+
+export function useDeleteOwnCheck() {
+  return useChecksMutation((id: string) =>
+    unwrap(api.DELETE("/api/v1/checks/{id}", { params: { path: { id } } })),
+  );
+}
+
+/** Runs a program on an action that is only imagined. */
+export function useTryOwnCheck() {
+  return useMutation({
+    mutationFn: (body: OwnCheckTrial) => unwrap(api.POST("/api/v1/checks/try", { body })),
+  });
+}
+
 // The workshop (ADR-0090)
 
 export type WorkshopPackage = Schemas["WorkshopPackage"];
@@ -6001,6 +6053,63 @@ export function useDeleteGoal() {
   return useGoalMutation((id: string) =>
     unwrap(api.DELETE("/api/v1/goals/{id}", { params: { path: { id } } })),
   );
+}
+
+// Packs (ADR-0211): skills, automations, connections and instructions that go together.
+
+export type PackView = Schemas["PackView"];
+export type PackItem = Schemas["PackItem"];
+export type PackPart = Schemas["PackPart"];
+/** The file of a pack, as it was read: the server says whether it is one. */
+export type PackFile = Schemas["Pack"];
+
+const packsKey = ["packs"] as const;
+
+export function usePacks() {
+  return useQuery({ queryKey: packsKey, queryFn: () => unwrap(api.GET("/api/v1/packs")) });
+}
+
+/** What a file holds: nothing is added yet. */
+export function useReadPack() {
+  return useMutation({
+    mutationFn: (body: PackFile) => unwrap(api.POST("/api/v1/packs/read", { body })),
+  });
+}
+
+/** What a pack brought shows at once where it now is. */
+function usePackMutation<T, R>(fn: (v: T) => Promise<R>) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: fn,
+    onSuccess: () => {
+      for (const key of ["packs", "skills", "automations", "apis", "memory"])
+        void qc.invalidateQueries({ queryKey: [key] });
+    },
+  });
+}
+
+export function useAddPack() {
+  return usePackMutation((body: Schemas["PackChoice"]) => unwrap(api.POST("/api/v1/packs", { body })));
+}
+
+export function useRemovePack() {
+  return usePackMutation((id: string) =>
+    unwrap(api.DELETE("/api/v1/packs/{id}", { params: { path: { id } } })),
+  );
+}
+
+/** What the person has that could go in a pack; asked when they make one. */
+export function usePackParts() {
+  return useQuery({
+    queryKey: [...packsKey, "parts"],
+    queryFn: () => unwrap(api.GET("/api/v1/packs/parts")),
+  });
+}
+
+export function useMakePack() {
+  return useMutation({
+    mutationFn: (body: Schemas["NewPack"]) => unwrap(api.POST("/api/v1/packs/make", { body })),
+  });
 }
 
 // Contacts (ADR-0192): the address books of a person, read only.

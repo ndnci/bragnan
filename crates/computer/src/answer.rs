@@ -63,6 +63,7 @@ pub enum Done {
         not_done: Vec<NotDone>,
     },
     Output(Output),
+    Worked(Worked),
     Screen(Screen),
     Tabs {
         tabs: Vec<Tab>,
@@ -143,6 +144,10 @@ pub enum Failed {
     Private,
     #[error("the browser does not let this page be read")]
     Unreadable,
+    #[error("this coding agent is not signed in: its person signs in to it, in a terminal of that computer")]
+    SignedOut,
+    #[error("this coding agent speaks another version of its protocol: it has to be updated, or Bragnan has")]
+    Protocol,
     #[error("{said}")]
     System { said: String },
 }
@@ -267,12 +272,45 @@ pub struct Output {
     pub ended: Ended,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Ended {
+    #[default]
     ByItself,
     /// It took too long.
     Time,
     /// The person stopped everything.
     Stopped,
+}
+
+/// What a coding agent did, as far as it said it (ADR-0213).
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Worked {
+    /// Its own name and version, as it gave them.
+    pub agent: String,
+    /// What it wrote, its end when it wrote too much.
+    pub said: String,
+    pub cut: bool,
+    /// What it had planned, and where each part is: `pending`, `in_progress` or `completed`.
+    pub plan: Vec<Planned>,
+    /// The files it says it changed.
+    pub changed: Vec<PathBuf>,
+    /// The commands it started, and what else it did besides reading and changing files.
+    pub did: Vec<String>,
+    /// What it asked for and did not get.
+    pub refused: Vec<String>,
+    /// What it says it cost, such as `0.045 USD`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cost: Option<String>,
+    /// Why it ended, in a word of its protocol: `end_turn` when it was done. Without one, `ended` says it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stop: Option<String>,
+    pub ended: Ended,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Planned {
+    pub what: String,
+    pub state: String,
 }

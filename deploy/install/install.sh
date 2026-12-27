@@ -319,6 +319,7 @@ tables|on|||Tables|Databases people make for what they follow, that Bragnan fill
 tasks_alone|on|||Tasks done alone|The assistant begins by itself the tasks people leave to it, and tells them when they can read the result
 automation_care|on|||Automations that improve|The assistant proposes better automations after a few runs, and repairs their programs when they fail
 goals|on|||Goals|The assistant keeps at what a person wants to reach, turn after turn, until it is done or they are needed
+packs|on|||Packs|Skills, automations, connections and instructions that go together, added at once and taken away at once
 mcp_screens|on|||Screens of connected services|A connected service may show its result in a page of its own under the answer, kept apart from the rest
 interpreter|on|||Interpreter|Two people who speak two languages talk through one screen, which says aloud in one what was said in the other
 live_talk|off||sensitive, experimental|Talking in real time|Bragnan is talked with as on the telephone, through a service that hears and speaks, paid by its use
@@ -326,9 +327,13 @@ talk_sight|off||sensitive, experimental|Showing the camera or the screen while t
 phone_calls|off||sensitive, experimental|Phone calls|Bragnan calls a number for someone, who approves each call, through the Twilio account of the instance
 recordings|on|||Notes of recordings|What is said in a meeting, a memo or a video is written down, then summed up
 your_browser|off||sensitive|Acting in people's own browsers|With the browser extension, Bragnan reads and uses the sites each person allows, where they are signed in
+coding_agents|off||sensitive|Coding agents on people's computers|Bragnan gives work to Claude Code, Codex and others that people installed on their own computer
+demonstrations|off||sensitive, experimental|Learning from a demonstration|People show on their screen how they do something, and Bragnan writes a skill from the pictures they keep and from what they said
+outside_agents|off||sensitive|Agents outside Bragnan|People add agents that run elsewhere and speak A2A, and Bragnan asks them things or gives them work
 your_phone|on|||Asking people's phones|Bragnan asks the phone app for a place, a contact or calendar events, and the person sends it or not
 security_check|on|||Weekly security check|Once a week, administrators are told of what is new in how the instance is set up and could let somebody in; Health has the checks at any time
 second_opinion|on|||A second opinion|Before a weighty action that nobody is asked about, the model checks that it fits what was asked, and asks if not
+own_checks|off|||Your own checks|People write a few lines of JavaScript that run before or after an action, and can have Bragnan ask, refuse, or hide part of a result
 traps|on|||Traps and secrets|Characters nobody sees are taken out of what is read, and Bragnan asks before a key or a card number leaves
 trap_reader|off|||Texts read twice for traps|Before Bragnan uses a page or an email, the model says whether it gives orders to an assistant: one more short request for each"
 # Those the helpers of a big request can have, the recommended one first (ADR-0161).

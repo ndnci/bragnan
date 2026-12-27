@@ -79,6 +79,11 @@ script nobody can answer: the approval waits, and `bragnan inbox --answer` asks 
 `bragnan computer` lets your assistant work on this computer, in the folders and with the programs you choose here:
 see [your computer](computers.md#without-a-window).
 
+## In your code editor
+
+`bragnan acp` is Bragnan in an editor that speaks the Agent Client Protocol, such as Zed or those of JetBrains. The editor starts it by
+itself: see [Bragnan in your code editor](coding-agents.md#bragnan-in-your-code-editor).
+
 ## The rest
 
 | Command | What it does |
@@ -107,6 +112,8 @@ see [your computer](computers.md#without-a-window).
 | `bragnan tasks` | your tasks; `tasks add`, `start`, `done`, `reopen`; `tasks leave <task>` leaves one to Bragnan (`--on-its-day`: on the day it is due), `tasks stop <task>` stops it |
 | `bragnan apps` | your apps; `apps web` lists those on the web, `apps web <app>` puts one there (`--live on`, `--password`, `--stop`) |
 | `bragnan goals` | the [goals](goals.md) Bragnan keeps at; `goals add <goal> --when <how it is known> --turns 8`, `show`, `pause`, `resume`, `turns <goal> <number>`, `stop`, `remove` |
+| `bragnan packs` | the [packs](packs.md) there are; `packs show <pack>`, `add <pack>` (`--only`, `--without`, `--start`), `remove`, and `parts` then `make` for one of yours; a file does as well as a name |
+| `bragnan checks` | [your own checks](checks.md); `checks try <file.js> --action <action>`, `add <name> <file.js>`, `show`, `change`, `on`, `off`, `remove` |
 | `bragnan settings` | your settings; `settings set language fr`; `settings layouts` draws the arrangements of the home screen, `--phone` those of a phone, `--ask "like a messenger"` lets your assistant say which ones suit you |
 | `bragnan admin settings` | the settings of the instance, for its administrators; `admin set`, `admin reset` |
 | `bragnan features` | what the instance can do and whether it is on, for its administrators; `features on browser`, `features off browser` |

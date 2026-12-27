@@ -1876,7 +1876,17 @@
       "not_a_machine": "Detta är inte koden för en maskin. Kopiera den i sin helhet, från bgm_ till slutet.",
       "machine_known": "Denna maskin finns redan i listan.",
       "machine_refused": "Maskinen accepterar inte denna kod längre: en ny har skapats där. Klistra in den.",
-      "machine_silent": "Maskinen svarar inte på sin adress. Kontrollera att den är påslagen och att dess brandvägg tillåter denna server."
+      "machine_silent": "Maskinen svarar inte på sin adress. Kontrollera att den är påslagen och att dess brandvägg tillåter denna server.",
+      "hidden_text": "Den innehåller tecken som ingen kan se, vilket kan dölja order. Be om en ren.",
+      "not_a_pack": "Den här filen är inte ett paket från Bragnan.",
+      "newer_format": "Den här filen är gjord för en nyare version av Bragnan. Uppdatera Bragnan först.",
+      "empty_pack": "Det finns inget i det här paketet.",
+      "not_shareable": "Något i det tillhör bara en person: ett program, ett datum, en lista eller en egen adress.",
+      "does_not_start": "Detta program startar inte: leta efter ett fel i det, eller tryck på Prova för att se vad det säger.",
+      "no_function": "Detta program behöver en funktion som heter before eller after.",
+      "not_agent": "Ingen agent hittades på denna adress.",
+      "agent_version": "Denna agent talar inte version 1 av A2A på ett sätt som Bragnan känner till.",
+      "elsewhere": "Denna agent svarar på en annan webbplats än den du angav."
     },
     "payload_too_large": "Detta är större än tillåtet.",
     "demo": "Ingår inte i demon: på din egen Bragnan fungerar detta."
@@ -1932,7 +1942,9 @@
         "card": "Det skulle skicka numret på ett betalkort.",
         "trap": "Denna förfrågan läste en text som gjorts för att styra Bragnan. Tills den avslutas väntar allt som lämnar på dig. Titta noga på vad som skickas och till vem.",
         "secondOpinion": "En andra titt fann att detta kanske inte är vad du bad om: {why}",
-        "noOpinion": "Bragnan kunde inte kontrollera att detta är vad du bad om, så den frågar dig."
+        "noOpinion": "Bragnan kunde inte kontrollera att detta är vad du bad om, så den frågar dig.",
+        "ownCheck": "En kontroll som du eller din administratör skrev frågar dig: {why}",
+        "ownCheckFailed": "Kontrollen ”{why}” fungerade inte, så Bragnan frågar dig."
       },
       "approve": "Tillåt",
       "deny": "Neka",
@@ -2035,7 +2047,16 @@
         "phone_who": "Vem svarar",
         "phone_goal": "Vad samtalet gäller",
         "phone_may_tell": "Vad som får berättas om dig",
-        "phone_language": "Samtalets språk"
+        "phone_language": "Samtalets språk",
+        "pack": "Paket",
+        "pack_skills": "Påslagna färdigheter",
+        "pack_automations": "Tillagda automatiseringar, pausade",
+        "pack_automations_on": "Automatiseringar som startar omedelbart",
+        "pack_connections": "Anslutningar som väntar på din nyckel",
+        "pack_instructions": "Instruktioner som sparas i ditt minne",
+        "coding_agent": "Kodningsagent",
+        "works_in": "Arbetar i",
+        "task": "Arbete"
       },
       "oneByOne": "Svara en i taget",
       "together": "Svara alla på en gång ({count})",
@@ -3235,6 +3256,87 @@
     "hint_free": "Endast där en administratör låter Bragnan agera utan att fråga dig.",
     "hint_always": "Även för de åtgärder du tillåtit för gott. Varje titt är en kort förfrågan mer, och räknas i din budget.",
     "hint_never": "Det som är tillåtet körs omedelbart."
+  },
+  "ownChecks": {
+    "title": "Dina egna kontroller",
+    "sharedTitle": "Kontroller för alla",
+    "intro": "En kontroll är några rader JavaScript som körs precis före eller precis efter en åtgärd från Bragnan. Den kan få Bragnan att fråga dig, vägra åtgärden eller ändra vad den returnerade. Den kan bara hålla tillbaka Bragnan: dina andra regler gäller fortfarande. Den har ingen tillgång till internet eller dina filer.",
+    "sharedIntro": "Dessa körs i varje persons förfrågningar här, före deras egna. Personer ser sina namn och de åtgärder de tittar på, inte programmet.",
+    "add": "Lägg till en kontroll",
+    "start": "Börja från en färdig kontroll",
+    "blank": "Ett tomt program",
+    "ask": "Be Bragnan skriva en",
+    "askRequest": "Skriv en kontroll åt mig (Min Bragnan, Behörigheter, Dina egna kontroller). Vad jag vill: ",
+    "everyAction": "Varje åtgärd",
+    "runs": {
+      "before": "Före åtgärden",
+      "after": "Efter åtgärden",
+      "both": "Före och efter åtgärden"
+    },
+    "state": {
+      "on": "På",
+      "off": "Av",
+      "problem": "Fungerar inte"
+    },
+    "problem": {
+      "time": "Förra gången tog denna kontroll för lång tid",
+      "memory": "Förra gången tog denna kontroll för mycket minne",
+      "error": "Förra gången stannade denna kontroll på ett fel",
+      "then": "Så länge den inte fungerar väntar åtgärden på ett svar, och ett resultat den borde ha läst ges inte till Bragnan. Korrigera programmet eller stäng av kontrollen."
+    },
+    "use": "Använd denna kontroll",
+    "useOf": "Använd kontrollen ”{name}”",
+    "editOf": "Ändra kontrollen ”{name}”",
+    "removeOf": "Ta bort kontrollen ”{name}”",
+    "removeSure": "Bragnan fortsätter utan den. Programmet sparas inte.",
+    "given": "Kontroller för alla här",
+    "givenIntro": "En administratör skrev dem. De körs även i dina förfrågningar.",
+    "from": "Börja från",
+    "name": "Namn",
+    "nameHint": "Du läser det när kontrollen frågar eller vägrar.",
+    "tools": "Åtgärder den tittar på",
+    "toolsHint": "Välj ingen för att titta på varje åtgärd.",
+    "program": "Program",
+    "programHint": "before(action) returnerar ask(”why”), refuse(”why”) eller inget. after(action, result) returnerar den nya texten, eller inget.",
+    "trial": {
+      "title": "Prova det",
+      "about": "Programmet körs på en åtgärd som bara är tänkt: inget görs.",
+      "tool": "Åtgärd",
+      "args": "Vad Bragnan skulle ge den",
+      "argsHint": "Som JSON, inom klamrar.",
+      "argsWrong": "Detta är inte JSON inom klamrar.",
+      "result": "Vad åtgärden skulle returnera",
+      "run": "Prova",
+      "pass": "Åtgärden skulle fortsätta",
+      "ask": "Du skulle bli tillfrågad",
+      "refuse": "Åtgärden skulle vägras",
+      "fails": "Programmet fungerar inte",
+      "changed": "Vad Bragnan skulle få",
+      "empty": "Ingenting",
+      "logs": "Vad programmet skrev"
+    },
+    "examples": {
+      "ours": {
+        "name": "Endast våra adresser",
+        "about": "Nekar e-post till en adress utanför de domäner du anger."
+      },
+      "night": {
+        "name": "Inte på natten",
+        "about": "Frågar dig innan något skickas mellan 22:00 och 07:00. Du väljer tiderna."
+      },
+      "alone": {
+        "name": "Inget görs ensamt",
+        "about": "Frågar dig innan en ändring som ingen precis begärt, till exempel från en automatisering."
+      },
+      "words": {
+        "name": "Ord som stannar här",
+        "about": "Nekar skickande av ett av de ord du anger, till exempel ett projektnamn."
+      },
+      "numbers": {
+        "name": "Långa nummer dolda",
+        "about": "Tar bort kort- och kontonummer från e-post och filer innan Bragnan läser dem."
+      }
+    }
   },
   "hidePersonal": {
     "title": "Dina personuppgifter",
@@ -6027,7 +6129,8 @@
       "tabs": "Titta på öppna flikar",
       "open": "Öppna en sida",
       "page": "Läs en sida",
-      "use": "Agera på en sida"
+      "use": "Agera på en sida",
+      "code": "Ge arbete till en kodningsagent"
     },
     "acts": {
       "press": "Tryck på ”{name}”",
@@ -6093,7 +6196,11 @@
       "never": "frågar inte för att läsa; agerande frågar alltid"
     },
     "browser": "Webbläsare",
-    "browserOff": "En administratör kan slå på detta i Administration, Funktioner."
+    "browserOff": "En administratör kan slå på detta i Administration, Funktioner.",
+    "allowsAgents": "{count, plural, one {# kodningsagent} other {# kodningsagenter}}",
+    "codingAgent": "Ge arbete till {name}",
+    "commandsAsked": "du tillfrågas före varje av dess kommandon",
+    "commandsAlone": "den startar kommandon på egen hand"
   },
   "people": {
     "forMe": "Inbjudningar till dig",
@@ -7197,6 +7304,7 @@
       "label": "Vilka färdigheter som ska visas",
       "mine": "Mina färdigheter",
       "learned": "Lärda",
+      "packs": "Paket",
       "catalog": "Katalog"
     },
     "search": "Sök dina färdigheter",
@@ -7718,6 +7826,146 @@
         "hint_propose": "Bragnan föreslår vad det har lärt sig, och inget ändras förrän du godkänner det.",
         "value_off": "Lär inte",
         "hint_off": "Bragnan behåller inget på egen hand. Du kan fortfarande be det att skriva en färdighet."
+      }
+    },
+    "show": {
+      "open": "Visa hur du gör det",
+      "title": "Visa hur du gör det",
+      "noScreen": "Denna webbläsare kan inte dela en skärm. Använd en webbläsare på en dator.",
+      "intro": "Gör arbetet en gång medan Bragnan tittar. Välj ett fönster, gör det som vanligt och säg vad du gör. Du behåller sedan de bilder du vill ha, och Bragnan skriver en färdighet utifrån dem, för dig att godkänna. Det varar högst {$demonstrationMinutes} minuter.",
+      "what": "Vad ska du visa?",
+      "whatExample": "Förbered den månatliga fakturan",
+      "voice": "Skriv ner vad jag säger",
+      "voiceHint": "Din röst omvandlas till text medan du arbetar, med rösten vald i Min Bragnan, Röst.",
+      "noVoice": "Webbläsarens egen röst lyssnar inte medan du arbetar i ett annat fönster. Välj denna servers röst eller en leverantör i Min Bragnan, Röst. Du kan också skriva dina förklaringar i slutet.",
+      "careful": "Allt som fönstret visar kan hamna i en bild. Dela ett fönster istället för hela skärmen, och öppna inget lösenord, banksida eller privat meddelande.",
+      "needsSight": "Bragnan behöver en modell som ser bilder för att lära sig från dem. Ingenting lämnar denna sida innan du skickar ditt meddelande, förutom din röst om du har den nedskriven.",
+      "start": "Välj ett fönster",
+      "failed": "Skärmen kunde inte delas. Försök igen, eller välj ett annat fönster.",
+      "kept": "{count, plural, =0 {Ingen bild än} one {# bild sparad} other {# bilder sparade}}",
+      "goOnSpeaking": "Gör ditt arbete i det andra fönstret och säg vad du gör, varför, och vad som ändras från en gång till nästa. Kom tillbaka hit när det är klart.",
+      "goOn": "Gör ditt arbete i det andra fönstret. Kom tillbaka hit när det är klart: du kan då skriva vad bilderna inte säger.",
+      "stop": "Det är klart",
+      "writing": "Skriver ner dina sista ord…",
+      "review": "Ta bort de bilder du inte vill ge. De finns här i sin ordning, högst {$demonstrationPictures} stycken: de som bäst täcker hela tiden.",
+      "nothing": "Ingen bild finns kvar. Visa det igen.",
+      "pictures": "Bilder från demonstrationen",
+      "picture": "Skärmen vid {when}",
+      "remove": "Ta bort bilden vid {when}",
+      "lost": "{count, plural, one {Ett ögonblick av vad du sa kunde inte skrivas ner. Fyll i texten nedan.} other {# ögonblick av vad du sa kunde inte skrivas ner. Fyll i texten nedan.}}",
+      "said": "Vad du sa",
+      "saidHint": "Rätta det, eller skriv vad bilderna inte visar.",
+      "varies": "Vad som ändras varje gång",
+      "variesHint": "Till exempel kunden, månaden eller beloppet. Bragnan kommer att fråga efter det varje gång.",
+      "next": "Ditt meddelande är förberett med bilderna, och du skickar det när du är redo.",
+      "again": "Visa det igen",
+      "hand": "Förbered meddelandet",
+      "noPictures": "Bilderna kunde inte förberedas. Försök igen.",
+      "fileName": "demonstration-{n}",
+      "request": {
+        "begin": "Lär dig hur jag gör detta: ”{title}”. {count, plural, one {Den bifogade bilden visar min skärm medan jag gjorde det.} other {De # bifogade bilderna visar min skärm medan jag gjorde det: de är numrerade i sin ordning, med tiden för varje.}}",
+        "said": "Vad jag sa under tiden, med tiden:",
+        "varies": "Vad som ändras varje gång: {what}",
+        "end": "Berätta i några steg vad du förstod, och fråga mig vad som är oklart innan du går vidare. Gör sedan en färdighet av det: när den ska användas, vad du ska fråga mig först, stegen i allmänna ord utan vad som bara var sant denna gång, vilka du kan göra själv och vilka som är mina."
+      }
+    }
+  },
+  "packs": {
+    "title": "Paket",
+    "intro": "Färdigheter, automatiseringar, anslutningar och instruktioner som hör ihop. Du ser allt ett paket innehåller innan du lägger till det, du tar det du vill ha, och du kan ta bort allt igen.",
+    "empty": "Inget paket här.",
+    "off": "Paket är avstängda på denna instans. Det som har lagts till finns kvar.",
+    "offForYou": "Paket är avstängda på denna instans. En administratör kan slå på dem.",
+    "offShort": "Paket är avstängda på denna instans",
+    "turnOn": "Slå på dem",
+    "fromFile": "Lägg till från en fil",
+    "back": "Alla paket",
+    "added": "Tillagt",
+    "addedInfo": "Du har lagt till det här paketet, eller en del av det.",
+    "count": {
+      "skill": "{count, plural, one {# färdighet} other {# färdigheter}}",
+      "automation": "{count, plural, one {# automatisering} other {# automatiseringar}}",
+      "connection": "{count, plural, one {# anslutning} other {# anslutningar}}",
+      "instruction": "{count, plural, one {# instruktion} other {# instruktioner}}"
+    },
+    "madeBy": "Skapat av {author}, version {version}",
+    "madeByNobody": "Version {version}. Dess fil anger inte vem som skapade den.",
+    "strangerTitle": "Någon annan har skrivit detta",
+    "stranger": "Läs vad det innehåller och ta bara det du förstår. Dess färdigheter väntar på att du godkänner dem, och dess automatiseringar kommer pausade. En instruktion räknas så snart den läggs till.",
+    "nextTitle": "Det är här",
+    "next": "Berätta lite om dig själv för Bragnan, så att det du lagt till blir användbart för dig.",
+    "nextAsk": "Låt Bragnan fråga mig",
+    "firstMessage": "Jag har precis lagt till paketet ”{name}”. Fråga mig de få saker du behöver veta för att det ska vara användbart för mig.",
+    "what": "Vad som ska läggas till",
+    "kinds": {
+      "skill": {
+        "title": "Färdigheter",
+        "intro": "Sätt att göra saker som Bragnan följer när de passar det du frågar.",
+        "introFile": "Sätt att göra saker som Bragnan följer. Var och en väntar i Färdigheter tills du godkänner den."
+      },
+      "automation": {
+        "title": "Automatiseringar",
+        "intro": "Vad Bragnan gör själv, när det är dags. Varje körning kostar som en förfrågan.",
+        "introFile": "Vad Bragnan gör själv, när det är dags. De kommer pausade, och varje körning kostar som en förfrågan."
+      },
+      "connection": {
+        "title": "Anslutningar",
+        "intro": "Tjänster den kan använda. Ingenting är anslutet förrän du anger din egen nyckel.",
+        "introFile": "Tjänster den kan använda. Paketet innehåller ingen nyckel: ingenting är anslutet förrän du anger din."
+      },
+      "instruction": {
+        "title": "Instruktioner",
+        "intro": "Vad Bragnan har i åtanke i varje samtal. Du hittar dem i ditt minne.",
+        "introFile": "Vad Bragnan kommer att ha i åtanke i varje samtal. Ta bara de du själv skulle ha skrivit."
+      }
+    },
+    "start": "Starta automatiseringarna omedelbart",
+    "startHint": "Annars kommer de pausade, och du startar var och en i Automatiseringar.",
+    "states": {
+      "brought": "Tillagt",
+      "broughtInfo": "Det här paketet lade till det.",
+      "there": "Du har det",
+      "thereInfo": "Du har redan det här: inget ändras.",
+      "role": "Inte tillåtet",
+      "roleInfo": "Din roll tillåter det inte. Fråga en administratör.",
+      "unknown": "Inte tillgängligt",
+      "unknownInfo": "Den här versionen av Bragnan har det inte."
+    },
+    "byHand": "Bragnan frågar först den här servern vad den kan göra, sedan accepterar du det.",
+    "connect": "Anslut det",
+    "wholeSkill": "Läs allt",
+    "files": "Med dessa filer: {files}",
+    "add": "{count, plural, =0 {Lägg till} one {Lägg till # sak} other {Lägg till # saker}}",
+    "chooseFirst": "Välj något först",
+    "isAdded": "{name} har lagts till.",
+    "remove": "Ta bort det",
+    "removeConfirm": "Ta bort vad ”{name}” lade till? Det du ändrat sedan dess, eller gett en nyckel till, finns kvar. Färdigheterna som följer med Bragnan finns också kvar.",
+    "removed": "Det är borttaget.",
+    "removedKept": "{count, plural, =0 {Inget togs bort.} one {# sak togs bort.} other {# saker togs bort.}} Dina nu, och fortfarande kvar: {kept}.",
+    "make": {
+      "open": "Skapa ett paket",
+      "title": "Skapa ett paket",
+      "intro": "Välj vad som hör ihop bland det du har. Du får en fil, och den du ger den till lägger till den i sin Bragnan.",
+      "name": "Namn",
+      "about": "Vad det är till för",
+      "aboutHint": "En eller två meningar, för den som tar emot det.",
+      "author": "Skapat av",
+      "authorHint": "Bara om du vill att det ska vara känt.",
+      "items": "Vad det innehåller",
+      "itemsHint": "Ingen nyckel och inget lösenord läggs någonsin i ett paket.",
+      "itemsPick": "Välj",
+      "nothing": "Inget matchar.",
+      "readFirst": "Filen säger vad du skrev, ord för ord: förfrågningar, steg, instruktioner. Läs den innan du ger den till någon.",
+      "save": "Spara filen",
+      "made": "Ditt paket är sparat.",
+      "refused": {
+        "secret": "Kan inte läggas i ett paket: det innehåller något som ser ut som ett lösenord eller en nyckel.",
+        "program": "Kan inte läggas i ett paket: det kör ett program som godkändes för dig.",
+        "once": "Kan inte läggas i ett paket: det händer bara en gång.",
+        "webhook": "Kan inte läggas i ett paket: en hemlig adress startar det.",
+        "tied": "Kan inte läggas i ett paket: det är kopplat till en lista, en etikett eller en tjänst som du har.",
+        "address": "Kan inte läggas i ett paket: dess adress är din egen.",
+        "long": "Kan inte läggas i ett paket: det är för långt för en instruktion."
       }
     }
   },
@@ -8887,7 +9135,10 @@
       "not_oauth": "Denna server begär åtkomst men erbjuder ingen inloggning som Bragnan kan använda. Ange en åtkomsttoken istället.",
       "no_pkce": "Denna servers inloggning är inte säker nog (ingen PKCE).",
       "no_registration": "Denna server låter inte Bragnan registrera sig för inloggning. Ange en åtkomsttoken istället.",
-      "invalid_response": "Serverns inloggning svarade på ett oväntat sätt."
+      "invalid_response": "Serverns inloggning svarade på ett oväntat sätt.",
+      "not_agent": "Ingen agent hittades på denna adress.",
+      "agent_version": "Denna agent talar inte version 1 av A2A på ett sätt som Bragnan känner till.",
+      "elsewhere": "Denna agent svarar på en annan webbplats än den du angav, så din token skickades inte. Skriv adressen till den webbplatsen."
     },
     "endpoint": {
       "title": "Använd Bragnan från andra applikationer",
@@ -8960,6 +9211,28 @@
       "open": "Öppna",
       "outside": "Din assistent har precis läst något utifrån, till exempel en webbsida. Se till att detta är tjänstens egen adress innan du ansluter den.",
       "token": "Åtkomsttoken för {name}"
+    },
+    "agent": {
+      "kind": "Agent",
+      "info": "En agent utanför Bragnan som talar A2A. Din assistent frågar den saker och läser dess svar, men den ser inte dina konversationer.",
+      "url": "Agentens adress",
+      "urlHint": "Agentens webbplats eller adressen till dess kort, till exempel https://example.org/.well-known/agent-card.json.",
+      "tokenHint": "Om agenten begär en. Den lagras krypterad, visas aldrig igen och skickas endast till webbplatsen du angav ovan.",
+      "risks": "Vad din assistent skickar till denna agent lämnar Bragnan, så den frågar dig först. Lägg endast till en agent du litar på.",
+      "sends": "Skickar ett meddelande",
+      "sendsInfo": "Det som skickas lämnar Bragnan, så den frågar dig först.",
+      "answersAt": "Svarar på {address}",
+      "tools": {
+        "ask": "Fråga agenten",
+        "follow": "Följ en uppgift",
+        "followAbout": "Tittar på en uppgift som denna agent fortfarande arbetar med och väntar på att den ska slutföras."
+      },
+      "errors": {
+        "unreachable": "Agenten kunde inte nås.",
+        "unauthorized": "Agenten avvisade token eller begär en.",
+        "timeout": "Agenten tog för lång tid på sig att svara.",
+        "refused": "Agenten rapporterade ett fel."
+      }
     }
   },
   "oauth": {
@@ -10974,7 +11247,12 @@
       "admin_user_provisioned": "Företagskatalogen skapade ett konto",
       "admin_group_roles_changed": "Ändrade rollerna som grupper ger",
       "admin_directory_key_created": "Skapade en nyckel för företagskatalogen",
-      "admin_directory_key_revoked": "Tog bort nyckeln för företagskatalogen"
+      "admin_directory_key_revoked": "Tog bort nyckeln för företagskatalogen",
+      "pack_added": "Lade till ett paket",
+      "pack_removed": "Tog bort ett paket",
+      "own_check_added": "Lade till en egen kontroll",
+      "own_check_changed": "Ändrade en egen kontroll",
+      "own_check_removed": "Tog bort en egen kontroll"
     },
     "areas": {
       "admin": "administration",
@@ -11723,7 +12001,10 @@
       "find_contact": "Hitta en kontakt",
       "set_goal": "Håll fast vid ett mål",
       "list_goals": "Lista mål",
-      "change_goal": "Ändra ett mål"
+      "change_goal": "Ändra ett mål",
+      "list_packs": "Lista paket",
+      "add_pack": "Lägg till ett paket",
+      "computer_code": "Ge arbete till en kodningsagent på min dator"
     },
     "about": {
       "addresses_create": "Skapar ett alias eller en tillfällig adress som levererar till dig.",
@@ -11882,7 +12163,10 @@
       "find_contact": "Hittar en adress, ett nummer eller en födelsedag i de adressböcker du anslutit.",
       "set_goal": "Håller fast vid något du vill uppnå, omgång efter omgång, utan att bli tillfrågad igen.",
       "list_goals": "Visar de mål Bragnan håller fast vid för dig, och var varje mål står.",
-      "change_goal": "Pausar ett mål, fortsätter med det, ger upp det eller ändrar hur många omgångar det får ta."
+      "change_goal": "Pausar ett mål, fortsätter med det, ger upp det eller ändrar hur många omgångar det får ta.",
+      "list_packs": "Listar paketen som följer med Bragnan, och vad varje innehåller.",
+      "add_pack": "Lägger till färdigheter, automatiseringar och instruktioner som hör ihop, på en gång.",
+      "computer_code": "Låter en kodningsagent som du installerat på din dator arbeta med ett projekt."
     },
     "details": {
       "addresses_create": "Skapar en adress på denna servers domän som levererar till din huvudadress: ett alias med det namn du vill ha, eller en tillfällig adress med ett slumpmässigt namn, till exempel för en registrering. En tillfällig adress slutar ta emot efter angiven tid, från en timme till {$addressDays} dagar. Du godkänner varje adress innan den skapas.",
@@ -12041,7 +12325,10 @@
       "find_contact": "Söker i de adressböcker du anslutit i Min Bragnan, Kontakter, efter namn, organisation, adress eller nummer: e-postadresser, telefonnummer, organisation, födelsedag, postadress. Den läser bara: inget ändras där, och inget skickas till någon. Det den hittar ges till modellen som svarar dig.",
       "set_goal": "Bragnan håller fast vid ditt mål och fortsätter av sig själv i konversationen, en omgång i taget. Efter varje omgång görs en kort kontroll som säger om målet är uppnått. Det stoppar när det är uppnått, när bara du kan hjälpa, när en omgång misslyckas eller när dess omgångar är slut ({$goalTurns} som standard, {$goalTurnsMost} som mest). Varje omgång kostar som en förfrågan och räknas i din budget. Du tillfrågas innan det börjar, om du inte bestämt annat, och vad som kräver ditt godkännande frågar dig fortfarande i varje omgång. {$goalsOpen} mål kan vara igång samtidigt.",
       "list_goals": "Läser dina mål, med hur många omgångar varje mål har använt och vad den senaste kontrollen sa. Det ändrar ingenting.",
-      "change_goal": "Endast när du ber om det. Att pausa låter den pågående omgången avslutas. Att fortsätta ger {$goalTurns} fler omgångar när de var slut. Att ge upp ett mål stoppar vad det gör, och det som gjorts finns kvar i dess konversation. Inget mål från någon annan kan ses eller ändras."
+      "change_goal": "Endast när du ber om det. Att pausa låter den pågående omgången avslutas. Att fortsätta ger {$goalTurns} fler omgångar när de var slut. Att ge upp ett mål stoppar vad det gör, och det som gjorts finns kvar i dess konversation. Inget mål från någon annan kan ses eller ändras.",
+      "list_packs": "Bragnan ser paketen som följer med, vad varje innehåller och vad du redan har av det. Den läser inte paketen du lagt till från en fil. Den ändrar inget.",
+      "add_pack": "Bragnan lägger till ett paket som följer med, eller en del av ett: dess färdigheter slås på, dess instruktioner går till ditt minne, dess automatiseringar anländer pausade om du inte säger att de ska börja omedelbart, och dess anslutningar väntar tills du ger en nyckel. Du tillfrågas först, med allt det innehåller, om du inte bestämt annat. Den kan inte lägga till ett paket från en fil: det gör du i Färdigheter, Paket, där du ser allt. Du kan ta bort ett paket där när som helst.",
+      "computer_code": "Ger ett arbete till en kodningsagent som du har installerat på din dator och loggat in på, såsom Claude Code eller Codex, i en mapp som du låter Bragnan ändra. Den arbetar där själv i högst {$codingAgentMinutes} minuter, sedan läser Bragnan vad den svarar. Den frågar dig varje gång, på datorn eller i Bragnan, om du inte har valt annorlunda för den agenten; efter att den har läst något utifrån frågar den dig alltid. Datorn frågar dig igen före ett kommando, eller innan agenten lämnar sin mapp. En kodningsagent har samma rättigheter som du på den datorn: en som inte frågar hålls inte tillbaka. Det den använder räknas på ditt eget konto hos dess tillverkare."
     }
   },
   "notFound": {
@@ -13138,6 +13425,18 @@
         "value_on": "På: assistenten fortsätter av sig själv tills målet är uppnått",
         "value_off": "Av: inget mål fortsätter, och varje förfrågan avslutas med sitt svar"
       },
+      "feature_packs": {
+        "name": "Paket",
+        "about": "Färdigheter, automatiseringar, anslutningar och instruktioner som hör ihop, för vardagsliv, eget arbete eller studier till exempel. Människor lägger till ett paket på en gång, tar bort det på en gång och ger varandra de som de skapar. Inget i ett paket loggar in någonstans.",
+        "value_on": "På: människor lägger till paket, och assistenten föreslår det som passar",
+        "value_off": "Av: inget paket läggs till; det som lades till finns kvar och kan fortfarande tas bort"
+      },
+      "feature_demonstrations": {
+        "name": "Lära från en demonstration",
+        "about": "I Färdigheter kan personer visa på sin skärm hur de gör något och säga det högt. De behåller de bilder de vill ha, och assistenten skriver en färdighet utifrån dem, som väntar på deras granskning. Bilderna går till modellen de pratar med, så vad som än var på skärmen följer med.",
+        "value_on": "På: personer kan visa hur de gör något",
+        "value_off": "Av: en färdighet skrivs, efterfrågas eller importeras"
+      },
       "feature_mcp_screens": {
         "name": "Skärmar för anslutna tjänster",
         "about": "En ansluten tjänst (MCP) kan visa sitt resultat på en egen sida under svaret: en karta, en plan, en tavla. Den sidan visar endast detta resultat, och om den vill ändra något frågar den personen först.",
@@ -13167,6 +13466,12 @@
         "about": "Innan en viktig åtgärd som ingen tillfrågas om, jämför en kort förfrågan till modellen den med vad personen bad om. När det inte stämmer tillfrågas personen, med anledningen. Det får bara assistenten att fråga mer.",
         "value_on": "På: där assistenten agerar fritt, och varje person vill ha det",
         "value_off": "Av: det som är tillåtet körs omedelbart"
+      },
+      "feature_own_checks": {
+        "name": "Egna kontroller",
+        "about": "Personer skriver några rader JavaScript som körs före eller efter en assistentåtgärd. En kontroll kan få assistenten att fråga, neka åtgärden eller ändra vad den returnerade. Den tillåter aldrig mer än de andra reglerna.",
+        "value_on": "På: varje person skriver sina i Min Bragnan, Behörigheter, och administratörer skriver allas i Administration, Instans",
+        "value_off": "Av: ingen kontroll körs, och redan skrivna behålls"
       },
       "feature_traps": {
         "name": "Fällor och hemligheter",
@@ -13211,6 +13516,18 @@
         "about": "Koderna för de andra maskinerna där program och webbläsare körs.",
         "codes": "Koder",
         "codesHint": "Koden varje maskin skrev ut, separerade med mellanslag. De förvaras krypterade."
+      },
+      "feature_coding_agents": {
+        "name": "Kodningsagenter på användares datorer",
+        "about": "Assistenten kan ge arbete till en kodningsagent som människor har installerat och loggat in på sin egen dator, såsom Claude Code, Codex eller OpenCode. Varje person tillåter det på sin dator, i de mappar de väljer. En kodningsagent har samma rättigheter där som personen.",
+        "value_on": "På: assistenten kan ge dem arbete där användare tillåter det",
+        "value_off": "Av: ingen kodningsagent får arbete"
+      },
+      "feature_outside_agents": {
+        "name": "Agenter utanför Bragnan",
+        "about": "Personer kan lägga till agenter som körs på andra ställen och talar A2A, det öppna protokollet mellan agenter. Assistenten frågar dem saker eller ger dem arbete och frågar personen innan något skickas. Vad en agent svarar tas aldrig som en order.",
+        "value_on": "På: personer kan lägga till agenter utanför",
+        "value_off": "Av: ingen kan lägga till en, och de som lagts till tidigare används inte"
       }
     },
     "amounts": {

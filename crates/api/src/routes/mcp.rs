@@ -5,7 +5,8 @@
 //!   (initialize, then its tools) before it is saved; its token or its program's environment is
 //!   sealed and never returned. A later check that finds different tools keeps them for review:
 //!   they are used once accepted. A server the assistant proposes (ADR-0185) waits for the person:
-//!   `approve` reaches it for the first time.
+//!   `approve` reaches it for the first time. An agent outside Bragnan (A2A, ADR-0214) is kept among
+//!   them: its address has a card instead of tools.
 //! - `/mcp`: Bragnan's own MCP endpoint (Streamable HTTP, JSON responses). Other programs use the
 //!   person's tools with an API token in the `Authorization` header; cookies are not accepted. See
 //!   `bragnan_agent::mcp_server` for which tools are offered.
@@ -26,6 +27,7 @@ use bragnan_identity::api_tokens;
 use bragnan_identity::session::AuthContext;
 use std::collections::BTreeMap;
 
+use bragnan_mcp::a2a;
 use bragnan_mcp::client::{self, StdioTarget, Target};
 use bragnan_mcp::events::EventInfo;
 use bragnan_mcp::modern;
@@ -57,7 +59,7 @@ pub struct McpServerDto {
     pub name: String,
     /// Prefix of its tools for the agent: `mcp_<slug>_…`.
     pub slug: String,
-    /// `http` (an address) or `stdio` (a program in the code sandbox).
+    /// `http` (an address), `stdio` (a program in the code sandbox) or `a2a` (an agent outside Bragnan).
     pub transport: String,
     pub url: Option<String>,
     /// The program and its arguments (`stdio`).
@@ -115,6 +117,8 @@ pub struct McpToolDto {
     /// Its result is shown in a page of the server, in the answer.
     pub has_screen: bool,
     pub audience: Audience,
+    /// Where an agent outside answers, as its card says.
+    pub address: Option<String>,
 }
 
 fn tool_dto(s: &Server, t: &ToolInfo) -> McpToolDto {
@@ -128,6 +132,7 @@ fn tool_dto(s: &Server, t: &ToolInfo) -> McpToolDto {
         enabled: !s.disabled_tools.contains(&t.name),
         has_screen: t.screen.is_some(),
         audience: t.audience,
+        address: t.agent.as_ref().map(|a| a.url.clone()),
     }
 }
 
@@ -173,6 +178,8 @@ pub struct McpServersDto {
     pub programs: bool,
     /// Programs may be given internet access (`BRAGNAN_SANDBOX_INTERNET`).
     pub programs_online: bool,
+    /// Agents outside Bragnan can be added (the feature `outside_agents` is on).
+    pub agents: bool,
 }
 
 /// Each check reaches another server: a person makes a few of them, not hundreds.
@@ -197,6 +204,7 @@ pub async fn list(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResu
         endpoint: format!("{}{ENDPOINT}", state.cfg.public_url.trim_end_matches('/')),
         programs: state.sandbox.is_some(),
         programs_online: online(&state, ctx.scope()).await?,
+        agents: state.cfg.features.has(a2a::FEATURE),
     }))
 }
 
@@ -214,6 +222,20 @@ pub struct NewServer {
     pub env: Option<BTreeMap<String, String>>,
     /// The program may reach the network through the sandbox's egress proxy.
     pub network: Option<bool>,
+    /// The address is the one of an agent (A2A) instead of an MCP server: its site, or its card.
+    #[serde(default)]
+    pub agent: bool,
+}
+
+/// Agents outside Bragnan are reached while the instance has them on.
+fn agents_on(state: &AppState) -> Result<(), Error> {
+    if state.cfg.features.has(a2a::FEATURE) {
+        return Ok(());
+    }
+    Err(Error::new(
+        ErrorKind::Forbidden,
+        "Agents outside Bragnan are turned off on this instance.",
+    ))
 }
 
 #[utoipa::path(post, operation_id = "createMcpServer", path = "/api/v1/mcp/servers", tag = "mcp",
@@ -225,7 +247,7 @@ pub async fn create(
     Json(body): Json<NewServer>,
 ) -> ApiResult<(StatusCode, Json<McpServerDto>)> {
     if let Some(command) = &body.command {
-        if body.url.is_some() || body.token.is_some() {
+        if body.url.is_some() || body.token.is_some() || body.agent {
             return Err(Error::field("command", "invalid").into());
         }
         return create_program(&state, &ctx, &body, command).await;
@@ -238,10 +260,26 @@ pub async fn create(
         name: &body.name,
         url,
         token,
+        agent: body.agent,
     };
     servers::validate(&new)?;
+    if body.agent {
+        agents_on(&state)?;
+    }
     limit(&state, &ctx)?;
-    let (info, tools, offered) = first_check(&state, url, token).await?;
+    let (info, tools, offered) = if body.agent {
+        let (info, tools) = a2a::check(Target {
+            url,
+            token,
+            private_origins: &state.cfg.mcp_private,
+            known: None,
+        })
+        .await
+        .map_err(client::Failure::into_error)?;
+        (info, tools, false)
+    } else {
+        first_check(&state, url, token).await?
+    };
     let mut tx = state.db.scoped(ctx.scope()).await?;
     let id = servers::create(&mut tx, &state.envelope, ctx.scope(), new, &info, &tools)
         .await?
@@ -394,14 +432,18 @@ pub async fn update(
         let Some(url) = current.url.as_deref() else {
             return Err(Error::field("token", "invalid").into());
         };
-        client::check(Target {
+        if current.is_agent() {
+            agents_on(&state)?;
+        }
+        let target = Target {
             url,
             token: Some(t),
             private_origins: &state.cfg.mcp_private,
             known: None,
-        })
-        .await
-        .map_err(|f| Error::field("token", f.code()))?;
+        };
+        servers::reach(current.is_agent(), target)
+            .await
+            .map_err(|f| Error::field("token", f.code()))?;
     }
     if body.network == Some(true) && !online(&state, ctx.scope()).await? {
         return Err(Error::field("network", "not_allowed").into());
@@ -475,6 +517,9 @@ async fn run_check(state: &AppState, scope: bragnan_db::Scope, id: Uuid) -> Resu
     // Nothing is sent to a server before the person approved it.
     if current.proposal.is_some() {
         return Err(servers::not_approved());
+    }
+    if current.is_agent() {
+        agents_on(state)?;
     }
     let (outcome, offered) = if let Some(command) = current.command.as_deref() {
         let env = servers::environment(&state.db, &state.envelope, scope, id).await?;
@@ -554,6 +599,7 @@ async fn begin_sign_in(state: &AppState, scope: bragnan_db::Scope, server: &Serv
     let url = server
         .url
         .as_deref()
+        .filter(|_| !server.is_agent())
         .ok_or_else(|| Error::field("url", "invalid"))?;
     let found = bragnan_oauth::discovery::discover(&state.oauth, url)
         .await
@@ -604,6 +650,7 @@ pub async fn sign_in(
         name: &body.name,
         url: &body.url,
         token: None,
+        agent: false,
     })?;
     limit(&state, &ctx)?;
     let scope = ctx.scope();
@@ -708,6 +755,7 @@ pub async fn approve(
         name: &proposed.name,
         url,
         token,
+        agent: false,
     })?;
     limit(&state, &ctx)?;
     let (info, tools, offered) = first_check(&state, url, token).await?;
@@ -1045,12 +1093,13 @@ fn internal(id: &Value, e: &Error) -> Value {
 
 /// The person's tools: built-in, email and their apps' (never another MCP server's).
 async fn registry(state: &AppState, ctx: &AuthContext) -> Result<bragnan_agent::tools::Registry, Error> {
+    let runtime = state.app_runtime()?;
     let host = std::sync::Arc::new(bragnan_agent::tools::apps::AppHost {
-        runtime: state.app_runtime()?,
+        runtime: runtime.clone(),
         data_dir: state.cfg.apps.data_dir.clone(),
     });
     let all = bragnan_agent::tools::apps::registry_for(&state.db, ctx.scope(), &state.tools, &host).await;
-    Ok(all.for_role(ctx.capabilities))
+    Ok(all.with_own_checks(runtime).for_role(ctx.capabilities))
 }
 
 async fn record(

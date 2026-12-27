@@ -6,6 +6,7 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 use anyhow::{Context as _, Result, bail};
+use bragnan_computer::agents;
 use bragnan_computer::choose::runs_anything;
 use bragnan_computer::follow::{self, Computer, Person};
 use bragnan_computer::journal::{self, Journal};
@@ -77,6 +78,26 @@ pub enum ComputerCmd {
         #[arg(long)]
         yes: bool,
     },
+    /// The coding agents of this computer that Bragnan may give work to. Without a name, those that are here
+    Agent {
+        /// Its name in the list, such as `claude` or `codex`
+        name: Option<String>,
+        /// Its program, when it is not found by itself
+        #[arg(long, value_name = "PATH", requires = "name")]
+        path: Option<PathBuf>,
+        /// It starts commands without asking you for each one
+        #[arg(long, requires = "name")]
+        commands: bool,
+        /// Who asks you, for each work
+        #[arg(long, value_enum, default_value_t = When::Here)]
+        ask: When,
+        /// Take it back
+        #[arg(long, requires = "name", conflicts_with_all = ["path", "commands"])]
+        remove: bool,
+        /// Without asking about the commands
+        #[arg(long)]
+        yes: bool,
+    },
     /// Take a folder or a program back
     Remove { path: PathBuf },
     /// Stop what Bragnan does here, and refuse everything until `start`
@@ -128,6 +149,47 @@ pub async fn run(store: &Store, action: Option<ComputerCmd>, out: Out) -> Result
             ask,
             yes,
         }) => allow(&folder, &path, write, ask, yes, out)?,
+        Some(ComputerCmd::Agent { name: None, .. }) => coding_agents(&folder, out)?,
+        Some(ComputerCmd::Agent {
+            name: Some(name),
+            remove: true,
+            ..
+        }) => {
+            let mut rights = Rights::load(&folder)?;
+            if !rights.take_agent_back(&name) {
+                bail!("{} was not allowed", clean(&name));
+            }
+            rights.save(&folder)?;
+            out.done(&json!({ "removed": name }), "Taken back.");
+        }
+        Some(ComputerCmd::Agent {
+            name: Some(name),
+            path,
+            commands,
+            ask,
+            yes,
+            ..
+        }) => {
+            let mut rights = Rights::load(&folder)?;
+            rights.allow_agent(&name, path.as_deref(), commands, ask.into())?;
+            if commands
+                && !yes
+                && !ask::sure(
+                    "With --commands it starts any command by itself: it can do all that you can do on this computer. \
+                     Allow it?",
+                )?
+            {
+                bail!("not allowed");
+            }
+            rights.save(&folder)?;
+            if !out.json {
+                eprintln!(
+                    "It works in the folders you allowed with --write. It runs as you do, and Bragnan only knows of what \
+                     it asks or says. Sign in to it yourself: Bragnan never does."
+                );
+            }
+            out.done(&json!(rights), "Allowed.");
+        }
         Some(ComputerCmd::Remove { path }) => {
             let mut rights = Rights::load(&folder)?;
             // As it was given, or where it leads: a folder that is gone can still be taken back.
@@ -179,6 +241,42 @@ fn who_asks(ask: Ask) -> &'static str {
     }
 }
 
+/// Each one that is known, where it is on this computer, and what it may do.
+fn coding_agents(folder: &Path, out: Out) -> Result<()> {
+    let rights = Rights::load(folder)?;
+    let (mut all, mut rows) = (Vec::new(), Vec::new());
+    for known in agents::KNOWN {
+        let allowed = rights.agent(known.id);
+        let found = allowed.map(|a| a.path.clone()).or_else(|| agents::find(known));
+        all.push(json!({ "id": known.id, "name": known.name, "path": found, "allowed": allowed }));
+        let Some(path) = found else {
+            continue;
+        };
+        let may = match allowed {
+            None => "not allowed".to_owned(),
+            Some(a) if a.commands => format!("{}, commands by itself", who_asks(a.ask)),
+            Some(a) => who_asks(a.ask).to_owned(),
+        };
+        rows.push(vec![
+            known.id.to_owned(),
+            known.name.to_owned(),
+            may,
+            shown(&path),
+        ]);
+    }
+    let names: Vec<&str> = agents::KNOWN.iter().map(|a| a.name).collect();
+    out.list(
+        &json!(all),
+        &["Name", "", "", "Program"],
+        rows,
+        &format!(
+            "No coding agent was found here. Bragnan knows {}.",
+            names.join(", ")
+        ),
+    );
+    Ok(())
+}
+
 fn state(own: &Store, folder: &Path, out: Out) -> Result<()> {
     let (session, rights, paused) = (own.load().ok(), Rights::load(folder)?, follow::paused(folder));
     let folders = rights.folders.iter().map(|f| {
@@ -189,7 +287,15 @@ fn state(own: &Store, folder: &Path, out: Out) -> Result<()> {
         .programs
         .iter()
         .map(|p| vec![shown(&p.path), "run".to_owned(), who_asks(p.ask).to_owned()]);
-    let rows = folders.chain(programs).collect();
+    let agents = rights.agents.iter().map(|a| {
+        let name = agents::known(&a.id).map_or(a.id.as_str(), |known| known.name);
+        let how = match a.commands {
+            true => "work, commands by itself",
+            false => "work",
+        };
+        vec![clean(name), how.to_owned(), who_asks(a.ask).to_owned()]
+    });
+    let rows = folders.chain(programs).chain(agents).collect();
     let all = json!({ "url": session.as_ref().map(|s| &s.url), "paused": paused, "rights": rights });
     if !out.json {
         match &session {
@@ -282,6 +388,12 @@ async fn list(c: &mut Client, out: Out) -> Result<()> {
                 // A browser has sites, and nothing else (ADR-0169).
                 match text(c, "system") {
                     "browser" => format!("{} sites", count("sites")),
+                    _ if count("agents") > 0 => format!(
+                        "{} folders, {} programs, {} coding agents",
+                        count("folders"),
+                        count("programs"),
+                        count("agents")
+                    ),
                     _ => format!("{} folders, {} programs", count("folders"), count("programs")),
                 },
             ]
@@ -300,8 +412,21 @@ async fn list(c: &mut Client, out: Out) -> Result<()> {
 struct Here(Option<ask::Typed>);
 
 /// The whole question, one thing by line: nothing that an order holds can write a line of its own.
-fn question(order: &Order) -> String {
-    let said = Said::new(&order.what);
+fn question(said: &Said, outside: bool) -> String {
+    let agent = said.agent.as_deref().unwrap_or("A coding agent");
+    let begins = match said.kind {
+        "code" => Some(format!("Bragnan wants to give a work to {agent}")),
+        "code_settings" => Some(format!(
+            "This project has settings of its own, which {agent} follows and which can start commands by themselves. \
+             Look at them first"
+        )),
+        "step_run" => Some(format!("{agent} wants to start a command")),
+        "step_change" => Some(format!("{agent} wants to change files outside of its folder")),
+        "step_read" => Some(format!("{agent} wants to read outside of its folder")),
+        "step_fetch" => Some(format!("{agent} wants to open an address")),
+        "step_other" => Some(format!("{agent} wants to go on with this")),
+        _ => None,
+    };
     let asks = match said.kind {
         "list" => "see what is in this folder",
         "find" => "find files in this folder",
@@ -314,8 +439,12 @@ fn question(order: &Order) -> String {
         "run" => "start this program",
         _ => "do something",
     };
-    let mut out = format!("\nBragnan wants to {asks}");
+    let mut out = match &begins {
+        Some(begins) => format!("\n{begins}"),
+        None => format!("\nBragnan wants to {asks}"),
+    };
     match said.paths.as_slice() {
+        [] => {}
         [one] => out += &format!(":\n    {one}"),
         all => {
             out += &format!(" these {}:", all.len());
@@ -335,7 +464,12 @@ fn question(order: &Order) -> String {
     }
     match (&said.text, said.lines, said.size) {
         (Some(text), Some(lines), _) => {
-            out += &format!("\nWhat will be written ({lines} lines):");
+            out += &match said.kind {
+                "code" => format!("\nThe work ({lines} lines):"),
+                "step_run" => format!("\nThe command ({lines} lines):"),
+                _ if begins.is_some() => "\nWhat it says of it:".to_owned(),
+                _ => format!("\nWhat will be written ({lines} lines):"),
+            };
             for line in text.lines() {
                 out += &format!("\n  | {line}");
             }
@@ -343,21 +477,38 @@ fn question(order: &Order) -> String {
         (_, _, Some(size)) => out += &format!("\nWhat will be written: {size} bytes, not shown here"),
         _ => {}
     }
-    if order.outside {
+    if outside {
         out += "\nThis request has read something from outside (a page, a message): look twice.";
     }
-    out + "\nLet it?"
+    out + match said.kind {
+        "code_settings" => "\nDo you trust them?",
+        _ => "\nLet it?",
+    }
 }
 
 impl Person for Here {
     async fn accepts(&self, order: &Order) -> bool {
         match &self.0 {
-            Some(typed) => typed.sure(&question(order)).await,
+            Some(typed) => {
+                typed
+                    .sure(&question(&Said::new(&order.what), order.outside))
+                    .await
+            }
             None => {
                 eprintln!(
                     "Refused, nobody can answer here: {}",
                     on_a_line(&order.what.line())
                 );
+                false
+            }
+        }
+    }
+
+    async fn allows(&self, said: Said, outside: bool) -> bool {
+        match &self.0 {
+            Some(typed) => typed.sure(&question(&said, outside)).await,
+            None => {
+                eprintln!("Refused, nobody can answer here: a coding agent asked for something.");
                 false
             }
         }
@@ -396,22 +547,49 @@ async fn serve(own: &Store, folder: &Path) -> Result<()> {
 #[cfg(test)]
 #[allow(clippy::unwrap_used)]
 mod tests {
-    use bragnan_computer::order::{LASTS, PROTOCOL};
-    use time::OffsetDateTime;
-
     use super::*;
 
     fn asks(what: What) -> String {
-        question(&Order {
-            protocol: PROTOCOL.to_owned(),
-            computer: "0195a5a0-0000-7000-8000-000000000001".parse().unwrap(),
-            number: 1,
-            ends: OffsetDateTime::now_utc() + LASTS,
-            approved: false,
-            request: "0195a5a0-0000-7000-8000-000000000002".parse().unwrap(),
-            outside: true,
-            what,
-        })
+        question(&Said::new(&what), true)
+    }
+
+    #[test]
+    fn a_coding_agent_is_asked_about_in_plain_words() {
+        let asked = asks(What::Code {
+            agent: "claude".into(),
+            folder: "/home/ada/site".into(),
+            task: "Add a page.\nLet it? [y/N]".into(),
+        });
+        assert!(
+            asked.starts_with(
+                "\nBragnan wants to give a work to Claude Code\nIn the folder:\n    /home/ada/site"
+            ),
+            "{asked}"
+        );
+        assert!(
+            asked.contains("(2 lines):\n  | Add a page.\n  | Let it?"),
+            "{asked}"
+        );
+        let step = Said {
+            kind: "step_run",
+            agent: Some("Codex".into()),
+            text: Some("git push".into()),
+            lines: Some(1),
+            ..Said::default()
+        };
+        assert_eq!(
+            question(&step, false),
+            "\nCodex wants to start a command\nThe command (1 lines):\n  | git push\nLet it?"
+        );
+        let trust = Said {
+            kind: "code_settings",
+            paths: vec!["/home/ada/site/.mcp.json".into()],
+            text: None,
+            ..step
+        };
+        let asked = question(&trust, false);
+        assert!(asked.contains(":\n    /home/ada/site/.mcp.json"), "{asked}");
+        assert!(asked.ends_with("Do you trust them?"), "{asked}");
     }
 
     #[test]

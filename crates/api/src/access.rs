@@ -191,6 +191,8 @@ const LINES: &[(On, &str, Needs)] = &[
     (Write, "/drives", One(C::Connect)),
     // Those of the instance ask for more: the handlers check it.
     (Write, "/ways-out", Any(&[C::Connect, C::Server])),
+    // A check only ever holds the assistant back; those of the instance ask for more, in the handler.
+    (Write, "/checks", Nothing),
     (Write, "/oauth", One(C::Connect)),
     (Write, "/chats", One(C::Connect)),
     (Write, "/apis", One(C::Connect)),

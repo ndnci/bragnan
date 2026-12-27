@@ -64,28 +64,8 @@ pub async fn run(
         return Err(Failed::Missing);
     }
     let folder = files::start_in(reach, folder)?;
-    let mut command = Command::new(program);
-    command
-        .args(args)
-        .current_dir(folder)
-        .env_clear()
-        .envs(std::env::vars_os().filter(|(name, _)| {
-            name.to_str()
-                .is_some_and(|n| VARIABLES.contains(&n) || n.starts_with("LC_"))
-        }))
-        // A folder made to look like a repository gives git no commands of its own.
-        .envs([
-            ("GIT_CONFIG_COUNT", "1"),
-            ("GIT_CONFIG_KEY_0", "safe.bareRepository"),
-            ("GIT_CONFIG_VALUE_0", "explicit"),
-        ])
-        .stdin(Stdio::null())
-        .stdout(Stdio::piped())
-        .stderr(Stdio::piped())
-        .kill_on_drop(true);
-    // Its own group, to stop what it starts with it.
-    #[cfg(unix)]
-    command.process_group(0);
+    let mut command = alone(program, &folder);
+    command.args(args).stdin(Stdio::null());
     let mut child = command.spawn()?;
     let whole = Whole::of(&child)?;
     let out = tokio::spawn(kept(child.stdout.take()));
@@ -107,6 +87,31 @@ pub async fn run(
         cut: cut || cut_too,
         ended,
     })
+}
+
+/// A program to start in `folder`, with few variables and in a group of its own.
+pub(crate) fn alone(program: &Path, folder: &Path) -> Command {
+    let mut command = Command::new(program);
+    command
+        .current_dir(folder)
+        .env_clear()
+        .envs(std::env::vars_os().filter(|(name, _)| {
+            name.to_str()
+                .is_some_and(|n| VARIABLES.contains(&n) || n.starts_with("LC_"))
+        }))
+        // A folder made to look like a repository gives git no commands of its own.
+        .envs([
+            ("GIT_CONFIG_COUNT", "1"),
+            ("GIT_CONFIG_KEY_0", "safe.bareRepository"),
+            ("GIT_CONFIG_VALUE_0", "explicit"),
+        ])
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .kill_on_drop(true);
+    // Its own group, to stop what it starts with it.
+    #[cfg(unix)]
+    command.process_group(0);
+    command
 }
 
 /// Reads all of it, so that the program does not wait, and keeps the beginning.
@@ -137,17 +142,17 @@ async fn finish(reading: tokio::task::JoinHandle<(Vec<u8>, bool)>) -> (String, b
 
 /// A program and all that it starts. On Linux and macOS, one that leaves its group on purpose is not in it.
 #[cfg(unix)]
-struct Whole(Option<rustix::process::Pid>);
+pub(crate) struct Whole(Option<rustix::process::Pid>);
 
 #[cfg(unix)]
 impl Whole {
     #[allow(clippy::unnecessary_wraps)]
-    fn of(child: &Child) -> std::io::Result<Self> {
+    pub(crate) fn of(child: &Child) -> std::io::Result<Self> {
         let id = child.id().map(u32::cast_signed);
         Ok(Self(id.and_then(rustix::process::Pid::from_raw)))
     }
 
-    fn end(self) {
+    pub(crate) fn end(self) {
         drop(self);
     }
 }
@@ -163,11 +168,11 @@ impl Drop for Whole {
 }
 
 #[cfg(windows)]
-struct Whole(win32job::Job);
+pub(crate) struct Whole(win32job::Job);
 
 #[cfg(windows)]
 impl Whole {
-    fn of(child: &Child) -> std::io::Result<Self> {
+    pub(crate) fn of(child: &Child) -> std::io::Result<Self> {
         let job = (|| {
             let mut limits = win32job::ExtendedLimitInfo::new();
             // Closed, it ends all that is in it.
@@ -182,7 +187,7 @@ impl Whole {
             .map_err(|e: win32job::JobError| std::io::Error::other(e.to_string()))
     }
 
-    fn end(self) {
+    pub(crate) fn end(self) {
         drop(self.0);
     }
 }

@@ -29,7 +29,8 @@ rustyline.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 time.workspace = true
-tokio.workspace = true
+# `io-std`: an editor talks to `bragnan acp` on its standard input.
+tokio = { workspace = true, features = ["io-std"] }
 
 [target.'cfg(unix)'.dependencies]
 rustix = { workspace = true, features = ["termios"] }

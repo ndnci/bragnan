@@ -23,6 +23,7 @@ fn main() {
         "work_pause",
         "work_screen",
         "work_hands",
+        "work_agent",
         "question",
         "answer",
         "hands",

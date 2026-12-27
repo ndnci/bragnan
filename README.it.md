@@ -122,56 +122,34 @@ Legge 24 di questi: **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, Gemi
 OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan e
 Chatbox. Di quello che hai viene eseguito un backup subito prima, un'importazione può essere annullata e le automazioni arrivano sospese. L'archivio originale viene conservato, crittografato, finché non lo elimini. La [guida](docs/guide/import-from-another-assistant.md) spiega come ottenere il file da ciascuno e cosa alcuni di essi ne escludono.
 
-<!-- from b77982f04e25 -->
+<!-- from aa566601c961 -->
 ## Cosa fa
 
 - **Un ricordo che puoi vedere.** Ciò che impara viene archiviato per argomenti e progetti, con l’origine. Lo correggi, lo esporti o glielo fai dimenticare; la modalità privata gli impedisce di imparare.
-
 - **Una memoria sempre aggiornata.** Rilegge ciò che cambia nelle cartelle che scegli nei tuoi archivi online, trova nei tuoi contatti le persone che nomini e propone una volta a settimana quali ricordi unire o dimenticare.
-
 - **Lavoro, con approvazione.** Attività con una bacheca e un calendario, automazioni su pianificazione, su eventi o su webhook firmati, account di posta, file con versioni, link di condivisione e un editor per testo e codice. Qualunque cosa con un effetto all’esterno (invio, eliminazione, spesa) aspetta la tua decisione.
-
 - **Obiettivi che porta avanti.** Di’ cosa deve essere raggiunto: lavora turno dopo turno, controlla dopo ciascuno e ti dice quando è fatto o quando ha bisogno di te, entro il tuo budget.
-
 - **Tabelle tue.** Candidature, prospect, scorte, spese: le colonne che scegli, mostrate come tabella, carte, calendario o grafico. L’assistente e le tue automazioni le riempiono, ci contano e non aggiungono mai la stessa cosa due volte. File CSV ed Excel, ed esportazioni di Notion e Airtable, entrano.
-
 - **Da una registrazione ai suoi appunti.** Allega una riunione o un memo vocale: ciò che viene detto viene trascritto con i relativi orari, poi riassunto, con le decisioni prese e le attività da fare.
-
 - **Chiedi di nuovo, e confronta.** Modifica un messaggio che hai inviato e Bragnan risponde da lì, la prima versione tenuta accanto. Fai la stessa domanda a più modelli e leggi le loro risposte fianco a fianco, con quanto è costato ciascuno.
-
 - **Un interprete.** Due persone che non condividono una lingua parlano ciascuna la propria: Bragnan lo scrive e lo dice nell'altra, e non ne ricorda nulla.
-
 - **Parla come al telefono.** Con un modello in tempo reale tuo, risponde subito e si ferma quando parli, e puoi mostrargli la tua fotocamera o il tuo schermo. Può anche chiamare un numero per te, una volta che hai approvato la chiamata. Entrambe sono sperimentali e spente all’inizio.
-
 - **Qualsiasi modello, budget reali.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, gateway come OpenRouter e Vercel AI Gateway, una dozzina di host di modelli aperti, qualsiasi server compatibile con OpenAI, o Ollama. Fallback tra modelli, prezzi che imposti e limiti di spesa controllati nel database prima di ogni chiamata.
-
 - **Modelli che alleni tu stesso.** Un piccolo modello su una delle tue tabelle, che dice prima se fa meglio di un’ipotesi; un modello linguistico addestrato su un’attività da esempi che hai corretto; un robot che impara a camminare in una simulazione. Tutti e tre da uno schermo, o chiedendo.
-
 - **O modelli sul tuo hardware.** Con un pulsante, un amministratore scarica modelli che girano sul server: testo, immagini, video, musica, parlato. Ognuno dice se la tua macchina può eseguirlo. Opzionale, e assente finché non lo chiedi.
-
 - **Ogni passo visibile.** Ogni richiesta è un’esecuzione i cui passi vengono trasmessi in diretta e rimangono in Attività, come mappa o cronologia, con il modello, i token e il costo di ciascuno.
-
 - **Una cassaforte.** Login, chiavi API, note e codici monouso, crittografati con la chiave dell’istanza, usati dall’assistente tramite un intermediario che non mostra mai il segreto.
-
 - **Una sandbox e un browser.** Il codice gira in contenitori blindati; anche il browser gira lì, e puoi subentrare da una vista in diretta per accedere.
-
 - **App e MCP.** App WebAssembly firmate con permessi e registri revisionati, un SDK Rust, app che l’assistente scrive e testa per te, e server MCP su HTTP o stdio.
-
 - **Risposte che puoi vedere e usare.** Disposte in una carta, con grafici, tabelle, mappe e diagrammi, e cursori, moduli e scelte che rispondono con una pressione. Una parte, un robot o un movimento simulato si mostra in 3D, da girare e riprodurre. Chiedi più cose contemporaneamente: ogni argomento ha la sua carta accanto alla sfera.
-
 - **Conosce sé stesso.** Chiedi cosa può fare Bragnan: dice cosa è pronto, cosa è spento e come ottenerlo, e le sue risposte collegano alle schermate dell’app. Gli amministratori modificano le impostazioni chiedendo.
-
 - **Impara dal suo lavoro.** Dopo una richiesta difficile conserva ciò che ha funzionato come skill e corregge la skill che l’ha portato fuori strada. Le modifiche si applicano da sole o aspettano te, come scegli, e qualsiasi testo precedente può essere ripristinato.
-
 - **Ricerca approfondita, entro un budget.** Cerca sul web e su articoli scientifici, legge PDF e documenti office, invia aiutanti affiancati e riferisce durante il percorso; ogni richiesta può avere il proprio budget e tempo, modificati mentre è in esecuzione. I kit scientifici (dati, R, CAD, chimica, biologia…) danno alla sua officina gli strumenti di un campo.
-
 - **Ruoli e autonomia.** I ruoli dicono cosa ogni persona può fare e spendere; tre modalità, da attento a libero, impostano quanto l’assistente può fare senza chiedere, e tutto rimane regolabile.
-
 - **Controllato da un secondo sguardo.** Dove agisce senza chiedere, ogni azione importante viene verificata in anticipo rispetto alla tua richiesta. Ordini nascosti in pagine ed email vengono rimossi, chiavi e numeri di carta non escono mai senza di te, e i tuoi dati personali possono essere nascosti al servizio del tuo modello.
-
 - **Ovunque tu sia.** L’app web, un’app per telefono, un’estensione del browser e un comando per il tuo terminale, collegati direttamente alla tua istanza; ciò che condividi con esso da qualsiasi app del tuo telefono; 22 app di chat, da Telegram, WhatsApp, Signal, Slack, Teams e Matrix a IRC, XMPP, LINE, Zalo, Feishu e DingTalk; notifiche in ntfy, Gotify, Pushover o un tuo webhook firmato; voce nel browser o sul server, e dettatura in qualsiasi programma del tuo computer. In 22 lingue, dall’inglese all’arabo, cinese e ucraino.
-
 - **Costruito per essere eseguito.** Un centro salute, statistiche, metriche Prometheus, avvisi di aggiornamento firmati, backup crittografati e ripristini sicuri.
+- **A casa o in azienda.** Un server a casa si raggiunge senza aprire una porta. Un team fa login con OpenID Connect, SAML o LDAP, e la sua directory crea e chiude gli account. Programmi e browser possono girare su altre tue macchine, e il tempo e il costo di ogni richiesta possono andare a Langfuse o qualsiasi strumento OpenTelemetry.
 
 <!-- from c2e7f31b28db -->
 ## Screenshot

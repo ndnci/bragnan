@@ -618,6 +618,7 @@ impl Process {
                 .with_mcp_servers(bragnan_agent::tools::mcp::McpAccess {
                     private_origins: std::sync::Arc::new(cfg.mcp_private.clone()),
                     oauth: oauth.clone(),
+                    agents: cfg.features.has(bragnan_mcp::a2a::FEATURE),
                     ..Default::default()
                 })
                 .with_github(bragnan_github::Settings::from_config(cfg))
@@ -636,7 +637,8 @@ impl Process {
                 .with_filing(cfg.topics)
                 .with_instance_settings(bragnan_settings::Environment::default())
                 .with_feature_requests()
-                .with_setup(bragnan_agent::feature_requests::Setup::new(cfg, &chats)),
+                .with_setup(bragnan_agent::feature_requests::Setup::new(cfg, &chats))
+                .with_own_checks(app_runtime.clone()),
             embedders: embedders.clone(),
             files: Some(stores.clone()),
             apps: Some(std::sync::Arc::new(bragnan_agent::tools::apps::AppHost {
@@ -648,6 +650,7 @@ impl Process {
                 oauth: oauth.clone(),
                 sandbox: bragnan_sandbox::client::SandboxClient::from_config(cfg),
                 no_screens: !cfg.features.has(bragnan_mcp::screens::FEATURE),
+                agents: cfg.features.has(bragnan_mcp::a2a::FEATURE),
             }),
         })
         .register(bragnan_agent::approvals::ExpireApprovals)

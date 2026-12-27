@@ -124,7 +124,7 @@ O, 24 növünü oxuyur: **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, 
 OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan və
 Chatbox. Sahib olduqlarınız az öncə ehtiyat nüsxələnir, idxal geri alına bilər və avtomatlaşdırmalar dayandırılmış halda gəlir. Orijinal arxiv şifrələnmiş şəkildə siz onu silənə qədər saxlanılır. [Təlimat](docs/guide/import-from-another-assistant.md) hər birindən faylı necə əldə edəcəyinizi və bəzilərinin nələri buraxdıqlarını izah edir.
 
-<!-- from b77982f04e25 -->
+<!-- from aa566601c961 -->
 ## Nə edir
 
 - **Gördüyünüz yaddaş.** Öyrəndikləri mövzular və layihələr altında, mənbəyi ilə birlikdə saxlanılır. Siz düzəldir, ixrac edir və ya unutdurursunuz; şəxsi rejim onun öyrənməsini dayandırır.
@@ -151,6 +151,7 @@ Chatbox. Sahib olduqlarınız az öncə ehtiyat nüsxələnir, idxal geri alına
 - **İkinci baxışla izlənilir.** Soruşmadan hərəkət etdiyi yerdə, hər bir əhəmiyyətli hərəkət əvvəlcə sorğunuzla müqayisə edilir. Səhifələrdə və e-poçtlarda gizlənmiş əmrlər çıxarılır, açarlar və kart nömrələri sizsiz heç vaxt çıxmaz və şəxsi məlumatlarınız model xidmətinizdən gizlənə bilər.
 - **Olduğunuz hər yerdə.** Veb tətbiq, telefon tətbiqi, brauzer genişləndirməsi və terminalınız üçün bir əmr, birbaşa nümunənizə qoşulur; telefonunuzun hər hansı tətbiqindən onunla paylaşdığınız şey; Telegram, WhatsApp, Signal, Slack, Teams və Matrix-dən IRC, XMPP, LINE, Zalo, Feishu və DingTalk-a qədər 22 söhbət tətbiqi; ntfy, Gotify, Pushover və ya imzalanmış webhook-unuzda bildirişlər; brauzerdə və ya serverdə səs və kompüterinizin istənilən proqramında diktə. İngilis dilindən ərəb, Çin və Ukrayna dilinə qədər 22 dildə.
 - **İşlədilmək üçün qurulub.** Sağlamlıq mərkəzi, statistikalar, Prometheus metrikası, imzalanmış yeniləmə bildirişləri, şifrələnmiş ehtiyat nüsxələr və təhlükəsiz bərpalar.
+- **Evdə və ya şirkətdə.** Evdəki server port açmadan əldə edilir. Komanda OpenID Connect, SAML və ya LDAP ilə daxil olur və onun kataloqu hesabları yaradır və bağlayır. Proqramlar və brauzerlər digər maşınlarınızda işləyə bilər və hər sorğunun vaxtı və dəyəri Langfuse və ya hər hansı OpenTelemetry alətinə gedə bilər.
 
 <!-- from c2e7f31b28db -->
 ## Ekran Görüntüləri

@@ -294,6 +294,7 @@ async fn no_table_is_forgotten() {
         "data_tables",
         "file_versions",
         "habits",
+        "packs",
         "relations",
         "secrets",
         "subjects",

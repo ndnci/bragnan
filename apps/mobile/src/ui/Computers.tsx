@@ -43,7 +43,7 @@ export function Computers() {
     <>
       <Title>{t("title")}</Title>
       {all.data.map((c) => {
-        const { folders, programs, screen, hands, sites = [] } = c.rights;
+        const { folders, programs, screen, hands, agents = [], sites = [] } = c.rights;
         const state = !c.there ? "away" : c.paused ? "paused" : "there";
         return (
           <Card key={c.id}>
@@ -52,10 +52,11 @@ export function Computers() {
             <Note>
               {sites.length > 0
                 ? t("allowsSites", { count: sites.length })
-                : folders.length + programs.length === 0 && !screen
+                : folders.length + programs.length + agents.length === 0 && !screen
                   ? t("nothingAllowed")
                   : t("allows", { folders: folders.length, programs: programs.length })}
             </Note>
+            {agents.length > 0 && <Note>{t("allowsAgents", { count: agents.length })}</Note>}
             {screen && <Note>{t("allowsScreen")}</Note>}
             {hands && <Note>{t("allowsHands")}</Note>}
             <Button

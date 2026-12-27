@@ -63,6 +63,7 @@ use crate::grants;
 use crate::interpreting::Languages;
 use crate::memory::{self, Embedders, Recall};
 use crate::model_choice::{self, ChosenBy, Refusal};
+use crate::own_checks;
 use crate::policy::{self, Decision};
 use crate::private::Private;
 use crate::protocol::{EventType, RunStatus, StepKind, StepStatus};
@@ -2151,7 +2152,7 @@ fn message_chars(m: &ChatMessage) -> usize {
         .sum()
 }
 
-fn bounded(text: &str) -> String {
+pub(crate) fn bounded(text: &str) -> String {
     if text.chars().count() <= MAX_TOOL_OUTPUT_CHARS {
         return text.to_string();
     }
@@ -3979,6 +3980,8 @@ impl AgentLoop<'_> {
                 envelope: self.envelope.clone(),
                 outside: false,
             };
+            let def = crate::tools::for_call(t.as_ref(), &args);
+            let checked = self.kept_for_checks(&def, &args);
             let known = tokio::select! {
                 _ = self.cancel.cancelled() => {
                     // Still `running`: the next attempt finds out.
@@ -3988,8 +3991,9 @@ impl AgentLoop<'_> {
             };
             return match known {
                 Ok(Some(out)) => {
+                    let content = self.changed(run, &def, checked, out.content).await?;
                     let record = ToolResultRecord {
-                        content: bounded(&out.content),
+                        content: bounded(&content),
                         is_error: false,
                         subject: out.subject.clone(),
                         blocked: None,
@@ -4078,6 +4082,7 @@ impl AgentLoop<'_> {
             reason,
             granted,
         } = Box::pin(self.judge(run, tool.as_ref(), &def, &ctx, &args)).await?;
+        let (decision, reason) = Box::pin(self.own_checks(run, &def, &args, decision, reason)).await?;
         let (decision, reason) = if decision == Decision::Allow {
             Box::pin(self.second_opinion(run, step.id, call_id, tool.as_ref(), &def, &ctx, &args)).await?
         } else {
@@ -4272,6 +4277,7 @@ impl AgentLoop<'_> {
         // What waits for a place says so with its step, and when it has it.
         let (told, mut heard) = tokio::sync::mpsc::unbounded_channel();
         let answered = answers.is_some();
+        let checked = self.kept_for_checks(&def, &args);
         let call = match answers {
             Some(answers) => tool.call_answered(ctx, args, answers),
             None => tool.call(ctx, args),
@@ -4346,7 +4352,8 @@ impl AgentLoop<'_> {
                     policy::consume(&mut tx, def.name).await.map_err(retry)?;
                     tx.commit().await.map_err(retry_db)?;
                 }
-                let (content, trap) = self.look_at(run, step.id, tool.as_ref(), out.content).await;
+                let content = self.changed(run, &def, checked, out.content).await?;
+                let (content, trap) = self.look_at(run, step.id, tool.as_ref(), content).await;
                 let record = ToolResultRecord {
                     content: bounded(&content),
                     is_error: false,
@@ -4359,7 +4366,8 @@ impl AgentLoop<'_> {
             }
             Ok(Err(e)) => {
                 let shown = e.shown().to_owned();
-                let (told, trap) = self.look_at(run, step.id, tool.as_ref(), e.told()).await;
+                let told = self.changed(run, &def, checked, e.told()).await?;
+                let (told, trap) = self.look_at(run, step.id, tool.as_ref(), told).await;
                 let record = ToolResultRecord {
                     trap,
                     blocked: e.blocked(),
@@ -4393,6 +4401,69 @@ impl AgentLoop<'_> {
                 .await
             }
         }
+    }
+
+    /// What the checks people wrote make of a decision (ADR-0212). They only ever tighten it: what is refused stays
+    /// refused, and what asks still asks.
+    async fn own_checks(
+        &self,
+        run: &Run,
+        def: &ToolDef,
+        args: &Value,
+        decision: Decision,
+        reason: Option<approvals::Reason>,
+    ) -> Result<(Decision, Option<approvals::Reason>), JobError> {
+        let Some(runtime) = self.registry.own_checks().filter(|_| !def.internal) else {
+            return Ok((decision, reason));
+        };
+        if matches!(decision, Decision::Deny(_)) {
+            return Ok((decision, reason));
+        }
+        let action = own_checks::Action {
+            def,
+            args,
+            run: Some(run.id),
+        };
+        let verdict = own_checks::before(self.db, self.scope, runtime, &action)
+            .await
+            .map_err(retry)?;
+        Ok(match verdict {
+            own_checks::Verdict::Pass => (decision, reason),
+            own_checks::Verdict::Refuse(why) => (Decision::Deny(why), None),
+            own_checks::Verdict::Ask(why) => {
+                (Decision::Ask, reason.or(Some(approvals::Reason::OwnCheck(why))))
+            }
+            own_checks::Verdict::Failed(name) => (
+                Decision::Ask,
+                reason.or(Some(approvals::Reason::OwnCheckFailed(name))),
+            ),
+        })
+    }
+
+    /// The arguments of a call, for the checks that look at what it brings back; nothing when there are none.
+    fn kept_for_checks(&self, def: &ToolDef, args: &Value) -> Option<Value> {
+        (!def.internal && self.registry.own_checks().is_some()).then(|| args.clone())
+    }
+
+    /// What a call brought back, once the checks people wrote have changed it.
+    async fn changed(
+        &self,
+        run: &Run,
+        def: &ToolDef,
+        args: Option<Value>,
+        content: String,
+    ) -> Result<String, JobError> {
+        let (Some(runtime), Some(args)) = (self.registry.own_checks(), args) else {
+            return Ok(content);
+        };
+        let action = own_checks::Action {
+            def,
+            args: &args,
+            run: Some(run.id),
+        };
+        own_checks::after(self.db, self.scope, runtime, &action, content)
+            .await
+            .map_err(retry)
     }
 
     /// Whether this call was asked about, and refused or left without an answer.
@@ -4744,6 +4815,21 @@ impl AgentLoop<'_> {
             || kind_of(&def, judged.reason.as_ref()) != *kind
         {
             return Ok(None);
+        }
+        // A check that asks or refuses says so in the call's own turn: its answer is for that call alone.
+        let runtime = self.registry.own_checks();
+        if let Some(runtime) = runtime {
+            let action = own_checks::Action {
+                def: &def,
+                args,
+                run: Some(run.id),
+            };
+            let verdict = own_checks::before(self.db, self.scope, runtime, &action)
+                .await
+                .map_err(retry)?;
+            if verdict != own_checks::Verdict::Pass {
+                return Ok(None);
+            }
         }
         let step = steps::tool_step(self.db, self.scope, run.id, call_id, def.title, name)
             .await

@@ -1876,7 +1876,17 @@
       "not_a_machine": "Bu bir makinenin kodu değil. bgm_'den sonuna kadar tamamını kopyalayın.",
       "machine_known": "Bu makine zaten listede.",
       "machine_refused": "Makine bu kodu artık kabul etmiyor: orada yeni bir kod oluşturuldu. Onu yapıştırın.",
-      "machine_silent": "Makine adresinde yanıt vermiyor. Açık olduğunu ve güvenlik duvarının bu sunucuya izin verdiğini kontrol edin."
+      "machine_silent": "Makine adresinde yanıt vermiyor. Açık olduğunu ve güvenlik duvarının bu sunucuya izin verdiğini kontrol edin.",
+      "hidden_text": "Kimsenin göremediği karakterler içeriyor, bu da komutları gizleyebilir. Temiz bir tane isteyin.",
+      "not_a_pack": "Bu dosya bir Bragnan paketi değil.",
+      "newer_format": "Bu dosya daha yeni bir Bragnan sürümü için oluşturulmuş. Önce Bragnan'ı güncelleyin.",
+      "empty_pack": "Bu pakette hiçbir şey yok.",
+      "not_shareable": "İçinde yalnızca bir kişiye ait bir şey var: bir program, bir tarih, bir liste veya kendine ait bir adres.",
+      "does_not_start": "Bu program başlamıyor: içinde bir hata arayın veya ne söylediğini görmek için Dene'ye basın.",
+      "no_function": "Bu programın before veya after adında bir işleve ihtiyacı var.",
+      "not_agent": "Bu adreste hiçbir ajan bulunamadı.",
+      "agent_version": "Bu ajan, Bragnan'ın bildiği şekilde A2A'nın 1. sürümünü konuşmuyor.",
+      "elsewhere": "Bu ajan, yazdığınız siteden farklı bir sitede yanıt veriyor."
     },
     "payload_too_large": "Bu, izin verilenden daha büyük.",
     "demo": "Demo'nun parçası değil: kendi Bragnan'ınızda bu çalışır."
@@ -1932,7 +1942,9 @@
         "card": "Bir ödeme kartının numarasını gönderecektir.",
         "trap": "Bu istek, Bragnan'ı yönlendirmek için yapılmış bir metni okudu. Sonlanana kadar, çıkan her şey sizi bekler. Neyin gönderildiğine ve kime gönderildiğine dikkatlice bakın.",
         "secondOpinion": "İkinci bir inceleme, bunun istediğiniz şey olmayabileceğini buldu: {why}",
-        "noOpinion": "Bragnan, bunun istediğiniz şey olduğunu kontrol edemedi, bu yüzden size soruyor."
+        "noOpinion": "Bragnan, bunun istediğiniz şey olduğunu kontrol edemedi, bu yüzden size soruyor.",
+        "ownCheck": "Sizin veya yöneticinizin yazdığı bir kontrol size soruyor: {why}",
+        "ownCheckFailed": "“{why}” kontrolü çalışmadı, bu yüzden Bragnan size soruyor."
       },
       "approve": "İzin ver",
       "deny": "Reddet",
@@ -2035,7 +2047,16 @@
         "phone_who": "Kim cevaplıyor",
         "phone_goal": "Aramanın amacı",
         "phone_may_tell": "Sizinle ilgili ne söylenebilir",
-        "phone_language": "Aramanın dili"
+        "phone_language": "Aramanın dili",
+        "pack": "Paket",
+        "pack_skills": "Açık beceriler",
+        "pack_automations": "Eklenen, duraklatılan otomasyonlar",
+        "pack_automations_on": "Hemen başlayan otomasyonlar",
+        "pack_connections": "Anahtarınızı bekleyecek bağlantılar",
+        "pack_instructions": "Belleğinizde tutulan talimatlar",
+        "coding_agent": "Kodlama aracısı",
+        "works_in": "Çalıştığı yer",
+        "task": "İş"
       },
       "oneByOne": "Tek tek yanıtla",
       "together": "Hepsini bir kerede yanıtla ({count})",
@@ -3235,6 +3256,87 @@
     "hint_free": "Yalnızca bir yöneticinin Bragnan'ın size sormadan hareket etmesine izin verdiği yerlerde.",
     "hint_always": "Ayrıca kalıcı olarak izin verdiğiniz eylemler için de. Her bakış bir kısa istek daha demektir ve bütçenizden sayılır.",
     "hint_never": "İzin verilen şey hemen gerçekleşir."
+  },
+  "ownChecks": {
+    "title": "Kendi kontrolleriniz",
+    "sharedTitle": "Herkes için kontroller",
+    "intro": "Kontrol, Bragnan'ın bir eyleminden hemen önce veya hemen sonra çalışan birkaç satır JavaScript'tir. Bragnan'ın size sormasını, eylemi reddetmesini veya getirdiği sonucu değiştirmesini sağlayabilir. Yalnızca Bragnan'ı durdurabilir: diğer kurallarınız hâlâ geçerlidir. İnternete veya dosyalarınıza erişimi yoktur.",
+    "sharedIntro": "Bunlar, buradaki her kişinin isteklerinde, kendi kontrollerinden önce çalışır. Kişiler, programı değil, kontrollerin adlarını ve baktıkları eylemleri görür.",
+    "add": "Kontrol ekle",
+    "start": "Hazır bir kontrolden başla",
+    "blank": "Boş bir program",
+    "ask": "Bragnan'dan bir tane yazmasını iste",
+    "askRequest": "Benim için bir kontrol yaz (Bragnan'ım, İzinler, Kendi kontrolleriniz). İstediğim: ",
+    "everyAction": "Her eylem",
+    "runs": {
+      "before": "Eylemden önce",
+      "after": "Eylemden sonra",
+      "both": "Eylemden önce ve sonra"
+    },
+    "state": {
+      "on": "Açık",
+      "off": "Kapalı",
+      "problem": "Çalışmıyor"
+    },
+    "problem": {
+      "time": "Son seferde bu kontrol çok uzun sürdü",
+      "memory": "Son seferde bu kontrol çok fazla bellek kullandı",
+      "error": "Son seferde bu kontrol bir hata nedeniyle durdu",
+      "then": "Çalışmadığı sürece eylem bir yanıt bekler ve okuması gereken bir sonuç Bragnan'a verilmez. Programı düzeltin veya kontrolü kapatın."
+    },
+    "use": "Bu kontrolü kullan",
+    "useOf": "“{name}” kontrolünü kullan",
+    "editOf": "“{name}” kontrolünü değiştir",
+    "removeOf": "“{name}” kontrolünü kaldır",
+    "removeSure": "Bragnan onsuz devam eder. Program saklanmaz.",
+    "given": "Buradaki herkes için kontroller",
+    "givenIntro": "Bir yönetici tarafından yazıldılar. Bunlar da isteklerinizde çalışır.",
+    "from": "Şuradan başla",
+    "name": "Ad",
+    "nameHint": "Kontrol sorduğunda veya reddettiğinde bunu okursunuz.",
+    "tools": "Baktığı eylemler",
+    "toolsHint": "Her eyleme bakmak için hiçbirini seçmeyin.",
+    "program": "Program",
+    "programHint": "before(action) ask(“why”), refuse(“why”) veya hiçbir şey döndürür. after(action, result) yeni metni veya hiçbir şeyi döndürür.",
+    "trial": {
+      "title": "Dene",
+      "about": "Program yalnızca hayali bir eylem üzerinde çalışır: hiçbir şey yapılmaz.",
+      "tool": "Eylem",
+      "args": "Bragnan'ın ona vereceği şey",
+      "argsHint": "JSON olarak, süslü parantezler arasında.",
+      "argsWrong": "Bu, süslü parantezler arasında JSON değil.",
+      "result": "Eylemin geri getireceği şey",
+      "run": "Dene",
+      "pass": "Eylem devam ederdi",
+      "ask": "Size sorulurdu",
+      "refuse": "Eylem reddedilirdi",
+      "fails": "Program çalışmıyor",
+      "changed": "Bragnan'ın alacağı şey",
+      "empty": "Hiçbir şey",
+      "logs": "Programın yazdığı şey"
+    },
+    "examples": {
+      "ours": {
+        "name": "Sadece bizim adreslerimiz",
+        "about": "Listelediğiniz alan adlarının dışındaki bir adrese e-postayı reddeder."
+      },
+      "night": {
+        "name": "Gece değil",
+        "about": "Bir şey 22:00 ile 07:00 arasında gönderilmeden önce size sorar. Saatleri siz seçersiniz."
+      },
+      "alone": {
+        "name": "Yalnız yapılan hiçbir şey",
+        "about": "Az önce kimsenin istemediği bir değişiklikten önce size sorar, örneğin bir otomasyonun yaptığı değişiklik."
+      },
+      "words": {
+        "name": "Burada kalan kelimeler",
+        "about": "Listelediğiniz kelimelerden birini gönderecek olanı reddeder, örneğin bir proje adı."
+      },
+      "numbers": {
+        "name": "Uzun numaralar gizli",
+        "about": "Bragnan okumadan önce e-postalardan ve dosyalardan kart ve hesap numaralarını çıkarır."
+      }
+    }
   },
   "hidePersonal": {
     "title": "Kişisel verileriniz",
@@ -6027,7 +6129,8 @@
       "tabs": "Açık sekmelere bak",
       "open": "Bir sayfa aç",
       "page": "Bir sayfayı oku",
-      "use": "Bir sayfada işlem yap"
+      "use": "Bir sayfada işlem yap",
+      "code": "Bir kodlama aracısına iş verin"
     },
     "acts": {
       "press": "“{name}” öğesine basma",
@@ -6093,7 +6196,11 @@
       "never": "okumak için sormaz; işlem yapmak her zaman sorar"
     },
     "browser": "Tarayıcı",
-    "browserOff": "Bir yönetici bunu Yönetim, Özellikler bölümünden açabilir."
+    "browserOff": "Bir yönetici bunu Yönetim, Özellikler bölümünden açabilir.",
+    "allowsAgents": "{count, plural, one {# kodlama aracısı} other {# kodlama aracısı}}",
+    "codingAgent": "{name}'e iş verin",
+    "commandsAsked": "her komutundan önce size sorulur",
+    "commandsAlone": "komutları kendisi başlatır"
   },
   "people": {
     "forMe": "Sizin için davetler",
@@ -7197,6 +7304,7 @@
       "label": "Hangi beceriler gösterilsin",
       "mine": "Becerilerim",
       "learned": "Öğrenildi",
+      "packs": "Paketler",
       "catalog": "Katalog"
     },
     "search": "Becerilerinizde ara",
@@ -7718,6 +7826,146 @@
         "hint_propose": "Bragnan öğrendiklerini önerir ve siz onaylayana kadar hiçbir şey değişmez.",
         "value_off": "Öğrenmeyin",
         "hint_off": "Bragnan kendi başına hiçbir şey saklamaz. Yine de ondan bir beceri yazmasını isteyebilirsiniz."
+      }
+    },
+    "show": {
+      "open": "Nasıl yaptığınızı gösterin",
+      "title": "Nasıl yaptığınızı gösterin",
+      "noScreen": "Bu tarayıcı ekran paylaşamaz. Bilgisayardaki bir tarayıcı kullanın.",
+      "intro": "Bragnan izlerken işi bir kez yapın. Bir pencere seçin, her zamanki gibi yapın ve ne yaptığınızı söyleyin. Ardından istediğiniz resimleri saklayın ve Bragnan bunlardan onayınıza sunulmak üzere bir beceri yazar. En fazla {$demonstrationMinutes} dakika sürer.",
+      "what": "Ne göstereceksiniz?",
+      "whatExample": "Aylık faturayı hazırlayın",
+      "voice": "Söylediklerimi yazın",
+      "voiceHint": "Sesiniz, Benim Bragnan'ım, Ses bölümünde seçilen sesle, ilerledikçe metne dönüştürülür.",
+      "noVoice": "Tarayıcının kendi sesi, başka bir pencerede çalışırken dinlemez. Bu sunucunun sesini veya Benim Bragnan'ım, Ses bölümünde bir sağlayıcı seçin. Açıklamalarınızı sonunda da yazabilirsiniz.",
+      "careful": "Pencerenin gösterdiği her şey bir resme dahil olabilir. Tüm ekran yerine tek bir pencere paylaşın ve parola, banka sayfası veya özel mesaj açmayın.",
+      "needsSight": "Bragnan'ın resimleri gören bir modele ihtiyacı vardır. Sesiniz yazıya dökülmüyorsa, mesajınızı göndermeden önce hiçbir şey bu sayfadan ayrılmaz.",
+      "start": "Bir pencere seçin",
+      "failed": "Ekran paylaşılamadı. Tekrar deneyin veya başka bir pencere seçin.",
+      "kept": "{count, plural, =0 {Henüz resim yok} one {# resim saklandı} other {# resim saklandı}}",
+      "goOnSpeaking": "Diğer pencerede işinizi yapın ve ne yaptığınızı, nedenini ve bir seferden diğerine neyin değiştiğini söyleyin. İşiniz bittiğinde buraya dönün.",
+      "goOn": "Diğer pencerede işinizi yapın. İşiniz bittiğinde buraya dönün: resimlerin söylemediğini o zaman yazabilirsiniz.",
+      "stop": "Bitti",
+      "writing": "Son sözleriniz yazılıyor…",
+      "review": "Vermek istemediğiniz resimleri çıkarın. Bunlar sıralarına göre burada, en fazla {$demonstrationPictures} tane: tüm zamanı en iyi kapsayanlar.",
+      "nothing": "Hiç resim kalmadı. Tekrar gösterin.",
+      "pictures": "Gösterimin resimleri",
+      "picture": "{when} anındaki ekran",
+      "remove": "{when} anındaki resmi çıkarın",
+      "lost": "{count, plural, one {Söylediklerinizin bir anı yazılamadı. Aşağıdaki metni tamamlayın.} other {Söylediklerinizin # anı yazılamadı. Aşağıdaki metni tamamlayın.}}",
+      "said": "Söyledikleriniz",
+      "saidHint": "Düzeltin veya resimlerin göstermediğini yazın.",
+      "varies": "Her seferinde değişenler",
+      "variesHint": "Örneğin müşteri, ay veya tutar. Bragnan her seferinde bunu soracaktır.",
+      "next": "Mesajınız resimlerle hazırlanır ve hazır olduğunuzda gönderirsiniz.",
+      "again": "Tekrar gösterin",
+      "hand": "Mesajı hazırlayın",
+      "noPictures": "Resimler hazırlanamadı. Tekrar deneyin.",
+      "fileName": "gösterim-{n}",
+      "request": {
+        "begin": "Bunu nasıl yaptığımı öğrenin: “{title}”. {count, plural, one {Ekli resim, yaparken ekranımı gösteriyor.} other {Ekli # resim, yaparken ekranımı gösteriyor: her birinin zamanıyla birlikte sıralarına göre numaralandırılmıştır.}}",
+        "said": "Bu arada söylediklerim, zamanıyla birlikte:",
+        "varies": "Her seferinde değişenler: {what}",
+        "end": "Anladıklarınızı birkaç adımda bana söyleyin ve daha ileri gitmeden önce net olmayanı sorun. Ardından bundan bir beceri yapın: ne zaman kullanılacağı, önce ne sorulacağı, yalnızca bu sefer için geçerli olmayan genel kelimelerle adımlar, hangilerini kendinizin yapabileceği ve hangilerinin bana ait olduğu."
+      }
+    }
+  },
+  "packs": {
+    "title": "Paketler",
+    "intro": "Birlikte çalışan beceriler, otomasyonlar, bağlantılar ve talimatlar. Bir paketi eklemeden önce içindeki her şeyi görür, istediğinizi alır ve hepsini tekrar kaldırabilirsiniz.",
+    "empty": "Burada paket yok.",
+    "off": "Bu örnekte paketler kapalı. Eklenenler kalır.",
+    "offForYou": "Bu örnekte paketler sizin için kapalı. Bir yönetici bunları açabilir.",
+    "offShort": "Bu örnekte paketler kapalı",
+    "turnOn": "Aç",
+    "fromFile": "Dosyadan ekle",
+    "back": "Tüm paketler",
+    "added": "Eklendi",
+    "addedInfo": "Bu paketi veya bir kısmını eklediniz.",
+    "count": {
+      "skill": "{count, plural, one {# beceri} other {# beceri}}",
+      "automation": "{count, plural, one {# otomasyon} other {# otomasyon}}",
+      "connection": "{count, plural, one {# bağlantı} other {# bağlantı}}",
+      "instruction": "{count, plural, one {# talimat} other {# talimat}}"
+    },
+    "madeBy": "{author} tarafından yapıldı, sürüm {version}",
+    "madeByNobody": "Sürüm {version}. Dosyası kimin yaptığını söylemiyor.",
+    "strangerTitle": "Bunu başkası yazdı",
+    "stranger": "İçindekileri okuyun ve yalnızca anladıklarınızı alın. Becerileri onaylamanızı bekleyecek, otomasyonları duraklatılmış olarak gelecek. Bir talimat eklendiği anda sayılır.",
+    "nextTitle": "İşte burada",
+    "next": "Bragnan'a kendiniz hakkında biraz bilgi verin, böylece ekledikleriniz sizin için yararlı olur.",
+    "nextAsk": "Bragnan'ın bana sormasına izin ver",
+    "firstMessage": "Az önce “{name}” paketini ekledim. Benim için yararlı olması için bilmeniz gereken birkaç şeyi sorun.",
+    "what": "Ne eklenmeli",
+    "kinds": {
+      "skill": {
+        "title": "Beceriler",
+        "intro": "Bragnan'ın sorduğunuz şeye uyduğunda izlediği iş yapma yolları.",
+        "introFile": "Bragnan'ın izlediği iş yapma yolları. Her biri, onaylayana kadar Beceriler'de bekler."
+      },
+      "automation": {
+        "title": "Otomasyonlar",
+        "intro": "Bragnan'ın kendi başına, zamanında yaptığı şeyler. Her çalıştırma bir istek gibi maliyetlidir.",
+        "introFile": "Bragnan'ın kendi başına, zamanında yaptığı şeyler. Duraklatılmış olarak gelirler ve her çalıştırma bir istek gibi maliyetlidir."
+      },
+      "connection": {
+        "title": "Bağlantılar",
+        "intro": "Kullanabileceği hizmetler. Kendi anahtarınızı vermeden hiçbir şey bağlanmaz.",
+        "introFile": "Kullanabileceği hizmetler. Pakette anahtar yok: sizinkini verene kadar hiçbir şey bağlanmaz."
+      },
+      "instruction": {
+        "title": "Talimatlar",
+        "intro": "Bragnan'ın her konuşmada aklında tuttuğu şeyler. Bunları belleğinizde bulursunuz.",
+        "introFile": "Bragnan'ın her konuşmada aklında tutacağı şeyler. Yalnızca kendinizin yazacağı talimatları alın."
+      }
+    },
+    "start": "Otomasyonları hemen başlat",
+    "startHint": "Aksi takdirde duraklatılmış olarak gelirler ve her birini Otomasyonlar'da siz başlatırsınız.",
+    "states": {
+      "brought": "Eklendi",
+      "broughtInfo": "Bu paket onu getirdi.",
+      "there": "Sende var",
+      "thereInfo": "Zaten buna sahipsin: hiçbir şey değişmez.",
+      "role": "İzin verilmiyor",
+      "roleInfo": "Rolün buna izin vermiyor. Bir yöneticiye sor.",
+      "unknown": "Mevcut değil",
+      "unknownInfo": "Bu Bragnan sürümünde yok."
+    },
+    "byHand": "Bragnan önce bu sunucuya ne yapabileceğini sorar, sonra siz kabul edersiniz.",
+    "connect": "Bağla",
+    "wholeSkill": "Hepsini oku",
+    "files": "Bu dosyalarla: {files}",
+    "add": "{count, plural, =0 {Ekle} one {# şey ekle} other {# şey ekle}}",
+    "chooseFirst": "Önce bir şey seç",
+    "isAdded": "{name} eklendi.",
+    "remove": "Kaldır",
+    "removeConfirm": "“{name}”in getirdiklerini kaldırsın mı? O zamandan beri değiştirdikleriniz veya anahtar verdiğiniz şeyler kalır. Bragnan ile gelen beceriler de kalır.",
+    "removed": "Kaldırıldı.",
+    "removedKept": "{count, plural, =0 {Hiçbir şey kaldırılmadı.} one {# şey kaldırıldı.} other {# şey kaldırıldı.}} Artık sizin ve hâlâ orada: {kept}.",
+    "make": {
+      "open": "Paket oluşturun",
+      "title": "Paket oluşturun",
+      "intro": "Sahip olduklarınız arasından bir araya gelenleri seçin. Bir dosya alırsınız ve kime verirseniz o kişi kendi Bragnan'ına ekler.",
+      "name": "Ad",
+      "about": "Ne işe yaradığı",
+      "aboutHint": "Alan kişi için bir iki cümle.",
+      "author": "Yapan",
+      "authorHint": "Sadece bilinmesini istiyorsanız.",
+      "items": "İçerdikleri",
+      "itemsHint": "Bir pakete asla anahtar veya parola girmez.",
+      "itemsPick": "Seçin",
+      "nothing": "Eşleşen bir şey yok.",
+      "readFirst": "Dosya, yazdıklarınızı kelimesi kelimesine söyler: istekler, adımlar, talimatlar. Birine vermeden önce okuyun.",
+      "save": "Kaydet",
+      "made": "Paketin kaydedildi.",
+      "refused": {
+        "secret": "Pakete konulamaz: parola veya anahtara benzeyen bir şey içeriyor.",
+        "program": "Pakete konulamaz: sizin için onaylanmış bir program çalıştırıyor.",
+        "once": "Pakete konulamaz: yalnızca bir kez gerçekleşir.",
+        "webhook": "Pakete konulamaz: gizli bir adres onu başlatır.",
+        "tied": "Pakete konulamaz: bir listenize, etiketinize veya hizmetinize bağlı.",
+        "address": "Pakete konulamaz: adresi size ait.",
+        "long": "Pakete konulamaz: bir talimat için çok uzun."
       }
     }
   },
@@ -8887,7 +9135,10 @@
       "not_oauth": "Bu sunucu erişim istiyor ancak Bragnan'ın kullanabileceği bir oturum açma sunmuyor. Bunun yerine bir erişim anahtarı girin.",
       "no_pkce": "Bu sunucunun oturum açması yeterince güvenli değil (PKCE yok).",
       "no_registration": "Bu sunucu, Bragnan'ın oturum açmak için kaydolmasına izin vermiyor. Bunun yerine bir erişim anahtarı girin.",
-      "invalid_response": "Sunucunun oturum açma yanıtı beklenmedik bir şekilde geldi."
+      "invalid_response": "Sunucunun oturum açma yanıtı beklenmedik bir şekilde geldi.",
+      "not_agent": "Bu adreste hiçbir ajan bulunamadı.",
+      "agent_version": "Bu ajan, Bragnan'ın bildiği şekilde A2A'nın 1. sürümünü konuşmuyor.",
+      "elsewhere": "Bu ajan, yazdığınız siteden farklı bir sitede yanıt veriyor, bu nedenle belirteciniz gönderilmedi. O sitenin adresini yazın."
     },
     "endpoint": {
       "title": "Bragnan'ı diğer uygulamalardan kullanın",
@@ -8960,6 +9211,28 @@
       "open": "Açın",
       "outside": "Asistanınız az önce dışarıdan bir şey okudu (bir web sayfası gibi). Bağlamadan önce bunun hizmetin kendi adresi olduğundan emin olun.",
       "token": "{name} erişim belirteci"
+    },
+    "agent": {
+      "kind": "Ajan",
+      "info": "Bragnan dışında, A2A konuşan bir ajan. Asistanınız ona bir şeyler sorar ve yanıtlarını okur, ancak sohbetlerinizi görmez.",
+      "url": "Ajanın adresi",
+      "urlHint": "Ajanın sitesi veya kartının adresi, örneğin https://example.org/.well-known/agent-card.json.",
+      "tokenHint": "Ajan bir tane isterse. Şifrelenmiş olarak saklanır, bir daha asla gösterilmez ve yalnızca yukarıda yazdığınız siteye gönderilir.",
+      "risks": "Asistanınızın bu ajana gönderdiği şeyler Bragnan'dan ayrılır, bu nedenle önce size sorar. Yalnızca güvendiğiniz bir ajan ekleyin.",
+      "sends": "Bir mesaj gönderir",
+      "sendsInfo": "Gönderdiği şeyler Bragnan'dan ayrılır, bu nedenle önce size sorar.",
+      "answersAt": "{address} adresinde yanıt verir",
+      "tools": {
+        "ask": "Ajana sor",
+        "follow": "Bir görevi takip et",
+        "followAbout": "Bu ajanın üzerinde çalıştığı bir göreve bakar ve bitmesini bekler."
+      },
+      "errors": {
+        "unreachable": "Ajana ulaşılamadı.",
+        "unauthorized": "Ajan belirteci reddetti veya bir tane istiyor.",
+        "timeout": "Ajan yanıt vermek için çok uzun sürdü.",
+        "refused": "Ajan bir hata bildirdi."
+      }
     }
   },
   "oauth": {
@@ -10974,7 +11247,12 @@
       "admin_user_provisioned": "Şirket dizini bir hesap oluşturdu",
       "admin_group_roles_changed": "Grupların verdiği roller değiştirildi",
       "admin_directory_key_created": "Şirket dizini için bir anahtar oluşturuldu",
-      "admin_directory_key_revoked": "Şirket dizininin anahtarı iptal edildi"
+      "admin_directory_key_revoked": "Şirket dizininin anahtarı iptal edildi",
+      "pack_added": "Bir paket eklendi",
+      "pack_removed": "Bir paket kaldırıldı",
+      "own_check_added": "Kendine ait bir kontrol ekledi",
+      "own_check_changed": "Kendine ait bir kontrolü değiştirdi",
+      "own_check_removed": "Kendine ait bir kontrolü kaldırdı"
     },
     "areas": {
       "admin": "yönetim",
@@ -11723,7 +12001,10 @@
       "find_contact": "Bir kişi bulun",
       "set_goal": "Bir hedefe bağlı kal",
       "list_goals": "Hedefleri listele",
-      "change_goal": "Bir hedefi değiştir"
+      "change_goal": "Bir hedefi değiştir",
+      "list_packs": "Paketleri listele",
+      "add_pack": "Paket ekle",
+      "computer_code": "Bilgisayarımdaki bir kodlama aracısına iş verin"
     },
     "about": {
       "addresses_create": "Size ulaşan bir takma ad veya geçici adres oluşturur.",
@@ -11882,7 +12163,10 @@
       "find_contact": "Bağladığınız adres defterlerinde bir adres, numara veya doğum günü bulur.",
       "set_goal": "Ulaşmak istediğiniz bir şeye, tekrar tekrar sorulmadan, turdan tura bağlı kalır.",
       "list_goals": "Bragnan'ın sizin için bağlı kaldığı hedefleri ve her birinin durumunu gösterir.",
-      "change_goal": "Bir hedefi duraklatır, devam ettirir, vazgeçer veya kaç tur sürebileceğini değiştirir."
+      "change_goal": "Bir hedefi duraklatır, devam ettirir, vazgeçer veya kaç tur sürebileceğini değiştirir.",
+      "list_packs": "Bragnan ile gelen paketleri ve her birinin içerdiklerini listeler.",
+      "add_pack": "Bir arada olan becerileri, otomasyonları ve talimatları tek seferde ekler.",
+      "computer_code": "Bilgisayarınıza kurduğunuz bir kodlama aracısının bir proje üzerinde çalışmasını sağlar."
     },
     "details": {
       "addresses_create": "Bu sunucunun alan adında, ana adresinize ileten bir adres oluşturur: istediğiniz isimde bir takma ad veya örneğin bir kayıt için rastgele isimli geçici bir adres. Geçici olan, verilen süreden sonra (bir saatten {$addressDays} güne kadar) almayı durdurur. Her adresi var olmadan önce onaylarsınız.",
@@ -12041,7 +12325,10 @@
       "find_contact": "Bragnan'ım, Kişiler bölümünde bağladığınız adres defterlerini ad, kuruluş, adres veya numaraya göre arar: e-posta adresleri, telefon numaraları, kuruluş, doğum günü, posta adresi. Yalnızca okur: orada hiçbir şey değiştirilmez ve kimseye hiçbir şey gönderilmez. Buldukları, size yanıt veren modele verilir.",
       "set_goal": "Bragnan hedefinizi korur ve konuşmada kendi kendine, bir turdan diğerine devam eder. Her turdan sonra kısa bir kontrol, hedefe ulaşılıp ulaşılmadığını söyler. Hedefe ulaşıldığında, yalnızca siz yardım edebildiğinizde, bir tur başarısız olduğunda veya turlar tükendiğinde (varsayılan olarak {$goalTurns}, en fazla {$goalTurnsMost}) durur. Her tur bir istek gibi maliyetlidir ve bütçenizden sayılır. Aksi karar vermediyseniz başlamadan önce size sorulur ve sizin onayınızı gerektiren her şey yine de her turda size sorar. Aynı anda {$goalsOpen} hedef devam edebilir.",
       "list_goals": "Hedeflerinizi, her birinin kaç tur kullandığını ve son kontrolün ne söylediğini okur. Hiçbir şeyi değiştirmez.",
-      "change_goal": "Yalnızca siz istediğinizde. Duraklatma, devam eden turun bitmesine izin verir. Devam ettirme, turlar tükendiğinde {$goalTurns} daha fazla tur verir. Bir hedeften vazgeçme, yaptığı şeyi durdurur ve yapılanlar konuşmasında kalır. Başka birinin hedefi görülemez veya değiştirilemez."
+      "change_goal": "Yalnızca siz istediğinizde. Duraklatma, devam eden turun bitmesine izin verir. Devam ettirme, turlar tükendiğinde {$goalTurns} daha fazla tur verir. Bir hedeften vazgeçme, yaptığı şeyi durdurur ve yapılanlar konuşmasında kalır. Başka birinin hedefi görülemez veya değiştirilemez.",
+      "list_packs": "Bragnan, kendisiyle gelen paketleri, her birinin içerdiklerini ve bunlardan zaten sahip olduklarını görür. Bir dosyadan eklediğiniz paketleri okumaz. Hiçbir şeyi değiştirmez.",
+      "add_pack": "Bragnan, kendisiyle gelen bir paketi veya bir kısmını ekler: becerileri etkinleştirilir, talimatları belleğinize gider, otomasyonları hemen başlamasını söylemediğiniz sürece duraklatılmış olarak gelir ve bağlantıları bir anahtar verene kadar bekler. İçerdiği her şeyle birlikte önce size sorulur, aksine karar vermediyseniz. Bir dosyadan paket ekleyemez: bunu Beceriler, Paketler bölümünde yaparsınız, orada hepsini görürsünüz. İstediğiniz zaman orada bir paketi kaldırabilirsiniz.",
+      "computer_code": "Bilgisayarınıza kurduğunuz ve oturum açtığınız, Bragnan'ın değiştirmesine izin verdiğiniz bir klasördeki Claude Code veya Codex gibi bir kodlama aracısına bir iş parçası verir. En fazla {$codingAgentMinutes} dakika boyunca orada kendi başına çalışır, ardından Bragnan yanıtını okur. Bilgisayarda veya Bragnan'da, o aracı için aksini seçmediyseniz, her seferinde size sorar; dışarıdan bir şey okuduktan sonra her zaman size sorar. Bilgisayar, bir komuttan önce veya aracı klasöründen ayrılmadan önce size tekrar sorar. Bir kodlama aracısı, o bilgisayarda sizinle aynı haklara sahiptir: sormayan bir aracı geri tutulmaz. Kullandığı şey, kendi hesabınızdan üreticisiyle sayılır."
     }
   },
   "notFound": {
@@ -13138,6 +13425,18 @@
         "value_on": "Açık: asistan, hedefe ulaşılana kadar kendi kendine devam eder",
         "value_off": "Kapalı: hiçbir hedef devam etmez ve her istek yanıtıyla biter"
       },
+      "feature_packs": {
+        "name": "Paketler",
+        "about": "Beceriler, otomasyonlar, bağlantılar ve talimatlar bir arada, örneğin günlük yaşam, serbest çalışma veya eğitim için. İnsanlar bir paketi bir kerede ekler, bir kerede kaldırır ve yaptıkları paketleri birbirlerine verir. Bir paketteki hiçbir şey herhangi bir yere giriş yapmaz.",
+        "value_on": "Açık: insanlar paket ekler ve asistan uygun olanı önerir",
+        "value_off": "Kapalı: hiçbir paket eklenmez; eklenenler kalır ve yine de kaldırılabilir"
+      },
+      "feature_demonstrations": {
+        "name": "Bir gösterimden öğrenme",
+        "about": "Beceriler'de kişiler, bir şeyi nasıl yaptıklarını ekranlarında gösterebilir ve sesli olarak söyleyebilir. İstedikleri resimleri saklarlar ve asistan bunlardan bir beceri yazar ve bu beceri onların incelemesini bekler. Resimler, konuştukları modele gider, bu nedenle ekranda ne varsa o da gider.",
+        "value_on": "Açık: kişiler bir şeyi nasıl yaptıklarını gösterebilir",
+        "value_off": "Kapalı: bir beceri yazılır, istenir veya içe aktarılır"
+      },
       "feature_mcp_screens": {
         "name": "Bağlı hizmetlerin ekranları",
         "about": "Bağlı bir hizmet (MCP), sonucunu yanıtın altında kendi sayfasında gösterebilir: bir harita, bir plan, bir pano. Bu sayfa yalnızca bu sonucu alır ve değiştirmek istediği şey için önce kişiye sorar.",
@@ -13167,6 +13466,12 @@
         "about": "Kimseye sorulmayan önemli bir eylemden önce, modele yapılan kısa bir istek, eylemi kişinin istediğiyle karşılaştırır. Uymadığında, kişiye nedeniyle birlikte sorulur. Bu, asistanın yalnızca daha fazla sormasına neden olur.",
         "value_on": "Açık: asistanın özgürce hareket ettiği yerlerde ve her kişinin istediği her yerde",
         "value_off": "Kapalı: izin verilen şey hemen gerçekleşir"
+      },
+      "feature_own_checks": {
+        "name": "Kendi kontrolleriniz",
+        "about": "Kişiler, asistanın bir eyleminden önce veya sonra çalışan birkaç satır JavaScript yazar. Bir kontrol, asistanın sormasını, eylemi reddetmesini veya getirdiği şeyi değiştirmesini sağlayabilir. Diğer kuralların izin verdiğinden daha fazlasına asla izin vermez.",
+        "value_on": "Açık: herkes kendi kontrolünü Benim Bragnan, İzinler bölümünde yazar ve yöneticiler herkesinkini Yönetim, Örnek bölümünde yazar.",
+        "value_off": "Kapalı: hiçbir kontrol çalışmaz ve halihazırda yazılmış olanlar saklanır."
       },
       "feature_traps": {
         "name": "Tuzaklar ve sırlar",
@@ -13211,6 +13516,18 @@
         "about": "Programların ve tarayıcıların çalıştığı diğer makinelerin kodları.",
         "codes": "Kodlar",
         "codesHint": "Her makinenin yazdırdığı, boşluklarla ayrılmış kod. Şifrelenmiş olarak saklanır."
+      },
+      "feature_coding_agents": {
+        "name": "Kişilerin bilgisayarlarındaki kodlama aracıları",
+        "about": "Asistan, kişilerin kendi bilgisayarlarına kurduğu ve oturum açtığı Claude Code, Codex veya OpenCode gibi bir kodlama aracısına iş verebilir. Her kişi, kendi bilgisayarında, seçtiği klasörlerde buna izin verir. Bir kodlama aracısı, orada kişiyle aynı haklara sahiptir.",
+        "value_on": "Açık: asistan, kullanıcıların izin verdiği yerlerde onlara iş verebilir",
+        "value_off": "Kapalı: hiçbir kodlama aracısına iş verilmez"
+      },
+      "feature_outside_agents": {
+        "name": "Bragnan dışındaki ajanlar",
+        "about": "Kişiler, başka yerlerde çalışan ve ajanlar arasındaki açık protokol olan A2A'yı konuşan ajanlar ekleyebilir. Asistan onlara bir şeyler sorar veya iş verir ve bir şey göndermeden önce kişiye sorar. Bir ajanın yanıtı asla bir emir olarak alınmaz.",
+        "value_on": "Açık: kişiler dışarıdan ajan ekleyebilir",
+        "value_off": "Kapalı: kimse bir tane ekleyemez ve daha önce eklenenler kullanılmaz"
       }
     },
     "amounts": {

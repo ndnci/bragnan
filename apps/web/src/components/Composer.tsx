@@ -281,8 +281,12 @@ export function Composer({
   // A request prepared elsewhere replaces the text, for the person to read, change and send.
   useEffect(() => {
     if (composerDraft === null) return;
+    const files = useUi.getState().composerFiles;
     setComposerDraft(null);
-    queueMicrotask(() => setText(composerDraft));
+    queueMicrotask(() => {
+      setText(composerDraft);
+      if (files.length > 0) setDraft((d) => addFiles(d, files, null));
+    });
   }, [composerDraft, setComposerDraft]);
 
   const addPicked = useCallback((list: FileList) => {

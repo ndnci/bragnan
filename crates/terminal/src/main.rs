@@ -1,15 +1,18 @@
 //! `bragnan` on a person's computer (ADR-0113): their assistant in a terminal, over the HTTP API.
 
+mod acp;
 mod api;
 mod apps;
 mod ask;
 mod automations;
 mod brief;
+mod checks;
 mod computer;
 mod contacts;
 mod features;
 mod goals;
 mod layouts;
+mod packs;
 mod places;
 mod proposals;
 mod run;
@@ -204,10 +207,20 @@ enum Cmd {
         /// Only those with these words
         search: Option<String>,
     },
+    /// Programs of yours that run before or after an action, and can ask you or refuse it
+    Checks {
+        #[command(subcommand)]
+        action: Option<CheckCmd>,
+    },
     /// What your assistant keeps at by itself, turn after turn
     Goals {
         #[command(subcommand)]
         action: Option<GoalCmd>,
+    },
+    /// Skills, automations, connections and instructions that go together
+    Packs {
+        #[command(subcommand)]
+        action: Option<PackCmd>,
     },
     /// Your apps, and their pages on the web
     Apps {
@@ -267,6 +280,12 @@ enum Cmd {
     Computer {
         #[command(subcommand)]
         action: Option<computer::ComputerCmd>,
+    },
+    /// Bragnan in a code editor that speaks the Agent Client Protocol: the editor starts this by itself
+    Acp {
+        /// Pair this computer first, as an editor asks it in a terminal of its own
+        #[arg(long)]
+        pair: bool,
     },
     /// Each screen of the app, and what does the same here
     Places,
@@ -664,6 +683,57 @@ enum AppCmd {
 }
 
 #[derive(Subcommand)]
+enum CheckCmd {
+    /// One with its program, and what it said when it did not work
+    Show { check: String },
+    /// Add one from a file of JavaScript with a function `before`, `after` or both
+    Add {
+        name: String,
+        file: PathBuf,
+        /// The actions it looks at, such as mail_send; without any, all of them
+        #[arg(long = "action", value_name = "TOOL")]
+        tools: Vec<String>,
+        /// For everyone on the instance (administrators)
+        #[arg(long)]
+        everyone: bool,
+    },
+    /// Give it another program or other actions
+    Change {
+        check: String,
+        file: Option<PathBuf>,
+        #[arg(long = "action", value_name = "TOOL")]
+        tools: Vec<String>,
+        /// It looks at every action
+        #[arg(long, conflicts_with = "tools")]
+        every_action: bool,
+    },
+    /// Turn one on
+    On { check: String },
+    /// Turn one off
+    Off { check: String },
+    /// Run a program on an action that is only imagined: nothing is done
+    Try {
+        file: PathBuf,
+        /// The action, such as mail_send
+        #[arg(long = "action", value_name = "TOOL")]
+        tool: String,
+        /// What it would be given, as JSON
+        #[arg(long)]
+        args: Option<String>,
+        /// What it would bring back, to try `after`
+        #[arg(long)]
+        result: Option<String>,
+    },
+    /// Remove one
+    Remove {
+        check: String,
+        /// Without asking
+        #[arg(long)]
+        yes: bool,
+    },
+}
+
+#[derive(Subcommand)]
 enum GoalCmd {
     /// Give one: its first turn begins at once
     Add {
@@ -693,6 +763,56 @@ enum GoalCmd {
     },
     /// Take one that is over out of the list
     Remove { goal: String },
+}
+
+#[derive(Subcommand)]
+enum PackCmd {
+    /// What one holds: a pack of the list, or a file of this computer
+    Show { pack: String },
+    /// Add one of the list, or a file of this computer
+    Add {
+        pack: String,
+        /// Only these things of it, by their key (can be repeated)
+        #[arg(long, value_name = "KEY")]
+        only: Vec<String>,
+        /// All that is usual but these (can be repeated)
+        #[arg(long, value_name = "KEY", conflicts_with = "only")]
+        without: Vec<String>,
+        /// Its automations begin at once (never those of a file)
+        #[arg(long)]
+        start: bool,
+        /// Without asking
+        #[arg(long)]
+        yes: bool,
+    },
+    /// Take away what one brought; what you changed since stays
+    Remove {
+        pack: String,
+        /// Without asking
+        #[arg(long)]
+        yes: bool,
+    },
+    /// What you have that could go in a pack
+    Parts,
+    /// Make one, as a file to give to others
+    Make {
+        name: String,
+        /// Something it holds, by its key in `bragnan packs parts` (can be repeated)
+        #[arg(long = "with", value_name = "KEY", required = true)]
+        with: Vec<String>,
+        /// What it is for
+        #[arg(long)]
+        about: Option<String>,
+        /// Who made it, when it is to be known
+        #[arg(long)]
+        author: Option<String>,
+        /// Where to write it
+        #[arg(long, short = 'o', value_name = "PATH")]
+        out: Option<PathBuf>,
+        /// Even over a file that is there
+        #[arg(long)]
+        force: bool,
+    },
 }
 
 #[derive(Subcommand)]
@@ -826,6 +946,9 @@ async fn run(cli: Cli) -> Result<u8> {
     // What needs no pairing.
     let command = match command {
         Cmd::Computer { action } => return computer::run(&store, action, out).await,
+        // The editor says itself that this computer is not paired.
+        Cmd::Acp { pair: false } => return acp::serve(&store).await.map(|()| 0),
+        Cmd::Acp { pair: true } => return pair_here(&store, None, None, out).await.map(|()| 0),
         other => other,
     };
     match &command {
@@ -843,7 +966,7 @@ async fn run(cli: Cli) -> Result<u8> {
     }
     let c = &mut Client::open(store.clone())?;
     match command {
-        Cmd::Pair { .. } | Cmd::Places | Cmd::Computer { .. } => {}
+        Cmd::Pair { .. } | Cmd::Places | Cmd::Computer { .. } | Cmd::Acp { .. } => {}
         Cmd::Logout => {
             // Signed out here whatever the server says; it is told when it answers.
             let told = c.call(reqwest::Method::POST, "/api/v1/auth/logout", None).await;
@@ -1120,6 +1243,31 @@ async fn run(cli: Cli) -> Result<u8> {
                 apps::web(c, &app, how, out).await?
             }
         },
+        Cmd::Checks { action } => match action {
+            None => checks::list(c, out).await?,
+            Some(CheckCmd::Show { check }) => checks::show(c, &check, out).await?,
+            Some(CheckCmd::Add {
+                name,
+                file,
+                tools,
+                everyone,
+            }) => checks::add(c, &name, &file, &tools, everyone, out).await?,
+            Some(CheckCmd::Change {
+                check,
+                file,
+                tools,
+                every_action,
+            }) => checks::change(c, &check, file.as_deref(), &tools, every_action, out).await?,
+            Some(CheckCmd::On { check }) => checks::turn(c, &check, true, out).await?,
+            Some(CheckCmd::Off { check }) => checks::turn(c, &check, false, out).await?,
+            Some(CheckCmd::Try {
+                file,
+                tool,
+                args,
+                result,
+            }) => checks::attempt(c, &file, &tool, args.as_deref(), result.as_deref(), out).await?,
+            Some(CheckCmd::Remove { check, yes }) => checks::remove(c, &check, yes, out).await?,
+        },
         Cmd::Goals { action } => match action {
             None => goals::list(c, out).await?,
             Some(GoalCmd::Add { goal, when, turns }) => {
@@ -1131,6 +1279,43 @@ async fn run(cli: Cli) -> Result<u8> {
             Some(GoalCmd::Turns { goal, turns }) => goals::turns_of(c, &goal, turns, out).await?,
             Some(GoalCmd::Stop { goal, yes }) => goals::stop(c, &goal, yes, out).await?,
             Some(GoalCmd::Remove { goal }) => goals::remove(c, &goal, out).await?,
+        },
+        Cmd::Packs { action } => match action {
+            None => packs::list(c, out).await?,
+            Some(PackCmd::Show { pack }) => packs::show(c, &pack, out).await?,
+            Some(PackCmd::Add {
+                pack,
+                only,
+                without,
+                start,
+                yes,
+            }) => {
+                let chosen = packs::Chosen {
+                    only,
+                    without,
+                    start,
+                    yes,
+                };
+                packs::add(c, &pack, chosen, out).await?
+            }
+            Some(PackCmd::Remove { pack, yes }) => packs::remove(c, &pack, yes, out).await?,
+            Some(PackCmd::Parts) => packs::parts(c, out).await?,
+            Some(PackCmd::Make {
+                name,
+                with,
+                about,
+                author,
+                out: to,
+                force,
+            }) => {
+                let new = packs::New {
+                    name,
+                    about,
+                    author,
+                    with,
+                };
+                packs::make(c, new, to.as_deref(), force, out).await?
+            }
         },
         Cmd::Chats { action } => match action {
             None => things::chats(c, out).await?,
