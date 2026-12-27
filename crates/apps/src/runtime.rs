@@ -87,18 +87,18 @@ pub trait Services: Send + Sync {
     fn notify(&self, title: String, body: String) -> BoxFuture<'_, Result<(), String>>;
 }
 
-/// What a script's top-level code gets while it is checked: nothing.
-struct NoServices;
+/// Nothing: what a script's top-level code gets while it is checked, and a program that has no permission.
+pub struct NoServices;
 
 impl Services for NoServices {
     fn fetch(&self, _req: HttpRequest) -> BoxFuture<'_, Result<HttpResponse, String>> {
-        Box::pin(async { Err("no requests while the app is checked".to_string()) })
+        Box::pin(async { Err("no requests from here".to_string()) })
     }
     fn secret(&self, _name: &str) -> BoxFuture<'_, Option<Zeroizing<String>>> {
         Box::pin(async { None })
     }
     fn notify(&self, _title: String, _body: String) -> BoxFuture<'_, Result<(), String>> {
-        Box::pin(async { Err("no notifications while the app is checked".to_string()) })
+        Box::pin(async { Err("no notifications from here".to_string()) })
     }
 }
 

@@ -46,6 +46,10 @@ A password, or a key whose form is not known, is not recognised. Keep them in th
 An administrator can have each text from outside read once more by the model, which says whether it gives orders to an assistant. It finds traps
 written in plain words, and it can be wrong. It is off by default: each page, email or file costs one more short request.
 
+## Rules of your own
+
+For a rule that none of these has, such as emails only to some addresses, write a [check](../guide/checks.md).
+
 ## Turning them on and off
 
 In **Administration → Features**, or with these variables:

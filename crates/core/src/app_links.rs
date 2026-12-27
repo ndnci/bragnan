@@ -52,6 +52,9 @@ pub fn person(id: Uuid) -> String {
     format!("/memory/people/{id}")
 }
 
+/// The inbox.
+pub const INBOX: &str = "/inbox";
+
 /// A subject of the inbox (ADR-0068).
 pub fn inbox_subject(id: Uuid) -> String {
     format!("/inbox/{id}")
@@ -177,6 +180,12 @@ pub fn known(link: &str) -> bool {
         same && pattern.iter().zip(&parts).all(|(want, part)| match *want {
             "{id}" => Uuid::parse_str(part).is_ok(),
             "{app}" => valid_app_id(part),
+            "{word}" => {
+                (1..=64).contains(&part.len())
+                    && part
+                        .bytes()
+                        .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-')
+            }
             "{date}" => part.len() == 10 && part.bytes().all(|b| b.is_ascii_digit() || b == b'-'),
             "{trail...}" => !part.is_empty(),
             want => want == *part,

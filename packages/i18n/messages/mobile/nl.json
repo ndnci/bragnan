@@ -377,6 +377,12 @@
       "silentInfo": "Alleen in deze inbox bewaard: geen melding op deze telefoon, je chats of e-mail.",
       "earlier": "Eén uur eerder",
       "later": "Eén uur later"
+    },
+    "again": {
+      "next": "Herinnering {when}",
+      "stop": "Stoppen met herinneren",
+      "stopped": "Geen herinneringen meer hierover.",
+      "start": "Me opnieuw herinneren"
     }
   },
   "tasks": {

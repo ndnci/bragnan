@@ -15,6 +15,7 @@ import {
   IconPlugConnected,
   IconPlus,
   IconRefresh,
+  IconRobot,
   IconTerminal2,
   IconTrash,
   IconX,
@@ -39,12 +40,16 @@ import {
 } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { rich } from "@/lib/rich";
+import { useUi } from "@/lib/store";
 import { useRelativeTime } from "@/lib/time";
 import { DisabledReason, InfoBadge } from "../Explain";
 import { McpProposalCard, McpSignInOffer, useMcpFailure } from "./McpProposal";
 import { Card, Empty, ListSkeleton, useNotify } from "./ui";
 
 type Variable = { name: string; value: string };
+
+/** An address, a program in the sandbox, or an agent outside. */
+type Kind = "http" | "stdio" | "a2a";
 
 /** The variables a program is started with, as the API takes them. */
 function toEnv(vars: Variable[]): Record<string, string> {
@@ -115,6 +120,9 @@ export function McpSettings() {
   const tc = useTranslations();
   const { data, isLoading, error, refetch } = useMcpServers();
   const [adding, setAdding] = useState(false);
+  // One that a pack names: its form is open, filled in, and nothing is asked of it before the person says so.
+  const draft = useUi((s) => s.serverDraft);
+  const dropServer = useUi((s) => s.dropServer);
   const proposed = data?.servers.filter((s) => s.proposal) ?? [];
   const servers = data?.servers.filter((s) => !s.proposal) ?? [];
   return (
@@ -177,18 +185,39 @@ export function McpSettings() {
           <p className="m-0 text-xs text-muted">{t.rich("endpoint.rules", rich)}</p>
         </Card>
       )}
-      <AddServer opened={adding} programs={data?.programs ?? false} onClose={() => setAdding(false)} />
+      <AddServer
+        key={draft?.url ?? "own"}
+        first={draft}
+        opened={adding || draft !== null}
+        programs={data?.programs ?? false}
+        agents={data?.agents ?? false}
+        onClose={() => {
+          setAdding(false);
+          dropServer();
+        }}
+      />
     </div>
   );
 }
 
+/** What a tool is called: those of an agent outside are Bragnan's own, so their names are translated. */
+function useToolName() {
+  const t = useTranslations("mcp");
+  return (tool: McpToolEntry) =>
+    tool.address && (tool.name === "ask" || tool.name === "follow")
+      ? t(`agent.tools.${tool.name}`)
+      : (tool.title ?? tool.name);
+}
+
 function ToolLine({ tool, children }: { tool: McpToolEntry; children?: React.ReactNode }) {
   const t = useTranslations("mcp");
+  const nameOf = useToolName();
+  const follows = Boolean(tool.address) && tool.name === "follow";
   return (
     <li className="flex items-start gap-3 py-2">
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2">
-          <b className="text-[13px] font-medium">{tool.title ?? tool.name}</b>
+          <b className="text-[13px] font-medium">{nameOf(tool)}</b>
           {tool.read_only ? (
             <InfoBadge info={t("readOnlyInfo")} size="xs" variant="dot" color="teal">
               {t("readOnly")}
@@ -198,8 +227,13 @@ function ToolLine({ tool, children }: { tool: McpToolEntry; children?: React.Rea
               {t("destructive")}
             </InfoBadge>
           ) : (
-            <InfoBadge info={t("changesInfo")} size="xs" variant="dot" color="yellow">
-              {t("changes")}
+            <InfoBadge
+              info={tool.address ? t("agent.sendsInfo") : t("changesInfo")}
+              size="xs"
+              variant="dot"
+              color="yellow"
+            >
+              {tool.address ? t("agent.sends") : t("changes")}
             </InfoBadge>
           )}
           {tool.audience === "screens" ? (
@@ -214,7 +248,16 @@ function ToolLine({ tool, children }: { tool: McpToolEntry; children?: React.Rea
             )
           )}
         </div>
-        {tool.description && <p className="m-0 mt-1 text-xs text-muted">{tool.description}</p>}
+        {tool.description && (
+          <p className="m-0 mt-1 text-xs whitespace-pre-line text-muted">
+            {follows ? t("agent.tools.followAbout") : tool.description}
+          </p>
+        )}
+        {tool.address && !follows && (
+          <small className="mt-1 block text-[11px] break-all text-muted">
+            {t("agent.answersAt", { address: tool.address })}
+          </small>
+        )}
       </div>
       {children}
     </li>
@@ -226,6 +269,7 @@ function ServerRow({ server: s }: { server: McpServer }) {
   const ago = useRelativeTime();
   const notify = useNotify();
   const failure = useMcpFailure();
+  const nameOf = useToolName();
   const check = useCheckMcpServer();
   const accept = useAcceptMcpTools();
   const update = useUpdateMcpServer();
@@ -234,9 +278,11 @@ function ServerRow({ server: s }: { server: McpServer }) {
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState(false);
   const program = s.transport === "stdio";
+  const agent = s.transport === "a2a";
   const waiting = s.status === "sign_in";
   // Signed in through OAuth, or refused without a token: a sign-in is what it needs.
-  const signedOut = !program && (waiting || (s.status === "unauthorized" && (s.oauth || !s.has_token)));
+  const signedOut =
+    !program && !agent && (waiting || (s.status === "unauthorized" && (s.oauth || !s.has_token)));
   const setTool = (name: string, on: boolean) => {
     const off = new Set(s.tools.filter((x) => !x.enabled).map((x) => x.name));
     if (on) off.delete(name);
@@ -266,6 +312,8 @@ function ServerRow({ server: s }: { server: McpServer }) {
       <div className="flex flex-wrap items-center gap-3">
         {program ? (
           <IconTerminal2 size={20} className="mt-0.5 self-start text-accent" aria-hidden="true" />
+        ) : agent ? (
+          <IconRobot size={20} className="mt-0.5 self-start text-accent" aria-hidden="true" />
         ) : (
           <IconPlugConnected size={20} className="mt-0.5 self-start text-accent" aria-hidden="true" />
         )}
@@ -276,6 +324,11 @@ function ServerRow({ server: s }: { server: McpServer }) {
             {program && (
               <InfoBadge info={t("programInfo")} size="xs" variant="light" color="gray">
                 {t("program")}
+              </InfoBadge>
+            )}
+            {agent && (
+              <InfoBadge info={t("agent.info")} size="xs" variant="light" color="gray">
+                {t("agent.kind")}
               </InfoBadge>
             )}
             {program && s.network && (
@@ -295,7 +348,10 @@ function ServerRow({ server: s }: { server: McpServer }) {
           )}
           {s.status !== "ok" && s.status !== "review" && (
             <Notice className="mt-1.5">
-              {signedOut ? t("signIn.needed") : (failure(s.status, program) ?? t("errors.refused"))}
+              {signedOut
+                ? t("signIn.needed")
+                : (failure(s.status, program ? "program" : agent ? "agent" : "server") ??
+                  t("errors.refused"))}
             </Notice>
           )}
         </div>
@@ -397,7 +453,7 @@ function ServerRow({ server: s }: { server: McpServer }) {
                 <Switch
                   size="xs"
                   color="accent"
-                  aria-label={t("useTool", { name: tool.title ?? tool.name })}
+                  aria-label={t("useTool", { name: nameOf(tool) })}
                   checked={tool.enabled}
                   disabled={update.isPending}
                   onChange={(e) => setTool(tool.name, e.currentTarget.checked)}
@@ -437,7 +493,7 @@ function EditProgram({
     for (const f of update.error.fields) {
       if (f.field === "env")
         errs.env =
-          f.code === "invalid" ? t("programErrors.env") : (failure(f.code, true) ?? t("errors.refused"));
+          f.code === "invalid" ? t("programErrors.env") : (failure(f.code, "program") ?? t("errors.refused"));
     }
   }
   const close = () => {
@@ -502,12 +558,17 @@ function EditProgram({
 }
 
 function AddServer({
+  first,
   opened,
   programs,
+  agents,
   onClose,
 }: {
+  /** What the form begins with. */
+  first?: { name: string; url: string } | null;
   opened: boolean;
   programs: boolean;
+  agents: boolean;
   onClose: () => void;
 }) {
   const t = useTranslations("mcp");
@@ -517,16 +578,17 @@ function AddServer({
   const online = useMcpServers().data?.programs_online ?? false;
   const notify = useNotify();
   const failure = useMcpFailure();
-  const [name, setName] = useState("");
-  const [url, setUrl] = useState("");
+  const [name, setName] = useState(first?.name ?? "");
+  const [url, setUrl] = useState(first?.url ?? "");
   const [token, setToken] = useState("");
-  const [kind, setKind] = useState<"http" | "stdio">("http");
+  const [kind, setKind] = useState<Kind>("http");
   const [command, setCommand] = useState("");
   const [vars, setVars] = useState<Variable[]>([]);
   const [network, setNetwork] = useState(false);
   // Added, and it offers a sign-in too: proposed here before the window closes.
   const [offers, setOffers] = useState<McpServer | null>(null);
   const program = programs && kind === "stdio";
+  const agent = agents && kind === "a2a";
   const err = signIn.error ?? create.error;
   const errs = fieldErrors(err, tc);
   let wantsSignIn = false;
@@ -539,11 +601,11 @@ function AddServer({
       }
       const own =
         f.field === "command"
-          ? failure(f.code, true)
+          ? failure(f.code, "program")
           : f.field === "env"
             ? t("programErrors.env")
             : f.field === "url" || (f.field === "token" && f.code !== "invalid")
-              ? failure(f.code)
+              ? failure(f.code, agent ? "agent" : "server")
               : null;
       if (own) errs[f.field] = own;
     }
@@ -602,7 +664,7 @@ function AddServer({
                 env: toEnv(vars),
                 network,
               }
-            : { name, url, token: token.trim() || null };
+            : { name, url, token: token.trim() || null, agent };
           create.mutate(body, {
             onSuccess: (server) => {
               notify.saved(t("added"));
@@ -622,17 +684,18 @@ function AddServer({
           error={errs.name}
           onChange={(e) => setName(e.currentTarget.value)}
         />
-        {programs && (
+        {(programs || agents) && (
           <SegmentedControl
             aria-label={t("kind")}
             value={kind}
             onChange={(v) => {
-              setKind(v as "http" | "stdio");
+              setKind(v as Kind);
               create.reset();
             }}
             data={[
               { value: "http", label: t("kindHttp") },
-              { value: "stdio", label: t("kindProgram") },
+              ...(programs ? [{ value: "stdio", label: t("kindProgram") }] : []),
+              ...(agents ? [{ value: "a2a", label: t("agent.kind") }] : []),
             ]}
           />
         )}
@@ -667,8 +730,8 @@ function AddServer({
         ) : (
           <>
             <TextInput
-              label={t("url")}
-              description={t("urlHint")}
+              label={agent ? t("agent.url") : t("url")}
+              description={agent ? t("agent.urlHint") : t("urlHint")}
               required
               type="url"
               placeholder="https://"
@@ -678,7 +741,7 @@ function AddServer({
             />
             <PasswordInput
               label={t("token")}
-              description={t("tokenHint")}
+              description={agent ? t("agent.tokenHint") : t("tokenHint")}
               autoComplete="off"
               value={token}
               error={errs.token}
@@ -714,7 +777,7 @@ function AddServer({
             </div>
           </div>
         )}
-        <p className="m-0 text-xs text-muted">{t("risks")}</p>
+        <p className="m-0 text-xs text-muted">{agent ? t("agent.risks") : t("risks")}</p>
         <div className="flex justify-end gap-2">
           <Button variant="default" onClick={close}>
             {tc("common.cancel")}

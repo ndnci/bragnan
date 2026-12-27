@@ -61,6 +61,12 @@ pub enum Failure {
     NoSandbox,
     /// The sandbox is busy.
     Busy,
+    /// There is no card of an agent at this address, or its answers are not those of one (A2A).
+    NotAgent,
+    /// The agent speaks another revision of A2A, or only a way of it that is not spoken here.
+    AgentVersion,
+    /// The agent answers at a host that is not the one the person wrote: their token does not go there.
+    Elsewhere,
 }
 
 impl Failure {
@@ -79,6 +85,9 @@ impl Failure {
             Failure::Stopped(_) => "stopped",
             Failure::NoSandbox => "no_sandbox",
             Failure::Busy => "busy",
+            Failure::NotAgent => "not_agent",
+            Failure::AgentVersion => "agent_version",
+            Failure::Elsewhere => "elsewhere",
         }
     }
 
@@ -89,16 +98,21 @@ impl Failure {
 
     /// Words for the agent and for Activity.
     pub fn message(&self) -> String {
+        self.words("The MCP server")
+    }
+
+    /// The same about `who`, which begins the sentence.
+    pub fn words(&self, who: &str) -> String {
         match self {
-            Failure::Rpc(m) => format!("The MCP server refused: {m}"),
-            Failure::Unauthorized => "The MCP server refused the token.".into(),
-            Failure::AsksTooMuch => "The MCP server asked for something Bragnan does not give.".into(),
-            Failure::Timeout => "The MCP server did not answer in time.".into(),
-            Failure::NotAllowed => "This MCP server's address is not allowed.".into(),
-            Failure::Stopped(_) => "The MCP server's program stopped.".into(),
+            Failure::Rpc(m) => format!("{who} refused: {m}"),
+            Failure::Unauthorized => format!("{who} refused the token."),
+            Failure::AsksTooMuch => format!("{who} asked for something Bragnan does not give."),
+            Failure::Timeout => format!("{who} did not answer in time."),
+            Failure::NotAllowed => format!("{who} is at an address that is not allowed."),
+            Failure::Stopped(_) => format!("{who} stopped."),
             Failure::NoSandbox => "MCP servers that run as a program need the code sandbox.".into(),
             Failure::Busy => "The code sandbox is busy. Try again in a moment.".into(),
-            other => format!("The MCP server could not be used ({}).", other.code()),
+            other => format!("{who} could not be used ({}).", other.code()),
         }
     }
 }
@@ -158,7 +172,7 @@ pub fn endpoint(raw: &str, private_origins: &[String]) -> Result<(Url, Policy), 
     Ok((url, policy))
 }
 
-fn net_failure(e: bragnan_net::NetError) -> Failure {
+pub(crate) fn net_failure(e: bragnan_net::NetError) -> Failure {
     match e {
         bragnan_net::NetError::Forbidden | bragnan_net::NetError::HttpsRequired => Failure::NotAllowed,
         bragnan_net::NetError::Unresolvable | bragnan_net::NetError::Client => Failure::Unreachable,
@@ -166,7 +180,7 @@ fn net_failure(e: bragnan_net::NetError) -> Failure {
     }
 }
 
-fn send_failure(e: &reqwest::Error) -> Failure {
+pub(crate) fn send_failure(e: &reqwest::Error) -> Failure {
     if e.is_timeout() {
         Failure::Timeout
     } else {

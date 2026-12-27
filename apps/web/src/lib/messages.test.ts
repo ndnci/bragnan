@@ -15,11 +15,11 @@ function message(key: string): string | undefined {
   return typeof node === "string" ? node : undefined;
 }
 
-/** Variables and tags a message needs, leaving out the text quoted for ICU ('{date}'). */
+/** Variables and tags a message needs, leaving out the text quoted for ICU ('{date}') and the words of `=0 {Add}`. */
 function needs(text: string) {
   const plain = text.replace(/'[{<][^']*'/g, "");
   return {
-    vars: [...plain.matchAll(/\{(\w+)\s*[,}]/g)].map((m) => m[1]!),
+    vars: [...plain.matchAll(/(?<!=\d+ )\{(\w+)\s*[,}]/g)].map((m) => m[1]!),
     tags: [...plain.matchAll(/<(\w+)>/g)].map((m) => m[1]!),
   };
 }

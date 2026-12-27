@@ -9,6 +9,7 @@ use serde::{Deserialize, Serialize};
 use time::{Duration, OffsetDateTime};
 use uuid::Uuid;
 
+use crate::agents;
 use crate::pages::{PageAct, is_site, site_of};
 
 /// The first word of each document: a document the instance signed for something else is never an order.
@@ -21,6 +22,10 @@ pub const LASTS: Duration = Duration::minutes(2);
 const LARGEST: usize = 15 * 1024 * 1024;
 /// The longest path of an order, and the longest words of a search.
 const LONGEST: usize = 4096;
+/// The longest piece of work told to a coding agent, in characters: the person reads all of it.
+pub const TASK: usize = 7000;
+/// How long a coding agent works on it, the questions it asks on the way included.
+pub const CODE_TIME: std::time::Duration = std::time::Duration::from_secs(40 * 60);
 /// The most files one order moves or deletes.
 pub const MANY: usize = 200;
 
@@ -85,6 +90,13 @@ pub enum What {
         args: Vec<String>,
         /// Where it starts.
         folder: PathBuf,
+    },
+    /// A piece of work for a coding agent of the person, in a folder (ADR-0213).
+    Code {
+        /// As [`agents::KNOWN`] calls it: the program is the one that was chosen here.
+        agent: String,
+        folder: PathBuf,
+        task: String,
     },
     /// A picture of the screen, and the words of its front window.
     Look {},
@@ -393,6 +405,7 @@ impl What {
             Self::Move { .. } => "move",
             Self::Delete { .. } => "delete",
             Self::Run { .. } => "run",
+            Self::Code { .. } => "code",
             Self::Look {} => "look",
             Self::Act { .. } => "act",
             Self::Tabs {} => "tabs",
@@ -411,6 +424,12 @@ impl What {
         let itself = match self {
             Self::Run { program, .. } => sound(program),
             Self::Find { words, .. } => words.len() <= LONGEST,
+            Self::Code { agent, task, .. } => {
+                agents::known(agent).is_some()
+                    && !task.trim().is_empty()
+                    && task.chars().count() <= TASK
+                    && !task.chars().any(|c| c.is_control() && c != '\n' && c != '\t')
+            }
             Self::Act { act } => act.sound(),
             Self::Open { address } => site_of(address).is_some(),
             Self::Page { site, .. } => is_site(site),
@@ -437,7 +456,7 @@ impl What {
                 .iter()
                 .flat_map(|m| [(m.from.as_path(), true), (m.to.as_path(), true)])
                 .collect(),
-            Self::Run { folder, .. } => vec![(folder, true)],
+            Self::Run { folder, .. } | Self::Code { folder, .. } => vec![(folder, true)],
         }
     }
 
@@ -474,6 +493,7 @@ impl What {
                 args,
                 folder,
             } => format!("run {} {args:?} in {}", show(program), show(folder)),
+            Self::Code { agent, folder, .. } => format!("{CODES}{agent} in {}", show(folder)),
         }
     }
 }
@@ -486,6 +506,9 @@ pub const TABS: &str = "look at the tabs";
 pub const OPENS: &str = "open a page of ";
 pub const READS: &str = "look at a page of ";
 pub const USES: &str = "use a page of ";
+/// How the line of a work given to a coding agent begins, and that of each thing it asked on the way.
+pub const CODES: &str = "code with ";
+pub const STEPS: &str = "coding agent: ";
 /// The rights were written by another program, and are again what the person chose.
 pub const PUT_BACK: &str = "put the rights back";
 
@@ -505,6 +528,8 @@ pub fn kind(line: &str) -> (&'static str, &str) {
         (OPENS, "open"),
         (READS, "page"),
         (USES, "use"),
+        (CODES, "code"),
+        (STEPS, "step"),
     ];
     KINDS
         .iter()
@@ -713,6 +738,27 @@ pub(crate) mod tests {
         assert!(what.covers(&What::Look {}) && what.covers(&what));
         assert!(!What::Look {}.covers(&what), "seeing is not touching");
         assert!(!what.covers(&What::Read { path: "/a".into() }));
+    }
+
+    #[test]
+    fn a_work_for_a_coding_agent_is_told_whole_and_its_line_is_short() {
+        let code = |agent: &str, task: &str| What::Code {
+            agent: agent.into(),
+            folder: "/home/ada/site".into(),
+            task: task.into(),
+        };
+        let what = code("claude", "Add a page.\n\tThen test it.");
+        assert!(what.sound() && what.changes() && !what.holds());
+        assert_eq!(what.line(), "code with claude in /home/ada/site");
+        assert_eq!(kind(&what.line()), ("code", "claude in /home/ada/site"));
+        for odd in [
+            code("another", "Add a page."),
+            code("claude", " \n"),
+            code("claude", "a\u{1b}[2J"),
+            code("claude", &"x".repeat(TASK + 1)),
+        ] {
+            assert!(!odd.sound(), "{odd:?}");
+        }
     }
 
     #[test]

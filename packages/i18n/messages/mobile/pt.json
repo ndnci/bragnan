@@ -377,6 +377,12 @@
       "silentInfo": "Mantido apenas nesta caixa de entrada: nenhuma notificação neste telemóvel, nos seus chats ou por e-mail.",
       "earlier": "Uma hora antes",
       "later": "Uma hora depois"
+    },
+    "again": {
+      "next": "Lembrete {when}",
+      "stop": "Deixar de me lembrar",
+      "stopped": "Sem mais lembretes sobre isso.",
+      "start": "Lembrar-me novamente"
     }
   },
   "tasks": {

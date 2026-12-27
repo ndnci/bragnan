@@ -29,7 +29,8 @@ pub const BEATS: Duration = Duration::from_secs(15);
 /// Without a sign for this long, a computer is away.
 const AWAY: f64 = 45.0;
 /// An order still open after this long lost whoever waited for it.
-const FORGOTTEN: f64 = 20.0 * 60.0;
+/// The work of a coding agent is the longest.
+const FORGOTTEN: f64 = 65.0 * 60.0;
 /// Whoever waits for an order says so this often. Without a word for longer, nobody does: a worker that was
 /// cut off leaves nothing to be done on somebody's computer.
 const WANTED: f64 = 5.0;
@@ -58,6 +59,8 @@ pub struct Computer {
 pub const BROWSER: &str = "browser";
 /// Off until an administrator turns it on: what a person does on the web can then be done by a request.
 pub const BROWSER_FEATURE: &str = "your_browser";
+/// The switch of `computer_code`, off as well (ADR-0213): a coding agent runs as its person does.
+pub const CODING_FEATURE: &str = "coding_agents";
 
 impl Computer {
     pub fn is_browser(&self) -> bool {
@@ -136,6 +139,7 @@ impl Computer {
             What::Run { program, folder, .. } => {
                 (*program, *folder) = (self.path(program), self.path(folder))
             }
+            What::Code { folder, .. } => *folder = self.path(folder),
         }
         what
     }
@@ -179,6 +183,8 @@ pub struct Told {
 /// The most folders and programs a computer may tell.
 const MOST_RIGHTS: usize = 200;
 const LONGEST_PATH: usize = 1024;
+/// The longest name of a coding agent: a computer may know one that this server does not yet.
+const LONGEST_ID: usize = 30;
 
 pub async fn tell(tx: &mut Tx, scope: Scope, id: Uuid, told: &Told) -> Result<(), Error> {
     if !["linux", "macos", "windows", BROWSER].contains(&told.system.as_str()) {
@@ -188,17 +194,28 @@ pub async fn tell(tx: &mut Tx, scope: Scope, id: Uuid, told: &Told) -> Result<()
         return Err(Error::field("version", "too_long"));
     }
     let Rights {
-        folders, programs, ..
+        folders,
+        programs,
+        agents,
+        ..
     } = &told.rights;
     let mut paths = folders
         .iter()
         .map(|f| &f.path)
-        .chain(programs.iter().map(|p| &p.path));
+        .chain(programs.iter().map(|p| &p.path))
+        .chain(agents.iter().map(|a| &a.path));
     if folders.len() > MOST_RIGHTS
         || programs.len() > MOST_RIGHTS
+        || agents.len() > MOST_RIGHTS
         || paths.any(|p| p.as_os_str().len() > LONGEST_PATH)
     {
         return Err(Error::field("rights", "too_long"));
+    }
+    let plain = |id: &str| {
+        (1..=LONGEST_ID).contains(&id.len()) && id.bytes().all(|b| b.is_ascii_lowercase() || b == b'-')
+    };
+    if !agents.iter().all(|a| plain(&a.id)) {
+        return Err(Error::field("rights", "invalid"));
     }
     let browser = told.system == BROWSER;
     let sites = &told.rights.sites;
@@ -684,7 +701,7 @@ pub fn word(outcome: &Outcome) -> &'static str {
 #[cfg(test)]
 #[allow(clippy::unwrap_used)]
 mod tests {
-    use bragnan_computer::rights::{Ask, Folder, Program};
+    use bragnan_computer::rights::{Ask, CodingAgent, Folder, Program};
 
     use super::*;
 
@@ -715,6 +732,7 @@ mod tests {
                 }],
                 screen: None,
                 hands: None,
+                agents: vec![],
                 sites: vec![],
             },
             paused: false,
@@ -738,6 +756,36 @@ mod tests {
             replace: false,
         };
         assert_eq!(c.would(&write, false), Decision::Refused);
+    }
+
+    #[test]
+    fn a_coding_agent_works_where_files_may_be_changed() {
+        let mut c = computer("windows", r"C:\Users\Ada\Site", r"C:\Tools\git.exe", Ask::Never);
+        let work = |c: &Computer, agent: &str, folder: &str| {
+            let what = What::Code {
+                agent: agent.into(),
+                folder: folder.into(),
+                task: "Add a page.".into(),
+            };
+            c.would(&what, false)
+        };
+        let folder = r"c:\users\ada\site\web";
+        assert_eq!(work(&c, "codex", folder), Decision::Refused);
+        c.rights.agents = vec![CodingAgent {
+            id: "codex".into(),
+            path: r"C:\Tools\codex-acp.exe".into(),
+            commands: true,
+            ask: Ask::App,
+        }];
+        assert_eq!(
+            work(&c, "codex", folder),
+            Decision::Refused,
+            "it only reads there"
+        );
+        c.rights.folders[0].write = true;
+        assert_eq!(work(&c, "codex", folder), Decision::Unapproved);
+        assert_eq!(work(&c, "claude", folder), Decision::Refused);
+        assert_eq!(work(&c, "codex", r"C:\Users\Ada"), Decision::Refused);
     }
 
     #[test]

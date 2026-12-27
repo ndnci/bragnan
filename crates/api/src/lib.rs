@@ -872,6 +872,18 @@ pub fn router(state: AppState) -> Router {
             "/tables/{id}/views/{view_id}",
             axum::routing::patch(routes::tables::update_view).delete(routes::tables::delete_view),
         )
+        .route("/packs", get(routes::packs::list).post(routes::packs::add))
+        .route("/packs/read", post(routes::packs::read))
+        .route("/packs/parts", get(routes::packs::parts))
+        .route("/packs/make", post(routes::packs::make))
+        .route("/packs/{id}", axum::routing::delete(routes::packs::remove))
+        .route("/checks", get(routes::checks::list).post(routes::checks::add))
+        .route("/checks/try", post(routes::checks::attempt))
+        .route(
+            "/checks/{id}",
+            axum::routing::put(routes::checks::change).delete(routes::checks::delete),
+        )
+        .route("/checks/{id}/enabled", axum::routing::put(routes::checks::enable))
         .route("/goals", get(routes::goals::list).post(routes::goals::create))
         .route(
             "/goals/{id}",
@@ -948,6 +960,10 @@ pub fn router(state: AppState) -> Router {
         )
         .route("/notifications/test", post(routes::notifications::send_test))
         .route("/notifications/{id}", delete(routes::tasks::delete_notification))
+        .route(
+            "/notifications/{id}/reminders",
+            post(routes::tasks::remind_notification),
+        )
         .route("/subjects", get(routes::subjects::list))
         .route(
             "/subjects/{id}",

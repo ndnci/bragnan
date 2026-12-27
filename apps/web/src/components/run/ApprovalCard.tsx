@@ -42,7 +42,7 @@ export interface Asked {
   /** What a connected service asks, instead of an approval. */
   question: ServerAsks | null;
   reason: string | null;
-  /** What it would send, or what does not fit (`secret`, `second_opinion`). */
+  /** What it would send, what does not fit, or what a check says (`secret`, `second_opinion`, `own_check`). */
   reasonDetail: string | null;
   searchMissing: boolean;
 }

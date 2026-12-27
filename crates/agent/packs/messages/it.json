@@ -1,0 +1,120 @@
+{
+  "everyday": {
+    "name": "Vita quotidiana",
+    "about": "Pianifica la giornata e i pasti, tieni la lista della spesa e non perdere mai un compleanno o un passaporto che scade.",
+    "automations": {
+      "birthdays": {
+        "name": "Compleanni del mese",
+        "request": "Guarda le persone che conosco e il mio calendario per i compleanni delle prossime cinque settimane. Per ciascuno, fornisci la data, l'età quando è nota e due idee regalo che si adattano a ciò che sai della persona. Se non ce ne sono, di' che non c'è niente di nuovo."
+      },
+      "papers": {
+        "name": "Documenti che scadono",
+        "request": "Cerca nella mia memoria, nelle mie attività e nei miei file documenti, contratti e carte che scadono nei prossimi sei mesi: documenti d'identità, assicurazioni, abbonamenti, revisioni dei veicoli. Elencali per data con cosa fare per ciascuno e con quanto anticipo. Se non ce ne sono, di' che non c'è niente di nuovo."
+      },
+      "week-ahead": {
+        "name": "La settimana che viene",
+        "request": "Prepara la mia settimana: leggi il mio calendario, le mie attività e i miei promemoria per i prossimi sette giorni. Di' cosa riserva ogni giorno, cosa è in conflitto e cosa preparare, poi proponi cene semplici per la settimana con una lista della spesa. Non cambiare nulla: proponi, e io risponderò."
+      }
+    },
+    "instructions": {
+      "before-shops": "Quando chiedo cosa cucinare, parti da ciò che ho detto di avere in casa e da ciò che le persone al mio tavolo non mangiano.",
+      "short-lists": "Per le cose della vita quotidiana, rispondi con un elenco breve che possa seguire sul telefono."
+    }
+  },
+  "freelancer": {
+    "name": "Lavoratore autonomo",
+    "about": "Segui i clienti e le email senza risposta, leggi i contratti, prepara le riunioni e raccogli le spese del mese.",
+    "automations": {
+      "month-end": {
+        "name": "Il mese che finisce",
+        "request": "Prepara i conti del mese scorso: trova le fatture e le ricevute nei miei file e nelle mie email, e crea una tabella con la data, il fornitore o il cliente, l'importo, l'imposta e il documento. Di' cosa manca o non è chiaro. Non inviare nulla a nessuno."
+      },
+      "unanswered": {
+        "name": "Clienti che non hanno risposto",
+        "request": "Cerca tra le mie email e le mie attività i clienti che mi devono una risposta, un documento o un pagamento da più di una settimana. Per ciascuno, di' cosa è atteso e da quando, e scrivi un breve e cortese promemoria che io possa leggere. Non inviare nulla da solo."
+      }
+    },
+    "connections": {
+      "clockify": "Per sapere il tempo speso per ogni cliente."
+    },
+    "instructions": {
+      "amounts": "Nel mio lavoro per i clienti, scrivi sempre gli importi con la loro valuta e di' se l'imposta è inclusa.",
+      "never-promise": "Quando scrivi a un cliente per me, non promettere mai un prezzo, una data o uno sconto che non ti ho dato."
+    }
+  },
+  "job-search": {
+    "name": "Ricerca di lavoro",
+    "about": "Trova offerte, scrivi candidature che si adattano a ciascuna, prepara i colloqui e segui quelle che restano in silenzio.",
+    "automations": {
+      "new-offers": {
+        "name": "Nuove offerte",
+        "request": "Cerca sul web le offerte di lavoro pubblicate negli ultimi giorni che si adattano a ciò che sai della mia ricerca: settore, luogo, contratto, stipendio. Per ciascuna, fornisci il titolo, l'azienda, il luogo, il link e perché è adatta. Lascia fuori quelle che mi hai già mostrato. Se non ce ne sono, di' che non c'è niente di nuovo."
+      },
+      "silent-ones": {
+        "name": "Candidature senza risposta",
+        "request": "Cerca tra le mie attività e le mie email le candidature inviate più di una settimana fa che non hanno risposta. Per ciascuna, proponi un breve messaggio di follow-up che io possa leggere. Non inviare nulla da solo. Se non ce ne sono, di' che non c'è niente di nuovo."
+      }
+    },
+    "instructions": {
+      "keep-track": "Quando mi candido da qualche parte, proponi un'attività con l'azienda, la posizione, la data e il giorno per il follow-up.",
+      "true-facts": "Nelle mie candidature, non inventare mai un titolo di studio, un'esperienza o un dato: chiedimi quando manca qualcosa."
+    }
+  },
+  "student": {
+    "name": "Studi",
+    "about": "Capire una lezione, ripassare un po' ogni giorno, verificare una fonte e consegnare documenti puliti.",
+    "automations": {
+      "deadlines": {
+        "name": "Compiti ed esami in arrivo",
+        "request": "Guarda il mio calendario e le mie attività per i compiti, gli esami e le scadenze delle prossime due settimane. Fornisci per data e proponi come suddividere il lavoro, giorno per giorno. Se non ce ne sono, di' che non c'è niente di nuovo."
+      },
+      "short-quiz": {
+        "name": "Cinque domande per ripassare",
+        "request": "Prepara un quiz di cinque brevi domande su ciò che ho studiato di recente, con una domanda su qualcosa di più vecchio. Non dare le risposte: aspetta le mie, poi correggile. Se non sai cosa studio, chiedimelo."
+      }
+    },
+    "instructions": {
+      "sources": "Per i miei studi, fornisci la fonte di ogni fatto e di' quando non sei sicuro.",
+      "steps-first": "Quando chiedo aiuto con un esercizio, spiega i passaggi e lasciami provare prima di dare la risposta."
+    }
+  },
+  "creator": {
+    "name": "Creazione di contenuti",
+    "about": "Trova idee, scrivi post con la tua voce, segui i tuoi argomenti e realizza le immagini.",
+    "automations": {
+      "three-ideas": {
+        "name": "Tre idee per la settimana",
+        "request": "Proponi tre idee di post per questa settimana, dai miei argomenti e da ciò che è successo di recente sul web. Per ciascuna, fornisci l'angolazione, una prima frase, il giorno migliore per pubblicare e le fonti. Non pubblicare nulla."
+      },
+      "week-review": {
+        "name": "La settimana in rassegna",
+        "request": "Guarda cosa ho preparato o pubblicato questa settimana nei miei file, nelle mie attività e nelle nostre conversazioni. Di' in poche righe cosa è stato fatto, cosa è stato lasciato da parte e una cosa da provare la prossima settimana."
+      }
+    },
+    "instructions": {
+      "my-voice": "Quando scrivi un post per me, prendi il tono dei testi che ho scritto ed evita parole che suonano come una pubblicità.",
+      "pictures-rights": "Quando un'immagine o una citazione non è mia, di' di chi è e se posso usarla."
+    }
+  },
+  "developer": {
+    "name": "Sviluppo software",
+    "about": "Rivedere il codice, scrivere report di bug chiari e note di rilascio, e trovare da dove viene un problema.",
+    "automations": {
+      "since-yesterday": {
+        "name": "Da ieri nei miei repository",
+        "request": "Guarda i miei repository GitHub per ciò che è cambiato da ieri: pull request che mi aspettano, revisioni, nuove issue e controlli che falliscono. Inizia con ciò che blocca qualcuno. Se non è cambiato nulla, di' che non c'è niente di nuovo."
+      },
+      "week-notes": {
+        "name": "Note della settimana",
+        "request": "Dalle pull request unite questa settimana nei miei repository, scrivi note che un utente possa capire: cosa c'è di nuovo, cosa è stato riparato e cosa devono fare. Non pubblicare nulla."
+      }
+    },
+    "connections": {
+      "linear": "Per trovare i ticket e cosa sta aspettando ciascuno."
+    },
+    "instructions": {
+      "say-untested": "Quando mi dai codice che non hai eseguito, dillo.",
+      "small-changes": "Per il codice, proponi il cambiamento più piccolo che risolve il problema e spiega cosa potrebbe rompere."
+    }
+  }
+}

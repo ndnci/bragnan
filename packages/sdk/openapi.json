@@ -11715,6 +11715,310 @@
         }
       }
     },
+    "/api/v1/checks": {
+      "get": {
+        "tags": [
+          "checks"
+        ],
+        "operationId": "listOwnChecks",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnCheckList"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "checks"
+        ],
+        "summary": "Its program is started once, to see which of its two functions it has.",
+        "operationId": "addOwnCheck",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OwnCheckInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnCheck"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/checks/try": {
+      "post": {
+        "tags": [
+          "checks"
+        ],
+        "summary": "Runs a program on an action that is only imagined: nothing is done, and nothing is kept.",
+        "operationId": "tryOwnCheck",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OwnCheckTrial"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnCheckTried"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/checks/{id}": {
+      "put": {
+        "tags": [
+          "checks"
+        ],
+        "summary": "`instance` is not looked at: whose it is stays.",
+        "operationId": "changeOwnCheck",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OwnCheckInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnCheck"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "checks"
+        ],
+        "operationId": "deleteOwnCheck",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/checks/{id}/enabled": {
+      "put": {
+        "tags": [
+          "checks"
+        ],
+        "operationId": "enableOwnCheck",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OwnCheckEnabled"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnCheck"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/clips": {
       "post": {
         "tags": [
@@ -23069,6 +23373,48 @@
         }
       }
     },
+    "/api/v1/notifications/{id}/reminders": {
+      "post": {
+        "tags": [
+          "notifications"
+        ],
+        "summary": "Whether one thing that waits for a decision is said again (ADR-0224).",
+        "operationId": "remindNotification",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RemindRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/oauth/callback": {
       "get": {
         "tags": [
@@ -23351,6 +23697,275 @@
           },
           "404": {
             "description": "An administrator has not turned it on"
+          }
+        }
+      }
+    },
+    "/api/v1/packs": {
+      "get": {
+        "tags": [
+          "packs"
+        ],
+        "operationId": "listPacks",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Packs"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "packs"
+        ],
+        "summary": "Adds what was chosen of a pack, all of it or nothing.",
+        "operationId": "addPack",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PackChoice"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PackView"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/packs/make": {
+      "post": {
+        "tags": [
+          "packs"
+        ],
+        "summary": "The file of a pack made from what the caller has. Nothing is kept here, and nothing is sent.",
+        "operationId": "makePack",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewPack"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Pack"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/packs/parts": {
+      "get": {
+        "tags": [
+          "packs"
+        ],
+        "summary": "What the caller has that could go in a pack, and why the rest cannot.",
+        "operationId": "packParts",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PackPart"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/packs/read": {
+      "post": {
+        "tags": [
+          "packs"
+        ],
+        "summary": "What a file holds, whole, and what the caller has of it already. Nothing is kept nor added.",
+        "operationId": "readPack",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Pack"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PackView"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/packs/{id}": {
+      "delete": {
+        "tags": [
+          "packs"
+        ],
+        "summary": "Takes away what a pack brought; what the caller changed since is theirs, and stays.",
+        "operationId": "removePack",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PackRemoved"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
           }
         }
       }
@@ -40610,14 +41225,14 @@
               "string",
               "null"
             ],
-            "description": "`outside_content` when asked because the request had read outside content (a web page, an\nemail, another service's answer) before this outgoing action, though the person's rules\nwould have let it run; `unknown_address` when, after such content, it wants to open an address\nthat nobody gave it; `secret` when it would send a private key, the key of a service or the number of\na card; `trap` when the request met a text made to steer the assistant; `second_opinion` when another look\nfound that it does not fit what was asked; absent when the tool's own rule asked."
+            "description": "`outside_content` when asked because the request had read outside content (a web page, an\nemail, another service's answer) before this outgoing action, though the person's rules\nwould have let it run; `unknown_address` when, after such content, it wants to open an address\nthat nobody gave it; `secret` when it would send a private key, the key of a service or the number of\na card; `trap` when the request met a text made to steer the assistant; `second_opinion` when another look\nfound that it does not fit what was asked; `own_check` when a check that the person or their\nadministrator wrote asks; `own_check_failed` when such a check did not work; absent when the tool's own\nrule asked."
           },
           "reason_detail": {
             "type": [
               "string",
               "null"
             ],
-            "description": "For `secret`, what it would send: `private_key`, `key` or `card`. For `second_opinion`, what does not fit,\nin the person's language; absent when no opinion could be given."
+            "description": "For `secret`, what it would send: `private_key`, `key` or `card`. For `second_opinion`, what does not fit,\nin the person's language; absent when no opinion could be given. For `own_check`, its name and what it says;\nfor `own_check_failed`, its name."
           },
           "remember": {
             "type": [
@@ -44709,6 +45324,38 @@
           "never"
         ]
       },
+      "ComputerCodingAgent": {
+        "type": "object",
+        "description": "A coding agent that may be given work, in the folders that may be changed (ADR-0213).",
+        "required": [
+          "id",
+          "path",
+          "commands",
+          "ask"
+        ],
+        "properties": {
+          "ask": {
+            "$ref": "#/components/schemas/ComputerAsk"
+          },
+          "commands": {
+            "type": "boolean",
+            "description": "It starts commands without a question for each one, while it works."
+          },
+          "id": {
+            "type": "string",
+            "description": "`claude`, `codex`…"
+          },
+          "name": {
+            "type": "string",
+            "description": "What people call it. Only told by Bragnan: a computer says `id`."
+          },
+          "path": {
+            "type": "string",
+            "description": "The whole path of its program."
+          }
+        },
+        "additionalProperties": false
+      },
       "ComputerFolder": {
         "type": "object",
         "required": [
@@ -44863,6 +45510,12 @@
           "programs"
         ],
         "properties": {
+          "agents": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ComputerCodingAgent"
+            }
+          },
           "folders": {
             "type": "array",
             "items": {
@@ -53652,7 +54305,7 @@
           },
           "transport": {
             "type": "string",
-            "description": "`http` (an address) or `stdio` (a program in the code sandbox)."
+            "description": "`http` (an address), `stdio` (a program in the code sandbox) or `a2a` (an agent outside Bragnan)."
           },
           "url": {
             "type": [
@@ -53680,6 +54333,10 @@
           "name"
         ],
         "properties": {
+          "agent": {
+            "type": "boolean",
+            "description": "The address is the one of an agent (A2A) instead of an MCP server: its site, or its card."
+          },
           "command": {
             "type": [
               "array",
@@ -53789,9 +54446,14 @@
           "servers",
           "endpoint",
           "programs",
-          "programs_online"
+          "programs_online",
+          "agents"
         ],
         "properties": {
+          "agents": {
+            "type": "boolean",
+            "description": "Agents outside Bragnan can be added (the feature `outside_agents` is on)."
+          },
           "endpoint": {
             "type": "string",
             "description": "Bragnan's own MCP endpoint, for other programs."
@@ -53866,6 +54528,13 @@
           "audience"
         ],
         "properties": {
+          "address": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Where an agent outside answers, as its card says."
+          },
           "agent_name": {
             "type": "string",
             "description": "The agent's name for it."
@@ -55624,6 +56293,36 @@
           }
         }
       },
+      "NewPack": {
+        "type": "object",
+        "description": "What a pack is made from.",
+        "required": [
+          "name",
+          "items"
+        ],
+        "properties": {
+          "about": {
+            "type": "string"
+          },
+          "author": {
+            "type": "string",
+            "description": "Who made it, when they want it to be known."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Keys of [`Candidate`]."
+          },
+          "name": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        }
+      },
       "NewPersonalReminder": {
         "type": "object",
         "required": [
@@ -56187,6 +56886,8 @@
           "title",
           "subject",
           "priority",
+          "reminders",
+          "settled",
           "created_at"
         ],
         "properties": {
@@ -56213,6 +56914,14 @@
           "kind": {
             "type": "string"
           },
+          "next_reminder_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "When it is said again, while it waits for a decision (ADR-0224)."
+          },
           "priority": {
             "$ref": "#/components/schemas/Priority"
           },
@@ -56222,6 +56931,15 @@
               "null"
             ],
             "format": "date-time"
+          },
+          "reminders": {
+            "type": "integer",
+            "format": "int32",
+            "description": "How many times it was said again."
+          },
+          "settled": {
+            "type": "boolean",
+            "description": "What it waited for was decided: nothing more is said about it."
           },
           "subject": {
             "type": "object"
@@ -56385,6 +57103,20 @@
             ],
             "format": "int32",
             "description": "Quiet hours, minutes after local midnight in the profile time zone (both or neither)."
+          },
+          "reminder_count": {
+            "type": "integer",
+            "format": "int32",
+            "description": "How many times one thing is said again, 1 to 4."
+          },
+          "reminder_first_min": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Minutes before the first reminder: 15, 30, 60, 120 or 240. The following ones wait longer."
+          },
+          "reminders": {
+            "type": "boolean",
+            "description": "What waits for a decision of the person is said again until they decide it (`crate::reminders`)."
           }
         }
       },
@@ -57024,6 +57756,241 @@
           "no_domain"
         ]
       },
+      "OwnCheck": {
+        "type": "object",
+        "description": "A check, as its author sees it.",
+        "required": [
+          "id",
+          "instance",
+          "name",
+          "tools",
+          "enabled",
+          "has_before",
+          "has_after",
+          "updated_at"
+        ],
+        "properties": {
+          "code": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Left out of one of the instance for those who may not change it."
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "has_after": {
+            "type": "boolean"
+          },
+          "has_before": {
+            "type": "boolean"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "instance": {
+            "type": "boolean",
+            "description": "For everyone on the instance."
+          },
+          "name": {
+            "type": "string"
+          },
+          "problem": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why it last did not work: `time`, `memory` or `error`. Gone once it is saved again."
+          },
+          "problem_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "problem_said": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "tools": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The tools it looks at; none: all of them."
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "OwnCheckEnabled": {
+        "type": "object",
+        "required": [
+          "enabled"
+        ],
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          }
+        }
+      },
+      "OwnCheckInput": {
+        "type": "object",
+        "description": "What somebody writes.",
+        "required": [
+          "name",
+          "code"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "instance": {
+            "type": "boolean",
+            "description": "For everyone on the instance. Only when it is made."
+          },
+          "name": {
+            "type": "string"
+          },
+          "tools": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "None: all of them."
+          }
+        }
+      },
+      "OwnCheckList": {
+        "type": "object",
+        "required": [
+          "on",
+          "checks"
+        ],
+        "properties": {
+          "checks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OwnCheck"
+            },
+            "description": "The caller's own first, then those of the instance, without their program for those who may not change them."
+          },
+          "on": {
+            "type": "boolean",
+            "description": "Whether they run on this instance."
+          }
+        }
+      },
+      "OwnCheckProblem": {
+        "type": "object",
+        "description": "Why a program did not work.",
+        "required": [
+          "kind",
+          "said"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "description": "`time`, `memory` or `error`."
+          },
+          "said": {
+            "type": "string",
+            "description": "The words of the program or of its engine, for who wrote it."
+          }
+        }
+      },
+      "OwnCheckTrial": {
+        "type": "object",
+        "description": "A program and an action to try it on. Nothing is done, nothing is kept.",
+        "required": [
+          "code",
+          "tool"
+        ],
+        "properties": {
+          "args": {
+            "type": "object"
+          },
+          "code": {
+            "type": "string"
+          },
+          "result": {
+            "type": "string",
+            "description": "What the action would bring back, to try `after`."
+          },
+          "tool": {
+            "type": "string"
+          }
+        }
+      },
+      "OwnCheckTried": {
+        "type": "object",
+        "description": "What it did.",
+        "required": [
+          "has_before",
+          "has_after",
+          "why",
+          "logs",
+          "took_ms"
+        ],
+        "properties": {
+          "has_after": {
+            "type": "boolean"
+          },
+          "has_before": {
+            "type": "boolean"
+          },
+          "logs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "What it wrote with `console.log`."
+          },
+          "problem": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/OwnCheckProblem"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "result": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What the assistant would get, when it has an `after`."
+          },
+          "took_ms": {
+            "type": "integer",
+            "format": "int64",
+            "description": "How long it took, in milliseconds.",
+            "minimum": 0
+          },
+          "verdict": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "`pass`, `ask` or `refuse`; none when it has no `before`, or did not work."
+          },
+          "why": {
+            "type": "string"
+          }
+        }
+      },
       "OwnMessage": {
         "type": "object",
         "description": "A message, as a person sees it in their list.",
@@ -57200,6 +58167,489 @@
             "type": "integer",
             "format": "int64",
             "minimum": 0
+          }
+        }
+      },
+      "Pack": {
+        "type": "object",
+        "description": "A pack as its file says it.",
+        "required": [
+          "bragnan_pack",
+          "id",
+          "name"
+        ],
+        "properties": {
+          "about": {
+            "type": "string"
+          },
+          "author": {
+            "type": "string"
+          },
+          "automations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PackAutomation"
+            }
+          },
+          "bragnan_pack": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The format of the file: 1.",
+            "minimum": 0
+          },
+          "connections": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PackConnection"
+            }
+          },
+          "id": {
+            "type": "string",
+            "description": "Lowercase letters, digits and hyphens: the same pack again has the same one."
+          },
+          "instructions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "What the assistant is to keep in mind, one sentence or two each."
+          },
+          "name": {
+            "type": "string"
+          },
+          "skills": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PackSkill"
+            }
+          },
+          "version": {
+            "type": "string"
+          }
+        }
+      },
+      "PackAutomation": {
+        "type": "object",
+        "description": "An automation of a pack: neither a program, nor a date that is over, nor what waits for a secret address.",
+        "required": [
+          "name",
+          "trigger",
+          "action",
+          "action_config"
+        ],
+        "properties": {
+          "action": {
+            "$ref": "#/components/schemas/AutomationAction"
+          },
+          "action_config": {
+            "type": "object"
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "event_filter": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "event_kind": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "goal": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "schedule": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "In the time zone of the person who adds it."
+          },
+          "schedule_kind": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "`cron` or `rrule`."
+          },
+          "trigger": {
+            "$ref": "#/components/schemas/AutomationTrigger"
+          }
+        }
+      },
+      "PackChoice": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Pack",
+                "description": "Or a file."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "items": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "The keys of what is added; without it, what is usually added."
+          },
+          "pack": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "One of the list, by its `id`."
+          },
+          "start": {
+            "type": "boolean",
+            "description": "The automations of a pack of Bragnan begin at once. Those of a file always arrive paused."
+          }
+        }
+      },
+      "PackConnection": {
+        "type": "object",
+        "description": "A service of a pack: one it calls by its API, or one that gives tools (MCP). Never its key.",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "api": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "changes": {
+            "type": "boolean",
+            "description": "It also asks to change things there."
+          },
+          "mcp": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The address of an MCP server."
+          },
+          "name": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string",
+            "description": "What it is good for in this pack."
+          }
+        }
+      },
+      "PackItem": {
+        "type": "object",
+        "description": "One thing of a pack.",
+        "required": [
+          "key",
+          "kind",
+          "name",
+          "about",
+          "shipped",
+          "state",
+          "brought",
+          "usual"
+        ],
+        "properties": {
+          "about": {
+            "type": "string",
+            "description": "The description of a skill, the request of an automation, what a connection is good for; the instruction itself."
+          },
+          "address": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Where a connection goes."
+          },
+          "automation": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/PackAutomation"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "brought": {
+            "type": "boolean",
+            "description": "This pack brought it, and it is still there."
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The other files of that skill."
+          },
+          "key": {
+            "type": "string",
+            "description": "Its place in the pack: what is chosen is named by it."
+          },
+          "kind": {
+            "$ref": "#/components/schemas/PackItemKind"
+          },
+          "name": {
+            "type": "string"
+          },
+          "shipped": {
+            "type": "boolean",
+            "description": "A skill that comes with Bragnan."
+          },
+          "state": {
+            "$ref": "#/components/schemas/PackItemState"
+          },
+          "target_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "What it is here, once it is there."
+          },
+          "text": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Everything a skill that came in a file says."
+          },
+          "usual": {
+            "type": "boolean",
+            "description": "Chosen unless the person says otherwise: neither a connection, nor the instructions of a file."
+          }
+        }
+      },
+      "PackItemKind": {
+        "type": "string",
+        "enum": [
+          "skill",
+          "automation",
+          "connection",
+          "instruction"
+        ]
+      },
+      "PackItemState": {
+        "type": "string",
+        "enum": [
+          "new",
+          "there",
+          "role",
+          "by_hand",
+          "unknown"
+        ]
+      },
+      "PackPart": {
+        "type": "object",
+        "description": "Something the person has and could put in a pack.",
+        "required": [
+          "key",
+          "kind",
+          "name",
+          "about"
+        ],
+        "properties": {
+          "about": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string",
+            "description": "`automation:<id>`: what is chosen is named by it."
+          },
+          "kind": {
+            "$ref": "#/components/schemas/PackItemKind"
+          },
+          "name": {
+            "type": "string"
+          },
+          "refused": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/PackRefusal",
+                "description": "Why it cannot go in one."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "shipped": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The name of a skill that comes with Bragnan and was not changed: the pack only names it."
+          }
+        }
+      },
+      "PackRefusal": {
+        "type": "string",
+        "description": "Why something cannot be put in a pack.",
+        "enum": [
+          "secret",
+          "program",
+          "once",
+          "webhook",
+          "tied",
+          "address",
+          "long"
+        ]
+      },
+      "PackRemoved": {
+        "type": "object",
+        "description": "What became of what a pack brought.",
+        "required": [
+          "removed",
+          "kept"
+        ],
+        "properties": {
+          "kept": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Names of what the person made theirs, which stays."
+          },
+          "removed": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "PackSkill": {
+        "type": "object",
+        "description": "A skill of a pack: one that comes with Bragnan, by its name, or a whole one.",
+        "properties": {
+          "files": {
+            "type": "object",
+            "description": "Its other text files, by path (`references/…`, `scripts/…`).",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          },
+          "shipped": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "skill": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Its `SKILL.md`."
+          }
+        }
+      },
+      "PackSource": {
+        "type": "string",
+        "enum": [
+          "bragnan",
+          "file"
+        ]
+      },
+      "PackView": {
+        "type": "object",
+        "description": "A pack and where it stands for the person.",
+        "required": [
+          "source",
+          "name",
+          "about",
+          "author",
+          "version",
+          "items"
+        ],
+        "properties": {
+          "about": {
+            "type": "string"
+          },
+          "added_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "added_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "Set once something of it was added."
+          },
+          "author": {
+            "type": "string"
+          },
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What names it: its own word when it comes with Bragnan, the id it got here when it came in a file; none for a\nfile that was only read."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PackItem"
+            }
+          },
+          "name": {
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/components/schemas/PackSource"
+          },
+          "version": {
+            "type": "string"
+          }
+        }
+      },
+      "Packs": {
+        "type": "object",
+        "required": [
+          "packs",
+          "on"
+        ],
+        "properties": {
+          "on": {
+            "type": "boolean",
+            "description": "Off: what was added stays, and can still be taken away."
+          },
+          "packs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PackView"
+            },
+            "description": "Those that come with Bragnan, then those that came in a file."
           }
         }
       },
@@ -60361,6 +61811,18 @@
             }
           }
         ]
+      },
+      "RemindRequest": {
+        "type": "object",
+        "required": [
+          "on"
+        ],
+        "properties": {
+          "on": {
+            "type": "boolean",
+            "description": "False: nothing more is said about it, though it still waits. True: the reminders start again."
+          }
+        }
       },
       "Reminder": {
         "type": "object",
@@ -71435,6 +72897,14 @@
     {
       "name": "tables",
       "description": "Tables people make: their columns, rows, totals and views"
+    },
+    {
+      "name": "packs",
+      "description": "Skills, automations, connections and instructions that go together, added and taken away at once"
+    },
+    {
+      "name": "checks",
+      "description": "Programs people write that run before or after an action, and can ask, refuse, or change what it brought back"
     },
     {
       "name": "goals",

@@ -157,7 +157,10 @@
       "find_contact": "Find a contact",
       "set_goal": "Keep at a goal",
       "list_goals": "List goals",
-      "change_goal": "Change a goal"
+      "change_goal": "Change a goal",
+      "list_packs": "List packs",
+      "add_pack": "Add a pack",
+      "computer_code": "Give work to a coding agent on my computer"
     },
     "subjects": {
       "memory": "Memory",
@@ -188,7 +191,9 @@
         "card": "It would send the number of a payment card.",
         "trap": "This request read a text made to steer Bragnan. Until it ends, everything that leaves waits for you. Look closely at what is sent, and to whom.",
         "secondOpinion": "A second look found that this may not be what you asked: {why}",
-        "noOpinion": "Bragnan could not check that this is what you asked, so it asks you."
+        "noOpinion": "Bragnan could not check that this is what you asked, so it asks you.",
+        "ownCheck": "A check that you or your administrator wrote asks you: {why}",
+        "ownCheckFailed": "The check “{why}” did not work, so Bragnan asks you."
       },
       "named": "{name}:",
       "fields": {
@@ -274,7 +279,16 @@
         "phone_who": "Who answers",
         "phone_goal": "What the call is for",
         "phone_may_tell": "What may be told of you",
-        "phone_language": "Language of the call"
+        "phone_language": "Language of the call",
+        "pack": "Pack",
+        "pack_skills": "Skills turned on",
+        "pack_automations": "Automations added, paused",
+        "pack_automations_on": "Automations that begin at once",
+        "pack_connections": "Connections that will wait for your key",
+        "pack_instructions": "Instructions kept in your memory",
+        "coding_agent": "Coding agent",
+        "works_in": "Works in",
+        "task": "Work"
       }
     },
     "question": {
@@ -1604,7 +1618,10 @@
       "find_contact": "Trouver un contact",
       "set_goal": "Maintenir un objectif",
       "list_goals": "Lister les objectifs",
-      "change_goal": "Modifier un objectif"
+      "change_goal": "Modifier un objectif",
+      "list_packs": "Lister les packs",
+      "add_pack": "Ajouter un pack",
+      "computer_code": "Confier un travail à un agent de code sur mon ordinateur"
     },
     "subjects": {
       "memory": "Mémoire",
@@ -1635,7 +1652,9 @@
         "card": "Cela enverrait le numéro d’une carte de paiement.",
         "trap": "Cette demande a lu un texte conçu pour manipuler Bragnan. Jusqu’à ce qu’elle se termine, tout ce qui en sort vous attend. Regardez attentivement ce qui est envoyé, et à qui.",
         "secondOpinion": "D’après un deuxième avis, cela pourrait ne pas correspondre à votre demande : {why}",
-        "noOpinion": "Bragnan n’a pas pu vérifier que c’est bien ce que vous avez demandé : la question vous est donc posée."
+        "noOpinion": "Bragnan n’a pas pu vérifier que c’est bien ce que vous avez demandé : la question vous est donc posée.",
+        "ownCheck": "Un contrôle que vous ou votre administrateur avez écrit vous demande : {why}",
+        "ownCheckFailed": "Le contrôle « {why} » n’a pas fonctionné, donc Bragnan vous demande."
       },
       "named": "{name} :",
       "fields": {
@@ -1721,7 +1740,16 @@
         "phone_who": "Qui répond",
         "phone_goal": "Objet de l’appel",
         "phone_may_tell": "Ce qui peut être dit de vous",
-        "phone_language": "Langue de l’appel"
+        "phone_language": "Langue de l’appel",
+        "pack": "Pack",
+        "pack_skills": "Skills activés",
+        "pack_automations": "Automatisations ajoutées, en pause",
+        "pack_automations_on": "Automatisations qui démarrent immédiatement",
+        "pack_connections": "Connexions qui attendront votre clé",
+        "pack_instructions": "Instructions conservées dans votre mémoire",
+        "coding_agent": "Agent de code",
+        "works_in": "Travaille dans",
+        "task": "Travail"
       }
     },
     "question": {
@@ -3051,7 +3079,10 @@
       "find_contact": "Buscar un contacto",
       "set_goal": "Mantener un objetivo",
       "list_goals": "Listar objetivos",
-      "change_goal": "Cambiar un objetivo"
+      "change_goal": "Cambiar un objetivo",
+      "list_packs": "Listar paquetes",
+      "add_pack": "Añadir un paquete",
+      "computer_code": "Dar trabajo a un agente de codificación en mi ordenador"
     },
     "subjects": {
       "memory": "Memoria",
@@ -3082,7 +3113,9 @@
         "card": "Enviaría el número de una tarjeta de pago.",
         "trap": "Esta solicitud leyó un texto hecho para engañar a Bragnan. Hasta que termine, todo lo que sale te espera. Mira bien lo que se envía y a quién.",
         "secondOpinion": "Una segunda revisión encontró que esto puede no ser lo que pediste: {why}",
-        "noOpinion": "Bragnan no pudo verificar que esto es lo que pediste, por lo que te pregunta."
+        "noOpinion": "Bragnan no pudo verificar que esto es lo que pediste, por lo que te pregunta.",
+        "ownCheck": "Una verificación que tú o tu administrador escribieron te pregunta: {why}",
+        "ownCheckFailed": "La verificación «{why}» no funcionó, así que Bragnan te pregunta."
       },
       "named": "{name}:",
       "fields": {
@@ -3168,7 +3201,16 @@
         "phone_who": "Quién responde",
         "phone_goal": "Para qué es la llamada",
         "phone_may_tell": "Qué se puede contar de ti",
-        "phone_language": "Idioma de la llamada"
+        "phone_language": "Idioma de la llamada",
+        "pack": "Paquete",
+        "pack_skills": "Skills activadas",
+        "pack_automations": "Automatizaciones añadidas, en pausa",
+        "pack_automations_on": "Automatizaciones que comienzan de inmediato",
+        "pack_connections": "Conexiones que esperarán tu clave",
+        "pack_instructions": "Instrucciones guardadas en tu recuerdo",
+        "coding_agent": "Agente de codificación",
+        "works_in": "Trabaja en",
+        "task": "Trabajo"
       }
     },
     "question": {
@@ -4498,7 +4540,10 @@
       "find_contact": "Trova un contatto",
       "set_goal": "Perseguire un obiettivo",
       "list_goals": "Elencare obiettivi",
-      "change_goal": "Modificare un obiettivo"
+      "change_goal": "Modificare un obiettivo",
+      "list_packs": "Elenca pacchetti",
+      "add_pack": "Aggiungi un pacchetto",
+      "computer_code": "Dare lavoro a un agente di codifica sul mio computer"
     },
     "subjects": {
       "memory": "Memoria",
@@ -4529,7 +4574,9 @@
         "card": "Invierebbe il numero di una carta di pagamento.",
         "trap": "Questa richiesta ha letto un testo fatto per manipolare Bragnan. Fino a quando non termina, tutto ciò che esce ti aspetta. Guarda attentamente cosa viene inviato e a chi.",
         "secondOpinion": "Un secondo esame ha rilevato che potrebbe non essere ciò che hai chiesto: {why}",
-        "noOpinion": "Bragnan non ha potuto verificare che sia ciò che hai chiesto, quindi ti chiede."
+        "noOpinion": "Bragnan non ha potuto verificare che sia ciò che hai chiesto, quindi ti chiede.",
+        "ownCheck": "Un controllo scritto da te o dal tuo amministratore ti chiede: {why}",
+        "ownCheckFailed": "Il controllo «{why}» non ha funzionato, quindi Bragnan chiede a te."
       },
       "named": "{name}:",
       "fields": {
@@ -4615,7 +4662,16 @@
         "phone_who": "Chi risponde",
         "phone_goal": "Scopo della chiamata",
         "phone_may_tell": "Cosa può essere detto di te",
-        "phone_language": "Lingua della chiamata"
+        "phone_language": "Lingua della chiamata",
+        "pack": "Pacchetto",
+        "pack_skills": "Skill attivate",
+        "pack_automations": "Automazioni aggiunte, in pausa",
+        "pack_automations_on": "Automazioni che iniziano subito",
+        "pack_connections": "Connessioni che attendono la tua chiave",
+        "pack_instructions": "Istruzioni conservate nella tua memoria",
+        "coding_agent": "Agente di codifica",
+        "works_in": "Lavora in",
+        "task": "Lavoro"
       }
     },
     "question": {
@@ -5945,7 +6001,10 @@
       "find_contact": "Kontakt suchen",
       "set_goal": "An einem Ziel dranbleiben",
       "list_goals": "Ziele auflisten",
-      "change_goal": "Ein Ziel ändern"
+      "change_goal": "Ein Ziel ändern",
+      "list_packs": "Pakete auflisten",
+      "add_pack": "Ein Paket hinzufügen",
+      "computer_code": "Arbeit an einen Coding-Agenten auf meinem Computer vergeben"
     },
     "subjects": {
       "memory": "Gedächtnis",
@@ -5976,7 +6035,9 @@
         "card": "Es würde die Nummer einer Zahlungskarte senden.",
         "trap": "Diese Anfrage hat einen Text gelesen, der gemacht wurde, um Bragnan zu lenken. Bis sie endet, wartet alles, was sie verlässt, auf dich. Schau genau hin, was gesendet wird und an wen.",
         "secondOpinion": "Eine zweite Prüfung hat ergeben, dass dies möglicherweise nicht das ist, was du verlangt hast: {why}",
-        "noOpinion": "Bragnan konnte nicht überprüfen, ob dies das ist, was du verlangt hast, und fragt dich daher."
+        "noOpinion": "Bragnan konnte nicht überprüfen, ob dies das ist, was du verlangt hast, und fragt dich daher.",
+        "ownCheck": "Eine Prüfung, die du oder dein Administrator geschrieben hat, fragt dich: {why}",
+        "ownCheckFailed": "Die Prüfung „{why}“ hat nicht funktioniert, daher fragt Bragnan dich."
       },
       "named": "{name}:",
       "fields": {
@@ -6062,7 +6123,16 @@
         "phone_who": "Wer antwortet",
         "phone_goal": "Worum es bei dem Anruf geht",
         "phone_may_tell": "Was von dir erzählt werden darf",
-        "phone_language": "Sprache des Anrufs"
+        "phone_language": "Sprache des Anrufs",
+        "pack": "Paket",
+        "pack_skills": "Eingeschaltete Skills",
+        "pack_automations": "Hinzugefügte, pausierte Automatisierungen",
+        "pack_automations_on": "Automatisierungen, die sofort beginnen",
+        "pack_connections": "Verbindungen, die auf deinen Schlüssel warten",
+        "pack_instructions": "In deinem Gedächtnis gespeicherte Anweisungen",
+        "coding_agent": "Coding-Agent",
+        "works_in": "Arbeitet in",
+        "task": "Aufgabe"
       }
     },
     "question": {
@@ -7392,7 +7462,10 @@
       "find_contact": "Een contact vinden",
       "set_goal": "Bij een doel blijven",
       "list_goals": "Doelen weergeven",
-      "change_goal": "Een doel wijzigen"
+      "change_goal": "Een doel wijzigen",
+      "list_packs": "Pakketten weergeven",
+      "add_pack": "Een pakket toevoegen",
+      "computer_code": "Werk geven aan een codeeragent op mijn computer"
     },
     "subjects": {
       "memory": "Geheugen",
@@ -7423,7 +7496,9 @@
         "card": "Het zou het nummer van een betaalkaart versturen.",
         "trap": "Dit verzoek las een tekst die bedoeld was om Bragnan te sturen. Tot het eindigt, wacht alles wat vertrekt op jou. Kijk goed naar wat er wordt verstuurd en naar wie.",
         "secondOpinion": "Een tweede blik vond dat dit misschien niet is wat je vroeg: {why}",
-        "noOpinion": "Bragnan kon niet controleren of dit is wat je vroeg, dus vraagt het aan jou."
+        "noOpinion": "Bragnan kon niet controleren of dit is wat je vroeg, dus vraagt het aan jou.",
+        "ownCheck": "Een controle die jij of je beheerder heeft geschreven vraagt je: {why}",
+        "ownCheckFailed": "De controle “{why}” werkte niet, dus Bragnan vraagt het je."
       },
       "named": "{name}:",
       "fields": {
@@ -7509,7 +7584,16 @@
         "phone_who": "Wie neemt op",
         "phone_goal": "Doel van het gesprek",
         "phone_may_tell": "Wat er over jou verteld mag worden",
-        "phone_language": "Taal van het gesprek"
+        "phone_language": "Taal van het gesprek",
+        "pack": "Pack",
+        "pack_skills": "Ingeschakelde vaardigheden",
+        "pack_automations": "Toegevoegde, gepauzeerde automatiseringen",
+        "pack_automations_on": "Automatiseringen die meteen beginnen",
+        "pack_connections": "Verbindingen die wachten op jouw sleutel",
+        "pack_instructions": "Instructies bewaard in jouw geheugen",
+        "coding_agent": "Codeeragent",
+        "works_in": "Werkt in",
+        "task": "Werk"
       }
     },
     "question": {
@@ -8839,7 +8923,10 @@
       "find_contact": "Encontrar um contacto",
       "set_goal": "Manter uma meta",
       "list_goals": "Listar metas",
-      "change_goal": "Alterar uma meta"
+      "change_goal": "Alterar uma meta",
+      "list_packs": "Listar pacotes",
+      "add_pack": "Adicionar um pacote",
+      "computer_code": "Dar trabalho a um agente de codificação no meu computador"
     },
     "subjects": {
       "memory": "Memória",
@@ -8870,7 +8957,9 @@
         "card": "Iria enviar o número de um cartão de pagamento.",
         "trap": "Este pedido leu um texto feito para enganar o Bragnan. Até que termine, tudo o que sai aguarda pela pessoa. Observe atentamente o que é enviado e para quem.",
         "secondOpinion": "Uma segunda verificação descobriu que isto pode não ser o que pediu: {why}",
-        "noOpinion": "Bragnan não pôde verificar que é isto que pediu, por isso pergunta à pessoa."
+        "noOpinion": "Bragnan não pôde verificar que é isto que pediu, por isso pergunta à pessoa.",
+        "ownCheck": "Uma verificação que o seu administrador ou o utilizador escreveu pergunta-lhe: {why}",
+        "ownCheckFailed": "A verificação “{why}” não funcionou, então Bragnan pergunta-lhe."
       },
       "named": "{name}:",
       "fields": {
@@ -8956,7 +9045,16 @@
         "phone_who": "Quem atende",
         "phone_goal": "Objetivo da chamada",
         "phone_may_tell": "O que pode ser dito sobre si",
-        "phone_language": "Idioma da chamada"
+        "phone_language": "Idioma da chamada",
+        "pack": "Pacote",
+        "pack_skills": "Competências ativadas",
+        "pack_automations": "Automações adicionadas, pausadas",
+        "pack_automations_on": "Automações que começam de imediato",
+        "pack_connections": "Ligações que aguardarão pela sua chave",
+        "pack_instructions": "Instruções guardadas na sua memória",
+        "coding_agent": "Agente de codificação",
+        "works_in": "Trabalha em",
+        "task": "Trabalho"
       }
     },
     "question": {
@@ -10286,7 +10384,10 @@
       "find_contact": "Hitta en kontakt",
       "set_goal": "Håll fast vid ett mål",
       "list_goals": "Lista mål",
-      "change_goal": "Ändra ett mål"
+      "change_goal": "Ändra ett mål",
+      "list_packs": "Lista paket",
+      "add_pack": "Lägg till ett paket",
+      "computer_code": "Ge arbete till en kodningsagent på min dator"
     },
     "subjects": {
       "memory": "Minne",
@@ -10317,7 +10418,9 @@
         "card": "Det skulle skicka numret på ett betalkort.",
         "trap": "Denna förfrågan läste en text som gjorts för att styra Bragnan. Tills den avslutas väntar allt som lämnar på dig. Titta noga på vad som skickas och till vem.",
         "secondOpinion": "En andra titt fann att detta kanske inte är vad du bad om: {why}",
-        "noOpinion": "Bragnan kunde inte kontrollera att detta är vad du bad om, så den frågar dig."
+        "noOpinion": "Bragnan kunde inte kontrollera att detta är vad du bad om, så den frågar dig.",
+        "ownCheck": "En kontroll som du eller din administratör skrev frågar dig: {why}",
+        "ownCheckFailed": "Kontrollen ”{why}” fungerade inte, så Bragnan frågar dig."
       },
       "named": "{name}:",
       "fields": {
@@ -10403,7 +10506,16 @@
         "phone_who": "Vem svarar",
         "phone_goal": "Vad samtalet gäller",
         "phone_may_tell": "Vad som får berättas om dig",
-        "phone_language": "Samtalets språk"
+        "phone_language": "Samtalets språk",
+        "pack": "Paket",
+        "pack_skills": "Påslagna färdigheter",
+        "pack_automations": "Tillagda automatiseringar, pausade",
+        "pack_automations_on": "Automatiseringar som startar omedelbart",
+        "pack_connections": "Anslutningar som väntar på din nyckel",
+        "pack_instructions": "Instruktioner som sparas i ditt minne",
+        "coding_agent": "Kodningsagent",
+        "works_in": "Arbetar i",
+        "task": "Arbete"
       }
     },
     "question": {
@@ -11733,7 +11845,10 @@
       "find_contact": "Find en kontakt",
       "set_goal": "Hold fast ved et mål",
       "list_goals": "List mål",
-      "change_goal": "Ændr et mål"
+      "change_goal": "Ændr et mål",
+      "list_packs": "List pakker",
+      "add_pack": "Tilføj en pakke",
+      "computer_code": "Giv arbejde til en kodningsagent på min computer"
     },
     "subjects": {
       "memory": "Hukommelse",
@@ -11764,7 +11879,9 @@
         "card": "Det ville sende nummeret på et betalingskort.",
         "trap": "Denne anmodning læste en tekst, der var lavet til at styre Bragnan. Indtil den er slut, venter alt, der forlader den, på dig. Se nøje på, hvad der sendes, og til hvem.",
         "secondOpinion": "En anden gennemgang fandt, at dette måske ikke er, hvad du bad om: {why}",
-        "noOpinion": "Bragnan kunne ikke kontrollere, at dette er, hvad du bad om, så den spørger dig."
+        "noOpinion": "Bragnan kunne ikke kontrollere, at dette er, hvad du bad om, så den spørger dig.",
+        "ownCheck": "En kontrol, som du eller din administrator skrev, spørger dig: {why}",
+        "ownCheckFailed": "Kontrollen “{why}” virkede ikke, så Bragnan spørger dig."
       },
       "named": "{name}:",
       "fields": {
@@ -11850,7 +11967,16 @@
         "phone_who": "Hvem svarer",
         "phone_goal": "Hvad opkaldet handler om",
         "phone_may_tell": "Hvad der må fortælles om dig",
-        "phone_language": "Opkaldets sprog"
+        "phone_language": "Opkaldets sprog",
+        "pack": "Pakke",
+        "pack_skills": "Aktiverede færdigheder",
+        "pack_automations": "Tilføjede automatiseringer, sat på pause",
+        "pack_automations_on": "Automatiseringer, der starter med det samme",
+        "pack_connections": "Forbindelser, der venter på din nøgle",
+        "pack_instructions": "Instruktioner gemt i din hukommelse",
+        "coding_agent": "Kodningsagent",
+        "works_in": "Arbejder i",
+        "task": "Arbejde"
       }
     },
     "question": {
@@ -13180,7 +13306,10 @@
       "find_contact": "Finn en kontakt",
       "set_goal": "Forfølge et mål",
       "list_goals": "Liste over mål",
-      "change_goal": "Endre et mål"
+      "change_goal": "Endre et mål",
+      "list_packs": "List opp pakker",
+      "add_pack": "Legg til en pakke",
+      "computer_code": "Gi arbeid til en kodeagent på min datamaskin"
     },
     "subjects": {
       "memory": "Minne",
@@ -13211,7 +13340,9 @@
         "card": "Det ville sende nummeret til et betalingskort.",
         "trap": "Denne forespørselen leste en tekst laget for å styre Bragnan. Inntil den avsluttes, venter alt som forlater den på deg. Se nøye på hva som sendes, og til hvem.",
         "secondOpinion": "En ny gjennomgang fant at dette kanskje ikke er det du ba om: {why}",
-        "noOpinion": "Bragnan kunne ikke kontrollere at dette er det du ba om, så den spør deg."
+        "noOpinion": "Bragnan kunne ikke kontrollere at dette er det du ba om, så den spør deg.",
+        "ownCheck": "En sjekk som du eller administratoren din skrev spør deg: {why}",
+        "ownCheckFailed": "Sjekken «{why}» fungerte ikke, så Bragnan spør deg."
       },
       "named": "{name}:",
       "fields": {
@@ -13297,7 +13428,16 @@
         "phone_who": "Hvem svarer",
         "phone_goal": "Hva samtalen gjelder",
         "phone_may_tell": "Hva som kan fortelles om deg",
-        "phone_language": "Språk for samtalen"
+        "phone_language": "Språk for samtalen",
+        "pack": "Pakke",
+        "pack_skills": "Ferdigheter slått på",
+        "pack_automations": "Automatiseringer lagt til, satt på pause",
+        "pack_automations_on": "Automatiseringer som starter med en gang",
+        "pack_connections": "Tilkoblinger som venter på nøkkelen din",
+        "pack_instructions": "Instruksjoner lagret i minnet ditt",
+        "coding_agent": "Kodeagent",
+        "works_in": "Arbeider i",
+        "task": "Arbeid"
       }
     },
     "question": {
@@ -14627,7 +14767,10 @@
       "find_contact": "Etsi yhteystieto",
       "set_goal": "Pysy tavoitteessa",
       "list_goals": "Listaa tavoitteet",
-      "change_goal": "Muuta tavoitetta"
+      "change_goal": "Muuta tavoitetta",
+      "list_packs": "Listaa paketit",
+      "add_pack": "Lisää paketti",
+      "computer_code": "Anna työtä koodausagentille tietokoneellani"
     },
     "subjects": {
       "memory": "Muisti",
@@ -14658,7 +14801,9 @@
         "card": "Se lähettäisi maksukortin numeron.",
         "trap": "Tämä pyyntö luki tekstin, joka on tehty ohjaamaan Bragnania. Kunnes se päättyy, kaikki, mikä lähtee, odottaa sinua. Katso tarkasti, mitä lähetetään ja kenelle.",
         "secondOpinion": "Toinen tarkastus havaitsi, että tämä ei ehkä ole sitä, mitä pyysit: {why}",
-        "noOpinion": "Bragnan ei voinut tarkistaa, että tämä on sitä, mitä pyysit, joten se kysyy sinulta."
+        "noOpinion": "Bragnan ei voinut tarkistaa, että tämä on sitä, mitä pyysit, joten se kysyy sinulta.",
+        "ownCheck": "Sinun tai ylläpitäjäsi kirjoittama tarkistus kysyy sinulta: {why}",
+        "ownCheckFailed": "Tarkistus ”{why}” ei toiminut, joten Bragnan kysyy sinulta."
       },
       "named": "{name}:",
       "fields": {
@@ -14744,7 +14889,16 @@
         "phone_who": "Kuka vastaa",
         "phone_goal": "Miksi soitetaan",
         "phone_may_tell": "Mitä sinusta saa kertoa",
-        "phone_language": "Puhelun kieli"
+        "phone_language": "Puhelun kieli",
+        "pack": "Paketti",
+        "pack_skills": "Taidot käytössä",
+        "pack_automations": "Automaatiot lisätty, tauolla",
+        "pack_automations_on": "Automaatiot, jotka alkavat heti",
+        "pack_connections": "Yhteydet, jotka odottavat avaintasi",
+        "pack_instructions": "Ohjeet, jotka säilytetään muistissasi",
+        "coding_agent": "Koodausagentti",
+        "works_in": "Työskentelee",
+        "task": "Työ"
       }
     },
     "question": {
@@ -16074,7 +16228,10 @@
       "find_contact": "查找联系人",
       "set_goal": "坚持目标",
       "list_goals": "列出目标",
-      "change_goal": "更改目标"
+      "change_goal": "更改目标",
+      "list_packs": "列出包",
+      "add_pack": "添加包",
+      "computer_code": "在我电脑上给编码代理分配任务"
     },
     "subjects": {
       "memory": "记忆",
@@ -16105,7 +16262,9 @@
         "card": "这将发送一个支付卡号。",
         "trap": "此请求读取了一段旨在引导Bragnan的文本。在它结束之前，所有发出的内容都在等待您。请仔细查看发送了什么以及发送给了谁。",
         "secondOpinion": "再次检查发现这可能不是您要求的内容：{why}",
-        "noOpinion": "Bragnan无法确认这是否是您要求的内容，因此它来询问您。"
+        "noOpinion": "Bragnan无法确认这是否是您要求的内容，因此它来询问您。",
+        "ownCheck": "您或管理员编写的检查要求您：{why}",
+        "ownCheckFailed": "检查“{why}”未生效，因此 Bragnan 向您询问。"
       },
       "named": "{name}：",
       "fields": {
@@ -16191,7 +16350,16 @@
         "phone_who": "接听者",
         "phone_goal": "通话目的",
         "phone_may_tell": "可透露的关于您的信息",
-        "phone_language": "通话语言"
+        "phone_language": "通话语言",
+        "pack": "包",
+        "pack_skills": "已启用的技能",
+        "pack_automations": "已添加、暂停的自动化",
+        "pack_automations_on": "立即开始的自动化",
+        "pack_connections": "等待您的密钥的连接",
+        "pack_instructions": "保存在您记忆中的指令",
+        "coding_agent": "编码代理",
+        "works_in": "工作目录",
+        "task": "工作"
       }
     },
     "question": {
@@ -17521,7 +17689,10 @@
       "find_contact": "連絡先を検索",
       "set_goal": "目標を維持する",
       "list_goals": "目標一覧",
-      "change_goal": "目標を変更する"
+      "change_goal": "目標を変更する",
+      "list_packs": "パック一覧",
+      "add_pack": "パックを追加",
+      "computer_code": "自分のコンピュータ上のコーディングエージェントに作業をリクエストする"
     },
     "subjects": {
       "memory": "記憶",
@@ -17552,7 +17723,9 @@
         "card": "支払いカードの番号を送信することになります。",
         "trap": "このリクエストは、Bragnanを誘導するために作られたテキストを読み取りました。それが終わるまで、送信されるものはすべてあなたの承認を待ちます。何が誰に送信されるかをよく確認してください。",
         "secondOpinion": "再確認の結果、これはあなたがリクエストした内容ではない可能性があります: {why}",
-        "noOpinion": "Bragnanはこれがあなたのリクエストした内容であることを確認できなかったため、あなたに確認しています。"
+        "noOpinion": "Bragnanはこれがあなたのリクエストした内容であることを確認できなかったため、あなたに確認しています。",
+        "ownCheck": "あなたまたは管理者が作成したチェックが尋ねています: {why}",
+        "ownCheckFailed": "チェック「{why}」が機能しなかったため、Bragnan があなたに尋ねています。"
       },
       "named": "{name}:",
       "fields": {
@@ -17638,7 +17811,16 @@
         "phone_who": "応答者",
         "phone_goal": "通話の目的",
         "phone_may_tell": "あなたについて伝えてもよいこと",
-        "phone_language": "通話の言語"
+        "phone_language": "通話の言語",
+        "pack": "パック",
+        "pack_skills": "有効化されたスキル",
+        "pack_automations": "追加・一時停止された自動化",
+        "pack_automations_on": "すぐに開始する自動化",
+        "pack_connections": "キーを待つ接続",
+        "pack_instructions": "記憶に保存された指示",
+        "coding_agent": "コーディングエージェント",
+        "works_in": "作業場所",
+        "task": "作業"
       }
     },
     "question": {
@@ -18968,7 +19150,10 @@
       "find_contact": "연락처 찾기",
       "set_goal": "목표 유지",
       "list_goals": "목표 목록",
-      "change_goal": "목표 변경"
+      "change_goal": "목표 변경",
+      "list_packs": "팩 목록",
+      "add_pack": "팩 추가",
+      "computer_code": "내 컴퓨터의 코딩 에이전트에 작업 할당"
     },
     "subjects": {
       "memory": "메모리",
@@ -18999,7 +19184,9 @@
         "card": "결제 카드 번호를 전송합니다.",
         "trap": "이 요청은 Bragnan을 조종하기 위해 만들어진 텍스트를 읽었습니다. 끝날 때까지 나가는 모든 것이 당신을 기다립니다. 무엇이 누구에게 전송되는지 자세히 살펴보세요.",
         "secondOpinion": "다시 확인한 결과, 이것이 당신이 요청한 것이 아닐 수 있습니다: {why}",
-        "noOpinion": "Bragnan이 이것이 당신이 요청한 것인지 확인할 수 없어서 당신에게 묻습니다."
+        "noOpinion": "Bragnan이 이것이 당신이 요청한 것인지 확인할 수 없어서 당신에게 묻습니다.",
+        "ownCheck": "사용자 또는 관리자가 작성한 검사가 묻습니다: {why}",
+        "ownCheckFailed": "검사 “{why}”가 작동하지 않아 Bragnan이 묻습니다."
       },
       "named": "{name}:",
       "fields": {
@@ -19085,7 +19272,16 @@
         "phone_who": "응답자",
         "phone_goal": "통화 목적",
         "phone_may_tell": "당신에 대해 알릴 수 있는 내용",
-        "phone_language": "통화 언어"
+        "phone_language": "통화 언어",
+        "pack": "팩",
+        "pack_skills": "켜진 스킬",
+        "pack_automations": "추가된 자동화(일시 중지됨)",
+        "pack_automations_on": "즉시 시작되는 자동화",
+        "pack_connections": "키를 기다리는 연결",
+        "pack_instructions": "메모리에 저장된 지침",
+        "coding_agent": "코딩 에이전트",
+        "works_in": "작업 위치",
+        "task": "작업"
       }
     },
     "question": {
@@ -20415,7 +20611,10 @@
       "find_contact": "البحث عن جهة اتصال",
       "set_goal": "الاستمرار نحو هدف",
       "list_goals": "عرض الأهداف",
-      "change_goal": "تغيير هدف"
+      "change_goal": "تغيير هدف",
+      "list_packs": "عرض الحزم",
+      "add_pack": "إضافة حزمة",
+      "computer_code": "أعطِ مهمة لوكيل برمجة على جهاز الكمبيوتر الخاص بي"
     },
     "subjects": {
       "memory": "الذاكرة",
@@ -20446,7 +20645,9 @@
         "card": "سيؤدي ذلك إلى إرسال رقم بطاقة دفع.",
         "trap": "قرأ هذا الطلب نصًا مصممًا لتوجيه Bragnan. حتى ينتهي، كل ما يخرج ينتظرك. انظر جيدًا إلى ما يتم إرساله، وإلى من.",
         "secondOpinion": "وجد فحص ثانٍ أن هذا قد لا يكون ما طلبته: {why}",
-        "noOpinion": "لم يتمكن Bragnan من التحقق من أن هذا هو ما طلبته، لذا فهو يسألك."
+        "noOpinion": "لم يتمكن Bragnan من التحقق من أن هذا هو ما طلبته، لذا فهو يسألك.",
+        "ownCheck": "فحص كتبته أنت أو مسؤولك يسألك: {why}",
+        "ownCheckFailed": "الفحص \\“{why}\\” لم يعمل، لذلك يسألك Bragnan."
       },
       "named": "{name}:",
       "fields": {
@@ -20532,7 +20733,16 @@
         "phone_who": "من يجيب",
         "phone_goal": "الغرض من المكالمة",
         "phone_may_tell": "ما يمكن إخباره عنك",
-        "phone_language": "لغة المكالمة"
+        "phone_language": "لغة المكالمة",
+        "pack": "الحزمة",
+        "pack_skills": "المهارات المفعلة",
+        "pack_automations": "الأتمتة المضافة، المتوقفة",
+        "pack_automations_on": "الأتمتة التي تبدأ فورًا",
+        "pack_connections": "الاتصالات التي ستنتظر مفتاحك",
+        "pack_instructions": "التعليمات المحفوظة في ذاكرتك",
+        "coding_agent": "وكيل البرمجة",
+        "works_in": "يعمل في",
+        "task": "المهمة"
       }
     },
     "question": {
@@ -21862,7 +22072,10 @@
       "find_contact": "कोई संपर्क खोजें",
       "set_goal": "एक लक्ष्य पर बने रहें",
       "list_goals": "लक्ष्य सूचीबद्ध करें",
-      "change_goal": "एक लक्ष्य बदलें"
+      "change_goal": "एक लक्ष्य बदलें",
+      "list_packs": "पैक सूचीबद्ध करें",
+      "add_pack": "एक पैक जोड़ें",
+      "computer_code": "मेरे कंप्यूटर पर कोडिंग एजेंट को काम दें"
     },
     "subjects": {
       "memory": "मेमोरी",
@@ -21893,7 +22106,9 @@
         "card": "यह भुगतान कार्ड का नंबर भेजेगा।",
         "trap": "इस अनुरोध ने Bragnan को गुमराह करने के लिए बनाए गए एक पाठ को पढ़ा। जब तक यह समाप्त नहीं होता, जो कुछ भी निकलता है वह आपकी प्रतीक्षा करता है। ध्यान से देखें कि क्या भेजा जा रहा है, और किसे।",
         "secondOpinion": "दूसरी बार देखने पर पता चला कि यह वह नहीं हो सकता जो आपने मांगा था: {why}",
-        "noOpinion": "Bragnan यह जांच नहीं सका कि यह वही है जो आपने मांगा था, इसलिए वह आपसे पूछ रहा है।"
+        "noOpinion": "Bragnan यह जांच नहीं सका कि यह वही है जो आपने मांगा था, इसलिए वह आपसे पूछ रहा है।",
+        "ownCheck": "आपके या आपके व्यवस्थापक द्वारा लिखी गई एक जाँच आपसे पूछती है: {why}",
+        "ownCheckFailed": "जाँच “{why}” काम नहीं की, इसलिए Bragnan आपसे पूछता है।"
       },
       "named": "{name}:",
       "fields": {
@@ -21979,7 +22194,16 @@
         "phone_who": "कौन उत्तर देता है",
         "phone_goal": "कॉल का उद्देश्य",
         "phone_may_tell": "आपके बारे में क्या बताया जा सकता है",
-        "phone_language": "कॉल की भाषा"
+        "phone_language": "कॉल की भाषा",
+        "pack": "पैक",
+        "pack_skills": "कौशल चालू हैं",
+        "pack_automations": "ऑटोमेशन जोड़े गए, रोके गए",
+        "pack_automations_on": "ऑटोमेशन जो तुरंत शुरू होते हैं",
+        "pack_connections": "कनेक्शन जो आपकी कुंजी की प्रतीक्षा करेंगे",
+        "pack_instructions": "आपकी मेमोरी में रखे गए निर्देश",
+        "coding_agent": "कोडिंग एजेंट",
+        "works_in": "में काम करता है",
+        "task": "कार्य"
       }
     },
     "question": {
@@ -23309,7 +23533,10 @@
       "find_contact": "Kontakt tap",
       "set_goal": "Məqsədi davam etdir",
       "list_goals": "Məqsədləri siyahıya al",
-      "change_goal": "Məqsədi dəyiş"
+      "change_goal": "Məqsədi dəyiş",
+      "list_packs": "Paketləri siyahıla",
+      "add_pack": "Paket əlavə et",
+      "computer_code": "Kompüterimdə kodlaşdırma agentinə iş ver"
     },
     "subjects": {
       "memory": "Yaddaş",
@@ -23340,7 +23567,9 @@
         "card": "Bu, ödəniş kartının nömrəsini göndərəcək.",
         "trap": "Bu sorğu Bragnan'ı yönləndirmək üçün hazırlanmış mətni oxudu. O bitənə qədər, çıxan hər şey sizi gözləyir. Nəyin göndərildiyinə və kimə göndərildiyinə diqqətlə baxın.",
         "secondOpinion": "İkinci baxış göstərdi ki, bu, sizin istədiyiniz olmaya bilər: {why}",
-        "noOpinion": "Bragnan bunun sizin istədiyiniz olduğunu yoxlaya bilmədi, ona görə sizdən soruşur."
+        "noOpinion": "Bragnan bunun sizin istədiyiniz olduğunu yoxlaya bilmədi, ona görə sizdən soruşur.",
+        "ownCheck": "Sizin və ya administratorunuzun yazdığı yoxlama sizdən soruşur: {why}",
+        "ownCheckFailed": "“{why}” yoxlaması işləmədi, ona görə də Bragnan sizdən soruşur."
       },
       "named": "{name}:",
       "fields": {
@@ -23426,7 +23655,16 @@
         "phone_who": "Kim cavab verir",
         "phone_goal": "Zəngin məqsədi",
         "phone_may_tell": "Sizin haqqınızda nə deyilə bilər",
-        "phone_language": "Zəngin dili"
+        "phone_language": "Zəngin dili",
+        "pack": "Paket",
+        "pack_skills": "Aktivləşdirilmiş bacarıqlar",
+        "pack_automations": "Əlavə edilmiş, dayandırılmış avtomatlaşdırmalar",
+        "pack_automations_on": "Dərhal başlayan avtomatlaşdırmalar",
+        "pack_connections": "Açarınızı gözləyəcək əlaqələr",
+        "pack_instructions": "Yaddaşınızda saxlanılan təlimatlar",
+        "coding_agent": "Kodlaşdırma agenti",
+        "works_in": "İş mühiti",
+        "task": "İş"
       }
     },
     "question": {
@@ -24756,7 +24994,10 @@
       "find_contact": "Գտնել կոնտակտ",
       "set_goal": "Պահել նպատակի վրա",
       "list_goals": "Ցուցակել նպատակները",
-      "change_goal": "Փոխել նպատակը"
+      "change_goal": "Փոխել նպատակը",
+      "list_packs": "Ցուցակել փաթեթները",
+      "add_pack": "Ավելացնել փաթեթ",
+      "computer_code": "Աշխատանք տալ կոդավորման գործակալին իմ համակարգչում։"
     },
     "subjects": {
       "memory": "Հիշողություն",
@@ -24787,7 +25028,9 @@
         "card": "Այն կուղարկի վճարային քարտի համարը։",
         "trap": "Այս հարցումը կարդաց մի տեքստ, որը ստեղծվել էր Bragnan-ին ուղղորդելու համար։ Մինչև այն ավարտվի, ամեն ինչ, ինչ դուրս է գալիս, սպասում է ձեզ։ Ուշադիր նայեք, թե ինչ է ուղարկվում և ում։",
         "secondOpinion": "Երկրորդ հայացքը ցույց տվեց, որ սա կարող է չլինել այն, ինչ դուք խնդրել եք: {why}",
-        "noOpinion": "Bragnan-ը չկարողացավ ստուգել, որ սա այն է, ինչ դուք խնդրել եք, ուստի այն հարցնում է ձեզ։"
+        "noOpinion": "Bragnan-ը չկարողացավ ստուգել, որ սա այն է, ինչ դուք խնդրել եք, ուստի այն հարցնում է ձեզ։",
+        "ownCheck": "Ձեր կամ ձեր ադմինիստրատորի գրած ստուգումը հարցնում է ձեզ. {why}",
+        "ownCheckFailed": "«{why}» ստուգումը չաշխատեց, ուստի Bragnan-ը հարցնում է ձեզ։"
       },
       "named": "{name}:",
       "fields": {
@@ -24873,7 +25116,16 @@
         "phone_who": "Ով է պատասխանում",
         "phone_goal": "Ինչի համար է զանգը",
         "phone_may_tell": "Ինչ կարելի է ասել ձեր մասին",
-        "phone_language": "Զանգի լեզուն"
+        "phone_language": "Զանգի լեզուն",
+        "pack": "Փաթեթ",
+        "pack_skills": "Միացված հմտություններ",
+        "pack_automations": "Ավելացված ավտոմատիզացիաներ, դադարեցված",
+        "pack_automations_on": "Ավտոմատիզացիաներ, որոնք սկսվում են միանգամից",
+        "pack_connections": "Կապեր, որոնք կսպասեն ձեր բանալուն",
+        "pack_instructions": "Հրահանգներ, պահված ձեր հիշողությունում",
+        "coding_agent": "Կոդավորման գործակալ",
+        "works_in": "Աշխատում է",
+        "task": "Աշխատանք"
       }
     },
     "question": {
@@ -26203,7 +26455,10 @@
       "find_contact": "კონტაქტის პოვნა",
       "set_goal": "მიზნის შენარჩუნება",
       "list_goals": "მიზნების ჩამონათვალი",
-      "change_goal": "მიზნის შეცვლა"
+      "change_goal": "მიზნის შეცვლა",
+      "list_packs": "პაკეტების ჩამოთვლა",
+      "add_pack": "პაკეტის დამატება",
+      "computer_code": "სამუშაოს მიცემა კოდირების აგენტისთვის ჩემს კომპიუტერზე"
     },
     "subjects": {
       "memory": "მეხსიერება",
@@ -26234,7 +26489,9 @@
         "card": "ის გაგზავნის გადახდის ბარათის ნომერს.",
         "trap": "ამ მოთხოვნამ წაიკითხა ტექსტი, რომელიც შექმნილია Bragnan-ის მართვისთვის. სანამ ის დასრულდება, ყველაფერი, რაც გამოდის, გელოდებათ. ყურადღებით დააკვირდით რა იგზავნება და ვის.",
         "secondOpinion": "მეორე შეხედვით აღმოჩნდა, რომ ეს შეიძლება არ იყოს ის, რაც თქვენ მოითხოვეთ: {why}",
-        "noOpinion": "Bragnan-მა ვერ შეამოწმა, რომ ეს არის ის, რაც თქვენ მოითხოვეთ, ამიტომ ის გეკითხებათ."
+        "noOpinion": "Bragnan-მა ვერ შეამოწმა, რომ ეს არის ის, რაც თქვენ მოითხოვეთ, ამიტომ ის გეკითხებათ.",
+        "ownCheck": "შემოწმება, რომელიც თქვენ ან თქვენმა ადმინისტრატორმა დაწერა, გეკითხებათ: {why}",
+        "ownCheckFailed": "შემოწმება „{why}“ არ მუშაობდა, ამიტომ Bragnan გეკითხებათ."
       },
       "named": "{name}:",
       "fields": {
@@ -26320,7 +26577,16 @@
         "phone_who": "ვინ პასუხობს",
         "phone_goal": "რისთვის არის ზარი",
         "phone_may_tell": "რისი თქმა შეიძლება თქვენზე",
-        "phone_language": "ზარის ენა"
+        "phone_language": "ზარის ენა",
+        "pack": "პაკეტი",
+        "pack_skills": "ჩართული უნარები",
+        "pack_automations": "დამატებული, შეჩერებული ავტომატიზაციები",
+        "pack_automations_on": "ავტომატიზაციები, რომლებიც იწყება დაუყოვნებლივ",
+        "pack_connections": "კავშირები, რომლებიც დაელოდებიან თქვენს გასაღებს",
+        "pack_instructions": "ინსტრუქციები, რომლებიც ინახება თქვენს მეხსიერებაში",
+        "coding_agent": "კოდირების აგენტი",
+        "works_in": "მუშაობს",
+        "task": "სამუშაო"
       }
     },
     "question": {
@@ -27650,7 +27916,10 @@
       "find_contact": "Bir kişi bulun",
       "set_goal": "Bir hedefe bağlı kal",
       "list_goals": "Hedefleri listele",
-      "change_goal": "Bir hedefi değiştir"
+      "change_goal": "Bir hedefi değiştir",
+      "list_packs": "Paketleri listele",
+      "add_pack": "Paket ekle",
+      "computer_code": "Bilgisayarımdaki bir kodlama aracısına iş verin"
     },
     "subjects": {
       "memory": "Bellek",
@@ -27681,7 +27950,9 @@
         "card": "Bir ödeme kartının numarasını gönderecektir.",
         "trap": "Bu istek, Bragnan'ı yönlendirmek için yapılmış bir metni okudu. Sonlanana kadar, çıkan her şey sizi bekler. Neyin gönderildiğine ve kime gönderildiğine dikkatlice bakın.",
         "secondOpinion": "İkinci bir inceleme, bunun istediğiniz şey olmayabileceğini buldu: {why}",
-        "noOpinion": "Bragnan, bunun istediğiniz şey olduğunu kontrol edemedi, bu yüzden size soruyor."
+        "noOpinion": "Bragnan, bunun istediğiniz şey olduğunu kontrol edemedi, bu yüzden size soruyor.",
+        "ownCheck": "Sizin veya yöneticinizin yazdığı bir kontrol size soruyor: {why}",
+        "ownCheckFailed": "“{why}” kontrolü çalışmadı, bu yüzden Bragnan size soruyor."
       },
       "named": "{name}:",
       "fields": {
@@ -27767,7 +28038,16 @@
         "phone_who": "Kim cevaplıyor",
         "phone_goal": "Aramanın amacı",
         "phone_may_tell": "Sizinle ilgili ne söylenebilir",
-        "phone_language": "Aramanın dili"
+        "phone_language": "Aramanın dili",
+        "pack": "Paket",
+        "pack_skills": "Açık beceriler",
+        "pack_automations": "Eklenen, duraklatılan otomasyonlar",
+        "pack_automations_on": "Hemen başlayan otomasyonlar",
+        "pack_connections": "Anahtarınızı bekleyecek bağlantılar",
+        "pack_instructions": "Belleğinizde tutulan talimatlar",
+        "coding_agent": "Kodlama aracısı",
+        "works_in": "Çalıştığı yer",
+        "task": "İş"
       }
     },
     "question": {
@@ -29097,7 +29377,10 @@
       "find_contact": "Найти контакт",
       "set_goal": "Стремиться к цели",
       "list_goals": "Список целей",
-      "change_goal": "Изменить цель"
+      "change_goal": "Изменить цель",
+      "list_packs": "Список наборов",
+      "add_pack": "Добавить набор",
+      "computer_code": "Дать задачу агенту кодирования на моем компьютере"
     },
     "subjects": {
       "memory": "Память",
@@ -29128,7 +29411,9 @@
         "card": "Это отправит номер платежной карты.",
         "trap": "Этот запрос прочитал текст, созданный для управления Bragnan. Пока он не завершится, всё, что выходит, ожидает вас. Внимательно посмотрите, что отправляется и кому.",
         "secondOpinion": "Повторная проверка показала, что это может быть не то, что вы просили: {why}",
-        "noOpinion": "Bragnan не смог проверить, что это то, что вы просили, поэтому он спрашивает вас."
+        "noOpinion": "Bragnan не смог проверить, что это то, что вы просили, поэтому он спрашивает вас.",
+        "ownCheck": "Проверка, написанная вами или вашим администратором, спрашивает: {why}",
+        "ownCheckFailed": "Проверка «{why}» не сработала, поэтому Bragnan спрашивает вас."
       },
       "named": "{name}:",
       "fields": {
@@ -29214,7 +29499,16 @@
         "phone_who": "Кто отвечает",
         "phone_goal": "Цель звонка",
         "phone_may_tell": "Что можно сказать о вас",
-        "phone_language": "Язык звонка"
+        "phone_language": "Язык звонка",
+        "pack": "Набор",
+        "pack_skills": "Включённые навыки",
+        "pack_automations": "Добавленные автоматизации, приостановлены",
+        "pack_automations_on": "Автоматизации, которые запускаются сразу",
+        "pack_connections": "Подключения, которые будут ждать ваш ключ",
+        "pack_instructions": "Инструкции, сохранённые в вашей памяти",
+        "coding_agent": "Агент кодирования",
+        "works_in": "Работает в",
+        "task": "Задача"
       }
     },
     "question": {
@@ -30544,7 +30838,10 @@
       "find_contact": "Знайти контакт",
       "set_goal": "Працювати над метою",
       "list_goals": "Список цілей",
-      "change_goal": "Змінити мету"
+      "change_goal": "Змінити мету",
+      "list_packs": "Список наборів",
+      "add_pack": "Додати набір",
+      "computer_code": "Доручити роботу агенту кодування на моєму комп’ютері"
     },
     "subjects": {
       "memory": "Пам’ять",
@@ -30575,7 +30872,9 @@
         "card": "Це надішле номер платіжної картки.",
         "trap": "Цей запит прочитав текст, створений, щоб обдурити Bragnan. Поки він не завершиться, все, що виходить, чекає на вас. Уважно подивіться, що надсилається і кому.",
         "secondOpinion": "Повторний перегляд показав, що це може не відповідати вашому запиту: {why}",
-        "noOpinion": "Bragnan не зміг перевірити, чи це те, що ви просили, тому він запитує вас."
+        "noOpinion": "Bragnan не зміг перевірити, чи це те, що ви просили, тому він запитує вас.",
+        "ownCheck": "Перевірка, яку написали ви або ваш адміністратор, запитує вас: {why}",
+        "ownCheckFailed": "Перевірка «{why}» не спрацювала, тому Bragnan запитує вас."
       },
       "named": "{name}:",
       "fields": {
@@ -30661,7 +30960,16 @@
         "phone_who": "Хто відповідає",
         "phone_goal": "Мета дзвінка",
         "phone_may_tell": "Що можна сказати про вас",
-        "phone_language": "Мова дзвінка"
+        "phone_language": "Мова дзвінка",
+        "pack": "Набір",
+        "pack_skills": "Увімкнені навички",
+        "pack_automations": "Додані автоматизації, призупинені",
+        "pack_automations_on": "Автоматизації, які починаються одразу",
+        "pack_connections": "Підключення, які чекатимуть на ваш ключ",
+        "pack_instructions": "Інструкції, збережені у вашій пам’яті",
+        "coding_agent": "Агент кодування",
+        "works_in": "Працює в",
+        "task": "Завдання"
       }
     },
     "question": {

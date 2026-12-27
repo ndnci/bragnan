@@ -377,6 +377,12 @@
       "silentInfo": "Säilytetään vain tässä saapuneet-kansiossa: ei ilmoitusta tähän puhelimeen, keskusteluihisi tai sähköpostiin.",
       "earlier": "Tunti aikaisemmin",
       "later": "Tunti myöhemmin"
+    },
+    "again": {
+      "next": "Muistutus {when}",
+      "stop": "Lopeta muistuttaminen",
+      "stopped": "Ei enää muistutuksia tästä.",
+      "start": "Muistuta minua uudelleen"
     }
   },
   "tasks": {

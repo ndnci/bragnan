@@ -40,6 +40,7 @@ async fn add(db: &Db, scope: Scope, fake: &testing::FakeServer, private: &[Strin
             name: "Notes",
             url: &fake.url,
             token: Some(TOKEN),
+            agent: false,
         },
         &info,
         &tools,
@@ -843,6 +844,7 @@ async fn a_call_refused_for_want_of_an_account_offers_the_sign_in() {
         name: "Notes",
         url: &fake.url,
         token: None,
+        agent: false,
     };
     let s = servers::create(&mut tx, &env(), ada, new, &info, &tools)
         .await

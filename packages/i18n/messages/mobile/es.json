@@ -377,6 +377,12 @@
       "silentInfo": "Se quedan solo en esta bandeja: ninguna notificación en este teléfono, tus chats ni por correo.",
       "earlier": "Una hora antes",
       "later": "Una hora después"
+    },
+    "again": {
+      "next": "Recordatorio {when}",
+      "stop": "Deja de recordármelo",
+      "stopped": "No más recordatorios sobre esto.",
+      "start": "Recuérdamelo de nuevo"
     }
   },
   "tasks": {

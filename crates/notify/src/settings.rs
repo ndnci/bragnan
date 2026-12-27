@@ -51,10 +51,27 @@ pub struct Settings {
     /// What was decided or seen elsewhere is read by itself in the inbox (`crate::follow`).
     #[serde(default = "on")]
     pub follow: bool,
+    /// What waits for a decision of the person is said again until they decide it (`crate::reminders`).
+    #[serde(default = "on")]
+    pub reminders: bool,
+    /// Minutes before the first reminder: 15, 30, 60, 120 or 240. The following ones wait longer.
+    #[serde(default = "first")]
+    pub reminder_first_min: i16,
+    /// How many times one thing is said again, 1 to 4.
+    #[serde(default = "times")]
+    pub reminder_count: i16,
 }
 
 fn on() -> bool {
     true
+}
+
+fn first() -> i16 {
+    60
+}
+
+fn times() -> i16 {
+    crate::reminders::MOST
 }
 
 impl Default for Settings {
@@ -70,6 +87,9 @@ impl Default for Settings {
             digest_enabled: false,
             digest_hour: 8,
             follow: true,
+            reminders: true,
+            reminder_first_min: first(),
+            reminder_count: times(),
         }
     }
 }
@@ -102,6 +122,12 @@ impl Settings {
         if !(0..24).contains(&self.digest_hour) {
             errors.push(fe("digest_hour", "invalid"));
         }
+        if !crate::reminders::FIRST.contains(&self.reminder_first_min) {
+            errors.push(fe("reminder_first_min", "invalid"));
+        }
+        if !(1..=crate::reminders::MOST).contains(&self.reminder_count) {
+            errors.push(fe("reminder_count", "invalid"));
+        }
         if self.kinds.len() > 50 || self.kinds.keys().any(|k| !crate::valid_kind(k)) {
             errors.push(fe("kinds", "invalid"));
         }
@@ -124,6 +150,9 @@ pub(crate) type Row = (
     i16,
     bool,
     bool,
+    bool,
+    i16,
+    i16,
 );
 
 pub(crate) fn from_row(r: Row) -> Settings {
@@ -138,10 +167,13 @@ pub(crate) fn from_row(r: Row) -> Settings {
         digest_hour: r.7,
         chat_enabled: r.8,
         follow: r.9,
+        reminders: r.10,
+        reminder_first_min: r.11,
+        reminder_count: r.12,
     }
 }
 
-pub(crate) const COLUMNS: &str = "email_enabled, push_enabled, kinds, quiet_start, quiet_end, quiet_allow_urgent, digest_enabled, digest_hour, chat_enabled, follow";
+pub(crate) const COLUMNS: &str = "email_enabled, push_enabled, kinds, quiet_start, quiet_end, quiet_allow_urgent, digest_enabled, digest_hour, chat_enabled, follow, reminders, reminder_first_min, reminder_count";
 
 /// The caller's settings (defaults when never saved).
 pub async fn get(tx: &mut Tx) -> Result<Settings, Error> {
@@ -149,6 +181,18 @@ pub async fn get(tx: &mut Tx) -> Result<Settings, Error> {
         "SELECT {COLUMNS} FROM notification_settings WHERE user_id = app_user()"
     )))
     .fetch_optional(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    Ok(row.map(from_row).unwrap_or_default())
+}
+
+/// The settings of someone, from the system's side.
+pub(crate) async fn of(conn: &mut sqlx::PgConnection, user_id: Uuid) -> Result<Settings, Error> {
+    let row: Option<Row> = sqlx::query_as(sqlx::AssertSqlSafe(format!(
+        "SELECT {COLUMNS} FROM notification_settings WHERE user_id = $1"
+    )))
+    .bind(user_id)
+    .fetch_optional(conn)
     .await
     .map_err(db_err)?;
     Ok(row.map(from_row).unwrap_or_default())
@@ -165,14 +209,17 @@ pub async fn put(tx: &mut Tx, s: &Settings) -> Result<Settings, Error> {
     sqlx::query(
         "INSERT INTO notification_settings
             (user_id, tenant_id, email_enabled, push_enabled, kinds, quiet_start, quiet_end,
-             quiet_allow_urgent, digest_enabled, digest_hour, chat_enabled, follow)
-         VALUES (app_user(), app_tenant(), $1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
+             quiet_allow_urgent, digest_enabled, digest_hour, chat_enabled, follow,
+             reminders, reminder_first_min, reminder_count)
+         VALUES (app_user(), app_tenant(), $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)
          ON CONFLICT (user_id) DO UPDATE SET
             email_enabled = EXCLUDED.email_enabled, push_enabled = EXCLUDED.push_enabled,
             kinds = EXCLUDED.kinds, quiet_start = EXCLUDED.quiet_start, quiet_end = EXCLUDED.quiet_end,
             quiet_allow_urgent = EXCLUDED.quiet_allow_urgent, digest_enabled = EXCLUDED.digest_enabled,
             digest_hour = EXCLUDED.digest_hour, chat_enabled = EXCLUDED.chat_enabled,
-            follow = EXCLUDED.follow, updated_at = now()",
+            follow = EXCLUDED.follow, reminders = EXCLUDED.reminders,
+            reminder_first_min = EXCLUDED.reminder_first_min, reminder_count = EXCLUDED.reminder_count,
+            updated_at = now()",
     )
     .bind(s.email_enabled)
     .bind(s.push_enabled)
@@ -184,9 +231,22 @@ pub async fn put(tx: &mut Tx, s: &Settings) -> Result<Settings, Error> {
     .bind(s.digest_hour)
     .bind(s.chat_enabled)
     .bind(s.follow)
+    .bind(s.reminders)
+    .bind(s.reminder_first_min)
+    .bind(s.reminder_count)
     .execute(&mut **tx)
     .await
     .map_err(db_err)?;
+    // What already waits follows the new choice at once: nothing is said again any more.
+    if !s.reminders {
+        sqlx::query(
+            "UPDATE notifications SET next_reminder_at = NULL
+              WHERE user_id = app_user() AND next_reminder_at IS NOT NULL",
+        )
+        .execute(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    }
     get(tx).await
 }
 
@@ -396,6 +456,20 @@ mod tests {
             ..Settings::default()
         };
         assert!(half.validate().is_err());
+        for (first, count, fine) in [
+            (15, 1, true),
+            (240, 4, true),
+            (45, 2, false),
+            (60, 5, false),
+            (60, 0, false),
+        ] {
+            let s = Settings {
+                reminder_first_min: first,
+                reminder_count: count,
+                ..Settings::default()
+            };
+            assert_eq!(s.validate().is_ok(), fine, "{first} {count}");
+        }
         let mut bad_kind = Settings::default();
         bad_kind.kinds.insert("Nope".into(), KindChannels::default());
         assert!(bad_kind.validate().is_err());

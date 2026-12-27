@@ -251,6 +251,7 @@ impl Configured {
                 .with_mcp_servers(bragnan_agent::tools::mcp::McpAccess {
                     private_origins: std::sync::Arc::new(cfg.mcp_private.clone()),
                     oauth: oauth.clone(),
+                    agents: cfg.features.has(bragnan_mcp::a2a::FEATURE),
                     ..Default::default()
                 })
                 .with_github(bragnan_github::Settings::from_config(cfg))

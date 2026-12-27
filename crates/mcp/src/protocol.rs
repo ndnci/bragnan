@@ -95,6 +95,7 @@ pub fn tool_info(t: &Value) -> Option<ToolInfo> {
             .or(t["_meta"]["ui/resourceUri"].as_str())
             .and_then(screens::page_uri),
         audience,
+        agent: None,
     })
 }
 

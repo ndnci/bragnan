@@ -8,6 +8,7 @@ use base64::Engine as _;
 use base64::engine::general_purpose::STANDARD;
 use serde::Serialize;
 
+use crate::agents;
 use crate::order::What;
 
 /// The text of a file to write is given up to here: beyond, how much there is.
@@ -72,6 +73,8 @@ pub struct Said {
     pub first: Option<String>,
     /// The site of the page it is about.
     pub site: Option<String>,
+    /// The coding agent it is about, by its name.
+    pub agent: Option<String>,
 }
 
 impl Said {
@@ -132,6 +135,12 @@ impl Said {
                 said.paths.push(path(program));
                 said.args = args.iter().map(|a| on_a_line(a)).collect();
                 said.starts_in = Some(path(folder));
+            }
+            What::Code { agent, folder, task } => {
+                said.agent = agents::known(agent).map(|a| a.name.to_owned());
+                said.starts_in = Some(path(folder));
+                said.lines = Some(task.lines().count());
+                said.text = Some(seen(task));
             }
         }
         said

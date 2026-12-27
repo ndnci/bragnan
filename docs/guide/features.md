@@ -346,7 +346,7 @@ Reminders, approvals and results reach you in the web app, by email, as Web Push
 phone, in your [chat apps](chat-apps.md), or in ntfy, Gotify, Pushover or a signed webhook. Each automation and each theme is a subject of its own, with its unread count, and you
 choose per subject: at once, one daily digest, or silent. Set a reminder by asking ("remind me
 Thursday at 9 to call the bank") or from the inbox. Phone notifications say only that something
-is waiting, never what.
+is waiting, never what. What waits for your decision is said again a few times, later each time, until you answer.
 ([Messages that never mix](inbox-subjects.md), [Notifications](../operations/notifications.md))
 
 ## The vault
@@ -430,6 +430,13 @@ administrators a request and is told of their answer.
 - **Bragnan learns from its requests**: after a hard one, it keeps what worked as a skill and corrects
   a skill that led it wrong. You approve each change, or let it apply them at once; every earlier text
   can be put back. ([What it learns](../apps/skills.md#the-ones-bragnan-learns))
+- **Show it once**: share a window, do the work and say what you do. Bragnan writes a skill from the pictures you keep. Experimental, and off at first.
+  ([Showing how you do it](demonstrations.md))
+- **Packs** put skills, automations, connections and instructions together for one purpose: everyday life, self-employed work, looking for a
+  job, studies, content creation, software development. Add one at once in **Skills → Packs**, take only what you want of it, take it away
+  again. Make one from what you have and give the file to others. ([Packs](packs.md))
+- **Your own checks** are short programs that run before or after an action, and can have your assistant ask, refuse, or hide part of what it
+  read. Off by default. ([Your own checks](checks.md))
 - **APIs** of the services you use, REST or GraphQL: 51 are ready (Notion, Linear, Jira, Stripe, Home
   Assistant…), any other is connected by its address and its document. The key stays in your vault, the
   assistant never sees it, and it changes nothing there until you allow it. It can also read an API's
@@ -437,6 +444,8 @@ administrators a request and is told of their answer.
 - **MCP servers** add tools from outside, over HTTP or as programs run in the sandbox. Ask for one in the
   conversation, then connect it from the card under the answer.
   ([MCP servers](../operations/mcp.md))
+- **Agents outside Bragnan**, those of a service or a company that speak A2A: your assistant asks them something or gives them work,
+  with your yes. ([Agents outside Bragnan](../operations/mcp.md#agents-outside-bragnan-a2a))
 
 ## Voice
 
@@ -464,6 +473,9 @@ instance with a one-time code and check its signed key; no third-party account i
 Once an administrator turns it on, the assistant can also read and use pages in **your own browser**, on the sites
 you allow one by one in the extension, where you are signed in. Acting always asks you first.
 ([Your own browser](browser.md))
+
+It can give work on a project to the **coding agent** you installed on your computer, such as Claude Code or Codex, in the folder you allow; and
+Bragnan can be one of the agents of your code editor. ([Coding agents](coding-agents.md))
 
 When something is only on your phone, the assistant asks the app for it: where you are, a contact, what your
 calendars hold, or an event to add. You see why, and what would be sent, before you send it.

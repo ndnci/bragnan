@@ -102,6 +102,11 @@ async fn instance(private: String) -> Instance {
 
 /// With a code sandbox controller at `sandbox`, when given.
 async fn instance_with(private: String, sandbox: Option<String>) -> Instance {
+    instance_of(private, sandbox, false).await
+}
+
+/// `agents`: those outside Bragnan are on (ADR-0214).
+async fn instance_of(private: String, sandbox: Option<String>, agents: bool) -> Instance {
     let db = fresh_db().await;
     let storage = std::env::temp_dir().join(format!("bragnan-mcp-{}", uuid::Uuid::now_v7()));
     let cfg = Config::from_lookup(move |k| match k {
@@ -114,6 +119,7 @@ async fn instance_with(private: String, sandbox: Option<String>) -> Instance {
         "BRAGNAN_SANDBOX_TOKEN" => sandbox
             .as_ref()
             .map(|_| bragnan_sandbox::testing::TOKEN.to_owned()),
+        "BRAGNAN_FEATURE_OUTSIDE_AGENTS" => agents.then(|| "on".into()),
         _ => None,
     })
     .expect("config");
@@ -884,4 +890,50 @@ async fn the_page_of_a_screen_is_served_alone() {
     assert!(v["title"].as_str().unwrap().contains("add_note"), "{v}");
     let (s, _, _) = call(&i.app, ask("close_restaurant", Value::Null, true)).await;
     assert_eq!(s, StatusCode::NOT_FOUND);
+}
+
+#[tokio::test]
+async fn an_agent_outside_is_kept_among_the_servers() {
+    let fake = bragnan_mcp::testing_agent::start(TOKEN).await;
+    let add = json!({ "name": "Trips", "url": fake.url, "token": TOKEN, "agent": true });
+
+    // Off until an administrator turns it on.
+    let off = instance(fake.url.clone()).await;
+    let (s, _, _) = call(&off.app, off.web("POST", "/api/v1/mcp/servers", add.clone())).await;
+    assert_eq!(s, StatusCode::FORBIDDEN);
+    let (_, _, v) = call(&off.app, off.web("GET", "/api/v1/mcp/servers", Value::Null)).await;
+    assert_eq!(v["agents"], false);
+
+    let i = instance_of(fake.url.clone(), None, true).await;
+    let (s, _, v) = call(&i.app, i.web("POST", "/api/v1/mcp/servers", add)).await;
+    assert_eq!(s, StatusCode::CREATED, "{v}");
+    assert_eq!((&v["transport"], &v["has_token"]), (&json!("a2a"), &json!(true)));
+    assert_eq!(v["server_name"], "Route planner");
+    assert_eq!(v["tools"][0]["address"], format!("{}/a2a", fake.url));
+    assert!(!v.to_string().contains(TOKEN));
+    let id = v["id"].as_str().unwrap().to_owned();
+
+    // Checked like the others, and its changes wait for the person.
+    fake.is_about("Sells trips.");
+    let (s, _, v) = call(
+        &i.app,
+        i.web("POST", &format!("/api/v1/mcp/servers/{id}/check"), Value::Null),
+    )
+    .await;
+    assert_eq!((s, &v["status"]), (StatusCode::OK, &json!("review")));
+
+    // The card moves to a host the person did not write: their token stays.
+    fake.answers_at("https://elsewhere.example.net/a2a");
+    let other = json!({ "name": "Other", "url": fake.url, "token": TOKEN, "agent": true });
+    let (s, _, v) = call(&i.app, i.web("POST", "/api/v1/mcp/servers", other)).await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY);
+    assert_eq!(v["fields"][0]["code"], "elsewhere");
+
+    // It has no sign-in to go through, and is no MCP server.
+    let (s, _, _) = call(
+        &i.app,
+        i.web("POST", &format!("/api/v1/mcp/servers/{id}/sign-in"), Value::Null),
+    )
+    .await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY);
 }

@@ -1,7 +1,7 @@
 # MCP: other apps' tools, and Bragnan for other apps
 
 Bragnan speaks the Model Context Protocol (MCP) both ways, over Streamable HTTP, and starts MCP
-servers distributed as a program (stdio) in the code sandbox. It speaks the revision 2026-07-28 and the
+servers distributed as a program (stdio) in the code sandbox. The same screen holds [agents outside Bragnan](#agents-outside-bragnan-a2a). It speaks the revision 2026-07-28 and the
 older ones (2025-11-25, 2025-06-18, 2025-03-26), and finds out by itself which one a server or an app speaks. Design: ADR-0023,
 ADR-0027, ADR-0164, ADR-0165, ADR-0166.
 
@@ -74,6 +74,28 @@ offers **Sign in** beside it. For a server added before version 0.14, press **Ch
 Bragnan registers itself (dynamic client registration). Servers that instead read a client's own document
 (client ID metadata document) are given `<public address>/api/v1/oauth/client.json`: this needs an instance
 with a public `https` address that the service can reach.
+
+## Agents outside Bragnan (A2A)
+
+Some services publish an agent rather than tools: you give it a message, and it answers, or works for a while. Your assistant can ask those that
+speak version 1 of A2A (Agent2Agent), over JSON-RPC or REST.
+
+An administrator first turns on **Administration → Features → Agents outside Bragnan**. Then, in My Bragnan → Other apps (MCP), choose **Add a
+server**, then **Agent**, and give it a name, the address of its site or of its card (`…/.well-known/agent-card.json`), and a token if it wants one.
+Bragnan reads the card and shows what the agent says it can do.
+
+- **Each message sent to an agent asks you first**, unless you made a rule: it leaves Bragnan. The agent sees that message, never your conversation.
+- **An agent may take its time.** Your assistant waits up to ten minutes. After that it can look at the task again when you ask. Stopping your
+  request tells the agent to stop too.
+- **An agent may ask something.** The assistant answers from what it knows, or asks you. When the agent wants you to sign in, do it on its own site:
+  never write a password in the conversation.
+- **When its card changes**, or the address where it answers, the agent shows **Needs review**. The assistant uses what you accepted until then.
+- **Your token only goes to the site you wrote**, or to a part of it: `api.example.org` for `example.org`. An agent that answers elsewhere is refused with a
+  token; write the address of that other site instead.
+- Files that an agent makes are named in its answer, and not brought in.
+
+An agent on your network follows the rule of private servers above. Agents that only speak gRPC or version 0.3 cannot be added, nor those that want another sign-in
+than a token. Design: [ADR-0214](../architecture/adr/0214-outside-agents.md).
 
 ## Servers that run as a program (stdio)
 

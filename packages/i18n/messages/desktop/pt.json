@@ -129,7 +129,7 @@
     "open": "Este computador",
     "title": "O que Bragnan pode fazer neste computador",
     "back": "Voltar",
-    "intro": "O seu assistente em {host} pode abrir ficheiros, iniciar programas, ver o seu ecrã e usar o seu rato e teclado aqui, apenas o que escolher abaixo. Ninguém pode alterar esta escolha do seu Bragnan.",
+    "intro": "O seu assistente em {host} pode abrir ficheiros, iniciar programas, atribuir trabalho a um agente de codificação, ver o seu ecrã e usar o seu rato e teclado aqui, apenas o que escolher abaixo. Ninguém pode alterar esta escolha do seu Bragnan.",
     "careful": "Quem assumir o controlo desse Bragnan pode fazer aqui o que permitir sem ser perguntado. Permita apenas o que precisa.",
     "on": "Deixar funcionar neste computador",
     "off": "Desligar",
@@ -188,7 +188,9 @@
       "stop": "Parou tudo",
       "start": "Deixou o Bragnan trabalhar novamente",
       "other": "Um comando",
-      "act": "Rato e teclado"
+      "act": "Rato e teclado",
+      "code": "Dar trabalho a um agente de codificação",
+      "step": "O que um agente de codificação pediu"
     },
     "acts": {
       "press": "Premir “{name}”",
@@ -204,14 +206,21 @@
       "begins": "iniciado",
       "failed": "não funcionou",
       "refused": "recusado",
-      "stopped": "parado"
+      "stopped": "parado",
+      "allowed": "permitido"
     },
     "hands": "Rato e teclado",
     "handsHelp": "Ele pressiona botões, preenche campos e rola na janela à sua frente, para o que pedir. Perguntam-lhe sempre: o seu sim vale para um pedido, no máximo {minutes} minutos. Ele para quando move o rato. Nunca escreve num campo de palavra-passe e fica fora de gestores de palavras-passe, terminais, das perguntas do seu sistema e do próprio Bragnan.",
     "handsFirst": "Permita o ecrã primeiro: ele só usa o que vê.",
     "handsHere": "Para o ecrã, a pergunta é feita neste computador. Para isto também: cada passo mostra o ecrã.",
     "handsMac": "Ainda não no macOS: o macOS esquece essa permissão a cada atualização de uma aplicação que não é assinada.",
-    "handsWayland": "Em teste neste sistema: ele apenas pressiona e preenche o que os programas oferecem aos leitores de ecrã. Não pode mover o rato nem digitar livremente. Outras janelas podem estar sobre a faixa que diz que o Bragnan está a usar o seu computador: o ícone ao lado do relógio sempre o interrompe."
+    "handsWayland": "Em teste neste sistema: ele apenas pressiona e preenche o que os programas oferecem aos leitores de ecrã. Não pode mover o rato nem digitar livremente. Outras janelas podem estar sobre a faixa que diz que o Bragnan está a usar o seu computador: o ícone ao lado do relógio sempre o interrompe.",
+    "agents": "Agentes de codificação",
+    "agentsHelp": "O seu assistente pode dar trabalho a um agente de codificação que instalou e iniciou sessão neste computador. Funciona nas pastas acima onde o Bragnan pode ler e alterar, na sua própria conta com o seu criador, que conta o que utiliza.",
+    "noAgent": "Nenhum foi encontrado aqui. O Bragnan pode dar trabalho a: {known}.",
+    "agentsHeld": "Um agente de codificação tem os mesmos direitos que você neste computador: o Bragnan repassa as perguntas que ele faz e não pode reter uma que não seja feita.",
+    "commandsAsked": "Perguntar antes de cada comando",
+    "commandsAlone": "Iniciar comandos sozinho"
   },
   "ask": {
     "title": "{host} pede para fazer algo neste computador",
@@ -247,7 +256,18 @@
       "type": "Primeiro, ele escreve isto",
       "keys": "Primeiro, ele pressiona estas teclas",
       "scroll": "Primeiro, ele rola"
-    }
+    },
+    "code": "Dar este trabalho a {agent}",
+    "codeHelp": "{agent} trabalha nesta pasta sozinho. É-lhe perguntado novamente antes do que sai dela.",
+    "code_settings": "Confiar nas definições deste projeto: {agent} segue-as e elas podem iniciar comandos sozinhos. Veja-as primeiro",
+    "step_run": "{agent} quer iniciar um comando",
+    "step_change": "{agent} quer alterar ficheiros fora da sua pasta",
+    "step_read": "{agent} quer ler fora da sua pasta",
+    "step_fetch": "{agent} quer abrir um endereço",
+    "step_other": "{agent} quer continuar com isto",
+    "task": "O trabalho",
+    "command": "O comando",
+    "itsWords": "O que ele diz sobre isso"
   },
   "hands": {
     "using": "Bragnan está a usar o seu rato e o seu teclado",

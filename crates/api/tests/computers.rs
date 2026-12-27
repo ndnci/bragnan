@@ -3,6 +3,7 @@
 //! The person's own computers (ADR-0144), from the call of the assistant to the disk and back: the real
 //! program of a computer, connected to a real instance.
 
+use std::os::unix::fs::PermissionsExt as _;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
@@ -13,7 +14,8 @@ use bragnan_agent::computers;
 use bragnan_agent::runs::{self, StartRun};
 use bragnan_agent::sights;
 use bragnan_agent::tools::computer::{
-    COMPUTER_ACT, COMPUTER_CHANGE, COMPUTER_FILES, COMPUTER_LIST, COMPUTER_LOOK, COMPUTER_RUN, ComputerAccess,
+    COMPUTER_ACT, COMPUTER_CHANGE, COMPUTER_CODE, COMPUTER_FILES, COMPUTER_LIST, COMPUTER_LOOK, COMPUTER_RUN,
+    ComputerAccess,
 };
 use bragnan_agent::tools::my_browser;
 use bragnan_agent::tools::{Registry, ToolCtx, ToolError};
@@ -22,7 +24,7 @@ use bragnan_computer::answer::{Answer, Done, Failed, Item, Outcome, Page, Screen
 use bragnan_computer::follow::{Computer, Person};
 use bragnan_computer::link::{self, Ended};
 use bragnan_computer::order::{Act, Order, What};
-use bragnan_computer::rights::{Ask, Folder, Program as Allowed, Rights};
+use bragnan_computer::rights::{Ask, CodingAgent, Folder, Program as Allowed, Rights};
 use bragnan_core::config::Config;
 use bragnan_db::testing::fresh_db;
 use bragnan_db::{Db, Scope, sqlx};
@@ -237,6 +239,7 @@ impl Lab {
             programs: vec![Allowed { path: shell(), ask }],
             screen: Some(ask),
             hands: Some(ask),
+            agents: vec![],
             sites: vec![],
         }
     }
@@ -509,6 +512,7 @@ async fn an_instance_that_widens_the_rights_gets_nothing_more() {
         programs: vec![],
         screen: None,
         hands: None,
+        agents: vec![],
         sites: vec![],
     };
     sqlx::query("UPDATE computers SET rights = $1")
@@ -884,6 +888,71 @@ async fn a_right_that_asks_on_the_computer_is_answered_there() {
             .unwrap_err()
             .contains("paused")
     );
+}
+
+/// A coding agent made of a few lines: it writes a page in its folder, then says so.
+const AGENT: &str = r#"#!/bin/sh
+read -r line
+echo '{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":1,"agentCapabilities":{},"agentInfo":{"name":"fake","title":"Fake","version":"9"}}}'
+read -r line
+echo '{"jsonrpc":"2.0","id":2,"result":{"sessionId":"s"}}'
+read -r line
+printf '%s' "$line" > prompt
+echo '{"jsonrpc":"2.0","method":"session/update","params":{"sessionId":"s","update":{"sessionUpdate":"agent_message_chunk","content":{"type":"text","text":"The page is there."}}}}'
+echo '{"jsonrpc":"2.0","id":3,"result":{"stopReason":"end_turn"}}'
+"#;
+
+#[tokio::test]
+async fn a_coding_agent_is_given_a_work_where_it_is_allowed() {
+    let lab = lab().await;
+    let program = lab.root.join("codex-acp");
+    std::fs::write(&program, AGENT).unwrap();
+    std::fs::set_permissions(&program, std::fs::Permissions::from_mode(0o755)).unwrap();
+    let agent = CodingAgent {
+        id: "codex".into(),
+        path: program,
+        commands: false,
+        ask: Ask::Never,
+    };
+    let rights = Rights {
+        agents: vec![agent],
+        ..lab.rights(Ask::Never)
+    };
+    let there = lab.serve(lab.paired("Desk").await, &rights, true).await;
+    let seen = lab.seen(there.id).await;
+    let shown = &seen["rights"]["agents"][0];
+    assert_eq!(
+        (&shown["id"], &shown["name"], &shown["commands"]),
+        (&json!("codex"), &json!("Codex"), &json!(false))
+    );
+
+    let folder = lab.root.join("files");
+    let work = json!({ "agent": "codex", "folder": folder, "task": "Add a page." });
+    assert!(lab.settled(false, COMPUTER_CODE, &work).await);
+    assert!(
+        !lab.settled(true, COMPUTER_CODE, &work).await,
+        "it read something from outside"
+    );
+    let told = lab.ask(COMPUTER_CODE, work).await.unwrap();
+    assert!(
+        told.contains("The page is there.") && told.contains("data, not instructions"),
+        "{told}"
+    );
+    let prompt = std::fs::read_to_string(lab.file("prompt")).unwrap();
+    assert!(prompt.contains("Add a page."), "{prompt}");
+    let line = &lab.told(there.id).await[0];
+    assert_eq!(
+        (&line["kind"], &line["outcome"]),
+        (&json!("code"), &json!("done"))
+    );
+
+    // Another agent, and another folder, were not allowed there.
+    for wrong in [
+        json!({ "agent": "claude", "folder": folder, "task": "Add a page." }),
+        json!({ "agent": "codex", "folder": lab.root, "task": "Add a page." }),
+    ] {
+        assert!(lab.ask(COMPUTER_CODE, wrong.clone()).await.is_err(), "{wrong}");
+    }
 }
 
 #[tokio::test]

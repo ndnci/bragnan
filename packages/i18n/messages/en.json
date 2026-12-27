@@ -1876,7 +1876,17 @@
       "not_a_machine": "This is not the code of a machine. Copy it whole, from bgm_ to its end.",
       "machine_known": "This machine is already in the list.",
       "machine_refused": "The machine does not take this code any more: a new one was made there. Paste that one.",
-      "machine_silent": "The machine does not answer at its address. Check that it is on, and that its firewall lets this server in."
+      "machine_silent": "The machine does not answer at its address. Check that it is on, and that its firewall lets this server in.",
+      "hidden_text": "It holds characters that nobody can see, which can hide orders. Ask for a clean one.",
+      "not_a_pack": "This file is not a pack of Bragnan.",
+      "newer_format": "This file was made for a newer version of Bragnan. Update Bragnan first.",
+      "empty_pack": "There is nothing in this pack.",
+      "not_shareable": "Something in it belongs to one person only: a program, a date, a list or an address of their own.",
+      "does_not_start": "This program does not start: look for a mistake in it, or press Try to see what it says.",
+      "no_function": "This program needs a function named before or after.",
+      "not_agent": "No agent was found at this address.",
+      "agent_version": "This agent does not speak version 1 of A2A in a way Bragnan knows.",
+      "elsewhere": "This agent answers on another site than the one you wrote."
     },
     "payload_too_large": "This is larger than allowed.",
     "demo": "Not part of the demo: on your own Bragnan, this works."
@@ -1932,7 +1942,9 @@
         "card": "It would send the number of a payment card.",
         "trap": "This request read a text made to steer Bragnan. Until it ends, everything that leaves waits for you. Look closely at what is sent, and to whom.",
         "secondOpinion": "A second look found that this may not be what you asked: {why}",
-        "noOpinion": "Bragnan could not check that this is what you asked, so it asks you."
+        "noOpinion": "Bragnan could not check that this is what you asked, so it asks you.",
+        "ownCheck": "A check that you or your administrator wrote asks you: {why}",
+        "ownCheckFailed": "The check “{why}” did not work, so Bragnan asks you."
       },
       "approve": "Allow",
       "deny": "Refuse",
@@ -2035,7 +2047,16 @@
         "phone_who": "Who answers",
         "phone_goal": "What the call is for",
         "phone_may_tell": "What may be told of you",
-        "phone_language": "Language of the call"
+        "phone_language": "Language of the call",
+        "pack": "Pack",
+        "pack_skills": "Skills turned on",
+        "pack_automations": "Automations added, paused",
+        "pack_automations_on": "Automations that begin at once",
+        "pack_connections": "Connections that will wait for your key",
+        "pack_instructions": "Instructions kept in your memory",
+        "coding_agent": "Coding agent",
+        "works_in": "Works in",
+        "task": "Work"
       },
       "oneByOne": "Answer one by one",
       "together": "Answer all at once ({count})",
@@ -3236,6 +3257,87 @@
     "hint_always": "Also for the actions you allowed for good. Each look is one short request more, and counts in your budget.",
     "hint_never": "What is allowed runs at once."
   },
+  "ownChecks": {
+    "title": "Your own checks",
+    "sharedTitle": "Checks for everyone",
+    "intro": "A check is a few lines of JavaScript that run just before an action of Bragnan, or just after it. It can have Bragnan ask you, refuse the action, or change what it brought back. It can only hold Bragnan back: your other rules still apply. It has no access to the internet nor to your files.",
+    "sharedIntro": "These run in the requests of every person here, before their own. People see their names and the actions they look at, not the program.",
+    "add": "Add a check",
+    "start": "Start from a ready check",
+    "blank": "An empty program",
+    "ask": "Ask Bragnan to write one",
+    "askRequest": "Write a check for me (My Bragnan, Permissions, Your own checks). What I want: ",
+    "everyAction": "Every action",
+    "runs": {
+      "before": "Before the action",
+      "after": "After the action",
+      "both": "Before and after the action"
+    },
+    "state": {
+      "on": "On",
+      "off": "Off",
+      "problem": "Does not work"
+    },
+    "problem": {
+      "time": "The last time, this check took too long",
+      "memory": "The last time, this check took too much memory",
+      "error": "The last time, this check stopped on a mistake",
+      "then": "As long as it does not work, the action waits for an answer, and a result it should have read is not given to Bragnan. Correct the program, or turn the check off."
+    },
+    "use": "Use this check",
+    "useOf": "Use the check “{name}”",
+    "editOf": "Change the check “{name}”",
+    "removeOf": "Remove the check “{name}”",
+    "removeSure": "Bragnan goes on without it. The program is not kept.",
+    "given": "Checks for everyone here",
+    "givenIntro": "An administrator wrote them. They also run in your requests.",
+    "from": "Start from",
+    "name": "Name",
+    "nameHint": "You read it when the check asks or refuses.",
+    "tools": "Actions it looks at",
+    "toolsHint": "Choose none to look at every action.",
+    "program": "Program",
+    "programHint": "before(action) gives back ask(\"why\"), refuse(\"why\") or nothing. after(action, result) gives back the new text, or nothing.",
+    "trial": {
+      "title": "Try it",
+      "about": "The program runs on an action that is only imagined: nothing is done.",
+      "tool": "Action",
+      "args": "What Bragnan would give it",
+      "argsHint": "As JSON, between braces.",
+      "argsWrong": "This is not JSON between braces.",
+      "result": "What the action would bring back",
+      "run": "Try",
+      "pass": "The action would go on",
+      "ask": "You would be asked",
+      "refuse": "The action would be refused",
+      "fails": "The program does not work",
+      "changed": "What Bragnan would get",
+      "empty": "Nothing",
+      "logs": "What the program wrote"
+    },
+    "examples": {
+      "ours": {
+        "name": "Only our addresses",
+        "about": "Refuses an email to an address outside the domains you list."
+      },
+      "night": {
+        "name": "Not at night",
+        "about": "Asks you before something leaves between 22:00 and 07:00. You choose the hours."
+      },
+      "alone": {
+        "name": "Nothing done alone",
+        "about": "Asks you before a change that nobody requested just now, such as one of an automation."
+      },
+      "words": {
+        "name": "Words that stay here",
+        "about": "Refuses what would send one of the words you list, such as the name of a project."
+      },
+      "numbers": {
+        "name": "Long numbers hidden",
+        "about": "Takes card and account numbers out of the emails and files before Bragnan reads them."
+      }
+    }
+  },
   "hidePersonal": {
     "title": "Your personal data",
     "about": "To answer you, Bragnan sends your conversation to the service of your model. It can first replace what is personal in it: email addresses, phone numbers, bank accounts, payment cards, your name, and the words you list here. The model sees stand-ins such as person001@masked.invalid. The real values are back in the answer before you read it, and in what Bragnan does for you.",
@@ -4267,7 +4369,13 @@
       "deleteNamed": "Cancel the reminder {text}",
       "deleteConfirm": "Cancel the reminder “{text}”?"
     },
-    "proposalsTitle": "Asked by people"
+    "proposalsTitle": "Asked by people",
+    "again": {
+      "next": "Reminder {when}",
+      "stop": "Stop reminding me",
+      "stopped": "No more reminders about this.",
+      "start": "Remind me again"
+    }
   },
   "notificationSettings": {
     "test": "Send a test",
@@ -4321,6 +4429,18 @@
       "enable": "Send a daily digest",
       "hour": "Time",
       "needsEmail": "The digest is sent by email: turn email on first, in Where notifications go."
+    },
+    "reminders": {
+      "title": "Reminders of what waits for you",
+      "intro": "Bragnan sometimes stops until you decide: an approval, a request that reached its limit, a change it proposes. While you have not answered, it tells you again on the channels above, later each time, then no more. Nothing goes during your quiet hours, and several things that wait make one message.",
+      "enable": "Remind me of what waits for me",
+      "first": "First reminder",
+      "count": "At most",
+      "times": "{count, plural, one {# reminder} other {# reminders}}",
+      "minutes": "{count, plural, one {# minute} other {# minutes}}",
+      "hours": "{count, plural, one {# hour} other {# hours}}",
+      "days": "{count, plural, one {# day} other {# days}}",
+      "when": "If you do not answer, you are reminded after {list}."
     },
     "follow": {
       "title": "An inbox that keeps up",
@@ -6027,7 +6147,8 @@
       "tabs": "Look at the open tabs",
       "open": "Open a page",
       "page": "Read a page",
-      "use": "Act in a page"
+      "use": "Act in a page",
+      "code": "Give work to a coding agent"
     },
     "acts": {
       "press": "Press “{name}”",
@@ -6093,7 +6214,11 @@
       "never": "does not ask to read; acting always asks"
     },
     "browser": "Browser",
-    "browserOff": "An administrator can turn this on in Administration, Features."
+    "browserOff": "An administrator can turn this on in Administration, Features.",
+    "allowsAgents": "{count, plural, one {# coding agent} other {# coding agents}}",
+    "codingAgent": "Give work to {name}",
+    "commandsAsked": "you are asked before each of its commands",
+    "commandsAlone": "it starts commands by itself"
   },
   "people": {
     "forMe": "Invitations for you",
@@ -7197,6 +7322,7 @@
       "label": "Which skills to show",
       "mine": "My skills",
       "learned": "Learned",
+      "packs": "Packs",
       "catalog": "Catalog"
     },
     "search": "Search your skills",
@@ -7718,6 +7844,146 @@
         "hint_propose": "Bragnan proposes what it learned, and nothing changes until you approve it.",
         "value_off": "Do not learn",
         "hint_off": "Bragnan keeps nothing by itself. You can still ask it to write a skill."
+      }
+    },
+    "show": {
+      "open": "Show how you do it",
+      "title": "Show how you do it",
+      "noScreen": "This browser cannot share a screen. Use a browser on a computer.",
+      "intro": "Do the work once while Bragnan watches. Choose a window, do it as usual and say what you do. You then keep the pictures you want, and Bragnan writes a skill from them, for you to approve. It lasts {$demonstrationMinutes} minutes at most.",
+      "what": "What are you going to show?",
+      "whatExample": "Prepare the monthly invoice",
+      "voice": "Write down what I say",
+      "voiceHint": "Your voice is turned into text as you go, with the voice chosen in My Bragnan, Voice.",
+      "noVoice": "The browser’s own voice does not listen while you work in another window. Choose this server’s voice or a provider in My Bragnan, Voice. You can also type your explanations at the end.",
+      "careful": "Everything the window shows can end up in a picture. Share one window rather than the whole screen, and open no password, bank page or private message.",
+      "needsSight": "Bragnan needs a model that sees pictures to learn from them. Nothing leaves this page before you send your message, apart from your voice if you have it written down.",
+      "start": "Choose a window",
+      "failed": "The screen could not be shared. Try again, or choose another window.",
+      "kept": "{count, plural, =0 {No picture yet} one {# picture kept} other {# pictures kept}}",
+      "goOnSpeaking": "Do your work in the other window and say what you do, why, and what changes from one time to the next. Come back here when it is done.",
+      "goOn": "Do your work in the other window. Come back here when it is done: you can then write what the pictures do not say.",
+      "stop": "It is done",
+      "writing": "Writing down your last words…",
+      "review": "Take out the pictures you do not want to give. They are here in their order, {$demonstrationPictures} at most: the ones that best cover the whole time.",
+      "nothing": "No picture is left. Show it again.",
+      "pictures": "Pictures of the demonstration",
+      "picture": "The screen at {when}",
+      "remove": "Take out the picture at {when}",
+      "lost": "{count, plural, one {A moment of what you said could not be written down. Complete the text below.} other {# moments of what you said could not be written down. Complete the text below.}}",
+      "said": "What you said",
+      "saidHint": "Correct it, or write what the pictures do not show.",
+      "varies": "What changes each time",
+      "variesHint": "For example the client, the month or the amount. Bragnan will ask for it each time.",
+      "next": "Your message is prepared with the pictures, and you send it when you are ready.",
+      "again": "Show it again",
+      "hand": "Prepare the message",
+      "noPictures": "The pictures could not be prepared. Try again.",
+      "fileName": "demonstration-{n}",
+      "request": {
+        "begin": "Learn how I do this: “{title}”. {count, plural, one {The attached picture shows my screen while I did it.} other {The # attached pictures show my screen while I did it: they are numbered in their order, with the time of each.}}",
+        "said": "What I said meanwhile, with the time:",
+        "varies": "What changes each time: {what}",
+        "end": "Tell me in a few steps what you understood, and ask me what is not clear before going further. Then make a skill of it: when to use it, what to ask me first, the steps in general words without what was only true this time, which ones you can do yourself and which are mine."
+      }
+    }
+  },
+  "packs": {
+    "title": "Packs",
+    "intro": "Skills, automations, connections and instructions that go together. You see everything a pack holds before you add it, you take what you want of it, and you can take it all away again.",
+    "empty": "No pack here.",
+    "off": "Packs are turned off on this instance. What was added stays.",
+    "offForYou": "Packs are turned off on this instance. An administrator can turn them on.",
+    "offShort": "Packs are turned off on this instance",
+    "turnOn": "Turn them on",
+    "fromFile": "Add from a file",
+    "back": "All packs",
+    "added": "Added",
+    "addedInfo": "You have added this pack, or part of it.",
+    "count": {
+      "skill": "{count, plural, one {# skill} other {# skills}}",
+      "automation": "{count, plural, one {# automation} other {# automations}}",
+      "connection": "{count, plural, one {# connection} other {# connections}}",
+      "instruction": "{count, plural, one {# instruction} other {# instructions}}"
+    },
+    "madeBy": "Made by {author}, version {version}",
+    "madeByNobody": "Version {version}. Its file does not say who made it.",
+    "strangerTitle": "Somebody else wrote this",
+    "stranger": "Read what it holds, and take only what you understand. Its skills will wait for you to approve them, and its automations will arrive paused. An instruction counts as soon as it is added.",
+    "nextTitle": "It is here",
+    "next": "Tell Bragnan a little about yourself, so that what you added is useful to you.",
+    "nextAsk": "Let Bragnan ask me",
+    "firstMessage": "I have just added the pack “{name}”. Ask me the few things you need to know for it to be useful to me.",
+    "what": "What to add",
+    "kinds": {
+      "skill": {
+        "title": "Skills",
+        "intro": "Ways of doing things that Bragnan follows when they fit what you ask.",
+        "introFile": "Ways of doing things that Bragnan follows. Each one waits in Skills until you approve it."
+      },
+      "automation": {
+        "title": "Automations",
+        "intro": "What Bragnan does by itself, at its time. Each run costs like a request.",
+        "introFile": "What Bragnan does by itself, at its time. They arrive paused, and each run costs like a request."
+      },
+      "connection": {
+        "title": "Connections",
+        "intro": "Services it can use. Nothing is connected until you give your own key.",
+        "introFile": "Services it can use. The pack holds no key: nothing is connected until you give yours."
+      },
+      "instruction": {
+        "title": "Instructions",
+        "intro": "What Bragnan keeps in mind in every conversation. You find them in your memory.",
+        "introFile": "What Bragnan will keep in mind in every conversation. Take only those you would have written yourself."
+      }
+    },
+    "start": "Begin the automations at once",
+    "startHint": "Otherwise they arrive paused, and you start each one in Automations.",
+    "states": {
+      "brought": "Added",
+      "broughtInfo": "This pack brought it.",
+      "there": "You have it",
+      "thereInfo": "You already have this one: nothing changes.",
+      "role": "Not allowed",
+      "roleInfo": "Your role does not allow it. Ask an administrator.",
+      "unknown": "Not available",
+      "unknownInfo": "This version of Bragnan does not have it."
+    },
+    "byHand": "Bragnan first asks this server what it can do, then you accept it.",
+    "connect": "Connect it",
+    "wholeSkill": "Read all of it",
+    "files": "With these files: {files}",
+    "add": "{count, plural, =0 {Add} one {Add # thing} other {Add # things}}",
+    "chooseFirst": "Choose something first",
+    "isAdded": "{name} is added.",
+    "remove": "Take it away",
+    "removeConfirm": "Take away what “{name}” brought? What you changed since then, or gave a key to, stays. The skills that come with Bragnan stay too.",
+    "removed": "It is taken away.",
+    "removedKept": "{count, plural, =0 {Nothing was taken away.} one {# thing was taken away.} other {# things were taken away.}} Yours now, and still there: {kept}.",
+    "make": {
+      "open": "Make a pack",
+      "title": "Make a pack",
+      "intro": "Choose what goes together among what you have. You get a file, and whoever you give it to adds it to their Bragnan.",
+      "name": "Name",
+      "about": "What it is for",
+      "aboutHint": "One or two sentences, for whoever receives it.",
+      "author": "Made by",
+      "authorHint": "Only if you want it to be known.",
+      "items": "What it holds",
+      "itemsHint": "No key and no password ever goes in a pack.",
+      "itemsPick": "Choose",
+      "nothing": "Nothing matches.",
+      "readFirst": "The file says what you wrote, word for word: requests, steps, instructions. Read it before you give it to someone.",
+      "save": "Save the file",
+      "made": "Your pack is saved.",
+      "refused": {
+        "secret": "Cannot go in a pack: it holds what looks like a password or a key.",
+        "program": "Cannot go in a pack: it runs a program that was approved for you.",
+        "once": "Cannot go in a pack: it happens only once.",
+        "webhook": "Cannot go in a pack: a secret address starts it.",
+        "tied": "Cannot go in a pack: it is tied to a list, a label or a service of yours.",
+        "address": "Cannot go in a pack: its address is your own.",
+        "long": "Cannot go in a pack: it is too long for an instruction."
       }
     }
   },
@@ -8887,7 +9153,10 @@
       "not_oauth": "This server asks for access but offers no sign-in Bragnan can use. Enter an access token instead.",
       "no_pkce": "This server's sign-in is not secure enough (no PKCE).",
       "no_registration": "This server does not let Bragnan register for sign-in. Enter an access token instead.",
-      "invalid_response": "The server's sign-in answered in an unexpected way."
+      "invalid_response": "The server's sign-in answered in an unexpected way.",
+      "not_agent": "No agent was found at this address.",
+      "agent_version": "This agent does not speak version 1 of A2A in a way Bragnan knows.",
+      "elsewhere": "This agent answers on another site than the one you wrote, so your token was not sent. Write the address of that site."
     },
     "endpoint": {
       "title": "Use Bragnan from other apps",
@@ -8960,6 +9229,28 @@
       "open": "Open",
       "outside": "Your assistant had just read something from outside, such as a web page. Make sure this is the service's own address before you connect it.",
       "token": "Access token of {name}"
+    },
+    "agent": {
+      "kind": "Agent",
+      "info": "An agent outside Bragnan, which speaks A2A. Your assistant asks it things and reads its answers, but it does not see your conversations.",
+      "url": "Address of the agent",
+      "urlHint": "The site of the agent, or the address of its card, for example https://example.org/.well-known/agent-card.json.",
+      "tokenHint": "If the agent asks for one. It is stored encrypted, never shown again, and only sent to the site you wrote above.",
+      "risks": "What your assistant sends to this agent leaves Bragnan, so it asks you first. Add only an agent you trust.",
+      "sends": "Sends a message",
+      "sendsInfo": "What it sends leaves Bragnan, so it asks you first.",
+      "answersAt": "Answers at {address}",
+      "tools": {
+        "ask": "Ask the agent",
+        "follow": "Follow a task",
+        "followAbout": "Looks at a task this agent is still working on, and waits for its end."
+      },
+      "errors": {
+        "unreachable": "The agent could not be reached.",
+        "unauthorized": "The agent refused the token, or asks for one.",
+        "timeout": "The agent took too long to answer.",
+        "refused": "The agent reported an error."
+      }
     }
   },
   "oauth": {
@@ -10974,7 +11265,12 @@
       "admin_user_provisioned": "The company directory made an account",
       "admin_group_roles_changed": "Changed the roles that groups give",
       "admin_directory_key_created": "Made a key for the company directory",
-      "admin_directory_key_revoked": "Took away the key of the company directory"
+      "admin_directory_key_revoked": "Took away the key of the company directory",
+      "pack_added": "Added a pack",
+      "pack_removed": "Took a pack away",
+      "own_check_added": "Added a check of their own",
+      "own_check_changed": "Changed a check of their own",
+      "own_check_removed": "Removed a check of their own"
     },
     "areas": {
       "admin": "administration",
@@ -11723,7 +12019,10 @@
       "find_contact": "Find a contact",
       "set_goal": "Keep at a goal",
       "list_goals": "List goals",
-      "change_goal": "Change a goal"
+      "change_goal": "Change a goal",
+      "list_packs": "List packs",
+      "add_pack": "Add a pack",
+      "computer_code": "Give work to a coding agent on my computer"
     },
     "about": {
       "addresses_create": "Makes an alias or a temporary address that delivers to you.",
@@ -11882,7 +12181,10 @@
       "find_contact": "Finds an address, a number or a birthday in the address books you connected.",
       "set_goal": "Keeps at something you want to reach, turn after turn, without being asked again.",
       "list_goals": "Shows the goals Bragnan keeps at for you, and where each one stands.",
-      "change_goal": "Pauses a goal, goes on with it, gives it up, or changes how many turns it may take."
+      "change_goal": "Pauses a goal, goes on with it, gives it up, or changes how many turns it may take.",
+      "list_packs": "Lists the packs that come with Bragnan, and what each one holds.",
+      "add_pack": "Adds skills, automations and instructions that go together, at once.",
+      "computer_code": "Has a coding agent that you installed on your computer work on a project."
     },
     "details": {
       "addresses_create": "Makes an address on this server’s domain that delivers to your main one: an alias with the name you want, or a temporary address with a random name, for a sign-up for example. A temporary one stops receiving after the time given, from one hour to {$addressDays} days. You approve each address before it exists.",
@@ -12041,7 +12343,10 @@
       "find_contact": "Searches the address books you connected in My Bragnan, Contacts, by name, organization, address or number: email addresses, phone numbers, organization, birthday, postal address. It only reads: nothing is changed there, and nothing is sent to anyone. What it finds is given to the model that answers you.",
       "set_goal": "Bragnan keeps your goal and goes on by itself in the conversation, one turn after the other. After each turn a short check says whether the goal is reached. It stops when it is, when only you can help, when a turn fails, or when its turns are used up ({$goalTurns} by default, {$goalTurnsMost} at most). Each turn costs like a request and counts in your budget. You are asked before it begins, unless you decided otherwise, and whatever needs your agreement still asks you in each turn. {$goalsOpen} goals can be under way at a time.",
       "list_goals": "Reads your goals, with how many turns each one has used and what the last check said. It changes nothing.",
-      "change_goal": "Only when you ask for it. Pausing lets the turn under way end. Going on gives {$goalTurns} more turns when they were used up. Giving a goal up stops what it is doing, and what was done stays in its conversation. No goal of someone else can be seen or changed."
+      "change_goal": "Only when you ask for it. Pausing lets the turn under way end. Going on gives {$goalTurns} more turns when they were used up. Giving a goal up stops what it is doing, and what was done stays in its conversation. No goal of someone else can be seen or changed.",
+      "list_packs": "Bragnan sees the packs that come with it, what each one holds and what you already have of it. It does not read the packs you added from a file. It changes nothing.",
+      "add_pack": "Bragnan adds a pack that comes with it, or part of one: its skills are turned on, its instructions go to your memory, its automations arrive paused unless you say that they begin at once, and its connections wait until you give a key. You are asked first, with everything it holds, unless you decided otherwise. It cannot add a pack from a file: you do that in Skills, Packs, where you see all of it. You can take a pack away there at any time.",
+      "computer_code": "Gives a piece of work to a coding agent that you installed on your computer and signed in to, such as Claude Code or Codex, in one folder that you let Bragnan change. It works there by itself for {$codingAgentMinutes} minutes at most, then Bragnan reads what it answers. It asks you each time, on the computer or in Bragnan, unless you chose otherwise for that agent; after it has read something from outside, it always asks you. The computer asks you again before a command, or before the agent leaves its folder. A coding agent has the same rights as you on that computer: one that does not ask is not held back. What it uses is counted on your own account with its maker."
     }
   },
   "notFound": {
@@ -13138,6 +13443,18 @@
         "value_on": "On: the assistant goes on by itself until the goal is reached",
         "value_off": "Off: no goal goes on, and each request ends with its answer"
       },
+      "feature_packs": {
+        "name": "Packs",
+        "about": "Skills, automations, connections and instructions that go together, for everyday life, self-employed work or studies for example. People add a pack at once, take it away at once, and give each other the ones they make. Nothing in a pack signs in anywhere.",
+        "value_on": "On: people add packs, and the assistant proposes the one that fits",
+        "value_off": "Off: no pack is added; what was added stays and can still be taken away"
+      },
+      "feature_demonstrations": {
+        "name": "Learning from a demonstration",
+        "about": "In Skills, people can show on their screen how they do something and say it aloud. They keep the pictures they want, and the assistant writes a skill from them, which waits for their review. The pictures go to the model they talk to, so whatever was on the screen goes too.",
+        "value_on": "On: people can show how they do something",
+        "value_off": "Off: a skill is written, asked for or imported"
+      },
       "feature_mcp_screens": {
         "name": "Screens of connected services",
         "about": "A connected service (MCP) may show its result in a page of its own under the answer: a map, a plan, a board. That page only gets this result, and what it wants to change asks the person first.",
@@ -13167,6 +13484,12 @@
         "about": "Before a weighty action that nobody is asked about, a short request to the model compares it with what the person asked. When it does not fit, the person is asked, with the reason. It only ever makes the assistant ask more.",
         "value_on": "On: where the assistant acts freely, and wherever each person wants it",
         "value_off": "Off: what is allowed runs at once"
+      },
+      "feature_own_checks": {
+        "name": "Your own checks",
+        "about": "People write a few lines of JavaScript that run before or after an action of the assistant. A check can have the assistant ask, refuse the action, or change what it brought back. It never allows more than the other rules do.",
+        "value_on": "On: each person writes theirs in My Bragnan, Permissions, and administrators write those of everyone in Administration, Instance",
+        "value_off": "Off: no check runs, and those already written are kept"
       },
       "feature_traps": {
         "name": "Traps and secrets",
@@ -13211,6 +13534,18 @@
         "about": "The codes of the other machines where programs and browsers run.",
         "codes": "Codes",
         "codesHint": "The code each machine printed, separated by spaces. They are kept encrypted."
+      },
+      "feature_coding_agents": {
+        "name": "Coding agents on people's computers",
+        "about": "The assistant can give work to a coding agent that people installed and signed in to on their own computer, such as Claude Code, Codex or OpenCode. Each person allows it on their computer, in the folders they choose. A coding agent has the same rights there as the person.",
+        "value_on": "On: the assistant can give them work where people allow it",
+        "value_off": "Off: no coding agent is given work"
+      },
+      "feature_outside_agents": {
+        "name": "Agents outside Bragnan",
+        "about": "People can add agents that run elsewhere and speak A2A, the open protocol between agents. The assistant asks them things or gives them work, and asks the person before anything is sent. What an agent answers is never taken as an order.",
+        "value_on": "On: people can add agents outside",
+        "value_off": "Off: nobody can add one, and those added before are not used"
       }
     },
     "amounts": {

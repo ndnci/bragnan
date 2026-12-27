@@ -4,6 +4,8 @@
 //! A server is reached at an address (`http`) or is a program started in the code sandbox
 //! (`stdio`, ADR-0027). A program's environment is sealed where an address's token would be; only
 //! the variables' names stay in clear.
+//!
+//! An agent outside Bragnan (`a2a`, ADR-0214) is one of them too: an address, a token, and tools to review.
 
 use std::collections::BTreeMap;
 
@@ -16,6 +18,7 @@ use time::OffsetDateTime;
 use uuid::Uuid;
 use zeroize::Zeroizing;
 
+use crate::a2a;
 use crate::client::{self, Failure, ServerInfo, Target};
 use crate::{ToolInfo, slug_of, tools_hash};
 
@@ -38,9 +41,9 @@ pub struct Server {
     pub id: Uuid,
     pub name: String,
     pub slug: String,
-    /// `http` or `stdio`.
+    /// `http`, `stdio` or `a2a`.
     pub transport: String,
-    /// The address (`http`).
+    /// The address (`http`, `a2a`).
     pub url: Option<String>,
     /// The program and its arguments (`stdio`).
     pub command: Option<Vec<String>>,
@@ -68,6 +71,11 @@ pub struct Server {
 }
 
 impl Server {
+    /// An agent outside Bragnan, spoken to over A2A.
+    pub fn is_agent(&self) -> bool {
+        self.transport == a2a::TRANSPORT
+    }
+
     /// The accepted tools the person did not turn off.
     pub fn usable_tools(&self) -> impl Iterator<Item = &ToolInfo> {
         self.tools
@@ -89,7 +97,7 @@ impl Server {
 }
 
 const COLUMNS: &str = "id, name, slug, transport, url, command, env_names, network, \
-     (transport = 'http' AND ciphertext IS NOT NULL) AS has_token, enabled, server_name, server_version, \
+     (transport <> 'stdio' AND ciphertext IS NOT NULL) AS has_token, enabled, server_name, server_version, \
      protocol_version, tools, disabled_tools, pending_tools, status, checked_at, created_at, \
      oauth_connection_id, sign_in_offered, proposal";
 
@@ -140,6 +148,8 @@ pub struct New<'a> {
     pub name: &'a str,
     pub url: &'a str,
     pub token: Option<&'a str>,
+    /// An agent (A2A) instead of an MCP server.
+    pub agent: bool,
 }
 
 /// Validates what a person typed before the server is contacted.
@@ -172,8 +182,8 @@ pub async fn create(
     };
     let row: Server = sqlx::query_as(sqlx::AssertSqlSafe(format!(
         "INSERT INTO mcp_servers (id, tenant_id, user_id, name, slug, url, key_version, wrapped_dek, ciphertext,
-             server_name, server_version, protocol_version, tools, tools_hash, status, checked_at)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, 'ok', now())
+             server_name, server_version, protocol_version, tools, tools_hash, transport, status, checked_at)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, 'ok', now())
          RETURNING {COLUMNS}"
     )))
     .bind(id)
@@ -190,6 +200,7 @@ pub async fn create(
     .bind(&info.protocol_version)
     .bind(Json(tools))
     .bind(tools_hash(tools))
+    .bind(if new.agent { a2a::TRANSPORT } else { "http" })
     .fetch_one(&mut **tx)
     .await
     .map_err(db_err)?;
@@ -204,7 +215,7 @@ pub async fn create(
             scope,
             "mcp.server.added",
             id,
-            serde_json::json!({ "host": host, "tools": tools.len() }),
+            serde_json::json!({ "host": host, "agent": new.agent, "tools": tools.len() }),
         ),
     )
     .await?;
@@ -774,6 +785,15 @@ pub async fn update(
 /// What a server said when it was checked.
 pub type Checked = Result<(ServerInfo, Vec<ToolInfo>), Failure>;
 
+/// Reaches what is at an address for the first time, or again: an MCP server, or an agent.
+pub async fn reach(agent: bool, target: Target<'_>) -> Checked {
+    if agent {
+        a2a::check(target).await
+    } else {
+        client::check(target).await
+    }
+}
+
 /// Reaches a server that has an address, with its current sign-in. Also: whether it works without an
 /// account and offers a sign-in (see [`offer_sign_in`]).
 pub async fn check_address(
@@ -787,15 +807,17 @@ pub async fn check_address(
     let url = server.url.as_deref().unwrap_or_default();
     match bearer(db, env, oauth, scope, server.id).await {
         Ok(token) => {
-            let checked = client::check(Target {
+            let target = Target {
                 url,
                 token: token.as_ref().map(|t| t.as_str()),
                 private_origins,
                 known: None,
-            })
-            .await;
-            let offered =
-                token.is_none() && checked.is_ok() && bragnan_oauth::discovery::offered(oauth, url).await;
+            };
+            let checked = reach(server.is_agent(), target).await;
+            let offered = !server.is_agent()
+                && token.is_none()
+                && checked.is_ok()
+                && bragnan_oauth::discovery::offered(oauth, url).await;
             Ok((checked, offered))
         }
         // The OAuth connection was refused or removed: a new sign-in is needed.
