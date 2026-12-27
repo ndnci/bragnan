@@ -28,7 +28,13 @@ that changes the work of another was only read by the main agent, once all of th
 
 - The tool does not reach the other requests of the person: a request speaks for its helpers.
 - A finding made while the others write their answer is read by nobody but the main agent, in the answer of the one that made it.
-- What it saves depends on the work: with parts that have nothing in common, nothing. Nothing is claimed before it is measured.
+- **It saves nothing that could be measured.** On 2026-12-27, three requests of three helpers each were sent five times with the exchange and five
+  times without, to DeepSeek V4 Flash, on given pages of official documentation. Of 15 pairs, 11 can be compared; in the others a request
+  started no helper, lost its model or reached the cap of the trial. With the exchange: 104 seconds and 0.0145 dollars on average, 29 actions,
+  44 pages read again by a second helper. Without: 91 seconds, 0.0147 dollars, 25 actions, 41 pages. The differences are within the chance of
+  so few requests. Quality was not measured, nor another model.
+- Two reasons were seen. Most findings are told when a helper has finished its own part, although it is asked to say them earlier. And few pages
+  are of use to two helpers: what costs is each one reading its own.
 
 ## Considered
 
