@@ -614,7 +614,7 @@ export function Presence({ opening }: { opening?: string }) {
       bare={!sphere || apart}
       projection={projection}
       discreet={!!run.private}
-      onAsk={(text) => void send(text, [], false)}
+      onAsk={(text, given) => void send(text, [], false, { ...NO_OPTIONS, ...given })}
       onRetry={(failed) => (failed ? retry() : void askAgain())}
       asking={startRun.isPending || retryRun.isPending}
       topic={apart ? undefined : topic}
@@ -719,7 +719,7 @@ export function Presence({ opening }: { opening?: string }) {
               openInTopic(r, how === "answer");
               if (how === "details") useUi.getState().showDetails(true);
             }}
-            onAsk={(text) => void send(text, [], false)}
+            onAsk={(text, given) => void send(text, [], false, { ...NO_OPTIONS, ...given })}
             asking={startRun.isPending}
           >
             {apart ? <Beside runId={run.id} question={run.question} busy={running} /> : result}

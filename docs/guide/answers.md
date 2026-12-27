@@ -63,6 +63,7 @@ quiz".
 | **Form** | Questions; your answers leave as your next message, or go to an API you connected |
 | **Choices** | One question, with answers to press |
 | **Quiz** | Questions to learn with, checked at once |
+| **Advice** | One better way to go on, such as thinking longer, when it would help ([Advice](features.md#advice)) |
 
 ## Videos and sounds of other sites
 
@@ -770,6 +771,20 @@ Questions to learn with, checked at once.
       "why": "Since 1255."
     }
   ]
+}
+```
+````
+
+### `view:advice`
+
+One better way to go on, last in the answer: `think`, `compare` or `research`. Bragnan writes it only when it would clearly help, and it is
+shown only where it can be taken.
+
+````text
+```view:advice
+{
+  "way": "think",
+  "why": "Two of the figures do not agree: I can take longer to check them."
 }
 ```
 ````

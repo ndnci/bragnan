@@ -198,6 +198,12 @@ pub async fn say(
     let made = client.post("/api/v1/runs", &body).await?;
     let run = &made["run"];
     ensure!(run["id"].is_string(), "the server's answer cannot be read");
+    if text(run, "advice") == "urgent" && std::io::stderr().is_terminal() {
+        eprintln!(
+            "In a hurry? To let it go before your others: bragnan requests urgent {}",
+            things::tail(text(run, "id"))
+        );
+    }
     Ok((
         text(run, "id").to_owned(),
         text(run, "conversation_id").to_owned(),
@@ -249,6 +255,20 @@ fn code(end: End) -> u8 {
     }
 }
 
+/// How to do here what an answer proposes with a button in the app (ADR-0230). `talking`: in a conversation.
+fn advised(answer: &str, request: &str, talking: bool) -> Option<String> {
+    Some(match (bragnan_views::advised(answer)?, talking) {
+        ("think", true) => "To let it think longer: /think deep, then your message".to_owned(),
+        ("think", false) => "To let it think longer: bragnan ask --think deep MESSAGE".to_owned(),
+        ("research", true) => "For a deep research: /deep, then your message".to_owned(),
+        ("research", false) => "For a deep research: bragnan ask --deep MESSAGE".to_owned(),
+        _ => format!(
+            "To ask other models: bragnan requests compare {} --model NAME",
+            things::tail(request)
+        ),
+    })
+}
+
 /// Follows a request to its end, and says what is left to do.
 pub async fn watch(client: &mut Client, id: &str, steps: bool, out: Out) -> Result<u8> {
     let locale = language(client).await?;
@@ -274,6 +294,11 @@ pub async fn watch(client: &mut Client, id: &str, steps: bool, out: Out) -> Resu
         End::Waits => eprintln!("It waits for your answer: bragnan inbox --answer"),
         End::Failed if run.status == "failed" => {
             eprintln!("To try it again: bragnan requests retry {short}");
+        }
+        End::Done if !out.json => {
+            if let Some(how) = advised(&run.text, id, false) {
+                eprintln!("{}", out.ink.quiet(&how));
+            }
         }
         End::Done | End::Failed => {}
     }
@@ -674,7 +699,11 @@ impl Chat {
         match end {
             End::Left => eprintln!("\n{}", ink.quiet("It goes on. /stop stops it.")),
             End::Waits => eprintln!("{}", ink.quiet("It waits for you: bragnan inbox --answer")),
-            End::Done | End::Failed => {}
+            End::Done | End::Failed => {
+                if let Some(how) = advised(&run.text, &id, true) {
+                    eprintln!("{}", ink.quiet(&how));
+                }
+            }
         }
         Ok(())
     }

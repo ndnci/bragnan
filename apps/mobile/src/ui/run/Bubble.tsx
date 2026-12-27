@@ -13,6 +13,7 @@ import { Icon } from "../icons";
 import { Sheet } from "../Sheet";
 import { mix, useTheme } from "../theme";
 import { CompareModels } from "./CompareModels";
+import { FirstNote } from "./FirstNote";
 import { MessageVersions, type Versions } from "./MessageVersions";
 import { MessageMenu } from "./MessageMenu";
 import { Text } from "@/ui/Text";
@@ -201,6 +202,7 @@ export function Asked({
           </ScrollView>
         </Sheet>
       </View>
+      {busy && !handedBy && <FirstNote runId={id} />}
     </>
   );
 }

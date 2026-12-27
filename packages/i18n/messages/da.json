@@ -3241,6 +3241,33 @@
       }
     }
   },
+  "advice": {
+    "title": "Råd",
+    "think": {
+      "action": "Tænk længere",
+      "about": "Langsommere, og det koster lidt mere.",
+      "message": "Tag længere tid til at tænke over det, tjek dit svar, og ret det, hvis det er nødvendigt."
+    },
+    "compare": {
+      "action": "Spørg andre modeller",
+      "about": "Du vælger hvilke, og ser deres svar side om side."
+    },
+    "research": {
+      "action": "Start en dybdegående research",
+      "about": "Et meget længere arbejde med flere kilder.",
+      "message": "Lav en dybdegående research om det her."
+    },
+    "urgent": {
+      "said": "Har du travlt? Denne anmodning kan komme før dine andre.",
+      "action": "Lad den komme først",
+      "about": "De andre fortsætter selv bagefter."
+    },
+    "setting": {
+      "title": "Råd",
+      "about": "Bragnan kan mere, end du måske ved. Når det kan hjælpe, foreslår den at tænke længere, at spørge andre modeller, at starte en dybdegående research eller at lade en anmodning komme først. Der sker intet, før du trykker, og den holder op i en måned, når du lader fem i træk ligge.",
+      "label": "Giv mig råd, når det kan hjælpe"
+    }
+  },
   "together": {
     "handedBy": "Overdraget af <link>“{request}”</link>",
     "handedByUnnamed": "Overdraget af en anden af dine anmodninger",
@@ -13816,6 +13843,12 @@
         "about": "Folk ændrer en besked, de har sendt, og Bragnan svarer igen derfra. Den første version af samtalen forbliver, og pile under beskeden går fra den ene til den anden. Slået fra kan ingen besked længere ændres; de allerede eksisterende versioner kan stadig læses.",
         "value_on": "Til: folk ændrer de beskeder, de har sendt",
         "value_off": "Fra: en besked forbliver, som den blev sendt"
+      },
+      "feature_advice": {
+        "name": "Råd under et svar",
+        "about": "Når det kan hjælpe, foreslår Bragnan at tænke længere, at spørge andre modeller, at starte en dybdegående research eller at lade en hastende anmodning komme først. Personen bestemmer og kan slå det fra for sig selv.",
+        "value_on": "Til: folk får råd og bestemmer selv",
+        "value_off": "Fra: intet foreslås"
       },
       "feature_compare_models": {
         "name": "Sammenligning af modeller",

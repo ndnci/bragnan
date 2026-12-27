@@ -105,6 +105,9 @@ export const useLearning = () => usePreference("learning", "instance");
 export const TOPIC_FILING = ["instance", "auto", "propose", "off"] as const;
 export const useTopicFiling = () => usePreference("topics", "instance");
 
+/** Whether Bragnan proposes what they could have chosen (ADR-0230). */
+export const useAdvice = () => usePreference("advice", true);
+
 /** Which of their requests stop while an urgent one works (ADR-0172). */
 export const useUrgentRule = () => usePreference("urgent", "all");
 

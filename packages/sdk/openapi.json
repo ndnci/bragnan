@@ -62729,6 +62729,7 @@
           "sort_files",
           "memory_tidy",
           "second_opinion",
+          "advice",
           "hide_personal",
           "hidden_words",
           "health_online",
@@ -62737,6 +62738,10 @@
           "header"
         ],
         "properties": {
+          "advice": {
+            "type": "boolean",
+            "description": "Bragnan proposes what they could have chosen: thinking longer, other models, letting a request go first."
+          },
           "automation_care": {
             "type": "boolean",
             "description": "The assistant proposes better automations and repairs programs that fail (ADR-0194)."
@@ -66097,6 +66102,13 @@
           "created_at"
         ],
         "properties": {
+          "advice": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What it proposed the person (ADR-0230): `think`, `compare` or `research` under its answer, or `urgent`: their\nwords say that it cannot wait, and it could go before their other requests."
+          },
           "attachments": {
             "type": [
               "array",
@@ -74061,6 +74073,12 @@
         "type": "object",
         "description": "The choices to change; those left out stay as they are.",
         "properties": {
+          "advice": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
           "automation_care": {
             "type": [
               "boolean",

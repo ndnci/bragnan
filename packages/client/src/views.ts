@@ -270,6 +270,12 @@ export interface ChoicesView {
 export interface QuizView extends Titled {
   questions: { question: string; options: string[]; answer: number; why?: string }[];
 }
+/** What can be proposed under an answer (ADR-0230): the person's click does it, never the assistant. */
+export type AdviceWay = "think" | "compare" | "research";
+export interface AdviceView {
+  way: AdviceWay;
+  why: string;
+}
 
 export interface Views {
   table: TableView;
@@ -301,6 +307,7 @@ export interface Views {
   form: FormView;
   choices: ChoicesView;
   quiz: QuizView;
+  advice: AdviceView;
 }
 export type ViewName = keyof Views;
 /** A view read from an answer, with what it holds. */
@@ -584,6 +591,8 @@ export function spokenView(view: View): string[] {
       return [...title, ...(view.data.text ? [view.data.text] : []), ...view.data.fields.map((f) => f.label)];
     case "quiz":
       return [...title, ...view.data.questions.map((q) => q.question)];
+    case "advice":
+      return [view.data.why];
     default:
       return title;
   }

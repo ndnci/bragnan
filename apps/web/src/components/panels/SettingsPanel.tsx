@@ -75,6 +75,7 @@ import { GoOnAloneSettings } from "./GoOnAloneSettings";
 import { SortFilesSettings } from "./SortFilesSettings";
 import { TasksAloneSettings } from "./TasksAloneSettings";
 import { TogetherSettings } from "./TogetherSettings";
+import { AdviceSettings } from "./AdviceSettings";
 import { UrgentSettings } from "./UrgentSettings";
 import { MemoryTidySettings } from "./MemoryTidySettings";
 import { TopicsFiling } from "./TopicsFiling";
@@ -497,6 +498,7 @@ function Agent() {
       <TopicsFiling />
       <TasksAloneSettings />
       <GoOnAloneSettings />
+      <AdviceSettings />
       <UrgentSettings />
       <TogetherSettings />
       <AutomationCareSettings />

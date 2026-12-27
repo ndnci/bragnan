@@ -3241,6 +3241,33 @@
       }
     }
   },
+  "advice": {
+    "title": "Advice",
+    "think": {
+      "action": "Think longer",
+      "about": "Slower, and it costs a little more.",
+      "message": "Take longer to think about it, check your answer, and correct it if it needs it."
+    },
+    "compare": {
+      "action": "Ask other models",
+      "about": "You choose which ones, and see their answers side by side."
+    },
+    "research": {
+      "action": "Start a deep research",
+      "about": "Much longer work, with more sources.",
+      "message": "Do a deep research on this."
+    },
+    "urgent": {
+      "said": "In a hurry? This request can go before your others.",
+      "action": "Let it go first",
+      "about": "The others go on by themselves after it."
+    },
+    "setting": {
+      "title": "Advice",
+      "about": "Bragnan can do more than you may know. When it would help, it proposes to think longer, to ask other models, to start a deep research, or to let a request go first. Nothing happens until you press, and it stops for a month when you leave five in a row.",
+      "label": "Advise me when it would help"
+    }
+  },
   "together": {
     "handedBy": "Handed over by <link>“{request}”</link>",
     "handedByUnnamed": "Handed over by another of your requests",
@@ -13816,6 +13843,12 @@
         "about": "People change a message they sent, and Bragnan answers it again from there. The first version of the conversation stays, and arrows under the message go from one to the other. Turned off, no message can be changed any more; the versions already there can still be read.",
         "value_on": "On: people change the messages they sent",
         "value_off": "Off: a message stays as it was sent"
+      },
+      "feature_advice": {
+        "name": "Advice under an answer",
+        "about": "When it would help, Bragnan proposes to think longer, to ask other models, to start a deep research, or to let an urgent request go first. The person decides, and can turn it off for themselves.",
+        "value_on": "On: people are advised, and decide",
+        "value_off": "Off: nothing is proposed"
       },
       "feature_compare_models": {
         "name": "Comparing models",

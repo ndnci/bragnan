@@ -3241,6 +3241,33 @@
       }
     }
   },
+  "advice": {
+    "title": "Tipp",
+    "think": {
+      "action": "Länger nachdenken",
+      "about": "Langsamer und etwas teurer.",
+      "message": "Nimm dir mehr Zeit zum Nachdenken, prüfe deine Antwort und korrigiere sie, wenn nötig."
+    },
+    "compare": {
+      "action": "Andere Modelle fragen",
+      "about": "Du wählst, welche, und siehst ihre Antworten nebeneinander."
+    },
+    "research": {
+      "action": "Deep Research starten",
+      "about": "Eine viel längere Arbeit mit mehr Quellen.",
+      "message": "Mach dazu eine Deep Research."
+    },
+    "urgent": {
+      "said": "Eilig? Diese Anfrage kann vor deinen anderen drankommen.",
+      "action": "Zuerst drannehmen",
+      "about": "Die anderen gehen danach von selbst weiter."
+    },
+    "setting": {
+      "title": "Tipps",
+      "about": "Bragnan kann mehr, als du vielleicht weißt. Wenn es hilft, schlägt es vor, länger nachzudenken, andere Modelle zu fragen, eine Deep Research zu starten oder eine Anfrage zuerst dranzunehmen. Es passiert nichts, bis du drückst, und es hört für einen Monat auf, wenn du fünf hintereinander liegen lässt.",
+      "label": "Gib mir Tipps, wenn es hilft"
+    }
+  },
   "together": {
     "handedBy": "Übergeben von <link>„{request}“</link>",
     "handedByUnnamed": "Übergeben von einer anderen deiner Anfragen",
@@ -13816,6 +13843,12 @@
         "about": "Personen ändern eine von ihnen gesendete Nachricht, und Bragnan antwortet erneut von dort aus. Die erste Version der Unterhaltung bleibt erhalten, und Pfeile unter der Nachricht zeigen von einer zur anderen. Wenn deaktiviert, kann keine Nachricht mehr geändert werden; die bereits vorhandenen Versionen können weiterhin gelesen werden.",
         "value_on": "Ein: Personen ändern die von ihnen gesendeten Nachrichten",
         "value_off": "Aus: Eine Nachricht bleibt so, wie sie gesendet wurde"
+      },
+      "feature_advice": {
+        "name": "Tipps unter einer Antwort",
+        "about": "Wenn es hilft, schlägt Bragnan vor, länger nachzudenken, andere Modelle zu fragen, eine Deep Research zu starten oder eine dringende Anfrage zuerst dranzunehmen. Die Person entscheidet und kann es für sich ausschalten.",
+        "value_on": "Ein: Personen bekommen Tipps und entscheiden selbst",
+        "value_off": "Aus: Es wird nichts vorgeschlagen"
       },
       "feature_compare_models": {
         "name": "Modelle vergleichen",

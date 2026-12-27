@@ -40,5 +40,6 @@ pause the others one by one, then remember to continue each of them. With five i
 
 - **Refusing nothing and pausing nothing, with a higher place in the queue**: an urgent request would wait for four long ones, and on a shared
   instance it would pass in front of other people.
-- **Letting the assistant decide what is urgent**: everything would be, or a web page could say that it is.
+- **Letting the assistant decide what is urgent**: everything would be, or a web page could say that it is. Since [ADR-0230](0230-advice-under-an-answer.md),
+  a message whose own words say so gets a button, which only the person presses.
 - **Stopping the others at once, in the middle of a step**: an email half sent, or a purchase nobody knows the end of.

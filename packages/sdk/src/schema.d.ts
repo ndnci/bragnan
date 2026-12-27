@@ -19865,6 +19865,8 @@ export interface components {
         PredictionStatus: "queued" | "ready" | "failed";
         /** @description How the person likes the app to show things, on every device. */
         Preferences: {
+            /** @description Bragnan proposes what they could have chosen: thinking longer, other models, letting a request go first. */
+            advice: boolean;
             /** @description The assistant proposes better automations and repairs programs that fail (ADR-0194). */
             automation_care: boolean;
             /**
@@ -21105,6 +21107,11 @@ export interface components {
             skip?: components["schemas"]["AgentImportPart"][];
         };
         RunDto: {
+            /**
+             * @description What it proposed the person (ADR-0230): `think`, `compare` or `research` under its answer, or `urgent`: their
+             *     words say that it cannot wait, and it could go before their other requests.
+             */
+            advice?: string | null;
             /** @description The files sent with it (ids in Files), in the same answer only: what asking again needs. */
             attachments?: string[] | null;
             /**
@@ -23742,6 +23749,7 @@ export interface components {
         };
         /** @description The choices to change; those left out stay as they are. */
         UpdatePreferencesRequest: {
+            advice?: boolean | null;
             automation_care?: boolean | null;
             /**
              * Format: int32

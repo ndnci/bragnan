@@ -68,6 +68,8 @@ pub struct Preferences {
     pub memory_tidy: String,
     /// Where a weighty action that nobody is asked about is looked at once more: one of [`SECOND_OPINION`].
     pub second_opinion: String,
+    /// Bragnan proposes what they could have chosen: thinking longer, other models, letting a request go first (ADR-0230).
+    pub advice: bool,
     /// Personal data is taken out of what is sent to every model that is not on their own network (ADR-0197).
     pub hide_personal: bool,
     /// What is hidden besides what is recognized by itself, whatever its capitals.
@@ -171,6 +173,7 @@ impl Default for Preferences {
             go_on_alone: 0,
             memory_tidy: MEMORY_TIDY[0].into(),
             second_opinion: SECOND_OPINION[0].into(),
+            advice: true,
             hide_personal: false,
             hidden_words: Vec::new(),
             health_online: false,
@@ -257,6 +260,8 @@ pub struct PreferencesUpdate {
     pub memory_tidy: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub second_opinion: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub advice: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub hide_personal: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]

@@ -807,6 +807,28 @@
       "mark": "Make it urgent",
       "unmark": "Not urgent any more"
     },
+    "advice": {
+      "title": "Advice",
+      "think": {
+        "action": "Think longer",
+        "about": "Slower, and it costs a little more.",
+        "message": "Take longer to think about it, check your answer, and correct it if it needs it."
+      },
+      "compare": {
+        "action": "Ask other models",
+        "about": "You choose which ones, and see their answers side by side."
+      },
+      "research": {
+        "action": "Start a deep research",
+        "about": "Much longer work, with more sources.",
+        "message": "Do a deep research on this."
+      },
+      "urgent": {
+        "said": "In a hurry? This request can go before your others.",
+        "action": "Let it go first",
+        "about": "The others go on by themselves after it."
+      }
+    },
     "together": {
       "handedBy": "Handed over by <link>“{request}”</link>",
       "handedByUnnamed": "Handed over by another of your requests"
@@ -2376,6 +2398,28 @@
       "remove": "Pas urgent",
       "mark": "Rendre urgente",
       "unmark": "Ce n’est plus urgent"
+    },
+    "advice": {
+      "title": "Conseil",
+      "think": {
+        "action": "Réfléchir plus longtemps",
+        "about": "Plus lent, et un peu plus cher.",
+        "message": "Prends plus de temps pour y réfléchir, vérifie ta réponse et corrige-la si besoin."
+      },
+      "compare": {
+        "action": "Demander à d’autres modèles",
+        "about": "Vous choisissez lesquels, et voyez leurs réponses côte à côte."
+      },
+      "research": {
+        "action": "Lancer une recherche approfondie",
+        "about": "Un travail bien plus long, avec plus de sources.",
+        "message": "Fais une recherche approfondie là-dessus."
+      },
+      "urgent": {
+        "said": "C’est pressé ? Cette demande peut passer avant les autres.",
+        "action": "La faire passer d’abord",
+        "about": "Les autres reprendront toutes seules après elle."
+      }
     },
     "together": {
       "handedBy": "Confiée par <link>« {request} »</link>",
@@ -3947,6 +3991,28 @@
       "mark": "Marcar como urgente",
       "unmark": "Ya no es urgente"
     },
+    "advice": {
+      "title": "Consejo",
+      "think": {
+        "action": "Pensar más tiempo",
+        "about": "Más lento, y cuesta un poco más.",
+        "message": "Tómate más tiempo para pensarlo, comprueba tu respuesta y corrígela si hace falta."
+      },
+      "compare": {
+        "action": "Preguntar a otros modelos",
+        "about": "Tú eliges cuáles, y ves sus respuestas una al lado de la otra."
+      },
+      "research": {
+        "action": "Iniciar una investigación profunda",
+        "about": "Un trabajo mucho más largo, con más fuentes.",
+        "message": "Haz una investigación profunda sobre esto."
+      },
+      "urgent": {
+        "said": "¿Tienes prisa? Esta solicitud puede ir antes que las demás.",
+        "action": "Que vaya primero",
+        "about": "Las demás seguirán solas después de ella."
+      }
+    },
     "together": {
       "handedBy": "Encargada por <link>«{request}»</link>",
       "handedByUnnamed": "Encargada por otra de tus solicitudes"
@@ -5516,6 +5582,28 @@
       "remove": "Non urgente",
       "mark": "Rendila urgente",
       "unmark": "Non più urgente"
+    },
+    "advice": {
+      "title": "Consiglio",
+      "think": {
+        "action": "Pensarci più a lungo",
+        "about": "Più lento, e costa un po' di più.",
+        "message": "Prenditi più tempo per pensarci, controlla la tua risposta e correggila se serve."
+      },
+      "compare": {
+        "action": "Chiedere ad altri modelli",
+        "about": "Scegli tu quali, e vedi le loro risposte fianco a fianco."
+      },
+      "research": {
+        "action": "Avviare una ricerca approfondita",
+        "about": "Un lavoro molto più lungo, con più fonti.",
+        "message": "Fai una ricerca approfondita su questo."
+      },
+      "urgent": {
+        "said": "Hai fretta? Questa richiesta può passare prima delle altre.",
+        "action": "Falla passare prima",
+        "about": "Le altre riprendono da sole dopo di essa."
+      }
     },
     "together": {
       "handedBy": "Affidata da <link>«{request}»</link>",
@@ -7087,6 +7175,28 @@
       "mark": "Mach es dringend",
       "unmark": "Nicht mehr dringend"
     },
+    "advice": {
+      "title": "Tipp",
+      "think": {
+        "action": "Länger nachdenken",
+        "about": "Langsamer und etwas teurer.",
+        "message": "Nimm dir mehr Zeit zum Nachdenken, prüfe deine Antwort und korrigiere sie, wenn nötig."
+      },
+      "compare": {
+        "action": "Andere Modelle fragen",
+        "about": "Du wählst, welche, und siehst ihre Antworten nebeneinander."
+      },
+      "research": {
+        "action": "Deep Research starten",
+        "about": "Eine viel längere Arbeit mit mehr Quellen.",
+        "message": "Mach dazu eine Deep Research."
+      },
+      "urgent": {
+        "said": "Eilig? Diese Anfrage kann vor deinen anderen drankommen.",
+        "action": "Zuerst drannehmen",
+        "about": "Die anderen gehen danach von selbst weiter."
+      }
+    },
     "together": {
       "handedBy": "Übergeben von <link>„{request}“</link>",
       "handedByUnnamed": "Übergeben von einer anderen deiner Anfragen"
@@ -8656,6 +8766,28 @@
       "remove": "Niet urgent",
       "mark": "Markeren als urgent",
       "unmark": "Niet meer urgent"
+    },
+    "advice": {
+      "title": "Advies",
+      "think": {
+        "action": "Langer nadenken",
+        "about": "Trager, en het kost iets meer.",
+        "message": "Neem meer tijd om erover na te denken, controleer je antwoord en verbeter het als dat nodig is."
+      },
+      "compare": {
+        "action": "Andere modellen vragen",
+        "about": "Je kiest welke, en ziet hun antwoorden naast elkaar."
+      },
+      "research": {
+        "action": "Een diepgaand onderzoek starten",
+        "about": "Veel langer werk, met meer bronnen.",
+        "message": "Doe hier een diepgaand onderzoek naar."
+      },
+      "urgent": {
+        "said": "Haast? Deze aanvraag kan voor je andere gaan.",
+        "action": "Deze eerst laten gaan",
+        "about": "De andere gaan daarna vanzelf verder."
+      }
     },
     "together": {
       "handedBy": "Overgedragen door <link>“{request}”</link>",
@@ -10227,6 +10359,28 @@
       "mark": "Marcar como urgente",
       "unmark": "Já não urgente"
     },
+    "advice": {
+      "title": "Conselho",
+      "think": {
+        "action": "Pensar mais tempo",
+        "about": "Mais lento, e custa um pouco mais.",
+        "message": "Pensa nisto durante mais tempo, verifica a tua resposta e corrige-a se for preciso."
+      },
+      "compare": {
+        "action": "Perguntar a outros modelos",
+        "about": "Escolhe quais, e vê as respostas lado a lado."
+      },
+      "research": {
+        "action": "Iniciar uma pesquisa aprofundada",
+        "about": "Um trabalho muito mais longo, com mais fontes.",
+        "message": "Faz uma pesquisa aprofundada sobre isto."
+      },
+      "urgent": {
+        "said": "Tem pressa? Este pedido pode passar à frente dos outros.",
+        "action": "Deixá-lo ir primeiro",
+        "about": "Os outros continuam sozinhos depois dele."
+      }
+    },
     "together": {
       "handedBy": "Repassado por <link>“{request}”</link>",
       "handedByUnnamed": "Repassado por outro dos seus pedidos"
@@ -11796,6 +11950,28 @@
       "remove": "Inte brådskande",
       "mark": "Gör den brådskande",
       "unmark": "Inte längre brådskande"
+    },
+    "advice": {
+      "title": "Råd",
+      "think": {
+        "action": "Tänk längre",
+        "about": "Långsammare, och det kostar lite mer.",
+        "message": "Ta längre tid på dig att tänka på det, kontrollera ditt svar och rätta det om det behövs."
+      },
+      "compare": {
+        "action": "Fråga andra modeller",
+        "about": "Du väljer vilka, och ser deras svar sida vid sida."
+      },
+      "research": {
+        "action": "Starta en djup forskning",
+        "about": "Ett mycket längre arbete, med fler källor.",
+        "message": "Gör en djup forskning om det här."
+      },
+      "urgent": {
+        "said": "Har du bråttom? Den här förfrågan kan gå före dina andra.",
+        "action": "Låt den gå först",
+        "about": "De andra fortsätter av sig själva efteråt."
+      }
     },
     "together": {
       "handedBy": "Överlämnad av <link>”{request}”</link>",
@@ -13367,6 +13543,28 @@
       "mark": "Gør den haster",
       "unmark": "Ikke længere haster"
     },
+    "advice": {
+      "title": "Råd",
+      "think": {
+        "action": "Tænk længere",
+        "about": "Langsommere, og det koster lidt mere.",
+        "message": "Tag længere tid til at tænke over det, tjek dit svar, og ret det, hvis det er nødvendigt."
+      },
+      "compare": {
+        "action": "Spørg andre modeller",
+        "about": "Du vælger hvilke, og ser deres svar side om side."
+      },
+      "research": {
+        "action": "Start en dybdegående research",
+        "about": "Et meget længere arbejde med flere kilder.",
+        "message": "Lav en dybdegående research om det her."
+      },
+      "urgent": {
+        "said": "Har du travlt? Denne anmodning kan komme før dine andre.",
+        "action": "Lad den komme først",
+        "about": "De andre fortsætter selv bagefter."
+      }
+    },
     "together": {
       "handedBy": "Overdraget af <link>“{request}”</link>",
       "handedByUnnamed": "Overdraget af en anden af dine anmodninger"
@@ -14936,6 +15134,28 @@
       "remove": "Ikke haster",
       "mark": "Marker som haster",
       "unmark": "Ikke haster lenger"
+    },
+    "advice": {
+      "title": "Råd",
+      "think": {
+        "action": "Tenk lenger",
+        "about": "Tregere, og det koster litt mer.",
+        "message": "Bruk mer tid på å tenke over det, sjekk svaret ditt, og rett det hvis det trengs."
+      },
+      "compare": {
+        "action": "Spør andre modeller",
+        "about": "Du velger hvilke, og ser svarene side om side."
+      },
+      "research": {
+        "action": "Start en dyp forskning",
+        "about": "Et mye lengre arbeid, med flere kilder.",
+        "message": "Gjør en dyp forskning på dette."
+      },
+      "urgent": {
+        "said": "Har du det travelt? Denne forespørselen kan gå foran de andre.",
+        "action": "La den gå først",
+        "about": "De andre fortsetter av seg selv etterpå."
+      }
     },
     "together": {
       "handedBy": "Overlatt av <link>«{request}»</link>",
@@ -16507,6 +16727,28 @@
       "mark": "Merkitse kiireelliseksi",
       "unmark": "Ei enää kiireellinen"
     },
+    "advice": {
+      "title": "Neuvo",
+      "think": {
+        "action": "Mieti pidempään",
+        "about": "Hitaampi ja maksaa hieman enemmän.",
+        "message": "Mieti asiaa pidempään, tarkista vastauksesi ja korjaa se tarvittaessa."
+      },
+      "compare": {
+        "action": "Kysy muilta malleilta",
+        "about": "Valitset mallit ja näet niiden vastaukset vierekkäin."
+      },
+      "research": {
+        "action": "Aloita syvätutkimus",
+        "about": "Paljon pidempi työ, jossa on enemmän lähteitä.",
+        "message": "Tee tästä syvätutkimus."
+      },
+      "urgent": {
+        "said": "Onko kiire? Tämä pyyntö voi mennä muiden edelle.",
+        "action": "Päästä se ensin",
+        "about": "Muut jatkuvat itsestään sen jälkeen."
+      }
+    },
     "together": {
       "handedBy": "Luovuttanut <link>”{request}”</link>",
       "handedByUnnamed": "Luovuttanut toinen pyyntösi"
@@ -18076,6 +18318,28 @@
       "remove": "不紧急",
       "mark": "标记为紧急",
       "unmark": "不再紧急"
+    },
+    "advice": {
+      "title": "建议",
+      "think": {
+        "action": "思考更久",
+        "about": "速度较慢，费用略高。",
+        "message": "请花更长时间思考这个问题，检查你的回答，如有需要请更正。"
+      },
+      "compare": {
+        "action": "询问其他模型",
+        "about": "由您选择模型，并排查看它们的回答。"
+      },
+      "research": {
+        "action": "开始深度研究",
+        "about": "耗时长得多，查阅的来源也更多。",
+        "message": "请对此进行深度研究。"
+      },
+      "urgent": {
+        "said": "赶时间吗？此请求可以排在您的其他请求之前。",
+        "action": "让它先进行",
+        "about": "其他请求会在它之后自动继续。"
+      }
     },
     "together": {
       "handedBy": "由<link>“{request}”</link>移交",
@@ -19647,6 +19911,28 @@
       "mark": "緊急にする",
       "unmark": "緊急を解除"
     },
+    "advice": {
+      "title": "アドバイス",
+      "think": {
+        "action": "もっと長く考える",
+        "about": "時間がかかり、費用も少し増えます。",
+        "message": "もっと時間をかけて考え、答えを確かめて、必要なら直してください。"
+      },
+      "compare": {
+        "action": "ほかのモデルに聞く",
+        "about": "どのモデルにするかを選び、回答を並べて見られます。"
+      },
+      "research": {
+        "action": "ディープリサーチを始める",
+        "about": "より多くの情報源を使う、ずっと長い作業です。",
+        "message": "これについてディープリサーチをしてください。"
+      },
+      "urgent": {
+        "said": "お急ぎですか？このリクエストをほかのリクエストより先に進められます。",
+        "action": "先に進める",
+        "about": "ほかのリクエストは、その後に自動で再開します。"
+      }
+    },
     "together": {
       "handedBy": "<link>「{request}」</link>から引き継がれました",
       "handedByUnnamed": "あなたの別のリクエストから引き継がれました"
@@ -21216,6 +21502,28 @@
       "remove": "긴급이 아닙니다",
       "mark": "긴급으로 표시하세요",
       "unmark": "긴급 해제하세요"
+    },
+    "advice": {
+      "title": "조언",
+      "think": {
+        "action": "더 오래 생각하기",
+        "about": "더 느리고 비용이 조금 더 듭니다.",
+        "message": "시간을 더 들여 생각하고, 답변을 확인한 다음 필요하면 고쳐 주세요."
+      },
+      "compare": {
+        "action": "다른 모델에 물어보기",
+        "about": "모델을 직접 고르고 답변을 나란히 볼 수 있습니다."
+      },
+      "research": {
+        "action": "심층 연구 시작",
+        "about": "더 많은 출처를 살펴보는 훨씬 긴 작업입니다.",
+        "message": "이 내용을 심층 연구해 주세요."
+      },
+      "urgent": {
+        "said": "급하신가요? 이 요청을 다른 요청보다 먼저 처리할 수 있습니다.",
+        "action": "먼저 처리하기",
+        "about": "다른 요청은 그 후에 자동으로 이어집니다."
+      }
     },
     "together": {
       "handedBy": "<link>“{request}”</link>에서 전달됨",
@@ -22787,6 +23095,28 @@
       "mark": "تحديد كعاجل",
       "unmark": "إزالة العاجلية"
     },
+    "advice": {
+      "title": "نصيحة",
+      "think": {
+        "action": "التفكير لفترة أطول",
+        "about": "أبطأ، وأكثر تكلفة بقليل.",
+        "message": "خذ وقتًا أطول للتفكير في الأمر، وتحقق من إجابتك، وصححها إذا لزم الأمر."
+      },
+      "compare": {
+        "action": "سؤال نماذج أخرى",
+        "about": "تختار أنت النماذج، وترى إجاباتها جنبًا إلى جنب."
+      },
+      "research": {
+        "action": "بدء بحث عميق",
+        "about": "عمل أطول بكثير، بمصادر أكثر.",
+        "message": "أجرِ بحثًا عميقًا حول هذا."
+      },
+      "urgent": {
+        "said": "هل أنت مستعجل؟ يمكن لهذا الطلب أن يسبق طلباتك الأخرى.",
+        "action": "تقديمه على غيره",
+        "about": "تتابع الطلبات الأخرى من تلقاء نفسها بعده."
+      }
+    },
     "together": {
       "handedBy": "تم التسليم بواسطة <link>“{request}”</link>",
       "handedByUnnamed": "تم التسليم بواسطة طلب آخر من طلباتك"
@@ -24356,6 +24686,28 @@
       "remove": "अत्यावश्यक नहीं",
       "mark": "इसे अत्यावश्यक बनाएं",
       "unmark": "अब अत्यावश्यक नहीं"
+    },
+    "advice": {
+      "title": "सलाह",
+      "think": {
+        "action": "और देर तक सोचें",
+        "about": "धीमा, और खर्च थोड़ा ज़्यादा।",
+        "message": "इस पर और देर तक सोचो, अपना उत्तर जाँचो, और ज़रूरत हो तो उसे सुधारो।"
+      },
+      "compare": {
+        "action": "दूसरे मॉडलों से पूछें",
+        "about": "कौन से मॉडल, यह आप चुनते हैं, और उनके उत्तर साथ-साथ देखते हैं।"
+      },
+      "research": {
+        "action": "गहन शोध शुरू करें",
+        "about": "कहीं लंबा काम, ज़्यादा स्रोतों के साथ।",
+        "message": "इस पर गहन शोध करो।"
+      },
+      "urgent": {
+        "said": "जल्दी में हैं? यह अनुरोध आपके बाकी अनुरोधों से पहले जा सकता है।",
+        "action": "इसे पहले जाने दें",
+        "about": "बाकी अनुरोध इसके बाद अपने आप आगे बढ़ते हैं।"
+      }
     },
     "together": {
       "handedBy": "<link>“{request}”</link> द्वारा सौंपा गया",
@@ -25927,6 +26279,28 @@
       "mark": "Təcili et",
       "unmark": "Artıq təcili deyil"
     },
+    "advice": {
+      "title": "Məsləhət",
+      "think": {
+        "action": "Daha uzun düşün",
+        "about": "Daha yavaşdır və bir az baha başa gəlir.",
+        "message": "Bunun üzərində daha uzun düşün, cavabını yoxla və lazım gələrsə düzəlt."
+      },
+      "compare": {
+        "action": "Başqa modellərdən soruş",
+        "about": "Hansılar olacağını siz seçirsiniz və cavablarını yan-yana görürsünüz."
+      },
+      "research": {
+        "action": "Dərin araşdırmaya başla",
+        "about": "Daha çox mənbə ilə xeyli uzun iş.",
+        "message": "Bu barədə dərin araşdırma apar."
+      },
+      "urgent": {
+        "said": "Tələsirsiniz? Bu sorğu digərlərindən qabağa keçə bilər.",
+        "action": "Qabağa keçsin",
+        "about": "Digərləri ondan sonra özləri davam edir."
+      }
+    },
     "together": {
       "handedBy": "<link>“{request}”</link> tərəfindən təhvil verildi",
       "handedByUnnamed": "Digər sorğunuz tərəfindən təhvil verildi"
@@ -27496,6 +27870,28 @@
       "remove": "Ոչ հրատապ",
       "mark": "Դարձնել հրատապ",
       "unmark": "Այլևս հրատապ չէ"
+    },
+    "advice": {
+      "title": "Խորհուրդ",
+      "think": {
+        "action": "Ավելի երկար մտածել",
+        "about": "Ավելի դանդաղ է և մի փոքր ավելի թանկ։",
+        "message": "Ավելի երկար մտածիր դրա մասին, ստուգիր պատասխանդ և անհրաժեշտության դեպքում ուղղիր այն։"
+      },
+      "compare": {
+        "action": "Հարցնել այլ մոդելների",
+        "about": "Դուք եք ընտրում, թե որոնց, և տեսնում եք նրանց պատասխանները կողք կողքի։"
+      },
+      "research": {
+        "action": "Սկսել խորը հետազոտություն",
+        "about": "Շատ ավելի երկար աշխատանք՝ ավելի շատ աղբյուրներով։",
+        "message": "Խորը հետազոտություն արա այս մասին։"
+      },
+      "urgent": {
+        "said": "Շտապո՞ւմ եք։ Այս հարցումը կարող է առաջ անցնել մյուսներից։",
+        "action": "Թող առաջինը լինի",
+        "about": "Մյուսները դրանից հետո ինքնուրույն կշարունակվեն։"
+      }
     },
     "together": {
       "handedBy": "Փոխանցվել է <link>«{request}»</link>-ի կողմից",
@@ -29067,6 +29463,28 @@
       "mark": "გადაუდებლად მონიშვნა",
       "unmark": "გადაუდებლის მოხსნა"
     },
+    "advice": {
+      "title": "რჩევა",
+      "think": {
+        "action": "უფრო დიდხანს ფიქრი",
+        "about": "უფრო ნელია და ცოტა მეტი ღირს.",
+        "message": "უფრო დიდხანს იფიქრე ამაზე, შეამოწმე შენი პასუხი და საჭიროების შემთხვევაში გაასწორე."
+      },
+      "compare": {
+        "action": "სხვა მოდელებისთვის კითხვა",
+        "about": "თქვენ ირჩევთ რომელს და მათ პასუხებს გვერდიგვერდ ხედავთ."
+      },
+      "research": {
+        "action": "ღრმა კვლევის დაწყება",
+        "about": "ბევრად უფრო ხანგრძლივი სამუშაო, მეტი წყაროთი.",
+        "message": "ჩაატარე ღრმა კვლევა ამაზე."
+      },
+      "urgent": {
+        "said": "გეჩქარებათ? ეს მოთხოვნა შეიძლება სხვებზე წინ წავიდეს.",
+        "action": "წინ გაშვება",
+        "about": "სხვები მის შემდეგ თავისით გაგრძელდება."
+      }
+    },
     "together": {
       "handedBy": "გადმოცემულია <link>„{request}“-ის</link> მიერ",
       "handedByUnnamed": "გადმოცემულია თქვენი სხვა მოთხოვნის მიერ"
@@ -30636,6 +31054,28 @@
       "remove": "Acil değil",
       "mark": "Acil yap",
       "unmark": "Artık acil değil"
+    },
+    "advice": {
+      "title": "Öneri",
+      "think": {
+        "action": "Daha uzun düşün",
+        "about": "Daha yavaştır ve biraz daha pahalıdır.",
+        "message": "Bunun üzerinde daha uzun düşün, yanıtını kontrol et ve gerekirse düzelt."
+      },
+      "compare": {
+        "action": "Başka modellere sor",
+        "about": "Hangileri olacağını siz seçer, yanıtlarını yan yana görürsünüz."
+      },
+      "research": {
+        "action": "Derin araştırma başlat",
+        "about": "Daha çok kaynakla çok daha uzun bir çalışma.",
+        "message": "Bu konuda derin araştırma yap."
+      },
+      "urgent": {
+        "said": "Aceleniz mi var? Bu istek diğerlerinin önüne geçebilir.",
+        "action": "Öne geçsin",
+        "about": "Diğerleri ondan sonra kendiliğinden devam eder."
+      }
     },
     "together": {
       "handedBy": "<link>“{request}”</link> tarafından devredildi",
@@ -32207,6 +32647,28 @@
       "mark": "Сделать срочным",
       "unmark": "Больше не срочно"
     },
+    "advice": {
+      "title": "Совет",
+      "think": {
+        "action": "Подумать дольше",
+        "about": "Медленнее и немного дороже.",
+        "message": "Подумай над этим подольше, проверь свой ответ и исправь его, если нужно."
+      },
+      "compare": {
+        "action": "Спросить другие модели",
+        "about": "Вы выбираете, какие, и видите их ответы рядом."
+      },
+      "research": {
+        "action": "Начать глубокое исследование",
+        "about": "Гораздо более долгая работа, с большим числом источников.",
+        "message": "Проведи глубокое исследование на эту тему."
+      },
+      "urgent": {
+        "said": "Спешите? Этот запрос может пройти раньше остальных.",
+        "action": "Пропустить его вперёд",
+        "about": "Остальные сами продолжатся после него."
+      }
+    },
     "together": {
       "handedBy": "Поручено запросом <link>«{request}»</link>",
       "handedByUnnamed": "Поручено другим вашим запросом"
@@ -33776,6 +34238,28 @@
       "remove": "Не термінове",
       "mark": "Позначити як термінове",
       "unmark": "Більше не термінове"
+    },
+    "advice": {
+      "title": "Порада",
+      "think": {
+        "action": "Подумати довше",
+        "about": "Повільніше й трохи дорожче.",
+        "message": "Подумай над цим довше, перевір свою відповідь і виправ її, якщо потрібно."
+      },
+      "compare": {
+        "action": "Запитати інші моделі",
+        "about": "Ви обираєте, які саме, і бачите їхні відповіді поруч."
+      },
+      "research": {
+        "action": "Почати глибоке дослідження",
+        "about": "Набагато довша робота, з більшою кількістю джерел.",
+        "message": "Проведи глибоке дослідження на цю тему."
+      },
+      "urgent": {
+        "said": "Поспішаєте? Цей запит може пройти раніше за інші.",
+        "action": "Пропустити його вперед",
+        "about": "Інші самі продовжаться після нього."
+      }
     },
     "together": {
       "handedBy": "Доручено запитом <link>«{request}»</link>",

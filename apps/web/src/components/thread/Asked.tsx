@@ -3,6 +3,7 @@
 import type { OtherRequest } from "@bragnan/client/urgent";
 import { useTranslations } from "next-intl";
 import { useEditMessage, useIsEdited } from "@/lib/versions";
+import { FirstNote } from "./FirstNote";
 import { HandedBy } from "./HandedBy";
 import { MessageTools, useMessageMenu } from "./MessageMenu";
 import { MessageVersions } from "./MessageVersions";
@@ -49,6 +50,7 @@ export function Asked({
           </div>
         )}
       </div>
+      {busy && !handedBy && <FirstNote runId={runId} className="ms-auto mt-2" />}
     </>
   );
 }

@@ -135,6 +135,14 @@ export function useUrgentRule(): Urgent | null {
   return said === undefined ? null : urgentRule(said);
 }
 
+/** Whether an administrator left this feature on for them (ADR-0157). */
+export function useFeature(id: string): boolean {
+  const api = useApi();
+  const { instance } = useApp();
+  const me = useQuery({ queryKey: ["me", instance?.id], queryFn: () => unwrap(api.GET("/api/v1/me")) });
+  return me.data?.features?.includes(id) ?? false;
+}
+
 /** Whether the role of the person has deep research; the instance decides, this only shows it. */
 export function useMayResearch(): boolean {
   const api = useApi();

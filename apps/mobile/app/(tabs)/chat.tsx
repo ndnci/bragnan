@@ -37,6 +37,7 @@ import {
 import { screensOf } from "@bragnan/client/screens";
 import { addFiles, addText, pastedBetween, stillThere, withReferences } from "@bragnan/client/draft";
 import type { NextModel } from "@bragnan/client/modelChoice";
+import type { RequestOptions } from "@bragnan/client/requestLimits";
 import { stagesOf } from "@bragnan/client/stages";
 import { subjectOf } from "@bragnan/client/tools";
 import { spokenCode } from "@bragnan/client/views";
@@ -141,7 +142,11 @@ function tellUniverse(event: string, data: string) {
 }
 
 /** Only these words, whatever was being written. */
-const asking = (text: string): Message => ({ ...emptyMessage, text });
+const asking = (text: string, given: Partial<RequestOptions> = {}): Message => ({
+  ...emptyMessage,
+  text,
+  options: { ...emptyMessage.options, ...given },
+});
 
 /** The files of a request asked again: they are not sent a second time. */
 interface Kept {
@@ -595,6 +600,16 @@ export default function Chat() {
     }
   };
 
+  /** Other models answer it too: one press away from it. */
+  const compared = ({ runId }: Turn, ids: string[]) =>
+    setTurns((ts) =>
+      ts.map((x) =>
+        x.runId === runId
+          ? { ...x, versions: [...(x.versions?.length ? x.versions : [x.runId]), ...ids] }
+          : x,
+      ),
+    );
+
   /** Asks the same again, with its files, to this model if there is one. */
   const askAgain = async ({ runId, text }: Turn, model: NextModel | null) => {
     try {
@@ -943,21 +958,7 @@ export default function Chat() {
                     handedBy={turn.view.handedBy}
                     onEdit={canEdit && !turn.view.handedBy ? () => void change(turn) : undefined}
                     edited={message.edits?.id === turn.runId}
-                    onCompared={
-                      canCompare
-                        ? (ids) =>
-                            setTurns((ts) =>
-                              ts.map((x) =>
-                                x.runId === turn.runId
-                                  ? {
-                                      ...x,
-                                      versions: [...(x.versions?.length ? x.versions : [x.runId]), ...ids],
-                                    }
-                                  : x,
-                              ),
-                            )
-                        : undefined
-                    }
+                    onCompared={canCompare ? (ids) => compared(turn, ids) : undefined}
                     versions={{
                       all: turn.versions ?? [],
                       going: changing,
@@ -994,8 +995,17 @@ export default function Chat() {
                       id={turn.runId}
                       view={turn.view}
                       stages={stagesOf(turn.view, subjectOf)}
-                      ask={(answer) => void send(asking(answer), true)}
+                      ask={(answer, given) => void send(asking(answer, given), true)}
                       asking={sending || busy}
+                      followed={turn !== last}
+                      compared={
+                        canCompare
+                          ? {
+                              onStarted: (ids) => compared(turn, ids),
+                              onGo: (id) => void goToVersion(id),
+                            }
+                          : undefined
+                      }
                     />
                   )}
                   {turn.view.steps.some((s) => s.tool === "delegate") && (

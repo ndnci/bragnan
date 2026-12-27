@@ -3241,6 +3241,33 @@
       }
     }
   },
+  "advice": {
+    "title": "Consejo",
+    "think": {
+      "action": "Pensar más tiempo",
+      "about": "Más lento, y cuesta un poco más.",
+      "message": "Tómate más tiempo para pensarlo, comprueba tu respuesta y corrígela si hace falta."
+    },
+    "compare": {
+      "action": "Preguntar a otros modelos",
+      "about": "Tú eliges cuáles, y ves sus respuestas una al lado de la otra."
+    },
+    "research": {
+      "action": "Iniciar una investigación profunda",
+      "about": "Un trabajo mucho más largo, con más fuentes.",
+      "message": "Haz una investigación profunda sobre esto."
+    },
+    "urgent": {
+      "said": "¿Tienes prisa? Esta solicitud puede ir antes que las demás.",
+      "action": "Que vaya primero",
+      "about": "Las demás seguirán solas después de ella."
+    },
+    "setting": {
+      "title": "Consejos",
+      "about": "Bragnan puede hacer más de lo que quizá sabes. Cuando puede ayudar, propone pensar más tiempo, preguntar a otros modelos, iniciar una investigación profunda o dejar que una solicitud vaya primero. No pasa nada hasta que pulsas, y deja de hacerlo durante un mes si dejas cinco seguidos.",
+      "label": "Aconséjame cuando pueda ayudar"
+    }
+  },
   "together": {
     "handedBy": "Encargada por <link>«{request}»</link>",
     "handedByUnnamed": "Encargada por otra de tus solicitudes",
@@ -13816,6 +13843,12 @@
         "about": "Las personas cambian un mensaje que enviaron, y Bragnan lo responde nuevamente desde allí. La primera versión de la conversación permanece, y las flechas debajo del mensaje van de una a la otra. Desactivado, ya no se puede cambiar ningún mensaje; las versiones ya existentes aún se pueden leer.",
         "value_on": "Activado: las personas cambian los mensajes que enviaron",
         "value_off": "Desactivado: un mensaje permanece tal como fue enviado"
+      },
+      "feature_advice": {
+        "name": "Consejos bajo una respuesta",
+        "about": "Cuando puede ayudar, Bragnan propone pensar más tiempo, preguntar a otros modelos, iniciar una investigación profunda o dejar que una solicitud urgente vaya primero. La persona decide, y puede desactivarlo para sí misma.",
+        "value_on": "Activado: las personas reciben consejos y deciden",
+        "value_off": "Desactivado: no se propone nada"
       },
       "feature_compare_models": {
         "name": "Comparar modelos",

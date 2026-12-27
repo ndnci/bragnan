@@ -3241,6 +3241,33 @@
       }
     }
   },
+  "advice": {
+    "title": "Råd",
+    "think": {
+      "action": "Tenk lenger",
+      "about": "Tregere, og det koster litt mer.",
+      "message": "Bruk mer tid på å tenke over det, sjekk svaret ditt, og rett det hvis det trengs."
+    },
+    "compare": {
+      "action": "Spør andre modeller",
+      "about": "Du velger hvilke, og ser svarene side om side."
+    },
+    "research": {
+      "action": "Start en dyp forskning",
+      "about": "Et mye lengre arbeid, med flere kilder.",
+      "message": "Gjør en dyp forskning på dette."
+    },
+    "urgent": {
+      "said": "Har du det travelt? Denne forespørselen kan gå foran de andre.",
+      "action": "La den gå først",
+      "about": "De andre fortsetter av seg selv etterpå."
+    },
+    "setting": {
+      "title": "Råd",
+      "about": "Bragnan kan mer enn du kanskje vet. Når det kan hjelpe, foreslår den å tenke lenger, å spørre andre modeller, å starte en dyp forskning eller å la en forespørsel gå først. Ingenting skjer før du trykker, og den slutter i en måned når du lar fem på rad ligge.",
+      "label": "Gi meg råd når det kan hjelpe"
+    }
+  },
   "together": {
     "handedBy": "Overlatt av <link>«{request}»</link>",
     "handedByUnnamed": "Overlatt av en annen av dine forespørsler",
@@ -13816,6 +13843,12 @@
         "about": "Personer endrer en melding de har sendt, og Bragnan svarer på den igjen derfra. Den første versjonen av samtalen blir værende, og piler under meldingen går fra den ene til den andre. Slått av, kan ingen melding lenger endres; versjonene som allerede finnes kan fortsatt leses.",
         "value_on": "På: personer endrer meldingene de har sendt",
         "value_off": "Av: en melding forblir slik den ble sendt"
+      },
+      "feature_advice": {
+        "name": "Råd under et svar",
+        "about": "Når det kan hjelpe, foreslår Bragnan å tenke lenger, å spørre andre modeller, å starte en dyp forskning eller å la en forespørsel som haster gå først. Personen bestemmer, og kan slå det av for seg selv.",
+        "value_on": "På: personer får råd og bestemmer selv",
+        "value_off": "Av: ingenting foreslås"
       },
       "feature_compare_models": {
         "name": "Sammenligning av modeller",

@@ -47,4 +47,4 @@ error.
 - **A choice kept for every message**: the model already has a usual way, and a choice made once and forgotten costs money
   for months.
 - **Letting the assistant decide it**: models already think more on what is hard; asking another model first would cost
-  time on every request.
+  time on every request. Since [ADR-0230](0230-advice-under-an-answer.md), it may propose it under its answer; the person decides.

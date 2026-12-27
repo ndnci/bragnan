@@ -3241,6 +3241,33 @@
       }
     }
   },
+  "advice": {
+    "title": "Öneri",
+    "think": {
+      "action": "Daha uzun düşün",
+      "about": "Daha yavaştır ve biraz daha pahalıdır.",
+      "message": "Bunun üzerinde daha uzun düşün, yanıtını kontrol et ve gerekirse düzelt."
+    },
+    "compare": {
+      "action": "Başka modellere sor",
+      "about": "Hangileri olacağını siz seçer, yanıtlarını yan yana görürsünüz."
+    },
+    "research": {
+      "action": "Derin araştırma başlat",
+      "about": "Daha çok kaynakla çok daha uzun bir çalışma.",
+      "message": "Bu konuda derin araştırma yap."
+    },
+    "urgent": {
+      "said": "Aceleniz mi var? Bu istek diğerlerinin önüne geçebilir.",
+      "action": "Öne geçsin",
+      "about": "Diğerleri ondan sonra kendiliğinden devam eder."
+    },
+    "setting": {
+      "title": "Öneriler",
+      "about": "Bragnan bildiğinizden fazlasını yapabilir. Yararı olacağında daha uzun düşünmeyi, başka modellere sormayı, derin araştırma başlatmayı veya bir isteği öne geçirmeyi önerir. Siz basana kadar hiçbir şey olmaz ve art arda beşini kullanmazsanız bir ay boyunca durur.",
+      "label": "Yararı olacağında bana öneride bulun"
+    }
+  },
   "together": {
     "handedBy": "<link>“{request}”</link> tarafından devredildi",
     "handedByUnnamed": "Diğer bir isteğiniz tarafından devredildi",
@@ -13816,6 +13843,12 @@
         "about": "İnsanlar gönderdikleri bir mesajı değiştirir ve Bragnan oradan tekrar cevap verir. Konuşmanın ilk versiyonu kalır ve mesajın altındaki oklar birinden diğerine gider. Kapalıyken, hiçbir mesaj artık değiştirilemez; zaten var olan versiyonlar hâlâ okunabilir.",
         "value_on": "Açık: insanlar gönderdikleri mesajları değiştirir",
         "value_off": "Kapalı: bir mesaj gönderildiği gibi kalır"
+      },
+      "feature_advice": {
+        "name": "Yanıtın altındaki öneriler",
+        "about": "Yararı olacağında Bragnan daha uzun düşünmeyi, başka modellere sormayı, derin araştırma başlatmayı veya acil bir isteği öne geçirmeyi önerir. Kararı kişi verir ve bunu kendisi için kapatabilir.",
+        "value_on": "Açık: insanlara öneride bulunulur, kararı onlar verir",
+        "value_off": "Kapalı: hiçbir şey önerilmez"
       },
       "feature_compare_models": {
         "name": "Modelleri karşılaştırma",

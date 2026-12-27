@@ -3241,6 +3241,33 @@
       }
     }
   },
+  "advice": {
+    "title": "Conselho",
+    "think": {
+      "action": "Pensar mais tempo",
+      "about": "Mais lento, e custa um pouco mais.",
+      "message": "Pensa nisto durante mais tempo, verifica a tua resposta e corrige-a se for preciso."
+    },
+    "compare": {
+      "action": "Perguntar a outros modelos",
+      "about": "Escolhe quais, e vê as respostas lado a lado."
+    },
+    "research": {
+      "action": "Iniciar uma pesquisa aprofundada",
+      "about": "Um trabalho muito mais longo, com mais fontes.",
+      "message": "Faz uma pesquisa aprofundada sobre isto."
+    },
+    "urgent": {
+      "said": "Tem pressa? Este pedido pode passar à frente dos outros.",
+      "action": "Deixá-lo ir primeiro",
+      "about": "Os outros continuam sozinhos depois dele."
+    },
+    "setting": {
+      "title": "Conselhos",
+      "about": "O Bragnan sabe fazer mais do que talvez imagine. Quando pode ajudar, propõe pensar mais tempo, perguntar a outros modelos, iniciar uma pesquisa aprofundada ou deixar um pedido ir primeiro. Nada acontece até carregar, e para durante um mês quando ignora cinco seguidos.",
+      "label": "Aconselhar-me quando pode ajudar"
+    }
+  },
   "together": {
     "handedBy": "Repassado por <link>“{request}”</link>",
     "handedByUnnamed": "Repassado por outro dos seus pedidos",
@@ -13816,6 +13843,12 @@
         "about": "As pessoas alteram uma mensagem que enviaram, e o Bragnan responde novamente a partir daí. A primeira versão da conversa permanece, e setas abaixo da mensagem vão de uma para a outra. Desativado, nenhuma mensagem pode mais ser alterada; as versões já existentes ainda podem ser lidas.",
         "value_on": "Ativado: as pessoas alteram as mensagens que enviaram",
         "value_off": "Desativado: uma mensagem permanece como foi enviada"
+      },
+      "feature_advice": {
+        "name": "Conselhos por baixo de uma resposta",
+        "about": "Quando pode ajudar, o Bragnan propõe pensar mais tempo, perguntar a outros modelos, iniciar uma pesquisa aprofundada ou deixar um pedido urgente ir primeiro. A pessoa decide, e pode desativá-los para si.",
+        "value_on": "Ativado: as pessoas recebem conselhos e decidem",
+        "value_off": "Desativado: nada é proposto"
       },
       "feature_compare_models": {
         "name": "Comparar modelos",

@@ -98,6 +98,7 @@ pub const CATALOG: &[Setting] = &[
     setting("corrections_limits", "agent", "corrections.limits.label", "When the same limit of the instance keeps stopping the person's requests, Bragnan proposes a better value once, or to ask an administrator for it; it never changes it by itself (needs corrections).", TOGGLE),
     setting("requests_go_on", "agent", "goOnAlone.label", "How many times one request goes on by itself when it reaches a limit of the instance (steps, actions, tokens, time), instead of waiting for the person. Each time it may use as much again, so it can cost more; the budgets and the time the person gave still stop it. off: it waits for them each time.", Kind::Choice { values: &["off", "1", "2", "3", "5", "10"] }),
     setting("tasks_alone", "agent", "tasksAlone.label", "Bragnan begins by itself the tasks the person leaves to it, one at a time. Off: they are only marked “For Bragnan”, and it does one when they ask.", TOGGLE),
+    setting("advice", "agent", "advice.setting.label", "Bragnan proposes what the person could have chosen, with a button: thinking longer or asking other models under an answer, and letting a request that their words call urgent go before the others. Nothing happens until they press; five in a row left alone, and it stops for a month.", TOGGLE),
     setting("urgent", "agent", "urgent.setting.label", "Which of the person's other requests stop while one they marked as urgent works; they go on by themselves after it. all: every one of them. needed: as few as it takes for the urgent one to start at once. off: no request can be marked as urgent.", Kind::Choice { values: &URGENT }),
     setting("requests_together", "agent", "together.setting.label", "The person's requests work together: you see the others, tell one what it needs, wait for the result of another and hand work over to a new one. Off, each works alone.", TOGGLE),
     setting("helpers_talk", "agent", "together.setting.helpers", "The helpers of one request tell each other what they find while they work. Off, each helper only knows which parts the others have.", TOGGLE),
@@ -286,6 +287,7 @@ impl Snapshot {
                 n => json!(n.to_string()),
             },
             "tasks_alone" => json!(u.preferences.tasks_alone),
+            "advice" => json!(u.preferences.advice),
             "urgent" => json!(u.preferences.urgent),
             "requests_together" => json!(u.preferences.together),
             "helpers_talk" => json!(u.preferences.helpers_talk),
@@ -476,6 +478,7 @@ pub async fn change(db: &Db, scope: Scope, id: &str, value: &Value) -> Result<Ch
         | "corrections_limits"
         | "requests_go_on"
         | "tasks_alone"
+        | "advice"
         | "urgent"
         | "requests_together"
         | "helpers_talk"
@@ -577,6 +580,12 @@ pub async fn change(db: &Db, scope: Scope, id: &str, value: &Value) -> Result<Ch
                 "requests_go_on" => {
                     u.preferences = Some(PreferencesUpdate {
                         go_on_alone: Some(text.parse().unwrap_or(0)),
+                        ..PreferencesUpdate::default()
+                    });
+                }
+                "advice" => {
+                    u.preferences = Some(PreferencesUpdate {
+                        advice: Some(on),
                         ..PreferencesUpdate::default()
                     });
                 }

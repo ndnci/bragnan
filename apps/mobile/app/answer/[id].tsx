@@ -91,7 +91,7 @@ export default function AnswerScreen() {
         ) : view.text ? (
           <View ref={sheet} collapsable={false} style={[styles.sheet, { backgroundColor: theme.surface }]}>
             {/* Read here; what a form of it says is sent from the conversation. */}
-            <AnswerValues id={id} ask={() => router.back()} asking={false} written>
+            <AnswerValues id={id} ask={() => router.back()} asking={false} written over>
               <Markdown source={view.text} writing={false} />
             </AnswerValues>
           </View>

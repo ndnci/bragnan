@@ -3241,6 +3241,33 @@
       }
     }
   },
+  "advice": {
+    "title": "Råd",
+    "think": {
+      "action": "Tänk längre",
+      "about": "Långsammare, och det kostar lite mer.",
+      "message": "Ta längre tid på dig att tänka på det, kontrollera ditt svar och rätta det om det behövs."
+    },
+    "compare": {
+      "action": "Fråga andra modeller",
+      "about": "Du väljer vilka, och ser deras svar sida vid sida."
+    },
+    "research": {
+      "action": "Starta en djup forskning",
+      "about": "Ett mycket längre arbete, med fler källor.",
+      "message": "Gör en djup forskning om det här."
+    },
+    "urgent": {
+      "said": "Har du bråttom? Den här förfrågan kan gå före dina andra.",
+      "action": "Låt den gå först",
+      "about": "De andra fortsätter av sig själva efteråt."
+    },
+    "setting": {
+      "title": "Råd",
+      "about": "Bragnan kan mer än du kanske vet. När det kan hjälpa föreslår den att tänka längre, att fråga andra modeller, att starta en djup forskning eller att låta en förfrågan gå först. Inget händer förrän du trycker, och den slutar i en månad när du låter fem i rad vara.",
+      "label": "Ge mig råd när det kan hjälpa"
+    }
+  },
   "together": {
     "handedBy": "Överlämnad av <link>”{request}”</link>",
     "handedByUnnamed": "Överlämnad av en annan av dina förfrågningar",
@@ -13816,6 +13843,12 @@
         "about": "Personer ändrar ett meddelande de har skickat, och Bragnan svarar igen från det. Den första versionen av konversationen finns kvar, och pilar under meddelandet går från en till den andra. Stängs av, inget meddelande kan ändras längre; de versioner som redan finns kan fortfarande läsas.",
         "value_on": "På: personer ändrar meddelanden de har skickat",
         "value_off": "Av: ett meddelande förblir som det skickades"
+      },
+      "feature_advice": {
+        "name": "Råd under ett svar",
+        "about": "När det kan hjälpa föreslår Bragnan att tänka längre, att fråga andra modeller, att starta en djup forskning eller att låta en brådskande förfrågan gå först. Personen bestämmer, och kan stänga av det för sig själv.",
+        "value_on": "På: folk får råd och bestämmer själva",
+        "value_off": "Av: inget föreslås"
       },
       "feature_compare_models": {
         "name": "Jämför modeller",

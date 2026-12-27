@@ -13,7 +13,7 @@ import { unwrap, type Schemas } from "@bragnan/sdk";
 import { isTerminal, type RunView } from "@bragnan/client";
 import { canBeApp } from "@bragnan/client/answerApp";
 import { useApi, useApp } from "@/state";
-import { AnswerValues } from "./answer/context";
+import { AnswerValues, type Ask, type Compared } from "./answer/context";
 import { CopyAnswer } from "./answer/CopyAnswer";
 import { Icon } from "./icons";
 import { Button, Card } from "./kit";
@@ -80,14 +80,19 @@ export function AnswerCard({
   stages,
   ask,
   asking,
+  followed,
+  compared,
 }: {
   /** The request it answers. */
   id: string;
   view: RunView;
   stages: readonly PhoneStage[];
   /** Sends what a form or a choice of the answer says as the next message. */
-  ask: (text: string) => void;
+  ask: Ask;
   asking: boolean;
+  /** Something else was asked after it. */
+  followed: boolean;
+  compared?: Compared;
 }) {
   const theme = useTheme();
   const [open] = useStepsOpen();
@@ -108,7 +113,14 @@ export function AnswerCard({
             collapsable={false}
             style={{ backgroundColor: theme.surface }}
           >
-            <AnswerValues id={id} ask={ask} asking={asking} written={done}>
+            <AnswerValues
+              id={id}
+              ask={ask}
+              asking={asking}
+              written={done}
+              over={followed}
+              compared={compared}
+            >
               <Markdown source={text} writing={!done} />
             </AnswerValues>
           </View>

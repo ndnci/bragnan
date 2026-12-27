@@ -1,0 +1,181 @@
+#![allow(clippy::unwrap_used, clippy::expect_used)]
+//! What is proposed under an answer and beside a message (ADR-0230): only where it can be taken, and not for ever.
+
+use bragnan_agent::advice::{self, Ways};
+use bragnan_agent::private::Private;
+use bragnan_agent::runs::{self, Run, StartRun};
+use bragnan_core::features::On;
+use bragnan_db::testing::fresh_db;
+use bragnan_db::{Db, Scope, sqlx};
+use bragnan_identity::preferences::PreferencesUpdate;
+use bragnan_identity::profile::{self, ProfileUpdate};
+use bragnan_providers::thinking::Thinking;
+use uuid::Uuid;
+
+mod common;
+use common::seed;
+
+const ALL: Ways = Ways {
+    think: true,
+    compare: true,
+    research: true,
+};
+const ANSWER: &str = "It may be 42.\n\n```view:advice\n{\"way\": \"think\", \"why\": \"To check it.\"}\n```";
+
+fn features(advice: &str) -> On {
+    On::read(|name: &str| (name == "BRAGNAN_FEATURE_ADVICE").then(|| advice.to_owned())).unwrap()
+}
+
+struct World {
+    db: Db,
+    me: Scope,
+}
+
+impl World {
+    async fn new() -> Self {
+        let db = fresh_db().await;
+        let me = seed(&db, Uuid::now_v7(), "ada@example.test", true).await;
+        Self { db, me }
+    }
+
+    async fn ask(&self, input: StartRun) -> Run {
+        runs::start(&self.db, self.me, input).await.unwrap().0
+    }
+
+    async fn say(&self, text: &str) -> Run {
+        self.ask(StartRun {
+            text: text.into(),
+            ..StartRun::default()
+        })
+        .await
+    }
+
+    /// Answers with an advice, and ends.
+    async fn answered(&self, run: &Run) {
+        runs::add_agent_message(&self.db, self.me, run, ANSWER)
+            .await
+            .unwrap();
+        sqlx::query("UPDATE runs SET status = 'succeeded' WHERE id = $1")
+            .bind(run.id)
+            .execute(self.db.system())
+            .await
+            .unwrap();
+    }
+
+    async fn ways(&self, run: &Run, on: &On) -> Ways {
+        let mut tx = self.db.scoped(self.me).await.unwrap();
+        advice::ways(&mut tx, on, run, ALL).await.unwrap()
+    }
+
+    async fn first(&self, run: &Run, text: &str) -> bool {
+        let mut tx = self.db.scoped(self.me).await.unwrap();
+        let first = advice::could_go_first(&mut tx, &features("on"), run, text)
+            .await
+            .unwrap();
+        tx.commit().await.unwrap();
+        first
+    }
+
+    async fn kept(&self, run: &Run) -> (Option<String>, bool) {
+        sqlx::query_as("SELECT advice, advice_taken FROM runs WHERE id = $1")
+            .bind(run.id)
+            .fetch_one(self.db.system())
+            .await
+            .unwrap()
+    }
+}
+
+#[tokio::test]
+async fn only_what_the_person_asked_themselves_is_advised_and_only_if_they_want() {
+    let w = World::new().await;
+    let on = features("on");
+    let run = w.say("Which of the two is right?").await;
+    assert_eq!(w.ways(&run, &on).await, ALL);
+    assert_eq!(w.ways(&run, &features("off")).await, Ways::default());
+    // It thought as deeply as it can: only the others are left.
+    let deep = w
+        .ask(StartRun {
+            text: "Again".into(),
+            thinking: Some(Thinking::Deep),
+            ..StartRun::default()
+        })
+        .await;
+    assert!(!w.ways(&deep, &on).await.think);
+    let blank = w
+        .ask(StartRun {
+            text: "Between us".into(),
+            private: Some(Private::Blank),
+            ..StartRun::default()
+        })
+        .await;
+    assert_eq!(w.ways(&blank, &on).await, Ways::default());
+    let update = ProfileUpdate {
+        preferences: Some(PreferencesUpdate {
+            advice: Some(false),
+            ..PreferencesUpdate::default()
+        }),
+        ..ProfileUpdate::default()
+    };
+    profile::update(&w.db, w.me, update).await.unwrap();
+    assert_eq!(w.ways(&run, &on).await, Ways::default());
+}
+
+#[tokio::test]
+async fn five_left_alone_and_it_stops_for_a_month() {
+    let w = World::new().await;
+    let on = features("on");
+    for n in 0..5 {
+        let run = w.say(&format!("Question {n}")).await;
+        assert_eq!(w.ways(&run, &on).await, ALL, "after {n}");
+        w.answered(&run).await;
+        assert_eq!(w.kept(&run).await, (Some("think".into()), false));
+    }
+    let run = w.say("One more").await;
+    assert_eq!(w.ways(&run, &on).await, Ways::default());
+    sqlx::query("UPDATE runs SET created_at = created_at - interval '31 days' WHERE advice IS NOT NULL")
+        .execute(w.db.system())
+        .await
+        .unwrap();
+    assert_eq!(w.ways(&run, &on).await, ALL);
+}
+
+#[tokio::test]
+async fn the_message_after_it_that_thinks_longer_takes_the_advice() {
+    let w = World::new().await;
+    let asked = w.say("Is it 42?").await;
+    w.answered(&asked).await;
+    let after = |thinking| StartRun {
+        text: "Go over it again".into(),
+        conversation_id: Some(asked.conversation_id),
+        thinking,
+        ..StartRun::default()
+    };
+    for (thinking, taken) in [(None, false), (Some(Thinking::Deep), true)] {
+        // Only the answer just before counts: the other message goes.
+        let run = w.ask(after(thinking)).await;
+        let mut tx = w.db.scoped(w.me).await.unwrap();
+        advice::taken_by(&mut tx, &run).await.unwrap();
+        tx.commit().await.unwrap();
+        assert_eq!(w.kept(&asked).await, (Some("think".into()), taken));
+        sqlx::query("DELETE FROM runs WHERE id = $1")
+            .bind(run.id)
+            .execute(w.db.system())
+            .await
+            .unwrap();
+    }
+}
+
+#[tokio::test]
+async fn a_message_in_a_hurry_could_go_first_when_others_work() {
+    let w = World::new().await;
+    let text = "Urgent: when does the train leave?";
+    let alone = w.say(text).await;
+    assert!(!w.first(&alone, text).await, "nothing else works");
+    let run = w.say(text).await;
+    assert!(w.first(&run, text).await);
+    assert_eq!(w.kept(&run).await, (Some("urgent".into()), false));
+    assert!(!w.first(&run, "When does the train leave?").await);
+    // It is only proposed: the other one goes on.
+    let mut tx = w.db.scoped(w.me).await.unwrap();
+    assert_eq!(runs::get(&mut tx, alone.id).await.unwrap().gives_way_to, None);
+}

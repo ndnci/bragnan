@@ -14,7 +14,7 @@ import { ProposalReview } from "../run/Proposal";
 import { ServerScreens } from "../run/ServerScreen";
 import { SiteRefused } from "../run/SiteRefused";
 import { Markdown } from "../Markdown";
-import { AnswerValues } from "./context";
+import { AnswerValues, type Ask } from "./context";
 
 /** What the steps of a request made that the answer shows: each one once. */
 function madeBy(steps: readonly RunStep[]) {
@@ -97,7 +97,7 @@ export function AnswerBody({
   view: RunView;
   done: boolean;
   /** Sends the next message of this conversation. */
-  onAsk: (text: string) => void;
+  onAsk: Ask;
   /** Asks the same thing again, once it is over. */
   onRetry?: () => void;
   asking: boolean;
@@ -111,7 +111,7 @@ export function AnswerBody({
     <>
       {view.text && (
         <div data-testid="agent-reply">
-          <AnswerValues id={runId} ask={onAsk} asking={asking} written={done}>
+          <AnswerValues id={runId} ask={onAsk} asking={asking} written={done} over={over}>
             <Markdown
               views
               writing={!done}
@@ -147,15 +147,7 @@ export function AnswerBody({
 }
 
 /** It stopped before its end: the answers it offers, or asking it to go on from there. */
-function GoOn({
-  stopped,
-  onAsk,
-  asking,
-}: {
-  stopped: RunStopped;
-  onAsk: (text: string) => void;
-  asking: boolean;
-}) {
+function GoOn({ stopped, onAsk, asking }: { stopped: RunStopped; onAsk: Ask; asking: boolean }) {
   const t = useTranslations("run");
   const [picked, setPicked] = useState<string | null>(null);
   const answers = stopped.choices.length > 0 ? stopped.choices : [t("goOn")];
