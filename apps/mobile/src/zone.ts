@@ -1,5 +1,5 @@
 /** The time zone of the account beside the one of this phone (ADR-0227). */
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import { Alert } from "react-native";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "use-intl";
@@ -69,12 +69,15 @@ export function useZone() {
   };
 }
 
-/** Takes the zone of this phone, without a word, when nobody chose the one of the account. */
+/** The instances that got the zone of this phone: the home screen can be there twice, after a pairing. */
+const adopted = new Set<string>();
+
+/** Takes the zone of this phone, without a question, when nobody chose the one of the account. */
 export function useAdoptZone({ found, follow }: Pick<ReturnType<typeof useZone>, "found" | "follow">) {
-  const adopted = useRef(false);
+  const { instance } = useApp();
   useEffect(() => {
-    if (found !== "adopt" || adopted.current) return;
-    adopted.current = true;
+    if (found !== "adopt" || !instance || adopted.has(instance.id)) return;
+    adopted.add(instance.id);
     follow();
   });
 }
