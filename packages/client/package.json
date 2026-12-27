@@ -32,6 +32,7 @@
     "./question": "./src/question.ts",
     "./backups": "./src/backups.ts",
     "./cards": "./src/cards.ts",
+    "./changes": "./src/changes.ts",
     "./map": "./src/map.ts",
     "./media": "./src/media.ts",
     "./money": "./src/money.ts",

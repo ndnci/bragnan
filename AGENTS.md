@@ -161,6 +161,13 @@ Toolchain: Rust stable pinned by `rust-toolchain.toml`; Node 24 LTS + pnpm 10 (s
     (`apps/web/src/lib/useSure.ts`, its words in `confirms`) or `confirmAction`, never a second click on the same
     button nor the browser's own window. What is done at once is in the list of `apps/web/src/lib/confirms.test.ts`, with its
     reason. The phone app asks with `Alert.alert` (`apps/mobile/tests/confirms.test.mjs`).
+16. **Live**: what changes comes by itself (ADR-0189). No screen asks the server again and again whether something changed: the
+    change says so in the database (a trigger on `bragnan_changes`), it comes over the stream of the cards, and what is on screen is
+    read again. A new kind of thing has its trigger in a migration, its name in `packages/client/src/changes.ts`, and what is read again for it in
+    `apps/web/src/lib/changes.ts` and `apps/mobile/src/board.ts`; its query has `refetchInterval: LIVE_REREAD_MS`, only in case a
+    word was lost. A shorter interval follows some work and ends with it, decided from what was read (`q.state.data`).
+    `apps/web/src/lib/rereads.test.ts` refuses every other one, on the web and on the phone: an exception is written there with why nothing can tell of
+    it, never to go faster.
 
 ## Disk space
 

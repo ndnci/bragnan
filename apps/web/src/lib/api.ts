@@ -1,5 +1,6 @@
 "use client";
 
+import { LIVE_REREAD_MS } from "@bragnan/client/changes";
 import { ApiError, createBragnanClient, createPasskey, unwrap, type Schemas } from "@bragnan/sdk";
 import {
   keepPreviousData,
@@ -916,7 +917,7 @@ export function useCancelPairing() {
 export type Computer = Schemas["Computer"];
 export type ComputerOrder = Schemas["ComputerOrder"];
 
-const computerKeys = {
+export const computerKeys = {
   all: ["computers"] as const,
   list: ["computers", "list"] as const,
   orders: (id: string) => ["computers", "orders", id] as const,
@@ -927,7 +928,8 @@ export function useComputers() {
   return useQuery({
     queryKey: computerKeys.list,
     queryFn: () => unwrap(api.GET("/api/v1/computers")),
-    refetchInterval: 5000,
+    // One that falls asleep says nothing: that it is not there any more is only seen by asking.
+    refetchInterval: (q) => (q.state.data?.some((c) => c.there) ? 30_000 : LIVE_REREAD_MS),
   });
 }
 
@@ -936,7 +938,7 @@ export function useComputerOrders(id: string) {
   return useQuery({
     queryKey: computerKeys.orders(id),
     queryFn: () => unwrap(api.GET("/api/v1/computers/{id}/orders", { params: { path: { id } } })),
-    refetchInterval: 5000,
+    refetchInterval: LIVE_REREAD_MS,
   });
 }
 
@@ -958,6 +960,7 @@ export function useDisconnectComputer() {
 export const peopleKeys = {
   sent: ["invitations", "sent"] as const,
   mine: ["invitations", "mine"] as const,
+  everyMember: ["workspace-members"] as const,
   members: (workspace: string) => ["workspace-members", workspace] as const,
 };
 
@@ -1032,7 +1035,7 @@ export function useWorkspaceMembers(workspace: string) {
     queryKey: peopleKeys.members(workspace),
     enabled: !!workspace,
     // People join from their own browsers: keep the list current while it is open.
-    refetchInterval: 15_000,
+    refetchInterval: LIVE_REREAD_MS,
     staleTime: 0,
     queryFn: () =>
       unwrap(api.GET("/api/v1/workspaces/{id}/members", { params: { path: { id: workspace } } })),
@@ -1073,7 +1076,7 @@ export function useRemoveMember(workspace: string) {
 export function useSentInvitations() {
   return useQuery({
     queryKey: peopleKeys.sent,
-    refetchInterval: 15_000,
+    refetchInterval: LIVE_REREAD_MS,
     staleTime: 0,
     queryFn: () => unwrap(api.GET("/api/v1/invitations")),
   });
@@ -2655,7 +2658,7 @@ export function useInboxCount() {
   return useQuery({
     queryKey: inboxKeys.count,
     queryFn: () => unwrap(api.GET("/api/v1/notifications/count")),
-    refetchInterval: 30_000,
+    refetchInterval: LIVE_REREAD_MS,
     refetchIntervalInBackground: false,
   });
 }
@@ -2699,7 +2702,7 @@ export function useSubjects(enabled: boolean) {
     queryKey: inboxKeys.subjects,
     enabled,
     queryFn: () => unwrap(api.GET("/api/v1/subjects")),
-    refetchInterval: enabled ? 30_000 : false,
+    refetchInterval: LIVE_REREAD_MS,
     refetchIntervalInBackground: false,
   });
 }
@@ -2986,7 +2989,7 @@ export function useAutomations() {
   return useQuery({
     queryKey: automationKeys.all,
     queryFn: () => unwrap(api.GET("/api/v1/automations")),
-    refetchInterval: 30_000,
+    refetchInterval: LIVE_REREAD_MS,
   });
 }
 
@@ -3027,7 +3030,7 @@ export function useAutomationRuns(id: string | null) {
   return useQuery({
     queryKey: automationKeys.runs(id ?? ""),
     enabled: !!id,
-    refetchInterval: 10_000,
+    refetchInterval: LIVE_REREAD_MS,
     queryFn: () =>
       unwrap(
         api.GET("/api/v1/automations/{id}/runs", {
