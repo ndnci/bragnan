@@ -124,7 +124,7 @@ Chatbox. Ce que vous avez est sauvegardé juste avant, une importation peut êtr
 est conservée, chiffrée, jusqu’à ce que vous la supprimiez. Le [guide](docs/guide/import-from-another-assistant.md) explique comment obtenir le fichier
 depuis chacun d’eux, et ce que certains omettent.
 
-<!-- from aa566601c961 -->
+<!-- from 92f8ee4dd094 -->
 ## Ce qu’il fait
 
 - **Une mémoire que vous voyez.** Ce qu’il apprend est classé par sujets et projets, avec la source. Vous le corrigez, l’exportez ou le faites oublier ; le mode privé l’empêche d’apprendre.
@@ -143,12 +143,16 @@ depuis chacun d’eux, et ce que certains omettent.
 - **Un coffre.** Identifiants, clés API, notes et codes à usage unique, chiffrés avec la clé de l’instance, utilisés par l’assistant via un intermédiaire qui ne lui montre jamais le secret.
 - **Un bac à sable et un navigateur.** Le code s’exécute dans des conteneurs verrouillés ; le navigateur y tourne aussi, et vous pouvez prendre le contrôle depuis une vue en direct pour vous connecter.
 - **Apps et MCP.** Des apps WebAssembly signées avec des permissions vérifiées et des registres, un SDK Rust, des apps que l’assistant écrit et teste pour vous, et des serveurs MCP sur HTTP ou stdio.
+- **Packs.** Skills, automatismes et connexions pour un seul objectif, ajoutés en une fois : travail indépendant, études, recherche d’emploi. Ne prenez que ce que vous voulez, ou créez votre propre pack et donnez-le à d’autres.
+- **Des agents qui travaillent avec les vôtres.** Votre assistant confie du travail à l’agent de codage de votre propre ordinateur, comme Claude Code ou Codex, et interroge les agents d’autres personnes qui parlent A2A. Dans votre éditeur de code, Bragnan est l’un des agents. Désactivé par défaut.
 - **Des réponses que vous voyez et utilisez.** Disposées dans une carte, avec des graphiques, tableaux, cartes et diagrammes, et des curseurs, formulaires et choix qui répondent d’une pression. Une pièce, un robot ou un mouvement simulé s’affiche en 3D, pour tourner autour et rejouer. Demandez plusieurs choses à la fois : chaque sujet a sa carte à côté de la sphère.
 - **Il se connaît.** Demandez ce que Bragnan peut faire : il dit ce qui est prêt, ce qui est désactivé et comment l’obtenir, et ses réponses renvoient aux écrans de l’app. Les administrateurs modifient les réglages en demandant.
 - **Il apprend de son travail.** Après une demande difficile, il garde ce qui a fonctionné comme un skill et corrige le skill qui l’a mené dans l’erreur. Les changements s’appliquent seuls ou attendent votre accord, comme vous le choisissez, et tout texte antérieur peut être rétabli.
+- **Montrez-le-lui une fois.** Partagez une fenêtre, faites le travail et dites ce que vous faites : Bragnan en fait un skill. Expérimental, et désactivé par défaut.
 - **Recherche approfondie, dans un budget.** Il cherche sur le web et dans les articles scientifiques, lit des PDF et des documents bureautiques, envoie des assistants en parallèle et rend compte en cours de route ; chaque demande peut avoir son propre budget et son propre temps, modifiables pendant l’exécution. Des kits scientifiques (données, R, CAO, chimie, biologie…) donnent à son atelier les outils d’un domaine.
 - **Rôles et autonomie.** Les rôles définissent ce que chaque personne peut faire et dépenser ; trois modes, de prudent à libre, fixent à quel point l’assistant peut agir sans demander, et tout reste ajustable.
 - **Surveillé par un second regard.** Là où il agit sans demander, chaque action importante est d’abord comparée à votre demande. Les ordres cachés dans les pages et les e-mails sont retirés, les clés et les numéros de carte ne partent jamais sans vous, et vos données personnelles peuvent être cachées du service de votre modèle.
+- **Vos propres vérifications.** De courts programmes à vous s’exécutent avant ou après une action. Ils peuvent faire en sorte que l’assistant demande, refuse ou cache une partie de ce qu’il a lu ; ils n’autorisent jamais plus.
 - **Partout où vous êtes.** L’app web, une app téléphone, une extension navigateur et une commande pour votre terminal, appairés directement à votre instance ; ce que vous partagez avec elle depuis n’importe quelle app de votre téléphone ; 22 apps de chat, de Telegram, WhatsApp, Signal, Slack, Teams et Matrix à IRC, XMPP, LINE, Zalo, Feishu et DingTalk ; des notifications dans ntfy, Gotify, Pushover ou un webhook signé à vous ; la voix dans le navigateur ou sur le serveur, et la dictée dans n’importe quel programme de votre ordinateur. En 22 langues, de l’anglais à l’arabe, au chinois et à l’ukrainien.
 - **Conçu pour être exécuté.** Un centre de santé, des statistiques, des métriques Prometheus, des avis de mise à jour signés, des sauvegardes chiffrées et des restaurations sûres.
 - **Chez vous ou en entreprise.** Un serveur à la maison est accessible sans ouvrir de port. Une équipe se connecte avec OpenID Connect, SAML ou LDAP, et son annuaire crée et ferme les comptes. Les programmes et les navigateurs peuvent tourner sur d’autres machines qui vous appartiennent, et le temps et le coût de chaque demande peuvent aller à Langfuse ou à tout outil OpenTelemetry.

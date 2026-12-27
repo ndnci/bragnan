@@ -121,7 +121,7 @@ Başka bir yerde oluşturduklarınız sizinle birlikte gelir: konuşmalar, belle
 OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan ve
 Chatbox. Sahip olduklarınız hemen öncesinde yedeklenir, içe aktarma geri alınabilir ve otomasyonlar duraklatılmış olarak gelir. Orijinal arşiv, siz silene kadar şifrelenmiş olarak saklanır. [Kılavuz](docs/guide/import-from-another-assistant.md), her birinden dosyanın nasıl alınacağını ve bazılarının neleri dışarıda bıraktığını anlatır.
 
-<!-- from aa566601c961 -->
+<!-- from 92f8ee4dd094 -->
 ## Ne İşe Yarar
 
 - **Görebildiğiniz bellek.** Öğrendikleri, nereden geldikleriyle birlikte konulara ve projelere göre dosyalanır. Siz düzeltir, dışa aktarır veya unutturursunuz; gizli mod öğrenmeyi durdurur.
@@ -140,12 +140,16 @@ Chatbox. Sahip olduklarınız hemen öncesinde yedeklenir, içe aktarma geri al�
 - **Bir kasa.** Giriş bilgileri, API anahtarları, notlar ve tek kullanımlık kodlar; örneğin anahtarıyla şifrelenir ve asistan tarafından, sırrı asla göstermeyen bir aracı üzerinden kullanılır.
 - **Bir kum havuzu ve bir tarayıcı.** Kod, kilitli konteynırlarda çalışır; tarayıcı da orada çalışır ve canlı görünümden devralarak oturum açabilirsiniz.
 - **Uygulamalar ve MCP.** İncelenmiş izinler ve kayıtlarla imzalı WebAssembly uygulamaları, bir Rust SDK'sı, asistanın sizin için yazıp test ettiği uygulamalar ve HTTP veya stdio üzerinden MCP sunucuları.
+- **Paketler.** Tek bir amaç için beceriler, otomasyonlar ve bağlantılar, bir kerede eklenir: serbest çalışma, eğitim, iş arama. Sadece istediğinizi alın veya kendi paketinizi yapıp başkalarına verin.
+- **Sizinkiyle çalışan ajanlar.** Asistanınız, kendi bilgisayarınızın kodlama ajanına (Claude Code veya Codex gibi) iş verir ve A2A konuşan başkalarının ajanlarına sorar. Kod düzenleyicinizde Bragnan ajanlardan biridir. Başlangıçta kapalıdır.
 - **Görebileceğiniz ve kullanabileceğiniz yanıtlar.** Grafikler, tablolar, haritalar ve diyagramlar içeren bir kartta düzenlenir; kaydırıcılar, formlar ve seçenekler tek bir dokunuşla yanıt verir. Bir parça, bir robot veya simüle edilmiş bir hareket 3 boyutlu olarak gösterilir; döndürülebilir ve tekrar oynatılabilir. Aynı anda birden fazla şey sorun: her konunun kürenin yanında kendi kartı vardır.
 - **Kendini bilir.** Bragnan'ın ne yapabileceğini sorun: neyin hazır olduğunu, neyin kapalı olduğunu ve nasıl açılacağını söyler; yanıtları uygulamanın ekranlarına bağlanır. Yöneticiler sorarak ayarları değiştirir.
 - **Çalışmasından öğrenir.** Zor bir istekten sonra, işe yarayanı beceri olarak saklar ve onu yanlış yönlendiren beceriyi düzeltir. Değişiklikler sizin seçiminize göre kendiliğinden uygulanır veya sizi bekler; daha önceki herhangi bir metin geri getirilebilir.
+- **Bir kez gösterin.** Bir pencereyi paylaşın, işi yapın ve ne yaptığınızı söyleyin: Bragnan bundan bir beceri çıkarır. Deneyseldir ve başlangıçta kapalıdır.
 - **Bütçe dahilinde derin araştırma.** Web ve bilimsel makaleleri arar, PDF ve ofis belgelerini okur, yan yana yardımcılar gönderir ve yol boyunca rapor verir; her isteğin kendi bütçesi ve süresi olabilir, çalışırken değiştirilebilir. Bilim kitleri (veri, R, CAD, kimya, biyoloji…) atölyesine bir alanın araçlarını verir.
 - **Roller ve özerklik.** Roller, her kişinin ne yapabileceğini ve ne kadar harcayabileceğini belirler; temkinliden özgüre üç mod, asistanın sormadan ne kadar yapabileceğini ayarlar ve her şey ayarlanabilir kalır.
 - **İkinci bir bakışla izlenir.** Sormadan hareket ettiği yerlerde, her önemli eylem önce isteğinizle karşılaştırılır. Sayfalara ve e-postalara gizlenmiş emirler çıkarılır, anahtarlar ve kart numaraları sizsiz asla çıkmaz ve kişisel verileriniz modelinizin hizmetinden gizlenebilir.
+- **Kendi kontrolleriniz.** Bir eylemden önce veya sonra çalışan kısa programlarınız. Asistanın sormasını, reddetmesini veya okuduğunun bir kısmını gizlemesini sağlayabilirler; asla daha fazlasına izin vermezler.
 - **Olduğunuz her yerde.** Web uygulaması, bir telefon uygulaması, bir tarayıcı uzantısı ve terminaliniz için bir komut, doğrudan örneğinize bağlanır; telefonunuzdaki herhangi bir uygulamadan onunla paylaştıklarınız; Telegram, WhatsApp, Signal, Slack, Teams ve Matrix'ten IRC, XMPP, LINE, Zalo, Feishu ve DingTalk'a kadar 22 sohbet uygulaması; ntfy, Gotify, Pushover veya imzalı bir webhook'unuz aracılığıyla bildirimler; tarayıcıda veya sunucuda ses ve bilgisayarınızdaki herhangi bir programda dikte. İngilizceden Arapça, Çince ve Ukraynacaya 22 dilde.
 - **Çalıştırılmak üzere inşa edildi.** Bir sağlık merkezi, istatistikler, Prometheus metrikleri, imzalı güncelleme bildirimleri, şifrelenmiş yedeklemeler ve güvenli geri yüklemeler.
 - **Evde veya bir şirkette.** Evdeki bir sunucuya port açmadan ulaşılır. Bir ekip OpenID Connect, SAML
