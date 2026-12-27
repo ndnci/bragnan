@@ -83,10 +83,13 @@ api() { # method path [body] [type]
     ${3:+--data-binary "$3"} "$url/api/v1$2"
 }
 says() { grep -qF "$1" <<<"$2"; } # words, text
-# How many rows each table has, but for those that empty themselves.
+# Emptied by the server itself, at any moment: work that is over, sign-ins that ended (a used setup token), what was held for
+# a request, the marks of a server that suffered. None holds anything of a person.
+own="'jobs', 'maintenance', 'bootstrap_tokens', 'budget_reservations', 'oauth_attempts', 'host_strain', 'tries', 'trace_cursor'"
+# How many rows each table has, but for those.
 rows() {
   psql "SELECT format('SELECT %L, count(*) FROM %I;', tablename, tablename) FROM pg_tables
-        WHERE schemaname = 'public' AND tablename NOT IN ('jobs', 'maintenance') ORDER BY 1" |
+        WHERE schemaname = 'public' AND tablename NOT IN ($own) ORDER BY 1" |
     compose exec -T postgres psql -U postgres -d bragnan -tAq -F ' '
 }
 version_running() { api GET /instance/state | field version; }
