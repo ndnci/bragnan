@@ -595,7 +595,8 @@
         "always": "Geri götürənə qədər.",
         "until": "{date} tarixinə qədər.",
         "takeBack": "Geri götür",
-        "takeBackOf": "Geri götür: {action}"
+        "takeBackOf": "Geri götür: {action}",
+        "service": "{service} ilə hər şey"
       },
       "find": {
         "words": "Bir əməliyyat tap",
@@ -1553,6 +1554,7 @@
       "required": "Bu sahə məcburidir.",
       "too_long": "Bu çox uzundur.",
       "too_short": "Bu çox qısadır.",
+      "destroys": "Xidmət deyir ki, bu hərəkət nəyisə məhv edir: buna təkbaşına icazə verin, başqa hər şeylə birlikdə deyil.",
       "invalid": "Bu dəyər etibarlı deyil.",
       "unsupported": "Bu seçim dəstəklənmir.",
       "contains_email": "Şifrənizə e-poçtunuzu daxil etməyin.",
@@ -1892,7 +1894,8 @@
       "riskInfo": {
         "low": "Zərərsiz: sizdən soruşmadan işləyir, başqa qərar vermədiyiniz halda.",
         "sensitive": "Əvvəlcə sizdən soruşur. Siz bir müddət və ya həmişəlik icazə verə bilərsiniz.",
-        "critical": "Hər dəfə soruşur: onu həmişəlik icazə vermək olmaz."
+        "critical": "Hər dəfə soruşur: onu həmişəlik icazə vermək olmaz.",
+        "service": "Qoşulduğunuz xidmətdə bir şeyi daimi olaraq dəyişdirə və ya silə bilər. Əvvəlcə sizdən soruşur; daha uzun müddətə də icazə verə bilərsiniz."
       },
       "titleSeveral": "İcazə ver: {action}? (×{count})",
       "what": "Etmək istədiyi şey",
@@ -1989,7 +1992,11 @@
         "always": "Həmişə",
         "anyAddress": "Sayt nə olursa olsun, istənilən ünvan.",
         "sameAction": "Bunu etmək istədiyi hər dəfə: {action}.",
-        "alwaysAbout": "Bunu Mənim Bragnan-da, İcazələr altında geri götürə bilərsiniz."
+        "alwaysAbout": "Bunu Mənim Bragnan-da, İcazələr altında geri götürə bilərsiniz.",
+        "everything": "{service} ilə hər şey",
+        "everythingAbout": "{service}-in hər bir hərəkəti, hətta geri qaytarıla bilməyənlər belə.",
+        "everythingAlways": "{service}-in bütün hərəkətləri, bir şeyi məhv etdiyini söylədiyi hərəkətlər istisna olmaqla. Bunu Mənim Bragnan-da, İcazələr altında geri götürə bilərsiniz.",
+        "everythingDestroys": "Buradan deyil: xidmət bu hərəkətin bir şeyi məhv etdiyini bildirir. Yuxarıda ayrıca icazə verin."
       },
       "search": {
         "why": "Burada heç bir axtarış xidməti qurulmayıb, ona görə Bragnan ünvanları təxmin edir və hər biri üçün soruşur. Axtarış xidməti ilə səhifələri özü tapar və daha az soruşar.",
@@ -2035,6 +2042,8 @@
     },
     "screen": {
       "title": "{server} ekranı",
+      "about": "Bu xidmət nəticəsini öz ekranında da göstərir. Burada istifadə etmək üçün onu açın.",
+      "earlier": "{count, plural, one {Əvvəlki ekran (#)} other {Əvvəlki ekranlar (#)}}",
       "sites": "{sites} saytlarından istifadə edə bilər",
       "gone": "Burada bir ekran var idi. Geldiyi serverlə birlikdə yox oldu.",
       "failed": "Bu ekran göstərilə bilmədi.",
@@ -8789,7 +8798,7 @@
     },
     "readOnlyInfo": "Yalnız məlumatları axtarır, ona görə də sizdən soruşmadan işləyir.",
     "changesInfo": "Digər tətbiqdə şeyləri dəyişə bilər, ona görə də əvvəlcə sizdən soruşur.",
-    "destructiveInfo": "Şeyləri silə və ya üzərinə yaza bilər, ona görə də hər dəfə sizdən soruşur.",
+    "destructiveInfo": "O, şeyləri silə və ya üzərinə yaza bilər, buna görə əvvəlcə sizdən soruşur. Soruşduqda, daha uzun müddətə icazə verə bilərsiniz.",
     "screen": "Ekran ilə",
     "screenInfo": "Onun nəticəsi bu serverin bir səhifəsində, cavabın altında göstərilir. Həmin səhifə Bragnandan ayrı saxlanılır: o, yalnız bu nəticəni alır.",
     "screenOnly": "Onun ekranları üçün",

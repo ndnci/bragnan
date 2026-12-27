@@ -667,3 +667,95 @@ for (const [way, size] of [
     if (size.width < 500) expect(second.y).toBeGreaterThan(first.y + first.height - 1);
     else expect(second.x).toBeGreaterThan(first.x + first.width - 1);
   });
+
+/** An action of a service the person connected, which says nothing of what it does: critical, and allowed for longer all the same. */
+const ofService = (always: boolean): Event => [
+  "approval.requested",
+  {
+    approval_id: "a2",
+    tool: "mcp_launches_change",
+    title: "Product Hunt: Change a launch",
+    risk: "critical",
+    summary: "Product Hunt: Change a launch",
+    shown: [{ name: "tagline", text: "A personal AI that runs on your own machine" }],
+    can_remember: true,
+    service: { name: "Product Hunt", always },
+    reason: null,
+    expires_at: 4_000_000_000,
+  },
+];
+
+test("an action of a connected service can be allowed for longer, by itself or with all of that service", async ({
+  page,
+}) => {
+  await ask(page, [...started, ofService(true), ["run.status", { status: "waiting_user" }]]);
+  const card = page.getByTestId("approval-card");
+  await expect(card).toContainText("Allow: Product Hunt: Change a launch?");
+  await expect(card).not.toContainText("every time");
+  await card.getByRole("button", { name: "For longer" }).click();
+  const longer = page.getByTestId("approval-longer");
+  const action = longer.getByRole("group", { name: /^Every time it wants to do this: Product Hunt: Change/ });
+  await expect(action.getByRole("menuitem")).toHaveText([/^Until this request/, /^For an hour/, /^Always/]);
+  const all = longer.getByRole("group", { name: "Everything with Product Hunt" });
+  await expect(all).toContainText("Every action of Product Hunt, even one that cannot be undone.");
+  await expect(all.getByRole("menuitem")).toHaveText([
+    /^Until this request ends/,
+    /^For an hour/,
+    /^Always.*except those it says destroy something/,
+  ]);
+  // None of it is past the edge of the window.
+  const box = (await longer.boundingBox())!;
+  expect(box.y + box.height).toBeLessThanOrEqual(page.viewportSize()!.height);
+});
+
+test("everything of a service is not allowed for good from an action that destroys something", async ({
+  page,
+}) => {
+  await ask(page, [...started, ofService(false), ["run.status", { status: "waiting_user" }]]);
+  await page.getByTestId("approval-card").getByRole("button", { name: "For longer" }).click();
+  const always = page.getByTestId("approval-longer").getByRole("menuitem", { name: /^Always/ });
+  await expect(always.first()).toBeEnabled();
+  await expect(always.last()).toBeDisabled();
+  await expect(always.last()).toContainText("the service says that this action destroys something");
+});
+
+/** Three changes at one service, each with a screen of its own (ADR-0165). */
+const withScreens: Event[] = [
+  ...started,
+  ...["Read a launch", "Change a launch", "Change a launch"].flatMap((name, i): Event[] => [
+    action(`s${i}`, "mcp_launches_change", `Product Hunt: ${name}`),
+    [
+      "step.updated",
+      { step_id: `s${i}`, status: "succeeded", subject: { kind: "mcp_screen", id: `screen-${i}` } },
+    ],
+  ]),
+  answer("The page is ready for January 6."),
+  succeeded,
+];
+
+test.describe("on a phone", () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+  test("the screens of a service are one folded line, those before it put away", async ({ page }) => {
+    await ask(page, withScreens);
+    const screens = page.getByTestId("server-screens");
+    const line = screens.getByRole("button", { name: /^Product Hunt: / });
+    await expect(line).toHaveCount(1);
+    await expect(line).toHaveAttribute("aria-expanded", "false");
+    await expect(line).toContainText("This service also shows its result in a screen of its own.");
+    await expect(screens.locator("iframe")).toHaveCount(0);
+    await screens.getByRole("button", { name: "Earlier screens (2)" }).click();
+    await expect(line).toHaveCount(3);
+    await line.last().click();
+    await expect(line.last()).toHaveAttribute("aria-expanded", "true");
+  });
+});
+
+test("on a wide screen, only the last screen of a service is open", async ({ page }) => {
+  await ask(page, withScreens);
+  const line = page.getByTestId("server-screens").getByRole("button", { name: /^Product Hunt: / });
+  await expect(line).toHaveCount(1);
+  await expect(line).toHaveAttribute("aria-expanded", "true");
+  // The page under the answer does not push its words out of sight.
+  await page.waitForTimeout(1200);
+  await expect(page.getByTestId("agent-reply")).toBeInViewport({ ratio: 1 });
+});

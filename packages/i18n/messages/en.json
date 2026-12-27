@@ -595,7 +595,8 @@
         "always": "Until you take it back.",
         "until": "Until {date}.",
         "takeBack": "Take back",
-        "takeBackOf": "Take back: {action}"
+        "takeBackOf": "Take back: {action}",
+        "service": "Everything with {service}"
       },
       "find": {
         "words": "Find an action",
@@ -1553,6 +1554,7 @@
       "required": "This field is required.",
       "too_long": "This is too long.",
       "too_short": "This is too short.",
+      "destroys": "The service says that this action destroys something: allow it by itself, not with everything else.",
       "invalid": "This value is not valid.",
       "unsupported": "This option is not supported.",
       "contains_email": "Don’t include your email in your password.",
@@ -1892,7 +1894,8 @@
       "riskInfo": {
         "low": "Harmless: it runs without asking you, unless you decided otherwise.",
         "sensitive": "It asks you first. You can also allow it for a while or for good.",
-        "critical": "It asks you every single time: it cannot be allowed for good."
+        "critical": "It asks you every single time: it cannot be allowed for good.",
+        "service": "It may change or delete something for good at the service you connected. It asks you first; you can also allow it for longer."
       },
       "titleSeveral": "Allow: {action}? (×{count})",
       "what": "What it wants to do",
@@ -1989,7 +1992,11 @@
         "always": "Always",
         "anyAddress": "Any address, whatever the site.",
         "sameAction": "Every time it wants to do this: {action}.",
-        "alwaysAbout": "You can take it back in My Bragnan, under Permissions."
+        "alwaysAbout": "You can take it back in My Bragnan, under Permissions.",
+        "everything": "Everything with {service}",
+        "everythingAbout": "Every action of {service}, even one that cannot be undone.",
+        "everythingAlways": "Every action of {service}, except those it says destroy something. You can take it back in My Bragnan, under Permissions.",
+        "everythingDestroys": "Not from here: the service says that this action destroys something. Allow it by itself, above."
       },
       "search": {
         "why": "No search service is set up here, so Bragnan guesses addresses and asks for each one. With a search service it would find pages by itself and ask much less.",
@@ -2035,6 +2042,8 @@
     },
     "screen": {
       "title": "Screen of {server}",
+      "about": "This service also shows its result in a screen of its own. Open it to use it here.",
+      "earlier": "{count, plural, one {Earlier screen (#)} other {Earlier screens (#)}}",
       "sites": "it may use {sites}",
       "gone": "A screen was here. It is gone with the server it came from.",
       "failed": "This screen could not be shown.",
@@ -8789,7 +8798,7 @@
     },
     "readOnlyInfo": "It only looks things up, so it runs without asking you.",
     "changesInfo": "It may change things in the other app, so it asks you first.",
-    "destructiveInfo": "It may delete or overwrite things, so it asks you every time.",
+    "destructiveInfo": "It may delete or overwrite things, so it asks you first. When it asks, you can allow it for longer.",
     "screen": "With a screen",
     "screenInfo": "Its result is shown in a page of this server, under the answer. That page is kept apart from Bragnan: it only gets this result.",
     "screenOnly": "For its screens",

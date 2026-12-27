@@ -47,3 +47,12 @@ describe("where the end of an answer is shown from", () => {
     expect(restOf(box, 800)).toBe(600);
   });
 });
+
+it("a page under the words does not take their place", () => {
+  const box = { scrollHeight: 1500, clientHeight: 300 };
+  // The words end at 700, where the page begins: its first lines show under them.
+  expect(restOf(box, null, 700)).toBe(488);
+  expect(restOf(box, null, 100)).toBe(0);
+  // What waits for a decision comes first.
+  expect(restOf(box, 900, 700)).toBe(892);
+});

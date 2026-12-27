@@ -88,6 +88,7 @@ pub fn tool_info(t: &Value) -> Option<ToolInfo> {
         read_only,
         // The protocol's default is "may be destructive" unless the tool only reads.
         destructive: !read_only && ann["destructiveHint"].as_bool().unwrap_or(true),
+        says_destructive: Some(!read_only && ann["destructiveHint"].as_bool() == Some(true)),
         screen: ui["resourceUri"]
             .as_str()
             // Its name before the extension was stable.

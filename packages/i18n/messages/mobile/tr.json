@@ -341,7 +341,10 @@
     "anyAddress": "Diğer seçenekler, site ne olursa olsun herhangi bir adresle ilgilidir.",
     "sameAction": "Diğer seçenekler, bunu yapmak istediği her seferle ilgilidir.",
     "oneByOne": "Tek tek",
-    "denyAll": "Bunları reddet"
+    "denyAll": "Bunları reddet",
+    "everything": "{service} ile ilgili her şey",
+    "everythingAbout": "{service} hizmetinin her eylemi, geri alınamayacak olanlar bile. “Her zaman” ifadesi, bir şeyi yok ettiğini söylediği eylemleri dışarıda bırakır.",
+    "everythingDestroys": "{service} hizmetinin her eylemi. “Her zaman” değil: hizmet, bunun bir şeyi yok ettiğini söylüyor. Yukarıda kendi başına izin verin."
   },
   "inbox": {
     "approvals": "Cevabınızı bekliyor",

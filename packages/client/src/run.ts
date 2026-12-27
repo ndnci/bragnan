@@ -2,7 +2,7 @@
  * What a request looks like while the assistant works on it, built from the run's events (the same
  * events the web app follows): the streamed answer, the actions taken and the approvals asked.
  */
-import type { Shown } from "./asked";
+import { type Shown, readService, type AskedService } from "./asked";
 import { blockedOf, type Blocked } from "./blocks";
 import { modelFailure, picturesUnseen, type ModelFailure, type PicturesUnseen } from "./modelTrouble";
 import { readAsks, type ServerAsks } from "./question";
@@ -47,6 +47,8 @@ export interface Approval {
   /** What to show, one thing after the other; empty when `summary` says everything. */
   shown: Shown[];
   canRemember: boolean;
+  /** The connected service it goes to: everything of it can be allowed for longer. */
+  service: AskedService | null;
   /** What a connected service asks, instead of an approval (ADR-0164). */
   question: ServerAsks | null;
   /** Why it asks although it may be allowed for good: what the request read could be steering it
@@ -285,6 +287,7 @@ export function applyEvent(v: RunView, event: string, data: string): RunView {
             summary: str(p.summary) ?? "",
             shown: Array.isArray(p.shown) ? (p.shown as Shown[]) : [],
             canRemember: p.can_remember === true,
+            service: readService(p.service),
             question: readAsks(p.question),
             reason: str(p.reason) ?? null,
             reasonDetail: str(p.reason_detail) ?? null,

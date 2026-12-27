@@ -595,7 +595,8 @@
         "always": "Totdat jij het intrekt.",
         "until": "Tot {date}.",
         "takeBack": "Intrekken",
-        "takeBackOf": "Intrekken: {action}"
+        "takeBackOf": "Intrekken: {action}",
+        "service": "Alles met {service}"
       },
       "find": {
         "words": "Zoek een actie",
@@ -1553,6 +1554,7 @@
       "required": "Dit veld is verplicht.",
       "too_long": "Dit is te lang.",
       "too_short": "Dit is te kort.",
+      "destroys": "De service zegt dat deze actie iets vernietigt: sta het op zichzelf toe, niet met al het andere.",
       "invalid": "Deze waarde is niet geldig.",
       "unsupported": "Deze optie wordt niet ondersteund.",
       "contains_email": "Gebruik je e-mailadres niet in je wachtwoord.",
@@ -1892,7 +1894,8 @@
       "riskInfo": {
         "low": "Onschadelijk: het wordt uitgevoerd zonder het je te vragen, tenzij je anders hebt besloten.",
         "sensitive": "Het vraagt jou eerst. Je kunt het ook voor een tijdje of voor altijd toestaan.",
-        "critical": "Het vraagt het elke keer: het kan niet voor altijd worden toegestaan."
+        "critical": "Het vraagt het elke keer: het kan niet voor altijd worden toegestaan.",
+        "service": "Het kan iets permanent wijzigen of verwijderen bij de service die je hebt verbonden. Het vraagt je eerst; je kunt het ook voor langere tijd toestaan."
       },
       "titleSeveral": "Toestaan: {action}? (×{count})",
       "what": "Wat het wil doen",
@@ -1989,7 +1992,11 @@
         "always": "Altijd",
         "anyAddress": "Elk adres, ongeacht de site.",
         "sameAction": "Elke keer dat het dit wil doen: {action}.",
-        "alwaysAbout": "Je kunt het intrekken in Mijn Bragnan, onder Machtigingen."
+        "alwaysAbout": "Je kunt het intrekken in Mijn Bragnan, onder Machtigingen.",
+        "everything": "Alles met {service}",
+        "everythingAbout": "Elke actie van {service}, zelfs een die niet ongedaan kan worden gemaakt.",
+        "everythingAlways": "Elke actie van {service}, behalve die waarvan het zegt dat het iets vernietigt. Je kunt het intrekken in Mijn Bragnan, onder Machtigingen.",
+        "everythingDestroys": "Niet vanaf hier: de service zegt dat deze actie iets vernietigt. Sta het apart toe, hierboven."
       },
       "search": {
         "why": "Er is hier geen zoekdienst ingesteld, dus Bragnan raadt adressen en vraagt voor elk adres. Met een zoekdienst zou het zelf pagina's vinden en veel minder vragen.",
@@ -2035,6 +2042,8 @@
     },
     "screen": {
       "title": "Scherm van {server}",
+      "about": "Deze service toont het resultaat ook op een eigen scherm. Open het om het hier te gebruiken.",
+      "earlier": "{count, plural, one {Eerder scherm (#)} other {Eerdere schermen (#)}}",
       "sites": "het kan {sites} gebruiken",
       "gone": "Er was een scherm. Het is verdwenen met de server waar het vandaan kwam.",
       "failed": "Dit scherm kon niet worden getoond.",
@@ -8789,7 +8798,7 @@
     },
     "readOnlyInfo": "Het zoekt alleen dingen op, dus het draait zonder het je te vragen.",
     "changesInfo": "Het kan dingen wijzigen in de andere app, dus het vraagt het je eerst.",
-    "destructiveInfo": "Het kan dingen verwijderen of overschrijven, dus het vraagt het je elke keer.",
+    "destructiveInfo": "Het kan dingen verwijderen of overschrijven, dus het vraagt je eerst. Wanneer het vraagt, kun je het voor langere tijd toestaan.",
     "screen": "Met een scherm",
     "screenInfo": "Het resultaat wordt weergegeven op een pagina van deze server, onder het antwoord. Die pagina staat los van Bragnan: deze krijgt alleen dit resultaat.",
     "screenOnly": "Voor zijn schermen",

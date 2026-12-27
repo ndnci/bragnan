@@ -595,7 +595,8 @@
         "always": "Helt til du trekker det tilbake.",
         "until": "Frem til {date}.",
         "takeBack": "Trekk tilbake",
-        "takeBackOf": "Trekk tilbake: {action}"
+        "takeBackOf": "Trekk tilbake: {action}",
+        "service": "Alt med {service}"
       },
       "find": {
         "words": "Finn en handling",
@@ -1553,6 +1554,7 @@
       "required": "Dette feltet er obligatorisk.",
       "too_long": "Dette er for langt.",
       "too_short": "Dette er for kort.",
+      "destroys": "Tjenesten sier at denne handlingen ødelegger noe: tillat den alene, ikke sammen med alt annet.",
       "invalid": "Denne verdien er ikke gyldig.",
       "unsupported": "Dette alternativet støttes ikke.",
       "contains_email": "Ikke inkluder e-posten din i passordet.",
@@ -1892,7 +1894,8 @@
       "riskInfo": {
         "low": "Ufarlig: den kjører uten å spørre deg, med mindre du har bestemt noe annet.",
         "sensitive": "Den spør deg først. Du kan også tillate det en stund eller for godt.",
-        "critical": "Den spør deg hver eneste gang: den kan ikke tillates for godt."
+        "critical": "Den spør deg hver eneste gang: den kan ikke tillates for godt.",
+        "service": "Den kan endre eller slette noe permanent i tjenesten du har koblet til. Den spør deg først; du kan også tillate det for lengre tid."
       },
       "titleSeveral": "Tillat: {action}? (×{count})",
       "what": "Hva den vil gjøre",
@@ -1989,7 +1992,11 @@
         "always": "Alltid",
         "anyAddress": "Enhver adresse, uansett nettsted.",
         "sameAction": "Hver gang den vil gjøre dette: {action}.",
-        "alwaysAbout": "Du kan trekke det tilbake i Min Bragnan, under Tillatelser."
+        "alwaysAbout": "Du kan trekke det tilbake i Min Bragnan, under Tillatelser.",
+        "everything": "Alt med {service}",
+        "everythingAbout": "Hver handling av {service}, også en som ikke kan angres.",
+        "everythingAlways": "Hver handling av {service}, bortsett fra de som den sier ødelegger noe. Du kan trekke det tilbake i Min Bragnan, under Tillatelser.",
+        "everythingDestroys": "Ikke herfra: tjenesten sier at denne handlingen ødelegger noe. Tillat den for seg selv, ovenfor."
       },
       "search": {
         "why": "Ingen søketjeneste er satt opp her, så Bragnan gjetter adresser og spør for hver enkelt. Med en søketjeneste ville den finne sider selv og spørre mye sjeldnere.",
@@ -2035,6 +2042,8 @@
     },
     "screen": {
       "title": "Skjerm fra {server}",
+      "about": "Denne tjenesten viser også resultatet i en egen skjerm. Åpne den for å bruke den her.",
+      "earlier": "{count, plural, one {Tidligere skjerm (#)} other {Tidligere skjermer (#)}}",
       "sites": "den kan bruke {sites}",
       "gone": "Det var en skjerm her. Den er borte sammen med serveren den kom fra.",
       "failed": "Denne skjermen kunne ikke vises.",
@@ -8789,7 +8798,7 @@
     },
     "readOnlyInfo": "Det slår bare opp ting, så det kjører uten å spørre deg.",
     "changesInfo": "Det kan endre ting i den andre appen, så det spør deg først.",
-    "destructiveInfo": "Det kan slette eller overskrive ting, så det spør deg hver gang.",
+    "destructiveInfo": "Den kan slette eller overskrive ting, så den spør deg først. Når den spør, kan du tillate det for lengre tid.",
     "screen": "Med en skjerm",
     "screenInfo": "Resultatet vises på en side på denne serveren, under svaret. Denne siden holdes adskilt fra Bragnan: den får bare dette resultatet.",
     "screenOnly": "For skjermene sine",

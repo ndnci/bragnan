@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@mantine/core";
+import { screensOf } from "@bragnan/client/screens";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { withoutChoices, type RunStep, type RunStopped, type RunView } from "@/lib/runStream";
@@ -10,7 +11,7 @@ import { ScriptReview } from "../panels/automations/Script";
 import { Created } from "../run/Created";
 import { PicturesNote } from "../run/ModelTrouble";
 import { ProposalReview } from "../run/Proposal";
-import { ServerScreen } from "../run/ServerScreen";
+import { ServerScreens } from "../run/ServerScreen";
 import { SiteRefused } from "../run/SiteRefused";
 import { Markdown } from "../Markdown";
 import { AnswerValues } from "./context";
@@ -56,9 +57,7 @@ function madeBy(steps: readonly RunStep[]) {
     ),
   ].filter(Boolean);
   // The screens of connected servers, in the order of their calls (ADR-0165).
-  const screens = steps.flatMap((s) =>
-    s.status === "succeeded" && s.subject?.kind === "mcp_screen" ? [s.subject.id] : [],
-  );
+  const screens = screensOf(steps);
   // Sites that refused the server's address, one card each, three at most (ADR-0137).
   const refusedSites = [
     ...new Set(
@@ -123,9 +122,7 @@ export function AnswerBody({
         </div>
       )}
       <Created media={view.created} />
-      {screens.map((id) => (
-        <ServerScreen key={id} id={id} />
-      ))}
+      <ServerScreens screens={screens} />
       {/* A program the assistant wrote waits for the person's approval, under the reply that
           presents it (ADR-0066). */}
       {scripts.map((id) => (

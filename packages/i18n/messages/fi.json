@@ -595,7 +595,8 @@
         "always": "Kunnes perut sen.",
         "until": "{date} asti.",
         "takeBack": "Peru",
-        "takeBackOf": "Peru: {action}"
+        "takeBackOf": "Peru: {action}",
+        "service": "Kaikki {service}:n kanssa"
       },
       "find": {
         "words": "Etsi toimintoa",
@@ -1553,6 +1554,7 @@
       "required": "Tämä kenttä on pakollinen.",
       "too_long": "Tämä on liian pitkä.",
       "too_short": "Tämä on liian lyhyt.",
+      "destroys": "Palvelu sanoo, että tämä toiminto tuhoaa jotain: salli se yksinään, ei kaiken muun kanssa.",
       "invalid": "Tämä arvo ei ole kelvollinen.",
       "unsupported": "Tämä vaihtoehto ei ole tuettu.",
       "contains_email": "Älä sisällytä sähköpostiosoitettasi salasanaan.",
@@ -1892,7 +1894,8 @@
       "riskInfo": {
         "low": "Vaaraton: se toimii ilman kysymistä, ellei toisin ole päätetty.",
         "sensitive": "Se kysyy sinulta ensin. Voit myös sallia sen hetkeksi tai pysyvästi.",
-        "critical": "Se kysyy aina lupaasi: sitä ei voi sallia pysyvästi."
+        "critical": "Se kysyy aina lupaasi: sitä ei voi sallia pysyvästi.",
+        "service": "Se voi muuttaa tai poistaa jotain pysyvästi siinä palvelussa, johon olet yhdistänyt. Se kysyy sinulta ensin; voit myös sallia sen pidemmäksi aikaa."
       },
       "titleSeveral": "Salli: {action}? (×{count})",
       "what": "Mitä se haluaa tehdä",
@@ -1989,7 +1992,11 @@
         "always": "Aina",
         "anyAddress": "Mikä tahansa osoite, sivustosta riippumatta.",
         "sameAction": "Aina kun se haluaa tehdä tämän: {action}.",
-        "alwaysAbout": "Voit perua sen kohdassa Oma Bragnan, kohdassa Käyttöoikeudet."
+        "alwaysAbout": "Voit perua sen kohdassa Oma Bragnan, kohdassa Käyttöoikeudet.",
+        "everything": "Kaikki {service}:n kanssa",
+        "everythingAbout": "Jokainen {service}:n toiminto, jopa sellainen, jota ei voi peruuttaa.",
+        "everythingAlways": "Jokainen {service}:n toiminto, paitsi ne, joiden se sanoo tuhoavan jotain. Voit perua sen kohdassa Oma Bragnan, kohdassa Käyttöoikeudet.",
+        "everythingDestroys": "Ei täältä: palvelu sanoo, että tämä toiminto tuhoaa jotain. Salli se erikseen ylhäältä."
       },
       "search": {
         "why": "Täällä ei ole määritetty hakupalvelua, joten Bragnan arvaa osoitteita ja kysyy jokaista. Hakupalvelun avulla se löytäisi sivut itse ja kysyisi paljon vähemmän.",
@@ -2035,6 +2042,8 @@
     },
     "screen": {
       "title": "{server}:n näyttö",
+      "about": "Tämä palvelu näyttää tuloksensa myös omalla näytöllään. Avaa se käyttääksesi sitä täällä.",
+      "earlier": "{count, plural, one {Aikaisempi näyttö (#)} other {Aikaisemmat näytöt (#)}}",
       "sites": "se voi käyttää {sites}",
       "gone": "Täällä oli näyttö. Se on poissa sen palvelimen mukana, josta se tuli.",
       "failed": "Tätä näyttöä ei voitu näyttää.",
@@ -8789,7 +8798,7 @@
     },
     "readOnlyInfo": "Se vain tarkastelee tietoja, joten se toimii kysymättä sinulta.",
     "changesInfo": "Se saattaa muuttaa asioita toisessa sovelluksessa, joten se kysyy sinulta ensin.",
-    "destructiveInfo": "Se saattaa poistaa tai korvata tietoja, joten se kysyy sinulta joka kerta.",
+    "destructiveInfo": "Se voi poistaa tai korvata asioita, joten se kysyy sinulta ensin. Kun se kysyy, voit sallia sen pidemmäksi aikaa.",
     "screen": "Näytöllä",
     "screenInfo": "Sen tulos näytetään tämän palvelimen sivulla, vastauksen alla. Sivu pidetään erillään Bragnanista: se saa vain tämän tuloksen.",
     "screenOnly": "Vain sen näytöille",
