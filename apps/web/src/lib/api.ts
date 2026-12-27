@@ -315,6 +315,8 @@ export function useStartRun() {
       private?: Private;
       /** The first conversation: the assistant gets to know the person. */
       introduction?: boolean;
+      /** The request whose message this one asks again in other words (ADR-0199). */
+      edits?: string;
       // The agent may show where things are, over these screens (`show_in_app`).
     }) => unwrap(api.POST("/api/v1/runs", { body: { ...body, shows_guides: true } })),
   });
@@ -4341,6 +4343,36 @@ export function useAppPage(app_id: string) {
   });
 }
 
+export type PublicApp = Schemas["PublicApp"];
+const publicAppsKey = ["public-apps"] as const;
+
+/** The pages of the person on the web (ADR-0202). */
+export function usePublicApps(enabled: boolean) {
+  return useQuery({
+    queryKey: publicAppsKey,
+    enabled,
+    queryFn: () => unwrap(api.GET("/api/v1/me/public-apps")),
+  });
+}
+
+export function usePutPublicApp(app_id: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: Schemas["PutPublicApp"]) =>
+      unwrap(api.PUT("/api/v1/apps/{app_id}/public", { params: { path: { app_id } }, body })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: publicAppsKey }),
+  });
+}
+
+export function useRemovePublicApp() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (app_id: string) =>
+      unwrap(api.DELETE("/api/v1/apps/{app_id}/public", { params: { path: { app_id } } })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: publicAppsKey }),
+  });
+}
+
 export function useChooseAppConnection(app_id: string) {
   const qc = useQueryClient();
   return useAppsMutation(async (b: { name: string; connection_id: string | null }) => {
@@ -6184,10 +6216,13 @@ export async function transcribeAudio(audio: Blob, language?: string): Promise<s
 }
 
 /** Speech for a piece of text with the caller's voice settings. */
-export async function speakText(text: string, language?: string, signal?: AbortSignal): Promise<Blob> {
+export async function speakText(
+  text: string,
+  { language, onlyLanguage, signal }: { language?: string; onlyLanguage?: boolean; signal?: AbortSignal },
+): Promise<Blob> {
   return (await unwrap(
     api.POST("/api/v1/voice/speak", {
-      body: { text, language: language ?? null },
+      body: { text, language: language ?? null, only_language: onlyLanguage ?? false },
       parseAs: "blob",
       signal,
     }),

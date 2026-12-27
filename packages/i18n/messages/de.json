@@ -1822,7 +1822,9 @@
       "too_many_rows": "Dieses Blatt hat mehr Zeilen, als eine Tabelle aufnehmen kann ({$tableRows}).",
       "feature_off": "Dies ist hier ausgeschaltet. Ein Administrator kann es in Administration, Funktionen einschalten.",
       "someone_else": "Diese Aufgabe gehört jemand anderem.",
-      "asks_too_much": "Dieser Dienst verlangt etwas, das Bragnan nicht gibt."
+      "asks_too_much": "Dieser Dienst verlangt etwas, das Bragnan nicht gibt.",
+      "no_voice_speaks": "Keine Stimme dieses Servers spricht diese Sprache: Zeige stattdessen den Text an.",
+      "same_language": "Wähle zwei verschiedene Sprachen."
     },
     "payload_too_large": "Das ist größer als erlaubt.",
     "demo": "In der Demo nicht dabei: auf deinem eigenen Bragnan funktioniert es."
@@ -6093,6 +6095,17 @@
     "when": "Geteilt am {created}. Der Link funktioniert bis {expires}.",
     "note": "Dies ist eine Kopie einer Antwort, die von einem KI-Assistenten geschrieben wurde. Überprüfe, was wichtig ist, bevor du dich darauf verlässt."
   },
+  "publicApp": {
+    "title": "Eine Seite mit Bragnan erstellt",
+    "gone": "Unter dieser Adresse gibt es nichts: Die Seite wurde aus dem Netz genommen oder die Adresse ist unvollständig.",
+    "lockedTitle": "Diese Seite ist passwortgeschützt",
+    "lockedIntro": "Die Person, die dir die Adresse gegeben hat, kann dir das Passwort geben.",
+    "password": "Passwort",
+    "open": "Seite öffnen",
+    "read": "Werte gelesen am {at}.",
+    "updated": "Seite vom {at}.",
+    "note": "Sie wurde von einer Person ins Netz gestellt, die Bragnan verwendet. Gib niemals dein eigenes Passwort darin ein."
+  },
   "sso": {
     "title": "Anmelden mit {name}",
     "intro": "Verknüpfe dein {name}-Konto, um dich ohne Passwort anzumelden. Passwort und Zwei-Schritt-Anmeldung funktionieren weiter.",
@@ -6966,6 +6979,36 @@
         "waiting": "„{connection}“ wartet auf deine Zustimmung.",
         "read_only": "„{connection}“ darf gelesen, aber nicht geändert werden: Die Schaltflächen dieser App können nichts senden."
       }
+    },
+    "public": {
+      "put": "Ins Netz stellen",
+      "there": "Im Netz",
+      "title": "{name} im Netz",
+      "intro": "Die Seite der App erhält eine Adresse. Jeder, der sie hat, öffnet die Seite ohne Konto.",
+      "copy": "Besucher sehen die Seite so, wie sie heute ist. Wenn du die App änderst, entscheidest du, wann sie die neue sehen.",
+      "sends": "ihre Schaltflächen, die etwas senden, sind für Besucher deaktiviert.",
+      "stop": "Du kannst die Seite jederzeit aus dem Netz nehmen, hier oder in Mein Bragnan, Geräte.",
+      "address": "Adresse der Seite",
+      "qr": "QR-Code der Adresse",
+      "facts": "Seit {since} im Netz · {opened, plural, one {# Mal} other {# Mal}} geöffnet",
+      "see": "Als Besucher ansehen",
+      "outdated": "Besucher sehen eine ältere Version",
+      "outdatedBody": "Du hast die App seitdem geändert. Die Seite der App im Netz ist noch die vom {day}.",
+      "live": "Anzeigen, was von deinen Diensten gelesen wird",
+      "liveHint": "Besucher sehen die Werte, die die Seite über deine Verbindungen liest, die höchstens alle paar Minuten erneut gelesen werden. Ausgeschaltet werden sie weggelassen.",
+      "locked": "Nach einem Passwort fragen",
+      "lockedHint": "Gib es deinen Besuchern zusammen mit der Adresse.",
+      "password": "Passwort",
+      "passwordHint": "Mindestens 6 Zeichen. Verwende keines deiner eigenen.",
+      "newPassword": "Neues Passwort",
+      "newPasswordHint": "Leer lassen, um das bestehende zu behalten.",
+      "same": "Es hat sich nichts geändert.",
+      "needsPassword": "Schreib zuerst ein Passwort.",
+      "update": "Neue Version anzeigen",
+      "remove": "Aus dem Netz nehmen",
+      "mine": "Meine Apps im Netz",
+      "mineIntro": "Jeder, der die Adresse einer dieser Seiten hat, kann sie öffnen. Nimm diejenigen heraus, die du nicht mehr benötigst.",
+      "withPassword": "mit einem Passwort"
     }
   },
   "skills": {
@@ -12743,6 +12786,12 @@
         "value_on": "Ein: Ein solcher Link hat einen „Hier abspielen“-Button",
         "value_off": "Aus: Ein solcher Link bleibt ein Link"
       },
+      "feature_public_apps": {
+        "name": "Eine App ins Netz stellen",
+        "about": "Eine aus einer Antwort erstellte App erhält eine Adresse, die jeder ohne Konto öffnen kann, hinter einem Passwort, wenn der Besitzer dies wünscht. Besucher sehen eine Kopie der Seite: Nichts, was sie tun, sendet etwas. Was die Seite von den eigenen Diensten des Besitzers liest, wird nur angezeigt, wenn dieser es erlaubt. Es wird eine Rolle benötigt, die das Teilen per Link erlaubt.",
+        "value_on": "Ein: Personen, deren Rolle es erlaubt, können ihre Apps ins Netz stellen",
+        "value_off": "Aus: Keine App wird ins Netz gestellt, und bereits vergebene Adressen öffnen nichts"
+      },
       "feature_read_scans": {
         "name": "Scans und Fotos lesen",
         "about": "Eingescannte Seiten und Fotos von Text enthalten keinen Text in der Datei: Ein Modell, das Bilder sieht, notiert Seite für Seite, was darauf steht. Es ist ein Modell, das jede Person bereits hat, auf diesem Server oder bei einem Anbieter, und es zählt zu ihren Ausgabenlimits.",
@@ -12767,11 +12816,29 @@
         "value_on": "Ein: Personen können ihre Adressbücher verbinden",
         "value_off": "Aus: Es wird kein Adressbuch gelesen und dem Assistenten zur Verfügung gestellt"
       },
+      "feature_edit_messages": {
+        "name": "Nachricht ändern",
+        "about": "Personen ändern eine von ihnen gesendete Nachricht, und Bragnan antwortet erneut von dort aus. Die erste Version der Unterhaltung bleibt erhalten, und Pfeile unter der Nachricht zeigen von einer zur anderen. Wenn deaktiviert, kann keine Nachricht mehr geändert werden; die bereits vorhandenen Versionen können weiterhin gelesen werden.",
+        "value_on": "Ein: Personen ändern die von ihnen gesendeten Nachrichten",
+        "value_off": "Aus: Eine Nachricht bleibt so, wie sie gesendet wurde"
+      },
+      "feature_compare_models": {
+        "name": "Modelle vergleichen",
+        "about": "Ausgehend von einer gesendeten Nachricht fragen Personen bis zu {$comparedModels} andere Modelle dasselbe, können darunter wählen und die Antworten mit Kosten und Zeit nebeneinander sehen. Diese Antworten lesen und suchen nur. Die Unterhaltung wird mit der ausgewählten Antwort fortgesetzt. Jede Antwort wird wie eine Nachricht bezahlt.",
+        "value_on": "Ein: Personen vergleichen die Modelle, die sie wählen können",
+        "value_off": "Aus: Ein Modell antwortet auf eine Nachricht"
+      },
       "feature_office_files": {
         "name": "Word-, Excel- und PowerPoint-Dateien",
         "about": "Bragnan schreibt Word-Dokumente, Excel-Arbeitsmappen und PowerPoint-Präsentationen in den Dateien der Person, die danach fragt, auf diesem Server und ohne die Sandbox. Ausgeschaltet bleiben die bereits geschriebenen Dateien erhalten und werden weiterhin in den Dateien angezeigt.",
         "value_on": "Ein: Personen können danach fragen",
         "value_off": "Aus: Bragnan schreibt nur Textdateien"
+      },
+      "feature_interpreter": {
+        "name": "Dolmetscher",
+        "about": "Zwei Personen, die zwei Sprachen sprechen, unterhalten sich mit einem Computer oder einem Telefon: Jede spricht auf ihrer Seite, und Bragnan schreibt es und spricht es laut in der Sprache der anderen Person aus. Diese Unterhaltungen sind privat: Nichts davon wird erinnert. Das Gesagte zählt wie Nachrichten.",
+        "value_on": "Ein: Personen öffnen den Dolmetscher neben dem Nachrichtenfeld",
+        "value_off": "Aus: Niemand sieht ihn"
       },
       "feature_recordings": {
         "name": "Notizen von Aufnahmen",
@@ -14029,10 +14096,77 @@
       "open": "Auf GitHub unterstützen"
     }
   },
+  "interpreter": {
+    "title": "Dolmetscher",
+    "hint": "Zwei Personen, zwei Sprachen: Jede spricht, die andere hört es in ihrer eigenen Sprache.",
+    "about": "Jede Person drückt das Mikrofon ihrer Seite und spricht. Bragnan sagt es in der Sprache der anderen Person.",
+    "private": "Diese Unterhaltung ist privat: Bragnan weiß nichts über dich hier und erinnert sich an nichts davon. Es wird wie andere private Anfragen gelöscht.",
+    "mine": "Deine Seite",
+    "theirs": "Seite der anderen Person",
+    "language": "Sprache",
+    "speak": "Sprich in {language}",
+    "type": "Tippe in {language}",
+    "write": "Was in {language} gesagt werden soll",
+    "say": "Sag es",
+    "read": "Lies es noch einmal laut vor",
+    "stopReading": "Hör auf vorzulesen",
+    "working": "Dolmetsche…",
+    "wait": "Warte, bis das gerade Gesagte gedolmetscht wurde.",
+    "empty": "Was gesagt wird, wird hier geschrieben.",
+    "aloud": "Laut vorlesen",
+    "aloudHint": "Aus: Die andere Person liest es auf dem Bildschirm.",
+    "turns": "Abwechseln, ohne etwas zu berühren",
+    "turnsHint": "Sobald es laut vorgelesen wurde, wird der anderen Person zugehört.",
+    "across": "Von Angesicht zu Angesicht",
+    "acrossHint": "Die Seite der anderen Person ist umgedreht, für ein Telefon, das zwischen euch liegt.",
+    "again": "Neu starten",
+    "failed": "Dies konnte nicht gedolmetscht werden",
+    "retry": "Erneut versuchen",
+    "stopped": "Gestoppt.",
+    "noVoice": "Keine Stimme spricht {language} hier: Zeige stattdessen den Bildschirm an.",
+    "off": "Ein Administrator hat den Dolmetscher ausgeschaltet.",
+    "ways": "So funktioniert es",
+    "listening": "Warte, bis das Gesagte beendet ist."
+  },
   "message": {
     "options": "Optionen für diese Nachricht",
     "whole": "Die gesamte Nachricht anzeigen",
     "yours": "Deine Anfrage",
+    "edit": "Bearbeiten",
+    "editing": "Du änderst eine Nachricht",
+    "editLeave": "Unverändert lassen",
+    "editAbout": "Ich antworte erneut ab hier. Was danach kam, bleibt in der anderen Version der Unterhaltung, und was ich bereits getan habe, wird nicht rückgängig gemacht.",
+    "editWorking": "Stopp es vor dem Ändern.",
+    "send": "Senden",
+    "notYours": "Nur eine von dir verfasste Nachricht kann geändert werden, sobald die Antwort darauf abgeschlossen ist.",
+    "versions": "Versionen dieser Nachricht",
+    "version": "{at} von {count}",
+    "previousVersion": "Vorherige Version dieser Nachricht",
+    "nextVersion": "Nächste Version dieser Nachricht",
+    "compare": {
+      "menu": "Modelle vergleichen",
+      "title": "Antworten mehrerer Modelle",
+      "about": "Andere Modelle beantworten dieselbe Nachricht, neben dieser Antwort. Sie lesen und suchen und tun nichts weiter: Es wird nichts geschrieben, gesendet oder gespeichert. Jede Antwort wird wie eine Nachricht bezahlt.",
+      "models": "Zu befragende Modelle",
+      "pick": "Bis zu {$comparedModels} Modelle gleichzeitig",
+      "ask": "Befragen",
+      "working": "Stoppe es, bevor du seine Antwort vergleichst.",
+      "waiting": "Warte auf die Antworten, die gerade geschrieben werden.",
+      "notRead": "Die Antworten konnten nicht gelesen werden. Schließe dieses Fenster und öffne es erneut.",
+      "usual": "Dein übliches Modell",
+      "here": "In der Unterhaltung",
+      "writing": "Antwortet…",
+      "failed": "Dieses Modell hat nicht geantwortet.",
+      "stopped": "Gestoppt, bevor es antwortete.",
+      "keep": "Mit dieser Antwort fortfahren",
+      "notYet": "Diese Antwort ist noch nicht abgeschlossen.",
+      "nothingToKeep": "Es gibt keine Antwort, mit der fortgefahren werden kann.",
+      "cost": "Kosten",
+      "tokens": "Token",
+      "time": "Zeit",
+      "started": "{count, plural, one {# Modell antwortet} other {# Modelle antworten}} ebenfalls auf diese Nachricht. Wechsle mit den Pfeilen unter deiner Nachricht zwischen den Antworten.",
+      "hereInfo": "Die Unterhaltung geht von dieser Antwort weiter."
+    },
     "delete": "Löschen",
     "sure": "Diese Anfrage löschen?",
     "about": "Deine Nachricht, ihre Antwort und ihre Schritte werden endgültig gelöscht. Was sie erstellt hat, wie Dateien oder Aufgaben, und das, woran ich mich von ihr erinnere, bleibt erhalten.",
@@ -14284,6 +14418,11 @@
       "title": "Diese Geräte und Token schließen?",
       "what": "Sie öffnen dein Konto nicht mehr. Ein Programm, das noch einen der Token verwendet, funktioniert nicht mehr, und eines deiner Geräte muss sich erneut anmelden.",
       "do": "Alle schließen"
+    },
+    "publicApp": {
+      "title": "„{name}“ aus dem Web entfernen?",
+      "what": "Die Adresse funktioniert für niemanden mehr. Wenn du die App erneut ins Web stellst, erhält sie eine andere Adresse.",
+      "do": "Aus dem Web entfernen"
     }
   },
   "brief": {

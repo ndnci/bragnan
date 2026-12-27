@@ -1822,7 +1822,9 @@
       "too_many_rows": "Bu sayfa, bir tablonun tutabileceğinden daha fazla satıra sahip ({$tableRows}).",
       "feature_off": "Bu özellik burada kapalı. Bir yönetici, Yönetim, Özellikler bölümünden açabilir.",
       "someone_else": "Bu görev başka birine ait.",
-      "asks_too_much": "Bu hizmet, Bragnan'ın vermediği bir şey istiyor."
+      "asks_too_much": "Bu hizmet, Bragnan'ın vermediği bir şey istiyor.",
+      "no_voice_speaks": "Bu sunucunun hiçbir sesi bu dili konuşmuyor: bunun yerine metni göster.",
+      "same_language": "İki farklı dil seçin."
     },
     "payload_too_large": "Bu, izin verilenden daha büyük.",
     "demo": "Demo'nun parçası değil: kendi Bragnan'ınızda bu çalışır."
@@ -6093,6 +6095,17 @@
     "when": "{created} tarihinde paylaşıldı. Bağlantı {expires} tarihine kadar çalışır.",
     "note": "Bu, bir yapay zeka asistanı tarafından yazılan bir cevabın kopyasıdır. Güvenmeden önce önemli olanı kontrol edin."
   },
+  "publicApp": {
+    "title": "Bragnan ile yapılmış bir sayfa",
+    "gone": "Bu adreste hiçbir şey yok: sayfa web'den kaldırıldı veya adres eksik.",
+    "lockedTitle": "Bu sayfanın bir parolası var",
+    "lockedIntro": "Size adresi veren kişi parolayı size verebilir.",
+    "password": "Parola",
+    "open": "Sayfayı aç",
+    "read": "{at} tarihinde okunan değerler.",
+    "updated": "{at} tarihli sayfa.",
+    "note": "Bragnan kullanan bir kişi tarafından web'e konuldu. İçine asla kendi şifrenizi yazmayın."
+  },
   "sso": {
     "title": "{name} ile giriş yap",
     "intro": "{name} hesabınızı bağlayarak parolanız olmadan giriş yapın. Parolanız ve iki aşamalı giriş çalışmaya devam eder.",
@@ -6966,6 +6979,36 @@
         "waiting": "“{connection}” onayınızı bekliyor.",
         "read_only": "“{connection}” okunabilir, değiştirilemez: bu uygulamanın düğmeleri hiçbir şey gönderemez."
       }
+    },
+    "public": {
+      "put": "Web'e koy",
+      "there": "Web'de",
+      "title": "Web'de {name}",
+      "intro": "Uygulamanın sayfası bir adres alır. Adrese sahip olan herkes, hesap olmadan sayfayı açar.",
+      "copy": "Ziyaretçiler sayfayı bugünkü haliyle görür. Uygulamayı değiştirdiğinizde, yenisini ne zaman göreceklerini siz seçersiniz.",
+      "sends": "Bir şey gönderen düğmeleri ziyaretçiler için kapalıdır.",
+      "stop": "İstediğiniz zaman buradan veya Bragnan'ım, Cihazlar bölümünden web'den kaldırabilirsiniz.",
+      "address": "Sayfanın adresi",
+      "qr": "Adresin QR kodu",
+      "facts": "Web'de {since} tarihinden beri · {opened, plural, one {# kez} other {# kez}} açıldı",
+      "see": "Ziyaretçi olarak gör",
+      "outdated": "Ziyaretçiler eski bir sürümü görüyor",
+      "outdatedBody": "O zamandan beri uygulamayı değiştirdiniz. Web'deki sayfası hala {day} tarihli olan.",
+      "live": "Hizmetlerinizden okuduklarını göster",
+      "liveHint": "Ziyaretçiler, sayfanın bağlantılarınız aracılığıyla okuduğu değerleri görür, en fazla birkaç dakikada bir yeniden okunur. Kapalıyken, bunlar dahil edilmez.",
+      "locked": "Parola iste",
+      "lockedHint": "Adresle birlikte ziyaretçilerinize verin.",
+      "password": "Parola",
+      "passwordHint": "En az 6 karakter. Kendi parolanızı kullanmayın.",
+      "newPassword": "Yeni parola",
+      "newPasswordHint": "Mevcut parolayı korumak için boş bırakın.",
+      "same": "Hiçbir şey değişmedi.",
+      "needsPassword": "Önce bir parola yazın.",
+      "update": "Yeni sürümü göster",
+      "remove": "Web'den kaldır",
+      "mine": "Web'deki uygulamalarım",
+      "mineIntro": "Bu sayfalardan birinin adresine sahip olan herkes onu açabilir. Artık ihtiyacınız olmayanları kaldırın.",
+      "withPassword": "parola ile"
     }
   },
   "skills": {
@@ -12743,6 +12786,12 @@
         "value_on": "Açık: böyle bir bağlantının “Burada oynat” düğmesi vardır.",
         "value_off": "Kapalı: böyle bir bağlantı bağlantı olarak kalır."
       },
+      "feature_public_apps": {
+        "name": "Bir uygulamayı web'e koyma",
+        "about": "Bir yanıttan yapılan bir uygulama, herkesin hesap olmadan açabileceği bir adres alır, sahibi isterse bir parola arkasında. Ziyaretçiler sayfasının bir kopyasını görür: yaptıkları hiçbir şey bir şey göndermez. Sayfanın sahibinin kendi hizmetlerinden okudukları, yalnızca sahibi izin verirse gösterilir. Bağlantıyla paylaşmaya izin veren bir rol gerektirir.",
+        "value_on": "Açık: rolü izin veren kişiler uygulamalarını web'e koyabilir",
+        "value_off": "Kapalı: hiçbir uygulama web'e konulmaz ve verilen adresler hiçbir şey açmaz"
+      },
       "feature_read_scans": {
         "name": "Tarama ve fotoğrafları okuma",
         "about": "Taranmış sayfalar ve metin fotoğraflarının dosyada metni yoktur: resimleri gören bir model, sayfa sayfa ne söylediklerini yazar. Bu, her kişinin zaten sahip olduğu, bu sunucuda veya bir sağlayıcıda bulunan bir modeldir ve harcama limitlerine dahildir.",
@@ -12767,11 +12816,29 @@
         "value_on": "Açık: kişiler adres defterlerini bağlayabilir",
         "value_off": "Kapalı: hiçbir adres defteri okunmaz veya asistana verilmez"
       },
+      "feature_edit_messages": {
+        "name": "Mesajı değiştirme",
+        "about": "İnsanlar gönderdikleri bir mesajı değiştirir ve Bragnan oradan tekrar cevap verir. Konuşmanın ilk versiyonu kalır ve mesajın altındaki oklar birinden diğerine gider. Kapalıyken, hiçbir mesaj artık değiştirilemez; zaten var olan versiyonlar hâlâ okunabilir.",
+        "value_on": "Açık: insanlar gönderdikleri mesajları değiştirir",
+        "value_off": "Kapalı: bir mesaj gönderildiği gibi kalır"
+      },
+      "feature_compare_models": {
+        "name": "Modelleri karşılaştırma",
+        "about": "Gönderdikleri bir mesajdan, insanlar aynı şeyi seçebilecekleri diğer modellerden {$comparedModels} kadar modele sorar ve yanıtları maliyetleri ve süreleriyle birlikte yan yana görür. Bu yanıtlar yalnızca okur ve arar. Sohbet, tuttukları yanıttan devam eder. Her yanıt bir mesaj gibi ücretlendirilir.",
+        "value_on": "Açık: insanlar seçebilecekleri modelleri karşılaştırır",
+        "value_off": "Kapalı: bir model bir mesajı yanıtlar"
+      },
       "feature_office_files": {
         "name": "Word, Excel ve PowerPoint dosyaları",
         "about": "Bragnan, soran kişinin Dosyalarına, bu sunucuda ve korumalı alan olmadan Word belgeleri, Excel çalışma kitapları ve PowerPoint sunumları yazar. Kapalıyken, daha önce yazılmış olanlar kalır ve Dosyalar'da gösterilmeye devam eder.",
         "value_on": "Açık: kişiler bunları isteyebilir",
         "value_off": "Kapalı: Bragnan yalnızca metin dosyaları yazar"
+      },
+      "feature_interpreter": {
+        "name": "Tercüman",
+        "about": "İki farklı dil konuşan iki kişi, tek bir bilgisayar veya telefonla konuşur: her biri kendi tarafında konuşur, Bragnan bunu yazar ve diğerinin dilinde sesli olarak söyler. Bu konuşmalar özeldir: hiçbir şey hatırlanmaz. Söylenenler mesaj gibi sayılır.",
+        "value_on": "Açık: kişiler mesaj alanının yanında tercümanı açar",
+        "value_off": "Kapalı: kimse görmez"
       },
       "feature_recordings": {
         "name": "Kayıt notları",
@@ -14029,10 +14096,77 @@
       "open": "GitHub'da destekle"
     }
   },
+  "interpreter": {
+    "title": "Tercüman",
+    "hint": "İki kişi, iki dil: her biri konuşur, diğeri kendi dilinde duyar.",
+    "about": "Her kişi kendi tarafındaki mikrofona basar ve konuşur. Bragnan bunu diğerinin dilinde söyler.",
+    "private": "Bu konuşma özeldir: Bragnan burada sizin hakkınızda hiçbir şey bilmez ve hiçbir şey hatırlamaz. Diğer özel istekler gibi silinir.",
+    "mine": "Sizin tarafınız",
+    "theirs": "Diğer kişinin tarafı",
+    "language": "Dil",
+    "speak": "{language} dilinde konuş",
+    "type": "{language} dilinde yaz",
+    "write": "{language} dilinde ne söylenecek",
+    "say": "Söyle",
+    "read": "Tekrar sesli oku",
+    "stopReading": "Sesli okumayı durdur",
+    "working": "Tercüme ediliyor…",
+    "wait": "Az önce söylenenin tercüme edilmesini bekleyin.",
+    "empty": "Söylenenler buraya yazılacak.",
+    "aloud": "Sesli oku",
+    "aloudHint": "Kapalıyken, diğer kişi ekrandan okur.",
+    "turns": "Hiçbir şeye dokunmadan sırayla konuş",
+    "turnsHint": "Bir kez sesli okunduğunda, diğer kişi dinlenir.",
+    "across": "Yüz yüze",
+    "acrossHint": "Diğer kişinin tarafı ters çevrilir, arada duran bir telefon için.",
+    "again": "Baştan başla",
+    "failed": "Bu tercüme edilemedi",
+    "retry": "Tekrar dene",
+    "stopped": "Durduruldu.",
+    "noVoice": "Burada {language} dilini konuşan bir ses yok: bunun yerine ekranı göster.",
+    "off": "Bir yönetici tercümanı kapattı.",
+    "ways": "Nasıl çalışır",
+    "listening": "Söylenen şeyin bitmesini bekleyin."
+  },
   "message": {
     "options": "Bu mesaj için seçenekler",
     "whole": "Mesajın tamamını gör",
     "yours": "Talebiniz",
+    "edit": "Düzenle",
+    "editing": "Bir mesajı değiştiriyorsunuz",
+    "editLeave": "Olduğu gibi bırak",
+    "editAbout": "Buradan tekrar cevap veriyorum. Devamı konuşmanın diğer versiyonunda kalır ve zaten yaptıklarım geri alınmaz.",
+    "editWorking": "Değiştirmeden önce durdurun.",
+    "send": "Gönder",
+    "notYours": "Yalnızca yazdığınız ve cevabı bitmiş bir mesaj değiştirilebilir.",
+    "versions": "Bu mesajın versiyonları",
+    "version": "{at} / {count}",
+    "previousVersion": "Bu mesajın önceki versiyonu",
+    "nextVersion": "Bu mesajın sonraki versiyonu",
+    "compare": {
+      "menu": "Modelleri karşılaştır",
+      "title": "Birkaç modelin yanıtları",
+      "about": "Diğer modeller aynı mesajı bu yanıtın yanında yanıtlar. Okur ve ararlar, başka bir şey yapmazlar: hiçbir şey yazılmaz, gönderilmez veya kaydedilmez. Her yanıt bir mesaj gibi ücretlendirilir.",
+      "models": "Sorulacak modeller",
+      "pick": "Aynı anda {$comparedModels} modele kadar",
+      "ask": "Onlara sor",
+      "working": "Yanıtını karşılaştırmadan önce durdurun.",
+      "waiting": "Yazılmakta olan yanıtları bekleyin.",
+      "notRead": "Yanıtlar okunamadı. Bu pencereyi kapatıp tekrar açın.",
+      "usual": "Her zamanki modeliniz",
+      "here": "Sohbette",
+      "writing": "Yanıtlanıyor…",
+      "failed": "Bu model yanıt vermedi.",
+      "stopped": "Yanıtlamadan önce durduruldu.",
+      "keep": "Bu yanıtla devam et",
+      "notYet": "Bu yanıt henüz bitmedi.",
+      "nothingToKeep": "Devam edilecek bir yanıt yok.",
+      "cost": "Maliyet",
+      "tokens": "Token",
+      "time": "Süre",
+      "started": "{count, plural, one {# model bu mesajı da yanıtlıyor} other {# model bu mesajı da yanıtlıyor}} Mesajınızın altındaki oklarla bir yanıttan diğerine geçin.",
+      "hereInfo": "Konuşma bu cevaptan devam ediyor."
+    },
     "delete": "Sil",
     "sure": "Bu istek silinsin mi?",
     "about": "Mesajınız, yanıtı ve adımları kalıcı olarak silinir. Oluşturduğu dosyalar veya görevler gibi şeyler ve bundan hatırladıklarım kalır.",
@@ -14284,6 +14418,11 @@
       "title": "Bu cihazları ve tokenları kapatmak istediğinize emin misiniz?",
       "what": "Artık hesabınızı açmazlar. Tokenlardan birini kullanan bir program çalışmayı durdurur ve cihazlarınızdan birinin tekrar oturum açması gerekir.",
       "do": "Hepsini kapat"
+    },
+    "publicApp": {
+      "title": "“{name}” web'den kaldırılsın mı?",
+      "what": "Adresi herkes için çalışmayı durdurur. Uygulamayı tekrar web'e koyarsanız, başka bir adres alır.",
+      "do": "Web'den kaldır"
     }
   },
   "brief": {

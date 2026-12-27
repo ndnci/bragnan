@@ -7343,6 +7343,111 @@
         }
       }
     },
+    "/api/v1/apps/{app_id}/public": {
+      "put": {
+        "tags": [
+          "apps"
+        ],
+        "summary": "Puts the page of an installed app on the web, where anyone who has its address opens it without an account; or puts\nthere what the app is now. Its address stays the same. Its buttons send nothing.",
+        "operationId": "putPublicApp",
+        "parameters": [
+          {
+            "name": "app_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PutPublicApp"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicApp"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "apps"
+        ],
+        "summary": "Takes the page of an app off the web: its address opens nothing any more, and what it showed is deleted.",
+        "operationId": "removePublicApp",
+        "parameters": [
+          {
+            "name": "app_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/apps/{app_id}/rollback": {
       "post": {
         "tags": [
@@ -18982,6 +19087,29 @@
         }
       }
     },
+    "/api/v1/me/public-apps": {
+      "get": {
+        "tags": [
+          "apps"
+        ],
+        "summary": "The person's pages on the web.",
+        "operationId": "listPublicApps",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PublicApp"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/me/tokens": {
       "get": {
         "tags": [
@@ -25771,6 +25899,118 @@
         }
       }
     },
+    "/api/v1/runs/{id}/compare": {
+      "get": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "The answers of several models to the message of this request, in the same words, the first one first (ADR-0200).\n`POST /runs/{id}/version` keeps one.",
+        "operationId": "listComparedAnswers",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ComparedAnswer"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "Asks the message of this request to other models (ADR-0200). Their answers only read and search. `409` while the\nrequest is not over, or while others answer already.",
+        "operationId": "compareModels",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CompareRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RunDto"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/runs/{id}/computer": {
       "get": {
         "tags": [
@@ -26978,6 +27218,38 @@
         }
       }
     },
+    "/api/v1/runs/{id}/version": {
+      "post": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "The conversation goes on from this version of a message that was asked in several wordings (ADR-0199). `404` when it\nhas only one.",
+        "operationId": "chooseRunVersion",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/setup/bootstrap": {
       "post": {
         "tags": [
@@ -27163,6 +27435,63 @@
             }
           },
           "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/shared/app": {
+      "post": {
+        "tags": [
+          "apps"
+        ],
+        "summary": "Public: the page of an app at this address.",
+        "operationId": "openPublicApp",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OpenPublicApp"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenedPublicApp"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
             "content": {
               "application/json": {
                 "schema": {
@@ -33279,6 +33608,63 @@
             }
           },
           "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/voice/interpret": {
+      "post": {
+        "tags": [
+          "voice"
+        ],
+        "summary": "Interprets between two people, in two languages (ADR-0201): a request of its own, private, without a tool, that\nknows nothing of the person. Its answer is the same thing in the other language, and nothing else. Follow it,\nstop it and pay for it as for any other; it is in no list, and deleted like private requests are.",
+        "operationId": "interpretSpeech",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InterpretRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreatedRun"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
             "content": {
               "application/json": {
                 "schema": {
@@ -43348,6 +43734,92 @@
           }
         }
       },
+      "CompareRequest": {
+        "type": "object",
+        "description": "Models to ask the same message to, at most three at once.",
+        "required": [
+          "models"
+        ],
+        "properties": {
+          "models": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ChosenModelRequest"
+            }
+          },
+          "workspace_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The space the person works in, whose setting says which models may be chosen."
+          }
+        }
+      },
+      "ComparedAnswer": {
+        "type": "object",
+        "description": "One answer to a message, among those of several models.",
+        "required": [
+          "run_id",
+          "status",
+          "tokens_in",
+          "tokens_out",
+          "spent_micros",
+          "worked_ms",
+          "waits"
+        ],
+        "properties": {
+          "model": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The model that answered, or that was asked."
+          },
+          "provider_kind": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Where it was asked; none when the profile of the person chose."
+          },
+          "provider_label": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "run_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "spent_micros": {
+            "type": "integer",
+            "format": "int64",
+            "description": "In millionths of the instance currency unit."
+          },
+          "status": {
+            "type": "string"
+          },
+          "tokens_in": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "tokens_out": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "waits": {
+            "type": "boolean",
+            "description": "Asked only to be compared, and not kept so far: the conversation does not go on from it."
+          },
+          "worked_ms": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
       "Computer": {
         "type": "object",
         "required": [
@@ -44493,6 +44965,10 @@
           "text"
         ],
         "properties": {
+          "as_sent": {
+            "type": "boolean",
+            "description": "With `edits`: only what is said here goes with the message. Its earlier files, its deep research, its thinking,\nits budget and its time are not taken again, for a client that showed them and let the person change them."
+          },
           "attachments": {
             "type": "array",
             "items": {
@@ -44524,6 +45000,14 @@
             ],
             "format": "uuid",
             "description": "Continue this conversation. Without it the request stands alone, and the agent finds the topic it\nis about."
+          },
+          "edits": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "An earlier message of the person, by its request, asked again with this text (ADR-0199). It opens another version\nof the conversation: what was said before that message is known, what followed it is not, and the first version\nstays. Its conversation, its topic and its limits are kept, and its files unless others are attached. `409`\nwhile that request is not over."
           },
           "introduction": {
             "type": "boolean",
@@ -49530,6 +50014,36 @@
                 "type": "null"
               }
             ]
+          }
+        }
+      },
+      "InterpretRequest": {
+        "type": "object",
+        "required": [
+          "text",
+          "from",
+          "to"
+        ],
+        "properties": {
+          "conversation_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The conversation of what was said before, given back by the first call: a name or a \"she\" is understood."
+          },
+          "from": {
+            "type": "string",
+            "description": "The language it was said in, and that of the other person (ISO 639-1, such as `fr`)."
+          },
+          "text": {
+            "type": "string",
+            "description": "What was just said, in the language `from`.",
+            "maxLength": 4000
+          },
+          "to": {
+            "type": "string"
           }
         }
       },
@@ -54980,6 +55494,31 @@
           }
         }
       },
+      "OpenPublicApp": {
+        "type": "object",
+        "required": [
+          "slug"
+        ],
+        "properties": {
+          "pass": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What an opening with the password gave: it opens the page again without it."
+          },
+          "password": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "slug": {
+            "type": "string",
+            "description": "What its address ends with."
+          }
+        }
+      },
       "OpenRouterConnect": {
         "type": "object",
         "properties": {
@@ -55064,6 +55603,29 @@
           "url": {
             "type": "string",
             "description": "Where to send the person."
+          }
+        }
+      },
+      "OpenedPublicApp": {
+        "type": "object",
+        "description": "What a visitor sees.",
+        "required": [
+          "locked"
+        ],
+        "properties": {
+          "locked": {
+            "type": "boolean",
+            "description": "It asks for its password, and says nothing else."
+          },
+          "page": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/PublicAppPage"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         }
       },
@@ -57284,6 +57846,98 @@
           }
         }
       },
+      "PublicApp": {
+        "type": "object",
+        "description": "The page of an app on the web, for the person who put it there.",
+        "required": [
+          "app_id",
+          "title",
+          "url",
+          "live",
+          "locked",
+          "opened",
+          "outdated",
+          "created_at",
+          "updated_at"
+        ],
+        "properties": {
+          "app_id": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "live": {
+            "type": "boolean",
+            "description": "Visitors see what its views read from the APIs of the person."
+          },
+          "locked": {
+            "type": "boolean",
+            "description": "It asks for a password."
+          },
+          "opened": {
+            "type": "integer",
+            "format": "int64",
+            "description": "How many times it was opened."
+          },
+          "outdated": {
+            "type": "boolean",
+            "description": "The app was changed since: visitors still see what it was."
+          },
+          "title": {
+            "type": "string"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "url": {
+            "type": "string",
+            "description": "The address to give."
+          }
+        }
+      },
+      "PublicAppPage": {
+        "type": "object",
+        "required": [
+          "title",
+          "locale",
+          "markdown",
+          "updated_at"
+        ],
+        "properties": {
+          "locale": {
+            "type": "string",
+            "description": "The language of whoever put it there."
+          },
+          "markdown": {
+            "type": "string",
+            "description": "Markdown, with its views."
+          },
+          "pass": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "read_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "When the oldest of the values it reads was read."
+          },
+          "title": {
+            "type": "string"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
       "PublishedVersion": {
         "type": "object",
         "description": "One version of the signed list, and what it is here.",
@@ -57536,6 +58190,28 @@
           "id": {
             "type": "string",
             "format": "uuid"
+          }
+        }
+      },
+      "PutPublicApp": {
+        "type": "object",
+        "properties": {
+          "live": {
+            "type": "boolean",
+            "description": "Shows visitors what its views read from the person's own APIs, read again every few minutes at most. Without it,\nthose views say that they are only for the person."
+          },
+          "locked": {
+            "type": "boolean",
+            "description": "Asks visitors for a password."
+          },
+          "password": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A new password, 6 characters at least; without it, the page keeps the one it has.",
+            "maxLength": 128,
+            "minLength": 6
           }
         }
       },
@@ -58711,7 +59387,7 @@
           "requests": {
             "type": "integer",
             "format": "int64",
-            "description": "How many requests the topic holds."
+            "description": "How many requests the topic holds. The versions of one message count once."
           },
           "run_id": {
             "type": "string",
@@ -58947,7 +59623,7 @@
           "requests": {
             "type": "integer",
             "format": "int64",
-            "description": "How many requests the topic holds."
+            "description": "How many requests the topic holds. The versions of one message count once."
           },
           "run_id": {
             "type": "string",
@@ -62816,6 +63492,10 @@
             ],
             "description": "Its language (ISO 639-1), to choose a voice when none is set."
           },
+          "only_language": {
+            "type": "boolean",
+            "description": "Refuse (`no_voice_speaks`) rather than read it with a voice of another language: the person who listens\nunderstands no other."
+          },
           "text": {
             "type": "string",
             "description": "What to read aloud (at most 4,000 characters; longer text is cut)."
@@ -65916,7 +66596,8 @@
           "conversation_id",
           "question",
           "status",
-          "created_at"
+          "created_at",
+          "versions"
         ],
         "properties": {
           "conversation_id": {
@@ -65937,6 +66618,14 @@
           },
           "status": {
             "type": "string"
+          },
+          "versions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "When its message was asked in several wordings (ADR-0199), the request of each, this one among them, the first\none first. Empty otherwise. The other requests listed are those of the version the topic is at."
           }
         }
       },

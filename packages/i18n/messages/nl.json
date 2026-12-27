@@ -1822,7 +1822,9 @@
       "too_many_rows": "Dit blad heeft meer rijen dan een tabel kan bevatten ({$tableRows}).",
       "feature_off": "Dit is hier uitgeschakeld. Een beheerder kan het inschakelen in Beheer, Functies.",
       "someone_else": "Deze taak is van iemand anders.",
-      "asks_too_much": "Deze service vraagt om iets dat Bragnan niet geeft."
+      "asks_too_much": "Deze service vraagt om iets dat Bragnan niet geeft.",
+      "no_voice_speaks": "Geen stem van deze server spreekt deze taal: toon in plaats daarvan de tekst.",
+      "same_language": "Kies twee verschillende talen."
     },
     "payload_too_large": "Dit is groter dan toegestaan.",
     "demo": "Geen onderdeel van de demo: op je eigen Bragnan werkt dit."
@@ -6093,6 +6095,17 @@
     "when": "Gedeeld op {created}. De link werkt tot {expires}.",
     "note": "Dit is een kopie van een antwoord geschreven door een AI-assistent. Controleer wat belangrijk is voordat je erop vertrouwt."
   },
+  "publicApp": {
+    "title": "Een pagina gemaakt met Bragnan",
+    "gone": "Er is niets op dit adres: de pagina is van het web gehaald, of het adres is niet volledig.",
+    "lockedTitle": "Deze pagina heeft een wachtwoord",
+    "lockedIntro": "De persoon die jou het adres gaf, kan het jou geven.",
+    "password": "Wachtwoord",
+    "open": "Open de pagina",
+    "read": "Waarden gelezen op {at}.",
+    "updated": "Pagina van {at}.",
+    "note": "Het is op het web gezet door een persoon die Bragnan gebruikt. Schrijf er nooit een wachtwoord van jezelf in."
+  },
   "sso": {
     "title": "Aanmelden met {name}",
     "intro": "Koppel je {name}-account om aan te melden zonder je wachtwoord. Je wachtwoord en tweestapsverificatie blijven werken.",
@@ -6966,6 +6979,36 @@
         "waiting": "“{connection}” wacht op jouw goedkeuring.",
         "read_only": "“{connection}” mag worden gelezen, niet gewijzigd: de knoppen van deze app kunnen niets versturen."
       }
+    },
+    "public": {
+      "put": "Op het web zetten",
+      "there": "Op het web",
+      "title": "{name} op het web",
+      "intro": "De pagina van de app krijgt een adres. Iedereen die het heeft, opent de pagina, zonder account.",
+      "copy": "Bezoekers zien de pagina zoals die vandaag is. Wanneer je de app wijzigt, kies je wanneer ze de nieuwe zien.",
+      "sends": "De knoppen die iets verzenden, zijn uitgeschakeld voor bezoekers.",
+      "stop": "Je kunt het op elk moment van het web halen, hier of in Mijn Bragnan, Apparaten.",
+      "address": "Adres van de pagina",
+      "qr": "QR-code van het adres",
+      "facts": "Op het web sinds {since} · geopend {opened, plural, one {# keer} other {# keer}}",
+      "see": "Bekijk het als bezoeker",
+      "outdated": "Bezoekers zien een oudere versie",
+      "outdatedBody": "Je hebt de app sindsdien gewijzigd. De pagina op het web is nog die van {day}.",
+      "live": "Toon wat het leest uit jouw services",
+      "liveHint": "Bezoekers zien de waarden die de pagina leest via jouw verbindingen, maximaal om de paar minuten opnieuw gelezen. Uit, ze worden weggelaten.",
+      "locked": "Vraag om een wachtwoord",
+      "lockedHint": "Geef het aan jouw bezoekers samen met het adres.",
+      "password": "Wachtwoord",
+      "passwordHint": "Minstens 6 tekens. Gebruik niet een van jezelf.",
+      "newPassword": "Nieuw wachtwoord",
+      "newPasswordHint": "Laat het leeg om het huidige te behouden.",
+      "same": "Er is niets veranderd.",
+      "needsPassword": "Schrijf eerst een wachtwoord.",
+      "update": "Toon de nieuwe versie",
+      "remove": "Van het web halen",
+      "mine": "Mijn apps op het web",
+      "mineIntro": "Iedereen die het adres van een van deze pagina's heeft, kan deze openen. Haal degenen die je niet meer nodig hebt eraf.",
+      "withPassword": "met een wachtwoord"
     }
   },
   "skills": {
@@ -12743,6 +12786,12 @@
         "value_on": "Aan: zo'n link heeft een knop “Hier afspelen”",
         "value_off": "Uit: zo'n link blijft een link"
       },
+      "feature_public_apps": {
+        "name": "Een app op het web zetten",
+        "about": "Een app gemaakt van een antwoord krijgt een adres dat iedereen zonder account kan openen, achter een wachtwoord als de eigenaar dat wil. Bezoekers zien een kopie van de pagina: niets wat ze doen verzendt iets. Wat de pagina leest uit de eigen services van de eigenaar wordt alleen getoond als hij dat zegt. Het heeft een rol nodig die via link mag delen.",
+        "value_on": "Aan: mensen wiens rol het toestaat kunnen hun apps op het web zetten",
+        "value_off": "Uit: er wordt geen app op het web gezet, en de reeds gegeven adressen openen niets"
+      },
       "feature_read_scans": {
         "name": "Scans en foto's lezen",
         "about": "Gescande pagina's en foto's van tekst bevatten geen tekst in het bestand: een model dat afbeeldingen ziet, schrijft op wat er staat, pagina voor pagina. Het is een model dat elke persoon al heeft, op deze server of bij een provider, en het telt mee in hun uitgavenlimieten.",
@@ -12767,11 +12816,29 @@
         "value_on": "Aan: mensen kunnen hun adresboeken verbinden",
         "value_off": "Uit: er wordt geen adresboek gelezen, noch aan de assistent gegeven"
       },
+      "feature_edit_messages": {
+        "name": "Bericht wijzigen",
+        "about": "Mensen wijzigen een bericht dat ze hebben verzonden, en Bragnan antwoordt opnieuw vanaf dat punt. De eerste versie van het gesprek blijft behouden en pijlen onder het bericht gaan van de ene naar de andere. Uitgeschakeld kan er geen bericht meer worden gewijzigd; de reeds aanwezige versies kunnen nog worden gelezen.",
+        "value_on": "Aan: mensen wijzigen de berichten die ze hebben verzonden",
+        "value_off": "Uit: een bericht blijft zoals het is verzonden"
+      },
+      "feature_compare_models": {
+        "name": "Modellen vergelijken",
+        "about": "Vanuit een verzonden bericht stellen mensen dezelfde vraag aan maximaal {$comparedModels} andere modellen, waaruit ze kunnen kiezen, en zien de antwoorden naast elkaar met de kosten en tijd. Deze antwoorden lezen en zoeken alleen. Het gesprek gaat verder met het antwoord dat ze behouden. Elk antwoord wordt betaald als een bericht.",
+        "value_on": "Aan: mensen vergelijken de modellen waaruit ze kunnen kiezen",
+        "value_off": "Uit: één model beantwoordt een bericht"
+      },
       "feature_office_files": {
         "name": "Word-, Excel- en PowerPoint-bestanden",
         "about": "Bragnan schrijft Word-documenten, Excel-werkmappen en PowerPoint-presentaties in de Bestanden van de persoon die erom vraagt, op deze server en zonder de sandbox. Uitgeschakeld blijven reeds geschreven bestanden behouden en worden nog steeds getoond in Bestanden.",
         "value_on": "Aan: mensen kunnen erom vragen",
         "value_off": "Uit: Bragnan schrijft alleen tekstbestanden"
+      },
+      "feature_interpreter": {
+        "name": "Tolk",
+        "about": "Twee mensen die twee talen spreken, praten met één computer of één telefoon: ieder spreekt aan hun kant, en Bragnan schrijft het en zegt het hardop in de taal van de ander. Deze gesprekken zijn privé: er wordt niets van onthouden. Wat gezegd wordt, telt als berichten.",
+        "value_on": "Aan: mensen openen de tolk naast het berichtenveld",
+        "value_off": "Uit: niemand ziet het"
       },
       "feature_recordings": {
         "name": "Notities van opnames",
@@ -14029,10 +14096,77 @@
       "open": "Steunen op GitHub"
     }
   },
+  "interpreter": {
+    "title": "Tolk",
+    "hint": "Twee mensen, twee talen: ieder spreekt, de ander hoort het in hun eigen taal.",
+    "about": "Iedereen drukt op de microfoon van hun kant en spreekt. Bragnan zegt het in de taal van de ander.",
+    "private": "Dit gesprek is privé: Bragnan weet niets van jou hier en onthoudt er niets van. Het wordt verwijderd zoals de andere privéverzoeken.",
+    "mine": "Jouw kant",
+    "theirs": "De kant van de ander",
+    "language": "Taal",
+    "speak": "Spreek in {language}",
+    "type": "Typ in {language}",
+    "write": "Wat te zeggen in {language}",
+    "say": "Zeg het",
+    "read": "Lees het nog eens hardop voor",
+    "stopReading": "Stop met voorlezen",
+    "working": "Aan het tolken…",
+    "wait": "Wacht tot wat net gezegd is, is getolkt.",
+    "empty": "Wat gezegd wordt, wordt hier geschreven.",
+    "aloud": "Hardop voorlezen",
+    "aloudHint": "Uit: de ander leest het op het scherm.",
+    "turns": "Om de beurt zonder iets aan te raken",
+    "turnsHint": "Zodra het hardop is voorgelezen, wordt er naar de ander geluisterd.",
+    "across": "Oog in oog",
+    "acrossHint": "De kant van de ander is omgedraaid, voor een telefoon die tussen jou ligt.",
+    "again": "Opnieuw beginnen",
+    "failed": "Dit kon niet worden getolkt",
+    "retry": "Probeer opnieuw",
+    "stopped": "Gestopt.",
+    "noVoice": "Geen stem spreekt {language} hier: toon in plaats daarvan het scherm.",
+    "off": "Een beheerder heeft de tolk uitgeschakeld.",
+    "ways": "Hoe het werkt",
+    "listening": "Wacht tot wat er wordt gezegd voorbij is."
+  },
   "message": {
     "options": "Opties voor dit bericht",
     "whole": "Bekijk het volledige bericht",
     "yours": "Uw verzoek",
+    "edit": "Bewerken",
+    "editing": "Je bent een bericht aan het wijzigen",
+    "editLeave": "Laten zoals het was",
+    "editAbout": "Ik antwoord opnieuw vanaf hier. Wat volgde blijft in de andere versie van het gesprek, en wat ik al heb gedaan wordt niet ongedaan gemaakt.",
+    "editWorking": "Stop het voordat je het wijzigt.",
+    "send": "Verzenden",
+    "notYours": "Alleen een bericht dat je hebt geschreven, nadat het antwoord is afgelopen, kan worden gewijzigd.",
+    "versions": "Versies van dit bericht",
+    "version": "{at} van {count}",
+    "previousVersion": "Vorige versie van dit bericht",
+    "nextVersion": "Volgende versie van dit bericht",
+    "compare": {
+      "menu": "Modellen vergelijken",
+      "title": "Antwoorden van meerdere modellen",
+      "about": "Andere modellen beantwoorden hetzelfde bericht, naast dit antwoord. Ze lezen en zoeken alleen, en doen niets anders: er wordt niets geschreven, verzonden of opgeslagen. Elk antwoord wordt betaald als een bericht.",
+      "models": "Modellen om te vragen",
+      "pick": "Maximaal {$comparedModels} modellen tegelijk",
+      "ask": "Vraag ze",
+      "working": "Stop het voordat je het antwoord vergelijkt.",
+      "waiting": "Wacht op de antwoorden die worden geschreven.",
+      "notRead": "De antwoorden konden niet worden gelezen. Sluit dit venster en open het opnieuw.",
+      "usual": "Je gebruikelijke model",
+      "here": "In het gesprek",
+      "writing": "Beantwoorden…",
+      "failed": "Dit model heeft niet geantwoord.",
+      "stopped": "Gestopt voordat het antwoordde.",
+      "keep": "Ga verder met dit antwoord",
+      "notYet": "Dit antwoord is nog niet af.",
+      "nothingToKeep": "Er is geen antwoord om mee verder te gaan.",
+      "cost": "Kosten",
+      "tokens": "Tokens",
+      "time": "Tijd",
+      "started": "{count, plural, one {# model antwoordt} other {# modellen antwoorden}} ook dit bericht. Ga van het ene antwoord naar het andere met de pijlen onder je bericht.",
+      "hereInfo": "Het gesprek gaat verder vanaf dit antwoord."
+    },
     "delete": "Verwijderen",
     "sure": "Dit verzoek verwijderen?",
     "about": "Jouw bericht, het antwoord en de stappen worden definitief verwijderd. Wat het heeft gemaakt, zoals bestanden of taken, en wat ik ervan onthoud, blijft behouden.",
@@ -14284,6 +14418,11 @@
       "title": "Deze apparaten en tokens sluiten?",
       "what": "Ze openen je account niet langer. Een programma dat nog een van de tokens gebruikt, stopt met werken en een van je apparaten moet opnieuw inloggen.",
       "do": "Sluit ze allemaal"
+    },
+    "publicApp": {
+      "title": "“{name}” van het web halen?",
+      "what": "Het adres werkt voor niemand meer. Als je de app opnieuw op het web zet, krijgt deze een ander adres.",
+      "do": "Van het web halen"
     }
   },
   "brief": {

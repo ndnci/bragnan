@@ -11,6 +11,13 @@ const DEFAULTS = {
   shownAround: false,
   /** The requests whose note about their topic was closed, the last ones. */
   closedNotes: [] as string[],
+  /** The languages and the ways of the interpreter (ADR-0201), the last time. */
+  interpreter: null as {
+    pair: readonly [string, string];
+    aloud: boolean;
+    turns: boolean;
+    across: boolean;
+  } | null,
   /** The instances whose phrase this phone listens for (ADR-0146). */
   wakes: [] as string[],
 };

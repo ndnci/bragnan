@@ -11,6 +11,7 @@ const topic = (...ids: string[]) => ({
     question: id,
     status: "succeeded",
     created_at: "2026-12-25T10:00:00Z",
+    versions: [],
   })),
 });
 

@@ -46,6 +46,8 @@ export type VoicePhase = "idle" | "starting" | "listening" | "transcribing";
 /** `pauses`: a silence ends it (a conversation); otherwise only the person does. */
 export interface Listening {
   pauses: boolean;
+  /** The language spoken, when it is not that of the app: as recognitions name it, `fr-FR`. */
+  language?: string;
 }
 
 /** The browser's recognition gives up after a while: listening again is not worth it this quickly. */
@@ -137,11 +139,11 @@ export function useVoice(locale: string, onHeard: (said: string) => void): Voice
 
   // The browser's own recognition (system mode).
   const listenWithBrowser = useCallback(
-    (id: number, { pauses }: Listening) => {
+    (id: number, { pauses, language }: Listening) => {
       const Ctor = speechRecognitionCtor();
       if (!Ctor) return end(id, null, t("micUnsupported"));
       const rec = new Ctor();
-      rec.lang = locale;
+      rec.lang = language ?? locale;
       rec.interimResults = true;
       rec.continuous = !pauses;
       // What was said before the browser stopped by itself, and since it listens again.
@@ -219,7 +221,7 @@ export function useVoice(locale: string, onHeard: (said: string) => void): Voice
           if (!audio) return end(id, null, t("voice.nothing"));
           setPhase("transcribing");
           setPresence("transcribing");
-          transcribeAudio(audio, locale.split("-")[0]).then(
+          transcribeAudio(audio, (how.language ?? locale).split("-")[0]).then(
             (said) => end(id, said.trim() || null, said.trim() ? null : t("voice.nothing")),
             (e: unknown) => end(id, null, errorMessage(e, tc)),
           );

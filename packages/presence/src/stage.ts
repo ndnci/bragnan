@@ -32,6 +32,8 @@ const SEGMENTS = 22;
 const DUST = 420;
 const BIRTH_SECONDS = 2.4;
 const SIGNAL_SECONDS = 1.1;
+/** From one beat of the colour to the next: far under the three flashes a second that can harm. */
+export const BEAT_SECONDS = 1.8;
 
 /** The planet at a point of the screen, and where its name goes. */
 export type Projector = (
@@ -355,6 +357,8 @@ export class Stage {
   private veiled = false;
   private mark: Private | null = null;
   private still = false;
+  /** Beats since the state that beats began. */
+  private beat = 0;
   private readonly plane = new THREE.PlaneGeometry(2, 2);
   private readonly dust = new THREE.Points(dustGeometry(), this.materials.dust);
   private readonly threads = new THREE.LineSegments(threadGeometry([], []), this.materials.threads);
@@ -524,8 +528,17 @@ export class Stage {
     // A breathing state swells and fades its colour over about 3.5 seconds, never a blink.
     const swell =
       still || !target.breathe ? 1 : 1 - target.breathe * 0.5 * (1 + Math.sin(performance.now() * 0.0018));
-    u.uStateMix.value += (target.stateMix * swell - u.uStateMix.value) * ease;
-    u.uStrength.value += ((target.dim > 0 ? 0.25 : 0.85 + 0.35 * target.stateMix) - u.uStrength.value) * ease;
+    this.beat = target.beats && !still ? this.beat + dt / BEAT_SECONDS : 0;
+    // From 0 to 1 and back, beginning at its brightest.
+    const lit = 0.5 + 0.5 * Math.cos(this.beat * 2 * Math.PI);
+    // Followed closely: eased as slowly as the rest, a beat would hardly be seen.
+    const close = target.beats ? 1 - Math.exp(-dt * 9) : ease;
+    const mix = target.stateMix * swell * (0.35 + 0.65 * lit);
+    u.uStateMix.value += (mix - u.uStateMix.value) * close;
+    const strength = target.dim > 0 ? 0.25 : 0.85 + 0.35 * target.stateMix;
+    // The light around the sphere goes from half to half as much again.
+    const light = target.beats && !still ? strength * (0.5 + lit) : strength;
+    u.uStrength.value += (light - u.uStrength.value) * close;
     u.uVeil.value += ((this.veiled ? 1 : 0) - u.uVeil.value) * ease;
     this.icon.visible = u.uVeil.value > 0.02;
     // It turns its head a little, and stays readable.

@@ -4,8 +4,10 @@
     "/requests/{id}",
     "/requests/{id}/details",
     "/requests/{id}/answer",
+    "/requests/{id}/compare",
     "/requests/{id}/helpers",
     "/requests/{id}/helpers/{helper}",
+    "/interpreter",
     "/requests",
     "/requests/table",
     "/requests/cards",
@@ -145,7 +147,8 @@
     "/invite",
     "/import",
     "/connect",
-    "/shared"
+    "/shared",
+    "/p/{address}"
   ],
   "sections": {
     "general": "/account/general",

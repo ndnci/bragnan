@@ -6,6 +6,7 @@ import { useTranslations } from "use-intl";
 import { characters, viewOf, type DraftItem } from "@bragnan/client/draft";
 import type { PhoneFile } from "@/attach";
 import { Icon } from "../icons";
+import { Picture } from "../pictures";
 import { Button } from "../kit";
 import { Sheet } from "../Sheet";
 import { useTheme } from "../theme";
@@ -72,12 +73,16 @@ export function Attachments({
             style={styles.large}
             onPress={close}
           >
-            <Image
-              source={{ uri: viewed.item.file.uri }}
-              accessibilityLabel={viewed.item.label}
-              resizeMode="contain"
-              style={styles.whole}
-            />
+            {viewed.item.sent ? (
+              <Picture picture={{ file: viewed.item.sent, caption: viewed.item.label }} fit="whole" />
+            ) : (
+              <Image
+                source={{ uri: viewed.item.file.uri }}
+                accessibilityLabel={viewed.item.label}
+                resizeMode="contain"
+                style={styles.whole}
+              />
+            )}
             <View style={[styles.leave, { top: top + 10 }]}>
               <Icon name="close" color="#ffffff" size={24} />
             </View>
@@ -116,7 +121,7 @@ function Tile({
   /** A picture this phone cannot draw is shown as a file. */
   const [broken, setBroken] = useState(false);
   const pasted = item.text !== undefined;
-  const image = viewOf(item.file) === "image" && !broken;
+  const image = (item.sent ? item.file.type.startsWith("image/") : viewOf(item.file) === "image") && !broken;
   return (
     <View
       style={[
@@ -132,7 +137,9 @@ function Tile({
         onPress={onView}
         style={styles.open}
       >
-        {image ? (
+        {image && item.sent ? (
+          <Picture picture={{ file: item.sent, caption: item.label }} small fit="filling" />
+        ) : image ? (
           <Image source={{ uri: item.file.uri }} onError={() => setBroken(true)} style={styles.picture} />
         ) : (
           <View style={styles.about}>

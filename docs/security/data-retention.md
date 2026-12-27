@@ -62,6 +62,7 @@ deletes rows older than a fixed age. The retention periods are constants in
 | Voice models on the voice service | Until an administrator removes them | Catalog files only (speech-to-text models and voices), checked against their SHA-256; installing and removing are audited. |
 | Share links | Until their file is deleted | Expired and revoked links stop working at once; only a hash of the token is stored. |
 | Links to answers, each with its copy of what it shows (`answer_links`) | Until they are stopped or expire (90 days at most), the request is deleted, or the account is deactivated | A request that is deleted leaves the copy of its whole conversation too. One that expired opens nothing at once and is deleted by the daily purge. Only a hash of the token is stored, and how many times it was opened, never by whom. |
+| Pages of apps on the web, each with its copy (`public_apps`) | Until they are taken off, or the app is uninstalled | Nothing opens while the feature is off, the account is deactivated or its role may not share by link. The password is stored as an Argon2id hash. How many times a page was opened is counted, never by whom. |
 | Instance keys (URL signing) | For the life of the instance | Sealed by the vault, re-wrapped on key rotation. |
 
 ## Kept until you delete them

@@ -28,7 +28,7 @@ import { Note, Notice } from "../kit";
 import { mix, useTheme } from "../theme";
 import { Attachments } from "./Attachments";
 import { MessageChips } from "./Chips";
-import type { Change, Message } from "./message";
+import { unchanged, type Change, type Message } from "./message";
 import { More, type Pane } from "./More";
 import { Recent } from "./Recent";
 import { VoicePill } from "./VoicePill";
@@ -41,7 +41,7 @@ export function Composer({
   onChange,
   onSend,
   onStop,
-  busy,
+  busy: answering,
   stopping,
   sending,
   uploading,
@@ -80,6 +80,7 @@ export function Composer({
   const t = useTranslations("chat");
   const tc = useTranslations("common");
   const ts = useTranslations("shared.composer");
+  const tm = useTranslations("shared.message");
   const format = useFormatter();
   const theme = useTheme();
   const speaking = useSpeaking();
@@ -87,7 +88,9 @@ export function Composer({
   const [cursor, setCursor] = useState({ start: 0, end: 0 });
   /** Something to tell the person, until they write again. */
   const [note, setNote] = useState<string | null>(null);
-  const { text, draft } = message;
+  const { text, draft, edits } = message;
+  // While a message is changed, what is written is that message, whatever is being answered.
+  const busy = answering && !edits;
   const scanWords = {
     taken: (pages: number) => t("scanTaken", { count: pages }),
     another: t("scanAnother"),
@@ -148,6 +151,7 @@ export function Composer({
         : null;
   // While it works, only words can be added to it.
   const empty = !text.trim() && (busy || draft.items.length === 0);
+  const same = unchanged(message);
   const talking = voice.phase !== "idle";
   const wrong = problem ?? error;
   const said = wrong ?? voice.note ?? note ?? told;
@@ -181,6 +185,11 @@ export function Composer({
           editable={!sending}
           style={[styles.input, { color: theme.text }]}
         />
+      )}
+      {edits && !talking && (
+        <View style={styles.note}>
+          <Note>{tm("editAbout")}</Note>
+        </View>
       )}
       {uploading !== null && (
         <View
@@ -242,7 +251,13 @@ export function Composer({
           ) : empty && voice.able ? (
             <Main icon="talk" label={t("voiceMode")} onPress={() => onTalk(true)} />
           ) : (
-            <Main icon="send" label={t("send")} busy={sending} off={empty || !!problem} onPress={onSend} />
+            <Main
+              icon="send"
+              label={t("send")}
+              busy={sending}
+              off={empty || same || !!problem}
+              onPress={onSend}
+            />
           )}
         </View>
       )}

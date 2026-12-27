@@ -223,7 +223,7 @@ it("opens a page past the error page of the one before, and gives up on anything
       const error = errors[asked++];
       if (error) throw new Error(error);
       return "opened";
-    }).catch((e) => e.message);
+    }, 1).catch((e) => e.message);
     return [answer, asked];
   };
   expect(await opening([])).toEqual(["opened", 1]);

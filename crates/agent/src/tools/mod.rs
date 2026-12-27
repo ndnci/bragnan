@@ -565,6 +565,17 @@ impl Registry {
         r
     }
 
+    /// The tools that look at something without asking the person: those of an answer that is compared with others
+    /// (ADR-0200).
+    pub fn only_reading(&self) -> Self {
+        let mut r = self.clone();
+        r.tools.retain(|_, t| {
+            let def = t.def();
+            def.effect == Effect::Read && def.risk == Risk::Low
+        });
+        r
+    }
+
     /// This registry without what saves something about the person: the first request of a first
     /// conversation (`crate::introduction`).
     pub fn without_saving(&self) -> Self {

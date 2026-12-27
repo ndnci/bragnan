@@ -167,10 +167,10 @@ impl Instance {
 }
 
 async fn instance(voice: Option<String>) -> Instance {
-    instance_with(voice, "on").await
+    instance_with(voice, "on", "on").await
 }
 
-async fn instance_with(voice: Option<String>, wake: &'static str) -> Instance {
+async fn instance_with(voice: Option<String>, wake: &'static str, interpreter: &'static str) -> Instance {
     let db = fresh_db().await;
     let storage = std::env::temp_dir().join(format!("bragnan-voice-{}", Uuid::now_v7()));
     let cfg = Config::from_lookup(move |k| match k {
@@ -179,6 +179,7 @@ async fn instance_with(voice: Option<String>, wake: &'static str) -> Instance {
         "DATABASE_URL" => Some("postgres://unused".into()),
         "BRAGNAN_STORAGE_DIR" => Some(storage.to_string_lossy().into_owned()),
         "BRAGNAN_WAKE_PHRASE" => Some(wake.to_owned()),
+        "BRAGNAN_FEATURE_INTERPRETER" => Some(interpreter.to_owned()),
         "BRAGNAN_VOICE_URL" => voice.clone(),
         "BRAGNAN_VOICE_TOKEN" => voice.as_ref().map(|_| TOKEN.to_owned()),
         _ => None,
@@ -536,11 +537,61 @@ async fn the_phrase_that_wakes_bragnan_is_kept_for_the_devices_of_its_person() {
 
 #[tokio::test]
 async fn no_device_listens_where_an_administrator_said_no() {
-    let i = instance_with(None, "off").await;
+    let i = instance_with(None, "off", "on").await;
     let uri = "/api/v1/voice/wake";
     let (_, v) = json_call(&i.app, i.web("GET", uri, Value::Null)).await;
     assert_eq!(v, json!({ "allowed": false, "phrase": null }));
     let asked = json!({ "phrase": "Ok Bragnan", "sounds": ["OW1 K EY1 B R AE1 G N AH0 N"], "model": wake::MODEL, "sensitivity": "normal" });
     let (s, _) = json_call(&i.app, i.web("PUT", uri, asked)).await;
     assert_eq!(s, StatusCode::CONFLICT);
+}
+
+#[tokio::test]
+async fn two_people_talk_each_in_their_language() {
+    let heard: Heard = Arc::default();
+    let i = instance(Some(voice_service(heard.clone()).await)).await;
+    let uri = "/api/v1/voice/interpret";
+    let say = |from: &str, to: &str, talk: Value| json!({ "text": "Bonjour", "from": from, "to": to, "conversation_id": talk });
+    for (from, to, field, code) in [
+        ("fr", "fr", "to", "same_language"),
+        ("fr", "xx", "to", "invalid"),
+        ("French", "en", "from", "invalid"),
+    ] {
+        let (s, v) = json_call(&i.app, i.web("POST", uri, say(from, to, Value::Null))).await;
+        assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY, "{v}");
+        assert_eq!(
+            (&v["fields"][0]["field"], &v["fields"][0]["code"]),
+            (&json!(field), &json!(code))
+        );
+    }
+    let (s, first) = json_call(&i.app, i.web("POST", uri, say("fr", "pl", Value::Null))).await;
+    assert_eq!(s, StatusCode::CREATED, "{first}");
+    let talk = first["run"]["conversation_id"].clone();
+    let (s, then) = json_call(&i.app, i.web("POST", uri, say("pl", "fr", talk.clone()))).await;
+    assert_eq!((s, &then["run"]["conversation_id"]), (StatusCode::CREATED, &talk));
+
+    // Read by a voice of the language, or by none.
+    let local = json!({ "mode": "local", "rate": 1.0, "speak_replies": false, "conversation": false });
+    let (s, _) = json_call(&i.app, i.web("PUT", "/api/v1/voice/settings", local)).await;
+    assert_eq!(s, StatusCode::OK);
+    let read = |language: &str| json!({ "text": "Bonjour", "language": language, "only_language": true });
+    let (s, _, _) = call(&i.app, i.web("POST", "/api/v1/voice/speak", read("fr-FR"))).await;
+    assert_eq!(s, StatusCode::OK);
+    let (s, v) = json_call(&i.app, i.web("POST", "/api/v1/voice/speak", read("pl-PL"))).await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY, "{v}");
+    assert_eq!(v["fields"][0]["code"], "no_voice_speaks");
+    assert_eq!(
+        heard.lock().unwrap().len(),
+        1,
+        "nothing is read with the accent of another"
+    );
+}
+
+#[tokio::test]
+async fn nobody_interprets_where_an_administrator_said_no() {
+    let i = instance_with(None, "on", "off").await;
+    let asked = json!({ "text": "Bonjour", "from": "fr", "to": "en" });
+    let (s, v) = json_call(&i.app, i.web("POST", "/api/v1/voice/interpret", asked)).await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY, "{v}");
+    assert_eq!(v["fields"][0]["code"], "feature_off");
 }

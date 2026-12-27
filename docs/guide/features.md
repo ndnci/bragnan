@@ -125,6 +125,16 @@ place, and you can send an address to someone else on the instance: after signin
 what they have access to.
 ([ADR-0081](../architecture/adr/0081-addresses-of-screens.md))
 
+### Change a message
+
+**You wrote it badly, or want to try another way?** In the menu of your message, the three dots beside it (a long press in the phone app),
+choose **Edit**. The message goes back where you write, with its files and everything you had asked for: change the words, take a file away or
+add one, turn deep research on, pick another model, speak instead of typing. What you were writing waits, and is back afterwards; Escape or
+the cross of **You are changing a message** leaves it as it was. Bragnan answers from there, as if what followed had not been said. Nothing is lost: arrows under the
+message (“2 of 3”) go from one version to the other, and what you ask then goes on from the one on screen. What Bragnan did in between is not undone: a file it wrote, a task it made and what it remembers are still there. A message
+is changed once its answer is over, or stopped. In the terminal: `/edit` and `/back`. An administrator turns it off in
+**Administration → Features**. ([ADR-0199](../architecture/adr/0199-versions-of-a-conversation.md))
+
 ## Settings from the chat
 
 Ask "is there a dark mode?" or "no notifications after 10 pm": Bragnan finds the setting, says
@@ -402,6 +412,12 @@ administrators a request and is told of their answer.
 - **Apps** are WebAssembly modules from registries. Each has only the permissions it declares,
   and you see them before you install it. The agent can also write apps for you in JavaScript,
   tested in seconds with no build. ([Writing apps](../apps/README.md))
+- **An app made from an answer can have its page on the web**: on its screen, **Put on the web** gives an address that anyone opens
+  without an account, with a password if you want one. Visitors see a copy of the page as it is that day: its
+  sliders and tables work, its buttons send nothing. What the page reads from your own services is left out, unless you choose
+  to show it; the values are then read again every few minutes at most, however many visitors there are. When you change the app, you
+  decide when visitors see it. Take a page off from the same button, or in **My Bragnan → Devices**. An administrator
+  turns this on in **Administration → Features**. ([ADR-0202](../architecture/adr/0202-an-app-on-the-web.md))
 - **Skills** are reusable procedures. Fifty-nine come with Bragnan, for email, meetings, writing,
   money, travel, home, study and code, kept up to date unless you change them. Others are written by
   you, proposed by Bragnan, imported as a `SKILL.md` or a skill folder with references and scripts, or
@@ -424,6 +440,9 @@ administrators a request and is told of their answer.
 Hold to talk, or have a conversation, and hear the answers read aloud. Speech is handled by your
 browser, by a voice service on your server that has no route out, or by a provider: each person
 chooses. Audio is never stored. ([Voice](../operations/voice.md))
+
+**Talk with somebody whose language you do not speak**: each of you speaks on your side of the screen, and hears the other in your own
+language. ([Interpreter](interpreter.md))
 
 ## Phone and browser extension
 

@@ -30,6 +30,8 @@ use crate::tools::apis::{self, Caller, Unsent};
 
 /// Seconds an answer keeps what it read, when it does not say.
 const KEEP: i32 = 300;
+/// The least it is kept for visitors.
+const KEEP_FOR_VISITORS: i32 = 300;
 /// Views and buttons remembered for one request.
 const MOST_PARTS: i64 = 80;
 /// Largest data kept for one view.
@@ -48,6 +50,9 @@ pub enum Why {
     Again,
     /// The person asks for it.
     Pressed,
+    /// Somebody without an account opens the page of an app (ADR-0202): what was kept a few minutes ago will do,
+    /// whatever the view says, however many they are.
+    Visited,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize, utoipa::ToSchema)]
@@ -352,7 +357,8 @@ impl Live<'_> {
         self.read(place, name, body, why, approve).await
     }
 
-    async fn read(
+    /// The same for a view the caller found itself in what the person keeps there.
+    pub(crate) async fn read(
         &self,
         place: Place<'_>,
         name: &str,
@@ -388,9 +394,13 @@ impl Live<'_> {
             why: None,
         };
         let since = |at: Option<OffsetDateTime>| at.map(|at| now - at);
-        let kept = since(row.read_at).is_some_and(|age| {
-            row.problem.is_none() && (why == Why::Opened && age < Duration::seconds(row.keep_s.into()))
-        });
+        let keep = match why {
+            Why::Opened => row.keep_s,
+            Why::Visited => row.keep_s.max(KEEP_FOR_VISITORS),
+            Why::Again | Why::Pressed => 0,
+        };
+        let kept = since(row.read_at)
+            .is_some_and(|age| row.problem.is_none() && age < Duration::seconds(keep.into()));
         let too_soon = row.failures > 0
             && why != Why::Pressed
             && since(row.asked_at).is_some_and(|age| age < left_alone(row.failures));

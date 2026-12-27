@@ -8,6 +8,7 @@
  */
 import { useCallback, useEffect, useRef, useState, type ComponentRef } from "react";
 import {
+  Alert,
   Animated,
   Easing,
   I18nManager,
@@ -70,7 +71,15 @@ import { SitesRefused } from "@/ui/SitesRefused";
 import { Composer } from "@/ui/composer/Composer";
 import { LimitsForm } from "@/ui/composer/LimitsForm";
 import type { Pane } from "@/ui/composer/More";
-import { emptyMessage, uploadAll, type Message } from "@/ui/composer/message";
+import {
+  asBefore,
+  edited,
+  emptyMessage,
+  unchanged,
+  uploadAll,
+  type Edited,
+  type Message,
+} from "@/ui/composer/message";
 import { DemoRequests, LEAVE_HEIGHT, LeaveDemo } from "@/ui/Demo";
 import { useFailure } from "@/ui/failure";
 import { goGuide, places as guided } from "@/ui/guideSteps";
@@ -88,6 +97,7 @@ import { RunSteps } from "@/ui/run/RunSteps";
 import { Sheet } from "@/ui/Sheet";
 import { Bone, Waiting } from "@/ui/Skeleton";
 import { useTheme } from "@/ui/theme";
+import { useVoiceChoices, VoiceFirst } from "@/ui/VoiceFirst";
 import { useToolName } from "@/ui/toolName";
 import { useVoice } from "@/voice";
 import { Text, TextInput } from "@/ui/Text";
@@ -107,6 +117,8 @@ interface Turn {
   conversation: string;
   /** It was over before it was opened, and what it did is still on its way. */
   loading?: boolean;
+  /** The request of each version of its message, when it was asked in several wordings (ADR-0199). */
+  versions?: readonly string[];
 }
 
 /** What a request uses of what is known lights up around the sphere, and what it teaches joins it. */
@@ -226,35 +238,11 @@ export default function Chat() {
   const opened = useRef(0);
 
   const me = useQuery({ queryKey: ["me", instance?.id], queryFn: () => unwrap(api.GET("/api/v1/me")) });
-  const settings = useQuery({
-    queryKey: ["voice", instance?.id],
-    queryFn: () => unwrap(api.GET("/api/v1/voice/settings")),
-  });
+  /** An earlier message can be asked again in other words, unless an administrator turned it off. */
+  const canEdit = me.data?.features?.includes("edit_messages") ?? false;
+  const canCompare = me.data?.features?.includes("compare_models") ?? false;
+  const settings = useVoiceChoices();
   const mode = settings.data?.mode ?? "system";
-  /** They read what the phone's recognition does, or chose the instance's voice instead. */
-  const listenWith = (by: "system" | "local") => {
-    voice.toRead?.goOn(by);
-    const s = settings.data;
-    const kept =
-      by === "system"
-        ? unwrap(api.POST("/api/v1/voice/system-told"))
-        : s &&
-          unwrap(
-            api.PUT("/api/v1/voice/settings", {
-              body: {
-                mode: "local",
-                rate: s.rate,
-                speak_replies: s.speak_replies,
-                conversation: s.conversation,
-              },
-            }),
-          );
-    // Not kept (offline): it is said again the next time.
-    void kept?.then(
-      (now) => qc.setQueryData(["voice", instance?.id], now),
-      () => undefined,
-    );
-  };
   // Someone who never asked anything is offered a way to begin.
   const topics = useQuery({
     queryKey: ["topics", "any", instance?.id],
@@ -348,6 +336,8 @@ export default function Chat() {
     setPage(null);
     setEarlier("none");
     setError(null);
+    // The message that was being changed is not here any more.
+    setMessage(asBefore);
   };
 
   /** A request of a topic, to be read as it ended or followed as it goes on. */
@@ -360,6 +350,7 @@ export default function Chat() {
       view: loading ? { ...emptyRun, phase } : emptyRun,
       conversation: r.conversation_id,
       loading,
+      versions: r.versions,
     };
   };
 
@@ -371,6 +362,7 @@ export default function Chat() {
     const end = left.at(-1);
     if (!end) return leave();
     follows.current.get(runId)?.abort();
+    setMessage((m) => (m.edits?.id === runId ? asBefore(m) : m));
     setTurns((ts) => ts.filter((x) => x.runId !== runId));
     setPage((p) => (p === runId ? null : p));
     setConversation(end.conversation);
@@ -383,6 +375,93 @@ export default function Chat() {
     }
   });
 
+  /** Shows a topic at this request, or in the version it is in. */
+  const showTopic = async (runId: string) => {
+    const mine = opened.current;
+    const topic = await unwrap(api.GET("/api/v1/runs/{id}/topic", { params: { path: { id: runId } } }));
+    if (opened.current !== mine) return;
+    const shown = topic.requests.slice(-SHOWN);
+    question.current = { y: 0, held: true };
+    const past = shown.map(turnOf);
+    setEarlier(topic.more || shown.length < topic.requests.length ? "more" : "none");
+    setTurns(past);
+    for (const turn of past) followRun(turn.runId, turn.loading);
+  };
+
+  const [changing, setChanging] = useState(false);
+  /** Goes to another version of a message: what follows is what was asked in it. */
+  const goToVersion = async (id: string) => {
+    setChanging(true);
+    try {
+      await unwrap(api.POST("/api/v1/runs/{id}/version", { params: { path: { id } } }));
+      follows.current.forEach((c) => c.abort());
+      follows.current.clear();
+      opened.current++;
+      setPage(paged ? id : null);
+      await showTopic(id);
+    } catch (e) {
+      setError(said(e));
+    } finally {
+      setChanging(false);
+    }
+  };
+
+  /** Puts a message back where messages are written, with its files and what it was given (ADR-0199). */
+  const change = async (turn: Turn) => {
+    setError(null);
+    setTold(null);
+    try {
+      const run = await unwrap(api.GET("/api/v1/runs/{id}", { params: { path: { id: turn.runId } } }));
+      setMessage((m) => edited(run, m));
+      input.current?.focus();
+    } catch (e) {
+      Alert.alert(ts("message.edit"), said(e));
+    }
+  };
+
+  /** Asks a message again as it was changed: it takes the place of the first one, and of what followed it. */
+  const askInstead = async (m: Message, { id, before }: Edited) => {
+    if (!session) return;
+    const turn = turns.find((x) => x.runId === id);
+    const text = m.text.trim();
+    const { items } = m.draft;
+    setSending(true);
+    try {
+      const attachments = await uploadAll(session, m.draft, setUploading);
+      const { run } = await unwrap(
+        api.POST("/api/v1/runs", {
+          body: { ...bodyOf(m, attachments), edits: id, as_sent: true },
+        }),
+      );
+      const instead: Turn = {
+        runId: run.id,
+        text,
+        files: items.map((i) => i.label),
+        view: emptyRun,
+        conversation: run.conversation_id,
+        versions: [...(turn?.versions?.length ? turn.versions : [id]), run.id],
+      };
+      signalUniverse({ type: "sent" });
+      setMessage(before);
+      forget(items.map((i) => i.file));
+      setConversation(run.conversation_id);
+      setPage(null);
+      setTurns((ts) => {
+        const at = ts.findIndex((x) => x.runId === id);
+        const kept = at < 0 ? ts : ts.slice(0, at);
+        for (const x of ts.slice(kept.length)) follows.current.get(x.runId)?.abort();
+        return [...kept, instead];
+      });
+      followRun(run.id);
+      question.current.held = true;
+    } catch (e) {
+      handsFree.current = false;
+      setError(e instanceof ApiError && e.code === "conflict" ? ts("message.notYours") : said(e));
+    } finally {
+      setSending(false);
+    }
+  };
+
   const openCard = async (card: Opened) => {
     leave();
     const mine = opened.current;
@@ -391,16 +470,7 @@ export default function Chat() {
     setSecret((card.private?.how as Private | undefined) ?? null);
     setHeld(card.context_id ? { id: card.context_id, title: card.title } : null);
     try {
-      const topic = await unwrap(
-        api.GET("/api/v1/runs/{id}/topic", { params: { path: { id: card.run_id } } }),
-      );
-      if (opened.current !== mine) return;
-      const shown = topic.requests.slice(-SHOWN);
-      question.current = { y: 0, held: true };
-      const past = shown.map(turnOf);
-      setEarlier(topic.more || shown.length < topic.requests.length ? "more" : "none");
-      setTurns(past);
-      for (const turn of past) followRun(turn.runId, turn.loading);
+      await showTopic(card.run_id);
     } catch (e) {
       if (opened.current === mine) setError(said(e));
     }
@@ -458,6 +528,18 @@ export default function Chat() {
     }
   };
 
+  /** A message as the instance gets it, wherever it goes. */
+  const bodyOf = ({ text, draft, model, options }: Message, attachments: string[]) => ({
+    text: withReferences(text.trim(), draft.items, (name) => ts("composer.attachments.see", { name })),
+    attachments,
+    model: model ? { provider_id: model.provider_id, model: model.model } : undefined,
+    research: options.research || undefined,
+    thinking: options.thinking ?? undefined,
+    urgent: options.urgent || undefined,
+    budget_micros: options.budgetMicros ?? undefined,
+    time_limit_min: options.minutes ?? undefined,
+  });
+
   /** Sends what is written with all that goes with it, or an answer picked in a card (`apart`).
    *  `introduction`: the first conversation, where the assistant gets to know the person. `kept`: files the
    *  instance has already. */
@@ -469,6 +551,7 @@ export default function Chat() {
     setTold(null);
     // The room it took is for the sphere, its hologram and the answer.
     Keyboard.dismiss();
+    if (m.edits) return unchanged(m) ? undefined : askInstead(m, m.edits);
     if (busy) return text ? steer(text) : undefined;
     if (!text && items.length === 0 && kept.ids.length === 0) return;
     setSending(true);
@@ -478,17 +561,10 @@ export default function Chat() {
       const created = await unwrap(
         api.POST("/api/v1/runs", {
           body: {
-            text: withReferences(text, items, (name) => ts("composer.attachments.see", { name })),
-            attachments,
+            ...bodyOf(m, attachments),
             conversation_id: conversation ?? undefined,
             near_context_id: held?.id,
             private: secret ?? undefined,
-            model: m.model ? { provider_id: m.model.provider_id, model: m.model.model } : undefined,
-            research: m.options.research || undefined,
-            thinking: m.options.thinking ?? undefined,
-            urgent: m.options.urgent || undefined,
-            budget_micros: m.options.budgetMicros ?? undefined,
-            time_limit_min: m.options.minutes ?? undefined,
             introduction: introduction || undefined,
           },
         }),
@@ -847,7 +923,33 @@ export default function Chat() {
                   }}
                 >
                   {!!turn.text && (
-                    <Asked id={turn.runId} busy={!isTerminal(turn.view.phase)} handedBy={turn.view.handedBy}>
+                    <Asked
+                      id={turn.runId}
+                      busy={!isTerminal(turn.view.phase)}
+                      handedBy={turn.view.handedBy}
+                      onEdit={canEdit && !turn.view.handedBy ? () => void change(turn) : undefined}
+                      edited={message.edits?.id === turn.runId}
+                      onCompared={
+                        canCompare
+                          ? (ids) =>
+                              setTurns((ts) =>
+                                ts.map((x) =>
+                                  x.runId === turn.runId
+                                    ? {
+                                        ...x,
+                                        versions: [...(x.versions?.length ? x.versions : [x.runId]), ...ids],
+                                      }
+                                    : x,
+                                ),
+                              )
+                          : undefined
+                      }
+                      versions={{
+                        all: turn.versions ?? [],
+                        going: changing,
+                        onGo: (id) => void goToVersion(id),
+                      }}
+                    >
                       {turn.text}
                     </Asked>
                   )}
@@ -1013,20 +1115,7 @@ export default function Chat() {
           onTouch={touched}
         />
       )}
-      <Sheet
-        open={voice.toRead !== null}
-        title={t("voiceFirst.title")}
-        close={tc("cancel")}
-        onClose={() => voice.toRead?.leave()}
-      >
-        <View style={styles.first}>
-          <Text style={[styles.told, { color: theme.text }]}>{t("voicePrivacy")}</Text>
-          <Button label={t("voiceFirst.goOn")} onPress={() => listenWith("system")} />
-          {settings.data?.local_available && (
-            <Button kind="plain" label={t("voiceFirst.instance")} onPress={() => listenWith("local")} />
-          )}
-        </View>
-      </Sheet>
+      <VoiceFirst voice={voice} />
       {demo && (
         <View
           style={[styles.leave, { top: insets.top }]}
@@ -1094,8 +1183,6 @@ const styles = StyleSheet.create({
   list: { paddingBottom: BELOW },
   rest: { alignItems: "center", gap: 14 },
   leave: { position: "absolute", end: 12, height: ASIDE.line, justifyContent: "center" },
-  first: { gap: 12 },
-  told: { fontSize: 15.5, lineHeight: 22 },
   away: { fontSize: 17, lineHeight: 25, textAlign: "center" },
   hello: { fontSize: 27, lineHeight: 34, fontWeight: "600", letterSpacing: -0.6, textAlign: "center" },
   earlier: { alignItems: "center", gap: 8, paddingBottom: 14 },

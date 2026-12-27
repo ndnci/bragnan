@@ -2271,6 +2271,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/apps/{app_id}/public": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Puts the page of an installed app on the web, where anyone who has its address opens it without an account; or puts
+         *     there what the app is now. Its address stays the same. Its buttons send nothing.
+         */
+        put: operations["putPublicApp"];
+        post?: never;
+        /** Takes the page of an app off the web: its address opens nothing any more, and what it showed is deleted. */
+        delete: operations["removePublicApp"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/apps/{app_id}/rollback": {
         parameters: {
             query?: never;
@@ -5722,6 +5743,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/me/public-apps": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The person's pages on the web. */
+        get: operations["listPublicApps"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/me/tokens": {
         parameters: {
             query?: never;
@@ -7986,6 +8024,30 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/runs/{id}/compare": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The answers of several models to the message of this request, in the same words, the first one first (ADR-0200).
+         *     `POST /runs/{id}/version` keeps one.
+         */
+        get: operations["listComparedAnswers"];
+        put?: never;
+        /**
+         * Asks the message of this request to other models (ADR-0200). Their answers only read and search. `409` while the
+         *     request is not over, or while others answer already.
+         */
+        post: operations["compareModels"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/runs/{id}/computer": {
         parameters: {
             query?: never;
@@ -8321,6 +8383,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/runs/{id}/version": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * The conversation goes on from this version of a message that was asked in several wordings (ADR-0199). `404` when it
+         *     has only one.
+         */
+        post: operations["chooseRunVersion"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/setup/bootstrap": {
         parameters: {
             query?: never;
@@ -8398,6 +8480,23 @@ export interface paths {
         put?: never;
         /** Public: what the link of this token shows. */
         post: operations["openSharedAnswer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/shared/app": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Public: the page of an app at this address. */
+        post: operations["openPublicApp"];
         delete?: never;
         options?: never;
         head?: never;
@@ -9944,6 +10043,27 @@ export interface paths {
         put?: never;
         /** Lists the password manager's items again (Bragnan also does every hour). */
         post: operations["syncVaultSource"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/voice/interpret": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Interprets between two people, in two languages (ADR-0201): a request of its own, private, without a tool, that
+         *     knows nothing of the person. Its answer is the same thing in the other language, and nothing else. Follow it,
+         *     stop it and pay for it as for any other; it is in no list, and deleted like private requests are.
+         */
+        post: operations["interpretSpeech"];
         delete?: never;
         options?: never;
         head?: never;
@@ -13313,6 +13433,39 @@ export interface components {
         CodeOnPerformanceRequest: {
             enabled: boolean;
         };
+        /** @description Models to ask the same message to, at most three at once. */
+        CompareRequest: {
+            models: components["schemas"]["ChosenModelRequest"][];
+            /**
+             * Format: uuid
+             * @description The space the person works in, whose setting says which models may be chosen.
+             */
+            workspace_id?: string | null;
+        };
+        /** @description One answer to a message, among those of several models. */
+        ComparedAnswer: {
+            /** @description The model that answered, or that was asked. */
+            model?: string | null;
+            /** @description Where it was asked; none when the profile of the person chose. */
+            provider_kind?: string | null;
+            provider_label?: string | null;
+            /** Format: uuid */
+            run_id: string;
+            /**
+             * Format: int64
+             * @description In millionths of the instance currency unit.
+             */
+            spent_micros: number;
+            status: string;
+            /** Format: int64 */
+            tokens_in: number;
+            /** Format: int64 */
+            tokens_out: number;
+            /** @description Asked only to be compared, and not kept so far: the conversation does not go on from it. */
+            waits: boolean;
+            /** Format: int64 */
+            worked_ms: number;
+        };
         Computer: {
             /** Format: date-time */
             created_at: string;
@@ -13723,6 +13876,11 @@ export interface components {
             skip_test?: boolean;
         };
         CreateRunRequest: {
+            /**
+             * @description With `edits`: only what is said here goes with the message. Its earlier files, its deep research, its thinking,
+             *     its budget and its time are not taken again, for a client that showed them and let the person change them.
+             */
+            as_sent?: boolean;
             /** @description Files to attach (upload them to Files first). At most 10. */
             attachments?: string[];
             /**
@@ -13742,6 +13900,14 @@ export interface components {
              *     is about.
              */
             conversation_id?: string | null;
+            /**
+             * Format: uuid
+             * @description An earlier message of the person, by its request, asked again with this text (ADR-0199). It opens another version
+             *     of the conversation: what was said before that message is known, what followed it is not, and the first version
+             *     stays. Its conversation, its topic and its limits are kept, and its files unless others are attached. `409`
+             *     while that request is not over.
+             */
+            edits?: string | null;
             /**
              * @description The first conversation, for a person who does not know where to begin: the assistant asks a few short
              *     questions, says what it understood, and saves it once they agree. What follows in the conversation is
@@ -15411,6 +15577,18 @@ export interface components {
              */
             people: number;
             subscription?: components["schemas"]["HostedSubscription"] | null;
+        };
+        InterpretRequest: {
+            /**
+             * Format: uuid
+             * @description The conversation of what was said before, given back by the first call: a name or a "she" is understood.
+             */
+            conversation_id?: string | null;
+            /** @description The language it was said in, and that of the other person (ISO 639-1, such as `fr`). */
+            from: string;
+            /** @description What was just said, in the language `from`. */
+            text: string;
+            to: string;
         };
         Invitation: {
             /**
@@ -17376,6 +17554,13 @@ export interface components {
              */
             owner_sign_in: boolean;
         };
+        OpenPublicApp: {
+            /** @description What an opening with the password gave: it opens the page again without it. */
+            pass?: string | null;
+            password?: string | null;
+            /** @description What its address ends with. */
+            slug: string;
+        };
         OpenRouterConnect: {
             label?: string | null;
             /** @description Share with every user of the instance (administrators only). */
@@ -17409,6 +17594,12 @@ export interface components {
             state?: string | null;
             /** @description Where to send the person. */
             url: string;
+        };
+        /** @description What a visitor sees. */
+        OpenedPublicApp: {
+            /** @description It asks for its password, and says nothing else. */
+            locked: boolean;
+            page?: components["schemas"]["PublicAppPage"] | null;
         };
         /**
          * @description Another request of the person: the urgent one it lets go first, the one it waits for, or the one that
@@ -18157,6 +18348,43 @@ export interface components {
             id: string;
             name: string;
         };
+        /** @description The page of an app on the web, for the person who put it there. */
+        PublicApp: {
+            app_id: string;
+            /** Format: date-time */
+            created_at: string;
+            /** @description Visitors see what its views read from the APIs of the person. */
+            live: boolean;
+            /** @description It asks for a password. */
+            locked: boolean;
+            /**
+             * Format: int64
+             * @description How many times it was opened.
+             */
+            opened: number;
+            /** @description The app was changed since: visitors still see what it was. */
+            outdated: boolean;
+            title: string;
+            /** Format: date-time */
+            updated_at: string;
+            /** @description The address to give. */
+            url: string;
+        };
+        PublicAppPage: {
+            /** @description The language of whoever put it there. */
+            locale: string;
+            /** @description Markdown, with its views. */
+            markdown: string;
+            pass?: string | null;
+            /**
+             * Format: date-time
+             * @description When the oldest of the values it reads was read.
+             */
+            read_at?: string | null;
+            title: string;
+            /** Format: date-time */
+            updated_at: string;
+        };
         /** @description One version of the signed list, and what it is here. */
         PublishedVersion: {
             /**
@@ -18246,6 +18474,17 @@ export interface components {
         PushSubscribed: {
             /** Format: uuid */
             id: string;
+        };
+        PutPublicApp: {
+            /**
+             * @description Shows visitors what its views read from the person's own APIs, read again every few minutes at most. Without it,
+             *     those views say that they are only for the person.
+             */
+            live?: boolean;
+            /** @description Asks visitors for a password. */
+            locked?: boolean;
+            /** @description A new password, 6 characters at least; without it, the page keeps the one it has. */
+            password?: string | null;
         };
         PythonApps: {
             /** Format: date-time */
@@ -18597,7 +18836,7 @@ export interface components {
             question: string;
             /**
              * Format: int64
-             * @description How many requests the topic holds.
+             * @description How many requests the topic holds. The versions of one message count once.
              */
             requests: number;
             /**
@@ -18707,7 +18946,7 @@ export interface components {
             question: string;
             /**
              * Format: int64
-             * @description How many requests the topic holds.
+             * @description How many requests the topic holds. The versions of one message count once.
              */
             requests: number;
             /** Format: uuid */
@@ -20096,6 +20335,11 @@ export interface components {
         SpeakRequest: {
             /** @description Its language (ISO 639-1), to choose a voice when none is set. */
             language?: string | null;
+            /**
+             * @description Refuse (`no_voice_speaks`) rather than read it with a voice of another language: the person who listens
+             *     understands no other.
+             */
+            only_language?: boolean;
             /** @description What to read aloud (at most 4,000 characters; longer text is cut). */
             text: string;
         };
@@ -21112,6 +21356,11 @@ export interface components {
             /** Format: uuid */
             run_id: string;
             status: string;
+            /**
+             * @description When its message was asked in several wordings (ADR-0199), the request of each, this one among them, the first
+             *     one first. Empty otherwise. The other requests listed are those of the version the topic is at.
+             */
+            versions: string[];
         };
         TopicRequests: {
             /**
@@ -28001,6 +28250,90 @@ export interface operations {
                 };
             };
             422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    putPublicApp: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                app_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PutPublicApp"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicApp"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    removePublicApp: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                app_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -36915,6 +37248,25 @@ export interface operations {
             };
         };
     };
+    listPublicApps: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicApp"][];
+                };
+            };
+        };
+    };
     listApiTokens: {
         parameters: {
             query?: never;
@@ -41975,6 +42327,84 @@ export interface operations {
             };
         };
     };
+    listComparedAnswers: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ComparedAnswer"][];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    compareModels: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CompareRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunDto"][];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     getRunSight: {
         parameters: {
             query?: {
@@ -42797,6 +43227,33 @@ export interface operations {
             };
         };
     };
+    chooseRunVersion: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     bootstrap: {
         parameters: {
             query?: never;
@@ -42949,6 +43406,53 @@ export interface operations {
                 };
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    openPublicApp: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OpenPublicApp"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpenedPublicApp"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -47475,6 +47979,53 @@ export interface operations {
                 };
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    interpretSpeech: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InterpretRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CreatedRun"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };

@@ -61,6 +61,7 @@ use crate::feature_requests::Here;
 use crate::given;
 use crate::grants;
 use crate::helpers;
+use crate::interpreting::Languages;
 use crate::memory::{self, Embedders, Recall};
 use crate::model_choice::{self, ChosenBy, Refusal};
 use crate::policy::{self, Decision};
@@ -451,6 +452,8 @@ async fn load_context(
     let guide = match run.purpose.as_deref() {
         Some(crate::requests::FIND) => Some(crate::requests::FINDING.to_owned()),
         Some(crate::moving::MOVING) => moving,
+        _ if run.compared => Some(crate::compare::GUIDE.to_owned()),
+        _ if run.interprets.is_some() => Languages::of(run.interprets.as_deref()).map(Languages::guide),
         _ if run.trigger == crate::alone::TRIGGER => Some(crate::alone::GUIDE.to_owned()),
         _ if towards.is_some() => towards,
         _ if run.handed_by.is_some() => Some(together::HANDED.to_owned()),
@@ -1265,6 +1268,7 @@ async fn work(
     // The only tools of a request made for one thing.
     let alone: Option<&[&str]> = match run.purpose.as_deref() {
         Some(crate::requests::FIND) => Some(&crate::requests::FINDING_TOOLS),
+        _ if run.interprets.is_some() => Some(&[]),
         Some(crate::moving::MOVING) => Some(&crate::moving::TOOLS),
         other => (Screen::of(other).is_some() || Wanted::of(other).is_some()).then_some([].as_slice()),
     };
@@ -1294,6 +1298,8 @@ async fn work(
     // The tools of sandbox features that are off are not offered (ADR-0045); the assistant may
     // ask for one (ADR-0091).
     let every_tool = kept_private.as_ref().unwrap_or(tools);
+    let reading = run.compared.then(|| every_tool.only_reading());
+    let every_tool = reading.as_ref().unwrap_or(every_tool);
     let all_names = tools.names();
     let initial = tools.sandbox_initial();
     let on = features::read(db, scope, initial).await.map_err(retry)?;
@@ -3301,7 +3307,8 @@ impl AgentLoop<'_> {
                 system: Some(self.system.clone()),
                 context: Some(self.context.clone()).filter(|c| !c.is_empty()),
                 reuse_history: self.reuse_history,
-                brief: answer_now,
+                // Two people wait for it, face to face.
+                brief: answer_now || run.interprets.is_some(),
                 thinking: level,
                 session: Some(run.context_id.unwrap_or(run.conversation_id).to_string()),
                 messages: sent,

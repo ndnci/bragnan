@@ -1822,7 +1822,9 @@
       "too_many_rows": "Cette feuille a plus de lignes qu’un tableau ne peut en contenir ({$tableRows}).",
       "feature_off": "C’est désactivé ici. Un administrateur peut l’activer dans Administration, Fonctionnalités.",
       "someone_else": "Cette tâche appartient à quelqu’un d’autre.",
-      "asks_too_much": "Ce service demande quelque chose que Bragnan ne donne pas."
+      "asks_too_much": "Ce service demande quelque chose que Bragnan ne donne pas.",
+      "no_voice_speaks": "Aucune voix de ce serveur ne parle cette langue : montrez plutôt le texte.",
+      "same_language": "Choisissez deux langues différentes."
     },
     "payload_too_large": "C’est plus volumineux que la limite autorisée.",
     "demo": "Pas disponible dans la démo : sur votre propre Bragnan, ça marche."
@@ -6093,6 +6095,17 @@
     "when": "Partagé le {created}. Le lien fonctionne jusqu’au {expires}.",
     "note": "Ceci est une copie d’une réponse rédigée par un assistant IA. Vérifiez ce qui est important avant de vous y fier."
   },
+  "publicApp": {
+    "title": "Une page créée avec Bragnan",
+    "gone": "Il n’y a rien à cette adresse : la page a été retirée du web, ou l’adresse est incomplète.",
+    "lockedTitle": "Cette page est protégée par un mot de passe",
+    "lockedIntro": "La personne qui vous a donné l’adresse peut vous le fournir.",
+    "password": "Mot de passe",
+    "open": "Ouvrir la page",
+    "read": "Valeurs lues le {at}.",
+    "updated": "Page du {at}.",
+    "note": "Elle a été mise en ligne par une personne qui utilise Bragnan. N’y inscrivez jamais un de vos mots de passe."
+  },
   "sso": {
     "title": "Connexion avec {name}",
     "intro": "Liez votre compte {name} pour vous connecter sans mot de passe. Votre mot de passe et la connexion en deux étapes continuent de fonctionner.",
@@ -6966,6 +6979,36 @@
         "waiting": "« {connection} » attend votre approbation.",
         "read_only": "« {connection} » peut être lue, mais pas modifiée : les boutons de cette app ne peuvent rien envoyer."
       }
+    },
+    "public": {
+      "put": "Mettre en ligne",
+      "there": "En ligne",
+      "title": "{name} en ligne",
+      "intro": "La page de l’app obtient une adresse. Quiconque la possède ouvre la page, sans compte.",
+      "copy": "Les visiteurs voient la page telle qu’elle est aujourd’hui. Lorsque vous modifiez l’app, vous choisissez quand ils voient la nouvelle version.",
+      "sends": "Ses boutons qui envoient quelque chose sont désactivés pour les visiteurs.",
+      "stop": "Vous pouvez la retirer du web à tout moment, ici ou dans Mon Bragnan, Appareils.",
+      "address": "Adresse de la page",
+      "qr": "Code QR de l’adresse",
+      "facts": "En ligne depuis {since} · ouverte {opened, plural, one {# fois} other {# fois}}",
+      "see": "Voir en tant que visiteur",
+      "outdated": "Les visiteurs voient une version plus ancienne",
+      "outdatedBody": "Vous avez modifié l’app depuis. Sa page en ligne est toujours celle du {day}.",
+      "live": "Afficher ce qu’elle lit depuis vos services",
+      "liveHint": "Les visiteurs voient les valeurs que la page lit par vos connexions, relues toutes les quelques minutes au maximum. Si c’est désactivé, elles ne sont pas montrées.",
+      "locked": "Demander un mot de passe",
+      "lockedHint": "Donnez-le à vos visiteurs avec l’adresse.",
+      "password": "Mot de passe",
+      "passwordHint": "6 caractères minimum. N’utilisez pas un de vos mots de passe personnels.",
+      "newPassword": "Nouveau mot de passe",
+      "newPasswordHint": "Laissez vide pour conserver celui en place.",
+      "same": "Rien n’a changé.",
+      "needsPassword": "Écrivez d’abord un mot de passe.",
+      "update": "Afficher la nouvelle version",
+      "remove": "Retirer du web",
+      "mine": "Mes apps en ligne",
+      "mineIntro": "Quiconque possède l’adresse de l’une de ces pages peut l’ouvrir. Retirez celles dont vous n’avez plus besoin.",
+      "withPassword": "avec un mot de passe"
     }
   },
   "skills": {
@@ -12743,6 +12786,12 @@
         "value_on": "Activé : un tel lien a un bouton « Lire ici »",
         "value_off": "Désactivé : un tel lien reste un lien"
       },
+      "feature_public_apps": {
+        "name": "Mettre une app en ligne",
+        "about": "Une app créée à partir d’une réponse obtient une adresse que n’importe qui peut ouvrir sans compte, derrière un mot de passe si son propriétaire le souhaite. Les visiteurs voient une copie de sa page : rien de ce qu’ils font n’envoie quoi que ce soit. Ce que la page lit depuis les propres services de son propriétaire n’est affiché que s’il le décide. Cela nécessite un rôle pouvant partager par lien.",
+        "value_on": "Activé : les personnes dont le rôle le permet peuvent mettre leurs apps en ligne",
+        "value_off": "Désactivé : aucune app n’est mise en ligne, et les adresses déjà données n’ouvrent rien"
+      },
       "feature_read_scans": {
         "name": "Lecture des scans et photos",
         "about": "Les pages scannées et les photos de texte n’ont pas de texte dans le fichier : un modèle qui voit des images retranscrit ce qu’elles disent, page par page. C’est un modèle que chaque personne possède déjà, sur ce serveur ou chez un fournisseur, et il compte dans leurs limites de dépenses.",
@@ -12767,11 +12816,29 @@
         "value_on": "Activé : les personnes peuvent connecter leurs carnets d’adresses",
         "value_off": "Désactivé : aucun carnet d’adresses n’est lu ni donné à l’assistant"
       },
+      "feature_edit_messages": {
+        "name": "Modifier un message",
+        "about": "Chacun peut modifier un message déjà envoyé, et Bragnan y répond à nouveau à partir de là. La première version de la conversation reste, et des flèches sous le message permettent de passer de l’une à l’autre. Désactivé, aucun message ne peut plus être modifié ; les versions déjà existantes peuvent encore être lues.",
+        "value_on": "Activé : chacun peut modifier les messages envoyés",
+        "value_off": "Désactivé : un message reste tel qu’il a été envoyé"
+      },
+      "feature_compare_models": {
+        "name": "Comparer les modèles",
+        "about": "À partir d’un message qu’ils ont envoyé, les gens posent la même question à un maximum de {$comparedModels} autres modèles, parmi ceux qu’ils peuvent choisir, et voient les réponses côte à côte avec leur coût et leur durée. Ces réponses ne font que lire et chercher. La conversation continue à partir de celle qu’ils gardent. Chaque réponse est payée comme un message.",
+        "value_on": "Activé : les gens comparent les modèles qu’ils peuvent choisir",
+        "value_off": "Désactivé : un seul modèle répond à un message"
+      },
       "feature_office_files": {
         "name": "Fichiers Word, Excel et PowerPoint",
         "about": "Bragnan écrit des documents Word, des classeurs Excel et des présentations PowerPoint dans les Fichiers de la personne qui le demande, sur ce serveur et sans bac à sable. Désactivée, les fichiers déjà écrits restent et sont toujours affichés dans les Fichiers.",
         "value_on": "Activé : les utilisateurs peuvent en demander",
         "value_off": "Désactivé : Bragnan écrit uniquement des fichiers texte"
+      },
+      "feature_interpreter": {
+        "name": "Interprète",
+        "about": "Deux personnes parlant deux langues différentes communiquent avec un seul ordinateur ou téléphone : chacune parle de son côté, et Bragnan l’écrit et le dit à voix haute dans la langue de l’autre. Ces conversations sont privées : rien n’en est retenu. Ce qui est dit compte comme des messages.",
+        "value_on": "Activé : les personnes ouvrent l’interprète à côté du champ de message",
+        "value_off": "Désactivé : personne ne le voit"
       },
       "feature_recordings": {
         "name": "Notes des enregistrements",
@@ -14029,10 +14096,77 @@
       "open": "Soutenir sur GitHub"
     }
   },
+  "interpreter": {
+    "title": "Interprète",
+    "hint": "Deux personnes, deux langues : chacune parle, l’autre l’entend dans sa langue.",
+    "about": "Chaque personne appuie sur le microphone de son côté et parle. Bragnan le dit dans la langue de l’autre.",
+    "private": "Cette conversation est privée : Bragnan ne sait rien de vous ici et n’en retient rien. Elle est supprimée comme les autres demandes privées.",
+    "mine": "Votre côté",
+    "theirs": "Le côté de l’autre personne",
+    "language": "Langue",
+    "speak": "Parler en {language}",
+    "type": "Taper en {language}",
+    "write": "Que dire en {language}",
+    "say": "Le dire",
+    "read": "Relire à voix haute",
+    "stopReading": "Arrêter la lecture à voix haute",
+    "working": "Interprétation en cours…",
+    "wait": "Attendez que ce qui vient d’être dit soit interprété.",
+    "empty": "Ce qui est dit sera écrit ici.",
+    "aloud": "Lire à voix haute",
+    "aloudHint": "Désactivé, l’autre personne le lit sur l’écran.",
+    "turns": "Alterner sans rien toucher",
+    "turnsHint": "Une fois la traduction lue, c’est l’autre personne qui est écoutée.",
+    "across": "Face à face",
+    "acrossHint": "Le côté de l’autre personne est retourné, pour un téléphone posé entre vous.",
+    "again": "Recommencer",
+    "failed": "Impossible d’interpréter ceci",
+    "retry": "Réessayer",
+    "stopped": "Arrêté.",
+    "noVoice": "Aucune voix ne parle {language} ici : montrez plutôt l’écran.",
+    "off": "Un administrateur a désactivé l’interprète.",
+    "ways": "Comment ça fonctionne",
+    "listening": "Attendez que ce qui est dit soit terminé."
+  },
   "message": {
     "options": "Options de ce message",
     "whole": "Voir le message complet",
     "yours": "Votre demande",
+    "edit": "Modifier",
+    "editing": "Vous modifiez un message",
+    "editLeave": "Le laisser tel quel",
+    "editAbout": "Je réponds à nouveau à partir d’ici. Ce qui a suivi reste dans l’autre version de la conversation, et ce que j’ai déjà fait n’est pas annulé.",
+    "editWorking": "Arrêtez-le avant de le modifier.",
+    "send": "Envoyer",
+    "notYours": "Seul un message que vous avez écrit, une fois sa réponse terminée, peut être modifié.",
+    "versions": "Versions de ce message",
+    "version": "{at} sur {count}",
+    "previousVersion": "Version précédente de ce message",
+    "nextVersion": "Version suivante de ce message",
+    "compare": {
+      "menu": "Comparer les modèles",
+      "title": "Réponses de plusieurs modèles",
+      "about": "D’autres modèles répondent au même message, à côté de cette réponse. Ils lisent et cherchent, et ne font rien d’autre : rien n’est écrit, envoyé ni enregistré. Chaque réponse est payée comme un message.",
+      "models": "Modèles à interroger",
+      "pick": "Jusqu’à {$comparedModels} modèles à la fois",
+      "ask": "Les interroger",
+      "working": "Arrêtez-le avant de comparer sa réponse.",
+      "waiting": "Attendez les réponses en cours d’écriture.",
+      "notRead": "Les réponses n’ont pas pu être lues. Fermez cette fenêtre et rouvrez-la.",
+      "usual": "Votre modèle habituel",
+      "here": "Dans la conversation",
+      "writing": "Réponse en cours…",
+      "failed": "Ce modèle n’a pas répondu.",
+      "stopped": "Arrêté avant d’avoir répondu.",
+      "keep": "Continuer avec cette réponse",
+      "notYet": "Cette réponse n’est pas encore terminée.",
+      "nothingToKeep": "Il n’y a aucune réponse avec laquelle continuer.",
+      "cost": "Coût",
+      "tokens": "Jetons",
+      "time": "Durée",
+      "started": "{count, plural, one {# modèle répond} other {# modèles répondent}} aussi à ce message. Passez d’une réponse à l’autre avec les flèches sous votre message.",
+      "hereInfo": "La conversation se poursuit à partir de cette réponse."
+    },
     "delete": "Supprimer",
     "sure": "Supprimer cette demande ?",
     "about": "Votre message, sa réponse et ses étapes sont supprimés définitivement. Ce qu’elle a créé, comme des fichiers ou des tâches, et ce que j’en ai retenu restent.",
@@ -14284,6 +14418,11 @@
       "title": "Fermer ces appareils et jetons ?",
       "what": "Ils n’ouvrent plus votre compte. Un programme qui utilise encore l’un des jetons cesse de fonctionner, et l’un de vos appareils doit se reconnecter.",
       "do": "Tout fermer"
+    },
+    "publicApp": {
+      "title": "Retirer « {name} » du web ?",
+      "what": "Son adresse cesse de fonctionner pour tout le monde. Si vous remettez l’app en ligne, elle obtiendra une autre adresse.",
+      "do": "Retirer du web"
     }
   },
   "brief": {

@@ -225,4 +225,15 @@ describe("what the sphere shows of a request", () => {
     expect(after([...step], ["run.status", { status: "cancelled" }])).toBe("idle");
     expect(after(["run.status", { status: "paused" }])).toBe("idle");
   });
+
+  it("waits for the person at a limit, whatever comes of its text after that", () => {
+    expect(
+      after(
+        ["run.status", { status: "running" }],
+        ["run.choices", { reason: "max_steps", choices: [], limit: true }],
+        ["run.status", { status: "paused", limit: "max_steps" }],
+        ["message.delta", { text: "So far", whole: true }],
+      ),
+    ).toBe("waitingConfirmation");
+  });
 });

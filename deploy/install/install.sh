@@ -275,11 +275,14 @@ requests_together|on|||Requests that work together|A person's requests tell each
 wake_phrase|on|||Waking Bragnan by voice|Devices may listen for a phrase, if their owner turns it on
 openai_api|off||sensitive|Other programs talk to Bragnan like to a model|An address that speaks like OpenAI, for editors, chat apps and scripts
 answer_links|on|||Sharing an answer by link|A link shows a copy of an answer, or of a conversation, to anyone who has it
+public_apps|off||sensitive|Putting an app on the web|The page of an app gets an address anyone can open without an account, with a password if wanted
 morning_brief|on|||Morning brief|A summary of the day, at the time each person chooses, for those who turn it on
 read_scans|on|||Reading scans and photos|Scanned pages and photos of text are read by a model that sees pictures
 kept_folders|on|||Folders kept up to date|The documents of a folder people choose in their drives are kept in their memory, and up to date
 memory_tidy|on|||Tidying the memory|Once a week, Bragnan proposes to put together memories that say the same, and to forget what no longer holds
 contacts|on|||Contacts|Bragnan finds an address or a number in the address books people connect: Google, Outlook, iCloud, a file
+edit_messages|on|||Changing a message|People ask an earlier message again in other words, and go from one version of the conversation to the other
+compare_models|on|||Comparing models|Several models answer the same message side by side, with what each one cost, and the person keeps one answer
 office_files|on|||Word, Excel and PowerPoint files|Bragnan writes them in Files, without the sandbox
 outside_media|on|||Videos and sounds of other sites|A YouTube, Vimeo, Dailymotion, SoundCloud or Spotify link plays inside the answer, after a click
 import_assistant|on|||Moving in with the help of the assistant|Over SSH, Bragnan looks at a person's old server, brings what it finds and compares
@@ -288,6 +291,7 @@ tasks_alone|on|||Tasks done alone|The assistant begins by itself the tasks peopl
 automation_care|on|||Automations that improve|The assistant proposes better automations after a few runs, and repairs their programs when they fail
 goals|on|||Goals|The assistant keeps at what a person wants to reach, turn after turn, until it is done or they are needed
 mcp_screens|on|||Screens of connected services|A connected service may show its result in a page of its own under the answer, kept apart from the rest
+interpreter|on|||Interpreter|Two people who speak two languages talk through one screen, which says aloud in one what was said in the other
 recordings|on|||Notes of recordings|What is said in a meeting, a memo or a video is written down, then summed up
 your_browser|off||sensitive|Acting in people's own browsers|With the browser extension, Bragnan reads and uses the sites each person allows, where they are signed in
 your_phone|on|||Asking people's phones|Bragnan asks the phone app for a place, a contact or calendar events, and the person sends it or not
