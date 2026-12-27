@@ -199,6 +199,10 @@ body {
 html:root[data-mantine-color-scheme] {
   --mantine-color-error: var(--danger);
 }
+/* The same for what deletes or signs out in a menu. */
+.mantine-Menu-item[style*="--mantine-color-red-6"] {
+  color: var(--danger);
+}
 /* In dark, Mantine writes a quiet red button almost in white, on a solid dark red that shouts: what deletes must
    still look like it, and an error is read without it. */
 html:root[data-mantine-color-scheme="dark"] {

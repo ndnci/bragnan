@@ -115,6 +115,8 @@ export function Header() {
           // Fixed like the bar: while it is placed, a menu that starts past the right edge would
           // widen a phone's page, and the bar with this button would slide out of view.
           floatingStrategy="fixed"
+          // The focus goes to its first row (`data-autofocus`), not to an element without a name before it.
+          withInitialFocusPlaceholder={false}
         >
           <Tooltip label={account} disabled={avatarOpen}>
             <Menu.Target>
@@ -142,9 +144,10 @@ export function Header() {
             {workspaces.length > 0 && (
               <>
                 <Menu.Label>{t("workspaces.switch")}</Menu.Label>
-                {workspaces.map((w) => (
+                {workspaces.map((w, i) => (
                   <Row key={w.id} id={workspaceRow(w.id)} name={label(w)}>
                     <Menu.Item
+                      data-autofocus={i === 0 || undefined}
                       // Choosing one changes what Files shows: the screenshot tour leaves it alone.
                       data-tour="skip"
                       pe={40}
@@ -164,11 +167,12 @@ export function Header() {
                 <Menu.Divider />
               </>
             )}
-            {places.map(({ id, icon: Icon }) => (
+            {places.map(({ id, icon: Icon }, i) => (
               <div key={id}>
                 {id === "account" && <Menu.Divider />}
                 <Row id={id} name={t(`menu.items.${id}.label`)}>
                   <Menu.Item
+                    data-autofocus={(i === 0 && workspaces.length === 0) || undefined}
                     pe={40}
                     data-guide={sphere ? undefined : `menu.${id}`}
                     leftSection={<Icon size={17} stroke={1.6} className="text-muted" aria-hidden="true" />}
