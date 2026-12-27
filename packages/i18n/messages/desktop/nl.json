@@ -129,7 +129,7 @@
     "open": "Deze computer",
     "title": "Wat Bragnan mag doen op deze computer",
     "back": "Terug",
-    "intro": "Jouw assistent op {host} kan bestanden openen, programma's starten, jouw scherm zien en je muis en toetsenbord hier gebruiken, alleen wat je hieronder kiest. Niemand kan deze keuze wijzigen via jouw Bragnan.",
+    "intro": "Je assistent op {host} kan bestanden openen, programma's starten, werk geven aan een codeeragent, je scherm bekijken en je muis en toetsenbord hier gebruiken, alleen wat je hieronder kiest. Niemand kan deze keuze wijzigen vanaf je Bragnan.",
     "careful": "Wie de controle over die Bragnan krijgt, kan hier doen wat je toestaat zonder dat er wordt gevraagd. Sta alleen toe wat je nodig hebt.",
     "on": "Laat het op deze computer werken",
     "off": "Uitschakelen",
@@ -188,7 +188,9 @@
       "stop": "Je hebt alles gestopt",
       "start": "Je laat Bragnan weer werken",
       "other": "Een opdracht",
-      "act": "Muis en toetsenbord"
+      "act": "Muis en toetsenbord",
+      "code": "Geef werk aan een codeeragent",
+      "step": "Wat een codeeragent vroeg"
     },
     "acts": {
       "press": "Op “{name}” drukken",
@@ -204,14 +206,21 @@
       "begins": "gestart",
       "failed": "lukte niet",
       "refused": "geweigerd",
-      "stopped": "gestopt"
+      "stopped": "gestopt",
+      "allowed": "toegestaan"
     },
     "hands": "Muis en toetsenbord",
     "handsHelp": "Het drukt op knoppen, vult velden in en scrollt in het venster ervoor, voor wat je vraagt. Er wordt altijd gevraagd: jouw ja geldt voor één verzoek, maximaal {minutes} minuten. Het stopt wanneer je de muis beweegt. Het schrijft nooit in een wachtwoordveld en blijft uit wachtwoordbeheerders, terminals, de vragen van je systeem en Bragnan zelf.",
     "handsFirst": "Sta eerst het scherm toe: het gebruikt alleen wat het ziet.",
     "handsHere": "Voor het scherm wordt de vraag op deze computer gesteld. Hiervoor ook: elke stap toont het scherm.",
     "handsMac": "Nog niet op macOS: macOS vergeet deze toestemming bij elke update van een app die niet is ondertekend.",
-    "handsWayland": "Op proef op dit systeem: het drukt alleen in en vult in wat programma's aan schermlezers aanbieden. Het kan de muis niet verplaatsen noch vrij typen. Andere vensters kunnen over de balk liggen die zegt dat Bragnan jouw computer gebruikt: het pictogram bij de klok stopt het altijd."
+    "handsWayland": "Op proef op dit systeem: het drukt alleen in en vult in wat programma's aan schermlezers aanbieden. Het kan de muis niet verplaatsen noch vrij typen. Andere vensters kunnen over de balk liggen die zegt dat Bragnan jouw computer gebruikt: het pictogram bij de klok stopt het altijd.",
+    "agents": "Codeeragenten",
+    "agentsHelp": "Je assistent kan werk geven aan een codeeragent die je op deze computer hebt geïnstalleerd en waarmee je bent aangemeld. Het werkt in de mappen hierboven waar Bragnan kan lezen en wijzigen, op je eigen account bij de maker, die bijhoudt wat het gebruikt.",
+    "noAgent": "Hier is er geen gevonden. Bragnan kan werk geven aan: {known}.",
+    "agentsHeld": "Een codeeragent heeft dezelfde rechten als jij op deze computer: Bragnan geeft de vragen door die het stelt, en kan er geen achterhouden die niet vraagt.",
+    "commandsAsked": "Vraag voor elk commando",
+    "commandsAlone": "Start commando's zelfstandig"
   },
   "ask": {
     "title": "{host} vraagt om iets te doen op deze computer",
@@ -247,7 +256,18 @@
       "type": "Eerst schrijft het dit",
       "keys": "Eerst drukt het deze toetsen in",
       "scroll": "Eerst scrollt het"
-    }
+    },
+    "code": "Geef dit werk aan {agent}",
+    "codeHelp": "{agent} werkt zelfstandig in deze map. Je wordt opnieuw gevraagd voordat er iets uit gaat.",
+    "code_settings": "Vertrouw de instellingen van dit project: {agent} volgt ze, en ze kunnen zelfstandig commando's starten. Bekijk ze eerst",
+    "step_run": "{agent} wil een commando starten",
+    "step_change": "{agent} wil bestanden buiten zijn map wijzigen",
+    "step_read": "{agent} wil buiten zijn map lezen",
+    "step_fetch": "{agent} wil een adres openen",
+    "step_other": "{agent} wil hiermee doorgaan",
+    "task": "Het werk",
+    "command": "Het commando",
+    "itsWords": "Wat het ervan zegt"
   },
   "hands": {
     "using": "Bragnan gebruikt je muis en toetsenbord",

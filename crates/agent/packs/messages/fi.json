@@ -1,0 +1,120 @@
+{
+  "everyday": {
+    "name": "Arki",
+    "about": "Suunnittele päivä ja ateriat, pidä ostoslistaa, äläkä koskaan unohda syntymäpäivää tai vanhenevaa passia.",
+    "automations": {
+      "birthdays": {
+        "name": "Kuukauden syntymäpäivät",
+        "request": "Katso tuntemiani ihmisiä ja kalenteristani seuraavan viiden viikon syntymäpäiviä. Kerro jokaisesta päivämäärä, ikä jos tiedossa, ja kaksi lahjaideaa, jotka sopivat siihen, mitä tiedät henkilöstä. Jos ei ole yhtään, sano ettei ole mitään uutta."
+      },
+      "papers": {
+        "name": "Vanhenevat asiakirjat",
+        "request": "Etsi muististani, tehtävistäni ja tiedostoistani asiakirjoja, sopimuksia ja kortteja, jotka vanhenevat seuraavan kuuden kuukauden aikana: henkilöllisyystodistukset, vakuutukset, tilaukset, ajoneuvotarkastukset. Listaa ne päivämäärän mukaan ja kerro mitä kullekin pitää tehdä ja kuinka kauan ennen. Jos ei ole yhtään, sano ettei ole mitään uutta."
+      },
+      "week-ahead": {
+        "name": "Tuleva viikko",
+        "request": "Valmistele viikkoni: lue kalenterini, tehtäväni ja muistutukseni seuraavien seitsemän päivän ajalta. Kerro mitä kukin päivä pitää sisällään, mitä on ristiriidassa ja mitä valmistella, ja ehdota sitten yksinkertaisia illallisia viikolle yhdellä ostoslistalla. Älä muuta mitään: ehdota, ja minä vastaan."
+      }
+    },
+    "instructions": {
+      "before-shops": "Kun kysyn mitä laittaa ruoaksi, lähde siitä mitä sanoin olevan kotona ja siitä mitä pöytäni ihmiset eivät syö.",
+      "short-lists": "Arjen asioissa vastaa lyhyellä listalla, jota voin seurata puhelimellani."
+    }
+  },
+  "freelancer": {
+    "name": "Yrittäjä",
+    "about": "Seuraa asiakkaita ja vastaamattomia sähköposteja, lue sopimuksia, valmistele kokouksia ja kokoa kuukauden kulut.",
+    "automations": {
+      "month-end": {
+        "name": "Päättyvä kuukausi",
+        "request": "Valmistele viime kuun tilit: etsi laskut ja kuitit tiedostoistani ja sähköposteistani, ja tee taulukko, jossa on päivämäärä, toimittaja tai asiakas, summa, vero ja asiakirja. Kerro mikä puuttuu tai on epäselvää. Älä lähetä mitään kenellekään."
+      },
+      "unanswered": {
+        "name": "Asiakkaat, jotka eivät ole vastanneet",
+        "request": "Etsi sähköposteistani ja tehtävistäni asiakkaita, jotka ovat olleet minulle vastauksen, asiakirjan tai maksun velkaa yli viikon. Kerro jokaisesta mitä odotetaan ja mistä lähtien, ja kirjoita lyhyt ja kohtelias muistutus, jonka voin lukea. Älä lähetä mitään itse."
+      }
+    },
+    "connections": {
+      "clockify": "Tietääksesi kuhunkin asiakkaaseen käytetyn ajan."
+    },
+    "instructions": {
+      "amounts": "Asiakastyössäni kirjoita aina summat valuuttoineen ja kerro, sisältääkö hinta veron.",
+      "never-promise": "Kun kirjoitat asiakkaalle puolestani, älä koskaan lupaa hintaa, päivämäärää tai alennusta, jota en ole antanut."
+    }
+  },
+  "job-search": {
+    "name": "Työnhaku",
+    "about": "Löydä työpaikkoja, kirjoita hakemuksia, jotka sopivat kuhunkin, valmistaudu haastatteluihin ja seuraa niitä, jotka pysyvät hiljaa.",
+    "automations": {
+      "new-offers": {
+        "name": "Uudet työpaikat",
+        "request": "Etsi verkosta viime päivinä julkaistuja työpaikkailmoituksia, jotka sopivat siihen, mitä tiedät haustani: ala, paikka, sopimus, palkka. Kerro jokaisesta otsikko, yritys, paikka, linkki ja miksi se sopii. Jätä pois ne, jotka olet jo näyttänyt. Jos ei ole yhtään, sano ettei ole mitään uutta."
+      },
+      "silent-ones": {
+        "name": "Hakemukset ilman vastausta",
+        "request": "Etsi tehtävistäni ja sähköposteistani hakemuksia, jotka on lähetetty yli viikko sitten eikä niihin ole vastattu. Ehdota jokaiselle lyhyttä seurantaviestiä, jonka voin lukea. Älä lähetä mitään itse. Jos ei ole yhtään, sano ettei ole mitään uutta."
+      }
+    },
+    "instructions": {
+      "keep-track": "Kun haen jonnekin, ehdota tehtävää, jossa on yritys, tehtävä, päivämäärä ja seurantapäivä.",
+      "true-facts": "Hakemuksissani älä koskaan keksi tutkintoa, kokemusta tai lukua: kysy minulta, kun jotain puuttuu."
+    }
+  },
+  "student": {
+    "name": "Opinnot",
+    "about": "Ymmärrä oppitunti, kertaa vähän joka päivä, tarkista lähde ja palauta siistit asiakirjat.",
+    "automations": {
+      "deadlines": {
+        "name": "Tulevat kotitehtävät ja kokeet",
+        "request": "Katso kalenteristani ja tehtävistäni kotitehtäviä, kokeita ja määräaikoja seuraavan kahden viikon ajalta. Anna ne päivämäärän mukaan ja ehdota miten jakaa työ päivä kerrallaan. Jos ei ole yhtään, sano ettei ole mitään uutta."
+      },
+      "short-quiz": {
+        "name": "Viisi kysymystä kertausta varten",
+        "request": "Valmistele tietovisa, jossa on viisi lyhyttä kysymystä siitä, mitä olen viimeksi opiskellut, ja yksi kysymys vanhemmasta asiasta. Älä anna vastauksia: odota minun vastauksiani, ja korjaa ne sitten. Jos et tiedä mitä opiskelen, kysy minulta."
+      }
+    },
+    "instructions": {
+      "sources": "Opinnoissani anna lähde jokaiselle tosiasialle ja sano, kun et ole varma.",
+      "steps-first": "Kun pyydän apua tehtävään, selitä vaiheet ja anna minun yrittää ennen kuin annat vastauksen."
+    }
+  },
+  "creator": {
+    "name": "Sisällöntuotanto",
+    "about": "Löydä ideoita, kirjoita julkaisuja omalla äänelläsi, seuraa aiheitasi ja tee kuvat.",
+    "automations": {
+      "three-ideas": {
+        "name": "Kolme ideaa viikolle",
+        "request": "Ehdota kolmea ideaa viikon julkaisuiksi aiheistani ja siitä, mitä verkossa on viime aikoina tapahtunut. Kerro jokaisesta näkökulma, ensimmäinen lause, paras päivä julkaista ja lähteet. Älä julkaise mitään."
+      },
+      "week-review": {
+        "name": "Viikko katsauksessa",
+        "request": "Katso, mitä olen tällä viikolla valmistellut tai julkaissut tiedostoissani, tehtävissäni ja keskusteluissamme. Kerro muutamalla rivillä, mitä tehtiin, mitä jätettiin sivuun, ja yksi asia kokeiltavaksi ensi viikolla."
+      }
+    },
+    "instructions": {
+      "my-voice": "Kun kirjoitat julkaisun puolestani, ota sävy niistä teksteistä, jotka olen kirjoittanut, ja vältä sanoja, jotka kuulostavat mainokselta.",
+      "pictures-rights": "Kun kuva tai lainaus ei ole minun, kerro kenen se on ja saanko käyttää sitä."
+    }
+  },
+  "developer": {
+    "name": "Ohjelmistokehitys",
+    "about": "Arvioi koodia, kirjoita selkeitä bugiraportteja ja julkaisutietoja, ja löydä mistä ongelma johtuu.",
+    "automations": {
+      "since-yesterday": {
+        "name": "Eilisestä lähtien repositorioissani",
+        "request": "Katso GitHub-repositorioitani, mitä on muuttunut eilisestä lähtien: vetopyynnöt, jotka odottavat minua, arvostelut, uudet ongelmat ja epäonnistuneet tarkistukset. Aloita siitä, mikä estää jotakuta. Jos mikään ei ole muuttunut, sano ettei ole mitään uutta."
+      },
+      "week-notes": {
+        "name": "Viikon muistiinpanot",
+        "request": "Tämän viikon repositorioihini yhdistetyistä vetopyynnöistä kirjoita muistiinpanoja, jotka käyttäjä ymmärtää: mitä on uutta, mitä on korjattu ja mitä heidän on tehtävä. Älä julkaise mitään."
+      }
+    },
+    "connections": {
+      "linear": "Löytääksesi tiketit ja mitä kukin odottaa."
+    },
+    "instructions": {
+      "say-untested": "Kun annat minulle koodia, jota et ole ajanut, kerro se.",
+      "small-changes": "Koodin osalta ehdota pienintä muutosta, joka ratkaisee ongelman, ja kerro mitä se saattaa rikkoa."
+    }
+  }
+}

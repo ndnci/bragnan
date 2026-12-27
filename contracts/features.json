@@ -248,6 +248,16 @@
       "tools": ["set_goal"]
     },
     {
+      "id": "packs",
+      "name": "Packs",
+      "about": "Skills, automations, connections and instructions that go together, added at once and taken away at once",
+      "group": "work",
+      "switch": "own",
+      "default": true,
+      "section": "features",
+      "tools": ["list_packs", "add_pack"]
+    },
+    {
       "id": "mcp_screens",
       "name": "Screens of connected services",
       "about": "A connected service may show its result in a page of its own under the answer, kept apart from the rest",
@@ -320,6 +330,38 @@
       "tools": ["my_browser_read", "my_browser_act"]
     },
     {
+      "id": "coding_agents",
+      "name": "Coding agents on people's computers",
+      "about": "Bragnan gives work to Claude Code, Codex and others that people installed on their own computer",
+      "group": "web",
+      "switch": "own",
+      "default": false,
+      "sensitive": true,
+      "section": "features",
+      "tools": ["computer_code"]
+    },
+    {
+      "id": "demonstrations",
+      "name": "Learning from a demonstration",
+      "about": "People show on their screen how they do something, and Bragnan writes a skill from the pictures they keep and from what they said",
+      "group": "work",
+      "switch": "own",
+      "default": false,
+      "sensitive": true,
+      "experimental": true,
+      "section": "features"
+    },
+    {
+      "id": "outside_agents",
+      "name": "Agents outside Bragnan",
+      "about": "People add agents that run elsewhere and speak A2A, and Bragnan asks them things or gives them work",
+      "group": "access",
+      "switch": "own",
+      "default": false,
+      "sensitive": true,
+      "section": "features"
+    },
+    {
       "id": "your_phone",
       "name": "Asking people's phones",
       "about": "Bragnan asks the phone app for a place, a contact or calendar events, and the person sends it or not",
@@ -346,6 +388,15 @@
       "group": "guard",
       "switch": "own",
       "default": true,
+      "section": "features"
+    },
+    {
+      "id": "own_checks",
+      "name": "Your own checks",
+      "about": "People write a few lines of JavaScript that run before or after an action, and can have Bragnan ask, refuse, or hide part of a result",
+      "group": "guard",
+      "switch": "own",
+      "default": false,
       "section": "features"
     },
     {

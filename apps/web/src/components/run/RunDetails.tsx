@@ -245,6 +245,7 @@ function routingText(
 const OPENABLE = new Set([
   "task",
   "goal",
+  "pack",
   "automation",
   "person",
   "file",

@@ -35,7 +35,14 @@ impl Reach {
 
     pub(crate) fn on(rights: Rights, own: &Path, home: Option<&Path>, named: Vec<PathBuf>) -> Self {
         let mut runs = Vec::new();
-        for path in rights.programs.iter().map(|p| &p.path).chain(&named) {
+        let agents = rights.agents.iter().map(|a| &a.path);
+        for path in rights
+            .programs
+            .iter()
+            .map(|p| &p.path)
+            .chain(agents)
+            .chain(&named)
+        {
             runs.extend(trail(path));
         }
         // The folder above holds the other sessions of the same program.
@@ -72,7 +79,7 @@ impl Reach {
             self.check(folder, path, what.changes())
         };
         let each: Vec<Result<(), Failed>> = match what {
-            What::Rights {} | What::Run { .. } => return Ok(()),
+            What::Rights {} | What::Run { .. } | What::Code { .. } => return Ok(()),
             What::Move { moves } => moves
                 .iter()
                 .map(|m| one(&m.from).and_then(|()| one(&m.to)))
@@ -347,15 +354,25 @@ fn starts_by_itself(path: &Path) -> bool {
         ".tmux.conf",
         ".emacs.d",
         ".cargo",
+        ".claude",
+        ".codex",
+        ".copilot",
+        ".cursor",
         ".devcontainer",
+        ".gemini",
         ".git",
         ".gitconfig",
         ".husky",
         ".idea",
+        ".mcp.json",
+        ".opencode",
+        ".vibe",
         ".vscode",
         "autostart",
         "launchagents",
         "launchdaemons",
+        "opencode.json",
+        "opencode.jsonc",
         "site-packages",
         "startup",
         "profile.ps1",

@@ -68,6 +68,8 @@ pub const TABLES: &[Table] = &[
     t("wake_phrases", Member),
     // The member's own; those of the instance name nobody.
     t("ways_out", Member),
+    // The member's own checks, as they wrote them.
+    t("own_checks", Member),
     t("api_connections", Member),
     t("api_operations", Row("connection_id", "api_connections")),
     t("folders", Workspace),
@@ -144,6 +146,9 @@ pub const TABLES: &[Table] = &[
     told("skill_changes", Row("skill_id", "skills")),
     told("skill_uses", Row("skill_id", "skills")),
     t("skill_shipped", Member),
+    // Which packs were added and what each one brought; what it brought is in its own table.
+    t("packs", Member),
+    t("pack_items", Row("pack_id", "packs")),
     t("app_installs", Member),
     t("app_secrets", Member),
     // Which of their connections each installed app uses.

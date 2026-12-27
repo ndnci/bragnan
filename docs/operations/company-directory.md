@@ -42,7 +42,7 @@ The sign-in page then has **Continue with …**, and people link an account they
 | Who asked | Only an answer to a request of Bragnan, in the browser that started it, once, within ten minutes |
 | A sign-in started from the provider's page of applications | Refused: people start from Bragnan. Give that page the address `<BRAGNAN_PUBLIC_URL>/api/v1/auth/saml/start` |
 | Encrypted assertions | Not read: turn encryption off for this application. The answer travels over HTTPS |
-| Signed requests | Not sent: turn off the option that requires them |
+| Signed requests | Not sent: turn off the option that requires them. Keycloak has it on, even after it read the file above: **Client signature required**, in the **Keys** of the client |
 | Signing out | Of Bragnan only |
 
 ## LDAP

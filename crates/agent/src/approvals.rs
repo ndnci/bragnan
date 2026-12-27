@@ -47,6 +47,11 @@ pub const TRAP: &str = "trap";
 /// The second opinion found that it does not fit what was asked (ADR-0195).
 pub const SECOND_OPINION: &str = "second_opinion";
 
+/// A check that the person or their administrator wrote asks (ADR-0212).
+pub const OWN_CHECK: &str = "own_check";
+/// Such a check did not work: nobody knows what it would have said.
+pub const OWN_CHECK_FAILED: &str = "own_check_failed";
+
 /// Why an approval is asked beyond the tool's own rule.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Reason {
@@ -57,6 +62,10 @@ pub enum Reason {
     Trap,
     /// With the words of who looked at it; empty when nobody could.
     SecondOpinion(String),
+    /// Its name, and the reason it gives.
+    OwnCheck(String),
+    /// Its name.
+    OwnCheckFailed(String),
 }
 
 impl Reason {
@@ -72,6 +81,8 @@ impl Reason {
             Reason::Secret(_) => SECRET,
             Reason::Trap => TRAP,
             Reason::SecondOpinion(_) => SECOND_OPINION,
+            Reason::OwnCheck(_) => OWN_CHECK,
+            Reason::OwnCheckFailed(_) => OWN_CHECK_FAILED,
         }
     }
 
@@ -80,13 +91,17 @@ impl Reason {
         match self {
             Reason::Secret(leak) => Some(leak.as_str()),
             Reason::SecondOpinion(why) => Some(why.as_str()).filter(|w| !w.is_empty()),
+            Reason::OwnCheck(said) | Reason::OwnCheckFailed(said) => Some(said),
             Reason::OutsideContent | Reason::UnknownAddress(_) | Reason::Trap => None,
         }
     }
 }
 
 fn alone(reason: &str) -> bool {
-    matches!(reason, SECRET | TRAP | SECOND_OPINION)
+    matches!(
+        reason,
+        SECRET | TRAP | SECOND_OPINION | OWN_CHECK | OWN_CHECK_FAILED
+    )
 }
 
 #[derive(Debug, Clone, Serialize, sqlx::FromRow)]
@@ -104,10 +119,10 @@ pub struct Approval {
     pub status: String,
     pub remember: Option<String>,
     /// [`OUTSIDE_CONTENT`] or [`UNKNOWN_ADDRESS`] when asked because of outside content; [`SECRET`], [`TRAP`]
-    /// or [`SECOND_OPINION`]; `None` for the tool's own rule.
+    /// or [`SECOND_OPINION`]; [`OWN_CHECK`] or [`OWN_CHECK_FAILED`]; `None` for the tool's own rule.
     pub reason: Option<String>,
     /// For [`SECRET`], what it would send (`private_key`, `key` or `card`); for [`SECOND_OPINION`], why, in
-    /// the person's language.
+    /// the person's language; for a check that somebody wrote, its name and what it says.
     pub reason_detail: Option<String>,
     /// The site of the address to open, for [`UNKNOWN_ADDRESS`].
     pub site: Option<String>,

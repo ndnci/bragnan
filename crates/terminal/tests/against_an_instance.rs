@@ -5,6 +5,7 @@ use std::io::Write as _;
 use std::path::PathBuf;
 use std::process::{Command, Output, Stdio};
 use std::sync::{Arc, Mutex};
+use std::time::Duration;
 
 use aws_lc_rs::{digest, signature, signature::KeyPair as _};
 use axum::extract::{Query, State};
@@ -14,6 +15,8 @@ use axum::routing::{get, post};
 use axum::{Json, Router};
 use base64::{Engine as _, engine::general_purpose::URL_SAFE_NO_PAD};
 use serde_json::{Value, json};
+use tokio::io::{AsyncBufReadExt as _, AsyncWriteExt as _, BufReader, Lines};
+use tokio::process::ChildStdout;
 
 const RUN: &str = "01900000-0000-7000-8000-0000aaaa1111";
 const FILE: &str = "01900000-0000-7000-8000-0000bbbb2222";
@@ -24,6 +27,8 @@ struct Seen {
     file: Mutex<(i64, String)>,
     /// The answer of the request waits for an approval.
     asks: Mutex<bool>,
+    /// What this approval puts at stake.
+    risk: Mutex<&'static str>,
     fingerprint: String,
     document: Value,
 }
@@ -125,6 +130,7 @@ async fn instance() -> (String, Shared) {
         heard: Mutex::default(),
         file: Mutex::new((1, "one\n".into())),
         asks: Mutex::new(false),
+        risk: Mutex::new("sensitive"),
         fingerprint,
         document: json!({ "document": document, "signature": proof }),
     });
@@ -142,6 +148,16 @@ async fn instance() -> (String, Shared) {
     let run = |State(seen): State<Shared>, Json(sent): Json<Value>| async move {
         seen.hear("run", sent);
         Json(json!({ "run": { "id": RUN, "conversation_id": "a-conversation" } }))
+    };
+    let decide = |State(seen): State<Shared>, Json(sent): Json<Value>| async move {
+        seen.hear("decide", sent);
+        *seen.asks.lock().unwrap() = false;
+        Json(json!({}))
+    };
+    let cancel = |State(seen): State<Shared>| async move {
+        seen.hear("cancel", json!(true));
+        *seen.asks.lock().unwrap() = false;
+        Json(json!({}))
     };
     let files = |State(seen): State<Shared>| async move {
         let version = seen.file.lock().unwrap().0;
@@ -163,8 +179,14 @@ async fn instance() -> (String, Shared) {
         .route("/api/v1/runs/{id}/events/stream", get(events))
         .route(
             "/api/v1/approvals",
-            get(|| async { Json(json!([{ "id": "an-approval", "run_id": RUN, "title": "Pay" }])) }),
+            get(|State(s): State<Shared>| async move {
+                let risk = *s.risk.lock().unwrap();
+                let one = json!({ "id": "an-approval", "run_id": RUN, "title": "Pay", "summary": "Pay: 12 EUR", "risk": risk });
+                Json(json!(if *s.asks.lock().unwrap() { vec![one] } else { vec![] }))
+            }),
         )
+        .route("/api/v1/approvals/{id}/decide", post(decide))
+        .route("/api/v1/runs/{id}/cancel", post(cancel))
         .route("/api/v1/files", get(files))
         .route("/api/v1/files/upload", post(upload))
         .route(
@@ -189,7 +211,7 @@ impl Home {
         Self(folder)
     }
 
-    async fn run(&self, words: &[&str], piped: &str) -> Output {
+    fn command(&self, words: &[&str]) -> Command {
         let mut command = Command::new(env!("CARGO_BIN_EXE_bragnan-terminal"));
         command
             .args(words)
@@ -201,6 +223,11 @@ impl Home {
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
             .stderr(Stdio::piped());
+        command
+    }
+
+    async fn run(&self, words: &[&str], piped: &str) -> Output {
+        let mut command = self.command(words);
         let piped = piped.to_owned();
         tokio::task::spawn_blocking(move || {
             let mut child = command.spawn().unwrap();
@@ -349,4 +376,205 @@ async fn a_file_is_edited_from_the_version_that_was_read() {
         .find_map(|l| l.strip_prefix("Your text is kept in "))
         .unwrap();
     assert_eq!(std::fs::read_to_string(kept).unwrap(), "one\ntwo\nmine\n");
+}
+
+/// A code editor that started the program, and speaks its protocol with it.
+struct Editor {
+    child: tokio::process::Child,
+    lines: Lines<BufReader<ChildStdout>>,
+    next: u64,
+}
+
+impl Editor {
+    fn start(home: &Home) -> Self {
+        let mut command = tokio::process::Command::from(home.command(&["acp"]));
+        let mut child = command
+            .stderr(Stdio::inherit())
+            .kill_on_drop(true)
+            .spawn()
+            .unwrap();
+        let lines = BufReader::new(child.stdout.take().unwrap()).lines();
+        Self {
+            child,
+            lines,
+            next: 0,
+        }
+    }
+
+    async fn write(&mut self, message: Value) {
+        let line = format!("{message}\n");
+        let to = self.child.stdin.as_mut().unwrap();
+        to.write_all(line.as_bytes()).await.unwrap();
+    }
+
+    async fn ask(&mut self, method: &str, params: Value) -> u64 {
+        self.next += 1;
+        let id = self.next;
+        self.write(json!({ "jsonrpc": "2.0", "id": id, "method": method, "params": params }))
+            .await;
+        id
+    }
+
+    /// The next messages, up to the one that `is` wants.
+    async fn until(&mut self, is: impl Fn(&Value) -> bool) -> Vec<Value> {
+        let mut all = Vec::new();
+        let waits = async {
+            loop {
+                let line = self.lines.next_line().await.unwrap().expect("the program ended");
+                // Nothing else is ever written there.
+                let message: Value = serde_json::from_str(&line).unwrap();
+                let last = is(&message);
+                all.push(message);
+                if last {
+                    return;
+                }
+            }
+        };
+        let over = tokio::time::timeout(Duration::from_secs(20), waits).await;
+        assert!(over.is_ok(), "it did not come: {all:?}");
+        all
+    }
+
+    async fn answer(&mut self, method: &str, params: Value) -> Value {
+        let id = self.ask(method, params).await;
+        self.until(|m| m["id"] == id && m["method"].is_null())
+            .await
+            .pop()
+            .unwrap()
+    }
+
+    async fn session(&mut self) -> String {
+        let made = self
+            .answer("session/new", json!({ "cwd": "/work/site", "mcpServers": [] }))
+            .await;
+        made["result"]["sessionId"].as_str().unwrap().to_owned()
+    }
+}
+
+fn prompt(session: &str, text: &str) -> Value {
+    json!({ "sessionId": session, "prompt": [{ "type": "text", "text": text }] })
+}
+
+/// What the assistant wrote.
+fn wrote(all: &[Value]) -> String {
+    all.iter()
+        .map(|m| &m["params"]["update"])
+        .filter(|u| u["sessionUpdate"] == "agent_message_chunk")
+        .filter_map(|u| u["content"]["text"].as_str())
+        .collect()
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn a_code_editor_talks_with_it() {
+    let (url, seen) = instance().await;
+    let home = Home::new();
+    let hello = json!({ "protocolVersion": 1, "clientCapabilities": { "auth": { "terminal": true } } });
+
+    // Not paired yet: the editor learns how.
+    let mut editor = Editor::start(&home);
+    let said = editor.answer("initialize", hello.clone()).await;
+    assert_eq!(said["result"]["protocolVersion"], 1);
+    assert_eq!(said["result"]["authMethods"][0]["args"], json!(["--pair"]));
+    let refused = editor
+        .answer("session/new", json!({ "cwd": "/work/site", "mcpServers": [] }))
+        .await;
+    assert_eq!(refused["error"]["code"], -32000);
+    drop(editor);
+
+    paired(&home, &url, &seen).await;
+    let mut editor = Editor::start(&home);
+    editor.answer("initialize", hello).await;
+    let session = editor.session().await;
+    let id = editor.ask("session/prompt", prompt(&session, "How is it?")).await;
+    let all = editor.until(|m| m["id"] == id).await;
+    assert_eq!(all.last().unwrap()["result"]["stopReason"], "end_turn");
+    assert_eq!(wrote(&all), "It is **sunny**2J.\n\n");
+    let steps: Vec<&Value> = all
+        .iter()
+        .map(|m| &m["params"]["update"])
+        .filter(|u| u["sessionUpdate"] == "tool_call")
+        .collect();
+    assert_eq!((steps.len(), &steps[0]["title"]), (1, &json!("Search the web")));
+    let sent = seen.last("run");
+    assert_eq!(sent["new_topic"], true);
+    assert!(
+        sent["text"]
+            .as_str()
+            .unwrap()
+            .contains("in the folder /work/site")
+    );
+
+    // The same conversation goes on.
+    let id = editor.ask("session/prompt", prompt(&session, "And now?")).await;
+    editor.until(|m| m["id"] == id).await;
+    let sent = seen.last("run");
+    assert_eq!(
+        (&sent["text"], &sent["conversation_id"], &sent["new_topic"]),
+        (&json!("And now?"), &json!("a-conversation"), &json!(false))
+    );
+
+    let unknown = editor
+        .answer("session/fork", json!({ "sessionId": session }))
+        .await;
+    assert_eq!(unknown["error"]["code"], -32601);
+    let gone = editor.answer("session/prompt", prompt("another", "Hello")).await;
+    assert_eq!(gone["error"]["code"], -32002);
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn an_editor_approves_for_this_time_and_nothing_critical() {
+    let (url, seen) = instance().await;
+    let home = Home::new();
+    paired(&home, &url, &seen).await;
+    let mut editor = Editor::start(&home);
+    let session = editor.session().await;
+
+    *seen.asks.lock().unwrap() = true;
+    let id = editor.ask("session/prompt", prompt(&session, "Pay")).await;
+    let asked = editor
+        .until(|m| m["method"] == "session/request_permission")
+        .await
+        .pop()
+        .unwrap();
+    let kinds: Vec<&Value> = asked["params"]["options"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|o| &o["kind"])
+        .collect();
+    assert_eq!(kinds, ["allow_once", "reject_once"]);
+    assert!(asked.to_string().contains("12 EUR"));
+    let yes = json!({ "outcome": { "outcome": "selected", "optionId": "allow" } });
+    editor
+        .write(json!({ "jsonrpc": "2.0", "id": asked["id"], "result": yes }))
+        .await;
+    let all = editor.until(|m| m["id"] == id && m["method"].is_null()).await;
+    assert_eq!(all.last().unwrap()["result"]["stopReason"], "end_turn");
+    assert_eq!(
+        seen.last("decide"),
+        json!({ "approve": true, "remember": "once" })
+    );
+
+    // What cannot be undone is answered in the app: the editor waits, and cannot say yes.
+    seen.heard.lock().unwrap().clear();
+    *seen.risk.lock().unwrap() = "critical";
+    *seen.asks.lock().unwrap() = true;
+    let id = editor.ask("session/prompt", prompt(&session, "Pay")).await;
+    let link = format!("{url}/inbox/an-approval");
+    let mut all = editor.until(|m| m.to_string().contains(&link)).await;
+    *seen.asks.lock().unwrap() = false;
+    all.extend(editor.until(|m| m["id"] == id && m["method"].is_null()).await);
+    assert!(all.iter().all(|m| m["method"] != "session/request_permission"));
+    assert_eq!(seen.last("decide"), Value::Null);
+
+    // Stopped from the editor while it waits.
+    *seen.asks.lock().unwrap() = true;
+    let id = editor.ask("session/prompt", prompt(&session, "Pay")).await;
+    editor.until(|m| m.to_string().contains(&link)).await;
+    editor
+        .write(json!({ "jsonrpc": "2.0", "method": "session/cancel", "params": { "sessionId": session } }))
+        .await;
+    let all = editor.until(|m| m["id"] == id && m["method"].is_null()).await;
+    assert_eq!(all.last().unwrap()["result"]["stopReason"], "cancelled");
+    assert_eq!(seen.last("cancel"), true);
 }

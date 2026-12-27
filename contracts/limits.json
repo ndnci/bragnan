@@ -32,6 +32,16 @@
   "tidyUndoDays": { "value": 30, "file": "crates/memory/src/tidy.rs", "find": "UNDO_DAYS: i32 = " },
   "hiddenWords": { "value": 100, "file": "crates/core/src/personal.rs", "find": "MOST_WORDS: usize = " },
   "recordingHours": { "value": 4, "file": "crates/agent/src/recordings.rs", "find": "MAX_HOURS: u16 = " },
+  "demonstrationMinutes": {
+    "value": 10,
+    "file": "apps/web/src/lib/demonstration.ts",
+    "find": "MAX_MINUTES = "
+  },
+  "demonstrationPictures": {
+    "value": 20,
+    "file": "apps/web/src/lib/demonstration.ts",
+    "find": "MAX_MOMENTS = "
+  },
   "scanPages": { "value": 60, "file": "crates/memory/src/pages.rs", "find": "MAX_PAGES: usize = " },
   "pictureMb": {
     "value": 10,
@@ -206,6 +216,12 @@
     "per": 60,
     "file": "crates/computer/src/run.rs",
     "find": "TIME: Duration = Duration::from_secs("
+  },
+  "codingAgentMinutes": {
+    "value": 40,
+    "per": 60,
+    "file": "crates/computer/src/order.rs",
+    "find": "CODE_TIME: std::time::Duration = std::time::Duration::from_secs("
   },
   "computerLookMinutes": {
     "value": 15,

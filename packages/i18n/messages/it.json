@@ -1876,7 +1876,17 @@
       "not_a_machine": "Questo non è il codice di una macchina. Copialo interamente, da bgm_ fino alla fine.",
       "machine_known": "Questa macchina è già nell'elenco.",
       "machine_refused": "La macchina non accetta più questo codice: ne è stato generato uno nuovo lì. Incolla quello.",
-      "machine_silent": "La macchina non risponde al suo indirizzo. Verifica che sia accesa e che il firewall permetta l'accesso a questo server."
+      "machine_silent": "La macchina non risponde al suo indirizzo. Verifica che sia accesa e che il firewall permetta l'accesso a questo server.",
+      "hidden_text": "Contiene caratteri che nessuno può vedere, che possono nascondere ordini. Chiedine uno pulito.",
+      "not_a_pack": "Questo file non è un pacchetto di Bragnan.",
+      "newer_format": "Questo file è stato creato per una versione più recente di Bragnan. Aggiorna prima Bragnan.",
+      "empty_pack": "Non c'è niente in questo pacchetto.",
+      "not_shareable": "Qualcosa al suo interno appartiene a una sola persona: un programma, una data, un elenco o un indirizzo personale.",
+      "does_not_start": "Questo programma non si avvia: cerca un errore al suo interno, o premi Prova per vedere cosa dice.",
+      "no_function": "Questo programma necessita di una funzione chiamata before o after.",
+      "not_agent": "Nessun agente è stato trovato a questo indirizzo.",
+      "agent_version": "Questo agente non parla la versione 1 di A2A in un modo che Bragnan conosce.",
+      "elsewhere": "Questo agente risponde su un altro sito rispetto a quello che hai scritto."
     },
     "payload_too_large": "Supera la dimensione consentita.",
     "demo": "Non fa parte della demo: sul tuo Bragnan funziona."
@@ -1932,7 +1942,9 @@
         "card": "Invierebbe il numero di una carta di pagamento.",
         "trap": "Questa richiesta ha letto un testo fatto per manipolare Bragnan. Fino a quando non termina, tutto ciò che esce ti aspetta. Guarda attentamente cosa viene inviato e a chi.",
         "secondOpinion": "Un secondo esame ha rilevato che potrebbe non essere ciò che hai chiesto: {why}",
-        "noOpinion": "Bragnan non ha potuto verificare che sia ciò che hai chiesto, quindi ti chiede."
+        "noOpinion": "Bragnan non ha potuto verificare che sia ciò che hai chiesto, quindi ti chiede.",
+        "ownCheck": "Un controllo scritto da te o dal tuo amministratore ti chiede: {why}",
+        "ownCheckFailed": "Il controllo «{why}» non ha funzionato, quindi Bragnan chiede a te."
       },
       "approve": "Consenti",
       "deny": "Rifiuta",
@@ -2035,7 +2047,16 @@
         "phone_who": "Chi risponde",
         "phone_goal": "Scopo della chiamata",
         "phone_may_tell": "Cosa può essere detto di te",
-        "phone_language": "Lingua della chiamata"
+        "phone_language": "Lingua della chiamata",
+        "pack": "Pacchetto",
+        "pack_skills": "Skill attivate",
+        "pack_automations": "Automazioni aggiunte, in pausa",
+        "pack_automations_on": "Automazioni che iniziano subito",
+        "pack_connections": "Connessioni che attendono la tua chiave",
+        "pack_instructions": "Istruzioni conservate nella tua memoria",
+        "coding_agent": "Agente di codifica",
+        "works_in": "Lavora in",
+        "task": "Lavoro"
       },
       "oneByOne": "Rispondi uno per uno",
       "together": "Rispondi a tutti insieme ({count})",
@@ -3235,6 +3256,87 @@
     "hint_free": "Solo dove un amministratore consente a Bragnan di agire senza chiederti.",
     "hint_always": "Anche per le azioni che hai permesso definitivamente. Ogni controllo è una breve richiesta in più, e conta nel tuo budget.",
     "hint_never": "Ciò che è permesso viene eseguito subito."
+  },
+  "ownChecks": {
+    "title": "I tuoi controlli personali",
+    "sharedTitle": "Controlli per tutti",
+    "intro": "Un controllo è poche righe di JavaScript che vengono eseguite subito prima o subito dopo un'azione di Bragnan. Può far sì che Bragnan ti chieda qualcosa, rifiuti l'azione o modifichi il risultato. Può solo trattenere Bragnan: le tue altre regole rimangono valide. Non ha accesso a Internet né ai tuoi file.",
+    "sharedIntro": "Questi vengono eseguiti nelle richieste di ogni persona qui, prima dei loro controlli personali. Le persone vedono i loro nomi e le azioni che controllano, non il programma.",
+    "add": "Aggiungi un controllo",
+    "start": "Inizia da un controllo già pronto",
+    "blank": "Un programma vuoto",
+    "ask": "Chiedi a Bragnan di scriverne uno",
+    "askRequest": "Scrivi un controllo per me (Il mio Bragnan, Permessi, I tuoi controlli personali). Cosa voglio: ",
+    "everyAction": "Ogni azione",
+    "runs": {
+      "before": "Prima dell'azione",
+      "after": "Dopo l'azione",
+      "both": "Prima e dopo l'azione"
+    },
+    "state": {
+      "on": "Attivo",
+      "off": "Disattivo",
+      "problem": "Non funziona"
+    },
+    "problem": {
+      "time": "L'ultima volta, questo controllo ha impiegato troppo tempo",
+      "memory": "L'ultima volta, questo controllo ha consumato troppa memoria",
+      "error": "L'ultima volta, questo controllo si è fermato a causa di un errore",
+      "then": "Finché non funziona, l'azione attende una risposta e un risultato che avrebbe dovuto leggere non viene fornito a Bragnan. Correggi il programma o disattiva il controllo."
+    },
+    "use": "Usa questo controllo",
+    "useOf": "Usa il controllo «{name}»",
+    "editOf": "Modifica il controllo «{name}»",
+    "removeOf": "Rimuovi il controllo «{name}»",
+    "removeSure": "Bragnan continua senza di esso. Il programma non viene conservato.",
+    "given": "Controlli per tutti qui",
+    "givenIntro": "Sono stati scritti da un amministratore. Vengono eseguiti anche nelle tue richieste.",
+    "from": "Inizia da",
+    "name": "Nome",
+    "nameHint": "Lo leggi quando il controllo chiede o rifiuta.",
+    "tools": "Azioni che controlla",
+    "toolsHint": "Scegli nessuna per controllare ogni azione.",
+    "program": "Programma",
+    "programHint": "before(action) restituisce ask(«why»), refuse(«why») o nulla. after(action, result) restituisce il nuovo testo, o nulla.",
+    "trial": {
+      "title": "Provalo",
+      "about": "Il programma viene eseguito su un'azione solo immaginata: non viene fatto nulla.",
+      "tool": "Azione",
+      "args": "Cosa Bragnan gli fornirebbe",
+      "argsHint": "Come JSON, tra parentesi graffe.",
+      "argsWrong": "Questo non è JSON tra parentesi graffe.",
+      "result": "Cosa l'azione restituirebbe",
+      "run": "Prova",
+      "pass": "L'azione proseguirebbe",
+      "ask": "Ti verrebbe chiesto",
+      "refuse": "L'azione verrebbe rifiutata",
+      "fails": "Il programma non funziona",
+      "changed": "Cosa otterrebbe Bragnan",
+      "empty": "Niente",
+      "logs": "Cosa ha scritto il programma"
+    },
+    "examples": {
+      "ours": {
+        "name": "Solo i nostri indirizzi",
+        "about": "Rifiuta un'email verso un indirizzo al di fuori dei domini che elenchi."
+      },
+      "night": {
+        "name": "Non di notte",
+        "about": "Ti chiede prima che qualcosa parta tra le 22:00 e le 07:00. Scegli tu le ore."
+      },
+      "alone": {
+        "name": "Niente fatto da solo",
+        "about": "Ti chiede prima di una modifica che nessuno ha appena richiesto, come quella di un'automazione."
+      },
+      "words": {
+        "name": "Parole che restano qui",
+        "about": "Rifiuta ciò che invierebbe una delle parole che elenchi, come il nome di un progetto."
+      },
+      "numbers": {
+        "name": "Numeri lunghi nascosti",
+        "about": "Toglie i numeri di carta e conto dalle email e dai file prima che Bragnan li legga."
+      }
+    }
   },
   "hidePersonal": {
     "title": "I tuoi dati personali",
@@ -6045,7 +6147,8 @@
       "tabs": "Guarda le schede aperte",
       "open": "Apri una pagina",
       "page": "Leggi una pagina",
-      "use": "Agisci in una pagina"
+      "use": "Agisci in una pagina",
+      "code": "Dare lavoro a un agente di codifica"
     },
     "acts": {
       "press": "Premi «{name}»",
@@ -6111,7 +6214,11 @@
       "never": "non chiede per leggere; agire chiede sempre"
     },
     "browser": "Browser",
-    "browserOff": "Un amministratore può attivarlo in Amministrazione, Funzionalità."
+    "browserOff": "Un amministratore può attivarlo in Amministrazione, Funzionalità.",
+    "allowsAgents": "{count, plural, one {# agente di codifica} other {# agenti di codifica}}",
+    "codingAgent": "Dare lavoro a {name}",
+    "commandsAsked": "Ti viene chiesto prima di ogni suo comando",
+    "commandsAlone": "avvia i comandi da solo"
   },
   "people": {
     "forMe": "Inviti per te",
@@ -7215,6 +7322,7 @@
       "label": "Quali skill mostrare",
       "mine": "Le mie skill",
       "learned": "Apprese",
+      "packs": "Pacchetti",
       "catalog": "Catalogo"
     },
     "search": "Cerca le tue skill",
@@ -7736,6 +7844,146 @@
         "hint_propose": "Bragnan propone ciò che ha appreso e nulla cambia finché non lo approvi.",
         "value_off": "Non apprendere",
         "hint_off": "Bragnan non conserva nulla da solo. Puoi comunque chiedergli di scrivere una skill."
+      }
+    },
+    "show": {
+      "open": "Mostra come lo fai",
+      "title": "Mostra come lo fai",
+      "noScreen": "Questo browser non può condividere lo schermo. Usa un browser su un computer.",
+      "intro": "Esegui il lavoro una volta mentre Bragnan osserva. Scegli una finestra, esegui l'operazione come al solito e spiega cosa fai. Poi tieni le immagini che desideri e Bragnan scrive una skill basata su di esse, che dovrai approvare. Dura al massimo {$demonstrationMinutes} minuti.",
+      "what": "Cosa mostrerai?",
+      "whatExample": "Prepara la fattura mensile",
+      "voice": "Scrivi ciò che dico",
+      "voiceHint": "La tua voce viene trasformata in testo mentre procedi, con la voce scelta in Il mio Bragnan, Voce.",
+      "noVoice": "La voce del browser non ascolta mentre lavori in un'altra finestra. Scegli la voce di questo server o un fornitore in Il mio Bragnan, Voce. Puoi anche digitare le tue spiegazioni alla fine.",
+      "careful": "Tutto ciò che la finestra mostra può finire in un'immagine. Condividi una finestra anziché l'intero schermo e non aprire password, pagine bancarie o messaggi privati.",
+      "needsSight": "Bragnan ha bisogno di un modello che veda le immagini per imparare da esse. Niente lascia questa pagina prima che tu invii il tuo messaggio, a parte la tua voce se l'hai fatta trascrivere.",
+      "start": "Scegli una finestra",
+      "failed": "Lo schermo non può essere condiviso. Riprova o scegli un'altra finestra.",
+      "kept": "{count, plural, =0 {Nessuna immagine ancora} one {# immagine conservata} other {# immagini conservate}}",
+      "goOnSpeaking": "Esegui il tuo lavoro nell'altra finestra e spiega cosa fai, perché e cosa cambia da una volta all'altra. Torna qui quando hai finito.",
+      "goOn": "Esegui il tuo lavoro nell'altra finestra. Torna qui quando hai finito: potrai quindi scrivere ciò che le immagini non dicono.",
+      "stop": "È fatto",
+      "writing": "Scrivo le tue ultime parole…",
+      "review": "Rimuovi le immagini che non vuoi fornire. Sono qui in ordine, al massimo {$demonstrationPictures}: quelle che coprono meglio l'intero periodo.",
+      "nothing": "Non è rimasta alcuna immagine. Mostralo di nuovo.",
+      "pictures": "Immagini della dimostrazione",
+      "picture": "Lo schermo alle {when}",
+      "remove": "Rimuovi l'immagine alle {when}",
+      "lost": "{count, plural, one {Un momento di ciò che hai detto non può essere trascritto. Completa il testo qui sotto.} other {# momenti di ciò che hai detto non possono essere trascritti. Completa il testo qui sotto.}}",
+      "said": "Ciò che hai detto",
+      "saidHint": "Correggilo o scrivi ciò che le immagini non mostrano.",
+      "varies": "Cosa cambia ogni volta",
+      "variesHint": "Ad esempio il cliente, il mese o l'importo. Bragnan lo chiederà ogni volta.",
+      "next": "Il tuo messaggio è preparato con le immagini e lo invierai quando sarai pronto.",
+      "again": "Mostralo di nuovo",
+      "hand": "Prepara il messaggio",
+      "noPictures": "Le immagini non possono essere preparate. Riprova.",
+      "fileName": "dimostrazione-{n}",
+      "request": {
+        "begin": "Impara come faccio questo: «{title}». {count, plural, one {L'immagine allegata mostra il mio schermo mentre lo facevo.} other {Le # immagini allegate mostrano il mio schermo mentre lo facevo: sono numerate in ordine, con l'ora di ciascuna.}}",
+        "said": "Ciò che ho detto nel frattempo, con l'ora:",
+        "varies": "Cosa cambia ogni volta: {what}",
+        "end": "Dimmi in pochi passi cosa hai capito e chiedimi cosa non è chiaro prima di proseguire. Poi trasformalo in una skill: quando usarla, cosa chiedermi prima, i passi in parole generali senza ciò che era vero solo questa volta, quali puoi fare tu e quali sono miei."
+      }
+    }
+  },
+  "packs": {
+    "title": "Pacchetti",
+    "intro": "Skill, automazioni, connessioni e istruzioni che vanno insieme. Vedi tutto ciò che un pacchetto contiene prima di aggiungerlo, ne prendi ciò che vuoi e puoi rimuoverlo tutto di nuovo.",
+    "empty": "Nessun pacchetto qui.",
+    "off": "I pacchetti sono disattivati su questa istanza. Quello che è stato aggiunto rimane.",
+    "offForYou": "I pacchetti sono disattivati su questa istanza. Un amministratore può attivarli.",
+    "offShort": "I pacchetti sono disattivati su questa istanza",
+    "turnOn": "Attivali",
+    "fromFile": "Aggiungi da un file",
+    "back": "Tutti i pacchetti",
+    "added": "Aggiunto",
+    "addedInfo": "Hai aggiunto questo pacchetto, o parte di esso.",
+    "count": {
+      "skill": "{count, plural, one {# skill} other {# skill}}",
+      "automation": "{count, plural, one {# automazione} other {# automazioni}}",
+      "connection": "{count, plural, one {# connessione} other {# connessioni}}",
+      "instruction": "{count, plural, one {# istruzione} other {# istruzioni}}"
+    },
+    "madeBy": "Creato da {author}, versione {version}",
+    "madeByNobody": "Versione {version}. Il suo file non dice chi l'ha creata.",
+    "strangerTitle": "Qualcun altro ha scritto questo",
+    "stranger": "Leggi cosa contiene e prendi solo ciò che capisci. Le sue skill attendono la tua approvazione e le sue automazioni arriveranno in pausa. Un'istruzione conta non appena viene aggiunta.",
+    "nextTitle": "È qui",
+    "next": "Racconta a Bragnan qualcosa di te, così che ciò che hai aggiunto ti sia utile.",
+    "nextAsk": "Lascia che Bragnan mi chieda",
+    "firstMessage": "Ho appena aggiunto il pacchetto «{name}». Chiedimi le poche cose che devi sapere perché mi sia utile.",
+    "what": "Cosa aggiungere",
+    "kinds": {
+      "skill": {
+        "title": "Skill",
+        "intro": "Modi di fare cose che Bragnan segue quando corrispondono a ciò che chiedi.",
+        "introFile": "Modi di fare cose che Bragnan segue. Ognuna attende in Skill finché non la approvi."
+      },
+      "automation": {
+        "title": "Automazioni",
+        "intro": "Cosa Bragnan fa da solo, al suo momento. Ogni esecuzione costa come una richiesta.",
+        "introFile": "Cosa Bragnan fa da solo, al suo momento. Arrivano in pausa e ogni esecuzione costa come una richiesta."
+      },
+      "connection": {
+        "title": "Connessioni",
+        "intro": "Servizi che può usare. Niente è connesso finché non fornisci la tua chiave.",
+        "introFile": "Servizi che può usare. Il pacchetto non contiene chiavi: niente è connesso finché non fornisci la tua."
+      },
+      "instruction": {
+        "title": "Istruzioni",
+        "intro": "Cosa Bragnan tiene a mente in ogni conversazione. Le trovi nei tuoi ricordi.",
+        "introFile": "Cosa Bragnan terrà a mente in ogni conversazione. Prendi solo quelle che avresti scritto tu stesso."
+      }
+    },
+    "start": "Avvia subito le automazioni",
+    "startHint": "Altrimenti arrivano in pausa e le avvii singolarmente in Automazioni.",
+    "states": {
+      "brought": "Aggiunto",
+      "broughtInfo": "Questo pacchetto lo ha aggiunto.",
+      "there": "Ce l'hai",
+      "thereInfo": "Hai già questo: non cambia nulla.",
+      "role": "Non consentito",
+      "roleInfo": "Il tuo ruolo non lo consente. Chiedi a un amministratore.",
+      "unknown": "Non disponibile",
+      "unknownInfo": "Questa versione di Bragnan non lo ha."
+    },
+    "byHand": "Bragnan prima chiede a questo server cosa può fare, poi tu lo accetti.",
+    "connect": "Collegalo",
+    "wholeSkill": "Leggi tutto",
+    "files": "Con questi file: {files}",
+    "add": "{count, plural, =0 {Aggiungi} one {Aggiungi # cosa} other {Aggiungi # cose}}",
+    "chooseFirst": "Scegli prima qualcosa",
+    "isAdded": "{name} è stato aggiunto.",
+    "remove": "Rimuovilo",
+    "removeConfirm": "Rimuovere ciò che «{name}» ha portato? Ciò che hai modificato da allora, o a cui hai dato una chiave, rimane. Anche le skill incluse in Bragnan rimangono.",
+    "removed": "È stato rimosso.",
+    "removedKept": "{count, plural, =0 {Non è stato rimosso nulla.} one {# cosa è stata rimossa.} other {# cose sono state rimosse.}} Le tue ora, e ancora presenti: {kept}.",
+    "make": {
+      "open": "Crea un pacchetto",
+      "title": "Crea un pacchetto",
+      "intro": "Scegli cosa va insieme tra ciò che hai. Ottieni un file e, a chi lo dai, lo aggiunge al suo Bragnan.",
+      "name": "Nome",
+      "about": "A cosa serve",
+      "aboutHint": "Una o due frasi, per chi lo riceve.",
+      "author": "Creato da",
+      "authorHint": "Solo se vuoi che sia noto.",
+      "items": "Cosa contiene",
+      "itemsHint": "Nessuna chiave e nessuna password vanno mai in un pacchetto.",
+      "itemsPick": "Scegli",
+      "nothing": "Niente corrisponde.",
+      "readFirst": "Il file dice ciò che hai scritto, parola per parola: richieste, passaggi, istruzioni. Leggilo prima di darlo a qualcuno.",
+      "save": "Salva il file",
+      "made": "Il tuo pacchetto è stato salvato.",
+      "refused": {
+        "secret": "Non può andare in un pacchetto: contiene qualcosa che sembra una password o una chiave.",
+        "program": "Non può andare in un pacchetto: esegue un programma che è stato approvato per te.",
+        "once": "Non può andare in un pacchetto: accade solo una volta.",
+        "webhook": "Non può andare in un pacchetto: un indirizzo segreto lo avvia.",
+        "tied": "Non può andare in un pacchetto: è legato a una tua lista, etichetta o servizio.",
+        "address": "Non può andare in un pacchetto: il suo indirizzo è il tuo.",
+        "long": "Non può andare in un pacchetto: è troppo lungo per un'istruzione."
       }
     }
   },
@@ -8905,7 +9153,10 @@
       "not_oauth": "Questo server chiede l'accesso ma non offre un accesso utilizzabile da Bragnan. Inserisci invece un token di accesso.",
       "no_pkce": "L'accesso di questo server non è abbastanza sicuro (niente PKCE).",
       "no_registration": "Questo server non permette a Bragnan di registrarsi per l'accesso. Inserisci invece un token di accesso.",
-      "invalid_response": "L'accesso del server ha risposto in modo inatteso."
+      "invalid_response": "L'accesso del server ha risposto in modo inatteso.",
+      "not_agent": "Nessun agente è stato trovato a questo indirizzo.",
+      "agent_version": "Questo agente non parla la versione 1 di A2A in un modo che Bragnan conosce.",
+      "elsewhere": "Questo agente risponde su un altro sito rispetto a quello che hai scritto, quindi il tuo token non è stato inviato. Scrivi l'indirizzo di quel sito."
     },
     "endpoint": {
       "title": "Usare Bragnan da altre app",
@@ -8978,6 +9229,28 @@
       "open": "Apri",
       "outside": "Il tuo assistente ha appena letto qualcosa dall'esterno, come una pagina web. Assicurati che questo sia l'indirizzo del servizio stesso prima di connetterlo.",
       "token": "Token di accesso di {name}"
+    },
+    "agent": {
+      "kind": "Agente",
+      "info": "Un agente al di fuori di Bragnan, che parla A2A. Il tuo assistente gli chiede cose e legge le sue risposte, ma non vede le tue conversazioni.",
+      "url": "Indirizzo dell'agente",
+      "urlHint": "Il sito dell'agente, o l'indirizzo della sua scheda, ad esempio https://example.org/.well-known/agent-card.json.",
+      "tokenHint": "Se l'agente ne richiede uno. Viene memorizzato crittografato, mai più mostrato e inviato solo al sito che hai scritto sopra.",
+      "risks": "Ciò che il tuo assistente invia a questo agente lascia Bragnan, quindi ti chiede prima. Aggiungi solo un agente di cui ti fidi.",
+      "sends": "Invia un messaggio",
+      "sendsInfo": "Ciò che invia lascia Bragnan, quindi ti chiede prima.",
+      "answersAt": "Risponde a {address}",
+      "tools": {
+        "ask": "Chiedi all'agente",
+        "follow": "Segui un'attività",
+        "followAbout": "Osserva un'attività su cui questo agente sta ancora lavorando e attende la sua conclusione."
+      },
+      "errors": {
+        "unreachable": "L'agente non è stato raggiungibile.",
+        "unauthorized": "L'agente ha rifiutato il token, o ne richiede uno.",
+        "timeout": "L'agente ha impiegato troppo tempo per rispondere.",
+        "refused": "L'agente ha segnalato un errore."
+      }
     }
   },
   "oauth": {
@@ -10992,7 +11265,12 @@
       "admin_user_provisioned": "La rubrica aziendale ha creato un account",
       "admin_group_roles_changed": "Modificati i ruoli che i gruppi assegnano",
       "admin_directory_key_created": "Creata una chiave per la rubrica aziendale",
-      "admin_directory_key_revoked": "Rimossa la chiave della rubrica aziendale"
+      "admin_directory_key_revoked": "Rimossa la chiave della rubrica aziendale",
+      "pack_added": "Aggiunto un pacchetto",
+      "pack_removed": "Rimosso un pacchetto",
+      "own_check_added": "Aggiunto un controllo proprio",
+      "own_check_changed": "Modificato un controllo proprio",
+      "own_check_removed": "Rimosso un controllo proprio"
     },
     "areas": {
       "admin": "l’amministrazione",
@@ -11741,7 +12019,10 @@
       "find_contact": "Trova un contatto",
       "set_goal": "Perseguire un obiettivo",
       "list_goals": "Elencare obiettivi",
-      "change_goal": "Modificare un obiettivo"
+      "change_goal": "Modificare un obiettivo",
+      "list_packs": "Elenca pacchetti",
+      "add_pack": "Aggiungi un pacchetto",
+      "computer_code": "Dare lavoro a un agente di codifica sul mio computer"
     },
     "about": {
       "addresses_create": "Crea un alias o un indirizzo temporaneo che arriva a te.",
@@ -11900,7 +12181,10 @@
       "find_contact": "Trova un indirizzo, un numero o un compleanno nelle rubriche che hai collegato.",
       "set_goal": "Persegue qualcosa che vuoi raggiungere, turno dopo turno, senza che tu debba richiederlo di nuovo.",
       "list_goals": "Mostra gli obiettivi che Bragnan persegue per te e lo stato di ciascuno.",
-      "change_goal": "Mette in pausa un obiettivo, lo riprende, lo abbandona o modifica il numero di turni che può richiedere."
+      "change_goal": "Mette in pausa un obiettivo, lo riprende, lo abbandona o modifica il numero di turni che può richiedere.",
+      "list_packs": "Elenca i pacchetti inclusi in Bragnan e cosa contiene ciascuno.",
+      "add_pack": "Aggiunge skill, automazioni e istruzioni che vanno insieme, in una volta sola.",
+      "computer_code": "Fa lavorare su un progetto un agente di codifica che hai installato sul tuo computer."
     },
     "details": {
       "addresses_create": "Crea un indirizzo sul dominio di questo server che arriva al tuo indirizzo principale: un alias con il nome che vuoi o un indirizzo temporaneo con un nome casuale, per esempio per un’iscrizione. Un indirizzo temporaneo smette di ricevere dopo il tempo indicato, da un’ora a {$addressDays} giorni. Approvi ogni indirizzo prima che esista.",
@@ -12059,7 +12343,10 @@
       "find_contact": "Cerca nelle rubriche che hai collegato in Il mio Bragnan, Contatti, per nome, organizzazione, indirizzo o numero: indirizzi email, numeri di telefono, organizzazione, compleanno, indirizzo postale. Legge solo: non viene modificato nulla e non viene inviato nulla a nessuno. Ciò che trova viene fornito al modello che ti risponde.",
       "set_goal": "Bragnan mantiene il tuo obiettivo e prosegue autonomamente nella conversazione, un turno dopo l'altro. Dopo ogni turno, un breve controllo indica se l'obiettivo è stato raggiunto. Si ferma quando lo è, quando solo tu puoi aiutare, quando un turno fallisce o quando i suoi turni sono esauriti ({$goalTurns} di default, {$goalTurnsMost} al massimo). Ogni turno costa come una richiesta e conta nel tuo budget. Ti viene chiesto prima che inizi, a meno che tu non abbia deciso diversamente, e tutto ciò che richiede il tuo consenso ti viene comunque chiesto in ogni turno. Possono essere in corso fino a {$goalsOpen} obiettivi alla volta.",
       "list_goals": "Legge i tuoi obiettivi, con quanti turni ciascuno ha utilizzato e cosa ha detto l'ultimo controllo. Non modifica nulla.",
-      "change_goal": "Solo quando lo richiedi. La pausa lascia terminare il turno in corso. La ripresa concede altri {$goalTurns} turni quando erano esauriti. Abbandonare un obiettivo interrompe ciò che sta facendo, e quanto fatto rimane nella sua conversazione. Nessun obiettivo di altri può essere visto o modificato."
+      "change_goal": "Solo quando lo richiedi. La pausa lascia terminare il turno in corso. La ripresa concede altri {$goalTurns} turni quando erano esauriti. Abbandonare un obiettivo interrompe ciò che sta facendo, e quanto fatto rimane nella sua conversazione. Nessun obiettivo di altri può essere visto o modificato.",
+      "list_packs": "Bragnan vede i pacchetti che lo accompagnano, cosa contiene ciascuno e cosa già possiedi. Non legge i pacchetti che hai aggiunto da un file. Non cambia nulla.",
+      "add_pack": "Bragnan aggiunge un pacchetto che lo accompagna, o parte di esso: le sue skill vengono attivate, le sue istruzioni vanno nella tua memoria, le sue automazioni arrivano in pausa a meno che tu non dica che iniziano subito, e le sue connessioni aspettano che tu dia una chiave. Ti viene chiesto prima, con tutto ciò che contiene, a meno che tu non abbia deciso diversamente. Non può aggiungere un pacchetto da un file: lo fai in Skill, Pacchetti, dove vedi tutto. Puoi rimuovere un pacchetto lì in qualsiasi momento.",
+      "computer_code": "Affida un lavoro a un agente di codifica che hai installato sul tuo computer e a cui hai effettuato l'accesso, come Claude Code o Codex, in una cartella che hai consentito a Bragnan di modificare. L'agente lavora autonomamente per un massimo di {$codingAgentMinutes} minuti, dopodiché Bragnan legge la sua risposta. Ti chiede ogni volta, sul computer o in Bragnan, a meno che tu non abbia scelto diversamente per quell'agente; dopo aver letto qualcosa dall'esterno, ti chiede sempre. Il computer ti chiede di nuovo prima di un comando o prima che l'agente esca dalla sua cartella. Un agente di codifica ha gli stessi diritti che hai tu su quel computer: uno che non chiede non viene trattenuto. Ciò che utilizza viene conteggiato sul tuo account personale presso il suo creatore."
     }
   },
   "notFound": {
@@ -13156,6 +13443,18 @@
         "value_on": "Attivo: l'assistente prosegue autonomamente fino al raggiungimento dell'obiettivo",
         "value_off": "Disattivo: nessun obiettivo prosegue e ogni richiesta termina con la sua risposta"
       },
+      "feature_packs": {
+        "name": "Pacchetti",
+        "about": "Skill, automazioni, connessioni e istruzioni che vanno insieme, per la vita quotidiana, il lavoro autonomo o lo studio, per esempio. Le persone aggiungono un pacchetto tutto in una volta, lo rimuovono tutto in una volta e si scambiano quelli che creano. Niente in un pacchetto si iscrive da nessuna parte.",
+        "value_on": "Attivo: le persone aggiungono pacchetti e l'assistente propone quello più adatto",
+        "value_off": "Disattivo: nessun pacchetto viene aggiunto; ciò che è stato aggiunto rimane e può ancora essere rimosso"
+      },
+      "feature_demonstrations": {
+        "name": "Apprendimento da una dimostrazione",
+        "about": "In Skill, le persone possono mostrare sullo schermo come fanno qualcosa e spiegarlo ad alta voce. Conservano le immagini che desiderano e l'assistente scrive una skill basata su di esse, che attende la loro revisione. Le immagini vanno al modello con cui parlano, quindi anche tutto ciò che era sullo schermo.",
+        "value_on": "Attivo: le persone possono mostrare come fanno qualcosa",
+        "value_off": "Disattivo: una skill viene scritta, richiesta o importata"
+      },
       "feature_mcp_screens": {
         "name": "Schermate dei servizi connessi",
         "about": "Un servizio connesso (MCP) può mostrare il suo risultato in una pagina propria sotto la risposta: una mappa, una pianta, una bacheca. Quella pagina riceve solo questo risultato, e per ciò che vuole modificare chiede prima il consenso alla persona.",
@@ -13185,6 +13484,12 @@
         "about": "Prima di un'azione importante di cui non viene chiesto a nessuno, una breve richiesta al modello la confronta con ciò che la persona ha chiesto. Quando non corrisponde, alla persona viene chiesto, con il motivo. Fa solo chiedere di più all'assistente.",
         "value_on": "Attivo: dove l'assistente agisce liberamente, e ovunque ogni persona lo desideri",
         "value_off": "Disattivo: ciò che è permesso viene eseguito subito"
+      },
+      "feature_own_checks": {
+        "name": "I tuoi controlli personali",
+        "about": "Le persone scrivono poche righe di JavaScript che vengono eseguite prima o dopo un'azione dell'assistente. Un controllo può far sì che l'assistente chieda, rifiuti l'azione o modifichi ciò che ha restituito. Non consente mai più di quanto facciano le altre regole.",
+        "value_on": "Attivo: ognuno scrive i propri in Il mio Bragnan, Permessi, e gli amministratori scrivono quelli di tutti in Amministrazione, Istanza",
+        "value_off": "Disattivo: nessun controllo viene eseguito e quelli già scritti vengono conservati"
       },
       "feature_traps": {
         "name": "Trappole e segreti",
@@ -13229,6 +13534,18 @@
         "about": "I codici delle altre macchine dove vengono eseguiti programmi e browser.",
         "codes": "Codici",
         "codesHint": "Il codice stampato da ciascuna macchina, separato da spazi. Vengono conservati crittografati."
+      },
+      "feature_coding_agents": {
+        "name": "Agenti di codifica sui computer degli utenti",
+        "about": "L'assistente può affidare lavoro a un agente di codifica che le persone hanno installato e a cui hanno effettuato l'accesso sul proprio computer, come Claude Code, Codex o OpenCode. Ogni persona lo consente sul proprio computer, nelle cartelle che sceglie. Un agente di codifica ha gli stessi diritti della persona su quel computer.",
+        "value_on": "Attivo: l'assistente può dare loro lavoro dove le persone lo consentono",
+        "value_off": "Disattivo: nessun agente di codifica riceve lavoro"
+      },
+      "feature_outside_agents": {
+        "name": "Agenti al di fuori di Bragnan",
+        "about": "Le persone possono aggiungere agenti che girano altrove e parlano A2A, il protocollo aperto tra agenti. L'assistente chiede loro cose o assegna loro compiti, e chiede alla persona prima che venga inviato qualcosa. Ciò che un agente risponde non viene mai preso come un ordine.",
+        "value_on": "Attivo: le persone possono aggiungere agenti esterni",
+        "value_off": "Disattivo: nessuno può aggiungerne, e quelli aggiunti in precedenza non vengono utilizzati"
       }
     },
     "amounts": {

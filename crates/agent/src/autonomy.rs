@@ -42,6 +42,7 @@ pub fn stake(def: &ToolDef, args: Option<&Value>) -> Option<Stake> {
         crate::tools::computer::COMPUTER_FILES
         | crate::tools::computer::COMPUTER_CHANGE
         | crate::tools::computer::COMPUTER_RUN
+        | crate::tools::computer::COMPUTER_CODE
         | crate::tools::computer::COMPUTER_LOOK
         | crate::tools::computer::COMPUTER_ACT
         | crate::tools::my_browser::READ

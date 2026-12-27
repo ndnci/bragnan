@@ -18,6 +18,7 @@ adpcm
 adrs
 aformat
 aeskey
+agentclientprotocol
 agentskills
 ahosts
 AILABS
@@ -273,6 +274,7 @@ Fung
 Gacrux
 gapless
 geminicli
+GENAI
 generativelanguage
 GEOMEAN
 geoms
@@ -366,6 +368,7 @@ IPMT
 ISEVEN
 ISNA
 ISODD
+isodow
 isready
 ISTEXT
 italiaonline
@@ -782,6 +785,7 @@ vcard
 vdoc
 vello
 vertadr
+VERTEXAI
 vertnum
 vevent
 vevents

@@ -122,8 +122,13 @@ fn state(s: &Server) -> String {
         _ => "had a problem at the last check; the screen says which",
     };
     let tools = s.usable_tools().count();
+    let kind = if s.is_agent() {
+        ", an agent outside Bragnan"
+    } else {
+        ""
+    };
     format!(
-        "- {} (server: {}): {status}; {tools} tools in use",
+        "- {} (server: {}{kind}): {status}; {tools} tools in use",
         s.name, s.slug
     )
 }
@@ -185,7 +190,7 @@ static CONNECT_DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
                   address from the service's official documentation. Nothing is contacted: under your answer \
                   the person sees the address and why, connects it with one click and signs in there, or \
                   types its token. Never ask for a token in the conversation. A server that is a program to \
-                  start is added by the person on the screen.",
+                  start, or an agent outside Bragnan (A2A), is added by the person on the screen.",
     parameters: json!({
         "type": "object",
         "properties": {
@@ -368,6 +373,12 @@ impl Tool for CheckTool {
                     "{} is a program: the person checks it in [MCP servers]({}).",
                     s.name,
                     screen()
+                )));
+            }
+            if s.is_agent() && !self.0.agents {
+                return Err(ToolError::Invalid(format!(
+                    "{} is an agent outside Bragnan, and this instance has them turned off.",
+                    s.name
                 )));
             }
             let (found, offered) = servers::check_address(

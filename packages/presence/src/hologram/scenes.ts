@@ -62,6 +62,8 @@ export const SCENE_OF_TOOL = {
   save_skill: "write",
   improve_skill: "write",
   skill_catalog_search: "search",
+  list_packs: "find",
+  add_pack: "download",
   skill_catalog_install: "download",
   skill_publish: "send",
 
@@ -185,6 +187,7 @@ export const SCENE_OF_TOOL = {
   computer_files: "find",
   computer_change: "write",
   computer_run: "code",
+  computer_code: "code",
   computer_look: "browser",
   computer_act: "act",
   my_browser_read: "browser",

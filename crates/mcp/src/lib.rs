@@ -7,11 +7,13 @@
 //! - [`modern`]: what the revision 2026-07-28 changed (ADR-0164). Both kinds of servers, and of clients, are
 //!   served.
 //! - [`screens`]: the pages a server shows its results in (MCP Apps, ADR-0165).
+//! - [`a2a`]: agents outside Bragnan, spoken to over A2A and kept like servers (ADR-0214).
 //! - [`protocol`]: the JSON-RPC messages both sides use. Bragnan's own MCP endpoint is served by
 //!   the API (`/api/v1/mcp`).
 //!
 //! Every request goes through the egress guard; tokens only travel in the `Authorization` header.
 
+pub mod a2a;
 pub mod client;
 pub mod events;
 pub mod modern;
@@ -20,6 +22,8 @@ pub mod screens;
 pub mod servers;
 #[cfg(feature = "testing")]
 pub mod testing;
+#[cfg(feature = "testing")]
+pub mod testing_agent;
 
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
@@ -59,6 +63,9 @@ pub struct ToolInfo {
     /// Who the server made it for, when it is not for both.
     #[serde(default, skip_serializing_if = "Audience::is_both")]
     pub audience: Audience,
+    /// Where it is called, for an agent outside: what its card said when the person accepted it (ADR-0214).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub agent: Option<a2a::Interface>,
 }
 
 /// Who may call a tool of a server that has screens.
@@ -176,6 +183,7 @@ mod tests {
             says_destructive: None,
             screen: None,
             audience: Audience::Both,
+            agent: None,
         };
         let a = vec![t("a", "x"), t("b", "y")];
         let b = vec![t("b", "y"), t("a", "x")];
@@ -184,5 +192,6 @@ mod tests {
         // A tool without a screen is written as before there were any: nobody has to review it again.
         let written = serde_json::to_value(&a[0]).unwrap();
         assert!(written.get("screen").is_none() && written.get("audience").is_none());
+        assert!(written.get("agent").is_none());
     }
 }

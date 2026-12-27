@@ -44,6 +44,7 @@ pub mod my_phone;
 pub mod needs;
 pub mod office;
 pub mod old_server;
+pub mod packs;
 pub mod papers;
 pub mod phone;
 pub mod propose;
@@ -510,6 +511,8 @@ pub struct Registry {
     setup: crate::feature_requests::Setup,
     /// The addresses on private networks allowed for the APIs people connect (ADR-0089).
     apis_private: Arc<Vec<String>>,
+    /// What runs the checks people write (ADR-0212).
+    checks: Option<Arc<bragnan_apps::runtime::Runtime>>,
 }
 
 impl Registry {
@@ -518,7 +521,7 @@ impl Registry {
         if !valid_name(def.name) {
             return Err(format!("invalid tool name: {}", def.name));
         }
-        if ["policy", "permission", "approval", "grant", "halt"]
+        if ["policy", "permission", "approval", "grant", "halt", "own_check"]
             .iter()
             .any(|w| def.name.contains(w))
         {
@@ -568,6 +571,19 @@ impl Registry {
         let mut r = self.clone();
         r.tools.retain(|name, _| private.offers(name, attached));
         r
+    }
+
+    /// With what runs the checks people write (ADR-0212).
+    pub fn with_own_checks(mut self, runtime: Arc<bragnan_apps::runtime::Runtime>) -> Self {
+        self.checks = Some(runtime);
+        self
+    }
+
+    /// What runs them, unless the instance turned them off.
+    pub(crate) fn own_checks(&self) -> Option<&bragnan_apps::runtime::Runtime> {
+        self.checks
+            .as_deref()
+            .filter(|_| self.setup.switches.has(crate::own_checks::FEATURE))
     }
 
     /// What the switches of the instance say (ADR-0157).
@@ -1038,6 +1054,7 @@ impl Registry {
             .chain(tables::all())
             .chain(tasks::all())
             .chain(goals::all())
+            .chain(packs::all())
             .chain(automations::all())
             .chain(automation_changes::all())
             .chain(reminders::all())
@@ -1124,6 +1141,7 @@ mod tests {
                 + tables::all().len()
                 + tasks::all().len()
                 + goals::all().len()
+                + packs::all().len()
                 + automations::all().len()
                 + automation_changes::all().len()
                 + reminders::all().len()

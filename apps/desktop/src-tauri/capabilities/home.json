@@ -28,6 +28,7 @@
     "allow-work-remove",
     "allow-work-pause",
     "allow-work-screen",
-    "allow-work-hands"
+    "allow-work-hands",
+    "allow-work-agent"
   ]
 }

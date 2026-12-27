@@ -235,6 +235,7 @@ async fn what_every_critical_tool_puts_at_stake_was_decided() {
         ("change_instance_setting", Stake::Person),
         ("computer_act", Stake::Person),
         ("computer_change", Stake::Person),
+        ("computer_code", Stake::Person),
         ("computer_files", Stake::Person),
         ("computer_look", Stake::Person),
         ("computer_run", Stake::Person),

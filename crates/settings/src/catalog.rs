@@ -949,6 +949,7 @@ pub const UNITS: &[Unit] = &[
         &[switch("BRAGNAN_FEATURE_AUTOMATION_CARE", "on")],
     ),
     feature("feature_goals", &[switch("BRAGNAN_FEATURE_GOALS", "on")]),
+    feature("feature_packs", &[switch("BRAGNAN_FEATURE_PACKS", "on")]),
     feature(
         "feature_mcp_screens",
         &[switch("BRAGNAN_FEATURE_MCP_SCREENS", "on")],
@@ -975,6 +976,18 @@ pub const UNITS: &[Unit] = &[
         &[switch("BRAGNAN_FEATURE_YOUR_BROWSER", "off")],
     ),
     feature(
+        "feature_coding_agents",
+        &[switch("BRAGNAN_FEATURE_CODING_AGENTS", "off")],
+    ),
+    feature(
+        "feature_demonstrations",
+        &[switch("BRAGNAN_FEATURE_DEMONSTRATIONS", "off")],
+    ),
+    feature(
+        "feature_outside_agents",
+        &[switch("BRAGNAN_FEATURE_OUTSIDE_AGENTS", "off")],
+    ),
+    feature(
         "feature_your_phone",
         &[switch("BRAGNAN_FEATURE_YOUR_PHONE", "on")],
     ),
@@ -985,6 +998,10 @@ pub const UNITS: &[Unit] = &[
     feature(
         "feature_second_opinion",
         &[switch("BRAGNAN_FEATURE_SECOND_OPINION", "on")],
+    ),
+    feature(
+        "feature_own_checks",
+        &[switch("BRAGNAN_FEATURE_OWN_CHECKS", "off")],
     ),
     feature("feature_traps", &[switch("BRAGNAN_FEATURE_TRAPS", "on")]),
     feature(

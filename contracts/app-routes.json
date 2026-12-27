@@ -70,6 +70,8 @@
     "/apps/{app}/open",
     "/skills",
     "/skills/learned",
+    "/skills/packs",
+    "/skills/packs/{word}",
     "/skills/catalog",
     "/skills/catalog/{app}",
     "/skills/{id}",

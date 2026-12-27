@@ -27,6 +27,7 @@ pub fn needs(tool: &str) -> &'static [Capability] {
         | "create_reminder"
         | "cancel_reminder"
         | "save_skill"
+        | "add_pack"
         | "improve_skill"
         | "skill_catalog_install"
         | "app_catalog_install"

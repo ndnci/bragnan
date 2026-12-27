@@ -6,7 +6,24 @@ its Conventional Commits.
 
 ## Unreleased
 
-Nothing yet.
+### Packs
+- **Skills, automations, connections and instructions for one purpose, added at once** in **Skills → Packs**: everyday life, self-employed work, looking
+  for a job, studies, content creation, software development. You see all that a pack holds first, take only what you want, and take it away
+  again. Make one from what you have and give the file to others. ([Packs](https://github.com/ndnci/bragnan/blob/main/docs/guide/packs.md))
+
+### Agents that work with yours
+- **Give work on a project to the coding agent of your computer**, such as Claude Code or Codex, in a folder you allow and with your own account. The
+  other way round, Bragnan can be one of the agents of your code editor. Off at first. ([Coding agents](https://github.com/ndnci/bragnan/blob/main/docs/guide/coding-agents.md))
+- **Agents outside Bragnan**, those of a service or a company that speak A2A: your assistant asks them something, with your yes. Off at first.
+  ([Agents outside Bragnan](https://github.com/ndnci/bragnan/blob/main/docs/operations/mcp.md#agents-outside-bragnan-a2a))
+
+### Your own rules
+- **Checks of your own**: short programs that run before or after an action and can have your assistant ask, refuse, or hide part of what it read. They
+  never allow more. Start from a ready one. Off at first. ([Your own checks](https://github.com/ndnci/bragnan/blob/main/docs/guide/checks.md))
+
+### Show it once
+- **Bragnan learns a skill by watching you work**: share a window, do the work, say what you do, and choose the pictures you give. Experimental, and off at
+  first. ([Showing how you do it](https://github.com/ndnci/bragnan/blob/main/docs/guide/demonstrations.md))
 
 ## 0.19.0 — 2026-12-27
 

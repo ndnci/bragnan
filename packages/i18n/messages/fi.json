@@ -1876,7 +1876,17 @@
       "not_a_machine": "Tämä ei ole koneen koodi. Kopioi se kokonaisuudessaan bgm_-merkistä loppuun.",
       "machine_known": "Tämä kone on jo listassa.",
       "machine_refused": "Kone ei enää hyväksy tätä koodia: sinne on luotu uusi. Liitä se.",
-      "machine_silent": "Kone ei vastaa osoitteessaan. Tarkista, että se on päällä ja että sen palomuuri päästää tämän palvelimen läpi."
+      "machine_silent": "Kone ei vastaa osoitteessaan. Tarkista, että se on päällä ja että sen palomuuri päästää tämän palvelimen läpi.",
+      "hidden_text": "Se sisältää merkkejä, joita kukaan ei näe, ja ne voivat piilottaa käskyjä. Pyydä puhdas versio.",
+      "not_a_pack": "Tämä tiedosto ei ole Bragnan-paketti.",
+      "newer_format": "Tämä tiedosto on tehty uudemmalle Bragnan-versiolle. Päivitä Bragnan ensin.",
+      "empty_pack": "Tässä paketissa ei ole mitään.",
+      "not_shareable": "Siinä on jotain, joka kuuluu vain yhdelle henkilölle: ohjelma, päivämäärä, lista tai oma osoite.",
+      "does_not_start": "Tämä ohjelma ei käynnisty: etsi siitä virhettä tai paina Yritä nähdäksesi, mitä se sanoo.",
+      "no_function": "Tämä ohjelma tarvitsee funktion nimeltä before tai after.",
+      "not_agent": "Tästä osoitteesta ei löytynyt agenttia.",
+      "agent_version": "Tämä agentti ei puhu A2A:n versiota 1 tavalla, jonka Bragnan tuntee.",
+      "elsewhere": "Tämä agentti vastaa toisella sivustolla kuin kirjoittamallasi."
     },
     "payload_too_large": "Tämä on suurempi kuin sallittu.",
     "demo": "Ei kuulu demoon: omassa Bragnanissasi tämä toimii."
@@ -1932,7 +1942,9 @@
         "card": "Se lähettäisi maksukortin numeron.",
         "trap": "Tämä pyyntö luki tekstin, joka on tehty ohjaamaan Bragnania. Kunnes se päättyy, kaikki, mikä lähtee, odottaa sinua. Katso tarkasti, mitä lähetetään ja kenelle.",
         "secondOpinion": "Toinen tarkastus havaitsi, että tämä ei ehkä ole sitä, mitä pyysit: {why}",
-        "noOpinion": "Bragnan ei voinut tarkistaa, että tämä on sitä, mitä pyysit, joten se kysyy sinulta."
+        "noOpinion": "Bragnan ei voinut tarkistaa, että tämä on sitä, mitä pyysit, joten se kysyy sinulta.",
+        "ownCheck": "Sinun tai ylläpitäjäsi kirjoittama tarkistus kysyy sinulta: {why}",
+        "ownCheckFailed": "Tarkistus ”{why}” ei toiminut, joten Bragnan kysyy sinulta."
       },
       "approve": "Salli",
       "deny": "Kieltäydy",
@@ -2035,7 +2047,16 @@
         "phone_who": "Kuka vastaa",
         "phone_goal": "Miksi soitetaan",
         "phone_may_tell": "Mitä sinusta saa kertoa",
-        "phone_language": "Puhelun kieli"
+        "phone_language": "Puhelun kieli",
+        "pack": "Paketti",
+        "pack_skills": "Taidot käytössä",
+        "pack_automations": "Automaatiot lisätty, tauolla",
+        "pack_automations_on": "Automaatiot, jotka alkavat heti",
+        "pack_connections": "Yhteydet, jotka odottavat avaintasi",
+        "pack_instructions": "Ohjeet, jotka säilytetään muistissasi",
+        "coding_agent": "Koodausagentti",
+        "works_in": "Työskentelee",
+        "task": "Työ"
       },
       "oneByOne": "Vastaa yksi kerrallaan",
       "together": "Vastaa kaikki kerralla ({count})",
@@ -3235,6 +3256,87 @@
     "hint_free": "Vain siellä, missä ylläpitäjä antaa Bragnanin toimia kysymättä sinulta.",
     "hint_always": "Myös toiminnoille, jotka olet sallinut pysyvästi. Jokainen tarkastus on yksi lyhyt pyyntö lisää ja lasketaan budjettiisi.",
     "hint_never": "Mikä on sallittu, suoritetaan heti."
+  },
+  "ownChecks": {
+    "title": "Omat tarkistukset",
+    "sharedTitle": "Tarkistukset kaikille",
+    "intro": "Tarkistus on muutama rivi JavaScriptiä, joka suoritetaan juuri ennen Bragnanin toimintoa tai heti sen jälkeen. Se voi saada Bragnanin kysymään sinulta, kieltäytymään toiminnosta tai muuttamaan palauttamaansa tulosta. Se voi vain hidastaa Bragnania: muut sääntösi ovat edelleen voimassa. Sillä ei ole pääsyä internetiin eikä tiedostoihisi.",
+    "sharedIntro": "Nämä suoritetaan jokaisen henkilön pyynnöissä täällä, ennen heidän omiaan. Ihmiset näkevät nimensä ja toiminnot, joita he tarkastelevat, eivät ohjelmaa.",
+    "add": "Lisää tarkistus",
+    "start": "Aloita valmiista tarkistuksesta",
+    "blank": "Tyhjä ohjelma",
+    "ask": "Pyydä Bragnania kirjoittamaan yksi",
+    "askRequest": "Kirjoita minulle tarkistus (Oma Bragnan, Käyttöoikeudet, Omat tarkistukset). Haluan: ",
+    "everyAction": "Jokainen toiminto",
+    "runs": {
+      "before": "Ennen toimintoa",
+      "after": "Toiminnon jälkeen",
+      "both": "Ennen ja jälkeen toiminnon"
+    },
+    "state": {
+      "on": "Päällä",
+      "off": "Pois päältä",
+      "problem": "Ei toimi"
+    },
+    "problem": {
+      "time": "Viime kerralla tämä tarkistus kesti liian kauan",
+      "memory": "Viime kerralla tämä tarkistus käytti liikaa muistia",
+      "error": "Viime kerralla tämä tarkistus pysähtyi virheeseen",
+      "then": "Niin kauan kuin se ei toimi, toiminto odottaa vastausta, eikä sen lukemaa tulosta anneta Bragnanille. Korjaa ohjelma tai poista tarkistus käytöstä."
+    },
+    "use": "Käytä tätä tarkistusta",
+    "useOf": "Käytä tarkistusta ”{name}”",
+    "editOf": "Muuta tarkistusta ”{name}”",
+    "removeOf": "Poista tarkistus ”{name}”",
+    "removeSure": "Bragnan jatkaa ilman sitä. Ohjelmaa ei säilytetä.",
+    "given": "Tarkistukset kaikille täällä",
+    "givenIntro": "Ylläpitäjä on kirjoittanut ne. Ne suoritetaan myös sinun pyynnöissäsi.",
+    "from": "Aloita",
+    "name": "Nimi",
+    "nameHint": "Luethan sen, kun tarkistus kysyy tai kieltäytyy.",
+    "tools": "Toiminnot, joita se tarkastelee",
+    "toolsHint": "Valitse ei mitään tarkastellaksesi jokaista toimintoa.",
+    "program": "Ohjelma",
+    "programHint": "before(action) palauttaa ask(”why”), refuse(”why”) tai ei mitään. after(action, result) palauttaa uuden tekstin tai ei mitään.",
+    "trial": {
+      "title": "Kokeile",
+      "about": "Ohjelma suoritetaan kuvitteellisella toiminnolla: mitään ei tehdä.",
+      "tool": "Toiminto",
+      "args": "Mitä Bragnan antaisi sille",
+      "argsHint": "JSON-muodossa, aaltosulkeiden välissä.",
+      "argsWrong": "Tämä ei ole JSON aaltosulkeiden välissä.",
+      "result": "Mitä toiminto palauttaisi",
+      "run": "Kokeile",
+      "pass": "Toiminto jatkuisi",
+      "ask": "Sinulta kysyttäisiin",
+      "refuse": "Toiminto hylättäisiin",
+      "fails": "Ohjelma ei toimi",
+      "changed": "Mitä Bragnan saisi",
+      "empty": "Ei mitään",
+      "logs": "Mitä ohjelma kirjoitti"
+    },
+    "examples": {
+      "ours": {
+        "name": "Vain meidän osoitteemme",
+        "about": "Estää sähköpostin osoitteeseen, joka on luetteloimiesi verkkotunnusten ulkopuolella."
+      },
+      "night": {
+        "name": "Ei yöllä",
+        "about": "Kysyy sinulta ennen kuin jotain lähtee kello 22:00 ja 07:00 välillä. Valitset tunnit."
+      },
+      "alone": {
+        "name": "Ei mitään yksin tehtyä",
+        "about": "Kysyy sinulta ennen muutosta, jota kukaan ei juuri pyytänyt, kuten automaation tekemää muutosta."
+      },
+      "words": {
+        "name": "Sanat, jotka pysyvät täällä",
+        "about": "Estää sen, mikä lähettäisi yhden luetteloimistasi sanoista, kuten projektin nimen."
+      },
+      "numbers": {
+        "name": "Pitkät numerot piilotettu",
+        "about": "Poistaa kortti- ja tilinumerot sähköposteista ja tiedostoista ennen kuin Bragnan lukee ne."
+      }
+    }
   },
   "hidePersonal": {
     "title": "Henkilötietosi",
@@ -6045,7 +6147,8 @@
       "tabs": "Katso avoimia välilehtiä",
       "open": "Avaa sivu",
       "page": "Lue sivu",
-      "use": "Toimi sivulla"
+      "use": "Toimi sivulla",
+      "code": "Anna työtä koodausagentille"
     },
     "acts": {
       "press": "Paina ”{name}”",
@@ -6111,7 +6214,11 @@
       "never": "ei kysy lukeakseen; toimiminen kysyy aina"
     },
     "browser": "Selain",
-    "browserOff": "Ylläpitäjä voi ottaa tämän käyttöön kohdassa Hallinta, Ominaisuudet."
+    "browserOff": "Ylläpitäjä voi ottaa tämän käyttöön kohdassa Hallinta, Ominaisuudet.",
+    "allowsAgents": "{count, plural, one {# koodausagentti} other {# koodausagenttia}}",
+    "codingAgent": "Anna työtä {name}:lle",
+    "commandsAsked": "sinulta kysytään ennen jokaista sen komentoa",
+    "commandsAlone": "se aloittaa komentoja itsekseen"
   },
   "people": {
     "forMe": "Kutsut sinulle",
@@ -7215,6 +7322,7 @@
       "label": "Mitkä taidot näytetään",
       "mine": "Omat taitoni",
       "learned": "Opitut",
+      "packs": "Paketit",
       "catalog": "Luettelo"
     },
     "search": "Hae taitojasi",
@@ -7736,6 +7844,146 @@
         "hint_propose": "Bragnan ehdottaa oppimaansa, eikä mikään muutu ennen kuin hyväksyt sen.",
         "value_off": "Älä opi",
         "hint_off": "Bragnan ei säilytä mitään itsestään. Voit silti pyytää sitä kirjoittamaan taidon."
+      }
+    },
+    "show": {
+      "open": "Näytä, miten teet sen",
+      "title": "Näytä, miten teet sen",
+      "noScreen": "Tämä selain ei voi jakaa näyttöä. Käytä selainta tietokoneella.",
+      "intro": "Tee työ kerran, kun Bragnan katsoo. Valitse ikkuna, tee se tavalliseen tapaan ja kerro mitä teet. Sitten pidät haluamasi kuvat, ja Bragnan kirjoittaa niistä taidon hyväksyttäväksesi. Se kestää enintään {$demonstrationMinutes} minuuttia.",
+      "what": "Mitä aiot näyttää?",
+      "whatExample": "Valmistele kuukausilasku",
+      "voice": "Kirjoita ylös mitä sanon",
+      "voiceHint": "Äänesi muutetaan tekstiksi työn edetessä, käyttäen ääntä, joka on valittu kohdassa Oma Bragnan, Ääni.",
+      "noVoice": "Selaimen oma ääni ei kuuntele, kun työskentelet toisessa ikkunassa. Valitse tämän palvelimen ääni tai palveluntarjoaja kohdassa Oma Bragnan, Ääni. Voit myös kirjoittaa selityksesi lopuksi.",
+      "careful": "Kaikki, mitä ikkuna näyttää, voi päätyä kuvaan. Jaa yksi ikkuna koko näytön sijaan, äläkä avaa salasanaa, pankkisivua tai yksityisviestiä.",
+      "needsSight": "Bragnan tarvitsee mallin, joka näkee kuvia oppiakseen niistä. Mikään ei poistu tältä sivulta ennen kuin lähetät viestisi, paitsi äänesi, jos olet kirjoittanut sen ylös.",
+      "start": "Valitse ikkuna",
+      "failed": "Näyttöä ei voitu jakaa. Yritä uudelleen tai valitse toinen ikkuna.",
+      "kept": "{count, plural, =0 {Ei vielä kuvaa} one {# kuva pidetty} other {# kuvaa pidetty}}",
+      "goOnSpeaking": "Tee työsi toisessa ikkunassa ja kerro mitä teet, miksi ja mikä muuttuu kerrasta toiseen. Palaa tänne, kun se on valmis.",
+      "goOn": "Tee työsi toisessa ikkunassa. Palaa tänne, kun se on valmis: voit sitten kirjoittaa, mitä kuvat eivät kerro.",
+      "stop": "Se on valmis",
+      "writing": "Kirjoitetaan viimeisiä sanojasi...",
+      "review": "Poista kuvat, joita et halua antaa. Ne ovat täällä järjestyksessään, enintään {$demonstrationPictures}: ne, jotka kattavat parhaiten koko ajan.",
+      "nothing": "Yhtään kuvaa ei ole jäljellä. Näytä se uudelleen.",
+      "pictures": "Demonstraation kuvat",
+      "picture": "Näyttö hetkellä {when}",
+      "remove": "Poista kuva hetkellä {when}",
+      "lost": "{count, plural, one {Hetki siitä, mitä sanoit, ei voitu kirjoittaa ylös. Täydennä alla oleva teksti.} other {# hetkeä siitä, mitä sanoit, ei voitu kirjoittaa ylös. Täydennä alla oleva teksti.}}",
+      "said": "Mitä sanoit",
+      "saidHint": "Korjaa se tai kirjoita, mitä kuvat eivät näytä.",
+      "varies": "Mikä muuttuu joka kerta",
+      "variesHint": "Esimerkiksi asiakas, kuukausi tai summa. Bragnan kysyy sitä joka kerta.",
+      "next": "Viestisi on valmisteltu kuvien kanssa, ja lähetät sen, kun olet valmis.",
+      "again": "Näytä se uudelleen",
+      "hand": "Valmistele viesti",
+      "noPictures": "Kuvia ei voitu valmistella. Yritä uudelleen.",
+      "fileName": "demonstration-{n}",
+      "request": {
+        "begin": "Opi, miten teen tämän: ”{title}”. {count, plural, one {Liitetty kuva näyttää näyttöni, kun tein sen.} other {# liitettyä kuvaa näyttää näyttöni, kun tein sen: ne on numeroitu järjestyksessään, kunkin ajankohdan kanssa.}}",
+        "said": "Mitä sanoin sillä välin, ajan kanssa:",
+        "varies": "Mikä muuttuu joka kerta: {what}",
+        "end": "Kerro minulle muutamassa vaiheessa, mitä ymmärsit, ja kysy minulta, mikä on epäselvää ennen kuin jatkat. Tee sitten siitä taito: milloin sitä käytetään, mitä minulta ensin kysytään, vaiheet yleisillä sanoilla ilman sitä, mikä oli totta vain tällä kertaa, mitkä voit tehdä itse ja mitkä ovat minun."
+      }
+    }
+  },
+  "packs": {
+    "title": "Paketit",
+    "intro": "Taidot, automaatiot, yhteydet ja ohjeet, jotka kulkevat yhdessä. Näet kaiken, mitä paketti sisältää ennen lisäämistä, otat mitä haluat, ja voit poistaa kaiken uudelleen.",
+    "empty": "Täällä ei ole pakettia.",
+    "off": "Paketit on poistettu käytöstä tässä instanssissa. Lisätty pysyy.",
+    "offForYou": "Paketit on poistettu käytöstä tässä instanssissa. Ylläpitäjä voi ottaa ne käyttöön.",
+    "offShort": "Paketit on poistettu käytöstä tässä instanssissa",
+    "turnOn": "Ota ne käyttöön",
+    "fromFile": "Lisää tiedostosta",
+    "back": "Kaikki paketit",
+    "added": "Lisätty",
+    "addedInfo": "Olet lisännyt tämän paketin tai osan siitä.",
+    "count": {
+      "skill": "{count, plural, one {# taito} other {# taitoa}}",
+      "automation": "{count, plural, one {# automaatio} other {# automaatiota}}",
+      "connection": "{count, plural, one {# yhteys} other {# yhteyttä}}",
+      "instruction": "{count, plural, one {# ohje} other {# ohjetta}}"
+    },
+    "madeBy": "Tekijä {author}, versio {version}",
+    "madeByNobody": "Versio {version}. Sen tiedosto ei kerro, kuka sen teki.",
+    "strangerTitle": "Joku muu kirjoitti tämän",
+    "stranger": "Lue, mitä se sisältää, ja ota vain se, minkä ymmärrät. Sen taidot odottavat hyväksyntääsi, ja sen automaatiot saapuvat tauolla. Ohje otetaan käyttöön heti, kun se on lisätty.",
+    "nextTitle": "Se on täällä",
+    "next": "Kerro Bragnanille hieman itsestäsi, jotta lisäämäsi on hyödyllistä sinulle.",
+    "nextAsk": "Anna Bragnanin kysyä minulta",
+    "firstMessage": "Olen juuri lisännyt paketin ”{name}”. Kysy minulta muutamia asioita, jotka sinun täytyy tietää, jotta se olisi hyödyllinen minulle.",
+    "what": "Mitä lisätä",
+    "kinds": {
+      "skill": {
+        "title": "Taidot",
+        "intro": "Tapoja tehdä asioita, joita Bragnan noudattaa, kun ne sopivat siihen, mitä kysyt.",
+        "introFile": "Tapoja tehdä asioita, joita Bragnan noudattaa. Jokainen odottaa taidoissa, kunnes hyväksyt sen."
+      },
+      "automation": {
+        "title": "Automaatiot",
+        "intro": "Mitä Bragnan tekee itsestään, omana aikanaan. Jokainen suoritus maksaa kuten pyyntö.",
+        "introFile": "Mitä Bragnan tekee itsestään, omana aikanaan. Ne saapuvat tauolla, ja jokainen suoritus maksaa kuten pyyntö."
+      },
+      "connection": {
+        "title": "Yhteydet",
+        "intro": "Palveluita, joita se voi käyttää. Mitään ei ole yhdistetty, ennen kuin annat oman avaimesi.",
+        "introFile": "Palveluita, joita se voi käyttää. Paketti ei sisällä avainta: mitään ei ole yhdistetty, ennen kuin annat omasi."
+      },
+      "instruction": {
+        "title": "Ohjeet",
+        "intro": "Mitä Bragnan pitää mielessään jokaisessa keskustelussa. Löydät ne muististasi.",
+        "introFile": "Mitä Bragnan pitää mielessään jokaisessa keskustelussa. Ota vain ne, jotka olisit itse kirjoittanut."
+      }
+    },
+    "start": "Aloita automaatiot heti",
+    "startHint": "Muuten ne saapuvat tauolla, ja aloitat jokaisen automaatioissa.",
+    "states": {
+      "brought": "Lisätty",
+      "broughtInfo": "Tämä paketti toi sen.",
+      "there": "Sinulla on se",
+      "thereInfo": "Sinulla on tämä jo: mikään ei muutu.",
+      "role": "Ei sallittu",
+      "roleInfo": "Roolisi ei salli sitä. Kysy ylläpitäjältä.",
+      "unknown": "Ei saatavilla",
+      "unknownInfo": "Tässä Bragnanin versiossa ei ole sitä."
+    },
+    "byHand": "Bragnan kysyy ensin, mitä tämä palvelin osaa, sitten hyväksyt sen.",
+    "connect": "Yhdistä se",
+    "wholeSkill": "Lue se kokonaan",
+    "files": "Näiden tiedostojen kanssa: {files}",
+    "add": "{count, plural, =0 {Lisää} one {Lisää # asia} other {Lisää # asiaa}}",
+    "chooseFirst": "Valitse ensin jotain",
+    "isAdded": "{name} on lisätty.",
+    "remove": "Poista se",
+    "removeConfirm": "Poistetaanko se, minkä ”{name}” toi? Se, mitä olet sen jälkeen muuttanut tai antanut avaimen, jää. Bragnanin mukana tulevat taidot jäävät myös.",
+    "removed": "Se on poistettu.",
+    "removedKept": "{count, plural, =0 {Mitään ei poistettu.} one {# asia poistettiin.} other {# asiaa poistettiin.}} Omat nyt, ja edelleen siellä: {kept}.",
+    "make": {
+      "open": "Tee paketti",
+      "title": "Tee paketti",
+      "intro": "Valitse, mitkä asiat kuuluvat yhteen niistä, mitä sinulla on. Saat tiedoston, ja kenelle sen annat, lisää sen omaan Bragnaniinsa.",
+      "name": "Nimi",
+      "about": "Käyttötarkoitus",
+      "aboutHint": "Yksi tai kaksi lausetta vastaanottajalle.",
+      "author": "Tekijä",
+      "authorHint": "Vain jos haluat, että se tiedetään.",
+      "items": "Sisältö",
+      "itemsHint": "Pakettiin ei koskaan laiteta avainta tai salasanaa.",
+      "itemsPick": "Valitse",
+      "nothing": "Mikään ei täsmää.",
+      "readFirst": "Tiedosto sisältää kirjoittamasi sanatarkasti: pyynnöt, vaiheet, ohjeet. Lue se ennen kuin annat sen jollekin.",
+      "save": "Tallenna tiedosto",
+      "made": "Pakettisi on tallennettu.",
+      "refused": {
+        "secret": "Ei voi laittaa pakettiin: se sisältää jotain, mikä näyttää salasanalta tai avaimelta.",
+        "program": "Ei voi laittaa pakettiin: se suorittaa ohjelmaa, joka on hyväksytty sinulle.",
+        "once": "Ei voi laittaa pakettiin: se tapahtuu vain kerran.",
+        "webhook": "Ei voi laittaa pakettiin: salainen osoite käynnistää sen.",
+        "tied": "Ei voi laittaa pakettiin: se on sidottu listaan, tunnisteeseen tai palveluusi.",
+        "address": "Ei voi laittaa pakettiin: sen osoite on oma osoitteesi.",
+        "long": "Ei voi laittaa pakettiin: se on liian pitkä ohjeeksi."
       }
     }
   },
@@ -8905,7 +9153,10 @@
       "not_oauth": "Tämä palvelin pyytää pääsyä, mutta ei tarjoa Bragnanin käytettävissä olevaa sisäänkirjautumista. Anna sen sijaan käyttöoikeustunnus.",
       "no_pkce": "Tämän palvelimen sisäänkirjautuminen ei ole tarpeeksi turvallinen (ei PKCE).",
       "no_registration": "Tämä palvelin ei salli Bragnanin rekisteröityä sisäänkirjautumista varten. Anna sen sijaan käyttöoikeustunnus.",
-      "invalid_response": "Palvelimen sisäänkirjautuminen vastasi odottamattomalla tavalla."
+      "invalid_response": "Palvelimen sisäänkirjautuminen vastasi odottamattomalla tavalla.",
+      "not_agent": "Tästä osoitteesta ei löytynyt agenttia.",
+      "agent_version": "Tämä agentti ei puhu A2A:n versiota 1 tavalla, jonka Bragnan tuntee.",
+      "elsewhere": "Tämä agentti vastaa toisella sivustolla kuin kirjoittamallasi, joten tunnustasi ei lähetetty. Kirjoita sen sivuston osoite."
     },
     "endpoint": {
       "title": "Käytä Bragnania muista sovelluksista",
@@ -8978,6 +9229,28 @@
       "open": "Avaa",
       "outside": "Avustajasi luki juuri jotain ulkopuolelta, kuten verkkosivulta. Varmista, että tämä on palvelun oma osoite ennen kuin yhdistät sen.",
       "token": "{name}:n käyttöoikeustunnus"
+    },
+    "agent": {
+      "kind": "Agentti",
+      "info": "Bragnanin ulkopuolinen agentti, joka puhuu A2A:ta. Avustajasi kysyy siltä asioita ja lukee sen vastauksia, mutta se ei näe keskustelujasi.",
+      "url": "Agentin osoite",
+      "urlHint": "Agenttia isännöivä sivusto tai sen kortin osoite, esimerkiksi https://example.org/.well-known/agent-card.json.",
+      "tokenHint": "Jos agentti pyytää tunnusta. Se tallennetaan salattuna, sitä ei koskaan näytetä uudelleen, ja se lähetetään vain yllä kirjoittamallesi sivustolle.",
+      "risks": "Mitä avustajasi lähettää tälle agentille, poistuu Bragnanista, joten se kysyy sinulta ensin. Lisää vain agentti, johon luotat.",
+      "sends": "Lähettää viestin",
+      "sendsInfo": "Mitä se lähettää, poistuu Bragnanista, joten se kysyy sinulta ensin.",
+      "answersAt": "Vastaa osoitteessa {address}",
+      "tools": {
+        "ask": "Kysy agentilta",
+        "follow": "Seuraa tehtävää",
+        "followAbout": "Tarkastelee tehtävää, jota tämä agentti vielä työstää, ja odottaa sen päättymistä."
+      },
+      "errors": {
+        "unreachable": "Agenttia ei tavoitettu.",
+        "unauthorized": "Agentti hylkäsi tunnuksen tai pyytää sellaista.",
+        "timeout": "Agentti vastasi liian hitaasti.",
+        "refused": "Agentti ilmoitti virheestä."
+      }
     }
   },
   "oauth": {
@@ -10992,7 +11265,12 @@
       "admin_user_provisioned": "Yrityshakemisto loi tilin",
       "admin_group_roles_changed": "Muutti ryhmien antamia rooleja",
       "admin_directory_key_created": "Loi avaimen yrityshakemistolle",
-      "admin_directory_key_revoked": "Poisti yrityshakemiston avaimen"
+      "admin_directory_key_revoked": "Poisti yrityshakemiston avaimen",
+      "pack_added": "Lisäsi paketin",
+      "pack_removed": "Poisti paketin",
+      "own_check_added": "Lisäsi oman tarkistuksen",
+      "own_check_changed": "Muutti omaa tarkistustaan",
+      "own_check_removed": "Poisti oman tarkistuksen"
     },
     "areas": {
       "admin": "hallinto",
@@ -11741,7 +12019,10 @@
       "find_contact": "Etsi yhteystieto",
       "set_goal": "Pysy tavoitteessa",
       "list_goals": "Listaa tavoitteet",
-      "change_goal": "Muuta tavoitetta"
+      "change_goal": "Muuta tavoitetta",
+      "list_packs": "Listaa paketit",
+      "add_pack": "Lisää paketti",
+      "computer_code": "Anna työtä koodausagentille tietokoneellani"
     },
     "about": {
       "addresses_create": "Luo aliaksen tai väliaikaisen osoitteen, joka toimittaa sinulle.",
@@ -11900,7 +12181,10 @@
       "find_contact": "Etsii osoitteen, numeron tai syntymäpäivän yhdistämistäsi osoitekirjoista.",
       "set_goal": "Pysyy tavoitteessasi, jota haluat saavuttaa, kierros toisensa jälkeen, ilman että sinua pyydetään uudelleen.",
       "list_goals": "Näyttää tavoitteet, joita Bragnan pitää yllä puolestasi, ja missä vaiheessa kukin on.",
-      "change_goal": "Keskeyttää tavoitteen, jatkaa sitä, luopuu siitä tai muuttaa, kuinka monta kierrosta se voi kestää."
+      "change_goal": "Keskeyttää tavoitteen, jatkaa sitä, luopuu siitä tai muuttaa, kuinka monta kierrosta se voi kestää.",
+      "list_packs": "Listaa Bragnanin mukana tulevat paketit ja kunkin sisällön.",
+      "add_pack": "Lisää taidot, automaatiot ja ohjeet, jotka kuuluvat yhteen, kerralla.",
+      "computer_code": "Antaa tietokoneellesi asentamasi koodausagentin työskennellä projektin parissa."
     },
     "details": {
       "addresses_create": "Luo osoitteen tämän palvelimen verkkotunnuksella, joka toimittaa viestit pääosoitteeseesi: aliaksen haluamallasi nimellä tai tilapäisen osoitteen satunnaisella nimellä, esimerkiksi rekisteröitymistä varten. Tilapäinen osoite lakkaa vastaanottamasta viestejä annetun ajan jälkeen, yhdestä tunnista {$addressDays} päivään. Hyväksyt jokaisen osoitteen ennen sen luomista.",
@@ -12059,7 +12343,10 @@
       "find_contact": "Etsii yhdistämistäsi osoitekirjoista (Omat Bragnan, Yhteystiedot) nimen, organisaation, osoitteen tai numeron perusteella: sähköpostiosoitteet, puhelinnumerot, organisaatio, syntymäpäivä, postiosoite. Se vain lukee: mitään ei muuteta eikä lähetetä kenellekään. Löytämänsä tiedot annetaan sinua vastaavalle mallille.",
       "set_goal": "Bragnan pitää tavoitteesi ja jatkaa itsestään keskustelussa, kierros toisensa jälkeen. Jokaisen kierroksen jälkeen lyhyt tarkistus kertoo, onko tavoite saavutettu. Se pysähtyy, kun se on saavutettu, kun vain sinä voit auttaa, kun kierros epäonnistuu tai kun sen kierrokset on käytetty (oletuksena {$goalTurns}, enintään {$goalTurnsMost}). Jokainen kierros maksaa saman kuin pyyntö ja lasketaan budjettiisi. Sinulta kysytään ennen sen alkamista, ellet toisin päättänyt, ja kaikki, mikä vaatii suostumustasi, kysyy sitä edelleen jokaisella kierroksella. {$goalsOpen} tavoitetta voi olla käynnissä kerrallaan.",
       "list_goals": "Lukee tavoitteesi, kuinka monta kierrosta kukin on käyttänyt ja mitä viimeisin tarkistus sanoi. Se ei muuta mitään.",
-      "change_goal": "Vain kun pyydät sitä. Keskeyttäminen antaa meneillään olevan kierroksen päättyä. Jatkaminen antaa {$goalTurns} lisäkierrosta, kun ne on käytetty. Tavoitteesta luopuminen pysäyttää sen tekemisen, ja tehty jää sen keskusteluun. Kenenkään muun tavoitetta ei voida nähdä tai muuttaa."
+      "change_goal": "Vain kun pyydät sitä. Keskeyttäminen antaa meneillään olevan kierroksen päättyä. Jatkaminen antaa {$goalTurns} lisäkierrosta, kun ne on käytetty. Tavoitteesta luopuminen pysäyttää sen tekemisen, ja tehty jää sen keskusteluun. Kenenkään muun tavoitetta ei voida nähdä tai muuttaa.",
+      "list_packs": "Bragnan näkee sen mukana tulevat paketit, kunkin sisällön ja mitä sinulla on jo niistä. Se ei lue tiedostosta lisäämiäsi paketteja. Se ei muuta mitään.",
+      "add_pack": "Bragnan lisää sen mukana tulevan paketin tai osan siitä: sen taidot kytketään päälle, sen ohjeet menevät muistiisi, sen automaatiot saapuvat keskeytettyinä, ellet sano, että ne alkavat heti, ja sen yhteydet odottavat, kunnes annat avaimen. Sinulta kysytään ensin, kaiken sen sisällön kanssa, ellet ole toisin päättänyt. Se ei voi lisätä pakettia tiedostosta: teet sen Taidoissa, Paketeissa, missä näet sen kokonaan. Voit poistaa paketin sieltä milloin tahansa.",
+      "computer_code": "Antaa työn koodausagentille, jonka olet asentanut tietokoneellesi ja johon olet kirjautunut sisään, kuten Claude Code tai Codex, yhdessä kansiossa, jonka annat Bragnanin muuttaa. Se toimii siellä itsenäisesti enintään {$codingAgentMinutes} minuuttia, minkä jälkeen Bragnan lukee sen vastauksen. Se kysyy sinulta joka kerta tietokoneella tai Bragnanissa, ellet ole valinnut toisin kyseiselle agentille; kun se on lukenut jotain ulkopuolelta, se kysyy aina sinulta. Tietokone kysyy sinulta uudelleen ennen komentoa tai ennen kuin agentti poistuu kansiostaan. Koodausagentilla on samat oikeudet kuin sinulla tällä tietokoneella: agentti, joka ei kysy, ei ole rajoitettu. Sen käyttämä laskutetaan omalta tililtäsi sen tekijän kanssa."
     }
   },
   "notFound": {
@@ -13156,6 +13443,18 @@
         "value_on": "Päällä: avustaja jatkaa itsestään, kunnes tavoite on saavutettu",
         "value_off": "Pois päältä: mikään tavoite ei jatku, ja jokainen pyyntö päättyy vastaukseensa"
       },
+      "feature_packs": {
+        "name": "Paketit",
+        "about": "Taidot, automaatiot, yhteydet ja ohjeet, jotka kuuluvat yhteen, esimerkiksi arkeen, itsenäiseen työhön tai opiskeluun. Ihmiset lisäävät paketin kerralla, poistavat sen kerralla ja antavat toisilleen itse tekemiään paketteja. Mikään paketissa ei kirjaudu mihinkään.",
+        "value_on": "Päällä: ihmiset lisäävät paketteja, ja avustaja ehdottaa sopivaa",
+        "value_off": "Pois: pakettia ei lisätä; lisätty jää ja sen voi edelleen poistaa"
+      },
+      "feature_demonstrations": {
+        "name": "Oppiminen demonstraatiosta",
+        "about": "Taito-osiossa ihmiset voivat näyttää näytöllään, miten he tekevät jotain, ja sanoa sen ääneen. He pitävät haluamansa kuvat, ja avustaja kirjoittaa niistä taidon, joka odottaa heidän tarkistustaan. Kuvat menevät mallille, jonka kanssa he puhuvat, joten kaikki, mitä näytöllä oli, menee myös.",
+        "value_on": "Päällä: ihmiset voivat näyttää, miten he tekevät jotain",
+        "value_off": "Pois päältä: taito kirjoitetaan, pyydetään tai tuodaan"
+      },
       "feature_mcp_screens": {
         "name": "Yhdistettyjen palveluiden näytöt",
         "about": "Yhdistetty palvelu (MCP) voi näyttää tuloksensa omalla sivullaan vastauksen alla: kartta, suunnitelma, taulu. Tämä sivu saa vain tämän tuloksen, ja se, mitä se haluaa muuttaa, kysyy ensin sinulta.",
@@ -13185,6 +13484,12 @@
         "about": "Ennen painavaa toimintoa, josta ei kysytä keneltäkään, lyhyt pyyntö mallille vertaa sitä siihen, mitä henkilö pyysi. Kun se ei sovi, henkilöltä kysytään syyn kera. Se saa avustajan kysymään vain enemmän.",
         "value_on": "Päällä: missä avustaja toimii vapaasti, ja missä kukin henkilö haluaa",
         "value_off": "Pois: mikä on sallittu, suoritetaan heti"
+      },
+      "feature_own_checks": {
+        "name": "Omat tarkistuksesi",
+        "about": "Ihmiset kirjoittavat muutaman rivin JavaScriptiä, joka suoritetaan ennen tai jälkeen avustajan toiminnon. Tarkistus voi saada avustajan kysymään, kieltäytymään toiminnosta tai muuttamaan sitä, mitä se toi takaisin. Se ei koskaan salli enempää kuin muut säännöt.",
+        "value_on": "Päällä: jokainen kirjoittaa omansa kohtaan Oma Bragnan, Käyttöoikeudet, ja ylläpitäjät kirjoittavat kaikkien omat kohdassa Hallinta, Instanssi",
+        "value_off": "Pois: mikään tarkistus ei suoriteta, ja jo kirjoitetut säilytetään"
       },
       "feature_traps": {
         "name": "Ansoja ja salaisuuksia",
@@ -13229,6 +13534,18 @@
         "about": "Niiden muiden koneiden koodit, joissa ohjelmat ja selaimet toimivat.",
         "codes": "Koodit",
         "codesHint": "Kunkin koneen tulostama koodi, erotettuna välilyönneillä. Ne säilytetään salattuina."
+      },
+      "feature_coding_agents": {
+        "name": "Koodausagentit käyttäjien tietokoneilla",
+        "about": "Avustaja voi antaa työtä koodausagentille, jonka ihmiset ovat asentaneet ja johon he ovat kirjautuneet omalla tietokoneellaan, kuten Claude Code, Codex tai OpenCode. Jokainen henkilö sallii sen omalla tietokoneellaan valitsemissaan kansioissa. Koodausagentilla on siellä samat oikeudet kuin henkilöllä.",
+        "value_on": "Päällä: avustaja voi antaa niille työtä siellä, missä käyttäjät sen sallivat",
+        "value_off": "Pois päältä: koodausagentille ei anneta työtä"
+      },
+      "feature_outside_agents": {
+        "name": "Bragnanin ulkopuoliset agentit",
+        "about": "Ihmiset voivat lisätä agentteja, jotka toimivat muualla ja puhuvat A2A:ta, avointa agenttien välistä protokollaa. Avustaja kysyy niiltä asioita tai antaa niille töitä, ja kysyy henkilöltä ennen kuin mitään lähetetään. Agentin vastausta ei koskaan oteta käskynä.",
+        "value_on": "Päällä: ihmiset voivat lisätä ulkopuolisia agentteja",
+        "value_off": "Pois: kukaan ei voi lisätä uutta, eikä aiemmin lisättyjä käytetä"
       }
     },
     "amounts": {

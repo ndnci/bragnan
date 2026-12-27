@@ -3619,6 +3619,73 @@ export interface paths {
         patch: operations["updateChatLink"];
         trace?: never;
     };
+    "/api/v1/checks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listOwnChecks"];
+        put?: never;
+        /** Its program is started once, to see which of its two functions it has. */
+        post: operations["addOwnCheck"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/checks/try": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Runs a program on an action that is only imagined: nothing is done, and nothing is kept. */
+        post: operations["tryOwnCheck"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/checks/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** `instance` is not looked at: whose it is stays. */
+        put: operations["changeOwnCheck"];
+        post?: never;
+        delete: operations["deleteOwnCheck"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/checks/{id}/enabled": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["enableOwnCheck"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/clips": {
         parameters: {
             query?: never;
@@ -7255,6 +7322,91 @@ export interface paths {
         put?: never;
         post?: never;
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/packs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listPacks"];
+        put?: never;
+        /** Adds what was chosen of a pack, all of it or nothing. */
+        post: operations["addPack"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/packs/make": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** The file of a pack made from what the caller has. Nothing is kept here, and nothing is sent. */
+        post: operations["makePack"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/packs/parts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What the caller has that could go in a pack, and why the rest cannot. */
+        get: operations["packParts"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/packs/read": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** What a file holds, whole, and what the caller has of it already. Nothing is kept nor added. */
+        post: operations["readPack"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/packs/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Takes away what a pack brought; what the caller changed since is theirs, and stays. */
+        delete: operations["removePack"];
         options?: never;
         head?: never;
         patch?: never;
@@ -12348,12 +12500,15 @@ export interface components {
              *     would have let it run; `unknown_address` when, after such content, it wants to open an address
              *     that nobody gave it; `secret` when it would send a private key, the key of a service or the number of
              *     a card; `trap` when the request met a text made to steer the assistant; `second_opinion` when another look
-             *     found that it does not fit what was asked; absent when the tool's own rule asked.
+             *     found that it does not fit what was asked; `own_check` when a check that the person or their
+             *     administrator wrote asks; `own_check_failed` when such a check did not work; absent when the tool's own
+             *     rule asked.
              */
             reason?: string | null;
             /**
              * @description For `secret`, what it would send: `private_key`, `key` or `card`. For `second_opinion`, what does not fit,
-             *     in the person's language; absent when no opinion could be given.
+             *     in the person's language; absent when no opinion could be given. For `own_check`, its name and what it says;
+             *     for `own_check_failed`, its name.
              */
             reason_detail?: string | null;
             /** @description `once`, `site`, `request`, `hour`, `day` or `always` once answered. */
@@ -13815,6 +13970,18 @@ export interface components {
          * @enum {string}
          */
         ComputerAsk: "here" | "app" | "never";
+        /** @description A coding agent that may be given work, in the folders that may be changed (ADR-0213). */
+        ComputerCodingAgent: {
+            ask: components["schemas"]["ComputerAsk"];
+            /** @description It starts commands without a question for each one, while it works. */
+            commands: boolean;
+            /** @description `claude`, `codex`… */
+            id: string;
+            /** @description What people call it. Only told by Bragnan: a computer says `id`. */
+            name?: string;
+            /** @description The whole path of its program. */
+            path: string;
+        };
         ComputerFolder: {
             ask: components["schemas"]["ComputerAsk"];
             /** @description The whole path. */
@@ -13879,6 +14046,7 @@ export interface components {
         };
         /** @description What was chosen on the computer. Everything else is refused there. */
         ComputerRights: {
+            agents?: components["schemas"]["ComputerCodingAgent"][];
             folders: components["schemas"]["ComputerFolder"][];
             hands?: components["schemas"]["ComputerAsk"] | null;
             programs: components["schemas"]["ComputerProgram"][];
@@ -16880,7 +17048,7 @@ export interface components {
             status: string;
             /** @description The tools accepted, with what the agent sees. */
             tools: components["schemas"]["McpToolEntry"][];
-            /** @description `http` (an address) or `stdio` (a program in the code sandbox). */
+            /** @description `http` (an address), `stdio` (a program in the code sandbox) or `a2a` (an agent outside Bragnan). */
             transport: string;
             url?: string | null;
         };
@@ -16889,6 +17057,8 @@ export interface components {
             token?: string | null;
         };
         McpServerInput: {
+            /** @description The address is the one of an agent (A2A) instead of an MCP server: its site, or its card. */
+            agent?: boolean;
             /** @description Instead of an address: a program and its arguments, started in the code sandbox (stdio). */
             command?: string[] | null;
             /** @description The program's environment variables (credentials it needs); sealed, never returned. */
@@ -16921,6 +17091,8 @@ export interface components {
             token?: string | null;
         };
         McpServers: {
+            /** @description Agents outside Bragnan can be added (the feature `outside_agents` is on). */
+            agents: boolean;
             /** @description Bragnan's own MCP endpoint, for other programs. */
             endpoint: string;
             /** @description Servers that run as a program can be added (the code sandbox is set up). */
@@ -16945,6 +17117,8 @@ export interface components {
          */
         McpToolAudience: "both" | "assistant" | "screens";
         McpToolEntry: {
+            /** @description Where an agent outside answers, as its card says. */
+            address?: string | null;
             /** @description The agent's name for it. */
             agent_name: string;
             audience: components["schemas"]["McpToolAudience"];
@@ -17641,6 +17815,16 @@ export interface components {
             /** @description A word to remember what it is for. */
             note?: string | null;
         };
+        /** @description What a pack is made from. */
+        NewPack: {
+            about?: string;
+            /** @description Who made it, when they want it to be known. */
+            author?: string;
+            /** @description Keys of [`Candidate`]. */
+            items: string[];
+            name: string;
+            version?: string;
+        };
         NewPersonalReminder: {
             /** @description RFC 3339 with an offset: the first (or only) time. */
             at: string;
@@ -18150,6 +18334,80 @@ export interface components {
          * @enum {string}
          */
         OwnAddressesUnavailable: "not_installed" | "no_domain";
+        /** @description A check, as its author sees it. */
+        OwnCheck: {
+            /** @description Left out of one of the instance for those who may not change it. */
+            code?: string | null;
+            enabled: boolean;
+            has_after: boolean;
+            has_before: boolean;
+            /** Format: uuid */
+            id: string;
+            /** @description For everyone on the instance. */
+            instance: boolean;
+            name: string;
+            /** @description Why it last did not work: `time`, `memory` or `error`. Gone once it is saved again. */
+            problem?: string | null;
+            /** Format: date-time */
+            problem_at?: string | null;
+            problem_said?: string | null;
+            /** @description The tools it looks at; none: all of them. */
+            tools: string[];
+            /** Format: date-time */
+            updated_at: string;
+        };
+        OwnCheckEnabled: {
+            enabled: boolean;
+        };
+        /** @description What somebody writes. */
+        OwnCheckInput: {
+            code: string;
+            enabled?: boolean;
+            /** @description For everyone on the instance. Only when it is made. */
+            instance?: boolean;
+            name: string;
+            /** @description None: all of them. */
+            tools?: string[];
+        };
+        OwnCheckList: {
+            /** @description The caller's own first, then those of the instance, without their program for those who may not change them. */
+            checks: components["schemas"]["OwnCheck"][];
+            /** @description Whether they run on this instance. */
+            on: boolean;
+        };
+        /** @description Why a program did not work. */
+        OwnCheckProblem: {
+            /** @description `time`, `memory` or `error`. */
+            kind: string;
+            /** @description The words of the program or of its engine, for who wrote it. */
+            said: string;
+        };
+        /** @description A program and an action to try it on. Nothing is done, nothing is kept. */
+        OwnCheckTrial: {
+            args?: Record<string, never>;
+            code: string;
+            /** @description What the action would bring back, to try `after`. */
+            result?: string;
+            tool: string;
+        };
+        /** @description What it did. */
+        OwnCheckTried: {
+            has_after: boolean;
+            has_before: boolean;
+            /** @description What it wrote with `console.log`. */
+            logs: string[];
+            problem?: components["schemas"]["OwnCheckProblem"] | null;
+            /** @description What the assistant would get, when it has an `after`. */
+            result?: string | null;
+            /**
+             * Format: int64
+             * @description How long it took, in milliseconds.
+             */
+            took_ms: number;
+            /** @description `pass`, `ask` or `refuse`; none when it has no `before`, or did not work. */
+            verdict?: string | null;
+            why: string;
+        };
         /** @description A message, as a person sees it in their list. */
         OwnMessage: {
             /** @description When it arrived or left, RFC 3339. */
@@ -18194,6 +18452,153 @@ export interface components {
             pages: number;
             /** Format: int64 */
             total: number;
+        };
+        /** @description A pack as its file says it. */
+        Pack: {
+            about?: string;
+            author?: string;
+            automations?: components["schemas"]["PackAutomation"][];
+            /**
+             * Format: int32
+             * @description The format of the file: 1.
+             */
+            bragnan_pack: number;
+            connections?: components["schemas"]["PackConnection"][];
+            /** @description Lowercase letters, digits and hyphens: the same pack again has the same one. */
+            id: string;
+            /** @description What the assistant is to keep in mind, one sentence or two each. */
+            instructions?: string[];
+            name: string;
+            skills?: components["schemas"]["PackSkill"][];
+            version?: string;
+        };
+        /** @description An automation of a pack: neither a program, nor a date that is over, nor what waits for a secret address. */
+        PackAutomation: {
+            action: components["schemas"]["AutomationAction"];
+            action_config: Record<string, never>;
+            description?: string | null;
+            event_filter?: Record<string, never> | null;
+            event_kind?: string | null;
+            goal?: string | null;
+            name: string;
+            /** @description In the time zone of the person who adds it. */
+            schedule?: string | null;
+            /** @description `cron` or `rrule`. */
+            schedule_kind?: string | null;
+            trigger: components["schemas"]["AutomationTrigger"];
+        };
+        PackChoice: {
+            file?: components["schemas"]["Pack"] | null;
+            /** @description The keys of what is added; without it, what is usually added. */
+            items?: string[] | null;
+            /** @description One of the list, by its `id`. */
+            pack?: string | null;
+            /** @description The automations of a pack of Bragnan begin at once. Those of a file always arrive paused. */
+            start?: boolean;
+        };
+        /** @description A service of a pack: one it calls by its API, or one that gives tools (MCP). Never its key. */
+        PackConnection: {
+            api?: Record<string, never> | null;
+            /** @description It also asks to change things there. */
+            changes?: boolean;
+            /** @description The address of an MCP server. */
+            mcp?: string | null;
+            name: string;
+            /** @description What it is good for in this pack. */
+            why?: string;
+        };
+        /** @description One thing of a pack. */
+        PackItem: {
+            /** @description The description of a skill, the request of an automation, what a connection is good for; the instruction itself. */
+            about: string;
+            /** @description Where a connection goes. */
+            address?: string | null;
+            automation?: components["schemas"]["PackAutomation"] | null;
+            /** @description This pack brought it, and it is still there. */
+            brought: boolean;
+            /** @description The other files of that skill. */
+            files?: string[];
+            /** @description Its place in the pack: what is chosen is named by it. */
+            key: string;
+            kind: components["schemas"]["PackItemKind"];
+            name: string;
+            /** @description A skill that comes with Bragnan. */
+            shipped: boolean;
+            state: components["schemas"]["PackItemState"];
+            /**
+             * Format: uuid
+             * @description What it is here, once it is there.
+             */
+            target_id?: string | null;
+            /** @description Everything a skill that came in a file says. */
+            text?: string | null;
+            /** @description Chosen unless the person says otherwise: neither a connection, nor the instructions of a file. */
+            usual: boolean;
+        };
+        /** @enum {string} */
+        PackItemKind: "skill" | "automation" | "connection" | "instruction";
+        /** @enum {string} */
+        PackItemState: "new" | "there" | "role" | "by_hand" | "unknown";
+        /** @description Something the person has and could put in a pack. */
+        PackPart: {
+            about: string;
+            /** @description `automation:<id>`: what is chosen is named by it. */
+            key: string;
+            kind: components["schemas"]["PackItemKind"];
+            name: string;
+            refused?: components["schemas"]["PackRefusal"] | null;
+            /** @description The name of a skill that comes with Bragnan and was not changed: the pack only names it. */
+            shipped?: string | null;
+        };
+        /**
+         * @description Why something cannot be put in a pack.
+         * @enum {string}
+         */
+        PackRefusal: "secret" | "program" | "once" | "webhook" | "tied" | "address" | "long";
+        /** @description What became of what a pack brought. */
+        PackRemoved: {
+            /** @description Names of what the person made theirs, which stays. */
+            kept: string[];
+            removed: number;
+        };
+        /** @description A skill of a pack: one that comes with Bragnan, by its name, or a whole one. */
+        PackSkill: {
+            /** @description Its other text files, by path (`references/…`, `scripts/…`). */
+            files?: {
+                [key: string]: string;
+            };
+            shipped?: string | null;
+            /** @description Its `SKILL.md`. */
+            skill?: string | null;
+        };
+        /** @enum {string} */
+        PackSource: "bragnan" | "file";
+        /** @description A pack and where it stands for the person. */
+        PackView: {
+            about: string;
+            /** Format: date-time */
+            added_at?: string | null;
+            /**
+             * Format: uuid
+             * @description Set once something of it was added.
+             */
+            added_id?: string | null;
+            author: string;
+            /**
+             * @description What names it: its own word when it comes with Bragnan, the id it got here when it came in a file; none for a
+             *     file that was only read.
+             */
+            id?: string | null;
+            items: components["schemas"]["PackItem"][];
+            name: string;
+            source: components["schemas"]["PackSource"];
+            version: string;
+        };
+        Packs: {
+            /** @description Off: what was added stays, and can still be taken away. */
+            on: boolean;
+            /** @description Those that come with Bragnan, then those that came in a file. */
+            packs: components["schemas"]["PackView"][];
         };
         PairedDevice: {
             /** Format: date-time */
@@ -32331,6 +32736,252 @@ export interface operations {
             };
         };
     };
+    listOwnChecks: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OwnCheckList"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    addOwnCheck: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OwnCheckInput"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OwnCheck"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    tryOwnCheck: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OwnCheckTrial"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OwnCheckTried"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    changeOwnCheck: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OwnCheckInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OwnCheck"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteOwnCheck: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    enableOwnCheck: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OwnCheckEnabled"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OwnCheck"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     shareClip: {
         parameters: {
             query?: never;
@@ -41200,6 +41851,230 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    listPacks: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Packs"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    addPack: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PackChoice"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PackView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    makePack: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewPack"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Pack"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    packParts: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PackPart"][];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    readPack: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Pack"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PackView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    removePack: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PackRemoved"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
             };
         };
     };

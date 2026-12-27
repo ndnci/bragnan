@@ -131,7 +131,13 @@ interface UiState {
   setAvatarOpen: (open: boolean) => void;
   /** A request prepared elsewhere (Activity's "Make it an app"), put in the composer to read and send. */
   composerDraft: string | null;
-  draftRequest: (text: string) => void;
+  /** The files that go with it, such as the pictures of a demonstration (ADR-0215). */
+  composerFiles: File[];
+  /** A server that gives tools, which a pack names: its form opens with it (ADR-0211). */
+  serverDraft: { name: string; url: string } | null;
+  connectServer: (server: { name: string; url: string }) => void;
+  dropServer: () => void;
+  draftRequest: (text: string, files?: File[]) => void;
   setComposerDraft: (text: null) => void;
   /** The message that is being changed in the composer; another request on screen ends it. */
   editing: Editing | null;
@@ -216,11 +222,18 @@ export const useUi = create<UiState>((set, get) => ({
   memoryQuery: null,
   avatarOpen: false,
   composerDraft: null,
-  draftRequest: (composerDraft) => {
-    get().closePanel();
-    set({ composerDraft, editing: null, menuOpen: false });
+  composerFiles: [],
+  serverDraft: null,
+  connectServer: (serverDraft) => {
+    set({ serverDraft });
+    get().openSettings("mcp");
   },
-  setComposerDraft: (composerDraft) => set({ composerDraft }),
+  dropServer: () => set({ serverDraft: null }),
+  draftRequest: (composerDraft, composerFiles = []) => {
+    get().closePanel();
+    set({ composerDraft, composerFiles, editing: null, menuOpen: false });
+  },
+  setComposerDraft: (composerDraft) => set({ composerDraft, composerFiles: [] }),
   setEditing: (editing) => set({ editing }),
   automationTemplates: false,
   openAutomationTemplates: () => {
@@ -351,6 +364,7 @@ export function openSubject(
   else if (subject.kind === "file" && subject.id) ui.openFile(subject.id);
   else if (subject.kind === "app" && subject.id) ui.openApp(subject.id);
   else if (subject.kind === "skill" && subject.id) ui.go({ panel: "skills", skill: subject.id });
+  else if (subject.kind === "pack") ui.go({ panel: "skills", view: "packs", entry: subject.id });
   else if (subject.kind === "catalog_skill" && subject.id)
     ui.go({ panel: "skills", view: "catalog", entry: subject.id });
   // A request, as its address opens it: one that waits at a limit, for instance (ADR-0098).

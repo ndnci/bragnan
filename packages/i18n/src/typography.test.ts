@@ -7,7 +7,15 @@ import { typography } from "./typography";
 
 type Tree = { [k: string]: string | Tree };
 
-const FOLDERS = ["", "mobile", "extension", "desktop", "demo", "../../../crates/notify/messages"];
+const FOLDERS = [
+  "",
+  "mobile",
+  "extension",
+  "desktop",
+  "demo",
+  "../../../crates/notify/messages",
+  "../../../crates/agent/packs/messages",
+];
 
 function load(folder: string, locale: string): Map<string, string> {
   const out = new Map<string, string>();
