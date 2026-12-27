@@ -45,6 +45,14 @@ Nothing yet.
   of it unless you choose otherwise. Off until an administrator turns it on in **Administration → Features**.
   ([Apps](https://github.com/ndnci/bragnan/blob/main/docs/guide/features.md#apps-skills-apis-and-mcp))
 
+### Services you connected
+- **Allow an action of a connected service for longer.** The arrow of **Allow** now works for the services you add (MCP): this action, or
+  **everything with** that service, until the request ends, for an hour, or always. Before, a service that said nothing of its actions was asked
+  about at every single one, and "always" was not kept. What you allowed is in **My Bragnan → Permissions**, to take back.
+  ([Approvals](https://github.com/ndnci/bragnan/blob/main/docs/guide/features.md))
+- **The screens of a service no longer fill the answer.** Only the last one is shown, folded to one line on a phone; those before it are behind
+  **Earlier screens**.
+
 ## 0.16.0 — 2026-12-26
 
 ### Your documents, always up to date

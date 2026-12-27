@@ -341,7 +341,10 @@
     "anyAddress": "Digər seçimlər istənilən ünvana aiddir, saytdan asılı olmayaraq.",
     "sameAction": "Digər seçimlər bunu etmək istədiyi hər dəfəyə aiddir.",
     "oneByOne": "Bir-bir",
-    "denyAll": "Bunları rədd et"
+    "denyAll": "Bunları rədd et",
+    "everything": "{service} ilə hər şey",
+    "everythingAbout": "{service}-in hər bir hərəkəti, hətta geri qaytarıla bilməyən. “Həmişə” bir şeyi məhv etdiyini söyləyənləri kənarda qoyur.",
+    "everythingDestroys": "{service}-in hər bir hərəkəti. “Həmişə” deyil: xidmət bunun bir şeyi məhv etdiyini söyləyir. Yuxarıda, təkbaşına icazə verin."
   },
   "inbox": {
     "approvals": "Cavabınızı gözləyir",

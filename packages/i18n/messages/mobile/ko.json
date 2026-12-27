@@ -341,7 +341,10 @@
     "anyAddress": "다른 선택은 사이트에 상관없이 모든 주소에 관한 것입니다.",
     "sameAction": "다른 선택은 이 작업을 수행하려는 모든 경우에 관한 것입니다.",
     "oneByOne": "하나씩",
-    "denyAll": "이것들을 거부하세요"
+    "denyAll": "이것들을 거부하세요",
+    "everything": "{service}의 모든 것",
+    "everythingAbout": "{service}의 모든 작업, 되돌릴 수 없는 작업까지 포함합니다. “항상”은 무언가를 파괴한다고 말하는 작업들을 제외합니다.",
+    "everythingDestroys": "{service}의 모든 작업. “항상”이 아닙니다: 서비스가 이 작업이 무언가를 파괴한다고 말합니다. 위에서 별도로 허용하십시오."
   },
   "inbox": {
     "approvals": "답변 대기 중",

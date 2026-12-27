@@ -341,7 +341,10 @@
     "anyAddress": "Muut vaihtoehdot koskevat mitä tahansa osoitetta, riippumatta sivustosta.",
     "sameAction": "Muut vaihtoehdot koskevat aina, kun se haluaa tehdä tämän.",
     "oneByOne": "Yksi kerrallaan",
-    "denyAll": "Kieltäydy näistä"
+    "denyAll": "Kieltäydy näistä",
+    "everything": "Kaikki {service}:n kanssa",
+    "everythingAbout": "Jokainen {service}:n toiminto, jopa sellainen, jota ei voi peruuttaa. ”Aina” jättää pois ne toiminnot, joiden se sanoo tuhoavan jotain.",
+    "everythingDestroys": "Jokainen {service}:n toiminto. Ei ”aina”: palvelu sanoo, että tämä tuhoaa jotain. Salli se erikseen, yllä."
   },
   "inbox": {
     "approvals": "Odottaa vastaustasi",

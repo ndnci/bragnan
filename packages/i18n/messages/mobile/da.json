@@ -341,7 +341,10 @@
     "anyAddress": "De andre valg handler om enhver adresse, uanset webstedet.",
     "sameAction": "De andre valg handler om hver gang den vil gøre dette.",
     "oneByOne": "Én ad gangen",
-    "denyAll": "Afvis disse"
+    "denyAll": "Afvis disse",
+    "everything": "Alt med {service}",
+    "everythingAbout": "Enhver handling af {service}, selv en der ikke kan fortrydes. “Altid” udelader dem, som tjenesten siger ødelægger noget.",
+    "everythingDestroys": "Enhver handling af {service}. Ikke “altid”: tjenesten siger, at denne ødelægger noget. Tillad den for sig selv, ovenfor."
   },
   "inbox": {
     "approvals": "Venter på dit svar",

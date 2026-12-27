@@ -13,6 +13,8 @@ const ROOM = 80;
 const GESTURE = 400;
 /** What stays in sight above a card that waits for a decision. */
 const ABOVE = 8;
+/** What shows of a page under the words: enough to see that it is there. */
+const BELOW = 88;
 /** The keys that go back up. */
 const UP = ["ArrowUp", "PageUp", "Home"];
 /** How long the end is still followed once all of it is written. */
@@ -51,9 +53,16 @@ export function follows(
 /**
  * Where a box goes to show its end: never past the top of what waits for a decision (`data-decide`), whose
  * buttons would be there without what they decide. `card`: how far below the start of the box it begins.
+ * `page`: the same for a page under the words (`data-page`), which is no part of what is written: the box goes no
+ * further than its first lines, or the words would be out of sight.
  */
-export function restOf(box: { scrollHeight: number; clientHeight: number }, card: number | null): number {
+export function restOf(
+  box: { scrollHeight: number; clientHeight: number },
+  card: number | null,
+  page: number | null = null,
+): number {
   const end = Math.max(0, box.scrollHeight - box.clientHeight);
+  if (card === null && page !== null) return Math.min(end, Math.max(0, page + BELOW - box.clientHeight));
   return card === null ? end : Math.min(end, Math.max(0, card - ABOVE));
 }
 
@@ -136,9 +145,12 @@ export function useFollowEnd(writing: boolean) {
     const onGrowth = () => {
       if (isWriting.current || found.hasAttribute("data-filled")) fill();
       if (isWriting.current && following.current && !pointed() && !selected(body)) {
-        const card = body.querySelector("[data-decide]");
         const start = found.getBoundingClientRect().top - found.scrollTop;
-        found.scrollTop = restOf(found, card && card.getBoundingClientRect().top - start);
+        const below = (what: string) => {
+          const el = body.querySelector(what);
+          return el && el.getBoundingClientRect().top - start;
+        };
+        found.scrollTop = restOf(found, below("[data-decide]"), below("[data-page]"));
         last = found.scrollTop;
       }
       look();

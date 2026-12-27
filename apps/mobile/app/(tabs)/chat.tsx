@@ -34,6 +34,7 @@ import {
   spokenText,
   type RunView,
 } from "@bragnan/client";
+import { screensOf } from "@bragnan/client/screens";
 import { addFiles, addText, pastedBetween, withReferences } from "@bragnan/client/draft";
 import type { NextModel } from "@bragnan/client/modelChoice";
 import { stagesOf } from "@bragnan/client/stages";
@@ -1001,10 +1002,11 @@ export default function Chat() {
                       />
                     ))}
 
-                  {turn.view.steps
-                    .filter((s) => s.subject?.kind === "mcp_screen" && s.status === "succeeded")
+                  {/* One for each service: those before it are in the same answer of the web app. */}
+                  {screensOf(turn.view.steps)
+                    .filter((s) => !s.earlier)
                     .map((s) => (
-                      <ServerScreen key={s.id} id={s.subject?.id ?? ""} runId={turn.runId} />
+                      <ServerScreen key={s.id} id={s.id} runId={turn.runId} />
                     ))}
                   <SitesRefused steps={turn.view.steps} />
                   {turn.view.unseen && (

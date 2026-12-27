@@ -341,7 +341,10 @@
     "anyAddress": "De andere keuzes gaan over elk adres, ongeacht de site.",
     "sameAction": "De andere keuzes gaan over elke keer dat het dit wil doen.",
     "oneByOne": "Een voor een",
-    "denyAll": "Weiger deze"
+    "denyAll": "Weiger deze",
+    "everything": "Alles met {service}",
+    "everythingAbout": "Elke actie van {service}, zelfs een die niet ongedaan kan worden gemaakt. 'Altijd' laat de acties weg waarvan het zegt dat ze iets vernietigen.",
+    "everythingDestroys": "Elke actie van {service}. Niet 'altijd': de service zegt dat deze iets vernietigt. Sta het apart toe, hierboven."
   },
   "inbox": {
     "approvals": "Wachten op jouw antwoord",

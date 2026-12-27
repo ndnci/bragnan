@@ -1516,6 +1516,7 @@ export function useDecideApproval() {
       approve,
       remember,
       all,
+      service,
       reply,
     }: {
       id: string;
@@ -1523,13 +1524,15 @@ export function useDecideApproval() {
       remember?: Remember;
       /** The same answer for those asked at the same time. */
       all?: boolean;
+      /** Beyond this call, for everything of the connected service (ADR-0225). */
+      service?: boolean;
       /** What was answered to a service that asked something. */
       reply?: Record<string, Record<string, unknown>>;
     }) =>
       unwrap(
         api.POST("/api/v1/approvals/{id}/decide", {
           params: { path: { id } },
-          body: { approve, remember, all: all ?? false, reply: reply as never },
+          body: { approve, remember, all: all ?? false, service: service ?? false, reply: reply as never },
         }),
       ),
     onSuccess: () => {

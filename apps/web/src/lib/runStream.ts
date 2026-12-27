@@ -3,7 +3,7 @@
 import { givesWay, handedBy, type GivesWay, type OtherRequest } from "@bragnan/client/urgent";
 import { blockedOf, type Blocked } from "@bragnan/client/blocks";
 import { trapOf, type Trap } from "@bragnan/client/run";
-import type { Shown } from "@bragnan/client/asked";
+import { type Shown, readService, type AskedService } from "@bragnan/client/asked";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { picturesUnseen, type PicturesUnseen } from "@bragnan/client/modelTrouble";
@@ -46,6 +46,8 @@ export interface PendingApproval {
   risk: "low" | "sensitive" | "critical";
   summary: string;
   canRemember: boolean;
+  /** The connected service it goes to: everything of it can be allowed for longer. */
+  service: AskedService | null;
   /** What a connected service asks, instead of an approval (ADR-0164). */
   question: ServerAsks | null;
   /** `outside_content` or `unknown_address` when asked because of what the request read (ADR-0039). */
@@ -452,6 +454,7 @@ export function useRunStream(runId: string, { fresh = false, quiet = false } = {
         risk?: PendingApproval["risk"];
         summary?: string;
         can_remember?: boolean;
+        service?: unknown;
         question?: unknown;
         reason?: string | null;
         reason_detail?: string | null;
@@ -470,6 +473,7 @@ export function useRunStream(runId: string, { fresh = false, quiet = false } = {
         summary: p.summary ?? "",
         shown: p.shown ?? [],
         canRemember: p.can_remember ?? false,
+        service: readService(p.service),
         question: readAsks(p.question),
         reason: p.reason ?? null,
         reasonDetail: p.reason_detail ?? null,

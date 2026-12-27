@@ -863,3 +863,147 @@ async fn a_call_refused_for_want_of_an_account_offers_the_sign_in() {
     let mut tx = db.scoped(ada).await.unwrap();
     assert!(servers::get(&mut tx, s.id).await.unwrap().sign_in_offered);
 }
+
+/// The one that waits.
+async fn asked(db: &Db, scope: Scope) -> approvals::Approval {
+    let mut tx = db.scoped(scope).await.unwrap();
+    let mut waiting = approvals::list_pending(&mut tx).await.unwrap();
+    assert_eq!(waiting.len(), 1, "{waiting:?}");
+    waiting.remove(0)
+}
+
+/// An answer for longer than the call, about the action or about everything of its service.
+async fn allow(
+    db: &Db,
+    scope: Scope,
+    id: Uuid,
+    remember: Remember,
+    service: bool,
+) -> Result<approvals::Approval, bragnan_core::Error> {
+    let said = approvals::Answer {
+        approve: true,
+        remember,
+        all: false,
+        service,
+    };
+    // As the API does: a tool of a service is not among those it knows.
+    approvals::answer(db, scope, id, said, None).await
+}
+
+const WIPE: &str = "Wipe all my notes [[tool:mcp_notes_wipe_notes {}]]";
+const ADD: &str = r#"Add a note [[tool:mcp_notes_add_note {"text":"milk"}]]"#;
+
+#[tokio::test]
+async fn actions_of_a_service_can_be_allowed_for_longer() {
+    let db = fresh_db().await;
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let fake = testing::start(TOKEN).await;
+    let private = mcp::McpAccess {
+        private_origins: Arc::new(vec![fake.origin.clone()]),
+        ..Default::default()
+    };
+    let server = add(&db, ada, &fake, &private.private_origins).await;
+    let reg = mcp::registry_for(&db, ada, &Registry::builtin(), &private).await;
+    let go = async |text: &str| {
+        let job = run_job(&db, ada, text).await;
+        run(&db, &reg, &job).await;
+        (status(&db, ada, job.run_id).await, job)
+    };
+    let lasting = async || {
+        let mut tx = db.scoped(ada).await.unwrap();
+        let all = bragnan_agent::grants::lasting(&mut tx).await.unwrap();
+        all.into_iter().filter_map(|g| g.title).collect::<Vec<_>>()
+    };
+
+    // A critical action of a service: allowed by itself, and it does not ask again.
+    let (now, job) = go(WIPE).await;
+    assert_eq!(now, "waiting_user");
+    let a = asked(&db, ada).await;
+    assert_eq!(
+        (a.risk.as_str(), a.can_remember(), a.service_always),
+        ("critical", true, true)
+    );
+    assert_eq!(a.service_name.as_deref(), Some("Notes"));
+    allow(&db, ada, a.id, Remember::Hour, false).await.unwrap();
+    run(&db, &reg, &job).await;
+    assert_eq!(status(&db, ada, job.run_id).await, "succeeded");
+    assert_eq!(go(WIPE).await.0, "succeeded");
+    assert_eq!(lasting().await, ["Notes: wipe_notes"]);
+
+    // Another action of it still asks; then everything of the service is allowed.
+    let (now, job) = go(ADD).await;
+    assert_eq!(now, "waiting_user");
+    let a = asked(&db, ada).await;
+    allow(&db, ada, a.id, Remember::Always, true).await.unwrap();
+    run(&db, &reg, &job).await;
+    assert_eq!(status(&db, ada, job.run_id).await, "succeeded");
+    assert_eq!(go(ADD).await.0, "succeeded");
+    // Also once the request has read what the service answered.
+    let read_then_add = format!(r#"[[tool:mcp_notes_search_notes {{"query":"milk"}}]] {ADD}"#);
+    assert_eq!(go(&read_then_add).await.0, "succeeded");
+    assert_eq!(lasting().await, ["Notes", "Notes: wipe_notes"]);
+
+    // What the person wants to be asked about is, whatever else was allowed.
+    let mut tx = db.scoped(ada).await.unwrap();
+    let def = reg.get("mcp_notes_add_note").unwrap().def().clone();
+    use bragnan_agent::policy::{self, Origin, Rule};
+    policy::set(&mut tx, ada, &def, Rule::Ask, Origin::User, None)
+        .await
+        .unwrap();
+    tx.commit().await.unwrap();
+    assert_eq!(go(ADD).await.0, "waiting_user");
+
+    // Without the service, nothing of it is allowed any more: another one may take its name.
+    let mut tx = db.scoped(ada).await.unwrap();
+    servers::delete(&mut tx, ada, "user", server.id).await.unwrap();
+    tx.commit().await.unwrap();
+    assert!(lasting().await.is_empty());
+}
+
+#[tokio::test]
+async fn always_everything_leaves_out_what_the_service_says_destroys_something() {
+    let db = fresh_db().await;
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let fake = testing::start(TOKEN).await;
+    let private = mcp::McpAccess {
+        private_origins: Arc::new(vec![fake.origin.clone()]),
+        ..Default::default()
+    };
+    add(&db, ada, &fake, &private.private_origins).await;
+    // The service says so of its third tool.
+    sqlx::query("UPDATE mcp_servers SET tools = jsonb_set(tools, '{2,says_destructive}', 'true')")
+        .execute(db.system())
+        .await
+        .unwrap();
+    let reg = mcp::registry_for(&db, ada, &Registry::builtin(), &private).await;
+    let ask = async |text: &str| {
+        let job = run_job(&db, ada, text).await;
+        run(&db, &reg, &job).await;
+        (status(&db, ada, job.run_id).await, job)
+    };
+
+    let (now, add_job) = ask(ADD).await;
+    assert_eq!(now, "waiting_user");
+    allow(&db, ada, asked(&db, ada).await.id, Remember::Always, true)
+        .await
+        .unwrap();
+    run(&db, &reg, &add_job).await;
+    assert_eq!(status(&db, ada, add_job.run_id).await, "succeeded");
+
+    let (now, job) = ask(WIPE).await;
+    assert_eq!(now, "waiting_user");
+    let a = asked(&db, ada).await;
+    assert!(a.can_remember() && !a.service_always);
+    let refused = allow(&db, ada, a.id, Remember::Always, true).await.unwrap_err();
+    assert_eq!(refused.kind, bragnan_core::error::ErrorKind::Validation);
+    // For the time of a request, everything is everything.
+    allow(&db, ada, a.id, Remember::Request, true).await.unwrap();
+    run(&db, &reg, &job).await;
+    assert_eq!(status(&db, ada, job.run_id).await, "succeeded");
+    assert_eq!(ask(WIPE).await.0, "waiting_user");
+    // By itself, it can be allowed for good.
+    allow(&db, ada, asked(&db, ada).await.id, Remember::Always, false)
+        .await
+        .unwrap();
+    assert_eq!(ask(WIPE).await.0, "succeeded");
+}

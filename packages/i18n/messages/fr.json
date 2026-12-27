@@ -595,7 +595,8 @@
         "always": "Jusqu’à ce que vous le repreniez.",
         "until": "Jusqu’au {date}.",
         "takeBack": "Reprendre",
-        "takeBackOf": "Reprendre : {action}"
+        "takeBackOf": "Reprendre : {action}",
+        "service": "Tout avec {service}"
       },
       "find": {
         "words": "Trouver une action",
@@ -1553,6 +1554,7 @@
       "required": "Ce champ est obligatoire.",
       "too_long": "C’est trop long.",
       "too_short": "C’est trop court.",
+      "destroys": "Le service déclare que cette action détruit quelque chose : autorisez-la seule, et non avec tout le reste.",
       "invalid": "Cette valeur n’est pas valide.",
       "unsupported": "Cette option n’est pas prise en charge.",
       "contains_email": "N’incluez pas votre e-mail dans votre mot de passe.",
@@ -1894,7 +1896,8 @@
       "riskInfo": {
         "low": "Sans danger : s’exécute sans vous demander, sauf si vous en avez décidé autrement.",
         "sensitive": "Il vous demande d’abord. Vous pouvez également l’autoriser pour un moment ou pour de bon.",
-        "critical": "Votre accord est demandé à chaque fois : impossible d’autoriser définitivement."
+        "critical": "Votre accord est demandé à chaque fois : impossible d’autoriser définitivement.",
+        "service": "Elle peut modifier ou supprimer quelque chose pour de bon dans le service que vous avez connecté. Votre accord est demandé d’abord ; vous pouvez aussi l’autoriser plus longtemps."
       },
       "titleSeveral": "Autoriser : {action} ? (×{count})",
       "what": "Ce qu’il veut faire",
@@ -1991,7 +1994,11 @@
         "always": "Toujours",
         "anyAddress": "N’importe quelle adresse, quel que soit le site.",
         "sameAction": "Chaque fois qu’il veut faire ceci : {action}.",
-        "alwaysAbout": "Vous pouvez le reprendre dans Mon Bragnan, sous Permissions."
+        "alwaysAbout": "Vous pouvez le reprendre dans Mon Bragnan, sous Permissions.",
+        "everything": "Tout avec {service}",
+        "everythingAbout": "Toutes les actions de {service}, même celles qu’on ne peut pas annuler.",
+        "everythingAlways": "Toutes les actions de {service}, sauf celles qu’il déclare destructrices. Vous pouvez revenir dessus dans Mon Bragnan, sous Permissions.",
+        "everythingDestroys": "Pas depuis ici : le service déclare que cette action détruit quelque chose. Autorisez-la seule, ci-dessus."
       },
       "search": {
         "why": "Aucun service de recherche n’est configuré ici, donc Bragnan devine les adresses et demande pour chacune. Avec un service de recherche, il trouverait les pages tout seul et demanderait beaucoup moins.",
@@ -2037,6 +2044,8 @@
     },
     "screen": {
       "title": "Écran de {server}",
+      "about": "Ce service montre aussi son résultat dans son propre écran. Ouvrez-le pour vous en servir ici.",
+      "earlier": "{count, plural, one {Écran précédent (#)} other {Écrans précédents (#)}}",
       "sites": "il peut utiliser {sites}",
       "gone": "Un écran était ici. Il a disparu avec le serveur dont il provenait.",
       "failed": "Cet écran n’a pas pu être affiché.",
@@ -8832,7 +8841,7 @@
     },
     "readOnlyInfo": "Ne fait que consulter : s’exécute sans vous demander.",
     "changesInfo": "Peut modifier des choses dans l’autre app : votre accord est demandé avant.",
-    "destructiveInfo": "Peut supprimer ou écraser des choses : votre accord est demandé à chaque fois.",
+    "destructiveInfo": "Il peut supprimer ou écraser des choses : votre accord est donc demandé d’abord. À ce moment-là, vous pouvez l’autoriser plus longtemps.",
     "screen": "Avec un écran",
     "screenInfo": "Son résultat s’affiche dans une page de ce serveur, sous la réponse. Cette page est distincte de Bragnan : elle ne reçoit que ce résultat.",
     "screenOnly": "Pour ses écrans",

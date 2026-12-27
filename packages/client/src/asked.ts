@@ -1,3 +1,16 @@
+/** The connected service an action goes to (ADR-0225). */
+export interface AskedService {
+  name: string;
+  /** Everything of it can be allowed for good from here: not when it says that this action destroys something. */
+  always: boolean;
+}
+
+/** What the server says of that service. */
+export function readService(said: unknown): AskedService | null {
+  const { name, always } = (said ?? {}) as { name?: unknown; always?: unknown };
+  return typeof name === "string" && name ? { name, always: always === true } : null;
+}
+
 /** One thing a request for approval shows: the name of an argument, its value, and the language of code. */
 export interface Shown {
   name: string;
