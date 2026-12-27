@@ -409,8 +409,13 @@ pub fn router(state: AppState) -> Router {
         .route("/auth/oidc", get(routes::oidc::status))
         .route("/auth/oidc/start", get(routes::oidc::start))
         .route("/auth/oidc/callback", get(routes::oidc::callback))
+        .route("/auth/saml/start", get(routes::company::start))
+        .route("/auth/saml/metadata", get(routes::company::metadata))
+        .route("/auth/saml/finish", get(routes::company::finish))
         .route("/me/identities", get(routes::oidc::list))
         .route("/me/identities/oidc", post(routes::oidc::link))
+        .route("/me/identities/saml", post(routes::company::link_saml))
+        .route("/me/identities/directory", post(routes::company::link_directory))
         .route("/me/identities/{id}", delete(routes::oidc::unlink))
         .route(
             "/me/pairings",
@@ -459,6 +464,12 @@ pub fn router(state: AppState) -> Router {
         .route(
             "/workspaces/{id}/knowledge/{source_id}",
             delete(routes::team::remove),
+        )
+        .route("/admin/directory", get(routes::company::get_directory))
+        .route("/admin/directory/groups", put(routes::company::put_groups))
+        .route(
+            "/admin/directory/key",
+            post(routes::company::create_key).delete(routes::company::revoke_key),
         )
         .route("/admin/users", get(routes::team::accounts))
         .route("/admin/users/{id}/deactivate", post(routes::team::deactivate))
@@ -622,6 +633,14 @@ pub fn router(state: AppState) -> Router {
         .route("/admin/autonomy/mode", put(routes::autonomy::set_mode))
         .route("/admin/sandbox/sites", put(routes::sandbox::set_sites))
         .route("/admin/sandbox/browser/try", post(routes::sandbox::try_browser))
+        .route(
+            "/admin/sandbox/machines",
+            get(routes::sandbox_machines::list).post(routes::sandbox_machines::add),
+        )
+        .route(
+            "/admin/sandbox/machines/{name}",
+            delete(routes::sandbox_machines::remove),
+        )
         .route("/admin/kits", get(routes::kits::get_kits))
         .route(
             "/admin/kits/{id}",
@@ -1323,7 +1342,39 @@ pub fn router(state: AppState) -> Router {
             bragnan_github::webhook::MAX_BODY,
         ))
         .layer(RequestBodyLimitLayer::new(bragnan_github::webhook::MAX_BODY));
-    let large = large.merge(github_hooks);
+    // A company directory (ADR-0208): a group with all its people, and the signed answer of a sign-in.
+    let company = Router::new()
+        .route("/auth/saml/acs", post(routes::company::answer))
+        .route(
+            "/scim/v2/Users",
+            get(routes::scim::list_users).post(routes::scim::add_user),
+        )
+        .route(
+            "/scim/v2/Users/{id}",
+            get(routes::scim::get_user)
+                .put(routes::scim::replace_user)
+                .patch(routes::scim::patch_user)
+                .delete(routes::scim::remove_user),
+        )
+        .route(
+            "/scim/v2/Groups",
+            get(routes::scim::list_groups).post(routes::scim::add_group),
+        )
+        .route(
+            "/scim/v2/Groups/{id}",
+            get(routes::scim::get_group)
+                .put(routes::scim::replace_group)
+                .patch(routes::scim::patch_group)
+                .delete(routes::scim::remove_group),
+        )
+        .route(
+            "/scim/v2/ServiceProviderConfig",
+            get(routes::scim::service_provider),
+        )
+        .route("/scim/v2/ResourceTypes", get(routes::scim::resource_types))
+        .layer(axum::extract::DefaultBodyLimit::max(routes::company::MAX_BODY))
+        .layer(RequestBodyLimitLayer::new(routes::company::MAX_BODY));
+    let large = large.merge(github_hooks).merge(company);
     let api = api.merge(large).layer(TimeoutLayer::with_status_code(
         http::StatusCode::REQUEST_TIMEOUT,
         Duration::from_secs(60),

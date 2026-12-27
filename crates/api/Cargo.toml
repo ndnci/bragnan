@@ -107,3 +107,7 @@ aws-lc-rs.workspace = true
 ciborium.workspace = true
 zip.workspace = true
 image.workspace = true
+bytes.workspace = true
+# A SAML provider and an LDAP directory that answer in the tests.
+samael = { version = "0.1.0", default-features = false, features = ["sp", "idp"] }
+lber = "0.5.1"

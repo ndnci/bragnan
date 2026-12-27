@@ -44,6 +44,11 @@ pub struct StatusDto {
     pub enabled: bool,
     /// Shown on the button: "Continue with {name}".
     pub name: Option<String>,
+    /// The same, of the SAML provider (ADR-0208), when there is one.
+    pub saml: Option<String>,
+    /// The company directory whose passwords also open an account: people type the name of their account
+    /// there, which may not be an address.
+    pub directory: Option<String>,
     /// Nobody has set this instance up, and it expects its owner to arrive through the provider:
     /// the setup page offers the button instead of asking for a setup link.
     pub owner_sign_in: bool,
@@ -62,6 +67,8 @@ pub async fn status(State(state): State<AppState>) -> Json<StatusDto> {
     Json(StatusDto {
         enabled: state.oidc.is_some(),
         name: state.oidc.as_ref().map(|p| p.name().to_owned()),
+        saml: state.saml.as_ref().map(|p| p.name().to_owned()),
+        directory: state.ldap.as_ref().map(|d| d.name().to_owned()),
         owner_sign_in,
         first: state.oidc.is_some() && state.cfg.cloud_account_url.is_some(),
     })
@@ -142,22 +149,38 @@ pub async fn callback(
     jar: CookieJar,
     Query(q): Query<CallbackQuery>,
 ) -> Response {
-    let base = state.cfg.public_url.clone();
     let signed_in_before = jar.get(SESSION_COOKIE).is_some();
     let binding = jar.get(BINDING_COOKIE).map(|c| c.value().to_owned());
     let jar = jar.remove(Cookie::build(BINDING_COOKIE).path(BINDING_PATH).build());
+    let of = match (state.oidc.as_deref(), q.state, q.code, q.error) {
+        (Some(p), Some(st), Some(code), None) => {
+            let ttls = super::auth::ttls(&state);
+            oidc::complete(&state.db, p, &st, binding.as_deref(), &code, ttls, &meta).await
+        }
+        _ => Err(Error::unauthenticated()),
+    };
+    back(&state, jar, Outcome { of, signed_in_before }).await
+}
+
+/// How a sign-in elsewhere ended, and whether somebody was signed in here when it started.
+pub(super) struct Outcome {
+    pub of: Result<oidc::Completed, Error>,
+    pub signed_in_before: bool,
+}
+
+/// Sends the browser back into the web app, signed in or with what to say in the fragment. The same for every
+/// provider: the page only knows one way of being told.
+pub(super) async fn back(state: &AppState, jar: CookieJar, outcome: Outcome) -> Response {
+    let base = &state.cfg.public_url;
     let fail = |jar: CookieJar, what: &str| {
-        let page = if signed_in_before { SECURITY } else { "/login" };
+        let page = if outcome.signed_in_before {
+            SECURITY
+        } else {
+            "/login"
+        };
         (jar, Redirect::to(&format!("{base}{page}#oidc={what}"))).into_response()
     };
-    let (Some(p), Some(st), Some(code), None) = (state.oidc.as_deref(), q.state, q.code, q.error) else {
-        return fail(jar, "failed");
-    };
-    let ttls = bragnan_identity::session::SessionTtls {
-        web: state.cfg.session_ttl,
-        device: state.cfg.device_ttl,
-    };
-    match oidc::complete(&state.db, p, &st, binding.as_deref(), &code, ttls, &meta).await {
+    match outcome.of {
         Ok(oidc::Completed::SignedIn {
             session, first_admin, ..
         }) => {
@@ -175,7 +198,7 @@ pub async fn callback(
                 {
                     tracing::error!(error = %e.message, "the managed model provider could not be set up");
                 }
-                super::autonomy::at_setup(&state, session.token.expose(), None).await;
+                super::autonomy::at_setup(state, session.token.expose(), None).await;
             }
             let jar = session_cookies(jar, &session, state.cfg.secure_cookies());
             (jar, Redirect::to(&format!("{base}/"))).into_response()
@@ -196,10 +219,21 @@ pub async fn callback(
     }
 }
 
+/// Where a linked account is from.
+#[derive(Serialize, ToSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum IdentityWay {
+    Oidc,
+    Saml,
+    /// The passwords of a company directory.
+    Ldap,
+}
+
 #[derive(Serialize, ToSchema)]
 #[schema(as = LinkedIdentity)]
 pub struct IdentityDto {
     pub id: Uuid,
+    pub way: IdentityWay,
     pub email: Option<String>,
     #[schema(value_type = String, format = DateTime)]
     pub created_at: String,
@@ -222,6 +256,11 @@ pub async fn list(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResu
         rows.into_iter()
             .map(|r| IdentityDto {
                 id: r.id,
+                way: match r.way.as_str() {
+                    "saml" => IdentityWay::Saml,
+                    "ldap" => IdentityWay::Ldap,
+                    _ => IdentityWay::Oidc,
+                },
                 email: r.email,
                 created_at: rfc3339(r.created_at),
                 last_used_at: r.last_used_at.map(rfc3339),

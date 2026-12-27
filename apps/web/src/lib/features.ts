@@ -14,7 +14,7 @@ const isInSandbox = (id: string): id is (typeof IN_SANDBOX)[number] =>
   (IN_SANDBOX as readonly string[]).includes(id);
 
 /** Those that another setting of the instance turns on, or sets up: its words are theirs. */
-const UNITS = ["web_search", "wake_phrase", "thinking"] as const;
+const UNITS = ["web_search", "wake_phrase", "thinking", "traces"] as const;
 const isUnit = (id: string): id is (typeof UNITS)[number] => (UNITS as readonly string[]).includes(id);
 
 /** Where the name and the description of a feature are, from the root of the catalog. */

@@ -22,6 +22,7 @@ pub mod proxies;
 pub mod redact;
 pub mod reference;
 pub mod sandbox_limits;
+pub mod sandbox_machines;
 pub mod telemetry;
 pub mod token;
 

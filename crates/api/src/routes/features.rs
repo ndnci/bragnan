@@ -72,6 +72,7 @@ fn is_on(cfg: &Config, sandbox: Features, f: &Feature) -> Option<bool> {
         (Switch::Sandbox, "workshop") => sandbox.workshop,
         (Switch::Elsewhere, "web_search") => cfg.research_sources.web.is_some(),
         (Switch::Elsewhere, "voice") => cfg.voice.is_some(),
+        (Switch::Elsewhere, "traces") => cfg.traces.is_some(),
         _ => return None,
     })
 }

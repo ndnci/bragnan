@@ -184,6 +184,33 @@ impl RequestLimits {
 /// thirty days.
 pub const PRIVATE_HOURS: [u32; 4] = [1, 24, 168, 720];
 
+/// How people reach an instance whose server has no open port (`install.sh way-in`, ADR-0210).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum WayIn {
+    /// The devices signed in to the Tailscale of whoever runs the server, and nobody else.
+    Tailscale,
+    /// Tailscale too, opened to anyone who has the address (Funnel).
+    TailscalePublic,
+    /// A tunnel of their Cloudflare account, on a domain they have there.
+    Cloudflare,
+}
+
+impl WayIn {
+    pub fn parse(s: &str) -> Option<Self> {
+        match s.trim() {
+            "tailscale" => Some(Self::Tailscale),
+            "tailscale-public" => Some(Self::TailscalePublic),
+            "cloudflare" => Some(Self::Cloudflare),
+            _ => None,
+        }
+    }
+
+    /// The address is one that Tailscale gives: no other domain can take its place.
+    pub fn gives_the_address(self) -> bool {
+        self != Self::Cloudflare
+    }
+}
+
 /// Whether requests are filed under topics by themselves (ADR-0116).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default, serde::Serialize)]
 #[serde(rename_all = "lowercase")]
@@ -428,6 +455,10 @@ pub struct Config {
     pub files: FilesConfig,
     /// Sign-in with an OpenID Connect provider; off when `BRAGNAN_OIDC_ISSUER` is unset.
     pub oidc: Option<OidcConfig>,
+    /// Sign-in with a SAML provider (ADR-0208); off without its metadata.
+    pub saml: Option<SamlConfig>,
+    /// Sign-in with the passwords of an LDAP directory (ADR-0208); off when `BRAGNAN_LDAP_URL` is unset.
+    pub ldap: Option<LdapConfig>,
     /// A model provider handed to the instance by its host; off when
     /// `BRAGNAN_MANAGED_PROVIDER_URL` is unset.
     pub managed_provider: Option<ManagedProviderConfig>,
@@ -520,6 +551,9 @@ pub struct Config {
     /// service runs it (`BRAGNAN_CLOUD_DOMAINS_URL`, ADR-0075): Administration → Domains then
     /// links there instead of adding domains itself.
     pub cloud_domains_url: Option<String>,
+    /// The way in the installer opened without a port (`BRAGNAN_WAY_IN`, written by `install.sh way-in`),
+    /// for Administration → Domains to say it.
+    pub way_in: Option<WayIn>,
     /// The page of the hosting account where the owner finds what they pay for, when a hosting service
     /// runs this instance (`BRAGNAN_CLOUD_ACCOUNT_URL`, ADR-0148): the menu of the owner then has a line
     /// that leads there, and signing in offers the hosting account first.
@@ -547,6 +581,8 @@ pub struct Config {
     pub research_sources: ResearchSourcesConfig,
     /// The services that train a small model on examples (ADR-0114, level 2); none unless set up.
     pub teaching: TeachingConfig,
+    /// Where what each request did is sent, for a tracking tool (ADR-0207); nowhere unless set up.
+    pub traces: Option<TracesConfig>,
     pub github: GithubConfig,
     /// Every card issuer at one stand-in, `{url}/{issuer}` (`BRAGNAN_CARD_ISSUERS_URL`, ADR-0079):
     /// tests and local trials only, refused in production.
@@ -700,6 +736,23 @@ pub struct TuningServerConfig {
     pub api_key: Option<Secret<String>>,
 }
 
+/// A tool that follows what the requests do (ADR-0207).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum TracesService {
+    Langfuse,
+    /// Anything that takes OpenTelemetry traces over HTTP.
+    Otlp,
+}
+
+#[derive(Debug, Clone)]
+pub struct TracesConfig {
+    pub service: TracesService,
+    /// The whole address, made from `BRAGNAN_TRACES_URL`.
+    pub endpoint: String,
+    /// What opens it, and what else the tool asks for.
+    pub headers: Vec<(String, Secret<String>)>,
+}
+
 /// Where the assistant searches (ADR-0099).
 #[derive(Debug, Clone, Default)]
 pub struct ResearchSourcesConfig {
@@ -776,6 +829,11 @@ pub struct SandboxConfig {
     pub url: String,
     /// Shared with the controller (`BRAGNAN_SANDBOX_TOKEN` or `_FILE`, at least 32 characters).
     pub token: Secret<String>,
+    /// Other machines that run programs and browsers (`BRAGNAN_SANDBOX_MACHINES` or `_FILE`, ADR-0209). Without a
+    /// controller of its own, the instance uses the first one for everything.
+    pub machines: Vec<crate::sandbox_machines::Machine>,
+    /// The controller is the first of `machines`: `url` and `token` are its own.
+    pub elsewhere: bool,
     /// Offer runs with internet access (`BRAGNAN_SANDBOX_INTERNET`, default off); the controller
     /// must allow some destinations (`BRAGNAN_SANDBOX_EGRESS_ALLOW`).
     pub internet: bool,
@@ -1285,7 +1343,66 @@ pub struct OidcConfig {
     /// provider says their address is verified (`BRAGNAN_OIDC_CREATE_ACCOUNTS`, default off). The
     /// provider then decides who gets an account: only for one that limits who may sign in here.
     pub create_accounts: bool,
+    /// The claim that holds the groups of a person (`BRAGNAN_OIDC_GROUPS_CLAIM`, default `groups`), for the
+    /// roles that groups give (ADR-0208).
+    pub groups_claim: String,
 }
+
+/// What describes a SAML provider: who it is, where it signs people in, and the keys it signs with.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum SamlMetadata {
+    /// Read again from there, so that new keys are followed (`BRAGNAN_SAML_METADATA_URL`).
+    Url(String),
+    /// The file itself, for a provider that gives no address (`BRAGNAN_SAML_METADATA` or `_FILE`).
+    Xml(String),
+}
+
+#[derive(Debug, Clone)]
+pub struct SamlConfig {
+    pub metadata: SamlMetadata,
+    /// Shown on the sign-in button (`BRAGNAN_SAML_NAME`).
+    pub name: String,
+    /// `BRAGNAN_SAML_LINK_BY_EMAIL`, as [`OidcConfig::link_by_email`].
+    pub link_by_email: bool,
+    /// `BRAGNAN_SAML_CREATE_ACCOUNTS`, as [`OidcConfig::create_accounts`].
+    pub create_accounts: bool,
+}
+
+#[derive(Debug, Clone)]
+pub struct LdapConfig {
+    pub host: String,
+    pub port: u16,
+    pub security: LdapSecurity,
+    /// The account that looks people up (`BRAGNAN_LDAP_BIND_DN`, `BRAGNAN_LDAP_BIND_PASSWORD` or `_FILE`); without
+    /// one, the directory is asked without a name.
+    pub bind: Option<(String, Secret<String>)>,
+    /// Where people are (`BRAGNAN_LDAP_BASE_DN`).
+    pub base_dn: String,
+    /// Finds somebody from what they typed, `{login}` (`BRAGNAN_LDAP_FILTER`).
+    pub filter: String,
+    /// The authority that signed the certificate of the directory, when it is a private one: PEM
+    /// (`BRAGNAN_LDAP_CA_CERTIFICATE` or `_FILE`).
+    pub ca_certificate: Option<String>,
+    /// What people call it (`BRAGNAN_LDAP_NAME`).
+    pub name: String,
+    pub link_by_email: bool,
+    pub create_accounts: bool,
+}
+
+/// How passwords travel to the directory.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum LdapSecurity {
+    /// `ldaps://`: encrypted from the start.
+    Tls,
+    /// `ldap://`: encrypted before anything is said.
+    StartTls,
+    /// In the clear, only to a private address (`BRAGNAN_LDAP_ENCRYPTION=none`).
+    None,
+}
+
+/// People are found by their address or their user name, with the attributes of the usual directories.
+pub const LDAP_FILTER: &str =
+    "(|(mail={login})(uid={login})(sAMAccountName={login})(userPrincipalName={login}))";
 
 /// A model provider the host of the instance supplies, so people need no key of their own
 /// (ADR-0050). It speaks the OpenAI-compatible protocol.
@@ -1701,6 +1818,8 @@ impl Config {
         };
 
         let oidc = oidc_from(&get, mode)?;
+        let saml = saml_from(&get, mode)?;
+        let ldap = ldap_from(&get)?;
         let managed_provider = managed_provider_from(&get, mode)?;
         let apps = apps_from(&get, &storage_dir, mode)?;
         let vault_import_private = origins_from(&get, "BRAGNAN_VAULT_IMPORT_PRIVATE")?;
@@ -1769,6 +1888,13 @@ impl Config {
             Some(_) => Some(api_url_from(&get, "BRAGNAN_CLOUD_DOMAINS_URL", "", mode)?),
             None => None,
         };
+        let way_in = match get("BRAGNAN_WAY_IN").filter(|v| !v.trim().is_empty()) {
+            Some(v) => Some(WayIn::parse(&v).ok_or_else(|| ConfigError::Invalid {
+                key: "BRAGNAN_WAY_IN",
+                reason: "expected tailscale, tailscale-public or cloudflare".into(),
+            })?),
+            None => None,
+        };
         let cloud_account_url = match get("BRAGNAN_CLOUD_ACCOUNT_URL").filter(|v| !v.trim().is_empty()) {
             Some(_) => Some(api_url_from(&get, "BRAGNAN_CLOUD_ACCOUNT_URL", "", mode)?),
             None => None,
@@ -1777,7 +1903,11 @@ impl Config {
         let backups_by_host = parse_or(&get, "BRAGNAN_BACKUPS_BY_HOST", false)?;
         if sandbox.is_some() && !crate::isolation::real_models_allowed(mode, isolation) {
             return Err(ConfigError::Invalid {
-                key: "BRAGNAN_SANDBOX_URL",
+                key: if sandbox.as_ref().is_some_and(|s| s.elsewhere) {
+                    "BRAGNAN_SANDBOX_MACHINES"
+                } else {
+                    "BRAGNAN_SANDBOX_URL"
+                },
                 reason: crate::isolation::REAL_MODELS_NEED_THE_VM.into(),
             });
         }
@@ -1807,6 +1937,7 @@ impl Config {
         }
         let mobile_push = mobile_push_from(&get, mode)?;
         let research_sources = research_sources_from(&get, mode)?;
+        let traces = traces_from(&get)?;
         let teaching = teaching_from(&get, mode)?;
         let card_issuers_url = match get("BRAGNAN_CARD_ISSUERS_URL").filter(|v| !v.trim().is_empty()) {
             Some(_) => Some(subscription_url_from(&get, "BRAGNAN_CARD_ISSUERS_URL", "", mode)?),
@@ -1961,6 +2092,8 @@ impl Config {
             push_contact,
             files,
             oidc,
+            saml,
+            ldap,
             managed_provider,
             apps,
             vault_import_private,
@@ -2008,6 +2141,7 @@ impl Config {
             relaynest,
             dns_json_url,
             cloud_domains_url,
+            way_in,
             cloud_account_url,
             cloud_subscription,
             backups_by_host,
@@ -2019,6 +2153,7 @@ impl Config {
             subscriptions,
             research_sources,
             teaching,
+            traces,
             github,
             card_issuers_url,
         })
@@ -2641,8 +2776,20 @@ fn sandbox_from(get: &impl Fn(&str) -> Option<String>) -> Result<Option<SandboxC
         token: "BRAGNAN_SANDBOX_TOKEN",
         token_file: "BRAGNAN_SANDBOX_TOKEN_FILE",
     };
-    let Some((url, token)) = service.read(get)? else {
-        return Ok(None);
+    let machines = secret_from(get, "BRAGNAN_SANDBOX_MACHINES", "BRAGNAN_SANDBOX_MACHINES_FILE")?;
+    let machines =
+        crate::sandbox_machines::all(machines.as_deref().unwrap_or_default()).ok_or_else(|| {
+            ConfigError::Invalid {
+            key: "BRAGNAN_SANDBOX_MACHINES",
+            reason:
+                "must be the codes of different machines, eight at most (docs/operations/sandbox-machines.md)"
+                    .into(),
+        }
+        })?;
+    let (url, token, elsewhere) = match (service.read(get)?, machines.first()) {
+        (Some((url, token)), _) => (url, token, false),
+        (None, Some(first)) => (first.url.clone(), first.token.clone(), true),
+        (None, None) => return Ok(None),
     };
     let internet = parse_or(get, "BRAGNAN_SANDBOX_INTERNET", false)?;
     let browser = parse_or(get, "BRAGNAN_SANDBOX_BROWSER", false)?;
@@ -2701,6 +2848,8 @@ fn sandbox_from(get: &impl Fn(&str) -> Option<String>) -> Result<Option<SandboxC
     Ok(Some(SandboxConfig {
         url,
         token,
+        machines,
+        elsewhere,
         internet,
         browser,
         browser_engine,
@@ -2778,6 +2927,105 @@ fn teaching_from(get: &impl Fn(&str) -> Option<String>, mode: Mode) -> Result<Te
         }
     };
     Ok(TeachingConfig { together, localai })
+}
+
+/// Off unless a service is named with all it needs.
+fn traces_from(get: &impl Fn(&str) -> Option<String>) -> Result<Option<TracesConfig>, ConfigError> {
+    let given = |k: &str| get(k).map(|v| v.trim().to_owned()).filter(|v| !v.is_empty());
+    let invalid = |key, reason: &str| ConfigError::Invalid {
+        key,
+        reason: reason.into(),
+    };
+    let service = match given("BRAGNAN_TRACES").as_deref() {
+        None | Some("off") => return Ok(None),
+        Some("langfuse") => TracesService::Langfuse,
+        Some("otlp") => TracesService::Otlp,
+        Some(_) => return Err(invalid("BRAGNAN_TRACES", "must be off, langfuse or otlp")),
+    };
+    let Some(url) = given("BRAGNAN_TRACES_URL") else {
+        return Ok(None);
+    };
+    let url = url.trim_end_matches('/');
+    let right = url::Url::parse(url).is_ok_and(|u| {
+        matches!(u.scheme(), "http" | "https")
+            && u.host_str().is_some()
+            && u.username().is_empty()
+            && u.password().is_none()
+            && u.query().is_none()
+            && u.fragment().is_none()
+    });
+    if !right {
+        return Err(invalid(
+            "BRAGNAN_TRACES_URL",
+            "must be an http:// or https:// address, such as http://collector:4318",
+        ));
+    }
+    let path = match service {
+        TracesService::Langfuse => "/api/public/otel/v1/traces",
+        TracesService::Otlp => "/v1/traces",
+    };
+    // Some tools give the whole address, others only its start.
+    let endpoint = if url.ends_with(path) {
+        url.to_owned()
+    } else {
+        format!("{url}{path}")
+    };
+    let sealed = |key: &'static str, file: &'static str| -> Result<Option<String>, ConfigError> {
+        let value = secret_from(get, key, file)?
+            .map(|t| t.trim().to_owned())
+            .filter(|t| !t.is_empty());
+        match value {
+            Some(v) if !v.bytes().all(|b| (b' '..=b'~').contains(&b)) => {
+                Err(invalid(key, "must be plain letters, digits and signs"))
+            }
+            v => Ok(v),
+        }
+    };
+    let headers = match service {
+        TracesService::Langfuse => {
+            let key = sealed("BRAGNAN_TRACES_LANGFUSE_KEY", "BRAGNAN_TRACES_LANGFUSE_KEY_FILE")?;
+            let (Some(key), Some(project)) = (key, given("BRAGNAN_TRACES_LANGFUSE_PROJECT")) else {
+                return Ok(None);
+            };
+            if !project
+                .bytes()
+                .all(|b| b.is_ascii_alphanumeric() || b == b'-' || b == b'_')
+            {
+                return Err(invalid(
+                    "BRAGNAN_TRACES_LANGFUSE_PROJECT",
+                    "must be the ID of a project: letters, digits and dashes",
+                ));
+            }
+            vec![
+                ("authorization".into(), Secret::new(format!("Bearer {key}"))),
+                ("langfuse-project-id".into(), Secret::new(project)),
+                // Without it, what is sent can take ten minutes to be shown.
+                ("x-langfuse-ingestion-version".into(), Secret::new("4".into())),
+            ]
+        }
+        TracesService::Otlp => {
+            let name = given("BRAGNAN_TRACES_HEADER").unwrap_or_else(|| "authorization".into());
+            if name.len() > 100
+                || !name
+                    .bytes()
+                    .all(|b| b.is_ascii_alphanumeric() || b == b'-' || b == b'_')
+            {
+                return Err(invalid(
+                    "BRAGNAN_TRACES_HEADER",
+                    "must be the name of a header, such as Authorization",
+                ));
+            }
+            sealed("BRAGNAN_TRACES_HEADER_VALUE", "BRAGNAN_TRACES_HEADER_VALUE_FILE")?
+                .map(|v| (name.to_ascii_lowercase(), Secret::new(v)))
+                .into_iter()
+                .collect()
+        }
+    };
+    Ok(Some(TracesConfig {
+        service,
+        endpoint,
+        headers,
+    }))
 }
 
 fn research_sources_from(
@@ -3923,6 +4171,118 @@ fn oidc_from(get: &impl Fn(&str) -> Option<String>, mode: Mode) -> Result<Option
         link_by_email: parse_or(get, "BRAGNAN_OIDC_LINK_BY_EMAIL", false)?,
         owner_subject,
         create_accounts: parse_or(get, "BRAGNAN_OIDC_CREATE_ACCOUNTS", false)?,
+        groups_claim: plain_from(get, "BRAGNAN_OIDC_GROUPS_CLAIM").unwrap_or_else(|| "groups".into()),
+    }))
+}
+
+fn saml_from(get: &impl Fn(&str) -> Option<String>, mode: Mode) -> Result<Option<SamlConfig>, ConfigError> {
+    let xml = secret_from(get, "BRAGNAN_SAML_METADATA", "BRAGNAN_SAML_METADATA_FILE")?
+        .map(|v| v.trim().to_owned())
+        .filter(|v| !v.is_empty());
+    let metadata = match (plain_from(get, "BRAGNAN_SAML_METADATA_URL"), xml) {
+        (None, None) => return Ok(None),
+        (Some(url), _) => {
+            let local = url.starts_with("http://") && is_loopback_url(&url);
+            // Who can change this file signs in as anybody: never in the clear.
+            if !(url.starts_with("https://") || (local && mode != Mode::Production)) {
+                return Err(ConfigError::Invalid {
+                    key: "BRAGNAN_SAML_METADATA_URL",
+                    reason: "must be an https:// URL".into(),
+                });
+            }
+            SamlMetadata::Url(url)
+        }
+        (None, Some(xml)) if xml.starts_with('<') => SamlMetadata::Xml(xml),
+        (None, Some(_)) => {
+            return Err(ConfigError::Invalid {
+                key: "BRAGNAN_SAML_METADATA",
+                reason: "must be the XML file of the provider".into(),
+            });
+        }
+    };
+    Ok(Some(SamlConfig {
+        metadata,
+        name: plain_from(get, "BRAGNAN_SAML_NAME").unwrap_or_else(|| "single sign-on".into()),
+        link_by_email: parse_or(get, "BRAGNAN_SAML_LINK_BY_EMAIL", false)?,
+        create_accounts: parse_or(get, "BRAGNAN_SAML_CREATE_ACCOUNTS", false)?,
+    }))
+}
+
+fn ldap_from(get: &impl Fn(&str) -> Option<String>) -> Result<Option<LdapConfig>, ConfigError> {
+    let invalid = |key, reason: &str| ConfigError::Invalid {
+        key,
+        reason: reason.into(),
+    };
+    let Some(address) = plain_from(get, "BRAGNAN_LDAP_URL") else {
+        return Ok(None);
+    };
+    let wrong = || {
+        invalid(
+            "BRAGNAN_LDAP_URL",
+            "must be an ldaps:// or ldap:// address, such as ldaps://directory.example.org",
+        )
+    };
+    let url = url::Url::parse(&address).map_err(|_| wrong())?;
+    let host = url
+        .host_str()
+        .filter(|h| !h.is_empty())
+        .ok_or_else(wrong)?
+        .to_owned();
+    let only_a_host = matches!(url.path(), "" | "/")
+        && url.query().is_none()
+        && url.fragment().is_none()
+        && url.username().is_empty()
+        && url.password().is_none();
+    if !only_a_host {
+        return Err(wrong());
+    }
+    let clear = match plain_from(get, "BRAGNAN_LDAP_ENCRYPTION").as_deref() {
+        None | Some("tls") => false,
+        Some("none") => true,
+        Some(_) => return Err(invalid("BRAGNAN_LDAP_ENCRYPTION", "must be tls or none")),
+    };
+    let (security, usual) = match (url.scheme(), clear) {
+        ("ldaps", _) => (LdapSecurity::Tls, 636),
+        ("ldap", false) => (LdapSecurity::StartTls, 389),
+        ("ldap", true) => (LdapSecurity::None, 389),
+        _ => return Err(wrong()),
+    };
+    let base_dn =
+        plain_from(get, "BRAGNAN_LDAP_BASE_DN").ok_or(ConfigError::Missing("BRAGNAN_LDAP_BASE_DN"))?;
+    let filter = plain_from(get, "BRAGNAN_LDAP_FILTER").unwrap_or_else(|| LDAP_FILTER.into());
+    if !(filter.starts_with('(') && filter.ends_with(')') && filter.contains("{login}")) {
+        return Err(invalid(
+            "BRAGNAN_LDAP_FILTER",
+            "must be an LDAP filter in parentheses, with {login} where the name typed goes",
+        ));
+    }
+    let password = secret_from(
+        get,
+        "BRAGNAN_LDAP_BIND_PASSWORD",
+        "BRAGNAN_LDAP_BIND_PASSWORD_FILE",
+    )?;
+    let bind = match (plain_from(get, "BRAGNAN_LDAP_BIND_DN"), password) {
+        (Some(dn), Some(password)) => Some((dn, Secret::new(password))),
+        // A directory answers "yes" to a name without a password: it would seem to work, and prove nothing.
+        (Some(_), None) => return Err(ConfigError::Missing("BRAGNAN_LDAP_BIND_PASSWORD")),
+        (None, _) => None,
+    };
+    Ok(Some(LdapConfig {
+        host,
+        port: url.port().unwrap_or(usual),
+        security,
+        bind,
+        base_dn,
+        filter,
+        ca_certificate: secret_from(
+            get,
+            "BRAGNAN_LDAP_CA_CERTIFICATE",
+            "BRAGNAN_LDAP_CA_CERTIFICATE_FILE",
+        )?
+        .filter(|v| !v.trim().is_empty()),
+        name: plain_from(get, "BRAGNAN_LDAP_NAME").unwrap_or_else(|| "LDAP".into()),
+        link_by_email: parse_or(get, "BRAGNAN_LDAP_LINK_BY_EMAIL", false)?,
+        create_accounts: parse_or(get, "BRAGNAN_LDAP_CREATE_ACCOUNTS", false)?,
     }))
 }
 
@@ -4293,6 +4653,106 @@ mod tests {
         ] {
             assert!(teaching(&[wrong]).is_err(), "{wrong:?}");
         }
+    }
+
+    #[test]
+    fn where_traces_go_is_read_from_the_settings() {
+        let traces = |pairs: &[(&str, &str)]| {
+            let mut all = vec![
+                ("BRAGNAN_PUBLIC_URL", "https://b.example.test"),
+                ("DATABASE_URL", "postgres://localhost/x"),
+            ];
+            all.extend_from_slice(pairs);
+            cfg(&all).map(|c| c.traces)
+        };
+        let headers = |t: &TracesConfig| -> Vec<(String, String)> {
+            t.headers
+                .iter()
+                .map(|(n, v)| (n.clone(), v.expose().clone()))
+                .collect()
+        };
+        // Nowhere by itself, nor with half of what a service needs.
+        for half in [
+            &[][..],
+            &[
+                ("BRAGNAN_TRACES", "off"),
+                ("BRAGNAN_TRACES_URL", "http://collector:4318"),
+            ][..],
+            &[("BRAGNAN_TRACES", "otlp")][..],
+            &[
+                ("BRAGNAN_TRACES", "langfuse"),
+                ("BRAGNAN_TRACES_URL", "https://cloud.langfuse.com"),
+                ("BRAGNAN_TRACES_LANGFUSE_KEY", "sk-lf-1"),
+            ][..],
+        ] {
+            let none = traces(half).unwrap_or_else(|e| panic!("{e}"));
+            assert!(none.is_none(), "{half:?}");
+        }
+        let langfuse = traces(&[
+            ("BRAGNAN_TRACES", "langfuse"),
+            ("BRAGNAN_TRACES_URL", "https://cloud.langfuse.com/"),
+            ("BRAGNAN_TRACES_LANGFUSE_PROJECT", "proj-1"),
+            ("BRAGNAN_TRACES_LANGFUSE_KEY", " sk-lf-1 "),
+        ])
+        .unwrap_or_else(|e| panic!("{e}"))
+        .unwrap_or_else(|| panic!("no traces"));
+        assert_eq!(
+            langfuse.endpoint,
+            "https://cloud.langfuse.com/api/public/otel/v1/traces"
+        );
+        let sent = headers(&langfuse);
+        assert_eq!(sent[0], ("authorization".into(), "Bearer sk-lf-1".into()));
+        assert_eq!(sent[1], ("langfuse-project-id".into(), "proj-1".into()));
+        assert!(!format!("{langfuse:?}").contains("sk-lf-1"));
+
+        // A collector asks for nothing; a service gives the whole address and the name of its header.
+        for (given, header, endpoint) in [
+            ("http://collector:4318", None, "http://collector:4318/v1/traces"),
+            (
+                "https://otlp.example.test/otlp/v1/traces",
+                Some("Api-Key"),
+                "https://otlp.example.test/otlp/v1/traces",
+            ),
+        ] {
+            let mut of = vec![("BRAGNAN_TRACES", "otlp"), ("BRAGNAN_TRACES_URL", given)];
+            if let Some(name) = header {
+                of.extend([
+                    ("BRAGNAN_TRACES_HEADER", name),
+                    ("BRAGNAN_TRACES_HEADER_VALUE", "k"),
+                ]);
+            }
+            let got = traces(&of)
+                .unwrap_or_else(|e| panic!("{e}"))
+                .unwrap_or_else(|| panic!("no traces"));
+            assert_eq!(got.endpoint, endpoint);
+            let expected: Vec<_> = header
+                .map(|_| ("api-key".into(), "k".into()))
+                .into_iter()
+                .collect();
+            assert_eq!(headers(&got), expected);
+        }
+        for wrong in [
+            [
+                ("BRAGNAN_TRACES", "datadog"),
+                ("BRAGNAN_TRACES_URL", "http://collector:4318"),
+            ],
+            [
+                ("BRAGNAN_TRACES", "otlp"),
+                ("BRAGNAN_TRACES_URL", "collector:4318"),
+            ],
+            [
+                ("BRAGNAN_TRACES", "otlp"),
+                ("BRAGNAN_TRACES_URL", "https://me:pw@otlp.example.test"),
+            ],
+        ] {
+            assert!(traces(&wrong).is_err(), "{wrong:?}");
+        }
+        let split = traces(&[
+            ("BRAGNAN_TRACES", "otlp"),
+            ("BRAGNAN_TRACES_URL", "http://collector:4318"),
+            ("BRAGNAN_TRACES_HEADER_VALUE", "a\nb"),
+        ]);
+        assert!(split.is_err());
     }
 
     #[test]
@@ -5537,6 +5997,73 @@ mod tests {
     }
 
     #[test]
+    fn a_company_directory_is_optional_and_checked() {
+        let base = [
+            ("BRAGNAN_PUBLIC_URL", "https://bragnan.example"),
+            ("DATABASE_URL", "postgres://x"),
+        ];
+        let with = |extra: &[(&str, &str)]| cfg(&[&base[..], extra].concat());
+        let none = with(&[]).expect("valid");
+        assert!(none.saml.is_none() && none.ldap.is_none());
+
+        let saml = |extra: &[(&str, &str)]| with(extra).map(|c| c.saml.expect("on"));
+        let url = saml(&[("BRAGNAN_SAML_METADATA_URL", "https://id.example/metadata")]).expect("valid");
+        assert_eq!(
+            url.metadata,
+            SamlMetadata::Url("https://id.example/metadata".into())
+        );
+        assert!(!url.link_by_email && !url.create_accounts);
+        let file = saml(&[("BRAGNAN_SAML_METADATA", " <EntityDescriptor/> ")]).expect("valid");
+        assert_eq!(file.metadata, SamlMetadata::Xml("<EntityDescriptor/>".into()));
+        for wrong in [
+            ("BRAGNAN_SAML_METADATA_URL", "http://id.example/metadata"),
+            ("BRAGNAN_SAML_METADATA_URL", "http://localhost/metadata"),
+            ("BRAGNAN_SAML_METADATA", "https://id.example/metadata"),
+        ] {
+            assert!(with(&[wrong]).is_err(), "{wrong:?}");
+        }
+
+        const BASE: (&str, &str) = ("BRAGNAN_LDAP_BASE_DN", "dc=example,dc=org");
+        let ldap = |url: &str, extra: &[(&str, &str)]| {
+            with(&[&[("BRAGNAN_LDAP_URL", url), BASE], extra].concat()).map(|c| c.ldap.expect("on"))
+        };
+        let plain = ("BRAGNAN_LDAP_ENCRYPTION", "none");
+        for (url, extra, security, port) in [
+            ("ldaps://dir.example.org", &[][..], LdapSecurity::Tls, 636),
+            ("ldaps://dir.example.org", &[plain][..], LdapSecurity::Tls, 636),
+            ("ldap://dir.example.org/", &[][..], LdapSecurity::StartTls, 389),
+            ("ldap://lldap:3890", &[plain][..], LdapSecurity::None, 3890),
+        ] {
+            let l = ldap(url, extra).expect("valid");
+            assert_eq!((l.security, l.port), (security, port), "{url}");
+            assert!(l.bind.is_none() && !l.create_accounts && l.filter == LDAP_FILTER);
+        }
+        assert!(matches!(
+            with(&[("BRAGNAN_LDAP_URL", "ldaps://dir.example.org")]),
+            Err(ConfigError::Missing("BRAGNAN_LDAP_BASE_DN"))
+        ));
+        // A name without a password would be let in by most directories, whoever it is.
+        assert!(
+            ldap(
+                "ldaps://dir.example.org",
+                &[("BRAGNAN_LDAP_BIND_DN", "cn=reader")]
+            )
+            .is_err()
+        );
+        for url in [
+            "https://dir.example.org",
+            "ldaps://",
+            "ldaps://u:p@dir.example.org",
+            "ldaps://d/ou=x",
+        ] {
+            assert!(ldap(url, &[]).is_err(), "{url}");
+        }
+        for filter in ["uid={login}", "(uid=ada)"] {
+            assert!(ldap("ldaps://d", &[("BRAGNAN_LDAP_FILTER", filter)]).is_err());
+        }
+    }
+
+    #[test]
     fn managed_provider_is_optional_and_checked() {
         let base = [
             ("BRAGNAN_PUBLIC_URL", "https://bragnan.example"),
@@ -5845,6 +6372,16 @@ mod tests {
         assert!(with(&[path, ("BRAGNAN_RELAYNEST_TOKEN", token)]).is_err());
         // DNS lookups go to an HTTPS endpoint in production.
         assert!(with(&[("BRAGNAN_DNS_JSON_URL", "http://dns.example.test/q")]).is_err());
+        // What install.sh way-in writes, and nothing else.
+        assert!(with(&[("BRAGNAN_WAY_IN", "")]).is_ok_and(|c| c.way_in.is_none()));
+        for (written, way) in [
+            ("tailscale", WayIn::Tailscale),
+            ("tailscale-public", WayIn::TailscalePublic),
+            ("cloudflare", WayIn::Cloudflare),
+        ] {
+            assert!(with(&[("BRAGNAN_WAY_IN", written)]).is_ok_and(|c| c.way_in == Some(way)));
+        }
+        assert!(with(&[("BRAGNAN_WAY_IN", "ngrok")]).is_err());
         // The pages of the hosting account are https:// addresses, and optional.
         assert!(with(&[]).is_ok_and(|c| c.cloud_domains_url.is_none() && c.cloud_account_url.is_none()));
         let account = "BRAGNAN_CLOUD_ACCOUNT_URL";

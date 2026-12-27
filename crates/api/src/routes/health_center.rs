@@ -90,6 +90,8 @@ pub async fn diagnostics(State(state): State<AppState>, Authed(ctx): Authed) -> 
             "metrics": cfg.metrics_enabled,
             "smtp": set(smtp),
             "oidc": set(cfg.oidc.is_some()),
+            "saml": set(cfg.saml.is_some()),
+            "ldap": set(cfg.ldap.is_some()),
             "clamav": set(cfg.files.clamav_addr.is_some()),
             "max_upload_bytes": cfg.files.max_upload_bytes,
             "trash_days": cfg.files.trash_days,

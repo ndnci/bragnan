@@ -274,6 +274,8 @@
     "title": "Inloggen",
     "subtitle": "Welkom terug.",
     "email": "E-mail",
+    "emailOrName": "E-mailadres of gebruikersnaam",
+    "directoryHelp": "Die van {name} werken ook.",
     "password": "Wachtwoord",
     "submit": "Inloggen",
     "secondFactorTitle": "Tweestapsinloggen",
@@ -291,6 +293,8 @@
     "continueWith": "Doorgaan met {name}",
     "oidcNoAccount": "Er is geen account gekoppeld aan die inlogpoging. Als je al een account hebt, log dan in met je wachtwoord en koppel het in Mijn Bragnan, Beveiliging. Vraag anders om een uitnodiging of om toegang.",
     "oidcFailed": "Inloggen met de provider is niet gelukt. Probeer het opnieuw.",
+    "directoryRefused": "Deze naam en dit wachtwoord passen niet bij elkaar.",
+    "directoryNoAccount": "{name} kent je, maar er is hier geen account aan jou gekoppeld. Als je er al een hebt, log dan in met je wachtwoord en koppel {name} in Mijn Bragnan, Beveiliging. Vraag anders om een uitnodiging of toegang.",
     "or": "of",
     "withPasskey": "Inloggen met een passkey",
     "passkeyRefused": "Die passkey is hier niet geregistreerd of is verwijderd."
@@ -1094,6 +1098,44 @@
         "decline": "Afwijzen",
         "accepted": "Aangezet: {feature}. De mensen die het hebben gevraagd, worden op de hoogte gesteld.",
         "declined": "Afgewezen: {feature}. De mensen die het hebben gevraagd, worden op de hoogte gesteld."
+      },
+      "machines": {
+        "title": "Andere machines",
+        "intro": "Programma's, browsers en apps die worden gemaakt, kunnen op andere machines van jou draaien, wat deze server ontziet. Wat daartussen gaat, is versleuteld. Wie een van die machines beheert, kan zien wat er draait: voeg alleen machines toe die je vertrouwt.",
+        "none": "Geen andere machine: alles draait op deze server.",
+        "thenHere": "Een programma gaat naar de eerste machine die ruimte heeft. Als geen machine ruimte heeft of antwoordt, draait het op deze server. Workshops blijven altijd op deze server.",
+        "onlyThere": "Deze server heeft geen eigen sandbox: er draait niets als geen machine antwoordt. Workshops zijn op de hoofdmachine.",
+        "places": "{count, plural, =0 {geen ruimte nu} one {ruimte voor # programma} other {ruimte voor # programma's}}",
+        "main": "Hoofd",
+        "mainInfo": "Deze server heeft geen eigen sandbox: deze machine doet alles, inclusief workshops.",
+        "states": {
+          "ready": "Gereed",
+          "off": "Gestopt",
+          "unreachable": "Geen antwoord",
+          "refused": "Code geweigerd"
+        },
+        "about": {
+          "ready": "Hij antwoordt en neemt programma's aan.",
+          "off": "Hij antwoordt, maar zijn sandbox start niets. Het logboek van de sandboxdienst op die machine vertelt waarom.",
+          "unreachable": "Hij antwoordt niet. Controleer of hij aan staat en of zijn firewall deze server toelaat. Als hij opnieuw is ingesteld, verwijder hem dan hier en voeg hem toe met zijn nieuwe code.",
+          "refused": "Er is een nieuwe code gemaakt op die machine, en deze opent hem niet meer. Verwijder de machine hier en voeg hem toe met de nieuwe code."
+        },
+        "noBrowser": "De browser kon daar niet worden gedownload: pagina's openen elders.",
+        "add": "Een machine toevoegen",
+        "full": "{count, plural, one {maximaal # machine} other {maximaal # machines}}",
+        "steps": {
+          "machine": "Neem een machine met Linux en Docker die deze server kan bereiken.",
+          "command": "Voer op die machine de opdracht van de handleiding uit. Het installeert de sandbox alleen en drukt vervolgens een code af.",
+          "paste": "Plak die code hier. Bragnan probeert het voordat hij het bewaart."
+        },
+        "code": "Code van de machine",
+        "codeHelp": "Het begint met bgm_ en opent die machine: behandel het als een wachtwoord. Het wordt versleuteld bewaard en niet opnieuw getoond.",
+        "name": "Naam",
+        "nameHelp": "Laat dit leeg om de naam te behouden die op de machine is gegeven.",
+        "remove": "{name} verwijderen",
+        "removeTitle": "{name} verwijderen?",
+        "removeAsk": "Bragnan stopt met het sturen van programma's daarheen en de browsers die daar open zijn, sluiten. Er wordt niets verwijderd op die machine: de handleiding vertelt hoe je dat doet.",
+        "removeConfirm": "Verwijderen"
       }
     },
     "groups": {
@@ -1602,6 +1644,7 @@
       "unknown_format": "Dit bestand is geen exportformaat dat Bragnan kent.",
       "encrypted_export": "Deze export is versleuteld. Exporteer opnieuw zonder wachtwoord (een gewoon JSON- of CSV-bestand).",
       "incorrect": "Dit wachtwoord is onjuist.",
+      "no_account": "Er is hier geen account aan deze gekoppeld.",
       "already_member": "Deze persoon is al lid.",
       "last_owner": "Een gedeelde ruimte heeft ten minste één eigenaar nodig.",
       "dev_vm_only": "Echte modellen draaien alleen in de dev-VM (make dev-vm).",
@@ -1829,7 +1872,11 @@
       "same_language": "Kies twee verschillende talen.",
       "no_talk_service": "Geen van jouw diensten kan in realtime praten: voeg een sleutel van OpenAI of Google Gemini toe in Mijn Bragnan, Modellen.",
       "masks_personal_data": "Persoonlijke gegevens worden uit de ontvangst van deze dienst verwijderd, wat niet mogelijk is bij een stem. Kies een andere.",
-      "spent": "Een bestedingslimiet is bereikt. Verhoog deze in Mijn Bragnan, Gebruik en budgetten, of wacht tot de volgende periode."
+      "spent": "Een bestedingslimiet is bereikt. Verhoog deze in Mijn Bragnan, Gebruik en budgetten, of wacht tot de volgende periode.",
+      "not_a_machine": "Dit is niet de code van een machine. Kopieer hem volledig, van bgm_ tot het einde.",
+      "machine_known": "Deze machine staat al in de lijst.",
+      "machine_refused": "De machine accepteert deze code niet meer: er is een nieuwe gemaakt. Plak die.",
+      "machine_silent": "De machine antwoordt niet op zijn adres. Controleer of hij aan staat en of zijn firewall deze server toelaat."
     },
     "payload_too_large": "Dit is groter dan toegestaan.",
     "demo": "Geen onderdeel van de demo: op je eigen Bragnan werkt dit."
@@ -6159,6 +6206,7 @@
   "sso": {
     "title": "Aanmelden met {name}",
     "intro": "Koppel je {name}-account om aan te melden zonder je wachtwoord. Je wachtwoord en tweestapsverificatie blijven werken.",
+    "directoryIntro": "Koppel je {name}-account om hier in te loggen met je naam en wachtwoord. Je Bragnan-wachtwoord en tweestapsverificatie blijven werken.",
     "linkedList": "Gekoppelde accounts",
     "noEmail": "Gekoppeld account",
     "linkedOn": "gekoppeld op {date}",
@@ -6169,6 +6217,9 @@
     "password": "Je Bragnan-wachtwoord",
     "passwordHelp": "Meld je vervolgens aan bij {name} om te bevestigen dat je het bent.",
     "proceed": "Doorgaan naar {name}",
+    "directoryLogin": "Je naam bij {name}",
+    "directoryPassword": "Je wachtwoord bij {name}",
+    "directoryRefused": "{name} accepteert deze naam met dit wachtwoord niet.",
     "linked": "Account gekoppeld. Je kunt je nu hiermee aanmelden.",
     "taken": "Dat account is al gekoppeld aan iemand anders hier.",
     "failed": "Koppelen is mislukt. Probeer het opnieuw."
@@ -6422,7 +6473,8 @@
         "unreachable": "De sandbox-controller reageert niet op zijn adres. Code kan niet worden uitgevoerd totdat dit gebeurt.",
         "off": "Er is geen code-sandbox ingesteld; de assistent kan geen code uitvoeren.",
         "browser": "De browsertools zijn ingeschakeld, maar de sandbox-controller heeft geen browser: stel BRAGNAN_SANDBOX_BROWSER_IMAGE in op de sandbox-service.",
-        "action": "Sandbox installeren"
+        "action": "Sandbox installeren",
+        "machines": "De sandbox van deze server werkt, maar deze machines nemen geen programma aan: {machines}. Wat ze deden, draait ondertussen elders. Beheer, Instantie vertelt wat er mis is met elk."
       },
       "single_sign_on": {
         "title": "Eenmalige aanmelding",
@@ -6480,6 +6532,7 @@
           "kit": "Een wetenschapskit installeren",
           "app_updates": "De catalogus vragen naar nieuwe versies van de gebruikte apps en vaardigheden",
           "publications": "De catalogus vragen of de apps en vaardigheden die ernaartoe zijn gestuurd, zijn geaccepteerd",
+          "traces": "Sporen naar de trackingtool sturen",
           "other": "Iets anders"
         }
       },
@@ -10692,6 +10745,45 @@
     "notYourRole": "Je kunt je eigen rol niet wijzigen.",
     "aboveYou": "Deze persoon mag meer dan jij: iemand met dezelfde of een hogere rol moet het doen."
   },
+  "directory": {
+    "title": "Bedrijfsdirectory",
+    "intro": "Wanneer je bedrijf zijn medewerkers al ergens beheert (Microsoft Entra, Okta, Google Workspace, Keycloak, een LDAP-directory…), kan het hier bepalen wie een account heeft en welke rol.",
+    "groups": "Rollen op basis van groepen",
+    "groupsIntro": "Iemand in een van deze groepen krijgt zijn rol bij de volgende aanmelding, of meteen wanneer de directory de accounts beheert. Als iemand in meerdere groepen zit, telt de eerste in de lijst. Het vervangt de rol die in Accounts is toegekend; iemand die in geen enkele groep zit, behoudt zijn rol, tenzij een groep deze eerder had gegeven. Eigenaren worden nooit gewijzigd.",
+    "noGroups": "Nog geen groep geeft een rol: elke nieuwe is lid.",
+    "add": "Groep toevoegen",
+    "edit": "Groep wijzigen",
+    "group": "Groep",
+    "groupHelp": "Zoals de directory het schrijft: een naam, een identificatie (Microsoft Entra) of een volledig LDAP-adres.",
+    "role": "Toegekende rol",
+    "save": "Opslaan",
+    "gives": "Mensen in {group} krijgen de rol {role}.",
+    "up": "{group} omhoog verplaatsen",
+    "down": "{group} omlaag verplaatsen",
+    "change": "{group} wijzigen",
+    "remove": "{group} verwijderen",
+    "aboveYou": "{group} geeft een rol die meer rechten biedt dan de jouwe: iemand met die rol moet deze wijzigen.",
+    "accounts": "Accounts beheerd door de directory",
+    "accountsIntro": "Met SCIM maakt de directory hier de accounts aan en sluit deze van mensen die vertrekken, zelfs accounts die hier al bestonden: ze worden overal uitgelogd en niets wat ze bewaren wordt verwijderd. Het wijzigt nooit een adres.",
+    "off": "Dit is uitgeschakeld. Schakel het in bij Functies en maak hier een sleutel aan.",
+    "offForYou": "Dit is uitgeschakeld. Iemand die Functies mag wijzigen, kan het inschakelen.",
+    "turnOn": "Functies openen",
+    "address": "Adres om aan de directory te geven",
+    "noKey": "Nog geen sleutel: de directory kan niet bellen.",
+    "madeBy": "gemaakt door {name} op {date}",
+    "lastUsed": "laatst gebruikt {date}",
+    "neverUsed": "nooit gebruikt",
+    "make": "Sleutel aanmaken",
+    "replace": "Sleutel vervangen",
+    "makeHelp": "De directory belt met deze sleutel. Het opent alleen accounts en groepen, en doet niet meer dan wat je zelf kunt doen.",
+    "replaceHelp": "De huidige sleutel stopt meteen met werken: geef de nieuwe direct daarna aan de directory.",
+    "keyHelp": "Kopieer deze nu naar de directory als token: deze wordt niet opnieuw getoond.",
+    "done": "Gereed",
+    "revoke": "Sleutel intrekken",
+    "revokeConfirm": "De directory kan geen accounts meer aanmaken of sluiten. De accounts die zijn aangemaakt, blijven zoals ze zijn.",
+    "revoked": "De sleutel werkt niet meer.",
+    "stopped": "Deze sleutel opent niets meer: {name}, die hem heeft gemaakt, mag geen accounts meer beheren. Maak een nieuwe aan."
+  },
   "audit": {
     "title": "Auditlogboek",
     "intro": "Wie wat en wanneer deed op deze instantie, nieuwste eerst. Details vertellen hoe iets is gedaan, nooit wat een persoon schrijft of bewaart.",
@@ -10878,7 +10970,11 @@
       "way_out_added": "Internetuitgang toegevoegd",
       "way_out_changed": "Internetuitgang gewijzigd",
       "way_out_removed": "Internetuitgang verwijderd",
-      "app_connection_chosen": "Heeft de verbinding gekozen die een app gebruikt"
+      "app_connection_chosen": "Heeft de verbinding gekozen die een app gebruikt",
+      "admin_user_provisioned": "De bedrijfsdirectory heeft een account aangemaakt",
+      "admin_group_roles_changed": "De rollen die groepen geven gewijzigd",
+      "admin_directory_key_created": "Een sleutel voor de bedrijfsdirectory aangemaakt",
+      "admin_directory_key_revoked": "De sleutel van de bedrijfsdirectory ingetrokken"
     },
     "areas": {
       "admin": "administratie",
@@ -10914,6 +11010,7 @@
     "other": "Nog een actie",
     "titled": "{action}: {name}",
     "details": {
+      "directory": "Via de bedrijfsdirectory",
       "revoked": "{count, plural, one {# sessie, token of link ingetrokken} other {# sessies, tokens en links ingetrokken}}",
       "version": "Versie {version}",
       "role": "Rol: {role}",
@@ -11088,11 +11185,20 @@
     "mainIntro": "Het adres van deze Bragnan: inloggen, passkeys, links in e-mails en de adressen die andere services gebruiken, gebruiken dit allemaal.",
     "mainInfo": "Elk ander geverifieerd domein stuurt bezoekers hierheen, met dezelfde pagina.",
     "mainBadge": "Hoofd",
+    "wayIn": {
+      "tailscale": "Bereikbaar via Tailscale: alleen de apparaten die zijn aangemeld bij je Tailscale openen het.",
+      "tailscale_public": "Bereikbaar via Tailscale: iedereen die het adres heeft, komt op de aanmeldpagina.",
+      "cloudflare": "Bereikbaar via een tunnel van je Cloudflare-account: iedereen die het adres heeft, komt op de aanmeldpagina. Cloudflare kan zien wat er doorheen gaat.",
+      "localTitle": "Dit adres opent alleen op de server",
+      "local": "Je telefoon en je andere computers kunnen het niet bereiken. Een server thuis kan voor hen worden geopend zonder een poort in je router te openen: de handleiding zegt hoe."
+    },
     "serving": {
       "caddy": "Caddy, voor deze server, krijgt een certificaat voor een geverifieerd domein bij het eerste bezoek.",
       "platform": "Bragnan voegt een geverifieerd domein toe aan {platform} wanneer je erom vraagt; {platform} herstart vervolgens Bragnan.",
       "platformManual": "Voeg zelf een geverifieerd domein toe aan de webservice van Bragnan in {platform} (verbind {platform} in Updates om Bragnan dit te laten doen, waar het kan).",
-      "manual": "Je eigen reverse proxy bedient deze server: zodra een domein is geverifieerd, voeg je het daar ook toe."
+      "manual": "Je eigen reverse proxy bedient deze server: zodra een domein is geverifieerd, voeg je het daar ook toe.",
+      "tailscale": "Tailscale geeft het adres zelf en bedient geen ander domein. Voor een domein van jou heeft de server een andere manier nodig om binnen te komen.",
+      "cloudflare": "Je Cloudflare-tunnel brengt mensen hierheen: als een domein is geverifieerd, voeg het dan ook toe aan de routes van de tunnel, naar de service http://web:3000."
     },
     "status": {
       "pending": "Wachten op DNS",
@@ -11980,17 +12086,18 @@
       "unreachable": "De service heeft niet gereageerd, dus er is niets opgeslagen. Probeer het later opnieuw.",
       "not_allowed": "Dit adres kan niet worden bereikt vanaf deze server.",
       "managed": "Dit wordt ingesteld in de configuratie van de server. Wijzig het daar.",
-      "by_host": "De service die deze Bragnan host, beheert deze instelling."
+      "by_host": "De service die deze Bragnan host, beheert deze instelling.",
+      "needs_encryption": "Deze map bevindt zich op internet, waar anderen de wachtwoorden kunnen lezen die erlangs komen: het moet versleuteld zijn."
     },
     "services": {
       "title": "Verbonden services",
-      "intro": "Google, Microsoft en Dropbox laten mensen hun e-mail, agenda's en schijven verbinden met een inlog in plaats van een wachtwoord. Elk vraagt je eenmalig om deze Bragnan als app te registreren; iedereen hier kan het dan gebruiken. Zoek op het web en wetenschappelijke artikelen geven aan waar de assistent naar bronnen zoekt.",
+      "intro": "Google, Microsoft en Dropbox laten mensen hun e-mail, agenda's en online opslag verbinden met een inlog in plaats van een wachtwoord. Elk vraagt je eenmalig om deze Bragnan als app te registreren; iedereen hier kan het dan gebruiken. Het zoeken op het web en Scientific papers geven aan waar de assistent naar bronnen zoekt. Sporen gaan naar een tool van jou, als je die hebt.",
       "callback": "Adres om aan hen te geven",
       "callbackInfo": "Waar de service mensen terugstuurt na inloggen. Plak het in de app-instellingen als het omleidingsadres (redirect URI), precies zoals het is."
     },
     "signOn": {
       "title": "Eenmalige aanmelding",
-      "intro": "Mensen loggen in op Bragnan met het account dat ze al hebben bij je identiteitsprovider (Keycloak, Authentik, Microsoft Entra, Google Workspace, of een OpenID Connect-provider). Hun wachtwoord blijft daar."
+      "intro": "Mensen loggen in bij Bragnan met het account dat ze al hebben bij je identiteitsprovider (Keycloak, Authentik, Microsoft Entra, Google Workspace of een OpenID Connect- of SAML-provider), of met hun wachtwoord van een LDAP-register. Hun wachtwoord blijft daar."
     },
     "chatApps": {
       "title": "Chat-apps en telefoons",
@@ -12082,10 +12189,64 @@
         "nameHint": "Getoond als “Doorgaan met …”.",
         "scopes": "Scopes",
         "scopesHint": "Wat Bragnan aan de provider vraagt. Het moet openid bevatten.",
+        "groups_claim": "Claim met de groepen",
+        "groups_claimHint": "Waar de provider de groepen van een persoon schrijft, die een rol kunnen geven in Beheer, Leden.",
         "link_by_email": "Mensen herkennen aan hun e-mailadres",
         "link_by_emailHint": "De eerste keer logt iemand van wie het geverifieerde adres overeenkomt met dat van een account hier, in op dat account. Schakel dit alleen in als je provider adressen controleert: anders kan iedereen een account overnemen. Uitgeschakeld koppelen mensen hun account zelf in Mijn Bragnan, Beveiliging.",
         "create_accounts": "Accounts aanmaken voor nieuwe mensen",
         "create_accountsHint": "Iedereen die je provider binnenlaat, krijgt een account hier bij hun eerste aanmelding. Schakel dit alleen in voor een provider die beperkt wie deze client mag gebruiken."
+      },
+      "saml": {
+        "name": "SAML-provider",
+        "about": "Mensen krijgen dan 'Doorgaan met {provider}' op de inlogpagina.",
+        "steps": [
+          "Maak bij je provider een SAML 2.0-applicatie voor Bragnan. Als het een bestand of adres kan lezen, geef het dan het eerste adres hieronder: het bevat alles.",
+          "Kopieer anders beide adressen. Laat het zijn antwoorden ondertekenen en het e-mailadres, de voornaam, de achternaam en, als je rollen uit groepen wilt, de groepen sturen.",
+          "Kopieer het adres van de metadata hier, of plak de metadata zelf. Bragnan controleert het voordat het wordt opgeslagen."
+        ],
+        "callback": "Identificatie (entiteit-ID), ook het adres van de metadata van Bragnan",
+        "answers": "Waar antwoorden naartoe gaan (antwoord-URL, ACS)",
+        "metadata_url": "Adres van de metadata van de provider",
+        "metadata_urlHint": "Bragnan leest het zelf opnieuw, dus een nieuw certificaat wordt gevolgd.",
+        "metadata": "Of de metadata zelf",
+        "metadataHint": "De XML van een provider die geen adres geeft. Het moet opnieuw worden geplakt wanneer het certificaat verandert.",
+        "name_": "Naam op de knop",
+        "nameHint": "Getoond als 'Doorgaan met …'.",
+        "link_by_email": "Mensen herkennen aan hun e-mailadres",
+        "link_by_emailHint": "De eerste keer logt iemand wiens adres hetzelfde is als dat van een account hier in op dat account. Schakel het alleen in als mensen hun eigen adres niet kunnen wijzigen bij je provider: anders kan iedereen een account overnemen. Indien uitgeschakeld, koppelen mensen hun account zelf in Mijn Bragnan, Beveiliging.",
+        "create_accounts": "Accounts aanmaken voor nieuwe mensen",
+        "create_accountsHint": "Iedereen die je provider binnenlaat, krijgt hier een account bij de eerste inlog. Schakel het alleen in als de provider beperkt wie deze applicatie mag gebruiken."
+      },
+      "ldap": {
+        "name": "LDAP-register",
+        "about": "Mensen loggen in met hun naam en wachtwoord van het bedrijfsregister: Active Directory, OpenLDAP, FreeIPA… Bragnan vraagt het register bij elke inlog en bewaart dat wachtwoord nooit.",
+        "steps": [
+          "Maak een account in het register dat alleen mensen kan opzoeken, voor Bragnan.",
+          "Geef het adres van het register, waar mensen zich daarin bevinden, en dit account. Bragnan test ze voordat het wordt opgeslagen.",
+          "Log vervolgens in met een naam uit het register vanuit een andere browser, voordat je het aan iedereen vertelt."
+        ],
+        "url": "Adres van het register",
+        "urlHint": "Bijvoorbeeld ldaps://directory.example.com, of ldap:// voor een register dat versleutelt na de verbinding (StartTLS).",
+        "encryption": "Versleuteling",
+        "encryption_tls": "Altijd versleuteld",
+        "encryption_tlsHint": "Met ldaps:// vanaf het begin, met ldap:// via StartTLS.",
+        "encryption_none": "Niet versleuteld",
+        "encryption_noneHint": "Wachtwoorden gaan in heldere tekst: alleen voor een register op hetzelfde privénetwerk.",
+        "base_dn": "Waar mensen zijn",
+        "base_dnHint": "Bijvoorbeeld ou=people,dc=example,dc=com. Wat eronder valt wordt ook doorzocht.",
+        "bind_dn": "Account dat mensen opzoekt",
+        "bind_dnHint": "Bijvoorbeeld cn=bragnan,ou=services,dc=example,dc=com. Laat leeg als het register iedereen laat zoeken.",
+        "bind_password": "Het wachtwoord ervan",
+        "filter": "Hoe iemand wordt gevonden",
+        "filterHint": "Noem wat mensen typen {login}. Houd de standaardwaarde tenzij je register anders is ingericht.",
+        "ca_certificate": "Certificaat van je autoriteit",
+        "ca_certificateHint": "In PEM, wanneer het certificaat van het register afkomstig is van een autoriteit van je bedrijf.",
+        "name_": "Naam van het register",
+        "nameHint": "Getoond op de inlogpagina, zodat mensen weten welk wachtwoord ze moeten typen.",
+        "link_by_email": "Mensen herkennen aan hun e-mailadres",
+        "link_by_emailHint": "De eerste keer logt iemand wiens adres in het register hetzelfde is als dat van een account hier in op dat account. Schakel het alleen in als mensen hun eigen adres niet kunnen wijzigen in het register: anders kan iedereen een account overnemen. Indien uitgeschakeld, koppelen mensen hun account zelf in Mijn Bragnan, Beveiliging.",
+        "create_accounts": "Accounts aanmaken voor nieuwe mensen",
+        "create_accountsHint": "Iedereen die de zoekopdracht vindt, krijgt hier een account bij de eerste inlog. Om het te beperken tot een groep, geef dat aan in hoe iemand wordt gevonden."
       },
       "telegram": {
         "name": "Telegram",
@@ -12834,6 +12995,12 @@
         "value_on": "Aan: elke persoon kan een programma een API-token geven",
         "value_off": "Uit: het adres antwoordt niet"
       },
+      "feature_scim": {
+        "name": "Accounts bijgehouden door een bedrijfsregister",
+        "about": "Microsoft Entra, Okta of een ander register dat SCIM spreekt, maakt de accounts hier, sluit die van mensen die vertrekken en zegt wie in welke groep zit. Het belt met een eigen sleutel, gemaakt in Beheer, Leden, die niets anders opent.",
+        "value_on": "Aan: een directory met de sleutel beheert de accounts",
+        "value_off": "Uit: het adres reageert niet"
+      },
       "feature_answer_links": {
         "name": "Een antwoord delen via link",
         "about": "Een knop naast elk antwoord maakt een link die een kopie toont van het antwoord of van het hele gesprek, voor iedereen die de link heeft, zonder account. Hiervoor is een rol nodig die delen via link toestaat.",
@@ -13012,6 +13179,38 @@
         "about": "Voordat Bragnan een pagina, e-mail of bestand van buitenaf gebruikt, zegt het model of het opdrachten geeft aan een assistent. Het vindt vallen die in gewone woorden zijn geschreven. Elke tekst kost één kort verzoek meer en het antwoord komt iets later.",
         "value_on": "Aan: elke tekst van buitenaf wordt nog een keer gelezen",
         "value_off": "Uit: de andere beschermingen blijven"
+      },
+      "traces": {
+        "name": "Sporen voor een trackingtool",
+        "about": "Wat elk verzoek deed, gaat naar een tool van jou die laat zien waar tijd en geld naartoe gaan: hoe lang elke stap duurde, welke tool en welk model, tokens, kosten en hoe het eindigde. Nooit een bericht, een antwoord, een titel of een adres, en niets van privégesprekken.",
+        "steps": [
+          "Langfuse: kopieer in de instellingen van je project de ID en maak een API-sleutel. Langfuse heeft alleen de geheime sleutel nodig, die begint met sk-lf-.",
+          "Een andere tool: zoek naar het OpenTelemetry-adres (OTLP via HTTP). Een eigen collector luistert meestal op poort 4318 en vraagt geen sleutel.",
+          "Verzoeken die vanaf dan eindigen, worden binnen een minuut verzonden. Als de tool niet antwoordt, probeert Bragnan het steeds minder vaak en stopt dan: Gezondheid zegt het, met de reden."
+        ],
+        "service": "Tool",
+        "service_off": "Geen",
+        "service_offHint": "Er wordt niets verzonden.",
+        "service_langfuse": "Langfuse",
+        "service_langfuseHint": "Gemaakt om assistenten te volgen: hun modellen, hun tools en wat ze kosten. In de cloud of op een eigen server.",
+        "service_otlp": "Een andere tool, via OpenTelemetry",
+        "service_otlpHint": "Het formaat dat de meeste trackingtools lezen: Grafana, Jaeger, Datadog, Honeycomb, of een eigen collector.",
+        "url": "Adres",
+        "urlHint": "Langfuse in de cloud: https://cloud.langfuse.com in Europa, https://us.cloud.langfuse.com in de Verenigde Staten. Een collector: http://collector:4318. Hij kan op je eigen netwerk zijn.",
+        "project": "Project-ID",
+        "projectHint": "In de instellingen van het project, op de algemene pagina.",
+        "langfuse_key": "Geheime sleutel",
+        "langfuse_keyHint": "Deze begint met sk-lf-. Opnieuw gevraagd wanneer het adres verandert.",
+        "header": "Naam van de header",
+        "headerHint": "Waar de tool zijn sleutel verwacht. Leeg: Authorization.",
+        "header_value": "Waarde van de header",
+        "header_valueHint": "De sleutel, zoals de tool deze vraagt, bijvoorbeeld Bearer gevolgd door de sleutel. Leeg als er niets wordt gevraagd. Opnieuw gevraagd wanneer het adres verandert."
+      },
+      "sandbox_machines": {
+        "name": "Andere machines",
+        "about": "De codes van de andere machines waar programma's en browsers draaien.",
+        "codes": "Codes",
+        "codesHint": "De code die elke machine heeft afgedrukt, gescheiden door spaties. Ze worden versleuteld bewaard."
       }
     },
     "amounts": {

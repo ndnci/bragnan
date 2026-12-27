@@ -70,6 +70,10 @@ describe("audit log wording", () => {
     ]);
     expect(detailLines(t, { role: "admin" }, "Bob", role)).toEqual(["Person: Bob", "Role: Admin"]);
     expect(detailLines(t, { version: 1 }, null, role)).toEqual([]);
+    expect(detailLines(t, { revoked: 0, via: "scim" }, null, role)).toEqual([
+      "Through the company directory",
+    ]);
+    expect(detailLines(t, { via: "cli" }, null, role)).toEqual([]);
     expect(detailLines(t, { version: 2, count: 1 }, null, role)).toEqual(["1 item", "Version 2"]);
   });
 });

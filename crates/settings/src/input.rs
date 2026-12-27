@@ -11,6 +11,8 @@ use crate::store::{Stored, Values};
 
 /// Longer than any key or list a service gives.
 const MAX: usize = 16_384;
+/// The same for a text of many lines: a federation of providers describes all of them in one file.
+const MAX_LONG: usize = 262_144;
 
 /// Reads what was typed for a unit. A secret left out keeps the saved one, as long as it is for the
 /// same service ([`Unit::anchor`]); every other field left out or empty goes back to its default.
@@ -98,7 +100,8 @@ fn normal(f: &Field, typed: &str) -> Result<Option<String>, Error> {
     if text.is_empty() {
         return Ok(None);
     }
-    if text.chars().count() > MAX {
+    let most = if f.kind == Kind::Long { MAX_LONG } else { MAX };
+    if text.chars().count() > most {
         return Err(Error::field(f.name, "too_long"));
     }
     let value = match f.kind {
@@ -113,6 +116,13 @@ fn normal(f: &Field, typed: &str) -> Result<Option<String>, Error> {
                 }
             }
             seen.join(",")
+        }
+        Kind::Long => {
+            let text = text.replace("\r\n", "\n");
+            if text.chars().any(|c| c.is_control() && !matches!(c, '\n' | '\t')) {
+                return Err(invalid());
+            }
+            text
         }
         _ if text.chars().any(char::is_control) => return Err(invalid()),
         Kind::Text | Kind::Secret => text.to_owned(),

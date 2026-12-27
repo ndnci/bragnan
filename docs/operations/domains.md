@@ -75,6 +75,12 @@ only.
 With Caddy of your own, the [Caddyfile](../../deploy/compose/Caddyfile) of the installer shows the
 `on_demand_tls` and catch-all blocks to copy.
 
+### A way in without an open port
+
+With [Tailscale](way-in.md#with-tailscale), the address is the one Tailscale gives: no other domain can be served, and the screen does not offer to add
+one. With a [Cloudflare tunnel](way-in.md#with-cloudflare), add each verified domain to the routes of the tunnel, to the service
+`http://web:3000`; the web app then redirects its visitors.
+
 ### Bragnan Cloud
 
 Your account manages the domains of a hosted instance. The section shows the main domain and a link

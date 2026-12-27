@@ -274,6 +274,8 @@
     "title": "Logg inn",
     "subtitle": "Velkommen tilbake.",
     "email": "E-post",
+    "emailOrName": "E-post eller brukernavn",
+    "directoryHelp": "De fra {name} fungerer også.",
     "password": "Passord",
     "submit": "Logg inn",
     "secondFactorTitle": "To-trinns pålogging",
@@ -291,6 +293,8 @@
     "continueWith": "Fortsett med {name}",
     "oidcNoAccount": "Ingen konto her er koblet til den påloggingen. Hvis du allerede har en konto, logg inn med passordet ditt, og koble den til i Min Bragnan, Sikkerhet. Ellers spør om en invitasjon eller tilgang.",
     "oidcFailed": "Pålogging med leverandøren fungerte ikke. Prøv igjen.",
+    "directoryRefused": "Dette navnet og dette passordet passer ikke sammen.",
+    "directoryNoAccount": "{name} kjenner deg, men ingen konto her er koblet til deg. Hvis du allerede har en, logg inn med passordet, og koble deretter {name} i Min Bragnan, Sikkerhet. Ellers be om en invitasjon eller tilgang.",
     "or": "eller",
     "withPasskey": "Logg inn med en passnøkkel",
     "passkeyRefused": "Den passnøkkelen er ikke registrert her, eller den er fjernet."
@@ -1094,6 +1098,44 @@
         "decline": "Avslå",
         "accepted": "Slått på: {feature}. De som spurte blir informert.",
         "declined": "Avslått: {feature}. De som spurte blir informert."
+      },
+      "machines": {
+        "title": "Andre maskiner",
+        "intro": "Programmer, nettlesere og apper som lages, kan kjøre på andre maskiner du har, noe som sparer denne serveren. Det som går mellom dem er kryptert. Den som kjører en av disse maskinene kan se hva som kjører der: legg kun til maskiner du stoler på.",
+        "none": "Ingen annen maskin: alt kjører på denne serveren.",
+        "thenHere": "Et program går til den første maskinen som har plass. Når ingen har, eller svarer, kjører det på denne serveren. Verksted blir alltid på denne serveren.",
+        "onlyThere": "Denne serveren har ingen egen sandkasse: ingenting kjører når ingen maskin svarer. Verksted er på hovedmaskinen.",
+        "places": "{count, plural, =0 {ingen plass nå} one {plass til # program} other {plass til # programmer}}",
+        "main": "Hoved",
+        "mainInfo": "Denne serveren har ingen egen sandkasse: denne maskinen gjør alt, inkludert verksted.",
+        "states": {
+          "ready": "Klar",
+          "off": "Stoppet",
+          "unreachable": "Svarer ikke",
+          "refused": "Kode avvist"
+        },
+        "about": {
+          "ready": "Den svarer og tar imot programmer.",
+          "off": "Den svarer, men sandkassen starter ingenting. Loggen til sandkassetjenesten på den maskinen forteller hvorfor.",
+          "unreachable": "Den svarer ikke. Sjekk at den er på, og at brannmuren slipper inn denne serveren. Hvis den ble satt opp på nytt, fjern den her og legg den til med den nye koden.",
+          "refused": "En ny kode ble laget på den maskinen, og denne åpner den ikke lenger. Fjern maskinen her, og legg den til med den nye koden."
+        },
+        "noBrowser": "Nettleseren kunne ikke lastes ned der: sider åpnes andre steder.",
+        "add": "Legg til en maskin",
+        "full": "{count, plural, one {maksimalt # maskin} other {maksimalt # maskiner}}",
+        "steps": {
+          "machine": "Ta en maskin med Linux og Docker som denne serveren kan nå.",
+          "command": "På den maskinen, kjør kommandoen fra veiledningen. Den installerer sandkassen alene, og skriver deretter ut en kode.",
+          "paste": "Lim inn den koden her. Bragnan prøver den før den beholdes."
+        },
+        "code": "Maskinens kode",
+        "codeHelp": "Den starter med bgm_ og åpner den maskinen: behandl den som et passord. Den oppbevares kryptert og vises ikke igjen.",
+        "name": "Navn",
+        "nameHelp": "La dette stå tomt for å beholde navnet som er gitt på maskinen.",
+        "remove": "Fjern {name}",
+        "removeTitle": "Fjern {name}?",
+        "removeAsk": "Bragnan slutter å sende programmer dit, og nettleserne som er åpne der lukkes. Ingenting avinstalleres på den maskinen: veiledningen forteller hvordan du gjør det.",
+        "removeConfirm": "Fjern"
       }
     },
     "groups": {
@@ -1602,6 +1644,7 @@
       "unknown_format": "Denne filen er ikke et eksportformat Bragnan kjenner.",
       "encrypted_export": "Denne eksporten er kryptert. Eksporter på nytt uten passord (en ren JSON- eller CSV-fil).",
       "incorrect": "Dette passordet er feil.",
+      "no_account": "Ingen konto her er koblet til denne.",
       "already_member": "Denne personen er allerede medlem.",
       "last_owner": "Et delt område trenger minst én eier.",
       "dev_vm_only": "Ekte modeller kjører kun i utviklings-VM (make dev-vm).",
@@ -1829,7 +1872,11 @@
       "same_language": "Velg to forskjellige språk.",
       "no_talk_service": "Ingen av tjenestene dine kan snakke i sanntid: legg til en nøkkel for OpenAI eller Google Gemini i Min Bragnan, Modeller.",
       "masks_personal_data": "Personopplysninger fjernes fra det denne tjenesten mottar, noe som ikke kan gjøres med en stemme. Velg en annen.",
-      "spent": "En forbruksgrense er nådd. Øk den i Min Bragnan, Bruk og budsjetter, eller vent til neste periode."
+      "spent": "En forbruksgrense er nådd. Øk den i Min Bragnan, Bruk og budsjetter, eller vent til neste periode.",
+      "not_a_machine": "Dette er ikke koden til en maskin. Kopier den hel, fra bgm_ til slutten.",
+      "machine_known": "Denne maskinen er allerede i listen.",
+      "machine_refused": "Maskinen godtar ikke denne koden lenger: en ny ble laget der. Lim inn den nye.",
+      "machine_silent": "Maskinen svarer ikke på adressen sin. Sjekk at den er på, og at brannmuren slipper inn denne serveren."
     },
     "payload_too_large": "Dette er større enn tillatt.",
     "demo": "Ikke en del av demoen: på din egen Bragnan fungerer dette."
@@ -6159,6 +6206,7 @@
   "sso": {
     "title": "Logg inn med {name}",
     "intro": "Koble til {name}-kontoen din for å logge inn uten passord. Passordet ditt og to-trinns pålogging fungerer fortsatt.",
+    "directoryIntro": "Koble din {name}-konto for å logge inn her med navn og passord. Ditt Bragnan-passord og to-trinns pålogging fortsetter å fungere.",
     "linkedList": "Tilkoblede kontoer",
     "noEmail": "Tilkoblet konto",
     "linkedOn": "koblet til {date}",
@@ -6169,6 +6217,9 @@
     "password": "Ditt Bragnan-passord",
     "passwordHelp": "Logg deretter inn på {name} for å bekrefte at det er deg.",
     "proceed": "Fortsett til {name}",
+    "directoryLogin": "Ditt navn hos {name}",
+    "directoryPassword": "Ditt passord hos {name}",
+    "directoryRefused": "{name} godtar ikke dette navnet med dette passordet.",
     "linked": "Konto tilkoblet. Du kan nå logge inn med den.",
     "taken": "Den kontoen er allerede koblet til noen andre her.",
     "failed": "Tilkoblingen fungerte ikke. Prøv igjen."
@@ -6422,7 +6473,8 @@
         "unreachable": "Sandkassekontrolleren svarer ikke på adressen sin. Kode kan ikke kjøre før den gjør det.",
         "off": "Ingen kodesandkasse er satt opp; assistenten kan ikke kjøre kode.",
         "browser": "Nettleserverktøyene er på, men sandkassekontrolleren har ingen nettleser: sett BRAGNAN_SANDBOX_BROWSER_IMAGE på sandkassetjenesten.",
-        "action": "Installer sandkassen"
+        "action": "Installer sandkassen",
+        "machines": "Sandkassen på denne serveren fungerer, men disse maskinene tar ikke imot programmer: {machines}. Det de gjorde kjører andre steder i mellomtiden. Administrasjon, Instans sier hva som er galt med hver."
       },
       "single_sign_on": {
         "title": "Enkel pålogging",
@@ -6480,6 +6532,7 @@
           "kit": "Installere et vitenskapskit",
           "app_updates": "Spør katalogen etter nye versjoner av appene og ferdighetene folk bruker",
           "publications": "Forespørsel til katalogen om hvorvidt appene og ferdighetene som ble sendt til den ble akseptert",
+          "traces": "Sender spor til sporingsverktøyet",
           "other": "Noe annet"
         }
       },
@@ -10692,6 +10745,45 @@
     "notYourRole": "Du kan ikke endre din egen rolle.",
     "aboveYou": "Denne personen kan gjøre mer enn deg: noen med samme rolle eller en høyere må gjøre det."
   },
+  "directory": {
+    "title": "Bedriftskatalog",
+    "intro": "Når bedriften din allerede har oversikt over ansatte et sted (Microsoft Entra, Okta, Google Workspace, Keycloak, en LDAP-katalog…), kan den her bestemme hvem som har en konto og hvilken rolle.",
+    "groups": "Roller fra grupper",
+    "groupsIntro": "Noen i en av disse gruppene får rollen ved neste pålogging, eller umiddelbart når katalogen administrerer kontoene. Hvis de er i flere, teller den første i listen. Den erstatter rollen gitt i Kontoer; noen som ikke er i noen av dem beholder sin, med mindre en gruppe hadde gitt den. Eiere endres aldri.",
+    "noGroups": "Ingen gruppe gir en rolle ennå: alle nye er medlemmer.",
+    "add": "Legg til en gruppe",
+    "edit": "Endre en gruppe",
+    "group": "Gruppe",
+    "groupHelp": "Slik katalogen skriver det: et navn, en identifikator (Microsoft Entra), eller en full LDAP-adresse.",
+    "role": "Rollen den gir",
+    "save": "Lagre",
+    "gives": "Personer i {group} får rollen {role}.",
+    "up": "Flytt {group} opp",
+    "down": "Flytt {group} ned",
+    "change": "Endre {group}",
+    "remove": "Fjern {group}",
+    "aboveYou": "{group} gir en rolle som tillater mer enn din: noen med den rollen må endre den.",
+    "accounts": "Kontoer administrert av katalogen",
+    "accountsIntro": "Med SCIM oppretter katalogen kontoer her og lukker kontoene til personer som slutter, også kontoer som var her før: de logges ut overalt, og ingenting de har blir slettet. Den endrer aldri en adresse.",
+    "off": "Dette er av. Slå det på i Funksjoner, og lag deretter en nøkkel her.",
+    "offForYou": "Dette er av. Noen som kan endre Funksjoner kan slå det på.",
+    "turnOn": "Åpne Funksjoner",
+    "address": "Adresse å gi til katalogen",
+    "noKey": "Ingen nøkkel ennå: katalogen kan ikke kalle.",
+    "madeBy": "laget av {name} den {date}",
+    "lastUsed": "sist brukt {date}",
+    "neverUsed": "aldri brukt",
+    "make": "Lag en nøkkel",
+    "replace": "Erstatt nøkkelen",
+    "makeHelp": "Katalogen kaller med denne nøkkelen. Den åpner bare kontoer og grupper, og gjør ikke mer enn det du selv kan gjøre.",
+    "replaceHelp": "Den nåværende nøkkelen slutter å fungere umiddelbart: gi den nye til katalogen rett etterpå.",
+    "keyHelp": "Kopier den nå til katalogen, som token: den vises ikke igjen.",
+    "done": "Ferdig",
+    "revoke": "Fjern nøkkelen",
+    "revokeConfirm": "Katalogen kan ikke lenger opprette eller lukke kontoer her. De den opprettet forblir som de er.",
+    "revoked": "Nøkkelen fungerer ikke lenger.",
+    "stopped": "Denne nøkkelen åpner ikke lenger noe: {name}, som laget den, kan ikke lenger administrere kontoer. Lag en ny."
+  },
   "audit": {
     "title": "Revisjonslogg",
     "intro": "Hvem gjorde hva og når på denne instansen, nyeste først. Detaljer forteller hvordan noe ble gjort, aldri hva en person skrev eller har.",
@@ -10878,7 +10970,11 @@
       "way_out_added": "La til en internettutgang",
       "way_out_changed": "Endret en internettutgang",
       "way_out_removed": "Fjernet en internettutgang",
-      "app_connection_chosen": "Valgte tilkoblingen en app går gjennom"
+      "app_connection_chosen": "Valgte tilkoblingen en app går gjennom",
+      "admin_user_provisioned": "Bedriftskatalogen opprettet en konto",
+      "admin_group_roles_changed": "Endret rollene som grupper gir",
+      "admin_directory_key_created": "Lagde en nøkkel for bedriftskatalogen",
+      "admin_directory_key_revoked": "Fjernet nøkkelen til bedriftskatalogen"
     },
     "areas": {
       "admin": "administrasjon",
@@ -10914,6 +11010,7 @@
     "other": "En annen handling",
     "titled": "{action}: {name}",
     "details": {
+      "directory": "Gjennom bedriftskatalogen",
       "revoked": "{count, plural, one {# økt, token eller lenke tilbakekalt} other {# økter, tokens og lenker tilbakekalt}}",
       "version": "Versjon {version}",
       "role": "Rolle: {role}",
@@ -11088,11 +11185,20 @@
     "mainIntro": "Adressen til denne Bragnan: innlogging, passnøkler, lenker i e-poster og adressene andre tjenester ringer, bruker alle denne.",
     "mainInfo": "Hvert annet verifiserte domene sender besøkende hit, med samme side.",
     "mainBadge": "Hoved",
+    "wayIn": {
+      "tailscale": "Nås via Tailscale: bare enhetene som er logget inn på din Tailscale åpner den.",
+      "tailscale_public": "Nås via Tailscale: alle som har adressen kommer til påloggingssiden.",
+      "cloudflare": "Nås via en tunnel fra din Cloudflare-konto: alle som har adressen kommer til påloggingssiden. Cloudflare kan se hva som går gjennom.",
+      "localTitle": "Denne adressen åpnes kun på serveren",
+      "local": "Telefonen din og de andre datamaskinene dine kan ikke nå den. En server hjemme kan åpnes for dem uten å åpne en port i ruteren din: veiledningen forklarer hvordan."
+    },
     "serving": {
       "caddy": "Caddy, foran denne serveren, henter et sertifikat for et verifisert domene ved første besøk.",
       "platform": "Bragnan legger til et verifisert domene til {platform} når du ber om det; {platform} starter deretter Bragnan på nytt.",
       "platformManual": "Legg til et verifisert domene i Bragnans web-tjeneste i {platform} selv (koble {platform} i Oppdateringer for å la Bragnan gjøre det, der det er mulig).",
-      "manual": "Din egen reverse proxy server server: når et domene er verifisert, legg det til der også."
+      "manual": "Din egen reverse proxy server server: når et domene er verifisert, legg det til der også.",
+      "tailscale": "Tailscale gir adressen av seg selv og betjener ingen andre domener. For et av dine domener trenger serveren en annen vei inn.",
+      "cloudflare": "Din Cloudflare-tunnel bringer personer hit: når et domene er verifisert, legg det til i tunnelens ruter også, til tjenesten http://web:3000."
     },
     "status": {
       "pending": "Venter på DNS",
@@ -11980,17 +12086,18 @@
       "unreachable": "Tjenesten svarte ikke, så ingenting ble lagret. Prøv igjen om et øyeblikk.",
       "not_allowed": "Denne adressen kan ikke nås fra denne serveren.",
       "managed": "Dette er satt i serverens konfigurasjon. Endre det der.",
-      "by_host": "Tjenesten som hoster denne Bragnan tar seg av denne innstillingen."
+      "by_host": "Tjenesten som hoster denne Bragnan tar seg av denne innstillingen.",
+      "needs_encryption": "Denne katalogen er på Internett, der andre kan lese passordene som sendes: den må være kryptert."
     },
     "services": {
       "title": "Tilkoblede tjenester",
-      "intro": "Google, Microsoft og Dropbox lar folk koble til e-post, kalendere og lagringsområder med en innlogging i stedet for et passord. Hver av dem ber deg én gang om å registrere denne Bragnan som en app; alle her kan deretter bruke den. Søk på nettet og vitenskapelige artikler sier hvor assistenten ser etter kilder.",
+      "intro": "Google, Microsoft og Dropbox lar personer koble til e-post, kalendere og lagring på nett med en pålogging i stedet for et passord. Hver av dem ber deg én gang om å registrere denne Bragnan som en app; alle her kan deretter bruke den. Søk på nettet og vitenskapelige artikler sier hvor assistenten ser etter kilder. Spor går til et verktøy du har, hvis du har et.",
       "callback": "Adresse å gi dem",
       "callbackInfo": "Hvor tjenesten sender folk tilbake etter at de logger inn. Lim den inn i appens innstillinger som omadresseringsadressen (redirect URI), akkurat som den er."
     },
     "signOn": {
       "title": "Enkel innlogging (SSO)",
-      "intro": "Folk logger inn på Bragnan med kontoen de allerede har hos din identitetsleverandør (Keycloak, Authentik, Microsoft Entra, Google Workspace, eller en hvilken som helst OpenID Connect-leverandør). Passordet deres blir der."
+      "intro": "Personer logger inn på Bragnan med kontoen de allerede har hos identitetsleverandøren din (Keycloak, Authentik, Microsoft Entra, Google Workspace, eller en hvilken som helst OpenID Connect- eller SAML-leverandør), eller med passordet sitt fra en LDAP-katalog. Passordet deres blir der."
     },
     "chatApps": {
       "title": "Chat-apper og telefoner",
@@ -12082,10 +12189,64 @@
         "nameHint": "Vises som «Fortsett med …».",
         "scopes": "Omfang",
         "scopesHint": "Hva Bragnan ber leverandøren om. Må inkludere openid.",
+        "groups_claim": "Krav med gruppene",
+        "groups_claimHint": "Der leverandøren skriver gruppene til en person, som kan gi en rolle i Administrasjon, Medlemmer.",
         "link_by_email": "Gjenkjenn folk via e-postadressen deres",
         "link_by_emailHint": "Første gang logger en person med en bekreftet adresse som tilhører en konto her, seg på den kontoen. Slå på bare hvis leverandøren din sjekker adresser: ellers kan hvem som helst overta en konto. Når av, kobler folk kontoen sin selv i Min Bragnan, Sikkerhet.",
         "create_accounts": "Opprett kontoer for nye personer",
         "create_accountsHint": "Alle som leverandøren din slipper inn, får en konto her ved første pålogging. Slå på bare for en leverandør som begrenser hvem som kan bruke denne klienten."
+      },
+      "saml": {
+        "name": "SAML-leverandør",
+        "about": "Personer får da «Fortsett med {provider}» på innloggingssiden.",
+        "steps": [
+          "Hos leverandøren din, lag en SAML 2.0-applikasjon for Bragnan. Hvis den kan lese en fil eller en adresse, gi den den første adressen nedenfor: den inneholder alt.",
+          "Ellers, kopier begge adressene. Få den til å signere svarene sine, og send e-postadressen, fornavnet, etternavnet og, hvis du vil ha roller fra grupper, gruppene.",
+          "Kopier adressen til metadataene dens her, eller lim inn metadataene selv. Bragnan sjekker dem før lagring."
+        ],
+        "callback": "Identifikator (enhets-ID), også adressen til Bragnans metadata",
+        "answers": "Hvor svar går (svars-URL, ACS)",
+        "metadata_url": "Adresse til leverandørens metadata",
+        "metadata_urlHint": "Bragnan leser den igjen av seg selv, så et nytt sertifikat blir fulgt.",
+        "metadata": "Eller metadataene selv",
+        "metadataHint": "XML-en til en leverandør som ikke gir noen adresse. Den må limes inn på nytt når sertifikatet endres.",
+        "name_": "Navn på knappen",
+        "nameHint": "Vises som «Fortsett med …».",
+        "link_by_email": "Gjenkjenn personer ved e-postadressen deres",
+        "link_by_emailHint": "Første gangen logger en person hvis adresse er den samme som en konto her, seg inn på den kontoen. Slå det på bare hvis personer ikke kan endre sin egen adresse hos leverandøren din: ellers kan hvem som helst overta en konto. Når det er av, kobler personer kontoen sin selv i Min Bragnan, Sikkerhet.",
+        "create_accounts": "Opprett kontoer for nye personer",
+        "create_accountsHint": "Alle som leverandøren din slipper inn, får en konto her ved første innlogging. Slå det på bare hvis leverandøren begrenser hvem som kan bruke denne applikasjonen."
+      },
+      "ldap": {
+        "name": "LDAP-katalog",
+        "about": "Personer logger inn med navnet og passordet sitt fra bedriftskatalogen: Active Directory, OpenLDAP, FreeIPA… Bragnan spør katalogen ved hver innlogging og lagrer aldri det passordet.",
+        "steps": [
+          "Opprett en konto i katalogen som bare kan slå opp personer, for Bragnan.",
+          "Oppgi adressen til katalogen, hvor personene er i den, og denne kontoen. Bragnan prøver dem før lagring.",
+          "Logg deretter inn med et navn fra katalogen fra en annen nettleser, før du forteller alle."
+        ],
+        "url": "Adresse til katalogen",
+        "urlHint": "For eksempel ldaps://katalog.eksempel.com, eller ldap:// for en som krypterer etter tilkoblingen (StartTLS).",
+        "encryption": "Kryptering",
+        "encryption_tls": "Alltid kryptert",
+        "encryption_tlsHint": "Med ldaps:// fra starten, med ldap:// via StartTLS.",
+        "encryption_none": "Ikke kryptert",
+        "encryption_noneHint": "Passord sendes i klartekst: kun for en katalog på samme private nettverk.",
+        "base_dn": "Hvor personene er",
+        "base_dnHint": "For eksempel ou=personer,dc=eksempel,dc=com. Det som er under det, søkes også i.",
+        "bind_dn": "Konto som slår opp personer",
+        "bind_dnHint": "For eksempel cn=bragnan,ou=tjenester,dc=eksempel,dc=com. La stå tomt hvis katalogen lar alle søke.",
+        "bind_password": "Passordet dens",
+        "filter": "Hvordan noen blir funnet",
+        "filterHint": "Navngi hva folk skriver {login}. Behold standarden med mindre katalogen din er organisert annerledes.",
+        "ca_certificate": "Sertifikat for din sertifikatmyndighet",
+        "ca_certificateHint": "I PEM, når sertifikatet til katalogen kommer fra en sertifikatmyndighet i bedriften din.",
+        "name_": "Navn på katalogen",
+        "nameHint": "Vises på innloggingssiden, slik at folk vet hvilket passord de skal skrive.",
+        "link_by_email": "Gjenkjenn folk ved e-postadressen deres",
+        "link_by_emailHint": "Første gangen logger en person hvis adresse i katalogen er den samme som en konto her, seg inn på den kontoen. Slå det på bare hvis folk ikke kan endre sin egen adresse i katalogen: ellers kan hvem som helst overta en konto. Når det er av, kobler folk kontoen sin selv i Min Bragnan, Sikkerhet.",
+        "create_accounts": "Opprett kontoer for nye personer",
+        "create_accountsHint": "Alle som søket finner, får en konto her ved første innlogging. For å begrense det til en gruppe, angi det i hvordan noen blir funnet."
       },
       "telegram": {
         "name": "Telegram",
@@ -12834,6 +12995,12 @@
         "value_on": "På: hver person kan gi et program et API-token",
         "value_off": "Av: adressen svarer ikke"
       },
+      "feature_scim": {
+        "name": "Kontoer vedlikeholdt av en bedriftskatalog",
+        "about": "Microsoft Entra, Okta eller en annen katalog som snakker SCIM, oppretter kontoene her, lukker kontoene til de som slutter, og sier hvem som er i hvilken gruppe. Den kaller med en egen nøkkel, laget i Administrasjon, Medlemmer, som ikke åpner noe annet.",
+        "value_on": "På: en katalog med nøkkelen holder kontoene",
+        "value_off": "Av: adressen svarer ikke"
+      },
       "feature_answer_links": {
         "name": "Dele et svar via lenke",
         "about": "En knapp ved siden av hvert svar lager en lenke som viser en kopi av det, eller av hele samtalen, til alle som har lenken, uten konto. Det krever en rolle som kan dele via lenke.",
@@ -13012,6 +13179,38 @@
         "about": "Før Bragnan bruker en side, en e-post eller en fil utenfra, sier modellen om den gir ordre til en assistent. Den finner feller skrevet i klartekst. Hver tekst koster én kort forespørsel til, og svaret kommer litt senere.",
         "value_on": "På: hver tekst utenfra leses én gang til",
         "value_off": "Av: de andre beskyttelsene forblir"
+      },
+      "traces": {
+        "name": "Spor for et sporingsverktøy",
+        "about": "Hva hver forespørsel gjorde, sendes til et verktøy du har som viser hvor tid og penger går: hvor lang tid hvert trinn tok, hvilket verktøy og hvilken modell, tokens, kostnad og hvordan det endte. Aldri en melding, et svar, en tittel eller en adresse, og ingenting av private samtaler.",
+        "steps": [
+          "Langfuse: i innstillingene til prosjektet ditt, kopier ID-en og lag en API-nøkkel. Langfuse trenger bare den hemmelige nøkkelen, som starter med sk-lf-.",
+          "Et annet verktøy: se etter OpenTelemetry-adressen (OTLP over HTTP). En samler du eier, lytter vanligvis på port 4318 og ber ikke om noen nøkkel.",
+          "Forespørsler som avsluttes fra da av, sendes innen et minutt. Hvis verktøyet ikke svarer, prøver Bragnan igjen sjeldnere og sjeldnere, og stopper så: Helse sier det, med grunnen."
+        ],
+        "service": "Verktøy",
+        "service_off": "Ingen",
+        "service_offHint": "Ingenting sendes.",
+        "service_langfuse": "Langfuse",
+        "service_langfuseHint": "Laget for å følge assistenter: deres modeller, deres verktøy og hva de koster. I skyen eller på en server du eier.",
+        "service_otlp": "Et annet verktøy, via OpenTelemetry",
+        "service_otlpHint": "Formatet de fleste sporingsverktøy leser: Grafana, Jaeger, Datadog, Honeycomb, eller en samler du eier.",
+        "url": "Adresse",
+        "urlHint": "Langfuse i skyen: https://cloud.langfuse.com i Europa, https://us.cloud.langfuse.com i USA. En samler: http://collector:4318. Den kan være på ditt eget nettverk.",
+        "project": "Prosjekt-ID",
+        "projectHint": "I innstillingene til prosjektet, på den generelle siden.",
+        "langfuse_key": "Hemmelig nøkkel",
+        "langfuse_keyHint": "Den starter med sk-lf-. Spørres igjen når adressen endres.",
+        "header": "Navn på headeren",
+        "headerHint": "Hvor verktøyet forventer nøkkelen sin. Tom: Authorization.",
+        "header_value": "Verdi på headeren",
+        "header_valueHint": "Nøkkelen, slik verktøyet ber om den, for eksempel Bearer etterfulgt av nøkkelen. Tom når den ikke ber om noe. Spørres igjen når adressen endres."
+      },
+      "sandbox_machines": {
+        "name": "Andre maskiner",
+        "about": "Kodene til de andre maskinene der programmer og nettlesere kjører.",
+        "codes": "Koder",
+        "codesHint": "Koden hver maskin skrev ut, atskilt med mellomrom. De oppbevares kryptert."
       }
     },
     "amounts": {

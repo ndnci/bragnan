@@ -305,6 +305,11 @@ A user, a webhook URL or the model makes the server call `169.254.169.254` or a 
   refuses the sites that are not allowed and everything on the private network of that browser (by address, by name, and
   by where a public name led), which relies on that browser's own word. Its owner sees what everyone's assistant opens;
   the app says so before it is chosen. The address is a sealed secret; in clear only on a private network.
+- The sandbox can run on other machines (ADR-0209), added by someone who may run the server, with their password. Bragnan
+  believes the one certificate that is in the code of the machine and no authority; the machine serves TLS 1.3 only and
+  answers nothing without its token. The code is a sealed secret, never shown again, and never asked for nor proposed by the
+  assistant. **Residual:** whoever controls that machine sees and can change what runs there, as with the server itself; the
+  screen says so.
 - The live view (BR-002, ADR-0029) shows the run's browser to its owner only (row-level security
   on `browser_sessions`; API tokens refused). The person's input reaches the driver only while
   they hold the control lock (audited, ten minutes from their last input); it is checked again by
@@ -516,6 +521,11 @@ allows without approval.
 
 - Budgets are enforced in the database before every model call (holds with expiry). Hard budgets
   stop runs (ADR-0010).
+- A way in without an open port (ADR-0210) is off until whoever runs the server turns it on there. The two services that
+  can do it run with no privilege, reach the web app and nothing else, and write the visitor's address themselves. The key of
+  Tailscale is not kept; the token of a Cloudflare tunnel is in a file its service alone reads. **Residual:** Tailscale's public
+  mode and a Cloudflare tunnel show the sign-in page to anyone, and Cloudflare can read what goes through its tunnel; the
+  installer and the guide say so before.
 - Stop rules bound every run. Request sizes are limited. Sign-in endpoints are rate limited.
 
 - Every API request counts against a per-address limit (`BRAGNAN_API_RATE_LIMIT`, 1200 a minute by

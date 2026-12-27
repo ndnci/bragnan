@@ -6,6 +6,17 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Screens
+- **The search finds your files in every space you can open**, by their words in any order, and one you just sent at once. Until now it looked in
+  your own space only.
+- Sizes of files are written as your language writes them.
+- When something failed, the message beside the sphere no longer goes under the bar at the top.
+- On the phone, once you delete the last request of a conversation, the one before it comes back at the top.
+- The account menu is read correctly by screen readers, and what deletes or signs out is easier to read in every menu of the light theme.
+- A request that nobody wrote any words for, files sent alone for example, no longer shows an empty message.
+
+## 0.19.0 — 2026-12-27
+
 ### Work that does not wait for you
 - **When the same limit keeps stopping your requests, Bragnan says so and proposes better values**, made from what those requests used: in your
   inbox, and under the request that waits. Accept them, choose others, or keep the limit. If you do not manage the instance, one press sends
@@ -15,14 +26,19 @@ its Conventional Commits.
   follow it too. An administrator can lower that number, or turn it off.
   ([Fewer stops](https://github.com/ndnci/bragnan/blob/main/docs/guide/deep-research.md#fewer-stops))
 
-### Screens
-- **The search finds your files in every space you can open**, by their words in any order, and one you just sent at once. Until now it looked in
-  your own space only.
-- Sizes of files are written as your language writes them.
-- When something failed, the message beside the sphere no longer goes under the bar at the top.
-- On the phone, once you delete the last request of a conversation, the one before it comes back at the top.
-- The account menu is read correctly by screen readers, and what deletes or signs out is easier to read in every menu of the light theme.
-- A request that nobody wrote any words for, files sent alone for example, no longer shows an empty message.
+### For whoever runs an instance
+All of these are off until you set them up.
+
+- **Traces for a tracking tool**: how long each request took, its tools, its tokens and its cost, in Langfuse or any tool that takes OpenTelemetry. Never
+  a word of anyone, and nothing of private conversations. ([Traces](https://github.com/ndnci/bragnan/blob/main/docs/operations/traces.md))
+- **Sign in with SAML or LDAP**, beside OpenID Connect. ([Single sign-on](https://github.com/ndnci/bragnan/blob/main/docs/operations/single-sign-on.md))
+- **A company directory** makes the accounts, gives roles by group, and closes the account of who leaves, without deleting anything (SCIM).
+  ([Company directory](https://github.com/ndnci/bragnan/blob/main/docs/operations/company-directory.md))
+- **Programs and browsers on other machines of yours**, to spare the server: add one with a code in
+  **Administration → Instance → Other machines**.
+  ([The sandbox on other machines](https://github.com/ndnci/bragnan/blob/main/docs/operations/sandbox-machines.md))
+- **A server at home, reached from anywhere without opening a port**, by Tailscale or a Cloudflare tunnel, which the installer sets up.
+  ([A way in](https://github.com/ndnci/bragnan/blob/main/docs/operations/way-in.md))
 
 ## 0.18.0 — 2026-12-27
 

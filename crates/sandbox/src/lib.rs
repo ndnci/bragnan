@@ -20,6 +20,7 @@
 //! - [`images`]: the images pulled when their feature is turned on, and removed when it is off.
 //! - [`fit`]: the limits that follow the server the sandbox runs on.
 //! - [`limits`]: who decides each limit, and what applies.
+//! - [`machine`]: a controller that serves an instance from another machine.
 //! - [`session`]: programs that stay up and answer JSON-RPC on their standard streams (MCP
 //!   servers over stdio), in the same containers.
 //! - [`workshop`]: a home that stays, for the software a person's assistant installs.
@@ -34,6 +35,7 @@ pub mod gate;
 pub mod images;
 pub mod kits;
 pub mod limits;
+pub mod machine;
 pub mod runner;
 pub mod server;
 pub mod session;
