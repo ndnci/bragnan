@@ -3,7 +3,6 @@
 //! The person's own computers (ADR-0144), from the call of the assistant to the disk and back: the real
 //! program of a computer, connected to a real instance.
 
-use std::os::unix::fs::PermissionsExt as _;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
@@ -906,8 +905,16 @@ echo '{"jsonrpc":"2.0","id":3,"result":{"stopReason":"end_turn"}}'
 async fn a_coding_agent_is_given_a_work_where_it_is_allowed() {
     let lab = lab().await;
     let program = lab.root.join("codex-acp");
-    std::fs::write(&program, AGENT).unwrap();
-    std::fs::set_permissions(&program, std::fs::Permissions::from_mode(0o755)).unwrap();
+    // Put there by another process: written from here, a test that starts something could still hold it open, and Linux
+    // refuses to start it then ("Text file busy").
+    let text = lab.root.join("codex-acp.txt");
+    std::fs::write(&text, AGENT).unwrap();
+    let put = std::process::Command::new("install")
+        .args(["-m", "755"])
+        .args([&text, &program])
+        .status()
+        .unwrap();
+    assert!(put.success());
     let agent = CodingAgent {
         id: "codex".into(),
         path: program,
